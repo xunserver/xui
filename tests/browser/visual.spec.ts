@@ -1,4 +1,4 @@
-import { expect, test, type Page, type TestInfo } from '@playwright/test'
+import { expect, test, type Locator, type Page, type TestInfo } from '@playwright/test'
 
 /*
  * Phase 5 captures the documented default/closed and open states. Hover,
@@ -70,6 +70,13 @@ async function openProbe(
 test('captures the theme × density grid for every component', async ({ page }, testInfo) => {
   test.setTimeout(300_000)
   const project = testInfo.project.name
+  if (project === 'vite-react') {
+    for (const component of PHASE6_COMPONENTS) {
+      await openProbe(page, component.key, 'trading-dark', 'compact', 'default')
+      await capture(page, testInfo, `${component.key}--trading-dark--compact--default--1280x800`)
+    }
+    return
+  }
   const fixture = FIXTURE_SETTINGS[project]
   if (fixture !== undefined) {
     for (const component of COMPONENTS) {
@@ -127,6 +134,13 @@ const PHASE6_COMPONENTS = [
 test('captures the Phase 6 grid and state sweep', async ({ page }, testInfo) => {
   test.setTimeout(300_000)
   const project = testInfo.project.name
+  if (project === 'vite-react') {
+    for (const component of PHASE6_COMPONENTS) {
+      await openProbe(page, component.key, 'trading-dark', 'compact', 'default')
+      await capture(page, testInfo, `${component.key}--trading-dark--compact--default--1280x800`)
+    }
+    return
+  }
   const fixture = FIXTURE_SETTINGS[project]
   if (fixture !== undefined) {
     for (const component of PHASE6_COMPONENTS) {
@@ -154,4 +168,85 @@ test('captures the Phase 6 grid and state sweep', async ({ page }, testInfo) => 
       await capture(page, testInfo, `${component.key}--trading-dark--compact--${state}--1280x800`)
     }
   }
+})
+
+async function keyboardFocus(page: Page, target: Locator): Promise<void> {
+  await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur())
+  for (let index = 0; index < 16; index += 1) {
+    await page.keyboard.press('Tab')
+    if (await target.evaluate((element) => element === document.activeElement)) return
+  }
+}
+
+test('captures the Phase 6 state matrix', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'visual-theme', 'Phase 6 state matrix runs on visual-theme')
+  test.setTimeout(180_000)
+
+  const toolbarItem = page.getByTestId('p6-toolbar').locator('.xui-toolbar-item').first()
+  const resizableHandle = page.getByTestId('p6-resizable-handle')
+
+  // Toolbar hover
+  await openProbe(page, 'toolbar', 'trading-dark', 'compact', 'default')
+  await page.mouse.move(1, 1)
+  await toolbarItem.hover()
+  await capture(page, testInfo, 'toolbar--trading-dark--compact--hover--1280x800')
+
+  // Toolbar focus-visible
+  await openProbe(page, 'toolbar', 'trading-dark', 'compact', 'default')
+  await page.mouse.move(1, 1)
+  await keyboardFocus(page, toolbarItem)
+  expect(await toolbarItem.evaluate((element) => element.matches(':focus-visible'))).toBe(true)
+  await capture(page, testInfo, 'toolbar--trading-dark--compact--focus-visible--1280x800')
+
+  // Toolbar active (pointer pressed)
+  await openProbe(page, 'toolbar', 'trading-dark', 'compact', 'default')
+  await page.mouse.move(1, 1)
+  const itemBox = await toolbarItem.boundingBox()
+  if (itemBox === null) throw new Error('missing toolbar item')
+  await page.mouse.move(itemBox.x + itemBox.width / 2, itemBox.y + itemBox.height / 2)
+  await page.mouse.down()
+  await capture(page, testInfo, 'toolbar--trading-dark--compact--active--1280x800')
+  await page.mouse.up()
+
+  // Toolbar disabled
+  await openProbe(page, 'toolbar', 'trading-dark', 'compact', 'default')
+  await page.mouse.move(1, 1)
+  await page.getByTestId('p6-toolbar').locator('.xui-toolbar-item[data-disabled]').first().hover()
+  await capture(page, testInfo, 'toolbar--trading-dark--compact--disabled--1280x800')
+
+  // Toolbar loading
+  await openProbe(page, 'toolbar', 'trading-dark', 'compact', 'default')
+  await page.mouse.move(1, 1)
+  await page.getByTestId('p6-toolbar').locator('.xui-toolbar-item[data-loading]').first().hover()
+  await capture(page, testInfo, 'toolbar--trading-dark--compact--loading--1280x800')
+
+  // Table row hover
+  await openProbe(page, 'table', 'trading-dark', 'compact', 'default')
+  await page.mouse.move(1, 1)
+  await page.locator('.xui-table-body .xui-table-row').first().hover()
+  await capture(page, testInfo, 'table--trading-dark--compact--hover--1280x800')
+
+  // Resizable handle hover
+  await openProbe(page, 'resizable', 'trading-dark', 'compact', 'default')
+  await page.mouse.move(1, 1)
+  await resizableHandle.hover()
+  await capture(page, testInfo, 'resizable--trading-dark--compact--hover--1280x800')
+
+  // Resizable handle focus-visible
+  await openProbe(page, 'resizable', 'trading-dark', 'compact', 'default')
+  await page.mouse.move(1, 1)
+  await keyboardFocus(page, resizableHandle)
+  expect(await resizableHandle.evaluate((element) => element.matches(':focus-visible'))).toBe(true)
+  await capture(page, testInfo, 'resizable--trading-dark--compact--focus-visible--1280x800')
+
+  // Resizable active drag
+  await openProbe(page, 'resizable', 'trading-dark', 'compact', 'default')
+  await page.mouse.move(1, 1)
+  const handleBox = await resizableHandle.boundingBox()
+  if (handleBox === null) throw new Error('missing resize handle')
+  await page.mouse.move(handleBox.x + handleBox.width / 2, handleBox.y + handleBox.height / 2)
+  await page.mouse.down()
+  await page.mouse.move(handleBox.x + 40, handleBox.y + handleBox.height / 2, { steps: 10 })
+  await capture(page, testInfo, 'resizable--trading-dark--compact--active--1280x800')
+  await page.mouse.up()
 })

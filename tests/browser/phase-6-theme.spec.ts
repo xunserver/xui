@@ -1,6 +1,9 @@
 import { expect, test, type Page } from '@playwright/test'
 
-const THEMES = ['trading-dark', 'trading-light', 'company'] as const
+const PROJECT_THEMES: Record<string, readonly string[]> = {
+  'visual-theme': ['trading-dark', 'trading-light', 'company'],
+  'vite-react': ['trading-dark', 'trading-light'],
+}
 const DENSITIES = ['compact', 'default', 'comfortable'] as const
 
 async function open(page: Page, component: string, theme: string, density: string): Promise<void> {
@@ -64,12 +67,10 @@ async function readColors(
 }
 
 test.describe('Phase 6 computed theme and density', () => {
-  test.beforeEach(async ({}, testInfo) => {
-    test.skip(testInfo.project.name !== 'visual-theme', 'Phase 6 theme proof runs on visual-theme')
-  })
-
-  test('Toolbar resolves surface/border and density-scaled min-height', async ({ page }) => {
-    for (const theme of THEMES) {
+  test('Toolbar resolves surface/border and density-scaled min-height', async ({ page }, testInfo) => {
+    const themes = PROJECT_THEMES[testInfo.project.name] ?? []
+    test.skip(themes.length === 0, `no theme matrix for ${testInfo.project.name}`)
+    for (const theme of themes) {
       for (const density of DENSITIES) {
         await open(page, 'toolbar', theme, density)
         const toolbar = page.locator('.xui-toolbar')
@@ -89,8 +90,10 @@ test.describe('Phase 6 computed theme and density', () => {
     }
   })
 
-  test('Panel resolves surface/border/header tokens and density-scaled header', async ({ page }) => {
-    for (const theme of THEMES) {
+  test('Panel resolves surface/border/header tokens and density-scaled header', async ({ page }, testInfo) => {
+    const themes = PROJECT_THEMES[testInfo.project.name] ?? []
+    test.skip(themes.length === 0, `no theme matrix for ${testInfo.project.name}`)
+    for (const theme of themes) {
       for (const density of DENSITIES) {
         await open(page, 'panel', theme, density)
         const panel = await readColors(
@@ -116,8 +119,10 @@ test.describe('Phase 6 computed theme and density', () => {
     }
   })
 
-  test('Table header resolves raised surface and density-scaled height', async ({ page }) => {
-    for (const theme of THEMES) {
+  test('Table header resolves raised surface and density-scaled height', async ({ page }, testInfo) => {
+    const themes = PROJECT_THEMES[testInfo.project.name] ?? []
+    test.skip(themes.length === 0, `no theme matrix for ${testInfo.project.name}`)
+    for (const theme of themes) {
       for (const density of DENSITIES) {
         await open(page, 'table', theme, density)
         const head = page.locator('.xui-table-header .xui-table-head').first()
@@ -147,8 +152,10 @@ test.describe('Phase 6 computed theme and density', () => {
     }
   })
 
-  test('Resizable handle uses border/focus tokens and density does not apply', async ({ page }) => {
-    for (const theme of THEMES) {
+  test('Resizable handle uses border/focus tokens and density does not apply', async ({ page }, testInfo) => {
+    const themes = PROJECT_THEMES[testInfo.project.name] ?? []
+    test.skip(themes.length === 0, `no theme matrix for ${testInfo.project.name}`)
+    for (const theme of themes) {
       for (const density of DENSITIES) {
         await open(page, 'resizable', theme, density)
         const handle = page.locator('[data-testid="p6-resizable-handle"]')

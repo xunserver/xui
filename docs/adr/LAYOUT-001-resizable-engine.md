@@ -81,7 +81,7 @@ Public prop names are XUI's own; the engine names never appear in a public type
 commit callback maps to the engine's `onLayoutChanged`. `orientation` and
 `disabled` are XUI/native vocabulary.
 
-`initialLayout` is a `Record<panelId, ResizableSize>`; panel `id` is required and
+`initialLayout` is a `Record<panelId, ResizablePercentage>`; panel `id` is required and
 is the persistence identity. Persistence itself stays application-owned (§32):
 the application stores the record it receives from `onLayoutCommit` and passes it
 back as `initialLayout` on the next mount.

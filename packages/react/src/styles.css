@@ -1733,7 +1733,7 @@
   }
 
   .xui-resizable-handle[data-disabled] {
-    cursor: default;
+    cursor: not-allowed;
     opacity: 0.55;
   }
 
@@ -1762,10 +1762,13 @@
     border-bottom: 1px solid var(--xui-border);
     text-align: start;
     vertical-align: middle;
+    line-height: var(--xui-line-height-tight);
   }
 
   .xui-table-header .xui-table-head {
+    box-sizing: border-box;
     height: var(--xui-control-height-sm);
+    padding-block: 0;
     background-color: var(--table-header-bg);
     color: var(--xui-muted-foreground);
     font-weight: 600;
