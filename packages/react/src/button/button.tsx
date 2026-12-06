@@ -6,6 +6,7 @@ import {
   type KeyboardEvent,
   type MouseEvent,
   type ReactElement,
+  type Ref,
 } from 'react'
 import { composeRender } from '../internal/composition/render.js'
 
@@ -16,6 +17,7 @@ export interface ButtonProps extends Omit<ComponentPropsWithoutRef<'button'>, 'c
   variant?: ButtonVariant | undefined
   size?: ButtonSize | undefined
   loading?: boolean | undefined
+  'data-loading'?: string | undefined
   render?: ReactElement<Record<string, unknown>> | undefined
 }
 
@@ -23,7 +25,7 @@ function joinClassNames(...values: Array<string | undefined>): string {
   return values.filter((value): value is string => Boolean(value)).join(' ')
 }
 
-export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
+export const Button = forwardRef<HTMLElement, ButtonProps>(function Button(
   {
     variant = 'secondary',
     size = 'md',
@@ -32,28 +34,34 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
     render,
     type = 'button',
     className,
+    'aria-busy': ariaBusy,
+    'data-loading': dataLoading,
     onClickCapture,
     onKeyDown,
     ...rest
   },
   ref,
 ) {
+  const blocked = loading || (render !== undefined && disabled)
+
   const ownProps: Record<string, unknown> = {
     ...rest,
     className: joinClassNames('xui-button', className),
     'data-variant': variant,
     'data-size': size,
     'data-disabled': disabled ? '' : undefined,
-    'data-loading': loading ? '' : undefined,
-    'aria-busy': loading ? true : undefined,
-    onClickCapture: loading
-      ? (event: MouseEvent<HTMLElement>) => {
-          event.preventDefault()
-          event.stopPropagation()
-        }
-      : onClickCapture,
+    'data-loading': loading ? '' : dataLoading,
+    'aria-busy': loading ? true : ariaBusy,
+    onClickCapture: (event: MouseEvent<HTMLElement>) => {
+      if (blocked) {
+        event.preventDefault()
+        event.stopPropagation()
+        return
+      }
+      onClickCapture?.(event as MouseEvent<HTMLButtonElement>)
+    },
     onKeyDown: (event: KeyboardEvent<HTMLElement>) => {
-      if (loading && (event.key === 'Enter' || event.key === ' ')) {
+      if (blocked && (event.key === 'Enter' || event.key === ' ')) {
         event.preventDefault()
         event.stopPropagation()
         return
@@ -65,7 +73,12 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
   if (render === undefined) {
     ownProps.type = type
     ownProps.disabled = disabled
-    return <button {...(ownProps as ComponentPropsWithoutRef<'button'>)} ref={ref} />
+    return (
+      <button
+        {...(ownProps as ComponentPropsWithoutRef<'button'>)}
+        ref={ref as Ref<HTMLButtonElement>}
+      />
+    )
   }
 
   if (disabled) ownProps['aria-disabled'] = true

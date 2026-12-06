@@ -40,7 +40,7 @@ test.describe('Phase 3 components', () => {
   test('Field owns label, description, error, and ARIA propagation', async ({ page }) => {
     const input = page.getByTestId('field-input')
     const inputId = await input.getAttribute('id')
-    const label = page.locator('.xui-field-label')
+    const label = page.getByTestId('field-root').locator('.xui-field-label')
     await expect(label).toHaveAttribute('for', inputId ?? '')
     await expect(input).toHaveAttribute('aria-invalid', 'true')
     await expect(input).toHaveAttribute('data-invalid', '')
@@ -130,6 +130,16 @@ test.describe('Phase 3 components', () => {
 
     await page.keyboard.press('Escape')
     await expect(page.getByTestId('dialog-content')).toHaveCount(0)
+  })
+
+  test('Dialog exposes aria-modal and dismisses on outside pointer press', async ({ page }) => {
+    await page.getByTestId('dialog-trigger').click()
+    const content = page.getByTestId('dialog-content')
+    await expect(content).toBeVisible()
+    await expect(content).toHaveAttribute('aria-modal', 'true')
+
+    await page.mouse.click(8, 8)
+    await expect(content).toHaveCount(0)
   })
 
   test('component-local variables resolve from semantic tokens', async ({ page }) => {

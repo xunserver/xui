@@ -11,7 +11,7 @@ export interface FieldContextValue {
   required: boolean
   disabled: boolean
   hasDescription: boolean
-  registerDescription: () => () => void
+  hasError: boolean
 }
 
 export const FieldContext = createContext<FieldContextValue | null>(null)

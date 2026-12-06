@@ -16,7 +16,6 @@ interface ToggleGroupBaseProps
   > {
   orientation?: ToggleGroupOrientation | undefined
   disabled?: boolean | undefined
-  loop?: boolean | undefined
   dir?: 'ltr' | 'rtl' | undefined
 }
 
@@ -75,8 +74,3 @@ export const ToggleGroupItem = forwardRef<HTMLButtonElement, ToggleGroupItemProp
     )
   },
 )
-
-export const ToggleGroup = {
-  Root: ToggleGroupRoot,
-  Item: ToggleGroupItem,
-}

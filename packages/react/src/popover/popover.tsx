@@ -1,6 +1,12 @@
 'use client'
 
-import { forwardRef, type ComponentPropsWithoutRef, type ReactNode } from 'react'
+import {
+  createContext,
+  forwardRef,
+  useContext,
+  type ComponentPropsWithoutRef,
+  type ReactNode,
+} from 'react'
 import {
   FloatingOverlay,
   FloatingOverlayClose,
@@ -15,12 +21,17 @@ function joinClassNames(...values: Array<string | undefined>): string {
 
 export type PopoverSide = 'top' | 'right' | 'bottom' | 'left'
 export type PopoverAlign = 'start' | 'center' | 'end'
+export type PopoverDismissReason = 'escape-key' | 'outside-press' | 'focus-out'
+
+type PopoverDismissHandler = (reason: PopoverDismissReason) => void
+
+const PopoverDismissContext = createContext<PopoverDismissHandler | undefined>(undefined)
 
 export interface PopoverRootProps {
   open?: boolean | undefined
   defaultOpen?: boolean | undefined
   onOpenChange?: ((open: boolean) => void) | undefined
-  modal?: boolean | undefined
+  onDismiss?: PopoverDismissHandler | undefined
   children?: ReactNode
 }
 
@@ -28,18 +39,15 @@ export function PopoverRoot({
   open,
   defaultOpen,
   onOpenChange,
-  modal = false,
+  onDismiss,
   children,
 }: PopoverRootProps) {
   return (
-    <FloatingOverlay
-      open={open}
-      defaultOpen={defaultOpen}
-      onOpenChange={onOpenChange}
-      modal={modal}
-    >
-      {children}
-    </FloatingOverlay>
+    <PopoverDismissContext.Provider value={onDismiss}>
+      <FloatingOverlay open={open} defaultOpen={defaultOpen} onOpenChange={onOpenChange}>
+        {children}
+      </FloatingOverlay>
+    </PopoverDismissContext.Provider>
   )
 }
 
@@ -63,14 +71,6 @@ export interface PopoverContentProps extends ComponentPropsWithoutRef<'div'> {
   sideOffset?: number | undefined
   align?: PopoverAlign | undefined
   alignOffset?: number | undefined
-  avoidCollisions?: boolean | undefined
-  collisionPadding?: number | Partial<Record<PopoverSide, number>> | undefined
-  onEscapeKeyDown?: ((event: KeyboardEvent) => void) | undefined
-  onPointerDownOutside?: ((event: Event) => void) | undefined
-  onFocusOutside?: ((event: Event) => void) | undefined
-  onInteractOutside?: ((event: Event) => void) | undefined
-  onOpenAutoFocus?: ((event: Event) => void) | undefined
-  onCloseAutoFocus?: ((event: Event) => void) | undefined
 }
 
 export const PopoverContent = forwardRef<HTMLDivElement, PopoverContentProps>(
@@ -78,6 +78,7 @@ export const PopoverContent = forwardRef<HTMLDivElement, PopoverContentProps>(
     { className, side = 'bottom', sideOffset = 4, align = 'center', children, ...props },
     ref,
   ) {
+    const onDismiss = useContext(PopoverDismissContext)
     return (
       <FloatingOverlayPortal>
         <FloatingOverlayContent
@@ -86,6 +87,7 @@ export const PopoverContent = forwardRef<HTMLDivElement, PopoverContentProps>(
           side={side}
           sideOffset={sideOffset}
           align={align}
+          onDismiss={onDismiss}
           className={joinClassNames('xui-popover-content', className)}
         >
           {children}
@@ -109,10 +111,3 @@ export const PopoverClose = forwardRef<HTMLButtonElement, PopoverCloseProps>(
     )
   },
 )
-
-export const Popover = {
-  Root: PopoverRoot,
-  Trigger: PopoverTrigger,
-  Content: PopoverContent,
-  Close: PopoverClose,
-}

@@ -26,7 +26,7 @@ export const NumberField = forwardRef<HTMLInputElement, NumberFieldProps>(functi
   ref,
 ) {
   const field = useFieldContext()
-  const resolvedId = id ?? field?.controlId
+  const resolvedId = field ? field.controlId : id
   const resolvedRequired = required ?? field?.required
   const resolvedDisabled = disabled ?? field?.disabled
   const resolvedInvalid = ariaInvalid ?? (field?.invalid ? true : undefined)
@@ -34,7 +34,7 @@ export const NumberField = forwardRef<HTMLInputElement, NumberFieldProps>(functi
 
   const describedBy = [
     field?.hasDescription ? field.descriptionId : undefined,
-    invalid ? field?.errorId : undefined,
+    invalid && field?.hasError ? field.errorId : undefined,
     ariaDescribedBy,
   ]
     .filter((value): value is string => Boolean(value))

@@ -1,8 +1,10 @@
 # Phase 3 First Validation Components Implementation Plan
 
+> **Superseded detail (ADR `PRIM-002`):** `Popover` and `Dialog` use the engine's high-level Popover and Dialog through the internal `floating.tsx` and `modal.tsx` adapters. The Phase 2 low-level portal/focus/dismiss/presence wrappers were removed because they had no production call site. Later text that names those wrappers is historical; the public contract (open vocabulary, portal output, focus trap, Escape, outside press, scroll lock, collision positioning) is unchanged. Phase 4 also corrects the public prop leak: engine callbacks and `modal` are not public.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Ship exactly five public components — `Button`, `Input`, `Field`, `Popover`, `Dialog` — as the first honest validation that the frozen XUI architecture is implementable: semantic tokens become component-local CSS variables, Tailwind utilities still win, native APIs survive, compound APIs stay shallow, the Phase 2 portal/focus/dismiss/presence adapters are reused without leaking the behavior engine, form semantics stay outside a form framework, and Server Component imports do not break.
+**Goal:** Ship exactly five public components — `Button`, `Input`, `Field`, `Popover`, `Dialog` — as the first honest validation that the frozen XUI architecture is implementable: semantic tokens become component-local CSS variables, Tailwind utilities still win, native APIs survive, compound APIs stay shallow, the Phase 2 high-level floating/modal adapters are reused without leaking the behavior engine, form semantics stay outside a form framework, and Server Component imports do not break.
 
 **Architecture:** Each component owns one public folder under `packages/react/src/<component>/` plus an explicit subpath export. `Button` and `Input` are presentational leaves. `Field` owns the label/description/error DOM, generated IDs, and ARIA propagation through an internal context; `Input` consumes that context so placing it inside `Field.Root` is enough. `Popover` and `Dialog` are shallow namespaced compounds that wrap the Phase 2 internal floating/modal adapters, so focus trap/restore, Escape, outside press, layer ordering, collision positioning, and modal scroll lock remain engine-owned. All visual values map semantic tokens into component-local variables (`--button-*`, `--input-*`, `--popover-*`, `--dialog-*`) and live in `@layer xui.components`.
 
@@ -36,7 +38,7 @@ Copied from `docs/architecture.md` and the Phase 3 scope. Every task implicitly 
 - ARCH-020: After Architecture Freeze, implementation evidence takes priority over further speculative architecture expansion.
 - Implement exactly five public components: Button, Input, Field, Popover, Dialog. Do not add IconButton, ButtonGroup, Toggle, InputGroup, Textarea, Checkbox, Select, Combobox, Tooltip, Menu, AlertDialog, Drawer, Tabs, or a public `Label`.
 - The only composition API is `render={<Element />}`. Do not export `as`, `asChild`, or `component`.
-- Do not reimplement focus trap/restore, outside press, Escape dismissal, nested overlay behavior, scroll lock, or collision positioning. Use the Phase 2 internal overlay adapters.
+- Do not reimplement focus trap/restore, outside press, Escape dismissal, nested overlay behavior, scroll lock, or collision positioning. Use the Phase 2 high-level floating/modal adapters.
 - Do not leak engine packages, types, props, CSS variables, data attributes, or instances into public `.d.ts` or documented CSS.
 - No `window` / `document` / `localStorage` / `ResizeObserver` at module top level. Interactive leaves carry `'use client'` themselves.
 - Do not add a public `color`, `block`, `icon`, `iconPosition`, `rounded`, or `elevation` Button prop.
@@ -1142,7 +1144,7 @@ git -c user.name='xunserver' -c user.email='16137311+xunserver@users.noreply.git
 - Produces: `Popover` namespace with `Root`, `Trigger`, `Content`, `Close`.
 - `Root` props: `open`, `defaultOpen`, `onOpenChange`, `modal`, `children`.
 - `Trigger` and `Close` render native `<button type="button">` with documented classes.
-- `Content` auto-portals and forwards `side` (`top | right | bottom | left`, default `bottom`), `sideOffset` (default `4`), `align` (`start | center | end`, default `center`), `alignOffset`, `collisionPadding`, `avoidCollisions`, and open/close focus and dismiss handlers.
+- `Content` auto-portals and forwards `side` (`top | right | bottom | left`, default `bottom`), `sideOffset` (default `4`), `align` (`start | center | end`, default `center`), and `alignOffset`. Engine callbacks and `collisionPadding` / `avoidCollisions` are not public; dismiss intent is reported through the XUI `onDismiss(reason)` prop on `Root` (see the PRIM-002 correction note at the top).
 - Reuses `internal/overlay/floating.tsx`; no engine import in the public module.
 - `Content` receives engine `data-state`, `data-side`, and `data-align`; XUI documents these as stable state attributes.
 

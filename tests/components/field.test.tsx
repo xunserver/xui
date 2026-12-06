@@ -2,7 +2,7 @@
 import { act, createElement, type ReactElement } from 'react'
 import { createRoot } from 'react-dom/client'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Field } from '../../packages/react/src/field/field.tsx'
+import { Field } from '../../packages/react/src/field/index.ts'
 import { Input } from '../../packages/react/src/input/input.tsx'
 
 ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
@@ -79,11 +79,12 @@ describe('Field and Input', () => {
     view.unmount()
   })
 
-  it('lets explicit input props override Field propagation', () => {
+  it('lets explicit semantic props override Field propagation but Field owns the control id', () => {
     const view = render(
       createElement(
         Field.Root,
         { invalid: true, required: true, disabled: true },
+        createElement(Field.Label, null, 'Email'),
         createElement(Input, {
           id: 'custom',
           required: false,
@@ -93,12 +94,57 @@ describe('Field and Input', () => {
       ),
     )
     const input = view.container.querySelector('input')!
-    expect(input.id).toBe('custom')
+    expect(input.id).toBe(view.container.querySelector('label')!.htmlFor)
+    expect(input.id).not.toBe('custom')
     expect(input.required).toBe(false)
     expect(input.disabled).toBe(false)
     expect(input.getAttribute('aria-invalid')).toBe('false')
     expect(input.hasAttribute('data-invalid')).toBe(false)
     view.unmount()
+  })
+
+  it('lets Field.Root choose the control id while id stays the root native id', () => {
+    const view = render(
+      createElement(
+        Field.Root,
+        { controlId: 'custom-control', id: 'root-id' },
+        createElement(Field.Label, null, 'Email'),
+        createElement(Input, null),
+      ),
+    )
+    const root = view.container.querySelector('.xui-field')!
+    const input = view.container.querySelector('input')!
+    expect(root.id).toBe('root-id')
+    expect(input.id).toBe('custom-control')
+    expect(view.container.querySelector('label')!.htmlFor).toBe('custom-control')
+    view.unmount()
+  })
+
+  it('does not reference an error id when Field.Error is absent', () => {
+    const view = render(
+      createElement(
+        Field.Root,
+        { invalid: true },
+        createElement(Field.Label, null, 'Email'),
+        createElement(Input, null),
+      ),
+    )
+    const describedBy = view.container.querySelector('input')!.getAttribute('aria-describedby')
+    expect(describedBy).toBeNull()
+    view.unmount()
+  })
+
+  it('exposes description and error references on the first SSR paint', async () => {
+    const { renderToString } = await import('react-dom/server')
+    const html = renderToString(fieldDemo({ invalid: true }))
+    const descriptionId = /id="([^"]+-description)"/.exec(html)?.[1]
+    const errorId = /id="([^"]+-error)"/.exec(html)?.[1]
+    const describedBy = /aria-describedby="([^"]+)"/.exec(html)?.[1]
+    expect(descriptionId).toBeTruthy()
+    expect(errorId).toBeTruthy()
+    expect(describedBy?.split(' ')).toEqual(
+      expect.arrayContaining([descriptionId, errorId]),
+    )
   })
 
   it('keeps the native onChange event API', () => {

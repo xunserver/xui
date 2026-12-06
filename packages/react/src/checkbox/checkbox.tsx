@@ -4,11 +4,10 @@ import { forwardRef, type ComponentPropsWithoutRef } from 'react'
 import {
   CheckboxIndicator,
   CheckboxRoot,
-  type CheckboxState,
 } from '../internal/controls/checkbox.js'
 import { useFieldContext } from '../field/field-context.js'
 
-export type { CheckboxState }
+export type CheckboxState = boolean | 'indeterminate'
 
 export interface CheckboxProps
   extends Omit<
@@ -45,7 +44,7 @@ export const Checkbox = forwardRef<HTMLButtonElement, CheckboxProps>(function Ch
   ref,
 ) {
   const field = useFieldContext()
-  const resolvedId = id ?? field?.controlId
+  const resolvedId = field ? field.controlId : id
   const resolvedRequired = required ?? field?.required
   const resolvedDisabled = disabled ?? field?.disabled
   const resolvedInvalid = ariaInvalid ?? (field?.invalid ? true : undefined)
@@ -53,7 +52,7 @@ export const Checkbox = forwardRef<HTMLButtonElement, CheckboxProps>(function Ch
 
   const describedBy = [
     field?.hasDescription ? field.descriptionId : undefined,
-    invalid ? field?.errorId : undefined,
+    invalid && field?.hasError ? field.errorId : undefined,
     ariaDescribedBy,
   ]
     .filter((value): value is string => Boolean(value))

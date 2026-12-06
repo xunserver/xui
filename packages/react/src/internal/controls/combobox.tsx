@@ -1,0 +1,125 @@
+'use client'
+
+import {
+  forwardRef,
+  useMemo,
+  type ComponentProps,
+  type ComponentPropsWithoutRef,
+  type ReactNode,
+} from 'react'
+import { mergeRefs } from '../composition/merge-refs.js'
+import {
+  PortalScopeProvider,
+  portalScopeAttributes,
+  usePortalScope,
+  usePortalScopeCapture,
+  usePortalScopeState,
+} from '../context/portal-scope.js'
+import { EngineCombobox } from '../engine/adapter.js'
+import { useControllableState } from '../state/use-controllable-state.js'
+import { useOpenState } from '../state/use-open-state.js'
+import { useValueState } from '../state/use-value-state.js'
+
+type EngineInputProps = ComponentProps<typeof EngineCombobox.Combobox>
+type EnginePopoverProps = ComponentProps<typeof EngineCombobox.ComboboxPopover>
+type EngineItemProps = ComponentProps<typeof EngineCombobox.ComboboxItem>
+
+export interface ComboboxRootProps {
+  value?: string | undefined
+  defaultValue?: string | undefined
+  onValueChange?: ((value: string) => void) | undefined
+  inputValue?: string | undefined
+  defaultInputValue?: string | undefined
+  onInputValueChange?: ((value: string) => void) | undefined
+  open?: boolean | undefined
+  defaultOpen?: boolean | undefined
+  onOpenChange?: ((open: boolean) => void) | undefined
+  children?: ReactNode
+}
+
+export function ComboboxRoot({
+  value,
+  defaultValue,
+  onValueChange,
+  inputValue,
+  defaultInputValue,
+  onInputValueChange,
+  open,
+  defaultOpen,
+  onOpenChange,
+  children,
+}: ComboboxRootProps) {
+  const [selectedValue, setSelectedValue] = useValueState({
+    value,
+    defaultValue: defaultValue ?? '',
+    onValueChange,
+  })
+  const [resolvedInputValue, setInputValue] = useControllableState({
+    value: inputValue,
+    defaultValue: defaultInputValue ?? '',
+    onChange: onInputValueChange,
+  })
+  const [resolvedOpen, setOpen] = useOpenState({ open, defaultOpen, onOpenChange })
+  const [scope, capture] = usePortalScopeState()
+
+  return (
+    <PortalScopeProvider scope={scope} capture={capture}>
+      <EngineCombobox.ComboboxProvider
+        selectedValue={selectedValue}
+        setSelectedValue={setSelectedValue}
+        inputValue={resolvedInputValue}
+        setInputValue={setInputValue}
+        open={resolvedOpen}
+        setOpen={setOpen}
+      >
+        {children}
+      </EngineCombobox.ComboboxProvider>
+    </PortalScopeProvider>
+  )
+}
+
+export interface ComboboxInputProps
+  extends Omit<ComponentPropsWithoutRef<'input'>, 'value' | 'defaultValue' | 'onChange'> {}
+
+export const ComboboxInput = forwardRef<HTMLInputElement, ComboboxInputProps>(
+  function ComboboxInput(props, ref) {
+    const capture = usePortalScopeCapture()
+    const mergedRef = useMemo(() => mergeRefs(ref, capture), [ref, capture])
+    return (
+      <EngineCombobox.Combobox
+        {...(props as unknown as EngineInputProps)}
+        ref={mergedRef}
+      />
+    )
+  },
+)
+
+export interface ComboboxContentProps extends ComponentPropsWithoutRef<'div'> {}
+
+export const ComboboxContent = forwardRef<HTMLDivElement, ComboboxContentProps>(
+  function ComboboxContent({ children, ...props }, ref) {
+    const scope = usePortalScope()
+    return (
+      <EngineCombobox.ComboboxPopover
+        portal
+        {...(props as unknown as EnginePopoverProps)}
+        {...portalScopeAttributes(scope)}
+        ref={ref}
+      >
+        {children}
+      </EngineCombobox.ComboboxPopover>
+    )
+  },
+)
+
+export interface ComboboxItemProps extends Omit<ComponentPropsWithoutRef<'div'>, 'value'> {
+  value: string
+}
+
+export const ComboboxItem = forwardRef<HTMLDivElement, ComboboxItemProps>(
+  function ComboboxItem(props, ref) {
+    return (
+      <EngineCombobox.ComboboxItem {...(props as unknown as EngineItemProps)} ref={ref} />
+    )
+  },
+)

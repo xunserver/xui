@@ -1,16 +1,27 @@
 'use client'
 
-import { forwardRef, type ComponentPropsWithoutRef, type ReactNode } from 'react'
+import { forwardRef, useMemo, type ComponentPropsWithoutRef, type ReactNode } from 'react'
+import { mergeRefs } from '../composition/merge-refs.js'
 import { usePortalContainer } from '../context/portal-container.js'
+import {
+  PortalScopeProvider,
+  portalScopeAttributes,
+  usePortalScope,
+  usePortalScopeCapture,
+  usePortalScopeState,
+} from '../context/portal-scope.js'
 import { EnginePopover } from '../engine/adapter.js'
 import { useOpenState } from '../state/use-open-state.js'
-import type { PositionAlign, PositionSide } from './position.js'
+
+export type FloatingSide = 'top' | 'right' | 'bottom' | 'left'
+export type FloatingAlign = 'start' | 'center' | 'end'
+
+export type FloatingDismissReason = 'escape-key' | 'outside-press' | 'focus-out'
 
 export interface FloatingOverlayProps {
   open?: boolean | undefined
   defaultOpen?: boolean | undefined
   onOpenChange?: ((open: boolean) => void) | undefined
-  modal?: boolean | undefined
   children?: ReactNode
 }
 
@@ -18,14 +29,16 @@ export function FloatingOverlay({
   open,
   defaultOpen,
   onOpenChange,
-  modal = false,
   children,
 }: FloatingOverlayProps) {
   const [resolvedOpen, setOpen] = useOpenState({ open, defaultOpen, onOpenChange })
+  const [scope, capture] = usePortalScopeState()
   return (
-    <EnginePopover.Root open={resolvedOpen} onOpenChange={setOpen} modal={modal}>
-      {children}
-    </EnginePopover.Root>
+    <PortalScopeProvider scope={scope} capture={capture}>
+      <EnginePopover.Root open={resolvedOpen} onOpenChange={setOpen}>
+        {children}
+      </EnginePopover.Root>
+    </PortalScopeProvider>
   )
 }
 
@@ -33,7 +46,9 @@ export const FloatingOverlayTrigger = forwardRef<
   HTMLButtonElement,
   ComponentPropsWithoutRef<'button'>
 >(function FloatingOverlayTrigger(props, ref) {
-  return <EnginePopover.Trigger {...props} ref={ref} />
+  const capture = usePortalScopeCapture()
+  const mergedRef = useMemo(() => mergeRefs(ref, capture), [ref, capture])
+  return <EnginePopover.Trigger {...props} ref={mergedRef} />
 })
 
 export const FloatingOverlayAnchor = forwardRef<
@@ -50,35 +65,40 @@ export interface FloatingOverlayPortalProps {
 
 export function FloatingOverlayPortal({ container, children }: FloatingOverlayPortalProps) {
   const contextContainer = usePortalContainer()
+  const scope = usePortalScope()
   return (
     <EnginePopover.Portal container={container === undefined ? contextContainer : container}>
-      {children}
+      <div {...portalScopeAttributes(scope)} style={{ display: 'contents' }}>
+        {children}
+      </div>
     </EnginePopover.Portal>
   )
 }
 
 export interface FloatingOverlayContentProps extends ComponentPropsWithoutRef<'div'> {
-  side?: PositionSide | undefined
+  side?: FloatingSide | undefined
   sideOffset?: number | undefined
-  align?: PositionAlign | undefined
+  align?: FloatingAlign | undefined
   alignOffset?: number | undefined
   arrowPadding?: number | undefined
-  avoidCollisions?: boolean | undefined
   collisionBoundary?: Element | null | Array<Element | null> | undefined
-  collisionPadding?: number | Partial<Record<PositionSide, number>> | undefined
+  collisionPadding?: number | Partial<Record<FloatingSide, number>> | undefined
   hideWhenDetached?: boolean | undefined
-  onEscapeKeyDown?: ((event: KeyboardEvent) => void) | undefined
-  onPointerDownOutside?: ((event: Event) => void) | undefined
-  onFocusOutside?: ((event: Event) => void) | undefined
-  onInteractOutside?: ((event: Event) => void) | undefined
-  onOpenAutoFocus?: ((event: Event) => void) | undefined
-  onCloseAutoFocus?: ((event: Event) => void) | undefined
+  onDismiss?: ((reason: FloatingDismissReason) => void) | undefined
   forceMount?: true | undefined
 }
 
 export const FloatingOverlayContent = forwardRef<HTMLDivElement, FloatingOverlayContentProps>(
-  function FloatingOverlayContent(props, ref) {
-    return <EnginePopover.Content {...props} ref={ref} />
+  function FloatingOverlayContent({ onDismiss, ...props }, ref) {
+    return (
+      <EnginePopover.Content
+        {...props}
+        ref={ref}
+        onEscapeKeyDown={() => onDismiss?.('escape-key')}
+        onPointerDownOutside={() => onDismiss?.('outside-press')}
+        onFocusOutside={() => onDismiss?.('focus-out')}
+      />
+    )
   },
 )
 

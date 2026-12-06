@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { Dialog } from '../../packages/react/src/dialog/dialog.tsx'
+import { Dialog } from '../../packages/react/src/dialog/index.ts'
 
 describe('Dialog public parts', () => {
   it('exposes exactly the documented shallow parts', () => {

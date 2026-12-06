@@ -73,6 +73,59 @@ describe('Button', () => {
     view.unmount()
   })
 
+  it('blocks activation for a disabled render target', () => {
+    const onClick = vi.fn()
+    const view = render(
+      createElement(
+        Button,
+        {
+          disabled: true,
+          render: createElement('a', { href: '/orders', onClick }),
+        },
+        'Orders',
+      ),
+    )
+    const link = view.container.querySelector('a')!
+    expect(link.getAttribute('aria-disabled')).toBe('true')
+    expect(link.hasAttribute('data-disabled')).toBe(true)
+    act(() => {
+      link.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }))
+    })
+    expect(onClick).not.toHaveBeenCalled()
+    view.unmount()
+  })
+
+  it('preserves consumer loading attributes and composes capture handlers', () => {
+    const onClickCapture = vi.fn()
+    const idle = render(
+      createElement(Button, {
+        'aria-busy': 'false',
+        'data-loading': 'external',
+        onClickCapture,
+      }),
+    )
+    const idleButton = idle.container.querySelector('button')!
+    expect(idleButton.getAttribute('aria-busy')).toBe('false')
+    expect(idleButton.getAttribute('data-loading')).toBe('external')
+    act(() => {
+      idleButton.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }))
+    })
+    expect(onClickCapture).toHaveBeenCalledTimes(1)
+    idle.unmount()
+
+    const busy = render(
+      createElement(Button, {
+        loading: true,
+        'aria-busy': 'false',
+        'data-loading': 'external',
+      }),
+    )
+    const busyButton = busy.container.querySelector('button')!
+    expect(busyButton.getAttribute('aria-busy')).toBe('true')
+    expect(busyButton.getAttribute('data-loading')).toBe('')
+    busy.unmount()
+  })
+
   it('composes with render and merges className, handlers, href, and ref', () => {
     const onClick = vi.fn()
     const ref = { current: null as HTMLAnchorElement | null }

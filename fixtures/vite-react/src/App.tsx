@@ -1,4 +1,4 @@
-import { Button } from '@xui/react'
+import { Button, Dialog, Popover } from '@xui/react'
 import { ComponentProbe } from './ComponentProbe.tsx'
 import { OverlayProbe } from './OverlayProbe.tsx'
 
@@ -15,6 +15,18 @@ export function App() {
         <Button data-testid="button-light" variant="primary">
           Light primary
         </Button>
+        <Popover.Root>
+          <Popover.Trigger data-testid="light-popover-trigger">Light popover</Popover.Trigger>
+          <Popover.Content aria-label="Light popover" data-testid="light-popover-content">
+            Light popover body
+          </Popover.Content>
+        </Popover.Root>
+        <Dialog.Root>
+          <Dialog.Trigger data-testid="light-dialog-trigger">Light dialog</Dialog.Trigger>
+          <Dialog.Content data-testid="light-dialog-content">
+            <Dialog.Title>Light dialog</Dialog.Title>
+          </Dialog.Content>
+        </Dialog.Root>
       </div>
       <div
         className="xui-layer-probe bg-xui-surface text-xui-foreground"

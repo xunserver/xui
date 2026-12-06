@@ -6,4 +6,15 @@ export {
   type PortalContainer,
   type PortalContainerProviderProps,
 } from './portal-container.js'
+export {
+  PortalScopeProvider,
+  portalScopeAttributes,
+  readPortalScope,
+  usePortalScope,
+  usePortalScopeCapture,
+  usePortalScopeState,
+  type PortalScope,
+  type PortalScopeContextValue,
+  type PortalScopeProviderProps,
+} from './portal-scope.js'
 export { ServicesProvider, useServices, type ServicesProviderProps, type StableServices } from './services.js'

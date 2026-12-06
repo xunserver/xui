@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { createElement } from 'react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { ToggleGroup } from '../../packages/react/src/toggle-group/toggle-group.tsx'
+import { ToggleGroup } from '../../packages/react/src/toggle-group/index.ts'
 import { click, render } from './test-helpers.tsx'
 
 afterEach(() => {

@@ -43,6 +43,26 @@ describe('IconButton', () => {
     view.unmount()
   })
 
+  it('blocks activation for a disabled render target', () => {
+    const onClick = vi.fn()
+    const view = render(
+      createElement(
+        IconButton,
+        {
+          label: 'Orders',
+          disabled: true,
+          render: createElement('a', { href: '#orders', onClick }),
+        },
+        '→',
+      ),
+    )
+    const link = view.container.querySelector('a')!
+    expect(link.getAttribute('aria-disabled')).toBe('true')
+    click(link)
+    expect(onClick).not.toHaveBeenCalled()
+    view.unmount()
+  })
+
   it('supports render composition', () => {
     const view = render(
       createElement(

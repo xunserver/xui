@@ -9,8 +9,9 @@ import { Button, Dialog, Field, Input, Popover } from '@xui/react'
 @import "@xui/react/styles.css";
 ```
 
-Applications import theme CSS separately from `@xui/theme`, and import XUI CSS
-before Tailwind:
+## Import order is part of the contract
+
+XUI CSS **must** be imported before Tailwind:
 
 ```css
 @import "@xui/theme/trading-dark.css";
@@ -21,7 +22,10 @@ before Tailwind:
 `styles.css` declares the cascade layer order
 (`theme`, `base`, `xui.tokens`, `xui.base`, `xui.components`) so Tailwind
 preflight sorts before XUI component defaults while Tailwind utilities
-override them.
+override them. If Tailwind's layer declaration is parsed first, XUI's
+statement appends the `xui.*` layers after `utilities` and utilities stop
+winning. `tests/browser/css-layer-order.spec.ts` records both behaviors.
+Build-time detection of a wrong order is planned for Phase 8.
 
 ## Components in Phase 3
 
@@ -88,6 +92,14 @@ and `required` / `disabled` / `invalid` propagation. It does **not** own value,
 dirty, touched, validation schema, or submit state. `Input` reads the Field
 context, so placing it inside `Field.Root` is enough.
 
+`Field.Root` owns the control id. Set `controlId` on `Field.Root` to customize
+it; `id` on `Field.Root` is the root element's native id. Controls inside
+`Field.Root` take the Field control id, so a control-level `id` does not break
+the label association. Description and error presence is derived from the
+direct children, so the first SSR paint already includes the correct
+`aria-describedby`. Wrap `Field.Description` and `Field.Error` as direct
+children, or pass `aria-describedby` explicitly if you compose them indirectly.
+
 `invalid` propagates through `aria-invalid` and `data-invalid`;
 `Field.Error` renders only while invalid. Browser `:invalid` is not used as the
 application's validation timing.
@@ -108,9 +120,17 @@ Documented state: `data-invalid`, `data-required`, `data-disabled`.
 </Popover.Root>
 ```
 
-`Popover` uses the internal portal, position, dismiss, presence, and focus
-adapters. Content is portaled automatically. Parts stay shallow and namespaced:
-`Root`, `Trigger`, `Content`, `Close`. Popover is not a Menu or a Tooltip.
+`Popover` uses the internal high-level floating adapter. Content is portaled
+automatically and inherits the nearest `data-xui-theme` / `data-xui-density`
+scope, so portaled content keeps the active theme. Parts stay shallow and
+namespaced: `Root`, `Trigger`, `Content`, `Close`. Popover is not a Menu or a
+Tooltip.
+
+`onDismiss(reason)` reports `'escape-key'`, `'outside-press'`, or `'focus-out'`
+in XUI vocabulary. Engine callback names such as `onEscapeKeyDown`,
+`onPointerDownOutside`, `onInteractOutside`, `onOpenAutoFocus`, and
+`onCloseAutoFocus` are not part of the public API. `side`, `sideOffset`,
+`align`, and `alignOffset` are the documented visual positioning props.
 
 Documented classes: `.xui-popover-trigger`, `.xui-popover-content`,
 `.xui-popover-close`.
@@ -141,8 +161,11 @@ Parts: `Root`, `Trigger`, `Content`, `Header`, `Body`, `Footer`, `Title`,
 `Description`, `Close`. `Title` is part of the accessibility contract and
 provides the dialog's accessible name. Focus trap/restore, Escape dismissal,
 outside press, scroll lock, and nested-layer behavior come from the internal
-modal adapter. `Dialog.Body` is the only scrolling region and does not seize
-scroll from an inner scroll container. Dialog does not manage form submission.
+high-level modal adapter. Dialog is always a modal task surface: it does not
+expose a `modal` prop, and `Dialog.Content` sets `aria-modal="true"`. Portaled
+content inherits the nearest theme scope. `Dialog.Body` is the only scrolling
+region and does not seize scroll from an inner scroll container. Dialog does
+not manage form submission.
 
 Documented classes: `.xui-dialog-overlay`, `.xui-dialog-content`,
 `.xui-dialog-header`, `.xui-dialog-body`, `.xui-dialog-footer`,
@@ -150,17 +173,179 @@ Documented classes: `.xui-dialog-overlay`, `.xui-dialog-content`,
 Documented state: `data-state`.
 Component variable: `--dialog-bg`.
 
+## Phase 4 components
+
+Phase 4 adds actions, text controls, choice controls, and the select family.
+Every export has an explicit subpath (`@xui/react/<name>`).
+
+### IconButton and ButtonGroup
+
+```tsx
+<IconButton label="Close panel">×</IconButton>
+<ButtonGroup orientation="horizontal">
+  <Button>One</Button>
+  <Button>Two</Button>
+</ButtonGroup>
+```
+
+`IconButton` keeps the Button variant/size/loading/render contract and requires
+an accessible `label`. `ButtonGroup` is a visual `role="group"` wrapper and
+owns no value or selection state.
+
+Documented classes: `.xui-icon-button`, `.xui-button-group`.
+Documented state: `data-variant`, `data-size`, `data-loading`, `data-disabled`,
+`aria-busy`, `data-orientation`.
+
+### Toggle and ToggleGroup
+
+```tsx
+<Toggle pressed={bold} onPressedChange={setBold}>Bold</Toggle>
+<ToggleGroup.Root type="single" defaultValue="left" onValueChange={setAlign}>
+  <ToggleGroup.Item value="left">Left</ToggleGroup.Item>
+  <ToggleGroup.Item value="center">Center</ToggleGroup.Item>
+</ToggleGroup.Root>
+```
+
+`Toggle` uses `pressed` / `defaultPressed` / `onPressedChange`, never
+`checked`. `ToggleGroup` owns a group `value` (`string` for `type="single"`,
+`string[]` for `type="multiple"`). Single-mode items expose radio semantics;
+multiple-mode items expose `aria-pressed`.
+
+Documented classes: `.xui-toggle`, `.xui-toggle-group`,
+`.xui-toggle-group-item`.
+Documented state: `aria-pressed`, `data-state`, `data-variant`, `data-size`,
+`data-orientation`, `data-disabled`.
+
+### InputGroup, Textarea, NumberField
+
+```tsx
+<Field.Root>
+  <Field.Label>Notional</Field.Label>
+  <InputGroup.Root>
+    <InputGroup.Prefix>$</InputGroup.Prefix>
+    <Input name="notional" />
+    <InputGroup.Suffix>USD</InputGroup.Suffix>
+  </InputGroup.Root>
+</Field.Root>
+
+<Textarea name="notes" rows={4} />
+<NumberField name="quantity" min={0} max={100} step={1} />
+```
+
+`InputGroup` is purely visual (`Root`, `Prefix`, `Suffix`, `Addon`, `Action`)
+and never owns a value. `Textarea` is a native `<textarea>`.
+`NumberField` is a native numeric `<input type="number">` with tabular-nums;
+it is not `PriceInput` and does not parse, format, or own a numeric model. All
+three compose with `Field` and keep native React `onChange(event)`.
+
+Documented classes: `.xui-input-group`, `.xui-input-group-prefix`,
+`.xui-input-group-suffix`, `.xui-input-group-addon`,
+`.xui-input-group-action`, `.xui-textarea`, `.xui-number-field`.
+Documented state: `data-invalid`, `data-disabled`.
+
+### Checkbox, Switch, RadioGroup, Radio
+
+```tsx
+<Checkbox defaultChecked="indeterminate" onCheckedChange={setState} />
+<Switch checked={live} onCheckedChange={setLive} />
+<RadioGroup value={plan} onValueChange={setPlan}>
+  <Radio value="free">Free</Radio>
+  <Radio value="pro">Pro</Radio>
+</RadioGroup>
+```
+
+`Checkbox` is tri-state: `checked`, `unchecked`, `indeterminate`.
+`Switch` is persistent ON/OFF and has no indeterminate state.
+`RadioGroup` owns the string `value` / `defaultValue` / `onValueChange`; `Radio`
+is a group item. These are engine-backed and expose no engine types.
+
+Documented classes: `.xui-checkbox`, `.xui-checkbox-indicator`, `.xui-switch`,
+`.xui-switch-thumb`, `.xui-radio-group`, `.xui-radio`,
+`.xui-radio-indicator`.
+Documented state: `data-state`, `data-invalid`, `data-disabled`,
+`data-orientation`.
+
+### NativeSelect, Select, Combobox
+
+The family is split; these are three different components.
+
+```tsx
+<NativeSelect name="side" onChange={(event) => setSide(event.target.value)}>
+  <option value="buy">Buy</option>
+  <option value="sell">Sell</option>
+</NativeSelect>
+
+<Select.Root value={symbol} onValueChange={setSymbol} open={open} onOpenChange={setOpen}>
+  <Select.Trigger aria-label="Symbol">
+    <Select.Value placeholder="Choose a symbol" />
+  </Select.Trigger>
+  <Select.Content>
+    <Select.Item value="aapl" textValue="Apple">Apple</Select.Item>
+  </Select.Content>
+</Select.Root>
+
+<Combobox.Root
+  value={instrument}
+  onValueChange={setInstrument}
+  inputValue={query}
+  onInputValueChange={setQuery}
+  open={open}
+  onOpenChange={setOpen}
+>
+  <Combobox.Input aria-label="Instrument" />
+  <Combobox.Content>
+    <Combobox.Item value="aapl">Apple</Combobox.Item>
+  </Combobox.Content>
+</Combobox.Root>
+```
+
+- `NativeSelect` is the native `<select>` with native React `onChange`.
+- `Select` owns `value` plus `open`; item identity is `value` / `textValue` /
+  `children`. Typeahead is supported. It is **not** a search input and has no
+  `searchable` prop.
+- `Combobox` owns a selected `value`, an `inputValue`, and `open` separately.
+  Filtering policy and async fetching are application-owned. The content owns
+  collection scroll (§34). It is not `<Select searchable />`.
+- Select and Combobox content are portaled and inherit the nearest
+  `data-xui-theme` / `data-xui-density` scope.
+
+Documented classes: `.xui-native-select`, `.xui-select-trigger`,
+`.xui-select-value`, `.xui-select-content`, `.xui-select-item`,
+`.xui-combobox-input`, `.xui-combobox-content`, `.xui-combobox-item`.
+Documented state: `data-state`, `data-placeholder`, `data-invalid`,
+`data-disabled`.
+Component variables: `--native-select-*`, `--select-*`, `--combobox-*`.
+
 ## Client boundaries
 
-`Button`, `Input`, `Field`, `Popover`, and `Dialog` carry their own
-`'use client'` directive. Importing them from a Server Component does not
-require the consumer to add `'use client'` to repair packaging. `VisuallyHidden`
-stays server-compatible.
+`Button`, `IconButton`, `Input`, `Textarea`, `NumberField`, `NativeSelect`,
+`Field`, `Popover`, `Dialog`, `Toggle`, `ToggleGroup`, `Checkbox`, `Switch`,
+`RadioGroup`, `Select`, and `Combobox` carry their own `'use client'`
+directive. Importing them from a Server Component does not require the consumer
+to add `'use client'` to repair packaging. `VisuallyHidden`, `ButtonGroup`, and
+`InputGroup` stay server-compatible.
 
-Namespaced compound objects such as `Field.Root` and `Dialog.Root` must be
-rendered inside a Client Component; a Server Component can import the module
-and pass it to a client demo, but cannot dereference the namespace object
-itself.
+Namespaced compound objects (`Field`, `Popover`, `Dialog`, `ToggleGroup`,
+`Select`, `Combobox`) are constructed in their server-safe `index.ts` modules
+from parts exported by the client modules. A Server Component can therefore
+dereference `Field.Root` and render it directly; the parts themselves remain
+client components.
+
+```tsx
+// app/page.tsx (Server Component)
+import { Field, Input } from '@xui/react'
+
+export default function Page() {
+  return (
+    <Field.Root invalid>
+      <Field.Label>Email</Field.Label>
+      <Input name="email" />
+      <Field.Description>We never share it.</Field.Description>
+      <Field.Error>Enter a valid email.</Field.Error>
+    </Field.Root>
+  )
+}
+```
 
 ## Internal boundary
 
@@ -178,6 +363,10 @@ module is re-exported from `@xui/react`.
 - The behavior engine is an implementation dependency of `@xui/react`, not a
   peer dependency. Engine packages, types, CSS variables, data attributes, and
   instances are not part of the public contract.
+- Overlays use the engine's high-level Popover and Dialog through the internal
+  `floating.tsx` and `modal.tsx` adapters (ADR `PRIM-002`). XUI does not
+  maintain a parallel low-level Portal/Position/Focus/Dismiss/Layer/Presence/
+  ScrollLock layer; unused low-level wrappers were removed.
 - Interactive modules carry `'use client'` themselves. No module touches
   `window`, `document`, `localStorage`, `ResizeObserver`, or global listeners at
   module top level.

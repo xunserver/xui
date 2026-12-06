@@ -6,9 +6,9 @@
 
 **Architecture:** Every public component owns one folder under `packages/react/src/<component>/` plus an explicit subpath export. Presentational actions (`IconButton`, `ButtonGroup`, `Toggle`, `ToggleGroup`) reuse the Phase 3 button visual contract. Text controls (`Textarea`, `NumberField`, `InputGroup`, `NativeSelect`) stay native-first and read the existing `Field` context. Choice controls (`Checkbox`, `RadioGroup`/`Radio`, `Switch`, `Toggle`, `ToggleGroup`) and the custom select family (`Select`, `Combobox`) delegate focus movement, typeahead, menu/select keyboard behavior, outside press, Escape dismissal, and collision positioning to the behavior engine behind `internal/engine/adapter.ts` and thin internal adapters under `internal/controls/`. `Select` is built on Radix Select; `Combobox` is built on Ariakit, because Radix has no combobox primitive. Public modules never import an engine package directly.
 
-**Tech Stack:** React 19.1, TypeScript 5.9 (`NodeNext`, strict, `exactOptionalPropertyTypes`), pnpm 11.25, Node >= 22.13, Vitest 3.2.4 + jsdom 31.0.1, Playwright 1.55.0, Vite 7.1.12, Next.js 15.5.25. Engines: existing Radix 1.x packages from ADR `PRIM-001`; new pinned Radix packages for Checkbox/RadioGroup/Switch/Select/Toggle/ToggleGroup; Ariakit React for Combobox per ADR `PRIM-002`.
+**Tech Stack:** React 19.1, TypeScript 5.9 (`NodeNext`, strict, `exactOptionalPropertyTypes`), pnpm 11.25, Node >= 22.13, Vitest 3.2.4 + jsdom 31.0.1, Playwright 1.55.0, Vite 7.1.12, Next.js 15.5.25. Engines: existing Radix 1.x packages from ADR `PRIM-001`; new pinned Radix packages for Checkbox/RadioGroup/Switch/Select/Toggle/ToggleGroup; Ariakit React for Combobox per ADR `PRIM-003`; high-level overlay integration per ADR `PRIM-002`.
 
-**Spec:** `docs/architecture.md` §§2, 8.2–8.3, 9.1–9.3, 10–18, 22, 34, 45–57, 62 Phase 4; scope `docs/superpowers/plans/2026-09-16-phase-4-form-and-choice-controls.md`; phase index `docs/superpowers/plans/2026-09-16-xui-v1-phase-index.md`; ADRs `PRIM-001`, `PRIM-002`, `DS-001`.
+**Spec:** `docs/architecture.md` §§2, 8.2–8.3, 9.1–9.3, 10–18, 22, 34, 45–57, 62 Phase 4; scope `docs/superpowers/plans/2026-09-16-phase-4-form-and-choice-controls.md`; phase index `docs/superpowers/plans/2026-09-16-xui-v1-phase-index.md`; ADRs `PRIM-001`, `PRIM-002`, `PRIM-003`, `DS-001`.
 
 ## Global Constraints
 
@@ -64,7 +64,7 @@ The Phase 2 adapter (ADR `PRIM-001`) already pins Radix for overlays. Phase 4 ex
 
 `IconButton`, `ButtonGroup`, `InputGroup`, `Textarea`, `NumberField`, and `NativeSelect` are not engine-backed; they are native or purely visual. `Toggle`/`ToggleGroup` use the engine even though the Phase 4 scope did not list them as engine-backed, because roving focus is explicitly forbidden in XUI-owned code (§9.2) and Radix models the required `pressed` API exactly.
 
-Decision record: `docs/adr/PRIM-002-combobox-behavior-engine.md`.
+Decision record: `docs/adr/PRIM-003-combobox-behavior-engine.md`.
 
 ## Public Contract Decisions
 
@@ -181,7 +181,7 @@ xui/
 │  ├─ no-tailwind/src/ComponentProbe.tsx                # MODIFY: same
 │  ├─ company-theme/src/ComponentProbe.tsx              # MODIFY: same
 │  └─ next-rsc/app/ComponentProbe.tsx                   # MODIFY: same ('use client')
-├─ docs/adr/PRIM-002-combobox-behavior-engine.md        # CREATE
+├─ docs/adr/PRIM-003-combobox-behavior-engine.md        # CREATE
 ├─ docs/superpowers/plans/2026-09-16-xui-v1-phase-index.md # MODIFY: plan link
 └─ .changeset/phase-4-form-and-choice-controls.md       # CREATE
 ```
@@ -198,7 +198,7 @@ Implementation order is sequential. The slices share `packages/react/package.jso
 - Modify: `packages/react/src/internal/index.ts`
 - Modify: `tests/architecture/internal-contract.test.ts`
 - Modify: `tests/architecture/public-surface.test.ts`
-- Create: `docs/adr/PRIM-002-combobox-behavior-engine.md`
+- Create: `docs/adr/PRIM-003-combobox-behavior-engine.md`
 
 **Interfaces:**
 - Adds engine namespaces consumed only by `internal/controls/*`:
@@ -275,10 +275,10 @@ export * from './controls/index.js'
 
 - [ ] **Step 4: Record the Combobox engine decision**
 
-Create `docs/adr/PRIM-002-combobox-behavior-engine.md`:
+Create `docs/adr/PRIM-003-combobox-behavior-engine.md`:
 
 ```md
-# PRIM-002: Combobox Behavior Engine
+# PRIM-003: Combobox Behavior Engine
 
 - **Status:** Accepted
 - **Date:** 2026-12-06
@@ -336,7 +336,7 @@ Expected: PASS. Ariakit is imported only by the adapter.
 - [ ] **Step 6: Commit**
 
 ```bash
-git add packages/react/package.json pnpm-lock.yaml packages/react/src/internal/engine/adapter.ts packages/react/src/internal/index.ts tests/architecture/internal-contract.test.ts tests/architecture/public-surface.test.ts docs/adr/PRIM-002-combobox-behavior-engine.md
+git add packages/react/package.json pnpm-lock.yaml packages/react/src/internal/engine/adapter.ts packages/react/src/internal/index.ts tests/architecture/internal-contract.test.ts tests/architecture/public-surface.test.ts docs/adr/PRIM-003-combobox-behavior-engine.md
 git -c user.name='xunserver' -c user.email='16137311+xunserver@users.noreply.github.com' commit -m "chore: add Phase 4 engines behind the adapter" -m "Co-Authored-By: Claude Code <noreply@anthropic.com>"
 ```
 
@@ -782,7 +782,7 @@ README: document every Phase 4 component, its parts, subpath, class names, state
 - `Combobox` has separate selected value, input value, and open state; filtering/async are application-owned; content owns collection scroll.
 - `Checkbox` is tri-state; `Switch` is ON/OFF; `Toggle` uses `pressed`; `RadioGroup` owns its string value.
 - `InputGroup` is visual only. `NumberField` is generic numeric, not `PriceInput`.
-- Engine decision link to `PRIM-002`.
+- Engine decision link to `PRIM-003`.
 
 Phase index: change the Phase 4 row's implementation-plan cell from `not written` to this plan, and add it to the next-action list.
 
@@ -867,7 +867,7 @@ gh pr create --base main --head xui/phase-4-form-choice-controls \
 The PR body must include:
 
 - The Phase 4 Definition-of-Done checklist, each line tied to a test or command.
-- The Combobox engine decision and a link to `docs/adr/PRIM-002-combobox-behavior-engine.md`.
+- The Combobox engine decision and a link to `docs/adr/PRIM-003-combobox-behavior-engine.md`.
 - Every command run with its result.
 - Deferred items and why.
 

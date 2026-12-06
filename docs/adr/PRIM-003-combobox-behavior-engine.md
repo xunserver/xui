@@ -1,9 +1,9 @@
-# PRIM-002: Combobox Behavior Engine
+# PRIM-003: Combobox Behavior Engine
 
 - **Status:** Accepted
 - **Date:** 2026-12-06
 - **Phase:** 4 (Form and Choice Controls)
-- **Extends:** PRIM-001 (Radix UI for overlays and selection primitives)
+- **Extends:** PRIM-001 (Radix UI engine), PRIM-002 (high-level overlay integration)
 
 ## Context
 

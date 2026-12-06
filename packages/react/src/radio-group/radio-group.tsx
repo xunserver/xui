@@ -16,7 +16,6 @@ export interface RadioGroupProps
   defaultValue?: string | undefined
   onValueChange?: ((value: string) => void) | undefined
   orientation?: RadioGroupOrientation | undefined
-  loop?: boolean | undefined
   dir?: 'ltr' | 'rtl' | undefined
   required?: boolean | undefined
   disabled?: boolean | undefined

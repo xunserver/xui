@@ -1,6 +1,6 @@
 # PRIM-001: Behavior Engine
 
-- **Status:** Accepted
+- **Status:** Accepted; low-level overlay strategy superseded by PRIM-002
 - **Date:** 2026-12-06
 - **Phase:** 2 (Internal Infrastructure)
 - **Supersedes:** none
@@ -41,6 +41,8 @@ Mapping to §19:
 | Modal integration | `@radix-ui/react-dialog` | `overlay/modal.tsx` |
 | Floating integration | `@radix-ui/react-popover` | `overlay/floating.tsx` |
 | Direction context | `@radix-ui/react-direction` | `context/direction.tsx` |
+
+**Superseded detail (PRIM-002):** the low-level Portal/Position/Focus/Dismiss/Layer/Presence/ScrollLock wrappers are not a production base. Phase 3 and later overlays consume the engine's high-level Popover and Dialog through `overlay/floating.tsx` and `overlay/modal.tsx`. The unused low-level wrappers were removed.
 
 ## Alternatives considered
 

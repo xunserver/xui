@@ -56,6 +56,33 @@ describe('@xui/react', () => {
       types: './dist/popover/index.d.ts',
       import: './dist/popover/index.js',
     })
+    for (const subpath of [
+      'button-group',
+      'checkbox',
+      'combobox',
+      'icon-button',
+      'input-group',
+      'native-select',
+      'number-field',
+      'radio-group',
+      'select',
+      'switch',
+      'textarea',
+      'toggle',
+      'toggle-group',
+    ]) {
+      expect(pkg.exports[`./${subpath}`]).toEqual({
+        types: `./dist/${subpath}/index.d.ts`,
+        import: `./dist/${subpath}/index.js`,
+      })
+    }
+    expect(pkg.dependencies?.['@radix-ui/react-checkbox']).toBe('1.4.2')
+    expect(pkg.dependencies?.['@radix-ui/react-radio-group']).toBe('1.5.2')
+    expect(pkg.dependencies?.['@radix-ui/react-select']).toBe('2.4.2')
+    expect(pkg.dependencies?.['@radix-ui/react-switch']).toBe('1.4.2')
+    expect(pkg.dependencies?.['@radix-ui/react-toggle']).toBe('1.2.2')
+    expect(pkg.dependencies?.['@radix-ui/react-toggle-group']).toBe('1.2.2')
+    expect(pkg.dependencies?.['@ariakit/react']).toBe('0.4.44')
     expect(pkg.exports['./dist/internal/*']).toBeUndefined()
     expect(pkg.files).toEqual(expect.arrayContaining(['dist', 'README.md']))
   })

@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { act, createElement } from 'react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Field } from '../../packages/react/src/field/field.tsx'
+import { Field } from '../../packages/react/src/field/index.ts'
 import { Textarea } from '../../packages/react/src/textarea/textarea.tsx'
 import { render } from './test-helpers.tsx'
 

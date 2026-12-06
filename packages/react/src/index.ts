@@ -2,6 +2,13 @@ export { Button, type ButtonProps, type ButtonSize, type ButtonVariant } from '.
 export { ButtonGroup, type ButtonGroupOrientation, type ButtonGroupProps } from './button-group/index.js'
 export { Checkbox, type CheckboxProps, type CheckboxState } from './checkbox/index.js'
 export {
+  Combobox,
+  type ComboboxContentProps,
+  type ComboboxInputProps,
+  type ComboboxItemProps,
+  type ComboboxRootProps,
+} from './combobox/index.js'
+export {
   Dialog,
   type DialogBodyProps,
   type DialogCloseProps,
@@ -28,12 +35,14 @@ export {
   type IconButtonSize,
   type IconButtonVariant,
 } from './icon-button/index.js'
+export { NativeSelect, type NativeSelectProps } from './native-select/index.js'
 export { NumberField, type NumberFieldProps } from './number-field/index.js'
 export {
   Popover,
   type PopoverAlign,
   type PopoverCloseProps,
   type PopoverContentProps,
+  type PopoverDismissReason,
   type PopoverRootProps,
   type PopoverSide,
   type PopoverTriggerProps,
@@ -45,6 +54,16 @@ export {
   type RadioGroupProps,
   type RadioProps,
 } from './radio-group/index.js'
+export {
+  Select,
+  type SelectAlign,
+  type SelectContentProps,
+  type SelectItemProps,
+  type SelectRootProps,
+  type SelectSide,
+  type SelectTriggerProps,
+  type SelectValueProps,
+} from './select/index.js'
 export { Switch, type SwitchProps } from './switch/index.js'
 export { Textarea, type TextareaProps } from './textarea/index.js'
 export { Toggle, type ToggleProps, type ToggleSize, type ToggleVariant } from './toggle/index.js'

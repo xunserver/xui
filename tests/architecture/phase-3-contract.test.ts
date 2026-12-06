@@ -74,6 +74,24 @@ describe('Phase 3 public components', () => {
     }
   })
 
+  it('constructs compound namespaces in server-safe index modules', () => {
+    const root = path.join(repoRoot(), 'packages/react/src')
+    const firstLine = (relative: string) =>
+      readFileSync(path.join(root, relative), 'utf8').split('\n')[0]?.trim()
+    const namespaces = [
+      { name: 'Field', dir: 'field' },
+      { name: 'Popover', dir: 'popover' },
+      { name: 'Dialog', dir: 'dialog' },
+    ]
+    for (const entry of namespaces) {
+      expect(firstLine(`${entry.dir}/index.ts`), entry.dir).not.toBe("'use client'")
+      expect(
+        readRepoText(`packages/react/src/${entry.dir}/${entry.dir}.tsx`),
+        entry.dir,
+      ).not.toContain(`export const ${entry.name} = {`)
+    }
+  })
+
   it('documents the structural classes, state attributes, and component-local variables', () => {
     const css = readRepoText('packages/react/src/styles.css')
     for (const marker of [
@@ -100,5 +118,9 @@ describe('Phase 3 public components', () => {
     expect(css).not.toContain(':invalid')
     expect(css).not.toMatch(/--radix-/)
     expect(css).not.toMatch(/--floating-ui-/)
+    expect(css).toContain(':active')
+    expect(css).toContain('font-variant-numeric: tabular-nums')
+    expect(css).toContain('--dialog-overlay-bg')
+    expect(css).not.toContain('rgb(0 0 0 / 0.5)')
   })
 })

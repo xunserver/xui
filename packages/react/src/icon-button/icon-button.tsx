@@ -6,6 +6,7 @@ import {
   type KeyboardEvent,
   type MouseEvent,
   type ReactElement,
+  type Ref,
 } from 'react'
 import { composeRender } from '../internal/composition/render.js'
 import type { ButtonSize, ButtonVariant } from '../button/button.js'
@@ -15,6 +16,7 @@ export interface IconButtonProps extends Omit<ComponentPropsWithoutRef<'button'>
   variant?: ButtonVariant | undefined
   size?: ButtonSize | undefined
   loading?: boolean | undefined
+  'data-loading'?: string | undefined
   render?: ReactElement<Record<string, unknown>> | undefined
 }
 
@@ -22,7 +24,7 @@ function joinClassNames(...values: Array<string | undefined>): string {
   return values.filter((value): value is string => Boolean(value)).join(' ')
 }
 
-export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(function IconButton(
+export const IconButton = forwardRef<HTMLElement, IconButtonProps>(function IconButton(
   {
     label,
     variant = 'secondary',
@@ -33,12 +35,16 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(functio
     type = 'button',
     className,
     'aria-label': ariaLabel,
+    'aria-busy': ariaBusy,
+    'data-loading': dataLoading,
     onClickCapture,
     onKeyDown,
     ...rest
   },
   ref,
 ) {
+  const blocked = loading || (render !== undefined && disabled)
+
   const ownProps: Record<string, unknown> = {
     ...rest,
     'aria-label': ariaLabel ?? label,
@@ -46,16 +52,18 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(functio
     'data-variant': variant,
     'data-size': size,
     'data-disabled': disabled ? '' : undefined,
-    'data-loading': loading ? '' : undefined,
-    'aria-busy': loading ? true : undefined,
-    onClickCapture: loading
-      ? (event: MouseEvent<HTMLElement>) => {
-          event.preventDefault()
-          event.stopPropagation()
-        }
-      : onClickCapture,
+    'data-loading': loading ? '' : dataLoading,
+    'aria-busy': loading ? true : ariaBusy,
+    onClickCapture: (event: MouseEvent<HTMLElement>) => {
+      if (blocked) {
+        event.preventDefault()
+        event.stopPropagation()
+        return
+      }
+      onClickCapture?.(event as MouseEvent<HTMLButtonElement>)
+    },
     onKeyDown: (event: KeyboardEvent<HTMLElement>) => {
-      if (loading && (event.key === 'Enter' || event.key === ' ')) {
+      if (blocked && (event.key === 'Enter' || event.key === ' ')) {
         event.preventDefault()
         event.stopPropagation()
         return
@@ -67,7 +75,12 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(functio
   if (render === undefined) {
     ownProps.type = type
     ownProps.disabled = disabled
-    return <button {...(ownProps as ComponentPropsWithoutRef<'button'>)} ref={ref} />
+    return (
+      <button
+        {...(ownProps as ComponentPropsWithoutRef<'button'>)}
+        ref={ref as Ref<HTMLButtonElement>}
+      />
+    )
   }
 
   if (disabled) ownProps['aria-disabled'] = true

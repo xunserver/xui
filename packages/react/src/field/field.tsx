@@ -1,13 +1,13 @@
 'use client'
 
 import {
+  Children,
   forwardRef,
-  useCallback,
-  useEffect,
+  isValidElement,
   useId,
   useMemo,
-  useState,
   type ComponentPropsWithoutRef,
+  type ReactNode,
 } from 'react'
 import { FieldContext, useFieldPart, type FieldContextValue } from './field-context.js'
 
@@ -15,11 +15,17 @@ function joinClassNames(...values: Array<string | undefined>): string {
   return values.filter((value): value is string => Boolean(value)).join(' ')
 }
 
+function containsType(children: ReactNode, type: unknown): boolean {
+  return Children.toArray(children).some(
+    (child) => isValidElement(child) && child.type === type,
+  )
+}
+
 export interface FieldRootProps extends ComponentPropsWithoutRef<'div'> {
   invalid?: boolean | undefined
   required?: boolean | undefined
   disabled?: boolean | undefined
-  id?: string | undefined
+  controlId?: string | undefined
 }
 
 export const FieldRoot = forwardRef<HTMLDivElement, FieldRootProps>(function FieldRoot(
@@ -27,7 +33,7 @@ export const FieldRoot = forwardRef<HTMLDivElement, FieldRootProps>(function Fie
     invalid = false,
     required = false,
     disabled = false,
-    id,
+    controlId,
     className,
     children,
     ...props
@@ -35,20 +41,19 @@ export const FieldRoot = forwardRef<HTMLDivElement, FieldRootProps>(function Fie
   ref,
 ) {
   const reactId = useId()
-  const controlId = id ?? `${reactId}-control`
+  const resolvedControlId = controlId ?? `${reactId}-control`
   const labelId = `${reactId}-label`
   const descriptionId = `${reactId}-description`
   const errorId = `${reactId}-error`
 
-  const [hasDescription, setHasDescription] = useState(false)
-  const registerDescription = useCallback(() => {
-    setHasDescription(true)
-    return () => setHasDescription(false)
-  }, [])
+  // Presence is part of the rendered tree, not client registration, so the
+  // first SSR paint already carries the correct aria-describedby value.
+  const hasDescription = containsType(children, FieldDescription)
+  const hasError = containsType(children, FieldError)
 
   const value = useMemo<FieldContextValue>(
     () => ({
-      controlId,
+      controlId: resolvedControlId,
       labelId,
       descriptionId,
       errorId,
@@ -56,10 +61,10 @@ export const FieldRoot = forwardRef<HTMLDivElement, FieldRootProps>(function Fie
       required,
       disabled,
       hasDescription,
-      registerDescription,
+      hasError,
     }),
     [
-      controlId,
+      resolvedControlId,
       labelId,
       descriptionId,
       errorId,
@@ -67,7 +72,7 @@ export const FieldRoot = forwardRef<HTMLDivElement, FieldRootProps>(function Fie
       required,
       disabled,
       hasDescription,
-      registerDescription,
+      hasError,
     ],
   )
 
@@ -113,7 +118,6 @@ export interface FieldDescriptionProps extends ComponentPropsWithoutRef<'div'> {
 export const FieldDescription = forwardRef<HTMLDivElement, FieldDescriptionProps>(
   function FieldDescription({ className, id, children, ...props }, ref) {
     const field = useFieldPart('Field.Description')
-    useEffect(() => field.registerDescription(), [field.registerDescription])
     return (
       <div
         {...props}
@@ -147,10 +151,3 @@ export const FieldError = forwardRef<HTMLDivElement, FieldErrorProps>(function F
     </div>
   )
 })
-
-export const Field = {
-  Root: FieldRoot,
-  Label: FieldLabel,
-  Description: FieldDescription,
-  Error: FieldError,
-}

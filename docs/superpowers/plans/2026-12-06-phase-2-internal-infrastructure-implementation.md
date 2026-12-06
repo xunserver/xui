@@ -1,5 +1,7 @@
 # Phase 2 Internal Infrastructure Implementation Plan
 
+> **Superseded detail (ADR `PRIM-002`):** the low-level overlay wrapper mapping below is historical. Phase 3 and later overlays use the engine's high-level Popover and Dialog through `internal/overlay/floating.tsx` and `internal/overlay/modal.tsx`. The unused low-level wrappers (`portal.tsx`, `position.tsx`, `focus.tsx`, `dismiss.tsx`, `layer.tsx`, `presence.tsx`, `scroll-lock.tsx`) were removed because they had no production call site. Engine imports still live only in `internal/engine/adapter.ts`.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Put the XUI composition mechanism, prop/ref/event merging, controlled-state helpers, React Context topics, and the §19 shared overlay infrastructure inside `@xui/react` as **unpublished** internals, behind one replaceable behavior-engine adapter, while publishing only `VisuallyHidden`.

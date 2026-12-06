@@ -1,8 +1,42 @@
 import { useState } from 'react'
-import { Button, Dialog, Field, Input, Popover } from '@xui/react'
+import {
+  Button,
+  ButtonGroup,
+  Checkbox,
+  Combobox,
+  Dialog,
+  Field,
+  IconButton,
+  Input,
+  InputGroup,
+  NativeSelect,
+  NumberField,
+  Popover,
+  Radio,
+  RadioGroup,
+  Select,
+  Switch,
+  Textarea,
+  Toggle,
+  ToggleGroup,
+} from '@xui/react'
+
+const instruments = [
+  { value: 'aapl', label: 'Apple' },
+  { value: 'msft', label: 'Microsoft' },
+  { value: 'nvda', label: 'NVIDIA' },
+]
 
 export function ComponentProbe() {
   const [clicks, setClicks] = useState(0)
+  const [symbol, setSymbol] = useState('aapl')
+  const [selectOpen, setSelectOpen] = useState(false)
+  const [selectedInstrument, setSelectedInstrument] = useState('')
+  const [instrumentQuery, setInstrumentQuery] = useState('')
+  const [comboboxOpen, setComboboxOpen] = useState(false)
+  const filteredInstruments = instruments.filter((instrument) =>
+    instrument.label.toLowerCase().includes(instrumentQuery.toLowerCase()),
+  )
 
   return (
     <section aria-label="component probe">
@@ -70,6 +104,117 @@ export function ComponentProbe() {
           </Dialog.Footer>
         </Dialog.Content>
       </Dialog.Root>
+
+      <section aria-label="phase 4 controls">
+        <div>
+          <IconButton data-testid="icon-button" label="Close panel">
+            ×
+          </IconButton>
+          <ButtonGroup data-testid="button-group">
+            <Button>One</Button>
+            <Button>Two</Button>
+          </ButtonGroup>
+          <Toggle data-testid="toggle" defaultPressed>
+            Bold
+          </Toggle>
+          <ToggleGroup.Root
+            type="single"
+            defaultValue="left"
+            aria-label="Alignment"
+            data-testid="toggle-group"
+          >
+            <ToggleGroup.Item data-testid="toggle-group-left" value="left">
+              Left
+            </ToggleGroup.Item>
+            <ToggleGroup.Item data-testid="toggle-group-center" value="center">
+              Center
+            </ToggleGroup.Item>
+          </ToggleGroup.Root>
+        </div>
+
+        <Field.Root data-testid="phase4-field">
+          <Field.Label>Notional</Field.Label>
+          <InputGroup.Root>
+            <InputGroup.Prefix>$</InputGroup.Prefix>
+            <Input data-testid="input-group-input" name="notional" defaultValue="1000" />
+            <InputGroup.Suffix>USD</InputGroup.Suffix>
+          </InputGroup.Root>
+          <Field.Description>Composed notional</Field.Description>
+        </Field.Root>
+        <Textarea data-testid="textarea" aria-label="Notes" defaultValue="Desk note" />
+        <NumberField
+          data-testid="number-field"
+          aria-label="Quantity"
+          defaultValue="5"
+          min={0}
+          step={1}
+        />
+
+        <Checkbox data-testid="checkbox" aria-label="Hedged" defaultChecked="indeterminate" />
+        <Switch data-testid="switch" aria-label="Live updates" defaultChecked />
+        <RadioGroup data-testid="radio-group" aria-label="Plan" defaultValue="free">
+          <Radio data-testid="radio-free" value="free">
+            Free
+          </Radio>
+          <Radio data-testid="radio-pro" value="pro">
+            Pro
+          </Radio>
+        </RadioGroup>
+
+        <NativeSelect data-testid="native-select" aria-label="Side" defaultValue="buy">
+          <option value="buy">Buy</option>
+          <option value="sell">Sell</option>
+        </NativeSelect>
+
+        <Select.Root
+          value={symbol}
+          onValueChange={setSymbol}
+          open={selectOpen}
+          onOpenChange={setSelectOpen}
+        >
+          <Select.Trigger data-testid="select-trigger" aria-label="Symbol">
+            <Select.Value placeholder="Choose a symbol" />
+          </Select.Trigger>
+          <Select.Content data-testid="select-content">
+            <Select.Item value="aapl" textValue="Apple">
+              Apple
+            </Select.Item>
+            <Select.Item value="msft" textValue="Microsoft">
+              Microsoft
+            </Select.Item>
+            <Select.Item value="nvda" textValue="NVIDIA">
+              NVIDIA
+            </Select.Item>
+          </Select.Content>
+        </Select.Root>
+        <output data-testid="select-state">
+          {symbol}|{selectOpen ? 'open' : 'closed'}
+        </output>
+
+        <Combobox.Root
+          value={selectedInstrument}
+          onValueChange={setSelectedInstrument}
+          inputValue={instrumentQuery}
+          onInputValueChange={setInstrumentQuery}
+          onOpenChange={setComboboxOpen}
+        >
+          <Combobox.Input
+            data-testid="combobox-input"
+            aria-label="Instrument"
+            placeholder="Search instruments"
+          />
+          <Combobox.Content data-testid="combobox-content">
+            {filteredInstruments.map((instrument) => (
+              <Combobox.Item key={instrument.value} value={instrument.value}>
+                {instrument.label}
+              </Combobox.Item>
+            ))}
+          </Combobox.Content>
+        </Combobox.Root>
+        <output data-testid="combobox-state">
+          {selectedInstrument}|{instrumentQuery}|{comboboxOpen ? 'open' : 'closed'}
+        </output>
+      </section>
     </section>
   )
 }

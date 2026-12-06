@@ -68,7 +68,7 @@ Phase 10 Trading Terminal Reference examples/trading-terminal
 | 1 | Design Foundation | `@xui/theme`, `@xui/tailwind`, react `styles.css` layers | [phase-1 implementation](./2026-12-06-phase-1-design-foundation-implementation.md) | [phase-1](./2026-09-16-phase-1-design-foundation.md) |
 | 2 | Internal Infrastructure | `@xui/react` `src/internal/*` (unpublished) | [phase-2 implementation](./2026-12-06-phase-2-internal-infrastructure-implementation.md) | [phase-2](./2026-09-16-phase-2-internal-infrastructure.md) |
 | 3 | First Validation Components | `@xui/react` button / input / field / popover / dialog | [phase-3 implementation](./2026-12-06-phase-3-first-validation-components-implementation.md) | [phase-3](./2026-09-16-phase-3-first-validation-components.md) |
-| 4 | Form and Choice Controls | `@xui/react` forms, choice, select family, leftover actions | not written | [phase-4](./2026-09-16-phase-4-form-and-choice-controls.md) |
+| 4 | Form and Choice Controls | `@xui/react` forms, choice, select family, leftover actions | [phase-4 implementation](./2026-12-06-phase-4-form-and-choice-controls-implementation.md) | [phase-4](./2026-09-16-phase-4-form-and-choice-controls.md) |
 | 5 | Overlay and Navigation | `@xui/react` menus, remaining modal, tabs/disclosure | [phase-5 implementation](./2026-12-06-phase-5-overlay-navigation-implementation.md) | [phase-5](./2026-09-16-phase-5-overlay-and-navigation.md) |
 | 6 | Desktop Foundation | `@xui/react` toolbar / panel / resizable / table | [phase-6 implementation](./2026-12-06-phase-6-desktop-foundation-implementation.md) | [phase-6](./2026-09-16-phase-6-desktop-foundation.md) |
 | 7 | Supporting Components | `@xui/react` feedback / display / leftover navigation | not written | [phase-7](./2026-09-16-phase-7-supporting-components.md) |
@@ -339,9 +339,15 @@ Short contracts so a later writing-plans author does not reopen earlier phases.
 4. Phase 2 now has its TDD implementation plan:
    [2026-12-06-phase-2-internal-infrastructure-implementation.md](./2026-12-06-phase-2-internal-infrastructure-implementation.md).
    The behavior-engine decision is recorded in `docs/adr/PRIM-001-behavior-engine.md`.
-5. Phase 5 now has its TDD implementation plan:
+5. Phase 3 now has its TDD implementation plan:
+   [2026-12-06-phase-3-first-validation-components-implementation.md](./2026-12-06-phase-3-first-validation-components-implementation.md).
+6. Phase 4 now has its TDD implementation plan:
+   [2026-12-06-phase-4-form-and-choice-controls-implementation.md](./2026-12-06-phase-4-form-and-choice-controls-implementation.md).
+   The high-level overlay decision is recorded in `docs/adr/PRIM-002-high-level-overlay-integration.md`,
+   and the Combobox engine decision in `docs/adr/PRIM-003-combobox-behavior-engine.md`.
+7. Phase 5 now has its TDD implementation plan:
    [2026-12-06-phase-5-overlay-navigation-implementation.md](./2026-12-06-phase-5-overlay-navigation-implementation.md).
    Tabs identity is recorded in `docs/adr/NAV-001-tabs-and-disclosure-identity.md`.
-6. Phase 6 now has its TDD implementation plan:
+8. Phase 6 now has its TDD implementation plan:
    [2026-12-06-phase-6-desktop-foundation-implementation.md](./2026-12-06-phase-6-desktop-foundation-implementation.md).
    The resize-engine decision is recorded in `docs/adr/LAYOUT-001-resizable-engine.md`.

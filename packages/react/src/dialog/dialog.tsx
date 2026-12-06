@@ -20,19 +20,12 @@ export interface DialogRootProps {
   open?: boolean | undefined
   defaultOpen?: boolean | undefined
   onOpenChange?: ((open: boolean) => void) | undefined
-  modal?: boolean | undefined
   children?: ReactNode
 }
 
-export function DialogRoot({
-  open,
-  defaultOpen,
-  onOpenChange,
-  modal = true,
-  children,
-}: DialogRootProps) {
+export function DialogRoot({ open, defaultOpen, onOpenChange, children }: DialogRootProps) {
   return (
-    <ModalOverlay open={open} defaultOpen={defaultOpen} onOpenChange={onOpenChange} modal={modal}>
+    <ModalOverlay open={open} defaultOpen={defaultOpen} onOpenChange={onOpenChange}>
       {children}
     </ModalOverlay>
   )
@@ -53,14 +46,7 @@ export const DialogTrigger = forwardRef<HTMLButtonElement, DialogTriggerProps>(
   },
 )
 
-export interface DialogContentProps extends ComponentPropsWithoutRef<'div'> {
-  onEscapeKeyDown?: ((event: KeyboardEvent) => void) | undefined
-  onPointerDownOutside?: ((event: Event) => void) | undefined
-  onFocusOutside?: ((event: Event) => void) | undefined
-  onInteractOutside?: ((event: Event) => void) | undefined
-  onOpenAutoFocus?: ((event: Event) => void) | undefined
-  onCloseAutoFocus?: ((event: Event) => void) | undefined
-}
+export interface DialogContentProps extends ComponentPropsWithoutRef<'div'> {}
 
 export const DialogContent = forwardRef<HTMLDivElement, DialogContentProps>(
   function DialogContent({ className, children, ...props }, ref) {
@@ -148,15 +134,3 @@ export const DialogClose = forwardRef<HTMLButtonElement, DialogCloseProps>(
     )
   },
 )
-
-export const Dialog = {
-  Root: DialogRoot,
-  Trigger: DialogTrigger,
-  Content: DialogContent,
-  Header: DialogHeader,
-  Body: DialogBody,
-  Footer: DialogFooter,
-  Title: DialogTitle,
-  Description: DialogDescription,
-  Close: DialogClose,
-}

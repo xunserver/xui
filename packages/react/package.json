@@ -29,6 +29,10 @@
       "types": "./dist/checkbox/index.d.ts",
       "import": "./dist/checkbox/index.js"
     },
+    "./combobox": {
+      "types": "./dist/combobox/index.d.ts",
+      "import": "./dist/combobox/index.js"
+    },
     "./dialog": {
       "types": "./dist/dialog/index.d.ts",
       "import": "./dist/dialog/index.js"
@@ -49,6 +53,10 @@
       "types": "./dist/input-group/index.d.ts",
       "import": "./dist/input-group/index.js"
     },
+    "./native-select": {
+      "types": "./dist/native-select/index.d.ts",
+      "import": "./dist/native-select/index.js"
+    },
     "./number-field": {
       "types": "./dist/number-field/index.d.ts",
       "import": "./dist/number-field/index.js"
@@ -60,6 +68,10 @@
     "./radio-group": {
       "types": "./dist/radio-group/index.d.ts",
       "import": "./dist/radio-group/index.js"
+    },
+    "./select": {
+      "types": "./dist/select/index.d.ts",
+      "import": "./dist/select/index.js"
     },
     "./switch": {
       "types": "./dist/switch/index.d.ts",
