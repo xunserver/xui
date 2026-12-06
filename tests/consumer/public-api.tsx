@@ -1,5 +1,12 @@
 import { useRef } from 'react'
 import {
+  DataGrid,
+  type DataGridColumn,
+  type DataGridHandle,
+  type DataGridRealtimeStore,
+  type DataGridState,
+} from '@xui/data-grid'
+import {
   Button,
   ButtonGroup,
   Checkbox,
@@ -272,3 +279,64 @@ export const unlabeledIconButton = <IconButton>×</IconButton>
 
 // @ts-expect-error -- MultiSelect is out of scope
 import { MultiSelect } from '@xui/react'
+type GridRow = { id: string; price: number }
+
+const gridColumns: DataGridColumn<GridRow>[] = [
+  {
+    id: 'price',
+    header: 'Price',
+    accessor: (row) => row.price,
+    sortable: true,
+    align: 'end',
+  },
+]
+
+const gridState: DataGridState = {
+  sorting: [],
+  rowSelection: [],
+  columnOrder: [],
+  columnVisibility: {},
+  columnSizing: {},
+  columnPinning: { left: [], right: [] },
+}
+
+const realtimeStore: DataGridRealtimeStore<number> = {
+  subscribe: () => () => {},
+  getSnapshot: () => 0,
+}
+
+export const dataGrid = (
+  <DataGrid<GridRow>
+    aria-label="Prices"
+    rows={[{ id: 'a', price: 1 }]}
+    columns={gridColumns}
+    getRowId={(row) => row.id}
+    rowHeight={28}
+    selectionMode="multiple"
+    state={gridState}
+    onStateChange={(state) => void state}
+    realtime={{ store: realtimeStore, columnIds: ['price'] }}
+    emptyMessage="No prices"
+  />
+)
+
+export function readGridHandle(handle: DataGridHandle) {
+  handle.focusCell('a', 'price')
+  handle.setColumnPinned('price', 'left')
+  handle.setColumnVisibility('price', true)
+  handle.moveColumn('price', 0)
+  handle.scrollToRow('a', { align: 'center' })
+  return [handle.getState(), handle.getVisibleRange()] as const
+}
+
+// @ts-expect-error -- engine ColumnDef is not the public column type
+import type { ColumnDef } from '@xui/data-grid'
+
+// @ts-expect-error -- DataGrid is a single component, not a compound root
+export const gridRoot = <DataGrid.Root />
+
+// @ts-expect-error -- engine subpaths are not exported
+import type {} from '@xui/data-grid/virtual'
+
+// @ts-expect-error -- row selection is string[]
+export const badGridState: DataGridState = { ...gridState, rowSelection: [1] }

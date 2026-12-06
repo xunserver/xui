@@ -16,6 +16,7 @@ const packages = [
   { name: '@xui/theme', directory: 'packages/theme' },
   { name: '@xui/react', directory: 'packages/react' },
   { name: '@xui/tailwind', directory: 'packages/tailwind' },
+  { name: '@xui/data-grid', directory: 'packages/data-grid' },
 ] as const
 
 describe('publish metadata', () => {

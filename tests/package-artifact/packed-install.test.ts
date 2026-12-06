@@ -1,16 +1,17 @@
 import { execFileSync } from 'node:child_process'
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { repoRoot } from '../architecture/helpers.ts'
 
 describe('packed artifacts', () => {
-  it('installs and exposes the theme, react, and tailwind contracts from tarballs', () => {
+  it('installs and exposes the theme, react, tailwind, and data-grid contracts from tarballs', () => {
     const root = repoRoot()
     execFileSync('pnpm', ['build'], { cwd: root, stdio: 'inherit' })
 
     const packDestination = mkdtempSync(path.join(os.tmpdir(), 'xui-pack-'))
+    const gridPackDestination = mkdtempSync(path.join(os.tmpdir(), 'xui-grid-pack-'))
     const consumer = mkdtempSync(path.join(os.tmpdir(), 'xui-artifact-'))
 
     try {
@@ -29,9 +30,22 @@ describe('packed artifacts', () => {
         return path.resolve(packDestination, entry!.filename)
       }
 
+      const packGrid = () => {
+        execFileSync('pnpm', ['pack', '--pack-destination', gridPackDestination], {
+          cwd: path.join(root, 'packages/data-grid'),
+          stdio: 'inherit',
+        })
+        const name = readdirSync(gridPackDestination).find((entry) =>
+          entry.endsWith('.tgz'),
+        )
+        expect(name, 'data-grid pack output').toBeDefined()
+        return path.resolve(gridPackDestination, name!)
+      }
+
       const themeTgz = pack('packages/theme')
       const reactTgz = pack('packages/react')
       const tailwindTgz = pack('packages/tailwind')
+      const gridTgz = packGrid()
 
       writeFileSync(
         path.join(consumer, 'package.json'),
@@ -48,7 +62,16 @@ describe('packed artifacts', () => {
 
       execFileSync(
         'npm',
-        ['install', '--omit=peer', '--no-audit', '--no-fund', themeTgz, reactTgz, tailwindTgz],
+        [
+          'install',
+          '--omit=peer',
+          '--no-audit',
+          '--no-fund',
+          themeTgz,
+          reactTgz,
+          tailwindTgz,
+          gridTgz,
+        ],
         { cwd: consumer, stdio: 'inherit' },
       )
 
@@ -95,16 +118,35 @@ describe('packed artifacts', () => {
       expect(tailwind).toContain('@theme inline')
       expect(tailwind).toContain('--color-xui-background: var(--xui-background);')
 
+      const gridStyles = readInstalled('@xui/data-grid/dist/styles.css')
+      expect(gridStyles).toContain('.xui-data-grid')
+      expect(gridStyles).toContain('.xui-data-grid-cell')
+
+      const gridTypes = readInstalled('@xui/data-grid/dist/index.d.ts')
+      expect(gridTypes).toContain('DataGrid')
+      expect(gridTypes).not.toContain('@tanstack')
+
       const result = execFileSync(
         process.execPath,
         [
           '--input-type=module',
           '-e',
-          "import {} from '@xui/react'; import { createRequire } from 'node:module'; const require = createRequire(import.meta.url); require.resolve('@xui/theme/trading-dark.css'); require.resolve('@xui/theme/tokens.css'); require.resolve('@xui/tailwind'); console.log('ok')",
+          "import {} from '@xui/react'; import { createRequire } from 'node:module'; const require = createRequire(import.meta.url); require.resolve('@xui/theme/trading-dark.css'); require.resolve('@xui/theme/tokens.css'); require.resolve('@xui/tailwind'); require.resolve('@xui/data-grid/styles.css'); console.log('ok')",
         ],
         { cwd: consumer, encoding: 'utf8' },
       )
       expect(result).toContain('ok')
+
+      const grid = execFileSync(
+        process.execPath,
+        [
+          '--input-type=module',
+          '-e',
+          "import { DataGrid } from '@xui/data-grid'; console.log(DataGrid ? 'grid-ok' : 'missing')",
+        ],
+        { cwd: consumer, encoding: 'utf8' },
+      )
+      expect(grid).toContain('grid-ok')
 
       const subpath = execFileSync(
         process.execPath,
@@ -118,6 +160,7 @@ describe('packed artifacts', () => {
       expect(subpath).toContain('subpaths-ok')
     } finally {
       rmSync(packDestination, { recursive: true, force: true })
+      rmSync(gridPackDestination, { recursive: true, force: true })
       rmSync(consumer, { recursive: true, force: true })
     }
   }, 180_000)

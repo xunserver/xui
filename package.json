@@ -15,7 +15,9 @@
     "test:browser": "pnpm --filter \"./fixtures/**\" run build && playwright test",
     "pack:check": "pnpm build && pnpm --filter \"./packages/**\" exec npm pack --dry-run",
     "verify": "pnpm build && pnpm typecheck && pnpm test && pnpm typecheck:consumer && pnpm pack:check",
-    "changeset": "changeset"
+    "changeset": "changeset",
+    "bench:data-grid": "pnpm build && pnpm --filter @xui/data-grid bench",
+    "bench:data-grid:check": "pnpm build && pnpm --filter @xui/data-grid bench:check"
   },
   "devDependencies": {
     "@changesets/cli": "3.0.3",
@@ -23,6 +25,7 @@
     "@types/node": "22.20.3",
     "@types/react": "19.1.8",
     "@types/react-dom": "19.1.6",
+    "@xui/data-grid": "workspace:*",
     "@xui/react": "workspace:*",
     "jsdom": "31.0.1",
     "react": "19.1.0",

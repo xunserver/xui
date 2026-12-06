@@ -8,6 +8,7 @@
     "preview": "vite preview --host 127.0.0.1 --port 4173 --strictPort"
   },
   "dependencies": {
+    "@xui/data-grid": "workspace:*",
     "@xui/react": "workspace:*",
     "@xui/tailwind": "workspace:*",
     "@xui/theme": "workspace:*",

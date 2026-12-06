@@ -1,0 +1,25 @@
+{
+  "scenarioVersion": 1,
+  "generatedAt": "2026-12-06T18:57:19.003Z",
+  "node": "v24.21.0",
+  "platform": "linux-x64",
+  "hardware": "local reference machine; CI baseline class is GitHub Actions ubuntu-24.04, Node 22, 2 vCPU",
+  "calibrationMs": 14.581,
+  "sortMs": 30.137,
+  "sortedInteractionMs": 1.418,
+  "columnModelMs": 28.472,
+  "virtualizerMs": 182.862,
+  "framePublishMs": 0.392,
+  "mountedRows": 41,
+  "visibleCells": 492,
+  "realtimeSubscriptions": 82,
+  "frameSubscriptions": 1000,
+  "updatesCoalescedPerKey": 1,
+  "normalized": {
+    "sortMs": 2.0237,
+    "sortedInteractionMs": 0.0967,
+    "columnModelMs": 1.8578,
+    "virtualizerMs": 9.3923,
+    "framePublishMs": 0.0252
+  }
+}

@@ -9,6 +9,7 @@ describe('ci workflow', () => {
     expect(yaml).toContain('pnpm install --frozen-lockfile')
     expect(yaml).toContain('pnpm exec playwright install chromium --with-deps')
     expect(yaml).toContain('pnpm verify')
+    expect(yaml).toContain('pnpm bench:data-grid:check')
     expect(yaml).toContain('pnpm test:browser')
     expect(yaml).toContain('permissions:')
     expect(yaml).toContain('concurrency:')
