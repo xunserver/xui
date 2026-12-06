@@ -1,1 +1,34 @@
-/* Official light companion to trading-dark. trading-light. Semantic assignments land in Phase 1. */
+@import "./tokens.css";
+
+/*
+ * Official light companion to trading-dark. Applications opt in with
+ * data-xui-theme="trading-light"; importing this file does not change the
+ * default dark theme.
+ */
+@layer xui.tokens {
+  [data-xui-theme='trading-light'] {
+    color-scheme: light;
+
+    --xui-background: var(--xui-gray-50);
+    --xui-foreground: var(--xui-gray-900);
+    --xui-surface: var(--xui-gray-0);
+    --xui-surface-raised: var(--xui-gray-0);
+    --xui-surface-sunken: var(--xui-gray-100);
+    --xui-muted: var(--xui-gray-100);
+    --xui-muted-foreground: var(--xui-gray-650);
+    --xui-border: var(--xui-gray-500);
+    --xui-border-strong: var(--xui-gray-600);
+    --xui-primary: var(--xui-blue-700);
+    --xui-primary-foreground: var(--xui-gray-0);
+    --xui-danger: var(--xui-red-700);
+    --xui-success: var(--xui-green-700);
+    --xui-warning: var(--xui-amber-700);
+    --xui-info: var(--xui-blue-700);
+    --xui-focus-ring: var(--xui-blue-600);
+    --xui-shadow-floating: 0 8px 24px rgb(15 23 32 / 0.12);
+    --xui-shadow-modal: 0 24px 64px rgb(15 23 32 / 0.2);
+    --xui-radius-control: var(--xui-radius-sm);
+    --xui-radius-surface: var(--xui-radius-md);
+    --xui-radius-overlay: var(--xui-radius-lg);
+  }
+}
