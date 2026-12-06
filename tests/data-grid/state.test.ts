@@ -4,6 +4,7 @@ import {
   dataGridStatesEqual,
   normalizeState,
   resolveStateUpdate,
+  reuseStateSlices,
 } from '../../packages/data-grid/src/model/state.ts'
 
 describe('DataGrid state', () => {
@@ -63,6 +64,30 @@ describe('DataGrid state', () => {
     expect(next.columnPinning.left).toEqual(['symbol'])
   })
 
+
+  it('reuses unchanged state slices and replaces only the changed slice', () => {
+    const previous = normalizeState({
+      sorting: [{ id: 'price', desc: false }],
+      rowSelection: ['a'],
+      columnOrder: ['price'],
+      columnVisibility: { venue: false },
+      columnSizing: { price: 180 },
+      columnPinning: { left: ['symbol'], right: [] },
+    })
+    const next = normalizeState({
+      ...previous,
+      rowSelection: ['a', 'b'],
+    })
+
+    const stabilized = reuseStateSlices(next, previous)
+
+    expect(stabilized.sorting).toBe(previous.sorting)
+    expect(stabilized.rowSelection).toBe(next.rowSelection)
+    expect(stabilized.columnOrder).toBe(previous.columnOrder)
+    expect(stabilized.columnVisibility).toBe(previous.columnVisibility)
+    expect(stabilized.columnSizing).toBe(previous.columnSizing)
+    expect(stabilized.columnPinning).toBe(previous.columnPinning)
+  })
   it('detects equal states and different states', () => {
     expect(dataGridStatesEqual(normalizeState(), normalizeState())).toBe(true)
     expect(

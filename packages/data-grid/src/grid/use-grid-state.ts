@@ -5,6 +5,7 @@ import {
   dataGridStatesEqual,
   normalizeState,
   resolveStateUpdate,
+  reuseStateSlices,
 } from '../model/state.js'
 import type { DataGridState, DataGridStateUpdater } from '../types.js'
 
@@ -19,19 +20,24 @@ export function useGridState(
 ): readonly [DataGridState, (updater: DataGridStateUpdater) => void] {
   const [internal, setInternal] = useState(() => normalizeState(options.defaultState))
   const controlled = options.state
+  const previousRef = useRef<DataGridState | null>(null)
 
-  const current = useMemo(
-    () =>
-      normalizeState({
-        sorting: controlled?.sorting ?? internal.sorting,
-        rowSelection: controlled?.rowSelection ?? internal.rowSelection,
-        columnOrder: controlled?.columnOrder ?? internal.columnOrder,
-        columnVisibility: controlled?.columnVisibility ?? internal.columnVisibility,
-        columnSizing: controlled?.columnSizing ?? internal.columnSizing,
-        columnPinning: controlled?.columnPinning ?? internal.columnPinning,
-      }),
-    [controlled, internal],
-  )
+  const current = useMemo(() => {
+    const normalized = normalizeState({
+      sorting: controlled?.sorting ?? internal.sorting,
+      rowSelection: controlled?.rowSelection ?? internal.rowSelection,
+      columnOrder: controlled?.columnOrder ?? internal.columnOrder,
+      columnVisibility: controlled?.columnVisibility ?? internal.columnVisibility,
+      columnSizing: controlled?.columnSizing ?? internal.columnSizing,
+      columnPinning: controlled?.columnPinning ?? internal.columnPinning,
+    })
+    const stabilized =
+      previousRef.current === null
+        ? normalized
+        : reuseStateSlices(normalized, previousRef.current)
+    previousRef.current = stabilized
+    return stabilized
+  }, [controlled, internal])
 
   const currentRef = useRef(current)
   currentRef.current = current

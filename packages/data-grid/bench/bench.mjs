@@ -10,7 +10,13 @@ const scenario = JSON.parse(
 )
 const baselineUrl = new URL('./baseline.json', import.meta.url)
 const check = process.argv.includes('--check')
-const TIMING_METRICS = ['sortMs', 'columnModelMs', 'virtualizerMs', 'framePublishMs']
+const TIMING_METRICS = [
+  'sortMs',
+  'sortedInteractionMs',
+  'columnModelMs',
+  'virtualizerMs',
+  'framePublishMs',
+]
 const STRUCTURAL_METRICS = [
   'mountedRows',
   'visibleCells',
@@ -63,10 +69,25 @@ function measureCalibration() {
   return median(values)
 }
 
+if (scenario.sortingMode !== 'local single-column numeric') {
+  throw new Error(`Unsupported sortingMode: ${scenario.sortingMode}`)
+}
+if (scenario.filteringMode !== 'none') {
+  throw new Error(`Unsupported filteringMode: ${scenario.filteringMode}`)
+}
+const supportsNumericCells = scenario.cellComplexity.includes('number')
+const supportsTextCells = scenario.cellComplexity.includes('text')
+if (!supportsNumericCells || !supportsTextCells) {
+  throw new Error(`cellComplexity must describe text and number cells: ${scenario.cellComplexity}`)
+}
+
 const rows = Array.from({ length: scenario.logicalRows }, (_, index) => {
   const row = { id: `row-${index}`, price: (index * 7919) % 100_000 }
   for (let column = 1; column < scenario.columns; column += 1) {
-    row[`c${column}`] = `value-${index % 97}-${column}`
+    row[`c${column}`] =
+      column % 3 === 0
+        ? (index * (column + 3)) % 10_000
+        : `value-${index % 97}-${column}`
   }
   return row
 })
@@ -93,6 +114,26 @@ function measureColumnModel() {
   return measure(() => {
     for (let index = 0; index < 10_000; index += 1) {
       resolveColumns(columns, columnModelState)
+    }
+  })
+}
+
+function measureSortedInteraction() {
+  // The sort and row-id map are deliberately outside the measured region: a
+  // selection or resize on an already-sorted grid must not repeat that work.
+  const sorted = sortRows(rows, columnsById, [{ id: 'price', desc: false }])
+  const selectedRow = sorted[500] ?? sorted[0]
+  if (selectedRow === undefined) throw new Error('sorted dataset is empty')
+
+  return measure(() => {
+    for (let repeat = 0; repeat < 100; repeat += 1) {
+      const state = normalizeState({
+        sorting: [{ id: 'price', desc: false }],
+        rowSelection: [selectedRow.id],
+        columnSizing: { price: 141 },
+      })
+      resolveColumns(columns, state)
+      new Set(state.rowSelection)
     }
   })
 }
@@ -125,7 +166,7 @@ function keyId(key) {
   return `${key.rowId}\u0000${key.columnId}`
 }
 
-function createFrameBenchmark() {
+function createFrameBenchmark(updates) {
   const keys = Array.from({ length: scenario.realtimeKeys }, (_, index) => ({
     rowId: `row-${index}`,
     columnId: 'price',
@@ -165,7 +206,7 @@ function createFrameBenchmark() {
   }
 
   const run = () => {
-    for (let index = 0; index < scenario.realtimeUpdates; index += 1) {
+    for (let index = 0; index < updates; index += 1) {
       const key = keys[index % keys.length]
       const id = keyId(key)
       values.set(id, index)
@@ -176,18 +217,19 @@ function createFrameBenchmark() {
     return performance.now() - start
   }
 
-  return { run, counts }
+  return { run, counts, subscriberCount: scheduler.subscriberCount }
 }
 
-function measureFramePublish() {
+function measureFramePublish(updates) {
   for (let index = 0; index < scenario.warmupRuns; index += 1) {
-    createFrameBenchmark().run()
+    createFrameBenchmark(updates).run()
   }
   const raw = []
   const normalized = []
   let coalesced = 0
+  let subscriptions = 0
   for (let index = 0; index < scenario.runs; index += 1) {
-    const benchmark = createFrameBenchmark()
+    const benchmark = createFrameBenchmark(updates)
     const calibrationStart = performance.now()
     calibrateOnce()
     const calibration = performance.now() - calibrationStart
@@ -195,20 +237,51 @@ function measureFramePublish() {
     raw.push(elapsed)
     normalized.push(elapsed / calibration)
     coalesced = Math.max(coalesced, ...benchmark.counts.values())
+    subscriptions = benchmark.subscriberCount
   }
-  return { ms: median(raw), normalized: Math.min(...normalized), coalesced }
+  return {
+    ms: median(raw),
+    normalized: Math.min(...normalized),
+    coalesced,
+    subscriptions,
+  }
 }
+
+function measureSubscriptions(mountedRowCount, columnCount) {
+  const store = {
+    subscribe: () => () => {},
+    getSnapshot: () => 0,
+  }
+  const scheduler = new GridFrameScheduler(store, {
+    requestFrame: () => 0,
+    cancelFrame: () => {},
+    active: true,
+  })
+  for (let row = 0; row < mountedRowCount; row += 1) {
+    for (let column = 0; column < columnCount; column += 1) {
+      scheduler.subscribe({ rowId: `row-${row}`, columnId: `c${column}` }, () => {})
+    }
+  }
+  return scheduler.subscriberCount
+}
+
+const realtimeUpdates = Math.max(
+  1,
+  Math.round(
+    scenario.updateRatePerSecond * scenario.realtimeKeys * scenario.updatedCellRatio,
+  ),
+)
 
 const calibrationMs = measureCalibration()
 const virtualizerSummary = createVirtualizer()
 const virtualItems = virtualizerSummary.getVirtualItems()
 const sortResult = measureSort()
+const sortedInteractionResult = measureSortedInteraction()
 const columnModelResult = measureColumnModel()
 const virtualizerResult = measureVirtualizer()
-const frameResult = measureFramePublish()
+const frameResult = measureFramePublish(realtimeUpdates)
 
 const mountedRows = virtualItems.length
-const realtimeSubscriptions = mountedRows * 2
 
 const report = {
   scenarioVersion: 1,
@@ -218,18 +291,20 @@ const report = {
   scenario,
   calibrationMs,
   sortMs: sortResult.ms,
+  sortedInteractionMs: sortedInteractionResult.ms,
   columnModelMs: columnModelResult.ms,
   virtualizerMs: virtualizerResult.ms,
   framePublishMs: frameResult.ms,
   mountedRows,
-  visibleCells: mountedRows * scenario.columns,
-  realtimeSubscriptions,
-  frameSubscriptions: scenario.realtimeKeys,
+  visibleCells: measureSubscriptions(mountedRows, scenario.columns),
+  realtimeSubscriptions: measureSubscriptions(mountedRows, scenario.realtimeColumns),
+  frameSubscriptions: frameResult.subscriptions,
   updatesCoalescedPerKey: frameResult.coalesced,
 }
 
 report.normalized = {
   sortMs: sortResult.normalized,
+  sortedInteractionMs: sortedInteractionResult.normalized,
   columnModelMs: columnModelResult.normalized,
   virtualizerMs: virtualizerResult.normalized,
   framePublishMs: frameResult.normalized,

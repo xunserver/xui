@@ -141,11 +141,19 @@
     border-bottom: 1px solid var(--data-grid-border);
   }
 
-  .xui-data-grid-row:nth-child(even) {
+  .xui-data-grid-row[data-row-parity='odd'] {
     --data-grid-current-row-bg: var(--data-grid-row-alt-bg);
   }
 
+  .xui-data-grid-row:hover {
+    --data-grid-current-row-bg: var(--xui-surface-raised);
+  }
+
   .xui-data-grid-row[data-selected] {
+    --data-grid-current-row-bg: var(--data-grid-selected-bg);
+  }
+
+  .xui-data-grid-row[data-selected]:hover {
     --data-grid-current-row-bg: var(--data-grid-selected-bg);
   }
 

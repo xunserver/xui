@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { act, createElement, type ReactElement } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
+import { renderToStaticMarkup } from 'react-dom/server'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { DataGrid } from '../../packages/data-grid/src/data-grid.tsx'
 import type {
@@ -152,6 +153,11 @@ describe('DataGrid rendering', () => {
     const view = renderGrid({ rows: [], emptyMessage: 'Nothing here' })
 
     expect(view.container.querySelector('[role="grid"]')?.getAttribute('aria-rowcount')).toBe(
+      '2',
+    )
+    const emptyRow = view.container.querySelector('.xui-data-grid-empty')
+    expect(emptyRow?.getAttribute('aria-rowindex')).toBe('2')
+    expect(emptyRow?.querySelector('[role="gridcell"]')?.getAttribute('aria-colindex')).toBe(
       '1',
     )
     expect(view.container.textContent).toContain('Nothing here')
@@ -568,5 +574,103 @@ describe('DataGrid realtime cells', () => {
     expect(cell(view.container, 'row-0', 'price')?.textContent).toBe('444')
 
     view.unmount()
+  })
+})
+
+describe('DataGrid review regressions', () => {
+  it('does not paint a focus ring before a cell receives focus', () => {
+    const view = renderGrid()
+    expect(view.container.querySelectorAll('[data-focused]')).toHaveLength(0)
+
+    const first = cell(view.container, 'row-0', 'symbol') as HTMLElement
+    act(() => first.focus())
+    expect(first.getAttribute('data-focused')).toBe('')
+
+    const headerButton = view.container.querySelector<HTMLElement>(
+      '[role="columnheader"][data-column-id="price"] button',
+    )!
+    act(() => headerButton.focus())
+    expect(view.container.querySelectorAll('[data-focused]')).toHaveLength(0)
+
+    view.unmount()
+  })
+
+  it('does not re-sort or rebuild row ids on selection or resize at 100k rows', () => {
+    let comparisons = 0
+    let rowIdCalls = 0
+    const largeRows: Row[] = Array.from({ length: 100_000 }, (_, index) => ({
+      id: `large-${index}`,
+      symbol: `S${index}`,
+      price: 100_000 - index,
+      venue: 'X',
+    }))
+    const comparator = (left: Row, right: Row) => {
+      comparisons += 1
+      return left.price - right.price
+    }
+    const getRowId = (row: Row) => {
+      rowIdCalls += 1
+      return row.id
+    }
+    const ref: { current: DataGridHandle | null } = { current: null }
+    const sortableColumns: DataGridColumn<Row>[] = [
+      { id: 'symbol', header: 'Symbol', width: 100 },
+      { id: 'price', header: 'Price', width: 100, sortComparator: comparator },
+      { id: 'venue', header: 'Venue', width: 80 },
+    ]
+    const view = renderGrid(
+      { rows: largeRows, columns: sortableColumns, getRowId, selectionMode: 'multiple' },
+      ref,
+    )
+    const priceHeader = view.container.querySelector<HTMLElement>(
+      '[role="columnheader"][data-column-id="price"]',
+    )!
+
+    act(() => priceHeader.querySelector('button')!.click())
+    const comparatorCalls = comparisons
+    const getRowIdCalls = rowIdCalls
+    expect(comparatorCalls).toBeGreaterThan(0)
+
+    const firstRowId =
+      view.container
+        .querySelector('.xui-data-grid-body [role="row"]')
+        ?.getAttribute('data-row-id') ?? ''
+    expect(firstRowId).not.toBe('')
+    act(() => (cell(view.container, firstRowId, 'symbol') as HTMLElement).click())
+    act(() => ref.current?.setColumnSize('price', 180))
+    view.rerender({ getRowId: (row: Row) => row.id })
+
+    expect(comparisons).toBe(comparatorCalls)
+    expect(rowIdCalls).toBe(getRowIdCalls)
+
+    view.unmount()
+  })
+
+  it('uses the realtime store server snapshot during SSR', () => {
+    const getSnapshot = vi.fn(() => -98765)
+    const getServerSnapshot = vi.fn((key: DataGridCellKey) =>
+      key.columnId === 'price' ? 42 : undefined,
+    )
+    const store: DataGridRealtimeStore<number> = {
+      subscribe: vi.fn(() => () => {}),
+      getSnapshot,
+      getServerSnapshot,
+    }
+
+    const html = renderToStaticMarkup(
+      createElement(DataGrid, {
+        rows: rows.slice(0, 2),
+        columns,
+        getRowId: (row: Row) => row.id,
+        height: 200,
+        rowHeight: 20,
+        realtime: { store, columnIds: ['price'] },
+      } as DataGridProps<Row>),
+    )
+
+    expect(html).toContain('42')
+    expect(html).not.toContain('-98765')
+    expect(getServerSnapshot).toHaveBeenCalled()
+    expect(getSnapshot).not.toHaveBeenCalled()
   })
 })

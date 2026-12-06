@@ -2,7 +2,7 @@ import type { DataGridColumn } from '../types.js'
 
 export function getColumnValue<T>(row: T, column: DataGridColumn<T>): unknown {
   if (column.accessor !== undefined) return column.accessor(row)
-  if (typeof row === 'object' && row !== null && column.id in row) {
+  if (typeof row === 'object' && row !== null && Object.hasOwn(row, column.id)) {
     return (row as Record<string, unknown>)[column.id]
   }
   return undefined
@@ -52,21 +52,59 @@ export function sortRows<T>(
 ): readonly T[] {
   if (sorting.length === 0) return rows
 
-  const decorated = rows.map((row, index) => ({ row, index }))
+  const specs = sorting.map((sort) => ({
+    sort,
+    column: columnsById.get(sort.id)?.column,
+  }))
+
+  const single = specs.length === 1 ? specs[0] : undefined
+  if (single !== undefined && single.column !== undefined) {
+    const column = single.column
+    if (column.sortComparator === undefined) {
+      const decorated = rows.map((row, index) => ({
+        row,
+        index,
+        value: getColumnValue(row, column),
+      }))
+      decorated.sort((left, right) => {
+        const result = compareWithDirection(left.value, right.value, single.sort.desc)
+        return result !== 0 ? result : left.index - right.index
+      })
+      return decorated.map((entry) => entry.row)
+    }
+
+    const comparator = column.sortComparator
+    const decorated = rows.map((row, index) => ({ row, index }))
+    decorated.sort((left, right) => {
+      const result = comparator(left.row, right.row)
+      const directed = single.sort.desc ? -result : result
+      return directed !== 0 ? directed : left.index - right.index
+    })
+    return decorated.map((entry) => entry.row)
+  }
+
+  const decorated = rows.map((row, index) => ({
+    row,
+    index,
+    values: specs.map((spec) =>
+      spec.column === undefined ? undefined : getColumnValue(row, spec.column),
+    ),
+  }))
+
   decorated.sort((left, right) => {
-    for (const sort of sorting) {
-      const resolved = columnsById.get(sort.id)
-      if (resolved === undefined) continue
-      const column = resolved.column
+    for (let index = 0; index < specs.length; index += 1) {
+      const spec = specs[index]
+      if (spec === undefined || spec.column === undefined) continue
+      const column = spec.column
       if (column.sortComparator !== undefined) {
         const result = column.sortComparator(left.row, right.row)
-        if (result !== 0) return sort.desc ? -result : result
+        if (result !== 0) return spec.sort.desc ? -result : result
         continue
       }
       const result = compareWithDirection(
-        getColumnValue(left.row, column),
-        getColumnValue(right.row, column),
-        sort.desc,
+        left.values[index],
+        right.values[index],
+        spec.sort.desc,
       )
       if (result !== 0) return result
     }

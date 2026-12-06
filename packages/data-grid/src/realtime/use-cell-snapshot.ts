@@ -22,5 +22,10 @@ export function useCellSnapshot(
     return scheduler.getSnapshot({ rowId, columnId })
   }, [scheduler, rowId, columnId, enabled])
 
-  return useSyncExternalStore(subscribe, getSnapshot, getSnapshot)
+  const getServerSnapshot = useCallback(() => {
+    if (scheduler === null || !enabled) return undefined
+    return scheduler.getServerSnapshot({ rowId, columnId })
+  }, [scheduler, rowId, columnId, enabled])
+
+  return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot)
 }

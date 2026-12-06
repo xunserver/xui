@@ -10,6 +10,7 @@ import {
   useRef,
   useState,
   type CSSProperties,
+  type FocusEvent as ReactFocusEvent,
   type KeyboardEvent,
   type PointerEvent as ReactPointerEvent,
   type ReactElement,
@@ -33,11 +34,12 @@ import { GridFrameScheduler } from './realtime/frame-scheduler.js'
 import { useDocumentActive } from './realtime/use-document-active.js'
 import { GridHeader } from './renderer/grid-header.js'
 import { GridRow } from './renderer/grid-row.js'
+import { isGridCellTarget, isInteractiveTarget } from './renderer/event-target.js'
 import type {
+  DataGridColumn,
   DataGridHandle,
   DataGridProps,
   DataGridRowId,
-  DataGridScrollOptions,
   DataGridSort,
   DataGridState,
 } from './types.js'
@@ -57,10 +59,6 @@ function cancelFrame(handle: number): void {
     return
   }
   clearTimeout(handle as unknown as ReturnType<typeof setTimeout>)
-}
-
-function scrollOptions(options: DataGridScrollOptions | undefined) {
-  return options?.align === undefined ? undefined : { align: options.align }
 }
 
 function DataGridInner<T>(
@@ -102,16 +100,23 @@ function DataGridInner<T>(
   stateRef.current = gridState
 
   const resolved = useMemo(() => resolveColumns(columns, gridState), [columns, gridState])
+  const sortColumns = useMemo(() => {
+    const map = new Map<string, { readonly column: DataGridColumn<T> }>()
+    for (const column of columns) map.set(column.id, { column })
+    return map
+  }, [columns])
   // Deferred lane: urgent interaction (aria-sort, focus) commits before an expensive reorder.
   const deferredSorting = useDeferredValue(gridState.sorting)
   const sortedRows = useMemo(
-    () =>
-      manualSorting ? rows : sortRows(rows, resolved.byId, deferredSorting),
-    [rows, resolved.byId, deferredSorting, manualSorting],
+    () => (manualSorting ? rows : sortRows(rows, sortColumns, deferredSorting)),
+    [rows, sortColumns, deferredSorting, manualSorting],
   )
 
+  const getRowIdRef = useRef(getRowId)
+  getRowIdRef.current = getRowId
   const rowIds = useMemo(() => {
-    const ids = sortedRows.map((row) => getRowId(row))
+    // getRowId is read through a ref so selection/resize does not rebuild row ids.
+    const ids = sortedRows.map((row) => getRowIdRef.current(row))
     const seen = new Set<string>()
     for (const rowId of ids) {
       if (seen.has(rowId)) {
@@ -120,7 +125,7 @@ function DataGridInner<T>(
       seen.add(rowId)
     }
     return ids
-  }, [sortedRows, getRowId])
+  }, [sortedRows])
 
   const rowIndexById = useMemo(
     () => new Map(rowIds.map((rowId, index) => [rowId, index])),
@@ -161,7 +166,7 @@ function DataGridInner<T>(
     scrollRef,
     getItemKey,
   })
-  const virtualItems = virtualizer.getVirtualItems()
+  const virtualItems = virtualizer.items
 
   const [focused, setFocused] = useState<{ rowId: string; columnId: string } | null>(null)
   const activeFocused =
@@ -171,13 +176,24 @@ function DataGridInner<T>(
       ? focused
       : null
 
-  const firstCell = useMemo(() => {
-    const rowId = rowIds[0]
-    const column = resolved.visible[0]
-    return rowId !== undefined && column !== undefined
-      ? { rowId, columnId: column.id }
+  const firstMountedIndex = virtualItems[0]?.index
+  const lastMountedIndex = virtualItems[virtualItems.length - 1]?.index
+  const focusedIndex =
+    activeFocused === null ? undefined : rowIndexById.get(activeFocused.rowId)
+  const focusedIsMounted =
+    focusedIndex !== undefined &&
+    firstMountedIndex !== undefined &&
+    lastMountedIndex !== undefined &&
+    focusedIndex >= firstMountedIndex &&
+    focusedIndex <= lastMountedIndex
+  const firstMountedColumn = resolved.visible[0]
+  const firstMountedRowId =
+    firstMountedIndex === undefined ? undefined : rowIds[firstMountedIndex]
+  const mountedTabStop =
+    firstMountedRowId !== undefined && firstMountedColumn !== undefined
+      ? { rowId: firstMountedRowId, columnId: firstMountedColumn.id }
       : null
-  }, [rowIds, resolved.visible])
+  const tabStop = focusedIsMounted && activeFocused !== null ? activeFocused : mountedTabStop
 
   const focusCellElement = useCallback((rowId: string, columnId: string): boolean => {
     const viewport = scrollRef.current
@@ -257,13 +273,14 @@ function DataGridInner<T>(
   const handleKeyDown = useCallback(
     (event: KeyboardEvent<HTMLDivElement>) => {
       if (event.defaultPrevented) return
-      const current = activeFocused ?? firstCell
+      if (!isGridCellTarget(event.target) || isInteractiveTarget(event.target)) return
+      const current = activeFocused ?? tabStop
       if (current === null) return
       const rowIndex = rowIndexById.get(current.rowId)
       const column = resolved.byId.get(current.columnId)
       if (rowIndex === undefined || column === undefined || !column.visible) return
 
-      const viewportHeight = virtualizer.scrollRect?.height ?? rowHeight * 10
+      const viewportHeight = virtualizer.viewportHeight || rowHeight * 10
       const result = nextGridCell(
         {
           key: event.key,
@@ -302,7 +319,7 @@ function DataGridInner<T>(
     },
     [
       activeFocused,
-      firstCell,
+      tabStop,
       rowIndexById,
       resolved,
       virtualizer,
@@ -471,11 +488,11 @@ function DataGridInner<T>(
       scrollToRow(rowId, options) {
         const index = rowIndexById.get(rowId)
         if (index === undefined) return
-        virtualizer.scrollToIndex(index, scrollOptions(options))
+        virtualizer.scrollToIndex(index, options)
       },
       scrollToIndex(index, options) {
         if (index < 0 || index >= sortedRows.length) return
-        virtualizer.scrollToIndex(index, scrollOptions(options))
+        virtualizer.scrollToIndex(index, options)
       },
       getVisibleRange() {
         const range = virtualizer.range
@@ -516,6 +533,21 @@ function DataGridInner<T>(
     ],
   )
 
+  const handleViewportBlur = useCallback((event: ReactFocusEvent<HTMLDivElement>) => {
+    const next = event.relatedTarget
+    const viewport = scrollRef.current
+    if (
+      next instanceof Element &&
+      viewport !== null &&
+      viewport.contains(next) &&
+      next.closest('[role="gridcell"]') !== null
+    ) {
+      return
+    }
+    setFocused(null)
+    pendingFocusRef.current = null
+  }, [])
+
   const rootStyle: CSSProperties = {
     ...style,
     height: height ?? style?.height ?? '100%',
@@ -535,14 +567,15 @@ function DataGridInner<T>(
         ref={scrollRef}
         className="xui-data-grid-viewport"
         role="grid"
-        tabIndex={-1}
+        tabIndex={tabStop === null ? 0 : -1}
         aria-label={gridLabel}
         aria-labelledby={ariaLabelledBy}
         aria-describedby={ariaDescribedBy}
-        aria-rowcount={sortedRows.length + 1}
+        aria-rowcount={Math.max(2, sortedRows.length + 1)}
         aria-colcount={resolved.visible.length}
         aria-multiselectable={selectionMode === 'multiple' ? true : undefined}
         onKeyDown={handleKeyDown}
+        onBlur={handleViewportBlur}
       >
         <GridHeader
           columns={resolved}
@@ -552,7 +585,7 @@ function DataGridInner<T>(
           onReorder={reorderBefore}
         />
         {sortedRows.length === 0 ? (
-          <div className="xui-data-grid-empty" role="row">
+          <div className="xui-data-grid-empty" role="row" aria-rowindex={2}>
             <div role="gridcell" aria-colindex={1} tabIndex={0}>
               {emptyMessage ?? 'No rows'}
             </div>
@@ -561,7 +594,7 @@ function DataGridInner<T>(
           <div
             className="xui-data-grid-body"
             style={{
-              height: virtualizer.getTotalSize(),
+              height: virtualizer.totalSize,
               width: resolved.totalWidth,
               minWidth: '100%',
               position: 'relative',
@@ -584,6 +617,8 @@ function DataGridInner<T>(
                   selectionEnabled={selectionMode !== 'none'}
                   focusedRowId={activeFocused?.rowId}
                   focusedColumnId={activeFocused?.columnId}
+                  tabStopRowId={tabStop?.rowId}
+                  tabStopColumnId={tabStop?.columnId}
                   scheduler={scheduler}
                   realtimeColumnIds={realtimeColumnIds}
                   getRowLabel={getRowLabel}

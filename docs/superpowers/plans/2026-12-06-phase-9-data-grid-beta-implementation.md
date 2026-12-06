@@ -1015,16 +1015,20 @@ Use message `feat(data-grid): add per-cell realtime subscriptions and inactive p
   "hardwareBaseline": "GitHub Actions ubuntu-24.04, Node 22, 2 vCPU; local reference recorded in baseline.json",
   "timingTolerance": 0.5,
   "runs": 5,
-  "warmupRuns": 2
+  "warmupRuns": 2,
+  "realtimeKeys": 1000,
+  "realtimeColumns": 2
 }
 ```
 
 **Measurements:**
 - `sortMs`: median `sortRows` time for 100,000 rows sorted by one numeric column.
+- `sortedInteractionMs`: 100 selection + resize model updates on an already-sorted dataset; the sort and row-ID map are outside the measured region.
 - `columnModelMs`: median `resolveColumns` time for 12 columns × 10,000 iterations.
 - `virtualizerMs`: median time to construct the virtualizer and read virtual items for the 900 px viewport.
-- `framePublishMs`: median time for 5,000 store updates across 1,000 keys followed by one scheduler publish.
-- Structural: `mountedRows` (virtual items), `visibleCells`, `realtimeSubscriptions`, `updatesCoalescedPerKey` (must be 1).
+- `framePublishMs`: median time for 6,000 store updates (30 publications/second × 1,000 keys × 20%) followed by one scheduler publish.
+- Structural: `mountedRows` (virtual items), `visibleCells` and `realtimeSubscriptions` (scheduler subscriber counts), `frameSubscriptions` (frame scheduler subscriber count), `updatesCoalescedPerKey` (must be 1).
+- The component test `tests/components/data-grid.test.tsx` also asserts that selection/resize do not re-run the sort or rebuild row IDs, and that the rendered grid subscribes once per mounted realtime cell.
 
 **Check behavior:**
 - `node bench/bench.mjs` prints a JSON report.

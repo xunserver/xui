@@ -49,21 +49,6 @@ const INITIAL_STATE: DataGridState = {
   columnPinning: { left: [], right: [] },
 }
 
-const columns: DataGridColumn<TradeRow>[] = [
-  { id: 'symbol', header: 'Symbol', width: 110, sortable: true },
-  { id: 'price', header: 'Price', width: 120, align: 'end', sortable: true },
-  { id: 'change', header: 'Change', width: 100, align: 'end', sortable: true },
-  { id: 'venue', header: 'Venue', width: 100, sortable: true },
-  { id: 'size', header: 'Size', width: 100, align: 'end', sortable: true },
-  { id: 'side', header: 'Side', width: 90, sortable: true },
-  { id: 'pnl', header: 'PnL', width: 110, align: 'end', sortable: true },
-  { id: 'latency', header: 'Latency', width: 100, align: 'end', sortable: true },
-  { id: 'status', header: 'Status', width: 100, sortable: true },
-  { id: 'score', header: 'Score', width: 100, align: 'end', sortable: true },
-  { id: 'rank', header: 'Rank', width: 90, align: 'end', sortable: true },
-  { id: 'id', header: 'Trade ID', width: 140, sortable: true },
-]
-
 const quoteColumns: DataGridColumn<TradeRow>[] = [
   { id: 'symbol', header: 'Symbol', width: 110 },
   {
@@ -127,11 +112,50 @@ function createMarketStore() {
 export function DataGridProbe() {
   const [state, setState] = useState<DataGridState>(INITIAL_STATE)
   const [activated, setActivated] = useState('none')
+  const [actionCount, setActionCount] = useState(0)
   const [realtimeActive, setRealtimeActive] = useState(true)
   const [tickCount, setTickCount] = useState(0)
   const [subscriptionCount, setSubscriptionCount] = useState(0)
   const gridRef = useRef<DataGridHandle>(null)
   const market = useMemo(() => createMarketStore(), [])
+  const columns = useMemo<DataGridColumn<TradeRow>[]>(
+    () => [
+      { id: 'symbol', header: 'Symbol', width: 110, sortable: true },
+      { id: 'price', header: 'Price', width: 120, align: 'end', sortable: true },
+      { id: 'change', header: 'Change', width: 100, align: 'end', sortable: true },
+      { id: 'venue', header: 'Venue', width: 100, sortable: true },
+      { id: 'size', header: 'Size', width: 100, align: 'end', sortable: true },
+      { id: 'side', header: 'Side', width: 90, sortable: true },
+      { id: 'pnl', header: 'PnL', width: 110, align: 'end', sortable: true },
+      { id: 'latency', header: 'Latency', width: 100, align: 'end', sortable: true },
+      {
+        id: 'status',
+        header: 'Status',
+        width: 120,
+        sortable: true,
+        cell: ({ row, value }) => (
+          <span>
+            {String(value)}{' '}
+            <button
+              type="button"
+              data-testid={`row-action-${row.id}`}
+              data-no-row-select
+              onClick={() => {
+                setActivated(`action:${row.id}`)
+                setActionCount((count) => count + 1)
+              }}
+            >
+              Act
+            </button>
+          </span>
+        ),
+      },
+      { id: 'score', header: 'Score', width: 100, align: 'end', sortable: true },
+      { id: 'rank', header: 'Rank', width: 90, align: 'end', sortable: true },
+      { id: 'id', header: 'Trade ID', width: 140, sortable: true },
+    ],
+    [setActivated, setActionCount],
+  )
 
   useEffect(() => {
     const handle = requestAnimationFrame(() => {
@@ -192,6 +216,7 @@ export function DataGridProbe() {
 
       <output data-testid="grid-state">{JSON.stringify(state)}</output>
       <output data-testid="grid-activated">{activated}</output>
+      <output data-testid="grid-action-count">{actionCount}</output>
 
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBlock: 12 }}>
         <button

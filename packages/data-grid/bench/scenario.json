@@ -3,7 +3,10 @@
   "columns": 12,
   "rowHeight": 28,
   "cellComplexity": "text + number, no nested widgets",
-  "visibleViewport": { "width": 1440, "height": 900 },
+  "visibleViewport": {
+    "width": 1440,
+    "height": 900
+  },
   "overscan": 8,
   "updateRatePerSecond": 30,
   "updatedCellRatio": 0.2,
@@ -14,5 +17,5 @@
   "runs": 5,
   "warmupRuns": 2,
   "realtimeKeys": 1000,
-  "realtimeUpdates": 5000
+  "realtimeColumns": 2
 }

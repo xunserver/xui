@@ -42,6 +42,9 @@ describe('getColumnValue', () => {
   it('returns undefined for a primitive row or a missing property', () => {
     expect(getColumnValue('text' as unknown as Row, columns[2]!)).toBeUndefined()
     expect(getColumnValue({} as Row, columns[2]!)).toBeUndefined()
+    expect(
+      getColumnValue(Object.create({ venue: 'inherited' }) as Row, columns[2]!),
+    ).toBeUndefined()
   })
 })
 

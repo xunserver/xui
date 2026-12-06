@@ -99,6 +99,10 @@ export class GridFrameScheduler {
     return this.store.getSnapshot(key)
   }
 
+  getServerSnapshot(key: DataGridCellKey): unknown {
+    return this.store.getServerSnapshot?.(key) ?? this.store.getSnapshot(key)
+  }
+
   setActive(active: boolean): void {
     if (this.isActive === active) return
     this.isActive = active

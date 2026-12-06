@@ -55,6 +55,7 @@ Rejected for the same reason: the beta needs real viewport virtualization, not a
 - Replacing the virtualizer means rewriting `engine/adapter.ts` and `grid/use-grid-virtualizer.ts`, not the public API.
 - Engine packages are bundled implementation dependencies; consumers do not install, version-match, or configure them.
 - Engine versions are pinned exactly so behavior changes arrive through an explicit XUI change.
+- `overscan` is an XUI prop: it means extra rows rendered above and below the viewport, not an engine passthrough. The XUI virtualizer hook translates it to the engine option.
 - Engine types, props, CSS variables, data attributes, and instances are not documented and not part of the SemVer contract.
 - The public contract remains `DataGridColumn<T>`, `DataGridState`, `DataGridHandle`, and the realtime store types.
 - A later table-engine adoption does not change the public API; it changes the grid model internals behind the same seam.

@@ -106,6 +106,91 @@ test.describe('Phase 9 DataGrid', () => {
     await expect(page.getByTestId('grid-activated')).toHaveText(pageRow)
   })
 
+  test('keeps native activation for header sort buttons', async ({ page }) => {
+    const grid = page.getByTestId('data-grid')
+    const header = grid.locator('[role="columnheader"][data-column-id="price"]')
+    const button = header.locator('button')
+
+    await button.focus()
+    await page.keyboard.press('Enter')
+    await expect(header).toHaveAttribute('aria-sort', 'ascending')
+    await expect(button).toBeFocused()
+
+    await page.keyboard.press(' ')
+    await expect(header).toHaveAttribute('aria-sort', 'descending')
+    await expect(button).toBeFocused()
+  })
+
+  test('keeps native activation for controls inside cells without selecting the row', async ({
+    page,
+  }) => {
+    const grid = page.getByTestId('data-grid')
+    const action = grid.getByTestId('row-action-trade-0000')
+    const row = grid.locator('[role="row"][data-row-id="trade-0000"]')
+
+    await action.focus()
+    await page.keyboard.press('Enter')
+    await expect(page.getByTestId('grid-action-count')).toHaveText('1')
+    await expect(page.getByTestId('grid-activated')).toHaveText('action:trade-0000')
+    await expect(row).toHaveAttribute('aria-selected', 'false')
+
+    await page.keyboard.press(' ')
+    await expect(page.getByTestId('grid-action-count')).toHaveText('2')
+    await expect(row).toHaveAttribute('aria-selected', 'false')
+  })
+
+  test('does not paint a focus ring before a cell receives focus', async ({ page }) => {
+    const grid = page.getByTestId('data-grid')
+    await expect(grid.locator('[data-focused]')).toHaveCount(0)
+
+    const first = grid.locator('[data-row-id="trade-0000"][data-column-id="symbol"]')
+    await first.focus()
+    await expect(first).toHaveAttribute('data-focused', '')
+  })
+
+  test('applies a hover background from semantic tokens', async ({ page }) => {
+    const grid = page.getByTestId('data-grid')
+    const row = grid.locator('[role="row"][data-row-id="trade-0001"]')
+    const cell = row.locator('[data-column-id="symbol"]')
+
+    const before = await cell.evaluate((element) => getComputedStyle(element).backgroundColor)
+    await row.hover()
+    await expect
+      .poll(async () =>
+        cell.evaluate((element) => getComputedStyle(element).backgroundColor),
+      )
+      .not.toBe(before)
+  })
+
+  test('keeps a cell tab stop after scrolling far down', async ({ page }) => {
+    const grid = page.getByTestId('data-grid')
+    await grid.locator('.xui-data-grid-viewport').evaluate((element) => {
+      element.scrollTop = element.scrollHeight
+    })
+    await page.waitForTimeout(100)
+    await expect(grid.locator('[role="row"][data-row-id="trade-0999"]')).toBeVisible()
+
+    await page.getByTestId('grid-reset').focus()
+    let enteredCell = false
+    for (let attempt = 0; attempt < 30; attempt += 1) {
+      await page.keyboard.press('Tab')
+      enteredCell = await page.evaluate(
+        () => document.activeElement?.getAttribute('role') === 'gridcell',
+      )
+      if (enteredCell) break
+    }
+
+    expect(enteredCell).toBe(true)
+    const active = await page.evaluate(() => ({
+      role: document.activeElement?.getAttribute('role'),
+      rowId: document.activeElement?.getAttribute('data-row-id'),
+      tabIndex: (document.activeElement as HTMLElement | null)?.tabIndex ?? -1,
+    }))
+    expect(active.role).toBe('gridcell')
+    expect(active.tabIndex).toBe(0)
+    expect(active.rowId).not.toBe('trade-0000')
+  })
+
   test('resizes a column from the header handle', async ({ page }) => {
     const grid = page.getByTestId('data-grid')
     const header = grid.locator('[role="columnheader"][data-column-id="price"]')

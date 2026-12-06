@@ -91,6 +91,42 @@ export function resolveStateUpdate(
   return normalizeState(typeof updater === 'function' ? updater(previous) : updater)
 }
 
+export function reuseStateSlices(
+  next: DataGridState,
+  previous: DataGridState,
+): DataGridState {
+  const pinningEqual =
+    arraysEqual(next.columnPinning.left, previous.columnPinning.left) &&
+    arraysEqual(next.columnPinning.right, previous.columnPinning.right)
+
+  return {
+    sorting: sortingEqual(next.sorting, previous.sorting)
+      ? previous.sorting
+      : next.sorting,
+    rowSelection: arraysEqual(next.rowSelection, previous.rowSelection)
+      ? previous.rowSelection
+      : next.rowSelection,
+    columnOrder: arraysEqual(next.columnOrder, previous.columnOrder)
+      ? previous.columnOrder
+      : next.columnOrder,
+    columnVisibility: recordsEqual(
+      next.columnVisibility,
+      previous.columnVisibility,
+      (left, right) => left === right,
+    )
+      ? previous.columnVisibility
+      : next.columnVisibility,
+    columnSizing: recordsEqual(
+      next.columnSizing,
+      previous.columnSizing,
+      (left, right) => left === right,
+    )
+      ? previous.columnSizing
+      : next.columnSizing,
+    columnPinning: pinningEqual ? previous.columnPinning : next.columnPinning,
+  }
+}
+
 function arraysEqual(a: readonly string[], b: readonly string[]): boolean {
   if (a.length !== b.length) return false
   for (let index = 0; index < a.length; index += 1) {

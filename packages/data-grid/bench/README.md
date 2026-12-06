@@ -15,8 +15,9 @@ not a marketing claim. Every number below has a fixed input.
 | Cell complexity | text + number, no nested widgets |
 | Visible viewport | 1440 × 900 px |
 | Overscan | 8 rows |
-| Update rate | 30 updates/second equivalent; the frame benchmark issues 5,000 updates across 1,000 cell keys |
-| Updated cell ratio | 20% of the viewport |
+| Update rate | 30 publications/second across 1,000 keys |
+| Updated cell ratio | 20% of the 1,000 keys, so the burst issues 6,000 updates (30 × 1,000 × 0.2) |
+| Realtime columns | 2 of the 12 columns |
 | Sorting | local, single-column numeric |
 | Filtering | none |
 | Runs | 5 measured after 2 warmups; raw timings report the median |
@@ -27,17 +28,22 @@ not a marketing claim. Every number below has a fixed input.
 Timing metrics:
 
 - `sortMs` — one stable sort of 100,000 rows by the numeric `price` column.
+- `sortedInteractionMs` — 100 selection + resize model updates after the dataset is already sorted. The sort and row-ID map are outside the measured region, matching the component's memoized path.
 - `columnModelMs` — 10,000 column-model resolutions for 12 columns with one pinned column.
 - `virtualizerMs` — 100 constructions of the virtualizer plus `getVirtualItems()`.
-- `framePublishMs` — one frame publication after 5,000 store updates across 1,000 keys.
+- `framePublishMs` — one frame publication after the scenario's 6,000 store updates across 1,000 keys.
 
-Structural metrics (hardware-independent, exact):
+Structural metrics are measured, not derived:
 
 - `mountedRows` — virtual items mounted for the 900 px viewport.
-- `visibleCells` — `mountedRows × 12`.
-- `realtimeSubscriptions` — `mountedRows × 2` realtime columns.
-- `frameSubscriptions` — 1,000 store keys subscribed by the frame benchmark.
+- `visibleCells` — scheduler subscriber count after subscribing every `(mounted row, column)` key.
+- `realtimeSubscriptions` — scheduler subscriber count after subscribing the realtime column keys only.
+- `frameSubscriptions` — the frame benchmark scheduler's subscriber count.
 - `updatesCoalescedPerKey` — must be 1; each dirty key publishes once per frame.
+
+The component test `tests/components/data-grid.test.tsx` separately proves the
+rendered grid routes one subscription per mounted realtime cell; the benchmark
+measures the scheduler path those cells use.
 
 ## Regression rule
 
@@ -48,9 +54,12 @@ hardware. The check uses the best of the 5 normalized runs: a GC or OS pause can
 only make a run slower, while a real regression also raises the best case.
 
 A timing metric fails when the best normalized value is more than **50%** slower
-than the baseline. Structural metrics must match the baseline exactly. A change
-that mounts more rows, subscribes whole rows instead of cells, or publishes more
-than once per key per frame fails regardless of timing noise.
+than the baseline. The 50% band catches substantial regressions; smaller timing
+drift is not a gate. Structural metrics must match the baseline exactly, so a
+change that mounts more rows, loses per-cell subscriptions, or publishes more
+than once per key per frame fails regardless of timing noise. Per-cell
+subscription granularity is also asserted directly by the component and browser
+tests.
 
 The check prints the metric, baseline, actual, and tolerance on failure and exits
 non-zero.

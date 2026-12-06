@@ -160,6 +160,8 @@ describe('Phase 9 package contract', () => {
       '[data-pinned',
       '[data-selected]',
       '[data-focused]',
+      '[data-row-parity=',
+      ':hover',
       '--data-grid-',
       'var(--xui-',
     ]) {
@@ -204,15 +206,21 @@ describe('Phase 9 benchmark and release contract', () => {
     )
     for (const metric of [
       'sortMs',
+      'sortedInteractionMs',
       'columnModelMs',
       'virtualizerMs',
       'framePublishMs',
       'mountedRows',
       'visibleCells',
       'realtimeSubscriptions',
+      'frameSubscriptions',
+      'updatesCoalescedPerKey',
     ]) {
       expect(baseline[metric], metric).toBeTypeOf('number')
     }
+    expect(
+      (baseline.normalized as Record<string, number>)['sortedInteractionMs'],
+    ).toBeTypeOf('number')
   })
 
   it('runs the benchmark check in scripts and CI', () => {
