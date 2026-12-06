@@ -34,6 +34,8 @@ export interface ComboboxRootProps {
   open?: boolean | undefined
   defaultOpen?: boolean | undefined
   onOpenChange?: ((open: boolean) => void) | undefined
+  name?: string | undefined
+  form?: string | undefined
   children?: ReactNode
 }
 
@@ -47,6 +49,8 @@ export function ComboboxRoot({
   open,
   defaultOpen,
   onOpenChange,
+  name,
+  form,
   children,
 }: ComboboxRootProps) {
   const [selectedValue, setSelectedValue] = useValueState({
@@ -73,6 +77,9 @@ export function ComboboxRoot({
         setOpen={setOpen}
       >
         {children}
+        {name === undefined ? null : (
+          <input type="hidden" name={name} form={form} value={selectedValue} readOnly />
+        )}
       </EngineCombobox.ComboboxProvider>
     </PortalScopeProvider>
   )

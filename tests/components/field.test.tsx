@@ -147,6 +147,41 @@ describe('Field and Input', () => {
     )
   })
 
+  it('accepts explicit description and error presence for Server Component composition', () => {
+    const view = render(
+      createElement(
+        Field.Root,
+        { invalid: true, hasDescription: true, hasError: true },
+        createElement(Field.Label, null, 'Email'),
+        createElement(Input, null),
+        createElement(Field.Description, null, 'We never share it.'),
+        createElement(Field.Error, null, 'Enter a valid email.'),
+      ),
+    )
+    const input = view.container.querySelector('input')!
+    const description = view.container.querySelector('.xui-field-description')!
+    const error = view.container.querySelector('.xui-field-error')!
+    const describedBy = (input.getAttribute('aria-describedby') ?? '').split(' ')
+    expect(describedBy).toEqual(expect.arrayContaining([description.id, error.id]))
+    view.unmount()
+  })
+
+  it('marks group fields and omits a dangling label htmlFor', () => {
+    const view = render(
+      createElement(
+        Field.Root,
+        { group: true },
+        createElement(Field.Label, null, 'Plan'),
+        createElement(Input, null),
+      ),
+    )
+    const root = view.container.querySelector('.xui-field')!
+    const label = view.container.querySelector('.xui-field-label')!
+    expect(root.hasAttribute('data-group')).toBe(true)
+    expect(label.hasAttribute('for')).toBe(false)
+    view.unmount()
+  })
+
   it('keeps the native onChange event API', () => {
     const onChange = vi.fn()
     const view = render(createElement(Input, { onChange, defaultValue: '' }))

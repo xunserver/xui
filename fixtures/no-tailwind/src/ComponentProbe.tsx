@@ -34,6 +34,7 @@ export function ComponentProbe() {
   const [selectedInstrument, setSelectedInstrument] = useState('')
   const [instrumentQuery, setInstrumentQuery] = useState('')
   const [comboboxOpen, setComboboxOpen] = useState(false)
+  const [submittedInstrument, setSubmittedInstrument] = useState('')
   const filteredInstruments = instruments.filter((instrument) =>
     instrument.label.toLowerCase().includes(instrumentQuery.toLowerCase()),
   )
@@ -191,26 +192,40 @@ export function ComponentProbe() {
           {symbol}|{selectOpen ? 'open' : 'closed'}
         </output>
 
-        <Combobox.Root
-          value={selectedInstrument}
-          onValueChange={setSelectedInstrument}
-          inputValue={instrumentQuery}
-          onInputValueChange={setInstrumentQuery}
-          onOpenChange={setComboboxOpen}
+        <form
+          data-testid="combobox-form"
+          onSubmit={(event) => {
+            event.preventDefault()
+            const data = new FormData(event.currentTarget)
+            setSubmittedInstrument(String(data.get('instrument') ?? ''))
+          }}
         >
-          <Combobox.Input
-            data-testid="combobox-input"
-            aria-label="Instrument"
-            placeholder="Search instruments"
-          />
-          <Combobox.Content data-testid="combobox-content">
-            {filteredInstruments.map((instrument) => (
-              <Combobox.Item key={instrument.value} value={instrument.value}>
-                {instrument.label}
-              </Combobox.Item>
-            ))}
-          </Combobox.Content>
-        </Combobox.Root>
+          <Combobox.Root
+            name="instrument"
+            value={selectedInstrument}
+            onValueChange={setSelectedInstrument}
+            inputValue={instrumentQuery}
+            onInputValueChange={setInstrumentQuery}
+            onOpenChange={setComboboxOpen}
+          >
+            <Combobox.Input
+              data-testid="combobox-input"
+              aria-label="Instrument"
+              placeholder="Search instruments"
+            />
+            <Combobox.Content data-testid="combobox-content">
+              {filteredInstruments.map((instrument) => (
+                <Combobox.Item key={instrument.value} value={instrument.value}>
+                  {instrument.label}
+                </Combobox.Item>
+              ))}
+            </Combobox.Content>
+          </Combobox.Root>
+          <button type="submit" data-testid="combobox-submit">
+            Submit instrument
+          </button>
+          <output data-testid="combobox-submitted">{submittedInstrument}</output>
+        </form>
         <output data-testid="combobox-state">
           {selectedInstrument}|{instrumentQuery}|{comboboxOpen ? 'open' : 'closed'}
         </output>

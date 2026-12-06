@@ -6,10 +6,14 @@ import { EngineCheckbox } from '../engine/adapter.js'
 export type CheckboxState = boolean | 'indeterminate'
 
 export interface CheckboxRootProps
-  extends Omit<ComponentPropsWithoutRef<'button'>, 'checked' | 'defaultChecked' | 'value'> {
+  extends Omit<ComponentPropsWithoutRef<'button'>, 'checked' | 'defaultChecked' | 'onChange'> {
   checked?: CheckboxState | undefined
   defaultChecked?: CheckboxState | undefined
   onCheckedChange?: ((checked: CheckboxState) => void) | undefined
+  required?: boolean | undefined
+  name?: string | undefined
+  form?: string | undefined
+  value?: string | undefined
 }
 
 export const CheckboxRoot = forwardRef<HTMLButtonElement, CheckboxRootProps>(

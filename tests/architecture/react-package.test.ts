@@ -83,6 +83,16 @@ describe('@xui/react', () => {
     expect(pkg.dependencies?.['@radix-ui/react-toggle']).toBe('1.2.2')
     expect(pkg.dependencies?.['@radix-ui/react-toggle-group']).toBe('1.2.2')
     expect(pkg.dependencies?.['@ariakit/react']).toBe('0.4.44')
+    for (const removed of [
+      '@radix-ui/react-dismissable-layer',
+      '@radix-ui/react-focus-scope',
+      '@radix-ui/react-popper',
+      '@radix-ui/react-portal',
+      '@radix-ui/react-presence',
+      'react-remove-scroll',
+    ]) {
+      expect(pkg.dependencies?.[removed], removed).toBeUndefined()
+    }
     expect(pkg.exports['./dist/internal/*']).toBeUndefined()
     expect(pkg.files).toEqual(expect.arrayContaining(['dist', 'README.md']))
   })

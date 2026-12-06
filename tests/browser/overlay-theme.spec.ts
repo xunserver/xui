@@ -62,6 +62,30 @@ test.describe('portaled theme scope', () => {
       .locator('.xui-dialog-overlay')
       .evaluate((element) => getComputedStyle(element).backgroundColor)
     expect(overlayColor).not.toBe('rgba(0, 0, 0, 0.5)')
+    await page.keyboard.press('Escape')
+
+    await page.getByTestId('select-trigger').click()
+    const selectContent = page.getByTestId('select-content')
+    await expect(selectContent).toBeVisible()
+    await expectScope(selectContent, 'company')
+    expect(await computed(selectContent)).toEqual({
+      background: 'rgb(255, 255, 255)',
+      borderColor: 'rgb(15, 118, 110)',
+      borderRadius: '12px',
+      boxShadow: 'rgba(4, 47, 46, 0.12) 0px 8px 24px 0px',
+    })
+    await page.keyboard.press('Escape')
+
+    await page.getByTestId('combobox-input').fill('app')
+    const comboboxContent = page.getByTestId('combobox-content')
+    await expect(comboboxContent).toBeVisible()
+    await expectScope(comboboxContent, 'company')
+    expect(await computed(comboboxContent)).toEqual({
+      background: 'rgb(255, 255, 255)',
+      borderColor: 'rgb(15, 118, 110)',
+      borderRadius: '12px',
+      boxShadow: 'rgba(4, 47, 46, 0.12) 0px 8px 24px 0px',
+    })
   })
 
   test('nested trading-light overlays use the nearest scope', async ({ page }, testInfo) => {
@@ -84,6 +108,30 @@ test.describe('portaled theme scope', () => {
       borderColor: 'rgb(123, 138, 153)',
       borderRadius: '12px',
       boxShadow: 'rgba(15, 23, 32, 0.2) 0px 24px 64px 0px',
+    })
+    await page.keyboard.press('Escape')
+
+    await page.getByTestId('light-select-trigger').click()
+    const selectContent = page.getByTestId('light-select-content')
+    await expect(selectContent).toBeVisible()
+    await expectScope(selectContent, 'trading-light')
+    expect(await computed(selectContent)).toEqual({
+      background: 'rgb(255, 255, 255)',
+      borderColor: 'rgb(123, 138, 153)',
+      borderRadius: '12px',
+      boxShadow: 'rgba(15, 23, 32, 0.12) 0px 8px 24px 0px',
+    })
+    await page.keyboard.press('Escape')
+
+    await page.getByTestId('light-combobox-input').fill('app')
+    const comboboxContent = page.getByTestId('light-combobox-content')
+    await expect(comboboxContent).toBeVisible()
+    await expectScope(comboboxContent, 'trading-light')
+    expect(await computed(comboboxContent)).toEqual({
+      background: 'rgb(255, 255, 255)',
+      borderColor: 'rgb(123, 138, 153)',
+      borderRadius: '12px',
+      boxShadow: 'rgba(15, 23, 32, 0.12) 0px 8px 24px 0px',
     })
   })
 })

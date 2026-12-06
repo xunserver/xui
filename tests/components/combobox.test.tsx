@@ -62,4 +62,34 @@ describe('Combobox', () => {
     expect(input.value).toBe('AA')
     view.unmount()
   })
+
+  it('submits the selected value through a hidden input, never the query', () => {
+    const view = render(
+      createElement(
+        'form',
+        null,
+        createElement(
+          Combobox.Root,
+          { name: 'instrument', defaultValue: 'aapl', defaultInputValue: '' },
+          createElement(Combobox.Input, { 'aria-label': 'Symbol' }),
+        ),
+      ),
+    )
+    const form = view.container.querySelector('form')!
+    const input = view.container.querySelector('input[role="combobox"]')!
+    const hidden = view.container.querySelector(
+      'input[type="hidden"][name="instrument"]',
+    ) as HTMLInputElement
+    expect(hidden.value).toBe('aapl')
+    expect(new FormData(form).get('instrument')).toBe('aapl')
+
+    const setValue = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!
+    setValue.call(input, 'ms')
+    act(() => {
+      input.dispatchEvent(new Event('input', { bubbles: true }))
+    })
+    expect(hidden.value).toBe('aapl')
+    expect(new FormData(form).get('instrument')).toBe('aapl')
+    view.unmount()
+  })
 })

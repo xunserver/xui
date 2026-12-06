@@ -30,6 +30,8 @@ describe('RadioGroup', () => {
     expect(free!.getAttribute('role')).toBe('radio')
     expect(free!.getAttribute('aria-checked')).toBe('false')
     expect(pro!.getAttribute('aria-checked')).toBe('true')
+    expect(free!.closest('label')!.textContent).toBe('Free')
+    expect(pro!.closest('label')!.textContent).toBe('Pro')
     view.unmount()
   })
 
@@ -69,11 +71,11 @@ describe('RadioGroup', () => {
     view.unmount()
   })
 
-  it('composes with Field validation state', () => {
+  it('composes with Field validation state as a labelled group', () => {
     const view = render(
       createElement(
         Field.Root,
-        { invalid: true, required: true },
+        { invalid: true, required: true, group: true },
         createElement(Field.Label, null, 'Plan'),
         createElement(
           RadioGroup,
@@ -85,6 +87,7 @@ describe('RadioGroup', () => {
     )
     const group = view.container.querySelector('.xui-radio-group')!
     const label = view.container.querySelector('.xui-field-label')!
+    expect(label.hasAttribute('for')).toBe(false)
     expect(group.getAttribute('aria-labelledby')).toBe(label.id)
     expect(group.getAttribute('aria-invalid')).toBe('true')
     expect(group.getAttribute('aria-required')).toBe('true')
@@ -92,6 +95,24 @@ describe('RadioGroup', () => {
     expect(group.getAttribute('aria-describedby')).toBe(
       view.container.querySelector('.xui-field-error')!.id,
     )
+    view.unmount()
+  })
+
+  it('does not reference an error id without Field.Error', () => {
+    const view = render(
+      createElement(
+        Field.Root,
+        { invalid: true, group: true },
+        createElement(Field.Label, null, 'Plan'),
+        createElement(
+          RadioGroup,
+          null,
+          createElement(Radio, { value: 'free' }, 'Free'),
+        ),
+      ),
+    )
+    const group = view.container.querySelector('.xui-radio-group')!
+    expect(group.getAttribute('aria-describedby')).toBeNull()
     view.unmount()
   })
 })

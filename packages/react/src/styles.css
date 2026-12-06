@@ -661,6 +661,19 @@
     gap: var(--xui-space-2);
   }
 
+  .xui-radio-field {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--xui-space-2);
+    cursor: pointer;
+  }
+
+  .xui-radio-label {
+    color: var(--xui-foreground);
+    font-family: var(--xui-font-sans);
+    font-size: var(--xui-font-size-md);
+  }
+
   .xui-radio-group[data-orientation='vertical'] {
     flex-direction: column;
   }

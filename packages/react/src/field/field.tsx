@@ -25,7 +25,10 @@ export interface FieldRootProps extends ComponentPropsWithoutRef<'div'> {
   invalid?: boolean | undefined
   required?: boolean | undefined
   disabled?: boolean | undefined
+  group?: boolean | undefined
   controlId?: string | undefined
+  hasDescription?: boolean | undefined
+  hasError?: boolean | undefined
 }
 
 export const FieldRoot = forwardRef<HTMLDivElement, FieldRootProps>(function FieldRoot(
@@ -33,7 +36,10 @@ export const FieldRoot = forwardRef<HTMLDivElement, FieldRootProps>(function Fie
     invalid = false,
     required = false,
     disabled = false,
+    group = false,
     controlId,
+    hasDescription: hasDescriptionProp,
+    hasError: hasErrorProp,
     className,
     children,
     ...props
@@ -46,10 +52,13 @@ export const FieldRoot = forwardRef<HTMLDivElement, FieldRootProps>(function Fie
   const descriptionId = `${reactId}-description`
   const errorId = `${reactId}-error`
 
-  // Presence is part of the rendered tree, not client registration, so the
-  // first SSR paint already carries the correct aria-describedby value.
-  const hasDescription = containsType(children, FieldDescription)
-  const hasError = containsType(children, FieldError)
+  // Direct children are detected for Client Component composition. Server
+  // Components receive their children as client references, so they pass
+  // hasDescription/hasError explicitly.
+  const detectedDescription = containsType(children, FieldDescription)
+  const detectedError = containsType(children, FieldError)
+  const hasDescription = hasDescriptionProp ?? detectedDescription
+  const hasError = hasErrorProp ?? detectedError
 
   const value = useMemo<FieldContextValue>(
     () => ({
@@ -60,6 +69,7 @@ export const FieldRoot = forwardRef<HTMLDivElement, FieldRootProps>(function Fie
       invalid,
       required,
       disabled,
+      group,
       hasDescription,
       hasError,
     }),
@@ -71,6 +81,7 @@ export const FieldRoot = forwardRef<HTMLDivElement, FieldRootProps>(function Fie
       invalid,
       required,
       disabled,
+      group,
       hasDescription,
       hasError,
     ],
@@ -85,6 +96,7 @@ export const FieldRoot = forwardRef<HTMLDivElement, FieldRootProps>(function Fie
         data-invalid={invalid ? '' : undefined}
         data-required={required ? '' : undefined}
         data-disabled={disabled ? '' : undefined}
+        data-group={group ? '' : undefined}
       >
         {children}
       </div>
@@ -104,7 +116,7 @@ export const FieldLabel = forwardRef<HTMLLabelElement, FieldLabelProps>(function
       {...props}
       ref={ref}
       id={id ?? field.labelId}
-      htmlFor={htmlFor ?? field.controlId}
+      htmlFor={field.group ? undefined : (htmlFor ?? field.controlId)}
       className={joinClassNames('xui-field-label', className)}
       data-disabled={field.disabled ? '' : undefined}
     >

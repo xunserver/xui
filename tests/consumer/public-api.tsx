@@ -55,11 +55,27 @@ export function AnchorButton() {
 }
 
 export const field = (
-  <Field.Root invalid required disabled controlId="email-control">
+  <Field.Root
+    invalid
+    required
+    disabled
+    controlId="email-control"
+    hasDescription
+    hasError
+  >
     <Field.Label>Email</Field.Label>
     <Input name="email" onChange={(event) => event.target.value} />
     <Field.Description>We never share it.</Field.Description>
     <Field.Error>Enter a valid email.</Field.Error>
+  </Field.Root>
+)
+
+export const groupField = (
+  <Field.Root group>
+    <Field.Label>Plan</Field.Label>
+    <RadioGroup defaultValue="free">
+      <Radio value="free">Free</Radio>
+    </RadioGroup>
   </Field.Root>
 )
 export const subpathField = <SubpathField.Root />
@@ -72,7 +88,7 @@ export const popover = (
     onDismiss={(reason) => void reason}
   >
     <Popover.Trigger>Open</Popover.Trigger>
-    <Popover.Content side="bottom" align="start" aria-label="Help">
+    <Popover.Content side="bottom" distance={8} alignmentOffset={4} aria-label="Help">
       <Popover.Close>Close</Popover.Close>
     </Popover.Content>
   </Popover.Root>
@@ -133,8 +149,10 @@ export const text = (
 export const choice = (
   <>
     <Checkbox defaultChecked="indeterminate" onCheckedChange={(next) => void next} />
+    <Checkbox name="terms" value="yes" required />
     <SubpathCheckbox />
     <Switch defaultChecked onCheckedChange={(next) => void next} />
+    <Switch name="live" value="enabled" required />
     <SubpathSwitch />
     <RadioGroup defaultValue="free" onValueChange={(value) => void value}>
       <Radio value="free">Free</Radio>
@@ -157,14 +175,14 @@ export const selectFamily = (
       <Select.Trigger aria-label="Symbol">
         <Select.Value placeholder="Choose a symbol" />
       </Select.Trigger>
-      <Select.Content>
+      <Select.Content distance={8} alignmentOffset={4}>
         <Select.Item value="aapl" textValue="Apple">
           Apple
         </Select.Item>
       </Select.Content>
     </Select.Root>
     <SubpathSelect.Root />
-    <Combobox.Root defaultValue="aapl" defaultInputValue="Apple">
+    <Combobox.Root name="instrument" form="trade-form" defaultValue="aapl" defaultInputValue="Apple">
       <Combobox.Input aria-label="Symbol" />
       <Combobox.Content>
         <Combobox.Item value="aapl">Apple</Combobox.Item>
@@ -209,6 +227,18 @@ export const engineDismiss = <Popover.Content onEscapeKeyDown={() => undefined} 
 
 // @ts-expect-error -- collision padding is engine-owned
 export const engineCollision = <Popover.Content collisionPadding={8} />
+
+// @ts-expect-error -- engine offset names are not public
+export const enginePopoverOffset = <Popover.Content sideOffset={8} />
+
+// @ts-expect-error -- engine offset names are not public
+export const engineSelectOffset = <Select.Content alignOffset={8} />
+
+// @ts-expect-error -- Checkbox labels come from Field.Label or aria-label
+export const checkboxChildren = <Checkbox>Accept terms</Checkbox>
+
+// @ts-expect-error -- Switch labels come from Field.Label or aria-label
+export const switchChildren = <Switch>Live updates</Switch>
 
 // @ts-expect-error -- engine layer callbacks are not public
 export const engineDialog = <Dialog.Content onPointerDownOutside={() => undefined} />

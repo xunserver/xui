@@ -1,6 +1,7 @@
 import { Button, Dialog, Popover } from '@xui/react'
 import { ComponentProbe } from './ComponentProbe.tsx'
 import { OverlayProbe } from './OverlayProbe.tsx'
+import { ScopedChoiceProbe } from './ScopedChoiceProbe.tsx'
 
 export function App() {
   return (
@@ -27,6 +28,7 @@ export function App() {
             <Dialog.Title>Light dialog</Dialog.Title>
           </Dialog.Content>
         </Dialog.Root>
+        <ScopedChoiceProbe />
       </div>
       <div
         className="xui-layer-probe bg-xui-surface text-xui-foreground"

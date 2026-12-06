@@ -12,12 +12,15 @@ export type CheckboxState = boolean | 'indeterminate'
 export interface CheckboxProps
   extends Omit<
     ComponentPropsWithoutRef<'button'>,
-    'checked' | 'defaultChecked' | 'onChange' | 'value'
+    'checked' | 'defaultChecked' | 'onChange' | 'children'
   > {
   checked?: CheckboxState | undefined
   defaultChecked?: CheckboxState | undefined
   onCheckedChange?: ((checked: CheckboxState) => void) | undefined
   required?: boolean | undefined
+  name?: string | undefined
+  form?: string | undefined
+  value?: string | undefined
 }
 
 function joinClassNames(...values: Array<string | undefined>): string {
@@ -63,6 +66,7 @@ export const Checkbox = forwardRef<HTMLButtonElement, CheckboxProps>(function Ch
       {...rest}
       ref={ref}
       id={resolvedId}
+      required={resolvedRequired}
       disabled={resolvedDisabled}
       aria-required={resolvedRequired ? true : undefined}
       aria-invalid={resolvedInvalid}

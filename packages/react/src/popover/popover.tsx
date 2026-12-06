@@ -68,14 +68,22 @@ export const PopoverTrigger = forwardRef<HTMLButtonElement, PopoverTriggerProps>
 
 export interface PopoverContentProps extends ComponentPropsWithoutRef<'div'> {
   side?: PopoverSide | undefined
-  sideOffset?: number | undefined
+  distance?: number | undefined
   align?: PopoverAlign | undefined
-  alignOffset?: number | undefined
+  alignmentOffset?: number | undefined
 }
 
 export const PopoverContent = forwardRef<HTMLDivElement, PopoverContentProps>(
   function PopoverContent(
-    { className, side = 'bottom', sideOffset = 4, align = 'center', children, ...props },
+    {
+      className,
+      side = 'bottom',
+      distance = 4,
+      align = 'center',
+      alignmentOffset,
+      children,
+      ...props
+    },
     ref,
   ) {
     const onDismiss = useContext(PopoverDismissContext)
@@ -85,8 +93,9 @@ export const PopoverContent = forwardRef<HTMLDivElement, PopoverContentProps>(
           {...props}
           ref={ref}
           side={side}
-          sideOffset={sideOffset}
+          sideOffset={distance}
           align={align}
+          alignOffset={alignmentOffset}
           onDismiss={onDismiss}
           className={joinClassNames('xui-popover-content', className)}
         >

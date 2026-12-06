@@ -75,4 +75,27 @@ describe('Switch', () => {
     )
     view.unmount()
   })
+
+  it('participates in native form submission and required validation', () => {
+    const view = render(
+      createElement(
+        'form',
+        null,
+        createElement(Switch, {
+          'aria-label': 'Live updates',
+          name: 'live',
+          value: 'enabled',
+          required: true,
+        }),
+      ),
+    )
+    const form = view.container.querySelector('form')!
+    const control = view.container.querySelector('.xui-switch')!
+
+    expect(form.checkValidity()).toBe(false)
+    click(control)
+    expect(form.checkValidity()).toBe(true)
+    expect(new FormData(form).get('live')).toBe('enabled')
+    view.unmount()
+  })
 })

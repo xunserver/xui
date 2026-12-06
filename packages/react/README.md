@@ -95,10 +95,38 @@ context, so placing it inside `Field.Root` is enough.
 `Field.Root` owns the control id. Set `controlId` on `Field.Root` to customize
 it; `id` on `Field.Root` is the root element's native id. Controls inside
 `Field.Root` take the Field control id, so a control-level `id` does not break
-the label association. Description and error presence is derived from the
-direct children, so the first SSR paint already includes the correct
-`aria-describedby`. Wrap `Field.Description` and `Field.Error` as direct
-children, or pass `aria-describedby` explicitly if you compose them indirectly.
+the label association.
+
+For Client Component composition, description and error presence is detected
+from direct `Field.Description` / `Field.Error` children. Server Components
+receive their children as client references, so pass `hasDescription` and
+`hasError` explicitly when composing the Field in a Server Component:
+
+```tsx
+// app/page.tsx (Server Component)
+<Field.Root invalid required hasDescription hasError>
+  <Field.Label>Email</Field.Label>
+  <Input name="email" />
+  <Field.Description>We never share it.</Field.Description>
+  <Field.Error>Enter a valid email.</Field.Error>
+</Field.Root>
+```
+
+Both paths produce the same SSR `aria-describedby` ids; the next-rsc browser
+test asserts the id targets exist after hydration.
+
+For a group control such as `RadioGroup`, set `group` on `Field.Root`. The
+label then omits `htmlFor` and the group is associated through
+`aria-labelledby`:
+
+```tsx
+<Field.Root group>
+  <Field.Label>Plan</Field.Label>
+  <RadioGroup defaultValue="free">
+    <Radio value="free">Free</Radio>
+  </RadioGroup>
+</Field.Root>
+```
 
 `invalid` propagates through `aria-invalid` and `data-invalid`;
 `Field.Error` renders only while invalid. Browser `:invalid` is not used as the
@@ -106,7 +134,7 @@ application's validation timing.
 
 Documented classes: `.xui-field`, `.xui-field-label`, `.xui-field-description`,
 `.xui-field-error`.
-Documented state: `data-invalid`, `data-required`, `data-disabled`.
+Documented state: `data-invalid`, `data-required`, `data-disabled`, `data-group`.
 
 ### Popover
 
@@ -129,12 +157,12 @@ Tooltip.
 `onDismiss(reason)` reports `'escape-key'`, `'outside-press'`, or `'focus-out'`
 in XUI vocabulary. Engine callback names such as `onEscapeKeyDown`,
 `onPointerDownOutside`, `onInteractOutside`, `onOpenAutoFocus`, and
-`onCloseAutoFocus` are not part of the public API. `side`, `sideOffset`,
-`align`, and `alignOffset` are the documented visual positioning props.
+`onCloseAutoFocus` are not part of the public API. The public positioning props
+are `side`, `distance`, `align`, and `alignmentOffset`; engine names such as
+`sideOffset` and `alignOffset` are not public.
 
 Documented classes: `.xui-popover-trigger`, `.xui-popover-content`,
 `.xui-popover-close`.
-Documented state: `data-state`, `data-side`, `data-align`.
 Component variables: `--popover-bg`, `--popover-border`.
 
 ### Dialog
@@ -256,12 +284,27 @@ Documented state: `data-invalid`, `data-disabled`.
 
 `Checkbox` is tri-state: `checked`, `unchecked`, `indeterminate`.
 `Switch` is persistent ON/OFF and has no indeterminate state.
-`RadioGroup` owns the string `value` / `defaultValue` / `onValueChange`; `Radio`
-is a group item. These are engine-backed and expose no engine types.
+`RadioGroup` owns the string `value` / `defaultValue` / `onValueChange`;
+`Radio` renders its children as the visible label after the indicator.
+
+`Checkbox` and `Switch` do **not** accept children. Give them a name with
+`Field.Label` or `aria-label`; this keeps their fixed-size control box intact.
+
+`Checkbox` and `Switch` accept `name`, `form`, `value`, and `required`. They
+render a native hidden form control, participate in `FormData` and native
+`required` validation, and use the platform default value `"on"` when `value`
+is omitted. Form values come from the checked state, not from any text input.
+
+```tsx
+<form>
+  <Checkbox name="terms" value="accepted" required />
+  <Switch name="live" value="enabled" />
+</form>
+```
 
 Documented classes: `.xui-checkbox`, `.xui-checkbox-indicator`, `.xui-switch`,
 `.xui-switch-thumb`, `.xui-radio-group`, `.xui-radio`,
-`.xui-radio-indicator`.
+`.xui-radio-indicator`, `.xui-radio-field`, `.xui-radio-label`.
 Documented state: `data-state`, `data-invalid`, `data-disabled`,
 `data-orientation`.
 
@@ -279,12 +322,13 @@ The family is split; these are three different components.
   <Select.Trigger aria-label="Symbol">
     <Select.Value placeholder="Choose a symbol" />
   </Select.Trigger>
-  <Select.Content>
+  <Select.Content distance={8} alignmentOffset={0}>
     <Select.Item value="aapl" textValue="Apple">Apple</Select.Item>
   </Select.Content>
 </Select.Root>
 
 <Combobox.Root
+  name="instrument"
   value={instrument}
   onValueChange={setInstrument}
   inputValue={query}
@@ -302,19 +346,40 @@ The family is split; these are three different components.
 - `NativeSelect` is the native `<select>` with native React `onChange`.
 - `Select` owns `value` plus `open`; item identity is `value` / `textValue` /
   `children`. Typeahead is supported. It is **not** a search input and has no
-  `searchable` prop.
+  `searchable` prop. Content positioning uses `side`, `distance`, `align`, and
+  `alignmentOffset`.
 - `Combobox` owns a selected `value`, an `inputValue`, and `open` separately.
   Filtering policy and async fetching are application-owned. The content owns
   collection scroll (§34). It is not `<Select searchable />`.
+- `Combobox.Root` accepts `name` and `form`. It renders a hidden input carrying
+  only the selected `value`; the query `inputValue` is never submitted.
 - Select and Combobox content are portaled and inherit the nearest
   `data-xui-theme` / `data-xui-density` scope.
 
 Documented classes: `.xui-native-select`, `.xui-select-trigger`,
 `.xui-select-value`, `.xui-select-content`, `.xui-select-item`,
 `.xui-combobox-input`, `.xui-combobox-content`, `.xui-combobox-item`.
-Documented state: `data-state`, `data-placeholder`, `data-invalid`,
-`data-disabled`.
+Documented state: `data-invalid`, `data-disabled`.
 Component variables: `--native-select-*`, `--select-*`, `--combobox-*`.
+
+### Behavior-engine state attributes
+
+The behavior engine emits `data-state` values that the XUI CSS uses:
+
+```text
+Toggle       on | off
+Checkbox     checked | unchecked | indeterminate
+Switch       checked | unchecked
+Radio        checked | unchecked
+Select       open | closed
+Popover      open | closed
+Dialog       open | closed
+```
+
+`data-side` / `data-align` describe floating placement. These attributes are
+rendered by the engine for styling and are tested as current behavior, but the
+React props (`pressed`, `checked`, group `value`, `open`) remain the public
+state contract. Do not infer application state from engine attributes.
 
 ## Client boundaries
 

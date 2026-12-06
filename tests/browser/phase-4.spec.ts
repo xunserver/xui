@@ -87,6 +87,7 @@ test.describe('Phase 4 controls', () => {
   test('RadioGroup owns the value and moves selection with the keyboard', async ({ page }) => {
     const free = page.getByTestId('radio-free')
     const pro = page.getByTestId('radio-pro')
+    await expect(page.getByRole('radio', { name: 'Free' })).toBeVisible()
     await expect(free).toHaveAttribute('aria-checked', 'true')
 
     await pro.click()
@@ -151,6 +152,11 @@ test.describe('Phase 4 controls', () => {
     await page.getByRole('option', { name: 'Apple' }).click()
     await expect(input).toHaveValue('aapl')
     await expect(page.getByTestId('combobox-state')).toHaveText('aapl|aapl|closed')
+
+    const hidden = page.locator('input[type="hidden"][name="instrument"]')
+    await expect(hidden).toHaveValue('aapl')
+    await page.getByTestId('combobox-submit').click()
+    await expect(page.getByTestId('combobox-submitted')).toHaveText('aapl')
 
     await input.fill('mic')
     await expect(page.getByRole('option', { name: 'Microsoft' })).toBeVisible()

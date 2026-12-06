@@ -19,3 +19,12 @@ directly, portaled content inherits the nearest `data-xui-theme` /
 favor of the engine's high-level Popover/Dialog, and Field/Button accessibility
 and composition defects are fixed (`controlId`, SSR-safe describedby,
 render-path disabled activation, HTMLElement refs).
+
+Follow-up review fixes: `Radio` renders its children as the visible label;
+`RadioGroup` only references an error id when `Field.Error` exists;
+`Combobox.Root` accepts `name`/`form` and submits only the selected value
+through a hidden input; `Checkbox`/`Switch` support `name`/`form`/`value` and
+native required validation; floating content uses the XUI `distance` /
+`alignmentOffset` prop names; `Field.Root` accepts explicit
+`hasDescription`/`hasError` for Server Component composition and `group` for
+group controls.

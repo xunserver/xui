@@ -4,10 +4,14 @@ import { forwardRef, type ComponentPropsWithoutRef } from 'react'
 import { EngineSwitch } from '../engine/adapter.js'
 
 export interface SwitchRootProps
-  extends Omit<ComponentPropsWithoutRef<'button'>, 'checked' | 'defaultChecked' | 'value'> {
+  extends Omit<ComponentPropsWithoutRef<'button'>, 'checked' | 'defaultChecked' | 'onChange'> {
   checked?: boolean | undefined
   defaultChecked?: boolean | undefined
   onCheckedChange?: ((checked: boolean) => void) | undefined
+  required?: boolean | undefined
+  name?: string | undefined
+  form?: string | undefined
+  value?: string | undefined
 }
 
 export const SwitchRoot = forwardRef<HTMLButtonElement, SwitchRootProps>(function SwitchRoot(

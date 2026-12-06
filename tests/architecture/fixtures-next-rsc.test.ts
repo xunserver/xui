@@ -25,6 +25,8 @@ describe('next-rsc fixture', () => {
     expect(page).toContain('Server-rendered screen reader text')
     expect(page).toContain('Field.Root')
     expect(page).toContain('Field.Label')
+    expect(page).toContain('hasDescription')
+    expect(page).toContain('hasError')
     expect(page).toContain('Input')
     expect(page).toContain('server-field-input')
     expect(page).toContain('XUI next-rsc fixture')

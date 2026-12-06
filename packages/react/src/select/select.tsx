@@ -109,17 +109,22 @@ export const SelectValue = forwardRef<HTMLSpanElement, SelectValueProps>(
 
 export interface SelectContentProps extends ComponentPropsWithoutRef<'div'> {
   side?: SelectSide | undefined
-  sideOffset?: number | undefined
+  distance?: number | undefined
   align?: SelectAlign | undefined
-  alignOffset?: number | undefined
+  alignmentOffset?: number | undefined
 }
 
 export const SelectContent = forwardRef<HTMLDivElement, SelectContentProps>(
-  function SelectContent({ className, ...props }, ref) {
+  function SelectContent(
+    { className, distance, alignmentOffset, ...props },
+    ref,
+  ) {
     return (
       <InternalSelectContent
         {...props}
         ref={ref}
+        sideOffset={distance}
+        alignOffset={alignmentOffset}
         className={joinClassNames('xui-select-content', className)}
       />
     )

@@ -7,12 +7,15 @@ import { useFieldContext } from '../field/field-context.js'
 export interface SwitchProps
   extends Omit<
     ComponentPropsWithoutRef<'button'>,
-    'checked' | 'defaultChecked' | 'onChange' | 'value'
+    'checked' | 'defaultChecked' | 'onChange' | 'children'
   > {
   checked?: boolean | undefined
   defaultChecked?: boolean | undefined
   onCheckedChange?: ((checked: boolean) => void) | undefined
   required?: boolean | undefined
+  name?: string | undefined
+  form?: string | undefined
+  value?: string | undefined
 }
 
 function joinClassNames(...values: Array<string | undefined>): string {
@@ -58,6 +61,7 @@ export const Switch = forwardRef<HTMLButtonElement, SwitchProps>(function Switch
       {...rest}
       ref={ref}
       id={resolvedId}
+      required={resolvedRequired}
       disabled={resolvedDisabled}
       aria-required={resolvedRequired ? true : undefined}
       aria-invalid={resolvedInvalid}

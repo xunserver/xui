@@ -91,4 +91,40 @@ describe('Checkbox', () => {
     expect(box.hasAttribute('data-disabled')).toBe(true)
     view.unmount()
   })
+
+  it('participates in native form submission and required validation', () => {
+    const view = render(
+      createElement(
+        'form',
+        null,
+        createElement(Checkbox, {
+          'aria-label': 'Terms',
+          name: 'terms',
+          value: 'yes',
+          required: true,
+        }),
+      ),
+    )
+    const form = view.container.querySelector('form')!
+    const box = view.container.querySelector('.xui-checkbox')!
+
+    expect(form.checkValidity()).toBe(false)
+    click(box)
+    expect(form.checkValidity()).toBe(true)
+    expect(new FormData(form).get('terms')).toBe('yes')
+    view.unmount()
+  })
+
+  it('uses the native default form value when value is omitted', () => {
+    const view = render(
+      createElement(
+        'form',
+        null,
+        createElement(Checkbox, { 'aria-label': 'Terms', name: 'terms', defaultChecked: true }),
+      ),
+    )
+    const form = view.container.querySelector('form')!
+    expect(new FormData(form).get('terms')).toBe('on')
+    view.unmount()
+  })
 })

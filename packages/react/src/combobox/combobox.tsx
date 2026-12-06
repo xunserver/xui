@@ -19,6 +19,8 @@ export interface ComboboxRootProps {
   open?: boolean | undefined
   defaultOpen?: boolean | undefined
   onOpenChange?: ((open: boolean) => void) | undefined
+  name?: string | undefined
+  form?: string | undefined
   children?: ReactNode
 }
 

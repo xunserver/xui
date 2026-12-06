@@ -10,6 +10,7 @@ export interface FieldContextValue {
   invalid: boolean
   required: boolean
   disabled: boolean
+  group: boolean
   hasDescription: boolean
   hasError: boolean
 }

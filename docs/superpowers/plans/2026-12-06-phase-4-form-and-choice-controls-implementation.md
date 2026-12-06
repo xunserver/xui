@@ -132,6 +132,23 @@ Combobox    value / defaultValue / onValueChange
             open / defaultOpen / onOpenChange
 ```
 
+## RSC Field Contract (review D3)
+
+Server Components receive `Field.Description` / `Field.Error` as client
+references, so comparing `child.type` cannot establish presence on the server.
+The public contract therefore supports both paths:
+
+- Client Component composition: direct `Field.Description` / `Field.Error`
+  children are detected automatically.
+- Server Component composition: `Field.Root` accepts explicit
+  `hasDescription` / `hasError` props. The generated description/error ids stay
+  deterministic and the SSR `aria-describedby` points at the rendered elements.
+- Group controls such as `RadioGroup` use `Field.Root group`; `Field.Label`
+  omits `htmlFor` and the group is associated through `aria-labelledby`.
+
+Evidence: `field.test.tsx` (explicit presence, group), `next-rsc.spec.ts`
+(SSR id targets and hydration consistency).
+
 ## File Structure
 
 ```text

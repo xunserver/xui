@@ -51,7 +51,7 @@ export const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(function R
 
   const describedBy = [
     field?.hasDescription ? field.descriptionId : undefined,
-    invalid ? field?.errorId : undefined,
+    invalid && field?.hasError ? field.errorId : undefined,
     ariaDescribedBy,
   ]
     .filter((value): value is string => Boolean(value))
@@ -81,16 +81,19 @@ export interface RadioProps extends Omit<ComponentPropsWithoutRef<'button'>, 'va
 }
 
 export const Radio = forwardRef<HTMLButtonElement, RadioProps>(function Radio(
-  { className, ...props },
+  { className, children, ...props },
   ref,
 ) {
   return (
-    <RadioItem
-      {...props}
-      ref={ref}
-      className={joinClassNames('xui-radio', className)}
-    >
-      <RadioIndicator className="xui-radio-indicator" aria-hidden="true" />
-    </RadioItem>
+    <label className="xui-radio-field">
+      <RadioItem
+        {...props}
+        ref={ref}
+        className={joinClassNames('xui-radio', className)}
+      >
+        <RadioIndicator className="xui-radio-indicator" aria-hidden="true" />
+      </RadioItem>
+      {children === undefined ? null : <span className="xui-radio-label">{children}</span>}
+    </label>
   )
 })
