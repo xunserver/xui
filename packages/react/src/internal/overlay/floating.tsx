@@ -19,10 +19,10 @@ import {
   usePortalScopeState,
 } from '../context/portal-scope.js'
 import { EnginePopover } from '../engine/adapter.js'
-import { claimEscape, useEscapeLayer, type EscapeLayerHandle } from '../escape-stack.js'
+import { claimEscape, useEscapeLayer } from '../escape-stack.js'
 import { useOpenState } from '../state/use-open-state.js'
 
-const FloatingLayerContext = createContext<EscapeLayerHandle | null>(null)
+const FloatingLayerContext = createContext<symbol | null>(null)
 
 export type FloatingSide = 'top' | 'right' | 'bottom' | 'left'
 export type FloatingAlign = 'start' | 'center' | 'end'

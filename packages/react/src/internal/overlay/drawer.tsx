@@ -5,15 +5,24 @@ import {
   forwardRef,
   useCallback,
   useContext,
+  useMemo,
   type ComponentPropsWithoutRef,
   type ReactElement,
   type ReactNode,
 } from 'react'
+import { mergeRefs } from '../composition/merge-refs.js'
+import { usePortalContainer } from '../context/portal-container.js'
+import {
+  PortalScopeProvider,
+  usePortalScopeCapture,
+  usePortalScopeState,
+} from '../context/portal-scope.js'
 import { EngineDialog } from '../engine/adapter.js'
-import { claimEscape, useEscapeLayer, type EscapeLayerHandle } from '../escape-stack.js'
+import { claimEscape, useEscapeLayer } from '../escape-stack.js'
+import { ScopedPortalContent } from '../scoped-portal.js'
 import { useOpenState } from '../state/use-open-state.js'
 
-const DrawerLayerContext = createContext<EscapeLayerHandle | null>(null)
+const DrawerLayerContext = createContext<symbol | null>(null)
 
 export type DrawerSide = 'top' | 'right' | 'bottom' | 'left'
 export type DrawerDismissReason = 'escape' | 'outside-press'
@@ -29,10 +38,13 @@ export function DrawerOverlayRoot({ open, defaultOpen, onOpenChange, children }:
   const [resolvedOpen, setOpen] = useOpenState({ open, defaultOpen, onOpenChange })
   const close = useCallback(() => setOpen(false), [setOpen])
   const layer = useEscapeLayer(close, resolvedOpen)
+  const [scope, capture] = usePortalScopeState()
   return (
-    <EngineDialog.Root open={resolvedOpen} onOpenChange={setOpen} modal>
-      <DrawerLayerContext.Provider value={layer}>{children}</DrawerLayerContext.Provider>
-    </EngineDialog.Root>
+    <PortalScopeProvider scope={scope} capture={capture}>
+      <EngineDialog.Root open={resolvedOpen} onOpenChange={setOpen} modal>
+        <DrawerLayerContext.Provider value={layer}>{children}</DrawerLayerContext.Provider>
+      </EngineDialog.Root>
+    </PortalScopeProvider>
   )
 }
 
@@ -44,10 +56,16 @@ export interface DrawerOverlayTriggerProps
 
 export const DrawerOverlayTrigger = forwardRef<HTMLButtonElement, DrawerOverlayTriggerProps>(
   function DrawerOverlayTrigger({ render, ...props }, ref) {
+    const capture = usePortalScopeCapture()
+    const mergedRef = useMemo(() => mergeRefs(ref, capture), [ref, capture])
     if (render !== undefined) {
-      return <EngineDialog.Trigger asChild>{render}</EngineDialog.Trigger>
+      return (
+        <EngineDialog.Trigger asChild ref={capture}>
+          {render}
+        </EngineDialog.Trigger>
+      )
     }
-    return <EngineDialog.Trigger {...props} ref={ref} />
+    return <EngineDialog.Trigger {...props} ref={mergedRef} />
   },
 )
 
@@ -57,7 +75,12 @@ export interface DrawerOverlayPortalProps {
 }
 
 export function DrawerOverlayPortal({ container, children }: DrawerOverlayPortalProps) {
-  return <EngineDialog.Portal container={container}>{children}</EngineDialog.Portal>
+  const contextContainer = usePortalContainer()
+  return (
+    <EngineDialog.Portal container={container === undefined ? contextContainer : container}>
+      <ScopedPortalContent>{children}</ScopedPortalContent>
+    </EngineDialog.Portal>
+  )
 }
 
 export const DrawerOverlayBackdrop = forwardRef<HTMLDivElement, ComponentPropsWithoutRef<'div'>>(

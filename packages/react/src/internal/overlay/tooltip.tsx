@@ -4,12 +4,20 @@ import {
   createContext,
   forwardRef,
   useContext,
+  useMemo,
   type ComponentPropsWithoutRef,
   type ReactElement,
   type ReactNode,
 } from 'react'
+import { mergeRefs } from '../composition/merge-refs.js'
 import { usePortalContainer } from '../context/portal-container.js'
+import {
+  PortalScopeProvider,
+  usePortalScopeCapture,
+  usePortalScopeState,
+} from '../context/portal-scope.js'
 import { EngineTooltip } from '../engine/adapter.js'
+import { ScopedPortalContent } from '../scoped-portal.js'
 import { useOpenState } from '../state/use-open-state.js'
 
 export type TooltipSide = 'top' | 'right' | 'bottom' | 'left'
@@ -55,12 +63,15 @@ export function TooltipOverlayRoot({
   children,
 }: TooltipOverlayRootProps) {
   const [resolvedOpen, setOpen] = useOpenState({ open, defaultOpen, onOpenChange })
+  const [scope, capture] = usePortalScopeState()
   return (
-    <TooltipOpenContext.Provider value={resolvedOpen}>
-      <EngineTooltip.Root open={resolvedOpen} onOpenChange={setOpen}>
-        {children}
-      </EngineTooltip.Root>
-    </TooltipOpenContext.Provider>
+    <PortalScopeProvider scope={scope} capture={capture}>
+      <TooltipOpenContext.Provider value={resolvedOpen}>
+        <EngineTooltip.Root open={resolvedOpen} onOpenChange={setOpen}>
+          {children}
+        </EngineTooltip.Root>
+      </TooltipOpenContext.Provider>
+    </PortalScopeProvider>
   )
 }
 
@@ -72,10 +83,16 @@ export interface TooltipOverlayTriggerProps
 
 export const TooltipOverlayTrigger = forwardRef<HTMLButtonElement, TooltipOverlayTriggerProps>(
   function TooltipOverlayTrigger({ render, ...props }, ref) {
+    const capture = usePortalScopeCapture()
+    const mergedRef = useMemo(() => mergeRefs(ref, capture), [ref, capture])
     if (render !== undefined) {
-      return <EngineTooltip.Trigger asChild>{render}</EngineTooltip.Trigger>
+      return (
+        <EngineTooltip.Trigger asChild ref={capture}>
+          {render}
+        </EngineTooltip.Trigger>
+      )
     }
-    return <EngineTooltip.Trigger {...props} ref={ref} />
+    return <EngineTooltip.Trigger {...props} ref={mergedRef} />
   },
 )
 
@@ -88,7 +105,7 @@ export function TooltipOverlayPortal({ container, children }: TooltipOverlayPort
   const contextContainer = usePortalContainer()
   return (
     <EngineTooltip.Portal container={container === undefined ? contextContainer : container}>
-      {children}
+      <ScopedPortalContent>{children}</ScopedPortalContent>
     </EngineTooltip.Portal>
   )
 }

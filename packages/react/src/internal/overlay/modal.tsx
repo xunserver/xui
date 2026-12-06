@@ -19,10 +19,10 @@ import {
 } from '../context/portal-scope.js'
 import { usePortalContainer } from '../context/portal-container.js'
 import { EngineDialog } from '../engine/adapter.js'
-import { claimEscape, useEscapeLayer, type EscapeLayerHandle } from '../escape-stack.js'
+import { claimEscape, useEscapeLayer } from '../escape-stack.js'
 import { useOpenState } from '../state/use-open-state.js'
 
-const ModalLayerContext = createContext<EscapeLayerHandle | null>(null)
+const ModalLayerContext = createContext<symbol | null>(null)
 
 export interface ModalOverlayProps {
   open?: boolean | undefined

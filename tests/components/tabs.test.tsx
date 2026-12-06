@@ -162,6 +162,47 @@ describe('Tabs public parts', () => {
     expect(spy.mock.calls.some((call) => String(call[0]).includes('duplicated'))).toBe(true)
   })
 
+  it('warns for duplicated content values too', () => {
+    const spy = vi.spyOn(console, 'error').mockImplementation(() => {})
+    render(
+      createElement(
+        TabsRoot,
+        null,
+        createElement(
+          TabsList,
+          null,
+          createElement(TabsTrigger, { value: 'dup' }, 'One'),
+        ),
+        createElement(TabsContent, { value: 'dup' }, 'Panel A'),
+        createElement(TabsContent, { value: 'dup' }, 'Panel B'),
+      ),
+    )
+    expect(spy.mock.calls.some((call) => String(call[0]).includes('duplicated'))).toBe(true)
+  })
+
+  it('selects nothing when defaultValue matches no rendered trigger', () => {
+    const { container } = render(
+      createElement(
+        TabsRoot,
+        { defaultValue: 'missing' },
+        createElement(
+          TabsList,
+          null,
+          createElement(TabsTrigger, { value: 'one' }, 'One'),
+          createElement(TabsTrigger, { value: 'two' }, 'Two'),
+        ),
+        createElement(TabsContent, { value: 'one' }, 'Panel one'),
+        createElement(TabsContent, { value: 'two' }, 'Panel two'),
+      ),
+    )
+    for (const trigger of tabs(container).querySelectorAll('[role="tab"]')) {
+      expect(trigger.getAttribute('data-state')).toBe('inactive')
+    }
+    for (const panel of tabs(container).querySelectorAll('[role="tabpanel"]')) {
+      expect(panel.hasAttribute('hidden')).toBe(true)
+    }
+  })
+
   it('does not activate a disabled trigger', () => {
     const onValueChange = vi.fn()
     const { container } = render(

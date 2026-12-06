@@ -23,6 +23,8 @@ test('server page renders XUI markup without a page-level use client directive',
   expect(html).toContain('Server-rendered description')
   expect(html).toContain('Server-rendered error')
   expect(html).toContain('xui-dialog-trigger')
+  expect(html).toContain('server-alert-trigger')
+  expect(html).toContain('xui-alert-dialog-trigger')
   expect(html).toContain('server-tabs')
   expect(html).toContain('xui-tabs-list')
   expect(html).toContain('xui-tabs-trigger')
@@ -50,6 +52,7 @@ test('server page renders XUI markup without a page-level use client directive',
   await expect(page.getByTestId('server-field-input')).toBeVisible()
   await expect(page.getByTestId('button-default')).toBeVisible()
   await expect(page.getByTestId('field-input')).toBeVisible()
+  await expect(page.getByTestId('server-alert-trigger')).toBeVisible()
   await expect(page.getByTestId('server-tabs')).toBeVisible()
   await expect(page.getByTestId('server-tabs').getByRole('tab', { name: 'Overview' })).toBeVisible()
 

@@ -1,6 +1,6 @@
 'use client'
 
-import { useLayoutEffect, useMemo } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef } from 'react'
 
 /*
  * XUI-owned Escape ownership stack.
@@ -9,51 +9,68 @@ import { useLayoutEffect, useMemo } from 'react'
  * captured in an effect, so a lower layer can keep its document keydown
  * listener for a commit after a nested layer opens. During that window one
  * Escape reaches both layers and both dismiss. Layers register here in a
- * layout effect. A layer that is not the top prevents the engine's dismissal
- * and closes the top layer itself, so only the top layer closes.
+ * layout effect. A layer that is in the stack but not on top prevents the
+ * engine's dismissal and closes the top layer itself, so only the top layer
+ * closes. A layer that is no longer in the stack (Radix already closed it for
+ * this Escape) never closes a lower layer.
  *
- * Each layer carries a monotonic sequence. If a layer's handler runs after its
- * own entry was removed (Radix already closed it for this Escape), the top is
- * older than the caller, so the caller must not close it.
+ * Stack membership, not creation order, decides ownership: an overlay may be
+ * created before another one and opened after it.
  */
-export interface EscapeLayerHandle {
-  readonly id: symbol
-  readonly seq: number
-}
+declare const process: { versions?: { node?: string } } | undefined
 
-interface EscapeLayerEntry {
+const useIsomorphicLayoutEffect =
+  typeof process !== 'undefined' && process.versions?.node !== undefined
+    ? useEffect
+    : useLayoutEffect
+
+interface EscapeLayer {
   readonly id: symbol
-  readonly seq: number
   readonly close: () => void
 }
 
-const escapeLayers: EscapeLayerEntry[] = []
-let nextLayerSeq = 0
+const escapeLayers: EscapeLayer[] = []
 
-export function useEscapeLayer(close: () => void, enabled: boolean): EscapeLayerHandle {
-  const handle = useMemo<EscapeLayerHandle>(
-    () => ({ id: Symbol('xui-escape-layer'), seq: (nextLayerSeq += 1) }),
-    [],
-  )
-  useLayoutEffect(() => {
+export function useEscapeLayer(close: () => void, enabled: boolean): symbol {
+  const id = useMemo(() => Symbol('xui-escape-layer'), [])
+  const closingRef = useRef(false)
+  const guardedClose = useCallback(() => {
+    if (closingRef.current) return
+    closingRef.current = true
+    close()
+  }, [close])
+  useIsomorphicLayoutEffect(() => {
     if (!enabled) return
-    const entry: EscapeLayerEntry = { id: handle.id, seq: handle.seq, close }
+    closingRef.current = false
+    const entry: EscapeLayer = { id, close: guardedClose }
     escapeLayers.push(entry)
     return () => {
       const index = escapeLayers.indexOf(entry)
       if (index >= 0) escapeLayers.splice(index, 1)
     }
-  }, [handle, close, enabled])
-  return handle
+  }, [id, guardedClose, enabled])
+  return id
+}
+
+export function registerEscapeLayer(close: () => void): symbol {
+  const id = Symbol('xui-escape-layer')
+  escapeLayers.push({ id, close })
+  return id
+}
+
+export function unregisterEscapeLayer(id: symbol): void {
+  const index = escapeLayers.findIndex((entry) => entry.id === id)
+  if (index >= 0) escapeLayers.splice(index, 1)
 }
 
 export function claimEscape(
-  layer: EscapeLayerHandle,
+  id: symbol,
   event: { preventDefault: () => void; stopImmediatePropagation?: () => void },
 ): boolean {
+  const index = escapeLayers.findIndex((entry) => entry.id === id)
+  if (index < 0) return false
   const top = escapeLayers[escapeLayers.length - 1]
-  if (top === undefined || top.id === layer.id) return false
-  if (top.seq <= layer.seq) return false
+  if (top === undefined || top.id === id) return false
   event.preventDefault()
   event.stopImmediatePropagation?.()
   top.close()

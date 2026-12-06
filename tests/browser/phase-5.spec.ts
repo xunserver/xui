@@ -65,15 +65,32 @@ test.describe('Phase 5 overlay and navigation', () => {
     await expect(page.getByRole('menu')).toBeVisible()
   })
 
+
+  test('DropdownMenu typeahead matches item text', async ({ page }) => {
+    await page.getByTestId('p5-menu-trigger').click()
+    await page.keyboard.type('a')
+    await expect(page.getByRole('menuitemcheckbox', { name: 'Auto refresh' })).toHaveAttribute(
+      'data-highlighted',
+      '',
+    )
+    await page.waitForTimeout(1200)
+    await page.keyboard.type('w')
+    await expect(page.getByRole('menuitemradio', { name: 'Week' })).toHaveAttribute(
+      'data-highlighted',
+      '',
+    )
+  })
+
   test('DropdownMenu opens a submenu and Escape closes only the submenu', async ({ page }) => {
     await page.getByTestId('p5-menu-trigger').click()
     const subTrigger = page.getByRole('menuitem', { name: 'More' })
     await subTrigger.hover()
     await page.keyboard.press('ArrowRight')
     await expect(page.getByRole('menuitem', { name: 'Export' })).toBeVisible()
-    await page.keyboard.press('ArrowLeft')
+    await page.keyboard.press('Escape')
     await expect(page.getByRole('menuitem', { name: 'Export' })).toHaveCount(0)
     await expect(page.getByRole('menuitem', { name: 'Buy' })).toBeVisible()
+    await expect(subTrigger).toBeFocused()
   })
 
   test('ContextMenu opens from the keyboard and returns focus', async ({ page }) => {

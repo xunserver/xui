@@ -1,5 +1,10 @@
 import { expect, test, type Page, type TestInfo } from '@playwright/test'
 
+/*
+ * Phase 5 captures the documented default/closed and open states. Hover,
+ * focus-visible, and active sweeps are asserted by the behavior specs; they
+ * are not part of the committed evidence set until Phase 8 baselines.
+ */
 const requireBaselines = process.env.XUI_VISUAL_BASELINES === '1'
 
 interface ComponentSpec {
@@ -25,7 +30,7 @@ const DENSITIES = ['compact', 'default', 'comfortable']
 
 const PROJECT_THEMES: Record<string, string[]> = {
   'vite-react': ['trading-dark', 'trading-light'],
-  'company-theme': ['company'],
+  'company-theme': ['trading-dark', 'trading-light', 'company'],
   'no-tailwind': ['trading-dark'],
   'next-rsc': ['trading-dark'],
 }

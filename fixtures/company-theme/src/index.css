@@ -1,3 +1,5 @@
 @import "@xui/theme/tokens.css";
+@import "@xui/theme/trading-dark.css";
+@import "@xui/theme/trading-light.css";
 @import "@xui/react/styles.css";
 @import "./company-theme.css";

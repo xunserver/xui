@@ -25,8 +25,10 @@ function joinClassNames(...values: Array<string | undefined>): string {
 export type TabsOrientation = 'horizontal' | 'vertical'
 export type TabsActivationMode = 'automatic' | 'manual'
 
+type TabsPartKind = 'trigger' | 'content'
+
 interface TabsRegistry {
-  register: (value: string) => () => void
+  register: (kind: TabsPartKind, value: string) => () => void
 }
 
 const TabsRegistryContext = createContext<TabsRegistry | null>(null)
@@ -50,19 +52,21 @@ export function TabsRoot({
   className,
   children,
 }: TabsRootProps) {
-  const counts = useRef(new Map<string, number>())
+  const triggerCounts = useRef(new Map<string, number>())
+  const contentCounts = useRef(new Map<string, number>())
   const registry = useMemo<TabsRegistry>(
     () => ({
-      register(value) {
-        const next = (counts.current.get(value) ?? 0) + 1
-        counts.current.set(value, next)
+      register(kind, value) {
+        const counts = kind === 'trigger' ? triggerCounts.current : contentCounts.current
+        const next = (counts.get(value) ?? 0) + 1
+        counts.set(value, next)
         if (next > 1 && isDevelopment()) {
-          console.error(`[xui] Tabs value "${value}" is duplicated within one Tabs.Root.`)
+          console.error(`[xui] Tabs ${kind} value "${value}" is duplicated within one Tabs.Root.`)
         }
         return () => {
-          const current = (counts.current.get(value) ?? 1) - 1
-          if (current <= 0) counts.current.delete(value)
-          else counts.current.set(value, current)
+          const current = (counts.get(value) ?? 1) - 1
+          if (current <= 0) counts.delete(value)
+          else counts.set(value, current)
         }
       },
     }),
@@ -111,7 +115,7 @@ export const TabsTrigger = forwardRef<HTMLButtonElement, TabsTriggerProps>(funct
   ref,
 ) {
   const registry = useContext(TabsRegistryContext)
-  useEffect(() => registry?.register(value), [registry, value])
+  useEffect(() => registry?.register('trigger', value), [registry, value])
   return (
     <TabsOverlayTrigger
       {...props}
@@ -129,12 +133,15 @@ export interface TabsContentProps extends ComponentPropsWithoutRef<'div'> {
 }
 
 export const TabsContent = forwardRef<HTMLDivElement, TabsContentProps>(function TabsContent(
-  { className, ...props },
+  { className, value, ...props },
   ref,
 ) {
+  const registry = useContext(TabsRegistryContext)
+  useEffect(() => registry?.register('content', value), [registry, value])
   return (
     <TabsOverlayContent
       {...props}
+      value={value}
       ref={ref}
       className={joinClassNames('xui-tabs-content', className)}
     />

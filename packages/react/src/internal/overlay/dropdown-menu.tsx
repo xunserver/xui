@@ -6,17 +6,36 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useMemo,
+  useRef,
   useState,
   type ComponentPropsWithoutRef,
   type ReactElement,
   type ReactNode,
 } from 'react'
+import { mergeRefs } from '../composition/merge-refs.js'
+import { usePortalContainer } from '../context/portal-container.js'
+import {
+  PortalScopeProvider,
+  usePortalScopeCapture,
+  usePortalScopeState,
+} from '../context/portal-scope.js'
 import { EngineDropdownMenu } from '../engine/adapter.js'
-import { claimEscape, useEscapeLayer, type EscapeLayerHandle } from '../escape-stack.js'
+import { claimEscape, useEscapeLayer } from '../escape-stack.js'
+import { ScopedPortalContent } from '../scoped-portal.js'
 import { useControllableState } from '../state/use-controllable-state.js'
 import { useOpenState } from '../state/use-open-state.js'
 
-const MenuLayerContext = createContext<EscapeLayerHandle | null>(null)
+const MenuLayerContext = createContext<symbol | null>(null)
+
+interface SubLayerState {
+  readonly id: symbol
+  readonly close: () => void
+}
+
+const SubLayerContext = createContext<SubLayerState | null>(null)
+
+const SubTriggerRefContext = createContext<{ current: HTMLDivElement | null } | null>(null)
 
 export type MenuDismissReason = 'escape' | 'outside-press'
 export type MenuSide = 'top' | 'right' | 'bottom' | 'left'
@@ -97,23 +116,32 @@ export function MenuOverlayRoot({ open, defaultOpen, onOpenChange, children }: M
   const close = useCallback(() => setOpen(false), [setOpen])
   const layer = useEscapeLayer(close, resolvedOpen)
   const [wrapFocus, setWrapFocus] = useState(true)
+  const [scope, capture] = usePortalScopeState()
   return (
     <MenuLayerContext.Provider value={layer}>
-      <MenuWrapFocusContext.Provider value={{ wrapFocus, setWrapFocus }}>
-        <EngineDropdownMenu.Root open={resolvedOpen} onOpenChange={setOpen} modal>
-          {children}
-        </EngineDropdownMenu.Root>
-      </MenuWrapFocusContext.Provider>
+      <PortalScopeProvider scope={scope} capture={capture}>
+        <MenuWrapFocusContext.Provider value={{ wrapFocus, setWrapFocus }}>
+          <EngineDropdownMenu.Root open={resolvedOpen} onOpenChange={setOpen} modal>
+            {children}
+          </EngineDropdownMenu.Root>
+        </MenuWrapFocusContext.Provider>
+      </PortalScopeProvider>
     </MenuLayerContext.Provider>
   )
 }
 
 export const MenuOverlayTrigger = forwardRef<HTMLButtonElement, MenuOverlayTriggerProps>(
   function MenuOverlayTrigger({ render, ...props }, ref) {
+    const capture = usePortalScopeCapture()
+    const mergedRef = useMemo(() => mergeRefs(ref, capture), [ref, capture])
     if (render !== undefined) {
-      return <EngineDropdownMenu.Trigger asChild>{render}</EngineDropdownMenu.Trigger>
+      return (
+        <EngineDropdownMenu.Trigger asChild ref={capture}>
+          {render}
+        </EngineDropdownMenu.Trigger>
+      )
     }
-    return <EngineDropdownMenu.Trigger {...props} ref={ref} />
+    return <EngineDropdownMenu.Trigger {...props} ref={mergedRef} />
   },
 )
 
@@ -123,7 +151,12 @@ export interface MenuOverlayPortalProps {
 }
 
 export function MenuOverlayPortal({ container, children }: MenuOverlayPortalProps) {
-  return <EngineDropdownMenu.Portal container={container}>{children}</EngineDropdownMenu.Portal>
+  const contextContainer = usePortalContainer()
+  return (
+    <EngineDropdownMenu.Portal container={container === undefined ? contextContainer : container}>
+      <ScopedPortalContent>{children}</ScopedPortalContent>
+    </EngineDropdownMenu.Portal>
+  )
 }
 
 function menuPositioning({
@@ -196,6 +229,8 @@ export const MenuOverlaySubContent = forwardRef<HTMLDivElement, MenuOverlaySubCo
     },
     ref,
   ) {
+    const sub = useContext(SubLayerContext)
+    const layer = useContext(MenuLayerContext)
     return (
       <EngineDropdownMenu.SubContent
         {...rest}
@@ -205,7 +240,17 @@ export const MenuOverlaySubContent = forwardRef<HTMLDivElement, MenuOverlaySubCo
         alignOffset={alignmentOffset}
         avoidCollisions={keepInView}
         collisionPadding={viewportPadding}
-        onEscapeKeyDown={() => onDismiss?.('escape')}
+        onEscapeKeyDown={(event) => {
+          if (sub !== null) {
+            if (claimEscape(sub.id, event)) return
+            event.preventDefault()
+            event.stopImmediatePropagation()
+            sub.close()
+            return
+          }
+          const claimed = layer !== null && claimEscape(layer, event)
+          if (!claimed) onDismiss?.('escape')
+        }}
         onPointerDownOutside={() => onDismiss?.('outside-press')}
       />
     )
@@ -231,11 +276,27 @@ export const MenuOverlaySeparator = forwardRef<HTMLDivElement, ComponentPropsWit
 )
 
 export interface MenuOverlaySubProps {
+  open?: boolean | undefined
+  defaultOpen?: boolean | undefined
+  onOpenChange?: ((open: boolean) => void) | undefined
   children?: ReactNode
 }
 
-export function MenuOverlaySub({ children }: MenuOverlaySubProps) {
-  return <EngineDropdownMenu.Sub>{children}</EngineDropdownMenu.Sub>
+export function MenuOverlaySub({ open, defaultOpen, onOpenChange, children }: MenuOverlaySubProps) {
+  const [resolvedOpen, setOpen] = useOpenState({ open, defaultOpen, onOpenChange })
+  const triggerRef = useRef<HTMLDivElement | null>(null)
+  const close = useCallback(() => {
+    setOpen(false)
+    triggerRef.current?.focus()
+  }, [setOpen])
+  const id = useEscapeLayer(close, resolvedOpen)
+  return (
+    <SubLayerContext.Provider value={{ id, close }}>
+      <EngineDropdownMenu.Sub open={resolvedOpen} onOpenChange={setOpen}>
+        <SubTriggerRefContext.Provider value={triggerRef}>{children}</SubTriggerRefContext.Provider>
+      </EngineDropdownMenu.Sub>
+    </SubLayerContext.Provider>
+  )
 }
 
 export const MenuOverlayItem = forwardRef<HTMLDivElement, MenuOverlayItemProps>(
@@ -345,9 +406,11 @@ export const MenuOverlayRadioItem = forwardRef<HTMLDivElement, MenuOverlayRadioI
 
 export const MenuOverlaySubTrigger = forwardRef<HTMLDivElement, MenuOverlaySubTriggerProps>(
   function MenuOverlaySubTrigger({ render, disabled, typeaheadText, children, ...props }, ref) {
+    const triggerRef = useContext(SubTriggerRefContext)
+    const mergedRef = useMemo(() => mergeRefs(ref, triggerRef ?? undefined), [ref, triggerRef])
     if (render !== undefined) {
       return (
-        <EngineDropdownMenu.SubTrigger asChild disabled={disabled} textValue={typeaheadText}>
+        <EngineDropdownMenu.SubTrigger asChild ref={mergedRef} disabled={disabled} textValue={typeaheadText}>
           {render}
         </EngineDropdownMenu.SubTrigger>
       )
@@ -355,7 +418,7 @@ export const MenuOverlaySubTrigger = forwardRef<HTMLDivElement, MenuOverlaySubTr
     return (
       <EngineDropdownMenu.SubTrigger
         {...props}
-        ref={ref}
+        ref={mergedRef}
         disabled={disabled}
         textValue={typeaheadText}
       >
