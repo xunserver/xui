@@ -1,3 +1,5 @@
+import { OverlayProbe } from './OverlayProbe.tsx'
+
 export function App() {
   return (
     <div data-xui-theme="trading-dark" data-xui-density="compact" data-testid="theme-scope">
@@ -15,6 +17,7 @@ export function App() {
       >
         tailwind bridge and layer precedence
       </div>
+      <OverlayProbe />
     </div>
   )
 }
