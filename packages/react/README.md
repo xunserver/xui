@@ -438,3 +438,100 @@ module is re-exported from `@xui/react`.
 
 No component-local CSS variable is a global registry: each component maps the
 semantic token contract into the few variables it owns.
+
+## Overlay and navigation
+
+Phase 5 adds `Tooltip`, `DropdownMenu`, `ContextMenu`, `AlertDialog`, `Drawer`,
+`Tabs`, `Accordion`, and `Collapsible`. Each compound namespace is assembled in
+a server-safe `index.ts`; every part is also exported individually and carries
+its own `'use client'` boundary. Import forms:
+
+```tsx
+import { Tabs, TabsRoot } from '@xui/react'
+import { TabsList } from '@xui/react/tabs'
+```
+
+Portaled overlays inherit the nearest `data-xui-theme` / `data-xui-density`
+scope of their **trigger**. Mount the trigger inside the themed subtree (a
+`Tooltip.Trigger` is the captured element); a trigger outside any theme scope
+falls back to the root theme.
+
+### Tooltip
+
+Parts: `Provider`, `Root`, `Trigger`, `Content`. Classes:
+`.xui-tooltip-trigger`, `.xui-tooltip-content`. States: normalized
+`data-state="open|closed"` plus documented `data-side` / `data-align`. Local
+variables: `--tooltip-bg`, `--tooltip-fg`, `--tooltip-border`.
+
+Tooltip content is **non-interactive**. It must not host buttons, links,
+inputs, selects, textareas, or other focusable controls; Popover and menus are
+the interactive surfaces. Tooltip is dismissed by pointer leave, Escape, or
+blur, is not focus-trapped, and never locks scroll.
+
+### DropdownMenu and ContextMenu
+
+Parts: `Root`, `Trigger`, `Content`, `Group`, `Label`, `Item`, `CheckboxItem`,
+`RadioGroup`, `RadioItem`, `Separator`, `Sub`, `SubTrigger`, `SubContent`
+(`ContextMenu.Trigger` is a right-click region). Classes: `.xui-menu-trigger`,
+`.xui-context-menu-trigger`, `.xui-menu-content`, `.xui-menu-item`,
+`.xui-menu-checkbox-item`, `.xui-menu-radio-item`, `.xui-menu-indicator`,
+`.xui-menu-sub-trigger`, `.xui-menu-sub-content`. States: `data-state`,
+`data-highlighted`, `data-disabled`, `data-side`, `data-align`. Local variables:
+`--menu-bg`, `--menu-border`, `--menu-item-highlight-bg`.
+
+A menu is **not a select**: selecting an item performs an action through
+`onActivate`; there is no menu `value` and no form value is written. Items
+support `render={<Element />}`, `typeaheadText`, and `closeOnSelect`. Menus are
+modal by default; the `modal` prop is not exposed.
+
+### AlertDialog
+
+Parts: `Root`, `Trigger`, `Content`, `Header`, `Body`, `Footer`, `Title`,
+`Description`, `Action`, `Cancel`. It has no `Close` part. Classes:
+`.xui-alert-dialog-overlay`, `-content`, `-header`, `-body`, `-footer`,
+`-title`, `-description`, `-action`, `-cancel`. Local variables:
+`--alert-dialog-bg`, `--alert-dialog-border`.
+
+Outside pointer-down does not dismiss an AlertDialog; Escape closes it as an
+explicit cancel. Action visual intent comes from a composed `Button` (for
+example `render={<Button variant="danger" />}`). It is not a notification
+component and has no default danger chrome.
+
+### Drawer
+
+Parts: `Root`, `Trigger`, `Content`, `Header`, `Body`, `Footer`, `Title`,
+`Description`, `Close`. Classes: `.xui-drawer-overlay`, `-content`, `-header`,
+`-body`, `-footer`, `-title`, `-description`, `-close`. States: `data-state`
+and `data-side="top|right|bottom|left"`. Local variables: `--drawer-bg`,
+`--drawer-border`.
+
+Drawer is an edge-attached **modal** task surface. It is **not** a Sidebar, a
+DockPanel, or a persistent Inspector. It has no resize or dock props and does
+not participate in layout; closing removes the portal and restores focus.
+
+### Tabs
+
+Parts: `Root`, `List`, `Trigger`, `Content`. Classes: `.xui-tabs`,
+`.xui-tabs-list`, `.xui-tabs-trigger`, `.xui-tabs-content`. States:
+`data-state="active|inactive"`, `data-orientation`, `data-disabled`. Local
+variables: `--tabs-list-bg`, `--tabs-trigger-fg`, `--tabs-trigger-active-bg`.
+
+Tabs identity is the caller-supplied string `value`; there is no numeric index
+and `onValueChange` receives the string. Tabs do **not** implicitly select the
+first child: with neither `value` nor `defaultValue`, no tab is selected.
+Inactive panels stay **mounted and hidden** with the native `hidden` attribute,
+which removes them from the focus order and the accessibility tree while
+preserving local state. Tabs are not routing.
+
+### Accordion and Collapsible
+
+Accordion parts: `Root`, `Item`, `Header`, `Trigger`, `Indicator`, `Content`
+(`selectionMode="single" | "multiple"`, `allowCollapse` on single). Collapsible
+parts: `Root`, `Trigger`, `Indicator`, `Content` (`keepMounted`). Classes:
+`.xui-accordion*`, `.xui-collapsible*`. Local variables: `--accordion-bg`,
+`--accordion-trigger-hover-bg`, `--collapsible-trigger-hover-bg`.
+
+Accordion item identity is a string `value`; values must be unique and
+duplicates warn in development. Collapsible has no value identity; its state is
+the boolean `open`.
+

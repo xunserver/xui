@@ -17,6 +17,16 @@ const webServer = [
     reuseExistingServer: !process.env.CI,
   },
   {
+    command: 'pnpm --filter @xui/fixture-visual-theme preview',
+    url: 'http://127.0.0.1:4176',
+    reuseExistingServer: !process.env.CI,
+  },
+  {
+    command: 'pnpm --filter @xui/fixture-visual-theme dev',
+    url: 'http://127.0.0.1:5176',
+    reuseExistingServer: !process.env.CI,
+  },
+  {
     command: 'pnpm --filter @xui/fixture-next-rsc start',
     url: 'http://127.0.0.1:3000',
     reuseExistingServer: !process.env.CI,
@@ -29,6 +39,14 @@ export default defineConfig({
   forbidOnly: Boolean(process.env.CI),
   retries: process.env.CI ? 2 : 0,
   reporter: process.env.CI ? [['list'], ['html', { open: 'never' }]] : 'list',
+  snapshotPathTemplate: 'tests/visual/__screenshots__/{projectName}/{arg}{ext}',
+  expect: {
+    toHaveScreenshot: {
+      animations: 'disabled',
+      caret: 'hide',
+      maxDiffPixelRatio: 0.001,
+    },
+  },
   use: {
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
@@ -39,6 +57,12 @@ export default defineConfig({
     { name: 'vite-react', use: { baseURL: 'http://127.0.0.1:4173' } },
     { name: 'no-tailwind', use: { baseURL: 'http://127.0.0.1:4174' } },
     { name: 'company-theme', use: { baseURL: 'http://127.0.0.1:4175' } },
+    { name: 'visual-theme', use: { baseURL: 'http://127.0.0.1:4176' }, testMatch: /(visual|phase-5-warnings)\.spec\.ts/ },
+    {
+      name: 'visual-theme-dev',
+      use: { baseURL: 'http://127.0.0.1:5176' },
+      testMatch: /phase-5-warnings\.spec\.ts/,
+    },
     { name: 'next-rsc', use: { baseURL: 'http://127.0.0.1:3000' } },
   ],
 })

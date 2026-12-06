@@ -71,14 +71,12 @@ function walk(dir: string): string[] {
 }
 
 describe('Phase 4 public components', () => {
-  it('exposes the exact Phase 4 subpath map', () => {
+  it('keeps the Phase 4 subpaths after later phases expand the map', () => {
     const pkg = readRepoJson<{ exports: Record<string, unknown> }>('packages/react/package.json')
-    expect(Object.keys(pkg.exports)).toEqual([
-      '.',
-      ...componentSubpaths,
-      './styles.css',
-      './package.json',
-    ])
+    expect(Object.keys(pkg.exports)).toEqual(
+      expect.arrayContaining(['.', ...componentSubpaths, './styles.css', './package.json']),
+    )
+    expect(Object.keys(pkg.exports)).not.toContain('./dist/internal/*')
   })
 
   it('re-exports every Phase 4 component from the root barrel', () => {

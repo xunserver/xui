@@ -7,11 +7,17 @@ import {
   type DataGridState,
 } from '@xui/data-grid'
 import {
+  Accordion,
+  AlertDialog,
   Button,
   ButtonGroup,
   Checkbox,
+  Collapsible,
   Combobox,
+  ContextMenu,
   Dialog,
+  Drawer,
+  DropdownMenu,
   Field,
   IconButton,
   Input,
@@ -23,11 +29,14 @@ import {
   RadioGroup,
   Select,
   Switch,
+  Tabs,
   Textarea,
   Toggle,
   ToggleGroup,
+  Tooltip,
   VisuallyHidden,
 } from '@xui/react'
+import { Tabs as SubpathTabs } from '@xui/react/tabs'
 import { Button as SubpathButton } from '@xui/react/button'
 import { Checkbox as SubpathCheckbox } from '@xui/react/checkbox'
 import { Combobox as SubpathCombobox } from '@xui/react/combobox'
@@ -276,6 +285,128 @@ export const valueInputGroup = <InputGroup.Root value="x" />
 
 // @ts-expect-error -- IconButton requires an accessible label
 export const unlabeledIconButton = <IconButton>×</IconButton>
+
+export const tooltip = (
+  <Tooltip.Provider delay={200} skipDelay={200} hoverableContent={false}>
+    <Tooltip.Root>
+      <Tooltip.Trigger>Help</Tooltip.Trigger>
+      <Tooltip.Content placement="top" alignment="center" offset={4}>
+        Hint
+      </Tooltip.Content>
+    </Tooltip.Root>
+  </Tooltip.Provider>
+)
+
+export const menus = (
+  <DropdownMenu.Root>
+    <DropdownMenu.Trigger>Actions</DropdownMenu.Trigger>
+    <DropdownMenu.Content>
+      <DropdownMenu.Item
+        typeaheadText="Settings"
+        closeOnSelect={false}
+        onActivate={() => {}}
+        render={<a href="#settings" />}
+      >
+        Settings
+      </DropdownMenu.Item>
+      <DropdownMenu.CheckboxItem defaultChecked>Auto refresh</DropdownMenu.CheckboxItem>
+      <DropdownMenu.RadioGroup defaultValue="day">
+        <DropdownMenu.RadioItem value="day">Day</DropdownMenu.RadioItem>
+      </DropdownMenu.RadioGroup>
+      <DropdownMenu.Sub>
+        <DropdownMenu.SubTrigger>More</DropdownMenu.SubTrigger>
+        <DropdownMenu.SubContent>
+          <DropdownMenu.Item>Export</DropdownMenu.Item>
+        </DropdownMenu.SubContent>
+      </DropdownMenu.Sub>
+    </DropdownMenu.Content>
+  </DropdownMenu.Root>
+)
+
+export const contextMenu = (
+  <ContextMenu.Root>
+    <ContextMenu.Trigger>Region</ContextMenu.Trigger>
+    <ContextMenu.Content>
+      <ContextMenu.Item render={<a href="#copy" />}>Copy</ContextMenu.Item>
+    </ContextMenu.Content>
+  </ContextMenu.Root>
+)
+
+export const alertDialog = (
+  <AlertDialog.Root>
+    <AlertDialog.Trigger>Delete</AlertDialog.Trigger>
+    <AlertDialog.Content>
+      <AlertDialog.Header>
+        <AlertDialog.Title>Delete trade?</AlertDialog.Title>
+      </AlertDialog.Header>
+      <AlertDialog.Footer>
+        <AlertDialog.Cancel render={<Button variant="ghost" />}>Cancel</AlertDialog.Cancel>
+        <AlertDialog.Action render={<Button variant="danger" />}>Delete</AlertDialog.Action>
+      </AlertDialog.Footer>
+    </AlertDialog.Content>
+  </AlertDialog.Root>
+)
+
+export const drawer = (
+  <Drawer.Root>
+    <Drawer.Trigger>Open</Drawer.Trigger>
+    <Drawer.Content side="right" onDismiss={(reason) => void reason}>
+      <Drawer.Header>
+        <Drawer.Title>Filters</Drawer.Title>
+      </Drawer.Header>
+      <Drawer.Body>Body</Drawer.Body>
+      <Drawer.Footer>
+        <Drawer.Close>Close</Drawer.Close>
+      </Drawer.Footer>
+    </Drawer.Content>
+  </Drawer.Root>
+)
+
+export const tabs = (
+  <Tabs.Root defaultValue="positions" onValueChange={(value: string) => void value}>
+    <Tabs.List wrapFocus>
+      <Tabs.Trigger value="positions">Positions</Tabs.Trigger>
+    </Tabs.List>
+    <Tabs.Content value="positions">Panel</Tabs.Content>
+  </Tabs.Root>
+)
+export const subpathTabs = <SubpathTabs.Root defaultValue="a" />
+
+export const accordion = (
+  <Accordion.Root selectionMode="multiple" defaultValue={['a']}>
+    <Accordion.Item value="a">
+      <Accordion.Header>
+        <Accordion.Trigger>
+          Alpha
+          <Accordion.Indicator />
+        </Accordion.Trigger>
+      </Accordion.Header>
+      <Accordion.Content>Body</Accordion.Content>
+    </Accordion.Item>
+  </Accordion.Root>
+)
+
+export const collapsible = (
+  <Collapsible.Root defaultOpen>
+    <Collapsible.Trigger>
+      Details
+      <Collapsible.Indicator />
+    </Collapsible.Trigger>
+    <Collapsible.Content keepMounted>Body</Collapsible.Content>
+  </Collapsible.Root>
+)
+
+// @ts-expect-error -- Tabs identity is a string, not an index
+export const numericTabs = <Tabs.Root defaultValue={0} />
+
+// @ts-expect-error -- Tooltip content is non-interactive
+export const interactiveTooltip = <Tooltip.Content interactive />
+
+// @ts-expect-error -- Drawer is not a dock panel
+export const dockedDrawer = <Drawer.Content docked />
+
+// @ts-expect-error -- a menu is not a select
+export const menuValue = <DropdownMenu.Root value="x" />
 
 // @ts-expect-error -- MultiSelect is out of scope
 import { MultiSelect } from '@xui/react'

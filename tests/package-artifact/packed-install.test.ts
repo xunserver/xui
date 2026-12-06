@@ -110,6 +110,13 @@ describe('packed artifacts', () => {
         '.xui-native-select',
         '.xui-select-content',
         '.xui-combobox-content',
+        '.xui-tooltip-content',
+        '.xui-menu-content',
+        '.xui-alert-dialog-content',
+        '.xui-drawer-content',
+        '.xui-tabs-trigger',
+        '.xui-accordion-trigger',
+        '.xui-collapsible-trigger',
       ]) {
         expect(reactStyles).toContain(marker)
       }
@@ -153,7 +160,7 @@ describe('packed artifacts', () => {
         [
           '--input-type=module',
           '-e',
-          "import { Button } from '@xui/react/button'; import { Dialog } from '@xui/react/dialog'; import { Field } from '@xui/react/field'; import { Input } from '@xui/react/input'; import { Popover } from '@xui/react/popover'; import { IconButton } from '@xui/react/icon-button'; import { ButtonGroup } from '@xui/react/button-group'; import { Toggle } from '@xui/react/toggle'; import { ToggleGroup } from '@xui/react/toggle-group'; import { InputGroup } from '@xui/react/input-group'; import { Textarea } from '@xui/react/textarea'; import { NumberField } from '@xui/react/number-field'; import { Checkbox } from '@xui/react/checkbox'; import { Switch } from '@xui/react/switch'; import { Radio, RadioGroup } from '@xui/react/radio-group'; import { NativeSelect } from '@xui/react/native-select'; import { Select } from '@xui/react/select'; import { Combobox } from '@xui/react/combobox'; console.log([Button, Dialog.Root, Field.Root, Input, Popover.Root, IconButton, ButtonGroup, Toggle, ToggleGroup.Root, InputGroup.Root, Textarea, NumberField, Checkbox, Switch, RadioGroup, Radio, NativeSelect, Select.Root, Combobox.Root].every(Boolean) ? 'subpaths-ok' : 'missing')",
+          "import { Button } from '@xui/react/button'; import { Dialog } from '@xui/react/dialog'; import { Field } from '@xui/react/field'; import { Input } from '@xui/react/input'; import { Popover } from '@xui/react/popover'; import { IconButton } from '@xui/react/icon-button'; import { ButtonGroup } from '@xui/react/button-group'; import { Toggle } from '@xui/react/toggle'; import { ToggleGroup } from '@xui/react/toggle-group'; import { InputGroup } from '@xui/react/input-group'; import { Textarea } from '@xui/react/textarea'; import { NumberField } from '@xui/react/number-field'; import { Checkbox } from '@xui/react/checkbox'; import { Switch } from '@xui/react/switch'; import { Radio, RadioGroup } from '@xui/react/radio-group'; import { NativeSelect } from '@xui/react/native-select'; import { Select } from '@xui/react/select'; import { Combobox } from '@xui/react/combobox'; import { Tooltip } from '@xui/react/tooltip'; import { DropdownMenu } from '@xui/react/dropdown-menu'; import { ContextMenu } from '@xui/react/context-menu'; import { AlertDialog } from '@xui/react/alert-dialog'; import { Drawer } from '@xui/react/drawer'; import { Tabs } from '@xui/react/tabs'; import { Accordion } from '@xui/react/accordion'; import { Collapsible } from '@xui/react/collapsible'; console.log([Button, Dialog.Root, Field.Root, Input, Popover.Root, IconButton, ButtonGroup, Toggle, ToggleGroup.Root, InputGroup.Root, Textarea, NumberField, Checkbox, Switch, RadioGroup, Radio, NativeSelect, Select.Root, Combobox.Root, Tooltip.Provider, DropdownMenu.Root, ContextMenu.Root, AlertDialog.Root, Drawer.Root, Tabs.Root, Accordion.Root, Collapsible.Root].every(Boolean) ? 'subpaths-ok' : 'missing')",
         ],
         { cwd: consumer, encoding: 'utf8' },
       )

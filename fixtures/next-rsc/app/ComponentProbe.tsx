@@ -22,6 +22,7 @@ import {
   Toggle,
   ToggleGroup,
 } from '@xui/react'
+import { Phase5Probe } from './Phase5Probe'
 
 const instruments = [
   { value: 'aapl', label: 'Apple' },
@@ -232,6 +233,7 @@ export function ComponentProbe() {
           {selectedInstrument}|{instrumentQuery}|{comboboxOpen ? 'open' : 'closed'}
         </output>
       </section>
+      <Phase5Probe />
     </section>
   )
 }
