@@ -6,6 +6,7 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -41,6 +42,20 @@ interface SubLayerState {
 const SubLayerContext = createContext<SubLayerState | null>(null)
 
 const SubTriggerRefContext = createContext<{ current: HTMLDivElement | null } | null>(null)
+
+interface SubRegistration {
+  readonly id: symbol
+  readonly close: () => void
+  readonly triggerRef: { current: HTMLDivElement | null }
+}
+
+interface SubRegistry {
+  registerSub(entry: SubRegistration): void
+  unregisterSub(id: symbol): void
+  closeOpenSub(): boolean
+}
+
+const SubRegistryContext = createContext<SubRegistry | null>(null)
 
 export type MenuDismissReason = 'escape' | 'outside-press'
 export type MenuSide = 'top' | 'right' | 'bottom' | 'left'
@@ -192,10 +207,29 @@ export const MenuOverlayContent = forwardRef<HTMLDivElement, MenuOverlayContentP
       keepInView,
       viewportPadding,
       onDismiss,
+      children,
       ...rest
     } = props
     const wrapFocusState = useContext(MenuWrapFocusContext)
     const layer = useContext(MenuLayerContext)
+    const subEntries = useRef<SubRegistration[]>([])
+    const registry = useMemo<SubRegistry>(
+      () => ({
+        registerSub(entry) {
+          subEntries.current = [...subEntries.current, entry]
+        },
+        unregisterSub(id) {
+          subEntries.current = subEntries.current.filter((entry) => entry.id !== id)
+        },
+        closeOpenSub() {
+          const entry = subEntries.current[subEntries.current.length - 1]
+          if (entry === undefined) return false
+          entry.close()
+          return true
+        },
+      }),
+      [],
+    )
     return (
       <EngineDropdownMenu.Content
         {...rest}
@@ -203,11 +237,20 @@ export const MenuOverlayContent = forwardRef<HTMLDivElement, MenuOverlayContentP
         loop={wrapFocusState?.wrapFocus ?? true}
         {...menuPositioning({ placement, alignment, offset, alignmentOffset, keepInView, viewportPadding })}
         onEscapeKeyDown={(event) => {
+          // The root layer must handle Escape even while the submenu's own
+          // Radix listener is not attached yet.
+          if (registry.closeOpenSub()) {
+            event.preventDefault()
+            event.stopImmediatePropagation()
+            return
+          }
           const claimed = layer !== null && claimEscape(layer, event)
           if (!claimed) onDismiss?.('escape')
         }}
         onPointerDownOutside={() => onDismiss?.('outside-press')}
-      />
+      >
+        <SubRegistryContext.Provider value={registry}>{children}</SubRegistryContext.Provider>
+      </EngineDropdownMenu.Content>
     )
   },
 )
@@ -304,6 +347,12 @@ export function MenuOverlaySub({ open, defaultOpen, onOpenChange, children }: Me
     triggerRef.current?.focus()
   }, [setOpen])
   const id = useEscapeLayer(close, resolvedOpen)
+  const registry = useContext(SubRegistryContext)
+  useLayoutEffect(() => {
+    if (!resolvedOpen || registry === null) return
+    registry.registerSub({ id, close, triggerRef })
+    return () => registry.unregisterSub(id)
+  }, [registry, id, close, resolvedOpen])
   return (
     <SubLayerContext.Provider value={{ id, close, open: resolvedOpen }}>
       <EngineDropdownMenu.Sub open={resolvedOpen} onOpenChange={setOpen}>

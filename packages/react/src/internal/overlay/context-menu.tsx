@@ -6,6 +6,7 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -40,6 +41,20 @@ interface SubLayerState {
 
 const SubLayerContext = createContext<SubLayerState | null>(null)
 const SubTriggerRefContext = createContext<{ current: HTMLDivElement | null } | null>(null)
+
+interface SubRegistration {
+  readonly id: symbol
+  readonly close: () => void
+  readonly triggerRef: { current: HTMLDivElement | null }
+}
+
+interface SubRegistry {
+  registerSub(entry: SubRegistration): void
+  unregisterSub(id: symbol): void
+  closeOpenSub(): boolean
+}
+
+const SubRegistryContext = createContext<SubRegistry | null>(null)
 
 export type ContextMenuDismissReason = 'escape' | 'outside-press'
 export type ContextMenuSide = 'top' | 'right' | 'bottom' | 'left'
@@ -120,20 +135,45 @@ export interface ContextMenuOverlayContentProps extends ComponentPropsWithoutRef
 }
 
 export const ContextMenuOverlayContent = forwardRef<HTMLDivElement, ContextMenuOverlayContentProps>(
-  function ContextMenuOverlayContent({ onDismiss, ...props }, ref) {
+  function ContextMenuOverlayContent({ onDismiss, children, ...props }, ref) {
     const wrapFocusState = useContext(ContextMenuWrapFocusContext)
     const layer = useContext(ContextMenuLayerContext)
+    const subEntries = useRef<SubRegistration[]>([])
+    const registry = useMemo<SubRegistry>(
+      () => ({
+        registerSub(entry) {
+          subEntries.current = [...subEntries.current, entry]
+        },
+        unregisterSub(id) {
+          subEntries.current = subEntries.current.filter((entry) => entry.id !== id)
+        },
+        closeOpenSub() {
+          const entry = subEntries.current[subEntries.current.length - 1]
+          if (entry === undefined) return false
+          entry.close()
+          return true
+        },
+      }),
+      [],
+    )
     return (
       <EngineContextMenu.Content
         {...props}
         ref={ref}
         loop={wrapFocusState?.wrapFocus ?? true}
         onEscapeKeyDown={(event) => {
+          if (registry.closeOpenSub()) {
+            event.preventDefault()
+            event.stopImmediatePropagation()
+            return
+          }
           const claimed = layer !== null && claimEscape(layer, event)
           if (!claimed) onDismiss?.('escape')
         }}
         onPointerDownOutside={() => onDismiss?.('outside-press')}
-      />
+      >
+        <SubRegistryContext.Provider value={registry}>{children}</SubRegistryContext.Provider>
+      </EngineContextMenu.Content>
     )
   },
 )
@@ -236,6 +276,12 @@ export function ContextMenuOverlaySub({
     triggerRef.current?.focus()
   }, [setOpen])
   const id = useEscapeLayer(close, resolvedOpen)
+  const registry = useContext(SubRegistryContext)
+  useLayoutEffect(() => {
+    if (!resolvedOpen || registry === null) return
+    registry.registerSub({ id, close, triggerRef })
+    return () => registry.unregisterSub(id)
+  }, [registry, id, close, resolvedOpen])
   return (
     <SubLayerContext.Provider value={{ id, close, open: resolvedOpen }}>
       <EngineContextMenu.Sub open={resolvedOpen} onOpenChange={setOpen}>

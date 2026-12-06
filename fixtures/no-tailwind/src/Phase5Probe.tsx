@@ -124,6 +124,18 @@ function ContextMenuSection({ open }: { open: boolean }) {
           <ContextMenu.Item typeaheadText="Paste" disabled>
             Paste
           </ContextMenu.Item>
+          <ContextMenu.Sub>
+            <ContextMenu.SubTrigger typeaheadText="More">More</ContextMenu.SubTrigger>
+            <ContextMenu.SubContent>
+              <ContextMenu.Item typeaheadText="Export">Export</ContextMenu.Item>
+              <ContextMenu.Sub>
+                <ContextMenu.SubTrigger typeaheadText="Nested">Nested</ContextMenu.SubTrigger>
+                <ContextMenu.SubContent>
+                  <ContextMenu.Item typeaheadText="Inner">Inner</ContextMenu.Item>
+                </ContextMenu.SubContent>
+              </ContextMenu.Sub>
+            </ContextMenu.SubContent>
+          </ContextMenu.Sub>
         </ContextMenu.Content>
       </ContextMenu.Root>
     </section>

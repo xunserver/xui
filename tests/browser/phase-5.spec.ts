@@ -106,30 +106,85 @@ test.describe('Phase 5 overlay and navigation', () => {
     )
   })
 
-  test('DropdownMenu opens nested submenus and Escape closes one level at a time', async ({
-    page,
-  }) => {
-    await page.getByTestId('p5-menu-trigger').click()
-    const subTrigger = page.getByRole('menuitem', { name: 'More' })
-    await subTrigger.hover()
-    await page.keyboard.press('ArrowRight')
-    await expect(page.getByRole('menuitem', { name: 'Export' })).toBeVisible()
+  const MENUS = [
+    {
+      name: 'DropdownMenu',
+      open: async (page: import('@playwright/test').Page) => {
+        await page.getByTestId('p5-menu-trigger').click()
+      },
+      rootItem: 'Buy',
+    },
+    {
+      name: 'ContextMenu',
+      open: async (page: import('@playwright/test').Page) => {
+        await page.getByTestId('p5-context-region').focus()
+        await page.keyboard.press('Shift+F10')
+      },
+      rootItem: 'Copy',
+    },
+  ]
 
-    const nestedTrigger = page.getByRole('menuitem', { name: 'Nested' })
-    await nestedTrigger.hover()
-    await page.keyboard.press('ArrowRight')
-    await expect(page.getByRole('menuitem', { name: 'Inner' })).toBeVisible()
+  for (const menu of MENUS) {
+    for (const delay of [0, 16, 32, 64, 100, 150]) {
+      test(`${menu.name} closes a submenu on Escape ${delay}ms after it appears`, async ({
+        page,
+      }) => {
+        await menu.open(page)
+        await page.keyboard.press('End')
+        const subTrigger = page.getByRole('menuitem', { name: 'More' })
+        await expect(subTrigger).toHaveAttribute('data-highlighted', '')
+        await page.keyboard.press('ArrowRight')
+        await expect(page.getByRole('menuitem', { name: 'Export' })).toBeVisible()
+        if (delay > 0) await page.waitForTimeout(delay)
+        await page.keyboard.press('Escape')
+        await expect(page.getByRole('menuitem', { name: 'Export' })).toHaveCount(0)
+        await expect(page.getByRole('menuitem', { name: menu.rootItem })).toBeVisible()
+        await expect(subTrigger).toBeFocused()
+      })
+    }
 
-    await page.keyboard.press('Escape')
-    await expect(page.getByRole('menuitem', { name: 'Inner' })).toHaveCount(0)
-    await expect(page.getByRole('menuitem', { name: 'Export' })).toBeVisible()
-    await expect(nestedTrigger).toBeFocused()
+    test(`${menu.name} closes the root menu on Escape after ArrowLeft`, async ({ page }) => {
+      await menu.open(page)
+      await page.keyboard.press('End')
+      const subTrigger = page.getByRole('menuitem', { name: 'More' })
+      await expect(subTrigger).toHaveAttribute('data-highlighted', '')
+      await page.keyboard.press('ArrowRight')
+      await expect(page.getByRole('menuitem', { name: 'Export' })).toBeVisible()
+      await page.keyboard.press('ArrowLeft')
+      await expect(page.getByRole('menuitem', { name: 'Export' })).toHaveCount(0)
+      await expect(page.getByRole('menuitem', { name: menu.rootItem })).toBeVisible()
+      await page.keyboard.press('Escape')
+      await expect(page.getByRole('menu')).toHaveCount(0)
+    })
 
-    await page.keyboard.press('Escape')
-    await expect(page.getByRole('menuitem', { name: 'Export' })).toHaveCount(0)
-    await expect(page.getByRole('menuitem', { name: 'Buy' })).toBeVisible()
-    await expect(subTrigger).toBeFocused()
-  })
+    test(`${menu.name} closes nested submenus one level at a time`, async ({ page }) => {
+      await menu.open(page)
+      await page.keyboard.press('End')
+      const subTrigger = page.getByRole('menuitem', { name: 'More' })
+      await expect(subTrigger).toHaveAttribute('data-highlighted', '')
+      await page.keyboard.press('ArrowRight')
+      await expect(page.getByRole('menuitem', { name: 'Export' })).toBeVisible()
+
+      const nestedTrigger = page.getByRole('menuitem', { name: 'Nested' })
+      await page.keyboard.press('ArrowDown')
+      await expect(nestedTrigger).toHaveAttribute('data-highlighted', '')
+      await page.keyboard.press('ArrowRight')
+      await expect(page.getByRole('menuitem', { name: 'Inner' })).toBeVisible()
+
+      await page.keyboard.press('Escape')
+      await expect(page.getByRole('menuitem', { name: 'Inner' })).toHaveCount(0)
+      await expect(page.getByRole('menuitem', { name: 'Export' })).toBeVisible()
+      await expect(nestedTrigger).toBeFocused()
+
+      await page.keyboard.press('Escape')
+      await expect(page.getByRole('menuitem', { name: 'Export' })).toHaveCount(0)
+      await expect(page.getByRole('menuitem', { name: menu.rootItem })).toBeVisible()
+      await expect(subTrigger).toBeFocused()
+
+      await page.keyboard.press('Escape')
+      await expect(page.getByRole('menu')).toHaveCount(0)
+    })
+  }
 
   test('ContextMenu opens from the keyboard and returns focus', async ({ page }) => {
     const region = page.getByTestId('p5-context-region')
