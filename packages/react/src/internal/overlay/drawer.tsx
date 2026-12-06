@@ -1,13 +1,19 @@
 'use client'
 
 import {
+  createContext,
   forwardRef,
+  useCallback,
+  useContext,
   type ComponentPropsWithoutRef,
   type ReactElement,
   type ReactNode,
 } from 'react'
 import { EngineDialog } from '../engine/adapter.js'
+import { claimEscape, useEscapeLayer, type EscapeLayerHandle } from '../escape-stack.js'
 import { useOpenState } from '../state/use-open-state.js'
+
+const DrawerLayerContext = createContext<EscapeLayerHandle | null>(null)
 
 export type DrawerSide = 'top' | 'right' | 'bottom' | 'left'
 export type DrawerDismissReason = 'escape' | 'outside-press'
@@ -21,9 +27,11 @@ export interface DrawerOverlayRootProps {
 
 export function DrawerOverlayRoot({ open, defaultOpen, onOpenChange, children }: DrawerOverlayRootProps) {
   const [resolvedOpen, setOpen] = useOpenState({ open, defaultOpen, onOpenChange })
+  const close = useCallback(() => setOpen(false), [setOpen])
+  const layer = useEscapeLayer(close, resolvedOpen)
   return (
     <EngineDialog.Root open={resolvedOpen} onOpenChange={setOpen} modal>
-      {children}
+      <DrawerLayerContext.Provider value={layer}>{children}</DrawerLayerContext.Provider>
     </EngineDialog.Root>
   )
 }
@@ -65,13 +73,17 @@ export interface DrawerOverlayContentProps extends ComponentPropsWithoutRef<'div
 
 export const DrawerOverlayContent = forwardRef<HTMLDivElement, DrawerOverlayContentProps>(
   function DrawerOverlayContent({ side = 'right', onDismiss, 'aria-modal': ariaModal, ...props }, ref) {
+    const layer = useContext(DrawerLayerContext)
     return (
       <EngineDialog.Content
         {...props}
         ref={ref}
         data-side={side}
         aria-modal={ariaModal ?? true}
-        onEscapeKeyDown={() => onDismiss?.('escape')}
+        onEscapeKeyDown={(event) => {
+          const claimed = layer !== null && claimEscape(layer, event)
+          if (!claimed) onDismiss?.('escape')
+        }}
         onPointerDownOutside={() => onDismiss?.('outside-press')}
       />
     )

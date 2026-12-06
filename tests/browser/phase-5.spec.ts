@@ -138,7 +138,7 @@ test.describe('Phase 5 overlay and navigation', () => {
     await page.keyboard.press('ArrowRight')
     await expect(activity).toBeFocused()
     await expect(activity).toHaveAttribute('data-state', 'active')
-    const overviewPanel = tabs.getByRole('tabpanel', { name: 'Overview' })
+    const overviewPanel = tabs.locator('.xui-tabs-content').first()
     await expect(overviewPanel).toHaveAttribute('hidden', '')
     await expect(page.getByTestId('p5-tabs-input')).toHaveValue('typed state')
     expect(await page.evaluate(() => window.location.href)).toContain('/')
@@ -149,8 +149,8 @@ test.describe('Phase 5 overlay and navigation', () => {
 
   test('Tabs skips disabled triggers with the keyboard', async ({ page }) => {
     const tabs = page.getByTestId('p5-tabs')
-    await tabs.getByRole('tab', { name: 'Activity' }).focus()
-    await page.keyboard.press('ArrowRight')
+    await tabs.getByRole('tab', { name: 'Overview' }).focus()
+    await page.keyboard.press('ArrowLeft')
     await expect(tabs.getByRole('tab', { name: 'Activity' })).toBeFocused()
     await expect(tabs.getByRole('tab', { name: 'Disabled' })).toHaveAttribute('data-disabled', '')
   })

@@ -3,6 +3,7 @@
 import {
   createContext,
   forwardRef,
+  useCallback,
   useContext,
   useEffect,
   useState,
@@ -11,8 +12,11 @@ import {
   type ReactNode,
 } from 'react'
 import { EngineContextMenu } from '../engine/adapter.js'
+import { claimEscape, useEscapeLayer, type EscapeLayerHandle } from '../escape-stack.js'
 import { useControllableState } from '../state/use-controllable-state.js'
 import { useOpenState } from '../state/use-open-state.js'
+
+const ContextMenuLayerContext = createContext<EscapeLayerHandle | null>(null)
 
 export type ContextMenuDismissReason = 'escape' | 'outside-press'
 export type ContextMenuSide = 'top' | 'right' | 'bottom' | 'left'
@@ -45,13 +49,17 @@ export function ContextMenuOverlayRoot({
   children,
 }: ContextMenuOverlayRootProps) {
   const [resolvedOpen, setOpen] = useOpenState({ open, defaultOpen, onOpenChange })
+  const close = useCallback(() => setOpen(false), [setOpen])
+  const layer = useEscapeLayer(close, resolvedOpen)
   const [wrapFocus, setWrapFocus] = useState(true)
   return (
-    <ContextMenuWrapFocusContext.Provider value={{ wrapFocus, setWrapFocus }}>
-      <EngineContextMenu.Root open={resolvedOpen} onOpenChange={setOpen} modal>
-        {children}
-      </EngineContextMenu.Root>
-    </ContextMenuWrapFocusContext.Provider>
+    <ContextMenuLayerContext.Provider value={layer}>
+      <ContextMenuWrapFocusContext.Provider value={{ wrapFocus, setWrapFocus }}>
+        <EngineContextMenu.Root open={resolvedOpen} onOpenChange={setOpen} modal>
+          {children}
+        </EngineContextMenu.Root>
+      </ContextMenuWrapFocusContext.Provider>
+    </ContextMenuLayerContext.Provider>
   )
 }
 
@@ -81,12 +89,16 @@ export interface ContextMenuOverlayContentProps extends ComponentPropsWithoutRef
 export const ContextMenuOverlayContent = forwardRef<HTMLDivElement, ContextMenuOverlayContentProps>(
   function ContextMenuOverlayContent({ onDismiss, ...props }, ref) {
     const wrapFocusState = useContext(ContextMenuWrapFocusContext)
+    const layer = useContext(ContextMenuLayerContext)
     return (
       <EngineContextMenu.Content
         {...props}
         ref={ref}
         loop={wrapFocusState?.wrapFocus ?? true}
-        onEscapeKeyDown={() => onDismiss?.('escape')}
+        onEscapeKeyDown={(event) => {
+          const claimed = layer !== null && claimEscape(layer, event)
+          if (!claimed) onDismiss?.('escape')
+        }}
         onPointerDownOutside={() => onDismiss?.('outside-press')}
       />
     )

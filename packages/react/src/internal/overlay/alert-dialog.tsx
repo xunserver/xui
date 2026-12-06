@@ -1,12 +1,19 @@
 'use client'
 
 import {
+  createContext,
   forwardRef,
+  useCallback,
+  useContext,
   type ComponentPropsWithoutRef,
   type ReactElement,
   type ReactNode,
 } from 'react'
 import { EngineAlertDialog } from '../engine/adapter.js'
+import { claimEscape, useEscapeLayer, type EscapeLayerHandle } from '../escape-stack.js'
+import { useOpenState } from '../state/use-open-state.js'
+
+const AlertDialogLayerContext = createContext<EscapeLayerHandle | null>(null)
 
 export type AlertDialogDismissReason = 'escape'
 
@@ -23,9 +30,12 @@ export function AlertDialogOverlayRoot({
   onOpenChange,
   children,
 }: AlertDialogOverlayRootProps) {
+  const [resolvedOpen, setOpen] = useOpenState({ open, defaultOpen, onOpenChange })
+  const close = useCallback(() => setOpen(false), [setOpen])
+  const layer = useEscapeLayer(close, resolvedOpen)
   return (
-    <EngineAlertDialog.Root open={open} defaultOpen={defaultOpen} onOpenChange={onOpenChange}>
-      {children}
+    <EngineAlertDialog.Root open={resolvedOpen} onOpenChange={setOpen}>
+      <AlertDialogLayerContext.Provider value={layer}>{children}</AlertDialogLayerContext.Provider>
     </EngineAlertDialog.Root>
   )
 }
@@ -70,12 +80,16 @@ export const AlertDialogOverlayContent = forwardRef<
   HTMLDivElement,
   AlertDialogOverlayContentProps
 >(function AlertDialogOverlayContent({ onDismiss, 'aria-modal': ariaModal, ...props }, ref) {
+  const layer = useContext(AlertDialogLayerContext)
   return (
     <EngineAlertDialog.Content
       {...props}
       ref={ref}
       aria-modal={ariaModal ?? true}
-      onEscapeKeyDown={() => onDismiss?.('escape')}
+      onEscapeKeyDown={(event) => {
+        const claimed = layer !== null && claimEscape(layer, event)
+        if (!claimed) onDismiss?.('escape')
+      }}
     />
   )
 })

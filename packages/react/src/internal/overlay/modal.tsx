@@ -5,14 +5,11 @@ import {
   forwardRef,
   useCallback,
   useContext,
-  useLayoutEffect,
   useMemo,
-  useRef,
   type ComponentPropsWithoutRef,
   type ReactNode,
 } from 'react'
 import { mergeRefs } from '../composition/merge-refs.js'
-import { usePortalContainer } from '../context/portal-container.js'
 import {
   PortalScopeProvider,
   portalScopeAttributes,
@@ -20,23 +17,12 @@ import {
   usePortalScopeCapture,
   usePortalScopeState,
 } from '../context/portal-scope.js'
+import { usePortalContainer } from '../context/portal-container.js'
 import { EngineDialog } from '../engine/adapter.js'
+import { claimEscape, useEscapeLayer, type EscapeLayerHandle } from '../escape-stack.js'
 import { useOpenState } from '../state/use-open-state.js'
 
-// Radix's DismissableLayer decides who owns Escape from `isHighestLayer`,
-// captured in an effect keyed on that value. A nested layer is added to the
-// shared stack in a passive effect, and lower layers only drop their Escape
-// listener after a forced re-render. Until that commit a single Escape reaches
-// both layers, so the lower modal closes too. Keep an XUI-owned stack that is
-// updated in a layout effect: a lower layer claims Escape only for the top
-// modal, which it closes itself before Radix dismisses the lower one.
-interface ModalLayerEntry {
-  readonly id: symbol
-  readonly close: () => void
-}
-
-const modalLayers: ModalLayerEntry[] = []
-const ModalLayerContext = createContext<symbol | null>(null)
+const ModalLayerContext = createContext<EscapeLayerHandle | null>(null)
 
 export interface ModalOverlayProps {
   open?: boolean | undefined
@@ -47,17 +33,8 @@ export interface ModalOverlayProps {
 
 export function ModalOverlay({ open, defaultOpen, onOpenChange, children }: ModalOverlayProps) {
   const [resolvedOpen, setOpen] = useOpenState({ open, defaultOpen, onOpenChange })
-  const layer = useMemo(() => Symbol('xui-modal-layer'), [])
   const close = useCallback(() => setOpen(false), [setOpen])
-  useLayoutEffect(() => {
-    if (!resolvedOpen) return
-    const entry: ModalLayerEntry = { id: layer, close }
-    modalLayers.push(entry)
-    return () => {
-      const index = modalLayers.indexOf(entry)
-      if (index >= 0) modalLayers.splice(index, 1)
-    }
-  }, [layer, close, resolvedOpen])
+  const layer = useEscapeLayer(close, resolvedOpen)
   const [scope, capture] = usePortalScopeState()
   return (
     <PortalScopeProvider scope={scope} capture={capture}>
@@ -120,11 +97,7 @@ export const ModalOverlayContent = forwardRef<HTMLDivElement, ModalOverlayConten
         onEscapeKeyDown={(event) => {
           onEscapeKeyDown?.(event)
           if (event.defaultPrevented) return
-          const top = modalLayers[modalLayers.length - 1]
-          if (layer !== null && top !== undefined && top.id !== layer) {
-            event.preventDefault()
-            top.close()
-          }
+          if (layer !== null) claimEscape(layer, event)
         }}
       />
     )

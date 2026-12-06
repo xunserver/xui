@@ -3,6 +3,7 @@
 import {
   createContext,
   forwardRef,
+  useCallback,
   useContext,
   useEffect,
   useState,
@@ -11,7 +12,11 @@ import {
   type ReactNode,
 } from 'react'
 import { EngineDropdownMenu } from '../engine/adapter.js'
+import { claimEscape, useEscapeLayer, type EscapeLayerHandle } from '../escape-stack.js'
 import { useControllableState } from '../state/use-controllable-state.js'
+import { useOpenState } from '../state/use-open-state.js'
+
+const MenuLayerContext = createContext<EscapeLayerHandle | null>(null)
 
 export type MenuDismissReason = 'escape' | 'outside-press'
 export type MenuSide = 'top' | 'right' | 'bottom' | 'left'
@@ -88,18 +93,18 @@ export interface MenuOverlayRootProps {
 }
 
 export function MenuOverlayRoot({ open, defaultOpen, onOpenChange, children }: MenuOverlayRootProps) {
+  const [resolvedOpen, setOpen] = useOpenState({ open, defaultOpen, onOpenChange })
+  const close = useCallback(() => setOpen(false), [setOpen])
+  const layer = useEscapeLayer(close, resolvedOpen)
   const [wrapFocus, setWrapFocus] = useState(true)
   return (
-    <MenuWrapFocusContext.Provider value={{ wrapFocus, setWrapFocus }}>
-      <EngineDropdownMenu.Root
-        open={open}
-        defaultOpen={defaultOpen}
-        onOpenChange={onOpenChange}
-        modal
-      >
-        {children}
-      </EngineDropdownMenu.Root>
-    </MenuWrapFocusContext.Provider>
+    <MenuLayerContext.Provider value={layer}>
+      <MenuWrapFocusContext.Provider value={{ wrapFocus, setWrapFocus }}>
+        <EngineDropdownMenu.Root open={resolvedOpen} onOpenChange={setOpen} modal>
+          {children}
+        </EngineDropdownMenu.Root>
+      </MenuWrapFocusContext.Provider>
+    </MenuLayerContext.Provider>
   )
 }
 
@@ -152,13 +157,17 @@ export const MenuOverlayContent = forwardRef<HTMLDivElement, MenuOverlayContentP
       ...rest
     } = props
     const wrapFocusState = useContext(MenuWrapFocusContext)
+    const layer = useContext(MenuLayerContext)
     return (
       <EngineDropdownMenu.Content
         {...rest}
         ref={ref}
         loop={wrapFocusState?.wrapFocus ?? true}
         {...menuPositioning({ placement, alignment, offset, alignmentOffset, keepInView, viewportPadding })}
-        onEscapeKeyDown={() => onDismiss?.('escape')}
+        onEscapeKeyDown={(event) => {
+          const claimed = layer !== null && claimEscape(layer, event)
+          if (!claimed) onDismiss?.('escape')
+        }}
         onPointerDownOutside={() => onDismiss?.('outside-press')}
       />
     )
