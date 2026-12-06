@@ -1,4 +1,32 @@
-[data-xui-theme="company"] {
-  /* Company replacement theme. Token names land in Phase 1; this fixture proves the import path. */
-  color-scheme: light;
+/*
+ * Company replacement theme. It supplies the complete semantic contract
+ * without importing trading-dark.css or trading-light.css. Shared reference
+ * tokens and density control heights come from @xui/theme/tokens.css.
+ */
+@layer xui.tokens {
+  [data-xui-theme='company'] {
+    color-scheme: light;
+
+    --xui-background: #f0fdfa;
+    --xui-foreground: #042f2e;
+    --xui-surface: #ffffff;
+    --xui-surface-raised: #ffffff;
+    --xui-surface-sunken: #ccfbf1;
+    --xui-muted: #ccfbf1;
+    --xui-muted-foreground: #115e59;
+    --xui-border: #0f766e;
+    --xui-border-strong: #134e4a;
+    --xui-primary: #0f766e;
+    --xui-primary-foreground: #ffffff;
+    --xui-danger: #b91c1c;
+    --xui-success: #15803d;
+    --xui-warning: #a16207;
+    --xui-info: #1d4ed8;
+    --xui-focus-ring: #0d9488;
+    --xui-shadow-floating: 0 8px 24px rgb(4 47 46 / 0.12);
+    --xui-shadow-modal: 0 24px 64px rgb(4 47 46 / 0.2);
+    --xui-radius-control: var(--xui-radius-xs);
+    --xui-radius-surface: var(--xui-radius-md);
+    --xui-radius-overlay: var(--xui-radius-lg);
+  }
 }

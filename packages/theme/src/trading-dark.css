@@ -1,1 +1,49 @@
-/* Default XUI theme: trading-dark. Semantic assignments land in Phase 1. */
+@import "./tokens.css";
+
+/*
+ * Default XUI theme: trading-dark.
+ * Default density: compact (declared by tokens.css).
+ *
+ * Applications opt in with data-xui-theme="trading-dark"; when no theme
+ * attribute is present this file also supplies the default dark values.
+ */
+@layer xui.tokens {
+  :where(:root:not([data-xui-theme])),
+  [data-xui-theme='trading-dark'] {
+    color-scheme: dark;
+
+    --xui-background: var(--xui-gray-900);
+    --xui-foreground: var(--xui-gray-100);
+    --xui-surface: var(--xui-gray-875);
+    --xui-surface-raised: var(--xui-gray-850);
+    --xui-surface-sunken: var(--xui-gray-950);
+    --xui-muted: var(--xui-gray-800);
+    --xui-muted-foreground: var(--xui-gray-400);
+    --xui-border: var(--xui-gray-700);
+    --xui-border-strong: var(--xui-gray-500);
+    --xui-primary: var(--xui-blue-600);
+    --xui-primary-foreground: var(--xui-gray-0);
+    --xui-danger: var(--xui-red-400);
+    --xui-success: var(--xui-green-400);
+    --xui-warning: var(--xui-amber-400);
+    --xui-info: var(--xui-blue-400);
+    --xui-focus-ring: var(--xui-blue-400);
+    --xui-shadow-floating: 0 8px 24px rgb(0 0 0 / 0.45);
+    --xui-shadow-modal: 0 24px 64px rgb(0 0 0 / 0.6);
+    --xui-radius-control: var(--xui-radius-sm);
+    --xui-radius-surface: var(--xui-radius-md);
+    --xui-radius-overlay: var(--xui-radius-lg);
+    /*
+     * Optional trading domain tokens. Core components must not read these.
+     * BUY/SELL/BID/ASK are market vocabulary, not Core component variants.
+     */
+    --xui-market-up: var(--xui-green-400);
+    --xui-market-down: var(--xui-red-400);
+    --xui-profit: var(--xui-green-400);
+    --xui-loss: var(--xui-red-400);
+    --xui-buy: var(--xui-blue-400);
+    --xui-sell: var(--xui-red-400);
+    --xui-bid: var(--xui-blue-400);
+    --xui-ask: var(--xui-red-400);
+  }
+}

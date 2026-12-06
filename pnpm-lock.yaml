@@ -41,6 +41,9 @@ importers:
       '@xui/react':
         specifier: workspace:*
         version: link:../../packages/react
+      '@xui/theme':
+        specifier: workspace:*
+        version: link:../../packages/theme
       react:
         specifier: 19.1.0
         version: 19.1.0
@@ -122,6 +125,9 @@ importers:
       '@xui/react':
         specifier: workspace:*
         version: link:../../packages/react
+      '@xui/tailwind':
+        specifier: workspace:*
+        version: link:../../packages/tailwind
       '@xui/theme':
         specifier: workspace:*
         version: link:../../packages/theme

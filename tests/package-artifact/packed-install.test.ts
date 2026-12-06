@@ -1,30 +1,34 @@
 import { execFileSync } from 'node:child_process'
-import { mkdtempSync, readdirSync, writeFileSync } from 'node:fs'
+import { mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { repoRoot } from '../architecture/helpers.ts'
 
 describe('packed artifacts', () => {
-  it('installs @xui/theme and @xui/react from tarballs', () => {
+  it('installs and exposes the theme, react, and tailwind contracts from tarballs', () => {
     const root = repoRoot()
     execFileSync('pnpm', ['build'], { cwd: root, stdio: 'inherit' })
-    execFileSync('pnpm', ['--filter', '@xui/theme', 'exec', 'npm', 'pack'], {
-      cwd: root,
-      stdio: 'inherit',
-    })
-    execFileSync('pnpm', ['--filter', '@xui/react', 'exec', 'npm', 'pack'], {
-      cwd: root,
-      stdio: 'inherit',
-    })
-    const themeTgz = readdirSync(path.join(root, 'packages/theme')).find((name) =>
-      name.endsWith('.tgz'),
-    )
-    const reactTgz = readdirSync(path.join(root, 'packages/react')).find((name) =>
-      name.endsWith('.tgz'),
-    )
-    expect(themeTgz).toBeDefined()
-    expect(reactTgz).toBeDefined()
+
+    for (const packageName of ['@xui/theme', '@xui/react', '@xui/tailwind']) {
+      execFileSync('pnpm', ['--filter', packageName, 'exec', 'npm', 'pack'], {
+        cwd: root,
+        stdio: 'inherit',
+      })
+    }
+
+    const tarball = (packageDirectory: string) => {
+      const name = readdirSync(path.join(root, packageDirectory)).find((entry) =>
+        entry.endsWith('.tgz'),
+      )
+      expect(name, `${packageDirectory} tarball`).toBeDefined()
+      return path.join(root, packageDirectory, name!)
+    }
+
+    const themeTgz = tarball('packages/theme')
+    const reactTgz = tarball('packages/react')
+    const tailwindTgz = tarball('packages/tailwind')
+
     const tmp = mkdtempSync(path.join(os.tmpdir(), 'xui-artifact-'))
     writeFileSync(
       path.join(tmp, 'package.json'),
@@ -34,25 +38,43 @@ describe('packed artifacts', () => {
         type: 'module',
       }),
     )
+
     execFileSync(
       'npm',
-      [
-        'install',
-        '--omit=dev',
-        path.join(root, 'packages/theme', themeTgz!),
-        path.join(root, 'packages/react', reactTgz!),
-      ],
+      ['install', '--omit=dev', themeTgz, reactTgz, tailwindTgz],
       { cwd: tmp, stdio: 'inherit' },
     )
+
+    const readInstalled = (relativePath: string) =>
+      readFileSync(path.join(tmp, 'node_modules', relativePath), 'utf8')
+
+    const theme = readInstalled('@xui/theme/src/trading-dark.css')
+    expect(theme).toContain('@import "./tokens.css";')
+    expect(theme).toContain('--xui-background')
+
+    const tokens = readInstalled('@xui/theme/src/tokens.css')
+    expect(tokens).toContain('--xui-gray-900')
+    expect(tokens).toContain('--xui-control-height-md')
+
+    const themeLight = readInstalled('@xui/theme/src/trading-light.css')
+    expect(themeLight).toContain("data-xui-theme='trading-light'")
+
+    const reactStyles = readInstalled('@xui/react/dist/styles.css')
+    expect(reactStyles).toContain('@layer theme, base, xui.tokens, xui.base, xui.components;')
+
+    const tailwind = readInstalled('@xui/tailwind/src/index.css')
+    expect(tailwind).toContain('@theme inline')
+    expect(tailwind).toContain('--color-xui-background: var(--xui-background);')
+
     const result = execFileSync(
       process.execPath,
       [
         '--input-type=module',
         '-e',
-        "import {} from '@xui/react'; import { createRequire } from 'node:module'; const require = createRequire(import.meta.url); require.resolve('@xui/theme/trading-dark.css'); console.log('ok')",
+        "import {} from '@xui/react'; import { createRequire } from 'node:module'; const require = createRequire(import.meta.url); require.resolve('@xui/theme/trading-dark.css'); require.resolve('@xui/theme/tokens.css'); require.resolve('@xui/tailwind'); console.log('ok')",
       ],
       { cwd: tmp, encoding: 'utf8' },
     )
     expect(result).toContain('ok')
-  }, 60_000)
+  }, 120_000)
 })
