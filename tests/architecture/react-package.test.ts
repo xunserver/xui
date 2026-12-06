@@ -36,7 +36,26 @@ describe('@xui/react', () => {
     const rootExport = pkg.exports['.']
     expect(typeof rootExport === 'object' && rootExport.require).toBeFalsy()
     expect(pkg.exports['./styles.css']).toBe('./dist/styles.css')
-    expect(pkg.exports['./button']).toBeUndefined()
+    expect(pkg.exports['./button']).toEqual({
+      types: './dist/button/index.d.ts',
+      import: './dist/button/index.js',
+    })
+    expect(pkg.exports['./dialog']).toEqual({
+      types: './dist/dialog/index.d.ts',
+      import: './dist/dialog/index.js',
+    })
+    expect(pkg.exports['./field']).toEqual({
+      types: './dist/field/index.d.ts',
+      import: './dist/field/index.js',
+    })
+    expect(pkg.exports['./input']).toEqual({
+      types: './dist/input/index.d.ts',
+      import: './dist/input/index.js',
+    })
+    expect(pkg.exports['./popover']).toEqual({
+      types: './dist/popover/index.d.ts',
+      import: './dist/popover/index.js',
+    })
     expect(pkg.exports['./dist/internal/*']).toBeUndefined()
     expect(pkg.files).toEqual(expect.arrayContaining(['dist', 'README.md']))
   })

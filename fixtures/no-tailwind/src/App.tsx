@@ -1,3 +1,5 @@
+import { ComponentProbe } from './ComponentProbe.tsx'
+
 export function App() {
   return (
     <div data-xui-theme="trading-dark" data-xui-density="compact" data-testid="theme-scope">
@@ -5,6 +7,7 @@ export function App() {
       <div className="bg-xui-surface" data-testid="no-tailwind-probe">
         no Tailwind utilities
       </div>
+      <ComponentProbe />
     </div>
   )
 }

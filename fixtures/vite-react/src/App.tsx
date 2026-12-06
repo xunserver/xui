@@ -1,3 +1,5 @@
+import { Button } from '@xui/react'
+import { ComponentProbe } from './ComponentProbe.tsx'
 import { OverlayProbe } from './OverlayProbe.tsx'
 
 export function App() {
@@ -10,6 +12,9 @@ export function App() {
         data-testid="nested-scope"
       >
         nested light / comfortable
+        <Button data-testid="button-light" variant="primary">
+          Light primary
+        </Button>
       </div>
       <div
         className="xui-layer-probe bg-xui-surface text-xui-foreground"
@@ -18,6 +23,7 @@ export function App() {
         tailwind bridge and layer precedence
       </div>
       <OverlayProbe />
+      <ComponentProbe />
     </div>
   )
 }

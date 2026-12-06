@@ -67,7 +67,7 @@ Phase 10 Trading Terminal Reference examples/trading-terminal
 | 0 | Repository Foundation | all four public packages (empty) | [phase-0](./2026-09-16-phase-0-repository-foundation.md) | (same file) |
 | 1 | Design Foundation | `@xui/theme`, `@xui/tailwind`, react `styles.css` layers | [phase-1 implementation](./2026-12-06-phase-1-design-foundation-implementation.md) | [phase-1](./2026-09-16-phase-1-design-foundation.md) |
 | 2 | Internal Infrastructure | `@xui/react` `src/internal/*` (unpublished) | [phase-2 implementation](./2026-12-06-phase-2-internal-infrastructure-implementation.md) | [phase-2](./2026-09-16-phase-2-internal-infrastructure.md) |
-| 3 | First Validation Components | `@xui/react` button / input / field / popover / dialog | not written | [phase-3](./2026-09-16-phase-3-first-validation-components.md) |
+| 3 | First Validation Components | `@xui/react` button / input / field / popover / dialog | [phase-3 implementation](./2026-12-06-phase-3-first-validation-components-implementation.md) | [phase-3](./2026-09-16-phase-3-first-validation-components.md) |
 | 4 | Form and Choice Controls | `@xui/react` forms, choice, select family, leftover actions | not written | [phase-4](./2026-09-16-phase-4-form-and-choice-controls.md) |
 | 5 | Overlay and Navigation | `@xui/react` menus, remaining modal, tabs/disclosure | not written | [phase-5](./2026-09-16-phase-5-overlay-and-navigation.md) |
 | 6 | Desktop Foundation | `@xui/react` toolbar / panel / resizable / table | not written | [phase-6](./2026-09-16-phase-6-desktop-foundation.md) |
