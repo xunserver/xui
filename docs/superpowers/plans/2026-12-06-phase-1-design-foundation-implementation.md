@@ -4,7 +4,7 @@
 
 **Goal:** Make the XUI public theme contract real — reference tokens, semantic tokens, trading-dark / trading-light themes, three densities, typography, motion, CSS layers, and the optional namespaced Tailwind v4 bridge — with no React components and no component-local variables.
 
-**Architecture:** CSS-only foundation. `@xui/theme/tokens.css` owns reference and shared tokens (palette inputs, spacing, radii, type scale, motion, control heights per density). `trading-dark.css` and `trading-light.css` map those references into the semantic token contract and are scoped by `data-xui-theme`; `data-xui-density` scopes control heights. Both use `@layer xui.tokens`, and the layer order is declared before a host imports Tailwind so Tailwind utilities naturally override XUI rules. `@xui/tailwind` is a pure `@theme inline` bridge with `xui-` namespaced utilities. `@xui/react/styles.css` declares the layer order and one probe rule used only to prove layer precedence.
+**Architecture:** CSS-only foundation. `@xui/theme/tokens.css` owns reference and shared tokens (palette inputs, spacing, radii, type scale, motion, control heights per density). `trading-dark.css` and `trading-light.css` map those references into the semantic token contract and are scoped by `data-xui-theme`; `data-xui-density` scopes control heights. Both use `@layer xui.tokens`, and the layer order pre-registers Tailwind's `theme` and `base` layers before the XUI layers so preflight sorts before XUI component rules while Tailwind utilities still override them. `@xui/tailwind` is a pure `@theme inline` bridge with `xui-` namespaced utilities. `@xui/react/styles.css` declares the layer order and one probe rule used only to prove layer precedence.
 
 **Tech Stack:** CSS custom properties, CSS cascade layers, `data-*` scoping, pnpm `11.25.0`, Node `>=22.13.0`, Vitest `3.2.4`, Playwright `1.55.0`, Tailwind CSS `4.3.3` (vite-react fixture only), Vite `7.1.12`, Next.js `15.5.25`.
 
@@ -293,8 +293,12 @@ Replace `packages/theme/src/tokens.css` with:
  * Reference tokens (--xui-gray-*, --xui-blue-*, --xui-space-*, ...) are
  * internal implementation inputs. Applications consume the semantic tokens
  * defined by trading-dark.css, trading-light.css, or their own theme.
+ *
+ * Tailwind's `theme` and `base` layers are pre-registered ahead of the XUI
+ * layers so preflight sorts before XUI component rules, while Tailwind's
+ * `utilities` layer still sorts after them and overrides XUI defaults.
  */
-@layer xui.tokens, xui.base, xui.components;
+@layer theme, base, xui.tokens, xui.base, xui.components;
 
 @layer xui.tokens {
   :root {
@@ -764,7 +768,7 @@ git -c user.name='xunserver' -c user.email='16137311+xunserver@users.noreply.git
 
 **Interfaces:**
 - Consumes: theme CSS from Task 2; fixture CSS import order.
-- Produces: `@layer xui.tokens, xui.base, xui.components;` in both `packages/react/src/styles.css` and `packages/theme/src/tokens.css`; `.xui-layer-probe` inside `@layer xui.components`; fixtures import XUI CSS before Tailwind.
+- Produces: `@layer theme, base, xui.tokens, xui.base, xui.components;` in both `packages/react/src/styles.css` and `packages/theme/src/tokens.css`; `.xui-layer-probe` inside `@layer xui.components`; fixtures import XUI CSS before Tailwind.
 
 - [ ] **Step 1: Write the failing test**
 
@@ -774,12 +778,20 @@ Create `tests/architecture/css-layers.test.ts`:
 import { describe, expect, it } from 'vitest'
 import { readCss, stripCssComments } from './css-tokens.ts'
 
-const layerOrder = '@layer xui.tokens, xui.base, xui.components;'
+const layerOrder = '@layer theme, base, xui.tokens, xui.base, xui.components;'
 
 describe('CSS layers', () => {
-  it('declares the XUI layer order before component rules', () => {
-    expect(readCss('packages/react/src/styles.css')).toContain(layerOrder)
-    expect(readCss('packages/theme/src/tokens.css')).toContain(layerOrder)
+  it('declares Tailwind theme/base before the XUI layers and leaves utilities last', () => {
+    for (const file of ['packages/react/src/styles.css', 'packages/theme/src/tokens.css']) {
+      const css = readCss(file)
+      expect(css).toContain(layerOrder)
+      expect(css.indexOf('theme, base')).toBeLessThan(css.indexOf('xui.components'))
+      // Tailwind's utilities layer must stay unregistered here so it is
+      // appended after the XUI layers and can override XUI defaults. Check
+      // only the layer statement so prose in comments cannot match.
+      const declaration = stripCssComments(css).match(/@layer[^;{}]+;/)?.[0] ?? ''
+      expect(declaration).not.toContain('utilities')
+    }
   })
 
   it('puts the layer probe in the component layer', () => {
@@ -832,20 +844,22 @@ Replace `packages/react/src/styles.css` with:
  * XUI core CSS.
  *
  * The first @layer statement in the application's CSS entry establishes the
- * global layer order. Applications must import an XUI stylesheet before
- * Tailwind so XUI layers are registered before Tailwind's utilities layer.
- * Component structural rules land with the components that own them.
+ * global layer order. Tailwind's `theme` and `base` layers are pre-registered
+ * ahead of the XUI layers so preflight sorts before XUI component rules,
+ * while Tailwind's `utilities` layer still sorts after them and overrides XUI
+ * defaults. Component structural rules land with the components that own them.
  */
-@layer xui.tokens, xui.base, xui.components;
+@layer theme, base, xui.tokens, xui.base, xui.components;
 
 @layer xui.components {
   /*
    * Layer-precedence probe. It is intentionally the only rule until Phase 3:
-   * the browser test proves a Tailwind utility in the utilities layer wins
-   * over this component-layer default.
+   * the browser test proves Tailwind preflight no longer resets its padding
+   * and that a utility in the utilities layer wins over this color default.
    */
   .xui-layer-probe {
     color: rgb(255 0 0);
+    padding: 13px;
   }
 }
 ```
@@ -1462,13 +1476,16 @@ test('Tailwind bridge utilities override the XUI component layer', async ({ page
 
   const probe = await page.getByTestId('tailwind-probe').evaluate((element) => {
     const style = getComputedStyle(element)
-    return { color: style.color, backgroundColor: style.backgroundColor }
+    return { color: style.color, backgroundColor: style.backgroundColor, padding: style.padding }
   })
 
-  // `.xui-layer-probe` sets red in @layer xui.components. The Tailwind
-  // utilities layer must win with the semantic foreground and surface.
+  // `.xui-layer-probe` sets red and 13px padding in @layer xui.components.
+  // Tailwind preflight lives in `base`, which now sorts before the XUI
+  // layers, so its `padding: 0` reset must lose. The utilities layer must
+  // still win with the semantic color and surface.
   expect(probe.color).toBe('rgb(238, 242, 246)')
   expect(probe.backgroundColor).toBe('rgb(17, 24, 32)')
+  expect(probe.padding).toBe('13px')
 })
 
 test('company theme replaces official trading values', async ({ page }, testInfo) => {
@@ -1755,7 +1772,7 @@ describe('packed artifacts', () => {
     expect(themeLight).toContain("data-xui-theme='trading-light'")
 
     const reactStyles = readInstalled('@xui/react/dist/styles.css')
-    expect(reactStyles).toContain('@layer xui.tokens, xui.base, xui.components;')
+    expect(reactStyles).toContain('@layer theme, base, xui.tokens, xui.base, xui.components;')
 
     const tailwind = readInstalled('@xui/tailwind/src/index.css')
     expect(tailwind).toContain('@theme inline')
@@ -1897,9 +1914,10 @@ before Tailwind:
 @import "tailwindcss";
 ```
 
-`styles.css` declares the XUI cascade layer order
-(`xui.tokens`, `xui.base`, `xui.components`) so Tailwind utilities override
-XUI defaults. Phase 1 contains no components and no component-local CSS
+`styles.css` declares the cascade layer order
+(`theme`, `base`, `xui.tokens`, `xui.base`, `xui.components`) so Tailwind
+preflight sorts before XUI component defaults while Tailwind utilities
+override them. Phase 1 contains no components and no component-local CSS
 variables; structural component rules start in Phase 3.
 ````
 

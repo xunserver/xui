@@ -1,6 +1,18 @@
+import { readdirSync, readFileSync } from 'node:fs'
+import path from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { readRepoJson, readRepoText } from './helpers.ts'
-import { parseCustomProperties } from './css-tokens.ts'
+import { repoRoot, readRepoJson, readRepoText } from './helpers.ts'
+import { parseCustomProperties, stripCssComments } from './css-tokens.ts'
+
+const tradingReferences = ['trading-dark', 'trading-light', '@xui/theme/trading']
+
+function sourceFiles(directory: string): string[] {
+  return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
+    const absolute = path.join(directory, entry.name)
+    if (entry.isDirectory()) return sourceFiles(absolute)
+    return /\.(css|ts|tsx|js)$/.test(entry.name) ? [absolute] : []
+  })
+}
 
 type Pkg = {
   name: string
@@ -60,6 +72,19 @@ describe('company-theme fixture', () => {
     const tokens = parseCustomProperties(theme)
     for (const name of required) {
       expect(tokens.has(name), name).toBe(true)
+    }
+
+    const root = repoRoot()
+    for (const file of sourceFiles(path.join(root, 'fixtures/company-theme/src'))) {
+      const contents = readFileSync(file, 'utf8')
+      // Ignore CSS comments: company-theme.css documents which official
+      // themes it deliberately does not import. Real references must not
+      // appear in the stylesheet itself.
+      const scanned = file.endsWith('.css') ? stripCssComments(contents) : contents
+      const relative = path.relative(root, file)
+      for (const reference of tradingReferences) {
+        expect(scanned, `${relative} must not reference ${reference}`).not.toContain(reference)
+      }
     }
   })
 })

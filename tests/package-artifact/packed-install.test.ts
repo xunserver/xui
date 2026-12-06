@@ -60,7 +60,7 @@ describe('packed artifacts', () => {
     expect(themeLight).toContain("data-xui-theme='trading-light'")
 
     const reactStyles = readInstalled('@xui/react/dist/styles.css')
-    expect(reactStyles).toContain('@layer xui.tokens, xui.base, xui.components;')
+    expect(reactStyles).toContain('@layer theme, base, xui.tokens, xui.base, xui.components;')
 
     const tailwind = readInstalled('@xui/tailwind/src/index.css')
     expect(tailwind).toContain('@theme inline')

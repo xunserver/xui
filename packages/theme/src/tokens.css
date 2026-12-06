@@ -4,8 +4,12 @@
  * Reference tokens (--xui-gray-*, --xui-blue-*, --xui-space-*, ...) are
  * internal implementation inputs. Applications consume the semantic tokens
  * defined by trading-dark.css, trading-light.css, or their own theme.
+ *
+ * Tailwind's `theme` and `base` layers are pre-registered ahead of the XUI
+ * layers so preflight sorts before XUI component rules, while Tailwind's
+ * `utilities` layer still sorts after them and overrides XUI defaults.
  */
-@layer xui.tokens, xui.base, xui.components;
+@layer theme, base, xui.tokens, xui.base, xui.components;
 
 @layer xui.tokens {
   :root {

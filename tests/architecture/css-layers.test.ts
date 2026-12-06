@@ -1,12 +1,20 @@
 import { describe, expect, it } from 'vitest'
 import { readCss, stripCssComments } from './css-tokens.ts'
 
-const layerOrder = '@layer xui.tokens, xui.base, xui.components;'
+const layerOrder = '@layer theme, base, xui.tokens, xui.base, xui.components;'
 
 describe('CSS layers', () => {
-  it('declares the XUI layer order before component rules', () => {
-    expect(readCss('packages/react/src/styles.css')).toContain(layerOrder)
-    expect(readCss('packages/theme/src/tokens.css')).toContain(layerOrder)
+  it('declares Tailwind theme/base before the XUI layers and leaves utilities last', () => {
+    for (const file of ['packages/react/src/styles.css', 'packages/theme/src/tokens.css']) {
+      const css = readCss(file)
+      expect(css).toContain(layerOrder)
+      expect(css.indexOf('theme, base')).toBeLessThan(css.indexOf('xui.components'))
+      // Tailwind's utilities layer must stay unregistered here so it is
+      // appended after the XUI layers and can override XUI defaults. Check
+      // only the layer statement so prose in comments cannot match.
+      const declaration = stripCssComments(css).match(/@layer[^;{}]+;/)?.[0] ?? ''
+      expect(declaration).not.toContain('utilities')
+    }
   })
 
   it('puts the layer probe in the component layer', () => {

@@ -17,7 +17,8 @@ before Tailwind:
 @import "tailwindcss";
 ```
 
-`styles.css` declares the XUI cascade layer order
-(`xui.tokens`, `xui.base`, `xui.components`) so Tailwind utilities override
-XUI defaults. Phase 1 contains no components and no component-local CSS
+`styles.css` declares the cascade layer order
+(`theme`, `base`, `xui.tokens`, `xui.base`, `xui.components`) so Tailwind
+preflight sorts before XUI component defaults while Tailwind utilities
+override them. Phase 1 contains no components and no component-local CSS
 variables; structural component rules start in Phase 3.

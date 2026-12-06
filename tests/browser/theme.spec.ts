@@ -64,19 +64,43 @@ test('nested theme and density scopes change computed variables', async ({ page 
   expect(inner).toEqual({ background: '#f7f9fb', controlHeightMd: '2.25rem' })
 })
 
+test('no-attribute pages fall back to trading-dark and compact', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'vite-react', 'default fallback is exercised by vite-react')
+  await page.goto('/')
+  await page.evaluate(() => {
+    const scope = document.querySelector('[data-testid="theme-scope"]')
+    if (!scope) throw new Error('theme scope missing')
+    scope.removeAttribute('data-xui-theme')
+    scope.removeAttribute('data-xui-density')
+    document.documentElement.removeAttribute('data-xui-theme')
+    document.documentElement.removeAttribute('data-xui-density')
+  })
+  const values = await page.getByTestId('theme-scope').evaluate((element) => {
+    const style = getComputedStyle(element)
+    return {
+      background: style.getPropertyValue('--xui-background').trim(),
+      controlHeightMd: style.getPropertyValue('--xui-control-height-md').trim(),
+    }
+  })
+  expect(values).toEqual({ background: '#0b0f14', controlHeightMd: '1.75rem' })
+})
+
 test('Tailwind bridge utilities override the XUI component layer', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'vite-react', 'the Tailwind bridge is exercised by vite-react')
   await page.goto('/')
 
   const probe = await page.getByTestId('tailwind-probe').evaluate((element) => {
     const style = getComputedStyle(element)
-    return { color: style.color, backgroundColor: style.backgroundColor }
+    return { color: style.color, backgroundColor: style.backgroundColor, padding: style.padding }
   })
 
-  // `.xui-layer-probe` sets red in @layer xui.components. The Tailwind
-  // utilities layer must win with the semantic foreground and surface.
+  // `.xui-layer-probe` sets red and 13px padding in @layer xui.components.
+  // Tailwind preflight lives in `base`, which now sorts before the XUI
+  // layers, so its `padding: 0` reset must lose. The utilities layer must
+  // still win with the semantic color and surface.
   expect(probe.color).toBe('rgb(238, 242, 246)')
   expect(probe.backgroundColor).toBe('rgb(17, 24, 32)')
+  expect(probe.padding).toBe('13px')
 })
 
 test('company theme replaces official trading values', async ({ page }, testInfo) => {

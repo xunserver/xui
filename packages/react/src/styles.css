@@ -2,19 +2,21 @@
  * XUI core CSS.
  *
  * The first @layer statement in the application's CSS entry establishes the
- * global layer order. Applications must import an XUI stylesheet before
- * Tailwind so XUI layers are registered before Tailwind's utilities layer.
- * Component structural rules land with the components that own them.
+ * global layer order. Tailwind's `theme` and `base` layers are pre-registered
+ * ahead of the XUI layers so preflight sorts before XUI component rules,
+ * while Tailwind's `utilities` layer still sorts after them and overrides XUI
+ * defaults. Component structural rules land with the components that own them.
  */
-@layer xui.tokens, xui.base, xui.components;
+@layer theme, base, xui.tokens, xui.base, xui.components;
 
 @layer xui.components {
   /*
    * Layer-precedence probe. It is intentionally the only rule until Phase 3:
-   * the browser test proves a Tailwind utility in the utilities layer wins
-   * over this component-layer default.
+   * the browser test proves Tailwind preflight no longer resets its padding
+   * and that a utility in the utilities layer wins over this color default.
    */
   .xui-layer-probe {
     color: rgb(255 0 0);
+    padding: 13px;
   }
 }
