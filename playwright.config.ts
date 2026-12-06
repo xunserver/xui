@@ -30,6 +30,7 @@ export default defineConfig({
   retries: process.env.CI ? 2 : 0,
   use: {
     trace: 'on-first-retry',
+    screenshot: 'only-on-failure',
     ...devices['Desktop Chrome'],
   },
   webServer,
