@@ -232,4 +232,97 @@
     outline: 2px solid var(--xui-focus-ring);
     outline-offset: 2px;
   }
+
+  .xui-dialog-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    background-color: rgb(0 0 0 / 0.5);
+  }
+
+  .xui-dialog-content {
+    --dialog-bg: var(--xui-surface-raised);
+
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    width: min(32rem, calc(100vw - 2 * var(--xui-space-4)));
+    max-height: min(85vh, 40rem);
+    border: 1px solid var(--xui-border);
+    border-radius: var(--xui-radius-overlay);
+    background-color: var(--dialog-bg);
+    color: var(--xui-foreground);
+    box-shadow: var(--xui-shadow-modal);
+    font-family: var(--xui-font-sans);
+    font-size: var(--xui-font-size-md);
+    outline: none;
+    transform: translate(-50%, -50%);
+  }
+
+  .xui-dialog-content:focus-visible {
+    outline: 2px solid var(--xui-focus-ring);
+    outline-offset: 2px;
+  }
+
+  .xui-dialog-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--xui-space-1);
+    padding: var(--xui-space-4);
+  }
+
+  .xui-dialog-title {
+    margin: 0;
+    color: var(--xui-foreground);
+    font-size: var(--xui-font-size-lg);
+    line-height: var(--xui-line-height-tight);
+  }
+
+  .xui-dialog-description {
+    margin: 0;
+    color: var(--xui-muted-foreground);
+    font-size: var(--xui-font-size-sm);
+  }
+
+  .xui-dialog-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0 var(--xui-space-4) var(--xui-space-4);
+  }
+
+  .xui-dialog-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--xui-space-2);
+    padding: var(--xui-space-4);
+    border-top: 1px solid var(--xui-border);
+  }
+
+  .xui-dialog-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: var(--xui-control-height-md);
+    padding-inline: var(--xui-space-3);
+    border: 1px solid transparent;
+    border-radius: var(--xui-radius-control);
+    background-color: transparent;
+    color: var(--xui-foreground);
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .xui-dialog-close:hover {
+    background-color: var(--xui-muted);
+  }
+
+  .xui-dialog-close:focus-visible {
+    outline: 2px solid var(--xui-focus-ring);
+    outline-offset: 2px;
+  }
 }

@@ -29,6 +29,7 @@ describe('@xui/react public surface', () => {
     expect(source).toContain('Field')
     expect(source).toContain('Input')
     expect(source).toContain('Popover')
+    expect(source).toContain('Dialog')
     expect(source).not.toMatch(/\basChild\b/)
     expect(source).not.toMatch(/\bcomponent\s*:/)
     expect(source).not.toMatch(/\bas\s*:/)
@@ -60,6 +61,7 @@ describe('@xui/react public surface', () => {
     expect(css).toContain('.xui-input')
     expect(css).toContain('.xui-field')
     expect(css).toContain('.xui-popover-content')
+    expect(css).toContain('.xui-dialog-content')
     expect(css).not.toMatch(/--radix-/)
   })
 
@@ -68,6 +70,7 @@ describe('@xui/react public surface', () => {
     expect(Object.keys(pkg.exports)).toEqual([
       '.',
       './button',
+      './dialog',
       './field',
       './input',
       './popover',

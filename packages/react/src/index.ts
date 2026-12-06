@@ -1,5 +1,17 @@
 export { Button, type ButtonProps, type ButtonSize, type ButtonVariant } from './button/index.js'
 export {
+  Dialog,
+  type DialogBodyProps,
+  type DialogCloseProps,
+  type DialogContentProps,
+  type DialogDescriptionProps,
+  type DialogFooterProps,
+  type DialogHeaderProps,
+  type DialogRootProps,
+  type DialogTitleProps,
+  type DialogTriggerProps,
+} from './dialog/index.js'
+export {
   Field,
   type FieldDescriptionProps,
   type FieldErrorProps,

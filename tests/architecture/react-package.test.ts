@@ -40,6 +40,10 @@ describe('@xui/react', () => {
       types: './dist/button/index.d.ts',
       import: './dist/button/index.js',
     })
+    expect(pkg.exports['./dialog']).toEqual({
+      types: './dist/dialog/index.d.ts',
+      import: './dist/dialog/index.js',
+    })
     expect(pkg.exports['./field']).toEqual({
       types: './dist/field/index.d.ts',
       import: './dist/field/index.js',
