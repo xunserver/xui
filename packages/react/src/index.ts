@@ -1,5 +1,6 @@
 export { Button, type ButtonProps, type ButtonSize, type ButtonVariant } from './button/index.js'
 export { ButtonGroup, type ButtonGroupOrientation, type ButtonGroupProps } from './button-group/index.js'
+export { Checkbox, type CheckboxProps, type CheckboxState } from './checkbox/index.js'
 export {
   Dialog,
   type DialogBodyProps,
@@ -37,6 +38,14 @@ export {
   type PopoverSide,
   type PopoverTriggerProps,
 } from './popover/index.js'
+export {
+  Radio,
+  RadioGroup,
+  type RadioGroupOrientation,
+  type RadioGroupProps,
+  type RadioProps,
+} from './radio-group/index.js'
+export { Switch, type SwitchProps } from './switch/index.js'
 export { Textarea, type TextareaProps } from './textarea/index.js'
 export { Toggle, type ToggleProps, type ToggleSize, type ToggleVariant } from './toggle/index.js'
 export {
