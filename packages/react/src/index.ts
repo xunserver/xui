@@ -178,4 +178,39 @@ export {
   type ToggleGroupProps,
   type ToggleGroupSingleProps,
 } from './toggle-group/index.js'
+export {
+  Panel,
+  type PanelBodyProps,
+  type PanelHeaderProps,
+  type PanelRootProps,
+} from './panel/index.js'
+export {
+  Resizable,
+  type ResizableHandleProps,
+  type ResizableLayout,
+  type ResizableOrientation,
+  type ResizablePanelProps,
+  type ResizablePercentage,
+  type ResizableRootProps,
+  type ResizableSize,
+} from './resizable/index.js'
+export {
+  Table,
+  type TableBodyProps,
+  type TableCaptionProps,
+  type TableCellProps,
+  type TableFooterProps,
+  type TableHeadProps,
+  type TableHeaderProps,
+  type TableRootProps,
+  type TableRowProps,
+} from './table/index.js'
+export {
+  Toolbar,
+  type ToolbarItemProps,
+  type ToolbarLinkProps,
+  type ToolbarOrientation,
+  type ToolbarRootProps,
+  type ToolbarSeparatorProps,
+} from './toolbar/index.js'
 export { VisuallyHidden, type VisuallyHiddenProps } from './visually-hidden/visually-hidden.js'

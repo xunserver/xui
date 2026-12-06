@@ -12,6 +12,7 @@ test('server page renders XUI markup without a page-level use client directive',
 
   const pageSource = readFileSync(path.join(repoRoot, 'fixtures/next-rsc/app/page.tsx'), 'utf8')
   expect(pageSource.trimStart().startsWith("'use client'")).toBe(false)
+  expect(pageSource).toContain("from '@xui/react/table'")
 
   const response = await page.request.get('/')
   const html = await response.text()
@@ -25,6 +26,14 @@ test('server page renders XUI markup without a page-level use client directive',
   expect(html).toContain('xui-dialog-trigger')
   expect(html).toContain('server-alert-trigger')
   expect(html).toContain('xui-alert-dialog-trigger')
+  expect(html).toContain('server-panel')
+  expect(html).toContain('xui-panel')
+  expect(html).toContain('xui-panel-header')
+  expect(html).toContain('Server panel body')
+  expect(html).toContain('server-table')
+  expect(html).toContain('xui-table')
+  expect(html).toContain('<th')
+  expect(html).toContain('Symbol')
   expect(html).toContain('server-tabs')
   expect(html).toContain('xui-tabs-list')
   expect(html).toContain('xui-tabs-trigger')
@@ -53,6 +62,8 @@ test('server page renders XUI markup without a page-level use client directive',
   await expect(page.getByTestId('button-default')).toBeVisible()
   await expect(page.getByTestId('field-input')).toBeVisible()
   await expect(page.getByTestId('server-alert-trigger')).toBeVisible()
+  await expect(page.getByTestId('server-panel')).toBeVisible()
+  await expect(page.getByTestId('server-table')).toBeVisible()
   await expect(page.getByTestId('server-tabs')).toBeVisible()
   await expect(page.getByTestId('server-tabs').getByRole('tab', { name: 'Overview' })).toBeVisible()
 

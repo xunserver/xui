@@ -15,5 +15,12 @@ export * as EngineSwitch from '@radix-ui/react-switch'
 export * as EngineTabs from '@radix-ui/react-tabs'
 export * as EngineToggle from '@radix-ui/react-toggle'
 export * as EngineToggleGroup from '@radix-ui/react-toggle-group'
+export * as EngineToolbar from '@radix-ui/react-toolbar'
 export * as EngineTooltip from '@radix-ui/react-tooltip'
+export {
+  Group as EngineResizableGroup,
+  Panel as EngineResizablePanel,
+  Separator as EngineResizableSeparator,
+} from 'react-resizable-panels'
+export type { Layout as EngineResizableLayout } from 'react-resizable-panels'
 export { DirectionProvider as EngineDirectionProvider } from '@radix-ui/react-direction'

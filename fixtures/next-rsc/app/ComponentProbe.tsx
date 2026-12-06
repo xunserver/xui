@@ -23,6 +23,7 @@ import {
   ToggleGroup,
 } from '@xui/react'
 import { Phase5Probe } from './Phase5Probe'
+import { Phase6Probe } from './Phase6Probe'
 
 const instruments = [
   { value: 'aapl', label: 'Apple' },
@@ -234,6 +235,7 @@ export function ComponentProbe() {
         </output>
       </section>
       <Phase5Probe />
+      <Phase6Probe />
     </section>
   )
 }

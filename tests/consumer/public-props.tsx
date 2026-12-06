@@ -185,3 +185,107 @@ export const forceMounted: CollapsibleContentProps = { forceMount: true }
 export const engineOffset: DropdownMenuContentProps = { sideOffset: 8 }
 // @ts-expect-error alignment offset names are XUI-owned
 export const engineAlignmentOffset: DropdownMenuContentProps = { alignOffset: 8 }
+
+// Phase 6
+import type {
+  PanelBodyProps,
+  PanelHeaderProps,
+  PanelRootProps,
+  ResizableHandleProps,
+  ResizablePanelProps,
+  ResizableRootProps,
+  TableBodyProps,
+  TableCaptionProps,
+  TableCellProps,
+  TableFooterProps,
+  TableHeadProps,
+  TableHeaderProps,
+  TableRootProps,
+  TableRowProps,
+  ToolbarItemProps,
+  ToolbarLinkProps,
+  ToolbarRootProps,
+  ToolbarSeparatorProps,
+} from '@xui/react'
+
+type _ResizableRootKeys = Expect<
+  Equal<
+    OwnKeys<ResizableRootProps, 'div'>,
+    'orientation' | 'initialLayout' | 'onLayoutChange' | 'onLayoutCommit' | 'disabled'
+  >
+>
+type _ResizablePanelKeys = Expect<
+  Equal<
+    OwnKeys<ResizablePanelProps, 'div'>,
+    'initialSize' | 'minimum' | 'maximum' | 'allowCollapse' | 'collapsed' | 'disabled'
+  >
+>
+type _ResizableHandleKeys = Expect<Equal<OwnKeys<ResizableHandleProps, 'div'>, 'disabled'>>
+type _ToolbarRootKeys = Expect<Equal<OwnKeys<ToolbarRootProps, 'div'>, 'orientation'>>
+type _ToolbarLinkKeys = Expect<Equal<OwnKeys<ToolbarLinkProps, 'a'>, 'render'>>
+type _ToolbarSeparatorKeys = Expect<
+  Equal<OwnKeys<ToolbarSeparatorProps, 'div'>, 'orientation'>
+>
+type _ToolbarItemKeys = Expect<
+  Equal<
+    OwnKeys<ToolbarItemProps, 'button'>,
+    'variant' | 'size' | 'loading' | 'render' | 'data-loading'
+  >
+>
+type _PanelKeys = Expect<
+  Equal<OwnKeys<PanelRootProps, 'div'> | OwnKeys<PanelHeaderProps, 'div'> | OwnKeys<PanelBodyProps, 'div'>, never>
+>
+type _TableKeys = Expect<
+  Equal<
+    | OwnKeys<TableRootProps, 'table'>
+    | OwnKeys<TableHeaderProps, 'thead'>
+    | OwnKeys<TableBodyProps, 'tbody'>
+    | OwnKeys<TableFooterProps, 'tfoot'>
+    | OwnKeys<TableRowProps, 'tr'>
+    | OwnKeys<TableHeadProps, 'th'>
+    | OwnKeys<TableCellProps, 'td'>
+    | OwnKeys<TableCaptionProps, 'caption'>,
+    never
+  >
+>
+
+const resizableRoot: ResizableRootProps = {
+  orientation: 'horizontal',
+  initialLayout: { sidebar: '24%', main: '76%' },
+  onLayoutChange: (layout) => void layout,
+  onLayoutCommit: (layout, detail) => void [layout, detail.isUserInteraction],
+  disabled: false,
+}
+const resizablePanel: ResizablePanelProps = {
+  id: 'sidebar',
+  initialSize: '24%',
+  minimum: '200px',
+  maximum: '40%',
+  allowCollapse: true,
+  collapsed: '0%',
+}
+const toolbarRoot: ToolbarRootProps = { 'aria-label': 'Actions', orientation: 'horizontal' }
+void resizableRoot
+void resizablePanel
+void toolbarRoot
+
+// @ts-expect-error aria-label is required on Toolbar.Root
+export const missingToolbarLabel: ToolbarRootProps = { orientation: 'horizontal' }
+// @ts-expect-error id is required on Resizable.Panel
+export const missingPanelId: ResizablePanelProps = { initialSize: '30%' }
+// @ts-expect-error engine layout prop must not be public
+export const engineLayout: ResizableRootProps = { defaultLayout: {} }
+// @ts-expect-error engine size prop must not be public
+export const engineMinSize: ResizablePanelProps = { id: 'a', minSize: '200px' }
+// @ts-expect-error engine collapse prop must not be public
+export const engineCollapsible: ResizablePanelProps = { id: 'a', collapsible: true }
+// @ts-expect-error numeric sizes are rejected
+export const numericSize: ResizablePanelProps = { id: 'a', initialSize: 100 }
+// @ts-expect-error toolbar loop is engine-owned
+export const toolbarLoop: ToolbarRootProps = { 'aria-label': 'x', loop: true }
+// @ts-expect-error toolbar asChild is not a public alias
+export const toolbarAsChild: ToolbarLinkProps = { href: '#', asChild: true }
+// @ts-expect-error Panel does not resize
+export const resizablePanelProp: PanelRootProps = { resizable: true }
+// @ts-expect-error Table does not own data
+export const tableData: TableRootProps = { data: [] }

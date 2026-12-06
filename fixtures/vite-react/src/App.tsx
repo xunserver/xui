@@ -1,9 +1,15 @@
 import { Button, Dialog, Popover } from '@xui/react'
 import { ComponentProbe } from './ComponentProbe.tsx'
 import { DataGridProbe } from './DataGridProbe.tsx'
+import { DesktopShellProbe } from './DesktopShellProbe.tsx'
 import { OverlayProbe } from './OverlayProbe.tsx'
 import { Phase5Probe } from './Phase5Probe.tsx'
+import { Phase6Probe } from './Phase6Probe.tsx'
 import { ScopedChoiceProbe } from './ScopedChoiceProbe.tsx'
+
+const showDesktopShell =
+  typeof window !== 'undefined' &&
+  new URLSearchParams(window.location.search).get('shell') === '1'
 
 export function App() {
   return (
@@ -42,6 +48,8 @@ export function App() {
       <ComponentProbe />
       <DataGridProbe />
       <Phase5Probe />
+      <Phase6Probe />
+      {showDesktopShell ? <DesktopShellProbe /> : null}
     </div>
   )
 }

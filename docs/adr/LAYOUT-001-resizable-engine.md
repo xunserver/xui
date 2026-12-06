@@ -81,7 +81,7 @@ Public prop names are XUI's own; the engine names never appear in a public type
 commit callback maps to the engine's `onLayoutChanged`. `orientation` and
 `disabled` are XUI/native vocabulary.
 
-`initialLayout` is a `Record<panelId, ResizableSize>`; panel `id` is required and
+`initialLayout` is a `Record<panelId, ResizablePercentage>`; panel `id` is required and
 is the persistence identity. Persistence itself stays application-owned (§32):
 the application stores the record it receives from `onLayoutCommit` and passes it
 back as `initialLayout` on the next mount.
@@ -89,7 +89,7 @@ back as `initialLayout` on the next mount.
 ### Callback contract
 
 ```ts
-export type ResizableLayout = Readonly<Record<string, string>>
+export type ResizableLayout = Readonly<Record<string, ResizablePercentage>>
 
 onLayoutChange?: (layout: ResizableLayout) => void                    // per pointer move
 onLayoutCommit?: (layout: ResizableLayout, detail: {
@@ -192,3 +192,16 @@ props on `Resizable`.
   `initialLayout`), and the render-counter performance assertion.
 - `tests/package-artifact/packed-install.test.ts`: `@xui/react/resizable` imports
   from the packed tarball without the engine being a peer dependency.
+
+## Implementation note (2026-12-06)
+
+`react-resizable-panels@4.27.1` references React's `Activity` export only through
+a feature-detection path. XUI uses `Group`, `Panel`, and `Separator` and never
+takes the hidden-tab path, so React 19.0/19.1 remain supported and the peer
+range stays `^19.0.0`. The `next-rsc` fixture is on `next@16.5.0` because its
+vendored React exposes `Activity` to the Next/webpack build; this is fixture
+tooling, not a consumer runtime requirement. The engine remains a transitive
+dependency of `@xui/react` and is not a peer.
+
+`initialLayout` is a record of percentage strings only (`"24%"`); persistence
+stores and replays that record. Other size props accept `%`, `px`, or `rem`.
