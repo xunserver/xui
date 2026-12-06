@@ -129,6 +129,34 @@ importers:
         specifier: 7.1.12
         version: 7.1.12(@types/node@22.20.3)(jiti@2.7.0)(lightningcss@1.32.0)(yaml@2.9.1)
 
+  fixtures/visual-theme:
+    dependencies:
+      '@xui/react':
+        specifier: workspace:*
+        version: link:../../packages/react
+      '@xui/theme':
+        specifier: workspace:*
+        version: link:../../packages/theme
+      react:
+        specifier: 19.1.0
+        version: 19.1.0
+      react-dom:
+        specifier: 19.1.0
+        version: 19.1.0(react@19.1.0)
+    devDependencies:
+      '@types/react':
+        specifier: 19.1.8
+        version: 19.1.8
+      '@types/react-dom':
+        specifier: 19.1.6
+        version: 19.1.6(@types/react@19.1.8)
+      '@vitejs/plugin-react':
+        specifier: 5.1.4
+        version: 5.1.4(vite@7.1.12(@types/node@22.20.3)(jiti@2.7.0)(lightningcss@1.32.0)(yaml@2.9.1))
+      vite:
+        specifier: 7.1.12
+        version: 7.1.12(@types/node@22.20.3)(jiti@2.7.0)(lightningcss@1.32.0)(yaml@2.9.1)
+
   fixtures/vite-react:
     dependencies:
       '@xui/data-grid':

@@ -81,12 +81,25 @@ test.describe('Phase 5 overlay and navigation', () => {
     )
   })
 
-  test('DropdownMenu opens a submenu and Escape closes only the submenu', async ({ page }) => {
+  test('DropdownMenu opens nested submenus and Escape closes one level at a time', async ({
+    page,
+  }) => {
     await page.getByTestId('p5-menu-trigger').click()
     const subTrigger = page.getByRole('menuitem', { name: 'More' })
     await subTrigger.hover()
     await page.keyboard.press('ArrowRight')
     await expect(page.getByRole('menuitem', { name: 'Export' })).toBeVisible()
+
+    const nestedTrigger = page.getByRole('menuitem', { name: 'Nested' })
+    await nestedTrigger.hover()
+    await page.keyboard.press('ArrowRight')
+    await expect(page.getByRole('menuitem', { name: 'Inner' })).toBeVisible()
+
+    await page.keyboard.press('Escape')
+    await expect(page.getByRole('menuitem', { name: 'Inner' })).toHaveCount(0)
+    await expect(page.getByRole('menuitem', { name: 'Export' })).toBeVisible()
+    await expect(nestedTrigger).toBeFocused()
+
     await page.keyboard.press('Escape')
     await expect(page.getByRole('menuitem', { name: 'Export' })).toHaveCount(0)
     await expect(page.getByRole('menuitem', { name: 'Buy' })).toBeVisible()

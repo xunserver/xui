@@ -21,7 +21,11 @@ import {
   usePortalScopeState,
 } from '../context/portal-scope.js'
 import { EngineContextMenu } from '../engine/adapter.js'
-import { claimEscape, useEscapeLayer } from '../escape-stack.js'
+import {
+  claimEscape,
+  isEscapeLayerActive,
+  useEscapeLayer,
+} from '../escape-stack.js'
 import { ScopedPortalContent } from '../scoped-portal.js'
 import { useControllableState } from '../state/use-controllable-state.js'
 import { useOpenState } from '../state/use-open-state.js'
@@ -169,7 +173,7 @@ export const ContextMenuOverlaySubContent = forwardRef<
       avoidCollisions={keepInView}
       collisionPadding={viewportPadding}
       onEscapeKeyDown={(event) => {
-        if (sub !== null) {
+        if (sub !== null && isEscapeLayerActive(sub.id)) {
           if (claimEscape(sub.id, event)) return
           event.preventDefault()
           event.stopImmediatePropagation()

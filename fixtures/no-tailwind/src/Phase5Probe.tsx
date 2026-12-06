@@ -98,6 +98,12 @@ function DropdownMenuSection({ open }: { open: boolean }) {
             <DropdownMenu.SubTrigger typeaheadText="More">More</DropdownMenu.SubTrigger>
             <DropdownMenu.SubContent>
               <DropdownMenu.Item typeaheadText="Export">Export</DropdownMenu.Item>
+              <DropdownMenu.Sub>
+                <DropdownMenu.SubTrigger typeaheadText="Nested">Nested</DropdownMenu.SubTrigger>
+                <DropdownMenu.SubContent>
+                  <DropdownMenu.Item typeaheadText="Inner">Inner</DropdownMenu.Item>
+                </DropdownMenu.SubContent>
+              </DropdownMenu.Sub>
             </DropdownMenu.SubContent>
           </DropdownMenu.Sub>
         </DropdownMenu.Content>

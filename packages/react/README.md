@@ -451,6 +451,11 @@ import { Tabs, TabsRoot } from '@xui/react'
 import { TabsList } from '@xui/react/tabs'
 ```
 
+Portaled overlays inherit the nearest `data-xui-theme` / `data-xui-density`
+scope of their **trigger**. Mount the trigger inside the themed subtree (a
+`Tooltip.Trigger` is the captured element); a trigger outside any theme scope
+falls back to the root theme.
+
 ### Tooltip
 
 Parts: `Provider`, `Root`, `Trigger`, `Content`. Classes:

@@ -17,6 +17,11 @@ const webServer = [
     reuseExistingServer: !process.env.CI,
   },
   {
+    command: 'pnpm --filter @xui/fixture-visual-theme preview',
+    url: 'http://127.0.0.1:4176',
+    reuseExistingServer: !process.env.CI,
+  },
+  {
     command: 'pnpm --filter @xui/fixture-next-rsc start',
     url: 'http://127.0.0.1:3000',
     reuseExistingServer: !process.env.CI,
@@ -47,6 +52,7 @@ export default defineConfig({
     { name: 'vite-react', use: { baseURL: 'http://127.0.0.1:4173' } },
     { name: 'no-tailwind', use: { baseURL: 'http://127.0.0.1:4174' } },
     { name: 'company-theme', use: { baseURL: 'http://127.0.0.1:4175' } },
+    { name: 'visual-theme', use: { baseURL: 'http://127.0.0.1:4176' }, testMatch: /visual\.spec\.ts/ },
     { name: 'next-rsc', use: { baseURL: 'http://127.0.0.1:3000' } },
   ],
 })

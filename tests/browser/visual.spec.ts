@@ -29,10 +29,13 @@ const COMPONENTS: ComponentSpec[] = [
 const DENSITIES = ['compact', 'default', 'comfortable']
 
 const PROJECT_THEMES: Record<string, string[]> = {
-  'vite-react': ['trading-dark', 'trading-light'],
-  'company-theme': ['trading-dark', 'trading-light', 'company'],
-  'no-tailwind': ['trading-dark'],
-  'next-rsc': ['trading-dark'],
+  'visual-theme': ['trading-dark', 'trading-light', 'company'],
+}
+
+const FIXTURE_SETTINGS: Record<string, { theme: string; density: string }> = {
+  'no-tailwind': { theme: 'trading-dark', density: 'compact' },
+  'company-theme': { theme: 'company', density: 'compact' },
+  'next-rsc': { theme: 'trading-dark', density: 'compact' },
 }
 
 async function capture(page: Page, testInfo: TestInfo, name: string): Promise<void> {
@@ -64,23 +67,23 @@ async function openProbe(
 test('captures the theme × density grid for every component', async ({ page }, testInfo) => {
   test.setTimeout(300_000)
   const project = testInfo.project.name
-  const themes = PROJECT_THEMES[project]
-  test.skip(themes === undefined, `no visual matrix for ${project}`)
-  const isFixtureProject = project === 'no-tailwind' || project === 'next-rsc'
-  if (isFixtureProject) {
+  const fixture = FIXTURE_SETTINGS[project]
+  if (fixture !== undefined) {
     for (const component of COMPONENTS) {
       for (const state of ['default', 'open'] as const) {
         const probeState = state === 'open' ? component.openProbe : component.defaultProbe
-        await openProbe(page, component.key, 'trading-dark', 'compact', probeState)
+        await openProbe(page, component.key, fixture.theme, fixture.density, probeState)
         await capture(
           page,
           testInfo,
-          `${component.key}--trading-dark--compact--${state === 'open' ? 'open' : component.defaultState}--1280x800`,
+          `${component.key}--${fixture.theme}--${fixture.density}--${state === 'open' ? 'open' : component.defaultState}--1280x800`,
         )
       }
     }
     return
   }
+  const themes = PROJECT_THEMES[project]
+  test.skip(themes === undefined, `no visual matrix for ${project}`)
 
   for (const component of COMPONENTS) {
     const densities = component.densityApplies ? DENSITIES : ['compact']
@@ -102,17 +105,11 @@ test('captures the theme × density grid for every component', async ({ page }, 
 test('captures the tier C contrast pairs', async ({ page }, testInfo) => {
   test.setTimeout(180_000)
   const project = testInfo.project.name
-  if (project === 'vite-react') {
-    for (const component of COMPONENTS) {
-      await openProbe(page, component.key, 'trading-light', 'default', component.openProbe)
-      await capture(page, testInfo, `${component.key}--trading-light--default--open--1280x800`)
-    }
-  } else if (project === 'company-theme') {
-    for (const component of COMPONENTS) {
-      await openProbe(page, component.key, 'company', 'comfortable', component.openProbe)
-      await capture(page, testInfo, `${component.key}--company--comfortable--open--1280x800`)
-    }
-  } else {
-    test.skip(true, `tier C contrast pair does not apply to ${project}`)
+  test.skip(project !== 'visual-theme', `tier C contrast pair runs on visual-theme`)
+  for (const component of COMPONENTS) {
+    await openProbe(page, component.key, 'trading-light', 'default', component.openProbe)
+    await capture(page, testInfo, `${component.key}--trading-light--default--open--1280x800`)
+    await openProbe(page, component.key, 'company', 'comfortable', component.openProbe)
+    await capture(page, testInfo, `${component.key}--company--comfortable--open--1280x800`)
   }
 })

@@ -52,6 +52,7 @@ export function useEscapeLayer(close: () => void, enabled: boolean): symbol {
   return id
 }
 
+// Exported for the escape-stack unit tests; production code uses the hook.
 export function registerEscapeLayer(close: () => void): symbol {
   const id = Symbol('xui-escape-layer')
   escapeLayers.push({ id, close })
@@ -63,6 +64,10 @@ export function unregisterEscapeLayer(id: symbol): void {
   if (index >= 0) escapeLayers.splice(index, 1)
 }
 
+export function isEscapeLayerActive(id: symbol): boolean {
+  return escapeLayers.some((entry) => entry.id === id)
+}
+
 export function claimEscape(
   id: symbol,
   event: { preventDefault: () => void; stopImmediatePropagation?: () => void },
@@ -71,6 +76,8 @@ export function claimEscape(
   if (index < 0) return false
   const top = escapeLayers[escapeLayers.length - 1]
   if (top === undefined || top.id === id) return false
+  // stopImmediatePropagation keeps the engine's own top-layer dismiss from
+  // running in the same Escape, so the layer closes exactly once.
   event.preventDefault()
   event.stopImmediatePropagation?.()
   top.close()

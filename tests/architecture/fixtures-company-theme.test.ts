@@ -58,11 +58,8 @@ describe('company-theme fixture', () => {
     expect(css).toContain('@import "@xui/theme/tokens.css"')
     expect(css).toContain('@import "@xui/react/styles.css"')
     expect(css).toContain('@import "./company-theme.css"')
-    // The fixture also carries the official themes so the Phase 5 visual matrix
-    // can render trading-dark, trading-light, and company from one project.
-    // Company remains the default scope and a complete replacement theme.
-    expect(css).toContain('@import "@xui/theme/trading-dark.css"')
-    expect(css).toContain('@import "@xui/theme/trading-light.css"')
+    expect(css).not.toContain('trading-dark')
+    expect(css).not.toContain('trading-light')
 
     const app = readRepoText('fixtures/company-theme/src/App.tsx')
     expect(app).toContain('data-xui-theme="company"')
@@ -77,5 +74,17 @@ describe('company-theme fixture', () => {
       expect(tokens.has(name), name).toBe(true)
     }
 
+    const root = repoRoot()
+    for (const file of sourceFiles(path.join(root, 'fixtures/company-theme/src'))) {
+      const contents = readFileSync(file, 'utf8')
+      // Ignore CSS comments: company-theme.css documents which official
+      // themes it deliberately does not import. Real references must not
+      // appear in the stylesheet itself.
+      const scanned = file.endsWith('.css') ? stripCssComments(contents) : contents
+      const relative = path.relative(root, file)
+      for (const reference of tradingReferences) {
+        expect(scanned, `${relative} must not reference ${reference}`).not.toContain(reference)
+      }
+    }
   })
 })

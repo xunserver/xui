@@ -9,6 +9,23 @@ interface PortaledComponent {
   hasRadius: boolean
 }
 
+const THEME_COLORS: Record<string, Record<string, string>> = {
+  company: {
+    '--xui-surface': 'rgb(255, 255, 255)',
+    '--xui-surface-raised': 'rgb(255, 255, 255)',
+    '--xui-foreground': 'rgb(4, 47, 46)',
+    '--xui-border': 'rgb(15, 118, 110)',
+    '--xui-border-strong': 'rgb(19, 78, 74)',
+  },
+  'trading-light': {
+    '--xui-surface': 'rgb(255, 255, 255)',
+    '--xui-surface-raised': 'rgb(255, 255, 255)',
+    '--xui-foreground': 'rgb(11, 15, 20)',
+    '--xui-border': 'rgb(123, 138, 153)',
+    '--xui-border-strong': 'rgb(101, 116, 130)',
+  },
+}
+
 const COMPONENTS: PortaledComponent[] = [
   {
     key: 'tooltip',
@@ -126,6 +143,13 @@ for (const scenario of [
       )
       expect(result.theme, component.key).toBe(scenario.theme)
       expect(result.density, component.key).toBe(scenario.density)
+      // Anchor to known theme colors first, then to the scope's resolved token.
+      expect(result.expectedBackground, `${component.key} ${component.backgroundToken}`).toBe(
+        THEME_COLORS[scenario.theme]?.[component.backgroundToken],
+      )
+      expect(result.expectedBorder, `${component.key} ${component.borderToken}`).toBe(
+        THEME_COLORS[scenario.theme]?.[component.borderToken],
+      )
       expect(result.background, component.key).toBe(result.expectedBackground)
       expect(result.borderColor, component.key).toBe(result.expectedBorder)
       if (component.hasRadius) {
