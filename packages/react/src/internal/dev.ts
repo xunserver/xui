@@ -1,11 +1,13 @@
 /*
- * Development-only diagnostics gate. Bundlers replace the literal
- * `process.env.NODE_ENV` below, so production builds drop the warning branch.
- * `process` is undefined in native browser ESM, which is development, so a
- * missing process must not silence the warnings.
+ * Development-only diagnostics gate.
+ *
+ * The literal `process.env.NODE_ENV` expression is required so Vite, Next, and
+ * other bundlers can statically replace it with "production" or
+ * "development". XUI is consumed through a bundler; a no-bundler native ESM
+ * browser is not a supported target.
  */
-declare const process: { env?: { NODE_ENV?: string } } | undefined
+declare const process: { env: { NODE_ENV?: string } }
 
 export function isDevelopment(): boolean {
-  return typeof process === 'undefined' || process.env?.NODE_ENV !== 'production'
+  return process.env.NODE_ENV !== 'production'
 }

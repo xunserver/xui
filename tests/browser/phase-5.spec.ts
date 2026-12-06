@@ -66,6 +66,31 @@ test.describe('Phase 5 overlay and navigation', () => {
   })
 
 
+  test('DropdownMenu Escape closes a submenu that just appeared', async ({ page }) => {
+    await page.getByTestId('p5-menu-trigger').click()
+    const subTrigger = page.getByRole('menuitem', { name: 'More' })
+    await subTrigger.hover()
+    await page.keyboard.press('ArrowRight')
+    // No wait: Escape must work inside the layer-registration window.
+    await page.keyboard.press('Escape')
+    await expect(page.getByRole('menuitem', { name: 'Export' })).toHaveCount(0)
+    await expect(page.getByRole('menuitem', { name: 'Buy' })).toBeVisible()
+    await expect(subTrigger).toBeFocused()
+  })
+
+  test('DropdownMenu Escape after ArrowLeft closes the root menu', async ({ page }) => {
+    await page.getByTestId('p5-menu-trigger').click()
+    const subTrigger = page.getByRole('menuitem', { name: 'More' })
+    await subTrigger.hover()
+    await page.keyboard.press('ArrowRight')
+    await expect(page.getByRole('menuitem', { name: 'Export' })).toBeVisible()
+    await page.keyboard.press('ArrowLeft')
+    await expect(page.getByRole('menuitem', { name: 'Export' })).toHaveCount(0)
+    await expect(page.getByRole('menuitem', { name: 'Buy' })).toBeVisible()
+    await page.keyboard.press('Escape')
+    await expect(page.getByRole('menu')).toHaveCount(0)
+  })
+
   test('DropdownMenu typeahead matches item text', async ({ page }) => {
     await page.getByTestId('p5-menu-trigger').click()
     await page.keyboard.type('a')

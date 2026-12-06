@@ -35,6 +35,7 @@ const MenuLayerContext = createContext<symbol | null>(null)
 interface SubLayerState {
   readonly id: symbol
   readonly close: () => void
+  readonly open: boolean
 }
 
 const SubLayerContext = createContext<SubLayerState | null>(null)
@@ -245,12 +246,21 @@ export const MenuOverlaySubContent = forwardRef<HTMLDivElement, MenuOverlaySubCo
         avoidCollisions={keepInView}
         collisionPadding={viewportPadding}
         onEscapeKeyDown={(event) => {
-          if (sub !== null && isEscapeLayerActive(sub.id)) {
-            if (claimEscape(sub.id, event)) return
-            event.preventDefault()
-            event.stopImmediatePropagation()
-            sub.close()
-            return
+          if (sub !== null) {
+            if (isEscapeLayerActive(sub.id)) {
+              if (claimEscape(sub.id, event)) return
+              event.preventDefault()
+              event.stopImmediatePropagation()
+              sub.close()
+              return
+            }
+            // Open but not yet registered in the escape stack.
+            if (sub.open) {
+              event.preventDefault()
+              event.stopImmediatePropagation()
+              sub.close()
+              return
+            }
           }
           const claimed = layer !== null && claimEscape(layer, event)
           if (!claimed) onDismiss?.('escape')
@@ -295,7 +305,7 @@ export function MenuOverlaySub({ open, defaultOpen, onOpenChange, children }: Me
   }, [setOpen])
   const id = useEscapeLayer(close, resolvedOpen)
   return (
-    <SubLayerContext.Provider value={{ id, close }}>
+    <SubLayerContext.Provider value={{ id, close, open: resolvedOpen }}>
       <EngineDropdownMenu.Sub open={resolvedOpen} onOpenChange={setOpen}>
         <SubTriggerRefContext.Provider value={triggerRef}>{children}</SubTriggerRefContext.Provider>
       </EngineDropdownMenu.Sub>
