@@ -61,6 +61,15 @@ describe('packed artifacts', () => {
 
     const reactStyles = readInstalled('@xui/react/dist/styles.css')
     expect(reactStyles).toContain('@layer theme, base, xui.tokens, xui.base, xui.components;')
+    for (const marker of [
+      '.xui-button',
+      '.xui-input',
+      '.xui-field',
+      '.xui-popover-content',
+      '.xui-dialog-content',
+    ]) {
+      expect(reactStyles).toContain(marker)
+    }
 
     const tailwind = readInstalled('@xui/tailwind/src/index.css')
     expect(tailwind).toContain('@theme inline')
@@ -76,5 +85,16 @@ describe('packed artifacts', () => {
       { cwd: tmp, encoding: 'utf8' },
     )
     expect(result).toContain('ok')
+
+    const subpath = execFileSync(
+      process.execPath,
+      [
+        '--input-type=module',
+        '-e',
+        "import { Button } from '@xui/react/button'; import { Dialog } from '@xui/react/dialog'; import { Field } from '@xui/react/field'; import { Input } from '@xui/react/input'; import { Popover } from '@xui/react/popover'; console.log([Button, Dialog.Root, Field.Root, Input, Popover.Root].every(Boolean) ? 'subpaths-ok' : 'missing')",
+      ],
+      { cwd: tmp, encoding: 'utf8' },
+    )
+    expect(subpath).toContain('subpaths-ok')
   }, 120_000)
 })

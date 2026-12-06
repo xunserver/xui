@@ -69,7 +69,7 @@ Dialog  --dialog-bg
 Client boundaries:
 
 ```text
-Button       no directive (no hooks; server-compatible)
+Button       'use client' (activation guards; still SSR-rendered)
 Input        'use client' (reads Field context)
 Field        'use client' (useId, context, description registration)
 Popover      'use client'
@@ -126,7 +126,7 @@ xui/
 │  ├─ company-theme/src/ComponentProbe.tsx              # CREATE
 │  ├─ company-theme/src/App.tsx                         # MODIFY: mount probe
 │  ├─ next-rsc/app/ComponentProbe.tsx                   # CREATE: 'use client' fixture demo
-│  └─ next-rsc/app/page.tsx                             # MODIFY: server-render Button/Input/Field
+│  └─ next-rsc/app/page.tsx                             # MODIFY: server-render Button + client probe
 ├─ docs/superpowers/plans/2026-09-16-xui-v1-phase-index.md  # MODIFY: plan link
 └─ .changeset/phase-3-first-validation-components.md    # CREATE
 ```
@@ -1839,31 +1839,25 @@ export function ComponentProbe() {
 
 Mount `<ComponentProbe />` in each Vite `App`. For `next-rsc`, copy the same content into `app/ComponentProbe.tsx` with `'use client'` as the first line.
 
-- [ ] **Step 2: Server-render Button/Input/Field in the Next page**
+- [ ] **Step 2: Server-render Button and mount the client probe in the Next page**
 
-Keep `next-rsc/app/page.tsx` without `'use client'`. Import `Button`, `Field`, and `Input` from `@xui/react` and render a static field plus a static button before `<ComponentProbe />`:
+Keep `next-rsc/app/page.tsx` without `'use client'`. Import `Button` and `VisuallyHidden` from `@xui/react` and render them directly; keep the interactive compound components inside the fixture-owned `ComponentProbe` client demo. A namespaced compound object exported from a `'use client'` module (`Field.Root`, `Dialog.Root`) cannot be dereferenced by a Server Component, so the page must not render those namespaces directly. Importing the modules in the server graph remains safe; the probe proves SSR/hydration for all five components.
 
 ```tsx
-import { Button, Field, Input } from '@xui/react'
-import { ComponentProbe } from './ComponentProbe.tsx'
+import { Button, VisuallyHidden } from '@xui/react'
+import { ComponentProbe } from './ComponentProbe'
 
 export default function Page() {
   return (
     <>
       <h1>XUI next-rsc fixture</h1>
+      <VisuallyHidden>Server-rendered screen reader text</VisuallyHidden>
       <Button data-testid="server-button">Server button</Button>
-      <Field.Root data-testid="server-field">
-        <Field.Label>Server field</Field.Label>
-        <Input data-testid="server-input" name="server" />
-        <Field.Description>Rendered on the server.</Field.Description>
-      </Field.Root>
       <ComponentProbe />
     </>
   )
 }
 ```
-
-`Button` has no hooks and stays a Server Component. `Field` and `Input` declare `'use client'`, so Next creates the client boundary; the page itself does not add the directive.
 
 - [ ] **Step 3: Build all four fixtures**
 
@@ -2076,13 +2070,14 @@ test('server page renders Button, Field, and Input without a page-level use clie
   const html = await response.text()
   expect(html).toContain('server-button')
   expect(html).toContain('xui-button')
-  expect(html).toContain('server-input')
+  expect(html).toContain('field-input')
   expect(html).toContain('xui-field-label')
+  expect(html).toContain('xui-dialog-trigger')
 
   await page.goto('/')
   await expect(page.getByTestId('server-button')).toBeVisible()
-  await expect(page.getByTestId('server-input')).toBeVisible()
   await expect(page.getByTestId('button-default')).toBeVisible()
+  await expect(page.getByTestId('field-input')).toBeVisible()
 })
 ```
 
@@ -2169,7 +2164,7 @@ describe('Phase 3 public components', () => {
     const root = path.join(repoRoot(), 'packages/react/src')
     const firstLine = (relative: string) =>
       readFileSync(path.join(root, relative), 'utf8').split('\n')[0]?.trim()
-    expect(firstLine('button/button.tsx')).not.toBe("'use client'")
+    expect(firstLine('button/button.tsx')).toBe("'use client'")
     expect(firstLine('input/input.tsx')).toBe("'use client'")
     expect(firstLine('field/field.tsx')).toBe("'use client'")
     expect(firstLine('field/field-context.ts')).toBe("'use client'")
