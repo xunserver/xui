@@ -102,6 +102,7 @@ function DataGridInner<T>(
   stateRef.current = gridState
 
   const resolved = useMemo(() => resolveColumns(columns, gridState), [columns, gridState])
+  // Deferred lane: urgent interaction (aria-sort, focus) commits before an expensive reorder.
   const deferredSorting = useDeferredValue(gridState.sorting)
   const sortedRows = useMemo(
     () =>
@@ -552,7 +553,7 @@ function DataGridInner<T>(
         />
         {sortedRows.length === 0 ? (
           <div className="xui-data-grid-empty" role="row">
-            <div role="gridcell" aria-colindex={1}>
+            <div role="gridcell" aria-colindex={1} tabIndex={0}>
               {emptyMessage ?? 'No rows'}
             </div>
           </div>

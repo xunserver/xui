@@ -529,6 +529,10 @@ describe('DataGrid realtime cells', () => {
     expect(cell(view.container, 'row-0', 'price')?.textContent).toBe('100')
     expect(source.subscriptions()).toHaveLength(3)
 
+    view.rerender({ active: false })
+    expect(cell(view.container, 'row-0', 'price')?.textContent).toBe('100')
+    expect(source.subscriptions()).toHaveLength(3)
+
     view.rerender({ active: true })
     await act(async () => {
       await new Promise((resolve) => setTimeout(resolve, 20))

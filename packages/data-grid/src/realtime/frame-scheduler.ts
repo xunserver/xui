@@ -1,3 +1,5 @@
+'use client'
+
 import type { DataGridCellKey, DataGridRealtimeStore } from '../types.js'
 
 export interface GridFrameSchedulerOptions {
@@ -29,6 +31,8 @@ export class GridFrameScheduler {
   private readonly cancelFrame: (handle: number) => void
   private readonly listeners = new Map<string, Set<() => void>>()
   private readonly unsubscribes = new Map<string, () => void>()
+  private readonly keys = new Map<string, DataGridCellKey>()
+  private readonly published = new Map<string, unknown>()
   private readonly dirty = new Set<string>()
   private scheduled: number | null = null
   private isActive: boolean
@@ -62,6 +66,8 @@ export class GridFrameScheduler {
       set = new Set()
       this.listeners.set(id, set)
       const cellKey: DataGridCellKey = { rowId: key.rowId, columnId: key.columnId }
+      this.keys.set(id, cellKey)
+      this.published.set(id, this.store.getSnapshot(cellKey))
       this.unsubscribes.set(
         id,
         this.store.subscribe(cellKey, () => this.markDirty(id)),
@@ -79,6 +85,8 @@ export class GridFrameScheduler {
       if (current.size > 0) return
       this.listeners.delete(id)
       this.dirty.delete(id)
+      this.keys.delete(id)
+      this.published.delete(id)
       const unsubscribe = this.unsubscribes.get(id)
       this.unsubscribes.delete(id)
       unsubscribe?.()
@@ -86,6 +94,8 @@ export class GridFrameScheduler {
   }
 
   getSnapshot(key: DataGridCellKey): unknown {
+    const id = keyId(key)
+    if (!this.isActive) return this.published.get(id)
     return this.store.getSnapshot(key)
   }
 
@@ -93,6 +103,10 @@ export class GridFrameScheduler {
     if (this.isActive === active) return
     this.isActive = active
     if (!active) {
+      // Freeze the visible snapshot so parent renders cannot leak updates while paused.
+      for (const [id, key] of this.keys) {
+        this.published.set(id, this.store.getSnapshot(key))
+      }
       if (this.scheduled !== null) {
         this.cancelFrame(this.scheduled)
         this.scheduled = null

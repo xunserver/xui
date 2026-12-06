@@ -16,6 +16,7 @@ export interface UseGridVirtualizerOptions {
 
 export function useGridVirtualizer(options: UseGridVirtualizerOptions): XuiVirtualizer {
   const { count, rowHeight, overscan, scrollRef, getItemKey } = options
+  // Deterministic SSR/jsdom window; a real browser replaces it after measurement.
   const initialRect = useMemo(
     () => ({ width: 0, height: rowHeight * 20 }),
     [rowHeight],

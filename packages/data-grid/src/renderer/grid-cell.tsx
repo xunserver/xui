@@ -1,3 +1,5 @@
+'use client'
+
 import { isValidElement, type ReactNode } from 'react'
 import type { ResolvedColumn } from '../model/columns.js'
 import { getColumnValue } from '../model/values.js'

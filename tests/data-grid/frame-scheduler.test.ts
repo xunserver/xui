@@ -170,6 +170,25 @@ describe('GridFrameScheduler', () => {
     expect(source.subscriptionCount('row-1:price')).toBe(1)
   })
 
+  it('freezes snapshots while inactive even when a parent reads them', () => {
+    const source = createStore()
+    const frames = createFrames()
+    const scheduler = new GridFrameScheduler(source.store, frames.options)
+
+    scheduler.subscribe(priceKey, () => {})
+    source.set(priceKey, 5)
+    frames.run()
+    expect(scheduler.getSnapshot(priceKey)).toBe(5)
+
+    scheduler.setActive(false)
+    source.set(priceKey, 99)
+    expect(scheduler.getSnapshot(priceKey)).toBe(5)
+
+    scheduler.setActive(true)
+    frames.run()
+    expect(scheduler.getSnapshot(priceKey)).toBe(99)
+  })
+
   it('cancels a scheduled frame when it becomes inactive', () => {
     const source = createStore()
     const frames = createFrames()

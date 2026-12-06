@@ -1,3 +1,5 @@
+'use client'
+
 import type { PointerEvent, ReactNode } from 'react'
 import type { ResolvedColumn, ResolvedColumns } from '../model/columns.js'
 import type { DataGridSort } from '../types.js'

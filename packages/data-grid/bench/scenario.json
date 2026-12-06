@@ -1,0 +1,18 @@
+{
+  "logicalRows": 100000,
+  "columns": 12,
+  "rowHeight": 28,
+  "cellComplexity": "text + number, no nested widgets",
+  "visibleViewport": { "width": 1440, "height": 900 },
+  "overscan": 8,
+  "updateRatePerSecond": 30,
+  "updatedCellRatio": 0.2,
+  "sortingMode": "local single-column numeric",
+  "filteringMode": "none",
+  "hardwareBaseline": "GitHub Actions ubuntu-24.04, Node 22, 2 vCPU; local reference recorded in baseline.json",
+  "timingTolerance": 0.5,
+  "runs": 5,
+  "warmupRuns": 2,
+  "realtimeKeys": 1000,
+  "realtimeUpdates": 5000
+}

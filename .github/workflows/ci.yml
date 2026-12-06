@@ -31,6 +31,8 @@ jobs:
         run: pnpm exec playwright install chromium --with-deps
       - name: Verify
         run: pnpm verify
+      - name: DataGrid benchmark
+        run: pnpm bench:data-grid:check
       - name: Browser fixtures
         run: pnpm test:browser
       - name: Upload Playwright artifacts

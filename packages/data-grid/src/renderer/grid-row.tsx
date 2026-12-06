@@ -1,3 +1,5 @@
+'use client'
+
 import type { MouseEvent, ReactNode } from 'react'
 import type { ResolvedColumns } from '../model/columns.js'
 import type { GridFrameScheduler } from '../realtime/frame-scheduler.js'
