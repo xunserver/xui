@@ -9,6 +9,3 @@ callbacks, and native semantic `Table`. Adds four subpath exports, server-safe
 compound namespaces, and component-local CSS variables mapped from semantic
 tokens. No engine types, layout arrays, group refs, workspace APIs, docking, or
 DataGrid behavior are exported.
-
-This release requires React and React DOM 19.2 or newer (`peerDependencies`
-`^19.2.0`): the resize engine imports React's `Activity` export at module scope.

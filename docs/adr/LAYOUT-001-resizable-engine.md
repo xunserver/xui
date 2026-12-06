@@ -89,7 +89,7 @@ back as `initialLayout` on the next mount.
 ### Callback contract
 
 ```ts
-export type ResizableLayout = Readonly<Record<string, string>>
+export type ResizableLayout = Readonly<Record<string, ResizablePercentage>>
 
 onLayoutChange?: (layout: ResizableLayout) => void                    // per pointer move
 onLayoutCommit?: (layout: ResizableLayout, detail: {
@@ -195,10 +195,13 @@ props on `Resizable`.
 
 ## Implementation note (2026-12-06)
 
-`react-resizable-panels@4.27.1` imports React's `Activity` export, which was
-introduced in React 19.2. Phase 6 therefore pins React/React DOM to `19.2.0`
-(peer range tightened to `^19.2.0`) and the `next-rsc` fixture to `next@16.5.0`, whose
-vendored React exports `Activity`. Vite fixtures and the packed consumer
-resolve `react-resizable-panels` transitively from `@xui/react`; the engine is
-not a peer dependency. This is a tooling-version adjustment only: the public
-Resizable contract and the single-import-site rule are unchanged.
+`react-resizable-panels@4.27.1` references React's `Activity` export only through
+a feature-detection path. XUI uses `Group`, `Panel`, and `Separator` and never
+takes the hidden-tab path, so React 19.0/19.1 remain supported and the peer
+range stays `^19.0.0`. The `next-rsc` fixture is on `next@16.5.0` because its
+vendored React exposes `Activity` to the Next/webpack build; this is fixture
+tooling, not a consumer runtime requirement. The engine remains a transitive
+dependency of `@xui/react` and is not a peer.
+
+`initialLayout` is a record of percentage strings only (`"24%"`); persistence
+stores and replays that record. Other size props accept `%`, `px`, or `rem`.

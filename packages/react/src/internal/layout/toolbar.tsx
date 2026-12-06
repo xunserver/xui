@@ -10,8 +10,11 @@ export interface ToolbarOverlayRootProps extends ComponentPropsWithoutRef<'div'>
 }
 
 export const ToolbarOverlayRoot = forwardRef<HTMLDivElement, ToolbarOverlayRootProps>(
-  function ToolbarOverlayRoot({ orientation = 'horizontal', dir: _dir, ...props }, ref) {
-    return <EngineToolbar.Root {...props} ref={ref} orientation={orientation} />
+  function ToolbarOverlayRoot({ orientation = 'horizontal', dir, ...props }, ref) {
+    const resolvedDir = dir === 'ltr' || dir === 'rtl' ? dir : undefined
+    return (
+      <EngineToolbar.Root {...props} ref={ref} orientation={orientation} dir={resolvedDir} />
+    )
   },
 )
 

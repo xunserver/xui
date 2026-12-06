@@ -98,6 +98,7 @@ test.describe('Phase 6 desktop foundation', () => {
     const after = await left.boundingBox()
     expect(after?.width).not.toBe(before?.width)
     await expect.poll(() => page.evaluate(() => window.__xuiCommitCount ?? 0)).toBeGreaterThan(0)
+    expect(await page.evaluate(() => window.__xuiLastCommit?.isUserInteraction)).toBe(true)
   })
 
   test('pointer resize does not rerender the application subtree', async ({ page }) => {
@@ -169,6 +170,109 @@ test.describe('Phase 6 desktop foundation', () => {
     expect((await left.boundingBox())?.width).toBe(before.width)
   })
 
+
+  test('Resizable clamps to minimum and maximum', async ({ page }) => {
+    await page.goto('/?probe=1&component=resizable&state=constraints')
+    const root = page.getByTestId('p6-resizable-root')
+    const left = page.getByTestId('p6-resizable-left')
+    const handle = page.getByTestId('p6-resizable-handle')
+    const rootBox = await root.boundingBox()
+    let handleBox = await handle.boundingBox()
+    if (rootBox === null || handleBox === null) throw new Error('missing constraint geometry')
+
+    await page.mouse.move(handleBox.x + handleBox.width / 2, handleBox.y + handleBox.height / 2)
+    await page.mouse.down()
+    await page.mouse.move(rootBox.x + rootBox.width + 200, handleBox.y + handleBox.height / 2, {
+      steps: 30,
+    })
+    await page.mouse.up()
+    const maxWidth = (await left.boundingBox())?.width ?? 0
+    expect(maxWidth / rootBox.width).toBeLessThanOrEqual(0.51)
+
+    handleBox = await handle.boundingBox()
+    if (handleBox === null) throw new Error('missing clamped handle')
+    await page.mouse.move(handleBox.x + handleBox.width / 2, handleBox.y + handleBox.height / 2)
+    await page.mouse.down()
+    await page.mouse.move(rootBox.x - 200, handleBox.y + handleBox.height / 2, { steps: 30 })
+    await page.mouse.up()
+    const minWidth = (await left.boundingBox())?.width ?? 0
+    expect(minWidth).toBeGreaterThanOrEqual(119)
+  })
+
+  test('Resizable keyboard resize stops at constraints', async ({ page }) => {
+    await page.goto('/?probe=1&component=resizable&state=constraints')
+    await page.evaluate(() => {
+      window.__xuiCommitCount = 0
+      window.__xuiLastCommit = undefined
+    })
+    const root = page.getByTestId('p6-resizable-root')
+    const left = page.getByTestId('p6-resizable-left')
+    const handle = page.getByTestId('p6-resizable-handle')
+    const rootBox = await root.boundingBox()
+    if (rootBox === null) throw new Error('missing root geometry')
+    await handle.focus()
+    for (let index = 0; index < 40; index += 1) await page.keyboard.press('ArrowRight')
+    const maxWidth = (await left.boundingBox())?.width ?? 0
+    expect(maxWidth / rootBox.width).toBeLessThanOrEqual(0.51)
+    for (let index = 0; index < 80; index += 1) await page.keyboard.press('ArrowLeft')
+    const minWidth = (await left.boundingBox())?.width ?? 0
+    expect(minWidth).toBeGreaterThanOrEqual(119)
+    expect(await page.evaluate(() => window.__xuiLastCommit?.isUserInteraction)).toBe(true)
+  })
+
+  test('Resizable collapses and expands', async ({ page }) => {
+    await page.goto('/?probe=1&component=resizable&state=collapse')
+    const left = page.getByTestId('p6-resizable-left')
+    const root = page.getByTestId('p6-resizable-root')
+    const handle = page.getByTestId('p6-resizable-handle')
+    const rootBox = await root.boundingBox()
+    const handleBox = await handle.boundingBox()
+    if (rootBox === null || handleBox === null) throw new Error('missing collapse geometry')
+    await page.mouse.move(handleBox.x + handleBox.width / 2, handleBox.y + handleBox.height / 2)
+    await page.mouse.down()
+    await page.mouse.move(rootBox.x - 200, handleBox.y + handleBox.height / 2, { steps: 30 })
+    await page.mouse.up()
+    await expect.poll(async () => (await left.boundingBox())?.width ?? 999).toBeLessThan(2)
+
+    await handle.focus()
+    for (let index = 0; index < 30; index += 1) await page.keyboard.press('ArrowRight')
+    await expect.poll(async () => (await left.boundingBox())?.width ?? 0).toBeGreaterThan(100)
+  })
+
+  test('nested resizable layouts stay independent', async ({ page }) => {
+    await page.goto('/?probe=1&component=resizable&state=nested')
+    const left = page.getByTestId('p6-resizable-left')
+    const top = page.getByTestId('p6-resizable-top')
+    const outer = page.getByRole('separator', { name: 'Resize left panel' })
+    const inner = page.getByRole('separator', { name: 'Resize top panel' })
+
+    const leftBefore = await left.boundingBox()
+    const topBefore = await top.boundingBox()
+    const outerBox = await outer.boundingBox()
+    if (leftBefore === null || topBefore === null || outerBox === null) {
+      throw new Error('missing nested geometry')
+    }
+    await page.mouse.move(outerBox.x + outerBox.width / 2, outerBox.y + outerBox.height / 2)
+    await page.mouse.down()
+    await page.mouse.move(outerBox.x + 60, outerBox.y + outerBox.height / 2, { steps: 20 })
+    await page.mouse.up()
+
+    const leftAfterOuter = await left.boundingBox()
+    const topAfterOuter = await top.boundingBox()
+    expect(leftAfterOuter?.width).not.toBe(leftBefore.width)
+    expect(Math.abs((topAfterOuter?.height ?? 0) - topBefore.height)).toBeLessThanOrEqual(1)
+
+    const innerBox = await inner.boundingBox()
+    if (innerBox === null) throw new Error('missing inner handle')
+    await page.mouse.move(innerBox.x + innerBox.width / 2, innerBox.y + innerBox.height / 2)
+    await page.mouse.down()
+    await page.mouse.move(innerBox.x, innerBox.y + 60, { steps: 20 })
+    await page.mouse.up()
+    const topAfterInner = await top.boundingBox()
+    expect(topAfterInner?.height).not.toBe(topAfterOuter?.height)
+    expect((await left.boundingBox())?.width).toBe(leftAfterOuter?.width)
+  })
+
   test('Table renders native semantics', async ({ page }) => {
     await page.goto('/?probe=1&component=table')
     await expect(page.locator('table > thead > tr > th').first()).toBeVisible()
@@ -181,9 +285,15 @@ test.describe('Phase 6 desktop foundation', () => {
     await page.goto('/?probe=1&component=toolbar')
     const toolbar = page.getByTestId('p6-toolbar').getByRole('toolbar')
     await expect(toolbar).toHaveAttribute('aria-label', 'Editor toolbar')
-    await expect(toolbar.locator('.xui-toolbar-item')).not.toHaveCount(0)
-    const vertical = await page.goto('/?probe=1&component=toolbar&state=vertical')
-    void vertical
+    const items = toolbar.locator('.xui-toolbar-item')
+    await expect(items).not.toHaveCount(0)
+    await items.first().focus()
+    await page.keyboard.press('ArrowRight')
+    await expect(items.nth(1)).toBeFocused()
+    await page.keyboard.press('ArrowLeft')
+    await expect(items.first()).toBeFocused()
+
+    await page.goto('/?probe=1&component=toolbar&state=vertical')
     await expect(page.getByRole('toolbar')).toHaveAttribute('aria-orientation', 'vertical')
   })
 })

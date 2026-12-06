@@ -71,15 +71,21 @@ function PanelSection() {
   )
 }
 
-function ResizableSection({
-  nested,
-  disabled,
-  restored,
-}: {
-  nested: boolean
-  disabled: boolean
-  restored: boolean
-}) {
+type ResizeMode = 'default' | 'nested' | 'disabled' | 'restored' | 'constraints' | 'collapse'
+const RESIZE_MODES: ResizeMode[] = [
+  'default',
+  'nested',
+  'disabled',
+  'restored',
+  'constraints',
+  'collapse',
+]
+
+function ResizableSection({ mode }: { mode: ResizeMode }) {
+  const nested = mode === 'nested'
+  const disabled = mode === 'disabled'
+  const restored = mode === 'restored'
+  const constraints = mode === 'constraints'
   const initialLayout: ResizableLayout | undefined = restored
     ? { left: '55%', right: '45%' }
     : undefined
@@ -105,9 +111,9 @@ function ResizableSection({
           data-testid="p6-resizable-left"
           initialSize={restored ? undefined : '35%'}
           minimum="120px"
-          maximum="60%"
-          allowCollapse
-          collapsed="0%"
+          maximum={constraints ? '50%' : '60%'}
+          allowCollapse={!constraints}
+          collapsed={constraints ? undefined : '0%'}
         >
           <Panel.Root>
             <Panel.Body>Left</Panel.Body>
@@ -121,13 +127,13 @@ function ResizableSection({
         <Resizable.Panel id="right" data-testid="p6-resizable-right">
           {nested ? (
             <Resizable.Root orientation="vertical" style={{ height: '100%' }}>
-              <Resizable.Panel id="top" initialSize="50%">
+              <Resizable.Panel id="top" data-testid="p6-resizable-top" initialSize="50%">
                 <Panel.Root>
                   <Panel.Body>Top</Panel.Body>
                 </Panel.Root>
               </Resizable.Panel>
               <Resizable.Handle aria-label="Resize top panel" />
-              <Resizable.Panel id="bottom">
+              <Resizable.Panel id="bottom" data-testid="p6-resizable-bottom">
                 <Panel.Root>
                   <Panel.Body>Bottom</Panel.Body>
                 </Panel.Root>
@@ -189,9 +195,11 @@ function renderSection(query: ProbeQuery): ReactNode {
     case 'resizable':
       return (
         <ResizableSection
-          nested={query.state === 'nested'}
-          disabled={query.state === 'disabled'}
-          restored={query.state === 'restored'}
+          mode={
+            (RESIZE_MODES.includes(query.state as ResizeMode)
+              ? query.state
+              : 'default') as ResizeMode
+          }
         />
       )
     case 'table':
@@ -216,7 +224,7 @@ export function Phase6Probe() {
     <div {...scopeProps}>
       <ToolbarSection vertical={false} />
       <PanelSection />
-      <ResizableSection nested={false} disabled={false} restored={false} />
+      <ResizableSection mode="default" />
       <TableSection />
     </div>
   )
