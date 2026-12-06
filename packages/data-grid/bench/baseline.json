@@ -1,23 +1,23 @@
 {
   "scenarioVersion": 1,
-  "generatedAt": "2026-12-06T18:07:27.300Z",
+  "generatedAt": "2026-12-06T18:25:29.374Z",
   "node": "v24.21.0",
   "platform": "linux-x64",
   "hardware": "local reference machine; CI baseline class is GitHub Actions ubuntu-24.04, Node 22, 2 vCPU",
-  "calibrationMs": 14.754,
-  "sortMs": 70.735,
-  "columnModelMs": 29.588,
-  "virtualizerMs": 163.828,
-  "framePublishMs": 0.524,
+  "calibrationMs": 14.64,
+  "sortMs": 60.919,
+  "columnModelMs": 28.405,
+  "virtualizerMs": 155.947,
+  "framePublishMs": 0.35,
   "mountedRows": 41,
   "visibleCells": 492,
   "realtimeSubscriptions": 82,
   "frameSubscriptions": 1000,
   "updatesCoalescedPerKey": 1,
   "normalized": {
-    "sortMs": 4.7944,
-    "columnModelMs": 2.0055,
-    "virtualizerMs": 11.1043,
-    "framePublishMs": 0.0355
+    "sortMs": 3.8344,
+    "columnModelMs": 1.878,
+    "virtualizerMs": 9.9853,
+    "framePublishMs": 0.0235
   }
 }

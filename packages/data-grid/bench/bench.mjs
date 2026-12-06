@@ -29,13 +29,19 @@ function median(values) {
 
 function measure(operation, runs = scenario.runs, warmup = scenario.warmupRuns) {
   for (let index = 0; index < warmup; index += 1) operation()
-  const values = []
+  const raw = []
+  const normalized = []
   for (let index = 0; index < runs; index += 1) {
+    const calibrationStart = performance.now()
+    calibrateOnce()
+    const calibration = performance.now() - calibrationStart
     const start = performance.now()
     operation()
-    values.push(performance.now() - start)
+    const elapsed = performance.now() - start
+    raw.push(elapsed)
+    normalized.push(elapsed / calibration)
   }
-  return median(values)
+  return { ms: median(raw), normalized: Math.min(...normalized) }
 }
 
 function calibrateOnce() {
@@ -177,19 +183,28 @@ function measureFramePublish() {
   for (let index = 0; index < scenario.warmupRuns; index += 1) {
     createFrameBenchmark().run()
   }
-  const values = []
+  const raw = []
+  const normalized = []
   let coalesced = 0
   for (let index = 0; index < scenario.runs; index += 1) {
     const benchmark = createFrameBenchmark()
-    values.push(benchmark.run())
+    const calibrationStart = performance.now()
+    calibrateOnce()
+    const calibration = performance.now() - calibrationStart
+    const elapsed = benchmark.run()
+    raw.push(elapsed)
+    normalized.push(elapsed / calibration)
     coalesced = Math.max(coalesced, ...benchmark.counts.values())
   }
-  return { ms: median(values), coalesced }
+  return { ms: median(raw), normalized: Math.min(...normalized), coalesced }
 }
 
 const calibrationMs = measureCalibration()
 const virtualizerSummary = createVirtualizer()
 const virtualItems = virtualizerSummary.getVirtualItems()
+const sortResult = measureSort()
+const columnModelResult = measureColumnModel()
+const virtualizerResult = measureVirtualizer()
 const frameResult = measureFramePublish()
 
 const mountedRows = virtualItems.length
@@ -202,9 +217,9 @@ const report = {
   platform: `${process.platform}-${process.arch}`,
   scenario,
   calibrationMs,
-  sortMs: measureSort(),
-  columnModelMs: measureColumnModel(),
-  virtualizerMs: measureVirtualizer(),
+  sortMs: sortResult.ms,
+  columnModelMs: columnModelResult.ms,
+  virtualizerMs: virtualizerResult.ms,
   framePublishMs: frameResult.ms,
   mountedRows,
   visibleCells: mountedRows * scenario.columns,
@@ -213,9 +228,12 @@ const report = {
   updatesCoalescedPerKey: frameResult.coalesced,
 }
 
-report.normalized = Object.fromEntries(
-  TIMING_METRICS.map((metric) => [metric, report[metric] / calibrationMs]),
-)
+report.normalized = {
+  sortMs: sortResult.normalized,
+  columnModelMs: columnModelResult.normalized,
+  virtualizerMs: virtualizerResult.normalized,
+  framePublishMs: frameResult.normalized,
+}
 
 if (!check) {
   console.log(JSON.stringify(report, null, 2))

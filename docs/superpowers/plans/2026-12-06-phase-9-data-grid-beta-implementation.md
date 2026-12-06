@@ -1028,7 +1028,7 @@ Use message `feat(data-grid): add per-cell realtime subscriptions and inactive p
 
 **Check behavior:**
 - `node bench/bench.mjs` prints a JSON report.
-- `node bench/bench.mjs --check` divides each timing median by a fixed 5,000,000-iteration integer calibration loop, then compares the normalized value to `baseline.json`; a metric fails when `actual > baseline * (1 + timingTolerance)`.
+- `node bench/bench.mjs --check` pairs each timed run with a fixed 5,000,000-iteration integer calibration loop, then compares the best normalized value of the 5 runs to `baseline.json`; a metric fails when `actual > baseline * (1 + timingTolerance)`.
 - Structural metrics must equal the baseline exactly.
 - The script exits non-zero on failure and prints the metric, baseline, actual, and tolerance.
 - The benchmark imports only built `dist` modules and the engine adapter. It does not import React.

@@ -19,7 +19,7 @@ not a marketing claim. Every number below has a fixed input.
 | Updated cell ratio | 20% of the viewport |
 | Sorting | local, single-column numeric |
 | Filtering | none |
-| Runs | 5 measured after 2 warmups, median reported |
+| Runs | 5 measured after 2 warmups; raw timings report the median |
 | Hardware baseline | GitHub Actions ubuntu-24.04, Node 22, 2 vCPU; the committed local reference was recorded on linux-x64 / Node 24 |
 
 ## Metrics
@@ -42,13 +42,15 @@ Structural metrics (hardware-independent, exact):
 ## Regression rule
 
 `node bench/bench.mjs --check` compares each timing metric to `baseline.json`.
-Raw timings are normalized by a fixed 5,000,000-iteration integer calibration
-loop, so the comparison follows CPU speed instead of absolute CI hardware.
+Every run pairs the operation with a fixed 5,000,000-iteration integer
+calibration loop, so the comparison follows CPU speed instead of absolute CI
+hardware. The check uses the best of the 5 normalized runs: a GC or OS pause can
+only make a run slower, while a real regression also raises the best case.
 
-A timing metric fails when the normalized value is more than **50%** slower than
-the baseline. Structural metrics must match the baseline exactly. A change that
-mounts more rows, subscribes whole rows instead of cells, or publishes more than
-once per key per frame fails regardless of timing noise.
+A timing metric fails when the best normalized value is more than **50%** slower
+than the baseline. Structural metrics must match the baseline exactly. A change
+that mounts more rows, subscribes whole rows instead of cells, or publishes more
+than once per key per frame fails regardless of timing noise.
 
 The check prints the metric, baseline, actual, and tolerance on failure and exits
 non-zero.
