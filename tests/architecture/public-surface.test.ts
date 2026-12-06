@@ -45,6 +45,8 @@ describe('@xui/react public surface', () => {
       '@radix-ui',
       'react-remove-scroll',
       '@floating-ui',
+      '@ariakit',
+      'ariakit',
       'DismissableLayer',
       'FocusScope',
       'PopperContent',

@@ -16,7 +16,7 @@ function walk(dir: string): string[] {
   return out
 }
 
-const enginePackages = ['@radix-ui/', 'react-remove-scroll', '@floating-ui/']
+const enginePackages = ['@radix-ui/', 'react-remove-scroll', '@floating-ui/', '@ariakit/']
 const algorithmPatterns = [
   /document\.activeElement/,
   /getBoundingClientRect/,
@@ -57,7 +57,7 @@ describe('internal engine boundary', () => {
     const offenders: string[] = []
     for (const file of walk(internalRoot)) {
       const relative = path.relative(repoRoot(), file)
-      if (!/\/(overlay|state|context)\//.test(relative)) continue
+      if (!/\/(overlay|state|context|controls)\//.test(relative)) continue
       if (relative.endsWith('/index.ts')) continue
       const firstLine = readFileSync(file, 'utf8').split('\n')[0]?.trim()
       if (firstLine !== "'use client'") offenders.push(relative)
