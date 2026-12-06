@@ -1,0 +1,86 @@
+import { readdirSync, readFileSync, statSync } from 'node:fs'
+import path from 'node:path'
+import { describe, expect, it } from 'vitest'
+import { repoRoot, readRepoText } from './helpers.ts'
+
+const internalRoot = path.join(repoRoot(), 'packages/react/src/internal')
+
+function walk(dir: string): string[] {
+  const out: string[] = []
+  for (const name of readdirSync(dir)) {
+    const full = path.join(dir, name)
+    if (statSync(full).isDirectory()) out.push(...walk(full))
+    else if (/\.(ts|tsx)$/.test(name)) out.push(full)
+  }
+  return out
+}
+
+const enginePackages = ['@radix-ui/', 'react-remove-scroll', '@floating-ui/']
+const algorithmPatterns = [
+  /document\.activeElement/,
+  /getBoundingClientRect/,
+  /ResizeObserver/,
+  /MutationObserver/,
+  /addEventListener\(/,
+  /requestAnimationFrame\(/,
+  /computePosition/,
+  /tabbable/i,
+]
+
+describe('internal engine boundary', () => {
+  it('imports engine packages only from the adapter', () => {
+    const offenders: string[] = []
+    for (const file of walk(internalRoot)) {
+      const relative = path.relative(repoRoot(), file)
+      if (relative.endsWith('internal/engine/adapter.ts')) continue
+      const source = readFileSync(file, 'utf8')
+      if (enginePackages.some((name) => source.includes(name))) offenders.push(relative)
+    }
+    expect(offenders).toEqual([])
+  })
+
+  it('does not contain XUI-owned interaction algorithm code', () => {
+    const offenders: string[] = []
+    for (const file of walk(internalRoot)) {
+      const relative = path.relative(repoRoot(), file)
+      if (relative.endsWith('internal/engine/adapter.ts')) continue
+      const source = readFileSync(file, 'utf8')
+      for (const pattern of algorithmPatterns) {
+        if (pattern.test(source)) offenders.push(`${relative} matches ${pattern}`)
+      }
+    }
+    expect(offenders).toEqual([])
+  })
+
+  it('marks every interactive internal module as a client module', () => {
+    const offenders: string[] = []
+    for (const file of walk(internalRoot)) {
+      const relative = path.relative(repoRoot(), file)
+      if (!/\/(overlay|state|context)\//.test(relative)) continue
+      if (relative.endsWith('/index.ts')) continue
+      const firstLine = readFileSync(file, 'utf8').split('\n')[0]?.trim()
+      if (firstLine !== "'use client'") offenders.push(relative)
+    }
+    expect(offenders).toEqual([])
+  })
+
+  it('does not put visual tokens into context modules', () => {
+    const contextDir = path.join(internalRoot, 'context')
+    for (const file of walk(contextDir)) {
+      const source = readFileSync(file, 'utf8')
+      expect(source).not.toMatch(/--xui-/)
+      expect(source).not.toMatch(/\btokens?\b/i)
+    }
+  })
+})
+
+describe('public internal documentation', () => {
+  it('does not document engine CSS variables or attributes', () => {
+    for (const relative of ['packages/react/src/styles.css', 'packages/react/README.md']) {
+      const source = readRepoText(relative)
+      expect(source).not.toMatch(/--radix-/)
+      expect(source).not.toMatch(/--floating-ui-/)
+      expect(source).not.toMatch(/data-radix-/)
+    }
+  })
+})
