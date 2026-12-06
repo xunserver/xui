@@ -27,6 +27,8 @@ describe('@xui/react public surface', () => {
     const source = readRepoText('packages/react/src/index.ts')
     expect(source).toContain('VisuallyHidden')
     expect(source).toContain('Button')
+    expect(source).toContain('Field')
+    expect(source).toContain('Input')
     expect(source).not.toMatch(/\basChild\b/)
     expect(source).not.toMatch(/\bcomponent\s*:/)
     expect(source).not.toMatch(/\bas\s*:/)
@@ -55,6 +57,8 @@ describe('@xui/react public surface', () => {
     const css = readRepoText('packages/react/src/styles.css')
     expect(css).toContain('.xui-visually-hidden')
     expect(css).toContain('.xui-button')
+    expect(css).toContain('.xui-input')
+    expect(css).toContain('.xui-field')
     expect(css).not.toMatch(/--radix-/)
   })
 
@@ -63,6 +67,8 @@ describe('@xui/react public surface', () => {
     expect(Object.keys(pkg.exports)).toEqual([
       '.',
       './button',
+      './field',
+      './input',
       './styles.css',
       './package.json',
     ])

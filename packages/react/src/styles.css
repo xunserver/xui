@@ -125,4 +125,66 @@
   .xui-button[data-loading] {
     cursor: progress;
   }
+
+  .xui-input {
+    --input-bg: var(--xui-surface-sunken);
+    --input-fg: var(--xui-foreground);
+    --input-border: var(--xui-border);
+
+    height: var(--xui-control-height-md);
+    padding-inline: var(--xui-space-2);
+    border: 1px solid var(--input-border);
+    border-radius: var(--xui-radius-control);
+    background-color: var(--input-bg);
+    color: var(--input-fg);
+    font-family: var(--xui-font-sans);
+    font-size: var(--xui-font-size-md);
+  }
+
+  .xui-input::placeholder {
+    color: var(--xui-muted-foreground);
+  }
+
+  .xui-input:focus-visible {
+    border-color: var(--xui-focus-ring);
+    outline: 2px solid var(--xui-focus-ring);
+    outline-offset: 1px;
+  }
+
+  .xui-input[data-invalid] {
+    --input-border: var(--xui-danger);
+  }
+
+  .xui-input[data-disabled] {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+
+  .xui-field {
+    display: grid;
+    gap: var(--xui-space-1);
+  }
+
+  .xui-field-label {
+    color: var(--xui-foreground);
+    font-family: var(--xui-font-sans);
+    font-size: var(--xui-font-size-md);
+    font-weight: 500;
+  }
+
+  .xui-field-description {
+    color: var(--xui-muted-foreground);
+    font-family: var(--xui-font-sans);
+    font-size: var(--xui-font-size-sm);
+  }
+
+  .xui-field-error {
+    color: var(--xui-danger);
+    font-family: var(--xui-font-sans);
+    font-size: var(--xui-font-size-sm);
+  }
+
+  .xui-field[data-disabled] .xui-field-label {
+    color: var(--xui-muted-foreground);
+  }
 }

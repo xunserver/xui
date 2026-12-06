@@ -1,0 +1,117 @@
+// @vitest-environment jsdom
+import { act, createElement, type ReactElement } from 'react'
+import { createRoot } from 'react-dom/client'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { Field } from '../../packages/react/src/field/field.tsx'
+import { Input } from '../../packages/react/src/input/input.tsx'
+
+;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
+
+function render(element: ReactElement) {
+  const container = document.createElement('div')
+  document.body.append(container)
+  const root = createRoot(container)
+  act(() => root.render(element))
+  return {
+    container,
+    rerender: (next: ReactElement) => act(() => root.render(next)),
+    unmount: () => {
+      act(() => root.unmount())
+      container.remove()
+    },
+  }
+}
+
+afterEach(() => {
+  document.body.replaceChildren()
+})
+
+function fieldDemo(props: { invalid?: boolean; required?: boolean; disabled?: boolean } = {}) {
+  return createElement(
+    Field.Root,
+    props,
+    createElement(Field.Label, null, 'Email'),
+    createElement(Input, { name: 'email', defaultValue: 'a@b.c' }),
+    createElement(Field.Description, null, 'We never share it.'),
+    createElement(Field.Error, null, 'Enter a valid email.'),
+  )
+}
+
+describe('Field and Input', () => {
+  it('associates the native label and description with the control', () => {
+    const view = render(fieldDemo())
+    const label = view.container.querySelector('label')!
+    const input = view.container.querySelector('input')!
+    const description = view.container.querySelector('.xui-field-description')!
+
+    expect(label.htmlFor).toBe(input.id)
+    expect(input.id).not.toBe('')
+    expect(input.getAttribute('aria-describedby')).toBe(description.id)
+    expect(label.id).not.toBe('')
+    expect(description.id).not.toBe('')
+    expect(new Set([label.id, description.id, input.id]).size).toBe(3)
+    view.unmount()
+  })
+
+  it('propagates invalid, required, and disabled without owning value', () => {
+    const view = render(fieldDemo({ invalid: true, required: true, disabled: true }))
+    const root = view.container.querySelector('.xui-field')!
+    const input = view.container.querySelector('input')!
+    const error = view.container.querySelector('.xui-field-error')!
+
+    expect(root.hasAttribute('data-invalid')).toBe(true)
+    expect(root.hasAttribute('data-required')).toBe(true)
+    expect(root.hasAttribute('data-disabled')).toBe(true)
+    expect(input.getAttribute('aria-invalid')).toBe('true')
+    expect(input.hasAttribute('data-invalid')).toBe(true)
+    expect(input.required).toBe(true)
+    expect(input.disabled).toBe(true)
+    expect(input.getAttribute('aria-describedby')).toContain(error.id)
+    expect(input.defaultValue).toBe('a@b.c')
+    view.unmount()
+  })
+
+  it('renders no error element while valid, and drops the error reference', () => {
+    const view = render(fieldDemo({ invalid: false }))
+    expect(view.container.querySelector('.xui-field-error')).toBeNull()
+    const describedBy = view.container.querySelector('input')!.getAttribute('aria-describedby')!
+    expect(describedBy).not.toContain('-error')
+    view.unmount()
+  })
+
+  it('lets explicit input props override Field propagation', () => {
+    const view = render(
+      createElement(
+        Field.Root,
+        { invalid: true, required: true, disabled: true },
+        createElement(Input, {
+          id: 'custom',
+          required: false,
+          disabled: false,
+          'aria-invalid': 'false',
+        }),
+      ),
+    )
+    const input = view.container.querySelector('input')!
+    expect(input.id).toBe('custom')
+    expect(input.required).toBe(false)
+    expect(input.disabled).toBe(false)
+    expect(input.getAttribute('aria-invalid')).toBe('false')
+    expect(input.hasAttribute('data-invalid')).toBe(false)
+    view.unmount()
+  })
+
+  it('keeps the native onChange event API', () => {
+    const onChange = vi.fn()
+    const view = render(createElement(Input, { onChange, defaultValue: '' }))
+    const input = view.container.querySelector('input')!
+    const setValue = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!
+    setValue.call(input, 'typed')
+    act(() => {
+      input.dispatchEvent(new Event('input', { bubbles: true }))
+    })
+    expect(onChange).toHaveBeenCalledTimes(1)
+    expect(onChange.mock.calls[0]![0].target.value).toBe('typed')
+    view.unmount()
+  })
+})

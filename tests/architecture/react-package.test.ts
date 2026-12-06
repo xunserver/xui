@@ -40,6 +40,14 @@ describe('@xui/react', () => {
       types: './dist/button/index.d.ts',
       import: './dist/button/index.js',
     })
+    expect(pkg.exports['./field']).toEqual({
+      types: './dist/field/index.d.ts',
+      import: './dist/field/index.js',
+    })
+    expect(pkg.exports['./input']).toEqual({
+      types: './dist/input/index.d.ts',
+      import: './dist/input/index.js',
+    })
     expect(pkg.exports['./dist/internal/*']).toBeUndefined()
     expect(pkg.files).toEqual(expect.arrayContaining(['dist', 'README.md']))
   })
