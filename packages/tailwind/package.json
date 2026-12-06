@@ -3,6 +3,11 @@
   "version": "0.0.0",
   "description": "Optional Tailwind CSS v4 bridge for XUI semantic tokens.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xunserver/xui.git",
+    "directory": "packages/tailwind"
+  },
   "type": "module",
   "sideEffects": ["**/*.css"],
   "exports": {

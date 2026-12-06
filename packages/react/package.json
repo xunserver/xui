@@ -3,6 +3,11 @@
   "version": "0.0.0",
   "description": "XUI React components.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xunserver/xui.git",
+    "directory": "packages/react"
+  },
   "type": "module",
   "sideEffects": [
     "**/*.css"
