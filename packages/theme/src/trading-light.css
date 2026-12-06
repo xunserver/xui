@@ -30,5 +30,17 @@
     --xui-radius-control: var(--xui-radius-sm);
     --xui-radius-surface: var(--xui-radius-md);
     --xui-radius-overlay: var(--xui-radius-lg);
+    /*
+     * Optional trading domain tokens. Core components must not read these.
+     * BUY/SELL/BID/ASK are market vocabulary, not Core component variants.
+     */
+    --xui-market-up: var(--xui-green-700);
+    --xui-market-down: var(--xui-red-700);
+    --xui-profit: var(--xui-green-700);
+    --xui-loss: var(--xui-red-700);
+    --xui-buy: var(--xui-blue-700);
+    --xui-sell: var(--xui-red-700);
+    --xui-bid: var(--xui-blue-700);
+    --xui-ask: var(--xui-red-700);
   }
 }
