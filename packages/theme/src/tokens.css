@@ -1,1 +1,106 @@
-/* Reference token inputs. Public semantic values land in Phase 1. */
+/*
+ * XUI reference and shared tokens.
+ *
+ * Reference tokens (--xui-gray-*, --xui-blue-*, --xui-space-*, ...) are
+ * internal implementation inputs. Applications consume the semantic tokens
+ * defined by trading-dark.css, trading-light.css, or their own theme.
+ */
+@layer xui.tokens, xui.base, xui.components;
+
+@layer xui.tokens {
+  :root {
+    /* Reference palette */
+    --xui-gray-0: #ffffff;
+    --xui-gray-50: #f7f9fb;
+    --xui-gray-100: #eef2f6;
+    --xui-gray-200: #d5dde5;
+    --xui-gray-300: #b9c4cf;
+    --xui-gray-400: #9aa7b4;
+    --xui-gray-500: #7b8a99;
+    --xui-gray-600: #657482;
+    --xui-gray-650: #5b6775;
+    --xui-gray-700: #556a7f;
+    --xui-gray-750: #3d4f61;
+    --xui-gray-800: #263341;
+    --xui-gray-850: #18212b;
+    --xui-gray-875: #111820;
+    --xui-gray-900: #0b0f14;
+    --xui-gray-950: #070a0e;
+
+    --xui-blue-400: #60a5fa;
+    --xui-blue-600: #2563eb;
+    --xui-blue-700: #1d4ed8;
+
+    --xui-red-400: #f87171;
+    --xui-red-700: #b91c1c;
+
+    --xui-green-400: #4ade80;
+    --xui-green-700: #15803d;
+
+    --xui-amber-400: #fbbf24;
+    --xui-amber-700: #a16207;
+
+    /* Reference spacing */
+    --xui-space-0: 0;
+    --xui-space-1: 0.25rem;
+    --xui-space-2: 0.5rem;
+    --xui-space-3: 0.75rem;
+    --xui-space-4: 1rem;
+    --xui-space-6: 1.5rem;
+    --xui-space-8: 2rem;
+
+    /* Reference radii */
+    --xui-radius-xs: 0.25rem;
+    --xui-radius-sm: 0.375rem;
+    --xui-radius-md: 0.5rem;
+    --xui-radius-lg: 0.75rem;
+
+    /* Reference type scale */
+    --xui-font-size-xs: 0.6875rem;
+    --xui-font-size-sm: 0.75rem;
+    --xui-font-size-md: 0.8125rem;
+    --xui-font-size-lg: 0.9375rem;
+    --xui-font-size-xl: 1.125rem;
+    --xui-line-height-tight: 1.2;
+    --xui-line-height-normal: 1.45;
+
+    /* Typography contract */
+    --xui-font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --xui-font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    --xui-font-variant-numeric: tabular-nums;
+
+    /* Motion contract */
+    --xui-duration-fast: 120ms;
+    --xui-duration-normal: 180ms;
+    --xui-duration-slow: 240ms;
+    --xui-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+    --xui-ease-decelerate: cubic-bezier(0, 0, 0.2, 1);
+    --xui-ease-accelerate: cubic-bezier(0.4, 0, 1, 1);
+  }
+
+  /*
+   * Density controls physical control height. Size (xs / sm / md / lg) is a
+   * component concept; density decides how large that size is on screen.
+   */
+  :where(:root:not([data-xui-density])),
+  [data-xui-density='compact'] {
+    --xui-control-height-xs: 1.25rem;
+    --xui-control-height-sm: 1.5rem;
+    --xui-control-height-md: 1.75rem;
+    --xui-control-height-lg: 2rem;
+  }
+
+  [data-xui-density='default'] {
+    --xui-control-height-xs: 1.5rem;
+    --xui-control-height-sm: 1.75rem;
+    --xui-control-height-md: 2rem;
+    --xui-control-height-lg: 2.25rem;
+  }
+
+  [data-xui-density='comfortable'] {
+    --xui-control-height-xs: 1.75rem;
+    --xui-control-height-sm: 2rem;
+    --xui-control-height-md: 2.25rem;
+    --xui-control-height-lg: 2.5rem;
+  }
+}
