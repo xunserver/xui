@@ -1,0 +1,70 @@
+# PRIM-001: Behavior Engine
+
+- **Status:** Accepted
+- **Date:** 2026-12-06
+- **Phase:** 2 (Internal Infrastructure)
+- **Supersedes:** none
+
+## Context
+
+`docs/architecture.md` §9.2 requires a mature behavior engine for focus trap / restore, outside press, Escape dismissal, nested overlay behavior, modal scroll lock, roving focus, typeahead, menu keyboard navigation, select keyboard behavior, and collision positioning. ARCH-009 forbids implementing those algorithms in XUI-owned code. ARCH-010 and §9.3 forbid leaking engine types, props, CSS variables, internal state, render APIs, middleware arrays, or instance objects into the XUI public contract. §53 makes the engine an implementation dependency rather than a user-facing peer API.
+
+Phase 2 needs the §19 shared overlay infrastructure as unpublished internals: Portal, Position, Focus, Dismiss, Presence, Layer, and Scroll lock. The engine must remain replaceable behind one adapter.
+
+## Decision
+
+Use Radix UI primitives as the XUI behavior engine, pinned as direct dependencies of `@xui/react` and imported only by `packages/react/src/internal/engine/adapter.ts`:
+
+```text
+@radix-ui/react-dialog            1.3.2
+@radix-ui/react-direction         1.2.1
+@radix-ui/react-dismissable-layer 1.2.2
+@radix-ui/react-focus-scope       1.3.2
+@radix-ui/react-popover           1.3.2
+@radix-ui/react-popper            1.4.1
+@radix-ui/react-portal            1.2.1
+@radix-ui/react-presence          1.1.12
+react-remove-scroll               2.7.2
+```
+
+Mapping to §19:
+
+| Concern | Engine primitive | XUI internal adapter |
+| --- | --- | --- |
+| Portal | `@radix-ui/react-portal` | `overlay/portal.tsx` |
+| Position / collision positioning | `@radix-ui/react-popper` | `overlay/position.tsx` |
+| Focus trap / restore | `@radix-ui/react-focus-scope` | `overlay/focus.tsx` |
+| Dismiss (outside press, Escape) | `@radix-ui/react-dismissable-layer` | `overlay/dismiss.tsx` |
+| Nested overlay / layer ordering | `@radix-ui/react-dismissable-layer` | `overlay/layer.tsx` |
+| Presence | `@radix-ui/react-presence` | `overlay/presence.tsx` |
+| Modal scroll lock | `react-remove-scroll` | `overlay/scroll-lock.tsx` |
+| Modal integration | `@radix-ui/react-dialog` | `overlay/modal.tsx` |
+| Floating integration | `@radix-ui/react-popover` | `overlay/floating.tsx` |
+| Direction context | `@radix-ui/react-direction` | `context/direction.tsx` |
+
+## Alternatives considered
+
+### Base UI (`@base-ui-components/react`)
+
+Base UI is the architecture's named example, and its component API is a close fit. It was not chosen because its latest release at decision time is `1.0.0-rc.0` (published 2025-12-04), and the low-level focus, dismiss, scroll-lock, and positioning hooks are not exposed through its public export map. Wrapping only its high-level Dialog/Popover would hide those concerns inside one monolithic adapter and make the Phase 2 shared primitives nominal rather than real adapters.
+
+### React Aria
+
+React Aria is mature and accessible, but it is hook-first. Building the §19 primitives would require more XUI-owned composition and state wiring around those hooks, which increases the chance of crossing ARCH-009's line between composition and algorithm implementation. It also carries a larger API surface to keep out of the public contract.
+
+### Custom implementation
+
+Rejected by ARCH-009. It would also create a maintenance burden for focus, dismiss, layer ordering, scroll lock, and collision positioning that this phase explicitly must not own.
+
+## Consequences
+
+- Engine replacement means rewriting `internal/engine/adapter.ts` and the thin adapters that consume it, not the public API.
+- Engine packages are bundled implementation dependencies; consumers do not install, version-match, or configure them. They are not peer dependencies.
+- Engine versions are pinned to exact versions so behavior changes arrive through an explicit XUI change.
+- Engine CSS variables, data attributes, state, props, middleware, and instance objects are not documented and not part of the SemVer contract.
+- XUI components keep their own `open` / `defaultOpen` / `onOpenChange` (and `value`, `checked`, `pressed`) vocabulary; engine APIs are normalized inside the adapter.
+- Bundle size increases by the engine code that the used adapters pull in. This is accepted because the alternative is reimplementing the algorithms or exposing engine APIs to consumers.
+
+## Enforcement
+
+`tests/architecture/internal-contract.test.ts` fails if any internal file other than `engine/adapter.ts` imports an engine package, if XUI-owned algorithm code appears, if interactive internals lack `'use client'`, or if context modules contain visual tokens. `tests/architecture/public-surface.test.ts` fails if engine types appear in the public declaration closure or if engine CSS variables appear in documented CSS.
