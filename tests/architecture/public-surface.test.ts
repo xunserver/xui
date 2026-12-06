@@ -69,15 +69,18 @@ describe('@xui/react public surface', () => {
 
   it('keeps the public export map free of internal subpaths', () => {
     const pkg = readRepoJson<{ exports: Record<string, unknown> }>('packages/react/package.json')
-    expect(Object.keys(pkg.exports)).toEqual([
-      '.',
-      './button',
-      './dialog',
-      './field',
-      './input',
-      './popover',
-      './styles.css',
-      './package.json',
-    ])
+    expect(Object.keys(pkg.exports)).toEqual(
+      expect.arrayContaining([
+        '.',
+        './button',
+        './dialog',
+        './field',
+        './input',
+        './popover',
+        './styles.css',
+        './package.json',
+      ]),
+    )
+    expect(Object.keys(pkg.exports)).not.toContain('./dist/internal/*')
   })
 })

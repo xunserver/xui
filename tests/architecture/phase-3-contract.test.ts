@@ -21,18 +21,20 @@ const componentModules = [
 ]
 
 describe('Phase 3 public components', () => {
-  it('exposes exactly five component subpaths', () => {
+  it('keeps the five Phase 3 component subpaths after later phases expand the map', () => {
     const pkg = readRepoJson<{ exports: Record<string, unknown> }>('packages/react/package.json')
-    expect(Object.keys(pkg.exports)).toEqual([
-      '.',
-      './button',
-      './dialog',
-      './field',
-      './input',
-      './popover',
-      './styles.css',
-      './package.json',
-    ])
+    expect(Object.keys(pkg.exports)).toEqual(
+      expect.arrayContaining([
+        '.',
+        './button',
+        './dialog',
+        './field',
+        './input',
+        './popover',
+        './styles.css',
+        './package.json',
+      ]),
+    )
   })
 
   it('re-exports every component from the root barrel', () => {

@@ -1,4 +1,5 @@
 export { Button, type ButtonProps, type ButtonSize, type ButtonVariant } from './button/index.js'
+export { ButtonGroup, type ButtonGroupOrientation, type ButtonGroupProps } from './button-group/index.js'
 export {
   Dialog,
   type DialogBodyProps,
@@ -20,6 +21,12 @@ export {
 } from './field/index.js'
 export { Input, type InputProps } from './input/index.js'
 export {
+  IconButton,
+  type IconButtonProps,
+  type IconButtonSize,
+  type IconButtonVariant,
+} from './icon-button/index.js'
+export {
   Popover,
   type PopoverAlign,
   type PopoverCloseProps,
@@ -28,4 +35,13 @@ export {
   type PopoverSide,
   type PopoverTriggerProps,
 } from './popover/index.js'
+export { Toggle, type ToggleProps, type ToggleSize, type ToggleVariant } from './toggle/index.js'
+export {
+  ToggleGroup,
+  type ToggleGroupItemProps,
+  type ToggleGroupMultipleProps,
+  type ToggleGroupOrientation,
+  type ToggleGroupProps,
+  type ToggleGroupSingleProps,
+} from './toggle-group/index.js'
 export { VisuallyHidden, type VisuallyHiddenProps } from './visually-hidden/visually-hidden.js'
