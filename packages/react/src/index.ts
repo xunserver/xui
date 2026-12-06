@@ -20,12 +20,14 @@ export {
   type FieldRootProps,
 } from './field/index.js'
 export { Input, type InputProps } from './input/index.js'
+export { InputGroup, type InputGroupActionProps, type InputGroupAddonProps, type InputGroupPrefixProps, type InputGroupRootProps, type InputGroupSuffixProps } from './input-group/index.js'
 export {
   IconButton,
   type IconButtonProps,
   type IconButtonSize,
   type IconButtonVariant,
 } from './icon-button/index.js'
+export { NumberField, type NumberFieldProps } from './number-field/index.js'
 export {
   Popover,
   type PopoverAlign,
@@ -35,6 +37,7 @@ export {
   type PopoverSide,
   type PopoverTriggerProps,
 } from './popover/index.js'
+export { Textarea, type TextareaProps } from './textarea/index.js'
 export { Toggle, type ToggleProps, type ToggleSize, type ToggleVariant } from './toggle/index.js'
 export {
   ToggleGroup,
