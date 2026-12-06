@@ -35,6 +35,10 @@ pnpm test:browser
 
 `pnpm verify` builds unbundled ESM, typechecks, runs contract tests, and dry-run packs public packages.
 
+Phase 1 ships the CSS design foundation only: `@xui/theme` semantic tokens,
+trading-dark / trading-light scoping, three densities, and the optional
+`@xui/tailwind` bridge. No React components exist yet.
+
 Consumer fixtures live in `fixtures/`:
 
 - `vite-react` — Vite + React 19 + Tailwind CSS v4 + official trading-dark

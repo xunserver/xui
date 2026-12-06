@@ -65,7 +65,7 @@ Phase 10 Trading Terminal Reference examples/trading-terminal
 | Phase | Title | Package focus | Implementation plan | Scope file |
 | --- | --- | --- | --- | --- |
 | 0 | Repository Foundation | all four public packages (empty) | [phase-0](./2026-09-16-phase-0-repository-foundation.md) | (same file) |
-| 1 | Design Foundation | `@xui/theme`, `@xui/tailwind`, react `styles.css` layers | not written | [phase-1](./2026-09-16-phase-1-design-foundation.md) |
+| 1 | Design Foundation | `@xui/theme`, `@xui/tailwind`, react `styles.css` layers | [phase-1 implementation](./2026-12-06-phase-1-design-foundation-implementation.md) | [phase-1](./2026-09-16-phase-1-design-foundation.md) |
 | 2 | Internal Infrastructure | `@xui/react` `src/internal/*` (unpublished) | not written | [phase-2](./2026-09-16-phase-2-internal-infrastructure.md) |
 | 3 | First Validation Components | `@xui/react` button / input / field / popover / dialog | not written | [phase-3](./2026-09-16-phase-3-first-validation-components.md) |
 | 4 | Form and Choice Controls | `@xui/react` forms, choice, select family, leftover actions | not written | [phase-4](./2026-09-16-phase-4-form-and-choice-controls.md) |
@@ -333,4 +333,6 @@ Short contracts so a later writing-plans author does not reopen earlier phases.
 
 1. Keep this division. Do not start product code.
 2. When ready to build, execute **Phase 0** from [2026-09-16-phase-0-repository-foundation.md](./2026-09-16-phase-0-repository-foundation.md) only.
-3. After Phase 0 lands, write the Phase 1 **implementation plan** (TDD) from [phase-1 scope](./2026-09-16-phase-1-design-foundation.md). Token **values** are not in the architecture freeze; Phase 1's writing-plans step must pick a concrete trading-dark / trading-light palette and record it as a DS-* ADR if it needs to become normative.
+3. Phase 1 now has its TDD implementation plan:
+   [2026-12-06-phase-1-design-foundation-implementation.md](./2026-12-06-phase-1-design-foundation-implementation.md).
+   Token values are recorded normatively in `docs/adr/DS-001-trading-palette.md`.
