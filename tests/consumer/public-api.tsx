@@ -551,3 +551,103 @@ export const panelResizable = <Panel.Root resizable />
 export const tableData = <Table.Root data={[]} />
 // @ts-expect-error Toolbar does not expose loop
 export const toolbarLoop = <Toolbar.Root aria-label="x" loop />
+
+// Phase 7
+import {
+  Alert,
+  Avatar,
+  Badge,
+  Breadcrumb,
+  Card,
+  DescriptionList,
+  EmptyState,
+  Kbd,
+  Pagination,
+  Progress,
+  Separator,
+  Skeleton,
+  Spinner,
+  Toast,
+  useToast,
+} from '@xui/react'
+
+export const alert = (
+  <Alert.Root tone="danger">
+    <Alert.Title>Session expiring</Alert.Title>
+    <Alert.Description>Your session ends soon.</Alert.Description>
+    <Alert.Action>Extend</Alert.Action>
+  </Alert.Root>
+)
+export const badges = (
+  <>
+    <Badge tone="success">Open</Badge>
+    <Badge>Neutral</Badge>
+  </>
+)
+export const progress = <Progress value={40} max={100} />
+export const spinner = <Spinner size="lg" label="Loading" />
+export const skeleton = <Skeleton shape="circle" />
+export const emptyState = (
+  <EmptyState.Root>
+    <EmptyState.Title>No data</EmptyState.Title>
+    <EmptyState.Description>Nothing here yet.</EmptyState.Description>
+    <EmptyState.Actions>Refresh</EmptyState.Actions>
+  </EmptyState.Root>
+)
+export const avatar = <Avatar src="/avatar.png" alt="Ada" name="Ada Lovelace" size="lg" />
+export const card = (
+  <Card.Root>
+    <Card.Header>
+      <Card.Title>Summary</Card.Title>
+      <Card.Description>Today</Card.Description>
+    </Card.Header>
+    <Card.Content>Body</Card.Content>
+    <Card.Footer>Footer</Card.Footer>
+  </Card.Root>
+)
+export const kbd = <Kbd>Ctrl</Kbd>
+export const separator = <Separator orientation="vertical" />
+export const descriptionList = (
+  <DescriptionList.Root>
+    <DescriptionList.Term>Symbol</DescriptionList.Term>
+    <DescriptionList.Description>AAPL</DescriptionList.Description>
+  </DescriptionList.Root>
+)
+export const breadcrumb = (
+  <Breadcrumb.Root>
+    <Breadcrumb.List>
+      <Breadcrumb.Item>
+        <Breadcrumb.Link href="#home" render={<a href="#home" />}>
+          Home
+        </Breadcrumb.Link>
+      </Breadcrumb.Item>
+      <Breadcrumb.Separator />
+      <Breadcrumb.Item>
+        <Breadcrumb.Page>Details</Breadcrumb.Page>
+      </Breadcrumb.Item>
+    </Breadcrumb.List>
+  </Breadcrumb.Root>
+)
+export const pagination = <Pagination page={1} pageCount={10} onPageChange={(page) => void page} />
+
+function ToastDemoComponent() {
+  const { show } = useToast()
+  return <button onClick={() => show({ title: 'Saved' })}>Show toast</button>
+}
+export const toast = (
+  <Toast.Provider>
+    <ToastDemoComponent />
+    <Toast.Viewport />
+  </Toast.Provider>
+)
+
+// @ts-expect-error Badge has no variant prop
+export const badgeVariant = <Badge variant="solid" />
+// @ts-expect-error Alert has no buy/sell variants
+export const alertBuy = <Alert.Root variant="buy" />
+// @ts-expect-error Pagination requires page
+export const missingPagination = <Pagination pageCount={3} />
+// @ts-expect-error Toast is not modal
+export const modalToast = <Toast.Provider modal />
+// @ts-expect-error Card is not a layout DSL
+export const cardDirection = <Card.Root direction="row" />

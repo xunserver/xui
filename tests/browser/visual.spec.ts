@@ -62,7 +62,7 @@ async function openProbe(
   const params = new URLSearchParams({ component, theme, density, state })
   await page.goto(`/?${params.toString()}`)
   await page
-    .locator('[data-testid="phase5-probe"], [data-testid="phase6-probe"]')
+    .locator('[data-testid="phase5-probe"], [data-testid="phase6-probe"], [data-testid="phase7-probe"]')
     .first()
     .waitFor()
 }
@@ -249,4 +249,90 @@ test('captures the Phase 6 state matrix', async ({ page }, testInfo) => {
   await page.mouse.move(handleBox.x + 40, handleBox.y + handleBox.height / 2, { steps: 10 })
   await capture(page, testInfo, 'resizable--trading-dark--compact--active--1280x800')
   await page.mouse.up()
+})
+
+const PHASE7_COMPONENTS = [
+  { key: 'alert', densityApplies: false, extraStates: ['info'] },
+  { key: 'toast', densityApplies: true, extraStates: ['open'] },
+  { key: 'progress', densityApplies: false, extraStates: ['indeterminate'] },
+  { key: 'spinner', densityApplies: false, extraStates: [] as string[] },
+  { key: 'skeleton', densityApplies: false, extraStates: [] as string[] },
+  { key: 'empty-state', densityApplies: false, extraStates: [] as string[] },
+  { key: 'badge', densityApplies: true, extraStates: [] as string[] },
+  { key: 'avatar', densityApplies: false, extraStates: [] as string[] },
+  { key: 'card', densityApplies: false, extraStates: [] as string[] },
+  { key: 'kbd', densityApplies: false, extraStates: [] as string[] },
+  { key: 'separator', densityApplies: false, extraStates: [] as string[] },
+  { key: 'description-list', densityApplies: false, extraStates: [] as string[] },
+  { key: 'breadcrumb', densityApplies: false, extraStates: [] as string[] },
+  { key: 'pagination', densityApplies: true, extraStates: ['first'] },
+]
+
+test('captures the Phase 7 grid and state sweep', async ({ page }, testInfo) => {
+  test.setTimeout(300_000)
+  const project = testInfo.project.name
+  if (project === 'vite-react') {
+    for (const component of PHASE7_COMPONENTS) {
+      await openProbe(page, component.key, 'trading-dark', 'compact', 'default')
+      await capture(page, testInfo, `${component.key}--trading-dark--compact--default--1280x800`)
+    }
+    return
+  }
+  const fixture = FIXTURE_SETTINGS[project]
+  if (fixture !== undefined) {
+    for (const component of PHASE7_COMPONENTS) {
+      await openProbe(page, component.key, fixture.theme, fixture.density, 'default')
+      await capture(
+        page,
+        testInfo,
+        `${component.key}--${fixture.theme}--${fixture.density}--default--1280x800`,
+      )
+    }
+    return
+  }
+  test.skip(project !== 'visual-theme', 'Phase 7 matrix runs on visual-theme')
+  const themes = PROJECT_THEMES['visual-theme'] ?? []
+  for (const component of PHASE7_COMPONENTS) {
+    const densities = component.densityApplies ? DENSITIES : ['compact']
+    for (const theme of themes) {
+      for (const density of densities) {
+        await openProbe(page, component.key, theme, density, 'default')
+        await capture(page, testInfo, `${component.key}--${theme}--${density}--default--1280x800`)
+      }
+    }
+    for (const state of component.extraStates) {
+      await openProbe(page, component.key, 'trading-dark', 'compact', state)
+      await capture(page, testInfo, `${component.key}--trading-dark--compact--${state}--1280x800`)
+    }
+  }
+
+  // Pagination and Breadcrumb interactive states.
+  await openProbe(page, 'pagination', 'trading-dark', 'compact', 'default')
+  const pageLink = page.locator('.xui-pagination-link').nth(1)
+  await page.mouse.move(1, 1)
+  await pageLink.hover()
+  await capture(page, testInfo, 'pagination--trading-dark--compact--hover--1280x800')
+  await openProbe(page, 'pagination', 'trading-dark', 'compact', 'default')
+  await page.mouse.move(1, 1)
+  await keyboardFocus(page, pageLink)
+  await capture(page, testInfo, 'pagination--trading-dark--compact--focus-visible--1280x800')
+  await openProbe(page, 'pagination', 'trading-dark', 'compact', 'default')
+  await page.mouse.move(1, 1)
+  const pageBox = await pageLink.boundingBox()
+  if (pageBox !== null) {
+    await page.mouse.move(pageBox.x + pageBox.width / 2, pageBox.y + pageBox.height / 2)
+    await page.mouse.down()
+    await capture(page, testInfo, 'pagination--trading-dark--compact--active--1280x800')
+    await page.mouse.up()
+  }
+
+  await openProbe(page, 'breadcrumb', 'trading-dark', 'compact', 'default')
+  const breadcrumbLink = page.locator('.xui-breadcrumb-link').first()
+  await page.mouse.move(1, 1)
+  await breadcrumbLink.hover()
+  await capture(page, testInfo, 'breadcrumb--trading-dark--compact--hover--1280x800')
+  await openProbe(page, 'breadcrumb', 'trading-dark', 'compact', 'default')
+  await page.mouse.move(1, 1)
+  await keyboardFocus(page, breadcrumbLink)
+  await capture(page, testInfo, 'breadcrumb--trading-dark--compact--focus-visible--1280x800')
 })

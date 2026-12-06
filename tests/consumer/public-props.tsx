@@ -289,3 +289,87 @@ export const toolbarAsChild: ToolbarLinkProps = { href: '#', asChild: true }
 export const resizablePanelProp: PanelRootProps = { resizable: true }
 // @ts-expect-error Table does not own data
 export const tableData: TableRootProps = { data: [] }
+
+// Phase 7
+import type {
+  AlertRootProps,
+  AvatarProps,
+  BadgeProps,
+  BreadcrumbLinkProps,
+  BreadcrumbRootProps,
+  CardRootProps,
+  EmptyStateRootProps,
+  KbdProps,
+  PaginationProps,
+  ProgressProps,
+  SeparatorProps,
+  SkeletonProps,
+  SpinnerProps,
+  ToastProviderProps,
+  ToastViewportProps,
+} from '@xui/react'
+
+type _BadgeKeys = Expect<Equal<OwnKeys<BadgeProps, 'span'>, 'tone'>>
+type _SpinnerKeys = Expect<Equal<OwnKeys<SpinnerProps, 'span'>, 'size' | 'label'>>
+type _SkeletonKeys = Expect<Equal<OwnKeys<SkeletonProps, 'div'>, 'shape'>>
+type _ProgressKeys = Expect<Equal<OwnKeys<ProgressProps, 'progress'>, 'label'>>
+type _SeparatorKeys = Expect<Equal<OwnKeys<SeparatorProps, 'hr'>, 'orientation' | 'decorative'>>
+type _AvatarKeys = Expect<
+  Equal<OwnKeys<AvatarProps, 'div'>, 'src' | 'alt' | 'name' | 'size' | 'shape'>
+>
+type _PaginationKeys = Expect<
+  Equal<
+    OwnKeys<PaginationProps, 'nav'>,
+    'page' | 'pageCount' | 'onPageChange' | 'siblingCount' | 'label' | 'previousLabel' | 'nextLabel'
+  >
+>
+type _AlertRootKeys = Expect<Equal<OwnKeys<AlertRootProps, 'div'>, 'tone'>>
+type _BreadcrumbRootKeys = Expect<Equal<OwnKeys<BreadcrumbRootProps, 'nav'>, never>>
+type _BreadcrumbLinkKeys = Expect<Equal<OwnKeys<BreadcrumbLinkProps, 'a'>, 'render'>>
+type _CardRootKeys = Expect<Equal<OwnKeys<CardRootProps, 'div'>, never>>
+type _EmptyStateRootKeys = Expect<Equal<OwnKeys<EmptyStateRootProps, 'div'>, never>>
+type _KbdKeys = Expect<Equal<OwnKeys<KbdProps, 'kbd'>, never>>
+type _ToastProviderKeys = Expect<
+  Equal<OwnKeys<ToastProviderProps, 'div'>, 'duration' | 'max' | 'label'>
+>
+type _ToastViewportKeys = Expect<Equal<OwnKeys<ToastViewportProps, 'div'>, 'container'>>
+
+const badge: BadgeProps = { tone: 'success' }
+const spinner: SpinnerProps = { size: 'lg', label: 'Loading' }
+const separator: SeparatorProps = { orientation: 'vertical', decorative: true }
+const avatar: AvatarProps = { src: '/a.png', alt: 'Ada', name: 'Ada', size: 'lg', shape: 'square' }
+const pagination: PaginationProps = {
+  page: 2,
+  pageCount: 10,
+  onPageChange: (page) => void page,
+  siblingCount: 1,
+  label: 'Pages',
+}
+void badge
+void spinner
+void separator
+void avatar
+void pagination
+
+// @ts-expect-error Badge has no variant prop
+export const badBadge: BadgeProps = { variant: 'solid' }
+// @ts-expect-error Spinner has no loading prop
+export const badSpinner: SpinnerProps = { loading: true }
+// @ts-expect-error Pagination requires page and pageCount
+export const missingPagination: PaginationProps = { pageCount: 10 }
+// @ts-expect-error Pagination requires page and pageCount
+export const missingPageCount: PaginationProps = { page: 1 }
+// @ts-expect-error siblingCount is a number
+export const badSiblingCount: PaginationProps = { page: 1, pageCount: 3, siblingCount: '1' }
+// @ts-expect-error Alert has no variant prop
+export const badAlert: AlertRootProps = { variant: 'buy' }
+// @ts-expect-error Card is not a layout component
+export const badCard: CardRootProps = { direction: 'row' }
+// @ts-expect-error Toast is not modal
+export const badToast: ToastProviderProps = { modal: true }
+// @ts-expect-error Breadcrumb links do not expose asChild
+export const badBreadcrumb: BreadcrumbLinkProps = { href: '#', asChild: true }
+// @ts-expect-error Separator orientation is constrained
+export const badSeparator: SeparatorProps = { orientation: 'diagonal' }
+// @ts-expect-error Avatar size is constrained
+export const badAvatar: AvatarProps = { size: 'xl' }

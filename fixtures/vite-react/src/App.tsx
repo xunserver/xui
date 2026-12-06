@@ -5,6 +5,7 @@ import { DesktopShellProbe } from './DesktopShellProbe.tsx'
 import { OverlayProbe } from './OverlayProbe.tsx'
 import { Phase5Probe } from './Phase5Probe.tsx'
 import { Phase6Probe } from './Phase6Probe.tsx'
+import { Phase7Probe } from './Phase7Probe.tsx'
 import { ScopedChoiceProbe } from './ScopedChoiceProbe.tsx'
 
 const showDesktopShell =
@@ -49,6 +50,7 @@ export function App() {
       <DataGridProbe />
       <Phase5Probe />
       <Phase6Probe />
+      <Phase7Probe />
       {showDesktopShell ? <DesktopShellProbe /> : null}
     </div>
   )
