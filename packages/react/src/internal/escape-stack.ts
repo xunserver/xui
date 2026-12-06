@@ -49,12 +49,13 @@ export function useEscapeLayer(close: () => void, enabled: boolean): EscapeLayer
 
 export function claimEscape(
   layer: EscapeLayerHandle,
-  event: { preventDefault: () => void },
+  event: { preventDefault: () => void; stopImmediatePropagation?: () => void },
 ): boolean {
   const top = escapeLayers[escapeLayers.length - 1]
   if (top === undefined || top.id === layer.id) return false
   if (top.seq <= layer.seq) return false
   event.preventDefault()
+  event.stopImmediatePropagation?.()
   top.close()
   return true
 }

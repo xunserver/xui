@@ -52,6 +52,24 @@ function dialog(): Element {
 }
 
 describe('AlertDialog public parts', () => {
+  it('notifies onDismiss with the escape reason', () => {
+    const onDismiss = vi.fn()
+    render(
+      createElement(
+        AlertDialogRoot,
+        { defaultOpen: true },
+        createElement(
+          AlertDialogContent,
+          { onDismiss },
+          createElement(AlertDialogHeader, null, createElement(AlertDialogTitle, null, 'Delete')),
+        ),
+      ),
+    )
+    act(() => {
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
+    })
+    expect(onDismiss).toHaveBeenCalledWith('escape')
+  })
   it('exposes every part through the namespace and has no Close part', () => {
     for (const part of [
       'Root',
@@ -160,22 +178,4 @@ describe('AlertDialog public parts', () => {
     expect(cancel.getAttribute('data-variant')).toBe('ghost')
   })
 
-  it('notifies onDismiss with the escape reason', () => {
-    const onDismiss = vi.fn()
-    render(
-      createElement(
-        AlertDialogRoot,
-        { defaultOpen: true },
-        createElement(
-          AlertDialogContent,
-          { onDismiss },
-          createElement(AlertDialogHeader, null, createElement(AlertDialogTitle, null, 'Delete')),
-        ),
-      ),
-    )
-    act(() => {
-      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
-    })
-    expect(onDismiss).toHaveBeenCalledWith('escape')
-  })
 })

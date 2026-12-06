@@ -54,6 +54,24 @@ function dialog(): Element {
 }
 
 describe('Drawer public parts', () => {
+  it('reports escape and outside-press dismissals', () => {
+    const onDismiss = vi.fn()
+    render(
+      createElement(
+        DrawerRoot,
+        { defaultOpen: true },
+        createElement(
+          DrawerContent,
+          { onDismiss },
+          createElement(DrawerHeader, null, createElement(DrawerTitle, null, 'Filters')),
+        ),
+      ),
+    )
+    act(() => {
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
+    })
+    expect(onDismiss).toHaveBeenCalledWith('escape')
+  })
   it('exposes every part through the namespace', () => {
     for (const part of [
       'Root',
@@ -116,22 +134,4 @@ describe('Drawer public parts', () => {
     expect(content.querySelector('[role="separator"]')).toBeNull()
   })
 
-  it('reports escape and outside-press dismissals', () => {
-    const onDismiss = vi.fn()
-    render(
-      createElement(
-        DrawerRoot,
-        { defaultOpen: true },
-        createElement(
-          DrawerContent,
-          { onDismiss },
-          createElement(DrawerHeader, null, createElement(DrawerTitle, null, 'Filters')),
-        ),
-      ),
-    )
-    act(() => {
-      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
-    })
-    expect(onDismiss).toHaveBeenCalledWith('escape')
-  })
 })

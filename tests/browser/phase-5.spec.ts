@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test'
 test.describe('Phase 5 overlay and navigation', () => {
   test.beforeEach(async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== 'vite-react', 'Phase 5 behavior runs on the vite-react probe')
-    await page.goto('/')
+    await page.goto('/?probe=1')
   })
 
   test('Tooltip is non-interactive, normalized, and never locks scroll', async ({ page }) => {
@@ -181,6 +181,7 @@ test.describe('Phase 5 overlay and navigation', () => {
     await page.keyboard.press('Escape')
     await expect(page.getByRole('menu')).toHaveCount(0)
     await expect(dialog).toBeVisible()
+    await expect(dialog.getByTestId('p5-nested-menu-trigger')).toBeFocused()
   })
 
   test('Escape closes an alert dialog before the drawer it is nested in', async ({ page }) => {
@@ -193,5 +194,6 @@ test.describe('Phase 5 overlay and navigation', () => {
     await page.keyboard.press('Escape')
     await expect(alert).toHaveCount(0)
     await expect(drawer).toBeVisible()
+    await expect(page.getByTestId('p5-nested-alert-trigger')).toBeFocused()
   })
 })

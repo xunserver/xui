@@ -1,6 +1,14 @@
 'use client'
 
-import { forwardRef, useMemo, type ComponentPropsWithoutRef, type ReactNode } from 'react'
+import {
+  createContext,
+  forwardRef,
+  useCallback,
+  useContext,
+  useMemo,
+  type ComponentPropsWithoutRef,
+  type ReactNode,
+} from 'react'
 import { mergeRefs } from '../composition/merge-refs.js'
 import { usePortalContainer } from '../context/portal-container.js'
 import {
@@ -11,7 +19,10 @@ import {
   usePortalScopeState,
 } from '../context/portal-scope.js'
 import { EnginePopover } from '../engine/adapter.js'
+import { claimEscape, useEscapeLayer, type EscapeLayerHandle } from '../escape-stack.js'
 import { useOpenState } from '../state/use-open-state.js'
+
+const FloatingLayerContext = createContext<EscapeLayerHandle | null>(null)
 
 export type FloatingSide = 'top' | 'right' | 'bottom' | 'left'
 export type FloatingAlign = 'start' | 'center' | 'end'
@@ -32,11 +43,13 @@ export function FloatingOverlay({
   children,
 }: FloatingOverlayProps) {
   const [resolvedOpen, setOpen] = useOpenState({ open, defaultOpen, onOpenChange })
+  const close = useCallback(() => setOpen(false), [setOpen])
+  const layer = useEscapeLayer(close, resolvedOpen)
   const [scope, capture] = usePortalScopeState()
   return (
     <PortalScopeProvider scope={scope} capture={capture}>
       <EnginePopover.Root open={resolvedOpen} onOpenChange={setOpen}>
-        {children}
+        <FloatingLayerContext.Provider value={layer}>{children}</FloatingLayerContext.Provider>
       </EnginePopover.Root>
     </PortalScopeProvider>
   )
@@ -90,11 +103,15 @@ export interface FloatingOverlayContentProps extends ComponentPropsWithoutRef<'d
 
 export const FloatingOverlayContent = forwardRef<HTMLDivElement, FloatingOverlayContentProps>(
   function FloatingOverlayContent({ onDismiss, ...props }, ref) {
+    const layer = useContext(FloatingLayerContext)
     return (
       <EnginePopover.Content
         {...props}
         ref={ref}
-        onEscapeKeyDown={() => onDismiss?.('escape-key')}
+        onEscapeKeyDown={(event) => {
+          const claimed = layer !== null && claimEscape(layer, event)
+          if (!claimed) onDismiss?.('escape-key')
+        }}
         onPointerDownOutside={() => onDismiss?.('outside-press')}
         onFocusOutside={() => onDismiss?.('focus-out')}
       />

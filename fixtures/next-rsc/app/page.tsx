@@ -8,14 +8,16 @@ export default function Page() {
       <h1>XUI next-rsc fixture</h1>
       <VisuallyHidden>Server-rendered screen reader text</VisuallyHidden>
       <Button data-testid="server-button">Server button</Button>
-      <Tabs.Root defaultValue="overview" data-testid="server-tabs">
-        <TabsList>
-          <Tabs.Trigger value="overview">Overview</Tabs.Trigger>
-          <Tabs.Trigger value="activity">Activity</Tabs.Trigger>
-        </TabsList>
-        <Tabs.Content value="overview">Server-rendered panel</Tabs.Content>
-        <Tabs.Content value="activity">Server-rendered activity</Tabs.Content>
-      </Tabs.Root>
+      <div data-testid="server-tabs">
+        <Tabs.Root defaultValue="overview">
+          <TabsList>
+            <Tabs.Trigger value="overview">Overview</Tabs.Trigger>
+            <Tabs.Trigger value="activity">Activity</Tabs.Trigger>
+          </TabsList>
+          <Tabs.Content value="overview">Server-rendered panel</Tabs.Content>
+          <Tabs.Content value="activity">Server-rendered activity</Tabs.Content>
+        </Tabs.Root>
+      </div>
       <Field.Root invalid required hasDescription hasError data-testid="server-field">
         <Field.Label>Server field</Field.Label>
         <Input data-testid="server-field-input" name="server-field" />

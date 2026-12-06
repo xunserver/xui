@@ -16,6 +16,7 @@ import {
 } from '@xui/react'
 
 interface ProbeQuery {
+  enabled: boolean
   component: string
   theme: string | undefined
   density: string | undefined
@@ -35,6 +36,7 @@ const ALL_COMPONENTS = [
 
 function useProbeQuery(): ProbeQuery {
   const [query, setQuery] = useState<ProbeQuery>({
+    enabled: false,
     component: 'all',
     theme: undefined,
     density: undefined,
@@ -42,8 +44,10 @@ function useProbeQuery(): ProbeQuery {
   })
   useEffect(() => {
     const params = new URLSearchParams(window.location.search)
+    const component = params.get('component')
     setQuery({
-      component: params.get('component') ?? 'all',
+      enabled: params.has('probe') || component !== null,
+      component: component ?? 'all',
       theme: params.get('theme') ?? undefined,
       density: params.get('density') ?? undefined,
       state: params.get('state') ?? 'default',
@@ -304,6 +308,7 @@ function renderSection(query: ProbeQuery) {
 
 export function Phase5Probe() {
   const query = useProbeQuery()
+  if (!query.enabled) return null
   const scopeProps: Record<string, string> = { 'data-testid': 'phase5-probe' }
   if (query.theme !== undefined) scopeProps['data-xui-theme'] = query.theme
   if (query.density !== undefined) scopeProps['data-xui-density'] = query.density
