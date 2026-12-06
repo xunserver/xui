@@ -33,7 +33,7 @@ reference names. Theme selection is CSS-only through `data-xui-theme`.
 | Semantic token | trading-dark | trading-light |
 | --- | --- | --- |
 | `background` | `#0b0f14` | `#f7f9fb` |
-| `foreground` | `#e6edf3` | `#0f1720` |
+| `foreground` | `#eef2f6` | `#0b0f14` |
 | `surface` | `#111820` | `#ffffff` |
 | `surface-raised` | `#18212b` | `#ffffff` |
 | `surface-sunken` | `#070a0e` | `#eef2f6` |
