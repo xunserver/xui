@@ -21,6 +21,18 @@
       "types": "./dist/button/index.d.ts",
       "import": "./dist/button/index.js"
     },
+    "./button-group": {
+      "types": "./dist/button-group/index.d.ts",
+      "import": "./dist/button-group/index.js"
+    },
+    "./checkbox": {
+      "types": "./dist/checkbox/index.d.ts",
+      "import": "./dist/checkbox/index.js"
+    },
+    "./combobox": {
+      "types": "./dist/combobox/index.d.ts",
+      "import": "./dist/combobox/index.js"
+    },
     "./dialog": {
       "types": "./dist/dialog/index.d.ts",
       "import": "./dist/dialog/index.js"
@@ -29,13 +41,53 @@
       "types": "./dist/field/index.d.ts",
       "import": "./dist/field/index.js"
     },
+    "./icon-button": {
+      "types": "./dist/icon-button/index.d.ts",
+      "import": "./dist/icon-button/index.js"
+    },
     "./input": {
       "types": "./dist/input/index.d.ts",
       "import": "./dist/input/index.js"
     },
+    "./input-group": {
+      "types": "./dist/input-group/index.d.ts",
+      "import": "./dist/input-group/index.js"
+    },
+    "./native-select": {
+      "types": "./dist/native-select/index.d.ts",
+      "import": "./dist/native-select/index.js"
+    },
+    "./number-field": {
+      "types": "./dist/number-field/index.d.ts",
+      "import": "./dist/number-field/index.js"
+    },
     "./popover": {
       "types": "./dist/popover/index.d.ts",
       "import": "./dist/popover/index.js"
+    },
+    "./radio-group": {
+      "types": "./dist/radio-group/index.d.ts",
+      "import": "./dist/radio-group/index.js"
+    },
+    "./select": {
+      "types": "./dist/select/index.d.ts",
+      "import": "./dist/select/index.js"
+    },
+    "./switch": {
+      "types": "./dist/switch/index.d.ts",
+      "import": "./dist/switch/index.js"
+    },
+    "./textarea": {
+      "types": "./dist/textarea/index.d.ts",
+      "import": "./dist/textarea/index.js"
+    },
+    "./toggle": {
+      "types": "./dist/toggle/index.d.ts",
+      "import": "./dist/toggle/index.js"
+    },
+    "./toggle-group": {
+      "types": "./dist/toggle-group/index.d.ts",
+      "import": "./dist/toggle-group/index.js"
     },
     "./styles.css": "./dist/styles.css",
     "./package.json": "./package.json"
@@ -62,14 +114,15 @@
     "react-dom": "19.1.0"
   },
   "dependencies": {
+    "@ariakit/react": "0.4.44",
+    "@radix-ui/react-checkbox": "1.4.2",
     "@radix-ui/react-dialog": "1.3.2",
     "@radix-ui/react-direction": "1.2.1",
-    "@radix-ui/react-dismissable-layer": "1.2.2",
-    "@radix-ui/react-focus-scope": "1.3.2",
     "@radix-ui/react-popover": "1.3.2",
-    "@radix-ui/react-popper": "1.4.1",
-    "@radix-ui/react-portal": "1.2.1",
-    "@radix-ui/react-presence": "1.1.12",
-    "react-remove-scroll": "2.7.2"
+    "@radix-ui/react-radio-group": "1.5.2",
+    "@radix-ui/react-select": "2.4.2",
+    "@radix-ui/react-switch": "1.4.2",
+    "@radix-ui/react-toggle": "1.2.2",
+    "@radix-ui/react-toggle-group": "1.2.2"
   }
 }

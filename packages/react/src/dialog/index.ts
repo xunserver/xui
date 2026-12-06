@@ -1,5 +1,16 @@
+import {
+  DialogBody,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogRoot,
+  DialogTitle,
+  DialogTrigger,
+} from './dialog.js'
+
 export {
-  Dialog,
   type DialogBodyProps,
   type DialogCloseProps,
   type DialogContentProps,
@@ -10,3 +21,15 @@ export {
   type DialogTitleProps,
   type DialogTriggerProps,
 } from './dialog.js'
+
+export const Dialog = {
+  Root: DialogRoot,
+  Trigger: DialogTrigger,
+  Content: DialogContent,
+  Header: DialogHeader,
+  Body: DialogBody,
+  Footer: DialogFooter,
+  Title: DialogTitle,
+  Description: DialogDescription,
+  Close: DialogClose,
+}

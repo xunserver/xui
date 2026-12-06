@@ -74,6 +74,19 @@ describe('packed artifacts', () => {
         '.xui-field',
         '.xui-popover-content',
         '.xui-dialog-content',
+        '.xui-icon-button',
+        '.xui-button-group',
+        '.xui-toggle',
+        '.xui-toggle-group',
+        '.xui-input-group',
+        '.xui-textarea',
+        '.xui-number-field',
+        '.xui-checkbox',
+        '.xui-switch',
+        '.xui-radio',
+        '.xui-native-select',
+        '.xui-select-content',
+        '.xui-combobox-content',
       ]) {
         expect(reactStyles).toContain(marker)
       }
@@ -98,7 +111,7 @@ describe('packed artifacts', () => {
         [
           '--input-type=module',
           '-e',
-          "import { Button } from '@xui/react/button'; import { Dialog } from '@xui/react/dialog'; import { Field } from '@xui/react/field'; import { Input } from '@xui/react/input'; import { Popover } from '@xui/react/popover'; console.log([Button, Dialog.Root, Field.Root, Input, Popover.Root].every(Boolean) ? 'subpaths-ok' : 'missing')",
+          "import { Button } from '@xui/react/button'; import { Dialog } from '@xui/react/dialog'; import { Field } from '@xui/react/field'; import { Input } from '@xui/react/input'; import { Popover } from '@xui/react/popover'; import { IconButton } from '@xui/react/icon-button'; import { ButtonGroup } from '@xui/react/button-group'; import { Toggle } from '@xui/react/toggle'; import { ToggleGroup } from '@xui/react/toggle-group'; import { InputGroup } from '@xui/react/input-group'; import { Textarea } from '@xui/react/textarea'; import { NumberField } from '@xui/react/number-field'; import { Checkbox } from '@xui/react/checkbox'; import { Switch } from '@xui/react/switch'; import { Radio, RadioGroup } from '@xui/react/radio-group'; import { NativeSelect } from '@xui/react/native-select'; import { Select } from '@xui/react/select'; import { Combobox } from '@xui/react/combobox'; console.log([Button, Dialog.Root, Field.Root, Input, Popover.Root, IconButton, ButtonGroup, Toggle, ToggleGroup.Root, InputGroup.Root, Textarea, NumberField, Checkbox, Switch, RadioGroup, Radio, NativeSelect, Select.Root, Combobox.Root].every(Boolean) ? 'subpaths-ok' : 'missing')",
         ],
         { cwd: consumer, encoding: 'utf8' },
       )

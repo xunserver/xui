@@ -31,7 +31,9 @@ describe('@xui/theme', () => {
   it('resolves CSS subpaths from the package name', () => {
     const require = createRequire(import.meta.url)
     const themeRoot = path.dirname(
-      require.resolve('@xui/theme/package.json', { paths: [repoRoot()] }),
+      require.resolve('@xui/theme/package.json', {
+        paths: [path.join(repoRoot(), 'fixtures/vite-react')],
+      }),
     )
     expect(readRepoText(path.relative(repoRoot(), path.join(themeRoot, 'src/trading-dark.css')))).toContain('trading-dark')
     expect(readRepoText(path.relative(repoRoot(), path.join(themeRoot, 'src/trading-light.css')))).toContain('trading-light')
