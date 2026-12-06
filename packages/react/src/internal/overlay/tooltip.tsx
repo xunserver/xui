@@ -1,0 +1,133 @@
+'use client'
+
+import {
+  createContext,
+  forwardRef,
+  useContext,
+  type ComponentPropsWithoutRef,
+  type ReactElement,
+  type ReactNode,
+} from 'react'
+import { usePortalContainer } from '../context/portal-container.js'
+import { EngineTooltip } from '../engine/adapter.js'
+import { useOpenState } from '../state/use-open-state.js'
+
+export type TooltipSide = 'top' | 'right' | 'bottom' | 'left'
+export type TooltipAlign = 'start' | 'center' | 'end'
+
+const TooltipOpenContext = createContext<boolean | undefined>(undefined)
+
+export interface TooltipOverlayProviderProps {
+  delay?: number | undefined
+  skipDelay?: number | undefined
+  hoverableContent?: boolean | undefined
+  children?: ReactNode
+}
+
+export function TooltipOverlayProvider({
+  delay = 300,
+  skipDelay = 300,
+  hoverableContent = true,
+  children,
+}: TooltipOverlayProviderProps) {
+  return (
+    <EngineTooltip.Provider
+      delayDuration={delay}
+      skipDelayDuration={skipDelay}
+      disableHoverableContent={!hoverableContent}
+    >
+      {children}
+    </EngineTooltip.Provider>
+  )
+}
+
+export interface TooltipOverlayRootProps {
+  open?: boolean | undefined
+  defaultOpen?: boolean | undefined
+  onOpenChange?: ((open: boolean) => void) | undefined
+  children?: ReactNode
+}
+
+export function TooltipOverlayRoot({
+  open,
+  defaultOpen,
+  onOpenChange,
+  children,
+}: TooltipOverlayRootProps) {
+  const [resolvedOpen, setOpen] = useOpenState({ open, defaultOpen, onOpenChange })
+  return (
+    <TooltipOpenContext.Provider value={resolvedOpen}>
+      <EngineTooltip.Root open={resolvedOpen} onOpenChange={setOpen}>
+        {children}
+      </EngineTooltip.Root>
+    </TooltipOpenContext.Provider>
+  )
+}
+
+export interface TooltipOverlayTriggerProps
+  extends Omit<ComponentPropsWithoutRef<'button'>, 'type'> {
+  type?: 'button' | 'submit' | 'reset' | undefined
+  render?: ReactElement<Record<string, unknown>> | undefined
+}
+
+export const TooltipOverlayTrigger = forwardRef<HTMLButtonElement, TooltipOverlayTriggerProps>(
+  function TooltipOverlayTrigger({ render, ...props }, ref) {
+    if (render !== undefined) {
+      return <EngineTooltip.Trigger asChild>{render}</EngineTooltip.Trigger>
+    }
+    return <EngineTooltip.Trigger {...props} ref={ref} />
+  },
+)
+
+export interface TooltipOverlayPortalProps {
+  container?: Element | DocumentFragment | null | undefined
+  children?: ReactNode
+}
+
+export function TooltipOverlayPortal({ container, children }: TooltipOverlayPortalProps) {
+  const contextContainer = usePortalContainer()
+  return (
+    <EngineTooltip.Portal container={container === undefined ? contextContainer : container}>
+      {children}
+    </EngineTooltip.Portal>
+  )
+}
+
+export interface TooltipOverlayContentProps extends ComponentPropsWithoutRef<'div'> {
+  placement?: TooltipSide | undefined
+  alignment?: TooltipAlign | undefined
+  offset?: number | undefined
+  alignmentOffset?: number | undefined
+  keepInView?: boolean | undefined
+  viewportPadding?: number | Partial<Record<TooltipSide, number>> | undefined
+}
+
+export const TooltipOverlayContent = forwardRef<HTMLDivElement, TooltipOverlayContentProps>(
+  function TooltipOverlayContent(
+    {
+      placement = 'top',
+      alignment = 'center',
+      offset = 4,
+      alignmentOffset = 0,
+      keepInView = true,
+      viewportPadding = 8,
+      ...props
+    },
+    ref,
+  ) {
+    const open = useContext(TooltipOpenContext)
+    return (
+      <EngineTooltip.Content
+        {...props}
+        ref={ref}
+        side={placement}
+        align={alignment}
+        sideOffset={offset}
+        alignOffset={alignmentOffset}
+        avoidCollisions={keepInView}
+        collisionPadding={viewportPadding}
+        data-state={open === undefined ? undefined : open ? 'open' : 'closed'}
+      />
+    )
+  },
+)

@@ -2,6 +2,7 @@ import { Button, Dialog, Popover } from '@xui/react'
 import { ComponentProbe } from './ComponentProbe.tsx'
 import { DataGridProbe } from './DataGridProbe.tsx'
 import { OverlayProbe } from './OverlayProbe.tsx'
+import { Phase5Probe } from './Phase5Probe.tsx'
 import { ScopedChoiceProbe } from './ScopedChoiceProbe.tsx'
 
 export function App() {
@@ -40,6 +41,7 @@ export function App() {
       <OverlayProbe />
       <ComponentProbe />
       <DataGridProbe />
+      <Phase5Probe />
     </div>
   )
 }

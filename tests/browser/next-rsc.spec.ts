@@ -1,9 +1,17 @@
+import { readFileSync } from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { expect, test } from '@playwright/test'
+
+const repoRoot = path.resolve(fileURLToPath(new URL('../..', import.meta.url)))
 
 test('server page renders XUI markup without a page-level use client directive', async ({
   page,
 }, testInfo) => {
   test.skip(testInfo.project.name !== 'next-rsc', 'Next SSR proof')
+
+  const pageSource = readFileSync(path.join(repoRoot, 'fixtures/next-rsc/app/page.tsx'), 'utf8')
+  expect(pageSource.trimStart().startsWith("'use client'")).toBe(false)
 
   const response = await page.request.get('/')
   const html = await response.text()
@@ -15,6 +23,13 @@ test('server page renders XUI markup without a page-level use client directive',
   expect(html).toContain('Server-rendered description')
   expect(html).toContain('Server-rendered error')
   expect(html).toContain('xui-dialog-trigger')
+  expect(html).toContain('server-tabs')
+  expect(html).toContain('xui-tabs-list')
+  expect(html).toContain('xui-tabs-trigger')
+  expect(html).toContain('xui-tabs-content')
+  expect(html).toContain('Overview')
+  expect(html).toContain('Server-rendered panel')
+  expect(html).toContain('Activity')
 
   const serverInput = /<input[^>]*data-testid="server-field-input"[^>]*>/.exec(html)?.[0] ?? ''
   expect(serverInput).not.toBe('')
@@ -35,6 +50,8 @@ test('server page renders XUI markup without a page-level use client directive',
   await expect(page.getByTestId('server-field-input')).toBeVisible()
   await expect(page.getByTestId('button-default')).toBeVisible()
   await expect(page.getByTestId('field-input')).toBeVisible()
+  await expect(page.getByTestId('server-tabs')).toBeVisible()
+  await expect(page.getByTestId('server-tabs').getByRole('tab', { name: 'Overview' })).toBeVisible()
 
   const hydrated = await page.getByTestId('server-field-input').evaluate((input) => {
     const ids = (input.getAttribute('aria-describedby') ?? '').split(' ').filter(Boolean)

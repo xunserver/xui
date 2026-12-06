@@ -1,4 +1,5 @@
 import { ComponentProbe } from './ComponentProbe.tsx'
+import { Phase5Probe } from './Phase5Probe.tsx'
 
 export function App() {
   return (
@@ -8,6 +9,7 @@ export function App() {
         no Tailwind utilities
       </div>
       <ComponentProbe />
+      <Phase5Probe />
     </div>
   )
 }

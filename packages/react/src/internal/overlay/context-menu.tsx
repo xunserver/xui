@@ -1,0 +1,331 @@
+'use client'
+
+import {
+  createContext,
+  forwardRef,
+  useContext,
+  useEffect,
+  useState,
+  type ComponentPropsWithoutRef,
+  type ReactElement,
+  type ReactNode,
+} from 'react'
+import { EngineContextMenu } from '../engine/adapter.js'
+import { useControllableState } from '../state/use-controllable-state.js'
+import { useOpenState } from '../state/use-open-state.js'
+
+export type ContextMenuDismissReason = 'escape' | 'outside-press'
+export type ContextMenuSide = 'top' | 'right' | 'bottom' | 'left'
+export type ContextMenuAlign = 'start' | 'center' | 'end'
+
+type MenuItemBaseProps = Omit<ComponentPropsWithoutRef<'div'>, 'onSelect'>
+type MenuCheckboxItemBaseProps = Omit<
+  ComponentPropsWithoutRef<'div'>,
+  'onSelect' | 'checked' | 'defaultChecked'
+>
+
+interface ContextMenuWrapFocusState {
+  wrapFocus: boolean
+  setWrapFocus: (value: boolean) => void
+}
+
+const ContextMenuWrapFocusContext = createContext<ContextMenuWrapFocusState | null>(null)
+
+export interface ContextMenuOverlayRootProps {
+  open?: boolean | undefined
+  defaultOpen?: boolean | undefined
+  onOpenChange?: ((open: boolean) => void) | undefined
+  children?: ReactNode
+}
+
+export function ContextMenuOverlayRoot({
+  open,
+  defaultOpen,
+  onOpenChange,
+  children,
+}: ContextMenuOverlayRootProps) {
+  const [resolvedOpen, setOpen] = useOpenState({ open, defaultOpen, onOpenChange })
+  const [wrapFocus, setWrapFocus] = useState(true)
+  return (
+    <ContextMenuWrapFocusContext.Provider value={{ wrapFocus, setWrapFocus }}>
+      <EngineContextMenu.Root open={resolvedOpen} onOpenChange={setOpen} modal>
+        {children}
+      </EngineContextMenu.Root>
+    </ContextMenuWrapFocusContext.Provider>
+  )
+}
+
+export interface ContextMenuOverlayTriggerProps extends ComponentPropsWithoutRef<'span'> {
+  disabled?: boolean | undefined
+}
+
+export const ContextMenuOverlayTrigger = forwardRef<HTMLSpanElement, ContextMenuOverlayTriggerProps>(
+  function ContextMenuOverlayTrigger({ disabled, ...props }, ref) {
+    return <EngineContextMenu.Trigger {...props} ref={ref} disabled={disabled} />
+  },
+)
+
+export interface ContextMenuOverlayPortalProps {
+  container?: Element | DocumentFragment | null | undefined
+  children?: ReactNode
+}
+
+export function ContextMenuOverlayPortal({ container, children }: ContextMenuOverlayPortalProps) {
+  return <EngineContextMenu.Portal container={container}>{children}</EngineContextMenu.Portal>
+}
+
+export interface ContextMenuOverlayContentProps extends ComponentPropsWithoutRef<'div'> {
+  onDismiss?: ((reason: ContextMenuDismissReason) => void) | undefined
+}
+
+export const ContextMenuOverlayContent = forwardRef<HTMLDivElement, ContextMenuOverlayContentProps>(
+  function ContextMenuOverlayContent({ onDismiss, ...props }, ref) {
+    const wrapFocusState = useContext(ContextMenuWrapFocusContext)
+    return (
+      <EngineContextMenu.Content
+        {...props}
+        ref={ref}
+        loop={wrapFocusState?.wrapFocus ?? true}
+        onEscapeKeyDown={() => onDismiss?.('escape')}
+        onPointerDownOutside={() => onDismiss?.('outside-press')}
+      />
+    )
+  },
+)
+
+export interface ContextMenuOverlaySubContentProps extends ComponentPropsWithoutRef<'div'> {
+  alignment?: 'start' | 'end' | undefined
+  offset?: number | undefined
+  alignmentOffset?: number | undefined
+  keepInView?: boolean | undefined
+  viewportPadding?: number | Partial<Record<ContextMenuSide, number>> | undefined
+  onDismiss?: ((reason: ContextMenuDismissReason) => void) | undefined
+}
+
+export const ContextMenuOverlaySubContent = forwardRef<
+  HTMLDivElement,
+  ContextMenuOverlaySubContentProps
+>(function ContextMenuOverlaySubContent(
+  {
+    alignment = 'start',
+    offset = 0,
+    alignmentOffset = 0,
+    keepInView = true,
+    viewportPadding = 8,
+    onDismiss,
+    ...props
+  },
+  ref,
+) {
+  return (
+    <EngineContextMenu.SubContent
+      {...props}
+      ref={ref}
+      align={alignment}
+      sideOffset={offset}
+      alignOffset={alignmentOffset}
+      avoidCollisions={keepInView}
+      collisionPadding={viewportPadding}
+      onEscapeKeyDown={() => onDismiss?.('escape')}
+      onPointerDownOutside={() => onDismiss?.('outside-press')}
+    />
+  )
+})
+
+export const ContextMenuOverlayGroup = forwardRef<HTMLDivElement, ComponentPropsWithoutRef<'div'>>(
+  function ContextMenuOverlayGroup(props, ref) {
+    return <EngineContextMenu.Group {...props} ref={ref} />
+  },
+)
+
+export const ContextMenuOverlayLabel = forwardRef<HTMLDivElement, ComponentPropsWithoutRef<'div'>>(
+  function ContextMenuOverlayLabel(props, ref) {
+    return <EngineContextMenu.Label {...props} ref={ref} />
+  },
+)
+
+export const ContextMenuOverlaySeparator = forwardRef<HTMLDivElement, ComponentPropsWithoutRef<'div'>>(
+  function ContextMenuOverlaySeparator(props, ref) {
+    return <EngineContextMenu.Separator {...props} ref={ref} />
+  },
+)
+
+export interface ContextMenuOverlaySubProps {
+  children?: ReactNode
+}
+
+export function ContextMenuOverlaySub({ children }: ContextMenuOverlaySubProps) {
+  return <EngineContextMenu.Sub>{children}</EngineContextMenu.Sub>
+}
+
+export interface ContextMenuOverlayItemProps extends MenuItemBaseProps {
+  disabled?: boolean | undefined
+  typeaheadText?: string | undefined
+  closeOnSelect?: boolean | undefined
+  onActivate?: (() => void) | undefined
+  render?: ReactElement<Record<string, unknown>> | undefined
+}
+
+export const ContextMenuOverlayItem = forwardRef<HTMLDivElement, ContextMenuOverlayItemProps>(
+  function ContextMenuOverlayItem(
+    { render, disabled, typeaheadText, closeOnSelect, onActivate, children, ...props },
+    ref,
+  ) {
+    if (render !== undefined) {
+      return (
+        <EngineContextMenu.Item
+          asChild
+          disabled={disabled}
+          textValue={typeaheadText}
+          onSelect={(event) => {
+            if (closeOnSelect === false) event.preventDefault()
+            onActivate?.()
+          }}
+        >
+          {render}
+        </EngineContextMenu.Item>
+      )
+    }
+    return (
+      <EngineContextMenu.Item
+        {...props}
+        ref={ref}
+        disabled={disabled}
+        textValue={typeaheadText}
+        onSelect={(event) => {
+          if (closeOnSelect === false) event.preventDefault()
+          onActivate?.()
+        }}
+      >
+        {children}
+      </EngineContextMenu.Item>
+    )
+  },
+)
+
+export interface ContextMenuOverlayCheckboxItemProps extends MenuCheckboxItemBaseProps {
+  checked?: boolean | 'indeterminate' | undefined
+  defaultChecked?: boolean | 'indeterminate' | undefined
+  onCheckedChange?: ((checked: boolean) => void) | undefined
+  disabled?: boolean | undefined
+  typeaheadText?: string | undefined
+}
+
+export const ContextMenuOverlayCheckboxItem = forwardRef<
+  HTMLDivElement,
+  ContextMenuOverlayCheckboxItemProps
+>(function ContextMenuOverlayCheckboxItem(
+  { checked, defaultChecked, onCheckedChange, disabled, typeaheadText, ...props },
+  ref,
+) {
+  const [resolvedChecked, setChecked] = useControllableState<boolean | 'indeterminate'>({
+    value: checked,
+    defaultValue: defaultChecked ?? false,
+    onChange: (value) => {
+      if (typeof value === 'boolean') onCheckedChange?.(value)
+    },
+  })
+  return (
+    <EngineContextMenu.CheckboxItem
+      {...props}
+      ref={ref}
+      checked={resolvedChecked}
+      onCheckedChange={setChecked}
+      onSelect={(event) => event.preventDefault()}
+      disabled={disabled}
+      textValue={typeaheadText}
+    />
+  )
+})
+
+export interface ContextMenuOverlayRadioGroupProps extends ComponentPropsWithoutRef<'div'> {
+  value?: string | undefined
+  defaultValue?: string | undefined
+  onValueChange?: ((value: string) => void) | undefined
+  wrapFocus?: boolean | undefined
+}
+
+export const ContextMenuOverlayRadioGroup = forwardRef<
+  HTMLDivElement,
+  ContextMenuOverlayRadioGroupProps
+>(function ContextMenuOverlayRadioGroup(
+  { value, defaultValue, onValueChange, wrapFocus, ...props },
+  ref,
+) {
+  const [resolvedValue, setValue] = useControllableState<string>({
+    value,
+    defaultValue: defaultValue ?? '',
+    onChange: onValueChange,
+  })
+  const wrapFocusState = useContext(ContextMenuWrapFocusContext)
+  const setWrapFocus = wrapFocusState?.setWrapFocus
+  useEffect(() => {
+    if (wrapFocus === undefined || setWrapFocus === undefined) return
+    setWrapFocus(wrapFocus)
+  }, [wrapFocus, setWrapFocus])
+  return (
+    <EngineContextMenu.RadioGroup
+      {...props}
+      ref={ref}
+      value={resolvedValue}
+      onValueChange={setValue}
+    />
+  )
+})
+
+export interface ContextMenuOverlayRadioItemProps extends MenuItemBaseProps {
+  value: string
+  disabled?: boolean | undefined
+  typeaheadText?: string | undefined
+}
+
+export const ContextMenuOverlayRadioItem = forwardRef<HTMLDivElement, ContextMenuOverlayRadioItemProps>(
+  function ContextMenuOverlayRadioItem({ value, disabled, typeaheadText, ...props }, ref) {
+    return (
+      <EngineContextMenu.RadioItem
+        {...props}
+        ref={ref}
+        value={value}
+        disabled={disabled}
+        textValue={typeaheadText}
+        onSelect={(event) => event.preventDefault()}
+      />
+    )
+  },
+)
+
+export interface ContextMenuOverlaySubTriggerProps extends MenuItemBaseProps {
+  disabled?: boolean | undefined
+  typeaheadText?: string | undefined
+  render?: ReactElement<Record<string, unknown>> | undefined
+}
+
+export const ContextMenuOverlaySubTrigger = forwardRef<
+  HTMLDivElement,
+  ContextMenuOverlaySubTriggerProps
+>(function ContextMenuOverlaySubTrigger({ render, disabled, typeaheadText, children, ...props }, ref) {
+  if (render !== undefined) {
+    return (
+      <EngineContextMenu.SubTrigger asChild disabled={disabled} textValue={typeaheadText}>
+        {render}
+      </EngineContextMenu.SubTrigger>
+    )
+  }
+  return (
+    <EngineContextMenu.SubTrigger
+      {...props}
+      ref={ref}
+      disabled={disabled}
+      textValue={typeaheadText}
+    >
+      {children}
+    </EngineContextMenu.SubTrigger>
+  )
+})
+
+export const ContextMenuOverlayItemIndicator = forwardRef<
+  HTMLSpanElement,
+  ComponentPropsWithoutRef<'span'>
+>(function ContextMenuOverlayItemIndicator(props, ref) {
+  return <EngineContextMenu.ItemIndicator {...props} ref={ref} />
+})
