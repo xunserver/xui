@@ -95,6 +95,7 @@ describe('Phase 3 public components', () => {
       expect(css).toContain(marker)
     }
     expect(css).not.toContain('!important')
+    expect(css).not.toContain(':invalid')
     expect(css).not.toMatch(/--radix-/)
     expect(css).not.toMatch(/--floating-ui-/)
   })

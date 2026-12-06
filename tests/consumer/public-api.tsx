@@ -73,5 +73,8 @@ export const labelInput = <Input label="Email" />
 // @ts-expect-error -- Field does not own value/dirty/touched state
 export const dirtyField = <Field.Root dirty />
 
+// @ts-expect-error -- compound parts are namespaced, not flat value exports
+import { FieldRoot } from '@xui/react/field'
+
 // @ts-expect-error -- unknown Dialog part
 export const unknownPart = <Dialog.Nope />

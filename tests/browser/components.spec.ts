@@ -21,6 +21,10 @@ test.describe('Phase 3 components', () => {
     await expect(page.getByTestId('click-count')).toHaveText('0')
     await expect(loading).toBeFocused()
 
+    await loading.press('Enter')
+    await loading.press(' ')
+    await expect(page.getByTestId('click-count')).toHaveText('0')
+
     await defaultButton.click()
     await expect(page.getByTestId('click-count')).toHaveText('1')
   })

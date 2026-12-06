@@ -997,10 +997,6 @@ Create `packages/react/src/field/index.ts`:
 ```ts
 export {
   Field,
-  FieldDescription,
-  FieldError,
-  FieldLabel,
-  FieldRoot,
   type FieldDescriptionProps,
   type FieldErrorProps,
   type FieldLabelProps,
@@ -1008,7 +1004,7 @@ export {
 } from './field.js'
 ```
 
-Do not export the context module from the package barrel. It is an implementation detail shared by Input and Field.
+Do not export the flat part functions or the context module from the package barrel. The namespaced `Field` object is the public compound API; keeping the parts unexported avoids a parallel flat surface.
 
 Create `packages/react/src/input/index.ts`:
 
@@ -1287,10 +1283,6 @@ Create `packages/react/src/popover/index.ts`:
 ```ts
 export {
   Popover,
-  PopoverClose,
-  PopoverContent,
-  PopoverRoot,
-  PopoverTrigger,
   type PopoverAlign,
   type PopoverCloseProps,
   type PopoverContentProps,
@@ -1601,7 +1593,7 @@ export const Dialog = {
 }
 ```
 
-Create `packages/react/src/dialog/index.ts` exporting all parts and prop types.
+Create `packages/react/src/dialog/index.ts` exporting the `Dialog` namespace and its prop types. Do not add flat part value exports.
 
 - [ ] **Step 2: Add Dialog CSS**
 

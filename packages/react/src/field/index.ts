@@ -1,9 +1,5 @@
 export {
   Field,
-  FieldDescription,
-  FieldError,
-  FieldLabel,
-  FieldRoot,
   type FieldDescriptionProps,
   type FieldErrorProps,
   type FieldLabelProps,

@@ -42,6 +42,7 @@ test.describe('internal overlay adapter', () => {
 
     await page.getByTestId('nested-trigger').click()
     await expect(page.getByTestId('nested-content')).toBeVisible()
+    await expect(page.getByTestId('nested-button')).toBeFocused()
     await expect(page.getByTestId('overlay-content')).toBeVisible()
 
     await page.keyboard.press('Escape')
