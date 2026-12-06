@@ -506,7 +506,7 @@ git -c user.name='xunserver' -c user.email='16137311+xunserver@users.noreply.git
 
 - [ ] **Step 1: Add jsdom for hook tests**
 
-Run: `pnpm add -D jsdom@27.1.0 --filter xui` (use the exact version pnpm resolves; record it in `package.json`).
+Run: `pnpm add -D jsdom@31.0.1 -w` (use the exact version pnpm resolves; record it in `package.json`).
 
 - [ ] **Step 2: Write the failing hook test**
 
@@ -721,6 +721,8 @@ git -c user.name='xunserver' -c user.email='16137311+xunserver@users.noreply.git
 ---
 
 ### Task 3: Allowed React Context topics
+
+> **Order note:** Task 4 creates `engine/adapter.ts` and the engine dependencies. Execute Task 4 before this task if starting from a clean tree, because `DirectionProvider` imports `EngineDirectionProvider` from that adapter.
 
 **Files:**
 - Create: `packages/react/src/internal/context/direction.tsx`
