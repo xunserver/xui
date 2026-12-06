@@ -1,0 +1,579 @@
+'use client'
+
+import {
+  forwardRef,
+  useCallback,
+  useDeferredValue,
+  useEffect,
+  useImperativeHandle,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+  type KeyboardEvent,
+  type PointerEvent as ReactPointerEvent,
+  type ReactElement,
+  type Ref,
+  type RefAttributes,
+} from 'react'
+import { useRafThrottle } from './grid/use-raf-throttle.js'
+import { useGridState } from './grid/use-grid-state.js'
+import { useGridVirtualizer } from './grid/use-grid-virtualizer.js'
+import {
+  DEFAULT_MAX_COLUMN_WIDTH,
+  DEFAULT_MIN_COLUMN_WIDTH,
+  resolveColumns,
+  type ResolvedColumn,
+} from './model/columns.js'
+import { toggleRowSelection } from './model/selection.js'
+import { nextSorting, sortRows } from './model/sorting.js'
+import { nextGridCell } from './interaction/keyboard.js'
+import { clampColumnWidth } from './interaction/resize.js'
+import { GridHeader } from './renderer/grid-header.js'
+import { GridRow } from './renderer/grid-row.js'
+import type {
+  DataGridHandle,
+  DataGridProps,
+  DataGridRowId,
+  DataGridScrollOptions,
+  DataGridSort,
+  DataGridState,
+} from './types.js'
+
+function joinClassNames(...values: Array<string | undefined>): string {
+  return values.filter((value): value is string => Boolean(value)).join(' ')
+}
+
+function requestFrame(callback: () => void): number {
+  if (typeof requestAnimationFrame === 'function') return requestAnimationFrame(callback)
+  return setTimeout(callback, 0) as unknown as number
+}
+
+function cancelFrame(handle: number): void {
+  if (typeof cancelAnimationFrame === 'function') {
+    cancelAnimationFrame(handle)
+    return
+  }
+  clearTimeout(handle as unknown as ReturnType<typeof setTimeout>)
+}
+
+function scrollOptions(options: DataGridScrollOptions | undefined) {
+  return options?.align === undefined ? undefined : { align: options.align }
+}
+
+function DataGridInner<T>(
+  props: DataGridProps<T>,
+  ref: Ref<DataGridHandle>,
+): ReactElement | null {
+  const {
+    rows,
+    columns,
+    getRowId,
+    rowHeight = 32,
+    overscan = 8,
+    height,
+    selectionMode = 'none',
+    manualSorting = false,
+    state: controlledState,
+    defaultState,
+    onStateChange,
+    onRowActivate,
+    emptyMessage,
+    getRowLabel,
+    className,
+    style,
+    id,
+    'aria-label': ariaLabel,
+    'aria-labelledby': ariaLabelledBy,
+    'aria-describedby': ariaDescribedBy,
+    'data-testid': testId,
+  } = props
+
+  const [gridState, setState] = useGridState({
+    state: controlledState,
+    defaultState,
+    onStateChange,
+  })
+  const stateRef = useRef(gridState)
+  stateRef.current = gridState
+
+  const resolved = useMemo(() => resolveColumns(columns, gridState), [columns, gridState])
+  const deferredSorting = useDeferredValue(gridState.sorting)
+  const sortedRows = useMemo(
+    () =>
+      manualSorting ? rows : sortRows(rows, resolved.byId, deferredSorting),
+    [rows, resolved.byId, deferredSorting, manualSorting],
+  )
+
+  const rowIds = useMemo(() => {
+    const ids = sortedRows.map((row) => getRowId(row))
+    const seen = new Set<string>()
+    for (const rowId of ids) {
+      if (seen.has(rowId)) {
+        throw new Error(`DataGrid getRowId must return unique ids: ${rowId}`)
+      }
+      seen.add(rowId)
+    }
+    return ids
+  }, [sortedRows, getRowId])
+
+  const rowIndexById = useMemo(
+    () => new Map(rowIds.map((rowId, index) => [rowId, index])),
+    [rowIds],
+  )
+  const selectionSet = useMemo(
+    () => new Set<DataGridRowId>(gridState.rowSelection),
+    [gridState.rowSelection],
+  )
+
+  const scrollRef = useRef<HTMLDivElement>(null)
+  const getItemKey = useCallback(
+    (index: number) => rowIds[index] ?? String(index),
+    [rowIds],
+  )
+  const virtualizer = useGridVirtualizer({
+    count: sortedRows.length,
+    rowHeight,
+    overscan,
+    scrollRef,
+    getItemKey,
+  })
+  const virtualItems = virtualizer.getVirtualItems()
+
+  const [focused, setFocused] = useState<{ rowId: string; columnId: string } | null>(null)
+  const activeFocused =
+    focused !== null &&
+    rowIndexById.has(focused.rowId) &&
+    resolved.byId.get(focused.columnId)?.visible === true
+      ? focused
+      : null
+
+  const firstCell = useMemo(() => {
+    const rowId = rowIds[0]
+    const column = resolved.visible[0]
+    return rowId !== undefined && column !== undefined
+      ? { rowId, columnId: column.id }
+      : null
+  }, [rowIds, resolved.visible])
+
+  const focusCellElement = useCallback((rowId: string, columnId: string): boolean => {
+    const viewport = scrollRef.current
+    if (viewport === null) return false
+    const cells = viewport.querySelectorAll<HTMLElement>('[data-row-id][data-column-id]')
+    for (let index = 0; index < cells.length; index += 1) {
+      const cell = cells[index]
+      if (cell === undefined) continue
+      if (cell.dataset.rowId === rowId && cell.dataset.columnId === columnId) {
+        cell.focus({ preventScroll: true })
+        return true
+      }
+    }
+    return false
+  }, [])
+
+  const pendingFocusRef = useRef<{ rowId: string; columnId: string } | null>(null)
+
+  const moveFocus = useCallback(
+    (rowId: string, columnId: string) => {
+      const rowIndex = rowIndexById.get(rowId)
+      const column = resolved.byId.get(columnId)
+      if (rowIndex === undefined || column === undefined || !column.visible) return
+      setFocused({ rowId, columnId })
+      pendingFocusRef.current = { rowId, columnId }
+      virtualizer.scrollToIndex(rowIndex, { align: 'auto' })
+    },
+    [rowIndexById, resolved.byId, virtualizer],
+  )
+
+  useEffect(() => {
+    const pending = pendingFocusRef.current
+    if (pending === null) return
+    if (focusCellElement(pending.rowId, pending.columnId)) {
+      pendingFocusRef.current = null
+      return
+    }
+    const handle = requestFrame(() => {
+      if (focusCellElement(pending.rowId, pending.columnId)) {
+        pendingFocusRef.current = null
+      }
+    })
+    return () => cancelFrame(handle)
+  }, [virtualItems, focusCellElement, focused])
+
+  const toggleRow = useCallback(
+    (rowId: DataGridRowId) => {
+      if (selectionMode === 'none') return
+      setState((previous) => ({
+        ...previous,
+        rowSelection: toggleRowSelection(selectionMode, previous.rowSelection, rowId),
+      }))
+    },
+    [selectionMode, setState],
+  )
+
+  const handleCellFocus = useCallback((rowId: string, columnId: string) => {
+    setFocused((previous) =>
+      previous?.rowId === rowId && previous.columnId === columnId
+        ? previous
+        : { rowId, columnId },
+    )
+  }, [])
+
+  const toggleSort = useCallback(
+    (columnId: string, additive = false) => {
+      const column = resolved.byId.get(columnId)
+      if (column === undefined || column.column.sortable === false) return
+      setState((previous) => ({
+        ...previous,
+        sorting: nextSorting(previous.sorting, columnId, additive),
+      }))
+    },
+    [resolved.byId, setState],
+  )
+
+  const handleKeyDown = useCallback(
+    (event: KeyboardEvent<HTMLDivElement>) => {
+      if (event.defaultPrevented) return
+      const current = activeFocused ?? firstCell
+      if (current === null) return
+      const rowIndex = rowIndexById.get(current.rowId)
+      const column = resolved.byId.get(current.columnId)
+      if (rowIndex === undefined || column === undefined || !column.visible) return
+
+      const viewportHeight = virtualizer.scrollRect?.height ?? rowHeight * 10
+      const result = nextGridCell(
+        {
+          key: event.key,
+          ctrlKey: event.ctrlKey,
+          metaKey: event.metaKey,
+          shiftKey: event.shiftKey,
+          altKey: event.altKey,
+        },
+        {
+          rowCount: sortedRows.length,
+          columnCount: resolved.visible.length,
+          rowIndex,
+          columnIndex: column.index,
+          pageSize: Math.max(1, Math.floor(viewportHeight / rowHeight) - 1),
+        },
+      )
+      if (!result.handled) return
+      event.preventDefault()
+
+      const targetRowId = rowIds[result.rowIndex]
+      const targetColumn = resolved.visible[result.columnIndex]
+      if (targetRowId === undefined || targetColumn === undefined) return
+
+      if (result.select) {
+        toggleRow(targetRowId)
+        moveFocus(targetRowId, targetColumn.id)
+        return
+      }
+      if (result.activate) {
+        const row = sortedRows[result.rowIndex]
+        if (row !== undefined) onRowActivate?.(row)
+        moveFocus(targetRowId, targetColumn.id)
+        return
+      }
+      moveFocus(targetRowId, targetColumn.id)
+    },
+    [
+      activeFocused,
+      firstCell,
+      rowIndexById,
+      resolved,
+      virtualizer,
+      rowHeight,
+      sortedRows,
+      rowIds,
+      toggleRow,
+      moveFocus,
+      onRowActivate,
+    ],
+  )
+
+  const resizeRef = useRef<{
+    columnId: string
+    startX: number
+    startWidth: number
+    min: number
+    max: number
+  } | null>(null)
+  const resizeCleanupRef = useRef<(() => void) | null>(null)
+
+  const applyResize = useCallback(
+    (width: number) => {
+      const resize = resizeRef.current
+      if (resize === null) return
+      setState((previous) => ({
+        ...previous,
+        columnSizing: { ...previous.columnSizing, [resize.columnId]: width },
+      }))
+    },
+    [setState],
+  )
+  const resizeThrottle = useRafThrottle(applyResize)
+
+  const cancelResize = useCallback(() => {
+    resizeCleanupRef.current?.()
+    resizeCleanupRef.current = null
+    resizeRef.current = null
+    resizeThrottle.cancel()
+  }, [resizeThrottle])
+
+  useEffect(() => cancelResize, [cancelResize])
+
+  const onResizeStart = useCallback(
+    (event: ReactPointerEvent<HTMLDivElement>, column: ResolvedColumn<T>) => {
+      if (event.button !== 0) return
+      event.preventDefault()
+      event.stopPropagation()
+      cancelResize()
+      resizeRef.current = {
+        columnId: column.id,
+        startX: event.clientX,
+        startWidth: column.size,
+        min: column.column.minWidth ?? DEFAULT_MIN_COLUMN_WIDTH,
+        max: column.column.maxWidth ?? DEFAULT_MAX_COLUMN_WIDTH,
+      }
+
+      const move = (moveEvent: PointerEvent) => {
+        const resize = resizeRef.current
+        if (resize === null) return
+        resizeThrottle.schedule(
+          clampColumnWidth(
+            resize.startWidth + moveEvent.clientX - resize.startX,
+            resize.min,
+            resize.max,
+          ),
+        )
+      }
+      const finish = () => {
+        resizeThrottle.flush()
+        resizeRef.current = null
+        resizeCleanupRef.current = null
+        window.removeEventListener('pointermove', move)
+        window.removeEventListener('pointerup', finish)
+        window.removeEventListener('pointercancel', finish)
+      }
+
+      resizeCleanupRef.current = () => {
+        window.removeEventListener('pointermove', move)
+        window.removeEventListener('pointerup', finish)
+        window.removeEventListener('pointercancel', finish)
+      }
+      window.addEventListener('pointermove', move)
+      window.addEventListener('pointerup', finish)
+      window.addEventListener('pointercancel', finish)
+    },
+    [cancelResize, resizeThrottle],
+  )
+
+  const reorderBefore = useCallback(
+    (sourceId: string, targetId: string) => {
+      if (sourceId === targetId) return
+      setState((previous) => {
+        const ids = resolveColumns(columns, previous).all.map((column) => column.id)
+        const without = ids.filter((id) => id !== sourceId)
+        const targetIndex = without.indexOf(targetId)
+        if (targetIndex < 0) return previous
+        const next = [...without]
+        next.splice(targetIndex, 0, sourceId)
+        return { ...previous, columnOrder: next }
+      })
+    },
+    [columns, setState],
+  )
+
+  const moveColumn = useCallback(
+    (columnId: string, targetIndex: number) => {
+      setState((previous) => {
+        const ids = resolveColumns(columns, previous).all.map((column) => column.id)
+        if (!ids.includes(columnId)) return previous
+        const next = ids.filter((id) => id !== columnId)
+        const index = Math.max(0, Math.min(targetIndex, next.length))
+        next.splice(index, 0, columnId)
+        return { ...previous, columnOrder: next }
+      })
+    },
+    [columns, setState],
+  )
+
+  const setColumnVisibility = useCallback(
+    (columnId: string, visible: boolean) => {
+      setState((previous) => ({
+        ...previous,
+        columnVisibility: { ...previous.columnVisibility, [columnId]: visible },
+      }))
+    },
+    [setState],
+  )
+
+  const setColumnPinned = useCallback(
+    (columnId: string, position: 'left' | 'right' | false) => {
+      setState((previous) => {
+        const left = previous.columnPinning.left.filter((id) => id !== columnId)
+        const right = previous.columnPinning.right.filter((id) => id !== columnId)
+        if (position === 'left') left.push(columnId)
+        if (position === 'right') right.push(columnId)
+        return { ...previous, columnPinning: { left, right } }
+      })
+    },
+    [setState],
+  )
+
+  const setColumnSize = useCallback(
+    (columnId: string, width: number) => {
+      const column = resolved.byId.get(columnId)
+      const min = column?.column.minWidth ?? DEFAULT_MIN_COLUMN_WIDTH
+      const max = column?.column.maxWidth ?? DEFAULT_MAX_COLUMN_WIDTH
+      setState((previous) => ({
+        ...previous,
+        columnSizing: {
+          ...previous.columnSizing,
+          [columnId]: clampColumnWidth(width, min, max),
+        },
+      }))
+    },
+    [resolved.byId, setState],
+  )
+
+  useImperativeHandle(
+    ref,
+    (): DataGridHandle => ({
+      get element() {
+        return scrollRef.current
+      },
+      focusCell: moveFocus,
+      scrollToRow(rowId, options) {
+        const index = rowIndexById.get(rowId)
+        if (index === undefined) return
+        virtualizer.scrollToIndex(index, scrollOptions(options))
+      },
+      scrollToIndex(index, options) {
+        if (index < 0 || index >= sortedRows.length) return
+        virtualizer.scrollToIndex(index, scrollOptions(options))
+      },
+      getVisibleRange() {
+        const range = virtualizer.range
+        return range === null
+          ? null
+          : { startIndex: range.startIndex, endIndex: range.endIndex }
+      },
+      getState() {
+        return stateRef.current
+      },
+      setState,
+      setSorting(sorting: readonly DataGridSort[]) {
+        setState((previous) => ({ ...previous, sorting }))
+      },
+      toggleSort,
+      setRowSelection(rowSelection: readonly DataGridRowId[]) {
+        setState((previous) => ({ ...previous, rowSelection }))
+      },
+      setColumnVisibility,
+      setColumnPinned,
+      setColumnOrder(columnOrder: readonly string[]) {
+        setState((previous) => ({ ...previous, columnOrder }))
+      },
+      setColumnSize,
+      moveColumn,
+    }),
+    [
+      moveFocus,
+      rowIndexById,
+      virtualizer,
+      sortedRows.length,
+      setState,
+      toggleSort,
+      setColumnVisibility,
+      setColumnPinned,
+      setColumnSize,
+      moveColumn,
+    ],
+  )
+
+  const rootStyle: CSSProperties = {
+    ...style,
+    height: height ?? style?.height ?? '100%',
+  }
+  const gridLabel =
+    ariaLabel ?? (ariaLabelledBy === undefined ? 'Data grid' : undefined)
+
+  return (
+    <div
+      id={id}
+      className={joinClassNames('xui-data-grid', className)}
+      style={rootStyle}
+      data-selection-mode={selectionMode}
+      data-testid={testId}
+    >
+      <div
+        ref={scrollRef}
+        className="xui-data-grid-viewport"
+        role="grid"
+        tabIndex={-1}
+        aria-label={gridLabel}
+        aria-labelledby={ariaLabelledBy}
+        aria-describedby={ariaDescribedBy}
+        aria-rowcount={sortedRows.length + 1}
+        aria-colcount={resolved.visible.length}
+        aria-multiselectable={selectionMode === 'multiple' ? true : undefined}
+        onKeyDown={handleKeyDown}
+      >
+        <GridHeader
+          columns={resolved}
+          sorting={gridState.sorting}
+          onToggleSort={toggleSort}
+          onResizeStart={onResizeStart}
+          onReorder={reorderBefore}
+        />
+        {sortedRows.length === 0 ? (
+          <div className="xui-data-grid-empty" role="row">
+            <div role="gridcell" aria-colindex={1}>
+              {emptyMessage ?? 'No rows'}
+            </div>
+          </div>
+        ) : (
+          <div
+            className="xui-data-grid-body"
+            style={{
+              height: virtualizer.getTotalSize(),
+              width: resolved.totalWidth,
+              minWidth: '100%',
+              position: 'relative',
+            }}
+          >
+            {virtualItems.map((item) => {
+              const row = sortedRows[item.index]
+              const rowId = rowIds[item.index]
+              if (row === undefined || rowId === undefined) return null
+              return (
+                <GridRow
+                  key={item.key}
+                  row={row}
+                  rowId={rowId}
+                  rowIndex={item.index}
+                  start={item.start}
+                  rowHeight={rowHeight}
+                  columns={resolved}
+                  selected={selectionSet.has(rowId)}
+                  selectionEnabled={selectionMode !== 'none'}
+                  focusedRowId={activeFocused?.rowId}
+                  focusedColumnId={activeFocused?.columnId}
+                  getRowLabel={getRowLabel}
+                  onFocusCell={handleCellFocus}
+                  onSelectRow={toggleRow}
+                />
+              )
+            })}
+          </div>
+        )}
+      </div>
+    </div>
+  )
+}
+
+export const DataGrid = forwardRef(DataGridInner) as unknown as <T>(
+  props: DataGridProps<T> & RefAttributes<DataGridHandle>,
+) => ReactElement | null

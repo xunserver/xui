@@ -4,7 +4,9 @@
   "description": "XUI DataGrid beta. Independent of Core 1.0 stability.",
   "license": "MIT",
   "type": "module",
-  "sideEffects": ["**/*.css"],
+  "sideEffects": [
+    "**/*.css"
+  ],
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -13,7 +15,10 @@
     "./styles.css": "./dist/styles.css",
     "./package.json": "./package.json"
   },
-  "files": ["dist", "README.md"],
+  "files": [
+    "dist",
+    "README.md"
+  ],
   "publishConfig": {
     "access": "public"
   },
@@ -22,6 +27,7 @@
     "typecheck": "tsc -b --pretty false"
   },
   "dependencies": {
+    "@tanstack/react-virtual": "3.14.32",
     "@xui/react": "workspace:*"
   },
   "peerDependencies": {
