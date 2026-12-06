@@ -192,3 +192,13 @@ props on `Resizable`.
   `initialLayout`), and the render-counter performance assertion.
 - `tests/package-artifact/packed-install.test.ts`: `@xui/react/resizable` imports
   from the packed tarball without the engine being a peer dependency.
+
+## Implementation note (2026-12-06)
+
+`react-resizable-panels@4.27.1` imports React's `Activity` export, which was
+introduced in React 19.2. Phase 6 therefore pins React/React DOM to `19.2.0`
+(peer range stays `^19.0.0`) and the `next-rsc` fixture to `next@16.5.0`, whose
+vendored React exports `Activity`. Vite fixtures and the packed consumer
+resolve `react-resizable-panels` transitively from `@xui/react`; the engine is
+not a peer dependency. This is a tooling-version adjustment only: the public
+Resizable contract and the single-import-site rule are unchanged.

@@ -85,6 +85,10 @@
       "types": "./dist/number-field/index.d.ts",
       "import": "./dist/number-field/index.js"
     },
+    "./panel": {
+      "types": "./dist/panel/index.d.ts",
+      "import": "./dist/panel/index.js"
+    },
     "./popover": {
       "types": "./dist/popover/index.d.ts",
       "import": "./dist/popover/index.js"
@@ -93,6 +97,10 @@
       "types": "./dist/radio-group/index.d.ts",
       "import": "./dist/radio-group/index.js"
     },
+    "./resizable": {
+      "types": "./dist/resizable/index.d.ts",
+      "import": "./dist/resizable/index.js"
+    },
     "./select": {
       "types": "./dist/select/index.d.ts",
       "import": "./dist/select/index.js"
@@ -100,6 +108,10 @@
     "./switch": {
       "types": "./dist/switch/index.d.ts",
       "import": "./dist/switch/index.js"
+    },
+    "./table": {
+      "types": "./dist/table/index.d.ts",
+      "import": "./dist/table/index.js"
     },
     "./tabs": {
       "types": "./dist/tabs/index.d.ts",
@@ -116,6 +128,10 @@
     "./toggle-group": {
       "types": "./dist/toggle-group/index.d.ts",
       "import": "./dist/toggle-group/index.js"
+    },
+    "./toolbar": {
+      "types": "./dist/toolbar/index.d.ts",
+      "import": "./dist/toolbar/index.js"
     },
     "./tooltip": {
       "types": "./dist/tooltip/index.d.ts",
@@ -140,10 +156,10 @@
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
-    "@types/react": "19.1.8",
-    "@types/react-dom": "19.1.6",
-    "react": "19.1.0",
-    "react-dom": "19.1.0"
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.7",
+    "react": "19.2.0",
+    "react-dom": "19.2.0"
   },
   "dependencies": {
     "@ariakit/react": "0.4.44",
@@ -162,6 +178,8 @@
     "@radix-ui/react-tabs": "1.2.2",
     "@radix-ui/react-toggle": "1.2.2",
     "@radix-ui/react-toggle-group": "1.2.2",
-    "@radix-ui/react-tooltip": "1.4.2"
+    "@radix-ui/react-toolbar": "1.2.2",
+    "@radix-ui/react-tooltip": "1.4.2",
+    "react-resizable-panels": "4.27.1"
   }
 }

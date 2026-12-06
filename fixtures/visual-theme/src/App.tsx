@@ -1,4 +1,5 @@
 import { Phase5Probe } from './Phase5Probe.tsx'
+import { Phase6Probe } from './Phase6Probe.tsx'
 import { WarningProbe } from './WarningProbe.tsx'
 
 const showWarnings =
@@ -9,7 +10,14 @@ export function App() {
   return (
     <div data-xui-theme="trading-dark" data-xui-density="compact" data-testid="theme-scope">
       <h1>XUI visual-theme fixture</h1>
-      {showWarnings ? <WarningProbe /> : <Phase5Probe />}
+      {showWarnings ? (
+        <WarningProbe />
+      ) : (
+        <>
+          <Phase5Probe />
+          <Phase6Probe />
+        </>
+      )}
     </div>
   )
 }

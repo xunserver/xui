@@ -81,15 +81,17 @@ function publicFiles(directory: string): string[] {
 }
 
 describe('Phase 5 public contract', () => {
-  it('exposes the exact sorted subpath map', () => {
+  it('keeps the Phase 5 subpaths as later phases expand the map', () => {
     const pkg = readRepoJson<{ exports: Record<string, unknown> }>('packages/react/package.json')
-    const expected = [
-      '.',
-      ...[...componentSubpaths].sort((a, b) => a.localeCompare(b)).map((name) => `./${name}`),
-      './styles.css',
-      './package.json',
-    ]
-    expect(Object.keys(pkg.exports)).toEqual(expected)
+    expect(Object.keys(pkg.exports)).toEqual(
+      expect.arrayContaining([
+        '.',
+        ...[...componentSubpaths].map((name) => `./${name}`),
+        './styles.css',
+        './package.json',
+      ]),
+    )
+    expect(Object.keys(pkg.exports)).not.toContain('./dist/internal/*')
   })
 
   it('marks every part module as a client module and every namespace index as server-safe', () => {

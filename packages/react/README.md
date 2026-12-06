@@ -535,3 +535,66 @@ Accordion item identity is a string `value`; values must be unique and
 duplicates warn in development. Collapsible has no value identity; its state is
 the boolean `open`.
 
+
+## Desktop foundation
+
+Phase 6 adds `Toolbar`, `Panel`, `Resizable`, and `Table`. Every part is a
+`'use client'` module exported individually; the namespaces are assembled in
+server-safe `index.ts` modules. There are no Workspace APIs, no docking
+manager, and no DataGrid behavior in these components.
+
+### Toolbar
+
+Parts: `Root`, `Item`, `Link`, `Separator`. Classes: `.xui-toolbar`,
+`.xui-toolbar-item`, `.xui-toolbar-link`, `.xui-toolbar-separator`. States:
+`data-orientation`, plus Button's `data-disabled` / `data-loading`. Local
+variables: `--toolbar-bg`, `--toolbar-border`.
+
+`Root` is a named `role="toolbar"` with roving focus. `Item` composes the XUI
+`Button` (`ghost`/`sm` by default), so its visual states and density come from
+the Button contract. `Link` is for navigation-like actions. `Separator`
+defaults to the opposite orientation of the root.
+
+### Panel
+
+Parts: `Root`, `Header`, `Body`. Classes: `.xui-panel`, `.xui-panel-header`,
+`.xui-panel-body`. Local variables: `--panel-bg`, `--panel-border`,
+`--panel-header-bg`.
+
+Panel is a visual surface. Panel does not resize, collapse, dock, drag, or own
+tabs; it also does not load data or steal scroll. `Panel.Body` intentionally
+has no `overflow` declaration (§34).
+
+### Resizable
+
+Parts: `Root`, `Panel`, `Handle`. Classes: `.xui-resizable-root`,
+`.xui-resizable-panel`, `.xui-resizable-handle`. States: `data-orientation`,
+`data-disabled`. Local variables: `--resizable-handle-bg`,
+`--resizable-handle-active-bg`.
+
+Sizes use explicit units only: `"30%"`, `"240px"`, or `"20rem"`. Numeric sizes
+are rejected by the type and by a development-time check. `Panel` requires an
+`id`, which is the persistence identity. `onLayoutChange` is the high-frequency,
+per-pointer-move callback; `onLayoutCommit` fires after a pointer release or a
+keyboard resize settles with `{ isUserInteraction }` for persistence/analytics.
+Persistence itself is application-owned: store the commit record and pass it
+back as `initialLayout`.
+
+Resizable does not dock, detach, or float; it is linear nested splits only.
+Pointer movement changes DOM/CSS geometry without rerendering the application
+subtree, and heavy children observe their own viewport with `ResizeObserver`.
+The resize engine is an implementation detail (LAYOUT-001) and is not a peer
+dependency.
+
+### Table
+
+Parts: `Root`, `Header`, `Body`, `Footer`, `Row`, `Head`, `Cell`, `Caption`.
+Classes: `.xui-table`, `.xui-table-header`, `.xui-table-body`,
+`.xui-table-footer`, `.xui-table-row`, `.xui-table-head`, `.xui-table-cell`,
+`.xui-table-caption`. Local variables: `--table-header-bg`,
+`--table-row-hover-bg`.
+
+Table is native semantic HTML (`table > thead > tr > th`, `tbody > tr > td`).
+Table is not a DataGrid: it has no sorting, filtering, selection, column state,
+virtualization, sticky header, or data props. Horizontal overflow belongs to the
+application's single scroll container; Table never sets `overflow`.

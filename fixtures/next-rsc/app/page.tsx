@@ -1,4 +1,5 @@
-import { AlertDialog, Button, Field, Input, Tabs, VisuallyHidden } from '@xui/react'
+import { AlertDialog, Button, Field, Input, Panel, Table, Tabs, VisuallyHidden } from '@xui/react'
+import { TableRow } from '@xui/react/table'
 import { TabsList } from '@xui/react/tabs'
 import { ComponentProbe } from './ComponentProbe'
 
@@ -16,6 +17,26 @@ export default function Page() {
           </AlertDialog.Header>
         </AlertDialog.Content>
       </AlertDialog.Root>
+      <div data-testid="server-panel">
+        <Panel.Root>
+          <Panel.Header>Server panel</Panel.Header>
+          <Panel.Body>Server panel body</Panel.Body>
+        </Panel.Root>
+      </div>
+      <Table.Root data-testid="server-table">
+        <Table.Header>
+          <TableRow>
+            <Table.Head scope="col">Symbol</Table.Head>
+            <Table.Head scope="col">Qty</Table.Head>
+          </TableRow>
+        </Table.Header>
+        <Table.Body>
+          <TableRow>
+            <Table.Cell>AAPL</Table.Cell>
+            <Table.Cell>10</Table.Cell>
+          </TableRow>
+        </Table.Body>
+      </Table.Root>
       <div data-testid="server-tabs">
         <Tabs.Root defaultValue="overview">
           <TabsList>

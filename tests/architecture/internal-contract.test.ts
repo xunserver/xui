@@ -16,7 +16,13 @@ function walk(dir: string): string[] {
   return out
 }
 
-const enginePackages = ['@radix-ui/', 'react-remove-scroll', '@floating-ui/', '@ariakit/']
+const enginePackages = [
+  '@radix-ui/',
+  'react-remove-scroll',
+  '@floating-ui/',
+  '@ariakit/',
+  'react-resizable-panels',
+]
 const algorithmPatterns = [
   /document\.activeElement/,
   /getBoundingClientRect/,

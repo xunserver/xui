@@ -61,7 +61,10 @@ async function openProbe(
   await page.setViewportSize({ width: 1280, height: 800 })
   const params = new URLSearchParams({ component, theme, density, state })
   await page.goto(`/?${params.toString()}`)
-  await page.getByTestId('phase5-probe').waitFor()
+  await page
+    .locator('[data-testid="phase5-probe"], [data-testid="phase6-probe"]')
+    .first()
+    .waitFor()
 }
 
 test('captures the theme × density grid for every component', async ({ page }, testInfo) => {
@@ -111,5 +114,44 @@ test('captures the tier C contrast pairs', async ({ page }, testInfo) => {
     await capture(page, testInfo, `${component.key}--trading-light--default--open--1280x800`)
     await openProbe(page, component.key, 'company', 'comfortable', component.openProbe)
     await capture(page, testInfo, `${component.key}--company--comfortable--open--1280x800`)
+  }
+})
+
+const PHASE6_COMPONENTS = [
+  { key: 'toolbar', densityApplies: true, extraStates: ['vertical'] },
+  { key: 'panel', densityApplies: true, extraStates: [] as string[] },
+  { key: 'resizable', densityApplies: false, extraStates: ['nested', 'disabled'] },
+  { key: 'table', densityApplies: true, extraStates: [] as string[] },
+]
+
+test('captures the Phase 6 grid and state sweep', async ({ page }, testInfo) => {
+  test.setTimeout(300_000)
+  const project = testInfo.project.name
+  const fixture = FIXTURE_SETTINGS[project]
+  if (fixture !== undefined) {
+    for (const component of PHASE6_COMPONENTS) {
+      await openProbe(page, component.key, fixture.theme, fixture.density, 'default')
+      await capture(
+        page,
+        testInfo,
+        `${component.key}--${fixture.theme}--${fixture.density}--default--1280x800`,
+      )
+    }
+    return
+  }
+  test.skip(project !== 'visual-theme', 'Phase 6 matrix runs on visual-theme')
+  const themes = PROJECT_THEMES['visual-theme'] ?? []
+  for (const component of PHASE6_COMPONENTS) {
+    const densities = component.densityApplies ? DENSITIES : ['compact']
+    for (const theme of themes) {
+      for (const density of densities) {
+        await openProbe(page, component.key, theme, density, 'default')
+        await capture(page, testInfo, `${component.key}--${theme}--${density}--default--1280x800`)
+      }
+    }
+    for (const state of component.extraStates) {
+      await openProbe(page, component.key, 'trading-dark', 'compact', state)
+      await capture(page, testInfo, `${component.key}--trading-dark--compact--${state}--1280x800`)
+    }
   }
 })

@@ -471,3 +471,83 @@ import type {} from '@xui/data-grid/virtual'
 
 // @ts-expect-error -- row selection is string[]
 export const badGridState: DataGridState = { ...gridState, rowSelection: [1] }
+
+import { Panel, Resizable, Table, Toolbar } from '@xui/react'
+import { Table as SubpathTable } from '@xui/react/table'
+
+export const toolbar = (
+  <Toolbar.Root aria-label="Actions">
+    <Toolbar.Item>Save</Toolbar.Item>
+    <Toolbar.Item loading>Loading</Toolbar.Item>
+    <Toolbar.Separator />
+    <Toolbar.Link href="#help">Help</Toolbar.Link>
+  </Toolbar.Root>
+)
+
+export const panel = (
+  <Panel.Root>
+    <Panel.Header>Positions</Panel.Header>
+    <Panel.Body>Body</Panel.Body>
+  </Panel.Root>
+)
+
+export const resizable = (
+  <Resizable.Root
+    orientation="horizontal"
+    initialLayout={{ sidebar: '24%', main: '76%' }}
+    onLayoutChange={(layout) => void layout}
+    onLayoutCommit={(layout, detail) => void [layout, detail.isUserInteraction]}
+  >
+    <Resizable.Panel
+      id="sidebar"
+      initialSize="24%"
+      minimum="200px"
+      maximum="40%"
+      allowCollapse
+      collapsed="0%"
+    >
+      <Panel.Root>
+        <Panel.Body>Sidebar</Panel.Body>
+      </Panel.Root>
+    </Resizable.Panel>
+    <Resizable.Handle aria-label="Resize sidebar" />
+    <Resizable.Panel id="main">
+      <Panel.Root>
+        <Panel.Body>Main</Panel.Body>
+      </Panel.Root>
+    </Resizable.Panel>
+  </Resizable.Root>
+)
+
+export const table = (
+  <Table.Root>
+    <Table.Caption>Positions</Table.Caption>
+    <Table.Header>
+      <Table.Row>
+        <Table.Head scope="col">Symbol</Table.Head>
+      </Table.Row>
+    </Table.Header>
+    <Table.Body>
+      <Table.Row>
+        <Table.Cell>AAPL</Table.Cell>
+      </Table.Row>
+    </Table.Body>
+    <Table.Footer>
+      <Table.Row>
+        <Table.Cell>Total</Table.Cell>
+      </Table.Row>
+    </Table.Footer>
+  </Table.Root>
+)
+export const subpathTable = <SubpathTable.Root />
+
+// @ts-expect-error Resizable.Panel requires an id
+export const missingPanelId = <Resizable.Panel initialSize="30%" />
+// @ts-expect-error numeric sizes are rejected
+export const numericSize = <Resizable.Panel id="a" initialSize={100} />
+// @ts-expect-error Panel is not resizable
+export const panelResizable = <Panel.Root resizable />
+// @ts-expect-error Table does not own data
+export const tableData = <Table.Root data={[]} />
+// @ts-expect-error Toolbar does not expose loop
+export const toolbarLoop = <Toolbar.Root aria-label="x" loop />
