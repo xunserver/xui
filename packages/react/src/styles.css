@@ -187,4 +187,49 @@
   .xui-field[data-disabled] .xui-field-label {
     color: var(--xui-muted-foreground);
   }
+
+  .xui-popover-content {
+    --popover-bg: var(--xui-surface-raised);
+    --popover-border: var(--xui-border);
+
+    z-index: 50;
+    min-width: 10rem;
+    padding: var(--xui-space-3);
+    border: 1px solid var(--popover-border);
+    border-radius: var(--xui-radius-overlay);
+    background-color: var(--popover-bg);
+    color: var(--xui-foreground);
+    box-shadow: var(--xui-shadow-floating);
+    font-family: var(--xui-font-sans);
+    font-size: var(--xui-font-size-md);
+    outline: none;
+  }
+
+  .xui-popover-content:focus-visible {
+    outline: 2px solid var(--xui-focus-ring);
+    outline-offset: 2px;
+  }
+
+  .xui-popover-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: var(--xui-control-height-sm);
+    padding-inline: var(--xui-space-2);
+    border: 1px solid transparent;
+    border-radius: var(--xui-radius-control);
+    background-color: transparent;
+    color: var(--xui-foreground);
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .xui-popover-close:hover {
+    background-color: var(--xui-muted);
+  }
+
+  .xui-popover-close:focus-visible {
+    outline: 2px solid var(--xui-focus-ring);
+    outline-offset: 2px;
+  }
 }

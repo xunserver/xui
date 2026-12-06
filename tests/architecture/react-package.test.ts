@@ -48,6 +48,10 @@ describe('@xui/react', () => {
       types: './dist/input/index.d.ts',
       import: './dist/input/index.js',
     })
+    expect(pkg.exports['./popover']).toEqual({
+      types: './dist/popover/index.d.ts',
+      import: './dist/popover/index.js',
+    })
     expect(pkg.exports['./dist/internal/*']).toBeUndefined()
     expect(pkg.files).toEqual(expect.arrayContaining(['dist', 'README.md']))
   })

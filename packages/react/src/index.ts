@@ -7,4 +7,13 @@ export {
   type FieldRootProps,
 } from './field/index.js'
 export { Input, type InputProps } from './input/index.js'
+export {
+  Popover,
+  type PopoverAlign,
+  type PopoverCloseProps,
+  type PopoverContentProps,
+  type PopoverRootProps,
+  type PopoverSide,
+  type PopoverTriggerProps,
+} from './popover/index.js'
 export { VisuallyHidden, type VisuallyHiddenProps } from './visually-hidden/visually-hidden.js'

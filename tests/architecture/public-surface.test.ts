@@ -7,14 +7,13 @@ function publicDeclarationClosure(entry: string): string[] {
   const seen = new Set<string>()
   const sources: string[] = []
   const visit = (file: string) => {
-    if (seen.has(file) || !existsSync(file)) return
+    if (!file.endsWith('.d.ts') || seen.has(file) || !existsSync(file)) return
     seen.add(file)
     const source = readFileSync(file, 'utf8')
     sources.push(source)
     for (const match of source.matchAll(/from ['"](\.[^'"]+)['"]/g)) {
       const specifier = match[1]!
       const candidate = path.resolve(path.dirname(file), specifier)
-      visit(candidate)
       visit(candidate.replace(/\.js$/, '.d.ts'))
     }
   }
@@ -29,6 +28,7 @@ describe('@xui/react public surface', () => {
     expect(source).toContain('Button')
     expect(source).toContain('Field')
     expect(source).toContain('Input')
+    expect(source).toContain('Popover')
     expect(source).not.toMatch(/\basChild\b/)
     expect(source).not.toMatch(/\bcomponent\s*:/)
     expect(source).not.toMatch(/\bas\s*:/)
@@ -59,6 +59,7 @@ describe('@xui/react public surface', () => {
     expect(css).toContain('.xui-button')
     expect(css).toContain('.xui-input')
     expect(css).toContain('.xui-field')
+    expect(css).toContain('.xui-popover-content')
     expect(css).not.toMatch(/--radix-/)
   })
 
@@ -69,6 +70,7 @@ describe('@xui/react public surface', () => {
       './button',
       './field',
       './input',
+      './popover',
       './styles.css',
       './package.json',
     ])
