@@ -36,7 +36,10 @@ describe('@xui/react', () => {
     const rootExport = pkg.exports['.']
     expect(typeof rootExport === 'object' && rootExport.require).toBeFalsy()
     expect(pkg.exports['./styles.css']).toBe('./dist/styles.css')
-    expect(pkg.exports['./button']).toBeUndefined()
+    expect(pkg.exports['./button']).toEqual({
+      types: './dist/button/index.d.ts',
+      import: './dist/button/index.js',
+    })
     expect(pkg.exports['./dist/internal/*']).toBeUndefined()
     expect(pkg.files).toEqual(expect.arrayContaining(['dist', 'README.md']))
   })
