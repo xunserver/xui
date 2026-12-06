@@ -1,1 +1,20 @@
-/* Precompiled component CSS. Structural rules land with the first components. */
+/*
+ * XUI core CSS.
+ *
+ * The first @layer statement in the application's CSS entry establishes the
+ * global layer order. Applications must import an XUI stylesheet before
+ * Tailwind so XUI layers are registered before Tailwind's utilities layer.
+ * Component structural rules land with the components that own them.
+ */
+@layer xui.tokens, xui.base, xui.components;
+
+@layer xui.components {
+  /*
+   * Layer-precedence probe. It is intentionally the only rule until Phase 3:
+   * the browser test proves a Tailwind utility in the utilities layer wins
+   * over this component-layer default.
+   */
+  .xui-layer-probe {
+    color: rgb(255 0 0);
+  }
+}
