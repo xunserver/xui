@@ -1,2 +1,3 @@
-@import "./company-theme.css";
+@import "@xui/theme/tokens.css";
 @import "@xui/react/styles.css";
+@import "./company-theme.css";

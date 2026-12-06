@@ -2,3 +2,4 @@
 @import "@xui/theme/trading-light.css";
 @import "@xui/react/styles.css";
 @import "tailwindcss";
+@import "@xui/tailwind";
