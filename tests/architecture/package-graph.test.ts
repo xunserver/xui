@@ -1,4 +1,4 @@
-import { existsSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { readRepoJson, repoRoot } from './helpers.ts'
@@ -56,5 +56,15 @@ describe('package graph', () => {
     expect(tw.peerDependencies?.tailwindcss).toBe('^4.0.0')
     expect(tw.exports['.']).toBe('./src/index.css')
     expect(tw.exports['./index.css']).toBe('./src/index.css')
+  })
+
+  it('publishes exactly the four XUI packages', () => {
+    const published = ['@xui/data-grid', '@xui/react', '@xui/tailwind', '@xui/theme']
+    const names = readdirSync(path.join(repoRoot(), 'packages'))
+      .map((dir) => path.join(repoRoot(), 'packages', dir, 'package.json'))
+      .filter((file) => existsSync(file))
+      .map((file) => (JSON.parse(readFileSync(file, 'utf8')) as { name: string }).name)
+      .sort()
+    expect(names).toEqual(published)
   })
 })

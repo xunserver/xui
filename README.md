@@ -35,9 +35,13 @@ pnpm test:browser
 
 `pnpm verify` builds unbundled ESM, typechecks, runs contract tests, and dry-run packs public packages.
 
-Phase 1 ships the CSS design foundation only: `@xui/theme` semantic tokens,
+Phase 1 ships the CSS design foundation: `@xui/theme` semantic tokens,
 trading-dark / trading-light scoping, three densities, and the optional
-`@xui/tailwind` bridge. No React components exist yet.
+`@xui/tailwind` bridge. Phase 2 adds the unpublished internal infrastructure
+inside `@xui/react` (composition, merge helpers, controlled state, allowed
+context topics, and overlay adapters over one replaceable behavior engine) and
+publishes only `VisuallyHidden`. Button, Input, Field, Popover, and Dialog start
+in Phase 3.
 
 Consumer fixtures live in `fixtures/`:
 

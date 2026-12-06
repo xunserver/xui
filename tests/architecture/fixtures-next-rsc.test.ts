@@ -21,6 +21,8 @@ describe('next-rsc fixture', () => {
     const page = readRepoText('fixtures/next-rsc/app/page.tsx')
     expect(page).not.toContain('use client')
     expect(page).toContain("from '@xui/react'")
+    expect(page).toContain('VisuallyHidden')
+    expect(page).toContain('Server-rendered screen reader text')
     expect(page).toContain('XUI next-rsc fixture')
     const layout = readRepoText('fixtures/next-rsc/app/layout.tsx')
     expect(layout).toContain('data-xui-theme="trading-dark"')

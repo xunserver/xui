@@ -4,7 +4,9 @@
   "description": "XUI React components.",
   "license": "MIT",
   "type": "module",
-  "sideEffects": ["**/*.css"],
+  "sideEffects": [
+    "**/*.css"
+  ],
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -13,7 +15,10 @@
     "./styles.css": "./dist/styles.css",
     "./package.json": "./package.json"
   },
-  "files": ["dist", "README.md"],
+  "files": [
+    "dist",
+    "README.md"
+  ],
   "publishConfig": {
     "access": "public"
   },
@@ -30,5 +35,16 @@
     "@types/react-dom": "19.1.6",
     "react": "19.1.0",
     "react-dom": "19.1.0"
+  },
+  "dependencies": {
+    "@radix-ui/react-dialog": "1.3.2",
+    "@radix-ui/react-direction": "1.2.1",
+    "@radix-ui/react-dismissable-layer": "1.2.2",
+    "@radix-ui/react-focus-scope": "1.3.2",
+    "@radix-ui/react-popover": "1.3.2",
+    "@radix-ui/react-popper": "1.4.1",
+    "@radix-ui/react-portal": "1.2.1",
+    "@radix-ui/react-presence": "1.1.12",
+    "react-remove-scroll": "2.7.2"
   }
 }

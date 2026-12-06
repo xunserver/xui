@@ -11,12 +11,25 @@
 
 @layer xui.components {
   /*
-   * Layer-precedence probe. It is intentionally the only rule until Phase 3:
-   * the browser test proves Tailwind preflight no longer resets its padding
-   * and that a utility in the utilities layer wins over this color default.
+   * Layer-precedence probe. The browser test proves Tailwind preflight no
+   * longer resets its padding and that a utility in the utilities layer wins
+   * over this color default.
    */
   .xui-layer-probe {
     color: rgb(255 0 0);
     padding: 13px;
+  }
+
+  .xui-visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border-width: 0;
   }
 }

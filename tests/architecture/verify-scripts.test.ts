@@ -4,13 +4,16 @@ import { readRepoJson } from './helpers.ts'
 type RootPackage = { scripts: Record<string, string> }
 
 describe('verify scripts', () => {
-  it('builds, typechecks, tests, and dry-run packs', () => {
+  it('builds, typechecks, tests, consumer-typechecks, and dry-run packs', () => {
     const pkg = readRepoJson<RootPackage>('package.json')
     expect(pkg.scripts['pack:check']).toBe(
       'pnpm build && pnpm --filter "./packages/**" exec npm pack --dry-run',
     )
+    expect(pkg.scripts['typecheck:consumer']).toBe(
+      'tsc -p tests/consumer/tsconfig.json --pretty false',
+    )
     expect(pkg.scripts.verify).toBe(
-      'pnpm build && pnpm typecheck && pnpm test && pnpm pack:check',
+      'pnpm build && pnpm typecheck && pnpm test && pnpm typecheck:consumer && pnpm pack:check',
     )
   })
 })

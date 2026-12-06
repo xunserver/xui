@@ -10,10 +10,11 @@
   "scripts": {
     "build": "tsc -b --pretty false && node scripts/copy-css.mjs",
     "typecheck": "tsc -b --pretty false",
+    "typecheck:consumer": "tsc -p tests/consumer/tsconfig.json --pretty false",
     "test": "vitest run",
     "test:browser": "pnpm --filter \"./fixtures/**\" run build && playwright test",
     "pack:check": "pnpm build && pnpm --filter \"./packages/**\" exec npm pack --dry-run",
-    "verify": "pnpm build && pnpm typecheck && pnpm test && pnpm pack:check",
+    "verify": "pnpm build && pnpm typecheck && pnpm test && pnpm typecheck:consumer && pnpm pack:check",
     "changeset": "changeset"
   },
   "devDependencies": {
@@ -22,6 +23,8 @@
     "@types/node": "22.20.3",
     "@types/react": "19.1.8",
     "@types/react-dom": "19.1.6",
+    "@xui/react": "workspace:*",
+    "jsdom": "31.0.1",
     "react": "19.1.0",
     "react-dom": "19.1.0",
     "typescript": "5.9.2",
