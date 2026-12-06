@@ -4,9 +4,11 @@ import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { DataGrid } from '../../packages/data-grid/src/data-grid.tsx'
 import type {
+  DataGridCellKey,
   DataGridColumn,
   DataGridHandle,
   DataGridProps,
+  DataGridRealtimeStore,
   DataGridState,
 } from '../../packages/data-grid/src/types.ts'
 
@@ -68,6 +70,50 @@ function cell(container: HTMLElement, rowId: string, columnId: string) {
   return container.querySelector<HTMLElement>(
     `[role="gridcell"][data-row-id="${rowId}"][data-column-id="${columnId}"]`,
   )
+}
+
+function keyId(key: DataGridCellKey): string {
+  return `${key.rowId}:${key.columnId}`
+}
+
+function createRealtimeStore() {
+  const values = new Map<string, unknown>()
+  const listeners = new Map<string, Set<() => void>>()
+
+  const store: DataGridRealtimeStore = {
+    subscribe(key, listener) {
+      const id = keyId(key)
+      let set = listeners.get(id)
+      if (set === undefined) {
+        set = new Set()
+        listeners.set(id, set)
+      }
+      set.add(listener)
+      return () => {
+        set?.delete(listener)
+      }
+    },
+    getSnapshot(key) {
+      return values.get(keyId(key))
+    },
+  }
+
+  return {
+    store,
+    set(rowId: string, columnId: string, value: unknown) {
+      const id = `${rowId}:${columnId}`
+      values.set(id, value)
+      const set = listeners.get(id)
+      if (set === undefined) return
+      for (const listener of [...set]) listener()
+    },
+    subscriptions(): string[] {
+      return [...listeners.entries()]
+        .filter(([, set]) => set.size > 0)
+        .map(([id]) => id)
+        .sort()
+    },
+  }
 }
 
 describe('DataGrid rendering', () => {
@@ -417,6 +463,105 @@ describe('DataGrid keyboard navigation and handle', () => {
 
     act(() => ref.current?.scrollToIndex(999))
     expect(ref.current?.getState().sorting).toEqual([])
+
+    view.unmount()
+  })
+})
+
+describe('DataGrid realtime cells', () => {
+  it('subscribes each mounted cell to its own row and column key', () => {
+    const source = createRealtimeStore()
+    const view = renderGrid({
+      rows: rows.slice(0, 3),
+      realtime: { store: source.store, columnIds: ['price'] },
+    })
+
+    expect(source.subscriptions()).toEqual([
+      'row-0:price',
+      'row-1:price',
+      'row-2:price',
+    ])
+
+    view.unmount()
+    expect(source.subscriptions()).toEqual([])
+  })
+
+  it('publishes the latest value once per frame', async () => {
+    const source = createRealtimeStore()
+    const view = renderGrid({
+      rows: rows.slice(0, 3),
+      realtime: { store: source.store, columnIds: ['price'] },
+    })
+
+    expect(cell(view.container, 'row-0', 'price')?.textContent).toBe('100')
+
+    await act(async () => {
+      source.set('row-0', 'price', 111)
+      source.set('row-0', 'price', 222)
+      await new Promise((resolve) => setTimeout(resolve, 20))
+    })
+
+    expect(cell(view.container, 'row-0', 'price')?.textContent).toBe('222')
+
+    view.unmount()
+  })
+
+  it('pauses visual updates while inactive and catches up on reactivation', async () => {
+    const source = createRealtimeStore()
+    const view = renderGrid({
+      rows: rows.slice(0, 3),
+      realtime: { store: source.store, columnIds: ['price'] },
+      active: false,
+    })
+
+    expect(source.subscriptions()).toEqual([
+      'row-0:price',
+      'row-1:price',
+      'row-2:price',
+    ])
+    expect(cell(view.container, 'row-0', 'price')?.textContent).toBe('100')
+
+    await act(async () => {
+      source.set('row-0', 'price', 333)
+      await new Promise((resolve) => setTimeout(resolve, 20))
+    })
+
+    expect(cell(view.container, 'row-0', 'price')?.textContent).toBe('100')
+    expect(source.subscriptions()).toHaveLength(3)
+
+    view.rerender({ active: true })
+    await act(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 20))
+    })
+
+    expect(cell(view.container, 'row-0', 'price')?.textContent).toBe('333')
+    expect(source.subscriptions()).toHaveLength(3)
+
+    view.unmount()
+  })
+
+  it('respects realtime.active independently of the prop', async () => {
+    const source = createRealtimeStore()
+    const view = renderGrid({
+      rows: rows.slice(0, 2),
+      realtime: { store: source.store, columnIds: ['price'], active: false },
+    })
+
+    await act(async () => {
+      source.set('row-0', 'price', 444)
+      await new Promise((resolve) => setTimeout(resolve, 20))
+    })
+
+    expect(cell(view.container, 'row-0', 'price')?.textContent).toBe('100')
+
+    view.rerender({
+      realtime: { store: source.store, columnIds: ['price'], active: true },
+    })
+    await act(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 20))
+    })
+
+    expect(cell(view.container, 'row-0', 'price')?.textContent).toBe('444')
 
     view.unmount()
   })

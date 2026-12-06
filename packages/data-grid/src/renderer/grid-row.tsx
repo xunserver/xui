@@ -1,5 +1,6 @@
 import type { MouseEvent, ReactNode } from 'react'
 import type { ResolvedColumns } from '../model/columns.js'
+import type { GridFrameScheduler } from '../realtime/frame-scheduler.js'
 import { gridRowStyle } from './cell-style.js'
 import { GridCell } from './grid-cell.js'
 
@@ -14,6 +15,8 @@ export interface GridRowProps<T> {
   readonly selectionEnabled: boolean
   readonly focusedRowId: string | undefined
   readonly focusedColumnId: string | undefined
+  readonly scheduler: GridFrameScheduler | null
+  readonly realtimeColumnIds: ReadonlySet<string> | null
   readonly getRowLabel: ((row: T) => string) | undefined
   readonly onFocusCell: (rowId: string, columnId: string) => void
   readonly onSelectRow: (rowId: string) => void
@@ -37,6 +40,8 @@ export function GridRow<T>(props: GridRowProps<T>): ReactNode {
     selectionEnabled,
     focusedRowId,
     focusedColumnId,
+    scheduler,
+    realtimeColumnIds,
     getRowLabel,
     onFocusCell,
     onSelectRow,
@@ -72,7 +77,8 @@ export function GridRow<T>(props: GridRowProps<T>): ReactNode {
             columnIndex={columnIndex}
             focused={rowIsFocused && columnIsFocused}
             tabbable={rowIsFocused && columnIsFocused}
-            realtimeValue={undefined}
+            scheduler={scheduler}
+            realtimeColumnIds={realtimeColumnIds}
             onFocus={() => onFocusCell(rowId, column.id)}
           />
         )

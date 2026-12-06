@@ -128,6 +128,9 @@ importers:
 
   fixtures/vite-react:
     dependencies:
+      '@xui/data-grid':
+        specifier: workspace:*
+        version: link:../../packages/data-grid
       '@xui/react':
         specifier: workspace:*
         version: link:../../packages/react

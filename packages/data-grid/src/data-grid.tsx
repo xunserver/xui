@@ -29,6 +29,8 @@ import { toggleRowSelection } from './model/selection.js'
 import { nextSorting, sortRows } from './model/sorting.js'
 import { nextGridCell } from './interaction/keyboard.js'
 import { clampColumnWidth } from './interaction/resize.js'
+import { GridFrameScheduler } from './realtime/frame-scheduler.js'
+import { useDocumentActive } from './realtime/use-document-active.js'
 import { GridHeader } from './renderer/grid-header.js'
 import { GridRow } from './renderer/grid-row.js'
 import type {
@@ -78,6 +80,8 @@ function DataGridInner<T>(
     defaultState,
     onStateChange,
     onRowActivate,
+    realtime,
+    active = true,
     emptyMessage,
     getRowLabel,
     className,
@@ -124,6 +128,24 @@ function DataGridInner<T>(
   const selectionSet = useMemo(
     () => new Set<DataGridRowId>(gridState.rowSelection),
     [gridState.rowSelection],
+  )
+
+  const realtimeStore = realtime?.store
+  const scheduler = useMemo(
+    () => (realtimeStore === undefined ? null : new GridFrameScheduler(realtimeStore)),
+    [realtimeStore],
+  )
+  const documentActive = useDocumentActive()
+  const realtimeActive = active && (realtime?.active ?? true) && documentActive
+  useEffect(() => {
+    scheduler?.setActive(realtimeActive)
+  }, [scheduler, realtimeActive])
+  const realtimeColumnIds = useMemo(
+    () =>
+      realtime === undefined || realtime.columnIds === undefined
+        ? null
+        : new Set(realtime.columnIds),
+    [realtime],
   )
 
   const scrollRef = useRef<HTMLDivElement>(null)
@@ -561,6 +583,8 @@ function DataGridInner<T>(
                   selectionEnabled={selectionMode !== 'none'}
                   focusedRowId={activeFocused?.rowId}
                   focusedColumnId={activeFocused?.columnId}
+                  scheduler={scheduler}
+                  realtimeColumnIds={realtimeColumnIds}
                   getRowLabel={getRowLabel}
                   onFocusCell={handleCellFocus}
                   onSelectRow={toggleRow}

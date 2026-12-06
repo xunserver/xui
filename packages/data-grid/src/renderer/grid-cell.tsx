@@ -1,6 +1,8 @@
 import { isValidElement, type ReactNode } from 'react'
 import type { ResolvedColumn } from '../model/columns.js'
 import { getColumnValue } from '../model/values.js'
+import type { GridFrameScheduler } from '../realtime/frame-scheduler.js'
+import { useCellSnapshot } from '../realtime/use-cell-snapshot.js'
 import type { DataGridColumn } from '../types.js'
 import { gridCellStyle } from './cell-style.js'
 
@@ -12,7 +14,8 @@ export interface GridCellProps<T> {
   readonly columnIndex: number
   readonly focused: boolean
   readonly tabbable: boolean
-  readonly realtimeValue: unknown
+  readonly scheduler: GridFrameScheduler | null
+  readonly realtimeColumnIds: ReadonlySet<string> | null
   readonly onFocus: () => void
 }
 
@@ -39,11 +42,18 @@ export function GridCell<T>(props: GridCellProps<T>): ReactNode {
     columnIndex,
     focused,
     tabbable,
-    realtimeValue,
+    scheduler,
+    realtimeColumnIds,
     onFocus,
   } = props
   const source: DataGridColumn<T> = column.column
   const value = getColumnValue(row, source)
+  const realtimeEnabled =
+    scheduler !== null &&
+    (realtimeColumnIds === null || realtimeColumnIds.has(column.id))
+  const realtimeValue = useCellSnapshot(scheduler, rowId, column.id, realtimeEnabled)
+  const displayValue =
+    realtimeEnabled && realtimeValue !== undefined ? realtimeValue : value
   const content =
     source.cell !== undefined
       ? source.cell({
@@ -55,9 +65,7 @@ export function GridCell<T>(props: GridCellProps<T>): ReactNode {
           value,
           realtimeValue,
         })
-      : source.accessor === undefined && realtimeValue !== undefined
-        ? renderValue(realtimeValue)
-        : renderValue(value)
+      : renderValue(displayValue)
 
   return (
     <div
