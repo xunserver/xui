@@ -1395,13 +1395,13 @@ import { expect, test } from '@playwright/test'
 const expected = {
   'vite-react': {
     background: '#0b0f14',
-    foreground: '#e6edf3',
+    foreground: '#eef2f6',
     controlHeightMd: '1.75rem',
     colorScheme: 'dark',
   },
   'no-tailwind': {
     background: '#0b0f14',
-    foreground: '#e6edf3',
+    foreground: '#eef2f6',
     controlHeightMd: '1.75rem',
     colorScheme: 'dark',
   },
@@ -1413,7 +1413,7 @@ const expected = {
   },
   'next-rsc': {
     background: '#0b0f14',
-    foreground: '#e6edf3',
+    foreground: '#eef2f6',
     controlHeightMd: '1.75rem',
     colorScheme: 'dark',
   },
@@ -1467,7 +1467,7 @@ test('Tailwind bridge utilities override the XUI component layer', async ({ page
 
   // `.xui-layer-probe` sets red in @layer xui.components. The Tailwind
   // utilities layer must win with the semantic foreground and surface.
-  expect(probe.color).toBe('rgb(230, 237, 243)')
+  expect(probe.color).toBe('rgb(238, 242, 246)')
   expect(probe.backgroundColor).toBe('rgb(17, 24, 32)')
 })
 
