@@ -48,8 +48,8 @@ describe('Phase 9 package contract', () => {
     expect(Object.keys(pkg.exports)).toEqual(['.', './styles.css', './package.json'])
     expect(pkg.dependencies?.['@xui/react']).toBe('workspace:*')
     expect(pkg.dependencies?.['@tanstack/react-virtual']).toBe('3.14.32')
-    expect(pkg.peerDependencies?.react).toBe('^19.0.0')
-    expect(pkg.peerDependencies?.['react-dom']).toBe('^19.0.0')
+    expect(pkg.peerDependencies?.react).toBe('^19.2.0')
+    expect(pkg.peerDependencies?.['react-dom']).toBe('^19.2.0')
   })
 
   it('exports only DataGrid and its public types from the source barrel', () => {

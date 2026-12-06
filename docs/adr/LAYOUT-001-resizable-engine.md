@@ -197,7 +197,7 @@ props on `Resizable`.
 
 `react-resizable-panels@4.27.1` imports React's `Activity` export, which was
 introduced in React 19.2. Phase 6 therefore pins React/React DOM to `19.2.0`
-(peer range stays `^19.0.0`) and the `next-rsc` fixture to `next@16.5.0`, whose
+(peer range tightened to `^19.2.0`) and the `next-rsc` fixture to `next@16.5.0`, whose
 vendored React exports `Activity`. Vite fixtures and the packed consumer
 resolve `react-resizable-panels` transitively from `@xui/react`; the engine is
 not a peer dependency. This is a tooling-version adjustment only: the public
