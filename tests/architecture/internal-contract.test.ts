@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import path from 'node:path'
+import { pathToFileURL } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import { repoRoot, readRepoText } from './helpers.ts'
 
@@ -10,7 +11,7 @@ function walk(dir: string): string[] {
   for (const name of readdirSync(dir)) {
     const full = path.join(dir, name)
     if (statSync(full).isDirectory()) out.push(...walk(full))
-    else if (/\.(ts|tsx)$/.test(name)) out.push(full)
+    else if (/\.(ts|tsx|js)$/.test(name)) out.push(full)
   }
   return out
 }
@@ -70,6 +71,15 @@ describe('internal engine boundary', () => {
       const source = readFileSync(file, 'utf8')
       expect(source).not.toMatch(/--xui-/)
       expect(source).not.toMatch(/\btokens?\b/i)
+    }
+  })
+
+  it('imports every built internal module without browser globals at module top level', async () => {
+    const distRoot = path.join(repoRoot(), 'packages/react/dist/internal')
+    const modules = walk(distRoot).filter((file) => file.endsWith('.js'))
+    expect(modules.length).toBeGreaterThan(0)
+    for (const file of modules) {
+      await import(pathToFileURL(file).href)
     }
   })
 })
