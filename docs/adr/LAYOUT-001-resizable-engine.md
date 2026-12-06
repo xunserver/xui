@@ -1,6 +1,6 @@
 # LAYOUT-001: Resizable engine and size contract
 
-- **Status:** Proposed (Phase 6, reviewed together with the Phase 6 implementation plan)
+- **Status:** Accepted (Phase 6)
 - **Date:** 2026-12-06
 - **Phase:** 6 (Desktop Foundation)
 - **Spec:** `docs/architecture.md` §§29–34, 53, 56, 58; Phase 6 scope.
@@ -23,9 +23,28 @@ algorithm.
 
 ## Decision
 
-Use `react-resizable-panels@4.27.1` as the resize engine, imported only by
-`packages/react/src/internal/engine/adapter.ts` and wrapped by
-`packages/react/src/internal/layout/resizable.tsx`.
+Use `react-resizable-panels@4.27.1` as the resize engine. The package is
+referenced by exactly one file, `packages/react/src/internal/engine/adapter.ts`;
+`packages/react/src/internal/layout/resizable.tsx` imports only from that
+adapter and never from the package.
+
+Ratified on 2026-12-06:
+
+- The engine stays behind the single adapter file. A second import site is a
+  contract violation.
+- No engine parameter is forwarded through a public prop. The forbidden list
+  (`defaultLayout`, `defaultSize`, `minSize`, `maxSize`, `collapsedSize`,
+  `collapsible`, `collapsedThreshold`, `onLayoutChanged`, `panelRef`, `groupRef`,
+  `elementRef`, `resizePreviewMode`, `snapBehavior`, `snapSizes`,
+  `groupResizeBehavior`) is enforced by public prop-key tests.
+- Keyboard resize, size constraints, nesting, collapse, and persistence
+  behavior must have explicit tests (unit and browser). Persistence stays
+  application-owned; the test proves the round-trip through
+  `onLayoutCommit` → `initialLayout`.
+- If this exact version proves incompatible with React 19 at implementation
+  time, the implementation may pin a newer compatible release and record the
+  version and reason in this ADR. A version change must not widen the public
+  contract or add a second import site.
 
 The v4 export surface used by XUI is:
 
@@ -157,6 +176,9 @@ props on `Resizable`.
   controlled mode would need an ADR and a performance budget.
 - Engine versions are exact-pinned so behavior changes arrive through an explicit
   XUI change.
+- Phase 6 acceptance uses screenshot evidence plus a written visual conclusion,
+  not committed pixel baselines. Pixel baselines are established in Phase 8;
+  the Phase 6 report must list the absence of a baseline as a residual risk.
 
 ## Enforcement
 
@@ -166,7 +188,7 @@ props on `Resizable`.
 - `tests/components/resizable.test.tsx`: size normalization, layout record
   mapping, dev error for numeric sizes.
 - `tests/browser/phase-6.spec.ts`: pointer drag, keyboard resize, collapse,
-  `onLayoutChange` vs `onLayoutCommit`, nested split, render-counter performance
-  assertion.
+  constraints, nested split, persistence round-trip (`onLayoutCommit` payload →
+  `initialLayout`), and the render-counter performance assertion.
 - `tests/package-artifact/packed-install.test.ts`: `@xui/react/resizable` imports
   from the packed tarball without the engine being a peer dependency.

@@ -44,6 +44,7 @@ Copied from `docs/architecture.md` and the Phase 6 scope. Every task implicitly 
 - ARCH-019: Accessibility is default behavior, not an optional feature flag.
 - ARCH-020: After Architecture Freeze, implementation evidence takes priority over speculative architecture expansion.
 - Implement exactly four public components: `Toolbar`, `Panel`, `Resizable`, `Table`. Do not add `DataGrid`, `Workspace`, `WorkspaceTabs`, `DockManager`, `FloatingWindow`, `Popout`, `Box`, `Stack`, `Flex`, or `Spacer`.
+- Start only after Phase 5 is merged to `main`; branch from the latest `main`. Phase 6 composes Tabs in the desktop shell fixture and must not fork or pre-empt Phase 5's contract.
 - Public props are XUI's own names. Resizable must not expose `defaultLayout`, `defaultSize`, `minSize`, `maxSize`, `collapsedSize`, `collapsible`, `collapsedThreshold`, `onLayoutChanged`, `panelRef`, `groupRef`, `resizePreviewMode`, `snapBehavior`, `snapSizes`, `groupResizeBehavior`, or `elementRef` (B1). Toolbar must not expose `loop`, `asChild`, or `dir`.
 - Do not leak engine packages, types, layout arrays, group refs, panel size objects, CSS variables, or data attributes into public `.d.ts`, documented CSS, or public props.
 - Compound namespaces are assembled in a server-safe `index.ts`; every part module is `'use client'` and every part is also exported individually (M1). The root barrel stays server-safe.
@@ -257,6 +258,8 @@ Same runner, naming, locations, modes, determinism, maintenance, and gate rule a
 - Naming `{component}--{theme}--{density}--{state}--{viewport}.png`.
 - Committed baselines in `tests/visual/__screenshots__/<project>/` from Phase 8.
 - Phase 6 evidence in `test-results/**/visual-evidence/` uploaded as the `visual-evidence` artifact and attached to the phase item/PR.
+- **No pixel baselines in Phase 6:** evidence PNGs plus a written per-component conclusion are the acceptance artifact. Phase 6 does not commit or compare pixel baselines; the PR must list "no committed pixel baseline yet" as a residual risk. Phase 8 establishes and commits the baselines.
+- The screenshots must cover the full state matrix and the 3 themes × 3 densities (or the documented N/A).
 - No screenshot evidence or written conclusion means Phase 6 does not pass.
 
 ---
@@ -511,7 +514,7 @@ No hover/focus/disabled/loading/invalid states exist on Panel. Density affects h
 - Modify: `packages/react/src/internal/engine/adapter.ts`, `internal/layout/index.ts`
 - Modify shared files
 - Create: `tests/components/resizable.test.tsx`
-- ADR: `docs/adr/LAYOUT-001-resizable-engine.md` (already in this PR)
+- ADR: `docs/adr/LAYOUT-001-resizable-engine.md` (Accepted)
 
 **Public prop keys:**
 
@@ -1005,7 +1008,7 @@ gh pr create --base main --head xui/phase-6-desktop-foundation \
   --body "<DoD checklist with evidence, commands, resize performance result, visual conclusions, ADR link, deferred items>"
 ```
 
-The PR body must include the scope's Definition-of-Done checklist (each line tied to a test/command), the resize performance evidence (render count, callback counts, geometry change), the visual conclusions, the `LAYOUT-001` link, the commands run with results, and the deferred list. It must end with:
+The PR body must include the scope's Definition-of-Done checklist (each line tied to a test/command), the resize performance evidence (render count, callback counts, geometry change), the persistence round-trip, the visual conclusions, the "no committed pixel baseline yet" residual risk, the `LAYOUT-001` link, the commands run with results, and the deferred list. It must end with:
 
 ```text
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
@@ -1031,7 +1034,7 @@ The PR body must include the scope's Definition-of-Done checklist (each line tie
 | Disabled and loading behavior is tested | Toolbar disabled item is skipped and loading item blocks activation; Resizable disabled root/handle ignores pointer and keyboard; Panel/Table have no such states and the checklist records N/A. |
 | Every component works in all four fixtures | `pnpm test:browser` runs `phase-6.spec.ts` and the visual probe in all four projects. |
 | Packed artifact ships the four subpaths | `tests/package-artifact/packed-install.test.ts` imports all four from the tarball and asserts the resize engine is not a peer. |
-| Visual acceptance (supplement) | Phase 6 rows in `visual.spec.ts` cover Tier A/B/C per component, CI `visual-evidence` artifact, and written conclusions in the PR. A missing row or conclusion fails acceptance. |
+| Visual acceptance (supplement) | Phase 6 rows in `visual.spec.ts` cover Tier A/B/C per component, CI `visual-evidence` artifact, and written conclusions in the PR. A missing row or conclusion fails acceptance. The PR lists the absence of committed pixel baselines as a residual risk; Phase 8 establishes them. |
 | Resize engine is an implementation detail | `LAYOUT-001`; no engine name appears in public types, props, CSS, or `.d.ts`; contract test enforces. |
 
 ## Deferred

@@ -49,6 +49,7 @@ Copied from `docs/architecture.md` and the Phase 5 scope. Every task implicitly 
 - ARCH-019: Accessibility is default behavior, not an optional feature flag.
 - ARCH-020: After Architecture Freeze, implementation evidence takes priority over speculative architecture expansion.
 - Implement exactly these eight public components: `Tooltip`, `DropdownMenu`, `ContextMenu`, `AlertDialog`, `Drawer`, `Tabs`, `Accordion`, `Collapsible`. Do not add `HoverCard`, `NavigationMenu`, `Menubar`, `Tour`, `Coachmark`, `Breadcrumb`, `Pagination`, `Toast`, or `WorkspaceTabs`.
+- Start only after Phase 4 is merged to `main` (the Phase 4 branch contains PRIM-002). Branch from the latest `main`; do not layer Phase 5 on a pre-PRIM-002 branch.
 - Do not implement or export any Workspace API (`Workspace`, `WorkspaceTabs`, `DockManager`, `FloatingWindow`, `Popout`).
 - Public props are XUI's own names. Do not expose `side`, `sideOffset`, `align`, `alignOffset`, `avoidCollisions`, `collisionPadding`, `delayDuration`, `skipDelayDuration`, `disableHoverableContent`, `textValue`, `onSelect`, `loop`, `type`, `collapsible`, `modal`, `forceMount`, `asChild`, `dir`, `onEscapeKeyDown`, `onPointerDownOutside`, `onFocusOutside`, `onInteractOutside`, `onOpenAutoFocus`, or `onCloseAutoFocus`. Map them inside the adapter (B1).
 - Do not build or extend the low-level overlay primitive layer (`position.tsx`, `dismiss.tsx`, `focus.tsx`, `layer.tsx`, `presence.tsx`, `scroll-lock.tsx`). PRIM-002 makes the high-level Radix primitives the production base; per-component adapters are allowed, a new generic primitive layer is not.
@@ -332,9 +333,10 @@ Every checklist below states, per component, which class or `data-*` attribute p
   `snapshotPathTemplate: 'tests/visual/__screenshots__/{projectName}/{arg}{ext}'`.
 - **Phase 5 evidence location (not committed):** every run writes the same PNGs to the Playwright output directory (`test-results/**/visual-evidence/...`). CI uploads them as the `visual-evidence` artifact; the phase PR and the Orca item attach or link the artifact for 测试 Bot.
 - **Modes:** default `pnpm test:browser` captures evidence and asserts the screenshot is non-blank (no baseline required). `XUI_VISUAL_BASELINES=1 pnpm test:visual` compares against committed baselines; this mode becomes a required CI gate in Phase 8. `pnpm test:visual:update` regenerates baselines and is only run deliberately in Phase 8.
+- **No pixel baselines in Phase 5:** evidence PNGs plus a written per-component conclusion are the acceptance artifact. Phase 5 does not commit or compare pixel baselines; the PR must list "no committed pixel baseline yet" as a residual risk. Phase 8 establishes and commits the baselines.
 - **Determinism:** the visual spec disables animations/transitions/caret, sets `prefers-reduced-motion`, fixes the viewport to `1280x800`, waits for fonts (`document.fonts.ready`) and for overlay `data-state`, and opens/closes overlays by keyboard or a fixed pointer position — never by timing.
 - **Maintenance:** a baseline change is a visual-contract change. It needs a note in the PR describing which classes/tokens/state changed, and a changeset when a documented class, data attribute, CSS variable, or behavior default changes. Baselines are never auto-updated by CI.
-- **Gate rule:** Phase 5 is not accepted without (a) the evidence PNGs for every checklist row, (b) a written pass/fail conclusion per component in the PR, and (c) confirmation that Tier A/B/C coverage ran. Behavior tests alone do not close the phase.
+- **Gate rule:** Phase 5 is not accepted without (a) the evidence PNGs for every checklist row, covering the full state matrix and the 3 themes × 3 densities (or the documented N/A), (b) a written pass/fail conclusion per component in the PR, and (c) confirmation that Tier A/B/C coverage ran. Behavior tests alone do not close the phase.
 
 ---
 
@@ -1244,7 +1246,7 @@ Visual conclusion to record: "Drawer is a modal task surface attached to one edg
 - Create: `packages/react/src/tabs/index.ts` (server-safe namespace)
 - Modify shared files
 - Create: `tests/components/tabs.test.tsx`
-- ADR: `docs/adr/NAV-001-tabs-and-disclosure-identity.md` (already in this PR; link it from the README)
+- ADR: `docs/adr/NAV-001-tabs-and-disclosure-identity.md` (Accepted; link it from the README)
 
 **Public prop keys:**
 
@@ -1265,12 +1267,13 @@ Visual conclusion to record: "Drawer is a modal task surface attached to one edg
 - `value` is a string; `Trigger` and `Content` require it. There is no index prop and no index in `onValueChange`.
 - Neither `value` nor `defaultValue` → no tab selected, first trigger focusable.
 - Arrow keys move focus; `activationMode="automatic"` selects on focus, `"manual"` requires Enter/Space. Home/End move to the first/last trigger. Vertical orientation uses ArrowUp/ArrowDown.
-- `Tabs.Content` always renders (`forceMount` is internal) and the engine applies the native `hidden` attribute when inactive; `data-state="inactive"` is present.
+- `Tabs.Content` always renders (`forceMount` is internal) and the engine applies the native `hidden` attribute when inactive; `data-state="inactive"` is present. `hidden` removes the panel from the focus order and the accessibility tree, so inactive content is not focusable and is not announced. `aria-controls` / `aria-labelledby` pair correctly in both states.
+- The README states the no-implicit-selection rule: no `value` and no `defaultValue` means no selected tab.
 - Duplicate values within one root log one development `console.error` per duplicate, using a registration context with effect cleanup so React StrictMode does not produce false positives.
 - Disabled triggers are not focusable and cannot be selected.
 - No URL/history/router access.
 
-- [ ] **Step 1: Write the failing unit test** covering: no initial selection; string `onValueChange`; inactive content present + `hidden`; state preservation across switches (a controlled input keeps its value); duplicate dev error; disabled trigger; `wrapFocus` prop passes to the adapter.
+- [ ] **Step 1: Write the failing unit test** covering: no initial selection; string `onValueChange`; inactive content present + `hidden` (not focusable, not in the accessibility tree); `aria-controls`/`aria-labelledby` pairing in both states; state preservation across switches (a controlled input keeps its value); duplicate dev error; disabled trigger; `wrapFocus` prop passes to the adapter.
 - [ ] **Step 2: Add `EngineTabs` and the internal adapter** (`Root`, `List`, `Trigger`, `Content`), mapping `wrapFocus` → `loop` and always forcing content mount internally.
 - [ ] **Step 3: Implement the public compound and the duplicate registry**
 
@@ -1412,6 +1415,7 @@ export const TabsContent = forwardRef<HTMLDivElement, TabsContentProps>(
 - Automatic mode activates on focus; manual mode activates on Enter/Space.
 - Inactive panel is in the DOM, `hidden`, and its input value survives a switch.
 - `onValueChange` receives the string value; no URL change.
+- Inactive panel is skipped by `Tab`, not focusable, and not exposed to assistive technology (`hidden`); its trigger keeps `aria-controls`, the panel keeps `aria-labelledby`; switching back preserves the panel's DOM state.
 - A disabled trigger is skipped by arrow navigation and cannot be activated.
 - Duplicate value warning appears once in dev (unit test handles this; browser can skip).
 
@@ -1773,6 +1777,7 @@ CI: after `pnpm test:browser`, run `pnpm test:visual:evidence` and upload `test-
 - Forbidden engine prop **keys** are proven type-first by `public-props.tsx` (exact own-key unions plus `@ts-expect-error`). The source scan additionally looks for unambiguous engine identifiers as prop declarations inside exported props interfaces: `sideOffset`, `alignOffset`, `avoidCollisions`, `collisionPadding`, `delayDuration`, `skipDelayDuration`, `disableHoverableContent`, `textValue`, `onSelect`, `forceMount`, `asChild`, `defaultSize`, `minSize`, `maxSize`, `collapsedSize`, `defaultLayout`, `onLayoutChanged`, `collapsible`, `loop`, `onEscapeKeyDown`, `onPointerDownOutside`, `onFocusOutside`, `onInteractOutside`, `onOpenAutoFocus`, `onCloseAutoFocus`. Short names that also occur legitimately (`side` in `data-side`, `type` in `type="button"`, `dir` in direction imports, `align` in text-align) are not substring-scanned; the type-level tests are authoritative for those.
 - Tabs has no `index`/`activeIndex`/`selectedIndex` prop; `TabsTrigger` requires `value`.
 - Tooltip has no `interactive` prop and the README states the non-interactive boundary.
+- The README states the Tabs no-implicit-selection rule, mounted-hidden inactive panels, and the Accordion/Collapsible string identity.
 - Drawer's README states it is not a Sidebar/DockPanel/Inspector and has no resize/dock props.
 - AlertDialog has no `Close` part in its public namespace and no documented outside-dismiss behavior.
 - CSS contains the documented classes/data attributes (including `data-side` / `data-align` from §8.3) and no `--radix-`, `--floating-ui-`, `data-radix-`, or `!important`.
@@ -1911,7 +1916,7 @@ gh pr create --base main --head xui/phase-5-overlay-and-navigation \
   --body "<DoD checklist with evidence, commands, visual conclusions, ADR link, deferred items>"
 ```
 
-The PR body must include the scope's Definition-of-Done checklist (each line tied to a test/command), the public prop-key contract result, the SSR result, the visual conclusions, the `NAV-001` link, the commands run with results, and the deferred list. It must end with:
+The PR body must include the scope's Definition-of-Done checklist (each line tied to a test/command), the public prop-key contract result, the SSR result, the visual conclusions, the "no committed pixel baseline yet" residual risk, the `NAV-001` link, the commands run with results, and the deferred list. It must end with:
 
 ```text
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
@@ -1939,7 +1944,7 @@ The PR body must include the scope's Definition-of-Done checklist (each line tie
 | Disabled and loading behavior is tested | Per-component browser tests for disabled triggers/items/roots; AlertDialog loading Action stays open; unit tests for disabled activation. |
 | Every new component works in all four fixtures | `pnpm test:browser` runs `phase-5.spec.ts` and the visual probe against all four projects; `phase-5-contract.test.ts` asserts the probes exist. |
 | Packed artifact ships the new subpaths | `tests/package-artifact/packed-install.test.ts` imports all eight from the tarball. |
-| Visual acceptance (supplement) | `visual.spec.ts` Tier A/B/C screenshots per component, CI `visual-evidence` artifact, and written conclusions in the PR. A missing matrix row or conclusion fails acceptance. |
+| Visual acceptance (supplement) | `visual.spec.ts` Tier A/B/C screenshots per component, CI `visual-evidence` artifact, and written conclusions in the PR. A missing matrix row or conclusion fails acceptance. The PR lists the absence of committed pixel baselines as a residual risk; Phase 8 establishes them. |
 
 ## Deferred
 

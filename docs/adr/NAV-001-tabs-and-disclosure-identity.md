@@ -1,6 +1,6 @@
 # NAV-001: Tabs and disclosure identity
 
-- **Status:** Proposed (Phase 5, reviewed together with the Phase 5 implementation plan)
+- **Status:** Accepted (Phase 5)
 - **Date:** 2026-12-06
 - **Phase:** 5 (Overlay and Navigation)
 - **Spec:** `docs/architecture.md` §§13, 21, 42, 55; Phase 5 scope.
@@ -32,6 +32,8 @@ independently by the Tabs, Accordion, and Collapsible implementations:
 
 ## Decision
 
+Ratified on 2026-12-06. The rules below are the accepted Phase 5 contract.
+
 ### 1. Identity is a caller-supplied string
 
 `Tabs.Trigger` and `Tabs.Content` take a required `value: string`.
@@ -53,7 +55,8 @@ the first trigger receives focus on entry. XUI does not guess the first child's
 value, because that guess depends on render order, breaks SSR/hydration
 determinism, and silently changes when a tab is conditionally inserted.
 
-Applications that want an initial tab pass `defaultValue`.
+Applications that want an initial tab pass `defaultValue`. The component README
+must state this rule explicitly, including the "no selection" case.
 
 The same rule applies to a `defaultValue` that does not match any rendered
 trigger: it selects nothing. XUI does not throw for a missing match; a value can
@@ -76,7 +79,16 @@ runtime failure XUI can repair.
 `Tabs.Content` always renders (`forceMount` semantics) and is hidden with the
 native `hidden` attribute plus `data-state="inactive"` while inactive. This
 preserves local state, scroll position, form input, and media elements across
-tab switches, as §42 expects.
+tab switches, as §42 expects. The native `hidden` attribute also removes the
+panel from the focus order and from the accessibility tree, so inactive panel
+content is not focusable and is not announced. Applications must not override
+`hidden` on a panel.
+
+The tab/tabpanel ARIA relationship is correct in every state: each trigger keeps
+`role="tab"`, `aria-selected`, `aria-controls` pointing at its panel, and each
+panel keeps `role="tabpanel"`, `aria-labelledby` pointing at its trigger, whether
+active or inactive. Reactivating a tab restores its DOM state (input values,
+scroll position, media state) without remounting.
 
 Consequences:
 
@@ -163,10 +175,15 @@ for `aria-controls` pairing. Strings cover both.
 ## Enforcement
 
 - `tests/components/tabs.test.tsx`: string identity, no initial selection,
-  `hidden` inactive panel, duplicate-value dev error, `onValueChange` payload.
+  `hidden` inactive panel (present, not focusable, not in the accessibility
+  tree), `aria-controls`/`aria-labelledby` pairing in both states,
+  duplicate-value dev error, `onValueChange` payload.
+- `tests/architecture/phase-5-contract.test.ts`: the README states the
+  no-implicit-selection rule and the mounted-hidden behavior.
 - `tests/components/disclosure.test.tsx`: Accordion `single`/`multiple` value
   shapes, `collapsible`, Collapsible `keepMounted`.
 - `tests/architecture/phase-5-contract.test.ts`: public modules contain no
   `index` identity prop, no router/history import, and no `WorkspaceTabs`.
 - `tests/browser/phase-5.spec.ts`: arrow/Home/End keyboard behavior, inactive
-  panel state preservation, and no URL change on tab switch.
+  panel state preservation, inactive panel skipped by Tab and not exposed to
+  assistive technology, ARIA association, and no URL change on tab switch.
