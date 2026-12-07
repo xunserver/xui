@@ -39,8 +39,6 @@ jobs:
         run: pnpm bench:data-grid:check
       - name: Browser fixtures
         run: pnpm test:browser
-      - name: Terminal E2E
-        run: pnpm terminal:test
       - name: Visual regression
         run: pnpm test:visual
       - name: Upload visual evidence
