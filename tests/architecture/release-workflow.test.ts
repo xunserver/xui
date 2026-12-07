@@ -100,6 +100,20 @@ describe('release workflow', () => {
     expect(yaml).toContain('environment: npm-publish')
   })
 
+  it('locks dry-run flags into every publish command', () => {
+    const dryRunAssignment =
+      'if [ "${{ inputs.dry_run }}" = "true" ]; then DRY=(--dry-run); fi'
+    expect(yaml.split(dryRunAssignment)).toHaveLength(3)
+
+    const publishCommands = yaml
+      .split('\n')
+      .filter((line) => line.trim().startsWith('npm publish'))
+    expect(publishCommands).toHaveLength(2)
+    for (const command of publishCommands) {
+      expect(command).toContain('npm publish "$tgz" "${DRY[@]}"')
+    }
+  })
+
   it('does not version packages in the workflow', () => {
     expect(yaml).not.toContain('changeset version')
     expect(readRepoText('docs/release/RELEASE.md')).toContain(
@@ -142,6 +156,10 @@ describe('release workflow', () => {
     expect(preflight).toContain('2>"$ERR"')
     expect(preflight).toContain('::warning::')
     expect(preflight).toContain('git ls-remote --tags')
+
+    expect(preflight).toMatch(
+      /::error::\$target is already published[\s\S]*?exit 1/,
+    )
 
     const depStart = preflight.indexOf('REACT_VERSION="$(node -p')
     const depEnd = preflight.indexOf('if [ "${{ inputs.publish_core }}"', depStart)
@@ -316,5 +334,16 @@ describe('release runbook', () => {
     expect(document).toContain('必须先执行 `pnpm build`')
     expect(document).toContain('复验')
     expect(document).toContain('warning')
+  })
+
+  it('documents partial Core publish recovery and lockfile commits', () => {
+    const document = readRepoText('docs/release/RELEASE.md')
+    expect(document).toContain('Core 串行发布部分失败')
+    expect(document).toContain('判断发到哪一步')
+    expect(document).toContain('npm view "@xui/theme@<version>" version --json')
+    expect(document).toContain('不要直接整轮重跑')
+    expect(document).toContain('pnpm-lock.yaml')
+    expect(document).toContain('pnpm install --frozen-lockfile')
+    expect(document.match(/git add \.changeset packages pnpm-lock\.yaml/g)).toHaveLength(2)
   })
 })

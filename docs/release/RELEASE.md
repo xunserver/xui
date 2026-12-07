@@ -80,10 +80,13 @@ changeset。上面的命令会更新这三个包的 `package.json` 与 `CHANGELO
 data-grid。提交结果并开 PR：
 
 ```bash
-git add packages .changeset CHANGELOG.md
-git commit -m "chore: version core packages for 1.0.0-rc"
+git add .changeset packages pnpm-lock.yaml
+git commit -m "chore: version packages for 1.0.0-rc"
 git push
 ```
+
+`changeset version` 可能更新 `pnpm-lock.yaml`，必须一起提交；漏掉它会导致后续
+`pnpm install --frozen-lockfile` 失败。RC 和正式版两个 Version Packages PR 都要这样做。
 
 PR 合并到 `main` 后，发布 workflow 只读取这些已提交版本，不再执行版本化。
 
@@ -128,10 +131,12 @@ registry/tag。
 ```bash
 pnpm changeset pre exit
 pnpm changeset version --ignore @xui/data-grid
-git add packages .changeset CHANGELOG.md
-git commit -m "chore: version core packages for 1.0.0"
+git add .changeset packages pnpm-lock.yaml
+git commit -m "chore: version packages for 1.0.0"
 git push
 ```
+
+同样要提交 `pnpm-lock.yaml`；原因见 §4.1。
 
 PR 合并后，再次手动运行 Release workflow：`dist_tag=latest`，
 `publish_core=true`，先 `dry_run=true` 检查，再 `dry_run=false` 并完成 environment
@@ -194,6 +199,31 @@ deprecate 告知**。非 dry-run 发布时，registry 预检如果发现目标�
    # data-grid 用 data-grid-v<version>
    ```
    手工操作同样需要 owner 确认，并与 workflow 的 tag job 保持相同的命名规则。
+
+### 6.1 Core 串行发布部分失败
+
+Core 三个包在发布循环中逐个发布；中途失败时 registry 上可能只发了一部分。
+
+- **判断发到哪一步**：对三个 Core 包逐个执行
+  ```bash
+  npm view "@xui/theme@<version>" version --json
+  npm view "@xui/react@<version>" version --json
+  npm view "@xui/tailwind@<version>" version --json
+  ```
+  用 `error.code` 区分已发布（退出 0）、未发布（`E404`）和 registry 错误；也可以
+  查看失败 run 的日志，确认循环停在第几个包。
+- **已发出的版本**：不要重发，npm 会拒绝覆盖。版本内容正确就保留并继续；如果有
+  缺陷，按本节前面的 deprecate + patch 处理，不要试图覆盖已发布版本。
+- **剩余包如何重跑**：真实运行中 workflow 的版本预检会拒绝已发布版本，因此
+  不要直接整轮重跑。对剩余包用 `pnpm pack` 生成 tarball，再执行
+  ```bash
+  npm publish <tgz> --provenance --access public --tag <tag>
+  ```
+  Trusted Publishing/OIDC 绑定在 workflow 上，手动发布需要相应的 npm 认证，或
+  使用一个匹配 publisher 配置的一次性 workflow；无论哪种，如果 tag job 没有运行，
+  发布后都要按本节手工补 tag/Release。
+- **收尾**：确认三个包都已在 registry、dist-tag 正确、tag/Release 已补，再进入
+  §7 smoke。
 
 ## 7. 发布后 smoke checklist
 
