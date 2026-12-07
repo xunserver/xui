@@ -9,9 +9,7 @@ const screenshotsRoot = path.join(repoRoot(), 'tests/visual/__screenshots__')
 
 interface Baseline {
   project: string
-  component: string
-  theme: string
-  density: string
+  key: string
   state: string
   path: string
   hash: string
@@ -24,21 +22,29 @@ function walk(directory: string): string[] {
   })
 }
 
+function parseName(name: string): { key: string; state: string } | null {
+  const parts = name.split('--')
+  if (parts.length < 2) return null
+  if (parts.length >= 4 && THEMES.has(parts[1] ?? '')) {
+    // component--theme--density--state
+    return { key: parts.slice(0, 3).join('--'), state: parts.slice(3).join('--') }
+  }
+  // Control-state captures: button--primary--default, input--focus-visible, select--open.
+  return { key: parts.slice(0, -1).join('--'), state: parts[parts.length - 1] ?? '' }
+}
+
 function readBaselines(): Baseline[] {
   return walk(screenshotsRoot)
     .filter((file) => file.endsWith('.png'))
     .flatMap((file) => {
       const project = path.basename(path.dirname(file))
-      const name = path.basename(file, '.png')
-      const parts = name.split('--')
-      if (parts.length < 4 || !THEMES.has(parts[1] ?? '')) return []
+      const parsed = parseName(path.basename(file, '.png'))
+      if (parsed === null) return []
       return [
         {
           project,
-          component: parts[0] ?? '',
-          theme: parts[1] ?? '',
-          density: parts[2] ?? '',
-          state: parts.slice(3).join('--'),
+          key: parsed.key,
+          state: parsed.state,
           path: file,
           hash: createHash('sha256').update(readFileSync(file)).digest('hex'),
         },
@@ -47,17 +53,12 @@ function readBaselines(): Baseline[] {
 }
 
 describe('committed visual baselines', () => {
-  it('has one distinct image per component/theme/density/state', () => {
+  it('has one distinct image per project/surface/state', () => {
     const baselines = readBaselines()
-    expect(baselines.length).toBeGreaterThan(100)
+    expect(baselines.length).toBeGreaterThan(300)
     const groups = new Map<string, Baseline[]>()
     for (const baseline of baselines) {
-      const key = [
-        baseline.project,
-        baseline.component,
-        baseline.theme,
-        baseline.density,
-      ].join('/')
+      const key = `${baseline.project}/${baseline.key}`
       const group = groups.get(key) ?? []
       group.push(baseline)
       groups.set(key, group)
@@ -81,24 +82,23 @@ describe('committed visual baselines', () => {
     expect(collisions).toEqual([])
   })
 
-  it('has focus-visible baselines that differ from their default state', () => {
+  it('has focus-visible baselines that differ from a non-focus state', () => {
     const baselines = readBaselines()
-    const defaultByKey = new Map(
-      baselines
-        .filter((baseline) => baseline.state === 'default')
-        .map((baseline) => [
-          [baseline.project, baseline.component, baseline.theme, baseline.density].join('/'),
-          baseline,
-        ]),
-    )
+    const baseByKey = new Map<string, Baseline>()
+    for (const baseline of baselines) {
+      if (baseline.state.includes('focus-visible')) continue
+      const key = `${baseline.project}/${baseline.key}`
+      const current = baseByKey.get(key)
+      if (current === undefined || baseline.state === 'default') {
+        baseByKey.set(key, baseline)
+      }
+    }
     const focusBaselines = baselines.filter((baseline) => baseline.state.includes('focus-visible'))
     expect(focusBaselines.length).toBeGreaterThan(0)
     for (const focus of focusBaselines) {
-      const defaultBaseline = defaultByKey.get(
-        [focus.project, focus.component, focus.theme, focus.density].join('/'),
-      )
-      if (defaultBaseline !== undefined) {
-        expect(defaultBaseline.hash, focus.path).not.toBe(focus.hash)
+      const base = baseByKey.get(`${focus.project}/${focus.key}`)
+      if (base !== undefined) {
+        expect(base.hash, focus.path).not.toBe(focus.hash)
       }
     }
   })

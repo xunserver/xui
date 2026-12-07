@@ -84,6 +84,11 @@ const expectedInterfaces = [
   'SelectTriggerProps',
   'SelectContentProps',
   'SelectItemProps',
+  'TooltipContentProps',
+  'DropdownMenuContentProps',
+  'DropdownMenuSubContentProps',
+  'ContextMenuContentProps',
+  'ContextMenuSubContentProps',
   'ComboboxRootProps',
   'ComboboxInputProps',
   'ComboboxContentProps',
@@ -110,6 +115,9 @@ const enginePrivateProps = [
   'disableOutsidePointerEvents',
   'asChild',
   'searchable',
+  'placement',
+  'alignment',
+  'offset',
 ]
 
 function keys(name: string): string[] {
@@ -137,13 +145,36 @@ describe('public component prop keys', () => {
     expect(offenders).toEqual([])
   })
 
-  it('keeps the XUI offset vocabulary on floating content', () => {
-    expect(keys('PopoverContentProps')).toEqual(
-      expect.arrayContaining(['side', 'distance', 'align', 'alignmentOffset']),
-    )
-    expect(keys('SelectContentProps')).toEqual(
-      expect.arrayContaining(['side', 'distance', 'align', 'alignmentOffset']),
-    )
+  it('uses one floating vocabulary on every public floating surface', () => {
+    for (const name of [
+      'TooltipContentProps',
+      'DropdownMenuContentProps',
+      'PopoverContentProps',
+      'SelectContentProps',
+    ]) {
+      expect(keys(name), name).toEqual(
+        expect.arrayContaining(['side', 'distance', 'align', 'alignmentOffset']),
+      )
+      for (const banned of ['placement', 'alignment', 'offset']) {
+        expect(keys(name), `${name}.${banned}`).not.toContain(banned)
+      }
+    }
+    for (const name of ['DropdownMenuSubContentProps', 'ContextMenuSubContentProps']) {
+      expect(keys(name), name).toEqual(
+        expect.arrayContaining(['align', 'distance', 'alignmentOffset']),
+      )
+      for (const banned of ['placement', 'alignment', 'offset', 'side']) {
+        expect(keys(name), `${name}.${banned}`).not.toContain(banned)
+      }
+    }
+    for (const name of ['PopoverContentProps', 'SelectContentProps']) {
+      expect(keys(name), name).toEqual(
+        expect.arrayContaining(['keepInView', 'viewportPadding']),
+      )
+    }
+    for (const banned of ['placement', 'alignment', 'offset']) {
+      expect(keys('ContextMenuContentProps'), banned).not.toContain(banned)
+    }
   })
 
   it('keeps the §17 state vocabulary distinct', () => {

@@ -332,8 +332,8 @@ export const ContextMenuSubTrigger = forwardRef<HTMLDivElement, ContextMenuSubTr
 )
 
 export interface ContextMenuSubContentProps extends ComponentPropsWithoutRef<'div'> {
-  alignment?: 'start' | 'end' | undefined
-  offset?: number | undefined
+  align?: 'start' | 'end' | undefined
+  distance?: number | undefined
   alignmentOffset?: number | undefined
   keepInView?: boolean | undefined
   viewportPadding?: number | Partial<Record<ContextMenuSide, number>> | undefined
@@ -343,8 +343,8 @@ export const ContextMenuSubContent = forwardRef<HTMLDivElement, ContextMenuSubCo
   function ContextMenuSubContent(
     {
       className,
-      alignment = 'start',
-      offset = 0,
+      align = 'start',
+      distance = 0,
       alignmentOffset = 0,
       keepInView = true,
       viewportPadding = 8,
@@ -358,8 +358,8 @@ export const ContextMenuSubContent = forwardRef<HTMLDivElement, ContextMenuSubCo
         <ContextMenuOverlaySubContent
           {...props}
           ref={ref}
-          alignment={alignment}
-          offset={offset}
+          alignment={align}
+          offset={distance}
           alignmentOffset={alignmentOffset}
           keepInView={keepInView}
           viewportPadding={viewportPadding}

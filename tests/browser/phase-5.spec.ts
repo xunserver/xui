@@ -110,7 +110,9 @@ test.describe('Phase 5 overlay and navigation', () => {
     {
       name: 'DropdownMenu',
       open: async (page: import('@playwright/test').Page) => {
-        await page.getByTestId('p5-menu-trigger').click()
+        const trigger = page.getByTestId('p5-menu-trigger')
+        await trigger.focus()
+        await page.keyboard.press('Enter')
       },
       rootItem: 'Buy',
     },

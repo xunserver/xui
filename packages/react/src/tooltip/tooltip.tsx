@@ -92,9 +92,9 @@ export const TooltipTrigger = forwardRef<HTMLElement, TooltipTriggerProps>(
 )
 
 export interface TooltipContentProps extends ComponentPropsWithoutRef<'div'> {
-  placement?: TooltipSide | undefined
-  alignment?: TooltipAlign | undefined
-  offset?: number | undefined
+  side?: TooltipSide | undefined
+  distance?: number | undefined
+  align?: TooltipAlign | undefined
   alignmentOffset?: number | undefined
   keepInView?: boolean | undefined
   viewportPadding?: number | Partial<Record<TooltipSide, number>> | undefined
@@ -104,9 +104,9 @@ export const TooltipContent = forwardRef<HTMLDivElement, TooltipContentProps>(
   function TooltipContent(
     {
       className,
-      placement = 'top',
-      alignment = 'center',
-      offset = 4,
+      side = 'top',
+      distance = 4,
+      align = 'center',
       alignmentOffset = 0,
       keepInView = true,
       viewportPadding = 8,
@@ -139,9 +139,9 @@ export const TooltipContent = forwardRef<HTMLDivElement, TooltipContentProps>(
         <TooltipOverlayContent
           {...props}
           ref={composedRef}
-          placement={placement}
-          alignment={alignment}
-          offset={offset}
+          placement={side}
+          alignment={align}
+          offset={distance}
           alignmentOffset={alignmentOffset}
           keepInView={keepInView}
           viewportPadding={viewportPadding}

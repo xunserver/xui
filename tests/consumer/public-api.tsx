@@ -290,7 +290,7 @@ export const tooltip = (
   <Tooltip.Provider delay={200} skipDelay={200} hoverableContent={false}>
     <Tooltip.Root>
       <Tooltip.Trigger>Help</Tooltip.Trigger>
-      <Tooltip.Content placement="top" alignment="center" offset={4}>
+      <Tooltip.Content side="top" align="center" distance={4} keepInView viewportPadding={8}>
         Hint
       </Tooltip.Content>
     </Tooltip.Root>

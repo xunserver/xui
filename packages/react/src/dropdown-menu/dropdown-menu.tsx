@@ -99,9 +99,9 @@ export const DropdownMenuTrigger = forwardRef<HTMLElement, DropdownMenuTriggerPr
 )
 
 export interface DropdownMenuContentProps extends ComponentPropsWithoutRef<'div'> {
-  placement?: DropdownMenuSide | undefined
-  alignment?: DropdownMenuAlign | undefined
-  offset?: number | undefined
+  side?: DropdownMenuSide | undefined
+  distance?: number | undefined
+  align?: DropdownMenuAlign | undefined
   alignmentOffset?: number | undefined
   keepInView?: boolean | undefined
   viewportPadding?: number | Partial<Record<DropdownMenuSide, number>> | undefined
@@ -112,9 +112,9 @@ export const DropdownMenuContent = forwardRef<HTMLDivElement, DropdownMenuConten
   function DropdownMenuContent(
     {
       className,
-      placement = 'bottom',
-      alignment = 'start',
-      offset = 4,
+      side = 'bottom',
+      distance = 4,
+      align = 'start',
       alignmentOffset = 0,
       keepInView = true,
       viewportPadding = 8,
@@ -129,9 +129,9 @@ export const DropdownMenuContent = forwardRef<HTMLDivElement, DropdownMenuConten
         <MenuOverlayContent
           {...props}
           ref={ref}
-          placement={placement}
-          alignment={alignment}
-          offset={offset}
+          placement={side}
+          alignment={align}
+          offset={distance}
           alignmentOffset={alignmentOffset}
           keepInView={keepInView}
           viewportPadding={viewportPadding}
@@ -353,8 +353,8 @@ export const DropdownMenuSubTrigger = forwardRef<HTMLDivElement, DropdownMenuSub
 )
 
 export interface DropdownMenuSubContentProps extends ComponentPropsWithoutRef<'div'> {
-  alignment?: 'start' | 'end' | undefined
-  offset?: number | undefined
+  align?: 'start' | 'end' | undefined
+  distance?: number | undefined
   alignmentOffset?: number | undefined
   keepInView?: boolean | undefined
   viewportPadding?: number | Partial<Record<DropdownMenuSide, number>> | undefined
@@ -365,8 +365,8 @@ export const DropdownMenuSubContent = forwardRef<HTMLDivElement, DropdownMenuSub
   function DropdownMenuSubContent(
     {
       className,
-      alignment = 'start',
-      offset = 0,
+      align = 'start',
+      distance = 0,
       alignmentOffset = 0,
       keepInView = true,
       viewportPadding = 8,
@@ -381,8 +381,8 @@ export const DropdownMenuSubContent = forwardRef<HTMLDivElement, DropdownMenuSub
         <MenuOverlaySubContent
           {...props}
           ref={ref}
-          alignment={alignment}
-          offset={offset}
+          alignment={align}
+          offset={distance}
           alignmentOffset={alignmentOffset}
           keepInView={keepInView}
           viewportPadding={viewportPadding}
