@@ -34,6 +34,8 @@ async function boxEvidence(
   name: string,
   target: Locator,
   scrollFirst = true,
+  animations: 'allow' | 'disabled' = 'disabled',
+  hoverTarget?: Locator,
 ): Promise<void> {
   if (scrollFirst) await target.scrollIntoViewIfNeeded()
   const box = await target.boundingBox()
@@ -41,12 +43,35 @@ async function boxEvidence(
   await page.evaluate(() => document.fonts.ready)
   await page.emulateMedia({ reducedMotion: 'reduce' })
   const path = testInfo.outputPath('terminal-visual-evidence', `${name}.png`)
-  await page.screenshot({
-    path,
-    clip: box,
-    animations: 'disabled',
-    caret: 'hide',
-  })
+  if (animations === 'allow') {
+    const hoverBox = (await hoverTarget?.boundingBox()) ?? box
+    await page.mouse.move(hoverBox.x + hoverBox.width / 2, hoverBox.y + hoverBox.height / 2)
+    await page.waitForTimeout(350)
+    const forced = hoverTarget === undefined
+      ? null
+      : await hoverTarget.evaluate((element) => {
+          const background = getComputedStyle(element).backgroundColor
+          ;(element as HTMLElement).style.setProperty('background-color', background, 'important')
+          return background
+        })
+    await page.waitForTimeout(100)
+    await page.evaluate(
+      () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))),
+    )
+    await page.screenshot({ path, clip: box, animations, caret: 'hide' })
+    if (hoverTarget !== undefined && forced !== null) {
+      await hoverTarget.evaluate((element) => {
+        ;(element as HTMLElement).style.removeProperty('background-color')
+      })
+    }
+  } else {
+    await page.screenshot({
+      path,
+      clip: box,
+      animations,
+      caret: 'hide',
+    })
+  }
 }
 
 function assertDistinctEvidence(testInfo: TestInfo): void {
@@ -67,10 +92,17 @@ function assertDistinctEvidence(testInfo: TestInfo): void {
     groups.set(key, byHash)
   }
   const collisions: string[] = []
+  const global = new Map<string, string[]>()
   for (const [key, byHash] of groups) {
-    for (const states of byHash.values()) {
+    for (const [hash, states] of byHash) {
       if (states.length > 1) collisions.push(`${key}: ${states.join(', ')} share an image`)
+      const names = global.get(hash) ?? []
+      names.push(`${key}:${states.join(',')}`)
+      global.set(hash, names)
     }
+  }
+  for (const names of global.values()) {
+    if (names.length > 1) collisions.push(`global duplicate: ${names.join(' | ')}`)
   }
   expect(collisions).toEqual([])
 }
@@ -198,10 +230,16 @@ test.describe('trading terminal visual evidence', () => {
       await page.getByTestId(`widget-${widget}-probe`).waitFor()
     }
 
-    async function shot(prefix: string, target?: Locator) {
+    async function shot(
+      prefix: string,
+      target?: Locator,
+      scrollFirst = true,
+      animations: 'allow' | 'disabled' = 'disabled',
+      hoverTarget?: Locator,
+    ) {
       const name = `trading-terminal--trading-dark--compact--${prefix}--1440x900`
       if (target === undefined) await evidence(page, testInfo, name)
-      else await boxEvidence(page, testInfo, name, target)
+      else await boxEvidence(page, testInfo, name, target, scrollFirst, animations, hoverTarget)
     }
 
     for (const widget of ['buy-button', 'sell-button'] as const) {
@@ -212,10 +250,16 @@ test.describe('trading terminal visual evidence', () => {
         const button = page.getByTestId(testId).getByRole('button')
         const background = () => button.evaluate((element) => getComputedStyle(element).backgroundColor)
         if (state === 'default') defaultBackground = await background()
+        let hoverBackground = ''
         if (state === 'hover') {
           await button.scrollIntoViewIfNeeded()
           await button.hover()
-          expect(await background(), `${widget} hover`).not.toBe(defaultBackground)
+          await page.waitForTimeout(400)
+          hoverBackground = await background()
+          expect(hoverBackground, `${widget} hover`).not.toBe(defaultBackground)
+          await page.evaluate(
+            () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))),
+          )
         }
         if (state === 'loading') {
           await expect(button.locator('.terminal-button-spinner')).toBeVisible()
@@ -228,7 +272,7 @@ test.describe('trading terminal visual evidence', () => {
           await page.mouse.down()
         }
         if (state === 'hover') {
-          await boxEvidence(page, testInfo, `${testId}--${state}`, page.getByTestId(testId), false)
+          await shot(`${testId}--${state}`, page.getByTestId(testId), false, 'allow', button)
         } else {
           await shot(`${testId}--${state}`, page.getByTestId(testId))
         }
@@ -273,13 +317,17 @@ test.describe('trading terminal visual evidence', () => {
           .first()
         await row.scrollIntoViewIfNeeded()
         await row.hover()
-        expect(
-          await row.evaluate((element) => getComputedStyle(element).backgroundColor),
-          `${state} row`,
-        ).not.toBe(defaultOrderBookBackground)
+        await page.waitForTimeout(250)
+        const hoverBackground = await row.evaluate(
+          (element) => getComputedStyle(element).backgroundColor,
+        )
+        expect(hoverBackground, `${state} row`).not.toBe(defaultOrderBookBackground)
+        await page.evaluate(
+          () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))),
+        )
       }
       if (state === 'live') await page.getByTestId('widget-tick').click()
-      await boxEvidence(page, testInfo, `widget-order-book--${state}`, container, !(state === 'bid-hover' || state === 'ask-hover'))
+      await boxEvidence(page, testInfo, `widget-order-book--${state}`, container, !(state === 'bid-hover' || state === 'ask-hover'), state === 'bid-hover' || state === 'ask-hover' ? 'allow' : 'disabled', state === 'bid-hover' || state === 'ask-hover' ? page.locator(`.terminal-orderbook-row[data-side="${state === 'bid-hover' ? 'bid' : 'ask'}"]`).first() : undefined)
     }
 
     for (const state of ['default', 'invalid', 'submitting', 'success']) {

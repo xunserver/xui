@@ -47,6 +47,11 @@ const fixtureServers = [
     `http://127.0.0.1:${ports.visualDev}`,
   ),
   server(
+    'trading-terminal',
+    `pnpm --filter @xui/example-trading-terminal exec vite preview --host 127.0.0.1 --port ${ports.terminal} --strictPort`,
+    `http://127.0.0.1:${ports.terminal}`,
+  ),
+  server(
     'next-rsc',
     `pnpm --filter @xui/fixture-next-rsc exec next start --hostname 127.0.0.1 --port ${ports.next}`,
     `http://127.0.0.1:${ports.next}`,
@@ -115,6 +120,12 @@ export default defineConfig({
     {
       name: 'next-rsc',
       use: { baseURL: `http://127.0.0.1:${ports.next}` },
+      testIgnore: docsTestIgnore,
+    },
+    {
+      name: 'trading-terminal',
+      use: { baseURL: `http://127.0.0.1:${ports.terminal}` },
+      testMatch: /trading-terminal(-visual|-axe)?\.spec\.ts/,
       testIgnore: docsTestIgnore,
     },
     {

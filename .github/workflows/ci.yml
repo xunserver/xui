@@ -35,6 +35,12 @@ jobs:
         run: pnpm exec playwright install chromium --with-deps
       - name: Verify
         run: pnpm verify
+      - name: Docs check
+        run: pnpm docs:check
+      - name: Docs tests
+        run: pnpm test:docs
+      - name: Terminal build
+        run: pnpm terminal:build
       - name: DataGrid benchmark
         run: pnpm bench:data-grid:check
       - name: Browser fixtures

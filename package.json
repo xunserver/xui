@@ -25,6 +25,10 @@
     "docs:preview": "pnpm --filter @xui/docs preview",
     "docs:visual:evidence": "playwright test tests/browser/docs-visual.spec.ts --project=docs",
     "changeset": "changeset",
+    "terminal:build": "pnpm --filter @xui/example-trading-terminal build",
+    "terminal:preview": "pnpm --filter @xui/example-trading-terminal preview",
+    "terminal:test": "playwright test tests/browser/trading-terminal.spec.ts --project=trading-terminal",
+    "terminal:visual:evidence": "playwright test tests/browser/trading-terminal-visual.spec.ts --project=trading-terminal",
     "bench:data-grid": "pnpm build && pnpm --filter @xui/data-grid bench",
     "bench:data-grid:check": "pnpm build && pnpm --filter @xui/data-grid bench:check"
   },
