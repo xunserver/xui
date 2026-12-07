@@ -1,0 +1,8 @@
+@import "@xui/theme/trading-dark.css";
+@import "@xui/theme/trading-light.css";
+@import "@xui/react/styles.css";
+@import "@xui/data-grid/styles.css";
+@import "tailwindcss";
+@import "@xui/tailwind";
+@import "./styles/terminal.css";
+@import "./styles/company.css";
