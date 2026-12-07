@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceHash": "sha256:3ea6e41528d8c60dee0f3fa933e83cede26c71b7ebfadda5aad00d8b430caf79",
+  "sourceHash": "sha256:5f65b2ec8b66c0d2af4c34d993b624f45ea4cb18d2a0b9c871faac895462517c",
   "generatedBy": "scripts/docs/build.mjs",
   "core": {
     "package": "@xui/react",
