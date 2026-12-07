@@ -17,6 +17,7 @@ import {
 import { mergeRefs } from '../composition/merge-refs.js'
 import { usePortalContainer } from '../context/portal-container.js'
 import {
+  PortalScopeAnchor,
   PortalScopeProvider,
   usePortalScopeCapture,
   usePortalScopeState,
@@ -94,6 +95,7 @@ export function ContextMenuOverlayRoot({
   return (
     <ContextMenuLayerContext.Provider value={layer}>
       <PortalScopeProvider scope={scope} capture={capture}>
+        <PortalScopeAnchor />
         <ContextMenuWrapFocusContext.Provider value={{ wrapFocus, setWrapFocus }}>
           <EngineContextMenu.Root open={resolvedOpen} onOpenChange={setOpen} modal>
             {children}

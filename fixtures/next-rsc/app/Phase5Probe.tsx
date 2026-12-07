@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { PortalScopeProbe } from './PortalScopeProbe'
 import {
   Accordion,
   AlertDialog,
@@ -258,6 +259,30 @@ function CollapsibleSection({ open }: { open: boolean }) {
   )
 }
 
+function ControlledNoTriggerSection() {
+  const [companyOpen, setCompanyOpen] = useState(false)
+  const [lightOpen, setLightOpen] = useState(false)
+  return (
+    <>
+      <section data-xui-theme="company" data-xui-density="compact" data-testid="p5-no-trigger-company">
+        <Button data-testid="p5-no-trigger-company-open" onClick={() => setCompanyOpen(true)}>
+          Open company dialog
+        </Button>
+        <AlertDialog.Root open={companyOpen} onOpenChange={setCompanyOpen}>
+          <AlertDialog.Content data-testid="p5-no-trigger-company-content">
+            <AlertDialog.Header>
+              <AlertDialog.Title>Company dialog</AlertDialog.Title>
+            </AlertDialog.Header>
+            <AlertDialog.Footer>
+              <AlertDialog.Cancel>Close</AlertDialog.Cancel>
+            </AlertDialog.Footer>
+          </AlertDialog.Content>
+        </AlertDialog.Root>
+      </section>
+    </>
+  )
+}
+
 function ControlledDialogSection() {
   const [open, setOpen] = useState(false)
   const [changes, setChanges] = useState<string[]>([])
@@ -382,6 +407,16 @@ export function Phase5Probe() {
       <CollapsibleSection open={false} />
       <NestedSection />
       <ControlledDialogSection />
+      <ControlledNoTriggerSection />
+      {new URLSearchParams(window.location.search).get('scope') !== null ? (
+        <PortalScopeProbe
+          theme={
+            new URLSearchParams(window.location.search).get('scope') === 'company'
+              ? 'company'
+              : 'trading-light'
+          }
+        />
+      ) : null}
     </div>
   )
 }

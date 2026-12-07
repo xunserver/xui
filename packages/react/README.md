@@ -452,10 +452,13 @@ import { Tabs, TabsRoot } from '@xui/react'
 import { TabsList } from '@xui/react/tabs'
 ```
 
-Portaled overlays inherit the nearest `data-xui-theme` / `data-xui-density`
-scope of their **trigger**. Mount the trigger inside the themed subtree (a
-`Tooltip.Trigger` is the captured element); a trigger outside any theme scope
-falls back to the root theme.
+Portaled overlays capture the nearest `data-xui-theme` / `data-xui-density`
+scope at their **Root**. A hidden anchor rendered at the Root's mount location
+covers the no-Trigger path, including a controlled `open` opened from outside
+the Root; a rendered Trigger's capture takes priority over that anchor. Capture
+happens at mount: changing theme or density after mount does not re-capture
+(remount the overlay root, or the Toast viewport, to move it). The
+`data-xui-scope-anchor` attribute is an internal marker, not public API.
 
 ### Tooltip
 

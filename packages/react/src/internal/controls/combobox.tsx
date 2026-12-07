@@ -9,6 +9,7 @@ import {
 } from 'react'
 import { mergeRefs } from '../composition/merge-refs.js'
 import {
+  PortalScopeAnchor,
   PortalScopeProvider,
   portalScopeAttributes,
   usePortalScope,
@@ -68,6 +69,7 @@ export function ComboboxRoot({
 
   return (
     <PortalScopeProvider scope={scope} capture={capture}>
+      <PortalScopeAnchor />
       <EngineCombobox.ComboboxProvider
         selectedValue={selectedValue}
         setSelectedValue={setSelectedValue}

@@ -12,6 +12,7 @@ import {
 import { mergeRefs } from '../composition/merge-refs.js'
 import { usePortalContainer } from '../context/portal-container.js'
 import {
+  PortalScopeAnchor,
   PortalScopeProvider,
   portalScopeAttributes,
   usePortalScope,
@@ -48,6 +49,7 @@ export function FloatingOverlay({
   const [scope, capture] = usePortalScopeState()
   return (
     <PortalScopeProvider scope={scope} capture={capture}>
+      <PortalScopeAnchor />
       <EnginePopover.Root open={resolvedOpen} onOpenChange={setOpen}>
         <FloatingLayerContext.Provider value={layer}>{children}</FloatingLayerContext.Provider>
       </EnginePopover.Root>

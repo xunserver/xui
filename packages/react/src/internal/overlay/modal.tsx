@@ -12,6 +12,7 @@ import {
 } from 'react'
 import { mergeRefs } from '../composition/merge-refs.js'
 import {
+  PortalScopeAnchor,
   PortalScopeProvider,
   portalScopeAttributes,
   usePortalScope,
@@ -55,6 +56,7 @@ export function ModalOverlay({ open, defaultOpen, onOpenChange, children }: Moda
   const [scope, capture] = usePortalScopeState()
   return (
     <PortalScopeProvider scope={scope} capture={capture}>
+      <PortalScopeAnchor />
       <EngineDialog.Root open={resolvedOpen} onOpenChange={handleOpenChange} modal>
         <ModalLayerContext.Provider value={layer}>{children}</ModalLayerContext.Provider>
       </EngineDialog.Root>

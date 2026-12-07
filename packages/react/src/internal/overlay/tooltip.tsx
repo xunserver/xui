@@ -12,6 +12,7 @@ import {
 import { mergeRefs } from '../composition/merge-refs.js'
 import { usePortalContainer } from '../context/portal-container.js'
 import {
+  PortalScopeAnchor,
   PortalScopeProvider,
   usePortalScopeCapture,
   usePortalScopeState,
@@ -66,6 +67,7 @@ export function TooltipOverlayRoot({
   const [scope, capture] = usePortalScopeState()
   return (
     <PortalScopeProvider scope={scope} capture={capture}>
+      <PortalScopeAnchor />
       <TooltipOpenContext.Provider value={resolvedOpen}>
         <EngineTooltip.Root open={resolvedOpen} onOpenChange={setOpen}>
           {children}
