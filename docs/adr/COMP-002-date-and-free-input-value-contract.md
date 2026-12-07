@@ -1,6 +1,6 @@
 # COMP-002: Date and free-input value contract
 
-- **Status:** Proposed (Phase 13 W1)
+- **Status:** Accepted (Phase 13 W1)
 - **Date:** 2026-12-07
 - **Phase:** 13 W1 (catalog expansion; post-1.0)
 - **Spec:** `docs/architecture.md` §§13, 14, 18.4, 21, 54–55, 63–64; roadmap `docs/roadmap/2026-12-07-phase-13-catalog-expansion.md` W1; ADR `PRIM-003` (Combobox engine), `COMP-001` (floating vocabulary).
@@ -42,6 +42,20 @@ What is missing is a shared decision on:
    types (ARCH-010).
 
 ## Decision
+
+Ratified on 2026-12-07. The rules below are the accepted W1 contract.
+
+1. **Date/time values are civil ISO strings.** `YYYY-MM-DD` for dates and
+   `HH:mm` for times. `Date`, timestamps, and third-party date-library types are
+   rejected. The format is serializable, RSC-friendly, and has no time-zone
+   ambiguity.
+2. **Freeform and Creatable are capabilities, not separate components.**
+   `Freeform` is `Combobox.allowCustomValue`; `Creatable` is
+   `MultiSelect.onCreate`; `TagInput` is independent. `VirtualizedCombobox`
+   ships as an application recipe first; a Core component requires bundle-size
+   evidence.
+3. **Async creation is application-owned.** The application decides identity,
+   success, and failure; a failed creation never writes `value`.
 
 ### 1. State vocabulary stays the existing one
 

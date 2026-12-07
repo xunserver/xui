@@ -1,6 +1,6 @@
 # DATA-001: DataGrid editing, range selection, and clipboard
 
-- **Status:** Proposed (Phase 13 G1/G2)
+- **Status:** Accepted (Phase 13 G1/G2)
 - **Date:** 2026-12-07
 - **Phase:** 13 G1 (editing, range, clipboard) / G2 compatibility
 - **Spec:** `docs/architecture.md` §§24–28, 43, 54–55, 63–64; roadmap `docs/roadmap/2026-12-07-phase-13-catalog-expansion.md` G1/G2; ADR `GRID-001` (engine boundary).
@@ -28,6 +28,16 @@ The decision must be additive: no existing consumer should need to change code
 to keep the current behavior.
 
 ## Decision
+
+Ratified on 2026-12-07. The rules below are the accepted G1 contract.
+
+4. **Paste is atomic by default.** The whole pasted block commits or none of it
+   does; G1 has no partial-accept mode.
+5. **Range selection clears on sort, filter, column reorder, visibility, and
+   pinning changes.** Simple and predictable beats silently moving a selection.
+6. **`DataGridState` gains optional fields only.** The release is `0.2.0`
+   (minor), new features are off by default, and existing behavior and the
+   100,000-row benchmark stay unchanged.
 
 ### 1. Cell editing is cell-scoped and app-owned
 
