@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceHash": "sha256:2eef5a79918dc68baa3a35e84bf2c372c300a04c184484dfdf487a77e79f2e66",
+  "sourceHash": "sha256:88957f14ba741b0533d39dc70e6635f4e4bea6e132ca2c460b5ffa517d74137b",
   "generatedBy": "scripts/docs/build.mjs",
   "releaseStage": "pre-1.0",
   "core": {
@@ -50,7 +50,8 @@
       "toggle",
       "toggle-group",
       "toolbar",
-      "tooltip"
+      "tooltip",
+      "visually-hidden"
     ]
   },
   "dataGrid": {
@@ -1387,6 +1388,11 @@
           "nativeProps": [],
           "props": [
             {
+              "name": "disabled",
+              "type": "boolean",
+              "optional": true
+            },
+            {
               "name": "value",
               "type": "string",
               "optional": true
@@ -1607,6 +1613,11 @@
         }
       ],
       "props": [
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true
+        },
         {
           "name": "value",
           "type": "string",
@@ -5458,6 +5469,12 @@
           "path": "docs/components/examples/drawer/basic.tsx",
           "publishedPath": "docs/examples/drawer/basic.tsx",
           "source": "import { Drawer } from '@xui/react'\n\nexport default function DrawerBasic() {\n  return (\n    <div data-testid=\"example-drawer-basic\">\n      <Drawer.Root>\n        <Drawer.Trigger>Open filters</Drawer.Trigger>\n        <Drawer.Content side=\"right\">\n          <Drawer.Header>\n            <Drawer.Title>Filters</Drawer.Title>\n            <Drawer.Description>Refine the blotter.</Drawer.Description>\n          </Drawer.Header>\n          <Drawer.Body>Venue and symbol filters.</Drawer.Body>\n          <Drawer.Footer>\n            <Drawer.Close>Close</Drawer.Close>\n          </Drawer.Footer>\n        </Drawer.Content>\n      </Drawer.Root>\n    </div>\n  )\n}\n"
+        },
+        {
+          "id": "form-combobox",
+          "path": "docs/components/examples/drawer/form-combobox.tsx",
+          "publishedPath": "docs/examples/drawer/form-combobox.tsx",
+          "source": "import { Button, Combobox, Drawer, Field } from '@xui/react'\n\nexport default function DrawerFormCombobox() {\n  return (\n    <div data-testid=\"example-drawer-form-combobox\">\n    <Drawer.Root>\n      <Drawer.Trigger>New order</Drawer.Trigger>\n      <Drawer.Content>\n        <Drawer.Header>\n          <Drawer.Title>New order</Drawer.Title>\n        </Drawer.Header>\n        <Drawer.Body>\n          <form noValidate>\n            <Field.Root required>\n              <Field.Label>Symbol</Field.Label>\n              <Combobox.Root defaultValue=\"AAPL\">\n                <Combobox.Input aria-label=\"Symbol\" />\n                <Combobox.Content>\n                  <Combobox.Item value=\"AAPL\">AAPL</Combobox.Item>\n                  <Combobox.Item value=\"MSFT\">MSFT</Combobox.Item>\n                  <Combobox.Item value=\"NVDA\">NVDA</Combobox.Item>\n                </Combobox.Content>\n              </Combobox.Root>\n              <Field.Error>Choose a symbol.</Field.Error>\n            </Field.Root>\n            <Button type=\"submit\">Review order</Button>\n          </form>\n        </Drawer.Body>\n      </Drawer.Content>\n    </Drawer.Root>\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -10916,43 +10933,277 @@
       "typeShapes": [
         {
           "name": "DataGridColumn",
-          "declaration": "export interface DataGridColumn<T> {\n    readonly id: string;\n    readonly header: ReactNode | ((context: DataGridHeaderContext<T>) => ReactNode);\n    readonly accessor?: ((row: T) => unknown) | undefined;\n    readonly cell?: ((context: DataGridCellContext<T>) => ReactNode) | undefined;\n    readonly sortable?: boolean | undefined;\n    readonly sortComparator?: ((a: T, b: T) => number) | undefined;\n    readonly resizable?: boolean | undefined;\n    readonly width?: number | undefined;\n    readonly minWidth?: number | undefined;\n    readonly maxWidth?: number | undefined;\n    readonly align?: 'start' | 'center' | 'end' | undefined;\n}"
+          "declaration": "export interface DataGridColumn<T> {\n    readonly id: string;\n    readonly header: ReactNode | ((context: DataGridHeaderContext<T>) => ReactNode);\n    readonly accessor?: ((row: T) => unknown) | undefined;\n    readonly cell?: ((context: DataGridCellContext<T>) => ReactNode) | undefined;\n    readonly sortable?: boolean | undefined;\n    readonly sortComparator?: ((a: T, b: T) => number) | undefined;\n    readonly resizable?: boolean | undefined;\n    readonly width?: number | undefined;\n    readonly minWidth?: number | undefined;\n    readonly maxWidth?: number | undefined;\n    readonly align?: 'start' | 'center' | 'end' | undefined;\n}",
+          "fields": [
+            {
+              "name": "id",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "description": ""
+            },
+            {
+              "name": "header",
+              "type": "ReactNode | ((context: DataGridHeaderContext<T>) => ReactNode)",
+              "required": true,
+              "default": null,
+              "description": ""
+            },
+            {
+              "name": "accessor",
+              "type": "((row: T) => unknown) | undefined",
+              "required": false,
+              "default": null,
+              "description": ""
+            },
+            {
+              "name": "cell",
+              "type": "((context: DataGridCellContext<T>) => ReactNode) | undefined",
+              "required": false,
+              "default": null,
+              "description": ""
+            },
+            {
+              "name": "sortable",
+              "type": "boolean | undefined",
+              "required": false,
+              "default": null,
+              "description": ""
+            },
+            {
+              "name": "sortComparator",
+              "type": "((a: T, b: T) => number) | undefined",
+              "required": false,
+              "default": null,
+              "description": ""
+            },
+            {
+              "name": "resizable",
+              "type": "boolean | undefined",
+              "required": false,
+              "default": null,
+              "description": ""
+            },
+            {
+              "name": "width",
+              "type": "number | undefined",
+              "required": false,
+              "default": null,
+              "description": ""
+            },
+            {
+              "name": "minWidth",
+              "type": "number | undefined",
+              "required": false,
+              "default": null,
+              "description": ""
+            },
+            {
+              "name": "maxWidth",
+              "type": "number | undefined",
+              "required": false,
+              "default": null,
+              "description": ""
+            },
+            {
+              "name": "align",
+              "type": "'start' | 'center' | 'end' | undefined",
+              "required": false,
+              "default": null,
+              "description": ""
+            }
+          ]
         },
         {
           "name": "DataGridState",
-          "declaration": "export interface DataGridState {\n    readonly sorting: readonly DataGridSort[];\n    readonly rowSelection: readonly DataGridRowId[];\n    readonly columnOrder: readonly string[];\n    readonly columnVisibility: Readonly<Record<string, boolean>>;\n    readonly columnSizing: Readonly<Record<string, number>>;\n    readonly columnPinning: DataGridColumnPinning;\n}"
+          "declaration": "export interface DataGridState {\n    readonly sorting: readonly DataGridSort[];\n    readonly rowSelection: readonly DataGridRowId[];\n    readonly columnOrder: readonly string[];\n    readonly columnVisibility: Readonly<Record<string, boolean>>;\n    readonly columnSizing: Readonly<Record<string, number>>;\n    readonly columnPinning: DataGridColumnPinning;\n}",
+          "fields": [
+            {
+              "name": "sorting",
+              "type": "readonly DataGridSort[]",
+              "required": true,
+              "default": null,
+              "description": ""
+            },
+            {
+              "name": "rowSelection",
+              "type": "readonly DataGridRowId[]",
+              "required": true,
+              "default": null,
+              "description": ""
+            },
+            {
+              "name": "columnOrder",
+              "type": "readonly string[]",
+              "required": true,
+              "default": null,
+              "description": ""
+            },
+            {
+              "name": "columnVisibility",
+              "type": "Readonly<Record<string, boolean>>",
+              "required": true,
+              "default": null,
+              "description": ""
+            },
+            {
+              "name": "columnSizing",
+              "type": "Readonly<Record<string, number>>",
+              "required": true,
+              "default": null,
+              "description": ""
+            },
+            {
+              "name": "columnPinning",
+              "type": "DataGridColumnPinning",
+              "required": true,
+              "default": null,
+              "description": ""
+            }
+          ]
         },
         {
           "name": "DataGridHandle",
-          "declaration": "export interface DataGridHandle {\n    readonly element: HTMLDivElement | null;\n    focusCell(rowId: DataGridRowId, columnId: string): void;\n    scrollToRow(rowId: DataGridRowId, options?: DataGridScrollOptions): void;\n    scrollToIndex(index: number, options?: DataGridScrollOptions): void;\n    getVisibleRange(): {\n        startIndex: number;\n        endIndex: number;\n    } | null;\n    getState(): DataGridState;\n    setState(updater: DataGridStateUpdater): void;\n    setSorting(sorting: readonly DataGridSort[]): void;\n    toggleSort(columnId: string, additive?: boolean): void;\n    setRowSelection(rowIds: readonly DataGridRowId[]): void;\n    setColumnVisibility(columnId: string, visible: boolean): void;\n    setColumnPinned(columnId: string, position: 'left' | 'right' | false): void;\n    setColumnOrder(columnIds: readonly string[]): void;\n    setColumnSize(columnId: string, width: number): void;\n    moveColumn(columnId: string, targetIndex: number): void;\n}"
+          "declaration": "export interface DataGridHandle {\n    readonly element: HTMLDivElement | null;\n    focusCell(rowId: DataGridRowId, columnId: string): void;\n    scrollToRow(rowId: DataGridRowId, options?: DataGridScrollOptions): void;\n    scrollToIndex(index: number, options?: DataGridScrollOptions): void;\n    getVisibleRange(): {\n        startIndex: number;\n        endIndex: number;\n    } | null;\n    getState(): DataGridState;\n    setState(updater: DataGridStateUpdater): void;\n    setSorting(sorting: readonly DataGridSort[]): void;\n    toggleSort(columnId: string, additive?: boolean): void;\n    setRowSelection(rowIds: readonly DataGridRowId[]): void;\n    setColumnVisibility(columnId: string, visible: boolean): void;\n    setColumnPinned(columnId: string, position: 'left' | 'right' | false): void;\n    setColumnOrder(columnIds: readonly string[]): void;\n    setColumnSize(columnId: string, width: number): void;\n    moveColumn(columnId: string, targetIndex: number): void;\n}",
+          "fields": [
+            {
+              "name": "element",
+              "type": "HTMLDivElement | null",
+              "required": true,
+              "default": null,
+              "description": ""
+            }
+          ]
         },
         {
           "name": "DataGridRealtimeStore",
-          "declaration": "export interface DataGridRealtimeStore<TValue = unknown> {\n    subscribe(key: DataGridCellKey, listener: () => void): () => void;\n    getSnapshot(key: DataGridCellKey): TValue;\n    getServerSnapshot?(key: DataGridCellKey): TValue;\n}"
+          "declaration": "export interface DataGridRealtimeStore<TValue = unknown> {\n    subscribe(key: DataGridCellKey, listener: () => void): () => void;\n    getSnapshot(key: DataGridCellKey): TValue;\n    getServerSnapshot?(key: DataGridCellKey): TValue;\n}",
+          "fields": []
         },
         {
           "name": "DataGridRealtimeOptions",
-          "declaration": "export interface DataGridRealtimeOptions<TValue = unknown> {\n    readonly store: DataGridRealtimeStore<TValue>;\n    readonly columnIds?: readonly string[] | undefined;\n    readonly active?: boolean | undefined;\n}"
+          "declaration": "export interface DataGridRealtimeOptions<TValue = unknown> {\n    readonly store: DataGridRealtimeStore<TValue>;\n    readonly columnIds?: readonly string[] | undefined;\n    readonly active?: boolean | undefined;\n}",
+          "fields": [
+            {
+              "name": "store",
+              "type": "DataGridRealtimeStore<TValue>",
+              "required": true,
+              "default": null,
+              "description": ""
+            },
+            {
+              "name": "columnIds",
+              "type": "readonly string[] | undefined",
+              "required": false,
+              "default": null,
+              "description": ""
+            },
+            {
+              "name": "active",
+              "type": "boolean | undefined",
+              "required": false,
+              "default": null,
+              "description": ""
+            }
+          ]
         },
         {
           "name": "DataGridCellContext",
-          "declaration": "export interface DataGridCellContext<T> {\n    readonly row: T;\n    readonly rowId: DataGridRowId;\n    readonly column: DataGridColumn<T>;\n    readonly rowIndex: number;\n    readonly columnIndex: number;\n    readonly value: unknown;\n    readonly realtimeValue: unknown;\n}"
+          "declaration": "export interface DataGridCellContext<T> {\n    readonly row: T;\n    readonly rowId: DataGridRowId;\n    readonly column: DataGridColumn<T>;\n    readonly rowIndex: number;\n    readonly columnIndex: number;\n    readonly value: unknown;\n    readonly realtimeValue: unknown;\n}",
+          "fields": [
+            {
+              "name": "row",
+              "type": "T",
+              "required": true,
+              "default": null,
+              "description": ""
+            },
+            {
+              "name": "rowId",
+              "type": "DataGridRowId",
+              "required": true,
+              "default": null,
+              "description": ""
+            },
+            {
+              "name": "column",
+              "type": "DataGridColumn<T>",
+              "required": true,
+              "default": null,
+              "description": ""
+            },
+            {
+              "name": "rowIndex",
+              "type": "number",
+              "required": true,
+              "default": null,
+              "description": ""
+            },
+            {
+              "name": "columnIndex",
+              "type": "number",
+              "required": true,
+              "default": null,
+              "description": ""
+            },
+            {
+              "name": "value",
+              "type": "unknown",
+              "required": true,
+              "default": null,
+              "description": ""
+            },
+            {
+              "name": "realtimeValue",
+              "type": "unknown",
+              "required": true,
+              "default": null,
+              "description": ""
+            }
+          ]
         },
         {
           "name": "DataGridSort",
-          "declaration": "export interface DataGridSort {\n    readonly id: string;\n    readonly desc: boolean;\n}"
+          "declaration": "export interface DataGridSort {\n    readonly id: string;\n    readonly desc: boolean;\n}",
+          "fields": [
+            {
+              "name": "id",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "description": ""
+            },
+            {
+              "name": "desc",
+              "type": "boolean",
+              "required": true,
+              "default": null,
+              "description": ""
+            }
+          ]
         },
         {
           "name": "DataGridSelectionMode",
-          "declaration": "export type DataGridSelectionMode = 'none' | 'single' | 'multiple';"
+          "declaration": "export type DataGridSelectionMode = 'none' | 'single' | 'multiple';",
+          "fields": []
         },
         {
           "name": "DataGridStateUpdater",
-          "declaration": "export type DataGridStateUpdater = DataGridState | ((previous: DataGridState) => DataGridState);"
+          "declaration": "export type DataGridStateUpdater = DataGridState | ((previous: DataGridState) => DataGridState);",
+          "fields": []
         },
         {
           "name": "DataGridScrollOptions",
-          "declaration": "export interface DataGridScrollOptions {\n    readonly align?: 'start' | 'center' | 'end' | 'auto';\n}"
+          "declaration": "export interface DataGridScrollOptions {\n    readonly align?: 'start' | 'center' | 'end' | 'auto';\n}",
+          "fields": [
+            {
+              "name": "align",
+              "type": "'start' | 'center' | 'end' | 'auto'",
+              "required": false,
+              "default": null,
+              "description": ""
+            }
+          ]
         }
       ],
       "variants": [],

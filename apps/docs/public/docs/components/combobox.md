@@ -74,6 +74,7 @@ Props type: `ComboboxRootProps`. Renders `<div>`.
 
 | Prop | Type | Optional | Default |
 | --- | --- | --- | --- |
+| `disabled` | `boolean` | yes | — |
 | `value` | `string` | yes | — |
 | `defaultValue` | `string` | yes | — |
 | `onValueChange` | `((value: string) => void)` | yes | — |

@@ -171,6 +171,38 @@ const NATIVE_PROP_NOTES = {
 
 const read = (relativePath) => readFileSync(path.join(repoRoot, relativePath), 'utf8')
 const readJson = (relativePath) => JSON.parse(read(relativePath))
+
+function typeShapeFields(declaration) {
+  const source = ts.createSourceFile('shape.d.ts', declaration, ts.ScriptTarget.Latest, true)
+  const fields = []
+  const addMembers = (members) => {
+    for (const member of members) {
+      if (!ts.isPropertySignature(member)) continue
+      const name = member.name.getText(source)
+      const type = member.type?.getText(source) ?? 'unknown'
+      const jsdoc = ts.getJSDocCommentsAndTags(member)
+      const text = jsdoc
+        .map((comment) => ('comment' in comment && typeof comment.comment === 'string' ? comment.comment : ''))
+        .join(' ')
+        .trim()
+      const defaultMatch = /@default\s+(.+)/.exec(text)
+      fields.push({
+        name,
+        type,
+        required: member.questionToken === undefined,
+        default: defaultMatch?.[1]?.trim() ?? null,
+        description: text.replace(/@default\s+.+/, '').trim(),
+      })
+    }
+  }
+  source.forEachChild((node) => {
+    if (ts.isInterfaceDeclaration(node)) addMembers(node.members)
+    else if (ts.isTypeAliasDeclaration(node) && node.type !== undefined && ts.isTypeLiteralNode(node.type)) {
+      addMembers(node.type.members)
+    }
+  })
+  return fields
+}
 const posix = (value) => value.split(path.sep).join('/')
 
 function walk(directory) {
@@ -686,7 +718,11 @@ export function computeArtifacts() {
         errors.push(`${fragment.file}: type shape ${name} is not a public declaration`)
         continue
       }
-      typeShapes.push({ name, declaration: declaration.declaration })
+      typeShapes.push({
+        name,
+        declaration: declaration.declaration,
+        fields: typeShapeFields(declaration.declaration),
+      })
     }
 
     const merged = new Map()
@@ -709,17 +745,38 @@ export function computeArtifacts() {
     }
 
     const packageName = frontmatter.package
+    const coreExports = new Set(Object.keys(readJson('packages/react/package.json').exports))
+    const dataGridExports = new Set(Object.keys(readJson('packages/data-grid/package.json').exports))
+    const derivedImportPath =
+      packageName === '@xui/data-grid'
+        ? dataGridExports.has(`./${slug}`)
+          ? `@xui/data-grid/${slug}`
+          : '@xui/data-grid'
+        : coreExports.has(`./${slug}`)
+          ? `@xui/react/${slug}`
+          : coreExports.has('.')
+            ? '@xui/react'
+            : null
+    if (derivedImportPath === null) {
+      errors.push(`${fragment.file}: cannot derive importPath from package exports`)
+      continue
+    }
+    if (frontmatter.importPath !== derivedImportPath) {
+      errors.push(
+        `${fragment.file}: importPath ${frontmatter.importPath} does not match exports (${derivedImportPath})`,
+      )
+    }
     const imports =
       packageName === '@xui/data-grid'
-        ? ['@xui/data-grid']
-        : sortStrings(['@xui/react', frontmatter.importPath])
+        ? [derivedImportPath]
+        : sortStrings(['@xui/react', derivedImportPath])
 
     components.push({
       name: frontmatter.name,
       slug,
       category: frontmatter.category,
       package: packageName,
-      importPath: frontmatter.importPath,
+      importPath: derivedImportPath,
       imports,
       stability: frontmatter.stability,
       since: frontmatter.since,
@@ -767,10 +824,9 @@ export function computeArtifacts() {
     if (!componentSlugs.has(subpath)) errors.push(`packages/react exports ./${subpath} but no docs fragment exists`)
   }
   for (const component of components) {
-    if (component.package === '@xui/react' && component.slug !== 'visually-hidden' && !subpaths.includes(component.slug)) {
+    if (component.package === '@xui/react' && !subpaths.includes(component.slug)) {
       errors.push(`docs fragment ${component.slug} does not map to a public subpath`)
     }
-    if (component.package === '@xui/react' && component.slug === 'visually-hidden') continue
     if (component.package !== '@xui/react' && component.package !== '@xui/data-grid') {
       errors.push(`docs fragment ${component.slug} points at an unknown package ${component.package}`)
     }
@@ -1021,6 +1077,7 @@ Fragment: [\`/docs/components/${component.slug}.md\`](/docs/components/${compone
 - When a Server Component composes children into Field, pass \`hasDescription\` and \`hasError\` explicitly; the client cannot inspect server-rendered children.
 - DataGrid selection modes are \`none\`, \`single\`, and \`multiple\`. Row identity always comes from \`getRowId\`; \`rowHeight\` is fixed in 0.x; realtime data is an application-owned store.
 - DataGrid keyboard: arrow keys move one cell, Home/End move within a row, Space toggles row selection when selection is enabled.
+- Floating overlays opened inside Dialog, Drawer, or AlertDialog portal into that modal's content; no extra portal container or theme wrapper is needed.
 
 ## Machine-readable manifest
 

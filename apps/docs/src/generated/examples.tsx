@@ -36,42 +36,43 @@ import Example33 from '@xui/docs-examples/context-menu/basic'
 import Example34 from '@xui/docs-examples/dialog/basic'
 import Example35 from '@xui/docs-examples/dialog/controlled'
 import Example36 from '@xui/docs-examples/drawer/basic'
-import Example37 from '@xui/docs-examples/dropdown-menu/basic'
-import Example38 from '@xui/docs-examples/popover/basic'
-import Example39 from '@xui/docs-examples/popover/controlled'
-import Example40 from '@xui/docs-examples/tooltip/basic'
-import Example41 from '@xui/docs-examples/accordion/basic'
-import Example42 from '@xui/docs-examples/accordion/multiple'
-import Example43 from '@xui/docs-examples/breadcrumb/basic'
-import Example44 from '@xui/docs-examples/collapsible/basic'
-import Example45 from '@xui/docs-examples/pagination/basic'
-import Example46 from '@xui/docs-examples/tabs/basic'
-import Example47 from '@xui/docs-examples/tabs/manual'
-import Example48 from '@xui/docs-examples/alert/basic'
-import Example49 from '@xui/docs-examples/alert/tones'
-import Example50 from '@xui/docs-examples/empty-state/basic'
-import Example51 from '@xui/docs-examples/progress/basic'
-import Example52 from '@xui/docs-examples/skeleton/basic'
-import Example53 from '@xui/docs-examples/spinner/basic'
-import Example54 from '@xui/docs-examples/toast/basic'
-import Example55 from '@xui/docs-examples/avatar/basic'
-import Example56 from '@xui/docs-examples/badge/basic'
-import Example57 from '@xui/docs-examples/card/basic'
-import Example58 from '@xui/docs-examples/description-list/basic'
-import Example59 from '@xui/docs-examples/kbd/basic'
-import Example60 from '@xui/docs-examples/separator/basic'
-import Example61 from '@xui/docs-examples/panel/basic'
-import Example62 from '@xui/docs-examples/resizable/basic'
-import Example63 from '@xui/docs-examples/resizable/nested'
-import Example64 from '@xui/docs-examples/toolbar/basic'
-import Example65 from '@xui/docs-examples/toolbar/states'
-import Example66 from '@xui/docs-examples/table/basic'
-import Example67 from '@xui/docs-examples/visually-hidden/basic'
-import Example68 from '@xui/docs-examples/data-grid/basic'
-import Example69 from '@xui/docs-examples/data-grid/columns'
-import Example70 from '@xui/docs-examples/data-grid/controlled'
-import Example71 from '@xui/docs-examples/data-grid/manual-sorting'
-import Example72 from '@xui/docs-examples/data-grid/realtime'
+import Example37 from '@xui/docs-examples/drawer/form-combobox'
+import Example38 from '@xui/docs-examples/dropdown-menu/basic'
+import Example39 from '@xui/docs-examples/popover/basic'
+import Example40 from '@xui/docs-examples/popover/controlled'
+import Example41 from '@xui/docs-examples/tooltip/basic'
+import Example42 from '@xui/docs-examples/accordion/basic'
+import Example43 from '@xui/docs-examples/accordion/multiple'
+import Example44 from '@xui/docs-examples/breadcrumb/basic'
+import Example45 from '@xui/docs-examples/collapsible/basic'
+import Example46 from '@xui/docs-examples/pagination/basic'
+import Example47 from '@xui/docs-examples/tabs/basic'
+import Example48 from '@xui/docs-examples/tabs/manual'
+import Example49 from '@xui/docs-examples/alert/basic'
+import Example50 from '@xui/docs-examples/alert/tones'
+import Example51 from '@xui/docs-examples/empty-state/basic'
+import Example52 from '@xui/docs-examples/progress/basic'
+import Example53 from '@xui/docs-examples/skeleton/basic'
+import Example54 from '@xui/docs-examples/spinner/basic'
+import Example55 from '@xui/docs-examples/toast/basic'
+import Example56 from '@xui/docs-examples/avatar/basic'
+import Example57 from '@xui/docs-examples/badge/basic'
+import Example58 from '@xui/docs-examples/card/basic'
+import Example59 from '@xui/docs-examples/description-list/basic'
+import Example60 from '@xui/docs-examples/kbd/basic'
+import Example61 from '@xui/docs-examples/separator/basic'
+import Example62 from '@xui/docs-examples/panel/basic'
+import Example63 from '@xui/docs-examples/resizable/basic'
+import Example64 from '@xui/docs-examples/resizable/nested'
+import Example65 from '@xui/docs-examples/toolbar/basic'
+import Example66 from '@xui/docs-examples/toolbar/states'
+import Example67 from '@xui/docs-examples/table/basic'
+import Example68 from '@xui/docs-examples/visually-hidden/basic'
+import Example69 from '@xui/docs-examples/data-grid/basic'
+import Example70 from '@xui/docs-examples/data-grid/columns'
+import Example71 from '@xui/docs-examples/data-grid/controlled'
+import Example72 from '@xui/docs-examples/data-grid/manual-sorting'
+import Example73 from '@xui/docs-examples/data-grid/realtime'
 
 export const examples: Readonly<Record<string, ComponentType>> = {
   'button/basic': Example1,
@@ -110,42 +111,43 @@ export const examples: Readonly<Record<string, ComponentType>> = {
   'dialog/basic': Example34,
   'dialog/controlled': Example35,
   'drawer/basic': Example36,
-  'dropdown-menu/basic': Example37,
-  'popover/basic': Example38,
-  'popover/controlled': Example39,
-  'tooltip/basic': Example40,
-  'accordion/basic': Example41,
-  'accordion/multiple': Example42,
-  'breadcrumb/basic': Example43,
-  'collapsible/basic': Example44,
-  'pagination/basic': Example45,
-  'tabs/basic': Example46,
-  'tabs/manual': Example47,
-  'alert/basic': Example48,
-  'alert/tones': Example49,
-  'empty-state/basic': Example50,
-  'progress/basic': Example51,
-  'skeleton/basic': Example52,
-  'spinner/basic': Example53,
-  'toast/basic': Example54,
-  'avatar/basic': Example55,
-  'badge/basic': Example56,
-  'card/basic': Example57,
-  'description-list/basic': Example58,
-  'kbd/basic': Example59,
-  'separator/basic': Example60,
-  'panel/basic': Example61,
-  'resizable/basic': Example62,
-  'resizable/nested': Example63,
-  'toolbar/basic': Example64,
-  'toolbar/states': Example65,
-  'table/basic': Example66,
-  'visually-hidden/basic': Example67,
-  'data-grid/basic': Example68,
-  'data-grid/columns': Example69,
-  'data-grid/controlled': Example70,
-  'data-grid/manual-sorting': Example71,
-  'data-grid/realtime': Example72,
+  'drawer/form-combobox': Example37,
+  'dropdown-menu/basic': Example38,
+  'popover/basic': Example39,
+  'popover/controlled': Example40,
+  'tooltip/basic': Example41,
+  'accordion/basic': Example42,
+  'accordion/multiple': Example43,
+  'breadcrumb/basic': Example44,
+  'collapsible/basic': Example45,
+  'pagination/basic': Example46,
+  'tabs/basic': Example47,
+  'tabs/manual': Example48,
+  'alert/basic': Example49,
+  'alert/tones': Example50,
+  'empty-state/basic': Example51,
+  'progress/basic': Example52,
+  'skeleton/basic': Example53,
+  'spinner/basic': Example54,
+  'toast/basic': Example55,
+  'avatar/basic': Example56,
+  'badge/basic': Example57,
+  'card/basic': Example58,
+  'description-list/basic': Example59,
+  'kbd/basic': Example60,
+  'separator/basic': Example61,
+  'panel/basic': Example62,
+  'resizable/basic': Example63,
+  'resizable/nested': Example64,
+  'toolbar/basic': Example65,
+  'toolbar/states': Example66,
+  'table/basic': Example67,
+  'visually-hidden/basic': Example68,
+  'data-grid/basic': Example69,
+  'data-grid/columns': Example70,
+  'data-grid/controlled': Example71,
+  'data-grid/manual-sorting': Example72,
+  'data-grid/realtime': Example73,
 }
 
 export function getExample(slug: string, id: string): ComponentType | undefined {

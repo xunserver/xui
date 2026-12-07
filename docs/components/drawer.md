@@ -37,6 +37,7 @@ parts:
     element: "button"
 examples:
   - id: "basic"
+  - id: "form-combobox"
 propDefaults: {}
 a11y:
   keyboard:

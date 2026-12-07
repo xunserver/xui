@@ -26,7 +26,11 @@ const manifest = JSON.parse(manifestText) as {
     stability: string
     parts: Array<{ name: string; propsType: string; element: string; nativeElement: string | null; nativeProps: Array<{ name: string; note: string }>; props: Array<{ name: string; type: string; optional: boolean; default?: string }> }>
     props: Array<{ name: string; type: string; optional: boolean; default?: string }>
-    typeShapes: Array<{ name: string; declaration: string }>
+    typeShapes: Array<{
+      name: string
+      declaration: string
+      fields: Array<{ name: string; type: string; required: boolean; default: string | null; description: string }>
+    }>
     variants: string[]
     sizes: string[]
     classes: string[]
@@ -119,9 +123,9 @@ describe('docs manifest', () => {
     for (const subpath of subpaths) expect(slugs.has(subpath), subpath).toBe(true)
     expect(slugs.has('visually-hidden')).toBe(true)
     expect(slugs.has('data-grid')).toBe(true)
-    expect(manifest.components).toHaveLength(subpaths.length + 2)
+    expect(manifest.components).toHaveLength(subpaths.length + 1)
     expect(manifest.components.filter((component) => component.package === '@xui/react')).toHaveLength(
-      subpaths.length + 1,
+      subpaths.length,
     )
   })
 
@@ -248,6 +252,50 @@ describe('docs manifest', () => {
     const columnShape = dataGrid?.typeShapes.find((shape) => shape.name === 'DataGridColumn')
     for (const field of ['id', 'header', 'accessor', 'cell', 'sortable', 'width', 'minWidth', 'maxWidth', 'align']) {
       expect(columnShape?.declaration, field).toContain(field)
+    }
+    for (const shape of dataGrid?.typeShapes ?? []) {
+      expect(Array.isArray(shape.fields), shape.name).toBe(true)
+      for (const field of shape.fields) {
+        expect(Object.keys(field).sort()).toEqual([
+          'default',
+          'description',
+          'name',
+          'required',
+          'type',
+        ])
+        expect(typeof field.name).toBe('string')
+        expect(typeof field.type).toBe('string')
+        expect(typeof field.required).toBe('boolean')
+      }
+    }
+    const idField = columnShape?.fields.find((field) => field.name === 'id')
+    expect(idField?.required).toBe(true)
+    const widthField = columnShape?.fields.find((field) => field.name === 'width')
+    expect(widthField?.required).toBe(false)
+  })
+
+  it('derives every importPath from real package exports', () => {
+    const reactExports = Object.keys(
+      (JSON.parse(read('packages/react/package.json')) as { exports: Record<string, unknown> }).exports,
+    )
+    const dataGridExports = Object.keys(
+      (JSON.parse(read('packages/data-grid/package.json')) as { exports: Record<string, unknown> }).exports,
+    )
+    const publicReact = reactExports
+      .filter((key) => key.startsWith('./') && !key.endsWith('.css') && key !== './package.json')
+      .map((key) => `@xui/react/${key.slice(2)}`)
+    const publicDataGrid = dataGridExports
+      .filter((key) => key.startsWith('./') && !key.endsWith('.css') && key !== './package.json')
+      .map((key) => (key === '.' ? '@xui/data-grid' : `@xui/data-grid/${key.slice(2)}`))
+    const manifestPaths = new Set(manifest.components.map((component) => component.importPath))
+    for (const importPath of publicReact) expect(manifestPaths, importPath).toContain(importPath)
+    for (const importPath of publicDataGrid) expect(manifestPaths, importPath).toContain(importPath)
+    for (const component of manifest.components) {
+      const valid =
+        component.package === '@xui/react'
+          ? component.importPath === '@xui/react' || publicReact.includes(component.importPath)
+          : component.importPath === '@xui/data-grid' || publicDataGrid.includes(component.importPath)
+      expect(valid, `${component.slug} -> ${component.importPath}`).toBe(true)
     }
   })
 
