@@ -1,5 +1,14 @@
 import { execFileSync } from 'node:child_process'
-import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  readdirSync,
+  rmSync,
+  symlinkSync,
+  writeFileSync,
+} from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { describe, expect, it } from 'vitest'
@@ -183,6 +192,91 @@ describe('packed artifacts', () => {
         { cwd: consumer, encoding: 'utf8' },
       )
       expect(subpath).toContain('subpaths-ok')
+
+      const partModule = readInstalled('@xui/react/dist/button/button.js')
+      expect(partModule).toMatch(/^['"]use client['"]/)
+      expect(readInstalled('@xui/react/dist/button/index.js')).not.toMatch(/^['"]use client['"]/)
+      expect(readInstalled('@xui/react/dist/card/index.js')).not.toMatch(/^['"]use client['"]/)
+
+      let cssDepth = 0
+      for (const character of reactStyles) {
+        if (character === '{') cssDepth += 1
+        if (character === '}') cssDepth -= 1
+        expect(cssDepth).toBeGreaterThanOrEqual(0)
+      }
+      expect(cssDepth).toBe(0)
+      expect(reactStyles).not.toMatch(/@import\s+(?:url\()?['"]?[^"')]+\.css/)
+
+      writeFileSync(
+        path.join(consumer, 'consumer.tsx'),
+        `import { Button, Card, Field, Table, Toast, type ButtonProps } from '@xui/react'
+import { CardHeader } from '@xui/react/card'
+import { TableRow } from '@xui/react/table'
+
+const button: ButtonProps = { variant: 'primary' }
+const provider = Toast.Provider
+void provider
+
+export function App() {
+  return (
+    <Card.Root>
+      <CardHeader>Artifact header</CardHeader>
+      <Field.Root>
+        <Field.Label>Artifact</Field.Label>
+        <Button {...button}>Go</Button>
+      </Field.Root>
+      <Table.Root>
+        <Table.Body>
+          <TableRow>
+            <Table.Cell>Value</Table.Cell>
+          </TableRow>
+        </Table.Body>
+      </Table.Root>
+    </Card.Root>
+  )
+}
+`,
+      )
+      for (const typePackage of ['@types/react', '@types/react-dom', 'csstype']) {
+        const target = path.join(consumer, 'node_modules', typePackage)
+        if (!existsSync(target)) {
+          mkdirSync(path.dirname(target), { recursive: true })
+          symlinkSync(path.join(root, 'node_modules', typePackage), target, 'dir')
+        }
+      }
+      writeFileSync(
+        path.join(consumer, 'tsconfig.json'),
+        JSON.stringify({
+          compilerOptions: {
+            target: 'ES2022',
+            module: 'NodeNext',
+            moduleResolution: 'NodeNext',
+            jsx: 'react-jsx',
+            strict: true,
+            noEmit: true,
+            skipLibCheck: true,
+            esModuleInterop: true,
+            allowSyntheticDefaultImports: true,
+            types: ['react', 'react-dom'],
+          },
+          include: ['consumer.tsx'],
+        }),
+      )
+      execFileSync(path.join(root, 'node_modules/.bin/tsc'), ['-p', path.join(consumer, 'tsconfig.json')], {
+        cwd: consumer,
+        stdio: 'inherit',
+      })
+
+      const ssr = execFileSync(
+        process.execPath,
+        [
+          '--input-type=module',
+          '-e',
+          "import React from 'react'; import { renderToStaticMarkup } from 'react-dom/server'; import { Button } from '@xui/react/button'; import { Card } from '@xui/react/card'; const html = renderToStaticMarkup(React.createElement(Card.Root, null, React.createElement(Button, null, 'Artifact'))); console.log(html.includes('xui-card') && html.includes('xui-button') ? 'ssr-ok' : html)",
+        ],
+        { cwd: consumer, encoding: 'utf8' },
+      )
+      expect(ssr).toContain('ssr-ok')
 
       const reactPackage = JSON.parse(readInstalled('@xui/react/package.json')) as {
         dependencies?: Record<string, string>

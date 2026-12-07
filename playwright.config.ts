@@ -57,7 +57,7 @@ export default defineConfig({
     { name: 'vite-react', use: { baseURL: 'http://127.0.0.1:4173' } },
     { name: 'no-tailwind', use: { baseURL: 'http://127.0.0.1:4174' } },
     { name: 'company-theme', use: { baseURL: 'http://127.0.0.1:4175' } },
-    { name: 'visual-theme', use: { baseURL: 'http://127.0.0.1:4176' }, testMatch: /(visual|phase-5-warnings|phase-6-theme|phase-7-theme)\.spec\.ts/ },
+    { name: 'visual-theme', use: { baseURL: 'http://127.0.0.1:4176' }, testMatch: /(visual|phase-5-warnings|phase-6-theme|phase-7-theme|axe)\.spec\.ts/ },
     {
       name: 'visual-theme-dev',
       use: { baseURL: 'http://127.0.0.1:5176' },

@@ -617,3 +617,12 @@ dependencies.
 - `Pagination` is a controlled page control: `page`, `pageCount`, `onPageChange`, `siblingCount`; page buttons are native buttons with `aria-current="page"`, previous/next are disabled at the boundaries, and ellipses are non-focusable.
 
 These components do not add Workspace APIs, DataGrid behavior, or new token roles.
+
+## Runtime and implementation notes
+
+- **Bundler consumption.** XUI is consumed through a bundler (Vite, Next, webpack, etc.). Development warnings are gated by the literal `process.env.NODE_ENV` expression so bundlers replace it at build time; production bundles contain no dev-warning bodies. A no-bundler native ESM browser is not a supported target.
+- **Engine DOM details.** Primitive engines may leave the following in SSR or hydrated markup; they are implementation details, not public API: generated ids prefixed `radix-`, `data-radix-collection-item`, `animation-duration:0s` on Tabs content, and inline positioning/`pointer-events` styles on `aria-hidden` internal inputs. The accepted range is exactly those; XUI rejects engine class names, engine-prefixed data attributes other than `data-radix-collection-item`, engine-prefixed custom properties, and engine types in public declarations. The public contract remains documented `.xui-*` classes, documented `data-*` states, and documented CSS variables.
+- **Escape ownership.** When XUI owns Escape for the top overlay, it calls `preventDefault()` and `stopImmediatePropagation()`. Document-level Escape listeners registered after XUI do not run for that event; applications that must observe it should listen in the capture phase or check `defaultPrevented`.
+- **Toast scope capture.** `Toast.Viewport` captures the nearest `data-xui-theme`/`data-xui-density` at mount and carries it through the portal. Dynamic theme or density changes after mount are not re-captured; remount the viewport (for example with a `key`) to move it to a new scope.
+- **Menu submenu timing.** Submenus are supported with hover-only or keyboard-only input. Mixing a hover-opened submenu with a keyboard Escape inside the hover delay is explicitly unsupported; use keyboard-only interaction for deterministic Escape ownership.
+- **Controlled close.** `onOpenChange(false)` is emitted once per Escape even when the engine and XUI both request the close.

@@ -256,6 +256,39 @@ function CollapsibleSection({ open }: { open: boolean }) {
   )
 }
 
+function ControlledDialogSection() {
+  const [open, setOpen] = useState(false)
+  const [changes, setChanges] = useState<string[]>([])
+  return (
+    <section aria-label="controlled dialog probe" data-testid="p5-controlled-dialog">
+      <Button
+        data-testid="p5-controlled-dialog-trigger"
+        onClick={() => {
+          setChanges((previous) => [...previous, 'opened'])
+          setOpen(true)
+        }}
+      >
+        Controlled dialog
+      </Button>
+      <Dialog.Root
+        open={open}
+        onOpenChange={(next) => {
+          setChanges((previous) => [...previous, String(next)])
+          setOpen(next)
+        }}
+      >
+        <Dialog.Content>
+          <Dialog.Header>
+            <Dialog.Title>Controlled dialog</Dialog.Title>
+          </Dialog.Header>
+          <Dialog.Body>Controlled body</Dialog.Body>
+        </Dialog.Content>
+      </Dialog.Root>
+      <output data-testid="p5-controlled-dialog-changes">{changes.join(',')}</output>
+    </section>
+  )
+}
+
 function NestedSection() {
   return (
     <section aria-label="nested probe" data-testid="p5-nested">
@@ -346,6 +379,7 @@ export function Phase5Probe() {
       <AccordionSection open={false} />
       <CollapsibleSection open={false} />
       <NestedSection />
+      <ControlledDialogSection />
     </div>
   )
 }

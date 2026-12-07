@@ -2075,19 +2075,19 @@
 
   .xui-badge[data-tone='success'] {
     --badge-bg: color-mix(in srgb, var(--xui-success) 15%, transparent);
-    --badge-fg: var(--xui-success);
+    --badge-fg: var(--xui-foreground);
     --badge-border: var(--xui-success);
   }
 
   .xui-badge[data-tone='warning'] {
     --badge-bg: color-mix(in srgb, var(--xui-warning) 15%, transparent);
-    --badge-fg: var(--xui-warning);
+    --badge-fg: var(--xui-foreground);
     --badge-border: var(--xui-warning);
   }
 
   .xui-badge[data-tone='danger'] {
     --badge-bg: color-mix(in srgb, var(--xui-danger) 15%, transparent);
-    --badge-fg: var(--xui-danger);
+    --badge-fg: var(--xui-foreground);
     --badge-border: var(--xui-danger);
   }
 

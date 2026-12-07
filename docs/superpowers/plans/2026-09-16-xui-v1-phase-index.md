@@ -72,7 +72,7 @@ Phase 10 Trading Terminal Reference examples/trading-terminal
 | 5 | Overlay and Navigation | `@xui/react` menus, remaining modal, tabs/disclosure | [phase-5 implementation](./2026-12-06-phase-5-overlay-navigation-implementation.md) | [phase-5](./2026-09-16-phase-5-overlay-and-navigation.md) |
 | 6 | Desktop Foundation | `@xui/react` toolbar / panel / resizable / table | [phase-6 implementation](./2026-12-06-phase-6-desktop-foundation-implementation.md) | [phase-6](./2026-09-16-phase-6-desktop-foundation.md) |
 | 7 | Supporting Components | `@xui/react` feedback / display / leftover navigation | [phase-7 implementation](./2026-12-06-phase-7-supporting-components-implementation.md) | [phase-7](./2026-09-16-phase-7-supporting-components.md) |
-| 8 | Core Hardening | tests, fixtures, visual, a11y, packing — no new components | not written | [phase-8](./2026-09-16-phase-8-core-hardening.md) |
+| 8 | Core Hardening | tests, fixtures, visual, a11y, packing — no new components | [phase-8 plan](./2026-12-07-phase-8-core-hardening-plan.md) | [phase-8](./2026-09-16-phase-8-core-hardening.md) |
 | 9 | DataGrid Beta | `@xui/data-grid` | [phase-9 implementation](./2026-12-06-phase-9-data-grid-beta-implementation.md) | [phase-9](./2026-09-16-phase-9-data-grid-beta.md) |
 | 10 | Trading Terminal Reference | `examples/trading-terminal` | not written | [phase-10](./2026-09-16-phase-10-trading-terminal-reference.md) |
 | 11 | Core 1.0 RC | versioning / changelog / contract freeze | not written | [phase-11](./2026-09-16-phase-11-core-10-rc.md) |
@@ -348,7 +348,9 @@ Short contracts so a later writing-plans author does not reopen earlier phases.
 7. Phase 5 now has its TDD implementation plan:
    [2026-12-06-phase-5-overlay-navigation-implementation.md](./2026-12-06-phase-5-overlay-navigation-implementation.md).
    Tabs identity is recorded in `docs/adr/NAV-001-tabs-and-disclosure-identity.md`.
-8. Phase 7 now has its TDD implementation plan:
+8. Phase 8 now has its hardening plan:
+   [2026-12-07-phase-8-core-hardening-plan.md](./2026-12-07-phase-8-core-hardening-plan.md).
+9. Phase 7 now has its TDD implementation plan:
    [2026-12-06-phase-7-supporting-components-implementation.md](./2026-12-06-phase-7-supporting-components-implementation.md).
 9. Phase 6 now has its TDD implementation plan:
    [2026-12-06-phase-6-desktop-foundation-implementation.md](./2026-12-06-phase-6-desktop-foundation-implementation.md).

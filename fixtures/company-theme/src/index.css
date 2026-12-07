@@ -1,3 +1,21 @@
 @import "@xui/theme/tokens.css";
 @import "@xui/react/styles.css";
 @import "./company-theme.css";
+
+[data-testid='theme-scope'],
+[data-testid='phase5-probe'],
+[data-testid='phase6-probe'],
+[data-testid='phase7-probe'] {
+  background-color: var(--xui-background);
+  color: var(--xui-foreground);
+}
+
+[data-testid='theme-scope'] {
+  min-height: 100vh;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}

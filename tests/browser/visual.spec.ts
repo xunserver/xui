@@ -71,9 +71,13 @@ test('captures the theme × density grid for every component', async ({ page }, 
   test.setTimeout(300_000)
   const project = testInfo.project.name
   if (project === 'vite-react') {
-    for (const component of PHASE6_COMPONENTS) {
-      await openProbe(page, component.key, 'trading-dark', 'compact', 'default')
-      await capture(page, testInfo, `${component.key}--trading-dark--compact--default--1280x800`)
+    for (const component of COMPONENTS) {
+      await openProbe(page, component.key, 'trading-dark', 'compact', component.defaultProbe)
+      await capture(
+        page,
+        testInfo,
+        `${component.key}--trading-dark--compact--${component.defaultState}--1280x800`,
+      )
     }
     return
   }
@@ -135,9 +139,13 @@ test('captures the Phase 6 grid and state sweep', async ({ page }, testInfo) => 
   test.setTimeout(300_000)
   const project = testInfo.project.name
   if (project === 'vite-react') {
-    for (const component of PHASE6_COMPONENTS) {
-      await openProbe(page, component.key, 'trading-dark', 'compact', 'default')
-      await capture(page, testInfo, `${component.key}--trading-dark--compact--default--1280x800`)
+    for (const component of COMPONENTS) {
+      await openProbe(page, component.key, 'trading-dark', 'compact', component.defaultProbe)
+      await capture(
+        page,
+        testInfo,
+        `${component.key}--trading-dark--compact--${component.defaultState}--1280x800`,
+      )
     }
     return
   }
