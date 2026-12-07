@@ -66,6 +66,7 @@ describe('release workflow', () => {
     const block = yaml.slice(start, yaml.indexOf('- name:', start + 10))
     expect(block).toContain('publish_core')
     expect(block).toContain('publish_data_grid')
+    expect(block).toContain('separate runs')
     expect(block).toContain('::error::')
   })
 
@@ -83,16 +84,19 @@ describe('release workflow', () => {
     expect(yaml.slice(tagStart)).toContain('contents: write')
   })
 
-  it('publishes with pnpm and provenance', () => {
+  it('publishes packed tarballs with npm and provenance', () => {
     for (const token of [
-      'pnpm --filter "$pkg" publish',
-      '--no-git-checks',
+      'pnpm pack',
+      'npm publish "$tgz"',
+      '"${DRY[@]}"',
       '--provenance',
       '--dry-run',
       '--tag',
     ]) {
       expect(yaml).toContain(token)
     }
+    expect(yaml).not.toContain('pnpm publish')
+    expect(yaml).not.toContain('--filter "$pkg" publish')
     expect(yaml).toContain('environment: npm-publish')
   })
 
@@ -132,6 +136,11 @@ describe('release workflow', () => {
       expect(preflight).toContain(token)
     }
     expect(preflight).toContain('STATUS=$?')
+    expect(preflight).toContain('version --json')
+    expect(preflight).toContain('error?.code')
+    expect(preflight).not.toContain("grep -Eqi 'E404")
+    expect(preflight).toContain('2>"$ERR"')
+    expect(preflight).toContain('::warning::')
     expect(preflight).toContain('git ls-remote --tags')
 
     const depStart = preflight.indexOf('REACT_VERSION="$(node -p')
@@ -141,6 +150,8 @@ describe('release workflow', () => {
 
     const dependencyBlock = preflight.slice(depStart, depEnd)
     expect(dependencyBlock).toContain('DEP_STATUS=$?')
+    expect(dependencyBlock).toContain('DEP_CODE=')
+    expect(dependencyBlock).toContain('version --json')
     expect(dependencyBlock).toContain('E404')
     expect(dependencyBlock).toContain('Registry check failed')
     expect(dependencyBlock).toContain('Publish Core first')
@@ -186,8 +197,13 @@ describe('release workflow', () => {
 
     const gridBlock = yaml.slice(gridStart, yaml.indexOf('\n  tag:'))
     expect(gridBlock).toContain('if: ${{ inputs.publish_data_grid }}')
-    expect(gridBlock).toContain('pnpm --filter "@xui/data-grid" publish')
-    expect(gridBlock).toContain('--tag beta')
+    expect(gridBlock).toContain('pack_and_publish @xui/data-grid beta')
+    expect(gridBlock).toContain('npm publish "$tgz"')
+  })
+
+  it('lints workflows in CI', () => {
+    const ci = readRepoText('.github/workflows/ci.yml')
+    expect(ci).toContain('actionlint@v1.7.7')
   })
 
   it('creates tags and releases only after a real publish', () => {
@@ -289,5 +305,16 @@ describe('release runbook', () => {
     expect(document).toContain('publish_core=false')
     expect(document).toContain('publish_data_grid=true')
     expect(document).toContain('--tag beta')
+  })
+
+  it('documents tarball publishing, separate runs, and build prerequisites', () => {
+    const document = readRepoText('docs/release/RELEASE.md')
+    expect(document).toContain('pnpm pack')
+    expect(document).toContain('npm publish')
+    expect(document).toContain('分两次运行')
+    expect(document).toContain('先发 Core')
+    expect(document).toContain('必须先执行 `pnpm build`')
+    expect(document).toContain('复验')
+    expect(document).toContain('warning')
   })
 })

@@ -10,6 +10,8 @@ type PackedManifest = {
 }
 
 describe('data-grid packed manifest', () => {
+  // The release workflow publishes this packed tarball, so the manifest must
+  // not leak workspace: protocols to consumers.
   it('rewrites the workspace dependency to a normal semver range', () => {
     const root = repoRoot()
     const destination = mkdtempSync(path.join(os.tmpdir(), 'xui-grid-pack-'))

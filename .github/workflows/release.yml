@@ -11,7 +11,7 @@ on:
           - latest
         default: rc
       dry_run:
-        description: Pass --dry-run to pnpm publish
+        description: Pass --dry-run to npm publish
         type: boolean
         default: true
       publish_core:
@@ -55,6 +55,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          if [ "${{ inputs.publish_core }}" = "true" ] && [ "${{ inputs.publish_data_grid }}" = "true" ]; then
+            echo "::error::Publish Core and data-grid in separate runs: set exactly one of publish_core / publish_data_grid."
+            exit 1
+          fi
           if [ "${{ inputs.publish_core }}" != "true" ] && [ "${{ inputs.publish_data_grid }}" != "true" ]; then
             echo "::error::Select at least one of publish_core or publish_data_grid."
             exit 1
@@ -105,31 +109,51 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          targets=""
+          targets=()
           if [ "${{ inputs.publish_core }}" = "true" ]; then
             for dir in theme react tailwind; do
               version="$(node -p "require('./packages/$dir/package.json').version")"
-              targets="$targets @xui/$dir@$version"
+              targets+=("@xui/$dir@$version")
             done
           fi
           if [ "${{ inputs.publish_data_grid }}" = "true" ]; then
             version="$(node -p "require('./packages/data-grid/package.json').version")"
-            targets="$targets @xui/data-grid@$version"
+            targets+=("@xui/data-grid@$version")
           fi
-          for target in $targets; do
+
+          npm_error_code() {
+            node -e '
+              let s = "";
+              process.stdin.on("data", (d) => (s += d)).on("end", () => {
+                try {
+                  const j = JSON.parse(s);
+                  process.stdout.write(j.error?.code || "");
+                } catch {
+                  process.stdout.write("PARSE_ERROR");
+                }
+              });
+            '
+          }
+
+          for target in "${targets[@]}"; do
             set +e
-            OUTPUT="$(npm view "$target" version 2>&1)"
+            OUTPUT="$(npm view "$target" version --json 2>/dev/null)"
             STATUS=$?
             set -e
 
             if [ "$STATUS" -eq 0 ]; then
-              echo "::error::$target is already published. See docs/release/RELEASE.md section 6 rollback and dist-tag steps before retrying."
-              exit 1
+              if [ "${{ inputs.dry_run }}" = "true" ]; then
+                echo "::warning::$target is already published; continuing with dry-run verification."
+              else
+                echo "::error::$target is already published. See docs/release/RELEASE.md section 6 rollback and dist-tag steps before retrying."
+                exit 1
+              fi
+              continue
             fi
 
-            if ! printf '%s' "$OUTPUT" | grep -Eqi 'E404|404 Not Found|No match found for version'; then
-              echo "::error::Registry check failed for $target (not a 404); aborting before publish."
-              echo "$OUTPUT"
+            CODE="$(printf '%s' "$OUTPUT" | npm_error_code)"
+            if [ "$CODE" != "E404" ]; then
+              echo "::error::Registry check failed for $target (code: $CODE); aborting before publish."
               exit 1
             fi
           done
@@ -137,53 +161,66 @@ jobs:
           if [ "${{ inputs.publish_data_grid }}" = "true" ]; then
             REACT_VERSION="$(node -p "require('./packages/react/package.json').version")"
             set +e
-            DEP_OUTPUT="$(npm view "@xui/react@$REACT_VERSION" version 2>&1)"
+            DEP_OUTPUT="$(npm view "@xui/react@$REACT_VERSION" version --json 2>/dev/null)"
             DEP_STATUS=$?
             set -e
 
-            if [ "$DEP_STATUS" -eq 0 ]; then
-              : # dependency exists
-            elif printf '%s' "$DEP_OUTPUT" | grep -Eqi 'E404|404 Not Found|No match found for version'; then
-              echo "::error::@xui/react@$REACT_VERSION is not on npm. Publish Core first, then run data-grid in a separate release."
-              exit 1
-            else
-              echo "::error::Registry check failed for @xui/react@$REACT_VERSION (not a 404); aborting before publish."
-              echo "$DEP_OUTPUT"
+            if [ "$DEP_STATUS" -ne 0 ]; then
+              DEP_CODE="$(printf '%s' "$DEP_OUTPUT" | npm_error_code)"
+              if [ "$DEP_CODE" = "E404" ]; then
+                echo "::error::@xui/react@$REACT_VERSION is not on npm. Publish Core first, then run data-grid in a separate release."
+              else
+                echo "::error::Registry check failed for @xui/react@$REACT_VERSION (code: $DEP_CODE); aborting before publish."
+              fi
               exit 1
             fi
           fi
 
           if [ "${{ inputs.publish_core }}" = "true" ]; then
             CORE_VERSION="$(node -p "require('./packages/react/package.json').version")"
+            ERR="$(mktemp)"
             set +e
-            TAGS="$(git ls-remote --tags origin "refs/tags/v$CORE_VERSION" 2>&1)"
+            TAGS="$(git ls-remote --tags origin "refs/tags/v$CORE_VERSION" 2>"$ERR")"
             STATUS=$?
             set -e
             if [ "$STATUS" -ne 0 ]; then
               echo "::error::Tag check failed for v$CORE_VERSION (git ls-remote exit $STATUS); aborting before publish."
-              echo "$TAGS"
+              cat "$ERR"
+              rm -f "$ERR"
               exit 1
             fi
+            rm -f "$ERR"
             if [ -n "$TAGS" ]; then
-              echo "::error::Tag v$CORE_VERSION already exists. See docs/release/RELEASE.md section 6 for manual recovery."
-              exit 1
+              if [ "${{ inputs.dry_run }}" = "true" ]; then
+                echo "::warning::Tag v$CORE_VERSION already exists; continuing with dry-run verification."
+              else
+                echo "::error::Tag v$CORE_VERSION already exists. See docs/release/RELEASE.md section 6 for manual recovery."
+                exit 1
+              fi
             fi
           fi
 
           if [ "${{ inputs.publish_data_grid }}" = "true" ]; then
             GRID_VERSION="$(node -p "require('./packages/data-grid/package.json').version")"
+            ERR="$(mktemp)"
             set +e
-            TAGS="$(git ls-remote --tags origin "refs/tags/data-grid-v$GRID_VERSION" 2>&1)"
+            TAGS="$(git ls-remote --tags origin "refs/tags/data-grid-v$GRID_VERSION" 2>"$ERR")"
             STATUS=$?
             set -e
             if [ "$STATUS" -ne 0 ]; then
               echo "::error::Tag check failed for data-grid-v$GRID_VERSION (git ls-remote exit $STATUS); aborting before publish."
-              echo "$TAGS"
+              cat "$ERR"
+              rm -f "$ERR"
               exit 1
             fi
+            rm -f "$ERR"
             if [ -n "$TAGS" ]; then
-              echo "::error::Tag data-grid-v$GRID_VERSION already exists. See docs/release/RELEASE.md section 6 for manual recovery."
-              exit 1
+              if [ "${{ inputs.dry_run }}" = "true" ]; then
+                echo "::warning::Tag data-grid-v$GRID_VERSION already exists; continuing with dry-run verification."
+              else
+                echo "::error::Tag data-grid-v$GRID_VERSION already exists. See docs/release/RELEASE.md section 6 for manual recovery."
+                exit 1
+              fi
             fi
           fi
       - name: Publish Core packages
@@ -191,19 +228,53 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          DRY=""
-          if [ "${{ inputs.dry_run }}" = "true" ]; then DRY="--dry-run"; fi
+          DRY=()
+          if [ "${{ inputs.dry_run }}" = "true" ]; then DRY=(--dry-run); fi
+          PACK_ROOT="$(mktemp -d)"
+
+          pack_and_publish() {
+            local pkg="$1" tag="$2"
+            local dir="${pkg#@xui/}"
+            local out="$PACK_ROOT/$dir"
+            mkdir -p "$out"
+            ( cd "packages/$dir" && pnpm pack --pack-destination "$out" >/dev/null )
+            local tgz
+            tgz="$(find "$out" -maxdepth 1 -name '*.tgz' -print -quit)"
+            if [ -z "$tgz" ]; then
+              echo "::error::pnpm pack produced no tarball for packages/$dir"
+              exit 1
+            fi
+            npm publish "$tgz" "${DRY[@]}" --provenance --access public --tag "$tag"
+          }
+
           for pkg in @xui/theme @xui/react @xui/tailwind; do
-            pnpm --filter "$pkg" publish --no-git-checks --provenance --access public --tag "${{ inputs.dist_tag }}" $DRY
+            pack_and_publish "$pkg" "${{ inputs.dist_tag }}"
           done
       - name: Publish DataGrid beta
         if: ${{ inputs.publish_data_grid }}
         shell: bash
         run: |
           set -euo pipefail
-          DRY=""
-          if [ "${{ inputs.dry_run }}" = "true" ]; then DRY="--dry-run"; fi
-          pnpm --filter "@xui/data-grid" publish --no-git-checks --provenance --access public --tag beta $DRY
+          DRY=()
+          if [ "${{ inputs.dry_run }}" = "true" ]; then DRY=(--dry-run); fi
+          PACK_ROOT="$(mktemp -d)"
+
+          pack_and_publish() {
+            local pkg="$1" tag="$2"
+            local dir="${pkg#@xui/}"
+            local out="$PACK_ROOT/$dir"
+            mkdir -p "$out"
+            ( cd "packages/$dir" && pnpm pack --pack-destination "$out" >/dev/null )
+            local tgz
+            tgz="$(find "$out" -maxdepth 1 -name '*.tgz' -print -quit)"
+            if [ -z "$tgz" ]; then
+              echo "::error::pnpm pack produced no tarball for packages/$dir"
+              exit 1
+            fi
+            npm publish "$tgz" "${DRY[@]}" --provenance --access public --tag "$tag"
+          }
+
+          pack_and_publish @xui/data-grid beta
 
   tag:
     name: tag

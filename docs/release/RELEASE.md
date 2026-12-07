@@ -44,6 +44,8 @@ Core 三个包必须一起发布、保持完全相同的版本号。`@xui/data-g
 tarball 安装、根入口与子路径导入、CSS 解析、data-grid 安装与类型检查，以及
 Phase 8 已实现的 tarball 上的 `tsc` 类型检查与 SSR/RSC 渲染验证；另有 data-grid
 workspace 依赖改写检查。这些验证直接复用 Phase 8 的产物测试，不再单独实现。
+运行 `pnpm test:artifact` 前必须先执行 `pnpm build`；release workflow 已按
+Build → Test packed artifacts 的顺序执行。
 
 ## 3. Owner 配置清单（必须由 owner 完成，本 PR 不做）
 
@@ -101,11 +103,15 @@ data-grid 使用**自己的** Version Packages PR 消费自己的 changeset；Co
 `pnpm build`、`pnpm test:artifact`，然后：
 
 1. 校验已提交版本：三个 Core 包版本必须相同，且匹配 `1.0.0-rc.<n>`；
-2. 预检 registry：确认每个 `包@版本` 尚不存在；
-3. 对三个 Core 包执行 `pnpm publish --dry-run --provenance --access public --tag rc`。
+2. 预检 registry：用 `npm view "<pkg>@<version>" version --json` 的错误码判断，
+   只有 `E404` 表示未发布；其他错误中止；
+3. 对三个 Core 包执行 `pnpm pack` 生成 tarball，再执行
+   `npm publish <tarball> --dry-run --provenance --access public --tag rc`。
 
 检查日志与生成的 tarball 内容，确认没有缺失 `dist/styles.css`、`README.md`、
-`LICENSE`。`dry_run=true` 不会向 registry 写入任何内容，也不会创建 tag/Release。
+`LICENSE`。`dry_run=true` 不会向 registry 写入任何内容，也不会创建 tag/Release；
+发布后也可以用 dry-run 复验，此时“版本或 tag 已存在”只产生 warning，不会改动
+registry/tag。
 
 ### 4.3 发布 RC
 
@@ -146,10 +152,11 @@ PR 合并后，再次手动运行 Release workflow：`dist_tag=latest`，
    `@xui/react@<version>` 已存在。data-grid tarball 中的 `workspace:*` 会被 pnpm
    改写成当前 workspace 的 `@xui/react` 版本，Core 未发布时不能发 data-grid。
 3. 再单独运行 Release workflow，设置 `publish_core=false`、`publish_data_grid=true`。
+   Core 与 data-grid 必须分两次运行，两者同时为 true 会被拒绝。
    `dist_tag` 可以是 `rc` 或 `latest`，但它只影响 Core；data-grid 始终使用
-   `--tag beta`。workflow 的预检会用 `npm view "@xui/react@<version>"` 校验 Core
-   版本已发布，否则以 “publish Core first, then run data-grid in a separate release”
-   失败。只有明确的 404 才视为未发布；超时、5xx、认证或网络错误会以
+   `--tag beta`。workflow 的预检会用 `npm view "@xui/react@<version>" version --json`
+   校验 Core 版本已发布，否则以 “publish Core first, then run data-grid in a separate
+   release” 失败。只有错误码 `E404` 才视为未发布；超时、5xx、认证或网络错误会以
    `Registry check failed` 中止，同样不会进入发布。
 4. `dry_run` 先设为 `true`，确认版本以 `0.` 开头且 registry、tag 预检都通过。
 5. 完成 environment 审批后以 `dry_run=false` 发布到 `beta`。
@@ -159,8 +166,8 @@ PR 合并后，再次手动运行 Release workflow：`dist_tag=latest`，
 ## 6. 回滚（rollback）与 dist-tag 纠正
 
 npm 不允许覆盖已发布版本。回滚的原则是：**发新版本纠正 + 移动 dist-tag 止损 +
-deprecate 告知**。发布前的 registry 预检如果发现目标版本已存在，会中止发布并提示
-回到本节处理。
+deprecate 告知**。非 dry-run 发布时，registry 预检如果发现目标版本已存在，会中止
+发布并提示回到本节处理；dry-run 下已存在的版本或 tag 只产生 warning。
 
 1. **优先 `npm deprecate` + patch release**：发现缺陷时，对受影响版本执行
    `npm deprecate @xui/react@1.0.0 "reason"`，再发布一个修复版本。
@@ -217,16 +224,22 @@ deprecate 告知**。发布前的 registry 预检如果发现目标版本已存�
 
 - **不执行版本化**：workflow 中没有任何 `changeset version`；版本必须由合并前的
   Version Packages PR 提交。
+- **互斥输入**：`publish_core` 与 `publish_data_grid` 必须恰好一个为 true；Core 与
+  data-grid 分两次运行，先发 Core，再单独发 data-grid。
 - **发布前校验**：读取已提交的 `package.json` 版本，校验 Core 三包一致且符合
-  `dist_tag`，data-grid 保持 0.x；随后对每个目标 `包@版本` 执行 `npm view` 预检，
-  已存在则失败并指向第 6 节。data-grid 发布还会校验 `@xui/react@<version>` 已存在
-  （Core-first），并检查 `v<core-version>` / `data-grid-v<grid-version>` tag 尚未
-  存在；任一不满足都会中止。
-- **fail-closed 预检**：只有 npm 明确的 404（包或版本不存在）以及 `git ls-remote`
-  成功但无匹配 tag 才继续；超时、5xx、认证或网络错误一律中止，不会进入发布。
-- **发布方式**：使用 `pnpm publish --no-git-checks --provenance --access public`
-  和显式包名；pnpm 会把 `workspace:*` 改写成正常 semver 范围。
-- **dry run**：只加 `--dry-run`，不写 registry，不创建 tag/Release。
+  `dist_tag`，data-grid 保持 0.x；随后用 `npm view "<pkg>@<version>" version --json`
+  的错误码预检 registry。`E404` 表示未发布；其他错误中止；dry-run 下已存在的版本
+  只产生 warning。data-grid 发布还会校验 `@xui/react@<version>` 已发布（Core-first），
+  并用 `git ls-remote` 检查 tag，只读取 stdout，stderr 单独捕获。
+- **fail-closed 预检**：只有 `error.code` 为 `E404` 且 `git ls-remote` 成功但没有
+  stdout 输出才继续；超时、5xx、认证或网络错误一律中止，不会进入发布。
+- **发布方式**：先用 `pnpm pack` 为每个包生成 tarball（会改写 `workspace:*`），再用
+  `npm publish <tarball> --provenance --access public --tag <tag>` 发布；四个包统一
+  走这条路径，不使用 `pnpm publish`。
+- **dry run**：`npm publish` 只加 `--dry-run`，不写 registry，不创建 tag/Release。
+  发布后可用 dry-run 复验；已存在的版本或 tag 在 dry-run 下只产生 warning。
+- **Build 顺序**：`pnpm test:artifact` 不自带 build；release workflow 先执行
+  `pnpm build`，再执行 `pnpm test:artifact`。
 - **tag/Release**：仅在 `dry_run=false` 且 release job 成功后运行 `tag` job；
   Core 创建 `v<version>`，data-grid 创建 `data-grid-v<version>`。
 - **权限**：release job 只有 `contents: read` 与 `id-token: write`；`contents: write`
@@ -248,6 +261,6 @@ deprecate 告知**。发布前的 registry 预检如果发现目标版本已存�
    使用内置 `GITHUB_TOKEN` 创建 Release。
 5. `pnpm test:artifact` 已覆盖 tarball 安装、导入、CSS、子路径、tarball 上的 `tsc`
    与 SSR/RSC 渲染（直接复用 Phase 8 的实现），并包含 data-grid workspace 依赖改写
-   检查；不要重复实现这些验证。
+   检查；不要重复实现这些验证。运行前必须先 `pnpm build`。
 6. 已提交版本与 `dist_tag` 不匹配（例如 `latest` 指向 `1.0.0-rc.0`）时发布会失败，
    必须先修正 Version Packages PR。
