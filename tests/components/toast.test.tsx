@@ -165,6 +165,32 @@ describe('Toast', () => {
     expect(container.querySelectorAll('.xui-toast').length).toBe(0)
   })
 
+  it('captures the scope once at mount', () => {
+    const host = document.createElement('div')
+    document.body.append(host)
+    const container = render(
+      createElement(
+        'div',
+        { 'data-xui-theme': 'trading-dark' },
+        createElement(
+          ToastProvider,
+          null,
+          createElement(Trigger, {}),
+          createElement(ToastViewport, { container: host }),
+        ),
+      ),
+    )
+    act(() => (container.querySelector('[data-testid="show-toast"]') as HTMLButtonElement).click())
+    const scopeElement = container.querySelector('[data-xui-theme]')!
+    expect(
+      host.querySelector('.xui-toast')?.closest('[data-xui-theme]')?.getAttribute('data-xui-theme'),
+    ).toBe('trading-dark')
+    act(() => scopeElement.setAttribute('data-xui-theme', 'company'))
+    expect(
+      host.querySelector('.xui-toast')?.closest('[data-xui-theme]')?.getAttribute('data-xui-theme'),
+    ).toBe('trading-dark')
+  })
+
   it('exposes the namespace parts', () => {
     expect(Toast.Provider).toBe(ToastProvider)
     expect(Toast.Viewport).toBe(ToastViewport)

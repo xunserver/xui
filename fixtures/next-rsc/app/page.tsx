@@ -14,6 +14,7 @@ import { CardHeader } from '@xui/react/card'
 import { TableRow } from '@xui/react/table'
 import { TabsList } from '@xui/react/tabs'
 import { ComponentProbe } from './ComponentProbe'
+import { PortalProbe } from './PortalProbe'
 
 export default function Page() {
   return (
@@ -83,6 +84,7 @@ export default function Page() {
         <Field.Error>Server-rendered error</Field.Error>
       </Field.Root>
       <ComponentProbe />
+      <PortalProbe />
     </>
   )
 }

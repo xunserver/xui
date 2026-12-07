@@ -89,3 +89,52 @@ test('server page renders XUI markup without a page-level use client directive',
   expect(hydrated.descriptionText).toContain('Server-rendered description')
   expect(pageErrors).toEqual([])
 })
+
+test('hydrates client portals and keeps engine metadata out of SSR', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'next-rsc', 'Next SSR proof')
+
+  const response = await page.request.get('/')
+  const html = await response.text()
+  expect(html).toContain('rsc-dialog-trigger')
+  expect(html).toContain('rsc-toast-trigger')
+  expect(html).not.toContain('rsc-dialog-close')
+  expect(html).not.toContain('data-testid="rsc-toast-portal"')
+  const engineAttributes = [...html.matchAll(/\s(data-[a-z-]+)=/g)]
+    .map((match) => match[1])
+    .filter((name) => /radix|floating|resizable/.test(name ?? ''))
+  expect(engineAttributes.length).toBeGreaterThan(0)
+  expect(engineAttributes.every((name) => name === 'data-radix-collection-item')).toBe(true)
+  expect(html).toContain('id="radix-')
+  expect(html).toContain('pointer-events:none')
+  expect(html).toContain('position:absolute')
+  expect(html).not.toContain('data-floating-ui')
+  expect(html).not.toContain('data-react-resizable')
+  expect(html).not.toContain('--radix-')
+  expect(html).not.toMatch(/class="[^"]*\b(rt-|radix-)/)
+  const animationStyles = [...html.matchAll(/style="([^"]*animation[^"]*)"/g)].map(
+    (match) => match[1] ?? '',
+  )
+  expect(animationStyles.every((style) => style.includes('animation-duration:0s'))).toBe(true)
+
+  const pageErrors: string[] = []
+  page.on('pageerror', (error) => pageErrors.push(error.message))
+  await page.goto('/')
+  await page.getByTestId('rsc-dialog-trigger').click()
+  const dialog = page.getByRole('dialog', { name: 'Hydrated dialog' })
+  await expect(dialog).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(dialog).toHaveCount(0)
+
+  await page.getByTestId('rsc-toast-trigger').click()
+  await expect(page.locator('.xui-toast', { hasText: 'Hydrated toast' })).toBeVisible()
+  const portal = await page.evaluate(() => {
+    const host = document.querySelector('[data-testid="rsc-toast-portal"]')
+    return {
+      exists: host !== null,
+      hasToast: host?.querySelector('.xui-toast') !== null,
+      inBody: host?.parentElement === document.body,
+    }
+  })
+  expect(portal).toEqual({ exists: true, hasToast: true, inBody: true })
+  expect(pageErrors).toEqual([])
+})

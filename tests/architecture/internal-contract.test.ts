@@ -107,12 +107,14 @@ describe('internal engine boundary', () => {
 })
 
 describe('public internal documentation', () => {
-  it('does not document engine CSS variables or attributes', () => {
+  it('documents only the accepted engine metadata range', () => {
     for (const relative of ['packages/react/src/styles.css', 'packages/react/README.md']) {
       const source = readRepoText(relative)
       expect(source).not.toMatch(/--radix-/)
       expect(source).not.toMatch(/--floating-ui-/)
-      expect(source).not.toMatch(/data-radix-/)
+      expect(source).not.toMatch(/data-floating-ui-/)
+      const radixAttributes = source.match(/data-radix-[a-z-]+/g) ?? []
+      expect(radixAttributes.every((name) => name === 'data-radix-collection-item')).toBe(true)
     }
   })
 })

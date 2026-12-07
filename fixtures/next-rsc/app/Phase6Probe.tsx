@@ -47,7 +47,7 @@ function useProbeQuery(): ProbeQuery {
 
 function ToolbarSection({ vertical }: { vertical: boolean }) {
   return (
-    <section aria-label="toolbar probe" data-testid="p6-toolbar">
+    <section aria-label="toolbar probe" data-testid="p6-toolbar" style={{ padding: 8 }}>
       <Toolbar.Root aria-label="Editor toolbar" orientation={vertical ? 'vertical' : 'horizontal'}>
         <Toolbar.Item>Bold</Toolbar.Item>
         <Toolbar.Item>Italic</Toolbar.Item>
@@ -90,7 +90,7 @@ function ResizableSection({ mode }: { mode: ResizeMode }) {
     ? { left: '55%', right: '45%' }
     : undefined
   return (
-    <section aria-label="resizable probe" data-testid="p6-resizable">
+    <section aria-label="resizable probe" data-testid="p6-resizable" style={{ padding: 8 }}>
       <Resizable.Root
         orientation="horizontal"
         disabled={disabled}

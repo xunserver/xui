@@ -6,6 +6,7 @@ import {
   useCallback,
   useContext,
   useMemo,
+  useRef,
   type ComponentPropsWithoutRef,
   type ReactNode,
 } from 'react'
@@ -33,12 +34,28 @@ export interface ModalOverlayProps {
 
 export function ModalOverlay({ open, defaultOpen, onOpenChange, children }: ModalOverlayProps) {
   const [resolvedOpen, setOpen] = useOpenState({ open, defaultOpen, onOpenChange })
-  const close = useCallback(() => setOpen(false), [setOpen])
+  const closeRequested = useRef(false)
+  const handleOpenChange = useCallback(
+    (next: boolean) => {
+      if (!next) {
+        // The engine can request the close before XUI's Escape stack does for
+        // the same keydown; emit one controlled close per tick.
+        if (closeRequested.current) return
+        closeRequested.current = true
+        queueMicrotask(() => {
+          closeRequested.current = false
+        })
+      }
+      setOpen(next)
+    },
+    [setOpen],
+  )
+  const close = useCallback(() => handleOpenChange(false), [handleOpenChange])
   const layer = useEscapeLayer(close, resolvedOpen)
   const [scope, capture] = usePortalScopeState()
   return (
     <PortalScopeProvider scope={scope} capture={capture}>
-      <EngineDialog.Root open={resolvedOpen} onOpenChange={setOpen} modal>
+      <EngineDialog.Root open={resolvedOpen} onOpenChange={handleOpenChange} modal>
         <ModalLayerContext.Provider value={layer}>{children}</ModalLayerContext.Provider>
       </EngineDialog.Root>
     </PortalScopeProvider>
