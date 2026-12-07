@@ -31,6 +31,7 @@ const deterministicFontCss = `
     font-display: block;
   }
   html, body { font-family: 'XUI Visual Sans', sans-serif; }
+  button, input, select, textarea { font: inherit; }
   :root, [data-xui-theme] {
     --xui-font-sans: 'XUI Visual Sans', sans-serif;
     --xui-font-mono: 'XUI Visual Mono', monospace;
