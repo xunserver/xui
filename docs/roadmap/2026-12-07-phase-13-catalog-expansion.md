@@ -3,6 +3,7 @@
 - 日期：2026-12-07
 - 基线：`e48557c`，Phase 7 已验收，DataGrid Beta 独立管理。
 - 状态：需求提案。优先级表示投入顺序，每波启动与发布均由对应 ADR 和验收决定。
+- ADR 进展（2026-12-07，Proposed）：W1 日期与自由输入值契约见 [COMP-002](../adr/COMP-002-date-and-free-input-value-contract.md)；G1 编辑、范围选择与剪贴板见 [DATA-001](../adr/DATA-001-datagrid-editing-and-clipboard.md)。
 
 ## 1. 基线与范围
 
