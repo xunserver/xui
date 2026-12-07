@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { ModalFloatingProbe } from './ModalFloatingProbe.js'
 import { PortalScopeProbe } from './PortalScopeProbe.js'
 import {
   Accordion,
@@ -480,6 +481,7 @@ export function Phase5Probe() {
       <DialogFloatingSection />
       <ControlledDialogSection />
       <ControlledNoTriggerSection />
+      <ModalFloatingProbe />
       {new URLSearchParams(window.location.search).get('scope') === 'company' ? (
         <PortalScopeProbe theme="company" />
       ) : null}

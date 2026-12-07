@@ -3,6 +3,7 @@
 import {
   createContext,
   forwardRef,
+  useCallback,
   useContext,
   useMemo,
   type ComponentProps,
@@ -10,6 +11,8 @@ import {
   type ReactNode,
 } from 'react'
 import { mergeRefs } from '../composition/merge-refs.js'
+import { claimEscape, useEscapeLayer } from '../escape-stack.js'
+import { usePortalContainer } from '../context/portal-container.js'
 import {
   PortalScopeAnchor,
   PortalScopeProvider,
@@ -44,6 +47,8 @@ export interface ComboboxRootProps {
 }
 
 const ComboboxDisabledContext = createContext(false)
+const ComboboxLayerContext = createContext<symbol | null>(null)
+const ComboboxOpenContext = createContext(false)
 
 export function ComboboxRoot({
   disabled = false,
@@ -71,10 +76,14 @@ export function ComboboxRoot({
     onChange: onInputValueChange,
   })
   const [resolvedOpen, setOpen] = useOpenState({ open, defaultOpen, onOpenChange })
+  const close = useCallback(() => setOpen(false), [setOpen])
+  const layer = useEscapeLayer(close, resolvedOpen)
   const [scope, capture] = usePortalScopeState()
 
   return (
     <ComboboxDisabledContext.Provider value={disabled}>
+    <ComboboxLayerContext.Provider value={layer}>
+    <ComboboxOpenContext.Provider value={resolvedOpen}>
     <PortalScopeProvider scope={scope} capture={capture}>
       <PortalScopeAnchor />
       <EngineCombobox.ComboboxProvider
@@ -98,6 +107,8 @@ export function ComboboxRoot({
         )}
       </EngineCombobox.ComboboxProvider>
     </PortalScopeProvider>
+    </ComboboxOpenContext.Provider>
+    </ComboboxLayerContext.Provider>
     </ComboboxDisabledContext.Provider>
   )
 }
@@ -108,15 +119,23 @@ export interface ComboboxInputProps
 export const ComboboxInput = forwardRef<HTMLInputElement, ComboboxInputProps>(
   function ComboboxInput(props, ref) {
     const disabled = useContext(ComboboxDisabledContext)
+    const layer = useContext(ComboboxLayerContext)
+    const open = useContext(ComboboxOpenContext)
     const capture = usePortalScopeCapture()
     const mergedRef = useMemo(() => mergeRefs(ref, capture), [ref, capture])
-    const { name: _name, ...rest } = props
+    const { name: _name, onKeyDown, ...rest } = props
     void _name
     return (
       <EngineCombobox.Combobox
         {...(rest as unknown as EngineInputProps)}
         {...((disabled || rest.disabled) ? { disabled: true } : {})}
         ref={mergedRef}
+        onKeyDown={(event) => {
+          onKeyDown?.(event)
+          if (event.key === 'Escape' && open && layer !== null) {
+            claimEscape(layer, event.nativeEvent)
+          }
+        }}
       />
     )
   },
@@ -127,10 +146,12 @@ export interface ComboboxContentProps extends ComponentPropsWithoutRef<'div'> {}
 export const ComboboxContent = forwardRef<HTMLDivElement, ComboboxContentProps>(
   function ComboboxContent({ children, ...props }, ref) {
     const scope = usePortalScope()
+    const container = usePortalContainer()
     return (
       <EngineCombobox.ComboboxPopover
         portal
         {...(props as unknown as EnginePopoverProps)}
+        {...(container !== undefined && container !== null && container.nodeType === 1 ? { portalElement: container as HTMLElement } : {})}
         {...portalScopeAttributes(scope)}
         ref={ref}
       >

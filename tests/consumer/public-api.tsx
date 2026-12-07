@@ -651,3 +651,6 @@ export const missingPagination = <Pagination pageCount={3} />
 export const modalToast = <Toast.Provider modal />
 // @ts-expect-error Card is not a layout DSL
 export const cardDirection = <Card.Root direction="row" />
+
+import { VisuallyHidden as VisuallyHiddenSubpath } from '@xui/react/visually-hidden'
+export const visuallyHiddenSubpath = <VisuallyHiddenSubpath>Hidden label</VisuallyHiddenSubpath>
