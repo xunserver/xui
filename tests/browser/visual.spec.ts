@@ -81,6 +81,7 @@ async function capture(
   const shot = target ?? page
   if (target !== undefined) {
     await target.waitFor()
+    await target.evaluate((element) => element.scrollIntoView({ block: 'center', inline: 'center' }))
     await target.screenshot({ path, animations: 'disabled', caret: 'hide' })
   } else {
     await page.screenshot({ path, fullPage: false, animations: 'disabled', caret: 'hide' })
@@ -103,7 +104,7 @@ async function openProbe(
   density: string,
   state: string,
 ): Promise<void> {
-  await page.setViewportSize({ width: 1280, height: 800 })
+  await page.setViewportSize({ width: 1280, height: 1000 })
   const params = new URLSearchParams({ component, theme, density, state })
   await page.goto(`/?${params.toString()}`)
   await page.addStyleTag({ content: deterministicFontCss })
@@ -299,7 +300,7 @@ test('captures the Phase 6 grid and state sweep', async ({ page }, testInfo) => 
 })
 
 async function keyboardFocus(page: Page, target: Locator): Promise<void> {
-  await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur())
+  await page.mouse.click(1, 1)
   for (let index = 0; index < 60; index += 1) {
     await page.keyboard.press('Tab')
     if (await target.evaluate((element) => element === document.activeElement)) {
@@ -396,6 +397,11 @@ test('captures the Phase 6 state matrix', async ({ page }, testInfo) => {
   await page.mouse.move(1, 1)
   const disabledItem = toolbar.locator('.xui-toolbar-item[data-disabled]').first()
   await disabledItem.hover()
+  const disabledStyle = await disabledItem.evaluate((element) => {
+    const style = getComputedStyle(element)
+    return { opacity: style.opacity, cursor: style.cursor }
+  })
+  expect(disabledStyle).toEqual({ opacity: '0.55', cursor: 'not-allowed' })
   await capture(page, testInfo, 'toolbar--trading-dark--compact--disabled', disabledItem)
 
   await openProbe(page, 'toolbar', 'trading-dark', 'compact', 'default')
@@ -438,7 +444,7 @@ test('captures the Phase 6 state matrix', async ({ page }, testInfo) => {
 
 const PHASE7_COMPONENTS = [
   { key: 'alert', densityApplies: false, extraStates: ['info'] },
-  { key: 'toast', densityApplies: true, extraStates: ['open'] },
+  { key: 'toast', densityApplies: true, extraStates: [] as string[] },
   { key: 'progress', densityApplies: false, extraStates: ['indeterminate'] },
   { key: 'spinner', densityApplies: false, extraStates: [] as string[] },
   { key: 'skeleton', densityApplies: false, extraStates: [] as string[] },
@@ -485,14 +491,15 @@ test('captures the Phase 7 grid and state sweep', async ({ page }, testInfo) => 
   const themes = PROJECT_THEMES['visual-theme'] ?? []
   for (const component of PHASE7_COMPONENTS) {
     const densities = component.densityApplies ? DENSITIES : ['compact']
+    const matrixState = component.key === 'toast' ? 'open' : 'default'
     for (const theme of themes) {
       for (const density of densities) {
-        await openProbe(page, component.key, theme, density, 'default')
+        await openProbe(page, component.key, theme, density, matrixState)
         await capture(
           page,
           testInfo,
-          `${component.key}--${theme}--${density}--default`,
-          phaseTarget(page, 'phase7'),
+          `${component.key}--${theme}--${density}--${matrixState}`,
+          phase7Target(page, component, matrixState),
         )
       }
     }
@@ -525,8 +532,7 @@ test('captures the Phase 7 grid and state sweep', async ({ page }, testInfo) => 
   )
   await openProbe(page, 'pagination', 'trading-dark', 'compact', 'default')
   await page.mouse.move(1, 1)
-  const activePage = page.locator('.xui-pagination-link[data-state="active"]')
-  const activeBox = await activePage.boundingBox()
+  const activeBox = await pageLink.boundingBox()
   if (activeBox !== null) {
     await page.mouse.move(activeBox.x + activeBox.width / 2, activeBox.y + activeBox.height / 2)
     await page.mouse.down()
