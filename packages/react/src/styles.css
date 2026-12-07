@@ -1607,6 +1607,11 @@
     flex: 0 0 auto;
   }
 
+  .xui-toolbar-item:active:not([data-disabled]):not([data-loading]) {
+    background-color: var(--xui-muted);
+    box-shadow: inset 0 0 0 1px var(--xui-border-strong);
+  }
+
   .xui-toolbar-link {
     display: inline-flex;
     align-items: center;
@@ -1962,6 +1967,18 @@
   .xui-progress::-moz-progress-bar {
     background-color: var(--progress-bar);
     border-radius: 999px;
+  }
+
+  .xui-progress[data-state='indeterminate']::-moz-progress-bar {
+    background-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      var(--progress-bar) 50%,
+      transparent 100%
+    );
+    background-repeat: no-repeat;
+    background-size: 40% 100%;
+    background-position: 30% 0;
   }
 
   .xui-spinner {
@@ -2352,7 +2369,8 @@
   }
 
   .xui-pagination-link:active:not([data-disabled]):not([data-state='active']) {
-    background-color: var(--xui-border-strong);
+    background-color: var(--xui-muted);
+    box-shadow: inset 0 0 0 1px var(--xui-border-strong);
     color: var(--xui-foreground);
   }
 

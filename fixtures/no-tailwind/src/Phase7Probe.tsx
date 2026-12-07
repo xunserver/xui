@@ -231,7 +231,7 @@ function Gallery() {
           <DescriptionList.Description>10</DescriptionList.Description>
         </DescriptionList.Root>
       </section>
-      <section aria-label="breadcrumb gallery" data-testid="p7-breadcrumb">
+      <section aria-label="breadcrumb gallery" data-testid="p7-breadcrumb" style={{ padding: 8 }}>
         <Breadcrumb.Root>
           <Breadcrumb.List>
             <Breadcrumb.Item>
@@ -248,7 +248,7 @@ function Gallery() {
           </Breadcrumb.List>
         </Breadcrumb.Root>
       </section>
-      <section aria-label="pagination gallery" data-testid="p7-pagination">
+      <section aria-label="pagination gallery" data-testid="p7-pagination" style={{ padding: 8 }}>
         <PaginationDemo initialPage={5} />
       </section>
     </>
@@ -355,7 +355,7 @@ function renderSection(query: ProbeQuery): ReactNode {
       )
     case 'breadcrumb':
       return (
-        <section aria-label="breadcrumb gallery" data-testid="p7-breadcrumb">
+        <section aria-label="breadcrumb gallery" data-testid="p7-breadcrumb" style={{ padding: 8 }}>
           <Breadcrumb.Root>
             <Breadcrumb.List>
               <Breadcrumb.Item>
@@ -375,7 +375,7 @@ function renderSection(query: ProbeQuery): ReactNode {
       )
     case 'pagination':
       return (
-        <section aria-label="pagination gallery" data-testid="p7-pagination">
+        <section aria-label="pagination gallery" data-testid="p7-pagination" style={{ padding: 8 }}>
           <PaginationDemo
             initialPage={query.state === 'first' ? 1 : query.state === 'last' ? 10 : 5}
           />

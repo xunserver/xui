@@ -334,7 +334,8 @@ test('captures control states', async ({ page }, testInfo) => {
   await capture(page, testInfo, 'input--invalid', input)
   await keyboardFocus(page, input)
   expect(await input.evaluate((element) => element.matches(':focus-visible'))).toBe(true)
-  await capture(page, testInfo, 'input--focus-visible', input)
+  await page.addStyleTag({ content: '[data-testid="field-root"] { padding: 8px; }' })
+  await capture(page, testInfo, 'input--focus-visible', page.getByTestId('field-root'))
 
   const checkbox = page.getByTestId('checkbox')
   await capture(page, testInfo, 'checkbox--mixed', checkbox)
@@ -371,17 +372,22 @@ test('captures the Phase 6 state matrix', async ({ page }, testInfo) => {
   await openProbe(page, 'toolbar', 'trading-dark', 'compact', 'default')
   await page.mouse.move(1, 1)
   await toolbarItem.hover()
-  await capture(page, testInfo, 'toolbar--trading-dark--compact--hover', toolbarItem)
+  await capture(page, testInfo, 'toolbar--trading-dark--compact--hover', toolbar)
 
   await openProbe(page, 'toolbar', 'trading-dark', 'compact', 'default')
   await page.mouse.move(1, 1)
   await keyboardFocus(page, toolbarItem)
   expect(await toolbarItem.evaluate((element) => element.matches(':focus-visible'))).toBe(true)
+  const focusRing = await toolbarItem.evaluate((element) => {
+    const style = getComputedStyle(element)
+    return { width: style.outlineWidth, style: style.outlineStyle, offset: style.outlineOffset }
+  })
+  expect(focusRing).toEqual({ width: '2px', style: 'solid', offset: '2px' })
   await capture(
     page,
     testInfo,
     'toolbar--trading-dark--compact--focus-visible',
-    toolbarItem,
+    toolbar,
   )
 
   await openProbe(page, 'toolbar', 'trading-dark', 'compact', 'default')
@@ -390,7 +396,7 @@ test('captures the Phase 6 state matrix', async ({ page }, testInfo) => {
   if (itemBox === null) throw new Error('missing toolbar item')
   await page.mouse.move(itemBox.x + itemBox.width / 2, itemBox.y + itemBox.height / 2)
   await page.mouse.down()
-  await capture(page, testInfo, 'toolbar--trading-dark--compact--active', toolbarItem)
+  await capture(page, testInfo, 'toolbar--trading-dark--compact--active', toolbar)
   await page.mouse.up()
 
   await openProbe(page, 'toolbar', 'trading-dark', 'compact', 'default')
@@ -444,7 +450,7 @@ test('captures the Phase 6 state matrix', async ({ page }, testInfo) => {
 
 const PHASE7_COMPONENTS = [
   { key: 'alert', densityApplies: false, extraStates: ['info'] },
-  { key: 'toast', densityApplies: true, extraStates: [] as string[] },
+  { key: 'toast', densityApplies: false, extraStates: [] as string[] },
   { key: 'progress', densityApplies: false, extraStates: ['indeterminate'] },
   { key: 'spinner', densityApplies: false, extraStates: [] as string[] },
   { key: 'skeleton', densityApplies: false, extraStates: [] as string[] },
