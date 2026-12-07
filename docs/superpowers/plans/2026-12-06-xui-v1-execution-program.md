@@ -3,7 +3,7 @@
 > **Kind:** Execution program (coordination plan).
 > **Date:** 2026-12-06
 > **Owner directive:** ship a complete, feature-rich, AI-friendly desktop React UI library that can stand next to mature UI frameworks. Autonomous delivery; no owner intervention needed until completion.
-> **Spec:** [`docs/architecture.md`](../architecture.md) (Architecture Freeze) and [`2026-09-16-xui-v1-phase-index.md`](./2026-09-16-xui-v1-phase-index.md) (phase division).
+> **Spec:** [`docs/architecture.md`](../../architecture.md) (Architecture Freeze) and [`2026-09-16-xui-v1-phase-index.md`](./2026-09-16-xui-v1-phase-index.md) (phase division).
 > **This file does not replace any phase plan.** Each phase still writes its own TDD implementation plan before code.
 
 ## 1. North star
@@ -75,6 +75,12 @@ Across phases: only Track B may run beside Track A. Two Track A phases never run
 | 11 | Core 1.0 RC | packages at `1.0.0-rc`; public unions/classes/tokens/data-attrs frozen; changelog; artifact verification |
 | 12 | AI-friendly layer | Per-component docs with props/examples/a11y/theming; generated `components.json` manifest; `llms.txt`; docs site or static docs build |
 | 13 | Catalog expansion | Post-1.0 components from §23 deferred list, one ADR each; release remains SemVer-compliant |
+
+Implementation plans:
+
+- Phase 10: [2026-12-07-phase-10-trading-terminal-implementation.md](./2026-12-07-phase-10-trading-terminal-implementation.md)
+- Phase 11: [2026-12-07-phase-11-core-rc-implementation.md](./2026-12-07-phase-11-core-rc-implementation.md)
+- Phase 12: [2026-12-07-phase-12-ai-friendly-docs-implementation.md](./2026-12-07-phase-12-ai-friendly-docs-implementation.md)
 
 ## 5. AI-friendliness requirements
 
