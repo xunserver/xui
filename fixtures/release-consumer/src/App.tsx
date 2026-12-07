@@ -20,9 +20,18 @@ export function App() {
   const theme = new URLSearchParams(window.location.search).get('theme') ?? 'trading-dark'
   const [fruit, setFruit] = useState('apple')
   const [shortFruit, setShortFruit] = useState('apple')
+  const [outsideFruit, setOutsideFruit] = useState('apple')
   return (
     <div data-xui-theme={theme} data-xui-density="compact" data-testid="release-root">
       <VisuallyHidden>Release consumer</VisuallyHidden>
+      <Combobox.Root value={outsideFruit} onValueChange={setOutsideFruit}>
+        <Combobox.Input aria-label="Outside fruit" data-testid="release-outside-combobox-input" />
+        <Combobox.Content data-testid="release-outside-combobox-content">
+          <Combobox.Item value="apple">Apple</Combobox.Item>
+          <Combobox.Item value="banana">Banana</Combobox.Item>
+        </Combobox.Content>
+      </Combobox.Root>
+      <output data-testid="release-outside-combobox-value">{outsideFruit}</output>
       <h1>XUI release consumer</h1>
       <Button data-testid="release-button">Release button</Button>
       <Field.Root required>
@@ -81,7 +90,7 @@ export function App() {
           </Select.Root>
           <Combobox.Root value={shortFruit} onValueChange={setShortFruit}>
             <Combobox.Input aria-label="Short fruit" />
-            <Combobox.Content>
+            <Combobox.Content data-testid="release-short-combobox-content">
               <Combobox.Item value="apple">Apple</Combobox.Item>
               <Combobox.Item value="banana">Banana</Combobox.Item>
             </Combobox.Content>

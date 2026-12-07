@@ -274,60 +274,69 @@ function expectInViewport(box: { x: number; y: number; width: number; height: nu
   expect(box.y + box.height).toBeLessThanOrEqual(viewport.height)
 }
 
+async function exerciseCompactOverlay(
+  page: Page,
+  modal: (typeof compactModals)[number],
+  overlay: 'Select' | 'Combobox' | 'Popover' | 'DropdownMenu' | 'ContextMenu',
+  viewport: { width: number; height: number },
+) {
+  await page.setViewportSize(viewport)
+  await page.goto('/?probe=1')
+  await page.getByTestId(modal.trigger).click()
+  const content = page.getByTestId(modal.content)
+  await expect(content).toBeVisible()
+  const prefix = modal.prefix
+  if (overlay === 'Select') {
+    await page.getByTestId(`${prefix}-select-trigger`).click()
+    const option = page.getByRole('option', { name: 'Beta' })
+    await expect(option).toBeVisible()
+    expectInViewport(await option.boundingBox(), viewport)
+    await option.click()
+    await expect(page.getByTestId(`${prefix}-select-value`)).toHaveText('b')
+  } else if (overlay === 'Combobox') {
+    await page.getByTestId(`${prefix}-combobox-input`).click()
+    const option = page.getByRole('option', { name: 'Banana' })
+    await expect(option).toBeVisible()
+    expectInViewport(await option.boundingBox(), viewport)
+    await option.click()
+    await expect(page.getByTestId(`${prefix}-combobox-value`)).toHaveText('banana')
+  } else if (overlay === 'Popover') {
+    await page.getByTestId(`${prefix}-popover-trigger`).click()
+    const floating = page.getByTestId(`${prefix}-popover-content`)
+    await expect(floating).toBeVisible()
+    expectInViewport(await floating.boundingBox(), viewport)
+    await page.keyboard.press('Escape')
+    await expect(floating).toHaveCount(0)
+  } else if (overlay === 'DropdownMenu') {
+    await page.getByTestId(`${prefix}-menu-trigger`).click()
+    const item = page.getByTestId(`${prefix}-menu-item`)
+    await expect(item).toBeVisible()
+    expectInViewport(await item.boundingBox(), viewport)
+    await item.click()
+    await expect(item).toHaveCount(0)
+  } else {
+    await page.getByTestId(`${prefix}-context-region`).click({ button: 'right' })
+    const item = page.getByTestId(`${prefix}-context-item`)
+    await expect(item).toBeVisible()
+    expectInViewport(await item.boundingBox(), viewport)
+    await item.click()
+    await expect(item).toHaveCount(0)
+  }
+  await expect(content).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(content).toHaveCount(0)
+}
+
 for (const modal of compactModals) {
   for (const overlay of ['Select', 'Combobox', 'Popover', 'DropdownMenu', 'ContextMenu'] as const) {
-    test(`compact ${modal.name} ${overlay} stays in the viewport and accepts real clicks`, async ({
-      page,
-    }, testInfo) => {
-      test.skip(testInfo.project.name !== 'vite-react', 'runs on vite')
-      for (const viewport of compactViewports) {
-        await page.setViewportSize(viewport)
-        await page.goto('/?probe=1')
-        await page.getByTestId(modal.trigger).click()
-        const content = page.getByTestId(modal.content)
-        await expect(content).toBeVisible()
-        const prefix = modal.prefix
-        if (overlay === 'Select') {
-          await page.getByTestId(`${prefix}-select-trigger`).click()
-          const option = page.getByRole('option', { name: 'Beta' })
-          await expect(option).toBeVisible()
-          expectInViewport(await option.boundingBox(), viewport)
-          await option.click()
-          await expect(page.getByTestId(`${prefix}-select-value`)).toHaveText('b')
-        } else if (overlay === 'Combobox') {
-          await page.getByTestId(`${prefix}-combobox-input`).click()
-          const option = page.getByRole('option', { name: 'Banana' })
-          await expect(option).toBeVisible()
-          expectInViewport(await option.boundingBox(), viewport)
-          await option.click()
-          await expect(page.getByTestId(`${prefix}-combobox-value`)).toHaveText('banana')
-        } else if (overlay === 'Popover') {
-          await page.getByTestId(`${prefix}-popover-trigger`).click()
-          const floating = page.getByTestId(`${prefix}-popover-content`)
-          await expect(floating).toBeVisible()
-          expectInViewport(await floating.boundingBox(), viewport)
-          await page.keyboard.press('Escape')
-          await expect(floating).toHaveCount(0)
-        } else if (overlay === 'DropdownMenu') {
-          await page.getByTestId(`${prefix}-menu-trigger`).click()
-          const item = page.getByTestId(`${prefix}-menu-item`)
-          await expect(item).toBeVisible()
-          expectInViewport(await item.boundingBox(), viewport)
-          await item.click()
-          await expect(item).toHaveCount(0)
-        } else {
-          await page.getByTestId(`${prefix}-context-region`).click({ button: 'right' })
-          const item = page.getByTestId(`${prefix}-context-item`)
-          await expect(item).toBeVisible()
-          expectInViewport(await item.boundingBox(), viewport)
-          await item.click()
-          await expect(item).toHaveCount(0)
-        }
-        await expect(content).toBeVisible()
-        await page.keyboard.press('Escape')
-        await expect(content).toHaveCount(0)
-      }
-    })
+    for (const viewport of compactViewports) {
+      test(`compact ${modal.name} ${overlay} ${viewport.width}x${viewport.height} accepts real clicks`, async ({
+        page,
+      }, testInfo) => {
+        test.skip(testInfo.project.name !== 'vite-react', 'runs on vite')
+        await exerciseCompactOverlay(page, modal, overlay, viewport)
+      })
+    }
   }
 }
 

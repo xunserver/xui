@@ -15,7 +15,6 @@ import { usePortalContainer } from '../context/portal-container.js'
 import {
   PortalScopeAnchor,
   PortalScopeProvider,
-  portalScopeAttributes,
   usePortalScope,
   usePortalScopeCapture,
   usePortalScopeState,

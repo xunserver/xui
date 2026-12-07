@@ -103,6 +103,30 @@ test('short packed dialog select stays in viewport', async ({ page }) => {
     expect(comboboxBox.y + comboboxBox.height).toBeLessThanOrEqual(viewport.height)
     await banana.click()
     await expect(page.getByTestId('release-short-fruit')).toHaveText('banana')
+    const comboboxSurface = await page.getByTestId('release-short-combobox-content').evaluate((element) => {
+      const style = getComputedStyle(element)
+      return { background: style.backgroundColor, padding: style.padding, minHeight: style.minHeight }
+    })
+    expect(comboboxSurface.padding).toBe('4px')
+    expect(comboboxSurface.minHeight).not.toBe('900px')
+    expect(comboboxSurface.background).not.toBe('rgb(0, 0, 0)')
     await page.keyboard.press('Escape')
   }
+})
+
+
+test('non-modal Combobox options stay in the viewport with real clicks', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 720 })
+  await page.goto('/?theme=trading-dark')
+  await page.getByTestId('release-outside-combobox-input').click()
+  const option = page.getByRole('option', { name: 'Banana' })
+  await expect(option).toBeVisible()
+  const box = await option.boundingBox()
+  if (box === null) throw new Error('missing option box')
+  expect(box.x).toBeGreaterThanOrEqual(0)
+  expect(box.y).toBeGreaterThanOrEqual(0)
+  expect(box.x + box.width).toBeLessThanOrEqual(1280)
+  expect(box.y + box.height).toBeLessThanOrEqual(720)
+  await option.click()
+  await expect(page.getByTestId('release-outside-combobox-value')).toHaveText('banana')
 })

@@ -1015,10 +1015,7 @@
 
   .xui-modal-portal-host {
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 0;
-    height: 0;
+    inset: 0;
     z-index: 60;
     pointer-events: none;
   }
@@ -1033,13 +1030,6 @@
   .xui-modal-portal-host .xui-drawer-overlay,
   .xui-modal-portal-host .xui-alert-dialog-overlay {
     pointer-events: auto;
-    min-height: 0;
-    height: auto;
-    align-self: flex-start;
-  }
-
-  .xui-modal-portal-host .xui-select-content {
-    height: fit-content;
   }
 
   .xui-dialog-content {
