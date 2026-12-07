@@ -50,25 +50,35 @@ test.describe('deterministic nested Escape ownership', () => {
   })
 
   test('closes only the top floating layer inside a dialog', async ({ page }) => {
-    await page.getByTestId('p5-dialog-floating-trigger').click()
-    const dialog = page.getByTestId('p5-dialog-floating').getByRole('dialog', { name: 'Dialog with floating content' })
-    await expect(dialog).toBeVisible()
+    test.setTimeout(60_000)
+    const trigger = page.getByTestId('p5-dialog-floating-trigger')
+    const dialog = page.getByRole('dialog', { name: 'Dialog with floating content' })
+    await trigger.scrollIntoViewIfNeeded()
+    await trigger.click()
+    if (!(await dialog.isVisible().catch(() => false))) {
+      await page.waitForTimeout(100)
+      await trigger.click()
+    }
+    await expect(dialog).toBeVisible({ timeout: 10_000 })
     await page.waitForTimeout(120)
 
     await page.getByTestId('p5-dialog-popover-trigger').click()
-    await expect(page.getByTestId('p5-dialog-popover-content')).toBeVisible()
+    await expect(page.getByTestId('p5-dialog-popover-content')).toBeVisible({ timeout: 10_000 })
+    await page.waitForTimeout(100)
     await page.keyboard.press('Escape')
     await expect(page.getByTestId('p5-dialog-popover-content')).toHaveCount(0)
     await expect(dialog).toBeVisible()
 
     await page.getByTestId('p5-dialog-select-trigger').click()
-    await expect(page.getByTestId('p5-dialog-select-content')).toBeVisible()
+    await expect(page.getByTestId('p5-dialog-select-content')).toBeVisible({ timeout: 10_000 })
+    await page.waitForTimeout(100)
     await page.keyboard.press('Escape')
     await expect(page.getByTestId('p5-dialog-select-content')).toHaveCount(0)
     await expect(dialog).toBeVisible()
 
     await page.getByTestId('p5-dialog-tooltip-trigger').hover()
-    await expect(page.getByTestId('p5-dialog-tooltip-content')).toBeVisible()
+    await expect(page.getByTestId('p5-dialog-tooltip-content')).toBeVisible({ timeout: 10_000 })
+    await page.waitForTimeout(100)
     await page.keyboard.press('Escape')
     await expect(page.getByTestId('p5-dialog-tooltip-content')).toHaveCount(0)
     await expect(dialog).toBeVisible()

@@ -12,8 +12,11 @@ import config from '../../playwright.config.js'
 describe('Playwright port isolation', () => {
   it('parses strict slot offsets', () => {
     expect(parsePortOffset(undefined)).toBe(0)
+    expect(parsePortOffset('3000')).toBe(3000)
     expect(parsePortOffset('6000')).toBe(6000)
-    for (const invalid of ['-1', '1.5', 'abc', '', '0x10', '1e3', '1000', '2000', '10001', '62000']) {
+    expect(parsePortOffset('60000')).toBe(60000)
+    expect(parsePortOffset('03000')).toBe(3000)
+    for (const invalid of ['-1', '1.5', 'abc', '', '0x10', '1e3', '1000', '2000', '10001', '62000', '63000']) {
       expect(() => parsePortOffset(invalid)).toThrow(/XUI_PW_PORT_OFFSET/)
     }
   })
@@ -59,6 +62,12 @@ describe('Playwright port isolation', () => {
       expect(baseURL, project.name).toBeTruthy()
       expect(serverUrls.has(new URL(baseURL as string).port), project.name).toBe(true)
     }
+  })
+
+  it('does not reuse an existing server unless explicitly opted in', () => {
+    const servers = config.webServer as Array<{ reuseExistingServer?: boolean }>
+    expect(servers.length).toBeGreaterThan(0)
+    for (const server of servers) expect(server.reuseExistingServer).toBe(false)
   })
 
   it('sets the CI offset to 0', () => {

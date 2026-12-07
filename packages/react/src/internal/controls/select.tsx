@@ -1,6 +1,14 @@
 'use client'
 
-import { forwardRef, useMemo, type ComponentPropsWithoutRef, type ReactNode } from 'react'
+import {
+  createContext,
+  forwardRef,
+  useCallback,
+  useContext,
+  useMemo,
+  type ComponentPropsWithoutRef,
+  type ReactNode,
+} from 'react'
 import { mergeRefs } from '../composition/merge-refs.js'
 import { usePortalContainer } from '../context/portal-container.js'
 import {
@@ -12,6 +20,10 @@ import {
   usePortalScopeState,
 } from '../context/portal-scope.js'
 import { EngineSelect } from '../engine/adapter.js'
+import { claimEscape, useEscapeLayer } from '../escape-stack.js'
+import { useOpenState } from '../state/use-open-state.js'
+
+const SelectLayerContext = createContext<symbol | null>(null)
 
 export type SelectSide = 'top' | 'right' | 'bottom' | 'left'
 export type SelectAlign = 'start' | 'center' | 'end'
@@ -44,23 +56,27 @@ export function SelectRoot({
   children,
 }: SelectRootProps) {
   const [scope, capture] = usePortalScopeState()
+  const [resolvedOpen, setOpen] = useOpenState({ open, defaultOpen, onOpenChange })
+  const close = useCallback(() => setOpen(false), [setOpen])
+  const layer = useEscapeLayer(close, resolvedOpen)
   return (
     <PortalScopeProvider scope={scope} capture={capture}>
       <PortalScopeAnchor />
-      <EngineSelect.Root
-        value={value}
-        defaultValue={defaultValue}
-        onValueChange={onValueChange}
-        open={open}
-        defaultOpen={defaultOpen}
-        onOpenChange={onOpenChange}
-        disabled={disabled}
-        required={required}
-        name={name}
-        form={form}
-      >
-        {children}
-      </EngineSelect.Root>
+      <SelectLayerContext.Provider value={layer}>
+        <EngineSelect.Root
+          value={value}
+          defaultValue={defaultValue}
+          onValueChange={onValueChange}
+          open={resolvedOpen}
+          onOpenChange={setOpen}
+          disabled={disabled}
+          required={required}
+          name={name}
+          form={form}
+        >
+          {children}
+        </EngineSelect.Root>
+      </SelectLayerContext.Provider>
     </PortalScopeProvider>
   )
 }
@@ -110,10 +126,14 @@ export const SelectContent = forwardRef<HTMLDivElement, SelectContentProps>(
   ) {
     const container = usePortalContainer()
     const scope = usePortalScope()
+    const layer = useContext(SelectLayerContext)
     return (
       <EngineSelect.Portal container={container === undefined ? undefined : container}>
         <EngineSelect.Content
           {...props}
+          onEscapeKeyDown={(event) => {
+            if (layer !== null) claimEscape(layer, event)
+          }}
           {...portalScopeAttributes(scope)}
           ref={ref}
           position="popper"
