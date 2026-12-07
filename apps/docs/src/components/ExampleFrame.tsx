@@ -20,9 +20,10 @@ export function ExampleFrame({ slug, id }: { slug: string; id: string }) {
         </ExampleProviders>
       </div>
       <details className="docs-example-source">
-        <summary>
-          Source <a href={path}>{path}</a>
-        </summary>
+        <summary>Source code</summary>
+        <p className="docs-example-source-link">
+          <a href={path}>{path}</a>
+        </p>
         <pre>
           <code>{source ?? 'Source unavailable.'}</code>
         </pre>

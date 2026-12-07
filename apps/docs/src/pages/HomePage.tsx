@@ -16,11 +16,12 @@ export function Example() {
 export function HomePage() {
   return (
     <article className="docs-page">
-      <p className="docs-eyebrow">XUI v1 · Core {manifest.core.version}</p>
+      <p className="docs-eyebrow">XUI v1 · Core {manifest.core.version} · {manifest.releaseStage}</p>
       <h1>Components that describe themselves</h1>
       <p className="docs-lede">
         XUI is a React component library for dense desktop interfaces. Every public component has a Markdown
-        fragment, a generated props table, tested examples, and a machine-readable entry in the manifest.
+        fragment, a generated props table, tested examples, and a machine-readable entry in the manifest. The
+        packages in this repository report <code>0.0.0</code>; treat the API as pre-1.0 and pin versions.
       </p>
       <div className="docs-home-actions">
         <a className="docs-button-link" href="/components/">
@@ -76,8 +77,8 @@ export function HomePage() {
             <dd>{manifest.dataGrid.version} beta</dd>
           </div>
           <div>
-            <dt>Themes</dt>
-            <dd>{manifest.themes.join(', ')}</dd>
+            <dt>Official themes</dt>
+            <dd>trading-dark, trading-light</dd>
           </div>
           <div>
             <dt>Semantic tokens</dt>

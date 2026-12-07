@@ -31,6 +31,7 @@ parts:
     element: "div"
 examples:
   - id: "basic"
+  - id: "multiple"
 propDefaults: {}
 a11y:
   keyboard:

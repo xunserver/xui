@@ -11,6 +11,7 @@ const manifest = JSON.parse(manifestText) as {
   schemaVersion: number
   sourceHash: string
   generatedBy: string
+  releaseStage: string
   core: { package: string; version: string; subpaths: string[] }
   dataGrid: { package: string; version: string; stability: string }
   themes: string[]
@@ -23,14 +24,15 @@ const manifest = JSON.parse(manifestText) as {
     importPath: string
     imports: string[]
     stability: string
-    parts: Array<{ name: string; propsType: string; element: string; props: Array<{ name: string; type: string; optional: boolean; default?: string }> }>
+    parts: Array<{ name: string; propsType: string; element: string; nativeElement: string | null; nativeProps: Array<{ name: string; note: string }>; props: Array<{ name: string; type: string; optional: boolean; default?: string }> }>
     props: Array<{ name: string; type: string; optional: boolean; default?: string }>
+    typeShapes: Array<{ name: string; declaration: string }>
     variants: string[]
     sizes: string[]
     classes: string[]
     dataAttributes: string[]
     cssVariables: string[]
-    examples: Array<{ id: string; path: string }>
+    examples: Array<{ id: string; path: string; publishedPath: string; source: string }>
     related: string[]
     docs: string
   }>
@@ -89,6 +91,7 @@ describe('docs manifest', () => {
     expect(generated.errors).toEqual([])
     expect(manifest.schemaVersion).toBe(1)
     expect(manifest.generatedBy).toBe('scripts/docs/build.mjs')
+    expect(manifest.releaseStage).toBe('pre-1.0')
     expect(manifest.sourceHash).toMatch(/^sha256:[a-f0-9]{64}$/)
     expect(manifest.sourceHash).toBe(generated.manifest.sourceHash)
     expect(manifestText).toBe(generated.files['apps/docs/public/components.json'])
@@ -96,6 +99,10 @@ describe('docs manifest', () => {
     expect(read('apps/docs/src/generated/examples.tsx')).toBe(
       generated.files['apps/docs/src/generated/examples.tsx'],
     )
+    for (const [relative, content] of Object.entries(generated.files)) {
+      if (!relative.startsWith('apps/docs/public/docs/components/')) continue
+      expect(read(relative), relative).toBe(content)
+    }
   })
 
   it('covers every public subpath, VisuallyHidden, and DataGrid', () => {
@@ -208,10 +215,52 @@ describe('docs manifest', () => {
       expect(component.examples.length, component.slug).toBeGreaterThan(0)
       for (const example of component.examples) {
         expect(example.path).toBe(`docs/components/examples/${component.slug}/${example.id}.tsx`)
+        expect(example.publishedPath).toBe(`docs/examples/${component.slug}/${example.id}.tsx`)
         expect(existsSync(path.join(root, example.path)), example.path).toBe(true)
         const source = read(example.path)
+        expect(example.source).toBe(source)
         expect(source).toContain(`data-testid="example-${component.slug}-${example.id}"`)
       }
+    }
+  })
+
+  it('publishes complete type shapes for generic compound types', () => {
+    for (const component of manifest.components) {
+      for (const shape of component.typeShapes) {
+        expect(shape.declaration, `${component.slug}: ${shape.name}`).toContain(shape.name)
+        expect(shape.declaration.length, `${component.slug}: ${shape.name}`).toBeGreaterThan(10)
+        expect(declarationText(component), `${component.slug}: ${shape.name}`).toContain(shape.name)
+      }
+    }
+    const dataGrid = manifest.components.find((component) => component.slug === 'data-grid')
+    expect(dataGrid?.typeShapes.map((shape) => shape.name)).toEqual([
+      'DataGridColumn',
+      'DataGridState',
+      'DataGridHandle',
+      'DataGridRealtimeStore',
+      'DataGridRealtimeOptions',
+      'DataGridCellContext',
+      'DataGridSort',
+      'DataGridSelectionMode',
+      'DataGridStateUpdater',
+      'DataGridScrollOptions',
+    ])
+    const columnShape = dataGrid?.typeShapes.find((shape) => shape.name === 'DataGridColumn')
+    for (const field of ['id', 'header', 'accessor', 'cell', 'sortable', 'width', 'minWidth', 'maxWidth', 'align']) {
+      expect(columnShape?.declaration, field).toContain(field)
+    }
+  })
+
+  it('lists common native props for native-prop components', () => {
+    const input = manifest.components.find((component) => component.slug === 'input')
+    const inputPart = input?.parts[0]
+    expect(inputPart?.nativeElement).toBe('input')
+    for (const prop of ['value', 'onChange', 'name', 'placeholder', 'type', 'disabled', 'readOnly', 'required']) {
+      expect(inputPart?.nativeProps.map((entry) => entry.name), prop).toContain(prop)
+    }
+    for (const slug of ['textarea', 'native-select', 'number-field', 'checkbox', 'switch', 'radio-group']) {
+      const component = manifest.components.find((candidate) => candidate.slug === slug)
+      expect(component?.parts.some((part) => part.nativeProps.length > 0), slug).toBe(true)
     }
   })
 

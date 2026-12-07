@@ -25,6 +25,7 @@ parts:
     element: "div"
 examples:
   - id: "basic"
+  - id: "controlled"
 propDefaults: 
   side: "bottom"
   distance: "4"

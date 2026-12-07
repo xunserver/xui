@@ -1,6 +1,55 @@
-import type { DocPart } from '../docs'
+import type { DocPart, DocTypeShape } from '../docs'
 
-export function PropsTable({ parts }: { parts: DocPart[] }) {
+function NativeProps({ part }: { part: DocPart }) {
+  if (part.nativeProps.length === 0) return null
+  if (part.props.length === 0) {
+    return (
+      <div className="docs-native-props">
+        <h4>
+          Native <code>&lt;{part.nativeElement}&gt;</code> props
+        </h4>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Prop</th>
+              <th scope="col">Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            {part.nativeProps.map((prop) => (
+              <tr key={prop.name}>
+                <th scope="row">
+                  <code>{prop.name}</code>
+                </th>
+                <td>{prop.note}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    )
+  }
+  return (
+    <p className="docs-native-inline">
+      Also accepts native <code>&lt;{part.nativeElement}&gt;</code> props:{' '}
+      {part.nativeProps.map((prop, index) => (
+        <span key={prop.name}>
+          {index > 0 ? ', ' : null}
+          <code>{prop.name}</code>
+        </span>
+      ))}
+      .
+    </p>
+  )
+}
+
+export function PropsTable({
+  parts,
+  typeShapes = [],
+}: {
+  parts: DocPart[]
+  typeShapes?: DocTypeShape[]
+}) {
   return (
     <div className="docs-props" data-testid="docs-props">
       {parts.map((part) => (
@@ -59,8 +108,24 @@ export function PropsTable({ parts }: { parts: DocPart[] }) {
               </tbody>
             </table>
           )}
+          <NativeProps part={part} />
         </section>
       ))}
+      {typeShapes.length > 0 ? (
+        <section className="docs-type-shapes" data-testid="docs-type-shapes">
+          <h3>Type shapes</h3>
+          {typeShapes.map((shape) => (
+            <div key={shape.name} className="docs-type-shape">
+              <h4>
+                <code>{shape.name}</code>
+              </h4>
+              <pre>
+                <code>{shape.declaration}</code>
+              </pre>
+            </div>
+          ))}
+        </section>
+      ) : null}
     </div>
   )
 }

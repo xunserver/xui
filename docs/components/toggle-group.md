@@ -19,6 +19,7 @@ parts:
     element: "button"
 examples:
   - id: "basic"
+  - id: "multiple"
 propDefaults: {}
 a11y:
   keyboard:

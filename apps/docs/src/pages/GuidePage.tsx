@@ -39,11 +39,12 @@ export function SaveButton() {
 
 const theming = `## Themes
 
-XUI ships two themes and accepts application themes:
+The docs site ships the two official themes:
 
 - \`trading-dark\` (default when no attribute is present)
 - \`trading-light\`
-- \`company\` is a replacement-theme example in the repository fixtures.
+
+Applications can replace the theme CSS with their own scope. The manifest still records the fixture company theme as a replacement example, but the docs chrome deliberately exposes only the official dark and light themes.
 
 ## Density
 
@@ -59,7 +60,7 @@ The theme contract is the semantic custom properties. Reference tokens such as \
 
 const dataGrid = `## DataGrid is a separate package
 
-\`@xui/data-grid\` is a 0.x beta subsystem. It is not a Core component and not an advanced \`Table\`. Core \`Table\` remains the semantic, non-virtualized HTML table.
+\`@xui/data-grid\` is a 0.x beta subsystem. It is not a Core component and not an advanced \`Table\`. Core \`Table\` remains the semantic, non-virtualized HTML table. The repository snapshot reports version \`0.0.0\`; treat both packages as pre-1.0 and pin versions.
 
 ## Styles
 
@@ -106,13 +107,13 @@ export function GuidePage({ slug }: { slug: GuideSlug }) {
       <h1>{title}</h1>
       <Markdown source={content} />
       {slug === 'theming' ? (
-        <section className="docs-section">
+        <section className="docs-section" data-testid="docs-token-table">
           <h2>Token manifest</h2>
           <table>
             <thead>
               <tr>
                 <th scope="col">Token</th>
-                {manifest.themes.map((theme) => (
+                {['trading-dark', 'trading-light'].map((theme) => (
                   <th scope="col" key={theme}>
                     {theme}
                   </th>
@@ -125,7 +126,7 @@ export function GuidePage({ slug }: { slug: GuideSlug }) {
                   <th scope="row">
                     <code>{token.name}</code>
                   </th>
-                  {manifest.themes.map((theme) => (
+                  {['trading-dark', 'trading-light'].map((theme) => (
                     <td key={theme}>
                       <code>{token.values[theme] ?? '—'}</code>
                     </td>

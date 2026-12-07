@@ -37,8 +37,8 @@ jobs:
         run: pnpm verify
       - name: Docs drift check
         run: pnpm docs:check
-      - name: Docs build
-        run: pnpm docs:build
+      - name: Docs build and tests
+        run: pnpm test:docs
       - name: DataGrid benchmark
         run: pnpm bench:data-grid:check
       - name: Browser fixtures
@@ -46,7 +46,7 @@ jobs:
       - name: Visual regression
         run: pnpm test:visual
       - name: Docs browser tests
-        run: pnpm exec playwright test tests/browser/docs.spec.ts --project=docs
+        run: pnpm exec playwright test tests/browser/docs.spec.ts tests/browser/docs-a11y.spec.ts --project=docs
       - name: Docs visual evidence
         run: pnpm docs:visual:evidence
       - name: Upload visual evidence

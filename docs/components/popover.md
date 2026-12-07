@@ -22,6 +22,7 @@ parts:
     element: "button"
 examples:
   - id: "basic"
+  - id: "controlled"
 propDefaults: 
   side: "bottom"
   distance: "4"

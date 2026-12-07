@@ -22,6 +22,7 @@ parts:
     element: "div"
 examples:
   - id: "basic"
+  - id: "tones"
 propDefaults: 
   tone: "neutral"
 a11y:

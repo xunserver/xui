@@ -1,0 +1,291 @@
+---
+name: "Drawer"
+slug: "drawer"
+category: "overlay"
+package: "@xui/react"
+importPath: "@xui/react/drawer"
+stability: "stable"
+since: "1.0.0-rc.0"
+summary: "Edge-anchored modal panel that slides in from any side."
+parts:
+  - name: "Drawer.Root"
+    props: "DrawerRootProps"
+    element: "div"
+  - name: "Drawer.Trigger"
+    props: "DrawerTriggerProps"
+    element: "button"
+  - name: "Drawer.Content"
+    props: "DrawerContentProps"
+    element: "div"
+  - name: "Drawer.Header"
+    props: "DrawerHeaderProps"
+    element: "div"
+  - name: "Drawer.Body"
+    props: "DrawerBodyProps"
+    element: "div"
+  - name: "Drawer.Footer"
+    props: "DrawerFooterProps"
+    element: "div"
+  - name: "Drawer.Title"
+    props: "DrawerTitleProps"
+    element: "h2"
+  - name: "Drawer.Description"
+    props: "DrawerDescriptionProps"
+    element: "p"
+  - name: "Drawer.Close"
+    props: "DrawerCloseProps"
+    element: "button"
+examples:
+  - id: "basic"
+propDefaults: {}
+a11y:
+  keyboard:
+    - "Escape dismisses; focus is trapped while open."
+  notes:
+    - "Drawer is modal and owns the edge position through side."
+theming:
+  classes:
+    - ".xui-drawer-body"
+    - ".xui-drawer-close"
+    - ".xui-drawer-content"
+    - ".xui-drawer-description"
+    - ".xui-drawer-footer"
+    - ".xui-drawer-header"
+    - ".xui-drawer-overlay"
+    - ".xui-drawer-title"
+  dataAttributes: []
+  cssVariables:
+    - "--drawer-bg"
+    - "--drawer-border"
+related:
+  - "popover"
+  - "dialog"
+  - "tooltip"
+  - "dropdown-menu"
+---
+
+## Overview
+
+Drawer is a modal panel anchored to an edge. Use it for filters or details that should keep the page context.
+
+## Usage
+
+```tsx
+import { Drawer } from '@xui/react'
+
+<Drawer.Root>
+  <Drawer.Trigger>Filters</Drawer.Trigger>
+  <Drawer.Content side="right"><Drawer.Title>Filters</Drawer.Title></Drawer.Content>
+</Drawer.Root>
+```
+
+Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/drawer`. Only components that own browser state need a client boundary.
+
+## Props
+
+### `Drawer.Root`
+
+Props type: `DrawerRootProps`. Renders `<div>`.
+
+| Prop | Type | Optional | Default |
+| --- | --- | --- | --- |
+| `open` | `boolean` | yes | — |
+| `defaultOpen` | `boolean` | yes | — |
+| `onOpenChange` | `((open: boolean) => void)` | yes | — |
+| `children` | `ReactNode` | yes | — |
+
+### `Drawer.Trigger`
+
+Props type: `DrawerTriggerProps`. Renders `<button>`.
+
+| Prop | Type | Optional | Default |
+| --- | --- | --- | --- |
+| `render` | `ReactElement<Record<string, unknown>>` | yes | — |
+
+Also accepts native `<button>` props: `type`, `name`, `value`, `disabled`, `form`, `onClick`, `onFocus`, `onBlur`, `className`, `children`.
+
+### `Drawer.Content`
+
+Props type: `DrawerContentProps`. Renders `<div>`.
+
+| Prop | Type | Optional | Default |
+| --- | --- | --- | --- |
+| `side` | `'top' \| 'right' \| 'bottom' \| 'left'` | yes | — |
+| `onDismiss` | `((reason: DrawerDismissReason) => void)` | yes | — |
+
+Also accepts native `<div>` props: `id`, `className`, `style`, `role`, `onClick`, `children`.
+
+### `Drawer.Header`
+
+Props type: `DrawerHeaderProps`. Renders `<div>`.
+
+No component-specific props. It accepts the native props listed below.
+
+#### Native `<div>` props
+
+| Prop | Notes |
+| --- | --- |
+| `id` | Element id. |
+| `className` | Additional class names. |
+| `style` | Inline styles. |
+| `role` | ARIA role. |
+| `onClick` | Click handler. |
+| `children` | Element children. |
+
+### `Drawer.Body`
+
+Props type: `DrawerBodyProps`. Renders `<div>`.
+
+No component-specific props. It accepts the native props listed below.
+
+#### Native `<div>` props
+
+| Prop | Notes |
+| --- | --- |
+| `id` | Element id. |
+| `className` | Additional class names. |
+| `style` | Inline styles. |
+| `role` | ARIA role. |
+| `onClick` | Click handler. |
+| `children` | Element children. |
+
+### `Drawer.Footer`
+
+Props type: `DrawerFooterProps`. Renders `<div>`.
+
+No component-specific props. It accepts the native props listed below.
+
+#### Native `<div>` props
+
+| Prop | Notes |
+| --- | --- |
+| `id` | Element id. |
+| `className` | Additional class names. |
+| `style` | Inline styles. |
+| `role` | ARIA role. |
+| `onClick` | Click handler. |
+| `children` | Element children. |
+
+### `Drawer.Title`
+
+Props type: `DrawerTitleProps`. Renders `<h2>`.
+
+No component-specific props. It accepts the native props listed below.
+
+#### Native `<h2>` props
+
+| Prop | Notes |
+| --- | --- |
+| `id` | Element id. |
+| `className` | Additional class names. |
+| `children` | Element children. |
+
+### `Drawer.Description`
+
+Props type: `DrawerDescriptionProps`. Renders `<p>`.
+
+No component-specific props. It accepts the native props listed below.
+
+#### Native `<p>` props
+
+| Prop | Notes |
+| --- | --- |
+| `id` | Element id. |
+| `className` | Additional class names. |
+| `children` | Element children. |
+
+### `Drawer.Close`
+
+Props type: `DrawerCloseProps`. Renders `<button>`.
+
+No component-specific props. It accepts the native props listed below.
+
+#### Native `<button>` props
+
+| Prop | Notes |
+| --- | --- |
+| `type` | Native input type. |
+| `name` | Form field name. |
+| `value` | Current value. Pair with `onChange` (or the component controlled prop). |
+| `disabled` | Disables the control. |
+| `form` | Associated form id. |
+| `onClick` | Click handler. |
+| `onFocus` | Native focus handler. |
+| `onBlur` | Native blur handler. |
+| `className` | Additional class names. |
+| `children` | Element children. |
+
+## Accessibility
+
+Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
+
+**Keyboard**
+
+- Escape dismisses; focus is trapped while open.
+
+**Notes**
+
+- Drawer is modal and owns the edge position through side.
+
+## Theming
+
+Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
+
+**Classes**
+
+- `.xui-drawer-body`
+- `.xui-drawer-close`
+- `.xui-drawer-content`
+- `.xui-drawer-description`
+- `.xui-drawer-footer`
+- `.xui-drawer-header`
+- `.xui-drawer-overlay`
+- `.xui-drawer-title`
+
+**Data attributes**
+
+_None._
+
+**CSS variables**
+
+- `--drawer-bg`
+- `--drawer-border`
+
+## Examples
+
+### `basic`
+
+Published source: [`docs/examples/drawer/basic.tsx`](../examples/drawer/basic.tsx).
+
+```tsx
+import { Drawer } from '@xui/react'
+
+export default function DrawerBasic() {
+  return (
+    <div data-testid="example-drawer-basic">
+      <Drawer.Root>
+        <Drawer.Trigger>Open filters</Drawer.Trigger>
+        <Drawer.Content side="right">
+          <Drawer.Header>
+            <Drawer.Title>Filters</Drawer.Title>
+            <Drawer.Description>Refine the blotter.</Drawer.Description>
+          </Drawer.Header>
+          <Drawer.Body>Venue and symbol filters.</Drawer.Body>
+          <Drawer.Footer>
+            <Drawer.Close>Close</Drawer.Close>
+          </Drawer.Footer>
+        </Drawer.Content>
+      </Drawer.Root>
+    </div>
+  )
+}
+```
+
+## Related
+
+Related components are listed on the component page.
+
+- [Dialog](./dialog.md) — Modal dialog with a focus trap and required title semantics.
+- [DropdownMenu](./dropdown-menu.md) — Button-triggered menu with checkbox, radio, and nested submenus.
+- [Popover](./popover.md) — Non-modal floating surface anchored to a trigger.
+- [Tooltip](./tooltip.md) — Non-interactive floating hint shown on hover or focus.

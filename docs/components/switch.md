@@ -13,6 +13,7 @@ parts:
     element: "button"
 examples:
   - id: "basic"
+  - id: "states"
 propDefaults: {}
 a11y:
   keyboard:

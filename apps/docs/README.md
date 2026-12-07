@@ -27,11 +27,16 @@ The app owns no prose. It imports:
 
 - fragments from `docs/components/*.md`;
 - examples from `docs/components/examples/<slug>/*.tsx`;
-- `src/generated/*`, written by `scripts/docs/build.mjs`.
+- `src/generated/*` and `public/docs/components/*.md`, written by
+  `scripts/docs/build.mjs`.
 
-`components.json` and the props tables are generated from `dist/*.d.ts`, the
-built stylesheets, theme CSS, and the fragment frontmatter. Do not hand-edit any
-generated file; run `pnpm docs:build` and commit the result.
+`components.json`, the props tables, the expanded Markdown fragments, and the
+type shapes are generated from `dist/*.d.ts`, the built stylesheets, theme CSS,
+and the fragment frontmatter. The published `public/docs/components/<slug>.md`
+files contain the rendered props tables, native props, type shapes, and fenced
+example sources, so an agent can use a component without running the site. Do
+not hand-edit any generated file; run `pnpm docs:build` and commit the result.
+The repository snapshot reports `0.0.0`; describe the API as pre-1.0.
 
 ## Commands
 
@@ -40,6 +45,7 @@ Run from the repository root:
 ```bash
 pnpm docs:build            # generate artifacts, build, prerender, copy AI artifacts
 pnpm docs:check            # byte-compare generated artifacts; fails on drift
+pnpm test:docs             # build the docs site, then run the docs tests
 pnpm docs:dev              # local dev server on 127.0.0.1:4190
 pnpm docs:preview          # preview the built site
 pnpm docs:visual:evidence  # Playwright screenshots into test-results/

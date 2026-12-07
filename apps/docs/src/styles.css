@@ -31,6 +31,15 @@ a:hover {
   color: var(--xui-primary);
 }
 
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--xui-focus-ring);
+  outline-offset: 2px;
+  border-radius: var(--xui-radius-xs);
+}
+
 code,
 pre {
   font-family: var(--xui-font-mono);
@@ -99,7 +108,8 @@ ol {
   padding: var(--xui-space-2) var(--xui-space-3);
 }
 
-.docs-skip:focus {
+.docs-skip:focus,
+.docs-skip:focus-visible {
   left: var(--xui-space-3);
   top: var(--xui-space-3);
   outline: 2px solid var(--xui-focus-ring);
@@ -358,6 +368,29 @@ ol {
   font-weight: 400;
 }
 
+.docs-native-props {
+  margin-top: var(--xui-space-3);
+}
+
+.docs-native-props h4,
+.docs-type-shape h4 {
+  margin: 0 0 var(--xui-space-2);
+  font-size: 0.95rem;
+}
+
+.docs-native-inline {
+  color: var(--xui-muted-foreground);
+  font-size: 0.85rem;
+}
+
+.docs-type-shapes {
+  margin-top: var(--xui-space-4);
+}
+
+.docs-type-shape {
+  margin-bottom: var(--xui-space-4);
+}
+
 .docs-optional {
   color: var(--xui-muted-foreground);
   font-size: 0.72rem;
@@ -414,6 +447,11 @@ thead th {
   cursor: pointer;
   color: var(--xui-muted-foreground);
   font-size: 0.85rem;
+}
+
+.docs-example-source-link {
+  margin: var(--xui-space-2) 0 0;
+  font-size: 0.82rem;
 }
 
 .docs-example-source pre {

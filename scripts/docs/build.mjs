@@ -5,6 +5,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import ts from 'typescript'
 import {
+  GENERATED_MARKERS,
   parseFragment,
   validateFragment,
 } from './frontmatter.mjs'
@@ -48,6 +49,125 @@ const CASE_INSENSITIVE_ENGINE_NAMES = [
   'placement',
   'alignment',
 ]
+
+// Common native props an AI agent needs before it can call a component. These
+// are documentation conveniences, not a second props source: every name below
+// is a standard React DOM attribute forwarded to the rendered element.
+const NATIVE_PROPS = {
+  a: ['href', 'target', 'rel', 'download', 'onClick', 'className', 'children'],
+  button: [
+    'type',
+    'name',
+    'value',
+    'disabled',
+    'form',
+    'onClick',
+    'onFocus',
+    'onBlur',
+    'className',
+    'children',
+  ],
+  caption: ['className', 'children'],
+  dd: ['className', 'children'],
+  div: ['id', 'className', 'style', 'role', 'onClick', 'children'],
+  dl: ['className', 'children'],
+  dt: ['className', 'children'],
+  h2: ['id', 'className', 'children'],
+  h3: ['id', 'className', 'children'],
+  input: [
+    'value',
+    'defaultValue',
+    'onChange',
+    'onBlur',
+    'onFocus',
+    'name',
+    'placeholder',
+    'type',
+    'disabled',
+    'readOnly',
+    'required',
+    'autoComplete',
+    'inputMode',
+    'pattern',
+    'min',
+    'max',
+    'step',
+    'title',
+    'form',
+  ],
+  kbd: ['className', 'children'],
+  label: ['htmlFor', 'className', 'children'],
+  li: ['className', 'children'],
+  nav: ['aria-label', 'className', 'children'],
+  ol: ['className', 'children'],
+  p: ['id', 'className', 'children'],
+  progress: ['value', 'max', 'className', 'children'],
+  select: ['value', 'defaultValue', 'onChange', 'name', 'disabled', 'required', 'size', 'form', 'children'],
+  span: ['id', 'className', 'style', 'children'],
+  table: ['className', 'children'],
+  tbody: ['className', 'children'],
+  td: ['colSpan', 'rowSpan', 'className', 'children'],
+  textarea: [
+    'value',
+    'defaultValue',
+    'onChange',
+    'name',
+    'placeholder',
+    'rows',
+    'cols',
+    'disabled',
+    'readOnly',
+    'required',
+    'maxLength',
+    'wrap',
+    'form',
+  ],
+  tfoot: ['className', 'children'],
+  th: ['scope', 'colSpan', 'rowSpan', 'className', 'children'],
+  thead: ['className', 'children'],
+  tr: ['className', 'children'],
+}
+
+const NATIVE_PROP_NOTES = {
+  value: 'Current value. Pair with `onChange` (or the component controlled prop).',
+  defaultValue: 'Initial value for uncontrolled usage.',
+  onChange: 'Native change handler.',
+  onBlur: 'Native blur handler.',
+  onFocus: 'Native focus handler.',
+  name: 'Form field name.',
+  placeholder: 'Placeholder text.',
+  type: 'Native input type.',
+  disabled: 'Disables the control.',
+  readOnly: 'Makes the value read-only.',
+  required: 'Native required flag; participates in browser form validation.',
+  autoComplete: 'Autofill hint.',
+  inputMode: 'Virtual-keyboard hint.',
+  pattern: 'Native validation pattern.',
+  min: 'Minimum value.',
+  max: 'Maximum value.',
+  step: 'Numeric step.',
+  title: 'Native tooltip text.',
+  form: 'Associated form id.',
+  rows: 'Visible text rows.',
+  cols: 'Visible text columns.',
+  maxLength: 'Maximum text length.',
+  wrap: 'Textarea wrapping mode.',
+  size: 'Native select size.',
+  href: 'Link target.',
+  target: 'Link target frame.',
+  rel: 'Link relationship.',
+  download: 'Download hint.',
+  htmlFor: 'Associated control id.',
+  className: 'Additional class names.',
+  style: 'Inline styles.',
+  id: 'Element id.',
+  children: 'Element children.',
+  role: 'ARIA role.',
+  onClick: 'Click handler.',
+  scope: 'Table header scope.',
+  colSpan: 'Number of spanned columns.',
+  rowSpan: 'Number of spanned rows.',
+}
 
 const read = (relativePath) => readFileSync(path.join(repoRoot, relativePath), 'utf8')
 const readJson = (relativePath) => JSON.parse(read(relativePath))
@@ -125,7 +245,12 @@ function loadDeclarations() {
     const relative = posix(path.relative(repoRoot, sourceFile.fileName))
     const visit = (node) => {
       if (ts.isTypeAliasDeclaration(node)) {
-        typeAliases.set(node.name.text, { file: relative, typeNode: node.type, sourceFile })
+        typeAliases.set(node.name.text, {
+          file: relative,
+          typeNode: node.type,
+          sourceFile,
+          declaration: node.getText(sourceFile),
+        })
         aliases.set(node.name.text, node.type)
       }
       ts.forEachChild(node, visit)
@@ -156,11 +281,43 @@ function loadDeclarations() {
             signature: ts.isMethodSignature(member),
           })
         }
-        interfaces.set(node.name.text, { name: node.name.text, file: relative, props: own })
+        const heritage = (node.heritageClauses ?? [])
+          .map((clause) => clause.getText(sourceFile))
+          .join(' ')
+        const nativeMatch = /ComponentPropsWithoutRef<\s*['"]([a-z0-9-]+)['"]\s*>/i.exec(heritage)
+        const heritageNames = (node.heritageClauses ?? []).flatMap((clause) =>
+          clause.types.map((type) =>
+            ts.isIdentifier(type.expression) ? type.expression.text : '',
+          ),
+        )
+        interfaces.set(node.name.text, {
+          name: node.name.text,
+          file: relative,
+          props: own,
+          declaration: node.getText(sourceFile),
+          nativeElement: nativeMatch?.[1] ?? null,
+          heritageNames: heritageNames.filter((name) => name.length > 0),
+        })
       }
       ts.forEachChild(node, visit)
     }
     visit(sourceFile)
+  }
+
+  const resolveNativeElement = (name, seen = new Set()) => {
+    if (seen.has(name)) return null
+    seen.add(name)
+    const declaration = interfaces.get(name)
+    if (declaration === undefined) return null
+    if (declaration.nativeElement !== null) return declaration.nativeElement
+    for (const parent of declaration.heritageNames ?? []) {
+      const parentElement = resolveNativeElement(parent, seen)
+      if (parentElement !== null) return parentElement
+    }
+    return null
+  }
+  for (const declaration of interfaces.values()) {
+    declaration.nativeElement = resolveNativeElement(declaration.name)
   }
 
   return { interfaces, typeAliases, aliases, checker, program }
@@ -275,6 +432,163 @@ function sourceHash(inputs) {
   return `sha256:${hash.digest('hex')}`
 }
 
+function nativePropsFor(nativeElement) {
+  if (typeof nativeElement !== 'string') return []
+  return (NATIVE_PROPS[nativeElement] ?? []).map((name) => ({
+    name,
+    note: NATIVE_PROP_NOTES[name] ?? 'Forwarded unchanged to the native element.',
+  }))
+}
+
+function escapeTable(value) {
+  return String(value).replaceAll('|', '\\|').replaceAll('\n', ' ')
+}
+
+function renderPropTable(props) {
+  if (props.length === 0) return ''
+  const rows = props
+    .map(
+      (prop) =>
+        `| \`${escapeTable(prop.name)}\` | \`${escapeTable(prop.type)}\` | ${
+          prop.optional ? 'yes' : 'no'
+        } | ${prop.default === undefined ? '—' : `\`${escapeTable(prop.default)}\``} |`,
+    )
+    .join('\n')
+  return `| Prop | Type | Optional | Default |\n| --- | --- | --- | --- |\n${rows}\n`
+}
+
+function renderPropsMarkdown(component, parts) {
+  const sections = []
+  for (const part of parts) {
+    const lines = [`### \`${part.name}\``, '']
+    lines.push(
+      part.element === ''
+        ? `Props type: \`${part.propsType}\`.`
+        : `Props type: \`${part.propsType}\`. Renders \`<${part.element}>\`.`,
+    )
+    lines.push('')
+    if (part.props.length === 0) {
+      lines.push('No component-specific props. It accepts the native props listed below.')
+      lines.push('')
+    } else {
+      lines.push(renderPropTable(part.props))
+    }
+    const native = nativePropsFor(part.nativeElement)
+    if (native.length > 0) {
+      if (part.props.length === 0) {
+        const rows = native
+          .map((prop) => `| \`${prop.name}\` | ${prop.note} |`)
+          .join('\n')
+        lines.push(`#### Native \`<${part.nativeElement}>\` props`, '')
+        lines.push(`| Prop | Notes |\n| --- | --- |\n${rows}\n`)
+      } else {
+        lines.push(
+          `Also accepts native \`<${part.nativeElement}>\` props: ${native
+            .map((prop) => `\`${prop.name}\``)
+            .join(', ')}.`,
+        )
+        lines.push('')
+      }
+    }
+    sections.push(lines.join('\n').trim())
+  }
+
+  if ((component.typeShapes ?? []).length > 0) {
+    const shapes = component.typeShapes
+      .map(
+        (shape) =>
+          `#### \`${shape.name}\`\n\n\`\`\`ts\n${shape.declaration.trim()}\n\`\`\``,
+      )
+      .join('\n\n')
+    sections.push(`### Type shapes\n\n${shapes}`)
+  }
+
+  return sections.join('\n\n')
+}
+
+function renderExamplesMarkdown(component, exampleSources) {
+  return component.examples
+    .map((example) => {
+      const source = exampleSources.get(example.path) ?? ''
+      const relative = `../examples/${component.slug}/${example.id}.tsx`
+      return [
+        `### \`${example.id}\``,
+        '',
+        `Published source: [\`docs/examples/${component.slug}/${example.id}.tsx\`](${relative}).`,
+        '',
+        '```tsx',
+        source.trimEnd(),
+        '```',
+      ].join('\n')
+    })
+    .join('\n\n')
+}
+
+function renderList(values, formatter = (value) => `- \`${value}\``) {
+  return values.length === 0 ? '_None._' : values.map(formatter).join('\n')
+}
+
+function renderAccessibilityMarkdown(component) {
+  return [
+    '**Keyboard**',
+    '',
+    renderList(component.keyboard, (value) => `- ${value}`),
+    '',
+    '**Notes**',
+    '',
+    renderList(component.a11yNotes, (value) => `- ${value}`),
+  ].join('\n')
+}
+
+function renderThemingMarkdown(component) {
+  return [
+    '**Classes**',
+    '',
+    renderList(component.classes),
+    '',
+    '**Data attributes**',
+    '',
+    renderList(component.dataAttributes),
+    '',
+    '**CSS variables**',
+    '',
+    renderList(component.cssVariables),
+  ].join('\n')
+}
+
+function renderRelatedMarkdown(component, componentsBySlug) {
+  if (component.related.length === 0) return '_None._'
+  return component.related
+    .map((slug) => {
+      const related = componentsBySlug.get(slug)
+      const name = related?.name ?? slug
+      return `- [${name}](./${slug}.md)${related === undefined ? '' : ` — ${related.summary}`}`
+    })
+    .join('\n')
+}
+
+function appendToSection(text, heading, extra) {
+  if (extra.trim().length === 0) return text
+  const pattern = new RegExp(`(## ${heading}\\r?\\n)([\\s\\S]*?)(?=\\r?\\n## |$)`)
+  if (!pattern.test(text)) return text
+  return text.replace(pattern, (_match, head, body) => {
+    const trimmed = String(body).trimEnd()
+    return `${head}${trimmed}${trimmed.length === 0 ? '' : '\n\n'}${extra}\n`
+  })
+}
+
+function renderExpandedFragment(component, fragment, componentsBySlug, exampleSources) {
+  const props = renderPropsMarkdown(component, component.parts)
+  const examples = renderExamplesMarkdown(component, exampleSources)
+  let text = fragment.text
+    .replace(GENERATED_MARKERS.Props, props)
+    .replace(GENERATED_MARKERS.Examples, examples)
+  text = appendToSection(text, 'Accessibility', renderAccessibilityMarkdown(component))
+  text = appendToSection(text, 'Theming', renderThemingMarkdown(component))
+  text = appendToSection(text, 'Related', renderRelatedMarkdown(component, componentsBySlug))
+  return text.endsWith('\n') ? text : `${text}\n`
+}
+
 export function computeArtifacts() {
   const fragments = loadFragments()
   const declarations = loadDeclarations()
@@ -302,6 +616,8 @@ export function computeArtifacts() {
     const missingExampleFiles = examples.filter((file) => file.includes(`/examples/${slug}/`))
     const fragmentErrors = validateFragment(frontmatter, fragment.body, {
       interfaceExists: (name) => declarations.interfaces.has(name),
+      typeShapeExists: (name) =>
+        declarations.interfaces.has(name) || declarations.typeAliases.has(name),
       fileExists: (relative) => existsSync(path.join(repoRoot, relative)),
       relatedExists: (related) => fragmentSlugs.has(related),
       propExists: (fm, propName) =>
@@ -356,9 +672,22 @@ export function computeArtifacts() {
         name: part.name,
         propsType: part.props,
         element: part.element,
+        nativeElement: declaration?.nativeElement ?? null,
+        nativeProps: nativePropsFor(declaration?.nativeElement),
         props,
       }
     })
+
+    const typeShapes = []
+    for (const name of frontmatter.typeShapes ?? []) {
+      const declaration =
+        declarations.interfaces.get(name) ?? declarations.typeAliases.get(name)
+      if (declaration === undefined) {
+        errors.push(`${fragment.file}: type shape ${name} is not a public declaration`)
+        continue
+      }
+      typeShapes.push({ name, declaration: declaration.declaration })
+    }
 
     const merged = new Map()
     for (const part of parts) {
@@ -397,6 +726,7 @@ export function computeArtifacts() {
       summary: frontmatter.summary,
       parts,
       props,
+      typeShapes,
       variants,
       sizes,
       classes: sortStrings(frontmatter.theming?.classes ?? []),
@@ -405,10 +735,15 @@ export function computeArtifacts() {
       keyboard: frontmatter.a11y?.keyboard ?? [],
       a11yNotes: frontmatter.a11y?.notes ?? [],
       examples: (frontmatter.examples ?? [])
-        .map((example) => ({
-          id: example.id,
-          path: `docs/components/examples/${slug}/${example.id}.tsx`,
-        }))
+        .map((example) => {
+          const relative = `docs/components/examples/${slug}/${example.id}.tsx`
+          return {
+            id: example.id,
+            path: relative,
+            publishedPath: `docs/examples/${slug}/${example.id}.tsx`,
+            source: read(relative),
+          }
+        })
         .sort((a, b) => a.id.localeCompare(b.id)),
       related: sortStrings(frontmatter.related ?? []),
       docs: `/components/${slug}/`,
@@ -446,6 +781,7 @@ export function computeArtifacts() {
       schemaVersion: 1,
       sourceHash: 'sha256:placeholder',
       generatedBy: 'scripts/docs/build.mjs',
+      releaseStage: 'pre-1.0',
       core: {
         package: corePackage.name,
         version: corePackage.version,
@@ -516,11 +852,28 @@ export function computeArtifacts() {
   for (const hit of engineHits) errors.push(`manifest contains an engine prop name: ${hit}`)
   if (manifestOutput.includes('#/components/')) errors.push('manifest uses hash routing')
 
+  const componentsBySlug = new Map(components.map((component) => [component.slug, component]))
+  const exampleSources = new Map(examples.map((file) => [file, read(file)]))
+  const expandedFiles = {}
+  for (const fragment of fragments) {
+    if (fragment.parseError !== null) continue
+    const slug = fragment.frontmatter.slug
+    const component = componentsBySlug.get(slug)
+    if (component === undefined) continue
+    expandedFiles[`apps/docs/public/docs/components/${slug}.md`] = renderExpandedFragment(
+      component,
+      fragment,
+      componentsBySlug,
+      exampleSources,
+    )
+  }
+
   return {
     errors: [...new Set(errors)].sort((a, b) => a.localeCompare(b)),
     files: {
       'apps/docs/public/components.json': manifestOutput,
       'apps/docs/public/llms.txt': llms,
+      ...expandedFiles,
       'apps/docs/src/generated/examples.tsx': registry,
       'apps/docs/src/generated/manifest.json': manifestOutput,
       'apps/docs/src/generated/llms.ts': llmsModule,
@@ -576,6 +929,8 @@ function renderLlms(manifest) {
 > XUI is a React component library for dense desktop interfaces. This file is generated from the built package and the component fragments.
 
 Generated by \`scripts/docs/build.mjs\`. Source hash: \`${manifest.sourceHash}\`.
+
+Release stage: \`${manifest.releaseStage}\`. The packages in this repository report \`0.0.0\`; treat the API as pre-1.0 and pin versions. The stable-looking \`since\` values in fragments describe the target 1.0 release line, not a published stable version.
 
 Core package: \`${core.package}\` ${core.version}. DataGrid: \`@xui/data-grid\` ${manifest.dataGrid.version} (beta).
 
@@ -633,6 +988,24 @@ DataGrid is not an advanced Table. It owns its scroll viewport, requires stable 
 | --- | --- | --- | --- |
 ${rows}
 
+## Quick start examples
+
+Each block is the first tested example for that component. The expanded fragment adds every prop, native prop, type shape, and all example sources:
+
+${manifest.components
+  .map((component) => {
+    const example = component.examples[0]
+    const source = example === undefined ? '' : example.source.trimEnd()
+    return `### ${component.name}
+
+\`\`\`tsx
+${source}
+\`\`\`
+
+Fragment: [\`/docs/components/${component.slug}.md\`](/docs/components/${component.slug}.md)`
+  })
+  .join('\n\n')}
+
 ## Common pitfalls
 
 - No child-cloning composition prop; use \`render\`.
@@ -643,6 +1016,11 @@ ${rows}
 - DataGrid is not Table.
 - There are no Workspace or docking APIs.
 - Layout persistence belongs to the application; XUI does not store layouts.
+- \`Field.Root required\` propagates the native \`required\` attribute to the control. If you render XUI validation with \`invalid\` and \`Field.Error\`, set \`noValidate\` on the form or the browser will block \`onSubmit\` before your handler runs.
+- In Field, \`invalid\` is the validation state you own, \`hasError\` tells the client composition that a \`Field.Error\` child exists, and \`Field.Error\` renders only when \`invalid\` is true.
+- When a Server Component composes children into Field, pass \`hasDescription\` and \`hasError\` explicitly; the client cannot inspect server-rendered children.
+- DataGrid selection modes are \`none\`, \`single\`, and \`multiple\`. Row identity always comes from \`getRowId\`; \`rowHeight\` is fixed in 0.x; realtime data is an application-owned store.
+- DataGrid keyboard: arrow keys move one cell, Home/End move within a row, Space toggles row selection when selection is enabled.
 
 ## Machine-readable manifest
 
@@ -650,6 +1028,8 @@ ${rows}
 - \`/docs/components/<slug>.md\` is the published Markdown fragment for each component.
 
 ## Component fragments
+
+Each fragment is self-contained: frontmatter, rendered props tables, native props, type shapes, accessibility notes, theming hooks, and fenced example sources.
 
 ${manifest.components
   .map((component) => `- [${component.name}](/docs/components/${component.slug}.md)`)

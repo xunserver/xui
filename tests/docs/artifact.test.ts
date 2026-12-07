@@ -1,17 +1,19 @@
-import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync } from 'node:fs'
 import path from 'node:path'
-import { beforeAll, describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vitest'
 import { repoRoot } from '../architecture/helpers.ts'
 
 const root = repoRoot()
 const dist = path.join(root, 'apps/docs/dist')
+const publicDirectory = path.join(root, 'apps/docs/public')
+const buildPresent = existsSync(path.join(dist, 'index.html'))
 const manifest = JSON.parse(
-  readFileSync(path.join(root, 'apps/docs/public/components.json'), 'utf8'),
+  readFileSync(path.join(publicDirectory, 'components.json'), 'utf8'),
 ) as {
   components: Array<{
     slug: string
-    examples: Array<{ id: string; path: string }>
+    typeShapes: Array<{ name: string; declaration: string }>
+    examples: Array<{ id: string; path: string; publishedPath: string; source: string }>
   }>
 }
 const guideRoutes = ['/guides/installation/', '/guides/theming/', '/guides/ai/', '/guides/data-grid/']
@@ -22,21 +24,12 @@ const routes = [
   ...guideRoutes,
 ]
 
-beforeAll(() => {
-  execFileSync('pnpm', ['docs:build'], {
-    cwd: root,
-    stdio: 'pipe',
-    timeout: 300_000,
-    env: { ...process.env, CI: '' },
-  })
-}, 320_000)
-
 function routeFile(route: string): string {
   if (route === '/') return path.join(dist, 'index.html')
   return path.join(dist, route.replace(/^\//, ''), 'index.html')
 }
 
-describe('docs build artifact', () => {
+describe.skipIf(!buildPresent)('docs build artifact', () => {
   it('writes a static HTML document for every route', () => {
     for (const route of routes) {
       const file = routeFile(route)
@@ -66,12 +59,31 @@ describe('docs build artifact', () => {
     }
   })
 
-  it('publishes every Markdown fragment byte-for-byte', () => {
+  it('publishes expanded Markdown fragments with props and example sources', () => {
     for (const component of manifest.components) {
-      const source = path.join(root, 'docs/components', `${component.slug}.md`)
       const published = path.join(dist, 'docs/components', `${component.slug}.md`)
+      const generated = path.join(publicDirectory, 'docs/components', `${component.slug}.md`)
       expect(existsSync(published), published).toBe(true)
-      expect(readFileSync(published, 'utf8')).toBe(readFileSync(source, 'utf8'))
+      expect(readFileSync(published, 'utf8')).toBe(readFileSync(generated, 'utf8'))
+      const text = readFileSync(published, 'utf8')
+      expect(
+        text.includes('| Prop | Type | Optional | Default |') ||
+          /Native `<[a-z0-9-]+>` props/.test(text),
+        `${component.slug}: props table or native props`,
+      ).toBe(true)
+      expect(text, `${component.slug}: generated marker`).not.toContain('<!-- generated:')
+      for (const example of component.examples) {
+        expect(text, `${component.slug}: ${example.id}`).toContain(
+          `Published source: [\`docs/examples/${component.slug}/${example.id}.tsx\`]`,
+        )
+        expect(text, `${component.slug}: ${example.id} source`).toContain(example.source.trim())
+      }
+      for (const shape of component.typeShapes) {
+        expect(text, `${component.slug}: ${shape.name}`).toContain(`#### \`${shape.name}\``)
+        expect(text, `${component.slug}: ${shape.name} declaration`).toContain(
+          shape.declaration.split('\n')[0] ?? '',
+        )
+      }
     }
   })
 

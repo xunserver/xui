@@ -161,6 +161,20 @@ export function validateFragment(frontmatter, body, options = {}) {
     }
   }
 
+  if (frontmatter.typeShapes !== undefined) {
+    if (!Array.isArray(frontmatter.typeShapes)) {
+      errors.push('typeShapes must be an array of public type names')
+    } else {
+      for (const name of frontmatter.typeShapes) {
+        if (typeof name !== 'string' || name.length === 0) {
+          errors.push('typeShapes entries must be non-empty type names')
+        } else if (typeof options.typeShapeExists === 'function' && !options.typeShapeExists(name)) {
+          errors.push(`type shape is not a public declaration: ${name}`)
+        }
+      }
+    }
+  }
+
   const a11y = frontmatter.a11y
   if (a11y === null || typeof a11y !== 'object' || Array.isArray(a11y)) {
     errors.push('a11y must be a mapping')

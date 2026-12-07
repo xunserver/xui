@@ -37,21 +37,55 @@ test.describe('docs site', () => {
     const manifest = (await manifestResponse.json()) as {
       schemaVersion: number
       sourceHash: string
-      components: unknown[]
+      releaseStage: string
+      components: Array<{
+        slug: string
+        typeShapes: Array<{ name: string }>
+        examples: Array<{ id: string; source: string; publishedPath: string }>
+      }>
     }
     expect(manifest.schemaVersion).toBe(1)
+    expect(manifest.releaseStage).toBe('pre-1.0')
     expect(manifest.sourceHash).toMatch(/^sha256:/)
     expect(manifest.components).toHaveLength(46)
+    for (const component of manifest.components) {
+      for (const example of component.examples) {
+        expect(example.source).toContain(`data-testid="example-${component.slug}-${example.id}"`)
+        expect(example.publishedPath).toBe(`docs/examples/${component.slug}/${example.id}.tsx`)
+      }
+    }
+    const dataGrid = manifest.components.find((component) => component.slug === 'data-grid')
+    expect(dataGrid?.typeShapes.map((shape) => shape.name)).toContain('DataGridColumn')
+    expect(dataGrid?.typeShapes.map((shape) => shape.name)).toContain('DataGridState')
 
     const llmsResponse = await request.get('/llms.txt')
     expect(llmsResponse.status()).toBe(200)
     const llms = await llmsResponse.text()
     expect(llms).toContain('## Common pitfalls')
     expect(llms).toContain('## Components')
+    expect(llms).toContain('## Quick start examples')
+    expect(llms).toContain('Release stage: `pre-1.0`')
+    expect(llms).toContain('noValidate')
 
     const fragmentResponse = await request.get('/docs/components/button.md')
     expect(fragmentResponse.status()).toBe(200)
-    expect(await fragmentResponse.text()).toContain('slug: "button"')
+    const fragment = await fragmentResponse.text()
+    expect(fragment).toContain('slug: "button"')
+    expect(fragment).toContain('| Prop | Type | Optional | Default |')
+    expect(fragment).toContain('Published source:')
+    expect(fragment).toContain("import { Button } from '@xui/react'")
+
+    const inputFragment = await (await request.get('/docs/components/input.md')).text()
+    expect(inputFragment).toContain('Native `<input>` props')
+    expect(inputFragment).toContain('`placeholder`')
+    expect(inputFragment).toContain('`onChange`')
+
+    const dataGridFragment = await (await request.get('/docs/components/data-grid.md')).text()
+    expect(dataGridFragment).toContain('#### `DataGridColumn`')
+    expect(dataGridFragment).toContain('accessor')
+    expect(dataGridFragment).toContain('cell')
+    expect(dataGridFragment).toContain('minWidth')
+    expect(dataGridFragment).toContain('maxWidth')
 
     const exampleResponse = await request.get('/docs/examples/button/basic.tsx')
     expect(exampleResponse.status()).toBe(200)
@@ -113,6 +147,57 @@ test.describe('docs site', () => {
     await expect(page.getByTestId('docs-theming')).toContainText('--button-bg')
     await expect(page.locator('table').first()).toBeVisible()
     await context.close()
+  })
+
+  test('renders every registered example in a browser', async ({ page, request }) => {
+    test.setTimeout(180_000)
+    const manifest = (await (await request.get('/components.json')).json()) as {
+      components: Array<{ slug: string; examples: Array<{ id: string }> }>
+    }
+    for (const component of manifest.components) {
+      await page.goto(`/components/${component.slug}/`)
+      await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+      for (const example of component.examples) {
+        await expect(
+          page.getByTestId(`docs-example-${component.slug}-${example.id}`),
+          `${component.slug}/${example.id}`,
+        ).toBeVisible()
+      }
+    }
+  })
+
+  test('opens and closes the controlled Dialog example with Escape', async ({ page }) => {
+    await page.goto('/components/dialog/')
+    const example = page.getByTestId('docs-example-dialog-controlled')
+    const status = example.locator('p[role="status"]')
+    await expect(status).toHaveText('Dialog is closed')
+    await example.getByRole('button', { name: 'Open controlled dialog' }).click()
+    await expect(status).toHaveText('Dialog is open')
+    await expect(page.getByRole('dialog', { name: 'Controlled dialog' })).toBeVisible()
+    await page.keyboard.press('Escape')
+    await expect(status).toHaveText('Dialog is closed')
+    await expect(page.getByRole('dialog', { name: 'Controlled dialog' })).toBeHidden()
+  })
+
+  test('Field validation runs onSubmit with noValidate and renders Field.Error', async ({ page }) => {
+    await page.goto('/components/field/')
+    const example = page.getByTestId('docs-example-field-validation')
+    await example.getByRole('button', { name: 'Save' }).click()
+    await expect(example.locator('.xui-field-error')).toHaveText('Enter a valid email address.')
+    await example.getByRole('textbox', { name: 'Email' }).fill('desk@example.com')
+    await example.getByRole('button', { name: 'Save' }).click()
+    await expect(example.locator('p[role="status"]')).toHaveText('Saved.')
+  })
+
+  test('Select updates controlled value and open state', async ({ page }) => {
+    await page.goto('/components/select/')
+    const example = page.getByTestId('docs-example-select-controlled')
+    const status = example.locator('p[role="status"]')
+    await expect(status).toHaveText('Selected aapl; closed')
+    await example.getByRole('combobox', { name: 'Symbol' }).click()
+    await expect(status).toHaveText('Selected aapl; open')
+    await page.getByRole('option', { name: 'Microsoft' }).click()
+    await expect(status).toHaveText('Selected msft; closed')
   })
 
   test('has a skip link, landmarks, and keyboard-reachable navigation', async ({ page }) => {

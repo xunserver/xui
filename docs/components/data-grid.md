@@ -13,17 +13,31 @@ parts:
     element: "div"
 examples:
   - id: "basic"
+  - id: "columns"
   - id: "controlled"
   - id: "realtime"
   - id: "manual-sorting"
+typeShapes:
+  - "DataGridColumn"
+  - "DataGridState"
+  - "DataGridHandle"
+  - "DataGridRealtimeStore"
+  - "DataGridRealtimeOptions"
+  - "DataGridCellContext"
+  - "DataGridSort"
+  - "DataGridSelectionMode"
+  - "DataGridStateUpdater"
+  - "DataGridScrollOptions"
 propDefaults: 
   rowHeight: "32"
   selectionMode: "none"
 a11y:
   keyboard:
-    - "Arrow keys move one cell; Home and End move within a row; Space toggles row selection."
+    - "Arrow keys move one cell; Home and End move within a row; Space toggles row selection when a selection mode is enabled."
   notes:
     - "Row identity always comes from getRowId. Fixed row height is required in 0.x."
+    - "selectionMode is none, single, or multiple; selection is a list of row ids."
+    - "realtime reads from an application-owned store compatible with useSyncExternalStore."
 theming:
   classes:
     - ".xui-data-grid"
@@ -69,15 +83,44 @@ related:
 
 ## Overview
 
-DataGrid is a separate beta package for large, virtualized datasets. It is not an advanced Table and does not live in `@xui/react`.
+DataGrid is a separate beta package for large, virtualized datasets. It is not an advanced Table and does not live in `@xui/react`. It owns its scroll viewport, requires stable row identity through `getRowId`, and uses a fixed row height in 0.x.
+
+The public contract is:
+
+- `DataGridColumn<T>` describes one column: `id`, `header`, optional `accessor`, optional `cell`, `sortable`, `width`, `minWidth`, `maxWidth`, and `align` (`'start' | 'center' | 'end'`). Use `cell` with the `DataGridCellContext<T>` fields `row`, `rowId`, `column`, `rowIndex`, `columnIndex`, `value`, and `realtimeValue`.
+- `DataGridState` is the full normalized state: `sorting`, `rowSelection`, `columnOrder`, `columnVisibility`, `columnSizing`, and `columnPinning`. Controlled usage passes a `Partial<DataGridState>` to `state`; omitted keys stay uncontrolled. `onStateChange` always reports the full state.
+- `selectionMode` is `'none'` (default), `'single'`, or `'multiple'`. Selection is a list of row ids. Set `data-no-row-select` on a column to keep its cells out of row selection.
+- Keyboard: arrow keys move one cell, Home and End move within a row, and Space toggles row selection when a selection mode is enabled. `onRowActivate` fires on Enter/Space activation.
+- `realtime` accepts `{ store, columnIds?, active? }`. `store` implements `subscribe(key, listener)`, `getSnapshot(key)`, and optional `getServerSnapshot(key)` for `useSyncExternalStore`. XUI does not own the data source; the application publishes prices and notifies listeners.
+- `ref` exposes `DataGridHandle` for imperative work: `focusCell`, `scrollToRow`, `scrollToIndex`, `getVisibleRange`, `getState`, `setState`, `setSorting`, `toggleSort`, `setRowSelection`, column visibility/pinning/order/size, and `moveColumn`.
 
 ## Usage
 
 ```tsx
-import { DataGrid } from '@xui/data-grid'
+import { DataGrid, type DataGridColumn } from '@xui/data-grid'
 
-<DataGrid rows={rows} columns={columns} getRowId={(row) => row.id} aria-label="Blotter" />
+interface Trade {
+  id: string
+  symbol: string
+  price: number
+}
+
+const columns: DataGridColumn<Trade>[] = [
+  { id: 'symbol', header: 'Symbol', width: 120, sortable: true },
+  { id: 'price', header: 'Price', width: 120, align: 'end' },
+]
+
+<DataGrid
+  aria-label="Trade blotter"
+  rows={rows}
+  columns={columns}
+  getRowId={(row) => row.id}
+  selectionMode="multiple"
+  height={320}
+/>
 ```
+
+Import the DataGrid stylesheet after Core styles: `@import "@xui/data-grid/styles.css"`. The grid needs a bounded height (`height` or a sized parent) and a fixed `rowHeight` (default 32).
 
 Server-safe: import the namespace from `@xui/data-grid` or the part from `@xui/data-grid`. Only components that own browser state need a client boundary.
 

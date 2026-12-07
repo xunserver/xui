@@ -37,6 +37,7 @@ parts:
     element: "button"
 examples:
   - id: "basic"
+  - id: "controlled"
 propDefaults: {}
 a11y:
   keyboard:
@@ -68,14 +69,29 @@ related:
 
 Dialog is a modal surface that traps focus and locks background interaction. It needs a Title and usually a Description.
 
+`Dialog.Root` owns open state. Leave it uncontrolled with `defaultOpen` for the common case, or control it with `open` plus `onOpenChange(open)`. `Dialog.Trigger` and `Dialog.Close` update that state. Escape dismisses the dialog and returns focus to the trigger; Tab is trapped inside. `Dialog.Content` renders in a portal, so the trigger and content do not need to be adjacent.
+
 ## Usage
 
 ```tsx
+import { useState } from 'react'
 import { Dialog } from '@xui/react'
 
+// Uncontrolled
 <Dialog.Root>
-  <Dialog.Trigger>Edit</Dialog.Trigger>
-  <Dialog.Content><Dialog.Title>Edit trade</Dialog.Title></Dialog.Content>
+  <Dialog.Trigger>Edit trade</Dialog.Trigger>
+  <Dialog.Content>
+    <Dialog.Header><Dialog.Title>Edit trade</Dialog.Title></Dialog.Header>
+    <Dialog.Body>Quantity: 10 shares</Dialog.Body>
+    <Dialog.Footer><Dialog.Close>Cancel</Dialog.Close></Dialog.Footer>
+  </Dialog.Content>
+</Dialog.Root>
+
+// Controlled
+const [open, setOpen] = useState(false)
+<Dialog.Root open={open} onOpenChange={setOpen}>
+  <Dialog.Trigger>Open</Dialog.Trigger>
+  <Dialog.Content>…</Dialog.Content>
 </Dialog.Root>
 ```
 

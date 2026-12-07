@@ -13,6 +13,7 @@ parts:
     element: "input"
 examples:
   - id: "basic"
+  - id: "states"
 propDefaults: {}
 a11y:
   keyboard:
@@ -40,14 +41,22 @@ related:
 
 ## Overview
 
-Input is a native `<input>` with XUI styling. Labels and descriptions belong to Field.
+Input is a native `<input>` with XUI styling. Labels and descriptions belong to Field. It forwards the native input API unchanged, including `value`, `defaultValue`, `onChange`, `onBlur`, `onFocus`, `name`, `placeholder`, `type`, `disabled`, `readOnly`, `required`, `autoComplete`, `inputMode`, `pattern`, `min`, `max`, `step`, and `form`.
+
+Use `type` for native validation and keyboard behavior (`email`, `password`, `search`, `number`, …). Use `Field.Root invalid` to set `aria-invalid` and connect `Field.Error`; use `disabled` or `readOnly` directly on Input. Input does not own the value.
 
 ## Usage
 
 ```tsx
-import { Input } from '@xui/react'
+import { Field, Input } from '@xui/react'
 
-<Input aria-label="Search" placeholder="Search instruments" />
+<Field.Root>
+  <Field.Label>Email</Field.Label>
+  <Input type="email" name="email" placeholder="desk@example.com" />
+</Field.Root>
+
+<Input aria-label="Disabled" disabled />
+<Input aria-label="Read only" readOnly defaultValue="Locked" />
 ```
 
 Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/input`. Only components that own browser state need a client boundary.

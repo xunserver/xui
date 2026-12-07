@@ -9,16 +9,30 @@ export interface DocProp {
   default?: string
 }
 
+export interface DocNativeProp {
+  name: string
+  note: string
+}
+
 export interface DocPart {
   name: string
   propsType: string
   element: string
+  nativeElement: string | null
+  nativeProps: DocNativeProp[]
   props: DocProp[]
 }
 
 export interface DocExample {
   id: string
   path: string
+  publishedPath: string
+  source: string
+}
+
+export interface DocTypeShape {
+  name: string
+  declaration: string
 }
 
 export interface DocComponent {
@@ -33,6 +47,7 @@ export interface DocComponent {
   summary: string
   parts: DocPart[]
   props: DocProp[]
+  typeShapes: DocTypeShape[]
   variants: string[]
   sizes: string[]
   classes: string[]
@@ -54,6 +69,7 @@ export interface Manifest {
   schemaVersion: number
   sourceHash: string
   generatedBy: string
+  releaseStage: string
   core: { package: string; version: string; subpaths: string[] }
   dataGrid: { package: string; version: string; stability: string }
   themes: string[]

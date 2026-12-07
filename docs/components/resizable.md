@@ -19,6 +19,7 @@ parts:
     element: "div"
 examples:
   - id: "basic"
+  - id: "nested"
 propDefaults: {}
 a11y:
   keyboard:

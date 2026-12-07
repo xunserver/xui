@@ -126,7 +126,7 @@ export function ComponentPage({ slug }: { slug: string }) {
 
       <section className="docs-section" data-testid="docs-props-section">
         <h2>Props</h2>
-        <PropsTable parts={component.parts} />
+        <PropsTable parts={component.parts} typeShapes={component.typeShapes} />
       </section>
 
       <AccessibilitySection component={component} />

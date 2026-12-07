@@ -13,6 +13,8 @@ parts:
     element: "button"
 examples:
   - id: "basic"
+  - id: "variants"
+  - id: "states"
 propDefaults: 
   variant: "secondary"
   size: "md"

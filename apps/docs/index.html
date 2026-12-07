@@ -7,6 +7,18 @@
       name="description"
       content="XUI documentation: public React components, generated props, tested examples, and the machine-readable component manifest."
     />
+    <script>
+      // Apply the stored theme before the first paint so the static HTML and
+      // the hydrated app never flash the wrong palette.
+      try {
+        var storedTheme = window.localStorage.getItem('xui-docs-theme')
+        if (storedTheme === 'trading-light' || storedTheme === 'trading-dark') {
+          document.documentElement.dataset.xuiTheme = storedTheme
+        }
+      } catch (error) {
+        // Storage can be unavailable in private modes; the dark default stays.
+      }
+    </script>
     <title>XUI documentation</title>
   </head>
   <body>
