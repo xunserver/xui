@@ -104,6 +104,7 @@ function packageExports(packageName, packageDirectory) {
 function exportedProps(publicNames) {
   const fields = {}
   const aliases = new Map()
+  const interfaces = new Map()
   const files = [
     ...declarationClosure(path.join(repoRoot, 'packages/react/dist/index.d.ts')),
     ...declarationClosure(path.join(repoRoot, 'packages/data-grid/dist/index.d.ts')),
@@ -112,61 +113,162 @@ function exportedProps(publicNames) {
     const source = ts.createSourceFile(file, readFileSync(file, 'utf8'), ts.ScriptTarget.Latest, true)
     for (const statement of source.statements) {
       if (ts.isTypeAliasDeclaration(statement) && statement.type !== undefined) {
-        aliases.set(statement.name.text, statement.type)
+        aliases.set(statement.name.text, { type: statement.type, source })
+      }
+      if (ts.isInterfaceDeclaration(statement)) {
+        interfaces.set(statement.name.text, { node: statement, source })
       }
     }
   }
-  const unionOf = (type) => {
+  const unionOf = (type, seen = new Set()) => {
     if (type === undefined) return null
-    if (ts.isParenthesizedTypeNode(type)) return unionOf(type.type)
+    if (ts.isParenthesizedTypeNode(type)) return unionOf(type.type, seen)
     if (ts.isUnionTypeNode(type)) {
       const parts = type.types.filter(
         (part) => part.kind !== ts.SyntaxKind.UndefinedKeyword && part.kind !== ts.SyntaxKind.NullKeyword,
       )
-      const values = parts.map((part) => {
-        if (ts.isLiteralTypeNode(part) && ts.isStringLiteral(part.literal)) return part.literal.text
+      const values = parts.flatMap((part) => {
+        if (ts.isLiteralTypeNode(part) && ts.isStringLiteral(part.literal)) return [part.literal.text]
         if (ts.isTypeReferenceNode(part)) {
           const alias = aliases.get(part.typeName.getText())
-          return alias === undefined ? null : unionOf(alias)
+          if (alias === undefined || seen.has(part.typeName.getText())) return [null]
+          const nested = unionOf(alias.type, new Set([...seen, part.typeName.getText()]))
+          return nested === null ? [null] : nested
         }
-        return null
+        return [null]
       })
       if (values.some((value) => value === null)) return null
-      return values.flat()
+      return values
     }
     if (ts.isTypeReferenceNode(type)) {
-      const alias = aliases.get(type.typeName.getText())
-      return alias === undefined ? null : unionOf(alias)
+      const name = type.typeName.getText()
+      const alias = aliases.get(name)
+      if (alias === undefined || seen.has(name)) return null
+      return unionOf(alias.type, new Set([...seen, name]))
     }
     return null
   }
-  for (const file of files) {
-    const source = ts.createSourceFile(file, readFileSync(file, 'utf8'), ts.ScriptTarget.Latest, true)
-    for (const statement of source.statements) {
-      if (!ts.isInterfaceDeclaration(statement)) continue
-      const interfaceName = statement.name.text
-      if (!interfaceName.endsWith('Props') || !publicNames.has(interfaceName)) continue
-      const keys = []
-      const optional = []
-      const unions = {}
-      for (const member of statement.members) {
-        if (!ts.isPropertySignature(member)) continue
-        const name = member.name.getText(source)
-        keys.push(name)
-        if (member.questionToken !== undefined) optional.push(name)
-        const union = unionOf(member.type)
-        if (union !== null) unions[name] = union
+
+  const memberMap = (node, source) => {
+    const map = new Map()
+    for (const member of node.members) {
+      if (!ts.isPropertySignature(member) && !ts.isMethodSignature(member)) continue
+      map.set(member.name.getText(source), { member, source })
+    }
+    return map
+  }
+
+  const typeText = (node, source) => node.getText(source)
+
+  const typeMembers = (node, source, seen) => {
+    const result = new Map()
+    const merge = (members) => {
+      for (const [name, entry] of members) result.set(name, entry)
+    }
+    if (node === undefined) return result
+    if (ts.isParenthesizedTypeNode(node)) return typeMembers(node.type, source, seen)
+    if (ts.isIntersectionTypeNode(node)) {
+      for (const part of node.types) merge(typeMembers(part, source, seen))
+      return result
+    }
+    if (ts.isTypeReferenceNode(node)) {
+      const name = node.typeName.getText()
+      if (seen.has(name)) return result
+      const nextSeen = new Set([...seen, name])
+      if (name === 'Omit' || name === 'Pick') {
+        const target = node.typeArguments?.[0]
+        const keysArg = node.typeArguments?.[1]
+        const base = typeMembers(target, source, nextSeen)
+        const excluded = new Set()
+        if (keysArg !== undefined && (ts.isLiteralTypeNode(keysArg) || ts.isUnionTypeNode(keysArg))) {
+          const literals = ts.isLiteralTypeNode(keysArg) ? [keysArg] : keysArg.types
+          for (const literal of literals) {
+            if (ts.isLiteralTypeNode(literal) && ts.isStringLiteral(literal.literal)) {
+              excluded.add(literal.literal.text)
+            }
+          }
+        }
+        for (const [key, entry] of base) {
+          if (name === 'Pick' ? excluded.has(key) : !excluded.has(key)) result.set(key, entry)
+        }
+        return result
       }
-      fields[interfaceName] = {
-        keys: sortUnique(keys),
-        optional: sortUnique(optional),
-        unions: sortObject(unions),
+      const alias = aliases.get(name)
+      if (alias !== undefined) return typeMembers(alias.type, alias.source, nextSeen)
+      const iface = interfaces.get(name)
+      if (iface !== undefined) return interfaceMembers(iface.node, iface.source, nextSeen)
+      return result
+    }
+    return result
+  }
+
+  const heritageNames = (node, source) =>
+    (node.heritageClauses ?? []).flatMap((clause) =>
+      clause.types.map((type) => typeText(type.expression, source)),
+    )
+
+  const heritageMembers = (heritage, source, seen) => {
+    const name = heritage.expression.getText(source)
+    if (name === 'Omit' || name === 'Pick') {
+      const target = heritage.typeArguments?.[0]
+      const keysArg = heritage.typeArguments?.[1]
+      const base = typeMembers(target, source, seen)
+      const selected = new Set()
+      if (keysArg !== undefined) {
+        const literals = ts.isUnionTypeNode(keysArg) ? keysArg.types : [keysArg]
+        for (const literal of literals) {
+          if (ts.isLiteralTypeNode(literal) && ts.isStringLiteral(literal.literal)) {
+            selected.add(literal.literal.text)
+          }
+        }
       }
+      const result = new Map()
+      for (const [key, entry] of base) {
+        if (name === 'Pick' ? selected.has(key) : !selected.has(key)) result.set(key, entry)
+      }
+      return result
+    }
+    const alias = aliases.get(name)
+    if (alias !== undefined) return typeMembers(alias.type, alias.source, new Set([...seen, name]))
+    const iface = interfaces.get(name)
+    if (iface !== undefined) return interfaceMembers(iface.node, iface.source, new Set([...seen, name]))
+    return new Map()
+  }
+
+  function interfaceMembers(node, source, seen = new Set()) {
+    const result = new Map()
+    for (const clause of node.heritageClauses ?? []) {
+      for (const heritage of clause.types) {
+        const base = heritageMembers(heritage, source, seen)
+        for (const [name, entry] of base) result.set(name, entry)
+      }
+    }
+    for (const [name, entry] of memberMap(node, source)) result.set(name, entry)
+    return result
+  }
+
+  for (const [interfaceName, { node, source }] of interfaces) {
+    if (!interfaceName.endsWith('Props') || !publicNames.has(interfaceName)) continue
+    const members = interfaceMembers(node, source)
+    const keys = []
+    const optional = []
+    const unions = {}
+    for (const [name, { member, source: memberSource }] of members) {
+      keys.push(name)
+      if (member.questionToken !== undefined) optional.push(name)
+      const union = unionOf(member.type)
+      if (union !== null) unions[name] = union
+    }
+    const extendsNames = heritageNames(node, source)
+    fields[interfaceName] = {
+      keys: sortUnique(keys),
+      optional: sortUnique(optional),
+      unions: sortObject(unions),
+      ...(extendsNames.length > 0 ? { extends: sortUnique(extendsNames) } : {}),
     }
   }
   return sortObject(fields)
 }
-
 function cssVariables(files) {
   const variables = new Map()
   for (const relative of files) {

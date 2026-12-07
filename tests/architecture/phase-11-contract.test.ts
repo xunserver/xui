@@ -40,6 +40,17 @@ describe('Phase 11 frozen contracts', () => {
     expect(Object.keys(frozen.interfaces)).not.toContain('GridCellProps')
     expect(Object.keys(frozen.interfaces)).not.toContain('GridHeaderProps')
     expect(Object.keys(frozen.interfaces)).not.toContain('ToggleGroupBaseProps')
+    expect(Object.keys(frozen.interfaces)).not.toContain('GridRowProps')
+    const single = frozen.interfaces.ToggleGroupSingleProps
+    expect(single.keys).toContain('orientation')
+    expect(single.keys).toContain('disabled')
+    expect(single.extends).toContain('ToggleGroupBaseProps')
+    const multiple = frozen.interfaces.ToggleGroupMultipleProps
+    expect(multiple.keys).toContain('orientation')
+    expect(multiple.keys).toContain('disabled')
+    const toolbarItem = frozen.interfaces.ToolbarItemProps
+    expect(toolbarItem.extends).toContain('ButtonProps')
+    expect(toolbarItem.keys).toEqual(expect.arrayContaining(['variant', 'size', 'loading', 'render']))
     const button = frozen.interfaces.ButtonProps
     expect(button.keys).toContain('variant')
     expect(button.optional).toContain('variant')

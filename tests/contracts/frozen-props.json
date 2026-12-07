@@ -4,17 +4,26 @@
     "AccordionContentProps": {
       "keys": [],
       "optional": [],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "AccordionHeaderProps": {
       "keys": [],
       "optional": [],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "AccordionIndicatorProps": {
       "keys": [],
       "optional": [],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "AccordionItemProps": {
       "keys": [
@@ -24,7 +33,10 @@
       "optional": [
         "disabled"
       ],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "AccordionMultipleRootProps": {
       "keys": [
@@ -89,17 +101,26 @@
       "optional": [
         "render"
       ],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "AlertActionProps": {
       "keys": [],
       "optional": [],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "AlertDescriptionProps": {
       "keys": [],
       "optional": [],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "AlertDialogActionProps": {
       "keys": [
@@ -108,12 +129,18 @@
       "optional": [
         "render"
       ],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "AlertDialogBodyProps": {
       "keys": [],
       "optional": [],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "AlertDialogCancelProps": {
       "keys": [
@@ -122,7 +149,10 @@
       "optional": [
         "render"
       ],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "AlertDialogContentProps": {
       "keys": [
@@ -131,22 +161,34 @@
       "optional": [
         "onDismiss"
       ],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "AlertDialogDescriptionProps": {
       "keys": [],
       "optional": [],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "AlertDialogFooterProps": {
       "keys": [],
       "optional": [],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "AlertDialogHeaderProps": {
       "keys": [],
       "optional": [],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "AlertDialogRootProps": {
       "keys": [
@@ -166,7 +208,10 @@
     "AlertDialogTitleProps": {
       "keys": [],
       "optional": [],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "AlertDialogTriggerProps": {
       "keys": [
@@ -175,7 +220,10 @@
       "optional": [
         "render"
       ],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "AlertRootProps": {
       "keys": [
@@ -192,12 +240,18 @@
           "warning",
           "danger"
         ]
-      }
+      },
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "AlertTitleProps": {
       "keys": [],
       "optional": [],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "AvatarProps": {
       "keys": [
@@ -226,7 +280,10 @@
           "md",
           "lg"
         ]
-      }
+      },
+      "extends": [
+        "Omit"
+      ]
     },
     "BadgeProps": {
       "keys": [
@@ -243,12 +300,18 @@
           "warning",
           "danger"
         ]
-      }
+      },
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "BreadcrumbItemProps": {
       "keys": [],
       "optional": [],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "BreadcrumbLinkProps": {
       "keys": [
@@ -257,17 +320,26 @@
       "optional": [
         "render"
       ],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "BreadcrumbListProps": {
       "keys": [],
       "optional": [],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "BreadcrumbPageProps": {
       "keys": [],
       "optional": [],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "BreadcrumbRootProps": {
       "keys": [
@@ -276,7 +348,10 @@
       "optional": [
         "'aria-label'"
       ],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "BreadcrumbSeparatorProps": {
       "keys": [
@@ -285,7 +360,10 @@
       "optional": [
         "children"
       ],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "ButtonGroupProps": {
       "keys": [
@@ -299,7 +377,10 @@
           "horizontal",
           "vertical"
         ]
-      }
+      },
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "ButtonProps": {
       "keys": [
@@ -330,37 +411,58 @@
           "ghost",
           "danger"
         ]
-      }
+      },
+      "extends": [
+        "Omit"
+      ]
     },
     "CardContentProps": {
       "keys": [],
       "optional": [],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "CardDescriptionProps": {
       "keys": [],
       "optional": [],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "CardFooterProps": {
       "keys": [],
       "optional": [],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "CardHeaderProps": {
       "keys": [],
       "optional": [],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "CardRootProps": {
       "keys": [],
       "optional": [],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "CardTitleProps": {
       "keys": [],
       "optional": [],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "CheckboxProps": {
       "keys": [
@@ -381,7 +483,10 @@
         "required",
         "value"
       ],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "Omit"
+      ]
     },
     "CollapsibleContentProps": {
       "keys": [
@@ -390,12 +495,18 @@
       "optional": [
         "keepMounted"
       ],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "CollapsibleIndicatorProps": {
       "keys": [],
       "optional": [],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "CollapsibleRootProps": {
       "keys": [
@@ -423,24 +534,36 @@
       "optional": [
         "render"
       ],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "ComboboxContentProps": {
       "keys": [],
       "optional": [],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "ComboboxInputProps": {
       "keys": [],
       "optional": [],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "Omit"
+      ]
     },
     "ComboboxItemProps": {
       "keys": [
         "value"
       ],
       "optional": [],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "Omit"
+      ]
     },
     "ComboboxRootProps": {
       "keys": [
@@ -490,7 +613,10 @@
         "onCheckedChange",
         "typeaheadText"
       ],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "Omit"
+      ]
     },
     "ContextMenuContentProps": {
       "keys": [
@@ -499,12 +625,18 @@
       "optional": [
         "onDismiss"
       ],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "ContextMenuGroupProps": {
       "keys": [],
       "optional": [],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "ContextMenuItemProps": {
       "keys": [
@@ -521,12 +653,18 @@
         "render",
         "typeaheadText"
       ],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "ContextMenuLabelProps": {
       "keys": [],
       "optional": [],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "ContextMenuRadioGroupProps": {
       "keys": [
@@ -541,7 +679,10 @@
         "value",
         "wrapFocus"
       ],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "ContextMenuRadioItemProps": {
       "keys": [
@@ -553,7 +694,10 @@
         "disabled",
         "typeaheadText"
       ],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "ContextMenuRootProps": {
       "keys": [
@@ -573,7 +717,10 @@
     "ContextMenuSeparatorProps": {
       "keys": [],
       "optional": [],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "ContextMenuSubContentProps": {
       "keys": [
@@ -595,7 +742,10 @@
           "start",
           "end"
         ]
-      }
+      },
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "ContextMenuSubProps": {
       "keys": [
@@ -617,7 +767,10 @@
         "render",
         "typeaheadText"
       ],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "ContextMenuTriggerProps": {
       "keys": [
@@ -626,7 +779,10 @@
       "optional": [
         "disabled"
       ],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "DataGridProps": {
       "keys": [
@@ -687,47 +843,74 @@
     "DescriptionListDescriptionProps": {
       "keys": [],
       "optional": [],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "DescriptionListRootProps": {
       "keys": [],
       "optional": [],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "DescriptionListTermProps": {
       "keys": [],
       "optional": [],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "DialogBodyProps": {
       "keys": [],
       "optional": [],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "DialogCloseProps": {
       "keys": [],
       "optional": [],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "DialogContentProps": {
       "keys": [],
       "optional": [],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "DialogDescriptionProps": {
       "keys": [],
       "optional": [],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "DialogFooterProps": {
       "keys": [],
       "optional": [],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "DialogHeaderProps": {
       "keys": [],
       "optional": [],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "DialogRootProps": {
       "keys": [
@@ -747,22 +930,34 @@
     "DialogTitleProps": {
       "keys": [],
       "optional": [],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "DialogTriggerProps": {
       "keys": [],
       "optional": [],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "DrawerBodyProps": {
       "keys": [],
       "optional": [],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "DrawerCloseProps": {
       "keys": [],
       "optional": [],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "DrawerContentProps": {
       "keys": [
@@ -780,22 +975,34 @@
           "bottom",
           "left"
         ]
-      }
+      },
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "DrawerDescriptionProps": {
       "keys": [],
       "optional": [],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "DrawerFooterProps": {
       "keys": [],
       "optional": [],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "DrawerHeaderProps": {
       "keys": [],
       "optional": [],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "DrawerRootProps": {
       "keys": [
@@ -815,7 +1022,10 @@
     "DrawerTitleProps": {
       "keys": [],
       "optional": [],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "DrawerTriggerProps": {
       "keys": [
@@ -824,7 +1034,10 @@
       "optional": [
         "render"
       ],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "DropdownMenuCheckboxItemProps": {
       "keys": [
@@ -841,7 +1054,10 @@
         "onCheckedChange",
         "typeaheadText"
       ],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "Omit"
+      ]
     },
     "DropdownMenuContentProps": {
       "keys": [
@@ -874,12 +1090,18 @@
           "bottom",
           "left"
         ]
-      }
+      },
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "DropdownMenuGroupProps": {
       "keys": [],
       "optional": [],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "DropdownMenuItemProps": {
       "keys": [
@@ -896,12 +1118,18 @@
         "render",
         "typeaheadText"
       ],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "DropdownMenuLabelProps": {
       "keys": [],
       "optional": [],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "DropdownMenuRadioGroupProps": {
       "keys": [
@@ -916,7 +1144,10 @@
         "value",
         "wrapFocus"
       ],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "DropdownMenuRadioItemProps": {
       "keys": [
@@ -928,7 +1159,10 @@
         "disabled",
         "typeaheadText"
       ],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "DropdownMenuRootProps": {
       "keys": [
@@ -948,7 +1182,10 @@
     "DropdownMenuSeparatorProps": {
       "keys": [],
       "optional": [],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "DropdownMenuSubContentProps": {
       "keys": [
@@ -972,7 +1209,10 @@
           "start",
           "end"
         ]
-      }
+      },
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "DropdownMenuSubProps": {
       "keys": [
@@ -994,7 +1234,10 @@
         "render",
         "typeaheadText"
       ],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "DropdownMenuTriggerProps": {
       "keys": [
@@ -1003,42 +1246,66 @@
       "optional": [
         "render"
       ],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "EmptyStateActionsProps": {
       "keys": [],
       "optional": [],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "EmptyStateDescriptionProps": {
       "keys": [],
       "optional": [],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "EmptyStateRootProps": {
       "keys": [],
       "optional": [],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "EmptyStateTitleProps": {
       "keys": [],
       "optional": [],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "FieldDescriptionProps": {
       "keys": [],
       "optional": [],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "FieldErrorProps": {
       "keys": [],
       "optional": [],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "FieldLabelProps": {
       "keys": [],
       "optional": [],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "FieldRootProps": {
       "keys": [
@@ -1059,7 +1326,10 @@
         "invalid",
         "required"
       ],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "IconButtonProps": {
       "keys": [
@@ -1091,52 +1361,82 @@
           "ghost",
           "danger"
         ]
-      }
+      },
+      "extends": [
+        "Omit"
+      ]
     },
     "InputGroupActionProps": {
       "keys": [],
       "optional": [],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "InputGroupAddonProps": {
       "keys": [],
       "optional": [],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "InputGroupPrefixProps": {
       "keys": [],
       "optional": [],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "InputGroupRootProps": {
       "keys": [],
       "optional": [],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "InputGroupSuffixProps": {
       "keys": [],
       "optional": [],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "InputProps": {
       "keys": [],
       "optional": [],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "KbdProps": {
       "keys": [],
       "optional": [],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "NativeSelectProps": {
       "keys": [],
       "optional": [],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "Omit"
+      ]
     },
     "NumberFieldProps": {
       "keys": [],
       "optional": [],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "Omit"
+      ]
     },
     "PaginationProps": {
       "keys": [
@@ -1155,27 +1455,42 @@
         "previousLabel",
         "siblingCount"
       ],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "Omit"
+      ]
     },
     "PanelBodyProps": {
       "keys": [],
       "optional": [],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "PanelHeaderProps": {
       "keys": [],
       "optional": [],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "PanelRootProps": {
       "keys": [],
       "optional": [],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "PopoverCloseProps": {
       "keys": [],
       "optional": [],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "PopoverContentProps": {
       "keys": [
@@ -1206,7 +1521,10 @@
           "bottom",
           "left"
         ]
-      }
+      },
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "PopoverRootProps": {
       "keys": [
@@ -1228,7 +1546,10 @@
     "PopoverTriggerProps": {
       "keys": [],
       "optional": [],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "ProgressProps": {
       "keys": [
@@ -1241,7 +1562,10 @@
         "max",
         "value"
       ],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "RadioGroupProps": {
       "keys": [
@@ -1271,14 +1595,20 @@
           "horizontal",
           "vertical"
         ]
-      }
+      },
+      "extends": [
+        "Omit"
+      ]
     },
     "RadioProps": {
       "keys": [
         "value"
       ],
       "optional": [],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "Omit"
+      ]
     },
     "ResizableHandleProps": {
       "keys": [
@@ -1287,7 +1617,10 @@
       "optional": [
         "disabled"
       ],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "ResizablePanelProps": {
       "keys": [
@@ -1307,7 +1640,10 @@
         "maximum",
         "minimum"
       ],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "ResizableRootProps": {
       "keys": [
@@ -1324,7 +1660,10 @@
         "onLayoutCommit",
         "orientation"
       ],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "SelectContentProps": {
       "keys": [
@@ -1343,7 +1682,10 @@
         "side",
         "viewportPadding"
       ],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "SelectItemProps": {
       "keys": [
@@ -1353,7 +1695,10 @@
       "optional": [
         "textValue"
       ],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "Omit"
+      ]
     },
     "SelectRootProps": {
       "keys": [
@@ -1387,7 +1732,10 @@
     "SelectTriggerProps": {
       "keys": [],
       "optional": [],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "SelectValueProps": {
       "keys": [
@@ -1396,7 +1744,10 @@
       "optional": [
         "placeholder"
       ],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "Omit"
+      ]
     },
     "SeparatorProps": {
       "keys": [
@@ -1412,7 +1763,10 @@
           "horizontal",
           "vertical"
         ]
-      }
+      },
+      "extends": [
+        "Omit"
+      ]
     },
     "SkeletonProps": {
       "keys": [
@@ -1427,7 +1781,10 @@
           "rect",
           "circle"
         ]
-      }
+      },
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "SpinnerProps": {
       "keys": [
@@ -1444,7 +1801,10 @@
           "md",
           "lg"
         ]
-      }
+      },
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "SwitchProps": {
       "keys": [
@@ -1465,54 +1825,84 @@
         "required",
         "value"
       ],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "Omit"
+      ]
     },
     "TableBodyProps": {
       "keys": [],
       "optional": [],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "TableCaptionProps": {
       "keys": [],
       "optional": [],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "TableCellProps": {
       "keys": [],
       "optional": [],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "TableFooterProps": {
       "keys": [],
       "optional": [],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "TableHeaderProps": {
       "keys": [],
       "optional": [],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "TableHeadProps": {
       "keys": [],
       "optional": [],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "TableRootProps": {
       "keys": [],
       "optional": [],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "TableRowProps": {
       "keys": [],
       "optional": [],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "TabsContentProps": {
       "keys": [
         "value"
       ],
       "optional": [],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "TabsListProps": {
       "keys": [
@@ -1521,7 +1911,10 @@
       "optional": [
         "wrapFocus"
       ],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "TabsRootProps": {
       "keys": [
@@ -1558,12 +1951,18 @@
         "value"
       ],
       "optional": [],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "TextareaProps": {
       "keys": [],
       "optional": [],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "ToastProviderProps": {
       "keys": [
@@ -1587,7 +1986,10 @@
       "optional": [
         "container"
       ],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "Omit"
+      ]
     },
     "ToggleGroupItemProps": {
       "keys": [
@@ -1613,35 +2015,74 @@
           "ghost",
           "danger"
         ]
-      }
+      },
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "ToggleGroupMultipleProps": {
       "keys": [
         "defaultValue",
+        "dir",
+        "disabled",
         "onValueChange",
+        "orientation",
         "type",
         "value"
       ],
       "optional": [
         "defaultValue",
+        "dir",
+        "disabled",
         "onValueChange",
+        "orientation",
         "value"
       ],
-      "unions": {}
+      "unions": {
+        "dir": [
+          "ltr",
+          "rtl"
+        ],
+        "orientation": [
+          "horizontal",
+          "vertical"
+        ]
+      },
+      "extends": [
+        "ToggleGroupBaseProps"
+      ]
     },
     "ToggleGroupSingleProps": {
       "keys": [
         "defaultValue",
+        "dir",
+        "disabled",
         "onValueChange",
+        "orientation",
         "type",
         "value"
       ],
       "optional": [
         "defaultValue",
+        "dir",
+        "disabled",
         "onValueChange",
+        "orientation",
         "value"
       ],
-      "unions": {}
+      "unions": {
+        "dir": [
+          "ltr",
+          "rtl"
+        ],
+        "orientation": [
+          "horizontal",
+          "vertical"
+        ]
+      },
+      "extends": [
+        "ToggleGroupBaseProps"
+      ]
     },
     "ToggleProps": {
       "keys": [
@@ -1672,12 +2113,44 @@
           "ghost",
           "danger"
         ]
-      }
+      },
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "ToolbarItemProps": {
-      "keys": [],
-      "optional": [],
-      "unions": {}
+      "keys": [
+        "'data-loading'",
+        "loading",
+        "render",
+        "size",
+        "variant"
+      ],
+      "optional": [
+        "'data-loading'",
+        "loading",
+        "render",
+        "size",
+        "variant"
+      ],
+      "unions": {
+        "size": [
+          "xs",
+          "sm",
+          "md",
+          "lg"
+        ],
+        "variant": [
+          "primary",
+          "secondary",
+          "outline",
+          "ghost",
+          "danger"
+        ]
+      },
+      "extends": [
+        "ButtonProps"
+      ]
     },
     "ToolbarLinkProps": {
       "keys": [
@@ -1686,7 +2159,10 @@
       "optional": [
         "render"
       ],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "ToolbarRootProps": {
       "keys": [
@@ -1696,7 +2172,10 @@
       "optional": [
         "orientation"
       ],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "ToolbarSeparatorProps": {
       "keys": [
@@ -1705,7 +2184,10 @@
       "optional": [
         "orientation"
       ],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "TooltipContentProps": {
       "keys": [
@@ -1736,7 +2218,10 @@
           "bottom",
           "left"
         ]
-      }
+      },
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "TooltipProviderProps": {
       "keys": [
@@ -1775,12 +2260,18 @@
       "optional": [
         "render"
       ],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     },
     "VisuallyHiddenProps": {
       "keys": [],
       "optional": [],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ComponentPropsWithoutRef"
+      ]
     }
   }
 }
