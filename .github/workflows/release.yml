@@ -117,8 +117,19 @@ jobs:
             targets="$targets @xui/data-grid@$version"
           fi
           for target in $targets; do
-            if npm view "$target" version >/dev/null 2>&1; then
+            set +e
+            OUTPUT="$(npm view "$target" version 2>&1)"
+            STATUS=$?
+            set -e
+
+            if [ "$STATUS" -eq 0 ]; then
               echo "::error::$target is already published. See docs/release/RELEASE.md section 6 rollback and dist-tag steps before retrying."
+              exit 1
+            fi
+
+            if ! printf '%s' "$OUTPUT" | grep -Eqi 'E404|404 Not Found|No match found for version'; then
+              echo "::error::Registry check failed for $target (not a 404); aborting before publish."
+              echo "$OUTPUT"
               exit 1
             fi
           done
@@ -133,7 +144,16 @@ jobs:
 
           if [ "${{ inputs.publish_core }}" = "true" ]; then
             CORE_VERSION="$(node -p "require('./packages/react/package.json').version")"
-            if [ -n "$(git ls-remote --tags origin "refs/tags/v$CORE_VERSION")" ]; then
+            set +e
+            TAGS="$(git ls-remote --tags origin "refs/tags/v$CORE_VERSION" 2>&1)"
+            STATUS=$?
+            set -e
+            if [ "$STATUS" -ne 0 ]; then
+              echo "::error::Tag check failed for v$CORE_VERSION (git ls-remote exit $STATUS); aborting before publish."
+              echo "$TAGS"
+              exit 1
+            fi
+            if [ -n "$TAGS" ]; then
               echo "::error::Tag v$CORE_VERSION already exists. See docs/release/RELEASE.md section 6 for manual recovery."
               exit 1
             fi
@@ -141,7 +161,16 @@ jobs:
 
           if [ "${{ inputs.publish_data_grid }}" = "true" ]; then
             GRID_VERSION="$(node -p "require('./packages/data-grid/package.json').version")"
-            if [ -n "$(git ls-remote --tags origin "refs/tags/data-grid-v$GRID_VERSION")" ]; then
+            set +e
+            TAGS="$(git ls-remote --tags origin "refs/tags/data-grid-v$GRID_VERSION" 2>&1)"
+            STATUS=$?
+            set -e
+            if [ "$STATUS" -ne 0 ]; then
+              echo "::error::Tag check failed for data-grid-v$GRID_VERSION (git ls-remote exit $STATUS); aborting before publish."
+              echo "$TAGS"
+              exit 1
+            fi
+            if [ -n "$TAGS" ]; then
               echo "::error::Tag data-grid-v$GRID_VERSION already exists. See docs/release/RELEASE.md section 6 for manual recovery."
               exit 1
             fi

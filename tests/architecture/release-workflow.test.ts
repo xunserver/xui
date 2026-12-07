@@ -123,6 +123,18 @@ describe('release workflow', () => {
     expect(preflight).toContain('data-grid-v$GRID_VERSION')
   })
 
+  it('fails closed when the registry or tag check errors', () => {
+    const start = yaml.indexOf('- name: Preflight registry check')
+    const publishStart = yaml.indexOf('- name: Publish Core packages')
+    const preflight = yaml.slice(start, publishStart)
+
+    for (const token of ['E404', 'set +e', 'Registry check failed', 'Tag check failed']) {
+      expect(preflight).toContain(token)
+    }
+    expect(preflight).toContain('STATUS=$?')
+    expect(preflight).toContain('git ls-remote --tags')
+  })
+
   it('validates committed versions against the dist tag', () => {
     expect(yaml).toContain('Validate committed versions')
     expect(yaml).toContain('1.0.0-rc')
@@ -253,6 +265,12 @@ describe('release runbook', () => {
     expect(document).toContain('@xui/react@<version>')
     expect(document).toContain('git tag v<version>')
     expect(document).toContain('gh release create v<version>')
+  })
+
+  it('documents the fail-closed preflight', () => {
+    const document = readRepoText('docs/release/RELEASE.md')
+    expect(document).toContain('fail-closed')
+    expect(document).toContain('404')
   })
 
   it('documents the independent data-grid publish path', () => {

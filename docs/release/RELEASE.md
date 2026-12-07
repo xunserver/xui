@@ -221,6 +221,8 @@ deprecate 告知**。发布前的 registry 预检如果发现目标版本已存�
   已存在则失败并指向第 6 节。data-grid 发布还会校验 `@xui/react@<version>` 已存在
   （Core-first），并检查 `v<core-version>` / `data-grid-v<grid-version>` tag 尚未
   存在；任一不满足都会中止。
+- **fail-closed 预检**：只有 npm 明确的 404（包或版本不存在）以及 `git ls-remote`
+  成功但无匹配 tag 才继续；超时、5xx、认证或网络错误一律中止，不会进入发布。
 - **发布方式**：使用 `pnpm publish --no-git-checks --provenance --access public`
   和显式包名；pnpm 会把 `workspace:*` 改写成正常 semver 范围。
 - **dry run**：只加 `--dry-run`，不写 registry，不创建 tag/Release。
