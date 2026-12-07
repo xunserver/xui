@@ -3,7 +3,7 @@
 > **Kind:** Execution program (coordination plan).
 > **Date:** 2026-12-06
 > **Owner directive:** ship a complete, feature-rich, AI-friendly desktop React UI library that can stand next to mature UI frameworks. Autonomous delivery; no owner intervention needed until completion.
-> **Spec:** [`docs/architecture.md`](../architecture.md) (Architecture Freeze) and [`2026-09-16-xui-v1-phase-index.md`](./2026-09-16-xui-v1-phase-index.md) (phase division).
+> **Spec:** [`docs/architecture.md`](../../architecture.md) (Architecture Freeze) and [`2026-09-16-xui-v1-phase-index.md`](./2026-09-16-xui-v1-phase-index.md) (phase division).
 > **This file does not replace any phase plan.** Each phase still writes its own TDD implementation plan before code.
 
 ## 1. North star
@@ -31,9 +31,9 @@ Track B (independent package, starts after Phase 2)
 Track C (reference application, after Phase 6 and 8)
   Phase 10 Trading Terminal Reference
 
-Track D (post-1.0, owner-visible value)
-  Phase 12 AI-Friendly Layer and Docs Site
-  Phase 13 Catalog Expansion (ADR-driven, after 12)
+Track D (AI-facing layer, parallel with Phase 10; expansion after 1.0)
+  Phase 12 AI-Friendly Layer and Docs Site ... after Phase 8 + COMP-001, parallel with 10
+  Phase 13 Catalog Expansion (ADR-driven, after 1.0)
 ```
 
 Parallelism inside a phase is the phase worker's job (Superpowers `subagent-driven-development`): split the phase plan into independent component slices, run subagents on disjoint files, integrate in the phase worktree.
@@ -72,9 +72,15 @@ Across phases: only Track B may run beside Track A. Two Track A phases never run
 | 8 | Core hardening | §61 evidence: themes, tokens, Tailwind override, no-Tailwind, no engine leakage, overlay a11y, RSC/SSR, visual regression baseline, packed artifacts |
 | 9 | DataGrid beta | `@xui/data-grid` 0.x matches §28 included list; Core releases without it; no leak into `@xui/react` |
 | 10 | Trading terminal reference | `examples/trading-terminal` uses only public XUI APIs + app-owned store; no Core fork; no domain components added to Core |
-| 11 | Core 1.0 RC | packages at `1.0.0-rc`; public unions/classes/tokens/data-attrs frozen; changelog; artifact verification |
-| 12 | AI-friendly layer | Per-component docs with props/examples/a11y/theming; generated `components.json` manifest; `llms.txt`; docs site or static docs build |
+| 11 | Core 1.0 RC | packages at `1.0.0-rc`; public unions/classes/tokens/data-attrs frozen; docs cover the frozen API; changelog; artifact verification |
+| 12 | AI-friendly layer | After Phase 8 + COMP-001, parallel with Phase 10: per-component docs with props/examples/a11y/theming; generated `components.json` manifest; `llms.txt`; static prerendered docs site with AI artifacts at the artifact root |
 | 13 | Catalog expansion | Post-1.0 components from §23 deferred list, one ADR each; release remains SemVer-compliant |
+
+Implementation plans:
+
+- Phase 10: [2026-12-07-phase-10-trading-terminal-implementation.md](./2026-12-07-phase-10-trading-terminal-implementation.md)
+- Phase 11: [2026-12-07-phase-11-core-rc-implementation.md](./2026-12-07-phase-11-core-rc-implementation.md)
+- Phase 12: [2026-12-07-phase-12-ai-friendly-docs-implementation.md](./2026-12-07-phase-12-ai-friendly-docs-implementation.md)
 
 ## 5. AI-friendliness requirements
 

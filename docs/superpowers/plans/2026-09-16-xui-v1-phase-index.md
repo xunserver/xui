@@ -74,8 +74,8 @@ Phase 10 Trading Terminal Reference examples/trading-terminal
 | 7 | Supporting Components | `@xui/react` feedback / display / leftover navigation | [phase-7 implementation](./2026-12-06-phase-7-supporting-components-implementation.md) | [phase-7](./2026-09-16-phase-7-supporting-components.md) |
 | 8 | Core Hardening | tests, fixtures, visual, a11y, packing — no new components | [phase-8 plan](./2026-12-07-phase-8-core-hardening-plan.md) | [phase-8](./2026-09-16-phase-8-core-hardening.md) |
 | 9 | DataGrid Beta | `@xui/data-grid` | [phase-9 implementation](./2026-12-06-phase-9-data-grid-beta-implementation.md) | [phase-9](./2026-09-16-phase-9-data-grid-beta.md) |
-| 10 | Trading Terminal Reference | `examples/trading-terminal` | not written | [phase-10](./2026-09-16-phase-10-trading-terminal-reference.md) |
-| 11 | Core 1.0 RC | versioning / changelog / contract freeze | not written | [phase-11](./2026-09-16-phase-11-core-10-rc.md) |
+| 10 | Trading Terminal Reference | `examples/trading-terminal` | [phase-10 implementation](./2026-12-07-phase-10-trading-terminal-implementation.md) | [phase-10](./2026-09-16-phase-10-trading-terminal-reference.md) |
+| 11 | Core 1.0 RC | versioning / changelog / contract freeze | [phase-11 implementation](./2026-12-07-phase-11-core-rc-implementation.md) | [phase-11](./2026-09-16-phase-11-core-10-rc.md) |
 
 ---
 
