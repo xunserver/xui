@@ -122,6 +122,30 @@ jobs:
               exit 1
             fi
           done
+
+          if [ "${{ inputs.publish_data_grid }}" = "true" ]; then
+            REACT_VERSION="$(node -p "require('./packages/react/package.json').version")"
+            if ! npm view "@xui/react@$REACT_VERSION" version >/dev/null 2>&1; then
+              echo "::error::@xui/react@$REACT_VERSION is not on npm. Publish Core first, then run data-grid in a separate release."
+              exit 1
+            fi
+          fi
+
+          if [ "${{ inputs.publish_core }}" = "true" ]; then
+            CORE_VERSION="$(node -p "require('./packages/react/package.json').version")"
+            if [ -n "$(git ls-remote --tags origin "refs/tags/v$CORE_VERSION")" ]; then
+              echo "::error::Tag v$CORE_VERSION already exists. See docs/release/RELEASE.md section 6 for manual recovery."
+              exit 1
+            fi
+          fi
+
+          if [ "${{ inputs.publish_data_grid }}" = "true" ]; then
+            GRID_VERSION="$(node -p "require('./packages/data-grid/package.json').version")"
+            if [ -n "$(git ls-remote --tags origin "refs/tags/data-grid-v$GRID_VERSION")" ]; then
+              echo "::error::Tag data-grid-v$GRID_VERSION already exists. See docs/release/RELEASE.md section 6 for manual recovery."
+              exit 1
+            fi
+          fi
       - name: Publish Core packages
         if: ${{ inputs.publish_core }}
         shell: bash

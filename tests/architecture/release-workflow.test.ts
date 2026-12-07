@@ -109,6 +109,20 @@ describe('release workflow', () => {
     expect(yaml).toContain('npm view')
   })
 
+  it('enforces Core-first data-grid releases and free tags', () => {
+    const start = yaml.indexOf('- name: Preflight registry check')
+    const publishStart = yaml.indexOf('- name: Publish Core packages')
+    expect(start).toBeGreaterThan(-1)
+    expect(publishStart).toBeGreaterThan(start)
+
+    const preflight = yaml.slice(start, publishStart)
+    expect(preflight).toContain('npm view "@xui/react@')
+    expect(preflight).toContain('Publish Core first')
+    expect(preflight).toContain('git ls-remote --tags')
+    expect(preflight).toContain('refs/tags/v$CORE_VERSION')
+    expect(preflight).toContain('data-grid-v$GRID_VERSION')
+  })
+
   it('validates committed versions against the dist tag', () => {
     expect(yaml).toContain('Validate committed versions')
     expect(yaml).toContain('1.0.0-rc')
@@ -183,9 +197,7 @@ describe('release workflow', () => {
 describe('release metadata', () => {
   it('wires the artifact test script', () => {
     const root = readRepoJson<RootPackage>('package.json')
-    expect(root.scripts['test:artifact']).toBe(
-      'vitest run tests/package-artifact/packed-install.test.ts',
-    )
+    expect(root.scripts['test:artifact']).toBe('vitest run tests/package-artifact')
   })
 
   it.each(packages)('$directory declares repository and publish fields', ({ directory, hasPeers }) => {
@@ -225,14 +237,22 @@ describe('release runbook', () => {
     }
   })
 
-  it('documents the Version Packages order and tarball verification follow-up', () => {
+  it('documents the Version Packages order and tarball verification', () => {
     const document = readRepoText('docs/release/RELEASE.md')
     expect(document).toContain('Phase 8 视觉基线合并')
     expect(document).toContain('Phase 11 Version Packages PR')
     expect(document).toContain('Release workflow')
     expect(document).toContain('test:artifact')
     expect(document).toContain('tsc')
-    expect(document).toContain('RSC')
+    expect(document).toContain('SSR/RSC')
+  })
+
+  it('documents Core-first data-grid publishing and manual tag recovery', () => {
+    const document = readRepoText('docs/release/RELEASE.md')
+    expect(document).toContain('publish Core first')
+    expect(document).toContain('@xui/react@<version>')
+    expect(document).toContain('git tag v<version>')
+    expect(document).toContain('gh release create v<version>')
   })
 
   it('documents the independent data-grid publish path', () => {

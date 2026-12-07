@@ -13,7 +13,7 @@
     "typecheck:consumer": "tsc -p tests/consumer/tsconfig.json --pretty false",
     "test": "vitest run",
     "test:browser": "pnpm --filter \"./fixtures/**\" run build && playwright test",
-    "test:artifact": "vitest run tests/package-artifact/packed-install.test.ts",
+    "test:artifact": "vitest run tests/package-artifact",
     "test:visual": "XUI_VISUAL_BASELINES=1 playwright test tests/browser/visual.spec.ts",
     "test:visual:evidence": "playwright test tests/browser/visual.spec.ts",
     "test:visual:update": "XUI_VISUAL_BASELINES=1 playwright test tests/browser/visual.spec.ts --update-snapshots",
