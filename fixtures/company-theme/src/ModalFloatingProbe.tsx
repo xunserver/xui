@@ -107,6 +107,37 @@ export function ModalFloatingProbe() {
         </AlertDialog.Content>
       </AlertDialog.Root>
 
+      <Dialog.Root>
+        <Dialog.Trigger data-testid="mim-scroll-trigger">Open scroll dialog</Dialog.Trigger>
+        <Dialog.Content
+          data-testid="mim-scroll-content"
+          style={{ maxHeight: '260px', overflow: 'auto', padding: '16px' }}
+        >
+          <Dialog.Header>
+            <Dialog.Title>Scroll form</Dialog.Title>
+          </Dialog.Header>
+          <div style={{ height: '420px' }}>Scroll spacer</div>
+          <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '8px' }}>
+            <Popover.Root>
+              <Popover.Trigger data-testid="mim-scroll-popover-trigger">Scroll popover</Popover.Trigger>
+              <Popover.Content data-testid="mim-scroll-popover-content">
+                Scroll popover body
+              </Popover.Content>
+            </Popover.Root>
+            <Select.Root defaultValue="a">
+              <Select.Trigger data-testid="mim-scroll-select-trigger" aria-label="Scroll choice">
+                <Select.Value />
+              </Select.Trigger>
+              <Select.Content data-testid="mim-scroll-select-content">
+                <Select.Item value="a">Alpha</Select.Item>
+                <Select.Item value="b">Beta</Select.Item>
+              </Select.Content>
+            </Select.Root>
+          </div>
+          <div style={{ height: '420px' }}>Scroll spacer</div>
+        </Dialog.Content>
+      </Dialog.Root>
+
       <Button data-testid="mim-outside-button">Outside</Button>
     </section>
   )

@@ -212,3 +212,45 @@ test('modal floating surfaces follow trading-light and company tokens', async ({
   expect(light.actual).toBe(light.token)
   expect(light.actual).not.toBe(dark.actual)
 })
+
+test('scrollable modal content keeps floating layers anchored and inside the viewport', async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name !== 'vite-react', 'runs on vite')
+  await page.setViewportSize({ width: 900, height: 700 })
+  await page.goto('/?probe=1')
+  await page.getByTestId('mim-scroll-trigger').click()
+  const content = page.getByTestId('mim-scroll-content')
+  await expect(content).toBeVisible()
+  await content.evaluate((element) => {
+    element.scrollTop = element.scrollHeight
+  })
+  const viewport = page.viewportSize()
+  if (viewport === null) throw new Error('missing viewport')
+
+  const popoverTrigger = page.getByTestId('mim-scroll-popover-trigger')
+  await popoverTrigger.click()
+  const popover = page.getByTestId('mim-scroll-popover-content')
+  await assertNotAriaHidden(popover)
+  const popoverBox = await popover.boundingBox()
+  const triggerBox = await popoverTrigger.boundingBox()
+  if (popoverBox === null || triggerBox === null) throw new Error('missing box')
+  expect(popoverBox.x).toBeGreaterThanOrEqual(0)
+  expect(popoverBox.y).toBeGreaterThanOrEqual(0)
+  expect(popoverBox.x + popoverBox.width).toBeLessThanOrEqual(viewport.width)
+  expect(popoverBox.y + popoverBox.height).toBeLessThanOrEqual(viewport.height)
+  expect(Math.abs(popoverBox.y - (triggerBox.y + triggerBox.height))).toBeLessThan(120)
+  await page.keyboard.press('Escape')
+
+  const selectTrigger = page.getByTestId('mim-scroll-select-trigger')
+  await selectTrigger.click()
+  const selectContent = page.getByTestId('mim-scroll-select-content')
+  await expect(selectContent).toBeVisible()
+  const selectBox = await selectContent.boundingBox()
+  if (selectBox === null) throw new Error('missing select box')
+  expect(selectBox.x).toBeGreaterThanOrEqual(0)
+  expect(selectBox.y).toBeGreaterThanOrEqual(0)
+  expect(selectBox.x + selectBox.width).toBeLessThanOrEqual(viewport.width)
+  expect(selectBox.y + selectBox.height).toBeLessThanOrEqual(viewport.height)
+  await expect(content).toBeVisible()
+})
