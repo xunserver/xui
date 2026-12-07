@@ -335,6 +335,8 @@ Core 三个包在发布循环中逐个发布；中途失败时 registry 上可�
   走这条路径，不使用 `pnpm publish`。
 - **dry run**：`npm publish` 只加 `--dry-run`，不写 registry，不创建 tag/Release。
   发布后可用 dry-run 复验；已存在的版本或 tag 在 dry-run 下只产生 warning。
+- **示例构建**：`pnpm test:browser` 之前先执行 `pnpm terminal:build`，生成
+  trading-terminal 的 `dist`；Playwright 的 preview server 依赖该产物。
 - **Build 顺序**：`pnpm test:artifact` 不自带 build；release workflow 先执行
   `pnpm build`，再执行 `pnpm test:artifact`。
 - **契约冻结检查**：`pnpm build` 之后运行 `pnpm contracts:check`，任何 frozen

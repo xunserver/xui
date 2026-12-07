@@ -144,6 +144,17 @@ describe('release workflow', () => {
     expect(yaml).toContain('npm view')
   })
 
+  it('builds the trading terminal before browser tests', () => {
+    expect(yaml).toContain('pnpm terminal:build')
+
+    const terminalBuild = yaml.indexOf('- name: Terminal build')
+    const browserTests = yaml.indexOf('- name: Browser tests')
+
+    expect(terminalBuild).toBeGreaterThan(-1)
+    expect(browserTests).toBeGreaterThan(-1)
+    expect(terminalBuild).toBeLessThan(browserTests)
+  })
+
   it('runs the contract freeze and packed release gates before publishing', () => {
     expect(yaml).toContain('pnpm contracts:check')
     expect(yaml).toContain('pnpm verify:release')

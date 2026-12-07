@@ -65,6 +65,8 @@ jobs:
           fi
       - name: Verify
         run: pnpm verify
+      - name: Terminal build
+        run: pnpm terminal:build
       - name: Browser tests
         run: pnpm test:browser
       - name: Visual regression
