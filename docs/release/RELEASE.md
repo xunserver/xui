@@ -16,9 +16,18 @@ Git tag 或 GitHub Release。
 Core 三个包必须一起发布、保持同一版本号。`@xui/data-grid` 仍处于 0.x/beta，
 单独手动发布，不能随 Core 一起发。
 
-## 2. 前置条件
+## 2. 发布顺序与前置条件
 
-发布前必须全部满足：
+发布必须严格按以下顺序推进，任何一步未完成都不要进入下一步：
+
+1. **Phase 8 视觉基线合并**（PR #25）。`pnpm test:visual` 与 release workflow 的
+   visual regression 步骤都依赖这些基线。
+2. **Phase 11 changeset / RC 准备**。确认 changeset、`pre.json` 与版本策略后合并到
+   `main`。
+3. **手动触发 Release workflow**。从受保护的 `main` 提交运行，先 dry run，再经
+   `npm-publish` environment 审批后正式发布。
+
+在上述顺序之上，发布前还必须全部满足：
 
 1. Phase 8 的视觉基线已合并。`pnpm test:visual` 依赖 `tests/browser` 下的基线快照；
    在 PR #25 合并前该命令会失败，release workflow 也会在 visual regression 步骤中止。
@@ -26,6 +35,15 @@ Core 三个包必须一起发布、保持同一版本号。`@xui/data-grid` 仍�
    的 changeset，否则 `pnpm changeset version` 不会产生预期版本。
 3. Owner 配置已完成（见第 3 节）。
 4. `main` 干净且与远端一致；发布 workflow 只从 `main` 的受保护提交手动触发。
+
+### 2.1 test:artifact 覆盖范围
+
+当前的 `pnpm test:artifact`（`tests/package-artifact/packed-install.test.ts`）覆盖：
+tarball 安装、根入口与子路径导入、CSS 解析、以及打包产物的基本可用性。
+
+Phase 8 合并后、Phase 11 正式发布前，必须把 Phase 8 已有的 tarball `tsc` 类型检查
+与 RSC 验证接入 `pnpm test:artifact`，在发布流水线中真正验证发布产物（而不是
+workspace 链接）。在此之前，`test:artifact` 的覆盖仍是不完整的。
 
 ## 3. Owner 配置清单（必须由 owner 完成，本 PR 不做）
 
@@ -108,13 +126,15 @@ git push
 
 `@xui/data-grid` 与 Core 1.0 完全独立：
 
-1. 单独手动运行 Release workflow。
-2. 设置 `publish_data_grid=true`，`dist_tag` 可以是 `rc` 或 `latest`（该输入只影响
+1. 先用单独的手动流程完成 data-grid 的版本化。Core 的 `pnpm changeset version`
+   带 `--ignore @xui/data-grid`，不会为它升版本。
+2. 单独手动运行 Release workflow。
+3. 设置 `publish_data_grid=true`，`dist_tag` 可以是 `rc` 或 `latest`（该输入只影响
    Core；data-grid 始终使用 `--tag beta`），`dry_run` 先设为 `true`。
-3. workflow 会断言 `packages/data-grid/package.json` 的版本以 `0.` 开头，否则失败。
+4. workflow 会断言 `packages/data-grid/package.json` 的版本以 `0.` 开头，否则失败。
    不要通过修改版本绕过该检查。
-4. 确认 dry run 日志后再用 `dry_run=false` 发布到 `beta`。
-5. 绝不能从 Core 发布步骤发布 data-grid，也不能把 data-grid 纳入 1.0 版本号。
+5. 确认 dry run 日志后再用 `dry_run=false` 发布到 `beta`。
+6. 绝不能从 Core 发布步骤发布 data-grid，也不能把 data-grid 纳入 1.0 版本号。
 
 ## 6. 回滚（rollback）与 dist-tag 纠正
 
@@ -174,9 +194,10 @@ Release workflow 在 CI 内临时执行 `pnpm changeset version`，只修改该�
 
 ## 9. 已知注意事项与风险
 
-1. `pnpm changeset version` 会处理**所有** changeset，包括 data-grid 的 changeset。
-   Core 发布步骤只按显式列表发布三个 Core 包，所以 data-grid 不会被 Core 步骤带上；
-   CI 中的版本改动也是临时的。**不要从 Core 步骤发布 data-grid。**
+1. Core 版本步骤使用 `pnpm changeset version --ignore @xui/data-grid`，因此 data-grid
+   的 changeset 不会影响 Core 三个包的版本。data-grid 保持独立 0.x/beta，需要先通过
+   单独的手动流程完成版本化，再运行它的 beta 发布步骤；**不要从 Core 步骤发布
+   data-grid**。
 2. `pnpm test:visual` 依赖 Phase 8 的视觉基线。PR #25 合并前，任何真实发布运行都会
    在该步骤失败；这是已知前置条件，不是 workflow 缺陷。
 3. workflow 禁止使用 `changeset publish`、`pnpm -r publish`、通配符 filter

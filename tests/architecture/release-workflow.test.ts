@@ -64,8 +64,20 @@ describe('release workflow', () => {
 
   it('runs the release gates before publishing', () => {
     expect(yaml).toContain('pnpm test:visual')
-    expect(yaml).toContain('pnpm changeset version')
+    expect(yaml).toContain('pnpm changeset version --ignore @xui/data-grid')
     expect(yaml).toContain('pnpm test:artifact')
+  })
+
+  it('pins third-party actions to commit SHAs', () => {
+    const pinned = [
+      ['actions/checkout', '11d5960a326750d5838078e36cf38b85af677262', 'v4.4.0'],
+      ['pnpm/action-setup', 'b906affcce14559ad1aafd4ab0e942779e9f58b1', 'v4.3.0'],
+      ['actions/setup-node', '49933ea5288caeca8642d1e84afbd3f7d6820020', 'v4.4.0'],
+    ] as const
+    for (const [action, sha, version] of pinned) {
+      expect(yaml).toContain(`uses: ${action}@${sha} # ${version}`)
+      expect(yaml).not.toContain(`${action}@v4`)
+    }
   })
 
   it('publishes only the three Core packages from the Core step', () => {
@@ -147,5 +159,15 @@ describe('release runbook', () => {
     ]) {
       expect(document).toContain(token)
     }
+  })
+
+  it('documents the Phase 8 order and tarball verification follow-up', () => {
+    const document = readRepoText('docs/release/RELEASE.md')
+    expect(document).toContain('Phase 8 视觉基线合并')
+    expect(document).toContain('Phase 11 changeset / RC 准备')
+    expect(document).toContain('Release workflow')
+    expect(document).toContain('test:artifact')
+    expect(document).toContain('tsc')
+    expect(document).toContain('RSC')
   })
 })
