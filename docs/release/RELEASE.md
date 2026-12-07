@@ -109,6 +109,15 @@ pnpm install
 生效时把 Core 三包推进到 `1.0.0-rc.0`；`@xui/data-grid` 保持 `0.1.0`，其
 `@xui/react` 依赖保持 `workspace:*`。临时 ignore 是必要的：pre 模式会因内部
 依赖联动而改动 data-grid，加入 ignore 才能让 Core 与 grid 的版本线解耦。
+
+第 3 步的 `pnpm changeset version` 会把 `.changeset/core-1-0-rc.md` 移动到
+`.changeset/pre/core-1-0-rc.md`。提交时必须包含 `.changeset/pre.json` 和
+`.changeset/pre/` 下的文件（当前即 `.changeset/pre/core-1-0-rc.md`）。
+`.changeset/pre.json` 只有 `mode` 与 `tag` 两个字段，这是 changesets 3.0.3 的
+正常输出，不是缺字段，**不要手工补 `initialVersions`**。`.changeset/pre/` 也不是
+人工记录：`pnpm changeset pre exit` 会明确提示它作为正式版 changelog 使用，
+`pnpm changeset version` 后该目录会被消费并删除；不要把它移动到无关位置。
+
 版本化完成后确认 `git diff .changeset/config.json` 为空，再提交结果并开 PR：
 
 ```bash
@@ -181,8 +190,17 @@ git push
 `.changeset/config.json` 的 `updateInternalDependencies: patch` 会在 Core 版本
 从 `1.0.0-rc.0` 变为 `1.0.0` 时联动 data-grid 的依赖范围，即使 data-grid 自己
 没有任何待发布 changeset，也会把 `@xui/data-grid` 从 `0.1.0` 推到 `0.1.1`。
-只有临时 ignore 才能保持 data-grid 的独立 0.x 版本线；版本化完成后确认
-`git diff .changeset/config.json` 为空。
+只有临时 ignore 才能保持 data-grid 的独立 0.x 版本线。
+
+实际结果（changesets 3.0.3）：
+
+- 若**不**临时 ignore data-grid：Core → `1.0.0`，`@xui/data-grid` 从 `0.1.0`
+  变成 `0.1.1`。
+- 若按本节临时 ignore data-grid：Core → `1.0.0`，`@xui/data-grid` 保持
+  `0.1.0`，其 `@xui/react` 依赖仍为 `workspace:*`。
+
+两种情况下 `.changeset/pre/` 都会被消费，`.changeset/pre.json` 最终被删除。
+版本化完成后确认 `git diff .changeset/config.json` 为空。
 
 同样要提交 `pnpm-lock.yaml`；原因见 §4.1。
 

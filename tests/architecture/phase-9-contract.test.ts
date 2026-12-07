@@ -252,6 +252,7 @@ describe('Phase 9 benchmark and release contract', () => {
     const changelog = readRepoText('packages/data-grid/CHANGELOG.md')
     expect(changelog).toContain('## 0.1.0')
     expect(changelog).toContain('@xui/data-grid` 0.x beta')
+    expect(changelog).not.toContain('"@xui/react"')
     expect(changelog).not.toContain('"@xui/theme"')
     expect(changelog).not.toContain('"@xui/tailwind"')
   })
