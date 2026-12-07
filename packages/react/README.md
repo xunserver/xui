@@ -632,4 +632,4 @@ These components do not add Workspace APIs, DataGrid behavior, or new token role
 - **Controlled close.** `onOpenChange(false)` is emitted once per Escape even when the engine and XUI both request the close.
 
 
-Internal `.d.ts` files ship with the package so declaration imports resolve, but they are implementation details and are not public API; do not deep-import them.
+Source files and internal `.d.ts` files ship with the package for debugging and declaration resolution. They are implementation details, are not exported by any entry, and are not public API; do not deep-import them.

@@ -147,17 +147,26 @@ function walkFiles(directory, prefix = '') {
 for (const packageName of ['react', 'data-grid']) {
   const packageDirectory = path.join(installed, packageName)
   const pkg = JSON.parse(readFileSync(path.join(packageDirectory, 'package.json'), 'utf8'))
-  for (const key of Object.keys(pkg.exports)) {
+  for (const [key, target] of Object.entries(pkg.exports)) {
     if (key.includes('internal') || key.includes('src')) {
       throw new Error(`${packageName} exports a private path: ${key}`)
     }
+    for (const value of typeof target === 'string' ? [target] : Object.values(target)) {
+      if (typeof value === 'string' && (value.includes('/internal/') || value.includes('/src/'))) {
+        throw new Error(`${packageName} export ${key} points at a private path: ${value}`)
+      }
+    }
   }
   for (const file of walkFiles(packageDirectory)) {
-    if (file.startsWith(`src${path.sep}`) || file === 'src') {
-      throw new Error(`${packageName} tarball contains src/: ${file}`)
-    }
-    if (/\.(ts|tsx)$/.test(file) && !file.endsWith('.d.ts')) {
-      throw new Error(`${packageName} tarball contains uncompiled source: ${file}`)
+    if (!file.endsWith('.map')) continue
+    const map = JSON.parse(readFileSync(path.join(packageDirectory, file), 'utf8'))
+    const mapDirectory = path.dirname(path.join(packageDirectory, file))
+    for (const source of map.sources ?? []) {
+      if (typeof source !== 'string' || source.startsWith('webpack://')) continue
+      const resolved = path.resolve(mapDirectory, source.split('?')[0])
+      if (!resolved.startsWith(packageDirectory) || !existsSync(resolved)) {
+        throw new Error(`${packageName} source map ${file} points outside the tarball: ${source}`)
+      }
     }
   }
 }
