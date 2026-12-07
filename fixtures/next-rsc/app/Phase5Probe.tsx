@@ -258,6 +258,43 @@ function CollapsibleSection({ open }: { open: boolean }) {
   )
 }
 
+function ControlledNoTriggerSection() {
+  const [companyOpen, setCompanyOpen] = useState(false)
+  const [lightOpen, setLightOpen] = useState(false)
+  return (
+    <>
+      <section data-xui-theme="company" data-xui-density="compact" data-testid="p5-no-trigger-company">
+        <Button data-testid="p5-no-trigger-company-open" onClick={() => setCompanyOpen(true)}>
+          Open company dialog
+        </Button>
+        <AlertDialog.Root open={companyOpen} onOpenChange={setCompanyOpen}>
+          <AlertDialog.Content data-testid="p5-no-trigger-company-content">
+            <AlertDialog.Header>
+              <AlertDialog.Title>Company dialog</AlertDialog.Title>
+            </AlertDialog.Header>
+            <AlertDialog.Footer>
+              <AlertDialog.Cancel>Close</AlertDialog.Cancel>
+            </AlertDialog.Footer>
+          </AlertDialog.Content>
+        </AlertDialog.Root>
+      </section>
+      <section data-xui-theme="trading-light" data-xui-density="compact" data-testid="p5-no-trigger-light">
+        <Button data-testid="p5-no-trigger-light-open" onClick={() => setLightOpen(true)}>
+          Open light drawer
+        </Button>
+        <Drawer.Root open={lightOpen} onOpenChange={setLightOpen}>
+          <Drawer.Content data-testid="p5-no-trigger-light-content">
+            <Drawer.Header>
+              <Drawer.Title>Light drawer</Drawer.Title>
+            </Drawer.Header>
+            <Drawer.Body>No trigger, controlled open.</Drawer.Body>
+          </Drawer.Content>
+        </Drawer.Root>
+      </section>
+    </>
+  )
+}
+
 function ControlledDialogSection() {
   const [open, setOpen] = useState(false)
   const [changes, setChanges] = useState<string[]>([])
@@ -382,6 +419,7 @@ export function Phase5Probe() {
       <CollapsibleSection open={false} />
       <NestedSection />
       <ControlledDialogSection />
+      <ControlledNoTriggerSection />
     </div>
   )
 }

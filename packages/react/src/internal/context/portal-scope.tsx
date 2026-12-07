@@ -1,6 +1,15 @@
 'use client'
 
-import { createContext, useCallback, useContext, useState, type ReactNode } from 'react'
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from 'react'
 
 export interface PortalScope {
   theme?: string | undefined
@@ -8,6 +17,13 @@ export interface PortalScope {
 }
 
 const EMPTY_SCOPE: PortalScope = Object.freeze({})
+
+declare const process: { versions?: { node?: string } } | undefined
+
+const useIsomorphicLayoutEffect =
+  typeof process !== 'undefined' && process.versions?.node !== undefined
+    ? useEffect
+    : useLayoutEffect
 
 export function readPortalScope(element: Element | null): PortalScope {
   if (element === null) return EMPTY_SCOPE
@@ -66,6 +82,15 @@ export function usePortalScopeState(): readonly [
     )
   }, [])
   return [scope, capture] as const
+}
+
+export function PortalScopeAnchor() {
+  const capture = usePortalScopeCapture()
+  const ref = useRef<HTMLDivElement>(null)
+  useIsomorphicLayoutEffect(() => {
+    capture(ref.current)
+  }, [capture])
+  return <div ref={ref} hidden data-xui-scope-anchor="" />
 }
 
 export function portalScopeAttributes(scope: PortalScope): {

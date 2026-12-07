@@ -13,6 +13,7 @@ import {
 import { mergeRefs } from '../composition/merge-refs.js'
 import { usePortalContainer } from '../context/portal-container.js'
 import {
+  PortalScopeAnchor,
   PortalScopeProvider,
   usePortalScopeCapture,
   usePortalScopeState,
@@ -45,6 +46,7 @@ export function AlertDialogOverlayRoot({
   const [scope, capture] = usePortalScopeState()
   return (
     <PortalScopeProvider scope={scope} capture={capture}>
+      <PortalScopeAnchor />
       <EngineAlertDialog.Root open={resolvedOpen} onOpenChange={setOpen}>
         <AlertDialogLayerContext.Provider value={layer}>{children}</AlertDialogLayerContext.Provider>
       </EngineAlertDialog.Root>

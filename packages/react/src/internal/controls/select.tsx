@@ -4,6 +4,7 @@ import { forwardRef, useMemo, type ComponentPropsWithoutRef, type ReactNode } fr
 import { mergeRefs } from '../composition/merge-refs.js'
 import { usePortalContainer } from '../context/portal-container.js'
 import {
+  PortalScopeAnchor,
   PortalScopeProvider,
   portalScopeAttributes,
   usePortalScope,
@@ -45,6 +46,7 @@ export function SelectRoot({
   const [scope, capture] = usePortalScopeState()
   return (
     <PortalScopeProvider scope={scope} capture={capture}>
+      <PortalScopeAnchor />
       <EngineSelect.Root
         value={value}
         defaultValue={defaultValue}

@@ -13,6 +13,7 @@ import {
 import { mergeRefs } from '../composition/merge-refs.js'
 import { usePortalContainer } from '../context/portal-container.js'
 import {
+  PortalScopeAnchor,
   PortalScopeProvider,
   usePortalScopeCapture,
   usePortalScopeState,
@@ -41,6 +42,7 @@ export function DrawerOverlayRoot({ open, defaultOpen, onOpenChange, children }:
   const [scope, capture] = usePortalScopeState()
   return (
     <PortalScopeProvider scope={scope} capture={capture}>
+      <PortalScopeAnchor />
       <EngineDialog.Root open={resolvedOpen} onOpenChange={setOpen} modal>
         <DrawerLayerContext.Provider value={layer}>{children}</DrawerLayerContext.Provider>
       </EngineDialog.Root>

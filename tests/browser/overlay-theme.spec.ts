@@ -135,3 +135,37 @@ test.describe('portaled theme scope', () => {
     })
   })
 })
+
+test('controlled company overlay without a Trigger inherits the company scope', async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name !== 'company-theme', 'company theme fixture')
+  await page.goto('/?probe=1')
+  await page.getByTestId('p5-no-trigger-company-open').click()
+  const companyDialog = page.getByTestId('p5-no-trigger-company-content')
+  await expect(companyDialog).toBeVisible()
+  await expectScope(companyDialog, 'company')
+  expect(await computed(companyDialog)).toMatchObject({
+    background: 'rgb(255, 255, 255)',
+    borderColor: 'rgb(15, 118, 110)',
+  })
+  await page.keyboard.press('Escape')
+  await expect(companyDialog).toHaveCount(0)
+})
+
+test('controlled nested trading-light overlay without a Trigger inherits the light scope', async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name !== 'vite-react', 'vite fixture imports trading-light')
+  await page.goto('/?probe=1')
+  await page.getByTestId('p5-no-trigger-light-open').click()
+  const lightDrawer = page.getByTestId('p5-no-trigger-light-content')
+  await expect(lightDrawer).toBeVisible()
+  await expectScope(lightDrawer, 'trading-light')
+  expect(await computed(lightDrawer)).toMatchObject({ background: 'rgb(255, 255, 255)' })
+  expect(
+    await lightDrawer.evaluate((element) => getComputedStyle(element).borderInlineStartColor),
+  ).toBe('rgb(123, 138, 153)')
+  await page.keyboard.press('Escape')
+  await expect(lightDrawer).toHaveCount(0)
+})
