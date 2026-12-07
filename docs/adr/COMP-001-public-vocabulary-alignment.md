@@ -1,8 +1,8 @@
 # COMP-001: Public vocabulary alignment before the 1.0 freeze
 
-- **Status:** Proposed (Phase 8/11)
+- **Status:** Accepted (Phase 8/10/11)
 - **Date:** 2026-12-07
-- **Phase:** 8 (implementation) / 11 (freeze)
+- **Phase:** 8 (implementation) / 10 (consumer) / 11 (freeze)
 - **Spec:** `docs/architecture.md` §§8.3, 11, 13, 54–55; Phase 8 scope (API consistency); Phase 11 scope.
 - **Supersedes:** none
 
@@ -66,12 +66,17 @@ type DismissReason = 'escape' | 'outside-press' | 'focus-out'
 Each component exposes the subset it can produce, but the names are shared.
 `Popover`'s `'escape-key'` becomes `'escape'`.
 
-Implementation timing:
+Implementation timing (ratified 2026-12-07):
 
-1. Phase 8 includes this alignment in its API-consistency pass.
-2. If Phase 8 has already closed when this ADR is accepted, Phase 11 performs
-   the alignment as its first task, before generating freeze snapshots.
-3. Phase 11 freezes the unified vocabulary; no reconciliation happens after
+1. **Immediately after Phase 8 merges, as a separate small PR.**
+2. That PR lands **before Phase 10 implementation starts**, so the reference
+   application is built against the final vocabulary from day one.
+3. The affected components' visual baselines are rebuilt in the same change and
+   approved by 测试 Bot. No baseline may silently keep the old prop names.
+4. Phase 11 generates freeze snapshots only after this PR is merged. If it is
+   not, Phase 11 Task 1 performs the alignment first; no snapshot may be
+   generated against the old vocabulary.
+5. Phase 11 freezes the unified vocabulary; no reconciliation happens after
    `1.0.0-rc.0`.
 
 This is a pre-1.0 breaking change. It ships with a `minor` changeset while the

@@ -33,6 +33,7 @@
 - ARCH-019: Accessibility is default behavior, not an optional feature flag.
 - ARCH-020: After Architecture Freeze, implementation evidence takes priority over speculative architecture expansion.
 - The example depends on public packages only (`workspace:*` now, packed tarballs in the Phase 11 gate). It must not import `packages/react/src/internal/*`, an engine package (`@radix-ui/*`, `react-resizable-panels`, `@tanstack/*`), or `@xui/workspace`.
+- Start only after Phase 8 and the `COMP-001` alignment PR are merged. The reference app uses the final floating vocabulary (`side` / `distance` / `align` / `alignmentOffset`, dismiss `'escape'`), not the pre-alignment names.
 - No Workspace/Docking API: no `Workspace`, `WorkspaceTabs`, `DockManager`, `FloatingWindow`, `Popout`, no tab drag between groups, no detach/popout. Layout is Tailwind + `Panel` + `Resizable` + `Tabs` + `Toolbar` + `Table`/`DataGrid` (§35).
 - Domain widgets live only under `examples/trading-terminal/src/domain/`. They are never exported from `@xui/react`, never added to `packages/react/src`, and never described as Core.
 - The market-data store is app-owned. XUI components may subscribe through their public realtime API; XUI does not own, create, or persist market data.

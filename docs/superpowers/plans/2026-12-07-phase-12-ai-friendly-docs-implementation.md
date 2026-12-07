@@ -4,21 +4,23 @@
 
 **Goal:** Make XUI self-describing for humans and AI agents: one docs fragment per public component, a generated `components.json` manifest, a generated `llms.txt` guide, and a static docs site whose examples are real, compiled, tested files. Props, classes, `data-*`, CSS variables, and exports come from the built package, never from hand-maintained lists.
 
-**Architecture:** `apps/docs` is a private Vite + React SPA with hash routing. It imports Markdown fragments from `docs/components/` and live examples from `docs/components/examples/`; `marked` renders Markdown and `yaml` parses frontmatter. `scripts/docs/build.mjs` reads `dist/*.d.ts`, `styles.css`, theme CSS, and frontmatter, then writes `apps/docs/public/components.json` and `llms.txt` plus a generated example registry. CI regenerates both and fails on drift. The site builds to static `apps/docs/dist` with a relative base; no server, no SSR.
+**Architecture:** `apps/docs` is a private Vite + React site with **path-based static HTML for every page**. It imports Markdown fragments from `docs/components/` and live examples from `docs/components/examples/`; `marked` renders Markdown and `yaml` parses frontmatter. `scripts/docs/build.mjs` reads `dist/*.d.ts`, `styles.css`, theme CSS, and frontmatter, then writes `apps/docs/public/components.json`, `llms.txt`, and a generated example registry. A lightweight `react-dom/server` prerender writes `dist/<route>/index.html` for every route, so crawlers and AI agents that do not run JavaScript see the full content. The build also copies the Markdown fragments, `components.json`, and `llms.txt` to the artifact root. CI regenerates the generated artifacts and fails on drift.
 
-**Tech Stack:** Vite 7.1.12, React 19.2, TypeScript 5.9, `marked` (zero dependencies), `yaml` (zero runtime dependencies), Tailwind CSS 4.3.3 for docs chrome, Playwright 1.55, Vitest 3.2.4 + jsdom. All XUI packages from the workspace.
+**Tech Stack:** Vite 7.1.12, React 19.2, TypeScript 5.9, `marked` (zero dependencies), `yaml` (zero runtime dependencies), `react-dom/server` (already a React dependency) for prerender, Tailwind CSS 4.3.3 for docs chrome, Playwright 1.55, Vitest 3.2.4 + jsdom. All XUI packages from the workspace.
 
-**Spec:** `docs/architecture.md` §§8, 13, 22, 45–55; execution program §5; Phase 12 scope in the execution program; ADR `DOCS-001`.
+**Spec:** `docs/architecture.md` §§8, 13, 22, 45–55; execution program §5; Phase 12 scope in the execution program; ADR `DOCS-001` (Accepted).
 
 ## Global Constraints
 
-- Docs are data. Props tables, exports, classes, `data-*`, CSS variables, and token names are generated from the built package; a hand-edited manifest is a defect.
+- Start after Phase 8 and the `COMP-001` alignment PR are merged; Phase 12 may run in parallel with Phase 10. Document the final API (`side` / `distance` / `align` / `alignmentOffset`, dismiss `'escape'`), not the pre-alignment names.
+- Docs are data. Props tables, exports, classes, `data-*`, CSS variables, and token names are generated from the built package; a hand-edited manifest is a defect. Never write a second hand-maintained API copy.
 - Every public component has one fragment and at least one real example. A component without them fails CI.
 - Every example is a real module: it compiles, it renders in jsdom, and it is opened in a browser test for its category.
 - Public props in docs must use XUI names. Engine props (`sideOffset`, `avoidCollisions`, `asChild`, `forceMount`, …) must not appear in fragments, examples, or the manifest.
 - Compound namespaces are documented as server-safe (`import { Tabs }` from the root or `@xui/react/tabs`), with part-level imports shown. No docs example may require `'use client'` to repair packaging.
-- The docs site is static and hash-routed. No docs framework, no MDX compiler, no server runtime.
-- The docs site is private and never published. It depends on public packages only.
+- Every route is a real static HTML document (`dist/components/button/index.html`); no hash routing. Content must be visible with JavaScript disabled; examples hydrate as an enhancement.
+- The Markdown fragments, `components.json`, and `llms.txt` are AI-facing sources of truth and are published at the artifact root (`dist/components.json`, `dist/llms.txt`, `dist/docs/components/*.md`) together with the site.
+- The docs site is static, private, and never published to npm. It depends on public packages only.
 - Examples use public imports only (`@xui/react`, `@xui/react/*`, `@xui/data-grid`, `@xui/theme/*`, `@xui/tailwind`). No internal or engine imports.
 - `components.json` and `llms.txt` are committed generated artifacts with a `sourceHash`; no timestamps.
 - Docs visual evidence is part of the phase gate. Pixel baselines for docs chrome are optional; Core component baselines remain the Phase 8 suite.
@@ -183,8 +185,10 @@ apps/docs/
 │  ├─ components.json            # generated, committed
 │  └─ llms.txt                   # generated, committed
 └─ src/
-   ├─ main.tsx
-   ├─ App.tsx                    # hash router
+   ├─ main.tsx                   # hydrateRoot
+   ├─ entry-server.tsx           # render(path) -> HTML
+   ├─ router.ts                  # path parsing shared by client and server
+   ├─ App.tsx                    # path-based router
    ├─ docs.ts                    # raw glob + frontmatter parse
    ├─ generated/examples.tsx     # generated registry
    ├─ pages/{HomePage,ComponentsPage,ComponentPage,GuidePage,NotFoundPage}.tsx
@@ -192,16 +196,16 @@ apps/docs/
    └─ styles.css
 ```
 
-Routes:
+Routes (real paths, one static HTML document each):
 
 ```text
-#/                         overview + quick start
-#/components               category index
-#/components/<slug>        component page
-#/guides/installation
-#/guides/theming
-#/guides/ai                rendered llms.txt guidance
-#/guides/data-grid
+/                          overview + quick start
+/components/               category index
+/components/<slug>/        component page
+/guides/installation/
+/guides/theming/
+/guides/ai/                rendered llms.txt guidance
+/guides/data-grid/
 ```
 
 Page behavior:
@@ -212,6 +216,9 @@ Page behavior:
 - `ExampleFrame` renders the real example, a code link to its file, and a
   "source" disclosure. Examples share `ExampleProviders` (Tooltip/Toast
   providers) from `apps/docs/src/components/ExampleProviders.tsx`.
+- Navigation uses real `<a href>` links. The client hydrates the static HTML and
+  takes over routing for in-app navigation; the server-rendered HTML remains the
+  source for crawlers.
 - Theme toggle sets `data-xui-theme` on the docs shell and persists in
   `localStorage`; the docs chrome uses the same theme CSS as consumers.
 - The DataGrid guide notes the separate package, CSS import, fixed row height,
@@ -222,9 +229,25 @@ Page behavior:
 Build and deploy:
 
 ```bash
-pnpm docs:build     # generator + apps/docs vite build
-# output: apps/docs/dist  (static, relative base)
+pnpm docs:build
+# 1. scripts/docs/build.mjs -> manifest, llms, example registry
+# 2. vite build             -> client assets + index.html template
+# 3. vite build --ssr src/entry-server.tsx
+# 4. node scripts/docs/prerender.mjs -> dist/<route>/index.html
+# 5. copy docs/components/*.md, components.json, llms.txt, examples to dist/docs
+# output: apps/docs/dist (static, relative base)
 ```
+
+Prerender contract:
+
+- `entry-server.tsx` exports `render(path: string): string` and uses the same
+  `App`/`router` as the client.
+- `prerender.mjs` enumerates every route from the manifest plus the fixed guide
+  routes, calls `renderToString`, and writes `dist/<route>/index.html`.
+- Pages that need client state (theme toggle, live examples) render a stable
+  server default and hydrate on the client. No route may render an empty shell.
+- A `javaScriptEnabled: false` browser context must still see the page title,
+  heading, props table, and theming section.
 
 ---
 
@@ -236,7 +259,8 @@ pnpm docs:build     # generator + apps/docs vite build
   `@xui/docs`; dependencies on the four XUI packages, React, `marked`, `yaml`;
   dev dependencies Vite, React plugin, TypeScript. `vite.config.ts` sets
   `base: './'`, `@xui/docs-examples` alias to `docs/components/examples`, and
-  `server.fs.allow` for the repo root.
+  `server.fs.allow` for the repo root. Add `entry-server.tsx`, `router.ts`, and
+  `scripts/docs/prerender.mjs` skeletons; the client entry uses `hydrateRoot`.
 - [ ] **Step 2: Create the frontmatter validator** (`scripts/docs/frontmatter.mjs`)
   and a test fixture with one valid and one invalid fragment. Validate required
   keys, categories, stability values, part/props names, required sections, and
@@ -257,6 +281,9 @@ pnpm docs:build     # generator + apps/docs vite build
   - `apps/docs/public/components.json`
   - `apps/docs/public/llms.txt`
   - `apps/docs/src/generated/examples.tsx`
+  The build also copies the fragments, manifest, llms, and examples to
+  `apps/docs/dist/docs/` and `apps/docs/dist/` per the published-artifact
+  contract.
 - [ ] **Step 2: Implement `--check`.** Regenerate to a temp directory, compare
   byte-for-byte with the committed artifacts, and print a unified diff and the
   `pnpm docs:build` instruction on mismatch.
@@ -316,8 +343,9 @@ by category so each commit is reviewable.
 
 **Files:** `apps/docs/src/{App.tsx,pages/*,components/*,styles.css}`.
 
-- [ ] **Step 1: Build the shell** with a hash router, sidebar grouped by
-  category, page title, status badge, and theme toggle.
+- [ ] **Step 1: Build the shell** with a path-based router, sidebar grouped by
+  category, page title, status badge, and theme toggle. The same router is used
+  by `entry-server.tsx` for prerender.
 - [ ] **Step 2: Component page** renders frontmatter, generated props table,
   variants/sizes, keyboard/a11y, theming hooks, live examples, source links, and
   related components.
@@ -328,10 +356,11 @@ by category so each commit is reviewable.
   state.
 - [ ] **Step 5: Browser smoke tests** (`tests/browser/docs.spec.ts`) for routes,
   theme toggle, an interactive example, manifest fetch, llms fetch, no console
-  errors.
+  errors, and a `javaScriptEnabled: false` context that sees the component
+  heading and props table on `/components/button/`.
 - [ ] **Step 6: Commit** (`feat(docs): render the component site from generated data`).
 
-### Task 5: Example compilation and link validation
+### Task 5: Example compilation, artifact, and link validation
 
 - [ ] **Step 1: `tests/docs/examples.test.tsx`** mounts every example through
   `ExampleProviders` in jsdom, asserts the root test id, at least one documented
@@ -339,14 +368,22 @@ by category so each commit is reviewable.
 - [ ] **Step 2: `tests/docs/links.test.ts`** resolves every internal link
   (`#/components/<slug>`, guide routes, repo-relative links) and every
   `related` entry; fails on a missing page or fragment.
-- [ ] **Step 3: `tests/architecture/phase-12-contract.test.ts`** asserts:
+- [ ] **Step 3: `tests/docs/artifact.test.ts`** runs `pnpm docs:build` and asserts:
+  - every route has `dist/<route>/index.html` with the page heading and props
+    table in the raw HTML (no JS required);
+  - `dist/components.json`, `dist/llms.txt`, and every
+    `dist/docs/components/<slug>.md` exist and match their sources byte-for-byte;
+  - `dist/docs/examples/<slug>/<name>.tsx` exists for every manifest example;
+  - `llms.txt` links resolve to the published manifest and fragments.
+- [ ] **Step 4: `tests/architecture/phase-12-contract.test.ts`** asserts:
   - the docs app is private and has no publish config;
   - examples import only public packages;
   - docs fragments/manifest contain no engine prop names or `asChild`;
   - every fragment documents the server-safe namespace import form;
   - `components.json` and `llms.txt` carry the generated header/sourceHash;
-  - the docs app does not import `packages/react/src/internal`.
-- [ ] **Step 4: Commit** (`test(docs): compile every example and validate links`).
+  - the docs app does not import `packages/react/src/internal`;
+  - the site has no hash-routing links.
+- [ ] **Step 5: Commit** (`test(docs): compile every example, validate links, and publish AI artifacts`).
 
 ### Task 6: Visual acceptance and CI
 
@@ -449,7 +486,9 @@ pass.
 | Examples are real, tested files | `tests/docs/examples.test.tsx` mounts every example; `docs.spec.ts` opens one per category |
 | `components.json` includes name/imports/props/variants/sizes/data/CSS/examples | Manifest schema test and byte-identical regeneration |
 | `llms.txt` has install, composition, state, pitfalls, component index | `tests/docs/manifest.test.ts` section assertions |
-| Static docs site with build/deploy output | `pnpm docs:build` → `apps/docs/dist`; docs browser project; README |
+| Static docs site with build/deploy output | `pnpm docs:build` → `apps/docs/dist`; every route has `index.html`; docs browser project; README |
+| Static HTML is crawler/AI-readable without JS | `tests/docs/artifact.test.ts` + `docs.spec.ts` with `javaScriptEnabled: false` |
+| AI artifacts published at the artifact root | `dist/components.json`, `dist/llms.txt`, `dist/docs/components/*.md`, `dist/docs/examples/**`; `tests/docs/artifact.test.ts` byte-compares them to sources |
 | Fixtures remain the source of truth | Docs examples import public packages; the docs build does not replace fixture tests; Phase 10 app is linked, not duplicated |
 | Manifest matches dist exports | Manifest test walks `packages/react/package.json` and the declaration closure |
 | Every example compiles and runs | `pnpm typecheck`, `tests/docs/examples.test.tsx`, docs browser tests |
@@ -465,8 +504,10 @@ pass.
 - Automatic screenshots for every component page state; Phase 12 screenshots
   categories and interactive examples, not every state.
 - Publishing the docs site from CI; 运维 deploys `apps/docs/dist` on request.
-- Docs for pre-1.0 components that are removed or renamed by `COMP-001`; the
-  fragments are written against the unified vocabulary from Phase 11.
+- Hash routing. Rejected because it hides content from non-JS crawlers and AI
+  agents; every page is prerendered instead.
+- Docs written against pre-`COMP-001` names; Phase 12 starts after the alignment
+  PR and documents only the final vocabulary.
 
 ## Self-Review
 
@@ -474,7 +515,9 @@ pass.
 - Every public component has a fragment and a real example; every example is
   compiled, mounted, and browser-tested.
 - Props/classes/`data-*`/CSS variables come from the built package, not prose.
-- The site is static, hash-routed, private, and uses only public packages.
+- The site is static, path-routed, private, and uses only public packages; every
+  route has a prerendered HTML document, and the Markdown fragments, manifest,
+  and `llms.txt` are published at the artifact root.
 - Engine names and `asChild` are absent from docs and manifest.
 - The visual matrix and the coverage table are part of the gate; missing
   evidence means no phase pass.

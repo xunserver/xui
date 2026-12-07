@@ -29,12 +29,21 @@
 ## Prerequisites
 
 1. Phase 8 is merged and green: `pnpm verify`, `pnpm test:browser`, `pnpm test:visual`.
-2. Phase 10 is merged: `examples/trading-terminal` passes its contract, E2E, and visual evidence.
-3. `COMP-001` is accepted and implemented (one floating vocabulary). If Phase 8 closed
-   without it, Task 1 performs it here before any snapshot is generated.
-4. The release audit's P0 items are either fixed in Phase 8/10 or are Task 4 items:
+2. `COMP-001` is implemented as a separate small PR **immediately after Phase 8 and
+   before Phase 10**: unified floating vocabulary, rebuilt visual baselines approved
+   by 测试 Bot. If it is not merged, Task 1 performs it before any snapshot.
+3. Phase 10 is merged: `examples/trading-terminal` passes its contract, E2E, and
+   visual evidence, built against the final vocabulary.
+4. Phase 12 may be merged in parallel. If it is, its docs and manifest must cover
+   every frozen API and use generated data; its manifest is a freeze **input**, not
+   a replacement for `frozen-*.json`. If Phase 12 is not merged, Task 6 adds the
+   missing frozen-API coverage or the phase blocks.
+5. The release audit's P0 items are either fixed in Phase 8/10 or are Task 4 items:
    provenance, LICENSE, repository, release workflow handoff.
-5. No Core API is currently marked experimental. If one appears before RC, it follows
+6. The 运维 release draft (PR #27, `docs/release/RELEASE.md`) is the workflow
+   contract: explicit Core package list, separate `publish_data_grid` step with a
+   `0.x` guard and `beta` tag, no `changeset publish`, no npm token in the repo.
+7. No Core API is currently marked experimental. If one appears before RC, it follows
    the experimental policy below.
 
 ## Contract Freeze Inventory
@@ -139,8 +148,10 @@ types, semantic tokens, documented CSS variables/classes/data states, behavior
 defaults, and keyboard contracts. DataGrid remains an independent 0.x beta.
 EOF
 
-# 3. verify the data-grid changeset is minor (0.0.0 -> 0.1.0)
-#    .changeset/phase-9-data-grid-beta.md already uses "minor"
+# 3. DataGrid stays on its own line. Its changeset may be applied by
+#    `changeset version`, but the Core release never publishes it. The 运维
+#    workflow publishes it only through the separate `publish_data_grid` step,
+#    under the beta tag, with a 0.x version guard.
 
 # 4. apply versions + changelogs + internal dependency updates
 pnpm changeset version
@@ -154,7 +165,7 @@ Expected:
 @xui/react       1.0.0-rc.0
 @xui/theme       1.0.0-rc.0
 @xui/tailwind    1.0.0-rc.0
-@xui/data-grid   0.1.0
+@xui/data-grid   0.x (independent; may be versioned, never published by the Core step)
 ```
 
 - `.changeset/pre.json` is committed while in RC mode.
@@ -162,7 +173,9 @@ Expected:
   `pnpm changeset version`, then the same gate. The frozen snapshots must not
   change between `1.0.0-rc.0` and `1.0.0` except for bug fixes that preserve the
   public contract.
-- DataGrid tags/releases independently; Core does not wait for it.
+- Core publish uses the explicit package list `@xui/theme`, `@xui/react`,
+  `@xui/tailwind`. Never use `changeset publish`, `pnpm -r publish`, or a wildcard
+  filter. DataGrid releases independently under `beta`.
 
 ## Experimental API Policy
 
@@ -241,24 +254,39 @@ Phase 11 does not publish. It delivers:
 4. The exact workflow contract 运维 implements:
 
 ```yaml
-# .github/workflows/release.yml (owned by 运维)
+# .github/workflows/release.yml (owned by 运维; draft PR #27)
 on:
   workflow_dispatch:
     inputs:
-      tag: { type: choice, options: [rc, latest], default: rc }
+      dist_tag: { type: choice, options: [rc, latest], default: rc }
       dry_run: { type: boolean, default: true }
+      publish_data_grid: { type: boolean, default: false }
 permissions:
   contents: read
-  id-token: write          # npm provenance
+  id-token: write          # npm provenance via OIDC
+environment: npm-publish
 steps:
   - checkout / pnpm / node 22 / install
   - pnpm verify
-  - pnpm verify:release
-  - changeset publish --tag ${{ inputs.tag }}   # npm publish --provenance --tag rc
-  - tag v1.0.0-rc.0 (and data-grid-v0.1.0 if published)
+  - pnpm test:browser
+  - pnpm test:visual
+  - guard: rc requires .changeset/pre.json; latest requires it absent
+  - pnpm changeset version
+  - pnpm build
+  - pnpm test:artifact
+  - explicit Core loop:
+      pnpm --filter @xui/theme   exec npm publish --provenance --access public --tag $DIST_TAG
+      pnpm --filter @xui/react   exec npm publish --provenance --access public --tag $DIST_TAG
+      pnpm --filter @xui/tailwind exec npm publish --provenance --access public --tag $DIST_TAG
+  - if publish_data_grid: assert 0.x, then publish @xui/data-grid --tag beta
 ```
 
 - `rc` is a prerelease dist-tag; `latest` is not touched by the RC.
+- The workflow does **not** use `changeset publish`, wildcard filters, or an
+  `NPM_TOKEN`. It publishes explicit package names only; DataGrid is a separate
+  opt-in step with a `0.x` guard.
+- The workflow does not create tags or a GitHub Release; tagging is a separate
+  owner decision if desired.
 - Post-publish verification: `npm view @xui/react@1.0.0-rc.0`, install the
   published tarball in a temp consumer, run the release smoke, and record the
   provenance attestation link.
@@ -340,7 +368,9 @@ steps:
 
 - [ ] **Step 1: Write `docs/release/1.0.0-rc.0-contract.md`** mapping each of the
   §61 lines to a command/test and its result, and `docs/release/experimental.md`
-  (empty at RC, with the policy).
+  (empty at RC, with the policy). If Phase 12 is merged, confirm its docs and
+  manifest cover every frozen API and use generated data; if not, add the
+  missing coverage here before the freeze.
 - [ ] **Step 2: Write `docs/release/1.0.0-rc.0-checklist.md`** with versions,
   hashes, commands, rollback, and the 运维 handoff.
 - [ ] **Step 3: Commit** (`docs(release): record the 1.0.0-rc.0 evidence and checklist`).
@@ -412,7 +442,7 @@ re-runs the same IDs against `fixtures/release-visual`.
 | Package exports/types/CSS work from the real published artifact | `verify:release` typecheck/build/`npm publish --dry-run` on tarballs |
 | Accessibility-critical patterns have real browser tests | Playwright a11y/focus/keyboard suites + packed re-run |
 | Trading terminal reference app can be built without forking XUI | Phase 10 contract test + Phase 10 packed dependency proof |
-| Core 1.0 can release independently of DataGrid beta | versions (`1.0.0-rc.0` vs `0.1.0`), package graph test, no DataGrid dependency in `@xui/react` |
+| Core 1.0 can release independently of DataGrid beta | Core publishes an explicit three-package list; DataGrid stays `0.x` and is published only through the separate `publish_data_grid` step under `beta`; no DataGrid dependency in `@xui/react`; package graph test |
 | Contract freeze is machine-checkable | `frozen-*.json` + `contracts:check` + `phase-11-behavior.test.ts` + `frozen-visual.json` |
 | Visual acceptance | Phase 8 baselines green + packed visual re-run + written conclusions in the PR |
 

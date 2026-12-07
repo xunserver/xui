@@ -1,9 +1,9 @@
 # ENG-001: Core 1.0 RC release policy
 
-- **Status:** Proposed (Phase 11)
+- **Status:** Accepted (Phase 11)
 - **Date:** 2026-12-07
 - **Phase:** 11 (Core 1.0 RC)
-- **Spec:** `docs/architecture.md` §§54–55, 59, 61; Phase 11 scope; release audit.
+- **Spec:** `docs/architecture.md` §§54–55, 59, 61; Phase 11 scope; release audit; 运维 draft `docs/release/RELEASE.md` / PR #27.
 - **Supersedes:** none
 
 ## Context
@@ -32,8 +32,15 @@ repository.
   pnpm changeset version
   ```
 
-- `@xui/data-grid` moves independently to `0.1.0` with a `minor` changeset. It
-  is not part of the Core RC version and never blocks it.
+- `@xui/data-grid` moves independently. Its existing changeset may be applied by
+  `changeset version`, but the **Core release ignores it**: the Core publish
+  step names `@xui/theme`, `@xui/react`, and `@xui/tailwind` explicitly and never
+  publishes DataGrid. DataGrid is published separately, only when its own
+  `publish_data_grid` input is enabled, under the `beta` dist-tag, with a guard
+  that its version starts with `0.`.
+- Never use `changeset publish`, `pnpm -r publish`, or a wildcard filter for the
+  release. The 运维 draft (`docs/release/RELEASE.md`, PR #27) enforces the
+  explicit list.
 - No package version is edited by hand. `package.json` versions are owned by
   `changeset version`.
 - The final `1.0.0` follows the RC soak: `pnpm changeset pre exit`,
@@ -76,12 +83,17 @@ the human-readable half.
 1. build and pack all four packages into `artifacts/release/`;
 2. install the tarballs into a clean consumer workspace;
 3. run typecheck, Vite build, Next RSC build/SSR, no-tailwind and company-theme
-   consumers, Playwright interaction/a11y, and the Core visual baseline suite;
-4. `npm publish --dry-run --tag rc --provenance` for each package.
+   consumers, Playwright interaction/a11y, the Core visual baseline suite, and
+   the packed-artifact test (`pnpm test:artifact`);
+4. `npm publish --dry-run --tag rc --provenance` for each Core package by its
+   explicit name; DataGrid is dry-run separately under `beta` when requested.
 
-The release workflow itself (OIDC, npm token, `changeset publish --tag rc`) is
-owned by 运维. Phase 11 delivers the verified tarballs, the checklist, and the
-exact commands; it does not publish.
+The release workflow itself (OIDC trusted publishing, the `npm-publish`
+environment, explicit package names, the `rc`/`latest` guard, and the separate
+`publish_data_grid` step) is owned by 运维 and drafted in PR #27 /
+`docs/release/RELEASE.md`. Phase 11 delivers the verified tarballs, the
+checklist, and the exact commands; it does not publish and does not add npm
+credentials to the repository.
 
 ## Alternatives considered
 

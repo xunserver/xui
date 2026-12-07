@@ -1,6 +1,6 @@
 # DOCS-001: Documentation site and machine-readable manifest
 
-- **Status:** Proposed (Phase 12)
+- **Status:** Accepted (Phase 12)
 - **Date:** 2026-12-07
 - **Phase:** 12 (AI-Friendly Layer and Docs Site)
 - **Spec:** `docs/architecture.md` §§8, 13, 22, 45–55; execution program §5.
@@ -28,19 +28,53 @@ no extra runtime for readers.
 
 ### Site
 
-Use a **private Vite + React SPA** at `apps/docs`, with:
+Use a **private Vite + React site** at `apps/docs`, with **path-based static
+HTML for every page** (no hash routing):
 
-- hash routing (`#/components/button`) so the built `dist/` works on any static
-  host without rewrite rules;
-- Markdown rendered by `marked` (zero dependencies) and frontmatter parsed by
-  `yaml` (zero runtime dependencies);
+- routes are real paths: `/`, `/components/`, `/components/<slug>/`,
+  `/guides/installation/`, `/guides/theming/`, `/guides/ai/`,
+  `/guides/data-grid/`;
+- the client build produces the hydrated app; a lightweight prerender step
+  renders every route to `dist/<route>/index.html` with `react-dom/server`
+  (already a React dependency), so crawlers and AI agents that do not execute
+  JavaScript still receive the full page content;
+- Markdown is rendered by `marked` (zero dependencies) and frontmatter parsed
+  by `yaml` (zero runtime dependencies);
 - the same XUI theme CSS as consumers, so the docs chrome dogfoods
   `data-xui-theme` / `data-xui-density`;
-- live examples imported from real `.tsx` files (no inline code fences as the
-  only source).
+- live examples are imported from real `.tsx` files (no inline code fences as
+  the only source); they hydrate on the client after the static HTML.
+
+Build:
+
+```bash
+vite build                              # client assets + index.html template
+vite build --ssr src/entry-server.tsx   # server render entry
+node scripts/docs/prerender.mjs         # one index.html per route
+```
 
 Build output: `apps/docs/dist`, assets with a relative base (`base: './'`).
-Deployment is a static upload; no server, no SSR.
+Deployment is a static upload; no server, no runtime SSR.
+
+### Published AI artifacts
+
+The Markdown fragments, `components.json`, and `llms.txt` are the AI-facing
+source of truth and are published **with the site at the artifact root**:
+
+```text
+apps/docs/dist/
+├─ index.html
+├─ components/…                      # prerendered pages
+├─ components.json                   # machine-readable manifest
+├─ llms.txt                          # agent guide
+└─ docs/
+   ├─ components/<slug>.md           # the exact published fragments
+   └─ examples/<slug>/<name>.tsx     # the exact example sources
+```
+
+`llms.txt` links to `/components.json` and `/docs/components/<slug>.md`.
+The fragments are copied byte-for-byte from `docs/components/`; they are not
+re-rendered into a second format.
 
 ### Content layout
 
@@ -84,6 +118,22 @@ mounts every example; a browser test opens one interactive example per category.
 
 ## Alternatives considered
 
+### Hash routing
+
+Rejected. A hash URL (`#/components/button`) is not a distinct document: a
+crawler or AI agent that does not execute JavaScript sees one empty shell, and
+the published fragments/manifest are invisible to it. The site must serve real
+`/components/button/` pages with prerendered HTML, plus the AI artifacts at the
+artifact root. A client-side router may still hydrate those pages, but it is not
+the source of the content.
+
+### A pure server-rendered framework
+
+Rejected. Astro, Next, and similar frameworks would add a second build system
+and runtime model for a site whose content is Markdown plus React examples. The
+lightweight `react-dom/server` prerender produces the same crawler-visible HTML
+without a new framework.
+
 ### Astro / Starlight
 
 Excellent docs output, but adds Astro, its integrations, and an MDX pipeline for
@@ -121,6 +171,12 @@ manifest exists to prevent.
   an example fails CI.
 - The site is static and host-agnostic; 运维 can deploy `apps/docs/dist` without
   a Node server.
+- Every route has a static HTML document; content is visible without JavaScript.
+  Examples hydrate on the client, but the surrounding page, props table, and
+  guidance do not depend on JS.
+- `dist/components.json`, `dist/llms.txt`, and `dist/docs/components/*.md` are
+  published artifacts. The manifest, the fragments, and the site cannot drift
+  because the build copies the same inputs.
 - Docs visual evidence is captured with Playwright; pixel baselines for the
   docs chrome are optional and can follow the Core baseline policy.
 - The generator is the single place that knows how to read `.d.ts`, CSS, and
@@ -135,6 +191,12 @@ manifest exists to prevent.
   documented class.
 - `tests/docs/links.test.ts`: every internal docs link resolves; every fragment
   has the required headings.
+- `tests/docs/artifact.test.ts`: after `pnpm docs:build`,
+  `apps/docs/dist/components.json`, `apps/docs/dist/llms.txt`, and every
+  `apps/docs/dist/docs/components/<slug>.md` exist and match their sources; every
+  route has an `index.html`.
 - `tests/browser/docs.spec.ts`: built site loads, routes work, an interactive
-  example runs, `components.json` and `llms.txt` are served.
-- CI runs `pnpm docs:check` and the docs browser project.
+  example runs, `components.json` and `llms.txt` are served; a
+  `javaScriptEnabled: false` context sees the component name, props table, and
+  heading for `/components/button/`.
+- CI runs `pnpm docs:check`, `pnpm docs:build`, and the docs browser project.
