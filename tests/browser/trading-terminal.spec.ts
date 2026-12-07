@@ -326,3 +326,31 @@ test('domain colors meet text contrast in both skins', async ({ page }) => {
     expect(await ratio(page.getByTestId('order-sell'))).toBeGreaterThanOrEqual(4.5)
   }
 })
+
+test('company Confirm dialog inherits company tokens', async ({ page }) => {
+  await page.goto('/?static=1&skin=company')
+  await expect(page.getByTestId('terminal-root')).toBeVisible()
+  await page.getByTestId('order-buy').click()
+  const dialog = page.getByTestId('order-confirm-dialog')
+  await expect(dialog).toBeVisible()
+  const result = await dialog.evaluate((element) => {
+    const probe = document.createElement('div')
+    probe.style.position = 'absolute'
+    probe.style.visibility = 'hidden'
+    element.appendChild(probe)
+    probe.style.backgroundColor = 'var(--xui-surface)'
+    probe.style.color = 'var(--xui-foreground)'
+    const probeStyle = getComputedStyle(probe)
+    const style = getComputedStyle(element)
+    return {
+      theme: element.closest('[data-xui-theme]')?.getAttribute('data-xui-theme') ?? null,
+      background: style.backgroundColor,
+      expectedBackground: probeStyle.backgroundColor,
+      color: style.color,
+      expectedColor: probeStyle.color,
+    }
+  })
+  expect(result.theme).toBe('company')
+  expect(result.background).toBe(result.expectedBackground)
+  expect(result.color).toBe(result.expectedColor)
+})
