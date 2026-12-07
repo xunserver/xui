@@ -1,0 +1,1181 @@
+#!/usr/bin/env node
+import { createHash } from 'node:crypto'
+import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+import ts from 'typescript'
+import {
+  GENERATED_MARKERS,
+  parseFragment,
+  validateFragment,
+} from './frontmatter.mjs'
+
+const scriptDirectory = path.dirname(fileURLToPath(import.meta.url))
+export const repoRoot = path.resolve(scriptDirectory, '../..')
+const docsRoot = path.join(repoRoot, 'docs')
+const fragmentsDirectory = path.join(docsRoot, 'components')
+const examplesDirectory = path.join(fragmentsDirectory, 'examples')
+const docsApp = path.join(repoRoot, 'apps/docs')
+
+const CATEGORY_ORDER = [
+  'actions',
+  'forms',
+  'overlay',
+  'navigation',
+  'feedback',
+  'display',
+  'desktop',
+  'data',
+  'utility',
+  'data-grid',
+]
+
+const CASE_INSENSITIVE_ENGINE_NAMES = [
+  'modal',
+  'collisionPadding',
+  'avoidCollisions',
+  'sideOffset',
+  'alignOffset',
+  'onEscapeKeyDown',
+  'onPointerDownOutside',
+  'onFocusOutside',
+  'onInteractOutside',
+  'onOpenAutoFocus',
+  'onCloseAutoFocus',
+  'forceMount',
+  'disableOutsidePointerEvents',
+  'asChild',
+  'searchable',
+  'placement',
+  'alignment',
+]
+
+// Common native props an AI agent needs before it can call a component. These
+// are documentation conveniences, not a second props source: every name below
+// is a standard React DOM attribute forwarded to the rendered element.
+const NATIVE_PROPS = {
+  a: ['href', 'target', 'rel', 'download', 'onClick', 'className', 'children'],
+  button: [
+    'type',
+    'name',
+    'value',
+    'disabled',
+    'form',
+    'onClick',
+    'onFocus',
+    'onBlur',
+    'className',
+    'children',
+  ],
+  caption: ['className', 'children'],
+  dd: ['className', 'children'],
+  div: ['id', 'className', 'style', 'role', 'onClick', 'children'],
+  dl: ['className', 'children'],
+  dt: ['className', 'children'],
+  h2: ['id', 'className', 'children'],
+  h3: ['id', 'className', 'children'],
+  input: [
+    'value',
+    'defaultValue',
+    'onChange',
+    'onBlur',
+    'onFocus',
+    'name',
+    'placeholder',
+    'type',
+    'disabled',
+    'readOnly',
+    'required',
+    'autoComplete',
+    'inputMode',
+    'pattern',
+    'min',
+    'max',
+    'step',
+    'title',
+    'form',
+  ],
+  kbd: ['className', 'children'],
+  label: ['htmlFor', 'className', 'children'],
+  li: ['className', 'children'],
+  nav: ['aria-label', 'className', 'children'],
+  ol: ['className', 'children'],
+  p: ['id', 'className', 'children'],
+  progress: ['value', 'max', 'className', 'children'],
+  select: ['value', 'defaultValue', 'onChange', 'name', 'disabled', 'required', 'size', 'form', 'children'],
+  span: ['id', 'className', 'style', 'children'],
+  table: ['className', 'children'],
+  tbody: ['className', 'children'],
+  td: ['colSpan', 'rowSpan', 'className', 'children'],
+  textarea: [
+    'value',
+    'defaultValue',
+    'onChange',
+    'name',
+    'placeholder',
+    'rows',
+    'cols',
+    'disabled',
+    'readOnly',
+    'required',
+    'maxLength',
+    'wrap',
+    'form',
+  ],
+  tfoot: ['className', 'children'],
+  th: ['scope', 'colSpan', 'rowSpan', 'className', 'children'],
+  thead: ['className', 'children'],
+  tr: ['className', 'children'],
+}
+
+const NATIVE_PROP_NOTES = {
+  value: 'Current value. Pair with `onChange` (or the component controlled prop).',
+  defaultValue: 'Initial value for uncontrolled usage.',
+  onChange: 'Native change handler.',
+  onBlur: 'Native blur handler.',
+  onFocus: 'Native focus handler.',
+  name: 'Form field name.',
+  placeholder: 'Placeholder text.',
+  type: 'Native input type.',
+  disabled: 'Disables the control.',
+  readOnly: 'Makes the value read-only.',
+  required: 'Native required flag; participates in browser form validation.',
+  autoComplete: 'Autofill hint.',
+  inputMode: 'Virtual-keyboard hint.',
+  pattern: 'Native validation pattern.',
+  min: 'Minimum value.',
+  max: 'Maximum value.',
+  step: 'Numeric step.',
+  title: 'Native tooltip text.',
+  form: 'Associated form id.',
+  rows: 'Visible text rows.',
+  cols: 'Visible text columns.',
+  maxLength: 'Maximum text length.',
+  wrap: 'Textarea wrapping mode.',
+  size: 'Native select size.',
+  href: 'Link target.',
+  target: 'Link target frame.',
+  rel: 'Link relationship.',
+  download: 'Download hint.',
+  htmlFor: 'Associated control id.',
+  className: 'Additional class names.',
+  style: 'Inline styles.',
+  id: 'Element id.',
+  children: 'Element children.',
+  role: 'ARIA role.',
+  onClick: 'Click handler.',
+  scope: 'Table header scope.',
+  colSpan: 'Number of spanned columns.',
+  rowSpan: 'Number of spanned rows.',
+}
+
+const read = (relativePath) => readFileSync(path.join(repoRoot, relativePath), 'utf8')
+const readJson = (relativePath) => JSON.parse(read(relativePath))
+
+function typeShapeFields(declaration) {
+  const source = ts.createSourceFile('shape.d.ts', declaration, ts.ScriptTarget.Latest, true)
+  const fields = []
+  const addMembers = (members) => {
+    for (const member of members) {
+      if (!ts.isPropertySignature(member) && !ts.isMethodSignature(member)) continue
+      const name = member.name.getText(source)
+      const jsdoc = ts.getJSDocCommentsAndTags(member)
+      const text = jsdoc
+        .map((comment) => ('comment' in comment && typeof comment.comment === 'string' ? comment.comment : ''))
+        .join(' ')
+        .trim()
+      const defaultMatch = /@default\s+(.+)/.exec(text)
+      const description = text.replace(/@default\s+.+/, '').trim()
+      if (ts.isMethodSignature(member)) {
+        const parameters = member.parameters.map((parameter) => ({
+          name: parameter.name.getText(source),
+          type: parameter.type?.getText(source) ?? 'unknown',
+          optional: parameter.questionToken !== undefined,
+          default: null,
+        }))
+        const returnType = member.type?.getText(source) ?? 'void'
+        const signature = `${name}(${parameters
+          .map((parameter) => `${parameter.name}${parameter.optional ? '?' : ''}: ${parameter.type}`)
+          .join(', ')}): ${returnType}`
+        fields.push({
+          kind: 'method',
+          name,
+          signature,
+          parameters,
+          returnType,
+          type: signature,
+          required: true,
+          default: null,
+          description,
+        })
+      } else {
+        const type = member.type?.getText(source) ?? 'unknown'
+        fields.push({
+          kind: 'property',
+          name,
+          signature: `${name}: ${type}`,
+          parameters: [],
+          returnType: type,
+          type,
+          required: member.questionToken === undefined,
+          default: defaultMatch?.[1]?.trim() ?? null,
+          description,
+        })
+      }
+    }
+  }
+  source.forEachChild((node) => {
+    if (ts.isInterfaceDeclaration(node)) addMembers(node.members)
+    else if (ts.isTypeAliasDeclaration(node) && node.type !== undefined && ts.isTypeLiteralNode(node.type)) {
+      addMembers(node.type.members)
+    }
+  })
+  return fields
+}
+const posix = (value) => value.split(path.sep).join('/')
+
+function walk(directory) {
+  if (!existsSync(directory)) return []
+  const entries = []
+  for (const name of readdirSync(directory).sort()) {
+    const absolute = path.join(directory, name)
+    if (statSync(absolute).isDirectory()) entries.push(...walk(absolute))
+    else entries.push(absolute)
+  }
+  return entries
+}
+
+function literalUnionValues(typeText) {
+  if (typeof typeText !== 'string') return []
+  const values = []
+  for (const match of typeText.matchAll(/'([^']+)'|"([^"]+)"/g)) {
+    values.push(match[1] ?? match[2])
+  }
+  return values
+}
+
+function sortStrings(values) {
+  return [...new Set(values)].sort((a, b) => a.localeCompare(b))
+}
+
+function renderType(node, source, aliases, depth = 0) {
+  if (node === undefined) return 'unknown'
+  if (depth > 8) return node.getText(source).replace(/\s+/g, ' ')
+  if (ts.isUnionTypeNode(node)) {
+    return node.types.map((member) => renderType(member, source, aliases, depth + 1)).join(' | ')
+  }
+  if (ts.isTypeReferenceNode(node) && ts.isIdentifier(node.typeName)) {
+    const alias = aliases.get(node.typeName.text)
+    if (alias !== undefined) {
+      return renderType(alias, source, aliases, depth + 1)
+    }
+    const args = node.typeArguments
+    if (args !== undefined && args.length > 0) {
+      return `${node.typeName.text}<${args.map((arg) => renderType(arg, source, aliases, depth + 1)).join(', ')}>`
+    }
+    return node.typeName.text
+  }
+  if (ts.isLiteralTypeNode(node)) return node.getText(source)
+  return node.getText(source).replace(/\s+/g, ' ')
+}
+
+function loadDeclarations() {
+  const rootNames = [
+    ...walk(path.join(repoRoot, 'packages/react/dist')).filter((file) => file.endsWith('.d.ts')),
+    ...walk(path.join(repoRoot, 'packages/data-grid/dist')).filter((file) => file.endsWith('.d.ts')),
+  ]
+  const program = ts.createProgram(rootNames, {
+    target: ts.ScriptTarget.ES2022,
+    module: ts.ModuleKind.NodeNext,
+    moduleResolution: ts.ModuleResolutionKind.NodeNext,
+    skipLibCheck: true,
+    noEmit: true,
+    strict: true,
+  })
+  const checker = program.getTypeChecker()
+  const aliases = new Map()
+  const interfaces = new Map()
+  const typeAliases = new Map()
+
+  const sourceFiles = program
+    .getSourceFiles()
+    .filter((sourceFile) => sourceFile.fileName.includes(`${path.sep}packages${path.sep}`))
+    .filter((sourceFile) => !posix(path.relative(repoRoot, sourceFile.fileName)).includes('/dist/internal/'))
+
+  for (const sourceFile of sourceFiles) {
+    const relative = posix(path.relative(repoRoot, sourceFile.fileName))
+    const visit = (node) => {
+      if (ts.isTypeAliasDeclaration(node)) {
+        typeAliases.set(node.name.text, {
+          file: relative,
+          typeNode: node.type,
+          sourceFile,
+          declaration: node.getText(sourceFile),
+        })
+        aliases.set(node.name.text, node.type)
+      }
+      ts.forEachChild(node, visit)
+    }
+    visit(sourceFile)
+  }
+
+  for (const sourceFile of sourceFiles) {
+    const relative = posix(path.relative(repoRoot, sourceFile.fileName))
+    const visit = (node) => {
+      if (ts.isInterfaceDeclaration(node)) {
+        const own = []
+        for (const member of node.members) {
+          if (!ts.isPropertySignature(member) && !ts.isMethodSignature(member)) continue
+          if (member.name === undefined) continue
+          const name =
+            ts.isStringLiteral(member.name) || ts.isIdentifier(member.name)
+              ? member.name.text
+              : member.name.getText(sourceFile)
+          let type = renderType(member.type, sourceFile, aliases)
+          if (member.questionToken !== undefined) {
+            type = type.replace(/\s*\|\s*undefined\s*$/, '')
+          }
+          own.push({
+            name,
+            type,
+            optional: member.questionToken !== undefined,
+            signature: ts.isMethodSignature(member),
+          })
+        }
+        const heritage = (node.heritageClauses ?? [])
+          .map((clause) => clause.getText(sourceFile))
+          .join(' ')
+        const nativeMatch = /ComponentPropsWithoutRef<\s*['"]([a-z0-9-]+)['"]\s*>/i.exec(heritage)
+        const heritageNames = (node.heritageClauses ?? []).flatMap((clause) =>
+          clause.types.map((type) =>
+            ts.isIdentifier(type.expression) ? type.expression.text : '',
+          ),
+        )
+        interfaces.set(node.name.text, {
+          name: node.name.text,
+          file: relative,
+          props: own,
+          declaration: node.getText(sourceFile),
+          nativeElement: nativeMatch?.[1] ?? null,
+          heritageNames: heritageNames.filter((name) => name.length > 0),
+        })
+      }
+      ts.forEachChild(node, visit)
+    }
+    visit(sourceFile)
+  }
+
+  const resolveNativeElement = (name, seen = new Set()) => {
+    if (seen.has(name)) return null
+    seen.add(name)
+    const declaration = interfaces.get(name)
+    if (declaration === undefined) return null
+    if (declaration.nativeElement !== null) return declaration.nativeElement
+    for (const parent of declaration.heritageNames ?? []) {
+      const parentElement = resolveNativeElement(parent, seen)
+      if (parentElement !== null) return parentElement
+    }
+    return null
+  }
+  for (const declaration of interfaces.values()) {
+    declaration.nativeElement = resolveNativeElement(declaration.name)
+  }
+
+  return { interfaces, typeAliases, aliases, checker, program }
+}
+
+function expandAliasText(aliasName, declarations) {
+  const alias = declarations.typeAliases.get(aliasName)
+  if (alias === undefined) return null
+  const text = renderType(alias.typeNode, alias.sourceFile, declarations.aliases)
+  const values = literalUnionValues(text)
+  return values.length > 0 ? values : null
+}
+
+function parseCssVariables(text) {
+  const variables = new Set()
+  for (const match of text.matchAll(/(--[a-z0-9-]+)\s*:/gi)) variables.add(match[1])
+  return variables
+}
+
+function parseThemeTokens() {
+  const reference = new Map()
+  for (const match of read('packages/theme/src/tokens.css').matchAll(/(--xui-[a-z0-9-]+)\s*:\s*([^;]+);/gi)) {
+    reference.set(match[1], match[2].trim())
+  }
+  const resolve = (value, depth = 0) => {
+    if (depth > 8) return value
+    const match = /^var\((--xui-[a-z0-9-]+)\)$/.exec(value)
+    if (match === null) return value
+    const next = reference.get(match[1])
+    return next === undefined ? value : resolve(next, depth + 1)
+  }
+  const themes = [
+    { name: 'trading-dark', file: 'packages/theme/src/trading-dark.css' },
+    { name: 'trading-light', file: 'packages/theme/src/trading-light.css' },
+    { name: 'company', file: 'fixtures/company-theme/src/company-theme.css' },
+  ]
+  const values = new Map()
+  for (const theme of themes) {
+    const text = read(theme.file)
+    for (const match of text.matchAll(/(--xui-[a-z0-9-]+)\s*:\s*([^;]+);/gi)) {
+      const name = match[1]
+      const record = values.get(name) ?? {}
+      record[theme.name] = resolve(match[2].trim())
+      values.set(name, record)
+    }
+  }
+  return [...values.entries()]
+    .map(([name, themeValues]) => ({ name, values: themeValues }))
+    .sort((a, b) => a.name.localeCompare(b.name))
+}
+
+function densities() {
+  const text = read('packages/theme/src/tokens.css')
+  const found = [...text.matchAll(/\[data-xui-density='([a-z-]+)'\]/g)].map((match) => match[1])
+  return [...new Set(['compact', 'default', 'comfortable', ...found])]
+}
+
+function classCorpus() {
+  return [
+    read('packages/react/dist/styles.css'),
+    read('packages/data-grid/dist/styles.css'),
+  ].join('\n')
+}
+
+function sourceCorpus() {
+  return [
+    classCorpus(),
+    ...walk(path.join(repoRoot, 'packages/react/src')).filter((file) => /\.(ts|tsx|css)$/.test(file)).map((file) => readFileSync(file, 'utf8')),
+    ...walk(path.join(repoRoot, 'packages/data-grid/src')).filter((file) => /\.(ts|tsx|css)$/.test(file)).map((file) => readFileSync(file, 'utf8')),
+  ].join('\n')
+}
+
+function componentSlugFromPath(relativePath) {
+  return path.basename(path.dirname(relativePath))
+}
+
+function exampleFiles() {
+  if (!existsSync(examplesDirectory)) return []
+  return walk(examplesDirectory)
+    .filter((file) => file.endsWith('.tsx'))
+    .map((file) => posix(path.relative(repoRoot, file)))
+    .sort((a, b) => a.localeCompare(b))
+}
+
+function loadFragments() {
+  if (!existsSync(fragmentsDirectory)) return []
+  const files = readdirSync(fragmentsDirectory)
+    .filter((name) => name.endsWith('.md'))
+    .sort((a, b) => a.localeCompare(b))
+  return files.map((name) => {
+    const absolute = path.join(fragmentsDirectory, name)
+    const text = readFileSync(absolute, 'utf8')
+    const parsed = parseFragment(text)
+    return {
+      file: posix(path.relative(repoRoot, absolute)),
+      text,
+      frontmatter: parsed.frontmatter,
+      body: parsed.body,
+      parseError: parsed.error,
+    }
+  })
+}
+
+function sourceHash(inputs) {
+  const hash = createHash('sha256')
+  for (const [relative, content] of inputs) {
+    hash.update(relative)
+    hash.update('\0')
+    hash.update(content)
+    hash.update('\0')
+  }
+  return `sha256:${hash.digest('hex')}`
+}
+
+function nativePropsFor(nativeElement) {
+  if (typeof nativeElement !== 'string') return []
+  return (NATIVE_PROPS[nativeElement] ?? []).map((name) => ({
+    name,
+    note: NATIVE_PROP_NOTES[name] ?? 'Forwarded unchanged to the native element.',
+  }))
+}
+
+function escapeTable(value) {
+  return String(value).replaceAll('|', '\\|').replaceAll('\n', ' ')
+}
+
+function renderPropTable(props) {
+  if (props.length === 0) return ''
+  const rows = props
+    .map(
+      (prop) =>
+        `| \`${escapeTable(prop.name)}\` | \`${escapeTable(prop.type)}\` | ${
+          prop.optional ? 'yes' : 'no'
+        } | ${prop.default === undefined ? '—' : `\`${escapeTable(prop.default)}\``} |`,
+    )
+    .join('\n')
+  return `| Prop | Type | Optional | Default |\n| --- | --- | --- | --- |\n${rows}\n`
+}
+
+function renderPropsMarkdown(component, parts) {
+  const sections = []
+  for (const part of parts) {
+    const lines = [`### \`${part.name}\``, '']
+    lines.push(
+      part.element === ''
+        ? `Props type: \`${part.propsType}\`.`
+        : `Props type: \`${part.propsType}\`. Renders \`<${part.element}>\`.`,
+    )
+    lines.push('')
+    if (part.props.length === 0) {
+      lines.push('No component-specific props. It accepts the native props listed below.')
+      lines.push('')
+    } else {
+      lines.push(renderPropTable(part.props))
+    }
+    const native = nativePropsFor(part.nativeElement)
+    if (native.length > 0) {
+      if (part.props.length === 0) {
+        const rows = native
+          .map((prop) => `| \`${prop.name}\` | ${prop.note} |`)
+          .join('\n')
+        lines.push(`#### Native \`<${part.nativeElement}>\` props`, '')
+        lines.push(`| Prop | Notes |\n| --- | --- |\n${rows}\n`)
+      } else {
+        lines.push(
+          `Also accepts native \`<${part.nativeElement}>\` props: ${native
+            .map((prop) => `\`${prop.name}\``)
+            .join(', ')}.`,
+        )
+        lines.push('')
+      }
+    }
+    sections.push(lines.join('\n').trim())
+  }
+
+  if ((component.typeShapes ?? []).length > 0) {
+    const shapes = component.typeShapes
+      .map(
+        (shape) =>
+          `#### \`${shape.name}\`\n\n\`\`\`ts\n${shape.declaration.trim()}\n\`\`\``,
+      )
+      .join('\n\n')
+    sections.push(`### Type shapes\n\n${shapes}`)
+  }
+
+  return sections.join('\n\n')
+}
+
+function renderExamplesMarkdown(component, exampleSources) {
+  return component.examples
+    .map((example) => {
+      const source = exampleSources.get(example.path) ?? ''
+      const relative = `../examples/${component.slug}/${example.id}.tsx`
+      return [
+        `### \`${example.id}\``,
+        '',
+        `Published source: [\`docs/examples/${component.slug}/${example.id}.tsx\`](${relative}).`,
+        '',
+        '```tsx',
+        source.trimEnd(),
+        '```',
+      ].join('\n')
+    })
+    .join('\n\n')
+}
+
+function renderList(values, formatter = (value) => `- \`${value}\``) {
+  return values.length === 0 ? '_None._' : values.map(formatter).join('\n')
+}
+
+function renderAccessibilityMarkdown(component) {
+  return [
+    '**Keyboard**',
+    '',
+    renderList(component.keyboard, (value) => `- ${value}`),
+    '',
+    '**Notes**',
+    '',
+    renderList(component.a11yNotes, (value) => `- ${value}`),
+  ].join('\n')
+}
+
+function renderThemingMarkdown(component) {
+  return [
+    '**Classes**',
+    '',
+    renderList(component.classes),
+    '',
+    '**Data attributes**',
+    '',
+    renderList(component.dataAttributes),
+    '',
+    '**CSS variables**',
+    '',
+    renderList(component.cssVariables),
+  ].join('\n')
+}
+
+function renderRelatedMarkdown(component, componentsBySlug) {
+  if (component.related.length === 0) return '_None._'
+  return component.related
+    .map((slug) => {
+      const related = componentsBySlug.get(slug)
+      const name = related?.name ?? slug
+      return `- [${name}](./${slug}.md)${related === undefined ? '' : ` — ${related.summary}`}`
+    })
+    .join('\n')
+}
+
+function appendToSection(text, heading, extra) {
+  if (extra.trim().length === 0) return text
+  const pattern = new RegExp(`(## ${heading}\\r?\\n)([\\s\\S]*?)(?=\\r?\\n## |$)`)
+  if (!pattern.test(text)) return text
+  return text.replace(pattern, (_match, head, body) => {
+    const trimmed = String(body).trimEnd()
+    return `${head}${trimmed}${trimmed.length === 0 ? '' : '\n\n'}${extra}\n`
+  })
+}
+
+function renderExpandedFragment(component, fragment, componentsBySlug, exampleSources) {
+  const props = renderPropsMarkdown(component, component.parts)
+  const examples = renderExamplesMarkdown(component, exampleSources)
+  let text = fragment.text
+    .replace(GENERATED_MARKERS.Props, props)
+    .replace(GENERATED_MARKERS.Examples, examples)
+  text = appendToSection(text, 'Accessibility', renderAccessibilityMarkdown(component))
+  text = appendToSection(text, 'Theming', renderThemingMarkdown(component))
+  text = appendToSection(text, 'Related', renderRelatedMarkdown(component, componentsBySlug))
+  return text.endsWith('\n') ? text : `${text}\n`
+}
+
+export function computeArtifacts() {
+  const fragments = loadFragments()
+  const declarations = loadDeclarations()
+  const styles = classCorpus()
+  const sources = sourceCorpus()
+  const cssVariables = parseCssVariables(styles)
+  const examples = exampleFiles()
+
+  const errors = []
+  const fragmentSlugs = new Set()
+  for (const fragment of fragments) {
+    if (fragment.parseError !== null) {
+      errors.push(`${fragment.file}: ${fragment.parseError}`)
+      continue
+    }
+    const frontmatter = fragment.frontmatter
+    if (typeof frontmatter.slug === 'string') fragmentSlugs.add(frontmatter.slug)
+  }
+
+  const components = []
+  for (const fragment of fragments) {
+    if (fragment.parseError !== null) continue
+    const frontmatter = fragment.frontmatter
+    const slug = frontmatter.slug
+    const missingExampleFiles = examples.filter((file) => file.includes(`/examples/${slug}/`))
+    const fragmentErrors = validateFragment(frontmatter, fragment.body, {
+      interfaceExists: (name) => declarations.interfaces.has(name),
+      typeShapeExists: (name) =>
+        declarations.interfaces.has(name) || declarations.typeAliases.has(name),
+      fileExists: (relative) => existsSync(path.join(repoRoot, relative)),
+      relatedExists: (related) => fragmentSlugs.has(related),
+      propExists: (fm, propName) =>
+        (fm.parts ?? []).some((part) => {
+          const declaration = declarations.interfaces.get(part.props)
+          return declaration?.props.some((prop) => prop.name === propName) ?? false
+        }),
+    })
+    errors.push(...fragmentErrors.map((error) => `${fragment.file}: ${error}`))
+
+    if (missingExampleFiles.length === 0) {
+      errors.push(`${fragment.file}: no example files under docs/components/examples/${slug}/`)
+    }
+    for (const file of missingExampleFiles) {
+      const id = path.basename(file, '.tsx')
+      if (!(frontmatter.examples ?? []).some((example) => example.id === id)) {
+        errors.push(`${file}: example is not listed in ${fragment.file}`)
+      }
+      const source = readFileSync(path.join(repoRoot, file), 'utf8')
+      if (!source.includes(`data-testid="example-${slug}-${id}"`)) {
+        errors.push(`${file}: root must carry data-testid="example-${slug}-${id}"`)
+      }
+    }
+    for (const example of frontmatter.examples ?? []) {
+      const relative = `docs/components/examples/${slug}/${example.id}.tsx`
+      if (!existsSync(path.join(repoRoot, relative))) {
+        errors.push(`${fragment.file}: missing example ${relative}`)
+      }
+    }
+
+    const declaredValidator = (list, label, check) => {
+      for (const value of list ?? []) {
+        if (!check(value)) errors.push(`${fragment.file}: ${label} ${value} does not exist in the built package`)
+      }
+    }
+    declaredValidator(frontmatter.theming?.classes, 'class', (value) => styles.includes(value))
+    declaredValidator(frontmatter.theming?.dataAttributes, 'data attribute', (value) => sources.includes(value))
+    declaredValidator(frontmatter.theming?.cssVariables, 'CSS variable', (value) => cssVariables.has(value))
+
+    const parts = (frontmatter.parts ?? []).map((part) => {
+      const declaration = declarations.interfaces.get(part.props)
+      const props = (declaration?.props ?? []).map((prop) => {
+        const defaultValue = frontmatter.propDefaults?.[prop.name]
+        return {
+          name: prop.name,
+          type: prop.type,
+          optional: prop.optional,
+          ...(defaultValue === undefined ? {} : { default: defaultValue }),
+        }
+      })
+      return {
+        name: part.name,
+        propsType: part.props,
+        element: part.element,
+        nativeElement: declaration?.nativeElement ?? null,
+        nativeProps: nativePropsFor(declaration?.nativeElement),
+        props,
+      }
+    })
+
+    const typeShapes = []
+    for (const name of frontmatter.typeShapes ?? []) {
+      const declaration =
+        declarations.interfaces.get(name) ?? declarations.typeAliases.get(name)
+      if (declaration === undefined) {
+        errors.push(`${fragment.file}: type shape ${name} is not a public declaration`)
+        continue
+      }
+      typeShapes.push({
+        name,
+        declaration: declaration.declaration,
+        fields: typeShapeFields(declaration.declaration),
+      })
+    }
+
+    const merged = new Map()
+    for (const part of parts) {
+      for (const prop of part.props) {
+        if (!merged.has(prop.name)) merged.set(prop.name, prop)
+      }
+    }
+    const props = [...merged.values()]
+
+    let variants = literalUnionValues(props.find((prop) => prop.name === 'variant')?.type ?? '')
+    if (variants.length === 0) {
+      const aliasName = `${frontmatter.name.replace(/[^A-Za-z0-9]/g, '')}Variant`
+      variants = expandAliasText(aliasName, declarations) ?? []
+    }
+    let sizes = literalUnionValues(props.find((prop) => prop.name === 'size')?.type ?? '')
+    if (sizes.length === 0) {
+      const aliasName = `${frontmatter.name.replace(/[^A-Za-z0-9]/g, '')}Size`
+      sizes = expandAliasText(aliasName, declarations) ?? []
+    }
+
+    const packageName = frontmatter.package
+    const coreExports = new Set(Object.keys(readJson('packages/react/package.json').exports))
+    const dataGridExports = new Set(Object.keys(readJson('packages/data-grid/package.json').exports))
+    const derivedImportPath =
+      packageName === '@xui/data-grid'
+        ? dataGridExports.has(`./${slug}`)
+          ? `@xui/data-grid/${slug}`
+          : '@xui/data-grid'
+        : coreExports.has(`./${slug}`)
+          ? `@xui/react/${slug}`
+          : coreExports.has('.')
+            ? '@xui/react'
+            : null
+    if (derivedImportPath === null) {
+      errors.push(`${fragment.file}: cannot derive importPath from package exports`)
+      continue
+    }
+    if (frontmatter.importPath !== derivedImportPath) {
+      errors.push(
+        `${fragment.file}: importPath ${frontmatter.importPath} does not match exports (${derivedImportPath})`,
+      )
+    }
+    const imports =
+      packageName === '@xui/data-grid'
+        ? [derivedImportPath]
+        : sortStrings(['@xui/react', derivedImportPath])
+
+    components.push({
+      name: frontmatter.name,
+      slug,
+      category: frontmatter.category,
+      package: packageName,
+      importPath: derivedImportPath,
+      imports,
+      stability: frontmatter.stability,
+      since: frontmatter.since,
+      summary: frontmatter.summary,
+      parts,
+      props,
+      typeShapes,
+      variants,
+      sizes,
+      classes: sortStrings(frontmatter.theming?.classes ?? []),
+      dataAttributes: sortStrings(frontmatter.theming?.dataAttributes ?? []),
+      cssVariables: sortStrings(frontmatter.theming?.cssVariables ?? []),
+      keyboard: frontmatter.a11y?.keyboard ?? [],
+      a11yNotes: frontmatter.a11y?.notes ?? [],
+      examples: (frontmatter.examples ?? [])
+        .map((example) => {
+          const relative = `docs/components/examples/${slug}/${example.id}.tsx`
+          return {
+            id: example.id,
+            path: relative,
+            publishedPath: `docs/examples/${slug}/${example.id}.tsx`,
+            source: read(relative),
+          }
+        })
+        .sort((a, b) => a.id.localeCompare(b.id)),
+      related: sortStrings(frontmatter.related ?? []),
+      docs: `/components/${slug}/`,
+    })
+  }
+
+  components.sort((a, b) => {
+    const category = CATEGORY_ORDER.indexOf(a.category) - CATEGORY_ORDER.indexOf(b.category)
+    return category !== 0 ? category : a.name.localeCompare(b.name)
+  })
+
+  const corePackage = readJson('packages/react/package.json')
+  const dataGridPackage = readJson('packages/data-grid/package.json')
+  const subpaths = Object.keys(corePackage.exports)
+    .filter((key) => key.startsWith('./') && !key.endsWith('.css') && key !== './package.json')
+    .map((key) => key.slice(2))
+    .sort((a, b) => a.localeCompare(b))
+
+  const componentSlugs = new Set(components.map((component) => component.slug))
+  for (const subpath of subpaths) {
+    if (!componentSlugs.has(subpath)) errors.push(`packages/react exports ./${subpath} but no docs fragment exists`)
+  }
+  for (const component of components) {
+    if (component.package === '@xui/react' && !subpaths.includes(component.slug)) {
+      errors.push(`docs fragment ${component.slug} does not map to a public subpath`)
+    }
+    if (component.package !== '@xui/react' && component.package !== '@xui/data-grid') {
+      errors.push(`docs fragment ${component.slug} points at an unknown package ${component.package}`)
+    }
+  }
+
+  const manifestText = `${JSON.stringify(
+    {
+      schemaVersion: 1,
+      sourceHash: 'sha256:placeholder',
+      generatedBy: 'scripts/docs/build.mjs',
+      releaseStage: 'pre-1.0',
+      core: {
+        package: corePackage.name,
+        version: corePackage.version,
+        subpaths,
+      },
+      dataGrid: {
+        package: dataGridPackage.name,
+        version: dataGridPackage.version,
+        stability: 'beta',
+      },
+      themes: ['trading-dark', 'trading-light', 'company'],
+      densities: densities(),
+      tokens: parseThemeTokens(),
+      components,
+    },
+    null,
+    2,
+  )}\n`
+
+  const inputs = []
+  for (const fragment of fragments) inputs.push([fragment.file, fragment.text])
+  for (const file of examples) inputs.push([file, read(file)])
+  for (const file of [
+    ...walk(path.join(repoRoot, 'packages/react/dist')).filter((file) => file.endsWith('.d.ts')),
+    ...walk(path.join(repoRoot, 'packages/data-grid/dist')).filter((file) => file.endsWith('.d.ts')),
+  ]) {
+    inputs.push([posix(path.relative(repoRoot, file)), readFileSync(file, 'utf8')])
+  }
+  for (const file of [
+    'packages/react/dist/styles.css',
+    'packages/data-grid/dist/styles.css',
+    'packages/theme/src/tokens.css',
+    'packages/theme/src/trading-dark.css',
+    'packages/theme/src/trading-light.css',
+    'fixtures/company-theme/src/company-theme.css',
+    'packages/react/package.json',
+    'packages/data-grid/package.json',
+  ]) {
+    inputs.push([file, read(file)])
+  }
+  inputs.sort((a, b) => a[0].localeCompare(b[0]))
+  const hash = sourceHash(inputs)
+  const manifest = JSON.parse(manifestText)
+  manifest.sourceHash = hash
+  const manifestOutput = `${JSON.stringify(manifest, null, 2)}\n`
+
+  const llms = renderLlms(manifest)
+  const registry = renderRegistry(components, examples)
+  const llmsModule = `// Generated by scripts/docs/build.mjs. Do not edit.\nexport const llmsText = ${JSON.stringify(llms)}\n`
+  const routeModule = `// Generated by scripts/docs/build.mjs. Do not edit.\nexport const routes = ${JSON.stringify(
+    renderRoutes(components),
+    null,
+    2,
+  )}\n`
+
+  const engineHits = []
+  const declaredPropNames = components
+    .flatMap((component) => [
+      ...component.props.map((prop) => prop.name),
+      ...component.parts.flatMap((part) => part.props.map((prop) => prop.name)),
+    ])
+    .join('\n')
+  for (const name of CASE_INSENSITIVE_ENGINE_NAMES) {
+    if (new RegExp(`(^|[^A-Za-z0-9_])${name}([^A-Za-z0-9_]|$)`, 'm').test(declaredPropNames)) {
+      engineHits.push(name)
+    }
+  }
+  for (const hit of engineHits) errors.push(`manifest contains an engine prop name: ${hit}`)
+  if (manifestOutput.includes('#/components/')) errors.push('manifest uses hash routing')
+
+  const componentsBySlug = new Map(components.map((component) => [component.slug, component]))
+  const exampleSources = new Map(examples.map((file) => [file, read(file)]))
+  const expandedFiles = {}
+  for (const fragment of fragments) {
+    if (fragment.parseError !== null) continue
+    const slug = fragment.frontmatter.slug
+    const component = componentsBySlug.get(slug)
+    if (component === undefined) continue
+    expandedFiles[`apps/docs/public/docs/components/${slug}.md`] = renderExpandedFragment(
+      component,
+      fragment,
+      componentsBySlug,
+      exampleSources,
+    )
+  }
+
+  return {
+    errors: [...new Set(errors)].sort((a, b) => a.localeCompare(b)),
+    files: {
+      'apps/docs/public/components.json': manifestOutput,
+      'apps/docs/public/llms.txt': llms,
+      ...expandedFiles,
+      'apps/docs/src/generated/examples.tsx': registry,
+      'apps/docs/src/generated/manifest.json': manifestOutput,
+      'apps/docs/src/generated/llms.ts': llmsModule,
+      'apps/docs/src/generated/routes.ts': routeModule,
+    },
+    manifest,
+  }
+}
+
+function renderRoutes(components) {
+  const routes = ['/', '/components/']
+  for (const component of components) routes.push(`/components/${component.slug}/`)
+  routes.push('/guides/installation/', '/guides/theming/', '/guides/ai/', '/guides/data-grid/')
+  return routes
+}
+
+function renderRegistry(components) {
+  const imports = []
+  const entries = []
+  let index = 0
+  for (const component of components) {
+    for (const example of component.examples) {
+      index += 1
+      const name = `Example${index}`
+      imports.push(`import ${name} from '@xui/docs-examples/${component.slug}/${example.id}'`)
+      entries.push(`  '${component.slug}/${example.id}': ${name},`)
+    }
+  }
+  return `// Generated by scripts/docs/build.mjs. Do not edit.
+import type { ComponentType } from 'react'
+${imports.join('\n')}
+
+export const examples: Readonly<Record<string, ComponentType>> = {
+${entries.join('\n')}
+}
+
+export function getExample(slug: string, id: string): ComponentType | undefined {
+  return examples[\`\${slug}/\${id}\`]
+}
+`
+}
+
+function renderLlms(manifest) {
+  const core = manifest.core
+  const rows = manifest.components
+    .map(
+      (component) =>
+        `| ${component.name} | \`${component.importPath}\` | ${component.summary} | ${component.docs} |`,
+    )
+    .join('\n')
+  return `# XUI
+
+> XUI is a React component library for dense desktop interfaces. This file is generated from the built package and the component fragments.
+
+Generated by \`scripts/docs/build.mjs\`. Source hash: \`${manifest.sourceHash}\`.
+
+Release stage: \`${manifest.releaseStage}\`. The packages in this repository report \`0.0.0\`; treat the API as pre-1.0 and pin versions. The stable-looking \`since\` values in fragments describe the target 1.0 release line, not a published stable version.
+
+Core package: \`${core.package}\` ${core.version}. DataGrid: \`@xui/data-grid\` ${manifest.dataGrid.version} (beta).
+
+## Install
+
+\`\`\`bash
+pnpm add ${core.package} @xui/theme
+\`\`\`
+
+Add \`@xui/data-grid\` separately when you need the virtualized grid. It is a separate 0.x package.
+
+## CSS order
+
+Import the theme first, then Core styles, then DataGrid styles, then the optional Tailwind bridge:
+
+\`\`\`css
+@import "@xui/theme/trading-dark.css";
+@import "@xui/react/styles.css";
+@import "@xui/data-grid/styles.css";
+@import "@xui/tailwind";
+\`\`\`
+
+Tailwind is optional. Core has no Tailwind runtime requirement.
+
+## Theme and density
+
+Set \`data-xui-theme\` to \`trading-dark\`, \`trading-light\`, or an application theme. Set \`data-xui-density\` to \`compact\`, \`default\`, or \`comfortable\`. Both attributes are inherited, so they can scope a subtree.
+
+## Composition (render only)
+
+Components accept a \`render\` element when you need to change the rendered element or compose with a router link. There is no child-cloning composition prop.
+
+## State vocabulary
+
+\`open\`, \`value\`, \`checked\`, \`pressed\`, \`invalid\`, \`disabled\`, \`readOnly\`, and \`loading\` mean the same thing across components. Controlled props pair with \`onOpenChange\`, \`onValueChange\`, \`onCheckedChange\`, \`onPressedChange\`, or native \`onChange\`.
+
+## Server Components and compound namespaces
+
+Compound families are server-safe namespaces. Import the namespace from the package root, or a named part from its subpath:
+
+\`\`\`tsx
+import { Dialog } from '@xui/react'
+import { Dialog as DialogPart } from '@xui/react/dialog'
+\`\`\`
+
+Do not add a client directive to repair packaging. Only components that own browser state are Client Components.
+
+## DataGrid (separate 0.x package)
+
+DataGrid is not an advanced Table. It owns its scroll viewport, requires stable row identity through \`getRowId\`, uses a fixed row height, and is beta. Table is the semantic HTML table with no virtualization.
+
+## Components
+
+| name | import | summary | docs |
+| --- | --- | --- | --- |
+${rows}
+
+## Quick start examples
+
+Each block is the first tested example for that component. The expanded fragment adds every prop, native prop, type shape, and all example sources:
+
+${manifest.components
+  .map((component) => {
+    const example = component.examples[0]
+    const source = example === undefined ? '' : example.source.trimEnd()
+    return `### ${component.name}
+
+\`\`\`tsx
+${source}
+\`\`\`
+
+Fragment: [\`/docs/components/${component.slug}.md\`](/docs/components/${component.slug}.md)`
+  })
+  .join('\n\n')}
+
+## Common pitfalls
+
+- No child-cloning composition prop; use \`render\`.
+- No third-party engine props in public types; use XUI names such as \`side\`, \`distance\`, and \`align\`.
+- Core does not require Tailwind.
+- Import order is theme, Core styles, DataGrid styles, then the optional Tailwind bridge.
+- Compound namespaces are server-safe; only stateful leaves need a client boundary.
+- DataGrid is not Table.
+- There are no Workspace or docking APIs.
+- Layout persistence belongs to the application; XUI does not store layouts.
+- \`Field.Root required\` propagates the native \`required\` attribute to the control. If you render XUI validation with \`invalid\` and \`Field.Error\`, set \`noValidate\` on the form or the browser will block \`onSubmit\` before your handler runs.
+- In Field, \`invalid\` is the validation state you own, \`hasError\` tells the client composition that a \`Field.Error\` child exists, and \`Field.Error\` renders only when \`invalid\` is true.
+- When a Server Component composes children into Field, pass \`hasDescription\` and \`hasError\` explicitly; the client cannot inspect server-rendered children.
+- DataGrid selection modes are \`none\`, \`single\`, and \`multiple\`. Row identity always comes from \`getRowId\`; \`rowHeight\` is fixed in 0.x; realtime data is an application-owned store.
+- DataGrid keyboard: arrow keys move one cell, Home/End move within a row, Space toggles row selection when selection is enabled.
+- Floating overlays opened inside Dialog, Drawer, or AlertDialog portal into that modal's content; no extra portal container or theme wrapper is needed.
+
+## Machine-readable manifest
+
+- \`/components.json\` is the generated manifest with props, unions, classes, data attributes, CSS variables, and examples.
+- \`/docs/components/<slug>.md\` is the published Markdown fragment for each component.
+
+## Component fragments
+
+Each fragment is self-contained: frontmatter, rendered props tables, native props, type shapes, accessibility notes, theming hooks, and fenced example sources.
+
+${manifest.components
+  .map((component) => `- [${component.name}](/docs/components/${component.slug}.md)`)
+  .join('\n')}
+`
+}
+
+function writeOutputs(files) {
+  for (const [relative, content] of Object.entries(files)) {
+    const absolute = path.join(repoRoot, relative)
+    mkdirSync(path.dirname(absolute), { recursive: true })
+    writeFileSync(absolute, content, 'utf8')
+  }
+}
+
+function checkOutputs(files) {
+  const differences = []
+  for (const [relative, content] of Object.entries(files)) {
+    const absolute = path.join(repoRoot, relative)
+    const current = existsSync(absolute) ? readFileSync(absolute, 'utf8') : null
+    if (current !== content) differences.push({ relative, current, expected: content })
+  }
+  if (differences.length === 0) return true
+  for (const difference of differences) {
+    process.stderr.write(`\n--- ${difference.relative} (committed)\n+++ ${difference.relative} (generated)\n`)
+    if (difference.current === null) {
+      process.stderr.write('(missing committed artifact)\n')
+      continue
+    }
+    const currentLines = difference.current.split('\n')
+    const expectedLines = difference.expected.split('\n')
+    const length = Math.max(currentLines.length, expectedLines.length)
+    for (let index = 0; index < length; index += 1) {
+      if (currentLines[index] !== expectedLines[index]) {
+        process.stderr.write(`@@ line ${index + 1} @@\n`)
+        process.stderr.write(`- ${currentLines[index] ?? ''}\n`)
+        process.stderr.write(`+ ${expectedLines[index] ?? ''}\n`)
+        break
+      }
+    }
+  }
+  process.stderr.write(
+    '\nGenerated docs artifacts are stale. Run `pnpm docs:build` and commit the regenerated files.\n',
+  )
+  return false
+}
+
+const invokedDirectly = process.argv[1] !== undefined && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)
+
+if (invokedDirectly) {
+  const { errors, files } = computeArtifacts()
+  if (errors.length > 0) {
+    for (const error of errors) process.stderr.write(`docs: ${error}\n`)
+    process.exit(1)
+  }
+  if (process.argv.includes('--check')) {
+    if (!checkOutputs(files)) process.exit(1)
+    process.stdout.write('docs artifacts are up to date\n')
+  } else {
+    writeOutputs(files)
+    process.stdout.write(`wrote ${Object.keys(files).length} docs artifacts\n`)
+  }
+}

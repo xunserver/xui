@@ -1,0 +1,31 @@
+{
+  "name": "@xui/docs",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Private XUI documentation site. Not published.",
+  "scripts": {
+    "dev": "node ../../scripts/docs/build.mjs && vite --host 127.0.0.1 --port 4190 --strictPort",
+    "build": "node ../../scripts/docs/build.mjs && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr --emptyOutDir && node ../../scripts/docs/prerender.mjs",
+    "preview": "vite preview --host 127.0.0.1 --port 4190 --strictPort",
+    "typecheck": "tsc -p tsconfig.json --pretty false"
+  },
+  "dependencies": {
+    "@xui/data-grid": "workspace:*",
+    "@xui/react": "workspace:*",
+    "@xui/tailwind": "workspace:*",
+    "@xui/theme": "workspace:*",
+    "marked": "18.4.0",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "yaml": "2.9.1"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.7",
+    "@vitejs/plugin-react": "5.1.4",
+    "typescript": "5.9.2",
+    "vite": "7.1.12",
+    "@types/node": "22.20.3"
+  }
+}

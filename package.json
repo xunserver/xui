@@ -9,15 +9,21 @@
   },
   "scripts": {
     "build": "tsc -b --pretty false && node scripts/copy-css.mjs",
-    "typecheck": "tsc -b --pretty false",
+    "typecheck": "tsc -b --pretty false && pnpm --filter @xui/docs typecheck",
     "typecheck:consumer": "tsc -p tests/consumer/tsconfig.json --pretty false",
     "test": "vitest run",
-    "test:browser": "pnpm --filter \"./fixtures/**\" run build && playwright test",
+    "test:browser": "pnpm --filter \"./fixtures/**\" run build && pnpm docs:build && playwright test",
     "test:artifact": "vitest run tests/package-artifact",
+    "test:docs": "pnpm docs:build && vitest run tests/docs",
     "test:visual": "XUI_VISUAL_BASELINES=1 playwright test tests/browser/visual.spec.ts",
     "test:visual:update": "XUI_VISUAL_BASELINES=1 playwright test tests/browser/visual.spec.ts --update-snapshots",
     "pack:check": "pnpm build && pnpm --filter \"./packages/**\" exec npm pack --dry-run",
     "verify": "pnpm build && pnpm typecheck && pnpm test && pnpm typecheck:consumer && pnpm pack:check",
+    "docs:build": "pnpm build && pnpm --filter @xui/docs build",
+    "docs:check": "pnpm build && node scripts/docs/check.mjs",
+    "docs:dev": "pnpm --filter @xui/docs dev",
+    "docs:preview": "pnpm --filter @xui/docs preview",
+    "docs:visual:evidence": "playwright test tests/browser/docs-visual.spec.ts --project=docs",
     "changeset": "changeset",
     "bench:data-grid": "pnpm build && pnpm --filter @xui/data-grid bench",
     "bench:data-grid:check": "pnpm build && pnpm --filter @xui/data-grid bench:check"
@@ -35,6 +41,7 @@
     "react": "19.2.0",
     "react-dom": "19.2.0",
     "typescript": "5.9.2",
-    "vitest": "3.2.4"
+    "vitest": "3.2.4",
+    "yaml": "2.9.1"
   }
 }

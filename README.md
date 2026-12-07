@@ -50,6 +50,11 @@ Consumer fixtures live in `fixtures/`:
 - `company-theme` — replaces official theme CSS
 - `next-rsc` — Next.js 15 App Router server page
 
+## Documentation site
+
+Phase 12 adds a private, static documentation site at [`apps/docs`](apps/docs). It is never published to npm. Every public component has a Markdown fragment under `docs/components/`, a real compiled example under `docs/components/examples/`, and a generated entry in `apps/docs/public/components.json`; `llms.txt` carries the agent guide and minimal example per component.
+
+Fragments and examples are the source of truth. The manifest, props tables, type shapes, and static site are generated. See [`apps/docs/README.md`](apps/docs/README.md) for the build, check, preview, and evidence commands.
 
 ## Local Playwright isolation
 

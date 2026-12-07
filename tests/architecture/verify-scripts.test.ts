@@ -15,5 +15,6 @@ describe('verify scripts', () => {
     expect(pkg.scripts.verify).toBe(
       'pnpm build && pnpm typecheck && pnpm test && pnpm typecheck:consumer && pnpm pack:check',
     )
+    expect(pkg.scripts['test:docs']).toBe('pnpm docs:build && vitest run tests/docs')
   })
 })

@@ -68,13 +68,18 @@ apps/docs/dist/
 ├─ components.json                   # machine-readable manifest
 ├─ llms.txt                          # agent guide
 └─ docs/
-   ├─ components/<slug>.md           # the exact published fragments
+   ├─ components/<slug>.md           # expanded, self-contained fragments
    └─ examples/<slug>/<name>.tsx     # the exact example sources
 ```
 
 `llms.txt` links to `/components.json` and `/docs/components/<slug>.md`.
-The fragments are copied byte-for-byte from `docs/components/`; they are not
-re-rendered into a second format.
+The source fragments in `docs/components/` contain prose plus generated markers;
+`scripts/docs/build.mjs` expands those markers into rendered props tables,
+native props, type shapes, accessibility/theming lists, related links, and
+fenced example sources. The expanded files are committed under
+`apps/docs/public/docs/components/`, byte-compared by `pnpm docs:check`, and
+published at the artifact root. This keeps the human-authored fragment small
+while giving an AI agent a single file it can use without the site or a build.
 
 ### Content layout
 
@@ -193,8 +198,8 @@ manifest exists to prevent.
   has the required headings.
 - `tests/docs/artifact.test.ts`: after `pnpm docs:build`,
   `apps/docs/dist/components.json`, `apps/docs/dist/llms.txt`, and every
-  `apps/docs/dist/docs/components/<slug>.md` exist and match their sources; every
-  route has an `index.html`.
+  expanded `apps/docs/dist/docs/components/<slug>.md` exist and match the
+  committed generated files; every route has an `index.html`.
 - `tests/browser/docs.spec.ts`: built site loads, routes work, an interactive
   example runs, `components.json` and `llms.txt` are served; a
   `javaScriptEnabled: false` context sees the component name, props table, and

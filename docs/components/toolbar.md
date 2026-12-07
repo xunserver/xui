@@ -1,0 +1,82 @@
+---
+name: "Toolbar"
+slug: "toolbar"
+category: "desktop"
+package: "@xui/react"
+importPath: "@xui/react/toolbar"
+stability: "stable"
+since: "1.0.0-rc.0"
+summary: "Roving-focus toolbar for desktop action groups."
+parts:
+  - name: "Toolbar.Root"
+    props: "ToolbarRootProps"
+    element: "div"
+  - name: "Toolbar.Item"
+    props: "ToolbarItemProps"
+    element: "button"
+  - name: "Toolbar.Link"
+    props: "ToolbarLinkProps"
+    element: "a"
+  - name: "Toolbar.Separator"
+    props: "ToolbarSeparatorProps"
+    element: "div"
+examples:
+  - id: "basic"
+  - id: "states"
+propDefaults: {}
+a11y:
+  keyboard:
+    - "Arrow keys move a roving tab stop; Home and End jump to the ends."
+  notes:
+    - "Toolbar.Root requires an aria-label."
+theming:
+  classes:
+    - ".xui-toolbar"
+    - ".xui-toolbar-item"
+    - ".xui-toolbar-link"
+    - ".xui-toolbar-separator"
+  dataAttributes:
+    - "data-orientation"
+  cssVariables:
+    - "--toolbar-bg"
+    - "--toolbar-border"
+related:
+  - "panel"
+  - "resizable"
+---
+
+## Overview
+
+Toolbar groups desktop actions with one roving tab stop. It is designed for dense application chrome.
+
+## Usage
+
+```tsx
+import { Toolbar } from '@xui/react'
+
+<Toolbar.Root aria-label="Editor toolbar">
+  <Toolbar.Item>Bold</Toolbar.Item>
+</Toolbar.Root>
+```
+
+Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/toolbar`. Only components that own browser state need a client boundary.
+
+## Props
+
+<!-- generated:props -->
+
+## Accessibility
+
+Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
+
+## Theming
+
+Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
+
+## Examples
+
+<!-- generated:examples -->
+
+## Related
+
+Related components are listed on the component page.
