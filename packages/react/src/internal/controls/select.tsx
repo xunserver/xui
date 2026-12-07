@@ -10,6 +10,7 @@ import {
   type ReactNode,
 } from 'react'
 import { mergeRefs } from '../composition/merge-refs.js'
+import { ScopedPortalContent } from '../scoped-portal.js'
 import { usePortalContainer } from '../context/portal-container.js'
 import {
   PortalScopeAnchor,
@@ -129,12 +130,12 @@ export const SelectContent = forwardRef<HTMLDivElement, SelectContentProps>(
     const layer = useContext(SelectLayerContext)
     return (
       <EngineSelect.Portal container={container === undefined ? undefined : container}>
+        <ScopedPortalContent>
         <EngineSelect.Content
           {...props}
           onEscapeKeyDown={(event) => {
             if (layer !== null) claimEscape(layer, event)
           }}
-          {...portalScopeAttributes(scope)}
           ref={ref}
           position="popper"
           side={side}
@@ -147,6 +148,7 @@ export const SelectContent = forwardRef<HTMLDivElement, SelectContentProps>(
         >
           <EngineSelect.Viewport className="xui-select-viewport">{children}</EngineSelect.Viewport>
         </EngineSelect.Content>
+        </ScopedPortalContent>
       </EngineSelect.Portal>
     )
   },

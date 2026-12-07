@@ -1015,20 +1015,31 @@
 
   .xui-modal-portal-host {
     position: fixed;
-    inset: 0;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
     z-index: 60;
     pointer-events: none;
   }
 
   .xui-modal-portal-host .xui-popover-content,
-  .xui-modal-portal-host .xui-dropdown-menu-content,
-  .xui-modal-portal-host .xui-context-menu-content,
+  .xui-modal-portal-host .xui-menu-content,
+  .xui-modal-portal-host .xui-menu-sub-content,
   .xui-modal-portal-host .xui-tooltip-content,
   .xui-modal-portal-host .xui-select-content,
-  .xui-modal-portal-host .xui-combobox-content {
+  .xui-modal-portal-host .xui-combobox-content,
+  .xui-modal-portal-host .xui-dialog-overlay,
+  .xui-modal-portal-host .xui-drawer-overlay,
+  .xui-modal-portal-host .xui-alert-dialog-overlay {
     pointer-events: auto;
     min-height: 0;
     height: auto;
+    align-self: flex-start;
+  }
+
+  .xui-modal-portal-host .xui-select-content {
+    height: fit-content;
   }
 
   .xui-dialog-content {

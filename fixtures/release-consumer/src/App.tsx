@@ -19,6 +19,7 @@ const rows = [
 export function App() {
   const theme = new URLSearchParams(window.location.search).get('theme') ?? 'trading-dark'
   const [fruit, setFruit] = useState('apple')
+  const [shortFruit, setShortFruit] = useState('apple')
   return (
     <div data-xui-theme={theme} data-xui-density="compact" data-testid="release-root">
       <VisuallyHidden>Release consumer</VisuallyHidden>
@@ -45,6 +46,16 @@ export function App() {
         <Dialog.Trigger data-testid="release-dialog-trigger">Dialog</Dialog.Trigger>
         <Dialog.Content data-testid="release-dialog">
           <Dialog.Title>Choose fruit</Dialog.Title>
+          <Select.Root defaultValue="a">
+            <Select.Trigger data-testid="release-dialog-select" aria-label="Dialog choice">
+              <Select.Value />
+            </Select.Trigger>
+            <Select.Content data-testid="release-dialog-select-content">
+              <Select.Item value="a">Alpha</Select.Item>
+              <Select.Item value="b">Beta</Select.Item>
+            </Select.Content>
+          </Select.Root>
+          <output data-testid="release-dialog-select-value">a</output>
           <Combobox.Root value={fruit} onValueChange={setFruit}>
             <Combobox.Input aria-label="Fruit" />
             <Combobox.Content>
@@ -53,6 +64,29 @@ export function App() {
             </Combobox.Content>
           </Combobox.Root>
           <output data-testid="release-fruit">{fruit}</output>
+        </Dialog.Content>
+      </Dialog.Root>
+      <Dialog.Root>
+        <Dialog.Trigger data-testid="release-short-trigger">Short dialog</Dialog.Trigger>
+        <Dialog.Content data-testid="release-short-content">
+          <Dialog.Title>Short choice</Dialog.Title>
+          <Select.Root defaultValue="a">
+            <Select.Trigger data-testid="release-short-select" aria-label="Short choice">
+              <Select.Value />
+            </Select.Trigger>
+            <Select.Content data-testid="release-short-select-content">
+              <Select.Item value="a">Alpha</Select.Item>
+              <Select.Item value="b">Beta</Select.Item>
+            </Select.Content>
+          </Select.Root>
+          <Combobox.Root value={shortFruit} onValueChange={setShortFruit}>
+            <Combobox.Input aria-label="Short fruit" />
+            <Combobox.Content>
+              <Combobox.Item value="apple">Apple</Combobox.Item>
+              <Combobox.Item value="banana">Banana</Combobox.Item>
+            </Combobox.Content>
+          </Combobox.Root>
+          <output data-testid="release-short-fruit">{shortFruit}</output>
         </Dialog.Content>
       </Dialog.Root>
       <div style={{ height: 320 }}>

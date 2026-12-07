@@ -14,11 +14,11 @@
   --xui-accent: #2457d6;
 }
 
-body { margin: 0; font-family: system-ui, sans-serif; }
-
 [data-xui-theme] {
   background-color: var(--xui-background);
   color: var(--xui-foreground);
   min-height: 100vh;
   padding: 24px;
 }
+
+body { margin: 0; font-family: system-ui, sans-serif; }

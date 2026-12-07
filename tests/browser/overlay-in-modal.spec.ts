@@ -255,30 +255,94 @@ test('scrollable modal content keeps floating layers anchored and inside the vie
   await expect(content).toBeVisible()
 })
 
-for (const viewport of [
+const compactModals = [
+  { name: 'Dialog', trigger: 'mim-compact-trigger', content: 'mim-compact-content', prefix: 'mim-compact' },
+  { name: 'Drawer', trigger: 'mim-compact-drawer-trigger', content: 'mim-compact-drawer-content', prefix: 'mim-compact-drawer' },
+  { name: 'AlertDialog', trigger: 'mim-compact-alert-trigger', content: 'mim-compact-alert-content', prefix: 'mim-compact-alert' },
+] as const
+const compactViewports = [
   { width: 1280, height: 900 },
   { width: 1280, height: 720 },
   { width: 900, height: 600 },
-] as const) {
-  test(`compact dialog keeps combobox options clickable (${viewport.width}x${viewport.height})`, async ({
-    page,
-  }, testInfo) => {
-    test.skip(testInfo.project.name !== 'vite-react', 'runs on vite')
-    await page.setViewportSize(viewport)
-    await page.goto('/?probe=1')
-    await page.getByTestId('mim-compact-trigger').click()
-    const content = page.getByTestId('mim-compact-content')
-    await expect(content).toBeVisible()
-    await content.getByLabel('Compact fruit').click()
-    const option = page.getByRole('option', { name: 'Banana' })
-    await expect(option).toBeVisible()
-    const box = await option.boundingBox()
-    if (box === null) throw new Error('missing option box')
-    expect(box.x).toBeGreaterThanOrEqual(0)
-    expect(box.y).toBeGreaterThanOrEqual(0)
-    expect(box.x + box.width).toBeLessThanOrEqual(viewport.width)
-    expect(box.y + box.height).toBeLessThanOrEqual(viewport.height)
-    await option.click()
-    await expect(content.getByTestId('mim-compact-value')).toHaveText('banana')
-  })
+] as const
+
+function expectInViewport(box: { x: number; y: number; width: number; height: number } | null, viewport: { width: number; height: number }) {
+  if (box === null) throw new Error('missing floating box')
+  expect(box.x).toBeGreaterThanOrEqual(0)
+  expect(box.y).toBeGreaterThanOrEqual(0)
+  expect(box.x + box.width).toBeLessThanOrEqual(viewport.width)
+  expect(box.y + box.height).toBeLessThanOrEqual(viewport.height)
 }
+
+for (const modal of compactModals) {
+  for (const overlay of ['Select', 'Combobox', 'Popover', 'DropdownMenu', 'ContextMenu'] as const) {
+    test(`compact ${modal.name} ${overlay} stays in the viewport and accepts real clicks`, async ({
+      page,
+    }, testInfo) => {
+      test.skip(testInfo.project.name !== 'vite-react', 'runs on vite')
+      for (const viewport of compactViewports) {
+        await page.setViewportSize(viewport)
+        await page.goto('/?probe=1')
+        await page.getByTestId(modal.trigger).click()
+        const content = page.getByTestId(modal.content)
+        await expect(content).toBeVisible()
+        const prefix = modal.prefix
+        if (overlay === 'Select') {
+          await page.getByTestId(`${prefix}-select-trigger`).click()
+          const option = page.getByRole('option', { name: 'Beta' })
+          await expect(option).toBeVisible()
+          expectInViewport(await option.boundingBox(), viewport)
+          await option.click()
+          await expect(page.getByTestId(`${prefix}-select-value`)).toHaveText('b')
+        } else if (overlay === 'Combobox') {
+          await page.getByTestId(`${prefix}-combobox-input`).click()
+          const option = page.getByRole('option', { name: 'Banana' })
+          await expect(option).toBeVisible()
+          expectInViewport(await option.boundingBox(), viewport)
+          await option.click()
+          await expect(page.getByTestId(`${prefix}-combobox-value`)).toHaveText('banana')
+        } else if (overlay === 'Popover') {
+          await page.getByTestId(`${prefix}-popover-trigger`).click()
+          const floating = page.getByTestId(`${prefix}-popover-content`)
+          await expect(floating).toBeVisible()
+          expectInViewport(await floating.boundingBox(), viewport)
+          await page.keyboard.press('Escape')
+          await expect(floating).toHaveCount(0)
+        } else if (overlay === 'DropdownMenu') {
+          await page.getByTestId(`${prefix}-menu-trigger`).click()
+          const item = page.getByTestId(`${prefix}-menu-item`)
+          await expect(item).toBeVisible()
+          expectInViewport(await item.boundingBox(), viewport)
+          await item.click()
+          await expect(item).toHaveCount(0)
+        } else {
+          await page.getByTestId(`${prefix}-context-region`).click({ button: 'right' })
+          const item = page.getByTestId(`${prefix}-context-item`)
+          await expect(item).toBeVisible()
+          expectInViewport(await item.boundingBox(), viewport)
+          await item.click()
+          await expect(item).toHaveCount(0)
+        }
+        await expect(content).toBeVisible()
+        await page.keyboard.press('Escape')
+        await expect(content).toHaveCount(0)
+      }
+    })
+  }
+}
+
+test('a nested modal overlay intercepts pointer events over the outer modal', async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name !== 'vite-react', 'runs on vite')
+  await page.goto('/?probe=1')
+  await page.getByTestId('p5-three-dialog-trigger').click()
+  await page.getByTestId('p5-three-drawer-trigger').click()
+  const drawer = page.getByTestId('p5-three-drawer-content')
+  await expect(drawer).toBeVisible()
+  const button = page.getByTestId('p5-three-dialog-button')
+  const box = await button.boundingBox()
+  if (box === null) throw new Error('missing outer button')
+  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2)
+  await expect(page.getByTestId('p5-three-dialog-clicks')).toHaveText('0')
+})
