@@ -210,6 +210,12 @@ export function ComponentProbe() {
             onOpenChange={setComboboxOpen}
           >
             <Combobox.Input
+              disabled={
+                typeof window !== 'undefined' &&
+                new URLSearchParams(window.location.search).has('combobox-input-enabled')
+                  ? false
+                  : undefined
+              }
               data-testid="combobox-input"
               aria-label="Instrument"
               placeholder="Search instruments"

@@ -115,7 +115,7 @@ export const ComboboxInput = forwardRef<HTMLInputElement, ComboboxInputProps>(
     return (
       <EngineCombobox.Combobox
         {...(rest as unknown as EngineInputProps)}
-        disabled={rest.disabled ?? disabled}
+        {...((disabled || rest.disabled) ? { disabled: true } : {})}
         ref={mergedRef}
       />
     )

@@ -1,5 +1,6 @@
 @import "@xui/theme/tokens.css";
 @import "@xui/react/styles.css";
+@import "@xui/data-grid/styles.css";
 @import "./company-theme.css";
 
 [data-testid='theme-scope'],

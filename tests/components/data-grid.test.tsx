@@ -673,4 +673,14 @@ describe('DataGrid review regressions', () => {
     expect(getServerSnapshot).toHaveBeenCalled()
     expect(getSnapshot).not.toHaveBeenCalled()
   })
+  it('keeps row identity when the getRowId function identity changes', () => {
+    const view = renderGrid({ selectionMode: 'multiple', defaultState: { rowSelection: ['row-1'] } })
+    const row = view.container.querySelector('[data-row-id="row-1"]')
+    expect(row?.getAttribute('aria-selected')).toBe('true')
+    view.rerender({ selectionMode: 'multiple', defaultState: { rowSelection: ['row-1'] }, getRowId: (row: Row) => row.id })
+    expect(
+      view.container.querySelector('[data-row-id="row-1"]')?.getAttribute('aria-selected'),
+    ).toBe('true')
+  })
+
 })

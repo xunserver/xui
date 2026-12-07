@@ -255,6 +255,10 @@ resize/reorder, CSS containment, and server pagination are not part of the beta.
   native activation and do not select or activate the row; the grid keyboard
   handler only claims keys that originate on grid cells, not on nested
   interactive elements.
+- The grid has one tab stop: the viewport in an empty grid, or the roving body
+  cell. Header sort buttons and resize separators are `tabIndex={-1}`; focus a
+  header cell from the first body row with ArrowUp, move between header cells
+  with Left/Right, and enter its controls with ArrowDown/Enter/Space.
 - The column resize separator exposes `aria-valuenow`/`valuemin`/`valuemax`,
-  `aria-orientation`, and an accessible name; Left/Right adjust the width by
-  16px and clamp to the column limits.
+  `aria-orientation`, and an accessible name; the ARIA bounds are the resolved
+  column limits. Left/Right adjust the width by 16px and clamp.

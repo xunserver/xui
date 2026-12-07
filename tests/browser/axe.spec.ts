@@ -14,23 +14,23 @@ interface AxeScan {
  */
 const SCANS: AxeScan[] = [
   { project: 'vite-react', name: 'vite gallery', url: '/?probe=1' },
-  { project: 'no-tailwind', name: 'no-tailwind gallery', url: '/?probe=1' },
-  { project: 'company-theme', name: 'company gallery', url: '/?probe=1' },
+  { project: 'no-tailwind', name: 'no-tailwind gallery', url: '/?probe=1&datagrid=1' },
+  { project: 'company-theme', name: 'company gallery', url: '/?probe=1&datagrid=1' },
   { project: 'next-rsc', name: 'next-rsc server page', url: '/' },
   {
     project: 'visual-theme',
     name: 'visual-theme trading-dark/compact',
-    url: '/?probe=1&theme=trading-dark&density=compact',
+    url: '/?probe=1&datagrid=1&theme=trading-dark&density=compact',
   },
   {
     project: 'visual-theme',
     name: 'visual-theme trading-light/default',
-    url: '/?probe=1&theme=trading-light&density=default',
+    url: '/?probe=1&datagrid=1&theme=trading-light&density=default',
   },
   {
     project: 'visual-theme',
     name: 'visual-theme company/comfortable',
-    url: '/?probe=1&theme=company&density=comfortable',
+    url: '/?probe=1&datagrid=1&theme=company&density=comfortable',
   },
 ]
 

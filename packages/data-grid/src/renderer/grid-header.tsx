@@ -1,7 +1,12 @@
 'use client'
 
 import type { PointerEvent, ReactNode } from 'react'
-import type { ResolvedColumn, ResolvedColumns } from '../model/columns.js'
+import {
+  DEFAULT_MAX_COLUMN_WIDTH,
+  DEFAULT_MIN_COLUMN_WIDTH,
+  type ResolvedColumn,
+  type ResolvedColumns,
+} from '../model/columns.js'
 import type { DataGridSort } from '../types.js'
 import { gridCellStyle } from './cell-style.js'
 
@@ -60,6 +65,29 @@ export function GridHeader<T>(props: GridHeaderProps<T>): ReactNode {
             }
             className="xui-data-grid-header-cell"
             data-column-id={column.id}
+            tabIndex={-1}
+            onKeyDown={(event) => {
+              const cell = event.currentTarget
+              if (event.target !== cell) return
+              if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+                const sibling =
+                  event.key === 'ArrowRight' ? cell.nextElementSibling : cell.previousElementSibling
+                if (sibling instanceof HTMLElement) {
+                  event.preventDefault()
+                  sibling.focus()
+                }
+                return
+              }
+              if (event.key === 'ArrowDown' || event.key === 'Enter' || event.key === ' ') {
+                const control = cell.querySelector<HTMLElement>(
+                  '.xui-data-grid-sort, .xui-data-grid-resize-handle',
+                )
+                if (control !== null) {
+                  event.preventDefault()
+                  control.focus()
+                }
+              }
+            }}
             data-pinned={column.group === 'center' ? undefined : column.group}
             data-align={column.column.align}
             style={gridCellStyle(column)}
@@ -85,6 +113,7 @@ export function GridHeader<T>(props: GridHeaderProps<T>): ReactNode {
                 <button
                   type="button"
                   className="xui-data-grid-sort"
+                  tabIndex={-1}
                   onClick={(event) => onToggleSort(column.id, event.shiftKey)}
                 >
                   <span className="xui-data-grid-sort-label">{content}</span>
@@ -102,9 +131,9 @@ export function GridHeader<T>(props: GridHeaderProps<T>): ReactNode {
                 aria-orientation="vertical"
                 aria-label={`Resize ${column.id}`}
                 aria-valuenow={Math.round(column.size)}
-                aria-valuemin={column.column.minWidth ?? 80}
-                aria-valuemax={column.column.maxWidth ?? 800}
-                tabIndex={0}
+                aria-valuemin={column.column.minWidth ?? DEFAULT_MIN_COLUMN_WIDTH}
+                aria-valuemax={column.column.maxWidth ?? DEFAULT_MAX_COLUMN_WIDTH}
+                tabIndex={-1}
                 className="xui-data-grid-resize-handle"
                 onPointerDown={(event) => onResizeStart(event, column)}
                 onKeyDown={(event) => {

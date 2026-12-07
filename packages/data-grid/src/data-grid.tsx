@@ -587,6 +587,21 @@ function DataGridInner<T>(
         aria-colcount={resolved.visible.length}
         aria-multiselectable={selectionMode === 'multiple' ? true : undefined}
         onKeyDown={handleKeyDown}
+        onKeyDownCapture={(event) => {
+          if (event.key !== 'ArrowUp') return
+          const target = event.target
+          if (!(target instanceof HTMLElement)) return
+          const cell = target.closest<HTMLElement>('[role="gridcell"]')
+          if (cell === null || cell.dataset.rowId !== rowIds[0]) return
+          const headerCell = scrollRef.current?.querySelector<HTMLElement>(
+            `[role="columnheader"][data-column-id="${cell.dataset.columnId ?? ''}"]`,
+          )
+          if (headerCell !== null && headerCell !== undefined) {
+            event.preventDefault()
+            event.stopPropagation()
+            headerCell.focus()
+          }
+        }}
         onBlur={handleViewportBlur}
       >
         <GridHeader
@@ -599,7 +614,7 @@ function DataGridInner<T>(
         />
         {sortedRows.length === 0 ? (
           <div className="xui-data-grid-empty" role="row" aria-rowindex={2}>
-            <div role="gridcell" aria-colindex={1} tabIndex={0}>
+            <div role="gridcell" aria-colindex={1} tabIndex={-1}>
               {emptyMessage ?? 'No rows'}
             </div>
           </div>

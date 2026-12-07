@@ -3,6 +3,7 @@
 import {
   createContext,
   forwardRef,
+  useCallback,
   useContext,
   useMemo,
   type ComponentPropsWithoutRef,
@@ -20,11 +21,13 @@ import {
 import { EngineTooltip } from '../engine/adapter.js'
 import { ScopedPortalContent } from '../scoped-portal.js'
 import { useOpenState } from '../state/use-open-state.js'
+import { claimEscape, useEscapeLayer } from '../escape-stack.js'
 
 export type TooltipSide = 'top' | 'right' | 'bottom' | 'left'
 export type TooltipAlign = 'start' | 'center' | 'end'
 
 const TooltipOpenContext = createContext<boolean | undefined>(undefined)
+const TooltipLayerContext = createContext<symbol | null>(null)
 
 export interface TooltipOverlayProviderProps {
   delay?: number | undefined
@@ -64,15 +67,19 @@ export function TooltipOverlayRoot({
   children,
 }: TooltipOverlayRootProps) {
   const [resolvedOpen, setOpen] = useOpenState({ open, defaultOpen, onOpenChange })
+  const close = useCallback(() => setOpen(false), [setOpen])
+  const layer = useEscapeLayer(close, resolvedOpen)
   const [scope, capture] = usePortalScopeState()
   return (
     <PortalScopeProvider scope={scope} capture={capture}>
       <PortalScopeAnchor />
-      <TooltipOpenContext.Provider value={resolvedOpen}>
-        <EngineTooltip.Root open={resolvedOpen} onOpenChange={setOpen}>
-          {children}
-        </EngineTooltip.Root>
-      </TooltipOpenContext.Provider>
+      <TooltipLayerContext.Provider value={layer}>
+        <TooltipOpenContext.Provider value={resolvedOpen}>
+          <EngineTooltip.Root open={resolvedOpen} onOpenChange={setOpen}>
+            {children}
+          </EngineTooltip.Root>
+        </TooltipOpenContext.Provider>
+      </TooltipLayerContext.Provider>
     </PortalScopeProvider>
   )
 }
@@ -135,9 +142,13 @@ export const TooltipOverlayContent = forwardRef<HTMLDivElement, TooltipOverlayCo
     ref,
   ) {
     const open = useContext(TooltipOpenContext)
+    const layer = useContext(TooltipLayerContext)
     return (
       <EngineTooltip.Content
         {...props}
+        onEscapeKeyDown={(event) => {
+          if (layer !== null) claimEscape(layer, event)
+        }}
         ref={ref}
         side={placement}
         align={alignment}
