@@ -1,0 +1,100 @@
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      dist_tag:
+        description: npm dist-tag used for the Core packages
+        type: choice
+        options:
+          - rc
+          - latest
+        default: rc
+      dry_run:
+        description: Pass --dry-run to npm publish
+        type: boolean
+        default: true
+      publish_data_grid:
+        description: Also publish @xui/data-grid under the beta dist-tag
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: release
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    environment: npm-publish
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.25.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Install
+        run: pnpm install --frozen-lockfile
+      - name: Install Chromium
+        run: pnpm exec playwright install chromium --with-deps
+      - name: Verify
+        run: pnpm verify
+      - name: Browser tests
+        run: pnpm test:browser
+      - name: Visual regression
+        run: pnpm test:visual
+      - name: Check changeset prerelease state
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "${{ inputs.dist_tag }}" = "rc" ]; then
+            if [ ! -f .changeset/pre.json ]; then
+              echo "::error::dist_tag=rc requires prerelease mode. Run: pnpm changeset pre enter rc"
+              exit 1
+            fi
+          else
+            if [ -f .changeset/pre.json ]; then
+              echo "::error::dist_tag=latest requires stable mode. Run: pnpm changeset pre exit"
+              exit 1
+            fi
+          fi
+      - name: Version packages
+        run: pnpm changeset version
+      - name: Build
+        run: pnpm build
+      - name: Test packed artifacts
+        run: pnpm test:artifact
+      - name: Publish Core packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          DRY=""
+          if [ "${{ inputs.dry_run }}" = "true" ]; then DRY="--dry-run"; fi
+          for pkg in @xui/theme @xui/react @xui/tailwind; do
+            pnpm --filter "$pkg" exec npm publish $DRY --provenance --access public --tag "${{ inputs.dist_tag }}"
+          done
+      - name: Publish DataGrid beta
+        if: ${{ inputs.publish_data_grid }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          VERSION="$(node -p "require('./packages/data-grid/package.json').version")"
+          case "$VERSION" in
+            0.*) ;;
+            *)
+              echo "::error::@xui/data-grid must stay on 0.x, got $VERSION"
+              exit 1
+              ;;
+          esac
+          DRY=""
+          if [ "${{ inputs.dry_run }}" = "true" ]; then DRY="--dry-run"; fi
+          pnpm --filter "@xui/data-grid" exec npm publish $DRY --provenance --access public --tag beta

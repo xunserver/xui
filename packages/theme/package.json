@@ -9,6 +9,9 @@
     "directory": "packages/theme"
   },
   "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
   "sideEffects": ["**/*.css"],
   "exports": {
     "./tokens.css": "./src/tokens.css",
@@ -16,8 +19,9 @@
     "./trading-light.css": "./src/trading-light.css",
     "./package.json": "./package.json"
   },
-  "files": ["src", "README.md"],
+  "files": ["src", "README.md", "LICENSE"],
   "publishConfig": {
-    "access": "public"
+    "access": "public",
+    "provenance": true
   }
 }

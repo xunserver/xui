@@ -9,6 +9,9 @@
     "directory": "packages/data-grid"
   },
   "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
   "sideEffects": [
     "**/*.css"
   ],
@@ -26,7 +29,8 @@
     "LICENSE"
   ],
   "publishConfig": {
-    "access": "public"
+    "access": "public",
+    "provenance": true
   },
   "scripts": {
     "build": "tsc -b --pretty false",
