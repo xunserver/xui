@@ -61,6 +61,15 @@ async function openProbe(
   await page.setViewportSize({ width: 1280, height: 800 })
   const params = new URLSearchParams({ component, theme, density, state })
   await page.goto(`/?${params.toString()}`)
+  await page.addStyleTag({
+    content: `
+      html, body { font-family: sans-serif; }
+      :root, [data-xui-theme] {
+        --xui-font-sans: sans-serif;
+        --xui-font-mono: monospace;
+      }
+    `,
+  })
   await page
     .locator('[data-testid="phase5-probe"], [data-testid="phase6-probe"], [data-testid="phase7-probe"]')
     .first()
