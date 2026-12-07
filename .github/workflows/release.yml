@@ -1,0 +1,308 @@
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      dist_tag:
+        description: npm dist-tag used for the Core packages
+        type: choice
+        options:
+          - rc
+          - latest
+        default: rc
+      dry_run:
+        description: Pass --dry-run to npm publish
+        type: boolean
+        default: true
+      publish_core:
+        description: Publish @xui/theme, @xui/react, @xui/tailwind
+        type: boolean
+        default: true
+      publish_data_grid:
+        description: Publish @xui/data-grid (0.x, beta tag)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: release
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    environment: npm-publish
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4.3.0
+        with:
+          version: 11.25.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Install
+        run: pnpm install --frozen-lockfile
+      - name: Install Chromium
+        run: pnpm exec playwright install chromium --with-deps
+      - name: Validate publish selection
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "${{ inputs.publish_core }}" = "true" ] && [ "${{ inputs.publish_data_grid }}" = "true" ]; then
+            echo "::error::Publish Core and data-grid in separate runs: set exactly one of publish_core / publish_data_grid."
+            exit 1
+          fi
+          if [ "${{ inputs.publish_core }}" != "true" ] && [ "${{ inputs.publish_data_grid }}" != "true" ]; then
+            echo "::error::Select at least one of publish_core or publish_data_grid."
+            exit 1
+          fi
+      - name: Verify
+        run: pnpm verify
+      - name: Browser tests
+        run: pnpm test:browser
+      - name: Visual regression
+        run: pnpm test:visual
+      - name: Build
+        run: pnpm build
+      - name: Test packed artifacts
+        run: pnpm test:artifact
+      - name: Validate committed versions
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "${{ inputs.publish_core }}" = "true" ]; then
+            THEME="$(node -p "require('./packages/theme/package.json').version")"
+            REACT="$(node -p "require('./packages/react/package.json').version")"
+            TAILWIND="$(node -p "require('./packages/tailwind/package.json').version")"
+            if [ "$THEME" != "$REACT" ] || [ "$THEME" != "$TAILWIND" ]; then
+              echo "::error::Core package versions must match: @xui/theme=$THEME @xui/react=$REACT @xui/tailwind=$TAILWIND"
+              exit 1
+            fi
+            if [ "${{ inputs.dist_tag }}" = "rc" ]; then
+              if ! printf '%s' "$THEME" | grep -Eq '^1\.0\.0-rc\.[0-9]+$'; then
+                echo "::error::dist_tag=rc requires a committed 1.0.0-rc.<n> version, got $THEME"
+                exit 1
+              fi
+            elif [ "$THEME" != "1.0.0" ]; then
+              echo "::error::dist_tag=latest requires committed version 1.0.0, got $THEME"
+              exit 1
+            fi
+          fi
+          if [ "${{ inputs.publish_data_grid }}" = "true" ]; then
+            GRID="$(node -p "require('./packages/data-grid/package.json').version")"
+            case "$GRID" in
+              0.*) ;;
+              *)
+                echo "::error::@xui/data-grid must stay on 0.x, got $GRID"
+                exit 1
+                ;;
+            esac
+          fi
+      - name: Preflight registry check
+        shell: bash
+        run: |
+          set -euo pipefail
+          targets=()
+          if [ "${{ inputs.publish_core }}" = "true" ]; then
+            for dir in theme react tailwind; do
+              version="$(node -p "require('./packages/$dir/package.json').version")"
+              targets+=("@xui/$dir@$version")
+            done
+          fi
+          if [ "${{ inputs.publish_data_grid }}" = "true" ]; then
+            version="$(node -p "require('./packages/data-grid/package.json').version")"
+            targets+=("@xui/data-grid@$version")
+          fi
+
+          npm_error_code() {
+            node -e '
+              let s = "";
+              process.stdin.on("data", (d) => (s += d)).on("end", () => {
+                try {
+                  const j = JSON.parse(s);
+                  process.stdout.write(j.error?.code || "");
+                } catch {
+                  process.stdout.write("PARSE_ERROR");
+                }
+              });
+            '
+          }
+
+          for target in "${targets[@]}"; do
+            set +e
+            OUTPUT="$(npm view "$target" version --json 2>/dev/null)"
+            STATUS=$?
+            set -e
+
+            if [ "$STATUS" -eq 0 ]; then
+              if [ "${{ inputs.dry_run }}" = "true" ]; then
+                echo "::warning::$target is already published; continuing with dry-run verification."
+              else
+                echo "::error::$target is already published. See docs/release/RELEASE.md section 6 rollback and dist-tag steps before retrying."
+                exit 1
+              fi
+              continue
+            fi
+
+            CODE="$(printf '%s' "$OUTPUT" | npm_error_code)"
+            if [ "$CODE" != "E404" ]; then
+              echo "::error::Registry check failed for $target (code: $CODE); aborting before publish."
+              exit 1
+            fi
+          done
+
+          if [ "${{ inputs.publish_data_grid }}" = "true" ]; then
+            REACT_VERSION="$(node -p "require('./packages/react/package.json').version")"
+            set +e
+            DEP_OUTPUT="$(npm view "@xui/react@$REACT_VERSION" version --json 2>/dev/null)"
+            DEP_STATUS=$?
+            set -e
+
+            if [ "$DEP_STATUS" -ne 0 ]; then
+              DEP_CODE="$(printf '%s' "$DEP_OUTPUT" | npm_error_code)"
+              if [ "$DEP_CODE" = "E404" ]; then
+                echo "::error::@xui/react@$REACT_VERSION is not on npm. Publish Core first, then run data-grid in a separate release."
+              else
+                echo "::error::Registry check failed for @xui/react@$REACT_VERSION (code: $DEP_CODE); aborting before publish."
+              fi
+              exit 1
+            fi
+          fi
+
+          if [ "${{ inputs.publish_core }}" = "true" ]; then
+            CORE_VERSION="$(node -p "require('./packages/react/package.json').version")"
+            ERR="$(mktemp)"
+            set +e
+            TAGS="$(git ls-remote --tags origin "refs/tags/v$CORE_VERSION" 2>"$ERR")"
+            STATUS=$?
+            set -e
+            if [ "$STATUS" -ne 0 ]; then
+              echo "::error::Tag check failed for v$CORE_VERSION (git ls-remote exit $STATUS); aborting before publish."
+              cat "$ERR"
+              rm -f "$ERR"
+              exit 1
+            fi
+            rm -f "$ERR"
+            if [ -n "$TAGS" ]; then
+              if [ "${{ inputs.dry_run }}" = "true" ]; then
+                echo "::warning::Tag v$CORE_VERSION already exists; continuing with dry-run verification."
+              else
+                echo "::error::Tag v$CORE_VERSION already exists. See docs/release/RELEASE.md section 6 for manual recovery."
+                exit 1
+              fi
+            fi
+          fi
+
+          if [ "${{ inputs.publish_data_grid }}" = "true" ]; then
+            GRID_VERSION="$(node -p "require('./packages/data-grid/package.json').version")"
+            ERR="$(mktemp)"
+            set +e
+            TAGS="$(git ls-remote --tags origin "refs/tags/data-grid-v$GRID_VERSION" 2>"$ERR")"
+            STATUS=$?
+            set -e
+            if [ "$STATUS" -ne 0 ]; then
+              echo "::error::Tag check failed for data-grid-v$GRID_VERSION (git ls-remote exit $STATUS); aborting before publish."
+              cat "$ERR"
+              rm -f "$ERR"
+              exit 1
+            fi
+            rm -f "$ERR"
+            if [ -n "$TAGS" ]; then
+              if [ "${{ inputs.dry_run }}" = "true" ]; then
+                echo "::warning::Tag data-grid-v$GRID_VERSION already exists; continuing with dry-run verification."
+              else
+                echo "::error::Tag data-grid-v$GRID_VERSION already exists. See docs/release/RELEASE.md section 6 for manual recovery."
+                exit 1
+              fi
+            fi
+          fi
+      - name: Publish Core packages
+        if: ${{ inputs.publish_core }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          DRY=()
+          if [ "${{ inputs.dry_run }}" = "true" ]; then DRY=(--dry-run); fi
+          PACK_ROOT="$(mktemp -d)"
+
+          pack_and_publish() {
+            local pkg="$1" tag="$2"
+            local dir="${pkg#@xui/}"
+            local out="$PACK_ROOT/$dir"
+            mkdir -p "$out"
+            ( cd "packages/$dir" && pnpm pack --pack-destination "$out" >/dev/null )
+            local tgz
+            tgz="$(find "$out" -maxdepth 1 -name '*.tgz' -print -quit)"
+            if [ -z "$tgz" ]; then
+              echo "::error::pnpm pack produced no tarball for packages/$dir"
+              exit 1
+            fi
+            npm publish "$tgz" "${DRY[@]}" --provenance --access public --tag "$tag"
+          }
+
+          for pkg in @xui/theme @xui/react @xui/tailwind; do
+            pack_and_publish "$pkg" "${{ inputs.dist_tag }}"
+          done
+      - name: Publish DataGrid beta
+        if: ${{ inputs.publish_data_grid }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          DRY=()
+          if [ "${{ inputs.dry_run }}" = "true" ]; then DRY=(--dry-run); fi
+          PACK_ROOT="$(mktemp -d)"
+
+          pack_and_publish() {
+            local pkg="$1" tag="$2"
+            local dir="${pkg#@xui/}"
+            local out="$PACK_ROOT/$dir"
+            mkdir -p "$out"
+            ( cd "packages/$dir" && pnpm pack --pack-destination "$out" >/dev/null )
+            local tgz
+            tgz="$(find "$out" -maxdepth 1 -name '*.tgz' -print -quit)"
+            if [ -z "$tgz" ]; then
+              echo "::error::pnpm pack produced no tarball for packages/$dir"
+              exit 1
+            fi
+            npm publish "$tgz" "${DRY[@]}" --provenance --access public --tag "$tag"
+          }
+
+          pack_and_publish @xui/data-grid beta
+
+  tag:
+    name: tag
+    needs: release
+    if: success() && inputs.dry_run == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: ${{ github.sha }}
+      - name: Create Core release
+        if: ${{ inputs.publish_core }}
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          VERSION="$(node -p "require('./packages/react/package.json').version")"
+          gh release create "v$VERSION" --target "$GITHUB_SHA" --title "v$VERSION" --generate-notes
+      - name: Create DataGrid release
+        if: ${{ inputs.publish_data_grid }}
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          VERSION="$(node -p "require('./packages/data-grid/package.json').version")"
+          gh release create "data-grid-v$VERSION" --target "$GITHUB_SHA" --title "data-grid v$VERSION" --generate-notes

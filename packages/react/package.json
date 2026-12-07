@@ -9,6 +9,9 @@
     "directory": "packages/react"
   },
   "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
   "sideEffects": [
     "**/*.css"
   ],
@@ -198,10 +201,12 @@
   },
   "files": [
     "dist",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
   "publishConfig": {
-    "access": "public"
+    "access": "public",
+    "provenance": true
   },
   "scripts": {
     "build": "tsc -b --pretty false",
