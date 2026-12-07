@@ -1,0 +1,1859 @@
+{
+  "schemaVersion": 1,
+  "interfaces": {
+    "AccordionContentProps": {
+      "keys": [],
+      "optional": [],
+      "unions": {}
+    },
+    "AccordionHeaderProps": {
+      "keys": [],
+      "optional": [],
+      "unions": {}
+    },
+    "AccordionIndicatorProps": {
+      "keys": [],
+      "optional": [],
+      "unions": {}
+    },
+    "AccordionItemProps": {
+      "keys": [
+        "disabled",
+        "value"
+      ],
+      "optional": [
+        "disabled"
+      ],
+      "unions": {}
+    },
+    "AccordionMultipleRootProps": {
+      "keys": [
+        "children",
+        "className",
+        "defaultValue",
+        "disabled",
+        "onValueChange",
+        "orientation",
+        "selectionMode",
+        "value"
+      ],
+      "optional": [
+        "children",
+        "className",
+        "defaultValue",
+        "disabled",
+        "onValueChange",
+        "orientation",
+        "value"
+      ],
+      "unions": {
+        "orientation": [
+          "horizontal",
+          "vertical"
+        ]
+      }
+    },
+    "AccordionSingleRootProps": {
+      "keys": [
+        "allowCollapse",
+        "children",
+        "className",
+        "defaultValue",
+        "disabled",
+        "onValueChange",
+        "orientation",
+        "selectionMode",
+        "value"
+      ],
+      "optional": [
+        "allowCollapse",
+        "children",
+        "className",
+        "defaultValue",
+        "disabled",
+        "onValueChange",
+        "orientation",
+        "value"
+      ],
+      "unions": {
+        "orientation": [
+          "horizontal",
+          "vertical"
+        ]
+      }
+    },
+    "AccordionTriggerProps": {
+      "keys": [
+        "render"
+      ],
+      "optional": [
+        "render"
+      ],
+      "unions": {}
+    },
+    "AlertActionProps": {
+      "keys": [],
+      "optional": [],
+      "unions": {}
+    },
+    "AlertDescriptionProps": {
+      "keys": [],
+      "optional": [],
+      "unions": {}
+    },
+    "AlertDialogActionProps": {
+      "keys": [
+        "render"
+      ],
+      "optional": [
+        "render"
+      ],
+      "unions": {}
+    },
+    "AlertDialogBodyProps": {
+      "keys": [],
+      "optional": [],
+      "unions": {}
+    },
+    "AlertDialogCancelProps": {
+      "keys": [
+        "render"
+      ],
+      "optional": [
+        "render"
+      ],
+      "unions": {}
+    },
+    "AlertDialogContentProps": {
+      "keys": [
+        "onDismiss"
+      ],
+      "optional": [
+        "onDismiss"
+      ],
+      "unions": {}
+    },
+    "AlertDialogDescriptionProps": {
+      "keys": [],
+      "optional": [],
+      "unions": {}
+    },
+    "AlertDialogFooterProps": {
+      "keys": [],
+      "optional": [],
+      "unions": {}
+    },
+    "AlertDialogHeaderProps": {
+      "keys": [],
+      "optional": [],
+      "unions": {}
+    },
+    "AlertDialogRootProps": {
+      "keys": [
+        "children",
+        "defaultOpen",
+        "onOpenChange",
+        "open"
+      ],
+      "optional": [
+        "children",
+        "defaultOpen",
+        "onOpenChange",
+        "open"
+      ],
+      "unions": {}
+    },
+    "AlertDialogTitleProps": {
+      "keys": [],
+      "optional": [],
+      "unions": {}
+    },
+    "AlertDialogTriggerProps": {
+      "keys": [
+        "render"
+      ],
+      "optional": [
+        "render"
+      ],
+      "unions": {}
+    },
+    "AlertRootProps": {
+      "keys": [
+        "tone"
+      ],
+      "optional": [
+        "tone"
+      ],
+      "unions": {
+        "tone": [
+          "neutral",
+          "info",
+          "success",
+          "warning",
+          "danger"
+        ]
+      }
+    },
+    "AlertTitleProps": {
+      "keys": [],
+      "optional": [],
+      "unions": {}
+    },
+    "AvatarProps": {
+      "keys": [
+        "alt",
+        "name",
+        "onError",
+        "shape",
+        "size",
+        "src"
+      ],
+      "optional": [
+        "alt",
+        "name",
+        "onError",
+        "shape",
+        "size",
+        "src"
+      ],
+      "unions": {
+        "shape": [
+          "circle",
+          "square"
+        ],
+        "size": [
+          "sm",
+          "md",
+          "lg"
+        ]
+      }
+    },
+    "BadgeProps": {
+      "keys": [
+        "tone"
+      ],
+      "optional": [
+        "tone"
+      ],
+      "unions": {
+        "tone": [
+          "neutral",
+          "primary",
+          "success",
+          "warning",
+          "danger"
+        ]
+      }
+    },
+    "BreadcrumbItemProps": {
+      "keys": [],
+      "optional": [],
+      "unions": {}
+    },
+    "BreadcrumbLinkProps": {
+      "keys": [
+        "render"
+      ],
+      "optional": [
+        "render"
+      ],
+      "unions": {}
+    },
+    "BreadcrumbListProps": {
+      "keys": [],
+      "optional": [],
+      "unions": {}
+    },
+    "BreadcrumbPageProps": {
+      "keys": [],
+      "optional": [],
+      "unions": {}
+    },
+    "BreadcrumbRootProps": {
+      "keys": [
+        "'aria-label'"
+      ],
+      "optional": [
+        "'aria-label'"
+      ],
+      "unions": {}
+    },
+    "BreadcrumbSeparatorProps": {
+      "keys": [
+        "children"
+      ],
+      "optional": [
+        "children"
+      ],
+      "unions": {}
+    },
+    "ButtonGroupProps": {
+      "keys": [
+        "orientation"
+      ],
+      "optional": [
+        "orientation"
+      ],
+      "unions": {
+        "orientation": [
+          "horizontal",
+          "vertical"
+        ]
+      }
+    },
+    "ButtonProps": {
+      "keys": [
+        "'data-loading'",
+        "loading",
+        "render",
+        "size",
+        "variant"
+      ],
+      "optional": [
+        "'data-loading'",
+        "loading",
+        "render",
+        "size",
+        "variant"
+      ],
+      "unions": {
+        "size": [
+          "xs",
+          "sm",
+          "md",
+          "lg"
+        ],
+        "variant": [
+          "primary",
+          "secondary",
+          "outline",
+          "ghost",
+          "danger"
+        ]
+      }
+    },
+    "CardContentProps": {
+      "keys": [],
+      "optional": [],
+      "unions": {}
+    },
+    "CardDescriptionProps": {
+      "keys": [],
+      "optional": [],
+      "unions": {}
+    },
+    "CardFooterProps": {
+      "keys": [],
+      "optional": [],
+      "unions": {}
+    },
+    "CardHeaderProps": {
+      "keys": [],
+      "optional": [],
+      "unions": {}
+    },
+    "CardRootProps": {
+      "keys": [],
+      "optional": [],
+      "unions": {}
+    },
+    "CardTitleProps": {
+      "keys": [],
+      "optional": [],
+      "unions": {}
+    },
+    "CheckboxProps": {
+      "keys": [
+        "checked",
+        "defaultChecked",
+        "form",
+        "name",
+        "onCheckedChange",
+        "required",
+        "value"
+      ],
+      "optional": [
+        "checked",
+        "defaultChecked",
+        "form",
+        "name",
+        "onCheckedChange",
+        "required",
+        "value"
+      ],
+      "unions": {}
+    },
+    "CollapsibleContentProps": {
+      "keys": [
+        "keepMounted"
+      ],
+      "optional": [
+        "keepMounted"
+      ],
+      "unions": {}
+    },
+    "CollapsibleIndicatorProps": {
+      "keys": [],
+      "optional": [],
+      "unions": {}
+    },
+    "CollapsibleRootProps": {
+      "keys": [
+        "children",
+        "className",
+        "defaultOpen",
+        "disabled",
+        "onOpenChange",
+        "open"
+      ],
+      "optional": [
+        "children",
+        "className",
+        "defaultOpen",
+        "disabled",
+        "onOpenChange",
+        "open"
+      ],
+      "unions": {}
+    },
+    "CollapsibleTriggerProps": {
+      "keys": [
+        "render"
+      ],
+      "optional": [
+        "render"
+      ],
+      "unions": {}
+    },
+    "ComboboxContentProps": {
+      "keys": [],
+      "optional": [],
+      "unions": {}
+    },
+    "ComboboxInputProps": {
+      "keys": [],
+      "optional": [],
+      "unions": {}
+    },
+    "ComboboxItemProps": {
+      "keys": [
+        "value"
+      ],
+      "optional": [],
+      "unions": {}
+    },
+    "ComboboxRootProps": {
+      "keys": [
+        "children",
+        "defaultInputValue",
+        "defaultOpen",
+        "defaultValue",
+        "disabled",
+        "form",
+        "inputValue",
+        "name",
+        "onInputValueChange",
+        "onOpenChange",
+        "onValueChange",
+        "open",
+        "value"
+      ],
+      "optional": [
+        "children",
+        "defaultInputValue",
+        "defaultOpen",
+        "defaultValue",
+        "disabled",
+        "form",
+        "inputValue",
+        "name",
+        "onInputValueChange",
+        "onOpenChange",
+        "onValueChange",
+        "open",
+        "value"
+      ],
+      "unions": {}
+    },
+    "ContextMenuCheckboxItemProps": {
+      "keys": [
+        "checked",
+        "defaultChecked",
+        "disabled",
+        "onCheckedChange",
+        "typeaheadText"
+      ],
+      "optional": [
+        "checked",
+        "defaultChecked",
+        "disabled",
+        "onCheckedChange",
+        "typeaheadText"
+      ],
+      "unions": {}
+    },
+    "ContextMenuContentProps": {
+      "keys": [
+        "onDismiss"
+      ],
+      "optional": [
+        "onDismiss"
+      ],
+      "unions": {}
+    },
+    "ContextMenuGroupProps": {
+      "keys": [],
+      "optional": [],
+      "unions": {}
+    },
+    "ContextMenuItemProps": {
+      "keys": [
+        "closeOnSelect",
+        "disabled",
+        "onActivate",
+        "render",
+        "typeaheadText"
+      ],
+      "optional": [
+        "closeOnSelect",
+        "disabled",
+        "onActivate",
+        "render",
+        "typeaheadText"
+      ],
+      "unions": {}
+    },
+    "ContextMenuLabelProps": {
+      "keys": [],
+      "optional": [],
+      "unions": {}
+    },
+    "ContextMenuRadioGroupProps": {
+      "keys": [
+        "defaultValue",
+        "onValueChange",
+        "value",
+        "wrapFocus"
+      ],
+      "optional": [
+        "defaultValue",
+        "onValueChange",
+        "value",
+        "wrapFocus"
+      ],
+      "unions": {}
+    },
+    "ContextMenuRadioItemProps": {
+      "keys": [
+        "disabled",
+        "typeaheadText",
+        "value"
+      ],
+      "optional": [
+        "disabled",
+        "typeaheadText"
+      ],
+      "unions": {}
+    },
+    "ContextMenuRootProps": {
+      "keys": [
+        "children",
+        "defaultOpen",
+        "onOpenChange",
+        "open"
+      ],
+      "optional": [
+        "children",
+        "defaultOpen",
+        "onOpenChange",
+        "open"
+      ],
+      "unions": {}
+    },
+    "ContextMenuSeparatorProps": {
+      "keys": [],
+      "optional": [],
+      "unions": {}
+    },
+    "ContextMenuSubContentProps": {
+      "keys": [
+        "align",
+        "alignmentOffset",
+        "distance",
+        "keepInView",
+        "viewportPadding"
+      ],
+      "optional": [
+        "align",
+        "alignmentOffset",
+        "distance",
+        "keepInView",
+        "viewportPadding"
+      ],
+      "unions": {
+        "align": [
+          "start",
+          "end"
+        ]
+      }
+    },
+    "ContextMenuSubProps": {
+      "keys": [
+        "children"
+      ],
+      "optional": [
+        "children"
+      ],
+      "unions": {}
+    },
+    "ContextMenuSubTriggerProps": {
+      "keys": [
+        "disabled",
+        "render",
+        "typeaheadText"
+      ],
+      "optional": [
+        "disabled",
+        "render",
+        "typeaheadText"
+      ],
+      "unions": {}
+    },
+    "ContextMenuTriggerProps": {
+      "keys": [
+        "disabled"
+      ],
+      "optional": [
+        "disabled"
+      ],
+      "unions": {}
+    },
+    "DataGridProps": {
+      "keys": [
+        "'aria-describedby'",
+        "'aria-label'",
+        "'aria-labelledby'",
+        "'data-testid'",
+        "active",
+        "className",
+        "columns",
+        "defaultState",
+        "emptyMessage",
+        "getRowId",
+        "getRowLabel",
+        "height",
+        "id",
+        "manualSorting",
+        "onRowActivate",
+        "onStateChange",
+        "overscan",
+        "realtime",
+        "rowHeight",
+        "rows",
+        "selectionMode",
+        "state",
+        "style"
+      ],
+      "optional": [
+        "'aria-describedby'",
+        "'aria-label'",
+        "'aria-labelledby'",
+        "'data-testid'",
+        "active",
+        "className",
+        "defaultState",
+        "emptyMessage",
+        "getRowLabel",
+        "height",
+        "id",
+        "manualSorting",
+        "onRowActivate",
+        "onStateChange",
+        "overscan",
+        "realtime",
+        "rowHeight",
+        "selectionMode",
+        "state",
+        "style"
+      ],
+      "unions": {
+        "selectionMode": [
+          "none",
+          "single",
+          "multiple"
+        ]
+      }
+    },
+    "DescriptionListDescriptionProps": {
+      "keys": [],
+      "optional": [],
+      "unions": {}
+    },
+    "DescriptionListRootProps": {
+      "keys": [],
+      "optional": [],
+      "unions": {}
+    },
+    "DescriptionListTermProps": {
+      "keys": [],
+      "optional": [],
+      "unions": {}
+    },
+    "DialogBodyProps": {
+      "keys": [],
+      "optional": [],
+      "unions": {}
+    },
+    "DialogCloseProps": {
+      "keys": [],
+      "optional": [],
+      "unions": {}
+    },
+    "DialogContentProps": {
+      "keys": [],
+      "optional": [],
+      "unions": {}
+    },
+    "DialogDescriptionProps": {
+      "keys": [],
+      "optional": [],
+      "unions": {}
+    },
+    "DialogFooterProps": {
+      "keys": [],
+      "optional": [],
+      "unions": {}
+    },
+    "DialogHeaderProps": {
+      "keys": [],
+      "optional": [],
+      "unions": {}
+    },
+    "DialogRootProps": {
+      "keys": [
+        "children",
+        "defaultOpen",
+        "onOpenChange",
+        "open"
+      ],
+      "optional": [
+        "children",
+        "defaultOpen",
+        "onOpenChange",
+        "open"
+      ],
+      "unions": {}
+    },
+    "DialogTitleProps": {
+      "keys": [],
+      "optional": [],
+      "unions": {}
+    },
+    "DialogTriggerProps": {
+      "keys": [],
+      "optional": [],
+      "unions": {}
+    },
+    "DrawerBodyProps": {
+      "keys": [],
+      "optional": [],
+      "unions": {}
+    },
+    "DrawerCloseProps": {
+      "keys": [],
+      "optional": [],
+      "unions": {}
+    },
+    "DrawerContentProps": {
+      "keys": [
+        "onDismiss",
+        "side"
+      ],
+      "optional": [
+        "onDismiss",
+        "side"
+      ],
+      "unions": {
+        "side": [
+          "top",
+          "right",
+          "bottom",
+          "left"
+        ]
+      }
+    },
+    "DrawerDescriptionProps": {
+      "keys": [],
+      "optional": [],
+      "unions": {}
+    },
+    "DrawerFooterProps": {
+      "keys": [],
+      "optional": [],
+      "unions": {}
+    },
+    "DrawerHeaderProps": {
+      "keys": [],
+      "optional": [],
+      "unions": {}
+    },
+    "DrawerRootProps": {
+      "keys": [
+        "children",
+        "defaultOpen",
+        "onOpenChange",
+        "open"
+      ],
+      "optional": [
+        "children",
+        "defaultOpen",
+        "onOpenChange",
+        "open"
+      ],
+      "unions": {}
+    },
+    "DrawerTitleProps": {
+      "keys": [],
+      "optional": [],
+      "unions": {}
+    },
+    "DrawerTriggerProps": {
+      "keys": [
+        "render"
+      ],
+      "optional": [
+        "render"
+      ],
+      "unions": {}
+    },
+    "DropdownMenuCheckboxItemProps": {
+      "keys": [
+        "checked",
+        "defaultChecked",
+        "disabled",
+        "onCheckedChange",
+        "typeaheadText"
+      ],
+      "optional": [
+        "checked",
+        "defaultChecked",
+        "disabled",
+        "onCheckedChange",
+        "typeaheadText"
+      ],
+      "unions": {}
+    },
+    "DropdownMenuContentProps": {
+      "keys": [
+        "align",
+        "alignmentOffset",
+        "distance",
+        "keepInView",
+        "onDismiss",
+        "side",
+        "viewportPadding"
+      ],
+      "optional": [
+        "align",
+        "alignmentOffset",
+        "distance",
+        "keepInView",
+        "onDismiss",
+        "side",
+        "viewportPadding"
+      ],
+      "unions": {
+        "align": [
+          "start",
+          "center",
+          "end"
+        ],
+        "side": [
+          "top",
+          "right",
+          "bottom",
+          "left"
+        ]
+      }
+    },
+    "DropdownMenuGroupProps": {
+      "keys": [],
+      "optional": [],
+      "unions": {}
+    },
+    "DropdownMenuItemProps": {
+      "keys": [
+        "closeOnSelect",
+        "disabled",
+        "onActivate",
+        "render",
+        "typeaheadText"
+      ],
+      "optional": [
+        "closeOnSelect",
+        "disabled",
+        "onActivate",
+        "render",
+        "typeaheadText"
+      ],
+      "unions": {}
+    },
+    "DropdownMenuLabelProps": {
+      "keys": [],
+      "optional": [],
+      "unions": {}
+    },
+    "DropdownMenuRadioGroupProps": {
+      "keys": [
+        "defaultValue",
+        "onValueChange",
+        "value",
+        "wrapFocus"
+      ],
+      "optional": [
+        "defaultValue",
+        "onValueChange",
+        "value",
+        "wrapFocus"
+      ],
+      "unions": {}
+    },
+    "DropdownMenuRadioItemProps": {
+      "keys": [
+        "disabled",
+        "typeaheadText",
+        "value"
+      ],
+      "optional": [
+        "disabled",
+        "typeaheadText"
+      ],
+      "unions": {}
+    },
+    "DropdownMenuRootProps": {
+      "keys": [
+        "children",
+        "defaultOpen",
+        "onOpenChange",
+        "open"
+      ],
+      "optional": [
+        "children",
+        "defaultOpen",
+        "onOpenChange",
+        "open"
+      ],
+      "unions": {}
+    },
+    "DropdownMenuSeparatorProps": {
+      "keys": [],
+      "optional": [],
+      "unions": {}
+    },
+    "DropdownMenuSubContentProps": {
+      "keys": [
+        "align",
+        "alignmentOffset",
+        "distance",
+        "keepInView",
+        "onDismiss",
+        "viewportPadding"
+      ],
+      "optional": [
+        "align",
+        "alignmentOffset",
+        "distance",
+        "keepInView",
+        "onDismiss",
+        "viewportPadding"
+      ],
+      "unions": {
+        "align": [
+          "start",
+          "end"
+        ]
+      }
+    },
+    "DropdownMenuSubProps": {
+      "keys": [
+        "children"
+      ],
+      "optional": [
+        "children"
+      ],
+      "unions": {}
+    },
+    "DropdownMenuSubTriggerProps": {
+      "keys": [
+        "disabled",
+        "render",
+        "typeaheadText"
+      ],
+      "optional": [
+        "disabled",
+        "render",
+        "typeaheadText"
+      ],
+      "unions": {}
+    },
+    "DropdownMenuTriggerProps": {
+      "keys": [
+        "render"
+      ],
+      "optional": [
+        "render"
+      ],
+      "unions": {}
+    },
+    "EmptyStateActionsProps": {
+      "keys": [],
+      "optional": [],
+      "unions": {}
+    },
+    "EmptyStateDescriptionProps": {
+      "keys": [],
+      "optional": [],
+      "unions": {}
+    },
+    "EmptyStateRootProps": {
+      "keys": [],
+      "optional": [],
+      "unions": {}
+    },
+    "EmptyStateTitleProps": {
+      "keys": [],
+      "optional": [],
+      "unions": {}
+    },
+    "FieldDescriptionProps": {
+      "keys": [],
+      "optional": [],
+      "unions": {}
+    },
+    "FieldErrorProps": {
+      "keys": [],
+      "optional": [],
+      "unions": {}
+    },
+    "FieldLabelProps": {
+      "keys": [],
+      "optional": [],
+      "unions": {}
+    },
+    "FieldRootProps": {
+      "keys": [
+        "controlId",
+        "disabled",
+        "group",
+        "hasDescription",
+        "hasError",
+        "invalid",
+        "required"
+      ],
+      "optional": [
+        "controlId",
+        "disabled",
+        "group",
+        "hasDescription",
+        "hasError",
+        "invalid",
+        "required"
+      ],
+      "unions": {}
+    },
+    "GridCellProps": {
+      "keys": [
+        "column",
+        "columnIndex",
+        "focused",
+        "onFocus",
+        "realtimeColumnIds",
+        "row",
+        "rowId",
+        "rowIndex",
+        "scheduler",
+        "tabbable"
+      ],
+      "optional": [],
+      "unions": {}
+    },
+    "GridHeaderProps": {
+      "keys": [
+        "columns",
+        "onReorder",
+        "onResizeKey",
+        "onResizeStart",
+        "onToggleSort",
+        "sorting"
+      ],
+      "optional": [],
+      "unions": {}
+    },
+    "GridRowProps": {
+      "keys": [
+        "columns",
+        "focusedColumnId",
+        "focusedRowId",
+        "getRowLabel",
+        "onFocusCell",
+        "onSelectRow",
+        "realtimeColumnIds",
+        "row",
+        "rowHeight",
+        "rowId",
+        "rowIndex",
+        "scheduler",
+        "selected",
+        "selectionEnabled",
+        "start",
+        "tabStopColumnId",
+        "tabStopRowId"
+      ],
+      "optional": [],
+      "unions": {}
+    },
+    "IconButtonProps": {
+      "keys": [
+        "'data-loading'",
+        "label",
+        "loading",
+        "render",
+        "size",
+        "variant"
+      ],
+      "optional": [
+        "'data-loading'",
+        "loading",
+        "render",
+        "size",
+        "variant"
+      ],
+      "unions": {
+        "size": [
+          "xs",
+          "sm",
+          "md",
+          "lg"
+        ],
+        "variant": [
+          "primary",
+          "secondary",
+          "outline",
+          "ghost",
+          "danger"
+        ]
+      }
+    },
+    "InputGroupActionProps": {
+      "keys": [],
+      "optional": [],
+      "unions": {}
+    },
+    "InputGroupAddonProps": {
+      "keys": [],
+      "optional": [],
+      "unions": {}
+    },
+    "InputGroupPrefixProps": {
+      "keys": [],
+      "optional": [],
+      "unions": {}
+    },
+    "InputGroupRootProps": {
+      "keys": [],
+      "optional": [],
+      "unions": {}
+    },
+    "InputGroupSuffixProps": {
+      "keys": [],
+      "optional": [],
+      "unions": {}
+    },
+    "InputProps": {
+      "keys": [],
+      "optional": [],
+      "unions": {}
+    },
+    "KbdProps": {
+      "keys": [],
+      "optional": [],
+      "unions": {}
+    },
+    "NativeSelectProps": {
+      "keys": [],
+      "optional": [],
+      "unions": {}
+    },
+    "NumberFieldProps": {
+      "keys": [],
+      "optional": [],
+      "unions": {}
+    },
+    "PaginationProps": {
+      "keys": [
+        "label",
+        "nextLabel",
+        "onPageChange",
+        "page",
+        "pageCount",
+        "previousLabel",
+        "siblingCount"
+      ],
+      "optional": [
+        "label",
+        "nextLabel",
+        "onPageChange",
+        "previousLabel",
+        "siblingCount"
+      ],
+      "unions": {}
+    },
+    "PanelBodyProps": {
+      "keys": [],
+      "optional": [],
+      "unions": {}
+    },
+    "PanelHeaderProps": {
+      "keys": [],
+      "optional": [],
+      "unions": {}
+    },
+    "PanelRootProps": {
+      "keys": [],
+      "optional": [],
+      "unions": {}
+    },
+    "PopoverCloseProps": {
+      "keys": [],
+      "optional": [],
+      "unions": {}
+    },
+    "PopoverContentProps": {
+      "keys": [
+        "align",
+        "alignmentOffset",
+        "distance",
+        "keepInView",
+        "side",
+        "viewportPadding"
+      ],
+      "optional": [
+        "align",
+        "alignmentOffset",
+        "distance",
+        "keepInView",
+        "side",
+        "viewportPadding"
+      ],
+      "unions": {
+        "align": [
+          "start",
+          "center",
+          "end"
+        ],
+        "side": [
+          "top",
+          "right",
+          "bottom",
+          "left"
+        ]
+      }
+    },
+    "PopoverRootProps": {
+      "keys": [
+        "children",
+        "defaultOpen",
+        "onDismiss",
+        "onOpenChange",
+        "open"
+      ],
+      "optional": [
+        "children",
+        "defaultOpen",
+        "onDismiss",
+        "onOpenChange",
+        "open"
+      ],
+      "unions": {}
+    },
+    "PopoverTriggerProps": {
+      "keys": [],
+      "optional": [],
+      "unions": {}
+    },
+    "ProgressProps": {
+      "keys": [
+        "label",
+        "max",
+        "value"
+      ],
+      "optional": [
+        "label",
+        "max",
+        "value"
+      ],
+      "unions": {}
+    },
+    "RadioGroupProps": {
+      "keys": [
+        "defaultValue",
+        "dir",
+        "disabled",
+        "onValueChange",
+        "orientation",
+        "required",
+        "value"
+      ],
+      "optional": [
+        "defaultValue",
+        "dir",
+        "disabled",
+        "onValueChange",
+        "orientation",
+        "required",
+        "value"
+      ],
+      "unions": {
+        "dir": [
+          "ltr",
+          "rtl"
+        ],
+        "orientation": [
+          "horizontal",
+          "vertical"
+        ]
+      }
+    },
+    "RadioProps": {
+      "keys": [
+        "value"
+      ],
+      "optional": [],
+      "unions": {}
+    },
+    "ResizableHandleProps": {
+      "keys": [
+        "disabled"
+      ],
+      "optional": [
+        "disabled"
+      ],
+      "unions": {}
+    },
+    "ResizablePanelProps": {
+      "keys": [
+        "allowCollapse",
+        "collapsed",
+        "disabled",
+        "id",
+        "initialSize",
+        "maximum",
+        "minimum"
+      ],
+      "optional": [
+        "allowCollapse",
+        "collapsed",
+        "disabled",
+        "initialSize",
+        "maximum",
+        "minimum"
+      ],
+      "unions": {}
+    },
+    "ResizableRootProps": {
+      "keys": [
+        "disabled",
+        "initialLayout",
+        "onLayoutChange",
+        "onLayoutCommit",
+        "orientation"
+      ],
+      "optional": [
+        "disabled",
+        "initialLayout",
+        "onLayoutChange",
+        "onLayoutCommit",
+        "orientation"
+      ],
+      "unions": {}
+    },
+    "SelectContentProps": {
+      "keys": [
+        "align",
+        "alignmentOffset",
+        "distance",
+        "keepInView",
+        "side",
+        "viewportPadding"
+      ],
+      "optional": [
+        "align",
+        "alignmentOffset",
+        "distance",
+        "keepInView",
+        "side",
+        "viewportPadding"
+      ],
+      "unions": {}
+    },
+    "SelectItemProps": {
+      "keys": [
+        "textValue",
+        "value"
+      ],
+      "optional": [
+        "textValue"
+      ],
+      "unions": {}
+    },
+    "SelectRootProps": {
+      "keys": [
+        "children",
+        "defaultOpen",
+        "defaultValue",
+        "disabled",
+        "form",
+        "name",
+        "onOpenChange",
+        "onValueChange",
+        "open",
+        "required",
+        "value"
+      ],
+      "optional": [
+        "children",
+        "defaultOpen",
+        "defaultValue",
+        "disabled",
+        "form",
+        "name",
+        "onOpenChange",
+        "onValueChange",
+        "open",
+        "required",
+        "value"
+      ],
+      "unions": {}
+    },
+    "SelectTriggerProps": {
+      "keys": [],
+      "optional": [],
+      "unions": {}
+    },
+    "SelectValueProps": {
+      "keys": [
+        "placeholder"
+      ],
+      "optional": [
+        "placeholder"
+      ],
+      "unions": {}
+    },
+    "SeparatorProps": {
+      "keys": [
+        "decorative",
+        "orientation"
+      ],
+      "optional": [
+        "decorative",
+        "orientation"
+      ],
+      "unions": {
+        "orientation": [
+          "horizontal",
+          "vertical"
+        ]
+      }
+    },
+    "SkeletonProps": {
+      "keys": [
+        "shape"
+      ],
+      "optional": [
+        "shape"
+      ],
+      "unions": {
+        "shape": [
+          "text",
+          "rect",
+          "circle"
+        ]
+      }
+    },
+    "SpinnerProps": {
+      "keys": [
+        "label",
+        "size"
+      ],
+      "optional": [
+        "label",
+        "size"
+      ],
+      "unions": {
+        "size": [
+          "sm",
+          "md",
+          "lg"
+        ]
+      }
+    },
+    "SwitchProps": {
+      "keys": [
+        "checked",
+        "defaultChecked",
+        "form",
+        "name",
+        "onCheckedChange",
+        "required",
+        "value"
+      ],
+      "optional": [
+        "checked",
+        "defaultChecked",
+        "form",
+        "name",
+        "onCheckedChange",
+        "required",
+        "value"
+      ],
+      "unions": {}
+    },
+    "TableBodyProps": {
+      "keys": [],
+      "optional": [],
+      "unions": {}
+    },
+    "TableCaptionProps": {
+      "keys": [],
+      "optional": [],
+      "unions": {}
+    },
+    "TableCellProps": {
+      "keys": [],
+      "optional": [],
+      "unions": {}
+    },
+    "TableFooterProps": {
+      "keys": [],
+      "optional": [],
+      "unions": {}
+    },
+    "TableHeaderProps": {
+      "keys": [],
+      "optional": [],
+      "unions": {}
+    },
+    "TableHeadProps": {
+      "keys": [],
+      "optional": [],
+      "unions": {}
+    },
+    "TableRootProps": {
+      "keys": [],
+      "optional": [],
+      "unions": {}
+    },
+    "TableRowProps": {
+      "keys": [],
+      "optional": [],
+      "unions": {}
+    },
+    "TabsContentProps": {
+      "keys": [
+        "value"
+      ],
+      "optional": [],
+      "unions": {}
+    },
+    "TabsListProps": {
+      "keys": [
+        "wrapFocus"
+      ],
+      "optional": [
+        "wrapFocus"
+      ],
+      "unions": {}
+    },
+    "TabsRootProps": {
+      "keys": [
+        "activationMode",
+        "children",
+        "className",
+        "defaultValue",
+        "onValueChange",
+        "orientation",
+        "value"
+      ],
+      "optional": [
+        "activationMode",
+        "children",
+        "className",
+        "defaultValue",
+        "onValueChange",
+        "orientation",
+        "value"
+      ],
+      "unions": {
+        "activationMode": [
+          "automatic",
+          "manual"
+        ],
+        "orientation": [
+          "horizontal",
+          "vertical"
+        ]
+      }
+    },
+    "TabsTriggerProps": {
+      "keys": [
+        "value"
+      ],
+      "optional": [],
+      "unions": {}
+    },
+    "TextareaProps": {
+      "keys": [],
+      "optional": [],
+      "unions": {}
+    },
+    "ToastProviderProps": {
+      "keys": [
+        "children",
+        "duration",
+        "label",
+        "max"
+      ],
+      "optional": [
+        "children",
+        "duration",
+        "label",
+        "max"
+      ],
+      "unions": {}
+    },
+    "ToastViewportProps": {
+      "keys": [
+        "container"
+      ],
+      "optional": [
+        "container"
+      ],
+      "unions": {}
+    },
+    "ToggleGroupBaseProps": {
+      "keys": [
+        "dir",
+        "disabled",
+        "orientation"
+      ],
+      "optional": [
+        "dir",
+        "disabled",
+        "orientation"
+      ],
+      "unions": {
+        "dir": [
+          "ltr",
+          "rtl"
+        ],
+        "orientation": [
+          "horizontal",
+          "vertical"
+        ]
+      }
+    },
+    "ToggleGroupItemProps": {
+      "keys": [
+        "size",
+        "value",
+        "variant"
+      ],
+      "optional": [
+        "size",
+        "variant"
+      ],
+      "unions": {
+        "size": [
+          "xs",
+          "sm",
+          "md",
+          "lg"
+        ],
+        "variant": [
+          "primary",
+          "secondary",
+          "outline",
+          "ghost",
+          "danger"
+        ]
+      }
+    },
+    "ToggleGroupMultipleProps": {
+      "keys": [
+        "defaultValue",
+        "onValueChange",
+        "type",
+        "value"
+      ],
+      "optional": [
+        "defaultValue",
+        "onValueChange",
+        "value"
+      ],
+      "unions": {}
+    },
+    "ToggleGroupSingleProps": {
+      "keys": [
+        "defaultValue",
+        "onValueChange",
+        "type",
+        "value"
+      ],
+      "optional": [
+        "defaultValue",
+        "onValueChange",
+        "value"
+      ],
+      "unions": {}
+    },
+    "ToggleProps": {
+      "keys": [
+        "defaultPressed",
+        "onPressedChange",
+        "pressed",
+        "size",
+        "variant"
+      ],
+      "optional": [
+        "defaultPressed",
+        "onPressedChange",
+        "pressed",
+        "size",
+        "variant"
+      ],
+      "unions": {
+        "size": [
+          "xs",
+          "sm",
+          "md",
+          "lg"
+        ],
+        "variant": [
+          "primary",
+          "secondary",
+          "outline",
+          "ghost",
+          "danger"
+        ]
+      }
+    },
+    "ToolbarItemProps": {
+      "keys": [],
+      "optional": [],
+      "unions": {}
+    },
+    "ToolbarLinkProps": {
+      "keys": [
+        "render"
+      ],
+      "optional": [
+        "render"
+      ],
+      "unions": {}
+    },
+    "ToolbarRootProps": {
+      "keys": [
+        "'aria-label'",
+        "orientation"
+      ],
+      "optional": [
+        "orientation"
+      ],
+      "unions": {}
+    },
+    "ToolbarSeparatorProps": {
+      "keys": [
+        "orientation"
+      ],
+      "optional": [
+        "orientation"
+      ],
+      "unions": {}
+    },
+    "TooltipContentProps": {
+      "keys": [
+        "align",
+        "alignmentOffset",
+        "distance",
+        "keepInView",
+        "side",
+        "viewportPadding"
+      ],
+      "optional": [
+        "align",
+        "alignmentOffset",
+        "distance",
+        "keepInView",
+        "side",
+        "viewportPadding"
+      ],
+      "unions": {
+        "align": [
+          "start",
+          "center",
+          "end"
+        ],
+        "side": [
+          "top",
+          "right",
+          "bottom",
+          "left"
+        ]
+      }
+    },
+    "TooltipProviderProps": {
+      "keys": [
+        "children",
+        "delay",
+        "hoverableContent",
+        "skipDelay"
+      ],
+      "optional": [
+        "children",
+        "delay",
+        "hoverableContent",
+        "skipDelay"
+      ],
+      "unions": {}
+    },
+    "TooltipRootProps": {
+      "keys": [
+        "children",
+        "defaultOpen",
+        "onOpenChange",
+        "open"
+      ],
+      "optional": [
+        "children",
+        "defaultOpen",
+        "onOpenChange",
+        "open"
+      ],
+      "unions": {}
+    },
+    "TooltipTriggerProps": {
+      "keys": [
+        "render"
+      ],
+      "optional": [
+        "render"
+      ],
+      "unions": {}
+    },
+    "VisuallyHiddenProps": {
+      "keys": [],
+      "optional": [],
+      "unions": {}
+    }
+  }
+}
