@@ -1,3 +1,5 @@
+import { createHash } from 'node:crypto'
+import { readFileSync, readdirSync } from 'node:fs'
 import { expect, test, type Locator, type Page, type TestInfo } from '@playwright/test'
 
 type Skin = 'trading-dark' | 'company'
@@ -24,6 +26,53 @@ async function evidence(page: Page, testInfo: TestInfo, name: string): Promise<v
   await page.screenshot({ path, fullPage: false, animations: 'disabled', caret: 'hide' })
   const buffer = await page.screenshot({ animations: 'disabled', caret: 'hide' })
   expect(buffer.byteLength).toBeGreaterThan(1000)
+}
+
+async function boxEvidence(
+  page: Page,
+  testInfo: TestInfo,
+  name: string,
+  target: Locator,
+  scrollFirst = true,
+): Promise<void> {
+  if (scrollFirst) await target.scrollIntoViewIfNeeded()
+  const box = await target.boundingBox()
+  if (box === null) throw new Error(`missing box for ${name}`)
+  await page.evaluate(() => document.fonts.ready)
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  const path = testInfo.outputPath('terminal-visual-evidence', `${name}.png`)
+  await page.screenshot({
+    path,
+    clip: box,
+    animations: 'disabled',
+    caret: 'hide',
+  })
+}
+
+function assertDistinctEvidence(testInfo: TestInfo): void {
+  const directory = testInfo.outputPath('terminal-visual-evidence')
+  const groups = new Map<string, Map<string, string[]>>()
+  for (const file of readdirSync(directory).filter((entry) => entry.endsWith('.png'))) {
+    const name = file.replace(/\.png$/, '').replace(/--1440x900$/, '')
+    const parts = name.split('--')
+    const state = parts.pop() ?? ''
+    const key = parts.join('--')
+    const hash = createHash('sha256')
+      .update(readFileSync(`${directory}/${file}`))
+      .digest('hex')
+    const byHash = groups.get(key) ?? new Map<string, string[]>()
+    const states = byHash.get(hash) ?? []
+    states.push(state)
+    byHash.set(hash, states)
+    groups.set(key, byHash)
+  }
+  const collisions: string[] = []
+  for (const [key, byHash] of groups) {
+    for (const states of byHash.values()) {
+      if (states.length > 1) collisions.push(`${key}: ${states.join(', ')} share an image`)
+    }
+  }
+  expect(collisions).toEqual([])
 }
 
 async function elementEvidence(
@@ -62,6 +111,7 @@ test.describe('trading terminal visual evidence', () => {
         await evidence(page, testInfo, `trading-terminal--${skin}--${density}--default--1440x900`)
       }
     }
+    assertDistinctEvidence(testInfo)
   })
 
   test('captures the trading-dark/compact state matrix', async ({ page }, testInfo) => {
@@ -109,6 +159,18 @@ test.describe('trading terminal visual evidence', () => {
     await page.getByRole('tab', { name: 'Positions' }).click()
     await expect(page.getByTestId('positions-grid')).toBeVisible()
     await evidence(page, testInfo, 'trading-terminal--trading-dark--compact--empty-positions--1440x900')
+
+    await boot(page, 'trading-dark', 'compact')
+    await page.getByTestId('watchlist-popover-trigger').click()
+    await expect(page.getByTestId('watchlist-popover')).toBeVisible()
+    await evidence(page, testInfo, 'trading-terminal--trading-dark--compact--popover--1440x900')
+
+    await boot(page, 'trading-dark', 'compact')
+    await expect(page.getByTestId('stream-toggle')).toHaveText('Pause')
+    await page.getByTestId('stream-toggle').click()
+    await expect(page.getByTestId('stream-toggle')).toHaveText('Resume')
+    await evidence(page, testInfo, 'trading-terminal--trading-dark--compact--paused--1440x900')
+    assertDistinctEvidence(testInfo)
   })
 
   test('captures the company contrast pair', async ({ page }, testInfo) => {
@@ -123,6 +185,7 @@ test.describe('trading terminal visual evidence', () => {
     await page.getByTestId('order-buy').click()
     await expect(page.getByTestId('order-confirm-dialog')).toBeVisible()
     await evidence(page, testInfo, 'trading-terminal--company--comfortable--alert-dialog--1440x900')
+    assertDistinctEvidence(testInfo)
   })
 
   test('captures the domain widget state matrix', async ({ page }, testInfo) => {
@@ -138,15 +201,25 @@ test.describe('trading terminal visual evidence', () => {
     async function shot(prefix: string, target?: Locator) {
       const name = `trading-terminal--trading-dark--compact--${prefix}--1440x900`
       if (target === undefined) await evidence(page, testInfo, name)
-      else await elementEvidence(page, testInfo, name, target)
+      else await boxEvidence(page, testInfo, name, target)
     }
 
     for (const widget of ['buy-button', 'sell-button'] as const) {
       const testId = `widget-${widget}`
+      let defaultBackground = ''
       for (const state of ['default', 'hover', 'focus-visible', 'active', 'disabled', 'loading']) {
         await bootWidget(widget, state)
         const button = page.getByTestId(testId).getByRole('button')
-        if (state === 'hover') await button.hover()
+        const background = () => button.evaluate((element) => getComputedStyle(element).backgroundColor)
+        if (state === 'default') defaultBackground = await background()
+        if (state === 'hover') {
+          await button.scrollIntoViewIfNeeded()
+          await button.hover()
+          expect(await background(), `${widget} hover`).not.toBe(defaultBackground)
+        }
+        if (state === 'loading') {
+          await expect(button.locator('.terminal-button-spinner')).toBeVisible()
+        }
         if (state === 'focus-visible') await keyboardFocus(page, button)
         if (state === 'active') {
           const box = await button.boundingBox()
@@ -154,7 +227,11 @@ test.describe('trading terminal visual evidence', () => {
           await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
           await page.mouse.down()
         }
-        await shot(`${testId}--${state}`, page.getByTestId(testId))
+        if (state === 'hover') {
+          await boxEvidence(page, testInfo, `${testId}--${state}`, page.getByTestId(testId), false)
+        } else {
+          await shot(`${testId}--${state}`, page.getByTestId(testId))
+        }
         if (state === 'active') await page.mouse.up()
       }
     }
@@ -170,20 +247,39 @@ test.describe('trading terminal visual evidence', () => {
 
     for (const state of ['positive', 'negative', 'zero', 'muted']) {
       await bootWidget('pnl-cell', state)
-      await shot(`widget-pnl-cell--${state}`, page.getByTestId('widget-pnl-cell'))
+      const cell = page.getByTestId('widget-pnl-cell')
+      if (state === 'muted') {
+        await expect(cell.locator('.terminal-pnl')).toHaveAttribute('data-state', 'muted')
+        expect(
+          await cell.locator('.terminal-pnl').evaluate((element) => getComputedStyle(element).opacity),
+        ).toBe('0.55')
+      }
+      await shot(`widget-pnl-cell--${state}`, cell)
     }
 
+    let defaultOrderBookBackground = ''
     for (const state of ['default', 'bid-hover', 'ask-hover', 'live']) {
       await bootWidget('order-book')
       const container = page.getByTestId('widget-order-book')
-      if (state === 'bid-hover') {
-        await page.locator('.terminal-orderbook-row[data-side="bid"]').first().hover()
+      const firstRow = page.locator('.terminal-orderbook-row').first()
+      if (state === 'default') {
+        defaultOrderBookBackground = await firstRow.evaluate(
+          (element) => getComputedStyle(element).backgroundColor,
+        )
       }
-      if (state === 'ask-hover') {
-        await page.locator('.terminal-orderbook-row[data-side="ask"]').first().hover()
+      if (state === 'bid-hover' || state === 'ask-hover') {
+        const row = page
+          .locator(`.terminal-orderbook-row[data-side="${state === 'bid-hover' ? 'bid' : 'ask'}"]`)
+          .first()
+        await row.scrollIntoViewIfNeeded()
+        await row.hover()
+        expect(
+          await row.evaluate((element) => getComputedStyle(element).backgroundColor),
+          `${state} row`,
+        ).not.toBe(defaultOrderBookBackground)
       }
       if (state === 'live') await page.getByTestId('widget-tick').click()
-      await shot(`widget-order-book--${state}`, container)
+      await boxEvidence(page, testInfo, `widget-order-book--${state}`, container, !(state === 'bid-hover' || state === 'ask-hover'))
     }
 
     for (const state of ['default', 'invalid', 'submitting', 'success']) {
@@ -263,5 +359,6 @@ test.describe('trading terminal visual evidence', () => {
       }
       await shot(`widget-symbol-picker--${state}`)
     }
+    assertDistinctEvidence(testInfo)
   })
 })

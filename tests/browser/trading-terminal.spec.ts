@@ -264,11 +264,13 @@ test('pauses and resumes market updates from the toolbar', async ({ page }) => {
   await expect.poll(async () => last.textContent()).toBeTruthy()
   await page.getByTestId('stream-toggle').click()
   await expect(page.getByTestId('stream-toggle')).toHaveText('Resume')
+  await expect(page.locator('.terminal-pnl').first()).toHaveAttribute('data-state', 'muted')
   const paused = await last.textContent()
   await page.waitForTimeout(700)
   expect(await last.textContent()).toBe(paused)
   await page.getByTestId('stream-toggle').click()
   await expect(page.getByTestId('stream-toggle')).toHaveText('Pause')
+  await expect(page.locator('.terminal-pnl').first()).toHaveAttribute('data-state', 'live')
   await expect.poll(async () => last.textContent()).not.toBe(paused)
 })
 

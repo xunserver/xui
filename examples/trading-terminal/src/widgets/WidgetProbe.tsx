@@ -23,7 +23,7 @@ function PnLProbe({ state }: { state: string }) {
   const value = state === 'negative' ? -80.25 : state === 'zero' || state === 'muted' ? 0 : 120.5
   return (
     <div data-testid="widget-pnl-cell" className="p-4">
-      <PnLCell value={value} />
+      <PnLCell value={value} muted={state === 'muted'} />
     </div>
   )
 }

@@ -5,6 +5,7 @@ import { AppShell } from './shell/AppShell.js'
 import { TopToolbar } from './shell/TopToolbar.js'
 import { StatusBar } from './shell/StatusBar.js'
 import { WidgetProbe } from './widgets/WidgetProbe.js'
+import { StreamContext } from './store/stream-context.js'
 import {
   DEFAULT_LAYOUT,
   clearLayout,
@@ -47,7 +48,7 @@ export function App() {
   const [layoutKey, setLayoutKey] = useState(0)
   const staticMode = new URLSearchParams(window.location.search).has('static')
   const widget = new URLSearchParams(window.location.search).get('widget')
-  const [running, setRunning] = useState(!staticMode)
+  const [running, setRunning] = useState(true)
 
   useEffect(() => {
     if (staticMode || !running) {
@@ -87,6 +88,7 @@ export function App() {
       data-xui-density={density}
       data-testid="terminal-root"
     >
+      <StreamContext.Provider value={{ paused: !running }}>
       <Toast.Provider>
         <Tooltip.Provider>
           {widget !== null ? (
@@ -117,6 +119,7 @@ export function App() {
           <Toast.Viewport />
         </Tooltip.Provider>
       </Toast.Provider>
+      </StreamContext.Provider>
     </div>
   )
 }

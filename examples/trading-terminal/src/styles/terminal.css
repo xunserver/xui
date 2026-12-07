@@ -1,0 +1,135 @@
+.terminal-root {
+  background-color: var(--xui-background);
+  color: var(--xui-foreground);
+}
+
+.terminal-shell {
+  background-color: var(--xui-background);
+}
+
+.terminal-panel-body {
+  background-color: var(--xui-surface);
+}
+
+.terminal-buy-button {
+  --button-bg: var(--xui-market-up, var(--xui-success));
+  --button-border: var(--xui-market-up, var(--xui-success));
+  --button-fg: var(--xui-background);
+}
+
+.terminal-sell-button {
+  --button-bg: var(--xui-market-down, var(--xui-danger));
+  --button-border: var(--xui-market-down, var(--xui-danger));
+  --button-fg: var(--xui-background);
+}
+
+.terminal-pnl {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.terminal-pnl[data-tone='positive'] {
+  color: var(--xui-profit, var(--xui-success));
+}
+
+.terminal-pnl[data-tone='negative'] {
+  color: var(--xui-loss, var(--xui-danger));
+}
+
+.terminal-pnl[data-tone='zero'] {
+  color: var(--xui-muted-foreground);
+}
+
+.terminal-watchlist-row[data-selected='true'] {
+  background-color: var(--xui-muted);
+}
+
+.terminal-watchlist-row {
+  cursor: pointer;
+}
+
+.terminal-sparkline {
+  color: var(--xui-primary);
+}
+
+.terminal-orderbook {
+  font-variant-numeric: tabular-nums;
+}
+
+.terminal-orderbook-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 4rem 1fr 4rem;
+  gap: var(--xui-space-2);
+  padding: 0 var(--xui-space-2);
+  min-height: var(--xui-control-height-sm);
+  align-items: center;
+}
+
+.terminal-orderbook-row::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  right: 0;
+  width: calc(var(--depth, 0) * 1%);
+  background-color: color-mix(in srgb, var(--depth-color, var(--xui-border)) 22%, transparent);
+  pointer-events: none;
+}
+
+.terminal-orderbook-row[data-side='bid'] {
+  --depth-color: var(--xui-bid, var(--xui-primary));
+  color: var(--xui-bid, var(--xui-primary));
+}
+
+.terminal-orderbook-row[data-side='ask'] {
+  --depth-color: var(--xui-ask, var(--xui-danger));
+  color: var(--xui-ask, var(--xui-danger));
+}
+
+.terminal-orderbook-spread {
+  color: var(--xui-muted-foreground);
+  border-block: 1px solid var(--xui-border);
+}
+
+.terminal-status-bar {
+  border-top: 1px solid var(--xui-border);
+  background-color: var(--xui-surface-raised);
+  color: var(--xui-muted-foreground);
+}
+
+.terminal-symbol {
+  font-family: var(--xui-font-mono);
+  font-weight: 600;
+}
+
+.terminal-positive {
+  color: var(--xui-profit, var(--xui-success));
+}
+
+.terminal-negative {
+  color: var(--xui-loss, var(--xui-danger));
+}
+
+.terminal-orderbook-row:hover {
+  background-color: var(--xui-surface-raised);
+}
+
+.terminal-pnl[data-state='muted'] {
+  opacity: 0.55;
+}
+
+.terminal-button-spinner {
+  width: 0.75em;
+  height: 0.75em;
+  border: 2px solid currentColor;
+  border-inline-end-color: transparent;
+  border-radius: 999px;
+  animation: xui-spin var(--xui-duration-slow) linear infinite;
+  flex: 0 0 auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .terminal-button-spinner {
+    animation: none;
+  }
+}
