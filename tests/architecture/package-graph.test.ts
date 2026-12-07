@@ -38,7 +38,7 @@ describe('package graph', () => {
   it('allows @xui/data-grid to depend on @xui/react as 0.x', () => {
     const grid = readRepoJson<Pkg>('packages/data-grid/package.json')
     expect(grid.name).toBe('@xui/data-grid')
-    expect(grid.version).toBe('0.0.0')
+    expect(grid.version).toBe('0.1.0')
     expect(grid.private).not.toBe(true)
     expect(grid.dependencies?.['@xui/react']).toBe('workspace:*')
     expect(grid.exports['.']).toEqual({
@@ -51,7 +51,7 @@ describe('package graph', () => {
   it('keeps @xui/tailwind as an optional CSS bridge', () => {
     const tw = readRepoJson<Pkg>('packages/tailwind/package.json')
     expect(tw.name).toBe('@xui/tailwind')
-    expect(tw.version).toBe('0.0.0')
+    expect(tw.version).toBe('1.0.0-rc.0')
     expect(tw.dependencies?.['@xui/react']).toBeUndefined()
     expect(tw.peerDependencies?.tailwindcss).toBe('^4.0.0')
     expect(tw.exports['.']).toBe('./src/index.css')

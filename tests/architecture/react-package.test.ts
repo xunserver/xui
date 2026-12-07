@@ -22,7 +22,7 @@ describe('@xui/react', () => {
   it('publishes ESM-only React 19 exports without internal wildcards', () => {
     const pkg = readRepoJson<ReactPackage>('packages/react/package.json')
     expect(pkg.name).toBe('@xui/react')
-    expect(pkg.version).toBe('0.0.0')
+    expect(pkg.version).toBe('1.0.0-rc.0')
     expect(pkg.type).toBe('module')
     expect(pkg.peerDependencies.react).toBe('^19.0.0')
     expect(pkg.peerDependencies['react-dom']).toBe('^19.0.0')

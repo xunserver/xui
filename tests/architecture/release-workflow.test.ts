@@ -116,9 +116,26 @@ describe('release workflow', () => {
 
   it('does not version packages in the workflow', () => {
     expect(yaml).not.toContain('changeset version')
-    expect(readRepoText('docs/release/RELEASE.md')).toContain(
-      'changeset version --ignore @xui/data-grid',
+    const runbook = readRepoText('docs/release/RELEASE.md')
+    expect(runbook).toContain('changeset pre enter rc')
+    expect(runbook).toContain(
+      '临时把 @xui/data-grid 加入 .changeset/config.json 的 ignore',
     )
+    expect(runbook).toContain('恢复为原来的四个 fixture')
+    expect(runbook).toContain('changesets 3.0.3')
+  })
+
+  it('requires a temporary data-grid ignore in the 1.0.0 Version Packages PR', () => {
+    const runbook = readRepoText('docs/release/RELEASE.md')
+    const start = runbook.indexOf('### 4.4 转为正式版')
+    expect(start).toBeGreaterThan(-1)
+
+    const section = runbook.slice(start, runbook.indexOf('\n## 5.', start))
+    expect(section).toContain('pnpm changeset pre exit')
+    expect(section).toContain('1.0.0')
+    expect(section).toContain('临时把 @xui/data-grid')
+    expect(section).toContain('updateInternalDependencies: patch')
+    expect(section).toContain('无条件')
   })
 
   it('runs the release gates and registry preflight before publishing', () => {

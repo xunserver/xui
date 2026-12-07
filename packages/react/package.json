@@ -1,6 +1,6 @@
 {
   "name": "@xui/react",
-  "version": "0.0.0",
+  "version": "1.0.0-rc.0",
   "description": "XUI React components.",
   "license": "MIT",
   "repository": {
@@ -205,6 +205,10 @@
   },
   "files": [
     "dist",
+    "src/**/*.ts",
+    "src/**/*.tsx",
+    "!src/**/*.test.ts",
+    "!src/**/*.test.tsx",
     "README.md",
     "LICENSE"
   ],
