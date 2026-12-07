@@ -630,3 +630,6 @@ These components do not add Workspace APIs, DataGrid behavior, or new token role
 - **Toast scope capture.** `Toast.Viewport` captures the nearest `data-xui-theme`/`data-xui-density` at mount and carries it through the portal. Dynamic theme or density changes after mount are not re-captured; remount the viewport (for example with a `key`) to move it to a new scope.
 - **Menu submenu timing.** Submenus are supported with hover-only or keyboard-only input. Mixing a hover-opened submenu with a keyboard Escape inside the hover delay is explicitly unsupported; use keyboard-only interaction for deterministic Escape ownership.
 - **Controlled close.** `onOpenChange(false)` is emitted once per Escape even when the engine and XUI both request the close.
+
+
+Internal `.d.ts` files ship with the package so declaration imports resolve, but they are implementation details and are not public API; do not deep-import them.

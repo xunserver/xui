@@ -26,6 +26,20 @@ describe('Phase 11 frozen contracts', () => {
 
   it('freezes props, optionality, and literal unions', () => {
     const frozen = readJson('tests/contracts/frozen-props.json')
+    const exportsSnapshot = readJson('tests/contracts/frozen-exports.json')
+    const publicNames = new Set<string>()
+    for (const pkg of Object.values(exportsSnapshot.packages) as Array<Record<string, any>>) {
+      for (const name of pkg.root ?? []) publicNames.add(name)
+      for (const names of Object.values(pkg.subpaths ?? {})) {
+        if (Array.isArray(names)) for (const name of names) publicNames.add(name)
+      }
+    }
+    for (const name of Object.keys(frozen.interfaces)) {
+      expect(publicNames, name).toContain(name)
+    }
+    expect(Object.keys(frozen.interfaces)).not.toContain('GridCellProps')
+    expect(Object.keys(frozen.interfaces)).not.toContain('GridHeaderProps')
+    expect(Object.keys(frozen.interfaces)).not.toContain('ToggleGroupBaseProps')
     const button = frozen.interfaces.ButtonProps
     expect(button.keys).toContain('variant')
     expect(button.optional).toContain('variant')
@@ -54,6 +68,12 @@ describe('Phase 11 frozen contracts', () => {
     const visual = readJson('tests/contracts/frozen-visual.json')
     expect(visual.count).toBe(334)
     expect(visual.baselines).toHaveLength(334)
+    for (const baseline of visual.baselines) {
+      expect(baseline.key, JSON.stringify(baseline)).toBeTruthy()
+      expect(baseline.state, JSON.stringify(baseline)).toBeTruthy()
+    }
+    expect(visual.baselines.some((baseline) => baseline.key === 'button--primary')).toBe(true)
+    expect(visual.baselines.some((baseline) => baseline.key === 'input')).toBe(true)
   })
 
   it('freezes behavior rows for all 46 components', () => {
@@ -67,6 +87,8 @@ describe('Phase 11 frozen contracts', () => {
           !line.startsWith('| ---'),
       )
     expect(rows).toHaveLength(46)
+    expect(behavior).toContain('tests/browser/data-grid.spec.ts')
+    expect(behavior).toContain('tests/browser/phase-8-a11y.spec.ts')
     expect(behavior).toContain('tests/browser/visual.spec.ts')
     const manifest = readJson('apps/docs/public/components.json')
     expect(manifest.components).toHaveLength(46)

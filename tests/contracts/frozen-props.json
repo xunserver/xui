@@ -1061,57 +1061,6 @@
       ],
       "unions": {}
     },
-    "GridCellProps": {
-      "keys": [
-        "column",
-        "columnIndex",
-        "focused",
-        "onFocus",
-        "realtimeColumnIds",
-        "row",
-        "rowId",
-        "rowIndex",
-        "scheduler",
-        "tabbable"
-      ],
-      "optional": [],
-      "unions": {}
-    },
-    "GridHeaderProps": {
-      "keys": [
-        "columns",
-        "onReorder",
-        "onResizeKey",
-        "onResizeStart",
-        "onToggleSort",
-        "sorting"
-      ],
-      "optional": [],
-      "unions": {}
-    },
-    "GridRowProps": {
-      "keys": [
-        "columns",
-        "focusedColumnId",
-        "focusedRowId",
-        "getRowLabel",
-        "onFocusCell",
-        "onSelectRow",
-        "realtimeColumnIds",
-        "row",
-        "rowHeight",
-        "rowId",
-        "rowIndex",
-        "scheduler",
-        "selected",
-        "selectionEnabled",
-        "start",
-        "tabStopColumnId",
-        "tabStopRowId"
-      ],
-      "optional": [],
-      "unions": {}
-    },
     "IconButtonProps": {
       "keys": [
         "'data-loading'",
@@ -1639,28 +1588,6 @@
         "container"
       ],
       "unions": {}
-    },
-    "ToggleGroupBaseProps": {
-      "keys": [
-        "dir",
-        "disabled",
-        "orientation"
-      ],
-      "optional": [
-        "dir",
-        "disabled",
-        "orientation"
-      ],
-      "unions": {
-        "dir": [
-          "ltr",
-          "rtl"
-        ],
-        "orientation": [
-          "horizontal",
-          "vertical"
-        ]
-      }
     },
     "ToggleGroupItemProps": {
       "keys": [

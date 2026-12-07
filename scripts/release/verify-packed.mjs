@@ -96,15 +96,70 @@ run('node', [path.join(consumer, 'ssr.mjs')], { cwd: consumer })
 run(path.join(root, 'node_modules/.bin/playwright'), ['test', '--config', 'playwright.release.config.ts'])
 
 const installed = path.join(consumer, 'node_modules/@xui')
-const declarationText = readdirSync(path.join(installed, 'react/dist'))
-  .filter((entry) => entry.endsWith('.d.ts'))
-  .map((entry) => readFileSync(path.join(installed, 'react/dist', entry), 'utf8'))
-  .join('\n')
-if (/@radix-ui|ariakit/i.test(declarationText)) {
-  throw new Error('engine package leaked into @xui/react declarations')
+function declarationClosure(entry) {
+  const seen = new Set()
+  const text = []
+  const visit = (file) => {
+    if (!file.endsWith('.d.ts') || seen.has(file) || !existsSync(file)) return
+    seen.add(file)
+    const source = readFileSync(file, 'utf8')
+    text.push(source)
+    for (const match of source.matchAll(/from ['"](\.[^'"]+)['"]/g)) {
+      visit(path.resolve(path.dirname(file), match[1]).replace(/\.js$/, '.d.ts'))
+    }
+  }
+  visit(entry)
+  return { text: text.join('\n'), files: [...seen] }
+}
+function entries(packageDirectory) {
+  const pkg = JSON.parse(readFileSync(path.join(packageDirectory, 'package.json'), 'utf8'))
+  const files = [path.join(packageDirectory, 'dist/index.d.ts')]
+  for (const key of Object.keys(pkg.exports)) {
+    if (key === './package.json' || key.endsWith('.css')) continue
+    const name = key.replace(/^\.\//, '')
+    files.push(path.join(packageDirectory, 'dist', name, 'index.d.ts'))
+  }
+  return files
+}
+const closureFiles = new Set()
+const declarationText = []
+for (const packageDirectory of [path.join(installed, 'react'), path.join(installed, 'data-grid')]) {
+  for (const entry of entries(packageDirectory)) {
+    const closure = declarationClosure(entry)
+    declarationText.push(closure.text)
+    for (const file of closure.files) closureFiles.add(file)
+  }
+}
+const allDeclarations = declarationText.join('\n')
+if (/@radix-ui|ariakit|@tanstack|react-resizable-panels/i.test(allDeclarations)) {
+  throw new Error('engine package leaked into the public declaration closure')
 }
 if (!existsSync(path.join(installed, 'react/dist/visually-hidden/index.d.ts'))) {
   throw new Error('visually-hidden subpath missing from the packed artifact')
+}
+function walkFiles(directory, prefix = '') {
+  return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
+    const relative = path.join(prefix, entry.name)
+    const full = path.join(directory, entry.name)
+    return entry.isDirectory() ? walkFiles(full, relative) : [relative]
+  })
+}
+for (const packageName of ['react', 'data-grid']) {
+  const packageDirectory = path.join(installed, packageName)
+  const pkg = JSON.parse(readFileSync(path.join(packageDirectory, 'package.json'), 'utf8'))
+  for (const key of Object.keys(pkg.exports)) {
+    if (key.includes('internal') || key.includes('src')) {
+      throw new Error(`${packageName} exports a private path: ${key}`)
+    }
+  }
+  for (const file of walkFiles(packageDirectory)) {
+    if (file.startsWith(`src${path.sep}`) || file === 'src') {
+      throw new Error(`${packageName} tarball contains src/: ${file}`)
+    }
+    if (/\.(ts|tsx)$/.test(file) && !file.endsWith('.d.ts')) {
+      throw new Error(`${packageName} tarball contains uncompiled source: ${file}`)
+    }
+  }
 }
 for (const file of [
   'theme/src/tokens.css',

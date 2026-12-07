@@ -23,6 +23,23 @@ function walk(directory) {
   })
 }
 
+function declarationClosure(entry) {
+  const seen = new Set()
+  const sources = []
+  const visit = (file) => {
+    if (!file.endsWith('.d.ts') || seen.has(file) || !existsSync(file)) return
+    seen.add(file)
+    const source = readFileSync(file, 'utf8')
+    sources.push(file)
+    for (const match of source.matchAll(/from ['"](\.[^'"]+)['"]/g)) {
+      const candidate = path.resolve(path.dirname(file), match[1])
+      visit(candidate.replace(/\.js$/, '.d.ts'))
+    }
+  }
+  visit(entry)
+  return sources
+}
+
 function declarationExports(file) {
   const source = ts.createSourceFile(file, readFileSync(file, 'utf8'), ts.ScriptTarget.Latest, true)
   const names = []
@@ -84,15 +101,13 @@ function packageExports(packageName, packageDirectory) {
   return result
 }
 
-function exportedProps() {
+function exportedProps(publicNames) {
   const fields = {}
   const aliases = new Map()
   const files = [
-    ...walk(path.join(repoRoot, 'packages/react/dist')),
-    ...walk(path.join(repoRoot, 'packages/data-grid/dist')),
-  ].filter(
-    (file) => file.endsWith('.d.ts') && !file.includes('/internal/') && !file.includes('/engine/'),
-  )
+    ...declarationClosure(path.join(repoRoot, 'packages/react/dist/index.d.ts')),
+    ...declarationClosure(path.join(repoRoot, 'packages/data-grid/dist/index.d.ts')),
+  ].filter((file) => !file.includes(`${path.sep}dist${path.sep}internal${path.sep}`))
   for (const file of files) {
     const source = ts.createSourceFile(file, readFileSync(file, 'utf8'), ts.ScriptTarget.Latest, true)
     for (const statement of source.statements) {
@@ -128,7 +143,9 @@ function exportedProps() {
   for (const file of files) {
     const source = ts.createSourceFile(file, readFileSync(file, 'utf8'), ts.ScriptTarget.Latest, true)
     for (const statement of source.statements) {
-      if (!ts.isInterfaceDeclaration(statement) || !statement.name.text.endsWith('Props')) continue
+      if (!ts.isInterfaceDeclaration(statement)) continue
+      const interfaceName = statement.name.text
+      if (!interfaceName.endsWith('Props') || !publicNames.has(interfaceName)) continue
       const keys = []
       const optional = []
       const unions = {}
@@ -140,7 +157,7 @@ function exportedProps() {
         const union = unionOf(member.type)
         if (union !== null) unions[name] = union
       }
-      fields[statement.name.text] = {
+      fields[interfaceName] = {
         keys: sortUnique(keys),
         optional: sortUnique(optional),
         unions: sortObject(unions),
@@ -191,26 +208,29 @@ function cssContract() {
 function visualContract() {
   const root = path.join(repoRoot, 'tests/visual/__screenshots__')
   if (!existsSync(root)) return { baselines: [] }
+  const themes = new Set(['trading-dark', 'trading-light', 'company'])
+  const parseName = (name) => {
+    const parts = name.split('--')
+    if (parts.length < 2) return null
+    if (parts.length >= 4 && themes.has(parts[1])) {
+      return { key: parts.slice(0, 3).join('--'), state: parts.slice(3).join('--') }
+    }
+    return { key: parts.slice(0, -1).join('--'), state: parts[parts.length - 1] ?? '' }
+  }
   const baselines = walk(root)
     .filter((file) => file.endsWith('.png'))
-    .map((file) => {
+    .flatMap((file) => {
       const project = path.basename(path.dirname(file))
-      const name = path.basename(file, '.png')
-      const parts = name.split('--')
-      return {
+      const parsed = parseName(path.basename(file, '.png'))
+      if (parsed === null) return []
+      return [{
         project,
-        component: parts[0] ?? '',
-        theme: parts[1] ?? '',
-        density: parts[2] ?? '',
-        state: parts.slice(3).join('--'),
+        key: parsed.key,
+        state: parsed.state,
         sha256: createHash('sha256').update(readFileSync(file)).digest('hex'),
-      }
+      }]
     })
-    .sort((a, b) =>
-      `${a.project}/${a.component}/${a.theme}/${a.density}/${a.state}`.localeCompare(
-        `${b.project}/${b.component}/${b.theme}/${b.density}/${b.state}`,
-      ),
-    )
+    .sort((a, b) => `${a.project}/${a.key}/${a.state}`.localeCompare(`${b.project}/${b.key}/${b.state}`))
   return { count: baselines.length, baselines }
 }
 
@@ -228,7 +248,13 @@ function behaviorContract() {
       (component.slug === 'data-grid'
         ? 'Arrow keys move one cell; Home/End within a row; Space toggles selection.'
         : 'See the component browser tests.')
-    return `| ${component.name} | ${defaults} | ${keyboard.replace(/\|/g, '\\|')} | tests/browser/visual.spec.ts, tests/architecture/phase-11-contract.test.ts |`
+    const lock =
+      component.slug === 'data-grid'
+        ? 'tests/browser/data-grid.spec.ts'
+        : ['dialog', 'alert-dialog', 'dropdown-menu', 'context-menu', 'select', 'combobox', 'tabs', 'resizable'].includes(component.slug)
+          ? 'tests/browser/phase-8-a11y.spec.ts'
+          : 'tests/browser/visual.spec.ts'
+    return `| ${component.name} | ${defaults} | ${keyboard.replace(/\|/g, '\\|')} | ${lock}, tests/architecture/phase-11-contract.test.ts |`
   })
   return `# Frozen behavior defaults and keyboard contracts\n\nGenerated by scripts/contracts/snapshot.mjs. Every row names the test that locks it.\n\n| Component | Defaults | Keyboard | Locked by |\n| --- | --- | --- | --- |\n${rows.join('\n')}\n`
 }
@@ -243,6 +269,13 @@ export function computeContracts() {
     subpaths: Object.keys(tailwindPackage.exports).sort((a, b) => a.localeCompare(b)),
   }
   const errors = []
+  const publicNames = new Set()
+  for (const pkg of [reactExports, dataGridExports]) {
+    for (const name of pkg.root ?? []) publicNames.add(name)
+    for (const names of Object.values(pkg.subpaths ?? {})) {
+      if (Array.isArray(names)) for (const name of names) publicNames.add(name)
+    }
+  }
   const publicReact = Object.keys(reactExports.subpaths).map((key) => `@xui/react/${key.slice(2)}`)
   const manifestPaths = new Set(manifest.components.map((component) => component.importPath))
   for (const importPath of publicReact) {
@@ -270,11 +303,11 @@ export function computeContracts() {
   const css = cssContract()
   const contracts = {
     'frozen-exports.json': `${JSON.stringify(exportsSnapshot, null, 2)}\n`,
-    'frozen-props.json': `${JSON.stringify({ schemaVersion: 1, interfaces: exportedProps() }, null, 2)}\n`,
+    'frozen-props.json': `${JSON.stringify({ schemaVersion: 1, interfaces: exportedProps(publicNames) }, null, 2)}\n`,
     'frozen-tokens.json': `${JSON.stringify({ schemaVersion: 1, themes: semanticTokens() }, null, 2)}\n`,
     'frozen-css.json': `${JSON.stringify({ schemaVersion: 1, ...css }, null, 2)}\n`,
     'frozen-data-grid.json': `${JSON.stringify(
-      { schemaVersion: 1, beta: true, exports: dataGridExports, props: exportedProps()['DataGridProps'] ?? null },
+      { schemaVersion: 1, beta: true, exports: dataGridExports, props: exportedProps(publicNames)['DataGridProps'] ?? null },
       null,
       2,
     )}\n`,
