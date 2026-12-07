@@ -15,5 +15,9 @@ rmSync(siteDist, { recursive: true, force: true })
 mkdirSync(siteDist, { recursive: true })
 cpSync(docsDist, siteDist, { recursive: true })
 cpSync(demoDist, path.join(siteDist, 'demo'), { recursive: true })
-writeFileSync(path.join(siteDist, '404.html'), readFileSync(path.join(siteDist, 'index.html'), 'utf8'))
+const fallback = readFileSync(path.join(siteDist, 'index.html'), 'utf8').replace(
+  '</head>',
+  "<script>history.replaceState(null, '', '/xui/' + location.search + location.hash)</script></head>",
+)
+writeFileSync(path.join(siteDist, '404.html'), fallback)
 process.stdout.write('assembled site-dist (docs + demo + 404.html)\n')

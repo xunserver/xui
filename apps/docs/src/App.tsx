@@ -59,17 +59,12 @@ export function App({ path }: { path: string }) {
       const raw = anchor.getAttribute('href')
       if (raw === null || !raw.startsWith('/') || raw.startsWith('//')) return
       const href = stripBase(raw)
-      if (
-        href.startsWith('/components.json') ||
-        href.startsWith('/llms.txt') ||
-        href.startsWith('/docs/') ||
-        href.startsWith('/demo/') && anchor.target === '_blank'
-      ) {
+      if (href.startsWith('/components.json') || href.startsWith('/llms.txt') || href.startsWith('/docs/')) {
         return
       }
-      if (href === '/demo/' || href.startsWith('/demo/')) {
+      if (href === '/live-demo/' || href.startsWith('/live-demo/')) {
         event.preventDefault()
-        navigate('/demo/')
+        navigate('/live-demo/')
         return
       }
       event.preventDefault()

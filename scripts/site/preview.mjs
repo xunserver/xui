@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { createReadStream, existsSync, statSync } from 'node:fs'
+import { existsSync, readFileSync, statSync } from 'node:fs'
 import { createServer } from 'node:http'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -39,13 +39,13 @@ const server = createServer((request, response) => {
   if (!file.startsWith(siteDist + path.sep) || !existsSync(file) || !statSync(file).isFile()) {
     const fallback = path.join(siteDist, '404.html')
     response.writeHead(404, { 'content-type': types['.html'] })
-    response.end(existsSync(fallback) ? createReadStream(fallback) : 'not found')
+    response.end(existsSync(fallback) ? readFileSync(fallback) : 'not found')
     return
   }
   response.writeHead(200, {
     'content-type': types[path.extname(file)] ?? 'application/octet-stream',
   })
-  response.end(createReadStream(file))
+  response.end(readFileSync(file))
 })
 
 server.listen(port, '127.0.0.1', () => {

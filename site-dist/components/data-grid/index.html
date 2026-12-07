@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en" data-xui-theme="trading-dark" data-xui-density="default">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="XUI documentation: public React components, generated props, tested examples, and the machine-readable component manifest."
+    />
+    <script>
+      // Apply the stored theme before the first paint so the static HTML and
+      // the hydrated app never flash the wrong palette.
+      try {
+        var storedTheme = window.localStorage.getItem('xui-docs-theme')
+        if (storedTheme === 'trading-light' || storedTheme === 'trading-dark') {
+          document.documentElement.dataset.xuiTheme = storedTheme
+        }
+      } catch (error) {
+        // Storage can be unavailable in private modes; the dark default stays.
+      }
+    </script>
+    <title>DataGrid · XUI</title>
+    <script type="module" crossorigin src="/xui/assets/index-Bj7zMvvM.js"></script>
+    <link rel="stylesheet" crossorigin href="/xui/assets/index-C_h5IvZI.css">
+  </head>
+  <body>
+    <div id="root"><div><div class="docs-shell"><a class="docs-skip" href="#main">Skip to content</a><header class="docs-header"><a class="docs-brand" href="/xui/"><span class="docs-brand-mark" aria-hidden="true">X</span><span>XUI <span class="docs-brand-sub">docs</span></span></a><div class="docs-header-actions"><a class="docs-header-link" href="/xui/guides/ai/">AI guide</a><a class="docs-header-link" href="/xui/components.json">Manifest</a><button aria-pressed="false" data-testid="docs-theme-toggle" class="xui-button" data-variant="outline" data-size="sm" type="button">Light theme</button></div></header><div class="docs-body"><aside class="docs-sidebar"><nav class="docs-nav" aria-label="Documentation"><div class="docs-nav-section"><a href="/xui/">Overview</a><a data-testid="nav-demo" href="/xui/live-demo/">Live demo</a><a href="/xui/components/">All components (<!-- -->45<!-- --> Core + DataGrid)</a></div><div class="docs-nav-section"><p class="docs-nav-heading">Guides</p><a href="/xui/guides/installation/">Installation</a><a href="/xui/guides/theming/">Theming</a><a href="/xui/guides/ai/">AI guide</a><a href="/xui/guides/data-grid/">DataGrid</a></div><div class="docs-nav-section"><p class="docs-nav-heading">Actions</p><ul><li><a href="/xui/components/button/" data-testid="nav-button">Button</a></li><li><a href="/xui/components/button-group/" data-testid="nav-button-group">ButtonGroup</a></li><li><a href="/xui/components/icon-button/" data-testid="nav-icon-button">IconButton</a></li><li><a href="/xui/components/toggle/" data-testid="nav-toggle">Toggle</a></li><li><a href="/xui/components/toggle-group/" data-testid="nav-toggle-group">ToggleGroup</a></li></ul></div><div class="docs-nav-section"><p class="docs-nav-heading">Forms</p><ul><li><a href="/xui/components/checkbox/" data-testid="nav-checkbox">Checkbox</a></li><li><a href="/xui/components/combobox/" data-testid="nav-combobox">Combobox</a></li><li><a href="/xui/components/field/" data-testid="nav-field">Field</a></li><li><a href="/xui/components/input/" data-testid="nav-input">Input</a></li><li><a href="/xui/components/input-group/" data-testid="nav-input-group">InputGroup</a></li><li><a href="/xui/components/native-select/" data-testid="nav-native-select">NativeSelect</a></li><li><a href="/xui/components/number-field/" data-testid="nav-number-field">NumberField</a></li><li><a href="/xui/components/radio-group/" data-testid="nav-radio-group">RadioGroup</a></li><li><a href="/xui/components/select/" data-testid="nav-select">Select</a></li><li><a href="/xui/components/switch/" data-testid="nav-switch">Switch</a></li><li><a href="/xui/components/textarea/" data-testid="nav-textarea">Textarea</a></li></ul></div><div class="docs-nav-section"><p class="docs-nav-heading">Overlay</p><ul><li><a href="/xui/components/alert-dialog/" data-testid="nav-alert-dialog">AlertDialog</a></li><li><a href="/xui/components/context-menu/" data-testid="nav-context-menu">ContextMenu</a></li><li><a href="/xui/components/dialog/" data-testid="nav-dialog">Dialog</a></li><li><a href="/xui/components/drawer/" data-testid="nav-drawer">Drawer</a></li><li><a href="/xui/components/dropdown-menu/" data-testid="nav-dropdown-menu">DropdownMenu</a></li><li><a href="/xui/components/popover/" data-testid="nav-popover">Popover</a></li><li><a href="/xui/components/tooltip/" data-testid="nav-tooltip">Tooltip</a></li></ul></div><div class="docs-nav-section"><p class="docs-nav-heading">Navigation</p><ul><li><a href="/xui/components/accordion/" data-testid="nav-accordion">Accordion</a></li><li><a href="/xui/components/breadcrumb/" data-testid="nav-breadcrumb">Breadcrumb</a></li><li><a href="/xui/components/collapsible/" data-testid="nav-collapsible">Collapsible</a></li><li><a href="/xui/components/pagination/" data-testid="nav-pagination">Pagination</a></li><li><a href="/xui/components/tabs/" data-testid="nav-tabs">Tabs</a></li></ul></div><div class="docs-nav-section"><p class="docs-nav-heading">Feedback</p><ul><li><a href="/xui/components/alert/" data-testid="nav-alert">Alert</a></li><li><a href="/xui/components/empty-state/" data-testid="nav-empty-state">EmptyState</a></li><li><a href="/xui/components/progress/" data-testid="nav-progress">Progress</a></li><li><a href="/xui/components/skeleton/" data-testid="nav-skeleton">Skeleton</a></li><li><a href="/xui/components/spinner/" data-testid="nav-spinner">Spinner</a></li><li><a href="/xui/components/toast/" data-testid="nav-toast">Toast</a></li></ul></div><div class="docs-nav-section"><p class="docs-nav-heading">Display</p><ul><li><a href="/xui/components/avatar/" data-testid="nav-avatar">Avatar</a></li><li><a href="/xui/components/badge/" data-testid="nav-badge">Badge</a></li><li><a href="/xui/components/card/" data-testid="nav-card">Card</a></li><li><a href="/xui/components/description-list/" data-testid="nav-description-list">DescriptionList</a></li><li><a href="/xui/components/kbd/" data-testid="nav-kbd">Kbd</a></li><li><a href="/xui/components/separator/" data-testid="nav-separator">Separator</a></li></ul></div><div class="docs-nav-section"><p class="docs-nav-heading">Desktop</p><ul><li><a href="/xui/components/panel/" data-testid="nav-panel">Panel</a></li><li><a href="/xui/components/resizable/" data-testid="nav-resizable">Resizable</a></li><li><a href="/xui/components/toolbar/" data-testid="nav-toolbar">Toolbar</a></li></ul></div><div class="docs-nav-section"><p class="docs-nav-heading">Data</p><ul><li><a href="/xui/components/table/" data-testid="nav-table">Table</a></li></ul></div><div class="docs-nav-section"><p class="docs-nav-heading">Utility</p><ul><li><a href="/xui/components/visually-hidden/" data-testid="nav-visually-hidden">VisuallyHidden</a></li></ul></div><div class="docs-nav-section"><p class="docs-nav-heading">DataGrid (beta)</p><ul><li><a href="/xui/components/data-grid/" data-testid="nav-data-grid">DataGrid<span class="docs-nav-beta">beta</span></a></li></ul></div><div class="docs-nav-section"><p class="docs-nav-heading">Artifacts</p><a href="/xui/components.json">components.json</a><a href="/xui/llms.txt">llms.txt</a><p class="docs-muted docs-nav-meta">46<!-- --> components · <!-- -->29<!-- --> tokens</p></div></nav></aside><main id="main" class="docs-main" tabindex="-1"><article class="docs-page docs-component-page"><p class="docs-eyebrow">data-grid<!-- --> · <code>@xui/data-grid</code></p><div class="docs-title-row"><h1>DataGrid</h1><span class="docs-status docs-status-beta" data-testid="docs-status">Beta</span></div><p class="docs-lede">Virtualized data grid with stable row identity, controlled state, and app-owned realtime stores.</p><p class="docs-imports">Import:<!-- --> <code>@xui/data-grid</code><span class="docs-since">since <!-- -->0.1.0</span></p><section class="docs-section"><h2>Overview</h2><div class="docs-prose"><p>DataGrid is a separate beta package for large, virtualized datasets. It is not an advanced Table and does not live in <code>@xui/react</code>. It owns its scroll viewport, requires stable row identity through <code>getRowId</code>, and uses a fixed row height in 0.x.</p>
+<p>The public contract is:</p>
+<ul>
+<li><code>DataGridColumn&lt;T&gt;</code> describes one column: <code>id</code>, <code>header</code>, optional <code>accessor</code>, optional <code>cell</code>, <code>sortable</code>, <code>width</code>, <code>minWidth</code>, <code>maxWidth</code>, and <code>align</code> (<code>&#39;start&#39; | &#39;center&#39; | &#39;end&#39;</code>). Use <code>cell</code> with the <code>DataGridCellContext&lt;T&gt;</code> fields <code>row</code>, <code>rowId</code>, <code>column</code>, <code>rowIndex</code>, <code>columnIndex</code>, <code>value</code>, and <code>realtimeValue</code>.</li>
+<li><code>DataGridState</code> is the full normalized state: <code>sorting</code>, <code>rowSelection</code>, <code>columnOrder</code>, <code>columnVisibility</code>, <code>columnSizing</code>, and <code>columnPinning</code>. Controlled usage passes a <code>Partial&lt;DataGridState&gt;</code> to <code>state</code>; omitted keys stay uncontrolled. <code>onStateChange</code> always reports the full state.</li>
+<li><code>selectionMode</code> is <code>&#39;none&#39;</code> (default), <code>&#39;single&#39;</code>, or <code>&#39;multiple&#39;</code>. Selection is a list of row ids. Set <code>data-no-row-select</code> on a column to keep its cells out of row selection.</li>
+<li>Keyboard: arrow keys move one cell, Home and End move within a row, and Space toggles row selection when a selection mode is enabled. <code>onRowActivate</code> fires on Enter/Space activation.</li>
+<li><code>realtime</code> accepts <code>{ store, columnIds?, active? }</code>. <code>store</code> implements <code>subscribe(key, listener)</code>, <code>getSnapshot(key)</code>, and optional <code>getServerSnapshot(key)</code> for <code>useSyncExternalStore</code>. XUI does not own the data source; the application publishes prices and notifies listeners.</li>
+<li><code>ref</code> exposes <code>DataGridHandle</code> for imperative work: <code>focusCell</code>, <code>scrollToRow</code>, <code>scrollToIndex</code>, <code>getVisibleRange</code>, <code>getState</code>, <code>setState</code>, <code>setSorting</code>, <code>toggleSort</code>, <code>setRowSelection</code>, column visibility/pinning/order/size, and <code>moveColumn</code>.</li>
+</ul>
+</div></section><section class="docs-section"><h2>Usage</h2><div class="docs-prose"><pre><code class="language-tsx">import { DataGrid, type DataGridColumn } from &#39;@xui/data-grid&#39;
+
+interface Trade {
+  id: string
+  symbol: string
+  price: number
+}
+
+const columns: DataGridColumn&lt;Trade&gt;[] = [
+  { id: &#39;symbol&#39;, header: &#39;Symbol&#39;, width: 120, sortable: true },
+  { id: &#39;price&#39;, header: &#39;Price&#39;, width: 120, align: &#39;end&#39; },
+]
+
+&lt;DataGrid
+  aria-label=&quot;Trade blotter&quot;
+  rows={rows}
+  columns={columns}
+  getRowId={(row) =&gt; row.id}
+  selectionMode=&quot;multiple&quot;
+  height={320}
+/&gt;
+</code></pre>
+<p>Import the DataGrid stylesheet after Core styles: <code>@import &quot;@xui/data-grid/styles.css&quot;</code>. The grid needs a bounded height (<code>height</code> or a sized parent) and a fixed <code>rowHeight</code> (default 32).</p>
+<p>Server-safe: import the namespace from <code>@xui/data-grid</code> or the part from <code>@xui/data-grid</code>. Only components that own browser state need a client boundary.</p>
+</div></section><section class="docs-section" data-testid="docs-props-section"><h2>Props</h2><div class="docs-props" data-testid="docs-props"><section class="docs-props-part"><h3><code>DataGrid</code><span class="docs-props-element"> <!-- -->renders <code>&lt;<!-- -->div<!-- -->&gt;</code></span></h3><p class="docs-props-type">Props type: <code>DataGridProps</code></p><table><thead><tr><th scope="col">Prop</th><th scope="col">Type</th><th scope="col">Default</th></tr></thead><tbody><tr><th scope="row"><code>rows</code></th><td><code>readonly T[]</code></td><td><span class="docs-muted">—</span></td></tr><tr><th scope="row"><code>columns</code></th><td><code>readonly DataGridColumn&lt;T&gt;[]</code></td><td><span class="docs-muted">—</span></td></tr><tr><th scope="row"><code>getRowId</code></th><td><code>(row: T) =&gt; DataGridRowId</code></td><td><span class="docs-muted">—</span></td></tr><tr><th scope="row"><code>rowHeight</code><span class="docs-optional"> optional</span></th><td><code>number</code></td><td><code>32</code></td></tr><tr><th scope="row"><code>overscan</code><span class="docs-optional"> optional</span></th><td><code>number</code></td><td><span class="docs-muted">—</span></td></tr><tr><th scope="row"><code>height</code><span class="docs-optional"> optional</span></th><td><code>number | string</code></td><td><span class="docs-muted">—</span></td></tr><tr><th scope="row"><code>selectionMode</code><span class="docs-optional"> optional</span></th><td><code>&#x27;none&#x27; | &#x27;single&#x27; | &#x27;multiple&#x27;</code></td><td><code>none</code></td></tr><tr><th scope="row"><code>manualSorting</code><span class="docs-optional"> optional</span></th><td><code>boolean</code></td><td><span class="docs-muted">—</span></td></tr><tr><th scope="row"><code>state</code><span class="docs-optional"> optional</span></th><td><code>Partial&lt;DataGridState&gt;</code></td><td><span class="docs-muted">—</span></td></tr><tr><th scope="row"><code>defaultState</code><span class="docs-optional"> optional</span></th><td><code>Partial&lt;DataGridState&gt;</code></td><td><span class="docs-muted">—</span></td></tr><tr><th scope="row"><code>onStateChange</code><span class="docs-optional"> optional</span></th><td><code>((state: DataGridState) =&gt; void)</code></td><td><span class="docs-muted">—</span></td></tr><tr><th scope="row"><code>onRowActivate</code><span class="docs-optional"> optional</span></th><td><code>((row: T) =&gt; void)</code></td><td><span class="docs-muted">—</span></td></tr><tr><th scope="row"><code>realtime</code><span class="docs-optional"> optional</span></th><td><code>DataGridRealtimeOptions</code></td><td><span class="docs-muted">—</span></td></tr><tr><th scope="row"><code>active</code><span class="docs-optional"> optional</span></th><td><code>boolean</code></td><td><span class="docs-muted">—</span></td></tr><tr><th scope="row"><code>emptyMessage</code><span class="docs-optional"> optional</span></th><td><code>ReactNode</code></td><td><span class="docs-muted">—</span></td></tr><tr><th scope="row"><code>getRowLabel</code><span class="docs-optional"> optional</span></th><td><code>((row: T) =&gt; string)</code></td><td><span class="docs-muted">—</span></td></tr><tr><th scope="row"><code>className</code><span class="docs-optional"> optional</span></th><td><code>string</code></td><td><span class="docs-muted">—</span></td></tr><tr><th scope="row"><code>style</code><span class="docs-optional"> optional</span></th><td><code>CSSProperties</code></td><td><span class="docs-muted">—</span></td></tr><tr><th scope="row"><code>id</code><span class="docs-optional"> optional</span></th><td><code>string</code></td><td><span class="docs-muted">—</span></td></tr><tr><th scope="row"><code>aria-label</code><span class="docs-optional"> optional</span></th><td><code>string</code></td><td><span class="docs-muted">—</span></td></tr><tr><th scope="row"><code>aria-labelledby</code><span class="docs-optional"> optional</span></th><td><code>string</code></td><td><span class="docs-muted">—</span></td></tr><tr><th scope="row"><code>aria-describedby</code><span class="docs-optional"> optional</span></th><td><code>string</code></td><td><span class="docs-muted">—</span></td></tr><tr><th scope="row"><code>data-testid</code><span class="docs-optional"> optional</span></th><td><code>string</code></td><td><span class="docs-muted">—</span></td></tr></tbody></table></section><section class="docs-type-shapes" data-testid="docs-type-shapes"><h3>Type shapes</h3><div class="docs-type-shape"><h4><code>DataGridColumn</code></h4><pre><code>export interface DataGridColumn&lt;T&gt; {
+    readonly id: string;
+    readonly header: ReactNode | ((context: DataGridHeaderContext&lt;T&gt;) =&gt; ReactNode);
+    readonly accessor?: ((row: T) =&gt; unknown) | undefined;
+    readonly cell?: ((context: DataGridCellContext&lt;T&gt;) =&gt; ReactNode) | undefined;
+    readonly sortable?: boolean | undefined;
+    readonly sortComparator?: ((a: T, b: T) =&gt; number) | undefined;
+    readonly resizable?: boolean | undefined;
+    readonly width?: number | undefined;
+    readonly minWidth?: number | undefined;
+    readonly maxWidth?: number | undefined;
+    readonly align?: &#x27;start&#x27; | &#x27;center&#x27; | &#x27;end&#x27; | undefined;
+}</code></pre></div><div class="docs-type-shape"><h4><code>DataGridState</code></h4><pre><code>export interface DataGridState {
+    readonly sorting: readonly DataGridSort[];
+    readonly rowSelection: readonly DataGridRowId[];
+    readonly columnOrder: readonly string[];
+    readonly columnVisibility: Readonly&lt;Record&lt;string, boolean&gt;&gt;;
+    readonly columnSizing: Readonly&lt;Record&lt;string, number&gt;&gt;;
+    readonly columnPinning: DataGridColumnPinning;
+}</code></pre></div><div class="docs-type-shape"><h4><code>DataGridHandle</code></h4><pre><code>export interface DataGridHandle {
+    /** Root grid element. */
+    readonly element: HTMLDivElement | null;
+    /** Focus the cell at a row id and column id. */
+    focusCell(rowId: DataGridRowId, columnId: string): void;
+    /** Scroll a row into view, optionally aligned. */
+    scrollToRow(rowId: DataGridRowId, options?: DataGridScrollOptions): void;
+    /** Scroll to a row index. */
+    scrollToIndex(index: number, options?: DataGridScrollOptions): void;
+    /** Visible row range, or null before layout. */
+    getVisibleRange(): {
+        startIndex: number;
+        endIndex: number;
+    } | null;
+    /** Current controlled or uncontrolled state snapshot. */
+    getState(): DataGridState;
+    /** Apply a state updater. */
+    setState(updater: DataGridStateUpdater): void;
+    /** Replace the sorting model. */
+    setSorting(sorting: readonly DataGridSort[]): void;
+    /** Toggle sorting for one column. */
+    toggleSort(columnId: string, additive?: boolean): void;
+    /** Replace the selected row ids. */
+    setRowSelection(rowIds: readonly DataGridRowId[]): void;
+    /** Show or hide one column. */
+    setColumnVisibility(columnId: string, visible: boolean): void;
+    /** Pin a column to an edge, or unpin it. */
+    setColumnPinned(columnId: string, position: &#x27;left&#x27; | &#x27;right&#x27; | false): void;
+    /** Replace the visible column order. */
+    setColumnOrder(columnIds: readonly string[]): void;
+    /** Set a column&#x27;s pixel width. */
+    setColumnSize(columnId: string, width: number): void;
+    /** Move a column to a target index. */
+    moveColumn(columnId: string, targetIndex: number): void;
+}</code></pre></div><div class="docs-type-shape"><h4><code>DataGridRealtimeStore</code></h4><pre><code>export interface DataGridRealtimeStore&lt;TValue = unknown&gt; {
+    subscribe(key: DataGridCellKey, listener: () =&gt; void): () =&gt; void;
+    getSnapshot(key: DataGridCellKey): TValue;
+    getServerSnapshot?(key: DataGridCellKey): TValue;
+}</code></pre></div><div class="docs-type-shape"><h4><code>DataGridRealtimeOptions</code></h4><pre><code>export interface DataGridRealtimeOptions&lt;TValue = unknown&gt; {
+    readonly store: DataGridRealtimeStore&lt;TValue&gt;;
+    readonly columnIds?: readonly string[] | undefined;
+    readonly active?: boolean | undefined;
+}</code></pre></div><div class="docs-type-shape"><h4><code>DataGridCellContext</code></h4><pre><code>export interface DataGridCellContext&lt;T&gt; {
+    readonly row: T;
+    readonly rowId: DataGridRowId;
+    readonly column: DataGridColumn&lt;T&gt;;
+    readonly rowIndex: number;
+    readonly columnIndex: number;
+    readonly value: unknown;
+    readonly realtimeValue: unknown;
+}</code></pre></div><div class="docs-type-shape"><h4><code>DataGridSort</code></h4><pre><code>export interface DataGridSort {
+    readonly id: string;
+    readonly desc: boolean;
+}</code></pre></div><div class="docs-type-shape"><h4><code>DataGridSelectionMode</code></h4><pre><code>export type DataGridSelectionMode = &#x27;none&#x27; | &#x27;single&#x27; | &#x27;multiple&#x27;;</code></pre></div><div class="docs-type-shape"><h4><code>DataGridStateUpdater</code></h4><pre><code>export type DataGridStateUpdater = DataGridState | ((previous: DataGridState) =&gt; DataGridState);</code></pre></div><div class="docs-type-shape"><h4><code>DataGridScrollOptions</code></h4><pre><code>export interface DataGridScrollOptions {
+    readonly align?: &#x27;start&#x27; | &#x27;center&#x27; | &#x27;end&#x27; | &#x27;auto&#x27;;
+}</code></pre></div></section></div></section><section class="docs-section" data-testid="docs-accessibility"><h2>Accessibility</h2><h3>Keyboard</h3><ul><li>Arrow keys move one cell; Home and End move within a row; Space toggles row selection when a selection mode is enabled.</li></ul><h3>Notes</h3><ul><li>Row identity always comes from getRowId. Fixed row height is required in 0.x.</li><li>selectionMode is none, single, or multiple; selection is a list of row ids.</li><li>realtime reads from an application-owned store compatible with useSyncExternalStore.</li></ul></section><section class="docs-section" data-testid="docs-theming"><h2>Theming</h2><div class="docs-theming-grid"><div><h3>Classes</h3><ul class="docs-chips"><li><code>.xui-data-grid</code></li><li><code>.xui-data-grid-body</code></li><li><code>.xui-data-grid-cell</code></li><li><code>.xui-data-grid-empty</code></li><li><code>.xui-data-grid-header</code></li><li><code>.xui-data-grid-header-cell</code></li><li><code>.xui-data-grid-header-label</code></li><li><code>.xui-data-grid-resize-handle</code></li><li><code>.xui-data-grid-row</code></li><li><code>.xui-data-grid-sort</code></li><li><code>.xui-data-grid-sort-indicator</code></li><li><code>.xui-data-grid-sort-label</code></li><li><code>.xui-data-grid-viewport</code></li></ul></div><div><h3>Data attributes</h3><ul class="docs-chips"><li><code>data-align</code></li><li><code>data-column-id</code></li><li><code>data-focused</code></li><li><code>data-grid</code></li><li><code>data-no-row-select</code></li><li><code>data-pinned</code></li><li><code>data-row-id</code></li><li><code>data-row-index</code></li><li><code>data-row-parity</code></li><li><code>data-selected</code></li><li><code>data-selection-mode</code></li></ul></div><div><h3>CSS variables</h3><ul class="docs-chips"><li><code>--data-grid-bg</code></li><li><code>--data-grid-border</code></li><li><code>--data-grid-current-row-bg</code></li><li><code>--data-grid-fg</code></li><li><code>--data-grid-focus-ring</code></li><li><code>--data-grid-header-bg</code></li><li><code>--data-grid-header-height</code></li><li><code>--data-grid-muted-fg</code></li><li><code>--data-grid-row-alt-bg</code></li><li><code>--data-grid-row-bg</code></li><li><code>--data-grid-selected-bg</code></li></ul></div></div></section><section class="docs-section" data-testid="docs-examples-section"><h2>Examples</h2><div class="docs-example-block"><h3><code>basic</code></h3><div class="docs-example" data-testid="docs-example-data-grid-basic"><div class="docs-example-render"><div data-testid="example-data-grid-basic" style="height:240px"><div class="xui-data-grid" style="height:220px" data-selection-mode="multiple"><div class="xui-data-grid-viewport" role="grid" tabindex="-1" aria-label="Trade blotter" aria-rowcount="4" aria-colcount="3" aria-multiselectable="true"><div class="xui-data-grid-header" role="row" aria-rowindex="1" style="width:360px;min-width:100%"><div role="columnheader" aria-colindex="1" aria-sort="none" class="xui-data-grid-header-cell" data-column-id="symbol" tabindex="-1" style="width:120px;min-width:120px;max-width:120px;flex:0 0 120px"><div class="xui-data-grid-header-label" draggable="true"><button type="button" class="xui-data-grid-sort" tabindex="-1"><span class="xui-data-grid-sort-label">Symbol</span><span class="xui-data-grid-sort-indicator" aria-hidden="true"></span></button></div><div role="separator" aria-orientation="vertical" aria-label="Resize symbol" aria-valuenow="120" aria-valuemin="60" aria-valuemax="800" tabindex="-1" class="xui-data-grid-resize-handle"></div></div><div role="columnheader" aria-colindex="2" aria-sort="none" class="xui-data-grid-header-cell" data-column-id="price" tabindex="-1" data-align="end" style="width:120px;min-width:120px;max-width:120px;flex:0 0 120px"><div class="xui-data-grid-header-label" draggable="true"><button type="button" class="xui-data-grid-sort" tabindex="-1"><span class="xui-data-grid-sort-label">Price</span><span class="xui-data-grid-sort-indicator" aria-hidden="true"></span></button></div><div role="separator" aria-orientation="vertical" aria-label="Resize price" aria-valuenow="120" aria-valuemin="60" aria-valuemax="800" tabindex="-1" class="xui-data-grid-resize-handle"></div></div><div role="columnheader" aria-colindex="3" aria-sort="none" class="xui-data-grid-header-cell" data-column-id="venue" tabindex="-1" style="width:120px;min-width:120px;max-width:120px;flex:0 0 120px"><div class="xui-data-grid-header-label" draggable="true"><button type="button" class="xui-data-grid-sort" tabindex="-1"><span class="xui-data-grid-sort-label">Venue</span><span class="xui-data-grid-sort-indicator" aria-hidden="true"></span></button></div><div role="separator" aria-orientation="vertical" aria-label="Resize venue" aria-valuenow="120" aria-valuemin="60" aria-valuemax="800" tabindex="-1" class="xui-data-grid-resize-handle"></div></div></div><div class="xui-data-grid-body" style="height:96px;width:360px;min-width:100%;position:relative"><div role="row" aria-rowindex="2" aria-selected="false" class="xui-data-grid-row" data-row-id="t-1" data-row-index="0" data-row-parity="even" style="position:absolute;top:0;left:0;width:360px;min-width:100%;height:32px;transform:translateY(0px)"><div role="gridcell" aria-colindex="1" tabindex="0" class="xui-data-grid-cell" data-row-id="t-1" data-column-id="symbol" style="width:120px;min-width:120px;max-width:120px;flex:0 0 120px">AAPL</div><div role="gridcell" aria-colindex="2" tabindex="-1" class="xui-data-grid-cell" data-row-id="t-1" data-column-id="price" data-align="end" style="width:120px;min-width:120px;max-width:120px;flex:0 0 120px">101.25</div><div role="gridcell" aria-colindex="3" tabindex="-1" class="xui-data-grid-cell" data-row-id="t-1" data-column-id="venue" style="width:120px;min-width:120px;max-width:120px;flex:0 0 120px">NASDAQ</div></div><div role="row" aria-rowindex="3" aria-selected="false" class="xui-data-grid-row" data-row-id="t-2" data-row-index="1" data-row-parity="odd" style="position:absolute;top:0;left:0;width:360px;min-width:100%;height:32px;transform:translateY(32px)"><div role="gridcell" aria-colindex="1" tabindex="-1" class="xui-data-grid-cell" data-row-id="t-2" data-column-id="symbol" style="width:120px;min-width:120px;max-width:120px;flex:0 0 120px">MSFT</div><div role="gridcell" aria-colindex="2" tabindex="-1" class="xui-data-grid-cell" data-row-id="t-2" data-column-id="price" data-align="end" style="width:120px;min-width:120px;max-width:120px;flex:0 0 120px">402.1</div><div role="gridcell" aria-colindex="3" tabindex="-1" class="xui-data-grid-cell" data-row-id="t-2" data-column-id="venue" style="width:120px;min-width:120px;max-width:120px;flex:0 0 120px">NASDAQ</div></div><div role="row" aria-rowindex="4" aria-selected="false" class="xui-data-grid-row" data-row-id="t-3" data-row-index="2" data-row-parity="even" style="position:absolute;top:0;left:0;width:360px;min-width:100%;height:32px;transform:translateY(64px)"><div role="gridcell" aria-colindex="1" tabindex="-1" class="xui-data-grid-cell" data-row-id="t-3" data-column-id="symbol" style="width:120px;min-width:120px;max-width:120px;flex:0 0 120px">NVDA</div><div role="gridcell" aria-colindex="2" tabindex="-1" class="xui-data-grid-cell" data-row-id="t-3" data-column-id="price" data-align="end" style="width:120px;min-width:120px;max-width:120px;flex:0 0 120px">121.4</div><div role="gridcell" aria-colindex="3" tabindex="-1" class="xui-data-grid-cell" data-row-id="t-3" data-column-id="venue" style="width:120px;min-width:120px;max-width:120px;flex:0 0 120px">NYSE</div></div></div></div></div></div></div><details class="docs-example-source"><summary>Source code</summary><p class="docs-example-source-link"><a href="/docs/examples/data-grid/basic.tsx">/docs/examples/data-grid/basic.tsx</a></p><pre><code>import { DataGrid, type DataGridColumn } from &#x27;@xui/data-grid&#x27;
+
+interface Trade {
+  id: string
+  symbol: string
+  price: number
+  venue: string
+}
+
+const rows: Trade[] = [
+  { id: &#x27;t-1&#x27;, symbol: &#x27;AAPL&#x27;, price: 101.25, venue: &#x27;NASDAQ&#x27; },
+  { id: &#x27;t-2&#x27;, symbol: &#x27;MSFT&#x27;, price: 402.1, venue: &#x27;NASDAQ&#x27; },
+  { id: &#x27;t-3&#x27;, symbol: &#x27;NVDA&#x27;, price: 121.4, venue: &#x27;NYSE&#x27; },
+]
+
+const columns: DataGridColumn&lt;Trade&gt;[] = [
+  { id: &#x27;symbol&#x27;, header: &#x27;Symbol&#x27;, width: 120, sortable: true },
+  { id: &#x27;price&#x27;, header: &#x27;Price&#x27;, width: 120, align: &#x27;end&#x27;, sortable: true },
+  { id: &#x27;venue&#x27;, header: &#x27;Venue&#x27;, width: 120 },
+]
+
+export default function DataGridBasic() {
+  return (
+    &lt;div data-testid=&quot;example-data-grid-basic&quot; style={{ height: 240 }}&gt;
+      &lt;DataGrid
+        aria-label=&quot;Trade blotter&quot;
+        rows={rows}
+        columns={columns}
+        getRowId={(row) =&gt; row.id}
+        height={220}
+        selectionMode=&quot;multiple&quot;
+      /&gt;
+    &lt;/div&gt;
+  )
+}
+</code></pre></details></div></div><div class="docs-example-block"><h3><code>columns</code></h3><div class="docs-example" data-testid="docs-example-data-grid-columns"><div class="docs-example-render"><div data-testid="example-data-grid-columns" style="height:220px"><div class="xui-data-grid" style="height:200px" data-selection-mode="none"><div class="xui-data-grid-viewport" role="grid" tabindex="-1" aria-label="Column shapes" aria-rowcount="4" aria-colcount="3"><div class="xui-data-grid-header" role="row" aria-rowindex="1" style="width:340px;min-width:100%"><div role="columnheader" aria-colindex="1" aria-sort="none" class="xui-data-grid-header-cell" data-column-id="symbol" tabindex="-1" style="width:110px;min-width:110px;max-width:110px;flex:0 0 110px"><div class="xui-data-grid-header-label" draggable="true"><button type="button" class="xui-data-grid-sort" tabindex="-1"><span class="xui-data-grid-sort-label">Symbol</span><span class="xui-data-grid-sort-indicator" aria-hidden="true"></span></button></div><div role="separator" aria-orientation="vertical" aria-label="Resize symbol" aria-valuenow="110" aria-valuemin="60" aria-valuemax="800" tabindex="-1" class="xui-data-grid-resize-handle"></div></div><div role="columnheader" aria-colindex="2" aria-sort="none" class="xui-data-grid-header-cell" data-column-id="price" tabindex="-1" data-align="end" style="width:120px;min-width:120px;max-width:120px;flex:0 0 120px"><div class="xui-data-grid-header-label" draggable="true"><button type="button" class="xui-data-grid-sort" tabindex="-1"><span class="xui-data-grid-sort-label">Price</span><span class="xui-data-grid-sort-indicator" aria-hidden="true"></span></button></div><div role="separator" aria-orientation="vertical" aria-label="Resize price" aria-valuenow="120" aria-valuemin="90" aria-valuemax="180" tabindex="-1" class="xui-data-grid-resize-handle"></div></div><div role="columnheader" aria-colindex="3" aria-sort="none" class="xui-data-grid-header-cell" data-column-id="change" tabindex="-1" data-align="end" style="width:110px;min-width:110px;max-width:110px;flex:0 0 110px"><div class="xui-data-grid-header-label" draggable="true"><button type="button" class="xui-data-grid-sort" tabindex="-1"><span class="xui-data-grid-sort-label">Change</span><span class="xui-data-grid-sort-indicator" aria-hidden="true"></span></button></div><div role="separator" aria-orientation="vertical" aria-label="Resize change" aria-valuenow="110" aria-valuemin="60" aria-valuemax="800" tabindex="-1" class="xui-data-grid-resize-handle"></div></div></div><div class="xui-data-grid-body" style="height:96px;width:340px;min-width:100%;position:relative"><div role="row" aria-rowindex="2" class="xui-data-grid-row" data-row-id="t-1" data-row-index="0" data-row-parity="even" style="position:absolute;top:0;left:0;width:340px;min-width:100%;height:32px;transform:translateY(0px)"><div role="gridcell" aria-colindex="1" tabindex="0" class="xui-data-grid-cell" data-row-id="t-1" data-column-id="symbol" style="width:110px;min-width:110px;max-width:110px;flex:0 0 110px">AAPL</div><div role="gridcell" aria-colindex="2" tabindex="-1" class="xui-data-grid-cell" data-row-id="t-1" data-column-id="price" data-align="end" style="width:120px;min-width:120px;max-width:120px;flex:0 0 120px">101.25</div><div role="gridcell" aria-colindex="3" tabindex="-1" class="xui-data-grid-cell" data-row-id="t-1" data-column-id="change" data-align="end" style="width:110px;min-width:110px;max-width:110px;flex:0 0 110px">+1.4%</div></div><div role="row" aria-rowindex="3" class="xui-data-grid-row" data-row-id="t-2" data-row-index="1" data-row-parity="odd" style="position:absolute;top:0;left:0;width:340px;min-width:100%;height:32px;transform:translateY(32px)"><div role="gridcell" aria-colindex="1" tabindex="-1" class="xui-data-grid-cell" data-row-id="t-2" data-column-id="symbol" style="width:110px;min-width:110px;max-width:110px;flex:0 0 110px">MSFT</div><div role="gridcell" aria-colindex="2" tabindex="-1" class="xui-data-grid-cell" data-row-id="t-2" data-column-id="price" data-align="end" style="width:120px;min-width:120px;max-width:120px;flex:0 0 120px">402.1</div><div role="gridcell" aria-colindex="3" tabindex="-1" class="xui-data-grid-cell" data-row-id="t-2" data-column-id="change" data-align="end" style="width:110px;min-width:110px;max-width:110px;flex:0 0 110px">-0.6%</div></div><div role="row" aria-rowindex="4" class="xui-data-grid-row" data-row-id="t-3" data-row-index="2" data-row-parity="even" style="position:absolute;top:0;left:0;width:340px;min-width:100%;height:32px;transform:translateY(64px)"><div role="gridcell" aria-colindex="1" tabindex="-1" class="xui-data-grid-cell" data-row-id="t-3" data-column-id="symbol" style="width:110px;min-width:110px;max-width:110px;flex:0 0 110px">NVDA</div><div role="gridcell" aria-colindex="2" tabindex="-1" class="xui-data-grid-cell" data-row-id="t-3" data-column-id="price" data-align="end" style="width:120px;min-width:120px;max-width:120px;flex:0 0 120px">121.4</div><div role="gridcell" aria-colindex="3" tabindex="-1" class="xui-data-grid-cell" data-row-id="t-3" data-column-id="change" data-align="end" style="width:110px;min-width:110px;max-width:110px;flex:0 0 110px">+2.1%</div></div></div></div></div></div></div><details class="docs-example-source"><summary>Source code</summary><p class="docs-example-source-link"><a href="/docs/examples/data-grid/columns.tsx">/docs/examples/data-grid/columns.tsx</a></p><pre><code>import { DataGrid, type DataGridColumn } from &#x27;@xui/data-grid&#x27;
+
+interface Trade {
+  id: string
+  symbol: string
+  price: number
+  change: number
+}
+
+const rows: Trade[] = [
+  { id: &#x27;t-1&#x27;, symbol: &#x27;AAPL&#x27;, price: 101.25, change: 1.4 },
+  { id: &#x27;t-2&#x27;, symbol: &#x27;MSFT&#x27;, price: 402.1, change: -0.6 },
+  { id: &#x27;t-3&#x27;, symbol: &#x27;NVDA&#x27;, price: 121.4, change: 2.1 },
+]
+
+const columns: DataGridColumn&lt;Trade&gt;[] = [
+  { id: &#x27;symbol&#x27;, header: &#x27;Symbol&#x27;, width: 110, sortable: true },
+  {
+    id: &#x27;price&#x27;,
+    header: &#x27;Price&#x27;,
+    width: 120,
+    minWidth: 90,
+    maxWidth: 180,
+    align: &#x27;end&#x27;,
+    resizable: true,
+    accessor: (row) =&gt; row.price,
+    sortable: true,
+  },
+  {
+    id: &#x27;change&#x27;,
+    header: &#x27;Change&#x27;,
+    width: 110,
+    align: &#x27;end&#x27;,
+    cell: ({ value }) =&gt; {
+      const change = Number(value)
+      return `${change &gt; 0 ? &#x27;+&#x27; : &#x27;&#x27;}${change}%`
+    },
+  },
+]
+
+export default function DataGridColumns() {
+  return (
+    &lt;div data-testid=&quot;example-data-grid-columns&quot; style={{ height: 220 }}&gt;
+      &lt;DataGrid
+        aria-label=&quot;Column shapes&quot;
+        rows={rows}
+        columns={columns}
+        getRowId={(row) =&gt; row.id}
+        height={200}
+      /&gt;
+    &lt;/div&gt;
+  )
+}
+</code></pre></details></div></div><div class="docs-example-block"><h3><code>controlled</code></h3><div class="docs-example" data-testid="docs-example-data-grid-controlled"><div class="docs-example-render"><div data-testid="example-data-grid-controlled" style="height:240px"><div class="xui-data-grid" style="height:220px" data-selection-mode="none"><div class="xui-data-grid-viewport" role="grid" tabindex="-1" aria-label="Controlled blotter" aria-rowcount="4" aria-colcount="3"><div class="xui-data-grid-header" role="row" aria-rowindex="1" style="width:360px;min-width:100%"><div role="columnheader" aria-colindex="1" aria-sort="none" class="xui-data-grid-header-cell" data-column-id="symbol" tabindex="-1" style="width:120px;min-width:120px;max-width:120px;flex:0 0 120px"><div class="xui-data-grid-header-label" draggable="true"><button type="button" class="xui-data-grid-sort" tabindex="-1"><span class="xui-data-grid-sort-label">Symbol</span><span class="xui-data-grid-sort-indicator" aria-hidden="true"></span></button></div><div role="separator" aria-orientation="vertical" aria-label="Resize symbol" aria-valuenow="120" aria-valuemin="60" aria-valuemax="800" tabindex="-1" class="xui-data-grid-resize-handle"></div></div><div role="columnheader" aria-colindex="2" aria-sort="none" class="xui-data-grid-header-cell" data-column-id="price" tabindex="-1" data-align="end" style="width:120px;min-width:120px;max-width:120px;flex:0 0 120px"><div class="xui-data-grid-header-label" draggable="true"><button type="button" class="xui-data-grid-sort" tabindex="-1"><span class="xui-data-grid-sort-label">Price</span><span class="xui-data-grid-sort-indicator" aria-hidden="true"></span></button></div><div role="separator" aria-orientation="vertical" aria-label="Resize price" aria-valuenow="120" aria-valuemin="60" aria-valuemax="800" tabindex="-1" class="xui-data-grid-resize-handle"></div></div><div role="columnheader" aria-colindex="3" aria-sort="none" class="xui-data-grid-header-cell" data-column-id="venue" tabindex="-1" style="width:120px;min-width:120px;max-width:120px;flex:0 0 120px"><div class="xui-data-grid-header-label" draggable="true"><button type="button" class="xui-data-grid-sort" tabindex="-1"><span class="xui-data-grid-sort-label">Venue</span><span class="xui-data-grid-sort-indicator" aria-hidden="true"></span></button></div><div role="separator" aria-orientation="vertical" aria-label="Resize venue" aria-valuenow="120" aria-valuemin="60" aria-valuemax="800" tabindex="-1" class="xui-data-grid-resize-handle"></div></div></div><div class="xui-data-grid-body" style="height:96px;width:360px;min-width:100%;position:relative"><div role="row" aria-rowindex="2" class="xui-data-grid-row" data-row-id="t-1" data-row-index="0" data-row-parity="even" style="position:absolute;top:0;left:0;width:360px;min-width:100%;height:32px;transform:translateY(0px)"><div role="gridcell" aria-colindex="1" tabindex="0" class="xui-data-grid-cell" data-row-id="t-1" data-column-id="symbol" style="width:120px;min-width:120px;max-width:120px;flex:0 0 120px">AAPL</div><div role="gridcell" aria-colindex="2" tabindex="-1" class="xui-data-grid-cell" data-row-id="t-1" data-column-id="price" data-align="end" style="width:120px;min-width:120px;max-width:120px;flex:0 0 120px">101.25</div><div role="gridcell" aria-colindex="3" tabindex="-1" class="xui-data-grid-cell" data-row-id="t-1" data-column-id="venue" style="width:120px;min-width:120px;max-width:120px;flex:0 0 120px">NASDAQ</div></div><div role="row" aria-rowindex="3" class="xui-data-grid-row" data-row-id="t-2" data-row-index="1" data-row-parity="odd" style="position:absolute;top:0;left:0;width:360px;min-width:100%;height:32px;transform:translateY(32px)"><div role="gridcell" aria-colindex="1" tabindex="-1" class="xui-data-grid-cell" data-row-id="t-2" data-column-id="symbol" style="width:120px;min-width:120px;max-width:120px;flex:0 0 120px">MSFT</div><div role="gridcell" aria-colindex="2" tabindex="-1" class="xui-data-grid-cell" data-row-id="t-2" data-column-id="price" data-align="end" style="width:120px;min-width:120px;max-width:120px;flex:0 0 120px">402.1</div><div role="gridcell" aria-colindex="3" tabindex="-1" class="xui-data-grid-cell" data-row-id="t-2" data-column-id="venue" style="width:120px;min-width:120px;max-width:120px;flex:0 0 120px">NASDAQ</div></div><div role="row" aria-rowindex="4" class="xui-data-grid-row" data-row-id="t-3" data-row-index="2" data-row-parity="even" style="position:absolute;top:0;left:0;width:360px;min-width:100%;height:32px;transform:translateY(64px)"><div role="gridcell" aria-colindex="1" tabindex="-1" class="xui-data-grid-cell" data-row-id="t-3" data-column-id="symbol" style="width:120px;min-width:120px;max-width:120px;flex:0 0 120px">NVDA</div><div role="gridcell" aria-colindex="2" tabindex="-1" class="xui-data-grid-cell" data-row-id="t-3" data-column-id="price" data-align="end" style="width:120px;min-width:120px;max-width:120px;flex:0 0 120px">121.4</div><div role="gridcell" aria-colindex="3" tabindex="-1" class="xui-data-grid-cell" data-row-id="t-3" data-column-id="venue" style="width:120px;min-width:120px;max-width:120px;flex:0 0 120px">NYSE</div></div></div></div></div></div></div><details class="docs-example-source"><summary>Source code</summary><p class="docs-example-source-link"><a href="/docs/examples/data-grid/controlled.tsx">/docs/examples/data-grid/controlled.tsx</a></p><pre><code>import { useState } from &#x27;react&#x27;
+import { DataGrid, type DataGridColumn, type DataGridState } from &#x27;@xui/data-grid&#x27;
+
+interface Trade {
+  id: string
+  symbol: string
+  price: number
+  venue: string
+}
+
+const rows: Trade[] = [
+  { id: &#x27;t-1&#x27;, symbol: &#x27;AAPL&#x27;, price: 101.25, venue: &#x27;NASDAQ&#x27; },
+  { id: &#x27;t-2&#x27;, symbol: &#x27;MSFT&#x27;, price: 402.1, venue: &#x27;NASDAQ&#x27; },
+  { id: &#x27;t-3&#x27;, symbol: &#x27;NVDA&#x27;, price: 121.4, venue: &#x27;NYSE&#x27; },
+]
+
+const columns: DataGridColumn&lt;Trade&gt;[] = [
+  { id: &#x27;symbol&#x27;, header: &#x27;Symbol&#x27;, width: 120, sortable: true },
+  { id: &#x27;price&#x27;, header: &#x27;Price&#x27;, width: 120, align: &#x27;end&#x27;, sortable: true },
+  { id: &#x27;venue&#x27;, header: &#x27;Venue&#x27;, width: 120 },
+]
+
+const initialState: DataGridState = {
+  sorting: [],
+  rowSelection: [],
+  columnOrder: [],
+  columnVisibility: {},
+  columnSizing: {},
+  columnPinning: { left: [], right: [] },
+}
+
+export default function DataGridControlled() {
+  const [state, setState] = useState&lt;DataGridState&gt;(initialState)
+  return (
+    &lt;div data-testid=&quot;example-data-grid-controlled&quot; style={{ height: 240 }}&gt;
+      &lt;DataGrid
+        aria-label=&quot;Controlled blotter&quot;
+        rows={rows}
+        columns={columns}
+        getRowId={(row) =&gt; row.id}
+        height={220}
+        state={state}
+        onStateChange={setState}
+      /&gt;
+    &lt;/div&gt;
+  )
+}
+</code></pre></details></div></div><div class="docs-example-block"><h3><code>manual-sorting</code></h3><div class="docs-example" data-testid="docs-example-data-grid-manual-sorting"><div class="docs-example-render"><div data-testid="example-data-grid-manual-sorting" style="height:240px"><div class="xui-data-grid" style="height:220px" data-selection-mode="none"><div class="xui-data-grid-viewport" role="grid" tabindex="-1" aria-label="Server-sorted blotter" aria-rowcount="4" aria-colcount="3"><div class="xui-data-grid-header" role="row" aria-rowindex="1" style="width:360px;min-width:100%"><div role="columnheader" aria-colindex="1" aria-sort="none" class="xui-data-grid-header-cell" data-column-id="symbol" tabindex="-1" style="width:120px;min-width:120px;max-width:120px;flex:0 0 120px"><div class="xui-data-grid-header-label" draggable="true"><button type="button" class="xui-data-grid-sort" tabindex="-1"><span class="xui-data-grid-sort-label">Symbol</span><span class="xui-data-grid-sort-indicator" aria-hidden="true"></span></button></div><div role="separator" aria-orientation="vertical" aria-label="Resize symbol" aria-valuenow="120" aria-valuemin="60" aria-valuemax="800" tabindex="-1" class="xui-data-grid-resize-handle"></div></div><div role="columnheader" aria-colindex="2" aria-sort="none" class="xui-data-grid-header-cell" data-column-id="price" tabindex="-1" data-align="end" style="width:120px;min-width:120px;max-width:120px;flex:0 0 120px"><div class="xui-data-grid-header-label" draggable="true"><button type="button" class="xui-data-grid-sort" tabindex="-1"><span class="xui-data-grid-sort-label">Price</span><span class="xui-data-grid-sort-indicator" aria-hidden="true"></span></button></div><div role="separator" aria-orientation="vertical" aria-label="Resize price" aria-valuenow="120" aria-valuemin="60" aria-valuemax="800" tabindex="-1" class="xui-data-grid-resize-handle"></div></div><div role="columnheader" aria-colindex="3" aria-sort="none" class="xui-data-grid-header-cell" data-column-id="venue" tabindex="-1" style="width:120px;min-width:120px;max-width:120px;flex:0 0 120px"><div class="xui-data-grid-header-label" draggable="true"><button type="button" class="xui-data-grid-sort" tabindex="-1"><span class="xui-data-grid-sort-label">Venue</span><span class="xui-data-grid-sort-indicator" aria-hidden="true"></span></button></div><div role="separator" aria-orientation="vertical" aria-label="Resize venue" aria-valuenow="120" aria-valuemin="60" aria-valuemax="800" tabindex="-1" class="xui-data-grid-resize-handle"></div></div></div><div class="xui-data-grid-body" style="height:96px;width:360px;min-width:100%;position:relative"><div role="row" aria-rowindex="2" class="xui-data-grid-row" data-row-id="t-1" data-row-index="0" data-row-parity="even" style="position:absolute;top:0;left:0;width:360px;min-width:100%;height:32px;transform:translateY(0px)"><div role="gridcell" aria-colindex="1" tabindex="0" class="xui-data-grid-cell" data-row-id="t-1" data-column-id="symbol" style="width:120px;min-width:120px;max-width:120px;flex:0 0 120px">AAPL</div><div role="gridcell" aria-colindex="2" tabindex="-1" class="xui-data-grid-cell" data-row-id="t-1" data-column-id="price" data-align="end" style="width:120px;min-width:120px;max-width:120px;flex:0 0 120px">101.25</div><div role="gridcell" aria-colindex="3" tabindex="-1" class="xui-data-grid-cell" data-row-id="t-1" data-column-id="venue" style="width:120px;min-width:120px;max-width:120px;flex:0 0 120px">NASDAQ</div></div><div role="row" aria-rowindex="3" class="xui-data-grid-row" data-row-id="t-2" data-row-index="1" data-row-parity="odd" style="position:absolute;top:0;left:0;width:360px;min-width:100%;height:32px;transform:translateY(32px)"><div role="gridcell" aria-colindex="1" tabindex="-1" class="xui-data-grid-cell" data-row-id="t-2" data-column-id="symbol" style="width:120px;min-width:120px;max-width:120px;flex:0 0 120px">MSFT</div><div role="gridcell" aria-colindex="2" tabindex="-1" class="xui-data-grid-cell" data-row-id="t-2" data-column-id="price" data-align="end" style="width:120px;min-width:120px;max-width:120px;flex:0 0 120px">402.1</div><div role="gridcell" aria-colindex="3" tabindex="-1" class="xui-data-grid-cell" data-row-id="t-2" data-column-id="venue" style="width:120px;min-width:120px;max-width:120px;flex:0 0 120px">NASDAQ</div></div><div role="row" aria-rowindex="4" class="xui-data-grid-row" data-row-id="t-3" data-row-index="2" data-row-parity="even" style="position:absolute;top:0;left:0;width:360px;min-width:100%;height:32px;transform:translateY(64px)"><div role="gridcell" aria-colindex="1" tabindex="-1" class="xui-data-grid-cell" data-row-id="t-3" data-column-id="symbol" style="width:120px;min-width:120px;max-width:120px;flex:0 0 120px">NVDA</div><div role="gridcell" aria-colindex="2" tabindex="-1" class="xui-data-grid-cell" data-row-id="t-3" data-column-id="price" data-align="end" style="width:120px;min-width:120px;max-width:120px;flex:0 0 120px">121.4</div><div role="gridcell" aria-colindex="3" tabindex="-1" class="xui-data-grid-cell" data-row-id="t-3" data-column-id="venue" style="width:120px;min-width:120px;max-width:120px;flex:0 0 120px">NYSE</div></div></div></div></div></div></div><details class="docs-example-source"><summary>Source code</summary><p class="docs-example-source-link"><a href="/docs/examples/data-grid/manual-sorting.tsx">/docs/examples/data-grid/manual-sorting.tsx</a></p><pre><code>import { useState } from &#x27;react&#x27;
+import { DataGrid, type DataGridColumn, type DataGridSort } from &#x27;@xui/data-grid&#x27;
+
+interface Trade {
+  id: string
+  symbol: string
+  price: number
+  venue: string
+}
+
+const rows: Trade[] = [
+  { id: &#x27;t-1&#x27;, symbol: &#x27;AAPL&#x27;, price: 101.25, venue: &#x27;NASDAQ&#x27; },
+  { id: &#x27;t-2&#x27;, symbol: &#x27;MSFT&#x27;, price: 402.1, venue: &#x27;NASDAQ&#x27; },
+  { id: &#x27;t-3&#x27;, symbol: &#x27;NVDA&#x27;, price: 121.4, venue: &#x27;NYSE&#x27; },
+]
+
+const columns: DataGridColumn&lt;Trade&gt;[] = [
+  { id: &#x27;symbol&#x27;, header: &#x27;Symbol&#x27;, width: 120, sortable: true },
+  { id: &#x27;price&#x27;, header: &#x27;Price&#x27;, width: 120, align: &#x27;end&#x27;, sortable: true },
+  { id: &#x27;venue&#x27;, header: &#x27;Venue&#x27;, width: 120 },
+]
+
+export default function DataGridManualSorting() {
+  const [sorting, setSorting] = useState&lt;readonly DataGridSort[]&gt;([])
+  return (
+    &lt;div data-testid=&quot;example-data-grid-manual-sorting&quot; style={{ height: 240 }}&gt;
+      &lt;DataGrid
+        aria-label=&quot;Server-sorted blotter&quot;
+        rows={rows}
+        columns={columns}
+        getRowId={(row) =&gt; row.id}
+        height={220}
+        manualSorting
+        state={{ sorting }}
+        onStateChange={(next) =&gt; setSorting(next.sorting)}
+      /&gt;
+    &lt;/div&gt;
+  )
+}
+</code></pre></details></div></div><div class="docs-example-block"><h3><code>realtime</code></h3><div class="docs-example" data-testid="docs-example-data-grid-realtime"><div class="docs-example-render"><div data-testid="example-data-grid-realtime" style="height:240px"><div class="xui-data-grid" style="height:220px" data-selection-mode="none"><div class="xui-data-grid-viewport" role="grid" tabindex="-1" aria-label="Realtime blotter" aria-rowcount="4" aria-colcount="2"><div class="xui-data-grid-header" role="row" aria-rowindex="1" style="width:260px;min-width:100%"><div role="columnheader" aria-colindex="1" aria-sort="none" class="xui-data-grid-header-cell" data-column-id="symbol" tabindex="-1" style="width:120px;min-width:120px;max-width:120px;flex:0 0 120px"><div class="xui-data-grid-header-label" draggable="true"><button type="button" class="xui-data-grid-sort" tabindex="-1"><span class="xui-data-grid-sort-label">Symbol</span><span class="xui-data-grid-sort-indicator" aria-hidden="true"></span></button></div><div role="separator" aria-orientation="vertical" aria-label="Resize symbol" aria-valuenow="120" aria-valuemin="60" aria-valuemax="800" tabindex="-1" class="xui-data-grid-resize-handle"></div></div><div role="columnheader" aria-colindex="2" aria-sort="none" class="xui-data-grid-header-cell" data-column-id="price" tabindex="-1" data-align="end" style="width:140px;min-width:140px;max-width:140px;flex:0 0 140px"><div class="xui-data-grid-header-label" draggable="true"><button type="button" class="xui-data-grid-sort" tabindex="-1"><span class="xui-data-grid-sort-label">Price</span><span class="xui-data-grid-sort-indicator" aria-hidden="true"></span></button></div><div role="separator" aria-orientation="vertical" aria-label="Resize price" aria-valuenow="140" aria-valuemin="60" aria-valuemax="800" tabindex="-1" class="xui-data-grid-resize-handle"></div></div></div><div class="xui-data-grid-body" style="height:96px;width:260px;min-width:100%;position:relative"><div role="row" aria-rowindex="2" class="xui-data-grid-row" data-row-id="t-1" data-row-index="0" data-row-parity="even" style="position:absolute;top:0;left:0;width:260px;min-width:100%;height:32px;transform:translateY(0px)"><div role="gridcell" aria-colindex="1" tabindex="0" class="xui-data-grid-cell" data-row-id="t-1" data-column-id="symbol" style="width:120px;min-width:120px;max-width:120px;flex:0 0 120px">AAPL</div><div role="gridcell" aria-colindex="2" tabindex="-1" class="xui-data-grid-cell" data-row-id="t-1" data-column-id="price" data-align="end" style="width:140px;min-width:140px;max-width:140px;flex:0 0 140px">101.5</div></div><div role="row" aria-rowindex="3" class="xui-data-grid-row" data-row-id="t-2" data-row-index="1" data-row-parity="odd" style="position:absolute;top:0;left:0;width:260px;min-width:100%;height:32px;transform:translateY(32px)"><div role="gridcell" aria-colindex="1" tabindex="-1" class="xui-data-grid-cell" data-row-id="t-2" data-column-id="symbol" style="width:120px;min-width:120px;max-width:120px;flex:0 0 120px">MSFT</div><div role="gridcell" aria-colindex="2" tabindex="-1" class="xui-data-grid-cell" data-row-id="t-2" data-column-id="price" data-align="end" style="width:140px;min-width:140px;max-width:140px;flex:0 0 140px">402.25</div></div><div role="row" aria-rowindex="4" class="xui-data-grid-row" data-row-id="t-3" data-row-index="2" data-row-parity="even" style="position:absolute;top:0;left:0;width:260px;min-width:100%;height:32px;transform:translateY(64px)"><div role="gridcell" aria-colindex="1" tabindex="-1" class="xui-data-grid-cell" data-row-id="t-3" data-column-id="symbol" style="width:120px;min-width:120px;max-width:120px;flex:0 0 120px">NVDA</div><div role="gridcell" aria-colindex="2" tabindex="-1" class="xui-data-grid-cell" data-row-id="t-3" data-column-id="price" data-align="end" style="width:140px;min-width:140px;max-width:140px;flex:0 0 140px">121.75</div></div></div></div></div></div></div><details class="docs-example-source"><summary>Source code</summary><p class="docs-example-source-link"><a href="/docs/examples/data-grid/realtime.tsx">/docs/examples/data-grid/realtime.tsx</a></p><pre><code>import { DataGrid, type DataGridColumn, type DataGridRealtimeStore } from &#x27;@xui/data-grid&#x27;
+
+interface Trade {
+  id: string
+  symbol: string
+  price: number
+  venue: string
+}
+
+const rows: Trade[] = [
+  { id: &#x27;t-1&#x27;, symbol: &#x27;AAPL&#x27;, price: 101.25, venue: &#x27;NASDAQ&#x27; },
+  { id: &#x27;t-2&#x27;, symbol: &#x27;MSFT&#x27;, price: 402.1, venue: &#x27;NASDAQ&#x27; },
+  { id: &#x27;t-3&#x27;, symbol: &#x27;NVDA&#x27;, price: 121.4, venue: &#x27;NYSE&#x27; },
+]
+
+const columns: DataGridColumn&lt;Trade&gt;[] = [
+  { id: &#x27;symbol&#x27;, header: &#x27;Symbol&#x27;, width: 120, sortable: true },
+  { id: &#x27;price&#x27;, header: &#x27;Price&#x27;, width: 120, align: &#x27;end&#x27;, sortable: true },
+  { id: &#x27;venue&#x27;, header: &#x27;Venue&#x27;, width: 120 },
+]
+
+const listeners = new Map&lt;string, Set&lt;() =&gt; void&gt;&gt;()
+const prices: Record&lt;string, number&gt; = {
+  &#x27;t-1:price&#x27;: 101.5,
+  &#x27;t-2:price&#x27;: 402.25,
+  &#x27;t-3:price&#x27;: 121.75,
+}
+
+const store: DataGridRealtimeStore&lt;number&gt; = {
+  subscribe(key, listener) {
+    const id = key.rowId + &#x27;:&#x27; + key.columnId
+    const listenersForCell = listeners.get(id) ?? new Set&lt;() =&gt; void&gt;()
+    listenersForCell.add(listener)
+    listeners.set(id, listenersForCell)
+    return () =&gt; {
+      listenersForCell.delete(listener)
+    }
+  },
+  getSnapshot(key) {
+    return prices[key.rowId + &#x27;:&#x27; + key.columnId] ?? 0
+  },
+}
+
+const realtimeColumns: DataGridColumn&lt;Trade&gt;[] = [
+  { id: &#x27;symbol&#x27;, header: &#x27;Symbol&#x27;, width: 120 },
+  {
+    id: &#x27;price&#x27;,
+    header: &#x27;Price&#x27;,
+    width: 140,
+    align: &#x27;end&#x27;,
+    cell: ({ realtimeValue, value }) =&gt; String(realtimeValue ?? value),
+  },
+]
+
+export default function DataGridRealtime() {
+  return (
+    &lt;div data-testid=&quot;example-data-grid-realtime&quot; style={{ height: 240 }}&gt;
+      &lt;DataGrid
+        aria-label=&quot;Realtime blotter&quot;
+        rows={rows}
+        columns={realtimeColumns}
+        getRowId={(row) =&gt; row.id}
+        height={220}
+        realtime={{ store, columnIds: [&#x27;price&#x27;] }}
+      /&gt;
+    &lt;/div&gt;
+  )
+}
+</code></pre></details></div></div></section><section class="docs-section" data-testid="docs-related"><h2>Related</h2><ul class="docs-related-list"><li><a href="/xui/components/table/">Table</a> —<!-- --> <!-- -->Semantic HTML table with caption, sections, and row headers.</li></ul></section></article></main></div><footer class="docs-footer"><p>XUI is a static, private documentation site. Fragments and examples in <code>docs/components</code> are the source of truth; props, classes, and CSS variables are generated from the built packages.</p><p><a href="/xui/llms.txt">llms.txt</a> · <a href="/xui/components.json">components.json</a> ·<!-- --> <a href="/xui/docs/components/button.md">Markdown fragments</a></p></footer></div></div></div>
+  </body>
+</html>

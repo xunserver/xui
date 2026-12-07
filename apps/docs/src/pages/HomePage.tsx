@@ -34,7 +34,7 @@ export function HomePage() {
         <a className="docs-button-link" href={siteHref("/components/")}>
           Browse {coreComponentCount()} Core components
         </a>
-        <a className="docs-button-link docs-button-link-secondary" href={siteHref("/demo/")}>
+        <a className="docs-button-link docs-button-link-secondary" href={siteHref("/live-demo/")}>
           Open the live demo
         </a>
         <a className="docs-button-link docs-button-link-secondary" href={siteHref("/llms.txt")}>

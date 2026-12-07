@@ -1,0 +1,223 @@
+---
+name: "Breadcrumb"
+slug: "breadcrumb"
+category: "navigation"
+package: "@xui/react"
+importPath: "@xui/react/breadcrumb"
+stability: "stable"
+since: "1.0.0-rc.0"
+summary: "Semantic trail of links ending in the current page."
+parts:
+  - name: "Breadcrumb.Root"
+    props: "BreadcrumbRootProps"
+    element: "nav"
+  - name: "Breadcrumb.List"
+    props: "BreadcrumbListProps"
+    element: "ol"
+  - name: "Breadcrumb.Item"
+    props: "BreadcrumbItemProps"
+    element: "li"
+  - name: "Breadcrumb.Link"
+    props: "BreadcrumbLinkProps"
+    element: "a"
+  - name: "Breadcrumb.Page"
+    props: "BreadcrumbPageProps"
+    element: "span"
+  - name: "Breadcrumb.Separator"
+    props: "BreadcrumbSeparatorProps"
+    element: "li"
+examples:
+  - id: "basic"
+propDefaults: {}
+a11y:
+  keyboard:
+    - "Native link navigation; the current page is not a link."
+  notes:
+    - "Breadcrumb.Page marks the current page with aria-current."
+theming:
+  classes:
+    - ".xui-breadcrumb"
+    - ".xui-breadcrumb-item"
+    - ".xui-breadcrumb-link"
+    - ".xui-breadcrumb-list"
+    - ".xui-breadcrumb-page"
+    - ".xui-breadcrumb-separator"
+  dataAttributes:
+    - "data-state"
+  cssVariables:
+    - "--breadcrumb-current-fg"
+    - "--breadcrumb-fg"
+related:
+  - "tabs"
+  - "accordion"
+  - "collapsible"
+  - "pagination"
+---
+
+## Overview
+
+Breadcrumb shows the path to the current page. Intermediate items are links; the final item is a page marker.
+
+## Usage
+
+```tsx
+import { Breadcrumb } from '@xui/react'
+
+<Breadcrumb.Root>
+  <Breadcrumb.List>
+    <Breadcrumb.Item><Breadcrumb.Link href="/components/">Components</Breadcrumb.Link></Breadcrumb.Item>
+    <Breadcrumb.Separator />
+    <Breadcrumb.Item><Breadcrumb.Page>Button</Breadcrumb.Page></Breadcrumb.Item>
+  </Breadcrumb.List>
+</Breadcrumb.Root>
+```
+
+Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/breadcrumb`. Only components that own browser state need a client boundary.
+
+## Props
+
+### `Breadcrumb.Root`
+
+Props type: `BreadcrumbRootProps`. Renders `<nav>`.
+
+| Prop | Type | Optional | Default |
+| --- | --- | --- | --- |
+| `aria-label` | `string` | yes | — |
+
+Also accepts native `<nav>` props: `aria-label`, `className`, `children`.
+
+### `Breadcrumb.List`
+
+Props type: `BreadcrumbListProps`. Renders `<ol>`.
+
+No component-specific props. It accepts the native props listed below.
+
+#### Native `<ol>` props
+
+| Prop | Notes |
+| --- | --- |
+| `className` | Additional class names. |
+| `children` | Element children. |
+
+### `Breadcrumb.Item`
+
+Props type: `BreadcrumbItemProps`. Renders `<li>`.
+
+No component-specific props. It accepts the native props listed below.
+
+#### Native `<li>` props
+
+| Prop | Notes |
+| --- | --- |
+| `className` | Additional class names. |
+| `children` | Element children. |
+
+### `Breadcrumb.Link`
+
+Props type: `BreadcrumbLinkProps`. Renders `<a>`.
+
+| Prop | Type | Optional | Default |
+| --- | --- | --- | --- |
+| `render` | `ReactElement<Record<string, unknown>>` | yes | — |
+
+Also accepts native `<a>` props: `href`, `target`, `rel`, `download`, `onClick`, `className`, `children`.
+
+### `Breadcrumb.Page`
+
+Props type: `BreadcrumbPageProps`. Renders `<span>`.
+
+No component-specific props. It accepts the native props listed below.
+
+#### Native `<span>` props
+
+| Prop | Notes |
+| --- | --- |
+| `id` | Element id. |
+| `className` | Additional class names. |
+| `style` | Inline styles. |
+| `children` | Element children. |
+
+### `Breadcrumb.Separator`
+
+Props type: `BreadcrumbSeparatorProps`. Renders `<li>`.
+
+| Prop | Type | Optional | Default |
+| --- | --- | --- | --- |
+| `children` | `ReactNode` | yes | — |
+
+Also accepts native `<li>` props: `className`, `children`.
+
+## Accessibility
+
+Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
+
+**Keyboard**
+
+- Native link navigation; the current page is not a link.
+
+**Notes**
+
+- Breadcrumb.Page marks the current page with aria-current.
+
+## Theming
+
+Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
+
+**Classes**
+
+- `.xui-breadcrumb`
+- `.xui-breadcrumb-item`
+- `.xui-breadcrumb-link`
+- `.xui-breadcrumb-list`
+- `.xui-breadcrumb-page`
+- `.xui-breadcrumb-separator`
+
+**Data attributes**
+
+- `data-state`
+
+**CSS variables**
+
+- `--breadcrumb-current-fg`
+- `--breadcrumb-fg`
+
+## Examples
+
+### `basic`
+
+Published source: [`docs/examples/breadcrumb/basic.tsx`](../examples/breadcrumb/basic.tsx).
+
+```tsx
+import { Breadcrumb } from '@xui/react'
+
+export default function BreadcrumbBasic() {
+  return (
+    <div data-testid="example-breadcrumb-basic">
+      <Breadcrumb.Root>
+        <Breadcrumb.List>
+          <Breadcrumb.Item>
+            <Breadcrumb.Link href="/components/">Components</Breadcrumb.Link>
+          </Breadcrumb.Item>
+          <Breadcrumb.Separator />
+          <Breadcrumb.Item>
+            <Breadcrumb.Link href="/guides/installation/">Guides</Breadcrumb.Link>
+          </Breadcrumb.Item>
+          <Breadcrumb.Separator />
+          <Breadcrumb.Item>
+            <Breadcrumb.Page>Button</Breadcrumb.Page>
+          </Breadcrumb.Item>
+        </Breadcrumb.List>
+      </Breadcrumb.Root>
+    </div>
+  )
+}
+```
+
+## Related
+
+Related components are listed on the component page.
+
+- [Accordion](./accordion.md) — Disclosure list with single or multiple expanded items.
+- [Collapsible](./collapsible.md) — Single disclosure region with an explicit trigger and content.
+- [Pagination](./pagination.md) — Page navigation with ellipsis, previous, and next controls.
+- [Tabs](./tabs.md) — Tab list and panels with string identity and manual or automatic activation.

@@ -1,0 +1,171 @@
+---
+name: "Panel"
+slug: "panel"
+category: "desktop"
+package: "@xui/react"
+importPath: "@xui/react/panel"
+stability: "stable"
+since: "1.0.0-rc.0"
+summary: "Dense surface with an optional header and a scrolling body."
+parts:
+  - name: "Panel.Root"
+    props: "PanelRootProps"
+    element: "div"
+  - name: "Panel.Header"
+    props: "PanelHeaderProps"
+    element: "div"
+  - name: "Panel.Body"
+    props: "PanelBodyProps"
+    element: "div"
+examples:
+  - id: "basic"
+propDefaults: {}
+a11y:
+  keyboard:
+    - "Panel is a container; focus follows its contents."
+  notes:
+    - "Panel.Body owns its scroll region. Do not wrap it in another scroll container."
+theming:
+  classes:
+    - ".xui-panel"
+    - ".xui-panel-body"
+    - ".xui-panel-header"
+  dataAttributes: []
+  cssVariables:
+    - "--panel-bg"
+    - "--panel-border"
+    - "--panel-header-bg"
+related:
+  - "toolbar"
+  - "resizable"
+---
+
+## Overview
+
+Panel is a desktop surface with a header and a body that owns scrolling.
+
+## Usage
+
+```tsx
+import { Panel } from '@xui/react'
+
+<Panel.Root>
+  <Panel.Header>Positions</Panel.Header>
+  <Panel.Body>Rows</Panel.Body>
+</Panel.Root>
+```
+
+Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/panel`. Only components that own browser state need a client boundary.
+
+## Props
+
+### `Panel.Root`
+
+Props type: `PanelRootProps`. Renders `<div>`.
+
+No component-specific props. It accepts the native props listed below.
+
+#### Native `<div>` props
+
+| Prop | Notes |
+| --- | --- |
+| `id` | Element id. |
+| `className` | Additional class names. |
+| `style` | Inline styles. |
+| `role` | ARIA role. |
+| `onClick` | Click handler. |
+| `children` | Element children. |
+
+### `Panel.Header`
+
+Props type: `PanelHeaderProps`. Renders `<div>`.
+
+No component-specific props. It accepts the native props listed below.
+
+#### Native `<div>` props
+
+| Prop | Notes |
+| --- | --- |
+| `id` | Element id. |
+| `className` | Additional class names. |
+| `style` | Inline styles. |
+| `role` | ARIA role. |
+| `onClick` | Click handler. |
+| `children` | Element children. |
+
+### `Panel.Body`
+
+Props type: `PanelBodyProps`. Renders `<div>`.
+
+No component-specific props. It accepts the native props listed below.
+
+#### Native `<div>` props
+
+| Prop | Notes |
+| --- | --- |
+| `id` | Element id. |
+| `className` | Additional class names. |
+| `style` | Inline styles. |
+| `role` | ARIA role. |
+| `onClick` | Click handler. |
+| `children` | Element children. |
+
+## Accessibility
+
+Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
+
+**Keyboard**
+
+- Panel is a container; focus follows its contents.
+
+**Notes**
+
+- Panel.Body owns its scroll region. Do not wrap it in another scroll container.
+
+## Theming
+
+Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
+
+**Classes**
+
+- `.xui-panel`
+- `.xui-panel-body`
+- `.xui-panel-header`
+
+**Data attributes**
+
+_None._
+
+**CSS variables**
+
+- `--panel-bg`
+- `--panel-border`
+- `--panel-header-bg`
+
+## Examples
+
+### `basic`
+
+Published source: [`docs/examples/panel/basic.tsx`](../examples/panel/basic.tsx).
+
+```tsx
+import { Panel } from '@xui/react'
+
+export default function PanelBasic() {
+  return (
+    <div data-testid="example-panel-basic" style={{ height: 180 }}>
+      <Panel.Root>
+        <Panel.Header>Positions</Panel.Header>
+        <Panel.Body>AAPL 10 · NVDA 4</Panel.Body>
+      </Panel.Root>
+    </div>
+  )
+}
+```
+
+## Related
+
+Related components are listed on the component page.
+
+- [Resizable](./resizable.md) — Split layout with explicit percentage or pixel panel sizes.
+- [Toolbar](./toolbar.md) — Roving-focus toolbar for desktop action groups.

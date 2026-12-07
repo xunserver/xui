@@ -7,7 +7,7 @@ export function Nav() {
     <nav className="docs-nav" aria-label="Documentation">
       <div className="docs-nav-section">
         <a href={siteHref("/")}>Overview</a>
-        <a data-testid="nav-demo" href={siteHref("/demo/")}>Live demo</a>
+        <a data-testid="nav-demo" href={siteHref("/live-demo/")}>Live demo</a>
         <a href={siteHref("/components/")}>All components ({coreComponentCount()} Core + DataGrid)</a>
       </div>
       <div className="docs-nav-section">
