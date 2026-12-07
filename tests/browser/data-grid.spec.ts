@@ -398,4 +398,14 @@ test('keeps one grid tab stop when rows exist and reaches header controls with t
   expect(
     await page.evaluate(() => document.activeElement?.getAttribute('tabindex')),
   ).toBe('-1')
+  const headerResize = headerCell.locator('.xui-data-grid-resize-handle')
+  await page.keyboard.press('ArrowRight')
+  await expect(headerResize).toBeFocused()
+  const handleBefore = Number(await headerResize.getAttribute('aria-valuenow'))
+  await page.keyboard.press('ArrowRight')
+  await expect
+    .poll(async () => Number(await headerResize.getAttribute('aria-valuenow')))
+    .toBeGreaterThan(handleBefore)
+  await page.keyboard.press('ArrowUp')
+  await expect(headerCell.locator('.xui-data-grid-sort')).toBeFocused()
 })
