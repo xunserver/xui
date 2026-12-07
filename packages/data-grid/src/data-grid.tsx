@@ -489,7 +489,6 @@ function DataGridInner<T>(
     [setColumnSize],
   )
 
-
   useImperativeHandle(
     ref,
     (): DataGridHandle => ({
