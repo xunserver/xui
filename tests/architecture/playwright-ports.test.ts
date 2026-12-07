@@ -39,6 +39,17 @@ describe('Playwright port isolation', () => {
     }
   })
 
+  it('avoids browser-restricted unsafe ports in every slot', () => {
+    const unsafe = new Set([
+      2049, 3659, 4045, 5060, 5061, 6000, 6566, 6665, 6666, 6667, 6668, 6669, 6697, 10080,
+    ])
+    for (let offset = 0; offset <= PORT_OFFSET_MAX; offset += PORT_OFFSET_STEP) {
+      for (const port of Object.values(portsForOffset(offset))) {
+        expect(unsafe.has(port), `unsafe port ${port} at offset ${offset}`).toBe(false)
+      }
+    }
+  })
+
   it('keeps project baseURLs aligned with webServer URLs', () => {
     const serverUrls = new Set(
       (config.webServer as Array<{ url: string }>).map((server) => new URL(server.url).port),
