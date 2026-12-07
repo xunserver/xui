@@ -40,32 +40,80 @@ describe('release workflow', () => {
     expect(yaml).not.toContain('pull_request:')
   })
 
-  it('defaults to a dry run', () => {
-    const dryRunInput = yaml.slice(
-      yaml.indexOf('dry_run:'),
-      yaml.indexOf('publish_data_grid:'),
+  it('defaults to a dry run and exposes publish selectors', () => {
+    const inputs = yaml.slice(yaml.indexOf('inputs:'), yaml.indexOf('permissions:'))
+
+    const dryRun = inputs.slice(inputs.indexOf('dry_run:'), inputs.indexOf('publish_core:'))
+    expect(dryRun).toContain('type: boolean')
+    expect(dryRun).toContain('default: true')
+
+    const core = inputs.slice(
+      inputs.indexOf('publish_core:'),
+      inputs.indexOf('publish_data_grid:'),
     )
-    expect(dryRunInput).toContain('type: boolean')
-    expect(dryRunInput).toContain('default: true')
+    expect(core).toContain('type: boolean')
+    expect(core).toContain('default: true')
+
+    const grid = inputs.slice(inputs.indexOf('publish_data_grid:'))
+    expect(grid).toContain('type: boolean')
+    expect(grid).toContain('default: false')
   })
 
-  it('requests minimal permissions plus OIDC for provenance', () => {
+  it('requires at least one publish target', () => {
+    const start = yaml.indexOf('- name: Validate publish selection')
+    expect(start).toBeGreaterThan(-1)
+
+    const block = yaml.slice(start, yaml.indexOf('- name:', start + 10))
+    expect(block).toContain('publish_core')
+    expect(block).toContain('publish_data_grid')
+    expect(block).toContain('::error::')
+  })
+
+  it('only runs the release job on main', () => {
+    expect(yaml).toContain("if: github.ref == 'refs/heads/main'")
+  })
+
+  it('keeps write permission inside the tag job', () => {
     expect(yaml).toContain('contents: read')
     expect(yaml).toContain('id-token: write')
-    expect(yaml).not.toContain('contents: write')
+
+    const tagStart = yaml.indexOf('\n  tag:')
+    expect(tagStart).toBeGreaterThan(-1)
+    expect(yaml.slice(0, tagStart)).not.toContain('contents: write')
+    expect(yaml.slice(tagStart)).toContain('contents: write')
   })
 
-  it('publishes with provenance, dry-run support, and dist-tags', () => {
-    for (const token of ['--provenance', '--dry-run', '--tag', 'rc', 'latest']) {
+  it('publishes with pnpm and provenance', () => {
+    for (const token of [
+      'pnpm --filter "$pkg" publish',
+      '--no-git-checks',
+      '--provenance',
+      '--dry-run',
+      '--tag',
+    ]) {
       expect(yaml).toContain(token)
     }
     expect(yaml).toContain('environment: npm-publish')
   })
 
-  it('runs the release gates before publishing', () => {
+  it('does not version packages in the workflow', () => {
+    expect(yaml).not.toContain('changeset version')
+    expect(readRepoText('docs/release/RELEASE.md')).toContain(
+      'changeset version --ignore @xui/data-grid',
+    )
+  })
+
+  it('runs the release gates and registry preflight before publishing', () => {
     expect(yaml).toContain('pnpm test:visual')
-    expect(yaml).toContain('pnpm changeset version --ignore @xui/data-grid')
     expect(yaml).toContain('pnpm test:artifact')
+    expect(yaml).toContain('npm view')
+  })
+
+  it('validates committed versions against the dist tag', () => {
+    expect(yaml).toContain('Validate committed versions')
+    expect(yaml).toContain('1.0.0-rc')
+    expect(yaml).toContain('1.0.0')
+    expect(yaml).toContain('0.*')
   })
 
   it('pins third-party actions to commit SHAs', () => {
@@ -78,6 +126,7 @@ describe('release workflow', () => {
       expect(yaml).toContain(`uses: ${action}@${sha} # ${version}`)
       expect(yaml).not.toContain(`${action}@v4`)
     }
+    expect(yaml).not.toContain('changesets/action')
   })
 
   it('publishes only the three Core packages from the Core step', () => {
@@ -87,6 +136,7 @@ describe('release workflow', () => {
     expect(gridStart).toBeGreaterThan(coreStart)
 
     const coreBlock = yaml.slice(coreStart, gridStart)
+    expect(coreBlock).toContain('if: ${{ inputs.publish_core }}')
     expect(coreBlock).toContain('@xui/theme')
     expect(coreBlock).toContain('@xui/react')
     expect(coreBlock).toContain('@xui/tailwind')
@@ -97,10 +147,24 @@ describe('release workflow', () => {
     const gridStart = yaml.indexOf('- name: Publish DataGrid beta')
     expect(gridStart).toBeGreaterThan(-1)
 
-    const gridBlock = yaml.slice(gridStart)
-    expect(gridBlock).toContain('@xui/data-grid')
+    const gridBlock = yaml.slice(gridStart, yaml.indexOf('\n  tag:'))
+    expect(gridBlock).toContain('if: ${{ inputs.publish_data_grid }}')
+    expect(gridBlock).toContain('pnpm --filter "@xui/data-grid" publish')
     expect(gridBlock).toContain('--tag beta')
-    expect(gridBlock).toContain('0.*')
+  })
+
+  it('creates tags and releases only after a real publish', () => {
+    const tagStart = yaml.indexOf('\n  tag:')
+    expect(tagStart).toBeGreaterThan(-1)
+
+    const tagJob = yaml.slice(tagStart)
+    expect(tagJob).toContain('needs: release')
+    expect(tagJob).toContain('if: success() && inputs.dry_run == false')
+    expect(tagJob).toContain('contents: write')
+    expect(tagJob).toContain('gh release create')
+    expect(tagJob).toContain('secrets.GITHUB_TOKEN')
+    expect(tagJob).toContain('v$VERSION')
+    expect(tagJob).toContain('data-grid-v$VERSION')
   })
 
   it('avoids token-based and wildcard publishing', () => {
@@ -161,13 +225,20 @@ describe('release runbook', () => {
     }
   })
 
-  it('documents the Phase 8 order and tarball verification follow-up', () => {
+  it('documents the Version Packages order and tarball verification follow-up', () => {
     const document = readRepoText('docs/release/RELEASE.md')
     expect(document).toContain('Phase 8 视觉基线合并')
-    expect(document).toContain('Phase 11 changeset / RC 准备')
+    expect(document).toContain('Phase 11 Version Packages PR')
     expect(document).toContain('Release workflow')
     expect(document).toContain('test:artifact')
     expect(document).toContain('tsc')
     expect(document).toContain('RSC')
+  })
+
+  it('documents the independent data-grid publish path', () => {
+    const document = readRepoText('docs/release/RELEASE.md')
+    expect(document).toContain('publish_core=false')
+    expect(document).toContain('publish_data_grid=true')
+    expect(document).toContain('--tag beta')
   })
 })

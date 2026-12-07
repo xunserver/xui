@@ -11,11 +11,15 @@ on:
           - latest
         default: rc
       dry_run:
-        description: Pass --dry-run to npm publish
+        description: Pass --dry-run to pnpm publish
+        type: boolean
+        default: true
+      publish_core:
+        description: Publish @xui/theme, @xui/react, @xui/tailwind
         type: boolean
         default: true
       publish_data_grid:
-        description: Also publish @xui/data-grid under the beta dist-tag
+        description: Publish @xui/data-grid (0.x, beta tag)
         type: boolean
         default: false
 
@@ -30,6 +34,7 @@ concurrency:
 jobs:
   release:
     name: release
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     environment: npm-publish
@@ -46,55 +51,123 @@ jobs:
         run: pnpm install --frozen-lockfile
       - name: Install Chromium
         run: pnpm exec playwright install chromium --with-deps
+      - name: Validate publish selection
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "${{ inputs.publish_core }}" != "true" ] && [ "${{ inputs.publish_data_grid }}" != "true" ]; then
+            echo "::error::Select at least one of publish_core or publish_data_grid."
+            exit 1
+          fi
       - name: Verify
         run: pnpm verify
       - name: Browser tests
         run: pnpm test:browser
       - name: Visual regression
         run: pnpm test:visual
-      - name: Check changeset prerelease state
-        shell: bash
-        run: |
-          set -euo pipefail
-          if [ "${{ inputs.dist_tag }}" = "rc" ]; then
-            if [ ! -f .changeset/pre.json ]; then
-              echo "::error::dist_tag=rc requires prerelease mode. Run: pnpm changeset pre enter rc"
-              exit 1
-            fi
-          else
-            if [ -f .changeset/pre.json ]; then
-              echo "::error::dist_tag=latest requires stable mode. Run: pnpm changeset pre exit"
-              exit 1
-            fi
-          fi
-      - name: Version packages
-        run: pnpm changeset version --ignore @xui/data-grid
       - name: Build
         run: pnpm build
       - name: Test packed artifacts
         run: pnpm test:artifact
+      - name: Validate committed versions
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "${{ inputs.publish_core }}" = "true" ]; then
+            THEME="$(node -p "require('./packages/theme/package.json').version")"
+            REACT="$(node -p "require('./packages/react/package.json').version")"
+            TAILWIND="$(node -p "require('./packages/tailwind/package.json').version")"
+            if [ "$THEME" != "$REACT" ] || [ "$THEME" != "$TAILWIND" ]; then
+              echo "::error::Core package versions must match: @xui/theme=$THEME @xui/react=$REACT @xui/tailwind=$TAILWIND"
+              exit 1
+            fi
+            if [ "${{ inputs.dist_tag }}" = "rc" ]; then
+              if ! printf '%s' "$THEME" | grep -Eq '^1\.0\.0-rc\.[0-9]+$'; then
+                echo "::error::dist_tag=rc requires a committed 1.0.0-rc.<n> version, got $THEME"
+                exit 1
+              fi
+            elif [ "$THEME" != "1.0.0" ]; then
+              echo "::error::dist_tag=latest requires committed version 1.0.0, got $THEME"
+              exit 1
+            fi
+          fi
+          if [ "${{ inputs.publish_data_grid }}" = "true" ]; then
+            GRID="$(node -p "require('./packages/data-grid/package.json').version")"
+            case "$GRID" in
+              0.*) ;;
+              *)
+                echo "::error::@xui/data-grid must stay on 0.x, got $GRID"
+                exit 1
+                ;;
+            esac
+          fi
+      - name: Preflight registry check
+        shell: bash
+        run: |
+          set -euo pipefail
+          targets=""
+          if [ "${{ inputs.publish_core }}" = "true" ]; then
+            for dir in theme react tailwind; do
+              version="$(node -p "require('./packages/$dir/package.json').version")"
+              targets="$targets @xui/$dir@$version"
+            done
+          fi
+          if [ "${{ inputs.publish_data_grid }}" = "true" ]; then
+            version="$(node -p "require('./packages/data-grid/package.json').version")"
+            targets="$targets @xui/data-grid@$version"
+          fi
+          for target in $targets; do
+            if npm view "$target" version >/dev/null 2>&1; then
+              echo "::error::$target is already published. See docs/release/RELEASE.md section 6 rollback and dist-tag steps before retrying."
+              exit 1
+            fi
+          done
       - name: Publish Core packages
+        if: ${{ inputs.publish_core }}
         shell: bash
         run: |
           set -euo pipefail
           DRY=""
           if [ "${{ inputs.dry_run }}" = "true" ]; then DRY="--dry-run"; fi
           for pkg in @xui/theme @xui/react @xui/tailwind; do
-            pnpm --filter "$pkg" exec npm publish $DRY --provenance --access public --tag "${{ inputs.dist_tag }}"
+            pnpm --filter "$pkg" publish --no-git-checks --provenance --access public --tag "${{ inputs.dist_tag }}" $DRY
           done
       - name: Publish DataGrid beta
         if: ${{ inputs.publish_data_grid }}
         shell: bash
         run: |
           set -euo pipefail
-          VERSION="$(node -p "require('./packages/data-grid/package.json').version")"
-          case "$VERSION" in
-            0.*) ;;
-            *)
-              echo "::error::@xui/data-grid must stay on 0.x, got $VERSION"
-              exit 1
-              ;;
-          esac
           DRY=""
           if [ "${{ inputs.dry_run }}" = "true" ]; then DRY="--dry-run"; fi
-          pnpm --filter "@xui/data-grid" exec npm publish $DRY --provenance --access public --tag beta
+          pnpm --filter "@xui/data-grid" publish --no-git-checks --provenance --access public --tag beta $DRY
+
+  tag:
+    name: tag
+    needs: release
+    if: success() && inputs.dry_run == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: ${{ github.sha }}
+      - name: Create Core release
+        if: ${{ inputs.publish_core }}
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          VERSION="$(node -p "require('./packages/react/package.json').version")"
+          gh release create "v$VERSION" --target "$GITHUB_SHA" --title "v$VERSION" --generate-notes
+      - name: Create DataGrid release
+        if: ${{ inputs.publish_data_grid }}
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          VERSION="$(node -p "require('./packages/data-grid/package.json').version")"
+          gh release create "data-grid-v$VERSION" --target "$GITHUB_SHA" --title "data-grid v$VERSION" --generate-notes

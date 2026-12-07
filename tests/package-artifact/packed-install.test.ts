@@ -17,7 +17,6 @@ import { repoRoot } from '../architecture/helpers.ts'
 describe('packed artifacts', () => {
   it('installs and exposes the theme, react, tailwind, and data-grid contracts from tarballs', () => {
     const root = repoRoot()
-    execFileSync('pnpm', ['build'], { cwd: root, stdio: 'inherit' })
 
     const packDestination = mkdtempSync(path.join(os.tmpdir(), 'xui-pack-'))
     const gridPackDestination = mkdtempSync(path.join(os.tmpdir(), 'xui-grid-pack-'))

@@ -1,8 +1,9 @@
 # XUI 发布运行手册（Release Runbook）
 
-本文档描述 XUI 的 npm 发布流程。当前阶段配套的 `.github/workflows/release.yml`
-是 **dry-run 优先的草案**：只能手动触发，默认不真正发布，不包含任何密钥，也不创建
-Git tag 或 GitHub Release。
+本文档描述 XUI 的 npm 发布流程。`.github/workflows/release.yml` 只能手动触发，
+默认 dry run，不执行版本化：版本由合并前的 Version Packages PR 提交，workflow
+只校验已提交版本并发布。非 dry run 发布成功后，独立的 `tag` job 会创建 git tag
+与 GitHub Release。当前草案不包含任何密钥，也不修改 GitHub/npm 设置。
 
 ## 1. 发布范围
 
@@ -13,8 +14,8 @@ Git tag 或 GitHub Release。
 | `@xui/tailwind` | 1.0 | `rc` / `latest` | Core |
 | `@xui/data-grid` | 0.x | `beta` | 独立版本线，任何情况下都不属于 Core 1.0 |
 
-Core 三个包必须一起发布、保持同一版本号。`@xui/data-grid` 仍处于 0.x/beta，
-单独手动发布，不能随 Core 一起发。
+Core 三个包必须一起发布、保持完全相同的版本号。`@xui/data-grid` 仍处于
+0.x/beta，单独发布，不能随 Core 一起发。
 
 ## 2. 发布顺序与前置条件
 
@@ -22,28 +23,28 @@ Core 三个包必须一起发布、保持同一版本号。`@xui/data-grid` 仍�
 
 1. **Phase 8 视觉基线合并**（PR #25）。`pnpm test:visual` 与 release workflow 的
    visual regression 步骤都依赖这些基线。
-2. **Phase 11 changeset / RC 准备**。确认 changeset、`pre.json` 与版本策略后合并到
-   `main`。
-3. **手动触发 Release workflow**。从受保护的 `main` 提交运行，先 dry run，再经
-   `npm-publish` environment 审批后正式发布。
+2. **Phase 11 Version Packages PR**。在合并前更新 `package.json` 与 `CHANGELOG`，
+   把目标版本提交到 `main`。Core 与 data-grid 使用各自的 Version Packages PR。
+3. **手动触发 Release workflow**。从受保护的 `main` 提交运行，先 dry run；非
+   dry run 成功后由 `tag` job 创建 git tag 与 GitHub Release。
 
 在上述顺序之上，发布前还必须全部满足：
 
-1. Phase 8 的视觉基线已合并。`pnpm test:visual` 依赖 `tests/browser` 下的基线快照；
-   在 PR #25 合并前该命令会失败，release workflow 也会在 visual regression 步骤中止。
-2. Phase 11 的 changeset 已存在。发布分支上必须有覆盖待发布包（Core 为 `major`）
-   的 changeset，否则 `pnpm changeset version` 不会产生预期版本。
+1. Phase 8 的视觉基线已合并。在 PR #25 合并前 `pnpm test:visual` 会失败，
+   release workflow 也会在 visual regression 步骤中止。
+2. Version Packages PR 已合并。`packages/*/package.json` 中的版本就是待发布版本；
+   workflow 不会再运行 `changeset version`。
 3. Owner 配置已完成（见第 3 节）。
-4. `main` 干净且与远端一致；发布 workflow 只从 `main` 的受保护提交手动触发。
+4. `main` 干净且与远端一致；release workflow 只允许在 `refs/heads/main` 上运行。
 
 ### 2.1 test:artifact 覆盖范围
 
 当前的 `pnpm test:artifact`（`tests/package-artifact/packed-install.test.ts`）覆盖：
-tarball 安装、根入口与子路径导入、CSS 解析、以及打包产物的基本可用性。
+tarball 安装、根入口与子路径导入、CSS 解析，以及打包产物的基本可用性；另有一条
+data-grid workspace 依赖改写检查。
 
 Phase 8 合并后、Phase 11 正式发布前，必须把 Phase 8 已有的 tarball `tsc` 类型检查
-与 RSC 验证接入 `pnpm test:artifact`，在发布流水线中真正验证发布产物（而不是
-workspace 链接）。在此之前，`test:artifact` 的覆盖仍是不完整的。
+与 RSC 验证接入 `pnpm test:artifact`。在此之前，该脚本对真实发布产物的覆盖仍不完整。
 
 ## 3. Owner 配置清单（必须由 owner 完成，本 PR 不做）
 
@@ -60,86 +61,101 @@ workspace 链接）。在此之前，`test:artifact` 的覆盖仍是不完整的
 4. **确认不需要 `NPM_TOKEN`**：Trusted Publishing 走 OIDC，仓库中不应存在任何
    `NPM_TOKEN` secret；如果历史遗留，先删除再发布。
 
-## 4. RC → 1.0.0 发布流程
+`tag` job 使用 GitHub 内置的 `secrets.GITHUB_TOKEN` 创建 Release，不需要额外 secret。
 
-### 4.1 准备 RC
+## 4. Version Packages PR 与 RC → 1.0.0
+
+### 4.1 Core Version Packages PR
+
+在 RC 阶段先进入 prerelease 模式，并生成 Core 版本：
 
 ```bash
-pnpm changeset pre enter rc
+pnpm changeset pre enter rc          # RC 阶段
+pnpm changeset version --ignore @xui/data-grid
 ```
 
 确认存在一个针对 `@xui/theme`、`@xui/react`、`@xui/tailwind` 的 `major`
-changeset（可编辑或新增 `.changeset/*.md`），然后提交并开 PR：
+changeset。上面的命令会更新这三个包的 `package.json` 与 `CHANGELOG`，并跳过
+data-grid。提交结果并开 PR：
 
 ```bash
-git add .changeset
-git commit -m "chore: enter 1.0.0-rc prerelease"
+git add packages .changeset CHANGELOG.md
+git commit -m "chore: version core packages for 1.0.0-rc"
 git push
 ```
 
-PR 合并到 `main` 后，`.changeset/pre.json` 会存在于 `main` 上。
+PR 合并到 `main` 后，发布 workflow 只读取这些已提交版本，不再执行版本化。
+
+data-grid 使用**自己的** Version Packages PR 消费自己的 changeset；Core 的
+`--ignore @xui/data-grid` 会跳过它，避免 Core 1.0 与 grid beta 相互污染。
 
 ### 4.2 试运行（dry run）
 
 在 GitHub Actions 中手动运行 **Release** workflow：
 
+- `publish_core`：`true`
+- `publish_data_grid`：`false`
 - `dist_tag`：`rc`
 - `dry_run`：`true`
-- `publish_data_grid`：`false`
 
 该次运行会依次执行 `pnpm verify`、`pnpm test:browser`、`pnpm test:visual`、
-`pnpm changeset version`、`pnpm build`、`pnpm test:artifact`，然后对三个 Core
-包执行 `npm publish --dry-run --provenance --access public --tag rc`。
+`pnpm build`、`pnpm test:artifact`，然后：
+
+1. 校验已提交版本：三个 Core 包版本必须相同，且匹配 `1.0.0-rc.<n>`；
+2. 预检 registry：确认每个 `包@版本` 尚不存在；
+3. 对三个 Core 包执行 `pnpm publish --dry-run --provenance --access public --tag rc`。
 
 检查日志与生成的 tarball 内容，确认没有缺失 `dist/styles.css`、`README.md`、
-`LICENSE`。`dry_run=true` 不会向 registry 写入任何内容。
+`LICENSE`。`dry_run=true` 不会向 registry 写入任何内容，也不会创建 tag/Release。
 
 ### 4.3 发布 RC
 
 在 Environment `npm-publish` 完成 owner 审批后，用相同参数重新运行，但把
 `dry_run` 设为 `false`。这会发布 `1.0.0-rc.0`（后续 RC 递增为 `1.0.0-rc.1` 等）
-到 `rc` dist-tag。
+到 `rc` dist-tag，并由 `tag` job 创建 `v1.0.0-rc.0`。
 
 发布后执行 registry smoke test（见第 7 节）。
 
 ### 4.4 转为正式版
 
-在 `main` 上退出 prerelease 模式：
+先退出 prerelease 模式，再创建新的 Version Packages PR：
 
 ```bash
 pnpm changeset pre exit
-git add .changeset
-git commit -m "chore: exit 1.0.0-rc prerelease"
+pnpm changeset version --ignore @xui/data-grid
+git add packages .changeset CHANGELOG.md
+git commit -m "chore: version core packages for 1.0.0"
 git push
 ```
 
-合并 PR 后，再次手动运行 Release workflow：`dist_tag=latest`，先 `dry_run=true`
-检查，再 `dry_run=false` 并完成 environment 审批。最终把 `1.0.0` 发布到 `latest`。
+PR 合并后，再次手动运行 Release workflow：`dist_tag=latest`，
+`publish_core=true`，先 `dry_run=true` 检查，再 `dry_run=false` 并完成 environment
+审批。最终把 `1.0.0` 发布到 `latest`，并由 `tag` job 创建 `v1.0.0`。
 
 再次执行 registry smoke test。
 
-> 注意：workflow 的 guard 会强制校验前置状态：`rc` 要求
-> `.changeset/pre.json` 存在，`latest` 要求它不存在。状态不符会直接失败并提示
-> 运行 `pnpm changeset pre enter rc` / `pnpm changeset pre exit`。
+> 版本守卫：`dist_tag=rc` 只接受 `1.0.0-rc.<n>`；`dist_tag=latest` 只接受
+> `1.0.0`。版本不符时 workflow 会直接失败，不会发布。
 
-## 5. DataGrid 0.x 发布
+## 5. DataGrid 0.x 独立发布
 
 `@xui/data-grid` 与 Core 1.0 完全独立：
 
-1. 先用单独的手动流程完成 data-grid 的版本化。Core 的 `pnpm changeset version`
-   带 `--ignore @xui/data-grid`，不会为它升版本。
-2. 单独手动运行 Release workflow。
-3. 设置 `publish_data_grid=true`，`dist_tag` 可以是 `rc` 或 `latest`（该输入只影响
-   Core；data-grid 始终使用 `--tag beta`），`dry_run` 先设为 `true`。
-4. workflow 会断言 `packages/data-grid/package.json` 的版本以 `0.` 开头，否则失败。
-   不要通过修改版本绕过该检查。
-5. 确认 dry run 日志后再用 `dry_run=false` 发布到 `beta`。
+1. 先用 data-grid 自己的 Version Packages PR 完成版本化。Core 的
+   `changeset version --ignore @xui/data-grid` 不会消费它的 changeset。
+2. 手动运行 Release workflow，设置 `publish_core=false`、`publish_data_grid=true`。
+   `dist_tag` 可以是 `rc` 或 `latest`，但它只影响 Core；data-grid 始终使用
+   `--tag beta`。
+3. `dry_run` 先设为 `true`，确认版本以 `0.` 开头且 registry 预检通过。
+4. 完成 environment 审批后以 `dry_run=false` 发布到 `beta`。
+5. `tag` job 创建 `data-grid-v<version>` Release（tag 名不含 `@` 或 `/`）。
 6. 绝不能从 Core 发布步骤发布 data-grid，也不能把 data-grid 纳入 1.0 版本号。
 
 ## 6. 回滚（rollback）与 dist-tag 纠正
 
 npm 不允许覆盖已发布版本。回滚的原则是：**发新版本纠正 + 移动 dist-tag 止损 +
-deprecate 告知**。
+deprecate 告知**。发布前的 registry 预检如果发现目标版本已存在，会中止发布并提示
+回到本节处理。
 
 1. **优先 `npm deprecate` + patch release**：发现缺陷时，对受影响版本执行
    `npm deprecate @xui/react@1.0.0 "reason"`，再发布一个修复版本。
@@ -182,26 +198,36 @@ deprecate 告知**。
    npm view @xui/data-grid dist-tags
    ```
 
-## 8. CI 中的版本行为
+## 8. Release workflow 行为
 
-Release workflow 在 CI 内临时执行 `pnpm changeset version`，只修改该次 runner 的
-工作区，**不会提交回仓库**，也不会创建 tag 或 GitHub Release。因此 registry 上的
-版本号与 `main` 中 `package.json` 的版本号可能不同步。
-
-如果希望仓库中有可审计的版本提交，请在运行 Release workflow 之前单独创建并合并
-一个 Version Packages PR（包含 `changeset version` 的结果）。否则接受 CI 内临时
-版本化、仓库版本保持不变的做法。
+- **不执行版本化**：workflow 中没有任何 `changeset version`；版本必须由合并前的
+  Version Packages PR 提交。
+- **发布前校验**：读取已提交的 `package.json` 版本，校验 Core 三包一致且符合
+  `dist_tag`，data-grid 保持 0.x；随后对每个目标 `包@版本` 执行 `npm view` 预检，
+  已存在则失败并指向第 6 节。
+- **发布方式**：使用 `pnpm publish --no-git-checks --provenance --access public`
+  和显式包名；pnpm 会把 `workspace:*` 改写成正常 semver 范围。
+- **dry run**：只加 `--dry-run`，不写 registry，不创建 tag/Release。
+- **tag/Release**：仅在 `dry_run=false` 且 release job 成功后运行 `tag` job；
+  Core 创建 `v<version>`，data-grid 创建 `data-grid-v<version>`。
+- **权限**：release job 只有 `contents: read` 与 `id-token: write`；`contents: write`
+  仅存在于 `tag` job。
+- **不使用 `changesets/action`**：它通过 `changeset publish` 发布全部包，与本
+  workflow 的显式 Core 列表和 data-grid 分离相冲突。
 
 ## 9. 已知注意事项与风险
 
-1. Core 版本步骤使用 `pnpm changeset version --ignore @xui/data-grid`，因此 data-grid
-   的 changeset 不会影响 Core 三个包的版本。data-grid 保持独立 0.x/beta，需要先通过
-   单独的手动流程完成版本化，再运行它的 beta 发布步骤；**不要从 Core 步骤发布
-   data-grid**。
+1. `changeset version --ignore @xui/data-grid` 只在 Version Packages PR 中执行，
+   workflow 不执行版本化。data-grid 使用自己的 Version Packages PR 消费自己的
+   changeset；不要从 Core 步骤发布 data-grid。
 2. `pnpm test:visual` 依赖 Phase 8 的视觉基线。PR #25 合并前，任何真实发布运行都会
    在该步骤失败；这是已知前置条件，不是 workflow 缺陷。
 3. workflow 禁止使用 `changeset publish`、`pnpm -r publish`、通配符 filter
    （如 `--filter "./packages/**"`）或任何 `NPM_TOKEN`；发布目标必须是显式包名。
-4. 发布只通过 npm Trusted Publishing（OIDC）完成，workflow 仅申请
-   `contents: read` 与 `id-token: write`，不申请 `contents: write`，也不创建
-   GitHub Release/tag。
+4. 发布只通过 npm Trusted Publishing（OIDC）完成，release job 仅申请
+   `contents: read` 与 `id-token: write`，不申请 `contents: write`；只有 `tag` job
+   使用内置 `GITHUB_TOKEN` 创建 Release。
+5. `pnpm test:artifact` 目前尚未接入 Phase 8 的 tarball `tsc` 与 RSC 验证；Phase 11
+   正式发布前必须补强。
+6. 已提交版本与 `dist_tag` 不匹配（例如 `latest` 指向 `1.0.0-rc.0`）时发布会失败，
+   必须先修正 Version Packages PR。
