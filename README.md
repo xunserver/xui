@@ -53,10 +53,15 @@ Consumer fixtures live in `fixtures/`:
 
 ## Local Playwright isolation
 
-Playwright fixture servers use a configurable port offset so parallel worktrees on
-one machine do not share builds or fight over ports. Set a unique
-`XUI_PW_PORT_OFFSET` per concurrent local session (for example `100`, `500`,
-`2000`); CI uses the default `0`. Servers are not reused by default: if a port is
-already occupied, the run fails instead of attaching to another worktree's
-build. Reuse is opt-in only with `XUI_REUSE_SERVERS=1`. The authoritative
-acceptance run is an isolated checkout or CI.
+Playwright fixture servers use slot-based port offsets so parallel sessions on
+one machine do not share builds or fight over ports. `XUI_PW_PORT_OFFSET` must
+be a multiple of 3000 from 0 to 60000 (0, 3000, 6000, …); any two different
+slots have disjoint port sets. CI uses `0`. Servers are not reused by default:
+if a port is already occupied, the run fails instead of attaching to another
+checkout's build. Reuse is opt-in only with `XUI_REUSE_SERVERS=1`.
+
+Run parallel sessions from independent checkouts. Two `pnpm test:browser` runs in
+the same checkout still contend in the fixture build phase (Next reports
+"Another next build process is already running"); build once, then run
+Playwright, or use separate checkouts. The authoritative acceptance run is an
+isolated checkout or CI.
