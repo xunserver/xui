@@ -102,6 +102,18 @@ describe('Kbd and Separator', () => {
     expect(container.querySelector('.xui-kbd')?.tagName).toBe('KBD')
   })
 
+  it('drops hr-only legacy attributes from the vertical branch', () => {
+    const container = render(
+      createElement(Separator, {
+        orientation: 'vertical',
+        ...({ size: 4, width: '50%' } as Record<string, unknown>),
+      }),
+    )
+    const divider = container.querySelector('.xui-separator')!
+    expect(divider.hasAttribute('size')).toBe(false)
+    expect(divider.hasAttribute('width')).toBe(false)
+  })
+
   it('renders a native horizontal separator and a vertical separator', () => {
     const horizontal = render(createElement(Separator))
     const hr = horizontal.querySelector('.xui-separator')!

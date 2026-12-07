@@ -59,6 +59,15 @@ describe('Alert', () => {
   })
 })
 
+describe('Alert roles', () => {
+  it('uses status for non-danger tones and alert for danger', () => {
+    const info = render(createElement(AlertRoot, { tone: 'info' }, 'Info'))
+    expect(info.querySelector('.xui-alert')?.getAttribute('role')).toBe('status')
+    const danger = render(createElement(AlertRoot, { tone: 'danger' }, 'Danger'))
+    expect(danger.querySelector('.xui-alert')?.getAttribute('role')).toBe('alert')
+  })
+})
+
 describe('Progress', () => {
   it('renders a native progress with determinate and indeterminate states', () => {
     const determinate = render(createElement(Progress, { value: 40, max: 100, label: 'Loading' }))

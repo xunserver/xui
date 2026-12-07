@@ -6,6 +6,7 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -14,6 +15,19 @@ import {
 } from 'react'
 import { createPortal } from 'react-dom'
 import { joinClassNames } from '../internal/composition/join-class-names.js'
+import {
+  PortalScopeProvider,
+  usePortalScopeCapture,
+  usePortalScopeState,
+} from '../internal/context/portal-scope.js'
+import { ScopedPortalContent } from '../internal/scoped-portal.js'
+
+declare const process: { versions?: { node?: string } } | undefined
+
+const useIsomorphicLayoutEffect =
+  typeof process !== 'undefined' && process.versions?.node !== undefined
+    ? useEffect
+    : useLayoutEffect
 
 export type ToastTone = 'neutral' | 'info' | 'success' | 'warning' | 'danger'
 
@@ -65,6 +79,7 @@ export function ToastProvider({
   max = 4,
   label = 'Notifications',
 }: ToastProviderProps) {
+  const [scope, capture] = usePortalScopeState()
   const [toasts, setToasts] = useState<ToastRecord[]>([])
   const timers = useRef(new Map<string, ReturnType<typeof setTimeout>>())
   const counter = useRef(0)
@@ -82,6 +97,7 @@ export function ToastProvider({
     (options: ToastOptions) => {
       counter.current += 1
       const id = `xui-toast-${counter.current}`
+      if (max <= 0) return id
       const record: ToastRecord = {
         id,
         title: options.title,
@@ -122,7 +138,11 @@ export function ToastProvider({
     [show, dismiss, toasts, label],
   )
 
-  return <ToastContext.Provider value={value}>{children}</ToastContext.Provider>
+  return (
+    <PortalScopeProvider scope={scope} capture={capture}>
+      <ToastContext.Provider value={value}>{children}</ToastContext.Provider>
+    </PortalScopeProvider>
+  )
 }
 
 export interface ToastViewportProps extends Omit<ComponentPropsWithoutRef<'div'>, 'children'> {
@@ -135,45 +155,55 @@ export const ToastViewport = forwardRef<HTMLDivElement, ToastViewportProps>(
     if (context === null) {
       throw new Error('Toast.Viewport must be used within a Toast.Provider.')
     }
+    const capture = usePortalScopeCapture()
+    const anchorRef = useRef<HTMLDivElement>(null)
+    useIsomorphicLayoutEffect(() => {
+      capture(anchorRef.current)
+    }, [capture])
     const viewport = (
-      <div
-        {...props}
-        ref={ref}
-        role="region"
-        aria-label={context.label}
-        aria-live="polite"
-        aria-atomic="false"
-        data-testid="toast-viewport"
-        className={joinClassNames('xui-toast-viewport', className)}
-      >
-        {context.toasts.map((toast) => (
-          <div
-            key={toast.id}
-            className="xui-toast"
-            data-tone={toast.tone}
-            data-state="open"
-            role={toast.tone === 'danger' ? 'alert' : 'status'}
-          >
-            <div className="xui-toast-content">
-              <p className="xui-toast-title">{toast.title}</p>
-              {toast.description !== undefined ? (
-                <p className="xui-toast-description">{toast.description}</p>
-              ) : null}
-            </div>
-            <button
-              type="button"
-              className="xui-toast-close"
-              aria-label="Dismiss notification"
-              onClick={() => context.dismiss(toast.id)}
+      <ScopedPortalContent>
+        <div
+          {...props}
+          ref={ref}
+          role="region"
+          aria-label={context.label}
+          data-testid="toast-viewport"
+          className={joinClassNames('xui-toast-viewport', className)}
+        >
+          {context.toasts.map((toast) => (
+            <div
+              key={toast.id}
+              className="xui-toast"
+              data-tone={toast.tone}
+              data-state="open"
+              role={toast.tone === 'danger' ? 'alert' : 'status'}
             >
-              {'×'}
-            </button>
-          </div>
-        ))}
-      </div>
+              <div className="xui-toast-content">
+                <p className="xui-toast-title">{toast.title}</p>
+                {toast.description !== undefined ? (
+                  <p className="xui-toast-description">{toast.description}</p>
+                ) : null}
+              </div>
+              <button
+                type="button"
+                className="xui-toast-close"
+                aria-label="Dismiss notification"
+                onClick={() => context.dismiss(toast.id)}
+              >
+                {'×'}
+              </button>
+            </div>
+          ))}
+        </div>
+      </ScopedPortalContent>
     )
-    return container === undefined || container === null
-      ? viewport
-      : createPortal(viewport, container)
+    return (
+      <>
+        <div ref={anchorRef} hidden data-xui-toast-anchor="" />
+        {container === undefined || container === null
+          ? viewport
+          : createPortal(viewport, container)}
+      </>
+    )
   },
 )

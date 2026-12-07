@@ -44,6 +44,7 @@ interface ProbeQuery {
   theme: string | undefined
   density: string | undefined
   state: string
+  portal: boolean
 }
 
 function useProbeQuery(): ProbeQuery {
@@ -53,6 +54,7 @@ function useProbeQuery(): ProbeQuery {
     theme: undefined,
     density: undefined,
     state: 'default',
+    portal: false,
   })
   useEffect(() => {
     const params = new URLSearchParams(window.location.search)
@@ -64,20 +66,54 @@ function useProbeQuery(): ProbeQuery {
       theme: params.get('theme') ?? undefined,
       density: params.get('density') ?? undefined,
       state: params.get('state') ?? 'default',
+      portal: params.has('portal'),
     })
   }, [])
   return query
 }
 
-function ToastDemo({ open }: { open: boolean }) {
+function ToastDemo({ open, tone }: { open: boolean; tone: 'success' | 'danger' }) {
   const { show } = useToast()
   useEffect(() => {
     if (open) {
-      show({ title: 'Order filled', description: 'AAPL 10 @ 190.20', tone: 'success', duration: 60000 })
+      show({
+        title: 'Order filled',
+        description: 'AAPL 10 @ 190.20',
+        tone,
+        duration: 60000,
+      })
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open])
+  }, [open, tone])
   return <p>Toast queue demo</p>
+}
+
+function ToastTrigger({ tone }: { tone: 'success' | 'danger' }) {
+  const { show } = useToast()
+  return (
+    <button
+      type="button"
+      data-testid="toast-trigger"
+      onClick={() => show({ title: 'Saved', tone, duration: 60000 })}
+    >
+      Show toast
+    </button>
+  )
+}
+
+function usePortalHost(enabled: boolean): HTMLElement | null {
+  const [host, setHost] = useState<HTMLElement | null>(null)
+  useEffect(() => {
+    if (!enabled) {
+      setHost(null)
+      return undefined
+    }
+    const element = document.createElement('div')
+    document.body.append(element)
+    setHost(element)
+    return () => element.remove()
+  }, [enabled])
+  return host
 }
 
 function AlertSection({ tone }: { tone: 'neutral' | 'info' | 'success' | 'warning' | 'danger' }) {
@@ -94,12 +130,22 @@ function AlertSection({ tone }: { tone: 'neutral' | 'info' | 'success' | 'warnin
   )
 }
 
-function ToastSection({ open }: { open: boolean }) {
+function ToastSection({
+  open,
+  tone,
+  portal,
+}: {
+  open: boolean
+  tone: 'success' | 'danger'
+  portal: boolean
+}) {
+  const host = usePortalHost(portal)
   return (
     <section aria-label="toast gallery" data-testid="p7-toast">
       <Toast.Provider>
-        <ToastDemo open={open} />
-        <Toast.Viewport />
+        <ToastDemo open={open} tone={tone} />
+        <ToastTrigger tone={tone} />
+        <Toast.Viewport container={portal ? host : undefined} />
       </Toast.Provider>
     </section>
   )
@@ -214,7 +260,13 @@ function renderSection(query: ProbeQuery): ReactNode {
     case 'alert':
       return <AlertSection tone={query.state === 'info' ? 'info' : 'danger'} />
     case 'toast':
-      return <ToastSection open={query.state === 'open'} />
+      return (
+        <ToastSection
+          open={query.state === 'open' || query.state === 'danger'}
+          tone={query.state === 'danger' ? 'danger' : 'success'}
+          portal={query.portal}
+        />
+      )
     case 'progress':
       return <ProgressSection indeterminate={query.state === 'indeterminate'} />
     case 'spinner':
@@ -324,7 +376,9 @@ function renderSection(query: ProbeQuery): ReactNode {
     case 'pagination':
       return (
         <section aria-label="pagination gallery" data-testid="p7-pagination">
-          <PaginationDemo initialPage={query.state === 'first' ? 1 : 5} />
+          <PaginationDemo
+            initialPage={query.state === 'first' ? 1 : query.state === 'last' ? 10 : 5}
+          />
         </section>
       )
     default:

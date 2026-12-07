@@ -10,14 +10,15 @@ export interface AlertRootProps extends ComponentPropsWithoutRef<'div'> {
 }
 
 export const AlertRoot = forwardRef<HTMLDivElement, AlertRootProps>(function AlertRoot(
-  { className, tone = 'neutral', role = 'alert', ...props },
+  { className, tone = 'neutral', role, ...props },
   ref,
 ) {
+  const resolvedRole = role ?? (tone === 'danger' ? 'alert' : 'status')
   return (
     <div
       {...props}
       ref={ref}
-      role={role}
+      role={resolvedRole}
       data-tone={tone}
       className={joinClassNames('xui-alert', className)}
     />

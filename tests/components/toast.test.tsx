@@ -70,7 +70,7 @@ describe('Toast', () => {
 
     const viewport = container.querySelector('.xui-toast-viewport')!
     expect(viewport.getAttribute('role')).toBe('region')
-    expect(viewport.getAttribute('aria-live')).toBe('polite')
+    expect(viewport.getAttribute('aria-live')).toBeNull()
     const toast = container.querySelector('.xui-toast')!
     expect(toast.getAttribute('role')).toBe('status')
     expect(toast.getAttribute('data-state')).toBe('open')
@@ -129,6 +129,39 @@ describe('Toast', () => {
     )
     act(() => (container.querySelector('[data-testid="show-toast"]') as HTMLButtonElement).click())
     expect(host.querySelectorAll('.xui-toast').length).toBe(1)
+    expect(container.querySelectorAll('.xui-toast').length).toBe(0)
+  })
+
+  it('carries the nearest theme/density scope through the portal', () => {
+    const host = document.createElement('div')
+    document.body.append(host)
+    const container = render(
+      createElement(
+        'div',
+        { 'data-xui-theme': 'company', 'data-xui-density': 'comfortable' },
+        createElement(
+          ToastProvider,
+          null,
+          createElement(Trigger, {}),
+          createElement(ToastViewport, { container: host }),
+        ),
+      ),
+    )
+    act(() => (container.querySelector('[data-testid="show-toast"]') as HTMLButtonElement).click())
+    const toast = host.querySelector('.xui-toast')!
+    expect(toast.closest('[data-xui-theme]')?.getAttribute('data-xui-theme')).toBe('company')
+    expect(toast.closest('[data-xui-density]')?.getAttribute('data-xui-density')).toBe(
+      'comfortable',
+    )
+  })
+
+  it('does nothing when max is zero and creates no timer', () => {
+    const container = mount({ max: 0 })
+    act(() => (container.querySelector('[data-testid="show-toast"]') as HTMLButtonElement).click())
+    expect(container.querySelectorAll('.xui-toast').length).toBe(0)
+    act(() => {
+      vi.advanceTimersByTime(10000)
+    })
     expect(container.querySelectorAll('.xui-toast').length).toBe(0)
   })
 

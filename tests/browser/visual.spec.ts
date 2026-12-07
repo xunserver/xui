@@ -172,10 +172,17 @@ test('captures the Phase 6 grid and state sweep', async ({ page }, testInfo) => 
 
 async function keyboardFocus(page: Page, target: Locator): Promise<void> {
   await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur())
-  for (let index = 0; index < 16; index += 1) {
+  for (let index = 0; index < 60; index += 1) {
     await page.keyboard.press('Tab')
-    if (await target.evaluate((element) => element === document.activeElement)) return
+    if (await target.evaluate((element) => element === document.activeElement)) {
+      const focusVisible = await target.evaluate((element) => element.matches(':focus-visible'))
+      if (!focusVisible) {
+        throw new Error('keyboardFocus: target received focus but is not :focus-visible')
+      }
+      return
+    }
   }
+  throw new Error('keyboardFocus: target was not reached by Tab')
 }
 
 test('captures the Phase 6 state matrix', async ({ page }, testInfo) => {
@@ -315,6 +322,7 @@ test('captures the Phase 7 grid and state sweep', async ({ page }, testInfo) => 
   await openProbe(page, 'pagination', 'trading-dark', 'compact', 'default')
   await page.mouse.move(1, 1)
   await keyboardFocus(page, pageLink)
+  expect(await pageLink.evaluate((element) => element.matches(':focus-visible'))).toBe(true)
   await capture(page, testInfo, 'pagination--trading-dark--compact--focus-visible--1280x800')
   await openProbe(page, 'pagination', 'trading-dark', 'compact', 'default')
   await page.mouse.move(1, 1)
@@ -334,5 +342,12 @@ test('captures the Phase 7 grid and state sweep', async ({ page }, testInfo) => 
   await openProbe(page, 'breadcrumb', 'trading-dark', 'compact', 'default')
   await page.mouse.move(1, 1)
   await keyboardFocus(page, breadcrumbLink)
+  expect(await breadcrumbLink.evaluate((element) => element.matches(':focus-visible'))).toBe(true)
   await capture(page, testInfo, 'breadcrumb--trading-dark--compact--focus-visible--1280x800')
+
+  await openProbe(page, 'toast', 'trading-dark', 'compact', 'open')
+  const toastClose = page.locator('.xui-toast-close')
+  await keyboardFocus(page, toastClose)
+  expect(await toastClose.evaluate((element) => element.matches(':focus-visible'))).toBe(true)
+  await capture(page, testInfo, 'toast--trading-dark--compact--close-focus-visible--1280x800')
 })

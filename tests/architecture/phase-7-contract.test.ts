@@ -120,13 +120,22 @@ describe('Phase 7 public contract', () => {
     }
   })
 
-  it('keeps Toast a non-modal live region', () => {
+  it('keeps Toast a non-modal live region with one live region per toast', () => {
     const source = readRepoText('packages/react/src/toast/toast.tsx')
-    expect(source).toContain('aria-live')
     expect(source).toContain('role="region"')
+    expect(source).not.toContain('aria-live')
     expect(source).toContain("role={toast.tone === 'danger' ? 'alert' : 'status'}")
     expect(source).not.toContain('aria-modal')
     expect(source).not.toContain('role="dialog"')
+  })
+
+  it('carries portal scope through Toast and scopes Alert roles by tone', () => {
+    const toast = readRepoText('packages/react/src/toast/toast.tsx')
+    expect(toast).toContain('PortalScopeProvider')
+    expect(toast).toContain('usePortalScopeCapture')
+    expect(toast).toContain('ScopedPortalContent')
+    const alert = readRepoText('packages/react/src/alert/alert.tsx')
+    expect(alert).toContain("tone === 'danger' ? 'alert' : 'status'")
   })
 
   it('keeps Separator native-first', () => {

@@ -15,9 +15,11 @@ export const Separator = forwardRef<HTMLElement, SeparatorProps>(function Separa
   ref,
 ) {
   if (orientation === 'vertical') {
+    const divProps: Record<string, unknown> = { ...props }
+    for (const legacy of ['size', 'width', 'align', 'noshade']) delete divProps[legacy]
     return (
       <div
-        {...(props as ComponentPropsWithoutRef<'div'>)}
+        {...(divProps as ComponentPropsWithoutRef<'div'>)}
         ref={ref as Ref<HTMLDivElement>}
         role={decorative ? 'presentation' : 'separator'}
         aria-orientation={decorative ? undefined : 'vertical'}
