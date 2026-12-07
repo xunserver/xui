@@ -39,10 +39,59 @@ async function exerciseFloating(page: Page, prefix: string) {
   await tooltipTrigger.hover()
   await assertNotAriaHidden(page.getByTestId(`${prefix}-tooltip-content`))
   await page.keyboard.press('Escape')
+
+  const contextRegion = page.getByTestId(`${prefix}-context-region`)
+  await contextRegion.click({ button: 'right' })
+  const contextItem = page.getByTestId(`${prefix}-context-item`)
+  await assertNotAriaHidden(contextItem)
+  await contextItem.click()
+  await expect(contextItem).toHaveCount(0)
 }
 
-for (const modal of ['dialog', 'drawer'] as const) {
-  test(`${modal}: floating overlays inside the modal are interactive and scoped`, async ({
+async function exerciseKeyboardAndDismiss(page: Page, prefix: string) {
+  const input = page.getByTestId(`${prefix}-combobox-input`)
+  await input.click()
+  await input.fill('banana')
+  await expect(page.getByRole('option', { name: 'Banana' })).toBeVisible()
+  for (let step = 0; step < 4; step += 1) {
+    await input.press('ArrowDown')
+    const active = await input.getAttribute('aria-activedescendant')
+    const text = await page.evaluate(
+      (id) => (id === null ? '' : document.getElementById(id)?.textContent ?? ''),
+      active,
+    )
+    if (text === 'Banana') break
+  }
+  await input.press('Enter')
+  await expect(page.getByTestId(`${prefix}-combobox-value`)).toHaveText('banana')
+  const comboboxContent = page.getByTestId(`${prefix}-combobox-content`)
+  if (!(await comboboxContent.isVisible().catch(() => false))) await input.click()
+  await expect(comboboxContent).toBeVisible()
+  await input.focus()
+  await page.keyboard.press('Escape')
+  await expect(page.getByTestId(`${prefix}-combobox-content`)).toBeHidden()
+  await expect(input).toBeFocused()
+
+  const selectTrigger = page.getByTestId(`${prefix}-select-trigger`)
+  await selectTrigger.click()
+  await expect(page.getByTestId(`${prefix}-select-content`)).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(page.getByTestId(`${prefix}-select-content`)).toHaveCount(0)
+  await expect(selectTrigger).toBeFocused()
+
+  const popoverTrigger = page.getByTestId(`${prefix}-popover-trigger`)
+  await popoverTrigger.click()
+  await expect(page.getByTestId(`${prefix}-popover-content`)).toBeVisible()
+  await page.getByRole('heading', { name: /form|alert/i }).first().click()
+  await expect(page.getByTestId(`${prefix}-popover-content`)).toHaveCount(0)
+}
+
+for (const modal of [
+  { name: 'dialog', trigger: 'mim-dialog-trigger', content: 'mim-dialog-content', prefix: 'mim-dialog' },
+  { name: 'drawer', trigger: 'mim-drawer-trigger', content: 'mim-drawer-content', prefix: 'mim-drawer' },
+  { name: 'alert', trigger: 'mim-alert-trigger', content: 'mim-alert-content', prefix: 'mim-alert' },
+] as const) {
+  test(`${modal.name}: floating overlays inside the modal are interactive and scoped`, async ({
     page,
   }, testInfo) => {
     test.skip(
@@ -50,9 +99,9 @@ for (const modal of ['dialog', 'drawer'] as const) {
       'runs on dark and company fixtures',
     )
     await page.goto('/?probe=1')
-    const trigger = page.getByTestId(`mim-${modal}-trigger`)
+    const trigger = page.getByTestId(modal.trigger)
     await trigger.click()
-    const content = page.getByTestId(`mim-${modal}-content`)
+    const content = page.getByTestId(modal.content)
     await expect(content).toBeVisible()
     const expectedTheme = testInfo.project.name === 'company-theme' ? 'company' : 'trading-dark'
     expect(
@@ -61,13 +110,46 @@ for (const modal of ['dialog', 'drawer'] as const) {
       ),
     ).toBe(expectedTheme)
 
-    await exerciseFloating(page, `mim-${modal}`)
+    await exerciseFloating(page, modal.prefix)
+    await exerciseKeyboardAndDismiss(page, modal.prefix)
     await expect(content).toBeVisible()
     await page.keyboard.press('Escape')
     await expect(content).toHaveCount(0)
     await expect(trigger).toBeFocused()
   })
 }
+
+test('alert: last opened floating layer is on top and receives the click', async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name !== 'vite-react', 'runs on vite')
+  await page.goto('/?probe=1')
+  const trigger = page.getByTestId('mim-alert-trigger')
+  await trigger.click()
+  const content = page.getByTestId('mim-alert-content')
+  await expect(content).toBeVisible()
+  await page.getByTestId('mim-alert-combobox-input').click()
+  await expect(page.getByTestId('mim-alert-combobox-content')).toBeVisible()
+  await page.getByTestId('mim-alert-select-trigger').click()
+  const selectContent = page.getByTestId('mim-alert-select-content')
+  await expect(selectContent).toBeVisible()
+  const beta = page.getByRole('option', { name: 'Beta' })
+  const box = await beta.boundingBox()
+  if (box === null) throw new Error('missing option box')
+  const topmost = await page.evaluate(
+    ({ x, y }) => document.elementFromPoint(x, y)?.closest('[role="option"]') !== null,
+    { x: box.x + box.width / 2, y: box.y + box.height / 2 },
+  )
+  expect(topmost).toBe(true)
+  await beta.click()
+  await expect(page.getByTestId('mim-alert-select-value')).toHaveText('b')
+  await expect(content).toBeVisible()
+  await page.getByTestId('mim-alert-select-trigger').click()
+  await expect(selectContent).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(selectContent).toBeHidden()
+  await expect(content).toBeVisible()
+})
 
 test('next-rsc hydrates floating overlays inside a dialog', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'next-rsc', 'next-rsc hydration proof')
@@ -92,4 +174,41 @@ test('non-modal floating overlays still portal outside the dialog', async ({ pag
   expect(
     await content.evaluate((element) => element.closest('.xui-dialog-content, .xui-drawer-content, .xui-alert-dialog-content') === null),
   ).toBe(true)
+})
+
+async function popoverSurface(page: Page, prefix: string) {
+  await page.getByTestId(`${prefix}-popover-trigger`).click()
+  const content = page.getByTestId(`${prefix}-popover-content`)
+  await expect(content).toBeVisible()
+  return content.evaluate((element) => {
+    const scope = element.closest('[data-xui-theme]')
+    if (scope === null) throw new Error('missing theme scope')
+    const probe = document.createElement('div')
+    probe.style.backgroundColor = 'var(--xui-surface-raised)'
+    scope.appendChild(probe)
+    const token = getComputedStyle(probe).backgroundColor
+    probe.remove()
+    return { actual: getComputedStyle(element).backgroundColor, token }
+  })
+}
+
+test('modal floating surfaces follow trading-light and company tokens', async ({
+  page,
+}, testInfo) => {
+  test.skip(
+    !['vite-react', 'company-theme'].includes(testInfo.project.name),
+    'runs on dark/light and company fixtures',
+  )
+  await page.goto('/?probe=1')
+  await page.getByTestId('mim-dialog-trigger').click()
+  const dark = await popoverSurface(page, 'mim-dialog')
+  expect(dark.actual).toBe(dark.token)
+  if (testInfo.project.name !== 'vite-react') return
+  await page.keyboard.press('Escape')
+  await page.keyboard.press('Escape')
+  await expect(page.getByTestId('mim-dialog-content')).toHaveCount(0)
+  await page.getByTestId('mim-light-trigger').click()
+  const light = await popoverSurface(page, 'mim-light')
+  expect(light.actual).toBe(light.token)
+  expect(light.actual).not.toBe(dark.actual)
 })

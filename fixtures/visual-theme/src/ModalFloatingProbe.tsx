@@ -3,7 +3,9 @@
 import { useState } from 'react'
 import {
   Button,
+  AlertDialog,
   Combobox,
+  ContextMenu,
   Dialog,
   Drawer,
   DropdownMenu,
@@ -55,6 +57,15 @@ function FloatingFields({ prefix }: { prefix: string }) {
           <Tooltip.Content data-testid={`${prefix}-tooltip-content`}>Hint</Tooltip.Content>
         </Tooltip.Root>
       </Tooltip.Provider>
+
+      <ContextMenu.Root>
+        <ContextMenu.Trigger data-testid={`${prefix}-context-region`} tabIndex={0}>
+          Context region
+        </ContextMenu.Trigger>
+        <ContextMenu.Content data-testid={`${prefix}-context-content`}>
+          <ContextMenu.Item data-testid={`${prefix}-context-item`}>Context item</ContextMenu.Item>
+        </ContextMenu.Content>
+      </ContextMenu.Root>
     </>
   )
 }
@@ -83,6 +94,30 @@ export function ModalFloatingProbe() {
           </Drawer.Body>
         </Drawer.Content>
       </Drawer.Root>
+
+      <AlertDialog.Root>
+        <AlertDialog.Trigger data-testid="mim-alert-trigger">Open modal alert</AlertDialog.Trigger>
+        <AlertDialog.Content data-testid="mim-alert-content">
+          <AlertDialog.Header>
+            <AlertDialog.Title>Alert form</AlertDialog.Title>
+            <AlertDialog.Description>Alert details</AlertDialog.Description>
+          </AlertDialog.Header>
+          <FloatingFields prefix="mim-alert" />
+          <AlertDialog.Cancel>Cancel</AlertDialog.Cancel>
+        </AlertDialog.Content>
+      </AlertDialog.Root>
+
+      <div data-xui-theme="trading-light" data-xui-density="default">
+        <Dialog.Root>
+          <Dialog.Trigger data-testid="mim-light-trigger">Open light dialog</Dialog.Trigger>
+          <Dialog.Content data-testid="mim-light-content">
+            <Dialog.Header>
+              <Dialog.Title>Light dialog</Dialog.Title>
+            </Dialog.Header>
+            <FloatingFields prefix="mim-light" />
+          </Dialog.Content>
+        </Dialog.Root>
+      </div>
 
       <Button data-testid="mim-outside-button">Outside</Button>
     </section>

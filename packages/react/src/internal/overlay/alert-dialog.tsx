@@ -105,18 +105,25 @@ export interface AlertDialogOverlayContentProps extends ComponentPropsWithoutRef
 export const AlertDialogOverlayContent = forwardRef<
   HTMLDivElement,
   AlertDialogOverlayContentProps
->(function AlertDialogOverlayContent({ onDismiss, 'aria-modal': ariaModal, ...props }, ref) {
+>(function AlertDialogOverlayContent(
+  { onDismiss, 'aria-modal': ariaModal, children, ...props },
+  ref,
+) {
   const layer = useContext(AlertDialogLayerContext)
+  const [container, setContainer] = useState<HTMLDivElement | null>(null)
+  const mergedRef = useMemo(() => mergeRefs(ref, setContainer), [ref])
   return (
     <EngineAlertDialog.Content
       {...props}
-      ref={ref}
+      ref={mergedRef}
       aria-modal={ariaModal ?? true}
       onEscapeKeyDown={(event) => {
         const claimed = layer !== null && claimEscape(layer, event)
         if (!claimed) onDismiss?.('escape')
       }}
-    />
+    >
+      <PortalContainerProvider container={container}>{children}</PortalContainerProvider>
+    </EngineAlertDialog.Content>
   )
 })
 
