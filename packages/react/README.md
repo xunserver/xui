@@ -598,3 +598,22 @@ Table is native semantic HTML (`table > thead > tr > th`, `tbody > tr > td`).
 Table is not a DataGrid: it has no sorting, filtering, selection, column state,
 virtualization, sticky header, or data props. Horizontal overflow belongs to the
 application's single scroll container; Table never sets `overflow`.
+
+## Supporting components
+
+Phase 7 completes the §22 Core catalog with `Alert`, `Toast`, `Progress`,
+`Spinner`, `Skeleton`, `EmptyState`, `Badge`, `Avatar`, `Card`, `Kbd`,
+`Separator`, `DescriptionList`, `Breadcrumb`, and `Pagination`. They are
+native-first and use existing semantic tokens only; there are no trading domain semantics, no domain tokens, and no Engine
+dependencies.
+
+- `Alert` is a static feedback band (`Root`, `Title`, `Description`, `Action`) with a semantic `tone`. Danger uses `role="alert"`; other tones use `role="status"`. Alert is not an AlertDialog.
+- `Toast` is a queue plus a live region (`Provider`, `Viewport`, `useToast`). Toast never steals focus, is not a Dialog, and is not modal. The viewport is a labelled positioning region (`role="region"` with no `aria-live`); each toast is its own live region (`role="status"` normally, `role="alert"`/assertive for danger). Dismiss with the close button; auto-dismiss uses `duration`; `max={0}` disables toasts; there is no `onDismiss` callback in v1. The viewport can portal into an app-provided `container`; it captures the nearest `data-xui-theme`/`data-xui-density` at its mount location and applies that scope inside the portal, and that captured scope wins over the container's ancestors.
+- `Progress` is a native `<progress>` (determinate with `value`, indeterminate without). `Spinner` and `Skeleton` are decorative (Spinner exposes `role="status"` with a label; Skeleton is `aria-hidden` by default).
+- `EmptyState` (`Root`, `Title`, `Description`, `Actions`) composes outside any layout component.
+- `Badge` has semantic tones (neutral/primary/success/warning/danger), never PnL colors. `Avatar` renders an image with an initials fallback. `Kbd` is a native `<kbd>`. `Separator` is a native `<hr>` for horizontal and an ARIA separator for vertical; `decorative` removes it from the accessibility tree.
+- `Card` (`Root`, `Header`, `Title`, `Description`, `Content`, `Footer`) is a surface; Card is not a layout DSL. Use Tailwind for layout. `DescriptionList` renders native `dl`/`dt`/`dd`.
+- `Breadcrumb` (`Root`, `List`, `Item`, `Link`, `Page`, `Separator`) renders a named `nav` + `ol`; `Link` supports `render={<a />}` composition and `Page` carries `aria-current="page"`. It is not routing.
+- `Pagination` is a controlled page control: `page`, `pageCount`, `onPageChange`, `siblingCount`; page buttons are native buttons with `aria-current="page"`, previous/next are disabled at the boundaries, and ellipses are non-focusable.
+
+These components do not add Workspace APIs, DataGrid behavior, or new token roles.

@@ -24,6 +24,7 @@ import {
 } from '@xui/react'
 import { Phase5Probe } from './Phase5Probe'
 import { Phase6Probe } from './Phase6Probe'
+import { Phase7Probe } from './Phase7Probe'
 
 const instruments = [
   { value: 'aapl', label: 'Apple' },
@@ -236,6 +237,7 @@ export function ComponentProbe() {
       </section>
       <Phase5Probe />
       <Phase6Probe />
+      <Phase7Probe />
     </section>
   )
 }

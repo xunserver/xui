@@ -21,9 +21,25 @@
       "types": "./dist/accordion/index.d.ts",
       "import": "./dist/accordion/index.js"
     },
+    "./alert": {
+      "types": "./dist/alert/index.d.ts",
+      "import": "./dist/alert/index.js"
+    },
     "./alert-dialog": {
       "types": "./dist/alert-dialog/index.d.ts",
       "import": "./dist/alert-dialog/index.js"
+    },
+    "./avatar": {
+      "types": "./dist/avatar/index.d.ts",
+      "import": "./dist/avatar/index.js"
+    },
+    "./badge": {
+      "types": "./dist/badge/index.d.ts",
+      "import": "./dist/badge/index.js"
+    },
+    "./breadcrumb": {
+      "types": "./dist/breadcrumb/index.d.ts",
+      "import": "./dist/breadcrumb/index.js"
     },
     "./button": {
       "types": "./dist/button/index.d.ts",
@@ -32,6 +48,10 @@
     "./button-group": {
       "types": "./dist/button-group/index.d.ts",
       "import": "./dist/button-group/index.js"
+    },
+    "./card": {
+      "types": "./dist/card/index.d.ts",
+      "import": "./dist/card/index.js"
     },
     "./checkbox": {
       "types": "./dist/checkbox/index.d.ts",
@@ -49,6 +69,10 @@
       "types": "./dist/context-menu/index.d.ts",
       "import": "./dist/context-menu/index.js"
     },
+    "./description-list": {
+      "types": "./dist/description-list/index.d.ts",
+      "import": "./dist/description-list/index.js"
+    },
     "./dialog": {
       "types": "./dist/dialog/index.d.ts",
       "import": "./dist/dialog/index.js"
@@ -60,6 +84,10 @@
     "./dropdown-menu": {
       "types": "./dist/dropdown-menu/index.d.ts",
       "import": "./dist/dropdown-menu/index.js"
+    },
+    "./empty-state": {
+      "types": "./dist/empty-state/index.d.ts",
+      "import": "./dist/empty-state/index.js"
     },
     "./field": {
       "types": "./dist/field/index.d.ts",
@@ -77,6 +105,10 @@
       "types": "./dist/input-group/index.d.ts",
       "import": "./dist/input-group/index.js"
     },
+    "./kbd": {
+      "types": "./dist/kbd/index.d.ts",
+      "import": "./dist/kbd/index.js"
+    },
     "./native-select": {
       "types": "./dist/native-select/index.d.ts",
       "import": "./dist/native-select/index.js"
@@ -85,6 +117,10 @@
       "types": "./dist/number-field/index.d.ts",
       "import": "./dist/number-field/index.js"
     },
+    "./pagination": {
+      "types": "./dist/pagination/index.d.ts",
+      "import": "./dist/pagination/index.js"
+    },
     "./panel": {
       "types": "./dist/panel/index.d.ts",
       "import": "./dist/panel/index.js"
@@ -92,6 +128,10 @@
     "./popover": {
       "types": "./dist/popover/index.d.ts",
       "import": "./dist/popover/index.js"
+    },
+    "./progress": {
+      "types": "./dist/progress/index.d.ts",
+      "import": "./dist/progress/index.js"
     },
     "./radio-group": {
       "types": "./dist/radio-group/index.d.ts",
@@ -104,6 +144,18 @@
     "./select": {
       "types": "./dist/select/index.d.ts",
       "import": "./dist/select/index.js"
+    },
+    "./separator": {
+      "types": "./dist/separator/index.d.ts",
+      "import": "./dist/separator/index.js"
+    },
+    "./skeleton": {
+      "types": "./dist/skeleton/index.d.ts",
+      "import": "./dist/skeleton/index.js"
+    },
+    "./spinner": {
+      "types": "./dist/spinner/index.d.ts",
+      "import": "./dist/spinner/index.js"
     },
     "./switch": {
       "types": "./dist/switch/index.d.ts",
@@ -120,6 +172,10 @@
     "./textarea": {
       "types": "./dist/textarea/index.d.ts",
       "import": "./dist/textarea/index.js"
+    },
+    "./toast": {
+      "types": "./dist/toast/index.d.ts",
+      "import": "./dist/toast/index.js"
     },
     "./toggle": {
       "types": "./dist/toggle/index.d.ts",

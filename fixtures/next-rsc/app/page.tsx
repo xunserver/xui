@@ -1,4 +1,16 @@
-import { AlertDialog, Button, Field, Input, Panel, Table, Tabs, VisuallyHidden } from '@xui/react'
+import {
+  AlertDialog,
+  Breadcrumb,
+  Button,
+  Card,
+  Field,
+  Input,
+  Panel,
+  Table,
+  Tabs,
+  VisuallyHidden,
+} from '@xui/react'
+import { CardHeader } from '@xui/react/card'
 import { TableRow } from '@xui/react/table'
 import { TabsList } from '@xui/react/tabs'
 import { ComponentProbe } from './ComponentProbe'
@@ -17,6 +29,23 @@ export default function Page() {
           </AlertDialog.Header>
         </AlertDialog.Content>
       </AlertDialog.Root>
+      <div data-testid="server-card">
+        <Card.Root>
+          <CardHeader>Server card header</CardHeader>
+          <Card.Content>Server card body</Card.Content>
+        </Card.Root>
+      </div>
+      <Breadcrumb.Root aria-label="Server breadcrumb">
+        <Breadcrumb.List>
+          <Breadcrumb.Item>
+            <Breadcrumb.Link href="#home">Home</Breadcrumb.Link>
+          </Breadcrumb.Item>
+          <Breadcrumb.Separator />
+          <Breadcrumb.Item>
+            <Breadcrumb.Page>Server</Breadcrumb.Page>
+          </Breadcrumb.Item>
+        </Breadcrumb.List>
+      </Breadcrumb.Root>
       <div data-testid="server-panel">
         <Panel.Root>
           <Panel.Header>Server panel</Panel.Header>

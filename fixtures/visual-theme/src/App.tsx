@@ -1,5 +1,6 @@
 import { Phase5Probe } from './Phase5Probe.tsx'
 import { Phase6Probe } from './Phase6Probe.tsx'
+import { Phase7Probe } from './Phase7Probe.tsx'
 import { WarningProbe } from './WarningProbe.tsx'
 
 const showWarnings =
@@ -16,6 +17,7 @@ export function App() {
         <>
           <Phase5Probe />
           <Phase6Probe />
+          <Phase7Probe />
         </>
       )}
     </div>
