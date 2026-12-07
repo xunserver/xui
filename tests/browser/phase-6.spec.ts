@@ -306,3 +306,16 @@ declare global {
     __xuiResizeRenderCount?: number
   }
 }
+
+test('forwards dir=rtl and reverses toolbar arrow navigation', async ({ page }) => {
+  await page.goto('/?probe=1')
+  const rtl = page.getByTestId('p6-toolbar-rtl').locator('.xui-toolbar')
+  await expect(rtl).toHaveAttribute('dir', 'rtl')
+  const items = rtl.getByRole('button')
+  await expect(items).toHaveCount(3)
+  await items.first().focus()
+  await page.keyboard.press('ArrowLeft')
+  await expect(items.nth(1)).toBeFocused()
+  await page.keyboard.press('ArrowRight')
+  await expect(items.first()).toBeFocused()
+})

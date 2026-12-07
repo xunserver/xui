@@ -13,6 +13,7 @@ export interface GridHeaderProps<T> {
     event: PointerEvent<HTMLDivElement>,
     column: ResolvedColumn<T>,
   ) => void
+  readonly onResizeKey: (column: ResolvedColumn<T>, delta: number) => void
   readonly onReorder: (sourceId: string, targetId: string) => void
 }
 
@@ -26,7 +27,7 @@ function sortDirection(
 }
 
 export function GridHeader<T>(props: GridHeaderProps<T>): ReactNode {
-  const { columns, sorting, onToggleSort, onResizeStart, onReorder } = props
+  const { columns, sorting, onToggleSort, onResizeStart, onResizeKey, onReorder } = props
 
   return (
     <div
@@ -100,9 +101,21 @@ export function GridHeader<T>(props: GridHeaderProps<T>): ReactNode {
                 role="separator"
                 aria-orientation="vertical"
                 aria-label={`Resize ${column.id}`}
-                tabIndex={-1}
+                aria-valuenow={Math.round(column.size)}
+                aria-valuemin={column.column.minWidth ?? 80}
+                aria-valuemax={column.column.maxWidth ?? 800}
+                tabIndex={0}
                 className="xui-data-grid-resize-handle"
                 onPointerDown={(event) => onResizeStart(event, column)}
+                onKeyDown={(event) => {
+                  if (event.key === 'ArrowLeft') {
+                    event.preventDefault()
+                    onResizeKey(column, -16)
+                  } else if (event.key === 'ArrowRight') {
+                    event.preventDefault()
+                    onResizeKey(column, 16)
+                  }
+                }}
               />
             )}
           </div>

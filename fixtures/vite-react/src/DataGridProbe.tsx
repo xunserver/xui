@@ -110,6 +110,7 @@ function createMarketStore() {
 }
 
 export function DataGridProbe() {
+  const empty = new URLSearchParams(window.location.search).has('empty')
   const [state, setState] = useState<DataGridState>(INITIAL_STATE)
   const [activated, setActivated] = useState('none')
   const [actionCount, setActionCount] = useState(0)
@@ -202,7 +203,7 @@ export function DataGridProbe() {
           ref={gridRef}
           data-testid="data-grid"
           aria-label="Trade blotter"
-          rows={ROWS}
+          rows={empty ? [] : ROWS}
           columns={columns}
           getRowId={(row) => row.id}
           rowHeight={32}

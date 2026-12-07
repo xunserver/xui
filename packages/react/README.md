@@ -349,7 +349,7 @@ The family is split; these are three different components.
   `children`. Typeahead is supported. It is **not** a search input and has no
   `searchable` prop. Content positioning uses `side`, `distance`, `align`,
   `alignmentOffset`, `keepInView`, and `viewportPadding`.
-- `Combobox` owns a selected `value`, an `inputValue`, and `open` separately.
+- `Combobox` supports `Root disabled`; the visible input and the hidden value input are disabled, and a disabled control is omitted from form submission. `Combobox.Input` does not accept `name`; `Root name` carries the selected value. `Combobox` owns a selected `value`, an `inputValue`, and `open` separately.
   Filtering policy and async fetching are application-owned. The content owns
   collection scroll (§34). It is not `<Select searchable />`.
 - `Combobox.Root` accepts `name` and `form`. It renders a hidden input carrying

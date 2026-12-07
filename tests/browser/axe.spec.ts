@@ -13,7 +13,7 @@ interface AxeScan {
  * its own accessibility pass belongs to the DataGrid phase.
  */
 const SCANS: AxeScan[] = [
-  { project: 'vite-react', name: 'vite gallery', url: '/?probe=1', exclude: ['.xui-data-grid'] },
+  { project: 'vite-react', name: 'vite gallery', url: '/?probe=1' },
   { project: 'no-tailwind', name: 'no-tailwind gallery', url: '/?probe=1' },
   { project: 'company-theme', name: 'company gallery', url: '/?probe=1' },
   { project: 'next-rsc', name: 'next-rsc server page', url: '/' },

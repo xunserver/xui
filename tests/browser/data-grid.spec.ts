@@ -302,3 +302,45 @@ test.describe('Phase 9 DataGrid', () => {
     await expect(firstPrice).not.toHaveText(frozen ?? '')
   })
 })
+
+test('resize handles expose ARIA values and resize with the keyboard', async ({ page }) => {
+  await page.goto('/')
+  const grid = page.getByTestId('data-grid')
+  const handle = grid.locator('[role="separator"][aria-label="Resize price"]')
+  await expect(handle).toHaveAttribute('aria-orientation', 'vertical')
+  const before = Number(await handle.getAttribute('aria-valuenow'))
+  expect(before).toBeGreaterThan(0)
+  expect(Number(await handle.getAttribute('aria-valuemin'))).toBeGreaterThan(0)
+  expect(Number(await handle.getAttribute('aria-valuemax'))).toBeGreaterThan(before)
+  await handle.focus()
+  await page.keyboard.press('ArrowRight')
+  await expect
+    .poll(async () => Number(await handle.getAttribute('aria-valuenow')))
+    .toBeGreaterThan(before)
+})
+
+test('does not leave a focused ghost after a row is virtualized away', async ({ page }) => {
+  await page.goto('/')
+  const grid = page.getByTestId('data-grid')
+  const cell = grid.locator('[data-row-id="trade-0000"][data-column-id="symbol"]')
+  await cell.click()
+  await expect(cell).toHaveAttribute('data-focused', '')
+  const viewport = grid.locator('.xui-data-grid-viewport')
+  await viewport.evaluate((element) => {
+    element.scrollTop = element.scrollHeight
+  })
+  await page.waitForTimeout(100)
+  await viewport.evaluate((element) => {
+    element.scrollTop = 0
+  })
+  await page.waitForTimeout(100)
+  await expect(grid.locator('[data-focused]')).toHaveCount(0)
+})
+
+test('keeps a single tab stop in an empty grid', async ({ page }) => {
+  await page.goto('/?empty=1')
+  const grid = page.getByTestId('data-grid')
+  await expect(grid.locator('[role="grid"]')).toHaveAttribute('aria-rowcount', '1')
+  await expect(grid.locator('.xui-data-grid-body [tabindex="0"]')).toHaveCount(0)
+  await expect(grid.locator('.xui-data-grid-viewport')).toHaveAttribute('tabindex', '0')
+})

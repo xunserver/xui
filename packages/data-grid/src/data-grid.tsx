@@ -195,6 +195,10 @@ function DataGridInner<T>(
       : null
   const tabStop = focusedIsMounted && activeFocused !== null ? activeFocused : mountedTabStop
 
+  useEffect(() => {
+    if (focused !== null && !focusedIsMounted) setFocused(null)
+  }, [focused, focusedIsMounted])
+
   const focusCellElement = useCallback((rowId: string, columnId: string): boolean => {
     const viewport = scrollRef.current
     if (viewport === null) return false
@@ -478,6 +482,14 @@ function DataGridInner<T>(
     [resolved.byId, setState],
   )
 
+  const onResizeKey = useCallback(
+    (column: ResolvedColumn<T>, delta: number) => {
+      setColumnSize(column.id, column.size + delta)
+    },
+    [setColumnSize],
+  )
+
+
   useImperativeHandle(
     ref,
     (): DataGridHandle => ({
@@ -571,7 +583,7 @@ function DataGridInner<T>(
         aria-label={gridLabel}
         aria-labelledby={ariaLabelledBy}
         aria-describedby={ariaDescribedBy}
-        aria-rowcount={Math.max(2, sortedRows.length + 1)}
+        aria-rowcount={Math.max(1, sortedRows.length + 1)}
         aria-colcount={resolved.visible.length}
         aria-multiselectable={selectionMode === 'multiple' ? true : undefined}
         onKeyDown={handleKeyDown}
@@ -582,6 +594,7 @@ function DataGridInner<T>(
           sorting={gridState.sorting}
           onToggleSort={toggleSort}
           onResizeStart={onResizeStart}
+          onResizeKey={onResizeKey}
           onReorder={reorderBefore}
         />
         {sortedRows.length === 0 ? (

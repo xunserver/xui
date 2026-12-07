@@ -1,7 +1,9 @@
 'use client'
 
 import {
+  createContext,
   forwardRef,
+  useContext,
   useMemo,
   type ComponentProps,
   type ComponentPropsWithoutRef,
@@ -26,6 +28,7 @@ type EnginePopoverProps = ComponentProps<typeof EngineCombobox.ComboboxPopover>
 type EngineItemProps = ComponentProps<typeof EngineCombobox.ComboboxItem>
 
 export interface ComboboxRootProps {
+  disabled?: boolean | undefined
   value?: string | undefined
   defaultValue?: string | undefined
   onValueChange?: ((value: string) => void) | undefined
@@ -40,7 +43,10 @@ export interface ComboboxRootProps {
   children?: ReactNode
 }
 
+const ComboboxDisabledContext = createContext(false)
+
 export function ComboboxRoot({
+  disabled = false,
   value,
   defaultValue,
   onValueChange,
@@ -68,6 +74,7 @@ export function ComboboxRoot({
   const [scope, capture] = usePortalScopeState()
 
   return (
+    <ComboboxDisabledContext.Provider value={disabled}>
     <PortalScopeProvider scope={scope} capture={capture}>
       <PortalScopeAnchor />
       <EngineCombobox.ComboboxProvider
@@ -80,10 +87,18 @@ export function ComboboxRoot({
       >
         {children}
         {name === undefined ? null : (
-          <input type="hidden" name={name} form={form} value={selectedValue} readOnly />
+          <input
+            type="hidden"
+            name={name}
+            form={form}
+            value={selectedValue}
+            readOnly
+            disabled={disabled || undefined}
+          />
         )}
       </EngineCombobox.ComboboxProvider>
     </PortalScopeProvider>
+    </ComboboxDisabledContext.Provider>
   )
 }
 
@@ -92,11 +107,15 @@ export interface ComboboxInputProps
 
 export const ComboboxInput = forwardRef<HTMLInputElement, ComboboxInputProps>(
   function ComboboxInput(props, ref) {
+    const disabled = useContext(ComboboxDisabledContext)
     const capture = usePortalScopeCapture()
     const mergedRef = useMemo(() => mergeRefs(ref, capture), [ref, capture])
+    const { name: _name, ...rest } = props
+    void _name
     return (
       <EngineCombobox.Combobox
-        {...(props as unknown as EngineInputProps)}
+        {...(rest as unknown as EngineInputProps)}
+        disabled={rest.disabled ?? disabled}
         ref={mergedRef}
       />
     )

@@ -39,7 +39,7 @@ Structural metrics are measured, not derived:
 - `visibleCells` — scheduler subscriber count after subscribing every `(mounted row, column)` key.
 - `realtimeSubscriptions` — scheduler subscriber count after subscribing the realtime column keys only.
 - `frameSubscriptions` — the frame benchmark scheduler's subscriber count.
-- `updatesCoalescedPerKey` — must be 1; each dirty key publishes once per frame.
+- `updatesPerKeyPerFrame` — must be 1; each dirty key publishes once per frame.
 
 The component test `tests/components/data-grid.test.tsx` separately proves the
 rendered grid routes one subscription per mounted realtime cell; the benchmark

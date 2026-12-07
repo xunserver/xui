@@ -114,7 +114,7 @@
 
 - 视觉证据覆盖 trading-dark、trading-light、company 三主题与 compact、default、comfortable 三密度的 3 × 3。为每个适用状态保存截图及关键计算样式断言，涵盖 idle、hover、真实键盘 focus-visible、active/selected、disabled 和各波特定状态。验证字体、边框、对比度、控件高度、窄面板溢出与嵌套/自定义 portal 的主题密度继承。需要时记录 RTL、forced colors 与 reduced motion。使用 `tests/browser/visual.spec.ts` 的 evidence 约定及批准的 baseline。
 - 每波在 Next RSC production fixture 验证 server 页面可引用公共入口、静态内容可 SSR、交互经 client boundary 正常 hydrate。禁止模块顶层访问浏览器全局。确需浏览器环境的扩展记录首次可用和可用降级。Grid 额外验证固定表头及首屏交互恢复。
-- 每波通过 `pnpm verify`、`pnpm test:browser`、`pnpm test:visual:evidence`；G1/G2 加 `pnpm bench:data-grid:check` 及新模式负载。依照 [CI](../../.github/workflows/ci.yml)、[RSC 测试](../../tests/architecture/rsc-boundary.test.ts) 与 [公共导出测试](../../tests/architecture/public-surface.test.ts) 记录结果。复用 Vite、Next RSC、无 Tailwind、company fixture；实际 pack 后用干净消费者验证公开声明、ESM 与 CSS，pnpm pack dry-run 是基础门禁。
+- 每波通过 `pnpm verify`、`pnpm test:browser`、`pnpm test:visual`；G1/G2 加 `pnpm bench:data-grid:check` 及新模式负载。依照 [CI](../../.github/workflows/ci.yml)、[RSC 测试](../../tests/architecture/rsc-boundary.test.ts) 与 [公共导出测试](../../tests/architecture/public-surface.test.ts) 记录结果。复用 Vite、Next RSC、无 Tailwind、company fixture；实际 pack 后用干净消费者验证公开声明、ESM 与 CSS，pnpm pack dry-run 是基础门禁。
 - Core 新公共组件若获准，检查根/子路径、React peer、CSS 入口与 sideEffects，并验证仅使用 Core 基础组件的消费者不会承担可选专用引擎成本。扩展按 ADR 验证独立入口及依赖；配方用公开入口验证。DataGrid 继续验证独立包、现有消费者兼容和 CSS 分层。公开声明、props 和 CSS 不暴露引擎契约或交易 token，CSS 遵循既有层级。发布前按 §55/§59 审核兼容性、文档和 Changeset。
 
 ## 5. §63 决策顺序
