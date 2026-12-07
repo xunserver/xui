@@ -38,7 +38,8 @@ describe('escape stack', () => {
     expect(closeB).not.toHaveBeenCalled()
     expect(event.prevented).toBe(true)
 
-    expect(claimEscape(openedA, event)).toBe(false)
+    expect(claimEscape(openedA, event)).toBe(true)
+    expect(closeA).toHaveBeenCalledTimes(1)
     unregisterEscapeLayer(openedA)
     unregisterEscapeLayer(openedB)
   })

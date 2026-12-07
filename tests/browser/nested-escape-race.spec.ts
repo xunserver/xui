@@ -19,6 +19,7 @@ test.describe('deterministic nested Escape ownership', () => {
       } as typeof EventTarget.prototype.removeEventListener
     })
     await page.goto('/?probe=1')
+    await page.getByTestId('phase5-probe').waitFor()
   })
 
   test('closes three nested modal layers one at a time', async ({ page }) => {
@@ -50,8 +51,9 @@ test.describe('deterministic nested Escape ownership', () => {
 
   test('closes only the top floating layer inside a dialog', async ({ page }) => {
     await page.getByTestId('p5-dialog-floating-trigger').click()
-    const dialog = page.getByRole('dialog', { name: 'Dialog with floating content' })
+    const dialog = page.getByTestId('p5-dialog-floating').getByRole('dialog', { name: 'Dialog with floating content' })
     await expect(dialog).toBeVisible()
+    await page.waitForTimeout(120)
 
     await page.getByTestId('p5-dialog-popover-trigger').click()
     await expect(page.getByTestId('p5-dialog-popover-content')).toBeVisible()

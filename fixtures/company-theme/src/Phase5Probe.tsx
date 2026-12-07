@@ -480,7 +480,9 @@ export function Phase5Probe() {
       <DialogFloatingSection />
       <ControlledDialogSection />
       <ControlledNoTriggerSection />
-      <PortalScopeProbe theme="company" />
+      {new URLSearchParams(window.location.search).get('scope') === 'company' ? (
+        <PortalScopeProbe theme="company" />
+      ) : null}
     </div>
   )
 }

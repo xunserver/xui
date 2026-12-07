@@ -307,7 +307,8 @@ declare global {
   }
 }
 
-test('forwards dir=rtl and reverses toolbar arrow navigation', async ({ page }) => {
+test('forwards dir=rtl and reverses toolbar arrow navigation', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'vite-react', 'toolbar probe is mounted in vite-react')
   await page.goto('/?probe=1')
   const rtl = page.getByTestId('p6-toolbar-rtl').locator('.xui-toolbar')
   await expect(rtl).toHaveAttribute('dir', 'rtl')

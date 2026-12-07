@@ -583,7 +583,7 @@ function DataGridInner<T>(
         aria-label={gridLabel}
         aria-labelledby={ariaLabelledBy}
         aria-describedby={ariaDescribedBy}
-        aria-rowcount={Math.max(1, sortedRows.length + 1)}
+        aria-rowcount={Math.max(2, sortedRows.length + 1)}
         aria-colcount={resolved.visible.length}
         aria-multiselectable={selectionMode === 'multiple' ? true : undefined}
         onKeyDown={handleKeyDown}

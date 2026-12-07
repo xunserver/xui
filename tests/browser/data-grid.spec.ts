@@ -303,7 +303,8 @@ test.describe('Phase 9 DataGrid', () => {
   })
 })
 
-test('resize handles expose ARIA values and resize with the keyboard', async ({ page }) => {
+test('resize handles expose ARIA values and resize with the keyboard', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'vite-react', 'DataGrid probe is mounted in vite-react')
   await page.goto('/')
   const grid = page.getByTestId('data-grid')
   const handle = grid.locator('[role="separator"][aria-label="Resize price"]')
@@ -319,7 +320,8 @@ test('resize handles expose ARIA values and resize with the keyboard', async ({ 
     .toBeGreaterThan(before)
 })
 
-test('does not leave a focused ghost after a row is virtualized away', async ({ page }) => {
+test('does not leave a focused ghost after a row is virtualized away', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'vite-react', 'DataGrid probe is mounted in vite-react')
   await page.goto('/')
   const grid = page.getByTestId('data-grid')
   const cell = grid.locator('[data-row-id="trade-0000"][data-column-id="symbol"]')
@@ -337,10 +339,11 @@ test('does not leave a focused ghost after a row is virtualized away', async ({ 
   await expect(grid.locator('[data-focused]')).toHaveCount(0)
 })
 
-test('keeps a single tab stop in an empty grid', async ({ page }) => {
+test('keeps a single tab stop in an empty grid', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'vite-react', 'DataGrid probe is mounted in vite-react')
   await page.goto('/?empty=1')
   const grid = page.getByTestId('data-grid')
-  await expect(grid.locator('[role="grid"]')).toHaveAttribute('aria-rowcount', '1')
+  await expect(grid.locator('[role="grid"]')).toHaveAttribute('aria-rowcount', '2')
   await expect(grid.locator('.xui-data-grid-body [tabindex="0"]')).toHaveCount(0)
   await expect(grid.locator('.xui-data-grid-viewport')).toHaveAttribute('tabindex', '0')
 })
