@@ -36,7 +36,7 @@ jobs:
     name: release
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 60
     environment: npm-publish
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -65,14 +65,20 @@ jobs:
           fi
       - name: Verify
         run: pnpm verify
+      - name: Terminal build
+        run: pnpm terminal:build
       - name: Browser tests
         run: pnpm test:browser
       - name: Visual regression
         run: pnpm test:visual
       - name: Build
         run: pnpm build
+      - name: Contract freeze check
+        run: pnpm contracts:check
       - name: Test packed artifacts
         run: pnpm test:artifact
+      - name: Release gate on packed artifacts
+        run: pnpm verify:release
       - name: Validate committed versions
         shell: bash
         run: |

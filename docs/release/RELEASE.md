@@ -335,8 +335,15 @@ Core 三个包在发布循环中逐个发布；中途失败时 registry 上可�
   走这条路径，不使用 `pnpm publish`。
 - **dry run**：`npm publish` 只加 `--dry-run`，不写 registry，不创建 tag/Release。
   发布后可用 dry-run 复验；已存在的版本或 tag 在 dry-run 下只产生 warning。
+- **示例构建**：`pnpm test:browser` 之前先执行 `pnpm terminal:build`，生成
+  trading-terminal 的 `dist`；Playwright 的 preview server 依赖该产物。
 - **Build 顺序**：`pnpm test:artifact` 不自带 build；release workflow 先执行
   `pnpm build`，再执行 `pnpm test:artifact`。
+- **契约冻结检查**：`pnpm build` 之后运行 `pnpm contracts:check`，任何 frozen
+  contract 漂移都会使 release job 失败，阻止继续发布。
+- **打包产物发布门禁**：`pnpm test:artifact` 之后运行 `pnpm verify:release`，在
+  打包后的 tarball 上执行 tsc、Vite、SSR、Playwright 交互/a11y 以及 Core 视觉
+  基线套件；该步骤是发布前的硬门禁，失败即中止发布。
 - **tag/Release**：仅在 `dry_run=false` 且 release job 成功后运行 `tag` job；
   Core 创建 `v<version>`，data-grid 创建 `data-grid-v<version>`。
 - **权限**：release job 只有 `contents: read` 与 `id-token: write`；`contents: write`
