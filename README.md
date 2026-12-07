@@ -50,3 +50,13 @@ Consumer fixtures live in `fixtures/`:
 - `company-theme` — replaces official theme CSS
 - `next-rsc` — Next.js 15 App Router server page
 
+
+## Local Playwright isolation
+
+Playwright fixture servers use a configurable port offset so parallel worktrees on
+one machine do not share builds or fight over ports. Set a unique
+`XUI_PW_PORT_OFFSET` per concurrent local session (for example `100`, `500`,
+`2000`); CI uses the default `0`. Servers are not reused by default: if a port is
+already occupied, the run fails instead of attaching to another worktree's
+build. Reuse is opt-in only with `XUI_REUSE_SERVERS=1`. The authoritative
+acceptance run is an isolated checkout or CI.
