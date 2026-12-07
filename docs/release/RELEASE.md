@@ -30,8 +30,9 @@ Core 三个包必须一起发布、保持完全相同的版本号。`@xui/data-g
 
 在上述顺序之上，发布前还必须全部满足：
 
-1. Phase 8 的视觉基线已合并。在 PR #25 合并前 `pnpm test:visual` 会失败，
-   release workflow 也会在 visual regression 步骤中止。
+1. Phase 8 的视觉基线已合并（PR #25），`pnpm test:visual` 已通过。视觉基线仍是
+   发布硬前置：若基线缺失或被回退，`pnpm test:visual` 会失败，release workflow
+   也会在 visual regression 步骤中止。
 2. Version Packages PR 已合并。`packages/*/package.json` 中的版本就是待发布版本；
    workflow 不会再运行 `changeset version`。
 3. Owner 配置已完成（见第 3 节）。
@@ -235,8 +236,8 @@ deprecate 告知**。发布前的 registry 预检如果发现目标版本已存�
 1. `changeset version --ignore @xui/data-grid` 只在 Version Packages PR 中执行，
    workflow 不执行版本化。data-grid 使用自己的 Version Packages PR 消费自己的
    changeset；不要从 Core 步骤发布 data-grid。
-2. `pnpm test:visual` 依赖 Phase 8 的视觉基线。PR #25 合并前，任何真实发布运行都会
-   在该步骤失败；这是已知前置条件，不是 workflow 缺陷。
+2. Phase 8（PR #25）已合并，`pnpm test:visual` 已通过；但视觉基线仍是发布硬前置。
+   若基线缺失或被回退，该步骤会失败并阻断发布，这是预期的保护，不是 workflow 缺陷。
 3. workflow 禁止使用 `changeset publish`、`pnpm -r publish`、通配符 filter
    （如 `--filter "./packages/**"`）或任何 `NPM_TOKEN`；发布目标必须是显式包名。
 4. 发布只通过 npm Trusted Publishing（OIDC）完成，release job 仅申请
