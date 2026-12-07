@@ -112,11 +112,20 @@ export interface SelectContentProps extends ComponentPropsWithoutRef<'div'> {
   distance?: number | undefined
   align?: SelectAlign | undefined
   alignmentOffset?: number | undefined
+  keepInView?: boolean | undefined
+  viewportPadding?: number | Partial<Record<SelectSide, number>> | undefined
 }
 
 export const SelectContent = forwardRef<HTMLDivElement, SelectContentProps>(
   function SelectContent(
-    { className, distance, alignmentOffset, ...props },
+    {
+      className,
+      distance,
+      alignmentOffset,
+      keepInView = true,
+      viewportPadding = 8,
+      ...props
+    },
     ref,
   ) {
     return (
@@ -125,6 +134,8 @@ export const SelectContent = forwardRef<HTMLDivElement, SelectContentProps>(
         ref={ref}
         sideOffset={distance}
         alignOffset={alignmentOffset}
+        avoidCollisions={keepInView}
+        collisionPadding={viewportPadding}
         className={joinClassNames('xui-select-content', className)}
       />
     )

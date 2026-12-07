@@ -27,7 +27,7 @@ const FloatingLayerContext = createContext<symbol | null>(null)
 export type FloatingSide = 'top' | 'right' | 'bottom' | 'left'
 export type FloatingAlign = 'start' | 'center' | 'end'
 
-export type FloatingDismissReason = 'escape-key' | 'outside-press' | 'focus-out'
+export type FloatingDismissReason = 'escape' | 'outside-press' | 'focus-out'
 
 export interface FloatingOverlayProps {
   open?: boolean | undefined
@@ -96,6 +96,7 @@ export interface FloatingOverlayContentProps extends ComponentPropsWithoutRef<'d
   arrowPadding?: number | undefined
   collisionBoundary?: Element | null | Array<Element | null> | undefined
   collisionPadding?: number | Partial<Record<FloatingSide, number>> | undefined
+  avoidCollisions?: boolean | undefined
   hideWhenDetached?: boolean | undefined
   onDismiss?: ((reason: FloatingDismissReason) => void) | undefined
   forceMount?: true | undefined
@@ -110,7 +111,7 @@ export const FloatingOverlayContent = forwardRef<HTMLDivElement, FloatingOverlay
         ref={ref}
         onEscapeKeyDown={(event) => {
           const claimed = layer !== null && claimEscape(layer, event)
-          if (!claimed) onDismiss?.('escape-key')
+          if (!claimed) onDismiss?.('escape')
         }}
         onPointerDownOutside={() => onDismiss?.('outside-press')}
         onFocusOutside={() => onDismiss?.('focus-out')}

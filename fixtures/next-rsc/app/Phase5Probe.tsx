@@ -64,7 +64,7 @@ function TooltipSection({ open }: { open: boolean }) {
       <Tooltip.Provider>
         <Tooltip.Root defaultOpen={open}>
           <Tooltip.Trigger data-testid="p5-tooltip-trigger">Hover for help</Tooltip.Trigger>
-          <Tooltip.Content placement="top" alignment="center">
+          <Tooltip.Content side="top" align="center">
             Non-interactive hint
           </Tooltip.Content>
         </Tooltip.Root>

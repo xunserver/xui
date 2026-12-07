@@ -67,9 +67,11 @@ test.describe('Phase 5 overlay and navigation', () => {
 
 
   test('DropdownMenu Escape closes a submenu that just appeared', async ({ page }) => {
-    await page.getByTestId('p5-menu-trigger').click()
+    await page.getByTestId('p5-menu-trigger').focus()
+    await page.keyboard.press('Enter')
+    await page.keyboard.press('End')
     const subTrigger = page.getByRole('menuitem', { name: 'More' })
-    await subTrigger.hover()
+    await expect(subTrigger).toHaveAttribute('data-highlighted', '')
     await page.keyboard.press('ArrowRight')
     // No wait: Escape must work inside the layer-registration window.
     await page.keyboard.press('Escape')
@@ -79,9 +81,11 @@ test.describe('Phase 5 overlay and navigation', () => {
   })
 
   test('DropdownMenu Escape after ArrowLeft closes the root menu', async ({ page }) => {
-    await page.getByTestId('p5-menu-trigger').click()
+    await page.getByTestId('p5-menu-trigger').focus()
+    await page.keyboard.press('Enter')
+    await page.keyboard.press('End')
     const subTrigger = page.getByRole('menuitem', { name: 'More' })
-    await subTrigger.hover()
+    await expect(subTrigger).toHaveAttribute('data-highlighted', '')
     await page.keyboard.press('ArrowRight')
     await expect(page.getByRole('menuitem', { name: 'Export' })).toBeVisible()
     await page.keyboard.press('ArrowLeft')
@@ -110,7 +114,9 @@ test.describe('Phase 5 overlay and navigation', () => {
     {
       name: 'DropdownMenu',
       open: async (page: import('@playwright/test').Page) => {
-        await page.getByTestId('p5-menu-trigger').click()
+        const trigger = page.getByTestId('p5-menu-trigger')
+        await trigger.focus()
+        await page.keyboard.press('Enter')
       },
       rootItem: 'Buy',
     },

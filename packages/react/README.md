@@ -154,12 +154,13 @@ scope, so portaled content keeps the active theme. Parts stay shallow and
 namespaced: `Root`, `Trigger`, `Content`, `Close`. Popover is not a Menu or a
 Tooltip.
 
-`onDismiss(reason)` reports `'escape-key'`, `'outside-press'`, or `'focus-out'`
+`onDismiss(reason)` reports `'escape'`, `'outside-press'`, or `'focus-out'`
 in XUI vocabulary. Engine callback names such as `onEscapeKeyDown`,
 `onPointerDownOutside`, `onInteractOutside`, `onOpenAutoFocus`, and
-`onCloseAutoFocus` are not part of the public API. The public positioning props
-are `side`, `distance`, `align`, and `alignmentOffset`; engine names such as
-`sideOffset` and `alignOffset` are not public.
+`onCloseAutoFocus` are not part of the public API. The public positioning props are `side`, `distance`, `align`,
+`alignmentOffset`, `keepInView`, and `viewportPadding`; engine names such as
+`sideOffset`, `alignOffset`, `avoidCollisions`, and `collisionPadding` are not
+public. `Tooltip` and the menu surfaces use the same names.
 
 Documented classes: `.xui-popover-trigger`, `.xui-popover-content`,
 `.xui-popover-close`.
@@ -346,8 +347,8 @@ The family is split; these are three different components.
 - `NativeSelect` is the native `<select>` with native React `onChange`.
 - `Select` owns `value` plus `open`; item identity is `value` / `textValue` /
   `children`. Typeahead is supported. It is **not** a search input and has no
-  `searchable` prop. Content positioning uses `side`, `distance`, `align`, and
-  `alignmentOffset`.
+  `searchable` prop. Content positioning uses `side`, `distance`, `align`,
+  `alignmentOffset`, `keepInView`, and `viewportPadding`.
 - `Combobox` owns a selected `value`, an `inputValue`, and `open` separately.
   Filtering policy and async fetching are application-owned. The content owns
   collection scroll (§34). It is not `<Select searchable />`.

@@ -7,8 +7,15 @@ import type {
   AlertDialogContentProps,
   CollapsibleContentProps,
   CollapsibleRootProps,
+  ContextMenuDismissReason,
   ContextMenuItemProps,
+  ContextMenuSubContentProps,
   DrawerContentProps,
+  DrawerDismissReason,
+  DropdownMenuDismissReason,
+  PopoverContentProps,
+  PopoverDismissReason,
+  SelectContentProps,
   DrawerRootProps,
   DropdownMenuCheckboxItemProps,
   DropdownMenuContentProps,
@@ -37,7 +44,7 @@ type Expect<T extends true> = T
 type _TooltipContentKeys = Expect<
   Equal<
     OwnKeys<TooltipContentProps, 'div'>,
-    'placement' | 'alignment' | 'offset' | 'alignmentOffset' | 'keepInView' | 'viewportPadding'
+    'side' | 'distance' | 'align' | 'alignmentOffset' | 'keepInView' | 'viewportPadding'
   >
 >
 type _TooltipProviderKeys = Expect<
@@ -62,13 +69,13 @@ type _MenuCheckboxKeys = Expect<
 type _MenuContentKeys = Expect<
   Equal<
     OwnKeys<DropdownMenuContentProps, 'div'>,
-    'placement' | 'alignment' | 'offset' | 'alignmentOffset' | 'keepInView' | 'viewportPadding' | 'onDismiss'
+    'side' | 'distance' | 'align' | 'alignmentOffset' | 'keepInView' | 'viewportPadding' | 'onDismiss'
   >
 >
 type _MenuSubContentKeys = Expect<
   Equal<
     OwnKeys<DropdownMenuSubContentProps, 'div'>,
-    'alignment' | 'offset' | 'alignmentOffset' | 'keepInView' | 'viewportPadding' | 'onDismiss'
+    'align' | 'distance' | 'alignmentOffset' | 'keepInView' | 'viewportPadding' | 'onDismiss'
   >
 >
 type _MenuRootKeys = Expect<
@@ -82,6 +89,30 @@ type _ContextMenuItemKeys = Expect<
 >
 type _AlertContentKeys = Expect<Equal<OwnKeys<AlertDialogContentProps, 'div'>, 'onDismiss'>>
 type _AlertActionKeys = Expect<Equal<OwnKeys<AlertDialogActionProps, 'button'>, 'render'>>
+type _ContextSubContentKeys = Expect<
+  Equal<
+    OwnKeys<ContextMenuSubContentProps, 'div'>,
+    'align' | 'distance' | 'alignmentOffset' | 'keepInView' | 'viewportPadding'
+  >
+>
+type _PopoverContentKeys = Expect<
+  Equal<
+    OwnKeys<PopoverContentProps, 'div'>,
+    'side' | 'distance' | 'align' | 'alignmentOffset' | 'keepInView' | 'viewportPadding'
+  >
+>
+type _SelectContentKeys = Expect<
+  Equal<
+    OwnKeys<SelectContentProps, 'div'>,
+    'side' | 'distance' | 'align' | 'alignmentOffset' | 'keepInView' | 'viewportPadding'
+  >
+>
+type _DismissReasons = Expect<
+  Equal<PopoverDismissReason, 'escape' | 'outside-press' | 'focus-out'> &
+    Equal<DropdownMenuDismissReason, 'escape' | 'outside-press'> &
+    Equal<ContextMenuDismissReason, 'escape' | 'outside-press'> &
+    Equal<DrawerDismissReason, 'escape' | 'outside-press'>
+>
 type _DrawerContentKeys = Expect<
   Equal<OwnKeys<DrawerContentProps, 'div'>, 'side' | 'onDismiss'>
 >
@@ -110,12 +141,22 @@ type _CollapsibleContentKeys = Expect<
 
 const provider: TooltipProviderProps = { delay: 200, skipDelay: 200, hoverableContent: false }
 const tooltipContent: TooltipContentProps = {
-  placement: 'top',
-  alignment: 'center',
-  offset: 4,
+  side: 'top',
+  align: 'center',
+  distance: 4,
   keepInView: true,
   viewportPadding: 8,
 }
+const popoverContent: PopoverContentProps = {
+  side: 'bottom',
+  align: 'start',
+  distance: 8,
+  alignmentOffset: 0,
+  keepInView: true,
+  viewportPadding: 8,
+}
+const selectContent: SelectContentProps = { side: 'bottom', distance: 8, keepInView: true }
+const contextSubContent: ContextMenuSubContentProps = { align: 'start', distance: 0 }
 const item: DropdownMenuItemProps = {
   typeaheadText: 'Settings',
   closeOnSelect: false,
@@ -153,8 +194,6 @@ void accordionMultiple
 void collapsible
 void drawer
 
-// @ts-expect-error engine positioning prop must not be public
-export const leakSide: TooltipContentProps = { side: 'top' }
 // @ts-expect-error engine delay prop must not be public
 export const leakDelay: TooltipProviderProps = { delayDuration: 200 }
 // @ts-expect-error engine typeahead prop must not be public
@@ -183,6 +222,18 @@ export const multipleCollapse: AccordionRootProps = { selectionMode: 'multiple',
 export const forceMounted: CollapsibleContentProps = { forceMount: true }
 // @ts-expect-error offset names are XUI-owned
 export const engineOffset: DropdownMenuContentProps = { sideOffset: 8 }
+// @ts-expect-error placement is replaced by side
+export const oldPlacement: TooltipContentProps = { placement: 'top' }
+// @ts-expect-error alignment is replaced by align
+export const oldAlignment: TooltipContentProps = { alignment: 'center' }
+// @ts-expect-error offset is replaced by distance
+export const oldOffset: DropdownMenuContentProps = { offset: 4 }
+// @ts-expect-error subcontent uses distance
+export const oldSubOffset: DropdownMenuSubContentProps = { offset: 4 }
+// @ts-expect-error Popover uses XUI names
+export const popoverPlacement: PopoverContentProps = { placement: 'top' }
+// @ts-expect-error Select uses XUI names
+export const selectAlignment: SelectContentProps = { alignment: 'start' }
 // @ts-expect-error alignment offset names are XUI-owned
 export const engineAlignmentOffset: DropdownMenuContentProps = { alignOffset: 8 }
 

@@ -21,7 +21,7 @@ function joinClassNames(...values: Array<string | undefined>): string {
 
 export type PopoverSide = 'top' | 'right' | 'bottom' | 'left'
 export type PopoverAlign = 'start' | 'center' | 'end'
-export type PopoverDismissReason = 'escape-key' | 'outside-press' | 'focus-out'
+export type PopoverDismissReason = 'escape' | 'outside-press' | 'focus-out'
 
 type PopoverDismissHandler = (reason: PopoverDismissReason) => void
 
@@ -71,6 +71,8 @@ export interface PopoverContentProps extends ComponentPropsWithoutRef<'div'> {
   distance?: number | undefined
   align?: PopoverAlign | undefined
   alignmentOffset?: number | undefined
+  keepInView?: boolean | undefined
+  viewportPadding?: number | Partial<Record<PopoverSide, number>> | undefined
 }
 
 export const PopoverContent = forwardRef<HTMLDivElement, PopoverContentProps>(
@@ -81,6 +83,8 @@ export const PopoverContent = forwardRef<HTMLDivElement, PopoverContentProps>(
       distance = 4,
       align = 'center',
       alignmentOffset,
+      keepInView = true,
+      viewportPadding = 8,
       children,
       ...props
     },
@@ -96,6 +100,8 @@ export const PopoverContent = forwardRef<HTMLDivElement, PopoverContentProps>(
           sideOffset={distance}
           align={align}
           alignOffset={alignmentOffset}
+          avoidCollisions={keepInView}
+          collisionPadding={viewportPadding}
           onDismiss={onDismiss}
           className={joinClassNames('xui-popover-content', className)}
         >
