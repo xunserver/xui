@@ -189,6 +189,7 @@ describe('Phase 9 benchmark and release contract', () => {
       'overscan',
       'updateRatePerSecond',
       'updatedCellRatio',
+      'realtimeColumns',
       'sortingMode',
       'filteringMode',
       'hardwareBaseline',
@@ -214,7 +215,7 @@ describe('Phase 9 benchmark and release contract', () => {
       'visibleCells',
       'realtimeSubscriptions',
       'frameSubscriptions',
-      'updatesCoalescedPerKey',
+      'updatesPerKeyPerFrame',
     ]) {
       expect(baseline[metric], metric).toBeTypeOf('number')
     }

@@ -10,6 +10,7 @@ import {
 import { useFieldContext } from '../field/field-context.js'
 
 export interface ComboboxRootProps {
+  disabled?: boolean | undefined
   value?: string | undefined
   defaultValue?: string | undefined
   onValueChange?: ((value: string) => void) | undefined
@@ -37,7 +38,10 @@ function isInvalidValue(value: ComboboxInputProps['aria-invalid']): boolean {
 }
 
 export interface ComboboxInputProps
-  extends Omit<ComponentPropsWithoutRef<'input'>, 'value' | 'defaultValue' | 'onChange'> {}
+  extends Omit<
+    ComponentPropsWithoutRef<'input'>,
+    'value' | 'defaultValue' | 'onChange' | 'name'
+  > {}
 
 export const ComboboxInput = forwardRef<HTMLInputElement, ComboboxInputProps>(
   function ComboboxInput(

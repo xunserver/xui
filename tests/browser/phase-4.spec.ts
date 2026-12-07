@@ -183,3 +183,18 @@ test.describe('Phase 4 controls', () => {
     expect(scroll.maxHeight).not.toBe('none')
   })
 })
+
+test('disabled Combobox disables both inputs and omits the value from submission', async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name !== 'vite-react', 'Combobox probe is mounted in vite-react')
+  await page.goto('/?combobox-disabled=1')
+  const input = page.getByTestId('combobox-input')
+  await expect(input).toBeDisabled()
+  const hidden = page.locator('input[type="hidden"][name="instrument"]')
+  await expect(hidden).toBeDisabled()
+  await expect(hidden).toHaveValue('')
+  expect(
+    await page.evaluate(() => new FormData(document.querySelector('form')!).has('instrument')),
+  ).toBe(false)
+})

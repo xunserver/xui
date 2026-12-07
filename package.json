@@ -15,7 +15,6 @@
     "test:browser": "pnpm --filter \"./fixtures/**\" run build && playwright test",
     "test:artifact": "vitest run tests/package-artifact",
     "test:visual": "XUI_VISUAL_BASELINES=1 playwright test tests/browser/visual.spec.ts",
-    "test:visual:evidence": "playwright test tests/browser/visual.spec.ts",
     "test:visual:update": "XUI_VISUAL_BASELINES=1 playwright test tests/browser/visual.spec.ts --update-snapshots",
     "pack:check": "pnpm build && pnpm --filter \"./packages/**\" exec npm pack --dry-run",
     "verify": "pnpm build && pnpm typecheck && pnpm test && pnpm typecheck:consumer && pnpm pack:check",

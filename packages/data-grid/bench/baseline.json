@@ -14,12 +14,12 @@
   "visibleCells": 492,
   "realtimeSubscriptions": 82,
   "frameSubscriptions": 1000,
-  "updatesCoalescedPerKey": 1,
   "normalized": {
     "sortMs": 2.0237,
     "sortedInteractionMs": 0.0967,
     "columnModelMs": 1.8578,
     "virtualizerMs": 9.3923,
     "framePublishMs": 0.0252
-  }
+  },
+  "updatesPerKeyPerFrame": 1
 }

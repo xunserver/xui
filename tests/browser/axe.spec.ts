@@ -13,24 +13,24 @@ interface AxeScan {
  * its own accessibility pass belongs to the DataGrid phase.
  */
 const SCANS: AxeScan[] = [
-  { project: 'vite-react', name: 'vite gallery', url: '/?probe=1', exclude: ['.xui-data-grid'] },
-  { project: 'no-tailwind', name: 'no-tailwind gallery', url: '/?probe=1' },
-  { project: 'company-theme', name: 'company gallery', url: '/?probe=1' },
+  { project: 'vite-react', name: 'vite gallery', url: '/?probe=1' },
+  { project: 'no-tailwind', name: 'no-tailwind gallery', url: '/?probe=1&datagrid=1' },
+  { project: 'company-theme', name: 'company gallery', url: '/?probe=1&datagrid=1' },
   { project: 'next-rsc', name: 'next-rsc server page', url: '/' },
   {
     project: 'visual-theme',
     name: 'visual-theme trading-dark/compact',
-    url: '/?probe=1&theme=trading-dark&density=compact',
+    url: '/?probe=1&datagrid=1&theme=trading-dark&density=compact',
   },
   {
     project: 'visual-theme',
     name: 'visual-theme trading-light/default',
-    url: '/?probe=1&theme=trading-light&density=default',
+    url: '/?probe=1&datagrid=1&theme=trading-light&density=default',
   },
   {
     project: 'visual-theme',
     name: 'visual-theme company/comfortable',
-    url: '/?probe=1&theme=company&density=comfortable',
+    url: '/?probe=1&datagrid=1&theme=company&density=comfortable',
   },
 ]
 
@@ -49,6 +49,21 @@ for (const scan of SCANS) {
         .locator('[data-testid^="p5-"], [data-testid^="p6-"], [data-testid^="p7-"]')
         .count()
       expect(sections).toBeGreaterThan(0)
+    }
+    if (scan.url.includes('datagrid=1')) {
+      await expect(page.locator('.xui-data-grid').first()).toBeVisible()
+      const requestedTheme = new URL(scan.url, 'http://localhost').searchParams.get('theme')
+      if (requestedTheme !== null) {
+        expect(
+          await page
+            .locator('.xui-data-grid')
+            .first()
+            .evaluate(
+              (element) =>
+                element.closest('[data-xui-theme]')?.getAttribute('data-xui-theme') ?? null,
+            ),
+        ).toBe(requestedTheme)
+      }
     }
     let builder = new AxeBuilder({ page }).withTags([
       'wcag2a',

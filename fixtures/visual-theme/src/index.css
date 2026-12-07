@@ -7,6 +7,7 @@
 @import "@xui/theme/trading-dark.css";
 @import "@xui/theme/trading-light.css";
 @import "@xui/react/styles.css";
+@import "@xui/data-grid/styles.css";
 @import "./company-theme.css";
 
 [data-testid='theme-scope'],

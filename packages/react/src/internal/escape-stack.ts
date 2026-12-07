@@ -30,6 +30,7 @@ interface EscapeLayer {
 }
 
 const escapeLayers: EscapeLayer[] = []
+const handledEscapeEvents = new WeakSet<object>()
 
 export function useEscapeLayer(close: () => void, enabled: boolean): symbol {
   const id = useMemo(() => Symbol('xui-escape-layer'), [])
@@ -72,14 +73,28 @@ export function claimEscape(
   id: symbol,
   event: { preventDefault: () => void; stopImmediatePropagation?: () => void },
 ): boolean {
+  if (handledEscapeEvents.has(event)) {
+    // A lower layer still listening for this same Escape must not close the
+    // layer that became top after the first close.
+    event.preventDefault()
+    event.stopImmediatePropagation?.()
+    return true
+  }
   const index = escapeLayers.findIndex((entry) => entry.id === id)
   if (index < 0) return false
   const top = escapeLayers[escapeLayers.length - 1]
-  if (top === undefined || top.id === id) return false
+  if (top === undefined) return false
+  if (top.id === id) {
+    // The top layer is about to close itself; mark the event so lower layers
+    // ignore it even if their engine listener outlives this dispatch.
+    handledEscapeEvents.add(event)
+    return false
+  }
   // stopImmediatePropagation keeps the engine's own top-layer dismiss from
   // running in the same Escape, so the layer closes exactly once.
   event.preventDefault()
   event.stopImmediatePropagation?.()
+  handledEscapeEvents.add(event)
   top.close()
   return true
 }

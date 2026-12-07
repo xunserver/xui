@@ -22,7 +22,7 @@ const STRUCTURAL_METRICS = [
   'visibleCells',
   'realtimeSubscriptions',
   'frameSubscriptions',
-  'updatesCoalescedPerKey',
+  'updatesPerKeyPerFrame',
 ]
 
 function median(values) {
@@ -299,7 +299,7 @@ const report = {
   visibleCells: measureSubscriptions(mountedRows, scenario.columns),
   realtimeSubscriptions: measureSubscriptions(mountedRows, scenario.realtimeColumns),
   frameSubscriptions: frameResult.subscriptions,
-  updatesCoalescedPerKey: frameResult.coalesced,
+  updatesPerKeyPerFrame: frameResult.coalesced,
 }
 
 report.normalized = {

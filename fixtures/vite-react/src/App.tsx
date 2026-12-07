@@ -12,6 +12,11 @@ const showDesktopShell =
   typeof window !== 'undefined' &&
   new URLSearchParams(window.location.search).get('shell') === '1'
 
+const probeParams =
+  typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null
+const probeTheme = probeParams?.get('theme') ?? 'trading-dark'
+const probeDensity = probeParams?.get('density') ?? 'compact'
+
 export function App() {
   return (
     <div data-xui-theme="trading-dark" data-xui-density="compact" data-testid="theme-scope">
@@ -47,7 +52,9 @@ export function App() {
       </div>
       <OverlayProbe />
       <ComponentProbe />
-      <DataGridProbe />
+      <div data-xui-theme={probeTheme} data-xui-density={probeDensity} data-testid="datagrid-scope">
+        <DataGridProbe />
+      </div>
       <Phase5Probe />
       <Phase6Probe />
       <Phase7Probe />

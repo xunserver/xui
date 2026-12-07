@@ -12,6 +12,8 @@ import {
   Drawer,
   DropdownMenu,
   Input,
+  Popover,
+  Select,
   Tabs,
   Tooltip,
 } from '@xui/react'
@@ -315,6 +317,75 @@ function ControlledDialogSection() {
   )
 }
 
+function NestedThreeSection() {
+  return (
+    <section aria-label="three level nested probe" data-testid="p5-nested-three">
+      <Dialog.Root>
+        <Dialog.Trigger data-testid="p5-three-dialog-trigger">Open dialog</Dialog.Trigger>
+        <Dialog.Content data-testid="p5-three-dialog-content">
+          <Dialog.Header>
+            <Dialog.Title>Level one</Dialog.Title>
+          </Dialog.Header>
+          <Drawer.Root>
+            <Drawer.Trigger data-testid="p5-three-drawer-trigger">Open drawer</Drawer.Trigger>
+            <Drawer.Content data-testid="p5-three-drawer-content">
+              <Drawer.Header>
+                <Drawer.Title>Level two</Drawer.Title>
+              </Drawer.Header>
+              <Drawer.Body>
+                <AlertDialog.Root>
+                  <AlertDialog.Trigger data-testid="p5-three-alert-trigger">
+                    Open alert
+                  </AlertDialog.Trigger>
+                  <AlertDialog.Content data-testid="p5-three-alert-content">
+                    <AlertDialog.Header>
+                      <AlertDialog.Title>Level three</AlertDialog.Title>
+                    </AlertDialog.Header>
+                    <AlertDialog.Footer>
+                      <AlertDialog.Cancel>Cancel</AlertDialog.Cancel>
+                    </AlertDialog.Footer>
+                  </AlertDialog.Content>
+                </AlertDialog.Root>
+              </Drawer.Body>
+            </Drawer.Content>
+          </Drawer.Root>
+        </Dialog.Content>
+      </Dialog.Root>
+    </section>
+  )
+}
+
+function DialogFloatingSection() {
+  return (
+    <section aria-label="dialog floating probe" data-testid="p5-dialog-floating">
+      <Dialog.Root>
+        <Dialog.Trigger data-testid="p5-dialog-floating-trigger">Open dialog</Dialog.Trigger>
+        <Dialog.Content>
+          <Dialog.Header>
+            <Dialog.Title>Dialog with floating content</Dialog.Title>
+          </Dialog.Header>
+          <Popover.Root>
+            <Popover.Trigger data-testid="p5-dialog-popover-trigger">Popover</Popover.Trigger>
+            <Popover.Content data-testid="p5-dialog-popover-content">Popover body</Popover.Content>
+          </Popover.Root>
+          <Select.Root defaultValue="a">
+            <Select.Trigger data-testid="p5-dialog-select-trigger">Select</Select.Trigger>
+            <Select.Content data-testid="p5-dialog-select-content">
+              <Select.Item value="a">A</Select.Item>
+            </Select.Content>
+          </Select.Root>
+          <Tooltip.Provider>
+            <Tooltip.Root>
+              <Tooltip.Trigger data-testid="p5-dialog-tooltip-trigger">Tooltip</Tooltip.Trigger>
+              <Tooltip.Content data-testid="p5-dialog-tooltip-content">Hint</Tooltip.Content>
+            </Tooltip.Root>
+          </Tooltip.Provider>
+        </Dialog.Content>
+      </Dialog.Root>
+    </section>
+  )
+}
+
 function NestedSection() {
   return (
     <section aria-label="nested probe" data-testid="p5-nested">
@@ -405,9 +476,13 @@ export function Phase5Probe() {
       <AccordionSection open={false} />
       <CollapsibleSection open={false} />
       <NestedSection />
+      <NestedThreeSection />
+      <DialogFloatingSection />
       <ControlledDialogSection />
       <ControlledNoTriggerSection />
-      <PortalScopeProbe theme="company" />
+      {new URLSearchParams(window.location.search).get('scope') === 'company' ? (
+        <PortalScopeProbe theme="company" />
+      ) : null}
     </div>
   )
 }

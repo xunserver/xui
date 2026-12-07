@@ -60,6 +60,18 @@ function ToolbarSection({ vertical }: { vertical: boolean }) {
   )
 }
 
+function RtlToolbarSection() {
+  return (
+    <section aria-label="rtl toolbar probe" data-testid="p6-toolbar-rtl">
+      <Toolbar.Root aria-label="RTL toolbar" orientation="horizontal" dir="rtl">
+        <Toolbar.Item>One</Toolbar.Item>
+        <Toolbar.Item>Two</Toolbar.Item>
+        <Toolbar.Item>Three</Toolbar.Item>
+      </Toolbar.Root>
+    </section>
+  )
+}
+
 function PanelSection() {
   return (
     <section aria-label="panel probe" data-testid="p6-panel">
@@ -223,6 +235,7 @@ export function Phase6Probe() {
   return (
     <div {...scopeProps}>
       <ToolbarSection vertical={false} />
+      <RtlToolbarSection />
       <PanelSection />
       <ResizableSection mode="default" />
       <TableSection />

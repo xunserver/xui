@@ -7,6 +7,8 @@ import type {
   AlertDialogContentProps,
   CollapsibleContentProps,
   CollapsibleRootProps,
+  ComboboxInputProps,
+  ComboboxRootProps,
   ContextMenuDismissReason,
   ContextMenuItemProps,
   ContextMenuSubContentProps,
@@ -113,6 +115,7 @@ type _DismissReasons = Expect<
     Equal<ContextMenuDismissReason, 'escape' | 'outside-press'> &
     Equal<DrawerDismissReason, 'escape' | 'outside-press'>
 >
+type _ComboboxInputKeys = Expect<Equal<OwnKeys<ComboboxInputProps, 'input'>, never>>
 type _DrawerContentKeys = Expect<
   Equal<OwnKeys<DrawerContentProps, 'div'>, 'side' | 'onDismiss'>
 >
@@ -156,6 +159,7 @@ const popoverContent: PopoverContentProps = {
   viewportPadding: 8,
 }
 const selectContent: SelectContentProps = { side: 'bottom', distance: 8, keepInView: true }
+const disabledCombobox: ComboboxRootProps = { disabled: true, name: 'instrument' }
 const contextSubContent: ContextMenuSubContentProps = { align: 'start', distance: 0 }
 const item: DropdownMenuItemProps = {
   typeaheadText: 'Settings',
@@ -230,6 +234,8 @@ export const oldAlignment: TooltipContentProps = { alignment: 'center' }
 export const oldOffset: DropdownMenuContentProps = { offset: 4 }
 // @ts-expect-error subcontent uses distance
 export const oldSubOffset: DropdownMenuSubContentProps = { offset: 4 }
+// @ts-expect-error Combobox.Input does not submit the query text
+export const comboboxInputName: ComboboxInputProps = { name: 'query' }
 // @ts-expect-error Popover uses XUI names
 export const popoverPlacement: PopoverContentProps = { placement: 'top' }
 // @ts-expect-error Select uses XUI names

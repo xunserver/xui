@@ -302,3 +302,110 @@ test.describe('Phase 9 DataGrid', () => {
     await expect(firstPrice).not.toHaveText(frozen ?? '')
   })
 })
+
+test('resize handles expose ARIA values and resize with the keyboard', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'vite-react', 'DataGrid probe is mounted in vite-react')
+  await page.goto('/')
+  const grid = page.getByTestId('data-grid')
+  const handle = grid.locator('[role="separator"][aria-label="Resize price"]')
+  await expect(handle).toHaveAttribute('aria-orientation', 'vertical')
+  const before = Number(await handle.getAttribute('aria-valuenow'))
+  expect(before).toBeGreaterThan(0)
+  expect(Number(await handle.getAttribute('aria-valuemin'))).toBeGreaterThan(0)
+  expect(Number(await handle.getAttribute('aria-valuemax'))).toBeGreaterThan(before)
+  await handle.focus()
+  await page.keyboard.press('ArrowRight')
+  await expect
+    .poll(async () => Number(await handle.getAttribute('aria-valuenow')))
+    .toBeGreaterThan(before)
+  const min = Number(await handle.getAttribute('aria-valuemin'))
+  expect(min).toBe(60)
+  for (let step = 0; step < 12; step += 1) await page.keyboard.press('ArrowLeft')
+  await expect.poll(async () => Number(await handle.getAttribute('aria-valuenow'))).toBe(min)
+})
+
+test('does not leave a focused ghost after a row is virtualized away', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'vite-react', 'DataGrid probe is mounted in vite-react')
+  await page.goto('/')
+  const grid = page.getByTestId('data-grid')
+  const cell = grid.locator('[data-row-id="trade-0000"][data-column-id="symbol"]')
+  await cell.click()
+  await expect(cell).toHaveAttribute('data-focused', '')
+  const viewport = grid.locator('.xui-data-grid-viewport')
+  await viewport.evaluate((element) => {
+    element.scrollTop = element.scrollHeight
+  })
+  await page.waitForTimeout(100)
+  await viewport.evaluate((element) => {
+    element.scrollTop = 0
+  })
+  await page.waitForTimeout(100)
+  await expect(grid.locator('[data-focused]')).toHaveCount(0)
+})
+
+test('keeps one body tab stop and leaves header handles separate in an empty grid', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'vite-react', 'DataGrid probe is mounted in vite-react')
+  await page.goto('/?empty=1')
+  const grid = page.getByTestId('data-grid')
+  await expect(grid.locator('[role="grid"]')).toHaveAttribute('aria-rowcount', '2')
+  await expect(grid.locator('[tabindex="0"]')).toHaveCount(1)
+  const viewport = grid.locator('.xui-data-grid-viewport')
+  await expect(viewport).toHaveAttribute('tabindex', '0')
+  await viewport.focus()
+  await page.keyboard.press('ArrowUp')
+  const firstHeader = grid.locator('[role="columnheader"]').first()
+  await expect(firstHeader).toBeFocused()
+  await page.keyboard.press('ArrowDown')
+  expect(
+    await page.evaluate(
+      () => document.activeElement?.closest('[role="columnheader"]') !== null,
+    ),
+  ).toBe(true)
+  const headerResize = firstHeader.locator('.xui-data-grid-resize-handle')
+  await page.keyboard.press('ArrowRight')
+  await expect(headerResize).toBeFocused()
+  const handleBefore = Number(await headerResize.getAttribute('aria-valuenow'))
+  await page.keyboard.press('ArrowRight')
+  await expect
+    .poll(async () => Number(await headerResize.getAttribute('aria-valuenow')))
+    .toBeGreaterThan(handleBefore)
+})
+
+
+test('keeps one grid tab stop when rows exist and reaches header controls with the keyboard', async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name !== 'vite-react', 'DataGrid probe is mounted in vite-react')
+  await page.goto('/')
+  const grid = page.getByTestId('data-grid')
+  await expect(grid.locator('[tabindex="0"]')).toHaveCount(1)
+  const cell = grid.locator('[data-row-id="trade-0000"][data-column-id="symbol"]')
+  await cell.focus()
+  await page.keyboard.press('ArrowUp')
+  const headerCell = grid.locator('[role="columnheader"][data-column-id="symbol"]')
+  await expect(headerCell).toBeFocused()
+  await page.keyboard.press('ArrowRight')
+  const priceHeader = grid.locator('[role="columnheader"][data-column-id="price"]')
+  await expect(priceHeader).toBeFocused()
+  await page.keyboard.press('ArrowLeft')
+  await expect(headerCell).toBeFocused()
+  await page.keyboard.press('ArrowDown')
+  expect(
+    await page.evaluate(
+      () => document.activeElement?.closest('[role="columnheader"]') !== null,
+    ),
+  ).toBe(true)
+  expect(
+    await page.evaluate(() => document.activeElement?.getAttribute('tabindex')),
+  ).toBe('-1')
+  const headerResize = headerCell.locator('.xui-data-grid-resize-handle')
+  await page.keyboard.press('ArrowRight')
+  await expect(headerResize).toBeFocused()
+  const handleBefore = Number(await headerResize.getAttribute('aria-valuenow'))
+  await page.keyboard.press('ArrowRight')
+  await expect
+    .poll(async () => Number(await headerResize.getAttribute('aria-valuenow')))
+    .toBeGreaterThan(handleBefore)
+  await page.keyboard.press('ArrowUp')
+  await expect(headerCell.locator('.xui-data-grid-sort')).toBeFocused()
+})

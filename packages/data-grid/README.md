@@ -243,3 +243,24 @@ are recorded in
 Cell editing, range selection, clipboard, grouping/aggregation, TreeGrid, dynamic
 row height, column virtualization, a built-in column toolbar, keyboard column
 resize/reorder, CSS containment, and server pagination are not part of the beta.
+
+
+## Runtime identity and interactive cells
+
+- `getRowId` is read through a ref: changing the function identity between
+  renders does not rebuild the row-ID map. Changing the **row data** or its IDs
+  still updates selection and focus by ID; keep IDs stable for a given logical
+  row.
+- Cell content may contain its own focusable controls. Those controls keep
+  native activation and do not select or activate the row; the grid keyboard
+  handler only claims keys that originate on grid cells, not on nested
+  interactive elements.
+- The grid has one tab stop: the viewport in an empty grid, or the roving body
+  cell. Header sort buttons and resize separators are `tabIndex={-1}`; focus a
+  header cell from the first body row with ArrowUp, move between header cells
+  with Left/Right, and enter its controls with ArrowDown/Enter/Space. From the
+  sort button ArrowRight moves to the resize handle; ArrowLeft/Right adjust the
+  width and ArrowUp returns to the sort button.
+- The column resize separator exposes `aria-valuenow`/`valuemin`/`valuemax`,
+  `aria-orientation`, and an accessible name; the ARIA bounds are the resolved
+  column limits. Left/Right adjust the width by 16px and clamp.

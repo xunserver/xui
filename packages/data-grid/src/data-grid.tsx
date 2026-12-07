@@ -195,6 +195,10 @@ function DataGridInner<T>(
       : null
   const tabStop = focusedIsMounted && activeFocused !== null ? activeFocused : mountedTabStop
 
+  useEffect(() => {
+    if (focused !== null && !focusedIsMounted) setFocused(null)
+  }, [focused, focusedIsMounted])
+
   const focusCellElement = useCallback((rowId: string, columnId: string): boolean => {
     const viewport = scrollRef.current
     if (viewport === null) return false
@@ -478,6 +482,13 @@ function DataGridInner<T>(
     [resolved.byId, setState],
   )
 
+  const onResizeKey = useCallback(
+    (column: ResolvedColumn<T>, delta: number) => {
+      setColumnSize(column.id, column.size + delta)
+    },
+    [setColumnSize],
+  )
+
   useImperativeHandle(
     ref,
     (): DataGridHandle => ({
@@ -575,6 +586,34 @@ function DataGridInner<T>(
         aria-colcount={resolved.visible.length}
         aria-multiselectable={selectionMode === 'multiple' ? true : undefined}
         onKeyDown={handleKeyDown}
+        onKeyDownCapture={(event) => {
+          const target = event.target
+          if (!(target instanceof HTMLElement)) return
+          if (
+            (event.key === 'ArrowUp' || event.key === 'ArrowRight') &&
+            rowIds.length === 0 &&
+            target === event.currentTarget
+          ) {
+            const firstHeader = scrollRef.current?.querySelector<HTMLElement>('[role="columnheader"]')
+            if (firstHeader !== null && firstHeader !== undefined) {
+              event.preventDefault()
+              event.stopPropagation()
+              firstHeader.focus()
+            }
+            return
+          }
+          if (event.key !== 'ArrowUp') return
+          const cell = target.closest<HTMLElement>('[role="gridcell"]')
+          if (cell === null || cell.dataset.rowId !== rowIds[0]) return
+          const headerCell = scrollRef.current?.querySelector<HTMLElement>(
+            `[role="columnheader"][data-column-id="${cell.dataset.columnId ?? ''}"]`,
+          )
+          if (headerCell !== null && headerCell !== undefined) {
+            event.preventDefault()
+            event.stopPropagation()
+            headerCell.focus()
+          }
+        }}
         onBlur={handleViewportBlur}
       >
         <GridHeader
@@ -582,11 +621,12 @@ function DataGridInner<T>(
           sorting={gridState.sorting}
           onToggleSort={toggleSort}
           onResizeStart={onResizeStart}
+          onResizeKey={onResizeKey}
           onReorder={reorderBefore}
         />
         {sortedRows.length === 0 ? (
           <div className="xui-data-grid-empty" role="row" aria-rowindex={2}>
-            <div role="gridcell" aria-colindex={1} tabIndex={0}>
+            <div role="gridcell" aria-colindex={1} tabIndex={-1}>
               {emptyMessage ?? 'No rows'}
             </div>
           </div>

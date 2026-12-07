@@ -206,6 +206,7 @@ export function ComponentProbe() {
           }}
         >
           <Combobox.Root
+            disabled={typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('combobox-disabled')}
             name="instrument"
             value={selectedInstrument}
             onValueChange={setSelectedInstrument}
