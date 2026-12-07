@@ -1,19 +1,21 @@
 import { componentsByCategory, coreComponentCount, manifest } from '../docs'
+import { siteHref } from '../base'
 
 export function Nav() {
   const groups = componentsByCategory()
   return (
     <nav className="docs-nav" aria-label="Documentation">
       <div className="docs-nav-section">
-        <a href="/">Overview</a>
-        <a href="/components/">All components ({coreComponentCount()} Core + DataGrid)</a>
+        <a href={siteHref("/")}>Overview</a>
+        <a data-testid="nav-demo" href={siteHref("/demo/")}>Live demo</a>
+        <a href={siteHref("/components/")}>All components ({coreComponentCount()} Core + DataGrid)</a>
       </div>
       <div className="docs-nav-section">
         <p className="docs-nav-heading">Guides</p>
-        <a href="/guides/installation/">Installation</a>
-        <a href="/guides/theming/">Theming</a>
-        <a href="/guides/ai/">AI guide</a>
-        <a href="/guides/data-grid/">DataGrid</a>
+        <a href={siteHref("/guides/installation/")}>Installation</a>
+        <a href={siteHref("/guides/theming/")}>Theming</a>
+        <a href={siteHref("/guides/ai/")}>AI guide</a>
+        <a href={siteHref("/guides/data-grid/")}>DataGrid</a>
       </div>
       {groups.map((group) => (
         <div className="docs-nav-section" key={group.category}>
@@ -21,7 +23,7 @@ export function Nav() {
           <ul>
             {group.components.map((component) => (
               <li key={component.slug}>
-                <a href={`/components/${component.slug}/`} data-testid={`nav-${component.slug}`}>
+                <a href={siteHref(`/components/${component.slug}/`)} data-testid={`nav-${component.slug}`}>
                   {component.name}
                   {component.stability === 'beta' ? <span className="docs-nav-beta">beta</span> : null}
                 </a>
@@ -32,8 +34,8 @@ export function Nav() {
       ))}
       <div className="docs-nav-section">
         <p className="docs-nav-heading">Artifacts</p>
-        <a href="/components.json">components.json</a>
-        <a href="/llms.txt">llms.txt</a>
+        <a href={siteHref("/components.json")}>components.json</a>
+        <a href={siteHref("/llms.txt")}>llms.txt</a>
         <p className="docs-muted docs-nav-meta">
           {manifest.components.length} components · {manifest.tokens.length} tokens
         </p>

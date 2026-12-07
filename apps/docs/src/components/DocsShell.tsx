@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { Nav } from './Nav'
 import { ThemeToggle } from './ThemeToggle'
+import { siteHref } from '../base'
 
 export function DocsShell({ children }: { children: ReactNode }) {
   return (
@@ -9,7 +10,7 @@ export function DocsShell({ children }: { children: ReactNode }) {
         Skip to content
       </a>
       <header className="docs-header">
-        <a className="docs-brand" href="/">
+        <a className="docs-brand" href={siteHref("/")}>
           <span className="docs-brand-mark" aria-hidden="true">
             X
           </span>
@@ -18,10 +19,10 @@ export function DocsShell({ children }: { children: ReactNode }) {
           </span>
         </a>
         <div className="docs-header-actions">
-          <a className="docs-header-link" href="/guides/ai/">
+          <a className="docs-header-link" href={siteHref("/guides/ai/")}>
             AI guide
           </a>
-          <a className="docs-header-link" href="/components.json">
+          <a className="docs-header-link" href={siteHref("/components.json")}>
             Manifest
           </a>
           <ThemeToggle />
@@ -41,8 +42,8 @@ export function DocsShell({ children }: { children: ReactNode }) {
           source of truth; props, classes, and CSS variables are generated from the built packages.
         </p>
         <p>
-          <a href="/llms.txt">llms.txt</a> · <a href="/components.json">components.json</a> ·{' '}
-          <a href="/docs/components/button.md">Markdown fragments</a>
+          <a href={siteHref("/llms.txt")}>llms.txt</a> · <a href={siteHref("/components.json")}>components.json</a> ·{' '}
+          <a href={siteHref("/docs/components/button.md")}>Markdown fragments</a>
         </p>
       </footer>
     </div>

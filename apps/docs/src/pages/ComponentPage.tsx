@@ -4,6 +4,7 @@ import { Markdown } from '../components/Markdown'
 import { PropsTable } from '../components/PropsTable'
 import { StatusBadge } from '../components/StatusBadge'
 import { NotFoundPage } from './NotFoundPage'
+import { siteHref } from '../base'
 
 function Chips({ values }: { values: string[] }) {
   if (values.length === 0) return <span className="docs-muted">None.</span>
@@ -156,7 +157,7 @@ export function ComponentPage({ slug }: { slug: string }) {
           <ul className="docs-related-list">
             {related.map((relatedComponent) => (
               <li key={relatedComponent.slug}>
-                <a href={`/components/${relatedComponent.slug}/`}>{relatedComponent.name}</a> —{' '}
+                <a href={siteHref(`/components/${relatedComponent.slug}/`)}>{relatedComponent.name}</a> —{' '}
                 {relatedComponent.summary}
               </li>
             ))}

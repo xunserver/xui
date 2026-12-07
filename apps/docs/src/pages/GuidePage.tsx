@@ -1,3 +1,4 @@
+import { siteHref } from '../base'
 import type { GuideSlug } from '../router'
 import { llms, manifest } from '../docs'
 import { Markdown } from '../components/Markdown'
@@ -92,7 +93,7 @@ export function GuidePage({ slug }: { slug: GuideSlug }) {
         <p className="docs-eyebrow">Guide</p>
         <h1>AI guide</h1>
         <p className="docs-lede">
-          This page renders the generated <a href="/llms.txt">llms.txt</a> guidance. The same text is published at the
+          This page renders the generated <a href={siteHref("/llms.txt")}>llms.txt</a> guidance. The same text is published at the
           artifact root for agents that do not render HTML.
         </p>
         <Markdown source={llms.replace(/^# XUI\s*/, '')} />
@@ -145,7 +146,7 @@ export function GuidePage({ slug }: { slug: GuideSlug }) {
             <code>{manifest.dataGrid.stability}</code>.
           </p>
           <p>
-            <a href="/components/data-grid/">Open the DataGrid component page</a>
+            <a href={siteHref("/components/data-grid/")}>Open the DataGrid component page</a>
           </p>
         </section>
       ) : null}
