@@ -35,18 +35,33 @@ jobs:
         run: pnpm exec playwright install chromium --with-deps
       - name: Verify
         run: pnpm verify
+      - name: Docs drift check
+        run: pnpm docs:check
+      - name: Docs build
+        run: pnpm docs:build
       - name: DataGrid benchmark
         run: pnpm bench:data-grid:check
       - name: Browser fixtures
         run: pnpm test:browser
       - name: Visual regression
         run: pnpm test:visual
+      - name: Docs browser tests
+        run: pnpm exec playwright test tests/browser/docs.spec.ts --project=docs
+      - name: Docs visual evidence
+        run: pnpm docs:visual:evidence
       - name: Upload visual evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: visual-evidence
           path: test-results/**/visual-evidence/**/*.png
+          if-no-files-found: ignore
+      - name: Upload docs visual evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: docs-visual-evidence
+          path: test-results/**/visual-evidence/docs--*.png
           if-no-files-found: ignore
       - name: Upload visual regression diffs
         if: failure()

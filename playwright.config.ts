@@ -5,6 +5,10 @@ const offset = parsePortOffset(process.env.XUI_PW_PORT_OFFSET)
 const ports = portsForOffset(offset)
 const reuseExistingServer = process.env.XUI_REUSE_SERVERS === '1'
 
+const docsOnly =
+  process.argv.includes('--project=docs') ||
+  process.argv.some((argument) => /docs(?:-visual|-a11y)?\.spec\.ts/.test(argument))
+
 function server(name: string, command: string, url: string) {
   return {
     command: `sh -c 'echo "[playwright] ${name} pid=$$ ${url}" >&2; exec ${command}'`,
@@ -16,7 +20,7 @@ function server(name: string, command: string, url: string) {
   }
 }
 
-const webServer = [
+const fixtureServers = [
   server(
     'vite-react',
     `pnpm --filter @xui/fixture-vite-react exec vite preview --host 127.0.0.1 --port ${ports.vite} --strictPort`,
@@ -49,6 +53,15 @@ const webServer = [
   ),
 ]
 
+const docsServer = server(
+  'docs',
+  `pnpm --filter @xui/docs exec vite preview --host 127.0.0.1 --port ${ports.docs} --strictPort`,
+  `http://127.0.0.1:${ports.docs}`,
+)
+
+const webServer = docsOnly ? [docsServer] : [...fixtureServers, docsServer]
+const docsTestIgnore = /docs(?:-visual|-a11y)?\.spec\.ts/
+
 export default defineConfig({
   testDir: 'tests/browser',
   fullyParallel: true,
@@ -72,19 +85,42 @@ export default defineConfig({
   },
   webServer,
   projects: [
-    { name: 'vite-react', use: { baseURL: `http://127.0.0.1:${ports.vite}` } },
-    { name: 'no-tailwind', use: { baseURL: `http://127.0.0.1:${ports.noTailwind}` } },
-    { name: 'company-theme', use: { baseURL: `http://127.0.0.1:${ports.company}` } },
+    {
+      name: 'vite-react',
+      use: { baseURL: `http://127.0.0.1:${ports.vite}` },
+      testIgnore: docsTestIgnore,
+    },
+    {
+      name: 'no-tailwind',
+      use: { baseURL: `http://127.0.0.1:${ports.noTailwind}` },
+      testIgnore: docsTestIgnore,
+    },
+    {
+      name: 'company-theme',
+      use: { baseURL: `http://127.0.0.1:${ports.company}` },
+      testIgnore: docsTestIgnore,
+    },
     {
       name: 'visual-theme',
       use: { baseURL: `http://127.0.0.1:${ports.visual}` },
-      testMatch: /(visual|overlay-theme|phase-5-warnings|phase-6-theme|phase-7-theme|axe|phase-8-contrast)\.spec\.ts/,
+      testMatch:
+        /(visual|overlay-theme|phase-5-warnings|phase-6-theme|phase-7-theme|axe|phase-8-contrast)\.spec\.ts/,
+      testIgnore: docsTestIgnore,
     },
     {
       name: 'visual-theme-dev',
       use: { baseURL: `http://127.0.0.1:${ports.visualDev}` },
       testMatch: /phase-5-warnings\.spec\.ts/,
     },
-    { name: 'next-rsc', use: { baseURL: `http://127.0.0.1:${ports.next}` } },
+    {
+      name: 'next-rsc',
+      use: { baseURL: `http://127.0.0.1:${ports.next}` },
+      testIgnore: docsTestIgnore,
+    },
+    {
+      name: 'docs',
+      use: { baseURL: `http://127.0.0.1:${ports.docs}` },
+      testMatch: docsTestIgnore,
+    },
   ],
 })

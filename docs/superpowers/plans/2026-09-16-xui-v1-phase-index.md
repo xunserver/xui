@@ -54,6 +54,8 @@ Phase 7  Supporting Components
 Phase 8  Core Hardening             a11y / visual / RSC / fixtures / artifacts
    ↓
 Phase 11 Core 1.0 RC                freeze contracts, first stable Core release
+   ↓
+Phase 12 AI-Friendly Docs           manifest / llms.txt / static docs site
 
 Parallel after 0–2 (does not gate 11):
 Phase 9  DataGrid Beta              @xui/data-grid 0.x
@@ -76,6 +78,7 @@ Phase 10 Trading Terminal Reference examples/trading-terminal
 | 9 | DataGrid Beta | `@xui/data-grid` | [phase-9 implementation](./2026-12-06-phase-9-data-grid-beta-implementation.md) | [phase-9](./2026-09-16-phase-9-data-grid-beta.md) |
 | 10 | Trading Terminal Reference | `examples/trading-terminal` | [phase-10 implementation](./2026-12-07-phase-10-trading-terminal-implementation.md) | [phase-10](./2026-09-16-phase-10-trading-terminal-reference.md) |
 | 11 | Core 1.0 RC | versioning / changelog / contract freeze | [phase-11 implementation](./2026-12-07-phase-11-core-rc-implementation.md) | [phase-11](./2026-09-16-phase-11-core-10-rc.md) |
+| 12 | AI-Friendly Layer and Docs Site | `apps/docs` (private), `docs/components`, generated manifest and `llms.txt` | [phase-12 implementation](./2026-12-07-phase-12-ai-friendly-docs-implementation.md) | [DOCS-001](../../adr/DOCS-001-docs-site-and-manifest.md) |
 
 ---
 

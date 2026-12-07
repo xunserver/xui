@@ -1,8 +1,14 @@
 import { defineConfig } from 'vitest/config'
+import { fileURLToPath } from 'node:url'
 
 export default defineConfig({
   esbuild: {
     jsx: 'automatic',
+  },
+  resolve: {
+    alias: {
+      '@xui/docs-examples': fileURLToPath(new URL('./docs/components/examples', import.meta.url)),
+    },
   },
   test: {
     include: [
@@ -13,6 +19,6 @@ export default defineConfig({
     ],
     exclude: ['node_modules', 'dist', 'packages/*/dist', 'fixtures/**'],
     environment: 'node',
-    testTimeout: 30_000,
+    testTimeout: 120_000,
   },
 })

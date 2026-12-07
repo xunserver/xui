@@ -80,7 +80,7 @@ Implementation plans:
 
 - Phase 10: [2026-12-07-phase-10-trading-terminal-implementation.md](./2026-12-07-phase-10-trading-terminal-implementation.md)
 - Phase 11: [2026-12-07-phase-11-core-rc-implementation.md](./2026-12-07-phase-11-core-rc-implementation.md)
-- Phase 12: [2026-12-07-phase-12-ai-friendly-docs-implementation.md](./2026-12-07-phase-12-ai-friendly-docs-implementation.md)
+- Phase 12: [2026-12-07-phase-12-ai-friendly-docs-implementation.md](./2026-12-07-phase-12-ai-friendly-docs-implementation.md) — decision: [DOCS-001](../../adr/DOCS-001-docs-site-and-manifest.md)
 
 ## 5. AI-friendliness requirements
 

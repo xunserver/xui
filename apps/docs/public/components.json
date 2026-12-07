@@ -1,0 +1,6728 @@
+{
+  "schemaVersion": 1,
+  "sourceHash": "sha256:3ea6e41528d8c60dee0f3fa933e83cede26c71b7ebfadda5aad00d8b430caf79",
+  "generatedBy": "scripts/docs/build.mjs",
+  "core": {
+    "package": "@xui/react",
+    "version": "0.0.0",
+    "subpaths": [
+      "accordion",
+      "alert",
+      "alert-dialog",
+      "avatar",
+      "badge",
+      "breadcrumb",
+      "button",
+      "button-group",
+      "card",
+      "checkbox",
+      "collapsible",
+      "combobox",
+      "context-menu",
+      "description-list",
+      "dialog",
+      "drawer",
+      "dropdown-menu",
+      "empty-state",
+      "field",
+      "icon-button",
+      "input",
+      "input-group",
+      "kbd",
+      "native-select",
+      "number-field",
+      "pagination",
+      "panel",
+      "popover",
+      "progress",
+      "radio-group",
+      "resizable",
+      "select",
+      "separator",
+      "skeleton",
+      "spinner",
+      "switch",
+      "table",
+      "tabs",
+      "textarea",
+      "toast",
+      "toggle",
+      "toggle-group",
+      "toolbar",
+      "tooltip"
+    ]
+  },
+  "dataGrid": {
+    "package": "@xui/data-grid",
+    "version": "0.0.0",
+    "stability": "beta"
+  },
+  "themes": [
+    "trading-dark",
+    "trading-light",
+    "company"
+  ],
+  "densities": [
+    "compact",
+    "default",
+    "comfortable"
+  ],
+  "tokens": [
+    {
+      "name": "--xui-ask",
+      "values": {
+        "trading-dark": "#f87171",
+        "trading-light": "#b91c1c"
+      }
+    },
+    {
+      "name": "--xui-background",
+      "values": {
+        "trading-dark": "#0b0f14",
+        "trading-light": "#f7f9fb",
+        "company": "#f0fdfa"
+      }
+    },
+    {
+      "name": "--xui-bid",
+      "values": {
+        "trading-dark": "#60a5fa",
+        "trading-light": "#1d4ed8"
+      }
+    },
+    {
+      "name": "--xui-border",
+      "values": {
+        "trading-dark": "#556a7f",
+        "trading-light": "#7b8a99",
+        "company": "#0f766e"
+      }
+    },
+    {
+      "name": "--xui-border-strong",
+      "values": {
+        "trading-dark": "#7b8a99",
+        "trading-light": "#657482",
+        "company": "#134e4a"
+      }
+    },
+    {
+      "name": "--xui-buy",
+      "values": {
+        "trading-dark": "#60a5fa",
+        "trading-light": "#1d4ed8"
+      }
+    },
+    {
+      "name": "--xui-danger",
+      "values": {
+        "trading-dark": "#f87171",
+        "trading-light": "#b91c1c",
+        "company": "#b91c1c"
+      }
+    },
+    {
+      "name": "--xui-focus-ring",
+      "values": {
+        "trading-dark": "#60a5fa",
+        "trading-light": "#2563eb",
+        "company": "#0d9488"
+      }
+    },
+    {
+      "name": "--xui-foreground",
+      "values": {
+        "trading-dark": "#eef2f6",
+        "trading-light": "#0b0f14",
+        "company": "#042f2e"
+      }
+    },
+    {
+      "name": "--xui-info",
+      "values": {
+        "trading-dark": "#60a5fa",
+        "trading-light": "#1d4ed8",
+        "company": "#1d4ed8"
+      }
+    },
+    {
+      "name": "--xui-loss",
+      "values": {
+        "trading-dark": "#f87171",
+        "trading-light": "#b91c1c"
+      }
+    },
+    {
+      "name": "--xui-market-down",
+      "values": {
+        "trading-dark": "#f87171",
+        "trading-light": "#b91c1c"
+      }
+    },
+    {
+      "name": "--xui-market-up",
+      "values": {
+        "trading-dark": "#4ade80",
+        "trading-light": "#15803d"
+      }
+    },
+    {
+      "name": "--xui-muted",
+      "values": {
+        "trading-dark": "#263341",
+        "trading-light": "#eef2f6",
+        "company": "#ccfbf1"
+      }
+    },
+    {
+      "name": "--xui-muted-foreground",
+      "values": {
+        "trading-dark": "#9aa7b4",
+        "trading-light": "#5b6775",
+        "company": "#115e59"
+      }
+    },
+    {
+      "name": "--xui-primary",
+      "values": {
+        "trading-dark": "#2563eb",
+        "trading-light": "#1d4ed8",
+        "company": "#0f766e"
+      }
+    },
+    {
+      "name": "--xui-primary-foreground",
+      "values": {
+        "trading-dark": "#ffffff",
+        "trading-light": "#ffffff",
+        "company": "#ffffff"
+      }
+    },
+    {
+      "name": "--xui-profit",
+      "values": {
+        "trading-dark": "#4ade80",
+        "trading-light": "#15803d"
+      }
+    },
+    {
+      "name": "--xui-radius-control",
+      "values": {
+        "trading-dark": "0.375rem",
+        "trading-light": "0.375rem",
+        "company": "0.25rem"
+      }
+    },
+    {
+      "name": "--xui-radius-overlay",
+      "values": {
+        "trading-dark": "0.75rem",
+        "trading-light": "0.75rem",
+        "company": "0.75rem"
+      }
+    },
+    {
+      "name": "--xui-radius-surface",
+      "values": {
+        "trading-dark": "0.5rem",
+        "trading-light": "0.5rem",
+        "company": "0.5rem"
+      }
+    },
+    {
+      "name": "--xui-sell",
+      "values": {
+        "trading-dark": "#f87171",
+        "trading-light": "#b91c1c"
+      }
+    },
+    {
+      "name": "--xui-shadow-floating",
+      "values": {
+        "trading-dark": "0 8px 24px rgb(0 0 0 / 0.45)",
+        "trading-light": "0 8px 24px rgb(15 23 32 / 0.12)",
+        "company": "0 8px 24px rgb(4 47 46 / 0.12)"
+      }
+    },
+    {
+      "name": "--xui-shadow-modal",
+      "values": {
+        "trading-dark": "0 24px 64px rgb(0 0 0 / 0.6)",
+        "trading-light": "0 24px 64px rgb(15 23 32 / 0.2)",
+        "company": "0 24px 64px rgb(4 47 46 / 0.2)"
+      }
+    },
+    {
+      "name": "--xui-success",
+      "values": {
+        "trading-dark": "#4ade80",
+        "trading-light": "#15803d",
+        "company": "#15803d"
+      }
+    },
+    {
+      "name": "--xui-surface",
+      "values": {
+        "trading-dark": "#111820",
+        "trading-light": "#ffffff",
+        "company": "#ffffff"
+      }
+    },
+    {
+      "name": "--xui-surface-raised",
+      "values": {
+        "trading-dark": "#18212b",
+        "trading-light": "#ffffff",
+        "company": "#ffffff"
+      }
+    },
+    {
+      "name": "--xui-surface-sunken",
+      "values": {
+        "trading-dark": "#070a0e",
+        "trading-light": "#eef2f6",
+        "company": "#ccfbf1"
+      }
+    },
+    {
+      "name": "--xui-warning",
+      "values": {
+        "trading-dark": "#fbbf24",
+        "trading-light": "#a16207",
+        "company": "#a16207"
+      }
+    }
+  ],
+  "components": [
+    {
+      "name": "Button",
+      "slug": "button",
+      "category": "actions",
+      "package": "@xui/react",
+      "importPath": "@xui/react/button",
+      "imports": [
+        "@xui/react",
+        "@xui/react/button"
+      ],
+      "stability": "stable",
+      "since": "1.0.0-rc.0",
+      "summary": "Primary action control with five variants and four sizes.",
+      "parts": [
+        {
+          "name": "Button",
+          "propsType": "ButtonProps",
+          "element": "button",
+          "props": [
+            {
+              "name": "variant",
+              "type": "'primary' | 'secondary' | 'outline' | 'ghost' | 'danger'",
+              "optional": true,
+              "default": "secondary"
+            },
+            {
+              "name": "size",
+              "type": "'xs' | 'sm' | 'md' | 'lg'",
+              "optional": true,
+              "default": "md"
+            },
+            {
+              "name": "loading",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "data-loading",
+              "type": "string",
+              "optional": true
+            },
+            {
+              "name": "render",
+              "type": "ReactElement<Record<string, unknown>>",
+              "optional": true
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "variant",
+          "type": "'primary' | 'secondary' | 'outline' | 'ghost' | 'danger'",
+          "optional": true,
+          "default": "secondary"
+        },
+        {
+          "name": "size",
+          "type": "'xs' | 'sm' | 'md' | 'lg'",
+          "optional": true,
+          "default": "md"
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "data-loading",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "render",
+          "type": "ReactElement<Record<string, unknown>>",
+          "optional": true
+        }
+      ],
+      "variants": [
+        "primary",
+        "secondary",
+        "outline",
+        "ghost",
+        "danger"
+      ],
+      "sizes": [
+        "xs",
+        "sm",
+        "md",
+        "lg"
+      ],
+      "classes": [
+        ".xui-button"
+      ],
+      "dataAttributes": [
+        "data-disabled",
+        "data-loading",
+        "data-size",
+        "data-variant"
+      ],
+      "cssVariables": [
+        "--button-bg",
+        "--button-border",
+        "--button-fg"
+      ],
+      "keyboard": [
+        "Enter and Space activate the button."
+      ],
+      "a11yNotes": [
+        "Loading sets aria-busy and blocks activation."
+      ],
+      "examples": [
+        {
+          "id": "basic",
+          "path": "docs/components/examples/button/basic.tsx"
+        }
+      ],
+      "related": [
+        "button-group",
+        "icon-button",
+        "toggle",
+        "toggle-group"
+      ],
+      "docs": "/components/button/"
+    },
+    {
+      "name": "ButtonGroup",
+      "slug": "button-group",
+      "category": "actions",
+      "package": "@xui/react",
+      "importPath": "@xui/react/button-group",
+      "imports": [
+        "@xui/react",
+        "@xui/react/button-group"
+      ],
+      "stability": "stable",
+      "since": "1.0.0-rc.0",
+      "summary": "Joins related buttons into one horizontal or vertical control group.",
+      "parts": [
+        {
+          "name": "ButtonGroup",
+          "propsType": "ButtonGroupProps",
+          "element": "div",
+          "props": [
+            {
+              "name": "orientation",
+              "type": "'horizontal' | 'vertical'",
+              "optional": true,
+              "default": "horizontal"
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "orientation",
+          "type": "'horizontal' | 'vertical'",
+          "optional": true,
+          "default": "horizontal"
+        }
+      ],
+      "variants": [],
+      "sizes": [],
+      "classes": [
+        ".xui-button-group"
+      ],
+      "dataAttributes": [
+        "data-orientation"
+      ],
+      "cssVariables": [],
+      "keyboard": [
+        "Tab moves between the buttons in the group."
+      ],
+      "a11yNotes": [
+        "The group is layout-only and does not change button semantics."
+      ],
+      "examples": [
+        {
+          "id": "basic",
+          "path": "docs/components/examples/button-group/basic.tsx"
+        }
+      ],
+      "related": [
+        "button",
+        "icon-button",
+        "toggle",
+        "toggle-group"
+      ],
+      "docs": "/components/button-group/"
+    },
+    {
+      "name": "IconButton",
+      "slug": "icon-button",
+      "category": "actions",
+      "package": "@xui/react",
+      "importPath": "@xui/react/icon-button",
+      "imports": [
+        "@xui/react",
+        "@xui/react/icon-button"
+      ],
+      "stability": "stable",
+      "since": "1.0.0-rc.0",
+      "summary": "Square action control with a required accessible label.",
+      "parts": [
+        {
+          "name": "IconButton",
+          "propsType": "IconButtonProps",
+          "element": "button",
+          "props": [
+            {
+              "name": "label",
+              "type": "string",
+              "optional": false
+            },
+            {
+              "name": "variant",
+              "type": "uttonVaria | } from '../ | tton/butto | js';\nexp | t interfa",
+              "optional": true,
+              "default": "secondary"
+            },
+            {
+              "name": "size",
+              "type": "Omit | ompon | tProp | ithou",
+              "optional": true,
+              "default": "md"
+            },
+            {
+              "name": "loading",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "data-loading",
+              "type": "string",
+              "optional": true
+            },
+            {
+              "name": "render",
+              "type": "ReactElement<Record<string, unknown>>",
+              "optional": true
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "variant",
+          "type": "uttonVaria | } from '../ | tton/butto | js';\nexp | t interfa",
+          "optional": true,
+          "default": "secondary"
+        },
+        {
+          "name": "size",
+          "type": "Omit | ompon | tProp | ithou",
+          "optional": true,
+          "default": "md"
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "data-loading",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "render",
+          "type": "ReactElement<Record<string, unknown>>",
+          "optional": true
+        }
+      ],
+      "variants": [
+        "../ | tton/butto | js"
+      ],
+      "sizes": [],
+      "classes": [
+        ".xui-icon-button"
+      ],
+      "dataAttributes": [
+        "data-disabled",
+        "data-loading",
+        "data-size",
+        "data-variant"
+      ],
+      "cssVariables": [
+        "--icon-button-bg",
+        "--icon-button-border",
+        "--icon-button-fg"
+      ],
+      "keyboard": [
+        "Enter and Space activate the button."
+      ],
+      "a11yNotes": [
+        "The label prop supplies the accessible name for icon-only content."
+      ],
+      "examples": [
+        {
+          "id": "basic",
+          "path": "docs/components/examples/icon-button/basic.tsx"
+        }
+      ],
+      "related": [
+        "button",
+        "button-group",
+        "toggle",
+        "toggle-group"
+      ],
+      "docs": "/components/icon-button/"
+    },
+    {
+      "name": "Toggle",
+      "slug": "toggle",
+      "category": "actions",
+      "package": "@xui/react",
+      "importPath": "@xui/react/toggle",
+      "imports": [
+        "@xui/react",
+        "@xui/react/toggle"
+      ],
+      "stability": "stable",
+      "since": "1.0.0-rc.0",
+      "summary": "Two-state action button with a pressed state.",
+      "parts": [
+        {
+          "name": "Toggle",
+          "propsType": "ToggleProps",
+          "element": "button",
+          "props": [
+            {
+              "name": "pressed",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "defaultPressed",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "onPressedChange",
+              "type": "((pressed: boolean) => void)",
+              "optional": true
+            },
+            {
+              "name": "variant",
+              "type": "'../butto | button.js';\n | port type  | ggleVari | t = Butto",
+              "optional": true,
+              "default": "secondary"
+            },
+            {
+              "name": "size",
+              "type": "leSiz | = But | nSize | expor",
+              "optional": true,
+              "default": "md"
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "pressed",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "defaultPressed",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "onPressedChange",
+          "type": "((pressed: boolean) => void)",
+          "optional": true
+        },
+        {
+          "name": "variant",
+          "type": "'../butto | button.js';\n | port type  | ggleVari | t = Butto",
+          "optional": true,
+          "default": "secondary"
+        },
+        {
+          "name": "size",
+          "type": "leSiz | = But | nSize | expor",
+          "optional": true,
+          "default": "md"
+        }
+      ],
+      "variants": [
+        "../butto | button.js"
+      ],
+      "sizes": [],
+      "classes": [
+        ".xui-toggle"
+      ],
+      "dataAttributes": [
+        "data-size",
+        "data-variant"
+      ],
+      "cssVariables": [
+        "--toggle-bg",
+        "--toggle-border",
+        "--toggle-fg"
+      ],
+      "keyboard": [
+        "Enter and Space toggle the pressed state."
+      ],
+      "a11yNotes": [
+        "Toggle uses aria-pressed, not checkbox semantics."
+      ],
+      "examples": [
+        {
+          "id": "basic",
+          "path": "docs/components/examples/toggle/basic.tsx"
+        }
+      ],
+      "related": [
+        "button",
+        "button-group",
+        "icon-button",
+        "toggle-group"
+      ],
+      "docs": "/components/toggle/"
+    },
+    {
+      "name": "ToggleGroup",
+      "slug": "toggle-group",
+      "category": "actions",
+      "package": "@xui/react",
+      "importPath": "@xui/react/toggle-group",
+      "imports": [
+        "@xui/react",
+        "@xui/react/toggle-group"
+      ],
+      "stability": "stable",
+      "since": "1.0.0-rc.0",
+      "summary": "Groups toggles with single or multiple selection.",
+      "parts": [
+        {
+          "name": "ToggleGroup.Root (single)",
+          "propsType": "ToggleGroupSingleProps",
+          "element": "div",
+          "props": [
+            {
+              "name": "type",
+              "type": "'single'",
+              "optional": false
+            },
+            {
+              "name": "value",
+              "type": "string",
+              "optional": true
+            },
+            {
+              "name": "defaultValue",
+              "type": "string",
+              "optional": true
+            },
+            {
+              "name": "onValueChange",
+              "type": "((value: string) => void)",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "name": "ToggleGroup.Root (multiple)",
+          "propsType": "ToggleGroupMultipleProps",
+          "element": "div",
+          "props": [
+            {
+              "name": "type",
+              "type": "'multiple'",
+              "optional": false
+            },
+            {
+              "name": "value",
+              "type": "string[]",
+              "optional": true
+            },
+            {
+              "name": "defaultValue",
+              "type": "string[]",
+              "optional": true
+            },
+            {
+              "name": "onValueChange",
+              "type": "((value: string[]) => void)",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "name": "ToggleGroup.Item",
+          "propsType": "ToggleGroupItemProps",
+          "element": "button",
+          "props": [
+            {
+              "name": "value",
+              "type": "string",
+              "optional": false
+            },
+            {
+              "name": "variant",
+              "type": "'../butto | button.js';\n | port type  | ggleGrou | rientatio",
+              "optional": true
+            },
+            {
+              "name": "size",
+              "type": "al';\n | terfa | Togg | Group",
+              "optional": true
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "type",
+          "type": "'single'",
+          "optional": false
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "onValueChange",
+          "type": "((value: string) => void)",
+          "optional": true
+        },
+        {
+          "name": "variant",
+          "type": "'../butto | button.js';\n | port type  | ggleGrou | rientatio",
+          "optional": true
+        },
+        {
+          "name": "size",
+          "type": "al';\n | terfa | Togg | Group",
+          "optional": true
+        }
+      ],
+      "variants": [
+        "../butto | button.js"
+      ],
+      "sizes": [],
+      "classes": [
+        ".xui-toggle-group",
+        ".xui-toggle-group-item"
+      ],
+      "dataAttributes": [
+        "data-orientation",
+        "data-size",
+        "data-variant"
+      ],
+      "cssVariables": [
+        "--toggle-bg",
+        "--toggle-border",
+        "--toggle-fg"
+      ],
+      "keyboard": [
+        "Arrow keys move between items; Enter and Space toggle."
+      ],
+      "a11yNotes": [
+        "Single mode allows one pressed item; multiple mode allows any number."
+      ],
+      "examples": [
+        {
+          "id": "basic",
+          "path": "docs/components/examples/toggle-group/basic.tsx"
+        }
+      ],
+      "related": [
+        "button",
+        "button-group",
+        "icon-button",
+        "toggle"
+      ],
+      "docs": "/components/toggle-group/"
+    },
+    {
+      "name": "Checkbox",
+      "slug": "checkbox",
+      "category": "forms",
+      "package": "@xui/react",
+      "importPath": "@xui/react/checkbox",
+      "imports": [
+        "@xui/react",
+        "@xui/react/checkbox"
+      ],
+      "stability": "stable",
+      "since": "1.0.0-rc.0",
+      "summary": "Tri-state checkbox with boolean and indeterminate values.",
+      "parts": [
+        {
+          "name": "Checkbox",
+          "propsType": "CheckboxProps",
+          "element": "button",
+          "props": [
+            {
+              "name": "checked",
+              "type": "boolean | 'indeterminate'",
+              "optional": true
+            },
+            {
+              "name": "defaultChecked",
+              "type": "boolean | 'indeterminate'",
+              "optional": true
+            },
+            {
+              "name": "onCheckedChange",
+              "type": "((checked: CheckboxState) => void)",
+              "optional": true
+            },
+            {
+              "name": "required",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "optional": true
+            },
+            {
+              "name": "form",
+              "type": "string",
+              "optional": true
+            },
+            {
+              "name": "value",
+              "type": "string",
+              "optional": true
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "checked",
+          "type": "boolean | 'indeterminate'",
+          "optional": true
+        },
+        {
+          "name": "defaultChecked",
+          "type": "boolean | 'indeterminate'",
+          "optional": true
+        },
+        {
+          "name": "onCheckedChange",
+          "type": "((checked: CheckboxState) => void)",
+          "optional": true
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "form",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "variants": [],
+      "sizes": [],
+      "classes": [
+        ".xui-checkbox",
+        ".xui-checkbox-indicator"
+      ],
+      "dataAttributes": [
+        "data-disabled",
+        "data-invalid"
+      ],
+      "cssVariables": [
+        "--checkbox-bg",
+        "--checkbox-border",
+        "--checkbox-indicator"
+      ],
+      "keyboard": [
+        "Space toggles the checkbox."
+      ],
+      "a11yNotes": [
+        "Checkbox uses aria-checked and supports the mixed state."
+      ],
+      "examples": [
+        {
+          "id": "basic",
+          "path": "docs/components/examples/checkbox/basic.tsx"
+        }
+      ],
+      "related": [
+        "field",
+        "input",
+        "input-group",
+        "textarea"
+      ],
+      "docs": "/components/checkbox/"
+    },
+    {
+      "name": "Combobox",
+      "slug": "combobox",
+      "category": "forms",
+      "package": "@xui/react",
+      "importPath": "@xui/react/combobox",
+      "imports": [
+        "@xui/react",
+        "@xui/react/combobox"
+      ],
+      "stability": "stable",
+      "since": "1.0.0-rc.0",
+      "summary": "Filterable single-select input with separate query and value state.",
+      "parts": [
+        {
+          "name": "Combobox.Root",
+          "propsType": "ComboboxRootProps",
+          "element": "div",
+          "props": [
+            {
+              "name": "value",
+              "type": "string",
+              "optional": true
+            },
+            {
+              "name": "defaultValue",
+              "type": "string",
+              "optional": true
+            },
+            {
+              "name": "onValueChange",
+              "type": "((value: string) => void)",
+              "optional": true
+            },
+            {
+              "name": "inputValue",
+              "type": "string",
+              "optional": true
+            },
+            {
+              "name": "defaultInputValue",
+              "type": "string",
+              "optional": true
+            },
+            {
+              "name": "onInputValueChange",
+              "type": "((value: string) => void)",
+              "optional": true
+            },
+            {
+              "name": "open",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "defaultOpen",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "onOpenChange",
+              "type": "((open: boolean) => void)",
+              "optional": true
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "optional": true
+            },
+            {
+              "name": "form",
+              "type": "string",
+              "optional": true
+            },
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "name": "Combobox.Input",
+          "propsType": "ComboboxInputProps",
+          "element": "input",
+          "props": []
+        },
+        {
+          "name": "Combobox.Content",
+          "propsType": "ComboboxContentProps",
+          "element": "div",
+          "props": []
+        },
+        {
+          "name": "Combobox.Item",
+          "propsType": "ComboboxItemProps",
+          "element": "div",
+          "props": [
+            {
+              "name": "value",
+              "type": "string",
+              "optional": false
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "value",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "onValueChange",
+          "type": "((value: string) => void)",
+          "optional": true
+        },
+        {
+          "name": "inputValue",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "defaultInputValue",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "onInputValueChange",
+          "type": "((value: string) => void)",
+          "optional": true
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "onOpenChange",
+          "type": "((open: boolean) => void)",
+          "optional": true
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "form",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": true
+        }
+      ],
+      "variants": [],
+      "sizes": [],
+      "classes": [
+        ".xui-combobox-content",
+        ".xui-combobox-input",
+        ".xui-combobox-item"
+      ],
+      "dataAttributes": [
+        "data-disabled",
+        "data-invalid"
+      ],
+      "cssVariables": [
+        "--combobox-bg",
+        "--combobox-border",
+        "--combobox-content-bg",
+        "--combobox-content-border"
+      ],
+      "keyboard": [
+        "Arrow keys move through filtered options; Enter selects."
+      ],
+      "a11yNotes": [
+        "Combobox separates selected value, input text, and open state. Async fetching is application-owned."
+      ],
+      "examples": [
+        {
+          "id": "basic",
+          "path": "docs/components/examples/combobox/basic.tsx"
+        }
+      ],
+      "related": [
+        "field",
+        "input",
+        "input-group",
+        "textarea"
+      ],
+      "docs": "/components/combobox/"
+    },
+    {
+      "name": "Field",
+      "slug": "field",
+      "category": "forms",
+      "package": "@xui/react",
+      "importPath": "@xui/react/field",
+      "imports": [
+        "@xui/react",
+        "@xui/react/field"
+      ],
+      "stability": "stable",
+      "since": "1.0.0-rc.0",
+      "summary": "Composes a label, control, description, and error with shared ids and ARIA.",
+      "parts": [
+        {
+          "name": "Field.Root",
+          "propsType": "FieldRootProps",
+          "element": "div",
+          "props": [
+            {
+              "name": "invalid",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "required",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "group",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "controlId",
+              "type": "string",
+              "optional": true
+            },
+            {
+              "name": "hasDescription",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "hasError",
+              "type": "boolean",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "name": "Field.Label",
+          "propsType": "FieldLabelProps",
+          "element": "label",
+          "props": []
+        },
+        {
+          "name": "Field.Description",
+          "propsType": "FieldDescriptionProps",
+          "element": "div",
+          "props": []
+        },
+        {
+          "name": "Field.Error",
+          "propsType": "FieldErrorProps",
+          "element": "div",
+          "props": []
+        }
+      ],
+      "props": [
+        {
+          "name": "invalid",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "group",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "controlId",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "hasDescription",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "hasError",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "variants": [],
+      "sizes": [],
+      "classes": [
+        ".xui-field",
+        ".xui-field-description",
+        ".xui-field-error",
+        ".xui-field-label"
+      ],
+      "dataAttributes": [
+        "data-disabled",
+        "data-group",
+        "data-invalid",
+        "data-required"
+      ],
+      "cssVariables": [],
+      "keyboard": [
+        "Tab reaches the labelled control."
+      ],
+      "a11yNotes": [
+        "Field owns ids, aria-describedby, aria-invalid, and required wiring. It does not own value or validation state."
+      ],
+      "examples": [
+        {
+          "id": "basic",
+          "path": "docs/components/examples/field/basic.tsx"
+        }
+      ],
+      "related": [
+        "input",
+        "input-group",
+        "number-field",
+        "textarea"
+      ],
+      "docs": "/components/field/"
+    },
+    {
+      "name": "Input",
+      "slug": "input",
+      "category": "forms",
+      "package": "@xui/react",
+      "importPath": "@xui/react/input",
+      "imports": [
+        "@xui/react",
+        "@xui/react/input"
+      ],
+      "stability": "stable",
+      "since": "1.0.0-rc.0",
+      "summary": "Native text input with the XUI control surface.",
+      "parts": [
+        {
+          "name": "Input",
+          "propsType": "InputProps",
+          "element": "input",
+          "props": []
+        }
+      ],
+      "props": [],
+      "variants": [],
+      "sizes": [],
+      "classes": [
+        ".xui-input"
+      ],
+      "dataAttributes": [
+        "data-disabled",
+        "data-invalid"
+      ],
+      "cssVariables": [
+        "--input-bg",
+        "--input-border",
+        "--input-fg",
+        "--input-group-bg",
+        "--input-group-border"
+      ],
+      "keyboard": [
+        "Uses native text-input keyboard behavior."
+      ],
+      "a11yNotes": [
+        "Input is a native input; use native React onChange."
+      ],
+      "examples": [
+        {
+          "id": "basic",
+          "path": "docs/components/examples/input/basic.tsx"
+        }
+      ],
+      "related": [
+        "field",
+        "input-group",
+        "number-field",
+        "textarea"
+      ],
+      "docs": "/components/input/"
+    },
+    {
+      "name": "InputGroup",
+      "slug": "input-group",
+      "category": "forms",
+      "package": "@xui/react",
+      "importPath": "@xui/react/input-group",
+      "imports": [
+        "@xui/react",
+        "@xui/react/input-group"
+      ],
+      "stability": "stable",
+      "since": "1.0.0-rc.0",
+      "summary": "Adds prefixes, suffixes, addons, and actions around an input.",
+      "parts": [
+        {
+          "name": "InputGroup.Root",
+          "propsType": "InputGroupRootProps",
+          "element": "div",
+          "props": []
+        },
+        {
+          "name": "InputGroup.Prefix",
+          "propsType": "InputGroupPrefixProps",
+          "element": "span",
+          "props": []
+        },
+        {
+          "name": "InputGroup.Suffix",
+          "propsType": "InputGroupSuffixProps",
+          "element": "span",
+          "props": []
+        },
+        {
+          "name": "InputGroup.Addon",
+          "propsType": "InputGroupAddonProps",
+          "element": "span",
+          "props": []
+        },
+        {
+          "name": "InputGroup.Action",
+          "propsType": "InputGroupActionProps",
+          "element": "div",
+          "props": []
+        }
+      ],
+      "props": [],
+      "variants": [],
+      "sizes": [],
+      "classes": [
+        ".xui-input-group",
+        ".xui-input-group-action",
+        ".xui-input-group-addon",
+        ".xui-input-group-prefix",
+        ".xui-input-group-suffix"
+      ],
+      "dataAttributes": [],
+      "cssVariables": [
+        "--input-group-bg",
+        "--input-group-border"
+      ],
+      "keyboard": [
+        "Focus follows the wrapped control."
+      ],
+      "a11yNotes": [
+        "InputGroup is visual composition only and does not own the value."
+      ],
+      "examples": [
+        {
+          "id": "basic",
+          "path": "docs/components/examples/input-group/basic.tsx"
+        }
+      ],
+      "related": [
+        "field",
+        "input",
+        "number-field",
+        "textarea"
+      ],
+      "docs": "/components/input-group/"
+    },
+    {
+      "name": "NativeSelect",
+      "slug": "native-select",
+      "category": "forms",
+      "package": "@xui/react",
+      "importPath": "@xui/react/native-select",
+      "imports": [
+        "@xui/react",
+        "@xui/react/native-select"
+      ],
+      "stability": "stable",
+      "since": "1.0.0-rc.0",
+      "summary": "Native select element with the XUI control surface.",
+      "parts": [
+        {
+          "name": "NativeSelect",
+          "propsType": "NativeSelectProps",
+          "element": "select",
+          "props": []
+        }
+      ],
+      "props": [],
+      "variants": [],
+      "sizes": [],
+      "classes": [
+        ".xui-native-select"
+      ],
+      "dataAttributes": [
+        "data-disabled",
+        "data-invalid"
+      ],
+      "cssVariables": [
+        "--native-select-bg",
+        "--native-select-border",
+        "--native-select-fg"
+      ],
+      "keyboard": [
+        "Uses native select keyboard behavior."
+      ],
+      "a11yNotes": [
+        "NativeSelect is the native select; use it when platform behavior matters."
+      ],
+      "examples": [
+        {
+          "id": "basic",
+          "path": "docs/components/examples/native-select/basic.tsx"
+        }
+      ],
+      "related": [
+        "field",
+        "input",
+        "input-group",
+        "textarea"
+      ],
+      "docs": "/components/native-select/"
+    },
+    {
+      "name": "NumberField",
+      "slug": "number-field",
+      "category": "forms",
+      "package": "@xui/react",
+      "importPath": "@xui/react/number-field",
+      "imports": [
+        "@xui/react",
+        "@xui/react/number-field"
+      ],
+      "stability": "stable",
+      "since": "1.0.0-rc.0",
+      "summary": "Numeric input with native number semantics.",
+      "parts": [
+        {
+          "name": "NumberField",
+          "propsType": "NumberFieldProps",
+          "element": "input",
+          "props": []
+        }
+      ],
+      "props": [],
+      "variants": [],
+      "sizes": [],
+      "classes": [
+        ".xui-number-field"
+      ],
+      "dataAttributes": [
+        "data-disabled",
+        "data-invalid"
+      ],
+      "cssVariables": [
+        "--number-field-bg",
+        "--number-field-border",
+        "--number-field-fg"
+      ],
+      "keyboard": [
+        "Arrow keys step the value where the browser supports it."
+      ],
+      "a11yNotes": [
+        "NumberField is a generic numeric control; it carries no trading semantics."
+      ],
+      "examples": [
+        {
+          "id": "basic",
+          "path": "docs/components/examples/number-field/basic.tsx"
+        }
+      ],
+      "related": [
+        "field",
+        "input",
+        "input-group",
+        "textarea"
+      ],
+      "docs": "/components/number-field/"
+    },
+    {
+      "name": "RadioGroup",
+      "slug": "radio-group",
+      "category": "forms",
+      "package": "@xui/react",
+      "importPath": "@xui/react/radio-group",
+      "imports": [
+        "@xui/react",
+        "@xui/react/radio-group"
+      ],
+      "stability": "stable",
+      "since": "1.0.0-rc.0",
+      "summary": "Single-choice group with roving focus and Radio items.",
+      "parts": [
+        {
+          "name": "RadioGroup",
+          "propsType": "RadioGroupProps",
+          "element": "div",
+          "props": [
+            {
+              "name": "value",
+              "type": "string",
+              "optional": true
+            },
+            {
+              "name": "defaultValue",
+              "type": "string",
+              "optional": true
+            },
+            {
+              "name": "onValueChange",
+              "type": "((value: string) => void)",
+              "optional": true
+            },
+            {
+              "name": "orientation",
+              "type": "'horizontal' | 'vertical'",
+              "optional": true
+            },
+            {
+              "name": "dir",
+              "type": "'ltr' | 'rtl'",
+              "optional": true
+            },
+            {
+              "name": "required",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "name": "Radio",
+          "propsType": "RadioProps",
+          "element": "button",
+          "props": [
+            {
+              "name": "value",
+              "type": "string",
+              "optional": false
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "value",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "onValueChange",
+          "type": "((value: string) => void)",
+          "optional": true
+        },
+        {
+          "name": "orientation",
+          "type": "'horizontal' | 'vertical'",
+          "optional": true
+        },
+        {
+          "name": "dir",
+          "type": "'ltr' | 'rtl'",
+          "optional": true
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "variants": [],
+      "sizes": [],
+      "classes": [
+        ".xui-radio",
+        ".xui-radio-field",
+        ".xui-radio-group",
+        ".xui-radio-indicator",
+        ".xui-radio-label"
+      ],
+      "dataAttributes": [
+        "data-disabled",
+        "data-invalid",
+        "data-orientation"
+      ],
+      "cssVariables": [
+        "--radio-bg",
+        "--radio-border",
+        "--radio-indicator"
+      ],
+      "keyboard": [
+        "Arrow keys move and select within the group."
+      ],
+      "a11yNotes": [
+        "The group owns value; Radio only supplies a value."
+      ],
+      "examples": [
+        {
+          "id": "basic",
+          "path": "docs/components/examples/radio-group/basic.tsx"
+        }
+      ],
+      "related": [
+        "field",
+        "input",
+        "input-group",
+        "textarea"
+      ],
+      "docs": "/components/radio-group/"
+    },
+    {
+      "name": "Select",
+      "slug": "select",
+      "category": "forms",
+      "package": "@xui/react",
+      "importPath": "@xui/react/select",
+      "imports": [
+        "@xui/react",
+        "@xui/react/select"
+      ],
+      "stability": "stable",
+      "since": "1.0.0-rc.0",
+      "summary": "Custom single-select listbox with a controlled value.",
+      "parts": [
+        {
+          "name": "Select.Root",
+          "propsType": "SelectRootProps",
+          "element": "div",
+          "props": [
+            {
+              "name": "value",
+              "type": "string",
+              "optional": true
+            },
+            {
+              "name": "defaultValue",
+              "type": "string",
+              "optional": true
+            },
+            {
+              "name": "onValueChange",
+              "type": "((value: string) => void)",
+              "optional": true
+            },
+            {
+              "name": "open",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "defaultOpen",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "onOpenChange",
+              "type": "((open: boolean) => void)",
+              "optional": true
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "required",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "optional": true
+            },
+            {
+              "name": "form",
+              "type": "string",
+              "optional": true
+            },
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "name": "Select.Trigger",
+          "propsType": "SelectTriggerProps",
+          "element": "button",
+          "props": []
+        },
+        {
+          "name": "Select.Value",
+          "propsType": "SelectValueProps",
+          "element": "span",
+          "props": [
+            {
+              "name": "placeholder",
+              "type": "ReactNode",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "name": "Select.Content",
+          "propsType": "SelectContentProps",
+          "element": "div",
+          "props": [
+            {
+              "name": "side",
+              "type": "SelectSide",
+              "optional": true,
+              "default": "bottom"
+            },
+            {
+              "name": "distance",
+              "type": "number",
+              "optional": true,
+              "default": "4"
+            },
+            {
+              "name": "align",
+              "type": "SelectAlign",
+              "optional": true,
+              "default": "center"
+            },
+            {
+              "name": "alignmentOffset",
+              "type": "number",
+              "optional": true
+            },
+            {
+              "name": "keepInView",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "viewportPadding",
+              "type": "number | Partial<Record<SelectSide, number>>",
+              "optional": true,
+              "default": "8"
+            }
+          ]
+        },
+        {
+          "name": "Select.Item",
+          "propsType": "SelectItemProps",
+          "element": "div",
+          "props": [
+            {
+              "name": "value",
+              "type": "string",
+              "optional": false
+            },
+            {
+              "name": "textValue",
+              "type": "string",
+              "optional": true
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "value",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "onValueChange",
+          "type": "((value: string) => void)",
+          "optional": true
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "onOpenChange",
+          "type": "((open: boolean) => void)",
+          "optional": true
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "form",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "placeholder",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "side",
+          "type": "SelectSide",
+          "optional": true,
+          "default": "bottom"
+        },
+        {
+          "name": "distance",
+          "type": "number",
+          "optional": true,
+          "default": "4"
+        },
+        {
+          "name": "align",
+          "type": "SelectAlign",
+          "optional": true,
+          "default": "center"
+        },
+        {
+          "name": "alignmentOffset",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "keepInView",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "viewportPadding",
+          "type": "number | Partial<Record<SelectSide, number>>",
+          "optional": true,
+          "default": "8"
+        },
+        {
+          "name": "textValue",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "variants": [],
+      "sizes": [],
+      "classes": [
+        ".xui-select-content",
+        ".xui-select-item",
+        ".xui-select-item-indicator",
+        ".xui-select-trigger",
+        ".xui-select-value",
+        ".xui-select-viewport"
+      ],
+      "dataAttributes": [
+        "data-invalid"
+      ],
+      "cssVariables": [
+        "--select-bg",
+        "--select-border",
+        "--select-content-bg",
+        "--select-content-border"
+      ],
+      "keyboard": [
+        "Enter, Space, and Arrow keys open and move through options."
+      ],
+      "a11yNotes": [
+        "Select is single-select; use Combobox when users need to filter."
+      ],
+      "examples": [
+        {
+          "id": "basic",
+          "path": "docs/components/examples/select/basic.tsx"
+        }
+      ],
+      "related": [
+        "field",
+        "input",
+        "input-group",
+        "textarea"
+      ],
+      "docs": "/components/select/"
+    },
+    {
+      "name": "Switch",
+      "slug": "switch",
+      "category": "forms",
+      "package": "@xui/react",
+      "importPath": "@xui/react/switch",
+      "imports": [
+        "@xui/react",
+        "@xui/react/switch"
+      ],
+      "stability": "stable",
+      "since": "1.0.0-rc.0",
+      "summary": "Persistent on/off control with switch semantics.",
+      "parts": [
+        {
+          "name": "Switch",
+          "propsType": "SwitchProps",
+          "element": "button",
+          "props": [
+            {
+              "name": "checked",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "defaultChecked",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "onCheckedChange",
+              "type": "((checked: boolean) => void)",
+              "optional": true
+            },
+            {
+              "name": "required",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "optional": true
+            },
+            {
+              "name": "form",
+              "type": "string",
+              "optional": true
+            },
+            {
+              "name": "value",
+              "type": "string",
+              "optional": true
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "checked",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "defaultChecked",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "onCheckedChange",
+          "type": "((checked: boolean) => void)",
+          "optional": true
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "form",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "variants": [],
+      "sizes": [],
+      "classes": [
+        ".xui-switch",
+        ".xui-switch-thumb"
+      ],
+      "dataAttributes": [
+        "data-disabled",
+        "data-invalid"
+      ],
+      "cssVariables": [
+        "--switch-bg",
+        "--switch-thumb"
+      ],
+      "keyboard": [
+        "Space toggles the switch."
+      ],
+      "a11yNotes": [
+        "Switch uses role=switch; it has no indeterminate state."
+      ],
+      "examples": [
+        {
+          "id": "basic",
+          "path": "docs/components/examples/switch/basic.tsx"
+        }
+      ],
+      "related": [
+        "field",
+        "input",
+        "input-group",
+        "textarea"
+      ],
+      "docs": "/components/switch/"
+    },
+    {
+      "name": "Textarea",
+      "slug": "textarea",
+      "category": "forms",
+      "package": "@xui/react",
+      "importPath": "@xui/react/textarea",
+      "imports": [
+        "@xui/react",
+        "@xui/react/textarea"
+      ],
+      "stability": "stable",
+      "since": "1.0.0-rc.0",
+      "summary": "Native multi-line text control.",
+      "parts": [
+        {
+          "name": "Textarea",
+          "propsType": "TextareaProps",
+          "element": "textarea",
+          "props": []
+        }
+      ],
+      "props": [],
+      "variants": [],
+      "sizes": [],
+      "classes": [
+        ".xui-textarea"
+      ],
+      "dataAttributes": [
+        "data-disabled",
+        "data-invalid"
+      ],
+      "cssVariables": [
+        "--textarea-bg",
+        "--textarea-border",
+        "--textarea-fg"
+      ],
+      "keyboard": [
+        "Uses native textarea keyboard behavior."
+      ],
+      "a11yNotes": [
+        "Textarea is a native textarea; use native React onChange."
+      ],
+      "examples": [
+        {
+          "id": "basic",
+          "path": "docs/components/examples/textarea/basic.tsx"
+        }
+      ],
+      "related": [
+        "field",
+        "input",
+        "input-group",
+        "number-field"
+      ],
+      "docs": "/components/textarea/"
+    },
+    {
+      "name": "AlertDialog",
+      "slug": "alert-dialog",
+      "category": "overlay",
+      "package": "@xui/react",
+      "importPath": "@xui/react/alert-dialog",
+      "imports": [
+        "@xui/react",
+        "@xui/react/alert-dialog"
+      ],
+      "stability": "stable",
+      "since": "1.0.0-rc.0",
+      "summary": "Modal confirmation dialog for destructive or irreversible actions.",
+      "parts": [
+        {
+          "name": "AlertDialog.Root",
+          "propsType": "AlertDialogRootProps",
+          "element": "div",
+          "props": [
+            {
+              "name": "open",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "defaultOpen",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "onOpenChange",
+              "type": "((open: boolean) => void)",
+              "optional": true
+            },
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "name": "AlertDialog.Trigger",
+          "propsType": "AlertDialogTriggerProps",
+          "element": "button",
+          "props": [
+            {
+              "name": "render",
+              "type": "ReactElement<Record<string, unknown>>",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "name": "AlertDialog.Content",
+          "propsType": "AlertDialogContentProps",
+          "element": "div",
+          "props": [
+            {
+              "name": "onDismiss",
+              "type": "((reason: AlertDialogDismissReason) => void)",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "name": "AlertDialog.Header",
+          "propsType": "AlertDialogHeaderProps",
+          "element": "div",
+          "props": []
+        },
+        {
+          "name": "AlertDialog.Body",
+          "propsType": "AlertDialogBodyProps",
+          "element": "div",
+          "props": []
+        },
+        {
+          "name": "AlertDialog.Footer",
+          "propsType": "AlertDialogFooterProps",
+          "element": "div",
+          "props": []
+        },
+        {
+          "name": "AlertDialog.Title",
+          "propsType": "AlertDialogTitleProps",
+          "element": "h2",
+          "props": []
+        },
+        {
+          "name": "AlertDialog.Description",
+          "propsType": "AlertDialogDescriptionProps",
+          "element": "p",
+          "props": []
+        },
+        {
+          "name": "AlertDialog.Action",
+          "propsType": "AlertDialogActionProps",
+          "element": "button",
+          "props": [
+            {
+              "name": "render",
+              "type": "ReactElement<Record<string, unknown>>",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "name": "AlertDialog.Cancel",
+          "propsType": "AlertDialogCancelProps",
+          "element": "button",
+          "props": [
+            {
+              "name": "render",
+              "type": "ReactElement<Record<string, unknown>>",
+              "optional": true
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "open",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "onOpenChange",
+          "type": "((open: boolean) => void)",
+          "optional": true
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "render",
+          "type": "ReactElement<Record<string, unknown>>",
+          "optional": true
+        },
+        {
+          "name": "onDismiss",
+          "type": "((reason: AlertDialogDismissReason) => void)",
+          "optional": true
+        }
+      ],
+      "variants": [],
+      "sizes": [],
+      "classes": [
+        ".xui-alert-dialog-action",
+        ".xui-alert-dialog-body",
+        ".xui-alert-dialog-cancel",
+        ".xui-alert-dialog-content",
+        ".xui-alert-dialog-description",
+        ".xui-alert-dialog-footer",
+        ".xui-alert-dialog-header",
+        ".xui-alert-dialog-overlay",
+        ".xui-alert-dialog-title"
+      ],
+      "dataAttributes": [],
+      "cssVariables": [
+        "--alert-dialog-bg",
+        "--alert-dialog-border"
+      ],
+      "keyboard": [
+        "Escape cancels; focus is trapped and returns to the trigger."
+      ],
+      "a11yNotes": [
+        "AlertDialog requires an explicit Action and Cancel; it is only for confirmation."
+      ],
+      "examples": [
+        {
+          "id": "basic",
+          "path": "docs/components/examples/alert-dialog/basic.tsx"
+        }
+      ],
+      "related": [
+        "dialog",
+        "dropdown-menu",
+        "popover",
+        "tooltip"
+      ],
+      "docs": "/components/alert-dialog/"
+    },
+    {
+      "name": "ContextMenu",
+      "slug": "context-menu",
+      "category": "overlay",
+      "package": "@xui/react",
+      "importPath": "@xui/react/context-menu",
+      "imports": [
+        "@xui/react",
+        "@xui/react/context-menu"
+      ],
+      "stability": "stable",
+      "since": "1.0.0-rc.0",
+      "summary": "Pointer-positioned menu opened by right click or the context-menu key.",
+      "parts": [
+        {
+          "name": "ContextMenu.Root",
+          "propsType": "ContextMenuRootProps",
+          "element": "div",
+          "props": [
+            {
+              "name": "open",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "defaultOpen",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "onOpenChange",
+              "type": "((open: boolean) => void)",
+              "optional": true
+            },
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "name": "ContextMenu.Trigger",
+          "propsType": "ContextMenuTriggerProps",
+          "element": "span",
+          "props": [
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "name": "ContextMenu.Content",
+          "propsType": "ContextMenuContentProps",
+          "element": "div",
+          "props": [
+            {
+              "name": "onDismiss",
+              "type": "((reason: ContextMenuDismissReason) => void)",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "name": "ContextMenu.Group",
+          "propsType": "ContextMenuGroupProps",
+          "element": "div",
+          "props": []
+        },
+        {
+          "name": "ContextMenu.Label",
+          "propsType": "ContextMenuLabelProps",
+          "element": "div",
+          "props": []
+        },
+        {
+          "name": "ContextMenu.Item",
+          "propsType": "ContextMenuItemProps",
+          "element": "div",
+          "props": [
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "typeaheadText",
+              "type": "string",
+              "optional": true
+            },
+            {
+              "name": "closeOnSelect",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "onActivate",
+              "type": "(() => void)",
+              "optional": true
+            },
+            {
+              "name": "render",
+              "type": "ReactElement<Record<string, unknown>>",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "name": "ContextMenu.CheckboxItem",
+          "propsType": "ContextMenuCheckboxItemProps",
+          "element": "div",
+          "props": [
+            {
+              "name": "checked",
+              "type": "boolean | 'indeterminate'",
+              "optional": true
+            },
+            {
+              "name": "defaultChecked",
+              "type": "boolean | 'indeterminate'",
+              "optional": true
+            },
+            {
+              "name": "onCheckedChange",
+              "type": "((checked: boolean) => void)",
+              "optional": true
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "typeaheadText",
+              "type": "string",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "name": "ContextMenu.RadioGroup",
+          "propsType": "ContextMenuRadioGroupProps",
+          "element": "div",
+          "props": [
+            {
+              "name": "value",
+              "type": "string",
+              "optional": true
+            },
+            {
+              "name": "defaultValue",
+              "type": "string",
+              "optional": true
+            },
+            {
+              "name": "onValueChange",
+              "type": "((value: string) => void)",
+              "optional": true
+            },
+            {
+              "name": "wrapFocus",
+              "type": "boolean",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "name": "ContextMenu.RadioItem",
+          "propsType": "ContextMenuRadioItemProps",
+          "element": "div",
+          "props": [
+            {
+              "name": "value",
+              "type": "string",
+              "optional": false
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "typeaheadText",
+              "type": "string",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "name": "ContextMenu.Separator",
+          "propsType": "ContextMenuSeparatorProps",
+          "element": "div",
+          "props": []
+        },
+        {
+          "name": "ContextMenu.Sub",
+          "propsType": "ContextMenuSubProps",
+          "element": "div",
+          "props": [
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "name": "ContextMenu.SubTrigger",
+          "propsType": "ContextMenuSubTriggerProps",
+          "element": "div",
+          "props": [
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "typeaheadText",
+              "type": "string",
+              "optional": true
+            },
+            {
+              "name": "render",
+              "type": "ReactElement<Record<string, unknown>>",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "name": "ContextMenu.SubContent",
+          "propsType": "ContextMenuSubContentProps",
+          "element": "div",
+          "props": [
+            {
+              "name": "align",
+              "type": "'start' | 'end'",
+              "optional": true
+            },
+            {
+              "name": "distance",
+              "type": "number",
+              "optional": true
+            },
+            {
+              "name": "alignmentOffset",
+              "type": "number",
+              "optional": true
+            },
+            {
+              "name": "keepInView",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "viewportPadding",
+              "type": "number | Partial<Record<'top' | 'right' | 'bottom' | 'left', number>>",
+              "optional": true
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "open",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "onOpenChange",
+          "type": "((open: boolean) => void)",
+          "optional": true
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "onDismiss",
+          "type": "((reason: ContextMenuDismissReason) => void)",
+          "optional": true
+        },
+        {
+          "name": "typeaheadText",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "closeOnSelect",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "onActivate",
+          "type": "(() => void)",
+          "optional": true
+        },
+        {
+          "name": "render",
+          "type": "ReactElement<Record<string, unknown>>",
+          "optional": true
+        },
+        {
+          "name": "checked",
+          "type": "boolean | 'indeterminate'",
+          "optional": true
+        },
+        {
+          "name": "defaultChecked",
+          "type": "boolean | 'indeterminate'",
+          "optional": true
+        },
+        {
+          "name": "onCheckedChange",
+          "type": "((checked: boolean) => void)",
+          "optional": true
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "onValueChange",
+          "type": "((value: string) => void)",
+          "optional": true
+        },
+        {
+          "name": "wrapFocus",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "align",
+          "type": "'start' | 'end'",
+          "optional": true
+        },
+        {
+          "name": "distance",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "alignmentOffset",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "keepInView",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "viewportPadding",
+          "type": "number | Partial<Record<'top' | 'right' | 'bottom' | 'left', number>>",
+          "optional": true
+        }
+      ],
+      "variants": [],
+      "sizes": [],
+      "classes": [
+        ".xui-menu-checkbox-item",
+        ".xui-menu-content",
+        ".xui-menu-item",
+        ".xui-menu-item-indicator",
+        ".xui-menu-label",
+        ".xui-menu-radio-item",
+        ".xui-menu-separator",
+        ".xui-menu-sub-content",
+        ".xui-menu-sub-trigger",
+        ".xui-menu-trigger"
+      ],
+      "dataAttributes": [],
+      "cssVariables": [
+        "--menu-bg",
+        "--menu-border",
+        "--menu-item-highlight-bg"
+      ],
+      "keyboard": [
+        "The context-menu key opens the menu; Arrow keys and Escape work as in DropdownMenu."
+      ],
+      "a11yNotes": [
+        "ContextMenu is pointer-positioned and exposes no positioning props."
+      ],
+      "examples": [
+        {
+          "id": "basic",
+          "path": "docs/components/examples/context-menu/basic.tsx"
+        }
+      ],
+      "related": [
+        "dialog",
+        "dropdown-menu",
+        "popover",
+        "tooltip"
+      ],
+      "docs": "/components/context-menu/"
+    },
+    {
+      "name": "Dialog",
+      "slug": "dialog",
+      "category": "overlay",
+      "package": "@xui/react",
+      "importPath": "@xui/react/dialog",
+      "imports": [
+        "@xui/react",
+        "@xui/react/dialog"
+      ],
+      "stability": "stable",
+      "since": "1.0.0-rc.0",
+      "summary": "Modal dialog with a focus trap and required title semantics.",
+      "parts": [
+        {
+          "name": "Dialog.Root",
+          "propsType": "DialogRootProps",
+          "element": "div",
+          "props": [
+            {
+              "name": "open",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "defaultOpen",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "onOpenChange",
+              "type": "((open: boolean) => void)",
+              "optional": true
+            },
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "name": "Dialog.Trigger",
+          "propsType": "DialogTriggerProps",
+          "element": "button",
+          "props": []
+        },
+        {
+          "name": "Dialog.Content",
+          "propsType": "DialogContentProps",
+          "element": "div",
+          "props": []
+        },
+        {
+          "name": "Dialog.Header",
+          "propsType": "DialogHeaderProps",
+          "element": "div",
+          "props": []
+        },
+        {
+          "name": "Dialog.Body",
+          "propsType": "DialogBodyProps",
+          "element": "div",
+          "props": []
+        },
+        {
+          "name": "Dialog.Footer",
+          "propsType": "DialogFooterProps",
+          "element": "div",
+          "props": []
+        },
+        {
+          "name": "Dialog.Title",
+          "propsType": "DialogTitleProps",
+          "element": "h2",
+          "props": []
+        },
+        {
+          "name": "Dialog.Description",
+          "propsType": "DialogDescriptionProps",
+          "element": "p",
+          "props": []
+        },
+        {
+          "name": "Dialog.Close",
+          "propsType": "DialogCloseProps",
+          "element": "button",
+          "props": []
+        }
+      ],
+      "props": [
+        {
+          "name": "open",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "onOpenChange",
+          "type": "((open: boolean) => void)",
+          "optional": true
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": true
+        }
+      ],
+      "variants": [],
+      "sizes": [],
+      "classes": [
+        ".xui-dialog-body",
+        ".xui-dialog-close",
+        ".xui-dialog-content",
+        ".xui-dialog-description",
+        ".xui-dialog-footer",
+        ".xui-dialog-header",
+        ".xui-dialog-overlay",
+        ".xui-dialog-title"
+      ],
+      "dataAttributes": [],
+      "cssVariables": [
+        "--dialog-bg",
+        "--dialog-overlay-bg"
+      ],
+      "keyboard": [
+        "Escape dismisses the dialog; Tab is trapped inside."
+      ],
+      "a11yNotes": [
+        "Dialog requires a Title for its accessible name."
+      ],
+      "examples": [
+        {
+          "id": "basic",
+          "path": "docs/components/examples/dialog/basic.tsx"
+        }
+      ],
+      "related": [
+        "context-menu",
+        "dropdown-menu",
+        "popover",
+        "tooltip"
+      ],
+      "docs": "/components/dialog/"
+    },
+    {
+      "name": "Drawer",
+      "slug": "drawer",
+      "category": "overlay",
+      "package": "@xui/react",
+      "importPath": "@xui/react/drawer",
+      "imports": [
+        "@xui/react",
+        "@xui/react/drawer"
+      ],
+      "stability": "stable",
+      "since": "1.0.0-rc.0",
+      "summary": "Edge-anchored modal panel that slides in from any side.",
+      "parts": [
+        {
+          "name": "Drawer.Root",
+          "propsType": "DrawerRootProps",
+          "element": "div",
+          "props": [
+            {
+              "name": "open",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "defaultOpen",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "onOpenChange",
+              "type": "((open: boolean) => void)",
+              "optional": true
+            },
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "name": "Drawer.Trigger",
+          "propsType": "DrawerTriggerProps",
+          "element": "button",
+          "props": [
+            {
+              "name": "render",
+              "type": "ReactElement<Record<string, unknown>>",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "name": "Drawer.Content",
+          "propsType": "DrawerContentProps",
+          "element": "div",
+          "props": [
+            {
+              "name": "side",
+              "type": "'top' | 'right' | 'bottom' | 'left'",
+              "optional": true
+            },
+            {
+              "name": "onDismiss",
+              "type": "((reason: DrawerDismissReason) => void)",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "name": "Drawer.Header",
+          "propsType": "DrawerHeaderProps",
+          "element": "div",
+          "props": []
+        },
+        {
+          "name": "Drawer.Body",
+          "propsType": "DrawerBodyProps",
+          "element": "div",
+          "props": []
+        },
+        {
+          "name": "Drawer.Footer",
+          "propsType": "DrawerFooterProps",
+          "element": "div",
+          "props": []
+        },
+        {
+          "name": "Drawer.Title",
+          "propsType": "DrawerTitleProps",
+          "element": "h2",
+          "props": []
+        },
+        {
+          "name": "Drawer.Description",
+          "propsType": "DrawerDescriptionProps",
+          "element": "p",
+          "props": []
+        },
+        {
+          "name": "Drawer.Close",
+          "propsType": "DrawerCloseProps",
+          "element": "button",
+          "props": []
+        }
+      ],
+      "props": [
+        {
+          "name": "open",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "onOpenChange",
+          "type": "((open: boolean) => void)",
+          "optional": true
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "render",
+          "type": "ReactElement<Record<string, unknown>>",
+          "optional": true
+        },
+        {
+          "name": "side",
+          "type": "'top' | 'right' | 'bottom' | 'left'",
+          "optional": true
+        },
+        {
+          "name": "onDismiss",
+          "type": "((reason: DrawerDismissReason) => void)",
+          "optional": true
+        }
+      ],
+      "variants": [],
+      "sizes": [],
+      "classes": [
+        ".xui-drawer-body",
+        ".xui-drawer-close",
+        ".xui-drawer-content",
+        ".xui-drawer-description",
+        ".xui-drawer-footer",
+        ".xui-drawer-header",
+        ".xui-drawer-overlay",
+        ".xui-drawer-title"
+      ],
+      "dataAttributes": [],
+      "cssVariables": [
+        "--drawer-bg",
+        "--drawer-border"
+      ],
+      "keyboard": [
+        "Escape dismisses; focus is trapped while open."
+      ],
+      "a11yNotes": [
+        "Drawer is modal and owns the edge position through side."
+      ],
+      "examples": [
+        {
+          "id": "basic",
+          "path": "docs/components/examples/drawer/basic.tsx"
+        }
+      ],
+      "related": [
+        "dialog",
+        "dropdown-menu",
+        "popover",
+        "tooltip"
+      ],
+      "docs": "/components/drawer/"
+    },
+    {
+      "name": "DropdownMenu",
+      "slug": "dropdown-menu",
+      "category": "overlay",
+      "package": "@xui/react",
+      "importPath": "@xui/react/dropdown-menu",
+      "imports": [
+        "@xui/react",
+        "@xui/react/dropdown-menu"
+      ],
+      "stability": "stable",
+      "since": "1.0.0-rc.0",
+      "summary": "Button-triggered menu with checkbox, radio, and nested submenus.",
+      "parts": [
+        {
+          "name": "DropdownMenu.Root",
+          "propsType": "DropdownMenuRootProps",
+          "element": "div",
+          "props": [
+            {
+              "name": "open",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "defaultOpen",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "onOpenChange",
+              "type": "((open: boolean) => void)",
+              "optional": true
+            },
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "name": "DropdownMenu.Trigger",
+          "propsType": "DropdownMenuTriggerProps",
+          "element": "button",
+          "props": [
+            {
+              "name": "render",
+              "type": "ReactElement<Record<string, unknown>>",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "name": "DropdownMenu.Content",
+          "propsType": "DropdownMenuContentProps",
+          "element": "div",
+          "props": [
+            {
+              "name": "side",
+              "type": "'top' | 'right' | 'bottom' | 'left'",
+              "optional": true,
+              "default": "bottom"
+            },
+            {
+              "name": "distance",
+              "type": "number",
+              "optional": true,
+              "default": "4"
+            },
+            {
+              "name": "align",
+              "type": "'start' | 'center' | 'end'",
+              "optional": true,
+              "default": "start"
+            },
+            {
+              "name": "alignmentOffset",
+              "type": "number",
+              "optional": true
+            },
+            {
+              "name": "keepInView",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "viewportPadding",
+              "type": "number | Partial<Record<'top' | 'right' | 'bottom' | 'left', number>>",
+              "optional": true,
+              "default": "8"
+            },
+            {
+              "name": "onDismiss",
+              "type": "((reason: DropdownMenuDismissReason) => void)",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "name": "DropdownMenu.Group",
+          "propsType": "DropdownMenuGroupProps",
+          "element": "div",
+          "props": []
+        },
+        {
+          "name": "DropdownMenu.Label",
+          "propsType": "DropdownMenuLabelProps",
+          "element": "div",
+          "props": []
+        },
+        {
+          "name": "DropdownMenu.Item",
+          "propsType": "DropdownMenuItemProps",
+          "element": "div",
+          "props": [
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "typeaheadText",
+              "type": "string",
+              "optional": true
+            },
+            {
+              "name": "closeOnSelect",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "onActivate",
+              "type": "(() => void)",
+              "optional": true
+            },
+            {
+              "name": "render",
+              "type": "ReactElement<Record<string, unknown>>",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "name": "DropdownMenu.CheckboxItem",
+          "propsType": "DropdownMenuCheckboxItemProps",
+          "element": "div",
+          "props": [
+            {
+              "name": "checked",
+              "type": "boolean | 'indeterminate'",
+              "optional": true
+            },
+            {
+              "name": "defaultChecked",
+              "type": "boolean | 'indeterminate'",
+              "optional": true
+            },
+            {
+              "name": "onCheckedChange",
+              "type": "((checked: boolean) => void)",
+              "optional": true
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "typeaheadText",
+              "type": "string",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "name": "DropdownMenu.RadioGroup",
+          "propsType": "DropdownMenuRadioGroupProps",
+          "element": "div",
+          "props": [
+            {
+              "name": "value",
+              "type": "string",
+              "optional": true
+            },
+            {
+              "name": "defaultValue",
+              "type": "string",
+              "optional": true
+            },
+            {
+              "name": "onValueChange",
+              "type": "((value: string) => void)",
+              "optional": true
+            },
+            {
+              "name": "wrapFocus",
+              "type": "boolean",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "name": "DropdownMenu.RadioItem",
+          "propsType": "DropdownMenuRadioItemProps",
+          "element": "div",
+          "props": [
+            {
+              "name": "value",
+              "type": "string",
+              "optional": false
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "typeaheadText",
+              "type": "string",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "name": "DropdownMenu.Separator",
+          "propsType": "DropdownMenuSeparatorProps",
+          "element": "div",
+          "props": []
+        },
+        {
+          "name": "DropdownMenu.Sub",
+          "propsType": "DropdownMenuSubProps",
+          "element": "div",
+          "props": [
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "name": "DropdownMenu.SubTrigger",
+          "propsType": "DropdownMenuSubTriggerProps",
+          "element": "div",
+          "props": [
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "typeaheadText",
+              "type": "string",
+              "optional": true
+            },
+            {
+              "name": "render",
+              "type": "ReactElement<Record<string, unknown>>",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "name": "DropdownMenu.SubContent",
+          "propsType": "DropdownMenuSubContentProps",
+          "element": "div",
+          "props": [
+            {
+              "name": "align",
+              "type": "'start' | 'end'",
+              "optional": true,
+              "default": "start"
+            },
+            {
+              "name": "distance",
+              "type": "number",
+              "optional": true,
+              "default": "4"
+            },
+            {
+              "name": "alignmentOffset",
+              "type": "number",
+              "optional": true
+            },
+            {
+              "name": "keepInView",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "viewportPadding",
+              "type": "number | Partial<Record<'top' | 'right' | 'bottom' | 'left', number>>",
+              "optional": true,
+              "default": "8"
+            },
+            {
+              "name": "onDismiss",
+              "type": "((reason: DropdownMenuDismissReason) => void)",
+              "optional": true
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "open",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "onOpenChange",
+          "type": "((open: boolean) => void)",
+          "optional": true
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "render",
+          "type": "ReactElement<Record<string, unknown>>",
+          "optional": true
+        },
+        {
+          "name": "side",
+          "type": "'top' | 'right' | 'bottom' | 'left'",
+          "optional": true,
+          "default": "bottom"
+        },
+        {
+          "name": "distance",
+          "type": "number",
+          "optional": true,
+          "default": "4"
+        },
+        {
+          "name": "align",
+          "type": "'start' | 'center' | 'end'",
+          "optional": true,
+          "default": "start"
+        },
+        {
+          "name": "alignmentOffset",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "keepInView",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "viewportPadding",
+          "type": "number | Partial<Record<'top' | 'right' | 'bottom' | 'left', number>>",
+          "optional": true,
+          "default": "8"
+        },
+        {
+          "name": "onDismiss",
+          "type": "((reason: DropdownMenuDismissReason) => void)",
+          "optional": true
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "typeaheadText",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "closeOnSelect",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "onActivate",
+          "type": "(() => void)",
+          "optional": true
+        },
+        {
+          "name": "checked",
+          "type": "boolean | 'indeterminate'",
+          "optional": true
+        },
+        {
+          "name": "defaultChecked",
+          "type": "boolean | 'indeterminate'",
+          "optional": true
+        },
+        {
+          "name": "onCheckedChange",
+          "type": "((checked: boolean) => void)",
+          "optional": true
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "onValueChange",
+          "type": "((value: string) => void)",
+          "optional": true
+        },
+        {
+          "name": "wrapFocus",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "variants": [],
+      "sizes": [],
+      "classes": [
+        ".xui-menu-checkbox-item",
+        ".xui-menu-content",
+        ".xui-menu-item",
+        ".xui-menu-item-indicator",
+        ".xui-menu-label",
+        ".xui-menu-radio-item",
+        ".xui-menu-separator",
+        ".xui-menu-sub-content",
+        ".xui-menu-sub-trigger",
+        ".xui-menu-trigger"
+      ],
+      "dataAttributes": [],
+      "cssVariables": [
+        "--menu-bg",
+        "--menu-border",
+        "--menu-item-highlight-bg"
+      ],
+      "keyboard": [
+        "Arrow keys move, Enter activates, Escape closes, typeahead jumps to items."
+      ],
+      "a11yNotes": [
+        "Menu items are not links; compose a link with render when navigation is needed."
+      ],
+      "examples": [
+        {
+          "id": "basic",
+          "path": "docs/components/examples/dropdown-menu/basic.tsx"
+        }
+      ],
+      "related": [
+        "context-menu",
+        "dialog",
+        "popover",
+        "tooltip"
+      ],
+      "docs": "/components/dropdown-menu/"
+    },
+    {
+      "name": "Popover",
+      "slug": "popover",
+      "category": "overlay",
+      "package": "@xui/react",
+      "importPath": "@xui/react/popover",
+      "imports": [
+        "@xui/react",
+        "@xui/react/popover"
+      ],
+      "stability": "stable",
+      "since": "1.0.0-rc.0",
+      "summary": "Non-modal floating surface anchored to a trigger.",
+      "parts": [
+        {
+          "name": "Popover.Root",
+          "propsType": "PopoverRootProps",
+          "element": "div",
+          "props": [
+            {
+              "name": "open",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "defaultOpen",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "onOpenChange",
+              "type": "((open: boolean) => void)",
+              "optional": true
+            },
+            {
+              "name": "onDismiss",
+              "type": "(reason: PopoverDismissReason) => void",
+              "optional": true
+            },
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "name": "Popover.Trigger",
+          "propsType": "PopoverTriggerProps",
+          "element": "button",
+          "props": []
+        },
+        {
+          "name": "Popover.Content",
+          "propsType": "PopoverContentProps",
+          "element": "div",
+          "props": [
+            {
+              "name": "side",
+              "type": "'top' | 'right' | 'bottom' | 'left'",
+              "optional": true,
+              "default": "bottom"
+            },
+            {
+              "name": "distance",
+              "type": "number",
+              "optional": true,
+              "default": "4"
+            },
+            {
+              "name": "align",
+              "type": "'start' | 'center' | 'end'",
+              "optional": true,
+              "default": "center"
+            },
+            {
+              "name": "alignmentOffset",
+              "type": "number",
+              "optional": true
+            },
+            {
+              "name": "keepInView",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "viewportPadding",
+              "type": "number | Partial<Record<'top' | 'right' | 'bottom' | 'left', number>>",
+              "optional": true,
+              "default": "8"
+            }
+          ]
+        },
+        {
+          "name": "Popover.Close",
+          "propsType": "PopoverCloseProps",
+          "element": "button",
+          "props": []
+        }
+      ],
+      "props": [
+        {
+          "name": "open",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "onOpenChange",
+          "type": "((open: boolean) => void)",
+          "optional": true
+        },
+        {
+          "name": "onDismiss",
+          "type": "(reason: PopoverDismissReason) => void",
+          "optional": true
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "side",
+          "type": "'top' | 'right' | 'bottom' | 'left'",
+          "optional": true,
+          "default": "bottom"
+        },
+        {
+          "name": "distance",
+          "type": "number",
+          "optional": true,
+          "default": "4"
+        },
+        {
+          "name": "align",
+          "type": "'start' | 'center' | 'end'",
+          "optional": true,
+          "default": "center"
+        },
+        {
+          "name": "alignmentOffset",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "keepInView",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "viewportPadding",
+          "type": "number | Partial<Record<'top' | 'right' | 'bottom' | 'left', number>>",
+          "optional": true,
+          "default": "8"
+        }
+      ],
+      "variants": [],
+      "sizes": [],
+      "classes": [
+        ".xui-popover-close",
+        ".xui-popover-content"
+      ],
+      "dataAttributes": [],
+      "cssVariables": [
+        "--popover-bg",
+        "--popover-border"
+      ],
+      "keyboard": [
+        "Escape dismisses the popover; focus returns to the trigger."
+      ],
+      "a11yNotes": [
+        "Popover is non-modal and may contain interactive content."
+      ],
+      "examples": [
+        {
+          "id": "basic",
+          "path": "docs/components/examples/popover/basic.tsx"
+        }
+      ],
+      "related": [
+        "context-menu",
+        "dialog",
+        "dropdown-menu",
+        "tooltip"
+      ],
+      "docs": "/components/popover/"
+    },
+    {
+      "name": "Tooltip",
+      "slug": "tooltip",
+      "category": "overlay",
+      "package": "@xui/react",
+      "importPath": "@xui/react/tooltip",
+      "imports": [
+        "@xui/react",
+        "@xui/react/tooltip"
+      ],
+      "stability": "stable",
+      "since": "1.0.0-rc.0",
+      "summary": "Non-interactive floating hint shown on hover or focus.",
+      "parts": [
+        {
+          "name": "Tooltip.Provider",
+          "propsType": "TooltipProviderProps",
+          "element": "div",
+          "props": [
+            {
+              "name": "delay",
+              "type": "number",
+              "optional": true
+            },
+            {
+              "name": "skipDelay",
+              "type": "number",
+              "optional": true
+            },
+            {
+              "name": "hoverableContent",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "name": "Tooltip.Root",
+          "propsType": "TooltipRootProps",
+          "element": "div",
+          "props": [
+            {
+              "name": "open",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "defaultOpen",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "onOpenChange",
+              "type": "((open: boolean) => void)",
+              "optional": true
+            },
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "name": "Tooltip.Trigger",
+          "propsType": "TooltipTriggerProps",
+          "element": "button",
+          "props": [
+            {
+              "name": "render",
+              "type": "ReactElement<Record<string, unknown>>",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "name": "Tooltip.Content",
+          "propsType": "TooltipContentProps",
+          "element": "div",
+          "props": [
+            {
+              "name": "side",
+              "type": "'top' | 'right' | 'bottom' | 'left'",
+              "optional": true,
+              "default": "top"
+            },
+            {
+              "name": "distance",
+              "type": "number",
+              "optional": true,
+              "default": "4"
+            },
+            {
+              "name": "align",
+              "type": "'start' | 'center' | 'end'",
+              "optional": true,
+              "default": "center"
+            },
+            {
+              "name": "alignmentOffset",
+              "type": "number",
+              "optional": true
+            },
+            {
+              "name": "keepInView",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "viewportPadding",
+              "type": "number | Partial<Record<'top' | 'right' | 'bottom' | 'left', number>>",
+              "optional": true,
+              "default": "8"
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "delay",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "skipDelay",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "hoverableContent",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "onOpenChange",
+          "type": "((open: boolean) => void)",
+          "optional": true
+        },
+        {
+          "name": "render",
+          "type": "ReactElement<Record<string, unknown>>",
+          "optional": true
+        },
+        {
+          "name": "side",
+          "type": "'top' | 'right' | 'bottom' | 'left'",
+          "optional": true,
+          "default": "top"
+        },
+        {
+          "name": "distance",
+          "type": "number",
+          "optional": true,
+          "default": "4"
+        },
+        {
+          "name": "align",
+          "type": "'start' | 'center' | 'end'",
+          "optional": true,
+          "default": "center"
+        },
+        {
+          "name": "alignmentOffset",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "keepInView",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "viewportPadding",
+          "type": "number | Partial<Record<'top' | 'right' | 'bottom' | 'left', number>>",
+          "optional": true,
+          "default": "8"
+        }
+      ],
+      "variants": [],
+      "sizes": [],
+      "classes": [
+        ".xui-tooltip-content"
+      ],
+      "dataAttributes": [],
+      "cssVariables": [
+        "--tooltip-bg",
+        "--tooltip-border",
+        "--tooltip-fg"
+      ],
+      "keyboard": [
+        "Focus shows the tooltip; Escape dismisses it."
+      ],
+      "a11yNotes": [
+        "Tooltip content is non-interactive and never holds actions."
+      ],
+      "examples": [
+        {
+          "id": "basic",
+          "path": "docs/components/examples/tooltip/basic.tsx"
+        }
+      ],
+      "related": [
+        "context-menu",
+        "dialog",
+        "dropdown-menu",
+        "popover"
+      ],
+      "docs": "/components/tooltip/"
+    },
+    {
+      "name": "Accordion",
+      "slug": "accordion",
+      "category": "navigation",
+      "package": "@xui/react",
+      "importPath": "@xui/react/accordion",
+      "imports": [
+        "@xui/react",
+        "@xui/react/accordion"
+      ],
+      "stability": "stable",
+      "since": "1.0.0-rc.0",
+      "summary": "Disclosure list with single or multiple expanded items.",
+      "parts": [
+        {
+          "name": "Accordion.Root (single)",
+          "propsType": "AccordionSingleRootProps",
+          "element": "div",
+          "props": [
+            {
+              "name": "selectionMode",
+              "type": "'single'",
+              "optional": false
+            },
+            {
+              "name": "allowCollapse",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "value",
+              "type": "string",
+              "optional": true
+            },
+            {
+              "name": "defaultValue",
+              "type": "string",
+              "optional": true
+            },
+            {
+              "name": "onValueChange",
+              "type": "((value: string) => void)",
+              "optional": true
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "orientation",
+              "type": "'horizontal' | 'vertical'",
+              "optional": true
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true
+            },
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "name": "Accordion.Root (multiple)",
+          "propsType": "AccordionMultipleRootProps",
+          "element": "div",
+          "props": [
+            {
+              "name": "selectionMode",
+              "type": "'multiple'",
+              "optional": false
+            },
+            {
+              "name": "value",
+              "type": "string[]",
+              "optional": true
+            },
+            {
+              "name": "defaultValue",
+              "type": "string[]",
+              "optional": true
+            },
+            {
+              "name": "onValueChange",
+              "type": "((value: string[]) => void)",
+              "optional": true
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "orientation",
+              "type": "'horizontal' | 'vertical'",
+              "optional": true
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true
+            },
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "name": "Accordion.Item",
+          "propsType": "AccordionItemProps",
+          "element": "div",
+          "props": [
+            {
+              "name": "value",
+              "type": "string",
+              "optional": false
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "name": "Accordion.Header",
+          "propsType": "AccordionHeaderProps",
+          "element": "h3",
+          "props": []
+        },
+        {
+          "name": "Accordion.Trigger",
+          "propsType": "AccordionTriggerProps",
+          "element": "button",
+          "props": [
+            {
+              "name": "render",
+              "type": "ReactElement<Record<string, unknown>>",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "name": "Accordion.Indicator",
+          "propsType": "AccordionIndicatorProps",
+          "element": "span",
+          "props": []
+        },
+        {
+          "name": "Accordion.Content",
+          "propsType": "AccordionContentProps",
+          "element": "div",
+          "props": []
+        }
+      ],
+      "props": [
+        {
+          "name": "selectionMode",
+          "type": "'single'",
+          "optional": false
+        },
+        {
+          "name": "allowCollapse",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "onValueChange",
+          "type": "((value: string) => void)",
+          "optional": true
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "orientation",
+          "type": "'horizontal' | 'vertical'",
+          "optional": true
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "render",
+          "type": "ReactElement<Record<string, unknown>>",
+          "optional": true
+        }
+      ],
+      "variants": [],
+      "sizes": [],
+      "classes": [
+        ".xui-accordion",
+        ".xui-accordion-content",
+        ".xui-accordion-header",
+        ".xui-accordion-indicator",
+        ".xui-accordion-item",
+        ".xui-accordion-trigger"
+      ],
+      "dataAttributes": [],
+      "cssVariables": [
+        "--accordion-bg",
+        "--accordion-trigger-hover-bg"
+      ],
+      "keyboard": [
+        "Enter and Space expand; Arrow keys move between headers."
+      ],
+      "a11yNotes": [
+        "selectionMode chooses single or multiple. Single mode can allow collapse."
+      ],
+      "examples": [
+        {
+          "id": "basic",
+          "path": "docs/components/examples/accordion/basic.tsx"
+        }
+      ],
+      "related": [
+        "breadcrumb",
+        "collapsible",
+        "pagination",
+        "tabs"
+      ],
+      "docs": "/components/accordion/"
+    },
+    {
+      "name": "Breadcrumb",
+      "slug": "breadcrumb",
+      "category": "navigation",
+      "package": "@xui/react",
+      "importPath": "@xui/react/breadcrumb",
+      "imports": [
+        "@xui/react",
+        "@xui/react/breadcrumb"
+      ],
+      "stability": "stable",
+      "since": "1.0.0-rc.0",
+      "summary": "Semantic trail of links ending in the current page.",
+      "parts": [
+        {
+          "name": "Breadcrumb.Root",
+          "propsType": "BreadcrumbRootProps",
+          "element": "nav",
+          "props": [
+            {
+              "name": "aria-label",
+              "type": "string",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "name": "Breadcrumb.List",
+          "propsType": "BreadcrumbListProps",
+          "element": "ol",
+          "props": []
+        },
+        {
+          "name": "Breadcrumb.Item",
+          "propsType": "BreadcrumbItemProps",
+          "element": "li",
+          "props": []
+        },
+        {
+          "name": "Breadcrumb.Link",
+          "propsType": "BreadcrumbLinkProps",
+          "element": "a",
+          "props": [
+            {
+              "name": "render",
+              "type": "ReactElement<Record<string, unknown>>",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "name": "Breadcrumb.Page",
+          "propsType": "BreadcrumbPageProps",
+          "element": "span",
+          "props": []
+        },
+        {
+          "name": "Breadcrumb.Separator",
+          "propsType": "BreadcrumbSeparatorProps",
+          "element": "li",
+          "props": [
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "optional": true
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "aria-label",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "render",
+          "type": "ReactElement<Record<string, unknown>>",
+          "optional": true
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": true
+        }
+      ],
+      "variants": [],
+      "sizes": [],
+      "classes": [
+        ".xui-breadcrumb",
+        ".xui-breadcrumb-item",
+        ".xui-breadcrumb-link",
+        ".xui-breadcrumb-list",
+        ".xui-breadcrumb-page",
+        ".xui-breadcrumb-separator"
+      ],
+      "dataAttributes": [
+        "data-state"
+      ],
+      "cssVariables": [
+        "--breadcrumb-current-fg",
+        "--breadcrumb-fg"
+      ],
+      "keyboard": [
+        "Native link navigation; the current page is not a link."
+      ],
+      "a11yNotes": [
+        "Breadcrumb.Page marks the current page with aria-current."
+      ],
+      "examples": [
+        {
+          "id": "basic",
+          "path": "docs/components/examples/breadcrumb/basic.tsx"
+        }
+      ],
+      "related": [
+        "accordion",
+        "collapsible",
+        "pagination",
+        "tabs"
+      ],
+      "docs": "/components/breadcrumb/"
+    },
+    {
+      "name": "Collapsible",
+      "slug": "collapsible",
+      "category": "navigation",
+      "package": "@xui/react",
+      "importPath": "@xui/react/collapsible",
+      "imports": [
+        "@xui/react",
+        "@xui/react/collapsible"
+      ],
+      "stability": "stable",
+      "since": "1.0.0-rc.0",
+      "summary": "Single disclosure region with an explicit trigger and content.",
+      "parts": [
+        {
+          "name": "Collapsible.Root",
+          "propsType": "CollapsibleRootProps",
+          "element": "div",
+          "props": [
+            {
+              "name": "open",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "defaultOpen",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "onOpenChange",
+              "type": "((open: boolean) => void)",
+              "optional": true
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true
+            },
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "name": "Collapsible.Trigger",
+          "propsType": "CollapsibleTriggerProps",
+          "element": "button",
+          "props": [
+            {
+              "name": "render",
+              "type": "ReactElement<Record<string, unknown>>",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "name": "Collapsible.Indicator",
+          "propsType": "CollapsibleIndicatorProps",
+          "element": "span",
+          "props": []
+        },
+        {
+          "name": "Collapsible.Content",
+          "propsType": "CollapsibleContentProps",
+          "element": "div",
+          "props": [
+            {
+              "name": "keepMounted",
+              "type": "boolean",
+              "optional": true
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "open",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "onOpenChange",
+          "type": "((open: boolean) => void)",
+          "optional": true
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "render",
+          "type": "ReactElement<Record<string, unknown>>",
+          "optional": true
+        },
+        {
+          "name": "keepMounted",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "variants": [],
+      "sizes": [],
+      "classes": [
+        ".xui-collapsible",
+        ".xui-collapsible-content",
+        ".xui-collapsible-indicator",
+        ".xui-collapsible-trigger"
+      ],
+      "dataAttributes": [],
+      "cssVariables": [
+        "--collapsible-trigger-hover-bg"
+      ],
+      "keyboard": [
+        "Enter and Space toggle the region."
+      ],
+      "a11yNotes": [
+        "Collapsible supports keepMounted for content that must stay in the DOM."
+      ],
+      "examples": [
+        {
+          "id": "basic",
+          "path": "docs/components/examples/collapsible/basic.tsx"
+        }
+      ],
+      "related": [
+        "accordion",
+        "breadcrumb",
+        "pagination",
+        "tabs"
+      ],
+      "docs": "/components/collapsible/"
+    },
+    {
+      "name": "Pagination",
+      "slug": "pagination",
+      "category": "navigation",
+      "package": "@xui/react",
+      "importPath": "@xui/react/pagination",
+      "imports": [
+        "@xui/react",
+        "@xui/react/pagination"
+      ],
+      "stability": "stable",
+      "since": "1.0.0-rc.0",
+      "summary": "Page navigation with ellipsis, previous, and next controls.",
+      "parts": [
+        {
+          "name": "Pagination",
+          "propsType": "PaginationProps",
+          "element": "nav",
+          "props": [
+            {
+              "name": "page",
+              "type": "number",
+              "optional": false
+            },
+            {
+              "name": "pageCount",
+              "type": "number",
+              "optional": false
+            },
+            {
+              "name": "onPageChange",
+              "type": "((page: number) => void)",
+              "optional": true
+            },
+            {
+              "name": "siblingCount",
+              "type": "number",
+              "optional": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "optional": true
+            },
+            {
+              "name": "previousLabel",
+              "type": "string",
+              "optional": true
+            },
+            {
+              "name": "nextLabel",
+              "type": "string",
+              "optional": true
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "page",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "pageCount",
+          "type": "number",
+          "optional": false
+        },
+        {
+          "name": "onPageChange",
+          "type": "((page: number) => void)",
+          "optional": true
+        },
+        {
+          "name": "siblingCount",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "previousLabel",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "nextLabel",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "variants": [],
+      "sizes": [],
+      "classes": [
+        ".xui-pagination",
+        ".xui-pagination-ellipsis",
+        ".xui-pagination-item",
+        ".xui-pagination-link",
+        ".xui-pagination-list"
+      ],
+      "dataAttributes": [
+        "data-disabled",
+        "data-state"
+      ],
+      "cssVariables": [
+        "--pagination-active-bg",
+        "--pagination-bg"
+      ],
+      "keyboard": [
+        "Native button or link activation for each page control."
+      ],
+      "a11yNotes": [
+        "Pagination is controlled through page and onPageChange."
+      ],
+      "examples": [
+        {
+          "id": "basic",
+          "path": "docs/components/examples/pagination/basic.tsx"
+        }
+      ],
+      "related": [
+        "accordion",
+        "breadcrumb",
+        "collapsible",
+        "tabs"
+      ],
+      "docs": "/components/pagination/"
+    },
+    {
+      "name": "Tabs",
+      "slug": "tabs",
+      "category": "navigation",
+      "package": "@xui/react",
+      "importPath": "@xui/react/tabs",
+      "imports": [
+        "@xui/react",
+        "@xui/react/tabs"
+      ],
+      "stability": "stable",
+      "since": "1.0.0-rc.0",
+      "summary": "Tab list and panels with string identity and manual or automatic activation.",
+      "parts": [
+        {
+          "name": "Tabs.Root",
+          "propsType": "TabsRootProps",
+          "element": "div",
+          "props": [
+            {
+              "name": "value",
+              "type": "string",
+              "optional": true
+            },
+            {
+              "name": "defaultValue",
+              "type": "string",
+              "optional": true
+            },
+            {
+              "name": "onValueChange",
+              "type": "((value: string) => void)",
+              "optional": true
+            },
+            {
+              "name": "orientation",
+              "type": "'horizontal' | 'vertical'",
+              "optional": true
+            },
+            {
+              "name": "activationMode",
+              "type": "'automatic' | 'manual'",
+              "optional": true
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true
+            },
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "name": "Tabs.List",
+          "propsType": "TabsListProps",
+          "element": "div",
+          "props": [
+            {
+              "name": "wrapFocus",
+              "type": "boolean",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "name": "Tabs.Trigger",
+          "propsType": "TabsTriggerProps",
+          "element": "button",
+          "props": [
+            {
+              "name": "value",
+              "type": "string",
+              "optional": false
+            }
+          ]
+        },
+        {
+          "name": "Tabs.Content",
+          "propsType": "TabsContentProps",
+          "element": "div",
+          "props": [
+            {
+              "name": "value",
+              "type": "string",
+              "optional": false
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "value",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "onValueChange",
+          "type": "((value: string) => void)",
+          "optional": true
+        },
+        {
+          "name": "orientation",
+          "type": "'horizontal' | 'vertical'",
+          "optional": true
+        },
+        {
+          "name": "activationMode",
+          "type": "'automatic' | 'manual'",
+          "optional": true
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "wrapFocus",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "variants": [],
+      "sizes": [],
+      "classes": [
+        ".xui-tabs",
+        ".xui-tabs-content",
+        ".xui-tabs-list",
+        ".xui-tabs-trigger"
+      ],
+      "dataAttributes": [],
+      "cssVariables": [
+        "--tabs-list-bg",
+        "--tabs-trigger-active-bg",
+        "--tabs-trigger-fg"
+      ],
+      "keyboard": [
+        "Arrow keys move between tabs; activation follows the activationMode."
+      ],
+      "a11yNotes": [
+        "Tabs use string values and do not select a tab implicitly. Tabs are not a router."
+      ],
+      "examples": [
+        {
+          "id": "basic",
+          "path": "docs/components/examples/tabs/basic.tsx"
+        }
+      ],
+      "related": [
+        "accordion",
+        "breadcrumb",
+        "collapsible",
+        "pagination"
+      ],
+      "docs": "/components/tabs/"
+    },
+    {
+      "name": "Alert",
+      "slug": "alert",
+      "category": "feedback",
+      "package": "@xui/react",
+      "importPath": "@xui/react/alert",
+      "imports": [
+        "@xui/react",
+        "@xui/react/alert"
+      ],
+      "stability": "stable",
+      "since": "1.0.0-rc.0",
+      "summary": "Inline status message with five tones and an optional action.",
+      "parts": [
+        {
+          "name": "Alert.Root",
+          "propsType": "AlertRootProps",
+          "element": "div",
+          "props": [
+            {
+              "name": "tone",
+              "type": "'neutral' | 'info' | 'success' | 'warning' | 'danger'",
+              "optional": true,
+              "default": "neutral"
+            }
+          ]
+        },
+        {
+          "name": "Alert.Title",
+          "propsType": "AlertTitleProps",
+          "element": "p",
+          "props": []
+        },
+        {
+          "name": "Alert.Description",
+          "propsType": "AlertDescriptionProps",
+          "element": "p",
+          "props": []
+        },
+        {
+          "name": "Alert.Action",
+          "propsType": "AlertActionProps",
+          "element": "div",
+          "props": []
+        }
+      ],
+      "props": [
+        {
+          "name": "tone",
+          "type": "'neutral' | 'info' | 'success' | 'warning' | 'danger'",
+          "optional": true,
+          "default": "neutral"
+        }
+      ],
+      "variants": [],
+      "sizes": [],
+      "classes": [
+        ".xui-alert",
+        ".xui-alert-action",
+        ".xui-alert-description",
+        ".xui-alert-title"
+      ],
+      "dataAttributes": [
+        "data-tone"
+      ],
+      "cssVariables": [
+        "--alert-bg",
+        "--alert-border",
+        "--alert-dialog-bg",
+        "--alert-dialog-border"
+      ],
+      "keyboard": [
+        "An action inside Alert is a normal focusable control."
+      ],
+      "a11yNotes": [
+        "Alert is inline content; use Toast for transient notifications."
+      ],
+      "examples": [
+        {
+          "id": "basic",
+          "path": "docs/components/examples/alert/basic.tsx"
+        }
+      ],
+      "related": [
+        "progress",
+        "skeleton",
+        "spinner",
+        "toast"
+      ],
+      "docs": "/components/alert/"
+    },
+    {
+      "name": "EmptyState",
+      "slug": "empty-state",
+      "category": "feedback",
+      "package": "@xui/react",
+      "importPath": "@xui/react/empty-state",
+      "imports": [
+        "@xui/react",
+        "@xui/react/empty-state"
+      ],
+      "stability": "stable",
+      "since": "1.0.0-rc.0",
+      "summary": "Empty result composition with title, description, and actions.",
+      "parts": [
+        {
+          "name": "EmptyState.Root",
+          "propsType": "EmptyStateRootProps",
+          "element": "div",
+          "props": []
+        },
+        {
+          "name": "EmptyState.Title",
+          "propsType": "EmptyStateTitleProps",
+          "element": "h2",
+          "props": []
+        },
+        {
+          "name": "EmptyState.Description",
+          "propsType": "EmptyStateDescriptionProps",
+          "element": "p",
+          "props": []
+        },
+        {
+          "name": "EmptyState.Actions",
+          "propsType": "EmptyStateActionsProps",
+          "element": "div",
+          "props": []
+        }
+      ],
+      "props": [],
+      "variants": [],
+      "sizes": [],
+      "classes": [
+        ".xui-empty-state",
+        ".xui-empty-state-actions",
+        ".xui-empty-state-description",
+        ".xui-empty-state-title"
+      ],
+      "dataAttributes": [],
+      "cssVariables": [
+        "--empty-state-fg"
+      ],
+      "keyboard": [
+        "Actions are normal focusable controls."
+      ],
+      "a11yNotes": [
+        "EmptyState explains why content is absent and what to do next."
+      ],
+      "examples": [
+        {
+          "id": "basic",
+          "path": "docs/components/examples/empty-state/basic.tsx"
+        }
+      ],
+      "related": [
+        "alert",
+        "progress",
+        "spinner",
+        "toast"
+      ],
+      "docs": "/components/empty-state/"
+    },
+    {
+      "name": "Progress",
+      "slug": "progress",
+      "category": "feedback",
+      "package": "@xui/react",
+      "importPath": "@xui/react/progress",
+      "imports": [
+        "@xui/react",
+        "@xui/react/progress"
+      ],
+      "stability": "stable",
+      "since": "1.0.0-rc.0",
+      "summary": "Determinate or indeterminate progress indicator.",
+      "parts": [
+        {
+          "name": "Progress",
+          "propsType": "ProgressProps",
+          "element": "progress",
+          "props": [
+            {
+              "name": "value",
+              "type": "number",
+              "optional": true
+            },
+            {
+              "name": "max",
+              "type": "number",
+              "optional": true,
+              "default": "100"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "optional": true
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "value",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "optional": true,
+          "default": "100"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "variants": [],
+      "sizes": [],
+      "classes": [
+        ".xui-progress"
+      ],
+      "dataAttributes": [
+        "data-state"
+      ],
+      "cssVariables": [
+        "--progress-bar",
+        "--progress-track"
+      ],
+      "keyboard": [
+        "Progress is not focusable."
+      ],
+      "a11yNotes": [
+        "Omit value for indeterminate progress; provide label for its accessible name."
+      ],
+      "examples": [
+        {
+          "id": "basic",
+          "path": "docs/components/examples/progress/basic.tsx"
+        }
+      ],
+      "related": [
+        "alert",
+        "skeleton",
+        "spinner",
+        "toast"
+      ],
+      "docs": "/components/progress/"
+    },
+    {
+      "name": "Skeleton",
+      "slug": "skeleton",
+      "category": "feedback",
+      "package": "@xui/react",
+      "importPath": "@xui/react/skeleton",
+      "imports": [
+        "@xui/react",
+        "@xui/react/skeleton"
+      ],
+      "stability": "stable",
+      "since": "1.0.0-rc.0",
+      "summary": "Placeholder shape for content that is still loading.",
+      "parts": [
+        {
+          "name": "Skeleton",
+          "propsType": "SkeletonProps",
+          "element": "div",
+          "props": [
+            {
+              "name": "shape",
+              "type": "'text' | 'rect' | 'circle'",
+              "optional": true,
+              "default": "text"
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "shape",
+          "type": "'text' | 'rect' | 'circle'",
+          "optional": true,
+          "default": "text"
+        }
+      ],
+      "variants": [],
+      "sizes": [],
+      "classes": [
+        ".xui-skeleton"
+      ],
+      "dataAttributes": [
+        "data-shape"
+      ],
+      "cssVariables": [
+        "--skeleton-bg"
+      ],
+      "keyboard": [
+        "Skeleton is hidden from assistive technology."
+      ],
+      "a11yNotes": [
+        "Skeletons are aria-hidden; announce loading with a separate status."
+      ],
+      "examples": [
+        {
+          "id": "basic",
+          "path": "docs/components/examples/skeleton/basic.tsx"
+        }
+      ],
+      "related": [
+        "alert",
+        "progress",
+        "spinner",
+        "toast"
+      ],
+      "docs": "/components/skeleton/"
+    },
+    {
+      "name": "Spinner",
+      "slug": "spinner",
+      "category": "feedback",
+      "package": "@xui/react",
+      "importPath": "@xui/react/spinner",
+      "imports": [
+        "@xui/react",
+        "@xui/react/spinner"
+      ],
+      "stability": "stable",
+      "since": "1.0.0-rc.0",
+      "summary": "Compact loading indicator with an accessible label.",
+      "parts": [
+        {
+          "name": "Spinner",
+          "propsType": "SpinnerProps",
+          "element": "span",
+          "props": [
+            {
+              "name": "size",
+              "type": "'sm' | 'md' | 'lg'",
+              "optional": true,
+              "default": "md"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "optional": true
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "size",
+          "type": "'sm' | 'md' | 'lg'",
+          "optional": true,
+          "default": "md"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "variants": [],
+      "sizes": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "classes": [
+        ".xui-spinner",
+        ".xui-spinner-indicator"
+      ],
+      "dataAttributes": [
+        "data-size"
+      ],
+      "cssVariables": [
+        "--spinner-fg"
+      ],
+      "keyboard": [
+        "Spinner is not focusable."
+      ],
+      "a11yNotes": [
+        "Spinner announces a status through its label."
+      ],
+      "examples": [
+        {
+          "id": "basic",
+          "path": "docs/components/examples/spinner/basic.tsx"
+        }
+      ],
+      "related": [
+        "alert",
+        "progress",
+        "skeleton",
+        "toast"
+      ],
+      "docs": "/components/spinner/"
+    },
+    {
+      "name": "Toast",
+      "slug": "toast",
+      "category": "feedback",
+      "package": "@xui/react",
+      "importPath": "@xui/react/toast",
+      "imports": [
+        "@xui/react",
+        "@xui/react/toast"
+      ],
+      "stability": "stable",
+      "since": "1.0.0-rc.0",
+      "summary": "Transient notification queue owned by Toast.Provider.",
+      "parts": [
+        {
+          "name": "Toast.Provider",
+          "propsType": "ToastProviderProps",
+          "element": "div",
+          "props": [
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "optional": true
+            },
+            {
+              "name": "duration",
+              "type": "number",
+              "optional": true
+            },
+            {
+              "name": "max",
+              "type": "number",
+              "optional": true
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "name": "Toast.Viewport",
+          "propsType": "ToastViewportProps",
+          "element": "div",
+          "props": [
+            {
+              "name": "container",
+              "type": "Element | DocumentFragment | null",
+              "optional": true
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "container",
+          "type": "Element | DocumentFragment | null",
+          "optional": true
+        }
+      ],
+      "variants": [],
+      "sizes": [],
+      "classes": [
+        ".xui-toast",
+        ".xui-toast-close",
+        ".xui-toast-content",
+        ".xui-toast-description",
+        ".xui-toast-title",
+        ".xui-toast-viewport"
+      ],
+      "dataAttributes": [
+        "data-state",
+        "data-tone"
+      ],
+      "cssVariables": [
+        "--toast-bg",
+        "--toast-border"
+      ],
+      "keyboard": [
+        "Toast content is announced; focus does not move into a toast."
+      ],
+      "a11yNotes": [
+        "Use useToast to show notifications. The application owns where the provider sits."
+      ],
+      "examples": [
+        {
+          "id": "basic",
+          "path": "docs/components/examples/toast/basic.tsx"
+        }
+      ],
+      "related": [
+        "alert",
+        "progress",
+        "skeleton",
+        "spinner"
+      ],
+      "docs": "/components/toast/"
+    },
+    {
+      "name": "Avatar",
+      "slug": "avatar",
+      "category": "display",
+      "package": "@xui/react",
+      "importPath": "@xui/react/avatar",
+      "imports": [
+        "@xui/react",
+        "@xui/react/avatar"
+      ],
+      "stability": "stable",
+      "since": "1.0.0-rc.0",
+      "summary": "User image with initials fallback, three sizes, and two shapes.",
+      "parts": [
+        {
+          "name": "Avatar",
+          "propsType": "AvatarProps",
+          "element": "div",
+          "props": [
+            {
+              "name": "src",
+              "type": "string",
+              "optional": true
+            },
+            {
+              "name": "alt",
+              "type": "string",
+              "optional": true
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "optional": true
+            },
+            {
+              "name": "size",
+              "type": "'sm' | 'md' | 'lg'",
+              "optional": true,
+              "default": "md"
+            },
+            {
+              "name": "shape",
+              "type": "'circle' | 'square'",
+              "optional": true,
+              "default": "circle"
+            },
+            {
+              "name": "onError",
+              "type": "ReactEventHandler<HTMLImageElement>",
+              "optional": true
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "src",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "alt",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "size",
+          "type": "'sm' | 'md' | 'lg'",
+          "optional": true,
+          "default": "md"
+        },
+        {
+          "name": "shape",
+          "type": "'circle' | 'square'",
+          "optional": true,
+          "default": "circle"
+        },
+        {
+          "name": "onError",
+          "type": "ReactEventHandler<HTMLImageElement>",
+          "optional": true
+        }
+      ],
+      "variants": [],
+      "sizes": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "classes": [
+        ".xui-avatar",
+        ".xui-avatar-fallback",
+        ".xui-avatar-image"
+      ],
+      "dataAttributes": [
+        "data-shape",
+        "data-size"
+      ],
+      "cssVariables": [
+        "--avatar-bg",
+        "--avatar-fg"
+      ],
+      "keyboard": [
+        "Avatar is not focusable."
+      ],
+      "a11yNotes": [
+        "Provide alt with the image and name for the initials fallback."
+      ],
+      "examples": [
+        {
+          "id": "basic",
+          "path": "docs/components/examples/avatar/basic.tsx"
+        }
+      ],
+      "related": [
+        "badge",
+        "card",
+        "kbd",
+        "separator"
+      ],
+      "docs": "/components/avatar/"
+    },
+    {
+      "name": "Badge",
+      "slug": "badge",
+      "category": "display",
+      "package": "@xui/react",
+      "importPath": "@xui/react/badge",
+      "imports": [
+        "@xui/react",
+        "@xui/react/badge"
+      ],
+      "stability": "stable",
+      "since": "1.0.0-rc.0",
+      "summary": "Compact status label with five tones.",
+      "parts": [
+        {
+          "name": "Badge",
+          "propsType": "BadgeProps",
+          "element": "span",
+          "props": [
+            {
+              "name": "tone",
+              "type": "'neutral' | 'primary' | 'success' | 'warning' | 'danger'",
+              "optional": true,
+              "default": "neutral"
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "tone",
+          "type": "'neutral' | 'primary' | 'success' | 'warning' | 'danger'",
+          "optional": true,
+          "default": "neutral"
+        }
+      ],
+      "variants": [],
+      "sizes": [],
+      "classes": [
+        ".xui-badge"
+      ],
+      "dataAttributes": [
+        "data-tone"
+      ],
+      "cssVariables": [
+        "--badge-bg",
+        "--badge-border",
+        "--badge-fg"
+      ],
+      "keyboard": [
+        "Badge is not focusable."
+      ],
+      "a11yNotes": [
+        "Badge is static text and does not imply interactivity."
+      ],
+      "examples": [
+        {
+          "id": "basic",
+          "path": "docs/components/examples/badge/basic.tsx"
+        }
+      ],
+      "related": [
+        "avatar",
+        "card",
+        "kbd",
+        "separator"
+      ],
+      "docs": "/components/badge/"
+    },
+    {
+      "name": "Card",
+      "slug": "card",
+      "category": "display",
+      "package": "@xui/react",
+      "importPath": "@xui/react/card",
+      "imports": [
+        "@xui/react",
+        "@xui/react/card"
+      ],
+      "stability": "stable",
+      "since": "1.0.0-rc.0",
+      "summary": "Surface composition with header, title, description, content, and footer.",
+      "parts": [
+        {
+          "name": "Card.Root",
+          "propsType": "CardRootProps",
+          "element": "div",
+          "props": []
+        },
+        {
+          "name": "Card.Header",
+          "propsType": "CardHeaderProps",
+          "element": "div",
+          "props": []
+        },
+        {
+          "name": "Card.Title",
+          "propsType": "CardTitleProps",
+          "element": "h3",
+          "props": []
+        },
+        {
+          "name": "Card.Description",
+          "propsType": "CardDescriptionProps",
+          "element": "p",
+          "props": []
+        },
+        {
+          "name": "Card.Content",
+          "propsType": "CardContentProps",
+          "element": "div",
+          "props": []
+        },
+        {
+          "name": "Card.Footer",
+          "propsType": "CardFooterProps",
+          "element": "div",
+          "props": []
+        }
+      ],
+      "props": [],
+      "variants": [],
+      "sizes": [],
+      "classes": [
+        ".xui-card",
+        ".xui-card-content",
+        ".xui-card-description",
+        ".xui-card-footer",
+        ".xui-card-header",
+        ".xui-card-title"
+      ],
+      "dataAttributes": [],
+      "cssVariables": [
+        "--card-bg",
+        "--card-border"
+      ],
+      "keyboard": [
+        "Card is a container; focus behavior comes from its contents."
+      ],
+      "a11yNotes": [
+        "Card is a surface primitive, not a clickable component."
+      ],
+      "examples": [
+        {
+          "id": "basic",
+          "path": "docs/components/examples/card/basic.tsx"
+        }
+      ],
+      "related": [
+        "avatar",
+        "badge",
+        "kbd",
+        "separator"
+      ],
+      "docs": "/components/card/"
+    },
+    {
+      "name": "DescriptionList",
+      "slug": "description-list",
+      "category": "display",
+      "package": "@xui/react",
+      "importPath": "@xui/react/description-list",
+      "imports": [
+        "@xui/react",
+        "@xui/react/description-list"
+      ],
+      "stability": "stable",
+      "since": "1.0.0-rc.0",
+      "summary": "Semantic term and description pairs.",
+      "parts": [
+        {
+          "name": "DescriptionList.Root",
+          "propsType": "DescriptionListRootProps",
+          "element": "dl",
+          "props": []
+        },
+        {
+          "name": "DescriptionList.Term",
+          "propsType": "DescriptionListTermProps",
+          "element": "dt",
+          "props": []
+        },
+        {
+          "name": "DescriptionList.Description",
+          "propsType": "DescriptionListDescriptionProps",
+          "element": "dd",
+          "props": []
+        }
+      ],
+      "props": [],
+      "variants": [],
+      "sizes": [],
+      "classes": [
+        ".xui-description-list",
+        ".xui-description-list-description",
+        ".xui-description-list-term"
+      ],
+      "dataAttributes": [],
+      "cssVariables": [
+        "--description-list-term-fg"
+      ],
+      "keyboard": [
+        "DescriptionList is not focusable."
+      ],
+      "a11yNotes": [
+        "Use it for read-only key/value summaries, not form inputs."
+      ],
+      "examples": [
+        {
+          "id": "basic",
+          "path": "docs/components/examples/description-list/basic.tsx"
+        }
+      ],
+      "related": [
+        "avatar",
+        "badge",
+        "card",
+        "kbd"
+      ],
+      "docs": "/components/description-list/"
+    },
+    {
+      "name": "Kbd",
+      "slug": "kbd",
+      "category": "display",
+      "package": "@xui/react",
+      "importPath": "@xui/react/kbd",
+      "imports": [
+        "@xui/react",
+        "@xui/react/kbd"
+      ],
+      "stability": "stable",
+      "since": "1.0.0-rc.0",
+      "summary": "Keyboard key label with monospace styling.",
+      "parts": [
+        {
+          "name": "Kbd",
+          "propsType": "KbdProps",
+          "element": "kbd",
+          "props": []
+        }
+      ],
+      "props": [],
+      "variants": [],
+      "sizes": [],
+      "classes": [
+        ".xui-kbd"
+      ],
+      "dataAttributes": [],
+      "cssVariables": [
+        "--kbd-bg",
+        "--kbd-border"
+      ],
+      "keyboard": [
+        "Kbd is not focusable."
+      ],
+      "a11yNotes": [
+        "Kbd is explanatory text, not a shortcut handler."
+      ],
+      "examples": [
+        {
+          "id": "basic",
+          "path": "docs/components/examples/kbd/basic.tsx"
+        }
+      ],
+      "related": [
+        "avatar",
+        "badge",
+        "card",
+        "separator"
+      ],
+      "docs": "/components/kbd/"
+    },
+    {
+      "name": "Separator",
+      "slug": "separator",
+      "category": "display",
+      "package": "@xui/react",
+      "importPath": "@xui/react/separator",
+      "imports": [
+        "@xui/react",
+        "@xui/react/separator"
+      ],
+      "stability": "stable",
+      "since": "1.0.0-rc.0",
+      "summary": "Horizontal or vertical rule with optional decorative semantics.",
+      "parts": [
+        {
+          "name": "Separator",
+          "propsType": "SeparatorProps",
+          "element": "hr",
+          "props": [
+            {
+              "name": "orientation",
+              "type": "'horizontal' | 'vertical'",
+              "optional": true,
+              "default": "horizontal"
+            },
+            {
+              "name": "decorative",
+              "type": "boolean",
+              "optional": true,
+              "default": "false"
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "orientation",
+          "type": "'horizontal' | 'vertical'",
+          "optional": true,
+          "default": "horizontal"
+        },
+        {
+          "name": "decorative",
+          "type": "boolean",
+          "optional": true,
+          "default": "false"
+        }
+      ],
+      "variants": [],
+      "sizes": [],
+      "classes": [
+        ".xui-separator",
+        ".xui-separator-horizontal",
+        ".xui-separator-vertical"
+      ],
+      "dataAttributes": [
+        "data-orientation"
+      ],
+      "cssVariables": [
+        "--separator-color"
+      ],
+      "keyboard": [
+        "Separator is not focusable."
+      ],
+      "a11yNotes": [
+        "Set decorative when the rule carries no semantic separation."
+      ],
+      "examples": [
+        {
+          "id": "basic",
+          "path": "docs/components/examples/separator/basic.tsx"
+        }
+      ],
+      "related": [
+        "avatar",
+        "badge",
+        "card",
+        "kbd"
+      ],
+      "docs": "/components/separator/"
+    },
+    {
+      "name": "Panel",
+      "slug": "panel",
+      "category": "desktop",
+      "package": "@xui/react",
+      "importPath": "@xui/react/panel",
+      "imports": [
+        "@xui/react",
+        "@xui/react/panel"
+      ],
+      "stability": "stable",
+      "since": "1.0.0-rc.0",
+      "summary": "Dense surface with an optional header and a scrolling body.",
+      "parts": [
+        {
+          "name": "Panel.Root",
+          "propsType": "PanelRootProps",
+          "element": "div",
+          "props": []
+        },
+        {
+          "name": "Panel.Header",
+          "propsType": "PanelHeaderProps",
+          "element": "div",
+          "props": []
+        },
+        {
+          "name": "Panel.Body",
+          "propsType": "PanelBodyProps",
+          "element": "div",
+          "props": []
+        }
+      ],
+      "props": [],
+      "variants": [],
+      "sizes": [],
+      "classes": [
+        ".xui-panel",
+        ".xui-panel-body",
+        ".xui-panel-header"
+      ],
+      "dataAttributes": [],
+      "cssVariables": [
+        "--panel-bg",
+        "--panel-border",
+        "--panel-header-bg"
+      ],
+      "keyboard": [
+        "Panel is a container; focus follows its contents."
+      ],
+      "a11yNotes": [
+        "Panel.Body owns its scroll region. Do not wrap it in another scroll container."
+      ],
+      "examples": [
+        {
+          "id": "basic",
+          "path": "docs/components/examples/panel/basic.tsx"
+        }
+      ],
+      "related": [
+        "resizable",
+        "toolbar"
+      ],
+      "docs": "/components/panel/"
+    },
+    {
+      "name": "Resizable",
+      "slug": "resizable",
+      "category": "desktop",
+      "package": "@xui/react",
+      "importPath": "@xui/react/resizable",
+      "imports": [
+        "@xui/react",
+        "@xui/react/resizable"
+      ],
+      "stability": "stable",
+      "since": "1.0.0-rc.0",
+      "summary": "Split layout with explicit percentage or pixel panel sizes.",
+      "parts": [
+        {
+          "name": "Resizable.Root",
+          "propsType": "ResizableRootProps",
+          "element": "div",
+          "props": [
+            {
+              "name": "orientation",
+              "type": "ResizableOrientation",
+              "optional": true
+            },
+            {
+              "name": "initialLayout",
+              "type": "Readonly<Record<string, `${number}%`>>",
+              "optional": true
+            },
+            {
+              "name": "onLayoutChange",
+              "type": "((layout: ResizableLayout) => void)",
+              "optional": true
+            },
+            {
+              "name": "onLayoutCommit",
+              "type": "((layout: ResizableLayout, detail: { isUserInteraction: boolean; }) => void)",
+              "optional": true
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "name": "Resizable.Panel",
+          "propsType": "ResizablePanelProps",
+          "element": "div",
+          "props": [
+            {
+              "name": "id",
+              "type": "string",
+              "optional": false
+            },
+            {
+              "name": "initialSize",
+              "type": "`${number}%` | `${number}px` | `${number}rem`",
+              "optional": true
+            },
+            {
+              "name": "minimum",
+              "type": "`${number}%` | `${number}px` | `${number}rem`",
+              "optional": true
+            },
+            {
+              "name": "maximum",
+              "type": "`${number}%` | `${number}px` | `${number}rem`",
+              "optional": true
+            },
+            {
+              "name": "allowCollapse",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "collapsed",
+              "type": "`${number}%` | `${number}px` | `${number}rem`",
+              "optional": true
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "name": "Resizable.Handle",
+          "propsType": "ResizableHandleProps",
+          "element": "div",
+          "props": [
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "optional": true
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "orientation",
+          "type": "ResizableOrientation",
+          "optional": true
+        },
+        {
+          "name": "initialLayout",
+          "type": "Readonly<Record<string, `${number}%`>>",
+          "optional": true
+        },
+        {
+          "name": "onLayoutChange",
+          "type": "((layout: ResizableLayout) => void)",
+          "optional": true
+        },
+        {
+          "name": "onLayoutCommit",
+          "type": "((layout: ResizableLayout, detail: { isUserInteraction: boolean; }) => void)",
+          "optional": true
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "initialSize",
+          "type": "`${number}%` | `${number}px` | `${number}rem`",
+          "optional": true
+        },
+        {
+          "name": "minimum",
+          "type": "`${number}%` | `${number}px` | `${number}rem`",
+          "optional": true
+        },
+        {
+          "name": "maximum",
+          "type": "`${number}%` | `${number}px` | `${number}rem`",
+          "optional": true
+        },
+        {
+          "name": "allowCollapse",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "collapsed",
+          "type": "`${number}%` | `${number}px` | `${number}rem`",
+          "optional": true
+        }
+      ],
+      "variants": [],
+      "sizes": [],
+      "classes": [
+        ".xui-resizable-handle",
+        ".xui-resizable-panel",
+        ".xui-resizable-root"
+      ],
+      "dataAttributes": [
+        "data-disabled",
+        "data-orientation"
+      ],
+      "cssVariables": [
+        "--resizable-handle-active-bg",
+        "--resizable-handle-bg"
+      ],
+      "keyboard": [
+        "Arrow keys resize a focused handle; Home and End move to the limit."
+      ],
+      "a11yNotes": [
+        "Sizes accept explicit units only: %, px, or rem."
+      ],
+      "examples": [
+        {
+          "id": "basic",
+          "path": "docs/components/examples/resizable/basic.tsx"
+        }
+      ],
+      "related": [
+        "panel",
+        "toolbar"
+      ],
+      "docs": "/components/resizable/"
+    },
+    {
+      "name": "Toolbar",
+      "slug": "toolbar",
+      "category": "desktop",
+      "package": "@xui/react",
+      "importPath": "@xui/react/toolbar",
+      "imports": [
+        "@xui/react",
+        "@xui/react/toolbar"
+      ],
+      "stability": "stable",
+      "since": "1.0.0-rc.0",
+      "summary": "Roving-focus toolbar for desktop action groups.",
+      "parts": [
+        {
+          "name": "Toolbar.Root",
+          "propsType": "ToolbarRootProps",
+          "element": "div",
+          "props": [
+            {
+              "name": "aria-label",
+              "type": "string",
+              "optional": false
+            },
+            {
+              "name": "orientation",
+              "type": "ToolbarOrientation",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "name": "Toolbar.Item",
+          "propsType": "ToolbarItemProps",
+          "element": "button",
+          "props": []
+        },
+        {
+          "name": "Toolbar.Link",
+          "propsType": "ToolbarLinkProps",
+          "element": "a",
+          "props": [
+            {
+              "name": "render",
+              "type": "ReactElement<Record<string, unknown>>",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "name": "Toolbar.Separator",
+          "propsType": "ToolbarSeparatorProps",
+          "element": "div",
+          "props": [
+            {
+              "name": "orientation",
+              "type": "ToolbarOrientation",
+              "optional": true
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "aria-label",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "orientation",
+          "type": "ToolbarOrientation",
+          "optional": true
+        },
+        {
+          "name": "render",
+          "type": "ReactElement<Record<string, unknown>>",
+          "optional": true
+        }
+      ],
+      "variants": [],
+      "sizes": [],
+      "classes": [
+        ".xui-toolbar",
+        ".xui-toolbar-item",
+        ".xui-toolbar-link",
+        ".xui-toolbar-separator"
+      ],
+      "dataAttributes": [
+        "data-orientation"
+      ],
+      "cssVariables": [
+        "--toolbar-bg",
+        "--toolbar-border"
+      ],
+      "keyboard": [
+        "Arrow keys move a roving tab stop; Home and End jump to the ends."
+      ],
+      "a11yNotes": [
+        "Toolbar.Root requires an aria-label."
+      ],
+      "examples": [
+        {
+          "id": "basic",
+          "path": "docs/components/examples/toolbar/basic.tsx"
+        }
+      ],
+      "related": [
+        "panel",
+        "resizable"
+      ],
+      "docs": "/components/toolbar/"
+    },
+    {
+      "name": "Table",
+      "slug": "table",
+      "category": "data",
+      "package": "@xui/react",
+      "importPath": "@xui/react/table",
+      "imports": [
+        "@xui/react",
+        "@xui/react/table"
+      ],
+      "stability": "stable",
+      "since": "1.0.0-rc.0",
+      "summary": "Semantic HTML table with caption, sections, and row headers.",
+      "parts": [
+        {
+          "name": "Table.Root",
+          "propsType": "TableRootProps",
+          "element": "table",
+          "props": []
+        },
+        {
+          "name": "Table.Header",
+          "propsType": "TableHeaderProps",
+          "element": "thead",
+          "props": []
+        },
+        {
+          "name": "Table.Body",
+          "propsType": "TableBodyProps",
+          "element": "tbody",
+          "props": []
+        },
+        {
+          "name": "Table.Footer",
+          "propsType": "TableFooterProps",
+          "element": "tfoot",
+          "props": []
+        },
+        {
+          "name": "Table.Row",
+          "propsType": "TableRowProps",
+          "element": "tr",
+          "props": []
+        },
+        {
+          "name": "Table.Head",
+          "propsType": "TableHeadProps",
+          "element": "th",
+          "props": []
+        },
+        {
+          "name": "Table.Cell",
+          "propsType": "TableCellProps",
+          "element": "td",
+          "props": []
+        },
+        {
+          "name": "Table.Caption",
+          "propsType": "TableCaptionProps",
+          "element": "caption",
+          "props": []
+        }
+      ],
+      "props": [],
+      "variants": [],
+      "sizes": [],
+      "classes": [
+        ".xui-table",
+        ".xui-table-body",
+        ".xui-table-caption",
+        ".xui-table-cell",
+        ".xui-table-footer",
+        ".xui-table-head",
+        ".xui-table-header",
+        ".xui-table-row"
+      ],
+      "dataAttributes": [],
+      "cssVariables": [
+        "--table-header-bg",
+        "--table-row-hover-bg"
+      ],
+      "keyboard": [
+        "Native table navigation; interactive cells keep their own focus behavior."
+      ],
+      "a11yNotes": [
+        "Table is a semantic, non-virtualized HTML table. DataGrid is a separate package for large interactive datasets."
+      ],
+      "examples": [
+        {
+          "id": "basic",
+          "path": "docs/components/examples/table/basic.tsx"
+        }
+      ],
+      "related": [],
+      "docs": "/components/table/"
+    },
+    {
+      "name": "VisuallyHidden",
+      "slug": "visually-hidden",
+      "category": "utility",
+      "package": "@xui/react",
+      "importPath": "@xui/react/visually-hidden",
+      "imports": [
+        "@xui/react",
+        "@xui/react/visually-hidden"
+      ],
+      "stability": "stable",
+      "since": "1.0.0-rc.0",
+      "summary": "Hides content visually while keeping it available to assistive technology.",
+      "parts": [
+        {
+          "name": "VisuallyHidden",
+          "propsType": "VisuallyHiddenProps",
+          "element": "span",
+          "props": []
+        }
+      ],
+      "props": [],
+      "variants": [],
+      "sizes": [],
+      "classes": [
+        ".xui-visually-hidden"
+      ],
+      "dataAttributes": [],
+      "cssVariables": [],
+      "keyboard": [
+        "Visually hidden content is not focusable unless it contains focusable elements."
+      ],
+      "a11yNotes": [
+        "Use it for screen-reader-only labels; never use it to hide content from everyone."
+      ],
+      "examples": [
+        {
+          "id": "basic",
+          "path": "docs/components/examples/visually-hidden/basic.tsx"
+        }
+      ],
+      "related": [],
+      "docs": "/components/visually-hidden/"
+    },
+    {
+      "name": "DataGrid",
+      "slug": "data-grid",
+      "category": "data-grid",
+      "package": "@xui/data-grid",
+      "importPath": "@xui/data-grid",
+      "imports": [
+        "@xui/data-grid"
+      ],
+      "stability": "beta",
+      "since": "0.1.0",
+      "summary": "Virtualized data grid with stable row identity, controlled state, and app-owned realtime stores.",
+      "parts": [
+        {
+          "name": "DataGrid",
+          "propsType": "DataGridProps",
+          "element": "div",
+          "props": [
+            {
+              "name": "rows",
+              "type": "readonly T[]",
+              "optional": false
+            },
+            {
+              "name": "columns",
+              "type": "readonly DataGridColumn<T>[]",
+              "optional": false
+            },
+            {
+              "name": "getRowId",
+              "type": "(row: T) => DataGridRowId",
+              "optional": false
+            },
+            {
+              "name": "rowHeight",
+              "type": "number",
+              "optional": true,
+              "default": "32"
+            },
+            {
+              "name": "overscan",
+              "type": "number",
+              "optional": true
+            },
+            {
+              "name": "height",
+              "type": "number | string",
+              "optional": true
+            },
+            {
+              "name": "selectionMode",
+              "type": "'none' | 'single' | 'multiple'",
+              "optional": true,
+              "default": "none"
+            },
+            {
+              "name": "manualSorting",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "state",
+              "type": "Partial<DataGridState>",
+              "optional": true
+            },
+            {
+              "name": "defaultState",
+              "type": "Partial<DataGridState>",
+              "optional": true
+            },
+            {
+              "name": "onStateChange",
+              "type": "((state: DataGridState) => void)",
+              "optional": true
+            },
+            {
+              "name": "onRowActivate",
+              "type": "((row: T) => void)",
+              "optional": true
+            },
+            {
+              "name": "realtime",
+              "type": "DataGridRealtimeOptions",
+              "optional": true
+            },
+            {
+              "name": "active",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "emptyMessage",
+              "type": "ReactNode",
+              "optional": true
+            },
+            {
+              "name": "getRowLabel",
+              "type": "((row: T) => string)",
+              "optional": true
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true
+            },
+            {
+              "name": "style",
+              "type": "CSSProperties",
+              "optional": true
+            },
+            {
+              "name": "id",
+              "type": "string",
+              "optional": true
+            },
+            {
+              "name": "aria-label",
+              "type": "string",
+              "optional": true
+            },
+            {
+              "name": "aria-labelledby",
+              "type": "string",
+              "optional": true
+            },
+            {
+              "name": "aria-describedby",
+              "type": "string",
+              "optional": true
+            },
+            {
+              "name": "data-testid",
+              "type": "string",
+              "optional": true
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "rows",
+          "type": "readonly T[]",
+          "optional": false
+        },
+        {
+          "name": "columns",
+          "type": "readonly DataGridColumn<T>[]",
+          "optional": false
+        },
+        {
+          "name": "getRowId",
+          "type": "(row: T) => DataGridRowId",
+          "optional": false
+        },
+        {
+          "name": "rowHeight",
+          "type": "number",
+          "optional": true,
+          "default": "32"
+        },
+        {
+          "name": "overscan",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "height",
+          "type": "number | string",
+          "optional": true
+        },
+        {
+          "name": "selectionMode",
+          "type": "'none' | 'single' | 'multiple'",
+          "optional": true,
+          "default": "none"
+        },
+        {
+          "name": "manualSorting",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "state",
+          "type": "Partial<DataGridState>",
+          "optional": true
+        },
+        {
+          "name": "defaultState",
+          "type": "Partial<DataGridState>",
+          "optional": true
+        },
+        {
+          "name": "onStateChange",
+          "type": "((state: DataGridState) => void)",
+          "optional": true
+        },
+        {
+          "name": "onRowActivate",
+          "type": "((row: T) => void)",
+          "optional": true
+        },
+        {
+          "name": "realtime",
+          "type": "DataGridRealtimeOptions",
+          "optional": true
+        },
+        {
+          "name": "active",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "emptyMessage",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "getRowLabel",
+          "type": "((row: T) => string)",
+          "optional": true
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "optional": true
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "aria-labelledby",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "aria-describedby",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "data-testid",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "variants": [],
+      "sizes": [],
+      "classes": [
+        ".xui-data-grid",
+        ".xui-data-grid-body",
+        ".xui-data-grid-cell",
+        ".xui-data-grid-empty",
+        ".xui-data-grid-header",
+        ".xui-data-grid-header-cell",
+        ".xui-data-grid-header-label",
+        ".xui-data-grid-resize-handle",
+        ".xui-data-grid-row",
+        ".xui-data-grid-sort",
+        ".xui-data-grid-sort-indicator",
+        ".xui-data-grid-sort-label",
+        ".xui-data-grid-viewport"
+      ],
+      "dataAttributes": [
+        "data-align",
+        "data-column-id",
+        "data-focused",
+        "data-grid",
+        "data-no-row-select",
+        "data-pinned",
+        "data-row-id",
+        "data-row-index",
+        "data-row-parity",
+        "data-selected",
+        "data-selection-mode"
+      ],
+      "cssVariables": [
+        "--data-grid-bg",
+        "--data-grid-border",
+        "--data-grid-current-row-bg",
+        "--data-grid-fg",
+        "--data-grid-focus-ring",
+        "--data-grid-header-bg",
+        "--data-grid-header-height",
+        "--data-grid-muted-fg",
+        "--data-grid-row-alt-bg",
+        "--data-grid-row-bg",
+        "--data-grid-selected-bg"
+      ],
+      "keyboard": [
+        "Arrow keys move one cell; Home and End move within a row; Space toggles row selection."
+      ],
+      "a11yNotes": [
+        "Row identity always comes from getRowId. Fixed row height is required in 0.x."
+      ],
+      "examples": [
+        {
+          "id": "basic",
+          "path": "docs/components/examples/data-grid/basic.tsx"
+        },
+        {
+          "id": "controlled",
+          "path": "docs/components/examples/data-grid/controlled.tsx"
+        },
+        {
+          "id": "manual-sorting",
+          "path": "docs/components/examples/data-grid/manual-sorting.tsx"
+        },
+        {
+          "id": "realtime",
+          "path": "docs/components/examples/data-grid/realtime.tsx"
+        }
+      ],
+      "related": [
+        "table"
+      ],
+      "docs": "/components/data-grid/"
+    }
+  ]
+}
