@@ -133,6 +133,17 @@ describe('release workflow', () => {
     }
     expect(preflight).toContain('STATUS=$?')
     expect(preflight).toContain('git ls-remote --tags')
+
+    const depStart = preflight.indexOf('REACT_VERSION="$(node -p')
+    const depEnd = preflight.indexOf('if [ "${{ inputs.publish_core }}"', depStart)
+    expect(depStart).toBeGreaterThan(-1)
+    expect(depEnd).toBeGreaterThan(depStart)
+
+    const dependencyBlock = preflight.slice(depStart, depEnd)
+    expect(dependencyBlock).toContain('DEP_STATUS=$?')
+    expect(dependencyBlock).toContain('E404')
+    expect(dependencyBlock).toContain('Registry check failed')
+    expect(dependencyBlock).toContain('Publish Core first')
   })
 
   it('validates committed versions against the dist tag', () => {

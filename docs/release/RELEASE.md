@@ -149,7 +149,8 @@ PR 合并后，再次手动运行 Release workflow：`dist_tag=latest`，
    `dist_tag` 可以是 `rc` 或 `latest`，但它只影响 Core；data-grid 始终使用
    `--tag beta`。workflow 的预检会用 `npm view "@xui/react@<version>"` 校验 Core
    版本已发布，否则以 “publish Core first, then run data-grid in a separate release”
-   失败。
+   失败。只有明确的 404 才视为未发布；超时、5xx、认证或网络错误会以
+   `Registry check failed` 中止，同样不会进入发布。
 4. `dry_run` 先设为 `true`，确认版本以 `0.` 开头且 registry、tag 预检都通过。
 5. 完成 environment 审批后以 `dry_run=false` 发布到 `beta`。
 6. `tag` job 创建 `data-grid-v<version>` Release（tag 名不含 `@` 或 `/`）。

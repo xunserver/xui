@@ -136,8 +136,19 @@ jobs:
 
           if [ "${{ inputs.publish_data_grid }}" = "true" ]; then
             REACT_VERSION="$(node -p "require('./packages/react/package.json').version")"
-            if ! npm view "@xui/react@$REACT_VERSION" version >/dev/null 2>&1; then
+            set +e
+            DEP_OUTPUT="$(npm view "@xui/react@$REACT_VERSION" version 2>&1)"
+            DEP_STATUS=$?
+            set -e
+
+            if [ "$DEP_STATUS" -eq 0 ]; then
+              : # dependency exists
+            elif printf '%s' "$DEP_OUTPUT" | grep -Eqi 'E404|404 Not Found|No match found for version'; then
               echo "::error::@xui/react@$REACT_VERSION is not on npm. Publish Core first, then run data-grid in a separate release."
+              exit 1
+            else
+              echo "::error::Registry check failed for @xui/react@$REACT_VERSION (not a 404); aborting before publish."
+              echo "$DEP_OUTPUT"
               exit 1
             fi
           fi
