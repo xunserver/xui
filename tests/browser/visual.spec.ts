@@ -370,7 +370,7 @@ test('captures the Phase 6 state matrix', async ({ page }, testInfo) => {
   await openProbe(page, 'toolbar', 'trading-dark', 'compact', 'default')
   await page.mouse.move(1, 1)
   await toolbarItem.hover()
-  await capture(page, testInfo, 'toolbar--trading-dark--compact--hover', toolbar)
+  await capture(page, testInfo, 'toolbar--trading-dark--compact--hover', toolbarItem)
 
   await openProbe(page, 'toolbar', 'trading-dark', 'compact', 'default')
   await page.mouse.move(1, 1)
@@ -380,7 +380,7 @@ test('captures the Phase 6 state matrix', async ({ page }, testInfo) => {
     page,
     testInfo,
     'toolbar--trading-dark--compact--focus-visible',
-    toolbar,
+    toolbarItem,
   )
 
   await openProbe(page, 'toolbar', 'trading-dark', 'compact', 'default')
@@ -389,18 +389,20 @@ test('captures the Phase 6 state matrix', async ({ page }, testInfo) => {
   if (itemBox === null) throw new Error('missing toolbar item')
   await page.mouse.move(itemBox.x + itemBox.width / 2, itemBox.y + itemBox.height / 2)
   await page.mouse.down()
-  await capture(page, testInfo, 'toolbar--trading-dark--compact--active', toolbar)
+  await capture(page, testInfo, 'toolbar--trading-dark--compact--active', toolbarItem)
   await page.mouse.up()
 
   await openProbe(page, 'toolbar', 'trading-dark', 'compact', 'default')
   await page.mouse.move(1, 1)
-  await toolbar.locator('.xui-toolbar-item[data-disabled]').first().hover()
-  await capture(page, testInfo, 'toolbar--trading-dark--compact--disabled', toolbar)
+  const disabledItem = toolbar.locator('.xui-toolbar-item[data-disabled]').first()
+  await disabledItem.hover()
+  await capture(page, testInfo, 'toolbar--trading-dark--compact--disabled', disabledItem)
 
   await openProbe(page, 'toolbar', 'trading-dark', 'compact', 'default')
   await page.mouse.move(1, 1)
-  await toolbar.locator('.xui-toolbar-item[data-loading]').first().hover()
-  await capture(page, testInfo, 'toolbar--trading-dark--compact--loading', toolbar)
+  const loadingItem = toolbar.locator('.xui-toolbar-item[data-loading]').first()
+  await loadingItem.hover()
+  await capture(page, testInfo, 'toolbar--trading-dark--compact--loading', loadingItem)
 
   await openProbe(page, 'table', 'trading-dark', 'compact', 'default')
   await page.mouse.move(1, 1)
@@ -523,9 +525,10 @@ test('captures the Phase 7 grid and state sweep', async ({ page }, testInfo) => 
   )
   await openProbe(page, 'pagination', 'trading-dark', 'compact', 'default')
   await page.mouse.move(1, 1)
-  const pageBox = await pageLink.boundingBox()
-  if (pageBox !== null) {
-    await page.mouse.move(pageBox.x + pageBox.width / 2, pageBox.y + pageBox.height / 2)
+  const activePage = page.locator('.xui-pagination-link[data-state="active"]')
+  const activeBox = await activePage.boundingBox()
+  if (activeBox !== null) {
+    await page.mouse.move(activeBox.x + activeBox.width / 2, activeBox.y + activeBox.height / 2)
     await page.mouse.down()
     await capture(
       page,
