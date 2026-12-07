@@ -348,10 +348,10 @@ Short contracts so a later writing-plans author does not reopen earlier phases.
 7. Phase 5 now has its TDD implementation plan:
    [2026-12-06-phase-5-overlay-navigation-implementation.md](./2026-12-06-phase-5-overlay-navigation-implementation.md).
    Tabs identity is recorded in `docs/adr/NAV-001-tabs-and-disclosure-identity.md`.
-8. Phase 8 now has its hardening plan:
-   [2026-12-07-phase-8-core-hardening-plan.md](./2026-12-07-phase-8-core-hardening-plan.md).
-9. Phase 7 now has its TDD implementation plan:
-   [2026-12-06-phase-7-supporting-components-implementation.md](./2026-12-06-phase-7-supporting-components-implementation.md).
-9. Phase 6 now has its TDD implementation plan:
+8. Phase 6 now has its TDD implementation plan:
    [2026-12-06-phase-6-desktop-foundation-implementation.md](./2026-12-06-phase-6-desktop-foundation-implementation.md).
    The resize-engine decision is recorded in `docs/adr/LAYOUT-001-resizable-engine.md`.
+9. Phase 7 now has its TDD implementation plan:
+   [2026-12-06-phase-7-supporting-components-implementation.md](./2026-12-06-phase-7-supporting-components-implementation.md).
+10. Phase 8 now has its hardening plan:
+   [2026-12-07-phase-8-core-hardening-plan.md](./2026-12-07-phase-8-core-hardening-plan.md).

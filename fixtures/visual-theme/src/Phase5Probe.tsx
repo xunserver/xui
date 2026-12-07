@@ -46,7 +46,9 @@ function useProbeQuery(): ProbeQuery {
     const params = new URLSearchParams(window.location.search)
     const component = params.get('component')
     setQuery({
-      enabled: params.has('probe') || component !== null,
+      enabled:
+        params.has('probe') ||
+        (component !== null && (ALL_COMPONENTS as readonly string[]).includes(component)),
       component: component ?? 'all',
       theme: params.get('theme') ?? undefined,
       density: params.get('density') ?? undefined,
@@ -364,7 +366,7 @@ export function Phase5Probe() {
   if (query.theme !== undefined) scopeProps['data-xui-theme'] = query.theme
   if (query.density !== undefined) scopeProps['data-xui-density'] = query.density
 
-  if (query.component !== 'all' && (ALL_COMPONENTS as readonly string[]).includes(query.component)) {
+  if (query.component !== 'all') {
     return <div {...scopeProps}>{renderSection(query)}</div>
   }
 

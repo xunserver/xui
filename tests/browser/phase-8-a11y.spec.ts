@@ -83,7 +83,7 @@ test.describe('Phase 8 explicit keyboard and ARIA contracts', () => {
     const selected = page.getByRole('option', { name: 'Apple' })
     await expect(selected).toHaveAttribute('aria-selected', 'true')
     await page.keyboard.press('Escape')
-    await expect(listbox).toBeHidden()
+    await expect(listbox).toHaveCount(0)
     await expect(trigger).toBeFocused()
   })
 

@@ -25,7 +25,7 @@
 
 - Deduplicate the four Phase 6 `vite-react` captures in `visual.spec.ts` (the main grid’s vite branch).
 - Baselines use the existing `snapshotPathTemplate: tests/visual/__screenshots__/{projectName}/{arg}{ext}` and `expect.toHaveScreenshot`; commit PNGs.
-- Add `test:visual:regression` script; CI runs it, uploads `test-results` diff output on failure, and never runs `--update-snapshots`.
+- Add `test:visual` script; CI runs it, uploads `test-results` diff output on failure, and never runs `--update-snapshots`.
 - State coverage: default/hover/focus-visible/active/disabled/invalid/open/checked/loading across Button/Input/Checkbox/Select/Dialog/AlertDialog/Toolbar/Resizable/Table/Toast where meaningful.
 - Any baseline change in the PR is listed with before/after reasoning.
 

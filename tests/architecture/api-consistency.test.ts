@@ -91,9 +91,12 @@ describe('Phase 8 API consistency', () => {
     for (const line of styles.split('\n')) {
       const trimmed = line.trim()
       if (!trimmed.startsWith('.')) continue
-      const selectorClass = /^\.[A-Za-z0-9_-]+/.exec(trimmed)?.[0]
-      if (selectorClass !== undefined) {
-        expect(selectorClass, selectorClass).toMatch(/^\.xui-[a-z0-9-]+$/)
+      const selector = trimmed.split('{')[0] ?? ''
+      for (const part of selector.split(',')) {
+        const selectorClass = /^\.[A-Za-z0-9_-]+/.exec(part.trim())?.[0]
+        if (selectorClass !== undefined) {
+          expect(selectorClass, part.trim()).toMatch(/^\.xui-[a-z0-9-]+$/)
+        }
       }
     }
     const dataAttributes = styles.match(/\[data-[A-Za-z-]+/g) ?? []
@@ -101,15 +104,43 @@ describe('Phase 8 API consistency', () => {
       expect(attribute, attribute).toMatch(/^\[data-[a-z0-9-]+$/)
     }
     expect(styles).not.toMatch(/\bdata-(radix|floating-ui|react-resizable)/)
+
+    for (const file of publicComponentFiles()) {
+      const source = readRepoText(`packages/react/src/${file}`)
+      for (const match of source.matchAll(/className=(["'])(.*?)\1/g)) {
+        for (const token of (match[2] ?? '').split(/\s+/).filter(Boolean)) {
+          expect(token, `${file} ${token}`).toMatch(/^xui-/)
+        }
+      }
+      for (const call of source.matchAll(/joinClassNames\(([^)]*)\)/g)) {
+        for (const literal of (call[1] ?? '').matchAll(/(['"])([^'"]+)\1/g)) {
+          for (const token of (literal[2] ?? '').split(/\s+/).filter(Boolean)) {
+            if (!token.includes('$')) expect(token, `${file} ${token}`).toMatch(/^xui-/)
+          }
+        }
+      }
+    }
   })
 
-  it('keeps documented semantic callbacks and state vocabulary', () => {
+  it('keeps exact state triples, common states, and presentation props', () => {
     const publicSource = publicComponentFiles()
       .map((file) => readRepoText(`packages/react/src/${file}`))
       .join('\n')
-    for (const state of ['open', 'defaultOpen', 'onOpenChange', 'value', 'defaultValue', 'onValueChange', 'checked', 'defaultChecked', 'onCheckedChange', 'pressed', 'defaultPressed', 'onPressedChange']) {
-      expect(publicSource).toMatch(new RegExp(`\\b${state}\\b`))
+    for (const triple of [
+      ['open', 'defaultOpen', 'onOpenChange'],
+      ['value', 'defaultValue', 'onValueChange'],
+      ['checked', 'defaultChecked', 'onCheckedChange'],
+      ['pressed', 'defaultPressed', 'onPressedChange'],
+    ]) {
+      for (const name of triple) {
+        expect(publicSource, name).toMatch(new RegExp(`\\b${name}\\b`))
+      }
     }
+    for (const state of ['invalid', 'disabled', 'loading', 'orientation', 'size', 'tone']) {
+      expect(publicSource, state).toMatch(new RegExp(`\\b${state}\\??\\s*:`))
+    }
+    expect(publicSource).not.toMatch(/\bselected\??\s*:/)
+    expect(publicSource).not.toMatch(/\bisSelected\b/)
   })
 })
 

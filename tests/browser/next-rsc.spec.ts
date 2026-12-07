@@ -102,7 +102,11 @@ test('hydrates client portals and keeps engine metadata out of SSR', async ({ pa
   const engineAttributes = [...html.matchAll(/\s(data-[a-z-]+)=/g)]
     .map((match) => match[1])
     .filter((name) => /radix|floating|resizable/.test(name ?? ''))
+  expect(engineAttributes.length).toBeGreaterThan(0)
   expect(engineAttributes.every((name) => name === 'data-radix-collection-item')).toBe(true)
+  expect(html).toContain('id="radix-')
+  expect(html).toContain('pointer-events:none')
+  expect(html).toContain('position:absolute')
   expect(html).not.toContain('data-floating-ui')
   expect(html).not.toContain('data-react-resizable')
   expect(html).not.toContain('--radix-')
