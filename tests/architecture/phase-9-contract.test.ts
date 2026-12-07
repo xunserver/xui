@@ -43,7 +43,7 @@ describe('Phase 9 package contract', () => {
     }>('packages/data-grid/package.json')
 
     expect(pkg.name).toBe('@xui/data-grid')
-    expect(pkg.version).toBe('0.0.0')
+    expect(pkg.version).toBe('0.1.0')
     expect(pkg.type).toBe('module')
     expect(Object.keys(pkg.exports)).toEqual(['.', './styles.css', './package.json'])
     expect(pkg.dependencies?.['@xui/react']).toBe('workspace:*')
@@ -246,11 +246,14 @@ describe('Phase 9 benchmark and release contract', () => {
   })
 
   it('releases only the 0.x grid package through a changeset', () => {
-    const changeset = readRepoText('.changeset/phase-9-data-grid-beta.md')
-    expect(changeset).toContain('"@xui/data-grid": minor')
-    expect(changeset).not.toContain('"@xui/react"')
-    expect(changeset).not.toContain('"@xui/theme"')
-    expect(changeset).not.toContain('"@xui/tailwind"')
+    const grid = readRepoJson<{ version: string }>('packages/data-grid/package.json')
+    expect(grid.version).toMatch(/^0\./)
+
+    const changelog = readRepoText('packages/data-grid/CHANGELOG.md')
+    expect(changelog).toContain('## 0.1.0')
+    expect(changelog).toContain('@xui/data-grid` 0.x beta')
+    expect(changelog).not.toContain('"@xui/theme"')
+    expect(changelog).not.toContain('"@xui/tailwind"')
   })
 
   it('records the engine decision and links this phase plan', () => {

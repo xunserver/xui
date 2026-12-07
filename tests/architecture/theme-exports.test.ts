@@ -17,7 +17,7 @@ describe('@xui/theme', () => {
   it('is a public CSS package with explicit theme exports', () => {
     const pkg = readRepoJson<ThemePackage>('packages/theme/package.json')
     expect(pkg.name).toBe('@xui/theme')
-    expect(pkg.version).toBe('0.0.0')
+    expect(pkg.version).toBe('1.0.0-rc.0')
     expect(pkg.private).not.toBe(true)
     expect(pkg.type).toBe('module')
     expect(pkg.sideEffects).toEqual(['**/*.css'])

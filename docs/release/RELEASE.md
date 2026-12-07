@@ -52,14 +52,21 @@ Build → Test packed artifacts 的顺序执行。
 以下事项涉及 npm 与 GitHub 账户设置，**owner must do**，本仓库的代码改动不会、
 也不能代替它们：
 
-1. **npm Trusted Publishing**：在 npm 上为四个包分别配置 Trusted Publishing，
-   publisher 选择 GitHub Actions，仓库填 `xunserver/xui`，workflow 填 `release.yml`，
-   environment 填 `npm-publish`。不要配置长期有效的 npm token。
-2. **GitHub Environment `npm-publish`**：创建该 environment，设置 required reviewers
+1. **确认 `@xui` scope 的归属与发布权限**：用 owner 的 npm 账户确认该账户（或
+   其所属 org）拥有 `@xui` scope，并且有权限首次发布 `@xui/theme`、
+   `@xui/react`、`@xui/tailwind`、`@xui/data-grid`。如果 scope 未注册、已属于其他
+   org，或账户没有发布权限，首次 `npm publish` 会直接失败；这一步必须在首次真实
+   发布前完成。
+2. **npm Trusted Publishing（首次真实发布前必须完成）**：在 npm 上为四个包分别
+   配置 Trusted Publishing，publisher 选择 GitHub Actions，仓库填
+   `xunserver/xui`，workflow 填 `release.yml`，environment 填 `npm-publish`。
+   每个包都必须在首次真实发布前配置完成，否则该包无法通过 OIDC 发布；不要配置
+   长期有效的 npm token。
+3. **GitHub Environment `npm-publish`**：创建该 environment，设置 required reviewers
    （由 owner 审批），并关闭 bypass，确保发布一定经过人工批准。
-3. **`main` 的 branch protection**：要求通过 PR 合并，要求 `verify` 检查通过，
+4. **`main` 的 branch protection**：要求通过 PR 合并，要求 `verify` 检查通过，
    禁止 force push，禁止删除分支；可选地为发布 tag 增加保护规则。
-4. **确认不需要 `NPM_TOKEN`**：Trusted Publishing 走 OIDC，仓库中不应存在任何
+5. **确认不需要 `NPM_TOKEN`**：Trusted Publishing 走 OIDC，仓库中不应存在任何
    `NPM_TOKEN` secret；如果历史遗留，先删除再发布。
 
 `tag` job 使用 GitHub 内置的 `secrets.GITHUB_TOKEN` 创建 Release，不需要额外 secret。
@@ -68,16 +75,41 @@ Build → Test packed artifacts 的顺序执行。
 
 ### 4.1 Core Version Packages PR
 
-在 RC 阶段先进入 prerelease 模式，并生成 Core 版本：
+RC 阶段需要先进入 prerelease 模式，再分两步生成 Core 版本。**不要使用
+`pnpm changeset version --ignore @xui/data-grid`**：changesets 3.0.3 在
+`.changeset/config.json` 的 `ignore` 已包含 fixtures 时会拒绝 `--ignore` 参数，
+命令会直接失败。使用下面经过验证的两步流程：
 
 ```bash
-pnpm changeset pre enter rc          # RC 阶段
-pnpm changeset version --ignore @xui/data-grid
+# 1. 先按普通（非 pre）模式消费全部待发布 changeset，四个包都推进到 0.1.0
+pnpm changeset version
+
+# 2. 进入 RC prerelease 模式，并新增一个针对 Core 三包的 major changeset
+pnpm changeset pre enter rc
+cat > .changeset/core-1-0-rc.md <<'EOF'
+---
+"@xui/react": major
+"@xui/theme": major
+"@xui/tailwind": major
+---
+
+XUI Core 1.0 release candidate: freeze the component catalog, public props and
+types, semantic tokens, documented CSS variables/classes/data states, behavior
+defaults, and keyboard contracts. DataGrid remains an independent 0.x beta.
+EOF
+
+# 3. 临时把 @xui/data-grid 加入 .changeset/config.json 的 ignore（保留四个
+#    fixture），再执行版本化；完成后必须把 ignore 恢复为原来的四个 fixture。
+pnpm changeset version
+pnpm install
 ```
 
-确认存在一个针对 `@xui/theme`、`@xui/react`、`@xui/tailwind` 的 `major`
-changeset。上面的命令会更新这三个包的 `package.json` 与 `CHANGELOG`，并跳过
-data-grid。提交结果并开 PR：
+第 1 步会消费全部已有 changeset，并把 `@xui/theme`、`@xui/react`、
+`@xui/tailwind`、`@xui/data-grid` 都推进到 `0.1.0`。第 3 步只在临时 ignore
+生效时把 Core 三包推进到 `1.0.0-rc.0`；`@xui/data-grid` 保持 `0.1.0`，其
+`@xui/react` 依赖保持 `workspace:*`。临时 ignore 是必要的：pre 模式会因内部
+依赖联动而改动 data-grid，加入 ignore 才能让 Core 与 grid 的版本线解耦。
+版本化完成后确认 `git diff .changeset/config.json` 为空，再提交结果并开 PR：
 
 ```bash
 git add .changeset packages pnpm-lock.yaml
@@ -90,8 +122,10 @@ git push
 
 PR 合并到 `main` 后，发布 workflow 只读取这些已提交版本，不再执行版本化。
 
-data-grid 使用**自己的** Version Packages PR 消费自己的 changeset；Core 的
-`--ignore @xui/data-grid` 会跳过它，避免 Core 1.0 与 grid beta 相互污染。
+data-grid 的 changeset 会在 Core Version Packages PR 的第 1 步（普通
+`changeset version`）被消费并推进到 `0.1.x`；此后如果 data-grid 还有新的
+changeset，再由它**自己的** Version Packages PR 消费，避免 Core 1.0 与 grid
+beta 相互污染。
 
 ### 4.2 试运行（dry run）
 
@@ -130,11 +164,16 @@ registry/tag。
 
 ```bash
 pnpm changeset pre exit
-pnpm changeset version --ignore @xui/data-grid
+pnpm changeset version
 git add .changeset packages pnpm-lock.yaml
 git commit -m "chore: version packages for 1.0.0"
 git push
 ```
+
+这里同样不能使用 `--ignore`，原因见 §4.1。如果 data-grid 还有待发布
+changeset 且不希望本次 Core 正式版 PR 消费它，按 §4.1 的步骤临时把
+`@xui/data-grid` 加入 `config.ignore`，版本化后立即恢复；否则它会随
+`changeset version` 一起被消费。
 
 同样要提交 `pnpm-lock.yaml`；原因见 §4.1。
 
@@ -151,8 +190,9 @@ PR 合并后，再次手动运行 Release workflow：`dist_tag=latest`，
 
 `@xui/data-grid` 与 Core 1.0 完全独立，但**必须先发布 Core**：
 
-1. 先用 data-grid 自己的 Version Packages PR 完成版本化。Core 的
-   `changeset version --ignore @xui/data-grid` 不会消费它的 changeset。
+1. 先确认 data-grid 已完成版本化。data-grid 已有的 changeset 会在 Core Version
+   Packages PR 的第 1 步（普通 `changeset version`）被消费并推进到 `0.1.x`；
+   此后新增的 changeset 由 data-grid 自己的 Version Packages PR 消费。
 2. 先按第 4 节发布 Core（`rc` 或 `1.0.0`），并在 npm 上确认
    `@xui/react@<version>` 已存在。data-grid tarball 中的 `workspace:*` 会被 pnpm
    改写成当前 workspace 的 `@xui/react` 版本，Core 未发布时不能发 data-grid。
@@ -279,9 +319,11 @@ Core 三个包在发布循环中逐个发布；中途失败时 registry 上可�
 
 ## 9. 已知注意事项与风险
 
-1. `changeset version --ignore @xui/data-grid` 只在 Version Packages PR 中执行，
-   workflow 不执行版本化。data-grid 使用自己的 Version Packages PR 消费自己的
-   changeset；不要从 Core 步骤发布 data-grid。
+1. 版本化只在 Version Packages PR 中执行，workflow 不执行版本化。RC 与正式版
+   都不能使用 `changeset version --ignore`（changesets 3.0.3 会拒绝该参数）；
+   按 §4.1 的两步流程执行，并在需要保护 data-grid 时临时使用 `config.ignore`
+   再恢复。data-grid 的后续 changeset 用它自己的 Version Packages PR 消费；
+   不要从 Core 步骤发布 data-grid。
 2. Phase 8（PR #25）已合并，`pnpm test:visual` 已通过；但视觉基线仍是发布硬前置。
    若基线缺失或被回退，该步骤会失败并阻断发布，这是预期的保护，不是 workflow 缺陷。
 3. workflow 禁止使用 `changeset publish`、`pnpm -r publish`、通配符 filter

@@ -159,6 +159,36 @@ describe('packed artifacts', () => {
       expect(gridTypes).toContain('DataGrid')
       expect(gridTypes).not.toContain('@tanstack')
 
+      const walkFiles = (directory: string): string[] =>
+        readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
+          const entryPath = path.join(directory, entry.name)
+          return entry.isDirectory() ? walkFiles(entryPath) : [entryPath]
+        })
+
+      const assertSourcesResolve = (packageRoot: string) => {
+        const mapFiles = walkFiles(path.join(packageRoot, 'dist')).filter((file) =>
+          file.endsWith('.map'),
+        )
+        expect(mapFiles.length).toBeGreaterThan(0)
+        for (const mapFile of mapFiles) {
+          const map = JSON.parse(readFileSync(mapFile, 'utf8')) as {
+            sources?: string[]
+          }
+          expect(map.sources?.length, mapFile).toBeGreaterThan(0)
+          for (const source of map.sources ?? []) {
+            const resolved = path.resolve(path.dirname(mapFile), source)
+            expect(
+              resolved.startsWith(`${packageRoot}${path.sep}`),
+              `${mapFile} escapes the package: ${source}`,
+            ).toBe(true)
+            expect(existsSync(resolved), `${mapFile} -> ${source} is missing`).toBe(true)
+          }
+        }
+      }
+
+      assertSourcesResolve(path.join(consumer, 'node_modules', '@xui/react'))
+      assertSourcesResolve(path.join(consumer, 'node_modules', '@xui/data-grid'))
+
       const result = execFileSync(
         process.execPath,
         [

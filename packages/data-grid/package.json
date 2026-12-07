@@ -1,6 +1,6 @@
 {
   "name": "@xui/data-grid",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "XUI DataGrid beta. Independent of Core 1.0 stability.",
   "license": "MIT",
   "repository": {
@@ -25,6 +25,10 @@
   },
   "files": [
     "dist",
+    "src/**/*.ts",
+    "src/**/*.tsx",
+    "!src/**/*.test.ts",
+    "!src/**/*.test.tsx",
     "README.md",
     "LICENSE"
   ],
