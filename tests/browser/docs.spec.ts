@@ -208,3 +208,23 @@ test.describe('docs site', () => {
     await expect(page.getByRole('main')).toBeVisible()
   })
 })
+
+test('Drawer form example opens, selects a Combobox option, and submits', async ({ page }) => {
+  await page.goto('/components/drawer/')
+  const example = page.getByTestId('docs-example-drawer-form-combobox')
+  await example.getByRole('button', { name: 'New order' }).click()
+  const drawer = page.getByRole('dialog', { name: 'New order' })
+  await expect(drawer).toBeVisible()
+  const input = drawer.getByLabel('Symbol')
+  await input.click()
+  const option = page.getByRole('option', { name: 'MSFT' })
+  await expect(option).toBeVisible()
+  expect(
+    await option.evaluate((element) => element.closest('[aria-hidden="true"]') === null),
+  ).toBe(true)
+  await option.click()
+  await expect(input).toHaveValue('MSFT')
+  await drawer.getByRole('button', { name: 'Review order' }).click()
+  await expect(page.getByTestId('example-drawer-form-result')).toHaveText('MSFT')
+  await expect(drawer).toBeVisible()
+})

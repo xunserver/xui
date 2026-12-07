@@ -29,7 +29,17 @@ const manifest = JSON.parse(manifestText) as {
     typeShapes: Array<{
       name: string
       declaration: string
-      fields: Array<{ name: string; type: string; required: boolean; default: string | null; description: string }>
+      fields: Array<{
+        kind: 'property' | 'method'
+        name: string
+        signature: string
+        parameters: Array<{ name: string; type: string; optional: boolean; default: string | null }>
+        returnType: string
+        type: string
+        required: boolean
+        default: string | null
+        description: string
+      }>
     }>
     variants: string[]
     sizes: string[]
@@ -259,8 +269,12 @@ describe('docs manifest', () => {
         expect(Object.keys(field).sort()).toEqual([
           'default',
           'description',
+          'kind',
           'name',
+          'parameters',
           'required',
+          'returnType',
+          'signature',
           'type',
         ])
         expect(typeof field.name).toBe('string')
@@ -272,6 +286,31 @@ describe('docs manifest', () => {
     expect(idField?.required).toBe(true)
     const widthField = columnShape?.fields.find((field) => field.name === 'width')
     expect(widthField?.required).toBe(false)
+    const handleShape = dataGrid?.typeShapes.find((shape) => shape.name === 'DataGridHandle')
+    const methods = handleShape?.fields.filter((field) => field.kind === 'method') ?? []
+    for (const method of [
+      'focusCell',
+      'scrollToRow',
+      'scrollToIndex',
+      'getVisibleRange',
+      'getState',
+      'setState',
+      'setSorting',
+      'toggleSort',
+      'setRowSelection',
+      'setColumnVisibility',
+      'setColumnPinned',
+      'setColumnOrder',
+      'setColumnSize',
+      'moveColumn',
+    ]) {
+      expect(methods.map((field) => field.name), method).toContain(method)
+    }
+    const focusCell = methods.find((method) => method.name === 'focusCell')
+    expect(focusCell?.signature).toContain('focusCell(rowId: DataGridRowId, columnId: string): void')
+    expect(focusCell?.parameters.map((parameter) => parameter.name)).toEqual(['rowId', 'columnId'])
+    expect(focusCell?.returnType).toBe('void')
+    expect(focusCell?.description).toBe('Focus the cell at a row id and column id.')
   })
 
   it('derives every importPath from real package exports', () => {

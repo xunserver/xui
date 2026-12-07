@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceHash": "sha256:88957f14ba741b0533d39dc70e6635f4e4bea6e132ca2c460b5ffa517d74137b",
+  "sourceHash": "sha256:84196d955a8d4a6f120adfddf4d085c678b449b62a839a693b019c3c778f1d58",
   "generatedBy": "scripts/docs/build.mjs",
   "releaseStage": "pre-1.0",
   "core": {
@@ -5474,7 +5474,7 @@
           "id": "form-combobox",
           "path": "docs/components/examples/drawer/form-combobox.tsx",
           "publishedPath": "docs/examples/drawer/form-combobox.tsx",
-          "source": "import { Button, Combobox, Drawer, Field } from '@xui/react'\n\nexport default function DrawerFormCombobox() {\n  return (\n    <div data-testid=\"example-drawer-form-combobox\">\n    <Drawer.Root>\n      <Drawer.Trigger>New order</Drawer.Trigger>\n      <Drawer.Content>\n        <Drawer.Header>\n          <Drawer.Title>New order</Drawer.Title>\n        </Drawer.Header>\n        <Drawer.Body>\n          <form noValidate>\n            <Field.Root required>\n              <Field.Label>Symbol</Field.Label>\n              <Combobox.Root defaultValue=\"AAPL\">\n                <Combobox.Input aria-label=\"Symbol\" />\n                <Combobox.Content>\n                  <Combobox.Item value=\"AAPL\">AAPL</Combobox.Item>\n                  <Combobox.Item value=\"MSFT\">MSFT</Combobox.Item>\n                  <Combobox.Item value=\"NVDA\">NVDA</Combobox.Item>\n                </Combobox.Content>\n              </Combobox.Root>\n              <Field.Error>Choose a symbol.</Field.Error>\n            </Field.Root>\n            <Button type=\"submit\">Review order</Button>\n          </form>\n        </Drawer.Body>\n      </Drawer.Content>\n    </Drawer.Root>\n    </div>\n  )\n}\n"
+          "source": "import { useState } from 'react'\nimport { Button, Combobox, Drawer, Field } from '@xui/react'\n\nexport default function DrawerFormCombobox() {\n  const [symbol, setSymbol] = useState('AAPL')\n  const [result, setResult] = useState('')\n  return (\n    <div data-testid=\"example-drawer-form-combobox\">\n    <Drawer.Root>\n      <Drawer.Trigger>New order</Drawer.Trigger>\n      <Drawer.Content>\n        <Drawer.Header>\n          <Drawer.Title>New order</Drawer.Title>\n        </Drawer.Header>\n        <Drawer.Body>\n          <form\n            noValidate\n            onSubmit={(event) => {\n              event.preventDefault()\n              setResult(symbol)\n            }}\n          >\n            <Field.Root required>\n              <Field.Label>Symbol</Field.Label>\n              <Combobox.Root value={symbol} onValueChange={setSymbol}>\n                <Combobox.Input aria-label=\"Symbol\" />\n                <Combobox.Content>\n                  <Combobox.Item value=\"AAPL\">AAPL</Combobox.Item>\n                  <Combobox.Item value=\"MSFT\">MSFT</Combobox.Item>\n                  <Combobox.Item value=\"NVDA\">NVDA</Combobox.Item>\n                </Combobox.Content>\n              </Combobox.Root>\n              <Field.Error>Choose a symbol.</Field.Error>\n            </Field.Root>\n            <Button type=\"submit\">Review order</Button>\n            <output data-testid=\"example-drawer-form-result\">{result}</output>\n          </form>\n        </Drawer.Body>\n      </Drawer.Content>\n    </Drawer.Root>\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -10936,77 +10936,121 @@
           "declaration": "export interface DataGridColumn<T> {\n    readonly id: string;\n    readonly header: ReactNode | ((context: DataGridHeaderContext<T>) => ReactNode);\n    readonly accessor?: ((row: T) => unknown) | undefined;\n    readonly cell?: ((context: DataGridCellContext<T>) => ReactNode) | undefined;\n    readonly sortable?: boolean | undefined;\n    readonly sortComparator?: ((a: T, b: T) => number) | undefined;\n    readonly resizable?: boolean | undefined;\n    readonly width?: number | undefined;\n    readonly minWidth?: number | undefined;\n    readonly maxWidth?: number | undefined;\n    readonly align?: 'start' | 'center' | 'end' | undefined;\n}",
           "fields": [
             {
+              "kind": "property",
               "name": "id",
+              "signature": "id: string",
+              "parameters": [],
+              "returnType": "string",
               "type": "string",
               "required": true,
               "default": null,
               "description": ""
             },
             {
+              "kind": "property",
               "name": "header",
+              "signature": "header: ReactNode | ((context: DataGridHeaderContext<T>) => ReactNode)",
+              "parameters": [],
+              "returnType": "ReactNode | ((context: DataGridHeaderContext<T>) => ReactNode)",
               "type": "ReactNode | ((context: DataGridHeaderContext<T>) => ReactNode)",
               "required": true,
               "default": null,
               "description": ""
             },
             {
+              "kind": "property",
               "name": "accessor",
+              "signature": "accessor: ((row: T) => unknown) | undefined",
+              "parameters": [],
+              "returnType": "((row: T) => unknown) | undefined",
               "type": "((row: T) => unknown) | undefined",
               "required": false,
               "default": null,
               "description": ""
             },
             {
+              "kind": "property",
               "name": "cell",
+              "signature": "cell: ((context: DataGridCellContext<T>) => ReactNode) | undefined",
+              "parameters": [],
+              "returnType": "((context: DataGridCellContext<T>) => ReactNode) | undefined",
               "type": "((context: DataGridCellContext<T>) => ReactNode) | undefined",
               "required": false,
               "default": null,
               "description": ""
             },
             {
+              "kind": "property",
               "name": "sortable",
+              "signature": "sortable: boolean | undefined",
+              "parameters": [],
+              "returnType": "boolean | undefined",
               "type": "boolean | undefined",
               "required": false,
               "default": null,
               "description": ""
             },
             {
+              "kind": "property",
               "name": "sortComparator",
+              "signature": "sortComparator: ((a: T, b: T) => number) | undefined",
+              "parameters": [],
+              "returnType": "((a: T, b: T) => number) | undefined",
               "type": "((a: T, b: T) => number) | undefined",
               "required": false,
               "default": null,
               "description": ""
             },
             {
+              "kind": "property",
               "name": "resizable",
+              "signature": "resizable: boolean | undefined",
+              "parameters": [],
+              "returnType": "boolean | undefined",
               "type": "boolean | undefined",
               "required": false,
               "default": null,
               "description": ""
             },
             {
+              "kind": "property",
               "name": "width",
+              "signature": "width: number | undefined",
+              "parameters": [],
+              "returnType": "number | undefined",
               "type": "number | undefined",
               "required": false,
               "default": null,
               "description": ""
             },
             {
+              "kind": "property",
               "name": "minWidth",
+              "signature": "minWidth: number | undefined",
+              "parameters": [],
+              "returnType": "number | undefined",
               "type": "number | undefined",
               "required": false,
               "default": null,
               "description": ""
             },
             {
+              "kind": "property",
               "name": "maxWidth",
+              "signature": "maxWidth: number | undefined",
+              "parameters": [],
+              "returnType": "number | undefined",
               "type": "number | undefined",
               "required": false,
               "default": null,
               "description": ""
             },
             {
+              "kind": "property",
               "name": "align",
+              "signature": "align: 'start' | 'center' | 'end' | undefined",
+              "parameters": [],
+              "returnType": "'start' | 'center' | 'end' | undefined",
               "type": "'start' | 'center' | 'end' | undefined",
               "required": false,
               "default": null,
@@ -11019,42 +11063,66 @@
           "declaration": "export interface DataGridState {\n    readonly sorting: readonly DataGridSort[];\n    readonly rowSelection: readonly DataGridRowId[];\n    readonly columnOrder: readonly string[];\n    readonly columnVisibility: Readonly<Record<string, boolean>>;\n    readonly columnSizing: Readonly<Record<string, number>>;\n    readonly columnPinning: DataGridColumnPinning;\n}",
           "fields": [
             {
+              "kind": "property",
               "name": "sorting",
+              "signature": "sorting: readonly DataGridSort[]",
+              "parameters": [],
+              "returnType": "readonly DataGridSort[]",
               "type": "readonly DataGridSort[]",
               "required": true,
               "default": null,
               "description": ""
             },
             {
+              "kind": "property",
               "name": "rowSelection",
+              "signature": "rowSelection: readonly DataGridRowId[]",
+              "parameters": [],
+              "returnType": "readonly DataGridRowId[]",
               "type": "readonly DataGridRowId[]",
               "required": true,
               "default": null,
               "description": ""
             },
             {
+              "kind": "property",
               "name": "columnOrder",
+              "signature": "columnOrder: readonly string[]",
+              "parameters": [],
+              "returnType": "readonly string[]",
               "type": "readonly string[]",
               "required": true,
               "default": null,
               "description": ""
             },
             {
+              "kind": "property",
               "name": "columnVisibility",
+              "signature": "columnVisibility: Readonly<Record<string, boolean>>",
+              "parameters": [],
+              "returnType": "Readonly<Record<string, boolean>>",
               "type": "Readonly<Record<string, boolean>>",
               "required": true,
               "default": null,
               "description": ""
             },
             {
+              "kind": "property",
               "name": "columnSizing",
+              "signature": "columnSizing: Readonly<Record<string, number>>",
+              "parameters": [],
+              "returnType": "Readonly<Record<string, number>>",
               "type": "Readonly<Record<string, number>>",
               "required": true,
               "default": null,
               "description": ""
             },
             {
+              "kind": "property",
               "name": "columnPinning",
+              "signature": "columnPinning: DataGridColumnPinning",
+              "parameters": [],
+              "returnType": "DataGridColumnPinning",
               "type": "DataGridColumnPinning",
               "required": true,
               "default": null,
@@ -11064,11 +11132,367 @@
         },
         {
           "name": "DataGridHandle",
-          "declaration": "export interface DataGridHandle {\n    readonly element: HTMLDivElement | null;\n    focusCell(rowId: DataGridRowId, columnId: string): void;\n    scrollToRow(rowId: DataGridRowId, options?: DataGridScrollOptions): void;\n    scrollToIndex(index: number, options?: DataGridScrollOptions): void;\n    getVisibleRange(): {\n        startIndex: number;\n        endIndex: number;\n    } | null;\n    getState(): DataGridState;\n    setState(updater: DataGridStateUpdater): void;\n    setSorting(sorting: readonly DataGridSort[]): void;\n    toggleSort(columnId: string, additive?: boolean): void;\n    setRowSelection(rowIds: readonly DataGridRowId[]): void;\n    setColumnVisibility(columnId: string, visible: boolean): void;\n    setColumnPinned(columnId: string, position: 'left' | 'right' | false): void;\n    setColumnOrder(columnIds: readonly string[]): void;\n    setColumnSize(columnId: string, width: number): void;\n    moveColumn(columnId: string, targetIndex: number): void;\n}",
+          "declaration": "export interface DataGridHandle {\n    /** Root grid element. */\n    readonly element: HTMLDivElement | null;\n    /** Focus the cell at a row id and column id. */\n    focusCell(rowId: DataGridRowId, columnId: string): void;\n    /** Scroll a row into view, optionally aligned. */\n    scrollToRow(rowId: DataGridRowId, options?: DataGridScrollOptions): void;\n    /** Scroll to a row index. */\n    scrollToIndex(index: number, options?: DataGridScrollOptions): void;\n    /** Visible row range, or null before layout. */\n    getVisibleRange(): {\n        startIndex: number;\n        endIndex: number;\n    } | null;\n    /** Current controlled or uncontrolled state snapshot. */\n    getState(): DataGridState;\n    /** Apply a state updater. */\n    setState(updater: DataGridStateUpdater): void;\n    /** Replace the sorting model. */\n    setSorting(sorting: readonly DataGridSort[]): void;\n    /** Toggle sorting for one column. */\n    toggleSort(columnId: string, additive?: boolean): void;\n    /** Replace the selected row ids. */\n    setRowSelection(rowIds: readonly DataGridRowId[]): void;\n    /** Show or hide one column. */\n    setColumnVisibility(columnId: string, visible: boolean): void;\n    /** Pin a column to an edge, or unpin it. */\n    setColumnPinned(columnId: string, position: 'left' | 'right' | false): void;\n    /** Replace the visible column order. */\n    setColumnOrder(columnIds: readonly string[]): void;\n    /** Set a column's pixel width. */\n    setColumnSize(columnId: string, width: number): void;\n    /** Move a column to a target index. */\n    moveColumn(columnId: string, targetIndex: number): void;\n}",
           "fields": [
             {
+              "kind": "property",
               "name": "element",
+              "signature": "element: HTMLDivElement | null",
+              "parameters": [],
+              "returnType": "HTMLDivElement | null",
               "type": "HTMLDivElement | null",
+              "required": true,
+              "default": null,
+              "description": "Root grid element."
+            },
+            {
+              "kind": "method",
+              "name": "focusCell",
+              "signature": "focusCell(rowId: DataGridRowId, columnId: string): void",
+              "parameters": [
+                {
+                  "name": "rowId",
+                  "type": "DataGridRowId",
+                  "optional": false,
+                  "default": null
+                },
+                {
+                  "name": "columnId",
+                  "type": "string",
+                  "optional": false,
+                  "default": null
+                }
+              ],
+              "returnType": "void",
+              "type": "focusCell(rowId: DataGridRowId, columnId: string): void",
+              "required": true,
+              "default": null,
+              "description": "Focus the cell at a row id and column id."
+            },
+            {
+              "kind": "method",
+              "name": "scrollToRow",
+              "signature": "scrollToRow(rowId: DataGridRowId, options?: DataGridScrollOptions): void",
+              "parameters": [
+                {
+                  "name": "rowId",
+                  "type": "DataGridRowId",
+                  "optional": false,
+                  "default": null
+                },
+                {
+                  "name": "options",
+                  "type": "DataGridScrollOptions",
+                  "optional": true,
+                  "default": null
+                }
+              ],
+              "returnType": "void",
+              "type": "scrollToRow(rowId: DataGridRowId, options?: DataGridScrollOptions): void",
+              "required": true,
+              "default": null,
+              "description": "Scroll a row into view, optionally aligned."
+            },
+            {
+              "kind": "method",
+              "name": "scrollToIndex",
+              "signature": "scrollToIndex(index: number, options?: DataGridScrollOptions): void",
+              "parameters": [
+                {
+                  "name": "index",
+                  "type": "number",
+                  "optional": false,
+                  "default": null
+                },
+                {
+                  "name": "options",
+                  "type": "DataGridScrollOptions",
+                  "optional": true,
+                  "default": null
+                }
+              ],
+              "returnType": "void",
+              "type": "scrollToIndex(index: number, options?: DataGridScrollOptions): void",
+              "required": true,
+              "default": null,
+              "description": "Scroll to a row index."
+            },
+            {
+              "kind": "method",
+              "name": "getVisibleRange",
+              "signature": "getVisibleRange(): {\n        startIndex: number;\n        endIndex: number;\n    } | null",
+              "parameters": [],
+              "returnType": "{\n        startIndex: number;\n        endIndex: number;\n    } | null",
+              "type": "getVisibleRange(): {\n        startIndex: number;\n        endIndex: number;\n    } | null",
+              "required": true,
+              "default": null,
+              "description": "Visible row range, or null before layout."
+            },
+            {
+              "kind": "method",
+              "name": "getState",
+              "signature": "getState(): DataGridState",
+              "parameters": [],
+              "returnType": "DataGridState",
+              "type": "getState(): DataGridState",
+              "required": true,
+              "default": null,
+              "description": "Current controlled or uncontrolled state snapshot."
+            },
+            {
+              "kind": "method",
+              "name": "setState",
+              "signature": "setState(updater: DataGridStateUpdater): void",
+              "parameters": [
+                {
+                  "name": "updater",
+                  "type": "DataGridStateUpdater",
+                  "optional": false,
+                  "default": null
+                }
+              ],
+              "returnType": "void",
+              "type": "setState(updater: DataGridStateUpdater): void",
+              "required": true,
+              "default": null,
+              "description": "Apply a state updater."
+            },
+            {
+              "kind": "method",
+              "name": "setSorting",
+              "signature": "setSorting(sorting: readonly DataGridSort[]): void",
+              "parameters": [
+                {
+                  "name": "sorting",
+                  "type": "readonly DataGridSort[]",
+                  "optional": false,
+                  "default": null
+                }
+              ],
+              "returnType": "void",
+              "type": "setSorting(sorting: readonly DataGridSort[]): void",
+              "required": true,
+              "default": null,
+              "description": "Replace the sorting model."
+            },
+            {
+              "kind": "method",
+              "name": "toggleSort",
+              "signature": "toggleSort(columnId: string, additive?: boolean): void",
+              "parameters": [
+                {
+                  "name": "columnId",
+                  "type": "string",
+                  "optional": false,
+                  "default": null
+                },
+                {
+                  "name": "additive",
+                  "type": "boolean",
+                  "optional": true,
+                  "default": null
+                }
+              ],
+              "returnType": "void",
+              "type": "toggleSort(columnId: string, additive?: boolean): void",
+              "required": true,
+              "default": null,
+              "description": "Toggle sorting for one column."
+            },
+            {
+              "kind": "method",
+              "name": "setRowSelection",
+              "signature": "setRowSelection(rowIds: readonly DataGridRowId[]): void",
+              "parameters": [
+                {
+                  "name": "rowIds",
+                  "type": "readonly DataGridRowId[]",
+                  "optional": false,
+                  "default": null
+                }
+              ],
+              "returnType": "void",
+              "type": "setRowSelection(rowIds: readonly DataGridRowId[]): void",
+              "required": true,
+              "default": null,
+              "description": "Replace the selected row ids."
+            },
+            {
+              "kind": "method",
+              "name": "setColumnVisibility",
+              "signature": "setColumnVisibility(columnId: string, visible: boolean): void",
+              "parameters": [
+                {
+                  "name": "columnId",
+                  "type": "string",
+                  "optional": false,
+                  "default": null
+                },
+                {
+                  "name": "visible",
+                  "type": "boolean",
+                  "optional": false,
+                  "default": null
+                }
+              ],
+              "returnType": "void",
+              "type": "setColumnVisibility(columnId: string, visible: boolean): void",
+              "required": true,
+              "default": null,
+              "description": "Show or hide one column."
+            },
+            {
+              "kind": "method",
+              "name": "setColumnPinned",
+              "signature": "setColumnPinned(columnId: string, position: 'left' | 'right' | false): void",
+              "parameters": [
+                {
+                  "name": "columnId",
+                  "type": "string",
+                  "optional": false,
+                  "default": null
+                },
+                {
+                  "name": "position",
+                  "type": "'left' | 'right' | false",
+                  "optional": false,
+                  "default": null
+                }
+              ],
+              "returnType": "void",
+              "type": "setColumnPinned(columnId: string, position: 'left' | 'right' | false): void",
+              "required": true,
+              "default": null,
+              "description": "Pin a column to an edge, or unpin it."
+            },
+            {
+              "kind": "method",
+              "name": "setColumnOrder",
+              "signature": "setColumnOrder(columnIds: readonly string[]): void",
+              "parameters": [
+                {
+                  "name": "columnIds",
+                  "type": "readonly string[]",
+                  "optional": false,
+                  "default": null
+                }
+              ],
+              "returnType": "void",
+              "type": "setColumnOrder(columnIds: readonly string[]): void",
+              "required": true,
+              "default": null,
+              "description": "Replace the visible column order."
+            },
+            {
+              "kind": "method",
+              "name": "setColumnSize",
+              "signature": "setColumnSize(columnId: string, width: number): void",
+              "parameters": [
+                {
+                  "name": "columnId",
+                  "type": "string",
+                  "optional": false,
+                  "default": null
+                },
+                {
+                  "name": "width",
+                  "type": "number",
+                  "optional": false,
+                  "default": null
+                }
+              ],
+              "returnType": "void",
+              "type": "setColumnSize(columnId: string, width: number): void",
+              "required": true,
+              "default": null,
+              "description": "Set a column's pixel width."
+            },
+            {
+              "kind": "method",
+              "name": "moveColumn",
+              "signature": "moveColumn(columnId: string, targetIndex: number): void",
+              "parameters": [
+                {
+                  "name": "columnId",
+                  "type": "string",
+                  "optional": false,
+                  "default": null
+                },
+                {
+                  "name": "targetIndex",
+                  "type": "number",
+                  "optional": false,
+                  "default": null
+                }
+              ],
+              "returnType": "void",
+              "type": "moveColumn(columnId: string, targetIndex: number): void",
+              "required": true,
+              "default": null,
+              "description": "Move a column to a target index."
+            }
+          ]
+        },
+        {
+          "name": "DataGridRealtimeStore",
+          "declaration": "export interface DataGridRealtimeStore<TValue = unknown> {\n    subscribe(key: DataGridCellKey, listener: () => void): () => void;\n    getSnapshot(key: DataGridCellKey): TValue;\n    getServerSnapshot?(key: DataGridCellKey): TValue;\n}",
+          "fields": [
+            {
+              "kind": "method",
+              "name": "subscribe",
+              "signature": "subscribe(key: DataGridCellKey, listener: () => void): () => void",
+              "parameters": [
+                {
+                  "name": "key",
+                  "type": "DataGridCellKey",
+                  "optional": false,
+                  "default": null
+                },
+                {
+                  "name": "listener",
+                  "type": "() => void",
+                  "optional": false,
+                  "default": null
+                }
+              ],
+              "returnType": "() => void",
+              "type": "subscribe(key: DataGridCellKey, listener: () => void): () => void",
+              "required": true,
+              "default": null,
+              "description": ""
+            },
+            {
+              "kind": "method",
+              "name": "getSnapshot",
+              "signature": "getSnapshot(key: DataGridCellKey): TValue",
+              "parameters": [
+                {
+                  "name": "key",
+                  "type": "DataGridCellKey",
+                  "optional": false,
+                  "default": null
+                }
+              ],
+              "returnType": "TValue",
+              "type": "getSnapshot(key: DataGridCellKey): TValue",
+              "required": true,
+              "default": null,
+              "description": ""
+            },
+            {
+              "kind": "method",
+              "name": "getServerSnapshot",
+              "signature": "getServerSnapshot(key: DataGridCellKey): TValue",
+              "parameters": [
+                {
+                  "name": "key",
+                  "type": "DataGridCellKey",
+                  "optional": false,
+                  "default": null
+                }
+              ],
+              "returnType": "TValue",
+              "type": "getServerSnapshot(key: DataGridCellKey): TValue",
               "required": true,
               "default": null,
               "description": ""
@@ -11076,30 +11500,37 @@
           ]
         },
         {
-          "name": "DataGridRealtimeStore",
-          "declaration": "export interface DataGridRealtimeStore<TValue = unknown> {\n    subscribe(key: DataGridCellKey, listener: () => void): () => void;\n    getSnapshot(key: DataGridCellKey): TValue;\n    getServerSnapshot?(key: DataGridCellKey): TValue;\n}",
-          "fields": []
-        },
-        {
           "name": "DataGridRealtimeOptions",
           "declaration": "export interface DataGridRealtimeOptions<TValue = unknown> {\n    readonly store: DataGridRealtimeStore<TValue>;\n    readonly columnIds?: readonly string[] | undefined;\n    readonly active?: boolean | undefined;\n}",
           "fields": [
             {
+              "kind": "property",
               "name": "store",
+              "signature": "store: DataGridRealtimeStore<TValue>",
+              "parameters": [],
+              "returnType": "DataGridRealtimeStore<TValue>",
               "type": "DataGridRealtimeStore<TValue>",
               "required": true,
               "default": null,
               "description": ""
             },
             {
+              "kind": "property",
               "name": "columnIds",
+              "signature": "columnIds: readonly string[] | undefined",
+              "parameters": [],
+              "returnType": "readonly string[] | undefined",
               "type": "readonly string[] | undefined",
               "required": false,
               "default": null,
               "description": ""
             },
             {
+              "kind": "property",
               "name": "active",
+              "signature": "active: boolean | undefined",
+              "parameters": [],
+              "returnType": "boolean | undefined",
               "type": "boolean | undefined",
               "required": false,
               "default": null,
@@ -11112,49 +11543,77 @@
           "declaration": "export interface DataGridCellContext<T> {\n    readonly row: T;\n    readonly rowId: DataGridRowId;\n    readonly column: DataGridColumn<T>;\n    readonly rowIndex: number;\n    readonly columnIndex: number;\n    readonly value: unknown;\n    readonly realtimeValue: unknown;\n}",
           "fields": [
             {
+              "kind": "property",
               "name": "row",
+              "signature": "row: T",
+              "parameters": [],
+              "returnType": "T",
               "type": "T",
               "required": true,
               "default": null,
               "description": ""
             },
             {
+              "kind": "property",
               "name": "rowId",
+              "signature": "rowId: DataGridRowId",
+              "parameters": [],
+              "returnType": "DataGridRowId",
               "type": "DataGridRowId",
               "required": true,
               "default": null,
               "description": ""
             },
             {
+              "kind": "property",
               "name": "column",
+              "signature": "column: DataGridColumn<T>",
+              "parameters": [],
+              "returnType": "DataGridColumn<T>",
               "type": "DataGridColumn<T>",
               "required": true,
               "default": null,
               "description": ""
             },
             {
+              "kind": "property",
               "name": "rowIndex",
+              "signature": "rowIndex: number",
+              "parameters": [],
+              "returnType": "number",
               "type": "number",
               "required": true,
               "default": null,
               "description": ""
             },
             {
+              "kind": "property",
               "name": "columnIndex",
+              "signature": "columnIndex: number",
+              "parameters": [],
+              "returnType": "number",
               "type": "number",
               "required": true,
               "default": null,
               "description": ""
             },
             {
+              "kind": "property",
               "name": "value",
+              "signature": "value: unknown",
+              "parameters": [],
+              "returnType": "unknown",
               "type": "unknown",
               "required": true,
               "default": null,
               "description": ""
             },
             {
+              "kind": "property",
               "name": "realtimeValue",
+              "signature": "realtimeValue: unknown",
+              "parameters": [],
+              "returnType": "unknown",
               "type": "unknown",
               "required": true,
               "default": null,
@@ -11167,14 +11626,22 @@
           "declaration": "export interface DataGridSort {\n    readonly id: string;\n    readonly desc: boolean;\n}",
           "fields": [
             {
+              "kind": "property",
               "name": "id",
+              "signature": "id: string",
+              "parameters": [],
+              "returnType": "string",
               "type": "string",
               "required": true,
               "default": null,
               "description": ""
             },
             {
+              "kind": "property",
               "name": "desc",
+              "signature": "desc: boolean",
+              "parameters": [],
+              "returnType": "boolean",
               "type": "boolean",
               "required": true,
               "default": null,
@@ -11197,7 +11664,11 @@
           "declaration": "export interface DataGridScrollOptions {\n    readonly align?: 'start' | 'center' | 'end' | 'auto';\n}",
           "fields": [
             {
+              "kind": "property",
               "name": "align",
+              "signature": "align: 'start' | 'center' | 'end' | 'auto'",
+              "parameters": [],
+              "returnType": "'start' | 'center' | 'end' | 'auto'",
               "type": "'start' | 'center' | 'end' | 'auto'",
               "required": false,
               "default": null,

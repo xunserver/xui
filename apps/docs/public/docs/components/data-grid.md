@@ -193,23 +193,38 @@ export interface DataGridState {
 
 ```ts
 export interface DataGridHandle {
+    /** Root grid element. */
     readonly element: HTMLDivElement | null;
+    /** Focus the cell at a row id and column id. */
     focusCell(rowId: DataGridRowId, columnId: string): void;
+    /** Scroll a row into view, optionally aligned. */
     scrollToRow(rowId: DataGridRowId, options?: DataGridScrollOptions): void;
+    /** Scroll to a row index. */
     scrollToIndex(index: number, options?: DataGridScrollOptions): void;
+    /** Visible row range, or null before layout. */
     getVisibleRange(): {
         startIndex: number;
         endIndex: number;
     } | null;
+    /** Current controlled or uncontrolled state snapshot. */
     getState(): DataGridState;
+    /** Apply a state updater. */
     setState(updater: DataGridStateUpdater): void;
+    /** Replace the sorting model. */
     setSorting(sorting: readonly DataGridSort[]): void;
+    /** Toggle sorting for one column. */
     toggleSort(columnId: string, additive?: boolean): void;
+    /** Replace the selected row ids. */
     setRowSelection(rowIds: readonly DataGridRowId[]): void;
+    /** Show or hide one column. */
     setColumnVisibility(columnId: string, visible: boolean): void;
+    /** Pin a column to an edge, or unpin it. */
     setColumnPinned(columnId: string, position: 'left' | 'right' | false): void;
+    /** Replace the visible column order. */
     setColumnOrder(columnIds: readonly string[]): void;
+    /** Set a column's pixel width. */
     setColumnSize(columnId: string, width: number): void;
+    /** Move a column to a target index. */
     moveColumn(columnId: string, targetIndex: number): void;
 }
 ```

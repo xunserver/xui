@@ -1,6 +1,9 @@
+import { useState } from 'react'
 import { Button, Combobox, Drawer, Field } from '@xui/react'
 
 export default function DrawerFormCombobox() {
+  const [symbol, setSymbol] = useState('AAPL')
+  const [result, setResult] = useState('')
   return (
     <div data-testid="example-drawer-form-combobox">
     <Drawer.Root>
@@ -10,10 +13,16 @@ export default function DrawerFormCombobox() {
           <Drawer.Title>New order</Drawer.Title>
         </Drawer.Header>
         <Drawer.Body>
-          <form noValidate>
+          <form
+            noValidate
+            onSubmit={(event) => {
+              event.preventDefault()
+              setResult(symbol)
+            }}
+          >
             <Field.Root required>
               <Field.Label>Symbol</Field.Label>
-              <Combobox.Root defaultValue="AAPL">
+              <Combobox.Root value={symbol} onValueChange={setSymbol}>
                 <Combobox.Input aria-label="Symbol" />
                 <Combobox.Content>
                   <Combobox.Item value="AAPL">AAPL</Combobox.Item>
@@ -24,6 +33,7 @@ export default function DrawerFormCombobox() {
               <Field.Error>Choose a symbol.</Field.Error>
             </Field.Root>
             <Button type="submit">Review order</Button>
+            <output data-testid="example-drawer-form-result">{result}</output>
           </form>
         </Drawer.Body>
       </Drawer.Content>

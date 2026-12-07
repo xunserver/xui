@@ -177,22 +177,51 @@ function typeShapeFields(declaration) {
   const fields = []
   const addMembers = (members) => {
     for (const member of members) {
-      if (!ts.isPropertySignature(member)) continue
+      if (!ts.isPropertySignature(member) && !ts.isMethodSignature(member)) continue
       const name = member.name.getText(source)
-      const type = member.type?.getText(source) ?? 'unknown'
       const jsdoc = ts.getJSDocCommentsAndTags(member)
       const text = jsdoc
         .map((comment) => ('comment' in comment && typeof comment.comment === 'string' ? comment.comment : ''))
         .join(' ')
         .trim()
       const defaultMatch = /@default\s+(.+)/.exec(text)
-      fields.push({
-        name,
-        type,
-        required: member.questionToken === undefined,
-        default: defaultMatch?.[1]?.trim() ?? null,
-        description: text.replace(/@default\s+.+/, '').trim(),
-      })
+      const description = text.replace(/@default\s+.+/, '').trim()
+      if (ts.isMethodSignature(member)) {
+        const parameters = member.parameters.map((parameter) => ({
+          name: parameter.name.getText(source),
+          type: parameter.type?.getText(source) ?? 'unknown',
+          optional: parameter.questionToken !== undefined,
+          default: null,
+        }))
+        const returnType = member.type?.getText(source) ?? 'void'
+        const signature = `${name}(${parameters
+          .map((parameter) => `${parameter.name}${parameter.optional ? '?' : ''}: ${parameter.type}`)
+          .join(', ')}): ${returnType}`
+        fields.push({
+          kind: 'method',
+          name,
+          signature,
+          parameters,
+          returnType,
+          type: signature,
+          required: true,
+          default: null,
+          description,
+        })
+      } else {
+        const type = member.type?.getText(source) ?? 'unknown'
+        fields.push({
+          kind: 'property',
+          name,
+          signature: `${name}: ${type}`,
+          parameters: [],
+          returnType: type,
+          type,
+          required: member.questionToken === undefined,
+          default: defaultMatch?.[1]?.trim() ?? null,
+          description,
+        })
+      }
     }
   }
   source.forEachChild((node) => {
