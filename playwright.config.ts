@@ -44,7 +44,9 @@ export default defineConfig({
     toHaveScreenshot: {
       animations: 'disabled',
       caret: 'hide',
-      maxDiffPixelRatio: 0.001,
+      // Host font rasterization can differ by a few tenths of a percent;
+      // committed state changes are far larger than this.
+      maxDiffPixelRatio: 0.005,
     },
   },
   use: {
