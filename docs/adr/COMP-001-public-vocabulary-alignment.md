@@ -66,6 +66,15 @@ type DismissReason = 'escape' | 'outside-press' | 'focus-out'
 Each component exposes the subset it can produce, but the names are shared.
 `Popover`'s `'escape-key'` becomes `'escape'`.
 
+Ratified defaults (2026-12-07):
+
+- `Popover` and `Select` default `viewportPadding` to `8`, matching Tooltip's
+  edge inset. The engine's previous default was `0`; this is an intentional
+  public default change, recorded in the changeset.
+- Submenu `distance` stays `0`.
+- Submenu `align` is `start | end` only; `center` is not supported for
+  submenus.
+
 Implementation timing (ratified 2026-12-07):
 
 1. **Immediately after Phase 8 merges, as a separate small PR.**
