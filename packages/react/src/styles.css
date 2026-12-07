@@ -898,9 +898,8 @@
 
     z-index: 50;
     min-width: 10rem;
-    /* Ariakit's Combobox popover is a dialog component that can inject viewport min-height; keep the popup content-sized. */
-    min-height: 0 !important;
-    height: auto !important;
+    min-height: 0;
+    height: auto;
     max-height: 16rem;
     overflow-y: auto;
     padding: var(--xui-space-1);
@@ -1028,6 +1027,8 @@
   .xui-modal-portal-host .xui-select-content,
   .xui-modal-portal-host .xui-combobox-content {
     pointer-events: auto;
+    min-height: 0;
+    height: auto;
   }
 
   .xui-dialog-content {
@@ -1079,7 +1080,7 @@
 
   .xui-dialog-body {
     flex: 1 1 auto;
-    min-height: 0 !important;
+    min-height: 0;
     overflow-y: auto;
     overscroll-behavior: contain;
     padding: 0 var(--xui-space-4) var(--xui-space-4);
@@ -1266,7 +1267,7 @@
 
   .xui-alert-dialog-body {
     flex: 1 1 auto;
-    min-height: 0 !important;
+    min-height: 0;
     overflow-y: auto;
     overscroll-behavior: contain;
     padding: 0 var(--xui-space-4) var(--xui-space-4);
@@ -1366,7 +1367,7 @@
 
   .xui-drawer-body {
     flex: 1 1 auto;
-    min-height: 0 !important;
+    min-height: 0;
     overflow-y: auto;
     overscroll-behavior: contain;
     padding: var(--xui-space-3) var(--xui-space-4);
@@ -1407,7 +1408,7 @@
     display: flex;
     flex-direction: column;
     min-width: 0;
-    min-height: 0 !important;
+    min-height: 0;
   }
 
   .xui-tabs[data-orientation='vertical'] {
@@ -1473,7 +1474,7 @@
   .xui-tabs-content {
     flex: 1 1 auto;
     min-width: 0;
-    min-height: 0 !important;
+    min-height: 0;
     outline: none;
   }
 
@@ -1619,7 +1620,7 @@
     flex-direction: column;
     align-items: stretch;
     min-width: var(--xui-control-height-lg);
-    min-height: 0 !important;
+    min-height: 0;
   }
 
   .xui-toolbar-item {
@@ -1676,7 +1677,7 @@
     display: flex;
     flex-direction: column;
     min-width: 0;
-    min-height: 0 !important;
+    min-height: 0;
     border: 1px solid var(--panel-border);
     border-radius: var(--xui-radius-surface);
     background-color: var(--panel-bg);
@@ -1699,7 +1700,7 @@
   .xui-panel-body {
     flex: 1 1 auto;
     min-width: 0;
-    min-height: 0 !important;
+    min-height: 0;
     padding: var(--xui-space-3);
   }
 
@@ -1711,14 +1712,14 @@
     width: 100%;
     height: 100%;
     min-width: 0;
-    min-height: 0 !important;
+    min-height: 0;
   }
 
   .xui-resizable-panel {
     display: flex;
     flex-direction: column;
     min-width: 0;
-    min-height: 0 !important;
+    min-height: 0;
     width: 100%;
     height: 100%;
   }
