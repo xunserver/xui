@@ -160,20 +160,29 @@ registry/tag。
 
 ### 4.4 转为正式版
 
-先退出 prerelease 模式，再创建新的 Version Packages PR：
+先退出 prerelease 模式，再创建新的 Version Packages PR。正式版同样**无条件**在
+`pnpm changeset version` 之前临时把 @xui/data-grid 加入
+`.changeset/config.json` 的 `ignore`（保留四个 fixture），版本化完成后立即恢复：
 
 ```bash
 pnpm changeset pre exit
+
+# 在 .changeset/config.json 的 ignore 中临时加入 @xui/data-grid（保留四个 fixture）
 pnpm changeset version
+pnpm install
+
+# 版本化完成后立即把 config.json 的 ignore 恢复为原来的四个 fixture
 git add .changeset packages pnpm-lock.yaml
 git commit -m "chore: version packages for 1.0.0"
 git push
 ```
 
-这里同样不能使用 `--ignore`，原因见 §4.1。如果 data-grid 还有待发布
-changeset 且不希望本次 Core 正式版 PR 消费它，按 §4.1 的步骤临时把
-`@xui/data-grid` 加入 `config.ignore`，版本化后立即恢复；否则它会随
-`changeset version` 一起被消费。
+这里同样不能使用 `--ignore`，原因见 §4.1。之所以**无条件**临时忽略 data-grid：
+`.changeset/config.json` 的 `updateInternalDependencies: patch` 会在 Core 版本
+从 `1.0.0-rc.0` 变为 `1.0.0` 时联动 data-grid 的依赖范围，即使 data-grid 自己
+没有任何待发布 changeset，也会把 `@xui/data-grid` 从 `0.1.0` 推到 `0.1.1`。
+只有临时 ignore 才能保持 data-grid 的独立 0.x 版本线；版本化完成后确认
+`git diff .changeset/config.json` 为空。
 
 同样要提交 `pnpm-lock.yaml`；原因见 §4.1。
 
