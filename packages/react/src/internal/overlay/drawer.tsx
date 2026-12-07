@@ -6,12 +6,13 @@ import {
   useCallback,
   useContext,
   useMemo,
+  useState,
   type ComponentPropsWithoutRef,
   type ReactElement,
   type ReactNode,
 } from 'react'
 import { mergeRefs } from '../composition/merge-refs.js'
-import { usePortalContainer } from '../context/portal-container.js'
+import { PortalContainerProvider, usePortalContainer } from '../context/portal-container.js'
 import {
   PortalScopeAnchor,
   PortalScopeProvider,
@@ -97,12 +98,17 @@ export interface DrawerOverlayContentProps extends ComponentPropsWithoutRef<'div
 }
 
 export const DrawerOverlayContent = forwardRef<HTMLDivElement, DrawerOverlayContentProps>(
-  function DrawerOverlayContent({ side = 'right', onDismiss, 'aria-modal': ariaModal, ...props }, ref) {
+  function DrawerOverlayContent(
+    { side = 'right', onDismiss, 'aria-modal': ariaModal, children, ...props },
+    ref,
+  ) {
     const layer = useContext(DrawerLayerContext)
+    const [container, setContainer] = useState<HTMLDivElement | null>(null)
+    const mergedRef = useMemo(() => mergeRefs(ref, setContainer), [ref])
     return (
       <EngineDialog.Content
         {...props}
-        ref={ref}
+        ref={mergedRef}
         data-side={side}
         aria-modal={ariaModal ?? true}
         onEscapeKeyDown={(event) => {
@@ -110,7 +116,9 @@ export const DrawerOverlayContent = forwardRef<HTMLDivElement, DrawerOverlayCont
           if (!claimed) onDismiss?.('escape')
         }}
         onPointerDownOutside={() => onDismiss?.('outside-press')}
-      />
+      >
+        <PortalContainerProvider container={container}>{children}</PortalContainerProvider>
+      </EngineDialog.Content>
     )
   },
 )

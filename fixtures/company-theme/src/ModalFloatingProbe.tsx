@@ -1,0 +1,90 @@
+'use client'
+
+import { useState } from 'react'
+import {
+  Button,
+  Combobox,
+  Dialog,
+  Drawer,
+  DropdownMenu,
+  Popover,
+  Select,
+  Tooltip,
+} from '@xui/react'
+
+function FloatingFields({ prefix }: { prefix: string }) {
+  const [comboboxValue, setComboboxValue] = useState('')
+  const [selectValue, setSelectValue] = useState('a')
+  return (
+    <>
+      <Combobox.Root value={comboboxValue} onValueChange={setComboboxValue}>
+        <Combobox.Input data-testid={`${prefix}-combobox-input`} aria-label="Fruit" />
+        <Combobox.Content data-testid={`${prefix}-combobox-content`}>
+          <Combobox.Item value="apple">Apple</Combobox.Item>
+          <Combobox.Item value="banana">Banana</Combobox.Item>
+        </Combobox.Content>
+      </Combobox.Root>
+      <output data-testid={`${prefix}-combobox-value`}>{comboboxValue}</output>
+
+      <Select.Root value={selectValue} onValueChange={setSelectValue}>
+        <Select.Trigger data-testid={`${prefix}-select-trigger`} aria-label="Choice">
+          <Select.Value />
+        </Select.Trigger>
+        <Select.Content data-testid={`${prefix}-select-content`}>
+          <Select.Item value="a">Alpha</Select.Item>
+          <Select.Item value="b">Beta</Select.Item>
+        </Select.Content>
+      </Select.Root>
+      <output data-testid={`${prefix}-select-value`}>{selectValue}</output>
+
+      <Popover.Root>
+        <Popover.Trigger data-testid={`${prefix}-popover-trigger`}>Popover</Popover.Trigger>
+        <Popover.Content data-testid={`${prefix}-popover-content`}>Popover body</Popover.Content>
+      </Popover.Root>
+
+      <DropdownMenu.Root>
+        <DropdownMenu.Trigger data-testid={`${prefix}-menu-trigger`}>Menu</DropdownMenu.Trigger>
+        <DropdownMenu.Content data-testid={`${prefix}-menu-content`}>
+          <DropdownMenu.Item data-testid={`${prefix}-menu-item`}>Menu item</DropdownMenu.Item>
+        </DropdownMenu.Content>
+      </DropdownMenu.Root>
+
+      <Tooltip.Provider>
+        <Tooltip.Root>
+          <Tooltip.Trigger data-testid={`${prefix}-tooltip-trigger`}>Tooltip</Tooltip.Trigger>
+          <Tooltip.Content data-testid={`${prefix}-tooltip-content`}>Hint</Tooltip.Content>
+        </Tooltip.Root>
+      </Tooltip.Provider>
+    </>
+  )
+}
+
+export function ModalFloatingProbe() {
+  return (
+    <section aria-label="modal floating probe" data-testid="modal-floating-probe">
+      <Dialog.Root>
+        <Dialog.Trigger data-testid="mim-dialog-trigger">Open modal dialog</Dialog.Trigger>
+        <Dialog.Content data-testid="mim-dialog-content">
+          <Dialog.Header>
+            <Dialog.Title>Dialog form</Dialog.Title>
+          </Dialog.Header>
+          <FloatingFields prefix="mim-dialog" />
+        </Dialog.Content>
+      </Dialog.Root>
+
+      <Drawer.Root>
+        <Drawer.Trigger data-testid="mim-drawer-trigger">Open modal drawer</Drawer.Trigger>
+        <Drawer.Content data-testid="mim-drawer-content">
+          <Drawer.Header>
+            <Drawer.Title>Drawer form</Drawer.Title>
+          </Drawer.Header>
+          <Drawer.Body>
+            <FloatingFields prefix="mim-drawer" />
+          </Drawer.Body>
+        </Drawer.Content>
+      </Drawer.Root>
+
+      <Button data-testid="mim-outside-button">Outside</Button>
+    </section>
+  )
+}

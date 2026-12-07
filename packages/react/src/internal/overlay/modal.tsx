@@ -7,6 +7,7 @@ import {
   useContext,
   useMemo,
   useRef,
+  useState,
   type ComponentPropsWithoutRef,
   type ReactNode,
 } from 'react'
@@ -19,7 +20,7 @@ import {
   usePortalScopeCapture,
   usePortalScopeState,
 } from '../context/portal-scope.js'
-import { usePortalContainer } from '../context/portal-container.js'
+import { PortalContainerProvider, usePortalContainer } from '../context/portal-container.js'
 import { EngineDialog } from '../engine/adapter.js'
 import { claimEscape, useEscapeLayer } from '../escape-stack.js'
 import { useOpenState } from '../state/use-open-state.js'
@@ -106,19 +107,26 @@ export interface ModalOverlayContentProps extends ComponentPropsWithoutRef<'div'
 }
 
 export const ModalOverlayContent = forwardRef<HTMLDivElement, ModalOverlayContentProps>(
-  function ModalOverlayContent({ 'aria-modal': ariaModal, onEscapeKeyDown, ...props }, ref) {
+  function ModalOverlayContent(
+    { 'aria-modal': ariaModal, onEscapeKeyDown, children, ...props },
+    ref,
+  ) {
     const layer = useContext(ModalLayerContext)
+    const [container, setContainer] = useState<HTMLDivElement | null>(null)
+    const mergedRef = useMemo(() => mergeRefs(ref, setContainer), [ref])
     return (
       <EngineDialog.Content
         {...props}
-        ref={ref}
+        ref={mergedRef}
         aria-modal={ariaModal ?? true}
         onEscapeKeyDown={(event) => {
           onEscapeKeyDown?.(event)
           if (event.defaultPrevented) return
           if (layer !== null) claimEscape(layer, event)
         }}
-      />
+      >
+        <PortalContainerProvider container={container}>{children}</PortalContainerProvider>
+      </EngineDialog.Content>
     )
   },
 )

@@ -10,6 +10,7 @@ import {
   type ReactNode,
 } from 'react'
 import { mergeRefs } from '../composition/merge-refs.js'
+import { usePortalContainer } from '../context/portal-container.js'
 import {
   PortalScopeAnchor,
   PortalScopeProvider,
@@ -127,10 +128,12 @@ export interface ComboboxContentProps extends ComponentPropsWithoutRef<'div'> {}
 export const ComboboxContent = forwardRef<HTMLDivElement, ComboboxContentProps>(
   function ComboboxContent({ children, ...props }, ref) {
     const scope = usePortalScope()
+    const container = usePortalContainer()
     return (
       <EngineCombobox.ComboboxPopover
         portal
         {...(props as unknown as EnginePopoverProps)}
+        {...(container !== undefined && container !== null && container.nodeType === 1 ? { portalElement: container as HTMLElement } : {})}
         {...portalScopeAttributes(scope)}
         ref={ref}
       >

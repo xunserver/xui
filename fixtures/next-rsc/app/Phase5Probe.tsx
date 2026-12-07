@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { ModalFloatingProbe } from './ModalFloatingProbe'
 import {
   Accordion,
   AlertDialog,
@@ -404,6 +405,7 @@ export function Phase5Probe() {
       <AccordionSection open={false} />
       <CollapsibleSection open={false} />
       <NestedSection />
+      <ModalFloatingProbe />
       <ControlledDialogSection />
       <ControlledNoTriggerSection />
     </div>

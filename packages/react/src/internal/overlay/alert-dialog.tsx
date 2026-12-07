@@ -6,12 +6,13 @@ import {
   useCallback,
   useContext,
   useMemo,
+  useState,
   type ComponentPropsWithoutRef,
   type ReactElement,
   type ReactNode,
 } from 'react'
 import { mergeRefs } from '../composition/merge-refs.js'
-import { usePortalContainer } from '../context/portal-container.js'
+import { PortalContainerProvider, usePortalContainer } from '../context/portal-container.js'
 import {
   PortalScopeAnchor,
   PortalScopeProvider,
