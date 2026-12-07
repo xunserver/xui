@@ -269,6 +269,38 @@ function exportedProps(publicNames) {
   }
   return sortObject(fields)
 }
+
+function exportedPropsAliases(publicNames) {
+  const aliases = new Map()
+  const files = [
+    ...declarationClosure(path.join(repoRoot, 'packages/react/dist/index.d.ts')),
+    ...declarationClosure(path.join(repoRoot, 'packages/data-grid/dist/index.d.ts')),
+  ].filter((file) => !file.includes(`${path.sep}dist${path.sep}internal${path.sep}`))
+  for (const file of files) {
+    const source = ts.createSourceFile(file, readFileSync(file, 'utf8'), ts.ScriptTarget.Latest, true)
+    for (const statement of source.statements) {
+      if (!ts.isTypeAliasDeclaration(statement) || statement.type === undefined) continue
+      const name = statement.name.text
+      if (!name.endsWith('Props') || !publicNames.has(name)) continue
+      const type = statement.type
+      if (ts.isUnionTypeNode(type)) {
+        aliases[name] = {
+          kind: 'union',
+          branches: sortUnique(type.types.map((part) => part.getText(source))),
+        }
+      } else if (ts.isIntersectionTypeNode(type)) {
+        aliases[name] = {
+          kind: 'intersection',
+          branches: sortUnique(type.types.map((part) => part.getText(source))),
+        }
+      } else {
+        aliases[name] = { kind: 'reference', branches: [type.getText(source)] }
+      }
+    }
+  }
+  return sortObject(aliases)
+}
+
 function cssVariables(files) {
   const variables = new Map()
   for (const relative of files) {
@@ -405,7 +437,7 @@ export function computeContracts() {
   const css = cssContract()
   const contracts = {
     'frozen-exports.json': `${JSON.stringify(exportsSnapshot, null, 2)}\n`,
-    'frozen-props.json': `${JSON.stringify({ schemaVersion: 1, interfaces: exportedProps(publicNames) }, null, 2)}\n`,
+    'frozen-props.json': `${JSON.stringify({ schemaVersion: 1, interfaces: exportedProps(publicNames), aliases: exportedPropsAliases(publicNames) }, null, 2)}\n`,
     'frozen-tokens.json': `${JSON.stringify({ schemaVersion: 1, themes: semanticTokens() }, null, 2)}\n`,
     'frozen-css.json': `${JSON.stringify({ schemaVersion: 1, ...css }, null, 2)}\n`,
     'frozen-data-grid.json': `${JSON.stringify(

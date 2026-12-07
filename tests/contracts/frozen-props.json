@@ -2273,5 +2273,21 @@
         "ComponentPropsWithoutRef"
       ]
     }
+  },
+  "aliases": {
+    "AccordionRootProps": {
+      "kind": "union",
+      "branches": [
+        "AccordionMultipleRootProps",
+        "AccordionSingleRootProps"
+      ]
+    },
+    "ToggleGroupProps": {
+      "kind": "union",
+      "branches": [
+        "ToggleGroupMultipleProps",
+        "ToggleGroupSingleProps"
+      ]
+    }
   }
 }

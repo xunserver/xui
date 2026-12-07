@@ -71,6 +71,7 @@ function FloatingFields({ prefix }: { prefix: string }) {
 }
 
 export function ModalFloatingProbe() {
+  const [compactFruit, setCompactFruit] = useState('apple')
   return (
     <section aria-label="modal floating probe" data-testid="modal-floating-probe">
       <Dialog.Root>
@@ -94,6 +95,21 @@ export function ModalFloatingProbe() {
           </Drawer.Body>
         </Drawer.Content>
       </Drawer.Root>
+
+      <Dialog.Root>
+        <Dialog.Trigger data-testid="mim-compact-trigger">Open compact dialog</Dialog.Trigger>
+        <Dialog.Content data-testid="mim-compact-content">
+          <Dialog.Title>Compact dialog</Dialog.Title>
+          <Combobox.Root value={compactFruit} onValueChange={setCompactFruit}>
+            <Combobox.Input aria-label="Compact fruit" />
+            <Combobox.Content data-testid="mim-compact-combobox-content">
+              <Combobox.Item value="apple">Apple</Combobox.Item>
+              <Combobox.Item value="banana">Banana</Combobox.Item>
+            </Combobox.Content>
+          </Combobox.Root>
+          <output data-testid="mim-compact-value">{compactFruit}</output>
+        </Dialog.Content>
+      </Dialog.Root>
 
       <AlertDialog.Root>
         <AlertDialog.Trigger data-testid="mim-alert-trigger">Open modal alert</AlertDialog.Trigger>

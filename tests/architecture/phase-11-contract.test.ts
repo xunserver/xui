@@ -51,6 +51,15 @@ describe('Phase 11 frozen contracts', () => {
     const toolbarItem = frozen.interfaces.ToolbarItemProps
     expect(toolbarItem.extends).toContain('ButtonProps')
     expect(toolbarItem.keys).toEqual(expect.arrayContaining(['variant', 'size', 'loading', 'render']))
+    expect(frozen.aliases.AccordionRootProps).toEqual({
+      kind: 'union',
+      branches: ['AccordionMultipleRootProps', 'AccordionSingleRootProps'],
+    })
+    expect(frozen.aliases.ToggleGroupProps).toEqual({
+      kind: 'union',
+      branches: ['ToggleGroupMultipleProps', 'ToggleGroupSingleProps'],
+    })
+    for (const name of Object.keys(frozen.aliases ?? {})) expect(publicNames, name).toContain(name)
     const button = frozen.interfaces.ButtonProps
     expect(button.keys).toContain('variant')
     expect(button.optional).toContain('variant')

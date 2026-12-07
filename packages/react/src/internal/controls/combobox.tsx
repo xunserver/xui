@@ -149,9 +149,10 @@ export const ComboboxContent = forwardRef<HTMLDivElement, ComboboxContentProps>(
     const container = usePortalContainer()
     return (
       <EngineCombobox.ComboboxPopover
-        portal
         {...(props as unknown as EnginePopoverProps)}
-        {...(container !== undefined && container !== null && container.nodeType === 1 ? { portalElement: container as HTMLElement } : {})}
+        {...(container !== undefined && container !== null && container.nodeType === 1
+          ? { portalElement: container as HTMLElement, fixed: true }
+          : { portal: true })}
         {...portalScopeAttributes(scope)}
         ref={ref}
       >

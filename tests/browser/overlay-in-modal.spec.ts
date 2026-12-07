@@ -254,3 +254,31 @@ test('scrollable modal content keeps floating layers anchored and inside the vie
   expect(selectBox.y + selectBox.height).toBeLessThanOrEqual(viewport.height)
   await expect(content).toBeVisible()
 })
+
+for (const viewport of [
+  { width: 1280, height: 900 },
+  { width: 1280, height: 720 },
+  { width: 900, height: 600 },
+] as const) {
+  test(`compact dialog keeps combobox options clickable (${viewport.width}x${viewport.height})`, async ({
+    page,
+  }, testInfo) => {
+    test.skip(testInfo.project.name !== 'vite-react', 'runs on vite')
+    await page.setViewportSize(viewport)
+    await page.goto('/?probe=1')
+    await page.getByTestId('mim-compact-trigger').click()
+    const content = page.getByTestId('mim-compact-content')
+    await expect(content).toBeVisible()
+    await content.getByLabel('Compact fruit').click()
+    const option = page.getByRole('option', { name: 'Banana' })
+    await expect(option).toBeVisible()
+    const box = await option.boundingBox()
+    if (box === null) throw new Error('missing option box')
+    expect(box.x).toBeGreaterThanOrEqual(0)
+    expect(box.y).toBeGreaterThanOrEqual(0)
+    expect(box.x + box.width).toBeLessThanOrEqual(viewport.width)
+    expect(box.y + box.height).toBeLessThanOrEqual(viewport.height)
+    await option.click()
+    await expect(content.getByTestId('mim-compact-value')).toHaveText('banana')
+  })
+}
