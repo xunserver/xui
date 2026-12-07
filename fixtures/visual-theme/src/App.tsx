@@ -8,8 +8,11 @@ const showWarnings =
   typeof window !== 'undefined' &&
   new URLSearchParams(window.location.search).get('warnings') === '1'
 
-const showDataGrid =
-  typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('datagrid')
+const probeParams =
+  typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null
+const showDataGrid = probeParams?.has('datagrid') === true
+const probeTheme = probeParams?.get('theme') ?? 'trading-dark'
+const probeDensity = probeParams?.get('density') ?? 'compact'
 
 export function App() {
   return (
@@ -24,7 +27,11 @@ export function App() {
           <Phase7Probe />
         </>
       )}
-      {showDataGrid ? <DataGridProbe /> : null}
+      {showDataGrid ? (
+        <div data-xui-theme={probeTheme} data-xui-density={probeDensity} data-testid="datagrid-scope">
+          <DataGridProbe />
+        </div>
+      ) : null}
     </div>
   )
 }

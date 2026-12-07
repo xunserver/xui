@@ -349,7 +349,26 @@ test('keeps one body tab stop and leaves header handles separate in an empty gri
   const grid = page.getByTestId('data-grid')
   await expect(grid.locator('[role="grid"]')).toHaveAttribute('aria-rowcount', '2')
   await expect(grid.locator('[tabindex="0"]')).toHaveCount(1)
-  await expect(grid.locator('.xui-data-grid-viewport')).toHaveAttribute('tabindex', '0')
+  const viewport = grid.locator('.xui-data-grid-viewport')
+  await expect(viewport).toHaveAttribute('tabindex', '0')
+  await viewport.focus()
+  await page.keyboard.press('ArrowUp')
+  const firstHeader = grid.locator('[role="columnheader"]').first()
+  await expect(firstHeader).toBeFocused()
+  await page.keyboard.press('ArrowDown')
+  expect(
+    await page.evaluate(
+      () => document.activeElement?.closest('[role="columnheader"]') !== null,
+    ),
+  ).toBe(true)
+  const headerResize = firstHeader.locator('.xui-data-grid-resize-handle')
+  await page.keyboard.press('ArrowRight')
+  await expect(headerResize).toBeFocused()
+  const handleBefore = Number(await headerResize.getAttribute('aria-valuenow'))
+  await page.keyboard.press('ArrowRight')
+  await expect
+    .poll(async () => Number(await headerResize.getAttribute('aria-valuenow')))
+    .toBeGreaterThan(handleBefore)
 })
 
 

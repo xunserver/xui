@@ -115,6 +115,16 @@ export function GridHeader<T>(props: GridHeaderProps<T>): ReactNode {
                   className="xui-data-grid-sort"
                   tabIndex={-1}
                   onClick={(event) => onToggleSort(column.id, event.shiftKey)}
+                  onKeyDown={(event) => {
+                    if (event.key !== 'ArrowRight') return
+                    const handle = event.currentTarget
+                      .closest('[role="columnheader"]')
+                      ?.querySelector<HTMLElement>('.xui-data-grid-resize-handle')
+                    if (handle !== null && handle !== undefined) {
+                      event.preventDefault()
+                      handle.focus()
+                    }
+                  }}
                 >
                   <span className="xui-data-grid-sort-label">{content}</span>
                   <span className="xui-data-grid-sort-indicator" aria-hidden="true">
@@ -143,6 +153,14 @@ export function GridHeader<T>(props: GridHeaderProps<T>): ReactNode {
                   } else if (event.key === 'ArrowRight') {
                     event.preventDefault()
                     onResizeKey(column, 16)
+                  } else if (event.key === 'ArrowUp') {
+                    const sort = event.currentTarget.parentElement?.querySelector<HTMLElement>(
+                      '.xui-data-grid-sort',
+                    )
+                    if (sort !== null && sort !== undefined) {
+                      event.preventDefault()
+                      sort.focus()
+                    }
                   }
                 }}
               />

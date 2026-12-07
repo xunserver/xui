@@ -5,17 +5,22 @@ async function setup(page: Page, delay = 600): Promise<void> {
     ({ delay: cleanupDelay }) => {
       const originalAdd = EventTarget.prototype.addEventListener
       const originalRemove = EventTarget.prototype.removeEventListener
-      const pending = new Map<EventListenerOrEventListenerObject, ReturnType<typeof setTimeout>>()
+      const pending = new Map<
+        EventListenerOrEventListenerObject,
+        Array<{ target: EventTarget; type: string; timer: ReturnType<typeof setTimeout> }>
+      >()
       EventTarget.prototype.addEventListener = function (
         type: string,
         listener: EventListenerOrEventListenerObject | null,
         options?: boolean | AddEventListenerOptions,
       ) {
         if (type === 'keydown' && listener !== null) {
-          const timer = pending.get(listener)
-          if (timer !== undefined) {
-            clearTimeout(timer)
-            pending.delete(listener)
+          const entries = pending.get(listener)
+          const entry = entries?.find((item) => item.target === this && item.type === type)
+          if (entry !== undefined) {
+            clearTimeout(entry.timer)
+            entries?.splice(entries.indexOf(entry), 1)
+            if (entries?.length === 0) pending.delete(listener)
           }
         }
         return originalAdd.call(this, type, listener, options)
@@ -27,13 +32,23 @@ async function setup(page: Page, delay = 600): Promise<void> {
       ) {
         if (type === 'keydown' && listener !== null) {
           const target = this
-          const existing = pending.get(listener)
-          if (existing !== undefined) clearTimeout(existing)
+          const entries = pending.get(listener) ?? []
+          for (const entry of entries) {
+            if (entry.target === target && entry.type === type) clearTimeout(entry.timer)
+          }
+          const remaining = entries.filter(
+            (entry) => entry.target !== target || entry.type !== type,
+          )
           const timer = setTimeout(() => {
-            pending.delete(listener)
+            const current = pending.get(listener) ?? []
+            pending.set(
+              listener,
+              current.filter((entry) => entry.timer !== timer),
+            )
             originalRemove.call(target, type, listener, options)
           }, cleanupDelay)
-          pending.set(listener, timer)
+          remaining.push({ target, type, timer })
+          pending.set(listener, remaining)
           return
         }
         return originalRemove.call(this, type, listener, options)

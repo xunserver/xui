@@ -588,9 +588,22 @@ function DataGridInner<T>(
         aria-multiselectable={selectionMode === 'multiple' ? true : undefined}
         onKeyDown={handleKeyDown}
         onKeyDownCapture={(event) => {
-          if (event.key !== 'ArrowUp') return
           const target = event.target
           if (!(target instanceof HTMLElement)) return
+          if (
+            (event.key === 'ArrowUp' || event.key === 'ArrowRight') &&
+            rowIds.length === 0 &&
+            target === event.currentTarget
+          ) {
+            const firstHeader = scrollRef.current?.querySelector<HTMLElement>('[role="columnheader"]')
+            if (firstHeader !== null && firstHeader !== undefined) {
+              event.preventDefault()
+              event.stopPropagation()
+              firstHeader.focus()
+            }
+            return
+          }
+          if (event.key !== 'ArrowUp') return
           const cell = target.closest<HTMLElement>('[role="gridcell"]')
           if (cell === null || cell.dataset.rowId !== rowIds[0]) return
           const headerCell = scrollRef.current?.querySelector<HTMLElement>(

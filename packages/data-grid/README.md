@@ -258,7 +258,9 @@ resize/reorder, CSS containment, and server pagination are not part of the beta.
 - The grid has one tab stop: the viewport in an empty grid, or the roving body
   cell. Header sort buttons and resize separators are `tabIndex={-1}`; focus a
   header cell from the first body row with ArrowUp, move between header cells
-  with Left/Right, and enter its controls with ArrowDown/Enter/Space.
+  with Left/Right, and enter its controls with ArrowDown/Enter/Space. From the
+  sort button ArrowRight moves to the resize handle; ArrowLeft/Right adjust the
+  width and ArrowUp returns to the sort button.
 - The column resize separator exposes `aria-valuenow`/`valuemin`/`valuemax`,
   `aria-orientation`, and an accessible name; the ARIA bounds are the resolved
   column limits. Left/Right adjust the width by 16px and clamp.

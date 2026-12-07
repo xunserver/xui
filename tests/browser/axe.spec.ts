@@ -50,6 +50,21 @@ for (const scan of SCANS) {
         .count()
       expect(sections).toBeGreaterThan(0)
     }
+    if (scan.url.includes('datagrid=1')) {
+      await expect(page.locator('.xui-data-grid').first()).toBeVisible()
+      const requestedTheme = new URL(scan.url, 'http://localhost').searchParams.get('theme')
+      if (requestedTheme !== null) {
+        expect(
+          await page
+            .locator('.xui-data-grid')
+            .first()
+            .evaluate(
+              (element) =>
+                element.closest('[data-xui-theme]')?.getAttribute('data-xui-theme') ?? null,
+            ),
+        ).toBe(requestedTheme)
+      }
+    }
     let builder = new AxeBuilder({ page }).withTags([
       'wcag2a',
       'wcag2aa',
