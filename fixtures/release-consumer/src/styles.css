@@ -1,0 +1,24 @@
+@import '@xui/theme/tokens.css';
+@import '@xui/theme/trading-dark.css';
+@import '@xui/theme/trading-light.css';
+@import '@xui/react/styles.css';
+@import '@xui/data-grid/styles.css';
+
+[data-xui-theme='company'] {
+  --xui-background: #ffffff;
+  --xui-surface: #f4f6fb;
+  --xui-surface-raised: #ffffff;
+  --xui-foreground: #162033;
+  --xui-muted: #e8edf7;
+  --xui-border: #c9d3e4;
+  --xui-accent: #2457d6;
+}
+
+[data-xui-theme] {
+  background-color: var(--xui-background);
+  color: var(--xui-foreground);
+  min-height: 100vh;
+  padding: 24px;
+}
+
+body { margin: 0; font-family: system-ui, sans-serif; }

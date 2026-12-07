@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "beta": true,
+  "exports": {
+    "root": [
+      "DataGrid",
+      "DataGridCellContext",
+      "DataGridCellKey",
+      "DataGridColumn",
+      "DataGridColumnPinning",
+      "DataGridHandle",
+      "DataGridHeaderContext",
+      "DataGridProps",
+      "DataGridRealtimeOptions",
+      "DataGridRealtimeStore",
+      "DataGridRowId",
+      "DataGridScrollOptions",
+      "DataGridSelectionMode",
+      "DataGridSort",
+      "DataGridState",
+      "DataGridStateUpdater"
+    ]
+  },
+  "props": {
+    "keys": [
+      "'aria-describedby'",
+      "'aria-label'",
+      "'aria-labelledby'",
+      "'data-testid'",
+      "active",
+      "className",
+      "columns",
+      "defaultState",
+      "emptyMessage",
+      "getRowId",
+      "getRowLabel",
+      "height",
+      "id",
+      "manualSorting",
+      "onRowActivate",
+      "onStateChange",
+      "overscan",
+      "realtime",
+      "rowHeight",
+      "rows",
+      "selectionMode",
+      "state",
+      "style"
+    ],
+    "optional": [
+      "'aria-describedby'",
+      "'aria-label'",
+      "'aria-labelledby'",
+      "'data-testid'",
+      "active",
+      "className",
+      "defaultState",
+      "emptyMessage",
+      "getRowLabel",
+      "height",
+      "id",
+      "manualSorting",
+      "onRowActivate",
+      "onStateChange",
+      "overscan",
+      "realtime",
+      "rowHeight",
+      "selectionMode",
+      "state",
+      "style"
+    ],
+    "unions": {
+      "selectionMode": [
+        "none",
+        "single",
+        "multiple"
+      ]
+    }
+  }
+}

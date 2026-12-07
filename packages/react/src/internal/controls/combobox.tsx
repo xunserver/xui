@@ -5,7 +5,9 @@ import {
   forwardRef,
   useCallback,
   useContext,
+  useEffect,
   useMemo,
+  useState,
   type ComponentProps,
   type ComponentPropsWithoutRef,
   type ReactNode,
@@ -147,12 +149,34 @@ export const ComboboxContent = forwardRef<HTMLDivElement, ComboboxContentProps>(
   function ComboboxContent({ children, ...props }, ref) {
     const scope = usePortalScope()
     const container = usePortalContainer()
+    const [scopeHost, setScopeHost] = useState<HTMLDivElement | null>(null)
+    const modalContainer =
+      container !== undefined && container !== null && container.nodeType === 1
+        ? (container as HTMLElement)
+        : null
+    useEffect(() => {
+      if (modalContainer !== null) return undefined
+      const element = document.createElement('div')
+      element.style.display = 'contents'
+      for (const [name, value] of Object.entries(portalScopeAttributes(scope))) {
+        if (value !== undefined) element.setAttribute(name, String(value))
+      }
+      document.body.append(element)
+      setScopeHost(element)
+      return () => {
+        element.remove()
+        setScopeHost(null)
+      }
+    }, [modalContainer, scope])
+    const portalElement = modalContainer ?? scopeHost ?? undefined
+    const keepsLocalScope = modalContainer === null && scopeHost === null
     return (
       <EngineCombobox.ComboboxPopover
-        portal
         {...(props as unknown as EnginePopoverProps)}
-        {...(container !== undefined && container !== null && container.nodeType === 1 ? { portalElement: container as HTMLElement } : {})}
-        {...portalScopeAttributes(scope)}
+        portal
+        {...(portalElement !== undefined ? { portalElement } : {})}
+        {...(modalContainer !== null ? { fixed: true } : {})}
+        {...(keepsLocalScope ? portalScopeAttributes(scope) : {})}
         ref={ref}
       >
         {children}

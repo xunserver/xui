@@ -898,6 +898,8 @@
 
     z-index: 50;
     min-width: 10rem;
+    min-height: 0;
+    height: auto;
     max-height: 16rem;
     overflow-y: auto;
     padding: var(--xui-space-1);
@@ -1011,16 +1013,36 @@
     background-color: var(--dialog-overlay-bg);
   }
 
+  .xui-modal-portal-host {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+  }
+
+  .xui-modal-portal-host .xui-popover-content,
+  .xui-modal-portal-host .xui-menu-content,
+  .xui-modal-portal-host .xui-menu-sub-content,
+  .xui-modal-portal-host .xui-tooltip-content,
+  .xui-modal-portal-host .xui-select-content,
+  .xui-modal-portal-host .xui-combobox-content,
+  .xui-modal-portal-host .xui-dialog-overlay,
+  .xui-modal-portal-host .xui-drawer-overlay,
+  .xui-modal-portal-host .xui-alert-dialog-overlay {
+    pointer-events: auto;
+  }
+
   .xui-dialog-content {
     --dialog-bg: var(--xui-surface-raised);
 
     position: fixed;
-    top: 50%;
-    left: 50%;
+    inset: 0;
+    margin: auto;
     z-index: 50;
     display: flex;
     flex-direction: column;
     width: min(32rem, calc(100vw - 2 * var(--xui-space-4)));
+    height: fit-content;
     max-height: min(85vh, 40rem);
     border: 1px solid var(--xui-border);
     border-radius: var(--xui-radius-overlay);
@@ -1030,7 +1052,6 @@
     font-family: var(--xui-font-sans);
     font-size: var(--xui-font-size-md);
     outline: none;
-    transform: translate(-50%, -50%);
   }
 
   .xui-dialog-content:focus-visible {
@@ -1208,12 +1229,13 @@
     --alert-dialog-border: var(--xui-border);
 
     position: fixed;
-    top: 50%;
-    left: 50%;
+    inset: 0;
+    margin: auto;
     z-index: 50;
     display: flex;
     flex-direction: column;
     width: min(28rem, calc(100vw - 2 * var(--xui-space-4)));
+    height: fit-content;
     max-height: min(85vh, 32rem);
     border: 1px solid var(--alert-dialog-border);
     border-radius: var(--xui-radius-overlay);
@@ -1223,7 +1245,6 @@
     font-family: var(--xui-font-sans);
     font-size: var(--xui-font-size-md);
     outline: none;
-    transform: translate(-50%, -50%);
   }
 
   .xui-alert-dialog-header {

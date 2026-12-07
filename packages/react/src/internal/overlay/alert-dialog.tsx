@@ -110,19 +110,19 @@ export const AlertDialogOverlayContent = forwardRef<
   ref,
 ) {
   const layer = useContext(AlertDialogLayerContext)
-  const [container, setContainer] = useState<HTMLDivElement | null>(null)
-  const mergedRef = useMemo(() => mergeRefs(ref, setContainer), [ref])
+  const [host, setHost] = useState<HTMLDivElement | null>(null)
   return (
     <EngineAlertDialog.Content
       {...props}
-      ref={mergedRef}
+      ref={ref}
       aria-modal={ariaModal ?? true}
       onEscapeKeyDown={(event) => {
         const claimed = layer !== null && claimEscape(layer, event)
         if (!claimed) onDismiss?.('escape')
       }}
     >
-      <PortalContainerProvider container={container}>{children}</PortalContainerProvider>
+      <div ref={setHost} className="xui-modal-portal-host" />
+      <PortalContainerProvider container={host}>{children}</PortalContainerProvider>
     </EngineAlertDialog.Content>
   )
 })

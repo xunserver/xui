@@ -333,6 +333,7 @@ function ControlledDialogSection() {
 }
 
 function NestedThreeSection() {
+  const [clicks, setClicks] = useState(0)
   return (
     <section aria-label="three level nested probe" data-testid="p5-nested-three">
       <Dialog.Root>
@@ -341,6 +342,10 @@ function NestedThreeSection() {
           <Dialog.Header>
             <Dialog.Title>Level one</Dialog.Title>
           </Dialog.Header>
+          <button type="button" data-testid="p5-three-dialog-button" onClick={() => setClicks((value) => value + 1)}>
+            Outer action
+          </button>
+          <output data-testid="p5-three-dialog-clicks">{clicks}</output>
           <Drawer.Root>
             <Drawer.Trigger data-testid="p5-three-drawer-trigger">Open drawer</Drawer.Trigger>
             <Drawer.Content data-testid="p5-three-drawer-content">

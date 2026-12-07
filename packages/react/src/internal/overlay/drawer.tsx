@@ -103,12 +103,11 @@ export const DrawerOverlayContent = forwardRef<HTMLDivElement, DrawerOverlayCont
     ref,
   ) {
     const layer = useContext(DrawerLayerContext)
-    const [container, setContainer] = useState<HTMLDivElement | null>(null)
-    const mergedRef = useMemo(() => mergeRefs(ref, setContainer), [ref])
+    const [host, setHost] = useState<HTMLDivElement | null>(null)
     return (
       <EngineDialog.Content
         {...props}
-        ref={mergedRef}
+        ref={ref}
         data-side={side}
         aria-modal={ariaModal ?? true}
         onEscapeKeyDown={(event) => {
@@ -117,7 +116,8 @@ export const DrawerOverlayContent = forwardRef<HTMLDivElement, DrawerOverlayCont
         }}
         onPointerDownOutside={() => onDismiss?.('outside-press')}
       >
-        <PortalContainerProvider container={container}>{children}</PortalContainerProvider>
+        <div ref={setHost} className="xui-modal-portal-host" />
+        <PortalContainerProvider container={host}>{children}</PortalContainerProvider>
       </EngineDialog.Content>
     )
   },
