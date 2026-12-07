@@ -4,7 +4,13 @@ import { useActivity } from '../store/use-market-data.js'
 export function LogPanel() {
   const activity = useActivity()
   return (
-    <div className="h-full overflow-auto" data-scroll-owner="log">
+    <div
+      className="h-full overflow-auto"
+      data-scroll-owner="log"
+      role="region"
+      aria-label="Activity log"
+      tabIndex={0}
+    >
       <Table.Root aria-label="Activity log">
         <Table.Header>
           <Table.Row>

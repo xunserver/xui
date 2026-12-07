@@ -19,6 +19,7 @@ export function DemoPage() {
         className="docs-demo-frame"
         data-testid="demo-frame"
         title="Trading terminal live demo"
+        tabIndex={0}
         src={siteHref('/demo/')}
         style={{ height }}
         onLoad={(event) => {

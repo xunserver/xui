@@ -16,3 +16,9 @@ export function stripBase(pathname: string): string {
   }
   return pathname === '' ? '/' : pathname
 }
+
+export function rewriteMarkdownLinks(source: string): string {
+  return source.replace(/\]\((\/[^)\s]+)\)/g, (match, path: string) =>
+    path.startsWith(siteBase) ? match : `](${siteHref(path)})`,
+  )
+}

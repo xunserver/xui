@@ -74,7 +74,13 @@ export function WatchlistPanel({
       testId="watchlist-panel"
       actions={<WatchlistDetails symbol={selectedSymbol} />}
     >
-      <div className="h-full overflow-auto" data-scroll-owner="watchlist">
+      <div
+        className="h-full overflow-auto"
+        data-scroll-owner="watchlist"
+        role="region"
+        aria-label="Watchlist"
+        tabIndex={0}
+      >
         <Table.Root aria-label="Watchlist">
           <Table.Header>
             <Table.Row>

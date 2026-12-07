@@ -27,8 +27,7 @@ export function HomePage() {
       </section>
       <p className="docs-lede">
         XUI is a React component library for dense desktop interfaces. Every public component has a Markdown
-        fragment, a generated props table, tested examples, and a machine-readable entry in the manifest. The
-        packages in this repository report <code>0.0.0</code>; treat the API as pre-1.0 and pin versions.
+        fragment, a generated props table, tested examples, and a machine-readable entry in the manifest. This site tracks Core <code>{manifest.core.version}</code> and DataGrid <code>{manifest.dataGrid.version}</code> beta; pin the published versions.
       </p>
       <div className="docs-home-actions">
         <a className="docs-button-link" href={siteHref("/components/")}>

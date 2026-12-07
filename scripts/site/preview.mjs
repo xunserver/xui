@@ -33,7 +33,14 @@ const server = createServer((request, response) => {
     response.end('not found')
     return
   }
-  let relative = decodeURIComponent(url.pathname.slice(prefix.length + 1))
+  let relative
+  try {
+    relative = decodeURIComponent(url.pathname.slice(prefix.length + 1))
+  } catch {
+    response.writeHead(400, { 'content-type': 'text/plain' })
+    response.end('bad request')
+    return
+  }
   if (relative === '' || relative.endsWith('/')) relative += 'index.html'
   const file = path.resolve(siteDist, relative)
   if (!file.startsWith(siteDist + path.sep) || !existsSync(file) || !statSync(file).isFile()) {

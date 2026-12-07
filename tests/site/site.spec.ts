@@ -1,12 +1,29 @@
 import AxeBuilder from '@axe-core/playwright'
+import { readFileSync } from 'node:fs'
+import path from 'node:path'
 import { expect, test } from '@playwright/test'
+
+const root = process.cwd()
+const coreVersion = (JSON.parse(readFileSync(path.join(root, 'packages/react/package.json'), 'utf8')) as { version: string }).version
+const manifest = JSON.parse(readFileSync(path.join(root, 'apps/docs/public/components.json'), 'utf8')) as { components: Array<{ slug: string; importPath: string }>; dataGrid: { version: string } }
+
+async function expectBasedLinks(page: import('@playwright/test').Page) {
+  const hrefs = await page.locator('a[href]').evaluateAll((anchors) =>
+    anchors.map((anchor) => anchor.getAttribute('href') ?? ''),
+  )
+  for (const href of hrefs) {
+    if (href.startsWith('/') && !href.startsWith('/xui/')) {
+      throw new Error(`root-absolute link in /xui site: ${href}`)
+    }
+  }
+}
 
 test('serves prerendered routes, assets, and AI artifacts under /xui/', async ({ page, request }) => {
   const response = await page.goto('./')
   expect(response?.status()).toBe(200)
-  await expect(page.getByTestId('site-status')).toContainText('1.0.0-rc')
-  await expect(page.getByTestId('site-status')).toContainText('46')
-  await expect(page.getByTestId('site-status')).toContainText('beta')
+  await expect(page.getByTestId('site-status')).toContainText(coreVersion)
+  await expect(page.getByTestId('site-status')).toContainText(String(manifest.components.length))
+  await expect(page.getByTestId('site-status')).toContainText(`${manifest.dataGrid.version} beta`)
   await expect(page.getByTestId('site-status')).toContainText('Last updated')
 
   const html = await page.content()
@@ -17,8 +34,9 @@ test('serves prerendered routes, assets, and AI artifacts under /xui/', async ({
     expect((await request.get(asset)).status(), asset).toBe(200)
   }
 
-  const manifest = await (await request.get('components.json')).json()
-  expect(manifest.components).toHaveLength(46)
+  await expectBasedLinks(page)
+  const requestedManifest = await (await request.get('components.json')).json()
+  expect(requestedManifest.components).toHaveLength(manifest.components.length)
   for (const component of manifest.components) {
     const pageResponse = await page.goto(`components/${component.slug}/`)
     expect(pageResponse?.status(), component.slug).toBe(200)
@@ -37,6 +55,17 @@ test('serves prerendered routes, assets, and AI artifacts under /xui/', async ({
   for (const artifact of ['components.json', 'llms.txt', 'docs/components/button.md']) {
     expect((await request.get(artifact)).status(), artifact).toBe(200)
   }
+  const llms = await (await request.get('llms.txt')).text()
+  for (const match of llms.matchAll(/\]\((\/[^)\s]+)\)/g)) {
+    expect(match[1]!.startsWith('/xui/'), match[1]!).toBe(true)
+  }
+  for (const component of requestedManifest.components as Array<{ docs: string }>) {
+    expect(component.docs.startsWith('/xui/'), component.docs).toBe(true)
+  }
+  await page.goto('components/button/')
+  await expectBasedLinks(page)
+  await page.goto('guides/ai/')
+  await expectBasedLinks(page)
 })
 
 test('the live demo loads in the site iframe and remains interactive', async ({ page }) => {
@@ -49,6 +78,10 @@ test('the live demo loads in the site iframe and remains interactive', async ({ 
   await frame.getByTestId('stream-toggle').click()
   await expect(frame.getByTestId('stream-toggle')).toHaveText('Resume')
   await expect(frame.getByTestId('order-buy')).toBeVisible()
+  const results = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+    .analyze()
+  expect(results.violations.map((violation) => ({ id: violation.id, targets: violation.nodes.map((node) => node.target) }))).toEqual([])
 })
 
 test('unknown routes fall back to the prerendered home document', async ({ page }) => {
