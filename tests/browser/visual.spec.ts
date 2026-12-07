@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { expect, test, type Locator, type Page, type TestInfo } from '@playwright/test'
 
 /*
@@ -6,6 +7,35 @@ import { expect, test, type Locator, type Page, type TestInfo } from '@playwrigh
  * are not part of the committed evidence set until Phase 8 baselines.
  */
 const requireBaselines = process.env.XUI_VISUAL_BASELINES === '1'
+
+const fontBase64 = (name: string): string =>
+  readFileSync(new URL(`../visual/fonts/${name}`, import.meta.url)).toString('base64')
+
+const deterministicFontCss = `
+  @font-face {
+    font-family: 'XUI Visual Sans';
+    src: url(data:font/ttf;base64,${fontBase64('DejaVuSans.ttf')}) format('truetype');
+    font-weight: 400;
+    font-display: block;
+  }
+  @font-face {
+    font-family: 'XUI Visual Sans';
+    src: url(data:font/ttf;base64,${fontBase64('DejaVuSans-Bold.ttf')}) format('truetype');
+    font-weight: 700;
+    font-display: block;
+  }
+  @font-face {
+    font-family: 'XUI Visual Mono';
+    src: url(data:font/ttf;base64,${fontBase64('DejaVuSansMono.ttf')}) format('truetype');
+    font-weight: 400;
+    font-display: block;
+  }
+  html, body { font-family: 'XUI Visual Sans', sans-serif; }
+  :root, [data-xui-theme] {
+    --xui-font-sans: 'XUI Visual Sans', sans-serif;
+    --xui-font-mono: 'XUI Visual Mono', monospace;
+  }
+`
 
 interface ComponentSpec {
   key: string
@@ -61,15 +91,7 @@ async function openProbe(
   await page.setViewportSize({ width: 1280, height: 800 })
   const params = new URLSearchParams({ component, theme, density, state })
   await page.goto(`/?${params.toString()}`)
-  await page.addStyleTag({
-    content: `
-      html, body { font-family: sans-serif; }
-      :root, [data-xui-theme] {
-        --xui-font-sans: sans-serif;
-        --xui-font-mono: monospace;
-      }
-    `,
-  })
+  await page.addStyleTag({ content: deterministicFontCss })
   await page
     .locator('[data-testid="phase5-probe"], [data-testid="phase6-probe"], [data-testid="phase7-probe"]')
     .first()
