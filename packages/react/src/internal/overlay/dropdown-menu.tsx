@@ -141,7 +141,7 @@ export function MenuOverlayRoot({ open, defaultOpen, onOpenChange, children }: M
   return (
     <MenuLayerContext.Provider value={layer}>
       <PortalScopeProvider scope={scope} capture={capture}>
-      <PortalScopeAnchor />
+        <PortalScopeAnchor />
         <MenuWrapFocusContext.Provider value={{ wrapFocus, setWrapFocus }}>
           <EngineDropdownMenu.Root open={resolvedOpen} onOpenChange={setOpen} modal>
             {children}

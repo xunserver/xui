@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { PortalScopeProbe } from './PortalScopeProbe.js'
 import {
   Accordion,
   AlertDialog,
@@ -260,7 +261,6 @@ function CollapsibleSection({ open }: { open: boolean }) {
 
 function ControlledNoTriggerSection() {
   const [companyOpen, setCompanyOpen] = useState(false)
-  const [lightOpen, setLightOpen] = useState(false)
   return (
     <>
       <section data-xui-theme="company" data-xui-density="compact" data-testid="p5-no-trigger-company">
@@ -407,6 +407,7 @@ export function Phase5Probe() {
       <NestedSection />
       <ControlledDialogSection />
       <ControlledNoTriggerSection />
+      <PortalScopeProbe theme="company" />
     </div>
   )
 }

@@ -35,12 +35,15 @@ export function readPortalScope(element: Element | null): PortalScope {
   }
 }
 
+export type PortalScopeCaptureSource = 'trigger' | 'anchor'
+
 export interface PortalScopeContextValue {
   scope: PortalScope
-  capture: (element: Element | null) => void
+  capture: (element: Element | null, source?: PortalScopeCaptureSource) => void
 }
 
-const NOOP_CAPTURE = (_element: Element | null): void => undefined
+const NOOP_CAPTURE = (_element: Element | null, _source?: PortalScopeCaptureSource): void =>
+  undefined
 
 const PortalScopeContext = createContext<PortalScopeContextValue>({
   scope: EMPTY_SCOPE,
@@ -66,26 +69,41 @@ export function usePortalScope(): PortalScope {
 }
 
 export function usePortalScopeCapture(): (element: Element | null) => void {
-  return useContext(PortalScopeContext).capture
+  const capture = useContext(PortalScopeContext).capture
+  return useCallback((element: Element | null) => capture(element, 'trigger'), [capture])
+}
+
+export function usePortalScopeAnchorCapture(): (element: Element | null) => void {
+  const capture = useContext(PortalScopeContext).capture
+  return useCallback((element: Element | null) => capture(element, 'anchor'), [capture])
 }
 
 export function usePortalScopeState(): readonly [
   PortalScope,
-  (element: Element | null) => void,
+  (element: Element | null, source?: PortalScopeCaptureSource) => void,
 ] {
   const [scope, setScope] = useState<PortalScope>(EMPTY_SCOPE)
-  const capture = useCallback((element: Element | null) => {
-    if (element === null) return
-    const next = readPortalScope(element)
-    setScope((previous) =>
-      previous.theme === next.theme && previous.density === next.density ? previous : next,
-    )
-  }, [])
+  // Trigger capture wins over the root anchor. Refs attach before layout
+  // effects, so a rendered Trigger marks this before the anchor effect runs;
+  // the flag also keeps a late/misplaced anchor from overriding it.
+  const triggerCaptured = useRef(false)
+  const capture = useCallback(
+    (element: Element | null, source: PortalScopeCaptureSource = 'anchor') => {
+      if (element === null) return
+      if (source === 'anchor' && triggerCaptured.current) return
+      if (source === 'trigger') triggerCaptured.current = true
+      const next = readPortalScope(element)
+      setScope((previous) =>
+        previous.theme === next.theme && previous.density === next.density ? previous : next,
+      )
+    },
+    [],
+  )
   return [scope, capture] as const
 }
 
 export function PortalScopeAnchor() {
-  const capture = usePortalScopeCapture()
+  const capture = usePortalScopeAnchorCapture()
   const ref = useRef<HTMLDivElement>(null)
   useIsomorphicLayoutEffect(() => {
     capture(ref.current)

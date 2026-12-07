@@ -95,7 +95,7 @@ export function ContextMenuOverlayRoot({
   return (
     <ContextMenuLayerContext.Provider value={layer}>
       <PortalScopeProvider scope={scope} capture={capture}>
-      <PortalScopeAnchor />
+        <PortalScopeAnchor />
         <ContextMenuWrapFocusContext.Provider value={{ wrapFocus, setWrapFocus }}>
           <EngineContextMenu.Root open={resolvedOpen} onOpenChange={setOpen} modal>
             {children}

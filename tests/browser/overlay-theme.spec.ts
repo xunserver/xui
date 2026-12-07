@@ -169,3 +169,91 @@ test('controlled nested trading-light overlay without a Trigger inherits the lig
   await page.keyboard.press('Escape')
   await expect(lightDrawer).toHaveCount(0)
 })
+
+const NO_TRIGGER_OVERLAYS = [
+  'dialog',
+  'alert-dialog',
+  'drawer',
+  'popover',
+  'dropdown-menu',
+  'context-menu',
+  'tooltip',
+  'select',
+  'combobox',
+] as const
+
+async function expectNoTriggerScope(
+  page: Page,
+  name: string,
+  expectedTheme: string,
+  expectedBorder: string,
+) {
+  await page.goto(`/?probe=1&scope=${expectedTheme === 'company' ? 'company' : 'light'}`)
+  await page.getByTestId(`scope-${name}-open`).click()
+  const content = page.getByTestId(`scope-${name}-content`)
+  await expect(content).toBeVisible()
+  await expectScope(content, expectedTheme)
+  const colors = await content.evaluate((element) => {
+    const style = getComputedStyle(element)
+    return {
+      background: style.backgroundColor,
+      topWidth: style.borderTopWidth,
+      top: style.borderTopColor,
+      inlineWidth: style.borderInlineStartWidth,
+      inline: style.borderInlineStartColor,
+    }
+  })
+  const tooltip =
+    expectedTheme === 'company'
+      ? { background: 'rgb(4, 47, 46)', border: 'rgb(19, 78, 74)' }
+      : { background: 'rgb(11, 15, 20)', border: 'rgb(101, 116, 130)' }
+  expect(colors.background).toBe(name === 'tooltip' ? tooltip.background : 'rgb(255, 255, 255)')
+  expect(colors.topWidth === '0px' ? colors.inline : colors.top).toBe(
+    name === 'tooltip' ? tooltip.border : expectedBorder,
+  )
+}
+
+test('every company overlay without a Trigger inherits company tokens', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'company-theme', 'company fixture')
+  for (const name of NO_TRIGGER_OVERLAYS) {
+    await expectNoTriggerScope(page, name, 'company', 'rgb(15, 118, 110)')
+  }
+})
+
+test('every nested trading-light overlay without a Trigger inherits light tokens', async ({
+  page,
+}, testInfo) => {
+  test.skip(
+    !['vite-react', 'no-tailwind', 'visual-theme'].includes(testInfo.project.name),
+    'runs on light-capable fixtures',
+  )
+  for (const name of NO_TRIGGER_OVERLAYS) {
+    await expectNoTriggerScope(page, name, 'trading-light', 'rgb(123, 138, 153)')
+  }
+})
+
+test('a Trigger wins over the root anchor when their scopes differ', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'vite-react', 'vite fixture')
+  await page.goto('/?probe=1&scope=light')
+  await page.getByTestId('scope-trigger-priority-open').click()
+  const content = page.getByTestId('scope-trigger-priority-content')
+  await expect(content).toBeVisible()
+  await expectScope(content, 'company')
+})
+
+test('with-trigger menu and tooltip overlays keep the root scope', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'vite-react', 'vite fixture')
+  await page.goto('/?probe=1')
+
+  await page.getByTestId('p5-menu-trigger').click()
+  await expectScope(page.getByRole('menu'), 'trading-dark')
+  await page.keyboard.press('Escape')
+
+  await page.getByTestId('p5-context-region').focus()
+  await page.keyboard.press('Shift+F10')
+  await expectScope(page.getByRole('menu'), 'trading-dark')
+  await page.keyboard.press('Escape')
+
+  await page.getByTestId('p5-tooltip-trigger').hover()
+  await expectScope(page.getByRole('tooltip'), 'trading-dark')
+})

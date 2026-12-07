@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { PortalScopeProbe } from './PortalScopeProbe'
 import {
   Accordion,
   AlertDialog,
@@ -278,19 +279,6 @@ function ControlledNoTriggerSection() {
           </AlertDialog.Content>
         </AlertDialog.Root>
       </section>
-      <section data-xui-theme="trading-light" data-xui-density="compact" data-testid="p5-no-trigger-light">
-        <Button data-testid="p5-no-trigger-light-open" onClick={() => setLightOpen(true)}>
-          Open light drawer
-        </Button>
-        <Drawer.Root open={lightOpen} onOpenChange={setLightOpen}>
-          <Drawer.Content data-testid="p5-no-trigger-light-content">
-            <Drawer.Header>
-              <Drawer.Title>Light drawer</Drawer.Title>
-            </Drawer.Header>
-            <Drawer.Body>No trigger, controlled open.</Drawer.Body>
-          </Drawer.Content>
-        </Drawer.Root>
-      </section>
     </>
   )
 }
@@ -420,6 +408,15 @@ export function Phase5Probe() {
       <NestedSection />
       <ControlledDialogSection />
       <ControlledNoTriggerSection />
+      {new URLSearchParams(window.location.search).get('scope') !== null ? (
+        <PortalScopeProbe
+          theme={
+            new URLSearchParams(window.location.search).get('scope') === 'company'
+              ? 'company'
+              : 'trading-light'
+          }
+        />
+      ) : null}
     </div>
   )
 }

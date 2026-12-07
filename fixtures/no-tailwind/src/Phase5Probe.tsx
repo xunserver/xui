@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { PortalScopeProbe } from './PortalScopeProbe.js'
 import {
   Accordion,
   AlertDialog,
@@ -420,6 +421,15 @@ export function Phase5Probe() {
       <NestedSection />
       <ControlledDialogSection />
       <ControlledNoTriggerSection />
+      {new URLSearchParams(window.location.search).get('scope') !== null ? (
+        <PortalScopeProbe
+          theme={
+            new URLSearchParams(window.location.search).get('scope') === 'company'
+              ? 'company'
+              : 'trading-light'
+          }
+        />
+      ) : null}
     </div>
   )
 }
