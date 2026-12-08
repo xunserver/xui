@@ -96,7 +96,9 @@ interface DateDisplay {
   complete: boolean
   /** Stable key for change detection; null while the input is partial. */
   key: string | null
-  /** The date value, or null when the input is partial or not a real date. */
+  /** A YYYY-MM-DD candidate when all segments are numeric, even if invalid. */
+  candidate: string | null
+  /** The parsed date, or null when the input is partial or not a real date. */
   date: XuiDate | null
 }
 
@@ -109,23 +111,33 @@ function readDateDisplay(segments: readonly EngineDateSegment[]): DateDisplay {
   const month = segments.find((segment) => segment.type === 'month')
   const day = segments.find((segment) => segment.type === 'day')
   if (year === undefined || month === undefined || day === undefined) {
-    return { complete: false, key: null, date: null }
+    return { complete: false, key: null, candidate: null, date: null }
   }
   if (year.isPlaceholder || month.isPlaceholder || day.isPlaceholder) {
-    return { complete: false, key: null, date: null }
+    return { complete: false, key: null, candidate: null, date: null }
   }
   const monthNumber = Number(month.text)
   const dayNumber = Number(day.text)
   if (!Number.isInteger(monthNumber) || !Number.isInteger(dayNumber)) {
-    return { complete: true, key: `invalid:${year.text}-${month.text}-${day.text}`, date: null }
+    return {
+      complete: true,
+      key: `invalid:${year.text}-${month.text}-${day.text}`,
+      candidate: null,
+      date: null,
+    }
   }
   const monthText = String(monthNumber).padStart(2, '0')
   const dayText = String(dayNumber).padStart(2, '0')
   if (!YEAR_PATTERN.test(year.text)) {
-    return { complete: true, key: `invalid:${year.text}-${monthText}-${dayText}`, date: null }
+    return {
+      complete: true,
+      key: `invalid:${year.text}-${monthText}-${dayText}`,
+      candidate: null,
+      date: null,
+    }
   }
   const key = `${year.text}-${monthText}-${dayText}`
-  return { complete: true, key, date: parseXuiDate(key) }
+  return { complete: true, key, candidate: key, date: parseXuiDate(key) }
 }
 
 function isAllowedDate(
@@ -137,6 +149,24 @@ function isAllowedDate(
   if (min !== undefined && date < min) return false
   if (max !== undefined && date > max) return false
   return isDateDisabled?.(date) !== true
+}
+
+type DateInputStatus = 'valid' | 'invalid' | 'unknown'
+
+const DATE_SHAPE = /^\d{4}-\d{2}-\d{2}$/
+
+// Shared by the typed-segment path and the paste path so both agree on which
+// complete inputs are invalid (nonexistent dates, out-of-range, disabled).
+function classifyDateInput(
+  value: string,
+  min: XuiDate | undefined,
+  max: XuiDate | undefined,
+  isDateDisabled: ((date: XuiDate) => boolean) | undefined,
+): DateInputStatus {
+  if (!DATE_SHAPE.test(value)) return 'unknown'
+  const parsed = parseXuiDate(value)
+  if (parsed === null) return 'invalid'
+  return isAllowedDate(parsed, min, max, isDateDisabled) ? 'valid' : 'invalid'
 }
 
 export function DatePickerRoot({
@@ -179,6 +209,8 @@ export function DatePickerRoot({
   const restoreFocusOnCloseRef = useRef(false)
   const fieldRef = useRef<HTMLDivElement>(null)
   const restoreTargetRef = useRef<XuiDate | null>(initialValueRef.current ?? null)
+  const streamDigitsRef = useRef('')
+  const [streamDate, setStreamDate] = useState<XuiDate | null>(null)
   const resolvedOpen = open ?? internalOpen
   const setOpen = (next: boolean) => {
     if (open === undefined) setInternalOpen(next)
@@ -230,9 +262,17 @@ export function DatePickerRoot({
     },
   })
   const display = readDateDisplay(fieldState.segments)
-  const displayAllowed =
-    display.date !== null &&
-    isAllowedDate(display.date, min, max, isDateDisabled)
+  const displayStatus: DateInputStatus = display.complete
+    ? display.candidate === null
+      ? 'invalid'
+      : classifyDateInput(display.candidate, min, max, isDateDisabled)
+    : 'unknown'
+  const displayAllowed = displayStatus === 'valid'
+  const displayEntered = fieldState.segments.some(
+    (segment) =>
+      (segment.type === 'year' || segment.type === 'month' || segment.type === 'day') &&
+      !segment.isPlaceholder,
+  )
   useEffect(() => {
     if (value === undefined) return
     if (value === lastSyncedValueRef.current) return
@@ -269,16 +309,57 @@ export function DatePickerRoot({
     if (value !== undefined && display.date === value) return
     onValueChange?.(display.date)
   }, [display.key, display.date, displayAllowed, value, onValueChange])
+  const resetStream = () => {
+    streamDigitsRef.current = ''
+  }
+  const recordDigit = (digit: string) => {
+    const digits = `${streamDigitsRef.current}${digit}`
+    if (digits.length < 8) {
+      streamDigitsRef.current = digits
+      return
+    }
+    resetStream()
+    // A continuous eight-digit stream is canonical MMDDYYYY regardless of
+    // which segment had focus when the user started typing.
+    const candidate = `${digits.slice(4, 8)}-${digits.slice(0, 2)}-${digits.slice(2, 4)}`
+    if (classifyDateInput(candidate, min, max, isDateDisabled) === 'valid') {
+      setStreamDate(candidate as XuiDate)
+    }
+  }
+  const commitPastedText = (text: string): 'unknown' | 'handled' => {
+    resetStream()
+    const next = text.trim()
+    const status = classifyDateInput(next, min, max, isDateDisabled)
+    if (status === 'unknown') return 'unknown'
+    if (status === 'invalid') {
+      setInternalInvalid(true)
+      return 'handled'
+    }
+    setInternalInvalid(false)
+    restoreTargetRef.current = next as XuiDate
+    fieldState.setValue(EngineParseDate(next))
+    return 'handled'
+  }
+  useEffect(() => {
+    if (streamDate === null) return
+    setStreamDate(null)
+    setInternalInvalid(false)
+    restoreTargetRef.current = streamDate
+    fieldState.setValue(EngineParseDate(streamDate))
+  }, [fieldState, streamDate])
   const restoreCommitted = () => {
     setInternalInvalid(false)
+    resetStream()
     const target = restoreTargetRef.current
     skipDisplayKeyRef.current = target
     fieldState.setValue(target === null ? null : EngineParseDate(target))
   }
+  const partialInvalid = !display.complete && displayEntered
   const resolvedInvalid =
     invalid === true ||
     field?.invalid === true ||
     internalInvalid ||
+    partialInvalid ||
     (display.complete && !displayAllowed) ||
     fieldState.isInvalid
   useEffect(() => {
@@ -320,6 +401,9 @@ export function DatePickerRoot({
     restoreFocusOnCloseRef,
     restoreCommitted,
     blurInvalidRef,
+    recordDigit,
+    resetStream,
+    commitPastedText,
   }
   return (
     <DatePickerContext.Provider value={context}>
@@ -368,6 +452,9 @@ export function DatePickerInput({
     commitRejected,
     restoreCommitted,
     blurInvalidRef,
+    recordDigit,
+    resetStream,
+    commitPastedText,
   } = useDatePickerContext()
   const ref = fieldRef
   const describedBy = [
@@ -376,6 +463,26 @@ export function DatePickerInput({
   ]
     .filter((value): value is string => Boolean(value))
     .join(' ')
+  const streamHandlerRef = useRef<(event: Event) => void>(() => {})
+  streamHandlerRef.current = (event) => {
+    const input = event as InputEvent
+    if (
+      input.inputType === 'insertText' &&
+      typeof input.data === 'string' &&
+      /^\d$/.test(input.data)
+    ) {
+      recordDigit(input.data)
+    } else {
+      resetStream()
+    }
+  }
+  useEffect(() => {
+    const element = ref.current
+    if (element === null) return
+    const onBeforeInput = (event: Event) => streamHandlerRef.current(event)
+    element.addEventListener('beforeinput', onBeforeInput, true)
+    return () => element.removeEventListener('beforeinput', onBeforeInput, true)
+  }, [ref])
   const { fieldProps, inputProps } = EngineUseDateField(
     {
       ...(field === null ? { 'aria-label': 'Date' } : { 'aria-labelledby': field.labelId }),
@@ -402,14 +509,11 @@ export function DatePickerInput({
       className={['xui-date-picker-field', className].filter(Boolean).join(' ')}
       data-testid={testId}
       aria-invalid={invalid ? true : undefined}
+      onPointerDownCapture={() => resetStream()}
       onPaste={(event) => {
         if (disabled || readOnly) return
         const text = event.clipboardData?.getData('text/plain').trim() ?? ''
-        const parsed = parseXuiDate(text)
-        if (parsed === null) return
-        event.preventDefault()
-        restoreTargetRef.current = parsed
-        fieldState.setValue(EngineParseDate(parsed))
+        if (commitPastedText(text) !== 'unknown') event.preventDefault()
       }}
       onKeyDown={(event) => {
         if (event.key !== 'Escape') {
@@ -428,6 +532,9 @@ export function DatePickerInput({
         if (invalidAtBlur) blurInvalidRef.current = true
         engineOnBlur?.(event)
         blurInvalidRef.current = false
+        if (!fieldRef.current?.contains(event.relatedTarget as Node | null)) {
+          resetStream()
+        }
       }}
     >
       {fieldState.segments.map((segment: EngineDateSegment, index: number) => (
@@ -478,6 +585,7 @@ export function DatePickerContent({
     dismissRef,
     restoreFocusOnCloseRef,
     restoreTargetRef,
+    resetStream,
   } = useDatePickerContext()
   useEffect(() => {
     dismissRef.current = onDismiss
@@ -519,6 +627,7 @@ export function DatePickerContent({
           if (next === null) return
           restoreTargetRef.current = next
           restoreFocusOnCloseRef.current = true
+          resetStream()
           fieldState.setValue(EngineParseDate(next))
           setOpen(false)
         }}
@@ -531,7 +640,8 @@ export function DatePickerContent({
 }
 
 export function DatePickerClear(props: DatePickerClearProps) {
-  const { fieldState, disabled, readOnly, restoreTargetRef } = useDatePickerContext()
+  const { fieldState, disabled, readOnly, restoreTargetRef, resetStream } =
+    useDatePickerContext()
   return (
     <button
       {...props}
@@ -541,6 +651,7 @@ export function DatePickerClear(props: DatePickerClearProps) {
       data-testid="date-picker-clear"
       onClick={() => {
         restoreTargetRef.current = null
+        resetStream()
         fieldState.setValue(null)
       }}
     >

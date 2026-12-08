@@ -39,6 +39,12 @@ export interface DatePickerContextValue {
   /** Restore the last committed date to the display without emitting onValueChange. */
   restoreCommitted: () => void
   blurInvalidRef: { current: boolean }
+  /** Feed one typed digit into the continuous MMDDYYYY stream tracker. */
+  recordDigit: (digit: string) => void
+  /** Drop the current continuous typing stream. */
+  resetStream: () => void
+  /** Shared paste validation; returns unknown when the text is not a date shape. */
+  commitPastedText: (text: string) => 'unknown' | 'handled'
 }
 
 export const DatePickerContext = createContext<DatePickerContextValue | null>(null)

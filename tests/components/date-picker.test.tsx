@@ -390,9 +390,50 @@ describe('DatePicker invalid input', () => {
     const view = renderPicker({ onValueChange, onInvalidChange })
     typeInto(segment(view.container, 'month'), ['1', '2'])
     expect(onValueChange).not.toHaveBeenCalled()
-    expect(onInvalidChange).not.toHaveBeenCalledWith(true)
-    expect(view.container.querySelector('.xui-date-picker')?.hasAttribute('data-invalid')).toBe(false)
+    expect(onInvalidChange).toHaveBeenLastCalledWith(true)
+    expect(view.container.querySelector('.xui-date-picker')?.hasAttribute('data-invalid')).toBe(true)
     expect(hiddenInput(view.container).value).toBe('')
+    view.unmount()
+  })
+
+  it('partial input marks invalid', () => {
+    const onValueChange = vi.fn()
+    const onInvalidChange = vi.fn()
+    const view = renderPicker({
+      defaultValue: '2026-03-05',
+      onValueChange,
+      onInvalidChange,
+    })
+    const day = segment(view.container, 'day')
+    act(() => day.focus())
+    backspace(day)
+
+    expect(onValueChange).not.toHaveBeenCalled()
+    expect(hiddenInput(view.container).value).toBe('')
+    expect(view.container.querySelector('.xui-date-picker')?.hasAttribute('data-invalid')).toBe(true)
+    expect(onInvalidChange).toHaveBeenLastCalledWith(true)
+    view.unmount()
+  })
+
+  it('pasted nonexistent date marks invalid and empties the hidden input', () => {
+    const onValueChange = vi.fn()
+    const onInvalidChange = vi.fn()
+    const view = renderPicker({
+      defaultValue: '2026-03-05',
+      onValueChange,
+      onInvalidChange,
+    })
+    const field = view.container.querySelector('.xui-date-picker-field') as HTMLElement
+
+    paste(field, '2026-02-30')
+
+    expect(onValueChange).not.toHaveBeenCalled()
+    expect(hiddenInput(view.container).value).toBe('')
+    expect(view.container.querySelector('.xui-date-picker')?.hasAttribute('data-invalid')).toBe(true)
+    expect(onInvalidChange).toHaveBeenLastCalledWith(true)
+    expect(segment(view.container, 'month').textContent).toBe('3')
+    expect(segment(view.container, 'day').textContent).toBe('5')
+    expect(segment(view.container, 'year').textContent).toBe('2026')
     view.unmount()
   })
 
@@ -402,9 +443,15 @@ describe('DatePicker invalid input', () => {
     const field = view.container.querySelector('.xui-date-picker-field') as HTMLElement
 
     paste(field, '2026-13-05')
-    paste(field, '2026-02-30')
-    paste(field, '2026-02-28')
+    expect(onValueChange).not.toHaveBeenCalled()
+    expect(hiddenInput(view.container).value).toBe('')
+    expect(view.container.querySelector('.xui-date-picker')?.hasAttribute('data-invalid')).toBe(true)
 
+    paste(field, '2026-02-30')
+    expect(onValueChange).not.toHaveBeenCalled()
+    expect(hiddenInput(view.container).value).toBe('')
+
+    paste(field, '2026-02-28')
     expect(onValueChange).toHaveBeenCalledTimes(1)
     expect(onValueChange).toHaveBeenCalledWith('2026-02-28')
     expect(hiddenInput(view.container).value).toBe('2026-02-28')
@@ -432,6 +479,30 @@ describe('DatePicker real typing sequences', () => {
     ['year first', [['year', '2026'], ['month', '03'], ['day', '21']]],
     ['continuous from month', [['month', '03212026']]],
   ] as const satisfies ReadonlyArray<readonly [string, ReadonlyArray<readonly [SegmentType, string]>]>
+
+  for (const mode of ['uncontrolled', 'controlled'] as const) {
+    for (const [segmentType, label] of [
+      ['day', 'day segment'],
+      ['year', 'year segment'],
+    ] as const) {
+      it(`${mode} continuous typing from the ${label} reaches 2026-03-21`, () => {
+        const onValueChange = vi.fn()
+        const view =
+          mode === 'controlled'
+            ? render(<ControlledTypingPicker onValueChange={onValueChange} />)
+            : renderPicker({ onValueChange })
+
+        typeDate(view.container, [[segmentType, '03212026']])
+
+        expect(hiddenInput(view.container).value).toBe('2026-03-21')
+        expect(onValueChange).toHaveBeenLastCalledWith('2026-03-21')
+        expect(segment(view.container, 'month').textContent).toBe('3')
+        expect(segment(view.container, 'day').textContent).toBe('21')
+        expect(segment(view.container, 'year').textContent).toBe('2026')
+        view.unmount()
+      })
+    }
+  }
 
   for (const mode of ['uncontrolled', 'controlled'] as const) {
     for (const [name, steps] of orders) {
