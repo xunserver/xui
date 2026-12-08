@@ -22,3 +22,31 @@ test.describe('trading terminal accessibility', () => {
     })
   }
 })
+
+test('has no axe violations when the terminal is embedded in a short iframe', async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name !== 'trading-terminal', 'terminal project only')
+  await page.setViewportSize({ width: 1280, height: 760 })
+  await page.goto('/?static=1&skin=trading-dark')
+  await page.getByTestId('terminal-root').waitFor()
+  await page.evaluate(() => {
+    const iframe = document.createElement('iframe')
+    iframe.title = 'Terminal demo'
+    iframe.src = '/?static=1&skin=trading-dark'
+    iframe.style.width = '100%'
+    iframe.style.height = '760px'
+    iframe.style.border = '0'
+    document.body.append(iframe)
+  })
+  await page.frameLocator('iframe[title="Terminal demo"]').getByTestId('terminal-root').waitFor()
+  const results = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+    .analyze()
+  expect(
+    results.violations.map((violation) => ({
+      id: violation.id,
+      targets: violation.nodes.map((node) => node.target),
+    })),
+  ).toEqual([])
+})

@@ -62,6 +62,9 @@ export function OrderEntry({ symbol }: { symbol: string }) {
     <form
       className="flex h-full flex-col gap-2 overflow-auto p-2"
       data-scroll-owner="order-entry"
+      role="region"
+      aria-label="Order ticket"
+      tabIndex={0}
       onSubmit={(event) => event.preventDefault()}
       data-testid="order-entry"
     >

@@ -1,10 +1,12 @@
 import { ExampleProviders } from './ExampleProviders'
 import { exampleComponent, exampleSource } from '../docs'
+import { siteHref } from '../base'
 
 export function ExampleFrame({ slug, id }: { slug: string; id: string }) {
   const Example = exampleComponent(slug, id)
   const source = exampleSource(slug, id)
   const path = `/docs/examples/${slug}/${id}.tsx`
+  const href = siteHref(path)
   if (Example === undefined) {
     return (
       <div className="docs-example docs-example-missing" data-testid={`docs-example-${slug}-${id}`}>
@@ -22,7 +24,7 @@ export function ExampleFrame({ slug, id }: { slug: string; id: string }) {
       <details className="docs-example-source">
         <summary>Source code</summary>
         <p className="docs-example-source-link">
-          <a href={path}>{path}</a>
+          <a href={href}>{path}</a>
         </p>
         <pre>
           <code>{source ?? 'Source unavailable.'}</code>

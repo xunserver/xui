@@ -1,3 +1,4 @@
+import { rewriteMarkdownLinks, siteHref } from '../base'
 import type { GuideSlug } from '../router'
 import { llms, manifest } from '../docs'
 import { Markdown } from '../components/Markdown'
@@ -60,7 +61,7 @@ The theme contract is the semantic custom properties. Reference tokens such as \
 
 const dataGrid = `## DataGrid is a separate package
 
-\`@xui/data-grid\` is a 0.x beta subsystem. It is not a Core component and not an advanced \`Table\`. Core \`Table\` remains the semantic, non-virtualized HTML table. The repository snapshot reports version \`0.0.0\`; treat both packages as pre-1.0 and pin versions.
+\`@xui/data-grid\` is a 0.x beta subsystem. It is not a Core component and not an advanced \`Table\`. Core \`Table\` remains the semantic, non-virtualized HTML table. This site documents Core \`${manifest.core.version}\` and DataGrid \`${manifest.dataGrid.version}\` beta; pin the published versions.
 
 ## Styles
 
@@ -92,10 +93,10 @@ export function GuidePage({ slug }: { slug: GuideSlug }) {
         <p className="docs-eyebrow">Guide</p>
         <h1>AI guide</h1>
         <p className="docs-lede">
-          This page renders the generated <a href="/llms.txt">llms.txt</a> guidance. The same text is published at the
+          This page renders the generated <a href={siteHref("/llms.txt")}>llms.txt</a> guidance. The same text is published at the
           artifact root for agents that do not render HTML.
         </p>
-        <Markdown source={llms.replace(/^# XUI\s*/, '')} />
+        <Markdown source={rewriteMarkdownLinks(llms.replace(/^# XUI\s*/, ''))} />
       </article>
     )
   }
@@ -145,7 +146,7 @@ export function GuidePage({ slug }: { slug: GuideSlug }) {
             <code>{manifest.dataGrid.stability}</code>.
           </p>
           <p>
-            <a href="/components/data-grid/">Open the DataGrid component page</a>
+            <a href={siteHref("/components/data-grid/")}>Open the DataGrid component page</a>
           </p>
         </section>
       ) : null}

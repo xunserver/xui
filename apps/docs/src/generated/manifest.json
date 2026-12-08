@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceHash": "sha256:db9d817090353f3882dc4d2fa2e2853d3e4f466a58aaecc38201cd0fd49d67aa",
+  "sourceHash": "sha256:f1408417f59d07750a52f93c53c42be6f5cb2c4963d17587bc1e795dd2953e4e",
   "generatedBy": "scripts/docs/build.mjs",
   "releaseStage": "pre-1.0",
   "core": {
@@ -7498,7 +7498,7 @@
           "id": "basic",
           "path": "docs/components/examples/breadcrumb/basic.tsx",
           "publishedPath": "docs/examples/breadcrumb/basic.tsx",
-          "source": "import { Breadcrumb } from '@xui/react'\n\nexport default function BreadcrumbBasic() {\n  return (\n    <div data-testid=\"example-breadcrumb-basic\">\n      <Breadcrumb.Root>\n        <Breadcrumb.List>\n          <Breadcrumb.Item>\n            <Breadcrumb.Link href=\"/components/\">Components</Breadcrumb.Link>\n          </Breadcrumb.Item>\n          <Breadcrumb.Separator />\n          <Breadcrumb.Item>\n            <Breadcrumb.Link href=\"/guides/installation/\">Guides</Breadcrumb.Link>\n          </Breadcrumb.Item>\n          <Breadcrumb.Separator />\n          <Breadcrumb.Item>\n            <Breadcrumb.Page>Button</Breadcrumb.Page>\n          </Breadcrumb.Item>\n        </Breadcrumb.List>\n      </Breadcrumb.Root>\n    </div>\n  )\n}\n"
+          "source": "import { Breadcrumb } from '@xui/react'\n\nexport default function BreadcrumbBasic() {\n  return (\n    <div data-testid=\"example-breadcrumb-basic\">\n      <Breadcrumb.Root>\n        <Breadcrumb.List>\n          <Breadcrumb.Item>\n            <Breadcrumb.Link href=\"#components\">Components</Breadcrumb.Link>\n          </Breadcrumb.Item>\n          <Breadcrumb.Separator />\n          <Breadcrumb.Item>\n            <Breadcrumb.Link href=\"#installation\">Guides</Breadcrumb.Link>\n          </Breadcrumb.Item>\n          <Breadcrumb.Separator />\n          <Breadcrumb.Item>\n            <Breadcrumb.Page>Button</Breadcrumb.Page>\n          </Breadcrumb.Item>\n        </Breadcrumb.List>\n      </Breadcrumb.Root>\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -10383,13 +10383,13 @@
           "id": "basic",
           "path": "docs/components/examples/toolbar/basic.tsx",
           "publishedPath": "docs/examples/toolbar/basic.tsx",
-          "source": "import { Toolbar } from '@xui/react'\n\nexport default function ToolbarBasic() {\n  return (\n    <div data-testid=\"example-toolbar-basic\">\n      <Toolbar.Root aria-label=\"Editor toolbar\">\n        <Toolbar.Item>Bold</Toolbar.Item>\n        <Toolbar.Item>Italic</Toolbar.Item>\n        <Toolbar.Separator />\n        <Toolbar.Link href=\"/components/\">Components</Toolbar.Link>\n      </Toolbar.Root>\n    </div>\n  )\n}\n"
+          "source": "import { Toolbar } from '@xui/react'\n\nexport default function ToolbarBasic() {\n  return (\n    <div data-testid=\"example-toolbar-basic\">\n      <Toolbar.Root aria-label=\"Editor toolbar\">\n        <Toolbar.Item>Bold</Toolbar.Item>\n        <Toolbar.Item>Italic</Toolbar.Item>\n        <Toolbar.Separator />\n        <Toolbar.Link href=\"#components\">Components</Toolbar.Link>\n      </Toolbar.Root>\n    </div>\n  )\n}\n"
         },
         {
           "id": "states",
           "path": "docs/components/examples/toolbar/states.tsx",
           "publishedPath": "docs/examples/toolbar/states.tsx",
-          "source": "import { Toolbar } from '@xui/react'\n\nexport default function ToolbarStates() {\n  return (\n    <div data-testid=\"example-toolbar-states\">\n      <Toolbar.Root aria-label=\"Formatting toolbar\">\n        <Toolbar.Item>Bold</Toolbar.Item>\n        <Toolbar.Item loading>Saving</Toolbar.Item>\n        <Toolbar.Separator />\n        <Toolbar.Item disabled>Disabled</Toolbar.Item>\n        <Toolbar.Link href=\"/components/\">Components</Toolbar.Link>\n      </Toolbar.Root>\n    </div>\n  )\n}\n"
+          "source": "import { Toolbar } from '@xui/react'\n\nexport default function ToolbarStates() {\n  return (\n    <div data-testid=\"example-toolbar-states\">\n      <Toolbar.Root aria-label=\"Formatting toolbar\">\n        <Toolbar.Item>Bold</Toolbar.Item>\n        <Toolbar.Item loading>Saving</Toolbar.Item>\n        <Toolbar.Separator />\n        <Toolbar.Item disabled>Disabled</Toolbar.Item>\n        <Toolbar.Link href=\"#components\">Components</Toolbar.Link>\n      </Toolbar.Root>\n    </div>\n  )\n}\n"
         }
       ],
       "related": [

@@ -19,6 +19,7 @@ const routes = [
   '/guides/theming/',
   '/guides/ai/',
   '/guides/data-grid/',
+  '/live-demo/',
 ]
 
 function assetPrefix(route) {

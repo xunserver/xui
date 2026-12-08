@@ -1,0 +1,129 @@
+import AxeBuilder from '@axe-core/playwright'
+import { readFileSync, readdirSync } from 'node:fs'
+import path from 'node:path'
+import { expect, test } from '@playwright/test'
+
+const root = process.cwd()
+const coreVersion = (JSON.parse(readFileSync(path.join(root, 'packages/react/package.json'), 'utf8')) as { version: string }).version
+const manifest = JSON.parse(readFileSync(path.join(root, 'apps/docs/public/components.json'), 'utf8')) as { components: Array<{ slug: string; importPath: string }>; dataGrid: { version: string } }
+
+async function expectBasedLinks(page: import('@playwright/test').Page) {
+  const hrefs = await page.locator('a[href]').evaluateAll((anchors) =>
+    anchors.map((anchor) => anchor.getAttribute('href') ?? ''),
+  )
+  for (const href of hrefs) {
+    if (href.startsWith('/') && !href.startsWith('/xui/')) {
+      throw new Error(`root-absolute link in /xui site: ${href}`)
+    }
+  }
+}
+
+test('serves prerendered routes, assets, and AI artifacts under /xui/', async ({ page, request }) => {
+  const response = await page.goto('./')
+  expect(response?.status()).toBe(200)
+  await expect(page.getByTestId('site-status')).toContainText(coreVersion)
+  await expect(page.getByTestId('site-status')).toContainText(String(manifest.components.length))
+  await expect(page.getByTestId('site-status')).toContainText(`${manifest.dataGrid.version} beta`)
+  await expect(page.getByTestId('site-status')).toContainText('Last updated')
+
+  const html = await page.content()
+  expect(html).not.toMatch(/src="\/assets\//)
+  const assets = [...html.matchAll(/(?:src|href)="(\/xui\/assets\/[^"]+)"/g)].map((match) => match[1]!)
+  expect(assets.length).toBeGreaterThan(0)
+  for (const asset of assets.slice(0, 6)) {
+    expect((await request.get(asset)).status(), asset).toBe(200)
+  }
+
+  await expectBasedLinks(page)
+  const requestedManifest = await (await request.get('components.json')).json()
+  expect(requestedManifest.components).toHaveLength(manifest.components.length)
+  for (const component of manifest.components) {
+    const pageResponse = await page.goto(`components/${component.slug}/`)
+    expect(pageResponse?.status(), component.slug).toBe(200)
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+  }
+  for (const route of [
+    'guides/installation/',
+    'guides/theming/',
+    'guides/ai/',
+    'guides/data-grid/',
+    'components/',
+    'live-demo/',
+  ]) {
+    expect((await page.goto(route))?.status(), route).toBe(200)
+  }
+  for (const artifact of ['components.json', 'llms.txt', 'docs/components/button.md']) {
+    expect((await request.get(artifact)).status(), artifact).toBe(200)
+  }
+  const llms = await (await request.get('llms.txt')).text()
+  for (const match of llms.matchAll(/\]\((\/[^)\s]+)\)/g)) {
+    expect(match[1]!.startsWith('/xui/'), match[1]!).toBe(true)
+  }
+  for (const component of requestedManifest.components as Array<{ docs: string }>) {
+    expect(component.docs.startsWith('/xui/'), component.docs).toBe(true)
+  }
+  await page.goto('components/button/')
+  await expectBasedLinks(page)
+  await page.goto('guides/ai/')
+  await expectBasedLinks(page)
+})
+
+test('the live demo loads in the site iframe and remains interactive', async ({ page }) => {
+  await page.goto('live-demo/')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Trading terminal')
+  await expect(page.getByTestId('demo-frame')).toHaveAttribute('src', /\/xui\/demo\/$/)
+  const frame = page.frameLocator('[data-testid="demo-frame"]')
+  await expect(frame.getByTestId('terminal-root')).toBeVisible()
+  await expect(frame.getByTestId('stream-toggle')).toHaveText('Pause')
+  await frame.getByTestId('stream-toggle').click()
+  await expect(frame.getByTestId('stream-toggle')).toHaveText('Resume')
+  await expect(frame.getByTestId('order-buy')).toBeVisible()
+  const results = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+    .analyze()
+  expect(results.violations.map((violation) => ({ id: violation.id, targets: violation.nodes.map((node) => node.target) }))).toEqual([])
+})
+
+test('unknown routes fall back to the prerendered home document', async ({ page }) => {
+  const response = await page.goto('missing-route/')
+  expect(response?.status()).toBe(404)
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Components that describe themselves')
+})
+
+test('the site chrome has no axe violations in dark and light', async ({ page }) => {
+  await page.goto('./')
+  const dark = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+    .analyze()
+  expect(dark.violations.map((violation) => violation.id)).toEqual([])
+  await page.getByTestId('docs-theme-toggle').click()
+  await expect(page.locator('html')).toHaveAttribute('data-xui-theme', 'trading-light')
+  const light = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+    .analyze()
+  expect(light.violations.map((violation) => violation.id)).toEqual([])
+})
+
+
+test('every prerendered HTML anchor stays under the site base', () => {
+  const violations: string[] = []
+  const walk = (directory: string) => {
+    for (const entry of readdirSync(directory, { withFileTypes: true })) {
+      const full = path.join(directory, entry.name)
+      if (entry.isDirectory()) {
+        walk(full)
+        continue
+      }
+      if (!entry.name.endsWith('.html')) continue
+      const html = readFileSync(full, 'utf8')
+      for (const match of html.matchAll(/<a\b[^>]*\bhref="([^"]*)"/g)) {
+        const href = match[1] ?? ''
+        if (href.startsWith('/') && !href.startsWith('//') && !href.startsWith('/xui/')) {
+          violations.push(`${path.relative(root, full)}: ${href}`)
+        }
+      }
+    }
+  }
+  walk(path.join(root, 'site-dist'))
+  expect(violations).toEqual([])
+})

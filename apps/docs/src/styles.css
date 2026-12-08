@@ -632,3 +632,36 @@ thead th {
     display: none;
   }
 }
+
+
+.docs-status {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: var(--xui-space-3);
+  margin: var(--xui-space-4) 0;
+  padding: var(--xui-space-3);
+  border: 1px solid var(--xui-border);
+  border-radius: var(--xui-radius-lg);
+  background: var(--xui-surface);
+}
+
+.docs-status div {
+  display: grid;
+  gap: var(--xui-space-1);
+}
+
+.docs-status span {
+  color: var(--xui-muted-foreground);
+  font-size: var(--xui-font-size-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.docs-demo-frame {
+  width: 100%;
+  min-height: 760px;
+  margin-top: var(--xui-space-4);
+  border: 1px solid var(--xui-border);
+  border-radius: var(--xui-radius-lg);
+  background: var(--xui-background);
+}

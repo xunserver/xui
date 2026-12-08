@@ -16,3 +16,4 @@ fixtures/*/.next
 apps/docs/dist-ssr
 
 artifacts/
+site-dist/

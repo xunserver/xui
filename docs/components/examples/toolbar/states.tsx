@@ -8,7 +8,7 @@ export default function ToolbarStates() {
         <Toolbar.Item loading>Saving</Toolbar.Item>
         <Toolbar.Separator />
         <Toolbar.Item disabled>Disabled</Toolbar.Item>
-        <Toolbar.Link href="/components/">Components</Toolbar.Link>
+        <Toolbar.Link href="#components">Components</Toolbar.Link>
       </Toolbar.Root>
     </div>
   )

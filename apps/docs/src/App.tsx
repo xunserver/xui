@@ -1,10 +1,12 @@
 import { useCallback, useEffect, useState, type MouseEvent } from 'react'
 import { DocsShell } from './components/DocsShell'
 import { getComponent } from './docs'
+import { siteHref, stripBase } from './base'
 import { parseRoute, type Route } from './router'
 import { ComponentsPage } from './pages/ComponentsPage'
 import { ComponentPage } from './pages/ComponentPage'
 import { GuidePage } from './pages/GuidePage'
+import { DemoPage } from './pages/DemoPage'
 import { HomePage } from './pages/HomePage'
 import { NotFoundPage } from './pages/NotFoundPage'
 
@@ -12,6 +14,8 @@ function RoutePage({ route }: { route: Route }) {
   switch (route.kind) {
     case 'home':
       return <HomePage />
+    case 'demo':
+      return <DemoPage />
     case 'components':
       return <ComponentsPage />
     case 'component':
@@ -24,11 +28,11 @@ function RoutePage({ route }: { route: Route }) {
 }
 
 export function App({ path }: { path: string }) {
-  const [current, setCurrent] = useState(path)
+  const [current, setCurrent] = useState(stripBase(path))
   const route = parseRoute(current)
 
   useEffect(() => {
-    const onPopState = () => setCurrent(window.location.pathname)
+    const onPopState = () => setCurrent(stripBase(window.location.pathname))
     window.addEventListener('popstate', onPopState)
     return () => window.removeEventListener('popstate', onPopState)
   }, [])
@@ -38,7 +42,7 @@ export function App({ path }: { path: string }) {
   }, [current])
 
   const navigate = useCallback((href: string) => {
-    window.history.pushState({}, '', href)
+    window.history.pushState({}, '', siteHref(href))
     setCurrent(href)
     window.scrollTo(0, 0)
   }, [])
@@ -52,8 +56,15 @@ export function App({ path }: { path: string }) {
       if (anchor === null || anchor === undefined) return
       if (anchor.target !== '' && anchor.target !== '_self') return
       if (anchor.hasAttribute('download')) return
-      const href = anchor.getAttribute('href')
-      if (href === null || !href.startsWith('/') || href.startsWith('//') || href.startsWith('/components.json') || href.startsWith('/llms.txt') || href.startsWith('/docs/')) {
+      const raw = anchor.getAttribute('href')
+      if (raw === null || !raw.startsWith('/') || raw.startsWith('//')) return
+      const href = stripBase(raw)
+      if (href.startsWith('/components.json') || href.startsWith('/llms.txt') || href.startsWith('/docs/')) {
+        return
+      }
+      if (href === '/live-demo/' || href.startsWith('/live-demo/')) {
+        event.preventDefault()
+        navigate('/live-demo/')
         return
       }
       event.preventDefault()
@@ -86,6 +97,7 @@ export function renderRouteTitle(path: string): string {
     } as const
     return `${labels[route.slug]} · XUI guides`
   }
+  if (route.kind === 'demo') return 'Live demo · XUI'
   if (route.kind === 'components') return 'Components · XUI'
   return 'XUI documentation'
 }

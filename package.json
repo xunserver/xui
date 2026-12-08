@@ -33,7 +33,10 @@
     "bench:data-grid:check": "pnpm build && pnpm --filter @xui/data-grid bench:check",
     "contracts:update": "pnpm build && node scripts/contracts/snapshot.mjs --update",
     "contracts:check": "pnpm build && node scripts/contracts/snapshot.mjs --check",
-    "verify:release": "pnpm build && node scripts/release/verify-packed.mjs"
+    "verify:release": "pnpm build && node scripts/release/verify-packed.mjs",
+    "site:build": "rm -rf site-dist && XUI_SITE_BASE=/xui/ XUI_DEMO_BASE=/xui/demo/ pnpm docs:build && XUI_DEMO_BASE=/xui/demo/ pnpm --filter @xui/example-trading-terminal build && XUI_SITE_BASE=/xui/ node scripts/site/assemble.mjs",
+    "site:preview": "node scripts/site/preview.mjs",
+    "site:check": "pnpm site:build && playwright test --config playwright.site.config.ts"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

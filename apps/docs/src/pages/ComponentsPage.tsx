@@ -1,5 +1,6 @@
 import { componentsByCategory, manifest } from '../docs'
 import { StatusBadge } from '../components/StatusBadge'
+import { siteHref } from '../base'
 
 export function ComponentsPage() {
   const groups = componentsByCategory()
@@ -19,7 +20,7 @@ export function ComponentsPage() {
           <ul className="docs-component-grid">
             {group.components.map((component) => (
               <li key={component.slug}>
-                <a href={`/components/${component.slug}/`}>
+                <a href={siteHref(`/components/${component.slug}/`)}>
                   <span className="docs-component-name">{component.name}</span>
                   <StatusBadge stability={component.stability} />
                   <span className="docs-component-summary">{component.summary}</span>
