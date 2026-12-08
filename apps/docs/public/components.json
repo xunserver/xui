@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceHash": "sha256:a12398fbec06f3dfa46ec42728fbd8e71dc847837c855801843d1585e32a59f6",
+  "sourceHash": "sha256:af506f2216c50a711aaf9b3778714d6b0549e3029fdce5c1437cac9663027afd",
   "generatedBy": "scripts/docs/build.mjs",
   "releaseStage": "pre-1.0",
   "defaultLocale": "zh-CN",
@@ -2988,7 +2988,7 @@
               "name": "onInvalidChange",
               "type": "((invalid: boolean) => void)",
               "optional": true,
-              "description": "",
+              "description": "Called when the field transitions between valid and invalid input.",
               "descriptionZh": "输入变为非法或恢复合法时调用。"
             },
             {
@@ -3285,7 +3285,7 @@
           "name": "onInvalidChange",
           "type": "((invalid: boolean) => void)",
           "optional": true,
-          "description": "",
+          "description": "Called when the field transitions between valid and invalid input.",
           "descriptionZh": "输入变为非法或恢复合法时调用。"
         },
         {

@@ -26,8 +26,8 @@ parts:
     element: "button"
 examples:
   - id: "basic"
-    titleZh: "基础用法"
-    descriptionZh: "使用 Field 提供标签与说明，并通过受控值同步当前日期。"
+    title: "基础用法"
+    description: "使用 Field 提供标签与说明，并通过受控值同步当前日期。"
 typeShapes:
   - "DatePickerRootProps"
 propDefaults: {}
@@ -99,6 +99,8 @@ propsZh:
   invalid: 受控的非法状态，会与 Field 的 invalid 合并。
   onInvalidChange: 输入变为非法或恢复合法时调用。
   children: 组合 DatePicker 各部件的内容。
+propsEn:
+  onInvalidChange: "Called when the field transitions between valid and invalid input."
 ---
 
 ## Overview

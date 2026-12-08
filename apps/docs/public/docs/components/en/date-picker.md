@@ -120,7 +120,7 @@ Props type: `DatePickerRootProps`. Renders `<div>`.
 | `readOnly` | Keeps the value readable but not editable. | `boolean` | — |
 | `required` | Marks the field as required and propagates the native attribute. | `boolean` | — |
 | `invalid` | Marks the control as invalid for styling and assistive technology. | `boolean` | — |
-| `onInvalidChange` | — | `((invalid: boolean) => void)` | — |
+| `onInvalidChange` | Called when the field transitions between valid and invalid input. | `((invalid: boolean) => void)` | — |
 | `children` | Child content rendered inside the component. | `ReactNode` | — |
 
 ### `DatePicker.Input`
