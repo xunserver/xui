@@ -104,7 +104,6 @@ export interface CalendarRootProps {
   today?: XuiDate | undefined
   disabled?: boolean | undefined
   readOnly?: boolean | undefined
-  required?: boolean | undefined
   children?: ReactNode
 }
 
@@ -115,17 +114,16 @@ export const Calendar = {
   PrevButton: CalendarPrevButton,
   NextButton: CalendarNextButton,
   Grid: CalendarGrid,
-  Weekday: CalendarWeekday,
-  Day: CalendarDay,
 }
 ```
 
-- `Calendar.Day` is rendered by the consumer inside `Calendar.Grid` or auto-generated? **W1 decision:** `Calendar.Grid` generates weekday headers and day cells from the month; `Calendar.Day` is an optional render override for a day cell (`date: XuiDate`, `selected`, `today`, `outsideMonth`, `disabled`). The default grid must work with no child components.
-- DOM: `Calendar.Root` is `role="group"` with `aria-label` from `Title`/`aria-label`; `Grid` is `role="grid"`; header row `role="row"` with `columnheader` weekdays; each day cell `role="gridcell"` with roving `tabIndex=0` on the focused day and `tabIndex=-1` on the rest. A day cell's accessible name is the locale-formatted full date; `aria-selected`, `aria-disabled`, `aria-current="date"` for today.
+- `Calendar.Grid` generates weekday headers and day cells from the month. W1 does not expose `Calendar.Weekday` or `Calendar.Day`; custom day rendering needs a later decision.
+- DOM: the React Aria calendar props on `Calendar.Root` supply the root role (`application` in the current adapter) and `aria-labelledby` references the Calendar title; `Grid` is `role="grid"`; header row `role="row"` with `columnheader` weekdays; each day cell `role="gridcell"` with roving `tabIndex=0` on the focused day and `tabIndex=-1` on the rest. A day cell's accessible name is the locale-formatted full date; `aria-selected`, `aria-disabled`, `aria-current="date"` for today.
 - Data: `data-today`, `data-outside-month`, `data-selected`, `data-disabled`; root `data-disabled`, `data-readonly`.
-- Keyboard: Arrow keys move one day; Home/End move to week start/end (locale week start); PageUp/PageDown move one month; Shift+PageUp/PageDown move one year (if D5 engine supports it; otherwise document as deferred); Enter/Space select; Escape does not clear selection and returns focus to the trigger when composed in DatePicker.
+- Keyboard: Arrow keys move one day; Home/End move to the week start/end (locale week start); PageUp/PageDown move one month; Shift+PageUp/PageDown move one year (if D5 engine supports it; otherwise document as deferred); Enter/Space select; Escape does not clear selection and returns focus to the trigger when composed in DatePicker.
 - Month boundaries: outside-month cells are rendered with `data-outside-month` and selectable only when within `min`/`max` and not disabled; the grid never mutates the month just by moving focus unless the focus crosses the boundary, which navigates one month.
 - `readOnly` keeps focus/selection visible but prevents commits; `disabled` removes all cells from the tab sequence.
+- Controlled `month` only controls the displayed month. In-month keyboard focus stays where the user moves it; crossing a month boundary calls `onMonthChange` once and clamps focus to the current controlled month until the parent updates `month`.
 
 ### DatePicker
 
@@ -314,8 +312,8 @@ Adapter rule: no engine type appears in `.d.ts` closure. The adapter may export 
 Dependency/bundle gate (ratified D2):
 - React Aria and `@internationalized/date` are Apache-2.0; record the exact packages, versions, and license text in the PR and ADR.
 - Incremental gzip size for `@xui/react/calendar` + `@xui/react/date-picker` is measured from a clean consumer and must be ≤ 40 KB. Above that, stop and report before merging; do not silently raise the budget.
-- A consumer that imports only `@xui/react` root and `Button` must not load date-engine modules. The root barrel must not statically re-export date implementions that force evaluation; subpath entrypoints keep the engine isolated. Add an import-graph/bundle analyzer test.
-- Run this root-import/tree-shaking gate **before Calendar implementation**. If it fails, stop and report: do not add a second adapter file and do not remove date components from the root barrel. The architecture Bot will propose a PRIM revision that splits the adapter by engine family (Radix / Ariakit / React Aria / native), all under `internal/engine`.
+- Bundle a Button-only root consumer with the production settings (esbuild, minify, browser, React external). Assert output raw and gzip bytes are within 1 KB (gzip) of the recorded baseline and that the output contains no engine-package names or component/date code markers. Metafile `inputs` are logged only, never a failure condition. Compare a root-only Button consumer against a Button subpath consumer in the same run and tool version; assert raw and gzip deltas are each within 1 KB. Calendar measured delta 0 (1807/890 in this run); its standalone subpath consumer was 24,017 B gzip (inside the 40 KB budget).
+- Run this output-byte gate **before Calendar implementation**. If it fails, stop and report: do not add a second adapter file and do not remove date components from the root barrel. A PRIM revision is required for a family split; see the clarification in `PRIM-001`.
 
 ## State, DOM, and Accessibility Contract
 

@@ -388,3 +388,19 @@ describe('docs manifest', () => {
     expect(llms).not.toContain('asChild')
   })
 })
+
+
+it('renders Calendar date prop types without truncation', () => {
+  const manifest = JSON.parse(read('apps/docs/public/components.json')) as {
+    components: Array<{ slug: string; props: Array<{ name: string; type: string }> }>
+  }
+  const calendar = manifest.components.find((component) => component.slug === 'calendar')
+  for (const name of ['value', 'month', 'min', 'max', 'today']) {
+    expect(calendar?.props.find((prop) => prop.name === name)?.type, name).toContain('XuiDate')
+  }
+  for (const component of manifest.components) {
+    for (const prop of component.props) {
+      expect(prop.type, `${component.slug}.${prop.name}`).not.toMatch(/TMLAttributes|type ReactNode \} \| null/)
+    }
+  }
+})

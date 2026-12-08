@@ -18,7 +18,7 @@
     "test:visual": "XUI_VISUAL_BASELINES=1 playwright test tests/browser/visual.spec.ts",
     "test:visual:update": "XUI_VISUAL_BASELINES=1 playwright test tests/browser/visual.spec.ts --update-snapshots",
     "pack:check": "pnpm build && pnpm --filter \"./packages/**\" exec npm pack --dry-run",
-    "verify": "pnpm build && pnpm typecheck && pnpm test && pnpm typecheck:consumer && pnpm pack:check && pnpm contracts:check",
+    "verify": "pnpm build && pnpm typecheck && pnpm test && pnpm typecheck:consumer && pnpm pack:check && pnpm contracts:check && pnpm test:tz",
     "docs:build": "pnpm build && pnpm --filter @xui/docs build",
     "docs:check": "pnpm build && node scripts/docs/check.mjs",
     "docs:dev": "pnpm --filter @xui/docs dev",
@@ -36,7 +36,8 @@
     "verify:release": "pnpm build && node scripts/release/verify-packed.mjs",
     "site:build": "rm -rf site-dist && XUI_SITE_BASE=/xui/ XUI_DEMO_BASE=/xui/demo/ pnpm docs:build && XUI_DEMO_BASE=/xui/demo/ pnpm --filter @xui/example-trading-terminal build && XUI_SITE_BASE=/xui/ node scripts/site/assemble.mjs",
     "site:preview": "node scripts/site/preview.mjs",
-    "site:check": "pnpm site:build && playwright test --config playwright.site.config.ts"
+    "site:check": "pnpm site:build && playwright test --config playwright.site.config.ts",
+    "test:tz": "echo 'TZ=UTC' && TZ=UTC pnpm exec vitest run tests/components/calendar.test.tsx && echo 'TZ=Asia/Shanghai' && TZ=Asia/Shanghai pnpm exec vitest run tests/components/calendar.test.tsx && echo 'TZ=Europe/Berlin' && TZ=Europe/Berlin pnpm exec vitest run tests/components/calendar.test.tsx && echo 'TZ=America/New_York' && TZ=America/New_York pnpm exec vitest run tests/components/calendar.test.tsx"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
@@ -47,6 +48,7 @@
     "@types/react-dom": "19.2.7",
     "@xui/data-grid": "workspace:*",
     "@xui/react": "workspace:*",
+    "esbuild": "0.25.12",
     "jsdom": "31.0.1",
     "react": "19.2.0",
     "react-dom": "19.2.0",

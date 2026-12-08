@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import {
   Button,
+  Calendar,
   Combobox,
   Dialog,
   Field,
@@ -30,6 +31,10 @@ export function App() {
   return (
     <div data-xui-theme={theme} data-xui-density="compact" data-testid="release-root">
       <VisuallyHidden>Release consumer</VisuallyHidden>
+      <Calendar.Root today="2026-03-05" defaultValue="2026-03-05">
+        <Calendar.Header />
+        <Calendar.Grid />
+      </Calendar.Root>
       <LocaleProvider locale="de-DE">
         <LocaleReadout />
       </LocaleProvider>

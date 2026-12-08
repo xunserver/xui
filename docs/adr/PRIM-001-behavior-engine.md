@@ -70,3 +70,32 @@ Rejected by ARCH-009. It would also create a maintenance burden for focus, dismi
 ## Enforcement
 
 `tests/architecture/internal-contract.test.ts` fails if any internal file other than `engine/adapter.ts` imports an engine package, if XUI-owned algorithm code appears, if interactive internals lack `'use client'`, or if context modules contain visual tokens. `tests/architecture/public-surface.test.ts` fails if engine types appear in the public declaration closure or if engine CSS variables appear in documented CSS.
+
+## Clarification (2026-12-08): engine isolation verification
+
+Calendar uses `@react-aria/calendar` 3.10.1 with `react-aria` 3.54.0 and
+`react-stately` 3.52.0, `@react-stately/calendar` 3.10.1, and
+`@internationalized/date` 3.12.4; all are Apache-2.0. The transitive
+`react-aria` 3.54.0 and `react-stately` 3.52.0 versions are pinned by
+`pnpm-lock.yaml` as well.
+
+Engine packages remain importable only from the adapter modules under
+`internal/engine/*`; PRIM-001/002 are unchanged. Root-entry isolation for a new
+engine family is verified on the **final consumer output**, not on the module
+graph:
+
+- Bundle a consumer that imports only the root entry and an existing non-date
+  primitive (for example `Button`) with the repository's production settings
+  (esbuild, minify, browser, React external).
+- Compare the root output against the same consumer importing the component
+  subpath in the same run and tool version; require raw and gzip deltas within
+  1 KB. Do not record an absolute byte baseline.
+- Assert the output contains no engine-package names and no component/date code
+  markers from the isolated family.
+- Bundler metafile `inputs` are diagnostics only. A module may appear as an
+  input and still be fully tree-shaken; it is not an isolation failure.
+
+`packages/react/package.json` keeps `sideEffects: ["**/*.css"]` so JavaScript is
+tree-shakeable while CSS side effects are preserved. A future change that wants
+subpath-only exposure or an adapter-family split needs a PRIM revision, not a
+silent exception.

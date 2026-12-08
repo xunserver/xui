@@ -64,8 +64,8 @@ Props type: `ToggleProps`. Renders `<button>`.
 | `pressed` | `boolean` | yes | — |
 | `defaultPressed` | `boolean` | yes | — |
 | `onPressedChange` | `((pressed: boolean) => void)` | yes | — |
-| `variant` | `'../butto \| button.js';  \| port type  \| ggleVari \| t = Butto` | yes | `secondary` |
-| `size` | `leSiz \| = But \| nSize \| expor` | yes | `md` |
+| `variant` | `'primary' \| 'secondary' \| 'outline' \| 'ghost' \| 'danger'` | yes | `secondary` |
+| `size` | `'xs' \| 'sm' \| 'md' \| 'lg'` | yes | `md` |
 
 Also accepts native `<button>` props: `type`, `name`, `value`, `disabled`, `form`, `onClick`, `onFocus`, `onBlur`, `className`, `children`.
 

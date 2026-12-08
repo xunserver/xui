@@ -97,6 +97,12 @@ const expectedInterfaces = [
   'PopoverContentProps',
   'DialogRootProps',
   'DialogContentProps',
+  'CalendarGridProps',
+  'CalendarNextButtonProps',
+  'CalendarPrevButtonProps',
+  'CalendarTitleProps',
+  'CalendarHeaderProps',
+  'CalendarRootProps',
   'LocaleProviderProps',
 ]
 

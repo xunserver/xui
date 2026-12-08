@@ -96,8 +96,8 @@ Props type: `ToggleGroupItemProps`. Renders `<button>`.
 | Prop | Type | Optional | Default |
 | --- | --- | --- | --- |
 | `value` | `string` | no | — |
-| `variant` | `'../butto \| button.js';  \| port type  \| ggleGrou \| rientatio` | yes | — |
-| `size` | `al';  \| terfa \| Togg \| Group` | yes | — |
+| `variant` | `'primary' \| 'secondary' \| 'outline' \| 'ghost' \| 'danger'` | yes | — |
+| `size` | `'xs' \| 'sm' \| 'md' \| 'lg'` | yes | — |
 
 Also accepts native `<button>` props: `type`, `name`, `value`, `disabled`, `form`, `onClick`, `onFocus`, `onBlur`, `className`, `children`.
 

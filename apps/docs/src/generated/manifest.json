@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceHash": "sha256:3cdd5d615321c98dda5554ffc7810811a5a75f388fa6771656e4cb613b0522fd",
+  "sourceHash": "sha256:63055533aaa797ad63a0ab96b9d7ed17d36c6b655bd3f311002af1ef294c2fbc",
   "generatedBy": "scripts/docs/build.mjs",
   "releaseStage": "pre-1.0",
   "core": {
@@ -15,6 +15,7 @@
       "breadcrumb",
       "button",
       "button-group",
+      "calendar",
       "card",
       "checkbox",
       "collapsible",
@@ -644,13 +645,13 @@
             },
             {
               "name": "variant",
-              "type": "uttonVaria | } from '../ | tton/butto | js';\nexp | t interfa",
+              "type": "'primary' | 'secondary' | 'outline' | 'ghost' | 'danger'",
               "optional": true,
               "default": "secondary"
             },
             {
               "name": "size",
-              "type": "Omit | ompon | tProp | ithou",
+              "type": "'xs' | 'sm' | 'md' | 'lg'",
               "optional": true,
               "default": "md"
             },
@@ -680,13 +681,13 @@
         },
         {
           "name": "variant",
-          "type": "uttonVaria | } from '../ | tton/butto | js';\nexp | t interfa",
+          "type": "'primary' | 'secondary' | 'outline' | 'ghost' | 'danger'",
           "optional": true,
           "default": "secondary"
         },
         {
           "name": "size",
-          "type": "Omit | ompon | tProp | ithou",
+          "type": "'xs' | 'sm' | 'md' | 'lg'",
           "optional": true,
           "default": "md"
         },
@@ -708,9 +709,18 @@
       ],
       "typeShapes": [],
       "variants": [
-        "../ | tton/butto | js"
+        "primary",
+        "secondary",
+        "outline",
+        "ghost",
+        "danger"
       ],
-      "sizes": [],
+      "sizes": [
+        "xs",
+        "sm",
+        "md",
+        "lg"
+      ],
       "classes": [
         ".xui-icon-button"
       ],
@@ -832,13 +842,13 @@
             },
             {
               "name": "variant",
-              "type": "'../butto | button.js';\n | port type  | ggleVari | t = Butto",
+              "type": "'primary' | 'secondary' | 'outline' | 'ghost' | 'danger'",
               "optional": true,
               "default": "secondary"
             },
             {
               "name": "size",
-              "type": "leSiz | = But | nSize | expor",
+              "type": "'xs' | 'sm' | 'md' | 'lg'",
               "optional": true,
               "default": "md"
             }
@@ -863,22 +873,31 @@
         },
         {
           "name": "variant",
-          "type": "'../butto | button.js';\n | port type  | ggleVari | t = Butto",
+          "type": "'primary' | 'secondary' | 'outline' | 'ghost' | 'danger'",
           "optional": true,
           "default": "secondary"
         },
         {
           "name": "size",
-          "type": "leSiz | = But | nSize | expor",
+          "type": "'xs' | 'sm' | 'md' | 'lg'",
           "optional": true,
           "default": "md"
         }
       ],
       "typeShapes": [],
       "variants": [
-        "../butto | button.js"
+        "primary",
+        "secondary",
+        "outline",
+        "ghost",
+        "danger"
       ],
-      "sizes": [],
+      "sizes": [
+        "xs",
+        "sm",
+        "md",
+        "lg"
+      ],
       "classes": [
         ".xui-toggle"
       ],
@@ -1096,12 +1115,12 @@
             },
             {
               "name": "variant",
-              "type": "'../butto | button.js';\n | port type  | ggleGrou | rientatio",
+              "type": "'primary' | 'secondary' | 'outline' | 'ghost' | 'danger'",
               "optional": true
             },
             {
               "name": "size",
-              "type": "al';\n | terfa | Togg | Group",
+              "type": "'xs' | 'sm' | 'md' | 'lg'",
               "optional": true
             }
           ]
@@ -1130,20 +1149,29 @@
         },
         {
           "name": "variant",
-          "type": "'../butto | button.js';\n | port type  | ggleGrou | rientatio",
+          "type": "'primary' | 'secondary' | 'outline' | 'ghost' | 'danger'",
           "optional": true
         },
         {
           "name": "size",
-          "type": "al';\n | terfa | Togg | Group",
+          "type": "'xs' | 'sm' | 'md' | 'lg'",
           "optional": true
         }
       ],
       "typeShapes": [],
       "variants": [
-        "../butto | button.js"
+        "primary",
+        "secondary",
+        "outline",
+        "ghost",
+        "danger"
       ],
-      "sizes": [],
+      "sizes": [
+        "xs",
+        "sm",
+        "md",
+        "lg"
+      ],
       "classes": [
         ".xui-toggle-group",
         ".xui-toggle-group-item"
@@ -1185,6 +1213,417 @@
         "toggle"
       ],
       "docs": "/components/toggle-group/"
+    },
+    {
+      "name": "Calendar",
+      "slug": "calendar",
+      "category": "forms",
+      "package": "@xui/react",
+      "importPath": "@xui/react/calendar",
+      "imports": [
+        "@xui/react",
+        "@xui/react/calendar"
+      ],
+      "stability": "stable",
+      "since": "1.0.0",
+      "summary": "Accessible single-date calendar grid with civil YYYY-MM-DD values.",
+      "parts": [
+        {
+          "name": "Calendar.Root",
+          "propsType": "CalendarRootProps",
+          "element": "div",
+          "nativeElement": null,
+          "nativeProps": [],
+          "props": [
+            {
+              "name": "value",
+              "type": "XuiDate | null",
+              "optional": true
+            },
+            {
+              "name": "defaultValue",
+              "type": "XuiDate | null",
+              "optional": true
+            },
+            {
+              "name": "onValueChange",
+              "type": "((value: XuiDate | null) => void)",
+              "optional": true
+            },
+            {
+              "name": "month",
+              "type": "XuiDate",
+              "optional": true
+            },
+            {
+              "name": "defaultMonth",
+              "type": "XuiDate",
+              "optional": true
+            },
+            {
+              "name": "onMonthChange",
+              "type": "((month: XuiDate) => void)",
+              "optional": true
+            },
+            {
+              "name": "min",
+              "type": "XuiDate",
+              "optional": true
+            },
+            {
+              "name": "max",
+              "type": "XuiDate",
+              "optional": true
+            },
+            {
+              "name": "isDateDisabled",
+              "type": "((date: XuiDate) => boolean)",
+              "optional": true
+            },
+            {
+              "name": "today",
+              "type": "XuiDate",
+              "optional": true
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "readOnly",
+              "type": "boolean",
+              "optional": true
+            },
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "name": "Calendar.Header",
+          "propsType": "CalendarHeaderProps",
+          "element": "div",
+          "nativeElement": null,
+          "nativeProps": [],
+          "props": [
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "name": "Calendar.Title",
+          "propsType": "CalendarTitleProps",
+          "element": "h2",
+          "nativeElement": null,
+          "nativeProps": [],
+          "props": [
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "name": "Calendar.PrevButton",
+          "propsType": "CalendarPrevButtonProps",
+          "element": "button",
+          "nativeElement": null,
+          "nativeProps": [],
+          "props": []
+        },
+        {
+          "name": "Calendar.NextButton",
+          "propsType": "CalendarNextButtonProps",
+          "element": "button",
+          "nativeElement": null,
+          "nativeProps": [],
+          "props": []
+        },
+        {
+          "name": "Calendar.Grid",
+          "propsType": "CalendarGridProps",
+          "element": "div",
+          "nativeElement": null,
+          "nativeProps": [],
+          "props": [
+            {
+              "name": "aria-label",
+              "type": "string",
+              "optional": true
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "value",
+          "type": "XuiDate | null",
+          "optional": true
+        },
+        {
+          "name": "defaultValue",
+          "type": "XuiDate | null",
+          "optional": true
+        },
+        {
+          "name": "onValueChange",
+          "type": "((value: XuiDate | null) => void)",
+          "optional": true
+        },
+        {
+          "name": "month",
+          "type": "XuiDate",
+          "optional": true
+        },
+        {
+          "name": "defaultMonth",
+          "type": "XuiDate",
+          "optional": true
+        },
+        {
+          "name": "onMonthChange",
+          "type": "((month: XuiDate) => void)",
+          "optional": true
+        },
+        {
+          "name": "min",
+          "type": "XuiDate",
+          "optional": true
+        },
+        {
+          "name": "max",
+          "type": "XuiDate",
+          "optional": true
+        },
+        {
+          "name": "isDateDisabled",
+          "type": "((date: XuiDate) => boolean)",
+          "optional": true
+        },
+        {
+          "name": "today",
+          "type": "XuiDate",
+          "optional": true
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "readOnly",
+          "type": "boolean",
+          "optional": true
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": true
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "typeShapes": [
+        {
+          "name": "CalendarRootProps",
+          "declaration": "export interface CalendarRootProps {\n    value?: XuiDate | null | undefined;\n    defaultValue?: XuiDate | null | undefined;\n    onValueChange?: ((value: XuiDate | null) => void) | undefined;\n    month?: XuiDate | undefined;\n    defaultMonth?: XuiDate | undefined;\n    onMonthChange?: ((month: XuiDate) => void) | undefined;\n    min?: XuiDate | undefined;\n    max?: XuiDate | undefined;\n    isDateDisabled?: ((date: XuiDate) => boolean) | undefined;\n    today?: XuiDate | undefined;\n    disabled?: boolean | undefined;\n    readOnly?: boolean | undefined;\n    children?: ReactNode;\n}",
+          "fields": [
+            {
+              "kind": "property",
+              "name": "value",
+              "signature": "value: XuiDate | null | undefined",
+              "parameters": [],
+              "returnType": "XuiDate | null | undefined",
+              "type": "XuiDate | null | undefined",
+              "required": false,
+              "default": null,
+              "description": ""
+            },
+            {
+              "kind": "property",
+              "name": "defaultValue",
+              "signature": "defaultValue: XuiDate | null | undefined",
+              "parameters": [],
+              "returnType": "XuiDate | null | undefined",
+              "type": "XuiDate | null | undefined",
+              "required": false,
+              "default": null,
+              "description": ""
+            },
+            {
+              "kind": "property",
+              "name": "onValueChange",
+              "signature": "onValueChange: ((value: XuiDate | null) => void) | undefined",
+              "parameters": [],
+              "returnType": "((value: XuiDate | null) => void) | undefined",
+              "type": "((value: XuiDate | null) => void) | undefined",
+              "required": false,
+              "default": null,
+              "description": ""
+            },
+            {
+              "kind": "property",
+              "name": "month",
+              "signature": "month: XuiDate | undefined",
+              "parameters": [],
+              "returnType": "XuiDate | undefined",
+              "type": "XuiDate | undefined",
+              "required": false,
+              "default": null,
+              "description": ""
+            },
+            {
+              "kind": "property",
+              "name": "defaultMonth",
+              "signature": "defaultMonth: XuiDate | undefined",
+              "parameters": [],
+              "returnType": "XuiDate | undefined",
+              "type": "XuiDate | undefined",
+              "required": false,
+              "default": null,
+              "description": ""
+            },
+            {
+              "kind": "property",
+              "name": "onMonthChange",
+              "signature": "onMonthChange: ((month: XuiDate) => void) | undefined",
+              "parameters": [],
+              "returnType": "((month: XuiDate) => void) | undefined",
+              "type": "((month: XuiDate) => void) | undefined",
+              "required": false,
+              "default": null,
+              "description": ""
+            },
+            {
+              "kind": "property",
+              "name": "min",
+              "signature": "min: XuiDate | undefined",
+              "parameters": [],
+              "returnType": "XuiDate | undefined",
+              "type": "XuiDate | undefined",
+              "required": false,
+              "default": null,
+              "description": ""
+            },
+            {
+              "kind": "property",
+              "name": "max",
+              "signature": "max: XuiDate | undefined",
+              "parameters": [],
+              "returnType": "XuiDate | undefined",
+              "type": "XuiDate | undefined",
+              "required": false,
+              "default": null,
+              "description": ""
+            },
+            {
+              "kind": "property",
+              "name": "isDateDisabled",
+              "signature": "isDateDisabled: ((date: XuiDate) => boolean) | undefined",
+              "parameters": [],
+              "returnType": "((date: XuiDate) => boolean) | undefined",
+              "type": "((date: XuiDate) => boolean) | undefined",
+              "required": false,
+              "default": null,
+              "description": ""
+            },
+            {
+              "kind": "property",
+              "name": "today",
+              "signature": "today: XuiDate | undefined",
+              "parameters": [],
+              "returnType": "XuiDate | undefined",
+              "type": "XuiDate | undefined",
+              "required": false,
+              "default": null,
+              "description": ""
+            },
+            {
+              "kind": "property",
+              "name": "disabled",
+              "signature": "disabled: boolean | undefined",
+              "parameters": [],
+              "returnType": "boolean | undefined",
+              "type": "boolean | undefined",
+              "required": false,
+              "default": null,
+              "description": ""
+            },
+            {
+              "kind": "property",
+              "name": "readOnly",
+              "signature": "readOnly: boolean | undefined",
+              "parameters": [],
+              "returnType": "boolean | undefined",
+              "type": "boolean | undefined",
+              "required": false,
+              "default": null,
+              "description": ""
+            },
+            {
+              "kind": "property",
+              "name": "children",
+              "signature": "children: ReactNode",
+              "parameters": [],
+              "returnType": "ReactNode",
+              "type": "ReactNode",
+              "required": false,
+              "default": null,
+              "description": ""
+            }
+          ]
+        }
+      ],
+      "variants": [],
+      "sizes": [],
+      "classes": [
+        ".xui-calendar",
+        ".xui-calendar-day",
+        ".xui-calendar-grid"
+      ],
+      "dataAttributes": [
+        "data-disabled",
+        "data-outside-month",
+        "data-readonly",
+        "data-selected",
+        "data-today"
+      ],
+      "cssVariables": [],
+      "keyboard": [
+        "Arrow keys move one day or one week; Home/End move to the week boundary; PageUp/PageDown move one month; Enter or Space selects.",
+        "Escape returns focus to the trigger when the calendar is composed in DatePicker."
+      ],
+      "a11yNotes": [
+        "The grid exposes role=grid, gridcell, aria-selected, aria-current=date for today, and aria-disabled for unavailable dates.",
+        "Dates are civil YYYY-MM-DD strings; no time zone conversion occurs."
+      ],
+      "examples": [
+        {
+          "id": "basic",
+          "path": "docs/components/examples/calendar/basic.tsx",
+          "publishedPath": "docs/examples/calendar/basic.tsx",
+          "source": "import { Calendar } from '@xui/react'\n\nexport default function CalendarBasic() {\n  return (\n    <div data-testid=\"example-calendar-basic\">\n      <Calendar.Root defaultValue=\"2026-03-05\" today=\"2026-03-05\">\n        <Calendar.Header />\n        <Calendar.Grid />\n      </Calendar.Root>\n    </div>\n  )\n}\n"
+        }
+      ],
+      "related": [
+        "field"
+      ],
+      "docs": "/components/calendar/"
     },
     {
       "name": "Checkbox",
