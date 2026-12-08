@@ -80,8 +80,98 @@ Publish exactly one package: **`@xunserver/xui`**.
 - Private workspace packages: `@xunserver/xui-docs`,
   `@xunserver/xui-docs-examples`, `@xunserver/xui-fixture-*`,
   `@xunserver/xui-example-trading-terminal`. Not published.
-- Future workspace: `@xunserver/xui/workspace` is a reserved placeholder subpath;
-  no implementation in this migration.
+- Future workspace: documentation only. The package does **not** export
+  `@xunserver/xui/workspace` in this phase; no frozen-exports or verify-packed
+  check references it. A future ADR may add it.
+
+#### 1.1 Package manifest and exports
+
+`files` keeps the existing sourcemap contract: `dist` plus the TS/TSX/CSS source
+that declaration/source maps point at. The packed gate's `assertSourcesResolve`
+must still resolve every `.map` source inside the tarball.
+
+```json
+"files": [
+  "dist",
+  "src/**/*.ts",
+  "src/**/*.tsx",
+  "src/**/*.css",
+  "!src/**/*.test.ts",
+  "!src/**/*.test.tsx",
+  "README.md",
+  "LICENSE"
+]
+```
+
+`exports` (every JS entry has `types` + `import`; CSS entries are strings):
+
+```json
+{
+  ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" },
+  "./accordion": { "types": "./dist/accordion/index.d.ts", "import": "./dist/accordion/index.js" },
+  "./alert": { "types": "./dist/alert/index.d.ts", "import": "./dist/alert/index.js" },
+  "./alert-dialog": { "types": "./dist/alert-dialog/index.d.ts", "import": "./dist/alert-dialog/index.js" },
+  "./avatar": { "types": "./dist/avatar/index.d.ts", "import": "./dist/avatar/index.js" },
+  "./badge": { "types": "./dist/badge/index.d.ts", "import": "./dist/badge/index.js" },
+  "./breadcrumb": { "types": "./dist/breadcrumb/index.d.ts", "import": "./dist/breadcrumb/index.js" },
+  "./button": { "types": "./dist/button/index.d.ts", "import": "./dist/button/index.js" },
+  "./button-group": { "types": "./dist/button-group/index.d.ts", "import": "./dist/button-group/index.js" },
+  "./card": { "types": "./dist/card/index.d.ts", "import": "./dist/card/index.js" },
+  "./checkbox": { "types": "./dist/checkbox/index.d.ts", "import": "./dist/checkbox/index.js" },
+  "./collapsible": { "types": "./dist/collapsible/index.d.ts", "import": "./dist/collapsible/index.js" },
+  "./combobox": { "types": "./dist/combobox/index.d.ts", "import": "./dist/combobox/index.js" },
+  "./context-menu": { "types": "./dist/context-menu/index.d.ts", "import": "./dist/context-menu/index.js" },
+  "./description-list": { "types": "./dist/description-list/index.d.ts", "import": "./dist/description-list/index.js" },
+  "./dialog": { "types": "./dist/dialog/index.d.ts", "import": "./dist/dialog/index.js" },
+  "./drawer": { "types": "./dist/drawer/index.d.ts", "import": "./dist/drawer/index.js" },
+  "./dropdown-menu": { "types": "./dist/dropdown-menu/index.d.ts", "import": "./dist/dropdown-menu/index.js" },
+  "./empty-state": { "types": "./dist/empty-state/index.d.ts", "import": "./dist/empty-state/index.js" },
+  "./field": { "types": "./dist/field/index.d.ts", "import": "./dist/field/index.js" },
+  "./icon-button": { "types": "./dist/icon-button/index.d.ts", "import": "./dist/icon-button/index.js" },
+  "./input": { "types": "./dist/input/index.d.ts", "import": "./dist/input/index.js" },
+  "./input-group": { "types": "./dist/input-group/index.d.ts", "import": "./dist/input-group/index.js" },
+  "./kbd": { "types": "./dist/kbd/index.d.ts", "import": "./dist/kbd/index.js" },
+  "./native-select": { "types": "./dist/native-select/index.d.ts", "import": "./dist/native-select/index.js" },
+  "./number-field": { "types": "./dist/number-field/index.d.ts", "import": "./dist/number-field/index.js" },
+  "./pagination": { "types": "./dist/pagination/index.d.ts", "import": "./dist/pagination/index.js" },
+  "./panel": { "types": "./dist/panel/index.d.ts", "import": "./dist/panel/index.js" },
+  "./popover": { "types": "./dist/popover/index.d.ts", "import": "./dist/popover/index.js" },
+  "./progress": { "types": "./dist/progress/index.d.ts", "import": "./dist/progress/index.js" },
+  "./radio-group": { "types": "./dist/radio-group/index.d.ts", "import": "./dist/radio-group/index.js" },
+  "./resizable": { "types": "./dist/resizable/index.d.ts", "import": "./dist/resizable/index.js" },
+  "./select": { "types": "./dist/select/index.d.ts", "import": "./dist/select/index.js" },
+  "./separator": { "types": "./dist/separator/index.d.ts", "import": "./dist/separator/index.js" },
+  "./skeleton": { "types": "./dist/skeleton/index.d.ts", "import": "./dist/skeleton/index.js" },
+  "./spinner": { "types": "./dist/spinner/index.d.ts", "import": "./dist/spinner/index.js" },
+  "./switch": { "types": "./dist/switch/index.d.ts", "import": "./dist/switch/index.js" },
+  "./table": { "types": "./dist/table/index.d.ts", "import": "./dist/table/index.js" },
+  "./tabs": { "types": "./dist/tabs/index.d.ts", "import": "./dist/tabs/index.js" },
+  "./textarea": { "types": "./dist/textarea/index.d.ts", "import": "./dist/textarea/index.js" },
+  "./toast": { "types": "./dist/toast/index.d.ts", "import": "./dist/toast/index.js" },
+  "./toggle": { "types": "./dist/toggle/index.d.ts", "import": "./dist/toggle/index.js" },
+  "./toggle-group": { "types": "./dist/toggle-group/index.d.ts", "import": "./dist/toggle-group/index.js" },
+  "./toolbar": { "types": "./dist/toolbar/index.d.ts", "import": "./dist/toolbar/index.js" },
+  "./tooltip": { "types": "./dist/tooltip/index.d.ts", "import": "./dist/tooltip/index.js" },
+  "./data-grid": { "types": "./dist/data-grid/index.d.ts", "import": "./dist/data-grid/index.js" },
+  "./styles.css": "./dist/styles.css",
+  "./data-grid/styles.css": "./dist/data-grid/styles.css",
+  "./theme.css": "./dist/theme.css",
+  "./theme/tokens.css": "./dist/theme/tokens.css",
+  "./theme/trading-dark.css": "./dist/theme/trading-dark.css",
+  "./theme/trading-light.css": "./dist/theme/trading-light.css",
+  "./tailwind": "./dist/tailwind/index.css",
+  "./tailwind.css": "./dist/tailwind.css",
+  "./package.json": "./package.json"
+}
+```
+
+`VisuallyHidden` stays a root export only, matching the current package (no
+`/visually-hidden` subpath). No `./workspace` entry.
+
+`/tailwind` is the canonical package-style CSS entry (the old
+`@xui/tailwind` usage); `/tailwind.css` is the same content with an explicit
+extension for tools that require a `.css` path. Docs use `/tailwind`; the
+explicit path is the fallback.
 
 ### 2. Workspace: merge the four source packages into `packages/xui`
 
@@ -116,6 +206,12 @@ It needs an extra bundling/copy step, cross-package import rewriting, declaratio
 and CSS merging, and duplicate dependency control; it risks a tarball with more
 than one `package.json` or broken source maps.
 
+Documentation merge: the four READMEs become one `packages/xui/README.md`
+(Core/Theme/Tailwind/DataGrid sections); the four CHANGELOGs are preserved under
+a "Pre-1.0 history" section in `packages/xui/CHANGELOG.md`, including the
+DataGrid 0.1.0 history. Future changesets write only the single package
+changelog.
+
 ### 3. One version; DataGrid beta is a status, not a version
 
 - One package version on the `1.0.0-rc` line. DataGrid is included in the same
@@ -138,10 +234,38 @@ than one `package.json` or broken source maps.
 - Optional peer: `tailwindcss` `^4.0.0` with
   `peerDependenciesMeta.tailwindcss.optional = true`. The Tailwind bridge is an
   optional CSS subpath; consumers without Tailwind do not install or use it.
-- Engine packages (Radix, Ariakit, React Aria, `react-resizable-panels`,
-  TanStack Virtual) are direct dependencies of the single package; they remain
-  implementation details and never appear in public types. The root-import
-  isolation/byte gate still applies.
+- Engine packages are direct dependencies of the single package, pinned exactly:
+
+```text
+@ariakit/react                    0.4.44
+@internationalized/date           3.12.4
+@radix-ui/react-accordion         1.3.2
+@radix-ui/react-alert-dialog      1.2.2
+@radix-ui/react-checkbox          1.4.2
+@radix-ui/react-collapsible       1.2.2
+@radix-ui/react-context-menu      2.4.2
+@radix-ui/react-dialog            1.3.2
+@radix-ui/react-direction         1.2.1
+@radix-ui/react-dropdown-menu     2.2.2
+@radix-ui/react-popover           1.3.2
+@radix-ui/react-radio-group       1.5.2
+@radix-ui/react-select            2.4.2
+@radix-ui/react-switch            1.4.2
+@radix-ui/react-tabs              1.2.2
+@radix-ui/react-toggle            1.2.2
+@radix-ui/react-toggle-group      1.2.2
+@radix-ui/react-toolbar           1.2.2
+@radix-ui/react-tooltip           1.4.2
+@react-aria/calendar              3.10.1
+@react-stately/calendar           3.10.1
+react-resizable-panels            4.27.1
+@tanstack/react-virtual           3.14.32
+```
+
+They remain implementation details and never appear in public types. A consumer
+that installs the package receives all dependencies, but a Button-only root
+bundle must not contain DataGrid/TanStack identifiers; the root-import isolation
+gate checks both the output bytes and the absence of DataGrid markers.
 - No workspace dependencies between the former four packages. DataGrid imports
   Core via relative source paths; Core never imports DataGrid; the Tailwind
   bridge is a CSS subpath, not a JS dependency.
@@ -420,8 +544,15 @@ an existing `x` palette before importing the bridge.
   the brand, repo/site URLs, project name, component/public hook names, old
   tarball names, and historical docs.
 - `tests/architecture/` publish-package test: exactly one non-private package
-  (`@xunserver/xui`), one tarball, one `package.json` in the npm artifact, and no
-  `@xunserver/x-*` four-package names.
+  (`@xunserver/xui`), and no `@xunserver/x` / `x-theme` / `x-tailwind` /
+  `x-data-grid` package names.- The **packed gate** (`verify-packed` / `packed-install`), not the architecture
+  test, counts `package.json` entries in the tar listing and requires exactly
+  one; it also asserts every `.map` source resolves inside the tarball, imports
+  the theme/tailwind/data-grid subpaths, checks their CSS exists, and checks
+  `DataGridHandle`/`DataGridColumn` in the `/data-grid` declaration closure.
+- The root-import isolation test bundles a Button-only root consumer and asserts
+  no `x-data-grid` / `DataGrid` / `@tanstack` markers; bundling
+  `dist/data-grid/index.js` is the positive control.
 - `pnpm contracts:check` after regeneration; `pnpm test:visual` against unchanged
   baselines; `pnpm verify`, `pnpm test:browser`, `pnpm docs:check`,
   `pnpm site:check`, `pnpm verify:release`.

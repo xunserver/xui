@@ -72,10 +72,12 @@ camelCase, and public types `XDate` / `XTime` / `XOption`.
 | `@xui/docs` / `@xui/docs-examples` | `@xunserver/xui-docs` / `@xunserver/xui-docs-examples` |
 | `@xui/fixture-*` | `@xunserver/xui-fixture-*` |
 | `@xui/example-trading-terminal` | `@xunserver/xui-example-trading-terminal` |
-| `@xui/workspace` | `@xunserver/xui/workspace` (future placeholder) |
+| `@xui/workspace` | `@xunserver/xui/workspace` (docs-only future name; not exported) |
 
 The root barrel exports Core only. DataGrid, theme, styles, and Tailwind are
-subpaths. Private packages are never published.
+subpaths. `@xunserver/xui/workspace` is a documentation-only future name; it is
+not in `exports`, frozen snapshots, or verify-packed checks. Private packages are
+never published.
 
 ## Codemod Contract
 
@@ -272,6 +274,16 @@ resolution/build/release wiring.
   trading-light.
 - [ ] Move/merge package metadata: one `package.json`, `tsconfig.json`,
   `README.md`, `LICENSE`; remove the four old package directories.
+- [ ] **README merge:** create `packages/xui/README.md` with one install/import
+  section for `@xunserver/xui`, then Core components (from the react README),
+  theme CSS subpaths, Tailwind bridge, and DataGrid beta subpath (from the
+  data-grid README). Remove per-package install instructions and update imports.
+- [ ] **CHANGELOG merge:** create `packages/xui/CHANGELOG.md` with a
+  "Pre-1.0 history" section preserving the four old changelogs under
+  `@xui/react`, `@xui/theme`, `@xui/tailwind`, `@xui/data-grid` headings
+  (including the DataGrid 0.1.0 history). Future changesets write the single
+  `@xunserver/xui` changelog; do not carry four version histories as separate
+  release lines.
 - [ ] Root `tsconfig.json` project references collapse to `packages/xui`.
 - [ ] DataGrid source imports Core via relative paths (`../button`, …), not
   `@xunserver/xui` self-references; Core never imports DataGrid.
@@ -290,20 +302,35 @@ resolution/build/release wiring.
     `1.0.0-rc.0`), `"engines": { "node": ">=22.13.0" }`,
     `sideEffects: ["**/*.css"]`, `private` absent,
     `publishConfig.access: public`, `provenance: true`.
-  - `exports`:
-    - `.` → `dist/index.js`
-    - each Core component subpath → `dist/<component>/index.js`
-    - `./data-grid` → `dist/data-grid/index.js`
-    - `./styles.css`, `./data-grid/styles.css`
-    - `./theme.css`, `./theme/tokens.css`,
-      `./theme/trading-dark.css`, `./theme/trading-light.css`
-    - `./tailwind`, `./tailwind.css`
+  - `exports` (every JS entry has `types` + `import`; CSS entries are strings):
+    - `.`: `{ types: "./dist/index.d.ts", import: "./dist/index.js" }`
+    - each Core component subpath: `{ types: "./dist/<component>/index.d.ts",
+      import: "./dist/<component>/index.js" }`
+    - `./data-grid`: `{ types: "./dist/data-grid/index.d.ts",
+      import: "./dist/data-grid/index.js" }`
+    - `./styles.css`, `./data-grid/styles.css`, `./theme.css`,
+      `./theme/tokens.css`, `./theme/trading-dark.css`,
+      `./theme/trading-light.css`, `./tailwind`, `./tailwind.css` as string
+      entries
     - `./package.json`
-  - `files`: `dist`, `README.md`, `LICENSE`.
-  - `dependencies`: union of the four old packages (Ariakit, Radix, React Aria,
-    `react-resizable-panels`, `@tanstack/react-virtual`).
+    - **no** `./workspace` entry (docs-only future name)
+  - `files`: `dist`, `src/**/*.ts`, `src/**/*.tsx`, `src/**/*.css`,
+    `!src/**/*.test.ts`, `!src/**/*.test.tsx`, `README.md`, `LICENSE`. The
+    packed gate's `assertSourcesResolve` must still resolve every `.map` source
+    inside the tarball.
+  - `dependencies`: exact versions from the four old packages — `@ariakit/react
+    0.4.44`, `@internationalized/date 3.12.4`, the Radix list (accordion 1.3.2,
+    alert-dialog 1.2.2, checkbox 1.4.2, collapsible 1.2.2, context-menu 2.4.2,
+    dialog 1.3.2, direction 1.2.1, dropdown-menu 2.2.2, popover 1.3.2,
+    radio-group 1.5.2, select 2.4.2, switch 1.4.2, tabs 1.2.2, toggle 1.2.2,
+    toggle-group 1.2.2, toolbar 1.2.2, tooltip 1.4.2), `@react-aria/calendar
+    3.10.1`, `@react-stately/calendar 3.10.1`, `react-resizable-panels 4.27.1`,
+    `@tanstack/react-virtual 3.14.32`. They install with the package but must not
+    enter a Button-only bundle.
   - `peerDependencies`: `react`, `react-dom` `^19.0.0`;
     `tailwindcss` `^4.0.0` optional via `peerDependenciesMeta`.
+  - `/tailwind` is the canonical CSS entry; `/tailwind.css` is the same content
+    with an explicit extension for tools that require it.
 - [ ] Remove all `workspace:*` dependencies between the former packages.
 - [ ] In every fixture/example/app `package.json`, delete the standalone
   `@xui/theme`, `@xui/tailwind`, and `@xui/data-grid` dependencies (they are
@@ -341,12 +368,11 @@ resolution/build/release wiring.
 - [ ] `.changeset/config.json` `ignore` private names.
 - [ ] Every existing changeset key → `@xunserver/xui`.
 - [ ] `tests/contracts/frozen-exports.json`: one package with all subpaths;
-  DataGrid subpath included; delete old package keys. `frozen-data-grid.json`
-  remains the DataGrid subpath surface; `frozen-props.json` includes
-  `XDate`/`XTime`/`XOption`/`XVirtualizerEngine`.
+  DataGrid subpath included; delete old package keys; **no `workspace` subpath**.
+  `frozen-data-grid.json` remains the DataGrid subpath surface; `frozen-props.json`
+  includes `XDate`/`XTime`/`XOption`/`XVirtualizerEngine`.
 - [ ] `tests/architecture/{public-surface,react-package,publish-metadata,release-workflow,workspace,package-graph}.test.ts`:
   - one non-private package `@xunserver/xui`;
-  - one tarball/one package.json;
   - no `@xunserver/x-theme`/`x-tailwind`/`x-data-grid`/`@xunserver/x`;
   - DataGrid not in root barrel; subpath only;
   - DataGrid source imports Core; Core never imports DataGrid;
@@ -357,13 +383,18 @@ resolution/build/release wiring.
   subpaths, Trusted Publishing single.
 - [ ] `scripts/release/verify-packed.mjs`: one tarball, one
   `node_modules/@xunserver/xui`; import root + component + data-grid + theme +
-  tailwind subpaths.
-- [ ] `fixtures/release-consumer`: one file dependency; update styles/imports.
+  tailwind subpaths; assert every theme/tailwind/data-grid CSS file exists;
+  assert DataGrid public types (`DataGridHandle`, `DataGridColumn`, etc.) are in
+  the `/data-grid` declaration closure; count `package.json` entries in the tar
+  listing and require exactly one.
+- [ ] `fixtures/release-consumer`: one file dependency; update styles/imports;
+  verify the theme, tailwind, and data-grid subpaths from the single tarball.
 
 ### 1e. Lockfile and gates
 
 - [ ] `pnpm install` (regenerate lockfile).
-- [ ] Run the full gate.
+- [ ] Run the full gate; in particular `pnpm install` and `pnpm verify:release`
+  must pass before starting the prefix batches.
 - [ ] Grep for residual old package specifiers (current tree, including
   `docs/release`); expected none.
 - [ ] Commit `refactor: merge into the single @xunserver/xui package`.
@@ -411,6 +442,10 @@ resolution/build/release wiring.
 
 - [ ] Run `pnpm test -- tests/data-grid tests/components/data-grid.test.tsx`,
   `pnpm bench:data-grid:check`, `pnpm test:browser -- tests/browser/data-grid.spec.ts`.
+- [ ] Extend `root-import-isolation.test.ts`: a Button-only root bundle must not
+  contain `x-data-grid`, `DataGrid`, or `@tanstack` markers; bundle
+  `dist/data-grid/index.js` as a positive control and assert those markers are
+  present. Keep the byte comparison and static check as supplements.
 - [ ] Confirm DataGrid is subpath-only (`@xunserver/xui/data-grid`), not in the
   root barrel; `.x-data-grid-*` and `--x-*` consistent; beta docs.
 - [ ] Run the full gate.
@@ -502,11 +537,13 @@ erratum for `.xui-combobox-content`; `COMP-002` erratum for `XuiDate` →
   - `--xui-`, `data-xui-`, `.xui-`, `@layer xui.`, `__xui`, `XUI_`,
     `@keyframes\s+xui-`, `animation:\s*xui-`, `useXui`, `\bXui[A-Z]`,
     `-xui-` utilities, `xui-` class strings;
-  - more than one non-private `packages/*/package.json`; more than one
-    `package.json` in the packed artifact.
+  - more than one non-private `packages/*/package.json`;
 - Allowed: `XUI` brand, `xui` project/repository, repo/site URLs,
   `@xunserver/xui`, component/public hook names, old tarball names, historical
   `docs/superpowers/**`, `docs/adr/**`, `docs/reviews/**`.
+- The packed gate (`verify-packed` / `packed-install`), not this architecture
+  test, counts `package.json` entries in the tar listing and requires exactly
+  one.
 - Generated artifacts are validated by `contracts:check`/`docs:check`, not
   re-scanned here.
 
@@ -547,7 +584,8 @@ erratum for `.xui-combobox-content`; `COMP-002` erratum for `XuiDate` →
 
 ## Deferred
 
-- Future `@xunserver/xui/workspace` implementation (reserved subpath).
+- Future `@xunserver/xui/workspace` implementation (documentation-only future
+  name; not in `exports`).
 - Renaming package directories? No: single `packages/xui` is the target.
 - Historical plan filenames.
 - Chinese-first docs content rewrite (parallel).
