@@ -8,13 +8,14 @@
 
 ## 0. 结论摘要
 
-- 352 个文件包含**非品牌**的 `xui` 前缀标识；品牌 `XUI`（636 次 / 137 文件）不参与改名。
+- **370 个文件**包含代码前缀标识（`.xui-`、`--xui-`、`data-xui-`、`__xui`、`XUI_`、keyframes、`useXui` 等）；若把 `@xui/*` 包说明符也算进去，共 **508 个文件**。品牌 `XUI`（636 次 / 137 文件）不参与改名。
 - **npm 包范围也纳入本次迁移**（主人 2026-12-08 决定）：`@xui/*` → `@xunserver/x*`。包说明符共 **2687 次 / 347 文件**；四个公开发布包与私有 fixture/example/docs 包都要改 `name` 与导入路径，但目录名不变。
 - 公开契约面（代码前缀）：**189 个唯一 `.xui-*` 类名**、**5 个 `data-xui-*` 属性**（其中 2 个公开主题/密度、1 个文档占位、2 个内部 portal 锚点）、**88 个唯一 `--xui-*` CSS 变量**（含 reference 与 semantic）、**3 个 `@layer xui.*` 层名**、**8 个 Tailwind 工具类**。
 - 生成物：`apps/docs/public/components.json`、`apps/docs/src/generated/*`、`apps/docs/public/llms.txt`、`tests/contracts/frozen-*.json`、368 个视觉基线文件；基线文件名不含 `xui`，类名/data 改名不应改变像素。
 - 仓库内当前没有 `.x-*`、`--x-*`、`data-x-*` 标识，因此**仓库内部无现成冲突**；外部消费方冲突风险见 NAMING-001。
 - 需要改名的文件/目录名只有两个历史计划文档：`docs/superpowers/plans/2026-09-16-xui-v1-phase-index.md`、`2026-12-06-xui-v1-execution-program.md`。建议保留为历史文档名（不在运行时契约内），是否改名由主人决定。
-- `data-testid` 中没有 `xui` 前缀（0 个）；camelCase 内部标识只有 `xuiLayers`（3 次）、`xuiTheme`（2 次）。
+- `data-testid` 中没有 `xui` 前缀（0 个）。
+- 新增遗漏项：`__xui*` 测试全局 **60 次 / 7 文件**（`__xuiLayoutChangeCount`、`__xuiCommitCount`、`__xuiLastCommit`、`__xuiResizeRenderCount`）；`XUI_*` 环境变量 **20 次 / 9 个当前文件**（`XUI_SITE_BASE`、`XUI_SITE_PORT`、`XUI_DEMO_BASE`、`XUI_PW_PORT_OFFSET`、`XUI_REUSE_SERVERS`、`XUI_VISUAL_BASELINES`）；`@keyframes xui-spin` + `animation: xui-spin` **3 次 / 2 文件**；DataGrid 内部 hook 别名 `useXuiVirtualizer` **3 次 / 2 文件**。这些都在本次迁移范围内。
 - 四个新包名在 npm 上当前均为 404/可发布（2026-12-08 查询）：`@xunserver/x`、`@xunserver/x-theme`、`@xunserver/x-tailwind`、`@xunserver/x-data-grid`。
 
 ## 0.1 包范围映射
@@ -62,6 +63,10 @@
 | `--xui-*` CSS 变量 | 2565 | 88 | 56 | packages 885、docs 748、tests 578、apps 211、examples 76、fixtures 67 | 公开 semantic + 内部 reference |
 | Tailwind 工具类 | 45 | 8 | 16 | docs 22、packages 7、fixtures 7、examples 6、tests 3 | **公开契约** |
 | `@layer xui.*` 层名 | 81 | 3 | 21 | docs 49、packages 15、tests 14、fixtures 2、examples 1 | 公开层约定 |
+| `__xui*` 测试全局 | 60 | 4 | 7 | `tests/browser/phase-6.spec.ts`、五个 `Phase6Probe.tsx`、`DesktopShellProbe.tsx` | **内部**，改 `__x*` |
+| `XUI_*` 环境变量 | 20 | 6 | 9 个当前文件 + 历史 plan | `.github`、scripts/site、apps/docs、examples、tests、README、root package.json | **内部/工具**，改 `X_*` |
+| `@keyframes xui-*` / `animation: xui-*` | 3 | 1 | 2 | `packages/react/src/styles.css`、`examples/trading-terminal/src/styles/terminal.css` | **内部样式**，改 `x-spin` |
+| `useXui*` 内部 hook 别名 | 3 | 1 | 2 | `packages/data-grid/src/{engine/adapter,grid/use-grid-virtualizer}.ts` | **内部**，改 `useX*` |
 | `data-testid` 含 xui | 0 | 0 | 0 | — | 无需改 |
 | 其他 `xui-*` 字符串（与上重叠） | 5917 | — | 350 | packages 1712、docs 1632、tests 1289、apps 949、fixtures 240、examples 90、scripts 5 | 混合 |
 | 品牌 `XUI` | 636 | — | 137 | docs 436、apps 62、packages 60、tests 48 | **排除** |
@@ -122,6 +127,26 @@ shadow-xui-modal
 
 `packages/tailwind/src/index.css` 的 `@theme inline` 还定义了约 28 个 `--color-xui-*`、`--radius-xui-*`、`--shadow-xui-*`、`--font-xui-*` 映射；这些映射名与工具类一起改。
 
+### 2.6 内部代码标识（遗漏项）
+
+| 旧 | 新 | 位置 |
+| --- | --- | --- |
+| `__xuiLayoutChangeCount` | `__xLayoutChangeCount` | `tests/browser/phase-6.spec.ts`、`Phase6Probe` |
+| `__xuiCommitCount` | `__xCommitCount` | 同上 |
+| `__xuiLastCommit` | `__xLastCommit` | 同上 |
+| `__xuiResizeRenderCount` | `__xResizeRenderCount` | `phase-6.spec.ts`、`DesktopShellProbe.tsx` |
+| `XUI_SITE_BASE` | `X_SITE_BASE` | `scripts/site/assemble.mjs`、`apps/docs/vite.config.ts`、root scripts |
+| `XUI_SITE_PORT` | `X_SITE_PORT` | `scripts/site/preview.mjs` |
+| `XUI_DEMO_BASE` | `X_DEMO_BASE` | `examples/trading-terminal/vite.config.ts`、root scripts |
+| `XUI_PW_PORT_OFFSET` | `X_PW_PORT_OFFSET` | `.github/workflows/ci.yml`、`playwright.config.ts`、tests、README |
+| `XUI_REUSE_SERVERS` | `X_REUSE_SERVERS` | `playwright.config.ts`、tests、README |
+| `XUI_VISUAL_BASELINES` | `X_VISUAL_BASELINES` | `tests/browser/visual.spec.ts`、root scripts |
+| `@keyframes xui-spin` | `@keyframes x-spin` | `packages/react/src/styles.css`、`examples/trading-terminal/src/styles/terminal.css` |
+| `animation: xui-spin` | `animation: x-spin` | 同上 |
+| `useXuiVirtualizer` | `useXVirtualizer` | `packages/data-grid/src/engine/adapter.ts`、`grid/use-grid-virtualizer.ts` |
+
+`XUI_*` 环境变量不是品牌文案；品牌 `XUI`（无下划线）保持不变。公共类型 `XuiDate` / `XuiTime` / `XuiOption` 是类型名，不在本次 `xui-` 前缀迁移内。
+
 ## 3. 内部实现与工具
 
 | 位置 | 内容 | 处理 |
@@ -155,9 +180,37 @@ docs/superpowers/plans/2026-12-06-xui-v1-execution-program.md
 
 - 品牌 `XUI`（大写）、仓库 `xunserver/xui`、`github.com/xunserver/xui`、站点地址 `https://xunserver.cn/xui/` 与基路径 `/xui/`。
 - 组件名（`Button`、`Calendar`、`DataGrid` 等）、目录名（`packages/react`、`packages/theme` 等）。
+- 公开值类型名 `XuiDate`、`XuiTime`、`XuiOption`：它们是 API 类型名，不是 `xui-` 代码前缀；本次不改。若主人要求连类型名一起改，需要单独的公共契约决策。
 - tarball 文件名会随新包名变化（例如 `@xunserver/x` → `xunserver-x-<version>.tgz`），由 release 脚本按新包名重新计算；旧 `xui-*.tgz` 不再使用。
 - `pnpm-lock.yaml`、`node_modules`、`dist`、`.next`、测试产物。
-- 历史 ADR、历史 plan、历史 review 中的旧名字（作为历史记录保留；NAMING-001 是新的现行契约）。历史文档中的 `@xui/*` 旧包名也保留，不作为当前导入示例。
+
+## 5.1 已检查且无
+
+以下位置没有发现需要改名的 `xui` 标识，记录在此避免被当成遗漏：
+
+| 检查项 | 结果 |
+| --- | --- |
+| ARIA 属性 / `role` 中的 `xui`（`aria-xui*`、`role="xui"`） | 0 |
+| 事件名 `onXui*` | 0 |
+| 公开 hook `useXui*` | 0（`useXuiVirtualizer` 是 DataGrid 内部 adapter 别名，已单列） |
+| context `displayName` 含 `xui` | 0 |
+| `data-testid` 含 `xui` | 0 |
+| 快照目录名含 `xui` | 0（368 个视觉基线文件均不含） |
+| Next `transpilePackages` 含 `xui` | 0（历史 plan 有示例，当前 config 无） |
+| pnpm `catalog` | 未使用 |
+| `engines` / `publishConfig` 含 `xui` 前缀 | 0（包名变更另行处理） |
+| CSS `@property` 注册名含 `xui` | 0 |
+
+## 5.2 排除（保留旧名作记录）
+
+以下内容**不参与 codemod**，保留旧名作为历史记录或由生成器覆盖：
+
+- 历史 `docs/superpowers/plans/**`、`docs/adr/**`（包括 NAMING-001 的 “before” 列）、`docs/reviews/**`（包括本盘点）。
+- 生成物：`apps/docs/public/**`、`apps/docs/src/generated/**`、`tests/contracts/**`、`tests/visual/**`。它们由 `pnpm docs:build`、`pnpm contracts:update` 和视觉证据流程重新生成；防回归测试不重复扫描生成物。
+- `dist`、`node_modules`、`.next`、`test-results`、`playwright-report`、`coverage`。
+- 品牌、仓库 URL、站点 URL/路径、旧 tarball 名。
+
+历史 ADR、历史 plan、历史 review 中的旧名字（作为历史记录保留；NAMING-001 是新的现行契约）。历史文档中的 `@xui/*` 旧包名也保留，不作为当前导入示例。
 
 ## 6. 包名与 tarball 检查
 

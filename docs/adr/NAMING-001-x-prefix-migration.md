@@ -40,7 +40,7 @@ Inventory on `main@ac052f1` (full report in
 
 | Area | Count |
 | --- | ---: |
-| Files with non-brand `xui` identifiers | 352 |
+| Files with code-prefix `xui` identifiers | 370 (508 including `@xui/*` package refs) |
 | `@xui/*` package specifiers | 2687 in 347 files |
 | Unique `.xui-*` classes | 189 |
 | `data-xui-*` attributes | 5 |
@@ -94,12 +94,22 @@ Rules:
 | Tailwind theme mapping | `--color-xui-background` | `--color-x-background` |
 | CSS layer | `@layer xui.tokens` | `@layer x.tokens` |
 | Internal class string / test id | `xui-combobox-content` | `x-combobox-content` |
+| Test global | `__xuiLayoutChangeCount`, `__xuiCommitCount` | `__xLayoutChangeCount`, `__xCommitCount` |
+| Environment variable | `XUI_SITE_BASE`, `XUI_VISUAL_BASELINES` | `X_SITE_BASE`, `X_VISUAL_BASELINES` |
+| Keyframes / animation | `@keyframes xui-spin`, `animation: xui-spin` | `@keyframes x-spin`, `animation: x-spin` |
+| Internal hook alias | `useXuiVirtualizer` | `useXVirtualizer` |
 | Internal camelCase | `xuiLayers`, `xuiTheme` | `xLayers`, `xTheme` |
 
 Everything that carries the prefix in code or current public docs is in scope:
 classes, `data-xui-*`, `--xui-*` (reference and semantic), the Tailwind bridge,
-`@layer xui.*`, generated manifest/docs output, tests/fixtures that select or
-assert them, the trading terminal, the release consumer, and contract snapshots.
+`@layer xui.*`, `__xui*` test globals, `XUI_*` environment variables, keyframes,
+internal camelCase hooks, generated manifest/docs output, tests/fixtures that
+select or assert them, the trading terminal, the release consumer, and contract
+snapshots.
+
+Public type names `XuiDate`, `XuiTime`, and `XuiOption` are API type names, not
+the `xui-` code prefix; they are unchanged in this migration. Renaming them would
+be a separate public-contract decision.
 
 ### 3. Ordering: package scope first, then tokens, classes, Tailwind bridge
 
@@ -133,37 +143,63 @@ batches into one unreviewable commit.
 `scripts/codemod/x-prefix.mjs` runs `packages`, `tokens`, `classes`, and
 `tailwind` scopes; `all` runs them in that order.
 
-Package scope:
+Package scope (note the special `@xui/react` → `@xunserver/x` mapping):
 
 ```text
 @xui/react    -> @xunserver/x
 @xui/         -> @xunserver/x-        (after the react rule)
-@xui          -> @xunserver           (bare scope reference, not followed by / or a word char)
+@xui(?![A-Za-z0-9_/.-]) -> @xunserver (bare scope reference)
 ```
 
-This maps `@xui/theme` → `@xunserver/x-theme`, `@xui/data-grid` →
-`@xunserver/x-data-grid`, `@xui/fixture-*` → `@xunserver/x-fixture-*`, etc.
-It must not touch `@xunserver` (already new), and it must not touch bare `@xui`
-inside a package specifier (the `/` rule runs first).
+The bare rule deliberately excludes a following letter, digit, dot, slash,
+underscore, or hyphen, so email domains such as `@xui.com` are not changed.
+Package specifiers are handled by the `/` rule first.
 
-Code prefix:
+Code prefix, per scope (the scopes are disjoint; `styles.css` is processed by
+both `tokens` and `classes` with different rules, so nothing is missed or
+double-written):
+
+**tokens** — variables, layers, keyframes:
 
 ```text
 --xui-                              -> --x-
-data-xui-                           -> data-x-
 @layer xui.                         -> @layer x.
 \bxui\.(tokens|base|components)\b   -> x.$1
-\b(bg|text|border|ring|fill|stroke|from|to|via|outline|divide|accent|caret|decoration|shadow|placeholder|space|gap)-xui-  -> $1-x-
-\.xui-                              -> .x-
-\bxuiLayers\b                       -> xLayers
-\bxuiTheme\b                        -> xTheme
-\bxui-                              -> x-
+@keyframes xui-([a-z0-9-]+)         -> @keyframes x-$1
+animation:\s*xui-([a-z0-9-]+)       -> animation: x-$1
 ```
 
-Protected spans (never replaced):
+**classes** — selectors, data attributes, test globals, environment variables,
+camelCase identifiers, class strings:
 
 ```text
-XUI                                  brand
+\.xui-                              -> .x-
+data-xui-                           -> data-x-
+__xui                               -> __x
+\bXUI_([A-Z0-9_]+)                  -> X_$1
+\buseXui([A-Z])                     -> useX$1
+\bxuiLayers\b                       -> xLayers
+\bxuiTheme\b                        -> xTheme
+(?<!-)xui-                          -> x-            (only in string literals / TS/TSX/HTML; not CSS animation names)
+```
+
+There is **no universal `\bxui-` rule**. The class-string rule above is limited to
+string literals and markup; CSS animation names are handled by `tokens`, and
+Tailwind utilities by `tailwind`. This prevents `bg-xui-*`, `--xui-*`, and
+`xui-spin` from being caught by the wrong scope.
+
+**tailwind** — bridge keys and utilities:
+
+```text
+(--color|--radius|--shadow|--font)-xui-  -> $1-x-
+(bg|text|border|ring|fill|stroke|from|to|via|outline|divide|accent|caret|decoration|shadow|placeholder|space|gap)-xui-  -> $1-x-
+```
+
+Protected spans (masked with placeholders before replacement, restored after;
+alternatively a line allowlist with the same set):
+
+```text
+XUI                                  brand (but not XUI_* env vars)
 xunserver/xui                        repo
 github.com/xunserver/xui             repo URL
 https://xunserver.cn/xui/            site URL
@@ -172,9 +208,11 @@ xui/                                 repo-root tree in paths
 xui-*.tgz                            old tarball names (recomputed separately)
 ```
 
-Historical ADRs/plans/reviews keep the old names; they are excluded from the
-codemod. Current code, README, docs fragments, and generated docs use the new
-names.
+Do **not** exclude `docs/release/**`: `RELEASE.md` is a current document and its
+`@xui/` package references must move. Historical `docs/superpowers/plans/**`,
+`docs/adr/**`, and `docs/reviews/**` keep the old names and are excluded from the
+codemod; generated artifacts (`apps/docs/public`, `apps/docs/src/generated`,
+`tests/contracts`, `tests/visual`) are regenerated, not codemodded.
 
 ### 5. Impact surface
 
@@ -182,8 +220,8 @@ Package scope touches:
 
 - every import/export specifier in source, tests, fixtures,
   `examples/trading-terminal`, `fixtures/release-consumer`, docs examples and
-  fragments, `components.json` (`package`, `imports`), `llms.txt`, and the Next
-  RSC fixture;
+  fragments, `docs/release/RELEASE.md`, `components.json` (`package`,
+  `imports`), `llms.txt`, and the Next RSC fixture;
 - `package.json` `name` and `workspace:*` dependencies for all workspace
   packages; `exports` keys are unchanged;
 - `pnpm-lock.yaml` (regenerated by `pnpm install`); `pnpm-workspace.yaml` globs
@@ -203,7 +241,8 @@ Package scope touches:
   and the docs Vite alias/`noExternal` lists.
 
 Code prefix touches the classes/data/variables/layers/utilities listed in §2,
-plus the generated snapshots/docs and visual probes.
+`__xui*` test globals, `XUI_*` environment variables, keyframes/animation names,
+internal hook aliases, plus the generated snapshots/docs and visual probes.
 
 ### 6. SemVer and release path
 
@@ -226,24 +265,22 @@ consumers and no version bump for the rename itself**:
 ### 7. Architecture document update
 
 `docs/architecture.md` is the current contract, not a changelog. After this ADR
-is accepted:
+is accepted, the migration implementation applies the **single complete table**
+in the migration plan's "Architecture Edits" section. It covers:
 
-- update §4–8 for the code prefix (token names, theme attributes, classes,
-  Tailwind bridge);
-- update §45–51 for the package scope: published package list, dependency
-  direction, exports, CSS distribution, Tailwind package, package invariants
-  ("publish only `@xunserver/x`, `@xunserver/x-theme`, `@xunserver/x-tailwind`,
-  `@xunserver/x-data-grid`");
-- update §53/§59 references to `@xui/*` (including `@xui/workspace` →
-  `@xunserver/x-workspace`) and version examples;
-- add one sentence: "Code-internal identifiers use the `x-` prefix and npm
-  packages use the `@xunserver/x*` scope; component names and the XUI brand are
-  unchanged (NAMING-001)."
+```text
+§3, §4.1–4.4, §5, §7, §8.1, §8.2, §8.5, §24, §29, §35, §45, §47, §49–51, §55, §59
+```
 
-Replace the clauses directly; do not append an old/new duplicate. The exact
-table is in the migration plan. This docs-only ADR/migration PR does **not** edit
-`docs/architecture.md`; the migration implementation applies the table in a
-dedicated commit after acceptance.
+§53, §60, §61, and §65 contain no `xui` prefix or package reference in the actual
+document and are unchanged. Replace the clauses directly; do not append an
+old/new duplicate. Add one sentence: "Code-internal identifiers use the `x-`
+prefix and npm packages use the `@xunserver/x*` scope; component names and the
+XUI brand are unchanged (NAMING-001)."
+
+This docs-only ADR/migration PR does **not** edit `docs/architecture.md`; the
+migration implementation applies the table in a dedicated commit after
+acceptance.
 
 Historical ADRs and plans keep their original text as history:
 
@@ -275,6 +312,12 @@ reasons to keep a mixed prefix. Mitigations: document the reserved namespaces in
 README and the docs install guide, never emit bare `x-*` attributes (always
 `data-x-*`), and advise consumers to namespace their own custom properties and
 layers.
+
+Tailwind v4 specific: `--color-x-*` is a **global theme namespace**. The install
+guide must tell consumers to check for an existing `--color-x-*` / `bg-x-*`
+palette before importing the bridge; if one exists, rename the consumer's
+palette or use a different alias. The bridge cannot isolate Tailwind's global
+theme namespace.
 
 ### 9. First-publish checklist (owner side)
 
@@ -333,7 +376,8 @@ This ADR records the risk instead of silently overriding it.
 
 ## Consequences
 
-- 352 files and 2687 package specifiers change; most edits are mechanical.
+- 370 files with code-prefix identifiers and 2687 package specifiers change;
+  most edits are mechanical.
 - The package graph, lockfile, changesets, release workflow, docs generator,
   contract snapshots, and release consumer all change together.
 - The contract snapshots are regenerated in one reviewed commit; the diff should
