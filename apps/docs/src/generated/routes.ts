@@ -66,6 +66,7 @@ export const routes = [
   "/en/components/calendar/",
   "/en/components/checkbox/",
   "/en/components/combobox/",
+  "/en/components/date-picker/",
   "/en/components/field/",
   "/en/components/input/",
   "/en/components/input-group/",

@@ -1,12 +1,13 @@
 ---
 name: "DatePicker"
+nameZh: "日期选择器"
 slug: "date-picker"
 category: "forms"
 package: "@xui/react"
 importPath: "@xui/react/date-picker"
 stability: "stable"
 since: "1.0.0"
-summary: "Segmented civil-date field composed with a calendar popover."
+summary: "由分段日期输入框与日历浮层组成的民用日期控件。"
 parts:
   - name: "DatePicker.Root"
     props: "DatePickerRootProps"
@@ -25,28 +26,84 @@ parts:
     element: "button"
 examples:
   - id: "basic"
+    titleZh: "基础用法"
+    descriptionZh: "使用 Field 提供标签与说明，并通过受控值同步当前日期。"
 typeShapes:
   - "DatePickerRootProps"
 propDefaults: {}
 a11y:
   keyboard:
-    - "Typing fills the focused segment and advances to the next segment in locale order; Arrow keys move between segments; Up/Down change a segment; Enter commits a complete valid display; Escape reverts; the trigger opens the calendar."
-    - "The calendar grid keeps one roving tab stop with Arrow/Home/End/Page and Enter/Space selection."
+    - keys: "0-9"
+      description: "Type digits into the focused segment; the field advances in locale order when a segment fills."
+      descriptionZh: "在聚焦的分段中输入数字，填满后按 locale 顺序前进到下一段。"
+    - keys: "ArrowLeft / ArrowRight"
+      description: "Move focus between date segments."
+      descriptionZh: "在日期分段之间移动焦点。"
+    - keys: "ArrowUp / ArrowDown"
+      description: "Change the value of the focused segment."
+      descriptionZh: "增减当前分段的值。"
+    - keys: "Enter"
+      description: "Commit a complete, valid display."
+      descriptionZh: "提交完整且合法的显示值。"
+    - keys: "Escape"
+      description: "Restore the last committed value; while the calendar is open, close only the popover."
+      descriptionZh: "恢复最近一次提交的值；日历展开时只关闭浮层。"
+    - keys: "Tab"
+      description: "Leave the field and commit a valid display."
+      descriptionZh: "离开输入框并提交合法的显示值。"
+    - keys: "Arrow / Home / End / PageUp / PageDown"
+      description: "Move within the calendar grid; Enter or Space selects a day."
+      descriptionZh: "在日历网格中移动；Enter 或 Space 选择日期。"
   notes:
-    - "Values are civil YYYY-MM-DD strings; no Date or time-zone conversion crosses the public API."
-    - "The field uses the engine's native per-segment entry in locale order; there is no digit-stream parser and no MMDDYYYY/YYYYMMDD reordering."
-    - "Any complete input that is not a real date, is outside min/max, or is rejected by isDateDisabled is invalid: it never calls onValueChange, leaves the hidden form input empty, and reports onInvalidChange. Partial input behaves the same."
-    - "Escape restores the last committed value without calling onValueChange; an open popover consumes Escape only to close. An invalid display keeps its typed text on blur."
+    - "值始终是民用 YYYY-MM-DD 字符串；公开 API 不进行 Date 或时区换算。"
+    - "输入使用引擎原生的按段录入，顺序由 locale 决定；没有数字流解析，也没有 MMDDYYYY/YYYYMMDD 重排。"
+    - "任何完整输入只要不是真实日期、超出 min/max 或被 isDateDisabled 拒绝，就视为非法：不会调用 onValueChange，隐藏表单输入保持为空，并报告 onInvalidChange；不完整输入的判定相同。"
+    - "Escape 在不调用 onValueChange 的情况下恢复最近一次提交的值；展开的浮层只把 Escape 用于关闭。非法显示值在失焦时保留用户输入。"
 theming:
   classes: [".xui-date-picker", ".xui-date-picker-field", ".xui-date-picker-segment"]
   dataAttributes: ["data-invalid", "data-disabled", "data-readonly"]
   cssVariables: []
 related: ["calendar", "field", "popover"]
+contentLocale: zh-CN
+whenToUse:
+  - 需要键盘直接录入日期，同时保留日历选择入口时使用。
+  - 日期必须保持为 YYYY-MM-DD 民用字符串、不能发生时区换算时使用。
+  - 需要用 Field 提供标签、描述、错误与必填语义时使用。
+notes:
+  - 值始终是民用 YYYY-MM-DD 字符串；公开 API 不进行 Date 或时区换算。
+  - 输入使用引擎原生的按段录入，没有数字流解析，也不会按 MMDDYYYY 或 YYYYMMDD 重排。
+  - 不完整或非法输入不会调用 onValueChange，隐藏表单值保持为空，并通过 onInvalidChange 报告。
+  - 打开浮层时 Escape 只关闭浮层；输入框内的 Escape 恢复最近一次提交的值。
+keywords:
+  - 日期选择器
+  - 日期
+  - 分段输入
+  - date picker
+  - date field
+propsZh:
+  value: 受控日期，使用民用 YYYY-MM-DD 字符串；null 表示无值。
+  defaultValue: 非受控用法下的初始日期。
+  onValueChange: 提交有效日期时返回下一个 YYYY-MM-DD 值，清空时返回 null。
+  open: 受控的日历浮层展开状态。
+  defaultOpen: 非受控用法下的初始展开状态。
+  onOpenChange: 日历浮层展开状态变化时调用。
+  min: 可选择的最早日期，包含边界。
+  max: 可选择的最晚日期，包含边界。
+  isDateDisabled: 返回某个日期是否不可选择。
+  today: 固定“今天”的民用日期，用于确定性渲染。
+  name: 隐藏表单输入的名称。
+  form: 拥有隐藏表单输入的表单 id。
+  disabled: 禁用整个日期选择器。
+  readOnly: 保持可读但不可编辑。
+  required: 把字段标记为必填。
+  invalid: 受控的非法状态，会与 Field 的 invalid 合并。
+  onInvalidChange: 输入变为非法或恢复合法时调用。
+  children: 组合 DatePicker 各部件的内容。
 ---
 
 ## Overview
 
-DatePicker combines a segmented date field with the Calendar popover. Typing edits date segments; selecting a day updates the field and closes the popover.
+DatePicker 把分段日期输入框与 Calendar 浮层组合在一起。键入时编辑日期分段；在日历中选择某天后，输入框更新并关闭浮层。
 
 ## Usage
 
@@ -65,9 +122,9 @@ import { DatePicker, Field } from '@xui/react'
 </Field.Root>
 ```
 
-Without `Field.Root`, `DatePicker.Input` falls back to `aria-label="Date"`; wrap it in Field whenever a visible label or description is available.
+没有 `Field.Root` 时，`DatePicker.Input` 回退为 `aria-label="Date"`；只要存在可见标签或描述，就应把它包在 Field 中。
 
-Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/date-picker`. Only components that own browser state need a client boundary.
+Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/date-picker` 导入部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
 ## Props
 
@@ -75,41 +132,41 @@ Server-safe: import the namespace from `@xui/react` or the part from `@xui/react
 
 ## Accessibility
 
-The field uses React Aria segmented date input; the popover contains the Calendar grid. With a Field parent, the input references the generated label, description, and error ids and ORs `invalid` with `Field.Root invalid`. Without Field, it falls back to `aria-label="Date"`.
+输入框使用 React Aria 的分段日期输入，浮层承载 Calendar 网格。存在 Field 父级时，输入框引用生成的标签、描述与错误 id，并把 `invalid` 与 `Field.Root invalid` 合并。没有 Field 时回退为 `aria-label="Date"`。
 
-Escape inside the input restores the displayed value to the last committed date without calling `onValueChange`. When the popover is open, Escape is left to the popover so it only closes the layer, keeps the value, and leaves focus in the field.
+输入框内的 Escape 会把显示值恢复为最近一次提交的日期，且不调用 `onValueChange`。浮层展开时，Escape 交给浮层，只关闭该层、保留值，并把焦点留在输入框中。
 
 ### Keyboard entry
 
-`DatePicker.Input` is a segmented field. Digits fill the focused segment and the field advances to the next segment in **locale order**, so en-US (`M/D/Y`) month `03212026` becomes `2026-03-21` (month `03`, day `21`, year `2026`), and ja-JP (`Y/M/D`) year `20260321` becomes the same date. Segment order, focus advance, arrow-key editing, and backspace are the engine's native behavior. A complete, allowed display commits `onValueChange` once after a short settle; the settle prevents a wrong-order stream from committing an intermediate four-digit year.
+`DatePicker.Input` 是分段字段。数字填入当前聚焦的分段，填满后按 **locale 顺序**前进，因此 en-US（`M/D/Y`）输入 `03212026` 会得到 `2026-03-21`（月 `03`、日 `21`、年 `2026`），ja-JP（`Y/M/D`）输入 `20260321` 会得到同一天。分段顺序、焦点前进、方向键编辑与退格都由引擎原生处理。完整且允许的显示值会在短暂稳定后提交一次 `onValueChange`；稳定期可避免顺序错误的数字流提交中间的四位年份。
 
-Supported:
+支持：
 
-- Continuous typing that starts at a segment and continues in locale order.
-- Paste of a complete ISO `YYYY-MM-DD` date (validated before it is written).
-- Calendar selection, segment navigation with pointer or ArrowLeft/ArrowRight, and `Tab`.
-- Enter to commit a complete, valid display; blur to commit a valid display; Escape to restore the last committed value.
+- 从某个分段开始、按 locale 顺序连续键入。
+- 粘贴完整的 ISO `YYYY-MM-DD` 日期（写入前先校验）。
+- 日历选择、用指针或 ArrowLeft/ArrowRight 在分段间导航，以及 `Tab`。
+- Enter 提交完整且合法的显示值；失焦提交合法显示值；Escape 恢复最近一次提交的值。
 
-Not supported, and never guessed:
+不支持，也从不猜测：
 
-- An arbitrary-start eight-digit stream reordered into `MMDDYYYY` or `YYYYMMDD`.
-- Reordering when the typed order does not match the locale segment order.
-- Short years: `202`, `26`, and similar are partial input and never commit.
-- en-US year-first continuous `YYYYMMDD` entry: after the year fills there is no next segment in `M/D/Y` order, so the remaining digits start a new year entry. Type the year, then navigate to month and day, or paste a complete ISO date.
+- 把任意起点、连续八位的数字流重排为 `MMDDYYYY` 或 `YYYYMMDD`。
+- 当键入顺序与 locale 分段顺序不一致时进行重排。
+- 短年份：`202`、`26` 等属于不完整输入，永远不会提交。
+- en-US 的“年份在前”连续输入 `YYYYMMDD`：年份填满后，`M/D/Y` 顺序中没有下一个分段，剩余数字会开始新的年份输入。请先键入年份，再导航到月、日，或粘贴完整 ISO 日期。
 
-For example, en-US month-first `20260321` is not a supported order. It ends partial or invalid and never commits `6032-02-02` or any other date that differs from the visible segments.
+例如 en-US 的“月份在前”`20260321` 不是受支持的顺序，它会以不完整或非法结束，绝不会提交成 `6032-02-02` 或其他与可见分段不一致的日期。
 
-Commit rules:
+提交规则：
 
-- `onValueChange` fires only when month, day, and year are all complete and the candidate is a real date inside `min`/`max` and not rejected by `isDateDisabled`. The emitted value always equals the date spelled by the visible segments in locale order.
-- Partial or invalid input never writes `value`, leaves the hidden form input empty, and marks the field invalid.
-- An invalid complete display keeps its typed text on blur instead of being constrained to another date.
-- Enter commits only a complete, valid display; Escape restores the last committed value; Clear sets `value` to `null`.
-- Backspace is handled entirely by the engine. Removing the last digit of a two-digit segment leaves a complete number, so the visible date (for example `2026-03-02`) is what commits; clearing a single-digit segment leaves partial invalid input.
+- 只有月、日、年都完整，且候选值是真实日期、位于 `min`/`max` 内、未被 `isDateDisabled` 拒绝时，才会触发 `onValueChange`。发出的值始终等于按 locale 顺序排列的可见分段所拼出的日期。
+- 不完整或非法输入不会写入 `value`，隐藏表单输入保持为空，并把字段标记为非法。
+- 非法的完整显示值在失焦时保留用户键入的文本，不会被约束成另一个日期。
+- Enter 只提交完整且合法的显示值；Escape 恢复最近一次提交的值；Clear 把 `value` 设为 `null`。
+- 退格完全由引擎处理。删除两位分段的最后一位后，剩余数字仍然完整，因此提交的是可见日期（例如 `2026-03-02`）；清空一位分段则留下不完整、非法的输入。
 
 ## Theming
 
-Uses Field border/danger/focus roles, surface/raised, and the Calendar tokens; no new semantic token. `data-readonly` exposes a default-cursor hook for read-only fields.
+使用 Field 的边框、危险与焦点角色、surface/raised 以及 Calendar 的 token；没有引入新的语义 token。`data-readonly` 为只读字段提供默认光标的样式钩子。
 
 ## Examples
 
@@ -117,4 +174,4 @@ Uses Field border/danger/focus roles, surface/raised, and the Calendar tokens; n
 
 ## Related
 
-Calendar provides the grid; Field owns label, description, error, invalid, disabled, and required semantics.
+Calendar 提供网格；Field 负责标签、描述、错误、非法、禁用与必填语义。
