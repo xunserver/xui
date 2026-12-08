@@ -10,6 +10,7 @@ export interface DatePickerContextValue {
   fieldState: DatePickerFieldState
   locale: string
   today: XuiDate | undefined
+  invalid: boolean | undefined
 }
 
 export const DatePickerContext = createContext<DatePickerContextValue | null>(null)

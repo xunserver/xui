@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "count": 364,
+  "count": 382,
   "baselines": [
     {
       "project": "company-theme",
@@ -85,6 +85,12 @@
       "key": "context-menu--company--compact",
       "state": "open",
       "sha256": "7da7750516e7fe2158bc603c90908f26b8e6f5b3cc6c4797102890297498312b"
+    },
+    {
+      "project": "company-theme",
+      "key": "date-picker--company--compact",
+      "state": "default",
+      "sha256": "73bcc09cba6d70c8e815dbd5afcc1afd7465e583a4ef0d3fda45c7fd95510e48"
     },
     {
       "project": "company-theme",
@@ -304,6 +310,12 @@
     },
     {
       "project": "next-rsc",
+      "key": "date-picker--trading-dark--compact",
+      "state": "default",
+      "sha256": "8d31df2925b3b892b4f9e0035af617de1c78c6946dfbd963547ccef51c59b12d"
+    },
+    {
+      "project": "next-rsc",
       "key": "description-list--trading-dark--compact",
       "state": "default",
       "sha256": "54533db7e34850d537ecfef13ef677e53daac7d5023d893038a7ed7794789f3a"
@@ -517,6 +529,12 @@
       "key": "context-menu--trading-dark--compact",
       "state": "open",
       "sha256": "f4d71c67d26cce18ced9518db0ef9810c4b2f7fc37fe5fc983a3032737858679"
+    },
+    {
+      "project": "no-tailwind",
+      "key": "date-picker--trading-dark--compact",
+      "state": "default",
+      "sha256": "8d31df2925b3b892b4f9e0035af617de1c78c6946dfbd963547ccef51c59b12d"
     },
     {
       "project": "no-tailwind",
@@ -1159,6 +1177,90 @@
       "key": "context-menu--trading-light--default",
       "state": "open",
       "sha256": "fbaa806a5f9dd99fd34e353a99bf17bbfd632e546cf667832de09843b3b72751"
+    },
+    {
+      "project": "visual-theme",
+      "key": "date-picker--company--comfortable",
+      "state": "default",
+      "sha256": "735dec343764ae634122bb057c9e33a54fe443ccaee266b317b3ce75bba7ceec"
+    },
+    {
+      "project": "visual-theme",
+      "key": "date-picker--company--compact",
+      "state": "default",
+      "sha256": "d41384d5461fc6087bd2995472edda45e8472cdf6492e787e70322b9fdb203d2"
+    },
+    {
+      "project": "visual-theme",
+      "key": "date-picker--company--default",
+      "state": "default",
+      "sha256": "3cf01dad07d85f8a9e13c3706652a5c3cf5d68234b0a201005d5ab1f4b3db330"
+    },
+    {
+      "project": "visual-theme",
+      "key": "date-picker--trading-dark--comfortable",
+      "state": "default",
+      "sha256": "fb8ae0239bcc508261f9a578440a40ff2c58a2c92ed7de384f0a56141ec7241c"
+    },
+    {
+      "project": "visual-theme",
+      "key": "date-picker--trading-dark--compact",
+      "state": "default",
+      "sha256": "11fb51817ae388e555a6a1c62921b1c7f1e3b7e7cefc6f5d685ddd048e47d2fc"
+    },
+    {
+      "project": "visual-theme",
+      "key": "date-picker--trading-dark--compact",
+      "state": "disabled",
+      "sha256": "68db040a7fa7f446f6a19b4f9fae0bc1d73374ea0551980f0f712ea9da0426a0"
+    },
+    {
+      "project": "visual-theme",
+      "key": "date-picker--trading-dark--compact",
+      "state": "empty",
+      "sha256": "0a7f32c9cb3f90f2b6f483d7a24c2f602cd9b82c3e5f44d246b08628ebe6c5de"
+    },
+    {
+      "project": "visual-theme",
+      "key": "date-picker--trading-dark--compact",
+      "state": "focus-visible",
+      "sha256": "73eee801cb6fb88dfbf7c123c9590bdcfd8bb75326adef8385ecb8640d5e3cda"
+    },
+    {
+      "project": "visual-theme",
+      "key": "date-picker--trading-dark--compact",
+      "state": "invalid",
+      "sha256": "dacb4fd8ef7aa5d6df30936f916cee1e09c7e7e9369b66b4efc6ac1b66cfa814"
+    },
+    {
+      "project": "visual-theme",
+      "key": "date-picker--trading-dark--compact",
+      "state": "open",
+      "sha256": "f53a390d302f62f2577959ceb4e13284461d8708e20e923f8297d9a8f66ae7ab"
+    },
+    {
+      "project": "visual-theme",
+      "key": "date-picker--trading-dark--default",
+      "state": "default",
+      "sha256": "c850880b4a1e927dee88d3fa1ecd6ba59295ff589a848e763ea2aa8b39ab4ca5"
+    },
+    {
+      "project": "visual-theme",
+      "key": "date-picker--trading-light--comfortable",
+      "state": "default",
+      "sha256": "185da37c4ac02e0bcfe5c335aad115ab1f288ede586e7c48fd094dacf3463303"
+    },
+    {
+      "project": "visual-theme",
+      "key": "date-picker--trading-light--compact",
+      "state": "default",
+      "sha256": "1d6186b58fdced4256a7ac07a156c79994c48bd4d50767929c8b24ad38163be5"
+    },
+    {
+      "project": "visual-theme",
+      "key": "date-picker--trading-light--default",
+      "state": "default",
+      "sha256": "bf57f7acfc0f0b932ea83f9007615a85f5bd468f5b284cbeb112be2659f7f17b"
     },
     {
       "project": "visual-theme",
@@ -2041,6 +2143,12 @@
       "key": "context-menu--trading-dark--compact",
       "state": "closed",
       "sha256": "b3abbe5f88f1dee63d2a67804fee31ec508a53a00bd846cd50f16501c8ef64d6"
+    },
+    {
+      "project": "vite-react",
+      "key": "date-picker--trading-dark--compact",
+      "state": "default",
+      "sha256": "c3058f26b2e627e477d7f8234b249416fb673658fc5f6a25517cbdcd96bff42f"
     },
     {
       "project": "vite-react",

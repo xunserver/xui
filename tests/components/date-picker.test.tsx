@@ -15,7 +15,7 @@ function render(element: ReactElement) {
   return { container, unmount: () => { act(() => root.unmount()); container.remove() } }
 }
 
-function renderPicker(props: { defaultValue?: string; onValueChange?: (value: string | null) => void } = {}) {
+function renderPicker(props: { defaultValue?: string; value?: string | null; min?: string; onValueChange?: (value: string | null) => void; onInvalidChange?: (invalid: boolean) => void } = {}) {
   return render(
     <LocaleProvider locale="en">
       <DatePicker.Root today="2026-03-05" {...props}>
@@ -39,6 +39,21 @@ describe('DatePicker', () => {
     const hidden = view.container.querySelector('input[type="hidden"]')
     expect(hidden?.getAttribute('value')).toBe('2026-03-05')
     view.unmount()
+  })
+
+  it('exposes external/internal invalid and reports internal validity', () => {
+    const onInvalidChange = vi.fn()
+    const view = renderPicker({
+      value: '2026-03-01',
+      min: '2026-03-10',
+      onInvalidChange,
+    })
+    expect(onInvalidChange).toHaveBeenCalledWith(true)
+    expect(view.container.querySelector('.xui-date-picker')?.hasAttribute('data-invalid')).toBe(true)
+    view.unmount()
+    const valid = renderPicker({ value: '2026-03-01', min: '2026-02-01', onInvalidChange })
+    expect(valid.container.querySelector('.xui-date-picker')?.hasAttribute('data-invalid')).toBe(false)
+    valid.unmount()
   })
 
   it('clears the value', () => {

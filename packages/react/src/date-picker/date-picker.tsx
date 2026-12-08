@@ -12,7 +12,6 @@ import {
 import { useLocale } from '../locale/index.js'
 import {
   EngineCreateCalendar,
-  EngineLocalTimeZone,
   EngineParseDate,
   EngineUseDateField,
   EngineUseDateFieldState,
@@ -23,7 +22,7 @@ import type {
   EngineDateValue,
 } from '../internal/engine/adapter.js'
 import type { XuiDate } from '../shared/date-types.js'
-import { formatXuiDate, parseXuiDate, todayXuiDate } from '../internal/date/civil.js'
+import { formatEngineDate, parseXuiDate, todayXuiDate } from '../internal/date/civil.js'
 import {
   DatePickerContext,
   useDatePickerContext,
@@ -68,7 +67,8 @@ export interface DatePickerRootProps {
 }
 
 function toEngineDate(value: XuiDate | null | undefined): EngineCalendarDate | null {
-  return value === undefined || value === null ? null : EngineParseDate(value)
+  if (value === undefined || value === null) return null
+  return parseXuiDate(value) === null ? null : EngineParseDate(value)
 }
 
 export function DatePickerRoot({
@@ -119,11 +119,11 @@ export function DatePickerRoot({
       ? {}
       : {
           isDateUnavailable: (date: EngineDateValue) =>
-            isDateDisabled(formatXuiDate(date.toDate(EngineLocalTimeZone()))),
+            isDateDisabled(formatEngineDate(date)),
         }),
     ...(placeholder === null ? {} : { placeholderValue: placeholder }),
     onChange: (date) => {
-      const next = date === null ? null : formatXuiDate(date.toDate(EngineLocalTimeZone()))
+      const next = date === null ? null : formatEngineDate(date)
       if (!isControlled) setInternalValue(next)
       onValueChange?.(next)
       onInputValueChange?.(next ?? '')
@@ -132,7 +132,7 @@ export function DatePickerRoot({
   useEffect(() => {
     onInvalidChange?.(fieldState.isInvalid)
   }, [fieldState.isInvalid, onInvalidChange])
-  const context: DatePickerContextValue = { fieldState, locale, today }
+  const context: DatePickerContextValue = { fieldState, locale, today, invalid }
   return (
     <DatePickerContext.Provider value={context}>
       <Popover.Root open={resolvedOpen} onOpenChange={setOpen}>
@@ -150,11 +150,12 @@ export function DatePickerRoot({
 }
 
 export function DatePickerInput(_props: DatePickerInputProps = {}) {
-  const { fieldState } = useDatePickerContext()
+  const { fieldState, invalid } = useDatePickerContext()
   const ref = useRef<HTMLDivElement>(null)
   const { fieldProps, inputProps } = EngineUseDateField(
     {
       'aria-label': 'Date',
+      ...(invalid || fieldState.isInvalid ? { ['isInvalid']: true } : {}),
       ...(fieldState.isDisabled ? { ['isDisabled']: true } : {}),
       ...(fieldState.isReadOnly ? { ['isReadOnly']: true } : {}),
     },
@@ -184,7 +185,7 @@ export function DatePickerContent(_props: DatePickerContentProps = {}) {
   return (
     <Popover.Content className="xui-date-picker-content" data-testid="date-picker-content">
       <Calendar.Root
-        value={fieldState.value === null ? null : formatXuiDate(fieldState.value.toDate(EngineLocalTimeZone()))}
+        value={fieldState.value === null ? null : formatEngineDate(fieldState.value)}
         today={today}
         onValueChange={(next) => {
           if (next !== null) fieldState.setValue(EngineParseDate(next))

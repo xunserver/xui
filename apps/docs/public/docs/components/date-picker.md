@@ -69,8 +69,8 @@ Props type: `DatePickerRootProps`. Renders `<div>`.
 
 | Prop | Type | Optional | Default |
 | --- | --- | --- | --- |
-| `value` | `TMLAttributes, type ReactNode }  \| null` | yes | — |
-| `defaultValue` | `TMLAttributes, type ReactNode }  \| null` | yes | — |
+| `value` | `XuiDate \| null` | yes | — |
+| `defaultValue` | `XuiDate \| null` | yes | — |
 | `onValueChange` | `((value: XuiDate \| null) => void)` | yes | — |
 | `inputValue` | `string` | yes | — |
 | `defaultInputValue` | `string` | yes | — |
@@ -78,10 +78,10 @@ Props type: `DatePickerRootProps`. Renders `<div>`.
 | `open` | `boolean` | yes | — |
 | `defaultOpen` | `boolean` | yes | — |
 | `onOpenChange` | `((open: boolean) => void)` | yes | — |
-| `min` | `TMLAttributes, type ReactNode }` | yes | — |
-| `max` | `TMLAttributes, type ReactNode }` | yes | — |
+| `min` | `XuiDate` | yes | — |
+| `max` | `XuiDate` | yes | — |
 | `isDateDisabled` | `((date: XuiDate) => boolean)` | yes | — |
-| `today` | `TMLAttributes, type ReactNode }` | yes | — |
+| `today` | `XuiDate` | yes | — |
 | `name` | `string` | yes | — |
 | `form` | `string` | yes | — |
 | `disabled` | `boolean` | yes | — |
@@ -188,17 +188,20 @@ _None._
 Published source: [`docs/examples/date-picker/basic.tsx`](../examples/date-picker/basic.tsx).
 
 ```tsx
-import { DatePicker } from '@xui/react'
+import { useState } from 'react'
+import { DatePicker, type XuiDate } from '@xui/react'
 
 export default function DatePickerBasic() {
+  const [value, setValue] = useState<XuiDate | null>('2026-03-05')
   return (
     <div data-testid="example-date-picker-basic">
-      <DatePicker.Root defaultValue="2026-03-05" today="2026-03-05">
+      <DatePicker.Root value={value} onValueChange={setValue} today="2026-03-05">
         <DatePicker.Input />
         <DatePicker.Trigger />
         <DatePicker.Content />
         <DatePicker.Clear />
       </DatePicker.Root>
+      <output data-testid="example-date-picker-value">{value ?? ''}</output>
     </div>
   )
 }

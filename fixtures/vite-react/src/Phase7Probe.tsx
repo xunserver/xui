@@ -308,6 +308,7 @@ function DatePickerSection({ state }: { state: string }) {
         defaultValue={state === 'empty' ? undefined : '2026-03-05'}
         defaultOpen={state === 'open'}
         disabled={state === 'disabled'}
+        invalid={state === 'invalid'}
       >
         <DatePicker.Input />
         <DatePicker.Trigger />
