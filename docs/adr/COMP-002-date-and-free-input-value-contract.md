@@ -119,23 +119,32 @@ Rules:
 - **Freeform is a Combobox capability, not a new component.** Add
   `allowCustomValue?: boolean` (default `false`) to `Combobox.Root`. When true,
   Enter with no matching option commits the trimmed input as `value` and emits
-  `onValueChange(rawText)`. Escape/clear resets both `value` and `inputValue`.
-  When false, unmatched text never becomes a value.
+  `onValueChange(rawText)`. Blur discards uncommitted text and keeps the
+  committed value by default; `commitOnBlur?: boolean` (default `false`) opts
+  into committing changed text on blur. Escape/clear resets both `value` and
+  `inputValue`. When false, unmatched text never becomes a value. The blur
+  discard rule applies only to freeform Combobox, not to DatePicker/TimePicker,
+  which continue to parse and commit valid values on blur.
 - **Creatable is a MultiSelect capability, not a new component.** Add
   `onCreate?: (input: string) => XuiOption | Promise<XuiOption>` to
   `MultiSelect.Root`. The application decides identity, success, failure, and
   retry. XUI never invents an option id.
 - **TagInput is separate.** It owns tokenization, not an option collection:
-  commit on Enter or the documented separators; Backspace at the start removes
-  the last tag; paste splits on newline/comma/tab by default. `value` is the
-  ordered token list; `inputValue` is the pending text.
+  commit on Enter only by default; Backspace at the start removes the last tag;
+  paste splits on newline/comma/tab by default. Typing a comma does not commit.
+  `separators` in W1 are paste separators only; typed-separator commits are a
+  later opt-in. `value` is the ordered token list; `inputValue` is the pending
+  text.
 - Duplicates: `MultiSelect` and `TagInput` never emit duplicate values.
   Selecting or creating an existing value selects it instead of appending.
   Comparison is exact string equality by default; an application that needs
   case-insensitive identity normalizes before passing values.
-- Invalid input never writes `value`. The component sets `invalid` /
-  `aria-invalid` / `data-invalid` and leaves the text available for correction.
-  `onValueChange` fires only on a valid commit.
+- Invalid input never writes `value`. The component sets `aria-invalid` /
+  `data-invalid` and leaves the text available for correction. Components may
+  expose `onInvalidChange?: (invalid: boolean) => void` as an observation of
+  internal validity; the external `invalid` prop / `Field.invalid` remains the
+  owner of the public invalid state. Effective invalid is the OR of external
+  and internal validity. `onValueChange` fires only on a valid commit.
 - Async creation: while `onCreate` is pending the component exposes
   `data-loading` on the pending chip/tag and keeps the input text. A rejected
   promise does not write `value`, keeps the text, and surfaces the error through
@@ -240,7 +249,9 @@ which is required for async creation, invalid input, and freeform.
 - `MultiSelect.Root` owns `value`, `inputValue`, `open`, `onCreate`.
 - `TagInput.Root` owns `value`, `inputValue`, separators, dedupe policy.
 - No separate `Creatable`, `Freeform`, or `VirtualizedCombobox` component in W1.
-- New exported value types: `XuiDate`, `XuiTime`, `XuiOption`. They are plain
+- New exported value types: `XuiDate`, `XuiTime`, `XuiOption`. `XuiOption` is
+  `{ id: string; label: string; disabled?: boolean; keywords?: readonly string[] }`;
+  `id` is the committed value and `label` is display text. They are plain
   strings/objects, not engine types.
 
 ### Documented classes / data states

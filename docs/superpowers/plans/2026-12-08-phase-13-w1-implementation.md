@@ -17,7 +17,7 @@
 - Values are civil strings. `XuiDate = \`${number}-${number}-${number}\`` (canonical `YYYY-MM-DD`), `XuiTime = \`${number}:${number}\`` (canonical 24-hour `HH:mm`). Runtime utilities validate canonical zero-padded values and real calendar days; public values are never normalized silently.
 - `value` and `inputValue` stay separate for every combobox-like part. `onValueChange` fires only on a valid commit. Invalid input never writes `value`.
 - Duplicates are never emitted by `MultiSelect` or `TagInput`; exact string equality is the default. Applications normalize before passing values if they need case-insensitive identity.
-- Async creation is application-owned. `onCreate` returns `XuiOption | Promise<XuiOption>`; a rejected promise never writes `value`, keeps the pending text, and leaves the chip/tag in `data-pending` until the application retries or clears. Freeform Combobox commits custom text on Enter only by default; `commitOnBlur` opts into blur commit.
+- Async creation is application-owned. `onCreate` returns `XuiOption | Promise<XuiOption>`; a rejected promise never writes `value`, keeps the pending text, and leaves the chip/tag in `data-loading` with `aria-busy` until the application retries or clears. Freeform Combobox commits custom text on Enter only by default; `commitOnBlur` opts into blur commit.
 - `VirtualizedCombobox` is an application-side recipe in W1. It uses the existing `Combobox` contract and a bounded DOM window; no Core virtualization dependency.
 - Every new part is server-safe. Stateful leaves are client components; compound namespaces remain importable from a Server Component. No module-top `window`, `document`, `navigator`, `Intl.DateTimeFormat`, or `Date` reads.
 - New visual evidence covers trading-dark, trading-light, company × compact, default, comfortable (3 × 3) for every applicable state. Evidence must be unique per component/theme/density/state and must carry computed-style assertions for selected/today/disabled/invalid/creating states.
@@ -39,7 +39,7 @@ These decisions were ratified by the owner on 2026-12-08. They amend COMP-002; t
 | D5 | MultiSelect chips wrap within the trigger; `+N` summary is deferred. | Overflow tests use wrapping at narrow panel widths; summary is a later enhancement. |
 | D6 | TagInput commits on Enter; paste splits on newline/comma/tab; a typed comma does not commit. | Comma remains valid inside a tag until Enter/paste tokenization. |
 | D7 | `XuiOption = { id: string; label: string; disabled?: boolean; keywords?: readonly string[] }`. | `id` is the committed value, `label` is display text; `onCreate` returns the same shape. |
-| D8 | Async creation sets `data-pending` from promise return to settle and blocks a second create until settle. | Failure leaves text and recovery to the application; component only owns pending/retry availability. |
+| D8 | Async creation sets `data-loading` + `aria-busy` from promise return to settle and blocks a second create until settle. | Failure leaves text and recovery to the application; component only owns pending/retry availability. |
 | D9 | Freeform Combobox commits custom text on Enter only by default; blur discards uncommitted text. `commitOnBlur?: boolean` (default `false`) opts into blur commit. | Avoids accidental new values in trading UI; Escape/clear behavior unchanged. |
 
 DataGrid editor integration: W1 does **not** ship DatePicker/MultiSelect editor examples or recipes. The components must remain compatible with DATA-001's future `editor` slot (controlled value, no internal row mutation), but the integration and examples belong to G1.
@@ -216,6 +216,7 @@ export interface MultiSelectRootProps {
   readOnly?: boolean | undefined
   required?: boolean | undefined
   invalid?: boolean | undefined
+  onInvalidChange?: ((invalid: boolean) => void) | undefined
   name?: string | undefined
   form?: string | undefined
   children?: ReactNode
@@ -238,7 +239,7 @@ export const MultiSelect = {
 - `value` is ordered ids; `inputValue` is the search text. `MultiSelect.Value` renders selected chips by default; `Chip`/`ChipRemove` are optional render overrides. `ChipRemove` has an accessible name `Remove <label>`.
 - `Trigger` contains the input and chips, `aria-haspopup="listbox"`, `aria-expanded`; `Content` is a listbox with option `aria-selected`; Arrow keys move the active option, Enter/Space toggles, Backspace at empty input removes the last chip, Escape closes and returns focus, outside press closes.
 - Duplicate values never append; selecting an already-selected value selects/focuses it (or toggles off only when the application opts into removable selection; W1 default toggles on click? **Decision:** clicking a selected item removes it, matching MultiSelect conventions; document in tests).
-- `onCreate` is invoked only for a non-empty trimmed input with no exact matching option. During pending: input remains, `data-loading` on the pending chip/option, subsequent creates blocked. On resolve: append option.id if not duplicate, clear input, close or keep open per app; on reject: no value write, keep text, `data-invalid` on the create row and `onInvalidChange(true)`; retry allowed.
+- `onCreate` is invoked only for a non-empty trimmed input with no exact matching option. During pending: input remains, `data-loading` + `aria-busy` on the pending chip/option, subsequent creates blocked. On resolve: append option.id if not duplicate, clear input, close or keep open per app; on reject: no value write, keep text, `data-invalid` on the create row and `onInvalidChange(true)`; retry allowed.
 - Form: one hidden input per selected value with the same `name`, so `FormData.getAll(name)` returns ids in order; `required` fails when empty (native form validation via one hidden input or Field).
 - Empty state uses `MultiSelect.Empty`; `data-empty` on content.
 
@@ -252,13 +253,14 @@ export interface TagInputRootProps {
   inputValue?: string | undefined
   defaultInputValue?: string | undefined
   onInputValueChange?: ((value: string) => void) | undefined
-  separators?: readonly string[] | undefined   // paste separators, default ['\n', ',', '\t']
+  separators?: readonly string[] | undefined   // paste-only separators, default ['\n', ',', '\t']
   maxTags?: number | undefined
   allowDuplicates?: boolean | undefined         // default false
   disabled?: boolean | undefined
   readOnly?: boolean | undefined
   required?: boolean | undefined
   invalid?: boolean | undefined
+  onInvalidChange?: ((invalid: boolean) => void) | undefined
   name?: string | undefined
   form?: string | undefined
 }
@@ -307,22 +309,24 @@ export interface ComboboxRootProps {
 | Freeform | Existing Ariakit Combobox | raw-value policy on top of the existing channel | separate component |
 | VirtualizedCombobox | Application recipe | none in Core; docs use TanStack Virtual app-side | Core virtualization dependency without evidence |
 
-Adapter rule: no engine type appears in `.d.ts` closure. The adapter may export internal-only types but the public modules must not re-export them. `@internationalized/date` and `@react-aria/*` types are erased by mapping to `XuiDate`/`XuiTime` before crossing the boundary. `internal/engine/adapter.ts` (or a small index beside it) must make the engine family per component obvious: `calendar/date-picker -> React Aria`, `multi-select/combobox -> Ariakit`, `dialog/menu/... -> Radix`, `time-picker -> native`.
+Adapter rule: no engine type appears in `.d.ts` closure. The adapter may export internal-only types but the public modules must not re-export them. `@internationalized/date` and `@react-aria/*` types are erased by mapping to `XuiDate`/`XuiTime` before crossing the boundary. `internal/engine/adapter.ts` (or a small index beside it) must make the engine family per component obvious (document it in code comments/README; do not split the adapter without the PRIM revision): `calendar/date-picker -> React Aria`, `multi-select/combobox -> Ariakit`, `dialog/menu/... -> Radix`, `time-picker -> native`.
 
 Dependency/bundle gate (ratified D2):
 - React Aria and `@internationalized/date` are Apache-2.0; record the exact packages, versions, and license text in the PR and ADR.
 - Incremental gzip size for `@xui/react/calendar` + `@xui/react/date-picker` is measured from a clean consumer and must be ≤ 40 KB. Above that, stop and report before merging; do not silently raise the budget.
 - A consumer that imports only `@xui/react` root and `Button` must not load date-engine modules. The root barrel must not statically re-export date implementions that force evaluation; subpath entrypoints keep the engine isolated. Add an import-graph/bundle analyzer test.
+- Run this root-import/tree-shaking gate **before Calendar implementation**. If it fails, stop and report: do not add a second adapter file and do not remove date components from the root barrel. The architecture Bot will propose a PRIM revision that splits the adapter by engine family (Radix / Ariakit / React Aria / native), all under `internal/engine`.
 
 ## State, DOM, and Accessibility Contract
 
 Common:
 - `open`/`defaultOpen`/`onOpenChange` for popup components; `value`/`defaultValue`/`onValueChange`; `inputValue`/`defaultInputValue`/`onInputValueChange` where text exists.
 - `disabled`, `readOnly`, `required`, `invalid` (where applicable) use Field context defaults; root sets `data-disabled`, `data-readonly`, `data-invalid`, `aria-disabled`, `aria-invalid`, `aria-required`.
+- Effective invalid is `external invalid / Field.invalid OR internal parse/create invalid`. `onInvalidChange` reports only internal validity, never writes `value`, and never overrides Field. It is declared on DatePicker, TimePicker, MultiSelect, and TagInput wherever internal invalid can occur.
 - IDs: generate deterministic `useId`-based ids; label/description/error wiring via Field context; no duplicate ids in SSR/hydration.
 - Live announcements: month change and async create success/failure use a polite `aria-live` region owned by the component; failure also exposes text through `Field.Error`/application, not only a color.
 - Focus: popup opens move focus per APG (combobox keeps input focus; calendar grid moves to selected/today; closing returns focus to trigger/input). Disabled controls are removed from tab order.
-- RTL: direction from `data-xui-direction`/locale? Existing DirectionProvider? Use existing direction context if present; at minimum ArrowLeft/Right are direction-aware, grid mirrors, and popup alignment flips. Test RTL if the direction primitive exists; otherwise record as a W1 gap.
+- RTL/direction: W1 has no direction provider or RTL mirroring. `LocaleProvider` supplies a BCP 47 tag only. Record RTL and horizontal-key mirroring as a W1 gap for a later ADR; do not invent `data-xui-direction` or a DirectionProvider.
 
 Keyboard tables:
 
@@ -345,7 +349,7 @@ Each component lands as its own reviewable PR in this order: locale subpath → 
 
 Files: `docs/adr/COMP-003-public-locale-surface.md`, `packages/react/src/locale/*`, `packages/react/src/internal/context/locale.tsx`, exports/barrel, tests.
 
-- [ ] ADR: Proposed, pending architecture confirmation; records the promotion, minimal surface (`LocaleProvider`, `useLocale`), default `'en'`, SSR/no-`navigator` rule, and why per-component `locale` is rejected.
+- [ ] COMP-003 is Accepted (architecture confirmed 2026-12-08); records the promotion, minimal surface (`LocaleProvider`, `useLocale`), client-component/`useLocale` split, default `'en'`, SSR/no-`navigator` rule, no direction, and why per-component `locale` is rejected.
 - [ ] Tests: default `'en'`, provider override, SSR render without `navigator`, no module-top browser global, locale used by a fake date formatter.
 - [ ] Add `./locale` export, root barrel, docs fragment, frozen snapshot, consumer typecheck.
 - [ ] Commit `feat(locale): expose the locale provider as a public subpath`.
@@ -397,7 +401,7 @@ Files: `packages/react/src/combobox/combobox.tsx`, internal controls; tests `tes
 ### Task 6 — MultiSelect and `onCreate`
 
 - [ ] Test multi values, controlled/uncontrolled, duplicate selection, remove/toggle, filtering, empty, overflow/wrap, form repeated values, keyboard, focus return, readOnly/disabled, IME.
-- [ ] Test `onCreate` success (append id once), duplicate create (select existing), pending (`data-loading`, blocked second create), rejection (no value, text kept, retry), async order.
+- [ ] Test `onCreate` success (append id once), duplicate create (select existing), pending (`data-loading` + `aria-busy`, blocked second create), rejection (no value, text kept, retry), async order.
 - [ ] Implement with the Ariakit collection adapter; no separate Creatable component.
 - [ ] Commit `feat(multi-select): add multi-value selection and application-owned creation`.
 

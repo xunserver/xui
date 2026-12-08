@@ -1,6 +1,6 @@
 # COMP-003: Public locale surface
 
-- **Status:** Proposed (pending architecture confirmation; owner ratified D1 on 2026-12-08)
+- **Status:** Accepted (owner ratified D1 on 2026-12-08; architecture confirmation 2026-12-08)
 - **Date:** 2026-12-08
 - **Phase:** 13 W1 (catalog expansion; post-1.0)
 - **Spec:** `docs/adr/COMP-002-date-and-free-input-value-contract.md` D1; `docs/architecture.md` §§13, 21, 54–55, 63–64; Phase 13 W1 plan.
@@ -30,7 +30,8 @@ export function useLocale(): string
 - The provider only supplies a BCP 47 locale tag. It does not set `lang`, direction, time zone, or a date library.
 - No module-top `navigator`, `document`, `Intl.DateTimeFormat`, or `Date` read. The server and client use the same default unless an application passes a provider value; SSR output is deterministic.
 - Date components read `useLocale()`; they do not add a public `locale` prop. Applications that need a different locale render `LocaleProvider` around the tree.
-- `useLocale()` stays a client hook. `LocaleProvider` may be rendered by a Server Component as long as its children are server-safe.
+- `LocaleProvider` is a client component (`'use client'`). A Server Component may render it around server children; `useLocale` is client-only. `locale/index.ts` is server-safe in export shape, not because the provider itself is a server component.
+- The locale surface supplies no direction. W1 does not add a direction provider or mirror the calendar for RTL; RTL is a recorded gap for a later ADR.
 
 ## Consequences
 
