@@ -13,7 +13,7 @@ describe('verify scripts', () => {
       'tsc -p tests/consumer/tsconfig.json --pretty false',
     )
     expect(pkg.scripts.verify).toBe(
-      'pnpm build && pnpm typecheck && pnpm test && pnpm typecheck:consumer && pnpm pack:check && pnpm contracts:check',
+      'pnpm build && pnpm typecheck && pnpm test && pnpm typecheck:consumer && pnpm pack:check && pnpm contracts:check && pnpm test:tz',
     )
     expect(pkg.scripts['test:docs']).toBe('pnpm docs:build && vitest run tests/docs')
   })
