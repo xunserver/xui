@@ -30,6 +30,12 @@ function routeFile(route: string): string {
   return path.join(dist, route.replace(/^\//, ''), 'index.html')
 }
 
+const ENGLISH_FRAGMENT_BOILERPLATE = [
+  "Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.",
+  'Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.',
+  'Related components are listed on the component page.',
+]
+
 describe.skipIf(!buildPresent)('docs build artifact', () => {
   it('writes a static HTML document for every route', () => {
     for (const route of routes) {
@@ -90,6 +96,12 @@ describe.skipIf(!buildPresent)('docs build artifact', () => {
           expect(text, `${published}: Chinese headings`).not.toContain('## Overview')
           expect(text, `${published}: Chinese server-safe label`).toContain(
             '服务端安全（Server-safe）：',
+          )
+          for (const sentence of ENGLISH_FRAGMENT_BOILERPLATE) {
+            expect(text, `${published}: English boilerplate`).not.toContain(sentence)
+          }
+          expect(text, `${published}: Chinese accessibility boilerplate`).toContain(
+            '键盘与辅助技术说明',
           )
         }
         expect(

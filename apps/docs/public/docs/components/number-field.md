@@ -102,7 +102,7 @@ import { NumberField } from '@xui/react'
 | `form` | 关联的表单 id。 |
 
 ## 无障碍
-Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
+键盘与辅助技术说明由本片段 frontmatter 生成，并渲染在组件页面上。
 
 **键盘**
 
@@ -113,7 +113,7 @@ Keyboard and assistive-technology notes are generated from this fragment's front
 - 保留原生 number 语义；范围与步长应同时通过可见说明表达。
 
 ## 主题定制
-Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
+类名、数据属性和 CSS 变量由 frontmatter 生成，并对照构建后的样式表校验。
 
 **类名**
 
@@ -174,7 +174,7 @@ export default function NumberFieldStates() {
 ```
 
 ## 相关组件
-Related components are listed on the component page.
+相关组件列在组件页面上。
 
 - [表单域](./field.md) — 组合标签、控件、描述和错误信息，并共享 id 与 ARIA 属性。
 - [输入框](./input.md) — 采用 XUI 控件外观的原生文本输入框。

@@ -165,7 +165,7 @@ import { Breadcrumb } from '@xui/react'
 同时接受原生 `<li>` 属性：`className`、`children`。
 
 ## 无障碍
-Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
+键盘与辅助技术说明由本片段 frontmatter 生成，并渲染在组件页面上。
 
 **键盘**
 
@@ -176,7 +176,7 @@ Keyboard and assistive-technology notes are generated from this fragment's front
 - 当前页面使用 aria-current="page"；面包屑容器应有可访问名称。
 
 ## 主题定制
-Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
+类名、数据属性和 CSS 变量由 frontmatter 生成，并对照构建后的样式表校验。
 
 **类名**
 
@@ -230,7 +230,7 @@ export default function BreadcrumbBasic() {
 ```
 
 ## 相关组件
-Related components are listed on the component page.
+相关组件列在组件页面上。
 
 - [手风琴](./accordion.md) — 可单项或多项展开的折叠列表，用于收纳同级内容。
 - [折叠面板](./collapsible.md) — 带有明确触发器和内容的单项折叠区域。

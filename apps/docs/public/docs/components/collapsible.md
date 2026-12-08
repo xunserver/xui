@@ -134,7 +134,7 @@ import { Collapsible } from '@xui/react'
 同时接受原生 `<div>` 属性：`id`、`className`、`style`、`role`、`onClick`、`children`。
 
 ## 无障碍
-Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
+键盘与辅助技术说明由本片段 frontmatter 生成，并渲染在组件页面上。
 
 **键盘**
 
@@ -145,7 +145,7 @@ Keyboard and assistive-technology notes are generated from this fragment's front
 - 触发器通过 aria-expanded 和 aria-controls 与区域关联。
 
 ## 主题定制
-Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
+类名、数据属性和 CSS 变量由 frontmatter 生成，并对照构建后的样式表校验。
 
 **类名**
 
@@ -188,7 +188,7 @@ export default function CollapsibleBasic() {
 ```
 
 ## 相关组件
-Related components are listed on the component page.
+相关组件列在组件页面上。
 
 - [手风琴](./accordion.md) — 可单项或多项展开的折叠列表，用于收纳同级内容。
 - [面包屑](./breadcrumb.md) — 以当前页面结尾的语义化链接路径。

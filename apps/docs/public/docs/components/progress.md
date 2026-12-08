@@ -85,7 +85,7 @@ import { Progress } from '@xui/react'
 同时接受原生 `<progress>` 属性：`value`、`max`、`className`、`children`。
 
 ## 无障碍
-Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
+键盘与辅助技术说明由本片段 frontmatter 生成，并渲染在组件页面上。
 
 **键盘**
 
@@ -96,7 +96,7 @@ Keyboard and assistive-technology notes are generated from this fragment's front
 - 使用 progressbar 语义，并提供 label 与当前值；不确定状态不要伪造百分比。
 
 ## 主题定制
-Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
+类名、数据属性和 CSS 变量由 frontmatter 生成，并对照构建后的样式表校验。
 
 **类名**
 
@@ -132,7 +132,7 @@ export default function ProgressBasic() {
 ```
 
 ## 相关组件
-Related components are listed on the component page.
+相关组件列在组件页面上。
 
 - [警告提示](./alert.md) — 内联状态提示，支持五种语气和可选操作。
 - [骨架屏](./skeleton.md) — 内容加载期间的占位形状。

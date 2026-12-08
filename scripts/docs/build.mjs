@@ -819,12 +819,29 @@ function translateChineseFragmentHeadings(text) {
     ['Examples', '示例'],
     ['Related', '相关组件'],
   ]
+  const boilerplate = [
+    [
+      "Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.",
+      '键盘与辅助技术说明由本片段 frontmatter 生成，并渲染在组件页面上。',
+    ],
+    [
+      'Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.',
+      '类名、数据属性和 CSS 变量由 frontmatter 生成，并对照构建后的样式表校验。',
+    ],
+    [
+      'Related components are listed on the component page.',
+      '相关组件列在组件页面上。',
+    ],
+  ]
   let translated = text
   for (const [english, chinese] of headings) {
     translated = translated.replace(
       new RegExp(`^## ${english}\\s*$`, 'gm'),
       `## ${chinese}`,
     )
+  }
+  for (const [english, chinese] of boilerplate) {
+    translated = translated.split(english).join(chinese)
   }
   return translated.replace(/^Server-safe:/gm, '服务端安全（Server-safe）：')
 }

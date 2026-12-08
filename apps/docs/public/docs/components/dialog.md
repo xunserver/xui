@@ -274,7 +274,7 @@ const [open, setOpen] = useState(false)
 | `children` | 元素子内容。 |
 
 ## 无障碍
-Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
+键盘与辅助技术说明由本片段 frontmatter 生成，并渲染在组件页面上。
 
 **键盘**
 
@@ -286,7 +286,7 @@ Keyboard and assistive-technology notes are generated from this fragment's front
 - 必须提供 Dialog.Title；描述会与标题一起被读屏器播报。
 
 ## 主题定制
-Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
+类名、数据属性和 CSS 变量由 frontmatter 生成，并对照构建后的样式表校验。
 
 **类名**
 
@@ -374,7 +374,7 @@ export default function DialogControlled() {
 ```
 
 ## 相关组件
-Related components are listed on the component page.
+相关组件列在组件页面上。
 
 - [上下文菜单](./context-menu.md) — 由右键或上下文菜单键在指针位置打开的菜单。
 - [下拉菜单](./dropdown-menu.md) — 由按钮触发的菜单，支持复选、单选和嵌套子菜单。

@@ -2,7 +2,7 @@
 
 > XUI 是面向高密度桌面界面的 React 组件库。本文件由构建产物与组件片段生成，供 AI 代理直接阅读。
 
-由 `scripts/docs/build.mjs` 生成。源码哈希：`sha256:e7a97f5acb631010d74ead86e54492771ea362d537c9b40ccafeaca33e4fdc9d`。
+由 `scripts/docs/build.mjs` 生成。源码哈希：`sha256:30efcf4d56d7bcd83f83b906fb58827c1c01f47ed928f4179c15529024e344c1`。
 
 发布阶段：`pre-1.0`。仓库中的 Core 版本为 `1.0.0-rc.0`，DataGrid 版本为 `0.1.0`；API 仍处于 1.0 之前，请固定版本后再使用。片段中的 `since` 描述目标 1.0 版本线，不代表已经发布稳定版。
 
@@ -121,6 +121,7 @@ import { Button } from '@xui/react'
 export default function ButtonBasic() {
   return (
     <div data-testid="example-button-basic">
+      {/* 主操作按钮 */}
       <Button>Save changes</Button>
     </div>
   )

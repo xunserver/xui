@@ -105,7 +105,7 @@ import { Toast, useToast } from '@xui/react'
 同时接受原生 `<div>` 属性：`id`、`className`、`style`、`role`、`onClick`、`children`。
 
 ## 无障碍
-Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
+键盘与辅助技术说明由本片段 frontmatter 生成，并渲染在组件页面上。
 
 **键盘**
 
@@ -116,7 +116,7 @@ Keyboard and assistive-technology notes are generated from this fragment's front
 - 不要把必须操作的控件只放在 Toast 中；焦点不会自动进入通知。
 
 ## 主题定制
-Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
+类名、数据属性和 CSS 变量由 frontmatter 生成，并对照构建后的样式表校验。
 
 **类名**
 
@@ -174,7 +174,7 @@ export default function ToastBasic() {
 ```
 
 ## 相关组件
-Related components are listed on the component page.
+相关组件列在组件页面上。
 
 - [警告提示](./alert.md) — 内联状态提示，支持五种语气和可选操作。
 - [进度条](./progress.md) — 确定或不确定的进度指示器。

@@ -162,7 +162,7 @@ import { Field, Input } from '@xui/react'
 | `children` | 元素子内容。 |
 
 ## 无障碍
-Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
+键盘与辅助技术说明由本片段 frontmatter 生成，并渲染在组件页面上。
 
 **键盘**
 
@@ -173,7 +173,7 @@ Keyboard and assistive-technology notes are generated from this fragment's front
 - Field 负责 id、aria-describedby、aria-invalid 与 required 的关联；错误文本必须可被读到。
 
 ## 主题定制
-Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
+类名、数据属性和 CSS 变量由 frontmatter 生成，并对照构建后的样式表校验。
 
 **类名**
 
@@ -263,7 +263,7 @@ export default function FieldValidation() {
 ```
 
 ## 相关组件
-Related components are listed on the component page.
+相关组件列在组件页面上。
 
 - [输入框](./input.md) — 采用 XUI 控件外观的原生文本输入框。
 - [输入框组](./input-group.md) — 在输入框周围添加前缀、后缀、附加项和操作。

@@ -294,7 +294,7 @@ import { ContextMenu } from '@xui/react'
 同时接受原生 `<div>` 属性：`id`、`className`、`style`、`role`、`onClick`、`children`。
 
 ## 无障碍
-Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
+键盘与辅助技术说明由本片段 frontmatter 生成，并渲染在组件页面上。
 
 **键盘**
 
@@ -307,7 +307,7 @@ Keyboard and assistive-technology notes are generated from this fragment's front
 - 菜单使用 menu/menuitem 语义；键盘必须能到达同一组命令。
 
 ## 主题定制
-Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
+类名、数据属性和 CSS 变量由 frontmatter 生成，并对照构建后的样式表校验。
 
 **类名**
 
@@ -365,7 +365,7 @@ export default function ContextMenuBasic() {
 ```
 
 ## 相关组件
-Related components are listed on the component page.
+相关组件列在组件页面上。
 
 - [对话框](./dialog.md) — 带焦点陷阱和必需标题语义的模态对话框。
 - [下拉菜单](./dropdown-menu.md) — 由按钮触发的菜单，支持复选、单选和嵌套子菜单。
