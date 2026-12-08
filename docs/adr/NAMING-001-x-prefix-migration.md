@@ -564,7 +564,23 @@ an existing `x` palette before importing the bridge.
   tarball names, and historical docs.
 - `tests/architecture/` publish-package test: exactly one non-private package
   (`@xunserver/xui`), and no `@xunserver/x` / `x-theme` / `x-tailwind` /
-  `x-data-grid` package names.- The **packed gate** (`verify-packed` / `packed-install`), not the architecture
+  `x-data-grid` package names.
+- `scripts/release/derive-single-package.mjs --check` is a required CI gate in
+  the merge-batch PR. It derives the single-package exports/dependencies from
+  the four package manifests, `frozen-exports.json`, and `components.json`, and
+  compares them with both ADR marker ranges. It exits 1 on:
+  1. an existing component subpath missing from the derived table, or a derived
+     component subpath that does not exist (the CSS/aggregate allowlist —
+     `styles.css`, `data-grid/styles.css`, `theme.css`, `theme/tokens.css`,
+     `theme/trading-dark.css`, `theme/trading-light.css`, `tailwind`,
+     `tailwind.css`, `package.json` — is expected and not a failure);
+  2. a `types` or `import` value differing from the existing package;
+  3. a dependency set or exact version differing from the union;
+  4. `frozen-exports.json` or `components.json` disagreeing with the derived
+     table;
+  5. either ADR marker range (`exports:start/end` or
+     `dependencies:start/end`) differing from the derived table.
+- The **packed gate** (`verify-packed` / `packed-install`), not the architecture
   test, counts `package.json` entries in the tar listing and requires exactly
   one; it also asserts every `.map` source resolves inside the tarball, imports
   the theme/tailwind/data-grid subpaths, checks their CSS exists, and checks

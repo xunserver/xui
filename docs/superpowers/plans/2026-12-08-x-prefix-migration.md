@@ -272,13 +272,22 @@ prefixes; final all plus `\bxui-`.
     optional `--write` (updates the ADR tables between the markers). The script
     strips the JSON/text code fences between the markers before parsing.
     `--check` exits 1 on any of:
-    1. an existing subpath missing from the derived table, or a derived subpath
-       that does not exist;
+    1. an existing **component** subpath missing from the derived table, or a
+       derived component subpath that does not exist. The CSS/aggregate entries
+       are an explicit allowlist and are expected additions without an old-package
+       equivalent: `./styles.css`, `./data-grid/styles.css`, `./theme.css`,
+       `./theme/tokens.css`, `./theme/trading-dark.css`,
+       `./theme/trading-light.css`, `./tailwind`, `./tailwind.css`,
+       `./package.json`. Compare component subpaths to the react exports
+       exactly; compare CSS/aggregate entries to the allowlist exactly (missing
+       or extra outside the allowlist fails);
     2. a `types` or `import` value differing from the existing package;
     3. a dependency set or exact version differing from the union;
     4. `frozen-exports.json` or `components.json` disagreeing with the derived
        table;
-    5. the ADR table (between markers) differing from the derived table.
+    5. either ADR marker range (`exports:start/end` **and**
+       `dependencies:start/end`) differing from the derived table; both groups
+       are compared.
   - Run it in the merge PR and add `derive-single-package.mjs --check` to that
     PR's CI (or to the merge-batch gate) as a required step. Do not hand-copy
     the document numbers; the execution-time table wins.
