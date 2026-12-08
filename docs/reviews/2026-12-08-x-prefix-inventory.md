@@ -71,7 +71,8 @@ packages/xui/
 │  ├─ index.ts           # Core root
 │  ├─ button/ …          # existing react components
 │  ├─ internal/ …
-│  ├─ theme/             # tokens.css, trading-dark.css, trading-light.css, theme.css
+│  ├─ theme/             # tokens.css, trading-dark.css, trading-light.css
+│  ├─ theme.css          # aggregate: ./theme/tokens + dark + light
 │  ├─ tailwind/          # index.css
 │  └─ data-grid/         # existing data-grid source
 └─ dist/                 # one build output

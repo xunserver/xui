@@ -270,8 +270,10 @@ resolution/build/release wiring.
 - [ ] `git mv packages/tailwind/src packages/xui/src/tailwind`.
 - [ ] `git mv packages/data-grid/src packages/xui/src/data-grid`.
 - [ ] `git mv packages/data-grid/bench packages/xui/bench`.
-- [ ] Create `packages/xui/src/theme/theme.css` aggregating tokens + trading-dark +
-  trading-light.
+- [ ] Create `packages/xui/src/theme.css` at the src root, aggregating
+  `./theme/tokens.css`, `./theme/trading-dark.css`, and
+  `./theme/trading-light.css`; it is copied to `dist/theme.css` so its relative
+  imports resolve to `dist/theme/*`.
 - [ ] Move/merge package metadata: one `package.json`, `tsconfig.json`,
   `README.md`, `LICENSE`; remove the four old package directories.
 - [ ] **README merge:** create `packages/xui/README.md` with one install/import
@@ -291,7 +293,7 @@ resolution/build/release wiring.
   - `src/styles.css` → `dist/styles.css`
   - `src/theme/tokens.css`, `trading-dark.css`, `trading-light.css` →
     `dist/theme/*`
-  - `src/theme/theme.css` aggregate → `dist/theme.css`
+  - `src/theme.css` aggregate → `dist/theme.css`
   - `src/tailwind/index.css` → `dist/tailwind/index.css` and `dist/tailwind.css`
   - `src/data-grid/styles.css` → `dist/data-grid/styles.css`
 
