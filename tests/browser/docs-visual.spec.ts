@@ -1,8 +1,7 @@
 import { createHash } from 'node:crypto'
 import { expect, test, type Page, type TestInfo } from '@playwright/test'
 
-const VISUAL_CJK_FONT_STACK =
-  '"Noto Sans CJK SC", "Source Han Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei"'
+const VISUAL_CJK_FONT_STACK = '"XUI Noto Sans SC"'
 
 const CATEGORY_PAGES: Array<{ category: string; slug: string }> = [
   { category: 'actions', slug: 'button' },
@@ -31,7 +30,8 @@ async function installVisualFonts(page: Page) {
 }
 
 async function expectChineseTypography(page: Page) {
-  const typography = await page.evaluate(() => {
+  const typography = await page.evaluate(async () => {
+    await document.fonts.load('16px "XUI Noto Sans SC"', '中文排版')
     const probe = document.createElement('span')
     probe.textContent = '中文排版'
     probe.style.fontSize = 'var(--xui-font-size-lg)'
@@ -45,17 +45,15 @@ async function expectChineseTypography(page: Page) {
       lineHeight: bodyStyle.lineHeight,
       tokenFontSize: probeStyle.fontSize,
       tokenLineHeight: probeStyle.lineHeight,
-      notoAvailable: document.fonts.check('16px "Noto Sans CJK SC"'),
-      sourceHanAvailable: document.fonts.check('16px "Source Han Sans SC"'),
+      bundledLoaded: document.fonts.check('16px "XUI Noto Sans SC"'),
     }
     probe.remove()
     return result
   })
-  expect(typography.fontFamily, 'body font stack').toContain('Noto Sans CJK SC')
-  expect(typography.fontFamily, 'body font stack').toContain('PingFang SC')
+  expect(typography.fontFamily, 'body font stack').toContain('XUI Noto Sans SC')
   expect(
-    typography.notoAvailable || typography.sourceHanAvailable,
-    'a deterministic CJK font (Noto Sans CJK SC / Source Han Sans SC) must be installed',
+    typography.bundledLoaded,
+    'the bundled Noto Sans SC subset must load without a system CJK font',
   ).toBe(true)
   expect(typography.fontSize, 'body font-size comes from --xui-font-size-lg').toBe(
     typography.tokenFontSize,
@@ -63,6 +61,27 @@ async function expectChineseTypography(page: Page) {
   expect(typography.lineHeight, 'body line-height comes from --xui-line-height-normal').toBe(
     typography.tokenLineHeight,
   )
+}
+
+async function expectBundledFontRendered(page: Page, selector = 'body') {
+  const client = await page.context().newCDPSession(page)
+  try {
+    await client.send('DOM.enable')
+    await client.send('CSS.enable')
+    const { root } = await client.send('DOM.getDocument')
+    const { nodeId } = await client.send('DOM.querySelector', {
+      nodeId: root.nodeId,
+      selector,
+    })
+    expect(nodeId, `${selector} exists`).toBeTruthy()
+    const { fonts } = await client.send('CSS.getPlatformFontsForNode', { nodeId })
+    expect(
+      fonts.some((font) => font.familyName.includes('Noto Sans SC')),
+      `actual platform fonts: ${fonts.map((font) => font.familyName).join(', ')}`,
+    ).toBe(true)
+  } finally {
+    await client.detach()
+  }
 }
 
 async function capture(page: Page, testInfo: TestInfo, name: string, fullPage = true) {
@@ -84,9 +103,10 @@ test.describe('docs visual evidence', () => {
     await page.goto('/')
     await installVisualFonts(page)
     await expectChineseTypography(page)
+    await expectBundledFontRendered(page, 'h1')
     await expect(page.getByRole('heading', { level: 1 })).toHaveCSS(
       'font-family',
-      /(Noto Sans CJK SC|Source Han Sans SC|PingFang SC|Hiragino Sans GB|Microsoft YaHei)/,
+      /XUI Noto Sans SC/,
     )
   })
 

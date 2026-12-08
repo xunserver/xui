@@ -54,11 +54,17 @@ HTML for every page** (no hash routing):
   by `yaml` (zero runtime dependencies);
 - the same XUI theme CSS as consumers, so the docs chrome dogfoods
   `data-xui-theme` / `data-xui-density`;
-- the docs chrome prepends an explicit CJK stack
-  (`PingFang SC`, `Hiragino Sans GB`, `Microsoft YaHei`, `Noto Sans CJK SC`,
-  `Source Han Sans SC`, `Source Han Sans`) before the `--xui-font-sans` token;
-  the XUI theme tokens are not modified. Body font size and line height come
-  from `--xui-font-size-lg` and `--xui-line-height-normal`;
+- the docs chrome ships a subset of **Noto Sans SC** as
+  `apps/docs/src/assets/fonts/NotoSansSC-{Regular,Bold}-subset.woff2` (OFL 1.1
+  at `apps/docs/public/fonts/OFL.txt`). The subset covers every character used
+  by the fragments, chrome, home copy, and generated AI artifacts plus the
+  GB2312 level-1 common set (3755 ideographs). Each woff2 is under 2 MB,
+  loaded with `font-display: swap` and a CJK `unicode-range`.
+- the stack is `"XUI Noto Sans SC"`, then `PingFang SC`,
+  `Hiragino Sans GB`, `Microsoft YaHei`, then the existing `--xui-font-sans`
+  token; the XUI theme tokens are not modified. English and code keep their
+  existing stacks. Body font size and line height come from
+  `--xui-font-size-lg` and `--xui-line-height-normal`;
 - live examples are imported from real `.tsx` files (no inline code fences as
   the only source); they hydrate on the client after the static HTML.
 
@@ -269,10 +275,11 @@ manifest exists to prevent.
   `dist/docs/components/**/*.md` are published artifacts. The manifest, the
   fragments, and the site cannot drift because the build copies the same
   inputs.
-- Docs visual evidence is captured with Playwright after installing
-  `fonts-noto-cjk` in CI and locally (`pnpm fonts:install`). The visual fixture
-  pins `Noto Sans CJK SC` first, asserts it is available, asserts token font
-  size/line height, and proves Chinese and English screenshots differ.
+- Docs visual evidence is captured with Playwright using the bundled subset,
+  without a system CJK font. The visual fixture pins `XUI Noto Sans SC`,
+  asserts the face loads and is the actual platform font for Chinese body and
+  heading text, asserts token font size/line height, and proves Chinese and
+  English screenshots differ.
 - The generator is the single place that knows how to read `.d.ts`, CSS, and
   frontmatter; the site and tests consume its output.
 
@@ -308,11 +315,15 @@ manifest exists to prevent.
   heading for both `/components/button/` and `/en/components/button/`.
 - `tests/browser/docs-a11y.spec.ts`: zh and en pages have zero axe violations
   and 4.5:1 chrome contrast in both themes.
-- `tests/browser/docs-visual.spec.ts`: Chinese typography uses the docs CJK
-  stack and token font size/line height; a deterministic CJK font is available;
+- `tests/browser/docs-visual.spec.ts`: Chinese typography uses the bundled
+  `XUI Noto Sans SC` face and token font size/line height; Chromium's platform
+  font query confirms the bundled face actually renders body and heading text;
   the Chinese and English button screenshots hash differently.
+- `tests/docs/font-coverage.test.ts`: both bundled woff2 files are under 2 MB;
+  the OFL 1.1 file ships; every CJK character in both fragment trees, site
+  chrome, home copy, and generated AI artifacts exists in the font cmap.
 - `tests/site/site.spec.ts`: under `/xui/`, every prerendered anchor stays
   under `/xui/`; Chinese pages link to Chinese component/guide routes and
   English pages to `/xui/en/…`; both llms artifacts are served.
-- CI installs `fonts-noto-cjk`, runs `pnpm docs:check`, `pnpm docs:build`, and
-  the docs browser project.
+- CI runs `pnpm docs:check`, `pnpm docs:build`, and the docs browser project;
+  no system CJK font installation is required.

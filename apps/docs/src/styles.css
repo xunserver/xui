@@ -1,11 +1,32 @@
+@font-face {
+  font-family: "XUI Noto Sans SC";
+  src: url('./assets/fonts/NotoSansSC-Regular-subset.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+2E80-2FFF, U+3000-303F, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF,
+    U+FF00-FFEF;
+}
+
+@font-face {
+  font-family: "XUI Noto Sans SC";
+  src: url('./assets/fonts/NotoSansSC-Bold-subset.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+2E80-2FFF, U+3000-303F, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF,
+    U+FF00-FFEF;
+}
+
 :root {
   --docs-sidebar: 268px;
   --docs-header: 60px;
   --docs-radius: var(--xui-radius-surface);
-  /* The docs site is Chinese-first. Prefer platform CJK faces, then fall back
-     to the XUI token stack. The generic family comes from --xui-font-sans. */
-  --docs-font-cjk: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
-    "Noto Sans CJK SC", "Source Han Sans SC", "Source Han Sans";
+  /* The docs site is Chinese-first. The bundled subset is first so CJK text
+     renders deterministically without a system CJK font; system faces and the
+     XUI token stack remain fallbacks. */
+  --docs-font-cjk: "XUI Noto Sans SC", "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei";
   --docs-font-sans: var(--docs-font-cjk), var(--xui-font-sans);
 }
 
