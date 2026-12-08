@@ -55,9 +55,6 @@ notes:
   - If the region contains a form, remember that keepMounted preserves its state.
   - Use Dialog, Drawer, or Popover for modal or floating content, not Collapsible.
 keywords:
-  - 折叠面板
-  - 展开
-  - 收起
   - collapsible
   - disclosure
   - toggle region

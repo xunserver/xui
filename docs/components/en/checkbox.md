@@ -51,9 +51,6 @@ notes:
   - The label must be associated with the control and clicking it should toggle the value.
   - Do not use Checkbox for navigation or submission; it only expresses selection.
 keywords:
-  - 复选框
-  - 多选
-  - 勾选
   - checkbox
   - indeterminate
   - selection

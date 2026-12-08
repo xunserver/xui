@@ -32,7 +32,7 @@ propDefaults:
   viewportPadding: "8"
 a11y:
   keyboard:
-    - keys: 聚焦
+    - keys: Focus
       descriptionZh: 触发器获得焦点时显示提示。
     - keys: Escape
       descriptionZh: 关闭提示。
@@ -65,9 +65,6 @@ keywords:
   - 文字提示
   - 提示
   - 悬停
-  - tooltip
-  - hint
-  - hover
 propsZh:
   delay: 浮层打开前的延迟时间。
   skipDelay: 后续浮层跳过打开延迟。

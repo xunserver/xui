@@ -21,7 +21,7 @@ propDefaults:
   decorative: "false"
 a11y:
   keyboard:
-    - keys: 不可聚焦
+    - keys: Not focusable
       descriptionZh: 分隔线本身不进入 Tab 顺序。
   notes:
     - 装饰性分隔线应设置 decorative，避免无意义的语义输出。
@@ -52,9 +52,6 @@ notes:
 keywords:
   - 分割线
   - 分隔
-  - separator
-  - divider
-  - rule
 propsZh:
   orientation: 分隔线的方向：水平或垂直。
   decorative: 为 true 时从辅助技术中隐藏该分隔线。

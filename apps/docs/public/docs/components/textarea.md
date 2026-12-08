@@ -22,7 +22,7 @@ examples:
 propDefaults: {}
 a11y:
   keyboard:
-    - keys: 原生文本输入
+    - keys: Native text input
       descriptionZh: 使用浏览器的多行文本编辑键盘行为。
   notes:
     - 必须通过 Field 或 aria-label 提供标签；错误说明要与控件关联。
@@ -54,17 +54,12 @@ notes:
 keywords:
   - 多行文本框
   - 文本域
-  - textarea
-  - multiline
-  - text
 ---
 
-## Overview
-
+## 概述
 Textarea 是采用 XUI 外观的原生多行文本控件，保留原生换行、选区和表单行为。
 
-## Usage
-
+## 用法
 输入多行文本时使用；单行文本用 Input，固定选项用 Select。
 
 ```tsx
@@ -73,10 +68,9 @@ import { Textarea } from '@xui/react'
 <Textarea aria-label="Notes" rows={3} />
 ```
 
-Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/textarea` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+服务端安全（Server-safe）： 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/textarea` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
-## Props
-
+## 属性
 ### `Textarea`
 
 属性类型：`TextareaProps`。渲染为 `<textarea>`。
@@ -101,20 +95,18 @@ Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/text
 | `wrap` | 文本换行方式。 |
 | `form` | 关联的表单 id。 |
 
-## Accessibility
-
+## 无障碍
 Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
 
 **键盘**
 
-- **原生文本输入**：使用浏览器的多行文本编辑键盘行为。
+- **Native text input**：使用浏览器的多行文本编辑键盘行为。
 
 **语义说明**
 
 - 必须通过 Field 或 aria-label 提供标签；错误说明要与控件关联。
 
-## Theming
-
+## 主题定制
 Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
 
 **类名**
@@ -132,8 +124,7 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 - `--textarea-border`
 - `--textarea-fg`
 
-## Examples
-
+## 示例
 ### 基础用法
 
 使用原生 textarea 输入多行文本。
@@ -176,8 +167,7 @@ export default function TextareaStates() {
 }
 ```
 
-## Related
-
+## 相关组件
 Related components are listed on the component page.
 
 - [表单域](./field.md) — 组合标签、控件、描述和错误信息，并共享 id 与 ARIA 属性。

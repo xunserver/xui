@@ -70,17 +70,12 @@ keywords:
   - 面包屑
   - 路径
   - 层级
-  - breadcrumb
-  - navigation
-  - current page
 ---
 
-## Overview
-
+## 概述
 Breadcrumb 用语义化链接展示从根节点到当前页面的路径。当前页面通过 `Breadcrumb.Page` 标记，不使用链接，并暴露 `aria-current`。
 
-## Usage
-
+## 用法
 在层级较深的页面中展示位置和返回路径；主导航仍应放在导航栏或侧边栏。
 
 ```tsx
@@ -95,10 +90,9 @@ import { Breadcrumb } from '@xui/react'
 </Breadcrumb.Root>
 ```
 
-Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/breadcrumb` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+服务端安全（Server-safe）： 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/breadcrumb` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
-## Props
-
+## 属性
 ### `Breadcrumb.Root`
 
 属性类型：`BreadcrumbRootProps`。渲染为 `<nav>`。
@@ -170,8 +164,7 @@ Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/brea
 
 同时接受原生 `<li>` 属性：`className`、`children`。
 
-## Accessibility
-
+## 无障碍
 Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
 
 **键盘**
@@ -182,8 +175,7 @@ Keyboard and assistive-technology notes are generated from this fragment's front
 
 - 当前页面使用 aria-current="page"；面包屑容器应有可访问名称。
 
-## Theming
-
+## 主题定制
 Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
 
 **类名**
@@ -204,8 +196,7 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 - `--breadcrumb-current-fg`
 - `--breadcrumb-fg`
 
-## Examples
-
+## 示例
 ### 基础用法
 
 展示从根节点到当前页面的路径，当前页不作为链接。
@@ -238,8 +229,7 @@ export default function BreadcrumbBasic() {
 }
 ```
 
-## Related
-
+## 相关组件
 Related components are listed on the component page.
 
 - [手风琴](./accordion.md) — 可单项或多项展开的折叠列表，用于收纳同级内容。

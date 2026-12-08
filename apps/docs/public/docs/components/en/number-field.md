@@ -21,7 +21,7 @@ examples:
 propDefaults: {}
 a11y:
   keyboard:
-    - keys: 方向键
+    - keys: Arrow keys
       description: Step the value where the browser supports it.
   notes:
     - Keep native number semantics; explain range and step in visible guidance.
@@ -50,8 +50,6 @@ notes:
   - Do not use NumberField as a slider or stepper; it remains a text input.
   - Floating-point precision is the application’s concern; the component does not change native numeric behavior.
 keywords:
-  - 数字输入框
-  - 数字
   - number
   - numeric
   - stepper
@@ -110,7 +108,7 @@ Keyboard and assistive-technology notes are generated from this fragment's front
 
 **Keyboard**
 
-- **方向键**: Step the value where the browser supports it.
+- **Arrow keys**: Step the value where the browser supports it.
 
 **Notes**
 

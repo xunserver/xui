@@ -56,9 +56,6 @@ keywords:
   - 复选框
   - 多选
   - 勾选
-  - checkbox
-  - indeterminate
-  - selection
 propsZh:
   checked: 受控的选中状态。
   defaultChecked: 非受控用法下的初始选中状态。

@@ -55,9 +55,6 @@ keywords:
   - 开关
   - 切换
   - 启用
-  - switch
-  - toggle
-  - on off
 propsZh:
   checked: 受控的开启状态。
   defaultChecked: 非受控用法下的初始开启状态。

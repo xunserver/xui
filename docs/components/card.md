@@ -34,7 +34,7 @@ examples:
 propDefaults: {}
 a11y:
   keyboard:
-    - keys: 不可聚焦
+    - keys: Not focusable
       descriptionZh: 卡片本身不进入 Tab 顺序；焦点来自其内容。
   notes:
     - 卡片本身不需要角色；标题层级应与页面结构一致。
@@ -69,9 +69,6 @@ keywords:
   - 卡片
   - 容器
   - 表面
-  - card
-  - surface
-  - content
 ---
 
 ## Overview

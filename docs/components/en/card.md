@@ -33,7 +33,7 @@ examples:
 propDefaults: {}
 a11y:
   keyboard:
-    - keys: 不可聚焦
+    - keys: Not focusable
       description: The card itself is not focusable; focus comes from its contents.
   notes:
     - Card needs no role; keep heading levels consistent with the page structure.
@@ -64,9 +64,6 @@ notes:
   - One card should express one topic; do not mix unrelated tasks.
   - Use Collapsible for collapsible content and Dialog for modal content.
 keywords:
-  - 卡片
-  - 容器
-  - 表面
   - card
   - surface
   - content

@@ -21,7 +21,7 @@ propDefaults:
   shape: circle
 a11y:
   keyboard:
-    - keys: 不可聚焦
+    - keys: Not focusable
       descriptionZh: 头像本身不进入 Tab 顺序。
   notes:
     - 图片需要 alt；装饰性头像应使用空 alt 或从辅助技术隐藏。
@@ -55,9 +55,6 @@ keywords:
   - 头像
   - 用户
   - 首字母
-  - avatar
-  - profile
-  - initials
 propsZh:
   src: 头像图片地址。
   alt: 图片替代文本；没有图片时用于生成首字母回退。
@@ -66,12 +63,10 @@ propsZh:
   onError: 图片加载失败时调用，通常会触发首字母回退。
 ---
 
-## Overview
-
+## 概述
 Avatar 展示用户或实体身份。图片缺失或加载失败时可以回退到首字母；支持三种尺寸和两种形状。它本身不可聚焦，也不承载点击行为。
 
-## Usage
-
+## 用法
 在列表、评论或账户区域展示身份；需要点击时把 Avatar 放进按钮或链接。
 
 ```tsx
@@ -80,10 +75,9 @@ import { Avatar } from '@xui/react'
 <Avatar name="Ada Lovelace" />
 ```
 
-Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/avatar` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+服务端安全（Server-safe）： 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/avatar` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
-## Props
-
+## 属性
 ### `Avatar`
 
 属性类型：`AvatarProps`。渲染为 `<div>`。
@@ -99,20 +93,18 @@ Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/avat
 
 同时接受原生 `<div>` 属性：`id`、`className`、`style`、`role`、`onClick`、`children`。
 
-## Accessibility
-
+## 无障碍
 Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
 
 **键盘**
 
-- **不可聚焦**：头像本身不进入 Tab 顺序。
+- **Not focusable**：头像本身不进入 Tab 顺序。
 
 **语义说明**
 
 - 图片需要 alt；装饰性头像应使用空 alt 或从辅助技术隐藏。
 
-## Theming
-
+## 主题定制
 Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
 
 **类名**
@@ -131,8 +123,7 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 - `--avatar-bg`
 - `--avatar-fg`
 
-## Examples
-
+## 示例
 ### 基础用法
 
 展示图片头像和首字母回退，覆盖不同尺寸与形状。
@@ -152,8 +143,7 @@ export default function AvatarBasic() {
 }
 ```
 
-## Related
-
+## 相关组件
 Related components are listed on the component page.
 
 - [徽标](./badge.md) — 紧凑的状态标签，支持五种语气。

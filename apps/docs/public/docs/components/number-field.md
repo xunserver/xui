@@ -22,7 +22,7 @@ examples:
 propDefaults: {}
 a11y:
   keyboard:
-    - keys: 方向键
+    - keys: Arrow keys
       descriptionZh: 在浏览器支持时按步长调整数值。
   notes:
     - 保留原生 number 语义；范围与步长应同时通过可见说明表达。
@@ -54,18 +54,12 @@ notes:
 keywords:
   - 数字输入框
   - 数字
-  - number
-  - numeric
-  - stepper
-  - input
 ---
 
-## Overview
-
+## 概述
 NumberField 是保留原生 number 语义的数字输入框，支持最小值、最大值和步长。它不包含交易业务语义。
 
-## Usage
-
+## 用法
 需要输入数字并保留原生约束时使用；格式化展示由应用负责。
 
 ```tsx
@@ -74,10 +68,9 @@ import { NumberField } from '@xui/react'
 <NumberField aria-label="Quantity" defaultValue={10} />
 ```
 
-Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/number-field` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+服务端安全（Server-safe）： 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/number-field` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
-## Props
-
+## 属性
 ### `NumberField`
 
 属性类型：`NumberFieldProps`。渲染为 `<input>`。
@@ -108,20 +101,18 @@ Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/numb
 | `title` | 原生提示文本。 |
 | `form` | 关联的表单 id。 |
 
-## Accessibility
-
+## 无障碍
 Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
 
 **键盘**
 
-- **方向键**：在浏览器支持时按步长调整数值。
+- **Arrow keys**：在浏览器支持时按步长调整数值。
 
 **语义说明**
 
 - 保留原生 number 语义；范围与步长应同时通过可见说明表达。
 
-## Theming
-
+## 主题定制
 Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
 
 **类名**
@@ -139,8 +130,7 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 - `--number-field-border`
 - `--number-field-fg`
 
-## Examples
-
+## 示例
 ### 基础用法
 
 使用原生 number 语义输入数字，并保留步长与范围约束。
@@ -183,8 +173,7 @@ export default function NumberFieldStates() {
 }
 ```
 
-## Related
-
+## 相关组件
 Related components are listed on the component page.
 
 - [表单域](./field.md) — 组合标签、控件、描述和错误信息，并共享 id 与 ARIA 属性。

@@ -60,9 +60,6 @@ keywords:
   - 图标
   - 关闭
   - 更多
-  - icon
-  - square
-  - toolbar
 propsZh:
   label: 必需的可访问名称，供屏幕阅读器读出图标按钮的用途。
   variant: 视觉层级，与 Button 的变体含义一致。
@@ -70,12 +67,10 @@ propsZh:
   loading: 显示加载状态并阻止重复激活。
 ---
 
-## Overview
-
+## 概述
 IconButton 是只放一个图标的紧凑按钮。必需的 `label` 属性为它提供可访问名称；没有名称的图标按钮不可用。
 
-## Usage
-
+## 用法
 图标按钮必须提供 `label`。下面是最小用法：
 
 ```tsx
@@ -84,10 +79,9 @@ import { IconButton } from '@xui/react'
 <IconButton label="Close panel">×</IconButton>
 ```
 
-Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/icon-button` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+服务端安全（Server-safe）： 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/icon-button` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
-## Props
-
+## 属性
 ### `IconButton`
 
 属性类型：`IconButtonProps`。渲染为 `<button>`。
@@ -103,8 +97,7 @@ Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/icon
 
 同时接受原生 `<button>` 属性：`type`、`name`、`value`、`disabled`、`form`、`onClick`、`onFocus`、`onBlur`、`className`、`children`。
 
-## Accessibility
-
+## 无障碍
 Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
 
 **键盘**
@@ -115,8 +108,7 @@ Keyboard and assistive-technology notes are generated from this fragment's front
 
 - label 提供可访问名称，图标本身不应作为唯一信息来源。
 
-## Theming
-
+## 主题定制
 Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
 
 **类名**
@@ -136,8 +128,7 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 - `--icon-button-border`
 - `--icon-button-fg`
 
-## Examples
-
+## 示例
 ### 基础用法
 
 只放图标，并通过 label 提供可访问名称。
@@ -185,8 +176,7 @@ export default function IconButtonStates() {
 }
 ```
 
-## Related
-
+## 相关组件
 Related components are listed on the component page.
 
 - [按钮](./button.md) — 主要操作控件，提供五种变体和四种尺寸。

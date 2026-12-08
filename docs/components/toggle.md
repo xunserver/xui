@@ -56,9 +56,6 @@ notes:
 keywords:
   - 切换按钮
   - 按下
-  - toggle
-  - pressed
-  - stateful button
 propsZh:
   pressed: 受控的按下状态。
   defaultPressed: 非受控用法下的初始按下状态。

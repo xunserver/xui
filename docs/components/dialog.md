@@ -85,10 +85,6 @@ keywords:
   - 对话框
   - 模态
   - 弹窗
-  - dialog
-  - modal
-  - focus trap
-  - overlay
 propsZh:
   open: 受控的打开状态。
   defaultOpen: 非受控用法下的初始打开状态。

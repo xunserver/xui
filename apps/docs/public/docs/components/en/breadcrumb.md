@@ -65,9 +65,6 @@ notes:
   - Match the real information architecture; do not add fake levels.
   - On narrow screens keep the last two levels rather than squeezing the full path into one line.
 keywords:
-  - 面包屑
-  - 路径
-  - 层级
   - breadcrumb
   - navigation
   - current page

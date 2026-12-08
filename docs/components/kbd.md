@@ -19,7 +19,7 @@ examples:
 propDefaults: {}
 a11y:
   keyboard:
-    - keys: 不可聚焦
+    - keys: Not focusable
       descriptionZh: 按键标签本身不进入 Tab 顺序。
   notes:
     - Kbd 只表达文本；快捷键行为需要由应用真正实现。
@@ -48,9 +48,6 @@ notes:
 keywords:
   - 键盘按键
   - 快捷键
-  - kbd
-  - key
-  - shortcut
 ---
 
 ## Overview

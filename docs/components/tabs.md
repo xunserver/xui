@@ -31,7 +31,7 @@ examples:
 propDefaults: {}
 a11y:
   keyboard:
-    - keys: 方向键
+    - keys: Arrow keys
       descriptionZh: 在标签之间移动焦点。
     - keys: Enter / Space
       descriptionZh: 在手动激活模式下切换面板。
@@ -69,9 +69,6 @@ keywords:
   - 标签页
   - 选项卡
   - 切换
-  - tabs
-  - tablist
-  - panel
 propsZh:
   value: 受控的当前标签值。
   defaultValue: 非受控用法下的初始标签值；不提供时没有标签被选中。

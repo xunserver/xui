@@ -20,7 +20,7 @@ propDefaults:
   tone: neutral
 a11y:
   keyboard:
-    - keys: 不可聚焦
+    - keys: Not focusable
       descriptionZh: 徽标本身不进入 Tab 顺序。
   notes:
     - 状态不能只靠颜色表达，徽标文字应说明含义。
@@ -52,20 +52,14 @@ keywords:
   - 徽标
   - 状态
   - 标签
-  - badge
-  - status
-  - count
-  - tone
 propsZh:
   tone: 语义语气，用于表达成功、警告、危险、信息或中性状态。
 ---
 
-## Overview
-
+## 概述
 Badge 是紧凑的静态状态标签，支持五种语气，用于在名称或列表项旁补充状态、分类或计数。它不可点击，也不表达交互。
 
-## Usage
-
+## 用法
 在文本旁补充简短状态或计数；较长说明改用 Alert 或正文。
 
 ```tsx
@@ -74,10 +68,9 @@ import { Badge } from '@xui/react'
 <Badge tone="success">Filled</Badge>
 ```
 
-Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/badge` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+服务端安全（Server-safe）： 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/badge` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
-## Props
-
+## 属性
 ### `Badge`
 
 属性类型：`BadgeProps`。渲染为 `<span>`。
@@ -88,20 +81,18 @@ Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/badg
 
 同时接受原生 `<span>` 属性：`id`、`className`、`style`、`children`。
 
-## Accessibility
-
+## 无障碍
 Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
 
 **键盘**
 
-- **不可聚焦**：徽标本身不进入 Tab 顺序。
+- **Not focusable**：徽标本身不进入 Tab 顺序。
 
 **语义说明**
 
 - 状态不能只靠颜色表达，徽标文字应说明含义。
 
-## Theming
-
+## 主题定制
 Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
 
 **类名**
@@ -118,8 +109,7 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 - `--badge-border`
 - `--badge-fg`
 
-## Examples
-
+## 示例
 ### 基础用法
 
 在文本旁展示不同语气的状态徽标。
@@ -140,8 +130,7 @@ export default function BadgeBasic() {
 }
 ```
 
-## Related
-
+## 相关组件
 Related components are listed on the component page.
 
 - [头像](./avatar.md) — 用户头像，支持首字母回退、三种尺寸和两种形状。

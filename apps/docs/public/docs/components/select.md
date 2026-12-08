@@ -40,7 +40,7 @@ a11y:
   keyboard:
     - keys: Enter / Space
       descriptionZh: 打开选项列表并确认当前选项。
-    - keys: 方向键
+    - keys: Arrow keys
       descriptionZh: 在选项之间移动。
     - keys: Escape
       descriptionZh: 关闭选项列表并把焦点还给触发器。
@@ -80,10 +80,6 @@ keywords:
   - 选择器
   - 单选
   - 下拉
-  - select
-  - listbox
-  - option
-  - dropdown
 propsZh:
   value: 受控的选中值；必须与某个 Select.Item 的 value 对应。
   defaultValue: 非受控用法下的初始选中值。
@@ -97,12 +93,10 @@ propsZh:
   viewportPadding: 选项浮层与视口边缘保持的最小距离。
 ---
 
-## Overview
-
+## 概述
 Select 是带样式的单选列表箱。它把选中值、展开状态和浮层定位与触发器分开，由 `Select.Root` 统一持有状态。
 
-## Usage
-
+## 用法
 用 `defaultValue` 提供非受控初始值，并为触发器提供可访问名称。
 
 ```tsx
@@ -114,10 +108,9 @@ import { Select } from '@xui/react'
 </Select.Root>
 ```
 
-Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/select` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+服务端安全（Server-safe）： 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/select` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
-## Props
-
+## 属性
 ### `Select.Root`
 
 属性类型：`SelectRootProps`。渲染为 `<div>`。
@@ -193,8 +186,7 @@ Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/sele
 
 同时接受原生 `<div>` 属性：`id`、`className`、`style`、`role`、`onClick`、`children`。
 
-## Accessibility
-
+## 无障碍
 Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
 
 **键盘**
@@ -207,8 +199,7 @@ Keyboard and assistive-technology notes are generated from this fragment's front
 
 - 触发器必须提供可访问名称；选项值应与展示文本分开维护。
 
-## Theming
-
+## 主题定制
 Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
 
 **类名**
@@ -231,8 +222,7 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 - `--select-content-bg`
 - `--select-content-border`
 
-## Examples
-
+## 示例
 ### 基础用法
 
 用 defaultValue 提供非受控初始值，触发器通过 aria-label 命名。
@@ -294,8 +284,7 @@ export default function SelectControlled() {
 }
 ```
 
-## Related
-
+## 相关组件
 Related components are listed on the component page.
 
 - [表单域](./field.md) — 组合标签、控件、描述和错误信息，并共享 id 与 ARIA 属性。

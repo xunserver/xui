@@ -60,9 +60,6 @@ notes:
   - Do not cram multiple independent inputs into one InputGroup; compose them with Field.
   - Attached buttons need accessible names; do not rely on an icon alone.
 keywords:
-  - 输入框组
-  - 前后缀
-  - 附加操作
   - input group
   - prefix
   - suffix

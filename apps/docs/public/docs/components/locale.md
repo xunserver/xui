@@ -21,7 +21,7 @@ typeShapes:
 propDefaults: {}
 a11y:
   keyboard:
-    - keys: 不可聚焦
+    - keys: Not focusable
       descriptionZh: LocaleProvider 不添加可聚焦元素。
   notes:
     - LocaleProvider 不修改文档语言；整页语言仍由 html lang 决定。
@@ -44,20 +44,14 @@ notes:
 keywords:
   - 语言环境
   - 本地化
-  - locale
-  - bcp 47
-  - provider
-  - language
 propsZh:
   locale: 传给子树的 BCP 47 语言标签，例如 zh-CN 或 de-DE。
 ---
 
-## Overview
-
+## 概述
 LocaleProvider 向子树提供 BCP 47 语言标签，不添加 DOM 包裹，也不修改文档的 `lang` 或 `dir`。默认语言是 `en`。
 
-## Usage
-
+## 用法
 需要为组件提供语言上下文时使用；整页语言与方向仍由应用设置 `html lang/dir`。
 
 ```tsx
@@ -72,10 +66,9 @@ function LocaleLabel() {
 </LocaleProvider>
 ```
 
-Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/locale` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+服务端安全（Server-safe）： 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/locale` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
-## Props
-
+## 属性
 ### `LocaleProvider`
 
 属性类型：`LocaleProviderProps`。渲染为 `<div>`。
@@ -96,20 +89,18 @@ export interface LocaleProviderProps {
 }
 ```
 
-## Accessibility
-
+## 无障碍
 The provider adds no focusable element, landmark, or live region. W1 does not add a direction/RTL surface; that remains a recorded gap.
 
 **键盘**
 
-- **不可聚焦**：LocaleProvider 不添加可聚焦元素。
+- **Not focusable**：LocaleProvider 不添加可聚焦元素。
 
 **语义说明**
 
 - LocaleProvider 不修改文档语言；整页语言仍由 html lang 决定。
 
-## Theming
-
+## 主题定制
 LocaleProvider has no classes, data attributes, or CSS variables.
 
 **类名**
@@ -124,8 +115,7 @@ _None._
 
 _None._
 
-## Examples
-
+## 示例
 ### 基础用法
 
 在子树中提供语言标签，并展示组件读取到的值。
@@ -152,8 +142,7 @@ export default function LocaleBasic() {
 }
 ```
 
-## Related
-
+## 相关组件
 Field owns label, description, error, invalid, disabled, and required semantics.
 
 - [表单域](./field.md) — 组合标签、控件、描述和错误信息，并共享 id 与 ARIA 属性。

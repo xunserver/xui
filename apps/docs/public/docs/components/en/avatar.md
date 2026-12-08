@@ -20,7 +20,7 @@ propDefaults:
   shape: circle
 a11y:
   keyboard:
-    - keys: 不可聚焦
+    - keys: Not focusable
       description: The avatar itself is not in the tab order.
   notes:
     - Images need alt text; decorative avatars should use empty alt or be hidden from assistive technology.
@@ -50,9 +50,6 @@ notes:
   - Hide purely decorative avatars from assistive technology to avoid repeating the name.
   - Do not carry critical state in an Avatar; use Badge or separate text.
 keywords:
-  - 头像
-  - 用户
-  - 首字母
   - avatar
   - profile
   - initials
@@ -95,7 +92,7 @@ Keyboard and assistive-technology notes are generated from this fragment's front
 
 **Keyboard**
 
-- **不可聚焦**: The avatar itself is not in the tab order.
+- **Not focusable**: The avatar itself is not in the tab order.
 
 **Notes**
 

@@ -44,7 +44,7 @@ propDefaults:
   selectionMode: none
 a11y:
   keyboard:
-    - keys: 方向键
+    - keys: Arrow keys
       descriptionZh: 移动一个单元格。
     - keys: Home / End
       descriptionZh: 移动到当前行的第一个或最后一个单元格。
@@ -111,10 +111,6 @@ keywords:
   - 数据网格
   - 虚拟滚动
   - 大数据
-  - data grid
-  - virtualized
-  - realtime
-  - sorting
 propsZh:
   rows: 要渲染的数据行数组。
   columns: 列定义数组，描述表头、访问器、单元格渲染、宽度和对齐。

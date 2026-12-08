@@ -58,13 +58,13 @@ propDefaults:
   viewportPadding: "8"
 a11y:
   keyboard:
-    - keys: 方向键
+    - keys: Arrow keys
       description: Move between menu items.
     - keys: Enter
       description: Activate the focused item.
     - keys: Escape
       description: Close the menu and return focus to the trigger.
-    - keys: 字符键
+    - keys: Character keys
       description: Jump to a matching item by typeahead.
   notes:
     - The menu uses menu/menuitem semantics; submenus stay associated with their parent item.
@@ -100,9 +100,6 @@ notes:
   - Do not put long forms in a DropdownMenu; use Popover or Dialog for complex content.
   - Separate destructive commands and state the consequence in the label.
 keywords:
-  - 下拉菜单
-  - 菜单
-  - 命令
   - dropdown menu
   - submenu
   - checkbox item
@@ -309,10 +306,10 @@ Keyboard and assistive-technology notes are generated from this fragment's front
 
 **Keyboard**
 
-- **方向键**: Move between menu items.
+- **Arrow keys**: Move between menu items.
 - **Enter**: Activate the focused item.
 - **Escape**: Close the menu and return focus to the trigger.
-- **字符键**: Jump to a matching item by typeahead.
+- **Character keys**: Jump to a matching item by typeahead.
 
 **Notes**
 

@@ -19,7 +19,7 @@ propDefaults:
   shape: text
 a11y:
   keyboard:
-    - keys: 不可聚焦
+    - keys: Not focusable
       description: Skeleton is hidden from assistive technology.
   notes:
     - Skeleton is aria-hidden; loading needs a separate text or Spinner announcement.
@@ -45,8 +45,6 @@ notes:
   - Remove Skeleton as soon as content arrives so it never overlaps real content.
   - Do not show Skeleton for loads shorter than a frame; it only flickers.
 keywords:
-  - 骨架屏
-  - 加载占位
   - skeleton
   - loading
   - placeholder
@@ -84,7 +82,7 @@ Keyboard and assistive-technology notes are generated from this fragment's front
 
 **Keyboard**
 
-- **不可聚焦**: Skeleton is hidden from assistive technology.
+- **Not focusable**: Skeleton is hidden from assistive technology.
 
 **Notes**
 

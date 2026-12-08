@@ -51,9 +51,6 @@ notes:
   - Keep header actions clearly ranked so they do not compete with the body.
   - Compose Panel with Resizable when the split must be adjustable.
 keywords:
-  - 面板
-  - 容器
-  - 滚动
   - panel
   - surface
   - layout

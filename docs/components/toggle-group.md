@@ -28,7 +28,7 @@ examples:
 propDefaults: {}
 a11y:
   keyboard:
-    - keys: 方向键
+    - keys: Arrow keys
       descriptionZh: 在组内移动焦点。
     - keys: Enter / Space
       descriptionZh: 切换当前项的按下状态。
@@ -65,9 +65,6 @@ keywords:
   - 切换按钮组
   - 多选
   - 单选
-  - toggle group
-  - segmented
-  - pressed
 propsZh:
   value: 受控的按下项；单选时是一个值，多选时是值数组。
   defaultValue: 非受控用法下的初始按下项。

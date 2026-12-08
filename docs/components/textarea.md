@@ -22,7 +22,7 @@ examples:
 propDefaults: {}
 a11y:
   keyboard:
-    - keys: 原生文本输入
+    - keys: Native text input
       descriptionZh: 使用浏览器的多行文本编辑键盘行为。
   notes:
     - 必须通过 Field 或 aria-label 提供标签；错误说明要与控件关联。
@@ -54,9 +54,6 @@ notes:
 keywords:
   - 多行文本框
   - 文本域
-  - textarea
-  - multiline
-  - text
 ---
 
 ## Overview

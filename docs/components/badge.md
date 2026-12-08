@@ -20,7 +20,7 @@ propDefaults:
   tone: neutral
 a11y:
   keyboard:
-    - keys: 不可聚焦
+    - keys: Not focusable
       descriptionZh: 徽标本身不进入 Tab 顺序。
   notes:
     - 状态不能只靠颜色表达，徽标文字应说明含义。
@@ -52,10 +52,6 @@ keywords:
   - 徽标
   - 状态
   - 标签
-  - badge
-  - status
-  - count
-  - tone
 propsZh:
   tone: 语义语气，用于表达成功、警告、危险、信息或中性状态。
 ---

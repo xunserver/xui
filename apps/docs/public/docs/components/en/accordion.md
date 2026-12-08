@@ -41,7 +41,7 @@ a11y:
   keyboard:
     - keys: Enter / Space
       description: Expand or collapse the focused panel.
-    - keys: 方向键
+    - keys: Arrow keys
       description: Move focus between panel headers.
   notes:
     - Header buttons expose aria-expanded; each panel stays associated with its header.
@@ -72,9 +72,6 @@ notes:
   - Consider keepMounted for heavy panels so expanding does not remount content.
   - Accordion manages a set of panels; Collapsible is a single disclosure region.
 keywords:
-  - 手风琴
-  - 折叠
-  - 展开
   - accordion
   - collapse
   - disclosure
@@ -206,7 +203,7 @@ Keyboard and assistive-technology notes are generated from this fragment's front
 **Keyboard**
 
 - **Enter / Space**: Expand or collapse the focused panel.
-- **方向键**: Move focus between panel headers.
+- **Arrow keys**: Move focus between panel headers.
 
 **Notes**
 

@@ -25,7 +25,7 @@ examples:
 propDefaults: {}
 a11y:
   keyboard:
-    - keys: 不可聚焦
+    - keys: Not focusable
       descriptionZh: 描述列表本身不进入 Tab 顺序。
   notes:
     - 使用原生 dl/dt/dd 结构，让读屏器正确关联术语与描述。
@@ -56,17 +56,12 @@ keywords:
   - 描述列表
   - 键值
   - 详情
-  - description list
-  - term
-  - definition
 ---
 
-## Overview
-
+## 概述
 DescriptionList 用语义化的 `dl`、`dt`、`dd` 展示只读的术语与描述配对，适合订单摘要、账户信息等键值场景。
 
-## Usage
-
+## 用法
 需要只读的键值展示时使用；可排序、可比较的多列数据用 Table。
 
 ```tsx
@@ -78,10 +73,9 @@ import { DescriptionList } from '@xui/react'
 </DescriptionList.Root>
 ```
 
-Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/description-list` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+服务端安全（Server-safe）： 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/description-list` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
-## Props
-
+## 属性
 ### `DescriptionList.Root`
 
 属性类型：`DescriptionListRootProps`。渲染为 `<dl>`。
@@ -121,20 +115,18 @@ Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/desc
 | `className` | 追加的类名。 |
 | `children` | 元素子内容。 |
 
-## Accessibility
-
+## 无障碍
 Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
 
 **键盘**
 
-- **不可聚焦**：描述列表本身不进入 Tab 顺序。
+- **Not focusable**：描述列表本身不进入 Tab 顺序。
 
 **语义说明**
 
 - 使用原生 dl/dt/dd 结构，让读屏器正确关联术语与描述。
 
-## Theming
-
+## 主题定制
 Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
 
 **类名**
@@ -151,8 +143,7 @@ _None._
 
 - `--description-list-term-fg`
 
-## Examples
-
+## 示例
 ### 基础用法
 
 展示一组术语与描述配对的只读信息。
@@ -176,8 +167,7 @@ export default function DescriptionListBasic() {
 }
 ```
 
-## Related
-
+## 相关组件
 Related components are listed on the component page.
 
 - [头像](./avatar.md) — 用户头像，支持首字母回退、三种尺寸和两种形状。

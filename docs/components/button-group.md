@@ -49,9 +49,6 @@ keywords:
   - 按钮组
   - 分组
   - 工具栏
-  - button group
-  - segmented
-  - actions
 propsZh:
   orientation: 按钮组的排列方向：水平或垂直。
 ---

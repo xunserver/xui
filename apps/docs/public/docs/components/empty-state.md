@@ -60,17 +60,12 @@ keywords:
   - 空状态
   - 无结果
   - 占位
-  - empty state
-  - no results
-  - placeholder
 ---
 
-## Overview
-
+## 概述
 EmptyState 解释列表、搜索或数据区域为什么为空，并给出一个明确的下一步操作。它把空状态与加载、错误状态区分开。
 
-## Usage
-
+## 用法
 没有结果时使用；加载中用 Skeleton 或 Spinner，请求失败用错误提示或 Alert。
 
 ```tsx
@@ -82,10 +77,9 @@ import { EmptyState } from '@xui/react'
 </EmptyState.Root>
 ```
 
-Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/empty-state` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+服务端安全（Server-safe）： 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/empty-state` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
-## Props
-
+## 属性
 ### `EmptyState.Root`
 
 属性类型：`EmptyStateRootProps`。渲染为 `<div>`。
@@ -148,8 +142,7 @@ Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/empt
 | `onClick` | 点击事件处理器。 |
 | `children` | 元素子内容。 |
 
-## Accessibility
-
+## 无障碍
 Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
 
 **键盘**
@@ -160,8 +153,7 @@ Keyboard and assistive-technology notes are generated from this fragment's front
 
 - 空状态标题应说明结果为空；操作使用普通按钮或链接语义。
 
-## Theming
-
+## 主题定制
 Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
 
 **类名**
@@ -179,8 +171,7 @@ _None._
 
 - `--empty-state-fg`
 
-## Examples
-
+## 示例
 ### 基础用法
 
 在没有结果时解释原因，并提供一个下一步操作。
@@ -205,8 +196,7 @@ export default function EmptyStateBasic() {
 }
 ```
 
-## Related
-
+## 相关组件
 Related components are listed on the component page.
 
 - [警告提示](./alert.md) — 内联状态提示，支持五种语气和可选操作。

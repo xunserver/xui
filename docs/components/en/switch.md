@@ -50,9 +50,6 @@ notes:
   - Associate a label with the switch and explain the effect of turning it on.
   - Toggle feedback should be immediate; roll back and explain when an async change fails.
 keywords:
-  - 开关
-  - 切换
-  - 启用
   - switch
   - toggle
   - on off

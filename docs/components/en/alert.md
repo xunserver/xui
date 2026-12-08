@@ -63,9 +63,6 @@ notes:
   - Reserve danger for real risk, not ordinary emphasis.
   - Actions inside Alert remain normal focusable controls; do not nest another interactive region.
 keywords:
-  - 警告提示
-  - 提示
-  - 状态
   - alert
   - banner
   - inline message

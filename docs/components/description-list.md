@@ -25,7 +25,7 @@ examples:
 propDefaults: {}
 a11y:
   keyboard:
-    - keys: 不可聚焦
+    - keys: Not focusable
       descriptionZh: 描述列表本身不进入 Tab 顺序。
   notes:
     - 使用原生 dl/dt/dd 结构，让读屏器正确关联术语与描述。
@@ -56,9 +56,6 @@ keywords:
   - 描述列表
   - 键值
   - 详情
-  - description list
-  - term
-  - definition
 ---
 
 ## Overview

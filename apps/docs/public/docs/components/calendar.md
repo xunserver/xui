@@ -36,7 +36,7 @@ typeShapes:
 propDefaults: {}
 a11y:
   keyboard:
-    - keys: 方向键
+    - keys: Arrow keys
       descriptionZh: 按天或按周移动日期。
     - keys: Home / End
       descriptionZh: 移动到当前周的边界。
@@ -74,9 +74,6 @@ keywords:
   - 日历
   - 日期
   - 月历
-  - calendar
-  - date grid
-  - month
 propsZh:
   value: 受控的选中日期，使用 YYYY-MM-DD 民用日期字符串。
   defaultValue: 非受控用法下的初始选中日期。
@@ -89,12 +86,10 @@ propsZh:
   isDateDisabled: 返回某个日期是否不可选择。
 ---
 
-## Overview
-
+## 概述
 Calendar 是可访问的内联月历，使用民用 `YYYY-MM-DD` 日期值，不做时区换算。它暴露 APG 网格语义，并支持受控月份、最小/最大日期和自定义不可选日期。
 
-## Usage
-
+## 用法
 需要直接在页面中选择单个日期时使用；需要输入框与浮层组合时用 DatePicker。
 
 ```tsx
@@ -106,10 +101,9 @@ import { Calendar } from '@xui/react'
 </Calendar.Root>
 ```
 
-Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/calendar` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+服务端安全（Server-safe）： 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/calendar` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
-## Props
-
+## 属性
 ### `Calendar.Root`
 
 属性类型：`CalendarRootProps`。渲染为 `<div>`。
@@ -188,13 +182,12 @@ export interface CalendarRootProps {
 }
 ```
 
-## Accessibility
-
+## 无障碍
 The grid follows the APG date grid pattern: one roving tab stop, arrow/Home/End/Page keys, Enter/Space selection, `aria-selected`, `aria-current="date"`, and disabled availability. Month changes use a polite heading.
 
 **键盘**
 
-- **方向键**：按天或按周移动日期。
+- **Arrow keys**：按天或按周移动日期。
 - **Home / End**：移动到当前周的边界。
 - **PageUp / PageDown**：切换到上个月或下个月。
 - **Enter / Space**：选择当前日期。
@@ -203,8 +196,7 @@ The grid follows the APG date grid pattern: one roving tab stop, arrow/Home/End/
 
 - 网格使用 role=grid、gridcell、aria-selected、aria-current="date" 和 aria-disabled。
 
-## Theming
-
+## 主题定制
 Calendar uses the existing surface, border, primary, muted, focus-ring, and control-height roles; no new semantic token is introduced.
 
 **类名**
@@ -225,8 +217,7 @@ Calendar uses the existing surface, border, primary, muted, focus-ring, and cont
 
 _None._
 
-## Examples
-
+## 示例
 ### 基础用法
 
 内联月历，使用 YYYY-MM-DD 值并暴露 APG 网格语义。
@@ -248,8 +239,7 @@ export default function CalendarBasic() {
 }
 ```
 
-## Related
-
+## 相关组件
 Field owns label, description, error, invalid, disabled, and required semantics.
 
 - [表单域](./field.md) — 组合标签、控件、描述和错误信息，并共享 id 与 ARIA 属性。

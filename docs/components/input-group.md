@@ -65,10 +65,6 @@ keywords:
   - 输入框组
   - 前后缀
   - 附加操作
-  - input group
-  - prefix
-  - suffix
-  - addon
 ---
 
 ## Overview

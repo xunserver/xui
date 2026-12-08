@@ -59,13 +59,13 @@ propDefaults:
   viewportPadding: "8"
 a11y:
   keyboard:
-    - keys: 方向键
+    - keys: Arrow keys
       descriptionZh: 在菜单项之间移动。
     - keys: Enter
       descriptionZh: 执行当前菜单项。
     - keys: Escape
       descriptionZh: 关闭菜单并把焦点还给触发器。
-    - keys: 字符键
+    - keys: Character keys
       descriptionZh: 按文本预输入跳转到匹配项。
   notes:
     - 菜单使用 menu/menuitem 语义；子菜单与父项保持关联。
@@ -105,9 +105,6 @@ keywords:
   - 下拉菜单
   - 菜单
   - 命令
-  - dropdown menu
-  - submenu
-  - checkbox item
 propsZh:
   open: 受控的展开状态。
   defaultOpen: 非受控用法下的初始展开状态。

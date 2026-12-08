@@ -56,21 +56,16 @@ keywords:
   - 复选框
   - 多选
   - 勾选
-  - checkbox
-  - indeterminate
-  - selection
 propsZh:
   checked: 受控的选中状态。
   defaultChecked: 非受控用法下的初始选中状态。
   onCheckedChange: 选中状态变化时返回下一个状态。
 ---
 
-## Overview
-
+## 概述
 Checkbox 表达可独立选择的多选项，支持布尔值和不确定状态。它使用原生 checkbox 语义和 `aria-checked`，不确定状态暴露为 `mixed`。
 
-## Usage
-
+## 用法
 需要用户独立勾选多个项目时使用；立即生效的持久开关用 Switch，互斥选择用 RadioGroup。
 
 ```tsx
@@ -79,10 +74,9 @@ import { Checkbox } from '@xui/react'
 <Checkbox aria-label="Hedge position" defaultChecked />
 ```
 
-Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/checkbox` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+服务端安全（Server-safe）： 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/checkbox` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
-## Props
-
+## 属性
 ### `Checkbox`
 
 属性类型：`CheckboxProps`。渲染为 `<button>`。
@@ -99,8 +93,7 @@ Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/chec
 
 同时接受原生 `<button>` 属性：`type`、`name`、`value`、`disabled`、`form`、`onClick`、`onFocus`、`onBlur`、`className`、`children`。
 
-## Accessibility
-
+## 无障碍
 Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
 
 **键盘**
@@ -111,8 +104,7 @@ Keyboard and assistive-technology notes are generated from this fragment's front
 
 - 使用原生 checkbox 语义和 aria-checked；不确定状态应暴露为 mixed。
 
-## Theming
-
+## 主题定制
 Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
 
 **类名**
@@ -131,8 +123,7 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 - `--checkbox-border`
 - `--checkbox-indicator`
 
-## Examples
-
+## 示例
 ### 基础用法
 
 用标签关联一个可切换的复选框。
@@ -173,8 +164,7 @@ export default function CheckboxStates() {
 }
 ```
 
-## Related
-
+## 相关组件
 Related components are listed on the component page.
 
 - [表单域](./field.md) — 组合标签、控件、描述和错误信息，并共享 id 与 ARIA 属性。

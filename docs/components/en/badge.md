@@ -19,7 +19,7 @@ propDefaults:
   tone: neutral
 a11y:
   keyboard:
-    - keys: 不可聚焦
+    - keys: Not focusable
       description: The badge itself is not in the tab order.
   notes:
     - Do not rely on color alone; badge text should explain the status.
@@ -47,9 +47,6 @@ notes:
   - Pair color with text so tone is not the only signal.
   - Explain what a count badge counts; do not leave screen readers with a bare number.
 keywords:
-  - 徽标
-  - 状态
-  - 标签
   - badge
   - status
   - count

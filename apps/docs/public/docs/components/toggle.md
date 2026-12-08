@@ -56,21 +56,16 @@ notes:
 keywords:
   - 切换按钮
   - 按下
-  - toggle
-  - pressed
-  - stateful button
 propsZh:
   pressed: 受控的按下状态。
   defaultPressed: 非受控用法下的初始按下状态。
   onPressedChange: 按下状态变化时返回下一个状态。
 ---
 
-## Overview
-
+## 概述
 Toggle 是带按下状态的按钮，使用 `aria-pressed` 表达状态，而不是 checkbox 语义。
 
-## Usage
-
+## 用法
 需要可保持的按下状态时使用；一次性操作用 Button，多个相关切换项用 ToggleGroup。
 
 ```tsx
@@ -79,10 +74,9 @@ import { Toggle } from '@xui/react'
 <Toggle defaultPressed>Bold</Toggle>
 ```
 
-Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/toggle` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+服务端安全（Server-safe）： 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/toggle` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
-## Props
-
+## 属性
 ### `Toggle`
 
 属性类型：`ToggleProps`。渲染为 `<button>`。
@@ -97,8 +91,7 @@ Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/togg
 
 同时接受原生 `<button>` 属性：`type`、`name`、`value`、`disabled`、`form`、`onClick`、`onFocus`、`onBlur`、`className`、`children`。
 
-## Accessibility
-
+## 无障碍
 Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
 
 **键盘**
@@ -109,8 +102,7 @@ Keyboard and assistive-technology notes are generated from this fragment's front
 
 - 使用 aria-pressed 暴露状态；视觉上也要区分按下与未按下。
 
-## Theming
-
+## 主题定制
 Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
 
 **类名**
@@ -128,8 +120,7 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 - `--toggle-border`
 - `--toggle-fg`
 
-## Examples
-
+## 示例
 ### 基础用法
 
 用按钮外观表达一个可保持的按下状态。
@@ -171,8 +162,7 @@ export default function ToggleStates() {
 }
 ```
 
-## Related
-
+## 相关组件
 Related components are listed on the component page.
 
 - [按钮](./button.md) — 主要操作控件，提供五种变体和四种尺寸。

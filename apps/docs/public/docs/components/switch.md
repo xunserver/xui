@@ -55,21 +55,16 @@ keywords:
   - 开关
   - 切换
   - 启用
-  - switch
-  - toggle
-  - on off
 propsZh:
   checked: 受控的开启状态。
   defaultChecked: 非受控用法下的初始开启状态。
   onCheckedChange: 开启状态变化时返回下一个状态。
 ---
 
-## Overview
-
+## 概述
 Switch 是立即生效的持久开关，使用 `role="switch"` 和 `aria-checked`，没有不确定状态。
 
-## Usage
-
+## 用法
 需要立即切换持久设置时使用；需要保存后才生效的选择用 Checkbox。
 
 ```tsx
@@ -78,10 +73,9 @@ import { Switch } from '@xui/react'
 <Switch aria-label="Live updates" defaultChecked />
 ```
 
-Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/switch` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+服务端安全（Server-safe）： 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/switch` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
-## Props
-
+## 属性
 ### `Switch`
 
 属性类型：`SwitchProps`。渲染为 `<button>`。
@@ -98,8 +92,7 @@ Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/swit
 
 同时接受原生 `<button>` 属性：`type`、`name`、`value`、`disabled`、`form`、`onClick`、`onFocus`、`onBlur`、`className`、`children`。
 
-## Accessibility
-
+## 无障碍
 Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
 
 **键盘**
@@ -110,8 +103,7 @@ Keyboard and assistive-technology notes are generated from this fragment's front
 
 - 使用 role=switch 和 aria-checked；标签应说明开启后的效果。
 
-## Theming
-
+## 主题定制
 Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
 
 **类名**
@@ -129,8 +121,7 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 - `--switch-bg`
 - `--switch-thumb`
 
-## Examples
-
+## 示例
 ### 基础用法
 
 用标签关联一个立即生效的开关。
@@ -170,8 +161,7 @@ export default function SwitchStates() {
 }
 ```
 
-## Related
-
+## 相关组件
 Related components are listed on the component page.
 
 - [表单域](./field.md) — 组合标签、控件、描述和错误信息，并共享 id 与 ARIA 属性。

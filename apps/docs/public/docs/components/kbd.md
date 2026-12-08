@@ -19,7 +19,7 @@ examples:
 propDefaults: {}
 a11y:
   keyboard:
-    - keys: 不可聚焦
+    - keys: Not focusable
       descriptionZh: 按键标签本身不进入 Tab 顺序。
   notes:
     - Kbd 只表达文本；快捷键行为需要由应用真正实现。
@@ -48,17 +48,12 @@ notes:
 keywords:
   - 键盘按键
   - 快捷键
-  - kbd
-  - key
-  - shortcut
 ---
 
-## Overview
-
+## 概述
 Kbd 用等宽样式展示键盘按键或组合键，是说明文本，不监听键盘事件，也不注册快捷键。
 
-## Usage
-
+## 用法
 在文档或提示中展示按键时使用；可点击操作仍用 Button。
 
 ```tsx
@@ -67,10 +62,9 @@ import { Kbd } from '@xui/react'
 <Kbd>Ctrl</Kbd> + <Kbd>K</Kbd>
 ```
 
-Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/kbd` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+服务端安全（Server-safe）： 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/kbd` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
-## Props
-
+## 属性
 ### `Kbd`
 
 属性类型：`KbdProps`。渲染为 `<kbd>`。
@@ -84,20 +78,18 @@ Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/kbd`
 | `className` | 追加的类名。 |
 | `children` | 元素子内容。 |
 
-## Accessibility
-
+## 无障碍
 Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
 
 **键盘**
 
-- **不可聚焦**：按键标签本身不进入 Tab 顺序。
+- **Not focusable**：按键标签本身不进入 Tab 顺序。
 
 **语义说明**
 
 - Kbd 只表达文本；快捷键行为需要由应用真正实现。
 
-## Theming
-
+## 主题定制
 Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
 
 **类名**
@@ -113,8 +105,7 @@ _None._
 - `--kbd-bg`
 - `--kbd-border`
 
-## Examples
-
+## 示例
 ### 基础用法
 
 用等宽样式展示单个按键和组合键。
@@ -133,8 +124,7 @@ export default function KbdBasic() {
 }
 ```
 
-## Related
-
+## 相关组件
 Related components are listed on the component page.
 
 - [头像](./avatar.md) — 用户头像，支持首字母回退、三种尺寸和两种形状。

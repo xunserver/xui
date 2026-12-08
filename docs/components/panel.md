@@ -56,10 +56,6 @@ keywords:
   - 面板
   - 容器
   - 滚动
-  - panel
-  - surface
-  - layout
-  - desktop
 ---
 
 ## Overview

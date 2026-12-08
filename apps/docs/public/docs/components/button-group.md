@@ -49,19 +49,14 @@ keywords:
   - 按钮组
   - 分组
   - 工具栏
-  - button group
-  - segmented
-  - actions
 propsZh:
   orientation: 按钮组的排列方向：水平或垂直。
 ---
 
-## Overview
-
+## 概述
 ButtonGroup 把相关按钮贴合排列成水平或垂直的一组，共享边框和间距。它只负责布局，不改变按钮语义，也不管理选中状态。
 
-## Usage
-
+## 用法
 把同一组紧密相关的操作放在一起；需要按下状态时用 ToggleGroup，需要菜单时用 DropdownMenu。
 
 ```tsx
@@ -73,10 +68,9 @@ import { Button, ButtonGroup } from '@xui/react'
 </ButtonGroup>
 ```
 
-Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/button-group` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+服务端安全（Server-safe）： 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/button-group` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
-## Props
-
+## 属性
 ### `ButtonGroup`
 
 属性类型：`ButtonGroupProps`。渲染为 `<div>`。
@@ -87,8 +81,7 @@ Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/butt
 
 同时接受原生 `<div>` 属性：`id`、`className`、`style`、`role`、`onClick`、`children`。
 
-## Accessibility
-
+## 无障碍
 Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
 
 **键盘**
@@ -99,8 +92,7 @@ Keyboard and assistive-technology notes are generated from this fragment's front
 
 - 按钮组应通过可见标题或 aria-label 说明这组操作的用途。
 
-## Theming
-
+## 主题定制
 Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
 
 **类名**
@@ -115,8 +107,7 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 
 _None._
 
-## Examples
-
+## 示例
 ### 基础用法
 
 把相关按钮贴合排列成一组，共享边框和间距。
@@ -139,8 +130,7 @@ export default function ButtonGroupBasic() {
 }
 ```
 
-## Related
-
+## 相关组件
 Related components are listed on the component page.
 
 - [按钮](./button.md) — 主要操作控件，提供五种变体和四种尺寸。

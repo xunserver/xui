@@ -21,7 +21,7 @@ propDefaults:
   shape: circle
 a11y:
   keyboard:
-    - keys: 不可聚焦
+    - keys: Not focusable
       descriptionZh: 头像本身不进入 Tab 顺序。
   notes:
     - 图片需要 alt；装饰性头像应使用空 alt 或从辅助技术隐藏。
@@ -55,9 +55,6 @@ keywords:
   - 头像
   - 用户
   - 首字母
-  - avatar
-  - profile
-  - initials
 propsZh:
   src: 头像图片地址。
   alt: 图片替代文本；没有图片时用于生成首字母回退。

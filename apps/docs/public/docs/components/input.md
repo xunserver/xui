@@ -22,7 +22,7 @@ examples:
 propDefaults: {}
 a11y:
   keyboard:
-    - keys: 原生文本输入
+    - keys: Native text input
       descriptionZh: 使用浏览器的文本输入、选择和编辑键盘行为。
   notes:
     - 无效状态必须同时提供可见错误说明，并让 Field 关联到控件。
@@ -57,20 +57,13 @@ keywords:
   - 输入框
   - 文本
   - 表单
-  - input
-  - text
-  - email
-  - password
-  - search
 propsZh: {}
 ---
 
-## Overview
-
+## 概述
 Input 是采用 XUI 控件外观的原生 `<input>`。标签、描述和错误信息由 Field 提供；Input 原样转发原生输入 API，包括 `value`、`defaultValue`、`onChange`、`name`、`placeholder`、`type`、`disabled`、`readOnly` 和 `required`。
 
-## Usage
-
+## 用法
 Input 通常与 Field 组合，由 Field 提供标签和说明。禁用与只读状态应使用对应属性表达。
 
 ```tsx
@@ -85,10 +78,9 @@ import { Field, Input } from '@xui/react'
 <Input aria-label="Read only" readOnly defaultValue="Locked" />
 ```
 
-Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/input` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+服务端安全（Server-safe）： 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/input` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
-## Props
-
+## 属性
 ### `Input`
 
 属性类型：`InputProps`。渲染为 `<input>`。
@@ -119,8 +111,7 @@ Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/inpu
 | `title` | 原生提示文本。 |
 | `form` | 关联的表单 id。 |
 
-## Accessibility
-
+## 无障碍
 Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
 
 **键盘**
@@ -131,8 +122,7 @@ Keyboard and assistive-technology notes are generated from this fragment's front
 
 - 无效状态必须同时提供可见错误说明，并让 Field 关联到控件。
 
-## Theming
-
+## 主题定制
 Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
 
 **类名**
@@ -152,8 +142,7 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 - `--input-group-bg`
 - `--input-group-border`
 
-## Examples
-
+## 示例
 ### 基础用法
 
 与 Field 组合，使用原生 value 和 onChange。
@@ -196,8 +185,7 @@ export default function InputStates() {
 }
 ```
 
-## Related
-
+## 相关组件
 Related components are listed on the component page.
 
 - [表单域](./field.md) — 组合标签、控件、描述和错误信息，并共享 id 与 ARIA 属性。

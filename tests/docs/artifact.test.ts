@@ -81,6 +81,17 @@ describe.skipIf(!buildPresent)('docs build artifact', () => {
         expect(existsSync(published), published).toBe(true)
         expect(readFileSync(published, 'utf8')).toBe(readFileSync(generated, 'utf8'))
         const text = readFileSync(published, 'utf8')
+        if (publishedDirectory.endsWith('/en')) {
+          expect(text, `${published}: English headings`).toContain('## Overview')
+          expect(text, `${published}: English headings`).not.toContain('## 概述')
+        } else {
+          expect(text, `${published}: Chinese headings`).toContain('## 概述')
+          expect(text, `${published}: Chinese headings`).toContain('## 属性')
+          expect(text, `${published}: Chinese headings`).not.toContain('## Overview')
+          expect(text, `${published}: Chinese server-safe label`).toContain(
+            '服务端安全（Server-safe）：',
+          )
+        }
         expect(
           text.includes(propsHeader) || /(?:Native|原生) `<[a-z0-9-]+>` (?:props|属性)/.test(text),
           `${published}: props table or native props`,

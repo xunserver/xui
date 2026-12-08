@@ -56,9 +56,6 @@ keywords:
   - 页码
   - 上一页
   - 下一页
-  - pagination
-  - page
-  - ellipsis
 propsZh:
   page: 受控的当前页码。
   pageCount: 总页数。
@@ -66,12 +63,10 @@ propsZh:
   siblingCount: 当前页两侧显示的页码链接数量。
 ---
 
-## Overview
-
+## 概述
 Pagination 提供页码、上一页、下一页和省略号，当前页明确标记。它只通过 `onPageChange` 通知应用，不负责数据请求。
 
-## Usage
-
+## 用法
 长列表或表格需要分页时使用；无限滚动或虚拟列表由 DataGrid 自己管理。
 
 ```tsx
@@ -80,10 +75,9 @@ import { Pagination } from '@xui/react'
 <Pagination page={3} pageCount={10} onPageChange={() => {}} />
 ```
 
-Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/pagination` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+服务端安全（Server-safe）： 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/pagination` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
-## Props
-
+## 属性
 ### `Pagination`
 
 属性类型：`PaginationProps`。渲染为 `<nav>`。
@@ -100,8 +94,7 @@ Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/pagi
 
 同时接受原生 `<nav>` 属性：`aria-label`、`className`、`children`。
 
-## Accessibility
-
+## 无障碍
 Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
 
 **键盘**
@@ -112,8 +105,7 @@ Keyboard and assistive-technology notes are generated from this fragment's front
 
 - 当前页使用 aria-current="page"；每个页码控件都需要可访问名称。
 
-## Theming
-
+## 主题定制
 Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
 
 **类名**
@@ -134,8 +126,7 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 - `--pagination-active-bg`
 - `--pagination-bg`
 
-## Examples
-
+## 示例
 ### 基础用法
 
 受控分页，展示当前页、上一页、下一页与省略号。
@@ -156,8 +147,7 @@ export default function PaginationBasic() {
 }
 ```
 
-## Related
-
+## 相关组件
 Related components are listed on the component page.
 
 - [手风琴](./accordion.md) — 可单项或多项展开的折叠列表，用于收纳同级内容。

@@ -24,7 +24,7 @@ examples:
 propDefaults: {}
 a11y:
   keyboard:
-    - keys: 不可聚焦
+    - keys: Not focusable
       description: The description list itself is not in the tab order.
   notes:
     - Use native dl/dt/dd structure so screen readers associate terms and descriptions.
@@ -51,9 +51,6 @@ notes:
   - Every term must have a description; do not use empty dd placeholders.
   - Layout belongs to the surrounding container; do not treat DescriptionList as a grid system.
 keywords:
-  - 描述列表
-  - 键值
-  - 详情
   - description list
   - term
   - definition

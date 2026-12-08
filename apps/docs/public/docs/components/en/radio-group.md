@@ -24,7 +24,7 @@ examples:
 propDefaults: {}
 a11y:
   keyboard:
-    - keys: 方向键
+    - keys: Arrow keys
       description: Move and select within the group.
   notes:
     - The group uses radiogroup semantics; every Radio has an accessible name.
@@ -58,9 +58,6 @@ notes:
   - Choose a default only when the business value is genuinely known.
   - Do not use RadioGroup for multiple selection; use Checkbox.
 keywords:
-  - 单选组
-  - 单选
-  - 选项
   - radio group
   - radio
   - choice
@@ -117,7 +114,7 @@ Keyboard and assistive-technology notes are generated from this fragment's front
 
 **Keyboard**
 
-- **方向键**: Move and select within the group.
+- **Arrow keys**: Move and select within the group.
 
 **Notes**
 

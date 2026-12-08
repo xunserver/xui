@@ -36,7 +36,7 @@ typeShapes:
 propDefaults: {}
 a11y:
   keyboard:
-    - keys: 方向键
+    - keys: Arrow keys
       descriptionZh: 按天或按周移动日期。
     - keys: Home / End
       descriptionZh: 移动到当前周的边界。
@@ -74,9 +74,6 @@ keywords:
   - 日历
   - 日期
   - 月历
-  - calendar
-  - date grid
-  - month
 propsZh:
   value: 受控的选中日期，使用 YYYY-MM-DD 民用日期字符串。
   defaultValue: 非受控用法下的初始选中日期。

@@ -62,10 +62,6 @@ notes:
   - In Server Components the client cannot inspect server-rendered children, so pass hasDescription and hasError explicitly.
   - Use InputGroup for prefixes or attached actions instead of hand-wiring ids and ARIA around Field.
 keywords:
-  - 表单域
-  - 标签
-  - 错误
-  - 字段
   - field
   - label
   - validation

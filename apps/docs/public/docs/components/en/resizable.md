@@ -27,7 +27,7 @@ examples:
 propDefaults: {}
 a11y:
   keyboard:
-    - keys: 方向键
+    - keys: Arrow keys
       description: Resize the pane associated with the focused handle.
     - keys: Home / End
       description: Move the pane size to its minimum or maximum.
@@ -57,9 +57,6 @@ notes:
   - Keyboard users must resize with arrow keys; Home/End move to the limits.
   - Do not use Resizable as a general grid; use Tailwind for fixed layouts.
 keywords:
-  - 可调整布局
-  - 分栏
-  - 拖拽
   - resizable
   - split
   - pane
@@ -132,7 +129,7 @@ Keyboard and assistive-technology notes are generated from this fragment's front
 
 **Keyboard**
 
-- **方向键**: Resize the pane associated with the focused handle.
+- **Arrow keys**: Resize the pane associated with the focused handle.
 - **Home / End**: Move the pane size to its minimum or maximum.
 
 **Notes**

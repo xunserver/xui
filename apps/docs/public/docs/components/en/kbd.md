@@ -18,7 +18,7 @@ examples:
 propDefaults: {}
 a11y:
   keyboard:
-    - keys: 不可聚焦
+    - keys: Not focusable
       description: The key label itself is not in the tab order.
   notes:
     - Kbd only expresses text; the application must implement the actual shortcut.
@@ -44,8 +44,6 @@ notes:
   - Do not use Kbd as a button; use Button for clickable actions.
   - Screen readers treat Kbd as text; add context such as "press" when needed.
 keywords:
-  - 键盘按键
-  - 快捷键
   - kbd
   - key
   - shortcut
@@ -86,7 +84,7 @@ Keyboard and assistive-technology notes are generated from this fragment's front
 
 **Keyboard**
 
-- **不可聚焦**: The key label itself is not in the tab order.
+- **Not focusable**: The key label itself is not in the tab order.
 
 **Notes**
 

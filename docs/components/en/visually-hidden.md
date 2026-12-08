@@ -18,7 +18,7 @@ examples:
 propDefaults: {}
 a11y:
   keyboard:
-    - keys: 不改变顺序
+    - keys: Does not change order
       description: Focusable elements inside remain in the tab order.
   notes:
     - Hidden only from sight; focusable children remain in the focus order.
@@ -38,8 +38,6 @@ notes:
   - Use a different utility when content should be visually hidden but keep layout space.
   - Do not put essential guidance only in VisuallyHidden; sighted users need to understand the UI too.
 keywords:
-  - 视觉隐藏
-  - 读屏器
   - sr only
   - visually hidden
   - accessible name

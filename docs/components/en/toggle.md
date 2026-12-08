@@ -52,8 +52,6 @@ notes:
   - The pressed state needs visual feedback, not just screen-reader semantics.
   - Use ToggleGroup for several related toggles instead of scattered Toggle controls.
 keywords:
-  - 切换按钮
-  - 按下
   - toggle
   - pressed
   - stateful button

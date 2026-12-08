@@ -54,9 +54,9 @@ examples:
 propDefaults: {}
 a11y:
   keyboard:
-    - keys: 上下文菜单键
+    - keys: Context menu key
       description: Open the menu at the focused element.
-    - keys: 方向键
+    - keys: Arrow keys
       description: Move between menu items.
     - keys: Escape
       description: Close the menu and return focus to the trigger.
@@ -94,9 +94,6 @@ notes:
   - Provide a keyboard path to open the menu, usually the context-menu key or an application shortcut.
   - Use DropdownMenu for button-triggered menus and Dialog for modal content.
 keywords:
-  - 上下文菜单
-  - 右键
-  - 菜单
   - context menu
   - right click
   - command

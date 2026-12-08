@@ -22,7 +22,7 @@ examples:
 propDefaults: {}
 a11y:
   keyboard:
-    - keys: 原生选择
+    - keys: Native select
       descriptionZh: 使用浏览器的 select 键盘行为。
   notes:
     - 保留原生 select 语义；标签通过 Field 或 aria-label 提供。
@@ -54,10 +54,6 @@ notes:
 keywords:
   - 原生选择器
   - 下拉
-  - select
-  - native
-  - option
-  - form
 ---
 
 ## Overview

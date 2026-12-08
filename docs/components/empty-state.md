@@ -60,9 +60,6 @@ keywords:
   - 空状态
   - 无结果
   - 占位
-  - empty state
-  - no results
-  - placeholder
 ---
 
 ## Overview

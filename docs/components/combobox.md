@@ -31,7 +31,7 @@ examples:
 propDefaults: {}
 a11y:
   keyboard:
-    - keys: 方向键
+    - keys: Arrow keys
       descriptionZh: 在过滤后的选项中移动。
     - keys: Enter
       descriptionZh: 选择当前选项。
@@ -71,10 +71,6 @@ keywords:
   - 组合框
   - 搜索选择
   - 过滤
-  - combobox
-  - autocomplete
-  - filter
-  - typeahead
 propsZh:
   inputValue: 受控的查询文本。
   defaultInputValue: 非受控用法下的初始查询文本。

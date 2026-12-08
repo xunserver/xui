@@ -70,9 +70,6 @@ keywords:
   - 面包屑
   - 路径
   - 层级
-  - breadcrumb
-  - navigation
-  - current page
 ---
 
 ## Overview

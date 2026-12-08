@@ -21,7 +21,7 @@ examples:
 propDefaults: {}
 a11y:
   keyboard:
-    - keys: 原生选择
+    - keys: Native select
       description: Use the browser select keyboard behavior.
   notes:
     - Keep native select semantics; provide a label through Field or aria-label.
@@ -50,8 +50,6 @@ notes:
   - Do not use native select to imitate complex interactions; multiple selection is not in the current contract.
   - Associate a label through Field or aria-label.
 keywords:
-  - 原生选择器
-  - 下拉
   - select
   - native
   - option
@@ -102,7 +100,7 @@ Keyboard and assistive-technology notes are generated from this fragment's front
 
 **Keyboard**
 
-- **原生选择**: Use the browser select keyboard behavior.
+- **Native select**: Use the browser select keyboard behavior.
 
 **Notes**
 

@@ -31,7 +31,7 @@ propDefaults:
   viewportPadding: "8"
 a11y:
   keyboard:
-    - keys: 聚焦
+    - keys: Focus
       description: Show the tooltip when the trigger receives focus.
     - keys: Escape
       description: Dismiss the tooltip.
@@ -60,9 +60,6 @@ notes:
   - The trigger must be focusable for keyboard users to receive the Tooltip.
   - Escape should dismiss the Tooltip so it does not cover content.
 keywords:
-  - 文字提示
-  - 提示
-  - 悬停
   - tooltip
   - hint
   - hover

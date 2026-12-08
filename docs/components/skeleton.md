@@ -20,7 +20,7 @@ propDefaults:
   shape: text
 a11y:
   keyboard:
-    - keys: 不可聚焦
+    - keys: Not focusable
       descriptionZh: 骨架屏从辅助技术中隐藏。
   notes:
     - Skeleton 本身 aria-hidden；加载状态需要单独的文本或 Spinner 播报。
@@ -49,9 +49,6 @@ notes:
 keywords:
   - 骨架屏
   - 加载占位
-  - skeleton
-  - loading
-  - placeholder
 ---
 
 ## Overview

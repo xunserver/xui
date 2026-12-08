@@ -55,9 +55,6 @@ notes:
   - Empty states are not marketing space; keep the copy short and direct.
   - Only offer actions that can actually resolve the state.
 keywords:
-  - 空状态
-  - 无结果
-  - 占位
   - empty state
   - no results
   - placeholder

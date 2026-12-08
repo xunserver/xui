@@ -60,9 +60,6 @@ keywords:
   - 折叠面板
   - 展开
   - 收起
-  - collapsible
-  - disclosure
-  - toggle region
 propsZh:
   open: 受控的展开状态。
   defaultOpen: 非受控用法下的初始展开状态。
@@ -70,12 +67,10 @@ propsZh:
   keepMounted: 关闭时仍保持内容挂载，保留内部状态。
 ---
 
-## Overview
-
+## 概述
 Collapsible 管理一个触发器与一块内容之间的单项展开/收起关系。关闭时可以用 `keepMounted` 保留内容及其内部状态。
 
-## Usage
-
+## 用法
 内容默认收起、但用户需要时能原地展开时使用；多个面板成组时用 Accordion。
 
 ```tsx
@@ -87,10 +82,9 @@ import { Collapsible } from '@xui/react'
 </Collapsible.Root>
 ```
 
-Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/collapsible` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+服务端安全（Server-safe）： 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/collapsible` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
-## Props
-
+## 属性
 ### `Collapsible.Root`
 
 属性类型：`CollapsibleRootProps`。渲染为 `<div>`。
@@ -139,8 +133,7 @@ Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/coll
 
 同时接受原生 `<div>` 属性：`id`、`className`、`style`、`role`、`onClick`、`children`。
 
-## Accessibility
-
+## 无障碍
 Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
 
 **键盘**
@@ -151,8 +144,7 @@ Keyboard and assistive-technology notes are generated from this fragment's front
 
 - 触发器通过 aria-expanded 和 aria-controls 与区域关联。
 
-## Theming
-
+## 主题定制
 Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
 
 **类名**
@@ -170,8 +162,7 @@ _None._
 
 - `--collapsible-trigger-hover-bg`
 
-## Examples
-
+## 示例
 ### 基础用法
 
 用一个触发器展开或收起一段内容。
@@ -196,8 +187,7 @@ export default function CollapsibleBasic() {
 }
 ```
 
-## Related
-
+## 相关组件
 Related components are listed on the component page.
 
 - [手风琴](./accordion.md) — 可单项或多项展开的折叠列表，用于收纳同级内容。

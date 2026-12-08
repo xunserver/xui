@@ -30,7 +30,7 @@ examples:
 propDefaults: {}
 a11y:
   keyboard:
-    - keys: 方向键
+    - keys: Arrow keys
       description: Move the roving focus between toolbar actions.
     - keys: Home / End
       description: Jump to the first or last action.
@@ -60,9 +60,6 @@ notes:
   - Use ButtonGroup for joined layout without roving focus.
   - Keep disabled items out of the focus order and explain why they are unavailable.
 keywords:
-  - 工具栏
-  - 操作组
-  - 漫游焦点
   - toolbar
   - roving focus
   - actions
@@ -144,7 +141,7 @@ Keyboard and assistive-technology notes are generated from this fragment's front
 
 **Keyboard**
 
-- **方向键**: Move the roving focus between toolbar actions.
+- **Arrow keys**: Move the roving focus between toolbar actions.
 - **Home / End**: Jump to the first or last action.
 
 **Notes**

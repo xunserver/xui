@@ -21,7 +21,7 @@ propDefaults:
   decorative: "false"
 a11y:
   keyboard:
-    - keys: 不可聚焦
+    - keys: Not focusable
       descriptionZh: 分隔线本身不进入 Tab 顺序。
   notes:
     - 装饰性分隔线应设置 decorative，避免无意义的语义输出。
@@ -52,20 +52,15 @@ notes:
 keywords:
   - 分割线
   - 分隔
-  - separator
-  - divider
-  - rule
 propsZh:
   orientation: 分隔线的方向：水平或垂直。
   decorative: 为 true 时从辅助技术中隐藏该分隔线。
 ---
 
-## Overview
-
+## 概述
 Separator 用水平或垂直分隔线划分内容区域。纯装饰分隔线应设置 `decorative`，避免读屏器读出无意义的分隔符。
 
-## Usage
-
+## 用法
 需要表达内容分隔时使用；不要用分隔线模拟表格边框。
 
 ```tsx
@@ -74,10 +69,9 @@ import { Separator } from '@xui/react'
 <Separator />
 ```
 
-Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/separator` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+服务端安全（Server-safe）： 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/separator` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
-## Props
-
+## 属性
 ### `Separator`
 
 属性类型：`SeparatorProps`。渲染为 `<hr>`。
@@ -87,20 +81,18 @@ Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/sepa
 | `orientation` | 分隔线的方向：水平或垂直。 | `'horizontal' \| 'vertical'` | `horizontal` |
 | `decorative` | 为 true 时从辅助技术中隐藏该分隔线。 | `boolean` | `false` |
 
-## Accessibility
-
+## 无障碍
 Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
 
 **键盘**
 
-- **不可聚焦**：分隔线本身不进入 Tab 顺序。
+- **Not focusable**：分隔线本身不进入 Tab 顺序。
 
 **语义说明**
 
 - 装饰性分隔线应设置 decorative，避免无意义的语义输出。
 
-## Theming
-
+## 主题定制
 Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
 
 **类名**
@@ -117,8 +109,7 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 
 - `--separator-color`
 
-## Examples
-
+## 示例
 ### 基础用法
 
 用水平与垂直分隔线划分内容区域。
@@ -140,8 +131,7 @@ export default function SeparatorBasic() {
 }
 ```
 
-## Related
-
+## 相关组件
 Related components are listed on the component page.
 
 - [头像](./avatar.md) — 用户头像，支持首字母回退、三种尺寸和两种形状。

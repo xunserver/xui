@@ -59,13 +59,13 @@ propDefaults:
   viewportPadding: "8"
 a11y:
   keyboard:
-    - keys: 方向键
+    - keys: Arrow keys
       descriptionZh: 在菜单项之间移动。
     - keys: Enter
       descriptionZh: 执行当前菜单项。
     - keys: Escape
       descriptionZh: 关闭菜单并把焦点还给触发器。
-    - keys: 字符键
+    - keys: Character keys
       descriptionZh: 按文本预输入跳转到匹配项。
   notes:
     - 菜单使用 menu/menuitem 语义；子菜单与父项保持关联。
@@ -105,9 +105,6 @@ keywords:
   - 下拉菜单
   - 菜单
   - 命令
-  - dropdown menu
-  - submenu
-  - checkbox item
 propsZh:
   open: 受控的展开状态。
   defaultOpen: 非受控用法下的初始展开状态。
@@ -115,12 +112,10 @@ propsZh:
   closeOnSelect: 选择菜单项后是否关闭菜单。
 ---
 
-## Overview
-
+## 概述
 DropdownMenu 由按钮触发，提供完整的菜单键盘模型，并支持复选、单选和嵌套子菜单。菜单项不是链接。
 
-## Usage
-
+## 用法
 需要把一组命令收进按钮菜单时使用；需要导航时通过 `render` 组合链接组件。
 
 ```tsx
@@ -132,10 +127,9 @@ import { DropdownMenu } from '@xui/react'
 </DropdownMenu.Root>
 ```
 
-Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/dropdown-menu` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+服务端安全（Server-safe）： 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/dropdown-menu` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
-## Props
-
+## 属性
 ### `DropdownMenu.Root`
 
 属性类型：`DropdownMenuRootProps`。渲染为 `<div>`。
@@ -312,23 +306,21 @@ Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/drop
 
 同时接受原生 `<div>` 属性：`id`、`className`、`style`、`role`、`onClick`、`children`。
 
-## Accessibility
-
+## 无障碍
 Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
 
 **键盘**
 
-- **方向键**：在菜单项之间移动。
+- **Arrow keys**：在菜单项之间移动。
 - **Enter**：执行当前菜单项。
 - **Escape**：关闭菜单并把焦点还给触发器。
-- **字符键**：按文本预输入跳转到匹配项。
+- **Character keys**：按文本预输入跳转到匹配项。
 
 **语义说明**
 
 - 菜单使用 menu/menuitem 语义；子菜单与父项保持关联。
 
-## Theming
-
+## 主题定制
 Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
 
 **类名**
@@ -354,8 +346,7 @@ _None._
 - `--menu-border`
 - `--menu-item-highlight-bg`
 
-## Examples
-
+## 示例
 ### 基础用法
 
 由按钮打开菜单，并执行一条命令。
@@ -395,8 +386,7 @@ export default function DropdownMenuBasic() {
 }
 ```
 
-## Related
-
+## 相关组件
 Related components are listed on the component page.
 
 - [上下文菜单](./context-menu.md) — 由右键或上下文菜单键在指针位置打开的菜单。

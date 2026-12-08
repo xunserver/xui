@@ -68,20 +68,14 @@ keywords:
   - 警告提示
   - 提示
   - 状态
-  - alert
-  - banner
-  - inline message
-  - tone
 propsZh:
   tone: 语义语气：信息、成功、警告、危险或中性。
 ---
 
-## Overview
-
+## 概述
 Alert 是页面内的状态提示，支持信息、成功、警告、危险和中性五种语气，并可附带一个操作。它不会自动消失，也不会打断当前任务。
 
-## Usage
-
+## 用法
 在表单、设置或数据区域旁持续展示说明或风险时使用 Alert；短暂反馈交给 Toast。
 
 ```tsx
@@ -93,10 +87,9 @@ import { Alert } from '@xui/react'
 </Alert.Root>
 ```
 
-Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/alert` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+服务端安全（Server-safe）： 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/alert` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
-## Props
-
+## 属性
 ### `Alert.Root`
 
 属性类型：`AlertRootProps`。渲染为 `<div>`。
@@ -152,8 +145,7 @@ Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/aler
 | `onClick` | 点击事件处理器。 |
 | `children` | 元素子内容。 |
 
-## Accessibility
-
+## 无障碍
 Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
 
 **键盘**
@@ -164,8 +156,7 @@ Keyboard and assistive-technology notes are generated from this fragment's front
 
 - 紧急提示应使用合适的 live region 语义；普通说明不要抢占读屏器焦点。
 
-## Theming
-
+## 主题定制
 Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
 
 **类名**
@@ -186,8 +177,7 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 - `--alert-dialog-bg`
 - `--alert-dialog-border`
 
-## Examples
-
+## 示例
 ### 基础用法
 
 在页面内展示一条带标题和说明的状态提示。
@@ -235,8 +225,7 @@ export default function AlertTones() {
 }
 ```
 
-## Related
-
+## 相关组件
 Related components are listed on the component page.
 
 - [进度条](./progress.md) — 确定或不确定的进度指示器。

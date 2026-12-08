@@ -28,7 +28,7 @@ examples:
 propDefaults: {}
 a11y:
   keyboard:
-    - keys: 方向键
+    - keys: Arrow keys
       descriptionZh: 调整聚焦手柄对应的面板尺寸。
     - keys: Home / End
       descriptionZh: 把面板尺寸移到最小或最大。
@@ -62,10 +62,6 @@ keywords:
   - 可调整布局
   - 分栏
   - 拖拽
-  - resizable
-  - split
-  - pane
-  - layout
 propsZh:
   initialLayout: 非受控分栏布局的初始面板尺寸。
   initialSize: 面板的初始尺寸。

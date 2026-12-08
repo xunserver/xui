@@ -44,9 +44,6 @@ notes:
   - Use ToggleGroup for pressed state and DropdownMenu for menus.
   - Keep hierarchy clear; do not make every button primary just because they are joined.
 keywords:
-  - 按钮组
-  - 分组
-  - 工具栏
   - button group
   - segmented
   - actions

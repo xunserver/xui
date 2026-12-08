@@ -180,6 +180,28 @@ describe('docs frontmatter', () => {
     }
   })
 
+  it('keeps keyboard keys language-neutral in both locales', () => {
+    for (const fragment of [...fragments, ...englishFragments]) {
+      for (const entry of fragment.frontmatter?.a11y?.keyboard ?? []) {
+        const keys = typeof entry === 'string' ? entry : entry?.keys
+        expect(keys, `${fragment.relative} keyboard keys`).not.toMatch(/[一-鿿]/)
+      }
+    }
+  })
+
+  it('keeps Chinese keywords Chinese-only and English keywords English-only', () => {
+    for (const fragment of fragments) {
+      for (const keyword of fragment.frontmatter?.keywords ?? []) {
+        expect(keyword, `${fragment.relative} keyword`).toMatch(/[一-鿿]/)
+      }
+    }
+    for (const fragment of englishFragments) {
+      for (const keyword of fragment.frontmatter?.keywords ?? []) {
+        expect(keyword, `${fragment.relative} keyword`).not.toMatch(/[一-鿿]/)
+      }
+    }
+  })
+
   it('resolves every related link to a fragment', () => {
     for (const fragment of fragments) {
       for (const related of fragment.frontmatter?.related ?? []) {

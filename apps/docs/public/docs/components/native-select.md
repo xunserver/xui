@@ -22,7 +22,7 @@ examples:
 propDefaults: {}
 a11y:
   keyboard:
-    - keys: 原生选择
+    - keys: Native select
       descriptionZh: 使用浏览器的 select 键盘行为。
   notes:
     - 保留原生 select 语义；标签通过 Field 或 aria-label 提供。
@@ -54,18 +54,12 @@ notes:
 keywords:
   - 原生选择器
   - 下拉
-  - select
-  - native
-  - option
-  - form
 ---
 
-## Overview
-
+## 概述
 NativeSelect 是采用 XUI 外观的原生 `select`，保留平台选择器、表单提交和自动填充行为。
 
-## Usage
-
+## 用法
 需要原生平台行为或移动端选择器时使用；需要自定义选项渲染或搜索过滤时用 Select 或 Combobox。
 
 ```tsx
@@ -76,10 +70,9 @@ import { NativeSelect } from '@xui/react'
 </NativeSelect>
 ```
 
-Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/native-select` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+服务端安全（Server-safe）： 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/native-select` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
-## Props
-
+## 属性
 ### `NativeSelect`
 
 属性类型：`NativeSelectProps`。渲染为 `<select>`。
@@ -100,20 +93,18 @@ Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/nati
 | `form` | 关联的表单 id。 |
 | `children` | 元素子内容。 |
 
-## Accessibility
-
+## 无障碍
 Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
 
 **键盘**
 
-- **原生选择**：使用浏览器的 select 键盘行为。
+- **Native select**：使用浏览器的 select 键盘行为。
 
 **语义说明**
 
 - 保留原生 select 语义；标签通过 Field 或 aria-label 提供。
 
-## Theming
-
+## 主题定制
 Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
 
 **类名**
@@ -131,8 +122,7 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 - `--native-select-border`
 - `--native-select-fg`
 
-## Examples
-
+## 示例
 ### 基础用法
 
 使用原生 select 语义展示一组固定选项。
@@ -186,8 +176,7 @@ export default function NativeSelectStates() {
 }
 ```
 
-## Related
-
+## 相关组件
 Related components are listed on the component page.
 
 - [表单域](./field.md) — 组合标签、控件、描述和错误信息，并共享 id 与 ARIA 属性。

@@ -65,18 +65,12 @@ keywords:
   - 输入框组
   - 前后缀
   - 附加操作
-  - input group
-  - prefix
-  - suffix
-  - addon
 ---
 
-## Overview
-
+## 概述
 InputGroup 在输入框前后组合前缀、后缀、单位或附加操作，让它们形成一个视觉整体。它只负责组合，不持有值，也不改变原生输入 API。
 
-## Usage
-
+## 用法
 需要前后缀或附加按钮时使用；标签和说明仍由 Field 提供。
 
 ```tsx
@@ -89,10 +83,9 @@ import { Input, InputGroup } from '@xui/react'
 </InputGroup.Root>
 ```
 
-Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/input-group` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+服务端安全（Server-safe）： 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/input-group` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
-## Props
-
+## 属性
 ### `InputGroup.Root`
 
 属性类型：`InputGroupRootProps`。渲染为 `<div>`。
@@ -172,8 +165,7 @@ Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/inpu
 | `onClick` | 点击事件处理器。 |
 | `children` | 元素子内容。 |
 
-## Accessibility
-
+## 无障碍
 Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
 
 **键盘**
@@ -184,8 +176,7 @@ Keyboard and assistive-technology notes are generated from this fragment's front
 
 - 前后缀只是视觉辅助；标签和说明仍通过 Field 关联到输入框。
 
-## Theming
-
+## 主题定制
 Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
 
 **类名**
@@ -205,8 +196,7 @@ _None._
 - `--input-group-bg`
 - `--input-group-border`
 
-## Examples
-
+## 示例
 ### 基础用法
 
 在输入框前后组合文本前缀与附加操作。
@@ -229,8 +219,7 @@ export default function InputGroupBasic() {
 }
 ```
 
-## Related
-
+## 相关组件
 Related components are listed on the component page.
 
 - [表单域](./field.md) — 组合标签、控件、描述和错误信息，并共享 id 与 ARIA 属性。

@@ -28,7 +28,7 @@ examples:
 propDefaults: {}
 a11y:
   keyboard:
-    - keys: 方向键
+    - keys: Arrow keys
       descriptionZh: 调整聚焦手柄对应的面板尺寸。
     - keys: Home / End
       descriptionZh: 把面板尺寸移到最小或最大。
@@ -62,10 +62,6 @@ keywords:
   - 可调整布局
   - 分栏
   - 拖拽
-  - resizable
-  - split
-  - pane
-  - layout
 propsZh:
   initialLayout: 非受控分栏布局的初始面板尺寸。
   initialSize: 面板的初始尺寸。
@@ -73,12 +69,10 @@ propsZh:
   onLayoutCommit: 一次调整尺寸交互结束时调用一次。
 ---
 
-## Overview
-
+## 概述
 Resizable 提供可拖拽调整尺寸的分栏布局，尺寸必须带明确单位（`%`、`px` 或 `rem`）。它支持嵌套分栏，布局持久化属于应用。
 
-## Usage
-
+## 用法
 需要用户调整面板尺寸时使用；固定布局交给 Tailwind。
 
 ```tsx
@@ -91,10 +85,9 @@ import { Resizable } from '@xui/react'
 </Resizable.Root>
 ```
 
-Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/resizable` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+服务端安全（Server-safe）： 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/resizable` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
-## Props
-
+## 属性
 ### `Resizable.Root`
 
 属性类型：`ResizableRootProps`。渲染为 `<div>`。
@@ -135,21 +128,19 @@ Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/resi
 
 同时接受原生 `<div>` 属性：`id`、`className`、`style`、`role`、`onClick`、`children`。
 
-## Accessibility
-
+## 无障碍
 Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
 
 **键盘**
 
-- **方向键**：调整聚焦手柄对应的面板尺寸。
+- **Arrow keys**：调整聚焦手柄对应的面板尺寸。
 - **Home / End**：把面板尺寸移到最小或最大。
 
 **语义说明**
 
 - 调整手柄使用 separator 语义并暴露 aria-valuenow/min/max；键盘必须可调整。
 
-## Theming
-
+## 主题定制
 Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
 
 **类名**
@@ -168,8 +159,7 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 - `--resizable-handle-active-bg`
 - `--resizable-handle-bg`
 
-## Examples
-
+## 示例
 ### 基础用法
 
 两个可拖拽调整尺寸的面板，使用明确单位。
@@ -226,8 +216,7 @@ export default function ResizableNested() {
 }
 ```
 
-## Related
-
+## 相关组件
 Related components are listed on the component page.
 
 - [面板](./panel.md) — 带可选页眉和可滚动主体的高密度表面容器。

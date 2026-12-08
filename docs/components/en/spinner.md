@@ -19,7 +19,7 @@ propDefaults:
   size: md
 a11y:
   keyboard:
-    - keys: 不可聚焦
+    - keys: Not focusable
       description: The spinner itself is not in the tab order.
   notes:
     - Spinner announces status through label; do not leave it as the only unlabeled loading signal.
@@ -46,8 +46,6 @@ notes:
   - Use Progress when the completion ratio is known.
   - Avoid many simultaneous spinners; express one overall loading state.
 keywords:
-  - 加载指示器
-  - 加载
   - spinner
   - loading
   - busy

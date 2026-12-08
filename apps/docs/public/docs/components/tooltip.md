@@ -32,7 +32,7 @@ propDefaults:
   viewportPadding: "8"
 a11y:
   keyboard:
-    - keys: 聚焦
+    - keys: Focus
       descriptionZh: 触发器获得焦点时显示提示。
     - keys: Escape
       descriptionZh: 关闭提示。
@@ -65,9 +65,6 @@ keywords:
   - 文字提示
   - 提示
   - 悬停
-  - tooltip
-  - hint
-  - hover
 propsZh:
   delay: 浮层打开前的延迟时间。
   skipDelay: 后续浮层跳过打开延迟。
@@ -78,12 +75,10 @@ propsZh:
   viewportPadding: 提示与视口边缘保持的最小距离。
 ---
 
-## Overview
-
+## 概述
 Tooltip 在悬停或聚焦时显示非交互式简短提示，通过 `aria-describedby` 与触发器关联。它不承载按钮或输入。
 
-## Usage
-
+## 用法
 需要解释图标或补充短说明时使用；需要交互内容时用 Popover。
 
 ```tsx
@@ -95,10 +90,9 @@ import { Tooltip } from '@xui/react'
 </Tooltip.Root>
 ```
 
-Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/tooltip` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+服务端安全（Server-safe）： 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/tooltip` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
-## Props
-
+## 属性
 ### `Tooltip.Provider`
 
 属性类型：`TooltipProviderProps`。渲染为 `<div>`。
@@ -146,21 +140,19 @@ Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/tool
 
 同时接受原生 `<div>` 属性：`id`、`className`、`style`、`role`、`onClick`、`children`。
 
-## Accessibility
-
+## 无障碍
 Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
 
 **键盘**
 
-- **聚焦**：触发器获得焦点时显示提示。
+- **Focus**：触发器获得焦点时显示提示。
 - **Escape**：关闭提示。
 
 **语义说明**
 
 - 提示通过 aria-describedby 关联触发器；内容不可交互。
 
-## Theming
-
+## 主题定制
 Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
 
 **类名**
@@ -177,8 +169,7 @@ _None._
 - `--tooltip-border`
 - `--tooltip-fg`
 
-## Examples
-
+## 示例
 ### 基础用法
 
 在悬停或聚焦触发器时显示简短提示。
@@ -200,8 +191,7 @@ export default function TooltipBasic() {
 }
 ```
 
-## Related
-
+## 相关组件
 Related components are listed on the component page.
 
 - [上下文菜单](./context-menu.md) — 由右键或上下文菜单键在指针位置打开的菜单。

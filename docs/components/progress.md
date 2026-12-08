@@ -20,7 +20,7 @@ propDefaults:
   max: "100"
 a11y:
   keyboard:
-    - keys: 不可聚焦
+    - keys: Not focusable
       descriptionZh: 进度条本身不进入 Tab 顺序。
   notes:
     - 使用 progressbar 语义，并提供 label 与当前值；不确定状态不要伪造百分比。
@@ -51,9 +51,6 @@ keywords:
   - 进度条
   - 加载
   - 进度
-  - progress
-  - loading
-  - determinate
 propsZh:
   value: 当前进度值；省略时表示不确定进度。
   max: 进度最大值。

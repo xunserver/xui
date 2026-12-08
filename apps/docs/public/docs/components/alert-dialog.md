@@ -86,9 +86,6 @@ keywords:
   - 警告对话框
   - 确认
   - 删除
-  - alert dialog
-  - confirm
-  - destructive
 propsZh:
   open: 受控的打开状态。
   defaultOpen: 非受控用法下的初始打开状态。
@@ -97,12 +94,10 @@ propsZh:
   render: 用指定元素渲染触发器或操作按钮，例如路由链接或自定义按钮。
 ---
 
-## Overview
-
+## 概述
 AlertDialog 强制用户在确认与取消之间做出选择。它用于删除、覆盖等不可逆操作，不用于普通编辑。
 
-## Usage
-
+## 用法
 危险操作前用 AlertDialog 要求明确确认。Action 的文案应直接说明后果。
 
 ```tsx
@@ -114,10 +109,9 @@ import { AlertDialog } from '@xui/react'
 </AlertDialog.Root>
 ```
 
-Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/alert-dialog` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+服务端安全（Server-safe）： 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/alert-dialog` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
-## Props
-
+## 属性
 ### `AlertDialog.Root`
 
 属性类型：`AlertDialogRootProps`。渲染为 `<div>`。
@@ -248,8 +242,7 @@ Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/aler
 
 同时接受原生 `<button>` 属性：`type`、`name`、`value`、`disabled`、`form`、`onClick`、`onFocus`、`onBlur`、`className`、`children`。
 
-## Accessibility
-
+## 无障碍
 Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
 
 **键盘**
@@ -261,8 +254,7 @@ Keyboard and assistive-technology notes are generated from this fragment's front
 
 - 标题和描述必须说明操作后果；焦点限制在确认框内。
 
-## Theming
-
+## 主题定制
 Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
 
 **类名**
@@ -286,8 +278,7 @@ _None._
 - `--alert-dialog-bg`
 - `--alert-dialog-border`
 
-## Examples
-
+## 示例
 ### 基础用法
 
 删除操作前要求用户明确确认或取消。
@@ -319,8 +310,7 @@ export default function AlertDialogBasic() {
 }
 ```
 
-## Related
-
+## 相关组件
 Related components are listed on the component page.
 
 - [对话框](./dialog.md) — 带焦点陷阱和必需标题语义的模态对话框。

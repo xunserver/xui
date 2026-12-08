@@ -56,18 +56,12 @@ keywords:
   - 面板
   - 容器
   - 滚动
-  - panel
-  - surface
-  - layout
-  - desktop
 ---
 
-## Overview
-
+## 概述
 Panel 是桌面布局中的高密度表面，可带页眉，主体区域独立滚动。它是常驻容器，不是模态。
 
-## Usage
-
+## 用法
 需要把复杂内容分块并让主体滚动时使用；需要滑入面板时用 Drawer。
 
 ```tsx
@@ -79,10 +73,9 @@ import { Panel } from '@xui/react'
 </Panel.Root>
 ```
 
-Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/panel` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+服务端安全（Server-safe）： 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/panel` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
-## Props
-
+## 属性
 ### `Panel.Root`
 
 属性类型：`PanelRootProps`。渲染为 `<div>`。
@@ -134,8 +127,7 @@ Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/pane
 | `onClick` | 点击事件处理器。 |
 | `children` | 元素子内容。 |
 
-## Accessibility
-
+## 无障碍
 Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
 
 **键盘**
@@ -146,8 +138,7 @@ Keyboard and assistive-technology notes are generated from this fragment's front
 
 - 面板页眉应使用合适的标题层级；滚动区域要能被键盘访问。
 
-## Theming
-
+## 主题定制
 Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
 
 **类名**
@@ -166,8 +157,7 @@ _None._
 - `--panel-border`
 - `--panel-header-bg`
 
-## Examples
-
+## 示例
 ### 基础用法
 
 带页眉和可滚动主体的高密度面板。
@@ -189,8 +179,7 @@ export default function PanelBasic() {
 }
 ```
 
-## Related
-
+## 相关组件
 Related components are listed on the component page.
 
 - [可调整布局](./resizable.md) — 使用明确百分比或像素面板尺寸的分栏布局。

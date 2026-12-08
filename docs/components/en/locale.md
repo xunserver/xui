@@ -20,7 +20,7 @@ typeShapes:
 propDefaults: {}
 a11y:
   keyboard:
-    - keys: 不可聚焦
+    - keys: Not focusable
       description: LocaleProvider adds no focusable element.
   notes:
     - LocaleProvider does not change the document language; html lang still controls the page.
@@ -40,8 +40,6 @@ notes:
   - The default locale is en; components use it when no provider is present.
   - Use a valid BCP 47 tag, not a display name.
 keywords:
-  - 语言环境
-  - 本地化
   - locale
   - bcp 47
   - provider

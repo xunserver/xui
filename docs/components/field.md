@@ -68,10 +68,6 @@ keywords:
   - 标签
   - 错误
   - 字段
-  - field
-  - label
-  - validation
-  - aria
 propsZh:
   controlId: 与此表单域部件关联的控件 id，由 Field 自动生成并传递。
   hasDescription: 告知客户端组合逻辑存在描述子元素。

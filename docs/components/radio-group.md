@@ -25,7 +25,7 @@ examples:
 propDefaults: {}
 a11y:
   keyboard:
-    - keys: 方向键
+    - keys: Arrow keys
       descriptionZh: 在组内移动并选择选项。
   notes:
     - 组使用 radiogroup 语义；每个 Radio 都有可访问名称。
@@ -63,9 +63,6 @@ keywords:
   - 单选组
   - 单选
   - 选项
-  - radio group
-  - radio
-  - choice
 propsZh:
   value: 受控的选中值。
   defaultValue: 非受控用法下的初始选中值。

@@ -56,9 +56,6 @@ keywords:
   - 页码
   - 上一页
   - 下一页
-  - pagination
-  - page
-  - ellipsis
 propsZh:
   page: 受控的当前页码。
   pageCount: 总页数。

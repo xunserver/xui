@@ -35,7 +35,7 @@ typeShapes:
 propDefaults: {}
 a11y:
   keyboard:
-    - keys: 方向键
+    - keys: Arrow keys
       description: Move by one day or one week.
     - keys: Home / End
       description: Move to the start or end of the week.
@@ -69,9 +69,6 @@ notes:
   - Use DatePicker when an input and popover are needed; Calendar is the inline grid.
   - When the month is controlled, handle onMonthChange so paging stays in sync.
 keywords:
-  - 日历
-  - 日期
-  - 月历
   - calendar
   - date grid
   - month

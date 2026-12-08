@@ -31,7 +31,7 @@ examples:
 propDefaults: {}
 a11y:
   keyboard:
-    - keys: 方向键
+    - keys: Arrow keys
       descriptionZh: 在过滤后的选项中移动。
     - keys: Enter
       descriptionZh: 选择当前选项。
@@ -71,10 +71,6 @@ keywords:
   - 组合框
   - 搜索选择
   - 过滤
-  - combobox
-  - autocomplete
-  - filter
-  - typeahead
 propsZh:
   inputValue: 受控的查询文本。
   defaultInputValue: 非受控用法下的初始查询文本。
@@ -84,12 +80,10 @@ propsZh:
   onValueChange: 选中值变化时返回下一个值。
 ---
 
-## Overview
-
+## 概述
 Combobox 是可过滤的单选输入框。它把查询文本（`inputValue`）与选中值（`value`）分开管理，展开状态独立控制；异步搜索由应用负责。
 
-## Usage
-
+## 用法
 选项较多、需要先输入关键字过滤时使用；选项固定且较短时用 Select。
 
 ```tsx
@@ -101,10 +95,9 @@ import { Combobox } from '@xui/react'
 </Combobox.Root>
 ```
 
-Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/combobox` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+服务端安全（Server-safe）： 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/combobox` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
-## Props
-
+## 属性
 ### `Combobox.Root`
 
 属性类型：`ComboboxRootProps`。渲染为 `<div>`。
@@ -182,13 +175,12 @@ Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/comb
 
 同时接受原生 `<div>` 属性：`id`、`className`、`style`、`role`、`onClick`、`children`。
 
-## Accessibility
-
+## 无障碍
 Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
 
 **键盘**
 
-- **方向键**：在过滤后的选项中移动。
+- **Arrow keys**：在过滤后的选项中移动。
 - **Enter**：选择当前选项。
 - **Escape**：关闭选项列表并把焦点还给输入框。
 
@@ -196,8 +188,7 @@ Keyboard and assistive-technology notes are generated from this fragment's front
 
 - 输入框使用 combobox 语义，并通过 aria-activedescendant 指向当前选项。
 
-## Theming
-
+## 主题定制
 Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
 
 **类名**
@@ -218,8 +209,7 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 - `--combobox-content-bg`
 - `--combobox-content-border`
 
-## Examples
-
+## 示例
 ### 基础用法
 
 输入关键字过滤选项，再选择一个值。
@@ -282,8 +272,7 @@ export default function ComboboxControlled() {
 }
 ```
 
-## Related
-
+## 相关组件
 Related components are listed on the component page.
 
 - [表单域](./field.md) — 组合标签、控件、描述和错误信息，并共享 id 与 ARIA 属性。

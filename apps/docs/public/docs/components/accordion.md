@@ -42,7 +42,7 @@ a11y:
   keyboard:
     - keys: Enter / Space
       descriptionZh: 展开或收起当前面板。
-    - keys: 方向键
+    - keys: Arrow keys
       descriptionZh: 在面板标题之间移动焦点。
   notes:
     - 标题按钮通过 aria-expanded 暴露展开状态；面板与标题保持关联。
@@ -77,9 +77,6 @@ keywords:
   - 手风琴
   - 折叠
   - 展开
-  - accordion
-  - collapse
-  - disclosure
 propsZh:
   selectionMode: 单开或多开模式；单开时一次只展开一个面板。
   allowCollapse: 单开模式下是否允许再次点击已展开项，使所有面板收起。
@@ -88,12 +85,10 @@ propsZh:
   onValueChange: 展开项变化时返回下一个值。
 ---
 
-## Overview
-
+## 概述
 Accordion 把一组同级内容收进可展开的面板。单开模式一次只展开一个面板，多开模式允许同时展开多个；`selectionMode` 决定模式，单开模式下 `allowCollapse` 决定是否允许全部收起。
 
-## Usage
-
+## 用法
 需要把设置项、说明或分组内容收纳起来时，用标题承载摘要，让用户按需展开。
 
 ```tsx
@@ -107,10 +102,9 @@ import { Accordion } from '@xui/react'
 </Accordion.Root>
 ```
 
-Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/accordion` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+服务端安全（Server-safe）： 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/accordion` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
-## Props
-
+## 属性
 ### `Accordion.Root (single)`
 
 属性类型：`AccordionSingleRootProps`。渲染为 `<div>`。
@@ -209,21 +203,19 @@ Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/acco
 | `onClick` | 点击事件处理器。 |
 | `children` | 元素子内容。 |
 
-## Accessibility
-
+## 无障碍
 Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
 
 **键盘**
 
 - **Enter / Space**：展开或收起当前面板。
-- **方向键**：在面板标题之间移动焦点。
+- **Arrow keys**：在面板标题之间移动焦点。
 
 **语义说明**
 
 - 标题按钮通过 aria-expanded 暴露展开状态；面板与标题保持关联。
 
-## Theming
-
+## 主题定制
 Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
 
 **类名**
@@ -244,8 +236,7 @@ _None._
 - `--accordion-bg`
 - `--accordion-trigger-hover-bg`
 
-## Examples
-
+## 示例
 ### 基础用法
 
 单开手风琴：一次只展开一个面板，适合设置项或分组说明。
@@ -320,8 +311,7 @@ export default function AccordionMultiple() {
 }
 ```
 
-## Related
-
+## 相关组件
 Related components are listed on the component page.
 
 - [面包屑](./breadcrumb.md) — 以当前页面结尾的语义化链接路径。

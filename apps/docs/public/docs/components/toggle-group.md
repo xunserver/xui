@@ -28,7 +28,7 @@ examples:
 propDefaults: {}
 a11y:
   keyboard:
-    - keys: 方向键
+    - keys: Arrow keys
       descriptionZh: 在组内移动焦点。
     - keys: Enter / Space
       descriptionZh: 切换当前项的按下状态。
@@ -65,21 +65,16 @@ keywords:
   - 切换按钮组
   - 多选
   - 单选
-  - toggle group
-  - segmented
-  - pressed
 propsZh:
   value: 受控的按下项；单选时是一个值，多选时是值数组。
   defaultValue: 非受控用法下的初始按下项。
   onValueChange: 按下项变化时返回下一个值。
 ---
 
-## Overview
-
+## 概述
 ToggleGroup 把切换按钮组织成单选或多选，支持方向键移动和按下状态。它不管理面板内容。
 
-## Usage
-
+## 用法
 需要一组可保持按下状态的操作时使用；需要切换视图时用 Tabs。
 
 ```tsx
@@ -90,10 +85,9 @@ import { ToggleGroup } from '@xui/react'
 </ToggleGroup.Root>
 ```
 
-Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/toggle-group` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+服务端安全（Server-safe）： 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/toggle-group` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
-## Props
-
+## 属性
 ### `ToggleGroup.Root (single)`
 
 属性类型：`ToggleGroupSingleProps`。渲染为 `<div>`。
@@ -132,21 +126,19 @@ Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/togg
 
 同时接受原生 `<button>` 属性：`type`、`name`、`value`、`disabled`、`form`、`onClick`、`onFocus`、`onBlur`、`className`、`children`。
 
-## Accessibility
-
+## 无障碍
 Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
 
 **键盘**
 
-- **方向键**：在组内移动焦点。
+- **Arrow keys**：在组内移动焦点。
 - **Enter / Space**：切换当前项的按下状态。
 
 **语义说明**
 
 - 每个切换项使用 aria-pressed；组应有可访问名称。
 
-## Theming
-
+## 主题定制
 Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
 
 **类名**
@@ -166,8 +158,7 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 - `--toggle-border`
 - `--toggle-fg`
 
-## Examples
-
+## 示例
 ### 基础用法
 
 单选切换按钮组，一次只有一个按钮处于按下状态。
@@ -212,8 +203,7 @@ export default function ToggleGroupMultiple() {
 }
 ```
 
-## Related
-
+## 相关组件
 Related components are listed on the component page.
 
 - [按钮](./button.md) — 主要操作控件，提供五种变体和四种尺寸。

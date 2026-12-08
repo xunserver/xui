@@ -20,7 +20,7 @@ propDefaults:
   max: "100"
 a11y:
   keyboard:
-    - keys: 不可聚焦
+    - keys: Not focusable
       descriptionZh: 进度条本身不进入 Tab 顺序。
   notes:
     - 使用 progressbar 语义，并提供 label 与当前值；不确定状态不要伪造百分比。
@@ -51,21 +51,16 @@ keywords:
   - 进度条
   - 加载
   - 进度
-  - progress
-  - loading
-  - determinate
 propsZh:
   value: 当前进度值；省略时表示不确定进度。
   max: 进度最大值。
   label: 进度的可访问名称。
 ---
 
-## Overview
-
+## 概述
 Progress 展示确定或不确定的任务进度。省略 `value` 表示不确定进度，`label` 提供可访问名称。
 
-## Usage
-
+## 用法
 需要展示任务完成比例或活动状态时使用；不要把 Progress 当作评分或容量。
 
 ```tsx
@@ -74,10 +69,9 @@ import { Progress } from '@xui/react'
 <Progress value={60} max={100} label="Upload" />
 ```
 
-Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/progress` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+服务端安全（Server-safe）： 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/progress` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
-## Props
-
+## 属性
 ### `Progress`
 
 属性类型：`ProgressProps`。渲染为 `<progress>`。
@@ -90,20 +84,18 @@ Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/prog
 
 同时接受原生 `<progress>` 属性：`value`、`max`、`className`、`children`。
 
-## Accessibility
-
+## 无障碍
 Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
 
 **键盘**
 
-- **不可聚焦**：进度条本身不进入 Tab 顺序。
+- **Not focusable**：进度条本身不进入 Tab 顺序。
 
 **语义说明**
 
 - 使用 progressbar 语义，并提供 label 与当前值；不确定状态不要伪造百分比。
 
-## Theming
-
+## 主题定制
 Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
 
 **类名**
@@ -119,8 +111,7 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 - `--progress-bar`
 - `--progress-track`
 
-## Examples
-
+## 示例
 ### 基础用法
 
 展示确定进度和不确定进度。
@@ -140,8 +131,7 @@ export default function ProgressBasic() {
 }
 ```
 
-## Related
-
+## 相关组件
 Related components are listed on the component page.
 
 - [警告提示](./alert.md) — 内联状态提示，支持五种语气和可选操作。

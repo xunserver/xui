@@ -19,7 +19,7 @@ examples:
 propDefaults: {}
 a11y:
   keyboard:
-    - keys: 不改变顺序
+    - keys: Does not change order
       descriptionZh: 隐藏内容中的可聚焦元素仍进入 Tab 顺序。
   notes:
     - 只对辅助技术隐藏；可聚焦子元素仍会进入焦点顺序。
@@ -42,9 +42,6 @@ notes:
 keywords:
   - 视觉隐藏
   - 读屏器
-  - sr only
-  - visually hidden
-  - accessible name
 ---
 
 ## Overview

@@ -21,7 +21,7 @@ typeShapes:
 propDefaults: {}
 a11y:
   keyboard:
-    - keys: 不可聚焦
+    - keys: Not focusable
       descriptionZh: LocaleProvider 不添加可聚焦元素。
   notes:
     - LocaleProvider 不修改文档语言；整页语言仍由 html lang 决定。
@@ -44,10 +44,6 @@ notes:
 keywords:
   - 语言环境
   - 本地化
-  - locale
-  - bcp 47
-  - provider
-  - language
 propsZh:
   locale: 传给子树的 BCP 47 语言标签，例如 zh-CN 或 de-DE。
 ---

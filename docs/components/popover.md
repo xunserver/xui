@@ -68,9 +68,6 @@ keywords:
   - 气泡卡片
   - 浮层
   - 非模态
-  - popover
-  - floating
-  - anchored
 propsZh:
   open: 受控的打开状态。
   defaultOpen: 非受控用法下的初始打开状态。

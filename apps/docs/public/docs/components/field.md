@@ -68,10 +68,6 @@ keywords:
   - 标签
   - 错误
   - 字段
-  - field
-  - label
-  - validation
-  - aria
 propsZh:
   controlId: 与此表单域部件关联的控件 id，由 Field 自动生成并传递。
   hasDescription: 告知客户端组合逻辑存在描述子元素。
@@ -80,14 +76,12 @@ propsZh:
   required: 标记字段必填，并把原生 required 传给控件。
 ---
 
-## Overview
-
+## 概述
 Field 把标签、控件、描述和错误信息组合成一个可访问字段，负责生成并关联 `id`、`aria-describedby`、`aria-invalid` 和 `required`。它不持有值或校验状态。
 
 `invalid` 是应用传入的校验结果；`hasError` 告诉客户端存在 `Field.Error` 子元素，只有 `invalid` 为 true 时错误才渲染。`Field.Root required` 会传递原生 `required`。在服务端组件中，必须显式传入 `hasDescription` 和 `hasError`。
 
-## Usage
-
+## 用法
 组合表单控件时使用 Field；需要前后缀或附加操作时在 Field 内使用 InputGroup。
 
 ```tsx
@@ -100,10 +94,9 @@ import { Field, Input } from '@xui/react'
 </Field.Root>
 ```
 
-Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/field` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+服务端安全（Server-safe）： 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/field` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
-## Props
-
+## 属性
 ### `Field.Root`
 
 属性类型：`FieldRootProps`。渲染为 `<div>`。
@@ -168,8 +161,7 @@ Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/fiel
 | `onClick` | 点击事件处理器。 |
 | `children` | 元素子内容。 |
 
-## Accessibility
-
+## 无障碍
 Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
 
 **键盘**
@@ -180,8 +172,7 @@ Keyboard and assistive-technology notes are generated from this fragment's front
 
 - Field 负责 id、aria-describedby、aria-invalid 与 required 的关联；错误文本必须可被读到。
 
-## Theming
-
+## 主题定制
 Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
 
 **类名**
@@ -202,8 +193,7 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 
 _None._
 
-## Examples
-
+## 示例
 ### 基础用法
 
 组合标签、输入框和描述，自动关联 id 与 ARIA。
@@ -272,8 +262,7 @@ export default function FieldValidation() {
 }
 ```
 
-## Related
-
+## 相关组件
 Related components are listed on the component page.
 
 - [输入框](./input.md) — 采用 XUI 控件外观的原生文本输入框。

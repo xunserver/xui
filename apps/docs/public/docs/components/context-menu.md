@@ -55,9 +55,9 @@ examples:
 propDefaults: {}
 a11y:
   keyboard:
-    - keys: 上下文菜单键
+    - keys: Context menu key
       descriptionZh: 在焦点位置打开菜单。
-    - keys: 方向键
+    - keys: Arrow keys
       descriptionZh: 在菜单项之间移动。
     - keys: Escape
       descriptionZh: 关闭菜单并把焦点还给触发位置。
@@ -99,9 +99,6 @@ keywords:
   - 上下文菜单
   - 右键
   - 菜单
-  - context menu
-  - right click
-  - command
 propsZh:
   open: 受控的展开状态。
   defaultOpen: 非受控用法下的初始展开状态。
@@ -109,12 +106,10 @@ propsZh:
   onDismiss: 请求关闭时调用。
 ---
 
-## Overview
-
+## 概述
 ContextMenu 在指针位置打开一组与当前对象相关的命令，支持复选、单选和子菜单。它的位置由指针决定，不暴露定位属性。
 
-## Usage
-
+## 用法
 需要右键或上下文菜单键打开命令时使用；按钮触发的菜单用 DropdownMenu。
 
 ```tsx
@@ -126,10 +121,9 @@ import { ContextMenu } from '@xui/react'
 </ContextMenu.Root>
 ```
 
-Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/context-menu` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+服务端安全（Server-safe）： 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/context-menu` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
-## Props
-
+## 属性
 ### `ContextMenu.Root`
 
 属性类型：`ContextMenuRootProps`。渲染为 `<div>`。
@@ -299,22 +293,20 @@ Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/cont
 
 同时接受原生 `<div>` 属性：`id`、`className`、`style`、`role`、`onClick`、`children`。
 
-## Accessibility
-
+## 无障碍
 Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
 
 **键盘**
 
-- **上下文菜单键**：在焦点位置打开菜单。
-- **方向键**：在菜单项之间移动。
+- **Context menu key**：在焦点位置打开菜单。
+- **Arrow keys**：在菜单项之间移动。
 - **Escape**：关闭菜单并把焦点还给触发位置。
 
 **语义说明**
 
 - 菜单使用 menu/menuitem 语义；键盘必须能到达同一组命令。
 
-## Theming
-
+## 主题定制
 Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
 
 **类名**
@@ -340,8 +332,7 @@ _None._
 - `--menu-border`
 - `--menu-item-highlight-bg`
 
-## Examples
-
+## 示例
 ### 基础用法
 
 在目标区域右键打开菜单，并执行一条命令。
@@ -373,8 +364,7 @@ export default function ContextMenuBasic() {
 }
 ```
 
-## Related
-
+## 相关组件
 Related components are listed on the component page.
 
 - [对话框](./dialog.md) — 带焦点陷阱和必需标题语义的模态对话框。

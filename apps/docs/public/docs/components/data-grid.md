@@ -44,7 +44,7 @@ propDefaults:
   selectionMode: none
 a11y:
   keyboard:
-    - keys: 方向键
+    - keys: Arrow keys
       descriptionZh: 移动一个单元格。
     - keys: Home / End
       descriptionZh: 移动到当前行的第一个或最后一个单元格。
@@ -111,10 +111,6 @@ keywords:
   - 数据网格
   - 虚拟滚动
   - 大数据
-  - data grid
-  - virtualized
-  - realtime
-  - sorting
 propsZh:
   rows: 要渲染的数据行数组。
   columns: 列定义数组，描述表头、访问器、单元格渲染、宽度和对齐。
@@ -134,8 +130,7 @@ propsZh:
   getRowLabel: 返回一行的可访问标签。
 ---
 
-## Overview
-
+## 概述
 DataGrid 是独立的 beta 包，面向大型、需要虚拟化的数据集。它不是增强版 Table，也不在 `@xui/react` 中。它拥有自己的滚动视口，要求通过 `getRowId` 提供稳定行标识，并在 0.x 中使用固定行高。
 
 公开契约包括：
@@ -146,8 +141,7 @@ DataGrid 是独立的 beta 包，面向大型、需要虚拟化的数据集。�
 - `realtime` 接受应用自管的 store；XUI 只订阅，不拥有数据源。
 - `ref` 暴露 `DataGridHandle`，用于聚焦单元格、滚动、读写状态和调整列。
 
-## Usage
-
+## 用法
 最小用法需要提供 `rows`、`columns` 和 `getRowId`。
 
 ```tsx
@@ -174,10 +168,9 @@ const columns: DataGridColumn<Trade>[] = [
 />
 ```
 
-Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/data-grid` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+服务端安全（Server-safe）： 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/data-grid` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
-## Props
-
+## 属性
 ### `DataGrid`
 
 属性类型：`DataGridProps`。渲染为 `<div>`。
@@ -344,8 +337,7 @@ export interface DataGridScrollOptions {
 }
 ```
 
-## Accessibility
-
+## 无障碍
 Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
 
 **键盘**
@@ -359,8 +351,7 @@ Keyboard and assistive-technology notes are generated from this fragment's front
 
 - 行标识必须来自 getRowId；固定行高有助于保持虚拟滚动中的焦点稳定。
 
-## Theming
-
+## 主题定制
 Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
 
 **类名**
@@ -407,8 +398,7 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 - `--data-grid-row-bg`
 - `--data-grid-selected-bg`
 
-## Examples
-
+## 示例
 ### 基础用法
 
 最小虚拟化网格，使用 getRowId 提供稳定行标识。
@@ -696,8 +686,7 @@ export default function DataGridManualSorting() {
 }
 ```
 
-## Related
-
+## 相关组件
 Related components are listed on the component page.
 
 - [表格](./table.md) — 带标题、分区和行表头的语义化 HTML 表格。

@@ -452,6 +452,14 @@ describe('docs manifest', () => {
     expect(llmsEn).not.toContain('asChild')
   })
 
+  it('keeps keyboard key names language-neutral in the manifest', () => {
+    for (const component of manifest.components) {
+      for (const entry of component.a11y.keyboard) {
+        expect(entry.keys, `${component.slug} keyboard keys`).not.toMatch(/[一-鿿]/)
+      }
+    }
+  })
+
   it('publishes Chinese descriptions for every prop and example guidance', () => {
     for (const component of manifest.components) {
       for (const prop of component.props) {

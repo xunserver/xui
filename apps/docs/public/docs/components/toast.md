@@ -22,7 +22,7 @@ examples:
 propDefaults: {}
 a11y:
   keyboard:
-    - keys: 无焦点移动
+    - keys: No focus movement
       descriptionZh: 通知内容会被播报，但焦点不会自动进入通知。
   notes:
     - 不要把必须操作的控件只放在 Toast 中；焦点不会自动进入通知。
@@ -59,9 +59,6 @@ keywords:
   - 轻提示
   - 通知
   - 消息
-  - toast
-  - notification
-  - snackbar
 propsZh:
   duration: 通知在自动消失前保持可见的时长，单位为毫秒。
   max: 同时保留的通知数量上限；超出时移除最早的通知。
@@ -69,12 +66,10 @@ propsZh:
   container: 承载通知视口的元素；默认为 document.body。
 ---
 
-## Overview
-
+## 概述
 Toast 展示短暂通知。`Toast.Provider` 持有队列，`useToast` 负责添加通知，`Toast.Viewport` 决定通知出现的位置。
 
-## Usage
-
+## 用法
 在应用根部放置 Provider 和 Viewport，然后在事件处理器中调用 useToast。
 
 ```tsx
@@ -85,10 +80,9 @@ import { Toast, useToast } from '@xui/react'
 </Toast.Provider>
 ```
 
-Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/toast` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+服务端安全（Server-safe）： 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/toast` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
-## Props
-
+## 属性
 ### `Toast.Provider`
 
 属性类型：`ToastProviderProps`。渲染为 `<div>`。
@@ -110,8 +104,7 @@ Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/toas
 
 同时接受原生 `<div>` 属性：`id`、`className`、`style`、`role`、`onClick`、`children`。
 
-## Accessibility
-
+## 无障碍
 Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
 
 **键盘**
@@ -122,8 +115,7 @@ Keyboard and assistive-technology notes are generated from this fragment's front
 
 - 不要把必须操作的控件只放在 Toast 中；焦点不会自动进入通知。
 
-## Theming
-
+## 主题定制
 Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
 
 **类名**
@@ -145,8 +137,7 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 - `--toast-bg`
 - `--toast-border`
 
-## Examples
-
+## 示例
 ### 基础用法
 
 通过 useToast 触发一条带标题和描述的通知。
@@ -182,8 +173,7 @@ export default function ToastBasic() {
 }
 ```
 
-## Related
-
+## 相关组件
 Related components are listed on the component page.
 
 - [警告提示](./alert.md) — 内联状态提示，支持五种语气和可选操作。

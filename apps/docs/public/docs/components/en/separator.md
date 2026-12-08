@@ -20,7 +20,7 @@ propDefaults:
   decorative: "false"
 a11y:
   keyboard:
-    - keys: 不可聚焦
+    - keys: Not focusable
       description: The separator itself is not in the tab order.
   notes:
     - Decorative rules should set decorative to avoid meaningless semantics.
@@ -48,8 +48,6 @@ notes:
   - Do not simulate table borders with multiple separators; use Table.
   - A vertical separator needs a parent with a defined height.
 keywords:
-  - 分割线
-  - 分隔
   - separator
   - divider
   - rule
@@ -86,7 +84,7 @@ Keyboard and assistive-technology notes are generated from this fragment's front
 
 **Keyboard**
 
-- **不可聚焦**: The separator itself is not in the tab order.
+- **Not focusable**: The separator itself is not in the tab order.
 
 **Notes**
 

@@ -19,7 +19,7 @@ examples:
 propDefaults: {}
 a11y:
   keyboard:
-    - keys: 不改变顺序
+    - keys: Does not change order
       descriptionZh: 隐藏内容中的可聚焦元素仍进入 Tab 顺序。
   notes:
     - 只对辅助技术隐藏；可聚焦子元素仍会进入焦点顺序。
@@ -42,17 +42,12 @@ notes:
 keywords:
   - 视觉隐藏
   - 读屏器
-  - sr only
-  - visually hidden
-  - accessible name
 ---
 
-## Overview
-
+## 概述
 VisuallyHidden 只在视觉上隐藏内容，仍保留给辅助技术。它常用于图标按钮名称、跳过链接或补充上下文。
 
-## Usage
-
+## 用法
 需要只对读屏器可见的文本时使用；不要用它隐藏所有人都不该看到的内容。
 
 ```tsx
@@ -61,10 +56,9 @@ import { VisuallyHidden } from '@xui/react'
 <VisuallyHidden>Open settings</VisuallyHidden>
 ```
 
-Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/visually-hidden` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+服务端安全（Server-safe）： 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/visually-hidden` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
-## Props
-
+## 属性
 ### `VisuallyHidden`
 
 属性类型：`VisuallyHiddenProps`。渲染为 `<span>`。
@@ -80,20 +74,18 @@ Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/visu
 | `style` | 内联样式。 |
 | `children` | 元素子内容。 |
 
-## Accessibility
-
+## 无障碍
 Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
 
 **键盘**
 
-- **不改变顺序**：隐藏内容中的可聚焦元素仍进入 Tab 顺序。
+- **Does not change order**：隐藏内容中的可聚焦元素仍进入 Tab 顺序。
 
 **语义说明**
 
 - 只对辅助技术隐藏；可聚焦子元素仍会进入焦点顺序。
 
-## Theming
-
+## 主题定制
 Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
 
 **类名**
@@ -108,8 +100,7 @@ _None._
 
 _None._
 
-## Examples
-
+## 示例
 ### 基础用法
 
 提供只对辅助技术可见的文本。
@@ -131,8 +122,7 @@ export default function VisuallyHiddenBasic() {
 }
 ```
 
-## Related
-
+## 相关组件
 Related components are listed on the component page.
 
 _无。_

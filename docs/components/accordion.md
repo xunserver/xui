@@ -42,7 +42,7 @@ a11y:
   keyboard:
     - keys: Enter / Space
       descriptionZh: 展开或收起当前面板。
-    - keys: 方向键
+    - keys: Arrow keys
       descriptionZh: 在面板标题之间移动焦点。
   notes:
     - 标题按钮通过 aria-expanded 暴露展开状态；面板与标题保持关联。
@@ -77,9 +77,6 @@ keywords:
   - 手风琴
   - 折叠
   - 展开
-  - accordion
-  - collapse
-  - disclosure
 propsZh:
   selectionMode: 单开或多开模式；单开时一次只展开一个面板。
   allowCollapse: 单开模式下是否允许再次点击已展开项，使所有面板收起。

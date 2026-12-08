@@ -31,7 +31,7 @@ examples:
 propDefaults: {}
 a11y:
   keyboard:
-    - keys: 方向键
+    - keys: Arrow keys
       descriptionZh: 在工具栏操作之间移动漫游焦点。
     - keys: Home / End
       descriptionZh: 跳到第一个或最后一个操作。
@@ -65,9 +65,6 @@ keywords:
   - 工具栏
   - 操作组
   - 漫游焦点
-  - toolbar
-  - roving focus
-  - actions
 propsZh:
   orientation: 工具栏的排列方向，决定方向键行为。
   aria-label: 工具栏的可访问名称，说明这组操作的用途。

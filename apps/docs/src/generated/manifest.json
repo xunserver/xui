@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceHash": "sha256:d955f45b0d95f72f0712324cc20fbbfa65bfe74b3fb922af6cafeb604d36b063",
+  "sourceHash": "sha256:e7a97f5acb631010d74ead86e54492771ea362d537c9b40ccafeaca33e4fdc9d",
   "generatedBy": "scripts/docs/build.mjs",
   "releaseStage": "pre-1.0",
   "defaultLocale": "zh-CN",
@@ -1610,7 +1610,7 @@
       "a11y": {
         "keyboard": [
           {
-            "keys": "方向键",
+            "keys": "Arrow keys",
             "description": "Move focus within the group.",
             "descriptionZh": "在组内移动焦点。"
           },
@@ -2147,7 +2147,7 @@
       "a11y": {
         "keyboard": [
           {
-            "keys": "方向键",
+            "keys": "Arrow keys",
             "description": "Move by one day or one week.",
             "descriptionZh": "按天或按周移动日期。"
           },
@@ -2917,7 +2917,7 @@
       "a11y": {
         "keyboard": [
           {
-            "keys": "方向键",
+            "keys": "Arrow keys",
             "description": "Move through filtered options.",
             "descriptionZh": "在过滤后的选项中移动。"
           },
@@ -3503,7 +3503,7 @@
       "a11y": {
         "keyboard": [
           {
-            "keys": "原生文本输入",
+            "keys": "Native text input",
             "description": "Use the browser text input, selection, and editing keyboard behavior.",
             "descriptionZh": "使用浏览器的文本输入、选择和编辑键盘行为。"
           }
@@ -3937,7 +3937,7 @@
       "a11y": {
         "keyboard": [
           {
-            "keys": "原生选择",
+            "keys": "Native select",
             "description": "Use the browser select keyboard behavior.",
             "descriptionZh": "使用浏览器的 select 键盘行为。"
           }
@@ -4153,7 +4153,7 @@
       "a11y": {
         "keyboard": [
           {
-            "keys": "方向键",
+            "keys": "Arrow keys",
             "description": "Step the value where the browser supports it.",
             "descriptionZh": "在浏览器支持时按步长调整数值。"
           }
@@ -4476,7 +4476,7 @@
       "a11y": {
         "keyboard": [
           {
-            "keys": "方向键",
+            "keys": "Arrow keys",
             "description": "Move and select within the group.",
             "descriptionZh": "在组内移动并选择选项。"
           }
@@ -5058,7 +5058,7 @@
             "descriptionZh": "打开选项列表并确认当前选项。"
           },
           {
-            "keys": "方向键",
+            "keys": "Arrow keys",
             "description": "Move between options.",
             "descriptionZh": "在选项之间移动。"
           },
@@ -5517,7 +5517,7 @@
       "a11y": {
         "keyboard": [
           {
-            "keys": "原生文本输入",
+            "keys": "Native text input",
             "description": "Use the browser multi-line text editing behavior.",
             "descriptionZh": "使用浏览器的多行文本编辑键盘行为。"
           }
@@ -7063,12 +7063,12 @@
       "a11y": {
         "keyboard": [
           {
-            "keys": "上下文菜单键",
+            "keys": "Context menu key",
             "description": "Open the menu at the focused element.",
             "descriptionZh": "在焦点位置打开菜单。"
           },
           {
-            "keys": "方向键",
+            "keys": "Arrow keys",
             "description": "Move between menu items.",
             "descriptionZh": "在菜单项之间移动。"
           },
@@ -9161,7 +9161,7 @@
       "a11y": {
         "keyboard": [
           {
-            "keys": "方向键",
+            "keys": "Arrow keys",
             "description": "Move between menu items.",
             "descriptionZh": "在菜单项之间移动。"
           },
@@ -9176,7 +9176,7 @@
             "descriptionZh": "关闭菜单并把焦点还给触发器。"
           },
           {
-            "keys": "字符键",
+            "keys": "Character keys",
             "description": "Jump to a matching item by typeahead.",
             "descriptionZh": "按文本预输入跳转到匹配项。"
           }
@@ -10047,7 +10047,7 @@
       "a11y": {
         "keyboard": [
           {
-            "keys": "聚焦",
+            "keys": "Focus",
             "description": "Show the tooltip when the trigger receives focus.",
             "descriptionZh": "触发器获得焦点时显示提示。"
           },
@@ -10580,7 +10580,7 @@
             "descriptionZh": "展开或收起当前面板。"
           },
           {
-            "keys": "方向键",
+            "keys": "Arrow keys",
             "description": "Move focus between panel headers.",
             "descriptionZh": "在面板标题之间移动焦点。"
           }
@@ -11850,7 +11850,7 @@
       "a11y": {
         "keyboard": [
           {
-            "keys": "方向键",
+            "keys": "Arrow keys",
             "description": "Move focus between tabs.",
             "descriptionZh": "在标签之间移动焦点。"
           },
@@ -12529,7 +12529,7 @@
       "a11y": {
         "keyboard": [
           {
-            "keys": "不可聚焦",
+            "keys": "Not focusable",
             "description": "The progress bar itself is not in the tab order.",
             "descriptionZh": "进度条本身不进入 Tab 顺序。"
           }
@@ -12683,7 +12683,7 @@
       "a11y": {
         "keyboard": [
           {
-            "keys": "不可聚焦",
+            "keys": "Not focusable",
             "description": "Skeleton is hidden from assistive technology.",
             "descriptionZh": "骨架屏从辅助技术中隐藏。"
           }
@@ -12846,7 +12846,7 @@
       "a11y": {
         "keyboard": [
           {
-            "keys": "不可聚焦",
+            "keys": "Not focusable",
             "description": "The spinner itself is not in the tab order.",
             "descriptionZh": "加载指示器本身不进入 Tab 顺序。"
           }
@@ -13071,7 +13071,7 @@
       "a11y": {
         "keyboard": [
           {
-            "keys": "无焦点移动",
+            "keys": "No focus movement",
             "description": "Toast content is announced, but focus does not move into it.",
             "descriptionZh": "通知内容会被播报，但焦点不会自动进入通知。"
           }
@@ -13306,7 +13306,7 @@
       "a11y": {
         "keyboard": [
           {
-            "keys": "不可聚焦",
+            "keys": "Not focusable",
             "description": "The avatar itself is not in the tab order.",
             "descriptionZh": "头像本身不进入 Tab 顺序。"
           }
@@ -13454,7 +13454,7 @@
       "a11y": {
         "keyboard": [
           {
-            "keys": "不可聚焦",
+            "keys": "Not focusable",
             "description": "The badge itself is not in the tab order.",
             "descriptionZh": "徽标本身不进入 Tab 顺序。"
           }
@@ -13760,7 +13760,7 @@
       "a11y": {
         "keyboard": [
           {
-            "keys": "不可聚焦",
+            "keys": "Not focusable",
             "description": "The card itself is not focusable; focus comes from its contents.",
             "descriptionZh": "卡片本身不进入 Tab 顺序；焦点来自其内容。"
           }
@@ -13916,7 +13916,7 @@
       "a11y": {
         "keyboard": [
           {
-            "keys": "不可聚焦",
+            "keys": "Not focusable",
             "description": "The description list itself is not in the tab order.",
             "descriptionZh": "描述列表本身不进入 Tab 顺序。"
           }
@@ -14031,7 +14031,7 @@
       "a11y": {
         "keyboard": [
           {
-            "keys": "不可聚焦",
+            "keys": "Not focusable",
             "description": "The key label itself is not in the tab order.",
             "descriptionZh": "按键标签本身不进入 Tab 顺序。"
           }
@@ -14172,7 +14172,7 @@
       "a11y": {
         "keyboard": [
           {
-            "keys": "不可聚焦",
+            "keys": "Not focusable",
             "description": "The separator itself is not in the tab order.",
             "descriptionZh": "分隔线本身不进入 Tab 顺序。"
           }
@@ -14780,7 +14780,7 @@
       "a11y": {
         "keyboard": [
           {
-            "keys": "方向键",
+            "keys": "Arrow keys",
             "description": "Resize the pane associated with the focused handle.",
             "descriptionZh": "调整聚焦手柄对应的面板尺寸。"
           },
@@ -15129,7 +15129,7 @@
       "a11y": {
         "keyboard": [
           {
-            "keys": "方向键",
+            "keys": "Arrow keys",
             "description": "Move the roving focus between toolbar actions.",
             "descriptionZh": "在工具栏操作之间移动漫游焦点。"
           },
@@ -15423,7 +15423,7 @@
       "a11y": {
         "keyboard": [
           {
-            "keys": "原生表格导航",
+            "keys": "Native table navigation",
             "description": "Use the browser table and link keyboard behavior.",
             "descriptionZh": "使用浏览器的表格与链接键盘行为。"
           }
@@ -15577,7 +15577,7 @@
       "a11y": {
         "keyboard": [
           {
-            "keys": "不可聚焦",
+            "keys": "Not focusable",
             "description": "LocaleProvider adds no focusable element.",
             "descriptionZh": "LocaleProvider 不添加可聚焦元素。"
           }
@@ -15697,7 +15697,7 @@
       "a11y": {
         "keyboard": [
           {
-            "keys": "不改变顺序",
+            "keys": "Does not change order",
             "description": "Focusable elements inside remain in the tab order.",
             "descriptionZh": "隐藏内容中的可聚焦元素仍进入 Tab 顺序。"
           }
@@ -16909,7 +16909,7 @@
       "a11y": {
         "keyboard": [
           {
-            "keys": "方向键",
+            "keys": "Arrow keys",
             "description": "Move one cell.",
             "descriptionZh": "移动一个单元格。"
           },

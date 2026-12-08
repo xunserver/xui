@@ -20,7 +20,7 @@ propDefaults:
   size: md
 a11y:
   keyboard:
-    - keys: 不可聚焦
+    - keys: Not focusable
       descriptionZh: 加载指示器本身不进入 Tab 顺序。
   notes:
     - Spinner 通过 label 播报状态；不要让它成为唯一且无文本的加载信号。
@@ -50,9 +50,6 @@ notes:
 keywords:
   - 加载指示器
   - 加载
-  - spinner
-  - loading
-  - busy
 propsZh:
   label: 加载指示器的可访问名称，说明正在加载什么。
 ---

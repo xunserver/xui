@@ -50,10 +50,6 @@ notes:
   - The current page needs a non-color signal.
   - Do not force Pagination onto infinite or virtualized lists; let DataGrid own scrolling.
 keywords:
-  - 分页
-  - 页码
-  - 上一页
-  - 下一页
   - pagination
   - page
   - ellipsis

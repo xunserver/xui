@@ -68,10 +68,6 @@ keywords:
   - 警告提示
   - 提示
   - 状态
-  - alert
-  - banner
-  - inline message
-  - tone
 propsZh:
   tone: 语义语气：信息、成功、警告、危险或中性。
 ---

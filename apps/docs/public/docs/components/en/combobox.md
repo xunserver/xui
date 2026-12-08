@@ -30,7 +30,7 @@ examples:
 propDefaults: {}
 a11y:
   keyboard:
-    - keys: 方向键
+    - keys: Arrow keys
       description: Move through filtered options.
     - keys: Enter
       description: Select the active option.
@@ -66,9 +66,6 @@ notes:
   - The application owns async fetching; the component does not request or cache results.
   - inputValue is query text and value is the selection; do not conflate them.
 keywords:
-  - 组合框
-  - 搜索选择
-  - 过滤
   - combobox
   - autocomplete
   - filter
@@ -177,7 +174,7 @@ Keyboard and assistive-technology notes are generated from this fragment's front
 
 **Keyboard**
 
-- **方向键**: Move through filtered options.
+- **Arrow keys**: Move through filtered options.
 - **Enter**: Select the active option.
 - **Escape**: Close the list and return focus to the input.
 

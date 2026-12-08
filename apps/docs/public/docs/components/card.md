@@ -34,7 +34,7 @@ examples:
 propDefaults: {}
 a11y:
   keyboard:
-    - keys: 不可聚焦
+    - keys: Not focusable
       descriptionZh: 卡片本身不进入 Tab 顺序；焦点来自其内容。
   notes:
     - 卡片本身不需要角色；标题层级应与页面结构一致。
@@ -69,17 +69,12 @@ keywords:
   - 卡片
   - 容器
   - 表面
-  - card
-  - surface
-  - content
 ---
 
-## Overview
-
+## 概述
 Card 是有边界的表面容器，通常由页眉、标题、描述、正文和页脚组成。它只组织内容，不是可点击组件。
 
-## Usage
-
+## 用法
 把一组相关内容放进同一张卡片；页面主布局交给 Tailwind 或 Panel。
 
 ```tsx
@@ -91,10 +86,9 @@ import { Card } from '@xui/react'
 </Card.Root>
 ```
 
-Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/card` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+服务端安全（Server-safe）： 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/card` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
-## Props
-
+## 属性
 ### `Card.Root`
 
 属性类型：`CardRootProps`。渲染为 `<div>`。
@@ -191,20 +185,18 @@ Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/card
 | `onClick` | 点击事件处理器。 |
 | `children` | 元素子内容。 |
 
-## Accessibility
-
+## 无障碍
 Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
 
 **键盘**
 
-- **不可聚焦**：卡片本身不进入 Tab 顺序；焦点来自其内容。
+- **Not focusable**：卡片本身不进入 Tab 顺序；焦点来自其内容。
 
 **语义说明**
 
 - 卡片本身不需要角色；标题层级应与页面结构一致。
 
-## Theming
-
+## 主题定制
 Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
 
 **类名**
@@ -225,8 +217,7 @@ _None._
 - `--card-bg`
 - `--card-border`
 
-## Examples
-
+## 示例
 ### 基础用法
 
 用页眉、正文和页脚组织一组相关内容。
@@ -254,8 +245,7 @@ export default function CardBasic() {
 }
 ```
 
-## Related
-
+## 相关组件
 Related components are listed on the component page.
 
 - [头像](./avatar.md) — 用户头像，支持首字母回退、三种尺寸和两种形状。

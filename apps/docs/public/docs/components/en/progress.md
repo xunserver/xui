@@ -19,7 +19,7 @@ propDefaults:
   max: "100"
 a11y:
   keyboard:
-    - keys: 不可聚焦
+    - keys: Not focusable
       description: The progress bar itself is not in the tab order.
   notes:
     - Use progressbar semantics with a label and current value; do not fake a percentage when indeterminate.
@@ -46,9 +46,6 @@ notes:
   - For cancellable long tasks, place the cancel action outside Progress.
   - Do not use Progress for ratings or capacity; it represents task progress.
 keywords:
-  - 进度条
-  - 加载
-  - 进度
   - progress
   - loading
   - determinate
@@ -88,7 +85,7 @@ Keyboard and assistive-technology notes are generated from this fragment's front
 
 **Keyboard**
 
-- **不可聚焦**: The progress bar itself is not in the tab order.
+- **Not focusable**: The progress bar itself is not in the tab order.
 
 **Notes**
 

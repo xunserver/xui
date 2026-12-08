@@ -21,7 +21,7 @@ examples:
 propDefaults: {}
 a11y:
   keyboard:
-    - keys: 原生文本输入
+    - keys: Native text input
       description: Use the browser multi-line text editing behavior.
   notes:
     - Provide a label through Field or aria-label; associate error text with the control.
@@ -50,8 +50,6 @@ notes:
   - When limiting length, show a remaining count instead of relying only on maxLength.
   - If users can resize it, make sure the layout does not break adjacent content.
 keywords:
-  - 多行文本框
-  - 文本域
   - textarea
   - multiline
   - text
@@ -103,7 +101,7 @@ Keyboard and assistive-technology notes are generated from this fragment's front
 
 **Keyboard**
 
-- **原生文本输入**: Use the browser multi-line text editing behavior.
+- **Native text input**: Use the browser multi-line text editing behavior.
 
 **Notes**
 

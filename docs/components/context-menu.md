@@ -55,9 +55,9 @@ examples:
 propDefaults: {}
 a11y:
   keyboard:
-    - keys: 上下文菜单键
+    - keys: Context menu key
       descriptionZh: 在焦点位置打开菜单。
-    - keys: 方向键
+    - keys: Arrow keys
       descriptionZh: 在菜单项之间移动。
     - keys: Escape
       descriptionZh: 关闭菜单并把焦点还给触发位置。
@@ -99,9 +99,6 @@ keywords:
   - 上下文菜单
   - 右键
   - 菜单
-  - context menu
-  - right click
-  - command
 propsZh:
   open: 受控的展开状态。
   defaultOpen: 非受控用法下的初始展开状态。

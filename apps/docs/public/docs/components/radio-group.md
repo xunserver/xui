@@ -25,7 +25,7 @@ examples:
 propDefaults: {}
 a11y:
   keyboard:
-    - keys: 方向键
+    - keys: Arrow keys
       descriptionZh: 在组内移动并选择选项。
   notes:
     - 组使用 radiogroup 语义；每个 Radio 都有可访问名称。
@@ -63,21 +63,16 @@ keywords:
   - 单选组
   - 单选
   - 选项
-  - radio group
-  - radio
-  - choice
 propsZh:
   value: 受控的选中值。
   defaultValue: 非受控用法下的初始选中值。
   onValueChange: 选中值变化时返回下一个值。
 ---
 
-## Overview
-
+## 概述
 RadioGroup 管理一组互斥选项，组持有选中值，方向键在组内移动并立即选择。每个 Radio 只提供选项值。
 
-## Usage
-
+## 用法
 选项较少、需要一次看清全部选择时使用；选项较多时用 Select 或 Combobox。
 
 ```tsx
@@ -89,10 +84,9 @@ import { Radio, RadioGroup } from '@xui/react'
 </RadioGroup>
 ```
 
-Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/radio-group` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+服务端安全（Server-safe）： 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/radio-group` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
-## Props
-
+## 属性
 ### `RadioGroup`
 
 属性类型：`RadioGroupProps`。渲染为 `<div>`。
@@ -119,20 +113,18 @@ Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/radi
 
 同时接受原生 `<button>` 属性：`type`、`name`、`value`、`disabled`、`form`、`onClick`、`onFocus`、`onBlur`、`className`、`children`。
 
-## Accessibility
-
+## 无障碍
 Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
 
 **键盘**
 
-- **方向键**：在组内移动并选择选项。
+- **Arrow keys**：在组内移动并选择选项。
 
 **语义说明**
 
 - 组使用 radiogroup 语义；每个 Radio 都有可访问名称。
 
-## Theming
-
+## 主题定制
 Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
 
 **类名**
@@ -155,8 +147,7 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 - `--radio-border`
 - `--radio-indicator`
 
-## Examples
-
+## 示例
 ### 基础用法
 
 一组互斥选项，使用方向键移动并选择。
@@ -208,8 +199,7 @@ export default function RadioGroupStates() {
 }
 ```
 
-## Related
-
+## 相关组件
 Related components are listed on the component page.
 
 - [表单域](./field.md) — 组合标签、控件、描述和错误信息，并共享 id 与 ARIA 属性。

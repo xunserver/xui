@@ -27,7 +27,7 @@ examples:
 propDefaults: {}
 a11y:
   keyboard:
-    - keys: 方向键
+    - keys: Arrow keys
       description: Move focus within the group.
     - keys: Enter / Space
       description: Toggle the pressed state of the focused item.
@@ -60,9 +60,6 @@ notes:
   - Every toggle needs an accessible name, especially icon-only items.
   - Do not use ToggleGroup as a toolbar; use Toolbar for roving-focus action groups.
 keywords:
-  - 切换按钮组
-  - 多选
-  - 单选
   - toggle group
   - segmented
   - pressed

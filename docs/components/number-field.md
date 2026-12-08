@@ -22,7 +22,7 @@ examples:
 propDefaults: {}
 a11y:
   keyboard:
-    - keys: 方向键
+    - keys: Arrow keys
       descriptionZh: 在浏览器支持时按步长调整数值。
   notes:
     - 保留原生 number 语义；范围与步长应同时通过可见说明表达。
@@ -54,10 +54,6 @@ notes:
 keywords:
   - 数字输入框
   - 数字
-  - number
-  - numeric
-  - stepper
-  - input
 ---
 
 ## Overview
