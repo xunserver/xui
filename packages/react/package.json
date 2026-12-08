@@ -112,6 +112,10 @@
       "types": "./dist/kbd/index.d.ts",
       "import": "./dist/kbd/index.js"
     },
+    "./locale": {
+      "types": "./dist/locale/index.d.ts",
+      "import": "./dist/locale/index.js"
+    },
     "./native-select": {
       "types": "./dist/native-select/index.d.ts",
       "import": "./dist/native-select/index.js"

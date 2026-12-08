@@ -4,6 +4,7 @@ import { expect, test } from '@playwright/test'
 test('packed consumer renders, themes, and exposes no engine metadata', async ({ page }) => {
   await page.goto('/?theme=trading-dark')
   await expect(page.getByTestId('release-root')).toBeVisible()
+  await expect(page.getByTestId('release-locale')).toHaveText('de-DE')
   expect(
     await page.getByTestId('release-button').evaluate((element) => getComputedStyle(element).backgroundColor),
   ).not.toBe('rgba(0, 0, 0, 0)')

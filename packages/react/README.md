@@ -30,7 +30,9 @@ Build-time detection of a wrong order is planned for Phase 8.
 ## Components in Phase 3
 
 Every component is exported from the root and from an explicit subpath. There
-are no wildcard subpaths and no internal imports.
+are no wildcard subpaths and no internal imports. `LocaleProvider` and
+`useLocale` are available from `@xui/react/locale` for locale-sensitive
+components.
 
 ```tsx
 import { Button } from '@xui/react/button'

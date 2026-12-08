@@ -13,7 +13,7 @@ describe('Phase 11 frozen contracts', () => {
     const frozen = readJson('tests/contracts/frozen-exports.json')
     expect(frozen.schemaVersion).toBe(1)
     expect(frozen.packages['@xui/react'].root.length).toBeGreaterThan(200)
-    expect(Object.keys(frozen.packages['@xui/react'].subpaths)).toHaveLength(45)
+    expect(Object.keys(frozen.packages['@xui/react'].subpaths)).toHaveLength(46)
     expect(frozen.packages['@xui/data-grid'].root).toContain('DataGrid')
     expect(frozen.packages['@xui/data-grid'].root).toContain('DataGridHandle')
     expect(frozen.packages['@xui/theme'].subpaths).toEqual([
@@ -86,8 +86,8 @@ describe('Phase 11 frozen contracts', () => {
     expect(grid.beta).toBe(true)
     expect(grid.exports.root).toContain('DataGridHandle')
     const visual = readJson('tests/contracts/frozen-visual.json')
-    expect(visual.count).toBe(334)
-    expect(visual.baselines).toHaveLength(334)
+    expect(visual.count).toBe(347)
+    expect(visual.baselines).toHaveLength(347)
     for (const baseline of visual.baselines) {
       expect(baseline.key, JSON.stringify(baseline)).toBeTruthy()
       expect(baseline.state, JSON.stringify(baseline)).toBeTruthy()
@@ -96,7 +96,7 @@ describe('Phase 11 frozen contracts', () => {
     expect(visual.baselines.some((baseline) => baseline.key === 'input')).toBe(true)
   })
 
-  it('freezes behavior rows for all 46 components', () => {
+  it('freezes behavior rows for all 47 components', () => {
     const behavior = read('tests/contracts/frozen-behavior.md')
     const rows = behavior
       .split('\n')
@@ -106,12 +106,12 @@ describe('Phase 11 frozen contracts', () => {
           !line.startsWith('| Component') &&
           !line.startsWith('| ---'),
       )
-    expect(rows).toHaveLength(46)
+    expect(rows).toHaveLength(47)
     expect(behavior).toContain('tests/browser/data-grid.spec.ts')
     expect(behavior).toContain('tests/browser/phase-8-a11y.spec.ts')
     expect(behavior).toContain('tests/browser/visual.spec.ts')
     const manifest = readJson('apps/docs/public/components.json')
-    expect(manifest.components).toHaveLength(46)
+    expect(manifest.components).toHaveLength(47)
     const exportsSnapshot = readJson('tests/contracts/frozen-exports.json')
     const subpaths = Object.keys(exportsSnapshot.packages['@xui/react'].subpaths)
     for (const component of manifest.components) {

@@ -300,3 +300,5 @@ export {
   type ToastTone,
   type ToastViewportProps,
 } from './toast/index.js'
+
+export { LocaleProvider, useLocale, type LocaleProviderProps } from './locale/index.js'

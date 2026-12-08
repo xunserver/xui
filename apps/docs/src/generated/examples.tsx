@@ -67,12 +67,13 @@ import Example64 from '@xui/docs-examples/resizable/nested'
 import Example65 from '@xui/docs-examples/toolbar/basic'
 import Example66 from '@xui/docs-examples/toolbar/states'
 import Example67 from '@xui/docs-examples/table/basic'
-import Example68 from '@xui/docs-examples/visually-hidden/basic'
-import Example69 from '@xui/docs-examples/data-grid/basic'
-import Example70 from '@xui/docs-examples/data-grid/columns'
-import Example71 from '@xui/docs-examples/data-grid/controlled'
-import Example72 from '@xui/docs-examples/data-grid/manual-sorting'
-import Example73 from '@xui/docs-examples/data-grid/realtime'
+import Example68 from '@xui/docs-examples/locale/basic'
+import Example69 from '@xui/docs-examples/visually-hidden/basic'
+import Example70 from '@xui/docs-examples/data-grid/basic'
+import Example71 from '@xui/docs-examples/data-grid/columns'
+import Example72 from '@xui/docs-examples/data-grid/controlled'
+import Example73 from '@xui/docs-examples/data-grid/manual-sorting'
+import Example74 from '@xui/docs-examples/data-grid/realtime'
 
 export const examples: Readonly<Record<string, ComponentType>> = {
   'button/basic': Example1,
@@ -142,12 +143,13 @@ export const examples: Readonly<Record<string, ComponentType>> = {
   'toolbar/basic': Example65,
   'toolbar/states': Example66,
   'table/basic': Example67,
-  'visually-hidden/basic': Example68,
-  'data-grid/basic': Example69,
-  'data-grid/columns': Example70,
-  'data-grid/controlled': Example71,
-  'data-grid/manual-sorting': Example72,
-  'data-grid/realtime': Example73,
+  'locale/basic': Example68,
+  'visually-hidden/basic': Example69,
+  'data-grid/basic': Example70,
+  'data-grid/columns': Example71,
+  'data-grid/controlled': Example72,
+  'data-grid/manual-sorting': Example73,
+  'data-grid/realtime': Example74,
 }
 
 export function getExample(slug: string, id: string): ComponentType | undefined {

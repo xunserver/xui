@@ -5,6 +5,7 @@ import {
   Card,
   Field,
   Input,
+  LocaleProvider,
   Panel,
   Table,
   Tabs,
@@ -22,6 +23,10 @@ export default function Page() {
       <h1>XUI next-rsc fixture</h1>
       <VisuallyHidden>Server-rendered screen reader text</VisuallyHidden>
       <Button data-testid="server-button">Server button</Button>
+      <LocaleProvider locale="de-DE">
+        <span data-testid="locale-server-child">Server locale child</span>
+        <Button data-testid="locale-server-button">Locale server button</Button>
+      </LocaleProvider>
       <AlertDialog.Root>
         <AlertDialog.Trigger data-testid="server-alert-trigger">Server alert</AlertDialog.Trigger>
         <AlertDialog.Content>

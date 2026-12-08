@@ -46,6 +46,7 @@ export const routes = [
   "/components/resizable/",
   "/components/toolbar/",
   "/components/table/",
+  "/components/locale/",
   "/components/visually-hidden/",
   "/components/data-grid/",
   "/guides/installation/",

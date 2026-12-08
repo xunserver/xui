@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceHash": "sha256:f1408417f59d07750a52f93c53c42be6f5cb2c4963d17587bc1e795dd2953e4e",
+  "sourceHash": "sha256:3cdd5d615321c98dda5554ffc7810811a5a75f388fa6771656e4cb613b0522fd",
   "generatedBy": "scripts/docs/build.mjs",
   "releaseStage": "pre-1.0",
   "core": {
@@ -30,6 +30,7 @@
       "input",
       "input-group",
       "kbd",
+      "locale",
       "native-select",
       "number-field",
       "pagination",
@@ -10604,6 +10605,107 @@
       ],
       "related": [],
       "docs": "/components/table/"
+    },
+    {
+      "name": "Locale",
+      "slug": "locale",
+      "category": "utility",
+      "package": "@xui/react",
+      "importPath": "@xui/react/locale",
+      "imports": [
+        "@xui/react",
+        "@xui/react/locale"
+      ],
+      "stability": "stable",
+      "since": "1.0.0",
+      "summary": "Provides a BCP 47 locale tag to XUI components without adding document direction.",
+      "parts": [
+        {
+          "name": "LocaleProvider",
+          "propsType": "LocaleProviderProps",
+          "element": "div",
+          "nativeElement": null,
+          "nativeProps": [],
+          "props": [
+            {
+              "name": "locale",
+              "type": "string",
+              "optional": false
+            },
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "optional": true
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "locale",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": true
+        }
+      ],
+      "typeShapes": [
+        {
+          "name": "LocaleProviderProps",
+          "declaration": "export interface LocaleProviderProps {\n    locale: string;\n    children?: ReactNode;\n}",
+          "fields": [
+            {
+              "kind": "property",
+              "name": "locale",
+              "signature": "locale: string",
+              "parameters": [],
+              "returnType": "string",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "description": ""
+            },
+            {
+              "kind": "property",
+              "name": "children",
+              "signature": "children: ReactNode",
+              "parameters": [],
+              "returnType": "ReactNode",
+              "type": "ReactNode",
+              "required": false,
+              "default": null,
+              "description": ""
+            }
+          ]
+        }
+      ],
+      "variants": [],
+      "sizes": [],
+      "classes": [],
+      "dataAttributes": [],
+      "cssVariables": [],
+      "keyboard": [
+        "LocaleProvider adds no focusable element and does not change keyboard order."
+      ],
+      "a11yNotes": [
+        "LocaleProvider adds no DOM wrapper and does not change the document lang or direction.",
+        "Future date and number formatting components will read the nearest provider; the default locale is en."
+      ],
+      "examples": [
+        {
+          "id": "basic",
+          "path": "docs/components/examples/locale/basic.tsx",
+          "publishedPath": "docs/examples/locale/basic.tsx",
+          "source": "import { Button, LocaleProvider, useLocale } from '@xui/react'\n\nfunction LocaleReadout() {\n  return <span data-testid=\"locale-example-value\">{useLocale()}</span>\n}\n\nexport default function LocaleBasic() {\n  return (\n    <div data-testid=\"example-locale-basic\">\n      <LocaleProvider locale=\"de-DE\">\n        <Button>\n          Locale: <LocaleReadout />\n        </Button>\n      </LocaleProvider>\n    </div>\n  )\n}\n"
+        }
+      ],
+      "related": [
+        "field"
+      ],
+      "docs": "/components/locale/"
     },
     {
       "name": "VisuallyHidden",

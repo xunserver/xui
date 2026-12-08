@@ -11,16 +11,19 @@ import {
   DescriptionList,
   EmptyState,
   Kbd,
+  LocaleProvider,
   Pagination,
   Progress,
   Separator,
   Skeleton,
   Spinner,
   Toast,
+  useLocale,
   useToast,
 } from '@xui/react'
 
 const COMPONENTS = [
+  'locale',
   'alert',
   'toast',
   'progress',
@@ -255,8 +258,28 @@ function Gallery() {
   )
 }
 
+
+function LocaleButton() {
+  return <Button size="sm">Locale {useLocale()}</Button>
+}
+
+function LocaleSection() {
+  return (
+    <section aria-label="locale gallery" data-testid="p7-locale">
+      <LocaleProvider locale="de-DE">
+        <LocaleButton />
+      </LocaleProvider>
+      <LocaleProvider locale="en">
+        <LocaleButton />
+      </LocaleProvider>
+    </section>
+  )
+}
+
 function renderSection(query: ProbeQuery): ReactNode {
   switch (query.component) {
+    case 'locale':
+      return <LocaleSection />
     case 'alert':
       return <AlertSection tone={query.state === 'info' ? 'info' : 'danger'} />
     case 'toast':
