@@ -2413,3 +2413,107 @@
     color: var(--xui-muted-foreground);
   }
 }
+
+@layer xui.components {
+  .xui-calendar {
+    display: inline-flex;
+    flex-direction: column;
+    gap: var(--xui-space-2);
+    padding: var(--xui-space-3);
+    border: 1px solid var(--xui-border);
+    border-radius: var(--xui-radius-lg);
+    background-color: var(--xui-surface-raised);
+    color: var(--xui-foreground);
+    font-family: var(--xui-font-sans);
+  }
+
+  .xui-calendar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--xui-space-2);
+  }
+
+  .xui-calendar-title {
+    margin: 0;
+    font-size: var(--xui-font-size-md);
+    font-weight: 600;
+  }
+
+  .xui-calendar-nav {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--xui-control-height-sm);
+    height: var(--xui-control-height-sm);
+    border: 1px solid var(--xui-border);
+    border-radius: var(--xui-radius-control);
+    background-color: var(--xui-surface);
+    color: var(--xui-foreground);
+    cursor: pointer;
+  }
+
+  .xui-calendar-nav:hover:not(:disabled),
+  .xui-calendar-nav[data-hovered] {
+    background-color: var(--xui-muted);
+  }
+
+  .xui-calendar-nav:focus-visible,
+  .xui-calendar-day:focus-visible {
+    outline: 2px solid var(--xui-focus-ring);
+    outline-offset: 2px;
+  }
+
+  .xui-calendar-grid {
+    display: flex;
+    flex-direction: column;
+    gap: var(--xui-space-1);
+    outline: none;
+  }
+
+  .xui-calendar-weekdays,
+  .xui-calendar-week {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(2rem, 1fr));
+    gap: var(--xui-space-1);
+  }
+
+  .xui-calendar-weekdays > * {
+    color: var(--xui-muted-foreground);
+    font-size: var(--xui-font-size-xs);
+    text-align: center;
+  }
+
+  .xui-calendar-day {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--xui-control-height-sm);
+    border-radius: var(--xui-radius-control);
+    cursor: pointer;
+    outline: none;
+  }
+
+  .xui-calendar-day:hover:not([data-disabled]),
+  .xui-calendar-day[data-focused] {
+    background-color: var(--xui-muted);
+  }
+
+  .xui-calendar-day[data-selected] {
+    background-color: var(--xui-primary);
+    color: var(--xui-primary-foreground);
+  }
+
+  .xui-calendar-day[data-today] {
+    border: 1px solid var(--xui-primary);
+  }
+
+  .xui-calendar-day[data-outside-month] {
+    color: var(--xui-muted-foreground);
+  }
+
+  .xui-calendar-day[data-disabled] {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+}

@@ -657,3 +657,6 @@ export const visuallyHiddenSubpath = <VisuallyHiddenSubpath>Hidden label</Visual
 
 import { LocaleProvider as LocaleSubpathProvider } from '@xui/react/locale'
 export const localeProvider = <LocaleSubpathProvider locale="en">Locale</LocaleSubpathProvider>
+
+import { Calendar as CalendarSubpath } from '@xui/react/calendar'
+export const calendarSubpath = <CalendarSubpath.Root today="2026-03-05" />

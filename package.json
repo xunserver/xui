@@ -47,6 +47,7 @@
     "@types/react-dom": "19.2.7",
     "@xui/data-grid": "workspace:*",
     "@xui/react": "workspace:*",
+    "esbuild": "0.25.12",
     "jsdom": "31.0.1",
     "react": "19.2.0",
     "react-dom": "19.2.0",

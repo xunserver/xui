@@ -112,6 +112,19 @@ async function openProbe(
     .locator('[data-testid="phase5-probe"], [data-testid="phase6-probe"], [data-testid="phase7-probe"]')
     .first()
     .waitFor()
+  // Next production streams the CSS chunk; wait until an XUI rule is parsed so
+  // an element screenshot cannot capture an unstyled floating surface.
+  await page.waitForFunction(
+    () =>
+      getComputedStyle(document.documentElement).getPropertyValue('--xui-gray-900').trim().length > 0 &&
+      Array.from(document.styleSheets).some((sheet) => {
+        try {
+          return Array.from(sheet.cssRules).some((rule) => rule.cssText.includes('.xui-tooltip-content'))
+        } catch {
+          return false
+        }
+      }),
+  )
 }
 
 const PHASE5_PORTAL_OPEN = new Set([
@@ -449,6 +462,7 @@ test('captures the Phase 6 state matrix', async ({ page }, testInfo) => {
 })
 
 const PHASE7_COMPONENTS = [
+  { key: 'calendar', densityApplies: true, extraStates: ['disabled', 'minmax'] },
   { key: 'locale', densityApplies: true, extraStates: [] as string[] },
   { key: 'alert', densityApplies: false, extraStates: ['info'] },
   { key: 'toast', densityApplies: false, extraStates: [] as string[] },

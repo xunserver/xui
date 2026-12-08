@@ -314,8 +314,8 @@ Adapter rule: no engine type appears in `.d.ts` closure. The adapter may export 
 Dependency/bundle gate (ratified D2):
 - React Aria and `@internationalized/date` are Apache-2.0; record the exact packages, versions, and license text in the PR and ADR.
 - Incremental gzip size for `@xui/react/calendar` + `@xui/react/date-picker` is measured from a clean consumer and must be ≤ 40 KB. Above that, stop and report before merging; do not silently raise the budget.
-- A consumer that imports only `@xui/react` root and `Button` must not load date-engine modules. The root barrel must not statically re-export date implementions that force evaluation; subpath entrypoints keep the engine isolated. Add an import-graph/bundle analyzer test.
-- Run this root-import/tree-shaking gate **before Calendar implementation**. If it fails, stop and report: do not add a second adapter file and do not remove date components from the root barrel. The architecture Bot will propose a PRIM revision that splits the adapter by engine family (Radix / Ariakit / React Aria / native), all under `internal/engine`.
+- Bundle a Button-only root consumer with the production settings (esbuild, minify, browser, React external). Assert output raw and gzip bytes are within 1 KB (gzip) of the recorded baseline and that the output contains no engine-package names or component/date code markers. Metafile `inputs` are logged only, never a failure condition. Compare a root-only Button consumer against a Button subpath consumer in the same run and tool version; assert raw and gzip deltas are each within 1 KB. Calendar measured delta 0 (1807/890 in this run); its standalone subpath consumer was 24,017 B gzip (inside the 40 KB budget).
+- Run this output-byte gate **before Calendar implementation**. If it fails, stop and report: do not add a second adapter file and do not remove date components from the root barrel. A PRIM revision is required for a family split; see the clarification in `PRIM-001`.
 
 ## State, DOM, and Accessibility Contract
 

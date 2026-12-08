@@ -24,3 +24,19 @@ export {
 } from 'react-resizable-panels'
 export type { Layout as EngineResizableLayout } from 'react-resizable-panels'
 export { DirectionProvider as EngineDirectionProvider } from '@radix-ui/react-direction'
+
+// Calendar family (React Aria). Dates cross the public boundary only as XuiDate strings.
+export { useCalendar as EngineUseCalendar, type CalendarAria as EngineCalendarAria } from '@react-aria/calendar'
+export {
+  useCalendarState as EngineUseCalendarState,
+  type CalendarState as EngineCalendarState,
+} from '@react-stately/calendar'
+export {
+  CalendarDate as EngineCalendarDate,
+  createCalendar as EngineCreateCalendar,
+  getLocalTimeZone as EngineLocalTimeZone,
+  parseDate as EngineParseDate,
+  startOfMonth as EngineStartOfMonth,
+  today as EngineToday,
+  type DateValue as EngineDateValue,
+} from '@internationalized/date'

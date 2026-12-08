@@ -7,6 +7,7 @@ export const routes = [
   "/components/icon-button/",
   "/components/toggle/",
   "/components/toggle-group/",
+  "/components/calendar/",
   "/components/checkbox/",
   "/components/combobox/",
   "/components/field/",

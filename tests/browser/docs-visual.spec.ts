@@ -50,7 +50,7 @@ test.describe('docs visual evidence', () => {
     await page.goto('/components/')
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('All components')
     const entries = page.locator('.docs-component-grid li')
-    await expect(entries).toHaveCount(47)
+    await expect(entries).toHaveCount(48)
     await capture(page, testInfo, 'docs--dark--components-index--1440x900')
   })
 

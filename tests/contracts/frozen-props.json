@@ -416,6 +416,84 @@
         "Omit"
       ]
     },
+    "CalendarGridProps": {
+      "keys": [
+        "'aria-label'"
+      ],
+      "optional": [
+        "'aria-label'"
+      ],
+      "unions": {}
+    },
+    "CalendarHeaderProps": {
+      "keys": [
+        "children"
+      ],
+      "optional": [
+        "children"
+      ],
+      "unions": {}
+    },
+    "CalendarNextButtonProps": {
+      "keys": [],
+      "optional": [],
+      "unions": {},
+      "extends": [
+        "ButtonHTMLAttributes"
+      ]
+    },
+    "CalendarPrevButtonProps": {
+      "keys": [],
+      "optional": [],
+      "unions": {},
+      "extends": [
+        "ButtonHTMLAttributes"
+      ]
+    },
+    "CalendarRootProps": {
+      "keys": [
+        "children",
+        "defaultMonth",
+        "defaultValue",
+        "disabled",
+        "isDateDisabled",
+        "max",
+        "min",
+        "month",
+        "onMonthChange",
+        "onValueChange",
+        "readOnly",
+        "required",
+        "today",
+        "value"
+      ],
+      "optional": [
+        "children",
+        "defaultMonth",
+        "defaultValue",
+        "disabled",
+        "isDateDisabled",
+        "max",
+        "min",
+        "month",
+        "onMonthChange",
+        "onValueChange",
+        "readOnly",
+        "required",
+        "today",
+        "value"
+      ],
+      "unions": {}
+    },
+    "CalendarTitleProps": {
+      "keys": [
+        "className"
+      ],
+      "optional": [
+        "className"
+      ],
+      "unions": {}
+    },
     "CardContentProps": {
       "keys": [],
       "optional": [],

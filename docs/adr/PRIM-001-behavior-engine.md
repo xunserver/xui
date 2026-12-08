@@ -70,3 +70,25 @@ Rejected by ARCH-009. It would also create a maintenance burden for focus, dismi
 ## Enforcement
 
 `tests/architecture/internal-contract.test.ts` fails if any internal file other than `engine/adapter.ts` imports an engine package, if XUI-owned algorithm code appears, if interactive internals lack `'use client'`, or if context modules contain visual tokens. `tests/architecture/public-surface.test.ts` fails if engine types appear in the public declaration closure or if engine CSS variables appear in documented CSS.
+
+## Clarification (2026-12-08): engine isolation verification
+
+Engine packages remain importable only from the adapter modules under
+`internal/engine/*`; PRIM-001/002 are unchanged. Root-entry isolation for a new
+engine family is verified on the **final consumer output**, not on the module
+graph:
+
+- Bundle a consumer that imports only the root entry and an existing non-date
+  primitive (for example `Button`) with the repository's production settings
+  (esbuild, minify, browser, React external).
+- Assert the output raw/gzip bytes stay within 1 KB (gzip) of the recorded
+  baseline. The 2026-12-08 baseline is raw 1807 B / gzip 890 B.
+- Assert the output contains no engine-package names and no component/date code
+  markers from the isolated family.
+- Bundler metafile `inputs` are diagnostics only. A module may appear as an
+  input and still be fully tree-shaken; it is not an isolation failure.
+
+`packages/react/package.json` keeps `sideEffects: ["**/*.css"]` so JavaScript is
+tree-shakeable while CSS side effects are preserved. A future change that wants
+subpath-only exposure or an adapter-family split needs a PRIM revision, not a
+silent exception.

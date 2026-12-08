@@ -302,3 +302,6 @@ export {
 } from './toast/index.js'
 
 export { LocaleProvider, useLocale, type LocaleProviderProps } from './locale/index.js'
+
+export { Calendar, type CalendarRootProps } from './calendar/index.js'
+export type { XuiDate } from './shared/date-types.js'

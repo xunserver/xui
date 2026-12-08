@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "count": 347,
+  "count": 362,
   "baselines": [
     {
       "project": "company-theme",
@@ -49,6 +49,12 @@
       "key": "breadcrumb--company--compact",
       "state": "default",
       "sha256": "2494d9255a84cb1e7412a738c13cb1f189b77d35689e9c22227e822f2fa2b22c"
+    },
+    {
+      "project": "company-theme",
+      "key": "calendar--company--compact",
+      "state": "default",
+      "sha256": "b44d2ff21f3b764166a974dc4871a0ad5cde2fde1833375384161ab87f75c8eb"
     },
     {
       "project": "company-theme",
@@ -262,6 +268,12 @@
     },
     {
       "project": "next-rsc",
+      "key": "calendar--trading-dark--compact",
+      "state": "default",
+      "sha256": "2cf01dace0dbff58d9fb990ce0d6b729b3026ee80bc92df5977588368cdd23f6"
+    },
+    {
+      "project": "next-rsc",
       "key": "card--trading-dark--compact",
       "state": "default",
       "sha256": "5cd7c8fd1fd55e2237d8b1e3d26c9a73b680be38ad54e7b68358e6354021cc80"
@@ -469,6 +481,12 @@
       "key": "breadcrumb--trading-dark--compact",
       "state": "default",
       "sha256": "7540a83e55b401c619c59302fdfb391c789722088fb136dcaf9f860fe2166ce0"
+    },
+    {
+      "project": "no-tailwind",
+      "key": "calendar--trading-dark--compact",
+      "state": "default",
+      "sha256": "2cf01dace0dbff58d9fb990ce0d6b729b3026ee80bc92df5977588368cdd23f6"
     },
     {
       "project": "no-tailwind",
@@ -901,6 +919,72 @@
       "key": "breadcrumb--trading-light--compact",
       "state": "default",
       "sha256": "f3c2011e9341f005e7ea80990a0ddbf0762d6adcbd648e9e7c7964a101423b1c"
+    },
+    {
+      "project": "visual-theme",
+      "key": "calendar--company--comfortable",
+      "state": "default",
+      "sha256": "79cc118b4925cb2919faed623236e413e8d5c7b16efe32c69039c63e999e4ac4"
+    },
+    {
+      "project": "visual-theme",
+      "key": "calendar--company--compact",
+      "state": "default",
+      "sha256": "0244ca64b81f83fd0f525022ade5e870107de125f91a07aab97db10af520f12a"
+    },
+    {
+      "project": "visual-theme",
+      "key": "calendar--company--default",
+      "state": "default",
+      "sha256": "a57fe4c74b8f42d3cf2a3518a1142e41c377442ca4ee63df23fa35365d4228d9"
+    },
+    {
+      "project": "visual-theme",
+      "key": "calendar--trading-dark--comfortable",
+      "state": "default",
+      "sha256": "a6fbf31ef978c47a1e3ada1a9e2220bda658d215965a166a8b144862bcb03ec4"
+    },
+    {
+      "project": "visual-theme",
+      "key": "calendar--trading-dark--compact",
+      "state": "default",
+      "sha256": "0bc8a534d2582633acf35b5dda7f089d4a9d2402f3410a99f9107eec3d82ce3c"
+    },
+    {
+      "project": "visual-theme",
+      "key": "calendar--trading-dark--compact",
+      "state": "disabled",
+      "sha256": "8eee761add0d755a3acd36a253737a919c0bb8f548de62297d6593715c641bfe"
+    },
+    {
+      "project": "visual-theme",
+      "key": "calendar--trading-dark--compact",
+      "state": "minmax",
+      "sha256": "69b4dddc28f6fad541f95be81db7f76791a132c4fbb1f860071f4cb7642aaea3"
+    },
+    {
+      "project": "visual-theme",
+      "key": "calendar--trading-dark--default",
+      "state": "default",
+      "sha256": "f4d0852c054952e2b920db4a7fbb16717fb22b09c7b00968131b4c357de65180"
+    },
+    {
+      "project": "visual-theme",
+      "key": "calendar--trading-light--comfortable",
+      "state": "default",
+      "sha256": "8f6191df55e12e3f5688d3b5e10a9ccf6932be5948982fce728d29c72bffe62e"
+    },
+    {
+      "project": "visual-theme",
+      "key": "calendar--trading-light--compact",
+      "state": "default",
+      "sha256": "159963cfbee4473a2d3418b4e2b71e0b5958f245b0fba5b9a6d3a494733562b8"
+    },
+    {
+      "project": "visual-theme",
+      "key": "calendar--trading-light--default",
+      "state": "default",
+      "sha256": "1a3edb1c33df0b11f88872368eefd641ef8ce6fd8690a9cf58f8e20379adcfd3"
     },
     {
       "project": "visual-theme",
@@ -1909,6 +1993,12 @@
       "key": "button",
       "state": "loading",
       "sha256": "56b3338b735ac9c776f8c4b2a33d1baa9b5d45cbc9033721aaa996d4220f1007"
+    },
+    {
+      "project": "vite-react",
+      "key": "calendar--trading-dark--compact",
+      "state": "default",
+      "sha256": "affdab2b4e7b910e9e51861712e44c9ca24ea6a5e1efb8b17126e7ebf1fb6064"
     },
     {
       "project": "vite-react",

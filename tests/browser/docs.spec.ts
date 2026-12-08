@@ -48,7 +48,7 @@ test.describe('docs site', () => {
     expect(manifest.schemaVersion).toBe(1)
     expect(manifest.releaseStage).toBe('pre-1.0')
     expect(manifest.sourceHash).toMatch(/^sha256:/)
-    expect(manifest.components).toHaveLength(47)
+    expect(manifest.components).toHaveLength(48)
     for (const component of manifest.components) {
       for (const example of component.examples) {
         expect(example.source).toContain(`data-testid="example-${component.slug}-${example.id}"`)
@@ -248,6 +248,23 @@ test('locale docs page renders the provider example and has no axe violations', 
     }
   }
   await expect(button).toBeFocused()
+  const results = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+    .analyze()
+  expect(results.violations.map((violation) => violation.id)).toEqual([])
+})
+
+
+test('calendar docs page exposes the APG grid and has no axe violations', async ({ page }) => {
+  await page.goto('/components/calendar/')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Calendar')
+  const example = page.getByTestId('example-calendar-basic')
+  const grid = example.getByRole('grid')
+  await expect(grid).toBeVisible()
+  const selected = example.locator('[data-date="2026-03-05"]')
+  await selected.focus()
+  await page.keyboard.press('ArrowRight')
+  await expect(example.locator('[data-date="2026-03-06"]')).toBeFocused()
   const results = await new AxeBuilder({ page })
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
     .analyze()

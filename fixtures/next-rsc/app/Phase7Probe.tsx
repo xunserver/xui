@@ -4,6 +4,7 @@ import { useEffect, useState, type ReactNode } from 'react'
 import {
   Alert,
   Avatar,
+  Calendar,
   Badge,
   Breadcrumb,
   Button,
@@ -23,6 +24,7 @@ import {
 } from '@xui/react'
 
 const COMPONENTS = [
+  'calendar',
   'locale',
   'alert',
   'toast',
@@ -276,8 +278,29 @@ function LocaleSection() {
   )
 }
 
+
+function CalendarSection({ state }: { state: string }) {
+  return (
+    <section aria-label="calendar gallery" data-testid="p7-calendar">
+      <Calendar.Root
+        today="2026-03-05"
+        defaultValue="2026-03-05"
+        min={state === 'minmax' ? '2026-03-03' : undefined}
+        max={state === 'minmax' ? '2026-03-20' : undefined}
+        disabled={state === 'disabled'}
+        readOnly={state === 'readonly'}
+      >
+        <Calendar.Header />
+        <Calendar.Grid />
+      </Calendar.Root>
+    </section>
+  )
+}
+
 function renderSection(query: ProbeQuery): ReactNode {
   switch (query.component) {
+    case 'calendar':
+      return <CalendarSection state={query.state} />
     case 'locale':
       return <LocaleSection />
     case 'alert':

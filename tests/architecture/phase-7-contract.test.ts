@@ -32,7 +32,7 @@ const compoundDirectories: Array<[string, string]> = [
 const simpleDirectories = ['progress', 'spinner', 'skeleton', 'badge', 'avatar', 'kbd', 'separator', 'pagination']
 
 const allSubpaths = [
-  'accordion','alert','alert-dialog','avatar','badge','breadcrumb','button','button-group','card','checkbox','collapsible','combobox','context-menu','description-list','dialog','drawer','dropdown-menu','empty-state','field','icon-button','input','input-group','kbd','native-select','number-field','pagination','panel','popover','progress','radio-group','resizable','select','separator','skeleton','spinner','switch','table','tabs','textarea','toast','toggle','toggle-group','toolbar','tooltip','visually-hidden','locale',
+  'accordion','alert','alert-dialog','avatar','badge','breadcrumb','button','button-group','card','checkbox','collapsible','combobox','context-menu','description-list','dialog','drawer','dropdown-menu','empty-state','field','icon-button','input','input-group','kbd','native-select','number-field','pagination','panel','popover','progress','radio-group','resizable','select','separator','skeleton','spinner','switch','table','tabs','textarea','toast','toggle','toggle-group','toolbar','tooltip','visually-hidden','locale','calendar',
 ]
 
 function firstLine(relative: string): string | undefined {
