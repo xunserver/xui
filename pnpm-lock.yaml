@@ -380,13 +380,13 @@ importers:
         specifier: 3.10.1
         version: 3.10.1(@types/react@19.2.18)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
       '@react-aria/datepicker':
-        specifier: ^3.17.1
+        specifier: 3.17.1
         version: 3.17.1(@types/react@19.2.18)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
       '@react-stately/calendar':
         specifier: 3.10.1
         version: 3.10.1(@types/react@19.2.18)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
       '@react-stately/datepicker':
-        specifier: ^3.17.1
+        specifier: 3.17.1
         version: 3.17.1(@types/react@19.2.18)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
       react-resizable-panels:
         specifier: 4.27.1

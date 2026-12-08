@@ -263,9 +263,9 @@
     "@radix-ui/react-toolbar": "1.2.2",
     "@radix-ui/react-tooltip": "1.4.2",
     "@react-aria/calendar": "3.10.1",
-    "@react-aria/datepicker": "^3.17.1",
+    "@react-aria/datepicker": "3.17.1",
     "@react-stately/calendar": "3.10.1",
-    "@react-stately/datepicker": "^3.17.1",
+    "@react-stately/datepicker": "3.17.1",
     "react-resizable-panels": "4.27.1"
   }
 }

@@ -37,7 +37,7 @@ a11y:
     - "Invalid or partial input never calls onValueChange."
 theming:
   classes: [".xui-date-picker", ".xui-date-picker-field", ".xui-date-picker-segment"]
-  dataAttributes: ["data-invalid", "data-disabled", "data-readonly"]
+  dataAttributes: ["data-invalid", "data-disabled"]
   cssVariables: []
 related: ["calendar", "field", "popover"]
 ---
@@ -72,9 +72,6 @@ Props type: `DatePickerRootProps`. Renders `<div>`.
 | `value` | `XuiDate \| null` | yes | — |
 | `defaultValue` | `XuiDate \| null` | yes | — |
 | `onValueChange` | `((value: XuiDate \| null) => void)` | yes | — |
-| `inputValue` | `string` | yes | — |
-| `defaultInputValue` | `string` | yes | — |
-| `onInputValueChange` | `((value: string) => void)` | yes | — |
 | `open` | `boolean` | yes | — |
 | `defaultOpen` | `boolean` | yes | — |
 | `onOpenChange` | `((open: boolean) => void)` | yes | — |
@@ -103,7 +100,7 @@ Props type: `DatePickerTriggerProps`. Renders `<button>`.
 
 | Prop | Type | Optional | Default |
 | --- | --- | --- | --- |
-| `children` | `ReactNode` | yes | — |
+| `data-testid` | `string` | yes | — |
 
 ### `DatePicker.Content`
 
@@ -126,9 +123,6 @@ export interface DatePickerRootProps {
     value?: XuiDate | null | undefined;
     defaultValue?: XuiDate | null | undefined;
     onValueChange?: ((value: XuiDate | null) => void) | undefined;
-    inputValue?: string | undefined;
-    defaultInputValue?: string | undefined;
-    onInputValueChange?: ((value: string) => void) | undefined;
     open?: boolean | undefined;
     defaultOpen?: boolean | undefined;
     onOpenChange?: ((open: boolean) => void) | undefined;
@@ -175,7 +169,6 @@ Uses Field border/danger/focus roles, surface/raised, and the Calendar tokens; n
 
 - `data-disabled`
 - `data-invalid`
-- `data-readonly`
 
 **CSS variables**
 

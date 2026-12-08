@@ -1,16 +1,30 @@
 'use client'
 
 import { createContext, useContext } from 'react'
-import type { useDateFieldState } from '@react-stately/datepicker'
+import type { EngineDateFieldState } from '../engine/adapter.js'
 import type { XuiDate } from '../../shared/date-types.js'
+import type { FieldContextValue } from '../../field/field-context.js'
 
-export type DatePickerFieldState = ReturnType<typeof useDateFieldState>
+export type DatePickerFieldState = EngineDateFieldState
 
 export interface DatePickerContextValue {
   fieldState: DatePickerFieldState
   locale: string
   today: XuiDate | undefined
   invalid: boolean | undefined
+  disabled: boolean
+  readOnly: boolean
+  required: boolean
+  min: XuiDate | undefined
+  max: XuiDate | undefined
+  isDateDisabled: ((date: XuiDate) => boolean) | undefined
+  setOpen: (open: boolean) => void
+  fieldRef: { current: HTMLDivElement | null }
+  name: string | undefined
+  form: string | undefined
+  lastCommittedRef: { current: XuiDate | null }
+  field: FieldContextValue | null
+  open: boolean
 }
 
 export const DatePickerContext = createContext<DatePickerContextValue | null>(null)

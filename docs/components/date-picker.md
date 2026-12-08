@@ -37,7 +37,7 @@ a11y:
     - "Invalid or partial input never calls onValueChange."
 theming:
   classes: [".xui-date-picker", ".xui-date-picker-field", ".xui-date-picker-segment"]
-  dataAttributes: ["data-invalid", "data-disabled", "data-readonly"]
+  dataAttributes: ["data-invalid", "data-disabled"]
   cssVariables: []
 related: ["calendar", "field", "popover"]
 ---

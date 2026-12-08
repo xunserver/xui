@@ -1,8 +1,7 @@
 'use client'
 
 import { useRef } from 'react'
-import type { DateSegment as EngineDateSegment } from '@react-stately/datepicker'
-import { EngineUseDateSegment } from '../engine/adapter.js'
+import { EngineUseDateSegment, type EngineDateSegment } from '../engine/adapter.js'
 import { useDatePickerContext } from './context.js'
 
 export function DateSegment({ segment }: { segment: EngineDateSegment }) {

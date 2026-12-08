@@ -937,18 +937,15 @@
     "DatePickerRootProps": {
       "keys": [
         "children",
-        "defaultInputValue",
         "defaultOpen",
         "defaultValue",
         "disabled",
         "form",
-        "inputValue",
         "invalid",
         "isDateDisabled",
         "max",
         "min",
         "name",
-        "onInputValueChange",
         "onInvalidChange",
         "onOpenChange",
         "onValueChange",
@@ -960,18 +957,15 @@
       ],
       "optional": [
         "children",
-        "defaultInputValue",
         "defaultOpen",
         "defaultValue",
         "disabled",
         "form",
-        "inputValue",
         "invalid",
         "isDateDisabled",
         "max",
         "min",
         "name",
-        "onInputValueChange",
         "onInvalidChange",
         "onOpenChange",
         "onValueChange",
@@ -985,12 +979,15 @@
     },
     "DatePickerTriggerProps": {
       "keys": [
-        "children"
+        "'data-testid'"
       ],
       "optional": [
-        "children"
+        "'data-testid'"
       ],
-      "unions": {}
+      "unions": {},
+      "extends": [
+        "ButtonHTMLAttributes"
+      ]
     },
     "DescriptionListDescriptionProps": {
       "keys": [],

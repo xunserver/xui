@@ -132,9 +132,6 @@ export interface DatePickerRootProps {
   value?: XuiDate | null | undefined
   defaultValue?: XuiDate | null | undefined
   onValueChange?: ((value: XuiDate | null) => void) | undefined
-  inputValue?: string | undefined
-  defaultInputValue?: string | undefined
-  onInputValueChange?: ((value: string) => void) | undefined
   open?: boolean | undefined
   defaultOpen?: boolean | undefined
   onOpenChange?: ((open: boolean) => void) | undefined
@@ -161,9 +158,9 @@ export const DatePicker = {
 }
 ```
 
-- `DatePicker.Content` renders the calendar surface internally (using Calendar parts and the root value/month state). It accepts the unified floating props from COMP-001: `side`, `align`, `distance`, `alignmentOffset`, `keepInView`, `viewportPadding`, `onDismiss`.
-- `DatePicker.Input` is the segmented date field (D3). `inputValue` is the formatted/editable text channel; it never becomes a `Date` object. `DatePicker.Trigger` is a button with `aria-haspopup="dialog"`, `aria-expanded`.
-- Commit timing: typing emits `onInputValueChange` only; Enter/blur parses the complete field and commits a valid `XuiDate`; partial/invalid input keeps the text, sets internal invalid, emits `onInvalidChange(true)` (D4), and never calls `onValueChange`. Escape reverts text to the last committed value. Clear sets `value=null` and `inputValue=''`.
+- `DatePicker.Content` renders the calendar surface internally, forwards min/max/disabled constraints, closes on selection, and returns focus. It accepts the unified floating props from COMP-001: `side`, `align`, `distance`, `alignmentOffset`, `keepInView`, `viewportPadding`, `onDismiss`.
+- `DatePicker.Input` is the segmented date field (D3); it has no free-text `inputValue` channel. `DatePicker.Trigger` is a button with `aria-haspopup="dialog"`, `aria-expanded`.
+- Commit timing: a complete, allowed date commits on entry/blur; partial, out-of-range, or disabled input sets internal invalid and never calls `onValueChange` (D-B). Escape restores the last committed value without emitting (D-C). Clear sets `value=null`.
 - Selecting a calendar day writes the same value and updates the text; the popup closes and focus returns to the input/trigger.
 - Native form: one hidden input with `name`/`form` carrying the canonical string or empty string.
 - DatePicker root uses `Field` context for label/description/error, `aria-invalid`, `aria-describedby`, `required`, `disabled`; no duplicate visible label.

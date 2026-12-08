@@ -313,7 +313,16 @@ test('captures the Phase 6 grid and state sweep', async ({ page }, testInfo) => 
       }
       if (component.key === 'date-picker' && state === 'invalid') {
         const field = page.locator('[data-testid="p7-date-picker"] .xui-date-picker-field')
-        expect(await field.evaluate((element) => getComputedStyle(element).borderColor)).not.toBe('')
+        const colors = await field.evaluate((element) => {
+          const scope = element.closest('[data-xui-theme]')
+          const probe = document.createElement('div')
+          probe.style.borderColor = 'var(--xui-danger)'
+          ;(scope ?? document.body).appendChild(probe)
+          const danger = getComputedStyle(probe).borderColor
+          probe.remove()
+          return { actual: getComputedStyle(element).borderColor, danger }
+        })
+        expect(colors.actual).toBe(colors.danger)
       }
       if (component.key === 'calendar' && state === 'focus-visible') {
         const target = page.locator('[data-testid="p7-calendar"] [role="gridcell"][tabindex="0"]')
@@ -590,7 +599,16 @@ test('captures the Phase 7 grid and state sweep', async ({ page }, testInfo) => 
       }
       if (component.key === 'date-picker' && state === 'invalid') {
         const field = page.locator('[data-testid="p7-date-picker"] .xui-date-picker-field')
-        expect(await field.evaluate((element) => getComputedStyle(element).borderColor)).not.toBe('')
+        const colors = await field.evaluate((element) => {
+          const scope = element.closest('[data-xui-theme]')
+          const probe = document.createElement('div')
+          probe.style.borderColor = 'var(--xui-danger)'
+          ;(scope ?? document.body).appendChild(probe)
+          const danger = getComputedStyle(probe).borderColor
+          probe.remove()
+          return { actual: getComputedStyle(element).borderColor, danger }
+        })
+        expect(colors.actual).toBe(colors.danger)
       }
       if (component.key === 'calendar' && state === 'focus-visible') {
         const target = page.locator('[data-testid="p7-calendar"] [role="gridcell"][tabindex="0"]')
@@ -605,7 +623,9 @@ test('captures the Phase 7 grid and state sweep', async ({ page }, testInfo) => 
         page,
         testInfo,
         `${component.key}--trading-dark--compact--${state}`,
-        phase7Target(page, component, state),
+        component.key === 'date-picker' && state === 'open'
+          ? undefined
+          : phase7Target(page, component, state),
       )
     }
   }

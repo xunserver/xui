@@ -1,5 +1,6 @@
 import { Button, Dialog, Popover } from '@xui/react'
 import { ComponentProbe } from './ComponentProbe.tsx'
+import { DatePickerModalProbe } from './DatePickerModalProbe.tsx'
 import { DataGridProbe } from './DataGridProbe.tsx'
 import { DesktopShellProbe } from './DesktopShellProbe.tsx'
 import { OverlayProbe } from './OverlayProbe.tsx'
@@ -21,6 +22,7 @@ export function App() {
   return (
     <div data-xui-theme="trading-dark" data-xui-density="compact" data-testid="theme-scope">
       <h1>XUI vite-react fixture</h1>
+      {probeParams?.get('probe') === 'datepicker-modal' ? <DatePickerModalProbe /> : null}
       <div
         data-xui-theme="trading-light"
         data-xui-density="comfortable"

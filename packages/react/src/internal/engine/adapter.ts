@@ -51,4 +51,5 @@ export {
 export {
   useDateFieldState as EngineUseDateFieldState,
   type DateSegment as EngineDateSegment,
+  type DateFieldState as EngineDateFieldState,
 } from '@react-stately/datepicker'

@@ -75,7 +75,7 @@ Rejected by ARCH-009. It would also create a maintenance burden for focus, dismi
 
 Calendar uses `@react-aria/calendar` 3.10.1 with `react-aria` 3.54.0 and
 `react-stately` 3.52.0, `@react-stately/calendar` 3.10.1, and
-`@internationalized/date` 3.12.4; all are Apache-2.0. The transitive
+`@internationalized/date` 3.12.4; DatePicker adds `@react-aria/datepicker` 3.17.1 and `@react-stately/datepicker` 3.17.1. All are Apache-2.0. The transitive
 `react-aria` 3.54.0 and `react-stately` 3.52.0 versions are pinned by
 `pnpm-lock.yaml` as well.
 

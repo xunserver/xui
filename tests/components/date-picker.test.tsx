@@ -15,7 +15,7 @@ function render(element: ReactElement) {
   return { container, unmount: () => { act(() => root.unmount()); container.remove() } }
 }
 
-function renderPicker(props: { defaultValue?: string; value?: string | null; min?: string; onValueChange?: (value: string | null) => void; onInvalidChange?: (invalid: boolean) => void } = {}) {
+function renderPicker(props: { defaultValue?: string; value?: string | null; min?: string; name?: string; form?: string; disabled?: boolean; readOnly?: boolean; onValueChange?: (value: string | null) => void; onInvalidChange?: (invalid: boolean) => void } = {}) {
   return render(
     <LocaleProvider locale="en">
       <DatePicker.Root today="2026-03-05" {...props}>
@@ -54,6 +54,19 @@ describe('DatePicker', () => {
     const valid = renderPicker({ value: '2026-03-01', min: '2026-02-01', onInvalidChange })
     expect(valid.container.querySelector('.xui-date-picker')?.hasAttribute('data-invalid')).toBe(false)
     valid.unmount()
+  })
+
+  it('wires name/form and disables clear/trigger when disabled', () => {
+    const onValueChange = vi.fn()
+    const view = renderPicker({ defaultValue: '2026-03-05', name: 'due', form: 'f', disabled: true, onValueChange })
+    const hidden = view.container.querySelector('input[type="hidden"]')
+    expect(hidden?.getAttribute('name')).toBe('due')
+    expect(hidden?.getAttribute('form')).toBe('f')
+    expect((view.container.querySelector('[data-testid="date-picker-clear"]') as HTMLButtonElement).disabled).toBe(true)
+    expect((view.container.querySelector('[data-testid="date-picker-trigger"]') as HTMLButtonElement).disabled).toBe(true)
+    act(() => (view.container.querySelector('[data-testid="date-picker-clear"]') as HTMLButtonElement).click())
+    expect(onValueChange).not.toHaveBeenCalled()
+    view.unmount()
   })
 
   it('clears the value', () => {
