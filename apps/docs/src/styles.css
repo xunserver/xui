@@ -28,6 +28,9 @@
   --docs-font-cjk: "XUI Noto Sans SC", "PingFang SC", "Hiragino Sans GB",
     "Microsoft YaHei";
   --docs-font-sans: var(--docs-font-cjk), var(--xui-font-sans);
+  --docs-font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+    "XUI Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+    monospace;
 }
 
 * {
@@ -68,7 +71,7 @@ summary:focus-visible,
 
 code,
 pre {
-  font-family: var(--xui-font-mono);
+  font-family: var(--docs-font-mono);
   font-size: 0.86em;
 }
 

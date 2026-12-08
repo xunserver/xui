@@ -5,6 +5,8 @@ test.describe('docs site', () => {
   test('serves every Chinese route as a real document', async ({ page }) => {
     await page.goto('/')
     await expect(page.getByRole('heading', { level: 1 })).toContainText('会描述自己的组件库')
+    await expect(page.locator('.docs-prose pre code').first()).toContainText('# 应用入口')
+    await expect(page.locator('.docs-prose pre code').first()).toContainText('保存更改')
 
     await page.goto('/components/')
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('全部组件')
@@ -38,6 +40,9 @@ test.describe('docs site', () => {
   test('serves every English route as a real document', async ({ page }) => {
     await page.goto('/en/')
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Components that describe themselves')
+    await expect(page.locator('.docs-prose pre code').first()).toContainText('# app entry')
+    await expect(page.locator('.docs-prose pre code').first()).toContainText('Save changes')
+    await expect(page.locator('.docs-prose pre code').first()).not.toContainText('应用入口')
 
     await page.goto('/en/components/')
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('All components')

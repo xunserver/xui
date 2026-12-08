@@ -110,6 +110,27 @@ test.describe('docs visual evidence', () => {
     )
   })
 
+  test('code blocks fall back to the bundled font for Chinese', async ({ page }, testInfo) => {
+    await prepare(page)
+    await page.goto('/')
+    await installVisualFonts(page)
+    await page.evaluate(() => document.fonts.ready)
+    await expectBundledFontRendered(page, '.docs-prose pre code')
+    await capture(page, testInfo, 'docs--dark--home-code--1440x900')
+
+    await page.goto('/components/button/')
+    await installVisualFonts(page)
+    await page
+      .getByTestId('docs-example-button-basic')
+      .locator('details')
+      .evaluate((element) => {
+        element.open = true
+      })
+    await page.evaluate(() => document.fonts.ready)
+    await expectBundledFontRendered(page, '.docs-example-source pre code')
+    await capture(page, testInfo, 'docs--dark--component-button-code--1440x900')
+  })
+
   test('Chinese and English pages produce different screenshots', async ({ page }) => {
     await prepare(page)
     await page.goto('/components/button/')

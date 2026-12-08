@@ -115,6 +115,37 @@ test('serves prerendered routes, assets, and AI artifacts under /xui/', async ({
   await expectLocaleLinks(page, 'en')
 })
 
+test('serves the bundled Chinese font and OFL license under /xui/', async ({ page, request }) => {
+  await page.goto('./')
+  const stylesheetHrefs = await page
+    .locator('link[rel="stylesheet"]')
+    .evaluateAll((links) => links.map((link) => link.getAttribute('href') ?? ''))
+  expect(stylesheetHrefs.length).toBeGreaterThan(0)
+
+  const fontPaths = new Set()
+  for (const href of stylesheetHrefs) {
+    const cssPath = href.startsWith('http') ? new URL(href).pathname : href
+    const cssResponse = await request.get(cssPath)
+    expect(cssResponse.status(), cssPath).toBe(200)
+    const css = await cssResponse.text()
+    for (const match of css.matchAll(/url\(([^)]*NotoSansSC[^)]*\.woff2)\)/g)) {
+      const raw = (match[1] ?? '').replaceAll('"', '').replaceAll("'", '')
+      fontPaths.add(raw.startsWith('http') ? new URL(raw).pathname : raw)
+    }
+  }
+  expect(fontPaths.size, [...fontPaths].join(', ')).toBeGreaterThanOrEqual(2)
+  for (const fontPath of fontPaths) {
+    const response = await request.get(fontPath)
+    expect(response.status(), fontPath).toBe(200)
+    expect(response.headers()['content-type'], fontPath).toContain('font/woff2')
+  }
+
+  const license = await request.get('fonts/OFL.txt')
+  expect(license.status()).toBe(200)
+  expect(license.headers()['content-type']).toContain('text/plain')
+  expect(await license.text()).toContain('SIL Open Font License')
+})
+
 test('the live demo loads in the site iframe and remains interactive', async ({ page }) => {
   await page.goto('live-demo/')
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Trading terminal')

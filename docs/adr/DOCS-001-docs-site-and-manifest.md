@@ -62,9 +62,12 @@ HTML for every page** (no hash routing):
   loaded with `font-display: swap` and a CJK `unicode-range`.
 - the stack is `"XUI Noto Sans SC"`, then `PingFang SC`,
   `Hiragino Sans GB`, `Microsoft YaHei`, then the existing `--xui-font-sans`
-  token; the XUI theme tokens are not modified. English and code keep their
-  existing stacks. Body font size and line height come from
-  `--xui-font-size-lg` and `--xui-line-height-normal`;
+  token; the XUI theme tokens are not modified. English keeps the existing
+  stack. Code and inline code use a site mono stack (`ui-monospace`,
+  `SFMono-Regular`, `SF Mono`, `Menlo`, `Consolas`) with the bundled CJK face
+  and system Chinese faces as fallbacks before `monospace`; the theme
+  `--xui-font-mono` token is unchanged. Body font size and line height come
+  from `--xui-font-size-lg` and `--xui-line-height-normal`;
 - live examples are imported from real `.tsx` files (no inline code fences as
   the only source); they hydrate on the client after the static HTML.
 
@@ -317,11 +320,13 @@ manifest exists to prevent.
   and 4.5:1 chrome contrast in both themes.
 - `tests/browser/docs-visual.spec.ts`: Chinese typography uses the bundled
   `XUI Noto Sans SC` face and token font size/line height; Chromium's platform
-  font query confirms the bundled face actually renders body and heading text;
-  the Chinese and English button screenshots hash differently.
+  font query confirms the bundled face actually renders body, heading, and
+  `pre code` text in the home quick start and a component example; the Chinese
+  and English button screenshots hash differently.
 - `tests/docs/font-coverage.test.ts`: both bundled woff2 files are under 2 MB;
   the OFL 1.1 file ships; every CJK character in both fragment trees, site
-  chrome, home copy, and generated AI artifacts exists in the font cmap.
+  chrome, home copy, example `.tsx` sources, quick-start/guide code, and
+  generated AI artifacts exists in the font cmap.
 - `tests/site/site.spec.ts`: under `/xui/`, every prerendered anchor stays
   under `/xui/`; Chinese pages link to Chinese component/guide routes and
   English pages to `/xui/en/…`; both llms artifacts are served.

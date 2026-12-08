@@ -4,7 +4,8 @@ import { siteHref } from '../base'
 import { ui } from '../i18n'
 import type { Lang } from '../router'
 
-const quickStart = `pnpm add @xui/react @xui/theme
+const quickStart: Record<Lang, string> = {
+  zh: `pnpm add @xui/react @xui/theme
 
 # 应用入口
 import '@xui/theme/trading-dark.css'
@@ -14,7 +15,19 @@ import { Button } from '@xui/react'
 
 export function Example() {
   return <Button variant="primary">保存更改</Button>
-}`
+}`,
+  en: `pnpm add @xui/react @xui/theme
+
+# app entry
+import '@xui/theme/trading-dark.css'
+import '@xui/react/styles.css'
+
+import { Button } from '@xui/react'
+
+export function Example() {
+  return <Button variant="primary">Save changes</Button>
+}`,
+}
 
 export function HomePage({ lang }: { lang: Lang }) {
   const strings = ui(lang)
@@ -62,7 +75,7 @@ export function HomePage({ lang }: { lang: Lang }) {
       </div>
       <section className="docs-section">
         <h2>{strings.quickStart}</h2>
-        <Markdown source={'```tsx\n' + quickStart + '\n```'} />
+        <Markdown source={'```tsx\n' + quickStart[lang] + '\n```'} />
       </section>
       <section className="docs-section docs-home-grid">
         {strings.homeGrid.map((card) => (

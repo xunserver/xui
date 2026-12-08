@@ -54,6 +54,37 @@ function siteCjkCharacters(): Map<string, string[]> {
   return characters
 }
 
+function collectCjk(files: string[]): Map<string, string[]> {
+  const characters = new Map<string, string[]>()
+  for (const file of files) {
+    const text = readFileSync(path.join(root, file), 'utf8')
+    for (const char of text) {
+      if (!isCjk(char)) continue
+      const sources = characters.get(char) ?? []
+      if (!sources.includes(file)) sources.push(file)
+      characters.set(char, sources)
+    }
+  }
+  return characters
+}
+
+function expectFontsCover(needed: Map<string, string[]>) {
+  for (const file of fontFiles) {
+    const font = fontkit.openSync(path.join(root, file))
+    const covered = new Set(font.characterSet)
+    const missing = [...needed.keys()].filter(
+      (char) => !covered.has(char.codePointAt(0) ?? -1),
+    )
+    expect(
+      missing.map((char) => `${char} (U+${(char.codePointAt(0) ?? 0).toString(16).toUpperCase()})`),
+      `${file} missing glyphs; first sources: ${missing
+        .slice(0, 5)
+        .map((char) => needed.get(char)?.slice(0, 2).join(', '))
+        .join(' | ')}`,
+    ).toEqual([])
+  }
+}
+
 describe('bundled Chinese web font', () => {
   it('ships sub-2MB woff2 subsets with the OFL license', () => {
     for (const file of fontFiles) {
@@ -66,22 +97,23 @@ describe('bundled Chinese web font', () => {
     expect(license).toContain('Version 1.1')
   })
 
-  it('covers every CJK character used by fragments, chrome, home copy, and AI artifacts', () => {
+  it('covers every CJK character used by fragments, chrome, home copy, code examples, and AI artifacts', () => {
     const needed = siteCjkCharacters()
     expect(needed.size).toBeGreaterThan(500)
-    for (const file of fontFiles) {
-      const font = fontkit.openSync(path.join(root, file))
-      const covered = new Set(font.characterSet)
-      const missing = [...needed.keys()].filter(
-        (char) => !covered.has(char.codePointAt(0) ?? -1),
-      )
-      expect(
-        missing.map((char) => `${char} (U+${(char.codePointAt(0) ?? 0).toString(16).toUpperCase()})`),
-        `${file} missing glyphs; first sources: ${missing
-          .slice(0, 5)
-          .map((char) => needed.get(char)?.slice(0, 2).join(', '))
-          .join(' | ')}`,
-      ).toEqual([])
+    expectFontsCover(needed)
+  })
+
+  it('covers CJK characters inside example sources and quick-start code', () => {
+    const sources = [
+      ...walk('docs/components/examples').filter((file) => file.endsWith('.tsx')),
+      'apps/docs/src/pages/HomePage.tsx',
+      'apps/docs/src/pages/GuidePage.tsx',
+    ]
+    const needed = collectCjk(sources)
+    expect(needed.size).toBeGreaterThan(10)
+    for (const char of ['主', '操', '作', '按', '钮', '保', '存', '更', '改', '应', '用', '入', '口']) {
+      expect(needed.has(char), `${char} is present in code sources`).toBe(true)
     }
+    expectFontsCover(needed)
   })
 })
