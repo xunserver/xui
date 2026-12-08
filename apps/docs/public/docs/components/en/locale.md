@@ -1,32 +1,51 @@
 ---
-name: "Locale"
-slug: "locale"
-category: "utility"
+name: Locale
+slug: locale
+category: utility
 package: "@xui/react"
 importPath: "@xui/react/locale"
-stability: "stable"
-since: "1.0.0"
-summary: "Provides a BCP 47 locale tag to XUI components without adding document direction."
+stability: stable
+since: 1.0.0
+summary: Provides a BCP 47 locale tag to XUI components without adding document direction.
 parts:
-  - name: "LocaleProvider"
-    props: "LocaleProviderProps"
-    element: "div"
+  - name: LocaleProvider
+    props: LocaleProviderProps
+    element: div
 examples:
-  - id: "basic"
+  - id: basic
+    title: Basic usage
+    description: Provide a locale tag to a subtree and show the value a component reads.
 typeShapes:
-  - "LocaleProviderProps"
+  - LocaleProviderProps
 propDefaults: {}
 a11y:
   keyboard:
-    - "LocaleProvider adds no focusable element and does not change keyboard order."
+    - keys: 不可聚焦
+      description: LocaleProvider adds no focusable element.
   notes:
-    - "LocaleProvider adds no DOM wrapper and does not change the document lang or direction."
-    - "Future date and number formatting components will read the nearest provider; the default locale is en."
+    - LocaleProvider does not change the document language; html lang still controls the page.
 theming:
   classes: []
   dataAttributes: []
   cssVariables: []
-related: ["field"]
+related:
+  - field
+whenToUse:
+  - Use to provide a BCP 47 locale tag to XUI components.
+  - Use to override the default locale for a subtree without changing document direction.
+  - Use to prepare a shared locale context for future date and number formatting components.
+notes:
+  - LocaleProvider adds no DOM wrapper and does not change document.lang or dir.
+  - The application sets html lang/dir for page-level language and direction.
+  - The default locale is en; components use it when no provider is present.
+  - Use a valid BCP 47 tag, not a display name.
+keywords:
+  - 语言环境
+  - 本地化
+  - locale
+  - bcp 47
+  - provider
+  - language
 ---
 
 ## Overview
@@ -77,12 +96,11 @@ The provider adds no focusable element, landmark, or live region. W1 does not ad
 
 **Keyboard**
 
-- **LocaleProvider adds no focusable element and does not change keyboard order.**: LocaleProvider adds no focusable element and does not change keyboard order.
+- **不可聚焦**: LocaleProvider adds no focusable element.
 
 **Notes**
 
-- LocaleProvider adds no DOM wrapper and does not change the document lang or direction.
-- Future date and number formatting components will read the nearest provider; the default locale is en.
+- LocaleProvider does not change the document language; html lang still controls the page.
 
 ## Theming
 
@@ -102,7 +120,9 @@ _None._
 
 ## Examples
 
-### basic
+### Basic usage
+
+Provide a locale tag to a subtree and show the value a component reads.
 
 Published source: [`docs/examples/locale/basic.tsx`](../examples/locale/basic.tsx).
 

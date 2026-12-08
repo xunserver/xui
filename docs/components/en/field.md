@@ -1,54 +1,75 @@
 ---
-name: "Field"
-slug: "field"
-category: "forms"
+name: Field
+slug: field
+category: forms
 package: "@xui/react"
 importPath: "@xui/react/field"
-stability: "stable"
-since: "1.0.0-rc.0"
-summary: "Composes a label, control, description, and error with shared ids and ARIA."
+stability: stable
+since: 1.0.0-rc.0
+summary: Composes a label, control, description, and error with shared ids and ARIA.
 parts:
-  - name: "Field.Root"
-    props: "FieldRootProps"
-    element: "div"
-  - name: "Field.Label"
-    props: "FieldLabelProps"
-    element: "label"
-  - name: "Field.Description"
-    props: "FieldDescriptionProps"
-    element: "div"
-  - name: "Field.Error"
-    props: "FieldErrorProps"
-    element: "div"
+  - name: Field.Root
+    props: FieldRootProps
+    element: div
+  - name: Field.Label
+    props: FieldLabelProps
+    element: label
+  - name: Field.Description
+    props: FieldDescriptionProps
+    element: div
+  - name: Field.Error
+    props: FieldErrorProps
+    element: div
 examples:
-  - id: "basic"
-  - id: "validation"
+  - id: basic
+    title: Basic usage
+    description: Compose a label, input, and description with automatic id and ARIA wiring.
+  - id: validation
+    title: Validation and errors
+    description: Use invalid and Field.Error, and submit a noValidate form.
 propDefaults: {}
 a11y:
   keyboard:
-    - "Tab reaches the labelled control."
+    - keys: Tab
+      description: Focus moves to the control associated with the Field.
   notes:
-    - "Field owns ids, aria-describedby, aria-invalid, and required wiring. It does not own value or validation state."
-    - "invalid controls the error state; hasError tells Field that a Field.Error child exists; Field.Error renders only when invalid is true."
-    - "Field.Root required propagates the native required attribute. Use form noValidate when you want onSubmit to run with XUI validation."
-    - "In a Server Component, pass hasDescription and hasError explicitly because the client cannot detect server-rendered children."
+    - Field connects ids, aria-describedby, aria-invalid, and required; error text must be announced.
 theming:
   classes:
-    - ".xui-field"
-    - ".xui-field-description"
-    - ".xui-field-error"
-    - ".xui-field-label"
+    - .xui-field
+    - .xui-field-description
+    - .xui-field-error
+    - .xui-field-label
   dataAttributes:
-    - "data-disabled"
-    - "data-group"
-    - "data-invalid"
-    - "data-required"
+    - data-disabled
+    - data-group
+    - data-invalid
+    - data-required
   cssVariables: []
 related:
-  - "input"
-  - "input-group"
-  - "textarea"
-  - "number-field"
+  - input
+  - input-group
+  - textarea
+  - number-field
+whenToUse:
+  - Use to combine a label, control, description, and error into one accessible field.
+  - Use when Field should generate and connect ids, aria-describedby, aria-invalid, and required.
+  - Use in Server Components when composing form controls and passing hasDescription/hasError explicitly.
+notes:
+  - Field does not own the value or validation state; the control owns the value and invalid is the app result.
+  - invalid controls the error state, hasError tells the client composition that a Field.Error child exists, and Field.Error renders only when invalid is true.
+  - Field.Root required propagates native required; set noValidate on the form when onSubmit should run XUI validation.
+  - In Server Components the client cannot inspect server-rendered children, so pass hasDescription and hasError explicitly.
+  - Use InputGroup for prefixes or attached actions instead of hand-wiring ids and ARIA around Field.
+keywords:
+  - 表单域
+  - 标签
+  - 错误
+  - 字段
+  - field
+  - label
+  - validation
+  - aria
 ---
 
 ## Overview

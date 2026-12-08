@@ -1,51 +1,73 @@
 ---
-name: "DescriptionList"
-nameZh: "描述列表"
-slug: "description-list"
-category: "display"
+name: DescriptionList
+nameZh: 描述列表
+slug: description-list
+category: display
 package: "@xui/react"
 importPath: "@xui/react/description-list"
-stability: "stable"
-since: "1.0.0-rc.0"
-summary: "语义化的术语与描述配对列表。"
+stability: stable
+since: 1.0.0-rc.0
+summary: 语义化的术语与描述配对列表。
 parts:
-  - name: "DescriptionList.Root"
-    props: "DescriptionListRootProps"
-    element: "dl"
-  - name: "DescriptionList.Term"
-    props: "DescriptionListTermProps"
-    element: "dt"
-  - name: "DescriptionList.Description"
-    props: "DescriptionListDescriptionProps"
-    element: "dd"
+  - name: DescriptionList.Root
+    props: DescriptionListRootProps
+    element: dl
+  - name: DescriptionList.Term
+    props: DescriptionListTermProps
+    element: dt
+  - name: DescriptionList.Description
+    props: DescriptionListDescriptionProps
+    element: dd
 examples:
-  - id: "basic"
+  - id: basic
+    title: 基础用法
+    description: 展示一组术语与描述配对的只读信息。
 propDefaults: {}
 a11y:
   keyboard:
-    - "DescriptionList is not focusable."
+    - keys: 不可聚焦
+      descriptionZh: 描述列表本身不进入 Tab 顺序。
   notes:
-    - "Use it for read-only key/value summaries, not form inputs."
+    - 使用原生 dl/dt/dd 结构，让读屏器正确关联术语与描述。
 theming:
   classes:
-    - ".xui-description-list"
-    - ".xui-description-list-description"
-    - ".xui-description-list-term"
+    - .xui-description-list
+    - .xui-description-list-description
+    - .xui-description-list-term
   dataAttributes: []
   cssVariables:
-    - "--description-list-term-fg"
+    - --description-list-term-fg
 related:
-  - "badge"
-  - "avatar"
-  - "card"
-  - "kbd"
+  - badge
+  - avatar
+  - card
+  - kbd
+contentLocale: zh-CN
+whenToUse:
+  - 需要展示只读的术语与值配对（如订单摘要、账户信息）时使用。
+  - 需要语义化的 dl/dt/dd 结构而不是表格时使用。
+  - 需要在详情面板或卡片中排列多组键值时使用。
+notes:
+  - DescriptionList 是只读展示，不承载输入或编辑。
+  - 需要可排序、可比较的多列数据时用 Table；需要批量数据时用 DataGrid。
+  - 术语与描述必须一一对应，不要用空 dd 占位。
+  - 布局由外部容器控制；不要把 DescriptionList 当作网格系统。
+keywords:
+  - 描述列表
+  - 键值
+  - 详情
+  - description list
+  - term
+  - definition
 ---
 
 ## Overview
 
-DescriptionList groups terms and their descriptions as a native `<dl>`.
+DescriptionList 用语义化的 `dl`、`dt`、`dd` 展示只读的术语与描述配对，适合订单摘要、账户信息等键值场景。
 
 ## Usage
+
+需要只读的键值展示时使用；可排序、可比较的多列数据用 Table。
 
 ```tsx
 import { DescriptionList } from '@xui/react'
@@ -56,7 +78,7 @@ import { DescriptionList } from '@xui/react'
 </DescriptionList.Root>
 ```
 
-Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/description-list`. Only components that own browser state need a client boundary.
+Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/description-list` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
 ## Props
 

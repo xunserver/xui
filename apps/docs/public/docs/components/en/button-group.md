@@ -1,36 +1,55 @@
 ---
-name: "ButtonGroup"
-slug: "button-group"
-category: "actions"
+name: ButtonGroup
+slug: button-group
+category: actions
 package: "@xui/react"
 importPath: "@xui/react/button-group"
-stability: "stable"
-since: "1.0.0-rc.0"
-summary: "Joins related buttons into one horizontal or vertical control group."
+stability: stable
+since: 1.0.0-rc.0
+summary: Joins related buttons into one horizontal or vertical control group.
 parts:
-  - name: "ButtonGroup"
-    props: "ButtonGroupProps"
-    element: "div"
+  - name: ButtonGroup
+    props: ButtonGroupProps
+    element: div
 examples:
-  - id: "basic"
-propDefaults: 
-  orientation: "horizontal"
+  - id: basic
+    title: Basic usage
+    description: Join related buttons into one group with shared borders and spacing.
+propDefaults:
+  orientation: horizontal
 a11y:
   keyboard:
-    - "Tab moves between the buttons in the group."
+    - keys: Tab
+      description: Move between buttons in the group in normal tab order.
   notes:
-    - "The group is layout-only and does not change button semantics."
+    - Give the group a visible title or aria-label that explains the set of actions.
 theming:
   classes:
-    - ".xui-button-group"
+    - .xui-button-group
   dataAttributes:
-    - "data-orientation"
+    - data-orientation
   cssVariables: []
 related:
-  - "button"
-  - "icon-button"
-  - "toggle"
-  - "toggle-group"
+  - button
+  - icon-button
+  - toggle
+  - toggle-group
+whenToUse:
+  - Use to join closely related actions into one group with shared spacing and borders.
+  - Use orientation for horizontal or vertical arrangement.
+  - Use when users should perceive the actions as one set.
+notes:
+  - ButtonGroup is layout only; it does not change button semantics or own selection.
+  - Do not mix unrelated actions or conflicting hierarchy in one group.
+  - Use ToggleGroup for pressed state and DropdownMenu for menus.
+  - Keep hierarchy clear; do not make every button primary just because they are joined.
+keywords:
+  - 按钮组
+  - 分组
+  - 工具栏
+  - button group
+  - segmented
+  - actions
 ---
 
 ## Overview
@@ -68,11 +87,11 @@ Keyboard and assistive-technology notes are generated from this fragment's front
 
 **Keyboard**
 
-- **Tab moves between the buttons in the group.**: Tab moves between the buttons in the group.
+- **Tab**: Move between buttons in the group in normal tab order.
 
 **Notes**
 
-- The group is layout-only and does not change button semantics.
+- Give the group a visible title or aria-label that explains the set of actions.
 
 ## Theming
 
@@ -92,7 +111,9 @@ _None._
 
 ## Examples
 
-### basic
+### Basic usage
+
+Join related buttons into one group with shared borders and spacing.
 
 Published source: [`docs/examples/button-group/basic.tsx`](../examples/button-group/basic.tsx).
 

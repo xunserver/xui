@@ -1,40 +1,61 @@
 ---
-name: "Switch"
-slug: "switch"
-category: "forms"
+name: Switch
+slug: switch
+category: forms
 package: "@xui/react"
 importPath: "@xui/react/switch"
-stability: "stable"
-since: "1.0.0-rc.0"
-summary: "Persistent on/off control with switch semantics."
+stability: stable
+since: 1.0.0-rc.0
+summary: Persistent on/off control with switch semantics.
 parts:
-  - name: "Switch"
-    props: "SwitchProps"
-    element: "button"
+  - name: Switch
+    props: SwitchProps
+    element: button
 examples:
-  - id: "basic"
-  - id: "states"
+  - id: basic
+    title: Basic usage
+    description: Associate a label with a switch that applies immediately.
+  - id: states
+    title: States
+    description: Show on, off, and disabled states.
 propDefaults: {}
 a11y:
   keyboard:
-    - "Space toggles the switch."
+    - keys: Space
+      description: Toggle the switch.
   notes:
-    - "Switch uses role=switch; it has no indeterminate state."
+    - Use role=switch and aria-checked; the label should explain the effect of enabling it.
 theming:
   classes:
-    - ".xui-switch"
-    - ".xui-switch-thumb"
+    - .xui-switch
+    - .xui-switch-thumb
   dataAttributes:
-    - "data-disabled"
-    - "data-invalid"
+    - data-disabled
+    - data-invalid
   cssVariables:
-    - "--switch-bg"
-    - "--switch-thumb"
+    - --switch-bg
+    - --switch-thumb
 related:
-  - "field"
-  - "input"
-  - "input-group"
-  - "textarea"
+  - field
+  - input
+  - input-group
+  - textarea
+whenToUse:
+  - Use for a persistent toggle that applies immediately, such as enabling notifications.
+  - Use when switch semantics fit better than choice semantics.
+  - Use for controlled or uncontrolled boolean state.
+notes:
+  - Switch uses role=switch and has no indeterminate state; use Checkbox mixed for partial selection.
+  - Use Checkbox when the choice should apply only after the user saves.
+  - Associate a label with the switch and explain the effect of turning it on.
+  - Toggle feedback should be immediate; roll back and explain when an async change fails.
+keywords:
+  - 开关
+  - 切换
+  - 启用
+  - switch
+  - toggle
+  - on off
 ---
 
 ## Overview
@@ -75,11 +96,11 @@ Keyboard and assistive-technology notes are generated from this fragment's front
 
 **Keyboard**
 
-- **Space toggles the switch.**: Space toggles the switch.
+- **Space**: Toggle the switch.
 
 **Notes**
 
-- Switch uses role=switch; it has no indeterminate state.
+- Use role=switch and aria-checked; the label should explain the effect of enabling it.
 
 ## Theming
 
@@ -102,7 +123,9 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 
 ## Examples
 
-### basic
+### Basic usage
+
+Associate a label with a switch that applies immediately.
 
 Published source: [`docs/examples/switch/basic.tsx`](../examples/switch/basic.tsx).
 
@@ -118,7 +141,9 @@ export default function SwitchBasic() {
 }
 ```
 
-### states
+### States
+
+Show on, off, and disabled states.
 
 Published source: [`docs/examples/switch/states.tsx`](../examples/switch/states.tsx).
 

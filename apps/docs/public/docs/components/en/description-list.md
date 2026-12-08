@@ -1,43 +1,62 @@
 ---
-name: "DescriptionList"
-slug: "description-list"
-category: "display"
+name: DescriptionList
+slug: description-list
+category: display
 package: "@xui/react"
 importPath: "@xui/react/description-list"
-stability: "stable"
-since: "1.0.0-rc.0"
-summary: "Semantic term and description pairs."
+stability: stable
+since: 1.0.0-rc.0
+summary: Semantic term and description pairs.
 parts:
-  - name: "DescriptionList.Root"
-    props: "DescriptionListRootProps"
-    element: "dl"
-  - name: "DescriptionList.Term"
-    props: "DescriptionListTermProps"
-    element: "dt"
-  - name: "DescriptionList.Description"
-    props: "DescriptionListDescriptionProps"
-    element: "dd"
+  - name: DescriptionList.Root
+    props: DescriptionListRootProps
+    element: dl
+  - name: DescriptionList.Term
+    props: DescriptionListTermProps
+    element: dt
+  - name: DescriptionList.Description
+    props: DescriptionListDescriptionProps
+    element: dd
 examples:
-  - id: "basic"
+  - id: basic
+    title: Basic usage
+    description: Show read-only term and description pairs.
 propDefaults: {}
 a11y:
   keyboard:
-    - "DescriptionList is not focusable."
+    - keys: 不可聚焦
+      description: The description list itself is not in the tab order.
   notes:
-    - "Use it for read-only key/value summaries, not form inputs."
+    - Use native dl/dt/dd structure so screen readers associate terms and descriptions.
 theming:
   classes:
-    - ".xui-description-list"
-    - ".xui-description-list-description"
-    - ".xui-description-list-term"
+    - .xui-description-list
+    - .xui-description-list-description
+    - .xui-description-list-term
   dataAttributes: []
   cssVariables:
-    - "--description-list-term-fg"
+    - --description-list-term-fg
 related:
-  - "badge"
-  - "avatar"
-  - "card"
-  - "kbd"
+  - badge
+  - avatar
+  - card
+  - kbd
+whenToUse:
+  - Use for read-only term/value pairs such as order summaries or account details.
+  - Use when semantic dl/dt/dd markup fits better than a table.
+  - Use to arrange key/value groups inside detail panels or cards.
+notes:
+  - DescriptionList is read-only and does not carry inputs or editing.
+  - Use Table for sortable, comparable columns and DataGrid for large datasets.
+  - Every term must have a description; do not use empty dd placeholders.
+  - Layout belongs to the surrounding container; do not treat DescriptionList as a grid system.
+keywords:
+  - 描述列表
+  - 键值
+  - 详情
+  - description list
+  - term
+  - definition
 ---
 
 ## Overview
@@ -104,11 +123,11 @@ Keyboard and assistive-technology notes are generated from this fragment's front
 
 **Keyboard**
 
-- **DescriptionList is not focusable.**: DescriptionList is not focusable.
+- **不可聚焦**: The description list itself is not in the tab order.
 
 **Notes**
 
-- Use it for read-only key/value summaries, not form inputs.
+- Use native dl/dt/dd structure so screen readers associate terms and descriptions.
 
 ## Theming
 
@@ -130,7 +149,9 @@ _None._
 
 ## Examples
 
-### basic
+### Basic usage
+
+Show read-only term and description pairs.
 
 Published source: [`docs/examples/description-list/basic.tsx`](../examples/description-list/basic.tsx).
 

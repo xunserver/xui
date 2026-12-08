@@ -1,60 +1,83 @@
 ---
-name: "Accordion"
-slug: "accordion"
-category: "navigation"
+name: Accordion
+slug: accordion
+category: navigation
 package: "@xui/react"
 importPath: "@xui/react/accordion"
-stability: "stable"
-since: "1.0.0-rc.0"
-summary: "Disclosure list with single or multiple expanded items."
+stability: stable
+since: 1.0.0-rc.0
+summary: Disclosure list with single or multiple expanded items.
 parts:
-  - name: "Accordion.Root (single)"
-    props: "AccordionSingleRootProps"
-    element: "div"
-  - name: "Accordion.Root (multiple)"
-    props: "AccordionMultipleRootProps"
-    element: "div"
-  - name: "Accordion.Item"
-    props: "AccordionItemProps"
-    element: "div"
-  - name: "Accordion.Header"
-    props: "AccordionHeaderProps"
-    element: "h3"
-  - name: "Accordion.Trigger"
-    props: "AccordionTriggerProps"
-    element: "button"
-  - name: "Accordion.Indicator"
-    props: "AccordionIndicatorProps"
-    element: "span"
-  - name: "Accordion.Content"
-    props: "AccordionContentProps"
-    element: "div"
+  - name: Accordion.Root (single)
+    props: AccordionSingleRootProps
+    element: div
+  - name: Accordion.Root (multiple)
+    props: AccordionMultipleRootProps
+    element: div
+  - name: Accordion.Item
+    props: AccordionItemProps
+    element: div
+  - name: Accordion.Header
+    props: AccordionHeaderProps
+    element: h3
+  - name: Accordion.Trigger
+    props: AccordionTriggerProps
+    element: button
+  - name: Accordion.Indicator
+    props: AccordionIndicatorProps
+    element: span
+  - name: Accordion.Content
+    props: AccordionContentProps
+    element: div
 examples:
-  - id: "basic"
-  - id: "multiple"
+  - id: basic
+    title: Basic usage
+    description: "Single-open accordion: one panel at a time for settings or grouped guidance."
+  - id: multiple
+    title: Multiple open
+    description: "Multiple mode: keep several panels open for side-by-side reading."
 propDefaults: {}
 a11y:
   keyboard:
-    - "Enter and Space expand; Arrow keys move between headers."
+    - keys: Enter / Space
+      description: Expand or collapse the focused panel.
+    - keys: 方向键
+      description: Move focus between panel headers.
   notes:
-    - "selectionMode chooses single or multiple. Single mode can allow collapse."
+    - Header buttons expose aria-expanded; each panel stays associated with its header.
 theming:
   classes:
-    - ".xui-accordion"
-    - ".xui-accordion-content"
-    - ".xui-accordion-header"
-    - ".xui-accordion-indicator"
-    - ".xui-accordion-item"
-    - ".xui-accordion-trigger"
+    - .xui-accordion
+    - .xui-accordion-content
+    - .xui-accordion-header
+    - .xui-accordion-indicator
+    - .xui-accordion-item
+    - .xui-accordion-trigger
   dataAttributes: []
   cssVariables:
-    - "--accordion-bg"
-    - "--accordion-trigger-hover-bg"
+    - --accordion-bg
+    - --accordion-trigger-hover-bg
 related:
-  - "tabs"
-  - "collapsible"
-  - "breadcrumb"
-  - "pagination"
+  - tabs
+  - collapsible
+  - breadcrumb
+  - pagination
+whenToUse:
+  - Use to hide several groups of peer content behind headers and let users expand what they need.
+  - Use when headers describe the content well enough that users do not need every detail at once.
+  - Use selectionMode to switch between single-open and multiple-open behavior.
+notes:
+  - Single mode allows the open panel to collapse by default; set allowCollapse when at least one panel must stay open.
+  - Accordion groups content; it is not page navigation. Use Tabs or side navigation for routing.
+  - Consider keepMounted for heavy panels so expanding does not remount content.
+  - Accordion manages a set of panels; Collapsible is a single disclosure region.
+keywords:
+  - 手风琴
+  - 折叠
+  - 展开
+  - accordion
+  - collapse
+  - disclosure
 ---
 
 ## Overview

@@ -1,38 +1,57 @@
 ---
-name: "Progress"
-slug: "progress"
-category: "feedback"
+name: Progress
+slug: progress
+category: feedback
 package: "@xui/react"
 importPath: "@xui/react/progress"
-stability: "stable"
-since: "1.0.0-rc.0"
-summary: "Determinate or indeterminate progress indicator."
+stability: stable
+since: 1.0.0-rc.0
+summary: Determinate or indeterminate progress indicator.
 parts:
-  - name: "Progress"
-    props: "ProgressProps"
-    element: "progress"
+  - name: Progress
+    props: ProgressProps
+    element: progress
 examples:
-  - id: "basic"
-propDefaults: 
+  - id: basic
+    title: Basic usage
+    description: Show determinate and indeterminate progress.
+propDefaults:
   max: "100"
 a11y:
   keyboard:
-    - "Progress is not focusable."
+    - keys: 不可聚焦
+      description: The progress bar itself is not in the tab order.
   notes:
-    - "Omit value for indeterminate progress; provide label for its accessible name."
+    - Use progressbar semantics with a label and current value; do not fake a percentage when indeterminate.
 theming:
   classes:
-    - ".xui-progress"
+    - .xui-progress
   dataAttributes:
-    - "data-state"
+    - data-state
   cssVariables:
-    - "--progress-bar"
-    - "--progress-track"
+    - --progress-bar
+    - --progress-track
 related:
-  - "alert"
-  - "toast"
-  - "spinner"
-  - "skeleton"
+  - alert
+  - toast
+  - spinner
+  - skeleton
+whenToUse:
+  - Use determinate progress to show the completion ratio of a task.
+  - Use indeterminate progress when the duration is unknown but work is ongoing.
+  - Use when screen readers should read the progress value and label.
+notes:
+  - Do not fake a percentage for indeterminate work; omit value.
+  - Progress is not focusable; pair it with text when it is the only status signal.
+  - For cancellable long tasks, place the cancel action outside Progress.
+  - Do not use Progress for ratings or capacity; it represents task progress.
+keywords:
+  - 进度条
+  - 加载
+  - 进度
+  - progress
+  - loading
+  - determinate
 ---
 
 ## Overview

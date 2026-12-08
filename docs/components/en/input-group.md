@@ -1,52 +1,72 @@
 ---
-name: "InputGroup"
-slug: "input-group"
-category: "forms"
+name: InputGroup
+slug: input-group
+category: forms
 package: "@xui/react"
 importPath: "@xui/react/input-group"
-stability: "stable"
-since: "1.0.0-rc.0"
-summary: "Adds prefixes, suffixes, addons, and actions around an input."
+stability: stable
+since: 1.0.0-rc.0
+summary: Adds prefixes, suffixes, addons, and actions around an input.
 parts:
-  - name: "InputGroup.Root"
-    props: "InputGroupRootProps"
-    element: "div"
-  - name: "InputGroup.Prefix"
-    props: "InputGroupPrefixProps"
-    element: "span"
-  - name: "InputGroup.Suffix"
-    props: "InputGroupSuffixProps"
-    element: "span"
-  - name: "InputGroup.Addon"
-    props: "InputGroupAddonProps"
-    element: "span"
-  - name: "InputGroup.Action"
-    props: "InputGroupActionProps"
-    element: "div"
+  - name: InputGroup.Root
+    props: InputGroupRootProps
+    element: div
+  - name: InputGroup.Prefix
+    props: InputGroupPrefixProps
+    element: span
+  - name: InputGroup.Suffix
+    props: InputGroupSuffixProps
+    element: span
+  - name: InputGroup.Addon
+    props: InputGroupAddonProps
+    element: span
+  - name: InputGroup.Action
+    props: InputGroupActionProps
+    element: div
 examples:
-  - id: "basic"
+  - id: basic
+    title: Basic usage
+    description: Compose a text prefix and attached action around an input.
 propDefaults: {}
 a11y:
   keyboard:
-    - "Focus follows the wrapped control."
+    - keys: Tab
+      description: Focus moves through the input and attached actions in normal order.
   notes:
-    - "InputGroup is visual composition only and does not own the value."
+    - Prefixes and suffixes are visual aids; Field still connects the label and description to the input.
 theming:
   classes:
-    - ".xui-input-group"
-    - ".xui-input-group-action"
-    - ".xui-input-group-addon"
-    - ".xui-input-group-prefix"
-    - ".xui-input-group-suffix"
+    - .xui-input-group
+    - .xui-input-group-action
+    - .xui-input-group-addon
+    - .xui-input-group-prefix
+    - .xui-input-group-suffix
   dataAttributes: []
   cssVariables:
-    - "--input-group-bg"
-    - "--input-group-border"
+    - --input-group-bg
+    - --input-group-border
 related:
-  - "field"
-  - "input"
-  - "textarea"
-  - "number-field"
+  - field
+  - input
+  - textarea
+  - number-field
+whenToUse:
+  - Use for prefixes, suffixes, units, or attached actions around an input.
+  - Use to visually join an input with a button, icon, or text.
+  - Use when the native input semantics should stay intact and only the wrapper changes.
+notes:
+  - InputGroup is visual composition only; it does not own the value or change the native input API.
+  - Prefix or suffix text does not replace a label; Field still provides the label.
+  - Do not cram multiple independent inputs into one InputGroup; compose them with Field.
+  - Attached buttons need accessible names; do not rely on an icon alone.
+keywords:
+  - 输入框组
+  - 前后缀
+  - 附加操作
+  - input group
+  - prefix
+  - suffix
+  - addon
 ---
 
 ## Overview

@@ -155,7 +155,7 @@ describe('docs frontmatter', () => {
     const translated = fragments.filter(
       (fragment) => fragment.frontmatter?.contentLocale === 'zh-CN',
     )
-    expect(translated.length).toBeGreaterThan(0)
+    expect(translated).toHaveLength(fragments.length)
     for (const fragment of translated) {
       expect(fragment.frontmatter?.nameZh, fragment.relative).toMatch(/[一-鿿]/)
       expect(fragment.frontmatter?.summary, fragment.relative).toMatch(/[一-鿿]/)

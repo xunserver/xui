@@ -1,40 +1,61 @@
 ---
-name: "NumberField"
-slug: "number-field"
-category: "forms"
+name: NumberField
+slug: number-field
+category: forms
 package: "@xui/react"
 importPath: "@xui/react/number-field"
-stability: "stable"
-since: "1.0.0-rc.0"
-summary: "Numeric input with native number semantics."
+stability: stable
+since: 1.0.0-rc.0
+summary: Numeric input with native number semantics.
 parts:
-  - name: "NumberField"
-    props: "NumberFieldProps"
-    element: "input"
+  - name: NumberField
+    props: NumberFieldProps
+    element: input
 examples:
-  - id: "basic"
-  - id: "states"
+  - id: basic
+    title: Basic usage
+    description: Enter a number with native number semantics, step, and range constraints.
+  - id: states
+    title: States
+    description: Show disabled and read-only states.
 propDefaults: {}
 a11y:
   keyboard:
-    - "Arrow keys step the value where the browser supports it."
+    - keys: 方向键
+      description: Step the value where the browser supports it.
   notes:
-    - "NumberField is a generic numeric control; it carries no trading semantics."
+    - Keep native number semantics; explain range and step in visible guidance.
 theming:
   classes:
-    - ".xui-number-field"
+    - .xui-number-field
   dataAttributes:
-    - "data-disabled"
-    - "data-invalid"
+    - data-disabled
+    - data-invalid
   cssVariables:
-    - "--number-field-bg"
-    - "--number-field-border"
-    - "--number-field-fg"
+    - --number-field-bg
+    - --number-field-border
+    - --number-field-fg
 related:
-  - "field"
-  - "input"
-  - "input-group"
-  - "textarea"
+  - field
+  - input
+  - input-group
+  - textarea
+whenToUse:
+  - Use when users enter a number and native number semantics should remain.
+  - Use when min, max, or step constraints are needed.
+  - Use for numeric keyboard hints and native validation.
+notes:
+  - NumberField carries no trading semantics; pricing and quantity rules belong to the application.
+  - Formatting such as thousands separators or currency belongs to the application or a wrapper.
+  - Do not use NumberField as a slider or stepper; it remains a text input.
+  - Floating-point precision is the application’s concern; the component does not change native numeric behavior.
+keywords:
+  - 数字输入框
+  - 数字
+  - number
+  - numeric
+  - stepper
+  - input
 ---
 
 ## Overview
@@ -89,11 +110,11 @@ Keyboard and assistive-technology notes are generated from this fragment's front
 
 **Keyboard**
 
-- **Arrow keys step the value where the browser supports it.**: Arrow keys step the value where the browser supports it.
+- **方向键**: Step the value where the browser supports it.
 
 **Notes**
 
-- NumberField is a generic numeric control; it carries no trading semantics.
+- Keep native number semantics; explain range and step in visible guidance.
 
 ## Theming
 
@@ -116,7 +137,9 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 
 ## Examples
 
-### basic
+### Basic usage
+
+Enter a number with native number semantics, step, and range constraints.
 
 Published source: [`docs/examples/number-field/basic.tsx`](../examples/number-field/basic.tsx).
 
@@ -132,7 +155,9 @@ export default function NumberFieldBasic() {
 }
 ```
 
-### states
+### States
+
+Show disabled and read-only states.
 
 Published source: [`docs/examples/number-field/states.tsx`](../examples/number-field/states.tsx).
 

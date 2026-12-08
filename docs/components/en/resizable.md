@@ -1,45 +1,69 @@
 ---
-name: "Resizable"
-slug: "resizable"
-category: "desktop"
+name: Resizable
+slug: resizable
+category: desktop
 package: "@xui/react"
 importPath: "@xui/react/resizable"
-stability: "stable"
-since: "1.0.0-rc.0"
-summary: "Split layout with explicit percentage or pixel panel sizes."
+stability: stable
+since: 1.0.0-rc.0
+summary: Split layout with explicit percentage or pixel panel sizes.
 parts:
-  - name: "Resizable.Root"
-    props: "ResizableRootProps"
-    element: "div"
-  - name: "Resizable.Panel"
-    props: "ResizablePanelProps"
-    element: "div"
-  - name: "Resizable.Handle"
-    props: "ResizableHandleProps"
-    element: "div"
+  - name: Resizable.Root
+    props: ResizableRootProps
+    element: div
+  - name: Resizable.Panel
+    props: ResizablePanelProps
+    element: div
+  - name: Resizable.Handle
+    props: ResizableHandleProps
+    element: div
 examples:
-  - id: "basic"
-  - id: "nested"
+  - id: basic
+    title: Basic usage
+    description: Two panes with draggable sizing and explicit units.
+  - id: nested
+    title: Nested splits
+    description: Nest splits inside a split for complex desktop layouts.
 propDefaults: {}
 a11y:
   keyboard:
-    - "Arrow keys resize a focused handle; Home and End move to the limit."
+    - keys: 方向键
+      description: Resize the pane associated with the focused handle.
+    - keys: Home / End
+      description: Move the pane size to its minimum or maximum.
   notes:
-    - "Sizes accept explicit units only: %, px, or rem."
+    - Resize handles use separator semantics with aria-valuenow/min/max and must be keyboard adjustable.
 theming:
   classes:
-    - ".xui-resizable-handle"
-    - ".xui-resizable-panel"
-    - ".xui-resizable-root"
+    - .xui-resizable-handle
+    - .xui-resizable-panel
+    - .xui-resizable-root
   dataAttributes:
-    - "data-disabled"
-    - "data-orientation"
+    - data-disabled
+    - data-orientation
   cssVariables:
-    - "--resizable-handle-active-bg"
-    - "--resizable-handle-bg"
+    - --resizable-handle-active-bg
+    - --resizable-handle-bg
 related:
-  - "toolbar"
-  - "panel"
+  - toolbar
+  - panel
+whenToUse:
+  - Use when users adjust pane sizes and the layout should be reported or remembered.
+  - Use for panes with explicit percentage, pixel, or rem sizes.
+  - Use for nested splits or collapsible panes.
+notes:
+  - Sizes require explicit units (%, px, rem); unitless numbers are not guessed.
+  - Layout persistence belongs to the application; XUI does not store layouts.
+  - Keyboard users must resize with arrow keys; Home/End move to the limits.
+  - Do not use Resizable as a general grid; use Tailwind for fixed layouts.
+keywords:
+  - 可调整布局
+  - 分栏
+  - 拖拽
+  - resizable
+  - split
+  - pane
+  - layout
 ---
 
 ## Overview

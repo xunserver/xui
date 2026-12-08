@@ -1,38 +1,56 @@
 ---
-name: "Spinner"
-slug: "spinner"
-category: "feedback"
+name: Spinner
+slug: spinner
+category: feedback
 package: "@xui/react"
 importPath: "@xui/react/spinner"
-stability: "stable"
-since: "1.0.0-rc.0"
-summary: "Compact loading indicator with an accessible label."
+stability: stable
+since: 1.0.0-rc.0
+summary: Compact loading indicator with an accessible label.
 parts:
-  - name: "Spinner"
-    props: "SpinnerProps"
-    element: "span"
+  - name: Spinner
+    props: SpinnerProps
+    element: span
 examples:
-  - id: "basic"
-propDefaults: 
-  size: "md"
+  - id: basic
+    title: Basic usage
+    description: Show a compact loading indicator with an accessible label.
+propDefaults:
+  size: md
 a11y:
   keyboard:
-    - "Spinner is not focusable."
+    - keys: 不可聚焦
+      description: The spinner itself is not in the tab order.
   notes:
-    - "Spinner announces a status through its label."
+    - Spinner announces status through label; do not leave it as the only unlabeled loading signal.
 theming:
   classes:
-    - ".xui-spinner"
-    - ".xui-spinner-indicator"
+    - .xui-spinner
+    - .xui-spinner-indicator
   dataAttributes:
-    - "data-size"
+    - data-size
   cssVariables:
-    - "--spinner-fg"
+    - --spinner-fg
 related:
-  - "alert"
-  - "toast"
-  - "progress"
-  - "skeleton"
+  - alert
+  - toast
+  - progress
+  - skeleton
+whenToUse:
+  - Use when work is loading but no specific progress is available.
+  - Use for a compact loading indicator with an accessible label.
+  - Use Spinner for activity and Skeleton for structure.
+notes:
+  - Spinner is not focusable; do not treat it as a button or cancel action.
+  - Always provide label so screen readers know what is loading.
+  - Use Progress when the completion ratio is known.
+  - Avoid many simultaneous spinners; express one overall loading state.
+keywords:
+  - 加载指示器
+  - 加载
+  - spinner
+  - loading
+  - busy
 ---
 
 ## Overview

@@ -1,40 +1,61 @@
 ---
-name: "NativeSelect"
-slug: "native-select"
-category: "forms"
+name: NativeSelect
+slug: native-select
+category: forms
 package: "@xui/react"
 importPath: "@xui/react/native-select"
-stability: "stable"
-since: "1.0.0-rc.0"
-summary: "Native select element with the XUI control surface."
+stability: stable
+since: 1.0.0-rc.0
+summary: Native select element with the XUI control surface.
 parts:
-  - name: "NativeSelect"
-    props: "NativeSelectProps"
-    element: "select"
+  - name: NativeSelect
+    props: NativeSelectProps
+    element: select
 examples:
-  - id: "basic"
-  - id: "states"
+  - id: basic
+    title: Basic usage
+    description: Use native select semantics to show a fixed set of options.
+  - id: states
+    title: States
+    description: Show disabled and invalid states.
 propDefaults: {}
 a11y:
   keyboard:
-    - "Uses native select keyboard behavior."
+    - keys: 原生选择
+      description: Use the browser select keyboard behavior.
   notes:
-    - "NativeSelect is the native select; use it when platform behavior matters."
+    - Keep native select semantics; provide a label through Field or aria-label.
 theming:
   classes:
-    - ".xui-native-select"
+    - .xui-native-select
   dataAttributes:
-    - "data-disabled"
-    - "data-invalid"
+    - data-disabled
+    - data-invalid
   cssVariables:
-    - "--native-select-bg"
-    - "--native-select-border"
-    - "--native-select-fg"
+    - --native-select-bg
+    - --native-select-border
+    - --native-select-fg
 related:
-  - "field"
-  - "input"
-  - "input-group"
-  - "textarea"
+  - field
+  - input
+  - input-group
+  - textarea
+whenToUse:
+  - Use when native select behavior matters, such as mobile pickers, form submission, or autofill.
+  - Use for short option lists that do not need a custom overlay.
+  - Use when native semantics and XUI styling should meet in the middle.
+notes:
+  - Use Select or Combobox for custom option rendering, filtering, or complex positioning.
+  - NativeSelect is still a native select; control it with value/defaultValue and onChange.
+  - Do not use native select to imitate complex interactions; multiple selection is not in the current contract.
+  - Associate a label through Field or aria-label.
+keywords:
+  - 原生选择器
+  - 下拉
+  - select
+  - native
+  - option
+  - form
 ---
 
 ## Overview

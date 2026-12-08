@@ -1,42 +1,62 @@
 ---
-name: "Pagination"
-slug: "pagination"
-category: "navigation"
+name: Pagination
+slug: pagination
+category: navigation
 package: "@xui/react"
 importPath: "@xui/react/pagination"
-stability: "stable"
-since: "1.0.0-rc.0"
-summary: "Page navigation with ellipsis, previous, and next controls."
+stability: stable
+since: 1.0.0-rc.0
+summary: Page navigation with ellipsis, previous, and next controls.
 parts:
-  - name: "Pagination"
-    props: "PaginationProps"
-    element: "nav"
+  - name: Pagination
+    props: PaginationProps
+    element: nav
 examples:
-  - id: "basic"
+  - id: basic
+    title: Basic usage
+    description: Controlled pagination with the current page, previous, next, and ellipsis.
 propDefaults: {}
 a11y:
   keyboard:
-    - "Native button or link activation for each page control."
+    - keys: Enter / Space
+      description: Activate the page, previous, or next control.
   notes:
-    - "Pagination is controlled through page and onPageChange."
+    - The current page uses aria-current="page"; every page control needs an accessible name.
 theming:
   classes:
-    - ".xui-pagination"
-    - ".xui-pagination-ellipsis"
-    - ".xui-pagination-item"
-    - ".xui-pagination-link"
-    - ".xui-pagination-list"
+    - .xui-pagination
+    - .xui-pagination-ellipsis
+    - .xui-pagination-item
+    - .xui-pagination-link
+    - .xui-pagination-list
   dataAttributes:
-    - "data-disabled"
-    - "data-state"
+    - data-disabled
+    - data-state
   cssVariables:
-    - "--pagination-active-bg"
-    - "--pagination-bg"
+    - --pagination-active-bg
+    - --pagination-bg
 related:
-  - "tabs"
-  - "accordion"
-  - "collapsible"
-  - "breadcrumb"
+  - tabs
+  - accordion
+  - collapsible
+  - breadcrumb
+whenToUse:
+  - Use to split long lists or tables into pages with direct page navigation.
+  - Use when previous/next, ellipsis, and a clear current page are needed.
+  - Use controlled page state to sync with the URL or a data request.
+notes:
+  - Pagination does not fetch data; onPageChange only notifies the application.
+  - Use siblingCount to control ellipsis when there are many pages.
+  - The current page needs a non-color signal.
+  - Do not force Pagination onto infinite or virtualized lists; let DataGrid own scrolling.
+keywords:
+  - 分页
+  - 页码
+  - 上一页
+  - 下一页
+  - pagination
+  - page
+  - ellipsis
 ---
 
 ## Overview
@@ -77,11 +97,11 @@ Keyboard and assistive-technology notes are generated from this fragment's front
 
 **Keyboard**
 
-- **Native button or link activation for each page control.**: Native button or link activation for each page control.
+- **Enter / Space**: Activate the page, previous, or next control.
 
 **Notes**
 
-- Pagination is controlled through page and onPageChange.
+- The current page uses aria-current="page"; every page control needs an accessible name.
 
 ## Theming
 
@@ -107,7 +127,9 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 
 ## Examples
 
-### basic
+### Basic usage
+
+Controlled pagination with the current page, previous, next, and ellipsis.
 
 Published source: [`docs/examples/pagination/basic.tsx`](../examples/pagination/basic.tsx).
 

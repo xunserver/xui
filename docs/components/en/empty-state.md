@@ -1,47 +1,66 @@
 ---
-name: "EmptyState"
-slug: "empty-state"
-category: "feedback"
+name: EmptyState
+slug: empty-state
+category: feedback
 package: "@xui/react"
 importPath: "@xui/react/empty-state"
-stability: "stable"
-since: "1.0.0-rc.0"
-summary: "Empty result composition with title, description, and actions."
+stability: stable
+since: 1.0.0-rc.0
+summary: Empty result composition with title, description, and actions.
 parts:
-  - name: "EmptyState.Root"
-    props: "EmptyStateRootProps"
-    element: "div"
-  - name: "EmptyState.Title"
-    props: "EmptyStateTitleProps"
-    element: "h2"
-  - name: "EmptyState.Description"
-    props: "EmptyStateDescriptionProps"
-    element: "p"
-  - name: "EmptyState.Actions"
-    props: "EmptyStateActionsProps"
-    element: "div"
+  - name: EmptyState.Root
+    props: EmptyStateRootProps
+    element: div
+  - name: EmptyState.Title
+    props: EmptyStateTitleProps
+    element: h2
+  - name: EmptyState.Description
+    props: EmptyStateDescriptionProps
+    element: p
+  - name: EmptyState.Actions
+    props: EmptyStateActionsProps
+    element: div
 examples:
-  - id: "basic"
+  - id: basic
+    title: Basic usage
+    description: Explain why the result is empty and offer one next step.
 propDefaults: {}
 a11y:
   keyboard:
-    - "Actions are normal focusable controls."
+    - keys: Tab
+      description: Focus empty-state actions in normal tab order.
   notes:
-    - "EmptyState explains why content is absent and what to do next."
+    - The empty-state title should state that there are no results; actions use normal button or link semantics.
 theming:
   classes:
-    - ".xui-empty-state"
-    - ".xui-empty-state-actions"
-    - ".xui-empty-state-description"
-    - ".xui-empty-state-title"
+    - .xui-empty-state
+    - .xui-empty-state-actions
+    - .xui-empty-state-description
+    - .xui-empty-state-title
   dataAttributes: []
   cssVariables:
-    - "--empty-state-fg"
+    - --empty-state-fg
 related:
-  - "alert"
-  - "toast"
-  - "progress"
-  - "spinner"
+  - alert
+  - toast
+  - progress
+  - spinner
+whenToUse:
+  - Use when a list, search, or data region has no results and needs an explanation.
+  - Use when users need a clear next step such as create, clear filters, or retry.
+  - Use to distinguish empty from loading and error states.
+notes:
+  - Do not use EmptyState for loading; use Skeleton or Spinner.
+  - Use an error message or Alert when a request fails and explain the cause.
+  - Empty states are not marketing space; keep the copy short and direct.
+  - Only offer actions that can actually resolve the state.
+keywords:
+  - 空状态
+  - 无结果
+  - 占位
+  - empty state
+  - no results
+  - placeholder
 ---
 
 ## Overview

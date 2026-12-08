@@ -1,47 +1,66 @@
 ---
-name: "Collapsible"
-slug: "collapsible"
-category: "navigation"
+name: Collapsible
+slug: collapsible
+category: navigation
 package: "@xui/react"
 importPath: "@xui/react/collapsible"
-stability: "stable"
-since: "1.0.0-rc.0"
-summary: "Single disclosure region with an explicit trigger and content."
+stability: stable
+since: 1.0.0-rc.0
+summary: Single disclosure region with an explicit trigger and content.
 parts:
-  - name: "Collapsible.Root"
-    props: "CollapsibleRootProps"
-    element: "div"
-  - name: "Collapsible.Trigger"
-    props: "CollapsibleTriggerProps"
-    element: "button"
-  - name: "Collapsible.Indicator"
-    props: "CollapsibleIndicatorProps"
-    element: "span"
-  - name: "Collapsible.Content"
-    props: "CollapsibleContentProps"
-    element: "div"
+  - name: Collapsible.Root
+    props: CollapsibleRootProps
+    element: div
+  - name: Collapsible.Trigger
+    props: CollapsibleTriggerProps
+    element: button
+  - name: Collapsible.Indicator
+    props: CollapsibleIndicatorProps
+    element: span
+  - name: Collapsible.Content
+    props: CollapsibleContentProps
+    element: div
 examples:
-  - id: "basic"
+  - id: basic
+    title: Basic usage
+    description: Use one trigger to expand or collapse a region.
 propDefaults: {}
 a11y:
   keyboard:
-    - "Enter and Space toggle the region."
+    - keys: Enter / Space
+      description: Expand or collapse the region.
   notes:
-    - "Collapsible supports keepMounted for content that must stay in the DOM."
+    - The trigger is associated with the region through aria-expanded and aria-controls.
 theming:
   classes:
-    - ".xui-collapsible"
-    - ".xui-collapsible-content"
-    - ".xui-collapsible-indicator"
-    - ".xui-collapsible-trigger"
+    - .xui-collapsible
+    - .xui-collapsible-content
+    - .xui-collapsible-indicator
+    - .xui-collapsible-trigger
   dataAttributes: []
   cssVariables:
-    - "--collapsible-trigger-hover-bg"
+    - --collapsible-trigger-hover-bg
 related:
-  - "tabs"
-  - "accordion"
-  - "breadcrumb"
-  - "pagination"
+  - tabs
+  - accordion
+  - breadcrumb
+  - pagination
+whenToUse:
+  - Use for a single expand/collapse relationship between a trigger and a region.
+  - Use when content starts collapsed but should expand in place.
+  - Use keepMounted when the content must stay in the DOM while closed.
+notes:
+  - Use Accordion for a set of panels; Collapsible manages one region.
+  - The trigger must expose a clear expanded state, not just a rotating icon.
+  - If the region contains a form, remember that keepMounted preserves its state.
+  - Use Dialog, Drawer, or Popover for modal or floating content, not Collapsible.
+keywords:
+  - 折叠面板
+  - 展开
+  - 收起
+  - collapsible
+  - disclosure
+  - toggle region
 ---
 
 ## Overview
@@ -117,11 +136,11 @@ Keyboard and assistive-technology notes are generated from this fragment's front
 
 **Keyboard**
 
-- **Enter and Space toggle the region.**: Enter and Space toggle the region.
+- **Enter / Space**: Expand or collapse the region.
 
 **Notes**
 
-- Collapsible supports keepMounted for content that must stay in the DOM.
+- The trigger is associated with the region through aria-expanded and aria-controls.
 
 ## Theming
 
@@ -144,7 +163,9 @@ _None._
 
 ## Examples
 
-### basic
+### Basic usage
+
+Use one trigger to expand or collapse a region.
 
 Published source: [`docs/examples/collapsible/basic.tsx`](../examples/collapsible/basic.tsx).
 

@@ -458,10 +458,8 @@ describe('docs manifest', () => {
         expect(prop.descriptionZh, `${component.slug}.${prop.name}`).toMatch(/[一-鿿]/)
       }
       for (const example of component.examples) {
-        expect(example.titleZh, `${component.slug}/${example.id}`).toBeTruthy()
-        if (component.contentLocale === 'zh-CN') {
-          expect(example.descriptionZh, `${component.slug}/${example.id}`).toMatch(/[一-鿿]/)
-        }
+        expect(example.titleZh, `${component.slug}/${example.id}`).toMatch(/[一-鿿]/)
+        expect(example.descriptionZh, `${component.slug}/${example.id}`).toMatch(/[一-鿿]/)
       }
       for (const entry of component.a11y.keyboard) {
         expect(entry.keys).toBeTruthy()
@@ -469,36 +467,20 @@ describe('docs manifest', () => {
     }
   })
 
-  it('covers the translated PR A batch with structured Chinese guidance', () => {
-    const batch = [
-      'button',
-      'icon-button',
-      'input',
-      'select',
-      'dialog',
-      'alert-dialog',
-      'drawer',
-      'popover',
-      'tabs',
-      'table',
-      'data-grid',
-      'toast',
-    ]
-    for (const slug of batch) {
-      const component = manifest.components.find((candidate) => candidate.slug === slug)
-      expect(component, slug).toBeDefined()
-      expect(component?.contentLocale, slug).toBe('zh-CN')
-      expect(component?.whenToUseZh.length, slug).toBeGreaterThan(0)
-      expect(component?.notesZh.length, slug).toBeGreaterThan(0)
-      for (const example of component?.examples ?? []) {
-        expect(example.titleZh, `${slug}/${example.id}`).toMatch(/[一-鿿]/)
-        expect(example.descriptionZh, `${slug}/${example.id}`).toMatch(/[一-鿿]/)
+  it('covers every component with structured Chinese guidance', () => {
+    for (const component of manifest.components) {
+      expect(component.contentLocale, component.slug).toBe('zh-CN')
+      expect(component.whenToUseZh.length, component.slug).toBeGreaterThan(0)
+      expect(component.notesZh.length, component.slug).toBeGreaterThan(0)
+      for (const example of component.examples) {
+        expect(example.titleZh, `${component.slug}/${example.id}`).toMatch(/[一-鿿]/)
+        expect(example.descriptionZh, `${component.slug}/${example.id}`).toMatch(/[一-鿿]/)
       }
-      for (const entry of component?.a11y.keyboard ?? []) {
-        expect(entry.descriptionZh, `${slug} keyboard`).toMatch(/[一-鿿]/)
+      for (const entry of component.a11y.keyboard) {
+        expect(entry.descriptionZh, `${component.slug} keyboard`).toMatch(/[一-鿿]/)
       }
-      for (const note of component?.a11y.notes ?? []) {
-        expect(note.textZh, `${slug} note`).toMatch(/[一-鿿]/)
+      for (const note of component.a11y.notes) {
+        expect(note.textZh, `${component.slug} note`).toMatch(/[一-鿿]/)
       }
     }
   })

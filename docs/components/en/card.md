@@ -1,56 +1,75 @@
 ---
-name: "Card"
-slug: "card"
-category: "display"
+name: Card
+slug: card
+category: display
 package: "@xui/react"
 importPath: "@xui/react/card"
-stability: "stable"
-since: "1.0.0-rc.0"
-summary: "Surface composition with header, title, description, content, and footer."
+stability: stable
+since: 1.0.0-rc.0
+summary: Surface composition with header, title, description, content, and footer.
 parts:
-  - name: "Card.Root"
-    props: "CardRootProps"
-    element: "div"
-  - name: "Card.Header"
-    props: "CardHeaderProps"
-    element: "div"
-  - name: "Card.Title"
-    props: "CardTitleProps"
-    element: "h3"
-  - name: "Card.Description"
-    props: "CardDescriptionProps"
-    element: "p"
-  - name: "Card.Content"
-    props: "CardContentProps"
-    element: "div"
-  - name: "Card.Footer"
-    props: "CardFooterProps"
-    element: "div"
+  - name: Card.Root
+    props: CardRootProps
+    element: div
+  - name: Card.Header
+    props: CardHeaderProps
+    element: div
+  - name: Card.Title
+    props: CardTitleProps
+    element: h3
+  - name: Card.Description
+    props: CardDescriptionProps
+    element: p
+  - name: Card.Content
+    props: CardContentProps
+    element: div
+  - name: Card.Footer
+    props: CardFooterProps
+    element: div
 examples:
-  - id: "basic"
+  - id: basic
+    title: Basic usage
+    description: Organize related content with a header, body, and footer.
 propDefaults: {}
 a11y:
   keyboard:
-    - "Card is a container; focus behavior comes from its contents."
+    - keys: 不可聚焦
+      description: The card itself is not focusable; focus comes from its contents.
   notes:
-    - "Card is a surface primitive, not a clickable component."
+    - Card needs no role; keep heading levels consistent with the page structure.
 theming:
   classes:
-    - ".xui-card"
-    - ".xui-card-content"
-    - ".xui-card-description"
-    - ".xui-card-footer"
-    - ".xui-card-header"
-    - ".xui-card-title"
+    - .xui-card
+    - .xui-card-content
+    - .xui-card-description
+    - .xui-card-footer
+    - .xui-card-header
+    - .xui-card-title
   dataAttributes: []
   cssVariables:
-    - "--card-bg"
-    - "--card-border"
+    - --card-bg
+    - --card-border
 related:
-  - "badge"
-  - "avatar"
-  - "kbd"
-  - "separator"
+  - badge
+  - avatar
+  - kbd
+  - separator
+whenToUse:
+  - Use to group related content into a bounded surface.
+  - Use when you need fixed regions such as header, title, description, body, and footer.
+  - Use to separate peer information blocks in dense layouts.
+notes:
+  - Card is a surface container, not a clickable component; put links or buttons in the title or a dedicated area.
+  - Do not use Card for page layout; leave layout to Tailwind or Panel.
+  - One card should express one topic; do not mix unrelated tasks.
+  - Use Collapsible for collapsible content and Dialog for modal content.
+keywords:
+  - 卡片
+  - 容器
+  - 表面
+  - card
+  - surface
+  - content
 ---
 
 ## Overview
