@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright'
-import { readFileSync } from 'node:fs'
+import { readFileSync, readdirSync } from 'node:fs'
 import path from 'node:path'
 import { expect, test } from '@playwright/test'
 
@@ -102,4 +102,28 @@ test('the site chrome has no axe violations in dark and light', async ({ page })
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
     .analyze()
   expect(light.violations.map((violation) => violation.id)).toEqual([])
+})
+
+
+test('every prerendered HTML anchor stays under the site base', () => {
+  const violations: string[] = []
+  const walk = (directory: string) => {
+    for (const entry of readdirSync(directory, { withFileTypes: true })) {
+      const full = path.join(directory, entry.name)
+      if (entry.isDirectory()) {
+        walk(full)
+        continue
+      }
+      if (!entry.name.endsWith('.html')) continue
+      const html = readFileSync(full, 'utf8')
+      for (const match of html.matchAll(/<a\b[^>]*\bhref="([^"]*)"/g)) {
+        const href = match[1] ?? ''
+        if (href.startsWith('/') && !href.startsWith('//') && !href.startsWith('/xui/')) {
+          violations.push(`${path.relative(root, full)}: ${href}`)
+        }
+      }
+    }
+  }
+  walk(path.join(root, 'site-dist'))
+  expect(violations).toEqual([])
 })

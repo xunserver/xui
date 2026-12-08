@@ -7,7 +7,7 @@ export default function ToolbarBasic() {
         <Toolbar.Item>Bold</Toolbar.Item>
         <Toolbar.Item>Italic</Toolbar.Item>
         <Toolbar.Separator />
-        <Toolbar.Link href="/components/">Components</Toolbar.Link>
+        <Toolbar.Link href="#components">Components</Toolbar.Link>
       </Toolbar.Root>
     </div>
   )

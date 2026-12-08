@@ -6,11 +6,11 @@ export default function BreadcrumbBasic() {
       <Breadcrumb.Root>
         <Breadcrumb.List>
           <Breadcrumb.Item>
-            <Breadcrumb.Link href="/components/">Components</Breadcrumb.Link>
+            <Breadcrumb.Link href="#components">Components</Breadcrumb.Link>
           </Breadcrumb.Item>
           <Breadcrumb.Separator />
           <Breadcrumb.Item>
-            <Breadcrumb.Link href="/guides/installation/">Guides</Breadcrumb.Link>
+            <Breadcrumb.Link href="#installation">Guides</Breadcrumb.Link>
           </Breadcrumb.Item>
           <Breadcrumb.Separator />
           <Breadcrumb.Item>
