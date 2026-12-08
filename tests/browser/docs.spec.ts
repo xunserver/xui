@@ -1,3 +1,4 @@
+import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 
 test.describe('docs site', () => {
@@ -47,7 +48,7 @@ test.describe('docs site', () => {
     expect(manifest.schemaVersion).toBe(1)
     expect(manifest.releaseStage).toBe('pre-1.0')
     expect(manifest.sourceHash).toMatch(/^sha256:/)
-    expect(manifest.components).toHaveLength(46)
+    expect(manifest.components).toHaveLength(47)
     for (const component of manifest.components) {
       for (const example of component.examples) {
         expect(example.source).toContain(`data-testid="example-${component.slug}-${example.id}"`)
@@ -227,4 +228,28 @@ test('Drawer form example opens, selects a Combobox option, and submits', async 
   await drawer.getByRole('button', { name: 'Review order' }).click()
   await expect(page.getByTestId('example-drawer-form-result')).toHaveText('MSFT')
   await expect(drawer).toBeVisible()
+})
+
+test('locale docs page renders the provider example and has no axe violations', async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name !== 'docs', 'docs project only')
+  await page.goto('/components/locale/')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Locale')
+  const example = page.getByTestId('example-locale-basic')
+  await expect(example.getByTestId('locale-example-value')).toHaveText('de-DE')
+  const button = example.getByRole('button', { name: /Locale:/ })
+  await page.mouse.click(1, 1)
+  for (let index = 0; index < 80; index += 1) {
+    await page.keyboard.press('Tab')
+    if (await button.evaluate((element) => element === document.activeElement)) {
+      expect(await button.evaluate((element) => element.matches(':focus-visible'))).toBe(true)
+      break
+    }
+  }
+  await expect(button).toBeFocused()
+  const results = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+    .analyze()
+  expect(results.violations.map((violation) => violation.id)).toEqual([])
 })

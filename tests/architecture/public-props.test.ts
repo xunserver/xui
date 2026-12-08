@@ -97,6 +97,7 @@ const expectedInterfaces = [
   'PopoverContentProps',
   'DialogRootProps',
   'DialogContentProps',
+  'LocaleProviderProps',
 ]
 
 const enginePrivateProps = [

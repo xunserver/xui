@@ -416,7 +416,7 @@ export function computeContracts() {
     if (!manifestPaths.has(importPath)) errors.push(`manifest is missing ${importPath}`)
   }
   if (!manifestPaths.has('@xui/data-grid')) errors.push('manifest is missing @xui/data-grid')
-  if (manifest.components.length !== 46) errors.push(`manifest has ${manifest.components.length} components, expected 46`)
+  if (manifest.components.length !== 47) errors.push(`manifest has ${manifest.components.length} components, expected 47`)
   for (const component of manifest.components) {
     const ok =
       component.package === '@xui/data-grid'

@@ -199,6 +199,8 @@
         "InputProps",
         "Kbd",
         "KbdProps",
+        "LocaleProvider",
+        "LocaleProviderProps",
         "NativeSelect",
         "NativeSelectProps",
         "NumberField",
@@ -300,6 +302,7 @@
         "TooltipRootProps",
         "TooltipSide",
         "TooltipTriggerProps",
+        "useLocale",
         "useToast",
         "VisuallyHidden",
         "VisuallyHiddenProps"
@@ -581,6 +584,11 @@
         "./kbd": [
           "Kbd",
           "KbdProps"
+        ],
+        "./locale": [
+          "LocaleProvider",
+          "LocaleProviderProps",
+          "useLocale"
         ],
         "./native-select": [
           "NativeSelect",

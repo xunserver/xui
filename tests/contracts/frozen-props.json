@@ -1422,6 +1422,16 @@
         "ComponentPropsWithoutRef"
       ]
     },
+    "LocaleProviderProps": {
+      "keys": [
+        "children",
+        "locale"
+      ],
+      "optional": [
+        "children"
+      ],
+      "unions": {}
+    },
     "NativeSelectProps": {
       "keys": [],
       "optional": [],

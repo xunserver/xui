@@ -5,11 +5,17 @@ import {
   Dialog,
   Field,
   Input,
+  LocaleProvider,
   Popover,
   Select,
+  useLocale,
   VisuallyHidden,
 } from '@xui/react'
 import { DataGrid } from '@xui/data-grid'
+
+function LocaleReadout() {
+  return <output data-testid="release-locale">{useLocale()}</output>
+}
 
 const rows = [
   { id: 'a', name: 'Alpha', value: 10 },
@@ -24,6 +30,9 @@ export function App() {
   return (
     <div data-xui-theme={theme} data-xui-density="compact" data-testid="release-root">
       <VisuallyHidden>Release consumer</VisuallyHidden>
+      <LocaleProvider locale="de-DE">
+        <LocaleReadout />
+      </LocaleProvider>
       <Combobox.Root value={outsideFruit} onValueChange={setOutsideFruit}>
         <Combobox.Input aria-label="Outside fruit" data-testid="release-outside-combobox-input" />
         <Combobox.Content data-testid="release-outside-combobox-content">

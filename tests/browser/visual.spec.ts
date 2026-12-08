@@ -449,6 +449,7 @@ test('captures the Phase 6 state matrix', async ({ page }, testInfo) => {
 })
 
 const PHASE7_COMPONENTS = [
+  { key: 'locale', densityApplies: true, extraStates: [] as string[] },
   { key: 'alert', densityApplies: false, extraStates: ['info'] },
   { key: 'toast', densityApplies: false, extraStates: [] as string[] },
   { key: 'progress', densityApplies: false, extraStates: ['indeterminate'] },

@@ -654,3 +654,6 @@ export const cardDirection = <Card.Root direction="row" />
 
 import { VisuallyHidden as VisuallyHiddenSubpath } from '@xui/react/visually-hidden'
 export const visuallyHiddenSubpath = <VisuallyHiddenSubpath>Hidden label</VisuallyHiddenSubpath>
+
+import { LocaleProvider as LocaleSubpathProvider } from '@xui/react/locale'
+export const localeProvider = <LocaleSubpathProvider locale="en">Locale</LocaleSubpathProvider>
