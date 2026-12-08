@@ -234,6 +234,7 @@ export function DatePickerRoot({
     if (value === undefined) return
     if (value === lastSyncedValueRef.current) return
     lastSyncedValueRef.current = value
+    restoreTargetRef.current = value
     setInternalInvalid(false)
     externalSyncRef.current = true
     fieldState.setValue(value === null ? null : EngineParseDate(value))
