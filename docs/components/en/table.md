@@ -39,7 +39,7 @@ examples:
 propDefaults: {}
 a11y:
   keyboard:
-    - keys: 原生表格导航
+    - keys: Native table navigation
       description: Use the browser table and link keyboard behavior.
   notes:
     - Headers use the correct scope; provide a title through Table.Caption.
@@ -68,9 +68,6 @@ notes:
   - Every data column should have a header; do not use Table for layout.
   - For horizontal scrolling, wrap the Table in a controlled scroll container and keep the semantic structure.
 keywords:
-  - 表格
-  - 数据表
-  - 表头
   - table
   - semantic
   - rows

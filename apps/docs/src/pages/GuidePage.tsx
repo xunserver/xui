@@ -236,9 +236,12 @@ export function GuidePage({ slug, lang }: { slug: GuideSlug; lang: Lang }) {
         <section className="docs-section">
           <h2>{strings.dataGridManifest}</h2>
           <p>
-            {strings.packageLabel} <code>{manifest.dataGrid.package}</code>，{strings.versionLabel}{' '}
-            <code>{manifest.dataGrid.version}</code>，{strings.stabilityLabel}{' '}
-            <code>{manifest.dataGrid.stability}</code>。
+            {strings.packageLabel} <code>{manifest.dataGrid.package}</code>
+            {lang === 'zh' ? '，' : ', '}
+            {strings.versionLabel} <code>{manifest.dataGrid.version}</code>
+            {lang === 'zh' ? '，' : ', '}
+            {strings.stabilityLabel} <code>{manifest.dataGrid.stability}</code>
+            {lang === 'zh' ? '。' : '.'}
           </p>
           <p>
             <a href={siteHref(lang === 'zh' ? '/components/data-grid/' : '/en/components/data-grid/')}>

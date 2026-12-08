@@ -80,9 +80,6 @@ notes:
   - Let Dialog.Body scroll for long content instead of making the whole Content a scroll container.
   - Focus returns to the trigger on close; do not move it to an unrelated element.
 keywords:
-  - 对话框
-  - 模态
-  - 弹窗
   - dialog
   - modal
   - focus trap

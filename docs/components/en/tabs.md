@@ -30,7 +30,7 @@ examples:
 propDefaults: {}
 a11y:
   keyboard:
-    - keys: 方向键
+    - keys: Arrow keys
       description: Move focus between tabs.
     - keys: Enter / Space
       description: Activate the panel in manual activation mode.
@@ -64,9 +64,6 @@ notes:
   - Use side navigation or Select when there are too many tabs to discover in a horizontal strip.
   - Every panel needs an explicit tab association; do not rely on visual position.
 keywords:
-  - 标签页
-  - 选项卡
-  - 切换
   - tabs
   - tablist
   - panel

@@ -60,9 +60,6 @@ notes:
   - Do not use Button to imitate a link; use a link element or compose a router component with render.
   - Do not stack several primary buttons at the same level; users cannot tell which action is primary.
 keywords:
-  - 按钮
-  - 主按钮
-  - 操作
   - submit
   - action
   - primary

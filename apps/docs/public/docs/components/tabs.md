@@ -152,7 +152,7 @@ Keyboard and assistive-technology notes are generated from this fragment's front
 
 **键盘**
 
-- **方向键**：在标签之间移动焦点。
+- **Arrow keys**：在标签之间移动焦点。
 - **Enter / Space**：在手动激活模式下切换面板。
 - **Home / End**：移动到第一个或最后一个标签。
 

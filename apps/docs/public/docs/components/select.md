@@ -200,7 +200,7 @@ Keyboard and assistive-technology notes are generated from this fragment's front
 **键盘**
 
 - **Enter / Space**：打开选项列表并确认当前选项。
-- **方向键**：在选项之间移动。
+- **Arrow keys**：在选项之间移动。
 - **Escape**：关闭选项列表并把焦点还给触发器。
 
 **语义说明**

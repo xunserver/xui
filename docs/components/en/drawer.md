@@ -80,9 +80,6 @@ notes:
   - The application decides whether submitting the drawer form closes it; the component does not store drafts.
   - Do not use Drawer as a permanent sidebar; use Panel or Resizable for persistent layouts.
 keywords:
-  - 抽屉
-  - 侧边栏
-  - 面板
   - drawer
   - sheet
   - side panel

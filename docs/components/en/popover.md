@@ -63,9 +63,6 @@ notes:
   - The surface avoids the viewport automatically; do not override it with fixed positioning.
   - The trigger must be keyboard operable and expose a clear expanded state.
 keywords:
-  - 气泡卡片
-  - 浮层
-  - 非模态
   - popover
   - floating
   - anchored

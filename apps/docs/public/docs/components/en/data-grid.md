@@ -43,7 +43,7 @@ propDefaults:
   selectionMode: none
 a11y:
   keyboard:
-    - keys: 方向键
+    - keys: Arrow keys
       description: Move one cell.
     - keys: Home / End
       description: Move to the first or last cell in the row.
@@ -106,9 +106,6 @@ notes:
   - The realtime store belongs to the application; XUI subscribes but does not own market data or caching.
   - DataGrid owns its scroll viewport; do not wrap it in another scroll container.
 keywords:
-  - 数据网格
-  - 虚拟滚动
-  - 大数据
   - data grid
   - virtualized
   - realtime
@@ -332,7 +329,7 @@ Keyboard and assistive-technology notes are generated from this fragment's front
 
 **Keyboard**
 
-- **方向键**: Move one cell.
+- **Arrow keys**: Move one cell.
 - **Home / End**: Move to the first or last cell in the row.
 - **Space**: Toggle row selection when selection is enabled.
 - **Enter / Space**: Activate the row and fire onRowActivate.

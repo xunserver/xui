@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceHash": "sha256:0299a43e31443bbfc306b0a56432b3a1f8554983a8f93beed4c2c02ea89e8fd1",
+  "sourceHash": "sha256:7aeba27c914526693b2438a7f552a74fe08e33ff366be74a78888de6195ce501",
   "generatedBy": "scripts/docs/build.mjs",
   "releaseStage": "pre-1.0",
   "defaultLocale": "zh-CN",
@@ -3334,7 +3334,7 @@
       "a11y": {
         "keyboard": [
           {
-            "keys": "原生文本输入",
+            "keys": "Native text input",
             "description": "Use the browser text input, selection, and editing keyboard behavior.",
             "descriptionZh": "使用浏览器的文本输入、选择和编辑键盘行为。"
           }
@@ -4796,7 +4796,7 @@
             "descriptionZh": "打开选项列表并确认当前选项。"
           },
           {
-            "keys": "方向键",
+            "keys": "Arrow keys",
             "description": "Move between options.",
             "descriptionZh": "在选项之间移动。"
           },
@@ -11353,7 +11353,7 @@
       "a11y": {
         "keyboard": [
           {
-            "keys": "方向键",
+            "keys": "Arrow keys",
             "description": "Move focus between tabs.",
             "descriptionZh": "在标签之间移动焦点。"
           },
@@ -12464,7 +12464,7 @@
       "a11y": {
         "keyboard": [
           {
-            "keys": "无焦点移动",
+            "keys": "No focus movement",
             "description": "Toast content is announced, but focus does not move into it.",
             "descriptionZh": "通知内容会被播报，但焦点不会自动进入通知。"
           }
@@ -14606,7 +14606,7 @@
       "a11y": {
         "keyboard": [
           {
-            "keys": "原生表格导航",
+            "keys": "Native table navigation",
             "description": "Use the browser table and link keyboard behavior.",
             "descriptionZh": "使用浏览器的表格与链接键盘行为。"
           }
@@ -16052,7 +16052,7 @@
       "a11y": {
         "keyboard": [
           {
-            "keys": "方向键",
+            "keys": "Arrow keys",
             "description": "Move one cell.",
             "descriptionZh": "移动一个单元格。"
           },

@@ -216,7 +216,7 @@ Keyboard and assistive-technology notes are generated from this fragment's front
 
 **键盘**
 
-- **原生表格导航**：使用浏览器的表格与链接键盘行为。
+- **Native table navigation**：使用浏览器的表格与链接键盘行为。
 
 **语义说明**
 

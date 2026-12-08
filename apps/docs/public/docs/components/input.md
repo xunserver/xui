@@ -125,7 +125,7 @@ Keyboard and assistive-technology notes are generated from this fragment's front
 
 **键盘**
 
-- **原生文本输入**：使用浏览器的文本输入、选择和编辑键盘行为。
+- **Native text input**：使用浏览器的文本输入、选择和编辑键盘行为。
 
 **语义说明**
 

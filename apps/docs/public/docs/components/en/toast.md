@@ -21,7 +21,7 @@ examples:
 propDefaults: {}
 a11y:
   keyboard:
-    - keys: 无焦点移动
+    - keys: No focus movement
       description: Toast content is announced, but focus does not move into it.
   notes:
     - Do not put required controls only inside a toast; focus does not move into it automatically.
@@ -54,9 +54,6 @@ notes:
   - The application decides where the provider sits; do not create a client toast directly in a server component.
   - Avoid high-frequency duplicate toasts; merge or throttle messages of the same kind.
 keywords:
-  - 轻提示
-  - 通知
-  - 消息
   - toast
   - notification
   - snackbar
@@ -107,7 +104,7 @@ Keyboard and assistive-technology notes are generated from this fragment's front
 
 **Keyboard**
 
-- **无焦点移动**: Toast content is announced, but focus does not move into it.
+- **No focus movement**: Toast content is announced, but focus does not move into it.
 
 **Notes**
 

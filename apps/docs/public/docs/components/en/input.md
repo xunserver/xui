@@ -21,7 +21,7 @@ examples:
 propDefaults: {}
 a11y:
   keyboard:
-    - keys: 原生文本输入
+    - keys: Native text input
       description: Use the browser text input, selection, and editing keyboard behavior.
   notes:
     - An invalid state must include a visible error message associated through Field.
@@ -52,9 +52,6 @@ notes:
   - Express validation with invalid and a visible error message; do not rely on a red border alone.
   - Use readOnly for values that must stay readable and copyable; disabled removes the control from the focus order.
 keywords:
-  - 输入框
-  - 文本
-  - 表单
   - input
   - text
   - email
@@ -122,7 +119,7 @@ Keyboard and assistive-technology notes are generated from this fragment's front
 
 **Keyboard**
 
-- **原生文本输入**: Use the browser text input, selection, and editing keyboard behavior.
+- **Native text input**: Use the browser text input, selection, and editing keyboard behavior.
 
 **Notes**
 

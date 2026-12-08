@@ -1026,6 +1026,13 @@ export function computeArtifacts() {
     for (const entry of enKeyboard.slice(zhKeyboard.length)) {
       keyboard.push(entry)
     }
+    for (const entry of keyboard) {
+      if (/[　-〿㐀-䶿一-鿿豈-﫿＀-￯]/u.test(entry.keys)) {
+        errors.push(
+          `${english.file}: keyboard keys must be language neutral, found "${entry.keys}"`,
+        )
+      }
+    }
 
     const zhNotes = (frontmatter.a11y?.notes ?? []).map((note) => String(note))
     const enNotes = (enFrontmatter.a11y?.notes ?? []).map((note) => String(note))

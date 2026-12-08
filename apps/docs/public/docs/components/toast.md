@@ -116,7 +116,7 @@ Keyboard and assistive-technology notes are generated from this fragment's front
 
 **键盘**
 
-- **无焦点移动**：通知内容会被播报，但焦点不会自动进入通知。
+- **No focus movement**：通知内容会被播报，但焦点不会自动进入通知。
 
 **语义说明**
 

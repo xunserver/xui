@@ -81,9 +81,6 @@ notes:
   - AlertDialog intentionally does not close on outside click.
   - Use Dialog or Drawer when the task needs form input; a confirmation box is not a form container.
 keywords:
-  - 警告对话框
-  - 确认
-  - 删除
   - alert dialog
   - confirm
   - destructive

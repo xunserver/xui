@@ -54,10 +54,6 @@ notes:
   - Use Button when text and icon appear together, and Toggle or ToggleGroup when the action keeps a pressed state.
   - Do not treat IconButton as decoration; it is always focusable and activatable.
 keywords:
-  - 图标按钮
-  - 图标
-  - 关闭
-  - 更多
   - icon
   - square
   - toolbar

@@ -39,7 +39,7 @@ a11y:
   keyboard:
     - keys: Enter / Space
       description: Open the list and commit the active option.
-    - keys: 方向键
+    - keys: Arrow keys
       description: Move between options.
     - keys: Escape
       description: Close the list and return focus to the trigger.
@@ -75,9 +75,6 @@ notes:
   - The trigger must have an accessible name, usually from Field.Label or aria-label.
   - Option values must be stable strings; do not use display text as the value.
 keywords:
-  - 选择器
-  - 单选
-  - 下拉
   - select
   - listbox
   - option

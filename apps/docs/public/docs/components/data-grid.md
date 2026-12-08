@@ -350,7 +350,7 @@ Keyboard and assistive-technology notes are generated from this fragment's front
 
 **键盘**
 
-- **方向键**：移动一个单元格。
+- **Arrow keys**：移动一个单元格。
 - **Home / End**：移动到当前行的第一个或最后一个单元格。
 - **Space**：启用行选择时切换当前行的选择状态。
 - **Enter / Space**：激活当前行并触发 onRowActivate。
