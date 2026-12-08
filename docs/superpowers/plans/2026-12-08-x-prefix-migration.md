@@ -432,7 +432,9 @@ break.
     examples, docs, tests;
   - `tests/architecture/tailwind-bridge.test.ts` to the final keys/values;
   - `tests/architecture/fixtures-vite.test.ts` `bg-x-surface`.
-- [ ] Run the full gate from "Full Gate After Every Step".
+- [ ] Run `pnpm docs:build` and `pnpm contracts:update` (if the manifest or
+  snapshots reference utility names), then the full gate from "Full Gate After
+  Every Step".
 - [ ] Commit `refactor(tailwind): rename the bridge namespace to x`.
 
 ## Step 5 — DataGrid verification
@@ -449,6 +451,7 @@ DataGrid moved with the packages in steps 1–3. Prove the independent package.
 
 - [ ] Confirm `.x-data-grid-*` and `--x-*` are consistent; no
   `.xui-data-grid-*` remains.
+- [ ] Run the full gate from "Full Gate After Every Step".
 - [ ] Record the verification (commit only if a DataGrid-specific fix is needed).
 
 ## Step 6 — Examples, fixtures, docs, generated output
@@ -484,6 +487,7 @@ DataGrid moved with the packages in steps 1–3. Prove the independent package.
   pnpm site:check
   ```
 
+- [ ] Run the full gate from "Full Gate After Every Step".
 - [ ] Commit `docs(examples): migrate the current docs and examples to the x scope`.
 
 ## Step 7 — Contract snapshots, visual, release gates
@@ -545,6 +549,7 @@ DataGrid moved with the packages in steps 1–3. Prove the independent package.
 - [ ] Contract snapshots are regenerated in step 7 (not here). If any visual
   baseline changes during the migration, stop and document the exact reason and
   get test-side approval; never mix a baseline change into the bulk update.
+- [ ] Run the full gate from "Full Gate After Every Step".
 - [ ] Commit `docs: record the x scope and prefix architecture and release notes`.
 
 ## Architecture Edits (after NAMING-001 acceptance)
