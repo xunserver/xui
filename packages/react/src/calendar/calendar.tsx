@@ -92,6 +92,7 @@ export function CalendarRoot({
   const lastMonthRef = useRef(formatEngineDate(EngineStartOfMonth(EngineParseDate(resolvedMonth))))
   const programmaticMonthRef = useRef<string | null>(null)
   const initialFocus = toEngineDate(month ?? defaultMonth ?? resolvedValue ?? pinnedToday)
+  const lastFocusedRef = useRef(initialFocus)
   const state = EngineUseCalendarState<EngineCalendarDate>({
     value: toEngineDate(resolvedValue),
     ...{ ['isDisabled']: disabled },
@@ -106,7 +107,6 @@ export function CalendarRoot({
           isDateUnavailable: (date: EngineDateValue) =>
             isDateDisabled(formatEngineDate(date)),
         }),
-    ...(toEngineDate(month) === null ? {} : { focusedValue: toEngineDate(month) }),
     ...(initialFocus === null ? {} : { defaultFocusedValue: initialFocus }),
     onChange: (date: EngineCalendarDate | null) => {
       const next = date === null ? null : formatEngineDate(date)
@@ -115,13 +115,27 @@ export function CalendarRoot({
     },
     onFocusChange: (date: EngineCalendarDate) => {
       const monthValue = formatEngineDate(EngineStartOfMonth(date))
-      if (monthValue === lastMonthRef.current) return
-      lastMonthRef.current = monthValue
-      if (programmaticMonthRef.current === monthValue) {
-        programmaticMonthRef.current = null
+      if (monthValue === lastMonthRef.current) {
+        lastFocusedRef.current = date
         return
       }
-      if (month === undefined) setInternalMonth(monthValue)
+      if (programmaticMonthRef.current === monthValue) {
+        programmaticMonthRef.current = null
+        lastMonthRef.current = monthValue
+        lastFocusedRef.current = date
+        return
+      }
+      if (month !== undefined) {
+        // Controlled month is the display authority. Request the new month and
+        // keep focus inside the currently controlled month until the parent
+        // updates the prop.
+        onMonthChange?.(monthValue)
+        if (lastFocusedRef.current !== null) state.setFocusedDate(lastFocusedRef.current)
+        return
+      }
+      lastMonthRef.current = monthValue
+      lastFocusedRef.current = date
+      setInternalMonth(monthValue)
       onMonthChange?.(monthValue)
     },
   })

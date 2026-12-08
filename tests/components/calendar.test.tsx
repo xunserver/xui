@@ -154,6 +154,48 @@ describe('Calendar', () => {
     view.unmount()
   })
 
+  it('keeps in-month keyboard focus under a controlled month', () => {
+    const onValueChange = vi.fn()
+    const view = renderCalendar({ month: '2026-03-01', value: '2026-03-20', onValueChange })
+    const grid = view.container.querySelector<HTMLElement>('[role="grid"]')!
+    act(() => cell(view.container, '2026-03-20').focus())
+    key(grid, 'ArrowRight')
+    expect(document.activeElement).toBe(cell(view.container, '2026-03-21'))
+    key(grid, 'Enter')
+    expect(onValueChange).toHaveBeenCalledWith('2026-03-21')
+    view.unmount()
+  })
+
+  it('requests a controlled month change at the boundary and waits for the parent', () => {
+    const onMonthChange = vi.fn()
+    const view = renderCalendar({
+      month: '2026-03-01',
+      value: '2026-03-31',
+      onMonthChange,
+    })
+    const grid = view.container.querySelector<HTMLElement>('[role="grid"]')!
+    act(() => cell(view.container, '2026-03-31').focus())
+    key(grid, 'ArrowRight')
+    expect(onMonthChange).toHaveBeenCalledWith('2026-04-01')
+    expect(document.activeElement).toBe(cell(view.container, '2026-03-31'))
+    expect(view.container.querySelector('h2')?.textContent).toContain('March 2026')
+    view.rerender(
+      <LocaleProvider locale="en">
+        <Calendar.Root
+          today="2026-03-05"
+          month="2026-04-01"
+          value="2026-03-31"
+          onMonthChange={onMonthChange}
+        >
+          <Calendar.Header />
+          <Calendar.Grid />
+        </Calendar.Root>
+      </LocaleProvider>,
+    )
+    expect(view.container.querySelector('h2')?.textContent).toContain('April 2026')
+    view.unmount()
+  })
+
   it('moves months with the header buttons and PageUp/PageDown', () => {
     const view = renderCalendar()
     const buttons = view.container.querySelectorAll<HTMLButtonElement>('button')

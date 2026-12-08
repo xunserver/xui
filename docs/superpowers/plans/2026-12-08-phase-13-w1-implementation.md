@@ -123,6 +123,7 @@ export const Calendar = {
 - Keyboard: Arrow keys move one day; Home/End move to the week start/end (locale week start); PageUp/PageDown move one month; Shift+PageUp/PageDown move one year (if D5 engine supports it; otherwise document as deferred); Enter/Space select; Escape does not clear selection and returns focus to the trigger when composed in DatePicker.
 - Month boundaries: outside-month cells are rendered with `data-outside-month` and selectable only when within `min`/`max` and not disabled; the grid never mutates the month just by moving focus unless the focus crosses the boundary, which navigates one month.
 - `readOnly` keeps focus/selection visible but prevents commits; `disabled` removes all cells from the tab sequence.
+- Controlled `month` only controls the displayed month. In-month keyboard focus stays where the user moves it; crossing a month boundary calls `onMonthChange` once and clamps focus to the current controlled month until the parent updates `month`.
 
 ### DatePicker
 
