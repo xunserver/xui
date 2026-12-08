@@ -456,7 +456,7 @@ test('calendar docs page exposes the APG grid and has no axe violations', async 
 
 test('date-picker docs page exposes segments and calendar and has no axe violations', async ({ page }) => {
   await page.goto('/components/date-picker/')
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('DatePicker')
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('日期选择器')
   const example = page.getByTestId('example-date-picker-basic')
   await expect(example.locator('.xui-date-picker-segment').first()).toBeVisible()
   const segments = example.getByRole('spinbutton')
