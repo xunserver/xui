@@ -154,6 +154,8 @@ Specific before generic:
 The bare rule excludes a following letter, digit, dot, slash, underscore, or
 hyphen, so email domains such as `@xui.com` are not changed. No
 `@xunserver/x-theme` / `x-tailwind` / `x-data-grid` target exists.
+`@xui/workspace` → `@xunserver/xui/workspace` applies only to prose/historical
+docs; it creates no `exports` entry, frozen entry, or verify-packed check.
 
 In fixture/example/app `package.json` dependency blocks, delete the standalone
 `@xui/theme`, `@xui/tailwind`, and `@xui/data-grid` entries; do not rewrite them
@@ -250,12 +252,25 @@ prefixes; final all plus `\bxui-`.
 
 ## Step 0 — Preflight
 
-- [ ] Confirm DatePicker #46 merged; `main` green.
+- [ ] Confirm DatePicker #46 merged; `main` green. Before #46 there are 47
+  component subpaths (including `./calendar`, `./locale`, `./visually-hidden`);
+  after #46 there are 48 (adds `./date-picker`). Dependencies gain
+  `@react-aria/datepicker 3.17.1` and `@react-stately/datepicker 3.17.1`.
+- [ ] **Generate the single-package exports and dependency tables from the
+  actual manifests**, not from the document numbers:
+  - read `packages/react/package.json` exports (47/48 component subpaths);
+  - read theme/tailwind/data-grid entries;
+  - read the union of the four packages' dependencies;
+  - compare with the ADR table and the current `frozen-exports.json` /
+    docs manifest; report missing/extra entries.
+  Add `scripts/release/derive-single-package.mjs --check` (or an equivalent
+  one-off script) and commit its report. The execution-time table wins; update
+  the ADR/plan if the diff shows a change.
 - [ ] Re-run the inventory; update counts.
 - [ ] Record baseline gates (full gate above).
 - [ ] Run `--dry-run --scope all`; review protected/excluded paths.
 - [ ] Branch from latest `main` as `chore/xui-single-package`.
-- [ ] Commit the codemod and inventory.
+- [ ] Commit the codemod, derivation script, and inventory.
 
 ## Step 1 — Merge to one package and move the npm scope
 
@@ -306,8 +321,11 @@ resolution/build/release wiring.
     `publishConfig.access: public`, `provenance: true`.
   - `exports` (every JS entry has `types` + `import`; CSS entries are strings):
     - `.`: `{ types: "./dist/index.d.ts", import: "./dist/index.js" }`
-    - each Core component subpath: `{ types: "./dist/<component>/index.d.ts",
-      import: "./dist/<component>/index.js" }`
+    - the **47 current** Core component subpaths (48 after DatePicker #46 adds
+      `./date-picker`; includes `./calendar`, `./locale`, `./visually-hidden`):
+      `{ types: "./dist/<component>/index.d.ts",
+      import: "./dist/<component>/index.js" }`; generate from the actual
+      `packages/react/package.json` exports, not from a hand-written list
     - `./data-grid`: `{ types: "./dist/data-grid/index.d.ts",
       import: "./dist/data-grid/index.js" }`
     - `./styles.css`, `./data-grid/styles.css`, `./theme.css`,
@@ -326,9 +344,11 @@ resolution/build/release wiring.
     dialog 1.3.2, direction 1.2.1, dropdown-menu 2.2.2, popover 1.3.2,
     radio-group 1.5.2, select 2.4.2, switch 1.4.2, tabs 1.2.2, toggle 1.2.2,
     toggle-group 1.2.2, toolbar 1.2.2, tooltip 1.4.2), `@react-aria/calendar
-    3.10.1`, `@react-stately/calendar 3.10.1`, `react-resizable-panels 4.27.1`,
-    `@tanstack/react-virtual 3.14.32`. They install with the package but must not
-    enter a Button-only bundle.
+    3.10.1`, `@react-stately/calendar 3.10.1`, and after #46
+    `@react-aria/datepicker 3.17.1` + `@react-stately/datepicker 3.17.1`;
+    `react-resizable-panels 4.27.1`, `@tanstack/react-virtual 3.14.32`. They install
+    with the package but must not enter a Button-only bundle. Regenerate from the
+    actual manifests at execution time.
   - `peerDependencies`: `react`, `react-dom` `^19.0.0`;
     `tailwindcss` `^4.0.0` optional via `peerDependenciesMeta`.
   - `/tailwind` is the canonical CSS entry; `/tailwind.css` is the same content

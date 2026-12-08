@@ -94,9 +94,10 @@ packages/xui/
 - `files` 保留现有 sourcemap 契约：`dist` + `src/**/*.ts|tsx|css`（排除测试），使 `assertSourcesResolve` 能在 tarball 内解析 `.map` 的 sources。
 - 每个 JS 入口的 `exports` 都是 `{ types, import }`；CSS 入口是字符串。完整表见 NAMING-001 §1.1。
 - `/tailwind` 是规范 CSS 入口（旧 `@xui/tailwind` 用法）；`/tailwind.css` 是同一内容的显式扩展名回退。
-- 单包依赖精确版本（Ariakit 0.4.44、React Aria/Stately 3.10.1、Radix 各 1.x、`react-resizable-panels` 4.27.1、`@tanstack/react-virtual` 3.14.32）。它们随包安装，但 Button-only 根 bundle 不得含 DataGrid/TanStack 标识；以打包 `dist/data-grid/index.js` 作正向对照。
-- `@xunserver/xui/workspace` 只是文档预留，**不进 exports**、不进 frozen-exports/verify-packed；未来 ADR 再加。
-- 「tarball 内恰好一个 package.json」由 packed gate（`verify-packed`/`packed-install`）用 tar 列表计数；架构测试只断言恰好一个非 private 发布包。
+- 单包依赖精确版本：引用 NAMING-001 §4 的完整表（含 `@internationalized/date 3.12.4`、Ariakit 0.4.44、React Aria/Stately 3.10.1、Radix 各 1.x、`react-resizable-panels` 4.27.1、`@tanstack/react-virtual` 3.14.32；DatePicker #46 后加入 `@react-aria/datepicker 3.17.1`、`@react-stately/datepicker 3.17.1`）。它们随包安装，但 Button-only 根 bundle 不得含 DataGrid/TanStack 标识；以打包 `dist/data-grid/index.js` 作正向对照。
+- `@xunserver/xui/workspace` 只是文档预留，**不进 exports**、不进 frozen-exports/verify-packed；未来 ADR 再加。codemod 中 `@xui/workspace` → `@xunserver/xui/workspace` 的映射仅用于散文与历史文档，不生成任何导出。
+- 「tarball 内恰好一个 package.json」由 packed gate（`verify-packed`/`packed-install`）用 tar 列表计数；verify-packed 还要验证 theme/tailwind/data-grid 子路径 import、CSS 存在性与 `DataGridHandle`/`DataGridColumn` 在 `/data-grid` 声明闭包；架构测试只断言恰好一个非 private 发布包。
+- 合并批与后续前缀批之间重跑 `pnpm install` 与 `pnpm verify:release`；每批都跑全门禁。
 - 四个旧 README 合并为 `packages/xui/README.md`（Core/Theme/Tailwind/DataGrid 四节）；四个 CHANGELOG 以「Pre-1.0 history」保留在 `packages/xui/CHANGELOG.md`，包括 DataGrid 0.1.0 历史；后续 changeset 只写单包 changelog。
 
 ## 1. 按类别统计

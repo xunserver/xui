@@ -65,8 +65,10 @@ Inventory on `main@ac052f1` (full report in
 Publish exactly one package: **`@xunserver/xui`**.
 
 - Root entry `@xunserver/xui` exports all Core components and types.
-- Component subpaths: `@xunserver/xui/button`, `/input`, … (the 44 existing
-  component subpaths; `VisuallyHidden` stays a root-only export).
+- Component subpaths: the **47 existing** component subpaths from
+  `packages/react/package.json`, including `./calendar`, `./locale`, and
+  `./visually-hidden`; after DatePicker #46 merges, `./date-picker` makes **48**.
+  The migration does not remove any public subpath.
 - DataGrid: `@xunserver/xui/data-grid` (subpath only, marked beta in docs; not a
   root export).
 - Styles and theme:
@@ -117,6 +119,7 @@ must still resolve every `.map` source inside the tarball.
   "./breadcrumb": { "types": "./dist/breadcrumb/index.d.ts", "import": "./dist/breadcrumb/index.js" },
   "./button": { "types": "./dist/button/index.d.ts", "import": "./dist/button/index.js" },
   "./button-group": { "types": "./dist/button-group/index.d.ts", "import": "./dist/button-group/index.js" },
+  "./calendar": { "types": "./dist/calendar/index.d.ts", "import": "./dist/calendar/index.js" },
   "./card": { "types": "./dist/card/index.d.ts", "import": "./dist/card/index.js" },
   "./checkbox": { "types": "./dist/checkbox/index.d.ts", "import": "./dist/checkbox/index.js" },
   "./collapsible": { "types": "./dist/collapsible/index.d.ts", "import": "./dist/collapsible/index.js" },
@@ -132,6 +135,7 @@ must still resolve every `.map` source inside the tarball.
   "./input": { "types": "./dist/input/index.d.ts", "import": "./dist/input/index.js" },
   "./input-group": { "types": "./dist/input-group/index.d.ts", "import": "./dist/input-group/index.js" },
   "./kbd": { "types": "./dist/kbd/index.d.ts", "import": "./dist/kbd/index.js" },
+  "./locale": { "types": "./dist/locale/index.d.ts", "import": "./dist/locale/index.js" },
   "./native-select": { "types": "./dist/native-select/index.d.ts", "import": "./dist/native-select/index.js" },
   "./number-field": { "types": "./dist/number-field/index.d.ts", "import": "./dist/number-field/index.js" },
   "./pagination": { "types": "./dist/pagination/index.d.ts", "import": "./dist/pagination/index.js" },
@@ -153,6 +157,7 @@ must still resolve every `.map` source inside the tarball.
   "./toggle-group": { "types": "./dist/toggle-group/index.d.ts", "import": "./dist/toggle-group/index.js" },
   "./toolbar": { "types": "./dist/toolbar/index.d.ts", "import": "./dist/toolbar/index.js" },
   "./tooltip": { "types": "./dist/tooltip/index.d.ts", "import": "./dist/tooltip/index.js" },
+  "./visually-hidden": { "types": "./dist/visually-hidden/index.d.ts", "import": "./dist/visually-hidden/index.js" },
   "./data-grid": { "types": "./dist/data-grid/index.d.ts", "import": "./dist/data-grid/index.js" },
   "./styles.css": "./dist/styles.css",
   "./data-grid/styles.css": "./dist/data-grid/styles.css",
@@ -166,8 +171,7 @@ must still resolve every `.map` source inside the tarball.
 }
 ```
 
-`VisuallyHidden` stays a root export only, matching the current package (no
-`/visually-hidden` subpath). No `./workspace` entry.
+After #46, add `"./date-picker": { "types": "./dist/date-picker/index.d.ts", "import": "./dist/date-picker/index.js" }` (48 component subpaths). No `./workspace` entry. The table is generated from the actual package manifests at execution time, not copied by hand; see the migration plan's Step 0.
 
 `/tailwind` is the canonical package-style CSS entry (the old
 `@xui/tailwind` usage); `/tailwind.css` is the same content with an explicit
@@ -260,9 +264,16 @@ changelog.
 @radix-ui/react-tooltip           1.4.2
 @react-aria/calendar              3.10.1
 @react-stately/calendar           3.10.1
+@react-aria/datepicker            3.17.1   (after DatePicker #46)
+@react-stately/datepicker         3.17.1   (after DatePicker #46)
 react-resizable-panels            4.27.1
 @tanstack/react-virtual           3.14.32
 ```
+
+After #46 merges, regenerate the dependency list from the actual package
+manifests; the two datepicker packages join the table and `./date-picker` joins
+the 48 component subpaths. Do not hand-copy the document numbers at execution
+time.
 
 They remain implementation details and never appear in public types. A consumer
 that installs the package receives all dependencies, but a Button-only root
@@ -334,8 +345,7 @@ Package scope (specific before generic):
 @xui/data-grid/styles.css    -> @xunserver/xui/data-grid/styles.css
 @xui/data-grid               -> @xunserver/xui/data-grid
 @xui/workspace               -> @xunserver/xui/workspace
-@xui/docs-examples           -> @xunserver/xui-docs-examples
-@xui/docs                    -> @xunserver/xui-docs
+@xui/docs-examples           -> @xunserver/xui-docs-examples@xui/docs                    -> @xunserver/xui-docs
 @xui/fixture-                -> @xunserver/xui-fixture-
 @xui/example-                -> @xunserver/xui-example-
 @xui(?![A-Za-z0-9_/.-])      -> @xunserver/xui   (bare scope reference)
@@ -344,6 +354,8 @@ Package scope (specific before generic):
 The bare rule excludes a following letter, digit, dot, slash, underscore, or
 hyphen, so email domains such as `@xui.com` are not changed. No
 `@xunserver/x-theme` / `x-tailwind` / `x-data-grid` target exists.
+`@xui/workspace` → `@xunserver/xui/workspace` is for prose/historical docs only;
+it creates no export.
 
 In fixture/example/app `package.json` dependency blocks, delete the standalone
 `@xui/theme`, `@xui/tailwind`, and `@xui/data-grid` entries; do not rewrite them
