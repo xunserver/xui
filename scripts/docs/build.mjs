@@ -1366,7 +1366,7 @@ function renderLlms(manifest, locale) {
 ${source}
 \`\`\`
 
-${zh ? '完整片段' : 'Fragment'}: [\`${fragment}\`](${fragment})`
+${zh ? '完整片段：' : 'Fragment: '}[\`${fragment}\`](${fragment})`
     })
     .join('\n\n')
   const fragments = manifest.components

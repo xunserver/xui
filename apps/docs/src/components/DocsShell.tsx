@@ -47,7 +47,8 @@ export function DocsShell({ route, children }: { route: Route; children: ReactNo
       <footer className="docs-footer">
         <p>{strings.footerSource}</p>
         <p>
-          {strings.footerArtifacts}:{' '}
+          {strings.footerArtifacts}
+          {strings.labelSeparator}
           <a href={siteHref(lang === 'en' ? '/llms-en.txt' : '/llms.txt')}>
             {lang === 'en' ? 'llms-en.txt' : 'llms.txt'}
           </a>{' '}

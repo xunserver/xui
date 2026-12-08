@@ -127,7 +127,7 @@ export default function ButtonBasic() {
 }
 ```
 
-完整片段: [`/docs/components/button.md`](/docs/components/button.md)
+完整片段：[`/docs/components/button.md`](/docs/components/button.md)
 
 ### 基础用法
 
@@ -147,7 +147,7 @@ export default function ButtonGroupBasic() {
 }
 ```
 
-完整片段: [`/docs/components/button-group.md`](/docs/components/button-group.md)
+完整片段：[`/docs/components/button-group.md`](/docs/components/button-group.md)
 
 ### 基础用法
 
@@ -163,7 +163,7 @@ export default function IconButtonBasic() {
 }
 ```
 
-完整片段: [`/docs/components/icon-button.md`](/docs/components/icon-button.md)
+完整片段：[`/docs/components/icon-button.md`](/docs/components/icon-button.md)
 
 ### 基础用法
 
@@ -179,7 +179,7 @@ export default function ToggleBasic() {
 }
 ```
 
-完整片段: [`/docs/components/toggle.md`](/docs/components/toggle.md)
+完整片段：[`/docs/components/toggle.md`](/docs/components/toggle.md)
 
 ### 基础用法
 
@@ -199,7 +199,7 @@ export default function ToggleGroupBasic() {
 }
 ```
 
-完整片段: [`/docs/components/toggle-group.md`](/docs/components/toggle-group.md)
+完整片段：[`/docs/components/toggle-group.md`](/docs/components/toggle-group.md)
 
 ### 基础用法
 
@@ -218,7 +218,7 @@ export default function CalendarBasic() {
 }
 ```
 
-完整片段: [`/docs/components/calendar.md`](/docs/components/calendar.md)
+完整片段：[`/docs/components/calendar.md`](/docs/components/calendar.md)
 
 ### 基础用法
 
@@ -234,7 +234,7 @@ export default function CheckboxBasic() {
 }
 ```
 
-完整片段: [`/docs/components/checkbox.md`](/docs/components/checkbox.md)
+完整片段：[`/docs/components/checkbox.md`](/docs/components/checkbox.md)
 
 ### 基础用法
 
@@ -257,7 +257,7 @@ export default function ComboboxBasic() {
 }
 ```
 
-完整片段: [`/docs/components/combobox.md`](/docs/components/combobox.md)
+完整片段：[`/docs/components/combobox.md`](/docs/components/combobox.md)
 
 ### 基础用法
 
@@ -278,7 +278,7 @@ export default function FieldBasic() {
 }
 ```
 
-完整片段: [`/docs/components/field.md`](/docs/components/field.md)
+完整片段：[`/docs/components/field.md`](/docs/components/field.md)
 
 ### 基础用法
 
@@ -294,7 +294,7 @@ export default function InputBasic() {
 }
 ```
 
-完整片段: [`/docs/components/input.md`](/docs/components/input.md)
+完整片段：[`/docs/components/input.md`](/docs/components/input.md)
 
 ### 基础用法
 
@@ -314,7 +314,7 @@ export default function InputGroupBasic() {
 }
 ```
 
-完整片段: [`/docs/components/input-group.md`](/docs/components/input-group.md)
+完整片段：[`/docs/components/input-group.md`](/docs/components/input-group.md)
 
 ### 基础用法
 
@@ -333,7 +333,7 @@ export default function NativeSelectBasic() {
 }
 ```
 
-完整片段: [`/docs/components/native-select.md`](/docs/components/native-select.md)
+完整片段：[`/docs/components/native-select.md`](/docs/components/native-select.md)
 
 ### 基础用法
 
@@ -349,7 +349,7 @@ export default function NumberFieldBasic() {
 }
 ```
 
-完整片段: [`/docs/components/number-field.md`](/docs/components/number-field.md)
+完整片段：[`/docs/components/number-field.md`](/docs/components/number-field.md)
 
 ### 基础用法
 
@@ -368,7 +368,7 @@ export default function RadioGroupBasic() {
 }
 ```
 
-完整片段: [`/docs/components/radio-group.md`](/docs/components/radio-group.md)
+完整片段：[`/docs/components/radio-group.md`](/docs/components/radio-group.md)
 
 ### 基础用法
 
@@ -393,7 +393,7 @@ export default function SelectBasic() {
 }
 ```
 
-完整片段: [`/docs/components/select.md`](/docs/components/select.md)
+完整片段：[`/docs/components/select.md`](/docs/components/select.md)
 
 ### 基础用法
 
@@ -409,7 +409,7 @@ export default function SwitchBasic() {
 }
 ```
 
-完整片段: [`/docs/components/switch.md`](/docs/components/switch.md)
+完整片段：[`/docs/components/switch.md`](/docs/components/switch.md)
 
 ### 基础用法
 
@@ -425,7 +425,7 @@ export default function TextareaBasic() {
 }
 ```
 
-完整片段: [`/docs/components/textarea.md`](/docs/components/textarea.md)
+完整片段：[`/docs/components/textarea.md`](/docs/components/textarea.md)
 
 ### 基础用法
 
@@ -454,7 +454,7 @@ export default function AlertDialogBasic() {
 }
 ```
 
-完整片段: [`/docs/components/alert-dialog.md`](/docs/components/alert-dialog.md)
+完整片段：[`/docs/components/alert-dialog.md`](/docs/components/alert-dialog.md)
 
 ### 基础用法
 
@@ -483,7 +483,7 @@ export default function ContextMenuBasic() {
 }
 ```
 
-完整片段: [`/docs/components/context-menu.md`](/docs/components/context-menu.md)
+完整片段：[`/docs/components/context-menu.md`](/docs/components/context-menu.md)
 
 ### 基础用法
 
@@ -511,7 +511,7 @@ export default function DialogBasic() {
 }
 ```
 
-完整片段: [`/docs/components/dialog.md`](/docs/components/dialog.md)
+完整片段：[`/docs/components/dialog.md`](/docs/components/dialog.md)
 
 ### 基础用法
 
@@ -539,7 +539,7 @@ export default function DrawerBasic() {
 }
 ```
 
-完整片段: [`/docs/components/drawer.md`](/docs/components/drawer.md)
+完整片段：[`/docs/components/drawer.md`](/docs/components/drawer.md)
 
 ### 基础用法
 
@@ -576,7 +576,7 @@ export default function DropdownMenuBasic() {
 }
 ```
 
-完整片段: [`/docs/components/dropdown-menu.md`](/docs/components/dropdown-menu.md)
+完整片段：[`/docs/components/dropdown-menu.md`](/docs/components/dropdown-menu.md)
 
 ### 基础用法
 
@@ -598,7 +598,7 @@ export default function PopoverBasic() {
 }
 ```
 
-完整片段: [`/docs/components/popover.md`](/docs/components/popover.md)
+完整片段：[`/docs/components/popover.md`](/docs/components/popover.md)
 
 ### 基础用法
 
@@ -617,7 +617,7 @@ export default function TooltipBasic() {
 }
 ```
 
-完整片段: [`/docs/components/tooltip.md`](/docs/components/tooltip.md)
+完整片段：[`/docs/components/tooltip.md`](/docs/components/tooltip.md)
 
 ### 基础用法
 
@@ -649,7 +649,7 @@ export default function AccordionBasic() {
 }
 ```
 
-完整片段: [`/docs/components/accordion.md`](/docs/components/accordion.md)
+完整片段：[`/docs/components/accordion.md`](/docs/components/accordion.md)
 
 ### 基础用法
 
@@ -679,7 +679,7 @@ export default function BreadcrumbBasic() {
 }
 ```
 
-完整片段: [`/docs/components/breadcrumb.md`](/docs/components/breadcrumb.md)
+完整片段：[`/docs/components/breadcrumb.md`](/docs/components/breadcrumb.md)
 
 ### 基础用法
 
@@ -701,7 +701,7 @@ export default function CollapsibleBasic() {
 }
 ```
 
-完整片段: [`/docs/components/collapsible.md`](/docs/components/collapsible.md)
+完整片段：[`/docs/components/collapsible.md`](/docs/components/collapsible.md)
 
 ### 基础用法
 
@@ -719,7 +719,7 @@ export default function PaginationBasic() {
 }
 ```
 
-完整片段: [`/docs/components/pagination.md`](/docs/components/pagination.md)
+完整片段：[`/docs/components/pagination.md`](/docs/components/pagination.md)
 
 ### 基础用法
 
@@ -742,7 +742,7 @@ export default function TabsBasic() {
 }
 ```
 
-完整片段: [`/docs/components/tabs.md`](/docs/components/tabs.md)
+完整片段：[`/docs/components/tabs.md`](/docs/components/tabs.md)
 
 ### 基础用法
 
@@ -764,7 +764,7 @@ export default function AlertBasic() {
 }
 ```
 
-完整片段: [`/docs/components/alert.md`](/docs/components/alert.md)
+完整片段：[`/docs/components/alert.md`](/docs/components/alert.md)
 
 ### 基础用法
 
@@ -786,7 +786,7 @@ export default function EmptyStateBasic() {
 }
 ```
 
-完整片段: [`/docs/components/empty-state.md`](/docs/components/empty-state.md)
+完整片段：[`/docs/components/empty-state.md`](/docs/components/empty-state.md)
 
 ### 基础用法
 
@@ -803,7 +803,7 @@ export default function ProgressBasic() {
 }
 ```
 
-完整片段: [`/docs/components/progress.md`](/docs/components/progress.md)
+完整片段：[`/docs/components/progress.md`](/docs/components/progress.md)
 
 ### 基础用法
 
@@ -821,7 +821,7 @@ export default function SkeletonBasic() {
 }
 ```
 
-完整片段: [`/docs/components/skeleton.md`](/docs/components/skeleton.md)
+完整片段：[`/docs/components/skeleton.md`](/docs/components/skeleton.md)
 
 ### 基础用法
 
@@ -837,7 +837,7 @@ export default function SpinnerBasic() {
 }
 ```
 
-完整片段: [`/docs/components/spinner.md`](/docs/components/spinner.md)
+完整片段：[`/docs/components/spinner.md`](/docs/components/spinner.md)
 
 ### 基础用法
 
@@ -870,7 +870,7 @@ export default function ToastBasic() {
 }
 ```
 
-完整片段: [`/docs/components/toast.md`](/docs/components/toast.md)
+完整片段：[`/docs/components/toast.md`](/docs/components/toast.md)
 
 ### 基础用法
 
@@ -887,7 +887,7 @@ export default function AvatarBasic() {
 }
 ```
 
-完整片段: [`/docs/components/avatar.md`](/docs/components/avatar.md)
+完整片段：[`/docs/components/avatar.md`](/docs/components/avatar.md)
 
 ### 基础用法
 
@@ -905,7 +905,7 @@ export default function BadgeBasic() {
 }
 ```
 
-完整片段: [`/docs/components/badge.md`](/docs/components/badge.md)
+完整片段：[`/docs/components/badge.md`](/docs/components/badge.md)
 
 ### 基础用法
 
@@ -930,7 +930,7 @@ export default function CardBasic() {
 }
 ```
 
-完整片段: [`/docs/components/card.md`](/docs/components/card.md)
+完整片段：[`/docs/components/card.md`](/docs/components/card.md)
 
 ### 基础用法
 
@@ -951,7 +951,7 @@ export default function DescriptionListBasic() {
 }
 ```
 
-完整片段: [`/docs/components/description-list.md`](/docs/components/description-list.md)
+完整片段：[`/docs/components/description-list.md`](/docs/components/description-list.md)
 
 ### 基础用法
 
@@ -967,7 +967,7 @@ export default function KbdBasic() {
 }
 ```
 
-完整片段: [`/docs/components/kbd.md`](/docs/components/kbd.md)
+完整片段：[`/docs/components/kbd.md`](/docs/components/kbd.md)
 
 ### 基础用法
 
@@ -986,7 +986,7 @@ export default function SeparatorBasic() {
 }
 ```
 
-完整片段: [`/docs/components/separator.md`](/docs/components/separator.md)
+完整片段：[`/docs/components/separator.md`](/docs/components/separator.md)
 
 ### 基础用法
 
@@ -1005,7 +1005,7 @@ export default function PanelBasic() {
 }
 ```
 
-完整片段: [`/docs/components/panel.md`](/docs/components/panel.md)
+完整片段：[`/docs/components/panel.md`](/docs/components/panel.md)
 
 ### 基础用法
 
@@ -1027,7 +1027,7 @@ export default function ResizableBasic() {
 }
 ```
 
-完整片段: [`/docs/components/resizable.md`](/docs/components/resizable.md)
+完整片段：[`/docs/components/resizable.md`](/docs/components/resizable.md)
 
 ### 基础用法
 
@@ -1048,7 +1048,7 @@ export default function ToolbarBasic() {
 }
 ```
 
-完整片段: [`/docs/components/toolbar.md`](/docs/components/toolbar.md)
+完整片段：[`/docs/components/toolbar.md`](/docs/components/toolbar.md)
 
 ### 基础用法
 
@@ -1088,7 +1088,7 @@ export default function TableBasic() {
 }
 ```
 
-完整片段: [`/docs/components/table.md`](/docs/components/table.md)
+完整片段：[`/docs/components/table.md`](/docs/components/table.md)
 
 ### 基础用法
 
@@ -1112,7 +1112,7 @@ export default function LocaleBasic() {
 }
 ```
 
-完整片段: [`/docs/components/locale.md`](/docs/components/locale.md)
+完整片段：[`/docs/components/locale.md`](/docs/components/locale.md)
 
 ### 基础用法
 
@@ -1131,7 +1131,7 @@ export default function VisuallyHiddenBasic() {
 }
 ```
 
-完整片段: [`/docs/components/visually-hidden.md`](/docs/components/visually-hidden.md)
+完整片段：[`/docs/components/visually-hidden.md`](/docs/components/visually-hidden.md)
 
 ### 基础用法
 
@@ -1173,7 +1173,7 @@ export default function DataGridBasic() {
 }
 ```
 
-完整片段: [`/docs/components/data-grid.md`](/docs/components/data-grid.md)
+完整片段：[`/docs/components/data-grid.md`](/docs/components/data-grid.md)
 
 ## 常见陷阱
 

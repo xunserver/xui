@@ -3,16 +3,50 @@ import path from 'node:path'
 import { expect, test } from '@playwright/test'
 import { JSDOM } from 'jsdom'
 import { parseFragment } from '../../scripts/docs/frontmatter.mjs'
+import { docRoutes } from '../../scripts/docs/routes.mjs'
+import {
+  CJK,
+  CJK_PUNCTUATION,
+  englishProseSegments,
+  markdownProseBlocks,
+  normalize,
+  punctuationProblems,
+  staleEnglishDeclarations,
+  undeclaredEnglishBlocks,
+} from './language-rules'
 
 const root = process.cwd()
 const siteDist = path.join(root, 'site-dist')
 
-const CJK =
-  /[　-〿㐀-䶿一-鿿豈-﫿＀-￯\u{20000}-\u{2fa1f}]/u
-const CJK_PUNCTUATION = /[、。〈-】〔-〟！-＠［-｀｛-･]/u
-const HAN = /[㐀-䶿一-鿿豈-﫿]/u
-const ASCII_SENTENCE_PUNCTUATION =
-  /[㐀-䶿一-鿿豈-﫿][,;:!?]|[,;:!?][㐀-䶿一-鿿豈-﫿]/u
+const manifest = JSON.parse(
+  readFileSync(path.join(root, 'apps/docs/public/components.json'), 'utf8'),
+) as { components: Array<{ slug: string; name: string }> }
+const componentNames = new Set(manifest.components.map((component) => component.name))
+const routes = docRoutes(manifest.components.map((component) => component.slug))
+
+const READABLE_SELECTOR = [
+  'p',
+  'li',
+  'td',
+  'th',
+  'dt',
+  'dd',
+  'figcaption',
+  'summary',
+  'h1',
+  'h2',
+  'h3',
+  'h4',
+  'h5',
+  'h6',
+  'a',
+  'button',
+  'span',
+  'strong',
+  'em',
+  'small',
+  'label',
+].join(',')
 
 function walk(directory: string): string[] {
   return readdirSync(directory).flatMap((entry) => {
@@ -21,14 +55,31 @@ function walk(directory: string): string[] {
   })
 }
 
-function relative(file: string): string {
+function siteRelative(file: string): string {
+  return path.relative(siteDist, file).split(path.sep).join('/')
+}
+
+function repoRelative(file: string): string {
   return path.relative(root, file)
 }
 
-function enHtmlRoutes(): string[] {
-  return walk(path.join(siteDist, 'en'))
+function routeOf(file: string): string {
+  return `/${siteRelative(file).replace(/index\.html$/, '')}`
+}
+
+function htmlFiles(): string[] {
+  return walk(siteDist)
     .filter((file) => file.endsWith('index.html'))
+    .filter((file) => !siteRelative(file).startsWith('demo/'))
     .sort()
+}
+
+function enHtmlRoutes(): string[] {
+  return htmlFiles().filter((file) => siteRelative(file).startsWith('en/'))
+}
+
+function zhHtmlRoutes(): string[] {
+  return htmlFiles().filter((file) => !siteRelative(file).startsWith('en/'))
 }
 
 function enArtifacts(): string[] {
@@ -38,18 +89,57 @@ function enArtifacts(): string[] {
   return [...componentFragments, path.join(siteDist, 'llms-en.txt')].sort()
 }
 
-test.describe('English surfaces stay language neutral', () => {
-  test('English routes and published artifacts contain no Chinese text', () => {
-    expect(enHtmlRoutes().length, 'English routes are prerendered').toBeGreaterThan(50)
-    expect(enArtifacts().length, 'English fragments plus llms guide').toBeGreaterThan(40)
+function zhMarkdownArtifacts(): string[] {
+  const components = readdirSync(path.join(siteDist, 'docs/components'))
+    .filter((entry) => entry.endsWith('.md'))
+    .map((entry) => path.join(siteDist, 'docs/components', entry))
+  return [...components, path.join(siteDist, 'llms.txt')].sort()
+}
 
+function declaredEnglishProse(slug: string): string[] {
+  const source = path.join(root, 'docs/components', `${slug}.md`)
+  if (!existsSync(source)) return []
+  const { frontmatter } = parseFragment(readFileSync(source, 'utf8'))
+  const declared = frontmatter?.englishProse
+  if (declared === undefined) return []
+  if (!Array.isArray(declared) || declared.some((entry) => typeof entry !== 'string')) {
+    throw new Error(`${repoRelative(source)}: englishProse must be an array of strings`)
+  }
+  return declared
+}
+
+function htmlTextBlocks(file: string): string[] {
+  const dom = new JSDOM(readFileSync(file, 'utf8'))
+  const document = dom.window.document
+  for (const element of document.querySelectorAll(
+    'script,style,pre,code,noscript,iframe,svg,[data-testid="docs-examples-section"]',
+  )) {
+    element.remove()
+  }
+  const blocks = new Set<string>()
+  for (const element of document.querySelectorAll(READABLE_SELECTOR)) {
+    const text = normalize(element.textContent ?? '')
+    if (text) blocks.add(text)
+  }
+  return [...blocks]
+}
+
+test.describe('Site routes and English surfaces', () => {
+  test('prerenders exactly the routes in the site route table', () => {
+    const actualZh = zhHtmlRoutes().map(routeOf).sort()
+    const actualEn = enHtmlRoutes().map(routeOf).sort()
+    expect(actualZh, 'Chinese routes match the route table').toEqual([...routes.zh].sort())
+    expect(actualEn, 'English routes match the route table').toEqual([...routes.en].sort())
+  })
+
+  test('English routes and published artifacts contain no Chinese text', () => {
     const violations: string[] = []
     for (const file of [...enHtmlRoutes(), ...enArtifacts()]) {
       const text = readFileSync(file, 'utf8')
       for (const match of text.matchAll(new RegExp(CJK, 'gu'))) {
         const index = match.index ?? 0
         violations.push(
-          `${relative(file)}: ${JSON.stringify(text.slice(Math.max(0, index - 40), index + 40))}`,
+          `${repoRelative(file)}: ${JSON.stringify(text.slice(Math.max(0, index - 40), index + 40))}`,
         )
       }
     }
@@ -63,7 +153,7 @@ test.describe('English surfaces stay language neutral', () => {
       for (const match of text.matchAll(new RegExp(CJK_PUNCTUATION, 'gu'))) {
         const index = match.index ?? 0
         violations.push(
-          `${relative(file)}: ${JSON.stringify(text.slice(Math.max(0, index - 40), index + 40))}`,
+          `${repoRelative(file)}: ${JSON.stringify(text.slice(Math.max(0, index - 40), index + 40))}`,
         )
       }
     }
@@ -71,139 +161,32 @@ test.describe('English surfaces stay language neutral', () => {
   })
 })
 
-function normalize(text: string): string {
-  return text.replace(/\s+/g, ' ').trim()
-}
-
-function markdownProseBlocks(markdown: string): string[] {
-  const body = markdown.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, '')
-  const withoutFences = body.replace(/```[\s\S]*?```/g, '')
-  const blocks: string[] = []
-  let current: string[] = []
-  const flush = () => {
-    const text = normalize(current.join(' '))
-    if (text) blocks.push(text)
-    current = []
-  }
-  for (const line of withoutFences.split(/\r?\n/)) {
-    const trimmed = line.trim()
-    if (
-      trimmed === '' ||
-      /^#{1,6}\s/.test(trimmed) ||
-      /^\|/.test(trimmed) ||
-      /^[-*+]\s/.test(trimmed) ||
-      /^\d+\.\s/.test(trimmed) ||
-      /^>/.test(trimmed) ||
-      /^<!--/.test(trimmed)
-    ) {
-      flush()
-      continue
-    }
-    current.push(trimmed)
-  }
-  flush()
-  return blocks
-}
-
-function isProseBlock(block: string): boolean {
-  const han = [...block].filter((char) => HAN.test(char)).length
-  return han >= 12 || /[。！？]/u.test(block)
-}
-
-function englishProseBlocks(markdown: string): string[] {
-  return markdownProseBlocks(markdown).filter((block) => {
-    const prose = block.replace(/`[^`\n]*`/g, '').trim()
-    if (HAN.test(prose)) return false
-    return prose.split(/\s+/).filter((word) => /[A-Za-z]/.test(word)).length >= 4
-  })
-}
-
-function declaredEnglishProse(slug: string): string[] {
-  const source = path.join(root, 'docs/components', `${slug}.md`)
-  if (!existsSync(source)) return []
-  const { frontmatter } = parseFragment(readFileSync(source, 'utf8'))
-  const declared = frontmatter?.englishProse
-  if (declared === undefined) return []
-  if (!Array.isArray(declared) || declared.some((entry) => typeof entry !== 'string')) {
-    throw new Error(`${relative(source)}: englishProse must be an array of strings`)
-  }
-  return declared.map(normalize)
-}
-
-function zhMarkdownArtifacts(): string[] {
-  const components = readdirSync(path.join(siteDist, 'docs/components'))
-    .filter((entry) => entry.endsWith('.md'))
-    .map((entry) => path.join(siteDist, 'docs/components', entry))
-  return [...components, path.join(siteDist, 'llms.txt')].sort()
-}
-
-function zhHtmlRoutes(): string[] {
-  return walk(siteDist)
-    .filter((file) => file.endsWith('index.html'))
-    .filter((file) => {
-      const rel = path.relative(siteDist, file)
-      return (
-        !rel.startsWith('en/') &&
-        !rel.startsWith('demo/') &&
-        !rel.startsWith('live-demo/')
-      )
-    })
-    .sort()
-}
-
-function zhHtmlProseBlocks(file: string): string[] {
-  const dom = new JSDOM(readFileSync(file, 'utf8'))
-  const document = dom.window.document
-  for (const element of document.querySelectorAll(
-    'script,style,pre,code,noscript,[data-testid="docs-examples-section"]',
-  )) {
-    element.remove()
-  }
-  const blocks: string[] = []
-  for (const element of document.querySelectorAll(
-    '.docs-section p, .docs-prose p, .docs-section li, .docs-prose li',
-  )) {
-    const text = normalize(element.textContent ?? '')
-    if (text) blocks.push(text)
-  }
-  return blocks
-}
-
-function englishHtmlProseBlocks(file: string): string[] {
-  return zhHtmlProseBlocks(file).filter((block) => {
-    if (HAN.test(block)) return false
-    return block.split(/\s+/).filter((word) => /[A-Za-z]/.test(word)).length >= 4
-  })
-}
-
 test.describe('Chinese surfaces are fully localized', () => {
   test('Chinese published artifacts and pages contain no untranslated English prose', () => {
     const violations: string[] = []
     for (const file of zhMarkdownArtifacts()) {
+      const text = readFileSync(file, 'utf8')
       const slug = path.basename(file, '.md')
       const declared = slug === 'llms.txt' ? [] : declaredEnglishProse(slug)
-      const found = englishProseBlocks(readFileSync(file, 'utf8'))
-      const declaredSet = new Set(declared.map(normalize))
-      for (const block of found) {
-        if (!declaredSet.has(normalize(block))) {
-          violations.push(
-            `${relative(file)}: undeclared English prose ${JSON.stringify(block.slice(0, 120))}`,
-          )
-        }
+      for (const block of undeclaredEnglishBlocks(text, declared, componentNames)) {
+        violations.push(
+          `${repoRelative(file)}: undeclared English prose ${JSON.stringify(block.slice(0, 120))}`,
+        )
       }
-      for (const declaration of declaredSet) {
-        if (!found.some((block) => normalize(block) === declaration)) {
-          violations.push(
-            `${relative(file)}: stale englishProse declaration ${JSON.stringify(declaration.slice(0, 120))}`,
-          )
-        }
+      for (const entry of staleEnglishDeclarations(text, declared, componentNames)) {
+        violations.push(
+          `${repoRelative(file)}: stale englishProse declaration ${JSON.stringify(entry.slice(0, 120))}`,
+        )
       }
     }
     for (const file of zhHtmlRoutes()) {
-      for (const block of englishHtmlProseBlocks(file)) {
-        violations.push(
-          `${relative(file)}: undeclared English prose ${JSON.stringify(block.slice(0, 120))}`,
-        )
+      for (const block of htmlTextBlocks(file)) {
+        const segments = englishProseSegments(block, componentNames)
+        if (segments.length > 0) {
+          violations.push(
+            `${repoRelative(file)}: undeclared English prose ${JSON.stringify(block.slice(0, 120))}`,
+          )
+        }
       }
     }
     expect(
@@ -216,18 +199,53 @@ test.describe('Chinese surfaces are fully localized', () => {
     const violations: string[] = []
     for (const file of zhMarkdownArtifacts()) {
       for (const block of markdownProseBlocks(readFileSync(file, 'utf8'))) {
-        if (isProseBlock(block) && ASCII_SENTENCE_PUNCTUATION.test(block)) {
-          violations.push(`${relative(file)}: ${JSON.stringify(block.slice(0, 120))}`)
+        for (const problem of punctuationProblems(block)) {
+          violations.push(`${repoRelative(file)}: ${JSON.stringify(problem)}`)
         }
       }
     }
     for (const file of zhHtmlRoutes()) {
-      for (const block of zhHtmlProseBlocks(file)) {
-        if (isProseBlock(block) && ASCII_SENTENCE_PUNCTUATION.test(block)) {
-          violations.push(`${relative(file)}: ${JSON.stringify(block.slice(0, 120))}`)
+      for (const block of htmlTextBlocks(file)) {
+        for (const problem of punctuationProblems(block)) {
+          violations.push(`${repoRelative(file)}: ${JSON.stringify(problem)}`)
         }
       }
     }
     expect(violations, 'Chinese prose must use Chinese punctuation').toEqual([])
+  })
+
+  test('punctuation rules exempt code, versions, abbreviations, files, and domains', () => {
+    expect(punctuationProblems('中文,中文')).not.toEqual([])
+    expect(punctuationProblems('中文.中文')).not.toEqual([])
+    expect(punctuationProblems('版本 1.0.0，使用 `data-testid`。')).toEqual([])
+    expect(punctuationProblems('参见 e.g. API 文档与 example.com。')).toEqual([])
+    expect(punctuationProblems('文件 components.json 与 llms.txt。')).toEqual([])
+  })
+
+  test('flags undeclared English inside a Chinese paragraph (fixture)', () => {
+    const fixture = readFileSync(
+      path.join(root, 'tests/site/fixtures/zh-mixed-prose.md'),
+      'utf8',
+    )
+    const mixed = markdownProseBlocks(fixture).find((block) =>
+      block.includes('This sentence is not translated yet.'),
+    )
+    expect(mixed, 'fixture contains a mixed paragraph').toBeTruthy()
+    expect(englishProseSegments(mixed!, componentNames).length).toBeGreaterThan(0)
+
+    const clean = markdownProseBlocks(fixture).find((block) =>
+      block.includes('组件使用'),
+    )
+    expect(clean, 'fixture contains a localized paragraph').toBeTruthy()
+    expect(englishProseSegments(clean!, componentNames)).toEqual([])
+
+    expect(
+      undeclaredEnglishBlocks(fixture, [], componentNames),
+      'undeclared mixed prose must be reported',
+    ).toHaveLength(1)
+    expect(
+      undeclaredEnglishBlocks(fixture, [mixed!], componentNames),
+      'declared mixed prose is skipped',
+    ).toHaveLength(0)
   })
 })

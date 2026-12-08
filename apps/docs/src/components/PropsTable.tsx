@@ -60,7 +60,8 @@ export function PropsTable({
             ) : null}
           </h3>
           <p className="docs-props-type">
-            {strings.propType}: <code>{part.propsType}</code>
+            {strings.propType}
+            {strings.labelSeparator}<code>{part.propsType}</code>
           </p>
           <table>
             <thead>
