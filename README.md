@@ -1,5 +1,7 @@
 # xui
 
+**Docs & live demo:** <https://xunserver.cn/xui/>
+
 Desktop-first React UI foundation. Architecture is frozen in [`docs/architecture.md`](docs/architecture.md).
 
 ## Agent tooling
