@@ -108,6 +108,7 @@ must still resolve every `.map` source inside the tarball.
 
 `exports` (every JS entry has `types` + `import`; CSS entries are strings):
 
+<!-- exports:start -->
 ```json
 {
   ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" },
@@ -170,6 +171,7 @@ must still resolve every `.map` source inside the tarball.
   "./package.json": "./package.json"
 }
 ```
+<!-- exports:end -->
 
 After #46, add `"./date-picker": { "types": "./dist/date-picker/index.d.ts", "import": "./dist/date-picker/index.js" }` (48 component subpaths). No `./workspace` entry. The table is generated from the actual package manifests at execution time, not copied by hand; see the migration plan's Step 0.
 
@@ -242,6 +244,7 @@ changelog.
   optional CSS subpath; consumers without Tailwind do not install or use it.
 - Engine packages are direct dependencies of the single package, pinned exactly:
 
+<!-- dependencies:start -->
 ```text
 @ariakit/react                    0.4.44
 @internationalized/date           3.12.4
@@ -269,6 +272,7 @@ changelog.
 react-resizable-panels            4.27.1
 @tanstack/react-virtual           3.14.32
 ```
+<!-- dependencies:end -->
 
 After #46 merges, regenerate the dependency list from the actual package
 manifests; the two datepicker packages join the table and `./date-picker` joins
@@ -345,7 +349,8 @@ Package scope (specific before generic):
 @xui/data-grid/styles.css    -> @xunserver/xui/data-grid/styles.css
 @xui/data-grid               -> @xunserver/xui/data-grid
 @xui/workspace               -> @xunserver/xui/workspace
-@xui/docs-examples           -> @xunserver/xui-docs-examples@xui/docs                    -> @xunserver/xui-docs
+@xui/docs-examples           -> @xunserver/xui-docs-examples
+@xui/docs                    -> @xunserver/xui-docs
 @xui/fixture-                -> @xunserver/xui-fixture-
 @xui/example-                -> @xunserver/xui-example-
 @xui(?![A-Za-z0-9_/.-])      -> @xunserver/xui   (bare scope reference)

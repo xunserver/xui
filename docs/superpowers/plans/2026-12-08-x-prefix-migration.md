@@ -257,15 +257,30 @@ prefixes; final all plus `\bxui-`.
   after #46 there are 48 (adds `./date-picker`). Dependencies gain
   `@react-aria/datepicker 3.17.1` and `@react-stately/datepicker 3.17.1`.
 - [ ] **Generate the single-package exports and dependency tables from the
-  actual manifests**, not from the document numbers:
-  - read `packages/react/package.json` exports (47/48 component subpaths);
-  - read theme/tailwind/data-grid entries;
-  - read the union of the four packages' dependencies;
-  - compare with the ADR table and the current `frozen-exports.json` /
-    docs manifest; report missing/extra entries.
-  Add `scripts/release/derive-single-package.mjs --check` (or an equivalent
-  one-off script) and commit its report. The execution-time table wins; update
-  the ADR/plan if the diff shows a change.
+  actual manifests**, not from the document numbers.
+  - **Inputs:** `packages/react/package.json` (exports + dependencies),
+    `packages/theme/package.json`, `packages/tailwind/package.json`,
+    `packages/data-grid/package.json` (exports/deps),
+    `tests/contracts/frozen-exports.json`,
+    `apps/docs/public/components.json` (`importPath`/`package`), and the ADR
+    table between `<!-- exports:start -->`/`<!-- exports:end -->` and
+    `<!-- dependencies:start -->`/`<!-- dependencies:end -->`.
+  - **Output:** `docs/reviews/YYYY-MM-DD-single-package-derivation.md`, one row
+    per entry: `entry | source | derived value | ADR value | status`. Include
+    the source package.json key and any mismatch.
+  - **Script:** `scripts/release/derive-single-package.mjs` with `--check` and
+    optional `--write` (updates the ADR tables between the markers). `--check`
+    exits 1 on any of:
+    1. an existing subpath missing from the derived table, or a derived subpath
+       that does not exist;
+    2. a `types` or `import` value differing from the existing package;
+    3. a dependency set or exact version differing from the union;
+    4. `frozen-exports.json` or `components.json` disagreeing with the derived
+       table;
+    5. the ADR table (between markers) differing from the derived table.
+  - Run it in the merge PR and add `derive-single-package.mjs --check` to that
+    PR's CI (or to the merge-batch gate) as a required step. Do not hand-copy
+    the document numbers; the execution-time table wins.
 - [ ] Re-run the inventory; update counts.
 - [ ] Record baseline gates (full gate above).
 - [ ] Run `--dry-run --scope all`; review protected/excluded paths.
