@@ -269,8 +269,9 @@ prefixes; final all plus `\bxui-`.
     per entry: `entry | source | derived value | ADR value | status`. Include
     the source package.json key and any mismatch.
   - **Script:** `scripts/release/derive-single-package.mjs` with `--check` and
-    optional `--write` (updates the ADR tables between the markers). `--check`
-    exits 1 on any of:
+    optional `--write` (updates the ADR tables between the markers). The script
+    strips the JSON/text code fences between the markers before parsing.
+    `--check` exits 1 on any of:
     1. an existing subpath missing from the derived table, or a derived subpath
        that does not exist;
     2. a `types` or `import` value differing from the existing package;
