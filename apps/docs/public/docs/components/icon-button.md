@@ -64,8 +64,8 @@ Props type: `IconButtonProps`. Renders `<button>`.
 | Prop | Type | Optional | Default |
 | --- | --- | --- | --- |
 | `label` | `string` | no | — |
-| `variant` | `uttonVaria \| } from '../ \| tton/butto \| js'; exp \| t interfa` | yes | `secondary` |
-| `size` | `Omit \| ompon \| tProp \| ithou` | yes | `md` |
+| `variant` | `'primary' \| 'secondary' \| 'outline' \| 'ghost' \| 'danger'` | yes | `secondary` |
+| `size` | `'xs' \| 'sm' \| 'md' \| 'lg'` | yes | `md` |
 | `loading` | `boolean` | yes | — |
 | `data-loading` | `string` | yes | — |
 | `render` | `ReactElement<Record<string, unknown>>` | yes | — |

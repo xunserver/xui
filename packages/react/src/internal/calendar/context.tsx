@@ -7,6 +7,7 @@ import type { XuiDate } from '../../shared/date-types.js'
 export interface CalendarContextValue {
   state: EngineCalendarState
   title: string
+  titleId: string
   locale: string
   today: XuiDate
 }

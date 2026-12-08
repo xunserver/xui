@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "count": 362,
+  "count": 364,
   "baselines": [
     {
       "project": "company-theme",
@@ -54,7 +54,7 @@
       "project": "company-theme",
       "key": "calendar--company--compact",
       "state": "default",
-      "sha256": "b44d2ff21f3b764166a974dc4871a0ad5cde2fde1833375384161ab87f75c8eb"
+      "sha256": "1e322b040b81b3ec0611de223bdf06b852e010251706690a8950062e6070d26c"
     },
     {
       "project": "company-theme",
@@ -270,7 +270,7 @@
       "project": "next-rsc",
       "key": "calendar--trading-dark--compact",
       "state": "default",
-      "sha256": "2cf01dace0dbff58d9fb990ce0d6b729b3026ee80bc92df5977588368cdd23f6"
+      "sha256": "e78a635ab7119861b504583171f83e514260f289f7304a08c00612fa5e9b0716"
     },
     {
       "project": "next-rsc",
@@ -486,7 +486,7 @@
       "project": "no-tailwind",
       "key": "calendar--trading-dark--compact",
       "state": "default",
-      "sha256": "2cf01dace0dbff58d9fb990ce0d6b729b3026ee80bc92df5977588368cdd23f6"
+      "sha256": "e78a635ab7119861b504583171f83e514260f289f7304a08c00612fa5e9b0716"
     },
     {
       "project": "no-tailwind",
@@ -924,31 +924,31 @@
       "project": "visual-theme",
       "key": "calendar--company--comfortable",
       "state": "default",
-      "sha256": "79cc118b4925cb2919faed623236e413e8d5c7b16efe32c69039c63e999e4ac4"
+      "sha256": "888f5db42984de304adecdb15dfe18816dca3101a2491d6c11ece2d4a1364baf"
     },
     {
       "project": "visual-theme",
       "key": "calendar--company--compact",
       "state": "default",
-      "sha256": "0244ca64b81f83fd0f525022ade5e870107de125f91a07aab97db10af520f12a"
+      "sha256": "378c9a91de540f13a523e28cb0fd4dfcd86cb9952f491d0b44d5ed50597876ce"
     },
     {
       "project": "visual-theme",
       "key": "calendar--company--default",
       "state": "default",
-      "sha256": "a57fe4c74b8f42d3cf2a3518a1142e41c377442ca4ee63df23fa35365d4228d9"
+      "sha256": "df340236413eed11b5bda2bd319147c4c2e3812737697e9fdf47ce21f46aabd5"
     },
     {
       "project": "visual-theme",
       "key": "calendar--trading-dark--comfortable",
       "state": "default",
-      "sha256": "a6fbf31ef978c47a1e3ada1a9e2220bda658d215965a166a8b144862bcb03ec4"
+      "sha256": "3868e6b94ba54008f90be849cfedebd96c3586f8e612baaca43aabc7824ead62"
     },
     {
       "project": "visual-theme",
       "key": "calendar--trading-dark--compact",
       "state": "default",
-      "sha256": "0bc8a534d2582633acf35b5dda7f089d4a9d2402f3410a99f9107eec3d82ce3c"
+      "sha256": "8a69c0d243b85cfa7d49e2c34c224f99c2c8cce776bfc5fb2cff6be879ca9923"
     },
     {
       "project": "visual-theme",
@@ -959,32 +959,44 @@
     {
       "project": "visual-theme",
       "key": "calendar--trading-dark--compact",
+      "state": "focus-visible",
+      "sha256": "42e9beb982c2f65d4ac7816273ca9e386cd4fa5b907902de27e1e06835c09868"
+    },
+    {
+      "project": "visual-theme",
+      "key": "calendar--trading-dark--compact",
       "state": "minmax",
-      "sha256": "69b4dddc28f6fad541f95be81db7f76791a132c4fbb1f860071f4cb7642aaea3"
+      "sha256": "e65086e379595c8711987ef9ceacdfc6231d5c22189088b14646bc2ddd7837f7"
+    },
+    {
+      "project": "visual-theme",
+      "key": "calendar--trading-dark--compact",
+      "state": "today",
+      "sha256": "9654120092a83e7612849aff94ae73b1957af7c6d32937acacfed1b31215118f"
     },
     {
       "project": "visual-theme",
       "key": "calendar--trading-dark--default",
       "state": "default",
-      "sha256": "f4d0852c054952e2b920db4a7fbb16717fb22b09c7b00968131b4c357de65180"
+      "sha256": "ef460a533defe725a4852f32998fb21ff4251fa8a2024724c4aee8a6bd8a8654"
     },
     {
       "project": "visual-theme",
       "key": "calendar--trading-light--comfortable",
       "state": "default",
-      "sha256": "8f6191df55e12e3f5688d3b5e10a9ccf6932be5948982fce728d29c72bffe62e"
+      "sha256": "de1412c40acfde379e2a883d5ec8c0f1a1260686eafa8946439497df572d9d01"
     },
     {
       "project": "visual-theme",
       "key": "calendar--trading-light--compact",
       "state": "default",
-      "sha256": "159963cfbee4473a2d3418b4e2b71e0b5958f245b0fba5b9a6d3a494733562b8"
+      "sha256": "a04edc632655911dece4a5b3280f0afd167aa9580ecd616514d50c1f9a4235e3"
     },
     {
       "project": "visual-theme",
       "key": "calendar--trading-light--default",
       "state": "default",
-      "sha256": "1a3edb1c33df0b11f88872368eefd641ef8ce6fd8690a9cf58f8e20379adcfd3"
+      "sha256": "9a2168100d7c2b7335c70f80cf4af30079e24623fbffbab3028b6f9c83af70eb"
     },
     {
       "project": "visual-theme",
@@ -1998,7 +2010,7 @@
       "project": "vite-react",
       "key": "calendar--trading-dark--compact",
       "state": "default",
-      "sha256": "affdab2b4e7b910e9e51861712e44c9ca24ea6a5e1efb8b17126e7ebf1fb6064"
+      "sha256": "e3636b38770c40f9285eb95ed468507274226f116e8ab1ca51073ff92eabbe11"
     },
     {
       "project": "vite-react",

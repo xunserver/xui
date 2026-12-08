@@ -70,19 +70,18 @@ Props type: `CalendarRootProps`. Renders `<div>`.
 
 | Prop | Type | Optional | Default |
 | --- | --- | --- | --- |
-| `value` | `TMLAttributes, type ReactNode }  \| null` | yes | — |
-| `defaultValue` | `TMLAttributes, type ReactNode }  \| null` | yes | — |
+| `value` | `XuiDate \| null` | yes | — |
+| `defaultValue` | `XuiDate \| null` | yes | — |
 | `onValueChange` | `((value: XuiDate \| null) => void)` | yes | — |
-| `month` | `TMLAttributes, type ReactNode }` | yes | — |
-| `defaultMonth` | `TMLAttributes, type ReactNode }` | yes | — |
+| `month` | `XuiDate` | yes | — |
+| `defaultMonth` | `XuiDate` | yes | — |
 | `onMonthChange` | `((month: XuiDate) => void)` | yes | — |
-| `min` | `TMLAttributes, type ReactNode }` | yes | — |
-| `max` | `TMLAttributes, type ReactNode }` | yes | — |
+| `min` | `XuiDate` | yes | — |
+| `max` | `XuiDate` | yes | — |
 | `isDateDisabled` | `((date: XuiDate) => boolean)` | yes | — |
-| `today` | `TMLAttributes, type ReactNode }` | yes | — |
+| `today` | `XuiDate` | yes | — |
 | `disabled` | `boolean` | yes | — |
 | `readOnly` | `boolean` | yes | — |
-| `required` | `boolean` | yes | — |
 | `children` | `ReactNode` | yes | — |
 
 ### `Calendar.Header`
@@ -139,7 +138,6 @@ export interface CalendarRootProps {
     today?: XuiDate | undefined;
     disabled?: boolean | undefined;
     readOnly?: boolean | undefined;
-    required?: boolean | undefined;
     children?: ReactNode;
 }
 ```

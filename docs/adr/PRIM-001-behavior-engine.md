@@ -73,6 +73,9 @@ Rejected by ARCH-009. It would also create a maintenance burden for focus, dismi
 
 ## Clarification (2026-12-08): engine isolation verification
 
+Calendar uses `@react-aria/calendar` 3.10.1, `@react-stately/calendar` 3.10.1,
+and `@internationalized/date` 3.12.4, all Apache-2.0.
+
 Engine packages remain importable only from the adapter modules under
 `internal/engine/*`; PRIM-001/002 are unchanged. Root-entry isolation for a new
 engine family is verified on the **final consumer output**, not on the module
@@ -81,8 +84,9 @@ graph:
 - Bundle a consumer that imports only the root entry and an existing non-date
   primitive (for example `Button`) with the repository's production settings
   (esbuild, minify, browser, React external).
-- Assert the output raw/gzip bytes stay within 1 KB (gzip) of the recorded
-  baseline. The 2026-12-08 baseline is raw 1807 B / gzip 890 B.
+- Compare the root output against the same consumer importing the component
+  subpath in the same run and tool version; require raw and gzip deltas within
+  1 KB. Do not record an absolute byte baseline.
 - Assert the output contains no engine-package names and no component/date code
   markers from the isolated family.
 - Bundler metafile `inputs` are diagnostics only. A module may appear as an

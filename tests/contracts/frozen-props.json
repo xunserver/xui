@@ -463,7 +463,6 @@
         "onMonthChange",
         "onValueChange",
         "readOnly",
-        "required",
         "today",
         "value"
       ],
@@ -479,7 +478,6 @@
         "onMonthChange",
         "onValueChange",
         "readOnly",
-        "required",
         "today",
         "value"
       ],

@@ -302,6 +302,15 @@ test('captures the Phase 6 grid and state sweep', async ({ page }, testInfo) => 
     }
     for (const state of component.extraStates) {
       await openProbe(page, component.key, 'trading-dark', 'compact', state)
+      if (component.key === 'calendar' && state === 'focus-visible') {
+        const target = page.locator('[data-testid="p7-calendar"] [role="gridcell"][tabindex="0"]')
+        await page.mouse.click(1, 1)
+        for (let index = 0; index < 80; index += 1) {
+          await page.keyboard.press('Tab')
+          if (await target.evaluate((element) => element === document.activeElement)) break
+        }
+        expect(await target.evaluate((element) => element.matches(':focus-visible'))).toBe(true)
+      }
       await capture(
         page,
         testInfo,
@@ -462,7 +471,7 @@ test('captures the Phase 6 state matrix', async ({ page }, testInfo) => {
 })
 
 const PHASE7_COMPONENTS = [
-  { key: 'calendar', densityApplies: true, extraStates: ['disabled', 'minmax'] },
+  { key: 'calendar', densityApplies: true, extraStates: ['today', 'focus-visible', 'disabled', 'minmax'] },
   { key: 'locale', densityApplies: true, extraStates: [] as string[] },
   { key: 'alert', densityApplies: false, extraStates: ['info'] },
   { key: 'toast', densityApplies: false, extraStates: [] as string[] },
@@ -486,6 +495,15 @@ test('captures the Phase 7 grid and state sweep', async ({ page }, testInfo) => 
   if (project === 'vite-react') {
     for (const component of PHASE7_COMPONENTS) {
       await openProbe(page, component.key, 'trading-dark', 'compact', 'default')
+      if (component.key === 'calendar') {
+        const selected = page.locator('[data-selected]')
+        const today = page.locator('[data-today]')
+        expect(await selected.count()).toBeGreaterThan(0)
+        expect(await today.count()).toBeGreaterThan(0)
+        expect(await selected.first().evaluate((element) => getComputedStyle(element).backgroundColor)).not.toBe(
+          await today.first().evaluate((element) => getComputedStyle(element).backgroundColor),
+        )
+      }
       if (component.key === 'locale') {
         await expect(page.getByTestId('p7-locale')).toContainText('de-DE')
         await expect(page.getByTestId('p7-locale')).toContainText('en')
@@ -503,6 +521,15 @@ test('captures the Phase 7 grid and state sweep', async ({ page }, testInfo) => 
   if (fixture !== undefined) {
     for (const component of PHASE7_COMPONENTS) {
       await openProbe(page, component.key, fixture.theme, fixture.density, 'default')
+      if (component.key === 'calendar') {
+        const selected = page.locator('[data-selected]')
+        const today = page.locator('[data-today]')
+        expect(await selected.count()).toBeGreaterThan(0)
+        expect(await today.count()).toBeGreaterThan(0)
+        expect(await selected.first().evaluate((element) => getComputedStyle(element).backgroundColor)).not.toBe(
+          await today.first().evaluate((element) => getComputedStyle(element).backgroundColor),
+        )
+      }
       if (component.key === 'locale') {
         await expect(page.getByTestId('p7-locale')).toContainText('de-DE')
         await expect(page.getByTestId('p7-locale')).toContainText('en')
@@ -538,6 +565,15 @@ test('captures the Phase 7 grid and state sweep', async ({ page }, testInfo) => 
     }
     for (const state of component.extraStates) {
       await openProbe(page, component.key, 'trading-dark', 'compact', state)
+      if (component.key === 'calendar' && state === 'focus-visible') {
+        const target = page.locator('[data-testid="p7-calendar"] [role="gridcell"][tabindex="0"]')
+        await page.mouse.click(1, 1)
+        for (let index = 0; index < 80; index += 1) {
+          await page.keyboard.press('Tab')
+          if (await target.evaluate((element) => element === document.activeElement)) break
+        }
+        expect(await target.evaluate((element) => element.matches(':focus-visible'))).toBe(true)
+      }
       await capture(
         page,
         testInfo,

@@ -115,15 +115,13 @@ export const Calendar = {
   PrevButton: CalendarPrevButton,
   NextButton: CalendarNextButton,
   Grid: CalendarGrid,
-  Weekday: CalendarWeekday,
-  Day: CalendarDay,
 }
 ```
 
-- `Calendar.Day` is rendered by the consumer inside `Calendar.Grid` or auto-generated? **W1 decision:** `Calendar.Grid` generates weekday headers and day cells from the month; `Calendar.Day` is an optional render override for a day cell (`date: XuiDate`, `selected`, `today`, `outsideMonth`, `disabled`). The default grid must work with no child components.
+- `Calendar.Grid` generates weekday headers and day cells from the month. W1 does not expose `Calendar.Weekday` or `Calendar.Day`; custom day rendering needs a later decision.
 - DOM: `Calendar.Root` is `role="group"` with `aria-label` from `Title`/`aria-label`; `Grid` is `role="grid"`; header row `role="row"` with `columnheader` weekdays; each day cell `role="gridcell"` with roving `tabIndex=0` on the focused day and `tabIndex=-1` on the rest. A day cell's accessible name is the locale-formatted full date; `aria-selected`, `aria-disabled`, `aria-current="date"` for today.
 - Data: `data-today`, `data-outside-month`, `data-selected`, `data-disabled`; root `data-disabled`, `data-readonly`.
-- Keyboard: Arrow keys move one day; Home/End move to week start/end (locale week start); PageUp/PageDown move one month; Shift+PageUp/PageDown move one year (if D5 engine supports it; otherwise document as deferred); Enter/Space select; Escape does not clear selection and returns focus to the trigger when composed in DatePicker.
+- Keyboard: Arrow keys move one day; Home/End move to the week start/end (locale week start); PageUp/PageDown move one month; Shift+PageUp/PageDown move one year (if D5 engine supports it; otherwise document as deferred); Enter/Space select; Escape does not clear selection and returns focus to the trigger when composed in DatePicker.
 - Month boundaries: outside-month cells are rendered with `data-outside-month` and selectable only when within `min`/`max` and not disabled; the grid never mutates the month just by moving focus unless the focus crosses the boundary, which navigates one month.
 - `readOnly` keeps focus/selection visible but prevents commits; `disabled` removes all cells from the tab sequence.
 

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceHash": "sha256:369a83d8fa12009be9fc566bc9db7721ba24134a44a8c25ede2b47a584ce74a4",
+  "sourceHash": "sha256:63055533aaa797ad63a0ab96b9d7ed17d36c6b655bd3f311002af1ef294c2fbc",
   "generatedBy": "scripts/docs/build.mjs",
   "releaseStage": "pre-1.0",
   "core": {
@@ -645,13 +645,13 @@
             },
             {
               "name": "variant",
-              "type": "uttonVaria | } from '../ | tton/butto | js';\nexp | t interfa",
+              "type": "'primary' | 'secondary' | 'outline' | 'ghost' | 'danger'",
               "optional": true,
               "default": "secondary"
             },
             {
               "name": "size",
-              "type": "Omit | ompon | tProp | ithou",
+              "type": "'xs' | 'sm' | 'md' | 'lg'",
               "optional": true,
               "default": "md"
             },
@@ -681,13 +681,13 @@
         },
         {
           "name": "variant",
-          "type": "uttonVaria | } from '../ | tton/butto | js';\nexp | t interfa",
+          "type": "'primary' | 'secondary' | 'outline' | 'ghost' | 'danger'",
           "optional": true,
           "default": "secondary"
         },
         {
           "name": "size",
-          "type": "Omit | ompon | tProp | ithou",
+          "type": "'xs' | 'sm' | 'md' | 'lg'",
           "optional": true,
           "default": "md"
         },
@@ -709,9 +709,18 @@
       ],
       "typeShapes": [],
       "variants": [
-        "../ | tton/butto | js"
+        "primary",
+        "secondary",
+        "outline",
+        "ghost",
+        "danger"
       ],
-      "sizes": [],
+      "sizes": [
+        "xs",
+        "sm",
+        "md",
+        "lg"
+      ],
       "classes": [
         ".xui-icon-button"
       ],
@@ -833,13 +842,13 @@
             },
             {
               "name": "variant",
-              "type": "'../butto | button.js';\n | port type  | ggleVari | t = Butto",
+              "type": "'primary' | 'secondary' | 'outline' | 'ghost' | 'danger'",
               "optional": true,
               "default": "secondary"
             },
             {
               "name": "size",
-              "type": "leSiz | = But | nSize | expor",
+              "type": "'xs' | 'sm' | 'md' | 'lg'",
               "optional": true,
               "default": "md"
             }
@@ -864,22 +873,31 @@
         },
         {
           "name": "variant",
-          "type": "'../butto | button.js';\n | port type  | ggleVari | t = Butto",
+          "type": "'primary' | 'secondary' | 'outline' | 'ghost' | 'danger'",
           "optional": true,
           "default": "secondary"
         },
         {
           "name": "size",
-          "type": "leSiz | = But | nSize | expor",
+          "type": "'xs' | 'sm' | 'md' | 'lg'",
           "optional": true,
           "default": "md"
         }
       ],
       "typeShapes": [],
       "variants": [
-        "../butto | button.js"
+        "primary",
+        "secondary",
+        "outline",
+        "ghost",
+        "danger"
       ],
-      "sizes": [],
+      "sizes": [
+        "xs",
+        "sm",
+        "md",
+        "lg"
+      ],
       "classes": [
         ".xui-toggle"
       ],
@@ -1097,12 +1115,12 @@
             },
             {
               "name": "variant",
-              "type": "'../butto | button.js';\n | port type  | ggleGrou | rientatio",
+              "type": "'primary' | 'secondary' | 'outline' | 'ghost' | 'danger'",
               "optional": true
             },
             {
               "name": "size",
-              "type": "al';\n | terfa | Togg | Group",
+              "type": "'xs' | 'sm' | 'md' | 'lg'",
               "optional": true
             }
           ]
@@ -1131,20 +1149,29 @@
         },
         {
           "name": "variant",
-          "type": "'../butto | button.js';\n | port type  | ggleGrou | rientatio",
+          "type": "'primary' | 'secondary' | 'outline' | 'ghost' | 'danger'",
           "optional": true
         },
         {
           "name": "size",
-          "type": "al';\n | terfa | Togg | Group",
+          "type": "'xs' | 'sm' | 'md' | 'lg'",
           "optional": true
         }
       ],
       "typeShapes": [],
       "variants": [
-        "../butto | button.js"
+        "primary",
+        "secondary",
+        "outline",
+        "ghost",
+        "danger"
       ],
-      "sizes": [],
+      "sizes": [
+        "xs",
+        "sm",
+        "md",
+        "lg"
+      ],
       "classes": [
         ".xui-toggle-group",
         ".xui-toggle-group-item"
@@ -1210,12 +1237,12 @@
           "props": [
             {
               "name": "value",
-              "type": "TMLAttributes, type ReactNode }  | null",
+              "type": "XuiDate | null",
               "optional": true
             },
             {
               "name": "defaultValue",
-              "type": "TMLAttributes, type ReactNode }  | null",
+              "type": "XuiDate | null",
               "optional": true
             },
             {
@@ -1225,12 +1252,12 @@
             },
             {
               "name": "month",
-              "type": "TMLAttributes, type ReactNode }",
+              "type": "XuiDate",
               "optional": true
             },
             {
               "name": "defaultMonth",
-              "type": "TMLAttributes, type ReactNode }",
+              "type": "XuiDate",
               "optional": true
             },
             {
@@ -1240,12 +1267,12 @@
             },
             {
               "name": "min",
-              "type": "TMLAttributes, type ReactNode }",
+              "type": "XuiDate",
               "optional": true
             },
             {
               "name": "max",
-              "type": "TMLAttributes, type ReactNode }",
+              "type": "XuiDate",
               "optional": true
             },
             {
@@ -1255,7 +1282,7 @@
             },
             {
               "name": "today",
-              "type": "TMLAttributes, type ReactNode }",
+              "type": "XuiDate",
               "optional": true
             },
             {
@@ -1265,11 +1292,6 @@
             },
             {
               "name": "readOnly",
-              "type": "boolean",
-              "optional": true
-            },
-            {
-              "name": "required",
               "type": "boolean",
               "optional": true
             },
@@ -1342,12 +1364,12 @@
       "props": [
         {
           "name": "value",
-          "type": "TMLAttributes, type ReactNode }  | null",
+          "type": "XuiDate | null",
           "optional": true
         },
         {
           "name": "defaultValue",
-          "type": "TMLAttributes, type ReactNode }  | null",
+          "type": "XuiDate | null",
           "optional": true
         },
         {
@@ -1357,12 +1379,12 @@
         },
         {
           "name": "month",
-          "type": "TMLAttributes, type ReactNode }",
+          "type": "XuiDate",
           "optional": true
         },
         {
           "name": "defaultMonth",
-          "type": "TMLAttributes, type ReactNode }",
+          "type": "XuiDate",
           "optional": true
         },
         {
@@ -1372,12 +1394,12 @@
         },
         {
           "name": "min",
-          "type": "TMLAttributes, type ReactNode }",
+          "type": "XuiDate",
           "optional": true
         },
         {
           "name": "max",
-          "type": "TMLAttributes, type ReactNode }",
+          "type": "XuiDate",
           "optional": true
         },
         {
@@ -1387,7 +1409,7 @@
         },
         {
           "name": "today",
-          "type": "TMLAttributes, type ReactNode }",
+          "type": "XuiDate",
           "optional": true
         },
         {
@@ -1397,11 +1419,6 @@
         },
         {
           "name": "readOnly",
-          "type": "boolean",
-          "optional": true
-        },
-        {
-          "name": "required",
           "type": "boolean",
           "optional": true
         },
@@ -1424,7 +1441,7 @@
       "typeShapes": [
         {
           "name": "CalendarRootProps",
-          "declaration": "export interface CalendarRootProps {\n    value?: XuiDate | null | undefined;\n    defaultValue?: XuiDate | null | undefined;\n    onValueChange?: ((value: XuiDate | null) => void) | undefined;\n    month?: XuiDate | undefined;\n    defaultMonth?: XuiDate | undefined;\n    onMonthChange?: ((month: XuiDate) => void) | undefined;\n    min?: XuiDate | undefined;\n    max?: XuiDate | undefined;\n    isDateDisabled?: ((date: XuiDate) => boolean) | undefined;\n    today?: XuiDate | undefined;\n    disabled?: boolean | undefined;\n    readOnly?: boolean | undefined;\n    required?: boolean | undefined;\n    children?: ReactNode;\n}",
+          "declaration": "export interface CalendarRootProps {\n    value?: XuiDate | null | undefined;\n    defaultValue?: XuiDate | null | undefined;\n    onValueChange?: ((value: XuiDate | null) => void) | undefined;\n    month?: XuiDate | undefined;\n    defaultMonth?: XuiDate | undefined;\n    onMonthChange?: ((month: XuiDate) => void) | undefined;\n    min?: XuiDate | undefined;\n    max?: XuiDate | undefined;\n    isDateDisabled?: ((date: XuiDate) => boolean) | undefined;\n    today?: XuiDate | undefined;\n    disabled?: boolean | undefined;\n    readOnly?: boolean | undefined;\n    children?: ReactNode;\n}",
           "fields": [
             {
               "kind": "property",
@@ -1551,17 +1568,6 @@
               "kind": "property",
               "name": "readOnly",
               "signature": "readOnly: boolean | undefined",
-              "parameters": [],
-              "returnType": "boolean | undefined",
-              "type": "boolean | undefined",
-              "required": false,
-              "default": null,
-              "description": ""
-            },
-            {
-              "kind": "property",
-              "name": "required",
-              "signature": "required: boolean | undefined",
               "parameters": [],
               "returnType": "boolean | undefined",
               "type": "boolean | undefined",

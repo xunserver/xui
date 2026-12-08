@@ -2494,8 +2494,7 @@
     outline: none;
   }
 
-  .xui-calendar-day:hover:not([data-disabled]),
-  .xui-calendar-day[data-focused] {
+  .xui-calendar-day:hover:not([data-disabled]) {
     background-color: var(--xui-muted);
   }
 

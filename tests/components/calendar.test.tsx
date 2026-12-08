@@ -58,6 +58,7 @@ describe('Calendar', () => {
     expect(cell(view.container, '2026-03-05').getAttribute('aria-current')).toBe('date')
     expect(cell(view.container, '2026-03-05').getAttribute('aria-selected')).toBe('true')
     expect(view.container.querySelectorAll('[data-outside-month]').length).toBeGreaterThan(0)
+    expect(view.container.querySelectorAll('[role="gridcell"][tabindex="0"]')).toHaveLength(1)
     view.unmount()
   })
 
@@ -93,6 +94,66 @@ describe('Calendar', () => {
     view.unmount()
   })
 
+  it('moves to the week start/end with Home and End', () => {
+    const view = renderCalendar()
+    const grid = view.container.querySelector<HTMLElement>('[role="grid"]')!
+    act(() => cell(view.container, '2026-03-05').focus())
+    key(grid, 'Home')
+    expect(document.activeElement).toBe(cell(view.container, '2026-03-01'))
+    key(grid, 'End')
+    expect(document.activeElement).toBe(cell(view.container, '2026-03-07'))
+    view.unmount()
+  })
+
+  it('reports month changes only when the month changes', () => {
+    const onMonthChange = vi.fn()
+    const view = renderCalendar({ onMonthChange })
+    const grid = view.container.querySelector<HTMLElement>('[role="grid"]')!
+    act(() => cell(view.container, '2026-03-05').focus())
+    key(grid, 'ArrowRight')
+    expect(onMonthChange).not.toHaveBeenCalled()
+    const buttons = view.container.querySelectorAll<HTMLButtonElement>('button')
+    act(() => buttons[1]!.click())
+    expect(onMonthChange).toHaveBeenCalledWith('2026-04-01')
+    view.unmount()
+  })
+
+  it('follows an externally controlled month without write-back', () => {
+    const onMonthChange = vi.fn()
+    const view = renderCalendar({ month: '2026-03-01', onMonthChange })
+    expect(view.container.querySelector('h2')?.textContent).toContain('March 2026')
+    view.rerender(
+      <LocaleProvider locale="en">
+        <Calendar.Root today="2026-03-05" month="2026-05-01" onMonthChange={onMonthChange}>
+          <Calendar.Header />
+          <Calendar.Grid />
+        </Calendar.Root>
+      </LocaleProvider>,
+    )
+    expect(view.container.querySelector('h2')?.textContent).toContain('May 2026')
+    expect(onMonthChange).not.toHaveBeenCalled()
+    view.unmount()
+  })
+
+  it('reports controlled month navigation once', () => {
+    const onMonthChange = vi.fn()
+    const view = renderCalendar({ month: '2026-03-01', onMonthChange })
+    const buttons = view.container.querySelectorAll<HTMLButtonElement>('button')
+    act(() => buttons[1]!.click())
+    expect(onMonthChange).toHaveBeenCalledTimes(1)
+    expect(onMonthChange).toHaveBeenCalledWith('2026-04-01')
+    view.rerender(
+      <LocaleProvider locale="en">
+        <Calendar.Root today="2026-03-05" month="2026-04-01" onMonthChange={onMonthChange}>
+          <Calendar.Header />
+          <Calendar.Grid />
+        </Calendar.Root>
+      </LocaleProvider>,
+    )
+    expect(view.container.querySelector('h2')?.textContent).toContain('April 2026')
+    view.unmount()
+  })
+
   it('moves months with the header buttons and PageUp/PageDown', () => {
     const view = renderCalendar()
     const buttons = view.container.querySelectorAll<HTMLButtonElement>('button')
@@ -101,6 +162,15 @@ describe('Calendar', () => {
     const grid = view.container.querySelector<HTMLElement>('[role="grid"]')!
     key(grid, 'PageUp')
     expect(view.container.querySelector('h2')?.textContent).toContain('March 2026')
+    view.unmount()
+  })
+
+  it('removes all cells and navigation from the tab order when disabled', () => {
+    const view = renderCalendar({ disabled: true })
+    expect(view.container.querySelectorAll('[role="gridcell"][tabindex]')).toHaveLength(0)
+    for (const button of view.container.querySelectorAll<HTMLButtonElement>('button')) {
+      expect(button.disabled).toBe(true)
+    }
     view.unmount()
   })
 

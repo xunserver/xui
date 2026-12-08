@@ -37,6 +37,8 @@ export {
   getLocalTimeZone as EngineLocalTimeZone,
   parseDate as EngineParseDate,
   startOfMonth as EngineStartOfMonth,
+  startOfWeek as EngineStartOfWeek,
+  endOfWeek as EngineEndOfWeek,
   today as EngineToday,
   type DateValue as EngineDateValue,
 } from '@internationalized/date'

@@ -86,8 +86,8 @@ describe('Phase 11 frozen contracts', () => {
     expect(grid.beta).toBe(true)
     expect(grid.exports.root).toContain('DataGridHandle')
     const visual = readJson('tests/contracts/frozen-visual.json')
-    expect(visual.count).toBe(362)
-    expect(visual.baselines).toHaveLength(362)
+    expect(visual.count).toBe(364)
+    expect(visual.baselines).toHaveLength(364)
     for (const baseline of visual.baselines) {
       expect(baseline.key, JSON.stringify(baseline)).toBeTruthy()
       expect(baseline.state, JSON.stringify(baseline)).toBeTruthy()
@@ -96,7 +96,7 @@ describe('Phase 11 frozen contracts', () => {
     expect(visual.baselines.some((baseline) => baseline.key === 'input')).toBe(true)
   })
 
-  it('freezes behavior rows for all 47 components', () => {
+  it('freezes behavior rows for all 48 components', () => {
     const behavior = read('tests/contracts/frozen-behavior.md')
     const rows = behavior
       .split('\n')

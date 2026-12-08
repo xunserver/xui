@@ -262,7 +262,13 @@ test('calendar docs page exposes the APG grid and has no axe violations', async 
   const grid = example.getByRole('grid')
   await expect(grid).toBeVisible()
   const selected = example.locator('[data-date="2026-03-05"]')
-  await selected.focus()
+  await expect(example.locator('[role="gridcell"][tabindex="0"]')).toHaveCount(1)
+  await page.mouse.click(1, 1)
+  for (let index = 0; index < 80; index += 1) {
+    await page.keyboard.press('Tab')
+    if (await selected.evaluate((element) => element === document.activeElement)) break
+  }
+  await expect(selected).toBeFocused()
   await page.keyboard.press('ArrowRight')
   await expect(example.locator('[data-date="2026-03-06"]')).toBeFocused()
   const results = await new AxeBuilder({ page })

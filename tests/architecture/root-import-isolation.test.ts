@@ -57,6 +57,14 @@ describe('root import isolation before date components', () => {
     expect(root.engineInputs).toBeGreaterThanOrEqual(0)
   })
 
+  it('detects a calendar subpath bundle with calendar code and a larger size', async () => {
+    const dist = path.join(repoRoot(), 'packages/react/dist').replaceAll('\\', '/')
+    const button = await bundle(entryFor(`${dist}/button/index.js`))
+    const calendar = await bundle(`import { Calendar } from '${dist}/calendar/index.js'\nconsole.log(Calendar.Root.name)\n`)
+    expect(calendar.output).toContain('xui-calendar')
+    expect(calendar.raw).toBeGreaterThan(button.raw + 10000)
+  })
+
   it('keeps the public root barrel free of direct date-engine specifiers', () => {
     const source = readFileSync(path.join(repoRoot(), 'packages/react/src/index.ts'), 'utf8')
     for (const engine of dateEngines) expect(source).not.toContain(engine)

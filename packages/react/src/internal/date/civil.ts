@@ -44,3 +44,8 @@ export function todayXuiDate(): XuiDate {
     now.getDate(),
   ).padStart(2, '0')}` as XuiDate
 }
+
+
+export function formatEngineDate(value: { year: number; month: number; day: number }): XuiDate {
+  return `${value.year}-${String(value.month).padStart(2, '0')}-${String(value.day).padStart(2, '0')}` as XuiDate
+}

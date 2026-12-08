@@ -284,7 +284,7 @@ function CalendarSection({ state }: { state: string }) {
     <section aria-label="calendar gallery" data-testid="p7-calendar">
       <Calendar.Root
         today="2026-03-05"
-        defaultValue="2026-03-05"
+        defaultValue={state === 'today' ? undefined : '2026-03-10'}
         min={state === 'minmax' ? '2026-03-03' : undefined}
         max={state === 'minmax' ? '2026-03-20' : undefined}
         disabled={state === 'disabled'}

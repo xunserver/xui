@@ -14,7 +14,9 @@ import { useLocale } from '../locale/index.js'
 import {
   EngineCreateCalendar,
   EngineParseDate,
+  EngineEndOfWeek,
   EngineStartOfMonth,
+  EngineStartOfWeek,
   EngineUseCalendar,
   EngineUseCalendarState,
   EngineLocalTimeZone,
@@ -23,7 +25,7 @@ import {
   type EngineDateValue,
 } from '../internal/engine/adapter.js'
 import type { XuiDate } from '../shared/date-types.js'
-import { formatXuiDate, todayXuiDate } from '../internal/date/civil.js'
+import { formatEngineDate, todayXuiDate } from '../internal/date/civil.js'
 import { CalendarContext, type CalendarContextValue, useCalendarContext } from '../internal/calendar/context.js'
 import { CalendarDay } from '../internal/calendar/calendar-day.js'
 
@@ -55,7 +57,6 @@ export interface CalendarRootProps {
   today?: XuiDate | undefined
   disabled?: boolean | undefined
   readOnly?: boolean | undefined
-  required?: boolean | undefined
   children?: ReactNode
 }
 
@@ -83,6 +84,14 @@ export function CalendarRoot({
   const isControlled = value !== undefined
   const resolvedValue = isControlled ? value : internalValue
   const pinnedToday = today ?? todayXuiDate()
+  const titleId = useId()
+  const initialMonth = month ?? defaultMonth ?? resolvedValue ?? pinnedToday
+  const [internalMonth, setInternalMonth] = useState(() =>
+    formatEngineDate(EngineStartOfMonth(EngineParseDate(initialMonth))),
+  )
+  const resolvedMonth = month ?? internalMonth
+  const lastMonthRef = useRef(formatEngineDate(EngineStartOfMonth(EngineParseDate(resolvedMonth))))
+  const programmaticMonthRef = useRef<string | null>(null)
   const initialFocus = toEngineDate(month ?? defaultMonth ?? resolvedValue ?? pinnedToday)
   const state = EngineUseCalendarState<EngineCalendarDate>({
     value: toEngineDate(resolvedValue),
@@ -96,28 +105,39 @@ export function CalendarRoot({
       ? {}
       : {
           isDateUnavailable: (date: EngineDateValue) =>
-            isDateDisabled(formatXuiDate(date.toDate(EngineLocalTimeZone()))),
+            isDateDisabled(formatEngineDate(date)),
         }),
     ...(toEngineDate(month) === null ? {} : { focusedValue: toEngineDate(month) }),
     ...(initialFocus === null ? {} : { defaultFocusedValue: initialFocus }),
     onChange: (date: EngineCalendarDate | null) => {
-      const next = date === null ? null : formatXuiDate(date.toDate(EngineLocalTimeZone()))
+      const next = date === null ? null : formatEngineDate(date)
       if (!isControlled) setInternalValue(next)
       onValueChange?.(next)
     },
     onFocusChange: (date: EngineCalendarDate) => {
-      onMonthChange?.(formatXuiDate(EngineStartOfMonth(date).toDate(EngineLocalTimeZone())))
+      const monthValue = formatEngineDate(EngineStartOfMonth(date))
+      if (monthValue === lastMonthRef.current) return
+      lastMonthRef.current = monthValue
+      if (programmaticMonthRef.current === monthValue) {
+        programmaticMonthRef.current = null
+        return
+      }
+      if (month === undefined) setInternalMonth(monthValue)
+      onMonthChange?.(monthValue)
     },
   })
 
   useEffect(() => {
-    if (month !== undefined) state.setFocusedDate(EngineParseDate(month))
-  }, [month, state])
+    const currentMonth = formatEngineDate(EngineStartOfMonth(state.visibleRange.start))
+    if (currentMonth === resolvedMonth) return
+    programmaticMonthRef.current = resolvedMonth
+    state.setFocusedDate(EngineParseDate(resolvedMonth))
+  }, [resolvedMonth, state])
 
-  const calendar = EngineUseCalendar({ 'aria-label': 'Calendar' }, state)
+  const calendar = EngineUseCalendar({ 'aria-labelledby': titleId }, state)
   const context = useMemo<CalendarContextValue>(
-    () => ({ state, title: calendar.title, locale, today: pinnedToday }),
-    [calendar.title, locale, pinnedToday, state],
+    () => ({ state, title: calendar.title, titleId, locale, today: pinnedToday }),
+    [calendar.title, locale, pinnedToday, state, titleId],
   )
   return (
     <CalendarContext.Provider value={context}>
@@ -143,47 +163,63 @@ export const CalendarHeader = ({ children }: CalendarHeaderProps) => (
   </div>
 )
 
-export function CalendarTitle(_props: CalendarTitleProps = {}) {
-  const { title, locale, state } = useCalendarContext()
-  const label = useId()
+export function CalendarTitle({ className }: CalendarTitleProps = {}) {
+  const { titleId, locale, state } = useCalendarContext()
   const heading = useMemo(
-    () => new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric' }).format(state.visibleRange.start.toDate(EngineLocalTimeZone())),
+    () => new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(state.visibleRange.start.toDate('UTC')),
     [locale, state.visibleRange.start],
   )
-  void title
   return (
-    <h2 className="xui-calendar-title" id={label} aria-live="polite">
+    <h2 className={['xui-calendar-title', className].filter(Boolean).join(' ')} id={titleId} aria-live="polite">
       {heading}
     </h2>
   )
 }
 
-export function CalendarPrevButton(props: CalendarPrevButtonProps) {
+export function CalendarPrevButton({
+  className,
+  onClick,
+  disabled: disabledProp,
+  'aria-label': ariaLabel,
+  ...props
+}: CalendarPrevButtonProps) {
   const { state } = useCalendarContext()
   return (
     <button
       {...props}
-      aria-label="Previous month"
-      className="xui-calendar-nav"
+      aria-label={ariaLabel ?? 'Previous month'}
+      className={['xui-calendar-nav', className].filter(Boolean).join(' ')}
       type="button"
-      disabled={state.isPreviousVisibleRangeInvalid()}
-      onClick={() => state.focusPreviousPage()}
+      disabled={disabledProp || state.isDisabled || state.isPreviousVisibleRangeInvalid()}
+      onClick={(event) => {
+        onClick?.(event)
+        if (!event.defaultPrevented) state.focusPreviousPage()
+      }}
     >
       <span aria-hidden="true">‹</span>
     </button>
   )
 }
 
-export function CalendarNextButton(props: CalendarNextButtonProps) {
+export function CalendarNextButton({
+  className,
+  onClick,
+  disabled: disabledProp,
+  'aria-label': ariaLabel,
+  ...props
+}: CalendarNextButtonProps) {
   const { state } = useCalendarContext()
   return (
     <button
       {...props}
-      aria-label="Next month"
-      className="xui-calendar-nav"
+      aria-label={ariaLabel ?? 'Next month'}
+      className={['xui-calendar-nav', className].filter(Boolean).join(' ')}
       type="button"
-      disabled={state.isNextVisibleRangeInvalid()}
-      onClick={() => state.focusNextPage()}
+      disabled={disabledProp || state.isDisabled || state.isNextVisibleRangeInvalid()}
+      onClick={(event) => {
+        onClick?.(event)
+        if (!event.defaultPrevented) state.focusNextPage()
+      }}
     >
       <span aria-hidden="true">›</span>
     </button>
@@ -191,30 +227,31 @@ export function CalendarNextButton(props: CalendarNextButtonProps) {
 }
 
 export function CalendarGrid({ 'aria-label': ariaLabel = 'Calendar' }: CalendarGridProps) {
-  const { state, locale, today } = useCalendarContext()
+  const { state, locale, today, titleId } = useCalendarContext()
   const gridRef = useRef<HTMLDivElement>(null)
   const start = state.visibleRange.start
   const weeks = state.getWeeksInMonth(start)
   const dates = Array.from({ length: weeks }, (_, week) => state.getDatesInWeek(week, start))
   const weekdays = (dates[0] ?? []).map((date: EngineCalendarDate | null) =>
-    date === null ? '' : new Intl.DateTimeFormat(locale, { weekday: 'short' }).format(date.toDate(EngineLocalTimeZone())),
+    date === null ? '' : new Intl.DateTimeFormat(locale, { weekday: 'short', timeZone: 'UTC' }).format(date.toDate('UTC')),
   )
 
   useEffect(() => {
     if (!state.isFocused) return
     gridRef.current
-      ?.querySelector<HTMLElement>(`[data-date="${formatXuiDate(state.focusedDate.toDate(EngineLocalTimeZone()))}"]`)
+      ?.querySelector<HTMLElement>(`[data-date="${formatEngineDate(state.focusedDate)}"]`)
       ?.focus()
   }, [state.focusedDate, state.isFocused])
 
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (state.isDisabled) return
     const moves: Partial<Record<string, () => void>> = {
       ArrowLeft: () => state.focusPreviousDay(),
       ArrowRight: () => state.focusNextDay(),
       ArrowUp: () => state.focusPreviousRow(),
       ArrowDown: () => state.focusNextRow(),
-      Home: () => state.focusSectionStart(),
-      End: () => state.focusSectionEnd(),
+      Home: () => state.setFocusedDate(EngineStartOfWeek(state.focusedDate, locale)),
+      End: () => state.setFocusedDate(EngineEndOfWeek(state.focusedDate, locale)),
     }
     if (event.key === 'PageUp' || event.key === 'PageDown') {
       event.preventDefault()
@@ -241,6 +278,7 @@ export function CalendarGrid({ 'aria-label': ariaLabel = 'Calendar' }: CalendarG
       className="xui-calendar-grid"
       role="grid"
       aria-label={ariaLabel}
+      aria-labelledby={ariaLabel === 'Calendar' ? titleId : undefined}
       tabIndex={-1}
       onKeyDown={onKeyDown}
     >

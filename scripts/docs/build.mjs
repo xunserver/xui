@@ -265,9 +265,12 @@ function renderType(node, source, aliases, depth = 0) {
     return node.types.map((member) => renderType(member, source, aliases, depth + 1)).join(' | ')
   }
   if (ts.isTypeReferenceNode(node) && ts.isIdentifier(node.typeName)) {
+    if (['XuiDate', 'XuiTime', 'XuiOption'].includes(node.typeName.text)) {
+      return node.typeName.text
+    }
     const alias = aliases.get(node.typeName.text)
     if (alias !== undefined) {
-      return renderType(alias, source, aliases, depth + 1)
+      return renderType(alias.typeNode, alias.sourceFile, aliases, depth + 1)
     }
     const args = node.typeArguments
     if (args !== undefined && args.length > 0) {
@@ -312,7 +315,7 @@ function loadDeclarations() {
           sourceFile,
           declaration: node.getText(sourceFile),
         })
-        aliases.set(node.name.text, node.type)
+        aliases.set(node.name.text, { typeNode: node.type, sourceFile })
       }
       ts.forEachChild(node, visit)
     }
