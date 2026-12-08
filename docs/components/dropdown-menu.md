@@ -1,12 +1,13 @@
 ---
 name: "DropdownMenu"
+nameZh: "下拉菜单"
 slug: "dropdown-menu"
 category: "overlay"
 package: "@xui/react"
 importPath: "@xui/react/dropdown-menu"
 stability: "stable"
 since: "1.0.0-rc.0"
-summary: "Button-triggered menu with checkbox, radio, and nested submenus."
+summary: "由按钮触发的菜单，支持复选、单选和嵌套子菜单。"
 parts:
   - name: "DropdownMenu.Root"
     props: "DropdownMenuRootProps"

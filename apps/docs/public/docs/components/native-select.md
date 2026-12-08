@@ -1,12 +1,13 @@
 ---
 name: "NativeSelect"
+nameZh: "原生选择器"
 slug: "native-select"
 category: "forms"
 package: "@xui/react"
 importPath: "@xui/react/native-select"
 stability: "stable"
 since: "1.0.0-rc.0"
-summary: "Native select element with the XUI control surface."
+summary: "采用 XUI 控件外观的原生 select 元素。"
 parts:
   - name: "NativeSelect"
     props: "NativeSelectProps"
@@ -57,50 +58,50 @@ Server-safe: import the namespace from `@xui/react` or the part from `@xui/react
 
 ### `NativeSelect`
 
-Props type: `NativeSelectProps`. Renders `<select>`.
+属性类型：`NativeSelectProps`。渲染为 `<select>`。
 
-No component-specific props. It accepts the native props listed below.
+没有组件专属属性，只接受下方列出的原生属性。
 
-#### Native `<select>` props
+#### 原生 `<select>` 属性
 
-| Prop | Notes |
+| 参数 | 说明 |
 | --- | --- |
-| `value` | Current value. Pair with `onChange` (or the component controlled prop). |
-| `defaultValue` | Initial value for uncontrolled usage. |
-| `onChange` | Native change handler. |
-| `name` | Form field name. |
-| `disabled` | Disables the control. |
-| `required` | Native required flag; participates in browser form validation. |
-| `size` | Native select size. |
-| `form` | Associated form id. |
-| `children` | Element children. |
+| `value` | 当前值。受控时配合 `onChange` 或组件的受控属性使用。 |
+| `defaultValue` | 非受控用法下的初始值。 |
+| `onChange` | 原生 change 事件处理器。 |
+| `name` | 表单字段名。 |
+| `disabled` | 禁用控件。 |
+| `required` | 原生必填标记，参与浏览器表单校验。 |
+| `size` | 原生 select 的显示行数。 |
+| `form` | 关联的表单 id。 |
+| `children` | 元素子内容。 |
 
 ## Accessibility
 
 Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
 
-**Keyboard**
+**键盘**
 
-- Uses native select keyboard behavior.
+- **Uses native select keyboard behavior.**：待补充。
 
-**Notes**
+**语义说明**
 
-- NativeSelect is the native select; use it when platform behavior matters.
+- 待补充。
 
 ## Theming
 
 Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
 
-**Classes**
+**类名**
 
 - `.xui-native-select`
 
-**Data attributes**
+**数据属性**
 
 - `data-disabled`
 - `data-invalid`
 
-**CSS variables**
+**CSS 变量**
 
 - `--native-select-bg`
 - `--native-select-border`
@@ -108,9 +109,9 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 
 ## Examples
 
-### `basic`
+### basic
 
-Published source: [`docs/examples/native-select/basic.tsx`](../examples/native-select/basic.tsx).
+已发布源码：[`docs/examples/native-select/basic.tsx`](../examples/native-select/basic.tsx)。
 
 ```tsx
 import { NativeSelect } from '@xui/react'
@@ -127,9 +128,9 @@ export default function NativeSelectBasic() {
 }
 ```
 
-### `states`
+### states
 
-Published source: [`docs/examples/native-select/states.tsx`](../examples/native-select/states.tsx).
+已发布源码：[`docs/examples/native-select/states.tsx`](../examples/native-select/states.tsx)。
 
 ```tsx
 import { Field, NativeSelect } from '@xui/react'
@@ -161,7 +162,7 @@ export default function NativeSelectStates() {
 
 Related components are listed on the component page.
 
-- [Field](./field.md) — Composes a label, control, description, and error with shared ids and ARIA.
-- [Input](./input.md) — Native text input with the XUI control surface.
-- [InputGroup](./input-group.md) — Adds prefixes, suffixes, addons, and actions around an input.
-- [Textarea](./textarea.md) — Native multi-line text control.
+- [表单域](./field.md) — 组合标签、控件、描述和错误信息，并共享 id 与 ARIA 属性。
+- [输入框](./input.md) — 采用 XUI 控件外观的原生文本输入框。
+- [输入框组](./input-group.md) — 在输入框周围添加前缀、后缀、附加项和操作。
+- [多行文本框](./textarea.md) — 采用 XUI 控件外观的原生多行文本输入控件。

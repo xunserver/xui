@@ -378,10 +378,9 @@ function behaviorContract() {
             .map(([key, value]) => `${key}=${value}`)
             .join(', ')
     const keyboard =
-      component.a11y?.keyboard?.join(' ') ||
-      (component.slug === 'data-grid'
+      component.slug === 'data-grid'
         ? 'Arrow keys move one cell; Home/End within a row; Space toggles selection.'
-        : 'See the component browser tests.')
+        : 'See the component browser tests.'
     const lock =
       component.slug === 'data-grid'
         ? 'tests/browser/data-grid.spec.ts'

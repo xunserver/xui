@@ -1,0 +1,70 @@
+---
+name: "Progress"
+slug: "progress"
+category: "feedback"
+package: "@xui/react"
+importPath: "@xui/react/progress"
+stability: "stable"
+since: "1.0.0-rc.0"
+summary: "Determinate or indeterminate progress indicator."
+parts:
+  - name: "Progress"
+    props: "ProgressProps"
+    element: "progress"
+examples:
+  - id: "basic"
+propDefaults: 
+  max: "100"
+a11y:
+  keyboard:
+    - "Progress is not focusable."
+  notes:
+    - "Omit value for indeterminate progress; provide label for its accessible name."
+theming:
+  classes:
+    - ".xui-progress"
+  dataAttributes:
+    - "data-state"
+  cssVariables:
+    - "--progress-bar"
+    - "--progress-track"
+related:
+  - "alert"
+  - "toast"
+  - "spinner"
+  - "skeleton"
+---
+
+## Overview
+
+Progress reports task completion. Omit `value` when the duration is unknown.
+
+## Usage
+
+```tsx
+import { Progress } from '@xui/react'
+
+<Progress value={60} max={100} label="Upload" />
+```
+
+Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/progress`. Only components that own browser state need a client boundary.
+
+## Props
+
+<!-- generated:props -->
+
+## Accessibility
+
+Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
+
+## Theming
+
+Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
+
+## Examples
+
+<!-- generated:examples -->
+
+## Related
+
+Related components are listed on the component page.

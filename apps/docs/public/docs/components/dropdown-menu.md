@@ -1,12 +1,13 @@
 ---
 name: "DropdownMenu"
+nameZh: "下拉菜单"
 slug: "dropdown-menu"
 category: "overlay"
 package: "@xui/react"
 importPath: "@xui/react/dropdown-menu"
 stability: "stable"
 since: "1.0.0-rc.0"
-summary: "Button-triggered menu with checkbox, radio, and nested submenus."
+summary: "由按钮触发的菜单，支持复选、单选和嵌套子菜单。"
 parts:
   - name: "DropdownMenu.Root"
     props: "DropdownMenuRootProps"
@@ -104,197 +105,197 @@ Server-safe: import the namespace from `@xui/react` or the part from `@xui/react
 
 ### `DropdownMenu.Root`
 
-Props type: `DropdownMenuRootProps`. Renders `<div>`.
+属性类型：`DropdownMenuRootProps`。渲染为 `<div>`。
 
-| Prop | Type | Optional | Default |
+| 参数 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| `open` | `boolean` | yes | — |
-| `defaultOpen` | `boolean` | yes | — |
-| `onOpenChange` | `((open: boolean) => void)` | yes | — |
-| `children` | `ReactNode` | yes | — |
+| `open` | 受控的展开状态。 | `boolean` | — |
+| `defaultOpen` | 非受控用法下的初始展开状态。 | `boolean` | — |
+| `onOpenChange` | 展开状态变化时返回下一个状态。 | `((open: boolean) => void)` | — |
+| `children` | 组件内部渲染的子内容。 | `ReactNode` | — |
 
 ### `DropdownMenu.Trigger`
 
-Props type: `DropdownMenuTriggerProps`. Renders `<button>`.
+属性类型：`DropdownMenuTriggerProps`。渲染为 `<button>`。
 
-| Prop | Type | Optional | Default |
+| 参数 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| `render` | `ReactElement<Record<string, unknown>>` | yes | — |
+| `render` | 用于替代默认元素渲染组件的元素。 | `ReactElement<Record<string, unknown>>` | — |
 
-Also accepts native `<button>` props: `type`, `name`, `value`, `disabled`, `form`, `onClick`, `onFocus`, `onBlur`, `className`, `children`.
+同时接受原生 `<button>` 属性：`type`、`name`、`value`、`disabled`、`form`、`onClick`、`onFocus`、`onBlur`、`className`、`children`。
 
 ### `DropdownMenu.Content`
 
-Props type: `DropdownMenuContentProps`. Renders `<div>`.
+属性类型：`DropdownMenuContentProps`。渲染为 `<div>`。
 
-| Prop | Type | Optional | Default |
+| 参数 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| `side` | `'top' \| 'right' \| 'bottom' \| 'left'` | yes | `bottom` |
-| `distance` | `number` | yes | `4` |
-| `align` | `'start' \| 'center' \| 'end'` | yes | `start` |
-| `alignmentOffset` | `number` | yes | — |
-| `keepInView` | `boolean` | yes | — |
-| `viewportPadding` | `number \| Partial<Record<'top' \| 'right' \| 'bottom' \| 'left', number>>` | yes | `8` |
-| `onDismiss` | `((reason: DropdownMenuDismissReason) => void)` | yes | — |
+| `side` | 浮层相对触发器的首选方向。 | `'top' \| 'right' \| 'bottom' \| 'left'` | `bottom` |
+| `distance` | 触发器与浮层之间的距离，单位为像素。 | `number` | `4` |
+| `align` | 浮层相对于触发器的对齐方式。 | `'start' \| 'center' \| 'end'` | `start` |
+| `alignmentOffset` | 沿对齐轴方向的偏移量。 | `number` | — |
+| `keepInView` | 在可能的情况下让浮层保持位于视口内。 | `boolean` | — |
+| `viewportPadding` | 与视口边缘保持的最小距离。 | `number \| Partial<Record<'top' \| 'right' \| 'bottom' \| 'left', number>>` | `8` |
+| `onDismiss` | 通知被关闭时调用。 | `((reason: DropdownMenuDismissReason) => void)` | — |
 
-Also accepts native `<div>` props: `id`, `className`, `style`, `role`, `onClick`, `children`.
+同时接受原生 `<div>` 属性：`id`、`className`、`style`、`role`、`onClick`、`children`。
 
 ### `DropdownMenu.Group`
 
-Props type: `DropdownMenuGroupProps`. Renders `<div>`.
+属性类型：`DropdownMenuGroupProps`。渲染为 `<div>`。
 
-No component-specific props. It accepts the native props listed below.
+没有组件专属属性，只接受下方列出的原生属性。
 
-#### Native `<div>` props
+#### 原生 `<div>` 属性
 
-| Prop | Notes |
+| 参数 | 说明 |
 | --- | --- |
-| `id` | Element id. |
-| `className` | Additional class names. |
-| `style` | Inline styles. |
-| `role` | ARIA role. |
-| `onClick` | Click handler. |
-| `children` | Element children. |
+| `id` | 元素 id。 |
+| `className` | 追加的类名。 |
+| `style` | 内联样式。 |
+| `role` | ARIA 角色。 |
+| `onClick` | 点击事件处理器。 |
+| `children` | 元素子内容。 |
 
 ### `DropdownMenu.Label`
 
-Props type: `DropdownMenuLabelProps`. Renders `<div>`.
+属性类型：`DropdownMenuLabelProps`。渲染为 `<div>`。
 
-No component-specific props. It accepts the native props listed below.
+没有组件专属属性，只接受下方列出的原生属性。
 
-#### Native `<div>` props
+#### 原生 `<div>` 属性
 
-| Prop | Notes |
+| 参数 | 说明 |
 | --- | --- |
-| `id` | Element id. |
-| `className` | Additional class names. |
-| `style` | Inline styles. |
-| `role` | ARIA role. |
-| `onClick` | Click handler. |
-| `children` | Element children. |
+| `id` | 元素 id。 |
+| `className` | 追加的类名。 |
+| `style` | 内联样式。 |
+| `role` | ARIA 角色。 |
+| `onClick` | 点击事件处理器。 |
+| `children` | 元素子内容。 |
 
 ### `DropdownMenu.Item`
 
-Props type: `DropdownMenuItemProps`. Renders `<div>`.
+属性类型：`DropdownMenuItemProps`。渲染为 `<div>`。
 
-| Prop | Type | Optional | Default |
+| 参数 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| `disabled` | `boolean` | yes | — |
-| `typeaheadText` | `string` | yes | — |
-| `closeOnSelect` | `boolean` | yes | — |
-| `onActivate` | `(() => void)` | yes | — |
-| `render` | `ReactElement<Record<string, unknown>>` | yes | — |
+| `disabled` | 禁用控件并阻止交互。 | `boolean` | — |
+| `typeaheadText` | 用于键盘预输入匹配的文本。 | `string` | — |
+| `closeOnSelect` | 选择菜单项后是否关闭菜单。 | `boolean` | — |
+| `onActivate` | 条目被激活时调用。 | `(() => void)` | — |
+| `render` | 用于替代默认元素渲染组件的元素。 | `ReactElement<Record<string, unknown>>` | — |
 
-Also accepts native `<div>` props: `id`, `className`, `style`, `role`, `onClick`, `children`.
+同时接受原生 `<div>` 属性：`id`、`className`、`style`、`role`、`onClick`、`children`。
 
 ### `DropdownMenu.CheckboxItem`
 
-Props type: `DropdownMenuCheckboxItemProps`. Renders `<div>`.
+属性类型：`DropdownMenuCheckboxItemProps`。渲染为 `<div>`。
 
-| Prop | Type | Optional | Default |
+| 参数 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| `checked` | `boolean \| 'indeterminate'` | yes | — |
-| `defaultChecked` | `boolean \| 'indeterminate'` | yes | — |
-| `onCheckedChange` | `((checked: boolean) => void)` | yes | — |
-| `disabled` | `boolean` | yes | — |
-| `typeaheadText` | `string` | yes | — |
+| `checked` | 受控的选中状态。 | `boolean \| 'indeterminate'` | — |
+| `defaultChecked` | 非受控用法下的初始选中状态。 | `boolean \| 'indeterminate'` | — |
+| `onCheckedChange` | 选中状态变化时返回下一个状态。 | `((checked: boolean) => void)` | — |
+| `disabled` | 禁用控件并阻止交互。 | `boolean` | — |
+| `typeaheadText` | 用于键盘预输入匹配的文本。 | `string` | — |
 
-Also accepts native `<div>` props: `id`, `className`, `style`, `role`, `onClick`, `children`.
+同时接受原生 `<div>` 属性：`id`、`className`、`style`、`role`、`onClick`、`children`。
 
 ### `DropdownMenu.RadioGroup`
 
-Props type: `DropdownMenuRadioGroupProps`. Renders `<div>`.
+属性类型：`DropdownMenuRadioGroupProps`。渲染为 `<div>`。
 
-| Prop | Type | Optional | Default |
+| 参数 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| `value` | `string` | yes | — |
-| `defaultValue` | `string` | yes | — |
-| `onValueChange` | `((value: string) => void)` | yes | — |
-| `wrapFocus` | `boolean` | yes | — |
+| `value` | 当前值。 | `string` | — |
+| `defaultValue` | 非受控用法下的初始值。 | `string` | — |
+| `onValueChange` | 选中值变化时返回下一个值。 | `((value: string) => void)` | — |
+| `wrapFocus` | 键盘焦点到达末尾后回到第一项。 | `boolean` | — |
 
-Also accepts native `<div>` props: `id`, `className`, `style`, `role`, `onClick`, `children`.
+同时接受原生 `<div>` 属性：`id`、`className`、`style`、`role`、`onClick`、`children`。
 
 ### `DropdownMenu.RadioItem`
 
-Props type: `DropdownMenuRadioItemProps`. Renders `<div>`.
+属性类型：`DropdownMenuRadioItemProps`。渲染为 `<div>`。
 
-| Prop | Type | Optional | Default |
+| 参数 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| `value` | `string` | no | — |
-| `disabled` | `boolean` | yes | — |
-| `typeaheadText` | `string` | yes | — |
+| `value` | 当前值。 | `string` | — |
+| `disabled` | 禁用控件并阻止交互。 | `boolean` | — |
+| `typeaheadText` | 用于键盘预输入匹配的文本。 | `string` | — |
 
-Also accepts native `<div>` props: `id`, `className`, `style`, `role`, `onClick`, `children`.
+同时接受原生 `<div>` 属性：`id`、`className`、`style`、`role`、`onClick`、`children`。
 
 ### `DropdownMenu.Separator`
 
-Props type: `DropdownMenuSeparatorProps`. Renders `<div>`.
+属性类型：`DropdownMenuSeparatorProps`。渲染为 `<div>`。
 
-No component-specific props. It accepts the native props listed below.
+没有组件专属属性，只接受下方列出的原生属性。
 
-#### Native `<div>` props
+#### 原生 `<div>` 属性
 
-| Prop | Notes |
+| 参数 | 说明 |
 | --- | --- |
-| `id` | Element id. |
-| `className` | Additional class names. |
-| `style` | Inline styles. |
-| `role` | ARIA role. |
-| `onClick` | Click handler. |
-| `children` | Element children. |
+| `id` | 元素 id。 |
+| `className` | 追加的类名。 |
+| `style` | 内联样式。 |
+| `role` | ARIA 角色。 |
+| `onClick` | 点击事件处理器。 |
+| `children` | 元素子内容。 |
 
 ### `DropdownMenu.Sub`
 
-Props type: `DropdownMenuSubProps`. Renders `<div>`.
+属性类型：`DropdownMenuSubProps`。渲染为 `<div>`。
 
-| Prop | Type | Optional | Default |
+| 参数 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| `children` | `ReactNode` | yes | — |
+| `children` | 组件内部渲染的子内容。 | `ReactNode` | — |
 
 ### `DropdownMenu.SubTrigger`
 
-Props type: `DropdownMenuSubTriggerProps`. Renders `<div>`.
+属性类型：`DropdownMenuSubTriggerProps`。渲染为 `<div>`。
 
-| Prop | Type | Optional | Default |
+| 参数 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| `disabled` | `boolean` | yes | — |
-| `typeaheadText` | `string` | yes | — |
-| `render` | `ReactElement<Record<string, unknown>>` | yes | — |
+| `disabled` | 禁用控件并阻止交互。 | `boolean` | — |
+| `typeaheadText` | 用于键盘预输入匹配的文本。 | `string` | — |
+| `render` | 用于替代默认元素渲染组件的元素。 | `ReactElement<Record<string, unknown>>` | — |
 
-Also accepts native `<div>` props: `id`, `className`, `style`, `role`, `onClick`, `children`.
+同时接受原生 `<div>` 属性：`id`、`className`、`style`、`role`、`onClick`、`children`。
 
 ### `DropdownMenu.SubContent`
 
-Props type: `DropdownMenuSubContentProps`. Renders `<div>`.
+属性类型：`DropdownMenuSubContentProps`。渲染为 `<div>`。
 
-| Prop | Type | Optional | Default |
+| 参数 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| `align` | `'start' \| 'end'` | yes | `start` |
-| `distance` | `number` | yes | `4` |
-| `alignmentOffset` | `number` | yes | — |
-| `keepInView` | `boolean` | yes | — |
-| `viewportPadding` | `number \| Partial<Record<'top' \| 'right' \| 'bottom' \| 'left', number>>` | yes | `8` |
-| `onDismiss` | `((reason: DropdownMenuDismissReason) => void)` | yes | — |
+| `align` | 浮层相对于触发器的对齐方式。 | `'start' \| 'end'` | `start` |
+| `distance` | 触发器与浮层之间的距离，单位为像素。 | `number` | `4` |
+| `alignmentOffset` | 沿对齐轴方向的偏移量。 | `number` | — |
+| `keepInView` | 在可能的情况下让浮层保持位于视口内。 | `boolean` | — |
+| `viewportPadding` | 与视口边缘保持的最小距离。 | `number \| Partial<Record<'top' \| 'right' \| 'bottom' \| 'left', number>>` | `8` |
+| `onDismiss` | 通知被关闭时调用。 | `((reason: DropdownMenuDismissReason) => void)` | — |
 
-Also accepts native `<div>` props: `id`, `className`, `style`, `role`, `onClick`, `children`.
+同时接受原生 `<div>` 属性：`id`、`className`、`style`、`role`、`onClick`、`children`。
 
 ## Accessibility
 
 Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
 
-**Keyboard**
+**键盘**
 
-- Arrow keys move, Enter activates, Escape closes, typeahead jumps to items.
+- **Arrow keys move, Enter activates, Escape closes, typeahead jumps to items.**：待补充。
 
-**Notes**
+**语义说明**
 
-- Menu items are not links; compose a link with render when navigation is needed.
+- 待补充。
 
 ## Theming
 
 Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
 
-**Classes**
+**类名**
 
 - `.xui-menu-checkbox-item`
 - `.xui-menu-content`
@@ -307,11 +308,11 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 - `.xui-menu-sub-trigger`
 - `.xui-menu-trigger`
 
-**Data attributes**
+**数据属性**
 
 _None._
 
-**CSS variables**
+**CSS 变量**
 
 - `--menu-bg`
 - `--menu-border`
@@ -319,9 +320,9 @@ _None._
 
 ## Examples
 
-### `basic`
+### basic
 
-Published source: [`docs/examples/dropdown-menu/basic.tsx`](../examples/dropdown-menu/basic.tsx).
+已发布源码：[`docs/examples/dropdown-menu/basic.tsx`](../examples/dropdown-menu/basic.tsx)。
 
 ```tsx
 import { DropdownMenu } from '@xui/react'
@@ -360,7 +361,7 @@ export default function DropdownMenuBasic() {
 
 Related components are listed on the component page.
 
-- [ContextMenu](./context-menu.md) — Pointer-positioned menu opened by right click or the context-menu key.
-- [Dialog](./dialog.md) — Modal dialog with a focus trap and required title semantics.
-- [Popover](./popover.md) — Non-modal floating surface anchored to a trigger.
-- [Tooltip](./tooltip.md) — Non-interactive floating hint shown on hover or focus.
+- [上下文菜单](./context-menu.md) — 由右键或上下文菜单键在指针位置打开的菜单。
+- [对话框](./dialog.md) — 带焦点陷阱和必需标题语义的模态对话框。
+- [气泡卡片](./popover.md) — 锚定在触发器上的非模态浮层。
+- [文字提示](./tooltip.md) — 在悬停或聚焦时显示的非交互式浮动提示。

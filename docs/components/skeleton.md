@@ -1,12 +1,13 @@
 ---
 name: "Skeleton"
+nameZh: "骨架屏"
 slug: "skeleton"
 category: "feedback"
 package: "@xui/react"
 importPath: "@xui/react/skeleton"
 stability: "stable"
 since: "1.0.0-rc.0"
-summary: "Placeholder shape for content that is still loading."
+summary: "内容加载期间的占位形状。"
 parts:
   - name: "Skeleton"
     props: "SkeletonProps"

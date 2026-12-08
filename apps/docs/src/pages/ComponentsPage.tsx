@@ -1,17 +1,24 @@
-import { componentsByCategory, manifest } from '../docs'
+import {
+  componentPath,
+  componentsByCategory,
+  coreComponentCount,
+  localizedName,
+  localizedSummary,
+  manifest,
+} from '../docs'
 import { StatusBadge } from '../components/StatusBadge'
 import { siteHref } from '../base'
+import { ui } from '../i18n'
+import type { Lang } from '../router'
 
-export function ComponentsPage() {
-  const groups = componentsByCategory()
+export function ComponentsPage({ lang }: { lang: Lang }) {
+  const strings = ui(lang)
+  const groups = componentsByCategory(lang)
   return (
     <article className="docs-page">
-      <p className="docs-eyebrow">Components</p>
-      <h1>All components</h1>
-      <p className="docs-lede">
-        {manifest.components.filter((component) => component.package === '@xui/react').length} Core components plus
-        the separate beta DataGrid. Every entry has a fragment, generated props, and at least one real example.
-      </p>
+      <p className="docs-eyebrow">{strings.componentsEyebrow}</p>
+      <h1>{strings.componentsTitle}</h1>
+      <p className="docs-lede">{strings.componentsLede(coreComponentCount())}</p>
       {groups.map((group) => (
         <section className="docs-section" key={group.category} data-testid={`category-${group.category}`}>
           <h2>
@@ -20,16 +27,19 @@ export function ComponentsPage() {
           <ul className="docs-component-grid">
             {group.components.map((component) => (
               <li key={component.slug}>
-                <a href={siteHref(`/components/${component.slug}/`)}>
-                  <span className="docs-component-name">{component.name}</span>
-                  <StatusBadge stability={component.stability} />
-                  <span className="docs-component-summary">{component.summary}</span>
+                <a href={siteHref(componentPath(component, lang))}>
+                  <span className="docs-component-name">{localizedName(component, lang)}</span>
+                  <StatusBadge stability={component.stability} lang={lang} />
+                  <span className="docs-component-summary">{localizedSummary(component, lang)}</span>
                 </a>
               </li>
             ))}
           </ul>
         </section>
       ))}
+      <p className="docs-muted">
+        {manifest.components.length} components · {manifest.tokens.length} tokens
+      </p>
     </article>
   )
 }

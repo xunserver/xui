@@ -1,12 +1,13 @@
 ---
 name: "Switch"
+nameZh: "开关"
 slug: "switch"
 category: "forms"
 package: "@xui/react"
 importPath: "@xui/react/switch"
 stability: "stable"
 since: "1.0.0-rc.0"
-summary: "Persistent on/off control with switch semantics."
+summary: "具有开关语义的持久化开关控件。"
 parts:
   - name: "Switch"
     props: "SwitchProps"
@@ -55,56 +56,56 @@ Server-safe: import the namespace from `@xui/react` or the part from `@xui/react
 
 ### `Switch`
 
-Props type: `SwitchProps`. Renders `<button>`.
+属性类型：`SwitchProps`。渲染为 `<button>`。
 
-| Prop | Type | Optional | Default |
+| 参数 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| `checked` | `boolean` | yes | — |
-| `defaultChecked` | `boolean` | yes | — |
-| `onCheckedChange` | `((checked: boolean) => void)` | yes | — |
-| `required` | `boolean` | yes | — |
-| `name` | `string` | yes | — |
-| `form` | `string` | yes | — |
-| `value` | `string` | yes | — |
+| `checked` | 受控的选中状态。 | `boolean` | — |
+| `defaultChecked` | 非受控用法下的初始选中状态。 | `boolean` | — |
+| `onCheckedChange` | 选中状态变化时返回下一个状态。 | `((checked: boolean) => void)` | — |
+| `required` | 把字段标记为必填，并传递原生 required 属性。 | `boolean` | — |
+| `name` | 随表单提交的字段名。 | `string` | — |
+| `form` | 拥有当前控件的表单 id。 | `string` | — |
+| `value` | 当前值。 | `string` | — |
 
-Also accepts native `<button>` props: `type`, `name`, `value`, `disabled`, `form`, `onClick`, `onFocus`, `onBlur`, `className`, `children`.
+同时接受原生 `<button>` 属性：`type`、`name`、`value`、`disabled`、`form`、`onClick`、`onFocus`、`onBlur`、`className`、`children`。
 
 ## Accessibility
 
 Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
 
-**Keyboard**
+**键盘**
 
-- Space toggles the switch.
+- **Space toggles the switch.**：待补充。
 
-**Notes**
+**语义说明**
 
-- Switch uses role=switch; it has no indeterminate state.
+- 待补充。
 
 ## Theming
 
 Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
 
-**Classes**
+**类名**
 
 - `.xui-switch`
 - `.xui-switch-thumb`
 
-**Data attributes**
+**数据属性**
 
 - `data-disabled`
 - `data-invalid`
 
-**CSS variables**
+**CSS 变量**
 
 - `--switch-bg`
 - `--switch-thumb`
 
 ## Examples
 
-### `basic`
+### basic
 
-Published source: [`docs/examples/switch/basic.tsx`](../examples/switch/basic.tsx).
+已发布源码：[`docs/examples/switch/basic.tsx`](../examples/switch/basic.tsx)。
 
 ```tsx
 import { Switch } from '@xui/react'
@@ -118,9 +119,9 @@ export default function SwitchBasic() {
 }
 ```
 
-### `states`
+### states
 
-Published source: [`docs/examples/switch/states.tsx`](../examples/switch/states.tsx).
+已发布源码：[`docs/examples/switch/states.tsx`](../examples/switch/states.tsx)。
 
 ```tsx
 import { Switch } from '@xui/react'
@@ -141,7 +142,7 @@ export default function SwitchStates() {
 
 Related components are listed on the component page.
 
-- [Field](./field.md) — Composes a label, control, description, and error with shared ids and ARIA.
-- [Input](./input.md) — Native text input with the XUI control surface.
-- [InputGroup](./input-group.md) — Adds prefixes, suffixes, addons, and actions around an input.
-- [Textarea](./textarea.md) — Native multi-line text control.
+- [表单域](./field.md) — 组合标签、控件、描述和错误信息，并共享 id 与 ARIA 属性。
+- [输入框](./input.md) — 采用 XUI 控件外观的原生文本输入框。
+- [输入框组](./input-group.md) — 在输入框周围添加前缀、后缀、附加项和操作。
+- [多行文本框](./textarea.md) — 采用 XUI 控件外观的原生多行文本输入控件。

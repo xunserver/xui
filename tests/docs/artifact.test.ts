@@ -17,12 +17,13 @@ const manifest = JSON.parse(
   }>
 }
 const guideRoutes = ['/guides/installation/', '/guides/theming/', '/guides/ai/', '/guides/data-grid/']
-const routes = [
+const zhRoutes = [
   '/',
   '/components/',
   ...manifest.components.map((component) => `/components/${component.slug}/`),
   ...guideRoutes,
 ]
+const routes = [...zhRoutes, ...zhRoutes.map((route) => (route === '/' ? '/en/' : `/en${route}`))]
 
 function routeFile(route: string): string {
   if (route === '/') return path.join(dist, 'index.html')
@@ -41,48 +42,62 @@ describe.skipIf(!buildPresent)('docs build artifact', () => {
     }
   })
 
-  it('puts the props table and theming hooks in the raw component HTML', () => {
+  it('puts the props table and theming hooks in the raw component HTML in both languages', () => {
     for (const component of manifest.components) {
-      const html = readFileSync(routeFile(`/components/${component.slug}/`), 'utf8')
-      expect(html, component.slug).toContain('data-testid="docs-props"')
-      expect(html, component.slug).toContain('<table>')
-      expect(html, component.slug).toContain('data-testid="docs-theming"')
-      expect(html, component.slug).toContain('data-testid="docs-examples-section"')
+      for (const route of [
+        `/components/${component.slug}/`,
+        `/en/components/${component.slug}/`,
+      ]) {
+        const html = readFileSync(routeFile(route), 'utf8')
+        expect(html, route).toContain('data-testid="docs-props"')
+        expect(html, route).toContain('<table>')
+        expect(html, route).toContain('data-testid="docs-theming"')
+        expect(html, route).toContain('data-testid="docs-examples-section"')
+        expect(html, route).toContain('data-testid="docs-toc"')
+      }
     }
   })
 
-  it('publishes the manifest and llms guidance at the artifact root', () => {
-    for (const name of ['components.json', 'llms.txt']) {
+  it('publishes the manifest and bilingual llms guidance at the artifact root', () => {
+    for (const name of ['components.json', 'llms.txt', 'llms-en.txt']) {
       expect(readFileSync(path.join(dist, name), 'utf8')).toBe(
         readFileSync(path.join(root, 'apps/docs/public', name), 'utf8'),
       )
     }
   })
 
-  it('publishes expanded Markdown fragments with props and example sources', () => {
+  it('publishes expanded Markdown fragments with props and example sources in both languages', () => {
     for (const component of manifest.components) {
-      const published = path.join(dist, 'docs/components', `${component.slug}.md`)
-      const generated = path.join(publicDirectory, 'docs/components', `${component.slug}.md`)
-      expect(existsSync(published), published).toBe(true)
-      expect(readFileSync(published, 'utf8')).toBe(readFileSync(generated, 'utf8'))
-      const text = readFileSync(published, 'utf8')
-      expect(
-        text.includes('| Prop | Type | Optional | Default |') ||
-          /Native `<[a-z0-9-]+>` props/.test(text),
-        `${component.slug}: props table or native props`,
-      ).toBe(true)
-      expect(text, `${component.slug}: generated marker`).not.toContain('<!-- generated:')
-      for (const example of component.examples) {
-        expect(text, `${component.slug}: ${example.id}`).toContain(
-          `Published source: [\`docs/examples/${component.slug}/${example.id}.tsx\`]`,
-        )
-        expect(text, `${component.slug}: ${example.id} source`).toContain(example.source.trim())
-      }
-      for (const shape of component.typeShapes) {
-        expect(text, `${component.slug}: ${shape.name}`).toContain(`#### \`${shape.name}\``)
-        expect(text, `${component.slug}: ${shape.name} declaration`).toContain(
-          shape.declaration.split('\n')[0] ?? '',
-        )
+      for (const [publishedDirectory, generatedDirectory, propsHeader] of [
+        ['docs/components', 'docs/components', '| 参数 | 说明 | 类型 | 默认值 |'],
+        [
+          'docs/components/en',
+          'docs/components/en',
+          '| Prop | Description | Type | Default |',
+        ],
+      ] as const) {
+        const published = path.join(dist, publishedDirectory, `${component.slug}.md`)
+        const generated = path.join(publicDirectory, generatedDirectory, `${component.slug}.md`)
+        expect(existsSync(published), published).toBe(true)
+        expect(readFileSync(published, 'utf8')).toBe(readFileSync(generated, 'utf8'))
+        const text = readFileSync(published, 'utf8')
+        expect(
+          text.includes(propsHeader) || /(?:Native|原生) `<[a-z0-9-]+>` (?:props|属性)/.test(text),
+          `${published}: props table or native props`,
+        ).toBe(true)
+        expect(text, `${published}: generated marker`).not.toContain('<!-- generated:')
+        for (const example of component.examples) {
+          expect(text, `${published}: ${example.id}`).toContain(
+            `docs/examples/${component.slug}/${example.id}.tsx`,
+          )
+          expect(text, `${published}: ${example.id} source`).toContain(example.source.trim())
+        }
+        for (const shape of component.typeShapes) {
+          expect(text, `${published}: ${shape.name}`).toContain(`#### \`${shape.name}\``)
+          expect(text, `${published}: ${shape.name} declaration`).toContain(
+            shape.declaration.split('\n')[0] ?? '',
+          )
+        }
       }
     }
   })
@@ -99,11 +114,16 @@ describe.skipIf(!buildPresent)('docs build artifact', () => {
     }
   })
 
-  it('links the published llms guide to real artifacts', () => {
-    const llms = readFileSync(path.join(dist, 'llms.txt'), 'utf8')
-    expect(llms).toContain('/components.json')
-    for (const match of llms.matchAll(/\/docs\/components\/([a-z0-9-]+)\.md/g)) {
-      expect(existsSync(path.join(dist, 'docs/components', `${match[1]}.md`))).toBe(true)
+  it('links the published llms guides to real artifacts', () => {
+    for (const name of ['llms.txt', 'llms-en.txt']) {
+      const text = readFileSync(path.join(dist, name), 'utf8')
+      expect(text).toContain('/components.json')
+      for (const match of text.matchAll(/\/docs\/components\/(en\/)?([a-z0-9-]+)\.md/g)) {
+        expect(
+          existsSync(path.join(dist, 'docs/components', `${match[1] ?? ''}${match[2]}.md`)),
+          match[0],
+        ).toBe(true)
+      }
     }
   })
 

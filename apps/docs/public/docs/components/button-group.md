@@ -1,12 +1,13 @@
 ---
 name: "ButtonGroup"
+nameZh: "按钮组"
 slug: "button-group"
 category: "actions"
 package: "@xui/react"
 importPath: "@xui/react/button-group"
 stability: "stable"
 since: "1.0.0-rc.0"
-summary: "Joins related buttons into one horizontal or vertical control group."
+summary: "把相关按钮组合成水平或垂直的一组控件。"
 parts:
   - name: "ButtonGroup"
     props: "ButtonGroupProps"
@@ -54,47 +55,47 @@ Server-safe: import the namespace from `@xui/react` or the part from `@xui/react
 
 ### `ButtonGroup`
 
-Props type: `ButtonGroupProps`. Renders `<div>`.
+属性类型：`ButtonGroupProps`。渲染为 `<div>`。
 
-| Prop | Type | Optional | Default |
+| 参数 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| `orientation` | `'horizontal' \| 'vertical'` | yes | `horizontal` |
+| `orientation` | 组件的布局方向。 | `'horizontal' \| 'vertical'` | `horizontal` |
 
-Also accepts native `<div>` props: `id`, `className`, `style`, `role`, `onClick`, `children`.
+同时接受原生 `<div>` 属性：`id`、`className`、`style`、`role`、`onClick`、`children`。
 
 ## Accessibility
 
 Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
 
-**Keyboard**
+**键盘**
 
-- Tab moves between the buttons in the group.
+- **Tab moves between the buttons in the group.**：待补充。
 
-**Notes**
+**语义说明**
 
-- The group is layout-only and does not change button semantics.
+- 待补充。
 
 ## Theming
 
 Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
 
-**Classes**
+**类名**
 
 - `.xui-button-group`
 
-**Data attributes**
+**数据属性**
 
 - `data-orientation`
 
-**CSS variables**
+**CSS 变量**
 
 _None._
 
 ## Examples
 
-### `basic`
+### basic
 
-Published source: [`docs/examples/button-group/basic.tsx`](../examples/button-group/basic.tsx).
+已发布源码：[`docs/examples/button-group/basic.tsx`](../examples/button-group/basic.tsx)。
 
 ```tsx
 import { Button, ButtonGroup } from '@xui/react'
@@ -116,7 +117,7 @@ export default function ButtonGroupBasic() {
 
 Related components are listed on the component page.
 
-- [Button](./button.md) — Primary action control with five variants and four sizes.
-- [IconButton](./icon-button.md) — Square action control with a required accessible label.
-- [Toggle](./toggle.md) — Two-state action button with a pressed state.
-- [ToggleGroup](./toggle-group.md) — Groups toggles with single or multiple selection.
+- [按钮](./button.md) — 主要操作控件，提供五种变体和四种尺寸。
+- [图标按钮](./icon-button.md) — 方形操作控件，必须提供可访问名称。
+- [切换按钮](./toggle.md) — 带按下状态的双态操作按钮。
+- [切换按钮组](./toggle-group.md) — 把切换按钮组合成单选或多选。

@@ -1,12 +1,13 @@
 ---
 name: "Locale"
+nameZh: "语言环境"
 slug: "locale"
 category: "utility"
 package: "@xui/react"
 importPath: "@xui/react/locale"
 stability: "stable"
 since: "1.0.0"
-summary: "Provides a BCP 47 locale tag to XUI components without adding document direction."
+summary: "向 XUI 组件提供 BCP 47 语言标签，不改变文档方向。"
 parts:
   - name: "LocaleProvider"
     props: "LocaleProviderProps"

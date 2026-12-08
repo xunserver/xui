@@ -1,12 +1,13 @@
 ---
 name: "Card"
+nameZh: "卡片"
 slug: "card"
 category: "display"
 package: "@xui/react"
 importPath: "@xui/react/card"
 stability: "stable"
 since: "1.0.0-rc.0"
-summary: "Surface composition with header, title, description, content, and footer."
+summary: "由页眉、标题、描述、内容和页脚组成的表面容器。"
 parts:
   - name: "Card.Root"
     props: "CardRootProps"
@@ -74,117 +75,117 @@ Server-safe: import the namespace from `@xui/react` or the part from `@xui/react
 
 ### `Card.Root`
 
-Props type: `CardRootProps`. Renders `<div>`.
+属性类型：`CardRootProps`。渲染为 `<div>`。
 
-No component-specific props. It accepts the native props listed below.
+没有组件专属属性，只接受下方列出的原生属性。
 
-#### Native `<div>` props
+#### 原生 `<div>` 属性
 
-| Prop | Notes |
+| 参数 | 说明 |
 | --- | --- |
-| `id` | Element id. |
-| `className` | Additional class names. |
-| `style` | Inline styles. |
-| `role` | ARIA role. |
-| `onClick` | Click handler. |
-| `children` | Element children. |
+| `id` | 元素 id。 |
+| `className` | 追加的类名。 |
+| `style` | 内联样式。 |
+| `role` | ARIA 角色。 |
+| `onClick` | 点击事件处理器。 |
+| `children` | 元素子内容。 |
 
 ### `Card.Header`
 
-Props type: `CardHeaderProps`. Renders `<div>`.
+属性类型：`CardHeaderProps`。渲染为 `<div>`。
 
-No component-specific props. It accepts the native props listed below.
+没有组件专属属性，只接受下方列出的原生属性。
 
-#### Native `<div>` props
+#### 原生 `<div>` 属性
 
-| Prop | Notes |
+| 参数 | 说明 |
 | --- | --- |
-| `id` | Element id. |
-| `className` | Additional class names. |
-| `style` | Inline styles. |
-| `role` | ARIA role. |
-| `onClick` | Click handler. |
-| `children` | Element children. |
+| `id` | 元素 id。 |
+| `className` | 追加的类名。 |
+| `style` | 内联样式。 |
+| `role` | ARIA 角色。 |
+| `onClick` | 点击事件处理器。 |
+| `children` | 元素子内容。 |
 
 ### `Card.Title`
 
-Props type: `CardTitleProps`. Renders `<h3>`.
+属性类型：`CardTitleProps`。渲染为 `<h3>`。
 
-No component-specific props. It accepts the native props listed below.
+没有组件专属属性，只接受下方列出的原生属性。
 
-#### Native `<h3>` props
+#### 原生 `<h3>` 属性
 
-| Prop | Notes |
+| 参数 | 说明 |
 | --- | --- |
-| `id` | Element id. |
-| `className` | Additional class names. |
-| `children` | Element children. |
+| `id` | 元素 id。 |
+| `className` | 追加的类名。 |
+| `children` | 元素子内容。 |
 
 ### `Card.Description`
 
-Props type: `CardDescriptionProps`. Renders `<p>`.
+属性类型：`CardDescriptionProps`。渲染为 `<p>`。
 
-No component-specific props. It accepts the native props listed below.
+没有组件专属属性，只接受下方列出的原生属性。
 
-#### Native `<p>` props
+#### 原生 `<p>` 属性
 
-| Prop | Notes |
+| 参数 | 说明 |
 | --- | --- |
-| `id` | Element id. |
-| `className` | Additional class names. |
-| `children` | Element children. |
+| `id` | 元素 id。 |
+| `className` | 追加的类名。 |
+| `children` | 元素子内容。 |
 
 ### `Card.Content`
 
-Props type: `CardContentProps`. Renders `<div>`.
+属性类型：`CardContentProps`。渲染为 `<div>`。
 
-No component-specific props. It accepts the native props listed below.
+没有组件专属属性，只接受下方列出的原生属性。
 
-#### Native `<div>` props
+#### 原生 `<div>` 属性
 
-| Prop | Notes |
+| 参数 | 说明 |
 | --- | --- |
-| `id` | Element id. |
-| `className` | Additional class names. |
-| `style` | Inline styles. |
-| `role` | ARIA role. |
-| `onClick` | Click handler. |
-| `children` | Element children. |
+| `id` | 元素 id。 |
+| `className` | 追加的类名。 |
+| `style` | 内联样式。 |
+| `role` | ARIA 角色。 |
+| `onClick` | 点击事件处理器。 |
+| `children` | 元素子内容。 |
 
 ### `Card.Footer`
 
-Props type: `CardFooterProps`. Renders `<div>`.
+属性类型：`CardFooterProps`。渲染为 `<div>`。
 
-No component-specific props. It accepts the native props listed below.
+没有组件专属属性，只接受下方列出的原生属性。
 
-#### Native `<div>` props
+#### 原生 `<div>` 属性
 
-| Prop | Notes |
+| 参数 | 说明 |
 | --- | --- |
-| `id` | Element id. |
-| `className` | Additional class names. |
-| `style` | Inline styles. |
-| `role` | ARIA role. |
-| `onClick` | Click handler. |
-| `children` | Element children. |
+| `id` | 元素 id。 |
+| `className` | 追加的类名。 |
+| `style` | 内联样式。 |
+| `role` | ARIA 角色。 |
+| `onClick` | 点击事件处理器。 |
+| `children` | 元素子内容。 |
 
 ## Accessibility
 
 Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
 
-**Keyboard**
+**键盘**
 
-- Card is a container; focus behavior comes from its contents.
+- **Card is a container; focus behavior comes from its contents.**：待补充。
 
-**Notes**
+**语义说明**
 
-- Card is a surface primitive, not a clickable component.
+- 待补充。
 
 ## Theming
 
 Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
 
-**Classes**
+**类名**
 
 - `.xui-card`
 - `.xui-card-content`
@@ -193,20 +194,20 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 - `.xui-card-header`
 - `.xui-card-title`
 
-**Data attributes**
+**数据属性**
 
 _None._
 
-**CSS variables**
+**CSS 变量**
 
 - `--card-bg`
 - `--card-border`
 
 ## Examples
 
-### `basic`
+### basic
 
-Published source: [`docs/examples/card/basic.tsx`](../examples/card/basic.tsx).
+已发布源码：[`docs/examples/card/basic.tsx`](../examples/card/basic.tsx)。
 
 ```tsx
 import { Badge, Card } from '@xui/react'
@@ -233,7 +234,7 @@ export default function CardBasic() {
 
 Related components are listed on the component page.
 
-- [Avatar](./avatar.md) — User image with initials fallback, three sizes, and two shapes.
-- [Badge](./badge.md) — Compact status label with five tones.
-- [Kbd](./kbd.md) — Keyboard key label with monospace styling.
-- [Separator](./separator.md) — Horizontal or vertical rule with optional decorative semantics.
+- [头像](./avatar.md) — 用户头像，支持首字母回退、三种尺寸和两种形状。
+- [徽标](./badge.md) — 紧凑的状态标签，支持五种语气。
+- [键盘按键](./kbd.md) — 使用等宽字体呈现的键盘按键标签。
+- [分割线](./separator.md) — 水平或垂直分隔线，可选择装饰性语义。

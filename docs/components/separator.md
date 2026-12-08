@@ -1,12 +1,13 @@
 ---
 name: "Separator"
+nameZh: "分割线"
 slug: "separator"
 category: "display"
 package: "@xui/react"
 importPath: "@xui/react/separator"
 stability: "stable"
 since: "1.0.0-rc.0"
-summary: "Horizontal or vertical rule with optional decorative semantics."
+summary: "水平或垂直分隔线，可选择装饰性语义。"
 parts:
   - name: "Separator"
     props: "SeparatorProps"

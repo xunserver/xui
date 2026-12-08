@@ -1,77 +1,109 @@
 ---
-name: "Dialog"
-slug: "dialog"
-category: "overlay"
+name: Dialog
+nameZh: 对话框
+slug: dialog
+category: overlay
 package: "@xui/react"
 importPath: "@xui/react/dialog"
-stability: "stable"
-since: "1.0.0-rc.0"
-summary: "Modal dialog with a focus trap and required title semantics."
+stability: stable
+since: 1.0.0-rc.0
+summary: 带焦点陷阱和必需标题语义的模态对话框。
 parts:
-  - name: "Dialog.Root"
-    props: "DialogRootProps"
-    element: "div"
-  - name: "Dialog.Trigger"
-    props: "DialogTriggerProps"
-    element: "button"
-  - name: "Dialog.Content"
-    props: "DialogContentProps"
-    element: "div"
-  - name: "Dialog.Header"
-    props: "DialogHeaderProps"
-    element: "div"
-  - name: "Dialog.Body"
-    props: "DialogBodyProps"
-    element: "div"
-  - name: "Dialog.Footer"
-    props: "DialogFooterProps"
-    element: "div"
-  - name: "Dialog.Title"
-    props: "DialogTitleProps"
-    element: "h2"
-  - name: "Dialog.Description"
-    props: "DialogDescriptionProps"
-    element: "p"
-  - name: "Dialog.Close"
-    props: "DialogCloseProps"
-    element: "button"
+  - name: Dialog.Root
+    props: DialogRootProps
+    element: div
+  - name: Dialog.Trigger
+    props: DialogTriggerProps
+    element: button
+  - name: Dialog.Content
+    props: DialogContentProps
+    element: div
+  - name: Dialog.Header
+    props: DialogHeaderProps
+    element: div
+  - name: Dialog.Body
+    props: DialogBodyProps
+    element: div
+  - name: Dialog.Footer
+    props: DialogFooterProps
+    element: div
+  - name: Dialog.Title
+    props: DialogTitleProps
+    element: h2
+  - name: Dialog.Description
+    props: DialogDescriptionProps
+    element: p
+  - name: Dialog.Close
+    props: DialogCloseProps
+    element: button
 examples:
-  - id: "basic"
-  - id: "controlled"
+  - id: basic
+    title: 基础用法
+    description: 非受控对话框，包含标题、描述和关闭操作。
+  - id: controlled
+    title: 受控用法
+    description: 用 open/onOpenChange 控制开关，并在页面中展示当前状态。
 propDefaults: {}
 a11y:
   keyboard:
-    - "Escape dismisses the dialog; Tab is trapped inside."
+    - keys: Escape
+      descriptionZh: 关闭对话框并把焦点还给触发器。
+    - keys: Tab / Shift+Tab
+      descriptionZh: 在对话框内部循环移动焦点。
   notes:
-    - "Dialog requires a Title for its accessible name."
+    - 必须提供 Dialog.Title；描述会与标题一起被读屏器播报。
 theming:
   classes:
-    - ".xui-dialog-body"
-    - ".xui-dialog-close"
-    - ".xui-dialog-content"
-    - ".xui-dialog-description"
-    - ".xui-dialog-footer"
-    - ".xui-dialog-header"
-    - ".xui-dialog-overlay"
-    - ".xui-dialog-title"
+    - .xui-dialog-body
+    - .xui-dialog-close
+    - .xui-dialog-content
+    - .xui-dialog-description
+    - .xui-dialog-footer
+    - .xui-dialog-header
+    - .xui-dialog-overlay
+    - .xui-dialog-title
   dataAttributes: []
   cssVariables:
-    - "--dialog-bg"
-    - "--dialog-overlay-bg"
+    - --dialog-bg
+    - --dialog-overlay-bg
 related:
-  - "popover"
-  - "tooltip"
-  - "dropdown-menu"
-  - "context-menu"
+  - popover
+  - tooltip
+  - dropdown-menu
+  - context-menu
+contentLocale: zh-CN
+whenToUse:
+  - 需要用户集中注意力完成一件事，且背景交互应暂时停止时使用。
+  - 需要表单、确认或详情编辑，并且内容量适合放在一个模态面板中时使用。
+  - 需要焦点陷阱、Escape 关闭和归还焦点等完整模态语义时使用。
+notes:
+  - 破坏性确认用 AlertDialog，它要求明确的 Action/Cancel；侧边大面板用 Drawer。
+  - 必须提供 Dialog.Title；没有标题的模态对话框无法获得可靠的可访问名称。
+  - 浮层内容较长时让 Dialog.Body 滚动，不要把整个 Content 变成滚动容器。
+  - 关闭后焦点会回到触发器；不要手动把焦点移到无关元素。
+keywords:
+  - 对话框
+  - 模态
+  - 弹窗
+  - dialog
+  - modal
+  - focus trap
+  - overlay
+propsZh:
+  open: 受控的打开状态。
+  defaultOpen: 非受控用法下的初始打开状态。
+  onOpenChange: 打开状态变化时返回下一个状态。
 ---
 
 ## Overview
 
-Dialog is a modal surface that traps focus and locks background interaction. It needs a Title and usually a Description.
+Dialog 是模态表面，会锁定背景交互并把焦点限制在对话框内。它需要 `Dialog.Title`，通常还需要 `Dialog.Description`。
 
-`Dialog.Root` owns open state. Leave it uncontrolled with `defaultOpen` for the common case, or control it with `open` plus `onOpenChange(open)`. `Dialog.Trigger` and `Dialog.Close` update that state. Escape dismisses the dialog and returns focus to the trigger; Tab is trapped inside. `Dialog.Content` renders in a portal, so the trigger and content do not need to be adjacent.
+`Dialog.Root` 持有展开状态：常见场景用 `defaultOpen` 非受控使用，或用 `open` 与 `onOpenChange(open)` 受控。`Dialog.Trigger` 和 `Dialog.Close` 更新该状态。Escape 关闭对话框并把焦点还给触发器，Tab 被限制在内部。`Dialog.Content` 渲染到 portal 中，因此触发器和内容不必相邻。
 
 ## Usage
+
+非受控用法适合大多数场景；需要从外部控制开关时使用受控用法。
 
 ```tsx
 import { useState } from 'react'
@@ -95,7 +127,7 @@ const [open, setOpen] = useState(false)
 </Dialog.Root>
 ```
 
-Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/dialog`. Only components that own browser state need a client boundary.
+Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/dialog` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
 ## Props
 

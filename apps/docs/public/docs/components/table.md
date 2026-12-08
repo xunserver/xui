@@ -1,67 +1,91 @@
 ---
-name: "Table"
-slug: "table"
-category: "data"
+name: Table
+nameZh: 表格
+slug: table
+category: data
 package: "@xui/react"
 importPath: "@xui/react/table"
-stability: "stable"
-since: "1.0.0-rc.0"
-summary: "Semantic HTML table with caption, sections, and row headers."
+stability: stable
+since: 1.0.0-rc.0
+summary: 带标题、分区和行表头的语义化 HTML 表格。
 parts:
-  - name: "Table.Root"
-    props: "TableRootProps"
-    element: "table"
-  - name: "Table.Header"
-    props: "TableHeaderProps"
-    element: "thead"
-  - name: "Table.Body"
-    props: "TableBodyProps"
-    element: "tbody"
-  - name: "Table.Footer"
-    props: "TableFooterProps"
-    element: "tfoot"
-  - name: "Table.Row"
-    props: "TableRowProps"
-    element: "tr"
-  - name: "Table.Head"
-    props: "TableHeadProps"
-    element: "th"
-  - name: "Table.Cell"
-    props: "TableCellProps"
-    element: "td"
-  - name: "Table.Caption"
-    props: "TableCaptionProps"
-    element: "caption"
+  - name: Table.Root
+    props: TableRootProps
+    element: table
+  - name: Table.Header
+    props: TableHeaderProps
+    element: thead
+  - name: Table.Body
+    props: TableBodyProps
+    element: tbody
+  - name: Table.Footer
+    props: TableFooterProps
+    element: tfoot
+  - name: Table.Row
+    props: TableRowProps
+    element: tr
+  - name: Table.Head
+    props: TableHeadProps
+    element: th
+  - name: Table.Cell
+    props: TableCellProps
+    element: td
+  - name: Table.Caption
+    props: TableCaptionProps
+    element: caption
 examples:
-  - id: "basic"
+  - id: basic
+    title: 基础用法
+    description: 带标题、表头和行表头的基础数据表。
 propDefaults: {}
 a11y:
   keyboard:
-    - "Native table navigation; interactive cells keep their own focus behavior."
+    - keys: 原生表格导航
+      descriptionZh: 使用浏览器的表格与链接键盘行为。
   notes:
-    - "Table is a semantic, non-virtualized HTML table. DataGrid is a separate package for large interactive datasets."
+    - 表头使用正确的 scope；标题通过 Table.Caption 提供。
 theming:
   classes:
-    - ".xui-table"
-    - ".xui-table-body"
-    - ".xui-table-caption"
-    - ".xui-table-cell"
-    - ".xui-table-footer"
-    - ".xui-table-head"
-    - ".xui-table-header"
-    - ".xui-table-row"
+    - .xui-table
+    - .xui-table-body
+    - .xui-table-caption
+    - .xui-table-cell
+    - .xui-table-footer
+    - .xui-table-head
+    - .xui-table-header
+    - .xui-table-row
   dataAttributes: []
   cssVariables:
-    - "--table-header-bg"
-    - "--table-row-hover-bg"
+    - --table-header-bg
+    - --table-row-hover-bg
 related: []
+contentLocale: zh-CN
+whenToUse:
+  - 展示结构化、行数有限、需要语义化表头和行的数据时使用。
+  - 需要屏幕阅读器正确理解列头、行头和标题时使用。
+  - 数据量适合一次渲染或由应用自行分页时使用。
+notes:
+  - 大数据集、固定行高和虚拟滚动场景用 DataGrid；Table 不做虚拟化。
+  - Table 不负责排序、筛选或选择状态；这些由应用自己实现。
+  - 每个数据列都应有表头；纯布局不要用 Table。
+  - 需要横向滚动时把 Table 放在受控的滚动容器中，并保留语义结构。
+keywords:
+  - 表格
+  - 数据表
+  - 表头
+  - table
+  - semantic
+  - rows
+propsZh: {}
 ---
 
 ## Overview
 
-Table renders semantic HTML table markup. It has no virtualization, sorting, or selection; DataGrid owns those.
+Table 渲染语义化的 HTML 表格结构。它不提供虚拟化、排序或选择；这些属于 DataGrid 或应用自身。
 
 ## Usage
+
+Table 保持语义化表格结构；表头应使用正确的 scope。
 
 ```tsx
 import { Table } from '@xui/react'
@@ -73,136 +97,136 @@ import { Table } from '@xui/react'
 </Table.Root>
 ```
 
-Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/table`. Only components that own browser state need a client boundary.
+Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/table` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
 ## Props
 
 ### `Table.Root`
 
-Props type: `TableRootProps`. Renders `<table>`.
+属性类型：`TableRootProps`。渲染为 `<table>`。
 
-No component-specific props. It accepts the native props listed below.
+没有组件专属属性，只接受下方列出的原生属性。
 
-#### Native `<table>` props
+#### 原生 `<table>` 属性
 
-| Prop | Notes |
+| 参数 | 说明 |
 | --- | --- |
-| `className` | Additional class names. |
-| `children` | Element children. |
+| `className` | 追加的类名。 |
+| `children` | 元素子内容。 |
 
 ### `Table.Header`
 
-Props type: `TableHeaderProps`. Renders `<thead>`.
+属性类型：`TableHeaderProps`。渲染为 `<thead>`。
 
-No component-specific props. It accepts the native props listed below.
+没有组件专属属性，只接受下方列出的原生属性。
 
-#### Native `<thead>` props
+#### 原生 `<thead>` 属性
 
-| Prop | Notes |
+| 参数 | 说明 |
 | --- | --- |
-| `className` | Additional class names. |
-| `children` | Element children. |
+| `className` | 追加的类名。 |
+| `children` | 元素子内容。 |
 
 ### `Table.Body`
 
-Props type: `TableBodyProps`. Renders `<tbody>`.
+属性类型：`TableBodyProps`。渲染为 `<tbody>`。
 
-No component-specific props. It accepts the native props listed below.
+没有组件专属属性，只接受下方列出的原生属性。
 
-#### Native `<tbody>` props
+#### 原生 `<tbody>` 属性
 
-| Prop | Notes |
+| 参数 | 说明 |
 | --- | --- |
-| `className` | Additional class names. |
-| `children` | Element children. |
+| `className` | 追加的类名。 |
+| `children` | 元素子内容。 |
 
 ### `Table.Footer`
 
-Props type: `TableFooterProps`. Renders `<tfoot>`.
+属性类型：`TableFooterProps`。渲染为 `<tfoot>`。
 
-No component-specific props. It accepts the native props listed below.
+没有组件专属属性，只接受下方列出的原生属性。
 
-#### Native `<tfoot>` props
+#### 原生 `<tfoot>` 属性
 
-| Prop | Notes |
+| 参数 | 说明 |
 | --- | --- |
-| `className` | Additional class names. |
-| `children` | Element children. |
+| `className` | 追加的类名。 |
+| `children` | 元素子内容。 |
 
 ### `Table.Row`
 
-Props type: `TableRowProps`. Renders `<tr>`.
+属性类型：`TableRowProps`。渲染为 `<tr>`。
 
-No component-specific props. It accepts the native props listed below.
+没有组件专属属性，只接受下方列出的原生属性。
 
-#### Native `<tr>` props
+#### 原生 `<tr>` 属性
 
-| Prop | Notes |
+| 参数 | 说明 |
 | --- | --- |
-| `className` | Additional class names. |
-| `children` | Element children. |
+| `className` | 追加的类名。 |
+| `children` | 元素子内容。 |
 
 ### `Table.Head`
 
-Props type: `TableHeadProps`. Renders `<th>`.
+属性类型：`TableHeadProps`。渲染为 `<th>`。
 
-No component-specific props. It accepts the native props listed below.
+没有组件专属属性，只接受下方列出的原生属性。
 
-#### Native `<th>` props
+#### 原生 `<th>` 属性
 
-| Prop | Notes |
+| 参数 | 说明 |
 | --- | --- |
-| `scope` | Table header scope. |
-| `colSpan` | Number of spanned columns. |
-| `rowSpan` | Number of spanned rows. |
-| `className` | Additional class names. |
-| `children` | Element children. |
+| `scope` | 表头作用范围。 |
+| `colSpan` | 跨列数。 |
+| `rowSpan` | 跨行数。 |
+| `className` | 追加的类名。 |
+| `children` | 元素子内容。 |
 
 ### `Table.Cell`
 
-Props type: `TableCellProps`. Renders `<td>`.
+属性类型：`TableCellProps`。渲染为 `<td>`。
 
-No component-specific props. It accepts the native props listed below.
+没有组件专属属性，只接受下方列出的原生属性。
 
-#### Native `<td>` props
+#### 原生 `<td>` 属性
 
-| Prop | Notes |
+| 参数 | 说明 |
 | --- | --- |
-| `colSpan` | Number of spanned columns. |
-| `rowSpan` | Number of spanned rows. |
-| `className` | Additional class names. |
-| `children` | Element children. |
+| `colSpan` | 跨列数。 |
+| `rowSpan` | 跨行数。 |
+| `className` | 追加的类名。 |
+| `children` | 元素子内容。 |
 
 ### `Table.Caption`
 
-Props type: `TableCaptionProps`. Renders `<caption>`.
+属性类型：`TableCaptionProps`。渲染为 `<caption>`。
 
-No component-specific props. It accepts the native props listed below.
+没有组件专属属性，只接受下方列出的原生属性。
 
-#### Native `<caption>` props
+#### 原生 `<caption>` 属性
 
-| Prop | Notes |
+| 参数 | 说明 |
 | --- | --- |
-| `className` | Additional class names. |
-| `children` | Element children. |
+| `className` | 追加的类名。 |
+| `children` | 元素子内容。 |
 
 ## Accessibility
 
 Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
 
-**Keyboard**
+**键盘**
 
-- Native table navigation; interactive cells keep their own focus behavior.
+- **Native table navigation**：使用浏览器的表格与链接键盘行为。
 
-**Notes**
+**语义说明**
 
-- Table is a semantic, non-virtualized HTML table. DataGrid is a separate package for large interactive datasets.
+- 表头使用正确的 scope；标题通过 Table.Caption 提供。
 
 ## Theming
 
 Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
 
-**Classes**
+**类名**
 
 - `.xui-table`
 - `.xui-table-body`
@@ -213,20 +237,22 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 - `.xui-table-header`
 - `.xui-table-row`
 
-**Data attributes**
+**数据属性**
 
 _None._
 
-**CSS variables**
+**CSS 变量**
 
 - `--table-header-bg`
 - `--table-row-hover-bg`
 
 ## Examples
 
-### `basic`
+### 基础用法
 
-Published source: [`docs/examples/table/basic.tsx`](../examples/table/basic.tsx).
+带标题、表头和行表头的基础数据表。
+
+已发布源码：[`docs/examples/table/basic.tsx`](../examples/table/basic.tsx)。
 
 ```tsx
 import { Table } from '@xui/react'
@@ -268,4 +294,4 @@ export default function TableBasic() {
 
 Related components are listed on the component page.
 
-_None._
+_无。_

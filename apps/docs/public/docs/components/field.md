@@ -1,12 +1,13 @@
 ---
 name: "Field"
+nameZh: "表单域"
 slug: "field"
 category: "forms"
 package: "@xui/react"
 importPath: "@xui/react/field"
 stability: "stable"
 since: "1.0.0-rc.0"
-summary: "Composes a label, control, description, and error with shared ids and ARIA."
+summary: "组合标签、控件、描述和错误信息，并共享 id 与 ARIA 属性。"
 parts:
   - name: "Field.Root"
     props: "FieldRootProps"
@@ -97,110 +98,110 @@ Server-safe: import the namespace from `@xui/react` or the part from `@xui/react
 
 ### `Field.Root`
 
-Props type: `FieldRootProps`. Renders `<div>`.
+属性类型：`FieldRootProps`。渲染为 `<div>`。
 
-| Prop | Type | Optional | Default |
+| 参数 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| `invalid` | `boolean` | yes | — |
-| `required` | `boolean` | yes | — |
-| `disabled` | `boolean` | yes | — |
-| `group` | `boolean` | yes | — |
-| `controlId` | `string` | yes | — |
-| `hasDescription` | `boolean` | yes | — |
-| `hasError` | `boolean` | yes | — |
+| `invalid` | 把控件标记为无效，供样式和辅助技术识别。 | `boolean` | — |
+| `required` | 把字段标记为必填，并传递原生 required 属性。 | `boolean` | — |
+| `disabled` | 禁用控件并阻止交互。 | `boolean` | — |
+| `group` | 把相关条目分组，用于选择和样式。 | `boolean` | — |
+| `controlId` | 与此表单域部件关联的控件 id。 | `string` | — |
+| `hasDescription` | 告知客户端组合逻辑：存在描述子元素。 | `boolean` | — |
+| `hasError` | 告知客户端组合逻辑：存在错误子元素。 | `boolean` | — |
 
-Also accepts native `<div>` props: `id`, `className`, `style`, `role`, `onClick`, `children`.
+同时接受原生 `<div>` 属性：`id`、`className`、`style`、`role`、`onClick`、`children`。
 
 ### `Field.Label`
 
-Props type: `FieldLabelProps`. Renders `<label>`.
+属性类型：`FieldLabelProps`。渲染为 `<label>`。
 
-No component-specific props. It accepts the native props listed below.
+没有组件专属属性，只接受下方列出的原生属性。
 
-#### Native `<label>` props
+#### 原生 `<label>` 属性
 
-| Prop | Notes |
+| 参数 | 说明 |
 | --- | --- |
-| `htmlFor` | Associated control id. |
-| `className` | Additional class names. |
-| `children` | Element children. |
+| `htmlFor` | 关联控件的 id。 |
+| `className` | 追加的类名。 |
+| `children` | 元素子内容。 |
 
 ### `Field.Description`
 
-Props type: `FieldDescriptionProps`. Renders `<div>`.
+属性类型：`FieldDescriptionProps`。渲染为 `<div>`。
 
-No component-specific props. It accepts the native props listed below.
+没有组件专属属性，只接受下方列出的原生属性。
 
-#### Native `<div>` props
+#### 原生 `<div>` 属性
 
-| Prop | Notes |
+| 参数 | 说明 |
 | --- | --- |
-| `id` | Element id. |
-| `className` | Additional class names. |
-| `style` | Inline styles. |
-| `role` | ARIA role. |
-| `onClick` | Click handler. |
-| `children` | Element children. |
+| `id` | 元素 id。 |
+| `className` | 追加的类名。 |
+| `style` | 内联样式。 |
+| `role` | ARIA 角色。 |
+| `onClick` | 点击事件处理器。 |
+| `children` | 元素子内容。 |
 
 ### `Field.Error`
 
-Props type: `FieldErrorProps`. Renders `<div>`.
+属性类型：`FieldErrorProps`。渲染为 `<div>`。
 
-No component-specific props. It accepts the native props listed below.
+没有组件专属属性，只接受下方列出的原生属性。
 
-#### Native `<div>` props
+#### 原生 `<div>` 属性
 
-| Prop | Notes |
+| 参数 | 说明 |
 | --- | --- |
-| `id` | Element id. |
-| `className` | Additional class names. |
-| `style` | Inline styles. |
-| `role` | ARIA role. |
-| `onClick` | Click handler. |
-| `children` | Element children. |
+| `id` | 元素 id。 |
+| `className` | 追加的类名。 |
+| `style` | 内联样式。 |
+| `role` | ARIA 角色。 |
+| `onClick` | 点击事件处理器。 |
+| `children` | 元素子内容。 |
 
 ## Accessibility
 
 Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
 
-**Keyboard**
+**键盘**
 
-- Tab reaches the labelled control.
+- **Tab reaches the labelled control.**：待补充。
 
-**Notes**
+**语义说明**
 
-- Field owns ids, aria-describedby, aria-invalid, and required wiring. It does not own value or validation state.
-- invalid controls the error state; hasError tells Field that a Field.Error child exists; Field.Error renders only when invalid is true.
-- Field.Root required propagates the native required attribute. Use form noValidate when you want onSubmit to run with XUI validation.
-- In a Server Component, pass hasDescription and hasError explicitly because the client cannot detect server-rendered children.
+- 待补充。
+- 待补充。
+- 待补充。
+- 待补充。
 
 ## Theming
 
 Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
 
-**Classes**
+**类名**
 
 - `.xui-field`
 - `.xui-field-description`
 - `.xui-field-error`
 - `.xui-field-label`
 
-**Data attributes**
+**数据属性**
 
 - `data-disabled`
 - `data-group`
 - `data-invalid`
 - `data-required`
 
-**CSS variables**
+**CSS 变量**
 
 _None._
 
 ## Examples
 
-### `basic`
+### basic
 
-Published source: [`docs/examples/field/basic.tsx`](../examples/field/basic.tsx).
+已发布源码：[`docs/examples/field/basic.tsx`](../examples/field/basic.tsx)。
 
 ```tsx
 import { Field, Input } from '@xui/react'
@@ -219,9 +220,9 @@ export default function FieldBasic() {
 }
 ```
 
-### `validation`
+### validation
 
-Published source: [`docs/examples/field/validation.tsx`](../examples/field/validation.tsx).
+已发布源码：[`docs/examples/field/validation.tsx`](../examples/field/validation.tsx)。
 
 ```tsx
 import { useState, type FormEvent } from 'react'
@@ -266,7 +267,7 @@ export default function FieldValidation() {
 
 Related components are listed on the component page.
 
-- [Input](./input.md) — Native text input with the XUI control surface.
-- [InputGroup](./input-group.md) — Adds prefixes, suffixes, addons, and actions around an input.
-- [NumberField](./number-field.md) — Numeric input with native number semantics.
-- [Textarea](./textarea.md) — Native multi-line text control.
+- [输入框](./input.md) — 采用 XUI 控件外观的原生文本输入框。
+- [输入框组](./input-group.md) — 在输入框周围添加前缀、后缀、附加项和操作。
+- [数字输入框](./number-field.md) — 具有原生数字语义的数字输入框。
+- [多行文本框](./textarea.md) — 采用 XUI 控件外观的原生多行文本输入控件。

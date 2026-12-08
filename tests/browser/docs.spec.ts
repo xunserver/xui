@@ -2,29 +2,34 @@ import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 
 test.describe('docs site', () => {
-  test('serves every route as a real document', async ({ page }) => {
+  test('serves every Chinese route as a real document', async ({ page }) => {
     await page.goto('/')
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('Components that describe themselves')
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('会描述自己的组件库')
+    await expect(page.locator('.docs-prose pre code').first()).toContainText('# 应用入口')
+    await expect(page.locator('.docs-prose pre code').first()).toContainText('保存更改')
 
     await page.goto('/components/')
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('All components')
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('全部组件')
     await expect(page.getByTestId('category-actions')).toBeVisible()
     await expect(page.getByTestId('category-data-grid')).toBeVisible()
 
     await page.goto('/components/button/')
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Button')
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('按钮')
     await expect(page.getByTestId('docs-props')).toContainText('variant')
     await expect(page.getByTestId('docs-theming')).toContainText('.xui-button')
     await expect(page.getByTestId('docs-example-button-basic')).toBeVisible()
+    await expect(page.getByTestId('docs-toc')).toBeVisible()
+    await expect(page.locator('#when-to-use')).toContainText('何时使用')
+    await expect(page.locator('#notes')).toContainText('注意事项')
 
     await page.goto('/components/data-grid/')
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('DataGrid')
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('数据网格')
     await expect(page.getByTestId('docs-status')).toHaveText('Beta')
 
     for (const [route, heading] of [
-      ['/guides/installation/', 'Installation'],
-      ['/guides/theming/', 'Theming'],
-      ['/guides/ai/', 'AI guide'],
+      ['/guides/installation/', '安装'],
+      ['/guides/theming/', '主题'],
+      ['/guides/ai/', 'AI 指南'],
       ['/guides/data-grid/', 'DataGrid'],
     ] as const) {
       await page.goto(route)
@@ -32,24 +37,61 @@ test.describe('docs site', () => {
     }
   })
 
-  test('publishes the manifest and llms artifacts', async ({ request }) => {
+  test('serves every English route as a real document', async ({ page }) => {
+    await page.goto('/en/')
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Components that describe themselves')
+    await expect(page.locator('.docs-prose pre code').first()).toContainText('# app entry')
+    await expect(page.locator('.docs-prose pre code').first()).toContainText('Save changes')
+    await expect(page.locator('.docs-prose pre code').first()).not.toContainText('应用入口')
+
+    await page.goto('/en/components/')
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('All components')
+
+    await page.goto('/en/components/button/')
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Button')
+    await expect(page.locator('#when-to-use')).toContainText('When to use')
+    await expect(page.locator('#notes')).toContainText('Caveats')
+    await expect(page.getByTestId('docs-example-button-basic')).toBeVisible()
+
+    for (const [route, heading] of [
+      ['/en/guides/installation/', 'Installation'],
+      ['/en/guides/theming/', 'Theming'],
+      ['/en/guides/ai/', 'AI guide'],
+      ['/en/guides/data-grid/', 'DataGrid'],
+    ] as const) {
+      await page.goto(route)
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(heading)
+    }
+  })
+
+  test('publishes the manifest and bilingual llms artifacts', async ({ request }) => {
     const manifestResponse = await request.get('/components.json')
     expect(manifestResponse.status()).toBe(200)
     const manifest = (await manifestResponse.json()) as {
       schemaVersion: number
       sourceHash: string
       releaseStage: string
+      defaultLocale: string
+      locales: string[]
       components: Array<{
         slug: string
+        name: string
+        nameZh: string
+        docs: string
+        docsEn: string
         typeShapes: Array<{ name: string }>
         examples: Array<{ id: string; source: string; publishedPath: string }>
       }>
     }
     expect(manifest.schemaVersion).toBe(1)
     expect(manifest.releaseStage).toBe('pre-1.0')
+    expect(manifest.defaultLocale).toBe('zh-CN')
+    expect(manifest.locales).toEqual(['zh-CN', 'en'])
     expect(manifest.sourceHash).toMatch(/^sha256:/)
     expect(manifest.components).toHaveLength(48)
     for (const component of manifest.components) {
+      expect(component.docs).toBe(`/components/${component.slug}/`)
+      expect(component.docsEn).toBe(`/en/components/${component.slug}/`)
       for (const example of component.examples) {
         expect(example.source).toContain(`data-testid="example-${component.slug}-${example.id}"`)
         expect(example.publishedPath).toBe(`docs/examples/${component.slug}/${example.id}.tsx`)
@@ -62,22 +104,36 @@ test.describe('docs site', () => {
     const llmsResponse = await request.get('/llms.txt')
     expect(llmsResponse.status()).toBe(200)
     const llms = await llmsResponse.text()
-    expect(llms).toContain('## Common pitfalls')
-    expect(llms).toContain('## Components')
-    expect(llms).toContain('## Quick start examples')
-    expect(llms).toContain('Release stage: `pre-1.0`')
+    expect(llms).toContain('## 常见陷阱')
+    expect(llms).toContain('## 组件')
+    expect(llms).toContain('## 快速开始示例')
+    expect(llms).toContain('发布阶段：`pre-1.0`')
     expect(llms).toContain('noValidate')
+
+    const llmsEnResponse = await request.get('/llms-en.txt')
+    expect(llmsEnResponse.status()).toBe(200)
+    const llmsEn = await llmsEnResponse.text()
+    expect(llmsEn).toContain('## Common pitfalls')
+    expect(llmsEn).toContain('## Components')
+    expect(llmsEn).toContain('## Quick start examples')
+    expect(llmsEn).toContain('Release stage: `pre-1.0`')
+    expect(llmsEn).toContain('noValidate')
 
     const fragmentResponse = await request.get('/docs/components/button.md')
     expect(fragmentResponse.status()).toBe(200)
     const fragment = await fragmentResponse.text()
-    expect(fragment).toContain('slug: "button"')
-    expect(fragment).toContain('| Prop | Type | Optional | Default |')
-    expect(fragment).toContain('Published source:')
+    expect(fragment).toContain('slug: button')
+    expect(fragment).toContain('| 参数 | 说明 | 类型 | 默认值 |')
+    expect(fragment).toContain('已发布源码：')
     expect(fragment).toContain("import { Button } from '@xui/react'")
 
+    const englishFragment = await (await request.get('/docs/components/en/button.md')).text()
+    expect(englishFragment).toContain('slug: button')
+    expect(englishFragment).toContain('| Prop | Description | Type | Default |')
+    expect(englishFragment).toContain('Published source:')
+
     const inputFragment = await (await request.get('/docs/components/input.md')).text()
-    expect(inputFragment).toContain('Native `<input>` props')
+    expect(inputFragment).toContain('原生 `<input>` 属性')
     expect(inputFragment).toContain('`placeholder`')
     expect(inputFragment).toContain('`onChange`')
 
@@ -93,7 +149,7 @@ test.describe('docs site', () => {
     expect(await exampleResponse.text()).toContain('data-testid="example-button-basic"')
   })
 
-  test('switches theme without a reload', async ({ page }) => {
+  test('switches theme and density without a reload', async ({ page }) => {
     await page.goto('/components/')
     const html = page.locator('html')
     const backgroundBefore = await page.evaluate(() =>
@@ -106,6 +162,94 @@ test.describe('docs site', () => {
     )
     expect(backgroundAfter).not.toBe(backgroundBefore)
     await expect(page.getByTestId('docs-theme-toggle')).toHaveAttribute('aria-pressed', 'true')
+
+    const density = page.getByTestId('docs-density-toggle')
+    await expect(html).toHaveAttribute('data-xui-density', 'default')
+    await density.click()
+    await expect(html).toHaveAttribute('data-xui-density', 'comfortable')
+    await density.click()
+    await expect(html).toHaveAttribute('data-xui-density', 'compact')
+  })
+
+  test('sets html lang and data-xui-lang for every locale', async ({ page }) => {
+    for (const [route, lang, xuiLang] of [
+      ['/', 'zh-CN', 'zh'],
+      ['/components/button/', 'zh-CN', 'zh'],
+      ['/en/', 'en', 'en'],
+      ['/en/components/button/', 'en', 'en'],
+    ] as const) {
+      await page.goto(route)
+      await expect(page.locator('html'), route).toHaveAttribute('lang', lang)
+      await expect(page.locator('html'), route).toHaveAttribute('data-xui-lang', xuiLang)
+    }
+  })
+
+  test('keeps component and guide links in the current language', async ({ page }) => {
+    const localeLinks = async () =>
+      page.locator('.docs-nav a[href]').evaluateAll((anchors) =>
+        anchors
+          .map((anchor) => anchor.getAttribute('href') ?? '')
+          .filter((href) => href.includes('/components/') || href.includes('/guides/')),
+      )
+
+    await page.goto('/components/button/')
+    const chineseLinks = await localeLinks()
+    expect(chineseLinks.length).toBeGreaterThan(0)
+    for (const href of chineseLinks) {
+      expect(href, href).not.toMatch(/\/en\/(components|guides)\//)
+    }
+
+    await page.goto('/en/components/button/')
+    const englishLinks = await localeLinks()
+    expect(englishLinks.length).toBeGreaterThan(0)
+    for (const href of englishLinks) {
+      expect(href, href).toMatch(/\/en\/(components|guides)\//)
+    }
+  })
+
+  test('applies the remembered language before hydration on home', async ({ page }) => {
+    await page.addInitScript(() => {
+      window.localStorage.setItem('xui-docs-lang', 'en')
+    })
+    await page.goto('/')
+    await expect(page).toHaveURL(/\/en\/$/)
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en')
+    await expect(page.locator('html')).toHaveAttribute('data-xui-lang', 'en')
+    await expect(page.getByRole('heading', { level: 1 })).toContainText(
+      'Components that describe themselves',
+    )
+  })
+
+  test('switches language and remembers the choice', async ({ page }) => {
+    await page.goto('/components/button/')
+    const toggle = page.getByTestId('docs-language-toggle')
+    await expect(toggle).toHaveText('EN')
+    await toggle.click()
+    await expect(page).toHaveURL(/\/en\/components\/button\/$/)
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Button')
+
+    await page.goto('/')
+    await expect(page).toHaveURL(/\/en\/$/)
+    await expect(page.getByRole('heading', { level: 1 })).toContainText(
+      'Components that describe themselves',
+    )
+
+    await page.getByTestId('docs-language-toggle').click()
+    await expect(page).toHaveURL(/\/$/)
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('会描述自己的组件库')
+  })
+
+  test('searches component navigation by Chinese and English keywords', async ({ page }) => {
+    await page.goto('/components/')
+    const search = page.getByTestId('docs-nav-search')
+    await search.fill('按钮')
+    await expect(page.getByTestId('nav-button')).toBeVisible()
+    await expect(page.getByTestId('nav-dialog')).toBeHidden()
+    await search.fill('dialog')
+    await expect(page.getByTestId('nav-dialog')).toBeVisible()
+    await expect(page.getByTestId('nav-button')).toBeHidden()
+    await search.fill('不存在的组件')
+    await expect(page.getByText('没有匹配的组件。')).toBeVisible()
   })
 
   test('opens an interactive Dialog example and closes it with Escape', async ({ page }) => {
@@ -119,7 +263,7 @@ test.describe('docs site', () => {
     await expect(dialog).toBeHidden()
   })
 
-  test('hydrates without console errors or page exceptions', async ({ page }) => {
+  test('hydrates without console errors or page exceptions in both languages', async ({ page }) => {
     const errors: string[] = []
     page.on('console', (message) => {
       if (message.type() === 'error') errors.push(message.text())
@@ -131,6 +275,11 @@ test.describe('docs site', () => {
       '/components/button/',
       '/components/data-grid/',
       '/guides/ai/',
+      '/en/',
+      '/en/components/',
+      '/en/components/button/',
+      '/en/components/data-grid/',
+      '/en/guides/ai/',
     ]) {
       await page.goto(route)
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
@@ -142,27 +291,36 @@ test.describe('docs site', () => {
     const context = await browser.newContext({ javaScriptEnabled: false })
     const page = await context.newPage()
     await page.goto('/components/button/')
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Button')
-    await expect(page.locator('h2', { hasText: 'Props' })).toBeVisible()
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('按钮')
+    await expect(page.locator('h2', { hasText: 'API' })).toBeVisible()
     await expect(page.getByTestId('docs-props')).toContainText('variant')
     await expect(page.getByTestId('docs-theming')).toContainText('--button-bg')
     await expect(page.locator('table').first()).toBeVisible()
     await context.close()
+
+    const english = await browser.newContext({ javaScriptEnabled: false })
+    const englishPage = await english.newPage()
+    await englishPage.goto('/en/components/button/')
+    await expect(englishPage.getByRole('heading', { level: 1 })).toHaveText('Button')
+    await expect(englishPage.locator('h2', { hasText: 'API' })).toBeVisible()
+    await english.close()
   })
 
-  test('renders every registered example in a browser', async ({ page, request }) => {
+  test('renders every registered example in a browser in both languages', async ({ page, request }) => {
     test.setTimeout(180_000)
     const manifest = (await (await request.get('/components.json')).json()) as {
       components: Array<{ slug: string; examples: Array<{ id: string }> }>
     }
     for (const component of manifest.components) {
-      await page.goto(`/components/${component.slug}/`)
-      await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
-      for (const example of component.examples) {
-        await expect(
-          page.getByTestId(`docs-example-${component.slug}-${example.id}`),
-          `${component.slug}/${example.id}`,
-        ).toBeVisible()
+      for (const prefix of ['', '/en']) {
+        await page.goto(`${prefix}/components/${component.slug}/`)
+        await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+        for (const example of component.examples) {
+          await expect(
+            page.getByTestId(`docs-example-${component.slug}-${example.id}`),
+            `${prefix}${component.slug}/${example.id}`,
+          ).toBeVisible()
+        }
       }
     }
   })
@@ -204,9 +362,18 @@ test.describe('docs site', () => {
   test('has a skip link, landmarks, and keyboard-reachable navigation', async ({ page }) => {
     await page.goto('/components/button/')
     await page.keyboard.press('Tab')
-    await expect(page.getByRole('link', { name: 'Skip to content' })).toBeFocused()
-    await expect(page.getByRole('navigation', { name: 'Documentation' })).toBeVisible()
+    await expect(page.getByRole('link', { name: '跳到正文' })).toBeFocused()
+    await expect(page.getByRole('navigation', { name: '文档导航' })).toBeVisible()
     await expect(page.getByRole('main')).toBeVisible()
+  })
+
+  test('right-hand table of contents tracks and jumps to sections', async ({ page }) => {
+    await page.goto('/components/button/')
+    const toc = page.getByTestId('docs-toc')
+    await expect(toc).toBeVisible()
+    await toc.getByRole('link', { name: '代码演示' }).click()
+    await expect(page).toHaveURL(/#examples$/)
+    await expect(page.locator('#examples')).toBeVisible()
   })
 })
 
@@ -235,7 +402,7 @@ test('locale docs page renders the provider example and has no axe violations', 
 }, testInfo) => {
   test.skip(testInfo.project.name !== 'docs', 'docs project only')
   await page.goto('/components/locale/')
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Locale')
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('语言环境')
   const example = page.getByTestId('example-locale-basic')
   await expect(example.getByTestId('locale-example-value')).toHaveText('de-DE')
   const button = example.getByRole('button', { name: /Locale:/ })
@@ -251,13 +418,17 @@ test('locale docs page renders the provider example and has no axe violations', 
   const results = await new AxeBuilder({ page })
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
     .analyze()
-  expect(results.violations.map((violation) => violation.id)).toEqual([])
+  expect(
+    results.violations.map((violation) => ({
+      id: violation.id,
+      targets: violation.nodes.map((node) => node.target),
+    })),
+  ).toEqual([])
 })
-
 
 test('calendar docs page exposes the APG grid and has no axe violations', async ({ page }) => {
   await page.goto('/components/calendar/')
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Calendar')
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('日历')
   const example = page.getByTestId('example-calendar-basic')
   const grid = example.getByRole('grid')
   await expect(grid).toBeVisible()
@@ -274,5 +445,10 @@ test('calendar docs page exposes the APG grid and has no axe violations', async 
   const results = await new AxeBuilder({ page })
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
     .analyze()
-  expect(results.violations.map((violation) => violation.id)).toEqual([])
+  expect(
+    results.violations.map((violation) => ({
+      id: violation.id,
+      targets: violation.nodes.map((node) => node.target),
+    })),
+  ).toEqual([])
 })

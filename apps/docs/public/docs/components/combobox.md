@@ -1,12 +1,13 @@
 ---
 name: "Combobox"
+nameZh: "组合框"
 slug: "combobox"
 category: "forms"
 package: "@xui/react"
 importPath: "@xui/react/combobox"
 stability: "stable"
 since: "1.0.0-rc.0"
-summary: "Filterable single-select input with separate query and value state."
+summary: "可过滤的单选输入框，查询状态与选中值分离。"
 parts:
   - name: "Combobox.Root"
     props: "ComboboxRootProps"
@@ -70,109 +71,109 @@ Server-safe: import the namespace from `@xui/react` or the part from `@xui/react
 
 ### `Combobox.Root`
 
-Props type: `ComboboxRootProps`. Renders `<div>`.
+属性类型：`ComboboxRootProps`。渲染为 `<div>`。
 
-| Prop | Type | Optional | Default |
+| 参数 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| `disabled` | `boolean` | yes | — |
-| `value` | `string` | yes | — |
-| `defaultValue` | `string` | yes | — |
-| `onValueChange` | `((value: string) => void)` | yes | — |
-| `inputValue` | `string` | yes | — |
-| `defaultInputValue` | `string` | yes | — |
-| `onInputValueChange` | `((value: string) => void)` | yes | — |
-| `open` | `boolean` | yes | — |
-| `defaultOpen` | `boolean` | yes | — |
-| `onOpenChange` | `((open: boolean) => void)` | yes | — |
-| `name` | `string` | yes | — |
-| `form` | `string` | yes | — |
-| `children` | `ReactNode` | yes | — |
+| `disabled` | 禁用控件并阻止交互。 | `boolean` | — |
+| `value` | 当前值。 | `string` | — |
+| `defaultValue` | 非受控用法下的初始值。 | `string` | — |
+| `onValueChange` | 选中值变化时返回下一个值。 | `((value: string) => void)` | — |
+| `inputValue` | 受控的查询文本。 | `string` | — |
+| `defaultInputValue` | 非受控用法下的初始查询文本。 | `string` | — |
+| `onInputValueChange` | 查询文本变化时返回下一个值。 | `((value: string) => void)` | — |
+| `open` | 受控的展开状态。 | `boolean` | — |
+| `defaultOpen` | 非受控用法下的初始展开状态。 | `boolean` | — |
+| `onOpenChange` | 展开状态变化时返回下一个状态。 | `((open: boolean) => void)` | — |
+| `name` | 随表单提交的字段名。 | `string` | — |
+| `form` | 拥有当前控件的表单 id。 | `string` | — |
+| `children` | 组件内部渲染的子内容。 | `ReactNode` | — |
 
 ### `Combobox.Input`
 
-Props type: `ComboboxInputProps`. Renders `<input>`.
+属性类型：`ComboboxInputProps`。渲染为 `<input>`。
 
-No component-specific props. It accepts the native props listed below.
+没有组件专属属性，只接受下方列出的原生属性。
 
-#### Native `<input>` props
+#### 原生 `<input>` 属性
 
-| Prop | Notes |
+| 参数 | 说明 |
 | --- | --- |
-| `value` | Current value. Pair with `onChange` (or the component controlled prop). |
-| `defaultValue` | Initial value for uncontrolled usage. |
-| `onChange` | Native change handler. |
-| `onBlur` | Native blur handler. |
-| `onFocus` | Native focus handler. |
-| `name` | Form field name. |
-| `placeholder` | Placeholder text. |
-| `type` | Native input type. |
-| `disabled` | Disables the control. |
-| `readOnly` | Makes the value read-only. |
-| `required` | Native required flag; participates in browser form validation. |
-| `autoComplete` | Autofill hint. |
-| `inputMode` | Virtual-keyboard hint. |
-| `pattern` | Native validation pattern. |
-| `min` | Minimum value. |
-| `max` | Maximum value. |
-| `step` | Numeric step. |
-| `title` | Native tooltip text. |
-| `form` | Associated form id. |
+| `value` | 当前值。受控时配合 `onChange` 或组件的受控属性使用。 |
+| `defaultValue` | 非受控用法下的初始值。 |
+| `onChange` | 原生 change 事件处理器。 |
+| `onBlur` | 原生 blur 事件处理器。 |
+| `onFocus` | 原生 focus 事件处理器。 |
+| `name` | 表单字段名。 |
+| `placeholder` | 占位提示文本。 |
+| `type` | 原生输入类型。 |
+| `disabled` | 禁用控件。 |
+| `readOnly` | 让值保持只读。 |
+| `required` | 原生必填标记，参与浏览器表单校验。 |
+| `autoComplete` | 自动填充提示。 |
+| `inputMode` | 虚拟键盘类型提示。 |
+| `pattern` | 原生校验正则。 |
+| `min` | 最小值。 |
+| `max` | 最大值。 |
+| `step` | 数值步长。 |
+| `title` | 原生提示文本。 |
+| `form` | 关联的表单 id。 |
 
 ### `Combobox.Content`
 
-Props type: `ComboboxContentProps`. Renders `<div>`.
+属性类型：`ComboboxContentProps`。渲染为 `<div>`。
 
-No component-specific props. It accepts the native props listed below.
+没有组件专属属性，只接受下方列出的原生属性。
 
-#### Native `<div>` props
+#### 原生 `<div>` 属性
 
-| Prop | Notes |
+| 参数 | 说明 |
 | --- | --- |
-| `id` | Element id. |
-| `className` | Additional class names. |
-| `style` | Inline styles. |
-| `role` | ARIA role. |
-| `onClick` | Click handler. |
-| `children` | Element children. |
+| `id` | 元素 id。 |
+| `className` | 追加的类名。 |
+| `style` | 内联样式。 |
+| `role` | ARIA 角色。 |
+| `onClick` | 点击事件处理器。 |
+| `children` | 元素子内容。 |
 
 ### `Combobox.Item`
 
-Props type: `ComboboxItemProps`. Renders `<div>`.
+属性类型：`ComboboxItemProps`。渲染为 `<div>`。
 
-| Prop | Type | Optional | Default |
+| 参数 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| `value` | `string` | no | — |
+| `value` | 当前值。 | `string` | — |
 
-Also accepts native `<div>` props: `id`, `className`, `style`, `role`, `onClick`, `children`.
+同时接受原生 `<div>` 属性：`id`、`className`、`style`、`role`、`onClick`、`children`。
 
 ## Accessibility
 
 Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
 
-**Keyboard**
+**键盘**
 
-- Arrow keys move through filtered options; Enter selects.
+- **Arrow keys move through filtered options; Enter selects.**：待补充。
 
-**Notes**
+**语义说明**
 
-- Combobox separates selected value, input text, and open state. Async fetching is application-owned.
+- 待补充。
 
 ## Theming
 
 Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
 
-**Classes**
+**类名**
 
 - `.xui-combobox-content`
 - `.xui-combobox-input`
 - `.xui-combobox-item`
 
-**Data attributes**
+**数据属性**
 
 - `data-disabled`
 - `data-invalid`
 
-**CSS variables**
+**CSS 变量**
 
 - `--combobox-bg`
 - `--combobox-border`
@@ -181,9 +182,9 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 
 ## Examples
 
-### `basic`
+### basic
 
-Published source: [`docs/examples/combobox/basic.tsx`](../examples/combobox/basic.tsx).
+已发布源码：[`docs/examples/combobox/basic.tsx`](../examples/combobox/basic.tsx)。
 
 ```tsx
 import { Combobox } from '@xui/react'
@@ -204,9 +205,9 @@ export default function ComboboxBasic() {
 }
 ```
 
-### `controlled`
+### controlled
 
-Published source: [`docs/examples/combobox/controlled.tsx`](../examples/combobox/controlled.tsx).
+已发布源码：[`docs/examples/combobox/controlled.tsx`](../examples/combobox/controlled.tsx)。
 
 ```tsx
 import { useState } from 'react'
@@ -243,7 +244,7 @@ export default function ComboboxControlled() {
 
 Related components are listed on the component page.
 
-- [Field](./field.md) — Composes a label, control, description, and error with shared ids and ARIA.
-- [Input](./input.md) — Native text input with the XUI control surface.
-- [InputGroup](./input-group.md) — Adds prefixes, suffixes, addons, and actions around an input.
-- [Textarea](./textarea.md) — Native multi-line text control.
+- [表单域](./field.md) — 组合标签、控件、描述和错误信息，并共享 id 与 ARIA 属性。
+- [输入框](./input.md) — 采用 XUI 控件外观的原生文本输入框。
+- [输入框组](./input-group.md) — 在输入框周围添加前缀、后缀、附加项和操作。
+- [多行文本框](./textarea.md) — 采用 XUI 控件外观的原生多行文本输入控件。

@@ -1,12 +1,13 @@
 ---
 name: "VisuallyHidden"
+nameZh: "视觉隐藏"
 slug: "visually-hidden"
 category: "utility"
 package: "@xui/react"
 importPath: "@xui/react/visually-hidden"
 stability: "stable"
 since: "1.0.0-rc.0"
-summary: "Hides content visually while keeping it available to assistive technology."
+summary: "在视觉上隐藏内容，同时保持辅助技术可访问。"
 parts:
   - name: "VisuallyHidden"
     props: "VisuallyHiddenProps"

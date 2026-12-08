@@ -1,0 +1,213 @@
+---
+name: "Alert"
+slug: "alert"
+category: "feedback"
+package: "@xui/react"
+importPath: "@xui/react/alert"
+stability: "stable"
+since: "1.0.0-rc.0"
+summary: "Inline status message with five tones and an optional action."
+parts:
+  - name: "Alert.Root"
+    props: "AlertRootProps"
+    element: "div"
+  - name: "Alert.Title"
+    props: "AlertTitleProps"
+    element: "p"
+  - name: "Alert.Description"
+    props: "AlertDescriptionProps"
+    element: "p"
+  - name: "Alert.Action"
+    props: "AlertActionProps"
+    element: "div"
+examples:
+  - id: "basic"
+  - id: "tones"
+propDefaults: 
+  tone: "neutral"
+a11y:
+  keyboard:
+    - "An action inside Alert is a normal focusable control."
+  notes:
+    - "Alert is inline content; use Toast for transient notifications."
+theming:
+  classes:
+    - ".xui-alert"
+    - ".xui-alert-action"
+    - ".xui-alert-description"
+    - ".xui-alert-title"
+  dataAttributes:
+    - "data-tone"
+  cssVariables:
+    - "--alert-bg"
+    - "--alert-border"
+    - "--alert-dialog-bg"
+    - "--alert-dialog-border"
+related:
+  - "toast"
+  - "progress"
+  - "spinner"
+  - "skeleton"
+---
+
+## Overview
+
+Alert keeps a status message in the page flow. Tones are neutral, info, success, warning, and danger.
+
+## Usage
+
+```tsx
+import { Alert } from '@xui/react'
+
+<Alert.Root tone="warning">
+  <Alert.Title>Session expiring</Alert.Title>
+  <Alert.Description>Your session ends in five minutes.</Alert.Description>
+</Alert.Root>
+```
+
+Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/alert`. Only components that own browser state need a client boundary.
+
+## Props
+
+### `Alert.Root`
+
+Props type: `AlertRootProps`. Renders `<div>`.
+
+| Prop | Description | Type | Default |
+| --- | --- | --- | --- |
+| `tone` | Semantic color tone. | `'neutral' \| 'info' \| 'success' \| 'warning' \| 'danger'` | `neutral` |
+
+Also accepts native `<div>` props: `id`, `className`, `style`, `role`, `onClick`, `children`.
+
+### `Alert.Title`
+
+Props type: `AlertTitleProps`. Renders `<p>`.
+
+No component-specific props. It accepts the native props listed below.
+
+#### Native `<p>` props
+
+| Prop | Notes |
+| --- | --- |
+| `id` | Element id. |
+| `className` | Additional class names. |
+| `children` | Element children. |
+
+### `Alert.Description`
+
+Props type: `AlertDescriptionProps`. Renders `<p>`.
+
+No component-specific props. It accepts the native props listed below.
+
+#### Native `<p>` props
+
+| Prop | Notes |
+| --- | --- |
+| `id` | Element id. |
+| `className` | Additional class names. |
+| `children` | Element children. |
+
+### `Alert.Action`
+
+Props type: `AlertActionProps`. Renders `<div>`.
+
+No component-specific props. It accepts the native props listed below.
+
+#### Native `<div>` props
+
+| Prop | Notes |
+| --- | --- |
+| `id` | Element id. |
+| `className` | Additional class names. |
+| `style` | Inline styles. |
+| `role` | ARIA role. |
+| `onClick` | Click handler. |
+| `children` | Element children. |
+
+## Accessibility
+
+Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
+
+**Keyboard**
+
+- **An action inside Alert is a normal focusable control.**: An action inside Alert is a normal focusable control.
+
+**Notes**
+
+- Alert is inline content; use Toast for transient notifications.
+
+## Theming
+
+Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
+
+**Classes**
+
+- `.xui-alert`
+- `.xui-alert-action`
+- `.xui-alert-description`
+- `.xui-alert-title`
+
+**Data attributes**
+
+- `data-tone`
+
+**CSS variables**
+
+- `--alert-bg`
+- `--alert-border`
+- `--alert-dialog-bg`
+- `--alert-dialog-border`
+
+## Examples
+
+### basic
+
+Published source: [`docs/examples/alert/basic.tsx`](../examples/alert/basic.tsx).
+
+```tsx
+import { Alert, Button } from '@xui/react'
+
+export default function AlertBasic() {
+  return (
+    <div data-testid="example-alert-basic">
+      <Alert.Root tone="warning">
+        <Alert.Title>Session expiring</Alert.Title>
+        <Alert.Description>Your session ends in five minutes.</Alert.Description>
+        <Alert.Action>
+          <Button size="sm">Stay signed in</Button>
+        </Alert.Action>
+      </Alert.Root>
+    </div>
+  )
+}
+```
+
+### tones
+
+Published source: [`docs/examples/alert/tones.tsx`](../examples/alert/tones.tsx).
+
+```tsx
+import { Alert } from '@xui/react'
+
+export default function AlertTones() {
+  return (
+    <div data-testid="example-alert-tones" style={{ display: 'grid', gap: 8 }}>
+      {(['neutral', 'info', 'success', 'warning', 'danger'] as const).map((tone) => (
+        <Alert.Root key={tone} tone={tone}>
+          <Alert.Title>{tone}</Alert.Title>
+          <Alert.Description>The {tone} tone.</Alert.Description>
+        </Alert.Root>
+      ))}
+    </div>
+  )
+}
+```
+
+## Related
+
+Related components are listed on the component page.
+
+- [Progress](../progress.md) — Determinate or indeterminate progress indicator.
+- [Skeleton](../skeleton.md) — Placeholder shape for content that is still loading.
+- [Spinner](../spinner.md) — Compact loading indicator with an accessible label.
+- [Toast](../toast.md) — Transient notification queue owned by Toast.Provider.

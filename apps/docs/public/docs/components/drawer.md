@@ -1,75 +1,109 @@
 ---
-name: "Drawer"
-slug: "drawer"
-category: "overlay"
+name: Drawer
+nameZh: 抽屉
+slug: drawer
+category: overlay
 package: "@xui/react"
 importPath: "@xui/react/drawer"
-stability: "stable"
-since: "1.0.0-rc.0"
-summary: "Edge-anchored modal panel that slides in from any side."
+stability: stable
+since: 1.0.0-rc.0
+summary: 从任意边缘滑入的贴边模态面板。
 parts:
-  - name: "Drawer.Root"
-    props: "DrawerRootProps"
-    element: "div"
-  - name: "Drawer.Trigger"
-    props: "DrawerTriggerProps"
-    element: "button"
-  - name: "Drawer.Content"
-    props: "DrawerContentProps"
-    element: "div"
-  - name: "Drawer.Header"
-    props: "DrawerHeaderProps"
-    element: "div"
-  - name: "Drawer.Body"
-    props: "DrawerBodyProps"
-    element: "div"
-  - name: "Drawer.Footer"
-    props: "DrawerFooterProps"
-    element: "div"
-  - name: "Drawer.Title"
-    props: "DrawerTitleProps"
-    element: "h2"
-  - name: "Drawer.Description"
-    props: "DrawerDescriptionProps"
-    element: "p"
-  - name: "Drawer.Close"
-    props: "DrawerCloseProps"
-    element: "button"
+  - name: Drawer.Root
+    props: DrawerRootProps
+    element: div
+  - name: Drawer.Trigger
+    props: DrawerTriggerProps
+    element: button
+  - name: Drawer.Content
+    props: DrawerContentProps
+    element: div
+  - name: Drawer.Header
+    props: DrawerHeaderProps
+    element: div
+  - name: Drawer.Body
+    props: DrawerBodyProps
+    element: div
+  - name: Drawer.Footer
+    props: DrawerFooterProps
+    element: div
+  - name: Drawer.Title
+    props: DrawerTitleProps
+    element: h2
+  - name: Drawer.Description
+    props: DrawerDescriptionProps
+    element: p
+  - name: Drawer.Close
+    props: DrawerCloseProps
+    element: button
 examples:
-  - id: "basic"
-  - id: "form-combobox"
+  - id: basic
+    title: 基础用法
+    description: 从右侧打开详情面板，并保留页面上下文。
+  - id: form-combobox
+    title: 表单与组合框
+    description: 在抽屉中组合 Field 与 Combobox，演示浮层在模态内的行为。
 propDefaults: {}
 a11y:
   keyboard:
-    - "Escape dismisses; focus is trapped while open."
+    - keys: Escape
+      descriptionZh: 关闭抽屉并把焦点还给触发器。
+    - keys: Tab / Shift+Tab
+      descriptionZh: 在抽屉内部循环移动焦点。
   notes:
-    - "Drawer is modal and owns the edge position through side."
+    - 必须提供 Title；关闭后焦点回到触发器。
 theming:
   classes:
-    - ".xui-drawer-body"
-    - ".xui-drawer-close"
-    - ".xui-drawer-content"
-    - ".xui-drawer-description"
-    - ".xui-drawer-footer"
-    - ".xui-drawer-header"
-    - ".xui-drawer-overlay"
-    - ".xui-drawer-title"
+    - .xui-drawer-body
+    - .xui-drawer-close
+    - .xui-drawer-content
+    - .xui-drawer-description
+    - .xui-drawer-footer
+    - .xui-drawer-header
+    - .xui-drawer-overlay
+    - .xui-drawer-title
   dataAttributes: []
   cssVariables:
-    - "--drawer-bg"
-    - "--drawer-border"
+    - --drawer-bg
+    - --drawer-border
 related:
-  - "popover"
-  - "dialog"
-  - "tooltip"
-  - "dropdown-menu"
+  - popover
+  - dialog
+  - tooltip
+  - dropdown-menu
+contentLocale: zh-CN
+whenToUse:
+  - 需要从侧边展示详情、筛选或表单，同时保留背景上下文时使用。
+  - 内容较长、需要独立滚动区域时使用。
+  - 桌面端需要比 Dialog 更宽的编辑面板时使用。
+notes:
+  - 需要用户必须处理完才能继续的短确认用 Dialog；破坏性确认用 AlertDialog。
+  - 必须提供 Title；从任意方向打开时都要保证关闭按钮或 Escape 可达。
+  - 抽屉内的表单提交后是否关闭由应用决定；组件不替应用保存草稿。
+  - 不要把 Drawer 当作永久侧栏；常驻布局用 Panel 或 Resizable。
+keywords:
+  - 抽屉
+  - 侧边栏
+  - 面板
+  - drawer
+  - sheet
+  - side panel
+propsZh:
+  open: 受控的打开状态。
+  defaultOpen: 非受控用法下的初始打开状态。
+  onOpenChange: 打开状态变化时返回下一个状态。
+  side: 抽屉从哪一侧滑入。
+  onDismiss: 请求关闭时调用，通常由 Escape 或关闭操作触发。
+  render: 用指定元素渲染触发器或关闭按钮。
 ---
 
 ## Overview
 
-Drawer is a modal panel anchored to an edge. Use it for filters or details that should keep the page context.
+Drawer 是锚定在屏幕边缘的模态面板。它适合筛选、详情或表单，让用户在处理内容时仍能看到页面上下文。
 
 ## Usage
+
+从右侧打开抽屉，保留页面上下文。
 
 ```tsx
 import { Drawer } from '@xui/react'
@@ -80,159 +114,160 @@ import { Drawer } from '@xui/react'
 </Drawer.Root>
 ```
 
-Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/drawer`. Only components that own browser state need a client boundary.
+Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/drawer` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
 ## Props
 
 ### `Drawer.Root`
 
-Props type: `DrawerRootProps`. Renders `<div>`.
+属性类型：`DrawerRootProps`。渲染为 `<div>`。
 
-| Prop | Type | Optional | Default |
+| 参数 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| `open` | `boolean` | yes | — |
-| `defaultOpen` | `boolean` | yes | — |
-| `onOpenChange` | `((open: boolean) => void)` | yes | — |
-| `children` | `ReactNode` | yes | — |
+| `open` | 受控的打开状态。 | `boolean` | — |
+| `defaultOpen` | 非受控用法下的初始打开状态。 | `boolean` | — |
+| `onOpenChange` | 打开状态变化时返回下一个状态。 | `((open: boolean) => void)` | — |
+| `children` | 组件内部渲染的子内容。 | `ReactNode` | — |
 
 ### `Drawer.Trigger`
 
-Props type: `DrawerTriggerProps`. Renders `<button>`.
+属性类型：`DrawerTriggerProps`。渲染为 `<button>`。
 
-| Prop | Type | Optional | Default |
+| 参数 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| `render` | `ReactElement<Record<string, unknown>>` | yes | — |
+| `render` | 用指定元素渲染触发器或关闭按钮。 | `ReactElement<Record<string, unknown>>` | — |
 
-Also accepts native `<button>` props: `type`, `name`, `value`, `disabled`, `form`, `onClick`, `onFocus`, `onBlur`, `className`, `children`.
+同时接受原生 `<button>` 属性：`type`、`name`、`value`、`disabled`、`form`、`onClick`、`onFocus`、`onBlur`、`className`、`children`。
 
 ### `Drawer.Content`
 
-Props type: `DrawerContentProps`. Renders `<div>`.
+属性类型：`DrawerContentProps`。渲染为 `<div>`。
 
-| Prop | Type | Optional | Default |
+| 参数 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| `side` | `'top' \| 'right' \| 'bottom' \| 'left'` | yes | — |
-| `onDismiss` | `((reason: DrawerDismissReason) => void)` | yes | — |
+| `side` | 抽屉从哪一侧滑入。 | `'top' \| 'right' \| 'bottom' \| 'left'` | — |
+| `onDismiss` | 请求关闭时调用，通常由 Escape 或关闭操作触发。 | `((reason: DrawerDismissReason) => void)` | — |
 
-Also accepts native `<div>` props: `id`, `className`, `style`, `role`, `onClick`, `children`.
+同时接受原生 `<div>` 属性：`id`、`className`、`style`、`role`、`onClick`、`children`。
 
 ### `Drawer.Header`
 
-Props type: `DrawerHeaderProps`. Renders `<div>`.
+属性类型：`DrawerHeaderProps`。渲染为 `<div>`。
 
-No component-specific props. It accepts the native props listed below.
+没有组件专属属性，只接受下方列出的原生属性。
 
-#### Native `<div>` props
+#### 原生 `<div>` 属性
 
-| Prop | Notes |
+| 参数 | 说明 |
 | --- | --- |
-| `id` | Element id. |
-| `className` | Additional class names. |
-| `style` | Inline styles. |
-| `role` | ARIA role. |
-| `onClick` | Click handler. |
-| `children` | Element children. |
+| `id` | 元素 id。 |
+| `className` | 追加的类名。 |
+| `style` | 内联样式。 |
+| `role` | ARIA 角色。 |
+| `onClick` | 点击事件处理器。 |
+| `children` | 元素子内容。 |
 
 ### `Drawer.Body`
 
-Props type: `DrawerBodyProps`. Renders `<div>`.
+属性类型：`DrawerBodyProps`。渲染为 `<div>`。
 
-No component-specific props. It accepts the native props listed below.
+没有组件专属属性，只接受下方列出的原生属性。
 
-#### Native `<div>` props
+#### 原生 `<div>` 属性
 
-| Prop | Notes |
+| 参数 | 说明 |
 | --- | --- |
-| `id` | Element id. |
-| `className` | Additional class names. |
-| `style` | Inline styles. |
-| `role` | ARIA role. |
-| `onClick` | Click handler. |
-| `children` | Element children. |
+| `id` | 元素 id。 |
+| `className` | 追加的类名。 |
+| `style` | 内联样式。 |
+| `role` | ARIA 角色。 |
+| `onClick` | 点击事件处理器。 |
+| `children` | 元素子内容。 |
 
 ### `Drawer.Footer`
 
-Props type: `DrawerFooterProps`. Renders `<div>`.
+属性类型：`DrawerFooterProps`。渲染为 `<div>`。
 
-No component-specific props. It accepts the native props listed below.
+没有组件专属属性，只接受下方列出的原生属性。
 
-#### Native `<div>` props
+#### 原生 `<div>` 属性
 
-| Prop | Notes |
+| 参数 | 说明 |
 | --- | --- |
-| `id` | Element id. |
-| `className` | Additional class names. |
-| `style` | Inline styles. |
-| `role` | ARIA role. |
-| `onClick` | Click handler. |
-| `children` | Element children. |
+| `id` | 元素 id。 |
+| `className` | 追加的类名。 |
+| `style` | 内联样式。 |
+| `role` | ARIA 角色。 |
+| `onClick` | 点击事件处理器。 |
+| `children` | 元素子内容。 |
 
 ### `Drawer.Title`
 
-Props type: `DrawerTitleProps`. Renders `<h2>`.
+属性类型：`DrawerTitleProps`。渲染为 `<h2>`。
 
-No component-specific props. It accepts the native props listed below.
+没有组件专属属性，只接受下方列出的原生属性。
 
-#### Native `<h2>` props
+#### 原生 `<h2>` 属性
 
-| Prop | Notes |
+| 参数 | 说明 |
 | --- | --- |
-| `id` | Element id. |
-| `className` | Additional class names. |
-| `children` | Element children. |
+| `id` | 元素 id。 |
+| `className` | 追加的类名。 |
+| `children` | 元素子内容。 |
 
 ### `Drawer.Description`
 
-Props type: `DrawerDescriptionProps`. Renders `<p>`.
+属性类型：`DrawerDescriptionProps`。渲染为 `<p>`。
 
-No component-specific props. It accepts the native props listed below.
+没有组件专属属性，只接受下方列出的原生属性。
 
-#### Native `<p>` props
+#### 原生 `<p>` 属性
 
-| Prop | Notes |
+| 参数 | 说明 |
 | --- | --- |
-| `id` | Element id. |
-| `className` | Additional class names. |
-| `children` | Element children. |
+| `id` | 元素 id。 |
+| `className` | 追加的类名。 |
+| `children` | 元素子内容。 |
 
 ### `Drawer.Close`
 
-Props type: `DrawerCloseProps`. Renders `<button>`.
+属性类型：`DrawerCloseProps`。渲染为 `<button>`。
 
-No component-specific props. It accepts the native props listed below.
+没有组件专属属性，只接受下方列出的原生属性。
 
-#### Native `<button>` props
+#### 原生 `<button>` 属性
 
-| Prop | Notes |
+| 参数 | 说明 |
 | --- | --- |
-| `type` | Native input type. |
-| `name` | Form field name. |
-| `value` | Current value. Pair with `onChange` (or the component controlled prop). |
-| `disabled` | Disables the control. |
-| `form` | Associated form id. |
-| `onClick` | Click handler. |
-| `onFocus` | Native focus handler. |
-| `onBlur` | Native blur handler. |
-| `className` | Additional class names. |
-| `children` | Element children. |
+| `type` | 原生输入类型。 |
+| `name` | 表单字段名。 |
+| `value` | 当前值。受控时配合 `onChange` 或组件的受控属性使用。 |
+| `disabled` | 禁用控件。 |
+| `form` | 关联的表单 id。 |
+| `onClick` | 点击事件处理器。 |
+| `onFocus` | 原生 focus 事件处理器。 |
+| `onBlur` | 原生 blur 事件处理器。 |
+| `className` | 追加的类名。 |
+| `children` | 元素子内容。 |
 
 ## Accessibility
 
 Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
 
-**Keyboard**
+**键盘**
 
-- Escape dismisses; focus is trapped while open.
+- **Escape**：关闭抽屉并把焦点还给触发器。
+- **Tab / Shift+Tab**：在抽屉内部循环移动焦点。
 
-**Notes**
+**语义说明**
 
-- Drawer is modal and owns the edge position through side.
+- 必须提供 Title；关闭后焦点回到触发器。
 
 ## Theming
 
 Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
 
-**Classes**
+**类名**
 
 - `.xui-drawer-body`
 - `.xui-drawer-close`
@@ -243,20 +278,22 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 - `.xui-drawer-overlay`
 - `.xui-drawer-title`
 
-**Data attributes**
+**数据属性**
 
 _None._
 
-**CSS variables**
+**CSS 变量**
 
 - `--drawer-bg`
 - `--drawer-border`
 
 ## Examples
 
-### `basic`
+### 基础用法
 
-Published source: [`docs/examples/drawer/basic.tsx`](../examples/drawer/basic.tsx).
+从右侧打开详情面板，并保留页面上下文。
+
+已发布源码：[`docs/examples/drawer/basic.tsx`](../examples/drawer/basic.tsx)。
 
 ```tsx
 import { Drawer } from '@xui/react'
@@ -282,9 +319,11 @@ export default function DrawerBasic() {
 }
 ```
 
-### `form-combobox`
+### 表单与组合框
 
-Published source: [`docs/examples/drawer/form-combobox.tsx`](../examples/drawer/form-combobox.tsx).
+在抽屉中组合 Field 与 Combobox，演示浮层在模态内的行为。
+
+已发布源码：[`docs/examples/drawer/form-combobox.tsx`](../examples/drawer/form-combobox.tsx)。
 
 ```tsx
 import { useState } from 'react'
@@ -336,7 +375,7 @@ export default function DrawerFormCombobox() {
 
 Related components are listed on the component page.
 
-- [Dialog](./dialog.md) — Modal dialog with a focus trap and required title semantics.
-- [DropdownMenu](./dropdown-menu.md) — Button-triggered menu with checkbox, radio, and nested submenus.
-- [Popover](./popover.md) — Non-modal floating surface anchored to a trigger.
-- [Tooltip](./tooltip.md) — Non-interactive floating hint shown on hover or focus.
+- [对话框](./dialog.md) — 带焦点陷阱和必需标题语义的模态对话框。
+- [下拉菜单](./dropdown-menu.md) — 由按钮触发的菜单，支持复选、单选和嵌套子菜单。
+- [气泡卡片](./popover.md) — 锚定在触发器上的非模态浮层。
+- [文字提示](./tooltip.md) — 在悬停或聚焦时显示的非交互式浮动提示。

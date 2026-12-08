@@ -1,12 +1,13 @@
 ---
 name: "DescriptionList"
+nameZh: "描述列表"
 slug: "description-list"
 category: "display"
 package: "@xui/react"
 importPath: "@xui/react/description-list"
 stability: "stable"
 since: "1.0.0-rc.0"
-summary: "Semantic term and description pairs."
+summary: "语义化的术语与描述配对列表。"
 parts:
   - name: "DescriptionList.Root"
     props: "DescriptionListRootProps"
@@ -61,78 +62,78 @@ Server-safe: import the namespace from `@xui/react` or the part from `@xui/react
 
 ### `DescriptionList.Root`
 
-Props type: `DescriptionListRootProps`. Renders `<dl>`.
+属性类型：`DescriptionListRootProps`。渲染为 `<dl>`。
 
-No component-specific props. It accepts the native props listed below.
+没有组件专属属性，只接受下方列出的原生属性。
 
-#### Native `<dl>` props
+#### 原生 `<dl>` 属性
 
-| Prop | Notes |
+| 参数 | 说明 |
 | --- | --- |
-| `className` | Additional class names. |
-| `children` | Element children. |
+| `className` | 追加的类名。 |
+| `children` | 元素子内容。 |
 
 ### `DescriptionList.Term`
 
-Props type: `DescriptionListTermProps`. Renders `<dt>`.
+属性类型：`DescriptionListTermProps`。渲染为 `<dt>`。
 
-No component-specific props. It accepts the native props listed below.
+没有组件专属属性，只接受下方列出的原生属性。
 
-#### Native `<dt>` props
+#### 原生 `<dt>` 属性
 
-| Prop | Notes |
+| 参数 | 说明 |
 | --- | --- |
-| `className` | Additional class names. |
-| `children` | Element children. |
+| `className` | 追加的类名。 |
+| `children` | 元素子内容。 |
 
 ### `DescriptionList.Description`
 
-Props type: `DescriptionListDescriptionProps`. Renders `<dd>`.
+属性类型：`DescriptionListDescriptionProps`。渲染为 `<dd>`。
 
-No component-specific props. It accepts the native props listed below.
+没有组件专属属性，只接受下方列出的原生属性。
 
-#### Native `<dd>` props
+#### 原生 `<dd>` 属性
 
-| Prop | Notes |
+| 参数 | 说明 |
 | --- | --- |
-| `className` | Additional class names. |
-| `children` | Element children. |
+| `className` | 追加的类名。 |
+| `children` | 元素子内容。 |
 
 ## Accessibility
 
 Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
 
-**Keyboard**
+**键盘**
 
-- DescriptionList is not focusable.
+- **DescriptionList is not focusable.**：待补充。
 
-**Notes**
+**语义说明**
 
-- Use it for read-only key/value summaries, not form inputs.
+- 待补充。
 
 ## Theming
 
 Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
 
-**Classes**
+**类名**
 
 - `.xui-description-list`
 - `.xui-description-list-description`
 - `.xui-description-list-term`
 
-**Data attributes**
+**数据属性**
 
 _None._
 
-**CSS variables**
+**CSS 变量**
 
 - `--description-list-term-fg`
 
 ## Examples
 
-### `basic`
+### basic
 
-Published source: [`docs/examples/description-list/basic.tsx`](../examples/description-list/basic.tsx).
+已发布源码：[`docs/examples/description-list/basic.tsx`](../examples/description-list/basic.tsx)。
 
 ```tsx
 import { DescriptionList } from '@xui/react'
@@ -155,7 +156,7 @@ export default function DescriptionListBasic() {
 
 Related components are listed on the component page.
 
-- [Avatar](./avatar.md) — User image with initials fallback, three sizes, and two shapes.
-- [Badge](./badge.md) — Compact status label with five tones.
-- [Card](./card.md) — Surface composition with header, title, description, content, and footer.
-- [Kbd](./kbd.md) — Keyboard key label with monospace styling.
+- [头像](./avatar.md) — 用户头像，支持首字母回退、三种尺寸和两种形状。
+- [徽标](./badge.md) — 紧凑的状态标签，支持五种语气。
+- [卡片](./card.md) — 由页眉、标题、描述、内容和页脚组成的表面容器。
+- [键盘按键](./kbd.md) — 使用等宽字体呈现的键盘按键标签。

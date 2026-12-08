@@ -1,12 +1,13 @@
 ---
 name: "Resizable"
+nameZh: "可调整布局"
 slug: "resizable"
 category: "desktop"
 package: "@xui/react"
 importPath: "@xui/react/resizable"
 stability: "stable"
 since: "1.0.0-rc.0"
-summary: "Split layout with explicit percentage or pixel panel sizes."
+summary: "使用明确百分比或像素面板尺寸的分栏布局。"
 parts:
   - name: "Resizable.Root"
     props: "ResizableRootProps"
@@ -64,81 +65,81 @@ Server-safe: import the namespace from `@xui/react` or the part from `@xui/react
 
 ### `Resizable.Root`
 
-Props type: `ResizableRootProps`. Renders `<div>`.
+属性类型：`ResizableRootProps`。渲染为 `<div>`。
 
-| Prop | Type | Optional | Default |
+| 参数 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| `orientation` | `ResizableOrientation` | yes | — |
-| `initialLayout` | `Readonly<Record<string, `${number}%`>>` | yes | — |
-| `onLayoutChange` | `((layout: ResizableLayout) => void)` | yes | — |
-| `onLayoutCommit` | `((layout: ResizableLayout, detail: { isUserInteraction: boolean; }) => void)` | yes | — |
-| `disabled` | `boolean` | yes | — |
+| `orientation` | 组件的布局方向。 | `ResizableOrientation` | — |
+| `initialLayout` | 非受控分栏布局的初始面板尺寸。 | `Readonly<Record<string, `${number}%`>>` | — |
+| `onLayoutChange` | 面板调整尺寸过程中持续调用。 | `((layout: ResizableLayout) => void)` | — |
+| `onLayoutCommit` | 一次调整尺寸交互结束时调用一次。 | `((layout: ResizableLayout, detail: { isUserInteraction: boolean; }) => void)` | — |
+| `disabled` | 禁用控件并阻止交互。 | `boolean` | — |
 
-Also accepts native `<div>` props: `id`, `className`, `style`, `role`, `onClick`, `children`.
+同时接受原生 `<div>` 属性：`id`、`className`、`style`、`role`、`onClick`、`children`。
 
 ### `Resizable.Panel`
 
-Props type: `ResizablePanelProps`. Renders `<div>`.
+属性类型：`ResizablePanelProps`。渲染为 `<div>`。
 
-| Prop | Type | Optional | Default |
+| 参数 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| `id` | `string` | no | — |
-| `initialSize` | ``${number}%` \| `${number}px` \| `${number}rem`` | yes | — |
-| `minimum` | ``${number}%` \| `${number}px` \| `${number}rem`` | yes | — |
-| `maximum` | ``${number}%` \| `${number}px` \| `${number}rem`` | yes | — |
-| `allowCollapse` | `boolean` | yes | — |
-| `collapsed` | ``${number}%` \| `${number}px` \| `${number}rem`` | yes | — |
-| `disabled` | `boolean` | yes | — |
+| `id` | 元素标识。 | `string` | — |
+| `initialSize` | 面板的初始尺寸。 | ``${number}%` \| `${number}px` \| `${number}rem`` | — |
+| `minimum` | 允许的最小值。 | ``${number}%` \| `${number}px` \| `${number}rem`` | — |
+| `maximum` | 允许的最大值。 | ``${number}%` \| `${number}px` \| `${number}rem`` | — |
+| `allowCollapse` | 是否允许再次点击已展开项，使所有面板都收起。 | `boolean` | — |
+| `collapsed` | 面板的受控折叠状态。 | ``${number}%` \| `${number}px` \| `${number}rem`` | — |
+| `disabled` | 禁用控件并阻止交互。 | `boolean` | — |
 
-Also accepts native `<div>` props: `id`, `className`, `style`, `role`, `onClick`, `children`.
+同时接受原生 `<div>` 属性：`id`、`className`、`style`、`role`、`onClick`、`children`。
 
 ### `Resizable.Handle`
 
-Props type: `ResizableHandleProps`. Renders `<div>`.
+属性类型：`ResizableHandleProps`。渲染为 `<div>`。
 
-| Prop | Type | Optional | Default |
+| 参数 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| `disabled` | `boolean` | yes | — |
+| `disabled` | 禁用控件并阻止交互。 | `boolean` | — |
 
-Also accepts native `<div>` props: `id`, `className`, `style`, `role`, `onClick`, `children`.
+同时接受原生 `<div>` 属性：`id`、`className`、`style`、`role`、`onClick`、`children`。
 
 ## Accessibility
 
 Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
 
-**Keyboard**
+**键盘**
 
-- Arrow keys resize a focused handle; Home and End move to the limit.
+- **Arrow keys resize a focused handle; Home and End move to the limit.**：待补充。
 
-**Notes**
+**语义说明**
 
-- Sizes accept explicit units only: %, px, or rem.
+- 待补充。
 
 ## Theming
 
 Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
 
-**Classes**
+**类名**
 
 - `.xui-resizable-handle`
 - `.xui-resizable-panel`
 - `.xui-resizable-root`
 
-**Data attributes**
+**数据属性**
 
 - `data-disabled`
 - `data-orientation`
 
-**CSS variables**
+**CSS 变量**
 
 - `--resizable-handle-active-bg`
 - `--resizable-handle-bg`
 
 ## Examples
 
-### `basic`
+### basic
 
-Published source: [`docs/examples/resizable/basic.tsx`](../examples/resizable/basic.tsx).
+已发布源码：[`docs/examples/resizable/basic.tsx`](../examples/resizable/basic.tsx)。
 
 ```tsx
 import { Resizable } from '@xui/react'
@@ -158,9 +159,9 @@ export default function ResizableBasic() {
 }
 ```
 
-### `nested`
+### nested
 
-Published source: [`docs/examples/resizable/nested.tsx`](../examples/resizable/nested.tsx).
+已发布源码：[`docs/examples/resizable/nested.tsx`](../examples/resizable/nested.tsx)。
 
 ```tsx
 import { Resizable } from '@xui/react'
@@ -192,5 +193,5 @@ export default function ResizableNested() {
 
 Related components are listed on the component page.
 
-- [Panel](./panel.md) — Dense surface with an optional header and a scrolling body.
-- [Toolbar](./toolbar.md) — Roving-focus toolbar for desktop action groups.
+- [面板](./panel.md) — 带可选页眉和可滚动主体的高密度表面容器。
+- [工具栏](./toolbar.md) — 用于桌面操作组的漫游焦点工具栏。

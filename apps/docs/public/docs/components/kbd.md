@@ -1,12 +1,13 @@
 ---
 name: "Kbd"
+nameZh: "键盘按键"
 slug: "kbd"
 category: "display"
 package: "@xui/react"
 importPath: "@xui/react/kbd"
 stability: "stable"
 since: "1.0.0-rc.0"
-summary: "Keyboard key label with monospace styling."
+summary: "使用等宽字体呈现的键盘按键标签。"
 parts:
   - name: "Kbd"
     props: "KbdProps"
@@ -51,51 +52,51 @@ Server-safe: import the namespace from `@xui/react` or the part from `@xui/react
 
 ### `Kbd`
 
-Props type: `KbdProps`. Renders `<kbd>`.
+属性类型：`KbdProps`。渲染为 `<kbd>`。
 
-No component-specific props. It accepts the native props listed below.
+没有组件专属属性，只接受下方列出的原生属性。
 
-#### Native `<kbd>` props
+#### 原生 `<kbd>` 属性
 
-| Prop | Notes |
+| 参数 | 说明 |
 | --- | --- |
-| `className` | Additional class names. |
-| `children` | Element children. |
+| `className` | 追加的类名。 |
+| `children` | 元素子内容。 |
 
 ## Accessibility
 
 Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
 
-**Keyboard**
+**键盘**
 
-- Kbd is not focusable.
+- **Kbd is not focusable.**：待补充。
 
-**Notes**
+**语义说明**
 
-- Kbd is explanatory text, not a shortcut handler.
+- 待补充。
 
 ## Theming
 
 Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
 
-**Classes**
+**类名**
 
 - `.xui-kbd`
 
-**Data attributes**
+**数据属性**
 
 _None._
 
-**CSS variables**
+**CSS 变量**
 
 - `--kbd-bg`
 - `--kbd-border`
 
 ## Examples
 
-### `basic`
+### basic
 
-Published source: [`docs/examples/kbd/basic.tsx`](../examples/kbd/basic.tsx).
+已发布源码：[`docs/examples/kbd/basic.tsx`](../examples/kbd/basic.tsx)。
 
 ```tsx
 import { Kbd } from '@xui/react'
@@ -113,7 +114,7 @@ export default function KbdBasic() {
 
 Related components are listed on the component page.
 
-- [Avatar](./avatar.md) — User image with initials fallback, three sizes, and two shapes.
-- [Badge](./badge.md) — Compact status label with five tones.
-- [Card](./card.md) — Surface composition with header, title, description, content, and footer.
-- [Separator](./separator.md) — Horizontal or vertical rule with optional decorative semantics.
+- [头像](./avatar.md) — 用户头像，支持首字母回退、三种尺寸和两种形状。
+- [徽标](./badge.md) — 紧凑的状态标签，支持五种语气。
+- [卡片](./card.md) — 由页眉、标题、描述、内容和页脚组成的表面容器。
+- [分割线](./separator.md) — 水平或垂直分隔线，可选择装饰性语义。

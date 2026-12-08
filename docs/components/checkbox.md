@@ -1,12 +1,13 @@
 ---
 name: "Checkbox"
+nameZh: "复选框"
 slug: "checkbox"
 category: "forms"
 package: "@xui/react"
 importPath: "@xui/react/checkbox"
 stability: "stable"
 since: "1.0.0-rc.0"
-summary: "Tri-state checkbox with boolean and indeterminate values."
+summary: "支持布尔值和不确定状态的三态复选框。"
 parts:
   - name: "Checkbox"
     props: "CheckboxProps"

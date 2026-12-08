@@ -1,78 +1,109 @@
 ---
-name: "AlertDialog"
-slug: "alert-dialog"
-category: "overlay"
+name: AlertDialog
+nameZh: 警告对话框
+slug: alert-dialog
+category: overlay
 package: "@xui/react"
 importPath: "@xui/react/alert-dialog"
-stability: "stable"
-since: "1.0.0-rc.0"
-summary: "Modal confirmation dialog for destructive or irreversible actions."
+stability: stable
+since: 1.0.0-rc.0
+summary: 用于破坏性或不可逆操作的模态确认对话框。
 parts:
-  - name: "AlertDialog.Root"
-    props: "AlertDialogRootProps"
-    element: "div"
-  - name: "AlertDialog.Trigger"
-    props: "AlertDialogTriggerProps"
-    element: "button"
-  - name: "AlertDialog.Content"
-    props: "AlertDialogContentProps"
-    element: "div"
-  - name: "AlertDialog.Header"
-    props: "AlertDialogHeaderProps"
-    element: "div"
-  - name: "AlertDialog.Body"
-    props: "AlertDialogBodyProps"
-    element: "div"
-  - name: "AlertDialog.Footer"
-    props: "AlertDialogFooterProps"
-    element: "div"
-  - name: "AlertDialog.Title"
-    props: "AlertDialogTitleProps"
-    element: "h2"
-  - name: "AlertDialog.Description"
-    props: "AlertDialogDescriptionProps"
-    element: "p"
-  - name: "AlertDialog.Action"
-    props: "AlertDialogActionProps"
-    element: "button"
-  - name: "AlertDialog.Cancel"
-    props: "AlertDialogCancelProps"
-    element: "button"
+  - name: AlertDialog.Root
+    props: AlertDialogRootProps
+    element: div
+  - name: AlertDialog.Trigger
+    props: AlertDialogTriggerProps
+    element: button
+  - name: AlertDialog.Content
+    props: AlertDialogContentProps
+    element: div
+  - name: AlertDialog.Header
+    props: AlertDialogHeaderProps
+    element: div
+  - name: AlertDialog.Body
+    props: AlertDialogBodyProps
+    element: div
+  - name: AlertDialog.Footer
+    props: AlertDialogFooterProps
+    element: div
+  - name: AlertDialog.Title
+    props: AlertDialogTitleProps
+    element: h2
+  - name: AlertDialog.Description
+    props: AlertDialogDescriptionProps
+    element: p
+  - name: AlertDialog.Action
+    props: AlertDialogActionProps
+    element: button
+  - name: AlertDialog.Cancel
+    props: AlertDialogCancelProps
+    element: button
 examples:
-  - id: "basic"
+  - id: basic
+    title: 基础用法
+    description: 删除操作前要求用户明确确认或取消。
 propDefaults: {}
 a11y:
   keyboard:
-    - "Escape cancels; focus is trapped and returns to the trigger."
+    - keys: Escape
+      descriptionZh: 取消并关闭确认框。
+    - keys: Tab / Shift+Tab
+      descriptionZh: 在确认和取消操作之间循环。
   notes:
-    - "AlertDialog requires an explicit Action and Cancel; it is only for confirmation."
+    - 标题和描述必须说明操作后果；焦点限制在确认框内。
 theming:
   classes:
-    - ".xui-alert-dialog-action"
-    - ".xui-alert-dialog-body"
-    - ".xui-alert-dialog-cancel"
-    - ".xui-alert-dialog-content"
-    - ".xui-alert-dialog-description"
-    - ".xui-alert-dialog-footer"
-    - ".xui-alert-dialog-header"
-    - ".xui-alert-dialog-overlay"
-    - ".xui-alert-dialog-title"
+    - .xui-alert-dialog-action
+    - .xui-alert-dialog-body
+    - .xui-alert-dialog-cancel
+    - .xui-alert-dialog-content
+    - .xui-alert-dialog-description
+    - .xui-alert-dialog-footer
+    - .xui-alert-dialog-header
+    - .xui-alert-dialog-overlay
+    - .xui-alert-dialog-title
   dataAttributes: []
   cssVariables:
-    - "--alert-dialog-bg"
-    - "--alert-dialog-border"
+    - --alert-dialog-bg
+    - --alert-dialog-border
 related:
-  - "popover"
-  - "dialog"
-  - "tooltip"
-  - "dropdown-menu"
+  - popover
+  - dialog
+  - tooltip
+  - dropdown-menu
+contentLocale: zh-CN
+whenToUse:
+  - 删除、覆盖、清空等不可逆操作需要二次确认时使用。
+  - 需要明确区分确认动作与取消动作，并阻止点击遮罩误关闭时使用。
+  - 需要把风险说明放在 Description 中、由读屏器一并播报时使用。
+notes:
+  - 普通信息展示或可撤销操作不要用 AlertDialog，避免打断用户。
+  - 必须提供 Title，并让 Action 的文案直接说明后果（如“删除记录”），不要只写“确定”。
+  - AlertDialog 不支持点击外部关闭；这是有意的防误触设计。
+  - 需要表单输入时用 Dialog 或 Drawer，确认框不适合承载复杂表单。
+keywords:
+  - 警告对话框
+  - 确认
+  - 删除
+  - alert dialog
+  - confirm
+  - destructive
+propsZh:
+  open: 受控的打开状态。
+  defaultOpen: 非受控用法下的初始打开状态。
+  onOpenChange: 打开状态变化时返回下一个状态。
+  onDismiss: 请求关闭时调用；确认框不允许点击外部关闭。
+  render: 用指定元素渲染触发器或操作按钮，例如路由链接或自定义按钮。
 ---
 
 ## Overview
 
-AlertDialog forces a confirm or cancel decision. Use it for irreversible actions, not for general editing.
+AlertDialog 强制用户在确认与取消之间做出选择。它用于删除、覆盖等不可逆操作，不用于普通编辑。
 
 ## Usage
+
+危险操作前用 AlertDialog 要求明确确认。Action 的文案应直接说明后果。
 
 ```tsx
 import { AlertDialog } from '@xui/react'
@@ -83,157 +114,158 @@ import { AlertDialog } from '@xui/react'
 </AlertDialog.Root>
 ```
 
-Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/alert-dialog`. Only components that own browser state need a client boundary.
+Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/alert-dialog` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
 ## Props
 
 ### `AlertDialog.Root`
 
-Props type: `AlertDialogRootProps`. Renders `<div>`.
+属性类型：`AlertDialogRootProps`。渲染为 `<div>`。
 
-| Prop | Type | Optional | Default |
+| 参数 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| `open` | `boolean` | yes | — |
-| `defaultOpen` | `boolean` | yes | — |
-| `onOpenChange` | `((open: boolean) => void)` | yes | — |
-| `children` | `ReactNode` | yes | — |
+| `open` | 受控的打开状态。 | `boolean` | — |
+| `defaultOpen` | 非受控用法下的初始打开状态。 | `boolean` | — |
+| `onOpenChange` | 打开状态变化时返回下一个状态。 | `((open: boolean) => void)` | — |
+| `children` | 组件内部渲染的子内容。 | `ReactNode` | — |
 
 ### `AlertDialog.Trigger`
 
-Props type: `AlertDialogTriggerProps`. Renders `<button>`.
+属性类型：`AlertDialogTriggerProps`。渲染为 `<button>`。
 
-| Prop | Type | Optional | Default |
+| 参数 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| `render` | `ReactElement<Record<string, unknown>>` | yes | — |
+| `render` | 用指定元素渲染触发器或操作按钮，例如路由链接或自定义按钮。 | `ReactElement<Record<string, unknown>>` | — |
 
-Also accepts native `<button>` props: `type`, `name`, `value`, `disabled`, `form`, `onClick`, `onFocus`, `onBlur`, `className`, `children`.
+同时接受原生 `<button>` 属性：`type`、`name`、`value`、`disabled`、`form`、`onClick`、`onFocus`、`onBlur`、`className`、`children`。
 
 ### `AlertDialog.Content`
 
-Props type: `AlertDialogContentProps`. Renders `<div>`.
+属性类型：`AlertDialogContentProps`。渲染为 `<div>`。
 
-| Prop | Type | Optional | Default |
+| 参数 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| `onDismiss` | `((reason: AlertDialogDismissReason) => void)` | yes | — |
+| `onDismiss` | 请求关闭时调用；确认框不允许点击外部关闭。 | `((reason: AlertDialogDismissReason) => void)` | — |
 
-Also accepts native `<div>` props: `id`, `className`, `style`, `role`, `onClick`, `children`.
+同时接受原生 `<div>` 属性：`id`、`className`、`style`、`role`、`onClick`、`children`。
 
 ### `AlertDialog.Header`
 
-Props type: `AlertDialogHeaderProps`. Renders `<div>`.
+属性类型：`AlertDialogHeaderProps`。渲染为 `<div>`。
 
-No component-specific props. It accepts the native props listed below.
+没有组件专属属性，只接受下方列出的原生属性。
 
-#### Native `<div>` props
+#### 原生 `<div>` 属性
 
-| Prop | Notes |
+| 参数 | 说明 |
 | --- | --- |
-| `id` | Element id. |
-| `className` | Additional class names. |
-| `style` | Inline styles. |
-| `role` | ARIA role. |
-| `onClick` | Click handler. |
-| `children` | Element children. |
+| `id` | 元素 id。 |
+| `className` | 追加的类名。 |
+| `style` | 内联样式。 |
+| `role` | ARIA 角色。 |
+| `onClick` | 点击事件处理器。 |
+| `children` | 元素子内容。 |
 
 ### `AlertDialog.Body`
 
-Props type: `AlertDialogBodyProps`. Renders `<div>`.
+属性类型：`AlertDialogBodyProps`。渲染为 `<div>`。
 
-No component-specific props. It accepts the native props listed below.
+没有组件专属属性，只接受下方列出的原生属性。
 
-#### Native `<div>` props
+#### 原生 `<div>` 属性
 
-| Prop | Notes |
+| 参数 | 说明 |
 | --- | --- |
-| `id` | Element id. |
-| `className` | Additional class names. |
-| `style` | Inline styles. |
-| `role` | ARIA role. |
-| `onClick` | Click handler. |
-| `children` | Element children. |
+| `id` | 元素 id。 |
+| `className` | 追加的类名。 |
+| `style` | 内联样式。 |
+| `role` | ARIA 角色。 |
+| `onClick` | 点击事件处理器。 |
+| `children` | 元素子内容。 |
 
 ### `AlertDialog.Footer`
 
-Props type: `AlertDialogFooterProps`. Renders `<div>`.
+属性类型：`AlertDialogFooterProps`。渲染为 `<div>`。
 
-No component-specific props. It accepts the native props listed below.
+没有组件专属属性，只接受下方列出的原生属性。
 
-#### Native `<div>` props
+#### 原生 `<div>` 属性
 
-| Prop | Notes |
+| 参数 | 说明 |
 | --- | --- |
-| `id` | Element id. |
-| `className` | Additional class names. |
-| `style` | Inline styles. |
-| `role` | ARIA role. |
-| `onClick` | Click handler. |
-| `children` | Element children. |
+| `id` | 元素 id。 |
+| `className` | 追加的类名。 |
+| `style` | 内联样式。 |
+| `role` | ARIA 角色。 |
+| `onClick` | 点击事件处理器。 |
+| `children` | 元素子内容。 |
 
 ### `AlertDialog.Title`
 
-Props type: `AlertDialogTitleProps`. Renders `<h2>`.
+属性类型：`AlertDialogTitleProps`。渲染为 `<h2>`。
 
-No component-specific props. It accepts the native props listed below.
+没有组件专属属性，只接受下方列出的原生属性。
 
-#### Native `<h2>` props
+#### 原生 `<h2>` 属性
 
-| Prop | Notes |
+| 参数 | 说明 |
 | --- | --- |
-| `id` | Element id. |
-| `className` | Additional class names. |
-| `children` | Element children. |
+| `id` | 元素 id。 |
+| `className` | 追加的类名。 |
+| `children` | 元素子内容。 |
 
 ### `AlertDialog.Description`
 
-Props type: `AlertDialogDescriptionProps`. Renders `<p>`.
+属性类型：`AlertDialogDescriptionProps`。渲染为 `<p>`。
 
-No component-specific props. It accepts the native props listed below.
+没有组件专属属性，只接受下方列出的原生属性。
 
-#### Native `<p>` props
+#### 原生 `<p>` 属性
 
-| Prop | Notes |
+| 参数 | 说明 |
 | --- | --- |
-| `id` | Element id. |
-| `className` | Additional class names. |
-| `children` | Element children. |
+| `id` | 元素 id。 |
+| `className` | 追加的类名。 |
+| `children` | 元素子内容。 |
 
 ### `AlertDialog.Action`
 
-Props type: `AlertDialogActionProps`. Renders `<button>`.
+属性类型：`AlertDialogActionProps`。渲染为 `<button>`。
 
-| Prop | Type | Optional | Default |
+| 参数 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| `render` | `ReactElement<Record<string, unknown>>` | yes | — |
+| `render` | 用指定元素渲染触发器或操作按钮，例如路由链接或自定义按钮。 | `ReactElement<Record<string, unknown>>` | — |
 
-Also accepts native `<button>` props: `type`, `name`, `value`, `disabled`, `form`, `onClick`, `onFocus`, `onBlur`, `className`, `children`.
+同时接受原生 `<button>` 属性：`type`、`name`、`value`、`disabled`、`form`、`onClick`、`onFocus`、`onBlur`、`className`、`children`。
 
 ### `AlertDialog.Cancel`
 
-Props type: `AlertDialogCancelProps`. Renders `<button>`.
+属性类型：`AlertDialogCancelProps`。渲染为 `<button>`。
 
-| Prop | Type | Optional | Default |
+| 参数 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| `render` | `ReactElement<Record<string, unknown>>` | yes | — |
+| `render` | 用指定元素渲染触发器或操作按钮，例如路由链接或自定义按钮。 | `ReactElement<Record<string, unknown>>` | — |
 
-Also accepts native `<button>` props: `type`, `name`, `value`, `disabled`, `form`, `onClick`, `onFocus`, `onBlur`, `className`, `children`.
+同时接受原生 `<button>` 属性：`type`、`name`、`value`、`disabled`、`form`、`onClick`、`onFocus`、`onBlur`、`className`、`children`。
 
 ## Accessibility
 
 Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
 
-**Keyboard**
+**键盘**
 
-- Escape cancels; focus is trapped and returns to the trigger.
+- **Escape**：取消并关闭确认框。
+- **Tab / Shift+Tab**：在确认和取消操作之间循环。
 
-**Notes**
+**语义说明**
 
-- AlertDialog requires an explicit Action and Cancel; it is only for confirmation.
+- 标题和描述必须说明操作后果；焦点限制在确认框内。
 
 ## Theming
 
 Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
 
-**Classes**
+**类名**
 
 - `.xui-alert-dialog-action`
 - `.xui-alert-dialog-body`
@@ -245,20 +277,22 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 - `.xui-alert-dialog-overlay`
 - `.xui-alert-dialog-title`
 
-**Data attributes**
+**数据属性**
 
 _None._
 
-**CSS variables**
+**CSS 变量**
 
 - `--alert-dialog-bg`
 - `--alert-dialog-border`
 
 ## Examples
 
-### `basic`
+### 基础用法
 
-Published source: [`docs/examples/alert-dialog/basic.tsx`](../examples/alert-dialog/basic.tsx).
+删除操作前要求用户明确确认或取消。
+
+已发布源码：[`docs/examples/alert-dialog/basic.tsx`](../examples/alert-dialog/basic.tsx)。
 
 ```tsx
 import { AlertDialog } from '@xui/react'
@@ -289,7 +323,7 @@ export default function AlertDialogBasic() {
 
 Related components are listed on the component page.
 
-- [Dialog](./dialog.md) — Modal dialog with a focus trap and required title semantics.
-- [DropdownMenu](./dropdown-menu.md) — Button-triggered menu with checkbox, radio, and nested submenus.
-- [Popover](./popover.md) — Non-modal floating surface anchored to a trigger.
-- [Tooltip](./tooltip.md) — Non-interactive floating hint shown on hover or focus.
+- [对话框](./dialog.md) — 带焦点陷阱和必需标题语义的模态对话框。
+- [下拉菜单](./dropdown-menu.md) — 由按钮触发的菜单，支持复选、单选和嵌套子菜单。
+- [气泡卡片](./popover.md) — 锚定在触发器上的非模态浮层。
+- [文字提示](./tooltip.md) — 在悬停或聚焦时显示的非交互式浮动提示。

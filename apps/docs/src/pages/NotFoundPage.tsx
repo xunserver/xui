@@ -1,12 +1,17 @@
 import { siteHref } from '../base'
-export function NotFoundPage() {
+import { ui } from '../i18n'
+import type { Lang } from '../router'
+
+export function NotFoundPage({ lang }: { lang: Lang }) {
+  const strings = ui(lang)
   return (
     <article className="docs-page">
       <p className="docs-eyebrow">404</p>
-      <h1>Page not found</h1>
-      <p className="docs-lede">That route is not part of the XUI documentation.</p>
+      <h1>{strings.notFoundTitle}</h1>
+      <p className="docs-lede">{strings.notFoundBody}</p>
       <p>
-        <a href={siteHref("/components/")}>Browse the components</a> or return to the <a href={siteHref("/")}>overview</a>.
+        <a href={siteHref(lang === 'en' ? '/en/components/' : '/components/')}>{strings.allComponents}</a>{' '}
+        · <a href={siteHref(lang === 'en' ? '/en/' : '/')}>{strings.backHome}</a>
       </p>
     </article>
   )

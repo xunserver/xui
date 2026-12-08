@@ -7,6 +7,8 @@ import { computeArtifacts } from '../../scripts/docs/build.mjs'
 const root = repoRoot()
 const read = (relative: string) => readFileSync(path.join(root, relative), 'utf8')
 const manifestText = read('apps/docs/public/components.json')
+const llms = read('apps/docs/public/llms.txt')
+const llmsEn = read('apps/docs/public/llms-en.txt')
 const manifest = JSON.parse(manifestText) as {
   schemaVersion: number
   sourceHash: string
@@ -19,13 +21,23 @@ const manifest = JSON.parse(manifestText) as {
   tokens: Array<{ name: string; values: Record<string, string> }>
   components: Array<{
     name: string
+    nameZh: string
     slug: string
     package: string
     importPath: string
     imports: string[]
     stability: string
-    parts: Array<{ name: string; propsType: string; element: string; nativeElement: string | null; nativeProps: Array<{ name: string; note: string }>; props: Array<{ name: string; type: string; optional: boolean; default?: string }> }>
-    props: Array<{ name: string; type: string; optional: boolean; default?: string }>
+    summary: string
+    summaryZh: string
+    whenToUse: string[]
+    whenToUseZh: string[]
+    notes: string[]
+    notesZh: string[]
+    keywords: string[]
+    contentLocale: 'zh-CN' | null
+    docsEn: string
+    parts: Array<{ name: string; propsType: string; element: string; nativeElement: string | null; nativeProps: Array<{ name: string; note: string; noteZh: string }>; props: Array<{ name: string; type: string; optional: boolean; default?: string; description: string; descriptionZh: string }> }>
+    props: Array<{ name: string; type: string; optional: boolean; default?: string; description: string; descriptionZh: string }>
     typeShapes: Array<{
       name: string
       declaration: string
@@ -46,7 +58,20 @@ const manifest = JSON.parse(manifestText) as {
     classes: string[]
     dataAttributes: string[]
     cssVariables: string[]
-    examples: Array<{ id: string; path: string; publishedPath: string; source: string }>
+    a11y: {
+      keyboard: Array<{ keys: string; description: string; descriptionZh: string }>
+      notes: Array<{ text: string; textZh: string }>
+    }
+    examples: Array<{
+      id: string
+      title: string
+      titleZh: string
+      description: string
+      descriptionZh: string
+      path: string
+      publishedPath: string
+      source: string
+    }>
     related: string[]
     docs: string
   }>
@@ -110,6 +135,9 @@ describe('docs manifest', () => {
     expect(manifest.sourceHash).toBe(generated.manifest.sourceHash)
     expect(manifestText).toBe(generated.files['apps/docs/public/components.json'])
     expect(read('apps/docs/public/llms.txt')).toBe(generated.files['apps/docs/public/llms.txt'])
+    expect(read('apps/docs/public/llms-en.txt')).toBe(
+      generated.files['apps/docs/public/llms-en.txt'],
+    )
     expect(read('apps/docs/src/generated/examples.tsx')).toBe(
       generated.files['apps/docs/src/generated/examples.tsx'],
     )
@@ -154,8 +182,14 @@ describe('docs manifest', () => {
     for (const component of manifest.components) {
       expect(component.stability).toBe(component.package === '@xui/data-grid' ? 'beta' : 'stable')
       expect(component.docs).toBe(`/components/${component.slug}/`)
+      expect(component.docsEn).toBe(`/en/components/${component.slug}/`)
       expect(component.docs.startsWith('#')).toBe(false)
+      expect(component.nameZh).toMatch(/[一-鿿]/)
+      expect(component.summaryZh).toMatch(/[一-鿿]/)
+      expect(component.keywords.length).toBeGreaterThan(0)
     }
+    expect(manifest.defaultLocale).toBe('zh-CN')
+    expect(manifest.locales).toEqual(['zh-CN', 'en'])
   })
 
   it('lists every exported public props interface as a part', () => {
@@ -194,6 +228,20 @@ describe('docs manifest', () => {
         expect(component.parts.some((part) => part.props.some((candidate) => candidate.name === prop.name))).toBe(
           true,
         )
+      }
+    }
+  })
+
+  it('derives bilingual prop descriptions against the public declaration closure', () => {
+    for (const component of manifest.components) {
+      const text = declarationText(component)
+      for (const part of component.parts) {
+        expect(text, `${component.slug}: ${part.propsType}`).toContain(part.propsType)
+        for (const prop of part.props) {
+          expect(prop.description.trim().length, `${component.slug}.${prop.name} en`).toBeGreaterThan(0)
+          expect(prop.descriptionZh, `${component.slug}.${prop.name} zh`).toMatch(/[一-鿿]/)
+          expect(prop.type.trim().length, `${component.slug}.${prop.name} type`).toBeGreaterThan(0)
+        }
       }
     }
   })
@@ -365,8 +413,21 @@ describe('docs manifest', () => {
     }
   })
 
-  it('writes an llms guide with required sections and every component', () => {
-    const llms = read('apps/docs/public/llms.txt')
+  it('writes Chinese and English llms guides with required sections and every component', () => {
+    for (const section of [
+      '## 安装',
+      '## CSS 引入顺序',
+      '## 主题与密度',
+      '## 组合方式（仅 render）',
+      '## 状态词汇',
+      '## 服务端组件与复合命名空间',
+      '## DataGrid（独立的 0.x 包）',
+      '## 组件',
+      '## 常见陷阱',
+      '## 机器可读清单',
+    ]) {
+      expect(llms, section).toContain(section)
+    }
     for (const section of [
       '## Install',
       '## CSS order',
@@ -379,13 +440,67 @@ describe('docs manifest', () => {
       '## Common pitfalls',
       '## Machine-readable manifest',
     ]) {
-      expect(llms, section).toContain(section)
+      expect(llmsEn, section).toContain(section)
     }
     for (const component of manifest.components) {
-      expect(llms, component.name).toContain(component.name)
+      expect(llms, component.nameZh).toContain(component.nameZh)
       expect(llms).toContain(`/docs/components/${component.slug}.md`)
+      expect(llmsEn, component.name).toContain(component.name)
+      expect(llmsEn).toContain(`/docs/components/en/${component.slug}.md`)
     }
     expect(llms).not.toContain('asChild')
+    expect(llmsEn).not.toContain('asChild')
+  })
+
+  it('publishes Chinese descriptions for every prop and example guidance', () => {
+    for (const component of manifest.components) {
+      for (const prop of component.props) {
+        expect(prop.descriptionZh, `${component.slug}.${prop.name}`).toMatch(/[一-鿿]/)
+      }
+      for (const example of component.examples) {
+        expect(example.titleZh, `${component.slug}/${example.id}`).toBeTruthy()
+        if (component.contentLocale === 'zh-CN') {
+          expect(example.descriptionZh, `${component.slug}/${example.id}`).toMatch(/[一-鿿]/)
+        }
+      }
+      for (const entry of component.a11y.keyboard) {
+        expect(entry.keys).toBeTruthy()
+      }
+    }
+  })
+
+  it('covers the translated PR A batch with structured Chinese guidance', () => {
+    const batch = [
+      'button',
+      'icon-button',
+      'input',
+      'select',
+      'dialog',
+      'alert-dialog',
+      'drawer',
+      'popover',
+      'tabs',
+      'table',
+      'data-grid',
+      'toast',
+    ]
+    for (const slug of batch) {
+      const component = manifest.components.find((candidate) => candidate.slug === slug)
+      expect(component, slug).toBeDefined()
+      expect(component?.contentLocale, slug).toBe('zh-CN')
+      expect(component?.whenToUseZh.length, slug).toBeGreaterThan(0)
+      expect(component?.notesZh.length, slug).toBeGreaterThan(0)
+      for (const example of component?.examples ?? []) {
+        expect(example.titleZh, `${slug}/${example.id}`).toMatch(/[一-鿿]/)
+        expect(example.descriptionZh, `${slug}/${example.id}`).toMatch(/[一-鿿]/)
+      }
+      for (const entry of component?.a11y.keyboard ?? []) {
+        expect(entry.descriptionZh, `${slug} keyboard`).toMatch(/[一-鿿]/)
+      }
+      for (const note of component?.a11y.notes ?? []) {
+        expect(note.textZh, `${slug} note`).toMatch(/[一-鿿]/)
+      }
+    }
   })
 })
 

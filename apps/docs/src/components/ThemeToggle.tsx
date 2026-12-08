@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Button } from '@xui/react'
+import { ui } from '../i18n'
+import type { Lang } from '../router'
 
 type Theme = 'trading-dark' | 'trading-light'
 
@@ -9,7 +11,8 @@ function readStoredTheme(): Theme {
   return stored === 'trading-light' ? 'trading-light' : 'trading-dark'
 }
 
-export function ThemeToggle() {
+export function ThemeToggle({ lang }: { lang: Lang }) {
+  const strings = ui(lang)
   const [theme, setTheme] = useState<Theme>('trading-dark')
 
   useEffect(() => {
@@ -25,15 +28,18 @@ export function ThemeToggle() {
     window.localStorage.setItem('xui-docs-theme', next)
   }
 
+  const label = theme === 'trading-dark' ? strings.themeLight : strings.themeDark
+
   return (
     <Button
       variant="outline"
       size="sm"
       onClick={toggle}
+      aria-label={`${label} — ${strings.themeToggleLabel}`}
       aria-pressed={theme === 'trading-light'}
       data-testid="docs-theme-toggle"
     >
-      {theme === 'trading-dark' ? 'Light theme' : 'Dark theme'}
+      {label}
     </Button>
   )
 }

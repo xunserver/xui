@@ -1,12 +1,13 @@
 ---
 name: "Collapsible"
+nameZh: "折叠面板"
 slug: "collapsible"
 category: "navigation"
 package: "@xui/react"
 importPath: "@xui/react/collapsible"
 stability: "stable"
 since: "1.0.0-rc.0"
-summary: "Single disclosure region with an explicit trigger and content."
+summary: "带有明确触发器和内容的单项折叠区域。"
 parts:
   - name: "Collapsible.Root"
     props: "CollapsibleRootProps"

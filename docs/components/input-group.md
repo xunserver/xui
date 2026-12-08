@@ -1,12 +1,13 @@
 ---
 name: "InputGroup"
+nameZh: "输入框组"
 slug: "input-group"
 category: "forms"
 package: "@xui/react"
 importPath: "@xui/react/input-group"
 stability: "stable"
 since: "1.0.0-rc.0"
-summary: "Adds prefixes, suffixes, addons, and actions around an input."
+summary: "在输入框周围添加前缀、后缀、附加项和操作。"
 parts:
   - name: "InputGroup.Root"
     props: "InputGroupRootProps"

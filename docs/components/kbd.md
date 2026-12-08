@@ -1,12 +1,13 @@
 ---
 name: "Kbd"
+nameZh: "键盘按键"
 slug: "kbd"
 category: "display"
 package: "@xui/react"
 importPath: "@xui/react/kbd"
 stability: "stable"
 since: "1.0.0-rc.0"
-summary: "Keyboard key label with monospace styling."
+summary: "使用等宽字体呈现的键盘按键标签。"
 parts:
   - name: "Kbd"
     props: "KbdProps"

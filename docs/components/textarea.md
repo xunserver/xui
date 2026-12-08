@@ -1,12 +1,13 @@
 ---
 name: "Textarea"
+nameZh: "多行文本框"
 slug: "textarea"
 category: "forms"
 package: "@xui/react"
 importPath: "@xui/react/textarea"
 stability: "stable"
 since: "1.0.0-rc.0"
-summary: "Native multi-line text control."
+summary: "采用 XUI 控件外观的原生多行文本输入控件。"
 parts:
   - name: "Textarea"
     props: "TextareaProps"

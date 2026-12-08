@@ -39,8 +39,10 @@ function rewriteStrings(value) {
 }
 
 if (prefix !== '') {
-  const llmsPath = path.join(siteDist, 'llms.txt')
-  writeFileSync(llmsPath, rewriteLinks(readFileSync(llmsPath, 'utf8')))
+  for (const name of ['llms.txt', 'llms-en.txt']) {
+    const llmsPath = path.join(siteDist, name)
+    writeFileSync(llmsPath, rewriteLinks(readFileSync(llmsPath, 'utf8')))
+  }
   const manifestPath = path.join(siteDist, 'components.json')
   writeFileSync(manifestPath, `${JSON.stringify(rewriteStrings(JSON.parse(readFileSync(manifestPath, 'utf8'))), null, 2)}\n`)
   function rewriteMarkdown(directory) {

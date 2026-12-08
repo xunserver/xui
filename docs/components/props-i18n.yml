@@ -1,0 +1,322 @@
+# Shared English/Chinese descriptions for public prop names.
+# Component fragments may override any entry with a propsZh mapping in
+# their frontmatter when the meaning is component-specific.
+props:
+  activationMode:
+    en: "Whether tabs activate on focus or on manual activation."
+    zh: "标签在获得焦点时自动激活，还是等待手动激活。"
+  active:
+    en: "Whether the realtime subscription is active."
+    zh: "是否启用实时数据订阅。"
+  align:
+    en: "Alignment of the floating surface relative to its trigger."
+    zh: "浮层相对于触发器的对齐方式。"
+  alignmentOffset:
+    en: "Offset along the alignment axis."
+    zh: "沿对齐轴方向的偏移量。"
+  allowCollapse:
+    en: "Whether the active panel may collapse to leave all panels closed."
+    zh: "是否允许再次点击已展开项，使所有面板都收起。"
+  alt:
+    en: "Alternative text for the image."
+    zh: "图片的替代文本。"
+  aria-describedby:
+    en: "IDs of elements that describe this control."
+    zh: "描述当前控件的元素 id 列表。"
+  aria-label:
+    en: "Accessible name when no visible label is available."
+    zh: "没有可见标签时使用的可访问名称。"
+  aria-labelledby:
+    en: "IDs of elements that label this control."
+    zh: "为当前控件提供标签的元素 id 列表。"
+  checked:
+    en: "Controlled checked state."
+    zh: "受控的选中状态。"
+  children:
+    en: "Child content rendered inside the component."
+    zh: "组件内部渲染的子内容。"
+  className:
+    en: "Additional class names applied to the element."
+    zh: "追加到元素上的类名。"
+  closeOnSelect:
+    en: "Whether selecting an item closes the menu."
+    zh: "选择菜单项后是否关闭菜单。"
+  collapsed:
+    en: "Controlled collapsed state of the panel."
+    zh: "面板的受控折叠状态。"
+  columns:
+    en: "Column definitions for the grid."
+    zh: "数据网格的列定义。"
+  container:
+    en: "Element that receives the floating surface; defaults to the document body or the nearest modal."
+    zh: "承载浮层的元素；默认是 document.body 或最近的模态容器。"
+  controlId:
+    en: "ID of the control labelled by this field part."
+    zh: "与此表单域部件关联的控件 id。"
+  data-loading:
+    en: "Marks the element as loading for styling and state queries."
+    zh: "把元素标记为加载中，供样式和状态查询使用。"
+  data-testid:
+    en: "Test identifier forwarded to the rendered element."
+    zh: "转发到渲染元素上的测试标识。"
+  decorative:
+    en: "Hides the separator from assistive technology when true."
+    zh: "为 true 时从辅助技术中隐藏该分割线。"
+  defaultChecked:
+    en: "Initial checked state for uncontrolled usage."
+    zh: "非受控用法下的初始选中状态。"
+  defaultInputValue:
+    en: "Initial query text for uncontrolled usage."
+    zh: "非受控用法下的初始查询文本。"
+  defaultMonth:
+    en: "Initial visible month for uncontrolled usage."
+    zh: "非受控用法下初始显示的月份。"
+  defaultOpen:
+    en: "Initial open state for uncontrolled usage."
+    zh: "非受控用法下的初始展开状态。"
+  defaultPressed:
+    en: "Initial pressed state for uncontrolled usage."
+    zh: "非受控用法下的初始按下状态。"
+  defaultState:
+    en: "Initial normalized state for uncontrolled usage."
+    zh: "非受控用法下的初始规范化状态。"
+  defaultValue:
+    en: "Initial value for uncontrolled usage."
+    zh: "非受控用法下的初始值。"
+  delay:
+    en: "Delay in milliseconds before the surface opens."
+    zh: "浮层打开前的延迟时间，单位为毫秒。"
+  dir:
+    en: "Text direction for the subtree."
+    zh: "子树的文本方向。"
+  disabled:
+    en: "Disables the control and removes it from interaction."
+    zh: "禁用控件并阻止交互。"
+  distance:
+    en: "Distance in pixels between the trigger and the floating surface."
+    zh: "触发器与浮层之间的距离，单位为像素。"
+  duration:
+    en: "Visible duration in milliseconds before the notification dismisses."
+    zh: "通知在自动消失前保持可见的时长，单位为毫秒。"
+  emptyMessage:
+    en: "Content shown when there are no results."
+    zh: "没有结果时显示的内容。"
+  form:
+    en: "ID of the form that owns this control."
+    zh: "拥有当前控件的表单 id。"
+  getRowId:
+    en: "Returns the stable identity of a row."
+    zh: "返回一行的稳定标识。"
+  getRowLabel:
+    en: "Returns the accessible label for a row."
+    zh: "返回一行的可访问标签。"
+  group:
+    en: "Groups related items for selection and styling."
+    zh: "把相关条目分组，用于选择和样式。"
+  hasDescription:
+    en: "Tells the client composition that a description child exists."
+    zh: "告知客户端组合逻辑：存在描述子元素。"
+  hasError:
+    en: "Tells the client composition that an error child exists."
+    zh: "告知客户端组合逻辑：存在错误子元素。"
+  height:
+    en: "Fixed height of the element in pixels."
+    zh: "元素的固定高度，单位为像素。"
+  hoverableContent:
+    en: "Whether the pointer may move into the content without closing it."
+    zh: "指针移入内容区域时是否保持浮层打开。"
+  id:
+    en: "Element identifier."
+    zh: "元素标识。"
+  initialLayout:
+    en: "Initial panel sizes for an uncontrolled split layout."
+    zh: "非受控分栏布局的初始面板尺寸。"
+  initialSize:
+    en: "Initial size of the panel."
+    zh: "面板的初始尺寸。"
+  inputValue:
+    en: "Controlled query text."
+    zh: "受控的查询文本。"
+  invalid:
+    en: "Marks the control as invalid for styling and assistive technology."
+    zh: "把控件标记为无效，供样式和辅助技术识别。"
+  isDateDisabled:
+    en: "Returns whether a date cannot be selected."
+    zh: "返回某个日期是否不可选择。"
+  keepInView:
+    en: "Keeps the floating surface inside the viewport when possible."
+    zh: "在可能的情况下让浮层保持位于视口内。"
+  keepMounted:
+    en: "Keeps the content mounted while it is closed."
+    zh: "关闭时仍保持内容挂载。"
+  label:
+    en: "Visible label text."
+    zh: "可见的标签文本。"
+  loading:
+    en: "Shows a loading state and blocks activation where applicable."
+    zh: "显示加载状态，并在适用时阻止激活。"
+  locale:
+    en: "BCP 47 locale tag used for formatting."
+    zh: "用于格式化的 BCP 47 语言标签。"
+  manualSorting:
+    en: "Leaves sorting to the application instead of sorting rows internally."
+    zh: "由应用负责排序，而不是在组件内部对行排序。"
+  max:
+    en: "Maximum selectable value."
+    zh: "可选的最大值。"
+  maximum:
+    en: "Maximum allowed value."
+    zh: "允许的最大值。"
+  min:
+    en: "Minimum selectable value."
+    zh: "可选的最小值。"
+  minimum:
+    en: "Minimum allowed value."
+    zh: "允许的最小值。"
+  month:
+    en: "Controlled visible month."
+    zh: "受控的显示月份。"
+  name:
+    en: "Form field name submitted with the form."
+    zh: "随表单提交的字段名。"
+  nextLabel:
+    en: "Accessible label for the next control."
+    zh: "下一个控件的可访问标签。"
+  onActivate:
+    en: "Called when the item is activated."
+    zh: "条目被激活时调用。"
+  onCheckedChange:
+    en: "Called with the next checked state."
+    zh: "选中状态变化时返回下一个状态。"
+  onDismiss:
+    en: "Called when the notification is dismissed."
+    zh: "通知被关闭时调用。"
+  onError:
+    en: "Called when the image fails to load."
+    zh: "图片加载失败时调用。"
+  onInputValueChange:
+    en: "Called with the next query text."
+    zh: "查询文本变化时返回下一个值。"
+  onLayoutChange:
+    en: "Called continuously while panels are resized."
+    zh: "面板调整尺寸过程中持续调用。"
+  onLayoutCommit:
+    en: "Called once when a resize interaction ends."
+    zh: "一次调整尺寸交互结束时调用一次。"
+  onMonthChange:
+    en: "Called with the next visible month."
+    zh: "显示月份变化时返回下一个月。"
+  onOpenChange:
+    en: "Called with the next open state."
+    zh: "展开状态变化时返回下一个状态。"
+  onPageChange:
+    en: "Called with the next page number."
+    zh: "页码变化时返回下一页。"
+  onPressedChange:
+    en: "Called with the next pressed state."
+    zh: "按下状态变化时返回下一个状态。"
+  onRowActivate:
+    en: "Called when a row is activated by keyboard or pointer."
+    zh: "通过键盘或指针激活行时调用。"
+  onStateChange:
+    en: "Called with the full normalized state after any change."
+    zh: "任意状态变化后返回完整的规范化状态。"
+  onValueChange:
+    en: "Called with the next selected value."
+    zh: "选中值变化时返回下一个值。"
+  open:
+    en: "Controlled open state."
+    zh: "受控的展开状态。"
+  orientation:
+    en: "Layout orientation of the component."
+    zh: "组件的布局方向。"
+  overscan:
+    en: "Number of extra rows rendered beyond the visible range."
+    zh: "在可见范围之外额外渲染的行数。"
+  page:
+    en: "Controlled current page number."
+    zh: "受控的当前页码。"
+  pageCount:
+    en: "Total number of pages."
+    zh: "总页数。"
+  placeholder:
+    en: "Placeholder shown when no value is selected."
+    zh: "未选择值时显示的占位内容。"
+  pressed:
+    en: "Controlled pressed state."
+    zh: "受控的按下状态。"
+  previousLabel:
+    en: "Accessible label for the previous control."
+    zh: "上一个控件的可访问标签。"
+  readOnly:
+    en: "Keeps the value readable but not editable."
+    zh: "值可读但不可编辑。"
+  realtime:
+    en: "Realtime store and column subscription options."
+    zh: "实时数据仓库与列订阅选项。"
+  render:
+    en: "Element used to render the component instead of its default element."
+    zh: "用于替代默认元素渲染组件的元素。"
+  required:
+    en: "Marks the field as required and propagates the native attribute."
+    zh: "把字段标记为必填，并传递原生 required 属性。"
+  rowHeight:
+    en: "Fixed row height in pixels."
+    zh: "固定行高，单位为像素。"
+  rows:
+    en: "Number of visible text rows."
+    zh: "可见的文本行数。"
+  selectionMode:
+    en: "Row selection mode: none, single, or multiple."
+    zh: "行选择模式：none、single 或 multiple。"
+  shape:
+    en: "Visual shape of the element."
+    zh: "元素的视觉形状。"
+  siblingCount:
+    en: "Number of page links shown on each side of the current page."
+    zh: "当前页两侧显示的页码链接数量。"
+  side:
+    en: "Preferred side of the trigger for the floating surface."
+    zh: "浮层相对触发器的首选方向。"
+  size:
+    en: "Control size."
+    zh: "控件尺寸。"
+  skipDelay:
+    en: "Skips the open delay for subsequent surfaces."
+    zh: "后续浮层跳过打开延迟。"
+  src:
+    en: "Image source URL."
+    zh: "图片地址。"
+  state:
+    en: "Controlled normalized state; omitted keys stay uncontrolled."
+    zh: "受控的规范化状态；未提供的键保持非受控。"
+  style:
+    en: "Inline styles applied to the element."
+    zh: "应用到元素上的内联样式。"
+  textValue:
+    en: "Text used for typeahead and accessible matching."
+    zh: "用于键盘预输入和无障碍匹配的文本。"
+  today:
+    en: "Date treated as today by the calendar."
+    zh: "日历视为“今天”的日期。"
+  tone:
+    en: "Semantic color tone."
+    zh: "语义色彩语气。"
+  type:
+    en: "Native input type."
+    zh: "原生输入类型。"
+  typeaheadText:
+    en: "Text used for typeahead matching."
+    zh: "用于键盘预输入匹配的文本。"
+  value:
+    en: "Current value."
+    zh: "当前值。"
+  variant:
+    en: "Visual variant."
+    zh: "视觉变体。"
+  viewportPadding:
+    en: "Minimum distance kept from the viewport edge."
+    zh: "与视口边缘保持的最小距离。"
+  wrapFocus:
+    en: "Wraps keyboard focus from the last item to the first."
+    zh: "键盘焦点到达末尾后回到第一项。"

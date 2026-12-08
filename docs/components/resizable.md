@@ -1,12 +1,13 @@
 ---
 name: "Resizable"
+nameZh: "可调整布局"
 slug: "resizable"
 category: "desktop"
 package: "@xui/react"
 importPath: "@xui/react/resizable"
 stability: "stable"
 since: "1.0.0-rc.0"
-summary: "Split layout with explicit percentage or pixel panel sizes."
+summary: "使用明确百分比或像素面板尺寸的分栏布局。"
 parts:
   - name: "Resizable.Root"
     props: "ResizableRootProps"

@@ -1,12 +1,13 @@
 ---
 name: "Toggle"
+nameZh: "切换按钮"
 slug: "toggle"
 category: "actions"
 package: "@xui/react"
 importPath: "@xui/react/toggle"
 stability: "stable"
 since: "1.0.0-rc.0"
-summary: "Two-state action button with a pressed state."
+summary: "带按下状态的双态操作按钮。"
 parts:
   - name: "Toggle"
     props: "ToggleProps"

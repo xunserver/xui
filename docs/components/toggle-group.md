@@ -1,12 +1,13 @@
 ---
 name: "ToggleGroup"
+nameZh: "切换按钮组"
 slug: "toggle-group"
 category: "actions"
 package: "@xui/react"
 importPath: "@xui/react/toggle-group"
 stability: "stable"
 since: "1.0.0-rc.0"
-summary: "Groups toggles with single or multiple selection."
+summary: "把切换按钮组合成单选或多选。"
 parts:
   - name: "ToggleGroup.Root (single)"
     props: "ToggleGroupSingleProps"

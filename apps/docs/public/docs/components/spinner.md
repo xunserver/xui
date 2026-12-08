@@ -1,12 +1,13 @@
 ---
 name: "Spinner"
+nameZh: "加载指示器"
 slug: "spinner"
 category: "feedback"
 package: "@xui/react"
 importPath: "@xui/react/spinner"
 stability: "stable"
 since: "1.0.0-rc.0"
-summary: "Compact loading indicator with an accessible label."
+summary: "带可访问标签的紧凑加载指示器。"
 parts:
   - name: "Spinner"
     props: "SpinnerProps"
@@ -53,49 +54,49 @@ Server-safe: import the namespace from `@xui/react` or the part from `@xui/react
 
 ### `Spinner`
 
-Props type: `SpinnerProps`. Renders `<span>`.
+属性类型：`SpinnerProps`。渲染为 `<span>`。
 
-| Prop | Type | Optional | Default |
+| 参数 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| `size` | `'sm' \| 'md' \| 'lg'` | yes | `md` |
-| `label` | `string` | yes | — |
+| `size` | 控件尺寸。 | `'sm' \| 'md' \| 'lg'` | `md` |
+| `label` | 可见的标签文本。 | `string` | — |
 
-Also accepts native `<span>` props: `id`, `className`, `style`, `children`.
+同时接受原生 `<span>` 属性：`id`、`className`、`style`、`children`。
 
 ## Accessibility
 
 Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
 
-**Keyboard**
+**键盘**
 
-- Spinner is not focusable.
+- **Spinner is not focusable.**：待补充。
 
-**Notes**
+**语义说明**
 
-- Spinner announces a status through its label.
+- 待补充。
 
 ## Theming
 
 Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
 
-**Classes**
+**类名**
 
 - `.xui-spinner`
 - `.xui-spinner-indicator`
 
-**Data attributes**
+**数据属性**
 
 - `data-size`
 
-**CSS variables**
+**CSS 变量**
 
 - `--spinner-fg`
 
 ## Examples
 
-### `basic`
+### basic
 
-Published source: [`docs/examples/spinner/basic.tsx`](../examples/spinner/basic.tsx).
+已发布源码：[`docs/examples/spinner/basic.tsx`](../examples/spinner/basic.tsx)。
 
 ```tsx
 import { Spinner } from '@xui/react'
@@ -113,7 +114,7 @@ export default function SpinnerBasic() {
 
 Related components are listed on the component page.
 
-- [Alert](./alert.md) — Inline status message with five tones and an optional action.
-- [Progress](./progress.md) — Determinate or indeterminate progress indicator.
-- [Skeleton](./skeleton.md) — Placeholder shape for content that is still loading.
-- [Toast](./toast.md) — Transient notification queue owned by Toast.Provider.
+- [警告提示](./alert.md) — 内联状态提示，支持五种语气和可选操作。
+- [进度条](./progress.md) — 确定或不确定的进度指示器。
+- [骨架屏](./skeleton.md) — 内容加载期间的占位形状。
+- [轻提示](./toast.md) — 由 Toast.Provider 管理的瞬时通知队列。

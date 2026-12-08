@@ -1,12 +1,13 @@
 ---
 name: "Breadcrumb"
+nameZh: "面包屑"
 slug: "breadcrumb"
 category: "navigation"
 package: "@xui/react"
 importPath: "@xui/react/breadcrumb"
 stability: "stable"
 since: "1.0.0-rc.0"
-summary: "Semantic trail of links ending in the current page."
+summary: "以当前页面结尾的语义化链接路径。"
 parts:
   - name: "Breadcrumb.Root"
     props: "BreadcrumbRootProps"

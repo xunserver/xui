@@ -1,12 +1,13 @@
 ---
 name: "EmptyState"
+nameZh: "空状态"
 slug: "empty-state"
 category: "feedback"
 package: "@xui/react"
 importPath: "@xui/react/empty-state"
 stability: "stable"
 since: "1.0.0-rc.0"
-summary: "Empty result composition with title, description, and actions."
+summary: "由标题、描述和操作组成的空结果状态。"
 parts:
   - name: "EmptyState.Root"
     props: "EmptyStateRootProps"

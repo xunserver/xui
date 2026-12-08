@@ -10,6 +10,11 @@ const PAGES = [
   { name: 'button', path: '/components/button/' },
   { name: 'dialog', path: '/components/dialog/' },
   { name: 'installation guide', path: '/guides/installation/' },
+  { name: 'en home', path: '/en/' },
+  { name: 'en components index', path: '/en/components/' },
+  { name: 'en button', path: '/en/components/button/' },
+  { name: 'en dialog', path: '/en/components/dialog/' },
+  { name: 'en installation guide', path: '/en/guides/installation/' },
 ] as const
 
 async function openTheme(page: Page, path: string, theme: (typeof THEMES)[number]) {
@@ -94,7 +99,7 @@ for (const theme of THEMES) {
     test(`axe: docs ${pageInfo.name} (${theme})`, async ({ page }, testInfo) => {
       test.skip(testInfo.project.name !== 'docs', 'runs on docs')
       await openTheme(page, pageInfo.path, theme)
-      if (pageInfo.name === 'dialog') {
+      if (pageInfo.name.endsWith('dialog')) {
         await page
           .getByTestId('docs-example-dialog-basic')
           .getByRole('button', { name: 'Edit trade' })
@@ -139,7 +144,7 @@ test('docs chrome keyboard focus-visible reaches the skip link and nav links', a
   await openTheme(page, '/components/button/', 'trading-dark')
 
   await page.keyboard.press('Tab')
-  const skip = page.getByRole('link', { name: 'Skip to content' })
+  const skip = page.getByRole('link', { name: '跳到正文' })
   await expect(skip).toBeFocused()
   expect(await skip.evaluate((element) => element.matches(':focus-visible'))).toBe(true)
 
@@ -166,11 +171,14 @@ test('docs theme toggle exposes exactly two official states', async ({ page }, t
   test.skip(testInfo.project.name !== 'docs', 'runs on docs')
   await openTheme(page, '/', 'trading-dark')
   const toggle = page.getByTestId('docs-theme-toggle')
-  await expect(toggle).toHaveText('Light theme')
+  await expect(toggle).toHaveText('浅色主题')
   await toggle.click()
   await expect(page.locator('html')).toHaveAttribute('data-xui-theme', 'trading-light')
-  await expect(toggle).toHaveText('Dark theme')
+  await expect(toggle).toHaveText('深色主题')
   await toggle.click()
   await expect(page.locator('html')).toHaveAttribute('data-xui-theme', 'trading-dark')
+  await expect(toggle).toHaveText('浅色主题')
+
+  await openTheme(page, '/en/', 'trading-dark')
   await expect(toggle).toHaveText('Light theme')
 })

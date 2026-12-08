@@ -18,6 +18,26 @@ async function expectBasedLinks(page: import('@playwright/test').Page) {
   }
 }
 
+async function expectLocaleLinks(
+  page: import('@playwright/test').Page,
+  lang: 'zh' | 'en',
+) {
+  const hrefs = await page
+    .locator('a[href]:not(.docs-language-toggle)')
+    .evaluateAll((anchors) => anchors.map((anchor) => anchor.getAttribute('href') ?? ''))
+  const componentOrGuide = hrefs.filter((href) =>
+    /^\/xui\/(en\/)?(components|guides)\//.test(href),
+  )
+  expect(componentOrGuide.length).toBeGreaterThan(0)
+  for (const href of componentOrGuide) {
+    if (lang === 'zh') {
+      expect(href, href).not.toMatch(/^\/xui\/en\/(components|guides)\//)
+    } else {
+      expect(href, href).toMatch(/^\/xui\/en\/(components|guides)\//)
+    }
+  }
+}
+
 test('serves prerendered routes, assets, and AI artifacts under /xui/', async ({ page, request }) => {
   const response = await page.goto('./')
   expect(response?.status()).toBe(200)
@@ -25,7 +45,7 @@ test('serves prerendered routes, assets, and AI artifacts under /xui/', async ({
   const coreComponents = manifest.components.filter((component) => component.package === '@xui/react').length
   await expect(page.getByTestId('site-status')).toContainText(`${coreComponents} Core + DataGrid beta`)
   await expect(page.getByTestId('site-status')).toContainText(`${manifest.dataGrid.version} beta`)
-  await expect(page.getByTestId('site-status')).toContainText('Last updated')
+  await expect(page.getByTestId('site-status')).toContainText('最后更新')
 
   const html = await page.content()
   expect(html).not.toMatch(/src="\/assets\//)
@@ -39,9 +59,11 @@ test('serves prerendered routes, assets, and AI artifacts under /xui/', async ({
   const requestedManifest = await (await request.get('components.json')).json()
   expect(requestedManifest.components).toHaveLength(manifest.components.length)
   for (const component of manifest.components) {
-    const pageResponse = await page.goto(`components/${component.slug}/`)
-    expect(pageResponse?.status(), component.slug).toBe(200)
-    await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+    for (const prefix of ['', 'en/']) {
+      const pageResponse = await page.goto(`${prefix}components/${component.slug}/`)
+      expect(pageResponse?.status(), `${prefix}${component.slug}`).toBe(200)
+      await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+    }
   }
   for (const route of [
     'guides/installation/',
@@ -50,23 +72,78 @@ test('serves prerendered routes, assets, and AI artifacts under /xui/', async ({
     'guides/data-grid/',
     'components/',
     'live-demo/',
+    'en/',
+    'en/guides/installation/',
+    'en/guides/theming/',
+    'en/guides/ai/',
+    'en/guides/data-grid/',
+    'en/components/',
+    'en/live-demo/',
   ]) {
     expect((await page.goto(route))?.status(), route).toBe(200)
   }
-  for (const artifact of ['components.json', 'llms.txt', 'docs/components/button.md']) {
+  for (const artifact of [
+    'components.json',
+    'llms.txt',
+    'llms-en.txt',
+    'docs/components/button.md',
+    'docs/components/en/button.md',
+  ]) {
     expect((await request.get(artifact)).status(), artifact).toBe(200)
   }
-  const llms = await (await request.get('llms.txt')).text()
-  for (const match of llms.matchAll(/\]\((\/[^)\s]+)\)/g)) {
-    expect(match[1]!.startsWith('/xui/'), match[1]!).toBe(true)
+  for (const name of ['llms.txt', 'llms-en.txt']) {
+    const llms = await (await request.get(name)).text()
+    for (const match of llms.matchAll(/\]\((\/[^)\s]+)\)/g)) {
+      expect(match[1]!.startsWith('/xui/'), `${name}: ${match[1]!}`).toBe(true)
+    }
   }
-  for (const component of requestedManifest.components as Array<{ docs: string }>) {
+  for (const component of requestedManifest.components as Array<{ docs: string; docsEn: string }>) {
     expect(component.docs.startsWith('/xui/'), component.docs).toBe(true)
+    expect(component.docsEn.startsWith('/xui/'), component.docsEn).toBe(true)
   }
   await page.goto('components/button/')
   await expectBasedLinks(page)
+  await expectLocaleLinks(page, 'zh')
+  await page.goto('en/components/button/')
+  await expectBasedLinks(page)
+  await expectLocaleLinks(page, 'en')
   await page.goto('guides/ai/')
   await expectBasedLinks(page)
+  await expectLocaleLinks(page, 'zh')
+  await page.goto('en/guides/ai/')
+  await expectBasedLinks(page)
+  await expectLocaleLinks(page, 'en')
+})
+
+test('serves the bundled Chinese font and OFL license under /xui/', async ({ page, request }) => {
+  await page.goto('./')
+  const stylesheetHrefs = await page
+    .locator('link[rel="stylesheet"]')
+    .evaluateAll((links) => links.map((link) => link.getAttribute('href') ?? ''))
+  expect(stylesheetHrefs.length).toBeGreaterThan(0)
+
+  const fontPaths = new Set()
+  for (const href of stylesheetHrefs) {
+    const cssPath = href.startsWith('http') ? new URL(href).pathname : href
+    const cssResponse = await request.get(cssPath)
+    expect(cssResponse.status(), cssPath).toBe(200)
+    const css = await cssResponse.text()
+    for (const match of css.matchAll(/url\(([^)]*NotoSansSC[^)]*\.woff2)\)/g)) {
+      const raw = (match[1] ?? '').replaceAll('"', '').replaceAll("'", '')
+      fontPaths.add(raw.startsWith('http') ? new URL(raw).pathname : raw)
+    }
+  }
+  expect(fontPaths.size, [...fontPaths].join(', ')).toBeGreaterThanOrEqual(2)
+  for (const fontPath of fontPaths) {
+    const response = await request.get(fontPath)
+    expect(response.status(), fontPath).toBe(200)
+    expect(response.headers()['content-type'], fontPath).toContain('font/woff2')
+  }
+
+  const license = await request.get('fonts/OFL.txt')
+  expect(license.status()).toBe(200)
+  expect(license.headers()['content-type']).toContain('text/plain')
+  expect(await license.text()).toContain('SIL Open Font License')
 })
 
 test('the live demo loads in the site iframe and remains interactive', async ({ page }) => {
@@ -88,7 +165,7 @@ test('the live demo loads in the site iframe and remains interactive', async ({ 
 test('unknown routes fall back to the prerendered home document', async ({ page }) => {
   const response = await page.goto('missing-route/')
   expect(response?.status()).toBe(404)
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Components that describe themselves')
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('会描述自己的组件库')
 })
 
 test('the site chrome has no axe violations in dark and light', async ({ page }) => {

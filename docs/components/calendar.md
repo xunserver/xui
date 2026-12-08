@@ -1,12 +1,13 @@
 ---
 name: "Calendar"
+nameZh: "日历"
 slug: "calendar"
 category: "forms"
 package: "@xui/react"
 importPath: "@xui/react/calendar"
 stability: "stable"
 since: "1.0.0"
-summary: "Accessible single-date calendar grid with civil YYYY-MM-DD values."
+summary: "可访问的单日期日历网格，使用 YYYY-MM-DD 民用日期值。"
 parts:
   - name: "Calendar.Root"
     props: "CalendarRootProps"

@@ -1,12 +1,13 @@
 ---
 name: "Switch"
+nameZh: "开关"
 slug: "switch"
 category: "forms"
 package: "@xui/react"
 importPath: "@xui/react/switch"
 stability: "stable"
 since: "1.0.0-rc.0"
-summary: "Persistent on/off control with switch semantics."
+summary: "具有开关语义的持久化开关控件。"
 parts:
   - name: "Switch"
     props: "SwitchProps"

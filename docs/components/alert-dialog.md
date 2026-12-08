@@ -1,78 +1,109 @@
 ---
-name: "AlertDialog"
-slug: "alert-dialog"
-category: "overlay"
+name: AlertDialog
+nameZh: 警告对话框
+slug: alert-dialog
+category: overlay
 package: "@xui/react"
 importPath: "@xui/react/alert-dialog"
-stability: "stable"
-since: "1.0.0-rc.0"
-summary: "Modal confirmation dialog for destructive or irreversible actions."
+stability: stable
+since: 1.0.0-rc.0
+summary: 用于破坏性或不可逆操作的模态确认对话框。
 parts:
-  - name: "AlertDialog.Root"
-    props: "AlertDialogRootProps"
-    element: "div"
-  - name: "AlertDialog.Trigger"
-    props: "AlertDialogTriggerProps"
-    element: "button"
-  - name: "AlertDialog.Content"
-    props: "AlertDialogContentProps"
-    element: "div"
-  - name: "AlertDialog.Header"
-    props: "AlertDialogHeaderProps"
-    element: "div"
-  - name: "AlertDialog.Body"
-    props: "AlertDialogBodyProps"
-    element: "div"
-  - name: "AlertDialog.Footer"
-    props: "AlertDialogFooterProps"
-    element: "div"
-  - name: "AlertDialog.Title"
-    props: "AlertDialogTitleProps"
-    element: "h2"
-  - name: "AlertDialog.Description"
-    props: "AlertDialogDescriptionProps"
-    element: "p"
-  - name: "AlertDialog.Action"
-    props: "AlertDialogActionProps"
-    element: "button"
-  - name: "AlertDialog.Cancel"
-    props: "AlertDialogCancelProps"
-    element: "button"
+  - name: AlertDialog.Root
+    props: AlertDialogRootProps
+    element: div
+  - name: AlertDialog.Trigger
+    props: AlertDialogTriggerProps
+    element: button
+  - name: AlertDialog.Content
+    props: AlertDialogContentProps
+    element: div
+  - name: AlertDialog.Header
+    props: AlertDialogHeaderProps
+    element: div
+  - name: AlertDialog.Body
+    props: AlertDialogBodyProps
+    element: div
+  - name: AlertDialog.Footer
+    props: AlertDialogFooterProps
+    element: div
+  - name: AlertDialog.Title
+    props: AlertDialogTitleProps
+    element: h2
+  - name: AlertDialog.Description
+    props: AlertDialogDescriptionProps
+    element: p
+  - name: AlertDialog.Action
+    props: AlertDialogActionProps
+    element: button
+  - name: AlertDialog.Cancel
+    props: AlertDialogCancelProps
+    element: button
 examples:
-  - id: "basic"
+  - id: basic
+    title: 基础用法
+    description: 删除操作前要求用户明确确认或取消。
 propDefaults: {}
 a11y:
   keyboard:
-    - "Escape cancels; focus is trapped and returns to the trigger."
+    - keys: Escape
+      descriptionZh: 取消并关闭确认框。
+    - keys: Tab / Shift+Tab
+      descriptionZh: 在确认和取消操作之间循环。
   notes:
-    - "AlertDialog requires an explicit Action and Cancel; it is only for confirmation."
+    - 标题和描述必须说明操作后果；焦点限制在确认框内。
 theming:
   classes:
-    - ".xui-alert-dialog-action"
-    - ".xui-alert-dialog-body"
-    - ".xui-alert-dialog-cancel"
-    - ".xui-alert-dialog-content"
-    - ".xui-alert-dialog-description"
-    - ".xui-alert-dialog-footer"
-    - ".xui-alert-dialog-header"
-    - ".xui-alert-dialog-overlay"
-    - ".xui-alert-dialog-title"
+    - .xui-alert-dialog-action
+    - .xui-alert-dialog-body
+    - .xui-alert-dialog-cancel
+    - .xui-alert-dialog-content
+    - .xui-alert-dialog-description
+    - .xui-alert-dialog-footer
+    - .xui-alert-dialog-header
+    - .xui-alert-dialog-overlay
+    - .xui-alert-dialog-title
   dataAttributes: []
   cssVariables:
-    - "--alert-dialog-bg"
-    - "--alert-dialog-border"
+    - --alert-dialog-bg
+    - --alert-dialog-border
 related:
-  - "popover"
-  - "dialog"
-  - "tooltip"
-  - "dropdown-menu"
+  - popover
+  - dialog
+  - tooltip
+  - dropdown-menu
+contentLocale: zh-CN
+whenToUse:
+  - 删除、覆盖、清空等不可逆操作需要二次确认时使用。
+  - 需要明确区分确认动作与取消动作，并阻止点击遮罩误关闭时使用。
+  - 需要把风险说明放在 Description 中、由读屏器一并播报时使用。
+notes:
+  - 普通信息展示或可撤销操作不要用 AlertDialog，避免打断用户。
+  - 必须提供 Title，并让 Action 的文案直接说明后果（如“删除记录”），不要只写“确定”。
+  - AlertDialog 不支持点击外部关闭；这是有意的防误触设计。
+  - 需要表单输入时用 Dialog 或 Drawer，确认框不适合承载复杂表单。
+keywords:
+  - 警告对话框
+  - 确认
+  - 删除
+  - alert dialog
+  - confirm
+  - destructive
+propsZh:
+  open: 受控的打开状态。
+  defaultOpen: 非受控用法下的初始打开状态。
+  onOpenChange: 打开状态变化时返回下一个状态。
+  onDismiss: 请求关闭时调用；确认框不允许点击外部关闭。
+  render: 用指定元素渲染触发器或操作按钮，例如路由链接或自定义按钮。
 ---
 
 ## Overview
 
-AlertDialog forces a confirm or cancel decision. Use it for irreversible actions, not for general editing.
+AlertDialog 强制用户在确认与取消之间做出选择。它用于删除、覆盖等不可逆操作，不用于普通编辑。
 
 ## Usage
+
+危险操作前用 AlertDialog 要求明确确认。Action 的文案应直接说明后果。
 
 ```tsx
 import { AlertDialog } from '@xui/react'
@@ -83,7 +114,7 @@ import { AlertDialog } from '@xui/react'
 </AlertDialog.Root>
 ```
 
-Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/alert-dialog`. Only components that own browser state need a client boundary.
+Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/alert-dialog` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
 ## Props
 

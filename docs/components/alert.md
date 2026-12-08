@@ -1,12 +1,13 @@
 ---
 name: "Alert"
+nameZh: "警告提示"
 slug: "alert"
 category: "feedback"
 package: "@xui/react"
 importPath: "@xui/react/alert"
 stability: "stable"
 since: "1.0.0-rc.0"
-summary: "Inline status message with five tones and an optional action."
+summary: "内联状态提示，支持五种语气和可选操作。"
 parts:
   - name: "Alert.Root"
     props: "AlertRootProps"

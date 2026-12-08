@@ -1,12 +1,13 @@
 ---
 name: "Breadcrumb"
+nameZh: "面包屑"
 slug: "breadcrumb"
 category: "navigation"
 package: "@xui/react"
 importPath: "@xui/react/breadcrumb"
 stability: "stable"
 since: "1.0.0-rc.0"
-summary: "Semantic trail of links ending in the current page."
+summary: "以当前页面结尾的语义化链接路径。"
 parts:
   - name: "Breadcrumb.Root"
     props: "BreadcrumbRootProps"
@@ -78,92 +79,92 @@ Server-safe: import the namespace from `@xui/react` or the part from `@xui/react
 
 ### `Breadcrumb.Root`
 
-Props type: `BreadcrumbRootProps`. Renders `<nav>`.
+属性类型：`BreadcrumbRootProps`。渲染为 `<nav>`。
 
-| Prop | Type | Optional | Default |
+| 参数 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| `aria-label` | `string` | yes | — |
+| `aria-label` | 没有可见标签时使用的可访问名称。 | `string` | — |
 
-Also accepts native `<nav>` props: `aria-label`, `className`, `children`.
+同时接受原生 `<nav>` 属性：`aria-label`、`className`、`children`。
 
 ### `Breadcrumb.List`
 
-Props type: `BreadcrumbListProps`. Renders `<ol>`.
+属性类型：`BreadcrumbListProps`。渲染为 `<ol>`。
 
-No component-specific props. It accepts the native props listed below.
+没有组件专属属性，只接受下方列出的原生属性。
 
-#### Native `<ol>` props
+#### 原生 `<ol>` 属性
 
-| Prop | Notes |
+| 参数 | 说明 |
 | --- | --- |
-| `className` | Additional class names. |
-| `children` | Element children. |
+| `className` | 追加的类名。 |
+| `children` | 元素子内容。 |
 
 ### `Breadcrumb.Item`
 
-Props type: `BreadcrumbItemProps`. Renders `<li>`.
+属性类型：`BreadcrumbItemProps`。渲染为 `<li>`。
 
-No component-specific props. It accepts the native props listed below.
+没有组件专属属性，只接受下方列出的原生属性。
 
-#### Native `<li>` props
+#### 原生 `<li>` 属性
 
-| Prop | Notes |
+| 参数 | 说明 |
 | --- | --- |
-| `className` | Additional class names. |
-| `children` | Element children. |
+| `className` | 追加的类名。 |
+| `children` | 元素子内容。 |
 
 ### `Breadcrumb.Link`
 
-Props type: `BreadcrumbLinkProps`. Renders `<a>`.
+属性类型：`BreadcrumbLinkProps`。渲染为 `<a>`。
 
-| Prop | Type | Optional | Default |
+| 参数 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| `render` | `ReactElement<Record<string, unknown>>` | yes | — |
+| `render` | 用于替代默认元素渲染组件的元素。 | `ReactElement<Record<string, unknown>>` | — |
 
-Also accepts native `<a>` props: `href`, `target`, `rel`, `download`, `onClick`, `className`, `children`.
+同时接受原生 `<a>` 属性：`href`、`target`、`rel`、`download`、`onClick`、`className`、`children`。
 
 ### `Breadcrumb.Page`
 
-Props type: `BreadcrumbPageProps`. Renders `<span>`.
+属性类型：`BreadcrumbPageProps`。渲染为 `<span>`。
 
-No component-specific props. It accepts the native props listed below.
+没有组件专属属性，只接受下方列出的原生属性。
 
-#### Native `<span>` props
+#### 原生 `<span>` 属性
 
-| Prop | Notes |
+| 参数 | 说明 |
 | --- | --- |
-| `id` | Element id. |
-| `className` | Additional class names. |
-| `style` | Inline styles. |
-| `children` | Element children. |
+| `id` | 元素 id。 |
+| `className` | 追加的类名。 |
+| `style` | 内联样式。 |
+| `children` | 元素子内容。 |
 
 ### `Breadcrumb.Separator`
 
-Props type: `BreadcrumbSeparatorProps`. Renders `<li>`.
+属性类型：`BreadcrumbSeparatorProps`。渲染为 `<li>`。
 
-| Prop | Type | Optional | Default |
+| 参数 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| `children` | `ReactNode` | yes | — |
+| `children` | 组件内部渲染的子内容。 | `ReactNode` | — |
 
-Also accepts native `<li>` props: `className`, `children`.
+同时接受原生 `<li>` 属性：`className`、`children`。
 
 ## Accessibility
 
 Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
 
-**Keyboard**
+**键盘**
 
-- Native link navigation; the current page is not a link.
+- **Native link navigation; the current page is not a link.**：待补充。
 
-**Notes**
+**语义说明**
 
-- Breadcrumb.Page marks the current page with aria-current.
+- 待补充。
 
 ## Theming
 
 Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
 
-**Classes**
+**类名**
 
 - `.xui-breadcrumb`
 - `.xui-breadcrumb-item`
@@ -172,20 +173,20 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 - `.xui-breadcrumb-page`
 - `.xui-breadcrumb-separator`
 
-**Data attributes**
+**数据属性**
 
 - `data-state`
 
-**CSS variables**
+**CSS 变量**
 
 - `--breadcrumb-current-fg`
 - `--breadcrumb-fg`
 
 ## Examples
 
-### `basic`
+### basic
 
-Published source: [`docs/examples/breadcrumb/basic.tsx`](../examples/breadcrumb/basic.tsx).
+已发布源码：[`docs/examples/breadcrumb/basic.tsx`](../examples/breadcrumb/basic.tsx)。
 
 ```tsx
 import { Breadcrumb } from '@xui/react'
@@ -217,7 +218,7 @@ export default function BreadcrumbBasic() {
 
 Related components are listed on the component page.
 
-- [Accordion](./accordion.md) — Disclosure list with single or multiple expanded items.
-- [Collapsible](./collapsible.md) — Single disclosure region with an explicit trigger and content.
-- [Pagination](./pagination.md) — Page navigation with ellipsis, previous, and next controls.
-- [Tabs](./tabs.md) — Tab list and panels with string identity and manual or automatic activation.
+- [手风琴](./accordion.md) — 可单项或多项展开的折叠列表，用于收纳同级内容。
+- [折叠面板](./collapsible.md) — 带有明确触发器和内容的单项折叠区域。
+- [分页](./pagination.md) — 带省略号、上一页和下一页控件的分页导航。
+- [标签页](./tabs.md) — 使用字符串标识和手动或自动激活的标签列表与面板。
