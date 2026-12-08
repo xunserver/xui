@@ -65,7 +65,8 @@ Inventory on `main@ac052f1` (full report in
 Publish exactly one package: **`@xunserver/xui`**.
 
 - Root entry `@xunserver/xui` exports all Core components and types.
-- Component subpaths: `@xunserver/xui/button`, `/input`, …, `/visually-hidden`.
+- Component subpaths: `@xunserver/xui/button`, `/input`, … (the 44 existing
+  component subpaths; `VisuallyHidden` stays a root-only export).
 - DataGrid: `@xunserver/xui/data-grid` (subpath only, marked beta in docs; not a
   root export).
 - Styles and theme:
