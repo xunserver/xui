@@ -54,18 +54,42 @@ function siteCjkCharacters(): Map<string, string[]> {
   return characters
 }
 
+function collectCjkText(text: string, source: string): Map<string, string[]> {
+  const characters = new Map<string, string[]>()
+  for (const char of text) {
+    if (!isCjk(char)) continue
+    const sources = characters.get(char) ?? []
+    if (!sources.includes(source)) sources.push(source)
+    characters.set(char, sources)
+  }
+  return characters
+}
+
 function collectCjk(files: string[]): Map<string, string[]> {
   const characters = new Map<string, string[]>()
   for (const file of files) {
-    const text = readFileSync(path.join(root, file), 'utf8')
-    for (const char of text) {
-      if (!isCjk(char)) continue
-      const sources = characters.get(char) ?? []
-      if (!sources.includes(file)) sources.push(file)
-      characters.set(char, sources)
+    for (const [char, sources] of collectCjkText(
+      readFileSync(path.join(root, file), 'utf8'),
+      file,
+    )) {
+      const merged = characters.get(char) ?? []
+      for (const source of sources) if (!merged.includes(source)) merged.push(source)
+      characters.set(char, merged)
     }
   }
   return characters
+}
+
+function mergeCjk(...maps: Array<Map<string, string[]>>): Map<string, string[]> {
+  const merged = new Map<string, string[]>()
+  for (const map of maps) {
+    for (const [char, sources] of map) {
+      const all = merged.get(char) ?? []
+      for (const source of sources) if (!all.includes(source)) all.push(source)
+      merged.set(char, all)
+    }
+  }
+  return merged
 }
 
 function expectFontsCover(needed: Map<string, string[]>) {
@@ -103,17 +127,30 @@ describe('bundled Chinese web font', () => {
     expectFontsCover(needed)
   })
 
-  it('covers CJK characters inside example sources and quick-start code', () => {
-    const sources = [
-      ...walk('docs/components/examples').filter((file) => file.endsWith('.tsx')),
-      'apps/docs/src/pages/HomePage.tsx',
-      'apps/docs/src/pages/GuidePage.tsx',
-    ]
-    const needed = collectCjk(sources)
-    expect(needed.size).toBeGreaterThan(10)
-    for (const char of ['主', '操', '作', '按', '钮', '保', '存', '更', '改', '应', '用', '入', '口']) {
-      expect(needed.has(char), `${char} is present in code sources`).toBe(true)
+  it('covers CJK characters inside example sources and Chinese code blocks', () => {
+    const exampleSources = walk('docs/components/examples').filter((file) =>
+      file.endsWith('.tsx'),
+    )
+    const examples = collectCjk(exampleSources)
+
+    const home = readFileSync(path.join(root, 'apps/docs/src/pages/HomePage.tsx'), 'utf8')
+    const quickStart = home.match(/zh:\s*`([\s\S]*?)`,\s*en:/)?.[1]
+    expect(quickStart, 'Chinese home quick start').toBeTruthy()
+    const guide = readFileSync(
+      path.join(root, 'apps/docs/src/pages/GuidePage.tsx'),
+      'utf8',
+    ).replaceAll('\\`', '`')
+    const guideCode = [...guide.matchAll(/```[\w-]*\n([\s\S]*?)```/g)]
+      .map((match) => match[1] ?? '')
+      .join('\n')
+    const code = collectCjkText(`${quickStart}\n${guideCode}`, 'Chinese code blocks')
+
+    expect(code.size).toBeGreaterThan(8)
+    for (const phrase of ['应用入口', '保存更改', '可选']) {
+      for (const char of phrase) {
+        expect(code.has(char), `${char} from ${phrase} is present in code blocks`).toBe(true)
+      }
     }
-    expectFontsCover(needed)
+    expectFontsCover(mergeCjk(examples, code))
   })
 })

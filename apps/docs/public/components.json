@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceHash": "sha256:f1f988b60a791862279ffcce6a9d3049b3cf2a543a3d11a1fff44d073601b16a",
+  "sourceHash": "sha256:0299a43e31443bbfc306b0a56432b3a1f8554983a8f93beed4c2c02ea89e8fd1",
   "generatedBy": "scripts/docs/build.mjs",
   "releaseStage": "pre-1.0",
   "defaultLocale": "zh-CN",
@@ -551,7 +551,7 @@
           "descriptionZh": "最简的主操作按钮，使用默认的 secondary 变体。",
           "path": "docs/components/examples/button/basic.tsx",
           "publishedPath": "docs/examples/button/basic.tsx",
-          "source": "import { Button } from '@xui/react'\n\nexport default function ButtonBasic() {\n  return (\n    <div data-testid=\"example-button-basic\">\n      {/* 主操作按钮 */}\n      <Button>Save changes</Button>\n    </div>\n  )\n}\n"
+          "source": "import { Button } from '@xui/react'\n\nexport default function ButtonBasic() {\n  return (\n    <div data-testid=\"example-button-basic\">\n      <Button>Save changes</Button>\n    </div>\n  )\n}\n"
         },
         {
           "id": "variants",
