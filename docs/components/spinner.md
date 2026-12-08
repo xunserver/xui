@@ -1,12 +1,13 @@
 ---
 name: "Spinner"
+nameZh: "加载指示器"
 slug: "spinner"
 category: "feedback"
 package: "@xui/react"
 importPath: "@xui/react/spinner"
 stability: "stable"
 since: "1.0.0-rc.0"
-summary: "Compact loading indicator with an accessible label."
+summary: "带可访问标签的紧凑加载指示器。"
 parts:
   - name: "Spinner"
     props: "SpinnerProps"

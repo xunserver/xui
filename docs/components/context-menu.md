@@ -1,12 +1,13 @@
 ---
 name: "ContextMenu"
+nameZh: "上下文菜单"
 slug: "context-menu"
 category: "overlay"
 package: "@xui/react"
 importPath: "@xui/react/context-menu"
 stability: "stable"
 since: "1.0.0-rc.0"
-summary: "Pointer-positioned menu opened by right click or the context-menu key."
+summary: "由右键或上下文菜单键在指针位置打开的菜单。"
 parts:
   - name: "ContextMenu.Root"
     props: "ContextMenuRootProps"

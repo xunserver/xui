@@ -1,12 +1,13 @@
 ---
 name: "InputGroup"
+nameZh: "输入框组"
 slug: "input-group"
 category: "forms"
 package: "@xui/react"
 importPath: "@xui/react/input-group"
 stability: "stable"
 since: "1.0.0-rc.0"
-summary: "Adds prefixes, suffixes, addons, and actions around an input."
+summary: "在输入框周围添加前缀、后缀、附加项和操作。"
 parts:
   - name: "InputGroup.Root"
     props: "InputGroupRootProps"
@@ -71,100 +72,100 @@ Server-safe: import the namespace from `@xui/react` or the part from `@xui/react
 
 ### `InputGroup.Root`
 
-Props type: `InputGroupRootProps`. Renders `<div>`.
+属性类型：`InputGroupRootProps`。渲染为 `<div>`。
 
-No component-specific props. It accepts the native props listed below.
+没有组件专属属性，只接受下方列出的原生属性。
 
-#### Native `<div>` props
+#### 原生 `<div>` 属性
 
-| Prop | Notes |
+| 参数 | 说明 |
 | --- | --- |
-| `id` | Element id. |
-| `className` | Additional class names. |
-| `style` | Inline styles. |
-| `role` | ARIA role. |
-| `onClick` | Click handler. |
-| `children` | Element children. |
+| `id` | 元素 id。 |
+| `className` | 追加的类名。 |
+| `style` | 内联样式。 |
+| `role` | ARIA 角色。 |
+| `onClick` | 点击事件处理器。 |
+| `children` | 元素子内容。 |
 
 ### `InputGroup.Prefix`
 
-Props type: `InputGroupPrefixProps`. Renders `<span>`.
+属性类型：`InputGroupPrefixProps`。渲染为 `<span>`。
 
-No component-specific props. It accepts the native props listed below.
+没有组件专属属性，只接受下方列出的原生属性。
 
-#### Native `<span>` props
+#### 原生 `<span>` 属性
 
-| Prop | Notes |
+| 参数 | 说明 |
 | --- | --- |
-| `id` | Element id. |
-| `className` | Additional class names. |
-| `style` | Inline styles. |
-| `children` | Element children. |
+| `id` | 元素 id。 |
+| `className` | 追加的类名。 |
+| `style` | 内联样式。 |
+| `children` | 元素子内容。 |
 
 ### `InputGroup.Suffix`
 
-Props type: `InputGroupSuffixProps`. Renders `<span>`.
+属性类型：`InputGroupSuffixProps`。渲染为 `<span>`。
 
-No component-specific props. It accepts the native props listed below.
+没有组件专属属性，只接受下方列出的原生属性。
 
-#### Native `<span>` props
+#### 原生 `<span>` 属性
 
-| Prop | Notes |
+| 参数 | 说明 |
 | --- | --- |
-| `id` | Element id. |
-| `className` | Additional class names. |
-| `style` | Inline styles. |
-| `children` | Element children. |
+| `id` | 元素 id。 |
+| `className` | 追加的类名。 |
+| `style` | 内联样式。 |
+| `children` | 元素子内容。 |
 
 ### `InputGroup.Addon`
 
-Props type: `InputGroupAddonProps`. Renders `<span>`.
+属性类型：`InputGroupAddonProps`。渲染为 `<span>`。
 
-No component-specific props. It accepts the native props listed below.
+没有组件专属属性，只接受下方列出的原生属性。
 
-#### Native `<span>` props
+#### 原生 `<span>` 属性
 
-| Prop | Notes |
+| 参数 | 说明 |
 | --- | --- |
-| `id` | Element id. |
-| `className` | Additional class names. |
-| `style` | Inline styles. |
-| `children` | Element children. |
+| `id` | 元素 id。 |
+| `className` | 追加的类名。 |
+| `style` | 内联样式。 |
+| `children` | 元素子内容。 |
 
 ### `InputGroup.Action`
 
-Props type: `InputGroupActionProps`. Renders `<div>`.
+属性类型：`InputGroupActionProps`。渲染为 `<div>`。
 
-No component-specific props. It accepts the native props listed below.
+没有组件专属属性，只接受下方列出的原生属性。
 
-#### Native `<div>` props
+#### 原生 `<div>` 属性
 
-| Prop | Notes |
+| 参数 | 说明 |
 | --- | --- |
-| `id` | Element id. |
-| `className` | Additional class names. |
-| `style` | Inline styles. |
-| `role` | ARIA role. |
-| `onClick` | Click handler. |
-| `children` | Element children. |
+| `id` | 元素 id。 |
+| `className` | 追加的类名。 |
+| `style` | 内联样式。 |
+| `role` | ARIA 角色。 |
+| `onClick` | 点击事件处理器。 |
+| `children` | 元素子内容。 |
 
 ## Accessibility
 
 Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
 
-**Keyboard**
+**键盘**
 
-- Focus follows the wrapped control.
+- **Focus follows the wrapped control.**：待补充。
 
-**Notes**
+**语义说明**
 
-- InputGroup is visual composition only and does not own the value.
+- 待补充。
 
 ## Theming
 
 Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
 
-**Classes**
+**类名**
 
 - `.xui-input-group`
 - `.xui-input-group-action`
@@ -172,20 +173,20 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 - `.xui-input-group-prefix`
 - `.xui-input-group-suffix`
 
-**Data attributes**
+**数据属性**
 
 _None._
 
-**CSS variables**
+**CSS 变量**
 
 - `--input-group-bg`
 - `--input-group-border`
 
 ## Examples
 
-### `basic`
+### basic
 
-Published source: [`docs/examples/input-group/basic.tsx`](../examples/input-group/basic.tsx).
+已发布源码：[`docs/examples/input-group/basic.tsx`](../examples/input-group/basic.tsx)。
 
 ```tsx
 import { Input, InputGroup } from '@xui/react'
@@ -207,7 +208,7 @@ export default function InputGroupBasic() {
 
 Related components are listed on the component page.
 
-- [Field](./field.md) — Composes a label, control, description, and error with shared ids and ARIA.
-- [Input](./input.md) — Native text input with the XUI control surface.
-- [NumberField](./number-field.md) — Numeric input with native number semantics.
-- [Textarea](./textarea.md) — Native multi-line text control.
+- [表单域](./field.md) — 组合标签、控件、描述和错误信息，并共享 id 与 ARIA 属性。
+- [输入框](./input.md) — 采用 XUI 控件外观的原生文本输入框。
+- [数字输入框](./number-field.md) — 具有原生数字语义的数字输入框。
+- [多行文本框](./textarea.md) — 采用 XUI 控件外观的原生多行文本输入控件。

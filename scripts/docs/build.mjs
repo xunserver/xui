@@ -4,6 +4,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSy
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import ts from 'typescript'
+import { parse as parseYaml } from 'yaml'
 import {
   GENERATED_MARKERS,
   parseFragment,
@@ -14,6 +15,7 @@ const scriptDirectory = path.dirname(fileURLToPath(import.meta.url))
 export const repoRoot = path.resolve(scriptDirectory, '../..')
 const docsRoot = path.join(repoRoot, 'docs')
 const fragmentsDirectory = path.join(docsRoot, 'components')
+const englishFragmentsDirectory = path.join(fragmentsDirectory, 'en')
 const examplesDirectory = path.join(fragmentsDirectory, 'examples')
 const docsApp = path.join(repoRoot, 'apps/docs')
 
@@ -169,8 +171,71 @@ const NATIVE_PROP_NOTES = {
   rowSpan: 'Number of spanned rows.',
 }
 
+const NATIVE_PROP_NOTES_ZH = {
+  value: '当前值。受控时配合 `onChange` 或组件的受控属性使用。',
+  defaultValue: '非受控用法下的初始值。',
+  onChange: '原生 change 事件处理器。',
+  onBlur: '原生 blur 事件处理器。',
+  onFocus: '原生 focus 事件处理器。',
+  name: '表单字段名。',
+  placeholder: '占位提示文本。',
+  type: '原生输入类型。',
+  disabled: '禁用控件。',
+  readOnly: '让值保持只读。',
+  required: '原生必填标记，参与浏览器表单校验。',
+  autoComplete: '自动填充提示。',
+  inputMode: '虚拟键盘类型提示。',
+  pattern: '原生校验正则。',
+  min: '最小值。',
+  max: '最大值。',
+  step: '数值步长。',
+  title: '原生提示文本。',
+  form: '关联的表单 id。',
+  rows: '可见文本行数。',
+  cols: '可见文本列数。',
+  maxLength: '最大文本长度。',
+  wrap: '文本换行方式。',
+  size: '原生 select 的显示行数。',
+  href: '链接目标。',
+  target: '链接打开的目标窗口。',
+  rel: '链接与目标页面的关系。',
+  download: '下载提示。',
+  htmlFor: '关联控件的 id。',
+  className: '追加的类名。',
+  style: '内联样式。',
+  id: '元素 id。',
+  children: '元素子内容。',
+  role: 'ARIA 角色。',
+  onClick: '点击事件处理器。',
+  scope: '表头作用范围。',
+  colSpan: '跨列数。',
+  rowSpan: '跨行数。',
+}
+
 const read = (relativePath) => readFileSync(path.join(repoRoot, relativePath), 'utf8')
 const readJson = (relativePath) => JSON.parse(read(relativePath))
+
+let sharedPropDescriptions = null
+function loadSharedPropDescriptions() {
+  if (sharedPropDescriptions !== null) return sharedPropDescriptions
+  const file = 'docs/components/props-i18n.yml'
+  if (!existsSync(path.join(repoRoot, file))) {
+    sharedPropDescriptions = new Map()
+    return sharedPropDescriptions
+  }
+  const parsed = parseYaml(read(file))
+  const entries = parsed?.props ?? {}
+  sharedPropDescriptions = new Map(
+    Object.entries(entries).map(([name, value]) => [
+      name,
+      {
+        description: typeof value?.en === 'string' ? value.en : '',
+        descriptionZh: typeof value?.zh === 'string' ? value.zh : '',
+      },
+    ]),
+  )
+  return sharedPropDescriptions
+}
 
 function typeShapeFields(declaration) {
   const source = ts.createSourceFile('shape.d.ts', declaration, ts.ScriptTarget.Latest, true)
@@ -338,11 +403,21 @@ function loadDeclarations() {
           if (member.questionToken !== undefined) {
             type = type.replace(/\s*\|\s*undefined\s*$/, '')
           }
+          const jsdoc = ts.getJSDocCommentsAndTags(member)
+          const description = jsdoc
+            .map((comment) =>
+              'comment' in comment && typeof comment.comment === 'string' ? comment.comment : '',
+            )
+            .join(' ')
+            .replace(/@default\s+.+/g, '')
+            .replace(/\s+/g, ' ')
+            .trim()
           own.push({
             name,
             type,
             optional: member.questionToken !== undefined,
             signature: ts.isMethodSignature(member),
+            description,
           })
         }
         const heritage = (node.heritageClauses ?? [])
@@ -466,23 +541,31 @@ function exampleFiles() {
     .sort((a, b) => a.localeCompare(b))
 }
 
-function loadFragments() {
-  if (!existsSync(fragmentsDirectory)) return []
-  const files = readdirSync(fragmentsDirectory)
+function loadFragmentDirectory(directory, locale) {
+  if (!existsSync(directory)) return []
+  const files = readdirSync(directory)
     .filter((name) => name.endsWith('.md'))
     .sort((a, b) => a.localeCompare(b))
   return files.map((name) => {
-    const absolute = path.join(fragmentsDirectory, name)
+    const absolute = path.join(directory, name)
     const text = readFileSync(absolute, 'utf8')
     const parsed = parseFragment(text)
     return {
       file: posix(path.relative(repoRoot, absolute)),
       text,
+      locale,
       frontmatter: parsed.frontmatter,
       body: parsed.body,
       parseError: parsed.error,
     }
   })
+}
+
+function loadFragments() {
+  return {
+    zh: loadFragmentDirectory(fragmentsDirectory, 'zh'),
+    en: loadFragmentDirectory(englishFragmentsDirectory, 'en'),
+  }
 }
 
 function sourceHash(inputs) {
@@ -501,55 +584,111 @@ function nativePropsFor(nativeElement) {
   return (NATIVE_PROPS[nativeElement] ?? []).map((name) => ({
     name,
     note: NATIVE_PROP_NOTES[name] ?? 'Forwarded unchanged to the native element.',
+    noteZh: NATIVE_PROP_NOTES_ZH[name] ?? '原样转发到原生元素。',
   }))
+}
+
+function normalizeKeyboard(entries) {
+  if (!Array.isArray(entries)) return []
+  return entries
+    .map((entry) => {
+      if (typeof entry === 'string') return { keys: entry, description: entry, descriptionZh: '' }
+      if (entry === null || typeof entry !== 'object') return null
+      const keys = typeof entry.keys === 'string' ? entry.keys : ''
+      const description = typeof entry.description === 'string' ? entry.description : ''
+      const descriptionZh =
+        typeof entry.descriptionZh === 'string'
+          ? entry.descriptionZh
+          : typeof entry.description === 'string' && /[\u4e00-\u9fff]/.test(entry.description)
+            ? entry.description
+            : ''
+      return keys === '' ? null : { keys, description, descriptionZh }
+    })
+    .filter((entry) => entry !== null)
+}
+
+function bilingualPropDescription(name, description, fragment) {
+  const shared = loadSharedPropDescriptions().get(name)
+  const overrideZh = fragment?.frontmatter?.propsZh?.[name]
+  const overrideEn = fragment?.frontmatter?.propsEn?.[name]
+  return {
+    description:
+      overrideEn ??
+      (shared?.description || description || ''),
+    descriptionZh: overrideZh ?? shared?.descriptionZh ?? '',
+  }
 }
 
 function escapeTable(value) {
   return String(value).replaceAll('|', '\\|').replaceAll('\n', ' ')
 }
 
-function renderPropTable(props) {
+function renderPropTable(props, locale) {
   if (props.length === 0) return ''
+  const header =
+    locale === 'zh'
+      ? '| 参数 | 说明 | 类型 | 默认值 |\n| --- | --- | --- | --- |'
+      : '| Prop | Description | Type | Default |\n| --- | --- | --- | --- |'
   const rows = props
-    .map(
-      (prop) =>
-        `| \`${escapeTable(prop.name)}\` | \`${escapeTable(prop.type)}\` | ${
-          prop.optional ? 'yes' : 'no'
-        } | ${prop.default === undefined ? '—' : `\`${escapeTable(prop.default)}\``} |`,
-    )
+    .map((prop) => {
+      const description = locale === 'zh' ? prop.descriptionZh : prop.description
+      return `| \`${escapeTable(prop.name)}\` | ${escapeTable(description || '—')} | \`${escapeTable(
+        prop.type,
+      )}\` | ${prop.default === undefined ? '—' : `\`${escapeTable(prop.default)}\``} |`
+    })
     .join('\n')
-  return `| Prop | Type | Optional | Default |\n| --- | --- | --- | --- |\n${rows}\n`
+  return `${header}\n${rows}\n`
 }
 
-function renderPropsMarkdown(component, parts) {
+function renderPropsMarkdown(component, parts, locale) {
+  const zh = locale === 'zh'
   const sections = []
   for (const part of parts) {
     const lines = [`### \`${part.name}\``, '']
     lines.push(
       part.element === ''
-        ? `Props type: \`${part.propsType}\`.`
-        : `Props type: \`${part.propsType}\`. Renders \`<${part.element}>\`.`,
+        ? (zh ? `属性类型：\`${part.propsType}\`。` : `Props type: \`${part.propsType}\`.`)
+        : (zh
+            ? `属性类型：\`${part.propsType}\`。渲染为 \`<${part.element}>\`。`
+            : `Props type: \`${part.propsType}\`. Renders \`<${part.element}>\`.`),
     )
     lines.push('')
     if (part.props.length === 0) {
-      lines.push('No component-specific props. It accepts the native props listed below.')
+      lines.push(
+        zh
+          ? '没有组件专属属性，只接受下方列出的原生属性。'
+          : 'No component-specific props. It accepts the native props listed below.',
+      )
       lines.push('')
     } else {
-      lines.push(renderPropTable(part.props))
+      lines.push(renderPropTable(part.props, locale))
     }
-    const native = nativePropsFor(part.nativeElement)
+    const native = part.nativeProps
     if (native.length > 0) {
       if (part.props.length === 0) {
         const rows = native
-          .map((prop) => `| \`${prop.name}\` | ${prop.note} |`)
+          .map((prop) => `| \`${prop.name}\` | ${zh ? prop.noteZh : prop.note} |`)
           .join('\n')
-        lines.push(`#### Native \`<${part.nativeElement}>\` props`, '')
-        lines.push(`| Prop | Notes |\n| --- | --- |\n${rows}\n`)
+        lines.push(
+          zh
+            ? `#### 原生 \`<${part.nativeElement}>\` 属性`
+            : `#### Native \`<${part.nativeElement}>\` props`,
+          '',
+        )
+        lines.push(
+          zh
+            ? `| 参数 | 说明 |\n| --- | --- |\n${rows}\n`
+            : `| Prop | Notes |\n| --- | --- |\n${rows}\n`,
+        )
       } else {
         lines.push(
-          `Also accepts native \`<${part.nativeElement}>\` props: ${native
-            .map((prop) => `\`${prop.name}\``)
-            .join(', ')}.`,
+          zh
+            ? `同时接受原生 \`<${part.nativeElement}>\` 属性：${native
+                .map((prop) => `\`${prop.name}\``)
+                .join('、')}。`
+            : `Also accepts native \`<${part.nativeElement}>\` props: ${native
+                .map((prop) => `\`${prop.name}\``)
+                .join(', ')}.`,
         )
         lines.push('')
       }
@@ -564,21 +703,27 @@ function renderPropsMarkdown(component, parts) {
           `#### \`${shape.name}\`\n\n\`\`\`ts\n${shape.declaration.trim()}\n\`\`\``,
       )
       .join('\n\n')
-    sections.push(`### Type shapes\n\n${shapes}`)
+    sections.push(zh ? `### 类型结构\n\n${shapes}` : `### Type shapes\n\n${shapes}`)
   }
 
   return sections.join('\n\n')
 }
 
-function renderExamplesMarkdown(component, exampleSources) {
+function renderExamplesMarkdown(component, exampleSources, locale) {
+  const zh = locale === 'zh'
   return component.examples
     .map((example) => {
       const source = exampleSources.get(example.path) ?? ''
       const relative = `../examples/${component.slug}/${example.id}.tsx`
+      const title = zh ? example.titleZh : example.title
+      const description = zh ? example.descriptionZh : example.description
       return [
-        `### \`${example.id}\``,
+        `### ${title || `\`${example.id}\``}`,
         '',
-        `Published source: [\`docs/examples/${component.slug}/${example.id}.tsx\`](${relative}).`,
+        ...(description ? [description, ''] : []),
+        zh
+          ? `已发布源码：[\`docs/examples/${component.slug}/${example.id}.tsx\`](${relative})。`
+          : `Published source: [\`docs/examples/${component.slug}/${example.id}.tsx\`](${relative}).`,
         '',
         '```tsx',
         source.trimEnd(),
@@ -592,41 +737,64 @@ function renderList(values, formatter = (value) => `- \`${value}\``) {
   return values.length === 0 ? '_None._' : values.map(formatter).join('\n')
 }
 
-function renderAccessibilityMarkdown(component) {
+function renderAccessibilityMarkdown(component, locale) {
+  const zh = locale === 'zh'
+  const keyboard = component.a11y.keyboard
+    .map((entry) =>
+      zh
+        ? `- **${entry.keys}**：${entry.descriptionZh || '待补充。'}`
+        : `- **${entry.keys}**: ${entry.description || 'Not documented.'}`,
+    )
+  const notes = component.a11y.notes.map((note) =>
+    zh ? `- ${note.textZh || '待补充。'}` : `- ${note.text}`,
+  )
   return [
-    '**Keyboard**',
+    zh ? '**键盘**' : '**Keyboard**',
     '',
-    renderList(component.keyboard, (value) => `- ${value}`),
+    keyboard.length === 0 ? (zh ? '_无。_' : '_None._') : keyboard.join('\n'),
     '',
-    '**Notes**',
+    zh ? '**语义说明**' : '**Notes**',
     '',
-    renderList(component.a11yNotes, (value) => `- ${value}`),
+    notes.length === 0 ? (zh ? '_无。_' : '_None._') : notes.join('\n'),
   ].join('\n')
 }
 
-function renderThemingMarkdown(component) {
+function renderThemingMarkdown(component, locale) {
+  const zh = locale === 'zh'
   return [
-    '**Classes**',
+    zh ? '**类名**' : '**Classes**',
     '',
     renderList(component.classes),
     '',
-    '**Data attributes**',
+    zh ? '**数据属性**' : '**Data attributes**',
     '',
     renderList(component.dataAttributes),
     '',
-    '**CSS variables**',
+    zh ? '**CSS 变量**' : '**CSS variables**',
     '',
     renderList(component.cssVariables),
   ].join('\n')
 }
 
-function renderRelatedMarkdown(component, componentsBySlug) {
-  if (component.related.length === 0) return '_None._'
+function renderRelatedMarkdown(component, componentsBySlug, locale) {
+  if (component.related.length === 0) return locale === 'zh' ? '_无。_' : '_None._'
   return component.related
     .map((slug) => {
       const related = componentsBySlug.get(slug)
-      const name = related?.name ?? slug
-      return `- [${name}](./${slug}.md)${related === undefined ? '' : ` — ${related.summary}`}`
+      const name =
+        related === undefined
+          ? slug
+          : locale === 'zh'
+            ? related.nameZh
+            : related.name
+      const summary =
+        related === undefined
+          ? ''
+          : locale === 'zh'
+            ? related.summaryZh
+            : related.summary
+      const href = locale === 'zh' ? `./${slug}.md` : `../${slug}.md`
+      return `- [${name}](${href})${summary ? ` — ${summary}` : ''}`
     })
     .join('\n')
 }
@@ -641,15 +809,15 @@ function appendToSection(text, heading, extra) {
   })
 }
 
-function renderExpandedFragment(component, fragment, componentsBySlug, exampleSources) {
-  const props = renderPropsMarkdown(component, component.parts)
-  const examples = renderExamplesMarkdown(component, exampleSources)
+function renderExpandedFragment(component, fragment, componentsBySlug, exampleSources, locale) {
+  const props = renderPropsMarkdown(component, component.parts, locale)
+  const examples = renderExamplesMarkdown(component, exampleSources, locale)
   let text = fragment.text
     .replace(GENERATED_MARKERS.Props, props)
     .replace(GENERATED_MARKERS.Examples, examples)
-  text = appendToSection(text, 'Accessibility', renderAccessibilityMarkdown(component))
-  text = appendToSection(text, 'Theming', renderThemingMarkdown(component))
-  text = appendToSection(text, 'Related', renderRelatedMarkdown(component, componentsBySlug))
+  text = appendToSection(text, 'Accessibility', renderAccessibilityMarkdown(component, locale))
+  text = appendToSection(text, 'Theming', renderThemingMarkdown(component, locale))
+  text = appendToSection(text, 'Related', renderRelatedMarkdown(component, componentsBySlug, locale))
   return text.endsWith('\n') ? text : `${text}\n`
 }
 
@@ -662,74 +830,119 @@ export function computeArtifacts() {
   const examples = exampleFiles()
 
   const errors = []
-  const fragmentSlugs = new Set()
-  for (const fragment of fragments) {
-    if (fragment.parseError !== null) {
-      errors.push(`${fragment.file}: ${fragment.parseError}`)
-      continue
+  const fragmentSlugs = { zh: new Set(), en: new Set() }
+  const usable = { zh: [], en: [] }
+
+  for (const locale of ['zh', 'en']) {
+    for (const fragment of fragments[locale]) {
+      if (fragment.parseError !== null) {
+        errors.push(`${fragment.file}: ${fragment.parseError}`)
+        continue
+      }
+      const frontmatter = fragment.frontmatter
+      if (typeof frontmatter.slug === 'string') fragmentSlugs[locale].add(frontmatter.slug)
+      usable[locale].push(fragment)
     }
-    const frontmatter = fragment.frontmatter
-    if (typeof frontmatter.slug === 'string') fragmentSlugs.add(frontmatter.slug)
+  }
+
+  for (const locale of ['zh', 'en']) {
+    for (const fragment of usable[locale]) {
+      const frontmatter = fragment.frontmatter
+      const slug = frontmatter.slug
+      const missingExampleFiles = examples.filter((file) => file.includes(`/examples/${slug}/`))
+      const fragmentErrors = validateFragment(frontmatter, fragment.body, {
+        locale,
+        interfaceExists: (name) => declarations.interfaces.has(name),
+        typeShapeExists: (name) =>
+          declarations.interfaces.has(name) || declarations.typeAliases.has(name),
+        fileExists: (relative) => existsSync(path.join(repoRoot, relative)),
+        relatedExists: (related) => fragmentSlugs[locale].has(related),
+        propExists: (fm, propName) =>
+          (fm.parts ?? []).some((part) => {
+            const declaration = declarations.interfaces.get(part.props)
+            return declaration?.props.some((prop) => prop.name === propName) ?? false
+          }),
+      })
+      errors.push(...fragmentErrors.map((error) => `${fragment.file}: ${error}`))
+
+      if (missingExampleFiles.length === 0) {
+        errors.push(`${fragment.file}: no example files under docs/components/examples/${slug}/`)
+      }
+      for (const file of missingExampleFiles) {
+        const id = path.basename(file, '.tsx')
+        if (!(frontmatter.examples ?? []).some((example) => example.id === id)) {
+          errors.push(`${file}: example is not listed in ${fragment.file}`)
+        }
+        const source = readFileSync(path.join(repoRoot, file), 'utf8')
+        if (!source.includes(`data-testid="example-${slug}-${id}"`)) {
+          errors.push(`${file}: root must carry data-testid="example-${slug}-${id}"`)
+        }
+      }
+      for (const example of frontmatter.examples ?? []) {
+        const relative = `docs/components/examples/${slug}/${example.id}.tsx`
+        if (!existsSync(path.join(repoRoot, relative))) {
+          errors.push(`${fragment.file}: missing example ${relative}`)
+        }
+      }
+
+      const declaredValidator = (list, label, check) => {
+        for (const value of list ?? []) {
+          if (!check(value)) errors.push(`${fragment.file}: ${label} ${value} does not exist in the built package`)
+        }
+      }
+      declaredValidator(frontmatter.theming?.classes, 'class', (value) => styles.includes(value))
+      declaredValidator(frontmatter.theming?.dataAttributes, 'data attribute', (value) => sources.includes(value))
+      declaredValidator(frontmatter.theming?.cssVariables, 'CSS variable', (value) => cssVariables.has(value))
+    }
+  }
+
+  const enBySlug = new Map(
+    usable.en.map((fragment) => [fragment.frontmatter.slug, fragment]),
+  )
+  const zhBySlug = new Map(
+    usable.zh.map((fragment) => [fragment.frontmatter.slug, fragment]),
+  )
+
+  for (const slug of fragmentSlugs.zh) {
+    if (!fragmentSlugs.en.has(slug)) errors.push(`docs/components/${slug}.md: missing English fragment`)
+  }
+  for (const slug of fragmentSlugs.en) {
+    if (!fragmentSlugs.zh.has(slug)) errors.push(`docs/components/en/${slug}.md: missing Chinese fragment`)
   }
 
   const components = []
-  for (const fragment of fragments) {
-    if (fragment.parseError !== null) continue
+  for (const fragment of usable.zh) {
     const frontmatter = fragment.frontmatter
     const slug = frontmatter.slug
-    const missingExampleFiles = examples.filter((file) => file.includes(`/examples/${slug}/`))
-    const fragmentErrors = validateFragment(frontmatter, fragment.body, {
-      interfaceExists: (name) => declarations.interfaces.has(name),
-      typeShapeExists: (name) =>
-        declarations.interfaces.has(name) || declarations.typeAliases.has(name),
-      fileExists: (relative) => existsSync(path.join(repoRoot, relative)),
-      relatedExists: (related) => fragmentSlugs.has(related),
-      propExists: (fm, propName) =>
-        (fm.parts ?? []).some((part) => {
-          const declaration = declarations.interfaces.get(part.props)
-          return declaration?.props.some((prop) => prop.name === propName) ?? false
-        }),
-    })
-    errors.push(...fragmentErrors.map((error) => `${fragment.file}: ${error}`))
+    const english = enBySlug.get(slug)
+    if (english === undefined) continue
+    const enFrontmatter = english.frontmatter
 
-    if (missingExampleFiles.length === 0) {
-      errors.push(`${fragment.file}: no example files under docs/components/examples/${slug}/`)
+    if (frontmatter.name !== enFrontmatter.name) {
+      errors.push(`${fragment.file}: name ${frontmatter.name} must match English name ${enFrontmatter.name}`)
     }
-    for (const file of missingExampleFiles) {
-      const id = path.basename(file, '.tsx')
-      if (!(frontmatter.examples ?? []).some((example) => example.id === id)) {
-        errors.push(`${file}: example is not listed in ${fragment.file}`)
-      }
-      const source = readFileSync(path.join(repoRoot, file), 'utf8')
-      if (!source.includes(`data-testid="example-${slug}-${id}"`)) {
-        errors.push(`${file}: root must carry data-testid="example-${slug}-${id}"`)
+    for (const key of ['slug', 'category', 'package', 'importPath', 'stability', 'since']) {
+      if (frontmatter[key] !== enFrontmatter[key]) {
+        errors.push(`${fragment.file}: ${key} must match the English fragment`)
       }
     }
-    for (const example of frontmatter.examples ?? []) {
-      const relative = `docs/components/examples/${slug}/${example.id}.tsx`
-      if (!existsSync(path.join(repoRoot, relative))) {
-        errors.push(`${fragment.file}: missing example ${relative}`)
-      }
+    const zhExampleIds = (frontmatter.examples ?? []).map((example) => example.id)
+    const enExampleIds = (enFrontmatter.examples ?? []).map((example) => example.id)
+    if (zhExampleIds.join('|') !== enExampleIds.join('|')) {
+      errors.push(`${fragment.file}: examples must list the same ids in the same order as the English fragment`)
     }
-
-    const declaredValidator = (list, label, check) => {
-      for (const value of list ?? []) {
-        if (!check(value)) errors.push(`${fragment.file}: ${label} ${value} does not exist in the built package`)
-      }
-    }
-    declaredValidator(frontmatter.theming?.classes, 'class', (value) => styles.includes(value))
-    declaredValidator(frontmatter.theming?.dataAttributes, 'data attribute', (value) => sources.includes(value))
-    declaredValidator(frontmatter.theming?.cssVariables, 'CSS variable', (value) => cssVariables.has(value))
 
     const parts = (frontmatter.parts ?? []).map((part) => {
       const declaration = declarations.interfaces.get(part.props)
       const props = (declaration?.props ?? []).map((prop) => {
         const defaultValue = frontmatter.propDefaults?.[prop.name]
+        const descriptions = bilingualPropDescription(prop.name, prop.description, fragment)
         return {
           name: prop.name,
           type: prop.type,
           optional: prop.optional,
           ...(defaultValue === undefined ? {} : { default: defaultValue }),
+          ...descriptions,
         }
       })
       return {
@@ -803,8 +1016,80 @@ export function computeArtifacts() {
         ? [derivedImportPath]
         : sortStrings(['@xui/react', derivedImportPath])
 
+    const zhKeyboard = normalizeKeyboard(frontmatter.a11y?.keyboard)
+    const enKeyboard = normalizeKeyboard(enFrontmatter.a11y?.keyboard)
+    const keyboard = zhKeyboard.map((entry, index) => ({
+      keys: enKeyboard[index]?.keys ?? entry.keys,
+      description: enKeyboard[index]?.description ?? '',
+      descriptionZh: entry.descriptionZh,
+    }))
+    for (const entry of enKeyboard.slice(zhKeyboard.length)) {
+      keyboard.push(entry)
+    }
+
+    const zhNotes = (frontmatter.a11y?.notes ?? []).map((note) => String(note))
+    const enNotes = (enFrontmatter.a11y?.notes ?? []).map((note) => String(note))
+    const a11yNotes = zhNotes.map((noteZh, index) => ({
+      text: enNotes[index] ?? '',
+      textZh: /[一-鿿]/.test(noteZh) ? noteZh : '',
+    }))
+    for (const note of enNotes.slice(zhNotes.length)) {
+      a11yNotes.push({ text: note, textZh: '' })
+    }
+
+    const enExamplesById = new Map(
+      (enFrontmatter.examples ?? []).map((example) => [example.id, example]),
+    )
+    const componentExamples = (frontmatter.examples ?? [])
+      .map((example) => {
+        const enExample = enExamplesById.get(example.id) ?? {}
+        const relative = `docs/components/examples/${slug}/${example.id}.tsx`
+        const titleZh = example.titleZh ?? example.title ?? example.id
+        const descriptionZh = example.descriptionZh ?? example.description ?? ''
+        return {
+          id: example.id,
+          title: enExample.title ?? example.title ?? example.id,
+          titleZh,
+          description: enExample.description ?? example.description ?? '',
+          descriptionZh,
+          path: relative,
+          publishedPath: `docs/examples/${slug}/${example.id}.tsx`,
+          source: read(relative),
+        }
+      })
+
+    const contentLocale = frontmatter.contentLocale === 'zh-CN' ? 'zh-CN' : null
+    if (contentLocale === 'zh-CN') {
+      if (typeof frontmatter.nameZh !== 'string') {
+        errors.push(`${fragment.file}: contentLocale zh-CN requires nameZh`)
+      }
+      if (!/[一-鿿]/.test(String(frontmatter.summary))) {
+        errors.push(`${fragment.file}: contentLocale zh-CN requires a Chinese summary`)
+      }
+      if (!Array.isArray(frontmatter.whenToUse) || frontmatter.whenToUse.length === 0) {
+        errors.push(`${fragment.file}: contentLocale zh-CN requires whenToUse`)
+      }
+      if (!Array.isArray(frontmatter.notes) || frontmatter.notes.length === 0) {
+        errors.push(`${fragment.file}: contentLocale zh-CN requires notes`)
+      }
+      for (const example of componentExamples) {
+        if (!/[一-鿿]/.test(example.titleZh) || !/[一-鿿]/.test(example.descriptionZh)) {
+          errors.push(`${fragment.file}: example ${example.id} needs a Chinese title and description`)
+        }
+      }
+    }
+
+    const keywords = sortStrings([
+      ...(frontmatter.keywords ?? []),
+      ...(enFrontmatter.keywords ?? []),
+      slug,
+      frontmatter.name,
+      frontmatter.nameZh ?? '',
+    ])
+
     components.push({
-      name: frontmatter.name,
+      name: enFrontmatter.name,
+      nameZh: frontmatter.nameZh ?? frontmatter.name,
       slug,
       category: frontmatter.category,
       package: packageName,
@@ -812,7 +1097,14 @@ export function computeArtifacts() {
       imports,
       stability: frontmatter.stability,
       since: frontmatter.since,
-      summary: frontmatter.summary,
+      summary: enFrontmatter.summary,
+      summaryZh: frontmatter.summary,
+      whenToUse: enFrontmatter.whenToUse ?? [],
+      whenToUseZh: frontmatter.whenToUse ?? [],
+      notes: enFrontmatter.notes ?? [],
+      notesZh: frontmatter.notes ?? [],
+      keywords,
+      contentLocale,
       parts,
       props,
       typeShapes,
@@ -821,21 +1113,11 @@ export function computeArtifacts() {
       classes: sortStrings(frontmatter.theming?.classes ?? []),
       dataAttributes: sortStrings(frontmatter.theming?.dataAttributes ?? []),
       cssVariables: sortStrings(frontmatter.theming?.cssVariables ?? []),
-      keyboard: frontmatter.a11y?.keyboard ?? [],
-      a11yNotes: frontmatter.a11y?.notes ?? [],
-      examples: (frontmatter.examples ?? [])
-        .map((example) => {
-          const relative = `docs/components/examples/${slug}/${example.id}.tsx`
-          return {
-            id: example.id,
-            path: relative,
-            publishedPath: `docs/examples/${slug}/${example.id}.tsx`,
-            source: read(relative),
-          }
-        })
-        .sort((a, b) => a.id.localeCompare(b.id)),
+      a11y: { keyboard, notes: a11yNotes },
+      examples: componentExamples,
       related: sortStrings(frontmatter.related ?? []),
       docs: `/components/${slug}/`,
+      docsEn: `/en/components/${slug}/`,
     })
   }
 
@@ -870,6 +1152,8 @@ export function computeArtifacts() {
       sourceHash: 'sha256:placeholder',
       generatedBy: 'scripts/docs/build.mjs',
       releaseStage: 'pre-1.0',
+      defaultLocale: 'zh-CN',
+      locales: ['zh-CN', 'en'],
       core: {
         package: corePackage.name,
         version: corePackage.version,
@@ -890,7 +1174,9 @@ export function computeArtifacts() {
   )}\n`
 
   const inputs = []
-  for (const fragment of fragments) inputs.push([fragment.file, fragment.text])
+  for (const locale of ['zh', 'en']) {
+    for (const fragment of fragments[locale]) inputs.push([fragment.file, fragment.text])
+  }
   for (const file of examples) inputs.push([file, read(file)])
   for (const file of [
     ...walk(path.join(repoRoot, 'packages/react/dist')).filter((file) => file.endsWith('.d.ts')),
@@ -907,6 +1193,7 @@ export function computeArtifacts() {
     'fixtures/company-theme/src/company-theme.css',
     'packages/react/package.json',
     'packages/data-grid/package.json',
+    'docs/components/props-i18n.yml',
   ]) {
     inputs.push([file, read(file)])
   }
@@ -916,9 +1203,10 @@ export function computeArtifacts() {
   manifest.sourceHash = hash
   const manifestOutput = `${JSON.stringify(manifest, null, 2)}\n`
 
-  const llms = renderLlms(manifest)
+  const llms = renderLlms(manifest, 'zh')
+  const llmsEn = renderLlms(manifest, 'en')
   const registry = renderRegistry(components, examples)
-  const llmsModule = `// Generated by scripts/docs/build.mjs. Do not edit.\nexport const llmsText = ${JSON.stringify(llms)}\n`
+  const llmsModule = `// Generated by scripts/docs/build.mjs. Do not edit.\nexport const llmsText = ${JSON.stringify(llms)}\nexport const llmsEnText = ${JSON.stringify(llmsEn)}\n`
   const routeModule = `// Generated by scripts/docs/build.mjs. Do not edit.\nexport const routes = ${JSON.stringify(
     renderRoutes(components),
     null,
@@ -943,17 +1231,20 @@ export function computeArtifacts() {
   const componentsBySlug = new Map(components.map((component) => [component.slug, component]))
   const exampleSources = new Map(examples.map((file) => [file, read(file)]))
   const expandedFiles = {}
-  for (const fragment of fragments) {
-    if (fragment.parseError !== null) continue
-    const slug = fragment.frontmatter.slug
-    const component = componentsBySlug.get(slug)
-    if (component === undefined) continue
-    expandedFiles[`apps/docs/public/docs/components/${slug}.md`] = renderExpandedFragment(
-      component,
-      fragment,
-      componentsBySlug,
-      exampleSources,
-    )
+  for (const locale of ['zh', 'en']) {
+    for (const fragment of usable[locale]) {
+      const slug = fragment.frontmatter.slug
+      const component = componentsBySlug.get(slug)
+      if (component === undefined) continue
+      const directory = locale === 'zh' ? 'apps/docs/public/docs/components' : 'apps/docs/public/docs/components/en'
+      expandedFiles[`${directory}/${slug}.md`] = renderExpandedFragment(
+        component,
+        fragment,
+        componentsBySlug,
+        exampleSources,
+        locale,
+      )
+    }
   }
 
   return {
@@ -961,6 +1252,7 @@ export function computeArtifacts() {
     files: {
       'apps/docs/public/components.json': manifestOutput,
       'apps/docs/public/llms.txt': llms,
+      'apps/docs/public/llms-en.txt': llmsEn,
       ...expandedFiles,
       'apps/docs/src/generated/examples.tsx': registry,
       'apps/docs/src/generated/manifest.json': manifestOutput,
@@ -972,10 +1264,11 @@ export function computeArtifacts() {
 }
 
 function renderRoutes(components) {
-  const routes = ['/', '/components/']
-  for (const component of components) routes.push(`/components/${component.slug}/`)
-  routes.push('/guides/installation/', '/guides/theming/', '/guides/ai/', '/guides/data-grid/')
-  return routes
+  const zh = ['/', '/components/']
+  for (const component of components) zh.push(`/components/${component.slug}/`)
+  zh.push('/guides/installation/', '/guides/theming/', '/guides/ai/', '/guides/data-grid/', '/live-demo/')
+  const en = zh.map((route) => (route === '/' ? '/en/' : `/en${route}`))
+  return [...zh, ...en]
 }
 
 function renderRegistry(components) {
@@ -1004,14 +1297,142 @@ export function getExample(slug: string, id: string): ComponentType | undefined 
 `
 }
 
-function renderLlms(manifest) {
+function renderLlms(manifest, locale) {
+  const zh = locale === 'zh'
   const core = manifest.core
   const rows = manifest.components
-    .map(
-      (component) =>
-        `| ${component.name} | \`${component.importPath}\` | ${component.summary} | ${component.docs} |`,
+    .map((component) =>
+      zh
+        ? `| ${component.nameZh} (${component.name}) | \`${component.importPath}\` | ${component.summaryZh} | ${component.docs} |`
+        : `| ${component.name} | \`${component.importPath}\` | ${component.summary} | ${component.docsEn} |`,
     )
     .join('\n')
+  const examples = manifest.components
+    .map((component) => {
+      const example = component.examples[0]
+      const source = example === undefined ? '' : example.source.trimEnd()
+      const title = example === undefined ? component.name : zh ? example.titleZh : example.title
+      const fragment = zh
+        ? `/docs/components/${component.slug}.md`
+        : `/docs/components/en/${component.slug}.md`
+      return `### ${title}
+
+\`\`\`tsx
+${source}
+\`\`\`
+
+${zh ? '完整片段' : 'Fragment'}: [\`${fragment}\`](${fragment})`
+    })
+    .join('\n\n')
+  const fragments = manifest.components
+    .map((component) =>
+      zh
+        ? `- [${component.nameZh}](/docs/components/${component.slug}.md)`
+        : `- [${component.name}](/docs/components/en/${component.slug}.md)`,
+    )
+    .join('\n')
+
+  if (zh) {
+    return `# XUI
+
+> XUI 是面向高密度桌面界面的 React 组件库。本文件由构建产物与组件片段生成，供 AI 代理直接阅读。
+
+由 \`scripts/docs/build.mjs\` 生成。源码哈希：\`${manifest.sourceHash}\`。
+
+发布阶段：\`${manifest.releaseStage}\`。仓库中的 Core 版本为 \`${core.version}\`，DataGrid 版本为 \`${manifest.dataGrid.version}\`；API 仍处于 1.0 之前，请固定版本后再使用。片段中的 \`since\` 描述目标 1.0 版本线，不代表已经发布稳定版。
+
+Core 包：\`${core.package}\` ${core.version}。DataGrid：\`@xui/data-grid\` ${manifest.dataGrid.version}（beta）。
+
+## 安装
+
+\`\`\`bash
+pnpm add ${core.package} @xui/theme
+\`\`\`
+
+需要虚拟化网格时单独安装 \`@xui/data-grid\`；它是独立的 0.x 包。
+
+## CSS 引入顺序
+
+先引入主题，再引入 Core 样式，然后引入 DataGrid 样式，最后是可选的 Tailwind 桥接层：
+
+\`\`\`css
+@import "@xui/theme/trading-dark.css";
+@import "@xui/react/styles.css";
+@import "@xui/data-grid/styles.css";
+@import "@xui/tailwind";
+\`\`\`
+
+Tailwind 是可选项，Core 运行时不依赖 Tailwind。
+
+## 主题与密度
+
+把 \`data-xui-theme\` 设为 \`trading-dark\`、\`trading-light\` 或应用自定义主题。把 \`data-xui-density\` 设为 \`compact\`、\`default\` 或 \`comfortable\`。两个属性都会继承，因此可以只作用于某个子树。
+
+## 组合方式（仅 render）
+
+需要替换渲染元素或与路由链接组合时，组件接受 \`render\` 元素。XUI 不提供克隆子节点的组合属性。
+
+## 状态词汇
+
+\`open\`、\`value\`、\`checked\`、\`pressed\`、\`invalid\`、\`disabled\`、\`readOnly\` 和 \`loading\` 在所有组件中含义一致。受控属性分别配合 \`onOpenChange\`、\`onValueChange\`、\`onCheckedChange\`、\`onPressedChange\` 或原生 \`onChange\`。
+
+## 服务端组件与复合命名空间
+
+复合组件族是服务端安全的命名空间。可以从包根导入整个命名空间，也可以从子路径导入具名部件：
+
+\`\`\`tsx
+import { Dialog } from '@xui/react'
+import { Dialog as DialogPart } from '@xui/react/dialog'
+\`\`\`
+
+不要为了修复打包问题而随意添加 client 指令。只有自身持有浏览器状态的组件才是客户端组件。
+
+## DataGrid（独立的 0.x 包）
+
+DataGrid 不是增强版 Table。它拥有自己的滚动视口，必须通过 \`getRowId\` 提供稳定行标识，使用固定行高，并且仍是 beta。Table 是不做虚拟化的语义化 HTML 表格。
+
+## 组件
+
+| 名称 | 导入 | 简介 | 文档 |
+| --- | --- | --- | --- |
+${rows}
+
+## 快速开始示例
+
+每个代码块是该组件第一个经过测试的示例。展开后的片段还包含全部属性、原生属性、类型结构和所有示例源码：
+
+${examples}
+
+## 常见陷阱
+
+- 没有克隆子节点的组合属性，请使用 \`render\`。
+- 公开类型中不出现第三方引擎属性，请使用 \`side\`、\`distance\`、\`align\` 等 XUI 名称。
+- Core 不要求 Tailwind。
+- 引入顺序是主题、Core 样式、DataGrid 样式，最后是可选 Tailwind 桥接层。
+- 复合命名空间是服务端安全的；只有有状态的叶子组件需要客户端边界。
+- DataGrid 不是 Table。
+- XUI 没有 Workspace 或停靠 API。
+- 布局持久化属于应用职责，XUI 不保存布局。
+- \`Field.Root required\` 会把原生 \`required\` 传给控件。如果用 \`invalid\` 和 \`Field.Error\` 实现 XUI 校验，请在表单上设置 \`noValidate\`，否则浏览器会在 \`onSubmit\` 之前阻止提交。
+- 在 Field 中，\`invalid\` 是你维护的校验状态；\`hasError\` 告诉客户端组合逻辑存在 \`Field.Error\` 子元素；只有 \`invalid\` 为 true 时 \`Field.Error\` 才会渲染。
+- 服务端组件向 Field 组合子元素时，请显式传入 \`hasDescription\` 和 \`hasError\`，因为客户端无法检查服务端渲染的子元素。
+- DataGrid 的选择模式是 \`none\`、\`single\` 和 \`multiple\`。行标识始终来自 \`getRowId\`；0.x 中 \`rowHeight\` 固定；实时数据由应用自己的 store 提供。
+- DataGrid 键盘：方向键移动一个单元格，Home/End 在当前行内移动，启用选择后按 Space 切换行选择。
+- 在 Dialog、Drawer 或 AlertDialog 内打开的浮层会自动挂载到该模态内容中，不需要额外的 portal 容器或主题包裹。
+
+## 机器可读清单
+
+- \`/components.json\` 是生成的清单，包含属性、联合类型、类名、数据属性、CSS 变量和示例。
+- \`/docs/components/<slug>.md\` 是每个组件发布的中文 Markdown 片段；\`/docs/components/en/<slug>.md\` 是英文片段。
+
+## 组件片段
+
+每个片段都是自包含的：frontmatter、渲染后的属性表、原生属性、类型结构、无障碍说明、主题钩子和围栏代码示例。
+
+${fragments}
+`
+  }
+
   return `# XUI
 
 > XUI is a React component library for dense desktop interfaces. This file is generated from the built package and the component fragments.
@@ -1080,19 +1501,7 @@ ${rows}
 
 Each block is the first tested example for that component. The expanded fragment adds every prop, native prop, type shape, and all example sources:
 
-${manifest.components
-  .map((component) => {
-    const example = component.examples[0]
-    const source = example === undefined ? '' : example.source.trimEnd()
-    return `### ${component.name}
-
-\`\`\`tsx
-${source}
-\`\`\`
-
-Fragment: [\`/docs/components/${component.slug}.md\`](/docs/components/${component.slug}.md)`
-  })
-  .join('\n\n')}
+${examples}
 
 ## Common pitfalls
 
@@ -1114,15 +1523,13 @@ Fragment: [\`/docs/components/${component.slug}.md\`](/docs/components/${compone
 ## Machine-readable manifest
 
 - \`/components.json\` is the generated manifest with props, unions, classes, data attributes, CSS variables, and examples.
-- \`/docs/components/<slug>.md\` is the published Markdown fragment for each component.
+- \`/docs/components/en/<slug>.md\` is the published English Markdown fragment for each component.
 
 ## Component fragments
 
 Each fragment is self-contained: frontmatter, rendered props tables, native props, type shapes, accessibility notes, theming hooks, and fenced example sources.
 
-${manifest.components
-  .map((component) => `- [${component.name}](/docs/components/${component.slug}.md)`)
-  .join('\n')}
+${fragments}
 `
 }
 

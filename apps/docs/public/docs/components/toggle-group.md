@@ -1,12 +1,13 @@
 ---
 name: "ToggleGroup"
+nameZh: "切换按钮组"
 slug: "toggle-group"
 category: "actions"
 package: "@xui/react"
 importPath: "@xui/react/toggle-group"
 stability: "stable"
 since: "1.0.0-rc.0"
-summary: "Groups toggles with single or multiple selection."
+summary: "把切换按钮组合成单选或多选。"
 parts:
   - name: "ToggleGroup.Root (single)"
     props: "ToggleGroupSingleProps"
@@ -65,70 +66,70 @@ Server-safe: import the namespace from `@xui/react` or the part from `@xui/react
 
 ### `ToggleGroup.Root (single)`
 
-Props type: `ToggleGroupSingleProps`. Renders `<div>`.
+属性类型：`ToggleGroupSingleProps`。渲染为 `<div>`。
 
-| Prop | Type | Optional | Default |
+| 参数 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| `type` | `'single'` | no | — |
-| `value` | `string` | yes | — |
-| `defaultValue` | `string` | yes | — |
-| `onValueChange` | `((value: string) => void)` | yes | — |
+| `type` | 原生输入类型。 | `'single'` | — |
+| `value` | 当前值。 | `string` | — |
+| `defaultValue` | 非受控用法下的初始值。 | `string` | — |
+| `onValueChange` | 选中值变化时返回下一个值。 | `((value: string) => void)` | — |
 
-Also accepts native `<div>` props: `id`, `className`, `style`, `role`, `onClick`, `children`.
+同时接受原生 `<div>` 属性：`id`、`className`、`style`、`role`、`onClick`、`children`。
 
 ### `ToggleGroup.Root (multiple)`
 
-Props type: `ToggleGroupMultipleProps`. Renders `<div>`.
+属性类型：`ToggleGroupMultipleProps`。渲染为 `<div>`。
 
-| Prop | Type | Optional | Default |
+| 参数 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| `type` | `'multiple'` | no | — |
-| `value` | `string[]` | yes | — |
-| `defaultValue` | `string[]` | yes | — |
-| `onValueChange` | `((value: string[]) => void)` | yes | — |
+| `type` | 原生输入类型。 | `'multiple'` | — |
+| `value` | 当前值。 | `string[]` | — |
+| `defaultValue` | 非受控用法下的初始值。 | `string[]` | — |
+| `onValueChange` | 选中值变化时返回下一个值。 | `((value: string[]) => void)` | — |
 
-Also accepts native `<div>` props: `id`, `className`, `style`, `role`, `onClick`, `children`.
+同时接受原生 `<div>` 属性：`id`、`className`、`style`、`role`、`onClick`、`children`。
 
 ### `ToggleGroup.Item`
 
-Props type: `ToggleGroupItemProps`. Renders `<button>`.
+属性类型：`ToggleGroupItemProps`。渲染为 `<button>`。
 
-| Prop | Type | Optional | Default |
+| 参数 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| `value` | `string` | no | — |
-| `variant` | `'primary' \| 'secondary' \| 'outline' \| 'ghost' \| 'danger'` | yes | — |
-| `size` | `'xs' \| 'sm' \| 'md' \| 'lg'` | yes | — |
+| `value` | 当前值。 | `string` | — |
+| `variant` | 视觉变体。 | `'primary' \| 'secondary' \| 'outline' \| 'ghost' \| 'danger'` | — |
+| `size` | 控件尺寸。 | `'xs' \| 'sm' \| 'md' \| 'lg'` | — |
 
-Also accepts native `<button>` props: `type`, `name`, `value`, `disabled`, `form`, `onClick`, `onFocus`, `onBlur`, `className`, `children`.
+同时接受原生 `<button>` 属性：`type`、`name`、`value`、`disabled`、`form`、`onClick`、`onFocus`、`onBlur`、`className`、`children`。
 
 ## Accessibility
 
 Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
 
-**Keyboard**
+**键盘**
 
-- Arrow keys move between items; Enter and Space toggle.
+- **Arrow keys move between items; Enter and Space toggle.**：待补充。
 
-**Notes**
+**语义说明**
 
-- Single mode allows one pressed item; multiple mode allows any number.
+- 待补充。
 
 ## Theming
 
 Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
 
-**Classes**
+**类名**
 
 - `.xui-toggle-group`
 - `.xui-toggle-group-item`
 
-**Data attributes**
+**数据属性**
 
 - `data-orientation`
 - `data-size`
 - `data-variant`
 
-**CSS variables**
+**CSS 变量**
 
 - `--toggle-bg`
 - `--toggle-border`
@@ -136,9 +137,9 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 
 ## Examples
 
-### `basic`
+### basic
 
-Published source: [`docs/examples/toggle-group/basic.tsx`](../examples/toggle-group/basic.tsx).
+已发布源码：[`docs/examples/toggle-group/basic.tsx`](../examples/toggle-group/basic.tsx)。
 
 ```tsx
 import { ToggleGroup } from '@xui/react'
@@ -156,9 +157,9 @@ export default function ToggleGroupBasic() {
 }
 ```
 
-### `multiple`
+### multiple
 
-Published source: [`docs/examples/toggle-group/multiple.tsx`](../examples/toggle-group/multiple.tsx).
+已发布源码：[`docs/examples/toggle-group/multiple.tsx`](../examples/toggle-group/multiple.tsx)。
 
 ```tsx
 import { ToggleGroup } from '@xui/react'
@@ -180,7 +181,7 @@ export default function ToggleGroupMultiple() {
 
 Related components are listed on the component page.
 
-- [Button](./button.md) — Primary action control with five variants and four sizes.
-- [ButtonGroup](./button-group.md) — Joins related buttons into one horizontal or vertical control group.
-- [IconButton](./icon-button.md) — Square action control with a required accessible label.
-- [Toggle](./toggle.md) — Two-state action button with a pressed state.
+- [按钮](./button.md) — 主要操作控件，提供五种变体和四种尺寸。
+- [按钮组](./button-group.md) — 把相关按钮组合成水平或垂直的一组控件。
+- [图标按钮](./icon-button.md) — 方形操作控件，必须提供可访问名称。
+- [切换按钮](./toggle.md) — 带按下状态的双态操作按钮。

@@ -1,12 +1,13 @@
 ---
 name: "NativeSelect"
+nameZh: "原生选择器"
 slug: "native-select"
 category: "forms"
 package: "@xui/react"
 importPath: "@xui/react/native-select"
 stability: "stable"
 since: "1.0.0-rc.0"
-summary: "Native select element with the XUI control surface."
+summary: "采用 XUI 控件外观的原生 select 元素。"
 parts:
   - name: "NativeSelect"
     props: "NativeSelectProps"

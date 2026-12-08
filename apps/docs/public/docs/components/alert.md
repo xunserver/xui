@@ -1,12 +1,13 @@
 ---
 name: "Alert"
+nameZh: "警告提示"
 slug: "alert"
 category: "feedback"
 package: "@xui/react"
 importPath: "@xui/react/alert"
 stability: "stable"
 since: "1.0.0-rc.0"
-summary: "Inline status message with five tones and an optional action."
+summary: "内联状态提示，支持五种语气和可选操作。"
 parts:
   - name: "Alert.Root"
     props: "AlertRootProps"
@@ -71,87 +72,87 @@ Server-safe: import the namespace from `@xui/react` or the part from `@xui/react
 
 ### `Alert.Root`
 
-Props type: `AlertRootProps`. Renders `<div>`.
+属性类型：`AlertRootProps`。渲染为 `<div>`。
 
-| Prop | Type | Optional | Default |
+| 参数 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| `tone` | `'neutral' \| 'info' \| 'success' \| 'warning' \| 'danger'` | yes | `neutral` |
+| `tone` | 语义色彩语气。 | `'neutral' \| 'info' \| 'success' \| 'warning' \| 'danger'` | `neutral` |
 
-Also accepts native `<div>` props: `id`, `className`, `style`, `role`, `onClick`, `children`.
+同时接受原生 `<div>` 属性：`id`、`className`、`style`、`role`、`onClick`、`children`。
 
 ### `Alert.Title`
 
-Props type: `AlertTitleProps`. Renders `<p>`.
+属性类型：`AlertTitleProps`。渲染为 `<p>`。
 
-No component-specific props. It accepts the native props listed below.
+没有组件专属属性，只接受下方列出的原生属性。
 
-#### Native `<p>` props
+#### 原生 `<p>` 属性
 
-| Prop | Notes |
+| 参数 | 说明 |
 | --- | --- |
-| `id` | Element id. |
-| `className` | Additional class names. |
-| `children` | Element children. |
+| `id` | 元素 id。 |
+| `className` | 追加的类名。 |
+| `children` | 元素子内容。 |
 
 ### `Alert.Description`
 
-Props type: `AlertDescriptionProps`. Renders `<p>`.
+属性类型：`AlertDescriptionProps`。渲染为 `<p>`。
 
-No component-specific props. It accepts the native props listed below.
+没有组件专属属性，只接受下方列出的原生属性。
 
-#### Native `<p>` props
+#### 原生 `<p>` 属性
 
-| Prop | Notes |
+| 参数 | 说明 |
 | --- | --- |
-| `id` | Element id. |
-| `className` | Additional class names. |
-| `children` | Element children. |
+| `id` | 元素 id。 |
+| `className` | 追加的类名。 |
+| `children` | 元素子内容。 |
 
 ### `Alert.Action`
 
-Props type: `AlertActionProps`. Renders `<div>`.
+属性类型：`AlertActionProps`。渲染为 `<div>`。
 
-No component-specific props. It accepts the native props listed below.
+没有组件专属属性，只接受下方列出的原生属性。
 
-#### Native `<div>` props
+#### 原生 `<div>` 属性
 
-| Prop | Notes |
+| 参数 | 说明 |
 | --- | --- |
-| `id` | Element id. |
-| `className` | Additional class names. |
-| `style` | Inline styles. |
-| `role` | ARIA role. |
-| `onClick` | Click handler. |
-| `children` | Element children. |
+| `id` | 元素 id。 |
+| `className` | 追加的类名。 |
+| `style` | 内联样式。 |
+| `role` | ARIA 角色。 |
+| `onClick` | 点击事件处理器。 |
+| `children` | 元素子内容。 |
 
 ## Accessibility
 
 Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
 
-**Keyboard**
+**键盘**
 
-- An action inside Alert is a normal focusable control.
+- **An action inside Alert is a normal focusable control.**：待补充。
 
-**Notes**
+**语义说明**
 
-- Alert is inline content; use Toast for transient notifications.
+- 待补充。
 
 ## Theming
 
 Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
 
-**Classes**
+**类名**
 
 - `.xui-alert`
 - `.xui-alert-action`
 - `.xui-alert-description`
 - `.xui-alert-title`
 
-**Data attributes**
+**数据属性**
 
 - `data-tone`
 
-**CSS variables**
+**CSS 变量**
 
 - `--alert-bg`
 - `--alert-border`
@@ -160,9 +161,9 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 
 ## Examples
 
-### `basic`
+### basic
 
-Published source: [`docs/examples/alert/basic.tsx`](../examples/alert/basic.tsx).
+已发布源码：[`docs/examples/alert/basic.tsx`](../examples/alert/basic.tsx)。
 
 ```tsx
 import { Alert, Button } from '@xui/react'
@@ -182,9 +183,9 @@ export default function AlertBasic() {
 }
 ```
 
-### `tones`
+### tones
 
-Published source: [`docs/examples/alert/tones.tsx`](../examples/alert/tones.tsx).
+已发布源码：[`docs/examples/alert/tones.tsx`](../examples/alert/tones.tsx)。
 
 ```tsx
 import { Alert } from '@xui/react'
@@ -207,7 +208,7 @@ export default function AlertTones() {
 
 Related components are listed on the component page.
 
-- [Progress](./progress.md) — Determinate or indeterminate progress indicator.
-- [Skeleton](./skeleton.md) — Placeholder shape for content that is still loading.
-- [Spinner](./spinner.md) — Compact loading indicator with an accessible label.
-- [Toast](./toast.md) — Transient notification queue owned by Toast.Provider.
+- [进度条](./progress.md) — 确定或不确定的进度指示器。
+- [骨架屏](./skeleton.md) — 内容加载期间的占位形状。
+- [加载指示器](./spinner.md) — 带可访问标签的紧凑加载指示器。
+- [轻提示](./toast.md) — 由 Toast.Provider 管理的瞬时通知队列。

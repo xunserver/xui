@@ -25,7 +25,7 @@ test('serves prerendered routes, assets, and AI artifacts under /xui/', async ({
   const coreComponents = manifest.components.filter((component) => component.package === '@xui/react').length
   await expect(page.getByTestId('site-status')).toContainText(`${coreComponents} Core + DataGrid beta`)
   await expect(page.getByTestId('site-status')).toContainText(`${manifest.dataGrid.version} beta`)
-  await expect(page.getByTestId('site-status')).toContainText('Last updated')
+  await expect(page.getByTestId('site-status')).toContainText('最后更新')
 
   const html = await page.content()
   expect(html).not.toMatch(/src="\/assets\//)
@@ -39,9 +39,11 @@ test('serves prerendered routes, assets, and AI artifacts under /xui/', async ({
   const requestedManifest = await (await request.get('components.json')).json()
   expect(requestedManifest.components).toHaveLength(manifest.components.length)
   for (const component of manifest.components) {
-    const pageResponse = await page.goto(`components/${component.slug}/`)
-    expect(pageResponse?.status(), component.slug).toBe(200)
-    await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+    for (const prefix of ['', 'en/']) {
+      const pageResponse = await page.goto(`${prefix}components/${component.slug}/`)
+      expect(pageResponse?.status(), `${prefix}${component.slug}`).toBe(200)
+      await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+    }
   }
   for (const route of [
     'guides/installation/',
@@ -50,22 +52,42 @@ test('serves prerendered routes, assets, and AI artifacts under /xui/', async ({
     'guides/data-grid/',
     'components/',
     'live-demo/',
+    'en/',
+    'en/guides/installation/',
+    'en/guides/theming/',
+    'en/guides/ai/',
+    'en/guides/data-grid/',
+    'en/components/',
+    'en/live-demo/',
   ]) {
     expect((await page.goto(route))?.status(), route).toBe(200)
   }
-  for (const artifact of ['components.json', 'llms.txt', 'docs/components/button.md']) {
+  for (const artifact of [
+    'components.json',
+    'llms.txt',
+    'llms-en.txt',
+    'docs/components/button.md',
+    'docs/components/en/button.md',
+  ]) {
     expect((await request.get(artifact)).status(), artifact).toBe(200)
   }
-  const llms = await (await request.get('llms.txt')).text()
-  for (const match of llms.matchAll(/\]\((\/[^)\s]+)\)/g)) {
-    expect(match[1]!.startsWith('/xui/'), match[1]!).toBe(true)
+  for (const name of ['llms.txt', 'llms-en.txt']) {
+    const llms = await (await request.get(name)).text()
+    for (const match of llms.matchAll(/\]\((\/[^)\s]+)\)/g)) {
+      expect(match[1]!.startsWith('/xui/'), `${name}: ${match[1]!}`).toBe(true)
+    }
   }
-  for (const component of requestedManifest.components as Array<{ docs: string }>) {
+  for (const component of requestedManifest.components as Array<{ docs: string; docsEn: string }>) {
     expect(component.docs.startsWith('/xui/'), component.docs).toBe(true)
+    expect(component.docsEn.startsWith('/xui/'), component.docsEn).toBe(true)
   }
   await page.goto('components/button/')
   await expectBasedLinks(page)
+  await page.goto('en/components/button/')
+  await expectBasedLinks(page)
   await page.goto('guides/ai/')
+  await expectBasedLinks(page)
+  await page.goto('en/guides/ai/')
   await expectBasedLinks(page)
 })
 
@@ -88,7 +110,7 @@ test('the live demo loads in the site iframe and remains interactive', async ({ 
 test('unknown routes fall back to the prerendered home document', async ({ page }) => {
   const response = await page.goto('missing-route/')
   expect(response?.status()).toBe(404)
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Components that describe themselves')
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('会描述自己的组件库')
 })
 
 test('the site chrome has no axe violations in dark and light', async ({ page }) => {

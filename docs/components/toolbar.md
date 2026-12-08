@@ -1,12 +1,13 @@
 ---
 name: "Toolbar"
+nameZh: "工具栏"
 slug: "toolbar"
 category: "desktop"
 package: "@xui/react"
 importPath: "@xui/react/toolbar"
 stability: "stable"
 since: "1.0.0-rc.0"
-summary: "Roving-focus toolbar for desktop action groups."
+summary: "用于桌面操作组的漫游焦点工具栏。"
 parts:
   - name: "Toolbar.Root"
     props: "ToolbarRootProps"

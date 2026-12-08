@@ -1,12 +1,13 @@
 ---
 name: "DescriptionList"
+nameZh: "描述列表"
 slug: "description-list"
 category: "display"
 package: "@xui/react"
 importPath: "@xui/react/description-list"
 stability: "stable"
 since: "1.0.0-rc.0"
-summary: "Semantic term and description pairs."
+summary: "语义化的术语与描述配对列表。"
 parts:
   - name: "DescriptionList.Root"
     props: "DescriptionListRootProps"

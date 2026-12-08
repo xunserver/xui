@@ -1,12 +1,13 @@
 ---
 name: "Panel"
+nameZh: "面板"
 slug: "panel"
 category: "desktop"
 package: "@xui/react"
 importPath: "@xui/react/panel"
 stability: "stable"
 since: "1.0.0-rc.0"
-summary: "Dense surface with an optional header and a scrolling body."
+summary: "带可选页眉和可滚动主体的高密度表面容器。"
 parts:
   - name: "Panel.Root"
     props: "PanelRootProps"

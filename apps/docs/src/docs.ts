@@ -1,17 +1,21 @@
 import manifestJson from './generated/manifest.json'
 import { examples } from './generated/examples'
-import { llmsText } from './generated/llms'
+import { llmsEnText, llmsText } from './generated/llms'
+import type { Lang } from './router'
 
 export interface DocProp {
   name: string
   type: string
   optional: boolean
   default?: string
+  description: string
+  descriptionZh: string
 }
 
 export interface DocNativeProp {
   name: string
   note: string
+  noteZh: string
 }
 
 export interface DocPart {
@@ -25,6 +29,10 @@ export interface DocPart {
 
 export interface DocExample {
   id: string
+  title: string
+  titleZh: string
+  description: string
+  descriptionZh: string
   path: string
   publishedPath: string
   source: string
@@ -35,8 +43,20 @@ export interface DocTypeShape {
   declaration: string
 }
 
+export interface DocKeyboardEntry {
+  keys: string
+  description: string
+  descriptionZh: string
+}
+
+export interface DocA11yNote {
+  text: string
+  textZh: string
+}
+
 export interface DocComponent {
   name: string
+  nameZh: string
   slug: string
   category: string
   package: string
@@ -45,6 +65,13 @@ export interface DocComponent {
   stability: 'stable' | 'beta' | 'experimental'
   since: string
   summary: string
+  summaryZh: string
+  whenToUse: string[]
+  whenToUseZh: string[]
+  notes: string[]
+  notesZh: string[]
+  keywords: string[]
+  contentLocale: 'zh-CN' | null
   parts: DocPart[]
   props: DocProp[]
   typeShapes: DocTypeShape[]
@@ -53,11 +80,11 @@ export interface DocComponent {
   classes: string[]
   dataAttributes: string[]
   cssVariables: string[]
-  keyboard: string[]
-  a11yNotes: string[]
+  a11y: { keyboard: DocKeyboardEntry[]; notes: DocA11yNote[] }
   examples: DocExample[]
   related: string[]
   docs: string
+  docsEn: string
 }
 
 export interface DocToken {
@@ -70,6 +97,8 @@ export interface Manifest {
   sourceHash: string
   generatedBy: string
   releaseStage: string
+  defaultLocale: string
+  locales: string[]
   core: { package: string; version: string; subpaths: string[] }
   dataGrid: { package: string; version: string; stability: string }
   themes: string[]
@@ -80,39 +109,69 @@ export interface Manifest {
 
 export const manifest = manifestJson as Manifest
 export const llms = llmsText
+export const llmsEn = llmsEnText
 
-export const CATEGORY_LABELS: Record<string, string> = {
-  actions: 'Actions',
-  forms: 'Forms',
-  overlay: 'Overlay',
-  navigation: 'Navigation',
-  feedback: 'Feedback',
-  display: 'Display',
-  desktop: 'Desktop',
-  data: 'Data',
-  utility: 'Utility',
-  'data-grid': 'DataGrid (beta)',
+export const CATEGORY_LABELS: Record<Lang, Record<string, string>> = {
+  zh: {
+    actions: '操作',
+    forms: '表单',
+    overlay: '浮层',
+    navigation: '导航',
+    feedback: '反馈',
+    display: '展示',
+    desktop: '桌面',
+    data: '数据',
+    utility: '工具',
+    'data-grid': '数据网格（beta）',
+  },
+  en: {
+    actions: 'Actions',
+    forms: 'Forms',
+    overlay: 'Overlay',
+    navigation: 'Navigation',
+    feedback: 'Feedback',
+    display: 'Display',
+    desktop: 'Desktop',
+    data: 'Data',
+    utility: 'Utility',
+    'data-grid': 'DataGrid (beta)',
+  },
 }
 
-export const CATEGORY_ORDER = Object.keys(CATEGORY_LABELS)
+export const CATEGORY_ORDER = Object.keys(CATEGORY_LABELS.en)
 
-const rawFragments = import.meta.glob('../../../docs/components/*.md', {
-  query: '?raw',
-  import: 'default',
-  eager: true,
-}) as Record<string, string>
+interface RawFragment {
+  source: string
+  locale: Lang
+}
+
+const rawFragments: Record<string, RawFragment> = {}
+for (const [path, source] of Object.entries(
+  import.meta.glob('../../../docs/components/*.md', {
+    query: '?raw',
+    import: 'default',
+    eager: true,
+  }) as Record<string, string>,
+)) {
+  const slug = path.split('/').pop()?.replace(/\.md$/, '')
+  if (slug !== undefined) rawFragments[`zh/${slug}`] = { source, locale: 'zh' }
+}
+for (const [path, source] of Object.entries(
+  import.meta.glob('../../../docs/components/en/*.md', {
+    query: '?raw',
+    import: 'default',
+    eager: true,
+  }) as Record<string, string>,
+)) {
+  const slug = path.split('/').pop()?.replace(/\.md$/, '')
+  if (slug !== undefined) rawFragments[`en/${slug}`] = { source, locale: 'en' }
+}
 
 const rawExamples = import.meta.glob('../../../docs/components/examples/**/*.tsx', {
   query: '?raw',
   import: 'default',
   eager: true,
 }) as Record<string, string>
-
-const fragmentBySlug = new Map<string, string>()
-for (const [path, source] of Object.entries(rawFragments)) {
-  const slug = path.split('/').pop()?.replace(/\.md$/, '')
-  if (slug !== undefined) fragmentBySlug.set(slug, source)
-}
 
 const exampleSourceByKey = new Map<string, string>()
 for (const [path, source] of Object.entries(rawExamples)) {
@@ -127,9 +186,10 @@ export interface FragmentSections {
   sections: Map<string, string>
 }
 
-export function fragmentSections(slug: string): FragmentSections | null {
-  const source = fragmentBySlug.get(slug)
-  if (source === undefined) return null
+export function fragmentSections(slug: string, lang: Lang): FragmentSections | null {
+  const fragment = rawFragments[`${lang}/${slug}`]
+  if (fragment === undefined) return null
+  const source = fragment.source
   const match = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/.exec(source)
   const sections = new Map<string, string>()
   if (match === null) return { frontmatter: {}, sections }
@@ -149,12 +209,66 @@ export function getComponent(slug: string): DocComponent | undefined {
   return manifest.components.find((component) => component.slug === slug)
 }
 
-export function componentsByCategory(): Array<{ category: string; label: string; components: DocComponent[] }> {
+export function componentsByCategory(lang: Lang): Array<{
+  category: string
+  label: string
+  components: DocComponent[]
+}> {
   return CATEGORY_ORDER.map((category) => ({
     category,
-    label: CATEGORY_LABELS[category] ?? category,
+    label: CATEGORY_LABELS[lang][category] ?? category,
     components: manifest.components.filter((component) => component.category === category),
   })).filter((group) => group.components.length > 0)
+}
+
+export function localizedName(component: DocComponent, lang: Lang): string {
+  return lang === 'zh' ? component.nameZh || component.name : component.name
+}
+
+export function localizedSummary(component: DocComponent, lang: Lang): string {
+  return lang === 'zh' ? component.summaryZh || component.summary : component.summary
+}
+
+export function localizedWhenToUse(component: DocComponent, lang: Lang): string[] {
+  return lang === 'zh' ? component.whenToUseZh : component.whenToUse
+}
+
+export function localizedNotes(component: DocComponent, lang: Lang): string[] {
+  return lang === 'zh' ? component.notesZh : component.notes
+}
+
+export function localizedExampleTitle(example: DocExample, lang: Lang): string {
+  return lang === 'zh' ? example.titleZh || example.id : example.title || example.id
+}
+
+export function localizedExampleDescription(example: DocExample, lang: Lang): string {
+  return lang === 'zh' ? example.descriptionZh : example.description
+}
+
+export function localizedPropDescription(prop: DocProp, lang: Lang): string {
+  return lang === 'zh' ? prop.descriptionZh : prop.description
+}
+
+export function localizedA11yNotes(component: DocComponent, lang: Lang): string[] {
+  return component.a11y.notes
+    .map((note) => (lang === 'zh' ? note.textZh : note.text))
+    .filter((note) => note.trim().length > 0)
+}
+
+export function localizedKeyboard(component: DocComponent, lang: Lang): Array<{
+  keys: string
+  description: string
+}> {
+  return component.a11y.keyboard
+    .map((entry) => ({
+      keys: entry.keys,
+      description: lang === 'zh' ? entry.descriptionZh : entry.description,
+    }))
+    .filter((entry) => entry.description.trim().length > 0)
+}
+
+export function componentPath(component: DocComponent, lang: Lang): string {
+  return lang === 'zh' ? component.docs : component.docsEn
 }
 
 export function exampleComponent(slug: string, id: string) {
@@ -172,3 +286,27 @@ export function componentCount(): number {
 export function coreComponentCount(): number {
   return manifest.components.filter((component) => component.package === '@xui/react').length
 }
+
+function searchText(component: DocComponent): string {
+  return [
+    component.name,
+    component.nameZh,
+    component.slug,
+    component.summary,
+    component.summaryZh,
+    component.category,
+    CATEGORY_LABELS.zh[component.category] ?? '',
+    CATEGORY_LABELS.en[component.category] ?? '',
+    ...component.keywords,
+  ]
+    .join(' ')
+    .toLowerCase()
+}
+
+export function searchComponents(query: string, lang: Lang): DocComponent[] {
+  const needle = query.trim().toLowerCase()
+  if (needle.length === 0) return manifest.components
+  return manifest.components.filter((component) => searchText(component).includes(needle))
+}
+
+export type { Lang }

@@ -1,12 +1,13 @@
 ---
 name: "Field"
+nameZh: "表单域"
 slug: "field"
 category: "forms"
 package: "@xui/react"
 importPath: "@xui/react/field"
 stability: "stable"
 since: "1.0.0-rc.0"
-summary: "Composes a label, control, description, and error with shared ids and ARIA."
+summary: "组合标签、控件、描述和错误信息，并共享 id 与 ARIA 属性。"
 parts:
   - name: "Field.Root"
     props: "FieldRootProps"

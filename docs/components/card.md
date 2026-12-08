@@ -1,12 +1,13 @@
 ---
 name: "Card"
+nameZh: "卡片"
 slug: "card"
 category: "display"
 package: "@xui/react"
 importPath: "@xui/react/card"
 stability: "stable"
 since: "1.0.0-rc.0"
-summary: "Surface composition with header, title, description, content, and footer."
+summary: "由页眉、标题、描述、内容和页脚组成的表面容器。"
 parts:
   - name: "Card.Root"
     props: "CardRootProps"

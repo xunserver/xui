@@ -1,12 +1,13 @@
 ---
 name: "EmptyState"
+nameZh: "空状态"
 slug: "empty-state"
 category: "feedback"
 package: "@xui/react"
 importPath: "@xui/react/empty-state"
 stability: "stable"
 since: "1.0.0-rc.0"
-summary: "Empty result composition with title, description, and actions."
+summary: "由标题、描述和操作组成的空结果状态。"
 parts:
   - name: "EmptyState.Root"
     props: "EmptyStateRootProps"
@@ -65,102 +66,102 @@ Server-safe: import the namespace from `@xui/react` or the part from `@xui/react
 
 ### `EmptyState.Root`
 
-Props type: `EmptyStateRootProps`. Renders `<div>`.
+属性类型：`EmptyStateRootProps`。渲染为 `<div>`。
 
-No component-specific props. It accepts the native props listed below.
+没有组件专属属性，只接受下方列出的原生属性。
 
-#### Native `<div>` props
+#### 原生 `<div>` 属性
 
-| Prop | Notes |
+| 参数 | 说明 |
 | --- | --- |
-| `id` | Element id. |
-| `className` | Additional class names. |
-| `style` | Inline styles. |
-| `role` | ARIA role. |
-| `onClick` | Click handler. |
-| `children` | Element children. |
+| `id` | 元素 id。 |
+| `className` | 追加的类名。 |
+| `style` | 内联样式。 |
+| `role` | ARIA 角色。 |
+| `onClick` | 点击事件处理器。 |
+| `children` | 元素子内容。 |
 
 ### `EmptyState.Title`
 
-Props type: `EmptyStateTitleProps`. Renders `<h2>`.
+属性类型：`EmptyStateTitleProps`。渲染为 `<h2>`。
 
-No component-specific props. It accepts the native props listed below.
+没有组件专属属性，只接受下方列出的原生属性。
 
-#### Native `<h2>` props
+#### 原生 `<h2>` 属性
 
-| Prop | Notes |
+| 参数 | 说明 |
 | --- | --- |
-| `id` | Element id. |
-| `className` | Additional class names. |
-| `children` | Element children. |
+| `id` | 元素 id。 |
+| `className` | 追加的类名。 |
+| `children` | 元素子内容。 |
 
 ### `EmptyState.Description`
 
-Props type: `EmptyStateDescriptionProps`. Renders `<p>`.
+属性类型：`EmptyStateDescriptionProps`。渲染为 `<p>`。
 
-No component-specific props. It accepts the native props listed below.
+没有组件专属属性，只接受下方列出的原生属性。
 
-#### Native `<p>` props
+#### 原生 `<p>` 属性
 
-| Prop | Notes |
+| 参数 | 说明 |
 | --- | --- |
-| `id` | Element id. |
-| `className` | Additional class names. |
-| `children` | Element children. |
+| `id` | 元素 id。 |
+| `className` | 追加的类名。 |
+| `children` | 元素子内容。 |
 
 ### `EmptyState.Actions`
 
-Props type: `EmptyStateActionsProps`. Renders `<div>`.
+属性类型：`EmptyStateActionsProps`。渲染为 `<div>`。
 
-No component-specific props. It accepts the native props listed below.
+没有组件专属属性，只接受下方列出的原生属性。
 
-#### Native `<div>` props
+#### 原生 `<div>` 属性
 
-| Prop | Notes |
+| 参数 | 说明 |
 | --- | --- |
-| `id` | Element id. |
-| `className` | Additional class names. |
-| `style` | Inline styles. |
-| `role` | ARIA role. |
-| `onClick` | Click handler. |
-| `children` | Element children. |
+| `id` | 元素 id。 |
+| `className` | 追加的类名。 |
+| `style` | 内联样式。 |
+| `role` | ARIA 角色。 |
+| `onClick` | 点击事件处理器。 |
+| `children` | 元素子内容。 |
 
 ## Accessibility
 
 Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
 
-**Keyboard**
+**键盘**
 
-- Actions are normal focusable controls.
+- **Actions are normal focusable controls.**：待补充。
 
-**Notes**
+**语义说明**
 
-- EmptyState explains why content is absent and what to do next.
+- 待补充。
 
 ## Theming
 
 Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
 
-**Classes**
+**类名**
 
 - `.xui-empty-state`
 - `.xui-empty-state-actions`
 - `.xui-empty-state-description`
 - `.xui-empty-state-title`
 
-**Data attributes**
+**数据属性**
 
 _None._
 
-**CSS variables**
+**CSS 变量**
 
 - `--empty-state-fg`
 
 ## Examples
 
-### `basic`
+### basic
 
-Published source: [`docs/examples/empty-state/basic.tsx`](../examples/empty-state/basic.tsx).
+已发布源码：[`docs/examples/empty-state/basic.tsx`](../examples/empty-state/basic.tsx)。
 
 ```tsx
 import { Button, EmptyState } from '@xui/react'
@@ -184,7 +185,7 @@ export default function EmptyStateBasic() {
 
 Related components are listed on the component page.
 
-- [Alert](./alert.md) — Inline status message with five tones and an optional action.
-- [Progress](./progress.md) — Determinate or indeterminate progress indicator.
-- [Spinner](./spinner.md) — Compact loading indicator with an accessible label.
-- [Toast](./toast.md) — Transient notification queue owned by Toast.Provider.
+- [警告提示](./alert.md) — 内联状态提示，支持五种语气和可选操作。
+- [进度条](./progress.md) — 确定或不确定的进度指示器。
+- [加载指示器](./spinner.md) — 带可访问标签的紧凑加载指示器。
+- [轻提示](./toast.md) — 由 Toast.Provider 管理的瞬时通知队列。

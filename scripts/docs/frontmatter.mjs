@@ -89,12 +89,16 @@ export function sectionOrder(body) {
  */
 export function validateFragment(frontmatter, body, options = {}) {
   const errors = []
+  const locale = options.locale === 'en' ? 'en' : 'zh'
   if (frontmatter === null) {
     return ['missing frontmatter']
   }
 
   for (const key of REQUIRED_KEYS) {
     if (!(key in frontmatter)) errors.push(`missing frontmatter key: ${key}`)
+  }
+  if (locale === 'zh' && typeof frontmatter.nameZh !== 'string') {
+    errors.push('missing frontmatter key: nameZh')
   }
 
   if (typeof frontmatter.slug === 'string' && !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(frontmatter.slug)) {
@@ -142,9 +146,52 @@ export function validateFragment(frontmatter, body, options = {}) {
       errors.push(`example id must be kebab-case: ${String(example?.id)}`)
       continue
     }
+    for (const key of ['title', 'titleZh', 'description', 'descriptionZh']) {
+      if (example[key] !== undefined && typeof example[key] !== 'string') {
+        errors.push(`example ${example.id} ${key} must be a string`)
+      }
+    }
     const relative = `docs/components/examples/${frontmatter.slug}/${example.id}.tsx`
     if (typeof options.fileExists === 'function' && !options.fileExists(relative)) {
       errors.push(`missing example file: ${relative}`)
+    }
+  }
+
+  for (const key of ['whenToUse', 'notes', 'keywords']) {
+    if (frontmatter[key] === undefined) continue
+    if (!Array.isArray(frontmatter[key])) {
+      errors.push(`${key} must be an array of strings`)
+      continue
+    }
+    for (const value of frontmatter[key]) {
+      if (typeof value !== 'string' || value.trim().length === 0) {
+        errors.push(`${key} entries must be non-empty strings`)
+      }
+    }
+  }
+  if (
+    frontmatter.contentLocale !== undefined &&
+    frontmatter.contentLocale !== 'zh-CN'
+  ) {
+    errors.push('contentLocale must be "zh-CN" when present')
+  }
+
+  for (const field of ['propsZh', 'propsEn']) {
+    const mapping = frontmatter[field]
+    if (mapping === undefined) continue
+    if (mapping === null || typeof mapping !== 'object' || Array.isArray(mapping)) {
+      errors.push(`${field} must be a mapping of prop names to descriptions`)
+      continue
+    }
+    if (typeof options.propExists === 'function') {
+      for (const name of Object.keys(mapping)) {
+        if (!options.propExists(frontmatter, name)) {
+          errors.push(`${field} references an unknown prop: ${name}`)
+        }
+        if (typeof mapping[name] !== 'string' || mapping[name].trim().length === 0) {
+          errors.push(`${field}.${name} must be a non-empty string`)
+        }
+      }
     }
   }
 
@@ -179,7 +226,26 @@ export function validateFragment(frontmatter, body, options = {}) {
   if (a11y === null || typeof a11y !== 'object' || Array.isArray(a11y)) {
     errors.push('a11y must be a mapping')
   } else {
-    if (!Array.isArray(a11y.keyboard)) errors.push('a11y.keyboard must be an array')
+    if (!Array.isArray(a11y.keyboard)) {
+      errors.push('a11y.keyboard must be an array')
+    } else {
+      for (const entry of a11y.keyboard) {
+        if (typeof entry === 'string') continue
+        if (entry === null || typeof entry !== 'object' || Array.isArray(entry)) {
+          errors.push('a11y.keyboard entries must be strings or { keys, description } mappings')
+          continue
+        }
+        if (typeof entry.keys !== 'string' || entry.keys.trim().length === 0) {
+          errors.push('a11y.keyboard entries need a non-empty keys string')
+        }
+        if (entry.description !== undefined && typeof entry.description !== 'string') {
+          errors.push('a11y.keyboard description must be a string')
+        }
+        if (entry.descriptionZh !== undefined && typeof entry.descriptionZh !== 'string') {
+          errors.push('a11y.keyboard descriptionZh must be a string')
+        }
+      }
+    }
     if (!Array.isArray(a11y.notes)) errors.push('a11y.notes must be an array')
   }
 

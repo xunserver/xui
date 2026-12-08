@@ -1,12 +1,13 @@
 ---
 name: "RadioGroup"
+nameZh: "单选组"
 slug: "radio-group"
 category: "forms"
 package: "@xui/react"
 importPath: "@xui/react/radio-group"
 stability: "stable"
 since: "1.0.0-rc.0"
-summary: "Single-choice group with roving focus and Radio items."
+summary: "带漫游焦点的单选组，由 Radio 项组成。"
 parts:
   - name: "RadioGroup"
     props: "RadioGroupProps"

@@ -1,12 +1,13 @@
 ---
 name: "Accordion"
+nameZh: "手风琴"
 slug: "accordion"
 category: "navigation"
 package: "@xui/react"
 importPath: "@xui/react/accordion"
 stability: "stable"
 since: "1.0.0-rc.0"
-summary: "Disclosure list with single or multiple expanded items."
+summary: "可单项或多项展开的折叠列表，用于收纳同级内容。"
 parts:
   - name: "Accordion.Root (single)"
     props: "AccordionSingleRootProps"

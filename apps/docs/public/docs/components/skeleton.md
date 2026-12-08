@@ -1,12 +1,13 @@
 ---
 name: "Skeleton"
+nameZh: "骨架屏"
 slug: "skeleton"
 category: "feedback"
 package: "@xui/react"
 importPath: "@xui/react/skeleton"
 stability: "stable"
 since: "1.0.0-rc.0"
-summary: "Placeholder shape for content that is still loading."
+summary: "内容加载期间的占位形状。"
 parts:
   - name: "Skeleton"
     props: "SkeletonProps"
@@ -52,47 +53,47 @@ Server-safe: import the namespace from `@xui/react` or the part from `@xui/react
 
 ### `Skeleton`
 
-Props type: `SkeletonProps`. Renders `<div>`.
+属性类型：`SkeletonProps`。渲染为 `<div>`。
 
-| Prop | Type | Optional | Default |
+| 参数 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| `shape` | `'text' \| 'rect' \| 'circle'` | yes | `text` |
+| `shape` | 元素的视觉形状。 | `'text' \| 'rect' \| 'circle'` | `text` |
 
-Also accepts native `<div>` props: `id`, `className`, `style`, `role`, `onClick`, `children`.
+同时接受原生 `<div>` 属性：`id`、`className`、`style`、`role`、`onClick`、`children`。
 
 ## Accessibility
 
 Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
 
-**Keyboard**
+**键盘**
 
-- Skeleton is hidden from assistive technology.
+- **Skeleton is hidden from assistive technology.**：待补充。
 
-**Notes**
+**语义说明**
 
-- Skeletons are aria-hidden; announce loading with a separate status.
+- 待补充。
 
 ## Theming
 
 Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
 
-**Classes**
+**类名**
 
 - `.xui-skeleton`
 
-**Data attributes**
+**数据属性**
 
 - `data-shape`
 
-**CSS variables**
+**CSS 变量**
 
 - `--skeleton-bg`
 
 ## Examples
 
-### `basic`
+### basic
 
-Published source: [`docs/examples/skeleton/basic.tsx`](../examples/skeleton/basic.tsx).
+已发布源码：[`docs/examples/skeleton/basic.tsx`](../examples/skeleton/basic.tsx)。
 
 ```tsx
 import { Skeleton } from '@xui/react'
@@ -112,7 +113,7 @@ export default function SkeletonBasic() {
 
 Related components are listed on the component page.
 
-- [Alert](./alert.md) — Inline status message with five tones and an optional action.
-- [Progress](./progress.md) — Determinate or indeterminate progress indicator.
-- [Spinner](./spinner.md) — Compact loading indicator with an accessible label.
-- [Toast](./toast.md) — Transient notification queue owned by Toast.Provider.
+- [警告提示](./alert.md) — 内联状态提示，支持五种语气和可选操作。
+- [进度条](./progress.md) — 确定或不确定的进度指示器。
+- [加载指示器](./spinner.md) — 带可访问标签的紧凑加载指示器。
+- [轻提示](./toast.md) — 由 Toast.Provider 管理的瞬时通知队列。

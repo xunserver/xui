@@ -1,24 +1,27 @@
 import { useState } from 'react'
 import { siteHref } from '../base'
+import { ui } from '../i18n'
+import type { Lang } from '../router'
 
-export function DemoPage() {
+export function DemoPage({ lang }: { lang: Lang }) {
+  const strings = ui(lang)
   const [height, setHeight] = useState(760)
   return (
     <article className="docs-page" data-testid="demo-page">
-      <p className="docs-eyebrow">Live demo</p>
+      <p className="docs-eyebrow">{strings.demoTitle}</p>
       <h1>Trading terminal</h1>
-      <p className="docs-lede">
-        A reference application built with public XUI components: switch themes, drag panels, place an order, and
-        pause the market feed. Every control comes from the documented component catalog.
-      </p>
+      <p className="docs-lede">{strings.demoLede}</p>
       <p className="docs-muted">
-        Open the demo in <a href={siteHref('/demo/')} target="_blank" rel="noreferrer">its own tab</a> if you prefer a
-        full-window view.
+        {lang === 'zh' ? '也可以' : 'Open the demo in'}{' '}
+        <a href={siteHref('/demo/')} target="_blank" rel="noreferrer">
+          {lang === 'zh' ? '在新标签页打开' : 'its own tab'}
+        </a>
+        {lang === 'zh' ? '查看全窗口版本。' : ' if you prefer a full-window view.'}
       </p>
       <iframe
         className="docs-demo-frame"
         data-testid="demo-frame"
-        title="Trading terminal live demo"
+        title={strings.demoFrameTitle}
         tabIndex={0}
         src={siteHref('/demo/')}
         style={{ height }}

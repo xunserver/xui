@@ -1,12 +1,13 @@
 ---
 name: "Panel"
+nameZh: "面板"
 slug: "panel"
 category: "desktop"
 package: "@xui/react"
 importPath: "@xui/react/panel"
 stability: "stable"
 since: "1.0.0-rc.0"
-summary: "Dense surface with an optional header and a scrolling body."
+summary: "带可选页眉和可滚动主体的高密度表面容器。"
 parts:
   - name: "Panel.Root"
     props: "PanelRootProps"
@@ -61,82 +62,82 @@ Server-safe: import the namespace from `@xui/react` or the part from `@xui/react
 
 ### `Panel.Root`
 
-Props type: `PanelRootProps`. Renders `<div>`.
+属性类型：`PanelRootProps`。渲染为 `<div>`。
 
-No component-specific props. It accepts the native props listed below.
+没有组件专属属性，只接受下方列出的原生属性。
 
-#### Native `<div>` props
+#### 原生 `<div>` 属性
 
-| Prop | Notes |
+| 参数 | 说明 |
 | --- | --- |
-| `id` | Element id. |
-| `className` | Additional class names. |
-| `style` | Inline styles. |
-| `role` | ARIA role. |
-| `onClick` | Click handler. |
-| `children` | Element children. |
+| `id` | 元素 id。 |
+| `className` | 追加的类名。 |
+| `style` | 内联样式。 |
+| `role` | ARIA 角色。 |
+| `onClick` | 点击事件处理器。 |
+| `children` | 元素子内容。 |
 
 ### `Panel.Header`
 
-Props type: `PanelHeaderProps`. Renders `<div>`.
+属性类型：`PanelHeaderProps`。渲染为 `<div>`。
 
-No component-specific props. It accepts the native props listed below.
+没有组件专属属性，只接受下方列出的原生属性。
 
-#### Native `<div>` props
+#### 原生 `<div>` 属性
 
-| Prop | Notes |
+| 参数 | 说明 |
 | --- | --- |
-| `id` | Element id. |
-| `className` | Additional class names. |
-| `style` | Inline styles. |
-| `role` | ARIA role. |
-| `onClick` | Click handler. |
-| `children` | Element children. |
+| `id` | 元素 id。 |
+| `className` | 追加的类名。 |
+| `style` | 内联样式。 |
+| `role` | ARIA 角色。 |
+| `onClick` | 点击事件处理器。 |
+| `children` | 元素子内容。 |
 
 ### `Panel.Body`
 
-Props type: `PanelBodyProps`. Renders `<div>`.
+属性类型：`PanelBodyProps`。渲染为 `<div>`。
 
-No component-specific props. It accepts the native props listed below.
+没有组件专属属性，只接受下方列出的原生属性。
 
-#### Native `<div>` props
+#### 原生 `<div>` 属性
 
-| Prop | Notes |
+| 参数 | 说明 |
 | --- | --- |
-| `id` | Element id. |
-| `className` | Additional class names. |
-| `style` | Inline styles. |
-| `role` | ARIA role. |
-| `onClick` | Click handler. |
-| `children` | Element children. |
+| `id` | 元素 id。 |
+| `className` | 追加的类名。 |
+| `style` | 内联样式。 |
+| `role` | ARIA 角色。 |
+| `onClick` | 点击事件处理器。 |
+| `children` | 元素子内容。 |
 
 ## Accessibility
 
 Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
 
-**Keyboard**
+**键盘**
 
-- Panel is a container; focus follows its contents.
+- **Panel is a container; focus follows its contents.**：待补充。
 
-**Notes**
+**语义说明**
 
-- Panel.Body owns its scroll region. Do not wrap it in another scroll container.
+- 待补充。
 
 ## Theming
 
 Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
 
-**Classes**
+**类名**
 
 - `.xui-panel`
 - `.xui-panel-body`
 - `.xui-panel-header`
 
-**Data attributes**
+**数据属性**
 
 _None._
 
-**CSS variables**
+**CSS 变量**
 
 - `--panel-bg`
 - `--panel-border`
@@ -144,9 +145,9 @@ _None._
 
 ## Examples
 
-### `basic`
+### basic
 
-Published source: [`docs/examples/panel/basic.tsx`](../examples/panel/basic.tsx).
+已发布源码：[`docs/examples/panel/basic.tsx`](../examples/panel/basic.tsx)。
 
 ```tsx
 import { Panel } from '@xui/react'
@@ -167,5 +168,5 @@ export default function PanelBasic() {
 
 Related components are listed on the component page.
 
-- [Resizable](./resizable.md) — Split layout with explicit percentage or pixel panel sizes.
-- [Toolbar](./toolbar.md) — Roving-focus toolbar for desktop action groups.
+- [可调整布局](./resizable.md) — 使用明确百分比或像素面板尺寸的分栏布局。
+- [工具栏](./toolbar.md) — 用于桌面操作组的漫游焦点工具栏。

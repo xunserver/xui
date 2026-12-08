@@ -1,12 +1,13 @@
 ---
 name: "Separator"
+nameZh: "分割线"
 slug: "separator"
 category: "display"
 package: "@xui/react"
 importPath: "@xui/react/separator"
 stability: "stable"
 since: "1.0.0-rc.0"
-summary: "Horizontal or vertical rule with optional decorative semantics."
+summary: "水平或垂直分隔线，可选择装饰性语义。"
 parts:
   - name: "Separator"
     props: "SeparatorProps"
@@ -55,48 +56,48 @@ Server-safe: import the namespace from `@xui/react` or the part from `@xui/react
 
 ### `Separator`
 
-Props type: `SeparatorProps`. Renders `<hr>`.
+属性类型：`SeparatorProps`。渲染为 `<hr>`。
 
-| Prop | Type | Optional | Default |
+| 参数 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| `orientation` | `'horizontal' \| 'vertical'` | yes | `horizontal` |
-| `decorative` | `boolean` | yes | `false` |
+| `orientation` | 组件的布局方向。 | `'horizontal' \| 'vertical'` | `horizontal` |
+| `decorative` | 为 true 时从辅助技术中隐藏该分割线。 | `boolean` | `false` |
 
 ## Accessibility
 
 Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
 
-**Keyboard**
+**键盘**
 
-- Separator is not focusable.
+- **Separator is not focusable.**：待补充。
 
-**Notes**
+**语义说明**
 
-- Set decorative when the rule carries no semantic separation.
+- 待补充。
 
 ## Theming
 
 Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
 
-**Classes**
+**类名**
 
 - `.xui-separator`
 - `.xui-separator-horizontal`
 - `.xui-separator-vertical`
 
-**Data attributes**
+**数据属性**
 
 - `data-orientation`
 
-**CSS variables**
+**CSS 变量**
 
 - `--separator-color`
 
 ## Examples
 
-### `basic`
+### basic
 
-Published source: [`docs/examples/separator/basic.tsx`](../examples/separator/basic.tsx).
+已发布源码：[`docs/examples/separator/basic.tsx`](../examples/separator/basic.tsx)。
 
 ```tsx
 import { Separator } from '@xui/react'
@@ -117,7 +118,7 @@ export default function SeparatorBasic() {
 
 Related components are listed on the component page.
 
-- [Avatar](./avatar.md) — User image with initials fallback, three sizes, and two shapes.
-- [Badge](./badge.md) — Compact status label with five tones.
-- [Card](./card.md) — Surface composition with header, title, description, content, and footer.
-- [Kbd](./kbd.md) — Keyboard key label with monospace styling.
+- [头像](./avatar.md) — 用户头像，支持首字母回退、三种尺寸和两种形状。
+- [徽标](./badge.md) — 紧凑的状态标签，支持五种语气。
+- [卡片](./card.md) — 由页眉、标题、描述、内容和页脚组成的表面容器。
+- [键盘按键](./kbd.md) — 使用等宽字体呈现的键盘按键标签。

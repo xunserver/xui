@@ -1,12 +1,13 @@
 ---
 name: "ButtonGroup"
+nameZh: "按钮组"
 slug: "button-group"
 category: "actions"
 package: "@xui/react"
 importPath: "@xui/react/button-group"
 stability: "stable"
 since: "1.0.0-rc.0"
-summary: "Joins related buttons into one horizontal or vertical control group."
+summary: "把相关按钮组合成水平或垂直的一组控件。"
 parts:
   - name: "ButtonGroup"
     props: "ButtonGroupProps"

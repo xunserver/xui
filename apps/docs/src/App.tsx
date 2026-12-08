@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useState, type MouseEvent } from 'react'
 import { DocsShell } from './components/DocsShell'
-import { getComponent } from './docs'
+import { getComponent, localizedName } from './docs'
+import { ui } from './i18n'
 import { siteHref, stripBase } from './base'
-import { parseRoute, type Route } from './router'
+import { parseRoute, routePath, type Route } from './router'
 import { ComponentsPage } from './pages/ComponentsPage'
 import { ComponentPage } from './pages/ComponentPage'
 import { GuidePage } from './pages/GuidePage'
@@ -13,17 +14,17 @@ import { NotFoundPage } from './pages/NotFoundPage'
 function RoutePage({ route }: { route: Route }) {
   switch (route.kind) {
     case 'home':
-      return <HomePage />
+      return <HomePage lang={route.lang} />
     case 'demo':
-      return <DemoPage />
+      return <DemoPage lang={route.lang} />
     case 'components':
-      return <ComponentsPage />
+      return <ComponentsPage lang={route.lang} />
     case 'component':
-      return <ComponentPage slug={route.slug} />
+      return <ComponentPage lang={route.lang} slug={route.slug} />
     case 'guide':
-      return <GuidePage slug={route.slug} />
+      return <GuidePage lang={route.lang} slug={route.slug} />
     case 'not-found':
-      return <NotFoundPage />
+      return <NotFoundPage lang={route.lang} />
   }
 }
 
@@ -39,13 +40,27 @@ export function App({ path }: { path: string }) {
 
   useEffect(() => {
     document.title = renderRouteTitle(current)
-  }, [current])
+    document.documentElement.lang = route.lang === 'zh' ? 'zh-CN' : 'en'
+    document.documentElement.dataset.xuiLang = route.lang
+  }, [current, route.lang])
 
   const navigate = useCallback((href: string) => {
     window.history.pushState({}, '', siteHref(href))
     setCurrent(href)
     window.scrollTo(0, 0)
   }, [])
+
+  useEffect(() => {
+    if (route.kind !== 'home') return
+    try {
+      const stored = window.localStorage.getItem('xui-docs-lang')
+      if ((stored === 'zh' || stored === 'en') && stored !== route.lang) {
+        navigate(stored === 'en' ? '/en/' : '/')
+      }
+    } catch {
+      // Storage can be unavailable; the route language remains authoritative.
+    }
+  }, [navigate, route.kind, route.lang])
 
   const onClick = useCallback(
     (event: MouseEvent<HTMLDivElement>) => {
@@ -59,12 +74,17 @@ export function App({ path }: { path: string }) {
       const raw = anchor.getAttribute('href')
       if (raw === null || !raw.startsWith('/') || raw.startsWith('//')) return
       const href = stripBase(raw)
-      if (href.startsWith('/components.json') || href.startsWith('/llms.txt') || href.startsWith('/docs/')) {
+      if (
+        href.startsWith('/components.json') ||
+        href.startsWith('/llms.txt') ||
+        href.startsWith('/llms-en.txt') ||
+        href.startsWith('/docs/')
+      ) {
         return
       }
-      if (href === '/live-demo/' || href.startsWith('/live-demo/')) {
+      if (href === '/live-demo/' || href === '/en/live-demo/' || href.startsWith('/live-demo/')) {
         event.preventDefault()
-        navigate('/live-demo/')
+        navigate(href)
         return
       }
       event.preventDefault()
@@ -75,7 +95,7 @@ export function App({ path }: { path: string }) {
 
   return (
     <div onClick={onClick}>
-      <DocsShell>
+      <DocsShell route={route}>
         <RoutePage route={route} />
       </DocsShell>
     </div>
@@ -84,20 +104,24 @@ export function App({ path }: { path: string }) {
 
 export function renderRouteTitle(path: string): string {
   const route = parseRoute(path)
+  const strings = ui(route.lang)
   if (route.kind === 'component') {
     const component = getComponent(route.slug)
-    return `${component?.name ?? route.slug} · XUI`
+    const name = component === undefined ? route.slug : localizedName(component, route.lang)
+    return `${name} · XUI`
   }
   if (route.kind === 'guide') {
     const labels = {
-      installation: 'Installation',
-      theming: 'Theming',
-      ai: 'AI guide',
-      'data-grid': 'DataGrid',
+      installation: strings.installation,
+      theming: strings.theming,
+      ai: strings.aiGuide,
+      'data-grid': strings.dataGrid,
     } as const
-    return `${labels[route.slug]} · XUI guides`
+    return `${labels[route.slug]} · XUI`
   }
-  if (route.kind === 'demo') return 'Live demo · XUI'
-  if (route.kind === 'components') return 'Components · XUI'
-  return 'XUI documentation'
+  if (route.kind === 'demo') return `${strings.demoTitle} · XUI`
+  if (route.kind === 'components') return `${strings.componentsTitle} · XUI`
+  return route.lang === 'zh' ? 'XUI 中文文档' : 'XUI documentation'
 }
+
+export { routePath }

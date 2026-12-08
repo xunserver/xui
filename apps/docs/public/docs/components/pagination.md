@@ -1,12 +1,13 @@
 ---
 name: "Pagination"
+nameZh: "分页"
 slug: "pagination"
 category: "navigation"
 package: "@xui/react"
 importPath: "@xui/react/pagination"
 stability: "stable"
 since: "1.0.0-rc.0"
-summary: "Page navigation with ellipsis, previous, and next controls."
+summary: "带省略号、上一页和下一页控件的分页导航。"
 parts:
   - name: "Pagination"
     props: "PaginationProps"
@@ -57,37 +58,37 @@ Server-safe: import the namespace from `@xui/react` or the part from `@xui/react
 
 ### `Pagination`
 
-Props type: `PaginationProps`. Renders `<nav>`.
+属性类型：`PaginationProps`。渲染为 `<nav>`。
 
-| Prop | Type | Optional | Default |
+| 参数 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| `page` | `number` | no | — |
-| `pageCount` | `number` | no | — |
-| `onPageChange` | `((page: number) => void)` | yes | — |
-| `siblingCount` | `number` | yes | — |
-| `label` | `string` | yes | — |
-| `previousLabel` | `string` | yes | — |
-| `nextLabel` | `string` | yes | — |
+| `page` | 受控的当前页码。 | `number` | — |
+| `pageCount` | 总页数。 | `number` | — |
+| `onPageChange` | 页码变化时返回下一页。 | `((page: number) => void)` | — |
+| `siblingCount` | 当前页两侧显示的页码链接数量。 | `number` | — |
+| `label` | 可见的标签文本。 | `string` | — |
+| `previousLabel` | 上一个控件的可访问标签。 | `string` | — |
+| `nextLabel` | 下一个控件的可访问标签。 | `string` | — |
 
-Also accepts native `<nav>` props: `aria-label`, `className`, `children`.
+同时接受原生 `<nav>` 属性：`aria-label`、`className`、`children`。
 
 ## Accessibility
 
 Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
 
-**Keyboard**
+**键盘**
 
-- Native button or link activation for each page control.
+- **Native button or link activation for each page control.**：待补充。
 
-**Notes**
+**语义说明**
 
-- Pagination is controlled through page and onPageChange.
+- 待补充。
 
 ## Theming
 
 Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
 
-**Classes**
+**类名**
 
 - `.xui-pagination`
 - `.xui-pagination-ellipsis`
@@ -95,21 +96,21 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 - `.xui-pagination-link`
 - `.xui-pagination-list`
 
-**Data attributes**
+**数据属性**
 
 - `data-disabled`
 - `data-state`
 
-**CSS variables**
+**CSS 变量**
 
 - `--pagination-active-bg`
 - `--pagination-bg`
 
 ## Examples
 
-### `basic`
+### basic
 
-Published source: [`docs/examples/pagination/basic.tsx`](../examples/pagination/basic.tsx).
+已发布源码：[`docs/examples/pagination/basic.tsx`](../examples/pagination/basic.tsx)。
 
 ```tsx
 import { useState } from 'react'
@@ -129,7 +130,7 @@ export default function PaginationBasic() {
 
 Related components are listed on the component page.
 
-- [Accordion](./accordion.md) — Disclosure list with single or multiple expanded items.
-- [Breadcrumb](./breadcrumb.md) — Semantic trail of links ending in the current page.
-- [Collapsible](./collapsible.md) — Single disclosure region with an explicit trigger and content.
-- [Tabs](./tabs.md) — Tab list and panels with string identity and manual or automatic activation.
+- [手风琴](./accordion.md) — 可单项或多项展开的折叠列表，用于收纳同级内容。
+- [面包屑](./breadcrumb.md) — 以当前页面结尾的语义化链接路径。
+- [折叠面板](./collapsible.md) — 带有明确触发器和内容的单项折叠区域。
+- [标签页](./tabs.md) — 使用字符串标识和手动或自动激活的标签列表与面板。

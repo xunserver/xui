@@ -1,12 +1,13 @@
 ---
 name: "Tooltip"
+nameZh: "文字提示"
 slug: "tooltip"
 category: "overlay"
 package: "@xui/react"
 importPath: "@xui/react/tooltip"
 stability: "stable"
 since: "1.0.0-rc.0"
-summary: "Non-interactive floating hint shown on hover or focus."
+summary: "在悬停或聚焦时显示的非交互式浮动提示。"
 parts:
   - name: "Tooltip.Provider"
     props: "TooltipProviderProps"

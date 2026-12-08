@@ -1,12 +1,13 @@
 ---
 name: "Locale"
+nameZh: "语言环境"
 slug: "locale"
 category: "utility"
 package: "@xui/react"
 importPath: "@xui/react/locale"
 stability: "stable"
 since: "1.0.0"
-summary: "Provides a BCP 47 locale tag to XUI components without adding document direction."
+summary: "向 XUI 组件提供 BCP 47 语言标签，不改变文档方向。"
 parts:
   - name: "LocaleProvider"
     props: "LocaleProviderProps"
@@ -53,14 +54,14 @@ Server-safe: import the namespace from `@xui/react` or the part from `@xui/react
 
 ### `LocaleProvider`
 
-Props type: `LocaleProviderProps`. Renders `<div>`.
+属性类型：`LocaleProviderProps`。渲染为 `<div>`。
 
-| Prop | Type | Optional | Default |
+| 参数 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| `locale` | `string` | no | — |
-| `children` | `ReactNode` | yes | — |
+| `locale` | 用于格式化的 BCP 47 语言标签。 | `string` | — |
+| `children` | 组件内部渲染的子内容。 | `ReactNode` | — |
 
-### Type shapes
+### 类型结构
 
 #### `LocaleProviderProps`
 
@@ -75,36 +76,36 @@ export interface LocaleProviderProps {
 
 The provider adds no focusable element, landmark, or live region. W1 does not add a direction/RTL surface; that remains a recorded gap.
 
-**Keyboard**
+**键盘**
 
-- LocaleProvider adds no focusable element and does not change keyboard order.
+- **LocaleProvider adds no focusable element and does not change keyboard order.**：待补充。
 
-**Notes**
+**语义说明**
 
-- LocaleProvider adds no DOM wrapper and does not change the document lang or direction.
-- Future date and number formatting components will read the nearest provider; the default locale is en.
+- 待补充。
+- 待补充。
 
 ## Theming
 
 LocaleProvider has no classes, data attributes, or CSS variables.
 
-**Classes**
+**类名**
 
 _None._
 
-**Data attributes**
+**数据属性**
 
 _None._
 
-**CSS variables**
+**CSS 变量**
 
 _None._
 
 ## Examples
 
-### `basic`
+### basic
 
-Published source: [`docs/examples/locale/basic.tsx`](../examples/locale/basic.tsx).
+已发布源码：[`docs/examples/locale/basic.tsx`](../examples/locale/basic.tsx)。
 
 ```tsx
 import { Button, LocaleProvider, useLocale } from '@xui/react'
@@ -130,4 +131,4 @@ export default function LocaleBasic() {
 
 Field owns label, description, error, invalid, disabled, and required semantics.
 
-- [Field](./field.md) — Composes a label, control, description, and error with shared ids and ARIA.
+- [表单域](./field.md) — 组合标签、控件、描述和错误信息，并共享 id 与 ARIA 属性。

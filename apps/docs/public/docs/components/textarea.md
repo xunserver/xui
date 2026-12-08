@@ -1,12 +1,13 @@
 ---
 name: "Textarea"
+nameZh: "多行文本框"
 slug: "textarea"
 category: "forms"
 package: "@xui/react"
 importPath: "@xui/react/textarea"
 stability: "stable"
 since: "1.0.0-rc.0"
-summary: "Native multi-line text control."
+summary: "采用 XUI 控件外观的原生多行文本输入控件。"
 parts:
   - name: "Textarea"
     props: "TextareaProps"
@@ -55,54 +56,54 @@ Server-safe: import the namespace from `@xui/react` or the part from `@xui/react
 
 ### `Textarea`
 
-Props type: `TextareaProps`. Renders `<textarea>`.
+属性类型：`TextareaProps`。渲染为 `<textarea>`。
 
-No component-specific props. It accepts the native props listed below.
+没有组件专属属性，只接受下方列出的原生属性。
 
-#### Native `<textarea>` props
+#### 原生 `<textarea>` 属性
 
-| Prop | Notes |
+| 参数 | 说明 |
 | --- | --- |
-| `value` | Current value. Pair with `onChange` (or the component controlled prop). |
-| `defaultValue` | Initial value for uncontrolled usage. |
-| `onChange` | Native change handler. |
-| `name` | Form field name. |
-| `placeholder` | Placeholder text. |
-| `rows` | Visible text rows. |
-| `cols` | Visible text columns. |
-| `disabled` | Disables the control. |
-| `readOnly` | Makes the value read-only. |
-| `required` | Native required flag; participates in browser form validation. |
-| `maxLength` | Maximum text length. |
-| `wrap` | Textarea wrapping mode. |
-| `form` | Associated form id. |
+| `value` | 当前值。受控时配合 `onChange` 或组件的受控属性使用。 |
+| `defaultValue` | 非受控用法下的初始值。 |
+| `onChange` | 原生 change 事件处理器。 |
+| `name` | 表单字段名。 |
+| `placeholder` | 占位提示文本。 |
+| `rows` | 可见文本行数。 |
+| `cols` | 可见文本列数。 |
+| `disabled` | 禁用控件。 |
+| `readOnly` | 让值保持只读。 |
+| `required` | 原生必填标记，参与浏览器表单校验。 |
+| `maxLength` | 最大文本长度。 |
+| `wrap` | 文本换行方式。 |
+| `form` | 关联的表单 id。 |
 
 ## Accessibility
 
 Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
 
-**Keyboard**
+**键盘**
 
-- Uses native textarea keyboard behavior.
+- **Uses native textarea keyboard behavior.**：待补充。
 
-**Notes**
+**语义说明**
 
-- Textarea is a native textarea; use native React onChange.
+- 待补充。
 
 ## Theming
 
 Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
 
-**Classes**
+**类名**
 
 - `.xui-textarea`
 
-**Data attributes**
+**数据属性**
 
 - `data-disabled`
 - `data-invalid`
 
-**CSS variables**
+**CSS 变量**
 
 - `--textarea-bg`
 - `--textarea-border`
@@ -110,9 +111,9 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 
 ## Examples
 
-### `basic`
+### basic
 
-Published source: [`docs/examples/textarea/basic.tsx`](../examples/textarea/basic.tsx).
+已发布源码：[`docs/examples/textarea/basic.tsx`](../examples/textarea/basic.tsx)。
 
 ```tsx
 import { Textarea } from '@xui/react'
@@ -126,9 +127,9 @@ export default function TextareaBasic() {
 }
 ```
 
-### `states`
+### states
 
-Published source: [`docs/examples/textarea/states.tsx`](../examples/textarea/states.tsx).
+已发布源码：[`docs/examples/textarea/states.tsx`](../examples/textarea/states.tsx)。
 
 ```tsx
 import { Field, Textarea } from '@xui/react'
@@ -152,7 +153,7 @@ export default function TextareaStates() {
 
 Related components are listed on the component page.
 
-- [Field](./field.md) — Composes a label, control, description, and error with shared ids and ARIA.
-- [Input](./input.md) — Native text input with the XUI control surface.
-- [InputGroup](./input-group.md) — Adds prefixes, suffixes, addons, and actions around an input.
-- [NumberField](./number-field.md) — Numeric input with native number semantics.
+- [表单域](./field.md) — 组合标签、控件、描述和错误信息，并共享 id 与 ARIA 属性。
+- [输入框](./input.md) — 采用 XUI 控件外观的原生文本输入框。
+- [输入框组](./input-group.md) — 在输入框周围添加前缀、后缀、附加项和操作。
+- [数字输入框](./number-field.md) — 具有原生数字语义的数字输入框。

@@ -1,12 +1,13 @@
 ---
 name: "Pagination"
+nameZh: "分页"
 slug: "pagination"
 category: "navigation"
 package: "@xui/react"
 importPath: "@xui/react/pagination"
 stability: "stable"
 since: "1.0.0-rc.0"
-summary: "Page navigation with ellipsis, previous, and next controls."
+summary: "带省略号、上一页和下一页控件的分页导航。"
 parts:
   - name: "Pagination"
     props: "PaginationProps"

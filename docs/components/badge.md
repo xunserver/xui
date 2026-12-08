@@ -1,12 +1,13 @@
 ---
 name: "Badge"
+nameZh: "徽标"
 slug: "badge"
 category: "display"
 package: "@xui/react"
 importPath: "@xui/react/badge"
 stability: "stable"
 since: "1.0.0-rc.0"
-summary: "Compact status label with five tones."
+summary: "紧凑的状态标签，支持五种语气。"
 parts:
   - name: "Badge"
     props: "BadgeProps"

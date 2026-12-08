@@ -1,0 +1,319 @@
+---
+name: AlertDialog
+slug: alert-dialog
+category: overlay
+package: "@xui/react"
+importPath: "@xui/react/alert-dialog"
+stability: stable
+since: 1.0.0-rc.0
+summary: Modal confirmation dialog for destructive or irreversible actions.
+parts:
+  - name: AlertDialog.Root
+    props: AlertDialogRootProps
+    element: div
+  - name: AlertDialog.Trigger
+    props: AlertDialogTriggerProps
+    element: button
+  - name: AlertDialog.Content
+    props: AlertDialogContentProps
+    element: div
+  - name: AlertDialog.Header
+    props: AlertDialogHeaderProps
+    element: div
+  - name: AlertDialog.Body
+    props: AlertDialogBodyProps
+    element: div
+  - name: AlertDialog.Footer
+    props: AlertDialogFooterProps
+    element: div
+  - name: AlertDialog.Title
+    props: AlertDialogTitleProps
+    element: h2
+  - name: AlertDialog.Description
+    props: AlertDialogDescriptionProps
+    element: p
+  - name: AlertDialog.Action
+    props: AlertDialogActionProps
+    element: button
+  - name: AlertDialog.Cancel
+    props: AlertDialogCancelProps
+    element: button
+examples:
+  - id: basic
+    title: Basic usage
+    description: Require an explicit confirm or cancel before a destructive delete.
+propDefaults: {}
+a11y:
+  keyboard:
+    - keys: Escape
+      description: Cancel and close the confirmation.
+    - keys: Tab / Shift+Tab
+      description: Cycle between the confirm and cancel actions.
+  notes:
+    - The title and description must explain the consequence; focus stays inside the dialog.
+theming:
+  classes:
+    - .xui-alert-dialog-action
+    - .xui-alert-dialog-body
+    - .xui-alert-dialog-cancel
+    - .xui-alert-dialog-content
+    - .xui-alert-dialog-description
+    - .xui-alert-dialog-footer
+    - .xui-alert-dialog-header
+    - .xui-alert-dialog-overlay
+    - .xui-alert-dialog-title
+  dataAttributes: []
+  cssVariables:
+    - --alert-dialog-bg
+    - --alert-dialog-border
+related:
+  - popover
+  - dialog
+  - tooltip
+  - dropdown-menu
+whenToUse:
+  - Use for a second confirmation before an irreversible action such as delete, overwrite, or clear.
+  - Use when confirm and cancel must be explicit and outside-click dismissal must be blocked.
+  - Use when the risk explanation belongs in Description and should be announced with the dialog.
+notes:
+  - Do not use AlertDialog for ordinary information or reversible actions; it interrupts the user.
+  - Provide a Title and make the Action copy state the consequence, such as "Delete record", not just "OK".
+  - AlertDialog intentionally does not close on outside click.
+  - Use Dialog or Drawer when the task needs form input; a confirmation box is not a form container.
+keywords:
+  - 警告对话框
+  - 确认
+  - 删除
+  - alert dialog
+  - confirm
+  - destructive
+---
+
+## Overview
+
+AlertDialog forces a confirm or cancel decision. Use it for irreversible actions, not for general editing.
+
+## Usage
+
+```tsx
+import { AlertDialog } from '@xui/react'
+
+<AlertDialog.Root>
+  <AlertDialog.Trigger>Delete</AlertDialog.Trigger>
+  <AlertDialog.Content><AlertDialog.Title>Delete trade?</AlertDialog.Title></AlertDialog.Content>
+</AlertDialog.Root>
+```
+
+Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/alert-dialog`. Only components that own browser state need a client boundary.
+
+## Props
+
+### `AlertDialog.Root`
+
+Props type: `AlertDialogRootProps`. Renders `<div>`.
+
+| Prop | Description | Type | Default |
+| --- | --- | --- | --- |
+| `open` | Controlled open state. | `boolean` | — |
+| `defaultOpen` | Initial open state for uncontrolled usage. | `boolean` | — |
+| `onOpenChange` | Called with the next open state. | `((open: boolean) => void)` | — |
+| `children` | Child content rendered inside the component. | `ReactNode` | — |
+
+### `AlertDialog.Trigger`
+
+Props type: `AlertDialogTriggerProps`. Renders `<button>`.
+
+| Prop | Description | Type | Default |
+| --- | --- | --- | --- |
+| `render` | Element used to render the component instead of its default element. | `ReactElement<Record<string, unknown>>` | — |
+
+Also accepts native `<button>` props: `type`, `name`, `value`, `disabled`, `form`, `onClick`, `onFocus`, `onBlur`, `className`, `children`.
+
+### `AlertDialog.Content`
+
+Props type: `AlertDialogContentProps`. Renders `<div>`.
+
+| Prop | Description | Type | Default |
+| --- | --- | --- | --- |
+| `onDismiss` | Called when the notification is dismissed. | `((reason: AlertDialogDismissReason) => void)` | — |
+
+Also accepts native `<div>` props: `id`, `className`, `style`, `role`, `onClick`, `children`.
+
+### `AlertDialog.Header`
+
+Props type: `AlertDialogHeaderProps`. Renders `<div>`.
+
+No component-specific props. It accepts the native props listed below.
+
+#### Native `<div>` props
+
+| Prop | Notes |
+| --- | --- |
+| `id` | Element id. |
+| `className` | Additional class names. |
+| `style` | Inline styles. |
+| `role` | ARIA role. |
+| `onClick` | Click handler. |
+| `children` | Element children. |
+
+### `AlertDialog.Body`
+
+Props type: `AlertDialogBodyProps`. Renders `<div>`.
+
+No component-specific props. It accepts the native props listed below.
+
+#### Native `<div>` props
+
+| Prop | Notes |
+| --- | --- |
+| `id` | Element id. |
+| `className` | Additional class names. |
+| `style` | Inline styles. |
+| `role` | ARIA role. |
+| `onClick` | Click handler. |
+| `children` | Element children. |
+
+### `AlertDialog.Footer`
+
+Props type: `AlertDialogFooterProps`. Renders `<div>`.
+
+No component-specific props. It accepts the native props listed below.
+
+#### Native `<div>` props
+
+| Prop | Notes |
+| --- | --- |
+| `id` | Element id. |
+| `className` | Additional class names. |
+| `style` | Inline styles. |
+| `role` | ARIA role. |
+| `onClick` | Click handler. |
+| `children` | Element children. |
+
+### `AlertDialog.Title`
+
+Props type: `AlertDialogTitleProps`. Renders `<h2>`.
+
+No component-specific props. It accepts the native props listed below.
+
+#### Native `<h2>` props
+
+| Prop | Notes |
+| --- | --- |
+| `id` | Element id. |
+| `className` | Additional class names. |
+| `children` | Element children. |
+
+### `AlertDialog.Description`
+
+Props type: `AlertDialogDescriptionProps`. Renders `<p>`.
+
+No component-specific props. It accepts the native props listed below.
+
+#### Native `<p>` props
+
+| Prop | Notes |
+| --- | --- |
+| `id` | Element id. |
+| `className` | Additional class names. |
+| `children` | Element children. |
+
+### `AlertDialog.Action`
+
+Props type: `AlertDialogActionProps`. Renders `<button>`.
+
+| Prop | Description | Type | Default |
+| --- | --- | --- | --- |
+| `render` | Element used to render the component instead of its default element. | `ReactElement<Record<string, unknown>>` | — |
+
+Also accepts native `<button>` props: `type`, `name`, `value`, `disabled`, `form`, `onClick`, `onFocus`, `onBlur`, `className`, `children`.
+
+### `AlertDialog.Cancel`
+
+Props type: `AlertDialogCancelProps`. Renders `<button>`.
+
+| Prop | Description | Type | Default |
+| --- | --- | --- | --- |
+| `render` | Element used to render the component instead of its default element. | `ReactElement<Record<string, unknown>>` | — |
+
+Also accepts native `<button>` props: `type`, `name`, `value`, `disabled`, `form`, `onClick`, `onFocus`, `onBlur`, `className`, `children`.
+
+## Accessibility
+
+Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
+
+**Keyboard**
+
+- **Escape**: Cancel and close the confirmation.
+- **Tab / Shift+Tab**: Cycle between the confirm and cancel actions.
+
+**Notes**
+
+- The title and description must explain the consequence; focus stays inside the dialog.
+
+## Theming
+
+Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
+
+**Classes**
+
+- `.xui-alert-dialog-action`
+- `.xui-alert-dialog-body`
+- `.xui-alert-dialog-cancel`
+- `.xui-alert-dialog-content`
+- `.xui-alert-dialog-description`
+- `.xui-alert-dialog-footer`
+- `.xui-alert-dialog-header`
+- `.xui-alert-dialog-overlay`
+- `.xui-alert-dialog-title`
+
+**Data attributes**
+
+_None._
+
+**CSS variables**
+
+- `--alert-dialog-bg`
+- `--alert-dialog-border`
+
+## Examples
+
+### Basic usage
+
+Require an explicit confirm or cancel before a destructive delete.
+
+Published source: [`docs/examples/alert-dialog/basic.tsx`](../examples/alert-dialog/basic.tsx).
+
+```tsx
+import { AlertDialog } from '@xui/react'
+
+export default function AlertDialogBasic() {
+  return (
+    <div data-testid="example-alert-dialog-basic">
+      <AlertDialog.Root>
+        <AlertDialog.Trigger>Delete trade</AlertDialog.Trigger>
+        <AlertDialog.Content>
+          <AlertDialog.Header>
+            <AlertDialog.Title>Delete trade?</AlertDialog.Title>
+            <AlertDialog.Description>This cannot be undone.</AlertDialog.Description>
+          </AlertDialog.Header>
+          <AlertDialog.Body>Deleting removes the order from the blotter.</AlertDialog.Body>
+          <AlertDialog.Footer>
+            <AlertDialog.Cancel>Cancel</AlertDialog.Cancel>
+            <AlertDialog.Action>Delete</AlertDialog.Action>
+          </AlertDialog.Footer>
+        </AlertDialog.Content>
+      </AlertDialog.Root>
+    </div>
+  )
+}
+```
+
+## Related
+
+Related components are listed on the component page.
+
+- [Dialog](../dialog.md) — Modal dialog with a focus trap and required title semantics.
+- [DropdownMenu](../dropdown-menu.md) — Button-triggered menu with checkbox, radio, and nested submenus.
+- [Popover](../popover.md) — Non-modal floating surface anchored to a trigger.
+- [Tooltip](../tooltip.md) — Non-interactive floating hint shown on hover or focus.

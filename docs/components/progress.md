@@ -1,12 +1,13 @@
 ---
 name: "Progress"
+nameZh: "进度条"
 slug: "progress"
 category: "feedback"
 package: "@xui/react"
 importPath: "@xui/react/progress"
 stability: "stable"
 since: "1.0.0-rc.0"
-summary: "Determinate or indeterminate progress indicator."
+summary: "确定或不确定的进度指示器。"
 parts:
   - name: "Progress"
     props: "ProgressProps"

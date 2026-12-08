@@ -48,7 +48,7 @@ test.describe('docs visual evidence', () => {
   test('components index in dark theme', async ({ page }, testInfo) => {
     await prepare(page)
     await page.goto('/components/')
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('All components')
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('全部组件')
     const entries = page.locator('.docs-component-grid li')
     await expect(entries).toHaveCount(48)
     await capture(page, testInfo, 'docs--dark--components-index--1440x900')
@@ -70,6 +70,10 @@ test.describe('docs visual evidence', () => {
     await page.goto('/components/button/')
     await expect(page.getByTestId('docs-props')).toContainText('variant')
     await capture(page, testInfo, 'docs--dark--component-button--1440x900')
+
+    await page.goto('/en/components/button/')
+    await expect(page.getByTestId('docs-props')).toContainText('variant')
+    await capture(page, testInfo, 'docs--dark--component-button-en--1440x900')
   })
 
   test('dialog example open', async ({ page }, testInfo) => {

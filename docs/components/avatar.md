@@ -1,12 +1,13 @@
 ---
 name: "Avatar"
+nameZh: "头像"
 slug: "avatar"
 category: "display"
 package: "@xui/react"
 importPath: "@xui/react/avatar"
 stability: "stable"
 since: "1.0.0-rc.0"
-summary: "User image with initials fallback, three sizes, and two shapes."
+summary: "用户头像，支持首字母回退、三种尺寸和两种形状。"
 parts:
   - name: "Avatar"
     props: "AvatarProps"

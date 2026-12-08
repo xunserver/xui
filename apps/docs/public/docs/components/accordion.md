@@ -1,12 +1,13 @@
 ---
 name: "Accordion"
+nameZh: "手风琴"
 slug: "accordion"
 category: "navigation"
 package: "@xui/react"
 importPath: "@xui/react/accordion"
 stability: "stable"
 since: "1.0.0-rc.0"
-summary: "Disclosure list with single or multiple expanded items."
+summary: "可单项或多项展开的折叠列表，用于收纳同级内容。"
 parts:
   - name: "Accordion.Root (single)"
     props: "AccordionSingleRootProps"
@@ -80,119 +81,119 @@ Server-safe: import the namespace from `@xui/react` or the part from `@xui/react
 
 ### `Accordion.Root (single)`
 
-Props type: `AccordionSingleRootProps`. Renders `<div>`.
+属性类型：`AccordionSingleRootProps`。渲染为 `<div>`。
 
-| Prop | Type | Optional | Default |
+| 参数 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| `selectionMode` | `'single'` | no | — |
-| `allowCollapse` | `boolean` | yes | — |
-| `value` | `string` | yes | — |
-| `defaultValue` | `string` | yes | — |
-| `onValueChange` | `((value: string) => void)` | yes | — |
-| `disabled` | `boolean` | yes | — |
-| `orientation` | `'horizontal' \| 'vertical'` | yes | — |
-| `className` | `string` | yes | — |
-| `children` | `ReactNode` | yes | — |
+| `selectionMode` | 行选择模式：none、single 或 multiple。 | `'single'` | — |
+| `allowCollapse` | 是否允许再次点击已展开项，使所有面板都收起。 | `boolean` | — |
+| `value` | 当前值。 | `string` | — |
+| `defaultValue` | 非受控用法下的初始值。 | `string` | — |
+| `onValueChange` | 选中值变化时返回下一个值。 | `((value: string) => void)` | — |
+| `disabled` | 禁用控件并阻止交互。 | `boolean` | — |
+| `orientation` | 组件的布局方向。 | `'horizontal' \| 'vertical'` | — |
+| `className` | 追加到元素上的类名。 | `string` | — |
+| `children` | 组件内部渲染的子内容。 | `ReactNode` | — |
 
 ### `Accordion.Root (multiple)`
 
-Props type: `AccordionMultipleRootProps`. Renders `<div>`.
+属性类型：`AccordionMultipleRootProps`。渲染为 `<div>`。
 
-| Prop | Type | Optional | Default |
+| 参数 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| `selectionMode` | `'multiple'` | no | — |
-| `value` | `string[]` | yes | — |
-| `defaultValue` | `string[]` | yes | — |
-| `onValueChange` | `((value: string[]) => void)` | yes | — |
-| `disabled` | `boolean` | yes | — |
-| `orientation` | `'horizontal' \| 'vertical'` | yes | — |
-| `className` | `string` | yes | — |
-| `children` | `ReactNode` | yes | — |
+| `selectionMode` | 行选择模式：none、single 或 multiple。 | `'multiple'` | — |
+| `value` | 当前值。 | `string[]` | — |
+| `defaultValue` | 非受控用法下的初始值。 | `string[]` | — |
+| `onValueChange` | 选中值变化时返回下一个值。 | `((value: string[]) => void)` | — |
+| `disabled` | 禁用控件并阻止交互。 | `boolean` | — |
+| `orientation` | 组件的布局方向。 | `'horizontal' \| 'vertical'` | — |
+| `className` | 追加到元素上的类名。 | `string` | — |
+| `children` | 组件内部渲染的子内容。 | `ReactNode` | — |
 
 ### `Accordion.Item`
 
-Props type: `AccordionItemProps`. Renders `<div>`.
+属性类型：`AccordionItemProps`。渲染为 `<div>`。
 
-| Prop | Type | Optional | Default |
+| 参数 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| `value` | `string` | no | — |
-| `disabled` | `boolean` | yes | — |
+| `value` | 当前值。 | `string` | — |
+| `disabled` | 禁用控件并阻止交互。 | `boolean` | — |
 
-Also accepts native `<div>` props: `id`, `className`, `style`, `role`, `onClick`, `children`.
+同时接受原生 `<div>` 属性：`id`、`className`、`style`、`role`、`onClick`、`children`。
 
 ### `Accordion.Header`
 
-Props type: `AccordionHeaderProps`. Renders `<h3>`.
+属性类型：`AccordionHeaderProps`。渲染为 `<h3>`。
 
-No component-specific props. It accepts the native props listed below.
+没有组件专属属性，只接受下方列出的原生属性。
 
-#### Native `<h3>` props
+#### 原生 `<h3>` 属性
 
-| Prop | Notes |
+| 参数 | 说明 |
 | --- | --- |
-| `id` | Element id. |
-| `className` | Additional class names. |
-| `children` | Element children. |
+| `id` | 元素 id。 |
+| `className` | 追加的类名。 |
+| `children` | 元素子内容。 |
 
 ### `Accordion.Trigger`
 
-Props type: `AccordionTriggerProps`. Renders `<button>`.
+属性类型：`AccordionTriggerProps`。渲染为 `<button>`。
 
-| Prop | Type | Optional | Default |
+| 参数 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| `render` | `ReactElement<Record<string, unknown>>` | yes | — |
+| `render` | 用于替代默认元素渲染组件的元素。 | `ReactElement<Record<string, unknown>>` | — |
 
-Also accepts native `<button>` props: `type`, `name`, `value`, `disabled`, `form`, `onClick`, `onFocus`, `onBlur`, `className`, `children`.
+同时接受原生 `<button>` 属性：`type`、`name`、`value`、`disabled`、`form`、`onClick`、`onFocus`、`onBlur`、`className`、`children`。
 
 ### `Accordion.Indicator`
 
-Props type: `AccordionIndicatorProps`. Renders `<span>`.
+属性类型：`AccordionIndicatorProps`。渲染为 `<span>`。
 
-No component-specific props. It accepts the native props listed below.
+没有组件专属属性，只接受下方列出的原生属性。
 
-#### Native `<span>` props
+#### 原生 `<span>` 属性
 
-| Prop | Notes |
+| 参数 | 说明 |
 | --- | --- |
-| `id` | Element id. |
-| `className` | Additional class names. |
-| `style` | Inline styles. |
-| `children` | Element children. |
+| `id` | 元素 id。 |
+| `className` | 追加的类名。 |
+| `style` | 内联样式。 |
+| `children` | 元素子内容。 |
 
 ### `Accordion.Content`
 
-Props type: `AccordionContentProps`. Renders `<div>`.
+属性类型：`AccordionContentProps`。渲染为 `<div>`。
 
-No component-specific props. It accepts the native props listed below.
+没有组件专属属性，只接受下方列出的原生属性。
 
-#### Native `<div>` props
+#### 原生 `<div>` 属性
 
-| Prop | Notes |
+| 参数 | 说明 |
 | --- | --- |
-| `id` | Element id. |
-| `className` | Additional class names. |
-| `style` | Inline styles. |
-| `role` | ARIA role. |
-| `onClick` | Click handler. |
-| `children` | Element children. |
+| `id` | 元素 id。 |
+| `className` | 追加的类名。 |
+| `style` | 内联样式。 |
+| `role` | ARIA 角色。 |
+| `onClick` | 点击事件处理器。 |
+| `children` | 元素子内容。 |
 
 ## Accessibility
 
 Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
 
-**Keyboard**
+**键盘**
 
-- Enter and Space expand; Arrow keys move between headers.
+- **Enter and Space expand; Arrow keys move between headers.**：待补充。
 
-**Notes**
+**语义说明**
 
-- selectionMode chooses single or multiple. Single mode can allow collapse.
+- 待补充。
 
 ## Theming
 
 Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
 
-**Classes**
+**类名**
 
 - `.xui-accordion`
 - `.xui-accordion-content`
@@ -201,20 +202,20 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 - `.xui-accordion-item`
 - `.xui-accordion-trigger`
 
-**Data attributes**
+**数据属性**
 
 _None._
 
-**CSS variables**
+**CSS 变量**
 
 - `--accordion-bg`
 - `--accordion-trigger-hover-bg`
 
 ## Examples
 
-### `basic`
+### basic
 
-Published source: [`docs/examples/accordion/basic.tsx`](../examples/accordion/basic.tsx).
+已发布源码：[`docs/examples/accordion/basic.tsx`](../examples/accordion/basic.tsx)。
 
 ```tsx
 import { Accordion } from '@xui/react'
@@ -244,9 +245,9 @@ export default function AccordionBasic() {
 }
 ```
 
-### `multiple`
+### multiple
 
-Published source: [`docs/examples/accordion/multiple.tsx`](../examples/accordion/multiple.tsx).
+已发布源码：[`docs/examples/accordion/multiple.tsx`](../examples/accordion/multiple.tsx)。
 
 ```tsx
 import { Accordion } from '@xui/react'
@@ -286,7 +287,7 @@ export default function AccordionMultiple() {
 
 Related components are listed on the component page.
 
-- [Breadcrumb](./breadcrumb.md) — Semantic trail of links ending in the current page.
-- [Collapsible](./collapsible.md) — Single disclosure region with an explicit trigger and content.
-- [Pagination](./pagination.md) — Page navigation with ellipsis, previous, and next controls.
-- [Tabs](./tabs.md) — Tab list and panels with string identity and manual or automatic activation.
+- [面包屑](./breadcrumb.md) — 以当前页面结尾的语义化链接路径。
+- [折叠面板](./collapsible.md) — 带有明确触发器和内容的单项折叠区域。
+- [分页](./pagination.md) — 带省略号、上一页和下一页控件的分页导航。
+- [标签页](./tabs.md) — 使用字符串标识和手动或自动激活的标签列表与面板。

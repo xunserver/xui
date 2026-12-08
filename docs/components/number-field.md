@@ -1,12 +1,13 @@
 ---
 name: "NumberField"
+nameZh: "数字输入框"
 slug: "number-field"
 category: "forms"
 package: "@xui/react"
 importPath: "@xui/react/number-field"
 stability: "stable"
 since: "1.0.0-rc.0"
-summary: "Numeric input with native number semantics."
+summary: "具有原生数字语义的数字输入框。"
 parts:
   - name: "NumberField"
     props: "NumberFieldProps"

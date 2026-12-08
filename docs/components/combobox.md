@@ -1,12 +1,13 @@
 ---
 name: "Combobox"
+nameZh: "组合框"
 slug: "combobox"
 category: "forms"
 package: "@xui/react"
 importPath: "@xui/react/combobox"
 stability: "stable"
 since: "1.0.0-rc.0"
-summary: "Filterable single-select input with separate query and value state."
+summary: "可过滤的单选输入框，查询状态与选中值分离。"
 parts:
   - name: "Combobox.Root"
     props: "ComboboxRootProps"

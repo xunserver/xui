@@ -1,12 +1,13 @@
 ---
 name: "VisuallyHidden"
+nameZh: "视觉隐藏"
 slug: "visually-hidden"
 category: "utility"
 package: "@xui/react"
 importPath: "@xui/react/visually-hidden"
 stability: "stable"
 since: "1.0.0-rc.0"
-summary: "Hides content visually while keeping it available to assistive technology."
+summary: "在视觉上隐藏内容，同时保持辅助技术可访问。"
 parts:
   - name: "VisuallyHidden"
     props: "VisuallyHiddenProps"
@@ -45,52 +46,52 @@ Server-safe: import the namespace from `@xui/react` or the part from `@xui/react
 
 ### `VisuallyHidden`
 
-Props type: `VisuallyHiddenProps`. Renders `<span>`.
+属性类型：`VisuallyHiddenProps`。渲染为 `<span>`。
 
-No component-specific props. It accepts the native props listed below.
+没有组件专属属性，只接受下方列出的原生属性。
 
-#### Native `<span>` props
+#### 原生 `<span>` 属性
 
-| Prop | Notes |
+| 参数 | 说明 |
 | --- | --- |
-| `id` | Element id. |
-| `className` | Additional class names. |
-| `style` | Inline styles. |
-| `children` | Element children. |
+| `id` | 元素 id。 |
+| `className` | 追加的类名。 |
+| `style` | 内联样式。 |
+| `children` | 元素子内容。 |
 
 ## Accessibility
 
 Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
 
-**Keyboard**
+**键盘**
 
-- Visually hidden content is not focusable unless it contains focusable elements.
+- **Visually hidden content is not focusable unless it contains focusable elements.**：待补充。
 
-**Notes**
+**语义说明**
 
-- Use it for screen-reader-only labels; never use it to hide content from everyone.
+- 待补充。
 
 ## Theming
 
 Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
 
-**Classes**
+**类名**
 
 - `.xui-visually-hidden`
 
-**Data attributes**
+**数据属性**
 
 _None._
 
-**CSS variables**
+**CSS 变量**
 
 _None._
 
 ## Examples
 
-### `basic`
+### basic
 
-Published source: [`docs/examples/visually-hidden/basic.tsx`](../examples/visually-hidden/basic.tsx).
+已发布源码：[`docs/examples/visually-hidden/basic.tsx`](../examples/visually-hidden/basic.tsx)。
 
 ```tsx
 import { VisuallyHidden } from '@xui/react'
@@ -111,4 +112,4 @@ export default function VisuallyHiddenBasic() {
 
 Related components are listed on the component page.
 
-_None._
+_无。_
