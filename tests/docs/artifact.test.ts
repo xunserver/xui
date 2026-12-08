@@ -30,11 +30,20 @@ function routeFile(route: string): string {
   return path.join(dist, route.replace(/^\//, ''), 'index.html')
 }
 
-const ENGLISH_FRAGMENT_BOILERPLATE = [
-  "Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.",
-  'Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.',
-  'Related components are listed on the component page.',
-]
+const FRAGMENT_BOILERPLATE = [
+  [
+    "Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.",
+    '键盘与辅助技术说明由本片段 frontmatter 生成，并渲染在组件页面上。',
+  ],
+  [
+    'Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.',
+    '类名、数据属性和 CSS 变量由 frontmatter 生成，并对照构建后的样式表校验。',
+  ],
+  [
+    'Related components are listed on the component page.',
+    '相关组件列在组件页面上。',
+  ],
+] as const
 
 describe.skipIf(!buildPresent)('docs build artifact', () => {
   it('writes a static HTML document for every route', () => {
@@ -97,12 +106,16 @@ describe.skipIf(!buildPresent)('docs build artifact', () => {
           expect(text, `${published}: Chinese server-safe label`).toContain(
             '服务端安全（Server-safe）：',
           )
-          for (const sentence of ENGLISH_FRAGMENT_BOILERPLATE) {
-            expect(text, `${published}: English boilerplate`).not.toContain(sentence)
-          }
-          expect(text, `${published}: Chinese accessibility boilerplate`).toContain(
-            '键盘与辅助技术说明',
+          const englishText = readFileSync(
+            path.join(dist, 'docs/components/en', `${component.slug}.md`),
+            'utf8',
           )
+          for (const [english, chinese] of FRAGMENT_BOILERPLATE) {
+            expect(text, `${published}: English boilerplate`).not.toContain(english)
+            if (englishText.includes(english)) {
+              expect(text, `${published}: Chinese boilerplate`).toContain(chinese)
+            }
+          }
         }
         expect(
           text.includes(propsHeader) || /(?:Native|原生) `<[a-z0-9-]+>` (?:props|属性)/.test(text),
