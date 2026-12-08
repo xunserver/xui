@@ -106,6 +106,11 @@ interface DateDisplay {
 // a commit: typing 2026 one key at a time must not emit 0002, 0020, or 0202.
 const YEAR_PATTERN = /^\d{4}$/
 
+// An eight-digit stream is ambiguous, so a candidate year written with leading
+// zeros (0102, 0304) is not trusted unless min/max deliberately operate below
+// this bound.
+const MIN_PLAUSIBLE_STREAM_YEAR = 1000
+
 function readDateDisplay(
   segments: readonly EngineDateSegment[],
   allowShortYear = false,
@@ -156,6 +161,21 @@ function isAllowedDate(
   if (min !== undefined && date < min) return false
   if (max !== undefined && date > max) return false
   return isDateDisabled?.(date) !== true
+}
+
+function isPlausibleStreamYear(
+  year: number,
+  min: XuiDate | undefined,
+  max: XuiDate | undefined,
+): boolean {
+  if (year >= MIN_PLAUSIBLE_STREAM_YEAR) return true
+  // An explicit low-year bound is an opt-in to dates before year 1000.
+  const minYear = min === undefined ? null : Number(min.slice(0, 4))
+  const maxYear = max === undefined ? null : Number(max.slice(0, 4))
+  return (
+    (minYear !== null && minYear < MIN_PLAUSIBLE_STREAM_YEAR) ||
+    (maxYear !== null && maxYear < MIN_PLAUSIBLE_STREAM_YEAR)
+  )
 }
 
 type DateInputStatus = 'valid' | 'invalid' | 'unknown'
@@ -223,6 +243,15 @@ export function DatePickerRoot({
   )
   const [internalOpen, setInternalOpen] = useState(defaultOpen ?? false)
   const [internalInvalid, setInternalInvalid] = useState(false)
+  // True while the focused segment holds a prefix that can still grow (for
+  // example the "2" of a day that may become 21). Such a display leaves the
+  // committed value untouched and keeps the hidden form input empty.
+  const [editingPartial, setEditingPartial] = useState(false)
+  const editingPartialRef = useRef(false)
+  const setPartial = (next: boolean) => {
+    editingPartialRef.current = next
+    setEditingPartial(next)
+  }
   const lastInvalidRef = useRef<boolean | null>(null)
   const displayKeyRef = useRef<string | null | undefined>(undefined)
   const skipDisplayKeyRef = useRef<string | null | undefined>(undefined)
@@ -234,6 +263,15 @@ export function DatePickerRoot({
   const restoreFocusOnCloseRef = useRef(false)
   const fieldRef = useRef<HTMLDivElement>(null)
   const restoreTargetRef = useRef<XuiDate | null>(initialValueRef.current ?? null)
+  const editBufferRef = useRef<{ type: string; digits: string }>({ type: '', digits: '' })
+  // The segment value the last typed digit should produce. React may render our
+  // own state update before the engine applies the digit, so a commit waits
+  // until the displayed segment catches up.
+  const expectedSegmentRef = useRef<{ type: string; value: number } | null>(null)
+  const editRevisionRef = useRef(0)
+  const lastCommittedRevisionRef = useRef(0)
+  const lastEmittedRef = useRef<XuiDate | null>(null)
+  const departedFromCommittedRef = useRef(false)
   const streamDigitsRef = useRef('')
   const streamRejectedRef = useRef(false)
   const streamResolvingRef = useRef(false)
@@ -280,6 +318,9 @@ export function DatePickerRoot({
         if (skipDisplayKeyRef.current === null) return
         setInternalInvalid(false)
         restoreTargetRef.current = null
+        lastEmittedRef.current = null
+        departedFromCommittedRef.current = false
+        lastCommittedRevisionRef.current = editRevisionRef.current
         onValueChange?.(null)
         return
       }
@@ -289,7 +330,12 @@ export function DatePickerRoot({
         blurInvalidRef.current = false
         clampDisplayKeyRef.current = formatEngineDate(date)
         setInternalInvalid(true)
+        return
       }
+      // Segment changes that do not come from typing (arrow keys) still settle
+      // through the display effect. A partial typed segment keeps its pending
+      // edit and must not be treated as a user commit yet.
+      if (!editingPartialRef.current) editRevisionRef.current += 1
     },
   })
   const shortYearTarget = shortYearTargetRef.current
@@ -304,7 +350,7 @@ export function DatePickerRoot({
       ? 'invalid'
       : classifyDateInput(display.candidate, min, max, isDateDisabled)
     : 'unknown'
-  const displayAllowed = displayStatus === 'valid'
+  const displayAllowed = displayStatus === 'valid' && !editingPartial
   const displayEntered = fieldState.segments.some(
     (segment) =>
       (segment.type === 'year' || segment.type === 'month' || segment.type === 'day') &&
@@ -316,6 +362,9 @@ export function DatePickerRoot({
     lastSyncedValueRef.current = value
     restoreTargetRef.current = value
     shortYearTargetRef.current = value
+    // Keep the dedupe only while the external value is the one we emitted.
+    if (lastEmittedRef.current !== value) lastEmittedRef.current = null
+    departedFromCommittedRef.current = false
     setInternalInvalid(false)
     externalSyncRef.current = true
     fieldState.setValue(value === null ? null : EngineParseDate(value))
@@ -325,35 +374,58 @@ export function DatePickerRoot({
     const key = display.key
     const previous = displayKeyRef.current
     displayKeyRef.current = key
-    const streamLength = streamDigitsRef.current.length
-    if (streamResolvingRef.current || streamRejectedRef.current || streamLength >= 5) {
-      // Hold emissions once a stream could still reach eight digits; shorter
-      // component edits keep the normal per-segment behavior.
-      if (streamLength >= 5 && displayAllowed) streamPendingRef.current = display.date
+    const revision = editRevisionRef.current
+    const pendingEdit = revision !== lastCommittedRevisionRef.current
+    if (streamResolvingRef.current) return
+    if (streamRejectedRef.current || editingPartialRef.current) {
+      // A rejected stream or a segment prefix owns the next decision; keep the
+      // committed value and the hidden input untouched until it settles.
+      if (pendingEdit) departedFromCommittedRef.current = true
       return
     }
-    const skip = skipDisplayKeyRef.current
-    if (skip !== undefined) {
-      skipDisplayKeyRef.current = undefined
-      if (key === skip) return
+    const expected = expectedSegmentRef.current
+    if (expected !== null) {
+      const segment = fieldState.segments.find((candidate) => candidate.type === expected.type)
+      if (segment === undefined || segment.value !== expected.value) return
     }
-    const clamped = clampDisplayKeyRef.current
-    if (clamped !== undefined) {
-      clampDisplayKeyRef.current = undefined
-      if (key === clamped) return
+    if (key !== previous) {
+      const skip = skipDisplayKeyRef.current
+      if (skip !== undefined) {
+        skipDisplayKeyRef.current = undefined
+        if (key === skip) return
+      }
+      const clamped = clampDisplayKeyRef.current
+      if (clamped !== undefined) {
+        clampDisplayKeyRef.current = undefined
+        if (key === clamped) return
+      }
     }
-    // The first render seeds the ref: the initial value never re-emits.
-    if (previous === undefined || key === previous) return
     if (key === null) return
     if (display.date === null || !displayAllowed) {
-      setInternalInvalid(true)
+      if (pendingEdit) departedFromCommittedRef.current = true
+      if (key !== previous) setInternalInvalid(true)
       return
     }
     setInternalInvalid(false)
-    restoreTargetRef.current = display.date
-    if (value !== undefined && display.date === value) return
-    onValueChange?.(display.date)
-  }, [display.key, display.date, displayAllowed, value, onValueChange])
+    if (!pendingEdit) return
+    // A settled valid display means a short digit tracker was per-segment
+    // typing, not an eight-digit stream; drop it so it cannot reinterpret the
+    // next keystroke.
+    if (streamDigitsRef.current.length >= 5) resetStream()
+    const date = display.date
+    lastCommittedRevisionRef.current = revision
+    if (lastEmittedRef.current !== null && lastEmittedRef.current === date) {
+      restoreTargetRef.current = date
+      departedFromCommittedRef.current = false
+      return
+    }
+    if (!departedFromCommittedRef.current && date === restoreTargetRef.current) return
+    lastEmittedRef.current = date
+    restoreTargetRef.current = date
+    departedFromCommittedRef.current = false
+    if (value !== undefined && date === value) return
+    onValueChange?.(date)
+  }, [display.key, display.date, displayAllowed, editingPartial, value, onValueChange])
   const resetStream = (commitPending = false) => {
     const pending = streamPendingRef.current
     const rejected = streamRejectedRef.current
@@ -370,8 +442,41 @@ export function DatePickerRoot({
     restoreTargetRef.current = pending
     onValueChange?.(pending)
   }
+  const resetEditEntry = () => {
+    editBufferRef.current = { type: '', digits: '' }
+    expectedSegmentRef.current = null
+    setPartial(false)
+  }
+  const handleFocusIn = () => {
+    // React Aria clears its entered-key buffer on focus. Keep a partial edit's
+    // invalid state intact so moving focus inside the field cannot commit it.
+    editBufferRef.current = { type: '', digits: '' }
+  }
+  const clearEditExpectation = () => {
+    expectedSegmentRef.current = null
+  }
+  const markEdit = () => {
+    editRevisionRef.current += 1
+  }
   const recordDigit = (digit: string, segmentType: string | null) => {
     shortYearTargetRef.current = null
+    editRevisionRef.current += 1
+    if (segmentType !== null) {
+      const segment = fieldState.segments.find((candidate) => candidate.type === segmentType)
+      if (segment !== undefined) {
+        const buffered = editBufferRef.current
+        let digits = buffered.type === segmentType ? `${buffered.digits}${digit}` : digit
+        const maxValue = segment.maxValue
+        if (maxValue !== undefined && Number(digits) > maxValue) digits = digit
+        const numeric = Number(digits)
+        const complete =
+          maxValue !== undefined &&
+          (numeric * 10 > maxValue || digits.length >= String(maxValue).length)
+        expectedSegmentRef.current = { type: segmentType, value: numeric }
+        editBufferRef.current = { type: segmentType, digits: complete ? '' : digits }
+        setPartial(!complete)
+      }
+    }
     const startingNew = streamDigitsRef.current === ''
     if (startingNew) {
       streamRejectedRef.current = false
@@ -405,16 +510,22 @@ export function DatePickerRoot({
     streamSegmentCountsRef.current = {}
     lastStreamSegmentRef.current = null
     // A continuous eight-digit stream ignores the starting segment: try
-    // MMDDYYYY first, then YYYYMMDD, and reject only when both are invalid.
+    // MMDDYYYY first, then YYYYMMDD, and reject when neither is a plausible,
+    // allowed civil date.
     const candidates = [
       `${digits.slice(4, 8)}-${digits.slice(0, 2)}-${digits.slice(2, 4)}`,
       `${digits.slice(0, 4)}-${digits.slice(4, 6)}-${digits.slice(6, 8)}`,
     ]
     const chosen = candidates.find(
-      (candidate) => classifyDateInput(candidate, min, max, isDateDisabled) === 'valid',
+      (candidate) =>
+        classifyDateInput(candidate, min, max, isDateDisabled) === 'valid' &&
+        isPlausibleStreamYear(Number(candidate.slice(0, 4)), min, max),
     )
     if (chosen === undefined) {
       streamRejectedRef.current = true
+      setPartial(false)
+      lastCommittedRevisionRef.current = editRevisionRef.current
+      departedFromCommittedRef.current = true
       setInternalInvalid(true)
       return
     }
@@ -422,18 +533,40 @@ export function DatePickerRoot({
     streamResolvingRef.current = true
     setStreamDate(chosen as XuiDate)
   }
+  const recordBackspace = (segmentType: string | null) => {
+    resetStream()
+    editRevisionRef.current += 1
+    if (segmentType === null) {
+      setPartial(false)
+      return
+    }
+    const segment = fieldState.segments.find((candidate) => candidate.type === segmentType)
+    if (segment === undefined || segment.isPlaceholder) {
+      editBufferRef.current = { type: segmentType, digits: '' }
+      return
+    }
+    // React Aria drops the last digit and keeps the rest as the segment prefix.
+    // Mark it as an in-progress edit so the committed value is not replaced by
+    // the shorter date until the user completes the segment again.
+    const remaining = segment.text.slice(0, -1)
+    editBufferRef.current = { type: segmentType, digits: remaining }
+    setPartial(true)
+  }
   const commitPastedText = (text: string): 'unknown' | 'handled' => {
     resetStream()
+    resetEditEntry()
     streamRejectedRef.current = false
     const next = text.trim()
     const status = classifyDateInput(next, min, max, isDateDisabled)
     if (status === 'unknown') return 'unknown'
+    editRevisionRef.current += 1
     if (status === 'invalid') {
+      lastCommittedRevisionRef.current = editRevisionRef.current
+      departedFromCommittedRef.current = true
       setInternalInvalid(true)
       return 'handled'
     }
     setInternalInvalid(false)
-    restoreTargetRef.current = next as XuiDate
     shortYearTargetRef.current = next as XuiDate
     fieldState.setValue(EngineParseDate(next))
     return 'handled'
@@ -442,20 +575,42 @@ export function DatePickerRoot({
     if (streamDate === null) return
     setStreamDate(null)
     setInternalInvalid(false)
+    resetEditEntry()
     restoreTargetRef.current = streamDate
     shortYearTargetRef.current = streamDate
     skipDisplayKeyRef.current = streamDate
     fieldState.setValue(EngineParseDate(streamDate))
     streamResolvingRef.current = false
-    if (value !== streamDate) onValueChange?.(streamDate)
+    lastCommittedRevisionRef.current = editRevisionRef.current
+    departedFromCommittedRef.current = false
+    const alreadyEmitted = lastEmittedRef.current === streamDate
+    lastEmittedRef.current = streamDate
+    if (!alreadyEmitted && value !== streamDate) onValueChange?.(streamDate)
   }, [fieldState, onValueChange, streamDate, value])
   const restoreCommitted = () => {
     setInternalInvalid(false)
+    resetEditEntry()
     resetStream()
+    lastCommittedRevisionRef.current = editRevisionRef.current
+    departedFromCommittedRef.current = false
     const target = restoreTargetRef.current
     shortYearTargetRef.current = target
     skipDisplayKeyRef.current = target
     fieldState.setValue(target === null ? null : EngineParseDate(target))
+  }
+  const commitDisplay = () => {
+    if (!display.complete || displayStatus !== 'valid' || editingPartialRef.current) return
+    const date = display.date
+    if (date === null) return
+    setInternalInvalid(false)
+    lastCommittedRevisionRef.current = editRevisionRef.current
+    restoreTargetRef.current = date
+    departedFromCommittedRef.current = false
+    const alreadyEmitted = lastEmittedRef.current === date
+    lastEmittedRef.current = date
+    if (alreadyEmitted) return
+    if (value !== undefined && date === value) return
+    onValueChange?.(date)
   }
   const partialInvalid = !display.complete && displayEntered
   const resolvedInvalid =
@@ -506,6 +661,12 @@ export function DatePickerRoot({
     restoreCommitted,
     blurInvalidRef,
     recordDigit,
+    recordBackspace,
+    resetEditEntry,
+    handleFocusIn,
+    clearEditExpectation,
+    commitDisplay,
+    markEdit,
     resetStream,
     commitPastedText,
   }
@@ -557,6 +718,10 @@ export function DatePickerInput({
     restoreCommitted,
     blurInvalidRef,
     recordDigit,
+    recordBackspace,
+    handleFocusIn,
+    clearEditExpectation,
+    commitDisplay,
     resetStream,
     commitPastedText,
   } = useDatePickerContext()
@@ -568,7 +733,21 @@ export function DatePickerInput({
     .filter((value): value is string => Boolean(value))
     .join(' ')
   const streamHandlerRef = useRef<(event: Event) => void>(() => {})
+  const keyHandlerRef = useRef<(event: KeyboardEvent) => void>(() => {})
+  const keyBackspaceRef = useRef(false)
+  keyHandlerRef.current = (event) => {
+    if (!/^\d$/.test(event.key)) clearEditExpectation()
+    if (event.key !== 'Backspace' && event.key !== 'Delete') return
+    if (disabled || readOnly) return
+    const target = event.target instanceof HTMLElement ? event.target : null
+    // React Aria handles Backspace in its own keydown shortcut, which runs
+    // before React's delegated handler. Record the partial edit in the capture
+    // phase so the engine's eager onChange cannot commit the shorter date.
+    keyBackspaceRef.current = true
+    recordBackspace(target?.getAttribute('data-segment-type') ?? null)
+  }
   streamHandlerRef.current = (event) => {
+    if (disabled || readOnly) return
     const input = event as InputEvent
     const target = input.target instanceof HTMLElement ? input.target : null
     const segmentType = target?.getAttribute('data-segment-type') ?? null
@@ -578,17 +757,45 @@ export function DatePickerInput({
       /^\d$/.test(input.data) &&
       segmentType !== null
     ) {
+      keyBackspaceRef.current = false
       recordDigit(input.data, segmentType)
-    } else {
-      resetStream()
+      return
     }
+    if (
+      input.inputType === 'deleteContentBackward' ||
+      input.inputType === 'deleteContentForward'
+    ) {
+      // Browsers that fire beforeinput after the keydown shortcut have already
+      // been recorded by the keydown handler.
+      if (keyBackspaceRef.current) {
+        keyBackspaceRef.current = false
+        return
+      }
+      recordBackspace(segmentType)
+      return
+    }
+    resetStream()
   }
   useEffect(() => {
     const element = ref.current
     if (element === null) return
     const onBeforeInput = (event: Event) => streamHandlerRef.current(event)
+    const onKeyDown = (event: Event) => keyHandlerRef.current(event as KeyboardEvent)
+    const onFocusIn = (event: Event) => {
+      const target = event.target instanceof HTMLElement ? event.target : null
+      const segmentType = target?.getAttribute('data-segment-type')
+      if (segmentType === 'month' || segmentType === 'day' || segmentType === 'year') {
+        handleFocusIn()
+      }
+    }
     element.addEventListener('beforeinput', onBeforeInput, true)
-    return () => element.removeEventListener('beforeinput', onBeforeInput, true)
+    element.addEventListener('keydown', onKeyDown, true)
+    element.addEventListener('focusin', onFocusIn)
+    return () => {
+      element.removeEventListener('beforeinput', onBeforeInput, true)
+      element.removeEventListener('keydown', onKeyDown, true)
+      element.removeEventListener('focusin', onFocusIn)
+    }
   }, [ref])
   const { fieldProps, inputProps } = EngineUseDateField(
     {
@@ -623,6 +830,11 @@ export function DatePickerInput({
         if (commitPastedText(text) !== 'unknown') event.preventDefault()
       }}
       onKeyDown={(event) => {
+        if (event.key === 'Enter') {
+          commitDisplay()
+          engineOnKeyDown?.(event)
+          return
+        }
         if (event.key !== 'Escape') {
           engineOnKeyDown?.(event)
           return
@@ -691,8 +903,9 @@ export function DatePickerContent({
     open,
     dismissRef,
     restoreFocusOnCloseRef,
-    restoreTargetRef,
     shortYearTargetRef,
+    markEdit,
+    resetEditEntry,
     resetStream,
   } = useDatePickerContext()
   useEffect(() => {
@@ -733,10 +946,11 @@ export function DatePickerContent({
         readOnly={readOnly}
         onValueChange={(next) => {
           if (next === null) return
-          restoreTargetRef.current = next
           restoreFocusOnCloseRef.current = true
           shortYearTargetRef.current = next
           resetStream()
+          resetEditEntry()
+          markEdit()
           fieldState.setValue(EngineParseDate(next))
           setOpen(false)
         }}
@@ -749,7 +963,7 @@ export function DatePickerContent({
 }
 
 export function DatePickerClear(props: DatePickerClearProps) {
-  const { fieldState, disabled, readOnly, restoreTargetRef, resetStream } =
+  const { fieldState, disabled, readOnly, restoreTargetRef, resetEditEntry, markEdit, resetStream } =
     useDatePickerContext()
   return (
     <button
@@ -760,6 +974,8 @@ export function DatePickerClear(props: DatePickerClearProps) {
       data-testid="date-picker-clear"
       onClick={() => {
         restoreTargetRef.current = null
+        resetEditEntry()
+        markEdit()
         resetStream()
         fieldState.setValue(null)
       }}

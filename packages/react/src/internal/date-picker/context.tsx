@@ -43,6 +43,18 @@ export interface DatePickerContextValue {
   blurInvalidRef: { current: boolean }
   /** Feed one typed digit into the continuous MMDDYYYY stream tracker. */
   recordDigit: (digit: string, segmentType: string | null) => void
+  /** Mark a backspaced segment as an in-progress edit that keeps the committed value. */
+  recordBackspace: (segmentType: string | null) => void
+  /** Drop the in-progress segment prefix when focus moves to another segment. */
+  resetEditEntry: () => void
+  /** Mirror the engine clearing its typed prefix when a segment gains focus. */
+  handleFocusIn: () => void
+  /** Allow a non-typing segment change (arrow keys) to commit. */
+  clearEditExpectation: () => void
+  /** Commit the settled, complete, valid display now (Enter). */
+  commitDisplay: () => void
+  /** Record a user-driven value change (calendar selection, clear) for commit detection. */
+  markEdit: () => void
   /** Drop the current continuous typing stream; optionally commit its pending valid value. */
   resetStream: (commitPending?: boolean) => void
   /** Shared paste validation; returns unknown when the text is not a date shape. */

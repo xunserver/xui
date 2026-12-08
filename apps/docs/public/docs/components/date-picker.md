@@ -36,7 +36,7 @@ a11y:
     - "Values are civil YYYY-MM-DD strings; no Date or time-zone conversion crosses the public API."
     - "Any complete input that is not a real date, is outside min/max, or is rejected by isDateDisabled is invalid: it never calls onValueChange, leaves the hidden form input empty, and reports onInvalidChange."
     - "Partial input never calls onValueChange. Escape restores the last committed display value without calling onValueChange; an open popover consumes Escape only to close."
-    - "Eight consecutive digits try MMDDYYYY first, then YYYYMMDD; if neither is valid the input is invalid and writes no value. Per-segment editing still follows focus."
+    - "Eight consecutive digits try MMDDYYYY first, then YYYYMMDD; candidate years below 1000 are not adopted unless min/max allow low years, and if neither order is valid the input is invalid and writes no value. Per-segment editing still follows focus."
 theming:
   classes: [".xui-date-picker", ".xui-date-picker-field", ".xui-date-picker-segment"]
   dataAttributes: ["data-invalid", "data-disabled", "data-readonly"]
@@ -178,9 +178,11 @@ Eight consecutive digits are interpreted without looking at the starting segment
 2. Otherwise try `YYYYMMDD` with the same validity checks.
 3. If neither order is valid, the input is invalid: `data-invalid` is set, `onInvalidChange(true)` fires, no value is written, and the hidden form input stays empty.
 
-Ambiguity is resolved by that order, so `01020304` is `0304-01-02` when read as `MMDDYYYY` (year `0304`) and `0102-03-04` when read as `YYYYMMDD`; it takes the first, `0304-01-02`. Supported continuous orders are month first (`MMDDYYYY`) and year first (`YYYYMMDD`, for example `20260321` → `2026-03-21`). A day-first `DDMMYYYY` stream such as `21032026` is not supported.
+Ambiguity is resolved by that order. A candidate whose year is below 1000 is not adopted for an ambiguous stream unless `min`/`max` explicitly allow low years, so an eight-digit stream cannot silently produce a date such as year 304 or 102. `01020304` would be `0304-01-02` as `MMDDYYYY` and `0102-03-04` as `YYYYMMDD`; both candidate years are implausible, so the input is invalid instead. Supported continuous orders are month first (`MMDDYYYY`) and year first (`YYYYMMDD`, for example `20260321` → `2026-03-21`). A day-first `DDMMYYYY` stream such as `21032026` is not supported.
 
-Continuous entry ignores the starting segment, but per-segment editing still follows focus: typing into the focused month, day, or year segment edits that segment and advances focus as it fills.
+Continuous entry ignores the starting segment, but per-segment editing still follows focus: typing into the focused month, day, or year segment edits that segment and advances focus as it fills. A segment prefix that can still grow (for example the `2` of a day that may become `21`) is partial input: it marks the field invalid, keeps the last committed value, does not call `onValueChange`, and leaves the hidden form input empty until the segment is completed or the entry is reverted with Escape. Backspacing a committed date behaves the same way until the segment is completed again.
+
+When every segment is filled with a real date inside `min`/`max` and not rejected by `isDateDisabled`, the value is committed immediately and `onValueChange` fires once. Enter commits the current settled, complete, valid display without emitting a duplicate value.
 
 **Keyboard**
 
@@ -192,7 +194,7 @@ Continuous entry ignores the starting segment, but per-segment editing still fol
 - Values are civil YYYY-MM-DD strings; no Date or time-zone conversion crosses the public API.
 - Any complete input that is not a real date, is outside min/max, or is rejected by isDateDisabled is invalid: it never calls onValueChange, leaves the hidden form input empty, and reports onInvalidChange.
 - Partial input never calls onValueChange. Escape restores the last committed display value without calling onValueChange; an open popover consumes Escape only to close.
-- Eight consecutive digits try MMDDYYYY first, then YYYYMMDD; if neither is valid the input is invalid and writes no value. Per-segment editing still follows focus.
+- Eight consecutive digits try MMDDYYYY first, then YYYYMMDD; candidate years below 1000 are not adopted unless min/max allow low years, and if neither order is valid the input is invalid and writes no value. Per-segment editing still follows focus.
 
 ## Theming
 

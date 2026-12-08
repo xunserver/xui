@@ -508,6 +508,80 @@ test('date-picker continuous keyboard entry from month, day, and year', async ({
   }
 })
 
+test('date-picker unit-digit month and day typing commits and Enter keeps it', async ({ page }) => {
+  await page.goto('/components/date-picker/')
+  const example = page.getByTestId('example-date-picker-basic')
+  const value = page.getByTestId('example-date-picker-value')
+  const hidden = example.locator('input[type="hidden"]')
+  const segments = example.getByRole('spinbutton')
+
+  await example.getByTestId('date-picker-clear').click()
+  await segments.nth(0).click()
+  await page.keyboard.type('3')
+  await page.keyboard.type('21')
+  await page.keyboard.type('2026')
+
+  await expect(value).toHaveText('2026-03-21')
+  await expect(hidden).toHaveValue('2026-03-21')
+  await expect(segments).toHaveText(['3', '21', '2026'])
+
+  await page.keyboard.press('Enter')
+  await expect(value).toHaveText('2026-03-21')
+  await expect(hidden).toHaveValue('2026-03-21')
+})
+
+test('date-picker re-entry over an existing value ends on the typed date', async ({ page }) => {
+  await page.goto('/components/date-picker/')
+  const example = page.getByTestId('example-date-picker-basic')
+  const value = page.getByTestId('example-date-picker-value')
+  const segments = example.getByRole('spinbutton')
+
+  await segments.nth(0).click()
+  await page.keyboard.type('3')
+  await page.keyboard.type('21')
+  await page.keyboard.type('2026')
+
+  await expect(value).toHaveText('2026-03-21')
+  await expect(segments).toHaveText(['3', '21', '2026'])
+})
+
+test('date-picker backspace after a commit keeps the value and marks invalid', async ({ page }) => {
+  await page.goto('/components/date-picker/')
+  const example = page.getByTestId('example-date-picker-basic')
+  const value = page.getByTestId('example-date-picker-value')
+  const hidden = example.locator('input[type="hidden"]')
+  const segments = example.getByRole('spinbutton')
+
+  await segments.nth(0).click()
+  await page.keyboard.type('3')
+  await page.keyboard.type('21')
+  await page.keyboard.type('2026')
+  await expect(value).toHaveText('2026-03-21')
+
+  await segments.nth(1).click()
+  await page.keyboard.press('Backspace')
+
+  await expect(value).toHaveText('2026-03-21')
+  await expect(hidden).toHaveValue('')
+  await expect(example.locator('.xui-date-picker')).toHaveAttribute('data-invalid', '')
+})
+
+test('date-picker rejects the ambiguous 01020304 keyboard stream', async ({ page }) => {
+  await page.goto('/components/date-picker/')
+  const example = page.getByTestId('example-date-picker-basic')
+  const value = page.getByTestId('example-date-picker-value')
+  const hidden = example.locator('input[type="hidden"]')
+  const segments = example.getByRole('spinbutton')
+
+  await example.getByTestId('date-picker-clear').click()
+  await segments.nth(0).click()
+  await page.keyboard.type('01020304')
+
+  await expect(value).toBeEmpty()
+  await expect(hidden).toHaveValue('')
+  await expect(example.locator('.xui-date-picker')).toHaveAttribute('data-invalid', '')
+})
+
 test('date-picker advances focus between segments as they fill', async ({ page }) => {
   await page.goto('/components/date-picker/')
   const example = page.getByTestId('example-date-picker-basic')
