@@ -9,49 +9,84 @@
 ## 0. 结论摘要
 
 - **370 个文件**包含代码前缀标识（`.xui-`、`--xui-`、`data-xui-`、`__xui`、`XUI_`、keyframes、`useXui` 等）；若把 `@xui/*` 包说明符也算进去，共 **508 个文件**。品牌 `XUI`（636 次 / 137 文件）不参与改名。
-- **npm 包范围也纳入本次迁移**（主人 2026-12-08 决定）：`@xui/*` → `@xunserver/x*`。包说明符共 **2687 次 / 347 文件**；四个公开发布包与私有 fixture/example/docs 包都要改 `name` 与导入路径，但目录名不变。
+- **npm 包范围也纳入本次迁移**（主人 2026-12-08 更正）：只发布一个包 **`@xunserver/xui`**；`@xui/*` 说明符共 **2687 次 / 347 文件**，全部映射到该包的根或子路径。原来的四包映射（`@xunserver/x`、`x-theme`、`x-tailwind`、`x-data-grid`）作废。
+- 公开类型名 `XuiDate`、`XuiTime`、`XuiOption` 按主人的「代码里的前缀」口径改为 `XDate`、`XTime`、`XOption`；这是公开类型改名，不是组件名改名。
+- npm 上 `@xunserver/xui` 当前为 404/可发布（2026-12-08 查询）；只配置一个 Trusted Publishing。
 - 公开契约面（代码前缀）：**189 个唯一 `.xui-*` 类名**、**5 个 `data-xui-*` 属性**（其中 2 个公开主题/密度、1 个文档占位、2 个内部 portal 锚点）、**88 个唯一 `--xui-*` CSS 变量**（含 reference 与 semantic）、**3 个 `@layer xui.*` 层名**、**8 个 Tailwind 工具类**。
 - 生成物：`apps/docs/public/components.json`、`apps/docs/src/generated/*`、`apps/docs/public/llms.txt`、`tests/contracts/frozen-*.json`、368 个视觉基线文件；基线文件名不含 `xui`，类名/data 改名不应改变像素。
 - 仓库内当前没有 `.x-*`、`--x-*`、`data-x-*` 标识，因此**仓库内部无现成冲突**；外部消费方冲突风险见 NAMING-001。
-- 需要改名的文件/目录名只有两个历史计划文档：`docs/superpowers/plans/2026-09-16-xui-v1-phase-index.md`、`2026-12-06-xui-v1-execution-program.md`。建议保留为历史文档名（不在运行时契约内），是否改名由主人决定。
+- 需要改名的文件/目录名只有两个历史计划文档：`docs/superpowers/plans/2026-09-16-xui-v1-phase-index.md`、`2026-12-06-xui-v1-execution-program.md`。主人已裁决保留；项目名/仓库名 `xui` 受保护，历史计划文件名不参与迁移。
 - `data-testid` 中没有 `xui` 前缀（0 个）。
-- 新增遗漏项：`__xui*` 测试全局 **60 次 / 7 文件**（`__xuiLayoutChangeCount`、`__xuiCommitCount`、`__xuiLastCommit`、`__xuiResizeRenderCount`）；`XUI_*` 环境变量 **20 次 / 9 个当前文件**（`XUI_SITE_BASE`、`XUI_SITE_PORT`、`XUI_DEMO_BASE`、`XUI_PW_PORT_OFFSET`、`XUI_REUSE_SERVERS`、`XUI_VISUAL_BASELINES`）；`@keyframes xui-spin` + `animation: xui-spin` **3 次 / 2 文件**；DataGrid 内部 hook 别名 `useXuiVirtualizer` **3 次 / 2 文件**。这些都在本次迁移范围内。
-- 四个新包名在 npm 上当前均为 404/可发布（2026-12-08 查询）：`@xunserver/x`、`@xunserver/x-theme`、`@xunserver/x-tailwind`、`@xunserver/x-data-grid`。
+- 新增遗漏项：`__xui*` 测试全局 **60 次 / 7 文件**（`__xuiLayoutChangeCount`、`__xuiCommitCount`、`__xuiLastCommit`、`__xuiResizeRenderCount`）；`XUI_*` 环境变量 **20 次 / 9 个当前文件**（`XUI_SITE_BASE`、`XUI_SITE_PORT`、`XUI_DEMO_BASE`、`XUI_PW_PORT_OFFSET`、`XUI_REUSE_SERVERS`、`XUI_VISUAL_BASELINES`）；`@keyframes xui-spin` + `animation: xui-spin` **3 次 / 2 文件**；DataGrid 内部 hook 别名 `useXuiVirtualizer` **3 次 / 2 文件**；`Xui*` 类型/内部函数（`XuiDate`、`XuiTime`、`XuiOption`、`isXuiDate`、`formatXuiDate`、`parseXuiDate`、`todayXuiDate`、`XuiVirtualizerEngine`）也在迁移范围内。
+- `@xunserver/xui` 在 npm 上当前为 404/可发布（2026-12-08 查询）。
 
-## 0.1 包范围映射
+## 0.1 单包与子路径映射
 
-| 旧包名 | 新包名 | 出现次数 | 性质 |
-| --- | --- | ---: | --- |
-| `@xui/react` | `@xunserver/x` | 1897 | 公开发布，Core 主包 |
-| `@xui/data-grid` | `@xunserver/x-data-grid` | 261 | 公开发布，0.x beta |
-| `@xui/theme` | `@xunserver/x-theme` | 220 | 公开发布 |
-| `@xui/tailwind` | `@xunserver/x-tailwind` | 154 | 公开发布 |
-| `@xui/docs-examples` | `@xunserver/x-docs-examples` | 80 | 私有 docs 别名 |
-| `@xui/fixture-vite-react` | `@xunserver/x-fixture-vite-react` | 14 | 私有 fixture |
-| `@xui/fixture-no-tailwind` | `@xunserver/x-fixture-no-tailwind` | 11 | 私有 fixture |
-| `@xui/fixture-next-rsc` | `@xunserver/x-fixture-next-rsc` | 11 | 私有 fixture |
-| `@xui/fixture-company-theme` | `@xunserver/x-fixture-company-theme` | 11 | 私有 fixture |
-| `@xui/fixture-visual-theme` | `@xunserver/x-fixture-visual-theme` | 1 | 私有 fixture |
-| `@xui/fixture-release-consumer` | `@xunserver/x-fixture-release-consumer` | 1 | 私有 release consumer |
-| `@xui/docs` | `@xunserver/x-docs` | 6 | 私有 docs 站点 |
-| `@xui/example-trading-terminal` | `@xunserver/x-example-trading-terminal` | 4 | 私有 example |
-| `@xui/workspace` | `@xunserver/x-workspace` | 13 | 未来包，文档引用 |
-| `@xui/primitives` / `internal` / `utils` / `overlay` / `collection` | `@xunserver/x-*` | 各 5 | v1 不发布的占位名 |
+只发布一个包：**`@xunserver/xui`**。四个旧包合并为一个发布物；目录名是否保留为内部构建单元见下面的推荐方案。
+
+旧说明符出现次数：`@xui/react` 1897、`@xui/data-grid` 261、`@xui/theme` 220、`@xui/tailwind` 154；其余为 docs/fixture/example/workspace 引用。
+
+| 旧说明符 | 新说明符 | 说明 |
+| --- | --- | --- |
+| `@xui/react` | `@xunserver/xui` | Core 根入口，导出全部 Core 组件 |
+| `@xui/react/<component>` | `@xunserver/xui/<component>` | 组件子路径（`/button`、`/dialog`、…） |
+| `@xui/react/styles.css` | `@xunserver/xui/styles.css` | Core 组件 CSS |
+| `@xui/theme/tokens.css` | `@xunserver/xui/theme/tokens.css` | 参考/密度 token |
+| `@xui/theme/trading-dark.css` | `@xunserver/xui/theme/trading-dark.css` | 默认主题 |
+| `@xui/theme/trading-light.css` | `@xunserver/xui/theme/trading-light.css` | 亮色主题 |
+| `@xui/theme.css`（新增聚合入口） | `@xunserver/xui/theme.css` | tokens + dark + light 的聚合入口 |
+| `@xui/tailwind` | `@xunserver/xui/tailwind` | Tailwind v4 桥（CSS） |
+| `@xui/tailwind/index.css` | `@xunserver/xui/tailwind.css` | 显式 CSS 子路径 |
+| `@xui/data-grid` | `@xunserver/xui/data-grid` | DataGrid 子路径，标注 beta |
+| `@xui/data-grid/styles.css` | `@xunserver/xui/data-grid/styles.css` | DataGrid CSS |
+| `@xui/docs` | `@xunserver/xui-docs` | 私有 docs 站点 |
+| `@xui/docs-examples` | `@xunserver/xui-docs-examples` | 私有 docs 别名 |
+| `@xui/fixture-*` | `@xunserver/xui-fixture-*` | 私有 fixtures |
+| `@xui/example-trading-terminal` | `@xunserver/xui-example-trading-terminal` | 私有 example |
+| `@xui/workspace` | `@xunserver/xui/workspace` | 未来保留子路径，当前无实现 |
+| `@xui/primitives` / `internal` / `utils` / `overlay` / `collection` | 内部源码，不导出 | 不再作为包名占位 |
 
 包范围影响面：
 
 - 所有 import/export 说明符（源码、测试、fixtures、examples/trading-terminal、release consumer、docs 片段与示例、Next RSC fixture）。
-- `package.json` 的 `name`、`dependencies`/`devDependencies` 的 `workspace:*` 引用；`exports` 的 key（`./button` 等）不变，只变包名。
+- **一个** `packages/xui/package.json` 的 `name`、`version`、`exports`、`dependencies`、`peerDependencies`；旧四个包的 `package.json` 在合并后删除。fixtures/examples/apps 中独立的 `@xui/theme`、`@xui/tailwind`、`@xui/data-grid` 依赖删除（改为子路径），只保留 `@xunserver/xui`。
 - `pnpm-lock.yaml`（由 `pnpm install` 重新生成）、`pnpm-workspace.yaml`（目录 glob 不变）。
-- `.changeset/config.json` 的 `ignore` 列表与所有现有 changeset 的包键。
-- `.github/workflows/release.yml` 的显式包列表、目录映射、预检与 tarball 名称；`docs/release/RELEASE.md`。
-- `scripts/release/verify-packed.mjs` 的包名、tarball 文件名、`node_modules/@xui` 路径；`fixtures/release-consumer` 的 file 依赖。
+- `.changeset/config.json` 的 `ignore` 列表与所有现有 changeset 的包键（合并为 `@xunserver/xui`）。
+- `.github/workflows/release.yml` 的单包列表、版本断言、tarball 名称、tag 名；`docs/release/RELEASE.md`。
+- `scripts/release/verify-packed.mjs` 的单包 tarball、`node_modules/@xunserver/xui` 路径；`fixtures/release-consumer` 的 file 依赖。
 - `scripts/docs/build.mjs` 的包名常量、`components.json` 的 `package`/`imports`、`llms.txt` 的安装/导入路径。
-- `tests/contracts/frozen-exports.json` 的包键与子路径；`tests/architecture/*` 的包名断言；`tests/package-artifact`。
+- `tests/contracts/frozen-exports.json` 的单包键与子路径；`tests/architecture/*` 的包图/发布包断言；`tests/package-artifact`。
 - 根 `package.json` 的 `typecheck`/`docs:build`/`terminal:*`/`bench:*`/`site:build` filter 包名。
-- 站点地址 `https://xunserver.cn/xui/`、仓库 `xunserver/xui`、组件名、品牌 `XUI` **不变**。
+- 站点地址 `https://xunserver.cn/xui/`、仓库 `xunserver/xui`、项目名 `xui`、组件名、品牌 `XUI` **不变**。
 
-包说明符不参与代码前缀的 `xui-` → `x-` 规则；它由独立的“包范围批次”处理（见迁移规格）。裸 `@xui` 的 scope 引用改为 `@xunserver`（例如 release 脚本里的 `node_modules/@xui`），裸 `xui` 词汇、`XUI`、仓库名、站点路径不改。
+### 0.2 工作区推荐方案
+
+**推荐：把 `packages/react`、`packages/theme`、`packages/tailwind`、`packages/data-grid` 合并为 `packages/xui` 一个包。**
+
+```text
+packages/xui/
+├─ package.json          # name @xunserver/xui, one version, one exports
+├─ tsconfig.json
+├─ src/
+│  ├─ index.ts           # Core root
+│  ├─ button/ …          # existing react components
+│  ├─ internal/ …
+│  ├─ theme/             # tokens.css, trading-dark.css, trading-light.css, theme.css
+│  ├─ tailwind/          # index.css
+│  └─ data-grid/         # existing data-grid source
+└─ dist/                 # one build output
+```
+
+理由：
+
+- 一个 `package.json`、一个版本、一套 `exports`、一个 tarball，发布物唯一性由结构保证，不依赖打包/重写。
+- DataGrid 直接以相对路径引用 Core 源码，不产生 workspace 包依赖或自引用循环。
+- 一个 TypeScript 构建图，declaration、CSS 拷贝、契约快照和 manifest 生成都更简单。
+- 代价是迁移时一次较大的目录移动；测试/fixtures/docs 的 import 说明符同时更新。
+
+**否决：保留四个内部包，发布时聚合。** 需要额外的打包/拷贝步骤、跨包 import 重写、声明/CSS 合并和重复依赖控制，容易产生一个 tarball 内多个 package.json 或坏 sourcemap；与「一个发布物」的要求冲突。
+
+包说明符不参与代码前缀的 `xui-` → `x-` 规则；它由独立的“包范围批次”处理。裸 `@xui` 的 scope 引用改为 `@xunserver/xui`（例如 `node_modules/@xui`），裸 `xui` 词汇、`XUI`、仓库名、站点路径不改。
 
 ## 1. 按类别统计
 
@@ -67,6 +102,7 @@
 | `XUI_*` 环境变量 | 20 | 6 | 9 个当前文件 + 历史 plan | `.github`、scripts/site、apps/docs、examples、tests、README、root package.json | **内部/工具**，改 `X_*` |
 | `@keyframes xui-*` / `animation: xui-*` | 3 | 1 | 2 | `packages/react/src/styles.css`、`examples/trading-terminal/src/styles/terminal.css` | **内部样式**，改 `x-spin` |
 | `useXui*` 内部 hook 别名 | 3 | 1 | 2 | `packages/data-grid/src/{engine/adapter,grid/use-grid-virtualizer}.ts` | **内部**，改 `useX*` |
+| `Xui*` 类型/内部函数 | 191 | 8 | 10 | `packages/react/src/{shared,internal/date,calendar}`, `packages/data-grid/bench` | **公开类型 + 内部**，改 `X*` |
 | `data-testid` 含 xui | 0 | 0 | 0 | — | 无需改 |
 | 其他 `xui-*` 字符串（与上重叠） | 5917 | — | 350 | packages 1712、docs 1632、tests 1289、apps 949、fixtures 240、examples 90、scripts 5 | 混合 |
 | 品牌 `XUI` | 636 | — | 137 | docs 436、apps 62、packages 60、tests 48 | **排除** |
@@ -145,7 +181,19 @@ shadow-xui-modal
 | `animation: xui-spin` | `animation: x-spin` | 同上 |
 | `useXuiVirtualizer` | `useXVirtualizer` | `packages/data-grid/src/engine/adapter.ts`、`grid/use-grid-virtualizer.ts` |
 
-`XUI_*` 环境变量不是品牌文案；品牌 `XUI`（无下划线）保持不变。公共类型 `XuiDate` / `XuiTime` / `XuiOption` 是类型名，不在本次 `xui-` 前缀迁移内。
+`XUI_*` 环境变量不是品牌文案；品牌 `XUI`（无下划线）保持不变。公开类型 `XuiDate` / `XuiTime` / `XuiOption` 按主人「代码里的前缀」口径也改为 `XDate` / `XTime` / `XOption`，见 2.7。
+
+### 2.7 `Xui*` 类型与内部函数（公开类型改名）
+
+| 旧 | 新 | 性质 |
+| --- | --- | --- |
+| `XuiDate` | `XDate` | **公开类型**（Calendar/DatePicker 值类型） |
+| `XuiTime` | `XTime` | **公开类型**（TimePicker 值类型） |
+| `XuiOption` | `XOption` | **公开类型**（MultiSelect/Combobox 选项） |
+| `XuiVirtualizerEngine` | `XVirtualizerEngine` | 内部 bench 类型 |
+| `isXuiDate` / `formatXuiDate` / `parseXuiDate` / `todayXuiDate` | `isXDate` / `formatXDate` / `parseXDate` / `todayXDate` | 内部函数 |
+
+这是公开类型改名，不只是内部标识；文档、`components.json`、`llms.txt`、consumer typecheck 与 packed artifact 都要同步。组件名（`Button`、`Calendar`、`DataGrid` 等）不变。当前活跃的 Phase 13 W1 规格（`docs/superpowers/plans/2026-12-08-phase-13-w1-implementation.md`）也要手动更新为 `XDate`/`XTime`/`XOption`；历史计划保留旧名。
 
 ## 3. 内部实现与工具
 
@@ -179,9 +227,8 @@ docs/superpowers/plans/2026-12-06-xui-v1-execution-program.md
 ## 5. 不改的项
 
 - 品牌 `XUI`（大写）、仓库 `xunserver/xui`、`github.com/xunserver/xui`、站点地址 `https://xunserver.cn/xui/` 与基路径 `/xui/`。
-- 组件名（`Button`、`Calendar`、`DataGrid` 等）、目录名（`packages/react`、`packages/theme` 等）。
-- 公开值类型名 `XuiDate`、`XuiTime`、`XuiOption`：它们是 API 类型名，不是 `xui-` 代码前缀；本次不改。若主人要求连类型名一起改，需要单独的公共契约决策。
-- tarball 文件名会随新包名变化（例如 `@xunserver/x` → `xunserver-x-<version>.tgz`），由 release 脚本按新包名重新计算；旧 `xui-*.tgz` 不再使用。
+- 组件名（`Button`、`Calendar`、`DataGrid` 等）、目录名（`packages/xui` 等）。公开类型名 `XuiDate` / `XuiTime` / `XuiOption` 不属于这一项，改为 `XDate` / `XTime` / `XOption`（见 2.7）。
+- tarball 文件名会随单包名变化（`@xunserver/xui` → `xunserver-xui-<version>.tgz`），由 release 脚本按新包名重新计算；旧 `xui-*.tgz` 不再使用。
 - `pnpm-lock.yaml`、`node_modules`、`dist`、`.next`、测试产物。
 
 ## 5.1 已检查且无
@@ -215,13 +262,10 @@ docs/superpowers/plans/2026-12-06-xui-v1-execution-program.md
 ## 6. 包名与 tarball 检查
 
 ```text
-npm view @xunserver/x version            -> 404 (available)
-npm view @xunserver/x-theme version      -> 404 (available)
-npm view @xunserver/x-tailwind version   -> 404 (available)
-npm view @xunserver/x-data-grid version  -> 404 (available)
+npm view @xunserver/xui version  -> 404 (available)
 ```
 
-新包名在 2026-12-08 均未占用；首次发布前需复查，并由主人在 npm 上为四个新包配置 Trusted Publishing。旧 `@xui/*` 从未发布，无需 deprecate，也不再发布；改名本身不升版本，Core 沿 `1.0.0-rc` 线、DataGrid 沿 `0.1.x` 线由下一次 Version Packages 自然推进。
+`@xunserver/xui` 在 2026-12-08 未占用；首次发布前需复查，并由主人在 npm 上为该单包配置 Trusted Publishing。旧 `@xui/*` 从未发布，无需 deprecate，也不再发布；改名本身不升版本，单包沿 `1.0.0-rc` 线由下一次 Version Packages 自然推进。DataGrid 不再有独立 0.x 版本。
 
 ## 7. 仓库内 `x-` 冲突检查
 
