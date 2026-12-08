@@ -73,8 +73,9 @@ Rejected by ARCH-009. It would also create a maintenance burden for focus, dismi
 
 ## Clarification (2026-12-08): engine isolation verification
 
-Calendar uses `@react-aria/calendar` 3.10.1, `@react-stately/calendar` 3.10.1,
-and `@internationalized/date` 3.12.4, all Apache-2.0.
+Calendar uses `@react-aria/calendar` 3.10.1 with `react-aria` 3.54.0 and
+`react-stately` 3.52.0, `@react-stately/calendar` 3.10.1, and
+`@internationalized/date` 3.12.4; all are Apache-2.0.
 
 Engine packages remain importable only from the adapter modules under
 `internal/engine/*`; PRIM-001/002 are unchanged. Root-entry isolation for a new
