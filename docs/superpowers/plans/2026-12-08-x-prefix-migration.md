@@ -284,7 +284,9 @@ resolution/build/release wiring.
 ### 1b. Package manifest
 
 - [ ] `packages/xui/package.json`:
-  - `"name": "@xunserver/xui"`, one version (keep `1.0.0-rc.0`), `private` absent,
+  - `"name": "@xunserver/xui"`, `"type": "module"`, one version (keep
+    `1.0.0-rc.0`), `"engines": { "node": ">=22.13.0" }`,
+    `sideEffects: ["**/*.css"]`, `private` absent,
     `publishConfig.access: public`, `provenance: true`.
   - `exports`:
     - `.` → `dist/index.js`
@@ -317,6 +319,9 @@ resolution/build/release wiring.
 ### 1c. Imports and docs
 
 - [ ] Run `--write --scope packages`.
+- [ ] After the codemod, verify every fixture/example/app `package.json`
+  dependency is exactly `@xunserver/xui` (plus React/Tailwind as appropriate);
+  no `@xunserver/xui/theme.css`, `/tailwind`, or `/data-grid` dependency keys.
 - [ ] Manually verify the target subpaths table at the top of this plan.
 - [ ] Update the **active** Phase 13 W1 implementation spec
   (`docs/superpowers/plans/2026-12-08-phase-13-w1-implementation.md`) to the new
