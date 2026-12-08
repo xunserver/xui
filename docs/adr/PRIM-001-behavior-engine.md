@@ -99,3 +99,22 @@ graph:
 tree-shakeable while CSS side effects are preserved. A future change that wants
 subpath-only exposure or an adapter-family split needs a PRIM revision, not a
 silent exception.
+
+## Clarification (2026-12-08): D2 date subpath gzip budgets
+
+Phase 13 D2 accepts React Aria date primitives behind the adapter. The
+tree-shake gate now enforces two gzip increments measured against the same
+Button-only baseline in the same esbuild run:
+
+| Subpath | Budget | This review's measurement |
+| --- | --- | --- |
+| `@xui/react/calendar` | `<= 30 KB` gzip increment | `23.6 KB` |
+| `@xui/react/date-picker` | `<= 95 KB` gzip increment | `84.5 KB` |
+
+The Calendar increment covers `@react-aria/calendar`, calendar state, and
+`@internationalized/date`. The DatePicker increment additionally carries
+`@react-aria/datepicker` and `@react-stately/datepicker`, so DatePicker users
+pay the React Aria datepicker cost. Existing applications do not pay it: a
+root-only import remains identical to the Button subpath within the existing
+1 KB tolerance, and non-date subpaths are unaffected. Both budgets are hard
+failures in `tests/architecture/root-import-isolation.test.ts`.

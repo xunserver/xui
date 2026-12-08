@@ -35,6 +35,7 @@ export interface DatePickerContextValue {
   /** True when the component rejected the last committed input. */
   commitRejected: boolean
   dismissRef: { current: ((reason: PopoverDismissReason) => void) | undefined }
+  restoreFocusOnCloseRef: { current: boolean }
   /** Restore the last committed date to the display without emitting onValueChange. */
   restoreCommitted: () => void
   blurInvalidRef: { current: boolean }

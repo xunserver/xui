@@ -396,5 +396,6 @@ for (const modal of [
     await page.keyboard.press('Escape')
     await expect(grid).toBeHidden()
     await expect(content).toBeVisible()
+    await expect(picker.getByRole('spinbutton').first()).toBeFocused()
   })
 }

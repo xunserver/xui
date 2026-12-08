@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { act, type ReactElement } from 'react'
+import { act, useState, type ReactElement } from 'react'
 import { createRoot } from 'react-dom/client'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { DatePicker } from '../../packages/react/src/date-picker/index.ts'
@@ -115,6 +115,62 @@ function pressEscape(element: Element): void {
   })
 }
 
+type SegmentType = 'month' | 'day' | 'year'
+
+/**
+ * Simulates real keyboard entry: focus a segment, then let the field move focus
+ * itself as each segment fills up. The event target is the active element, the
+ * same element a browser keyboard event would reach.
+ */
+function typeDate(container: Element, steps: ReadonlyArray<readonly [SegmentType, string]>): void {
+  for (const [type, keys] of steps) {
+    act(() => segment(container, type).focus())
+    for (const key of keys) {
+      act(() => {
+        const active = document.activeElement
+        if (!(active instanceof HTMLElement)) throw new Error('no active element')
+        active.dispatchEvent(
+          new InputEvent('beforeinput', {
+            inputType: 'insertText',
+            data: key,
+            bubbles: true,
+            cancelable: true,
+          }),
+        )
+      })
+    }
+  }
+  act(() => {
+    const active = document.activeElement
+    if (active instanceof HTMLElement) {
+      active.dispatchEvent(
+        new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }),
+      )
+    }
+  })
+}
+
+function ControlledTypingPicker({ onValueChange }: { onValueChange?: (value: XuiDate | null) => void }) {
+  const [value, setValue] = useState<XuiDate | null>(null)
+  return (
+    <LocaleProvider locale="en">
+      <DatePicker.Root
+        today="2026-03-05"
+        value={value}
+        onValueChange={(next) => {
+          setValue(next)
+          onValueChange?.(next)
+        }}
+      >
+        <DatePicker.Input />
+        <DatePicker.Trigger />
+        <DatePicker.Content />
+        <DatePicker.Clear />
+      </DatePicker.Root>
+    </LocaleProvider>
+  )
+}
+
 afterEach(() => document.body.replaceChildren())
 
 describe('DatePicker', () => {
@@ -206,6 +262,7 @@ describe('DatePicker disabled and read-only', () => {
     expect(hiddenInput(view.container).value).toBe('2026-03-05')
     expect(segment(view.container, 'day').textContent).toBe('5')
     expect(segment(view.container, 'day').getAttribute('contenteditable')).toBe('false')
+    expect(segment(view.container, 'day').getAttribute('aria-readonly')).toBe('true')
     view.unmount()
   })
 
@@ -223,6 +280,9 @@ describe('DatePicker disabled and read-only', () => {
     expect(onValueChange).not.toHaveBeenCalled()
     expect(hiddenInput(view.container).value).toBe('2026-03-05')
     expect(segment(view.container, 'day').textContent).toBe('5')
+    expect(segment(view.container, 'day').getAttribute('contenteditable')).toBe('false')
+    expect(segment(view.container, 'day').hasAttribute('tabindex')).toBe(false)
+    expect(segment(view.container, 'day').getAttribute('aria-disabled')).toBe('true')
     expect(trigger.disabled).toBe(true)
     expect(document.querySelector('[data-testid="date-picker-content"]')).toBeNull()
     view.unmount()
@@ -252,13 +312,18 @@ describe('DatePicker Escape', () => {
     expect(document.querySelector('[data-testid="date-picker-content"]')).not.toBeNull()
     typeInto(segment(view.container, 'day'), ['1', '0'])
     const callsBeforeEscape = onValueChange.mock.calls.length
+    const day = segment(view.container, 'day')
+    act(() => day.focus())
+    expect(document.activeElement).toBe(day)
 
-    pressEscape(segment(view.container, 'day'))
+    pressEscape(day)
 
     expect(document.querySelector('[data-testid="date-picker-content"]')).toBeNull()
     expect(onValueChange.mock.calls.length).toBe(callsBeforeEscape)
     expect(segment(view.container, 'day').textContent).toBe('10')
     expect(hiddenInput(view.container).value).toBe('2026-03-10')
+    expect(document.activeElement?.getAttribute('role')).toBe('spinbutton')
+    expect(document.activeElement?.closest('.xui-date-picker-field')).not.toBeNull()
     view.unmount()
   })
 
@@ -358,6 +423,36 @@ describe('DatePicker invalid input', () => {
     expect(onValueChange).not.toHaveBeenCalled()
     view.unmount()
   })
+})
+
+describe('DatePicker real typing sequences', () => {
+  const orders = [
+    ['month first', [['month', '03'], ['day', '21'], ['year', '2026']]],
+    ['day first', [['day', '21'], ['month', '03'], ['year', '2026']]],
+    ['year first', [['year', '2026'], ['month', '03'], ['day', '21']]],
+    ['continuous from month', [['month', '03212026']]],
+  ] as const satisfies ReadonlyArray<readonly [string, ReadonlyArray<readonly [SegmentType, string]>]>
+
+  for (const mode of ['uncontrolled', 'controlled'] as const) {
+    for (const [name, steps] of orders) {
+      it(`${mode} typing ${name} reaches 2026-03-21`, () => {
+        const onValueChange = vi.fn()
+        const view =
+          mode === 'controlled'
+            ? render(<ControlledTypingPicker onValueChange={onValueChange} />)
+            : renderPicker({ onValueChange })
+
+        typeDate(view.container, steps)
+
+        expect(hiddenInput(view.container).value).toBe('2026-03-21')
+        expect(onValueChange).toHaveBeenLastCalledWith('2026-03-21')
+        expect(segment(view.container, 'month').textContent).toBe('3')
+        expect(segment(view.container, 'day').textContent).toBe('21')
+        expect(segment(view.container, 'year').textContent).toBe('2026')
+        view.unmount()
+      })
+    }
+  }
 })
 
 describe('DatePicker controlled state', () => {

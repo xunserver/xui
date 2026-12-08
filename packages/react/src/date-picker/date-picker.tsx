@@ -34,6 +34,7 @@ import { Calendar } from '../calendar/index.js'
 import {
   Popover,
   type PopoverAlign,
+  type PopoverContentProps,
   type PopoverDismissReason,
   type PopoverSide,
 } from '../popover/index.js'
@@ -175,6 +176,8 @@ export function DatePickerRoot({
   const externalSyncRef = useRef(false)
   const lastSyncedValueRef = useRef<XuiDate | null>(initialValueRef.current ?? null)
   const dismissRef = useRef<((reason: PopoverDismissReason) => void) | undefined>(undefined)
+  const restoreFocusOnCloseRef = useRef(false)
+  const fieldRef = useRef<HTMLDivElement>(null)
   const restoreTargetRef = useRef<XuiDate | null>(initialValueRef.current ?? null)
   const resolvedOpen = open ?? internalOpen
   const setOpen = (next: boolean) => {
@@ -283,7 +286,14 @@ export function DatePickerRoot({
     lastInvalidRef.current = resolvedInvalid
     onInvalidChange?.(resolvedInvalid)
   }, [resolvedInvalid, onInvalidChange])
-  const fieldRef = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (resolvedOpen) {
+      restoreFocusOnCloseRef.current = false
+      return
+    }
+    if (!restoreFocusOnCloseRef.current) return
+    fieldRef.current?.querySelector<HTMLElement>('[role="spinbutton"]')?.focus()
+  }, [resolvedOpen])
   const context: DatePickerContextValue = {
     fieldState,
     locale,
@@ -307,6 +317,7 @@ export function DatePickerRoot({
     displayAllowed,
     commitRejected: internalInvalid,
     dismissRef,
+    restoreFocusOnCloseRef,
     restoreCommitted,
     blurInvalidRef,
   }
@@ -315,7 +326,10 @@ export function DatePickerRoot({
       <Popover.Root
         open={resolvedOpen}
         onOpenChange={setOpen}
-        onDismiss={(reason) => dismissRef.current?.(reason)}
+        onDismiss={(reason) => {
+          dismissRef.current?.(reason)
+          if (reason === 'escape') restoreFocusOnCloseRef.current = true
+        }}
       >
         <div
           className="xui-date-picker"
@@ -462,6 +476,7 @@ export function DatePickerContent({
     fieldRef,
     open,
     dismissRef,
+    restoreFocusOnCloseRef,
     restoreTargetRef,
   } = useDatePickerContext()
   useEffect(() => {
@@ -471,9 +486,18 @@ export function DatePickerContent({
     }
   }, [dismissRef, onDismiss])
   if (!open) return null
+  const closeAutoFocus = (event: Event) => {
+    if (!restoreFocusOnCloseRef.current) return
+    restoreFocusOnCloseRef.current = false
+    event.preventDefault()
+    fieldRef.current?.querySelector<HTMLElement>('[role="spinbutton"]')?.focus()
+  }
   return (
     <Popover.Content
       {...props}
+      // Popover.Content forwards unknown props to the engine's focus scope;
+      // this handler is internal to DatePicker and not part of its public props.
+      {...({ onCloseAutoFocus: closeAutoFocus } as PopoverContentProps)}
       {...(side === undefined ? {} : { side })}
       {...(align === undefined ? {} : { align })}
       {...(distance === undefined ? {} : { distance })}
@@ -494,9 +518,9 @@ export function DatePickerContent({
         onValueChange={(next) => {
           if (next === null) return
           restoreTargetRef.current = next
+          restoreFocusOnCloseRef.current = true
           fieldState.setValue(EngineParseDate(next))
           setOpen(false)
-          fieldRef.current?.querySelector<HTMLElement>('[role="spinbutton"]')?.focus()
         }}
       >
         <Calendar.Header />
