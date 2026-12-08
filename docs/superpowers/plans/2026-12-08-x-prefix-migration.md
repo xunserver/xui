@@ -16,9 +16,14 @@
 - Component names, the `XUI` brand, `xunserver/xui`, `https://xunserver.cn/xui/`, and `/xui/` do not change.
 - No aliases and no dual package names. The old `@xui/*` names are not published again.
 - The codemod is deterministic and scoped; no generic `xui` → `x` replacement.
-- Each step must pass the full gate independently. Do not merge the package-scope and prefix steps into one commit.
-- Visual baselines are not regenerated to hide a diff; the prefix rename must preserve pixels.
-- Contract snapshots are regenerated once per step in a dedicated commit; the diff must be mechanical.
+- Each batch must pass the full gate independently and is its own PR or an
+  independently revertible commit sequence. Merge order: packages → tokens/
+  variables/layers → classes/data → Tailwind bridge → docs/examples/contracts.
+- Visual baselines are not regenerated to hide a diff; the rename must preserve
+  pixels. Any baseline that changes needs a separate explanation and test-side
+  approval, never a bulk update.
+- Contract snapshots are regenerated in the final batch (or in a batch that
+  changes their inputs); the diff must be mechanical.
 - Historical ADRs/plans/reviews keep the old names and are excluded from the codemod.
 - Start after DatePicker PR #46 is merged and `main` is green. Re-run the inventory after the merge.
 - Do not modify `docs/architecture.md` in this docs-only PR; the migration implementation applies the architecture table after `NAMING-001` is accepted.
@@ -38,12 +43,16 @@ node scripts/codemod/x-prefix.mjs --dry-run --scope tokens
 node scripts/codemod/x-prefix.mjs --write --scope tokens
 node scripts/codemod/x-prefix.mjs --dry-run --scope classes
 node scripts/codemod/x-prefix.mjs --write --scope classes
+node scripts/codemod/x-prefix.mjs --dry-run --scope tailwind
+node scripts/codemod/x-prefix.mjs --write --scope tailwind
 ```
 
 - `--scope packages` only changes package names/specifiers.
-- `--scope tokens` only changes variables, layer names, and the Tailwind bridge.
-- `--scope classes` only changes classes, data attributes, and class strings.
-- `--scope all` runs packages, tokens, then classes.
+- `--scope tokens` only changes `--xui-*` values/names and layer names.
+- `--scope classes` only changes `.xui-*`, `data-xui-*`, and class strings/test
+  ids.
+- `--scope tailwind` only changes the bridge theme keys and utility names.
+- `--scope all` runs packages → tokens → classes → tailwind.
 - `--dry-run` writes `artifacts/x-prefix-report.json` (gitignored) and prints a
   per-file summary.
 - Skip `node_modules`, `dist`, `.next`, `test-results`, `playwright-report`,
@@ -87,18 +96,35 @@ after the `/` rule so package specifiers are not double-replaced. Do not touch
 
 ### Prefix scope replacements
 
-Apply longest/most specific first:
+Apply per scope, longest/most specific first:
+
+**tokens** (variables and layers only; leaves classes/data/utilities for later):
 
 ```text
 --xui-                              -> --x-
-data-xui-                           -> data-x-
 @layer xui.                         -> @layer x.
 \bxui\.(tokens|base|components)\b   -> x.$1
-\b(bg|text|border|ring|fill|stroke|from|to|via|outline|divide|accent|caret|decoration|shadow|placeholder|space|gap)-xui-  -> $1-x-
+```
+
+This changes the bridge's `var(--xui-*)` values but not its
+`--color-xui-*`/`--radius-xui-*` keys or its `bg-xui-*` utilities.
+
+**classes** (selectors, attributes, class strings):
+
+```text
 \.xui-                              -> .x-
+data-xui-                           -> data-x-
 \bxuiLayers\b                       -> xLayers
 \bxuiTheme\b                        -> xTheme
-\bxui-                              -> x-
+(?<!-)xui-                          -> x-            (class strings/test ids; avoids bg-xui- and --xui-)
+```
+
+**tailwind** (bridge keys and utilities):
+
+```text
+(--color|--radius|--shadow|--font)-xui-  -> $1-x-
+(bg|text|border|ring|fill|stroke|from|to|via|outline|divide|accent|caret|decoration|shadow|placeholder|space|gap)-xui-  -> $1-x-
+\b(bg|text|border|shadow)-xui-       -> $1-x-        (catch any remaining utility)
 ```
 
 No generic `xui` → `x`; package specifiers were already handled by the packages
@@ -111,6 +137,7 @@ scope.
 | `packages` | every `package.json` (`name`, `workspace:*` deps), every import/export specifier in `packages`, `fixtures`, `examples`, `apps`, `tests`, `scripts`, `docs` (current docs only), root configs (`playwright*.config.ts`, `vitest.config.ts`, `tsconfig*.json`), root scripts, changesets, release workflow, `RELEASE.md`, contract snapshots, docs generator constants |
 | `tokens` | `packages/theme/src/*.css`, `packages/react/src/styles.css`, `packages/data-grid/src/styles.css`, `packages/tailwind/src/index.css`, theme/token/layer/tailwind tests, `apps/docs/src/styles.css`, `scripts/docs/build.mjs` variable/layer regexes |
 | `classes` | `packages/**/*.{ts,tsx}`, `tests/**`, `fixtures/**`, `examples/**`, `apps/**`, class/data selectors in CSS, `scripts/docs/build.mjs` data-attribute regexes |
+| `tailwind` | `packages/tailwind/src/index.css`, README/docs/install examples, `fixtures/**` utilities, `tests/architecture/tailwind-bridge.test.ts`, `tests/architecture/fixtures-vite.test.ts` |
 
 ## Full Gate After Every Step
 
@@ -251,22 +278,26 @@ resolution, typecheck, docs, or release wiring.
   Expected: none. Historical docs are allowed.
 - [ ] Commit `refactor: move the npm scope to @xunserver/x`.
 
-## Step 2 — Tokens, variables, layers, Tailwind bridge
+## Step 2 — Tokens, variables, layers
 
-**Why second:** variables are referenced by every component; the bridge maps
-them; layer names establish cascade order. Classes/data attributes stay
-unchanged, so selectors and DOM still match.
+**Why second:** variables are referenced by every component; layer names
+establish cascade order. Classes/data attributes stay unchanged, so selectors and
+DOM still match. The Tailwind bridge's **values** move here (`var(--x-*)`), but
+its theme keys and utility names stay until step 4 so the utilities keep working.
 
-- [ ] Run `--write --scope tokens`.
+- [ ] Run `--write --scope tokens` (it changes the bridge's `var(--x-*)` values
+  but leaves its keys and utilities for step 4).
 - [ ] Verify:
   - `@layer theme, base, x.tokens, x.base, x.components;` in every CSS entry;
   - `packages/theme/src/*.css`: `--x-*` names/values;
   - `packages/react/src/styles.css` / `packages/data-grid/src/styles.css`:
     `var(--x-*)`;
-  - `packages/tailwind/src/index.css`: `--color-x-*`, `--radius-x-*`,
-    `--shadow-x-*`, `--font-x-*`, `var(--x-*)`;
+  - `packages/tailwind/src/index.css`: values are `var(--x-*)`; keys stay
+    `--color-xui-*` / `--radius-xui-*` / `--shadow-xui-*` / `--font-xui-*` until
+    step 4;
   - `scripts/docs/build.mjs` variable/layer regexes;
-  - theme/css/layer/tailwind tests.
+  - theme/css/layer tests; update `tests/architecture/tailwind-bridge.test.ts`
+    temporarily to expect old keys with new values.
 - [ ] Run:
 
   ```bash
@@ -315,7 +346,24 @@ unchanged, so selectors and DOM still match.
   missed selector; do not update snapshots.
 - [ ] Commit `refactor(react): rename xui classes and data attributes to x`.
 
-## Step 4 — DataGrid verification
+## Step 4 — Tailwind bridge
+
+**Why fourth:** the token values are stable from step 2; now rename the Tailwind
+theme keys and utility names together with every consumer so utilities never
+break.
+
+- [ ] Run `--write --scope tailwind`.
+- [ ] Update:
+  - `packages/tailwind/src/index.css`: `--color-x-*`, `--radius-x-*`,
+    `--shadow-x-*`, `--font-x-*` keys;
+  - `bg-x-*`, `text-x-*`, `border-x-*`, `shadow-x-*` utilities in fixtures,
+    examples, docs, tests;
+  - `tests/architecture/tailwind-bridge.test.ts` to the final keys/values;
+  - `tests/architecture/fixtures-vite.test.ts` `bg-x-surface`.
+- [ ] Run the full gate from "Full Gate After Every Step".
+- [ ] Commit `refactor(tailwind): rename the bridge namespace to x`.
+
+## Step 5 — DataGrid verification
 
 DataGrid moved with the packages in steps 1–3. Prove the independent package.
 
@@ -331,7 +379,7 @@ DataGrid moved with the packages in steps 1–3. Prove the independent package.
   `.xui-data-grid-*` remains.
 - [ ] Record the verification (commit only if a DataGrid-specific fix is needed).
 
-## Step 5 — Examples, fixtures, docs, generated output
+## Step 6 — Examples, fixtures, docs, generated output
 
 - [ ] Update the trading terminal:
   - `data-x-theme` / `data-x-density` in `App.tsx`;
@@ -366,7 +414,7 @@ DataGrid moved with the packages in steps 1–3. Prove the independent package.
 
 - [ ] Commit `docs(examples): migrate the current docs and examples to the x scope`.
 
-## Step 6 — Contract snapshots, visual, release gates
+## Step 7 — Contract snapshots, visual, release gates
 
 - [ ] Run:
 
@@ -405,7 +453,7 @@ DataGrid moved with the packages in steps 1–3. Prove the independent package.
 
 - [ ] Commit `test(contracts): freeze the @xunserver/x names and x-prefixed classes`.
 
-## Step 7 — Architecture update, changeset, release notes
+## Step 8 — Architecture update, release notes
 
 - [ ] After `NAMING-001` is accepted, apply the architecture table below to
   `docs/architecture.md` in a dedicated commit.
@@ -414,25 +462,16 @@ DataGrid moved with the packages in steps 1–3. Prove the independent package.
   reserved by XUI.
 - [ ] Add a one-line erratum to `PRIM-003` (it names `.xui-combobox-content`);
   leave other historical ADRs as history.
-- [ ] Add the changeset:
-
-  ```md
-  ---
-  "@xunserver/x": major
-  "@xunserver/x-theme": major
-  "@xunserver/x-tailwind": major
-  "@xunserver/x-data-grid": minor
-  ---
-
-  Move the npm scope to `@xunserver/x*` and rename every code-internal `xui-`
-  prefix to `x-`: CSS classes, data attributes, CSS variables, Tailwind
-  utilities and mappings, CSS layer names, and generated docs/manifest.
-  Component names and the XUI brand are unchanged. This is a pre-1.0 breaking
-  change; update imports and run `scripts/codemod/x-prefix.mjs` for overrides.
-  ```
-
-- [ ] In pre mode, `pnpm changeset version` produces Core `1.0.0-rc.1` and
-  DataGrid `0.2.0`. Do not hand-edit versions.
+- [ ] Do **not** add a version-bump changeset for the rename. `@xui/*` was never
+  published, so there are no old consumers and no old-name deprecate step.
+  Rename the package keys in the existing changesets so they still apply; Core
+  stays on the `1.0.0-rc` line, DataGrid on `0.1.0`, and the next normal Version
+  Packages run advances them naturally. Do not hand-edit versions.
+- [ ] Record the change in the release notes/changelog text (no version bump):
+  scope/prefix break, the codemod, and the reserved namespaces.
+- [ ] Contract snapshots are regenerated in step 7 (not here). If any visual
+  baseline changes during the migration, stop and document the exact reason and
+  get test-side approval; never mix a baseline change into the bulk update.
 - [ ] Commit `docs: record the x scope and prefix architecture and release notes`.
 
 ## Architecture Edits (after NAMING-001 acceptance)
@@ -480,20 +519,23 @@ DataGrid moved with the packages in steps 1–3. Prove the independent package.
   `@xunserver/x-data-grid` are still unclaimed (404 on 2026-12-08).
 - [ ] `@xunserver` scope access confirmed.
 - [ ] Trusted Publishing configured for each new package name (repo
-  `xunserver/xui`, workflow `release.yml`, environment `npm-publish`).
+  `xunserver/xui`, workflow `release.yml`, environment `npm-publish`). The four
+  names and links have been given to the owner; confirm before first publish.
 - [ ] OIDC + provenance; no `NPM_TOKEN`.
 - [ ] Release workflow directory mapping and explicit package list verified.
 - [ ] Tarball names verified: `xunserver-x-<v>.tgz`,
   `xunserver-x-theme-<v>.tgz`, `xunserver-x-tailwind-<v>.tgz`,
   `xunserver-x-data-grid-<v>.tgz`.
-- [ ] Old `@xui/*` versions (if any) deprecated with a pointer; never published
-  again.
+- [ ] First publish follows the next normal Version Packages run on the
+  `1.0.0-rc` / `0.1.x` lines; the rename does not force a version.
+- [ ] The old `@xui/*` names were never published; no deprecate step, and never
+  publish them.
 - [ ] `pnpm verify:release` and registry smoke on the new names.
 
 ## Rollback
 
-- Step 1 and the prefix steps are separate commits; `git revert <sha>` restores
-  the previous names.
+- Step 1 and each prefix batch are separate commits/PRs; `git revert <sha>`
+  restores the previous names.
 - Re-run `pnpm install`, `contracts:check`, `docs:check`, and `verify:release`
   after a revert.
 - No persisted user data or runtime state is involved; package names, CSS names,
@@ -506,16 +548,17 @@ DataGrid moved with the packages in steps 1–3. Prove the independent package.
   artifacts.
 - [ ] Component names, XUI brand, repo, site URL/base, directory names, and
   subpaths unchanged.
-- [ ] All gates pass on both steps: `pnpm verify`, `pnpm test:browser`,
+- [ ] All gates pass on every batch: `pnpm verify`, `pnpm test:browser`,
   `pnpm test:visual`, `pnpm verify:release`, `pnpm contracts:check`,
   `pnpm docs:check`, `pnpm site:check`.
-- [ ] Visual baselines unchanged; no unexplained diff.
+- [ ] Visual baselines unchanged; no unexplained diff. Any changed baseline is
+  documented and approved separately by the test side.
 - [ ] `no-xui-prefix` test passes and would fail on a reintroduced old name.
 - [ ] Contract snapshots regenerated; diff mechanical.
 - [ ] Architecture updated after NAMING-001 acceptance; historical docs keep old
   text.
-- [ ] Changeset and RC changelog record the scope/prefix break; first-publish
-  checklist handed to the owner/运维.
+- [ ] The rename adds no version bump; release notes record the scope/prefix
+  break, and the first-publish checklist is handed to the owner/运维.
 
 ## Deferred
 

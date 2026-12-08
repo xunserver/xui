@@ -168,7 +168,7 @@ npm view @xunserver/x-tailwind version   -> 404 (available)
 npm view @xunserver/x-data-grid version  -> 404 (available)
 ```
 
-新包名在 2026-12-08 均未占用；首次发布前需复查，并由主人在 npm 上为四个新包配置 Trusted Publishing。旧 `@xui/*` 名称不应再发布；若历史上已发布过任何版本，先 deprecate 指向新包名，不强制 unpublish。
+新包名在 2026-12-08 均未占用；首次发布前需复查，并由主人在 npm 上为四个新包配置 Trusted Publishing。旧 `@xui/*` 从未发布，无需 deprecate，也不再发布；改名本身不升版本，Core 沿 `1.0.0-rc` 线、DataGrid 沿 `0.1.x` 线由下一次 Version Packages 自然推进。
 
 ## 7. 仓库内 `x-` 冲突检查
 

@@ -1,6 +1,6 @@
 # NAMING-001: Code prefix and npm scope migration (`xui` → `x`)
 
-- **Status:** Proposed (owner-mandated rename; collision-risk confirmation requested)
+- **Status:** Accepted (ratified 2026-12-08)
 - **Date:** 2026-12-08
 - **Phase:** pre-1.0 hardening (after DatePicker #46, before 1.0 final and the remaining W1 components)
 - **Spec:** `docs/architecture.md` §§4–8, 45–51, 54–55, 59, 63–64; ARCH-015; inventory `docs/reviews/2026-12-08-x-prefix-inventory.md`; migration plan `docs/superpowers/plans/2026-12-08-x-prefix-migration.md`.
@@ -80,9 +80,8 @@ Rules:
   workspace. They are never published.
 - Future/unpublished names follow the new scope; no package is created by this
   migration.
-- The old `@xui/*` names are not published again. If any version was previously
-  published, deprecate it with a pointer to the new name; do not unpublish
-  without owner approval.
+- The old `@xui/*` names were never published to npm. Do not publish them, and
+  there is no deprecate step.
 
 ### 2. Code-internal prefix mapping
 
@@ -102,25 +101,37 @@ classes, `data-xui-*`, `--xui-*` (reference and semantic), the Tailwind bridge,
 `@layer xui.*`, generated manifest/docs output, tests/fixtures that select or
 assert them, the trading terminal, the release consumer, and contract snapshots.
 
-### 3. Ordering: package scope first, then code prefix
+### 3. Ordering: package scope first, then tokens, classes, Tailwind bridge
 
-The migration is two sequential, independently green steps:
+The migration is a sequence of independently green batches. Each batch is its
+own PR, or a sequence of commits that can be reverted independently, and must
+pass the full gate before the next:
 
-1. **Package scope** (`@xui/*` → `@xunserver/x*`). This is mechanical, exact
-   string replacement plus `package.json`/lockfile/changeset/release workflow
-   updates. It does not change CSS or component behavior, so a failure isolates
-   to resolution/typecheck/release wiring.
-2. **Code prefix** (`xui-` → `x-`). This changes selectors, variables, and
-   generated artifacts; it runs after the package graph is stable.
+1. **Package scope** (`@xui/*` → `@xunserver/x*`). Mechanical exact-string
+   replacement plus `package.json`/lockfile/changeset/release workflow updates.
+   It does not change CSS or component behavior, so a failure isolates to
+   resolution/typecheck/release wiring.
+2. **Tokens, variables, layers** (`--xui-*` → `--x-*`, `@layer xui.*` →
+   `@layer x.*`). The Tailwind bridge's **values** (`var(--x-*)`) move here, but
+   its theme keys and utility names stay until batch 4 so the utilities keep
+   working.
+3. **Classes and data attributes** (`.xui-*` → `.x-*`, `data-xui-*` →
+   `data-x-*`).
+4. **Tailwind bridge** (`--color-xui-*` / `--radius-xui-*` / `--shadow-xui-*` /
+   `--font-xui-*` and `bg-xui-*` / `text-xui-*` / `border-xui-*` →
+   `x-`). The keys, utilities, consumers, docs, and tests move together.
+5. **Docs, examples, contract snapshots.** Regenerate the manifest, `llms.txt`,
+   frozen snapshots, and visual evidence; no hand-edited generated files.
 
-Each step must pass the full gate on its own: `pnpm verify`,
+Each batch must pass the full gate on its own: `pnpm verify`,
 `pnpm test:browser`, `pnpm test:visual`, `pnpm verify:release`,
 `pnpm contracts:check`, `pnpm docs:check`, and `pnpm site:check`. Do not combine
-them into one unreviewable commit.
+batches into one unreviewable commit.
 
 ### 4. Codemod rules
 
-`scripts/codemod/x-prefix.mjs` runs two scopes: `packages` and `prefix`.
+`scripts/codemod/x-prefix.mjs` runs `packages`, `tokens`, `classes`, and
+`tailwind` scopes; `all` runs them in that order.
 
 Package scope:
 
@@ -188,26 +199,29 @@ Package scope touches:
 - `tests/contracts/frozen-exports.json` package keys/subpaths;
   `tests/architecture/*` package-name assertions; `tests/package-artifact`;
 - root `package.json` scripts that filter by package name (`typecheck`,
-  `docs:build`, `terminal:*`, `bench:*`, `site:build`).
+  `docs:build`, `terminal:*`, `bench:*`, `site:build`), root Playwright configs,
+  and the docs Vite alias/`noExternal` lists.
 
 Code prefix touches the classes/data/variables/layers/utilities listed in §2,
 plus the generated snapshots/docs and visual probes.
 
 ### 6. SemVer and release path
 
-The package rename creates **new npm packages**; the old names have no future.
+`@xui/*` has never been published to npm, so this migration has **no old npm
+consumers and no version bump for the rename itself**:
 
-- Core (`@xunserver/x`, `@xunserver/x-theme`, `@xunserver/x-tailwind`) is
-  currently `1.0.0-rc.0` in changesets pre mode. Rename the package keys in the
-  existing changesets and add a `major` changeset describing both the scope and
-  prefix changes; `changeset version` produces `1.0.0-rc.1`.
-- `@xunserver/x-data-grid` is `0.1.0`; add a `minor` changeset for `0.2.0`.
-- The first publish on the new names is the next RC (`1.0.0-rc.1` / `0.2.0`);
-  there is no `1.0.0-rc.0` on the new names. Do not publish the old names.
-- No aliases or dual names. Consumers must update imports and run the codemod
-  for classes/variables/utilities.
-- If an old `@xui/*` version was published, deprecate it with a message pointing
-  to the new package; do not unpublish without owner approval.
+- Core (`@xunserver/x`, `@xunserver/x-theme`, `@xunserver/x-tailwind`) stays on
+  the `1.0.0-rc` line. The package rename does not add a changeset and does not
+  force `1.0.0-rc.1`; the next normal Version Packages run advances the
+  pre-release line from the existing changesets.
+- `@xunserver/x-data-grid` stays on `0.1.0`; the rename does not add a changeset.
+  The next Version Packages run advances it naturally.
+- Rename the package keys in the existing changesets so they still apply to the
+  new names. Do not hand-edit versions.
+- There is no "old name deprecate" step: the old names were never published.
+  Never publish them.
+- No aliases or dual names. Consumers of local RC artifacts must update imports
+  and run the codemod for classes/variables/utilities.
 
 ### 7. Architecture document update
 
@@ -254,13 +268,13 @@ External risks:
 | `bg-x-*` / `text-x-*` | A consumer's `x` color/theme namespace (`--color-x-*`) collides in Tailwind's global theme | Moderate. Document `x-*` as reserved in `@theme`. |
 | `@layer x.*` | Generic layer names; layer order is global and first-declaration wins | High. Document reserved layer names. |
 
-No dependency in this repository currently uses these names. Recommendation:
-proceed with `x-` as instructed, document the reserved namespaces in README and
-the docs install guide, and never emit bare `x-*` attributes (always
-`data-x-*`). If the owner wants zero collision risk for the highest-risk
-surfaces, the alternatives are to keep `--xui-*` variables and `@layer xui.*`
-while renaming classes/data/utilities (a documented mixed scheme), or to use a
-longer prefix; this ADR does not switch prefixes on its own.
+No dependency in this repository currently uses these names. **Ratified
+2026-12-08:** `x-` applies to every code surface, including `--x-*` variables and
+`@layer x.*`. The risks above are recorded as accepted external risks, not
+reasons to keep a mixed prefix. Mitigations: document the reserved namespaces in
+README and the docs install guide, never emit bare `x-*` attributes (always
+`data-x-*`), and advise consumers to namespace their own custom properties and
+layers.
 
 ### 9. First-publish checklist (owner side)
 
@@ -270,9 +284,11 @@ Before the first publish under the new names:
    `@xunserver/x`, `@xunserver/x-theme`, `@xunserver/x-tailwind`,
    `@xunserver/x-data-grid` (404 on 2026-12-08).
 2. Confirm the `@xunserver` npm scope and owner access.
-3. Configure **Trusted Publishing** for each of the four new package names
-   (GitHub Actions, repo `xunserver/xui`, workflow `release.yml`, environment
-   `npm-publish`). The old `@xui/*` configurations are not reused.
+3. **Trusted Publishing** for each of the four new package names (GitHub
+   Actions, repo `xunserver/xui`, workflow `release.yml`, environment
+   `npm-publish`). The four names and configuration links have been given to the
+   owner; confirm they are configured before the first publish. The old `@xui/*`
+   configurations are not reused.
 4. Keep OIDC + provenance; no long-lived `NPM_TOKEN`.
 5. Verify the release workflow's explicit package list and directory mapping
    (`@xunserver/x` → `packages/react`, `@xunserver/x-theme` →
@@ -280,8 +296,9 @@ Before the first publish under the new names:
    `@xunserver/x-data-grid` → `packages/data-grid`).
 6. Verify tarball names: `xunserver-x-<v>.tgz`, `xunserver-x-theme-<v>.tgz`,
    `xunserver-x-tailwind-<v>.tgz`, `xunserver-x-data-grid-<v>.tgz`.
-7. Deprecate old `@xui/*` versions if any were published; never publish the old
-   names again.
+7. The first publish uses whatever the next normal Version Packages produces on
+   the `1.0.0-rc` / `0.1.x` lines; the rename does not force a version. The old
+   `@xui/*` names were never published; never publish them.
 8. Run `pnpm verify:release` and the registry smoke on the new names.
 
 ## Alternatives considered
@@ -330,8 +347,8 @@ This ADR records the risk instead of silently overriding it.
 
 ## Enforcement
 
-- `scripts/codemod/x-prefix.mjs` with `packages` / `prefix` scopes, dry-run, and
-  a per-file report.
+- `scripts/codemod/x-prefix.mjs` with `packages` / `tokens` / `classes` /
+  `tailwind` scopes, dry-run, and a per-file report.
 - `tests/architecture/no-xui-prefix.test.ts` fails on any `@xui/` specifier,
   `--xui-`, `data-xui-`, `.xui-`, `-xui-` utility, `@layer xui.`, or `xui-`
   class string in current code/public docs; it allows `XUI`, repo URLs, site
@@ -343,15 +360,25 @@ This ADR records the risk instead of silently overriding it.
 - `pnpm verify`, `pnpm test:browser`, `pnpm docs:check`, `pnpm site:check`, and
   `pnpm verify:release` on the migration branch.
 
-## Questions for the owner
+## Ratified decisions (2026-12-08)
 
-1. Confirm the package scope mapping, including private fixture/example/docs
-   packages (`@xunserver/x-fixture-*`, `@xunserver/x-docs`, etc.) and the
-   future `@xunserver/x-workspace` reference.
-2. Confirm `x-` for **all** code surfaces, including the highest-risk `--x-*`
-   variables and `@layer x.*`; if not, keep `xui-` only for those two.
-3. Should the two historical plan filenames (`2026-09-16-xui-v1-phase-index.md`,
-   `2026-12-06-xui-v1-execution-program.md`) be renamed too? Recommendation:
-   keep as history.
-4. Confirm the release path: first publish on the new names is
-   `1.0.0-rc.1` / `0.2.0`; old `@xui/*` names are deprecated, not reused.
+1. `x-` applies to every code surface, including `--x-*` variables and
+   `@layer x.*`. The collision risks in §8 are recorded and mitigated, not
+   reasons for a mixed prefix.
+2. Private packages also move to `@xunserver/x-*` (`@xunserver/x-docs`,
+   `@xunserver/x-fixture-*`, `@xunserver/x-example-*`, etc.); no `@xui/`
+   remains in the workspace.
+3. The two historical plan filenames stay unchanged.
+4. `@xui/*` was never published, so the rename has no old consumers and no
+   version bump. Core stays on the `1.0.0-rc` line, DataGrid on `0.1.0`; the next
+   normal Version Packages run advances them. No old-name deprecate step.
+5. The owner has the four new package names and the Trusted Publishing
+   configuration links; confirm configuration before the first publish.
+6. Every batch is its own PR or an independently revertible commit sequence, in
+   the order packages → tokens/variables/layers → classes/data → Tailwind
+   bridge → docs/examples/contract snapshots, and each batch passes the full
+   gate.
+7. Contract snapshots are regenerated in the final batch. Visual baselines are
+   expected to remain pixel-identical; any baseline that changes must be
+   explained separately and approved by the test side, never mixed into a bulk
+   update.
