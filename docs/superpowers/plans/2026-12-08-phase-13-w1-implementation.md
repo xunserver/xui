@@ -4,7 +4,7 @@
 
 **Goal:** Add the accepted W1 catalog — `Calendar`, `DatePicker`, `TimePicker`, `MultiSelect`, `TagInput` — plus `Combobox.allowCustomValue` and `MultiSelect.onCreate`, without changing the frozen Core contract. `VirtualizedCombobox` ships as a docs recipe, not a public component.
 
-**Architecture:** Five new public subpaths under `@xui/react`, each a compound namespace with the existing controlled/uncontrolled, Field, portal, and density conventions. Dates are civil `YYYY-MM-DD` strings and times are `HH:mm` strings; no `Date`, timestamp, or date-library type crosses the public boundary. Calendar/DatePicker use a mature calendar/date-field engine behind `internal/engine/adapter.ts`; TimePicker is native-first; MultiSelect extends the Ariakit collection path used by Combobox; TagInput is a native input plus an XUI-owned token list. The existing Combobox remains the only freeform surface (`allowCustomValue`); no `Creatable` or `Freeform` component is added.
+**Architecture:** Six new public subpaths under `@xui/react` (five component namespaces plus `locale`), each following the existing controlled/uncontrolled, Field, portal, and density conventions with the existing controlled/uncontrolled, Field, portal, and density conventions. Dates are civil `YYYY-MM-DD` strings and times are `HH:mm` strings; no `Date`, timestamp, or date-library type crosses the public boundary. Calendar/DatePicker use a mature calendar/date-field engine behind `internal/engine/adapter.ts`; TimePicker is native-first; MultiSelect extends the Ariakit collection path used by Combobox; TagInput is a native input plus an XUI-owned token list. The existing Combobox remains the only freeform surface (`allowCustomValue`); no `Creatable` or `Freeform` component is added.
 
 **Tech Stack:** React 19.2, TypeScript 5.9 strict (`exactOptionalPropertyTypes`), NodeNext, Vitest 3.2.4 + jsdom, Playwright 1.55, Vite 7.1.12, Ariakit (existing Combobox/collection dependency), native `<input type="time">`, and the approved calendar engine (decision below). No new runtime dependency may ship before the dependency/bundle decision is recorded.
 
@@ -17,7 +17,7 @@
 - Values are civil strings. `XuiDate = \`${number}-${number}-${number}\`` (canonical `YYYY-MM-DD`), `XuiTime = \`${number}:${number}\`` (canonical 24-hour `HH:mm`). Runtime utilities validate canonical zero-padded values and real calendar days; public values are never normalized silently.
 - `value` and `inputValue` stay separate for every combobox-like part. `onValueChange` fires only on a valid commit. Invalid input never writes `value`.
 - Duplicates are never emitted by `MultiSelect` or `TagInput`; exact string equality is the default. Applications normalize before passing values if they need case-insensitive identity.
-- Async creation is application-owned. `onCreate` returns `XuiOption | Promise<XuiOption>`; a rejected promise never writes `value`, keeps the pending text, and leaves the chip/tag in `data-pending` until the application retries or clears.
+- Async creation is application-owned. `onCreate` returns `XuiOption | Promise<XuiOption>`; a rejected promise never writes `value`, keeps the pending text, and leaves the chip/tag in `data-pending` until the application retries or clears. Freeform Combobox commits custom text on Enter only by default; `commitOnBlur` opts into blur commit.
 - `VirtualizedCombobox` is an application-side recipe in W1. It uses the existing `Combobox` contract and a bounded DOM window; no Core virtualization dependency.
 - Every new part is server-safe. Stateful leaves are client components; compound namespaces remain importable from a Server Component. No module-top `window`, `document`, `navigator`, `Intl.DateTimeFormat`, or `Date` reads.
 - New visual evidence covers trading-dark, trading-light, company × compact, default, comfortable (3 × 3) for every applicable state. Evidence must be unique per component/theme/density/state and must carry computed-style assertions for selected/today/disabled/invalid/creating states.
@@ -26,20 +26,23 @@
 - Do not touch mutable git config. Commit with `git -c user.name='xunserver' -c user.email='16137311+xunserver@users.noreply.github.com' commit ...`.
 - Do not disable, skip, or `--no-verify` a gate.
 
-## Decisions Required Before Code
+## Ratified Decisions (D1–D9)
 
-These are listed here so the architecture Bot/owner can close them in the ADR without blocking the docs-only PR:
+These decisions were ratified by the owner on 2026-12-08. They amend COMP-002; the locale surface has a short companion ADR.
 
-| # | Decision | Recommendation | Why it matters |
-| --- | --- | --- | --- |
-| D1 | Locale exposure | Make `LocaleProvider`/`useLocale` public (new `@xui/react/locale` subpath) and let date/collection components read it; do not add a per-component `locale` prop. | COMP-002 says “existing locale context”, but the current provider is internal-only. Date formatting/parsing and two-locale tests need a public path. |
-| D2 | Calendar engine | React Aria calendar/date-field primitives (`@react-aria/calendar`, `@react-aria/datepicker`, `@react-stately/calendar`, `@internationalized/date`) behind the adapter. DayPicker is the fallback only if the measured integration/bundle cost is lower. | APG grid, RTL, locale, disabled dates, segmented parsing. Adding packages to `@xui/react` needs a recorded dependency/bundle decision. |
-| D3 | DatePicker input shape | React Aria segmented date field for W1; the public `DatePicker.Input` renders segments, not a free-form text parser. | Hand-written parsing would violate ARCH-009 and make locale/IME behavior inconsistent. |
-| D4 | Invalid-input observation | Internal invalid display (`aria-invalid`, `data-invalid`) plus an optional `onInvalidChange?: (invalid: boolean) => void`; do not change `Field.invalid` ownership. | COMP-002 requires the component to expose invalid input, but `Field` owns the public invalid state. Applications need a way to react without a second source of truth. |
-| D5 | MultiSelect overflow | Chips wrap within the trigger; a `summary` density mode is deferred until narrow-panel evidence. | Roadmap asks to validate overflow but does not choose wrap vs summary. |
-| D6 | TagInput typing separators | Commit on Enter; paste splits on newline/comma/tab; a typed comma is **not** a commit by default. `separators` may opt in later. | Keeps tags containing commas possible and avoids surprising commits while typing. |
-| D7 | `XuiOption` shape | `{ id: string; label: string; disabled?: boolean; keywords?: readonly string[] }`. `onCreate` returns the same shape; `id` is the committed value. | Freeform/creatable need one plain object with no engine identity. |
-| D8 | ASYNC pending timing | `data-pending` starts when the promise is returned, ends on resolve/reject; input stays editable but a second create is blocked until settle. | Prevents duplicate submissions and makes failure/retry deterministic. |
+| # | Decision | Consequence |
+| --- | --- | --- |
+| D1 | Make `LocaleProvider`/`useLocale` public at `@xui/react/locale`; no per-component `locale` prop. | New public subpath, exports/frozen/docs manifest entry, default locale `en`, SSR-safe (no module-top `navigator`). Companion ADR: `docs/adr/COMP-003-public-locale-surface.md`. |
+| D2 | Use React Aria calendar/date-field primitives plus `@internationalized/date`, behind `internal/engine/adapter.ts`. DayPicker is the fallback only if the measured gate fails. | Dependency decision recorded with Apache-2.0 license; no engine types in public declarations; root-only consumers do not pay the date-engine cost; date subpath delta ≤ 40 KB gzip (report first if above). This is the third adapter family (Radix, Ariakit, React Aria); the adapter index names the engine per component. |
+| D3 | `DatePicker.Input` is the React Aria segmented date field; no hand-written parser. | Pure keyboard numeric entry works; pasting a complete `YYYY-MM-DD` fills the segments and commits on Enter/blur. |
+| D4 | Internal `aria-invalid`/`data-invalid` plus optional `onInvalidChange(boolean)`; `Field.invalid` stays application-owned. | Parse failures surface accessibly without creating a second public invalid state. |
+| D5 | MultiSelect chips wrap within the trigger; `+N` summary is deferred. | Overflow tests use wrapping at narrow panel widths; summary is a later enhancement. |
+| D6 | TagInput commits on Enter; paste splits on newline/comma/tab; a typed comma does not commit. | Comma remains valid inside a tag until Enter/paste tokenization. |
+| D7 | `XuiOption = { id: string; label: string; disabled?: boolean; keywords?: readonly string[] }`. | `id` is the committed value, `label` is display text; `onCreate` returns the same shape. |
+| D8 | Async creation sets `data-pending` from promise return to settle and blocks a second create until settle. | Failure leaves text and recovery to the application; component only owns pending/retry availability. |
+| D9 | Freeform Combobox commits custom text on Enter only by default; blur discards uncommitted text. `commitOnBlur?: boolean` (default `false`) opts into blur commit. | Avoids accidental new values in trading UI; Escape/clear behavior unchanged. |
+
+DataGrid editor integration: W1 does **not** ship DatePicker/MultiSelect editor examples or recipes. The components must remain compatible with DATA-001's future `editor` slot (controlled value, no internal row mutation), but the integration and examples belong to G1.
 
 ## Public Surface
 
@@ -59,6 +62,7 @@ export { DatePicker } from './date-picker/index.js'
 export { TimePicker } from './time-picker/index.js'
 export { MultiSelect } from './multi-select/index.js'
 export { TagInput } from './tag-input/index.js'
+export { LocaleProvider, useLocale } from './locale/index.js'
 export type { XuiDate, XuiTime, XuiOption } from './shared/date-types.js'
 ```
 
@@ -282,11 +286,12 @@ Add only:
 export interface ComboboxRootProps {
   // existing props unchanged
   allowCustomValue?: boolean | undefined   // default false
+  commitOnBlur?: boolean | undefined      // default false; only meaningful with allowCustomValue
 }
 ```
 
 - When `false`, unmatched text never writes `value` (current behavior).
-- When `true`, Enter with no matching option commits `inputValue.trim()` as `value` (raw text, not an option id) and emits `onValueChange(raw)`. Empty trimmed text is ignored. Escape/clear resets both `value` and `inputValue`; blur behavior is **D9 open decision** (recommend: blur commits only if the app opted into freeform and the text differs; tests must pin the chosen behavior).
+- When `true`, Enter with no matching option commits `inputValue.trim()` as `value` (raw text, not an option id) and emits `onValueChange(raw)`. Empty trimmed text is ignored. Escape/clear resets both `value` and `inputValue`. Blur discards uncommitted text and keeps the committed `value`; when `commitOnBlur` is `true`, blur with changed text commits the trimmed text instead. Tests pin both defaults and the opt-in.
 - A custom value is never inserted into the option list; `aria-activedescendant` stays absent when no option is active. The hidden form value is the committed raw text.
 - `allowCustomValue` is additive/minor and must not change the existing Combobox default path.
 
@@ -302,12 +307,12 @@ export interface ComboboxRootProps {
 | Freeform | Existing Ariakit Combobox | raw-value policy on top of the existing channel | separate component |
 | VirtualizedCombobox | Application recipe | none in Core; docs use TanStack Virtual app-side | Core virtualization dependency without evidence |
 
-Adapter rule: no engine type appears in `.d.ts` closure. The adapter may export internal-only types but the public modules must not re-export them. `@internationalized/date` and `@react-aria/*` types are erased by mapping to `XuiDate`/`XuiTime` before crossing the boundary.
+Adapter rule: no engine type appears in `.d.ts` closure. The adapter may export internal-only types but the public modules must not re-export them. `@internationalized/date` and `@react-aria/*` types are erased by mapping to `XuiDate`/`XuiTime` before crossing the boundary. `internal/engine/adapter.ts` (or a small index beside it) must make the engine family per component obvious: `calendar/date-picker -> React Aria`, `multi-select/combobox -> Ariakit`, `dialog/menu/... -> Radix`, `time-picker -> native`.
 
-Dependency/bundle gate:
-- Record the added dependency names, versions, licenses, and gzip size of each new subpath in the PR.
-- `@xui/react` root import must not eagerly load date engine modules; only `@xui/react/calendar` and `/date-picker` may. A test imports the root and asserts no date-engine module is evaluated (bundle analyzer or declaration/import graph test).
-- If the measured cost exceeds the agreed budget, fall back to DayPicker or defer D2 to an ADR before code.
+Dependency/bundle gate (ratified D2):
+- React Aria and `@internationalized/date` are Apache-2.0; record the exact packages, versions, and license text in the PR and ADR.
+- Incremental gzip size for `@xui/react/calendar` + `@xui/react/date-picker` is measured from a clean consumer and must be ≤ 40 KB. Above that, stop and report before merging; do not silently raise the budget.
+- A consumer that imports only `@xui/react` root and `Button` must not load date-engine modules. The root barrel must not statically re-export date implementions that force evaluation; subpath entrypoints keep the engine isolated. Add an import-graph/bundle analyzer test.
 
 ## State, DOM, and Accessibility Contract
 
@@ -332,11 +337,18 @@ Keyboard tables:
 
 ## Implementation Tasks
 
-### Task 0 — Ratify D1–D9 and dependency budget
+### PR Sequencing
 
-- [ ] Send D1–D9 to the architecture Bot; record answers in the plan/ADR before code.
-- [ ] Record the chosen calendar/date-field package versions, licenses, and expected bundle delta.
-- [ ] Add a changeset draft for `@xui/react` minor; no version edit.
+Each component lands as its own reviewable PR in this order: locale subpath → Calendar → DatePicker → TimePicker → MultiSelect → TagInput → Combobox freeform and MultiSelect creation (one or two PRs as the owner prefers) → VirtualizedCombobox recipe. Every PR carries unit + real-keyboard browser tests, 3×3 theme/density visual evidence, axe 0 plus explicit keyboard/ARIA tests, contract snapshot updates, docs fragment/examples, packed/RSC verification, and a `@xui/react` minor changeset. Wait for CI green before handing each PR over.
+
+### Task 0 — Public locale subpath and ADR
+
+Files: `docs/adr/COMP-003-public-locale-surface.md`, `packages/react/src/locale/*`, `packages/react/src/internal/context/locale.tsx`, exports/barrel, tests.
+
+- [ ] ADR: Proposed, pending architecture confirmation; records the promotion, minimal surface (`LocaleProvider`, `useLocale`), default `'en'`, SSR/no-`navigator` rule, and why per-component `locale` is rejected.
+- [ ] Tests: default `'en'`, provider override, SSR render without `navigator`, no module-top browser global, locale used by a fake date formatter.
+- [ ] Add `./locale` export, root barrel, docs fragment, frozen snapshot, consumer typecheck.
+- [ ] Commit `feat(locale): expose the locale provider as a public subpath`.
 
 ### Task 1 — Civil date/time primitives (internal + public types)
 
@@ -418,13 +430,14 @@ Files: `packages/react/src/combobox/combobox.tsx`, internal controls; tests `tes
 
 - [ ] Add exports and root barrel entries; update `packages/react/package.json` exports and consumer/packed subpath lists.
 - [ ] Run `pnpm docs:build`, `pnpm contracts:update`; update `tests/contracts/frozen-{exports,props,css,tokens,visual}.json` and `frozen-behavior.md`; add `tests/architecture/phase-13-w1-contract.test.ts` assertions for new subpaths/value types/no engine names.
-- [ ] Update Phase 11 contract tests’ expected counts (Core 45→50, manifest 46→51, react subpaths 45→50) and release consumer imports.
+- [ ] Update Phase 11 contract tests’ expected counts: Core component families 45→50, manifest entries 46→52 (five components + LocaleProvider utility), react subpaths 45→51 (five components + locale). Update release consumer imports.
 - [ ] Add Next RSC probe for each namespace: server render static parts; hydrate interactive parts; no page errors; assert no browser globals at module top.
-- [ ] `pnpm verify`, `pnpm verify:release`; packed consumer imports all five subpaths and typechecks; report bundle delta.
+- [ ] `pnpm verify`, `pnpm verify:release`; packed consumer imports all six subpaths and typechecks; report bundle delta.
 
 ### Task 11 — Final gates
 
 - [ ] `pnpm verify`, `pnpm test:browser`, `pnpm test:visual`, `pnpm bench:data-grid:check`, `pnpm verify:release`.
+- [ ] Report the measured incremental gzip size for the date subpaths and the root-only import check.
 - [ ] Axe: 0 violations for every new component in dark/light/company, open and closed states, including inside Dialog/Drawer; RTL/reduced-motion/forced-colors where feasible.
 - [ ] Update changeset/PR with public API, dependency, bundle, visual baseline count, and any D-decisions left open.
 
@@ -432,6 +445,7 @@ Files: `packages/react/src/combobox/combobox.tsx`, internal controls; tests `tes
 
 | Area | Test file | Required cases |
 | --- | --- | --- |
+| Locale | `tests/components/locale.test.tsx` | default `en`, provider override, SSR/no `navigator` |
 | Civil math | `tests/components/civil-date.test.ts` | leap day, month ends, canonical, timezone, today injection |
 | Calendar | `tests/components/calendar.test.tsx` | controlled/uncontrolled, min/max, disabled, outside-month, locale, keyboard, SSR |
 | DatePicker | `tests/components/date-picker.test.tsx` | partial/valid/invalid, commit timings, clear, popup focus, modal nesting, form |
@@ -448,7 +462,7 @@ Files: `packages/react/src/combobox/combobox.tsx`, internal controls; tests `tes
 
 ## Gates and Definition of Done
 
-- Public API: five subpaths, root exports, `XuiDate`/`XuiTime`/`XuiOption`, `Combobox.allowCustomValue`, `MultiSelect.onCreate`; no other public change.
+- Public API: six subpaths, root exports, `XuiDate`/`XuiTime`/`XuiOption`, `Combobox.allowCustomValue`, `MultiSelect.onCreate`; no other public change.
 - State vocabulary: only `open/value/inputValue/invalid/disabled/readOnly/required` and the documented callbacks; no aliases.
 - Values: civil strings; no `Date`, timestamp, or library/engine type in public declarations or docs.
 - Behavior: all Task 1–7 tests pass; invalid input never writes `value`; duplicates never emitted; async create failure/retry deterministic.
