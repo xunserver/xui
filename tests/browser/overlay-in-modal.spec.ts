@@ -359,18 +359,19 @@ test('a nested modal overlay intercepts pointer events over the outer modal', as
 for (const modal of [
   { name: 'Dialog', trigger: 'mim-dp-dialog-trigger', content: 'mim-dp-dialog-content', prefix: 'mim-dp-dialog' },
   { name: 'Drawer', trigger: 'mim-dp-drawer-trigger', content: 'mim-dp-drawer-content', prefix: 'mim-dp-drawer' },
+  { name: 'AlertDialog', trigger: 'mim-dp-alert-trigger', content: 'mim-dp-alert-content', prefix: 'mim-dp-alert' },
 ] as const) {
   test(`${modal.name}: DatePicker opens, selects, and stays scoped in the modal`, async ({
     page,
   }, testInfo) => {
     test.skip(!['vite-react', 'company-theme'].includes(testInfo.project.name), 'dark/company fixtures')
     await page.goto('/?probe=1')
-    await page.locator(`[data-testid="${modal.trigger}"]:visible`).first().click()
-    const content = page.locator(`[data-testid="${modal.content}"][data-state="open"]`).first()
+    await page.getByTestId(modal.trigger).click()
+    const content = page.getByTestId(modal.content)
     await expect(content).toBeVisible()
-    const picker = content.getByTestId(modal.prefix).first()
+    const picker = content.getByTestId(modal.prefix)
     await picker.getByRole('button', { name: 'Open calendar' }).click()
-    const grid = content.getByRole('grid').first()
+    const grid = content.getByRole('grid')
     await expect(grid).toBeVisible()
     expect(await grid.evaluate((element) => element.closest('[aria-hidden="true"]') === null)).toBe(true)
     const box = await grid.boundingBox()

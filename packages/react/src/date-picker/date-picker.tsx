@@ -2,11 +2,11 @@
 
 import {
   useEffect,
-  useId,
   useMemo,
   useRef,
   useState,
   type ButtonHTMLAttributes,
+  type ComponentPropsWithoutRef,
   type ReactNode,
 } from 'react'
 import { useLocale } from '../locale/index.js'
@@ -23,7 +23,7 @@ import type {
   EngineDateValue,
 } from '../internal/engine/adapter.js'
 import type { XuiDate } from '../shared/date-types.js'
-import { formatEngineDate, parseXuiDate, todayXuiDate } from '../internal/date/civil.js'
+import { formatEngineDate, parseXuiDate } from '../internal/date/civil.js'
 import {
   DatePickerContext,
   useDatePickerContext,
@@ -31,15 +31,36 @@ import {
 } from '../internal/date-picker/context.js'
 import { DateSegment } from '../internal/date-picker/date-segment.js'
 import { Calendar } from '../calendar/index.js'
-import { Popover } from '../popover/index.js'
+import {
+  Popover,
+  type PopoverAlign,
+  type PopoverDismissReason,
+  type PopoverSide,
+} from '../popover/index.js'
 
-export interface DatePickerInputProps {}
+export interface DatePickerInputProps
+  extends Omit<
+    ComponentPropsWithoutRef<'div'>,
+    'children' | 'onBlur' | 'onKeyDown' | 'onPaste'
+  > {
+  'data-testid'?: string | undefined
+}
 
 export interface DatePickerTriggerProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   'data-testid'?: string | undefined
 }
 
-export interface DatePickerContentProps {}
+export interface DatePickerContentProps
+  extends Omit<ComponentPropsWithoutRef<'div'>, 'onDismiss'> {
+  side?: PopoverSide | undefined
+  align?: PopoverAlign | undefined
+  distance?: number | undefined
+  alignmentOffset?: number | undefined
+  keepInView?: boolean | undefined
+  viewportPadding?: number | Partial<Record<PopoverSide, number>> | undefined
+  onDismiss?: ((reason: PopoverDismissReason) => void) | undefined
+  'data-testid'?: string | undefined
+}
 
 export interface DatePickerClearProps extends ButtonHTMLAttributes<HTMLButtonElement> {}
 
@@ -69,6 +90,54 @@ function toEngineDate(value: XuiDate | null | undefined): EngineCalendarDate | n
   return parseXuiDate(value) === null ? null : EngineParseDate(value)
 }
 
+interface DateDisplay {
+  /** True when year, month, and day all carry a user-entered value. */
+  complete: boolean
+  /** Stable key for change detection; null while the input is partial. */
+  key: string | null
+  /** The date value, or null when the input is partial or not a real date. */
+  date: XuiDate | null
+}
+
+// The public value is a civil YYYY-MM-DD string, so an incomplete year is never
+// a commit: typing 2026 one key at a time must not emit 0002, 0020, or 0202.
+const YEAR_PATTERN = /^\d{4}$/
+
+function readDateDisplay(segments: readonly EngineDateSegment[]): DateDisplay {
+  const year = segments.find((segment) => segment.type === 'year')
+  const month = segments.find((segment) => segment.type === 'month')
+  const day = segments.find((segment) => segment.type === 'day')
+  if (year === undefined || month === undefined || day === undefined) {
+    return { complete: false, key: null, date: null }
+  }
+  if (year.isPlaceholder || month.isPlaceholder || day.isPlaceholder) {
+    return { complete: false, key: null, date: null }
+  }
+  const monthNumber = Number(month.text)
+  const dayNumber = Number(day.text)
+  if (!Number.isInteger(monthNumber) || !Number.isInteger(dayNumber)) {
+    return { complete: true, key: `invalid:${year.text}-${month.text}-${day.text}`, date: null }
+  }
+  const monthText = String(monthNumber).padStart(2, '0')
+  const dayText = String(dayNumber).padStart(2, '0')
+  if (!YEAR_PATTERN.test(year.text)) {
+    return { complete: true, key: `invalid:${year.text}-${monthText}-${dayText}`, date: null }
+  }
+  const key = `${year.text}-${monthText}-${dayText}`
+  return { complete: true, key, date: parseXuiDate(key) }
+}
+
+function isAllowedDate(
+  date: XuiDate,
+  min: XuiDate | undefined,
+  max: XuiDate | undefined,
+  isDateDisabled: ((date: XuiDate) => boolean) | undefined,
+): boolean {
+  if (min !== undefined && date < min) return false
+  if (max !== undefined && date > max) return false
+  return isDateDisabled?.(date) !== true
+}
+
 export function DatePickerRoot({
   value,
   defaultValue,
@@ -93,22 +162,34 @@ export function DatePickerRoot({
   const field = useFieldContext()
   const disabled = disabledProp ?? field?.disabled ?? false
   const required = requiredProp ?? field?.required ?? false
+  const initialValueRef = useRef<XuiDate | null | undefined>(
+    value === undefined ? defaultValue : value,
+  )
   const [internalOpen, setInternalOpen] = useState(defaultOpen ?? false)
   const [internalInvalid, setInternalInvalid] = useState(false)
   const lastInvalidRef = useRef<boolean | null>(null)
+  const displayKeyRef = useRef<string | null | undefined>(undefined)
+  const skipDisplayKeyRef = useRef<string | null | undefined>(undefined)
+  const clampDisplayKeyRef = useRef<string | undefined>(undefined)
+  const blurInvalidRef = useRef(false)
+  const externalSyncRef = useRef(false)
+  const lastSyncedValueRef = useRef<XuiDate | null>(initialValueRef.current ?? null)
+  const dismissRef = useRef<((reason: PopoverDismissReason) => void) | undefined>(undefined)
+  const restoreTargetRef = useRef<XuiDate | null>(initialValueRef.current ?? null)
   const resolvedOpen = open ?? internalOpen
   const setOpen = (next: boolean) => {
     if (open === undefined) setInternalOpen(next)
     onOpenChange?.(next)
   }
-  const isControlled = value !== undefined
-  const engineValue = useMemo(() => toEngineDate(value), [value])
-  const engineDefault = useMemo(() => toEngineDate(defaultValue), [defaultValue])
+  const engineDefault = useMemo(() => toEngineDate(initialValueRef.current), [])
   const engineMin = useMemo(() => toEngineDate(min), [min])
   const engineMax = useMemo(() => toEngineDate(max), [max])
-  const placeholder = useMemo(() => (today === undefined ? null : EngineParseDate(today)), [today])
+  const placeholder = useMemo(
+    () => (today === undefined ? null : EngineParseDate(today)),
+    [today],
+  )
   const fieldState = EngineUseDateFieldState<EngineCalendarDate>({
-    ...(isControlled ? { value: engineValue } : { defaultValue: engineDefault }),
+    defaultValue: engineDefault,
     locale,
     createCalendar: EngineCreateCalendar,
     granularity: 'day',
@@ -121,37 +202,92 @@ export function DatePickerRoot({
             isDateDisabled(formatEngineDate(date)),
         }),
     ...(placeholder === null ? {} : { placeholderValue: placeholder }),
+    ...{ ['isDisabled']: disabled },
+    ...{ ['isReadOnly']: readOnly },
+    ...{ ['isRequired']: required },
+    ...((invalid === true || field?.invalid === true) ? { ['isInvalid']: true } : {}),
     onChange: (date) => {
-      const next = date === null ? null : formatEngineDate(date)
-      if (next !== null) {
-        const belowMin = min !== undefined && next < min
-        const aboveMax = max !== undefined && next > max
-        if (belowMin || aboveMax || isDateDisabled?.(next) === true) {
-          setInternalInvalid(true)
-          return
-        }
+      if (externalSyncRef.current) return
+      if (date === null) {
+        // Escape restoring an empty committed value triggers a null change that
+        // the display effect consumes through the skip key.
+        if (skipDisplayKeyRef.current === null) return
+        setInternalInvalid(false)
+        restoreTargetRef.current = null
+        onValueChange?.(null)
+        return
       }
-      setInternalInvalid(false)
-      lastCommittedRef.current = next
-      onValueChange?.(next)
+      if (blurInvalidRef.current) {
+        // The engine constrains invalid complete input (for example Feb 30) when
+        // the field blurs. Keep the rejection instead of accepting the clamp.
+        blurInvalidRef.current = false
+        clampDisplayKeyRef.current = formatEngineDate(date)
+        setInternalInvalid(true)
+      }
     },
   })
+  const display = readDateDisplay(fieldState.segments)
+  const displayAllowed =
+    display.date !== null &&
+    isAllowedDate(display.date, min, max, isDateDisabled)
   useEffect(() => {
-    const nextInvalid = internalInvalid || fieldState.isInvalid
-    if (lastInvalidRef.current === nextInvalid) return
-    lastInvalidRef.current = nextInvalid
-    onInvalidChange?.(nextInvalid)
-  }, [fieldState.isInvalid, internalInvalid, onInvalidChange])
+    if (value === undefined) return
+    if (value === lastSyncedValueRef.current) return
+    lastSyncedValueRef.current = value
+    setInternalInvalid(false)
+    externalSyncRef.current = true
+    fieldState.setValue(value === null ? null : EngineParseDate(value))
+    externalSyncRef.current = false
+  }, [fieldState, value])
+  useEffect(() => {
+    const key = display.key
+    const previous = displayKeyRef.current
+    displayKeyRef.current = key
+    const skip = skipDisplayKeyRef.current
+    if (skip !== undefined) {
+      skipDisplayKeyRef.current = undefined
+      if (key === skip) return
+    }
+    const clamped = clampDisplayKeyRef.current
+    if (clamped !== undefined) {
+      clampDisplayKeyRef.current = undefined
+      if (key === clamped) return
+    }
+    // The first render seeds the ref: the initial value never re-emits.
+    if (previous === undefined || key === previous) return
+    if (key === null) return
+    if (display.date === null || !displayAllowed) {
+      setInternalInvalid(true)
+      return
+    }
+    setInternalInvalid(false)
+    restoreTargetRef.current = display.date
+    if (value !== undefined && display.date === value) return
+    onValueChange?.(display.date)
+  }, [display.key, display.date, displayAllowed, value, onValueChange])
+  const restoreCommitted = () => {
+    setInternalInvalid(false)
+    const target = restoreTargetRef.current
+    skipDisplayKeyRef.current = target
+    fieldState.setValue(target === null ? null : EngineParseDate(target))
+  }
+  const resolvedInvalid =
+    invalid === true ||
+    field?.invalid === true ||
+    internalInvalid ||
+    (display.complete && !displayAllowed) ||
+    fieldState.isInvalid
+  useEffect(() => {
+    if (lastInvalidRef.current === resolvedInvalid) return
+    lastInvalidRef.current = resolvedInvalid
+    onInvalidChange?.(resolvedInvalid)
+  }, [resolvedInvalid, onInvalidChange])
   const fieldRef = useRef<HTMLDivElement>(null)
-  const lastCommittedRef = useRef<XuiDate | null>(value ?? defaultValue ?? null)
-  useEffect(() => {
-    if (value !== undefined) lastCommittedRef.current = value
-  }, [value])
   const context: DatePickerContextValue = {
     fieldState,
     locale,
     today,
-    invalid: (invalid ?? field?.invalid ?? false) || internalInvalid,
+    invalid: resolvedInvalid,
     disabled,
     readOnly,
     required,
@@ -162,18 +298,29 @@ export function DatePickerRoot({
     fieldRef,
     name,
     form,
-    lastCommittedRef,
+    restoreTargetRef,
     field,
     open: resolvedOpen,
+    displayValue: display.date,
+    displayComplete: display.complete,
+    displayAllowed,
+    commitRejected: internalInvalid,
+    dismissRef,
+    restoreCommitted,
+    blurInvalidRef,
   }
   return (
     <DatePickerContext.Provider value={context}>
-      <Popover.Root open={resolvedOpen} onOpenChange={setOpen}>
+      <Popover.Root
+        open={resolvedOpen}
+        onOpenChange={setOpen}
+        onDismiss={(reason) => dismissRef.current?.(reason)}
+      >
         <div
           className="xui-date-picker"
           data-disabled={disabled ? '' : undefined}
           data-readonly={readOnly ? '' : undefined}
-          data-invalid={(invalid ?? field?.invalid ?? false) || internalInvalid || fieldState.isInvalid ? '' : undefined}
+          data-invalid={resolvedInvalid ? '' : undefined}
         >
           {children}
         </div>
@@ -182,14 +329,43 @@ export function DatePickerRoot({
   )
 }
 
-export function DatePickerInput(_props: DatePickerInputProps = {}) {
-  const { fieldState, invalid, disabled, readOnly, required, fieldRef, name, form, lastCommittedRef, field } = useDatePickerContext()
+export function DatePickerInput({
+  className,
+  id,
+  'data-testid': testId = 'date-picker-input',
+  ...props
+}: DatePickerInputProps = {}) {
+  const {
+    fieldState,
+    invalid,
+    disabled,
+    readOnly,
+    required,
+    fieldRef,
+    name,
+    form,
+    restoreTargetRef,
+    field,
+    open,
+    displayValue,
+    displayComplete,
+    displayAllowed,
+    commitRejected,
+    restoreCommitted,
+    blurInvalidRef,
+  } = useDatePickerContext()
   const ref = fieldRef
+  const describedBy = [
+    field?.hasDescription ? field.descriptionId : undefined,
+    invalid && field?.hasError ? field.errorId : undefined,
+  ]
+    .filter((value): value is string => Boolean(value))
+    .join(' ')
   const { fieldProps, inputProps } = EngineUseDateField(
     {
       ...(field === null ? { 'aria-label': 'Date' } : { 'aria-labelledby': field.labelId }),
-      ...(field === null ? {} : { 'aria-describedby': field.invalid ? field.errorId : field.descriptionId }),
-      ...(invalid || fieldState.isInvalid ? { ['isInvalid']: true } : {}),
+      ...(describedBy === '' ? {} : { 'aria-describedby': describedBy }),
+      ...(invalid ? { ['isInvalid']: true } : {}),
       ...(disabled || fieldState.isDisabled ? { ['isDisabled']: true } : {}),
       ...(readOnly || fieldState.isReadOnly ? { ['isReadOnly']: true } : {}),
       ...(required ? { ['isRequired']: true } : {}),
@@ -199,30 +375,50 @@ export function DatePickerInput(_props: DatePickerInputProps = {}) {
     fieldState,
     ref,
   )
+  const { onBlur: engineOnBlur, onKeyDown: engineOnKeyDown, ...restFieldProps } = fieldProps
+  const hiddenValue =
+    displayAllowed && !commitRejected && displayValue !== null ? displayValue : ''
   return (
     <div
-      {...fieldProps}
+      {...restFieldProps}
+      {...props}
       ref={ref}
-      className="xui-date-picker-field"
-      data-testid="date-picker-input"
+      id={id ?? field?.controlId}
+      className={['xui-date-picker-field', className].filter(Boolean).join(' ')}
+      data-testid={testId}
+      aria-invalid={invalid ? true : undefined}
       onPaste={(event) => {
+        if (disabled || readOnly) return
         const text = event.clipboardData?.getData('text/plain').trim() ?? ''
         const parsed = parseXuiDate(text)
         if (parsed === null) return
         event.preventDefault()
+        restoreTargetRef.current = parsed
         fieldState.setValue(EngineParseDate(parsed))
       }}
       onKeyDown={(event) => {
-        if (event.key !== 'Escape') return
+        if (event.key !== 'Escape') {
+          engineOnKeyDown?.(event)
+          return
+        }
+        if (disabled || readOnly) return
+        // An open popover owns Escape: let it close without touching the value.
+        if (open) return
         event.preventDefault()
         event.stopPropagation()
-        fieldState.setValue(lastCommittedRef.current === null ? null : EngineParseDate(lastCommittedRef.current))
+        restoreCommitted()
+      }}
+      onBlur={(event) => {
+        const invalidAtBlur = displayComplete && !displayAllowed
+        if (invalidAtBlur) blurInvalidRef.current = true
+        engineOnBlur?.(event)
+        blurInvalidRef.current = false
       }}
     >
       {fieldState.segments.map((segment: EngineDateSegment, index: number) => (
         <DateSegment key={`${segment.type}-${index}`} segment={segment} />
       ))}
-      <input {...inputProps} type="hidden" />
+      <input {...inputProps} type="hidden" value={hiddenValue} />
     </div>
   )
 }
@@ -241,11 +437,51 @@ export function DatePickerTrigger({ children = 'Open calendar', ...props }: Date
   )
 }
 
-export function DatePickerContent(_props: DatePickerContentProps = {}) {
-  const { fieldState, today, min, max, isDateDisabled, disabled, readOnly, setOpen, fieldRef, open } = useDatePickerContext()
+export function DatePickerContent({
+  side,
+  align,
+  distance,
+  alignmentOffset,
+  keepInView,
+  viewportPadding,
+  onDismiss,
+  className,
+  'data-testid': testId = 'date-picker-content',
+  ...props
+}: DatePickerContentProps = {}) {
+  const {
+    fieldState,
+    today,
+    min,
+    max,
+    isDateDisabled,
+    disabled,
+    readOnly,
+    setOpen,
+    fieldRef,
+    open,
+    dismissRef,
+    restoreTargetRef,
+  } = useDatePickerContext()
+  useEffect(() => {
+    dismissRef.current = onDismiss
+    return () => {
+      dismissRef.current = undefined
+    }
+  }, [dismissRef, onDismiss])
   if (!open) return null
   return (
-    <Popover.Content className="xui-date-picker-content" data-testid="date-picker-content">
+    <Popover.Content
+      {...props}
+      {...(side === undefined ? {} : { side })}
+      {...(align === undefined ? {} : { align })}
+      {...(distance === undefined ? {} : { distance })}
+      {...(alignmentOffset === undefined ? {} : { alignmentOffset })}
+      {...(keepInView === undefined ? {} : { keepInView })}
+      {...(viewportPadding === undefined ? {} : { viewportPadding })}
+      className={['xui-date-picker-content', className].filter(Boolean).join(' ')}
+      data-testid={testId}
+    >
       <Calendar.Root
         value={fieldState.value === null ? null : formatEngineDate(fieldState.value)}
         today={today}
@@ -256,6 +492,7 @@ export function DatePickerContent(_props: DatePickerContentProps = {}) {
         readOnly={readOnly}
         onValueChange={(next) => {
           if (next === null) return
+          restoreTargetRef.current = next
           fieldState.setValue(EngineParseDate(next))
           setOpen(false)
           fieldRef.current?.querySelector<HTMLElement>('[role="spinbutton"]')?.focus()
@@ -269,7 +506,7 @@ export function DatePickerContent(_props: DatePickerContentProps = {}) {
 }
 
 export function DatePickerClear(props: DatePickerClearProps) {
-  const { fieldState, disabled, readOnly } = useDatePickerContext()
+  const { fieldState, disabled, readOnly, restoreTargetRef } = useDatePickerContext()
   return (
     <button
       {...props}
@@ -277,7 +514,10 @@ export function DatePickerClear(props: DatePickerClearProps) {
       disabled={disabled || readOnly}
       className="xui-date-picker-clear"
       data-testid="date-picker-clear"
-      onClick={() => fieldState.setValue(null)}
+      onClick={() => {
+        restoreTargetRef.current = null
+        fieldState.setValue(null)
+      }}
     >
       Clear
     </button>

@@ -197,6 +197,15 @@ export function ModalFloatingProbe() {
       </Drawer.Root>
 
       <AlertDialog.Root>
+        <AlertDialog.Trigger data-testid="mim-dp-alert-trigger">Open datepick alert</AlertDialog.Trigger>
+        <AlertDialog.Content data-testid="mim-dp-alert-content">
+          <AlertDialog.Title>Date picker alert</AlertDialog.Title>
+          <ModalDatePicker prefix="mim-dp-alert" />
+          <AlertDialog.Cancel>Cancel</AlertDialog.Cancel>
+        </AlertDialog.Content>
+      </AlertDialog.Root>
+
+      <AlertDialog.Root>
         <AlertDialog.Trigger data-testid="mim-compact-alert-trigger">Open compact alert</AlertDialog.Trigger>
         <AlertDialog.Content data-testid="mim-compact-alert-content">
           <AlertDialog.Title>Compact alert</AlertDialog.Title>
@@ -204,24 +213,6 @@ export function ModalFloatingProbe() {
           <AlertDialog.Cancel>Cancel</AlertDialog.Cancel>
         </AlertDialog.Content>
       </AlertDialog.Root>
-
-      <Dialog.Root>
-        <Dialog.Trigger data-testid="mim-dp-dialog-trigger">Open datepick dialog</Dialog.Trigger>
-        <Dialog.Content data-testid="mim-dp-dialog-content">
-          <Dialog.Title>Date picker dialog</Dialog.Title>
-          <ModalDatePicker prefix="mim-dp-dialog" />
-        </Dialog.Content>
-      </Dialog.Root>
-
-      <Drawer.Root>
-        <Drawer.Trigger data-testid="mim-dp-drawer-trigger">Open datepick drawer</Drawer.Trigger>
-        <Drawer.Content data-testid="mim-dp-drawer-content">
-          <Drawer.Title>Date picker drawer</Drawer.Title>
-          <Drawer.Body>
-            <ModalDatePicker prefix="mim-dp-drawer" />
-          </Drawer.Body>
-        </Drawer.Content>
-      </Drawer.Root>
 
       <AlertDialog.Root>
         <AlertDialog.Trigger data-testid="mim-alert-trigger">Open modal alert</AlertDialog.Trigger>

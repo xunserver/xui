@@ -925,14 +925,54 @@
       ]
     },
     "DatePickerContentProps": {
-      "keys": [],
-      "optional": [],
-      "unions": {}
+      "keys": [
+        "'data-testid'",
+        "align",
+        "alignmentOffset",
+        "distance",
+        "keepInView",
+        "onDismiss",
+        "side",
+        "viewportPadding"
+      ],
+      "optional": [
+        "'data-testid'",
+        "align",
+        "alignmentOffset",
+        "distance",
+        "keepInView",
+        "onDismiss",
+        "side",
+        "viewportPadding"
+      ],
+      "unions": {
+        "align": [
+          "start",
+          "center",
+          "end"
+        ],
+        "side": [
+          "top",
+          "right",
+          "bottom",
+          "left"
+        ]
+      },
+      "extends": [
+        "Omit"
+      ]
     },
     "DatePickerInputProps": {
-      "keys": [],
-      "optional": [],
-      "unions": {}
+      "keys": [
+        "'data-testid'"
+      ],
+      "optional": [
+        "'data-testid'"
+      ],
+      "unions": {},
+      "extends": [
+        "Omit"
+      ]
     },
     "DatePickerRootProps": {
       "keys": [

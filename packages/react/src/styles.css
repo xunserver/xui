@@ -2550,6 +2550,10 @@
     opacity: 0.55;
   }
 
+  .xui-date-picker[data-readonly] .xui-date-picker-field {
+    cursor: default;
+  }
+
   .xui-date-picker-segment {
     padding: 1px 2px;
     border-radius: var(--xui-radius-xs);

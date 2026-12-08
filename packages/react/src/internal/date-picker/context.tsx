@@ -4,6 +4,7 @@ import { createContext, useContext } from 'react'
 import type { EngineDateFieldState } from '../engine/adapter.js'
 import type { XuiDate } from '../../shared/date-types.js'
 import type { FieldContextValue } from '../../field/field-context.js'
+import type { PopoverDismissReason } from '../../popover/index.js'
 
 export type DatePickerFieldState = EngineDateFieldState
 
@@ -11,7 +12,7 @@ export interface DatePickerContextValue {
   fieldState: DatePickerFieldState
   locale: string
   today: XuiDate | undefined
-  invalid: boolean | undefined
+  invalid: boolean
   disabled: boolean
   readOnly: boolean
   required: boolean
@@ -22,9 +23,21 @@ export interface DatePickerContextValue {
   fieldRef: { current: HTMLDivElement | null }
   name: string | undefined
   form: string | undefined
-  lastCommittedRef: { current: XuiDate | null }
+  restoreTargetRef: { current: XuiDate | null }
   field: FieldContextValue | null
   open: boolean
+  /** The date parsed from the committed segments; null while partial or invalid. */
+  displayValue: XuiDate | null
+  /** True when every date segment has a user-entered value. */
+  displayComplete: boolean
+  /** True when the displayed date may be committed. */
+  displayAllowed: boolean
+  /** True when the component rejected the last committed input. */
+  commitRejected: boolean
+  dismissRef: { current: ((reason: PopoverDismissReason) => void) | undefined }
+  /** Restore the last committed date to the display without emitting onValueChange. */
+  restoreCommitted: () => void
+  blurInvalidRef: { current: boolean }
 }
 
 export const DatePickerContext = createContext<DatePickerContextValue | null>(null)

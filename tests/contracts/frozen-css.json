@@ -222,6 +222,7 @@
     "data-outside-month",
     "data-pinned",
     "data-placeholder",
+    "data-readonly",
     "data-row-parity",
     "data-selected",
     "data-shape",
