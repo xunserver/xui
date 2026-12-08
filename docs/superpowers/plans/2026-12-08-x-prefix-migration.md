@@ -17,7 +17,9 @@
 Protected: `xui` project/repository, `https://xunserver.cn/xui/` and `/xui/`, brand
 `XUI`, package `@xunserver/xui` and its `@xunserver/xui/` subpath prefix,
 component names (`Button`, `Dialog`, `DataGrid`, …), public hook names
-(`useLocale`, `useToast`, …), historical plan filenames.
+(`useLocale`, `useToast`, …), historical plan filenames. The old `@xui/*` package
+names are migrated to this single target once; after that the package is
+`@xunserver/xui`.
 
 Changed: `.x-*` classes, `data-x-*`, `--x-*` variables, `@layer x.*`, Tailwind
 `x-*` utilities, `__x*` test globals, `X_*` env vars, `x-spin`, internal

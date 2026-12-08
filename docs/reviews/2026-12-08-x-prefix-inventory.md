@@ -34,7 +34,7 @@
 | `@xui/theme/tokens.css` | `@xunserver/xui/theme/tokens.css` | 参考/密度 token |
 | `@xui/theme/trading-dark.css` | `@xunserver/xui/theme/trading-dark.css` | 默认主题 |
 | `@xui/theme/trading-light.css` | `@xunserver/xui/theme/trading-light.css` | 亮色主题 |
-| `@xui/theme.css`（新增聚合入口） | `@xunserver/xui/theme.css` | tokens + dark + light 的聚合入口 |
+| （新增聚合入口） | `@xunserver/xui/theme.css` | tokens + dark + light 的聚合入口 |
 | `@xui/tailwind` | `@xunserver/xui/tailwind` | Tailwind v4 桥（CSS） |
 | `@xui/tailwind/index.css` | `@xunserver/xui/tailwind.css` | 显式 CSS 子路径 |
 | `@xui/data-grid` | `@xunserver/xui/data-grid` | DataGrid 子路径，标注 beta |

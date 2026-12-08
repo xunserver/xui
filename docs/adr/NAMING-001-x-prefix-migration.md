@@ -13,7 +13,8 @@
 - **Project name, repository `xunserver/xui`, site path `/xui/`, brand `XUI`
   (including “XUI 组件库”), npm package `@xunserver/xui`, its subpath prefix
   `@xunserver/xui/`, and component names (Button, Dialog, DataGrid, …) do not
-  change.**
+  change.** The old `@xui/*` package names are migrated to this single target
+  once; after that the package is `@xunserver/xui`.
 - **Only code-internal identifiers change to the `x` prefix.** This includes
   CSS classes, `data-*` attributes, CSS variables, layer names, Tailwind
   utilities, test globals, environment variables, animation names, internal
