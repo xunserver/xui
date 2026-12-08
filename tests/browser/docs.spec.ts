@@ -88,7 +88,7 @@ test.describe('docs site', () => {
     expect(manifest.defaultLocale).toBe('zh-CN')
     expect(manifest.locales).toEqual(['zh-CN', 'en'])
     expect(manifest.sourceHash).toMatch(/^sha256:/)
-    expect(manifest.components).toHaveLength(48)
+    expect(manifest.components).toHaveLength(49)
     for (const component of manifest.components) {
       expect(component.docs).toBe(`/components/${component.slug}/`)
       expect(component.docsEn).toBe(`/en/components/${component.slug}/`)
@@ -451,4 +451,18 @@ test('calendar docs page exposes the APG grid and has no axe violations', async 
       targets: violation.nodes.map((node) => node.target),
     })),
   ).toEqual([])
+})
+
+
+test('date-picker docs page exposes segments and calendar and has no axe violations', async ({ page }) => {
+  await page.goto('/components/date-picker/')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('DatePicker')
+  const example = page.getByTestId('example-date-picker-basic')
+  await expect(example.locator('.xui-date-picker-segment').first()).toBeVisible()
+  await example.getByTestId('date-picker-trigger').click()
+  await expect(example.getByRole('grid')).toBeVisible()
+  const results = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+    .analyze()
+  expect(results.violations.map((violation) => violation.id)).toEqual([])
 })

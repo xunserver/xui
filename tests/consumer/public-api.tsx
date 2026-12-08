@@ -660,3 +660,6 @@ export const localeProvider = <LocaleSubpathProvider locale="en">Locale</LocaleS
 
 import { Calendar as CalendarSubpath } from '@xui/react/calendar'
 export const calendarSubpath = <CalendarSubpath.Root today="2026-03-05" />
+
+import { DatePicker as DatePickerSubpath } from '@xui/react/date-picker'
+export const datePickerSubpath = <DatePickerSubpath.Root today="2026-03-05" />

@@ -916,6 +916,82 @@
         ]
       }
     },
+    "DatePickerClearProps": {
+      "keys": [],
+      "optional": [],
+      "unions": {},
+      "extends": [
+        "ButtonHTMLAttributes"
+      ]
+    },
+    "DatePickerContentProps": {
+      "keys": [],
+      "optional": [],
+      "unions": {}
+    },
+    "DatePickerInputProps": {
+      "keys": [],
+      "optional": [],
+      "unions": {}
+    },
+    "DatePickerRootProps": {
+      "keys": [
+        "children",
+        "defaultInputValue",
+        "defaultOpen",
+        "defaultValue",
+        "disabled",
+        "form",
+        "inputValue",
+        "invalid",
+        "isDateDisabled",
+        "max",
+        "min",
+        "name",
+        "onInputValueChange",
+        "onInvalidChange",
+        "onOpenChange",
+        "onValueChange",
+        "open",
+        "readOnly",
+        "required",
+        "today",
+        "value"
+      ],
+      "optional": [
+        "children",
+        "defaultInputValue",
+        "defaultOpen",
+        "defaultValue",
+        "disabled",
+        "form",
+        "inputValue",
+        "invalid",
+        "isDateDisabled",
+        "max",
+        "min",
+        "name",
+        "onInputValueChange",
+        "onInvalidChange",
+        "onOpenChange",
+        "onValueChange",
+        "open",
+        "readOnly",
+        "required",
+        "today",
+        "value"
+      ],
+      "unions": {}
+    },
+    "DatePickerTriggerProps": {
+      "keys": [
+        "children"
+      ],
+      "optional": [
+        "children"
+      ],
+      "unions": {}
+    },
     "DescriptionListDescriptionProps": {
       "keys": [],
       "optional": [],

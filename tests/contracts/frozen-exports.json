@@ -127,6 +127,8 @@
         "ContextMenuSubProps",
         "ContextMenuSubTriggerProps",
         "ContextMenuTriggerProps",
+        "DatePicker",
+        "DatePickerRootProps",
         "DescriptionList",
         "DescriptionListDescription",
         "DescriptionListDescriptionProps",
@@ -486,6 +488,19 @@
           "ContextMenuSubTriggerProps",
           "ContextMenuTrigger",
           "ContextMenuTriggerProps"
+        ],
+        "./date-picker": [
+          "DatePicker",
+          "DatePickerClear",
+          "DatePickerClearProps",
+          "DatePickerContent",
+          "DatePickerContentProps",
+          "DatePickerInput",
+          "DatePickerInputProps",
+          "DatePickerRoot",
+          "DatePickerRootProps",
+          "DatePickerTrigger",
+          "DatePickerTriggerProps"
         ],
         "./description-list": [
           "DescriptionList",

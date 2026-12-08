@@ -5,6 +5,7 @@ import {
   Alert,
   Avatar,
   Calendar,
+  DatePicker,
   Badge,
   Breadcrumb,
   Button,
@@ -24,6 +25,7 @@ import {
 } from '@xui/react'
 
 const COMPONENTS = [
+  'date-picker',
   'calendar',
   'locale',
   'alert',
@@ -297,8 +299,29 @@ function CalendarSection({ state }: { state: string }) {
   )
 }
 
+
+function DatePickerSection({ state }: { state: string }) {
+  return (
+    <section aria-label="date picker gallery" data-testid="p7-date-picker">
+      <DatePicker.Root
+        today="2026-03-05"
+        defaultValue={state === 'empty' ? undefined : '2026-03-05'}
+        defaultOpen={state === 'open'}
+        disabled={state === 'disabled'}
+      >
+        <DatePicker.Input />
+        <DatePicker.Trigger />
+        <DatePicker.Content />
+        <DatePicker.Clear />
+      </DatePicker.Root>
+    </section>
+  )
+}
+
 function renderSection(query: ProbeQuery): ReactNode {
   switch (query.component) {
+    case 'date-picker':
+      return <DatePickerSection state={query.state} />
     case 'calendar':
       return <CalendarSection state={query.state} />
     case 'locale':

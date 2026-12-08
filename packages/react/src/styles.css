@@ -2516,3 +2516,72 @@
     cursor: not-allowed;
   }
 }
+
+
+@layer xui.components {
+  .xui-date-picker {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--xui-space-1);
+    color: var(--xui-foreground);
+  }
+
+  .xui-date-picker-field {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    min-height: var(--xui-control-height-md);
+    padding: 0 var(--xui-space-2);
+    border: 1px solid var(--xui-border);
+    border-radius: var(--xui-radius-control);
+    background-color: var(--xui-surface-sunken);
+  }
+
+  .xui-date-picker-field:focus-within {
+    outline: 2px solid var(--xui-focus-ring);
+    outline-offset: 2px;
+  }
+
+  .xui-date-picker[data-invalid] .xui-date-picker-field {
+    border-color: var(--xui-danger);
+  }
+
+  .xui-date-picker[data-disabled] .xui-date-picker-field {
+    opacity: 0.55;
+  }
+
+  .xui-date-picker-segment {
+    padding: 1px 2px;
+    border-radius: var(--xui-radius-xs);
+    outline: none;
+  }
+
+  .xui-date-picker-segment:focus,
+  .xui-date-picker-segment[data-focused] {
+    background-color: var(--xui-primary);
+    color: var(--xui-primary-foreground);
+  }
+
+  .xui-date-picker-trigger,
+  .xui-date-picker-clear {
+    min-height: var(--xui-control-height-md);
+    padding: 0 var(--xui-space-2);
+    border: 1px solid var(--xui-border);
+    border-radius: var(--xui-radius-control);
+    background-color: var(--xui-surface);
+    color: var(--xui-foreground);
+    cursor: pointer;
+  }
+
+  .xui-date-picker-trigger:focus-visible,
+  .xui-date-picker-clear:focus-visible {
+    outline: 2px solid var(--xui-focus-ring);
+    outline-offset: 2px;
+  }
+
+  .xui-date-picker-content {
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+}

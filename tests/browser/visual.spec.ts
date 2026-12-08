@@ -471,6 +471,7 @@ test('captures the Phase 6 state matrix', async ({ page }, testInfo) => {
 })
 
 const PHASE7_COMPONENTS = [
+  { key: 'date-picker', densityApplies: true, extraStates: ['open', 'empty', 'disabled'] },
   { key: 'calendar', densityApplies: true, extraStates: ['today', 'focus-visible', 'disabled', 'minmax'] },
   { key: 'locale', densityApplies: true, extraStates: [] as string[] },
   { key: 'alert', densityApplies: false, extraStates: ['info'] },
