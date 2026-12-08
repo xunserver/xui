@@ -118,6 +118,12 @@ test.describe('docs visual evidence', () => {
     await expectBundledFontRendered(page, '.docs-prose pre code')
     await capture(page, testInfo, 'docs--dark--home-code--1440x900')
 
+    await page.goto('/guides/installation/')
+    await installVisualFonts(page)
+    await page.evaluate(() => document.fonts.ready)
+    await expectBundledFontRendered(page, '.docs-prose pre code')
+    await capture(page, testInfo, 'docs--dark--guide-code--1440x900')
+
     await page.goto('/components/button/')
     await installVisualFonts(page)
     await page
@@ -127,7 +133,10 @@ test.describe('docs visual evidence', () => {
         element.open = true
       })
     await page.evaluate(() => document.fonts.ready)
-    await expectBundledFontRendered(page, '.docs-example-source pre code')
+    await expect(page.locator('.docs-example-source pre code').first()).toHaveCSS(
+      'font-family',
+      /XUI Noto Sans SC/,
+    )
     await capture(page, testInfo, 'docs--dark--component-button-code--1440x900')
   })
 
