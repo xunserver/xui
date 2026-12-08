@@ -9,7 +9,12 @@ export function DateSegment({ segment }: { segment: EngineDateSegment }) {
   const ref = useRef<HTMLSpanElement>(null)
   const { segmentProps } = EngineUseDateSegment(segment, fieldState, ref)
   return (
-    <span {...segmentProps} ref={ref} className="xui-date-picker-segment">
+    <span
+      {...segmentProps}
+      ref={ref}
+      className="xui-date-picker-segment"
+      data-segment-type={segment.type}
+    >
       {segment.text}
     </span>
   )

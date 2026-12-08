@@ -106,7 +106,10 @@ interface DateDisplay {
 // a commit: typing 2026 one key at a time must not emit 0002, 0020, or 0202.
 const YEAR_PATTERN = /^\d{4}$/
 
-function readDateDisplay(segments: readonly EngineDateSegment[]): DateDisplay {
+function readDateDisplay(
+  segments: readonly EngineDateSegment[],
+  allowShortYear = false,
+): DateDisplay {
   const year = segments.find((segment) => segment.type === 'year')
   const month = segments.find((segment) => segment.type === 'month')
   const day = segments.find((segment) => segment.type === 'day')
@@ -128,7 +131,8 @@ function readDateDisplay(segments: readonly EngineDateSegment[]): DateDisplay {
   }
   const monthText = String(monthNumber).padStart(2, '0')
   const dayText = String(dayNumber).padStart(2, '0')
-  if (!YEAR_PATTERN.test(year.text)) {
+  const shortYear = allowShortYear && /^\d{1,4}$/.test(year.text)
+  if (!YEAR_PATTERN.test(year.text) && !shortYear) {
     return {
       complete: true,
       key: `invalid:${year.text}-${monthText}-${dayText}`,
@@ -136,7 +140,10 @@ function readDateDisplay(segments: readonly EngineDateSegment[]): DateDisplay {
       date: null,
     }
   }
-  const key = `${year.text}-${monthText}-${dayText}`
+  const yearText = YEAR_PATTERN.test(year.text)
+    ? year.text
+    : year.text.padStart(4, '0')
+  const key = `${yearText}-${monthText}-${dayText}`
   return { complete: true, key, candidate: key, date: parseXuiDate(key) }
 }
 
@@ -167,6 +174,24 @@ function classifyDateInput(
   const parsed = parseXuiDate(value)
   if (parsed === null) return 'invalid'
   return isAllowedDate(parsed, min, max, isDateDisabled) ? 'valid' : 'invalid'
+}
+
+const SEGMENT_ORDER = ['month', 'day', 'year'] as const
+
+function isSequentialSegment(
+  previous: string,
+  next: string,
+  segments: readonly EngineDateSegment[],
+  counts: Record<string, number>,
+): boolean {
+  const editable = segments.filter((segment) =>
+    (SEGMENT_ORDER as readonly string[]).includes(segment.type),
+  )
+  const previousIndex = editable.findIndex((segment) => segment.type === previous)
+  const nextIndex = editable.findIndex((segment) => segment.type === next)
+  if (previousIndex < 0 || nextIndex !== previousIndex + 1) return false
+  const requiredLength = previous === 'year' ? 4 : 2
+  return (counts[previous] ?? 0) >= requiredLength
 }
 
 export function DatePickerRoot({
@@ -210,6 +235,12 @@ export function DatePickerRoot({
   const fieldRef = useRef<HTMLDivElement>(null)
   const restoreTargetRef = useRef<XuiDate | null>(initialValueRef.current ?? null)
   const streamDigitsRef = useRef('')
+  const streamRejectedRef = useRef(false)
+  const streamResolvingRef = useRef(false)
+  const streamPendingRef = useRef<XuiDate | null>(null)
+  const shortYearTargetRef = useRef<XuiDate | null>(null)
+  const streamSegmentCountsRef = useRef<Record<string, number>>({})
+  const lastStreamSegmentRef = useRef<string | null>(null)
   const [streamDate, setStreamDate] = useState<XuiDate | null>(null)
   const resolvedOpen = open ?? internalOpen
   const setOpen = (next: boolean) => {
@@ -261,7 +292,13 @@ export function DatePickerRoot({
       }
     },
   })
-  const display = readDateDisplay(fieldState.segments)
+  const shortYearTarget = shortYearTargetRef.current
+  const engineValueKey =
+    fieldState.value === null ? null : formatEngineDate(fieldState.value)
+  const display = readDateDisplay(
+    fieldState.segments,
+    shortYearTarget !== null && shortYearTarget === engineValueKey,
+  )
   const displayStatus: DateInputStatus = display.complete
     ? display.candidate === null
       ? 'invalid'
@@ -278,6 +315,7 @@ export function DatePickerRoot({
     if (value === lastSyncedValueRef.current) return
     lastSyncedValueRef.current = value
     restoreTargetRef.current = value
+    shortYearTargetRef.current = value
     setInternalInvalid(false)
     externalSyncRef.current = true
     fieldState.setValue(value === null ? null : EngineParseDate(value))
@@ -287,6 +325,13 @@ export function DatePickerRoot({
     const key = display.key
     const previous = displayKeyRef.current
     displayKeyRef.current = key
+    const streamLength = streamDigitsRef.current.length
+    if (streamResolvingRef.current || streamRejectedRef.current || streamLength >= 5) {
+      // Hold emissions once a stream could still reach eight digits; shorter
+      // component edits keep the normal per-segment behavior.
+      if (streamLength >= 5 && displayAllowed) streamPendingRef.current = display.date
+      return
+    }
     const skip = skipDisplayKeyRef.current
     if (skip !== undefined) {
       skipDisplayKeyRef.current = undefined
@@ -309,25 +354,77 @@ export function DatePickerRoot({
     if (value !== undefined && display.date === value) return
     onValueChange?.(display.date)
   }, [display.key, display.date, displayAllowed, value, onValueChange])
-  const resetStream = () => {
+  const resetStream = (commitPending = false) => {
+    const pending = streamPendingRef.current
+    const rejected = streamRejectedRef.current
+    const hadStream = streamDigitsRef.current !== ''
     streamDigitsRef.current = ''
+    streamRejectedRef.current = false
+    streamResolvingRef.current = false
+    streamPendingRef.current = null
+    streamSegmentCountsRef.current = {}
+    lastStreamSegmentRef.current = null
+    if (!commitPending || !hadStream || rejected || pending === null) return
+    if (pending === restoreTargetRef.current) return
+    setInternalInvalid(false)
+    restoreTargetRef.current = pending
+    onValueChange?.(pending)
   }
-  const recordDigit = (digit: string) => {
+  const recordDigit = (digit: string, segmentType: string | null) => {
+    shortYearTargetRef.current = null
+    const startingNew = streamDigitsRef.current === ''
+    if (startingNew) {
+      streamRejectedRef.current = false
+      streamPendingRef.current = null
+      streamSegmentCountsRef.current = {}
+      lastStreamSegmentRef.current = null
+    }
+    if (segmentType !== null) {
+      const previous = lastStreamSegmentRef.current
+      if (previous !== null && previous !== segmentType) {
+        const auto = isSequentialSegment(
+          previous,
+          segmentType,
+          fieldState.segments,
+          streamSegmentCountsRef.current,
+        )
+        if (!auto) resetStream(true)
+      }
+      const continuing = lastStreamSegmentRef.current === segmentType && !startingNew
+      streamSegmentCountsRef.current[segmentType] =
+        (continuing ? (streamSegmentCountsRef.current[segmentType] ?? 0) : 0) + 1
+      lastStreamSegmentRef.current = segmentType
+    }
     const digits = `${streamDigitsRef.current}${digit}`
     if (digits.length < 8) {
       streamDigitsRef.current = digits
       return
     }
-    resetStream()
-    // A continuous eight-digit stream is canonical MMDDYYYY regardless of
-    // which segment had focus when the user started typing.
-    const candidate = `${digits.slice(4, 8)}-${digits.slice(0, 2)}-${digits.slice(2, 4)}`
-    if (classifyDateInput(candidate, min, max, isDateDisabled) === 'valid') {
-      setStreamDate(candidate as XuiDate)
+    streamDigitsRef.current = ''
+    streamPendingRef.current = null
+    streamSegmentCountsRef.current = {}
+    lastStreamSegmentRef.current = null
+    // A continuous eight-digit stream ignores the starting segment: try
+    // MMDDYYYY first, then YYYYMMDD, and reject only when both are invalid.
+    const candidates = [
+      `${digits.slice(4, 8)}-${digits.slice(0, 2)}-${digits.slice(2, 4)}`,
+      `${digits.slice(0, 4)}-${digits.slice(4, 6)}-${digits.slice(6, 8)}`,
+    ]
+    const chosen = candidates.find(
+      (candidate) => classifyDateInput(candidate, min, max, isDateDisabled) === 'valid',
+    )
+    if (chosen === undefined) {
+      streamRejectedRef.current = true
+      setInternalInvalid(true)
+      return
     }
+    streamRejectedRef.current = false
+    streamResolvingRef.current = true
+    setStreamDate(chosen as XuiDate)
   }
   const commitPastedText = (text: string): 'unknown' | 'handled' => {
     resetStream()
+    streamRejectedRef.current = false
     const next = text.trim()
     const status = classifyDateInput(next, min, max, isDateDisabled)
     if (status === 'unknown') return 'unknown'
@@ -337,6 +434,7 @@ export function DatePickerRoot({
     }
     setInternalInvalid(false)
     restoreTargetRef.current = next as XuiDate
+    shortYearTargetRef.current = next as XuiDate
     fieldState.setValue(EngineParseDate(next))
     return 'handled'
   }
@@ -345,12 +443,17 @@ export function DatePickerRoot({
     setStreamDate(null)
     setInternalInvalid(false)
     restoreTargetRef.current = streamDate
+    shortYearTargetRef.current = streamDate
+    skipDisplayKeyRef.current = streamDate
     fieldState.setValue(EngineParseDate(streamDate))
-  }, [fieldState, streamDate])
+    streamResolvingRef.current = false
+    if (value !== streamDate) onValueChange?.(streamDate)
+  }, [fieldState, onValueChange, streamDate, value])
   const restoreCommitted = () => {
     setInternalInvalid(false)
     resetStream()
     const target = restoreTargetRef.current
+    shortYearTargetRef.current = target
     skipDisplayKeyRef.current = target
     fieldState.setValue(target === null ? null : EngineParseDate(target))
   }
@@ -391,6 +494,7 @@ export function DatePickerRoot({
     name,
     form,
     restoreTargetRef,
+    shortYearTargetRef,
     field,
     open: resolvedOpen,
     displayValue: display.date,
@@ -466,12 +570,15 @@ export function DatePickerInput({
   const streamHandlerRef = useRef<(event: Event) => void>(() => {})
   streamHandlerRef.current = (event) => {
     const input = event as InputEvent
+    const target = input.target instanceof HTMLElement ? input.target : null
+    const segmentType = target?.getAttribute('data-segment-type') ?? null
     if (
       input.inputType === 'insertText' &&
       typeof input.data === 'string' &&
-      /^\d$/.test(input.data)
+      /^\d$/.test(input.data) &&
+      segmentType !== null
     ) {
-      recordDigit(input.data)
+      recordDigit(input.data, segmentType)
     } else {
       resetStream()
     }
@@ -509,7 +616,7 @@ export function DatePickerInput({
       className={['xui-date-picker-field', className].filter(Boolean).join(' ')}
       data-testid={testId}
       aria-invalid={invalid ? true : undefined}
-      onPointerDownCapture={() => resetStream()}
+      onPointerDownCapture={() => resetStream(true)}
       onPaste={(event) => {
         if (disabled || readOnly) return
         const text = event.clipboardData?.getData('text/plain').trim() ?? ''
@@ -533,7 +640,7 @@ export function DatePickerInput({
         engineOnBlur?.(event)
         blurInvalidRef.current = false
         if (!fieldRef.current?.contains(event.relatedTarget as Node | null)) {
-          resetStream()
+          resetStream(true)
         }
       }}
     >
@@ -585,6 +692,7 @@ export function DatePickerContent({
     dismissRef,
     restoreFocusOnCloseRef,
     restoreTargetRef,
+    shortYearTargetRef,
     resetStream,
   } = useDatePickerContext()
   useEffect(() => {
@@ -627,6 +735,7 @@ export function DatePickerContent({
           if (next === null) return
           restoreTargetRef.current = next
           restoreFocusOnCloseRef.current = true
+          shortYearTargetRef.current = next
           resetStream()
           fieldState.setValue(EngineParseDate(next))
           setOpen(false)

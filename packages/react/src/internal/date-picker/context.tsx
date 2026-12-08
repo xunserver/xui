@@ -34,15 +34,17 @@ export interface DatePickerContextValue {
   displayAllowed: boolean
   /** True when the component rejected the last committed input. */
   commitRejected: boolean
+  /** Expected date for a programmatic short-year display (year < 1000). */
+  shortYearTargetRef: { current: XuiDate | null }
   dismissRef: { current: ((reason: PopoverDismissReason) => void) | undefined }
   restoreFocusOnCloseRef: { current: boolean }
   /** Restore the last committed date to the display without emitting onValueChange. */
   restoreCommitted: () => void
   blurInvalidRef: { current: boolean }
   /** Feed one typed digit into the continuous MMDDYYYY stream tracker. */
-  recordDigit: (digit: string) => void
-  /** Drop the current continuous typing stream. */
-  resetStream: () => void
+  recordDigit: (digit: string, segmentType: string | null) => void
+  /** Drop the current continuous typing stream; optionally commit its pending valid value. */
+  resetStream: (commitPending?: boolean) => void
   /** Shared paste validation; returns unknown when the text is not a date shape. */
   commitPastedText: (text: string) => 'unknown' | 'handled'
 }

@@ -488,3 +488,35 @@ test('date-picker docs page exposes segments and calendar and has no axe violati
     .analyze()
   expect(results.violations.map((violation) => violation.id)).toEqual([])
 })
+
+test('date-picker continuous keyboard entry from month, day, and year', async ({ page }) => {
+  await page.goto('/components/date-picker/')
+  const example = page.getByTestId('example-date-picker-basic')
+  const value = page.getByTestId('example-date-picker-value')
+  const segments = example.getByRole('spinbutton')
+
+  for (const [index, digits] of [
+    [0, '03212026'],
+    [1, '03212026'],
+    [2, '20260321'],
+  ] as const) {
+    await example.getByTestId('date-picker-clear').click()
+    await segments.nth(index).click()
+    await page.keyboard.type(digits)
+    await expect(value).toHaveText('2026-03-21')
+    await expect(segments).toHaveText(['3', '21', '2026'])
+  }
+})
+
+test('date-picker advances focus between segments as they fill', async ({ page }) => {
+  await page.goto('/components/date-picker/')
+  const example = page.getByTestId('example-date-picker-basic')
+  const segments = example.getByRole('spinbutton')
+
+  await example.getByTestId('date-picker-clear').click()
+  await segments.nth(0).click()
+  await page.keyboard.type('03')
+  await expect(segments.nth(1)).toBeFocused()
+  await page.keyboard.type('21')
+  await expect(segments.nth(2)).toBeFocused()
+})
