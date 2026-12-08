@@ -24,6 +24,7 @@ export default function Page() {
       <VisuallyHidden>Server-rendered screen reader text</VisuallyHidden>
       <Button data-testid="server-button">Server button</Button>
       <LocaleProvider locale="de-DE">
+        <span data-testid="locale-server-child">Server locale child</span>
         <Button data-testid="locale-server-button">Locale server button</Button>
       </LocaleProvider>
       <AlertDialog.Root>

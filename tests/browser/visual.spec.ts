@@ -472,6 +472,10 @@ test('captures the Phase 7 grid and state sweep', async ({ page }, testInfo) => 
   if (project === 'vite-react') {
     for (const component of PHASE7_COMPONENTS) {
       await openProbe(page, component.key, 'trading-dark', 'compact', 'default')
+      if (component.key === 'locale') {
+        await expect(page.getByTestId('p7-locale')).toContainText('de-DE')
+        await expect(page.getByTestId('p7-locale')).toContainText('en')
+      }
       await capture(
         page,
         testInfo,
@@ -485,6 +489,10 @@ test('captures the Phase 7 grid and state sweep', async ({ page }, testInfo) => 
   if (fixture !== undefined) {
     for (const component of PHASE7_COMPONENTS) {
       await openProbe(page, component.key, fixture.theme, fixture.density, 'default')
+      if (component.key === 'locale') {
+        await expect(page.getByTestId('p7-locale')).toContainText('de-DE')
+        await expect(page.getByTestId('p7-locale')).toContainText('en')
+      }
       await capture(
         page,
         testInfo,
@@ -502,6 +510,10 @@ test('captures the Phase 7 grid and state sweep', async ({ page }, testInfo) => 
     for (const theme of themes) {
       for (const density of densities) {
         await openProbe(page, component.key, theme, density, matrixState)
+        if (component.key === 'locale') {
+          await expect(page.getByTestId('p7-locale')).toContainText('de-DE')
+          await expect(page.getByTestId('p7-locale')).toContainText('en')
+        }
         await capture(
           page,
           testInfo,

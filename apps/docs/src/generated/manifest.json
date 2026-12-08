@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceHash": "sha256:f83587de3c6b3380dec77432522ccc0f9a517a2f2ca52470e03d4fe15a7eaa4b",
+  "sourceHash": "sha256:3cdd5d615321c98dda5554ffc7810811a5a75f388fa6771656e4cb613b0522fd",
   "generatedBy": "scripts/docs/build.mjs",
   "releaseStage": "pre-1.0",
   "core": {
@@ -10617,7 +10617,7 @@
         "@xui/react/locale"
       ],
       "stability": "stable",
-      "since": "1.1.0",
+      "since": "1.0.0",
       "summary": "Provides a BCP 47 locale tag to XUI components without adding document direction.",
       "parts": [
         {
@@ -10692,7 +10692,7 @@
       ],
       "a11yNotes": [
         "LocaleProvider adds no DOM wrapper and does not change the document lang or direction.",
-        "Date and number formatting components read the nearest provider; the default locale is en."
+        "Future date and number formatting components will read the nearest provider; the default locale is en."
       ],
       "examples": [
         {

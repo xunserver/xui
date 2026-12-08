@@ -21,7 +21,7 @@ export function HomePage() {
       <h1>Components that describe themselves</h1>
       <section className="docs-status" data-testid="site-status" aria-label="Current status">
         <div><span>Version</span><strong>{__SITE_VERSION__}</strong></div>
-        <div><span>Components</span><strong>{manifest.components.length} (45 Core + DataGrid beta)</strong></div>
+        <div><span>Components</span><strong>{coreComponentCount()} Core + DataGrid beta</strong></div>
         <div><span>DataGrid</span><strong>{manifest.dataGrid.version} beta</strong></div>
         <div><span>Last updated</span><strong>{__SITE_BUILD_TIME__.slice(0, 10)}</strong></div>
       </section>

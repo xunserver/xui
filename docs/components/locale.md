@@ -5,7 +5,7 @@ category: "utility"
 package: "@xui/react"
 importPath: "@xui/react/locale"
 stability: "stable"
-since: "1.1.0"
+since: "1.0.0"
 summary: "Provides a BCP 47 locale tag to XUI components without adding document direction."
 parts:
   - name: "LocaleProvider"
@@ -21,7 +21,7 @@ a11y:
     - "LocaleProvider adds no focusable element and does not change keyboard order."
   notes:
     - "LocaleProvider adds no DOM wrapper and does not change the document lang or direction."
-    - "Date and number formatting components read the nearest provider; the default locale is en."
+    - "Future date and number formatting components will read the nearest provider; the default locale is en."
 theming:
   classes: []
   dataAttributes: []

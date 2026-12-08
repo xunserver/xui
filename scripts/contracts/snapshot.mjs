@@ -385,7 +385,9 @@ function behaviorContract() {
     const lock =
       component.slug === 'data-grid'
         ? 'tests/browser/data-grid.spec.ts'
-        : ['dialog', 'alert-dialog', 'dropdown-menu', 'context-menu', 'select', 'combobox', 'tabs', 'resizable'].includes(component.slug)
+        : component.slug === 'locale'
+          ? 'tests/components/locale.test.tsx'
+          : ['dialog', 'alert-dialog', 'dropdown-menu', 'context-menu', 'select', 'combobox', 'tabs', 'resizable'].includes(component.slug)
           ? 'tests/browser/phase-8-a11y.spec.ts'
           : 'tests/browser/visual.spec.ts'
     return `| ${component.name} | ${defaults} | ${keyboard.replace(/\|/g, '\\|')} | ${lock}, tests/architecture/phase-11-contract.test.ts |`
