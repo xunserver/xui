@@ -183,7 +183,7 @@ export interface CalendarRootProps {
 ```
 
 ## 无障碍
-The grid follows the APG date grid pattern: one roving tab stop, arrow/Home/End/Page keys, Enter/Space selection, `aria-selected`, `aria-current="date"`, and disabled availability. Month changes use a polite heading.
+网格遵循 APG 日期网格模式：单一漫游 Tab 停靠点，方向键与 Home/End/Page 键移动，Enter/Space 选择，暴露 `aria-selected`、`aria-current="date"` 和禁用状态。月份切换使用礼貌播报的标题。
 
 **键盘**
 
@@ -197,7 +197,7 @@ The grid follows the APG date grid pattern: one roving tab stop, arrow/Home/End/
 - 网格使用 role=grid、gridcell、aria-selected、aria-current="date" 和 aria-disabled。
 
 ## 主题定制
-Calendar uses the existing surface, border, primary, muted, focus-ring, and control-height roles; no new semantic token is introduced.
+Calendar 复用现有的 surface、border、primary、muted、focus-ring 和 control-height 语义角色；不引入新的语义令牌。
 
 **类名**
 
@@ -240,6 +240,6 @@ export default function CalendarBasic() {
 ```
 
 ## 相关组件
-Field owns label, description, error, invalid, disabled, and required semantics.
+Field 负责 label、description、error、invalid、disabled 和 required 语义。
 
 - [表单域](./field.md) — 组合标签、控件、描述和错误信息，并共享 id 与 ARIA 属性。

@@ -76,11 +76,11 @@ Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/loca
 
 ## Accessibility
 
-The provider adds no focusable element, landmark, or live region. W1 does not add a direction/RTL surface; that remains a recorded gap.
+LocaleProvider 不添加可聚焦元素、地标或实时区域。W1 不增加方向与 RTL 支持；这仍是已记录的缺口。
 
 ## Theming
 
-LocaleProvider has no classes, data attributes, or CSS variables.
+LocaleProvider 没有类名、数据属性或 CSS 变量。
 
 ## Examples
 
@@ -88,4 +88,4 @@ LocaleProvider has no classes, data attributes, or CSS variables.
 
 ## Related
 
-Field owns label, description, error, invalid, disabled, and required semantics.
+Field 负责 label、description、error、invalid、disabled 和 required 语义。

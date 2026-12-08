@@ -90,7 +90,7 @@ export interface LocaleProviderProps {
 ```
 
 ## 无障碍
-The provider adds no focusable element, landmark, or live region. W1 does not add a direction/RTL surface; that remains a recorded gap.
+LocaleProvider 不添加可聚焦元素、地标或实时区域。W1 不增加方向与 RTL 支持；这仍是已记录的缺口。
 
 **键盘**
 
@@ -101,7 +101,7 @@ The provider adds no focusable element, landmark, or live region. W1 does not ad
 - LocaleProvider 不修改文档语言；整页语言仍由 html lang 决定。
 
 ## 主题定制
-LocaleProvider has no classes, data attributes, or CSS variables.
+LocaleProvider 没有类名、数据属性或 CSS 变量。
 
 **类名**
 
@@ -143,6 +143,6 @@ export default function LocaleBasic() {
 ```
 
 ## 相关组件
-Field owns label, description, error, invalid, disabled, and required semantics.
+Field 负责 label、description、error、invalid、disabled 和 required 语义。
 
 - [表单域](./field.md) — 组合标签、控件、描述和错误信息，并共享 id 与 ARIA 属性。

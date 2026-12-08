@@ -111,11 +111,11 @@ Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/cale
 
 ## Accessibility
 
-The grid follows the APG date grid pattern: one roving tab stop, arrow/Home/End/Page keys, Enter/Space selection, `aria-selected`, `aria-current="date"`, and disabled availability. Month changes use a polite heading.
+网格遵循 APG 日期网格模式：单一漫游 Tab 停靠点，方向键与 Home/End/Page 键移动，Enter/Space 选择，暴露 `aria-selected`、`aria-current="date"` 和禁用状态。月份切换使用礼貌播报的标题。
 
 ## Theming
 
-Calendar uses the existing surface, border, primary, muted, focus-ring, and control-height roles; no new semantic token is introduced.
+Calendar 复用现有的 surface、border、primary、muted、focus-ring 和 control-height 语义角色；不引入新的语义令牌。
 
 ## Examples
 
@@ -123,4 +123,4 @@ Calendar uses the existing surface, border, primary, muted, focus-ring, and cont
 
 ## Related
 
-Field owns label, description, error, invalid, disabled, and required semantics.
+Field 负责 label、description、error、invalid、disabled 和 required 语义。
