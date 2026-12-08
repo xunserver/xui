@@ -1,0 +1,467 @@
+# Phase 13 W1 — Date and Collection Inputs Implementation Plan
+
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+
+**Goal:** Add the accepted W1 catalog — `Calendar`, `DatePicker`, `TimePicker`, `MultiSelect`, `TagInput` — plus `Combobox.allowCustomValue` and `MultiSelect.onCreate`, without changing the frozen Core contract. `VirtualizedCombobox` ships as a docs recipe, not a public component.
+
+**Architecture:** Five new public subpaths under `@xui/react`, each a compound namespace with the existing controlled/uncontrolled, Field, portal, and density conventions. Dates are civil `YYYY-MM-DD` strings and times are `HH:mm` strings; no `Date`, timestamp, or date-library type crosses the public boundary. Calendar/DatePicker use a mature calendar/date-field engine behind `internal/engine/adapter.ts`; TimePicker is native-first; MultiSelect extends the Ariakit collection path used by Combobox; TagInput is a native input plus an XUI-owned token list. The existing Combobox remains the only freeform surface (`allowCustomValue`); no `Creatable` or `Freeform` component is added.
+
+**Tech Stack:** React 19.2, TypeScript 5.9 strict (`exactOptionalPropertyTypes`), NodeNext, Vitest 3.2.4 + jsdom, Playwright 1.55, Vite 7.1.12, Ariakit (existing Combobox/collection dependency), native `<input type="time">`, and the approved calendar engine (decision below). No new runtime dependency may ship before the dependency/bundle decision is recorded.
+
+**Spec:** `docs/adr/COMP-002-date-and-free-input-value-contract.md` (Accepted), `docs/adr/DATA-001-datagrid-editing-and-clipboard.md` (Accepted, compatibility only for W1), `docs/roadmap/2026-12-07-phase-13-catalog-expansion.md` W1, `docs/architecture.md` §§13–14, 18.4, 21, 24–28, 43, 54–55, 59, 61, 63–64; ADRs `PRIM-001`–`003`, `COMP-001`, `GRID-001`, `ENG-001`.
+
+## Global Constraints
+
+- No public API change outside the W1 additive surfaces. Existing `Combobox`, `Select`, `Field`, `Popover`, and DataGrid behavior must not change when the new features are unused.
+- No `Date`, timestamp, `CalendarDate`, `ZonedDateTime`, Dayjs/date-fns/Temporal type, engine option object, parser, or calendar instance in public props, callbacks, exported types, declaration closure, docs fragments, examples, or `components.json`.
+- Values are civil strings. `XuiDate = \`${number}-${number}-${number}\`` (canonical `YYYY-MM-DD`), `XuiTime = \`${number}:${number}\`` (canonical 24-hour `HH:mm`). Runtime utilities validate canonical zero-padded values and real calendar days; public values are never normalized silently.
+- `value` and `inputValue` stay separate for every combobox-like part. `onValueChange` fires only on a valid commit. Invalid input never writes `value`.
+- Duplicates are never emitted by `MultiSelect` or `TagInput`; exact string equality is the default. Applications normalize before passing values if they need case-insensitive identity.
+- Async creation is application-owned. `onCreate` returns `XuiOption | Promise<XuiOption>`; a rejected promise never writes `value`, keeps the pending text, and leaves the chip/tag in `data-pending` until the application retries or clears.
+- `VirtualizedCombobox` is an application-side recipe in W1. It uses the existing `Combobox` contract and a bounded DOM window; no Core virtualization dependency.
+- Every new part is server-safe. Stateful leaves are client components; compound namespaces remain importable from a Server Component. No module-top `window`, `document`, `navigator`, `Intl.DateTimeFormat`, or `Date` reads.
+- New visual evidence covers trading-dark, trading-light, company × compact, default, comfortable (3 × 3) for every applicable state. Evidence must be unique per component/theme/density/state and must carry computed-style assertions for selected/today/disabled/invalid/creating states.
+- Contract freeze is not optional: new subpaths, props, unions, classes, data attributes, tokens, behavior rows, and visual baselines enter the same generated snapshots as the 1.0 catalog. `packages/react/package.json` exports, consumer typecheck, RSC fixture, and packed-artifact gate must all see the new surfaces.
+- Do not modify `docs/architecture.md`. Decisions that change the ADR go back to the architecture Bot before code.
+- Do not touch mutable git config. Commit with `git -c user.name='xunserver' -c user.email='16137311+xunserver@users.noreply.github.com' commit ...`.
+- Do not disable, skip, or `--no-verify` a gate.
+
+## Decisions Required Before Code
+
+These are listed here so the architecture Bot/owner can close them in the ADR without blocking the docs-only PR:
+
+| # | Decision | Recommendation | Why it matters |
+| --- | --- | --- | --- |
+| D1 | Locale exposure | Make `LocaleProvider`/`useLocale` public (new `@xui/react/locale` subpath) and let date/collection components read it; do not add a per-component `locale` prop. | COMP-002 says “existing locale context”, but the current provider is internal-only. Date formatting/parsing and two-locale tests need a public path. |
+| D2 | Calendar engine | React Aria calendar/date-field primitives (`@react-aria/calendar`, `@react-aria/datepicker`, `@react-stately/calendar`, `@internationalized/date`) behind the adapter. DayPicker is the fallback only if the measured integration/bundle cost is lower. | APG grid, RTL, locale, disabled dates, segmented parsing. Adding packages to `@xui/react` needs a recorded dependency/bundle decision. |
+| D3 | DatePicker input shape | React Aria segmented date field for W1; the public `DatePicker.Input` renders segments, not a free-form text parser. | Hand-written parsing would violate ARCH-009 and make locale/IME behavior inconsistent. |
+| D4 | Invalid-input observation | Internal invalid display (`aria-invalid`, `data-invalid`) plus an optional `onInvalidChange?: (invalid: boolean) => void`; do not change `Field.invalid` ownership. | COMP-002 requires the component to expose invalid input, but `Field` owns the public invalid state. Applications need a way to react without a second source of truth. |
+| D5 | MultiSelect overflow | Chips wrap within the trigger; a `summary` density mode is deferred until narrow-panel evidence. | Roadmap asks to validate overflow but does not choose wrap vs summary. |
+| D6 | TagInput typing separators | Commit on Enter; paste splits on newline/comma/tab; a typed comma is **not** a commit by default. `separators` may opt in later. | Keeps tags containing commas possible and avoids surprising commits while typing. |
+| D7 | `XuiOption` shape | `{ id: string; label: string; disabled?: boolean; keywords?: readonly string[] }`. `onCreate` returns the same shape; `id` is the committed value. | Freeform/creatable need one plain object with no engine identity. |
+| D8 | ASYNC pending timing | `data-pending` starts when the promise is returned, ends on resolve/reject; input stays editable but a second create is blocked until settle. | Prevents duplicate submissions and makes failure/retry deterministic. |
+
+## Public Surface
+
+### New subpaths and root exports
+
+```ts
+// packages/react/package.json exports (additive)
+"./calendar"     -> ./dist/calendar/index.{js,d.ts}
+"./date-picker"  -> ./dist/date-picker/index.{js,d.ts}
+"./time-picker"  -> ./dist/time-picker/index.{js,d.ts}
+"./multi-select" -> ./dist/multi-select/index.{js,d.ts}
+"./tag-input"    -> ./dist/tag-input/index.{js,d.ts}
+
+// root barrel
+export { Calendar } from './calendar/index.js'
+export { DatePicker } from './date-picker/index.js'
+export { TimePicker } from './time-picker/index.js'
+export { MultiSelect } from './multi-select/index.js'
+export { TagInput } from './tag-input/index.js'
+export type { XuiDate, XuiTime, XuiOption } from './shared/date-types.js'
+```
+
+`XuiDate`, `XuiTime`, and `XuiOption` are exported from the root barrel and from each relevant subpath only if the subpath owns the type; the root barrel is authoritative. They are plain types/objects, not engine types.
+
+### Shared public types
+
+```ts
+export type XuiDate = `${number}-${number}-${number}`   // canonical YYYY-MM-DD
+export type XuiTime = `${number}:${number}`             // canonical 24h HH:mm
+
+export interface XuiOption {
+  id: string
+  label: string
+  disabled?: boolean | undefined
+  keywords?: readonly string[] | undefined
+}
+```
+
+Runtime rules (internal utilities, public tests):
+- `isXuiDate` accepts only `/^\d{4}-\d{2}-\d{2}$/`, `Date.UTC` round-trip equality, and proleptic Gregorian validity (leap years included).
+- `isXuiTime` accepts only `/^\d{2}:\d{2}$/`, `00–23:00–59`.
+- `formatXuiDate`/`parseXuiDate` never use local time-zone conversion. Internal math uses UTC noon or civil arithmetic so DST never changes a day.
+- `today` is computed once on mount from the local calendar date (`getFullYear`, `getMonth`, `getDate`) only when `today` is not supplied. SSR tests always pass `today`.
+
+### Calendar
+
+```ts
+export interface CalendarRootProps {
+  value?: XuiDate | null | undefined
+  defaultValue?: XuiDate | null | undefined
+  onValueChange?: ((value: XuiDate | null) => void) | undefined
+  month?: XuiDate | undefined              // first day of a month
+  defaultMonth?: XuiDate | undefined
+  onMonthChange?: ((month: XuiDate) => void) | undefined
+  min?: XuiDate | undefined
+  max?: XuiDate | undefined
+  isDateDisabled?: ((date: XuiDate) => boolean) | undefined
+  today?: XuiDate | undefined
+  disabled?: boolean | undefined
+  readOnly?: boolean | undefined
+  required?: boolean | undefined
+  children?: ReactNode
+}
+
+export const Calendar = {
+  Root: CalendarRoot,
+  Header: CalendarHeader,
+  Title: CalendarTitle,
+  PrevButton: CalendarPrevButton,
+  NextButton: CalendarNextButton,
+  Grid: CalendarGrid,
+  Weekday: CalendarWeekday,
+  Day: CalendarDay,
+}
+```
+
+- `Calendar.Day` is rendered by the consumer inside `Calendar.Grid` or auto-generated? **W1 decision:** `Calendar.Grid` generates weekday headers and day cells from the month; `Calendar.Day` is an optional render override for a day cell (`date: XuiDate`, `selected`, `today`, `outsideMonth`, `disabled`). The default grid must work with no child components.
+- DOM: `Calendar.Root` is `role="group"` with `aria-label` from `Title`/`aria-label`; `Grid` is `role="grid"`; header row `role="row"` with `columnheader` weekdays; each day cell `role="gridcell"` with roving `tabIndex=0` on the focused day and `tabIndex=-1` on the rest. A day cell's accessible name is the locale-formatted full date; `aria-selected`, `aria-disabled`, `aria-current="date"` for today.
+- Data: `data-today`, `data-outside-month`, `data-selected`, `data-disabled`; root `data-disabled`, `data-readonly`.
+- Keyboard: Arrow keys move one day; Home/End move to week start/end (locale week start); PageUp/PageDown move one month; Shift+PageUp/PageDown move one year (if D5 engine supports it; otherwise document as deferred); Enter/Space select; Escape does not clear selection and returns focus to the trigger when composed in DatePicker.
+- Month boundaries: outside-month cells are rendered with `data-outside-month` and selectable only when within `min`/`max` and not disabled; the grid never mutates the month just by moving focus unless the focus crosses the boundary, which navigates one month.
+- `readOnly` keeps focus/selection visible but prevents commits; `disabled` removes all cells from the tab sequence.
+
+### DatePicker
+
+```ts
+export interface DatePickerRootProps {
+  value?: XuiDate | null | undefined
+  defaultValue?: XuiDate | null | undefined
+  onValueChange?: ((value: XuiDate | null) => void) | undefined
+  inputValue?: string | undefined
+  defaultInputValue?: string | undefined
+  onInputValueChange?: ((value: string) => void) | undefined
+  open?: boolean | undefined
+  defaultOpen?: boolean | undefined
+  onOpenChange?: ((open: boolean) => void) | undefined
+  min?: XuiDate | undefined
+  max?: XuiDate | undefined
+  isDateDisabled?: ((date: XuiDate) => boolean) | undefined
+  today?: XuiDate | undefined
+  name?: string | undefined
+  form?: string | undefined
+  disabled?: boolean | undefined
+  readOnly?: boolean | undefined
+  required?: boolean | undefined
+  invalid?: boolean | undefined
+  onInvalidChange?: ((invalid: boolean) => void) | undefined
+  children?: ReactNode
+}
+
+export const DatePicker = {
+  Root: DatePickerRoot,
+  Input: DatePickerInput,
+  Trigger: DatePickerTrigger,
+  Content: DatePickerContent,
+  Clear: DatePickerClear,
+}
+```
+
+- `DatePicker.Content` renders the calendar surface internally (using Calendar parts and the root value/month state). It accepts the unified floating props from COMP-001: `side`, `align`, `distance`, `alignmentOffset`, `keepInView`, `viewportPadding`, `onDismiss`.
+- `DatePicker.Input` is the segmented date field (D3). `inputValue` is the formatted/editable text channel; it never becomes a `Date` object. `DatePicker.Trigger` is a button with `aria-haspopup="dialog"`, `aria-expanded`.
+- Commit timing: typing emits `onInputValueChange` only; Enter/blur parses the complete field and commits a valid `XuiDate`; partial/invalid input keeps the text, sets internal invalid, emits `onInvalidChange(true)` (D4), and never calls `onValueChange`. Escape reverts text to the last committed value. Clear sets `value=null` and `inputValue=''`.
+- Selecting a calendar day writes the same value and updates the text; the popup closes and focus returns to the input/trigger.
+- Native form: one hidden input with `name`/`form` carrying the canonical string or empty string.
+- DatePicker root uses `Field` context for label/description/error, `aria-invalid`, `aria-describedby`, `required`, `disabled`; no duplicate visible label.
+
+### TimePicker
+
+```ts
+export interface TimePickerRootProps {
+  value?: XuiTime | null | undefined
+  defaultValue?: XuiTime | null | undefined
+  onValueChange?: ((value: XuiTime | null) => void) | undefined
+  inputValue?: string | undefined
+  defaultInputValue?: string | undefined
+  onInputValueChange?: ((value: string) => void) | undefined
+  min?: XuiTime | undefined
+  max?: XuiTime | undefined
+  step?: number | undefined                 // seconds, default 60
+  name?: string | undefined
+  form?: string | undefined
+  disabled?: boolean | undefined
+  readOnly?: boolean | undefined
+  required?: boolean | undefined
+  invalid?: boolean | undefined
+  onInvalidChange?: ((invalid: boolean) => void) | undefined
+}
+```
+
+- Parts: `TimePicker.Root`, `TimePicker.Input` (native `<input type="time">`), `TimePicker.Clear`. Native-first per ARCH-008; no popup.
+- Value is always 24-hour `HH:mm`; the browser may display 12-hour according to locale. `step` is forwarded to the native input; canonical value still minutes in W1 (seconds in `step` are accepted only if the engine can represent them; otherwise reject with invalid—open question if the owner wants seconds).
+- Invalid/incomplete native values do not commit; blur/Enter validates canonical format and min/max. Clear sets null.
+- Form: one hidden input or the native input itself carries `name`; choose one and test FormData exactly once.
+
+### MultiSelect
+
+```ts
+export interface MultiSelectRootProps {
+  value?: readonly string[] | undefined
+  defaultValue?: readonly string[] | undefined
+  onValueChange?: ((value: string[]) => void) | undefined
+  inputValue?: string | undefined
+  defaultInputValue?: string | undefined
+  onInputValueChange?: ((value: string) => void) | undefined
+  open?: boolean | undefined
+  defaultOpen?: boolean | undefined
+  onOpenChange?: ((open: boolean) => void) | undefined
+  onCreate?: ((input: string) => XuiOption | Promise<XuiOption>) | undefined
+  disabled?: boolean | undefined
+  readOnly?: boolean | undefined
+  required?: boolean | undefined
+  invalid?: boolean | undefined
+  name?: string | undefined
+  form?: string | undefined
+  children?: ReactNode
+}
+
+export const MultiSelect = {
+  Root: MultiSelectRoot,
+  Trigger: MultiSelectTrigger,
+  Input: MultiSelectInput,
+  Value: MultiSelectValue,
+  Content: MultiSelectContent,
+  Item: MultiSelectItem,
+  Chip: MultiSelectChip,
+  ChipRemove: MultiSelectChipRemove,
+  Empty: MultiSelectEmpty,
+  Clear: MultiSelectClear,
+}
+```
+
+- `value` is ordered ids; `inputValue` is the search text. `MultiSelect.Value` renders selected chips by default; `Chip`/`ChipRemove` are optional render overrides. `ChipRemove` has an accessible name `Remove <label>`.
+- `Trigger` contains the input and chips, `aria-haspopup="listbox"`, `aria-expanded`; `Content` is a listbox with option `aria-selected`; Arrow keys move the active option, Enter/Space toggles, Backspace at empty input removes the last chip, Escape closes and returns focus, outside press closes.
+- Duplicate values never append; selecting an already-selected value selects/focuses it (or toggles off only when the application opts into removable selection; W1 default toggles on click? **Decision:** clicking a selected item removes it, matching MultiSelect conventions; document in tests).
+- `onCreate` is invoked only for a non-empty trimmed input with no exact matching option. During pending: input remains, `data-loading` on the pending chip/option, subsequent creates blocked. On resolve: append option.id if not duplicate, clear input, close or keep open per app; on reject: no value write, keep text, `data-invalid` on the create row and `onInvalidChange(true)`; retry allowed.
+- Form: one hidden input per selected value with the same `name`, so `FormData.getAll(name)` returns ids in order; `required` fails when empty (native form validation via one hidden input or Field).
+- Empty state uses `MultiSelect.Empty`; `data-empty` on content.
+
+### TagInput
+
+```ts
+export interface TagInputRootProps {
+  value?: readonly string[] | undefined
+  defaultValue?: readonly string[] | undefined
+  onValueChange?: ((value: string[]) => void) | undefined
+  inputValue?: string | undefined
+  defaultInputValue?: string | undefined
+  onInputValueChange?: ((value: string) => void) | undefined
+  separators?: readonly string[] | undefined   // paste separators, default ['\n', ',', '\t']
+  maxTags?: number | undefined
+  allowDuplicates?: boolean | undefined         // default false
+  disabled?: boolean | undefined
+  readOnly?: boolean | undefined
+  required?: boolean | undefined
+  invalid?: boolean | undefined
+  name?: string | undefined
+  form?: string | undefined
+}
+
+export const TagInput = {
+  Root: TagInputRoot,
+  Input: TagInputInput,
+  Tag: TagInputTag,
+  TagRemove: TagInputTagRemove,
+  Clear: TagInputClear,
+}
+```
+
+- Commit on Enter for the trimmed pending text; empty text is ignored. Backspace at the start of empty input removes the last tag. Paste splits by `separators`; each non-empty trimmed token is appended in order, duplicates skipped.
+- Duplicate exact values are skipped unless `allowDuplicates` is true; `maxTags` blocks further commits (input remains, `data-limit`).
+- IME composition: Enter during `compositionstart`/`compositionend` does not commit until composition ends.
+- Tags render in `Tag` with `TagRemove` accessible name `Remove <tag>`; root has `data-invalid`, `data-disabled`, `data-readonly`.
+- Form: repeated hidden inputs with `name` in value order; `required` empty behavior matches MultiSelect.
+
+### Combobox freeform
+
+Add only:
+
+```ts
+export interface ComboboxRootProps {
+  // existing props unchanged
+  allowCustomValue?: boolean | undefined   // default false
+}
+```
+
+- When `false`, unmatched text never writes `value` (current behavior).
+- When `true`, Enter with no matching option commits `inputValue.trim()` as `value` (raw text, not an option id) and emits `onValueChange(raw)`. Empty trimmed text is ignored. Escape/clear resets both `value` and `inputValue`; blur behavior is **D9 open decision** (recommend: blur commits only if the app opted into freeform and the text differs; tests must pin the chosen behavior).
+- A custom value is never inserted into the option list; `aria-activedescendant` stays absent when no option is active. The hidden form value is the committed raw text.
+- `allowCustomValue` is additive/minor and must not change the existing Combobox default path.
+
+## Engine and Adapter Boundaries
+
+| Component | Engine | Adapter responsibility | Rejected alternative |
+| --- | --- | --- | --- |
+| Calendar | React Aria calendar/date primitives (D2) or DayPicker fallback | convert `XuiDate` ↔ internal calendar date; month grid; keyboard/focus; disabled predicate; locale week start | hand-written date grid (ARCH-009) |
+| DatePicker | React Aria date field + calendar composition | segmented field ↔ inputValue/value; parse/commit timing; min/max; focus return | free-form text parser; date library types |
+| TimePicker | Native `<input type="time">` | canonical 24h conversion; min/max/step validation; form value | React Aria TimeField unless native cannot meet 12/24/locale (D2 revisit) |
+| MultiSelect/Creatable | Existing Ariakit collection path | multi-value selection, chips, typeahead, async create state | new engine; TanStack |
+| TagInput | Native input + XUI token list | tokenization, dedupe, paste, IME, focus | Ariakit collection engine |
+| Freeform | Existing Ariakit Combobox | raw-value policy on top of the existing channel | separate component |
+| VirtualizedCombobox | Application recipe | none in Core; docs use TanStack Virtual app-side | Core virtualization dependency without evidence |
+
+Adapter rule: no engine type appears in `.d.ts` closure. The adapter may export internal-only types but the public modules must not re-export them. `@internationalized/date` and `@react-aria/*` types are erased by mapping to `XuiDate`/`XuiTime` before crossing the boundary.
+
+Dependency/bundle gate:
+- Record the added dependency names, versions, licenses, and gzip size of each new subpath in the PR.
+- `@xui/react` root import must not eagerly load date engine modules; only `@xui/react/calendar` and `/date-picker` may. A test imports the root and asserts no date-engine module is evaluated (bundle analyzer or declaration/import graph test).
+- If the measured cost exceeds the agreed budget, fall back to DayPicker or defer D2 to an ADR before code.
+
+## State, DOM, and Accessibility Contract
+
+Common:
+- `open`/`defaultOpen`/`onOpenChange` for popup components; `value`/`defaultValue`/`onValueChange`; `inputValue`/`defaultInputValue`/`onInputValueChange` where text exists.
+- `disabled`, `readOnly`, `required`, `invalid` (where applicable) use Field context defaults; root sets `data-disabled`, `data-readonly`, `data-invalid`, `aria-disabled`, `aria-invalid`, `aria-required`.
+- IDs: generate deterministic `useId`-based ids; label/description/error wiring via Field context; no duplicate ids in SSR/hydration.
+- Live announcements: month change and async create success/failure use a polite `aria-live` region owned by the component; failure also exposes text through `Field.Error`/application, not only a color.
+- Focus: popup opens move focus per APG (combobox keeps input focus; calendar grid moves to selected/today; closing returns focus to trigger/input). Disabled controls are removed from tab order.
+- RTL: direction from `data-xui-direction`/locale? Existing DirectionProvider? Use existing direction context if present; at minimum ArrowLeft/Right are direction-aware, grid mirrors, and popup alignment flips. Test RTL if the direction primitive exists; otherwise record as a W1 gap.
+
+Keyboard tables:
+
+| Surface | Keys |
+| --- | --- |
+| Calendar grid | Arrows ±1 day/±1 week; Home/End week; PageUp/PageDown month; Shift+PageUp/PageDown year (if supported); Enter/Space select; Escape return focus (in DatePicker) |
+| DatePicker input | Arrow keys move segments; Up/Down change segment; Enter commits; Escape reverts and closes; Alt+ArrowDown opens calendar (if engine supports); Tab moves to trigger/clear |
+| TimePicker | Native time input keyboard; Enter/blur commit; Escape reverts; Up/Down per browser |
+| MultiSelect | ArrowDown/Up active option; Enter/Space toggle; Home/End first/last; Backspace remove last chip at empty input; Escape close; Tab leaves; typeahead filters |
+| TagInput | Enter commit; Backspace remove last at start; ArrowLeft/Right move caret; paste splits; Escape clears input only (not tags) |
+| Combobox freeform | Existing combobox keys; Enter commits matching option or raw text when allowed; Escape clears open state and reverts text/value per decision |
+
+## Implementation Tasks
+
+### Task 0 — Ratify D1–D9 and dependency budget
+
+- [ ] Send D1–D9 to the architecture Bot; record answers in the plan/ADR before code.
+- [ ] Record the chosen calendar/date-field package versions, licenses, and expected bundle delta.
+- [ ] Add a changeset draft for `@xui/react` minor; no version edit.
+
+### Task 1 — Civil date/time primitives (internal + public types)
+
+Files: `packages/react/src/internal/date/civil.ts`, `packages/react/src/shared/date-types.ts`, tests `tests/components/civil-date.test.ts`.
+
+- [ ] Test first: valid/invalid `XuiDate`/`XuiTime`, leap day, month ends, year bounds, canonical formatting, no local timezone shift, `today` injection, `Date.UTC` round trip.
+- [ ] Implement `isXuiDate`, `isXuiTime`, `parseXuiDate`, `formatXuiDate`, `addDays`, `startOfWeek`, `endOfWeek`, `startOfMonth`, `addMonths`, `compareXuiDate`; internal only except public aliases.
+- [ ] Export `XuiDate`, `XuiTime`, `XuiOption` from the root and document them in fragments.
+- [ ] Run `pnpm vitest run tests/components/civil-date.test.ts`; commit `feat(date): add civil date and time primitives`.
+
+### Task 2 — Calendar
+
+Files: `packages/react/src/internal/calendar/*`, `packages/react/src/calendar/calendar.tsx`, `calendar/index.ts`, engine adapter entry; tests `tests/components/calendar.test.tsx`.
+
+- [ ] Write failing tests for controlled/uncontrolled value/month, today, min/max, disabled predicate, outside-month, month navigation, locale week start, leap day, SSR (`today`), readOnly/disabled, form hidden value, and ARIA roles/names.
+- [ ] Implement `CalendarRoot` and parts; use the adapter/engine; default grid renders 6 weeks or the minimal weeks needed consistently (pin month length behavior in tests).
+- [ ] Keyboard tests: arrows, Home/End, PageUp/PageDown, Enter/Space, focus roving, focus return in composed DatePicker.
+- [ ] Add `data-*` states and class names; no engine names in DOM.
+- [ ] Run component tests; commit `feat(calendar): add an accessible civil-date calendar`.
+
+### Task 3 — DatePicker
+
+Files: `packages/react/src/internal/date-picker/*`, `packages/react/src/date-picker/*`; tests `tests/components/date-picker.test.tsx`, browser `phase-13-w1.spec.ts`.
+
+- [ ] Test typing partial/valid/invalid, Enter/blur commit, Escape revert, clear, calendar selection updating text, open/Escape/focus return, min/max/disabled, readOnly/disabled, form value, IME composition, controlled inputValue.
+- [ ] Implement root/input/trigger/content/clear using Calendar and the existing Popover/floating vocabulary.
+- [ ] Test the popup inside Dialog/Drawer (the #37/#39 modal host path) and outside a modal.
+- [ ] Commit `feat(date-picker): compose a calendar with a segmented date field`.
+
+### Task 4 — TimePicker
+
+Files: `packages/react/src/time-picker/*`; tests `tests/components/time-picker.test.tsx`.
+
+- [ ] Test native input canonical value, 12/24 display independence, min/max/step, invalid/partial, clear, form, readOnly/disabled.
+- [ ] Implement native-first parts; no popup.
+- [ ] Commit `feat(time-picker): add a native-first civil time input`.
+
+### Task 5 — Combobox `allowCustomValue`
+
+Files: `packages/react/src/combobox/combobox.tsx`, internal controls; tests `tests/components/combobox.test.tsx`, browser.
+
+- [ ] Test false default (unmatched text never commits), true raw commit, trim/empty, option match priority, Escape/clear, form value, controlled value/inputValue, async? (none), and no option-list mutation.
+- [ ] Implement additive prop; preserve the existing hidden input and ARIA.
+- [ ] Commit `feat(combobox): allow an explicit custom value`.
+
+### Task 6 — MultiSelect and `onCreate`
+
+- [ ] Test multi values, controlled/uncontrolled, duplicate selection, remove/toggle, filtering, empty, overflow/wrap, form repeated values, keyboard, focus return, readOnly/disabled, IME.
+- [ ] Test `onCreate` success (append id once), duplicate create (select existing), pending (`data-loading`, blocked second create), rejection (no value, text kept, retry), async order.
+- [ ] Implement with the Ariakit collection adapter; no separate Creatable component.
+- [ ] Commit `feat(multi-select): add multi-value selection and application-owned creation`.
+
+### Task 7 — TagInput
+
+- [ ] Test Enter commit, empty ignore, Backspace remove, paste separators, duplicates, maxTags, IME, readOnly/disabled, form repeated values, accessible remove names.
+- [ ] Implement native input + token list; no collection engine.
+- [ ] Commit `feat(tag-input): add a token input with explicit commit and paste rules`.
+
+### Task 8 — Docs, examples, and VirtualizedCombobox recipe
+
+- [ ] Add fragments `docs/components/{calendar,date-picker,time-picker,multi-select,tag-input}.md` with frontmatter, public parts, props, typeShapes (`XuiDate`, `XuiTime`, `XuiOption`, component props), a11y, theming, examples.
+- [ ] Add compiled examples: calendar basic/today/disabled/outside-month; date-picker empty/partial/invalid/open/clear; time-picker 12/24; multi-select selected/filter/create-pending/create-failed; tag-input basic/paste/dedupe; combobox custom.
+- [ ] Add `docs/components/examples/virtualized-combobox/` recipe docs (10,000 items, TanStack Virtual app-side) with a bounded-DOM browser test; no Core dependency.
+- [ ] `pnpm docs:build` and `pnpm docs:check` must be clean; update `components.json` count and llms guide.
+
+### Task 9 — Visual evidence 3 × 3
+
+- [ ] Add probes to `fixtures/vite-react`, `no-tailwind`, `company-theme`, `visual-theme`, and `next-rsc` (server-safe markup).
+- [ ] Capture states across 3 themes × 3 densities:
+  - Calendar: default, today, selected, disabled, outside-month, min/max.
+  - DatePicker: empty, partial, valid, invalid, open, clear, disabled, readOnly.
+  - TimePicker: empty, valid, invalid, 12h/24h, disabled, readOnly.
+  - MultiSelect: closed, open, selected, empty, filter, overflow, creating, failed, disabled, readOnly.
+  - TagInput: empty, tags, pending, invalid, duplicate, overflow, disabled, readOnly.
+  - Combobox freeform: open unmatched, custom committed.
+- [ ] Add computed-style assertions for selected/today/disabled/invalid/creating; run `pnpm test:visual`; record new baseline count.
+
+### Task 10 — Contract freeze, docs manifest, packaging, RSC
+
+- [ ] Add exports and root barrel entries; update `packages/react/package.json` exports and consumer/packed subpath lists.
+- [ ] Run `pnpm docs:build`, `pnpm contracts:update`; update `tests/contracts/frozen-{exports,props,css,tokens,visual}.json` and `frozen-behavior.md`; add `tests/architecture/phase-13-w1-contract.test.ts` assertions for new subpaths/value types/no engine names.
+- [ ] Update Phase 11 contract tests’ expected counts (Core 45→50, manifest 46→51, react subpaths 45→50) and release consumer imports.
+- [ ] Add Next RSC probe for each namespace: server render static parts; hydrate interactive parts; no page errors; assert no browser globals at module top.
+- [ ] `pnpm verify`, `pnpm verify:release`; packed consumer imports all five subpaths and typechecks; report bundle delta.
+
+### Task 11 — Final gates
+
+- [ ] `pnpm verify`, `pnpm test:browser`, `pnpm test:visual`, `pnpm bench:data-grid:check`, `pnpm verify:release`.
+- [ ] Axe: 0 violations for every new component in dark/light/company, open and closed states, including inside Dialog/Drawer; RTL/reduced-motion/forced-colors where feasible.
+- [ ] Update changeset/PR with public API, dependency, bundle, visual baseline count, and any D-decisions left open.
+
+## Test Inventory
+
+| Area | Test file | Required cases |
+| --- | --- | --- |
+| Civil math | `tests/components/civil-date.test.ts` | leap day, month ends, canonical, timezone, today injection |
+| Calendar | `tests/components/calendar.test.tsx` | controlled/uncontrolled, min/max, disabled, outside-month, locale, keyboard, SSR |
+| DatePicker | `tests/components/date-picker.test.tsx` | partial/valid/invalid, commit timings, clear, popup focus, modal nesting, form |
+| TimePicker | `tests/components/time-picker.test.tsx` | 12/24 display, canonical value, min/max/step, invalid, form |
+| Combobox custom | `tests/components/combobox.test.tsx` | default false, raw commit, trim/empty, option priority, clear/escape |
+| MultiSelect | `tests/components/multi-select.test.tsx` | values, duplicates, remove, filter, overflow, form, create success/pending/fail/retry |
+| TagInput | `tests/components/tag-input.test.tsx` | separators, paste, dedupe, max, IME, remove names, form |
+| Browser interactions | `tests/browser/phase-13-w1.spec.ts` | APG keyboard, focus return, modal nesting, async create, axe scans |
+| Contract | `tests/architecture/phase-13-w1-contract.test.ts` | subpaths, types, no engine names, counts |
+| Public props | `tests/consumer/public-props.tsx` | exact keys, rejects `Date`/timestamp/library/engine props |
+| RSC | `tests/browser/next-rsc.spec.ts` / fixture | server import/SSR/hydration |
+| Visual | `tests/browser/visual.spec.ts` | 3 × 3 matrix + computed-style assertions |
+| Packaging | `tests/package-artifact/*`, `pnpm verify:release` | subpaths, declarations, SSR, no engine leakage |
+
+## Gates and Definition of Done
+
+- Public API: five subpaths, root exports, `XuiDate`/`XuiTime`/`XuiOption`, `Combobox.allowCustomValue`, `MultiSelect.onCreate`; no other public change.
+- State vocabulary: only `open/value/inputValue/invalid/disabled/readOnly/required` and the documented callbacks; no aliases.
+- Values: civil strings; no `Date`, timestamp, or library/engine type in public declarations or docs.
+- Behavior: all Task 1–7 tests pass; invalid input never writes `value`; duplicates never emitted; async create failure/retry deterministic.
+- A11y: APG keyboard/focus/ARIA for calendar grid, date field, listbox, tags; axe 0 in all themes; screen-reader key paths recorded.
+- Visual: 3 × 3 theme/density evidence for every required state; all unique; computed styles asserted.
+- Contract: `contracts:check` passes with new snapshots; `components.json`/`llms.txt` regenerated; all subpaths in consumer and packed artifact.
+- RSC/packaging: server import/SSR/hydrate passes; public declaration closure has no engine packages; bundle delta recorded.
+- Final: `pnpm verify`, `pnpm test:browser`, `pnpm test:visual`, `pnpm bench:data-grid:check`, `pnpm verify:release` all green.
+
+## Out of Scope
+
+- Date ranges, multiple dates, recurrence, time zones, date-time combination, durations, non-Gregorian calendars.
+- Core `Creatable`, `Freeform`, or `VirtualizedCombobox` components; only capabilities/recipes.
+- Separate date/time package or engine export; DataGrid G2 features (grouping, TreeGrid, dynamic height).
+- CommandPalette, Tree, TreeSelect, Menubar, NavigationMenu, HoverCard, FileUploader, ColorPicker, Coachmark, Tour, RichTextEditor.
+- Changing frozen semantic tokens; a company-theme gap requires a DS ADR.
