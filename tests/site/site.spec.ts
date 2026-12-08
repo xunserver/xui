@@ -18,6 +18,26 @@ async function expectBasedLinks(page: import('@playwright/test').Page) {
   }
 }
 
+async function expectLocaleLinks(
+  page: import('@playwright/test').Page,
+  lang: 'zh' | 'en',
+) {
+  const hrefs = await page
+    .locator('a[href]:not(.docs-language-toggle)')
+    .evaluateAll((anchors) => anchors.map((anchor) => anchor.getAttribute('href') ?? ''))
+  const componentOrGuide = hrefs.filter((href) =>
+    /^\/xui\/(en\/)?(components|guides)\//.test(href),
+  )
+  expect(componentOrGuide.length).toBeGreaterThan(0)
+  for (const href of componentOrGuide) {
+    if (lang === 'zh') {
+      expect(href, href).not.toMatch(/^\/xui\/en\/(components|guides)\//)
+    } else {
+      expect(href, href).toMatch(/^\/xui\/en\/(components|guides)\//)
+    }
+  }
+}
+
 test('serves prerendered routes, assets, and AI artifacts under /xui/', async ({ page, request }) => {
   const response = await page.goto('./')
   expect(response?.status()).toBe(200)
@@ -83,12 +103,16 @@ test('serves prerendered routes, assets, and AI artifacts under /xui/', async ({
   }
   await page.goto('components/button/')
   await expectBasedLinks(page)
+  await expectLocaleLinks(page, 'zh')
   await page.goto('en/components/button/')
   await expectBasedLinks(page)
+  await expectLocaleLinks(page, 'en')
   await page.goto('guides/ai/')
   await expectBasedLinks(page)
+  await expectLocaleLinks(page, 'zh')
   await page.goto('en/guides/ai/')
   await expectBasedLinks(page)
+  await expectLocaleLinks(page, 'en')
 })
 
 test('the live demo loads in the site iframe and remains interactive', async ({ page }) => {

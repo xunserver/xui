@@ -40,8 +40,11 @@ function outputFile(route) {
 function inject(template, route, html, title) {
   const prefix = assetPrefix(route)
   const lang = routeLang(route)
+  const isHome = route === '/' || route === '/en/'
   let document = template
     .replace(/<html lang="[^"]*"/, `<html lang="${lang === 'zh' ? 'zh-CN' : 'en'}"`)
+    .replace(/data-xui-lang="[^"]*"/, `data-xui-lang="${lang}"`)
+    .replace(/data-xui-home="[^"]*"/, `data-xui-home="${isHome ? '1' : '0'}"`)
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(title)}</title>`)
     .replaceAll('href="./assets/', `href="./${prefix}assets/`)
     .replaceAll('src="./assets/', `src="./${prefix}assets/`)

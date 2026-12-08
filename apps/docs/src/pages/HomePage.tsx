@@ -6,14 +6,14 @@ import type { Lang } from '../router'
 
 const quickStart = `pnpm add @xui/react @xui/theme
 
-# app entry
+# 应用入口
 import '@xui/theme/trading-dark.css'
 import '@xui/react/styles.css'
 
 import { Button } from '@xui/react'
 
 export function Example() {
-  return <Button variant="primary">Save changes</Button>
+  return <Button variant="primary">保存更改</Button>
 }`
 
 export function HomePage({ lang }: { lang: Lang }) {

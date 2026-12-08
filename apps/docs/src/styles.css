@@ -2,6 +2,11 @@
   --docs-sidebar: 268px;
   --docs-header: 60px;
   --docs-radius: var(--xui-radius-surface);
+  /* The docs site is Chinese-first. Prefer platform CJK faces, then fall back
+     to the XUI token stack. The generic family comes from --xui-font-sans. */
+  --docs-font-cjk: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+    "Noto Sans CJK SC", "Source Han Sans SC", "Source Han Sans";
+  --docs-font-sans: var(--docs-font-cjk), var(--xui-font-sans);
 }
 
 * {
@@ -16,8 +21,8 @@ body {
   margin: 0;
   background: var(--xui-background);
   color: var(--xui-foreground);
-  font-family: var(--xui-font-sans);
-  font-size: 15px;
+  font-family: var(--docs-font-sans);
+  font-size: var(--xui-font-size-lg);
   line-height: var(--xui-line-height-normal);
 }
 

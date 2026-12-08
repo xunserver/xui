@@ -166,6 +166,55 @@ test.describe('docs site', () => {
     await expect(html).toHaveAttribute('data-xui-density', 'compact')
   })
 
+  test('sets html lang and data-xui-lang for every locale', async ({ page }) => {
+    for (const [route, lang, xuiLang] of [
+      ['/', 'zh-CN', 'zh'],
+      ['/components/button/', 'zh-CN', 'zh'],
+      ['/en/', 'en', 'en'],
+      ['/en/components/button/', 'en', 'en'],
+    ] as const) {
+      await page.goto(route)
+      await expect(page.locator('html'), route).toHaveAttribute('lang', lang)
+      await expect(page.locator('html'), route).toHaveAttribute('data-xui-lang', xuiLang)
+    }
+  })
+
+  test('keeps component and guide links in the current language', async ({ page }) => {
+    const localeLinks = async () =>
+      page.locator('.docs-nav a[href]').evaluateAll((anchors) =>
+        anchors
+          .map((anchor) => anchor.getAttribute('href') ?? '')
+          .filter((href) => href.includes('/components/') || href.includes('/guides/')),
+      )
+
+    await page.goto('/components/button/')
+    const chineseLinks = await localeLinks()
+    expect(chineseLinks.length).toBeGreaterThan(0)
+    for (const href of chineseLinks) {
+      expect(href, href).not.toMatch(/\/en\/(components|guides)\//)
+    }
+
+    await page.goto('/en/components/button/')
+    const englishLinks = await localeLinks()
+    expect(englishLinks.length).toBeGreaterThan(0)
+    for (const href of englishLinks) {
+      expect(href, href).toMatch(/\/en\/(components|guides)\//)
+    }
+  })
+
+  test('applies the remembered language before hydration on home', async ({ page }) => {
+    await page.addInitScript(() => {
+      window.localStorage.setItem('xui-docs-lang', 'en')
+    })
+    await page.goto('/')
+    await expect(page).toHaveURL(/\/en\/$/)
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en')
+    await expect(page.locator('html')).toHaveAttribute('data-xui-lang', 'en')
+    await expect(page.getByRole('heading', { level: 1 })).toContainText(
+      'Components that describe themselves',
+    )
+  })
+
   test('switches language and remembers the choice', async ({ page }) => {
     await page.goto('/components/button/')
     const toggle = page.getByTestId('docs-language-toggle')

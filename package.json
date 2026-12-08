@@ -24,6 +24,7 @@
     "docs:dev": "pnpm --filter @xui/docs dev",
     "docs:preview": "pnpm --filter @xui/docs preview",
     "docs:visual:evidence": "playwright test tests/browser/docs-visual.spec.ts --project=docs",
+    "fonts:install": "node scripts/fonts/install.mjs",
     "changeset": "changeset",
     "terminal:build": "pnpm --filter @xui/example-trading-terminal build",
     "terminal:preview": "pnpm --filter @xui/example-trading-terminal preview",
