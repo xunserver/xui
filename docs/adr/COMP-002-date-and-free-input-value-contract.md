@@ -306,6 +306,25 @@ optional and defaults to `false`.
 8. **No engine leakage:** public declaration closure and public prop keys contain
    no engine package, engine type, parser, or calendar instance.
 
+## Erratum (2026-12-08): DatePicker segmented input
+
+This errata clarifies the accepted contract; it does not change the public value
+contract (`XDate` / `YYYY-MM-DD`, `inputValue` separation, invalid never writes
+`value`).
+
+`DatePicker.Input` uses the behavior engine's native per-segment field:
+
+- typing fills the focused segment and auto-advances in **locale order**;
+- paste accepts a complete ISO `YYYY-MM-DD`;
+- the calendar popup and segment navigation remain available;
+- there is **no** XUI digit-stream parser, no 8-digit MMDDYYYY/YYYYMMDD
+  reordering, no short-year heuristic, and no year-first continuous entry in an
+  M/D/Y locale. Those are documented unsupported input orders, not bugs.
+
+The emitted value must always equal the date parsed from the visible segments in
+locale order; a partial display never emits. See the Phase 13 W1 spec's
+"DatePicker keyboard input contract" and "DatePicker input test matrix".
+
 ## Enforcement
 
 - `tests/architecture/phase-13-w1-contract.test.ts` checks subpaths, public
