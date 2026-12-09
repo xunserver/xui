@@ -309,8 +309,8 @@ optional and defaults to `false`.
 ## Erratum (2026-12-08): DatePicker segmented input
 
 This errata clarifies the accepted contract; it does not change the public value
-contract (`XDate` / `YYYY-MM-DD`, `inputValue` separation, invalid never writes
-`value`).
+contract (`XDate` / `YYYY-MM-DD`, the `inputValue` separation for text-channel
+components, invalid never writes `value`).
 
 `DatePicker.Input` uses the behavior engine's native per-segment field:
 
@@ -321,22 +321,49 @@ contract (`XDate` / `YYYY-MM-DD`, `inputValue` separation, invalid never writes
   reordering, no short-year heuristic, and no year-first continuous entry in an
   M/D/Y locale. Those are documented unsupported input orders, not bugs.
 
-Commit timing is explicit and deterministic; there is no timer or settle window:
-
-- a commit happens only on Enter, blur that leaves the field, a non-digit
-  segment change (ArrowUp/ArrowDown/PageUp/PageDown/Home/End), calendar
-  selection, paste of a complete ISO date, or Clear;
-- typing digits never commits, and a complete display does not commit merely
-  because the user stopped typing;
-- every commit re-reads the current visible segments; the emitted value must
-  equal the date parsed from those segments in locale order, with no fallback;
-- after Backspace, the committed `value` is preserved: no `onValueChange`, the
-  hidden form input is empty, the field is invalid, and `onInvalidChange`
-  reports once. A later Enter, arrow key, or blur commits the visible segments.
-
 The emitted value must always equal the date parsed from the visible segments in
 locale order; a partial display never emits. See the Phase 13 W1 spec's
 "DatePicker keyboard input contract" and "DatePicker input test matrix".
+
+## Erratum (2026-12-09): DatePicker commits only on an end-of-input signal
+
+Ratified by the owner on 2026-12-09. PR #46's review and acceptance found that a
+time-based commit — a settle delay that emits the display once it looks complete —
+commits an intermediate visible date during slow typing and rewrites a committed
+value after Backspace. The rule below replaces every implication that a complete
+display commits by itself.
+
+`DatePicker` keeps text and value separate, but the segments **are** the text: it has
+no `inputValue` / `defaultInputValue` / `onInputValueChange` channel. The "typing
+emits `onInputValueChange` only" line in §4 applies to the text-input components
+(Combobox freeform, TimePicker, TagInput), not to the segmented DatePicker.
+
+1. The visible segments are the only source of truth. A complete, allowed display
+   (`min`/`max`/`isDateDisabled` satisfied) is a **candidate**; it never commits by
+   itself.
+2. `onValueChange` fires only on an explicit end-of-input signal:
+   - Enter with a complete, valid display;
+   - focus leaving the whole field with a complete, valid display;
+   - paste of a complete ISO date;
+   - selecting a calendar day;
+   - clear (`null`), and an external controlled `value` change.
+3. **No timer, debounce, or settle delay decides a commit**, and a segment filling
+   never emits. Typing speed cannot change the sequence of emitted values.
+4. A partial or invalid display never writes `value` and never emits. It keeps the
+   typed text, reports internal invalid (`onInvalidChange`), and leaves the hidden
+   form input at the last committed value.
+5. Editing a committed date (Backspace/Delete/arrows/typing) does not emit and does
+   not change `value`. The display may differ from `value` and reports invalid until
+   a new complete, valid display is committed. Escape restores the display to
+   `value`.
+6. The emitted date always equals the date parsed from the visible segments at emit
+   time; there is no fallback candidate.
+7. The hidden form input carries the last committed value, never an uncommitted
+   display. A typed date reaches the form because Enter or blur commits it first; an
+   unmount without blur does not flush.
+
+Escape, clear, calendar selection, `min`/`max`, `isDateDisabled`, the `Field` contract
+and the invalid rules are unchanged.
 
 ## Enforcement
 

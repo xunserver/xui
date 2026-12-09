@@ -108,14 +108,14 @@ Escape inside the input restores the displayed value to the last committed date 
 
 ### Keyboard entry
 
-`DatePicker.Input` is a segmented field. Digits fill the focused segment and the field advances to the next segment in **locale order**, so en-US (`M/D/Y`) month `03212026` becomes `2026-03-21` (month `03`, day `21`, year `2026`), and ja-JP (`Y/M/D`) year `20260321` becomes the same date. Segment order, focus advance, arrow-key editing, and backspace are the engine's native behavior. Typing only edits the visible segments; entering digits never commits, no matter how long the user pauses.
+`DatePicker.Input` is a segmented field. Digits fill the focused segment and the field advances to the next segment in **locale order**, so en-US (`M/D/Y`) month `03212026` becomes `2026-03-21` (month `03`, day `21`, year `2026`), and ja-JP (`Y/M/D`) year `20260321` becomes the same date. Segment order, focus advance, arrow-key editing, and backspace are the engine's native behavior. A filled display is only a candidate: `onValueChange` commits on Enter, blur, a complete ISO paste, or a calendar selection, and typing speed never changes the result.
 
 Supported:
 
 - Continuous typing that starts at a segment and continues in locale order.
 - Paste of a complete ISO `YYYY-MM-DD` date (validated before it is written).
 - Calendar selection, segment navigation with pointer or ArrowLeft/ArrowRight, and `Tab`.
-- Explicit commit signals: Enter, blur that leaves the field, a non-digit segment change with ArrowUp/ArrowDown/PageUp/PageDown/Home/End, calendar selection, paste of a complete ISO date, and Clear.
+- Enter to commit a complete, valid display; blur to commit a valid display; Escape to restore the last committed value.
 
 Not supported, and never guessed:
 
@@ -128,13 +128,13 @@ For example, en-US month-first `20260321` is not a supported order. It ends part
 
 Commit rules:
 
-- Only an explicit signal commits. Digits move focus; a complete display does not commit when the user stops typing.
-- Every commit re-reads the current visible segments. `onValueChange` fires only when month, day, and year are all complete and the candidate is a real date inside `min`/`max` and not rejected by `isDateDisabled`. The emitted value always equals the date spelled by the visible segments in locale order; there is no fallback and never a value that differs from the display.
-- Partial or invalid input never writes `value`, leaves the hidden form input empty, and marks the field invalid.
+- The display is always the only source of truth. Month, day, and year must all be filled and the candidate must be a real date inside `min`/`max` and not rejected by `isDateDisabled` for it to become a candidate; a candidate never commits by itself.
+- `onValueChange` fires only on an explicit end-of-input signal: Enter, focus leaving the whole field, a complete ISO paste, a calendar-day selection, clear (`null`), and an external controlled `value` change.
+- No timer, debounce, or settle window takes part in committing, and a segment filling never emits. The emitted value always equals the date spelled by the visible segments at the moment of commit, so a wrong-order stream cannot commit an intermediate date.
+- A partial or invalid display never writes `value` and never emits; it keeps the typed text, marks the field invalid, and leaves the hidden form input at the last committed value.
+- Editing after a commit (Backspace, Delete, arrow keys, or more typing) changes only the display: it never emits and never changes `value`. While the display differs from `value` the field reports invalid, until a new complete, valid display is committed. Escape restores the display to `value`.
 - An invalid complete display keeps its typed text on blur instead of being constrained to another date.
-- Enter commits only a complete, valid display; Escape restores the last committed value; Clear sets `value` to `null`.
-- When the visible segments differ from the last committed value (including after Backspace), `value` stays unchanged, `onValueChange` is not called, the hidden form input is empty, and the field carries `data-invalid`; `onInvalidChange` reports it once. A later Enter, arrow key, or blur commits the current visible segments once.
-- Backspace is handled entirely by the engine but never rewrites the committed `value`. Removing the last digit of a two-digit segment can leave a complete visible date (for example `2026-03-02`); that date is committed only by a later explicit signal. Clearing a single-digit segment leaves partial invalid input.
+- The hidden form input carries only the last committed value, never an uncommitted display. A typed date reaches the form because Enter or blur commits it first; unmounting without blur does not commit it.
 
 ## Theming
 

@@ -34,7 +34,7 @@ These decisions were ratified by the owner on 2026-12-08. They amend COMP-002; t
 | --- | --- | --- |
 | D1 | Make `LocaleProvider`/`useLocale` public at `@xui/react/locale`; no per-component `locale` prop. | New public subpath, exports/frozen/docs manifest entry, default locale `en`, SSR-safe (no module-top `navigator`). Companion ADR: `docs/adr/COMP-003-public-locale-surface.md`. |
 | D2 | Use React Aria calendar/date-field primitives plus `@internationalized/date`, behind `internal/engine/adapter.ts`. DayPicker is the fallback only if the measured gate fails. | Dependency decision recorded with Apache-2.0 license; no engine types in public declarations; root-only consumers do not pay the date-engine cost; date subpath delta ≤ 40 KB gzip (report first if above). This is the third adapter family (Radix, Ariakit, React Aria); the adapter index names the engine per component. |
-| D3 | `DatePicker.Input` is the React Aria segmented date field; no hand-written parser. | Pure keyboard numeric entry works; pasting a complete `YYYY-MM-DD` fills the segments and commits on Enter/blur. |
+| D3 | `DatePicker.Input` is the React Aria segmented date field; no hand-written parser and no digit-stream parser. | Typing fills segments in locale order; a complete display commits only on Enter/blur/paste/calendar selection, never on segment fill or a timer. |
 | D4 | Internal `aria-invalid`/`data-invalid` plus optional `onInvalidChange(boolean)`; `Field.invalid` stays application-owned. | Parse failures surface accessibly without creating a second public invalid state. |
 | D5 | MultiSelect chips wrap within the trigger; `+N` summary is deferred. | Overflow tests use wrapping at narrow panel widths; summary is a later enhancement. |
 | D6 | TagInput commits on Enter; paste splits on newline/comma/tab; a typed comma does not commit. | Comma remains valid inside a tag until Enter/paste tokenization. |
@@ -132,9 +132,6 @@ export interface DatePickerRootProps {
   value?: XuiDate | null | undefined
   defaultValue?: XuiDate | null | undefined
   onValueChange?: ((value: XuiDate | null) => void) | undefined
-  inputValue?: string | undefined
-  defaultInputValue?: string | undefined
-  onInputValueChange?: ((value: string) => void) | undefined
   open?: boolean | undefined
   defaultOpen?: boolean | undefined
   onOpenChange?: ((open: boolean) => void) | undefined
@@ -162,7 +159,7 @@ export const DatePicker = {
 ```
 
 - `DatePicker.Content` renders the calendar surface internally (using Calendar parts and the root value/month state). It accepts the unified floating props from COMP-001: `side`, `align`, `distance`, `alignmentOffset`, `keepInView`, `viewportPadding`, `onDismiss`.
-- `DatePicker.Input` is the segmented date field (D3). The engine's segments are the editable text; there is no free-form text parser and no custom digit stream. `inputValue`, when present, is a derived formatted string, not a second editing channel. `DatePicker.Trigger` is a button with `aria-haspopup="dialog"`, `aria-expanded`.
+- `DatePicker.Input` is the segmented date field (D3). The engine's segments are the only editable text: DatePicker has **no** `inputValue` / `defaultInputValue` / `onInputValueChange` channel and no free-form text parser. Whatever the user types is the segment display; `value` is the committed date. `DatePicker.Trigger` is a button with `aria-haspopup="dialog"`, `aria-expanded`.
 
 #### DatePicker keyboard input contract
 
@@ -175,22 +172,35 @@ Supported:
 - Navigate segments with pointer, ArrowLeft/ArrowRight (direction-aware), Tab/Shift+Tab.
 - Paste a complete ISO `YYYY-MM-DD` date; validate it and set the engine value.
 - Pick a day in the calendar popup.
-- Explicit commit signals only: Enter, blur that leaves the field, a non-digit segment change (ArrowUp/ArrowDown/PageUp/PageDown/Home/End), calendar selection, paste of a complete ISO date, and Clear. Escape restores the last committed value.
-- Typing digits never commits. A complete display does not commit when the user stops typing, however long the pause.
-- Backspace never rewrites the committed `value`: while the visible segments differ from it, `value` stays, `onValueChange` is not called, the hidden form input is empty, the field is invalid, and `onInvalidChange` reports once. A later Enter, arrow key, or blur commits the current visible segments once.
+- Escape restores the display to the last committed value.
 
-Unsupported and documented in the README:
+Unsupported and documented in `docs/components/date-picker.md` (and its `docs/components/en/` mirror):
 
 - An arbitrary-start continuous 8-digit stream reordered into MMDDYYYY or YYYYMMDD.
 - MMDDYYYY/YYYYMMDD guessing when the segment order does not match the locale.
 - Short/partial years as committed values (for example `202`, `26`).
 - In an M/D/Y locale (en-US), starting at the year segment and typing `YYYYMMDD` continuously: after the year fills, there is no next segment, so the remaining digits are treated as a new year entry. Type the year, then navigate to month/day, or paste a complete ISO date.
 
-Commit rules: every commit re-reads the current visible segments. `onValueChange` fires only when all month/day/year segments are complete and the candidate is a real, allowed date (min/max/isDateDisabled). A partial or invalid display never writes `value`, leaves the hidden form input empty, and sets internal invalid. There is no fallback candidate: the emitted date must equal the date parsed from the visible segments in locale order. Selecting a calendar day writes the same value and updates the segments; the popup closes and focus returns to the input. Native form: one hidden input with `name`/`form` carrying the canonical string or empty string. DatePicker root uses `Field` context for label/description/error, `aria-invalid`, `aria-describedby`, `required`, `disabled`; no duplicate visible label.
+Commit rules (deterministic; typing speed must not change the result):
+
+1. **The visible segments are the only source of truth.** The display is a *commit candidate* when month/day/year are all filled and the candidate is a real, allowed date (`min`/`max`/`isDateDisabled`). A candidate never commits by itself.
+2. **`onValueChange` fires only on an explicit end-of-input signal**:
+   - Enter with a complete, valid display;
+   - focus leaving the whole field (blur) with a complete, valid display;
+   - paste of a complete ISO date;
+   - selecting a calendar day;
+   - clear (`value = null`), and an external controlled `value` change.
+3. **No timer, debounce, settle delay, or any other clock-based rule may decide a commit**, and a segment filling must never emit. This is why an unsupported digit order cannot produce a wrong date: no end signal, no commit.
+4. **A partial or invalid display never writes `value` and never emits.** It keeps the typed text, sets internal invalid (`onInvalidChange(true)`), and leaves the hidden form input at the last committed value.
+5. **Editing a committed date does not emit.** Backspace/Delete/arrow keys/typing change the display only; `value` keeps the last committed date, the display may temporarily differ from it, and invalid is reported until the display is complete and valid again. Escape restores the display to the committed value.
+6. **The emitted date always equals the date parsed from the visible segments at emit time**; there is no fallback candidate.
+7. **Native form:** one hidden input with `name`/`form` carries the last committed canonical string (empty when nothing is committed), never an uncommitted display. A typed date reaches the form because Enter or blur commits it first; unmounting without blur does not flush (documented).
+
+Selecting a calendar day writes the same value and updates the segments; the popup closes and focus returns to the input. DatePicker root uses `Field` context for label/description/error, `aria-invalid`, `aria-describedby`, `required`, `disabled`; no duplicate visible label.
 
 #### DatePicker input test matrix
 
-All cases use real keyboard events in a browser (`page.keyboard.type` with delay 0 and slow modes at 40ms, 300ms, and 500ms per key), not synthetic `beforeinput` dispatch. jsdom tests may use `input` events but must not substitute for the browser matrix.
+All cases use real keyboard events in a browser (`page.keyboard.type` and single `press`), not synthetic `beforeinput` dispatch. jsdom tests may use `input` events but must not substitute for the browser matrix.
 
 Dimensions:
 
@@ -198,30 +208,38 @@ Dimensions:
 controlled / uncontrolled
 start segment: month / day / year
 typing order: locale order / YYYYMMDD / DDMMYYYY
-speed: continuous / slow per key
-commit: Enter / blur / segment-step key / paste / calendar selection / Clear
+speed: continuous / 40ms / 250ms / 500ms per key
+end signal: Enter / blur / paste / calendar selection / clear
 locale: en-US (M/D/Y), ja-JP (Y/M/D), de-DE (D.M.Y)
 ```
+
+The 250ms and 500ms rows exist because a timer-based commit used to pass the 0/40ms rows and fail these; the end-signal rule must produce identical results at every speed.
 
 Required cases:
 
 | Locale | Start | Typed | Expected |
 | --- | --- | --- | --- |
-| en-US | month | `03212026` continuous, 40ms, 300ms, 500ms | segments show `2026-03-21`; no commit until Enter; then one `onValueChange`; hidden input matches |
-| en-US | month | `20260321` continuous, 40ms, 300ms, 500ms | no commit at any time and no commit after stopping; never `6032-02-02` or any other date |
-| en-US | day | `21032026` | no commit of a wrong date; document the unsupported order |
-| en-US | year | `20260321` | no wrong commit; documented unsupported year-first continuous stream |
-| ja-JP | year | `20260321` continuous and slow | `2026-03-21` after Enter or blur |
-| de-DE | day | `21032026` continuous and slow | `2026-03-21` after Enter or blur |
-| any | any | partial month/day/year | no `value`, hidden input empty, invalid per policy; Enter does not commit |
+| en-US | month | `03212026` at 0/40/250/500ms | zero `onValueChange` while typing; Enter commits `2026-03-21` exactly once; blur commits it exactly once; hidden input matches after commit |
+| en-US | month | `20260321` at 0/40/250/500ms | zero `onValueChange` at every speed; no emit on Enter/blur while the display is partial or invalid; never `6032-02-02` |
+| en-US | day | `21032026` | no emit without an end signal; no wrong date on Enter/blur |
+| en-US | year | `20260321` | no wrong commit at any speed; documented unsupported year-first continuous stream |
+| ja-JP | year | `20260321` at 0/40/250/500ms | Enter commits `2026-03-21` exactly once |
+| de-DE | day | `21032026` at 0/40/250/500ms | Enter commits `2026-03-21` exactly once |
+| any | any | partial month/day/year | no `value`, hidden input at the last committed value (empty when none), invalid per policy; Enter does not commit |
+| any | committed `2026-03-21` | Backspace / Delete in the day segment | no emit; `value` stays `2026-03-21`; display invalid; hidden input stays `2026-03-21` |
+| any | committed `2026-03-21` | ArrowUp / ArrowDown in a segment | no emit; `value` unchanged |
 | any | any | paste valid / nonexistent / min-max / disabled | valid commits; invalid never writes `value` |
-| any | committed | Backspace on the day segment | `value` stays, no `onValueChange`, hidden input empty, invalid once; later Enter/Arrow/blur commits the visible date once |
+| any | any | clear, then type and Enter | `null` then the new date, one call each |
 | controlled | any | typing while the parent value is unchanged | no reset, no focus jump; external value changes update the segments |
+| form | any | type a complete date, press Enter inside a `<form>` | FormData carries the date exactly once, on submit |
+| form | any | type a complete date, click the submit button (blur) | FormData carries the date exactly once |
 
 Invariant (must be asserted for every case):
 
-- Every `onValueChange` payload equals the date parsed from the visible month/day/year segments in locale order; if any segment is incomplete, no `onValueChange` fires.
-- No digit sequence, regardless of start segment, speed, or order, may fall back to another candidate. A property/random test runs each start segment × 0–10 random digits × continuous/40ms/300ms, asserts nothing emits while typing, then presses Enter and asserts every emit equals the visible-segment date or that an incomplete display emits nothing.
+- Without an end signal there is **zero** `onValueChange`, for every start segment, digit sequence, and speed.
+- Every emitted payload equals the date parsed from the visible month/day/year segments at emit time; an incomplete or invalid display never emits.
+- After a commit, editing without an end signal leaves `value` and the hidden input unchanged.
+- No digit sequence, regardless of start segment, speed, or order, may fall back to another candidate. A property/random test runs each start segment × 0–10 random digits × 0/40/250/500ms, asserts zero emits before an end signal, and then asserts either no emit or emitted === visible-segment date.
 - Never submit a date that differs from the visible segments.
 
 Timezone: run the matrix (or at least the en-US month-start, ja-JP year-start, and de-DE day-start cases) under `TZ=UTC`, `Asia/Shanghai`, `Europe/Berlin`, and `America/New_York`.
@@ -358,7 +376,7 @@ export interface ComboboxRootProps {
 | Component | Engine | Adapter responsibility | Rejected alternative |
 | --- | --- | --- | --- |
 | Calendar | React Aria calendar/date primitives (D2) or DayPicker fallback | convert `XuiDate` ↔ internal calendar date; month grid; keyboard/focus; disabled predicate; locale week start | hand-written date grid (ARCH-009) |
-| DatePicker | React Aria date field + calendar composition | segmented field ↔ inputValue/value; parse/commit timing; min/max; focus return | free-form text parser; date library types |
+| DatePicker | React Aria date field + calendar composition | segment display ↔ value; end-signal commit (no timer); min/max; focus return | free-form text parser; date library types |
 | TimePicker | Native `<input type="time">` | canonical 24h conversion; min/max/step validation; form value | React Aria TimeField unless native cannot meet 12/24/locale (D2 revisit) |
 | MultiSelect/Creatable | Existing Ariakit collection path | multi-value selection, chips, typeahead, async create state | new engine; TanStack |
 | TagInput | Native input + XUI token list | tokenization, dedupe, paste, IME, focus | Ariakit collection engine |
@@ -433,7 +451,7 @@ Files: `packages/react/src/internal/calendar/*`, `packages/react/src/calendar/ca
 
 Files: `packages/react/src/internal/date-picker/*`, `packages/react/src/date-picker/*`; tests `tests/components/date-picker.test.tsx`, browser `phase-13-w1.spec.ts`.
 
-- [ ] Test typing partial/valid/invalid, Enter/blur commit, Escape revert, clear, calendar selection updating text, open/Escape/focus return, min/max/disabled, readOnly/disabled, form value, IME composition, controlled inputValue.
+- [ ] Test typing partial/valid/invalid, end-signal commits only (Enter/blur/paste/calendar, no segment-fill and no timer), Escape revert, clear, calendar selection updating segments, open/Escape/focus return, min/max/disabled, readOnly/disabled, form value, IME composition, controlled value.
 - [ ] Implement root/input/trigger/content/clear using Calendar and the existing Popover/floating vocabulary.
 - [ ] Test the popup inside Dialog/Drawer (the #37/#39 modal host path) and outside a modal.
 - [ ] Commit `feat(date-picker): compose a calendar with a segmented date field`.
@@ -508,7 +526,7 @@ Files: `packages/react/src/combobox/combobox.tsx`, internal controls; tests `tes
 | Locale | `tests/components/locale.test.tsx` | default `en`, provider override, SSR/no `navigator` |
 | Civil math | `tests/components/civil-date.test.ts` | leap day, month ends, canonical, timezone, today injection |
 | Calendar | `tests/components/calendar.test.tsx` | controlled/uncontrolled, min/max, disabled, outside-month, locale, keyboard, SSR |
-| DatePicker | `tests/components/date-picker.test.tsx`, `tests/browser/date-picker-input.spec.ts` | partial/valid/invalid, commit timings, clear, popup focus, modal nesting, form; real-keyboard matrix (controlled × start segment × order × speed × commit; en-US/ja-JP/de-DE) and the visible-segment invariant |
+| DatePicker | `tests/components/date-picker.test.tsx`, `tests/browser/date-picker-input.spec.ts` | partial/valid/invalid, end-signal commits only, clear, popup focus, modal nesting, form; real-keyboard matrix (controlled × start segment × order × 0/40/250/500ms speed × end signal; en-US/ja-JP/de-DE) and the visible-segment invariant |
 | TimePicker | `tests/components/time-picker.test.tsx` | 12/24 display, canonical value, min/max/step, invalid, form |
 | Combobox custom | `tests/components/combobox.test.tsx` | default false, raw commit, trim/empty, option priority, clear/escape |
 | MultiSelect | `tests/components/multi-select.test.tsx` | values, duplicates, remove, filter, overflow, form, create success/pending/fail/retry |
