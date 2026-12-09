@@ -1,90 +1,116 @@
 ---
-name: "ContextMenu"
-nameZh: "上下文菜单"
-slug: "context-menu"
-category: "overlay"
+name: ContextMenu
+nameZh: 上下文菜单
+slug: context-menu
+category: overlay
 package: "@xui/react"
 importPath: "@xui/react/context-menu"
-stability: "stable"
-since: "1.0.0-rc.0"
-summary: "由右键或上下文菜单键在指针位置打开的菜单。"
+stability: stable
+since: 1.0.0-rc.0
+summary: 由右键或上下文菜单键在指针位置打开的菜单。
 parts:
-  - name: "ContextMenu.Root"
-    props: "ContextMenuRootProps"
-    element: "div"
-  - name: "ContextMenu.Trigger"
-    props: "ContextMenuTriggerProps"
-    element: "span"
-  - name: "ContextMenu.Content"
-    props: "ContextMenuContentProps"
-    element: "div"
-  - name: "ContextMenu.Group"
-    props: "ContextMenuGroupProps"
-    element: "div"
-  - name: "ContextMenu.Label"
-    props: "ContextMenuLabelProps"
-    element: "div"
-  - name: "ContextMenu.Item"
-    props: "ContextMenuItemProps"
-    element: "div"
-  - name: "ContextMenu.CheckboxItem"
-    props: "ContextMenuCheckboxItemProps"
-    element: "div"
-  - name: "ContextMenu.RadioGroup"
-    props: "ContextMenuRadioGroupProps"
-    element: "div"
-  - name: "ContextMenu.RadioItem"
-    props: "ContextMenuRadioItemProps"
-    element: "div"
-  - name: "ContextMenu.Separator"
-    props: "ContextMenuSeparatorProps"
-    element: "div"
-  - name: "ContextMenu.Sub"
-    props: "ContextMenuSubProps"
-    element: "div"
-  - name: "ContextMenu.SubTrigger"
-    props: "ContextMenuSubTriggerProps"
-    element: "div"
-  - name: "ContextMenu.SubContent"
-    props: "ContextMenuSubContentProps"
-    element: "div"
+  - name: ContextMenu.Root
+    props: ContextMenuRootProps
+    element: div
+  - name: ContextMenu.Trigger
+    props: ContextMenuTriggerProps
+    element: span
+  - name: ContextMenu.Content
+    props: ContextMenuContentProps
+    element: div
+  - name: ContextMenu.Group
+    props: ContextMenuGroupProps
+    element: div
+  - name: ContextMenu.Label
+    props: ContextMenuLabelProps
+    element: div
+  - name: ContextMenu.Item
+    props: ContextMenuItemProps
+    element: div
+  - name: ContextMenu.CheckboxItem
+    props: ContextMenuCheckboxItemProps
+    element: div
+  - name: ContextMenu.RadioGroup
+    props: ContextMenuRadioGroupProps
+    element: div
+  - name: ContextMenu.RadioItem
+    props: ContextMenuRadioItemProps
+    element: div
+  - name: ContextMenu.Separator
+    props: ContextMenuSeparatorProps
+    element: div
+  - name: ContextMenu.Sub
+    props: ContextMenuSubProps
+    element: div
+  - name: ContextMenu.SubTrigger
+    props: ContextMenuSubTriggerProps
+    element: div
+  - name: ContextMenu.SubContent
+    props: ContextMenuSubContentProps
+    element: div
 examples:
-  - id: "basic"
+  - id: basic
+    title: 基础用法
+    description: 在目标区域右键打开菜单，并执行一条命令。
 propDefaults: {}
 a11y:
   keyboard:
-    - "The context-menu key opens the menu; Arrow keys and Escape work as in DropdownMenu."
+    - keys: Context menu key
+      descriptionZh: 在焦点位置打开菜单。
+    - keys: Arrow keys
+      descriptionZh: 在菜单项之间移动。
+    - keys: Escape
+      descriptionZh: 关闭菜单并把焦点还给触发位置。
   notes:
-    - "ContextMenu is pointer-positioned and exposes no positioning props."
+    - 菜单使用 menu/menuitem 语义；键盘必须能到达同一组命令。
 theming:
   classes:
-    - ".xui-menu-checkbox-item"
-    - ".xui-menu-content"
-    - ".xui-menu-item"
-    - ".xui-menu-item-indicator"
-    - ".xui-menu-label"
-    - ".xui-menu-radio-item"
-    - ".xui-menu-separator"
-    - ".xui-menu-sub-content"
-    - ".xui-menu-sub-trigger"
-    - ".xui-menu-trigger"
+    - .xui-menu-checkbox-item
+    - .xui-menu-content
+    - .xui-menu-item
+    - .xui-menu-item-indicator
+    - .xui-menu-label
+    - .xui-menu-radio-item
+    - .xui-menu-separator
+    - .xui-menu-sub-content
+    - .xui-menu-sub-trigger
+    - .xui-menu-trigger
   dataAttributes: []
   cssVariables:
-    - "--menu-bg"
-    - "--menu-border"
-    - "--menu-item-highlight-bg"
+    - --menu-bg
+    - --menu-border
+    - --menu-item-highlight-bg
 related:
-  - "popover"
-  - "dialog"
-  - "tooltip"
-  - "dropdown-menu"
+  - popover
+  - dialog
+  - tooltip
+  - dropdown-menu
+contentLocale: zh-CN
+whenToUse:
+  - 需要在指针位置提供与当前对象相关的操作时使用。
+  - 需要右键或上下文菜单键打开一组命令时使用。
+  - 需要菜单项包含复选、单选或子菜单时使用。
+notes:
+  - ContextMenu 由指针位置决定位置，不暴露 side/distance 等定位属性。
+  - 菜单项不是链接；需要导航时通过 render 组合链接组件。
+  - 必须保证键盘用户也能打开菜单（上下文菜单键或应用提供的替代入口）。
+  - 需要按钮触发的菜单用 DropdownMenu；需要模态内容用 Dialog。
+keywords:
+  - 上下文菜单
+  - 右键
+  - 菜单
+propsZh:
+  open: 受控的展开状态。
+  defaultOpen: 非受控用法下的初始展开状态。
+  onOpenChange: 展开状态变化时返回下一个状态。
+  onDismiss: 请求关闭时调用。
 ---
 
-## Overview
+## 概述
+ContextMenu 在指针位置打开一组与当前对象相关的命令，支持复选、单选和子菜单。它的位置由指针决定，不暴露定位属性。
 
-ContextMenu opens at the pointer or at the focused region. It shares item behavior with DropdownMenu but has no positioning props.
-
-## Usage
+## 用法
+需要右键或上下文菜单键打开命令时使用；按钮触发的菜单用 DropdownMenu。
 
 ```tsx
 import { ContextMenu } from '@xui/react'
@@ -95,10 +121,9 @@ import { ContextMenu } from '@xui/react'
 </ContextMenu.Root>
 ```
 
-Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/context-menu`. Only components that own browser state need a client boundary.
+服务端安全（Server-safe）： 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/context-menu` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
-## Props
-
+## 属性
 ### `ContextMenu.Root`
 
 属性类型：`ContextMenuRootProps`。渲染为 `<div>`。
@@ -126,7 +151,7 @@ Server-safe: import the namespace from `@xui/react` or the part from `@xui/react
 
 | 参数 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| `onDismiss` | 通知被关闭时调用。 | `((reason: ContextMenuDismissReason) => void)` | — |
+| `onDismiss` | 请求关闭时调用。 | `((reason: ContextMenuDismissReason) => void)` | — |
 
 同时接受原生 `<div>` 属性：`id`、`className`、`style`、`role`、`onClick`、`children`。
 
@@ -268,21 +293,21 @@ Server-safe: import the namespace from `@xui/react` or the part from `@xui/react
 
 同时接受原生 `<div>` 属性：`id`、`className`、`style`、`role`、`onClick`、`children`。
 
-## Accessibility
-
-Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
+## 无障碍
+键盘与辅助技术说明由本片段 frontmatter 生成，并渲染在组件页面上。
 
 **键盘**
 
-- **The context-menu key opens the menu; Arrow keys and Escape work as in DropdownMenu.**：待补充。
+- **Context menu key**：在焦点位置打开菜单。
+- **Arrow keys**：在菜单项之间移动。
+- **Escape**：关闭菜单并把焦点还给触发位置。
 
 **语义说明**
 
-- 待补充。
+- 菜单使用 menu/menuitem 语义；键盘必须能到达同一组命令。
 
-## Theming
-
-Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
+## 主题定制
+类名、数据属性和 CSS 变量由 frontmatter 生成，并对照构建后的样式表校验。
 
 **类名**
 
@@ -307,9 +332,10 @@ _None._
 - `--menu-border`
 - `--menu-item-highlight-bg`
 
-## Examples
+## 示例
+### 基础用法
 
-### basic
+在目标区域右键打开菜单，并执行一条命令。
 
 已发布源码：[`docs/examples/context-menu/basic.tsx`](../examples/context-menu/basic.tsx)。
 
@@ -338,9 +364,8 @@ export default function ContextMenuBasic() {
 }
 ```
 
-## Related
-
-Related components are listed on the component page.
+## 相关组件
+相关组件列在组件页面上。
 
 - [对话框](./dialog.md) — 带焦点陷阱和必需标题语义的模态对话框。
 - [下拉菜单](./dropdown-menu.md) — 由按钮触发的菜单，支持复选、单选和嵌套子菜单。

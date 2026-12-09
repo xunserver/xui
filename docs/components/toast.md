@@ -22,7 +22,7 @@ examples:
 propDefaults: {}
 a11y:
   keyboard:
-    - keys: 无焦点移动
+    - keys: No focus movement
       descriptionZh: 通知内容会被播报，但焦点不会自动进入通知。
   notes:
     - 不要把必须操作的控件只放在 Toast 中；焦点不会自动进入通知。
@@ -59,9 +59,6 @@ keywords:
   - 轻提示
   - 通知
   - 消息
-  - toast
-  - notification
-  - snackbar
 propsZh:
   duration: 通知在自动消失前保持可见的时长，单位为毫秒。
   max: 同时保留的通知数量上限；超出时移除最早的通知。

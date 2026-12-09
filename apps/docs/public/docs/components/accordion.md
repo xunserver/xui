@@ -1,68 +1,95 @@
 ---
-name: "Accordion"
-nameZh: "手风琴"
-slug: "accordion"
-category: "navigation"
+name: Accordion
+nameZh: 手风琴
+slug: accordion
+category: navigation
 package: "@xui/react"
 importPath: "@xui/react/accordion"
-stability: "stable"
-since: "1.0.0-rc.0"
-summary: "可单项或多项展开的折叠列表，用于收纳同级内容。"
+stability: stable
+since: 1.0.0-rc.0
+summary: 可单项或多项展开的折叠列表，用于收纳同级内容。
 parts:
-  - name: "Accordion.Root (single)"
-    props: "AccordionSingleRootProps"
-    element: "div"
-  - name: "Accordion.Root (multiple)"
-    props: "AccordionMultipleRootProps"
-    element: "div"
-  - name: "Accordion.Item"
-    props: "AccordionItemProps"
-    element: "div"
-  - name: "Accordion.Header"
-    props: "AccordionHeaderProps"
-    element: "h3"
-  - name: "Accordion.Trigger"
-    props: "AccordionTriggerProps"
-    element: "button"
-  - name: "Accordion.Indicator"
-    props: "AccordionIndicatorProps"
-    element: "span"
-  - name: "Accordion.Content"
-    props: "AccordionContentProps"
-    element: "div"
+  - name: Accordion.Root (single)
+    props: AccordionSingleRootProps
+    element: div
+  - name: Accordion.Root (multiple)
+    props: AccordionMultipleRootProps
+    element: div
+  - name: Accordion.Item
+    props: AccordionItemProps
+    element: div
+  - name: Accordion.Header
+    props: AccordionHeaderProps
+    element: h3
+  - name: Accordion.Trigger
+    props: AccordionTriggerProps
+    element: button
+  - name: Accordion.Indicator
+    props: AccordionIndicatorProps
+    element: span
+  - name: Accordion.Content
+    props: AccordionContentProps
+    element: div
 examples:
-  - id: "basic"
-  - id: "multiple"
+  - id: basic
+    title: 基础用法
+    description: 单开手风琴：一次只展开一个面板，适合设置项或分组说明。
+  - id: multiple
+    title: 多项展开
+    description: 多开模式：允许同时展开多个面板，便于对照阅读。
 propDefaults: {}
 a11y:
   keyboard:
-    - "Enter and Space expand; Arrow keys move between headers."
+    - keys: Enter / Space
+      descriptionZh: 展开或收起当前面板。
+    - keys: Arrow keys
+      descriptionZh: 在面板标题之间移动焦点。
   notes:
-    - "selectionMode chooses single or multiple. Single mode can allow collapse."
+    - 标题按钮通过 aria-expanded 暴露展开状态；面板与标题保持关联。
 theming:
   classes:
-    - ".xui-accordion"
-    - ".xui-accordion-content"
-    - ".xui-accordion-header"
-    - ".xui-accordion-indicator"
-    - ".xui-accordion-item"
-    - ".xui-accordion-trigger"
+    - .xui-accordion
+    - .xui-accordion-content
+    - .xui-accordion-header
+    - .xui-accordion-indicator
+    - .xui-accordion-item
+    - .xui-accordion-trigger
   dataAttributes: []
   cssVariables:
-    - "--accordion-bg"
-    - "--accordion-trigger-hover-bg"
+    - --accordion-bg
+    - --accordion-trigger-hover-bg
 related:
-  - "tabs"
-  - "collapsible"
-  - "breadcrumb"
-  - "pagination"
+  - tabs
+  - collapsible
+  - breadcrumb
+  - pagination
+contentLocale: zh-CN
+whenToUse:
+  - 需要把多组同级内容收进一个区域、让用户按需展开时使用。
+  - 标题足以说明内容、用户不需要同时看到全部细节时使用。
+  - 需要在单开（一次只展开一个）和多开之间切换时使用 selectionMode。
+notes:
+  - 单开模式默认允许再次点击已展开项收起全部面板；不希望收起时设置 allowCollapse。
+  - 手风琴适合内容分组，不适合页面级导航；导航请用 Tabs 或侧边导航。
+  - 面板内容较重时考虑 keepMounted，避免每次展开都重新挂载。
+  - 与 Collapsible 的区别：Collapsible 是单个折叠区域，Accordion 管理一组互斥或独立的面板。
+keywords:
+  - 手风琴
+  - 折叠
+  - 展开
+propsZh:
+  selectionMode: 单开或多开模式；单开时一次只展开一个面板。
+  allowCollapse: 单开模式下是否允许再次点击已展开项，使所有面板收起。
+  defaultValue: 非受控用法下初始展开的面板值。
+  value: 受控展开的面板值；单开时是一个值，多开时是值数组。
+  onValueChange: 展开项变化时返回下一个值。
 ---
 
-## Overview
+## 概述
+Accordion 把一组同级内容收进可展开的面板。单开模式一次只展开一个面板，多开模式允许同时展开多个；`selectionMode` 决定模式，单开模式下 `allowCollapse` 决定是否允许全部收起。
 
-Accordion expands one or more sections. `selectionMode` is required so the value type is explicit.
-
-## Usage
+## 用法
+需要把设置项、说明或分组内容收纳起来时，用标题承载摘要，让用户按需展开。
 
 ```tsx
 import { Accordion } from '@xui/react'
@@ -75,21 +102,20 @@ import { Accordion } from '@xui/react'
 </Accordion.Root>
 ```
 
-Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/accordion`. Only components that own browser state need a client boundary.
+服务端安全（Server-safe）： 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/accordion` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
-## Props
-
+## 属性
 ### `Accordion.Root (single)`
 
 属性类型：`AccordionSingleRootProps`。渲染为 `<div>`。
 
 | 参数 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| `selectionMode` | 行选择模式：none、single 或 multiple。 | `'single'` | — |
-| `allowCollapse` | 是否允许再次点击已展开项，使所有面板都收起。 | `boolean` | — |
-| `value` | 当前值。 | `string` | — |
-| `defaultValue` | 非受控用法下的初始值。 | `string` | — |
-| `onValueChange` | 选中值变化时返回下一个值。 | `((value: string) => void)` | — |
+| `selectionMode` | 单开或多开模式；单开时一次只展开一个面板。 | `'single'` | — |
+| `allowCollapse` | 单开模式下是否允许再次点击已展开项，使所有面板收起。 | `boolean` | — |
+| `value` | 受控展开的面板值；单开时是一个值，多开时是值数组。 | `string` | — |
+| `defaultValue` | 非受控用法下初始展开的面板值。 | `string` | — |
+| `onValueChange` | 展开项变化时返回下一个值。 | `((value: string) => void)` | — |
 | `disabled` | 禁用控件并阻止交互。 | `boolean` | — |
 | `orientation` | 组件的布局方向。 | `'horizontal' \| 'vertical'` | — |
 | `className` | 追加到元素上的类名。 | `string` | — |
@@ -101,10 +127,10 @@ Server-safe: import the namespace from `@xui/react` or the part from `@xui/react
 
 | 参数 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| `selectionMode` | 行选择模式：none、single 或 multiple。 | `'multiple'` | — |
-| `value` | 当前值。 | `string[]` | — |
-| `defaultValue` | 非受控用法下的初始值。 | `string[]` | — |
-| `onValueChange` | 选中值变化时返回下一个值。 | `((value: string[]) => void)` | — |
+| `selectionMode` | 单开或多开模式；单开时一次只展开一个面板。 | `'multiple'` | — |
+| `value` | 受控展开的面板值；单开时是一个值，多开时是值数组。 | `string[]` | — |
+| `defaultValue` | 非受控用法下初始展开的面板值。 | `string[]` | — |
+| `onValueChange` | 展开项变化时返回下一个值。 | `((value: string[]) => void)` | — |
 | `disabled` | 禁用控件并阻止交互。 | `boolean` | — |
 | `orientation` | 组件的布局方向。 | `'horizontal' \| 'vertical'` | — |
 | `className` | 追加到元素上的类名。 | `string` | — |
@@ -116,7 +142,7 @@ Server-safe: import the namespace from `@xui/react` or the part from `@xui/react
 
 | 参数 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| `value` | 当前值。 | `string` | — |
+| `value` | 受控展开的面板值；单开时是一个值，多开时是值数组。 | `string` | — |
 | `disabled` | 禁用控件并阻止交互。 | `boolean` | — |
 
 同时接受原生 `<div>` 属性：`id`、`className`、`style`、`role`、`onClick`、`children`。
@@ -177,21 +203,20 @@ Server-safe: import the namespace from `@xui/react` or the part from `@xui/react
 | `onClick` | 点击事件处理器。 |
 | `children` | 元素子内容。 |
 
-## Accessibility
-
-Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
+## 无障碍
+键盘与辅助技术说明由本片段 frontmatter 生成，并渲染在组件页面上。
 
 **键盘**
 
-- **Enter and Space expand; Arrow keys move between headers.**：待补充。
+- **Enter / Space**：展开或收起当前面板。
+- **Arrow keys**：在面板标题之间移动焦点。
 
 **语义说明**
 
-- 待补充。
+- 标题按钮通过 aria-expanded 暴露展开状态；面板与标题保持关联。
 
-## Theming
-
-Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
+## 主题定制
+类名、数据属性和 CSS 变量由 frontmatter 生成，并对照构建后的样式表校验。
 
 **类名**
 
@@ -211,9 +236,10 @@ _None._
 - `--accordion-bg`
 - `--accordion-trigger-hover-bg`
 
-## Examples
+## 示例
+### 基础用法
 
-### basic
+单开手风琴：一次只展开一个面板，适合设置项或分组说明。
 
 已发布源码：[`docs/examples/accordion/basic.tsx`](../examples/accordion/basic.tsx)。
 
@@ -245,7 +271,9 @@ export default function AccordionBasic() {
 }
 ```
 
-### multiple
+### 多项展开
+
+多开模式：允许同时展开多个面板，便于对照阅读。
 
 已发布源码：[`docs/examples/accordion/multiple.tsx`](../examples/accordion/multiple.tsx)。
 
@@ -283,9 +311,8 @@ export default function AccordionMultiple() {
 }
 ```
 
-## Related
-
-Related components are listed on the component page.
+## 相关组件
+相关组件列在组件页面上。
 
 - [面包屑](./breadcrumb.md) — 以当前页面结尾的语义化链接路径。
 - [折叠面板](./collapsible.md) — 带有明确触发器和内容的单项折叠区域。

@@ -1,46 +1,64 @@
 ---
-name: "Spinner"
-nameZh: "加载指示器"
-slug: "spinner"
-category: "feedback"
+name: Spinner
+nameZh: 加载指示器
+slug: spinner
+category: feedback
 package: "@xui/react"
 importPath: "@xui/react/spinner"
-stability: "stable"
-since: "1.0.0-rc.0"
-summary: "带可访问标签的紧凑加载指示器。"
+stability: stable
+since: 1.0.0-rc.0
+summary: 带可访问标签的紧凑加载指示器。
 parts:
-  - name: "Spinner"
-    props: "SpinnerProps"
-    element: "span"
+  - name: Spinner
+    props: SpinnerProps
+    element: span
 examples:
-  - id: "basic"
-propDefaults: 
-  size: "md"
+  - id: basic
+    title: 基础用法
+    description: 展示一个带可访问标签的紧凑加载指示器。
+propDefaults:
+  size: md
 a11y:
   keyboard:
-    - "Spinner is not focusable."
+    - keys: Not focusable
+      descriptionZh: 加载指示器本身不进入 Tab 顺序。
   notes:
-    - "Spinner announces a status through its label."
+    - Spinner 通过 label 播报状态；不要让它成为唯一且无文本的加载信号。
 theming:
   classes:
-    - ".xui-spinner"
-    - ".xui-spinner-indicator"
+    - .xui-spinner
+    - .xui-spinner-indicator
   dataAttributes:
-    - "data-size"
+    - data-size
   cssVariables:
-    - "--spinner-fg"
+    - --spinner-fg
 related:
-  - "alert"
-  - "toast"
-  - "progress"
-  - "skeleton"
+  - alert
+  - toast
+  - progress
+  - skeleton
+contentLocale: zh-CN
+whenToUse:
+  - 需要表达“正在加载”但没有具体进度时使用。
+  - 需要紧凑的加载指示器、并带可访问标签时使用。
+  - 需要与 Skeleton 区分：Spinner 表达活动，Skeleton 表达结构。
+notes:
+  - Spinner 不可聚焦；不要把它当作按钮或可取消操作。
+  - 必须提供 label，让读屏器知道正在加载什么。
+  - 已知进度时用 Progress，而不是无限旋转的 Spinner。
+  - 避免同时出现多个 Spinner；优先表达一个整体加载状态。
+keywords:
+  - 加载指示器
+  - 加载
+propsZh:
+  label: 加载指示器的可访问名称，说明正在加载什么。
 ---
 
-## Overview
+## 概述
+Spinner 是紧凑的加载指示器，通过 `label` 播报正在加载什么。它不可聚焦，也不表达具体进度。
 
-Spinner marks a short wait. It is decorative motion plus a status label, not a progress value.
-
-## Usage
+## 用法
+无法预知进度时使用；已知完成比例时用 Progress。
 
 ```tsx
 import { Spinner } from '@xui/react'
@@ -48,10 +66,9 @@ import { Spinner } from '@xui/react'
 <Spinner label="Loading positions" />
 ```
 
-Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/spinner`. Only components that own browser state need a client boundary.
+服务端安全（Server-safe）： 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/spinner` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
-## Props
-
+## 属性
 ### `Spinner`
 
 属性类型：`SpinnerProps`。渲染为 `<span>`。
@@ -59,25 +76,23 @@ Server-safe: import the namespace from `@xui/react` or the part from `@xui/react
 | 参数 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
 | `size` | 控件尺寸。 | `'sm' \| 'md' \| 'lg'` | `md` |
-| `label` | 可见的标签文本。 | `string` | — |
+| `label` | 加载指示器的可访问名称，说明正在加载什么。 | `string` | — |
 
 同时接受原生 `<span>` 属性：`id`、`className`、`style`、`children`。
 
-## Accessibility
-
-Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
+## 无障碍
+键盘与辅助技术说明由本片段 frontmatter 生成，并渲染在组件页面上。
 
 **键盘**
 
-- **Spinner is not focusable.**：待补充。
+- **Not focusable**：加载指示器本身不进入 Tab 顺序。
 
 **语义说明**
 
-- 待补充。
+- Spinner 通过 label 播报状态；不要让它成为唯一且无文本的加载信号。
 
-## Theming
-
-Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
+## 主题定制
+类名、数据属性和 CSS 变量由 frontmatter 生成，并对照构建后的样式表校验。
 
 **类名**
 
@@ -92,9 +107,10 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 
 - `--spinner-fg`
 
-## Examples
+## 示例
+### 基础用法
 
-### basic
+展示一个带可访问标签的紧凑加载指示器。
 
 已发布源码：[`docs/examples/spinner/basic.tsx`](../examples/spinner/basic.tsx)。
 
@@ -110,9 +126,8 @@ export default function SpinnerBasic() {
 }
 ```
 
-## Related
-
-Related components are listed on the component page.
+## 相关组件
+相关组件列在组件页面上。
 
 - [警告提示](./alert.md) — 内联状态提示，支持五种语气和可选操作。
 - [进度条](./progress.md) — 确定或不确定的进度指示器。

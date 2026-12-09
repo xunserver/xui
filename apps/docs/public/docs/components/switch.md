@@ -1,48 +1,71 @@
 ---
-name: "Switch"
-nameZh: "开关"
-slug: "switch"
-category: "forms"
+name: Switch
+nameZh: 开关
+slug: switch
+category: forms
 package: "@xui/react"
 importPath: "@xui/react/switch"
-stability: "stable"
-since: "1.0.0-rc.0"
-summary: "具有开关语义的持久化开关控件。"
+stability: stable
+since: 1.0.0-rc.0
+summary: 具有开关语义的持久化开关控件。
 parts:
-  - name: "Switch"
-    props: "SwitchProps"
-    element: "button"
+  - name: Switch
+    props: SwitchProps
+    element: button
 examples:
-  - id: "basic"
-  - id: "states"
+  - id: basic
+    title: 基础用法
+    description: 用标签关联一个立即生效的开关。
+  - id: states
+    title: 状态
+    description: 展示开启、关闭与禁用状态。
 propDefaults: {}
 a11y:
   keyboard:
-    - "Space toggles the switch."
+    - keys: Space
+      descriptionZh: 切换开关状态。
   notes:
-    - "Switch uses role=switch; it has no indeterminate state."
+    - 使用 role=switch 和 aria-checked；标签应说明开启后的效果。
 theming:
   classes:
-    - ".xui-switch"
-    - ".xui-switch-thumb"
+    - .xui-switch
+    - .xui-switch-thumb
   dataAttributes:
-    - "data-disabled"
-    - "data-invalid"
+    - data-disabled
+    - data-invalid
   cssVariables:
-    - "--switch-bg"
-    - "--switch-thumb"
+    - --switch-bg
+    - --switch-thumb
 related:
-  - "field"
-  - "input"
-  - "input-group"
-  - "textarea"
+  - field
+  - input
+  - input-group
+  - textarea
+contentLocale: zh-CN
+whenToUse:
+  - 需要立即生效的持久开关（如启用通知）时使用。
+  - 需要 switch 语义而不是“选择”语义时使用。
+  - 需要受控或非受控的布尔状态时使用。
+notes:
+  - Switch 使用 role=switch，没有不确定状态；部分选中用 Checkbox 的 mixed。
+  - 需要用户点击“保存”后才生效的选项用 Checkbox。
+  - 标签必须与开关关联，并说明开启后的效果。
+  - 切换应立即反馈；异步失败时要回滚并提示。
+keywords:
+  - 开关
+  - 切换
+  - 启用
+propsZh:
+  checked: 受控的开启状态。
+  defaultChecked: 非受控用法下的初始开启状态。
+  onCheckedChange: 开启状态变化时返回下一个状态。
 ---
 
-## Overview
+## 概述
+Switch 是立即生效的持久开关，使用 `role="switch"` 和 `aria-checked`，没有不确定状态。
 
-Switch turns a persistent setting on or off. Use Checkbox for form choices and Toggle for pressed actions.
-
-## Usage
+## 用法
+需要立即切换持久设置时使用；需要保存后才生效的选择用 Checkbox。
 
 ```tsx
 import { Switch } from '@xui/react'
@@ -50,19 +73,18 @@ import { Switch } from '@xui/react'
 <Switch aria-label="Live updates" defaultChecked />
 ```
 
-Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/switch`. Only components that own browser state need a client boundary.
+服务端安全（Server-safe）： 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/switch` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
-## Props
-
+## 属性
 ### `Switch`
 
 属性类型：`SwitchProps`。渲染为 `<button>`。
 
 | 参数 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| `checked` | 受控的选中状态。 | `boolean` | — |
-| `defaultChecked` | 非受控用法下的初始选中状态。 | `boolean` | — |
-| `onCheckedChange` | 选中状态变化时返回下一个状态。 | `((checked: boolean) => void)` | — |
+| `checked` | 受控的开启状态。 | `boolean` | — |
+| `defaultChecked` | 非受控用法下的初始开启状态。 | `boolean` | — |
+| `onCheckedChange` | 开启状态变化时返回下一个状态。 | `((checked: boolean) => void)` | — |
 | `required` | 把字段标记为必填，并传递原生 required 属性。 | `boolean` | — |
 | `name` | 随表单提交的字段名。 | `string` | — |
 | `form` | 拥有当前控件的表单 id。 | `string` | — |
@@ -70,21 +92,19 @@ Server-safe: import the namespace from `@xui/react` or the part from `@xui/react
 
 同时接受原生 `<button>` 属性：`type`、`name`、`value`、`disabled`、`form`、`onClick`、`onFocus`、`onBlur`、`className`、`children`。
 
-## Accessibility
-
-Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
+## 无障碍
+键盘与辅助技术说明由本片段 frontmatter 生成，并渲染在组件页面上。
 
 **键盘**
 
-- **Space toggles the switch.**：待补充。
+- **Space**：切换开关状态。
 
 **语义说明**
 
-- 待补充。
+- 使用 role=switch 和 aria-checked；标签应说明开启后的效果。
 
-## Theming
-
-Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
+## 主题定制
+类名、数据属性和 CSS 变量由 frontmatter 生成，并对照构建后的样式表校验。
 
 **类名**
 
@@ -101,9 +121,10 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 - `--switch-bg`
 - `--switch-thumb`
 
-## Examples
+## 示例
+### 基础用法
 
-### basic
+用标签关联一个立即生效的开关。
 
 已发布源码：[`docs/examples/switch/basic.tsx`](../examples/switch/basic.tsx)。
 
@@ -119,7 +140,9 @@ export default function SwitchBasic() {
 }
 ```
 
-### states
+### 状态
+
+展示开启、关闭与禁用状态。
 
 已发布源码：[`docs/examples/switch/states.tsx`](../examples/switch/states.tsx)。
 
@@ -138,9 +161,8 @@ export default function SwitchStates() {
 }
 ```
 
-## Related
-
-Related components are listed on the component page.
+## 相关组件
+相关组件列在组件页面上。
 
 - [表单域](./field.md) — 组合标签、控件、描述和错误信息，并共享 id 与 ARIA 属性。
 - [输入框](./input.md) — 采用 XUI 控件外观的原生文本输入框。

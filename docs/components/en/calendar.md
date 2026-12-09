@@ -1,48 +1,77 @@
 ---
-name: "Calendar"
-slug: "calendar"
-category: "forms"
+name: Calendar
+slug: calendar
+category: forms
 package: "@xui/react"
 importPath: "@xui/react/calendar"
-stability: "stable"
-since: "1.0.0"
-summary: "Accessible single-date calendar grid with civil YYYY-MM-DD values."
+stability: stable
+since: 1.0.0
+summary: Accessible single-date calendar grid with civil YYYY-MM-DD values.
 parts:
-  - name: "Calendar.Root"
-    props: "CalendarRootProps"
-    element: "div"
-  - name: "Calendar.Header"
-    props: "CalendarHeaderProps"
-    element: "div"
-  - name: "Calendar.Title"
-    props: "CalendarTitleProps"
-    element: "h2"
-  - name: "Calendar.PrevButton"
-    props: "CalendarPrevButtonProps"
-    element: "button"
-  - name: "Calendar.NextButton"
-    props: "CalendarNextButtonProps"
-    element: "button"
-  - name: "Calendar.Grid"
-    props: "CalendarGridProps"
-    element: "div"
+  - name: Calendar.Root
+    props: CalendarRootProps
+    element: div
+  - name: Calendar.Header
+    props: CalendarHeaderProps
+    element: div
+  - name: Calendar.Title
+    props: CalendarTitleProps
+    element: h2
+  - name: Calendar.PrevButton
+    props: CalendarPrevButtonProps
+    element: button
+  - name: Calendar.NextButton
+    props: CalendarNextButtonProps
+    element: button
+  - name: Calendar.Grid
+    props: CalendarGridProps
+    element: div
 examples:
-  - id: "basic"
+  - id: basic
+    title: Basic usage
+    description: An inline month grid with YYYY-MM-DD values and APG grid semantics.
 typeShapes:
-  - "CalendarRootProps"
+  - CalendarRootProps
 propDefaults: {}
 a11y:
   keyboard:
-    - "Arrow keys move one day or one week; Home/End move to the week boundary; PageUp/PageDown move one month; Enter or Space selects."
-    - "Escape returns focus to the trigger when the calendar is composed in DatePicker."
+    - keys: Arrow keys
+      description: Move by one day or one week.
+    - keys: Home / End
+      description: Move to the start or end of the week.
+    - keys: PageUp / PageDown
+      description: Move to the previous or next month.
+    - keys: Enter / Space
+      description: Select the focused date.
   notes:
-    - "The grid exposes role=grid, gridcell, aria-selected, aria-current=date for today, and aria-disabled for unavailable dates."
-    - "Dates are civil YYYY-MM-DD strings; no time zone conversion occurs."
+    - The grid exposes role=grid, gridcell, aria-selected, aria-current="date", and aria-disabled.
 theming:
-  classes: [".xui-calendar", ".xui-calendar-grid", ".xui-calendar-day"]
-  dataAttributes: ["data-selected", "data-today", "data-outside-month", "data-disabled", "data-readonly"]
+  classes:
+    - .xui-calendar
+    - .xui-calendar-grid
+    - .xui-calendar-day
+  dataAttributes:
+    - data-selected
+    - data-today
+    - data-outside-month
+    - data-disabled
+    - data-readonly
   cssVariables: []
-related: ["field"]
+related:
+  - field
+whenToUse:
+  - Use to show an inline month grid and select a single date.
+  - Use when the APG grid keyboard model and screen-reader date semantics are required.
+  - Use controlled month, min/max, or custom disabled dates when needed.
+notes:
+  - Calendar handles civil YYYY-MM-DD dates only and performs no time-zone conversion.
+  - Express unavailable dates with isDateDisabled and provide understandable guidance.
+  - Use DatePicker when an input and popover are needed; Calendar is the inline grid.
+  - When the month is controlled, handle onMonthChange so paging stays in sync.
+keywords:
+  - calendar
+  - date grid
+  - month
 ---
 
 ## Overview

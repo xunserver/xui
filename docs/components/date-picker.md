@@ -78,8 +78,6 @@ keywords:
   - 日期选择器
   - 日期
   - 分段输入
-  - date picker
-  - date field
 propsZh:
   value: 受控日期，使用民用 YYYY-MM-DD 字符串；null 表示无值。
   defaultValue: 非受控用法下的初始日期。

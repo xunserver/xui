@@ -1,48 +1,66 @@
 ---
-name: "NativeSelect"
-nameZh: "原生选择器"
-slug: "native-select"
-category: "forms"
+name: NativeSelect
+nameZh: 原生选择器
+slug: native-select
+category: forms
 package: "@xui/react"
 importPath: "@xui/react/native-select"
-stability: "stable"
-since: "1.0.0-rc.0"
-summary: "采用 XUI 控件外观的原生 select 元素。"
+stability: stable
+since: 1.0.0-rc.0
+summary: 采用 XUI 控件外观的原生 select 元素。
 parts:
-  - name: "NativeSelect"
-    props: "NativeSelectProps"
-    element: "select"
+  - name: NativeSelect
+    props: NativeSelectProps
+    element: select
 examples:
-  - id: "basic"
-  - id: "states"
+  - id: basic
+    title: 基础用法
+    description: 使用原生 select 语义展示一组固定选项。
+  - id: states
+    title: 状态
+    description: 展示禁用与无效状态。
 propDefaults: {}
 a11y:
   keyboard:
-    - "Uses native select keyboard behavior."
+    - keys: Native select
+      descriptionZh: 使用浏览器的 select 键盘行为。
   notes:
-    - "NativeSelect is the native select; use it when platform behavior matters."
+    - 保留原生 select 语义；标签通过 Field 或 aria-label 提供。
 theming:
   classes:
-    - ".xui-native-select"
+    - .xui-native-select
   dataAttributes:
-    - "data-disabled"
-    - "data-invalid"
+    - data-disabled
+    - data-invalid
   cssVariables:
-    - "--native-select-bg"
-    - "--native-select-border"
-    - "--native-select-fg"
+    - --native-select-bg
+    - --native-select-border
+    - --native-select-fg
 related:
-  - "field"
-  - "input"
-  - "input-group"
-  - "textarea"
+  - field
+  - input
+  - input-group
+  - textarea
+contentLocale: zh-CN
+whenToUse:
+  - 需要原生 select 的平台行为（移动端滚轮、表单提交、自动填充）时使用。
+  - 选项较少、无需自定义浮层时使用。
+  - 需要在原生语义和 XUI 外观之间取得平衡时使用。
+notes:
+  - 需要自定义选项渲染、搜索过滤或复杂定位时用 Select 或 Combobox。
+  - NativeSelect 仍是原生 select；值通过 value/defaultValue 与 onChange 控制。
+  - 不要用原生 select 模拟多选以外的复杂交互；多选不属于当前公开契约。
+  - 标签必须通过 Field 或 aria-label 关联。
+keywords:
+  - 原生选择器
+  - 下拉
 ---
 
-## Overview
+## 概述
+NativeSelect 是采用 XUI 外观的原生 `select`，保留平台选择器、表单提交和自动填充行为。
 
-NativeSelect keeps the platform dropdown. Use Select when you need a styled listbox.
-
-## Usage
+## 用法
+需要原生平台行为或移动端选择器时使用；需要自定义选项渲染或搜索过滤时用 Select 或 Combobox。
 
 ```tsx
 import { NativeSelect } from '@xui/react'
@@ -52,10 +70,9 @@ import { NativeSelect } from '@xui/react'
 </NativeSelect>
 ```
 
-Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/native-select`. Only components that own browser state need a client boundary.
+服务端安全（Server-safe）： 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/native-select` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
-## Props
-
+## 属性
 ### `NativeSelect`
 
 属性类型：`NativeSelectProps`。渲染为 `<select>`。
@@ -76,21 +93,19 @@ Server-safe: import the namespace from `@xui/react` or the part from `@xui/react
 | `form` | 关联的表单 id。 |
 | `children` | 元素子内容。 |
 
-## Accessibility
-
-Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
+## 无障碍
+键盘与辅助技术说明由本片段 frontmatter 生成，并渲染在组件页面上。
 
 **键盘**
 
-- **Uses native select keyboard behavior.**：待补充。
+- **Native select**：使用浏览器的 select 键盘行为。
 
 **语义说明**
 
-- 待补充。
+- 保留原生 select 语义；标签通过 Field 或 aria-label 提供。
 
-## Theming
-
-Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
+## 主题定制
+类名、数据属性和 CSS 变量由 frontmatter 生成，并对照构建后的样式表校验。
 
 **类名**
 
@@ -107,9 +122,10 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 - `--native-select-border`
 - `--native-select-fg`
 
-## Examples
+## 示例
+### 基础用法
 
-### basic
+使用原生 select 语义展示一组固定选项。
 
 已发布源码：[`docs/examples/native-select/basic.tsx`](../examples/native-select/basic.tsx)。
 
@@ -128,7 +144,9 @@ export default function NativeSelectBasic() {
 }
 ```
 
-### states
+### 状态
+
+展示禁用与无效状态。
 
 已发布源码：[`docs/examples/native-select/states.tsx`](../examples/native-select/states.tsx)。
 
@@ -158,9 +176,8 @@ export default function NativeSelectStates() {
 }
 ```
 
-## Related
-
-Related components are listed on the component page.
+## 相关组件
+相关组件列在组件页面上。
 
 - [表单域](./field.md) — 组合标签、控件、描述和错误信息，并共享 id 与 ARIA 属性。
 - [输入框](./input.md) — 采用 XUI 控件外观的原生文本输入框。

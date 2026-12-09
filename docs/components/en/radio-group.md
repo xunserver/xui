@@ -1,48 +1,66 @@
 ---
-name: "RadioGroup"
-slug: "radio-group"
-category: "forms"
+name: RadioGroup
+slug: radio-group
+category: forms
 package: "@xui/react"
 importPath: "@xui/react/radio-group"
-stability: "stable"
-since: "1.0.0-rc.0"
-summary: "Single-choice group with roving focus and Radio items."
+stability: stable
+since: 1.0.0-rc.0
+summary: Single-choice group with roving focus and Radio items.
 parts:
-  - name: "RadioGroup"
-    props: "RadioGroupProps"
-    element: "div"
-  - name: "Radio"
-    props: "RadioProps"
-    element: "button"
+  - name: RadioGroup
+    props: RadioGroupProps
+    element: div
+  - name: Radio
+    props: RadioProps
+    element: button
 examples:
-  - id: "basic"
-  - id: "states"
+  - id: basic
+    title: Basic usage
+    description: A set of mutually exclusive options with arrow-key selection.
+  - id: states
+    title: States
+    description: Show selected, unselected, and disabled states.
 propDefaults: {}
 a11y:
   keyboard:
-    - "Arrow keys move and select within the group."
+    - keys: Arrow keys
+      description: Move and select within the group.
   notes:
-    - "The group owns value; Radio only supplies a value."
+    - The group uses radiogroup semantics; every Radio has an accessible name.
 theming:
   classes:
-    - ".xui-radio"
-    - ".xui-radio-field"
-    - ".xui-radio-group"
-    - ".xui-radio-indicator"
-    - ".xui-radio-label"
+    - .xui-radio
+    - .xui-radio-field
+    - .xui-radio-group
+    - .xui-radio-indicator
+    - .xui-radio-label
   dataAttributes:
-    - "data-disabled"
-    - "data-invalid"
-    - "data-orientation"
+    - data-disabled
+    - data-invalid
+    - data-orientation
   cssVariables:
-    - "--radio-bg"
-    - "--radio-border"
-    - "--radio-indicator"
+    - --radio-bg
+    - --radio-border
+    - --radio-indicator
 related:
-  - "field"
-  - "input"
-  - "input-group"
-  - "textarea"
+  - field
+  - input
+  - input-group
+  - textarea
+whenToUse:
+  - Use when users must choose exactly one option from a set.
+  - Use when the option count is small enough to show all choices at once.
+  - Use when arrow keys should move and select within the group.
+notes:
+  - The group owns value; Radio only supplies an option value.
+  - Use Select or Combobox for many options instead of filling the page with a long list.
+  - Choose a default only when the business value is genuinely known.
+  - Do not use RadioGroup for multiple selection; use Checkbox.
+keywords:
+  - radio group
+  - radio
+  - choice
 ---
 
 ## Overview

@@ -60,9 +60,6 @@ keywords:
   - 图标
   - 关闭
   - 更多
-  - icon
-  - square
-  - toolbar
 propsZh:
   label: 必需的可访问名称，供屏幕阅读器读出图标按钮的用途。
   variant: 视觉层级，与 Button 的变体含义一致。

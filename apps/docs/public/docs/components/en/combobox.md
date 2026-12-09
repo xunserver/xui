@@ -1,52 +1,75 @@
 ---
-name: "Combobox"
-slug: "combobox"
-category: "forms"
+name: Combobox
+slug: combobox
+category: forms
 package: "@xui/react"
 importPath: "@xui/react/combobox"
-stability: "stable"
-since: "1.0.0-rc.0"
-summary: "Filterable single-select input with separate query and value state."
+stability: stable
+since: 1.0.0-rc.0
+summary: Filterable single-select input with separate query and value state.
 parts:
-  - name: "Combobox.Root"
-    props: "ComboboxRootProps"
-    element: "div"
-  - name: "Combobox.Input"
-    props: "ComboboxInputProps"
-    element: "input"
-  - name: "Combobox.Content"
-    props: "ComboboxContentProps"
-    element: "div"
-  - name: "Combobox.Item"
-    props: "ComboboxItemProps"
-    element: "div"
+  - name: Combobox.Root
+    props: ComboboxRootProps
+    element: div
+  - name: Combobox.Input
+    props: ComboboxInputProps
+    element: input
+  - name: Combobox.Content
+    props: ComboboxContentProps
+    element: div
+  - name: Combobox.Item
+    props: ComboboxItemProps
+    element: div
 examples:
-  - id: "basic"
-  - id: "controlled"
+  - id: basic
+    title: Basic usage
+    description: Type to filter options, then select one value.
+  - id: controlled
+    title: Controlled usage
+    description: Control query text and selected value separately, and mirror the state outside.
 propDefaults: {}
 a11y:
   keyboard:
-    - "Arrow keys move through filtered options; Enter selects."
+    - keys: Arrow keys
+      description: Move through filtered options.
+    - keys: Enter
+      description: Select the active option.
+    - keys: Escape
+      description: Close the list and return focus to the input.
   notes:
-    - "Combobox separates selected value, input text, and open state. Async fetching is application-owned."
+    - The input uses combobox semantics and points to the active option with aria-activedescendant.
 theming:
   classes:
-    - ".xui-combobox-content"
-    - ".xui-combobox-input"
-    - ".xui-combobox-item"
+    - .xui-combobox-content
+    - .xui-combobox-input
+    - .xui-combobox-item
   dataAttributes:
-    - "data-disabled"
-    - "data-invalid"
+    - data-disabled
+    - data-invalid
   cssVariables:
-    - "--combobox-bg"
-    - "--combobox-border"
-    - "--combobox-content-bg"
-    - "--combobox-content-border"
+    - --combobox-bg
+    - --combobox-border
+    - --combobox-content-bg
+    - --combobox-content-border
 related:
-  - "field"
-  - "input"
-  - "input-group"
-  - "textarea"
+  - field
+  - input
+  - input-group
+  - textarea
+whenToUse:
+  - Use when there are many options and users should type to filter before selecting one.
+  - Use when query text and the committed value must stay separate.
+  - Use when option rendering, empty results, or open state must be customized or controlled.
+notes:
+  - Use Select for short fixed lists and NativeSelect for native or mobile-first flows.
+  - Combobox is single-select; multiple selection is not part of the current public contract.
+  - The application owns async fetching; the component does not request or cache results.
+  - inputValue is query text and value is the selection; do not conflate them.
+keywords:
+  - combobox
+  - autocomplete
+  - filter
+  - typeahead
 ---
 
 ## Overview
@@ -151,11 +174,13 @@ Keyboard and assistive-technology notes are generated from this fragment's front
 
 **Keyboard**
 
-- **Arrow keys move through filtered options; Enter selects.**: Arrow keys move through filtered options; Enter selects.
+- **Arrow keys**: Move through filtered options.
+- **Enter**: Select the active option.
+- **Escape**: Close the list and return focus to the input.
 
 **Notes**
 
-- Combobox separates selected value, input text, and open state. Async fetching is application-owned.
+- The input uses combobox semantics and points to the active option with aria-activedescendant.
 
 ## Theming
 
@@ -181,7 +206,9 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 
 ## Examples
 
-### basic
+### Basic usage
+
+Type to filter options, then select one value.
 
 Published source: [`docs/examples/combobox/basic.tsx`](../examples/combobox/basic.tsx).
 
@@ -204,7 +231,9 @@ export default function ComboboxBasic() {
 }
 ```
 
-### controlled
+### Controlled usage
+
+Control query text and selected value separately, and mirror the state outside.
 
 Published source: [`docs/examples/combobox/controlled.tsx`](../examples/combobox/controlled.tsx).
 

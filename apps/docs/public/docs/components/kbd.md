@@ -1,44 +1,60 @@
 ---
-name: "Kbd"
-nameZh: "键盘按键"
-slug: "kbd"
-category: "display"
+name: Kbd
+nameZh: 键盘按键
+slug: kbd
+category: display
 package: "@xui/react"
 importPath: "@xui/react/kbd"
-stability: "stable"
-since: "1.0.0-rc.0"
-summary: "使用等宽字体呈现的键盘按键标签。"
+stability: stable
+since: 1.0.0-rc.0
+summary: 使用等宽字体呈现的键盘按键标签。
 parts:
-  - name: "Kbd"
-    props: "KbdProps"
-    element: "kbd"
+  - name: Kbd
+    props: KbdProps
+    element: kbd
 examples:
-  - id: "basic"
+  - id: basic
+    title: 基础用法
+    description: 用等宽样式展示单个按键和组合键。
 propDefaults: {}
 a11y:
   keyboard:
-    - "Kbd is not focusable."
+    - keys: Not focusable
+      descriptionZh: 按键标签本身不进入 Tab 顺序。
   notes:
-    - "Kbd is explanatory text, not a shortcut handler."
+    - Kbd 只表达文本；快捷键行为需要由应用真正实现。
 theming:
   classes:
-    - ".xui-kbd"
+    - .xui-kbd
   dataAttributes: []
   cssVariables:
-    - "--kbd-bg"
-    - "--kbd-border"
+    - --kbd-bg
+    - --kbd-border
 related:
-  - "badge"
-  - "avatar"
-  - "card"
-  - "separator"
+  - badge
+  - avatar
+  - card
+  - separator
+contentLocale: zh-CN
+whenToUse:
+  - 需要在文档或提示中展示键盘按键时使用。
+  - 需要让按键名称使用等宽字体、与正文区分时使用。
+  - 需要组合键（如 Ctrl + K）保持清晰可读时使用。
+notes:
+  - Kbd 是说明文本，不监听键盘事件，也不注册快捷键。
+  - 按键名称应与平台实际行为一致，不要在 macOS 与 Windows 之间混用文案。
+  - 不要把 Kbd 当作按钮；需要可点击操作时用 Button。
+  - 读屏器会把 Kbd 当普通文本；必要时在上下文中补充“按”或“快捷键”说明。
+keywords:
+  - 键盘按键
+  - 快捷键
 ---
 
-## Overview
+## 概述
+Kbd 用等宽样式展示键盘按键或组合键，是说明文本，不监听键盘事件，也不注册快捷键。
 
-Kbd renders a key or shortcut label. It does not register keyboard handlers.
-
-## Usage
+## 用法
+在文档或提示中展示按键时使用；可点击操作仍用 Button。
 
 ```tsx
 import { Kbd } from '@xui/react'
@@ -46,10 +62,9 @@ import { Kbd } from '@xui/react'
 <Kbd>Ctrl</Kbd> + <Kbd>K</Kbd>
 ```
 
-Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/kbd`. Only components that own browser state need a client boundary.
+服务端安全（Server-safe）： 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/kbd` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
-## Props
-
+## 属性
 ### `Kbd`
 
 属性类型：`KbdProps`。渲染为 `<kbd>`。
@@ -63,21 +78,19 @@ Server-safe: import the namespace from `@xui/react` or the part from `@xui/react
 | `className` | 追加的类名。 |
 | `children` | 元素子内容。 |
 
-## Accessibility
-
-Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
+## 无障碍
+键盘与辅助技术说明由本片段 frontmatter 生成，并渲染在组件页面上。
 
 **键盘**
 
-- **Kbd is not focusable.**：待补充。
+- **Not focusable**：按键标签本身不进入 Tab 顺序。
 
 **语义说明**
 
-- 待补充。
+- Kbd 只表达文本；快捷键行为需要由应用真正实现。
 
-## Theming
-
-Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
+## 主题定制
+类名、数据属性和 CSS 变量由 frontmatter 生成，并对照构建后的样式表校验。
 
 **类名**
 
@@ -92,9 +105,10 @@ _None._
 - `--kbd-bg`
 - `--kbd-border`
 
-## Examples
+## 示例
+### 基础用法
 
-### basic
+用等宽样式展示单个按键和组合键。
 
 已发布源码：[`docs/examples/kbd/basic.tsx`](../examples/kbd/basic.tsx)。
 
@@ -110,9 +124,8 @@ export default function KbdBasic() {
 }
 ```
 
-## Related
-
-Related components are listed on the component page.
+## 相关组件
+相关组件列在组件页面上。
 
 - [头像](./avatar.md) — 用户头像，支持首字母回退、三种尺寸和两种形状。
 - [徽标](./badge.md) — 紧凑的状态标签，支持五种语气。

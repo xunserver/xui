@@ -65,11 +65,6 @@ keywords:
   - 按钮
   - 主按钮
   - 操作
-  - submit
-  - action
-  - primary
-  - danger
-  - loading
 propsZh:
   variant: 视觉层级。primary 表示当前区域的主操作，danger 只用于破坏性动作。
   size: 控件高度与内边距档位，用于匹配工具栏、表单或面板密度。
@@ -77,12 +72,10 @@ propsZh:
   render: 用指定元素替代默认的 button，例如组合路由链接。
 ---
 
-## Overview
-
+## 概述
 Button 是标准操作控件。它默认渲染原生 `button`，需要与路由链接等元素组合时通过 `render` 替换。
 
-## Usage
-
+## 用法
 最常见的用法是放置一个主操作按钮。默认变体是 secondary，需要强调时显式使用 primary。
 
 ```tsx
@@ -91,10 +84,9 @@ import { Button } from '@xui/react'
 <Button variant="primary">Save changes</Button>
 ```
 
-Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/button` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+服务端安全（Server-safe）： 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/button` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
-## Props
-
+## 属性
 ### `Button`
 
 属性类型：`ButtonProps`。渲染为 `<button>`。
@@ -109,9 +101,8 @@ Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/butt
 
 同时接受原生 `<button>` 属性：`type`、`name`、`value`、`disabled`、`form`、`onClick`、`onFocus`、`onBlur`、`className`、`children`。
 
-## Accessibility
-
-Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
+## 无障碍
+键盘与辅助技术说明由本片段 frontmatter 生成，并渲染在组件页面上。
 
 **键盘**
 
@@ -122,9 +113,8 @@ Keyboard and assistive-technology notes are generated from this fragment's front
 - 加载状态会设置 aria-busy 并阻止激活。
 - 只有图标的按钮必须提供可访问名称。
 
-## Theming
-
-Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
+## 主题定制
+类名、数据属性和 CSS 变量由 frontmatter 生成，并对照构建后的样式表校验。
 
 **类名**
 
@@ -143,8 +133,7 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 - `--button-border`
 - `--button-fg`
 
-## Examples
-
+## 示例
 ### 基础用法
 
 最简的主操作按钮，使用默认的 secondary 变体。
@@ -218,9 +207,8 @@ export default function ButtonStates() {
 }
 ```
 
-## Related
-
-Related components are listed on the component page.
+## 相关组件
+相关组件列在组件页面上。
 
 - [按钮组](./button-group.md) — 把相关按钮组合成水平或垂直的一组控件。
 - [图标按钮](./icon-button.md) — 方形操作控件，必须提供可访问名称。

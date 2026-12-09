@@ -78,8 +78,6 @@ keywords:
   - 日期选择器
   - 日期
   - 分段输入
-  - date picker
-  - date field
 propsZh:
   value: 受控日期，使用民用 YYYY-MM-DD 字符串；null 表示无值。
   defaultValue: 非受控用法下的初始日期。
@@ -103,12 +101,10 @@ propsEn:
   onInvalidChange: "Called when the field transitions between valid and invalid input."
 ---
 
-## Overview
-
+## 概述
 DatePicker 把分段日期输入框与 Calendar 浮层组合在一起。键入时编辑日期分段；在日历中选择某天后，输入框更新并关闭浮层。
 
-## Usage
-
+## 用法
 ```tsx
 import { DatePicker, Field } from '@xui/react'
 
@@ -126,10 +122,9 @@ import { DatePicker, Field } from '@xui/react'
 
 没有 `Field.Root` 时，`DatePicker.Input` 回退为 `aria-label="Date"`；只要存在可见标签或描述，就应把它包在 Field 中。
 
-Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/date-picker` 导入部件。只有自身持有浏览器状态的组件才需要 client boundary。
+服务端安全（Server-safe）： 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/date-picker` 导入部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
-## Props
-
+## 属性
 ### `DatePicker.Root`
 
 属性类型：`DatePickerRootProps`。渲染为 `<div>`。
@@ -223,8 +218,7 @@ export interface DatePickerRootProps {
 }
 ```
 
-## Accessibility
-
+## 无障碍
 输入框使用 React Aria 的分段日期输入，浮层承载 Calendar 网格。存在 Field 父级时，输入框引用生成的标签、描述与错误 id，并把 `invalid` 与 `Field.Root invalid` 合并。没有 Field 时回退为 `aria-label="Date"`。
 
 输入框内的 Escape 会把显示值恢复为最近一次提交的日期，且不调用 `onValueChange`。浮层展开时，Escape 交给浮层，只关闭该层、保留值，并把焦点留在输入框中。
@@ -276,8 +270,7 @@ export interface DatePickerRootProps {
 - 任何完整输入只要不是真实日期、超出 min/max 或被 isDateDisabled 拒绝，就视为非法：不会调用 onValueChange，隐藏表单输入保持为空，并报告 onInvalidChange；不完整输入的判定相同。
 - Escape 在不调用 onValueChange 的情况下恢复最近一次提交的值；展开的浮层只把 Escape 用于关闭。非法显示值在失焦时保留用户输入。
 
-## Theming
-
+## 主题定制
 使用 Field 的边框、危险与焦点角色、surface/raised 以及 Calendar 的 token；没有引入新的语义 token。`data-readonly` 为只读字段提供默认光标的样式钩子。
 
 **类名**
@@ -296,8 +289,7 @@ export interface DatePickerRootProps {
 
 _None._
 
-## Examples
-
+## 示例
 ### 基础用法
 
 使用 Field 提供标签与说明，并通过受控值同步当前日期。
@@ -328,8 +320,7 @@ export default function DatePickerBasic() {
 }
 ```
 
-## Related
-
+## 相关组件
 Calendar 提供网格；Field 负责标签、描述、错误、非法、禁用与必填语义。
 
 - [日历](./calendar.md) — 可访问的单日期日历网格，使用 YYYY-MM-DD 民用日期值。

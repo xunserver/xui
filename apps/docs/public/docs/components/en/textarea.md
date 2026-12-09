@@ -1,40 +1,58 @@
 ---
-name: "Textarea"
-slug: "textarea"
-category: "forms"
+name: Textarea
+slug: textarea
+category: forms
 package: "@xui/react"
 importPath: "@xui/react/textarea"
-stability: "stable"
-since: "1.0.0-rc.0"
-summary: "Native multi-line text control."
+stability: stable
+since: 1.0.0-rc.0
+summary: Native multi-line text control.
 parts:
-  - name: "Textarea"
-    props: "TextareaProps"
-    element: "textarea"
+  - name: Textarea
+    props: TextareaProps
+    element: textarea
 examples:
-  - id: "basic"
-  - id: "states"
+  - id: basic
+    title: Basic usage
+    description: Enter multiple lines with a native textarea.
+  - id: states
+    title: States
+    description: Show disabled and read-only states.
 propDefaults: {}
 a11y:
   keyboard:
-    - "Uses native textarea keyboard behavior."
+    - keys: Native text input
+      description: Use the browser multi-line text editing behavior.
   notes:
-    - "Textarea is a native textarea; use native React onChange."
+    - Provide a label through Field or aria-label; associate error text with the control.
 theming:
   classes:
-    - ".xui-textarea"
+    - .xui-textarea
   dataAttributes:
-    - "data-disabled"
-    - "data-invalid"
+    - data-disabled
+    - data-invalid
   cssVariables:
-    - "--textarea-bg"
-    - "--textarea-border"
-    - "--textarea-fg"
+    - --textarea-bg
+    - --textarea-border
+    - --textarea-fg
 related:
-  - "field"
-  - "input"
-  - "input-group"
-  - "number-field"
+  - field
+  - input
+  - input-group
+  - number-field
+whenToUse:
+  - Use for multi-line text such as notes, descriptions, or messages.
+  - Use when native textarea wrapping, selection, and form behavior are required.
+  - Use with Field to provide a label, description, and error.
+notes:
+  - Use Input for single-line text, Select for fixed options, and NumberField for numbers.
+  - Textarea is native; control it with value/defaultValue and native onChange.
+  - When limiting length, show a remaining count instead of relying only on maxLength.
+  - If users can resize it, make sure the layout does not break adjacent content.
+keywords:
+  - textarea
+  - multiline
+  - text
 ---
 
 ## Overview
@@ -83,11 +101,11 @@ Keyboard and assistive-technology notes are generated from this fragment's front
 
 **Keyboard**
 
-- **Uses native textarea keyboard behavior.**: Uses native textarea keyboard behavior.
+- **Native text input**: Use the browser multi-line text editing behavior.
 
 **Notes**
 
-- Textarea is a native textarea; use native React onChange.
+- Provide a label through Field or aria-label; associate error text with the control.
 
 ## Theming
 
@@ -110,7 +128,9 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 
 ## Examples
 
-### basic
+### Basic usage
+
+Enter multiple lines with a native textarea.
 
 Published source: [`docs/examples/textarea/basic.tsx`](../examples/textarea/basic.tsx).
 
@@ -126,7 +146,9 @@ export default function TextareaBasic() {
 }
 ```
 
-### states
+### States
+
+Show disabled and read-only states.
 
 Published source: [`docs/examples/textarea/states.tsx`](../examples/textarea/states.tsx).
 

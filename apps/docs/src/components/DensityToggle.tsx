@@ -38,7 +38,7 @@ export function DensityToggle({ lang }: { lang: Lang }) {
     window.localStorage.setItem('xui-docs-density', next)
   }
 
-  const label = `${strings.densityLabel}: ${labelFor(density, lang)}`
+  const label = `${strings.densityLabel}${strings.labelSeparator}${labelFor(density, lang)}`
 
   return (
     <Button

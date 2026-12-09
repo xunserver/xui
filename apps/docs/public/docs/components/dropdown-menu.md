@@ -1,94 +1,122 @@
 ---
-name: "DropdownMenu"
-nameZh: "下拉菜单"
-slug: "dropdown-menu"
-category: "overlay"
+name: DropdownMenu
+nameZh: 下拉菜单
+slug: dropdown-menu
+category: overlay
 package: "@xui/react"
 importPath: "@xui/react/dropdown-menu"
-stability: "stable"
-since: "1.0.0-rc.0"
-summary: "由按钮触发的菜单，支持复选、单选和嵌套子菜单。"
+stability: stable
+since: 1.0.0-rc.0
+summary: 由按钮触发的菜单，支持复选、单选和嵌套子菜单。
 parts:
-  - name: "DropdownMenu.Root"
-    props: "DropdownMenuRootProps"
-    element: "div"
-  - name: "DropdownMenu.Trigger"
-    props: "DropdownMenuTriggerProps"
-    element: "button"
-  - name: "DropdownMenu.Content"
-    props: "DropdownMenuContentProps"
-    element: "div"
-  - name: "DropdownMenu.Group"
-    props: "DropdownMenuGroupProps"
-    element: "div"
-  - name: "DropdownMenu.Label"
-    props: "DropdownMenuLabelProps"
-    element: "div"
-  - name: "DropdownMenu.Item"
-    props: "DropdownMenuItemProps"
-    element: "div"
-  - name: "DropdownMenu.CheckboxItem"
-    props: "DropdownMenuCheckboxItemProps"
-    element: "div"
-  - name: "DropdownMenu.RadioGroup"
-    props: "DropdownMenuRadioGroupProps"
-    element: "div"
-  - name: "DropdownMenu.RadioItem"
-    props: "DropdownMenuRadioItemProps"
-    element: "div"
-  - name: "DropdownMenu.Separator"
-    props: "DropdownMenuSeparatorProps"
-    element: "div"
-  - name: "DropdownMenu.Sub"
-    props: "DropdownMenuSubProps"
-    element: "div"
-  - name: "DropdownMenu.SubTrigger"
-    props: "DropdownMenuSubTriggerProps"
-    element: "div"
-  - name: "DropdownMenu.SubContent"
-    props: "DropdownMenuSubContentProps"
-    element: "div"
+  - name: DropdownMenu.Root
+    props: DropdownMenuRootProps
+    element: div
+  - name: DropdownMenu.Trigger
+    props: DropdownMenuTriggerProps
+    element: button
+  - name: DropdownMenu.Content
+    props: DropdownMenuContentProps
+    element: div
+  - name: DropdownMenu.Group
+    props: DropdownMenuGroupProps
+    element: div
+  - name: DropdownMenu.Label
+    props: DropdownMenuLabelProps
+    element: div
+  - name: DropdownMenu.Item
+    props: DropdownMenuItemProps
+    element: div
+  - name: DropdownMenu.CheckboxItem
+    props: DropdownMenuCheckboxItemProps
+    element: div
+  - name: DropdownMenu.RadioGroup
+    props: DropdownMenuRadioGroupProps
+    element: div
+  - name: DropdownMenu.RadioItem
+    props: DropdownMenuRadioItemProps
+    element: div
+  - name: DropdownMenu.Separator
+    props: DropdownMenuSeparatorProps
+    element: div
+  - name: DropdownMenu.Sub
+    props: DropdownMenuSubProps
+    element: div
+  - name: DropdownMenu.SubTrigger
+    props: DropdownMenuSubTriggerProps
+    element: div
+  - name: DropdownMenu.SubContent
+    props: DropdownMenuSubContentProps
+    element: div
 examples:
-  - id: "basic"
-propDefaults: 
-  side: "bottom"
+  - id: basic
+    title: 基础用法
+    description: 由按钮打开菜单，并执行一条命令。
+propDefaults:
+  side: bottom
   distance: "4"
-  align: "start"
+  align: start
   viewportPadding: "8"
 a11y:
   keyboard:
-    - "Arrow keys move, Enter activates, Escape closes, typeahead jumps to items."
+    - keys: Arrow keys
+      descriptionZh: 在菜单项之间移动。
+    - keys: Enter
+      descriptionZh: 执行当前菜单项。
+    - keys: Escape
+      descriptionZh: 关闭菜单并把焦点还给触发器。
+    - keys: Character keys
+      descriptionZh: 按文本预输入跳转到匹配项。
   notes:
-    - "Menu items are not links; compose a link with render when navigation is needed."
+    - 菜单使用 menu/menuitem 语义；子菜单与父项保持关联。
 theming:
   classes:
-    - ".xui-menu-checkbox-item"
-    - ".xui-menu-content"
-    - ".xui-menu-item"
-    - ".xui-menu-item-indicator"
-    - ".xui-menu-label"
-    - ".xui-menu-radio-item"
-    - ".xui-menu-separator"
-    - ".xui-menu-sub-content"
-    - ".xui-menu-sub-trigger"
-    - ".xui-menu-trigger"
+    - .xui-menu-checkbox-item
+    - .xui-menu-content
+    - .xui-menu-item
+    - .xui-menu-item-indicator
+    - .xui-menu-label
+    - .xui-menu-radio-item
+    - .xui-menu-separator
+    - .xui-menu-sub-content
+    - .xui-menu-sub-trigger
+    - .xui-menu-trigger
   dataAttributes: []
   cssVariables:
-    - "--menu-bg"
-    - "--menu-border"
-    - "--menu-item-highlight-bg"
+    - --menu-bg
+    - --menu-border
+    - --menu-item-highlight-bg
 related:
-  - "popover"
-  - "dialog"
-  - "tooltip"
-  - "context-menu"
+  - popover
+  - dialog
+  - tooltip
+  - context-menu
+contentLocale: zh-CN
+whenToUse:
+  - 需要按钮触发一组命令、并且命令数量不适合直接铺开时使用。
+  - 需要复选、单选或嵌套子菜单时使用。
+  - 需要完整的菜单键盘模型（方向键、Escape、预输入）时使用。
+notes:
+  - 菜单项不是链接；需要导航时通过 render 组合路由链接。
+  - 触发按钮应暴露展开状态，并保持可键盘操作。
+  - 不要用 DropdownMenu 承载长表单；复杂内容用 Popover 或 Dialog。
+  - 危险命令应与普通命令分开，并在文案中说明后果。
+keywords:
+  - 下拉菜单
+  - 菜单
+  - 命令
+propsZh:
+  open: 受控的展开状态。
+  defaultOpen: 非受控用法下的初始展开状态。
+  onOpenChange: 展开状态变化时返回下一个状态。
+  closeOnSelect: 选择菜单项后是否关闭菜单。
 ---
 
-## Overview
+## 概述
+DropdownMenu 由按钮触发，提供完整的菜单键盘模型，并支持复选、单选和嵌套子菜单。菜单项不是链接。
 
-DropdownMenu is an action menu attached to a button. It supports checkbox items, radio groups, and nested submenus.
-
-## Usage
+## 用法
+需要把一组命令收进按钮菜单时使用；需要导航时通过 `render` 组合链接组件。
 
 ```tsx
 import { DropdownMenu } from '@xui/react'
@@ -99,10 +127,9 @@ import { DropdownMenu } from '@xui/react'
 </DropdownMenu.Root>
 ```
 
-Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/dropdown-menu`. Only components that own browser state need a client boundary.
+服务端安全（Server-safe）： 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/dropdown-menu` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
-## Props
-
+## 属性
 ### `DropdownMenu.Root`
 
 属性类型：`DropdownMenuRootProps`。渲染为 `<div>`。
@@ -279,21 +306,22 @@ Server-safe: import the namespace from `@xui/react` or the part from `@xui/react
 
 同时接受原生 `<div>` 属性：`id`、`className`、`style`、`role`、`onClick`、`children`。
 
-## Accessibility
-
-Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
+## 无障碍
+键盘与辅助技术说明由本片段 frontmatter 生成，并渲染在组件页面上。
 
 **键盘**
 
-- **Arrow keys move, Enter activates, Escape closes, typeahead jumps to items.**：待补充。
+- **Arrow keys**：在菜单项之间移动。
+- **Enter**：执行当前菜单项。
+- **Escape**：关闭菜单并把焦点还给触发器。
+- **Character keys**：按文本预输入跳转到匹配项。
 
 **语义说明**
 
-- 待补充。
+- 菜单使用 menu/menuitem 语义；子菜单与父项保持关联。
 
-## Theming
-
-Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
+## 主题定制
+类名、数据属性和 CSS 变量由 frontmatter 生成，并对照构建后的样式表校验。
 
 **类名**
 
@@ -318,9 +346,10 @@ _None._
 - `--menu-border`
 - `--menu-item-highlight-bg`
 
-## Examples
+## 示例
+### 基础用法
 
-### basic
+由按钮打开菜单，并执行一条命令。
 
 已发布源码：[`docs/examples/dropdown-menu/basic.tsx`](../examples/dropdown-menu/basic.tsx)。
 
@@ -357,9 +386,8 @@ export default function DropdownMenuBasic() {
 }
 ```
 
-## Related
-
-Related components are listed on the component page.
+## 相关组件
+相关组件列在组件页面上。
 
 - [上下文菜单](./context-menu.md) — 由右键或上下文菜单键在指针位置打开的菜单。
 - [对话框](./dialog.md) — 带焦点陷阱和必需标题语义的模态对话框。

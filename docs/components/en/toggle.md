@@ -1,42 +1,60 @@
 ---
-name: "Toggle"
-slug: "toggle"
-category: "actions"
+name: Toggle
+slug: toggle
+category: actions
 package: "@xui/react"
 importPath: "@xui/react/toggle"
-stability: "stable"
-since: "1.0.0-rc.0"
-summary: "Two-state action button with a pressed state."
+stability: stable
+since: 1.0.0-rc.0
+summary: Two-state action button with a pressed state.
 parts:
-  - name: "Toggle"
-    props: "ToggleProps"
-    element: "button"
+  - name: Toggle
+    props: ToggleProps
+    element: button
 examples:
-  - id: "basic"
-  - id: "states"
-propDefaults: 
-  variant: "secondary"
-  size: "md"
+  - id: basic
+    title: Basic usage
+    description: Use button styling to express a persistent pressed state.
+  - id: states
+    title: States
+    description: Show pressed, unpressed, and disabled states.
+propDefaults:
+  variant: secondary
+  size: md
 a11y:
   keyboard:
-    - "Enter and Space toggle the pressed state."
+    - keys: Enter / Space
+      description: Toggle the pressed state.
   notes:
-    - "Toggle uses aria-pressed, not checkbox semantics."
+    - Expose state with aria-pressed and distinguish pressed visually.
 theming:
   classes:
-    - ".xui-toggle"
+    - .xui-toggle
   dataAttributes:
-    - "data-size"
-    - "data-variant"
+    - data-size
+    - data-variant
   cssVariables:
-    - "--toggle-bg"
-    - "--toggle-border"
-    - "--toggle-fg"
+    - --toggle-bg
+    - --toggle-border
+    - --toggle-fg
 related:
-  - "button"
-  - "icon-button"
-  - "button-group"
-  - "toggle-group"
+  - button
+  - icon-button
+  - button-group
+  - toggle-group
+whenToUse:
+  - Use for a persistent pressed state such as bold, pinned, or favorite.
+  - Use when the control looks like a button but the semantics are a toggle.
+  - Use when it should share Button variants and sizes and expose pressed state.
+notes:
+  - Toggle uses aria-pressed, not checkbox semantics; use Checkbox for form values.
+  - Use Button for one-shot actions; do not disguise them as Toggle.
+  - The pressed state needs visual feedback, not just screen-reader semantics.
+  - Use ToggleGroup for several related toggles instead of scattered Toggle controls.
+keywords:
+  - toggle
+  - pressed
+  - stateful button
 ---
 
 ## Overview

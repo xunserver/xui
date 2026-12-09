@@ -367,6 +367,17 @@ test.describe('docs site', () => {
     await expect(page.getByRole('main')).toBeVisible()
   })
 
+  test('English accessibility tables use language-neutral key names', async ({ page }) => {
+    for (const slug of ['accordion', 'calendar', 'combobox', 'visually-hidden']) {
+      await page.goto(`/en/components/${slug}/`)
+      const keys = await page.locator('#accessibility table tbody th').allTextContents()
+      expect(keys.length, slug).toBeGreaterThan(0)
+      for (const key of keys) {
+        expect(key, `${slug}: ${key}`).not.toMatch(/[一-鿿]/)
+      }
+    }
+  })
+
   test('right-hand table of contents tracks and jumps to sections', async ({ page }) => {
     await page.goto('/components/button/')
     const toc = page.getByTestId('docs-toc')

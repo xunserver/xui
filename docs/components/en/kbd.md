@@ -1,36 +1,52 @@
 ---
-name: "Kbd"
-slug: "kbd"
-category: "display"
+name: Kbd
+slug: kbd
+category: display
 package: "@xui/react"
 importPath: "@xui/react/kbd"
-stability: "stable"
-since: "1.0.0-rc.0"
-summary: "Keyboard key label with monospace styling."
+stability: stable
+since: 1.0.0-rc.0
+summary: Keyboard key label with monospace styling.
 parts:
-  - name: "Kbd"
-    props: "KbdProps"
-    element: "kbd"
+  - name: Kbd
+    props: KbdProps
+    element: kbd
 examples:
-  - id: "basic"
+  - id: basic
+    title: Basic usage
+    description: Show single keys and key combinations with monospace styling.
 propDefaults: {}
 a11y:
   keyboard:
-    - "Kbd is not focusable."
+    - keys: Not focusable
+      description: The key label itself is not in the tab order.
   notes:
-    - "Kbd is explanatory text, not a shortcut handler."
+    - Kbd only expresses text; the application must implement the actual shortcut.
 theming:
   classes:
-    - ".xui-kbd"
+    - .xui-kbd
   dataAttributes: []
   cssVariables:
-    - "--kbd-bg"
-    - "--kbd-border"
+    - --kbd-bg
+    - --kbd-border
 related:
-  - "badge"
-  - "avatar"
-  - "card"
-  - "separator"
+  - badge
+  - avatar
+  - card
+  - separator
+whenToUse:
+  - Use to show keyboard keys in documentation or hints.
+  - Use when key names should be monospace and visually distinct from body text.
+  - Use to keep combinations such as Ctrl + K legible.
+notes:
+  - Kbd is explanatory text; it does not listen for keys or register shortcuts.
+  - Match the platform behavior; do not mix macOS and Windows conventions.
+  - Do not use Kbd as a button; use Button for clickable actions.
+  - Screen readers treat Kbd as text; add context such as "press" when needed.
+keywords:
+  - kbd
+  - key
+  - shortcut
 ---
 
 ## Overview

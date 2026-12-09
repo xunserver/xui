@@ -2,6 +2,7 @@
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { docRoutes } from './routes.mjs'
 
 const scriptDirectory = path.dirname(fileURLToPath(import.meta.url))
 const repoRoot = path.resolve(scriptDirectory, '../..')
@@ -11,17 +12,10 @@ const ssrDirectory = path.join(docsApp, 'dist-ssr')
 const publicDirectory = path.join(docsApp, 'public')
 
 const manifest = JSON.parse(readFileSync(path.join(publicDirectory, 'components.json'), 'utf8'))
-const zhRoutes = [
-  '/',
-  '/components/',
-  ...manifest.components.map((component) => `/components/${component.slug}/`),
-  '/guides/installation/',
-  '/guides/theming/',
-  '/guides/ai/',
-  '/guides/data-grid/',
-  '/live-demo/',
-]
-const routes = [...zhRoutes, ...zhRoutes.map((route) => (route === '/' ? '/en/' : `/en${route}`))]
+const { zh: zhRoutes, en: enRoutes } = docRoutes(
+  manifest.components.map((component) => component.slug),
+)
+const routes = [...zhRoutes, ...enRoutes]
 
 function routeLang(route) {
   return route === '/en' || route.startsWith('/en/') ? 'en' : 'zh'

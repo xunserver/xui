@@ -1,48 +1,66 @@
 ---
-name: "NumberField"
-nameZh: "数字输入框"
-slug: "number-field"
-category: "forms"
+name: NumberField
+nameZh: 数字输入框
+slug: number-field
+category: forms
 package: "@xui/react"
 importPath: "@xui/react/number-field"
-stability: "stable"
-since: "1.0.0-rc.0"
-summary: "具有原生数字语义的数字输入框。"
+stability: stable
+since: 1.0.0-rc.0
+summary: 具有原生数字语义的数字输入框。
 parts:
-  - name: "NumberField"
-    props: "NumberFieldProps"
-    element: "input"
+  - name: NumberField
+    props: NumberFieldProps
+    element: input
 examples:
-  - id: "basic"
-  - id: "states"
+  - id: basic
+    title: 基础用法
+    description: 使用原生 number 语义输入数字，并保留步长与范围约束。
+  - id: states
+    title: 状态
+    description: 展示禁用与只读状态。
 propDefaults: {}
 a11y:
   keyboard:
-    - "Arrow keys step the value where the browser supports it."
+    - keys: Arrow keys
+      descriptionZh: 在浏览器支持时按步长调整数值。
   notes:
-    - "NumberField is a generic numeric control; it carries no trading semantics."
+    - 保留原生 number 语义；范围与步长应同时通过可见说明表达。
 theming:
   classes:
-    - ".xui-number-field"
+    - .xui-number-field
   dataAttributes:
-    - "data-disabled"
-    - "data-invalid"
+    - data-disabled
+    - data-invalid
   cssVariables:
-    - "--number-field-bg"
-    - "--number-field-border"
-    - "--number-field-fg"
+    - --number-field-bg
+    - --number-field-border
+    - --number-field-fg
 related:
-  - "field"
-  - "input"
-  - "input-group"
-  - "textarea"
+  - field
+  - input
+  - input-group
+  - textarea
+contentLocale: zh-CN
+whenToUse:
+  - 需要输入数字、并保留原生 number 语义时使用。
+  - 需要最小/最大/步长约束时使用。
+  - 需要数字键盘提示与原生校验时使用。
+notes:
+  - NumberField 不包含交易语义；价格、数量等业务规则由应用处理。
+  - 需要格式化展示（千分位、货币）时由应用或上层组件负责。
+  - 不要用 NumberField 代替滑块或步进器；它仍是文本输入。
+  - 浮点精度问题由应用处理，组件不改变原生数值行为。
+keywords:
+  - 数字输入框
+  - 数字
 ---
 
-## Overview
+## 概述
+NumberField 是保留原生 number 语义的数字输入框，支持最小值、最大值和步长。它不包含交易业务语义。
 
-NumberField is a numeric native input. It owns no formatting or market behavior.
-
-## Usage
+## 用法
+需要输入数字并保留原生约束时使用；格式化展示由应用负责。
 
 ```tsx
 import { NumberField } from '@xui/react'
@@ -50,10 +68,9 @@ import { NumberField } from '@xui/react'
 <NumberField aria-label="Quantity" defaultValue={10} />
 ```
 
-Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/number-field`. Only components that own browser state need a client boundary.
+服务端安全（Server-safe）： 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/number-field` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
-## Props
-
+## 属性
 ### `NumberField`
 
 属性类型：`NumberFieldProps`。渲染为 `<input>`。
@@ -84,21 +101,19 @@ Server-safe: import the namespace from `@xui/react` or the part from `@xui/react
 | `title` | 原生提示文本。 |
 | `form` | 关联的表单 id。 |
 
-## Accessibility
-
-Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
+## 无障碍
+键盘与辅助技术说明由本片段 frontmatter 生成，并渲染在组件页面上。
 
 **键盘**
 
-- **Arrow keys step the value where the browser supports it.**：待补充。
+- **Arrow keys**：在浏览器支持时按步长调整数值。
 
 **语义说明**
 
-- 待补充。
+- 保留原生 number 语义；范围与步长应同时通过可见说明表达。
 
-## Theming
-
-Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
+## 主题定制
+类名、数据属性和 CSS 变量由 frontmatter 生成，并对照构建后的样式表校验。
 
 **类名**
 
@@ -115,9 +130,10 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 - `--number-field-border`
 - `--number-field-fg`
 
-## Examples
+## 示例
+### 基础用法
 
-### basic
+使用原生 number 语义输入数字，并保留步长与范围约束。
 
 已发布源码：[`docs/examples/number-field/basic.tsx`](../examples/number-field/basic.tsx)。
 
@@ -133,7 +149,9 @@ export default function NumberFieldBasic() {
 }
 ```
 
-### states
+### 状态
+
+展示禁用与只读状态。
 
 已发布源码：[`docs/examples/number-field/states.tsx`](../examples/number-field/states.tsx)。
 
@@ -155,9 +173,8 @@ export default function NumberFieldStates() {
 }
 ```
 
-## Related
-
-Related components are listed on the component page.
+## 相关组件
+相关组件列在组件页面上。
 
 - [表单域](./field.md) — 组合标签、控件、描述和错误信息，并共享 id 与 ARIA 属性。
 - [输入框](./input.md) — 采用 XUI 控件外观的原生文本输入框。

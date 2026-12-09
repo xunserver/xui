@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceHash": "sha256:b00da49892fa436db81c2096691181ad2cbbe8476e4db310d6f097fabe126238",
+  "sourceHash": "sha256:5d66fdf57e056bc45f5eaa3f6b38d9ad958a102c4be9f8e90412b8450a917b9a",
   "generatedBy": "scripts/docs/build.mjs",
   "releaseStage": "pre-1.0",
   "defaultLocale": "zh-CN",
@@ -599,16 +599,39 @@
       "since": "1.0.0-rc.0",
       "summary": "Joins related buttons into one horizontal or vertical control group.",
       "summaryZh": "把相关按钮组合成水平或垂直的一组控件。",
-      "whenToUse": [],
-      "whenToUseZh": [],
-      "notes": [],
-      "notesZh": [],
+      "whenToUse": [
+        "Use to join closely related actions into one group with shared spacing and borders.",
+        "Use orientation for horizontal or vertical arrangement.",
+        "Use when users should perceive the actions as one set."
+      ],
+      "whenToUseZh": [
+        "需要把几个紧密相关的操作排成一组、共享间距和边框时使用。",
+        "需要水平或垂直排列一组按钮时使用 orientation。",
+        "需要让用户感知“这些操作属于同一组”时使用。"
+      ],
+      "notes": [
+        "ButtonGroup is layout only; it does not change button semantics or own selection.",
+        "Do not mix unrelated actions or conflicting hierarchy in one group.",
+        "Use ToggleGroup for pressed state and DropdownMenu for menus.",
+        "Keep hierarchy clear; do not make every button primary just because they are joined."
+      ],
+      "notesZh": [
+        "ButtonGroup 只负责布局，不改变按钮语义，也不管理选中状态。",
+        "不要在同一组里混入不相关或危险层级不一致的按钮。",
+        "需要保持按下状态时用 ToggleGroup；需要菜单时用 DropdownMenu。",
+        "组内仍应有清晰的主次层级，不要因为贴合排列就全部使用 primary。"
+      ],
       "keywords": [
+        "actions",
+        "button group",
         "button-group",
         "ButtonGroup",
+        "segmented",
+        "分组",
+        "工具栏",
         "按钮组"
       ],
-      "contentLocale": null,
+      "contentLocale": "zh-CN",
       "parts": [
         {
           "name": "ButtonGroup",
@@ -654,7 +677,7 @@
               "optional": true,
               "default": "horizontal",
               "description": "Layout orientation of the component.",
-              "descriptionZh": "组件的布局方向。"
+              "descriptionZh": "按钮组的排列方向：水平或垂直。"
             }
           ]
         }
@@ -666,7 +689,7 @@
           "optional": true,
           "default": "horizontal",
           "description": "Layout orientation of the component.",
-          "descriptionZh": "组件的布局方向。"
+          "descriptionZh": "按钮组的排列方向：水平或垂直。"
         }
       ],
       "typeShapes": [],
@@ -682,25 +705,25 @@
       "a11y": {
         "keyboard": [
           {
-            "keys": "Tab moves between the buttons in the group.",
-            "description": "Tab moves between the buttons in the group.",
-            "descriptionZh": ""
+            "keys": "Tab",
+            "description": "Move between buttons in the group in normal tab order.",
+            "descriptionZh": "按正常顺序在组内按钮之间移动。"
           }
         ],
         "notes": [
           {
-            "text": "The group is layout-only and does not change button semantics.",
-            "textZh": ""
+            "text": "Give the group a visible title or aria-label that explains the set of actions.",
+            "textZh": "按钮组应通过可见标题或 aria-label 说明这组操作的用途。"
           }
         ]
       },
       "examples": [
         {
           "id": "basic",
-          "title": "basic",
-          "titleZh": "basic",
-          "description": "",
-          "descriptionZh": "",
+          "title": "Basic usage",
+          "titleZh": "基础用法",
+          "description": "Join related buttons into one group with shared borders and spacing.",
+          "descriptionZh": "把相关按钮贴合排列成一组，共享边框和间距。",
           "path": "docs/components/examples/button-group/basic.tsx",
           "publishedPath": "docs/examples/button-group/basic.tsx",
           "source": "import { Button, ButtonGroup } from '@xui/react'\n\nexport default function ButtonGroupBasic() {\n  return (\n    <div data-testid=\"example-button-group-basic\">\n      <ButtonGroup aria-label=\"Range\">\n        <Button>Day</Button>\n        <Button>Week</Button>\n        <Button>Month</Button>\n      </ButtonGroup>\n    </div>\n  )\n}\n"
@@ -1005,16 +1028,37 @@
       "since": "1.0.0-rc.0",
       "summary": "Two-state action button with a pressed state.",
       "summaryZh": "带按下状态的双态操作按钮。",
-      "whenToUse": [],
-      "whenToUseZh": [],
-      "notes": [],
-      "notesZh": [],
+      "whenToUse": [
+        "Use for a persistent pressed state such as bold, pinned, or favorite.",
+        "Use when the control looks like a button but the semantics are a toggle.",
+        "Use when it should share Button variants and sizes and expose pressed state."
+      ],
+      "whenToUseZh": [
+        "需要表达一个可保持的按下状态（加粗、固定、收藏）时使用。",
+        "需要按钮外观、但语义是切换而不是一次性操作时使用。",
+        "需要与 Button 共享变体与尺寸、并暴露按下状态时使用。"
+      ],
+      "notes": [
+        "Toggle uses aria-pressed, not checkbox semantics; use Checkbox for form values.",
+        "Use Button for one-shot actions; do not disguise them as Toggle.",
+        "The pressed state needs visual feedback, not just screen-reader semantics.",
+        "Use ToggleGroup for several related toggles instead of scattered Toggle controls."
+      ],
+      "notesZh": [
+        "Toggle 使用 aria-pressed，不是 checkbox 语义；需要表单选中值用 Checkbox。",
+        "普通一次性操作用 Button，不要用 Toggle 伪装。",
+        "按下状态必须有视觉反馈，不能只靠读屏器。",
+        "多个相关切换项用 ToggleGroup，而不是散落的 Toggle。"
+      ],
       "keywords": [
+        "pressed",
+        "stateful button",
         "toggle",
         "Toggle",
-        "切换按钮"
+        "切换按钮",
+        "按下"
       ],
-      "contentLocale": null,
+      "contentLocale": "zh-CN",
       "parts": [
         {
           "name": "Toggle",
@@ -1182,35 +1226,35 @@
       "a11y": {
         "keyboard": [
           {
-            "keys": "Enter and Space toggle the pressed state.",
-            "description": "Enter and Space toggle the pressed state.",
-            "descriptionZh": ""
+            "keys": "Enter / Space",
+            "description": "Toggle the pressed state.",
+            "descriptionZh": "切换按下状态。"
           }
         ],
         "notes": [
           {
-            "text": "Toggle uses aria-pressed, not checkbox semantics.",
-            "textZh": ""
+            "text": "Expose state with aria-pressed and distinguish pressed visually.",
+            "textZh": "使用 aria-pressed 暴露状态；视觉上也要区分按下与未按下。"
           }
         ]
       },
       "examples": [
         {
           "id": "basic",
-          "title": "basic",
-          "titleZh": "basic",
-          "description": "",
-          "descriptionZh": "",
+          "title": "Basic usage",
+          "titleZh": "基础用法",
+          "description": "Use button styling to express a persistent pressed state.",
+          "descriptionZh": "用按钮外观表达一个可保持的按下状态。",
           "path": "docs/components/examples/toggle/basic.tsx",
           "publishedPath": "docs/examples/toggle/basic.tsx",
           "source": "import { Toggle } from '@xui/react'\n\nexport default function ToggleBasic() {\n  return (\n    <div data-testid=\"example-toggle-basic\">\n      <Toggle defaultPressed>Bold</Toggle>\n    </div>\n  )\n}\n"
         },
         {
           "id": "states",
-          "title": "states",
-          "titleZh": "states",
-          "description": "",
-          "descriptionZh": "",
+          "title": "States",
+          "titleZh": "状态",
+          "description": "Show pressed, unpressed, and disabled states.",
+          "descriptionZh": "展示按下、未按下与禁用状态。",
           "path": "docs/components/examples/toggle/states.tsx",
           "publishedPath": "docs/examples/toggle/states.tsx",
           "source": "import { Toggle } from '@xui/react'\n\nexport default function ToggleStates() {\n  return (\n    <div data-testid=\"example-toggle-states\" style={{ display: 'flex', gap: 8 }}>\n      <Toggle defaultPressed>Bold</Toggle>\n      <Toggle>Italic</Toggle>\n      <Toggle variant=\"outline\" defaultPressed>\n        Outline on\n      </Toggle>\n      <Toggle disabled>Disabled</Toggle>\n    </div>\n  )\n}\n"
@@ -1240,16 +1284,39 @@
       "since": "1.0.0-rc.0",
       "summary": "Groups toggles with single or multiple selection.",
       "summaryZh": "把切换按钮组合成单选或多选。",
-      "whenToUse": [],
-      "whenToUseZh": [],
-      "notes": [],
-      "notesZh": [],
+      "whenToUse": [
+        "Use to organize a set of toggle buttons into single or multiple selection.",
+        "Use when arrow keys should move within the group and pressed state should persist.",
+        "Use ToggleGroup for state; use Tabs when panels must switch."
+      ],
+      "whenToUseZh": [
+        "需要把一组切换按钮组织成单选或多选时使用。",
+        "需要方向键在组内移动、并保持按下状态时使用。",
+        "需要与 Tabs 区分：ToggleGroup 表达状态，不切换面板。"
+      ],
+      "notes": [
+        "Single mode allows one pressed item; multiple mode allows any number.",
+        "ToggleGroup does not own panel content; use Tabs to switch views.",
+        "Every toggle needs an accessible name, especially icon-only items.",
+        "Do not use ToggleGroup as a toolbar; use Toolbar for roving-focus action groups."
+      ],
+      "notesZh": [
+        "单选模式只允许一个按下项；多选模式允许任意数量。",
+        "ToggleGroup 不管理面板内容；需要切换视图时用 Tabs。",
+        "每个切换项都需要可访问名称，只有图标时尤其重要。",
+        "不要把 ToggleGroup 当作工具栏；需要漫游焦点的操作组用 Toolbar。"
+      ],
       "keywords": [
+        "pressed",
+        "segmented",
+        "toggle group",
         "toggle-group",
         "ToggleGroup",
-        "切换按钮组"
+        "切换按钮组",
+        "单选",
+        "多选"
       ],
-      "contentLocale": null,
+      "contentLocale": "zh-CN",
       "parts": [
         {
           "name": "ToggleGroup.Root (single)",
@@ -1301,21 +1368,21 @@
               "type": "string",
               "optional": true,
               "description": "Current value.",
-              "descriptionZh": "当前值。"
+              "descriptionZh": "受控的按下项；单选时是一个值，多选时是值数组。"
             },
             {
               "name": "defaultValue",
               "type": "string",
               "optional": true,
               "description": "Initial value for uncontrolled usage.",
-              "descriptionZh": "非受控用法下的初始值。"
+              "descriptionZh": "非受控用法下的初始按下项。"
             },
             {
               "name": "onValueChange",
               "type": "((value: string) => void)",
               "optional": true,
               "description": "Called with the next selected value.",
-              "descriptionZh": "选中值变化时返回下一个值。"
+              "descriptionZh": "按下项变化时返回下一个值。"
             }
           ]
         },
@@ -1369,21 +1436,21 @@
               "type": "string[]",
               "optional": true,
               "description": "Current value.",
-              "descriptionZh": "当前值。"
+              "descriptionZh": "受控的按下项；单选时是一个值，多选时是值数组。"
             },
             {
               "name": "defaultValue",
               "type": "string[]",
               "optional": true,
               "description": "Initial value for uncontrolled usage.",
-              "descriptionZh": "非受控用法下的初始值。"
+              "descriptionZh": "非受控用法下的初始按下项。"
             },
             {
               "name": "onValueChange",
               "type": "((value: string[]) => void)",
               "optional": true,
               "description": "Called with the next selected value.",
-              "descriptionZh": "选中值变化时返回下一个值。"
+              "descriptionZh": "按下项变化时返回下一个值。"
             }
           ]
         },
@@ -1450,7 +1517,7 @@
               "type": "string",
               "optional": false,
               "description": "Current value.",
-              "descriptionZh": "当前值。"
+              "descriptionZh": "受控的按下项；单选时是一个值，多选时是值数组。"
             },
             {
               "name": "variant",
@@ -1482,21 +1549,21 @@
           "type": "string",
           "optional": true,
           "description": "Current value.",
-          "descriptionZh": "当前值。"
+          "descriptionZh": "受控的按下项；单选时是一个值，多选时是值数组。"
         },
         {
           "name": "defaultValue",
           "type": "string",
           "optional": true,
           "description": "Initial value for uncontrolled usage.",
-          "descriptionZh": "非受控用法下的初始值。"
+          "descriptionZh": "非受控用法下的初始按下项。"
         },
         {
           "name": "onValueChange",
           "type": "((value: string) => void)",
           "optional": true,
           "description": "Called with the next selected value.",
-          "descriptionZh": "选中值变化时返回下一个值。"
+          "descriptionZh": "按下项变化时返回下一个值。"
         },
         {
           "name": "variant",
@@ -1544,35 +1611,40 @@
       "a11y": {
         "keyboard": [
           {
-            "keys": "Arrow keys move between items; Enter and Space toggle.",
-            "description": "Arrow keys move between items; Enter and Space toggle.",
-            "descriptionZh": ""
+            "keys": "Arrow keys",
+            "description": "Move focus within the group.",
+            "descriptionZh": "在组内移动焦点。"
+          },
+          {
+            "keys": "Enter / Space",
+            "description": "Toggle the pressed state of the focused item.",
+            "descriptionZh": "切换当前项的按下状态。"
           }
         ],
         "notes": [
           {
-            "text": "Single mode allows one pressed item; multiple mode allows any number.",
-            "textZh": ""
+            "text": "Each toggle uses aria-pressed; the group needs an accessible name.",
+            "textZh": "每个切换项使用 aria-pressed；组应有可访问名称。"
           }
         ]
       },
       "examples": [
         {
           "id": "basic",
-          "title": "basic",
-          "titleZh": "basic",
-          "description": "",
-          "descriptionZh": "",
+          "title": "Basic usage",
+          "titleZh": "基础用法",
+          "description": "A single-select toggle group with one pressed button at a time.",
+          "descriptionZh": "单选切换按钮组，一次只有一个按钮处于按下状态。",
           "path": "docs/components/examples/toggle-group/basic.tsx",
           "publishedPath": "docs/examples/toggle-group/basic.tsx",
           "source": "import { ToggleGroup } from '@xui/react'\n\nexport default function ToggleGroupBasic() {\n  return (\n    <div data-testid=\"example-toggle-group-basic\">\n      <ToggleGroup.Root type=\"single\" defaultValue=\"left\" aria-label=\"Alignment\">\n        <ToggleGroup.Item value=\"left\">Left</ToggleGroup.Item>\n        <ToggleGroup.Item value=\"center\">Center</ToggleGroup.Item>\n        <ToggleGroup.Item value=\"right\">Right</ToggleGroup.Item>\n      </ToggleGroup.Root>\n    </div>\n  )\n}\n"
         },
         {
           "id": "multiple",
-          "title": "multiple",
-          "titleZh": "multiple",
-          "description": "",
-          "descriptionZh": "",
+          "title": "Multiple selection",
+          "titleZh": "多选",
+          "description": "Multiple mode allows several pressed buttons at once.",
+          "descriptionZh": "多选模式，允许同时按下多个按钮。",
           "path": "docs/components/examples/toggle-group/multiple.tsx",
           "publishedPath": "docs/examples/toggle-group/multiple.tsx",
           "source": "import { ToggleGroup } from '@xui/react'\n\nexport default function ToggleGroupMultiple() {\n  return (\n    <div data-testid=\"example-toggle-group-multiple\">\n      <ToggleGroup.Root type=\"multiple\" defaultValue={['bold', 'italic']} aria-label=\"Text style\">\n        <ToggleGroup.Item value=\"bold\">Bold</ToggleGroup.Item>\n        <ToggleGroup.Item value=\"italic\">Italic</ToggleGroup.Item>\n        <ToggleGroup.Item value=\"underline\">Underline</ToggleGroup.Item>\n      </ToggleGroup.Root>\n    </div>\n  )\n}\n"
@@ -1602,16 +1674,38 @@
       "since": "1.0.0",
       "summary": "Accessible single-date calendar grid with civil YYYY-MM-DD values.",
       "summaryZh": "可访问的单日期日历网格，使用 YYYY-MM-DD 民用日期值。",
-      "whenToUse": [],
-      "whenToUseZh": [],
-      "notes": [],
-      "notesZh": [],
+      "whenToUse": [
+        "Use to show an inline month grid and select a single date.",
+        "Use when the APG grid keyboard model and screen-reader date semantics are required.",
+        "Use controlled month, min/max, or custom disabled dates when needed."
+      ],
+      "whenToUseZh": [
+        "需要在页面中直接展示月历并选择单个日期时使用。",
+        "需要遵循 APG 网格键盘模型、让读屏器理解日期与选中状态时使用。",
+        "需要受控月份、最小/最大日期或自定义不可选日期时使用。"
+      ],
+      "notes": [
+        "Calendar handles civil YYYY-MM-DD dates only and performs no time-zone conversion.",
+        "Express unavailable dates with isDateDisabled and provide understandable guidance.",
+        "Use DatePicker when an input and popover are needed; Calendar is the inline grid.",
+        "When the month is controlled, handle onMonthChange so paging stays in sync."
+      ],
+      "notesZh": [
+        "Calendar 只处理民用日期 YYYY-MM-DD，不做时区换算；需要时间时由应用处理。",
+        "不可选日期用 isDateDisabled 表达，并同时提供可理解的说明。",
+        "需要输入框与浮层组合时用 DatePicker；Calendar 是内联网格。",
+        "月份受控时同时处理 onMonthChange，避免用户翻页后状态不同步。"
+      ],
       "keywords": [
         "calendar",
         "Calendar",
-        "日历"
+        "date grid",
+        "month",
+        "日历",
+        "日期",
+        "月历"
       ],
-      "contentLocale": null,
+      "contentLocale": "zh-CN",
       "parts": [
         {
           "name": "Calendar.Root",
@@ -1625,14 +1719,14 @@
               "type": "XuiDate | null",
               "optional": true,
               "description": "Current value.",
-              "descriptionZh": "当前值。"
+              "descriptionZh": "受控的选中日期，使用 YYYY-MM-DD 民用日期字符串。"
             },
             {
               "name": "defaultValue",
               "type": "XuiDate | null",
               "optional": true,
               "description": "Initial value for uncontrolled usage.",
-              "descriptionZh": "非受控用法下的初始值。"
+              "descriptionZh": "非受控用法下的初始选中日期。"
             },
             {
               "name": "onValueChange",
@@ -1667,14 +1761,14 @@
               "type": "XuiDate",
               "optional": true,
               "description": "Minimum selectable value.",
-              "descriptionZh": "可选的最小值。"
+              "descriptionZh": "可选的最早日期。"
             },
             {
               "name": "max",
               "type": "XuiDate",
               "optional": true,
               "description": "Maximum selectable value.",
-              "descriptionZh": "可选的最大值。"
+              "descriptionZh": "可选的最晚日期。"
             },
             {
               "name": "isDateDisabled",
@@ -1688,7 +1782,7 @@
               "type": "XuiDate",
               "optional": true,
               "description": "Date treated as today by the calendar.",
-              "descriptionZh": "日历视为“今天”的日期。"
+              "descriptionZh": "日历视为“今天”的日期，用于 aria-current 和默认焦点。"
             },
             {
               "name": "disabled",
@@ -1784,14 +1878,14 @@
           "type": "XuiDate | null",
           "optional": true,
           "description": "Current value.",
-          "descriptionZh": "当前值。"
+          "descriptionZh": "受控的选中日期，使用 YYYY-MM-DD 民用日期字符串。"
         },
         {
           "name": "defaultValue",
           "type": "XuiDate | null",
           "optional": true,
           "description": "Initial value for uncontrolled usage.",
-          "descriptionZh": "非受控用法下的初始值。"
+          "descriptionZh": "非受控用法下的初始选中日期。"
         },
         {
           "name": "onValueChange",
@@ -1826,14 +1920,14 @@
           "type": "XuiDate",
           "optional": true,
           "description": "Minimum selectable value.",
-          "descriptionZh": "可选的最小值。"
+          "descriptionZh": "可选的最早日期。"
         },
         {
           "name": "max",
           "type": "XuiDate",
           "optional": true,
           "description": "Maximum selectable value.",
-          "descriptionZh": "可选的最大值。"
+          "descriptionZh": "可选的最晚日期。"
         },
         {
           "name": "isDateDisabled",
@@ -1847,7 +1941,7 @@
           "type": "XuiDate",
           "optional": true,
           "description": "Date treated as today by the calendar.",
-          "descriptionZh": "日历视为“今天”的日期。"
+          "descriptionZh": "日历视为“今天”的日期，用于 aria-current 和默认焦点。"
         },
         {
           "name": "disabled",
@@ -2054,34 +2148,40 @@
       "a11y": {
         "keyboard": [
           {
-            "keys": "Arrow keys move one day or one week; Home/End move to the week boundary; PageUp/PageDown move one month; Enter or Space selects.",
-            "description": "Arrow keys move one day or one week; Home/End move to the week boundary; PageUp/PageDown move one month; Enter or Space selects.",
-            "descriptionZh": ""
+            "keys": "Arrow keys",
+            "description": "Move by one day or one week.",
+            "descriptionZh": "按天或按周移动日期。"
           },
           {
-            "keys": "Escape returns focus to the trigger when the calendar is composed in DatePicker.",
-            "description": "Escape returns focus to the trigger when the calendar is composed in DatePicker.",
-            "descriptionZh": ""
+            "keys": "Home / End",
+            "description": "Move to the start or end of the week.",
+            "descriptionZh": "移动到当前周的边界。"
+          },
+          {
+            "keys": "PageUp / PageDown",
+            "description": "Move to the previous or next month.",
+            "descriptionZh": "切换到上个月或下个月。"
+          },
+          {
+            "keys": "Enter / Space",
+            "description": "Select the focused date.",
+            "descriptionZh": "选择当前日期。"
           }
         ],
         "notes": [
           {
-            "text": "The grid exposes role=grid, gridcell, aria-selected, aria-current=date for today, and aria-disabled for unavailable dates.",
-            "textZh": ""
-          },
-          {
-            "text": "Dates are civil YYYY-MM-DD strings; no time zone conversion occurs.",
-            "textZh": ""
+            "text": "The grid exposes role=grid, gridcell, aria-selected, aria-current=\"date\", and aria-disabled.",
+            "textZh": "网格使用 role=grid、gridcell、aria-selected、aria-current=\"date\" 和 aria-disabled。"
           }
         ]
       },
       "examples": [
         {
           "id": "basic",
-          "title": "basic",
-          "titleZh": "basic",
-          "description": "",
-          "descriptionZh": "",
+          "title": "Basic usage",
+          "titleZh": "基础用法",
+          "description": "An inline month grid with YYYY-MM-DD values and APG grid semantics.",
+          "descriptionZh": "内联月历，使用 YYYY-MM-DD 值并暴露 APG 网格语义。",
           "path": "docs/components/examples/calendar/basic.tsx",
           "publishedPath": "docs/examples/calendar/basic.tsx",
           "source": "import { Calendar } from '@xui/react'\n\nexport default function CalendarBasic() {\n  return (\n    <div data-testid=\"example-calendar-basic\">\n      <Calendar.Root defaultValue=\"2026-03-05\" today=\"2026-03-05\">\n        <Calendar.Header />\n        <Calendar.Grid />\n      </Calendar.Root>\n    </div>\n  )\n}\n"
@@ -2108,16 +2208,38 @@
       "since": "1.0.0-rc.0",
       "summary": "Tri-state checkbox with boolean and indeterminate values.",
       "summaryZh": "支持布尔值和不确定状态的三态复选框。",
-      "whenToUse": [],
-      "whenToUseZh": [],
-      "notes": [],
-      "notesZh": [],
+      "whenToUse": [
+        "Use when users independently select multiple items from a set.",
+        "Use when the interaction is a persistent choice rather than an immediate switch.",
+        "Use indeterminate when only some child items are selected."
+      ],
+      "whenToUseZh": [
+        "需要用户从一组选项中独立选择多个项目时使用。",
+        "需要表达布尔开关但语义是“选择”而不是“立即生效”时使用。",
+        "需要不确定状态（例如部分子项选中）时使用 indeterminate。"
+      ],
+      "notes": [
+        "Use Switch for immediate persistent toggles and RadioGroup for mutually exclusive choices.",
+        "Checkbox uses aria-checked; the indeterminate state is mixed, not a custom icon.",
+        "The label must be associated with the control and clicking it should toggle the value.",
+        "Do not use Checkbox for navigation or submission; it only expresses selection."
+      ],
+      "notesZh": [
+        "立即生效的持久开关用 Switch；互斥选择用 RadioGroup。",
+        "Checkbox 使用 aria-checked，不确定状态是 mixed，不要用自定义图标代替。",
+        "标签必须与控件关联；点击标签也应切换状态。",
+        "不要用 Checkbox 承担导航或提交动作；它只表达选择状态。"
+      ],
       "keywords": [
         "checkbox",
         "Checkbox",
-        "复选框"
+        "indeterminate",
+        "selection",
+        "勾选",
+        "复选框",
+        "多选"
       ],
-      "contentLocale": null,
+      "contentLocale": "zh-CN",
       "parts": [
         {
           "name": "Checkbox",
@@ -2299,35 +2421,35 @@
       "a11y": {
         "keyboard": [
           {
-            "keys": "Space toggles the checkbox.",
-            "description": "Space toggles the checkbox.",
-            "descriptionZh": ""
+            "keys": "Space",
+            "description": "Toggle the checked state.",
+            "descriptionZh": "切换选中状态。"
           }
         ],
         "notes": [
           {
-            "text": "Checkbox uses aria-checked and supports the mixed state.",
-            "textZh": ""
+            "text": "Use native checkbox semantics and aria-checked; expose the indeterminate state as mixed.",
+            "textZh": "使用原生 checkbox 语义和 aria-checked；不确定状态应暴露为 mixed。"
           }
         ]
       },
       "examples": [
         {
           "id": "basic",
-          "title": "basic",
-          "titleZh": "basic",
-          "description": "",
-          "descriptionZh": "",
+          "title": "Basic usage",
+          "titleZh": "基础用法",
+          "description": "Associate a label with a togglable checkbox.",
+          "descriptionZh": "用标签关联一个可切换的复选框。",
           "path": "docs/components/examples/checkbox/basic.tsx",
           "publishedPath": "docs/examples/checkbox/basic.tsx",
           "source": "import { Checkbox } from '@xui/react'\n\nexport default function CheckboxBasic() {\n  return (\n    <div data-testid=\"example-checkbox-basic\">\n      <Checkbox aria-label=\"Hedge position\" defaultChecked=\"indeterminate\" />\n    </div>\n  )\n}\n"
         },
         {
           "id": "states",
-          "title": "states",
-          "titleZh": "states",
-          "description": "",
-          "descriptionZh": "",
+          "title": "States",
+          "titleZh": "状态",
+          "description": "Show checked, unchecked, indeterminate, and disabled states.",
+          "descriptionZh": "展示选中、未选中、不确定与禁用状态。",
           "path": "docs/components/examples/checkbox/states.tsx",
           "publishedPath": "docs/examples/checkbox/states.tsx",
           "source": "import { Checkbox } from '@xui/react'\n\nexport default function CheckboxStates() {\n  return (\n    <div data-testid=\"example-checkbox-states\" style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>\n      <Checkbox aria-label=\"Unchecked\" />\n      <Checkbox aria-label=\"Checked\" defaultChecked />\n      <Checkbox aria-label=\"Indeterminate\" defaultChecked=\"indeterminate\" />\n      <Checkbox aria-label=\"Disabled checked\" defaultChecked disabled />\n      <Checkbox aria-label=\"Disabled unchecked\" disabled />\n    </div>\n  )\n}\n"
@@ -2357,16 +2479,39 @@
       "since": "1.0.0-rc.0",
       "summary": "Filterable single-select input with separate query and value state.",
       "summaryZh": "可过滤的单选输入框，查询状态与选中值分离。",
-      "whenToUse": [],
-      "whenToUseZh": [],
-      "notes": [],
-      "notesZh": [],
+      "whenToUse": [
+        "Use when there are many options and users should type to filter before selecting one.",
+        "Use when query text and the committed value must stay separate.",
+        "Use when option rendering, empty results, or open state must be customized or controlled."
+      ],
+      "whenToUseZh": [
+        "选项较多、用户需要输入关键字过滤后再单选时使用。",
+        "需要把查询文本与最终选中值分开管理时使用。",
+        "需要自定义选项渲染、空结果提示或受控展开状态时使用。"
+      ],
+      "notes": [
+        "Use Select for short fixed lists and NativeSelect for native or mobile-first flows.",
+        "Combobox is single-select; multiple selection is not part of the current public contract.",
+        "The application owns async fetching; the component does not request or cache results.",
+        "inputValue is query text and value is the selection; do not conflate them."
+      ],
+      "notesZh": [
+        "选项固定且较短时用 Select；原生表单或移动端优先时可用 NativeSelect。",
+        "Combobox 是单选；多选不属于当前公开契约。",
+        "异步搜索由应用负责；组件不发起请求，也不缓存结果。",
+        "inputValue 是查询文本，value 是选中值；两者不要混用。"
+      ],
       "keywords": [
+        "autocomplete",
         "combobox",
         "Combobox",
-        "组合框"
+        "filter",
+        "typeahead",
+        "搜索选择",
+        "组合框",
+        "过滤"
       ],
-      "contentLocale": null,
+      "contentLocale": "zh-CN",
       "parts": [
         {
           "name": "Combobox.Root",
@@ -2387,14 +2532,14 @@
               "type": "string",
               "optional": true,
               "description": "Current value.",
-              "descriptionZh": "当前值。"
+              "descriptionZh": "受控的选中值，与查询文本分开维护。"
             },
             {
               "name": "defaultValue",
               "type": "string",
               "optional": true,
               "description": "Initial value for uncontrolled usage.",
-              "descriptionZh": "非受控用法下的初始值。"
+              "descriptionZh": "非受控用法下的初始选中值。"
             },
             {
               "name": "onValueChange",
@@ -2654,7 +2799,7 @@
               "type": "string",
               "optional": false,
               "description": "Current value.",
-              "descriptionZh": "当前值。"
+              "descriptionZh": "受控的选中值，与查询文本分开维护。"
             }
           ]
         }
@@ -2672,14 +2817,14 @@
           "type": "string",
           "optional": true,
           "description": "Current value.",
-          "descriptionZh": "当前值。"
+          "descriptionZh": "受控的选中值，与查询文本分开维护。"
         },
         {
           "name": "defaultValue",
           "type": "string",
           "optional": true,
           "description": "Initial value for uncontrolled usage.",
-          "descriptionZh": "非受控用法下的初始值。"
+          "descriptionZh": "非受控用法下的初始选中值。"
         },
         {
           "name": "onValueChange",
@@ -2773,35 +2918,45 @@
       "a11y": {
         "keyboard": [
           {
-            "keys": "Arrow keys move through filtered options; Enter selects.",
-            "description": "Arrow keys move through filtered options; Enter selects.",
-            "descriptionZh": ""
+            "keys": "Arrow keys",
+            "description": "Move through filtered options.",
+            "descriptionZh": "在过滤后的选项中移动。"
+          },
+          {
+            "keys": "Enter",
+            "description": "Select the active option.",
+            "descriptionZh": "选择当前选项。"
+          },
+          {
+            "keys": "Escape",
+            "description": "Close the list and return focus to the input.",
+            "descriptionZh": "关闭选项列表并把焦点还给输入框。"
           }
         ],
         "notes": [
           {
-            "text": "Combobox separates selected value, input text, and open state. Async fetching is application-owned.",
-            "textZh": ""
+            "text": "The input uses combobox semantics and points to the active option with aria-activedescendant.",
+            "textZh": "输入框使用 combobox 语义，并通过 aria-activedescendant 指向当前选项。"
           }
         ]
       },
       "examples": [
         {
           "id": "basic",
-          "title": "basic",
-          "titleZh": "basic",
-          "description": "",
-          "descriptionZh": "",
+          "title": "Basic usage",
+          "titleZh": "基础用法",
+          "description": "Type to filter options, then select one value.",
+          "descriptionZh": "输入关键字过滤选项，再选择一个值。",
           "path": "docs/components/examples/combobox/basic.tsx",
           "publishedPath": "docs/examples/combobox/basic.tsx",
           "source": "import { Combobox } from '@xui/react'\n\nexport default function ComboboxBasic() {\n  return (\n    <div data-testid=\"example-combobox-basic\">\n      <Combobox.Root>\n        <Combobox.Input aria-label=\"Instrument\" placeholder=\"Filter instruments\" />\n        <Combobox.Content>\n          <Combobox.Item value=\"aapl\">Apple</Combobox.Item>\n          <Combobox.Item value=\"msft\">Microsoft</Combobox.Item>\n          <Combobox.Item value=\"nvda\">NVIDIA</Combobox.Item>\n        </Combobox.Content>\n      </Combobox.Root>\n    </div>\n  )\n}\n"
         },
         {
           "id": "controlled",
-          "title": "controlled",
-          "titleZh": "controlled",
-          "description": "",
-          "descriptionZh": "",
+          "title": "Controlled usage",
+          "titleZh": "受控用法",
+          "description": "Control query text and selected value separately, and mirror the state outside.",
+          "descriptionZh": "分别控制查询文本与选中值，并同步展示当前状态。",
           "path": "docs/components/examples/combobox/controlled.tsx",
           "publishedPath": "docs/examples/combobox/controlled.tsx",
           "source": "import { useState } from 'react'\nimport { Combobox } from '@xui/react'\n\nexport default function ComboboxControlled() {\n  const [value, setValue] = useState('')\n  const [inputValue, setInputValue] = useState('')\n\n  return (\n    <div data-testid=\"example-combobox-controlled\">\n      <Combobox.Root\n        value={value}\n        onValueChange={setValue}\n        inputValue={inputValue}\n        onInputValueChange={setInputValue}\n      >\n        <Combobox.Input aria-label=\"Instrument\" placeholder=\"Filter instruments\" />\n        <Combobox.Content>\n          <Combobox.Item value=\"aapl\">Apple</Combobox.Item>\n          <Combobox.Item value=\"msft\">Microsoft</Combobox.Item>\n          <Combobox.Item value=\"nvda\">NVIDIA</Combobox.Item>\n        </Combobox.Content>\n      </Combobox.Root>\n      <p role=\"status\">\n        Query {inputValue || '(empty)'}; selected {value || '(none)'}\n      </p>\n    </div>\n  )\n}\n"
@@ -3663,16 +3818,42 @@
       "since": "1.0.0-rc.0",
       "summary": "Composes a label, control, description, and error with shared ids and ARIA.",
       "summaryZh": "组合标签、控件、描述和错误信息，并共享 id 与 ARIA 属性。",
-      "whenToUse": [],
-      "whenToUseZh": [],
-      "notes": [],
-      "notesZh": [],
+      "whenToUse": [
+        "Use to combine a label, control, description, and error into one accessible field.",
+        "Use when Field should generate and connect ids, aria-describedby, aria-invalid, and required.",
+        "Use in Server Components when composing form controls and passing hasDescription/hasError explicitly."
+      ],
+      "whenToUseZh": [
+        "需要把标签、控件、描述和错误信息组合成一个可访问字段时使用。",
+        "需要 Field 自动生成并关联 id、aria-describedby、aria-invalid 和 required 时使用。",
+        "需要在服务端组件中组合表单控件、并显式传递 hasDescription/hasError 时使用。"
+      ],
+      "notes": [
+        "Field does not own the value or validation state; the control owns the value and invalid is the app result.",
+        "invalid controls the error state, hasError tells the client composition that a Field.Error child exists, and Field.Error renders only when invalid is true.",
+        "Field.Root required propagates native required; set noValidate on the form when onSubmit should run XUI validation.",
+        "In Server Components the client cannot inspect server-rendered children, so pass hasDescription and hasError explicitly.",
+        "Use InputGroup for prefixes or attached actions instead of hand-wiring ids and ARIA around Field."
+      ],
+      "notesZh": [
+        "Field 不持有值或校验状态；值仍由控件控制，invalid 是应用传入的校验结果。",
+        "invalid 控制错误状态，hasError 告诉客户端存在 Field.Error 子元素；只有 invalid 为 true 时 Field.Error 才渲染。",
+        "Field.Root required 会传递原生 required；若想用 onSubmit 运行 XUI 校验，请在表单上设置 noValidate。",
+        "在服务端组件中，客户端无法检查服务端渲染的子元素，必须显式传入 hasDescription 和 hasError。",
+        "需要前后缀或附加操作时用 InputGroup，不要绕过 Field 自己拼 id 和 ARIA。"
+      ],
       "keywords": [
+        "aria",
         "field",
         "Field",
-        "表单域"
+        "label",
+        "validation",
+        "字段",
+        "标签",
+        "表单域",
+        "错误"
       ],
-      "contentLocale": null,
+      "contentLocale": "zh-CN",
       "parts": [
         {
           "name": "Field.Root",
@@ -3717,14 +3898,14 @@
               "type": "boolean",
               "optional": true,
               "description": "Marks the control as invalid for styling and assistive technology.",
-              "descriptionZh": "把控件标记为无效，供样式和辅助技术识别。"
+              "descriptionZh": "应用维护的校验状态；为 true 时渲染错误并提供 aria-invalid。"
             },
             {
               "name": "required",
               "type": "boolean",
               "optional": true,
               "description": "Marks the field as required and propagates the native attribute.",
-              "descriptionZh": "把字段标记为必填，并传递原生 required 属性。"
+              "descriptionZh": "标记字段必填，并把原生 required 传给控件。"
             },
             {
               "name": "disabled",
@@ -3745,21 +3926,21 @@
               "type": "string",
               "optional": true,
               "description": "ID of the control labelled by this field part.",
-              "descriptionZh": "与此表单域部件关联的控件 id。"
+              "descriptionZh": "与此表单域部件关联的控件 id，由 Field 自动生成并传递。"
             },
             {
               "name": "hasDescription",
               "type": "boolean",
               "optional": true,
               "description": "Tells the client composition that a description child exists.",
-              "descriptionZh": "告知客户端组合逻辑：存在描述子元素。"
+              "descriptionZh": "告知客户端组合逻辑存在描述子元素。"
             },
             {
               "name": "hasError",
               "type": "boolean",
               "optional": true,
               "description": "Tells the client composition that an error child exists.",
-              "descriptionZh": "告知客户端组合逻辑：存在错误子元素。"
+              "descriptionZh": "告知客户端组合逻辑存在错误子元素。"
             }
           ]
         },
@@ -3872,14 +4053,14 @@
           "type": "boolean",
           "optional": true,
           "description": "Marks the control as invalid for styling and assistive technology.",
-          "descriptionZh": "把控件标记为无效，供样式和辅助技术识别。"
+          "descriptionZh": "应用维护的校验状态；为 true 时渲染错误并提供 aria-invalid。"
         },
         {
           "name": "required",
           "type": "boolean",
           "optional": true,
           "description": "Marks the field as required and propagates the native attribute.",
-          "descriptionZh": "把字段标记为必填，并传递原生 required 属性。"
+          "descriptionZh": "标记字段必填，并把原生 required 传给控件。"
         },
         {
           "name": "disabled",
@@ -3900,21 +4081,21 @@
           "type": "string",
           "optional": true,
           "description": "ID of the control labelled by this field part.",
-          "descriptionZh": "与此表单域部件关联的控件 id。"
+          "descriptionZh": "与此表单域部件关联的控件 id，由 Field 自动生成并传递。"
         },
         {
           "name": "hasDescription",
           "type": "boolean",
           "optional": true,
           "description": "Tells the client composition that a description child exists.",
-          "descriptionZh": "告知客户端组合逻辑：存在描述子元素。"
+          "descriptionZh": "告知客户端组合逻辑存在描述子元素。"
         },
         {
           "name": "hasError",
           "type": "boolean",
           "optional": true,
           "description": "Tells the client composition that an error child exists.",
-          "descriptionZh": "告知客户端组合逻辑：存在错误子元素。"
+          "descriptionZh": "告知客户端组合逻辑存在错误子元素。"
         }
       ],
       "typeShapes": [],
@@ -3936,47 +4117,35 @@
       "a11y": {
         "keyboard": [
           {
-            "keys": "Tab reaches the labelled control.",
-            "description": "Tab reaches the labelled control.",
-            "descriptionZh": ""
+            "keys": "Tab",
+            "description": "Focus moves to the control associated with the Field.",
+            "descriptionZh": "焦点进入与 Field 关联的控件。"
           }
         ],
         "notes": [
           {
-            "text": "Field owns ids, aria-describedby, aria-invalid, and required wiring. It does not own value or validation state.",
-            "textZh": ""
-          },
-          {
-            "text": "invalid controls the error state; hasError tells Field that a Field.Error child exists; Field.Error renders only when invalid is true.",
-            "textZh": ""
-          },
-          {
-            "text": "Field.Root required propagates the native required attribute. Use form noValidate when you want onSubmit to run with XUI validation.",
-            "textZh": ""
-          },
-          {
-            "text": "In a Server Component, pass hasDescription and hasError explicitly because the client cannot detect server-rendered children.",
-            "textZh": ""
+            "text": "Field connects ids, aria-describedby, aria-invalid, and required; error text must be announced.",
+            "textZh": "Field 负责 id、aria-describedby、aria-invalid 与 required 的关联；错误文本必须可被读到。"
           }
         ]
       },
       "examples": [
         {
           "id": "basic",
-          "title": "basic",
-          "titleZh": "basic",
-          "description": "",
-          "descriptionZh": "",
+          "title": "Basic usage",
+          "titleZh": "基础用法",
+          "description": "Compose a label, input, and description with automatic id and ARIA wiring.",
+          "descriptionZh": "组合标签、输入框和描述，自动关联 id 与 ARIA。",
           "path": "docs/components/examples/field/basic.tsx",
           "publishedPath": "docs/examples/field/basic.tsx",
           "source": "import { Field, Input } from '@xui/react'\n\nexport default function FieldBasic() {\n  return (\n    <div data-testid=\"example-field-basic\">\n      <Field.Root invalid required>\n        <Field.Label>Email</Field.Label>\n        <Input type=\"email\" defaultValue=\"not-an-email\" />\n        <Field.Description>We never share your address.</Field.Description>\n        <Field.Error>Enter a valid email address.</Field.Error>\n      </Field.Root>\n    </div>\n  )\n}\n"
         },
         {
           "id": "validation",
-          "title": "validation",
-          "titleZh": "validation",
-          "description": "",
-          "descriptionZh": "",
+          "title": "Validation and errors",
+          "titleZh": "校验与错误",
+          "description": "Use invalid and Field.Error, and submit a noValidate form.",
+          "descriptionZh": "用 invalid 与 Field.Error 展示错误，并在 noValidate 表单中提交。",
           "path": "docs/components/examples/field/validation.tsx",
           "publishedPath": "docs/examples/field/validation.tsx",
           "source": "import { useState, type FormEvent } from 'react'\nimport { Field, Input } from '@xui/react'\n\nexport default function FieldValidation() {\n  const [email, setEmail] = useState('not-an-email')\n  const [invalid, setInvalid] = useState(false)\n  const [submitted, setSubmitted] = useState(false)\n\n  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {\n    event.preventDefault()\n    const valid = /^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(email)\n    setInvalid(!valid)\n    setSubmitted(valid)\n  }\n\n  return (\n    <div data-testid=\"example-field-validation\">\n      <form noValidate onSubmit={handleSubmit}>\n        <Field.Root invalid={invalid} hasError>\n          <Field.Label>Email</Field.Label>\n          <Input\n            type=\"email\"\n            name=\"email\"\n            value={email}\n            onChange={(event) => setEmail(event.target.value)}\n            required\n          />\n          <Field.Description>Used for confirmations.</Field.Description>\n          <Field.Error>Enter a valid email address.</Field.Error>\n        </Field.Root>\n        <button type=\"submit\">Save</button>\n        {submitted ? <p role=\"status\">Saved.</p> : null}\n      </form>\n    </div>\n  )\n}\n"
@@ -4225,16 +4394,40 @@
       "since": "1.0.0-rc.0",
       "summary": "Adds prefixes, suffixes, addons, and actions around an input.",
       "summaryZh": "在输入框周围添加前缀、后缀、附加项和操作。",
-      "whenToUse": [],
-      "whenToUseZh": [],
-      "notes": [],
-      "notesZh": [],
+      "whenToUse": [
+        "Use for prefixes, suffixes, units, or attached actions around an input.",
+        "Use to visually join an input with a button, icon, or text.",
+        "Use when the native input semantics should stay intact and only the wrapper changes."
+      ],
+      "whenToUseZh": [
+        "需要在输入框前后放置前缀、后缀、单位或附加操作时使用。",
+        "需要让输入框与按钮、图标或文本形成一个视觉整体时使用。",
+        "需要保持原生输入框语义、只增加外层布局时使用。"
+      ],
+      "notes": [
+        "InputGroup is visual composition only; it does not own the value or change the native input API.",
+        "Prefix or suffix text does not replace a label; Field still provides the label.",
+        "Do not cram multiple independent inputs into one InputGroup; compose them with Field.",
+        "Attached buttons need accessible names; do not rely on an icon alone."
+      ],
+      "notesZh": [
+        "InputGroup 只负责视觉组合，不持有值，也不改变输入框的原生 API。",
+        "前缀/后缀文本不应替代标签；标签仍由 Field 提供。",
+        "需要多个独立输入时不要硬塞进一个 InputGroup；使用 Field 组合。",
+        "附加按钮必须有可访问名称；不要只用图标表达操作。"
+      ],
       "keywords": [
+        "addon",
+        "input group",
         "input-group",
         "InputGroup",
-        "输入框组"
+        "prefix",
+        "suffix",
+        "前后缀",
+        "输入框组",
+        "附加操作"
       ],
-      "contentLocale": null,
+      "contentLocale": "zh-CN",
       "parts": [
         {
           "name": "InputGroup.Root",
@@ -4421,25 +4614,25 @@
       "a11y": {
         "keyboard": [
           {
-            "keys": "Focus follows the wrapped control.",
-            "description": "Focus follows the wrapped control.",
-            "descriptionZh": ""
+            "keys": "Tab",
+            "description": "Focus moves through the input and attached actions in normal order.",
+            "descriptionZh": "焦点按正常顺序进入输入框与附加操作。"
           }
         ],
         "notes": [
           {
-            "text": "InputGroup is visual composition only and does not own the value.",
-            "textZh": ""
+            "text": "Prefixes and suffixes are visual aids; Field still connects the label and description to the input.",
+            "textZh": "前后缀只是视觉辅助；标签和说明仍通过 Field 关联到输入框。"
           }
         ]
       },
       "examples": [
         {
           "id": "basic",
-          "title": "basic",
-          "titleZh": "basic",
-          "description": "",
-          "descriptionZh": "",
+          "title": "Basic usage",
+          "titleZh": "基础用法",
+          "description": "Compose a text prefix and attached action around an input.",
+          "descriptionZh": "在输入框前后组合文本前缀与附加操作。",
           "path": "docs/components/examples/input-group/basic.tsx",
           "publishedPath": "docs/examples/input-group/basic.tsx",
           "source": "import { Input, InputGroup } from '@xui/react'\n\nexport default function InputGroupBasic() {\n  return (\n    <div data-testid=\"example-input-group-basic\">\n      <InputGroup.Root>\n        <InputGroup.Prefix>$</InputGroup.Prefix>\n        <Input aria-label=\"Notional\" defaultValue=\"2500\" />\n        <InputGroup.Suffix>USD</InputGroup.Suffix>\n      </InputGroup.Root>\n    </div>\n  )\n}\n"
@@ -4469,16 +4662,39 @@
       "since": "1.0.0-rc.0",
       "summary": "Native select element with the XUI control surface.",
       "summaryZh": "采用 XUI 控件外观的原生 select 元素。",
-      "whenToUse": [],
-      "whenToUseZh": [],
-      "notes": [],
-      "notesZh": [],
+      "whenToUse": [
+        "Use when native select behavior matters, such as mobile pickers, form submission, or autofill.",
+        "Use for short option lists that do not need a custom overlay.",
+        "Use when native semantics and XUI styling should meet in the middle."
+      ],
+      "whenToUseZh": [
+        "需要原生 select 的平台行为（移动端滚轮、表单提交、自动填充）时使用。",
+        "选项较少、无需自定义浮层时使用。",
+        "需要在原生语义和 XUI 外观之间取得平衡时使用。"
+      ],
+      "notes": [
+        "Use Select or Combobox for custom option rendering, filtering, or complex positioning.",
+        "NativeSelect is still a native select; control it with value/defaultValue and onChange.",
+        "Do not use native select to imitate complex interactions; multiple selection is not in the current contract.",
+        "Associate a label through Field or aria-label."
+      ],
+      "notesZh": [
+        "需要自定义选项渲染、搜索过滤或复杂定位时用 Select 或 Combobox。",
+        "NativeSelect 仍是原生 select；值通过 value/defaultValue 与 onChange 控制。",
+        "不要用原生 select 模拟多选以外的复杂交互；多选不属于当前公开契约。",
+        "标签必须通过 Field 或 aria-label 关联。"
+      ],
       "keywords": [
+        "form",
+        "native",
         "native-select",
         "NativeSelect",
+        "option",
+        "select",
+        "下拉",
         "原生选择器"
       ],
-      "contentLocale": null,
+      "contentLocale": "zh-CN",
       "parts": [
         {
           "name": "NativeSelect",
@@ -4554,35 +4770,35 @@
       "a11y": {
         "keyboard": [
           {
-            "keys": "Uses native select keyboard behavior.",
-            "description": "Uses native select keyboard behavior.",
-            "descriptionZh": ""
+            "keys": "Native select",
+            "description": "Use the browser select keyboard behavior.",
+            "descriptionZh": "使用浏览器的 select 键盘行为。"
           }
         ],
         "notes": [
           {
-            "text": "NativeSelect is the native select; use it when platform behavior matters.",
-            "textZh": ""
+            "text": "Keep native select semantics; provide a label through Field or aria-label.",
+            "textZh": "保留原生 select 语义；标签通过 Field 或 aria-label 提供。"
           }
         ]
       },
       "examples": [
         {
           "id": "basic",
-          "title": "basic",
-          "titleZh": "basic",
-          "description": "",
-          "descriptionZh": "",
+          "title": "Basic usage",
+          "titleZh": "基础用法",
+          "description": "Use native select semantics to show a fixed set of options.",
+          "descriptionZh": "使用原生 select 语义展示一组固定选项。",
           "path": "docs/components/examples/native-select/basic.tsx",
           "publishedPath": "docs/examples/native-select/basic.tsx",
           "source": "import { NativeSelect } from '@xui/react'\n\nexport default function NativeSelectBasic() {\n  return (\n    <div data-testid=\"example-native-select-basic\">\n      <NativeSelect aria-label=\"Side\" defaultValue=\"buy\">\n        <option value=\"buy\">Buy</option>\n        <option value=\"sell\">Sell</option>\n      </NativeSelect>\n    </div>\n  )\n}\n"
         },
         {
           "id": "states",
-          "title": "states",
-          "titleZh": "states",
-          "description": "",
-          "descriptionZh": "",
+          "title": "States",
+          "titleZh": "状态",
+          "description": "Show disabled and invalid states.",
+          "descriptionZh": "展示禁用与无效状态。",
           "path": "docs/components/examples/native-select/states.tsx",
           "publishedPath": "docs/examples/native-select/states.tsx",
           "source": "import { Field, NativeSelect } from '@xui/react'\n\nexport default function NativeSelectStates() {\n  return (\n    <div data-testid=\"example-native-select-states\" style={{ display: 'grid', gap: 12, maxWidth: 320 }}>\n      <NativeSelect aria-label=\"Disabled side\" defaultValue=\"buy\" disabled>\n        <option value=\"buy\">Buy</option>\n        <option value=\"sell\">Sell</option>\n      </NativeSelect>\n      <Field.Root invalid hasError>\n        <Field.Label>Venue</Field.Label>\n        <NativeSelect defaultValue=\"\" required aria-invalid>\n          <option value=\"\" disabled>\n            Choose a venue\n          </option>\n          <option value=\"nasdaq\">NASDAQ</option>\n          <option value=\"nyse\">NYSE</option>\n        </NativeSelect>\n        <Field.Error>Choose a venue.</Field.Error>\n      </Field.Root>\n    </div>\n  )\n}\n"
@@ -4612,16 +4828,39 @@
       "since": "1.0.0-rc.0",
       "summary": "Numeric input with native number semantics.",
       "summaryZh": "具有原生数字语义的数字输入框。",
-      "whenToUse": [],
-      "whenToUseZh": [],
-      "notes": [],
-      "notesZh": [],
+      "whenToUse": [
+        "Use when users enter a number and native number semantics should remain.",
+        "Use when min, max, or step constraints are needed.",
+        "Use for numeric keyboard hints and native validation."
+      ],
+      "whenToUseZh": [
+        "需要输入数字、并保留原生 number 语义时使用。",
+        "需要最小/最大/步长约束时使用。",
+        "需要数字键盘提示与原生校验时使用。"
+      ],
+      "notes": [
+        "NumberField carries no trading semantics; pricing and quantity rules belong to the application.",
+        "Formatting such as thousands separators or currency belongs to the application or a wrapper.",
+        "Do not use NumberField as a slider or stepper; it remains a text input.",
+        "Floating-point precision is the application’s concern; the component does not change native numeric behavior."
+      ],
+      "notesZh": [
+        "NumberField 不包含交易语义；价格、数量等业务规则由应用处理。",
+        "需要格式化展示（千分位、货币）时由应用或上层组件负责。",
+        "不要用 NumberField 代替滑块或步进器；它仍是文本输入。",
+        "浮点精度问题由应用处理，组件不改变原生数值行为。"
+      ],
       "keywords": [
+        "input",
+        "number",
         "number-field",
         "NumberField",
+        "numeric",
+        "stepper",
+        "数字",
         "数字输入框"
       ],
-      "contentLocale": null,
+      "contentLocale": "zh-CN",
       "parts": [
         {
           "name": "NumberField",
@@ -4747,35 +4986,35 @@
       "a11y": {
         "keyboard": [
           {
-            "keys": "Arrow keys step the value where the browser supports it.",
-            "description": "Arrow keys step the value where the browser supports it.",
-            "descriptionZh": ""
+            "keys": "Arrow keys",
+            "description": "Step the value where the browser supports it.",
+            "descriptionZh": "在浏览器支持时按步长调整数值。"
           }
         ],
         "notes": [
           {
-            "text": "NumberField is a generic numeric control; it carries no trading semantics.",
-            "textZh": ""
+            "text": "Keep native number semantics; explain range and step in visible guidance.",
+            "textZh": "保留原生 number 语义；范围与步长应同时通过可见说明表达。"
           }
         ]
       },
       "examples": [
         {
           "id": "basic",
-          "title": "basic",
-          "titleZh": "basic",
-          "description": "",
-          "descriptionZh": "",
+          "title": "Basic usage",
+          "titleZh": "基础用法",
+          "description": "Enter a number with native number semantics, step, and range constraints.",
+          "descriptionZh": "使用原生 number 语义输入数字，并保留步长与范围约束。",
           "path": "docs/components/examples/number-field/basic.tsx",
           "publishedPath": "docs/examples/number-field/basic.tsx",
           "source": "import { NumberField } from '@xui/react'\n\nexport default function NumberFieldBasic() {\n  return (\n    <div data-testid=\"example-number-field-basic\">\n      <NumberField aria-label=\"Quantity\" defaultValue={10} min={0} step={1} />\n    </div>\n  )\n}\n"
         },
         {
           "id": "states",
-          "title": "states",
-          "titleZh": "states",
-          "description": "",
-          "descriptionZh": "",
+          "title": "States",
+          "titleZh": "状态",
+          "description": "Show disabled and read-only states.",
+          "descriptionZh": "展示禁用与只读状态。",
           "path": "docs/components/examples/number-field/states.tsx",
           "publishedPath": "docs/examples/number-field/states.tsx",
           "source": "import { Field, NumberField } from '@xui/react'\n\nexport default function NumberFieldStates() {\n  return (\n    <div data-testid=\"example-number-field-states\" style={{ display: 'grid', gap: 12, maxWidth: 320 }}>\n      <NumberField aria-label=\"Disabled quantity\" disabled defaultValue={10} />\n      <NumberField aria-label=\"Read-only quantity\" readOnly defaultValue={25} />\n      <Field.Root invalid hasError>\n        <Field.Label>Invalid quantity</Field.Label>\n        <NumberField defaultValue={-1} min={0} required />\n        <Field.Error>Quantity must be zero or greater.</Field.Error>\n      </Field.Root>\n    </div>\n  )\n}\n"
@@ -4805,16 +5044,39 @@
       "since": "1.0.0-rc.0",
       "summary": "Single-choice group with roving focus and Radio items.",
       "summaryZh": "带漫游焦点的单选组，由 Radio 项组成。",
-      "whenToUse": [],
-      "whenToUseZh": [],
-      "notes": [],
-      "notesZh": [],
+      "whenToUse": [
+        "Use when users must choose exactly one option from a set.",
+        "Use when the option count is small enough to show all choices at once.",
+        "Use when arrow keys should move and select within the group."
+      ],
+      "whenToUseZh": [
+        "需要从一组互斥选项中选择一个时使用。",
+        "选项数量较少、希望用户一眼看到全部选项时使用。",
+        "需要方向键在组内移动并立即选择时使用。"
+      ],
+      "notes": [
+        "The group owns value; Radio only supplies an option value.",
+        "Use Select or Combobox for many options instead of filling the page with a long list.",
+        "Choose a default only when the business value is genuinely known.",
+        "Do not use RadioGroup for multiple selection; use Checkbox."
+      ],
+      "notesZh": [
+        "组负责 value；Radio 只提供选项值。",
+        "选项较多时用 Select 或 Combobox，避免长列表占满页面。",
+        "默认选中项要符合业务默认值，不要为了“看起来完整”强行预选。",
+        "不要用 RadioGroup 表达多选；多选用 Checkbox。"
+      ],
       "keywords": [
+        "choice",
+        "radio",
+        "radio group",
         "radio-group",
         "RadioGroup",
-        "单选组"
+        "单选",
+        "单选组",
+        "选项"
       ],
-      "contentLocale": null,
+      "contentLocale": "zh-CN",
       "parts": [
         {
           "name": "RadioGroup",
@@ -4859,14 +5121,14 @@
               "type": "string",
               "optional": true,
               "description": "Current value.",
-              "descriptionZh": "当前值。"
+              "descriptionZh": "受控的选中值。"
             },
             {
               "name": "defaultValue",
               "type": "string",
               "optional": true,
               "description": "Initial value for uncontrolled usage.",
-              "descriptionZh": "非受控用法下的初始值。"
+              "descriptionZh": "非受控用法下的初始选中值。"
             },
             {
               "name": "onValueChange",
@@ -4968,7 +5230,7 @@
               "type": "string",
               "optional": false,
               "description": "Current value.",
-              "descriptionZh": "当前值。"
+              "descriptionZh": "受控的选中值。"
             }
           ]
         }
@@ -4979,14 +5241,14 @@
           "type": "string",
           "optional": true,
           "description": "Current value.",
-          "descriptionZh": "当前值。"
+          "descriptionZh": "受控的选中值。"
         },
         {
           "name": "defaultValue",
           "type": "string",
           "optional": true,
           "description": "Initial value for uncontrolled usage.",
-          "descriptionZh": "非受控用法下的初始值。"
+          "descriptionZh": "非受控用法下的初始选中值。"
         },
         {
           "name": "onValueChange",
@@ -5047,35 +5309,35 @@
       "a11y": {
         "keyboard": [
           {
-            "keys": "Arrow keys move and select within the group.",
-            "description": "Arrow keys move and select within the group.",
-            "descriptionZh": ""
+            "keys": "Arrow keys",
+            "description": "Move and select within the group.",
+            "descriptionZh": "在组内移动并选择选项。"
           }
         ],
         "notes": [
           {
-            "text": "The group owns value; Radio only supplies a value.",
-            "textZh": ""
+            "text": "The group uses radiogroup semantics; every Radio has an accessible name.",
+            "textZh": "组使用 radiogroup 语义；每个 Radio 都有可访问名称。"
           }
         ]
       },
       "examples": [
         {
           "id": "basic",
-          "title": "basic",
-          "titleZh": "basic",
-          "description": "",
-          "descriptionZh": "",
+          "title": "Basic usage",
+          "titleZh": "基础用法",
+          "description": "A set of mutually exclusive options with arrow-key selection.",
+          "descriptionZh": "一组互斥选项，使用方向键移动并选择。",
           "path": "docs/components/examples/radio-group/basic.tsx",
           "publishedPath": "docs/examples/radio-group/basic.tsx",
           "source": "import { Radio, RadioGroup } from '@xui/react'\n\nexport default function RadioGroupBasic() {\n  return (\n    <div data-testid=\"example-radio-group-basic\">\n      <RadioGroup defaultValue=\"free\" aria-label=\"Plan\">\n        <Radio value=\"free\">Free</Radio>\n        <Radio value=\"pro\">Pro</Radio>\n      </RadioGroup>\n    </div>\n  )\n}\n"
         },
         {
           "id": "states",
-          "title": "states",
-          "titleZh": "states",
-          "description": "",
-          "descriptionZh": "",
+          "title": "States",
+          "titleZh": "状态",
+          "description": "Show selected, unselected, and disabled states.",
+          "descriptionZh": "展示选中、未选中与禁用状态。",
           "path": "docs/components/examples/radio-group/states.tsx",
           "publishedPath": "docs/examples/radio-group/states.tsx",
           "source": "import { Radio, RadioGroup } from '@xui/react'\n\nexport default function RadioGroupStates() {\n  return (\n    <div data-testid=\"example-radio-group-states\" style={{ display: 'grid', gap: 12 }}>\n      <RadioGroup defaultValue=\"limit\" aria-label=\"Order type\">\n        <Radio value=\"market\">Market</Radio>\n        <Radio value=\"limit\">Limit</Radio>\n        <Radio value=\"stop\">Stop</Radio>\n      </RadioGroup>\n      <RadioGroup defaultValue=\"day\" disabled aria-label=\"Disabled order type\">\n        <Radio value=\"day\">Day</Radio>\n        <Radio value=\"gtc\">GTC</Radio>\n      </RadioGroup>\n      <RadioGroup orientation=\"horizontal\" defaultValue=\"buy\" aria-label=\"Side\">\n        <Radio value=\"buy\">Buy</Radio>\n        <Radio value=\"sell\">Sell</Radio>\n      </RadioGroup>\n    </div>\n  )\n}\n"
@@ -5692,16 +5954,38 @@
       "since": "1.0.0-rc.0",
       "summary": "Persistent on/off control with switch semantics.",
       "summaryZh": "具有开关语义的持久化开关控件。",
-      "whenToUse": [],
-      "whenToUseZh": [],
-      "notes": [],
-      "notesZh": [],
+      "whenToUse": [
+        "Use for a persistent toggle that applies immediately, such as enabling notifications.",
+        "Use when switch semantics fit better than choice semantics.",
+        "Use for controlled or uncontrolled boolean state."
+      ],
+      "whenToUseZh": [
+        "需要立即生效的持久开关（如启用通知）时使用。",
+        "需要 switch 语义而不是“选择”语义时使用。",
+        "需要受控或非受控的布尔状态时使用。"
+      ],
+      "notes": [
+        "Switch uses role=switch and has no indeterminate state; use Checkbox mixed for partial selection.",
+        "Use Checkbox when the choice should apply only after the user saves.",
+        "Associate a label with the switch and explain the effect of turning it on.",
+        "Toggle feedback should be immediate; roll back and explain when an async change fails."
+      ],
+      "notesZh": [
+        "Switch 使用 role=switch，没有不确定状态；部分选中用 Checkbox 的 mixed。",
+        "需要用户点击“保存”后才生效的选项用 Checkbox。",
+        "标签必须与开关关联，并说明开启后的效果。",
+        "切换应立即反馈；异步失败时要回滚并提示。"
+      ],
       "keywords": [
+        "on off",
         "switch",
         "Switch",
+        "toggle",
+        "切换",
+        "启用",
         "开关"
       ],
-      "contentLocale": null,
+      "contentLocale": "zh-CN",
       "parts": [
         {
           "name": "Switch",
@@ -5766,21 +6050,21 @@
               "type": "boolean",
               "optional": true,
               "description": "Controlled checked state.",
-              "descriptionZh": "受控的选中状态。"
+              "descriptionZh": "受控的开启状态。"
             },
             {
               "name": "defaultChecked",
               "type": "boolean",
               "optional": true,
               "description": "Initial checked state for uncontrolled usage.",
-              "descriptionZh": "非受控用法下的初始选中状态。"
+              "descriptionZh": "非受控用法下的初始开启状态。"
             },
             {
               "name": "onCheckedChange",
               "type": "((checked: boolean) => void)",
               "optional": true,
               "description": "Called with the next checked state.",
-              "descriptionZh": "选中状态变化时返回下一个状态。"
+              "descriptionZh": "开启状态变化时返回下一个状态。"
             },
             {
               "name": "required",
@@ -5819,21 +6103,21 @@
           "type": "boolean",
           "optional": true,
           "description": "Controlled checked state.",
-          "descriptionZh": "受控的选中状态。"
+          "descriptionZh": "受控的开启状态。"
         },
         {
           "name": "defaultChecked",
           "type": "boolean",
           "optional": true,
           "description": "Initial checked state for uncontrolled usage.",
-          "descriptionZh": "非受控用法下的初始选中状态。"
+          "descriptionZh": "非受控用法下的初始开启状态。"
         },
         {
           "name": "onCheckedChange",
           "type": "((checked: boolean) => void)",
           "optional": true,
           "description": "Called with the next checked state.",
-          "descriptionZh": "选中状态变化时返回下一个状态。"
+          "descriptionZh": "开启状态变化时返回下一个状态。"
         },
         {
           "name": "required",
@@ -5882,35 +6166,35 @@
       "a11y": {
         "keyboard": [
           {
-            "keys": "Space toggles the switch.",
-            "description": "Space toggles the switch.",
-            "descriptionZh": ""
+            "keys": "Space",
+            "description": "Toggle the switch.",
+            "descriptionZh": "切换开关状态。"
           }
         ],
         "notes": [
           {
-            "text": "Switch uses role=switch; it has no indeterminate state.",
-            "textZh": ""
+            "text": "Use role=switch and aria-checked; the label should explain the effect of enabling it.",
+            "textZh": "使用 role=switch 和 aria-checked；标签应说明开启后的效果。"
           }
         ]
       },
       "examples": [
         {
           "id": "basic",
-          "title": "basic",
-          "titleZh": "basic",
-          "description": "",
-          "descriptionZh": "",
+          "title": "Basic usage",
+          "titleZh": "基础用法",
+          "description": "Associate a label with a switch that applies immediately.",
+          "descriptionZh": "用标签关联一个立即生效的开关。",
           "path": "docs/components/examples/switch/basic.tsx",
           "publishedPath": "docs/examples/switch/basic.tsx",
           "source": "import { Switch } from '@xui/react'\n\nexport default function SwitchBasic() {\n  return (\n    <div data-testid=\"example-switch-basic\">\n      <Switch aria-label=\"Live updates\" defaultChecked />\n    </div>\n  )\n}\n"
         },
         {
           "id": "states",
-          "title": "states",
-          "titleZh": "states",
-          "description": "",
-          "descriptionZh": "",
+          "title": "States",
+          "titleZh": "状态",
+          "description": "Show on, off, and disabled states.",
+          "descriptionZh": "展示开启、关闭与禁用状态。",
           "path": "docs/components/examples/switch/states.tsx",
           "publishedPath": "docs/examples/switch/states.tsx",
           "source": "import { Switch } from '@xui/react'\n\nexport default function SwitchStates() {\n  return (\n    <div data-testid=\"example-switch-states\" style={{ display: 'flex', flexWrap: 'wrap', gap: 16 }}>\n      <Switch aria-label=\"Off\" />\n      <Switch aria-label=\"On\" defaultChecked />\n      <Switch aria-label=\"Disabled on\" defaultChecked disabled />\n      <Switch aria-label=\"Disabled off\" disabled />\n    </div>\n  )\n}\n"
@@ -5940,16 +6224,37 @@
       "since": "1.0.0-rc.0",
       "summary": "Native multi-line text control.",
       "summaryZh": "采用 XUI 控件外观的原生多行文本输入控件。",
-      "whenToUse": [],
-      "whenToUseZh": [],
-      "notes": [],
-      "notesZh": [],
+      "whenToUse": [
+        "Use for multi-line text such as notes, descriptions, or messages.",
+        "Use when native textarea wrapping, selection, and form behavior are required.",
+        "Use with Field to provide a label, description, and error."
+      ],
+      "whenToUseZh": [
+        "需要输入多行文本（备注、描述、消息）时使用。",
+        "需要原生 textarea 的换行、选区和表单行为时使用。",
+        "需要与 Field 组合标签、说明和错误时使用。"
+      ],
+      "notes": [
+        "Use Input for single-line text, Select for fixed options, and NumberField for numbers.",
+        "Textarea is native; control it with value/defaultValue and native onChange.",
+        "When limiting length, show a remaining count instead of relying only on maxLength.",
+        "If users can resize it, make sure the layout does not break adjacent content."
+      ],
+      "notesZh": [
+        "单行文本用 Input；固定选项用 Select；数字用 NumberField。",
+        "Textarea 是原生控件，值通过 value/defaultValue 与原生 onChange 控制。",
+        "需要限制长度时同时展示剩余字数，不要只依赖 maxLength。",
+        "允许用户调整高度时要保证布局不会破坏相邻内容。"
+      ],
       "keywords": [
+        "multiline",
+        "text",
         "textarea",
         "Textarea",
-        "多行文本框"
+        "多行文本框",
+        "文本域"
       ],
-      "contentLocale": null,
+      "contentLocale": "zh-CN",
       "parts": [
         {
           "name": "Textarea",
@@ -6045,35 +6350,35 @@
       "a11y": {
         "keyboard": [
           {
-            "keys": "Uses native textarea keyboard behavior.",
-            "description": "Uses native textarea keyboard behavior.",
-            "descriptionZh": ""
+            "keys": "Native text input",
+            "description": "Use the browser multi-line text editing behavior.",
+            "descriptionZh": "使用浏览器的多行文本编辑键盘行为。"
           }
         ],
         "notes": [
           {
-            "text": "Textarea is a native textarea; use native React onChange.",
-            "textZh": ""
+            "text": "Provide a label through Field or aria-label; associate error text with the control.",
+            "textZh": "必须通过 Field 或 aria-label 提供标签；错误说明要与控件关联。"
           }
         ]
       },
       "examples": [
         {
           "id": "basic",
-          "title": "basic",
-          "titleZh": "basic",
-          "description": "",
-          "descriptionZh": "",
+          "title": "Basic usage",
+          "titleZh": "基础用法",
+          "description": "Enter multiple lines with a native textarea.",
+          "descriptionZh": "使用原生 textarea 输入多行文本。",
           "path": "docs/components/examples/textarea/basic.tsx",
           "publishedPath": "docs/examples/textarea/basic.tsx",
           "source": "import { Textarea } from '@xui/react'\n\nexport default function TextareaBasic() {\n  return (\n    <div data-testid=\"example-textarea-basic\">\n      <Textarea aria-label=\"Desk note\" rows={3} defaultValue=\"Watch the open.\" />\n    </div>\n  )\n}\n"
         },
         {
           "id": "states",
-          "title": "states",
-          "titleZh": "states",
-          "description": "",
-          "descriptionZh": "",
+          "title": "States",
+          "titleZh": "状态",
+          "description": "Show disabled and read-only states.",
+          "descriptionZh": "展示禁用与只读状态。",
           "path": "docs/components/examples/textarea/states.tsx",
           "publishedPath": "docs/examples/textarea/states.tsx",
           "source": "import { Field, Textarea } from '@xui/react'\n\nexport default function TextareaStates() {\n  return (\n    <div data-testid=\"example-textarea-states\" style={{ display: 'grid', gap: 12, maxWidth: 340 }}>\n      <Textarea aria-label=\"Disabled note\" disabled defaultValue=\"Disabled\" rows={2} />\n      <Textarea aria-label=\"Read-only note\" readOnly defaultValue=\"Read only\" rows={2} />\n      <Field.Root invalid hasError>\n        <Field.Label>Invalid note</Field.Label>\n        <Textarea defaultValue=\"Short\" rows={2} required />\n        <Field.Error>Use at least twenty characters.</Field.Error>\n      </Field.Root>\n    </div>\n  )\n}\n"
@@ -6707,16 +7012,39 @@
       "since": "1.0.0-rc.0",
       "summary": "Pointer-positioned menu opened by right click or the context-menu key.",
       "summaryZh": "由右键或上下文菜单键在指针位置打开的菜单。",
-      "whenToUse": [],
-      "whenToUseZh": [],
-      "notes": [],
-      "notesZh": [],
+      "whenToUse": [
+        "Use to offer actions related to the object under the pointer.",
+        "Use when right-click or the context-menu key should open a command menu.",
+        "Use when items need checkbox, radio, or nested submenu behavior."
+      ],
+      "whenToUseZh": [
+        "需要在指针位置提供与当前对象相关的操作时使用。",
+        "需要右键或上下文菜单键打开一组命令时使用。",
+        "需要菜单项包含复选、单选或子菜单时使用。"
+      ],
+      "notes": [
+        "ContextMenu is positioned by the pointer and exposes no side or distance props.",
+        "Items are not links; compose a link with render when navigation is needed.",
+        "Provide a keyboard path to open the menu, usually the context-menu key or an application shortcut.",
+        "Use DropdownMenu for button-triggered menus and Dialog for modal content."
+      ],
+      "notesZh": [
+        "ContextMenu 由指针位置决定位置，不暴露 side/distance 等定位属性。",
+        "菜单项不是链接；需要导航时通过 render 组合链接组件。",
+        "必须保证键盘用户也能打开菜单（上下文菜单键或应用提供的替代入口）。",
+        "需要按钮触发的菜单用 DropdownMenu；需要模态内容用 Dialog。"
+      ],
       "keywords": [
+        "command",
+        "context menu",
         "context-menu",
         "ContextMenu",
-        "上下文菜单"
+        "right click",
+        "上下文菜单",
+        "右键",
+        "菜单"
       ],
-      "contentLocale": null,
+      "contentLocale": "zh-CN",
       "parts": [
         {
           "name": "ContextMenu.Root",
@@ -6835,7 +7163,7 @@
               "type": "((reason: ContextMenuDismissReason) => void)",
               "optional": true,
               "description": "Called when the notification is dismissed.",
-              "descriptionZh": "通知被关闭时调用。"
+              "descriptionZh": "请求关闭时调用。"
             }
           ]
         },
@@ -7429,7 +7757,7 @@
           "type": "((reason: ContextMenuDismissReason) => void)",
           "optional": true,
           "description": "Called when the notification is dismissed.",
-          "descriptionZh": "通知被关闭时调用。"
+          "descriptionZh": "请求关闭时调用。"
         },
         {
           "name": "typeaheadText",
@@ -7568,25 +7896,35 @@
       "a11y": {
         "keyboard": [
           {
-            "keys": "The context-menu key opens the menu; Arrow keys and Escape work as in DropdownMenu.",
-            "description": "The context-menu key opens the menu; Arrow keys and Escape work as in DropdownMenu.",
-            "descriptionZh": ""
+            "keys": "Context menu key",
+            "description": "Open the menu at the focused element.",
+            "descriptionZh": "在焦点位置打开菜单。"
+          },
+          {
+            "keys": "Arrow keys",
+            "description": "Move between menu items.",
+            "descriptionZh": "在菜单项之间移动。"
+          },
+          {
+            "keys": "Escape",
+            "description": "Close the menu and return focus to the trigger.",
+            "descriptionZh": "关闭菜单并把焦点还给触发位置。"
           }
         ],
         "notes": [
           {
-            "text": "ContextMenu is pointer-positioned and exposes no positioning props.",
-            "textZh": ""
+            "text": "The menu uses menu/menuitem semantics; keyboard users must reach the same commands.",
+            "textZh": "菜单使用 menu/menuitem 语义；键盘必须能到达同一组命令。"
           }
         ]
       },
       "examples": [
         {
           "id": "basic",
-          "title": "basic",
-          "titleZh": "basic",
-          "description": "",
-          "descriptionZh": "",
+          "title": "Basic usage",
+          "titleZh": "基础用法",
+          "description": "Right-click a target to open a menu and run a command.",
+          "descriptionZh": "在目标区域右键打开菜单，并执行一条命令。",
           "path": "docs/components/examples/context-menu/basic.tsx",
           "publishedPath": "docs/examples/context-menu/basic.tsx",
           "source": "import { ContextMenu } from '@xui/react'\n\nexport default function ContextMenuBasic() {\n  return (\n    <div data-testid=\"example-context-menu-basic\">\n      <ContextMenu.Root>\n        <ContextMenu.Trigger tabIndex={0}>Right-click this region</ContextMenu.Trigger>\n        <ContextMenu.Content>\n          <ContextMenu.Item typeaheadText=\"Copy\">Copy</ContextMenu.Item>\n          <ContextMenu.Item typeaheadText=\"Paste\" disabled>Paste</ContextMenu.Item>\n          <ContextMenu.Separator />\n          <ContextMenu.Sub>\n            <ContextMenu.SubTrigger typeaheadText=\"More\">More</ContextMenu.SubTrigger>\n            <ContextMenu.SubContent>\n              <ContextMenu.Item typeaheadText=\"Export\">Export</ContextMenu.Item>\n            </ContextMenu.SubContent>\n          </ContextMenu.Sub>\n        </ContextMenu.Content>\n      </ContextMenu.Root>\n    </div>\n  )\n}\n"
@@ -8675,16 +9013,39 @@
       "since": "1.0.0-rc.0",
       "summary": "Button-triggered menu with checkbox, radio, and nested submenus.",
       "summaryZh": "由按钮触发的菜单，支持复选、单选和嵌套子菜单。",
-      "whenToUse": [],
-      "whenToUseZh": [],
-      "notes": [],
-      "notesZh": [],
+      "whenToUse": [
+        "Use when a button should reveal a set of commands that is too large to lay out directly.",
+        "Use for checkbox items, radio items, or nested submenus.",
+        "Use when the full menu keyboard model is required."
+      ],
+      "whenToUseZh": [
+        "需要按钮触发一组命令、并且命令数量不适合直接铺开时使用。",
+        "需要复选、单选或嵌套子菜单时使用。",
+        "需要完整的菜单键盘模型（方向键、Escape、预输入）时使用。"
+      ],
+      "notes": [
+        "Items are not links; compose a router link with render for navigation.",
+        "The trigger must expose its expanded state and remain keyboard operable.",
+        "Do not put long forms in a DropdownMenu; use Popover or Dialog for complex content.",
+        "Separate destructive commands and state the consequence in the label."
+      ],
+      "notesZh": [
+        "菜单项不是链接；需要导航时通过 render 组合路由链接。",
+        "触发按钮应暴露展开状态，并保持可键盘操作。",
+        "不要用 DropdownMenu 承载长表单；复杂内容用 Popover 或 Dialog。",
+        "危险命令应与普通命令分开，并在文案中说明后果。"
+      ],
       "keywords": [
+        "checkbox item",
+        "dropdown menu",
         "dropdown-menu",
         "DropdownMenu",
-        "下拉菜单"
+        "submenu",
+        "下拉菜单",
+        "命令",
+        "菜单"
       ],
-      "contentLocale": null,
+      "contentLocale": "zh-CN",
       "parts": [
         {
           "name": "DropdownMenu.Root",
@@ -9633,25 +9994,40 @@
       "a11y": {
         "keyboard": [
           {
-            "keys": "Arrow keys move, Enter activates, Escape closes, typeahead jumps to items.",
-            "description": "Arrow keys move, Enter activates, Escape closes, typeahead jumps to items.",
-            "descriptionZh": ""
+            "keys": "Arrow keys",
+            "description": "Move between menu items.",
+            "descriptionZh": "在菜单项之间移动。"
+          },
+          {
+            "keys": "Enter",
+            "description": "Activate the focused item.",
+            "descriptionZh": "执行当前菜单项。"
+          },
+          {
+            "keys": "Escape",
+            "description": "Close the menu and return focus to the trigger.",
+            "descriptionZh": "关闭菜单并把焦点还给触发器。"
+          },
+          {
+            "keys": "Character keys",
+            "description": "Jump to a matching item by typeahead.",
+            "descriptionZh": "按文本预输入跳转到匹配项。"
           }
         ],
         "notes": [
           {
-            "text": "Menu items are not links; compose a link with render when navigation is needed.",
-            "textZh": ""
+            "text": "The menu uses menu/menuitem semantics; submenus stay associated with their parent item.",
+            "textZh": "菜单使用 menu/menuitem 语义；子菜单与父项保持关联。"
           }
         ]
       },
       "examples": [
         {
           "id": "basic",
-          "title": "basic",
-          "titleZh": "basic",
-          "description": "",
-          "descriptionZh": "",
+          "title": "Basic usage",
+          "titleZh": "基础用法",
+          "description": "Open a menu from a button and run a command.",
+          "descriptionZh": "由按钮打开菜单，并执行一条命令。",
           "path": "docs/components/examples/dropdown-menu/basic.tsx",
           "publishedPath": "docs/examples/dropdown-menu/basic.tsx",
           "source": "import { DropdownMenu } from '@xui/react'\n\nexport default function DropdownMenuBasic() {\n  return (\n    <div data-testid=\"example-dropdown-menu-basic\">\n      <DropdownMenu.Root>\n        <DropdownMenu.Trigger>Actions</DropdownMenu.Trigger>\n        <DropdownMenu.Content>\n          <DropdownMenu.Label>Trade</DropdownMenu.Label>\n          <DropdownMenu.Item typeaheadText=\"Buy\">Buy</DropdownMenu.Item>\n          <DropdownMenu.Item typeaheadText=\"Sell\" disabled>Sell</DropdownMenu.Item>\n          <DropdownMenu.Separator />\n          <DropdownMenu.CheckboxItem defaultChecked typeaheadText=\"Auto\">\n            Auto refresh\n          </DropdownMenu.CheckboxItem>\n          <DropdownMenu.RadioGroup defaultValue=\"day\">\n            <DropdownMenu.RadioItem value=\"day\" typeaheadText=\"Day\">Day</DropdownMenu.RadioItem>\n            <DropdownMenu.RadioItem value=\"week\" typeaheadText=\"Week\">Week</DropdownMenu.RadioItem>\n          </DropdownMenu.RadioGroup>\n          <DropdownMenu.Sub>\n            <DropdownMenu.SubTrigger typeaheadText=\"More\">More</DropdownMenu.SubTrigger>\n            <DropdownMenu.SubContent>\n              <DropdownMenu.Item typeaheadText=\"Export\">Export</DropdownMenu.Item>\n            </DropdownMenu.SubContent>\n          </DropdownMenu.Sub>\n        </DropdownMenu.Content>\n      </DropdownMenu.Root>\n    </div>\n  )\n}\n"
@@ -10124,16 +10500,38 @@
       "since": "1.0.0-rc.0",
       "summary": "Non-interactive floating hint shown on hover or focus.",
       "summaryZh": "在悬停或聚焦时显示的非交互式浮动提示。",
-      "whenToUse": [],
-      "whenToUseZh": [],
-      "notes": [],
-      "notesZh": [],
+      "whenToUse": [
+        "Use to add a short explanation on hover or focus.",
+        "Use to explain icon buttons or unfamiliar controls.",
+        "Use for non-interactive hints that do not block the current task."
+      ],
+      "whenToUseZh": [
+        "需要在悬停或聚焦时补充简短说明时使用。",
+        "需要解释图标按钮或不熟悉的控件时使用。",
+        "需要非交互、不会阻挡当前任务的提示时使用。"
+      ],
+      "notes": [
+        "Tooltip content is not interactive; use Popover for buttons or inputs.",
+        "Do not put critical information or the only label in a Tooltip; touch users may never see it.",
+        "The trigger must be focusable for keyboard users to receive the Tooltip.",
+        "Escape should dismiss the Tooltip so it does not cover content."
+      ],
+      "notesZh": [
+        "Tooltip 内容不可交互；需要按钮或输入时用 Popover。",
+        "不要用 Tooltip 承载关键信息或唯一标签；它可能无法被触屏用户看到。",
+        "触发器必须可聚焦，Tooltip 才能在键盘用户处出现。",
+        "Escape 应关闭 Tooltip，避免遮挡内容。"
+      ],
       "keywords": [
+        "hint",
+        "hover",
         "tooltip",
         "Tooltip",
+        "悬停",
+        "提示",
         "文字提示"
       ],
-      "contentLocale": null,
+      "contentLocale": "zh-CN",
       "parts": [
         {
           "name": "Tooltip.Provider",
@@ -10147,7 +10545,7 @@
               "type": "number",
               "optional": true,
               "description": "Delay in milliseconds before the surface opens.",
-              "descriptionZh": "浮层打开前的延迟时间，单位为毫秒。"
+              "descriptionZh": "浮层打开前的延迟时间。"
             },
             {
               "name": "skipDelay",
@@ -10320,7 +10718,7 @@
               "optional": true,
               "default": "top",
               "description": "Preferred side of the trigger for the floating surface.",
-              "descriptionZh": "浮层相对触发器的首选方向。"
+              "descriptionZh": "提示相对触发器的首选方向。"
             },
             {
               "name": "distance",
@@ -10328,7 +10726,7 @@
               "optional": true,
               "default": "4",
               "description": "Distance in pixels between the trigger and the floating surface.",
-              "descriptionZh": "触发器与浮层之间的距离，单位为像素。"
+              "descriptionZh": "触发器与提示之间的距离。"
             },
             {
               "name": "align",
@@ -10336,7 +10734,7 @@
               "optional": true,
               "default": "center",
               "description": "Alignment of the floating surface relative to its trigger.",
-              "descriptionZh": "浮层相对于触发器的对齐方式。"
+              "descriptionZh": "提示相对触发器的对齐方式。"
             },
             {
               "name": "alignmentOffset",
@@ -10350,7 +10748,7 @@
               "type": "boolean",
               "optional": true,
               "description": "Keeps the floating surface inside the viewport when possible.",
-              "descriptionZh": "在可能的情况下让浮层保持位于视口内。"
+              "descriptionZh": "在可能的情况下让提示保持位于视口内。"
             },
             {
               "name": "viewportPadding",
@@ -10358,7 +10756,7 @@
               "optional": true,
               "default": "8",
               "description": "Minimum distance kept from the viewport edge.",
-              "descriptionZh": "与视口边缘保持的最小距离。"
+              "descriptionZh": "提示与视口边缘保持的最小距离。"
             }
           ]
         }
@@ -10369,7 +10767,7 @@
           "type": "number",
           "optional": true,
           "description": "Delay in milliseconds before the surface opens.",
-          "descriptionZh": "浮层打开前的延迟时间，单位为毫秒。"
+          "descriptionZh": "浮层打开前的延迟时间。"
         },
         {
           "name": "skipDelay",
@@ -10426,7 +10824,7 @@
           "optional": true,
           "default": "top",
           "description": "Preferred side of the trigger for the floating surface.",
-          "descriptionZh": "浮层相对触发器的首选方向。"
+          "descriptionZh": "提示相对触发器的首选方向。"
         },
         {
           "name": "distance",
@@ -10434,7 +10832,7 @@
           "optional": true,
           "default": "4",
           "description": "Distance in pixels between the trigger and the floating surface.",
-          "descriptionZh": "触发器与浮层之间的距离，单位为像素。"
+          "descriptionZh": "触发器与提示之间的距离。"
         },
         {
           "name": "align",
@@ -10442,7 +10840,7 @@
           "optional": true,
           "default": "center",
           "description": "Alignment of the floating surface relative to its trigger.",
-          "descriptionZh": "浮层相对于触发器的对齐方式。"
+          "descriptionZh": "提示相对触发器的对齐方式。"
         },
         {
           "name": "alignmentOffset",
@@ -10456,7 +10854,7 @@
           "type": "boolean",
           "optional": true,
           "description": "Keeps the floating surface inside the viewport when possible.",
-          "descriptionZh": "在可能的情况下让浮层保持位于视口内。"
+          "descriptionZh": "在可能的情况下让提示保持位于视口内。"
         },
         {
           "name": "viewportPadding",
@@ -10464,7 +10862,7 @@
           "optional": true,
           "default": "8",
           "description": "Minimum distance kept from the viewport edge.",
-          "descriptionZh": "与视口边缘保持的最小距离。"
+          "descriptionZh": "提示与视口边缘保持的最小距离。"
         }
       ],
       "typeShapes": [],
@@ -10482,25 +10880,30 @@
       "a11y": {
         "keyboard": [
           {
-            "keys": "Focus shows the tooltip; Escape dismisses it.",
-            "description": "Focus shows the tooltip; Escape dismisses it.",
-            "descriptionZh": ""
+            "keys": "Focus",
+            "description": "Show the tooltip when the trigger receives focus.",
+            "descriptionZh": "触发器获得焦点时显示提示。"
+          },
+          {
+            "keys": "Escape",
+            "description": "Dismiss the tooltip.",
+            "descriptionZh": "关闭提示。"
           }
         ],
         "notes": [
           {
-            "text": "Tooltip content is non-interactive and never holds actions.",
-            "textZh": ""
+            "text": "The tooltip is associated through aria-describedby; its content is not interactive.",
+            "textZh": "提示通过 aria-describedby 关联触发器；内容不可交互。"
           }
         ]
       },
       "examples": [
         {
           "id": "basic",
-          "title": "basic",
-          "titleZh": "basic",
-          "description": "",
-          "descriptionZh": "",
+          "title": "Basic usage",
+          "titleZh": "基础用法",
+          "description": "Show a short hint when the trigger is hovered or focused.",
+          "descriptionZh": "在悬停或聚焦触发器时显示简短提示。",
           "path": "docs/components/examples/tooltip/basic.tsx",
           "publishedPath": "docs/examples/tooltip/basic.tsx",
           "source": "import { Tooltip } from '@xui/react'\n\nexport default function TooltipBasic() {\n  return (\n    <div data-testid=\"example-tooltip-basic\">\n      <Tooltip.Root>\n        <Tooltip.Trigger>Hover for help</Tooltip.Trigger>\n        <Tooltip.Content>Shortcuts are listed in the help menu.</Tooltip.Content>\n      </Tooltip.Root>\n    </div>\n  )\n}\n"
@@ -10530,16 +10933,38 @@
       "since": "1.0.0-rc.0",
       "summary": "Disclosure list with single or multiple expanded items.",
       "summaryZh": "可单项或多项展开的折叠列表，用于收纳同级内容。",
-      "whenToUse": [],
-      "whenToUseZh": [],
-      "notes": [],
-      "notesZh": [],
+      "whenToUse": [
+        "Use to hide several groups of peer content behind headers and let users expand what they need.",
+        "Use when headers describe the content well enough that users do not need every detail at once.",
+        "Use selectionMode to switch between single-open and multiple-open behavior."
+      ],
+      "whenToUseZh": [
+        "需要把多组同级内容收进一个区域、让用户按需展开时使用。",
+        "标题足以说明内容、用户不需要同时看到全部细节时使用。",
+        "需要在单开（一次只展开一个）和多开之间切换时使用 selectionMode。"
+      ],
+      "notes": [
+        "Single mode allows the open panel to collapse by default; set allowCollapse when at least one panel must stay open.",
+        "Accordion groups content; it is not page navigation. Use Tabs or side navigation for routing.",
+        "Consider keepMounted for heavy panels so expanding does not remount content.",
+        "Accordion manages a set of panels; Collapsible is a single disclosure region."
+      ],
+      "notesZh": [
+        "单开模式默认允许再次点击已展开项收起全部面板；不希望收起时设置 allowCollapse。",
+        "手风琴适合内容分组，不适合页面级导航；导航请用 Tabs 或侧边导航。",
+        "面板内容较重时考虑 keepMounted，避免每次展开都重新挂载。",
+        "与 Collapsible 的区别：Collapsible 是单个折叠区域，Accordion 管理一组互斥或独立的面板。"
+      ],
       "keywords": [
         "accordion",
         "Accordion",
-        "手风琴"
+        "collapse",
+        "disclosure",
+        "展开",
+        "手风琴",
+        "折叠"
       ],
-      "contentLocale": null,
+      "contentLocale": "zh-CN",
       "parts": [
         {
           "name": "Accordion.Root (single)",
@@ -10553,35 +10978,35 @@
               "type": "'single'",
               "optional": false,
               "description": "Row selection mode: none, single, or multiple.",
-              "descriptionZh": "行选择模式：none、single 或 multiple。"
+              "descriptionZh": "单开或多开模式；单开时一次只展开一个面板。"
             },
             {
               "name": "allowCollapse",
               "type": "boolean",
               "optional": true,
               "description": "Whether the active panel may collapse to leave all panels closed.",
-              "descriptionZh": "是否允许再次点击已展开项，使所有面板都收起。"
+              "descriptionZh": "单开模式下是否允许再次点击已展开项，使所有面板收起。"
             },
             {
               "name": "value",
               "type": "string",
               "optional": true,
               "description": "Current value.",
-              "descriptionZh": "当前值。"
+              "descriptionZh": "受控展开的面板值；单开时是一个值，多开时是值数组。"
             },
             {
               "name": "defaultValue",
               "type": "string",
               "optional": true,
               "description": "Initial value for uncontrolled usage.",
-              "descriptionZh": "非受控用法下的初始值。"
+              "descriptionZh": "非受控用法下初始展开的面板值。"
             },
             {
               "name": "onValueChange",
               "type": "((value: string) => void)",
               "optional": true,
               "description": "Called with the next selected value.",
-              "descriptionZh": "选中值变化时返回下一个值。"
+              "descriptionZh": "展开项变化时返回下一个值。"
             },
             {
               "name": "disabled",
@@ -10625,28 +11050,28 @@
               "type": "'multiple'",
               "optional": false,
               "description": "Row selection mode: none, single, or multiple.",
-              "descriptionZh": "行选择模式：none、single 或 multiple。"
+              "descriptionZh": "单开或多开模式；单开时一次只展开一个面板。"
             },
             {
               "name": "value",
               "type": "string[]",
               "optional": true,
               "description": "Current value.",
-              "descriptionZh": "当前值。"
+              "descriptionZh": "受控展开的面板值；单开时是一个值，多开时是值数组。"
             },
             {
               "name": "defaultValue",
               "type": "string[]",
               "optional": true,
               "description": "Initial value for uncontrolled usage.",
-              "descriptionZh": "非受控用法下的初始值。"
+              "descriptionZh": "非受控用法下初始展开的面板值。"
             },
             {
               "name": "onValueChange",
               "type": "((value: string[]) => void)",
               "optional": true,
               "description": "Called with the next selected value.",
-              "descriptionZh": "选中值变化时返回下一个值。"
+              "descriptionZh": "展开项变化时返回下一个值。"
             },
             {
               "name": "disabled",
@@ -10721,7 +11146,7 @@
               "type": "string",
               "optional": false,
               "description": "Current value.",
-              "descriptionZh": "当前值。"
+              "descriptionZh": "受控展开的面板值；单开时是一个值，多开时是值数组。"
             },
             {
               "name": "disabled",
@@ -10898,35 +11323,35 @@
           "type": "'single'",
           "optional": false,
           "description": "Row selection mode: none, single, or multiple.",
-          "descriptionZh": "行选择模式：none、single 或 multiple。"
+          "descriptionZh": "单开或多开模式；单开时一次只展开一个面板。"
         },
         {
           "name": "allowCollapse",
           "type": "boolean",
           "optional": true,
           "description": "Whether the active panel may collapse to leave all panels closed.",
-          "descriptionZh": "是否允许再次点击已展开项，使所有面板都收起。"
+          "descriptionZh": "单开模式下是否允许再次点击已展开项，使所有面板收起。"
         },
         {
           "name": "value",
           "type": "string",
           "optional": true,
           "description": "Current value.",
-          "descriptionZh": "当前值。"
+          "descriptionZh": "受控展开的面板值；单开时是一个值，多开时是值数组。"
         },
         {
           "name": "defaultValue",
           "type": "string",
           "optional": true,
           "description": "Initial value for uncontrolled usage.",
-          "descriptionZh": "非受控用法下的初始值。"
+          "descriptionZh": "非受控用法下初始展开的面板值。"
         },
         {
           "name": "onValueChange",
           "type": "((value: string) => void)",
           "optional": true,
           "description": "Called with the next selected value.",
-          "descriptionZh": "选中值变化时返回下一个值。"
+          "descriptionZh": "展开项变化时返回下一个值。"
         },
         {
           "name": "disabled",
@@ -10983,35 +11408,40 @@
       "a11y": {
         "keyboard": [
           {
-            "keys": "Enter and Space expand; Arrow keys move between headers.",
-            "description": "Enter and Space expand; Arrow keys move between headers.",
-            "descriptionZh": ""
+            "keys": "Enter / Space",
+            "description": "Expand or collapse the focused panel.",
+            "descriptionZh": "展开或收起当前面板。"
+          },
+          {
+            "keys": "Arrow keys",
+            "description": "Move focus between panel headers.",
+            "descriptionZh": "在面板标题之间移动焦点。"
           }
         ],
         "notes": [
           {
-            "text": "selectionMode chooses single or multiple. Single mode can allow collapse.",
-            "textZh": ""
+            "text": "Header buttons expose aria-expanded; each panel stays associated with its header.",
+            "textZh": "标题按钮通过 aria-expanded 暴露展开状态；面板与标题保持关联。"
           }
         ]
       },
       "examples": [
         {
           "id": "basic",
-          "title": "basic",
-          "titleZh": "basic",
-          "description": "",
-          "descriptionZh": "",
+          "title": "Basic usage",
+          "titleZh": "基础用法",
+          "description": "Single-open accordion: one panel at a time for settings or grouped guidance.",
+          "descriptionZh": "单开手风琴：一次只展开一个面板，适合设置项或分组说明。",
           "path": "docs/components/examples/accordion/basic.tsx",
           "publishedPath": "docs/examples/accordion/basic.tsx",
           "source": "import { Accordion } from '@xui/react'\n\nexport default function AccordionBasic() {\n  return (\n    <div data-testid=\"example-accordion-basic\">\n      <Accordion.Root selectionMode=\"single\" defaultValue=\"shipping\">\n        <Accordion.Item value=\"shipping\">\n          <Accordion.Header>\n            <Accordion.Trigger>\n              Shipping\n              <Accordion.Indicator>+</Accordion.Indicator>\n            </Accordion.Trigger>\n          </Accordion.Header>\n          <Accordion.Content>Ships today.</Accordion.Content>\n        </Accordion.Item>\n        <Accordion.Item value=\"returns\">\n          <Accordion.Header>\n            <Accordion.Trigger>Returns</Accordion.Trigger>\n          </Accordion.Header>\n          <Accordion.Content>Thirty-day returns.</Accordion.Content>\n        </Accordion.Item>\n      </Accordion.Root>\n    </div>\n  )\n}\n"
         },
         {
           "id": "multiple",
-          "title": "multiple",
-          "titleZh": "multiple",
-          "description": "",
-          "descriptionZh": "",
+          "title": "Multiple open",
+          "titleZh": "多项展开",
+          "description": "Multiple mode: keep several panels open for side-by-side reading.",
+          "descriptionZh": "多开模式：允许同时展开多个面板，便于对照阅读。",
           "path": "docs/components/examples/accordion/multiple.tsx",
           "publishedPath": "docs/examples/accordion/multiple.tsx",
           "source": "import { Accordion } from '@xui/react'\n\nexport default function AccordionMultiple() {\n  return (\n    <div data-testid=\"example-accordion-multiple\">\n      <Accordion.Root selectionMode=\"multiple\" defaultValue={['shipping', 'returns']}>\n        <Accordion.Item value=\"shipping\">\n          <Accordion.Header>\n            <Accordion.Trigger>\n              Shipping\n              <Accordion.Indicator>+</Accordion.Indicator>\n            </Accordion.Trigger>\n          </Accordion.Header>\n          <Accordion.Content>Ships today.</Accordion.Content>\n        </Accordion.Item>\n        <Accordion.Item value=\"returns\">\n          <Accordion.Header>\n            <Accordion.Trigger>Returns</Accordion.Trigger>\n          </Accordion.Header>\n          <Accordion.Content>Thirty-day returns.</Accordion.Content>\n        </Accordion.Item>\n        <Accordion.Item value=\"fees\">\n          <Accordion.Header>\n            <Accordion.Trigger>Fees</Accordion.Trigger>\n          </Accordion.Header>\n          <Accordion.Content>No account fees.</Accordion.Content>\n        </Accordion.Item>\n      </Accordion.Root>\n    </div>\n  )\n}\n"
@@ -11041,16 +11471,38 @@
       "since": "1.0.0-rc.0",
       "summary": "Semantic trail of links ending in the current page.",
       "summaryZh": "以当前页面结尾的语义化链接路径。",
-      "whenToUse": [],
-      "whenToUseZh": [],
-      "notes": [],
-      "notesZh": [],
+      "whenToUse": [
+        "Use to show the current location and a return path in hierarchical pages.",
+        "Use when pages are deep and users may arrive from an external link.",
+        "Use when the current page should stay non-interactive and expose aria-current."
+      ],
+      "whenToUseZh": [
+        "需要在层级页面中展示当前位置和返回路径时使用。",
+        "页面层级较深、用户可能从外部直接进入时使用。",
+        "需要让当前页面保持非链接、并标记 aria-current 时使用。"
+      ],
+      "notes": [
+        "Breadcrumb is not primary navigation; keep top-level entries in the header or side navigation.",
+        "The current page must not be a link; mark it with Breadcrumb.Page and aria-current.",
+        "Match the real information architecture; do not add fake levels.",
+        "On narrow screens keep the last two levels rather than squeezing the full path into one line."
+      ],
+      "notesZh": [
+        "面包屑不是主导航；顶层入口仍应放在导航栏或侧边导航。",
+        "当前页面不应再是链接；使用 Breadcrumb.Page 标记 aria-current。",
+        "路径层级应与实际信息架构一致，不要为了凑层级添加虚假节点。",
+        "移动端空间不足时优先保留最后两级，而不是全部挤在一行。"
+      ],
       "keywords": [
         "breadcrumb",
         "Breadcrumb",
+        "current page",
+        "navigation",
+        "层级",
+        "路径",
         "面包屑"
       ],
-      "contentLocale": null,
+      "contentLocale": "zh-CN",
       "parts": [
         {
           "name": "Breadcrumb.Root",
@@ -11275,25 +11727,25 @@
       "a11y": {
         "keyboard": [
           {
-            "keys": "Native link navigation; the current page is not a link.",
-            "description": "Native link navigation; the current page is not a link.",
-            "descriptionZh": ""
+            "keys": "Tab",
+            "description": "Move through path links in normal tab order.",
+            "descriptionZh": "按正常链接顺序在路径中移动。"
           }
         ],
         "notes": [
           {
-            "text": "Breadcrumb.Page marks the current page with aria-current.",
-            "textZh": ""
+            "text": "The current page uses aria-current=\"page\"; the breadcrumb container needs an accessible name.",
+            "textZh": "当前页面使用 aria-current=\"page\"；面包屑容器应有可访问名称。"
           }
         ]
       },
       "examples": [
         {
           "id": "basic",
-          "title": "basic",
-          "titleZh": "basic",
-          "description": "",
-          "descriptionZh": "",
+          "title": "Basic usage",
+          "titleZh": "基础用法",
+          "description": "Show the path from the root to the current page, with the current page not linked.",
+          "descriptionZh": "展示从根节点到当前页面的路径，当前页不作为链接。",
           "path": "docs/components/examples/breadcrumb/basic.tsx",
           "publishedPath": "docs/examples/breadcrumb/basic.tsx",
           "source": "import { Breadcrumb } from '@xui/react'\n\nexport default function BreadcrumbBasic() {\n  return (\n    <div data-testid=\"example-breadcrumb-basic\">\n      <Breadcrumb.Root>\n        <Breadcrumb.List>\n          <Breadcrumb.Item>\n            <Breadcrumb.Link href=\"#components\">Components</Breadcrumb.Link>\n          </Breadcrumb.Item>\n          <Breadcrumb.Separator />\n          <Breadcrumb.Item>\n            <Breadcrumb.Link href=\"#installation\">Guides</Breadcrumb.Link>\n          </Breadcrumb.Item>\n          <Breadcrumb.Separator />\n          <Breadcrumb.Item>\n            <Breadcrumb.Page>Button</Breadcrumb.Page>\n          </Breadcrumb.Item>\n        </Breadcrumb.List>\n      </Breadcrumb.Root>\n    </div>\n  )\n}\n"
@@ -11323,16 +11775,38 @@
       "since": "1.0.0-rc.0",
       "summary": "Single disclosure region with an explicit trigger and content.",
       "summaryZh": "带有明确触发器和内容的单项折叠区域。",
-      "whenToUse": [],
-      "whenToUseZh": [],
-      "notes": [],
-      "notesZh": [],
+      "whenToUse": [
+        "Use for a single expand/collapse relationship between a trigger and a region.",
+        "Use when content starts collapsed but should expand in place.",
+        "Use keepMounted when the content must stay in the DOM while closed."
+      ],
+      "whenToUseZh": [
+        "需要在一个触发器和一块内容之间建立单项展开/收起关系时使用。",
+        "内容默认收起、但用户需要时能原地展开时使用。",
+        "需要 keepMounted 让内容关闭时仍保留在 DOM 中时使用。"
+      ],
+      "notes": [
+        "Use Accordion for a set of panels; Collapsible manages one region.",
+        "The trigger must expose a clear expanded state, not just a rotating icon.",
+        "If the region contains a form, remember that keepMounted preserves its state.",
+        "Use Dialog, Drawer, or Popover for modal or floating content, not Collapsible."
+      ],
+      "notesZh": [
+        "多个互斥或成组面板用 Accordion；Collapsible 只管理一个区域。",
+        "触发器必须有明确的展开状态，不要只用旋转图标表达。",
+        "关闭时若内容包含表单，注意 keepMounted 会保留其状态。",
+        "需要模态或浮层时用 Dialog、Drawer 或 Popover，不要用 Collapsible 模拟。"
+      ],
       "keywords": [
         "collapsible",
         "Collapsible",
-        "折叠面板"
+        "disclosure",
+        "toggle region",
+        "展开",
+        "折叠面板",
+        "收起"
       ],
-      "contentLocale": null,
+      "contentLocale": "zh-CN",
       "parts": [
         {
           "name": "Collapsible.Root",
@@ -11524,7 +11998,7 @@
               "type": "boolean",
               "optional": true,
               "description": "Keeps the content mounted while it is closed.",
-              "descriptionZh": "关闭时仍保持内容挂载。"
+              "descriptionZh": "关闭时仍保持内容挂载，保留内部状态。"
             }
           ]
         }
@@ -11584,7 +12058,7 @@
           "type": "boolean",
           "optional": true,
           "description": "Keeps the content mounted while it is closed.",
-          "descriptionZh": "关闭时仍保持内容挂载。"
+          "descriptionZh": "关闭时仍保持内容挂载，保留内部状态。"
         }
       ],
       "typeShapes": [],
@@ -11603,25 +12077,25 @@
       "a11y": {
         "keyboard": [
           {
-            "keys": "Enter and Space toggle the region.",
-            "description": "Enter and Space toggle the region.",
-            "descriptionZh": ""
+            "keys": "Enter / Space",
+            "description": "Expand or collapse the region.",
+            "descriptionZh": "展开或收起区域。"
           }
         ],
         "notes": [
           {
-            "text": "Collapsible supports keepMounted for content that must stay in the DOM.",
-            "textZh": ""
+            "text": "The trigger is associated with the region through aria-expanded and aria-controls.",
+            "textZh": "触发器通过 aria-expanded 和 aria-controls 与区域关联。"
           }
         ]
       },
       "examples": [
         {
           "id": "basic",
-          "title": "basic",
-          "titleZh": "basic",
-          "description": "",
-          "descriptionZh": "",
+          "title": "Basic usage",
+          "titleZh": "基础用法",
+          "description": "Use one trigger to expand or collapse a region.",
+          "descriptionZh": "用一个触发器展开或收起一段内容。",
           "path": "docs/components/examples/collapsible/basic.tsx",
           "publishedPath": "docs/examples/collapsible/basic.tsx",
           "source": "import { Collapsible } from '@xui/react'\n\nexport default function CollapsibleBasic() {\n  return (\n    <div data-testid=\"example-collapsible-basic\">\n      <Collapsible.Root defaultOpen>\n        <Collapsible.Trigger>\n          Details\n          <Collapsible.Indicator>+</Collapsible.Indicator>\n        </Collapsible.Trigger>\n        <Collapsible.Content>Position details and fees.</Collapsible.Content>\n      </Collapsible.Root>\n    </div>\n  )\n}\n"
@@ -11651,16 +12125,39 @@
       "since": "1.0.0-rc.0",
       "summary": "Page navigation with ellipsis, previous, and next controls.",
       "summaryZh": "带省略号、上一页和下一页控件的分页导航。",
-      "whenToUse": [],
-      "whenToUseZh": [],
-      "notes": [],
-      "notesZh": [],
+      "whenToUse": [
+        "Use to split long lists or tables into pages with direct page navigation.",
+        "Use when previous/next, ellipsis, and a clear current page are needed.",
+        "Use controlled page state to sync with the URL or a data request."
+      ],
+      "whenToUseZh": [
+        "需要把长列表或表格分成多页、并提供页码跳转时使用。",
+        "需要上一页/下一页、省略号和当前页高亮时使用。",
+        "需要受控页码并与 URL 或数据请求同步时使用。"
+      ],
+      "notes": [
+        "Pagination does not fetch data; onPageChange only notifies the application.",
+        "Use siblingCount to control ellipsis when there are many pages.",
+        "The current page needs a non-color signal.",
+        "Do not force Pagination onto infinite or virtualized lists; let DataGrid own scrolling."
+      ],
+      "notesZh": [
+        "Pagination 不负责数据请求；页码变化只通过 onPageChange 通知应用。",
+        "页数很多时使用 siblingCount 控制省略策略，避免页码条无限增长。",
+        "当前页必须有明确状态，不能只靠颜色区分。",
+        "无限滚动或虚拟列表场景不要强行加 Pagination；让 DataGrid 自己管理滚动。"
+      ],
       "keywords": [
+        "ellipsis",
+        "page",
         "pagination",
         "Pagination",
-        "分页"
+        "上一页",
+        "下一页",
+        "分页",
+        "页码"
       ],
-      "contentLocale": null,
+      "contentLocale": "zh-CN",
       "parts": [
         {
           "name": "Pagination",
@@ -11809,25 +12306,25 @@
       "a11y": {
         "keyboard": [
           {
-            "keys": "Native button or link activation for each page control.",
-            "description": "Native button or link activation for each page control.",
-            "descriptionZh": ""
+            "keys": "Enter / Space",
+            "description": "Activate the page, previous, or next control.",
+            "descriptionZh": "激活当前页码或上一页/下一页控件。"
           }
         ],
         "notes": [
           {
-            "text": "Pagination is controlled through page and onPageChange.",
-            "textZh": ""
+            "text": "The current page uses aria-current=\"page\"; every page control needs an accessible name.",
+            "textZh": "当前页使用 aria-current=\"page\"；每个页码控件都需要可访问名称。"
           }
         ]
       },
       "examples": [
         {
           "id": "basic",
-          "title": "basic",
-          "titleZh": "basic",
-          "description": "",
-          "descriptionZh": "",
+          "title": "Basic usage",
+          "titleZh": "基础用法",
+          "description": "Controlled pagination with the current page, previous, next, and ellipsis.",
+          "descriptionZh": "受控分页，展示当前页、上一页、下一页与省略号。",
           "path": "docs/components/examples/pagination/basic.tsx",
           "publishedPath": "docs/examples/pagination/basic.tsx",
           "source": "import { useState } from 'react'\nimport { Pagination } from '@xui/react'\n\nexport default function PaginationBasic() {\n  const [page, setPage] = useState(3)\n  return (\n    <div data-testid=\"example-pagination-basic\">\n      <Pagination page={page} pageCount={10} onPageChange={setPage} />\n    </div>\n  )\n}\n"
@@ -12254,16 +12751,39 @@
       "since": "1.0.0-rc.0",
       "summary": "Inline status message with five tones and an optional action.",
       "summaryZh": "内联状态提示，支持五种语气和可选操作。",
-      "whenToUse": [],
-      "whenToUseZh": [],
-      "notes": [],
-      "notesZh": [],
+      "whenToUse": [
+        "Use for inline status, warnings, or explanations that should stay visible without interrupting the task.",
+        "Use the five tones to distinguish info, success, warning, danger, and neutral messages.",
+        "Use when the message needs one clear action such as retry or view details."
+      ],
+      "whenToUseZh": [
+        "需要在页面内持续展示状态、警告或说明，且不打断当前任务时使用。",
+        "需要五种语气区分信息、成功、警告、危险和中性提示时使用。",
+        "需要在提示中放一个明确操作（如重试、查看详情）时使用。"
+      ],
+      "notes": [
+        "Use Toast for transient feedback and AlertDialog when the user must confirm an error; do not substitute Alert.",
+        "Alert is inline and does not dismiss itself; the application provides a close control when needed.",
+        "Reserve danger for real risk, not ordinary emphasis.",
+        "Actions inside Alert remain normal focusable controls; do not nest another interactive region."
+      ],
+      "notesZh": [
+        "短暂反馈用 Toast；需要用户确认的错误用 AlertDialog，不要用 Alert 代替。",
+        "Alert 是内联内容，不会自动消失；需要关闭时由应用提供关闭按钮。",
+        "危险语气只用于真正需要用户注意的风险，不要用它表达普通强调。",
+        "提示中的操作仍是普通可聚焦控件，不要嵌套另一个交互区域。"
+      ],
       "keywords": [
         "alert",
         "Alert",
+        "banner",
+        "inline message",
+        "tone",
+        "提示",
+        "状态",
         "警告提示"
       ],
-      "contentLocale": null,
+      "contentLocale": "zh-CN",
       "parts": [
         {
           "name": "Alert.Root",
@@ -12309,7 +12829,7 @@
               "optional": true,
               "default": "neutral",
               "description": "Semantic color tone.",
-              "descriptionZh": "语义色彩语气。"
+              "descriptionZh": "语义语气：信息、成功、警告、危险或中性。"
             }
           ]
         },
@@ -12408,7 +12928,7 @@
           "optional": true,
           "default": "neutral",
           "description": "Semantic color tone.",
-          "descriptionZh": "语义色彩语气。"
+          "descriptionZh": "语义语气：信息、成功、警告、危险或中性。"
         }
       ],
       "typeShapes": [],
@@ -12432,35 +12952,35 @@
       "a11y": {
         "keyboard": [
           {
-            "keys": "An action inside Alert is a normal focusable control.",
-            "description": "An action inside Alert is a normal focusable control.",
-            "descriptionZh": ""
+            "keys": "Tab",
+            "description": "Focus the alert action in normal tab order.",
+            "descriptionZh": "按正常顺序聚焦提示中的操作。"
           }
         ],
         "notes": [
           {
-            "text": "Alert is inline content; use Toast for transient notifications.",
-            "textZh": ""
+            "text": "Use appropriate live-region semantics for urgent messages; ordinary explanations should not steal focus.",
+            "textZh": "紧急提示应使用合适的 live region 语义；普通说明不要抢占读屏器焦点。"
           }
         ]
       },
       "examples": [
         {
           "id": "basic",
-          "title": "basic",
-          "titleZh": "basic",
-          "description": "",
-          "descriptionZh": "",
+          "title": "Basic usage",
+          "titleZh": "基础用法",
+          "description": "Show an inline status message with a title and description.",
+          "descriptionZh": "在页面内展示一条带标题和说明的状态提示。",
           "path": "docs/components/examples/alert/basic.tsx",
           "publishedPath": "docs/examples/alert/basic.tsx",
           "source": "import { Alert, Button } from '@xui/react'\n\nexport default function AlertBasic() {\n  return (\n    <div data-testid=\"example-alert-basic\">\n      <Alert.Root tone=\"warning\">\n        <Alert.Title>Session expiring</Alert.Title>\n        <Alert.Description>Your session ends in five minutes.</Alert.Description>\n        <Alert.Action>\n          <Button size=\"sm\">Stay signed in</Button>\n        </Alert.Action>\n      </Alert.Root>\n    </div>\n  )\n}\n"
         },
         {
           "id": "tones",
-          "title": "tones",
-          "titleZh": "tones",
-          "description": "",
-          "descriptionZh": "",
+          "title": "Tones",
+          "titleZh": "五种语气",
+          "description": "Use tones to distinguish info, success, warning, danger, and neutral messages.",
+          "descriptionZh": "用不同语气区分信息、成功、警告、危险和中性提示。",
           "path": "docs/components/examples/alert/tones.tsx",
           "publishedPath": "docs/examples/alert/tones.tsx",
           "source": "import { Alert } from '@xui/react'\n\nexport default function AlertTones() {\n  return (\n    <div data-testid=\"example-alert-tones\" style={{ display: 'grid', gap: 8 }}>\n      {(['neutral', 'info', 'success', 'warning', 'danger'] as const).map((tone) => (\n        <Alert.Root key={tone} tone={tone}>\n          <Alert.Title>{tone}</Alert.Title>\n          <Alert.Description>The {tone} tone.</Alert.Description>\n        </Alert.Root>\n      ))}\n    </div>\n  )\n}\n"
@@ -12490,16 +13010,39 @@
       "since": "1.0.0-rc.0",
       "summary": "Empty result composition with title, description, and actions.",
       "summaryZh": "由标题、描述和操作组成的空结果状态。",
-      "whenToUse": [],
-      "whenToUseZh": [],
-      "notes": [],
-      "notesZh": [],
+      "whenToUse": [
+        "Use when a list, search, or data region has no results and needs an explanation.",
+        "Use when users need a clear next step such as create, clear filters, or retry.",
+        "Use to distinguish empty from loading and error states."
+      ],
+      "whenToUseZh": [
+        "列表、搜索或数据区域没有结果、需要解释原因时使用。",
+        "需要给用户一个明确的下一步（创建、清除筛选、重试）时使用。",
+        "需要把空状态与加载状态、错误状态区分开时使用。"
+      ],
+      "notes": [
+        "Do not use EmptyState for loading; use Skeleton or Spinner.",
+        "Use an error message or Alert when a request fails and explain the cause.",
+        "Empty states are not marketing space; keep the copy short and direct.",
+        "Only offer actions that can actually resolve the state."
+      ],
+      "notesZh": [
+        "加载中不要用 EmptyState；用 Skeleton 或 Spinner 表达。",
+        "请求失败应使用错误提示或 Alert，并说明失败原因。",
+        "空状态不是营销位置；文案应简短、直接说明为什么为空。",
+        "提供的操作必须真的能解决问题，不要放无效按钮。"
+      ],
       "keywords": [
+        "empty state",
         "empty-state",
         "EmptyState",
+        "no results",
+        "placeholder",
+        "占位",
+        "无结果",
         "空状态"
       ],
-      "contentLocale": null,
+      "contentLocale": "zh-CN",
       "parts": [
         {
           "name": "EmptyState.Root",
@@ -12645,25 +13188,25 @@
       "a11y": {
         "keyboard": [
           {
-            "keys": "Actions are normal focusable controls.",
-            "description": "Actions are normal focusable controls.",
-            "descriptionZh": ""
+            "keys": "Tab",
+            "description": "Focus empty-state actions in normal tab order.",
+            "descriptionZh": "按正常顺序聚焦空状态中的操作。"
           }
         ],
         "notes": [
           {
-            "text": "EmptyState explains why content is absent and what to do next.",
-            "textZh": ""
+            "text": "The empty-state title should state that there are no results; actions use normal button or link semantics.",
+            "textZh": "空状态标题应说明结果为空；操作使用普通按钮或链接语义。"
           }
         ]
       },
       "examples": [
         {
           "id": "basic",
-          "title": "basic",
-          "titleZh": "basic",
-          "description": "",
-          "descriptionZh": "",
+          "title": "Basic usage",
+          "titleZh": "基础用法",
+          "description": "Explain why the result is empty and offer one next step.",
+          "descriptionZh": "在没有结果时解释原因，并提供一个下一步操作。",
           "path": "docs/components/examples/empty-state/basic.tsx",
           "publishedPath": "docs/examples/empty-state/basic.tsx",
           "source": "import { Button, EmptyState } from '@xui/react'\n\nexport default function EmptyStateBasic() {\n  return (\n    <div data-testid=\"example-empty-state-basic\">\n      <EmptyState.Root>\n        <EmptyState.Title>No positions</EmptyState.Title>\n        <EmptyState.Description>Open a position to begin.</EmptyState.Description>\n        <EmptyState.Actions>\n          <Button size=\"sm\">New order</Button>\n        </EmptyState.Actions>\n      </EmptyState.Root>\n    </div>\n  )\n}\n"
@@ -12693,16 +13236,38 @@
       "since": "1.0.0-rc.0",
       "summary": "Determinate or indeterminate progress indicator.",
       "summaryZh": "确定或不确定的进度指示器。",
-      "whenToUse": [],
-      "whenToUseZh": [],
-      "notes": [],
-      "notesZh": [],
+      "whenToUse": [
+        "Use determinate progress to show the completion ratio of a task.",
+        "Use indeterminate progress when the duration is unknown but work is ongoing.",
+        "Use when screen readers should read the progress value and label."
+      ],
+      "whenToUseZh": [
+        "需要展示任务完成比例时使用确定进度。",
+        "无法预知完成时间、但仍需表达“正在进行”时使用不确定进度。",
+        "需要让读屏器读取进度值和标签时使用。"
+      ],
+      "notes": [
+        "Do not fake a percentage for indeterminate work; omit value.",
+        "Progress is not focusable; pair it with text when it is the only status signal.",
+        "For cancellable long tasks, place the cancel action outside Progress.",
+        "Do not use Progress for ratings or capacity; it represents task progress."
+      ],
+      "notesZh": [
+        "不确定进度不要伪造百分比；省略 value 即可。",
+        "Progress 不可聚焦；不要把它当作唯一的状态通知，必要时配合文本。",
+        "需要可取消的长时间任务时，取消操作应放在 Progress 外部。",
+        "不要用 Progress 表示评分或容量；它是任务进度。"
+      ],
       "keywords": [
+        "determinate",
+        "loading",
         "progress",
         "Progress",
+        "加载",
+        "进度",
         "进度条"
       ],
-      "contentLocale": null,
+      "contentLocale": "zh-CN",
       "parts": [
         {
           "name": "Progress",
@@ -12737,7 +13302,7 @@
               "type": "number",
               "optional": true,
               "description": "Current value.",
-              "descriptionZh": "当前值。"
+              "descriptionZh": "当前进度值；省略时表示不确定进度。"
             },
             {
               "name": "max",
@@ -12745,14 +13310,14 @@
               "optional": true,
               "default": "100",
               "description": "Maximum selectable value.",
-              "descriptionZh": "可选的最大值。"
+              "descriptionZh": "进度最大值。"
             },
             {
               "name": "label",
               "type": "string",
               "optional": true,
               "description": "Visible label text.",
-              "descriptionZh": "可见的标签文本。"
+              "descriptionZh": "进度的可访问名称。"
             }
           ]
         }
@@ -12763,7 +13328,7 @@
           "type": "number",
           "optional": true,
           "description": "Current value.",
-          "descriptionZh": "当前值。"
+          "descriptionZh": "当前进度值；省略时表示不确定进度。"
         },
         {
           "name": "max",
@@ -12771,14 +13336,14 @@
           "optional": true,
           "default": "100",
           "description": "Maximum selectable value.",
-          "descriptionZh": "可选的最大值。"
+          "descriptionZh": "进度最大值。"
         },
         {
           "name": "label",
           "type": "string",
           "optional": true,
           "description": "Visible label text.",
-          "descriptionZh": "可见的标签文本。"
+          "descriptionZh": "进度的可访问名称。"
         }
       ],
       "typeShapes": [],
@@ -12797,25 +13362,25 @@
       "a11y": {
         "keyboard": [
           {
-            "keys": "Progress is not focusable.",
-            "description": "Progress is not focusable.",
-            "descriptionZh": ""
+            "keys": "Not focusable",
+            "description": "The progress bar itself is not in the tab order.",
+            "descriptionZh": "进度条本身不进入 Tab 顺序。"
           }
         ],
         "notes": [
           {
-            "text": "Omit value for indeterminate progress; provide label for its accessible name.",
-            "textZh": ""
+            "text": "Use progressbar semantics with a label and current value; do not fake a percentage when indeterminate.",
+            "textZh": "使用 progressbar 语义，并提供 label 与当前值；不确定状态不要伪造百分比。"
           }
         ]
       },
       "examples": [
         {
           "id": "basic",
-          "title": "basic",
-          "titleZh": "basic",
-          "description": "",
-          "descriptionZh": "",
+          "title": "Basic usage",
+          "titleZh": "基础用法",
+          "description": "Show determinate and indeterminate progress.",
+          "descriptionZh": "展示确定进度和不确定进度。",
           "path": "docs/components/examples/progress/basic.tsx",
           "publishedPath": "docs/examples/progress/basic.tsx",
           "source": "import { Progress } from '@xui/react'\n\nexport default function ProgressBasic() {\n  return (\n    <div data-testid=\"example-progress-basic\">\n      <Progress value={60} max={100} label=\"Upload progress\" />\n      <Progress label=\"Indeterminate progress\" />\n    </div>\n  )\n}\n"
@@ -12845,16 +13410,37 @@
       "since": "1.0.0-rc.0",
       "summary": "Placeholder shape for content that is still loading.",
       "summaryZh": "内容加载期间的占位形状。",
-      "whenToUse": [],
-      "whenToUseZh": [],
-      "notes": [],
-      "notesZh": [],
+      "whenToUse": [
+        "Use while content loads and the layout should stay stable.",
+        "Use when placeholder shapes should resemble the final content and reduce jumping.",
+        "Use Skeleton for structure and Spinner for activity."
+      ],
+      "whenToUseZh": [
+        "内容正在加载、需要保持布局稳定时使用。",
+        "需要占位形状接近最终内容、减少跳动时使用。",
+        "需要与 Spinner 区分：Skeleton 表达结构，Spinner 表达活动。"
+      ],
+      "notes": [
+        "Skeleton is hidden from assistive technology; announce loading separately with text or Spinner.",
+        "Placeholder shapes should roughly match the real content and not create false expectations.",
+        "Remove Skeleton as soon as content arrives so it never overlaps real content.",
+        "Do not show Skeleton for loads shorter than a frame; it only flickers."
+      ],
+      "notesZh": [
+        "Skeleton 对辅助技术隐藏；加载状态必须另外用文本或 Spinner 播报。",
+        "占位形状应与真实内容大致一致，不要制造错误预期。",
+        "加载完成后及时移除 Skeleton，避免与真实内容重叠。",
+        "短于一帧的加载不要显示 Skeleton，避免闪烁。"
+      ],
       "keywords": [
+        "loading",
+        "placeholder",
         "skeleton",
         "Skeleton",
+        "加载占位",
         "骨架屏"
       ],
-      "contentLocale": null,
+      "contentLocale": "zh-CN",
       "parts": [
         {
           "name": "Skeleton",
@@ -12930,25 +13516,25 @@
       "a11y": {
         "keyboard": [
           {
-            "keys": "Skeleton is hidden from assistive technology.",
+            "keys": "Not focusable",
             "description": "Skeleton is hidden from assistive technology.",
-            "descriptionZh": ""
+            "descriptionZh": "骨架屏从辅助技术中隐藏。"
           }
         ],
         "notes": [
           {
-            "text": "Skeletons are aria-hidden; announce loading with a separate status.",
-            "textZh": ""
+            "text": "Skeleton is aria-hidden; loading needs a separate text or Spinner announcement.",
+            "textZh": "Skeleton 本身 aria-hidden；加载状态需要单独的文本或 Spinner 播报。"
           }
         ]
       },
       "examples": [
         {
           "id": "basic",
-          "title": "basic",
-          "titleZh": "basic",
-          "description": "",
-          "descriptionZh": "",
+          "title": "Basic usage",
+          "titleZh": "基础用法",
+          "description": "Show placeholder shapes during loading to keep the layout stable.",
+          "descriptionZh": "在内容加载期间展示占位形状，保持布局稳定。",
           "path": "docs/components/examples/skeleton/basic.tsx",
           "publishedPath": "docs/examples/skeleton/basic.tsx",
           "source": "import { Skeleton } from '@xui/react'\n\nexport default function SkeletonBasic() {\n  return (\n    <div data-testid=\"example-skeleton-basic\">\n      <Skeleton shape=\"text\" />\n      <Skeleton shape=\"rect\" />\n      <Skeleton shape=\"circle\" />\n    </div>\n  )\n}\n"
@@ -12978,16 +13564,37 @@
       "since": "1.0.0-rc.0",
       "summary": "Compact loading indicator with an accessible label.",
       "summaryZh": "带可访问标签的紧凑加载指示器。",
-      "whenToUse": [],
-      "whenToUseZh": [],
-      "notes": [],
-      "notesZh": [],
+      "whenToUse": [
+        "Use when work is loading but no specific progress is available.",
+        "Use for a compact loading indicator with an accessible label.",
+        "Use Spinner for activity and Skeleton for structure."
+      ],
+      "whenToUseZh": [
+        "需要表达“正在加载”但没有具体进度时使用。",
+        "需要紧凑的加载指示器、并带可访问标签时使用。",
+        "需要与 Skeleton 区分：Spinner 表达活动，Skeleton 表达结构。"
+      ],
+      "notes": [
+        "Spinner is not focusable; do not treat it as a button or cancel action.",
+        "Always provide label so screen readers know what is loading.",
+        "Use Progress when the completion ratio is known.",
+        "Avoid many simultaneous spinners; express one overall loading state."
+      ],
+      "notesZh": [
+        "Spinner 不可聚焦；不要把它当作按钮或可取消操作。",
+        "必须提供 label，让读屏器知道正在加载什么。",
+        "已知进度时用 Progress，而不是无限旋转的 Spinner。",
+        "避免同时出现多个 Spinner；优先表达一个整体加载状态。"
+      ],
       "keywords": [
+        "busy",
+        "loading",
         "spinner",
         "Spinner",
+        "加载",
         "加载指示器"
       ],
-      "contentLocale": null,
+      "contentLocale": "zh-CN",
       "parts": [
         {
           "name": "Spinner",
@@ -13030,7 +13637,7 @@
               "type": "string",
               "optional": true,
               "description": "Visible label text.",
-              "descriptionZh": "可见的标签文本。"
+              "descriptionZh": "加载指示器的可访问名称，说明正在加载什么。"
             }
           ]
         }
@@ -13049,7 +13656,7 @@
           "type": "string",
           "optional": true,
           "description": "Visible label text.",
-          "descriptionZh": "可见的标签文本。"
+          "descriptionZh": "加载指示器的可访问名称，说明正在加载什么。"
         }
       ],
       "typeShapes": [],
@@ -13072,25 +13679,25 @@
       "a11y": {
         "keyboard": [
           {
-            "keys": "Spinner is not focusable.",
-            "description": "Spinner is not focusable.",
-            "descriptionZh": ""
+            "keys": "Not focusable",
+            "description": "The spinner itself is not in the tab order.",
+            "descriptionZh": "加载指示器本身不进入 Tab 顺序。"
           }
         ],
         "notes": [
           {
-            "text": "Spinner announces a status through its label.",
-            "textZh": ""
+            "text": "Spinner announces status through label; do not leave it as the only unlabeled loading signal.",
+            "textZh": "Spinner 通过 label 播报状态；不要让它成为唯一且无文本的加载信号。"
           }
         ]
       },
       "examples": [
         {
           "id": "basic",
-          "title": "basic",
-          "titleZh": "basic",
-          "description": "",
-          "descriptionZh": "",
+          "title": "Basic usage",
+          "titleZh": "基础用法",
+          "description": "Show a compact loading indicator with an accessible label.",
+          "descriptionZh": "展示一个带可访问标签的紧凑加载指示器。",
           "path": "docs/components/examples/spinner/basic.tsx",
           "publishedPath": "docs/examples/spinner/basic.tsx",
           "source": "import { Spinner } from '@xui/react'\n\nexport default function SpinnerBasic() {\n  return (\n    <div data-testid=\"example-spinner-basic\">\n      <Spinner label=\"Loading positions\" />\n    </div>\n  )\n}\n"
@@ -13345,16 +13952,38 @@
       "since": "1.0.0-rc.0",
       "summary": "User image with initials fallback, three sizes, and two shapes.",
       "summaryZh": "用户头像，支持首字母回退、三种尺寸和两种形状。",
-      "whenToUse": [],
-      "whenToUseZh": [],
-      "notes": [],
-      "notesZh": [],
+      "whenToUse": [
+        "Use to represent a user or entity in lists, comments, or account areas.",
+        "Use when a missing or broken image needs an initials or placeholder fallback.",
+        "Use the three sizes and two shapes to match different densities."
+      ],
+      "whenToUseZh": [
+        "需要在列表、评论或账户区域展示用户或实体身份时使用。",
+        "没有图片或图片加载失败时，需要首字母或占位回退时使用。",
+        "需要用三种尺寸和两种形状匹配不同密度时使用。"
+      ],
+      "notes": [
+        "Provide alt for the image; the initials fallback should derive a stable short form from the name.",
+        "Avatar itself is not focusable or clickable; place it inside a button or link when it opens an account menu.",
+        "Hide purely decorative avatars from assistive technology to avoid repeating the name.",
+        "Do not carry critical state in an Avatar; use Badge or separate text."
+      ],
+      "notesZh": [
+        "提供 alt 描述图片内容；首字母回退应能从名称得到稳定缩写。",
+        "Avatar 本身不可聚焦、不可点击；需要打开账户菜单时把 Avatar 放进按钮或链接。",
+        "纯装饰头像应设置空 alt 或从辅助技术隐藏，避免重复朗读姓名。",
+        "不要在 Avatar 中承载关键状态；状态标签用 Badge 或独立文本。"
+      ],
       "keywords": [
         "avatar",
         "Avatar",
-        "头像"
+        "initials",
+        "profile",
+        "头像",
+        "用户",
+        "首字母"
       ],
-      "contentLocale": null,
+      "contentLocale": "zh-CN",
       "parts": [
         {
           "name": "Avatar",
@@ -13399,14 +14028,14 @@
               "type": "string",
               "optional": true,
               "description": "Image source URL.",
-              "descriptionZh": "图片地址。"
+              "descriptionZh": "头像图片地址。"
             },
             {
               "name": "alt",
               "type": "string",
               "optional": true,
               "description": "Alternative text for the image.",
-              "descriptionZh": "图片的替代文本。"
+              "descriptionZh": "图片替代文本；没有图片时用于生成首字母回退。"
             },
             {
               "name": "name",
@@ -13421,7 +14050,7 @@
               "optional": true,
               "default": "md",
               "description": "Control size.",
-              "descriptionZh": "控件尺寸。"
+              "descriptionZh": "头像尺寸档位。"
             },
             {
               "name": "shape",
@@ -13429,14 +14058,14 @@
               "optional": true,
               "default": "circle",
               "description": "Visual shape of the element.",
-              "descriptionZh": "元素的视觉形状。"
+              "descriptionZh": "头像形状，例如圆形或方形。"
             },
             {
               "name": "onError",
               "type": "ReactEventHandler<HTMLImageElement>",
               "optional": true,
               "description": "Called when the image fails to load.",
-              "descriptionZh": "图片加载失败时调用。"
+              "descriptionZh": "图片加载失败时调用，通常会触发首字母回退。"
             }
           ]
         }
@@ -13447,14 +14076,14 @@
           "type": "string",
           "optional": true,
           "description": "Image source URL.",
-          "descriptionZh": "图片地址。"
+          "descriptionZh": "头像图片地址。"
         },
         {
           "name": "alt",
           "type": "string",
           "optional": true,
           "description": "Alternative text for the image.",
-          "descriptionZh": "图片的替代文本。"
+          "descriptionZh": "图片替代文本；没有图片时用于生成首字母回退。"
         },
         {
           "name": "name",
@@ -13469,7 +14098,7 @@
           "optional": true,
           "default": "md",
           "description": "Control size.",
-          "descriptionZh": "控件尺寸。"
+          "descriptionZh": "头像尺寸档位。"
         },
         {
           "name": "shape",
@@ -13477,14 +14106,14 @@
           "optional": true,
           "default": "circle",
           "description": "Visual shape of the element.",
-          "descriptionZh": "元素的视觉形状。"
+          "descriptionZh": "头像形状，例如圆形或方形。"
         },
         {
           "name": "onError",
           "type": "ReactEventHandler<HTMLImageElement>",
           "optional": true,
           "description": "Called when the image fails to load.",
-          "descriptionZh": "图片加载失败时调用。"
+          "descriptionZh": "图片加载失败时调用，通常会触发首字母回退。"
         }
       ],
       "typeShapes": [],
@@ -13510,25 +14139,25 @@
       "a11y": {
         "keyboard": [
           {
-            "keys": "Avatar is not focusable.",
-            "description": "Avatar is not focusable.",
-            "descriptionZh": ""
+            "keys": "Not focusable",
+            "description": "The avatar itself is not in the tab order.",
+            "descriptionZh": "头像本身不进入 Tab 顺序。"
           }
         ],
         "notes": [
           {
-            "text": "Provide alt with the image and name for the initials fallback.",
-            "textZh": ""
+            "text": "Images need alt text; decorative avatars should use empty alt or be hidden from assistive technology.",
+            "textZh": "图片需要 alt；装饰性头像应使用空 alt 或从辅助技术隐藏。"
           }
         ]
       },
       "examples": [
         {
           "id": "basic",
-          "title": "basic",
-          "titleZh": "basic",
-          "description": "",
-          "descriptionZh": "",
+          "title": "Basic usage",
+          "titleZh": "基础用法",
+          "description": "Show an image avatar and an initials fallback across sizes and shapes.",
+          "descriptionZh": "展示图片头像和首字母回退，覆盖不同尺寸与形状。",
           "path": "docs/components/examples/avatar/basic.tsx",
           "publishedPath": "docs/examples/avatar/basic.tsx",
           "source": "import { Avatar } from '@xui/react'\n\nexport default function AvatarBasic() {\n  return (\n    <div data-testid=\"example-avatar-basic\">\n      <Avatar name=\"Ada Lovelace\" size=\"md\" />\n      <Avatar name=\"Grace Hopper\" size=\"lg\" shape=\"square\" />\n    </div>\n  )\n}\n"
@@ -13558,16 +14187,39 @@
       "since": "1.0.0-rc.0",
       "summary": "Compact status label with five tones.",
       "summaryZh": "紧凑的状态标签，支持五种语气。",
-      "whenToUse": [],
-      "whenToUseZh": [],
-      "notes": [],
-      "notesZh": [],
+      "whenToUse": [
+        "Use to show a short status next to a name, icon, or list item.",
+        "Use the five tones for success, warning, danger, info, or neutral state.",
+        "Use for counts or categories that add no interaction."
+      ],
+      "whenToUseZh": [
+        "需要在名称、图标或列表项旁展示简短状态时使用。",
+        "需要用五种语气表达成功、警告、危险、信息或中性状态时使用。",
+        "需要在不增加交互的前提下补充计数或分类时使用。"
+      ],
+      "notes": [
+        "Badge is static text, not a control; use a button or link when interaction is needed.",
+        "Keep badge copy short; move longer explanations to Alert or body text.",
+        "Pair color with text so tone is not the only signal.",
+        "Explain what a count badge counts; do not leave screen readers with a bare number."
+      ],
+      "notesZh": [
+        "Badge 是静态文本，不可点击；需要交互时使用按钮或链接。",
+        "不要把长句塞进 Badge；超过几个词的状态应改用 Alert 或正文说明。",
+        "颜色之外还应提供文字，避免只靠语气区分状态。",
+        "计数徽标要说明计数含义，避免读屏器只读到一个数字。"
+      ],
       "keywords": [
         "badge",
         "Badge",
-        "徽标"
+        "count",
+        "status",
+        "tone",
+        "徽标",
+        "标签",
+        "状态"
       ],
-      "contentLocale": null,
+      "contentLocale": "zh-CN",
       "parts": [
         {
           "name": "Badge",
@@ -13603,7 +14255,7 @@
               "optional": true,
               "default": "neutral",
               "description": "Semantic color tone.",
-              "descriptionZh": "语义色彩语气。"
+              "descriptionZh": "语义语气，用于表达成功、警告、危险、信息或中性状态。"
             }
           ]
         }
@@ -13615,7 +14267,7 @@
           "optional": true,
           "default": "neutral",
           "description": "Semantic color tone.",
-          "descriptionZh": "语义色彩语气。"
+          "descriptionZh": "语义语气，用于表达成功、警告、危险、信息或中性状态。"
         }
       ],
       "typeShapes": [],
@@ -13635,25 +14287,25 @@
       "a11y": {
         "keyboard": [
           {
-            "keys": "Badge is not focusable.",
-            "description": "Badge is not focusable.",
-            "descriptionZh": ""
+            "keys": "Not focusable",
+            "description": "The badge itself is not in the tab order.",
+            "descriptionZh": "徽标本身不进入 Tab 顺序。"
           }
         ],
         "notes": [
           {
-            "text": "Badge is static text and does not imply interactivity.",
-            "textZh": ""
+            "text": "Do not rely on color alone; badge text should explain the status.",
+            "textZh": "状态不能只靠颜色表达，徽标文字应说明含义。"
           }
         ]
       },
       "examples": [
         {
           "id": "basic",
-          "title": "basic",
-          "titleZh": "basic",
-          "description": "",
-          "descriptionZh": "",
+          "title": "Basic usage",
+          "titleZh": "基础用法",
+          "description": "Show status badges in different tones next to text.",
+          "descriptionZh": "在文本旁展示不同语气的状态徽标。",
           "path": "docs/components/examples/badge/basic.tsx",
           "publishedPath": "docs/examples/badge/basic.tsx",
           "source": "import { Badge } from '@xui/react'\n\nexport default function BadgeBasic() {\n  return (\n    <div data-testid=\"example-badge-basic\">\n      <Badge tone=\"neutral\">Neutral</Badge> <Badge tone=\"primary\">Primary</Badge>{' '}\n      <Badge tone=\"success\">Filled</Badge> <Badge tone=\"warning\">Partial</Badge>{' '}\n      <Badge tone=\"danger\">Rejected</Badge>\n    </div>\n  )\n}\n"
@@ -13683,16 +14335,38 @@
       "since": "1.0.0-rc.0",
       "summary": "Surface composition with header, title, description, content, and footer.",
       "summaryZh": "由页眉、标题、描述、内容和页脚组成的表面容器。",
-      "whenToUse": [],
-      "whenToUseZh": [],
-      "notes": [],
-      "notesZh": [],
+      "whenToUse": [
+        "Use to group related content into a bounded surface.",
+        "Use when you need fixed regions such as header, title, description, body, and footer.",
+        "Use to separate peer information blocks in dense layouts."
+      ],
+      "whenToUseZh": [
+        "需要把相关内容组织成一个有边界的表面时使用。",
+        "需要页眉、标题、描述、正文和页脚等固定区域时使用。",
+        "需要在高密度布局中分隔同级信息块时使用。"
+      ],
+      "notes": [
+        "Card is a surface container, not a clickable component; put links or buttons in the title or a dedicated area.",
+        "Do not use Card for page layout; leave layout to Tailwind or Panel.",
+        "One card should express one topic; do not mix unrelated tasks.",
+        "Use Collapsible for collapsible content and Dialog for modal content."
+      ],
+      "notesZh": [
+        "Card 是表面容器，不是可点击组件；需要整卡点击时把链接或按钮放进标题或独立区域。",
+        "不要用 Card 做页面主布局；布局交给 Tailwind 或 Panel。",
+        "一个卡片只表达一个主题，不要把多个无关任务塞进同一张卡。",
+        "需要可折叠内容时用 Collapsible，需要模态内容时用 Dialog。"
+      ],
       "keywords": [
         "card",
         "Card",
-        "卡片"
+        "content",
+        "surface",
+        "卡片",
+        "容器",
+        "表面"
       ],
-      "contentLocale": null,
+      "contentLocale": "zh-CN",
       "parts": [
         {
           "name": "Card.Root",
@@ -13919,25 +14593,25 @@
       "a11y": {
         "keyboard": [
           {
-            "keys": "Card is a container; focus behavior comes from its contents.",
-            "description": "Card is a container; focus behavior comes from its contents.",
-            "descriptionZh": ""
+            "keys": "Not focusable",
+            "description": "The card itself is not focusable; focus comes from its contents.",
+            "descriptionZh": "卡片本身不进入 Tab 顺序；焦点来自其内容。"
           }
         ],
         "notes": [
           {
-            "text": "Card is a surface primitive, not a clickable component.",
-            "textZh": ""
+            "text": "Card needs no role; keep heading levels consistent with the page structure.",
+            "textZh": "卡片本身不需要角色；标题层级应与页面结构一致。"
           }
         ]
       },
       "examples": [
         {
           "id": "basic",
-          "title": "basic",
-          "titleZh": "basic",
-          "description": "",
-          "descriptionZh": "",
+          "title": "Basic usage",
+          "titleZh": "基础用法",
+          "description": "Organize related content with a header, body, and footer.",
+          "descriptionZh": "用页眉、正文和页脚组织一组相关内容。",
           "path": "docs/components/examples/card/basic.tsx",
           "publishedPath": "docs/examples/card/basic.tsx",
           "source": "import { Badge, Card } from '@xui/react'\n\nexport default function CardBasic() {\n  return (\n    <div data-testid=\"example-card-basic\">\n      <Card.Root>\n        <Card.Header>\n          <Card.Title>Account summary</Card.Title>\n          <Card.Description>Today</Card.Description>\n        </Card.Header>\n        <Card.Content>Balance and exposure.</Card.Content>\n        <Card.Footer>\n          <Badge tone=\"success\">Healthy</Badge>\n        </Card.Footer>\n      </Card.Root>\n    </div>\n  )\n}\n"
@@ -13967,16 +14641,39 @@
       "since": "1.0.0-rc.0",
       "summary": "Semantic term and description pairs.",
       "summaryZh": "语义化的术语与描述配对列表。",
-      "whenToUse": [],
-      "whenToUseZh": [],
-      "notes": [],
-      "notesZh": [],
+      "whenToUse": [
+        "Use for read-only term/value pairs such as order summaries or account details.",
+        "Use when semantic dl/dt/dd markup fits better than a table.",
+        "Use to arrange key/value groups inside detail panels or cards."
+      ],
+      "whenToUseZh": [
+        "需要展示只读的术语与值配对（如订单摘要、账户信息）时使用。",
+        "需要语义化的 dl/dt/dd 结构而不是表格时使用。",
+        "需要在详情面板或卡片中排列多组键值时使用。"
+      ],
+      "notes": [
+        "DescriptionList is read-only and does not carry inputs or editing.",
+        "Use Table for sortable, comparable columns and DataGrid for large datasets.",
+        "Every term must have a description; do not use empty dd placeholders.",
+        "Layout belongs to the surrounding container; do not treat DescriptionList as a grid system."
+      ],
+      "notesZh": [
+        "DescriptionList 是只读展示，不承载输入或编辑。",
+        "需要可排序、可比较的多列数据时用 Table；需要批量数据时用 DataGrid。",
+        "术语与描述必须一一对应，不要用空 dd 占位。",
+        "布局由外部容器控制；不要把 DescriptionList 当作网格系统。"
+      ],
       "keywords": [
+        "definition",
+        "description list",
         "description-list",
         "DescriptionList",
-        "描述列表"
+        "term",
+        "描述列表",
+        "详情",
+        "键值"
       ],
-      "contentLocale": null,
+      "contentLocale": "zh-CN",
       "parts": [
         {
           "name": "DescriptionList.Root",
@@ -14052,25 +14749,25 @@
       "a11y": {
         "keyboard": [
           {
-            "keys": "DescriptionList is not focusable.",
-            "description": "DescriptionList is not focusable.",
-            "descriptionZh": ""
+            "keys": "Not focusable",
+            "description": "The description list itself is not in the tab order.",
+            "descriptionZh": "描述列表本身不进入 Tab 顺序。"
           }
         ],
         "notes": [
           {
-            "text": "Use it for read-only key/value summaries, not form inputs.",
-            "textZh": ""
+            "text": "Use native dl/dt/dd structure so screen readers associate terms and descriptions.",
+            "textZh": "使用原生 dl/dt/dd 结构，让读屏器正确关联术语与描述。"
           }
         ]
       },
       "examples": [
         {
           "id": "basic",
-          "title": "basic",
-          "titleZh": "basic",
-          "description": "",
-          "descriptionZh": "",
+          "title": "Basic usage",
+          "titleZh": "基础用法",
+          "description": "Show read-only term and description pairs.",
+          "descriptionZh": "展示一组术语与描述配对的只读信息。",
           "path": "docs/components/examples/description-list/basic.tsx",
           "publishedPath": "docs/examples/description-list/basic.tsx",
           "source": "import { DescriptionList } from '@xui/react'\n\nexport default function DescriptionListBasic() {\n  return (\n    <div data-testid=\"example-description-list-basic\">\n      <DescriptionList.Root>\n        <DescriptionList.Term>Symbol</DescriptionList.Term>\n        <DescriptionList.Description>AAPL</DescriptionList.Description>\n        <DescriptionList.Term>Quantity</DescriptionList.Term>\n        <DescriptionList.Description>10</DescriptionList.Description>\n      </DescriptionList.Root>\n    </div>\n  )\n}\n"
@@ -14100,16 +14797,37 @@
       "since": "1.0.0-rc.0",
       "summary": "Keyboard key label with monospace styling.",
       "summaryZh": "使用等宽字体呈现的键盘按键标签。",
-      "whenToUse": [],
-      "whenToUseZh": [],
-      "notes": [],
-      "notesZh": [],
+      "whenToUse": [
+        "Use to show keyboard keys in documentation or hints.",
+        "Use when key names should be monospace and visually distinct from body text.",
+        "Use to keep combinations such as Ctrl + K legible."
+      ],
+      "whenToUseZh": [
+        "需要在文档或提示中展示键盘按键时使用。",
+        "需要让按键名称使用等宽字体、与正文区分时使用。",
+        "需要组合键（如 Ctrl + K）保持清晰可读时使用。"
+      ],
+      "notes": [
+        "Kbd is explanatory text; it does not listen for keys or register shortcuts.",
+        "Match the platform behavior; do not mix macOS and Windows conventions.",
+        "Do not use Kbd as a button; use Button for clickable actions.",
+        "Screen readers treat Kbd as text; add context such as \"press\" when needed."
+      ],
+      "notesZh": [
+        "Kbd 是说明文本，不监听键盘事件，也不注册快捷键。",
+        "按键名称应与平台实际行为一致，不要在 macOS 与 Windows 之间混用文案。",
+        "不要把 Kbd 当作按钮；需要可点击操作时用 Button。",
+        "读屏器会把 Kbd 当普通文本；必要时在上下文中补充“按”或“快捷键”说明。"
+      ],
       "keywords": [
         "kbd",
         "Kbd",
+        "key",
+        "shortcut",
+        "快捷键",
         "键盘按键"
       ],
-      "contentLocale": null,
+      "contentLocale": "zh-CN",
       "parts": [
         {
           "name": "Kbd",
@@ -14146,25 +14864,25 @@
       "a11y": {
         "keyboard": [
           {
-            "keys": "Kbd is not focusable.",
-            "description": "Kbd is not focusable.",
-            "descriptionZh": ""
+            "keys": "Not focusable",
+            "description": "The key label itself is not in the tab order.",
+            "descriptionZh": "按键标签本身不进入 Tab 顺序。"
           }
         ],
         "notes": [
           {
-            "text": "Kbd is explanatory text, not a shortcut handler.",
-            "textZh": ""
+            "text": "Kbd only expresses text; the application must implement the actual shortcut.",
+            "textZh": "Kbd 只表达文本；快捷键行为需要由应用真正实现。"
           }
         ]
       },
       "examples": [
         {
           "id": "basic",
-          "title": "basic",
-          "titleZh": "basic",
-          "description": "",
-          "descriptionZh": "",
+          "title": "Basic usage",
+          "titleZh": "基础用法",
+          "description": "Show single keys and key combinations with monospace styling.",
+          "descriptionZh": "用等宽样式展示单个按键和组合键。",
           "path": "docs/components/examples/kbd/basic.tsx",
           "publishedPath": "docs/examples/kbd/basic.tsx",
           "source": "import { Kbd } from '@xui/react'\n\nexport default function KbdBasic() {\n  return (\n    <div data-testid=\"example-kbd-basic\">\n      <Kbd>Ctrl</Kbd> + <Kbd>K</Kbd>\n    </div>\n  )\n}\n"
@@ -14194,16 +14912,37 @@
       "since": "1.0.0-rc.0",
       "summary": "Horizontal or vertical rule with optional decorative semantics.",
       "summaryZh": "水平或垂直分隔线，可选择装饰性语义。",
-      "whenToUse": [],
-      "whenToUseZh": [],
-      "notes": [],
-      "notesZh": [],
+      "whenToUse": [
+        "Use to express a visual division between content blocks.",
+        "Use for horizontal or vertical rules that match the layout direction.",
+        "Use when two groups of content need a semantic separation, not decoration."
+      ],
+      "whenToUseZh": [
+        "需要在内容块之间表达视觉分隔时使用。",
+        "需要水平或垂直分隔线、并与布局方向一致时使用。",
+        "需要在语义上分隔两组内容、而不是纯装饰时使用。"
+      ],
+      "notes": [
+        "Set decorative on purely visual rules so screen readers do not announce a meaningless separator.",
+        "Separator does not own spacing; keep spacing in the layout.",
+        "Do not simulate table borders with multiple separators; use Table.",
+        "A vertical separator needs a parent with a defined height."
+      ],
+      "notesZh": [
+        "纯装饰分隔线设置 decorative，避免读屏器读出无意义的分隔符。",
+        "Separator 不负责间距；间距仍由布局控制。",
+        "不要用多条分隔线模拟表格边框；表格用 Table。",
+        "垂直分隔线需要父容器有明确高度。"
+      ],
       "keywords": [
+        "divider",
+        "rule",
         "separator",
         "Separator",
-        "分割线"
+        "分割线",
+        "分隔"
       ],
-      "contentLocale": null,
+      "contentLocale": "zh-CN",
       "parts": [
         {
           "name": "Separator",
@@ -14218,7 +14957,7 @@
               "optional": true,
               "default": "horizontal",
               "description": "Layout orientation of the component.",
-              "descriptionZh": "组件的布局方向。"
+              "descriptionZh": "分隔线的方向：水平或垂直。"
             },
             {
               "name": "decorative",
@@ -14226,7 +14965,7 @@
               "optional": true,
               "default": "false",
               "description": "Hides the separator from assistive technology when true.",
-              "descriptionZh": "为 true 时从辅助技术中隐藏该分割线。"
+              "descriptionZh": "为 true 时从辅助技术中隐藏该分隔线。"
             }
           ]
         }
@@ -14238,7 +14977,7 @@
           "optional": true,
           "default": "horizontal",
           "description": "Layout orientation of the component.",
-          "descriptionZh": "组件的布局方向。"
+          "descriptionZh": "分隔线的方向：水平或垂直。"
         },
         {
           "name": "decorative",
@@ -14246,7 +14985,7 @@
           "optional": true,
           "default": "false",
           "description": "Hides the separator from assistive technology when true.",
-          "descriptionZh": "为 true 时从辅助技术中隐藏该分割线。"
+          "descriptionZh": "为 true 时从辅助技术中隐藏该分隔线。"
         }
       ],
       "typeShapes": [],
@@ -14266,25 +15005,25 @@
       "a11y": {
         "keyboard": [
           {
-            "keys": "Separator is not focusable.",
-            "description": "Separator is not focusable.",
-            "descriptionZh": ""
+            "keys": "Not focusable",
+            "description": "The separator itself is not in the tab order.",
+            "descriptionZh": "分隔线本身不进入 Tab 顺序。"
           }
         ],
         "notes": [
           {
-            "text": "Set decorative when the rule carries no semantic separation.",
-            "textZh": ""
+            "text": "Decorative rules should set decorative to avoid meaningless semantics.",
+            "textZh": "装饰性分隔线应设置 decorative，避免无意义的语义输出。"
           }
         ]
       },
       "examples": [
         {
           "id": "basic",
-          "title": "basic",
-          "titleZh": "basic",
-          "description": "",
-          "descriptionZh": "",
+          "title": "Basic usage",
+          "titleZh": "基础用法",
+          "description": "Use horizontal and vertical rules to divide content.",
+          "descriptionZh": "用水平与垂直分隔线划分内容区域。",
           "path": "docs/components/examples/separator/basic.tsx",
           "publishedPath": "docs/examples/separator/basic.tsx",
           "source": "import { Separator } from '@xui/react'\n\nexport default function SeparatorBasic() {\n  return (\n    <div data-testid=\"example-separator-basic\" style={{ display: 'flex', gap: 12 }}>\n      <span>Left</span>\n      <Separator orientation=\"vertical\" />\n      <span>Right</span>\n      <Separator />\n    </div>\n  )\n}\n"
@@ -14314,16 +15053,39 @@
       "since": "1.0.0-rc.0",
       "summary": "Dense surface with an optional header and a scrolling body.",
       "summaryZh": "带可选页眉和可滚动主体的高密度表面容器。",
-      "whenToUse": [],
-      "whenToUseZh": [],
-      "notes": [],
-      "notesZh": [],
+      "whenToUse": [
+        "Use for dense desktop surfaces with an optional header.",
+        "Use when the body should scroll independently while the header stays visible.",
+        "Use to divide complex content into regions without going modal."
+      ],
+      "whenToUseZh": [
+        "需要在桌面布局中放置带页眉的高密度表面时使用。",
+        "需要主体区域独立滚动、页眉保持可见时使用。",
+        "需要把复杂内容分块、但不使用模态时使用。"
+      ],
+      "notes": [
+        "Panel.Body owns its scroll region; do not wrap it in another scroll container.",
+        "Panel is a persistent layout container; use Drawer for slide-in content.",
+        "Keep header actions clearly ranked so they do not compete with the body.",
+        "Compose Panel with Resizable when the split must be adjustable."
+      ],
+      "notesZh": [
+        "Panel.Body 自己拥有滚动区域；不要再套一层滚动容器。",
+        "Panel 是常驻布局容器；需要滑入/滑出时用 Drawer。",
+        "页眉中的操作应有清晰层级，避免和主体内容争夺注意力。",
+        "需要可调整分栏时用 Resizable 组合 Panel。"
+      ],
       "keywords": [
+        "desktop",
+        "layout",
         "panel",
         "Panel",
+        "surface",
+        "容器",
+        "滚动",
         "面板"
       ],
-      "contentLocale": null,
+      "contentLocale": "zh-CN",
       "parts": [
         {
           "name": "Panel.Root",
@@ -14461,25 +15223,25 @@
       "a11y": {
         "keyboard": [
           {
-            "keys": "Panel is a container; focus follows its contents.",
-            "description": "Panel is a container; focus follows its contents.",
-            "descriptionZh": ""
+            "keys": "Tab",
+            "description": "Focus enters panel content in normal order.",
+            "descriptionZh": "焦点按正常顺序进入面板内容。"
           }
         ],
         "notes": [
           {
-            "text": "Panel.Body owns its scroll region. Do not wrap it in another scroll container.",
-            "textZh": ""
+            "text": "Use appropriate heading levels in the panel header; the scroll region must be keyboard reachable.",
+            "textZh": "面板页眉应使用合适的标题层级；滚动区域要能被键盘访问。"
           }
         ]
       },
       "examples": [
         {
           "id": "basic",
-          "title": "basic",
-          "titleZh": "basic",
-          "description": "",
-          "descriptionZh": "",
+          "title": "Basic usage",
+          "titleZh": "基础用法",
+          "description": "A dense panel with a header and a scrolling body.",
+          "descriptionZh": "带页眉和可滚动主体的高密度面板。",
           "path": "docs/components/examples/panel/basic.tsx",
           "publishedPath": "docs/examples/panel/basic.tsx",
           "source": "import { Panel } from '@xui/react'\n\nexport default function PanelBasic() {\n  return (\n    <div data-testid=\"example-panel-basic\" style={{ height: 180 }}>\n      <Panel.Root>\n        <Panel.Header>Positions</Panel.Header>\n        <Panel.Body>AAPL 10 · NVDA 4</Panel.Body>\n      </Panel.Root>\n    </div>\n  )\n}\n"
@@ -14507,16 +15269,39 @@
       "since": "1.0.0-rc.0",
       "summary": "Split layout with explicit percentage or pixel panel sizes.",
       "summaryZh": "使用明确百分比或像素面板尺寸的分栏布局。",
-      "whenToUse": [],
-      "whenToUseZh": [],
-      "notes": [],
-      "notesZh": [],
+      "whenToUse": [
+        "Use when users adjust pane sizes and the layout should be reported or remembered.",
+        "Use for panes with explicit percentage, pixel, or rem sizes.",
+        "Use for nested splits or collapsible panes."
+      ],
+      "whenToUseZh": [
+        "需要用户调整分栏尺寸、并记住或上报布局时使用。",
+        "需要百分比、像素或 rem 明确尺寸的面板布局时使用。",
+        "需要嵌套分栏或可折叠面板时使用。"
+      ],
+      "notes": [
+        "Sizes require explicit units (%, px, rem); unitless numbers are not guessed.",
+        "Layout persistence belongs to the application; XUI does not store layouts.",
+        "Keyboard users must resize with arrow keys; Home/End move to the limits.",
+        "Do not use Resizable as a general grid; use Tailwind for fixed layouts."
+      ],
+      "notesZh": [
+        "尺寸必须带明确单位（%、px、rem）；无单位数字不会被猜测。",
+        "布局持久化属于应用；XUI 不保存布局。",
+        "键盘用户必须能用方向键调整手柄；Home/End 移到极限。",
+        "不要用 Resizable 做普通栅格；固定布局交给 Tailwind。"
+      ],
       "keywords": [
+        "layout",
+        "pane",
         "resizable",
         "Resizable",
-        "可调整布局"
+        "split",
+        "分栏",
+        "可调整布局",
+        "拖拽"
       ],
-      "contentLocale": null,
+      "contentLocale": "zh-CN",
       "parts": [
         {
           "name": "Resizable.Root",
@@ -14828,35 +15613,40 @@
       "a11y": {
         "keyboard": [
           {
-            "keys": "Arrow keys resize a focused handle; Home and End move to the limit.",
-            "description": "Arrow keys resize a focused handle; Home and End move to the limit.",
-            "descriptionZh": ""
+            "keys": "Arrow keys",
+            "description": "Resize the pane associated with the focused handle.",
+            "descriptionZh": "调整聚焦手柄对应的面板尺寸。"
+          },
+          {
+            "keys": "Home / End",
+            "description": "Move the pane size to its minimum or maximum.",
+            "descriptionZh": "把面板尺寸移到最小或最大。"
           }
         ],
         "notes": [
           {
-            "text": "Sizes accept explicit units only: %, px, or rem.",
-            "textZh": ""
+            "text": "Resize handles use separator semantics with aria-valuenow/min/max and must be keyboard adjustable.",
+            "textZh": "调整手柄使用 separator 语义并暴露 aria-valuenow/min/max；键盘必须可调整。"
           }
         ]
       },
       "examples": [
         {
           "id": "basic",
-          "title": "basic",
-          "titleZh": "basic",
-          "description": "",
-          "descriptionZh": "",
+          "title": "Basic usage",
+          "titleZh": "基础用法",
+          "description": "Two panes with draggable sizing and explicit units.",
+          "descriptionZh": "两个可拖拽调整尺寸的面板，使用明确单位。",
           "path": "docs/components/examples/resizable/basic.tsx",
           "publishedPath": "docs/examples/resizable/basic.tsx",
           "source": "import { Resizable } from '@xui/react'\n\nexport default function ResizableBasic() {\n  return (\n    <div data-testid=\"example-resizable-basic\" style={{ height: 220 }}>\n      <Resizable.Root style={{ height: '100%' }}>\n        <Resizable.Panel id=\"sidebar\" initialSize=\"40%\">\n          Sidebar\n        </Resizable.Panel>\n        <Resizable.Handle aria-label=\"Resize sidebar\" />\n        <Resizable.Panel id=\"main\">Main</Resizable.Panel>\n      </Resizable.Root>\n    </div>\n  )\n}\n"
         },
         {
           "id": "nested",
-          "title": "nested",
-          "titleZh": "nested",
-          "description": "",
-          "descriptionZh": "",
+          "title": "Nested splits",
+          "titleZh": "嵌套分栏",
+          "description": "Nest splits inside a split for complex desktop layouts.",
+          "descriptionZh": "在分栏中再嵌套分栏，展示复杂桌面布局。",
           "path": "docs/components/examples/resizable/nested.tsx",
           "publishedPath": "docs/examples/resizable/nested.tsx",
           "source": "import { Resizable } from '@xui/react'\n\nexport default function ResizableNested() {\n  return (\n    <div data-testid=\"example-resizable-nested\" style={{ height: 220 }}>\n      <Resizable.Root style={{ height: '100%' }}>\n        <Resizable.Panel id=\"left\" initialSize=\"50%\">\n          <Resizable.Root orientation=\"vertical\" style={{ height: '100%' }}>\n            <Resizable.Panel id=\"top\" initialSize=\"50%\">\n              Top\n            </Resizable.Panel>\n            <Resizable.Handle aria-label=\"Resize top panel\" />\n            <Resizable.Panel id=\"bottom\">Bottom</Resizable.Panel>\n          </Resizable.Root>\n        </Resizable.Panel>\n        <Resizable.Handle aria-label=\"Resize left panel\" />\n        <Resizable.Panel id=\"right\" disabled>\n          Disabled\n        </Resizable.Panel>\n      </Resizable.Root>\n    </div>\n  )\n}\n"
@@ -14884,16 +15674,38 @@
       "since": "1.0.0-rc.0",
       "summary": "Roving-focus toolbar for desktop action groups.",
       "summaryZh": "用于桌面操作组的漫游焦点工具栏。",
-      "whenToUse": [],
-      "whenToUseZh": [],
-      "notes": [],
-      "notesZh": [],
+      "whenToUse": [
+        "Use to organize desktop actions into a toolbar with roving focus.",
+        "Use when arrow keys should move between actions and only one tab stop should remain.",
+        "Use to gather formatting, view, or editing commands in one row."
+      ],
+      "whenToUseZh": [
+        "需要把一组桌面操作组织成工具栏、并使用漫游焦点时使用。",
+        "需要方向键在操作之间移动、只保留一个 Tab 停靠点时使用。",
+        "需要把格式化、视图切换或编辑命令集中在一行时使用。"
+      ],
+      "notes": [
+        "Toolbar.Root requires an aria-label that explains the toolbar purpose.",
+        "Toolbars are for actions, not form fields or long content.",
+        "Use ButtonGroup for joined layout without roving focus.",
+        "Keep disabled items out of the focus order and explain why they are unavailable."
+      ],
+      "notesZh": [
+        "Toolbar.Root 必须有 aria-label，说明工具栏用途。",
+        "工具栏适合动作，不适合表单字段或长内容。",
+        "需要贴合排列但不需要漫游焦点时用 ButtonGroup。",
+        "禁用项仍应保留在焦点顺序之外，并说明不可用原因。"
+      ],
       "keywords": [
+        "actions",
+        "roving focus",
         "toolbar",
         "Toolbar",
-        "工具栏"
+        "工具栏",
+        "操作组",
+        "漫游焦点"
       ],
-      "contentLocale": null,
+      "contentLocale": "zh-CN",
       "parts": [
         {
           "name": "Toolbar.Root",
@@ -14938,14 +15750,14 @@
               "type": "string",
               "optional": false,
               "description": "Accessible name when no visible label is available.",
-              "descriptionZh": "没有可见标签时使用的可访问名称。"
+              "descriptionZh": "工具栏的可访问名称，说明这组操作的用途。"
             },
             {
               "name": "orientation",
               "type": "ToolbarOrientation",
               "optional": true,
               "description": "Layout orientation of the component.",
-              "descriptionZh": "组件的布局方向。"
+              "descriptionZh": "工具栏的排列方向，决定方向键行为。"
             }
           ]
         },
@@ -15103,7 +15915,7 @@
               "type": "ToolbarOrientation",
               "optional": true,
               "description": "Layout orientation of the component.",
-              "descriptionZh": "组件的布局方向。"
+              "descriptionZh": "工具栏的排列方向，决定方向键行为。"
             }
           ]
         }
@@ -15114,14 +15926,14 @@
           "type": "string",
           "optional": false,
           "description": "Accessible name when no visible label is available.",
-          "descriptionZh": "没有可见标签时使用的可访问名称。"
+          "descriptionZh": "工具栏的可访问名称，说明这组操作的用途。"
         },
         {
           "name": "orientation",
           "type": "ToolbarOrientation",
           "optional": true,
           "description": "Layout orientation of the component.",
-          "descriptionZh": "组件的布局方向。"
+          "descriptionZh": "工具栏的排列方向，决定方向键行为。"
         },
         {
           "name": "render",
@@ -15150,35 +15962,40 @@
       "a11y": {
         "keyboard": [
           {
-            "keys": "Arrow keys move a roving tab stop; Home and End jump to the ends.",
-            "description": "Arrow keys move a roving tab stop; Home and End jump to the ends.",
-            "descriptionZh": ""
+            "keys": "Arrow keys",
+            "description": "Move the roving focus between toolbar actions.",
+            "descriptionZh": "在工具栏操作之间移动漫游焦点。"
+          },
+          {
+            "keys": "Home / End",
+            "description": "Jump to the first or last action.",
+            "descriptionZh": "跳到第一个或最后一个操作。"
           }
         ],
         "notes": [
           {
-            "text": "Toolbar.Root requires an aria-label.",
-            "textZh": ""
+            "text": "The toolbar needs an aria-label; roving focus leaves one tab stop.",
+            "textZh": "工具栏需要 aria-label；使用漫游焦点时只有一个 Tab 停靠点。"
           }
         ]
       },
       "examples": [
         {
           "id": "basic",
-          "title": "basic",
-          "titleZh": "basic",
-          "description": "",
-          "descriptionZh": "",
+          "title": "Basic usage",
+          "titleZh": "基础用法",
+          "description": "A desktop action group with arrow-key movement between buttons.",
+          "descriptionZh": "一组桌面操作，使用方向键在按钮之间移动。",
           "path": "docs/components/examples/toolbar/basic.tsx",
           "publishedPath": "docs/examples/toolbar/basic.tsx",
           "source": "import { Toolbar } from '@xui/react'\n\nexport default function ToolbarBasic() {\n  return (\n    <div data-testid=\"example-toolbar-basic\">\n      <Toolbar.Root aria-label=\"Editor toolbar\">\n        <Toolbar.Item>Bold</Toolbar.Item>\n        <Toolbar.Item>Italic</Toolbar.Item>\n        <Toolbar.Separator />\n        <Toolbar.Link href=\"#components\">Components</Toolbar.Link>\n      </Toolbar.Root>\n    </div>\n  )\n}\n"
         },
         {
           "id": "states",
-          "title": "states",
-          "titleZh": "states",
-          "description": "",
-          "descriptionZh": "",
+          "title": "States",
+          "titleZh": "状态",
+          "description": "Show disabled and pressed states in a toolbar.",
+          "descriptionZh": "展示禁用与按下状态在工具栏中的表现。",
           "path": "docs/components/examples/toolbar/states.tsx",
           "publishedPath": "docs/examples/toolbar/states.tsx",
           "source": "import { Toolbar } from '@xui/react'\n\nexport default function ToolbarStates() {\n  return (\n    <div data-testid=\"example-toolbar-states\">\n      <Toolbar.Root aria-label=\"Formatting toolbar\">\n        <Toolbar.Item>Bold</Toolbar.Item>\n        <Toolbar.Item loading>Saving</Toolbar.Item>\n        <Toolbar.Separator />\n        <Toolbar.Item disabled>Disabled</Toolbar.Item>\n        <Toolbar.Link href=\"#components\">Components</Toolbar.Link>\n      </Toolbar.Root>\n    </div>\n  )\n}\n"
@@ -15482,16 +16299,38 @@
       "since": "1.0.0",
       "summary": "Provides a BCP 47 locale tag to XUI components without adding document direction.",
       "summaryZh": "向 XUI 组件提供 BCP 47 语言标签，不改变文档方向。",
-      "whenToUse": [],
-      "whenToUseZh": [],
-      "notes": [],
-      "notesZh": [],
+      "whenToUse": [
+        "Use to provide a BCP 47 locale tag to XUI components.",
+        "Use to override the default locale for a subtree without changing document direction.",
+        "Use to prepare a shared locale context for future date and number formatting components."
+      ],
+      "whenToUseZh": [
+        "需要向 XUI 组件提供 BCP 47 语言标签时使用。",
+        "需要在子树中覆盖默认语言、但不改变文档方向时使用。",
+        "需要为未来的日期、数字格式化组件准备统一语言上下文时使用。"
+      ],
+      "notes": [
+        "LocaleProvider adds no DOM wrapper and does not change document.lang or dir.",
+        "The application sets html lang/dir for page-level language and direction.",
+        "The default locale is en; components use it when no provider is present.",
+        "Use a valid BCP 47 tag, not a display name."
+      ],
+      "notesZh": [
+        "LocaleProvider 不添加 DOM 包裹，也不修改 document.lang 或 dir。",
+        "需要整页语言与方向时由应用设置 html lang/dir，不要依赖 LocaleProvider。",
+        "默认语言是 en；没有 Provider 时组件使用默认值。",
+        "语言标签必须是有效 BCP 47；不要传入展示名称。"
+      ],
       "keywords": [
+        "bcp 47",
+        "language",
         "locale",
         "Locale",
+        "provider",
+        "本地化",
         "语言环境"
       ],
-      "contentLocale": null,
+      "contentLocale": "zh-CN",
       "parts": [
         {
           "name": "LocaleProvider",
@@ -15505,7 +16344,7 @@
               "type": "string",
               "optional": false,
               "description": "BCP 47 locale tag used for formatting.",
-              "descriptionZh": "用于格式化的 BCP 47 语言标签。"
+              "descriptionZh": "传给子树的 BCP 47 语言标签，例如 zh-CN 或 de-DE。"
             },
             {
               "name": "children",
@@ -15523,7 +16362,7 @@
           "type": "string",
           "optional": false,
           "description": "BCP 47 locale tag used for formatting.",
-          "descriptionZh": "用于格式化的 BCP 47 语言标签。"
+          "descriptionZh": "传给子树的 BCP 47 语言标签，例如 zh-CN 或 de-DE。"
         },
         {
           "name": "children",
@@ -15571,29 +16410,25 @@
       "a11y": {
         "keyboard": [
           {
-            "keys": "LocaleProvider adds no focusable element and does not change keyboard order.",
-            "description": "LocaleProvider adds no focusable element and does not change keyboard order.",
-            "descriptionZh": ""
+            "keys": "Not focusable",
+            "description": "LocaleProvider adds no focusable element.",
+            "descriptionZh": "LocaleProvider 不添加可聚焦元素。"
           }
         ],
         "notes": [
           {
-            "text": "LocaleProvider adds no DOM wrapper and does not change the document lang or direction.",
-            "textZh": ""
-          },
-          {
-            "text": "Future date and number formatting components will read the nearest provider; the default locale is en.",
-            "textZh": ""
+            "text": "LocaleProvider does not change the document language; html lang still controls the page.",
+            "textZh": "LocaleProvider 不修改文档语言；整页语言仍由 html lang 决定。"
           }
         ]
       },
       "examples": [
         {
           "id": "basic",
-          "title": "basic",
-          "titleZh": "basic",
-          "description": "",
-          "descriptionZh": "",
+          "title": "Basic usage",
+          "titleZh": "基础用法",
+          "description": "Provide a locale tag to a subtree and show the value a component reads.",
+          "descriptionZh": "在子树中提供语言标签，并展示组件读取到的值。",
           "path": "docs/components/examples/locale/basic.tsx",
           "publishedPath": "docs/examples/locale/basic.tsx",
           "source": "import { Button, LocaleProvider, useLocale } from '@xui/react'\n\nfunction LocaleReadout() {\n  return <span data-testid=\"locale-example-value\">{useLocale()}</span>\n}\n\nexport default function LocaleBasic() {\n  return (\n    <div data-testid=\"example-locale-basic\">\n      <LocaleProvider locale=\"de-DE\">\n        <Button>\n          Locale: <LocaleReadout />\n        </Button>\n      </LocaleProvider>\n    </div>\n  )\n}\n"
@@ -15620,16 +16455,38 @@
       "since": "1.0.0-rc.0",
       "summary": "Hides content visually while keeping it available to assistive technology.",
       "summaryZh": "在视觉上隐藏内容，同时保持辅助技术可访问。",
-      "whenToUse": [],
-      "whenToUseZh": [],
-      "notes": [],
-      "notesZh": [],
+      "whenToUse": [
+        "Use to give icon buttons, inputs, or regions a name that only screen readers hear.",
+        "Use to add context without repeating copy visually.",
+        "Use for skip links or status text that only assistive technology needs."
+      ],
+      "whenToUseZh": [
+        "需要给图标按钮、输入框或区域提供只对读屏器可见的名称时使用。",
+        "需要补充上下文、但不想在视觉上重复文案时使用。",
+        "需要跳过链接或状态文本只对辅助技术可见时使用。"
+      ],
+      "notes": [
+        "Do not use it to hide content nobody should see; do not render that content at all.",
+        "Links and buttons inside VisuallyHidden remain focusable; watch the focus order.",
+        "Use a different utility when content should be visually hidden but keep layout space.",
+        "Do not put essential guidance only in VisuallyHidden; sighted users need to understand the UI too."
+      ],
+      "notesZh": [
+        "不要用它隐藏所有人都不该看到的内容；那应该直接不渲染。",
+        "VisuallyHidden 内部的链接和按钮仍然可聚焦；隐藏内容时要注意焦点顺序。",
+        "需要视觉隐藏但保留布局空间时，使用不同的工具类，不要用 VisuallyHidden。",
+        "不要把关键说明只放在 VisuallyHidden 中；视觉用户也需要理解界面。"
+      ],
       "keywords": [
+        "accessible name",
+        "sr only",
+        "visually hidden",
         "visually-hidden",
         "VisuallyHidden",
-        "视觉隐藏"
+        "视觉隐藏",
+        "读屏器"
       ],
-      "contentLocale": null,
+      "contentLocale": "zh-CN",
       "parts": [
         {
           "name": "VisuallyHidden",
@@ -15673,25 +16530,25 @@
       "a11y": {
         "keyboard": [
           {
-            "keys": "Visually hidden content is not focusable unless it contains focusable elements.",
-            "description": "Visually hidden content is not focusable unless it contains focusable elements.",
-            "descriptionZh": ""
+            "keys": "Does not change order",
+            "description": "Focusable elements inside remain in the tab order.",
+            "descriptionZh": "隐藏内容中的可聚焦元素仍进入 Tab 顺序。"
           }
         ],
         "notes": [
           {
-            "text": "Use it for screen-reader-only labels; never use it to hide content from everyone.",
-            "textZh": ""
+            "text": "Hidden only from sight; focusable children remain in the focus order.",
+            "textZh": "只对辅助技术隐藏；可聚焦子元素仍会进入焦点顺序。"
           }
         ]
       },
       "examples": [
         {
           "id": "basic",
-          "title": "basic",
-          "titleZh": "basic",
-          "description": "",
-          "descriptionZh": "",
+          "title": "Basic usage",
+          "titleZh": "基础用法",
+          "description": "Provide text that only assistive technology can read.",
+          "descriptionZh": "提供只对辅助技术可见的文本。",
           "path": "docs/components/examples/visually-hidden/basic.tsx",
           "publishedPath": "docs/examples/visually-hidden/basic.tsx",
           "source": "import { VisuallyHidden } from '@xui/react'\n\nexport default function VisuallyHiddenBasic() {\n  return (\n    <div data-testid=\"example-visually-hidden-basic\">\n      <button type=\"button\" className=\"xui-icon-button\">\n        <span aria-hidden=\"true\">⚙</span>\n        <VisuallyHidden>Open settings</VisuallyHidden>\n      </button>\n    </div>\n  )\n}\n"

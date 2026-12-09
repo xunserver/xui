@@ -1,50 +1,68 @@
 ---
-name: "Tooltip"
-slug: "tooltip"
-category: "overlay"
+name: Tooltip
+slug: tooltip
+category: overlay
 package: "@xui/react"
 importPath: "@xui/react/tooltip"
-stability: "stable"
-since: "1.0.0-rc.0"
-summary: "Non-interactive floating hint shown on hover or focus."
+stability: stable
+since: 1.0.0-rc.0
+summary: Non-interactive floating hint shown on hover or focus.
 parts:
-  - name: "Tooltip.Provider"
-    props: "TooltipProviderProps"
-    element: "div"
-  - name: "Tooltip.Root"
-    props: "TooltipRootProps"
-    element: "div"
-  - name: "Tooltip.Trigger"
-    props: "TooltipTriggerProps"
-    element: "button"
-  - name: "Tooltip.Content"
-    props: "TooltipContentProps"
-    element: "div"
+  - name: Tooltip.Provider
+    props: TooltipProviderProps
+    element: div
+  - name: Tooltip.Root
+    props: TooltipRootProps
+    element: div
+  - name: Tooltip.Trigger
+    props: TooltipTriggerProps
+    element: button
+  - name: Tooltip.Content
+    props: TooltipContentProps
+    element: div
 examples:
-  - id: "basic"
-propDefaults: 
-  side: "top"
+  - id: basic
+    title: Basic usage
+    description: Show a short hint when the trigger is hovered or focused.
+propDefaults:
+  side: top
   distance: "4"
-  align: "center"
+  align: center
   viewportPadding: "8"
 a11y:
   keyboard:
-    - "Focus shows the tooltip; Escape dismisses it."
+    - keys: Focus
+      description: Show the tooltip when the trigger receives focus.
+    - keys: Escape
+      description: Dismiss the tooltip.
   notes:
-    - "Tooltip content is non-interactive and never holds actions."
+    - The tooltip is associated through aria-describedby; its content is not interactive.
 theming:
   classes:
-    - ".xui-tooltip-content"
+    - .xui-tooltip-content
   dataAttributes: []
   cssVariables:
-    - "--tooltip-bg"
-    - "--tooltip-border"
-    - "--tooltip-fg"
+    - --tooltip-bg
+    - --tooltip-border
+    - --tooltip-fg
 related:
-  - "popover"
-  - "dialog"
-  - "dropdown-menu"
-  - "context-menu"
+  - popover
+  - dialog
+  - dropdown-menu
+  - context-menu
+whenToUse:
+  - Use to add a short explanation on hover or focus.
+  - Use to explain icon buttons or unfamiliar controls.
+  - Use for non-interactive hints that do not block the current task.
+notes:
+  - Tooltip content is not interactive; use Popover for buttons or inputs.
+  - Do not put critical information or the only label in a Tooltip; touch users may never see it.
+  - The trigger must be focusable for keyboard users to receive the Tooltip.
+  - Escape should dismiss the Tooltip so it does not cover content.
+keywords:
+  - tooltip
+  - hint
+  - hover
 ---
 
 ## Overview

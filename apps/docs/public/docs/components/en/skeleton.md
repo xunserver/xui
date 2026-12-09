@@ -1,37 +1,53 @@
 ---
-name: "Skeleton"
-slug: "skeleton"
-category: "feedback"
+name: Skeleton
+slug: skeleton
+category: feedback
 package: "@xui/react"
 importPath: "@xui/react/skeleton"
-stability: "stable"
-since: "1.0.0-rc.0"
-summary: "Placeholder shape for content that is still loading."
+stability: stable
+since: 1.0.0-rc.0
+summary: Placeholder shape for content that is still loading.
 parts:
-  - name: "Skeleton"
-    props: "SkeletonProps"
-    element: "div"
+  - name: Skeleton
+    props: SkeletonProps
+    element: div
 examples:
-  - id: "basic"
-propDefaults: 
-  shape: "text"
+  - id: basic
+    title: Basic usage
+    description: Show placeholder shapes during loading to keep the layout stable.
+propDefaults:
+  shape: text
 a11y:
   keyboard:
-    - "Skeleton is hidden from assistive technology."
+    - keys: Not focusable
+      description: Skeleton is hidden from assistive technology.
   notes:
-    - "Skeletons are aria-hidden; announce loading with a separate status."
+    - Skeleton is aria-hidden; loading needs a separate text or Spinner announcement.
 theming:
   classes:
-    - ".xui-skeleton"
+    - .xui-skeleton
   dataAttributes:
-    - "data-shape"
+    - data-shape
   cssVariables:
-    - "--skeleton-bg"
+    - --skeleton-bg
 related:
-  - "alert"
-  - "toast"
-  - "progress"
-  - "spinner"
+  - alert
+  - toast
+  - progress
+  - spinner
+whenToUse:
+  - Use while content loads and the layout should stay stable.
+  - Use when placeholder shapes should resemble the final content and reduce jumping.
+  - Use Skeleton for structure and Spinner for activity.
+notes:
+  - Skeleton is hidden from assistive technology; announce loading separately with text or Spinner.
+  - Placeholder shapes should roughly match the real content and not create false expectations.
+  - Remove Skeleton as soon as content arrives so it never overlaps real content.
+  - Do not show Skeleton for loads shorter than a frame; it only flickers.
+keywords:
+  - skeleton
+  - loading
+  - placeholder
 ---
 
 ## Overview
@@ -66,11 +82,11 @@ Keyboard and assistive-technology notes are generated from this fragment's front
 
 **Keyboard**
 
-- **Skeleton is hidden from assistive technology.**: Skeleton is hidden from assistive technology.
+- **Not focusable**: Skeleton is hidden from assistive technology.
 
 **Notes**
 
-- Skeletons are aria-hidden; announce loading with a separate status.
+- Skeleton is aria-hidden; loading needs a separate text or Spinner announcement.
 
 ## Theming
 
@@ -90,7 +106,9 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 
 ## Examples
 
-### basic
+### Basic usage
+
+Show placeholder shapes during loading to keep the layout stable.
 
 Published source: [`docs/examples/skeleton/basic.tsx`](../examples/skeleton/basic.tsx).
 

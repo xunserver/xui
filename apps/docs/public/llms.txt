@@ -2,7 +2,7 @@
 
 > XUI 是面向高密度桌面界面的 React 组件库。本文件由构建产物与组件片段生成，供 AI 代理直接阅读。
 
-由 `scripts/docs/build.mjs` 生成。源码哈希：`sha256:b00da49892fa436db81c2096691181ad2cbbe8476e4db310d6f097fabe126238`。
+由 `scripts/docs/build.mjs` 生成。源码哈希：`sha256:5d66fdf57e056bc45f5eaa3f6b38d9ad958a102c4be9f8e90412b8450a917b9a`。
 
 发布阶段：`pre-1.0`。仓库中的 Core 版本为 `1.0.0-rc.0`，DataGrid 版本为 `0.1.0`；API 仍处于 1.0 之前，请固定版本后再使用。片段中的 `since` 描述目标 1.0 版本线，不代表已经发布稳定版。
 
@@ -128,9 +128,9 @@ export default function ButtonBasic() {
 }
 ```
 
-完整片段: [`/docs/components/button.md`](/docs/components/button.md)
+完整片段：[`/docs/components/button.md`](/docs/components/button.md)
 
-### basic
+### 基础用法
 
 ```tsx
 import { Button, ButtonGroup } from '@xui/react'
@@ -148,7 +148,7 @@ export default function ButtonGroupBasic() {
 }
 ```
 
-完整片段: [`/docs/components/button-group.md`](/docs/components/button-group.md)
+完整片段：[`/docs/components/button-group.md`](/docs/components/button-group.md)
 
 ### 基础用法
 
@@ -164,9 +164,9 @@ export default function IconButtonBasic() {
 }
 ```
 
-完整片段: [`/docs/components/icon-button.md`](/docs/components/icon-button.md)
+完整片段：[`/docs/components/icon-button.md`](/docs/components/icon-button.md)
 
-### basic
+### 基础用法
 
 ```tsx
 import { Toggle } from '@xui/react'
@@ -180,9 +180,9 @@ export default function ToggleBasic() {
 }
 ```
 
-完整片段: [`/docs/components/toggle.md`](/docs/components/toggle.md)
+完整片段：[`/docs/components/toggle.md`](/docs/components/toggle.md)
 
-### basic
+### 基础用法
 
 ```tsx
 import { ToggleGroup } from '@xui/react'
@@ -200,9 +200,9 @@ export default function ToggleGroupBasic() {
 }
 ```
 
-完整片段: [`/docs/components/toggle-group.md`](/docs/components/toggle-group.md)
+完整片段：[`/docs/components/toggle-group.md`](/docs/components/toggle-group.md)
 
-### basic
+### 基础用法
 
 ```tsx
 import { Calendar } from '@xui/react'
@@ -219,9 +219,9 @@ export default function CalendarBasic() {
 }
 ```
 
-完整片段: [`/docs/components/calendar.md`](/docs/components/calendar.md)
+完整片段：[`/docs/components/calendar.md`](/docs/components/calendar.md)
 
-### basic
+### 基础用法
 
 ```tsx
 import { Checkbox } from '@xui/react'
@@ -235,9 +235,9 @@ export default function CheckboxBasic() {
 }
 ```
 
-完整片段: [`/docs/components/checkbox.md`](/docs/components/checkbox.md)
+完整片段：[`/docs/components/checkbox.md`](/docs/components/checkbox.md)
 
-### basic
+### 基础用法
 
 ```tsx
 import { Combobox } from '@xui/react'
@@ -258,7 +258,7 @@ export default function ComboboxBasic() {
 }
 ```
 
-完整片段: [`/docs/components/combobox.md`](/docs/components/combobox.md)
+完整片段：[`/docs/components/combobox.md`](/docs/components/combobox.md)
 
 ### 基础用法
 
@@ -286,9 +286,9 @@ export default function DatePickerBasic() {
 }
 ```
 
-完整片段: [`/docs/components/date-picker.md`](/docs/components/date-picker.md)
+完整片段：[`/docs/components/date-picker.md`](/docs/components/date-picker.md)
 
-### basic
+### 基础用法
 
 ```tsx
 import { Field, Input } from '@xui/react'
@@ -307,7 +307,7 @@ export default function FieldBasic() {
 }
 ```
 
-完整片段: [`/docs/components/field.md`](/docs/components/field.md)
+完整片段：[`/docs/components/field.md`](/docs/components/field.md)
 
 ### 基础用法
 
@@ -323,9 +323,9 @@ export default function InputBasic() {
 }
 ```
 
-完整片段: [`/docs/components/input.md`](/docs/components/input.md)
+完整片段：[`/docs/components/input.md`](/docs/components/input.md)
 
-### basic
+### 基础用法
 
 ```tsx
 import { Input, InputGroup } from '@xui/react'
@@ -343,9 +343,9 @@ export default function InputGroupBasic() {
 }
 ```
 
-完整片段: [`/docs/components/input-group.md`](/docs/components/input-group.md)
+完整片段：[`/docs/components/input-group.md`](/docs/components/input-group.md)
 
-### basic
+### 基础用法
 
 ```tsx
 import { NativeSelect } from '@xui/react'
@@ -362,9 +362,9 @@ export default function NativeSelectBasic() {
 }
 ```
 
-完整片段: [`/docs/components/native-select.md`](/docs/components/native-select.md)
+完整片段：[`/docs/components/native-select.md`](/docs/components/native-select.md)
 
-### basic
+### 基础用法
 
 ```tsx
 import { NumberField } from '@xui/react'
@@ -378,9 +378,9 @@ export default function NumberFieldBasic() {
 }
 ```
 
-完整片段: [`/docs/components/number-field.md`](/docs/components/number-field.md)
+完整片段：[`/docs/components/number-field.md`](/docs/components/number-field.md)
 
-### basic
+### 基础用法
 
 ```tsx
 import { Radio, RadioGroup } from '@xui/react'
@@ -397,7 +397,7 @@ export default function RadioGroupBasic() {
 }
 ```
 
-完整片段: [`/docs/components/radio-group.md`](/docs/components/radio-group.md)
+完整片段：[`/docs/components/radio-group.md`](/docs/components/radio-group.md)
 
 ### 基础用法
 
@@ -422,9 +422,9 @@ export default function SelectBasic() {
 }
 ```
 
-完整片段: [`/docs/components/select.md`](/docs/components/select.md)
+完整片段：[`/docs/components/select.md`](/docs/components/select.md)
 
-### basic
+### 基础用法
 
 ```tsx
 import { Switch } from '@xui/react'
@@ -438,9 +438,9 @@ export default function SwitchBasic() {
 }
 ```
 
-完整片段: [`/docs/components/switch.md`](/docs/components/switch.md)
+完整片段：[`/docs/components/switch.md`](/docs/components/switch.md)
 
-### basic
+### 基础用法
 
 ```tsx
 import { Textarea } from '@xui/react'
@@ -454,7 +454,7 @@ export default function TextareaBasic() {
 }
 ```
 
-完整片段: [`/docs/components/textarea.md`](/docs/components/textarea.md)
+完整片段：[`/docs/components/textarea.md`](/docs/components/textarea.md)
 
 ### 基础用法
 
@@ -483,9 +483,9 @@ export default function AlertDialogBasic() {
 }
 ```
 
-完整片段: [`/docs/components/alert-dialog.md`](/docs/components/alert-dialog.md)
+完整片段：[`/docs/components/alert-dialog.md`](/docs/components/alert-dialog.md)
 
-### basic
+### 基础用法
 
 ```tsx
 import { ContextMenu } from '@xui/react'
@@ -512,7 +512,7 @@ export default function ContextMenuBasic() {
 }
 ```
 
-完整片段: [`/docs/components/context-menu.md`](/docs/components/context-menu.md)
+完整片段：[`/docs/components/context-menu.md`](/docs/components/context-menu.md)
 
 ### 基础用法
 
@@ -540,7 +540,7 @@ export default function DialogBasic() {
 }
 ```
 
-完整片段: [`/docs/components/dialog.md`](/docs/components/dialog.md)
+完整片段：[`/docs/components/dialog.md`](/docs/components/dialog.md)
 
 ### 基础用法
 
@@ -568,9 +568,9 @@ export default function DrawerBasic() {
 }
 ```
 
-完整片段: [`/docs/components/drawer.md`](/docs/components/drawer.md)
+完整片段：[`/docs/components/drawer.md`](/docs/components/drawer.md)
 
-### basic
+### 基础用法
 
 ```tsx
 import { DropdownMenu } from '@xui/react'
@@ -605,7 +605,7 @@ export default function DropdownMenuBasic() {
 }
 ```
 
-完整片段: [`/docs/components/dropdown-menu.md`](/docs/components/dropdown-menu.md)
+完整片段：[`/docs/components/dropdown-menu.md`](/docs/components/dropdown-menu.md)
 
 ### 基础用法
 
@@ -627,9 +627,9 @@ export default function PopoverBasic() {
 }
 ```
 
-完整片段: [`/docs/components/popover.md`](/docs/components/popover.md)
+完整片段：[`/docs/components/popover.md`](/docs/components/popover.md)
 
-### basic
+### 基础用法
 
 ```tsx
 import { Tooltip } from '@xui/react'
@@ -646,9 +646,9 @@ export default function TooltipBasic() {
 }
 ```
 
-完整片段: [`/docs/components/tooltip.md`](/docs/components/tooltip.md)
+完整片段：[`/docs/components/tooltip.md`](/docs/components/tooltip.md)
 
-### basic
+### 基础用法
 
 ```tsx
 import { Accordion } from '@xui/react'
@@ -678,9 +678,9 @@ export default function AccordionBasic() {
 }
 ```
 
-完整片段: [`/docs/components/accordion.md`](/docs/components/accordion.md)
+完整片段：[`/docs/components/accordion.md`](/docs/components/accordion.md)
 
-### basic
+### 基础用法
 
 ```tsx
 import { Breadcrumb } from '@xui/react'
@@ -708,9 +708,9 @@ export default function BreadcrumbBasic() {
 }
 ```
 
-完整片段: [`/docs/components/breadcrumb.md`](/docs/components/breadcrumb.md)
+完整片段：[`/docs/components/breadcrumb.md`](/docs/components/breadcrumb.md)
 
-### basic
+### 基础用法
 
 ```tsx
 import { Collapsible } from '@xui/react'
@@ -730,9 +730,9 @@ export default function CollapsibleBasic() {
 }
 ```
 
-完整片段: [`/docs/components/collapsible.md`](/docs/components/collapsible.md)
+完整片段：[`/docs/components/collapsible.md`](/docs/components/collapsible.md)
 
-### basic
+### 基础用法
 
 ```tsx
 import { useState } from 'react'
@@ -748,7 +748,7 @@ export default function PaginationBasic() {
 }
 ```
 
-完整片段: [`/docs/components/pagination.md`](/docs/components/pagination.md)
+完整片段：[`/docs/components/pagination.md`](/docs/components/pagination.md)
 
 ### 基础用法
 
@@ -771,9 +771,9 @@ export default function TabsBasic() {
 }
 ```
 
-完整片段: [`/docs/components/tabs.md`](/docs/components/tabs.md)
+完整片段：[`/docs/components/tabs.md`](/docs/components/tabs.md)
 
-### basic
+### 基础用法
 
 ```tsx
 import { Alert, Button } from '@xui/react'
@@ -793,9 +793,9 @@ export default function AlertBasic() {
 }
 ```
 
-完整片段: [`/docs/components/alert.md`](/docs/components/alert.md)
+完整片段：[`/docs/components/alert.md`](/docs/components/alert.md)
 
-### basic
+### 基础用法
 
 ```tsx
 import { Button, EmptyState } from '@xui/react'
@@ -815,9 +815,9 @@ export default function EmptyStateBasic() {
 }
 ```
 
-完整片段: [`/docs/components/empty-state.md`](/docs/components/empty-state.md)
+完整片段：[`/docs/components/empty-state.md`](/docs/components/empty-state.md)
 
-### basic
+### 基础用法
 
 ```tsx
 import { Progress } from '@xui/react'
@@ -832,9 +832,9 @@ export default function ProgressBasic() {
 }
 ```
 
-完整片段: [`/docs/components/progress.md`](/docs/components/progress.md)
+完整片段：[`/docs/components/progress.md`](/docs/components/progress.md)
 
-### basic
+### 基础用法
 
 ```tsx
 import { Skeleton } from '@xui/react'
@@ -850,9 +850,9 @@ export default function SkeletonBasic() {
 }
 ```
 
-完整片段: [`/docs/components/skeleton.md`](/docs/components/skeleton.md)
+完整片段：[`/docs/components/skeleton.md`](/docs/components/skeleton.md)
 
-### basic
+### 基础用法
 
 ```tsx
 import { Spinner } from '@xui/react'
@@ -866,7 +866,7 @@ export default function SpinnerBasic() {
 }
 ```
 
-完整片段: [`/docs/components/spinner.md`](/docs/components/spinner.md)
+完整片段：[`/docs/components/spinner.md`](/docs/components/spinner.md)
 
 ### 基础用法
 
@@ -899,9 +899,9 @@ export default function ToastBasic() {
 }
 ```
 
-完整片段: [`/docs/components/toast.md`](/docs/components/toast.md)
+完整片段：[`/docs/components/toast.md`](/docs/components/toast.md)
 
-### basic
+### 基础用法
 
 ```tsx
 import { Avatar } from '@xui/react'
@@ -916,9 +916,9 @@ export default function AvatarBasic() {
 }
 ```
 
-完整片段: [`/docs/components/avatar.md`](/docs/components/avatar.md)
+完整片段：[`/docs/components/avatar.md`](/docs/components/avatar.md)
 
-### basic
+### 基础用法
 
 ```tsx
 import { Badge } from '@xui/react'
@@ -934,9 +934,9 @@ export default function BadgeBasic() {
 }
 ```
 
-完整片段: [`/docs/components/badge.md`](/docs/components/badge.md)
+完整片段：[`/docs/components/badge.md`](/docs/components/badge.md)
 
-### basic
+### 基础用法
 
 ```tsx
 import { Badge, Card } from '@xui/react'
@@ -959,9 +959,9 @@ export default function CardBasic() {
 }
 ```
 
-完整片段: [`/docs/components/card.md`](/docs/components/card.md)
+完整片段：[`/docs/components/card.md`](/docs/components/card.md)
 
-### basic
+### 基础用法
 
 ```tsx
 import { DescriptionList } from '@xui/react'
@@ -980,9 +980,9 @@ export default function DescriptionListBasic() {
 }
 ```
 
-完整片段: [`/docs/components/description-list.md`](/docs/components/description-list.md)
+完整片段：[`/docs/components/description-list.md`](/docs/components/description-list.md)
 
-### basic
+### 基础用法
 
 ```tsx
 import { Kbd } from '@xui/react'
@@ -996,9 +996,9 @@ export default function KbdBasic() {
 }
 ```
 
-完整片段: [`/docs/components/kbd.md`](/docs/components/kbd.md)
+完整片段：[`/docs/components/kbd.md`](/docs/components/kbd.md)
 
-### basic
+### 基础用法
 
 ```tsx
 import { Separator } from '@xui/react'
@@ -1015,9 +1015,9 @@ export default function SeparatorBasic() {
 }
 ```
 
-完整片段: [`/docs/components/separator.md`](/docs/components/separator.md)
+完整片段：[`/docs/components/separator.md`](/docs/components/separator.md)
 
-### basic
+### 基础用法
 
 ```tsx
 import { Panel } from '@xui/react'
@@ -1034,9 +1034,9 @@ export default function PanelBasic() {
 }
 ```
 
-完整片段: [`/docs/components/panel.md`](/docs/components/panel.md)
+完整片段：[`/docs/components/panel.md`](/docs/components/panel.md)
 
-### basic
+### 基础用法
 
 ```tsx
 import { Resizable } from '@xui/react'
@@ -1056,9 +1056,9 @@ export default function ResizableBasic() {
 }
 ```
 
-完整片段: [`/docs/components/resizable.md`](/docs/components/resizable.md)
+完整片段：[`/docs/components/resizable.md`](/docs/components/resizable.md)
 
-### basic
+### 基础用法
 
 ```tsx
 import { Toolbar } from '@xui/react'
@@ -1077,7 +1077,7 @@ export default function ToolbarBasic() {
 }
 ```
 
-完整片段: [`/docs/components/toolbar.md`](/docs/components/toolbar.md)
+完整片段：[`/docs/components/toolbar.md`](/docs/components/toolbar.md)
 
 ### 基础用法
 
@@ -1117,9 +1117,9 @@ export default function TableBasic() {
 }
 ```
 
-完整片段: [`/docs/components/table.md`](/docs/components/table.md)
+完整片段：[`/docs/components/table.md`](/docs/components/table.md)
 
-### basic
+### 基础用法
 
 ```tsx
 import { Button, LocaleProvider, useLocale } from '@xui/react'
@@ -1141,9 +1141,9 @@ export default function LocaleBasic() {
 }
 ```
 
-完整片段: [`/docs/components/locale.md`](/docs/components/locale.md)
+完整片段：[`/docs/components/locale.md`](/docs/components/locale.md)
 
-### basic
+### 基础用法
 
 ```tsx
 import { VisuallyHidden } from '@xui/react'
@@ -1160,7 +1160,7 @@ export default function VisuallyHiddenBasic() {
 }
 ```
 
-完整片段: [`/docs/components/visually-hidden.md`](/docs/components/visually-hidden.md)
+完整片段：[`/docs/components/visually-hidden.md`](/docs/components/visually-hidden.md)
 
 ### 基础用法
 
@@ -1202,7 +1202,7 @@ export default function DataGridBasic() {
 }
 ```
 
-完整片段: [`/docs/components/data-grid.md`](/docs/components/data-grid.md)
+完整片段：[`/docs/components/data-grid.md`](/docs/components/data-grid.md)
 
 ## 常见陷阱
 
