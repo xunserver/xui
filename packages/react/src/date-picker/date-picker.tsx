@@ -106,13 +106,6 @@ interface DateDisplay {
 // a commit: typing 2026 one key at a time must not emit 0002, 0020, or 0202.
 const YEAR_PATTERN = /^\d{4}$/
 
-// The segmented engine commits eagerly as each segment fills. A short settle
-// window lets a wrong-order digit stream finish (or turn partial) before
-// anything is emitted, so an intermediate four-digit year from that stream is
-// never committed. It is longer than the slow typing cadence in the browser
-// matrix (40ms) and short enough to feel immediate.
-const COMMIT_SETTLE_MS = 150
-
 function readDateDisplay(segments: readonly EngineDateSegment[]): DateDisplay {
   const year = segments.find((segment) => segment.type === 'year')
   const month = segments.find((segment) => segment.type === 'month')
@@ -199,6 +192,7 @@ export function DatePickerRoot({
   )
   const [internalOpen, setInternalOpen] = useState(defaultOpen ?? false)
   const [internalInvalid, setInternalInvalid] = useState(false)
+  const [committed, setCommitted] = useState<XuiDate | null>(initialValueRef.current ?? null)
   const lastInvalidRef = useRef<boolean | null>(null)
   const lastSyncedValueRef = useRef<XuiDate | null>(initialValueRef.current ?? null)
   const dismissRef = useRef<((reason: PopoverDismissReason) => void) | undefined>(undefined)
@@ -206,10 +200,6 @@ export function DatePickerRoot({
   const fieldRef = useRef<HTMLDivElement>(null)
   const restoreTargetRef = useRef<XuiDate | null>(initialValueRef.current ?? null)
   const lastEmittedRef = useRef<XuiDate | null>(initialValueRef.current ?? null)
-  const pendingCommitRef = useRef<{
-    date: XuiDate
-    timer: ReturnType<typeof setTimeout>
-  } | null>(null)
   const onValueChangeRef = useRef(onValueChange)
   onValueChangeRef.current = onValueChange
   const resolvedOpen = open ?? internalOpen
@@ -255,16 +245,16 @@ export function DatePickerRoot({
       (segment.type === 'year' || segment.type === 'month' || segment.type === 'day') &&
       !segment.isPlaceholder,
   )
-  const clearPendingCommit = () => {
-    if (pendingCommitRef.current === null) return
-    clearTimeout(pendingCommitRef.current.timer)
-    pendingCommitRef.current = null
-  }
+  // The visible segments differ from the last committed value, so the field
+  // reports invalid until an end signal commits them.
+  const displayDirty =
+    displayEntered && (display.date === null || display.date !== committed)
   // The single commit path: emit a value, remember it as the Escape target, and
-  // cancel any pending settle timer so a value is never emitted twice.
+  // treat it as the new committed baseline. Values are only emitted by explicit
+  // signals, never while digits are being typed.
   const commitValue = (date: XuiDate | null) => {
-    clearPendingCommit()
     restoreTargetRef.current = date
+    setCommitted(date)
     setInternalInvalid(false)
     if (lastEmittedRef.current === date) return
     lastEmittedRef.current = date
@@ -277,48 +267,42 @@ export function DatePickerRoot({
     lastSyncedValueRef.current = value
     restoreTargetRef.current = value
     lastEmittedRef.current = value
+    setCommitted(value)
     setInternalInvalid(false)
-    clearPendingCommit()
     fieldState.setValue(value === null ? null : EngineParseDate(value))
   }, [fieldState, value])
   // A rejected paste owns the invalid state until the user edits again.
   useEffect(() => {
     setInternalInvalid(false)
   }, [display.key])
-  useEffect(() => {
-    if (!display.complete || displayStatus !== 'valid' || display.date === null) return
-    const date = display.date
-    if (lastEmittedRef.current === date) return
-    if (value !== undefined && date === value) return
-    const timer = setTimeout(() => {
-      pendingCommitRef.current = null
-      restoreTargetRef.current = date
-      setInternalInvalid(false)
-      lastEmittedRef.current = date
-      onValueChangeRef.current?.(date)
-    }, COMMIT_SETTLE_MS)
-    pendingCommitRef.current = { date, timer }
-    return () => {
-      clearTimeout(timer)
-      if (pendingCommitRef.current?.timer === timer) pendingCommitRef.current = null
-    }
-  }, [display.key, display.date, displayStatus, value])
+  // Reads the segments as they exist right now, so an emit can never describe a
+  // date other than the one on screen.
+  const readVisibleDate = (): XuiDate | null => {
+    const current = readDateDisplay(fieldState.segments)
+    if (!current.complete || current.date === null) return null
+    return classifyDateInput(current.date, min, max, isDateDisabled) === 'valid'
+      ? current.date
+      : null
+  }
+  // Commits only a complete, real, allowed display. Returns whether the visible
+  // display was committable so callers can decide how to treat the engine.
+  const commitDisplay = (): boolean => {
+    const date = readVisibleDate()
+    if (date === null) return false
+    commitValue(date)
+    return true
+  }
   const restoreCommitted = () => {
-    clearPendingCommit()
     setInternalInvalid(false)
     const target = restoreTargetRef.current
+    setCommitted(target)
     fieldState.setValue(target === null ? null : EngineParseDate(target))
-  }
-  const commitDisplay = () => {
-    if (!display.complete || displayStatus !== 'valid' || display.date === null) return
-    commitValue(display.date)
   }
   const commitPastedText = (text: string): 'unknown' | 'handled' => {
     const next = text.trim()
     const status = classifyDateInput(next, min, max, isDateDisabled)
     if (status === 'unknown') return 'unknown'
     if (status === 'invalid') {
-      clearPendingCommit()
       setInternalInvalid(true)
       return 'handled'
     }
@@ -332,6 +316,7 @@ export function DatePickerRoot({
     field?.invalid === true ||
     internalInvalid ||
     partialInvalid ||
+    displayDirty ||
     (display.complete && !displayAllowed) ||
     fieldState.isInvalid
   useEffect(() => {
@@ -365,9 +350,7 @@ export function DatePickerRoot({
     restoreTargetRef,
     field,
     open: resolvedOpen,
-    displayValue: display.date,
-    displayAllowed,
-    commitRejected: internalInvalid,
+    committedValue: committed,
     dismissRef,
     restoreFocusOnCloseRef,
     restoreCommitted,
@@ -415,9 +398,7 @@ export function DatePickerInput({
     form,
     field,
     open,
-    displayValue,
-    displayAllowed,
-    commitRejected,
+    committedValue,
     restoreCommitted,
     commitDisplay,
     commitPastedText,
@@ -444,8 +425,9 @@ export function DatePickerInput({
     ref,
   )
   const { onBlur: engineOnBlur, onKeyDown: engineOnKeyDown, ...restFieldProps } = fieldProps
-  const hiddenValue =
-    displayAllowed && !commitRejected && displayValue !== null ? displayValue : ''
+  // The form value is the last committed date; an uncommitted display never
+  // reaches native form submission.
+  const hiddenValue = committedValue ?? ''
   return (
     <div
       {...restFieldProps}
@@ -483,8 +465,7 @@ export function DatePickerInput({
           // A complete, allowed display commits on blur. Anything else keeps its
           // typed text: letting the engine confirm the placeholder would
           // constrain an invalid or partial display and silently rewrite it.
-          if (displayAllowed) commitDisplay()
-          else return
+          if (!commitDisplay()) return
         }
         engineOnBlur?.(event)
       }}

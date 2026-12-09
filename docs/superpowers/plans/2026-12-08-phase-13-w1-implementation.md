@@ -175,7 +175,9 @@ Supported:
 - Navigate segments with pointer, ArrowLeft/ArrowRight (direction-aware), Tab/Shift+Tab.
 - Paste a complete ISO `YYYY-MM-DD` date; validate it and set the engine value.
 - Pick a day in the calendar popup.
-- Escape restores the last committed value; Enter commits only a complete, valid display; blur commits a valid display.
+- Explicit commit signals only: Enter, blur that leaves the field, a non-digit segment change (ArrowUp/ArrowDown/PageUp/PageDown/Home/End), calendar selection, paste of a complete ISO date, and Clear. Escape restores the last committed value.
+- Typing digits never commits. A complete display does not commit when the user stops typing, however long the pause.
+- Backspace never rewrites the committed `value`: while the visible segments differ from it, `value` stays, `onValueChange` is not called, the hidden form input is empty, the field is invalid, and `onInvalidChange` reports once. A later Enter, arrow key, or blur commits the current visible segments once.
 
 Unsupported and documented in the README:
 
@@ -184,11 +186,11 @@ Unsupported and documented in the README:
 - Short/partial years as committed values (for example `202`, `26`).
 - In an M/D/Y locale (en-US), starting at the year segment and typing `YYYYMMDD` continuously: after the year fills, there is no next segment, so the remaining digits are treated as a new year entry. Type the year, then navigate to month/day, or paste a complete ISO date.
 
-Commit rules: `onValueChange` fires only when all month/day/year segments are complete and the candidate is a real, allowed date (min/max/isDateDisabled). A partial or invalid display never writes `value`, leaves the hidden form input empty, and sets internal invalid. There is no fallback candidate: the emitted date must equal the date parsed from the visible segments in locale order. Selecting a calendar day writes the same value and updates the segments; the popup closes and focus returns to the input. Native form: one hidden input with `name`/`form` carrying the canonical string or empty string. DatePicker root uses `Field` context for label/description/error, `aria-invalid`, `aria-describedby`, `required`, `disabled`; no duplicate visible label.
+Commit rules: every commit re-reads the current visible segments. `onValueChange` fires only when all month/day/year segments are complete and the candidate is a real, allowed date (min/max/isDateDisabled). A partial or invalid display never writes `value`, leaves the hidden form input empty, and sets internal invalid. There is no fallback candidate: the emitted date must equal the date parsed from the visible segments in locale order. Selecting a calendar day writes the same value and updates the segments; the popup closes and focus returns to the input. Native form: one hidden input with `name`/`form` carrying the canonical string or empty string. DatePicker root uses `Field` context for label/description/error, `aria-invalid`, `aria-describedby`, `required`, `disabled`; no duplicate visible label.
 
 #### DatePicker input test matrix
 
-All cases use real keyboard events in a browser (`page.keyboard.type` with delay 0 and a slow mode around 40ms per key), not synthetic `beforeinput` dispatch. jsdom tests may use `input` events but must not substitute for the browser matrix.
+All cases use real keyboard events in a browser (`page.keyboard.type` with delay 0 and slow modes at 40ms, 300ms, and 500ms per key), not synthetic `beforeinput` dispatch. jsdom tests may use `input` events but must not substitute for the browser matrix.
 
 Dimensions:
 
@@ -197,7 +199,7 @@ controlled / uncontrolled
 start segment: month / day / year
 typing order: locale order / YYYYMMDD / DDMMYYYY
 speed: continuous / slow per key
-commit: segment settle / Enter / blur / paste / calendar selection
+commit: Enter / blur / segment-step key / paste / calendar selection / Clear
 locale: en-US (M/D/Y), ja-JP (Y/M/D), de-DE (D.M.Y)
 ```
 
@@ -205,20 +207,21 @@ Required cases:
 
 | Locale | Start | Typed | Expected |
 | --- | --- | --- | --- |
-| en-US | month | `03212026` continuous and slow | `2026-03-21`; one `onValueChange`; hidden input matches |
-| en-US | month | `20260321` | no commit, or invalid; never `6032-02-02` or any other date |
+| en-US | month | `03212026` continuous, 40ms, 300ms, 500ms | segments show `2026-03-21`; no commit until Enter; then one `onValueChange`; hidden input matches |
+| en-US | month | `20260321` continuous, 40ms, 300ms, 500ms | no commit at any time and no commit after stopping; never `6032-02-02` or any other date |
 | en-US | day | `21032026` | no commit of a wrong date; document the unsupported order |
 | en-US | year | `20260321` | no wrong commit; documented unsupported year-first continuous stream |
-| ja-JP | year | `20260321` continuous and slow | `2026-03-21` |
-| de-DE | day | `21032026` continuous and slow | `2026-03-21` |
+| ja-JP | year | `20260321` continuous and slow | `2026-03-21` after Enter or blur |
+| de-DE | day | `21032026` continuous and slow | `2026-03-21` after Enter or blur |
 | any | any | partial month/day/year | no `value`, hidden input empty, invalid per policy; Enter does not commit |
 | any | any | paste valid / nonexistent / min-max / disabled | valid commits; invalid never writes `value` |
+| any | committed | Backspace on the day segment | `value` stays, no `onValueChange`, hidden input empty, invalid once; later Enter/Arrow/blur commits the visible date once |
 | controlled | any | typing while the parent value is unchanged | no reset, no focus jump; external value changes update the segments |
 
 Invariant (must be asserted for every case):
 
 - Every `onValueChange` payload equals the date parsed from the visible month/day/year segments in locale order; if any segment is incomplete, no `onValueChange` fires.
-- No digit sequence, regardless of start segment, speed, or order, may fall back to another candidate. A property/random test runs each start segment × 0–10 random digits × continuous/slow and asserts either no emit or emitted === visible-segment date.
+- No digit sequence, regardless of start segment, speed, or order, may fall back to another candidate. A property/random test runs each start segment × 0–10 random digits × continuous/40ms/300ms, asserts nothing emits while typing, then presses Enter and asserts every emit equals the visible-segment date or that an incomplete display emits nothing.
 - Never submit a date that differs from the visible segments.
 
 Timezone: run the matrix (or at least the en-US month-start, ja-JP year-start, and de-DE day-start cases) under `TZ=UTC`, `Asia/Shanghai`, `Europe/Berlin`, and `America/New_York`.

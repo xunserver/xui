@@ -26,18 +26,14 @@ export interface DatePickerContextValue {
   restoreTargetRef: { current: XuiDate | null }
   field: FieldContextValue | null
   open: boolean
-  /** The date parsed from the committed segments; null while partial or invalid. */
-  displayValue: XuiDate | null
-  /** True when the displayed date may be committed. */
-  displayAllowed: boolean
-  /** True when the component rejected the last committed input. */
-  commitRejected: boolean
+  /** The last committed value; the hidden form input carries it. */
+  committedValue: XuiDate | null
   dismissRef: { current: ((reason: PopoverDismissReason) => void) | undefined }
   restoreFocusOnCloseRef: { current: boolean }
   /** Restore the last committed date to the display without emitting onValueChange. */
   restoreCommitted: () => void
-  /** Commit the settled, complete, valid display now (Enter or blur). */
-  commitDisplay: () => void
+  /** Commit the complete, valid display now; false when it is not committable. */
+  commitDisplay: () => boolean
   /** Commit a value directly (calendar selection, clear). */
   commitValue: (value: XuiDate | null) => void
   /** Shared paste validation; returns unknown when the text is not a date shape. */

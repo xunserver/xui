@@ -498,6 +498,10 @@ test('date-picker locale-order keyboard entry from the month segment', async ({ 
   await example.getByTestId('date-picker-clear').click()
   await segments.nth(0).click()
   await page.keyboard.type('03212026')
+  await expect(segments).toHaveText(['3', '21', '2026'])
+  // Typing alone never commits.
+  await expect(value).toBeEmpty()
+  await page.keyboard.press('Enter')
   await expect(value).toHaveText('2026-03-21')
   await expect(segments).toHaveText(['3', '21', '2026'])
 })
@@ -516,7 +520,7 @@ test('date-picker does not reorder an unsupported year-first stream', async ({ p
   await expect(example.locator('.xui-date-picker')).toHaveAttribute('data-invalid', '')
 })
 
-test('date-picker unit-digit month and day typing commits and Enter keeps it', async ({ page }) => {
+test('date-picker unit-digit month and day typing commits only on Enter', async ({ page }) => {
   await page.goto('/components/date-picker/')
   const example = page.getByTestId('example-date-picker-basic')
   const value = page.getByTestId('example-date-picker-value')
@@ -529,10 +533,13 @@ test('date-picker unit-digit month and day typing commits and Enter keeps it', a
   await page.keyboard.type('21')
   await page.keyboard.type('2026')
 
+  await expect(segments).toHaveText(['3', '21', '2026'])
+  await expect(value).toBeEmpty()
+  await expect(hidden).toHaveValue('')
+
+  await page.keyboard.press('Enter')
   await expect(value).toHaveText('2026-03-21')
   await expect(hidden).toHaveValue('2026-03-21')
-  await expect(segments).toHaveText(['3', '21', '2026'])
-
   await page.keyboard.press('Enter')
   await expect(value).toHaveText('2026-03-21')
   await expect(hidden).toHaveValue('2026-03-21')
@@ -549,11 +556,16 @@ test('date-picker re-entry over an existing value ends on the typed date', async
   await page.keyboard.type('21')
   await page.keyboard.type('2026')
 
+  await expect(segments).toHaveText(['3', '21', '2026'])
+  // The committed value is untouched until an explicit signal.
+  await expect(value).toHaveText('2026-03-05')
+
+  await page.keyboard.press('Enter')
   await expect(value).toHaveText('2026-03-21')
   await expect(segments).toHaveText(['3', '21', '2026'])
 })
 
-test('date-picker backspace is handled by the engine', async ({ page }) => {
+test('date-picker backspace keeps the committed value until an explicit signal', async ({ page }) => {
   await page.goto('/components/date-picker/')
   const example = page.getByTestId('example-date-picker-basic')
   const value = page.getByTestId('example-date-picker-value')
@@ -564,14 +576,19 @@ test('date-picker backspace is handled by the engine', async ({ page }) => {
   await page.keyboard.type('3')
   await page.keyboard.type('21')
   await page.keyboard.type('2026')
+  await page.keyboard.press('Enter')
   await expect(value).toHaveText('2026-03-21')
 
   await segments.nth(1).click()
   await page.keyboard.press('Backspace')
 
-  // Removing the last digit leaves the complete day 2, so the visible date
-  // 2026-03-02 is what commits.
+  // The visible day becomes 2, but Backspace does not rewrite the committed value.
   await expect(segments.nth(1)).toHaveText('2')
+  await expect(value).toHaveText('2026-03-21')
+  await expect(hidden).toHaveValue('2026-03-21')
+  await expect(example.locator('.xui-date-picker')).toHaveAttribute('data-invalid', '')
+
+  await page.keyboard.press('Enter')
   await expect(value).toHaveText('2026-03-02')
   await expect(hidden).toHaveValue('2026-03-02')
 })

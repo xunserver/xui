@@ -321,6 +321,19 @@ contract (`XDate` / `YYYY-MM-DD`, `inputValue` separation, invalid never writes
   reordering, no short-year heuristic, and no year-first continuous entry in an
   M/D/Y locale. Those are documented unsupported input orders, not bugs.
 
+Commit timing is explicit and deterministic; there is no timer or settle window:
+
+- a commit happens only on Enter, blur that leaves the field, a non-digit
+  segment change (ArrowUp/ArrowDown/PageUp/PageDown/Home/End), calendar
+  selection, paste of a complete ISO date, or Clear;
+- typing digits never commits, and a complete display does not commit merely
+  because the user stopped typing;
+- every commit re-reads the current visible segments; the emitted value must
+  equal the date parsed from those segments in locale order, with no fallback;
+- after Backspace, the committed `value` is preserved: no `onValueChange`, the
+  hidden form input is empty, the field is invalid, and `onInvalidChange`
+  reports once. A later Enter, arrow key, or blur commits the visible segments.
+
 The emitted value must always equal the date parsed from the visible segments in
 locale order; a partial display never emits. See the Phase 13 W1 spec's
 "DatePicker keyboard input contract" and "DatePicker input test matrix".

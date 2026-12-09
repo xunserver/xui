@@ -9,10 +9,9 @@ import type { XuiDate } from '../../packages/react/src/shared/date-types.ts'
 
 ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 
-// The segmented field settles a valid display briefly before committing, so a
-// wrong-order digit stream cannot commit an intermediate four-digit year.
-const SETTLE_MS = 250
-
+// Commits happen only on explicit signals (Enter, blur, segment-step keys,
+// calendar, paste, Clear). There is no settle window: advancing timers after
+// typing must never produce a value.
 beforeEach(() => {
   vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
 })
@@ -148,10 +147,10 @@ function pressEscape(element: Element): void {
   pressKey(element, 'Escape')
 }
 
-/** Clears the typing settle window so a valid display commits. */
-function settle(): void {
+/** Represents time passing with the user's hands off the keyboard. */
+function advance(ms: number): void {
   act(() => {
-    vi.advanceTimersByTime(SETTLE_MS)
+    vi.advanceTimersByTime(ms)
   })
 }
 
@@ -233,6 +232,19 @@ function ControlledValuePicker({
         <DatePicker.Content />
         <DatePicker.Clear />
       </DatePicker.Root>
+    </LocaleProvider>
+  )
+}
+
+function FormPicker({ onValueChange }: { onValueChange?: (value: XuiDate | null) => void }) {
+  return (
+    <LocaleProvider locale="en-US">
+      <form data-testid="date-form" onSubmit={(event) => event.preventDefault()}>
+        <DatePicker.Root today="2026-03-05" name="due" onValueChange={onValueChange}>
+          <DatePicker.Input />
+        </DatePicker.Root>
+        <button type="submit">Submit</button>
+      </form>
     </LocaleProvider>
   )
 }
@@ -340,7 +352,7 @@ describe('DatePicker disabled and read-only', () => {
     const view = renderPicker({ defaultValue: '2026-03-05', readOnly: true, onValueChange })
     typeKeys(view.container, 'day', '12')
     pressKey(segment(view.container, 'day'), 'Backspace')
-    settle()
+    advance(300)
     expect(onValueChange).not.toHaveBeenCalled()
     expect(hiddenInput(view.container).value).toBe('2026-03-05')
     expect(segment(view.container, 'day').textContent).toBe('5')
@@ -360,7 +372,7 @@ describe('DatePicker disabled and read-only', () => {
     pressKey(segment(view.container, 'day'), 'Backspace')
     paste(field, '2026-04-01')
     act(() => trigger.click())
-    settle()
+    advance(300)
 
     expect(onValueChange).not.toHaveBeenCalled()
     expect(hiddenInput(view.container).value).toBe('2026-03-05')
@@ -379,7 +391,7 @@ describe('DatePicker Escape', () => {
     const view = renderPicker({ defaultValue: '2026-02-05', onValueChange })
     typeKeys(view.container, 'day', '30')
     expect(segment(view.container, 'day').textContent).toBe('30')
-    expect(hiddenInput(view.container).value).toBe('')
+    expect(hiddenInput(view.container).value).toBe('2026-02-05')
 
     pressEscape(segment(view.container, 'day'))
 
@@ -388,14 +400,14 @@ describe('DatePicker Escape', () => {
     expect(hiddenInput(view.container).value).toBe('2026-02-05')
   })
 
-  it('Escape cancels a settled-but-pending commit and restores the previous value', () => {
+  it('Escape discards an uncommitted valid display and restores the previous value', () => {
     const onValueChange = vi.fn()
     const view = renderPicker({ defaultValue: '2026-03-05', onValueChange })
     typeKeys(view.container, 'day', '21')
-    // The display is valid but the settle window has not elapsed yet.
-    expect(hiddenInput(view.container).value).toBe('2026-03-21')
+    // The display is valid but no explicit signal has committed it.
+    expect(hiddenInput(view.container).value).toBe('2026-03-05')
     pressEscape(segment(view.container, 'day'))
-    settle()
+    advance(300)
     expect(onValueChange).not.toHaveBeenCalled()
     expect(segment(view.container, 'day').textContent).toBe('5')
     expect(hiddenInput(view.container).value).toBe('2026-03-05')
@@ -444,7 +456,7 @@ describe('DatePicker invalid input', () => {
     typeKeys(view.container, 'day', '30')
     typeKeys(view.container, 'month', '2')
     typeKeys(view.container, 'year', '2026')
-    settle()
+    advance(300)
 
     expect(onValueChange).not.toHaveBeenCalled()
     expect(hiddenInput(view.container).value).toBe('')
@@ -469,13 +481,18 @@ describe('DatePicker invalid input', () => {
     typeKeys(view.container, 'month', '03')
     typeKeys(view.container, 'day', '21')
     typeKeys(view.container, 'year', '202')
-    settle()
+    advance(300)
     expect(onValueChange).not.toHaveBeenCalled()
     expect(hiddenInput(view.container).value).toBe('')
     expect(view.container.querySelector('.xui-date-picker')?.hasAttribute('data-invalid')).toBe(true)
 
     typeKeys(view.container, 'year', '6')
-    settle()
+    advance(300)
+    // A complete year alone is not a commit signal.
+    expect(onValueChange).not.toHaveBeenCalled()
+    expect(hiddenInput(view.container).value).toBe('')
+
+    pressEnter(segment(view.container, 'year'))
     expect(onValueChange).toHaveBeenCalledTimes(1)
     expect(onValueChange).toHaveBeenCalledWith('2026-03-21')
     expect(hiddenInput(view.container).value).toBe('2026-03-21')
@@ -486,7 +503,7 @@ describe('DatePicker invalid input', () => {
     const onInvalidChange = vi.fn()
     const view = renderPicker({ onValueChange, onInvalidChange })
     typeKeys(view.container, 'month', '12')
-    settle()
+    advance(300)
     expect(onValueChange).not.toHaveBeenCalled()
     expect(onInvalidChange).toHaveBeenLastCalledWith(true)
     expect(view.container.querySelector('.xui-date-picker')?.hasAttribute('data-invalid')).toBe(true)
@@ -504,15 +521,15 @@ describe('DatePicker invalid input', () => {
     const day = segment(view.container, 'day')
     act(() => day.focus())
     pressKey(day, 'Backspace')
-    settle()
+    advance(300)
 
     expect(onValueChange).not.toHaveBeenCalled()
-    expect(hiddenInput(view.container).value).toBe('')
+    expect(hiddenInput(view.container).value).toBe('2026-03-05')
     expect(view.container.querySelector('.xui-date-picker')?.hasAttribute('data-invalid')).toBe(true)
     expect(onInvalidChange).toHaveBeenLastCalledWith(true)
   })
 
-  it('pasted nonexistent date marks invalid and empties the hidden input', () => {
+  it('pasted nonexistent date marks invalid and keeps the committed hidden value', () => {
     const onValueChange = vi.fn()
     const onInvalidChange = vi.fn()
     const view = renderPicker({
@@ -525,7 +542,7 @@ describe('DatePicker invalid input', () => {
     paste(field, '2026-02-30')
 
     expect(onValueChange).not.toHaveBeenCalled()
-    expect(hiddenInput(view.container).value).toBe('')
+    expect(hiddenInput(view.container).value).toBe('2026-03-05')
     expect(view.container.querySelector('.xui-date-picker')?.hasAttribute('data-invalid')).toBe(true)
     expect(onInvalidChange).toHaveBeenLastCalledWith(true)
     expect(segment(view.container, 'month').textContent).toBe('3')
@@ -543,10 +560,10 @@ describe('DatePicker invalid input', () => {
       onInvalidChange,
     })
     typeKeys(view.container, 'year', '2027')
-    settle()
+    advance(300)
 
     expect(onValueChange).not.toHaveBeenCalled()
-    expect(hiddenInput(view.container).value).toBe('')
+    expect(hiddenInput(view.container).value).toBe('2026-03-05')
     expect(view.container.querySelector('.xui-date-picker')?.hasAttribute('data-invalid')).toBe(true)
     expect(onInvalidChange).toHaveBeenLastCalledWith(true)
   })
@@ -561,15 +578,15 @@ describe('DatePicker invalid input', () => {
       onInvalidChange,
     })
     typeKeys(view.container, 'year', '2027')
-    settle()
+    advance(300)
 
     expect(onValueChange).not.toHaveBeenCalled()
-    expect(hiddenInput(view.container).value).toBe('')
+    expect(hiddenInput(view.container).value).toBe('2026-03-05')
     expect(view.container.querySelector('.xui-date-picker')?.hasAttribute('data-invalid')).toBe(true)
     expect(onInvalidChange).toHaveBeenLastCalledWith(true)
   })
 
-  it('pasted out-of-range date marks invalid and empties the hidden input', () => {
+  it('pasted out-of-range date marks invalid and keeps the committed hidden value', () => {
     const onValueChange = vi.fn()
     const onInvalidChange = vi.fn()
     const view = renderPicker({
@@ -581,11 +598,11 @@ describe('DatePicker invalid input', () => {
     paste(view.container.querySelector('.xui-date-picker-field') as HTMLElement, '2026-03-10')
 
     expect(onValueChange).not.toHaveBeenCalled()
-    expect(hiddenInput(view.container).value).toBe('')
+    expect(hiddenInput(view.container).value).toBe('2026-03-05')
     expect(onInvalidChange).toHaveBeenLastCalledWith(true)
   })
 
-  it('pasted isDateDisabled date marks invalid and empties the hidden input', () => {
+  it('pasted isDateDisabled date marks invalid and keeps the committed hidden value', () => {
     const onValueChange = vi.fn()
     const onInvalidChange = vi.fn()
     const view = renderPicker({
@@ -597,7 +614,7 @@ describe('DatePicker invalid input', () => {
     paste(view.container.querySelector('.xui-date-picker-field') as HTMLElement, '2026-03-10')
 
     expect(onValueChange).not.toHaveBeenCalled()
-    expect(hiddenInput(view.container).value).toBe('')
+    expect(hiddenInput(view.container).value).toBe('2026-03-05')
     expect(onInvalidChange).toHaveBeenLastCalledWith(true)
   })
 
@@ -629,12 +646,12 @@ describe('DatePicker invalid input', () => {
 
     paste(field, '2026-13-05')
     expect(onValueChange).not.toHaveBeenCalled()
-    expect(hiddenInput(view.container).value).toBe('')
+    expect(hiddenInput(view.container).value).toBe('2026-03-05')
     expect(view.container.querySelector('.xui-date-picker')?.hasAttribute('data-invalid')).toBe(true)
 
     paste(field, '2026-02-30')
     expect(onValueChange).not.toHaveBeenCalled()
-    expect(hiddenInput(view.container).value).toBe('')
+    expect(hiddenInput(view.container).value).toBe('2026-03-05')
 
     paste(field, '2026-02-28')
     expect(onValueChange).toHaveBeenCalledTimes(1)
@@ -642,7 +659,7 @@ describe('DatePicker invalid input', () => {
     expect(hiddenInput(view.container).value).toBe('2026-02-28')
   })
 
-  it('rejects out-of-range and disabled dates and empties the hidden input', () => {
+  it('rejects out-of-range and disabled external values but keeps the committed hidden value', () => {
     const onValueChange = vi.fn()
     const view = renderPicker({
       value: '2026-03-05',
@@ -650,7 +667,7 @@ describe('DatePicker invalid input', () => {
       onValueChange,
     })
     expect(view.container.querySelector('.xui-date-picker')?.hasAttribute('data-invalid')).toBe(true)
-    expect(hiddenInput(view.container).value).toBe('')
+    expect(hiddenInput(view.container).value).toBe('2026-03-05')
     expect(onValueChange).not.toHaveBeenCalled()
   })
 })
@@ -658,7 +675,25 @@ describe('DatePicker invalid input', () => {
 describe('DatePicker locale-order typing', () => {
   const locales = ['en-US', 'ja-JP', 'de-DE'] as const
   const modes = ['uncontrolled', 'controlled'] as const
-  const speeds = [0, 40] as const
+  const speeds = [0, 40, 250, 500] as const
+
+  const natural = {
+    'en-US': [
+      ['month', '03'],
+      ['day', '21'],
+      ['year', '2026'],
+    ],
+    'ja-JP': [
+      ['year', '2026'],
+      ['month', '03'],
+      ['day', '21'],
+    ],
+    'de-DE': [
+      ['day', '21'],
+      ['month', '03'],
+      ['year', '2026'],
+    ],
+  } as const
 
   function startView(mode: 'uncontrolled' | 'controlled', locale: string, onChange?: (v: XuiDate | null) => void) {
     return mode === 'controlled'
@@ -669,70 +704,69 @@ describe('DatePicker locale-order typing', () => {
   for (const locale of locales) {
     for (const mode of modes) {
       for (const speed of speeds) {
-        const label = `${locale} ${mode} ${speed === 0 ? 'continuous' : 'slow'}`
+        const label = `${locale} ${mode} ${speed === 0 ? 'continuous' : `slow ${speed}ms`}`
 
-        it(`${label}: en-US month-order 03212026 reaches 2026-03-21 once`, () => {
+        it(`${label}: natural order shows each segment and only Enter commits`, () => {
           const onValueChange = vi.fn()
-          const view = startView(mode, 'en-US', onValueChange)
-          typeKeys(view.container, 'month', '03212026', speed)
-          settle()
-          expect(onValueChange).toHaveBeenCalledTimes(1)
-          expect(onValueChange).toHaveBeenLastCalledWith('2026-03-21')
-          expect(hiddenInput(view.container).value).toBe('2026-03-21')
+          const view = startView(mode, locale, onValueChange)
+          const steps = natural[locale]
+
+          steps.forEach(([type, keys], index) => {
+            typeKeys(view.container, index === 0 ? type : null, keys, speed)
+            advance(speed)
+            expect(segment(view.container, type).textContent).toBe(String(Number(keys)))
+          })
           expect(segment(view.container, 'month').textContent).toBe('3')
           expect(segment(view.container, 'day').textContent).toBe('21')
           expect(segment(view.container, 'year').textContent).toBe('2026')
-        })
 
-        it(`${label}: en-US month-order 20260321 never commits 6032-02-02`, () => {
-          const onValueChange = vi.fn()
-          const view = startView(mode, 'en-US', onValueChange)
-          typeKeys(view.container, 'month', '20260321', speed)
-          settle()
-          expect(onValueChange).not.toHaveBeenCalledWith('6032-02-02')
+          // Typing and pausing never commits, even with a complete display.
+          expect(onValueChange).not.toHaveBeenCalled()
           expect(hiddenInput(view.container).value).toBe('')
-          expect(onValueChange.mock.calls.every(([value]) => value === visibleDate(view.container))).toBe(true)
-        })
 
-        it(`${label}: ja-JP year-order 20260321 reaches 2026-03-21 once`, () => {
-          const onValueChange = vi.fn()
-          const view = startView(mode, 'ja-JP', onValueChange)
-          typeKeys(view.container, 'year', '20260321', speed)
-          settle()
+          pressEnter(segment(view.container, 'year'))
           expect(onValueChange).toHaveBeenCalledTimes(1)
-          expect(onValueChange).toHaveBeenLastCalledWith('2026-03-21')
+          expect(onValueChange).toHaveBeenCalledWith('2026-03-21')
           expect(hiddenInput(view.container).value).toBe('2026-03-21')
-        })
 
-        it(`${label}: de-DE day-order 21032026 reaches 2026-03-21 once`, () => {
-          const onValueChange = vi.fn()
-          const view = startView(mode, 'de-DE', onValueChange)
-          typeKeys(view.container, 'day', '21032026', speed)
-          settle()
+          advance(1000)
           expect(onValueChange).toHaveBeenCalledTimes(1)
-          expect(onValueChange).toHaveBeenLastCalledWith('2026-03-21')
-          expect(hiddenInput(view.container).value).toBe('2026-03-21')
-        })
-
-        it(`${label}: en-US year-order 20260321 does not commit a wrong date`, () => {
-          const onValueChange = vi.fn()
-          const view = startView(mode, 'en-US', onValueChange)
-          typeKeys(view.container, 'year', '20260321', speed)
-          settle()
-          expect(hiddenInput(view.container).value).toBe('')
-          expect(onValueChange.mock.calls.every(([value]) => value === visibleDate(view.container))).toBe(true)
-          expect(onValueChange).not.toHaveBeenCalledWith('2026-03-21')
-        })
-
-        it(`${label}: en-US day-order 21032026 does not commit a wrong date`, () => {
-          const onValueChange = vi.fn()
-          const view = startView(mode, 'en-US', onValueChange)
-          typeKeys(view.container, 'day', '21032026', speed)
-          settle()
-          expect(onValueChange.mock.calls.every(([value]) => value === visibleDate(view.container))).toBe(true)
-          expect(onValueChange).not.toHaveBeenCalledWith('2026-03-21')
         })
       }
+    }
+  }
+
+  for (const mode of modes) {
+    for (const speed of [0, 40, 250, 500] as const) {
+      const label = `${mode} ${speed}ms`
+
+      it(`${label}: en-US month-order 20260321 never emits, even after stopping`, () => {
+        const onValueChange = vi.fn()
+        const view = startView(mode, 'en-US', onValueChange)
+        typeKeys(view.container, 'month', '20260321', speed)
+        advance(1000)
+        expect(onValueChange).not.toHaveBeenCalled()
+        expect(onValueChange).not.toHaveBeenCalledWith('6032-02-02')
+        expect(hiddenInput(view.container).value).toBe('')
+      })
+
+      it(`${label}: en-US day-order 21032026 never emits a wrong date`, () => {
+        const onValueChange = vi.fn()
+        const view = startView(mode, 'en-US', onValueChange)
+        typeKeys(view.container, 'day', '21032026', speed)
+        advance(1000)
+        expect(onValueChange).not.toHaveBeenCalled()
+        expect(hiddenInput(view.container).value).toBe('')
+      })
+
+      it(`${label}: en-US year-order 20260321 never emits on typing`, () => {
+        const onValueChange = vi.fn()
+        const view = startView(mode, 'en-US', onValueChange)
+        typeKeys(view.container, 'year', '20260321', speed)
+        advance(1000)
+        expect(onValueChange).not.toHaveBeenCalled()
+        expect(hiddenInput(view.container).value).toBe('')
+      })
     }
   }
 
@@ -745,23 +779,30 @@ describe('DatePicker locale-order typing', () => {
     expect(document.activeElement).toBe(segment(view.container, 'year'))
   })
 
-  it('typing each locale segment in order commits 2026-03-21', () => {
-    for (const locale of ['en-US', 'ja-JP', 'de-DE'] as const) {
-      const onValueChange = vi.fn()
-      const view = renderPicker({ locale, onValueChange })
-      const order =
-        locale === 'en-US'
-          ? [['month', '03'], ['day', '21'], ['year', '2026']] as const
-          : locale === 'ja-JP'
-            ? [['year', '2026'], ['month', '03'], ['day', '21']] as const
-            : [['day', '21'], ['month', '03'], ['year', '2026']] as const
-      for (const [type, keys] of order) typeKeys(view.container, type, keys)
-      settle()
-      expect(onValueChange).toHaveBeenCalledTimes(1)
-      expect(onValueChange).toHaveBeenCalledWith('2026-03-21')
-      expect(hiddenInput(view.container).value).toBe('2026-03-21')
-      view.unmount()
-    }
+  it('ja-JP year-order 20260321 commits 2026-03-21 once on Enter', () => {
+    const onValueChange = vi.fn()
+    const view = renderPicker({ locale: 'ja-JP', onValueChange })
+    typeKeys(view.container, 'year', '20260321', 300)
+    advance(1000)
+    expect(onValueChange).not.toHaveBeenCalled()
+    pressEnter(segment(view.container, 'day'))
+    expect(onValueChange).toHaveBeenCalledTimes(1)
+    expect(onValueChange).toHaveBeenCalledWith('2026-03-21')
+    expect(hiddenInput(view.container).value).toBe('2026-03-21')
+  })
+
+  it('de-DE day-order 21032026 commits 2026-03-21 once on blur', () => {
+    const onValueChange = vi.fn()
+    const view = renderPicker({ locale: 'de-DE', onValueChange })
+    typeKeys(view.container, 'day', '21032026', 300)
+    advance(1000)
+    expect(onValueChange).not.toHaveBeenCalled()
+    const year = segment(view.container, 'year')
+    act(() => year.focus())
+    act(() => year.blur())
+    expect(onValueChange).toHaveBeenCalledTimes(1)
+    expect(onValueChange).toHaveBeenCalledWith('2026-03-21')
+    expect(hiddenInput(view.container).value).toBe('2026-03-21')
   })
 })
 
@@ -770,11 +811,13 @@ describe('DatePicker commit triggers', () => {
     const onValueChange = vi.fn()
     const view = renderPicker({ onValueChange })
     typeKeys(view.container, 'month', '03212026')
-    settle()
+    advance(1000)
+    expect(onValueChange).not.toHaveBeenCalled()
     pressEnter(segment(view.container, 'year'))
-    settle()
+    advance(1000)
     expect(onValueChange).toHaveBeenCalledTimes(1)
     expect(onValueChange).toHaveBeenCalledWith('2026-03-21')
+    expect(hiddenInput(view.container).value).toBe('2026-03-21')
   })
 
   it('Enter on a partial display does not commit', () => {
@@ -782,7 +825,7 @@ describe('DatePicker commit triggers', () => {
     const view = renderPicker({ onValueChange })
     typeKeys(view.container, 'month', '03')
     pressEnter(segment(view.container, 'month'))
-    settle()
+    advance(1000)
     expect(onValueChange).not.toHaveBeenCalled()
     expect(hiddenInput(view.container).value).toBe('')
   })
@@ -791,20 +834,30 @@ describe('DatePicker commit triggers', () => {
     const onValueChange = vi.fn()
     const view = renderPicker({ onValueChange })
     typeKeys(view.container, 'month', '03212026')
+    advance(1000)
+    expect(onValueChange).not.toHaveBeenCalled()
     const year = segment(view.container, 'year')
     act(() => year.focus())
     act(() => year.blur())
-    settle()
     expect(onValueChange).toHaveBeenCalledTimes(1)
     expect(onValueChange).toHaveBeenCalledWith('2026-03-21')
     expect(hiddenInput(view.container).value).toBe('2026-03-21')
+  })
+
+  it('a complete display does not commit without an explicit signal', () => {
+    const onValueChange = vi.fn()
+    const view = renderPicker({ onValueChange })
+    typeKeys(view.container, 'month', '03212026')
+    advance(5000)
+    expect(onValueChange).not.toHaveBeenCalled()
+    expect(hiddenInput(view.container).value).toBe('')
+    expect(view.container.querySelector('.xui-date-picker')?.hasAttribute('data-invalid')).toBe(true)
   })
 
   it('paste of a complete ISO date commits once', () => {
     const onValueChange = vi.fn()
     const view = renderPicker({ onValueChange })
     paste(view.container.querySelector('.xui-date-picker-field') as HTMLElement, '2026-04-02')
-    settle()
     expect(onValueChange).toHaveBeenCalledTimes(1)
     expect(onValueChange).toHaveBeenCalledWith('2026-04-02')
     expect(segment(view.container, 'year').textContent).toBe('2026')
@@ -824,14 +877,34 @@ describe('DatePicker commit triggers', () => {
 })
 
 describe('DatePicker native keyboard behavior', () => {
-  it('ArrowUp changes a complete segment and commits the visible date', () => {
+  it('ArrowUp changes the display without committing it', () => {
     const onValueChange = vi.fn()
     const view = renderPicker({ defaultValue: '2026-03-05', onValueChange })
     act(() => segment(view.container, 'day').focus())
     pressKey(segment(view.container, 'day'), 'ArrowUp')
-    settle()
+    advance(1000)
+
     expect(segment(view.container, 'day').textContent).toBe('6')
+    expect(onValueChange).not.toHaveBeenCalled()
+    expect(hiddenInput(view.container).value).toBe('2026-03-05')
+    expect(view.container.querySelector('.xui-date-picker')?.hasAttribute('data-invalid')).toBe(true)
+
+    pressEnter(segment(view.container, 'day'))
+    expect(onValueChange).toHaveBeenCalledTimes(1)
     expect(onValueChange).toHaveBeenCalledWith('2026-03-06')
+    expect(hiddenInput(view.container).value).toBe('2026-03-06')
+  })
+
+  it('ArrowDown changes the display without committing it', () => {
+    const onValueChange = vi.fn()
+    const view = renderPicker({ defaultValue: '2026-03-05', onValueChange })
+    act(() => segment(view.container, 'month').focus())
+    pressKey(segment(view.container, 'month'), 'ArrowDown')
+    advance(1000)
+
+    expect(segment(view.container, 'month').textContent).toBe('2')
+    expect(onValueChange).not.toHaveBeenCalled()
+    expect(hiddenInput(view.container).value).toBe('2026-03-05')
   })
 
   it('ArrowUp on a partial segment does not commit', () => {
@@ -839,21 +912,47 @@ describe('DatePicker native keyboard behavior', () => {
     const view = renderPicker({ onValueChange })
     act(() => segment(view.container, 'month').focus())
     pressKey(segment(view.container, 'month'), 'ArrowUp')
-    settle()
+    advance(1000)
     expect(onValueChange).not.toHaveBeenCalled()
     expect(hiddenInput(view.container).value).toBe('')
   })
 
-  it('Backspace is fully handled by the engine', () => {
+  for (const key of ['Backspace', 'Delete', 'ArrowUp', 'ArrowDown'] as const) {
+    it(`${key} after a commit keeps the value and hidden input, and marks the field invalid`, () => {
+      const onValueChange = vi.fn()
+      const onInvalidChange = vi.fn()
+      const view = renderPicker({
+        defaultValue: '2026-03-21',
+        onValueChange,
+        onInvalidChange,
+      })
+      act(() => segment(view.container, 'day').focus())
+      pressKey(segment(view.container, 'day'), key)
+      advance(1000)
+
+      expect(onValueChange).not.toHaveBeenCalled()
+      expect(hiddenInput(view.container).value).toBe('2026-03-21')
+      expect(view.container.querySelector('.xui-date-picker')?.hasAttribute('data-invalid')).toBe(true)
+      const invalidCalls = onInvalidChange.mock.calls.filter(([invalid]) => invalid === true)
+      expect(invalidCalls).toHaveLength(1)
+    })
+  }
+
+  it('Backspace keeps the committed value, then Enter commits the visible date once', () => {
     const onValueChange = vi.fn()
     const view = renderPicker({ defaultValue: '2026-03-21', onValueChange })
     act(() => segment(view.container, 'day').focus())
     pressKey(segment(view.container, 'day'), 'Backspace')
-    settle()
-    // Removing the last digit leaves the complete number 2, so the engine's
-    // visible date 2026-03-02 is what commits.
+    advance(1000)
+
     expect(segment(view.container, 'day').textContent).toBe('2')
+    expect(onValueChange).not.toHaveBeenCalled()
+    expect(hiddenInput(view.container).value).toBe('2026-03-21')
+
+    pressEnter(segment(view.container, 'day'))
+    expect(onValueChange).toHaveBeenCalledTimes(1)
     expect(onValueChange).toHaveBeenCalledWith('2026-03-02')
+    expect(hiddenInput(view.container).value).toBe('2026-03-02')
   })
 
   it('Backspace clearing a single-digit segment leaves partial invalid input', () => {
@@ -861,10 +960,45 @@ describe('DatePicker native keyboard behavior', () => {
     const view = renderPicker({ defaultValue: '2026-03-05', onValueChange })
     act(() => segment(view.container, 'day').focus())
     pressKey(segment(view.container, 'day'), 'Backspace')
-    settle()
+    advance(1000)
     expect(onValueChange).not.toHaveBeenCalled()
-    expect(hiddenInput(view.container).value).toBe('')
+    expect(hiddenInput(view.container).value).toBe('2026-03-05')
     expect(view.container.querySelector('.xui-date-picker')?.hasAttribute('data-invalid')).toBe(true)
+  })
+})
+
+describe('DatePicker form submission', () => {
+  it('Enter commits the date before the form submits exactly one entry', () => {
+    const onValueChange = vi.fn()
+    const view = render(<FormPicker onValueChange={onValueChange} />)
+    typeKeys(view.container, 'month', '03212026')
+    expect(onValueChange).not.toHaveBeenCalled()
+
+    pressEnter(segment(view.container, 'year'))
+    expect(onValueChange).toHaveBeenCalledTimes(1)
+
+    const form = view.container.querySelector('form') as HTMLFormElement
+    act(() => (view.container.querySelector('button[type="submit"]') as HTMLButtonElement).click())
+    const entries = [...new FormData(form).entries()].filter(([name]) => name === 'due')
+    expect(entries).toEqual([['due', '2026-03-21']])
+    expect(onValueChange).toHaveBeenCalledTimes(1)
+  })
+
+  it('clicking the submit button blurs and commits exactly one form entry', () => {
+    const onValueChange = vi.fn()
+    const view = render(<FormPicker onValueChange={onValueChange} />)
+    typeKeys(view.container, 'month', '03212026')
+    expect(onValueChange).not.toHaveBeenCalled()
+
+    const submit = view.container.querySelector('button[type="submit"]') as HTMLButtonElement
+    act(() => submit.focus())
+    act(() => submit.click())
+
+    expect(onValueChange).toHaveBeenCalledTimes(1)
+    expect(onValueChange).toHaveBeenCalledWith('2026-03-21')
+    const form = view.container.querySelector('form') as HTMLFormElement
+    const entries = [...new FormData(form).entries()].filter(([name]) => name === 'due')
+    expect(entries).toEqual([['due', '2026-03-21']])
   })
 })
 
@@ -875,7 +1009,14 @@ describe('DatePicker controlled state', () => {
     typeKeys(view.container, 'month', '03')
     typeKeys(view.container, 'day', '21')
     typeKeys(view.container, 'year', '2026')
-    settle()
+    advance(1000)
+    // Typing does not emit; the parent value never resets the display.
+    expect(onValueChange).not.toHaveBeenCalled()
+    expect(segment(view.container, 'month').textContent).toBe('3')
+    expect(segment(view.container, 'day').textContent).toBe('21')
+    expect(segment(view.container, 'year').textContent).toBe('2026')
+
+    pressEnter(segment(view.container, 'year'))
     expect(onValueChange).toHaveBeenCalledTimes(1)
     expect(onValueChange).toHaveBeenCalledWith('2026-03-21')
     expect(segment(view.container, 'month').textContent).toBe('3')
@@ -953,8 +1094,8 @@ describe('DatePicker never silently commits', () => {
 
   for (const locale of ['en-US', 'ja-JP', 'de-DE'] as const) {
     for (const start of ['month', 'day', 'year'] as const) {
-      for (const speed of [0, 40] as const) {
-        it(`${locale} ${start} random digits at ${speed}ms emit only the visible date`, () => {
+      for (const speed of [0, 40, 250, 500] as const) {
+        it(`${locale} ${start} random digits at ${speed}ms never emit while typing`, () => {
           for (let seed = 1; seed <= 3; seed += 1) {
             const random = lcg(seed * 97)
             const length = Math.floor(random() * 11)
@@ -970,10 +1111,20 @@ describe('DatePicker never silently commits', () => {
               },
             })
             typeKeys(view.container, start, digits, speed)
-            settle()
-            for (const { emitted, visible } of emissions) {
-              expect(emitted).not.toBeNull()
-              expect(emitted).toBe(visible)
+            advance(1000)
+            // Digits and pauses are not a commit signal.
+            expect(emissions).toHaveLength(0)
+
+            const visible = visibleDate(view.container)
+            pressEnter(view.container.querySelector('.xui-date-picker-field') as HTMLElement)
+            advance(1000)
+
+            if (visible === null) {
+              expect(emissions).toHaveLength(0)
+            }
+            for (const emission of emissions) {
+              expect(emission.emitted).not.toBeNull()
+              expect(emission.emitted).toBe(emission.visible)
             }
             view.unmount()
           }
