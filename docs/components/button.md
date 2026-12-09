@@ -65,11 +65,6 @@ keywords:
   - 按钮
   - 主按钮
   - 操作
-  - submit
-  - action
-  - primary
-  - danger
-  - loading
 propsZh:
   variant: 视觉层级。primary 表示当前区域的主操作，danger 只用于破坏性动作。
   size: 控件高度与内边距档位，用于匹配工具栏、表单或面板密度。

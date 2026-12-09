@@ -809,6 +809,43 @@ function appendToSection(text, heading, extra) {
   })
 }
 
+function translateChineseFragmentHeadings(text) {
+  const headings = [
+    ['Overview', '概述'],
+    ['Usage', '用法'],
+    ['Props', '属性'],
+    ['Accessibility', '无障碍'],
+    ['Theming', '主题定制'],
+    ['Examples', '示例'],
+    ['Related', '相关组件'],
+  ]
+  const boilerplate = [
+    [
+      "Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.",
+      '键盘与辅助技术说明由本片段 frontmatter 生成，并渲染在组件页面上。',
+    ],
+    [
+      'Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.',
+      '类名、数据属性和 CSS 变量由 frontmatter 生成，并对照构建后的样式表校验。',
+    ],
+    [
+      'Related components are listed on the component page.',
+      '相关组件列在组件页面上。',
+    ],
+  ]
+  let translated = text
+  for (const [english, chinese] of headings) {
+    translated = translated.replace(
+      new RegExp(`^## ${english}\\s*$`, 'gm'),
+      `## ${chinese}`,
+    )
+  }
+  for (const [english, chinese] of boilerplate) {
+    translated = translated.split(english).join(chinese)
+  }
+  return translated.replace(/^Server-safe:/gm, '服务端安全（Server-safe）：')
+}
+
 function renderExpandedFragment(component, fragment, componentsBySlug, exampleSources, locale) {
   const props = renderPropsMarkdown(component, component.parts, locale)
   const examples = renderExamplesMarkdown(component, exampleSources, locale)
@@ -818,6 +855,7 @@ function renderExpandedFragment(component, fragment, componentsBySlug, exampleSo
   text = appendToSection(text, 'Accessibility', renderAccessibilityMarkdown(component, locale))
   text = appendToSection(text, 'Theming', renderThemingMarkdown(component, locale))
   text = appendToSection(text, 'Related', renderRelatedMarkdown(component, componentsBySlug, locale))
+  if (locale === 'zh') text = translateChineseFragmentHeadings(text)
   return text.endsWith('\n') ? text : `${text}\n`
 }
 
@@ -1328,7 +1366,7 @@ function renderLlms(manifest, locale) {
 ${source}
 \`\`\`
 
-${zh ? '完整片段' : 'Fragment'}: [\`${fragment}\`](${fragment})`
+${zh ? '完整片段：' : 'Fragment: '}[\`${fragment}\`](${fragment})`
     })
     .join('\n\n')
   const fragments = manifest.components

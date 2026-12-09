@@ -40,7 +40,7 @@ examples:
 propDefaults: {}
 a11y:
   keyboard:
-    - keys: 原生表格导航
+    - keys: Native table navigation
       descriptionZh: 使用浏览器的表格与链接键盘行为。
   notes:
     - 表头使用正确的 scope；标题通过 Table.Caption 提供。
@@ -73,18 +73,13 @@ keywords:
   - 表格
   - 数据表
   - 表头
-  - table
-  - semantic
-  - rows
 propsZh: {}
 ---
 
-## Overview
-
+## 概述
 Table 渲染语义化的 HTML 表格结构。它不提供虚拟化、排序或选择；这些属于 DataGrid 或应用自身。
 
-## Usage
-
+## 用法
 Table 保持语义化表格结构；表头应使用正确的 scope。
 
 ```tsx
@@ -97,10 +92,9 @@ import { Table } from '@xui/react'
 </Table.Root>
 ```
 
-Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/table` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+服务端安全（Server-safe）： 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/table` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
-## Props
-
+## 属性
 ### `Table.Root`
 
 属性类型：`TableRootProps`。渲染为 `<table>`。
@@ -210,9 +204,8 @@ Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/tabl
 | `className` | 追加的类名。 |
 | `children` | 元素子内容。 |
 
-## Accessibility
-
-Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
+## 无障碍
+键盘与辅助技术说明由本片段 frontmatter 生成，并渲染在组件页面上。
 
 **键盘**
 
@@ -222,9 +215,8 @@ Keyboard and assistive-technology notes are generated from this fragment's front
 
 - 表头使用正确的 scope；标题通过 Table.Caption 提供。
 
-## Theming
-
-Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
+## 主题定制
+类名、数据属性和 CSS 变量由 frontmatter 生成，并对照构建后的样式表校验。
 
 **类名**
 
@@ -246,8 +238,7 @@ _None._
 - `--table-header-bg`
 - `--table-row-hover-bg`
 
-## Examples
-
+## 示例
 ### 基础用法
 
 带标题、表头和行表头的基础数据表。
@@ -290,8 +281,7 @@ export default function TableBasic() {
 }
 ```
 
-## Related
-
-Related components are listed on the component page.
+## 相关组件
+相关组件列在组件页面上。
 
 _无。_

@@ -1,48 +1,68 @@
 ---
-name: "Toolbar"
-slug: "toolbar"
-category: "desktop"
+name: Toolbar
+slug: toolbar
+category: desktop
 package: "@xui/react"
 importPath: "@xui/react/toolbar"
-stability: "stable"
-since: "1.0.0-rc.0"
-summary: "Roving-focus toolbar for desktop action groups."
+stability: stable
+since: 1.0.0-rc.0
+summary: Roving-focus toolbar for desktop action groups.
 parts:
-  - name: "Toolbar.Root"
-    props: "ToolbarRootProps"
-    element: "div"
-  - name: "Toolbar.Item"
-    props: "ToolbarItemProps"
-    element: "button"
-  - name: "Toolbar.Link"
-    props: "ToolbarLinkProps"
-    element: "a"
-  - name: "Toolbar.Separator"
-    props: "ToolbarSeparatorProps"
-    element: "div"
+  - name: Toolbar.Root
+    props: ToolbarRootProps
+    element: div
+  - name: Toolbar.Item
+    props: ToolbarItemProps
+    element: button
+  - name: Toolbar.Link
+    props: ToolbarLinkProps
+    element: a
+  - name: Toolbar.Separator
+    props: ToolbarSeparatorProps
+    element: div
 examples:
-  - id: "basic"
-  - id: "states"
+  - id: basic
+    title: Basic usage
+    description: A desktop action group with arrow-key movement between buttons.
+  - id: states
+    title: States
+    description: Show disabled and pressed states in a toolbar.
 propDefaults: {}
 a11y:
   keyboard:
-    - "Arrow keys move a roving tab stop; Home and End jump to the ends."
+    - keys: Arrow keys
+      description: Move the roving focus between toolbar actions.
+    - keys: Home / End
+      description: Jump to the first or last action.
   notes:
-    - "Toolbar.Root requires an aria-label."
+    - The toolbar needs an aria-label; roving focus leaves one tab stop.
 theming:
   classes:
-    - ".xui-toolbar"
-    - ".xui-toolbar-item"
-    - ".xui-toolbar-link"
-    - ".xui-toolbar-separator"
+    - .xui-toolbar
+    - .xui-toolbar-item
+    - .xui-toolbar-link
+    - .xui-toolbar-separator
   dataAttributes:
-    - "data-orientation"
+    - data-orientation
   cssVariables:
-    - "--toolbar-bg"
-    - "--toolbar-border"
+    - --toolbar-bg
+    - --toolbar-border
 related:
-  - "panel"
-  - "resizable"
+  - panel
+  - resizable
+whenToUse:
+  - Use to organize desktop actions into a toolbar with roving focus.
+  - Use when arrow keys should move between actions and only one tab stop should remain.
+  - Use to gather formatting, view, or editing commands in one row.
+notes:
+  - Toolbar.Root requires an aria-label that explains the toolbar purpose.
+  - Toolbars are for actions, not form fields or long content.
+  - Use ButtonGroup for joined layout without roving focus.
+  - Keep disabled items out of the focus order and explain why they are unavailable.
+keywords:
+  - toolbar
+  - roving focus
+  - actions
 ---
 
 ## Overview

@@ -1,48 +1,68 @@
 ---
-name: "ToggleGroup"
-slug: "toggle-group"
-category: "actions"
+name: ToggleGroup
+slug: toggle-group
+category: actions
 package: "@xui/react"
 importPath: "@xui/react/toggle-group"
-stability: "stable"
-since: "1.0.0-rc.0"
-summary: "Groups toggles with single or multiple selection."
+stability: stable
+since: 1.0.0-rc.0
+summary: Groups toggles with single or multiple selection.
 parts:
-  - name: "ToggleGroup.Root (single)"
-    props: "ToggleGroupSingleProps"
-    element: "div"
-  - name: "ToggleGroup.Root (multiple)"
-    props: "ToggleGroupMultipleProps"
-    element: "div"
-  - name: "ToggleGroup.Item"
-    props: "ToggleGroupItemProps"
-    element: "button"
+  - name: ToggleGroup.Root (single)
+    props: ToggleGroupSingleProps
+    element: div
+  - name: ToggleGroup.Root (multiple)
+    props: ToggleGroupMultipleProps
+    element: div
+  - name: ToggleGroup.Item
+    props: ToggleGroupItemProps
+    element: button
 examples:
-  - id: "basic"
-  - id: "multiple"
+  - id: basic
+    title: Basic usage
+    description: A single-select toggle group with one pressed button at a time.
+  - id: multiple
+    title: Multiple selection
+    description: Multiple mode allows several pressed buttons at once.
 propDefaults: {}
 a11y:
   keyboard:
-    - "Arrow keys move between items; Enter and Space toggle."
+    - keys: Arrow keys
+      description: Move focus within the group.
+    - keys: Enter / Space
+      description: Toggle the pressed state of the focused item.
   notes:
-    - "Single mode allows one pressed item; multiple mode allows any number."
+    - Each toggle uses aria-pressed; the group needs an accessible name.
 theming:
   classes:
-    - ".xui-toggle-group"
-    - ".xui-toggle-group-item"
+    - .xui-toggle-group
+    - .xui-toggle-group-item
   dataAttributes:
-    - "data-orientation"
-    - "data-size"
-    - "data-variant"
+    - data-orientation
+    - data-size
+    - data-variant
   cssVariables:
-    - "--toggle-bg"
-    - "--toggle-border"
-    - "--toggle-fg"
+    - --toggle-bg
+    - --toggle-border
+    - --toggle-fg
 related:
-  - "button"
-  - "icon-button"
-  - "button-group"
-  - "toggle"
+  - button
+  - icon-button
+  - button-group
+  - toggle
+whenToUse:
+  - Use to organize a set of toggle buttons into single or multiple selection.
+  - Use when arrow keys should move within the group and pressed state should persist.
+  - Use ToggleGroup for state; use Tabs when panels must switch.
+notes:
+  - Single mode allows one pressed item; multiple mode allows any number.
+  - ToggleGroup does not own panel content; use Tabs to switch views.
+  - Every toggle needs an accessible name, especially icon-only items.
+  - Do not use ToggleGroup as a toolbar; use Toolbar for roving-focus action groups.
+keywords:
+  - toggle group
+  - segmented
+  - pressed
 ---
 
 ## Overview
@@ -107,11 +127,12 @@ Keyboard and assistive-technology notes are generated from this fragment's front
 
 **Keyboard**
 
-- **Arrow keys move between items; Enter and Space toggle.**: Arrow keys move between items; Enter and Space toggle.
+- **Arrow keys**: Move focus within the group.
+- **Enter / Space**: Toggle the pressed state of the focused item.
 
 **Notes**
 
-- Single mode allows one pressed item; multiple mode allows any number.
+- Each toggle uses aria-pressed; the group needs an accessible name.
 
 ## Theming
 
@@ -136,7 +157,9 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 
 ## Examples
 
-### basic
+### Basic usage
+
+A single-select toggle group with one pressed button at a time.
 
 Published source: [`docs/examples/toggle-group/basic.tsx`](../examples/toggle-group/basic.tsx).
 
@@ -156,7 +179,9 @@ export default function ToggleGroupBasic() {
 }
 ```
 
-### multiple
+### Multiple selection
+
+Multiple mode allows several pressed buttons at once.
 
 Published source: [`docs/examples/toggle-group/multiple.tsx`](../examples/toggle-group/multiple.tsx).
 

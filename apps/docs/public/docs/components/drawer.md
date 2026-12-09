@@ -85,9 +85,6 @@ keywords:
   - 抽屉
   - 侧边栏
   - 面板
-  - drawer
-  - sheet
-  - side panel
 propsZh:
   open: 受控的打开状态。
   defaultOpen: 非受控用法下的初始打开状态。
@@ -97,12 +94,10 @@ propsZh:
   render: 用指定元素渲染触发器或关闭按钮。
 ---
 
-## Overview
-
+## 概述
 Drawer 是锚定在屏幕边缘的模态面板。它适合筛选、详情或表单，让用户在处理内容时仍能看到页面上下文。
 
-## Usage
-
+## 用法
 从右侧打开抽屉，保留页面上下文。
 
 ```tsx
@@ -114,10 +109,9 @@ import { Drawer } from '@xui/react'
 </Drawer.Root>
 ```
 
-Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/drawer` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+服务端安全（Server-safe）： 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/drawer` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
-## Props
-
+## 属性
 ### `Drawer.Root`
 
 属性类型：`DrawerRootProps`。渲染为 `<div>`。
@@ -250,9 +244,8 @@ Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/draw
 | `className` | 追加的类名。 |
 | `children` | 元素子内容。 |
 
-## Accessibility
-
-Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
+## 无障碍
+键盘与辅助技术说明由本片段 frontmatter 生成，并渲染在组件页面上。
 
 **键盘**
 
@@ -263,9 +256,8 @@ Keyboard and assistive-technology notes are generated from this fragment's front
 
 - 必须提供 Title；关闭后焦点回到触发器。
 
-## Theming
-
-Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
+## 主题定制
+类名、数据属性和 CSS 变量由 frontmatter 生成，并对照构建后的样式表校验。
 
 **类名**
 
@@ -287,8 +279,7 @@ _None._
 - `--drawer-bg`
 - `--drawer-border`
 
-## Examples
-
+## 示例
 ### 基础用法
 
 从右侧打开详情面板，并保留页面上下文。
@@ -371,9 +362,8 @@ export default function DrawerFormCombobox() {
 }
 ```
 
-## Related
-
-Related components are listed on the component page.
+## 相关组件
+相关组件列在组件页面上。
 
 - [对话框](./dialog.md) — 带焦点陷阱和必需标题语义的模态对话框。
 - [下拉菜单](./dropdown-menu.md) — 由按钮触发的菜单，支持复选、单选和嵌套子菜单。

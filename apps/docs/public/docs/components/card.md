@@ -1,64 +1,81 @@
 ---
-name: "Card"
-nameZh: "卡片"
-slug: "card"
-category: "display"
+name: Card
+nameZh: 卡片
+slug: card
+category: display
 package: "@xui/react"
 importPath: "@xui/react/card"
-stability: "stable"
-since: "1.0.0-rc.0"
-summary: "由页眉、标题、描述、内容和页脚组成的表面容器。"
+stability: stable
+since: 1.0.0-rc.0
+summary: 由页眉、标题、描述、内容和页脚组成的表面容器。
 parts:
-  - name: "Card.Root"
-    props: "CardRootProps"
-    element: "div"
-  - name: "Card.Header"
-    props: "CardHeaderProps"
-    element: "div"
-  - name: "Card.Title"
-    props: "CardTitleProps"
-    element: "h3"
-  - name: "Card.Description"
-    props: "CardDescriptionProps"
-    element: "p"
-  - name: "Card.Content"
-    props: "CardContentProps"
-    element: "div"
-  - name: "Card.Footer"
-    props: "CardFooterProps"
-    element: "div"
+  - name: Card.Root
+    props: CardRootProps
+    element: div
+  - name: Card.Header
+    props: CardHeaderProps
+    element: div
+  - name: Card.Title
+    props: CardTitleProps
+    element: h3
+  - name: Card.Description
+    props: CardDescriptionProps
+    element: p
+  - name: Card.Content
+    props: CardContentProps
+    element: div
+  - name: Card.Footer
+    props: CardFooterProps
+    element: div
 examples:
-  - id: "basic"
+  - id: basic
+    title: 基础用法
+    description: 用页眉、正文和页脚组织一组相关内容。
 propDefaults: {}
 a11y:
   keyboard:
-    - "Card is a container; focus behavior comes from its contents."
+    - keys: Not focusable
+      descriptionZh: 卡片本身不进入 Tab 顺序；焦点来自其内容。
   notes:
-    - "Card is a surface primitive, not a clickable component."
+    - 卡片本身不需要角色；标题层级应与页面结构一致。
 theming:
   classes:
-    - ".xui-card"
-    - ".xui-card-content"
-    - ".xui-card-description"
-    - ".xui-card-footer"
-    - ".xui-card-header"
-    - ".xui-card-title"
+    - .xui-card
+    - .xui-card-content
+    - .xui-card-description
+    - .xui-card-footer
+    - .xui-card-header
+    - .xui-card-title
   dataAttributes: []
   cssVariables:
-    - "--card-bg"
-    - "--card-border"
+    - --card-bg
+    - --card-border
 related:
-  - "badge"
-  - "avatar"
-  - "kbd"
-  - "separator"
+  - badge
+  - avatar
+  - kbd
+  - separator
+contentLocale: zh-CN
+whenToUse:
+  - 需要把相关内容组织成一个有边界的表面时使用。
+  - 需要页眉、标题、描述、正文和页脚等固定区域时使用。
+  - 需要在高密度布局中分隔同级信息块时使用。
+notes:
+  - Card 是表面容器，不是可点击组件；需要整卡点击时把链接或按钮放进标题或独立区域。
+  - 不要用 Card 做页面主布局；布局交给 Tailwind 或 Panel。
+  - 一个卡片只表达一个主题，不要把多个无关任务塞进同一张卡。
+  - 需要可折叠内容时用 Collapsible，需要模态内容时用 Dialog。
+keywords:
+  - 卡片
+  - 容器
+  - 表面
 ---
 
-## Overview
+## 概述
+Card 是有边界的表面容器，通常由页眉、标题、描述、正文和页脚组成。它只组织内容，不是可点击组件。
 
-Card groups related content on a raised surface. Headings and structure come from the composed parts.
-
-## Usage
+## 用法
+把一组相关内容放进同一张卡片；页面主布局交给 Tailwind 或 Panel。
 
 ```tsx
 import { Card } from '@xui/react'
@@ -69,10 +86,9 @@ import { Card } from '@xui/react'
 </Card.Root>
 ```
 
-Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/card`. Only components that own browser state need a client boundary.
+服务端安全（Server-safe）： 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/card` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
-## Props
-
+## 属性
 ### `Card.Root`
 
 属性类型：`CardRootProps`。渲染为 `<div>`。
@@ -169,21 +185,19 @@ Server-safe: import the namespace from `@xui/react` or the part from `@xui/react
 | `onClick` | 点击事件处理器。 |
 | `children` | 元素子内容。 |
 
-## Accessibility
-
-Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
+## 无障碍
+键盘与辅助技术说明由本片段 frontmatter 生成，并渲染在组件页面上。
 
 **键盘**
 
-- **Card is a container; focus behavior comes from its contents.**：待补充。
+- **Not focusable**：卡片本身不进入 Tab 顺序；焦点来自其内容。
 
 **语义说明**
 
-- 待补充。
+- 卡片本身不需要角色；标题层级应与页面结构一致。
 
-## Theming
-
-Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
+## 主题定制
+类名、数据属性和 CSS 变量由 frontmatter 生成，并对照构建后的样式表校验。
 
 **类名**
 
@@ -203,9 +217,10 @@ _None._
 - `--card-bg`
 - `--card-border`
 
-## Examples
+## 示例
+### 基础用法
 
-### basic
+用页眉、正文和页脚组织一组相关内容。
 
 已发布源码：[`docs/examples/card/basic.tsx`](../examples/card/basic.tsx)。
 
@@ -230,9 +245,8 @@ export default function CardBasic() {
 }
 ```
 
-## Related
-
-Related components are listed on the component page.
+## 相关组件
+相关组件列在组件页面上。
 
 - [头像](./avatar.md) — 用户头像，支持首字母回退、三种尺寸和两种形状。
 - [徽标](./badge.md) — 紧凑的状态标签，支持五种语气。

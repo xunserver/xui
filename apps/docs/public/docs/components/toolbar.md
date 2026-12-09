@@ -1,56 +1,80 @@
 ---
-name: "Toolbar"
-nameZh: "工具栏"
-slug: "toolbar"
-category: "desktop"
+name: Toolbar
+nameZh: 工具栏
+slug: toolbar
+category: desktop
 package: "@xui/react"
 importPath: "@xui/react/toolbar"
-stability: "stable"
-since: "1.0.0-rc.0"
-summary: "用于桌面操作组的漫游焦点工具栏。"
+stability: stable
+since: 1.0.0-rc.0
+summary: 用于桌面操作组的漫游焦点工具栏。
 parts:
-  - name: "Toolbar.Root"
-    props: "ToolbarRootProps"
-    element: "div"
-  - name: "Toolbar.Item"
-    props: "ToolbarItemProps"
-    element: "button"
-  - name: "Toolbar.Link"
-    props: "ToolbarLinkProps"
-    element: "a"
-  - name: "Toolbar.Separator"
-    props: "ToolbarSeparatorProps"
-    element: "div"
+  - name: Toolbar.Root
+    props: ToolbarRootProps
+    element: div
+  - name: Toolbar.Item
+    props: ToolbarItemProps
+    element: button
+  - name: Toolbar.Link
+    props: ToolbarLinkProps
+    element: a
+  - name: Toolbar.Separator
+    props: ToolbarSeparatorProps
+    element: div
 examples:
-  - id: "basic"
-  - id: "states"
+  - id: basic
+    title: 基础用法
+    description: 一组桌面操作，使用方向键在按钮之间移动。
+  - id: states
+    title: 状态
+    description: 展示禁用与按下状态在工具栏中的表现。
 propDefaults: {}
 a11y:
   keyboard:
-    - "Arrow keys move a roving tab stop; Home and End jump to the ends."
+    - keys: Arrow keys
+      descriptionZh: 在工具栏操作之间移动漫游焦点。
+    - keys: Home / End
+      descriptionZh: 跳到第一个或最后一个操作。
   notes:
-    - "Toolbar.Root requires an aria-label."
+    - 工具栏需要 aria-label；使用漫游焦点时只有一个 Tab 停靠点。
 theming:
   classes:
-    - ".xui-toolbar"
-    - ".xui-toolbar-item"
-    - ".xui-toolbar-link"
-    - ".xui-toolbar-separator"
+    - .xui-toolbar
+    - .xui-toolbar-item
+    - .xui-toolbar-link
+    - .xui-toolbar-separator
   dataAttributes:
-    - "data-orientation"
+    - data-orientation
   cssVariables:
-    - "--toolbar-bg"
-    - "--toolbar-border"
+    - --toolbar-bg
+    - --toolbar-border
 related:
-  - "panel"
-  - "resizable"
+  - panel
+  - resizable
+contentLocale: zh-CN
+whenToUse:
+  - 需要把一组桌面操作组织成工具栏、并使用漫游焦点时使用。
+  - 需要方向键在操作之间移动、只保留一个 Tab 停靠点时使用。
+  - 需要把格式化、视图切换或编辑命令集中在一行时使用。
+notes:
+  - Toolbar.Root 必须有 aria-label，说明工具栏用途。
+  - 工具栏适合动作，不适合表单字段或长内容。
+  - 需要贴合排列但不需要漫游焦点时用 ButtonGroup。
+  - 禁用项仍应保留在焦点顺序之外，并说明不可用原因。
+keywords:
+  - 工具栏
+  - 操作组
+  - 漫游焦点
+propsZh:
+  orientation: 工具栏的排列方向，决定方向键行为。
+  aria-label: 工具栏的可访问名称，说明这组操作的用途。
 ---
 
-## Overview
+## 概述
+Toolbar 把桌面操作组织成工具栏，使用漫游焦点：方向键在操作之间移动，整组只保留一个 Tab 停靠点。`Toolbar.Root` 必须有 `aria-label`。
 
-Toolbar groups desktop actions with one roving tab stop. It is designed for dense application chrome.
-
-## Usage
+## 用法
+需要集中放置格式化、视图或编辑命令时使用；只需要贴合排列时用 ButtonGroup。
 
 ```tsx
 import { Toolbar } from '@xui/react'
@@ -60,18 +84,17 @@ import { Toolbar } from '@xui/react'
 </Toolbar.Root>
 ```
 
-Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/toolbar`. Only components that own browser state need a client boundary.
+服务端安全（Server-safe）： 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/toolbar` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
-## Props
-
+## 属性
 ### `Toolbar.Root`
 
 属性类型：`ToolbarRootProps`。渲染为 `<div>`。
 
 | 参数 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| `aria-label` | 没有可见标签时使用的可访问名称。 | `string` | — |
-| `orientation` | 组件的布局方向。 | `ToolbarOrientation` | — |
+| `aria-label` | 工具栏的可访问名称，说明这组操作的用途。 | `string` | — |
+| `orientation` | 工具栏的排列方向，决定方向键行为。 | `ToolbarOrientation` | — |
 
 同时接受原生 `<div>` 属性：`id`、`className`、`style`、`role`、`onClick`、`children`。
 
@@ -112,25 +135,24 @@ Server-safe: import the namespace from `@xui/react` or the part from `@xui/react
 
 | 参数 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| `orientation` | 组件的布局方向。 | `ToolbarOrientation` | — |
+| `orientation` | 工具栏的排列方向，决定方向键行为。 | `ToolbarOrientation` | — |
 
 同时接受原生 `<div>` 属性：`id`、`className`、`style`、`role`、`onClick`、`children`。
 
-## Accessibility
-
-Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
+## 无障碍
+键盘与辅助技术说明由本片段 frontmatter 生成，并渲染在组件页面上。
 
 **键盘**
 
-- **Arrow keys move a roving tab stop; Home and End jump to the ends.**：待补充。
+- **Arrow keys**：在工具栏操作之间移动漫游焦点。
+- **Home / End**：跳到第一个或最后一个操作。
 
 **语义说明**
 
-- 待补充。
+- 工具栏需要 aria-label；使用漫游焦点时只有一个 Tab 停靠点。
 
-## Theming
-
-Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
+## 主题定制
+类名、数据属性和 CSS 变量由 frontmatter 生成，并对照构建后的样式表校验。
 
 **类名**
 
@@ -148,9 +170,10 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 - `--toolbar-bg`
 - `--toolbar-border`
 
-## Examples
+## 示例
+### 基础用法
 
-### basic
+一组桌面操作，使用方向键在按钮之间移动。
 
 已发布源码：[`docs/examples/toolbar/basic.tsx`](../examples/toolbar/basic.tsx)。
 
@@ -171,7 +194,9 @@ export default function ToolbarBasic() {
 }
 ```
 
-### states
+### 状态
+
+展示禁用与按下状态在工具栏中的表现。
 
 已发布源码：[`docs/examples/toolbar/states.tsx`](../examples/toolbar/states.tsx)。
 
@@ -193,9 +218,8 @@ export default function ToolbarStates() {
 }
 ```
 
-## Related
-
-Related components are listed on the component page.
+## 相关组件
+相关组件列在组件页面上。
 
 - [面板](./panel.md) — 带可选页眉和可滚动主体的高密度表面容器。
 - [可调整布局](./resizable.md) — 使用明确百分比或像素面板尺寸的分栏布局。

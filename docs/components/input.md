@@ -22,7 +22,7 @@ examples:
 propDefaults: {}
 a11y:
   keyboard:
-    - keys: 原生文本输入
+    - keys: Native text input
       descriptionZh: 使用浏览器的文本输入、选择和编辑键盘行为。
   notes:
     - 无效状态必须同时提供可见错误说明，并让 Field 关联到控件。
@@ -57,11 +57,6 @@ keywords:
   - 输入框
   - 文本
   - 表单
-  - input
-  - text
-  - email
-  - password
-  - search
 propsZh: {}
 ---
 

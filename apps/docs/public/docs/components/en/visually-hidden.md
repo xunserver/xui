@@ -1,30 +1,46 @@
 ---
-name: "VisuallyHidden"
-slug: "visually-hidden"
-category: "utility"
+name: VisuallyHidden
+slug: visually-hidden
+category: utility
 package: "@xui/react"
 importPath: "@xui/react/visually-hidden"
-stability: "stable"
-since: "1.0.0-rc.0"
-summary: "Hides content visually while keeping it available to assistive technology."
+stability: stable
+since: 1.0.0-rc.0
+summary: Hides content visually while keeping it available to assistive technology.
 parts:
-  - name: "VisuallyHidden"
-    props: "VisuallyHiddenProps"
-    element: "span"
+  - name: VisuallyHidden
+    props: VisuallyHiddenProps
+    element: span
 examples:
-  - id: "basic"
+  - id: basic
+    title: Basic usage
+    description: Provide text that only assistive technology can read.
 propDefaults: {}
 a11y:
   keyboard:
-    - "Visually hidden content is not focusable unless it contains focusable elements."
+    - keys: Does not change order
+      description: Focusable elements inside remain in the tab order.
   notes:
-    - "Use it for screen-reader-only labels; never use it to hide content from everyone."
+    - Hidden only from sight; focusable children remain in the focus order.
 theming:
   classes:
-    - ".xui-visually-hidden"
+    - .xui-visually-hidden
   dataAttributes: []
   cssVariables: []
 related: []
+whenToUse:
+  - Use to give icon buttons, inputs, or regions a name that only screen readers hear.
+  - Use to add context without repeating copy visually.
+  - Use for skip links or status text that only assistive technology needs.
+notes:
+  - Do not use it to hide content nobody should see; do not render that content at all.
+  - Links and buttons inside VisuallyHidden remain focusable; watch the focus order.
+  - Use a different utility when content should be visually hidden but keep layout space.
+  - Do not put essential guidance only in VisuallyHidden; sighted users need to understand the UI too.
+keywords:
+  - sr only
+  - visually hidden
+  - accessible name
 ---
 
 ## Overview
@@ -64,11 +80,11 @@ Keyboard and assistive-technology notes are generated from this fragment's front
 
 **Keyboard**
 
-- **Visually hidden content is not focusable unless it contains focusable elements.**: Visually hidden content is not focusable unless it contains focusable elements.
+- **Does not change order**: Focusable elements inside remain in the tab order.
 
 **Notes**
 
-- Use it for screen-reader-only labels; never use it to hide content from everyone.
+- Hidden only from sight; focusable children remain in the focus order.
 
 ## Theming
 
@@ -88,7 +104,9 @@ _None._
 
 ## Examples
 
-### basic
+### Basic usage
+
+Provide text that only assistive technology can read.
 
 Published source: [`docs/examples/visually-hidden/basic.tsx`](../examples/visually-hidden/basic.tsx).
 

@@ -40,7 +40,7 @@ examples:
 propDefaults: {}
 a11y:
   keyboard:
-    - keys: 原生表格导航
+    - keys: Native table navigation
       descriptionZh: 使用浏览器的表格与链接键盘行为。
   notes:
     - 表头使用正确的 scope；标题通过 Table.Caption 提供。
@@ -73,9 +73,6 @@ keywords:
   - 表格
   - 数据表
   - 表头
-  - table
-  - semantic
-  - rows
 propsZh: {}
 ---
 

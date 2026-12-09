@@ -85,9 +85,6 @@ keywords:
   - 抽屉
   - 侧边栏
   - 面板
-  - drawer
-  - sheet
-  - side panel
 propsZh:
   open: 受控的打开状态。
   defaultOpen: 非受控用法下的初始打开状态。

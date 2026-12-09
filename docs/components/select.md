@@ -40,7 +40,7 @@ a11y:
   keyboard:
     - keys: Enter / Space
       descriptionZh: 打开选项列表并确认当前选项。
-    - keys: 方向键
+    - keys: Arrow keys
       descriptionZh: 在选项之间移动。
     - keys: Escape
       descriptionZh: 关闭选项列表并把焦点还给触发器。
@@ -80,10 +80,6 @@ keywords:
   - 选择器
   - 单选
   - 下拉
-  - select
-  - listbox
-  - option
-  - dropdown
 propsZh:
   value: 受控的选中值；必须与某个 Select.Item 的 value 对应。
   defaultValue: 非受控用法下的初始选中值。

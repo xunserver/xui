@@ -85,24 +85,18 @@ keywords:
   - 对话框
   - 模态
   - 弹窗
-  - dialog
-  - modal
-  - focus trap
-  - overlay
 propsZh:
   open: 受控的打开状态。
   defaultOpen: 非受控用法下的初始打开状态。
   onOpenChange: 打开状态变化时返回下一个状态。
 ---
 
-## Overview
-
+## 概述
 Dialog 是模态表面，会锁定背景交互并把焦点限制在对话框内。它需要 `Dialog.Title`，通常还需要 `Dialog.Description`。
 
 `Dialog.Root` 持有展开状态：常见场景用 `defaultOpen` 非受控使用，或用 `open` 与 `onOpenChange(open)` 受控。`Dialog.Trigger` 和 `Dialog.Close` 更新该状态。Escape 关闭对话框并把焦点还给触发器，Tab 被限制在内部。`Dialog.Content` 渲染到 portal 中，因此触发器和内容不必相邻。
 
-## Usage
-
+## 用法
 非受控用法适合大多数场景；需要从外部控制开关时使用受控用法。
 
 ```tsx
@@ -127,10 +121,9 @@ const [open, setOpen] = useState(false)
 </Dialog.Root>
 ```
 
-Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/dialog` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+服务端安全（Server-safe）： 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/dialog` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
-## Props
-
+## 属性
 ### `Dialog.Root`
 
 属性类型：`DialogRootProps`。渲染为 `<div>`。
@@ -280,9 +273,8 @@ Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/dial
 | `className` | 追加的类名。 |
 | `children` | 元素子内容。 |
 
-## Accessibility
-
-Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
+## 无障碍
+键盘与辅助技术说明由本片段 frontmatter 生成，并渲染在组件页面上。
 
 **键盘**
 
@@ -293,9 +285,8 @@ Keyboard and assistive-technology notes are generated from this fragment's front
 
 - 必须提供 Dialog.Title；描述会与标题一起被读屏器播报。
 
-## Theming
-
-Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
+## 主题定制
+类名、数据属性和 CSS 变量由 frontmatter 生成，并对照构建后的样式表校验。
 
 **类名**
 
@@ -317,8 +308,7 @@ _None._
 - `--dialog-bg`
 - `--dialog-overlay-bg`
 
-## Examples
-
+## 示例
 ### 基础用法
 
 非受控对话框，包含标题、描述和关闭操作。
@@ -383,9 +373,8 @@ export default function DialogControlled() {
 }
 ```
 
-## Related
-
-Related components are listed on the component page.
+## 相关组件
+相关组件列在组件页面上。
 
 - [上下文菜单](./context-menu.md) — 由右键或上下文菜单键在指针位置打开的菜单。
 - [下拉菜单](./dropdown-menu.md) — 由按钮触发的菜单，支持复选、单选和嵌套子菜单。

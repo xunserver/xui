@@ -24,6 +24,7 @@ export interface UiStrings {
   themeDark: string
   themeToggleLabel: string
   densityLabel: string
+  labelSeparator: string
   densityCompact: string
   densityDefault: string
   densityComfortable: string
@@ -128,6 +129,7 @@ const zh: UiStrings = {
   themeDark: '深色主题',
   themeToggleLabel: '切换主题',
   densityLabel: '密度',
+  labelSeparator: '：',
   densityCompact: '紧凑',
   densityDefault: '默认',
   densityComfortable: '宽松',
@@ -239,6 +241,7 @@ const en: UiStrings = {
   themeDark: 'Dark theme',
   themeToggleLabel: 'Toggle theme',
   densityLabel: 'Density',
+  labelSeparator: ': ',
   densityCompact: 'Compact',
   densityDefault: 'Default',
   densityComfortable: 'Comfortable',

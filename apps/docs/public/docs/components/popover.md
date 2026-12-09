@@ -68,9 +68,6 @@ keywords:
   - 气泡卡片
   - 浮层
   - 非模态
-  - popover
-  - floating
-  - anchored
 propsZh:
   open: 受控的打开状态。
   defaultOpen: 非受控用法下的初始打开状态。
@@ -83,12 +80,10 @@ propsZh:
   viewportPadding: 浮层与视口边缘保持的最小距离。
 ---
 
-## Overview
-
+## 概述
 Popover 把可交互的浮层锚定到触发器上。纯文字提示用 Tooltip，完整模态任务用 Dialog；Popover 本身是非模态的。
 
-## Usage
-
+## 用法
 点击触发器打开气泡卡片；内容可以包含按钮、输入等交互元素。
 
 ```tsx
@@ -100,10 +95,9 @@ import { Popover } from '@xui/react'
 </Popover.Root>
 ```
 
-Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/popover` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+服务端安全（Server-safe）： 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/popover` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
-## Props
-
+## 属性
 ### `Popover.Root`
 
 属性类型：`PopoverRootProps`。渲染为 `<div>`。
@@ -173,9 +167,8 @@ Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/popo
 | `className` | 追加的类名。 |
 | `children` | 元素子内容。 |
 
-## Accessibility
-
-Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
+## 无障碍
+键盘与辅助技术说明由本片段 frontmatter 生成，并渲染在组件页面上。
 
 **键盘**
 
@@ -186,9 +179,8 @@ Keyboard and assistive-technology notes are generated from this fragment's front
 
 - 非模态浮层仍必须支持键盘操作；触发器应暴露展开状态。
 
-## Theming
-
-Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
+## 主题定制
+类名、数据属性和 CSS 变量由 frontmatter 生成，并对照构建后的样式表校验。
 
 **类名**
 
@@ -204,8 +196,7 @@ _None._
 - `--popover-bg`
 - `--popover-border`
 
-## Examples
-
+## 示例
 ### 基础用法
 
 点击触发器打开包含交互内容的气泡卡片。
@@ -258,9 +249,8 @@ export default function PopoverControlled() {
 }
 ```
 
-## Related
-
-Related components are listed on the component page.
+## 相关组件
+相关组件列在组件页面上。
 
 - [上下文菜单](./context-menu.md) — 由右键或上下文菜单键在指针位置打开的菜单。
 - [对话框](./dialog.md) — 带焦点陷阱和必需标题语义的模态对话框。

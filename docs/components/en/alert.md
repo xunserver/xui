@@ -1,53 +1,72 @@
 ---
-name: "Alert"
-slug: "alert"
-category: "feedback"
+name: Alert
+slug: alert
+category: feedback
 package: "@xui/react"
 importPath: "@xui/react/alert"
-stability: "stable"
-since: "1.0.0-rc.0"
-summary: "Inline status message with five tones and an optional action."
+stability: stable
+since: 1.0.0-rc.0
+summary: Inline status message with five tones and an optional action.
 parts:
-  - name: "Alert.Root"
-    props: "AlertRootProps"
-    element: "div"
-  - name: "Alert.Title"
-    props: "AlertTitleProps"
-    element: "p"
-  - name: "Alert.Description"
-    props: "AlertDescriptionProps"
-    element: "p"
-  - name: "Alert.Action"
-    props: "AlertActionProps"
-    element: "div"
+  - name: Alert.Root
+    props: AlertRootProps
+    element: div
+  - name: Alert.Title
+    props: AlertTitleProps
+    element: p
+  - name: Alert.Description
+    props: AlertDescriptionProps
+    element: p
+  - name: Alert.Action
+    props: AlertActionProps
+    element: div
 examples:
-  - id: "basic"
-  - id: "tones"
-propDefaults: 
-  tone: "neutral"
+  - id: basic
+    title: Basic usage
+    description: Show an inline status message with a title and description.
+  - id: tones
+    title: Tones
+    description: Use tones to distinguish info, success, warning, danger, and neutral messages.
+propDefaults:
+  tone: neutral
 a11y:
   keyboard:
-    - "An action inside Alert is a normal focusable control."
+    - keys: Tab
+      description: Focus the alert action in normal tab order.
   notes:
-    - "Alert is inline content; use Toast for transient notifications."
+    - Use appropriate live-region semantics for urgent messages; ordinary explanations should not steal focus.
 theming:
   classes:
-    - ".xui-alert"
-    - ".xui-alert-action"
-    - ".xui-alert-description"
-    - ".xui-alert-title"
+    - .xui-alert
+    - .xui-alert-action
+    - .xui-alert-description
+    - .xui-alert-title
   dataAttributes:
-    - "data-tone"
+    - data-tone
   cssVariables:
-    - "--alert-bg"
-    - "--alert-border"
-    - "--alert-dialog-bg"
-    - "--alert-dialog-border"
+    - --alert-bg
+    - --alert-border
+    - --alert-dialog-bg
+    - --alert-dialog-border
 related:
-  - "toast"
-  - "progress"
-  - "spinner"
-  - "skeleton"
+  - toast
+  - progress
+  - spinner
+  - skeleton
+whenToUse:
+  - Use for inline status, warnings, or explanations that should stay visible without interrupting the task.
+  - Use the five tones to distinguish info, success, warning, danger, and neutral messages.
+  - Use when the message needs one clear action such as retry or view details.
+notes:
+  - Use Toast for transient feedback and AlertDialog when the user must confirm an error; do not substitute Alert.
+  - Alert is inline and does not dismiss itself; the application provides a close control when needed.
+  - Reserve danger for real risk, not ordinary emphasis.
+  - Actions inside Alert remain normal focusable controls; do not nest another interactive region.
+keywords:
+  - alert
+  - banner
+  - inline message
+  - tone
 ---
 
 ## Overview

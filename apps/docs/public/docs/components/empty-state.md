@@ -1,55 +1,72 @@
 ---
-name: "EmptyState"
-nameZh: "空状态"
-slug: "empty-state"
-category: "feedback"
+name: EmptyState
+nameZh: 空状态
+slug: empty-state
+category: feedback
 package: "@xui/react"
 importPath: "@xui/react/empty-state"
-stability: "stable"
-since: "1.0.0-rc.0"
-summary: "由标题、描述和操作组成的空结果状态。"
+stability: stable
+since: 1.0.0-rc.0
+summary: 由标题、描述和操作组成的空结果状态。
 parts:
-  - name: "EmptyState.Root"
-    props: "EmptyStateRootProps"
-    element: "div"
-  - name: "EmptyState.Title"
-    props: "EmptyStateTitleProps"
-    element: "h2"
-  - name: "EmptyState.Description"
-    props: "EmptyStateDescriptionProps"
-    element: "p"
-  - name: "EmptyState.Actions"
-    props: "EmptyStateActionsProps"
-    element: "div"
+  - name: EmptyState.Root
+    props: EmptyStateRootProps
+    element: div
+  - name: EmptyState.Title
+    props: EmptyStateTitleProps
+    element: h2
+  - name: EmptyState.Description
+    props: EmptyStateDescriptionProps
+    element: p
+  - name: EmptyState.Actions
+    props: EmptyStateActionsProps
+    element: div
 examples:
-  - id: "basic"
+  - id: basic
+    title: 基础用法
+    description: 在没有结果时解释原因，并提供一个下一步操作。
 propDefaults: {}
 a11y:
   keyboard:
-    - "Actions are normal focusable controls."
+    - keys: Tab
+      descriptionZh: 按正常顺序聚焦空状态中的操作。
   notes:
-    - "EmptyState explains why content is absent and what to do next."
+    - 空状态标题应说明结果为空；操作使用普通按钮或链接语义。
 theming:
   classes:
-    - ".xui-empty-state"
-    - ".xui-empty-state-actions"
-    - ".xui-empty-state-description"
-    - ".xui-empty-state-title"
+    - .xui-empty-state
+    - .xui-empty-state-actions
+    - .xui-empty-state-description
+    - .xui-empty-state-title
   dataAttributes: []
   cssVariables:
-    - "--empty-state-fg"
+    - --empty-state-fg
 related:
-  - "alert"
-  - "toast"
-  - "progress"
-  - "spinner"
+  - alert
+  - toast
+  - progress
+  - spinner
+contentLocale: zh-CN
+whenToUse:
+  - 列表、搜索或数据区域没有结果、需要解释原因时使用。
+  - 需要给用户一个明确的下一步（创建、清除筛选、重试）时使用。
+  - 需要把空状态与加载状态、错误状态区分开时使用。
+notes:
+  - 加载中不要用 EmptyState；用 Skeleton 或 Spinner 表达。
+  - 请求失败应使用错误提示或 Alert，并说明失败原因。
+  - 空状态不是营销位置；文案应简短、直接说明为什么为空。
+  - 提供的操作必须真的能解决问题，不要放无效按钮。
+keywords:
+  - 空状态
+  - 无结果
+  - 占位
 ---
 
-## Overview
+## 概述
+EmptyState 解释列表、搜索或数据区域为什么为空，并给出一个明确的下一步操作。它把空状态与加载、错误状态区分开。
 
-EmptyState replaces an empty table or list with an explanation and next action.
-
-## Usage
+## 用法
+没有结果时使用；加载中用 Skeleton 或 Spinner，请求失败用错误提示或 Alert。
 
 ```tsx
 import { EmptyState } from '@xui/react'
@@ -60,10 +77,9 @@ import { EmptyState } from '@xui/react'
 </EmptyState.Root>
 ```
 
-Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/empty-state`. Only components that own browser state need a client boundary.
+服务端安全（Server-safe）： 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/empty-state` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
-## Props
-
+## 属性
 ### `EmptyState.Root`
 
 属性类型：`EmptyStateRootProps`。渲染为 `<div>`。
@@ -126,21 +142,19 @@ Server-safe: import the namespace from `@xui/react` or the part from `@xui/react
 | `onClick` | 点击事件处理器。 |
 | `children` | 元素子内容。 |
 
-## Accessibility
-
-Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
+## 无障碍
+键盘与辅助技术说明由本片段 frontmatter 生成，并渲染在组件页面上。
 
 **键盘**
 
-- **Actions are normal focusable controls.**：待补充。
+- **Tab**：按正常顺序聚焦空状态中的操作。
 
 **语义说明**
 
-- 待补充。
+- 空状态标题应说明结果为空；操作使用普通按钮或链接语义。
 
-## Theming
-
-Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
+## 主题定制
+类名、数据属性和 CSS 变量由 frontmatter 生成，并对照构建后的样式表校验。
 
 **类名**
 
@@ -157,9 +171,10 @@ _None._
 
 - `--empty-state-fg`
 
-## Examples
+## 示例
+### 基础用法
 
-### basic
+在没有结果时解释原因，并提供一个下一步操作。
 
 已发布源码：[`docs/examples/empty-state/basic.tsx`](../examples/empty-state/basic.tsx)。
 
@@ -181,9 +196,8 @@ export default function EmptyStateBasic() {
 }
 ```
 
-## Related
-
-Related components are listed on the component page.
+## 相关组件
+相关组件列在组件页面上。
 
 - [警告提示](./alert.md) — 内联状态提示，支持五种语气和可选操作。
 - [进度条](./progress.md) — 确定或不确定的进度指示器。

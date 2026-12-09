@@ -138,7 +138,8 @@ export function ComponentPage({ slug, lang }: { slug: string; lang: Lang }) {
         </div>
         <p className="docs-lede">{localizedSummary(component, lang)}</p>
         <p className="docs-imports">
-          {strings.importLabel}:{' '}
+          {strings.importLabel}
+          {strings.labelSeparator}
           {component.imports.map((specifier) => (
             <code key={specifier}>{specifier}</code>
           ))}

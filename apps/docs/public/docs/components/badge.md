@@ -1,47 +1,66 @@
 ---
-name: "Badge"
-nameZh: "徽标"
-slug: "badge"
-category: "display"
+name: Badge
+nameZh: 徽标
+slug: badge
+category: display
 package: "@xui/react"
 importPath: "@xui/react/badge"
-stability: "stable"
-since: "1.0.0-rc.0"
-summary: "紧凑的状态标签，支持五种语气。"
+stability: stable
+since: 1.0.0-rc.0
+summary: 紧凑的状态标签，支持五种语气。
 parts:
-  - name: "Badge"
-    props: "BadgeProps"
-    element: "span"
+  - name: Badge
+    props: BadgeProps
+    element: span
 examples:
-  - id: "basic"
-propDefaults: 
-  tone: "neutral"
+  - id: basic
+    title: 基础用法
+    description: 在文本旁展示不同语气的状态徽标。
+propDefaults:
+  tone: neutral
 a11y:
   keyboard:
-    - "Badge is not focusable."
+    - keys: Not focusable
+      descriptionZh: 徽标本身不进入 Tab 顺序。
   notes:
-    - "Badge is static text and does not imply interactivity."
+    - 状态不能只靠颜色表达，徽标文字应说明含义。
 theming:
   classes:
-    - ".xui-badge"
+    - .xui-badge
   dataAttributes:
-    - "data-tone"
+    - data-tone
   cssVariables:
-    - "--badge-bg"
-    - "--badge-border"
-    - "--badge-fg"
+    - --badge-bg
+    - --badge-border
+    - --badge-fg
 related:
-  - "avatar"
-  - "card"
-  - "kbd"
-  - "separator"
+  - avatar
+  - card
+  - kbd
+  - separator
+contentLocale: zh-CN
+whenToUse:
+  - 需要在名称、图标或列表项旁展示简短状态时使用。
+  - 需要用五种语气表达成功、警告、危险、信息或中性状态时使用。
+  - 需要在不增加交互的前提下补充计数或分类时使用。
+notes:
+  - Badge 是静态文本，不可点击；需要交互时使用按钮或链接。
+  - 不要把长句塞进 Badge；超过几个词的状态应改用 Alert 或正文说明。
+  - 颜色之外还应提供文字，避免只靠语气区分状态。
+  - 计数徽标要说明计数含义，避免读屏器只读到一个数字。
+keywords:
+  - 徽标
+  - 状态
+  - 标签
+propsZh:
+  tone: 语义语气，用于表达成功、警告、危险、信息或中性状态。
 ---
 
-## Overview
+## 概述
+Badge 是紧凑的静态状态标签，支持五种语气，用于在名称或列表项旁补充状态、分类或计数。它不可点击，也不表达交互。
 
-Badge labels a short status or category. Tones are neutral, primary, success, warning, and danger.
-
-## Usage
+## 用法
+在文本旁补充简短状态或计数；较长说明改用 Alert 或正文。
 
 ```tsx
 import { Badge } from '@xui/react'
@@ -49,35 +68,32 @@ import { Badge } from '@xui/react'
 <Badge tone="success">Filled</Badge>
 ```
 
-Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/badge`. Only components that own browser state need a client boundary.
+服务端安全（Server-safe）： 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/badge` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
-## Props
-
+## 属性
 ### `Badge`
 
 属性类型：`BadgeProps`。渲染为 `<span>`。
 
 | 参数 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| `tone` | 语义色彩语气。 | `'neutral' \| 'primary' \| 'success' \| 'warning' \| 'danger'` | `neutral` |
+| `tone` | 语义语气，用于表达成功、警告、危险、信息或中性状态。 | `'neutral' \| 'primary' \| 'success' \| 'warning' \| 'danger'` | `neutral` |
 
 同时接受原生 `<span>` 属性：`id`、`className`、`style`、`children`。
 
-## Accessibility
-
-Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
+## 无障碍
+键盘与辅助技术说明由本片段 frontmatter 生成，并渲染在组件页面上。
 
 **键盘**
 
-- **Badge is not focusable.**：待补充。
+- **Not focusable**：徽标本身不进入 Tab 顺序。
 
 **语义说明**
 
-- 待补充。
+- 状态不能只靠颜色表达，徽标文字应说明含义。
 
-## Theming
-
-Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
+## 主题定制
+类名、数据属性和 CSS 变量由 frontmatter 生成，并对照构建后的样式表校验。
 
 **类名**
 
@@ -93,9 +109,10 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 - `--badge-border`
 - `--badge-fg`
 
-## Examples
+## 示例
+### 基础用法
 
-### basic
+在文本旁展示不同语气的状态徽标。
 
 已发布源码：[`docs/examples/badge/basic.tsx`](../examples/badge/basic.tsx)。
 
@@ -113,9 +130,8 @@ export default function BadgeBasic() {
 }
 ```
 
-## Related
-
-Related components are listed on the component page.
+## 相关组件
+相关组件列在组件页面上。
 
 - [头像](./avatar.md) — 用户头像，支持首字母回退、三种尺寸和两种形状。
 - [卡片](./card.md) — 由页眉、标题、描述、内容和页脚组成的表面容器。
