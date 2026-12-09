@@ -916,6 +916,119 @@
         ]
       }
     },
+    "DatePickerClearProps": {
+      "keys": [],
+      "optional": [],
+      "unions": {},
+      "extends": [
+        "ButtonHTMLAttributes"
+      ]
+    },
+    "DatePickerContentProps": {
+      "keys": [
+        "'data-testid'",
+        "align",
+        "alignmentOffset",
+        "distance",
+        "keepInView",
+        "onDismiss",
+        "side",
+        "viewportPadding"
+      ],
+      "optional": [
+        "'data-testid'",
+        "align",
+        "alignmentOffset",
+        "distance",
+        "keepInView",
+        "onDismiss",
+        "side",
+        "viewportPadding"
+      ],
+      "unions": {
+        "align": [
+          "start",
+          "center",
+          "end"
+        ],
+        "side": [
+          "top",
+          "right",
+          "bottom",
+          "left"
+        ]
+      },
+      "extends": [
+        "Omit"
+      ]
+    },
+    "DatePickerInputProps": {
+      "keys": [
+        "'data-testid'"
+      ],
+      "optional": [
+        "'data-testid'"
+      ],
+      "unions": {},
+      "extends": [
+        "Omit"
+      ]
+    },
+    "DatePickerRootProps": {
+      "keys": [
+        "children",
+        "defaultOpen",
+        "defaultValue",
+        "disabled",
+        "form",
+        "invalid",
+        "isDateDisabled",
+        "max",
+        "min",
+        "name",
+        "onInvalidChange",
+        "onOpenChange",
+        "onValueChange",
+        "open",
+        "readOnly",
+        "required",
+        "today",
+        "value"
+      ],
+      "optional": [
+        "children",
+        "defaultOpen",
+        "defaultValue",
+        "disabled",
+        "form",
+        "invalid",
+        "isDateDisabled",
+        "max",
+        "min",
+        "name",
+        "onInvalidChange",
+        "onOpenChange",
+        "onValueChange",
+        "open",
+        "readOnly",
+        "required",
+        "today",
+        "value"
+      ],
+      "unions": {}
+    },
+    "DatePickerTriggerProps": {
+      "keys": [
+        "'data-testid'"
+      ],
+      "optional": [
+        "'data-testid'"
+      ],
+      "unions": {},
+      "extends": [
+        "ButtonHTMLAttributes"
+      ]
+    },
     "DescriptionListDescriptionProps": {
       "keys": [],
       "optional": [],

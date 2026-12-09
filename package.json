@@ -37,7 +37,7 @@
     "site:build": "rm -rf site-dist && XUI_SITE_BASE=/xui/ XUI_DEMO_BASE=/xui/demo/ pnpm docs:build && XUI_DEMO_BASE=/xui/demo/ pnpm --filter @xui/example-trading-terminal build && XUI_SITE_BASE=/xui/ node scripts/site/assemble.mjs",
     "site:preview": "node scripts/site/preview.mjs",
     "site:check": "pnpm site:build && playwright test --config playwright.site.config.ts",
-    "test:tz": "echo 'TZ=UTC' && TZ=UTC pnpm exec vitest run tests/components/calendar.test.tsx && echo 'TZ=Asia/Shanghai' && TZ=Asia/Shanghai pnpm exec vitest run tests/components/calendar.test.tsx && echo 'TZ=Europe/Berlin' && TZ=Europe/Berlin pnpm exec vitest run tests/components/calendar.test.tsx && echo 'TZ=America/New_York' && TZ=America/New_York pnpm exec vitest run tests/components/calendar.test.tsx"
+    "test:tz": "echo 'TZ=UTC' && TZ=UTC pnpm exec vitest run tests/components/calendar.test.tsx tests/components/date-picker.test.tsx && echo 'TZ=Asia/Shanghai' && TZ=Asia/Shanghai pnpm exec vitest run tests/components/calendar.test.tsx tests/components/date-picker.test.tsx && echo 'TZ=Europe/Berlin' && TZ=Europe/Berlin pnpm exec vitest run tests/components/calendar.test.tsx tests/components/date-picker.test.tsx && echo 'TZ=America/New_York' && TZ=America/New_York pnpm exec vitest run tests/components/calendar.test.tsx tests/components/date-picker.test.tsx"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

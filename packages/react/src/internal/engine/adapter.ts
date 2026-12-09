@@ -42,3 +42,14 @@ export {
   today as EngineToday,
   type DateValue as EngineDateValue,
 } from '@internationalized/date'
+
+// Date field family (React Aria) for DatePicker; dates cross the boundary as XuiDate strings.
+export {
+  useDateField as EngineUseDateField,
+  useDateSegment as EngineUseDateSegment,
+} from '@react-aria/datepicker'
+export {
+  useDateFieldState as EngineUseDateFieldState,
+  type DateSegment as EngineDateSegment,
+  type DateFieldState as EngineDateFieldState,
+} from '@react-stately/datepicker'

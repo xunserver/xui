@@ -2,7 +2,7 @@
 
 > XUI 是面向高密度桌面界面的 React 组件库。本文件由构建产物与组件片段生成，供 AI 代理直接阅读。
 
-由 `scripts/docs/build.mjs` 生成。源码哈希：`sha256:b0257854f31a44f5c2b2d1ec16e49123308bc059d9a8c5bb9b387c62ad8d95cb`。
+由 `scripts/docs/build.mjs` 生成。源码哈希：`sha256:5d66fdf57e056bc45f5eaa3f6b38d9ad958a102c4be9f8e90412b8450a917b9a`。
 
 发布阶段：`pre-1.0`。仓库中的 Core 版本为 `1.0.0-rc.0`，DataGrid 版本为 `0.1.0`；API 仍处于 1.0 之前，请固定版本后再使用。片段中的 `since` 描述目标 1.0 版本线，不代表已经发布稳定版。
 
@@ -68,6 +68,7 @@ DataGrid 不是增强版 Table。它拥有自己的滚动视口，必须通过 `
 | 日历 (Calendar) | `@xui/react/calendar` | 可访问的单日期日历网格，使用 YYYY-MM-DD 民用日期值。 | /components/calendar/ |
 | 复选框 (Checkbox) | `@xui/react/checkbox` | 支持布尔值和不确定状态的三态复选框。 | /components/checkbox/ |
 | 组合框 (Combobox) | `@xui/react/combobox` | 可过滤的单选输入框，查询状态与选中值分离。 | /components/combobox/ |
+| 日期选择器 (DatePicker) | `@xui/react/date-picker` | 由分段日期输入框与日历浮层组成的民用日期控件。 | /components/date-picker/ |
 | 表单域 (Field) | `@xui/react/field` | 组合标签、控件、描述和错误信息，并共享 id 与 ARIA 属性。 | /components/field/ |
 | 输入框 (Input) | `@xui/react/input` | 采用 XUI 控件外观的原生文本输入框。 | /components/input/ |
 | 输入框组 (InputGroup) | `@xui/react/input-group` | 在输入框周围添加前缀、后缀、附加项和操作。 | /components/input-group/ |
@@ -258,6 +259,34 @@ export default function ComboboxBasic() {
 ```
 
 完整片段：[`/docs/components/combobox.md`](/docs/components/combobox.md)
+
+### 基础用法
+
+```tsx
+import { useState } from 'react'
+import { DatePicker, Field, type XuiDate } from '@xui/react'
+
+export default function DatePickerBasic() {
+  const [value, setValue] = useState<XuiDate | null>('2026-03-05')
+  return (
+    <div data-testid="example-date-picker-basic">
+      <Field.Root>
+        <Field.Label>Due date</Field.Label>
+        <DatePicker.Root value={value} onValueChange={setValue} today="2026-03-05">
+          <DatePicker.Input />
+          <DatePicker.Trigger />
+          <DatePicker.Content />
+          <DatePicker.Clear />
+        </DatePicker.Root>
+        <Field.Description>Uses Field for the label and help text wiring.</Field.Description>
+      </Field.Root>
+      <output data-testid="example-date-picker-value">{value ?? ''}</output>
+    </div>
+  )
+}
+```
+
+完整片段：[`/docs/components/date-picker.md`](/docs/components/date-picker.md)
 
 ### 基础用法
 
@@ -1209,6 +1238,7 @@ export default function DataGridBasic() {
 - [日历](/docs/components/calendar.md)
 - [复选框](/docs/components/checkbox.md)
 - [组合框](/docs/components/combobox.md)
+- [日期选择器](/docs/components/date-picker.md)
 - [表单域](/docs/components/field.md)
 - [输入框](/docs/components/input.md)
 - [输入框组](/docs/components/input-group.md)

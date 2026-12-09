@@ -19,7 +19,7 @@ export function isXuiDate(value: string): value is XuiDate {
 }
 
 export function formatXuiDate(date: Date): XuiDate {
-  return `${date.getUTCFullYear()}-${String(date.getUTCMonth() + 1).padStart(2, '0')}-${String(
+  return `${String(date.getUTCFullYear()).padStart(4, '0')}-${String(date.getUTCMonth() + 1).padStart(2, '0')}-${String(
     date.getUTCDate(),
   ).padStart(2, '0')}` as XuiDate
 }
@@ -47,5 +47,5 @@ export function todayXuiDate(): XuiDate {
 
 
 export function formatEngineDate(value: { year: number; month: number; day: number }): XuiDate {
-  return `${value.year}-${String(value.month).padStart(2, '0')}-${String(value.day).padStart(2, '0')}` as XuiDate
+  return `${String(value.year).padStart(4, '0')}-${String(value.month).padStart(2, '0')}-${String(value.day).padStart(2, '0')}` as XuiDate
 }

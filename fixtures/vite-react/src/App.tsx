@@ -1,6 +1,7 @@
 import { Button, Dialog, Popover } from '@xui/react'
 import { ComponentProbe } from './ComponentProbe.tsx'
 import { DataGridProbe } from './DataGridProbe.tsx'
+import { DatePickerLocaleProbe } from './DatePickerLocaleProbe.tsx'
 import { DesktopShellProbe } from './DesktopShellProbe.tsx'
 import { OverlayProbe } from './OverlayProbe.tsx'
 import { Phase5Probe } from './Phase5Probe.tsx'
@@ -58,6 +59,7 @@ export function App() {
       <Phase5Probe />
       <Phase6Probe />
       <Phase7Probe />
+      <DatePickerLocaleProbe />
       {showDesktopShell ? <DesktopShellProbe /> : null}
     </div>
   )

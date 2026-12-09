@@ -75,7 +75,7 @@ Rejected by ARCH-009. It would also create a maintenance burden for focus, dismi
 
 Calendar uses `@react-aria/calendar` 3.10.1 with `react-aria` 3.54.0 and
 `react-stately` 3.52.0, `@react-stately/calendar` 3.10.1, and
-`@internationalized/date` 3.12.4; all are Apache-2.0. The transitive
+`@internationalized/date` 3.12.4; DatePicker adds `@react-aria/datepicker` 3.17.1 and `@react-stately/datepicker` 3.17.1. All are Apache-2.0. The transitive
 `react-aria` 3.54.0 and `react-stately` 3.52.0 versions are pinned by
 `pnpm-lock.yaml` as well.
 
@@ -99,3 +99,22 @@ graph:
 tree-shakeable while CSS side effects are preserved. A future change that wants
 subpath-only exposure or an adapter-family split needs a PRIM revision, not a
 silent exception.
+
+## Clarification (2026-12-08): D2 date subpath gzip budgets
+
+Phase 13 D2 accepts React Aria date primitives behind the adapter. The
+tree-shake gate now enforces two gzip increments measured against the same
+Button-only baseline in the same esbuild run:
+
+| Subpath | Budget | This review's measurement |
+| --- | --- | --- |
+| `@xui/react/calendar` | `<= 30 KB` gzip increment | `23.6 KB` |
+| `@xui/react/date-picker` | `<= 95 KB` gzip increment | `84.5 KB` |
+
+The Calendar increment covers `@react-aria/calendar`, calendar state, and
+`@internationalized/date`. The DatePicker increment additionally carries
+`@react-aria/datepicker` and `@react-stately/datepicker`, so DatePicker users
+pay the React Aria datepicker cost. Existing applications do not pay it: a
+root-only import remains identical to the Button subpath within the existing
+1 KB tolerance, and non-date subpaths are unaffected. Both budgets are hard
+failures in `tests/architecture/root-import-isolation.test.ts`.

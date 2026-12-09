@@ -88,7 +88,7 @@ test.describe('docs site', () => {
     expect(manifest.defaultLocale).toBe('zh-CN')
     expect(manifest.locales).toEqual(['zh-CN', 'en'])
     expect(manifest.sourceHash).toMatch(/^sha256:/)
-    expect(manifest.components).toHaveLength(48)
+    expect(manifest.components).toHaveLength(49)
     for (const component of manifest.components) {
       expect(component.docs).toBe(`/components/${component.slug}/`)
       expect(component.docsEn).toBe(`/en/components/${component.slug}/`)
@@ -462,4 +462,173 @@ test('calendar docs page exposes the APG grid and has no axe violations', async 
       targets: violation.nodes.map((node) => node.target),
     })),
   ).toEqual([])
+})
+
+
+test('date-picker docs page exposes segments and calendar and has no axe violations', async ({ page }) => {
+  await page.goto('/components/date-picker/')
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('日期选择器')
+  const example = page.getByTestId('example-date-picker-basic')
+  await expect(example.locator('.xui-date-picker-segment').first()).toBeVisible()
+  const segments = example.getByRole('spinbutton')
+  await expect(segments).toHaveCount(3)
+  await page.mouse.click(1, 1)
+  for (let index = 0; index < 80; index += 1) {
+    await page.keyboard.press('Tab')
+    if (await segments.first().evaluate((element) => element === document.activeElement)) break
+  }
+  await expect(segments.first()).toBeFocused()
+  expect(await segments.first().evaluate((element) => element.matches(':focus-visible'))).toBe(true)
+  await segments.nth(2).click()
+  await page.keyboard.type('2026')
+  await segments.nth(0).click()
+  await page.keyboard.type('03')
+  await segments.nth(1).click()
+  await page.keyboard.type('21')
+  await page.keyboard.press('Enter')
+  await expect(page.getByTestId('example-date-picker-value')).toHaveText('2026-03-21')
+  await page.context().grantPermissions(['clipboard-read', 'clipboard-write'])
+  await page.evaluate(() => navigator.clipboard.writeText('2026-04-02'))
+  await segments.nth(0).click()
+  await page.keyboard.press('Control+V')
+  await expect(page.getByTestId('example-date-picker-value')).toHaveText('2026-04-02')
+  await example.getByTestId('date-picker-trigger').click()
+  await expect(page.getByRole('grid')).toBeVisible()
+  const results = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+    .analyze()
+  expect(results.violations.map((violation) => violation.id)).toEqual([])
+})
+
+test('date-picker locale-order keyboard entry from the month segment', async ({ page }) => {
+  await page.goto('/components/date-picker/')
+  const example = page.getByTestId('example-date-picker-basic')
+  const value = page.getByTestId('example-date-picker-value')
+  const segments = example.getByRole('spinbutton')
+
+  await example.getByTestId('date-picker-clear').click()
+  await segments.nth(0).click()
+  await page.keyboard.type('03212026')
+  await expect(segments).toHaveText(['3', '21', '2026'])
+  // Typing alone never commits.
+  await expect(value).toBeEmpty()
+  await page.keyboard.press('Enter')
+  await expect(value).toHaveText('2026-03-21')
+  await expect(segments).toHaveText(['3', '21', '2026'])
+})
+
+test('date-picker does not reorder an unsupported year-first stream', async ({ page }) => {
+  await page.goto('/components/date-picker/')
+  const example = page.getByTestId('example-date-picker-basic')
+  const value = page.getByTestId('example-date-picker-value')
+  const segments = example.getByRole('spinbutton')
+
+  await example.getByTestId('date-picker-clear').click()
+  await segments.nth(2).click()
+  await page.keyboard.type('20260321')
+  await page.waitForTimeout(400)
+  await expect(value).toBeEmpty()
+  await expect(example.locator('.xui-date-picker')).toHaveAttribute('data-invalid', '')
+})
+
+test('date-picker unit-digit month and day typing commits only on Enter', async ({ page }) => {
+  await page.goto('/components/date-picker/')
+  const example = page.getByTestId('example-date-picker-basic')
+  const value = page.getByTestId('example-date-picker-value')
+  const hidden = example.locator('input[type="hidden"]')
+  const segments = example.getByRole('spinbutton')
+
+  await example.getByTestId('date-picker-clear').click()
+  await segments.nth(0).click()
+  await page.keyboard.type('3')
+  await page.keyboard.type('21')
+  await page.keyboard.type('2026')
+
+  await expect(segments).toHaveText(['3', '21', '2026'])
+  await expect(value).toBeEmpty()
+  await expect(hidden).toHaveValue('')
+
+  await page.keyboard.press('Enter')
+  await expect(value).toHaveText('2026-03-21')
+  await expect(hidden).toHaveValue('2026-03-21')
+  await page.keyboard.press('Enter')
+  await expect(value).toHaveText('2026-03-21')
+  await expect(hidden).toHaveValue('2026-03-21')
+})
+
+test('date-picker re-entry over an existing value ends on the typed date', async ({ page }) => {
+  await page.goto('/components/date-picker/')
+  const example = page.getByTestId('example-date-picker-basic')
+  const value = page.getByTestId('example-date-picker-value')
+  const segments = example.getByRole('spinbutton')
+
+  await segments.nth(0).click()
+  await page.keyboard.type('3')
+  await page.keyboard.type('21')
+  await page.keyboard.type('2026')
+
+  await expect(segments).toHaveText(['3', '21', '2026'])
+  // The committed value is untouched until an explicit signal.
+  await expect(value).toHaveText('2026-03-05')
+
+  await page.keyboard.press('Enter')
+  await expect(value).toHaveText('2026-03-21')
+  await expect(segments).toHaveText(['3', '21', '2026'])
+})
+
+test('date-picker backspace keeps the committed value until an explicit signal', async ({ page }) => {
+  await page.goto('/components/date-picker/')
+  const example = page.getByTestId('example-date-picker-basic')
+  const value = page.getByTestId('example-date-picker-value')
+  const hidden = example.locator('input[type="hidden"]')
+  const segments = example.getByRole('spinbutton')
+
+  await segments.nth(0).click()
+  await page.keyboard.type('3')
+  await page.keyboard.type('21')
+  await page.keyboard.type('2026')
+  await page.keyboard.press('Enter')
+  await expect(value).toHaveText('2026-03-21')
+
+  await segments.nth(1).click()
+  await page.keyboard.press('Backspace')
+
+  // The visible day becomes 2, but Backspace does not rewrite the committed value.
+  await expect(segments.nth(1)).toHaveText('2')
+  await expect(value).toHaveText('2026-03-21')
+  await expect(hidden).toHaveValue('2026-03-21')
+  await expect(example.locator('.xui-date-picker')).toHaveAttribute('data-invalid', '')
+
+  await page.keyboard.press('Enter')
+  await expect(value).toHaveText('2026-03-02')
+  await expect(hidden).toHaveValue('2026-03-02')
+})
+
+test('date-picker rejects the ambiguous 01020304 keyboard stream', async ({ page }) => {
+  await page.goto('/components/date-picker/')
+  const example = page.getByTestId('example-date-picker-basic')
+  const value = page.getByTestId('example-date-picker-value')
+  const hidden = example.locator('input[type="hidden"]')
+  const segments = example.getByRole('spinbutton')
+
+  await example.getByTestId('date-picker-clear').click()
+  await segments.nth(0).click()
+  await page.keyboard.type('01020304')
+
+  await expect(value).toBeEmpty()
+  await expect(hidden).toHaveValue('')
+  await expect(example.locator('.xui-date-picker')).toHaveAttribute('data-invalid', '')
+})
+
+test('date-picker advances focus between segments as they fill', async ({ page }) => {
+  await page.goto('/components/date-picker/')
+  const example = page.getByTestId('example-date-picker-basic')
+  const segments = example.getByRole('spinbutton')
+
+  await example.getByTestId('date-picker-clear').click()
+  await segments.nth(0).click()
+  await page.keyboard.type('03')
+  await expect(segments.nth(1)).toBeFocused()
+  await page.keyboard.type('21')
+  await expect(segments.nth(2)).toBeFocused()
 })

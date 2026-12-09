@@ -65,6 +65,27 @@ describe('root import isolation before date components', () => {
     expect(calendar.raw).toBeGreaterThan(button.raw + 10000)
   })
 
+  it('keeps Calendar and DatePicker subpath gzip increments within the D2 budgets', async () => {
+    const dist = path.join(repoRoot(), 'packages/react/dist').replaceAll('\\', '/')
+    const button = await bundle(entryFor(`${dist}/button/index.js`))
+    const calendar = await bundle(
+      `import { Calendar } from '${dist}/calendar/index.js'\nconsole.log(Calendar.Root.name)\n`,
+    )
+    const datePicker = await bundle(
+      `import { DatePicker } from '${dist}/date-picker/index.js'\nconsole.log(DatePicker.Root.name)\n`,
+    )
+    const calendarDeltaKb = (calendar.gzip - button.gzip) / 1024
+    const datePickerDeltaKb = (datePicker.gzip - button.gzip) / 1024
+
+    // D2 budgets: both subpaths are optional consumers, so each increment is
+    // measured against the same non-date Button baseline in this run.
+    console.info(
+      `D2 gzip deltas: Calendar=${calendarDeltaKb.toFixed(1)} KB, DatePicker=${datePickerDeltaKb.toFixed(1)} KB`,
+    )
+    expect(calendarDeltaKb, 'Calendar gzip increment <= 30 KB').toBeLessThanOrEqual(30)
+    expect(datePickerDeltaKb, 'DatePicker gzip increment <= 95 KB').toBeLessThanOrEqual(95)
+  })
+
   it('keeps the public root barrel free of direct date-engine specifiers', () => {
     const source = readFileSync(path.join(repoRoot(), 'packages/react/src/index.ts'), 'utf8')
     for (const engine of dateEngines) expect(source).not.toContain(engine)

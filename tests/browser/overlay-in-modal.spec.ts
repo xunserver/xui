@@ -82,7 +82,7 @@ async function exerciseKeyboardAndDismiss(page: Page, prefix: string) {
   const popoverTrigger = page.getByTestId(`${prefix}-popover-trigger`)
   await popoverTrigger.click()
   await expect(page.getByTestId(`${prefix}-popover-content`)).toBeVisible()
-  await page.getByRole('heading', { name: /form|alert/i }).first().click()
+  await page.getByRole('heading', { name: /form|alert/i }).last().click()
   await expect(page.getByTestId(`${prefix}-popover-content`)).toHaveCount(0)
 }
 
@@ -355,3 +355,47 @@ test('a nested modal overlay intercepts pointer events over the outer modal', as
   await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2)
   await expect(page.getByTestId('p5-three-dialog-clicks')).toHaveText('0')
 })
+
+for (const modal of [
+  { name: 'Dialog', trigger: 'mim-dp-dialog-trigger', content: 'mim-dp-dialog-content', prefix: 'mim-dp-dialog' },
+  { name: 'Drawer', trigger: 'mim-dp-drawer-trigger', content: 'mim-dp-drawer-content', prefix: 'mim-dp-drawer' },
+  { name: 'AlertDialog', trigger: 'mim-dp-alert-trigger', content: 'mim-dp-alert-content', prefix: 'mim-dp-alert' },
+] as const) {
+  test(`${modal.name}: DatePicker opens, selects, and stays scoped in the modal`, async ({
+    page,
+  }, testInfo) => {
+    test.skip(!['vite-react', 'company-theme'].includes(testInfo.project.name), 'dark/company fixtures')
+    await page.goto('/?probe=1')
+    await page.getByTestId(modal.trigger).click()
+    const content = page.getByTestId(modal.content)
+    await expect(content).toBeVisible()
+    const picker = content.getByTestId(modal.prefix)
+    await picker.getByRole('button', { name: 'Open calendar' }).click()
+    const grid = content.getByRole('grid')
+    await expect(grid).toBeVisible()
+    expect(await grid.evaluate((element) => element.closest('[aria-hidden="true"]') === null)).toBe(true)
+    const box = await grid.boundingBox()
+    const viewport = page.viewportSize()
+    if (box === null || viewport === null) throw new Error('missing grid box')
+    expect(box.x).toBeGreaterThanOrEqual(0)
+    expect(box.y).toBeGreaterThanOrEqual(0)
+    expect(box.x + box.width).toBeLessThanOrEqual(viewport.width)
+    expect(box.y + box.height).toBeLessThanOrEqual(viewport.height)
+    const expectedTheme = testInfo.project.name === 'company-theme' ? 'company' : 'trading-dark'
+    expect(
+      await content.evaluate(
+        (element) => element.closest('[data-xui-theme]')?.getAttribute('data-xui-theme') ?? null,
+      ),
+    ).toBe(expectedTheme)
+    await grid.locator('[data-date="2026-03-10"]').click()
+    await expect(picker.getByTestId(`${modal.prefix}-value`)).toHaveText('2026-03-10')
+    await expect(grid).toBeHidden()
+    await expect(content).toBeVisible()
+    await picker.getByRole('button', { name: 'Open calendar' }).click()
+    await expect(grid).toBeVisible()
+    await page.keyboard.press('Escape')
+    await expect(grid).toBeHidden()
+    await expect(content).toBeVisible()
+    await expect(picker.getByRole('spinbutton').first()).toBeFocused()
+  })
+}

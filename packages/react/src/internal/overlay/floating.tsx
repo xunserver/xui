@@ -100,6 +100,7 @@ export interface FloatingOverlayContentProps extends ComponentPropsWithoutRef<'d
   collisionPadding?: number | Partial<Record<FloatingSide, number>> | undefined
   avoidCollisions?: boolean | undefined
   hideWhenDetached?: boolean | undefined
+  onCloseAutoFocus?: ((event: Event) => void) | undefined
   onDismiss?: ((reason: FloatingDismissReason) => void) | undefined
   forceMount?: true | undefined
 }

@@ -306,6 +306,65 @@ optional and defaults to `false`.
 8. **No engine leakage:** public declaration closure and public prop keys contain
    no engine package, engine type, parser, or calendar instance.
 
+## Erratum (2026-12-08): DatePicker segmented input
+
+This errata clarifies the accepted contract; it does not change the public value
+contract (`XDate` / `YYYY-MM-DD`, the `inputValue` separation for text-channel
+components, invalid never writes `value`).
+
+`DatePicker.Input` uses the behavior engine's native per-segment field:
+
+- typing fills the focused segment and auto-advances in **locale order**;
+- paste accepts a complete ISO `YYYY-MM-DD`;
+- the calendar popup and segment navigation remain available;
+- there is **no** XUI digit-stream parser, no 8-digit MMDDYYYY/YYYYMMDD
+  reordering, no short-year heuristic, and no year-first continuous entry in an
+  M/D/Y locale. Those are documented unsupported input orders, not bugs.
+
+The emitted value must always equal the date parsed from the visible segments in
+locale order; a partial display never emits. See the Phase 13 W1 spec's
+"DatePicker keyboard input contract" and "DatePicker input test matrix".
+
+## Erratum (2026-12-09): DatePicker commits only on an end-of-input signal
+
+Ratified by the owner on 2026-12-09. PR #46's review and acceptance found that a
+time-based commit — a settle delay that emits the display once it looks complete —
+commits an intermediate visible date during slow typing and rewrites a committed
+value after Backspace. The rule below replaces every implication that a complete
+display commits by itself.
+
+`DatePicker` keeps text and value separate, but the segments **are** the text: it has
+no `inputValue` / `defaultInputValue` / `onInputValueChange` channel. The "typing
+emits `onInputValueChange` only" line in §4 applies to the text-input components
+(Combobox freeform, TimePicker, TagInput), not to the segmented DatePicker.
+
+1. The visible segments are the only source of truth. A complete, allowed display
+   (`min`/`max`/`isDateDisabled` satisfied) is a **candidate**; it never commits by
+   itself.
+2. `onValueChange` fires only on an explicit end-of-input signal:
+   - Enter with a complete, valid display;
+   - focus leaving the whole field with a complete, valid display;
+   - paste of a complete ISO date;
+   - selecting a calendar day;
+   - clear (`null`), and an external controlled `value` change.
+3. **No timer, debounce, or settle delay decides a commit**, and a segment filling
+   never emits. Typing speed cannot change the sequence of emitted values.
+4. A partial or invalid display never writes `value` and never emits. It keeps the
+   typed text, reports internal invalid (`onInvalidChange`), and leaves the hidden
+   form input at the last committed value.
+5. Editing a committed date (Backspace/Delete/arrows/typing) does not emit and does
+   not change `value`. The display may differ from `value` and reports invalid until
+   a new complete, valid display is committed. Escape restores the display to
+   `value`.
+6. The emitted date always equals the date parsed from the visible segments at emit
+   time; there is no fallback candidate.
+7. The hidden form input carries the last committed value, never an uncommitted
+   display. A typed date reaches the form because Enter or blur commits it first; an
+   unmount without blur does not flush.
+
+Escape, clear, calendar selection, `min`/`max`, `isDateDisabled`, the `Field` contract
+and the invalid rules are unchanged.
+
 ## Enforcement
 
 - `tests/architecture/phase-13-w1-contract.test.ts` checks subpaths, public

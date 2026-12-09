@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceHash": "sha256:b0257854f31a44f5c2b2d1ec16e49123308bc059d9a8c5bb9b387c62ad8d95cb",
+  "sourceHash": "sha256:5d66fdf57e056bc45f5eaa3f6b38d9ad958a102c4be9f8e90412b8450a917b9a",
   "generatedBy": "scripts/docs/build.mjs",
   "releaseStage": "pre-1.0",
   "defaultLocale": "zh-CN",
@@ -26,6 +26,7 @@
       "collapsible",
       "combobox",
       "context-menu",
+      "date-picker",
       "description-list",
       "dialog",
       "drawer",
@@ -2969,6 +2970,838 @@
       ],
       "docs": "/components/combobox/",
       "docsEn": "/en/components/combobox/"
+    },
+    {
+      "name": "DatePicker",
+      "nameZh": "日期选择器",
+      "slug": "date-picker",
+      "category": "forms",
+      "package": "@xui/react",
+      "importPath": "@xui/react/date-picker",
+      "imports": [
+        "@xui/react",
+        "@xui/react/date-picker"
+      ],
+      "stability": "stable",
+      "since": "1.0.0",
+      "summary": "Segmented civil-date field composed with a calendar popover.",
+      "summaryZh": "由分段日期输入框与日历浮层组成的民用日期控件。",
+      "whenToUse": [
+        "Use when users should type a date directly while keeping a calendar entry point.",
+        "Use when the date must stay a civil YYYY-MM-DD string with no time-zone conversion.",
+        "Use with Field when the date needs a label, description, error, or required semantics."
+      ],
+      "whenToUseZh": [
+        "需要键盘直接录入日期，同时保留日历选择入口时使用。",
+        "日期必须保持为 YYYY-MM-DD 民用字符串、不能发生时区换算时使用。",
+        "需要用 Field 提供标签、描述、错误与必填语义时使用。"
+      ],
+      "notes": [
+        "Values are always civil YYYY-MM-DD strings; the public API performs no Date or time-zone conversion.",
+        "Entry is the engine's native per-segment input; there is no digit-stream parser and no MMDDYYYY or YYYYMMDD reordering.",
+        "Partial or invalid input never calls onValueChange, leaves the hidden form value empty, and reports through onInvalidChange.",
+        "With the popover open, Escape only closes the popover; Escape inside the field restores the last committed value."
+      ],
+      "notesZh": [
+        "值始终是民用 YYYY-MM-DD 字符串；公开 API 不进行 Date 或时区换算。",
+        "输入使用引擎原生的按段录入，没有数字流解析，也不会按 MMDDYYYY 或 YYYYMMDD 重排。",
+        "不完整或非法输入不会调用 onValueChange，隐藏表单值保持为空，并通过 onInvalidChange 报告。",
+        "打开浮层时 Escape 只关闭浮层；输入框内的 Escape 恢复最近一次提交的值。"
+      ],
+      "keywords": [
+        "date field",
+        "date picker",
+        "date-picker",
+        "DatePicker",
+        "segmented input",
+        "分段输入",
+        "日期",
+        "日期选择器"
+      ],
+      "contentLocale": "zh-CN",
+      "parts": [
+        {
+          "name": "DatePicker.Root",
+          "propsType": "DatePickerRootProps",
+          "element": "div",
+          "nativeElement": null,
+          "nativeProps": [],
+          "props": [
+            {
+              "name": "value",
+              "type": "XuiDate | null",
+              "optional": true,
+              "description": "Current value.",
+              "descriptionZh": "受控日期，使用民用 YYYY-MM-DD 字符串；null 表示无值。"
+            },
+            {
+              "name": "defaultValue",
+              "type": "XuiDate | null",
+              "optional": true,
+              "description": "Initial value for uncontrolled usage.",
+              "descriptionZh": "非受控用法下的初始日期。"
+            },
+            {
+              "name": "onValueChange",
+              "type": "((value: XuiDate | null) => void)",
+              "optional": true,
+              "description": "Called with the next selected value.",
+              "descriptionZh": "提交有效日期时返回下一个 YYYY-MM-DD 值，清空时返回 null。"
+            },
+            {
+              "name": "open",
+              "type": "boolean",
+              "optional": true,
+              "description": "Controlled open state.",
+              "descriptionZh": "受控的日历浮层展开状态。"
+            },
+            {
+              "name": "defaultOpen",
+              "type": "boolean",
+              "optional": true,
+              "description": "Initial open state for uncontrolled usage.",
+              "descriptionZh": "非受控用法下的初始展开状态。"
+            },
+            {
+              "name": "onOpenChange",
+              "type": "((open: boolean) => void)",
+              "optional": true,
+              "description": "Called with the next open state.",
+              "descriptionZh": "日历浮层展开状态变化时调用。"
+            },
+            {
+              "name": "min",
+              "type": "XuiDate",
+              "optional": true,
+              "description": "Minimum selectable value.",
+              "descriptionZh": "可选择的最早日期，包含边界。"
+            },
+            {
+              "name": "max",
+              "type": "XuiDate",
+              "optional": true,
+              "description": "Maximum selectable value.",
+              "descriptionZh": "可选择的最晚日期，包含边界。"
+            },
+            {
+              "name": "isDateDisabled",
+              "type": "((date: XuiDate) => boolean)",
+              "optional": true,
+              "description": "Returns whether a date cannot be selected.",
+              "descriptionZh": "返回某个日期是否不可选择。"
+            },
+            {
+              "name": "today",
+              "type": "XuiDate",
+              "optional": true,
+              "description": "Date treated as today by the calendar.",
+              "descriptionZh": "固定“今天”的民用日期，用于确定性渲染。"
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "optional": true,
+              "description": "Form field name submitted with the form.",
+              "descriptionZh": "隐藏表单输入的名称。"
+            },
+            {
+              "name": "form",
+              "type": "string",
+              "optional": true,
+              "description": "ID of the form that owns this control.",
+              "descriptionZh": "拥有隐藏表单输入的表单 id。"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "optional": true,
+              "description": "Disables the control and removes it from interaction.",
+              "descriptionZh": "禁用整个日期选择器。"
+            },
+            {
+              "name": "readOnly",
+              "type": "boolean",
+              "optional": true,
+              "description": "Keeps the value readable but not editable.",
+              "descriptionZh": "保持可读但不可编辑。"
+            },
+            {
+              "name": "required",
+              "type": "boolean",
+              "optional": true,
+              "description": "Marks the field as required and propagates the native attribute.",
+              "descriptionZh": "把字段标记为必填。"
+            },
+            {
+              "name": "invalid",
+              "type": "boolean",
+              "optional": true,
+              "description": "Marks the control as invalid for styling and assistive technology.",
+              "descriptionZh": "受控的非法状态，会与 Field 的 invalid 合并。"
+            },
+            {
+              "name": "onInvalidChange",
+              "type": "((invalid: boolean) => void)",
+              "optional": true,
+              "description": "Called when the field transitions between valid and invalid input.",
+              "descriptionZh": "输入变为非法或恢复合法时调用。"
+            },
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "optional": true,
+              "description": "Child content rendered inside the component.",
+              "descriptionZh": "组合 DatePicker 各部件的内容。"
+            }
+          ]
+        },
+        {
+          "name": "DatePicker.Input",
+          "propsType": "DatePickerInputProps",
+          "element": "div",
+          "nativeElement": "div",
+          "nativeProps": [
+            {
+              "name": "id",
+              "note": "Element id.",
+              "noteZh": "元素 id。"
+            },
+            {
+              "name": "className",
+              "note": "Additional class names.",
+              "noteZh": "追加的类名。"
+            },
+            {
+              "name": "style",
+              "note": "Inline styles.",
+              "noteZh": "内联样式。"
+            },
+            {
+              "name": "role",
+              "note": "ARIA role.",
+              "noteZh": "ARIA 角色。"
+            },
+            {
+              "name": "onClick",
+              "note": "Click handler.",
+              "noteZh": "点击事件处理器。"
+            },
+            {
+              "name": "children",
+              "note": "Element children.",
+              "noteZh": "元素子内容。"
+            }
+          ],
+          "props": [
+            {
+              "name": "data-testid",
+              "type": "string",
+              "optional": true,
+              "description": "Test identifier forwarded to the rendered element.",
+              "descriptionZh": "转发到渲染元素上的测试标识。"
+            }
+          ]
+        },
+        {
+          "name": "DatePicker.Trigger",
+          "propsType": "DatePickerTriggerProps",
+          "element": "button",
+          "nativeElement": null,
+          "nativeProps": [],
+          "props": [
+            {
+              "name": "data-testid",
+              "type": "string",
+              "optional": true,
+              "description": "Test identifier forwarded to the rendered element.",
+              "descriptionZh": "转发到渲染元素上的测试标识。"
+            }
+          ]
+        },
+        {
+          "name": "DatePicker.Content",
+          "propsType": "DatePickerContentProps",
+          "element": "div",
+          "nativeElement": "div",
+          "nativeProps": [
+            {
+              "name": "id",
+              "note": "Element id.",
+              "noteZh": "元素 id。"
+            },
+            {
+              "name": "className",
+              "note": "Additional class names.",
+              "noteZh": "追加的类名。"
+            },
+            {
+              "name": "style",
+              "note": "Inline styles.",
+              "noteZh": "内联样式。"
+            },
+            {
+              "name": "role",
+              "note": "ARIA role.",
+              "noteZh": "ARIA 角色。"
+            },
+            {
+              "name": "onClick",
+              "note": "Click handler.",
+              "noteZh": "点击事件处理器。"
+            },
+            {
+              "name": "children",
+              "note": "Element children.",
+              "noteZh": "元素子内容。"
+            }
+          ],
+          "props": [
+            {
+              "name": "side",
+              "type": "'top' | 'right' | 'bottom' | 'left'",
+              "optional": true,
+              "description": "Preferred side of the trigger for the floating surface.",
+              "descriptionZh": "浮层相对触发器的首选方向。"
+            },
+            {
+              "name": "align",
+              "type": "'start' | 'center' | 'end'",
+              "optional": true,
+              "description": "Alignment of the floating surface relative to its trigger.",
+              "descriptionZh": "浮层相对于触发器的对齐方式。"
+            },
+            {
+              "name": "distance",
+              "type": "number",
+              "optional": true,
+              "description": "Distance in pixels between the trigger and the floating surface.",
+              "descriptionZh": "触发器与浮层之间的距离，单位为像素。"
+            },
+            {
+              "name": "alignmentOffset",
+              "type": "number",
+              "optional": true,
+              "description": "Offset along the alignment axis.",
+              "descriptionZh": "沿对齐轴方向的偏移量。"
+            },
+            {
+              "name": "keepInView",
+              "type": "boolean",
+              "optional": true,
+              "description": "Keeps the floating surface inside the viewport when possible.",
+              "descriptionZh": "在可能的情况下让浮层保持位于视口内。"
+            },
+            {
+              "name": "viewportPadding",
+              "type": "number | Partial<Record<'top' | 'right' | 'bottom' | 'left', number>>",
+              "optional": true,
+              "description": "Minimum distance kept from the viewport edge.",
+              "descriptionZh": "与视口边缘保持的最小距离。"
+            },
+            {
+              "name": "onDismiss",
+              "type": "((reason: PopoverDismissReason) => void)",
+              "optional": true,
+              "description": "Called when the notification is dismissed.",
+              "descriptionZh": "通知被关闭时调用。"
+            },
+            {
+              "name": "data-testid",
+              "type": "string",
+              "optional": true,
+              "description": "Test identifier forwarded to the rendered element.",
+              "descriptionZh": "转发到渲染元素上的测试标识。"
+            }
+          ]
+        },
+        {
+          "name": "DatePicker.Clear",
+          "propsType": "DatePickerClearProps",
+          "element": "button",
+          "nativeElement": null,
+          "nativeProps": [],
+          "props": []
+        }
+      ],
+      "props": [
+        {
+          "name": "value",
+          "type": "XuiDate | null",
+          "optional": true,
+          "description": "Current value.",
+          "descriptionZh": "受控日期，使用民用 YYYY-MM-DD 字符串；null 表示无值。"
+        },
+        {
+          "name": "defaultValue",
+          "type": "XuiDate | null",
+          "optional": true,
+          "description": "Initial value for uncontrolled usage.",
+          "descriptionZh": "非受控用法下的初始日期。"
+        },
+        {
+          "name": "onValueChange",
+          "type": "((value: XuiDate | null) => void)",
+          "optional": true,
+          "description": "Called with the next selected value.",
+          "descriptionZh": "提交有效日期时返回下一个 YYYY-MM-DD 值，清空时返回 null。"
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "optional": true,
+          "description": "Controlled open state.",
+          "descriptionZh": "受控的日历浮层展开状态。"
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "optional": true,
+          "description": "Initial open state for uncontrolled usage.",
+          "descriptionZh": "非受控用法下的初始展开状态。"
+        },
+        {
+          "name": "onOpenChange",
+          "type": "((open: boolean) => void)",
+          "optional": true,
+          "description": "Called with the next open state.",
+          "descriptionZh": "日历浮层展开状态变化时调用。"
+        },
+        {
+          "name": "min",
+          "type": "XuiDate",
+          "optional": true,
+          "description": "Minimum selectable value.",
+          "descriptionZh": "可选择的最早日期，包含边界。"
+        },
+        {
+          "name": "max",
+          "type": "XuiDate",
+          "optional": true,
+          "description": "Maximum selectable value.",
+          "descriptionZh": "可选择的最晚日期，包含边界。"
+        },
+        {
+          "name": "isDateDisabled",
+          "type": "((date: XuiDate) => boolean)",
+          "optional": true,
+          "description": "Returns whether a date cannot be selected.",
+          "descriptionZh": "返回某个日期是否不可选择。"
+        },
+        {
+          "name": "today",
+          "type": "XuiDate",
+          "optional": true,
+          "description": "Date treated as today by the calendar.",
+          "descriptionZh": "固定“今天”的民用日期，用于确定性渲染。"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "optional": true,
+          "description": "Form field name submitted with the form.",
+          "descriptionZh": "隐藏表单输入的名称。"
+        },
+        {
+          "name": "form",
+          "type": "string",
+          "optional": true,
+          "description": "ID of the form that owns this control.",
+          "descriptionZh": "拥有隐藏表单输入的表单 id。"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true,
+          "description": "Disables the control and removes it from interaction.",
+          "descriptionZh": "禁用整个日期选择器。"
+        },
+        {
+          "name": "readOnly",
+          "type": "boolean",
+          "optional": true,
+          "description": "Keeps the value readable but not editable.",
+          "descriptionZh": "保持可读但不可编辑。"
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "optional": true,
+          "description": "Marks the field as required and propagates the native attribute.",
+          "descriptionZh": "把字段标记为必填。"
+        },
+        {
+          "name": "invalid",
+          "type": "boolean",
+          "optional": true,
+          "description": "Marks the control as invalid for styling and assistive technology.",
+          "descriptionZh": "受控的非法状态，会与 Field 的 invalid 合并。"
+        },
+        {
+          "name": "onInvalidChange",
+          "type": "((invalid: boolean) => void)",
+          "optional": true,
+          "description": "Called when the field transitions between valid and invalid input.",
+          "descriptionZh": "输入变为非法或恢复合法时调用。"
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "Child content rendered inside the component.",
+          "descriptionZh": "组合 DatePicker 各部件的内容。"
+        },
+        {
+          "name": "data-testid",
+          "type": "string",
+          "optional": true,
+          "description": "Test identifier forwarded to the rendered element.",
+          "descriptionZh": "转发到渲染元素上的测试标识。"
+        },
+        {
+          "name": "side",
+          "type": "'top' | 'right' | 'bottom' | 'left'",
+          "optional": true,
+          "description": "Preferred side of the trigger for the floating surface.",
+          "descriptionZh": "浮层相对触发器的首选方向。"
+        },
+        {
+          "name": "align",
+          "type": "'start' | 'center' | 'end'",
+          "optional": true,
+          "description": "Alignment of the floating surface relative to its trigger.",
+          "descriptionZh": "浮层相对于触发器的对齐方式。"
+        },
+        {
+          "name": "distance",
+          "type": "number",
+          "optional": true,
+          "description": "Distance in pixels between the trigger and the floating surface.",
+          "descriptionZh": "触发器与浮层之间的距离，单位为像素。"
+        },
+        {
+          "name": "alignmentOffset",
+          "type": "number",
+          "optional": true,
+          "description": "Offset along the alignment axis.",
+          "descriptionZh": "沿对齐轴方向的偏移量。"
+        },
+        {
+          "name": "keepInView",
+          "type": "boolean",
+          "optional": true,
+          "description": "Keeps the floating surface inside the viewport when possible.",
+          "descriptionZh": "在可能的情况下让浮层保持位于视口内。"
+        },
+        {
+          "name": "viewportPadding",
+          "type": "number | Partial<Record<'top' | 'right' | 'bottom' | 'left', number>>",
+          "optional": true,
+          "description": "Minimum distance kept from the viewport edge.",
+          "descriptionZh": "与视口边缘保持的最小距离。"
+        },
+        {
+          "name": "onDismiss",
+          "type": "((reason: PopoverDismissReason) => void)",
+          "optional": true,
+          "description": "Called when the notification is dismissed.",
+          "descriptionZh": "通知被关闭时调用。"
+        }
+      ],
+      "typeShapes": [
+        {
+          "name": "DatePickerRootProps",
+          "declaration": "export interface DatePickerRootProps {\n    value?: XuiDate | null | undefined;\n    defaultValue?: XuiDate | null | undefined;\n    onValueChange?: ((value: XuiDate | null) => void) | undefined;\n    open?: boolean | undefined;\n    defaultOpen?: boolean | undefined;\n    onOpenChange?: ((open: boolean) => void) | undefined;\n    min?: XuiDate | undefined;\n    max?: XuiDate | undefined;\n    isDateDisabled?: ((date: XuiDate) => boolean) | undefined;\n    today?: XuiDate | undefined;\n    name?: string | undefined;\n    form?: string | undefined;\n    disabled?: boolean | undefined;\n    readOnly?: boolean | undefined;\n    required?: boolean | undefined;\n    invalid?: boolean | undefined;\n    onInvalidChange?: ((invalid: boolean) => void) | undefined;\n    children?: ReactNode;\n}",
+          "fields": [
+            {
+              "kind": "property",
+              "name": "value",
+              "signature": "value: XuiDate | null | undefined",
+              "parameters": [],
+              "returnType": "XuiDate | null | undefined",
+              "type": "XuiDate | null | undefined",
+              "required": false,
+              "default": null,
+              "description": ""
+            },
+            {
+              "kind": "property",
+              "name": "defaultValue",
+              "signature": "defaultValue: XuiDate | null | undefined",
+              "parameters": [],
+              "returnType": "XuiDate | null | undefined",
+              "type": "XuiDate | null | undefined",
+              "required": false,
+              "default": null,
+              "description": ""
+            },
+            {
+              "kind": "property",
+              "name": "onValueChange",
+              "signature": "onValueChange: ((value: XuiDate | null) => void) | undefined",
+              "parameters": [],
+              "returnType": "((value: XuiDate | null) => void) | undefined",
+              "type": "((value: XuiDate | null) => void) | undefined",
+              "required": false,
+              "default": null,
+              "description": ""
+            },
+            {
+              "kind": "property",
+              "name": "open",
+              "signature": "open: boolean | undefined",
+              "parameters": [],
+              "returnType": "boolean | undefined",
+              "type": "boolean | undefined",
+              "required": false,
+              "default": null,
+              "description": ""
+            },
+            {
+              "kind": "property",
+              "name": "defaultOpen",
+              "signature": "defaultOpen: boolean | undefined",
+              "parameters": [],
+              "returnType": "boolean | undefined",
+              "type": "boolean | undefined",
+              "required": false,
+              "default": null,
+              "description": ""
+            },
+            {
+              "kind": "property",
+              "name": "onOpenChange",
+              "signature": "onOpenChange: ((open: boolean) => void) | undefined",
+              "parameters": [],
+              "returnType": "((open: boolean) => void) | undefined",
+              "type": "((open: boolean) => void) | undefined",
+              "required": false,
+              "default": null,
+              "description": ""
+            },
+            {
+              "kind": "property",
+              "name": "min",
+              "signature": "min: XuiDate | undefined",
+              "parameters": [],
+              "returnType": "XuiDate | undefined",
+              "type": "XuiDate | undefined",
+              "required": false,
+              "default": null,
+              "description": ""
+            },
+            {
+              "kind": "property",
+              "name": "max",
+              "signature": "max: XuiDate | undefined",
+              "parameters": [],
+              "returnType": "XuiDate | undefined",
+              "type": "XuiDate | undefined",
+              "required": false,
+              "default": null,
+              "description": ""
+            },
+            {
+              "kind": "property",
+              "name": "isDateDisabled",
+              "signature": "isDateDisabled: ((date: XuiDate) => boolean) | undefined",
+              "parameters": [],
+              "returnType": "((date: XuiDate) => boolean) | undefined",
+              "type": "((date: XuiDate) => boolean) | undefined",
+              "required": false,
+              "default": null,
+              "description": ""
+            },
+            {
+              "kind": "property",
+              "name": "today",
+              "signature": "today: XuiDate | undefined",
+              "parameters": [],
+              "returnType": "XuiDate | undefined",
+              "type": "XuiDate | undefined",
+              "required": false,
+              "default": null,
+              "description": ""
+            },
+            {
+              "kind": "property",
+              "name": "name",
+              "signature": "name: string | undefined",
+              "parameters": [],
+              "returnType": "string | undefined",
+              "type": "string | undefined",
+              "required": false,
+              "default": null,
+              "description": ""
+            },
+            {
+              "kind": "property",
+              "name": "form",
+              "signature": "form: string | undefined",
+              "parameters": [],
+              "returnType": "string | undefined",
+              "type": "string | undefined",
+              "required": false,
+              "default": null,
+              "description": ""
+            },
+            {
+              "kind": "property",
+              "name": "disabled",
+              "signature": "disabled: boolean | undefined",
+              "parameters": [],
+              "returnType": "boolean | undefined",
+              "type": "boolean | undefined",
+              "required": false,
+              "default": null,
+              "description": ""
+            },
+            {
+              "kind": "property",
+              "name": "readOnly",
+              "signature": "readOnly: boolean | undefined",
+              "parameters": [],
+              "returnType": "boolean | undefined",
+              "type": "boolean | undefined",
+              "required": false,
+              "default": null,
+              "description": ""
+            },
+            {
+              "kind": "property",
+              "name": "required",
+              "signature": "required: boolean | undefined",
+              "parameters": [],
+              "returnType": "boolean | undefined",
+              "type": "boolean | undefined",
+              "required": false,
+              "default": null,
+              "description": ""
+            },
+            {
+              "kind": "property",
+              "name": "invalid",
+              "signature": "invalid: boolean | undefined",
+              "parameters": [],
+              "returnType": "boolean | undefined",
+              "type": "boolean | undefined",
+              "required": false,
+              "default": null,
+              "description": ""
+            },
+            {
+              "kind": "property",
+              "name": "onInvalidChange",
+              "signature": "onInvalidChange: ((invalid: boolean) => void) | undefined",
+              "parameters": [],
+              "returnType": "((invalid: boolean) => void) | undefined",
+              "type": "((invalid: boolean) => void) | undefined",
+              "required": false,
+              "default": null,
+              "description": ""
+            },
+            {
+              "kind": "property",
+              "name": "children",
+              "signature": "children: ReactNode",
+              "parameters": [],
+              "returnType": "ReactNode",
+              "type": "ReactNode",
+              "required": false,
+              "default": null,
+              "description": ""
+            }
+          ]
+        }
+      ],
+      "variants": [],
+      "sizes": [],
+      "classes": [
+        ".xui-date-picker",
+        ".xui-date-picker-field",
+        ".xui-date-picker-segment"
+      ],
+      "dataAttributes": [
+        "data-disabled",
+        "data-invalid",
+        "data-readonly"
+      ],
+      "cssVariables": [],
+      "a11y": {
+        "keyboard": [
+          {
+            "keys": "0-9",
+            "description": "Type digits into the focused segment; the field advances in locale order when a segment fills.",
+            "descriptionZh": "在聚焦的分段中输入数字，填满后按 locale 顺序前进到下一段。"
+          },
+          {
+            "keys": "ArrowLeft / ArrowRight",
+            "description": "Move focus between date segments.",
+            "descriptionZh": "在日期分段之间移动焦点。"
+          },
+          {
+            "keys": "ArrowUp / ArrowDown",
+            "description": "Change the value of the focused segment.",
+            "descriptionZh": "增减当前分段的值。"
+          },
+          {
+            "keys": "Enter",
+            "description": "Commit a complete, valid display.",
+            "descriptionZh": "提交完整且合法的显示值。"
+          },
+          {
+            "keys": "Escape",
+            "description": "Restore the last committed value; while the calendar is open, close only the popover.",
+            "descriptionZh": "恢复最近一次提交的值；日历展开时只关闭浮层。"
+          },
+          {
+            "keys": "Tab",
+            "description": "Leave the field and commit a valid display.",
+            "descriptionZh": "离开输入框并提交合法的显示值。"
+          },
+          {
+            "keys": "Arrow / Home / End / PageUp / PageDown",
+            "description": "Move within the calendar grid; Enter or Space selects a day.",
+            "descriptionZh": "在日历网格中移动；Enter 或 Space 选择日期。"
+          }
+        ],
+        "notes": [
+          {
+            "text": "Values are civil YYYY-MM-DD strings; no Date or time-zone conversion crosses the public API.",
+            "textZh": "值始终是民用 YYYY-MM-DD 字符串；公开 API 不进行 Date 或时区换算。"
+          },
+          {
+            "text": "The field uses the engine's native per-segment entry in locale order; there is no digit-stream parser and no MMDDYYYY/YYYYMMDD reordering.",
+            "textZh": "输入使用引擎原生的按段录入，顺序由 locale 决定；没有数字流解析，也没有 MMDDYYYY/YYYYMMDD 重排。"
+          },
+          {
+            "text": "Any complete input that is not a real date, is outside min/max, or is rejected by isDateDisabled is invalid: it never calls onValueChange, leaves the hidden form input empty, and reports onInvalidChange. Partial input behaves the same.",
+            "textZh": "任何完整输入只要不是真实日期、超出 min/max 或被 isDateDisabled 拒绝，就视为非法：不会调用 onValueChange，隐藏表单输入保持为空，并报告 onInvalidChange；不完整输入的判定相同。"
+          },
+          {
+            "text": "Escape restores the last committed value without calling onValueChange; an open popover consumes Escape only to close. An invalid display keeps its typed text on blur.",
+            "textZh": "Escape 在不调用 onValueChange 的情况下恢复最近一次提交的值；展开的浮层只把 Escape 用于关闭。非法显示值在失焦时保留用户输入。"
+          }
+        ]
+      },
+      "examples": [
+        {
+          "id": "basic",
+          "title": "Basic usage",
+          "titleZh": "基础用法",
+          "description": "Use Field for the label and help text, and mirror the current date through a controlled value.",
+          "descriptionZh": "使用 Field 提供标签与说明，并通过受控值同步当前日期。",
+          "path": "docs/components/examples/date-picker/basic.tsx",
+          "publishedPath": "docs/examples/date-picker/basic.tsx",
+          "source": "import { useState } from 'react'\nimport { DatePicker, Field, type XuiDate } from '@xui/react'\n\nexport default function DatePickerBasic() {\n  const [value, setValue] = useState<XuiDate | null>('2026-03-05')\n  return (\n    <div data-testid=\"example-date-picker-basic\">\n      <Field.Root>\n        <Field.Label>Due date</Field.Label>\n        <DatePicker.Root value={value} onValueChange={setValue} today=\"2026-03-05\">\n          <DatePicker.Input />\n          <DatePicker.Trigger />\n          <DatePicker.Content />\n          <DatePicker.Clear />\n        </DatePicker.Root>\n        <Field.Description>Uses Field for the label and help text wiring.</Field.Description>\n      </Field.Root>\n      <output data-testid=\"example-date-picker-value\">{value ?? ''}</output>\n    </div>\n  )\n}\n"
+        }
+      ],
+      "related": [
+        "calendar",
+        "field",
+        "popover"
+      ],
+      "docs": "/components/date-picker/",
+      "docsEn": "/en/components/date-picker/"
     },
     {
       "name": "Field",

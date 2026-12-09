@@ -22,6 +22,9 @@ const enginePackages = [
   '@floating-ui/',
   '@ariakit/',
   'react-resizable-panels',
+  '@react-aria/',
+  '@react-stately/',
+  '@internationalized/',
 ]
 const algorithmPatterns = [
   /document\.activeElement/,

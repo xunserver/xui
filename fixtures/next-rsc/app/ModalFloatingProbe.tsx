@@ -1,11 +1,13 @@
 'use client'
 
 import { useState } from 'react'
+import type { XuiDate } from '@xui/react'
 import {
   Button,
   AlertDialog,
   Combobox,
   ContextMenu,
+  DatePicker,
   Dialog,
   Drawer,
   DropdownMenu,
@@ -116,6 +118,22 @@ function CompactFloatingFields({ prefix }: { prefix: string }) {
   )
 }
 
+
+function ModalDatePicker({ prefix }: { prefix: string }) {
+  const [value, setValue] = useState<XuiDate | null>('2026-03-05')
+  return (
+    <div data-testid={prefix}>
+      <DatePicker.Root value={value} onValueChange={setValue} today="2026-03-05">
+        <DatePicker.Input />
+        <DatePicker.Trigger>Open calendar</DatePicker.Trigger>
+        <DatePicker.Content />
+        <DatePicker.Clear />
+      </DatePicker.Root>
+      <output data-testid={`${prefix}-value`}>{value ?? ''}</output>
+    </div>
+  )
+}
+
 export function ModalFloatingProbe() {
   const [compactFruit, setCompactFruit] = useState('apple')
   return (
@@ -159,6 +177,33 @@ export function ModalFloatingProbe() {
           </Drawer.Body>
         </Drawer.Content>
       </Drawer.Root>
+
+      <Dialog.Root>
+        <Dialog.Trigger data-testid="mim-dp-dialog-trigger">Open datepick dialog</Dialog.Trigger>
+        <Dialog.Content data-testid="mim-dp-dialog-content">
+          <Dialog.Title>Date picker dialog</Dialog.Title>
+          <ModalDatePicker prefix="mim-dp-dialog" />
+        </Dialog.Content>
+      </Dialog.Root>
+
+      <Drawer.Root>
+        <Drawer.Trigger data-testid="mim-dp-drawer-trigger">Open datepick drawer</Drawer.Trigger>
+        <Drawer.Content data-testid="mim-dp-drawer-content">
+          <Drawer.Title>Date picker drawer</Drawer.Title>
+          <Drawer.Body>
+            <ModalDatePicker prefix="mim-dp-drawer" />
+          </Drawer.Body>
+        </Drawer.Content>
+      </Drawer.Root>
+
+      <AlertDialog.Root>
+        <AlertDialog.Trigger data-testid="mim-dp-alert-trigger">Open datepick alert</AlertDialog.Trigger>
+        <AlertDialog.Content data-testid="mim-dp-alert-content">
+          <AlertDialog.Title>Date picker alert</AlertDialog.Title>
+          <ModalDatePicker prefix="mim-dp-alert" />
+          <AlertDialog.Cancel>Cancel</AlertDialog.Cancel>
+        </AlertDialog.Content>
+      </AlertDialog.Root>
 
       <AlertDialog.Root>
         <AlertDialog.Trigger data-testid="mim-compact-alert-trigger">Open compact alert</AlertDialog.Trigger>

@@ -302,6 +302,28 @@ test('captures the Phase 6 grid and state sweep', async ({ page }, testInfo) => 
     }
     for (const state of component.extraStates) {
       await openProbe(page, component.key, 'trading-dark', 'compact', state)
+      if (component.key === 'date-picker' && state === 'focus-visible') {
+        const segment = page.locator('[data-testid="p7-date-picker"] [role="spinbutton"]').first()
+        await page.mouse.click(1, 1)
+        for (let index = 0; index < 80; index += 1) {
+          await page.keyboard.press('Tab')
+          if (await segment.evaluate((element) => element === document.activeElement)) break
+        }
+        expect(await segment.evaluate((element) => element.matches(':focus-visible'))).toBe(true)
+      }
+      if (component.key === 'date-picker' && state === 'invalid') {
+        const field = page.locator('[data-testid="p7-date-picker"] .xui-date-picker-field')
+        const colors = await field.evaluate((element) => {
+          const scope = element.closest('[data-xui-theme]')
+          const probe = document.createElement('div')
+          probe.style.borderColor = 'var(--xui-danger)'
+          ;(scope ?? document.body).appendChild(probe)
+          const danger = getComputedStyle(probe).borderColor
+          probe.remove()
+          return { actual: getComputedStyle(element).borderColor, danger }
+        })
+        expect(colors.actual).toBe(colors.danger)
+      }
       if (component.key === 'calendar' && state === 'focus-visible') {
         const target = page.locator('[data-testid="p7-calendar"] [role="gridcell"][tabindex="0"]')
         await page.mouse.click(1, 1)
@@ -471,6 +493,7 @@ test('captures the Phase 6 state matrix', async ({ page }, testInfo) => {
 })
 
 const PHASE7_COMPONENTS = [
+  { key: 'date-picker', densityApplies: true, extraStates: ['open', 'empty', 'invalid', 'focus-visible', 'disabled'] },
   { key: 'calendar', densityApplies: true, extraStates: ['today', 'focus-visible', 'disabled', 'minmax'] },
   { key: 'locale', densityApplies: true, extraStates: [] as string[] },
   { key: 'alert', densityApplies: false, extraStates: ['info'] },
@@ -565,6 +588,28 @@ test('captures the Phase 7 grid and state sweep', async ({ page }, testInfo) => 
     }
     for (const state of component.extraStates) {
       await openProbe(page, component.key, 'trading-dark', 'compact', state)
+      if (component.key === 'date-picker' && state === 'focus-visible') {
+        const segment = page.locator('[data-testid="p7-date-picker"] [role="spinbutton"]').first()
+        await page.mouse.click(1, 1)
+        for (let index = 0; index < 80; index += 1) {
+          await page.keyboard.press('Tab')
+          if (await segment.evaluate((element) => element === document.activeElement)) break
+        }
+        expect(await segment.evaluate((element) => element.matches(':focus-visible'))).toBe(true)
+      }
+      if (component.key === 'date-picker' && state === 'invalid') {
+        const field = page.locator('[data-testid="p7-date-picker"] .xui-date-picker-field')
+        const colors = await field.evaluate((element) => {
+          const scope = element.closest('[data-xui-theme]')
+          const probe = document.createElement('div')
+          probe.style.borderColor = 'var(--xui-danger)'
+          ;(scope ?? document.body).appendChild(probe)
+          const danger = getComputedStyle(probe).borderColor
+          probe.remove()
+          return { actual: getComputedStyle(element).borderColor, danger }
+        })
+        expect(colors.actual).toBe(colors.danger)
+      }
       if (component.key === 'calendar' && state === 'focus-visible') {
         const target = page.locator('[data-testid="p7-calendar"] [role="gridcell"][tabindex="0"]')
         await page.mouse.click(1, 1)
@@ -578,7 +623,9 @@ test('captures the Phase 7 grid and state sweep', async ({ page }, testInfo) => 
         page,
         testInfo,
         `${component.key}--trading-dark--compact--${state}`,
-        phase7Target(page, component, state),
+        component.key === 'date-picker' && state === 'open'
+          ? undefined
+          : phase7Target(page, component, state),
       )
     }
   }

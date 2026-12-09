@@ -1,6 +1,6 @@
 'use client'
 
-import { EngineLocalTimeZone, type EngineCalendarDate } from '../engine/adapter.js'
+import type { EngineCalendarDate } from '../engine/adapter.js'
 import { formatEngineDate } from '../date/civil.js'
 import type { XuiDate } from '../../shared/date-types.js'
 import { useCalendarContext } from './context.js'

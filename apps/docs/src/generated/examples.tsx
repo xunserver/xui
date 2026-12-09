@@ -15,66 +15,67 @@ import Example12 from '@xui/docs-examples/checkbox/basic'
 import Example13 from '@xui/docs-examples/checkbox/states'
 import Example14 from '@xui/docs-examples/combobox/basic'
 import Example15 from '@xui/docs-examples/combobox/controlled'
-import Example16 from '@xui/docs-examples/field/basic'
-import Example17 from '@xui/docs-examples/field/validation'
-import Example18 from '@xui/docs-examples/input/basic'
-import Example19 from '@xui/docs-examples/input/states'
-import Example20 from '@xui/docs-examples/input-group/basic'
-import Example21 from '@xui/docs-examples/native-select/basic'
-import Example22 from '@xui/docs-examples/native-select/states'
-import Example23 from '@xui/docs-examples/number-field/basic'
-import Example24 from '@xui/docs-examples/number-field/states'
-import Example25 from '@xui/docs-examples/radio-group/basic'
-import Example26 from '@xui/docs-examples/radio-group/states'
-import Example27 from '@xui/docs-examples/select/basic'
-import Example28 from '@xui/docs-examples/select/controlled'
-import Example29 from '@xui/docs-examples/switch/basic'
-import Example30 from '@xui/docs-examples/switch/states'
-import Example31 from '@xui/docs-examples/textarea/basic'
-import Example32 from '@xui/docs-examples/textarea/states'
-import Example33 from '@xui/docs-examples/alert-dialog/basic'
-import Example34 from '@xui/docs-examples/context-menu/basic'
-import Example35 from '@xui/docs-examples/dialog/basic'
-import Example36 from '@xui/docs-examples/dialog/controlled'
-import Example37 from '@xui/docs-examples/drawer/basic'
-import Example38 from '@xui/docs-examples/drawer/form-combobox'
-import Example39 from '@xui/docs-examples/dropdown-menu/basic'
-import Example40 from '@xui/docs-examples/popover/basic'
-import Example41 from '@xui/docs-examples/popover/controlled'
-import Example42 from '@xui/docs-examples/tooltip/basic'
-import Example43 from '@xui/docs-examples/accordion/basic'
-import Example44 from '@xui/docs-examples/accordion/multiple'
-import Example45 from '@xui/docs-examples/breadcrumb/basic'
-import Example46 from '@xui/docs-examples/collapsible/basic'
-import Example47 from '@xui/docs-examples/pagination/basic'
-import Example48 from '@xui/docs-examples/tabs/basic'
-import Example49 from '@xui/docs-examples/tabs/manual'
-import Example50 from '@xui/docs-examples/alert/basic'
-import Example51 from '@xui/docs-examples/alert/tones'
-import Example52 from '@xui/docs-examples/empty-state/basic'
-import Example53 from '@xui/docs-examples/progress/basic'
-import Example54 from '@xui/docs-examples/skeleton/basic'
-import Example55 from '@xui/docs-examples/spinner/basic'
-import Example56 from '@xui/docs-examples/toast/basic'
-import Example57 from '@xui/docs-examples/avatar/basic'
-import Example58 from '@xui/docs-examples/badge/basic'
-import Example59 from '@xui/docs-examples/card/basic'
-import Example60 from '@xui/docs-examples/description-list/basic'
-import Example61 from '@xui/docs-examples/kbd/basic'
-import Example62 from '@xui/docs-examples/separator/basic'
-import Example63 from '@xui/docs-examples/panel/basic'
-import Example64 from '@xui/docs-examples/resizable/basic'
-import Example65 from '@xui/docs-examples/resizable/nested'
-import Example66 from '@xui/docs-examples/toolbar/basic'
-import Example67 from '@xui/docs-examples/toolbar/states'
-import Example68 from '@xui/docs-examples/table/basic'
-import Example69 from '@xui/docs-examples/locale/basic'
-import Example70 from '@xui/docs-examples/visually-hidden/basic'
-import Example71 from '@xui/docs-examples/data-grid/basic'
-import Example72 from '@xui/docs-examples/data-grid/columns'
-import Example73 from '@xui/docs-examples/data-grid/controlled'
-import Example74 from '@xui/docs-examples/data-grid/realtime'
-import Example75 from '@xui/docs-examples/data-grid/manual-sorting'
+import Example16 from '@xui/docs-examples/date-picker/basic'
+import Example17 from '@xui/docs-examples/field/basic'
+import Example18 from '@xui/docs-examples/field/validation'
+import Example19 from '@xui/docs-examples/input/basic'
+import Example20 from '@xui/docs-examples/input/states'
+import Example21 from '@xui/docs-examples/input-group/basic'
+import Example22 from '@xui/docs-examples/native-select/basic'
+import Example23 from '@xui/docs-examples/native-select/states'
+import Example24 from '@xui/docs-examples/number-field/basic'
+import Example25 from '@xui/docs-examples/number-field/states'
+import Example26 from '@xui/docs-examples/radio-group/basic'
+import Example27 from '@xui/docs-examples/radio-group/states'
+import Example28 from '@xui/docs-examples/select/basic'
+import Example29 from '@xui/docs-examples/select/controlled'
+import Example30 from '@xui/docs-examples/switch/basic'
+import Example31 from '@xui/docs-examples/switch/states'
+import Example32 from '@xui/docs-examples/textarea/basic'
+import Example33 from '@xui/docs-examples/textarea/states'
+import Example34 from '@xui/docs-examples/alert-dialog/basic'
+import Example35 from '@xui/docs-examples/context-menu/basic'
+import Example36 from '@xui/docs-examples/dialog/basic'
+import Example37 from '@xui/docs-examples/dialog/controlled'
+import Example38 from '@xui/docs-examples/drawer/basic'
+import Example39 from '@xui/docs-examples/drawer/form-combobox'
+import Example40 from '@xui/docs-examples/dropdown-menu/basic'
+import Example41 from '@xui/docs-examples/popover/basic'
+import Example42 from '@xui/docs-examples/popover/controlled'
+import Example43 from '@xui/docs-examples/tooltip/basic'
+import Example44 from '@xui/docs-examples/accordion/basic'
+import Example45 from '@xui/docs-examples/accordion/multiple'
+import Example46 from '@xui/docs-examples/breadcrumb/basic'
+import Example47 from '@xui/docs-examples/collapsible/basic'
+import Example48 from '@xui/docs-examples/pagination/basic'
+import Example49 from '@xui/docs-examples/tabs/basic'
+import Example50 from '@xui/docs-examples/tabs/manual'
+import Example51 from '@xui/docs-examples/alert/basic'
+import Example52 from '@xui/docs-examples/alert/tones'
+import Example53 from '@xui/docs-examples/empty-state/basic'
+import Example54 from '@xui/docs-examples/progress/basic'
+import Example55 from '@xui/docs-examples/skeleton/basic'
+import Example56 from '@xui/docs-examples/spinner/basic'
+import Example57 from '@xui/docs-examples/toast/basic'
+import Example58 from '@xui/docs-examples/avatar/basic'
+import Example59 from '@xui/docs-examples/badge/basic'
+import Example60 from '@xui/docs-examples/card/basic'
+import Example61 from '@xui/docs-examples/description-list/basic'
+import Example62 from '@xui/docs-examples/kbd/basic'
+import Example63 from '@xui/docs-examples/separator/basic'
+import Example64 from '@xui/docs-examples/panel/basic'
+import Example65 from '@xui/docs-examples/resizable/basic'
+import Example66 from '@xui/docs-examples/resizable/nested'
+import Example67 from '@xui/docs-examples/toolbar/basic'
+import Example68 from '@xui/docs-examples/toolbar/states'
+import Example69 from '@xui/docs-examples/table/basic'
+import Example70 from '@xui/docs-examples/locale/basic'
+import Example71 from '@xui/docs-examples/visually-hidden/basic'
+import Example72 from '@xui/docs-examples/data-grid/basic'
+import Example73 from '@xui/docs-examples/data-grid/columns'
+import Example74 from '@xui/docs-examples/data-grid/controlled'
+import Example75 from '@xui/docs-examples/data-grid/realtime'
+import Example76 from '@xui/docs-examples/data-grid/manual-sorting'
 
 export const examples: Readonly<Record<string, ComponentType>> = {
   'button/basic': Example1,
@@ -92,66 +93,67 @@ export const examples: Readonly<Record<string, ComponentType>> = {
   'checkbox/states': Example13,
   'combobox/basic': Example14,
   'combobox/controlled': Example15,
-  'field/basic': Example16,
-  'field/validation': Example17,
-  'input/basic': Example18,
-  'input/states': Example19,
-  'input-group/basic': Example20,
-  'native-select/basic': Example21,
-  'native-select/states': Example22,
-  'number-field/basic': Example23,
-  'number-field/states': Example24,
-  'radio-group/basic': Example25,
-  'radio-group/states': Example26,
-  'select/basic': Example27,
-  'select/controlled': Example28,
-  'switch/basic': Example29,
-  'switch/states': Example30,
-  'textarea/basic': Example31,
-  'textarea/states': Example32,
-  'alert-dialog/basic': Example33,
-  'context-menu/basic': Example34,
-  'dialog/basic': Example35,
-  'dialog/controlled': Example36,
-  'drawer/basic': Example37,
-  'drawer/form-combobox': Example38,
-  'dropdown-menu/basic': Example39,
-  'popover/basic': Example40,
-  'popover/controlled': Example41,
-  'tooltip/basic': Example42,
-  'accordion/basic': Example43,
-  'accordion/multiple': Example44,
-  'breadcrumb/basic': Example45,
-  'collapsible/basic': Example46,
-  'pagination/basic': Example47,
-  'tabs/basic': Example48,
-  'tabs/manual': Example49,
-  'alert/basic': Example50,
-  'alert/tones': Example51,
-  'empty-state/basic': Example52,
-  'progress/basic': Example53,
-  'skeleton/basic': Example54,
-  'spinner/basic': Example55,
-  'toast/basic': Example56,
-  'avatar/basic': Example57,
-  'badge/basic': Example58,
-  'card/basic': Example59,
-  'description-list/basic': Example60,
-  'kbd/basic': Example61,
-  'separator/basic': Example62,
-  'panel/basic': Example63,
-  'resizable/basic': Example64,
-  'resizable/nested': Example65,
-  'toolbar/basic': Example66,
-  'toolbar/states': Example67,
-  'table/basic': Example68,
-  'locale/basic': Example69,
-  'visually-hidden/basic': Example70,
-  'data-grid/basic': Example71,
-  'data-grid/columns': Example72,
-  'data-grid/controlled': Example73,
-  'data-grid/realtime': Example74,
-  'data-grid/manual-sorting': Example75,
+  'date-picker/basic': Example16,
+  'field/basic': Example17,
+  'field/validation': Example18,
+  'input/basic': Example19,
+  'input/states': Example20,
+  'input-group/basic': Example21,
+  'native-select/basic': Example22,
+  'native-select/states': Example23,
+  'number-field/basic': Example24,
+  'number-field/states': Example25,
+  'radio-group/basic': Example26,
+  'radio-group/states': Example27,
+  'select/basic': Example28,
+  'select/controlled': Example29,
+  'switch/basic': Example30,
+  'switch/states': Example31,
+  'textarea/basic': Example32,
+  'textarea/states': Example33,
+  'alert-dialog/basic': Example34,
+  'context-menu/basic': Example35,
+  'dialog/basic': Example36,
+  'dialog/controlled': Example37,
+  'drawer/basic': Example38,
+  'drawer/form-combobox': Example39,
+  'dropdown-menu/basic': Example40,
+  'popover/basic': Example41,
+  'popover/controlled': Example42,
+  'tooltip/basic': Example43,
+  'accordion/basic': Example44,
+  'accordion/multiple': Example45,
+  'breadcrumb/basic': Example46,
+  'collapsible/basic': Example47,
+  'pagination/basic': Example48,
+  'tabs/basic': Example49,
+  'tabs/manual': Example50,
+  'alert/basic': Example51,
+  'alert/tones': Example52,
+  'empty-state/basic': Example53,
+  'progress/basic': Example54,
+  'skeleton/basic': Example55,
+  'spinner/basic': Example56,
+  'toast/basic': Example57,
+  'avatar/basic': Example58,
+  'badge/basic': Example59,
+  'card/basic': Example60,
+  'description-list/basic': Example61,
+  'kbd/basic': Example62,
+  'separator/basic': Example63,
+  'panel/basic': Example64,
+  'resizable/basic': Example65,
+  'resizable/nested': Example66,
+  'toolbar/basic': Example67,
+  'toolbar/states': Example68,
+  'table/basic': Example69,
+  'locale/basic': Example70,
+  'visually-hidden/basic': Example71,
+  'data-grid/basic': Example72,
+  'data-grid/columns': Example73,
+  'data-grid/controlled': Example74,
+  'data-grid/realtime': Example75,
+  'data-grid/manual-sorting': Example76,
 }
 
 export function getExample(slug: string, id: string): ComponentType | undefined {
