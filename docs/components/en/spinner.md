@@ -1,0 +1,86 @@
+---
+name: Spinner
+slug: spinner
+category: feedback
+package: "@xui/react"
+importPath: "@xui/react/spinner"
+stability: stable
+since: 1.0.0-rc.0
+summary: Compact loading indicator with an accessible label.
+parts:
+  - name: Spinner
+    props: SpinnerProps
+    element: span
+examples:
+  - id: basic
+    title: Basic usage
+    description: Show a compact loading indicator with an accessible label.
+propDefaults:
+  size: md
+a11y:
+  keyboard:
+    - keys: Not focusable
+      description: The spinner itself is not in the tab order.
+  notes:
+    - Spinner announces status through label; do not leave it as the only unlabeled loading signal.
+theming:
+  classes:
+    - .xui-spinner
+    - .xui-spinner-indicator
+  dataAttributes:
+    - data-size
+  cssVariables:
+    - --spinner-fg
+related:
+  - alert
+  - toast
+  - progress
+  - skeleton
+whenToUse:
+  - Use when work is loading but no specific progress is available.
+  - Use for a compact loading indicator with an accessible label.
+  - Use Spinner for activity and Skeleton for structure.
+notes:
+  - Spinner is not focusable; do not treat it as a button or cancel action.
+  - Always provide label so screen readers know what is loading.
+  - Use Progress when the completion ratio is known.
+  - Avoid many simultaneous spinners; express one overall loading state.
+keywords:
+  - spinner
+  - loading
+  - busy
+---
+
+## Overview
+
+Spinner marks a short wait. It is decorative motion plus a status label, not a progress value.
+
+## Usage
+
+```tsx
+import { Spinner } from '@xui/react'
+
+<Spinner label="Loading positions" />
+```
+
+Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/spinner`. Only components that own browser state need a client boundary.
+
+## Props
+
+<!-- generated:props -->
+
+## Accessibility
+
+Keyboard and assistive-technology notes are generated from this fragment's frontmatter and rendered on the component page.
+
+## Theming
+
+Classes, data attributes, and CSS variables are generated from the frontmatter and verified against the built stylesheet.
+
+## Examples
+
+<!-- generated:examples -->
+
+## Related
+
+Related components are listed on the component page.
