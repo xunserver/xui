@@ -29,6 +29,10 @@ async function openTheme(page: Page, path: string, theme: (typeof THEMES)[number
 }
 
 function parseColor(value: string): Rgba {
+  const srgb = /^color\(srgb ([\d.]+) ([\d.]+) ([\d.]+)\)$/.exec(value)
+  if (srgb !== null) {
+    return [Number(srgb[1]) * 255, Number(srgb[2]) * 255, Number(srgb[3]) * 255, 1]
+  }
   const match = /rgba?\(([^)]+)\)/.exec(value)
   if (match === null) return [0, 0, 0, 0]
   const parts = (match[1] ?? '').split(',').map((part) => Number(part.trim()))
@@ -138,6 +142,11 @@ for (const theme of THEMES) {
     const email = demo.getByRole('textbox')
     const save = demo.getByRole('button', { name: '保存更改' })
     expect(await readContrast(save), `${theme} primary button`).toBeGreaterThanOrEqual(4.5)
+    await save.hover()
+    await save.evaluate(async (element) => {
+      await Promise.all(element.getAnimations().map((animation) => animation.finished))
+    })
+    expect(await readContrast(save), `${theme} hovered primary button`).toBeGreaterThanOrEqual(4.5)
     await email.press('Enter')
     const error = demo.locator('.xui-field-error')
     await expect(error).toBeVisible()

@@ -636,7 +636,7 @@ thead th {
 
 .docs-button-link:hover {
   color: var(--xui-primary-foreground);
-  background: color-mix(in srgb, var(--xui-primary) 88%, black);
+  background: color-mix(in srgb, var(--xui-primary) 88%, var(--xui-background));
 }
 
 .docs-button-link-secondary {

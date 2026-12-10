@@ -103,7 +103,7 @@
 
   .xui-button[data-variant='primary']:hover:not([data-disabled], [data-loading]),
   .xui-button[data-variant='danger']:hover:not([data-disabled], [data-loading]) {
-    background-color: color-mix(in srgb, var(--button-bg) 88%, black);
+    background-color: color-mix(in srgb, var(--button-bg) 88%, var(--xui-background));
   }
 
   .xui-button[data-variant='secondary']:hover:not([data-disabled], [data-loading]),
