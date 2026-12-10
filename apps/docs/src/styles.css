@@ -766,6 +766,12 @@ thead th {
     padding: var(--xui-space-4) var(--xui-space-4) 48px;
   }
 
+  .docs-props,
+  .docs-component-page .docs-chips,
+  .docs-component-page #accessibility {
+    overflow-wrap: anywhere;
+  }
+
   .docs-header {
     padding: 0 var(--xui-space-4);
   }

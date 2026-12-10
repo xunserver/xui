@@ -41,6 +41,15 @@ test.describe('docs site', () => {
     await expect(page.getByTestId('docs-toc').getByRole('link', { name: 'When to use' })).toBeVisible()
   })
 
+  test('English Field keeps its API table and source within a phone viewport', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto('/en/components/field/')
+    const example = page.getByTestId('docs-example-field-basic')
+    await example.locator('summary').press('Enter')
+    await expect(example.locator('pre')).toBeVisible()
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
+  })
+
   test('serves every Chinese route as a real document', async ({ page }) => {
     await page.goto('/')
     await expect(page.getByRole('heading', { level: 1 })).toContainText('会描述自己的组件库')
