@@ -2,6 +2,45 @@ import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 
 test.describe('docs site', () => {
+  for (const { path, email, save, saved, error } of [
+    { path: '/', email: '电子邮箱', save: '保存更改', saved: '已在此示例中保存。', error: '请输入有效的电子邮箱。' },
+    { path: '/en/', email: 'Email address', save: 'Save changes', saved: 'Saved in this demo.', error: 'Enter a valid email address.' },
+  ]) {
+    test(`home form validates and saves at phone width (${path})`, async ({ page }) => {
+      await page.setViewportSize({ width: 390, height: 844 })
+      await page.goto(path)
+      await expect(page.getByTestId('docs-language-toggle')).toBeVisible()
+      await expect(page.getByTestId('docs-nav-search')).toBeHidden()
+      await page.getByTestId('docs-mobile-nav').press('Space')
+      await expect(page.getByTestId('docs-nav-search')).toBeVisible()
+      await page.getByTestId('docs-mobile-nav').press('Space')
+
+      const input = page.getByRole('textbox', { name: email })
+      const submit = page.getByRole('button', { name: save })
+      await input.fill('invalid')
+      await input.press('Enter')
+      await expect(input).toHaveAttribute('aria-invalid', 'true')
+      await expect(input).toHaveAccessibleDescription(new RegExp(error.replace('.', '\\.')))
+      await input.fill('dev@example.com')
+      await input.press('Enter')
+      await expect(page.locator('main').getByRole('status')).toHaveText(saved)
+      await expect(input).not.toHaveAttribute('aria-invalid', 'true')
+      await input.press('Tab')
+      await expect(submit).toBeFocused()
+      await expect(submit).toHaveCSS('outline-style', 'solid')
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
+    })
+  }
+
+  test('component detail starts with a working example and keeps related navigation', async ({ page }) => {
+    await page.goto('/en/components/field/')
+    await expect(page.locator('.docs-component-page > section').first()).toHaveAttribute('id', 'examples')
+    const example = page.getByTestId('docs-example-field-validation')
+    await example.getByRole('button', { name: 'Save' }).click()
+    await expect(example.getByRole('textbox', { name: 'Email' })).toHaveAttribute('aria-invalid', 'true')
+    await expect(page.getByTestId('docs-toc').getByRole('link', { name: 'When to use' })).toBeVisible()
+  })
+
   test('serves every Chinese route as a real document', async ({ page }) => {
     await page.goto('/')
     await expect(page.getByRole('heading', { level: 1 })).toContainText('会描述自己的组件库')

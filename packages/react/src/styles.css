@@ -41,7 +41,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: var(--xui-space-1);
+    gap: var(--xui-space-2);
     height: var(--xui-control-height-md);
     padding-inline: var(--xui-space-3);
     border: 1px solid var(--button-border);
@@ -50,7 +50,7 @@
     color: var(--button-fg);
     font-family: var(--xui-font-sans);
     font-size: var(--xui-font-size-md);
-    font-weight: 500;
+    font-weight: 600;
     line-height: var(--xui-line-height-tight);
     white-space: nowrap;
     cursor: pointer;
@@ -101,14 +101,18 @@
     --button-border: var(--xui-danger);
   }
 
-  .xui-button[data-variant='primary']:hover:not([data-disabled]),
-  .xui-button[data-variant='secondary']:hover:not([data-disabled]),
-  .xui-button[data-variant='danger']:hover:not([data-disabled]) {
-    background-color: color-mix(in srgb, var(--button-bg) 88%, var(--xui-foreground));
+  .xui-button[data-variant='primary']:hover:not([data-disabled], [data-loading]),
+  .xui-button[data-variant='danger']:hover:not([data-disabled], [data-loading]) {
+    background-color: color-mix(in srgb, var(--button-bg) 88%, black);
   }
 
-  .xui-button[data-variant='outline']:hover:not([data-disabled]),
-  .xui-button[data-variant='ghost']:hover:not([data-disabled]) {
+  .xui-button[data-variant='secondary']:hover:not([data-disabled], [data-loading]),
+  .xui-button[data-variant='outline']:hover:not([data-disabled], [data-loading]) {
+    border-color: var(--xui-border-strong);
+    background-color: var(--xui-muted);
+  }
+
+  .xui-button[data-variant='ghost']:hover:not([data-disabled], [data-loading]) {
     background-color: var(--xui-muted);
   }
 
@@ -390,12 +394,13 @@
   }
 
   .xui-input {
-    --input-bg: var(--xui-surface-sunken);
+    --input-bg: var(--xui-surface);
     --input-fg: var(--xui-foreground);
     --input-border: var(--xui-border);
 
     height: var(--xui-control-height-md);
-    padding-inline: var(--xui-space-2);
+    min-width: 0;
+    padding-inline: var(--xui-space-3);
     border: 1px solid var(--input-border);
     border-radius: var(--xui-radius-control);
     background-color: var(--input-bg);
@@ -404,14 +409,21 @@
     font-size: var(--xui-font-size-md);
   }
 
+  .xui-input:hover:not([data-invalid], [data-disabled]) {
+    border-color: var(--xui-border-strong);
+  }
+
+  .xui-input[readonly] {
+    background-color: var(--xui-surface-sunken);
+  }
+
   .xui-input::placeholder {
     color: var(--xui-muted-foreground);
   }
 
   .xui-input:focus-visible {
-    border-color: var(--xui-focus-ring);
     outline: 2px solid var(--xui-focus-ring);
-    outline-offset: 1px;
+    outline-offset: 2px;
   }
 
   .xui-input[data-invalid] {
@@ -940,7 +952,7 @@
     color: var(--xui-foreground);
     font-family: var(--xui-font-sans);
     font-size: var(--xui-font-size-md);
-    font-weight: 500;
+    font-weight: 600;
   }
 
   .xui-field-description {
@@ -953,6 +965,7 @@
     color: var(--xui-danger);
     font-family: var(--xui-font-sans);
     font-size: var(--xui-font-size-sm);
+    font-weight: 600;
   }
 
   .xui-field[data-disabled] .xui-field-label {

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceHash": "sha256:5d66fdf57e056bc45f5eaa3f6b38d9ad958a102c4be9f8e90412b8450a917b9a",
+  "sourceHash": "sha256:1879ef80a75eaa336040131865d5cfa004b23f59ee1d0d4cf370b8449722780b",
   "generatedBy": "scripts/docs/build.mjs",
   "releaseStage": "pre-1.0",
   "defaultLocale": "zh-CN",
@@ -4148,7 +4148,7 @@
           "descriptionZh": "用 invalid 与 Field.Error 展示错误，并在 noValidate 表单中提交。",
           "path": "docs/components/examples/field/validation.tsx",
           "publishedPath": "docs/examples/field/validation.tsx",
-          "source": "import { useState, type FormEvent } from 'react'\nimport { Field, Input } from '@xui/react'\n\nexport default function FieldValidation() {\n  const [email, setEmail] = useState('not-an-email')\n  const [invalid, setInvalid] = useState(false)\n  const [submitted, setSubmitted] = useState(false)\n\n  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {\n    event.preventDefault()\n    const valid = /^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(email)\n    setInvalid(!valid)\n    setSubmitted(valid)\n  }\n\n  return (\n    <div data-testid=\"example-field-validation\">\n      <form noValidate onSubmit={handleSubmit}>\n        <Field.Root invalid={invalid} hasError>\n          <Field.Label>Email</Field.Label>\n          <Input\n            type=\"email\"\n            name=\"email\"\n            value={email}\n            onChange={(event) => setEmail(event.target.value)}\n            required\n          />\n          <Field.Description>Used for confirmations.</Field.Description>\n          <Field.Error>Enter a valid email address.</Field.Error>\n        </Field.Root>\n        <button type=\"submit\">Save</button>\n        {submitted ? <p role=\"status\">Saved.</p> : null}\n      </form>\n    </div>\n  )\n}\n"
+          "source": "import { useState, type FormEvent } from 'react'\nimport { Button, Field, Input } from '@xui/react'\n\nexport default function FieldValidation() {\n  const [email, setEmail] = useState('not-an-email')\n  const [invalid, setInvalid] = useState(false)\n  const [submitted, setSubmitted] = useState(false)\n\n  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {\n    event.preventDefault()\n    const valid = /^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(email)\n    setInvalid(!valid)\n    setSubmitted(valid)\n  }\n\n  return (\n    <div data-testid=\"example-field-validation\">\n      <form noValidate onSubmit={handleSubmit} style={{ display: 'grid', gap: 'var(--xui-space-3)', justifyItems: 'start' }}>\n        <Field.Root invalid={invalid} hasError>\n          <Field.Label>Email</Field.Label>\n          <Input\n            type=\"email\"\n            name=\"email\"\n            value={email}\n            onChange={(event) => setEmail(event.target.value)}\n            required\n          />\n          <Field.Description>Used for confirmations.</Field.Description>\n          <Field.Error>Enter a valid email address.</Field.Error>\n        </Field.Root>\n        <Button type=\"submit\" variant=\"primary\">Save</Button>\n        {submitted ? <p role=\"status\">Saved.</p> : null}\n      </form>\n    </div>\n  )\n}\n"
         }
       ],
       "related": [

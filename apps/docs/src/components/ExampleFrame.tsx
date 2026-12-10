@@ -56,18 +56,6 @@ export function ExampleFrame({
         </ExampleProviders>
       </div>
       <div className="docs-example-source">
-        <div className="docs-example-toolbar">
-          <span>{strings.sourceCode}</span>
-          <button
-            type="button"
-            className="docs-copy-button"
-            onClick={copy}
-            disabled={source === null}
-            data-testid={`docs-copy-${slug}-${id}`}
-          >
-            {copied ? strings.copied : strings.copyCode}
-          </button>
-        </div>
         <details>
           <summary>{strings.sourceCode}</summary>
           <p className="docs-example-source-link">
@@ -77,6 +65,15 @@ export function ExampleFrame({
             <code>{source ?? strings.noExamples}</code>
           </pre>
         </details>
+        <button
+          type="button"
+          className="docs-copy-button"
+          onClick={copy}
+          disabled={source === null}
+          data-testid={`docs-copy-${slug}-${id}`}
+        >
+          {copied ? strings.copied : strings.copyCode}
+        </button>
       </div>
     </article>
   )

@@ -114,10 +114,9 @@ export function ComponentPage({ slug, lang }: { slug: string; lang: Lang }) {
     .map((relatedSlug) => getComponent(relatedSlug))
     .filter((relatedComponent): relatedComponent is DocComponent => relatedComponent !== undefined)
 
-  const toc: TocItem[] = []
+  const toc: TocItem[] = [{ id: 'examples', label: strings.codeExamples }]
   if (hasLocalizedContent && whenToUse.length > 0) toc.push({ id: 'when-to-use', label: strings.whenToUse })
   if (hasLocalizedContent && notes.length > 0) toc.push({ id: 'notes', label: strings.usageNotes })
-  toc.push({ id: 'examples', label: strings.codeExamples })
   toc.push({ id: 'api', label: strings.api })
   toc.push({ id: 'theming', label: strings.themeCustomization })
   toc.push({ id: 'accessibility', label: strings.accessibility })
@@ -126,27 +125,29 @@ export function ComponentPage({ slug, lang }: { slug: string; lang: Lang }) {
   return (
     <div className="docs-page-layout">
       <article className="docs-page docs-component-page">
-        <p className="docs-eyebrow">
-          {categoryLabel} · <code>{component.package}</code>
-        </p>
-        <div className="docs-title-row">
-          <h1>
-            {lang === 'zh' ? component.nameZh : component.name}
-            {lang === 'zh' ? <span className="docs-title-en">{component.name}</span> : null}
-          </h1>
-          <StatusBadge stability={component.stability} lang={lang} />
-        </div>
-        <p className="docs-lede">{localizedSummary(component, lang)}</p>
-        <p className="docs-imports">
-          {strings.importLabel}
-          {strings.labelSeparator}
-          {component.imports.map((specifier) => (
-            <code key={specifier}>{specifier}</code>
-          ))}
-          <span className="docs-since">
-            {strings.sinceLabel} {component.since}
-          </span>
-        </p>
+        <header className="docs-component-intro">
+          <p className="docs-eyebrow">
+            {categoryLabel} · <code>{component.package}</code>
+          </p>
+          <div className="docs-title-row">
+            <h1>
+              {lang === 'zh' ? component.nameZh : component.name}
+              {lang === 'zh' ? <span className="docs-title-en">{component.name}</span> : null}
+            </h1>
+            <StatusBadge stability={component.stability} lang={lang} />
+          </div>
+          <p className="docs-lede">{localizedSummary(component, lang)}</p>
+          <p className="docs-imports">
+            {strings.importLabel}
+            {strings.labelSeparator}
+            {component.imports.map((specifier) => (
+              <code key={specifier}>{specifier}</code>
+            ))}
+            <span className="docs-since">
+              {strings.sinceLabel} {component.since}
+            </span>
+          </p>
+        </header>
 
         {!hasLocalizedContent ? (
           <aside className="docs-content-notice" data-testid="docs-content-notice">
@@ -154,6 +155,24 @@ export function ComponentPage({ slug, lang }: { slug: string; lang: Lang }) {
             <a href={siteHref(componentPath(component, 'en'))}>{strings.viewEnglish}</a>
           </aside>
         ) : null}
+
+        <section className="docs-section" id="examples" data-testid="docs-examples-section">
+          <h2>{strings.codeExamples}</h2>
+          {component.examples.length === 0 ? (
+            <p className="docs-muted">{strings.noExamples}</p>
+          ) : (
+            component.examples.map((example) => (
+              <ExampleFrame
+                key={example.id}
+                slug={component.slug}
+                id={example.id}
+                title={localizedExampleTitle(example, lang)}
+                description={localizedExampleDescription(example, lang)}
+                lang={lang}
+              />
+            ))
+          )}
+        </section>
 
         {hasLocalizedContent && whenToUse.length > 0 ? (
           <section className="docs-section" id="when-to-use">
@@ -176,24 +195,6 @@ export function ComponentPage({ slug, lang }: { slug: string; lang: Lang }) {
             </ul>
           </section>
         ) : null}
-
-        <section className="docs-section" id="examples" data-testid="docs-examples-section">
-          <h2>{strings.codeExamples}</h2>
-          {component.examples.length === 0 ? (
-            <p className="docs-muted">{strings.noExamples}</p>
-          ) : (
-            component.examples.map((example) => (
-              <ExampleFrame
-                key={example.id}
-                slug={component.slug}
-                id={example.id}
-                title={localizedExampleTitle(example, lang)}
-                description={localizedExampleDescription(example, lang)}
-                lang={lang}
-              />
-            ))
-          )}
-        </section>
 
         <section className="docs-section" id="api" data-testid="docs-props-section">
           <h2>{strings.api}</h2>

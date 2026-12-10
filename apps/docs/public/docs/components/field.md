@@ -225,7 +225,7 @@ export default function FieldBasic() {
 
 ```tsx
 import { useState, type FormEvent } from 'react'
-import { Field, Input } from '@xui/react'
+import { Button, Field, Input } from '@xui/react'
 
 export default function FieldValidation() {
   const [email, setEmail] = useState('not-an-email')
@@ -241,7 +241,7 @@ export default function FieldValidation() {
 
   return (
     <div data-testid="example-field-validation">
-      <form noValidate onSubmit={handleSubmit}>
+      <form noValidate onSubmit={handleSubmit} style={{ display: 'grid', gap: 'var(--xui-space-3)', justifyItems: 'start' }}>
         <Field.Root invalid={invalid} hasError>
           <Field.Label>Email</Field.Label>
           <Input
@@ -254,7 +254,7 @@ export default function FieldValidation() {
           <Field.Description>Used for confirmations.</Field.Description>
           <Field.Error>Enter a valid email address.</Field.Error>
         </Field.Root>
-        <button type="submit">Save</button>
+        <Button type="submit" variant="primary">Save</Button>
         {submitted ? <p role="status">Saved.</p> : null}
       </form>
     </div>
