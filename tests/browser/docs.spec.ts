@@ -2,6 +2,48 @@ import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 
 test.describe('docs site', () => {
+  for (const lang of ['', '/en']) {
+    for (const theme of ['trading-dark', 'trading-light']) {
+      for (const width of [320, 390]) {
+        test(`Calendar and Toolbar fit in ${lang || '/'} at ${width}px (${theme})`, async ({ page }) => {
+          await page.setViewportSize({ width, height: 844 })
+          await page.addInitScript((value) => localStorage.setItem('xui-docs-theme', value), theme)
+          await page.goto(`${lang}/components/calendar/`)
+          await expect(page.locator('html')).toHaveAttribute('data-xui-theme', theme)
+          const calendar = page.getByTestId('docs-example-calendar-basic')
+          const panel = calendar.locator('.xui-calendar')
+          await expect(panel.getByRole('columnheader')).toHaveCount(7)
+          const calendarBounds = (await calendar.boundingBox())!
+          const panelBounds = (await panel.boundingBox())!
+          expect(panelBounds.x + panelBounds.width + 4).toBeLessThan(calendarBounds.x + calendarBounds.width)
+          const next = panel.locator('.xui-calendar-nav').last()
+          const title = panel.locator('.xui-calendar-title')
+          const initialMonth = await title.innerText()
+          await next.click()
+          await expect(title).not.toHaveText(initialMonth)
+          const nextMonth = await title.innerText()
+          await next.press('Enter')
+          await expect(title).not.toHaveText(nextMonth)
+          expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
+
+          await page.goto(`${lang}/components/toolbar/`)
+          const toolbar = page.getByTestId('docs-example-toolbar-states')
+          const link = toolbar.getByRole('link', { name: 'Components' })
+          await toolbar.getByRole('button', { name: 'Bold' }).press('End')
+          await expect(link).toBeFocused()
+          await expect(link).toHaveCSS('outline-style', 'solid')
+          const card = (await toolbar.boundingBox())!
+          const target = (await link.boundingBox())!
+          expect(target.x + target.width + 4).toBeLessThan(card.x + card.width)
+          await link.press('Enter')
+          await expect(page).toHaveURL(/#components$/)
+          await link.click()
+          expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
+        })
+      }
+    }
+  }
+
   for (const { path, email, save, saved, error } of [
     { path: '/', email: '电子邮箱', save: '保存更改', saved: '已在此示例中保存。', error: '请输入有效的电子邮箱。' },
     { path: '/en/', email: 'Email address', save: 'Save changes', saved: 'Saved in this demo.', error: 'Enter a valid email address.' },

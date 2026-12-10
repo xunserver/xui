@@ -1056,6 +1056,15 @@ thead th {
 }
 
 @media (max-width: 480px) {
+  .docs-example-render,
+  .docs-example-render .xui-calendar {
+    padding-inline: var(--xui-space-2);
+  }
+
+  .docs-example-render .xui-toolbar[data-orientation='horizontal'] {
+    flex-wrap: wrap;
+  }
+
   .docs-brand-sub {
     display: none;
   }
