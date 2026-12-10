@@ -92,6 +92,58 @@ test.describe('docs site', () => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
   })
 
+  for (const { lang, copied } of [{ lang: '', copied: '已复制' }, { lang: '/en', copied: 'Copied' }]) {
+    for (const width of [390, 1440]) {
+      test(`source controls follow reading order in ${lang || '/'} at ${width}px`, async ({ page, context }) => {
+        await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+        await page.setViewportSize({ width, height: 844 })
+        await page.goto(`${lang}/components/field/`)
+        const example = page.getByTestId('docs-example-field-basic')
+        const summary = example.locator('summary')
+        const copy = example.getByTestId('docs-copy-field-basic')
+        const file = example.locator('a[href$="/field/basic.tsx"]')
+        const code = example.locator('pre')
+
+        await expect(file).toBeHidden()
+        await summary.focus()
+        await page.keyboard.press('Tab')
+        await expect(copy).toBeFocused()
+        await page.keyboard.press('Shift+Tab')
+        await expect(summary).toBeFocused()
+
+        await page.keyboard.press('Enter')
+        await expect(file).toBeVisible()
+        await page.keyboard.press('Tab')
+        await expect(copy).toBeFocused()
+        await expect(copy).toHaveCSS('outline-style', 'solid')
+        await page.keyboard.press('Space')
+        await expect(copy).toHaveText(copied)
+        expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('function FieldBasic')
+
+        await page.keyboard.press('Tab')
+        await expect(file).toBeFocused()
+        await page.keyboard.press('Tab')
+        await expect(code).toBeFocused()
+        await expect(code).toHaveCSS('outline-style', 'solid')
+        if (width === 390) {
+          await page.keyboard.press('ArrowRight')
+          await expect.poll(() => code.evaluate((element) => element.scrollLeft)).toBeGreaterThan(0)
+        }
+        for (const control of [file, copy, summary]) {
+          await page.keyboard.press('Shift+Tab')
+          await expect(control).toBeFocused()
+        }
+        await page.keyboard.press('Space')
+        await expect(file).toBeHidden()
+        await page.keyboard.press('Tab')
+        await expect(copy).toBeFocused()
+        await page.evaluate(() => navigator.clipboard.writeText(''))
+        await page.keyboard.press('Enter')
+        await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toContain('function FieldBasic')
+      })
+    }
+  }
+
   test('serves every Chinese route as a real document', async ({ page }) => {
     await page.goto('/')
     await expect(page.getByRole('heading', { level: 1 })).toContainText('会描述自己的组件库')

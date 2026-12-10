@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import { ExampleProviders } from './ExampleProviders'
 import { exampleComponent, exampleSource } from '../docs'
 import { siteHref } from '../base'
@@ -22,6 +22,7 @@ export function ExampleFrame({
   const Example = exampleComponent(slug, id)
   const source = exampleSource(slug, id)
   const [copied, setCopied] = useState(false)
+  const sourceId = useId()
   const path = `/docs/examples/${slug}/${id}.tsx`
   const href = siteHref(path)
 
@@ -57,13 +58,7 @@ export function ExampleFrame({
       </div>
       <div className="docs-example-source">
         <details>
-          <summary>{strings.sourceCode}</summary>
-          <p className="docs-example-source-link">
-            <a href={href}>{path}</a>
-          </p>
-          <pre>
-            <code>{source ?? strings.noExamples}</code>
-          </pre>
+          <summary aria-controls={sourceId}>{strings.sourceCode}</summary>
         </details>
         <button
           type="button"
@@ -74,6 +69,14 @@ export function ExampleFrame({
         >
           {copied ? strings.copied : strings.copyCode}
         </button>
+        <div className="docs-example-source-panel" id={sourceId}>
+          <p className="docs-example-source-link">
+            <a href={href}>{path}</a>
+          </p>
+          <pre tabIndex={0}>
+            <code>{source ?? strings.noExamples}</code>
+          </pre>
+        </div>
       </div>
     </article>
   )

@@ -488,9 +488,20 @@ thead th {
 }
 
 .docs-example-source {
-  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0 var(--xui-space-2);
   border-top: 1px solid var(--docs-divider);
   padding: var(--xui-space-2) var(--xui-space-4);
+}
+
+.docs-example-source-panel {
+  grid-column: 1 / -1;
+}
+
+.docs-example-source details:not([open]) ~ .docs-example-source-panel {
+  display: none;
 }
 
 .docs-example-source summary {
@@ -1005,9 +1016,6 @@ thead th {
 }
 
 .docs-copy-button {
-  position: absolute;
-  top: var(--xui-space-2);
-  inset-inline-end: var(--xui-space-4);
   min-height: 28px;
   padding-inline: var(--xui-space-2);
   border: 1px solid var(--xui-border);
