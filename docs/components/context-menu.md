@@ -52,6 +52,9 @@ examples:
   - id: basic
     title: 基础用法
     description: 在目标区域右键打开菜单，并执行一条命令。
+  - id: selection
+    title: 多选与单选
+    description: 在同一菜单中展示复选项和单选项的勾选状态。
 propDefaults: {}
 a11y:
   keyboard:

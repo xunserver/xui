@@ -25,6 +25,9 @@ examples:
   - id: basic
     title: 基础用法
     description: 在没有结果时解释原因，并提供一个下一步操作。
+  - id: with-icon
+    title: 图标与多个操作
+    description: 用图标强化空状态，并提供清除筛选和新建两个操作。
 propDefaults: {}
 a11y:
   keyboard:

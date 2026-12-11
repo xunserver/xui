@@ -27,6 +27,9 @@ examples:
   - id: tones
     title: Tones
     description: Use tones to distinguish info, success, warning, danger, and neutral messages.
+  - id: error
+    title: Error with an action
+    description: Explain the cause in a danger alert and offer one clear next action.
 propDefaults:
   tone: neutral
 a11y:
@@ -44,6 +47,7 @@ theming:
   dataAttributes:
     - data-tone
   cssVariables:
+    - --alert-accent
     - --alert-bg
     - --alert-border
     - --alert-dialog-bg
@@ -172,6 +176,7 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 
 **CSS variables**
 
+- `--alert-accent`
 - `--alert-bg`
 - `--alert-border`
 - `--alert-dialog-bg`
@@ -221,6 +226,34 @@ export default function AlertTones() {
           <Alert.Description>The {tone} tone.</Alert.Description>
         </Alert.Root>
       ))}
+    </div>
+  )
+}
+```
+
+### Error with an action
+
+Explain the cause in a danger alert and offer one clear next action.
+
+Published source: [`docs/examples/alert/error.tsx`](../examples/alert/error.tsx).
+
+```tsx
+import { Alert, Button } from '@xui/react'
+
+export default function AlertError() {
+  return (
+    <div data-testid="example-alert-error">
+      <Alert.Root tone="danger">
+        <Alert.Title>Order rejected</Alert.Title>
+        <Alert.Description>
+          Buying power is 1,240 short for this order. Reduce the quantity or add funds.
+        </Alert.Description>
+        <Alert.Action>
+          <Button size="sm" variant="outline">
+            Review limits
+          </Button>
+        </Alert.Action>
+      </Alert.Root>
     </div>
   )
 }

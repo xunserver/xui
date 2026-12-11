@@ -24,6 +24,9 @@ examples:
   - id: basic
     title: Basic usage
     description: Show a short hint when the trigger is hovered or focused.
+  - id: sides
+    title: Four sides
+    description: Use side to place the hint above, right, below, or left of the trigger.
 propDefaults:
   side: top
   distance: "4"
@@ -180,6 +183,39 @@ export default function TooltipBasic() {
         <Tooltip.Trigger>Hover for help</Tooltip.Trigger>
         <Tooltip.Content>Shortcuts are listed in the help menu.</Tooltip.Content>
       </Tooltip.Root>
+    </div>
+  )
+}
+```
+
+### Four sides
+
+Use side to place the hint above, right, below, or left of the trigger.
+
+Published source: [`docs/examples/tooltip/sides.tsx`](../examples/tooltip/sides.tsx).
+
+```tsx
+import { Tooltip } from '@xui/react'
+
+const sides = [
+  { side: 'top', label: 'Top' },
+  { side: 'right', label: 'Right' },
+  { side: 'bottom', label: 'Bottom' },
+  { side: 'left', label: 'Left' },
+] as const
+
+export default function TooltipSides() {
+  return (
+    <div
+      data-testid="example-tooltip-sides"
+      style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}
+    >
+      {sides.map(({ side, label }) => (
+        <Tooltip.Root key={side}>
+          <Tooltip.Trigger>{label}</Tooltip.Trigger>
+          <Tooltip.Content side={side}>{`Tooltip on the ${side}`}</Tooltip.Content>
+        </Tooltip.Root>
+      ))}
     </div>
   )
 }

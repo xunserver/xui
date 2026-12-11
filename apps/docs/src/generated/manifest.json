@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceHash": "sha256:8befdd32f197a3cbd496d56f3e2fa86a405a8e94bfc5e31baf1ccec15ef6c9dc",
+  "sourceHash": "sha256:a917e5f06a7459d045b029b4eea607a1d69f9205bc69b7148054f98c483887a2",
   "generatedBy": "scripts/docs/build.mjs",
   "releaseStage": "pre-1.0",
   "defaultLocale": "zh-CN",
@@ -6988,6 +6988,16 @@
           "path": "docs/components/examples/alert-dialog/basic.tsx",
           "publishedPath": "docs/examples/alert-dialog/basic.tsx",
           "source": "import { AlertDialog } from '@xui/react'\n\nexport default function AlertDialogBasic() {\n  return (\n    <div data-testid=\"example-alert-dialog-basic\">\n      <AlertDialog.Root>\n        <AlertDialog.Trigger>Delete trade</AlertDialog.Trigger>\n        <AlertDialog.Content>\n          <AlertDialog.Header>\n            <AlertDialog.Title>Delete trade?</AlertDialog.Title>\n            <AlertDialog.Description>This cannot be undone.</AlertDialog.Description>\n          </AlertDialog.Header>\n          <AlertDialog.Body>Deleting removes the order from the blotter.</AlertDialog.Body>\n          <AlertDialog.Footer>\n            <AlertDialog.Cancel>Cancel</AlertDialog.Cancel>\n            <AlertDialog.Action>Delete</AlertDialog.Action>\n          </AlertDialog.Footer>\n        </AlertDialog.Content>\n      </AlertDialog.Root>\n    </div>\n  )\n}\n"
+        },
+        {
+          "id": "destructive",
+          "title": "Destructive action",
+          "titleZh": "危险操作",
+          "description": "Present an irreversible action with a danger button and spell out the consequences.",
+          "descriptionZh": "用危险按钮呈现不可逆操作，并说明后果。",
+          "path": "docs/components/examples/alert-dialog/destructive.tsx",
+          "publishedPath": "docs/examples/alert-dialog/destructive.tsx",
+          "source": "import { AlertDialog, Button } from '@xui/react'\n\nexport default function AlertDialogDestructive() {\n  return (\n    <div data-testid=\"example-alert-dialog-destructive\">\n      <AlertDialog.Root>\n        <AlertDialog.Trigger>Close account</AlertDialog.Trigger>\n        <AlertDialog.Content>\n          <AlertDialog.Header>\n            <AlertDialog.Title>Close this account?</AlertDialog.Title>\n            <AlertDialog.Description>\n              Open orders are cancelled and remaining positions are liquidated.\n            </AlertDialog.Description>\n          </AlertDialog.Header>\n          <AlertDialog.Body>\n            The account keeps read-only access to statements for 30 days.\n          </AlertDialog.Body>\n          <AlertDialog.Footer>\n            <AlertDialog.Cancel>Keep account</AlertDialog.Cancel>\n            <AlertDialog.Action render={<Button variant=\"danger\">Close account</Button>} />\n          </AlertDialog.Footer>\n        </AlertDialog.Content>\n      </AlertDialog.Root>\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -7930,6 +7940,16 @@
           "path": "docs/components/examples/context-menu/basic.tsx",
           "publishedPath": "docs/examples/context-menu/basic.tsx",
           "source": "import { ContextMenu } from '@xui/react'\n\nexport default function ContextMenuBasic() {\n  return (\n    <div data-testid=\"example-context-menu-basic\">\n      <ContextMenu.Root>\n        <ContextMenu.Trigger tabIndex={0}>Right-click this region</ContextMenu.Trigger>\n        <ContextMenu.Content>\n          <ContextMenu.Item typeaheadText=\"Copy\">Copy</ContextMenu.Item>\n          <ContextMenu.Item typeaheadText=\"Paste\" disabled>Paste</ContextMenu.Item>\n          <ContextMenu.Separator />\n          <ContextMenu.Sub>\n            <ContextMenu.SubTrigger typeaheadText=\"More\">More</ContextMenu.SubTrigger>\n            <ContextMenu.SubContent>\n              <ContextMenu.Item typeaheadText=\"Export\">Export</ContextMenu.Item>\n            </ContextMenu.SubContent>\n          </ContextMenu.Sub>\n        </ContextMenu.Content>\n      </ContextMenu.Root>\n    </div>\n  )\n}\n"
+        },
+        {
+          "id": "selection",
+          "title": "Checkbox and radio items",
+          "titleZh": "多选与单选",
+          "description": "Show checked state for checkbox and radio items in one menu.",
+          "descriptionZh": "在同一菜单中展示复选项和单选项的勾选状态。",
+          "path": "docs/components/examples/context-menu/selection.tsx",
+          "publishedPath": "docs/examples/context-menu/selection.tsx",
+          "source": "import { ContextMenu } from '@xui/react'\n\nexport default function ContextMenuSelection() {\n  return (\n    <div data-testid=\"example-context-menu-selection\">\n      <ContextMenu.Root>\n        <ContextMenu.Trigger tabIndex={0}>Right-click the order row</ContextMenu.Trigger>\n        <ContextMenu.Content>\n          <ContextMenu.Label>Columns</ContextMenu.Label>\n          <ContextMenu.CheckboxItem defaultChecked typeaheadText=\"Price\">\n            Price\n          </ContextMenu.CheckboxItem>\n          <ContextMenu.CheckboxItem typeaheadText=\"Volume\">Volume</ContextMenu.CheckboxItem>\n          <ContextMenu.Separator />\n          <ContextMenu.RadioGroup defaultValue=\"today\">\n            <ContextMenu.RadioItem value=\"today\" typeaheadText=\"Today\">\n              Today\n            </ContextMenu.RadioItem>\n            <ContextMenu.RadioItem value=\"week\" typeaheadText=\"This week\">\n              This week\n            </ContextMenu.RadioItem>\n          </ContextMenu.RadioGroup>\n        </ContextMenu.Content>\n      </ContextMenu.Root>\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -8438,6 +8458,16 @@
           "path": "docs/components/examples/dialog/controlled.tsx",
           "publishedPath": "docs/examples/dialog/controlled.tsx",
           "source": "import { useState } from 'react'\nimport { Dialog } from '@xui/react'\n\nexport default function DialogControlled() {\n  const [open, setOpen] = useState(false)\n\n  return (\n    <div data-testid=\"example-dialog-controlled\">\n      <Dialog.Root open={open} onOpenChange={setOpen}>\n        <Dialog.Trigger>Open controlled dialog</Dialog.Trigger>\n        <Dialog.Content>\n          <Dialog.Header>\n            <Dialog.Title>Controlled dialog</Dialog.Title>\n            <Dialog.Description>Escape calls onOpenChange(false).</Dialog.Description>\n          </Dialog.Header>\n          <Dialog.Body>The parent owns the open state.</Dialog.Body>\n          <Dialog.Footer>\n            <Dialog.Close>Close</Dialog.Close>\n          </Dialog.Footer>\n        </Dialog.Content>\n      </Dialog.Root>\n      <p role=\"status\">{open ? 'Dialog is open' : 'Dialog is closed'}</p>\n    </div>\n  )\n}\n"
+        },
+        {
+          "id": "scroll",
+          "title": "Long scrolling content",
+          "titleZh": "长内容滚动",
+          "description": "Scroll only the body when content exceeds the viewport and keep the title and footer visible.",
+          "descriptionZh": "正文超出视口时只滚动 Body，标题和底部操作保持可见。",
+          "path": "docs/components/examples/dialog/scroll.tsx",
+          "publishedPath": "docs/examples/dialog/scroll.tsx",
+          "source": "import { Dialog } from '@xui/react'\n\nconst events = [\n  'Submitted · 09:31:02',\n  'Accepted · 09:31:02',\n  'Partially filled · 09:31:08',\n  'Filled · 09:31:14',\n  'Settled · 16:00:00',\n  'Booked to ledger · 16:00:04',\n  'Fee applied · 16:00:04',\n  'Statement generated · 16:00:09',\n]\n\nexport default function DialogScroll() {\n  return (\n    <div data-testid=\"example-dialog-scroll\">\n      <Dialog.Root>\n        <Dialog.Trigger>View order history</Dialog.Trigger>\n        <Dialog.Content>\n          <Dialog.Header>\n            <Dialog.Title>Order history</Dialog.Title>\n            <Dialog.Description>Every state change for order #4812.</Dialog.Description>\n          </Dialog.Header>\n          <Dialog.Body>\n            <ol style={{ display: 'grid', gap: 8, margin: 0, paddingInlineStart: 20 }}>\n              {events.map((event) => (\n                <li key={event}>{event}</li>\n              ))}\n            </ol>\n          </Dialog.Body>\n          <Dialog.Footer>\n            <Dialog.Close>Close</Dialog.Close>\n          </Dialog.Footer>\n        </Dialog.Content>\n      </Dialog.Root>\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -8989,6 +9019,16 @@
           "path": "docs/components/examples/drawer/form-combobox.tsx",
           "publishedPath": "docs/examples/drawer/form-combobox.tsx",
           "source": "import { useState } from 'react'\nimport { Button, Combobox, Drawer, Field } from '@xui/react'\n\nexport default function DrawerFormCombobox() {\n  const [symbol, setSymbol] = useState('AAPL')\n  const [result, setResult] = useState('')\n  return (\n    <div data-testid=\"example-drawer-form-combobox\">\n    <Drawer.Root>\n      <Drawer.Trigger>New order</Drawer.Trigger>\n      <Drawer.Content>\n        <Drawer.Header>\n          <Drawer.Title>New order</Drawer.Title>\n        </Drawer.Header>\n        <Drawer.Body>\n          <form\n            noValidate\n            onSubmit={(event) => {\n              event.preventDefault()\n              setResult(symbol)\n            }}\n          >\n            <Field.Root required>\n              <Field.Label>Symbol</Field.Label>\n              <Combobox.Root value={symbol} onValueChange={setSymbol}>\n                <Combobox.Input aria-label=\"Symbol\" />\n                <Combobox.Content>\n                  <Combobox.Item value=\"AAPL\">AAPL</Combobox.Item>\n                  <Combobox.Item value=\"MSFT\">MSFT</Combobox.Item>\n                  <Combobox.Item value=\"NVDA\">NVDA</Combobox.Item>\n                </Combobox.Content>\n              </Combobox.Root>\n              <Field.Error>Choose a symbol.</Field.Error>\n            </Field.Root>\n            <Button type=\"submit\">Review order</Button>\n            <output data-testid=\"example-drawer-form-result\">{result}</output>\n          </form>\n        </Drawer.Body>\n      </Drawer.Content>\n    </Drawer.Root>\n    </div>\n  )\n}\n"
+        },
+        {
+          "id": "left",
+          "title": "Left drawer",
+          "titleZh": "左侧抽屉",
+          "description": "Use side to open from the other edge while keeping the flush layout.",
+          "descriptionZh": "使用 side 从容器的另一侧打开抽屉，并保留贴边布局。",
+          "path": "docs/components/examples/drawer/left.tsx",
+          "publishedPath": "docs/examples/drawer/left.tsx",
+          "source": "import { Drawer } from '@xui/react'\n\nexport default function DrawerLeft() {\n  return (\n    <div data-testid=\"example-drawer-left\">\n      <Drawer.Root>\n        <Drawer.Trigger>Open watchlist</Drawer.Trigger>\n        <Drawer.Content side=\"left\">\n          <Drawer.Header>\n            <Drawer.Title>Watchlist</Drawer.Title>\n            <Drawer.Description>Pinned symbols for this session.</Drawer.Description>\n          </Drawer.Header>\n          <Drawer.Body>\n            <ul style={{ display: 'grid', gap: 8, margin: 0, paddingInlineStart: 20 }}>\n              <li>AAPL · Apple</li>\n              <li>MSFT · Microsoft</li>\n              <li>NVDA · NVIDIA</li>\n            </ul>\n          </Drawer.Body>\n          <Drawer.Footer>\n            <Drawer.Close>Close</Drawer.Close>\n          </Drawer.Footer>\n        </Drawer.Content>\n      </Drawer.Root>\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -10033,6 +10073,16 @@
           "path": "docs/components/examples/dropdown-menu/basic.tsx",
           "publishedPath": "docs/examples/dropdown-menu/basic.tsx",
           "source": "import { DropdownMenu } from '@xui/react'\n\nexport default function DropdownMenuBasic() {\n  return (\n    <div data-testid=\"example-dropdown-menu-basic\">\n      <DropdownMenu.Root>\n        <DropdownMenu.Trigger>Actions</DropdownMenu.Trigger>\n        <DropdownMenu.Content>\n          <DropdownMenu.Label>Trade</DropdownMenu.Label>\n          <DropdownMenu.Item typeaheadText=\"Buy\">Buy</DropdownMenu.Item>\n          <DropdownMenu.Item typeaheadText=\"Sell\" disabled>Sell</DropdownMenu.Item>\n          <DropdownMenu.Separator />\n          <DropdownMenu.CheckboxItem defaultChecked typeaheadText=\"Auto\">\n            Auto refresh\n          </DropdownMenu.CheckboxItem>\n          <DropdownMenu.RadioGroup defaultValue=\"day\">\n            <DropdownMenu.RadioItem value=\"day\" typeaheadText=\"Day\">Day</DropdownMenu.RadioItem>\n            <DropdownMenu.RadioItem value=\"week\" typeaheadText=\"Week\">Week</DropdownMenu.RadioItem>\n          </DropdownMenu.RadioGroup>\n          <DropdownMenu.Sub>\n            <DropdownMenu.SubTrigger typeaheadText=\"More\">More</DropdownMenu.SubTrigger>\n            <DropdownMenu.SubContent>\n              <DropdownMenu.Item typeaheadText=\"Export\">Export</DropdownMenu.Item>\n            </DropdownMenu.SubContent>\n          </DropdownMenu.Sub>\n        </DropdownMenu.Content>\n      </DropdownMenu.Root>\n    </div>\n  )\n}\n"
+        },
+        {
+          "id": "placement",
+          "title": "Placement and alignment",
+          "titleZh": "定位与对齐",
+          "description": "Place the menu above the trigger and align it to the end with side and align.",
+          "descriptionZh": "用 side 与 align 把菜单放到触发器的上方并右对齐。",
+          "path": "docs/components/examples/dropdown-menu/placement.tsx",
+          "publishedPath": "docs/examples/dropdown-menu/placement.tsx",
+          "source": "import { DropdownMenu } from '@xui/react'\n\nexport default function DropdownMenuPlacement() {\n  return (\n    <div data-testid=\"example-dropdown-menu-placement\">\n      <DropdownMenu.Root>\n        <DropdownMenu.Trigger>Row actions</DropdownMenu.Trigger>\n        <DropdownMenu.Content side=\"top\" align=\"end\">\n          <DropdownMenu.Label>Order #4812</DropdownMenu.Label>\n          <DropdownMenu.Item typeaheadText=\"Duplicate\">Duplicate</DropdownMenu.Item>\n          <DropdownMenu.Item typeaheadText=\"Move to top\">Move to top</DropdownMenu.Item>\n          <DropdownMenu.Separator />\n          <DropdownMenu.Item typeaheadText=\"Cancel order\" disabled>\n            Cancel order\n          </DropdownMenu.Item>\n        </DropdownMenu.Content>\n      </DropdownMenu.Root>\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -10476,6 +10526,16 @@
           "path": "docs/components/examples/popover/controlled.tsx",
           "publishedPath": "docs/examples/popover/controlled.tsx",
           "source": "import { useState } from 'react'\nimport { Popover } from '@xui/react'\n\nexport default function PopoverControlled() {\n  const [open, setOpen] = useState(false)\n\n  return (\n    <div data-testid=\"example-popover-controlled\">\n      <Popover.Root open={open} onOpenChange={setOpen}>\n        <Popover.Trigger>Toggle details</Popover.Trigger>\n        <Popover.Content aria-label=\"Account details\">\n          <p>Margin used: 62%</p>\n          <Popover.Close>Close</Popover.Close>\n        </Popover.Content>\n      </Popover.Root>\n      <p role=\"status\">{open ? 'Popover is open' : 'Popover is closed'}</p>\n    </div>\n  )\n}\n"
+        },
+        {
+          "id": "placement",
+          "title": "Side placement",
+          "titleZh": "侧向定位",
+          "description": "Place the anchored panel to the right and let it avoid collisions on narrow screens.",
+          "descriptionZh": "把气泡卡片放在触发器右侧，并在窄屏上自动避让。",
+          "path": "docs/components/examples/popover/placement.tsx",
+          "publishedPath": "docs/examples/popover/placement.tsx",
+          "source": "import { Popover } from '@xui/react'\n\nexport default function PopoverPlacement() {\n  return (\n    <div data-testid=\"example-popover-placement\">\n      <Popover.Root>\n        <Popover.Trigger>Open order summary</Popover.Trigger>\n        <Popover.Content side=\"right\" align=\"start\" aria-label=\"Order summary\">\n          <p style={{ margin: 0 }}>Filled 40 of 100 shares at an average of 187.42.</p>\n          <p style={{ margin: '8px 0 0', color: 'var(--xui-muted-foreground)' }}>\n            Remaining quantity stays working until 16:00.\n          </p>\n          <Popover.Close>Dismiss</Popover.Close>\n        </Popover.Content>\n      </Popover.Root>\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -10909,6 +10969,16 @@
           "path": "docs/components/examples/tooltip/basic.tsx",
           "publishedPath": "docs/examples/tooltip/basic.tsx",
           "source": "import { Tooltip } from '@xui/react'\n\nexport default function TooltipBasic() {\n  return (\n    <div data-testid=\"example-tooltip-basic\">\n      <Tooltip.Root>\n        <Tooltip.Trigger>Hover for help</Tooltip.Trigger>\n        <Tooltip.Content>Shortcuts are listed in the help menu.</Tooltip.Content>\n      </Tooltip.Root>\n    </div>\n  )\n}\n"
+        },
+        {
+          "id": "sides",
+          "title": "Four sides",
+          "titleZh": "四个方向",
+          "description": "Use side to place the hint above, right, below, or left of the trigger.",
+          "descriptionZh": "用 side 指定提示出现在触发器的上方、右侧、下方或左侧。",
+          "path": "docs/components/examples/tooltip/sides.tsx",
+          "publishedPath": "docs/examples/tooltip/sides.tsx",
+          "source": "import { Tooltip } from '@xui/react'\n\nconst sides = [\n  { side: 'top', label: 'Top' },\n  { side: 'right', label: 'Right' },\n  { side: 'bottom', label: 'Bottom' },\n  { side: 'left', label: 'Left' },\n] as const\n\nexport default function TooltipSides() {\n  return (\n    <div\n      data-testid=\"example-tooltip-sides\"\n      style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}\n    >\n      {sides.map(({ side, label }) => (\n        <Tooltip.Root key={side}>\n          <Tooltip.Trigger>{label}</Tooltip.Trigger>\n          <Tooltip.Content side={side}>{`Tooltip on the ${side}`}</Tooltip.Content>\n        </Tooltip.Root>\n      ))}\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -12946,6 +13016,7 @@
         "data-tone"
       ],
       "cssVariables": [
+        "--alert-accent",
         "--alert-bg",
         "--alert-border",
         "--alert-dialog-bg",
@@ -12986,6 +13057,16 @@
           "path": "docs/components/examples/alert/tones.tsx",
           "publishedPath": "docs/examples/alert/tones.tsx",
           "source": "import { Alert } from '@xui/react'\n\nexport default function AlertTones() {\n  return (\n    <div data-testid=\"example-alert-tones\" style={{ display: 'grid', gap: 8 }}>\n      {(['neutral', 'info', 'success', 'warning', 'danger'] as const).map((tone) => (\n        <Alert.Root key={tone} tone={tone}>\n          <Alert.Title>{tone}</Alert.Title>\n          <Alert.Description>The {tone} tone.</Alert.Description>\n        </Alert.Root>\n      ))}\n    </div>\n  )\n}\n"
+        },
+        {
+          "id": "error",
+          "title": "Error with an action",
+          "titleZh": "错误与操作",
+          "description": "Explain the cause in a danger alert and offer one clear next action.",
+          "descriptionZh": "在危险提示中说明原因，并提供一个明确的下一步操作。",
+          "path": "docs/components/examples/alert/error.tsx",
+          "publishedPath": "docs/examples/alert/error.tsx",
+          "source": "import { Alert, Button } from '@xui/react'\n\nexport default function AlertError() {\n  return (\n    <div data-testid=\"example-alert-error\">\n      <Alert.Root tone=\"danger\">\n        <Alert.Title>Order rejected</Alert.Title>\n        <Alert.Description>\n          Buying power is 1,240 short for this order. Reduce the quantity or add funds.\n        </Alert.Description>\n        <Alert.Action>\n          <Button size=\"sm\" variant=\"outline\">\n            Review limits\n          </Button>\n        </Alert.Action>\n      </Alert.Root>\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -13212,6 +13293,16 @@
           "path": "docs/components/examples/empty-state/basic.tsx",
           "publishedPath": "docs/examples/empty-state/basic.tsx",
           "source": "import { Button, EmptyState } from '@xui/react'\n\nexport default function EmptyStateBasic() {\n  return (\n    <div data-testid=\"example-empty-state-basic\">\n      <EmptyState.Root>\n        <EmptyState.Title>No positions</EmptyState.Title>\n        <EmptyState.Description>Open a position to begin.</EmptyState.Description>\n        <EmptyState.Actions>\n          <Button size=\"sm\">New order</Button>\n        </EmptyState.Actions>\n      </EmptyState.Root>\n    </div>\n  )\n}\n"
+        },
+        {
+          "id": "with-icon",
+          "title": "Icon and multiple actions",
+          "titleZh": "图标与多个操作",
+          "description": "Reinforce the empty state with an icon and offer clear filters and new order actions.",
+          "descriptionZh": "用图标强化空状态，并提供清除筛选和新建两个操作。",
+          "path": "docs/components/examples/empty-state/with-icon.tsx",
+          "publishedPath": "docs/examples/empty-state/with-icon.tsx",
+          "source": "import { Button, EmptyState } from '@xui/react'\n\nfunction SearchIcon() {\n  return (\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"1.6\" aria-hidden=\"true\">\n      <circle cx=\"10.5\" cy=\"10.5\" r=\"6.5\" />\n      <path d=\"m15.4 15.4 4.1 4.1\" strokeLinecap=\"round\" />\n    </svg>\n  )\n}\n\nexport default function EmptyStateWithIcon() {\n  return (\n    <div data-testid=\"example-empty-state-with-icon\">\n      <EmptyState.Root>\n        <SearchIcon />\n        <EmptyState.Title>No matching orders</EmptyState.Title>\n        <EmptyState.Description>\n          No orders match the current symbol and status filters.\n        </EmptyState.Description>\n        <EmptyState.Actions>\n          <Button size=\"sm\">Clear filters</Button>\n          <Button size=\"sm\" variant=\"outline\">\n            New order\n          </Button>\n        </EmptyState.Actions>\n      </EmptyState.Root>\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -13386,6 +13477,16 @@
           "path": "docs/components/examples/progress/basic.tsx",
           "publishedPath": "docs/examples/progress/basic.tsx",
           "source": "import { Progress } from '@xui/react'\n\nexport default function ProgressBasic() {\n  return (\n    <div data-testid=\"example-progress-basic\">\n      <Progress value={60} max={100} label=\"Upload progress\" />\n      <Progress label=\"Indeterminate progress\" />\n    </div>\n  )\n}\n"
+        },
+        {
+          "id": "values",
+          "title": "Progress values",
+          "titleZh": "进度值",
+          "description": "Compare the filled state at 0%, 25%, 60%, and 100%.",
+          "descriptionZh": "并排展示 0%、25%、60% 和 100% 的填充状态。",
+          "path": "docs/components/examples/progress/values.tsx",
+          "publishedPath": "docs/examples/progress/values.tsx",
+          "source": "import { Progress } from '@xui/react'\n\nconst values = [0, 25, 60, 100]\n\nexport default function ProgressValues() {\n  return (\n    <div data-testid=\"example-progress-values\" style={{ display: 'grid', gap: 12 }}>\n      {values.map((value) => (\n        <div key={value} style={{ display: 'grid', gap: 4 }}>\n          <span style={{ fontSize: 'var(--xui-font-size-sm)', color: 'var(--xui-muted-foreground)' }}>\n            {value}% complete\n          </span>\n          <Progress value={value} max={100} label={`${value}% complete`} />\n        </div>\n      ))}\n      <Progress label=\"Reconciling ledger\" />\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -13513,7 +13614,8 @@
         "data-shape"
       ],
       "cssVariables": [
-        "--skeleton-bg"
+        "--skeleton-bg",
+        "--skeleton-highlight"
       ],
       "a11y": {
         "keyboard": [
@@ -13540,6 +13642,16 @@
           "path": "docs/components/examples/skeleton/basic.tsx",
           "publishedPath": "docs/examples/skeleton/basic.tsx",
           "source": "import { Skeleton } from '@xui/react'\n\nexport default function SkeletonBasic() {\n  return (\n    <div data-testid=\"example-skeleton-basic\">\n      <Skeleton shape=\"text\" />\n      <Skeleton shape=\"rect\" />\n      <Skeleton shape=\"circle\" />\n    </div>\n  )\n}\n"
+        },
+        {
+          "id": "card",
+          "title": "Loading card",
+          "titleZh": "加载卡片",
+          "description": "Combine circle, text, and rect skeletons to stand in for a loading position.",
+          "descriptionZh": "组合圆形、文本和矩形骨架，模拟一条正在加载的头寸。",
+          "path": "docs/components/examples/skeleton/card.tsx",
+          "publishedPath": "docs/examples/skeleton/card.tsx",
+          "source": "import { Skeleton } from '@xui/react'\n\nexport default function SkeletonCard() {\n  return (\n    <div\n      data-testid=\"example-skeleton-card\"\n      aria-busy=\"true\"\n      aria-label=\"Loading position\"\n      style={{ display: 'flex', gap: 12, alignItems: 'flex-start' }}\n    >\n      <Skeleton shape=\"circle\" />\n      <div style={{ display: 'grid', gap: 6, flex: '1 1 auto' }}>\n        <Skeleton shape=\"text\" style={{ width: '48%' }} />\n        <Skeleton shape=\"text\" style={{ width: '72%' }} />\n        <Skeleton shape=\"rect\" style={{ height: '3rem' }} />\n      </div>\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -13676,7 +13788,8 @@
         "data-size"
       ],
       "cssVariables": [
-        "--spinner-fg"
+        "--spinner-fg",
+        "--spinner-track"
       ],
       "a11y": {
         "keyboard": [
@@ -13703,6 +13816,16 @@
           "path": "docs/components/examples/spinner/basic.tsx",
           "publishedPath": "docs/examples/spinner/basic.tsx",
           "source": "import { Spinner } from '@xui/react'\n\nexport default function SpinnerBasic() {\n  return (\n    <div data-testid=\"example-spinner-basic\">\n      <Spinner label=\"Loading positions\" />\n    </div>\n  )\n}\n"
+        },
+        {
+          "id": "sizes",
+          "title": "Three sizes",
+          "titleZh": "三种尺寸",
+          "description": "Compare the sm, md, and lg sizes next to an inline loading label.",
+          "descriptionZh": "并排展示 sm、md、lg 尺寸，并配合同一行加载文字。",
+          "path": "docs/components/examples/spinner/sizes.tsx",
+          "publishedPath": "docs/examples/spinner/sizes.tsx",
+          "source": "import { Spinner } from '@xui/react'\n\nexport default function SpinnerSizes() {\n  return (\n    <div\n      data-testid=\"example-spinner-sizes\"\n      style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}\n    >\n      <Spinner size=\"sm\" label=\"Loading compact view\" />\n      <Spinner label=\"Loading positions\" />\n      <Spinner size=\"lg\" label=\"Loading blotter\" />\n      <span style={{ fontSize: 'var(--xui-font-size-sm)', color: 'var(--xui-muted-foreground)' }}>\n        Syncing positions…\n      </span>\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -13900,6 +14023,7 @@
         "data-tone"
       ],
       "cssVariables": [
+        "--toast-accent",
         "--toast-bg",
         "--toast-border"
       ],
@@ -13928,6 +14052,16 @@
           "path": "docs/components/examples/toast/basic.tsx",
           "publishedPath": "docs/examples/toast/basic.tsx",
           "source": "import { Button, useToast } from '@xui/react'\n\nfunction ToastTrigger() {\n  const toast = useToast()\n  return (\n    <Button\n      onClick={() =>\n        toast.show({\n          title: 'Saved',\n          description: 'Your changes are stored.',\n          tone: 'success',\n        })\n      }\n    >\n      Show toast\n    </Button>\n  )\n}\n\nexport default function ToastBasic() {\n  return (\n    <div data-testid=\"example-toast-basic\">\n      <ToastTrigger />\n    </div>\n  )\n}\n"
+        },
+        {
+          "id": "tones",
+          "title": "Four tones",
+          "titleZh": "四种语气",
+          "description": "Use info, success, warning, and danger tones to convey urgency.",
+          "descriptionZh": "用信息、成功、警告和危险语气区分通知的紧急程度。",
+          "path": "docs/components/examples/toast/tones.tsx",
+          "publishedPath": "docs/examples/toast/tones.tsx",
+          "source": "import { Button, useToast } from '@xui/react'\n\nconst tones = [\n  { tone: 'info', label: 'Info' },\n  { tone: 'success', label: 'Success' },\n  { tone: 'warning', label: 'Warning' },\n  { tone: 'danger', label: 'Danger' },\n] as const\n\nfunction ToneButtons() {\n  const toast = useToast()\n  return (\n    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>\n      {tones.map(({ tone, label }) => (\n        <Button\n          key={tone}\n          size=\"sm\"\n          variant=\"outline\"\n          onClick={() =>\n            toast.show({\n              title: `${label} notification`,\n              description: `The ${tone} tone keeps its border and accent.`,\n              tone,\n            })\n          }\n        >\n          {label}\n        </Button>\n      ))}\n    </div>\n  )\n}\n\nexport default function ToastTones() {\n  return (\n    <div data-testid=\"example-toast-tones\">\n      <ToneButtons />\n    </div>\n  )\n}\n"
         }
       ],
       "related": [

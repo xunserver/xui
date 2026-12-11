@@ -42,6 +42,9 @@ examples:
   - id: basic
     title: Basic usage
     description: Require an explicit confirm or cancel before a destructive delete.
+  - id: destructive
+    title: Destructive action
+    description: Present an irreversible action with a danger button and spell out the consequences.
 propDefaults: {}
 a11y:
   keyboard:

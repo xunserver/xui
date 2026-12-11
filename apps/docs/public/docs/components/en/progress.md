@@ -15,6 +15,9 @@ examples:
   - id: basic
     title: Basic usage
     description: Show determinate and indeterminate progress.
+  - id: values
+    title: Progress values
+    description: Compare the filled state at 0%, 25%, 60%, and 100%.
 propDefaults:
   max: "100"
 a11y:
@@ -124,6 +127,34 @@ export default function ProgressBasic() {
     <div data-testid="example-progress-basic">
       <Progress value={60} max={100} label="Upload progress" />
       <Progress label="Indeterminate progress" />
+    </div>
+  )
+}
+```
+
+### Progress values
+
+Compare the filled state at 0%, 25%, 60%, and 100%.
+
+Published source: [`docs/examples/progress/values.tsx`](../examples/progress/values.tsx).
+
+```tsx
+import { Progress } from '@xui/react'
+
+const values = [0, 25, 60, 100]
+
+export default function ProgressValues() {
+  return (
+    <div data-testid="example-progress-values" style={{ display: 'grid', gap: 12 }}>
+      {values.map((value) => (
+        <div key={value} style={{ display: 'grid', gap: 4 }}>
+          <span style={{ fontSize: 'var(--xui-font-size-sm)', color: 'var(--xui-muted-foreground)' }}>
+            {value}% complete
+          </span>
+          <Progress value={value} max={100} label={`${value}% complete`} />
+        </div>
+      ))}
+      <Progress label="Reconciling ledger" />
     </div>
   )
 }

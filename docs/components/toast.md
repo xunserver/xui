@@ -19,6 +19,9 @@ examples:
   - id: basic
     title: 基础用法
     description: 通过 useToast 触发一条带标题和描述的通知。
+  - id: tones
+    title: 四种语气
+    description: 用信息、成功、警告和危险语气区分通知的紧急程度。
 propDefaults: {}
 a11y:
   keyboard:
@@ -38,6 +41,7 @@ theming:
     - data-state
     - data-tone
   cssVariables:
+    - --toast-accent
     - --toast-bg
     - --toast-border
 related:

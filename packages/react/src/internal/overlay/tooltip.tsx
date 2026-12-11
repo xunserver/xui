@@ -7,6 +7,7 @@ import {
   useContext,
   useMemo,
   type ComponentPropsWithoutRef,
+  type CSSProperties,
   type ReactElement,
   type ReactNode,
 } from 'react'
@@ -137,6 +138,7 @@ export const TooltipOverlayContent = forwardRef<HTMLDivElement, TooltipOverlayCo
       alignmentOffset = 0,
       keepInView = true,
       viewportPadding = 8,
+      style,
       ...props
     },
     ref,
@@ -150,6 +152,12 @@ export const TooltipOverlayContent = forwardRef<HTMLDivElement, TooltipOverlayCo
           if (layer !== null) claimEscape(layer, event)
         }}
         ref={ref}
+        style={
+          {
+            '--xui-floating-available-width': 'var(--radix-popper-available-width, 100vw)',
+            ...style,
+          } as CSSProperties
+        }
         side={placement}
         align={alignment}
         sideOffset={offset}

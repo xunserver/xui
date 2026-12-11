@@ -16,6 +16,9 @@ examples:
   - id: basic
     title: 基础用法
     description: 展示一个带可访问标签的紧凑加载指示器。
+  - id: sizes
+    title: 三种尺寸
+    description: 并排展示 sm、md、lg 尺寸，并配合同一行加载文字。
 propDefaults:
   size: md
 a11y:
@@ -32,6 +35,7 @@ theming:
     - data-size
   cssVariables:
     - --spinner-fg
+    - --spinner-track
 related:
   - alert
   - toast

@@ -28,6 +28,9 @@ examples:
   - id: tones
     title: 五种语气
     description: 用不同语气区分信息、成功、警告、危险和中性提示。
+  - id: error
+    title: 错误与操作
+    description: 在危险提示中说明原因，并提供一个明确的下一步操作。
 propDefaults:
   tone: neutral
 a11y:
@@ -45,6 +48,7 @@ theming:
   dataAttributes:
     - data-tone
   cssVariables:
+    - --alert-accent
     - --alert-bg
     - --alert-border
     - --alert-dialog-bg
@@ -172,6 +176,7 @@ import { Alert } from '@xui/react'
 
 **CSS 变量**
 
+- `--alert-accent`
 - `--alert-bg`
 - `--alert-border`
 - `--alert-dialog-bg`
@@ -220,6 +225,34 @@ export default function AlertTones() {
           <Alert.Description>The {tone} tone.</Alert.Description>
         </Alert.Root>
       ))}
+    </div>
+  )
+}
+```
+
+### 错误与操作
+
+在危险提示中说明原因，并提供一个明确的下一步操作。
+
+已发布源码：[`docs/examples/alert/error.tsx`](../examples/alert/error.tsx)。
+
+```tsx
+import { Alert, Button } from '@xui/react'
+
+export default function AlertError() {
+  return (
+    <div data-testid="example-alert-error">
+      <Alert.Root tone="danger">
+        <Alert.Title>Order rejected</Alert.Title>
+        <Alert.Description>
+          Buying power is 1,240 short for this order. Reduce the quantity or add funds.
+        </Alert.Description>
+        <Alert.Action>
+          <Button size="sm" variant="outline">
+            Review limits
+          </Button>
+        </Alert.Action>
+      </Alert.Root>
     </div>
   )
 }

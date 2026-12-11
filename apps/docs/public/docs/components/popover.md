@@ -28,6 +28,9 @@ examples:
   - id: controlled
     title: 受控用法
     description: 用 open/onOpenChange 控制浮层，并在外部展示状态。
+  - id: placement
+    title: 侧向定位
+    description: 把气泡卡片放在触发器右侧，并在窄屏上自动避让。
 propDefaults:
   side: bottom
   distance: "4"
@@ -244,6 +247,33 @@ export default function PopoverControlled() {
         </Popover.Content>
       </Popover.Root>
       <p role="status">{open ? 'Popover is open' : 'Popover is closed'}</p>
+    </div>
+  )
+}
+```
+
+### 侧向定位
+
+把气泡卡片放在触发器右侧，并在窄屏上自动避让。
+
+已发布源码：[`docs/examples/popover/placement.tsx`](../examples/popover/placement.tsx)。
+
+```tsx
+import { Popover } from '@xui/react'
+
+export default function PopoverPlacement() {
+  return (
+    <div data-testid="example-popover-placement">
+      <Popover.Root>
+        <Popover.Trigger>Open order summary</Popover.Trigger>
+        <Popover.Content side="right" align="start" aria-label="Order summary">
+          <p style={{ margin: 0 }}>Filled 40 of 100 shares at an average of 187.42.</p>
+          <p style={{ margin: '8px 0 0', color: 'var(--xui-muted-foreground)' }}>
+            Remaining quantity stays working until 16:00.
+          </p>
+          <Popover.Close>Dismiss</Popover.Close>
+        </Popover.Content>
+      </Popover.Root>
     </div>
   )
 }

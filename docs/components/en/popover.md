@@ -27,6 +27,9 @@ examples:
   - id: controlled
     title: Controlled usage
     description: Control open state with open and onOpenChange, and mirror it outside.
+  - id: placement
+    title: Side placement
+    description: Place the anchored panel to the right and let it avoid collisions on narrow screens.
 propDefaults:
   side: bottom
   distance: "4"

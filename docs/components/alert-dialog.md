@@ -43,6 +43,9 @@ examples:
   - id: basic
     title: 基础用法
     description: 删除操作前要求用户明确确认或取消。
+  - id: destructive
+    title: 危险操作
+    description: 用危险按钮呈现不可逆操作，并说明后果。
 propDefaults: {}
 a11y:
   keyboard:

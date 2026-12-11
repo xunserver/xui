@@ -25,6 +25,9 @@ examples:
   - id: basic
     title: 基础用法
     description: 在悬停或聚焦触发器时显示简短提示。
+  - id: sides
+    title: 四个方向
+    description: 用 side 指定提示出现在触发器的上方、右侧、下方或左侧。
 propDefaults:
   side: top
   distance: "4"
@@ -186,6 +189,39 @@ export default function TooltipBasic() {
         <Tooltip.Trigger>Hover for help</Tooltip.Trigger>
         <Tooltip.Content>Shortcuts are listed in the help menu.</Tooltip.Content>
       </Tooltip.Root>
+    </div>
+  )
+}
+```
+
+### 四个方向
+
+用 side 指定提示出现在触发器的上方、右侧、下方或左侧。
+
+已发布源码：[`docs/examples/tooltip/sides.tsx`](../examples/tooltip/sides.tsx)。
+
+```tsx
+import { Tooltip } from '@xui/react'
+
+const sides = [
+  { side: 'top', label: 'Top' },
+  { side: 'right', label: 'Right' },
+  { side: 'bottom', label: 'Bottom' },
+  { side: 'left', label: 'Left' },
+] as const
+
+export default function TooltipSides() {
+  return (
+    <div
+      data-testid="example-tooltip-sides"
+      style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}
+    >
+      {sides.map(({ side, label }) => (
+        <Tooltip.Root key={side}>
+          <Tooltip.Trigger>{label}</Tooltip.Trigger>
+          <Tooltip.Content side={side}>{`Tooltip on the ${side}`}</Tooltip.Content>
+        </Tooltip.Root>
+      ))}
     </div>
   )
 }

@@ -25,6 +25,9 @@ examples:
   - id: basic
     title: 基础用法
     description: 在悬停或聚焦触发器时显示简短提示。
+  - id: sides
+    title: 四个方向
+    description: 用 side 指定提示出现在触发器的上方、右侧、下方或左侧。
 propDefaults:
   side: top
   distance: "4"

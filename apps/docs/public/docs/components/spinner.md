@@ -16,6 +16,9 @@ examples:
   - id: basic
     title: 基础用法
     description: 展示一个带可访问标签的紧凑加载指示器。
+  - id: sizes
+    title: 三种尺寸
+    description: 并排展示 sm、md、lg 尺寸，并配合同一行加载文字。
 propDefaults:
   size: md
 a11y:
@@ -32,6 +35,7 @@ theming:
     - data-size
   cssVariables:
     - --spinner-fg
+    - --spinner-track
 related:
   - alert
   - toast
@@ -106,6 +110,7 @@ import { Spinner } from '@xui/react'
 **CSS 变量**
 
 - `--spinner-fg`
+- `--spinner-track`
 
 ## 示例
 ### 基础用法
@@ -121,6 +126,32 @@ export default function SpinnerBasic() {
   return (
     <div data-testid="example-spinner-basic">
       <Spinner label="Loading positions" />
+    </div>
+  )
+}
+```
+
+### 三种尺寸
+
+并排展示 sm、md、lg 尺寸，并配合同一行加载文字。
+
+已发布源码：[`docs/examples/spinner/sizes.tsx`](../examples/spinner/sizes.tsx)。
+
+```tsx
+import { Spinner } from '@xui/react'
+
+export default function SpinnerSizes() {
+  return (
+    <div
+      data-testid="example-spinner-sizes"
+      style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}
+    >
+      <Spinner size="sm" label="Loading compact view" />
+      <Spinner label="Loading positions" />
+      <Spinner size="lg" label="Loading blotter" />
+      <span style={{ fontSize: 'var(--xui-font-size-sm)', color: 'var(--xui-muted-foreground)' }}>
+        Syncing positions…
+      </span>
     </div>
   )
 }

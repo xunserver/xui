@@ -43,6 +43,9 @@ examples:
   - id: controlled
     title: 受控用法
     description: 用 open/onOpenChange 控制开关，并在页面中展示当前状态。
+  - id: scroll
+    title: 长内容滚动
+    description: 正文超出视口时只滚动 Body，标题和底部操作保持可见。
 propDefaults: {}
 a11y:
   keyboard:
@@ -368,6 +371,53 @@ export default function DialogControlled() {
         </Dialog.Content>
       </Dialog.Root>
       <p role="status">{open ? 'Dialog is open' : 'Dialog is closed'}</p>
+    </div>
+  )
+}
+```
+
+### 长内容滚动
+
+正文超出视口时只滚动 Body，标题和底部操作保持可见。
+
+已发布源码：[`docs/examples/dialog/scroll.tsx`](../examples/dialog/scroll.tsx)。
+
+```tsx
+import { Dialog } from '@xui/react'
+
+const events = [
+  'Submitted · 09:31:02',
+  'Accepted · 09:31:02',
+  'Partially filled · 09:31:08',
+  'Filled · 09:31:14',
+  'Settled · 16:00:00',
+  'Booked to ledger · 16:00:04',
+  'Fee applied · 16:00:04',
+  'Statement generated · 16:00:09',
+]
+
+export default function DialogScroll() {
+  return (
+    <div data-testid="example-dialog-scroll">
+      <Dialog.Root>
+        <Dialog.Trigger>View order history</Dialog.Trigger>
+        <Dialog.Content>
+          <Dialog.Header>
+            <Dialog.Title>Order history</Dialog.Title>
+            <Dialog.Description>Every state change for order #4812.</Dialog.Description>
+          </Dialog.Header>
+          <Dialog.Body>
+            <ol style={{ display: 'grid', gap: 8, margin: 0, paddingInlineStart: 20 }}>
+              {events.map((event) => (
+                <li key={event}>{event}</li>
+              ))}
+            </ol>
+          </Dialog.Body>
+          <Dialog.Footer>
+            <Dialog.Close>Close</Dialog.Close>
+          </Dialog.Footer>
+        </Dialog.Content>
+      </Dialog.Root>
     </div>
   )
 }

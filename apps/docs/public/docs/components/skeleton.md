@@ -16,6 +16,9 @@ examples:
   - id: basic
     title: 基础用法
     description: 在内容加载期间展示占位形状，保持布局稳定。
+  - id: card
+    title: 加载卡片
+    description: 组合圆形、文本和矩形骨架，模拟一条正在加载的头寸。
 propDefaults:
   shape: text
 a11y:
@@ -31,6 +34,7 @@ theming:
     - data-shape
   cssVariables:
     - --skeleton-bg
+    - --skeleton-highlight
 related:
   - alert
   - toast
@@ -101,6 +105,7 @@ import { Skeleton } from '@xui/react'
 **CSS 变量**
 
 - `--skeleton-bg`
+- `--skeleton-highlight`
 
 ## 示例
 ### 基础用法
@@ -118,6 +123,34 @@ export default function SkeletonBasic() {
       <Skeleton shape="text" />
       <Skeleton shape="rect" />
       <Skeleton shape="circle" />
+    </div>
+  )
+}
+```
+
+### 加载卡片
+
+组合圆形、文本和矩形骨架，模拟一条正在加载的头寸。
+
+已发布源码：[`docs/examples/skeleton/card.tsx`](../examples/skeleton/card.tsx)。
+
+```tsx
+import { Skeleton } from '@xui/react'
+
+export default function SkeletonCard() {
+  return (
+    <div
+      data-testid="example-skeleton-card"
+      aria-busy="true"
+      aria-label="Loading position"
+      style={{ display: 'flex', gap: 12, alignItems: 'flex-start' }}
+    >
+      <Skeleton shape="circle" />
+      <div style={{ display: 'grid', gap: 6, flex: '1 1 auto' }}>
+        <Skeleton shape="text" style={{ width: '48%' }} />
+        <Skeleton shape="text" style={{ width: '72%' }} />
+        <Skeleton shape="rect" style={{ height: '3rem' }} />
+      </div>
     </div>
   )
 }

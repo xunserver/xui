@@ -15,6 +15,9 @@ examples:
   - id: basic
     title: Basic usage
     description: Show a compact loading indicator with an accessible label.
+  - id: sizes
+    title: Three sizes
+    description: Compare the sm, md, and lg sizes next to an inline loading label.
 propDefaults:
   size: md
 a11y:
@@ -31,6 +34,7 @@ theming:
     - data-size
   cssVariables:
     - --spinner-fg
+    - --spinner-track
 related:
   - alert
   - toast

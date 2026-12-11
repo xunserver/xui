@@ -42,6 +42,9 @@ examples:
   - id: controlled
     title: Controlled usage
     description: Control open state with open and onOpenChange, and mirror it outside.
+  - id: scroll
+    title: Long scrolling content
+    description: Scroll only the body when content exceeds the viewport and keep the title and footer visible.
 propDefaults: {}
 a11y:
   keyboard:

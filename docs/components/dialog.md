@@ -43,6 +43,9 @@ examples:
   - id: controlled
     title: 受控用法
     description: 用 open/onOpenChange 控制开关，并在页面中展示当前状态。
+  - id: scroll
+    title: 长内容滚动
+    description: 正文超出视口时只滚动 Body，标题和底部操作保持可见。
 propDefaults: {}
 a11y:
   keyboard:

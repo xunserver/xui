@@ -51,6 +51,9 @@ examples:
   - id: basic
     title: Basic usage
     description: Right-click a target to open a menu and run a command.
+  - id: selection
+    title: Checkbox and radio items
+    description: Show checked state for checkbox and radio items in one menu.
 propDefaults: {}
 a11y:
   keyboard:

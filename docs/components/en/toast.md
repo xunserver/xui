@@ -18,6 +18,9 @@ examples:
   - id: basic
     title: Basic usage
     description: Show a notification with a title and description through useToast.
+  - id: tones
+    title: Four tones
+    description: Use info, success, warning, and danger tones to convey urgency.
 propDefaults: {}
 a11y:
   keyboard:
@@ -37,6 +40,7 @@ theming:
     - data-state
     - data-tone
   cssVariables:
+    - --toast-accent
     - --toast-bg
     - --toast-border
 related:

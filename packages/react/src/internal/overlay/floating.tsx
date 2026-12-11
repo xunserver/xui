@@ -7,6 +7,7 @@ import {
   useContext,
   useMemo,
   type ComponentPropsWithoutRef,
+  type CSSProperties,
   type ReactNode,
 } from 'react'
 import { mergeRefs } from '../composition/merge-refs.js'
@@ -106,12 +107,18 @@ export interface FloatingOverlayContentProps extends ComponentPropsWithoutRef<'d
 }
 
 export const FloatingOverlayContent = forwardRef<HTMLDivElement, FloatingOverlayContentProps>(
-  function FloatingOverlayContent({ onDismiss, ...props }, ref) {
+  function FloatingOverlayContent({ onDismiss, style, ...props }, ref) {
     const layer = useContext(FloatingLayerContext)
     return (
       <EnginePopover.Content
         {...props}
         ref={ref}
+        style={
+          {
+            '--xui-floating-available-width': 'var(--radix-popper-available-width, 100vw)',
+            ...style,
+          } as CSSProperties
+        }
         onEscapeKeyDown={(event) => {
           const claimed = layer !== null && claimEscape(layer, event)
           if (!claimed) onDismiss?.('escape')

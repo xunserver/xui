@@ -52,6 +52,9 @@ examples:
   - id: basic
     title: 基础用法
     description: 由按钮打开菜单，并执行一条命令。
+  - id: placement
+    title: 定位与对齐
+    description: 用 side 与 align 把菜单放到触发器的上方并右对齐。
 propDefaults:
   side: bottom
   distance: "4"

@@ -24,6 +24,9 @@ examples:
   - id: basic
     title: Basic usage
     description: Show a short hint when the trigger is hovered or focused.
+  - id: sides
+    title: Four sides
+    description: Use side to place the hint above, right, below, or left of the trigger.
 propDefaults:
   side: top
   distance: "4"

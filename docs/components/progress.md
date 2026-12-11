@@ -16,6 +16,9 @@ examples:
   - id: basic
     title: 基础用法
     description: 展示确定进度和不确定进度。
+  - id: values
+    title: 进度值
+    description: 并排展示 0%、25%、60% 和 100% 的填充状态。
 propDefaults:
   max: "100"
 a11y:
