@@ -84,10 +84,10 @@ jobs:
             const version = execSync("npm --version", { encoding: "utf8" }).trim()
             const [major, minor, patch] = version.split(".").map(Number)
             if (major < 11 || (major === 11 && (minor < 5 || (minor === 5 && patch < 1)))) {
-              console.error(`::error::npm ${version} is too old for trusted publishing; need >= 11.5.1`)
+              console.error("::error::npm " + version + " is too old for trusted publishing; need >= 11.5.1")
               process.exit(1)
             }
-            console.log(`npm ${version}`)
+            console.log("npm " + version)
           '
       - name: Preflight registry and tag
         shell: bash

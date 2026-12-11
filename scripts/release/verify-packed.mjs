@@ -63,9 +63,11 @@ for (const name of ['react', 'react-dom']) {
 }
 packageJson.devDependencies = {
   ...packageJson.devDependencies,
+  '@tailwindcss/vite': '4.3.3',
   '@vitejs/plugin-react': '5.1.4',
   '@types/react': '19.2.18',
   '@types/react-dom': '19.2.7',
+  tailwindcss: '4.3.3',
   typescript: '5.9.2',
   vite: '7.1.12',
 }
@@ -91,7 +93,48 @@ run(path.join(consumer, 'node_modules/.bin/tsc'), ['-p', path.join(consumer, 'ts
 run(path.join(consumer, 'node_modules/.bin/vite'), ['build', '--config', path.join(consumer, 'vite.config.ts')], {
   cwd: consumer,
 })
+
+// The optional Tailwind bridge must compile in a clean consumer too.
+const builtCss = readdirSync(path.join(consumer, 'dist/assets'))
+  .filter((name) => name.endsWith('.css'))
+  .map((name) => readFileSync(path.join(consumer, 'dist/assets', name), 'utf8'))
+  .join('\n')
+for (const marker of ['.bg-x-surface', '.text-x-foreground']) {
+  if (!builtCss.includes(marker)) {
+    throw new Error(`Tailwind bridge utility ${marker} missing from the clean consumer build`)
+  }
+}
+
 run('node', [path.join(consumer, 'ssr.mjs')], { cwd: consumer })
+
+// Every documented CSS/JS subpath must resolve through the package exports,
+// including the optional Tailwind bridge.
+run(
+  process.execPath,
+  [
+    '--input-type=module',
+    '-e',
+    `const specifiers = ${JSON.stringify([
+      packageName,
+      `${packageName}/data-grid`,
+      `${packageName}/styles.css`,
+      `${packageName}/data-grid/styles.css`,
+      `${packageName}/theme.css`,
+      `${packageName}/theme/tokens.css`,
+      `${packageName}/theme/trading-dark.css`,
+      `${packageName}/theme/trading-light.css`,
+      `${packageName}/tailwind`,
+      `${packageName}/tailwind.css`,
+    ])}
+for (const specifier of specifiers) {
+  const resolved = import.meta.resolve(specifier)
+  if (!resolved.startsWith('file:')) throw new Error('unresolved subpath: ' + specifier)
+}
+console.log('subpaths resolved')`,
+  ],
+  { cwd: consumer },
+)
+
 run(path.join(root, 'node_modules/.bin/playwright'), ['test', '--config', 'playwright.release.config.ts'])
 
 const installed = path.join(consumer, 'node_modules', packageName)

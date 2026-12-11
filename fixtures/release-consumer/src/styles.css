@@ -3,6 +3,8 @@
 @import '@xunserver/xui/theme/trading-light.css';
 @import '@xunserver/xui/styles.css';
 @import '@xunserver/xui/data-grid/styles.css';
+@import 'tailwindcss';
+@import '@xunserver/xui/tailwind';
 
 [data-x-theme='company'] {
   --x-background: #ffffff;
