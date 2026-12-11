@@ -297,8 +297,12 @@ test('installation code blocks are keyboard-focusable and copyable at narrow wid
           const code = (await pre.locator('code').textContent()) ?? ''
           expect(code.length).toBeGreaterThan(0)
           const copy = page.getByTestId(`${id}-copy`)
+          const copyLabel = lang === '/en' ? 'Copy code' : '复制代码'
+          const copiedLabel = lang === '/en' ? 'Copied' : '已复制'
+          await expect(copy).toHaveAccessibleName(new RegExp(copyLabel))
           await copy.click()
-          await expect(copy).toHaveText(lang === '/en' ? 'Copied' : '已复制')
+          await expect(copy).toHaveText(copiedLabel)
+          await expect(copy).toHaveAccessibleName(new RegExp(copiedLabel))
           await expect
             .poll(() => page.evaluate(() => navigator.clipboard.readText()))
             .toBe(code)
@@ -370,5 +374,43 @@ test('calendar selected day keeps 4.5:1 while resting, hovered, and focused', as
     expect(today.background).not.toBe(focused.background)
     expect(parseColor(today.background)[3]).toBe(0)
     expect(parseColor(today.border)[3]).toBeGreaterThan(0)
+  }
+})
+
+test('installation copy success keeps visible and accessible labels aligned', async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+  for (const lang of ['', '/en']) {
+    for (const theme of ['trading-dark', 'trading-light']) {
+      for (const width of [320, 390]) {
+        await page.setViewportSize({ width, height: 844 })
+        await page.goto(`${lang}/guides/installation/`)
+        await page.evaluate((value) => {
+          localStorage.setItem('xui-docs-theme', value)
+          document.documentElement.dataset.xuiTheme = value
+        }, theme)
+        const copy = page.getByTestId('docs-code-install-copy')
+        const copyLabel = lang === '/en' ? 'Copy code' : '复制代码'
+        const copiedLabel = lang === '/en' ? 'Copied' : '已复制'
+
+        await expect(copy).toHaveText(copyLabel)
+        await expect(copy).toHaveAccessibleName(new RegExp(copyLabel))
+        await copy.click()
+        await expect(copy).toHaveText(copiedLabel)
+        await expect(copy).toHaveAccessibleName(new RegExp(copiedLabel))
+
+        const results = await new AxeBuilder({ page })
+          .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+          .analyze()
+        expect(
+          results.violations
+            .filter((violation) => violation.id === 'label-content-name-mismatch')
+            .map((violation) => violation.id),
+          `${lang || '/'} ${theme} ${width}px`,
+        ).toEqual([])
+      }
+    }
   }
 })

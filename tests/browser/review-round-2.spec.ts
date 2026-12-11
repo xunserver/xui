@@ -77,7 +77,7 @@ test.describe('round-two review fixes', () => {
     expect(Number.parseFloat(rtl['padding-left'] ?? '0')).toBeGreaterThan(
       Number.parseFloat(rtl['padding-right'] ?? '0'),
     )
-    expect(rtl['background-position-x']).toBe('13px, 8px')
+    expect(rtl['background-position-x']).toBe('8px, 13px')
 
     const field = page.getByTestId('combobox-input').locator('..')
     const combobox = page.getByTestId('combobox-input')
@@ -98,16 +98,29 @@ test.describe('round-two review fixes', () => {
       Number.parseFloat(paddingLtr['padding-right'] ?? '0'),
     )
 
-    await field.evaluate((element) => element.setAttribute('dir', 'rtl'))
-    const fieldRtl = await field.boundingBox()
-    const inputRtl = await combobox.boundingBox()
-    const iconRtl = await icon.boundingBox()
-    expect(iconRtl!.x).toBeGreaterThan(inputRtl!.x + inputRtl!.width / 2)
-    const paddingRtl = await readStyles(combobox, ['padding-left', 'padding-right'])
-    expect(Number.parseFloat(paddingRtl['padding-right'] ?? '0')).toBeGreaterThan(
-      Number.parseFloat(paddingRtl['padding-left'] ?? '0'),
+    await combobox.evaluate((element) => element.setAttribute('dir', 'rtl'))
+    await expect(combobox).toHaveAttribute('dir', 'rtl')
+    expect(await field.evaluate((element) => getComputedStyle(element).direction)).toBe('ltr')
+    const directRtlIcon = await icon.boundingBox()
+    const directRtlInput = await combobox.boundingBox()
+    expect(directRtlIcon!.x).toBeGreaterThan(directRtlInput!.x + directRtlInput!.width / 2)
+    const directRtlPadding = await readStyles(combobox, ['padding-left', 'padding-right'])
+    expect(Number.parseFloat(directRtlPadding['padding-right'] ?? '0')).toBeGreaterThan(
+      Number.parseFloat(directRtlPadding['padding-left'] ?? '0'),
     )
-    expect(fieldRtl!.width).toBeGreaterThan(0)
+    await combobox.evaluate((element) => element.removeAttribute('dir'))
+
+    await field.evaluate((element) => element.setAttribute('dir', 'rtl'))
+    await expect(combobox).not.toHaveAttribute('dir', 'rtl')
+    expect(await field.evaluate((element) => getComputedStyle(element).direction)).toBe('rtl')
+    const inheritedRtlIcon = await icon.boundingBox()
+    const inheritedRtlInput = await combobox.boundingBox()
+    expect(inheritedRtlIcon!.x).toBeGreaterThan(inheritedRtlInput!.x + inheritedRtlInput!.width / 2)
+    const inheritedRtlPadding = await readStyles(combobox, ['padding-left', 'padding-right'])
+    expect(Number.parseFloat(inheritedRtlPadding['padding-right'] ?? '0')).toBeGreaterThan(
+      Number.parseFloat(inheritedRtlPadding['padding-left'] ?? '0'),
+    )
+    expect((await field.boundingBox())!.width).toBeGreaterThan(0)
 
     await page.emulateMedia({ forcedColors: 'active' })
     expect(await select.evaluate((element) => getComputedStyle(element).appearance)).toBe('auto')

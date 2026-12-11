@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceHash": "sha256:cd7738ad3afe6b2fb3236a75e239d97b8a77eaca039348ffa3af653bbe041e35",
+  "sourceHash": "sha256:8befdd32f197a3cbd496d56f3e2fa86a405a8e94bfc5e31baf1ccec15ef6c9dc",
   "generatedBy": "scripts/docs/build.mjs",
   "releaseStage": "pre-1.0",
   "defaultLocale": "zh-CN",

@@ -34,7 +34,7 @@ export function CodeBlock({
           className="docs-copy-button"
           onClick={copy}
           data-testid={`${testId}-copy`}
-          aria-label={`${copyLabel}: ${label}`}
+          aria-label={`${copied ? copiedLabel : copyLabel}: ${label}`}
         >
           {copied ? copiedLabel : copyLabel}
         </button>

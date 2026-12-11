@@ -979,8 +979,8 @@
 
   .xui-native-select:dir(rtl) {
     background-position:
-      13px calc(50% - 2.5px),
-      8px calc(50% - 2.5px);
+      8px calc(50% - 2.5px),
+      13px calc(50% - 2.5px);
   }
 
   .xui-native-select:hover:not([data-invalid], [data-disabled]) {
@@ -1162,7 +1162,7 @@
 
   .xui-combobox-icon {
     position: absolute;
-    inset-inline-start: var(--xui-space-2);
+    left: var(--xui-space-2);
     top: 50%;
     width: 14px;
     height: 14px;
@@ -1170,6 +1170,13 @@
     mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Ccircle cx='6' cy='6' r='4' fill='none' stroke='black' stroke-width='1.5'/%3E%3Cpath d='m9 9 3 3' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
     transform: translateY(-50%);
     pointer-events: none;
+  }
+
+  /* The icon follows the input's own direction, not the wrapper's, so a
+     directly set dir on Combobox.Input also keeps the reserved padding. */
+  .xui-combobox-field:has(.xui-combobox-input:dir(rtl)) .xui-combobox-icon {
+    left: auto;
+    right: var(--xui-space-2);
   }
 
   .xui-combobox-input {
