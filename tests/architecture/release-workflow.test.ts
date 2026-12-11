@@ -123,20 +123,23 @@ describe('release workflow', () => {
   it('runs the contract and packed release gates before publishing', () => {
     const contractGate = yaml.indexOf('- name: Contract freeze check')
     const releaseGate = yaml.indexOf('- name: Release gate on packed artifacts')
-    const publish = yaml.indexOf('- name: Pack and publish')
+    const pack = yaml.indexOf('- name: Pack and validate tarball')
+    const publish = yaml.indexOf('- name: Publish @xunserver/xui')
 
     expect(contractGate).toBeGreaterThan(-1)
     expect(releaseGate).toBeGreaterThan(-1)
+    expect(pack).toBeGreaterThan(-1)
     expect(publish).toBeGreaterThan(-1)
     expect(contractGate).toBeLessThan(publish)
     expect(releaseGate).toBeLessThan(publish)
+    expect(pack).toBeLessThan(publish)
   })
 
   it('validates the committed version against the dist tag', () => {
     expect(yaml).toContain('Validate committed version')
-    expect(yaml).toContain('1.0.0-rc')
-    expect(yaml).toContain('1.0.0')
-    expect(yaml).not.toContain('0.*')
+    expect(yaml).toContain('^[0-9]+\\.[0-9]+\\.[0-9]+-rc\\.[0-9]+$')
+    expect(yaml).toContain('^[0-9]+\\.[0-9]+\\.[0-9]+$')
+    expect(yaml).not.toContain("elif [ \"$VERSION\" != \"1.0.0\" ]")
   })
 
   it('fails closed when the registry or tag check errors', () => {
@@ -264,6 +267,37 @@ describe('release runbook', () => {
     }
     expect(document).toMatch(/package settings|包设置/)
     expect(document).toMatch(/手动|manual/i)
+  })
+
+  it('documents the three first-publish paths and their ownership', () => {
+    for (const token of [
+      '本地 2FA 直发',
+      'npm stage publish',
+      'npm stage approve',
+      '0.0.0-stage',
+      '--no-provenance',
+      '--provenance=false',
+      'tag/Release 归属',
+      '1.0.0-rc.1',
+    ]) {
+      expect(document).toContain(token)
+    }
+    expect(document).toContain('github-pages')
+    expect(document).toContain('protected: false')
+  })
+
+  it('documents the dry-run boundary and the 1.0.1 patch recovery', () => {
+    for (const token of [
+      'dry-run 只验证',
+      '跳过',
+      'npm 11.5.1',
+      '1.0.1',
+      'pnpm changeset',
+      '版本门禁',
+    ]) {
+      expect(document).toContain(token)
+    }
+    expect(document).toMatch(/已存在的版本[\s\S]*真实模式直接失败/)
   })
 
   it('documents version packages, dry run, and tarball verification', () => {

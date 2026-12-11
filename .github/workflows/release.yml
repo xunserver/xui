@@ -65,12 +65,12 @@ jobs:
           set -euo pipefail
           VERSION="$(node -p "require('./packages/xui/package.json').version")"
           if [ "${{ inputs.dist_tag }}" = "rc" ]; then
-            if ! printf '%s' "$VERSION" | grep -Eq '^1\.0\.0-rc\.[0-9]+$'; then
-              echo "::error::dist_tag=rc requires a committed 1.0.0-rc.<n> version, got $VERSION"
+            if ! printf '%s' "$VERSION" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+-rc\.[0-9]+$'; then
+              echo "::error::dist_tag=rc requires a committed <major>.<minor>.<patch>-rc.<n> version, got $VERSION"
               exit 1
             fi
-          elif [ "$VERSION" != "1.0.0" ]; then
-            echo "::error::dist_tag=latest requires committed version 1.0.0, got $VERSION"
+          elif ! printf '%s' "$VERSION" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'; then
+            echo "::error::dist_tag=latest requires a committed stable <major>.<minor>.<patch> version, got $VERSION"
             exit 1
           fi
       - name: Install npm CLI for trusted publishing
@@ -90,11 +90,13 @@ jobs:
             console.log("npm " + version)
           '
       - name: Preflight registry and tag
+        id: preflight
         shell: bash
         run: |
           set -euo pipefail
           VERSION="$(node -p "require('./packages/xui/package.json').version")"
           TARGET="@xunserver/xui@$VERSION"
+          ALREADY_PUBLISHED=false
 
           npm_error_code() {
             node -e '
@@ -116,8 +118,9 @@ jobs:
           set -e
 
           if [ "$STATUS" -eq 0 ]; then
+            ALREADY_PUBLISHED=true
             if [ "${{ inputs.dry_run }}" = "true" ]; then
-              echo "::warning::$TARGET is already published; continuing with dry-run verification."
+              echo "::warning::$TARGET is already published. A dry run will validate the tarball and parameters only and will skip npm publish."
             else
               echo "::error::$TARGET is already published. See docs/release/RELEASE.md section 6 before retrying."
               exit 1
@@ -150,12 +153,20 @@ jobs:
               exit 1
             fi
           fi
-      - name: Pack and publish @xunserver/xui
+
+          if [ -n "${GITHUB_OUTPUT:-}" ]; then
+            echo "already_published=$ALREADY_PUBLISHED" >> "$GITHUB_OUTPUT"
+          fi
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            echo "Dry run: registry and tag state validated. No registry write or provenance signature is produced."
+          fi
+      - name: Pack and validate tarball
+        id: pack
         shell: bash
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}
         run: |
           set -euo pipefail
-          DRY=()
-          if [ "${{ inputs.dry_run }}" = "true" ]; then DRY=(--dry-run); fi
           PACK_ROOT="$(mktemp -d)"
           pnpm --filter @xunserver/xui pack --pack-destination "$PACK_ROOT" >/dev/null
           TGZ="$(find "$PACK_ROOT" -maxdepth 1 -name '*.tgz' -print -quit)"
@@ -168,6 +179,24 @@ jobs:
             echo "::error::expected exactly one package.json in the tarball, found $MANIFESTS"
             exit 1
           fi
+          if [ -n "${GITHUB_OUTPUT:-}" ]; then
+            echo "tarball=$TGZ" >> "$GITHUB_OUTPUT"
+          fi
+          if [ "$DRY_RUN" = "true" ]; then
+            echo "Dry run: tarball and publish parameters validated only; nothing is written to the registry and no provenance is signed."
+          fi
+      - name: Publish @xunserver/xui
+        shell: bash
+        env:
+          TGZ: ${{ steps.pack.outputs.tarball }}
+        run: |
+          set -euo pipefail
+          if [ "${{ inputs.dry_run }}" = "true" ] && [ "${{ steps.preflight.outputs.already_published }}" = "true" ]; then
+            echo "Dry run: $TGZ is already published; skipping npm publish. Only packing and parameters were validated."
+            exit 0
+          fi
+          DRY=()
+          if [ "${{ inputs.dry_run }}" = "true" ]; then DRY=(--dry-run); fi
           npm publish "$TGZ" "${DRY[@]}" --provenance --access public --tag "${{ inputs.dist_tag }}"
 
   tag:
