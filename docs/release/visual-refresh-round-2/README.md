@@ -110,6 +110,7 @@ pnpm verify          # 构建、类型、单元、consumer、打包、契约、�
 pnpm docs:check      # 生成产物一致
 pnpm test:docs       # 123 个文档测试
 XUI_PW_PORT_OFFSET=3000 pnpm test:visual             # 18 通过 / 12 跳过
+XUI_PW_PORT_OFFSET=3000 pnpm test:browser            # 489 通过 / 828 跳过（项目矩阵）
 XUI_PW_PORT_OFFSET=3000 pnpm exec playwright test \
   tests/browser/docs.spec.ts tests/browser/docs-a11y.spec.ts \
   tests/browser/docs-visual.spec.ts tests/browser/docs-forms.spec.ts --project=docs
@@ -119,6 +120,7 @@ XUI_PW_PORT_OFFSET=3000 pnpm exec playwright test \
 - `tests/browser/docs-forms.spec.ts` 是第二轮新增的回归：状态辨识、焦点环、错误 / 禁用、组合控件交互、主题与密度预览、CJK 平台字体以及 320 / 390 px 溢出。
 - `tests/browser/visual.spec.ts` 与 `tests/contracts/frozen-visual.json` 已按有意视觉变更更新；契约快照通过 `pnpm contracts:update` 重新生成。
 - Date Picker 在中文文档中使用年-月-日顺序（`zh-CN`），英文页保持月-日-年；相关文档测试已改为按 `data-segment-type` 定位，保留输入、粘贴、清除、提交与非法输入契约。
+- DataGrid 列宽测试在读取缩放句柄前先把表头滚入视口。表单控件略微增高后 fixture 页面变长，拖拽交互本身未变。
 
 ## 遗留事项
 
