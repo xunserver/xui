@@ -121,7 +121,7 @@ test.describe('docs visual evidence', () => {
     await page.goto('/guides/installation/')
     await installVisualFonts(page)
     await page.evaluate(() => document.fonts.ready)
-    await expectBundledFontRendered(page, '.docs-prose pre code')
+    await expectBundledFontRendered(page, '[data-testid="docs-code-first-pre"] code')
     await capture(page, testInfo, 'docs--dark--guide-code--1440x900')
 
     await page.goto('/components/button/')

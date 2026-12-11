@@ -52,7 +52,7 @@ export function ExampleFrame({
         {description ? <p>{description}</p> : null}
       </header>
       <div className="docs-example-render">
-        <ExampleProviders>
+        <ExampleProviders locale={lang === 'zh' ? 'zh-CN' : 'en-US'}>
           <Example />
         </ExampleProviders>
       </div>

@@ -36,6 +36,7 @@ theming:
     - --native-select-bg
     - --native-select-border
     - --native-select-fg
+    - --native-select-icon
 related:
   - field
   - input
@@ -121,6 +122,7 @@ import { NativeSelect } from '@xui/react'
 - `--native-select-bg`
 - `--native-select-border`
 - `--native-select-fg`
+- `--native-select-icon`
 
 ## 示例
 ### 基础用法

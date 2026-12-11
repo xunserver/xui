@@ -312,7 +312,7 @@ test('captures the Phase 6 grid and state sweep', async ({ page }, testInfo) => 
         expect(await segment.evaluate((element) => element.matches(':focus-visible'))).toBe(true)
       }
       if (component.key === 'date-picker' && state === 'invalid') {
-        const field = page.locator('[data-testid="p7-date-picker"] .xui-date-picker-field')
+        const field = page.locator('[data-testid="p7-date-picker"] .xui-date-picker')
         const colors = await field.evaluate((element) => {
           const scope = element.closest('[data-xui-theme]')
           const probe = document.createElement('div')
@@ -598,7 +598,7 @@ test('captures the Phase 7 grid and state sweep', async ({ page }, testInfo) => 
         expect(await segment.evaluate((element) => element.matches(':focus-visible'))).toBe(true)
       }
       if (component.key === 'date-picker' && state === 'invalid') {
-        const field = page.locator('[data-testid="p7-date-picker"] .xui-date-picker-field')
+        const field = page.locator('[data-testid="p7-date-picker"] .xui-date-picker')
         const colors = await field.evaluate((element) => {
           const scope = element.closest('[data-xui-theme]')
           const probe = document.createElement('div')

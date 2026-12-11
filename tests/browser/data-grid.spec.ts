@@ -194,6 +194,7 @@ test.describe('Phase 9 DataGrid', () => {
   test('resizes a column from the header handle', async ({ page }) => {
     const grid = page.getByTestId('data-grid')
     const header = grid.locator('[role="columnheader"][data-column-id="price"]')
+    await header.scrollIntoViewIfNeeded()
     const initial = await header.boundingBox()
     const handle = header.locator('.xui-data-grid-resize-handle')
     const grip = await handle.boundingBox()

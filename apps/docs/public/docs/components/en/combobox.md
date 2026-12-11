@@ -49,6 +49,7 @@ theming:
   cssVariables:
     - --combobox-bg
     - --combobox-border
+    - --combobox-icon
     - --combobox-content-bg
     - --combobox-content-border
 related:
@@ -203,6 +204,7 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 - `--combobox-border`
 - `--combobox-content-bg`
 - `--combobox-content-border`
+- `--combobox-icon`
 
 ## Examples
 

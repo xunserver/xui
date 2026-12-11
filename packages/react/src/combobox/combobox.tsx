@@ -72,18 +72,21 @@ export const ComboboxInput = forwardRef<HTMLInputElement, ComboboxInputProps>(
       .join(' ')
 
     return (
-      <InternalComboboxInput
-        {...props}
-        ref={ref}
-        id={resolvedId}
-        required={resolvedRequired}
-        disabled={resolvedDisabled}
-        aria-invalid={resolvedInvalid}
-        aria-describedby={describedBy === '' ? undefined : describedBy}
-        className={joinClassNames('xui-combobox-input', className)}
-        data-invalid={invalid ? '' : undefined}
-        data-disabled={resolvedDisabled ? '' : undefined}
-      />
+      <span className="xui-combobox-field">
+        <span className="xui-combobox-icon" aria-hidden="true" />
+        <InternalComboboxInput
+          {...props}
+          ref={ref}
+          id={resolvedId}
+          required={resolvedRequired}
+          disabled={resolvedDisabled}
+          aria-invalid={resolvedInvalid}
+          aria-describedby={describedBy === '' ? undefined : describedBy}
+          className={joinClassNames('xui-combobox-input', className)}
+          data-invalid={invalid ? '' : undefined}
+          data-disabled={resolvedDisabled ? '' : undefined}
+        />
+      </span>
     )
   },
 )

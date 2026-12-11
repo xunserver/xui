@@ -7,7 +7,7 @@ const reuseExistingServer = process.env.XUI_REUSE_SERVERS === '1'
 
 const docsOnly =
   process.argv.includes('--project=docs') ||
-  process.argv.some((argument) => /docs(?:-visual|-a11y)?\.spec\.ts/.test(argument))
+  process.argv.some((argument) => /docs(?:-visual|-a11y|-forms)?\.spec\.ts/.test(argument))
 
 function server(name: string, command: string, url: string) {
   return {
@@ -65,7 +65,7 @@ const docsServer = server(
 )
 
 const webServer = docsOnly ? [docsServer] : [...fixtureServers, docsServer]
-const docsTestIgnore = /docs(?:-visual|-a11y)?\.spec\.ts/
+const docsTestIgnore = /docs(?:-visual|-a11y|-forms)?\.spec\.ts/
 
 export default defineConfig({
   testDir: 'tests/browser',

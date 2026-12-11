@@ -111,6 +111,12 @@ export function ComponentProbe() {
           <IconButton data-testid="icon-button" label="Close panel">
             ×
           </IconButton>
+          <IconButton data-testid="icon-button-loading" label="Saving" loading>
+            ↻
+          </IconButton>
+          <IconButton data-testid="icon-button-loading-sm" label="Saving small" size="sm" loading>
+            ↻
+          </IconButton>
           <ButtonGroup data-testid="button-group">
             <Button>One</Button>
             <Button>Two</Button>

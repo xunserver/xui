@@ -50,6 +50,7 @@ theming:
   cssVariables:
     - --combobox-bg
     - --combobox-border
+    - --combobox-icon
     - --combobox-content-bg
     - --combobox-content-border
 related:
@@ -208,6 +209,7 @@ import { Combobox } from '@xui/react'
 - `--combobox-border`
 - `--combobox-content-bg`
 - `--combobox-content-border`
+- `--combobox-icon`
 
 ## 示例
 ### 基础用法

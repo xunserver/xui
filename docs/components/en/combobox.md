@@ -49,6 +49,7 @@ theming:
   cssVariables:
     - --combobox-bg
     - --combobox-border
+    - --combobox-icon
     - --combobox-content-bg
     - --combobox-content-border
 related:

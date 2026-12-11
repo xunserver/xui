@@ -35,6 +35,7 @@ theming:
     - --native-select-bg
     - --native-select-border
     - --native-select-fg
+    - --native-select-icon
 related:
   - field
   - input
