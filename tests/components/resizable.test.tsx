@@ -7,11 +7,11 @@ import {
   ResizableHandle,
   ResizablePanel,
   ResizableRoot,
-} from '../../packages/react/src/resizable/index.ts'
+} from '../../packages/xui/src/resizable/index.ts'
 import {
   fromResizableLayout,
   toResizableLayout,
-} from '../../packages/react/src/internal/layout/index.ts'
+} from '../../packages/xui/src/internal/layout/index.ts'
 
 ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 

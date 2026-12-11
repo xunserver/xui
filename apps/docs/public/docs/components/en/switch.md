@@ -2,8 +2,8 @@
 name: Switch
 slug: switch
 category: forms
-package: "@xui/react"
-importPath: "@xui/react/switch"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/switch"
 stability: stable
 since: 1.0.0-rc.0
 summary: Persistent on/off control with switch semantics.
@@ -62,12 +62,12 @@ Switch turns a persistent setting on or off. Use Checkbox for form choices and T
 ## Usage
 
 ```tsx
-import { Switch } from '@xui/react'
+import { Switch } from '@xunserver/xui'
 
 <Switch aria-label="Live updates" defaultChecked />
 ```
 
-Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/switch`. Only components that own browser state need a client boundary.
+Server-safe: import the namespace from `@xunserver/xui` or the part from `@xunserver/xui/switch`. Only components that own browser state need a client boundary.
 
 ## Props
 
@@ -127,7 +127,7 @@ Associate a label with a switch that applies immediately.
 Published source: [`docs/examples/switch/basic.tsx`](../examples/switch/basic.tsx).
 
 ```tsx
-import { Switch } from '@xui/react'
+import { Switch } from '@xunserver/xui'
 
 export default function SwitchBasic() {
   return (
@@ -145,7 +145,7 @@ Show on, off, and disabled states.
 Published source: [`docs/examples/switch/states.tsx`](../examples/switch/states.tsx).
 
 ```tsx
-import { Switch } from '@xui/react'
+import { Switch } from '@xunserver/xui'
 
 export default function SwitchStates() {
   return (

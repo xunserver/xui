@@ -2,8 +2,8 @@
 name: AlertDialog
 slug: alert-dialog
 category: overlay
-package: "@xui/react"
-importPath: "@xui/react/alert-dialog"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/alert-dialog"
 stability: stable
 since: 1.0.0-rc.0
 summary: Modal confirmation dialog for destructive or irreversible actions.
@@ -97,7 +97,7 @@ AlertDialog forces a confirm or cancel decision. Use it for irreversible actions
 ## Usage
 
 ```tsx
-import { AlertDialog } from '@xui/react'
+import { AlertDialog } from '@xunserver/xui'
 
 <AlertDialog.Root>
   <AlertDialog.Trigger>Delete</AlertDialog.Trigger>
@@ -105,7 +105,7 @@ import { AlertDialog } from '@xui/react'
 </AlertDialog.Root>
 ```
 
-Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/alert-dialog`. Only components that own browser state need a client boundary.
+Server-safe: import the namespace from `@xunserver/xui` or the part from `@xunserver/xui/alert-dialog`. Only components that own browser state need a client boundary.
 
 ## Props
 
@@ -287,7 +287,7 @@ Require an explicit confirm or cancel before a destructive delete.
 Published source: [`docs/examples/alert-dialog/basic.tsx`](../examples/alert-dialog/basic.tsx).
 
 ```tsx
-import { AlertDialog } from '@xui/react'
+import { AlertDialog } from '@xunserver/xui'
 
 export default function AlertDialogBasic() {
   return (
@@ -318,7 +318,7 @@ Present an irreversible action with a danger button and spell out the consequenc
 Published source: [`docs/examples/alert-dialog/destructive.tsx`](../examples/alert-dialog/destructive.tsx).
 
 ```tsx
-import { AlertDialog, Button } from '@xui/react'
+import { AlertDialog, Button } from '@xunserver/xui'
 
 export default function AlertDialogDestructive() {
   return (

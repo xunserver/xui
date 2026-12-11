@@ -63,7 +63,7 @@ function firstLine(relative: string): string | undefined {
 }
 
 function publicFiles(directory: string): string[] {
-  return readdirSync(path.join(repoRoot(), 'packages/react/src', directory)).filter((name) =>
+  return readdirSync(path.join(repoRoot(), 'packages/xui/src', directory)).filter((name) =>
     /\.(ts|tsx)$/.test(name),
   )
 }
@@ -77,7 +77,7 @@ function cssBlock(css: string, selector: string): string {
 
 describe('Phase 6 public contract', () => {
   it('keeps the Phase 6 subpaths as later phases expand the map', () => {
-    const pkg = readRepoJson<{ exports: Record<string, unknown> }>('packages/react/package.json')
+    const pkg = readRepoJson<{ exports: Record<string, unknown> }>('packages/xui/package.json')
     expect(Object.keys(pkg.exports)).toEqual(
       expect.arrayContaining([
         '.',
@@ -92,8 +92,8 @@ describe('Phase 6 public contract', () => {
   it('marks every part module as client and every namespace index as server-safe', () => {
     for (const directory of phase6Directories) {
       const part = `${directory}/${directory}.tsx`
-      expect(firstLine(`packages/react/src/${part}`), part).toBe("'use client'")
-      expect(firstLine(`packages/react/src/${directory}/index.ts`), directory).not.toBe(
+      expect(firstLine(`packages/xui/src/${part}`), part).toBe("'use client'")
+      expect(firstLine(`packages/xui/src/${directory}/index.ts`), directory).not.toBe(
         "'use client'",
       )
     }
@@ -107,11 +107,11 @@ describe('Phase 6 public contract', () => {
       ['Table', 'table'],
     ]
     for (const [name, directory] of namespaces) {
-      expect(readRepoText(`packages/react/src/${directory}/index.ts`), directory).toContain(
+      expect(readRepoText(`packages/xui/src/${directory}/index.ts`), directory).toContain(
         `export const ${name} = {`,
       )
       expect(
-        readRepoText(`packages/react/src/${directory}/${directory}.tsx`),
+        readRepoText(`packages/xui/src/${directory}/${directory}.tsx`),
         directory,
       ).not.toContain(`export const ${name} = {`)
     }
@@ -120,13 +120,13 @@ describe('Phase 6 public contract', () => {
   it('keeps engine packages out of public modules', () => {
     for (const directory of phase6Directories) {
       for (const file of publicFiles(directory)) {
-        const source = readRepoText(`packages/react/src/${directory}/${file}`)
+        const source = readRepoText(`packages/xui/src/${directory}/${file}`)
         for (const forbidden of [
           '@radix-ui',
           'react-resizable-panels',
           '@tanstack/react-virtual',
           '@tanstack/virtual',
-          '@xui/data-grid',
+          '@xunserver/xui/data-grid',
         ]) {
           expect(source, `${directory}/${file}`).not.toContain(forbidden)
         }
@@ -137,7 +137,7 @@ describe('Phase 6 public contract', () => {
   it('does not expose composition aliases, workspace APIs, or DataGrid behavior', () => {
     for (const directory of phase6Directories) {
       for (const file of publicFiles(directory)) {
-        const source = readRepoText(`packages/react/src/${directory}/${file}`)
+        const source = readRepoText(`packages/xui/src/${directory}/${file}`)
         for (const forbidden of [
           'asChild',
           'component:',
@@ -158,7 +158,7 @@ describe('Phase 6 public contract', () => {
     const offenders: string[] = []
     for (const directory of phase6Directories) {
       for (const file of publicFiles(directory)) {
-        const relative = `packages/react/src/${directory}/${file}`
+        const relative = `packages/xui/src/${directory}/${file}`
         const source = readRepoText(relative)
         for (const identifier of enginePrivateIdentifiers) {
           if (new RegExp(`^\\s*${identifier}\\??\\s*:`, 'm').test(source)) {
@@ -171,7 +171,7 @@ describe('Phase 6 public contract', () => {
   })
 
   it('uses only documented classes and data attributes in public CSS', () => {
-    const css = readRepoText('packages/react/src/styles.css')
+    const css = readRepoText('packages/xui/src/styles.css')
     for (const marker of [
       '.xui-toolbar',
       '.xui-toolbar-item',
@@ -220,7 +220,7 @@ describe('Phase 6 public contract', () => {
   })
 
   it('documents the component boundaries', () => {
-    const readme = readRepoText('packages/react/README.md')
+    const readme = readRepoText('packages/xui/README.md')
     expect(readme).toMatch(/Panel does not resize, collapse, dock, drag/i)
     expect(readme).toMatch(/Resizable does not dock, detach, or float/i)
     expect(readme).toMatch(/Table is not a DataGrid/i)
@@ -232,7 +232,7 @@ describe('Phase 6 public contract', () => {
     const pkg = readRepoJson<{
       dependencies?: Record<string, string>
       peerDependencies: Record<string, string>
-    }>('packages/react/package.json')
+    }>('packages/xui/package.json')
     expect(pkg.dependencies?.['react-resizable-panels']).toBe('4.27.1')
     expect(pkg.peerDependencies['react-resizable-panels']).toBeUndefined()
   })

@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { Panel, Resizable, Table, Tabs, Toolbar } from '@xui/react'
+import { Panel, Resizable, Table, Tabs, Toolbar } from '@xunserver/xui'
 
 declare global {
   interface Window {

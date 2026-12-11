@@ -1,4 +1,4 @@
-import { Table } from '@xui/react'
+import { Table } from '@xunserver/xui'
 
 export default function TableBasic() {
   return (

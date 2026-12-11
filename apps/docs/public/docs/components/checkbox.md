@@ -3,8 +3,8 @@ name: Checkbox
 nameZh: 复选框
 slug: checkbox
 category: forms
-package: "@xui/react"
-importPath: "@xui/react/checkbox"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/checkbox"
 stability: stable
 since: 1.0.0-rc.0
 summary: 支持布尔值和不确定状态的三态复选框。
@@ -69,12 +69,12 @@ Checkbox 表达可独立选择的多选项，支持布尔值和不确定状态�
 需要用户独立勾选多个项目时使用；立即生效的持久开关用 Switch，互斥选择用 RadioGroup。
 
 ```tsx
-import { Checkbox } from '@xui/react'
+import { Checkbox } from '@xunserver/xui'
 
 <Checkbox aria-label="Hedge position" defaultChecked />
 ```
 
-服务端安全（Server-safe）： 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/checkbox` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+服务端安全（Server-safe）： 可以从 `@xunserver/xui` 导入命名空间，或从 `@xunserver/xui/checkbox` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
 ## 属性
 ### `Checkbox`
@@ -131,7 +131,7 @@ import { Checkbox } from '@xui/react'
 已发布源码：[`docs/examples/checkbox/basic.tsx`](../examples/checkbox/basic.tsx)。
 
 ```tsx
-import { Checkbox } from '@xui/react'
+import { Checkbox } from '@xunserver/xui'
 
 export default function CheckboxBasic() {
   return (
@@ -149,7 +149,7 @@ export default function CheckboxBasic() {
 已发布源码：[`docs/examples/checkbox/states.tsx`](../examples/checkbox/states.tsx)。
 
 ```tsx
-import { Checkbox } from '@xui/react'
+import { Checkbox } from '@xunserver/xui'
 
 export default function CheckboxStates() {
   return (

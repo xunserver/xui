@@ -2,8 +2,8 @@
 name: Breadcrumb
 slug: breadcrumb
 category: navigation
-package: "@xui/react"
-importPath: "@xui/react/breadcrumb"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/breadcrumb"
 stability: stable
 since: 1.0.0-rc.0
 summary: Semantic trail of links ending in the current page.
@@ -77,7 +77,7 @@ Breadcrumb shows the path to the current page. Intermediate items are links; the
 ## Usage
 
 ```tsx
-import { Breadcrumb } from '@xui/react'
+import { Breadcrumb } from '@xunserver/xui'
 
 <Breadcrumb.Root>
   <Breadcrumb.List>
@@ -88,7 +88,7 @@ import { Breadcrumb } from '@xui/react'
 </Breadcrumb.Root>
 ```
 
-Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/breadcrumb`. Only components that own browser state need a client boundary.
+Server-safe: import the namespace from `@xunserver/xui` or the part from `@xunserver/xui/breadcrumb`. Only components that own browser state need a client boundary.
 
 ## Props
 

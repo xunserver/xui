@@ -1,4 +1,4 @@
-import { Avatar } from '@xui/react'
+import { Avatar } from '@xunserver/xui'
 
 export default function AvatarBasic() {
   return (

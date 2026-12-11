@@ -1,8 +1,8 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { Dialog } from '@xui/react/dialog'
-import { Toast, useToast } from '@xui/react/toast'
+import { Dialog } from '@xunserver/xui/dialog'
+import { Toast, useToast } from '@xunserver/xui/toast'
 
 function ToastTrigger() {
   const { show } = useToast()

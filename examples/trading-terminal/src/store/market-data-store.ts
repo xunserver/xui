@@ -1,4 +1,4 @@
-import type { DataGridCellKey } from '@xui/data-grid'
+import type { DataGridCellKey } from '@xunserver/xui/data-grid'
 import { createSeed } from './seed.js'
 import type {
   ActivityEvent,

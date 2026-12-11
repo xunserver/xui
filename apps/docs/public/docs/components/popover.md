@@ -3,8 +3,8 @@ name: Popover
 nameZh: 气泡卡片
 slug: popover
 category: overlay
-package: "@xui/react"
-importPath: "@xui/react/popover"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/popover"
 stability: stable
 since: 1.0.0-rc.0
 summary: 锚定在触发器上的非模态浮层。
@@ -91,7 +91,7 @@ Popover 把可交互的浮层锚定到触发器上。纯文字提示用 Tooltip�
 点击触发器打开气泡卡片；内容可以包含按钮、输入等交互元素。
 
 ```tsx
-import { Popover } from '@xui/react'
+import { Popover } from '@xunserver/xui'
 
 <Popover.Root>
   <Popover.Trigger>Details</Popover.Trigger>
@@ -99,7 +99,7 @@ import { Popover } from '@xui/react'
 </Popover.Root>
 ```
 
-服务端安全（Server-safe）： 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/popover` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+服务端安全（Server-safe）： 可以从 `@xunserver/xui` 导入命名空间，或从 `@xunserver/xui/popover` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
 ## 属性
 ### `Popover.Root`
@@ -209,7 +209,7 @@ _None._
 已发布源码：[`docs/examples/popover/basic.tsx`](../examples/popover/basic.tsx)。
 
 ```tsx
-import { Popover } from '@xui/react'
+import { Popover } from '@xunserver/xui'
 
 export default function PopoverBasic() {
   return (
@@ -234,7 +234,7 @@ export default function PopoverBasic() {
 
 ```tsx
 import { useState } from 'react'
-import { Popover } from '@xui/react'
+import { Popover } from '@xunserver/xui'
 
 export default function PopoverControlled() {
   const [open, setOpen] = useState(false)
@@ -261,7 +261,7 @@ export default function PopoverControlled() {
 已发布源码：[`docs/examples/popover/placement.tsx`](../examples/popover/placement.tsx)。
 
 ```tsx
-import { Popover } from '@xui/react'
+import { Popover } from '@xunserver/xui'
 
 export default function PopoverPlacement() {
   return (

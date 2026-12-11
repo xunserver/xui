@@ -1,9 +1,9 @@
 import { readFileSync } from 'node:fs'
-import { XuiVirtualizerEngine } from '../dist/engine/adapter.js'
-import { resolveColumns } from '../dist/model/columns.js'
-import { normalizeState } from '../dist/model/state.js'
-import { sortRows } from '../dist/model/sorting.js'
-import { GridFrameScheduler } from '../dist/realtime/frame-scheduler.js'
+import { XuiVirtualizerEngine } from '../dist/data-grid/engine/adapter.js'
+import { resolveColumns } from '../dist/data-grid/model/columns.js'
+import { normalizeState } from '../dist/data-grid/model/state.js'
+import { sortRows } from '../dist/data-grid/model/sorting.js'
+import { GridFrameScheduler } from '../dist/data-grid/realtime/frame-scheduler.js'
 
 const scenario = JSON.parse(
   readFileSync(new URL('./scenario.json', import.meta.url), 'utf8'),

@@ -12,7 +12,7 @@ import {
   Popover,
   Select,
   Tooltip,
-} from '@xui/react'
+} from '@xunserver/xui'
 
 type Theme = string
 

@@ -24,12 +24,7 @@ type Pkg = {
 
 type RootPackage = { scripts: Record<string, string> }
 
-const packages = [
-  { directory: 'packages/theme', hasPeers: false },
-  { directory: 'packages/react', hasPeers: true },
-  { directory: 'packages/tailwind', hasPeers: true },
-  { directory: 'packages/data-grid', hasPeers: true },
-] as const
+const packages = [{ directory: 'packages/xui', hasPeers: true }] as const
 
 describe('release workflow', () => {
   const yaml = readRepoText('.github/workflows/release.yml')
@@ -119,7 +114,7 @@ describe('release workflow', () => {
     const runbook = readRepoText('docs/release/RELEASE.md')
     expect(runbook).toContain('changeset pre enter rc')
     expect(runbook).toContain(
-      '临时把 @xui/data-grid 加入 .changeset/config.json 的 ignore',
+      '临时把 @xunserver/xui/data-grid 加入 .changeset/config.json 的 ignore',
     )
     expect(runbook).toContain('恢复为原来的四个 fixture')
     expect(runbook).toContain('changesets 3.0.3')
@@ -133,7 +128,7 @@ describe('release workflow', () => {
     const section = runbook.slice(start, runbook.indexOf('\n## 5.', start))
     expect(section).toContain('pnpm changeset pre exit')
     expect(section).toContain('1.0.0')
-    expect(section).toContain('临时把 @xui/data-grid')
+    expect(section).toContain('临时把 @xunserver/xui/data-grid')
     expect(section).toContain('updateInternalDependencies: patch')
     expect(section).toContain('无条件')
   })
@@ -178,7 +173,7 @@ describe('release workflow', () => {
     expect(publishStart).toBeGreaterThan(start)
 
     const preflight = yaml.slice(start, publishStart)
-    expect(preflight).toContain('npm view "@xui/react@')
+    expect(preflight).toContain('npm view "@xunserver/xui@')
     expect(preflight).toContain('Publish Core first')
     expect(preflight).toContain('git ls-remote --tags')
     expect(preflight).toContain('refs/tags/v$CORE_VERSION')
@@ -247,10 +242,10 @@ describe('release workflow', () => {
 
     const coreBlock = yaml.slice(coreStart, gridStart)
     expect(coreBlock).toContain('if: ${{ inputs.publish_core }}')
-    expect(coreBlock).toContain('@xui/theme')
-    expect(coreBlock).toContain('@xui/react')
-    expect(coreBlock).toContain('@xui/tailwind')
-    expect(coreBlock).not.toContain('@xui/data-grid')
+    expect(coreBlock).toContain('@xunserver/xui/theme.css')
+    expect(coreBlock).toContain('@xunserver/xui')
+    expect(coreBlock).toContain('@xunserver/xui/tailwind')
+    expect(coreBlock).not.toContain('@xunserver/xui/data-grid')
   })
 
   it('publishes data-grid separately under the beta tag', () => {
@@ -259,7 +254,7 @@ describe('release workflow', () => {
 
     const gridBlock = yaml.slice(gridStart, yaml.indexOf('\n  tag:'))
     expect(gridBlock).toContain('if: ${{ inputs.publish_data_grid }}')
-    expect(gridBlock).toContain('pack_and_publish @xui/data-grid beta')
+    expect(gridBlock).toContain('pack_and_publish @xunserver/xui/data-grid beta')
     expect(gridBlock).toContain('npm publish "$tgz"')
   })
 
@@ -351,7 +346,7 @@ describe('release runbook', () => {
   it('documents Core-first data-grid publishing and manual tag recovery', () => {
     const document = readRepoText('docs/release/RELEASE.md')
     expect(document).toContain('publish Core first')
-    expect(document).toContain('@xui/react@<version>')
+    expect(document).toContain('@xunserver/xui@<version>')
     expect(document).toContain('git tag v<version>')
     expect(document).toContain('gh release create v<version>')
   })
@@ -384,7 +379,7 @@ describe('release runbook', () => {
     const document = readRepoText('docs/release/RELEASE.md')
     expect(document).toContain('Core 串行发布部分失败')
     expect(document).toContain('判断发到哪一步')
-    expect(document).toContain('npm view "@xui/theme@<version>" version --json')
+    expect(document).toContain('npm view "@xunserver/xui/theme.css@<version>" version --json')
     expect(document).toContain('不要直接整轮重跑')
     expect(document).toContain('pnpm-lock.yaml')
     expect(document).toContain('pnpm install --frozen-lockfile')

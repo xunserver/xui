@@ -1,4 +1,4 @@
-import { Textarea } from '@xui/react'
+import { Textarea } from '@xunserver/xui'
 
 export default function TextareaBasic() {
   return (

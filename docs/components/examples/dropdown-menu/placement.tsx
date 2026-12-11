@@ -1,4 +1,4 @@
-import { DropdownMenu } from '@xui/react'
+import { DropdownMenu } from '@xunserver/xui'
 
 export default function DropdownMenuPlacement() {
   return (

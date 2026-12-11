@@ -3,8 +3,8 @@ name: Switch
 nameZh: 开关
 slug: switch
 category: forms
-package: "@xui/react"
-importPath: "@xui/react/switch"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/switch"
 stability: stable
 since: 1.0.0-rc.0
 summary: 具有开关语义的持久化开关控件。
@@ -68,12 +68,12 @@ Switch 是立即生效的持久开关，使用 `role="switch"` 和 `aria-checked
 需要立即切换持久设置时使用；需要保存后才生效的选择用 Checkbox。
 
 ```tsx
-import { Switch } from '@xui/react'
+import { Switch } from '@xunserver/xui'
 
 <Switch aria-label="Live updates" defaultChecked />
 ```
 
-服务端安全（Server-safe）： 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/switch` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+服务端安全（Server-safe）： 可以从 `@xunserver/xui` 导入命名空间，或从 `@xunserver/xui/switch` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
 ## 属性
 ### `Switch`
@@ -129,7 +129,7 @@ import { Switch } from '@xui/react'
 已发布源码：[`docs/examples/switch/basic.tsx`](../examples/switch/basic.tsx)。
 
 ```tsx
-import { Switch } from '@xui/react'
+import { Switch } from '@xunserver/xui'
 
 export default function SwitchBasic() {
   return (
@@ -147,7 +147,7 @@ export default function SwitchBasic() {
 已发布源码：[`docs/examples/switch/states.tsx`](../examples/switch/states.tsx)。
 
 ```tsx
-import { Switch } from '@xui/react'
+import { Switch } from '@xunserver/xui'
 
 export default function SwitchStates() {
   return (

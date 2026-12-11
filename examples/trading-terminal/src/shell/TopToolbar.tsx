@@ -3,7 +3,7 @@ import {
   NativeSelect,
   Toolbar,
   Tooltip,
-} from '@xui/react'
+} from '@xunserver/xui'
 import { marketData } from '../store/market-data-store.js'
 import { StrategyEditor } from '../domain/StrategyEditor.js'
 import { SymbolPicker } from '../domain/SymbolPicker.js'

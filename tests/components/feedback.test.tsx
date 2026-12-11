@@ -8,17 +8,17 @@ import {
   AlertDescription,
   AlertRoot,
   AlertTitle,
-} from '../../packages/react/src/alert/index.ts'
+} from '../../packages/xui/src/alert/index.ts'
 import {
   EmptyState,
   EmptyStateActions,
   EmptyStateDescription,
   EmptyStateRoot,
   EmptyStateTitle,
-} from '../../packages/react/src/empty-state/index.ts'
-import { Progress } from '../../packages/react/src/progress/index.ts'
-import { Skeleton } from '../../packages/react/src/skeleton/index.ts'
-import { Spinner } from '../../packages/react/src/spinner/index.ts'
+} from '../../packages/xui/src/empty-state/index.ts'
+import { Progress } from '../../packages/xui/src/progress/index.ts'
+import { Skeleton } from '../../packages/xui/src/skeleton/index.ts'
+import { Spinner } from '../../packages/xui/src/spinner/index.ts'
 
 ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 

@@ -2,8 +2,8 @@
 name: Input
 slug: input
 category: forms
-package: "@xui/react"
-importPath: "@xui/react/input"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/input"
 stability: stable
 since: 1.0.0-rc.0
 summary: Native text input with the XUI control surface.
@@ -68,7 +68,7 @@ Use `type` for native validation and keyboard behavior (`email`, `password`, `se
 ## Usage
 
 ```tsx
-import { Field, Input } from '@xui/react'
+import { Field, Input } from '@xunserver/xui'
 
 <Field.Root>
   <Field.Label>Email</Field.Label>
@@ -79,7 +79,7 @@ import { Field, Input } from '@xui/react'
 <Input aria-label="Read only" readOnly defaultValue="Locked" />
 ```
 
-Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/input`. Only components that own browser state need a client boundary.
+Server-safe: import the namespace from `@xunserver/xui` or the part from `@xunserver/xui/input`. Only components that own browser state need a client boundary.
 
 ## Props
 

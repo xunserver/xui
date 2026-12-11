@@ -1,4 +1,4 @@
-import { Checkbox } from '@xui/react'
+import { Checkbox } from '@xunserver/xui'
 
 export default function CheckboxStates() {
   return (

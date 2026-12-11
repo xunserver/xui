@@ -3,8 +3,8 @@ name: Toolbar
 nameZh: 工具栏
 slug: toolbar
 category: desktop
-package: "@xui/react"
-importPath: "@xui/react/toolbar"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/toolbar"
 stability: stable
 since: 1.0.0-rc.0
 summary: 用于桌面操作组的漫游焦点工具栏。
@@ -79,14 +79,14 @@ Toolbar 把桌面操作组织成工具栏，使用漫游焦点：方向键在操
 需要集中放置格式化、视图或编辑命令时使用；只需要贴合排列时用 ButtonGroup。
 
 ```tsx
-import { Toolbar } from '@xui/react'
+import { Toolbar } from '@xunserver/xui'
 
 <Toolbar.Root aria-label="Editor toolbar">
   <Toolbar.Item>Bold</Toolbar.Item>
 </Toolbar.Root>
 ```
 
-Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/toolbar` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+Server-safe: 可以从 `@xunserver/xui` 导入命名空间，或从 `@xunserver/xui/toolbar` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
 ## Props
 

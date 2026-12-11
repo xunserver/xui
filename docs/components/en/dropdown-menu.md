@@ -2,8 +2,8 @@
 name: DropdownMenu
 slug: dropdown-menu
 category: overlay
-package: "@xui/react"
-importPath: "@xui/react/dropdown-menu"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/dropdown-menu"
 stability: stable
 since: 1.0.0-rc.0
 summary: Button-triggered menu with checkbox, radio, and nested submenus.
@@ -115,7 +115,7 @@ DropdownMenu is an action menu attached to a button. It supports checkbox items,
 ## Usage
 
 ```tsx
-import { DropdownMenu } from '@xui/react'
+import { DropdownMenu } from '@xunserver/xui'
 
 <DropdownMenu.Root>
   <DropdownMenu.Trigger>Actions</DropdownMenu.Trigger>
@@ -123,7 +123,7 @@ import { DropdownMenu } from '@xui/react'
 </DropdownMenu.Root>
 ```
 
-Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/dropdown-menu`. Only components that own browser state need a client boundary.
+Server-safe: import the namespace from `@xunserver/xui` or the part from `@xunserver/xui/dropdown-menu`. Only components that own browser state need a client boundary.
 
 ## Props
 

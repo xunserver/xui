@@ -26,12 +26,9 @@ importers:
       '@types/react-dom':
         specifier: 19.2.7
         version: 19.2.7(@types/react@19.2.18)
-      '@xui/data-grid':
+      '@xunserver/xui':
         specifier: workspace:*
-        version: link:packages/data-grid
-      '@xui/react':
-        specifier: workspace:*
-        version: link:packages/react
+        version: link:packages/xui
       esbuild:
         specifier: 0.25.12
         version: 0.25.12
@@ -59,18 +56,9 @@ importers:
 
   apps/docs:
     dependencies:
-      '@xui/data-grid':
+      '@xunserver/xui':
         specifier: workspace:*
-        version: link:../../packages/data-grid
-      '@xui/react':
-        specifier: workspace:*
-        version: link:../../packages/react
-      '@xui/tailwind':
-        specifier: workspace:*
-        version: link:../../packages/tailwind
-      '@xui/theme':
-        specifier: workspace:*
-        version: link:../../packages/theme
+        version: link:../../packages/xui
       marked:
         specifier: 18.4.0
         version: 18.4.0
@@ -105,18 +93,9 @@ importers:
 
   examples/trading-terminal:
     dependencies:
-      '@xui/data-grid':
+      '@xunserver/xui':
         specifier: workspace:*
-        version: link:../../packages/data-grid
-      '@xui/react':
-        specifier: workspace:*
-        version: link:../../packages/react
-      '@xui/tailwind':
-        specifier: workspace:*
-        version: link:../../packages/tailwind
-      '@xui/theme':
-        specifier: workspace:*
-        version: link:../../packages/theme
+        version: link:../../packages/xui
       react:
         specifier: 19.2.0
         version: 19.2.0
@@ -145,12 +124,9 @@ importers:
 
   fixtures/company-theme:
     dependencies:
-      '@xui/react':
+      '@xunserver/xui':
         specifier: workspace:*
-        version: link:../../packages/react
-      '@xui/theme':
-        specifier: workspace:*
-        version: link:../../packages/theme
+        version: link:../../packages/xui
       react:
         specifier: 19.2.0
         version: 19.2.0
@@ -173,12 +149,9 @@ importers:
 
   fixtures/next-rsc:
     dependencies:
-      '@xui/react':
+      '@xunserver/xui':
         specifier: workspace:*
-        version: link:../../packages/react
-      '@xui/theme':
-        specifier: workspace:*
-        version: link:../../packages/theme
+        version: link:../../packages/xui
       next:
         specifier: 16.5.0
         version: 16.5.0(@babel/core@7.29.7)(@playwright/test@1.55.0)(@types/node@22.20.3)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
@@ -201,12 +174,9 @@ importers:
 
   fixtures/no-tailwind:
     dependencies:
-      '@xui/react':
+      '@xunserver/xui':
         specifier: workspace:*
-        version: link:../../packages/react
-      '@xui/theme':
-        specifier: workspace:*
-        version: link:../../packages/theme
+        version: link:../../packages/xui
       react:
         specifier: 19.2.0
         version: 19.2.0
@@ -229,12 +199,9 @@ importers:
 
   fixtures/visual-theme:
     dependencies:
-      '@xui/react':
+      '@xunserver/xui':
         specifier: workspace:*
-        version: link:../../packages/react
-      '@xui/theme':
-        specifier: workspace:*
-        version: link:../../packages/theme
+        version: link:../../packages/xui
       react:
         specifier: 19.2.0
         version: 19.2.0
@@ -257,18 +224,9 @@ importers:
 
   fixtures/vite-react:
     dependencies:
-      '@xui/data-grid':
+      '@xunserver/xui':
         specifier: workspace:*
-        version: link:../../packages/data-grid
-      '@xui/react':
-        specifier: workspace:*
-        version: link:../../packages/react
-      '@xui/tailwind':
-        specifier: workspace:*
-        version: link:../../packages/tailwind
-      '@xui/theme':
-        specifier: workspace:*
-        version: link:../../packages/theme
+        version: link:../../packages/xui
       react:
         specifier: 19.2.0
         version: 19.2.0
@@ -295,29 +253,7 @@ importers:
         specifier: 7.1.12
         version: 7.1.12(@types/node@22.20.3)(jiti@2.7.0)(lightningcss@1.32.0)(yaml@2.9.1)
 
-  packages/data-grid:
-    dependencies:
-      '@tanstack/react-virtual':
-        specifier: 3.14.32
-        version: 3.14.32(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
-      '@xui/react':
-        specifier: workspace:*
-        version: link:../react
-    devDependencies:
-      '@types/react':
-        specifier: 19.2.18
-        version: 19.2.18
-      '@types/react-dom':
-        specifier: 19.2.7
-        version: 19.2.7(@types/react@19.2.18)
-      react:
-        specifier: 19.2.0
-        version: 19.2.0
-      react-dom:
-        specifier: 19.2.0
-        version: 19.2.0(react@19.2.0)
-
-  packages/react:
+  packages/xui:
     dependencies:
       '@ariakit/react':
         specifier: 0.4.44
@@ -388,9 +324,15 @@ importers:
       '@react-stately/datepicker':
         specifier: 3.17.1
         version: 3.17.1(@types/react@19.2.18)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
+      '@tanstack/react-virtual':
+        specifier: 3.14.32
+        version: 3.14.32(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
       react-resizable-panels:
         specifier: 4.27.1
         version: 4.27.1(@types/react@19.2.18)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
+      tailwindcss:
+        specifier: ^4.0.0
+        version: 4.3.3
     devDependencies:
       '@types/react':
         specifier: 19.2.18
@@ -404,14 +346,6 @@ importers:
       react-dom:
         specifier: 19.2.0
         version: 19.2.0(react@19.2.0)
-
-  packages/tailwind:
-    dependencies:
-      tailwindcss:
-        specifier: ^4.0.0
-        version: 4.3.3
-
-  packages/theme: {}
 
 packages:
 

@@ -3,8 +3,8 @@ name: RadioGroup
 nameZh: 单选组
 slug: radio-group
 category: forms
-package: "@xui/react"
-importPath: "@xui/react/radio-group"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/radio-group"
 stability: stable
 since: 1.0.0-rc.0
 summary: 带漫游焦点的单选组，由 Radio 项组成。
@@ -78,7 +78,7 @@ RadioGroup 管理一组互斥选项，组持有选中值，方向键在组内移
 选项较少、需要一次看清全部选择时使用；选项较多时用 Select 或 Combobox。
 
 ```tsx
-import { Radio, RadioGroup } from '@xui/react'
+import { Radio, RadioGroup } from '@xunserver/xui'
 
 <RadioGroup defaultValue="free" aria-label="Plan">
   <Radio value="free">Free</Radio>
@@ -86,7 +86,7 @@ import { Radio, RadioGroup } from '@xui/react'
 </RadioGroup>
 ```
 
-Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/radio-group` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+Server-safe: 可以从 `@xunserver/xui` 导入命名空间，或从 `@xunserver/xui/radio-group` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
 ## Props
 

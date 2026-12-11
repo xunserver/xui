@@ -1,4 +1,4 @@
-import { Button, ButtonGroup } from '@xui/react'
+import { Button, ButtonGroup } from '@xunserver/xui'
 
 export default function ButtonGroupBasic() {
   return (

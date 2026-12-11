@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { DatePicker, Field, type XuiDate } from '@xui/react'
+import { DatePicker, Field, type XuiDate } from '@xunserver/xui'
 
 export default function DatePickerBasic() {
   const [value, setValue] = useState<XuiDate | null>('2026-03-05')

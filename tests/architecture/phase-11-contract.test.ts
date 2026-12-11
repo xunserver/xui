@@ -9,19 +9,26 @@ const readJson = (relative: string) =>
 const read = (relative: string) => readFileSync(path.join(root, relative), 'utf8')
 
 describe('Phase 11 frozen contracts', () => {
-  it('freezes every public export for the four packages', () => {
+  it('freezes every public export of the single package', () => {
     const frozen = readJson('tests/contracts/frozen-exports.json')
     expect(frozen.schemaVersion).toBe(1)
-    expect(frozen.packages['@xui/react'].root.length).toBeGreaterThan(200)
-    expect(Object.keys(frozen.packages['@xui/react'].subpaths)).toHaveLength(48)
-    expect(frozen.packages['@xui/data-grid'].root).toContain('DataGrid')
-    expect(frozen.packages['@xui/data-grid'].root).toContain('DataGridHandle')
-    expect(frozen.packages['@xui/theme'].subpaths).toEqual([
-      './tokens.css',
-      './trading-dark.css',
-      './trading-light.css',
-    ])
-    expect(frozen.packages['@xui/tailwind'].subpaths).toContain('.')
+    expect(Object.keys(frozen.packages)).toEqual(['@xunserver/xui'])
+    const single = frozen.packages['@xunserver/xui']
+    expect(single.root.length).toBeGreaterThan(200)
+    const jsSubpaths = Object.entries(single.subpaths)
+      .filter(([, names]) => Array.isArray(names) && names.length > 0)
+      .map(([key]) => key)
+    expect(jsSubpaths).toHaveLength(49)
+    expect(single.subpaths['./data-grid']).toContain('DataGrid')
+    expect(single.subpaths['./data-grid']).toContain('DataGridHandle')
+    expect(single.subpaths['./styles.css']).toEqual([])
+    expect(single.subpaths['./data-grid/styles.css']).toEqual([])
+    expect(single.subpaths['./theme.css']).toEqual([])
+    expect(single.subpaths['./theme/tokens.css']).toEqual([])
+    expect(single.subpaths['./theme/trading-dark.css']).toEqual([])
+    expect(single.subpaths['./theme/trading-light.css']).toEqual([])
+    expect(single.subpaths['./tailwind']).toEqual([])
+    expect(single.subpaths['./tailwind.css']).toEqual([])
   })
 
   it('freezes props, optionality, and literal unions', () => {
@@ -113,9 +120,9 @@ describe('Phase 11 frozen contracts', () => {
     const manifest = readJson('apps/docs/public/components.json')
     expect(manifest.components).toHaveLength(49)
     const exportsSnapshot = readJson('tests/contracts/frozen-exports.json')
-    const subpaths = Object.keys(exportsSnapshot.packages['@xui/react'].subpaths)
+    const subpaths = Object.keys(exportsSnapshot.packages['@xunserver/xui'].subpaths)
     for (const component of manifest.components) {
-      if (component.package === '@xui/react') {
+      if (component.package === '@xunserver/xui') {
         expect(subpaths).toContain(`./${component.slug}`)
       }
     }

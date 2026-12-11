@@ -3,8 +3,8 @@ name: Input
 nameZh: 输入框
 slug: input
 category: forms
-package: "@xui/react"
-importPath: "@xui/react/input"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/input"
 stability: stable
 since: 1.0.0-rc.0
 summary: 采用 XUI 控件外观的原生文本输入框。
@@ -69,7 +69,7 @@ Input 是采用 XUI 控件外观的原生 `<input>`。标签、描述和错误�
 Input 通常与 Field 组合，由 Field 提供标签和说明。禁用与只读状态应使用对应属性表达。
 
 ```tsx
-import { Field, Input } from '@xui/react'
+import { Field, Input } from '@xunserver/xui'
 
 <Field.Root>
   <Field.Label>Email</Field.Label>
@@ -80,7 +80,7 @@ import { Field, Input } from '@xui/react'
 <Input aria-label="Read only" readOnly defaultValue="Locked" />
 ```
 
-Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/input` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+Server-safe: 可以从 `@xunserver/xui` 导入命名空间，或从 `@xunserver/xui/input` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
 ## Props
 

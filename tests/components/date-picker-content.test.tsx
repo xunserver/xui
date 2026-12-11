@@ -2,8 +2,8 @@
 import { act, createElement, type ReactElement } from 'react'
 import { createRoot } from 'react-dom/client'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { DatePicker } from '../../packages/react/src/date-picker/index.ts'
-import { LocaleProvider } from '../../packages/react/src/locale/index.ts'
+import { DatePicker } from '../../packages/xui/src/date-picker/index.ts'
+import { LocaleProvider } from '../../packages/xui/src/locale/index.ts'
 
 ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 
@@ -11,8 +11,8 @@ const captured = vi.hoisted(() => ({
   content: null as Record<string, unknown> | null,
 }))
 
-vi.mock('../../packages/react/src/popover/index.ts', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('../../packages/react/src/popover/index.ts')>()
+vi.mock('../../packages/xui/src/popover/index.ts', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../../packages/xui/src/popover/index.ts')>()
   const { createElement: h } = await import('react')
   return {
     ...actual,

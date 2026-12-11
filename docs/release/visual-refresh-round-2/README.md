@@ -128,7 +128,7 @@ XUI_PW_PORT_OFFSET=3000 pnpm exec playwright test \
 | 问题单 | 修复提交 | 修复与复验入口 |
 | --- | --- | --- |
 | [#59](https://github.com/xunserver/xui/issues/59) Calendar 选中悬停对比度 | `a4fa833` | 悬停填充改为 `color-mix(primary 86%, #000)`；`docs-forms.spec.ts` 的 “calendar selected day keeps 4.5:1…” 在明暗主题测量静止 / 悬停 / 焦点，均 ≥ 4.5:1，并验证“今天”仍有独立描边。 |
-| [#60](https://github.com/xunserver/xui/issues/60) Installation Core 示例可构建 | `9113bb9` | 必需安装只含 `@xui/react` + `@xui/theme`，CSS 只导入主题与组件；DataGrid / Tailwind 拆为独立可选命令和导入块。用打包后的两个 Core 包在干净 Vite 项目构建 `trading-dark` 与 `trading-light` 均通过。 |
+| [#60](https://github.com/xunserver/xui/issues/60) Installation Core 示例可构建 | `9113bb9` | 必需安装只含 `@xunserver/xui` + `@xunserver/xui/theme.css`，CSS 只导入主题与组件；DataGrid / Tailwind 拆为独立可选命令和导入块。用打包后的两个 Core 包在干净 Vite 项目构建 `trading-dark` 与 `trading-light` 均通过。 |
 | [#61](https://github.com/xunserver/xui/issues/61) Native Select / Combobox 图标 | `a4fa833` | 图标改用 `--native-select-icon` / `--combobox-icon`（默认 `--xui-muted-foreground`），逻辑 padding 与 `:dir(rtl)` / `inset-inline-start` 对齐；`forced-colors` 回退原生下拉并隐藏搜索图标。`review-round-2.spec.ts` 覆盖双主题对比度、LTR/RTL 和强制颜色。 |
 | [#62](https://github.com/xunserver/xui/issues/62) Toggle 禁用按下变体 | `a4fa833` | 变体与按下规则加 `:not([data-disabled])`，禁用按下态使用弱化表面、边框和内描边；覆盖 primary / danger / outline / ghost 与 Toggle Group Item，并验证禁用项不改变 `aria-pressed`。 |
 | [#63](https://github.com/xunserver/xui/issues/63) Icon Button 减少动态效果 | `a4fa833` | `prefers-reduced-motion: reduce` 下加载环停止动画并保留静态高亮段；`review-round-2.spec.ts` 覆盖 md / sm、`aria-label`、`aria-busy`，常规模式仍为 `xui-control-spin`。 |
@@ -150,4 +150,4 @@ XUI_PW_PORT_OFFSET=3000 pnpm exec playwright test \
 
 - 等待协调者安排独立评审；评审通过后由运维合并上线。
 - 公用 Issue #53 保持开放，本轮不关闭。
-- 未改动公开 props、CSS 钩子、密度令牌或交互契约；`@xui/react` 只需 patch changeset。
+- 未改动公开 props、CSS 钩子、密度令牌或交互契约；`@xunserver/xui` 只需 patch changeset。

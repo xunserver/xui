@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { createElement } from 'react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Field } from '../../packages/react/src/field/index.ts'
-import { Radio, RadioGroup } from '../../packages/react/src/radio-group/radio-group.tsx'
+import { Field } from '../../packages/xui/src/field/index.ts'
+import { Radio, RadioGroup } from '../../packages/xui/src/radio-group/radio-group.tsx'
 import { click, render } from './test-helpers.tsx'
 
 afterEach(() => {

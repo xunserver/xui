@@ -203,7 +203,7 @@ test('component index exposes families, examples, and import paths', async ({ pa
   await expect(page.locator('.docs-index-stats > div')).toHaveCount(4)
   await expect(page.locator('.docs-category')).toHaveCount(10)
   const firstCard = page.locator('.docs-component-grid li a').first()
-  await expect(firstCard).toContainText('@xui/react/button')
+  await expect(firstCard).toContainText('@xunserver/xui/button')
   await expect(firstCard).toContainText('3 个示例')
   await expect(page.getByTestId('category-actions')).toContainText('触发操作')
   await expect(page.getByTestId('category-forms')).toContainText('同一套状态模型')

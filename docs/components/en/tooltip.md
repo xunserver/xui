@@ -2,8 +2,8 @@
 name: Tooltip
 slug: tooltip
 category: overlay
-package: "@xui/react"
-importPath: "@xui/react/tooltip"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/tooltip"
 stability: stable
 since: 1.0.0-rc.0
 summary: Non-interactive floating hint shown on hover or focus.
@@ -81,7 +81,7 @@ Tooltip supplies a short, non-interactive hint. Wrap the application once in Too
 ## Usage
 
 ```tsx
-import { Tooltip } from '@xui/react'
+import { Tooltip } from '@xunserver/xui'
 
 <Tooltip.Root>
   <Tooltip.Trigger>Hover for help</Tooltip.Trigger>
@@ -89,7 +89,7 @@ import { Tooltip } from '@xui/react'
 </Tooltip.Root>
 ```
 
-Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/tooltip`. Only components that own browser state need a client boundary.
+Server-safe: import the namespace from `@xunserver/xui` or the part from `@xunserver/xui/tooltip`. Only components that own browser state need a client boundary.
 
 ## Props
 

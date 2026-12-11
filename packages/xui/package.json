@@ -1,12 +1,12 @@
 {
-  "name": "@xui/react",
+  "name": "@xunserver/xui",
   "version": "1.0.0-rc.0",
-  "description": "XUI React components.",
+  "description": "XUI React components, semantic theme, Tailwind bridge, and DataGrid beta.",
   "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/xunserver/xui.git",
-    "directory": "packages/react"
+    "directory": "packages/xui"
   },
   "type": "module",
   "engines": {
@@ -212,13 +212,25 @@
       "types": "./dist/visually-hidden/index.d.ts",
       "import": "./dist/visually-hidden/index.js"
     },
+    "./data-grid": {
+      "types": "./dist/data-grid/index.d.ts",
+      "import": "./dist/data-grid/index.js"
+    },
     "./styles.css": "./dist/styles.css",
+    "./data-grid/styles.css": "./dist/data-grid/styles.css",
+    "./theme.css": "./dist/theme.css",
+    "./theme/tokens.css": "./dist/theme/tokens.css",
+    "./theme/trading-dark.css": "./dist/theme/trading-dark.css",
+    "./theme/trading-light.css": "./dist/theme/trading-light.css",
+    "./tailwind": "./dist/tailwind/index.css",
+    "./tailwind.css": "./dist/tailwind.css",
     "./package.json": "./package.json"
   },
   "files": [
     "dist",
     "src/**/*.ts",
     "src/**/*.tsx",
+    "src/**/*.css",
     "!src/**/*.test.ts",
     "!src/**/*.test.tsx",
     "README.md",
@@ -230,11 +242,19 @@
   },
   "scripts": {
     "build": "tsc -b --pretty false",
-    "typecheck": "tsc -b --pretty false"
+    "typecheck": "tsc -b --pretty false",
+    "bench": "node bench/bench.mjs",
+    "bench:check": "node bench/bench.mjs --check"
   },
   "peerDependencies": {
     "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react-dom": "^19.0.0",
+    "tailwindcss": "^4.0.0"
+  },
+  "peerDependenciesMeta": {
+    "tailwindcss": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "@types/react": "19.2.18",
@@ -266,6 +286,7 @@
     "@react-aria/datepicker": "3.17.1",
     "@react-stately/calendar": "3.10.1",
     "@react-stately/datepicker": "3.17.1",
+    "@tanstack/react-virtual": "3.14.32",
     "react-resizable-panels": "4.27.1"
   }
 }

@@ -1,4 +1,4 @@
-import { VisuallyHidden } from '@xui/react'
+import { VisuallyHidden } from '@xunserver/xui'
 
 export default function VisuallyHiddenBasic() {
   return (

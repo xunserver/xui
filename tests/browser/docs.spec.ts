@@ -271,7 +271,7 @@ test.describe('docs site', () => {
     expect(fragment).toContain('slug: button')
     expect(fragment).toContain('| 参数 | 说明 | 类型 | 默认值 |')
     expect(fragment).toContain('已发布源码：')
-    expect(fragment).toContain("import { Button } from '@xui/react'")
+    expect(fragment).toContain("import { Button } from '@xunserver/xui'")
 
     const englishFragment = await (await request.get('/docs/components/en/button.md')).text()
     expect(englishFragment).toContain('slug: button')

@@ -3,8 +3,8 @@ name: Field
 nameZh: 表单域
 slug: field
 category: forms
-package: "@xui/react"
-importPath: "@xui/react/field"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/field"
 stability: stable
 since: 1.0.0-rc.0
 summary: 组合标签、控件、描述和错误信息，并共享 id 与 ARIA 属性。
@@ -85,7 +85,7 @@ Field 把标签、控件、描述和错误信息组合成一个可访问字段�
 组合表单控件时使用 Field；需要前后缀或附加操作时在 Field 内使用 InputGroup。
 
 ```tsx
-import { Field, Input } from '@xui/react'
+import { Field, Input } from '@xunserver/xui'
 
 <Field.Root>
   <Field.Label>Email</Field.Label>
@@ -94,7 +94,7 @@ import { Field, Input } from '@xui/react'
 </Field.Root>
 ```
 
-服务端安全（Server-safe）： 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/field` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+服务端安全（Server-safe）： 可以从 `@xunserver/xui` 导入命名空间，或从 `@xunserver/xui/field` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
 ## 属性
 ### `Field.Root`
@@ -201,7 +201,7 @@ _None._
 已发布源码：[`docs/examples/field/basic.tsx`](../examples/field/basic.tsx)。
 
 ```tsx
-import { Field, Input } from '@xui/react'
+import { Field, Input } from '@xunserver/xui'
 
 export default function FieldBasic() {
   return (
@@ -225,7 +225,7 @@ export default function FieldBasic() {
 
 ```tsx
 import { useState, type FormEvent } from 'react'
-import { Button, Field, Input } from '@xui/react'
+import { Button, Field, Input } from '@xunserver/xui'
 
 export default function FieldValidation() {
   const [email, setEmail] = useState('not-an-email')

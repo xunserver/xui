@@ -2,8 +2,8 @@
 name: Accordion
 slug: accordion
 category: navigation
-package: "@xui/react"
-importPath: "@xui/react/accordion"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/accordion"
 stability: stable
 since: 1.0.0-rc.0
 summary: Disclosure list with single or multiple expanded items.
@@ -84,7 +84,7 @@ Accordion expands one or more sections. `selectionMode` is required so the value
 ## Usage
 
 ```tsx
-import { Accordion } from '@xui/react'
+import { Accordion } from '@xunserver/xui'
 
 <Accordion.Root selectionMode="single" defaultValue="shipping">
   <Accordion.Item value="shipping">
@@ -94,7 +94,7 @@ import { Accordion } from '@xui/react'
 </Accordion.Root>
 ```
 
-Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/accordion`. Only components that own browser state need a client boundary.
+Server-safe: import the namespace from `@xunserver/xui` or the part from `@xunserver/xui/accordion`. Only components that own browser state need a client boundary.
 
 ## Props
 

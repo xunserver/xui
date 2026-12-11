@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { createElement } from 'react'
 import { afterEach, describe, expect, it } from 'vitest'
-import { Select } from '../../packages/react/src/select/index.ts'
+import { Select } from '../../packages/xui/src/select/index.ts'
 import { render } from './test-helpers.tsx'
 
 afterEach(() => {

@@ -8,7 +8,7 @@ import {
   ToolbarLink,
   ToolbarRoot,
   ToolbarSeparator,
-} from '../../packages/react/src/toolbar/index.ts'
+} from '../../packages/xui/src/toolbar/index.ts'
 
 ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 

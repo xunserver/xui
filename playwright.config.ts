@@ -25,44 +25,44 @@ function server(name: string, command: string, url: string) {
 const fixtureServers = [
   server(
     'vite-react',
-    `pnpm --filter @xui/fixture-vite-react exec vite preview --host 127.0.0.1 --port ${ports.vite} --strictPort`,
+    `pnpm --filter @xunserver/xui-fixture-vite-react exec vite preview --host 127.0.0.1 --port ${ports.vite} --strictPort`,
     `http://127.0.0.1:${ports.vite}`,
   ),
   server(
     'no-tailwind',
-    `pnpm --filter @xui/fixture-no-tailwind exec vite preview --host 127.0.0.1 --port ${ports.noTailwind} --strictPort`,
+    `pnpm --filter @xunserver/xui-fixture-no-tailwind exec vite preview --host 127.0.0.1 --port ${ports.noTailwind} --strictPort`,
     `http://127.0.0.1:${ports.noTailwind}`,
   ),
   server(
     'company-theme',
-    `pnpm --filter @xui/fixture-company-theme exec vite preview --host 127.0.0.1 --port ${ports.company} --strictPort`,
+    `pnpm --filter @xunserver/xui-fixture-company-theme exec vite preview --host 127.0.0.1 --port ${ports.company} --strictPort`,
     `http://127.0.0.1:${ports.company}`,
   ),
   server(
     'visual-theme',
-    `pnpm --filter @xui/fixture-visual-theme exec vite preview --host 127.0.0.1 --port ${ports.visual} --strictPort`,
+    `pnpm --filter @xunserver/xui-fixture-visual-theme exec vite preview --host 127.0.0.1 --port ${ports.visual} --strictPort`,
     `http://127.0.0.1:${ports.visual}`,
   ),
   server(
     'visual-theme-dev',
-    `pnpm --filter @xui/fixture-visual-theme exec vite --host 127.0.0.1 --port ${ports.visualDev} --strictPort`,
+    `pnpm --filter @xunserver/xui-fixture-visual-theme exec vite --host 127.0.0.1 --port ${ports.visualDev} --strictPort`,
     `http://127.0.0.1:${ports.visualDev}`,
   ),
   server(
     'trading-terminal',
-    `pnpm --filter @xui/example-trading-terminal exec vite preview --host 127.0.0.1 --port ${ports.terminal} --strictPort`,
+    `pnpm --filter @xunserver/xui-example-trading-terminal exec vite preview --host 127.0.0.1 --port ${ports.terminal} --strictPort`,
     `http://127.0.0.1:${ports.terminal}`,
   ),
   server(
     'next-rsc',
-    `pnpm --filter @xui/fixture-next-rsc exec next start --hostname 127.0.0.1 --port ${ports.next}`,
+    `pnpm --filter @xunserver/xui-fixture-next-rsc exec next start --hostname 127.0.0.1 --port ${ports.next}`,
     `http://127.0.0.1:${ports.next}`,
   ),
 ]
 
 const docsServer = server(
   'docs',
-  `pnpm --filter @xui/docs exec vite preview --host 127.0.0.1 --port ${ports.docs} --strictPort`,
+  `pnpm --filter @xunserver/xui-docs exec vite preview --host 127.0.0.1 --port ${ports.docs} --strictPort`,
   `http://127.0.0.1:${ports.docs}`,
 )
 

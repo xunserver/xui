@@ -2,8 +2,8 @@
 import { act, createElement, type ReactElement } from 'react'
 import { createRoot } from 'react-dom/client'
 import { afterEach, describe, expect, it } from 'vitest'
-import { Avatar } from '../../packages/react/src/avatar/index.ts'
-import { Badge } from '../../packages/react/src/badge/index.ts'
+import { Avatar } from '../../packages/xui/src/avatar/index.ts'
+import { Badge } from '../../packages/xui/src/badge/index.ts'
 import {
   Card,
   CardContent,
@@ -12,15 +12,15 @@ import {
   CardHeader,
   CardRoot,
   CardTitle,
-} from '../../packages/react/src/card/index.ts'
+} from '../../packages/xui/src/card/index.ts'
 import {
   DescriptionList,
   DescriptionListDescription,
   DescriptionListRoot,
   DescriptionListTerm,
-} from '../../packages/react/src/description-list/index.ts'
-import { Kbd } from '../../packages/react/src/kbd/index.ts'
-import { Separator } from '../../packages/react/src/separator/index.ts'
+} from '../../packages/xui/src/description-list/index.ts'
+import { Kbd } from '../../packages/xui/src/kbd/index.ts'
+import { Separator } from '../../packages/xui/src/separator/index.ts'
 
 ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 

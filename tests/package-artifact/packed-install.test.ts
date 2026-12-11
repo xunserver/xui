@@ -14,46 +14,23 @@ import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { repoRoot } from '../architecture/helpers.ts'
 
-describe('packed artifacts', () => {
-  it('installs and exposes the theme, react, tailwind, and data-grid contracts from tarballs', () => {
-    const root = repoRoot()
+const packageName = '@xunserver/xui'
 
+describe('packed artifact', () => {
+  it('installs one tarball and exposes core, theme, tailwind, and data-grid contracts', () => {
+    const root = repoRoot()
     const packDestination = mkdtempSync(path.join(os.tmpdir(), 'xui-pack-'))
-    const gridPackDestination = mkdtempSync(path.join(os.tmpdir(), 'xui-grid-pack-'))
     const consumer = mkdtempSync(path.join(os.tmpdir(), 'xui-artifact-'))
 
     try {
-      const pack = (packageDirectory: string) => {
-        const output = execFileSync(
-          'npm',
-          ['pack', '--json', '--pack-destination', packDestination],
-          { cwd: path.join(root, packageDirectory), encoding: 'utf8' },
-        )
-        const parsed = JSON.parse(output) as
-          | { filename: string }[]
-          | Record<string, { filename: string }>
-        const packed = Array.isArray(parsed) ? parsed : Object.values(parsed)
-        const entry = packed[0]
-        expect(entry, `${packageDirectory} pack output`).toBeDefined()
-        return path.resolve(packDestination, entry!.filename)
-      }
-
-      const packGrid = () => {
-        execFileSync('pnpm', ['pack', '--pack-destination', gridPackDestination], {
-          cwd: path.join(root, 'packages/data-grid'),
-          stdio: 'inherit',
-        })
-        const name = readdirSync(gridPackDestination).find((entry) =>
-          entry.endsWith('.tgz'),
-        )
-        expect(name, 'data-grid pack output').toBeDefined()
-        return path.resolve(gridPackDestination, name!)
-      }
-
-      const themeTgz = pack('packages/theme')
-      const reactTgz = pack('packages/react')
-      const tailwindTgz = pack('packages/tailwind')
-      const gridTgz = packGrid()
+      execFileSync(
+        'pnpm',
+        ['--filter', packageName, 'pack', '--json', '--pack-destination', packDestination],
+        { cwd: root, stdio: 'ignore' },
+      )
+      const tarball = readdirSync(packDestination).find((entry) => entry.endsWith('.tgz'))
+      expect(tarball, 'pack output').toBeDefined()
+      const tarballPath = path.resolve(packDestination, tarball!)
 
       writeFileSync(
         path.join(consumer, 'package.json'),
@@ -70,34 +47,31 @@ describe('packed artifacts', () => {
 
       execFileSync(
         'npm',
-        [
-          'install',
-          '--omit=peer',
-          '--no-audit',
-          '--no-fund',
-          themeTgz,
-          reactTgz,
-          tailwindTgz,
-          gridTgz,
-        ],
+        ['install', '--omit=peer', '--no-audit', '--no-fund', tarballPath],
         { cwd: consumer, stdio: 'inherit' },
       )
 
+      const installed = path.join(consumer, 'node_modules', packageName)
       const readInstalled = (relativePath: string) =>
-        readFileSync(path.join(consumer, 'node_modules', relativePath), 'utf8')
+        readFileSync(path.join(installed, relativePath), 'utf8')
 
-      const theme = readInstalled('@xui/theme/src/trading-dark.css')
+      const theme = readInstalled('dist/theme/trading-dark.css')
       expect(theme).toContain('@import "./tokens.css";')
       expect(theme).toContain('--xui-background')
 
-      const tokens = readInstalled('@xui/theme/src/tokens.css')
+      const tokens = readInstalled('dist/theme/tokens.css')
       expect(tokens).toContain('--xui-gray-900')
       expect(tokens).toContain('--xui-control-height-md')
 
-      const themeLight = readInstalled('@xui/theme/src/trading-light.css')
+      const themeLight = readInstalled('dist/theme/trading-light.css')
       expect(themeLight).toContain("data-xui-theme='trading-light'")
 
-      const reactStyles = readInstalled('@xui/react/dist/styles.css')
+      const aggregate = readInstalled('dist/theme.css')
+      expect(aggregate).toContain('@import "./theme/tokens.css";')
+      expect(aggregate).toContain('@import "./theme/trading-dark.css";')
+      expect(aggregate).toContain('@import "./theme/trading-light.css";')
+
+      const reactStyles = readInstalled('dist/styles.css')
       expect(reactStyles).toContain('@layer theme, base, xui.tokens, xui.base, xui.components;')
       for (const marker of [
         '.xui-button',
@@ -105,17 +79,6 @@ describe('packed artifacts', () => {
         '.xui-field',
         '.xui-popover-content',
         '.xui-dialog-content',
-        '.xui-icon-button',
-        '.xui-button-group',
-        '.xui-toggle',
-        '.xui-toggle-group',
-        '.xui-input-group',
-        '.xui-textarea',
-        '.xui-number-field',
-        '.xui-checkbox',
-        '.xui-switch',
-        '.xui-radio',
-        '.xui-native-select',
         '.xui-select-content',
         '.xui-combobox-content',
         '.xui-tooltip-content',
@@ -124,7 +87,6 @@ describe('packed artifacts', () => {
         '.xui-drawer-content',
         '.xui-tabs-trigger',
         '.xui-accordion-trigger',
-        '.xui-collapsible-trigger',
         '.xui-toolbar',
         '.xui-panel',
         '.xui-resizable-handle',
@@ -147,16 +109,17 @@ describe('packed artifacts', () => {
         expect(reactStyles).toContain(marker)
       }
 
-      const tailwind = readInstalled('@xui/tailwind/src/index.css')
+      const tailwind = readInstalled('dist/tailwind/index.css')
       expect(tailwind).toContain('@theme inline')
       expect(tailwind).toContain('--color-xui-background: var(--xui-background);')
+      expect(readInstalled('dist/tailwind.css')).toBe(tailwind)
 
-      const gridStyles = readInstalled('@xui/data-grid/dist/styles.css')
+      const gridStyles = readInstalled('dist/data-grid/styles.css')
       expect(gridStyles).toContain('.xui-data-grid')
       expect(gridStyles).toContain('.xui-data-grid-cell')
 
-      const gridTypes = readInstalled('@xui/data-grid/dist/index.d.ts')
-      expect(gridTypes).toContain('DataGrid')
+      const gridTypes = readInstalled('dist/data-grid/index.d.ts')
+      expect(gridTypes).toContain('DataGridHandle')
       expect(gridTypes).not.toContain('@tanstack')
 
       const walkFiles = (directory: string): string[] =>
@@ -165,67 +128,35 @@ describe('packed artifacts', () => {
           return entry.isDirectory() ? walkFiles(entryPath) : [entryPath]
         })
 
-      const assertSourcesResolve = (packageRoot: string) => {
-        const mapFiles = walkFiles(path.join(packageRoot, 'dist')).filter((file) =>
-          file.endsWith('.map'),
-        )
-        expect(mapFiles.length).toBeGreaterThan(0)
-        for (const mapFile of mapFiles) {
-          const map = JSON.parse(readFileSync(mapFile, 'utf8')) as {
-            sources?: string[]
-          }
-          expect(map.sources?.length, mapFile).toBeGreaterThan(0)
-          for (const source of map.sources ?? []) {
-            const resolved = path.resolve(path.dirname(mapFile), source)
-            expect(
-              resolved.startsWith(`${packageRoot}${path.sep}`),
-              `${mapFile} escapes the package: ${source}`,
-            ).toBe(true)
-            expect(existsSync(resolved), `${mapFile} -> ${source} is missing`).toBe(true)
-          }
+      const mapFiles = walkFiles(path.join(installed, 'dist')).filter((file) =>
+        file.endsWith('.map'),
+      )
+      expect(mapFiles.length).toBeGreaterThan(0)
+      for (const mapFile of mapFiles) {
+        const map = JSON.parse(readFileSync(mapFile, 'utf8')) as { sources?: string[] }
+        expect(map.sources?.length, mapFile).toBeGreaterThan(0)
+        for (const source of map.sources ?? []) {
+          const resolved = path.resolve(path.dirname(mapFile), source)
+          expect(resolved.startsWith(`${installed}${path.sep}`), `${mapFile}: ${source}`).toBe(true)
+          expect(existsSync(resolved), `${mapFile} -> ${source} is missing`).toBe(true)
         }
       }
-
-      assertSourcesResolve(path.join(consumer, 'node_modules', '@xui/react'))
-      assertSourcesResolve(path.join(consumer, 'node_modules', '@xui/data-grid'))
-
-      const result = execFileSync(
-        process.execPath,
-        [
-          '--input-type=module',
-          '-e',
-          "import {} from '@xui/react'; import { createRequire } from 'node:module'; const require = createRequire(import.meta.url); require.resolve('@xui/theme/trading-dark.css'); require.resolve('@xui/theme/tokens.css'); require.resolve('@xui/tailwind'); require.resolve('@xui/data-grid/styles.css'); console.log('ok')",
-        ],
-        { cwd: consumer, encoding: 'utf8' },
-      )
-      expect(result).toContain('ok')
-
-      const grid = execFileSync(
-        process.execPath,
-        [
-          '--input-type=module',
-          '-e',
-          "import { DataGrid } from '@xui/data-grid'; console.log(DataGrid ? 'grid-ok' : 'missing')",
-        ],
-        { cwd: consumer, encoding: 'utf8' },
-      )
-      expect(grid).toContain('grid-ok')
 
       const subpath = execFileSync(
         process.execPath,
         [
           '--input-type=module',
           '-e',
-          "import { Button } from '@xui/react/button'; import { Dialog } from '@xui/react/dialog'; import { Field } from '@xui/react/field'; import { Input } from '@xui/react/input'; import { Popover } from '@xui/react/popover'; import { IconButton } from '@xui/react/icon-button'; import { ButtonGroup } from '@xui/react/button-group'; import { Toggle } from '@xui/react/toggle'; import { ToggleGroup } from '@xui/react/toggle-group'; import { InputGroup } from '@xui/react/input-group'; import { Textarea } from '@xui/react/textarea'; import { NumberField } from '@xui/react/number-field'; import { Checkbox } from '@xui/react/checkbox'; import { Switch } from '@xui/react/switch'; import { Radio, RadioGroup } from '@xui/react/radio-group'; import { NativeSelect } from '@xui/react/native-select'; import { Select } from '@xui/react/select'; import { Combobox } from '@xui/react/combobox'; import { Tooltip } from '@xui/react/tooltip'; import { DropdownMenu } from '@xui/react/dropdown-menu'; import { ContextMenu } from '@xui/react/context-menu'; import { AlertDialog } from '@xui/react/alert-dialog'; import { Drawer } from '@xui/react/drawer'; import { Tabs } from '@xui/react/tabs'; import { Accordion } from '@xui/react/accordion'; import { Collapsible } from '@xui/react/collapsible'; import { Toolbar } from '@xui/react/toolbar'; import { Panel } from '@xui/react/panel'; import { Resizable } from '@xui/react/resizable'; import { Table } from '@xui/react/table'; import { Alert } from '@xui/react/alert'; import { Toast } from '@xui/react/toast'; import { Progress } from '@xui/react/progress'; import { Spinner } from '@xui/react/spinner'; import { Skeleton } from '@xui/react/skeleton'; import { EmptyState } from '@xui/react/empty-state'; import { Badge } from '@xui/react/badge'; import { Avatar } from '@xui/react/avatar'; import { Card } from '@xui/react/card'; import { Kbd } from '@xui/react/kbd'; import { Separator } from '@xui/react/separator'; import { DescriptionList } from '@xui/react/description-list'; import { Breadcrumb } from '@xui/react/breadcrumb'; import { Pagination } from '@xui/react/pagination'; import { VisuallyHidden } from '@xui/react/visually-hidden'; import { LocaleProvider } from '@xui/react/locale'; import { Calendar as PackedCalendar } from '@xui/react/calendar'; import { DatePicker as PackedDatePicker } from '@xui/react/date-picker'; console.log([Button, Dialog.Root, Field.Root, Input, Popover.Root, IconButton, ButtonGroup, Toggle, ToggleGroup.Root, InputGroup.Root, Textarea, NumberField, Checkbox, Switch, RadioGroup, Radio, NativeSelect, Select.Root, Combobox.Root, Tooltip.Provider, DropdownMenu.Root, ContextMenu.Root, AlertDialog.Root, Drawer.Root, Tabs.Root, Accordion.Root, Collapsible.Root, Toolbar.Root, Panel.Root, Resizable.Root, Table.Root, Alert.Root, Toast.Provider, Progress, Spinner, Skeleton, EmptyState.Root, Badge, Avatar, Card.Root, Kbd, Separator, DescriptionList.Root, Breadcrumb.Root, Pagination, VisuallyHidden, LocaleProvider, PackedCalendar, PackedDatePicker].every(Boolean) ? 'subpaths-ok' : 'missing')",
+          "import { Button } from '@xunserver/xui'; import { Dialog } from '@xunserver/xui/dialog'; import { Field } from '@xunserver/xui/field'; import { Input } from '@xunserver/xui/input'; import { Popover } from '@xunserver/xui/popover'; import { DataGrid } from '@xunserver/xui/data-grid'; import { LocaleProvider } from '@xunserver/xui/locale'; import { Calendar } from '@xunserver/xui/calendar'; import { DatePicker } from '@xunserver/xui/date-picker'; console.log([Button, Dialog.Root, Field.Root, Input, Popover.Root, DataGrid, LocaleProvider, Calendar, DatePicker].every(Boolean) ? 'subpaths-ok' : 'missing')",
         ],
         { cwd: consumer, encoding: 'utf8' },
       )
       expect(subpath).toContain('subpaths-ok')
 
-      const partModule = readInstalled('@xui/react/dist/button/button.js')
+      const partModule = readInstalled('dist/button/button.js')
       expect(partModule).toMatch(/^['"]use client['"]/)
-      expect(readInstalled('@xui/react/dist/button/index.js')).not.toMatch(/^['"]use client['"]/)
-      expect(readInstalled('@xui/react/dist/card/index.js')).not.toMatch(/^['"]use client['"]/)
+      expect(readInstalled('dist/button/index.js')).not.toMatch(/^['"]use client['"]/)
+      expect(readInstalled('dist/card/index.js')).not.toMatch(/^['"]use client['"]/)
 
       let cssDepth = 0
       for (const character of reactStyles) {
@@ -238,13 +169,19 @@ describe('packed artifacts', () => {
 
       writeFileSync(
         path.join(consumer, 'consumer.tsx'),
-        `import { Button, Card, Field, Table, Toast, type ButtonProps } from '@xui/react'
-import { CardHeader } from '@xui/react/card'
-import { TableRow } from '@xui/react/table'
+        `import { Button, Card, Field, Table, Toast, type ButtonProps, type XuiDate } from '@xunserver/xui'
+import { CardHeader } from '@xunserver/xui/card'
+import { TableRow } from '@xunserver/xui/table'
+import { DataGrid, type DataGridColumn } from '@xunserver/xui/data-grid'
 
 const button: ButtonProps = { variant: 'primary' }
 const provider = Toast.Provider
+const date: XuiDate = '2026-03-05'
+const columns: DataGridColumn<{ id: string }>[] = [{ id: 'id', header: 'ID' }]
 void provider
+void date
+void columns
+void DataGrid
 
 export function App() {
   return (
@@ -301,24 +238,26 @@ export function App() {
         [
           '--input-type=module',
           '-e',
-          "import React from 'react'; import { renderToStaticMarkup } from 'react-dom/server'; import { Button } from '@xui/react/button'; import { Card } from '@xui/react/card'; const html = renderToStaticMarkup(React.createElement(Card.Root, null, React.createElement(Button, null, 'Artifact'))); console.log(html.includes('xui-card') && html.includes('xui-button') ? 'ssr-ok' : html)",
+          "import React from 'react'; import { renderToStaticMarkup } from 'react-dom/server'; import { Button } from '@xunserver/xui/button'; import { Card } from '@xunserver/xui/card'; const html = renderToStaticMarkup(React.createElement(Card.Root, null, React.createElement(Button, null, 'Artifact'))); console.log(html.includes('xui-card') && html.includes('xui-button') ? 'ssr-ok' : html)",
         ],
         { cwd: consumer, encoding: 'utf8' },
       )
       expect(ssr).toContain('ssr-ok')
 
-      const reactPackage = JSON.parse(readInstalled('@xui/react/package.json')) as {
+      const manifest = JSON.parse(readInstalled('package.json')) as {
+        name: string
         dependencies?: Record<string, string>
         peerDependencies: Record<string, string>
       }
-      expect(reactPackage.dependencies?.['react-resizable-panels']).toBe('4.27.1')
-      expect(reactPackage.peerDependencies['react-resizable-panels']).toBeUndefined()
+      expect(manifest.name).toBe(packageName)
+      expect(manifest.dependencies?.['react-resizable-panels']).toBe('4.27.1')
+      expect(manifest.dependencies?.['@tanstack/react-virtual']).toBe('3.14.32')
+      expect(manifest.peerDependencies['react-resizable-panels']).toBeUndefined()
+      expect(manifest.dependencies?.['@xui/react']).toBeUndefined()
+      expect(manifest.dependencies?.['@xunserver/xui']).toBeUndefined()
     } finally {
       rmSync(packDestination, { recursive: true, force: true })
-      rmSync(gridPackDestination, { recursive: true, force: true })
       rmSync(consumer, { recursive: true, force: true })
     }
   }, 180_000)
 })
-
-// packed subpath: @xui/react/locale

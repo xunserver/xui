@@ -1,7 +1,7 @@
 import { createElement } from 'react'
 import { renderToString } from 'react-dom/server'
-import * as React from '@xui/react'
-import * as DataGrid from '@xui/data-grid'
+import * as React from '@xunserver/xui'
+import * as DataGrid from '@xunserver/xui/data-grid'
 
 const html = renderToString(
   createElement(

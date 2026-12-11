@@ -2,8 +2,8 @@
 name: Drawer
 slug: drawer
 category: overlay
-package: "@xui/react"
-importPath: "@xui/react/drawer"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/drawer"
 stability: stable
 since: 1.0.0-rc.0
 summary: Edge-anchored modal panel that slides in from any side.
@@ -96,7 +96,7 @@ Drawer is a modal panel anchored to an edge. Use it for filters or details that 
 ## Usage
 
 ```tsx
-import { Drawer } from '@xui/react'
+import { Drawer } from '@xunserver/xui'
 
 <Drawer.Root>
   <Drawer.Trigger>Filters</Drawer.Trigger>
@@ -104,7 +104,7 @@ import { Drawer } from '@xui/react'
 </Drawer.Root>
 ```
 
-Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/drawer`. Only components that own browser state need a client boundary.
+Server-safe: import the namespace from `@xunserver/xui` or the part from `@xunserver/xui/drawer`. Only components that own browser state need a client boundary.
 
 ## Props
 

@@ -1,6 +1,6 @@
 import { createRef } from 'react'
 import { describe, expect, it, vi } from 'vitest'
-import { mergeRefs } from '../../packages/react/src/internal/composition/merge-refs.ts'
+import { mergeRefs } from '../../packages/xui/src/internal/composition/merge-refs.ts'
 
 describe('mergeRefs', () => {
   it('assigns the node to object and callback refs and clears them on cleanup', () => {

@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { act, createElement } from 'react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Combobox } from '../../packages/react/src/combobox/index.ts'
+import { Combobox } from '../../packages/xui/src/combobox/index.ts'
 import { render } from './test-helpers.tsx'
 
 afterEach(() => {

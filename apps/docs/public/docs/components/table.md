@@ -3,8 +3,8 @@ name: Table
 nameZh: 表格
 slug: table
 category: data
-package: "@xui/react"
-importPath: "@xui/react/table"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/table"
 stability: stable
 since: 1.0.0-rc.0
 summary: 带标题、分区和行表头的语义化 HTML 表格。
@@ -83,7 +83,7 @@ Table 渲染语义化的 HTML 表格结构。它不提供虚拟化、排序或�
 Table 保持语义化表格结构；表头应使用正确的 scope。
 
 ```tsx
-import { Table } from '@xui/react'
+import { Table } from '@xunserver/xui'
 
 <Table.Root>
   <Table.Caption>Positions</Table.Caption>
@@ -92,7 +92,7 @@ import { Table } from '@xui/react'
 </Table.Root>
 ```
 
-服务端安全（Server-safe）： 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/table` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+服务端安全（Server-safe）： 可以从 `@xunserver/xui` 导入命名空间，或从 `@xunserver/xui/table` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
 ## 属性
 ### `Table.Root`
@@ -246,7 +246,7 @@ _None._
 已发布源码：[`docs/examples/table/basic.tsx`](../examples/table/basic.tsx)。
 
 ```tsx
-import { Table } from '@xui/react'
+import { Table } from '@xunserver/xui'
 
 export default function TableBasic() {
   return (

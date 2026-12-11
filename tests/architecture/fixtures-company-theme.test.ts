@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest'
 import { repoRoot, readRepoJson, readRepoText } from './helpers.ts'
 import { parseCustomProperties, stripCssComments } from './css-tokens.ts'
 
-const tradingReferences = ['trading-dark', 'trading-light', '@xui/theme/trading']
+const tradingReferences = ['trading-dark', 'trading-light', '@xunserver/xui/theme/trading']
 
 function sourceFiles(directory: string): string[] {
   return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
@@ -48,15 +48,14 @@ const required = [
 describe('company-theme fixture', () => {
   it('replaces the official trading theme with a complete semantic set', () => {
     const pkg = readRepoJson<Pkg>('fixtures/company-theme/package.json')
-    expect(pkg.name).toBe('@xui/fixture-company-theme')
+    expect(pkg.name).toBe('@xunserver/xui-fixture-company-theme')
     expect(pkg.private).toBe(true)
-    expect(pkg.dependencies?.['@xui/react']).toBe('workspace:*')
-    expect(pkg.dependencies?.['@xui/theme']).toBe('workspace:*')
+    expect(pkg.dependencies?.['@xunserver/xui']).toBe('workspace:*')
     expect(pkg.scripts.preview).toContain('--port 4175')
 
     const css = readRepoText('fixtures/company-theme/src/index.css')
-    expect(css).toContain('@import "@xui/theme/tokens.css"')
-    expect(css).toContain('@import "@xui/react/styles.css"')
+    expect(css).toContain('@import "@xunserver/xui/theme/tokens.css"')
+    expect(css).toContain('@import "@xunserver/xui/styles.css"')
     expect(css).toContain('@import "./company-theme.css"')
     expect(css).not.toContain('trading-dark')
     expect(css).not.toContain('trading-light')

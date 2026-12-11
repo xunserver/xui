@@ -3,8 +3,8 @@ name: Progress
 nameZh: 进度条
 slug: progress
 category: feedback
-package: "@xui/react"
-importPath: "@xui/react/progress"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/progress"
 stability: stable
 since: 1.0.0-rc.0
 summary: 确定或不确定的进度指示器。
@@ -69,12 +69,12 @@ Progress 展示确定或不确定的任务进度。省略 `value` 表示不确�
 需要展示任务完成比例或活动状态时使用；不要把 Progress 当作评分或容量。
 
 ```tsx
-import { Progress } from '@xui/react'
+import { Progress } from '@xunserver/xui'
 
 <Progress value={60} max={100} label="Upload" />
 ```
 
-Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/progress` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+Server-safe: 可以从 `@xunserver/xui` 导入命名空间，或从 `@xunserver/xui/progress` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
 ## Props
 

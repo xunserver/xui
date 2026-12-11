@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceHash": "sha256:14c419de7814ad7b2597a1afa63ad6697d9544d71c3391908d4fedfba37fc595",
+  "sourceHash": "sha256:2cb5509a66eb24c1676d706e1ee626f0e6e72b84c3b41f93706a68bd5a3161eb",
   "generatedBy": "scripts/docs/build.mjs",
   "releaseStage": "pre-1.0",
   "defaultLocale": "zh-CN",
@@ -9,7 +9,7 @@
     "en"
   ],
   "core": {
-    "package": "@xui/react",
+    "package": "@xunserver/xui",
     "version": "1.0.0-rc.0",
     "subpaths": [
       "accordion",
@@ -63,8 +63,8 @@
     ]
   },
   "dataGrid": {
-    "package": "@xui/data-grid",
-    "version": "0.1.0",
+    "package": "@xunserver/xui/data-grid",
+    "version": "1.0.0-rc.0",
     "stability": "beta"
   },
   "themes": [
@@ -309,11 +309,11 @@
       "nameZh": "按钮",
       "slug": "button",
       "category": "actions",
-      "package": "@xui/react",
-      "importPath": "@xui/react/button",
+      "package": "@xunserver/xui",
+      "importPath": "@xunserver/xui/button",
       "imports": [
-        "@xui/react",
-        "@xui/react/button"
+        "@xunserver/xui",
+        "@xunserver/xui/button"
       ],
       "stability": "stable",
       "since": "1.0.0-rc.0",
@@ -552,7 +552,7 @@
           "descriptionZh": "最简的主操作按钮，使用默认的 secondary 变体。",
           "path": "docs/components/examples/button/basic.tsx",
           "publishedPath": "docs/examples/button/basic.tsx",
-          "source": "import { Button } from '@xui/react'\n\nexport default function ButtonBasic() {\n  return (\n    <div data-testid=\"example-button-basic\">\n      <Button>Save changes</Button>\n    </div>\n  )\n}\n"
+          "source": "import { Button } from '@xunserver/xui'\n\nexport default function ButtonBasic() {\n  return (\n    <div data-testid=\"example-button-basic\">\n      <Button>Save changes</Button>\n    </div>\n  )\n}\n"
         },
         {
           "id": "variants",
@@ -562,7 +562,7 @@
           "descriptionZh": "用不同变体表达操作层级；primary 只留给当前区域最重要的动作。",
           "path": "docs/components/examples/button/variants.tsx",
           "publishedPath": "docs/examples/button/variants.tsx",
-          "source": "import { Button } from '@xui/react'\n\nexport default function ButtonVariants() {\n  return (\n    <div data-testid=\"example-button-variants\" style={{ display: 'grid', gap: 12 }}>\n      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>\n        <Button variant=\"primary\">Primary</Button>\n        <Button variant=\"secondary\">Secondary</Button>\n        <Button variant=\"outline\">Outline</Button>\n        <Button variant=\"ghost\">Ghost</Button>\n        <Button variant=\"danger\">Danger</Button>\n      </div>\n      <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>\n        <Button size=\"xs\">Extra small</Button>\n        <Button size=\"sm\">Small</Button>\n        <Button size=\"md\">Medium</Button>\n        <Button size=\"lg\">Large</Button>\n      </div>\n    </div>\n  )\n}\n"
+          "source": "import { Button } from '@xunserver/xui'\n\nexport default function ButtonVariants() {\n  return (\n    <div data-testid=\"example-button-variants\" style={{ display: 'grid', gap: 12 }}>\n      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>\n        <Button variant=\"primary\">Primary</Button>\n        <Button variant=\"secondary\">Secondary</Button>\n        <Button variant=\"outline\">Outline</Button>\n        <Button variant=\"ghost\">Ghost</Button>\n        <Button variant=\"danger\">Danger</Button>\n      </div>\n      <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>\n        <Button size=\"xs\">Extra small</Button>\n        <Button size=\"sm\">Small</Button>\n        <Button size=\"md\">Medium</Button>\n        <Button size=\"lg\">Large</Button>\n      </div>\n    </div>\n  )\n}\n"
         },
         {
           "id": "states",
@@ -572,7 +572,7 @@
           "descriptionZh": "展示禁用和加载状态；加载时保留宽度并阻止重复提交。",
           "path": "docs/components/examples/button/states.tsx",
           "publishedPath": "docs/examples/button/states.tsx",
-          "source": "import { Button } from '@xui/react'\n\nexport default function ButtonStates() {\n  return (\n    <div data-testid=\"example-button-states\" style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>\n      <Button loading>Saving</Button>\n      <Button disabled>Disabled</Button>\n      <Button variant=\"outline\" loading>\n        Loading outline\n      </Button>\n      <Button variant=\"danger\" disabled>\n        Disabled danger\n      </Button>\n    </div>\n  )\n}\n"
+          "source": "import { Button } from '@xunserver/xui'\n\nexport default function ButtonStates() {\n  return (\n    <div data-testid=\"example-button-states\" style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>\n      <Button loading>Saving</Button>\n      <Button disabled>Disabled</Button>\n      <Button variant=\"outline\" loading>\n        Loading outline\n      </Button>\n      <Button variant=\"danger\" disabled>\n        Disabled danger\n      </Button>\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -589,11 +589,11 @@
       "nameZh": "按钮组",
       "slug": "button-group",
       "category": "actions",
-      "package": "@xui/react",
-      "importPath": "@xui/react/button-group",
+      "package": "@xunserver/xui",
+      "importPath": "@xunserver/xui/button-group",
       "imports": [
-        "@xui/react",
-        "@xui/react/button-group"
+        "@xunserver/xui",
+        "@xunserver/xui/button-group"
       ],
       "stability": "stable",
       "since": "1.0.0-rc.0",
@@ -726,7 +726,7 @@
           "descriptionZh": "把相关按钮贴合排列成一组，共享边框和间距。",
           "path": "docs/components/examples/button-group/basic.tsx",
           "publishedPath": "docs/examples/button-group/basic.tsx",
-          "source": "import { Button, ButtonGroup } from '@xui/react'\n\nexport default function ButtonGroupBasic() {\n  return (\n    <div data-testid=\"example-button-group-basic\">\n      <ButtonGroup aria-label=\"Range\">\n        <Button>Day</Button>\n        <Button>Week</Button>\n        <Button>Month</Button>\n      </ButtonGroup>\n    </div>\n  )\n}\n"
+          "source": "import { Button, ButtonGroup } from '@xunserver/xui'\n\nexport default function ButtonGroupBasic() {\n  return (\n    <div data-testid=\"example-button-group-basic\">\n      <ButtonGroup aria-label=\"Range\">\n        <Button>Day</Button>\n        <Button>Week</Button>\n        <Button>Month</Button>\n      </ButtonGroup>\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -743,11 +743,11 @@
       "nameZh": "图标按钮",
       "slug": "icon-button",
       "category": "actions",
-      "package": "@xui/react",
-      "importPath": "@xui/react/icon-button",
+      "package": "@xunserver/xui",
+      "importPath": "@xunserver/xui/icon-button",
       "imports": [
-        "@xui/react",
-        "@xui/react/icon-button"
+        "@xunserver/xui",
+        "@xunserver/xui/icon-button"
       ],
       "stability": "stable",
       "since": "1.0.0-rc.0",
@@ -991,7 +991,7 @@
           "descriptionZh": "只放图标，并通过 label 提供可访问名称。",
           "path": "docs/components/examples/icon-button/basic.tsx",
           "publishedPath": "docs/examples/icon-button/basic.tsx",
-          "source": "import { IconButton } from '@xui/react'\n\nexport default function IconButtonBasic() {\n  return (\n    <div data-testid=\"example-icon-button-basic\">\n      <IconButton label=\"Close panel\">×</IconButton>\n    </div>\n  )\n}\n"
+          "source": "import { IconButton } from '@xunserver/xui'\n\nexport default function IconButtonBasic() {\n  return (\n    <div data-testid=\"example-icon-button-basic\">\n      <IconButton label=\"Close panel\">×</IconButton>\n    </div>\n  )\n}\n"
         },
         {
           "id": "states",
@@ -1001,7 +1001,7 @@
           "descriptionZh": "展示禁用和加载状态，点击区尺寸保持不变。",
           "path": "docs/components/examples/icon-button/states.tsx",
           "publishedPath": "docs/examples/icon-button/states.tsx",
-          "source": "import { IconButton } from '@xui/react'\n\nexport default function IconButtonStates() {\n  return (\n    <div data-testid=\"example-icon-button-states\" style={{ display: 'flex', gap: 8 }}>\n      <IconButton label=\"Refresh\" variant=\"outline\">\n        ↻\n      </IconButton>\n      <IconButton label=\"Saving\" loading>\n        ↻\n      </IconButton>\n      <IconButton label=\"Delete\" variant=\"danger\" disabled>\n        ×\n      </IconButton>\n      <IconButton label=\"Close\" size=\"sm\">\n        ×\n      </IconButton>\n    </div>\n  )\n}\n"
+          "source": "import { IconButton } from '@xunserver/xui'\n\nexport default function IconButtonStates() {\n  return (\n    <div data-testid=\"example-icon-button-states\" style={{ display: 'flex', gap: 8 }}>\n      <IconButton label=\"Refresh\" variant=\"outline\">\n        ↻\n      </IconButton>\n      <IconButton label=\"Saving\" loading>\n        ↻\n      </IconButton>\n      <IconButton label=\"Delete\" variant=\"danger\" disabled>\n        ×\n      </IconButton>\n      <IconButton label=\"Close\" size=\"sm\">\n        ×\n      </IconButton>\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -1018,11 +1018,11 @@
       "nameZh": "切换按钮",
       "slug": "toggle",
       "category": "actions",
-      "package": "@xui/react",
-      "importPath": "@xui/react/toggle",
+      "package": "@xunserver/xui",
+      "importPath": "@xunserver/xui/toggle",
       "imports": [
-        "@xui/react",
-        "@xui/react/toggle"
+        "@xunserver/xui",
+        "@xunserver/xui/toggle"
       ],
       "stability": "stable",
       "since": "1.0.0-rc.0",
@@ -1247,7 +1247,7 @@
           "descriptionZh": "用按钮外观表达一个可保持的按下状态。",
           "path": "docs/components/examples/toggle/basic.tsx",
           "publishedPath": "docs/examples/toggle/basic.tsx",
-          "source": "import { Toggle } from '@xui/react'\n\nexport default function ToggleBasic() {\n  return (\n    <div data-testid=\"example-toggle-basic\">\n      <Toggle defaultPressed>Bold</Toggle>\n    </div>\n  )\n}\n"
+          "source": "import { Toggle } from '@xunserver/xui'\n\nexport default function ToggleBasic() {\n  return (\n    <div data-testid=\"example-toggle-basic\">\n      <Toggle defaultPressed>Bold</Toggle>\n    </div>\n  )\n}\n"
         },
         {
           "id": "states",
@@ -1257,7 +1257,7 @@
           "descriptionZh": "展示按下、未按下与禁用状态。",
           "path": "docs/components/examples/toggle/states.tsx",
           "publishedPath": "docs/examples/toggle/states.tsx",
-          "source": "import { Toggle } from '@xui/react'\n\nexport default function ToggleStates() {\n  return (\n    <div data-testid=\"example-toggle-states\" style={{ display: 'flex', gap: 8 }}>\n      <Toggle defaultPressed>Bold</Toggle>\n      <Toggle>Italic</Toggle>\n      <Toggle variant=\"outline\" defaultPressed>\n        Outline on\n      </Toggle>\n      <Toggle disabled>Disabled</Toggle>\n    </div>\n  )\n}\n"
+          "source": "import { Toggle } from '@xunserver/xui'\n\nexport default function ToggleStates() {\n  return (\n    <div data-testid=\"example-toggle-states\" style={{ display: 'flex', gap: 8 }}>\n      <Toggle defaultPressed>Bold</Toggle>\n      <Toggle>Italic</Toggle>\n      <Toggle variant=\"outline\" defaultPressed>\n        Outline on\n      </Toggle>\n      <Toggle disabled>Disabled</Toggle>\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -1274,11 +1274,11 @@
       "nameZh": "切换按钮组",
       "slug": "toggle-group",
       "category": "actions",
-      "package": "@xui/react",
-      "importPath": "@xui/react/toggle-group",
+      "package": "@xunserver/xui",
+      "importPath": "@xunserver/xui/toggle-group",
       "imports": [
-        "@xui/react",
-        "@xui/react/toggle-group"
+        "@xunserver/xui",
+        "@xunserver/xui/toggle-group"
       ],
       "stability": "stable",
       "since": "1.0.0-rc.0",
@@ -1637,7 +1637,7 @@
           "descriptionZh": "单选切换按钮组，一次只有一个按钮处于按下状态。",
           "path": "docs/components/examples/toggle-group/basic.tsx",
           "publishedPath": "docs/examples/toggle-group/basic.tsx",
-          "source": "import { ToggleGroup } from '@xui/react'\n\nexport default function ToggleGroupBasic() {\n  return (\n    <div data-testid=\"example-toggle-group-basic\">\n      <ToggleGroup.Root type=\"single\" defaultValue=\"left\" aria-label=\"Alignment\">\n        <ToggleGroup.Item value=\"left\">Left</ToggleGroup.Item>\n        <ToggleGroup.Item value=\"center\">Center</ToggleGroup.Item>\n        <ToggleGroup.Item value=\"right\">Right</ToggleGroup.Item>\n      </ToggleGroup.Root>\n    </div>\n  )\n}\n"
+          "source": "import { ToggleGroup } from '@xunserver/xui'\n\nexport default function ToggleGroupBasic() {\n  return (\n    <div data-testid=\"example-toggle-group-basic\">\n      <ToggleGroup.Root type=\"single\" defaultValue=\"left\" aria-label=\"Alignment\">\n        <ToggleGroup.Item value=\"left\">Left</ToggleGroup.Item>\n        <ToggleGroup.Item value=\"center\">Center</ToggleGroup.Item>\n        <ToggleGroup.Item value=\"right\">Right</ToggleGroup.Item>\n      </ToggleGroup.Root>\n    </div>\n  )\n}\n"
         },
         {
           "id": "multiple",
@@ -1647,7 +1647,7 @@
           "descriptionZh": "多选模式，允许同时按下多个按钮。",
           "path": "docs/components/examples/toggle-group/multiple.tsx",
           "publishedPath": "docs/examples/toggle-group/multiple.tsx",
-          "source": "import { ToggleGroup } from '@xui/react'\n\nexport default function ToggleGroupMultiple() {\n  return (\n    <div data-testid=\"example-toggle-group-multiple\">\n      <ToggleGroup.Root type=\"multiple\" defaultValue={['bold', 'italic']} aria-label=\"Text style\">\n        <ToggleGroup.Item value=\"bold\">Bold</ToggleGroup.Item>\n        <ToggleGroup.Item value=\"italic\">Italic</ToggleGroup.Item>\n        <ToggleGroup.Item value=\"underline\">Underline</ToggleGroup.Item>\n      </ToggleGroup.Root>\n    </div>\n  )\n}\n"
+          "source": "import { ToggleGroup } from '@xunserver/xui'\n\nexport default function ToggleGroupMultiple() {\n  return (\n    <div data-testid=\"example-toggle-group-multiple\">\n      <ToggleGroup.Root type=\"multiple\" defaultValue={['bold', 'italic']} aria-label=\"Text style\">\n        <ToggleGroup.Item value=\"bold\">Bold</ToggleGroup.Item>\n        <ToggleGroup.Item value=\"italic\">Italic</ToggleGroup.Item>\n        <ToggleGroup.Item value=\"underline\">Underline</ToggleGroup.Item>\n      </ToggleGroup.Root>\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -1664,11 +1664,11 @@
       "nameZh": "日历",
       "slug": "calendar",
       "category": "forms",
-      "package": "@xui/react",
-      "importPath": "@xui/react/calendar",
+      "package": "@xunserver/xui",
+      "importPath": "@xunserver/xui/calendar",
       "imports": [
-        "@xui/react",
-        "@xui/react/calendar"
+        "@xunserver/xui",
+        "@xunserver/xui/calendar"
       ],
       "stability": "stable",
       "since": "1.0.0",
@@ -2184,7 +2184,7 @@
           "descriptionZh": "内联月历，使用 YYYY-MM-DD 值并暴露 APG 网格语义。",
           "path": "docs/components/examples/calendar/basic.tsx",
           "publishedPath": "docs/examples/calendar/basic.tsx",
-          "source": "import { Calendar } from '@xui/react'\n\nexport default function CalendarBasic() {\n  return (\n    <div data-testid=\"example-calendar-basic\">\n      <Calendar.Root defaultValue=\"2026-03-05\" today=\"2026-03-05\">\n        <Calendar.Header />\n        <Calendar.Grid />\n      </Calendar.Root>\n    </div>\n  )\n}\n"
+          "source": "import { Calendar } from '@xunserver/xui'\n\nexport default function CalendarBasic() {\n  return (\n    <div data-testid=\"example-calendar-basic\">\n      <Calendar.Root defaultValue=\"2026-03-05\" today=\"2026-03-05\">\n        <Calendar.Header />\n        <Calendar.Grid />\n      </Calendar.Root>\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -2198,11 +2198,11 @@
       "nameZh": "复选框",
       "slug": "checkbox",
       "category": "forms",
-      "package": "@xui/react",
-      "importPath": "@xui/react/checkbox",
+      "package": "@xunserver/xui",
+      "importPath": "@xunserver/xui/checkbox",
       "imports": [
-        "@xui/react",
-        "@xui/react/checkbox"
+        "@xunserver/xui",
+        "@xunserver/xui/checkbox"
       ],
       "stability": "stable",
       "since": "1.0.0-rc.0",
@@ -2442,7 +2442,7 @@
           "descriptionZh": "用标签关联一个可切换的复选框。",
           "path": "docs/components/examples/checkbox/basic.tsx",
           "publishedPath": "docs/examples/checkbox/basic.tsx",
-          "source": "import { Checkbox } from '@xui/react'\n\nexport default function CheckboxBasic() {\n  return (\n    <div data-testid=\"example-checkbox-basic\">\n      <Checkbox aria-label=\"Hedge position\" defaultChecked=\"indeterminate\" />\n    </div>\n  )\n}\n"
+          "source": "import { Checkbox } from '@xunserver/xui'\n\nexport default function CheckboxBasic() {\n  return (\n    <div data-testid=\"example-checkbox-basic\">\n      <Checkbox aria-label=\"Hedge position\" defaultChecked=\"indeterminate\" />\n    </div>\n  )\n}\n"
         },
         {
           "id": "states",
@@ -2452,7 +2452,7 @@
           "descriptionZh": "展示选中、未选中、不确定与禁用状态。",
           "path": "docs/components/examples/checkbox/states.tsx",
           "publishedPath": "docs/examples/checkbox/states.tsx",
-          "source": "import { Checkbox } from '@xui/react'\n\nexport default function CheckboxStates() {\n  return (\n    <div data-testid=\"example-checkbox-states\" style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>\n      <Checkbox aria-label=\"Unchecked\" />\n      <Checkbox aria-label=\"Checked\" defaultChecked />\n      <Checkbox aria-label=\"Indeterminate\" defaultChecked=\"indeterminate\" />\n      <Checkbox aria-label=\"Disabled checked\" defaultChecked disabled />\n      <Checkbox aria-label=\"Disabled unchecked\" disabled />\n    </div>\n  )\n}\n"
+          "source": "import { Checkbox } from '@xunserver/xui'\n\nexport default function CheckboxStates() {\n  return (\n    <div data-testid=\"example-checkbox-states\" style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>\n      <Checkbox aria-label=\"Unchecked\" />\n      <Checkbox aria-label=\"Checked\" defaultChecked />\n      <Checkbox aria-label=\"Indeterminate\" defaultChecked=\"indeterminate\" />\n      <Checkbox aria-label=\"Disabled checked\" defaultChecked disabled />\n      <Checkbox aria-label=\"Disabled unchecked\" disabled />\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -2469,11 +2469,11 @@
       "nameZh": "组合框",
       "slug": "combobox",
       "category": "forms",
-      "package": "@xui/react",
-      "importPath": "@xui/react/combobox",
+      "package": "@xunserver/xui",
+      "importPath": "@xunserver/xui/combobox",
       "imports": [
-        "@xui/react",
-        "@xui/react/combobox"
+        "@xunserver/xui",
+        "@xunserver/xui/combobox"
       ],
       "stability": "stable",
       "since": "1.0.0-rc.0",
@@ -2950,7 +2950,7 @@
           "descriptionZh": "输入关键字过滤选项，再选择一个值。",
           "path": "docs/components/examples/combobox/basic.tsx",
           "publishedPath": "docs/examples/combobox/basic.tsx",
-          "source": "import { Combobox } from '@xui/react'\n\nexport default function ComboboxBasic() {\n  return (\n    <div data-testid=\"example-combobox-basic\">\n      <Combobox.Root>\n        <Combobox.Input aria-label=\"Instrument\" placeholder=\"Filter instruments\" />\n        <Combobox.Content>\n          <Combobox.Item value=\"aapl\">Apple</Combobox.Item>\n          <Combobox.Item value=\"msft\">Microsoft</Combobox.Item>\n          <Combobox.Item value=\"nvda\">NVIDIA</Combobox.Item>\n        </Combobox.Content>\n      </Combobox.Root>\n    </div>\n  )\n}\n"
+          "source": "import { Combobox } from '@xunserver/xui'\n\nexport default function ComboboxBasic() {\n  return (\n    <div data-testid=\"example-combobox-basic\">\n      <Combobox.Root>\n        <Combobox.Input aria-label=\"Instrument\" placeholder=\"Filter instruments\" />\n        <Combobox.Content>\n          <Combobox.Item value=\"aapl\">Apple</Combobox.Item>\n          <Combobox.Item value=\"msft\">Microsoft</Combobox.Item>\n          <Combobox.Item value=\"nvda\">NVIDIA</Combobox.Item>\n        </Combobox.Content>\n      </Combobox.Root>\n    </div>\n  )\n}\n"
         },
         {
           "id": "controlled",
@@ -2960,7 +2960,7 @@
           "descriptionZh": "分别控制查询文本与选中值，并同步展示当前状态。",
           "path": "docs/components/examples/combobox/controlled.tsx",
           "publishedPath": "docs/examples/combobox/controlled.tsx",
-          "source": "import { useState } from 'react'\nimport { Combobox } from '@xui/react'\n\nexport default function ComboboxControlled() {\n  const [value, setValue] = useState('')\n  const [inputValue, setInputValue] = useState('')\n\n  return (\n    <div data-testid=\"example-combobox-controlled\">\n      <Combobox.Root\n        value={value}\n        onValueChange={setValue}\n        inputValue={inputValue}\n        onInputValueChange={setInputValue}\n      >\n        <Combobox.Input aria-label=\"Instrument\" placeholder=\"Filter instruments\" />\n        <Combobox.Content>\n          <Combobox.Item value=\"aapl\">Apple</Combobox.Item>\n          <Combobox.Item value=\"msft\">Microsoft</Combobox.Item>\n          <Combobox.Item value=\"nvda\">NVIDIA</Combobox.Item>\n        </Combobox.Content>\n      </Combobox.Root>\n      <p role=\"status\">\n        Query {inputValue || '(empty)'}; selected {value || '(none)'}\n      </p>\n    </div>\n  )\n}\n"
+          "source": "import { useState } from 'react'\nimport { Combobox } from '@xunserver/xui'\n\nexport default function ComboboxControlled() {\n  const [value, setValue] = useState('')\n  const [inputValue, setInputValue] = useState('')\n\n  return (\n    <div data-testid=\"example-combobox-controlled\">\n      <Combobox.Root\n        value={value}\n        onValueChange={setValue}\n        inputValue={inputValue}\n        onInputValueChange={setInputValue}\n      >\n        <Combobox.Input aria-label=\"Instrument\" placeholder=\"Filter instruments\" />\n        <Combobox.Content>\n          <Combobox.Item value=\"aapl\">Apple</Combobox.Item>\n          <Combobox.Item value=\"msft\">Microsoft</Combobox.Item>\n          <Combobox.Item value=\"nvda\">NVIDIA</Combobox.Item>\n        </Combobox.Content>\n      </Combobox.Root>\n      <p role=\"status\">\n        Query {inputValue || '(empty)'}; selected {value || '(none)'}\n      </p>\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -2977,11 +2977,11 @@
       "nameZh": "日期选择器",
       "slug": "date-picker",
       "category": "forms",
-      "package": "@xui/react",
-      "importPath": "@xui/react/date-picker",
+      "package": "@xunserver/xui",
+      "importPath": "@xunserver/xui/date-picker",
       "imports": [
-        "@xui/react",
-        "@xui/react/date-picker"
+        "@xunserver/xui",
+        "@xunserver/xui/date-picker"
       ],
       "stability": "stable",
       "since": "1.0.0",
@@ -3793,7 +3793,7 @@
           "descriptionZh": "使用 Field 提供标签与说明，并通过受控值同步当前日期。",
           "path": "docs/components/examples/date-picker/basic.tsx",
           "publishedPath": "docs/examples/date-picker/basic.tsx",
-          "source": "import { useState } from 'react'\nimport { DatePicker, Field, type XuiDate } from '@xui/react'\n\nexport default function DatePickerBasic() {\n  const [value, setValue] = useState<XuiDate | null>('2026-03-05')\n  return (\n    <div data-testid=\"example-date-picker-basic\">\n      <Field.Root>\n        <Field.Label>Due date</Field.Label>\n        <DatePicker.Root value={value} onValueChange={setValue} today=\"2026-03-05\">\n          <DatePicker.Input />\n          <DatePicker.Trigger />\n          <DatePicker.Content />\n          <DatePicker.Clear />\n        </DatePicker.Root>\n        <Field.Description>Uses Field for the label and help text wiring.</Field.Description>\n      </Field.Root>\n      <output data-testid=\"example-date-picker-value\">{value ?? ''}</output>\n    </div>\n  )\n}\n"
+          "source": "import { useState } from 'react'\nimport { DatePicker, Field, type XuiDate } from '@xunserver/xui'\n\nexport default function DatePickerBasic() {\n  const [value, setValue] = useState<XuiDate | null>('2026-03-05')\n  return (\n    <div data-testid=\"example-date-picker-basic\">\n      <Field.Root>\n        <Field.Label>Due date</Field.Label>\n        <DatePicker.Root value={value} onValueChange={setValue} today=\"2026-03-05\">\n          <DatePicker.Input />\n          <DatePicker.Trigger />\n          <DatePicker.Content />\n          <DatePicker.Clear />\n        </DatePicker.Root>\n        <Field.Description>Uses Field for the label and help text wiring.</Field.Description>\n      </Field.Root>\n      <output data-testid=\"example-date-picker-value\">{value ?? ''}</output>\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -3809,11 +3809,11 @@
       "nameZh": "表单域",
       "slug": "field",
       "category": "forms",
-      "package": "@xui/react",
-      "importPath": "@xui/react/field",
+      "package": "@xunserver/xui",
+      "importPath": "@xunserver/xui/field",
       "imports": [
-        "@xui/react",
-        "@xui/react/field"
+        "@xunserver/xui",
+        "@xunserver/xui/field"
       ],
       "stability": "stable",
       "since": "1.0.0-rc.0",
@@ -4139,7 +4139,7 @@
           "descriptionZh": "组合标签、输入框和描述，自动关联 id 与 ARIA。",
           "path": "docs/components/examples/field/basic.tsx",
           "publishedPath": "docs/examples/field/basic.tsx",
-          "source": "import { Field, Input } from '@xui/react'\n\nexport default function FieldBasic() {\n  return (\n    <div data-testid=\"example-field-basic\">\n      <Field.Root invalid required>\n        <Field.Label>Email</Field.Label>\n        <Input type=\"email\" defaultValue=\"not-an-email\" />\n        <Field.Description>We never share your address.</Field.Description>\n        <Field.Error>Enter a valid email address.</Field.Error>\n      </Field.Root>\n    </div>\n  )\n}\n"
+          "source": "import { Field, Input } from '@xunserver/xui'\n\nexport default function FieldBasic() {\n  return (\n    <div data-testid=\"example-field-basic\">\n      <Field.Root invalid required>\n        <Field.Label>Email</Field.Label>\n        <Input type=\"email\" defaultValue=\"not-an-email\" />\n        <Field.Description>We never share your address.</Field.Description>\n        <Field.Error>Enter a valid email address.</Field.Error>\n      </Field.Root>\n    </div>\n  )\n}\n"
         },
         {
           "id": "validation",
@@ -4149,7 +4149,7 @@
           "descriptionZh": "用 invalid 与 Field.Error 展示错误，并在 noValidate 表单中提交。",
           "path": "docs/components/examples/field/validation.tsx",
           "publishedPath": "docs/examples/field/validation.tsx",
-          "source": "import { useState, type FormEvent } from 'react'\nimport { Button, Field, Input } from '@xui/react'\n\nexport default function FieldValidation() {\n  const [email, setEmail] = useState('not-an-email')\n  const [invalid, setInvalid] = useState(false)\n  const [submitted, setSubmitted] = useState(false)\n\n  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {\n    event.preventDefault()\n    const valid = /^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(email)\n    setInvalid(!valid)\n    setSubmitted(valid)\n  }\n\n  return (\n    <div data-testid=\"example-field-validation\">\n      <form noValidate onSubmit={handleSubmit} style={{ display: 'grid', gap: 'var(--xui-space-3)', justifyItems: 'start' }}>\n        <Field.Root invalid={invalid} hasError>\n          <Field.Label>Email</Field.Label>\n          <Input\n            type=\"email\"\n            name=\"email\"\n            value={email}\n            onChange={(event) => setEmail(event.target.value)}\n            required\n          />\n          <Field.Description>Used for confirmations.</Field.Description>\n          <Field.Error>Enter a valid email address.</Field.Error>\n        </Field.Root>\n        <Button type=\"submit\" variant=\"primary\">Save</Button>\n        {submitted ? <p role=\"status\">Saved.</p> : null}\n      </form>\n    </div>\n  )\n}\n"
+          "source": "import { useState, type FormEvent } from 'react'\nimport { Button, Field, Input } from '@xunserver/xui'\n\nexport default function FieldValidation() {\n  const [email, setEmail] = useState('not-an-email')\n  const [invalid, setInvalid] = useState(false)\n  const [submitted, setSubmitted] = useState(false)\n\n  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {\n    event.preventDefault()\n    const valid = /^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(email)\n    setInvalid(!valid)\n    setSubmitted(valid)\n  }\n\n  return (\n    <div data-testid=\"example-field-validation\">\n      <form noValidate onSubmit={handleSubmit} style={{ display: 'grid', gap: 'var(--xui-space-3)', justifyItems: 'start' }}>\n        <Field.Root invalid={invalid} hasError>\n          <Field.Label>Email</Field.Label>\n          <Input\n            type=\"email\"\n            name=\"email\"\n            value={email}\n            onChange={(event) => setEmail(event.target.value)}\n            required\n          />\n          <Field.Description>Used for confirmations.</Field.Description>\n          <Field.Error>Enter a valid email address.</Field.Error>\n        </Field.Root>\n        <Button type=\"submit\" variant=\"primary\">Save</Button>\n        {submitted ? <p role=\"status\">Saved.</p> : null}\n      </form>\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -4166,11 +4166,11 @@
       "nameZh": "输入框",
       "slug": "input",
       "category": "forms",
-      "package": "@xui/react",
-      "importPath": "@xui/react/input",
+      "package": "@xunserver/xui",
+      "importPath": "@xunserver/xui/input",
       "imports": [
-        "@xui/react",
-        "@xui/react/input"
+        "@xunserver/xui",
+        "@xunserver/xui/input"
       ],
       "stability": "stable",
       "since": "1.0.0-rc.0",
@@ -4358,7 +4358,7 @@
           "descriptionZh": "与 Field 组合，使用原生 value 和 onChange。",
           "path": "docs/components/examples/input/basic.tsx",
           "publishedPath": "docs/examples/input/basic.tsx",
-          "source": "import { Input } from '@xui/react'\n\nexport default function InputBasic() {\n  return (\n    <div data-testid=\"example-input-basic\">\n      <Input aria-label=\"Search instruments\" placeholder=\"Search instruments\" />\n    </div>\n  )\n}\n"
+          "source": "import { Input } from '@xunserver/xui'\n\nexport default function InputBasic() {\n  return (\n    <div data-testid=\"example-input-basic\">\n      <Input aria-label=\"Search instruments\" placeholder=\"Search instruments\" />\n    </div>\n  )\n}\n"
         },
         {
           "id": "states",
@@ -4368,7 +4368,7 @@
           "descriptionZh": "展示禁用和只读状态；只读值仍可聚焦和复制。",
           "path": "docs/components/examples/input/states.tsx",
           "publishedPath": "docs/examples/input/states.tsx",
-          "source": "import { Field, Input } from '@xui/react'\n\nexport default function InputStates() {\n  return (\n    <div data-testid=\"example-input-states\" style={{ display: 'grid', gap: 12, maxWidth: 320 }}>\n      <Input aria-label=\"Disabled input\" disabled defaultValue=\"Disabled\" />\n      <Input aria-label=\"Read-only input\" readOnly defaultValue=\"Read only\" />\n      <Field.Root invalid hasError>\n        <Field.Label>Invalid input</Field.Label>\n        <Input defaultValue=\"not-an-email\" type=\"email\" required />\n        <Field.Error>Enter a valid email address.</Field.Error>\n      </Field.Root>\n    </div>\n  )\n}\n"
+          "source": "import { Field, Input } from '@xunserver/xui'\n\nexport default function InputStates() {\n  return (\n    <div data-testid=\"example-input-states\" style={{ display: 'grid', gap: 12, maxWidth: 320 }}>\n      <Input aria-label=\"Disabled input\" disabled defaultValue=\"Disabled\" />\n      <Input aria-label=\"Read-only input\" readOnly defaultValue=\"Read only\" />\n      <Field.Root invalid hasError>\n        <Field.Label>Invalid input</Field.Label>\n        <Input defaultValue=\"not-an-email\" type=\"email\" required />\n        <Field.Error>Enter a valid email address.</Field.Error>\n      </Field.Root>\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -4385,11 +4385,11 @@
       "nameZh": "输入框组",
       "slug": "input-group",
       "category": "forms",
-      "package": "@xui/react",
-      "importPath": "@xui/react/input-group",
+      "package": "@xunserver/xui",
+      "importPath": "@xunserver/xui/input-group",
       "imports": [
-        "@xui/react",
-        "@xui/react/input-group"
+        "@xunserver/xui",
+        "@xunserver/xui/input-group"
       ],
       "stability": "stable",
       "since": "1.0.0-rc.0",
@@ -4636,7 +4636,7 @@
           "descriptionZh": "在输入框前后组合文本前缀与附加操作。",
           "path": "docs/components/examples/input-group/basic.tsx",
           "publishedPath": "docs/examples/input-group/basic.tsx",
-          "source": "import { Input, InputGroup } from '@xui/react'\n\nexport default function InputGroupBasic() {\n  return (\n    <div data-testid=\"example-input-group-basic\">\n      <InputGroup.Root>\n        <InputGroup.Prefix>$</InputGroup.Prefix>\n        <Input aria-label=\"Notional\" defaultValue=\"2500\" />\n        <InputGroup.Suffix>USD</InputGroup.Suffix>\n      </InputGroup.Root>\n    </div>\n  )\n}\n"
+          "source": "import { Input, InputGroup } from '@xunserver/xui'\n\nexport default function InputGroupBasic() {\n  return (\n    <div data-testid=\"example-input-group-basic\">\n      <InputGroup.Root>\n        <InputGroup.Prefix>$</InputGroup.Prefix>\n        <Input aria-label=\"Notional\" defaultValue=\"2500\" />\n        <InputGroup.Suffix>USD</InputGroup.Suffix>\n      </InputGroup.Root>\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -4653,11 +4653,11 @@
       "nameZh": "原生选择器",
       "slug": "native-select",
       "category": "forms",
-      "package": "@xui/react",
-      "importPath": "@xui/react/native-select",
+      "package": "@xunserver/xui",
+      "importPath": "@xunserver/xui/native-select",
       "imports": [
-        "@xui/react",
-        "@xui/react/native-select"
+        "@xunserver/xui",
+        "@xunserver/xui/native-select"
       ],
       "stability": "stable",
       "since": "1.0.0-rc.0",
@@ -4793,7 +4793,7 @@
           "descriptionZh": "使用原生 select 语义展示一组固定选项。",
           "path": "docs/components/examples/native-select/basic.tsx",
           "publishedPath": "docs/examples/native-select/basic.tsx",
-          "source": "import { NativeSelect } from '@xui/react'\n\nexport default function NativeSelectBasic() {\n  return (\n    <div data-testid=\"example-native-select-basic\">\n      <NativeSelect aria-label=\"Side\" defaultValue=\"buy\">\n        <option value=\"buy\">Buy</option>\n        <option value=\"sell\">Sell</option>\n      </NativeSelect>\n    </div>\n  )\n}\n"
+          "source": "import { NativeSelect } from '@xunserver/xui'\n\nexport default function NativeSelectBasic() {\n  return (\n    <div data-testid=\"example-native-select-basic\">\n      <NativeSelect aria-label=\"Side\" defaultValue=\"buy\">\n        <option value=\"buy\">Buy</option>\n        <option value=\"sell\">Sell</option>\n      </NativeSelect>\n    </div>\n  )\n}\n"
         },
         {
           "id": "states",
@@ -4803,7 +4803,7 @@
           "descriptionZh": "展示禁用与无效状态。",
           "path": "docs/components/examples/native-select/states.tsx",
           "publishedPath": "docs/examples/native-select/states.tsx",
-          "source": "import { Field, NativeSelect } from '@xui/react'\n\nexport default function NativeSelectStates() {\n  return (\n    <div data-testid=\"example-native-select-states\" style={{ display: 'grid', gap: 12, maxWidth: 320 }}>\n      <NativeSelect aria-label=\"Disabled side\" defaultValue=\"buy\" disabled>\n        <option value=\"buy\">Buy</option>\n        <option value=\"sell\">Sell</option>\n      </NativeSelect>\n      <Field.Root invalid hasError>\n        <Field.Label>Venue</Field.Label>\n        <NativeSelect defaultValue=\"\" required aria-invalid>\n          <option value=\"\" disabled>\n            Choose a venue\n          </option>\n          <option value=\"nasdaq\">NASDAQ</option>\n          <option value=\"nyse\">NYSE</option>\n        </NativeSelect>\n        <Field.Error>Choose a venue.</Field.Error>\n      </Field.Root>\n    </div>\n  )\n}\n"
+          "source": "import { Field, NativeSelect } from '@xunserver/xui'\n\nexport default function NativeSelectStates() {\n  return (\n    <div data-testid=\"example-native-select-states\" style={{ display: 'grid', gap: 12, maxWidth: 320 }}>\n      <NativeSelect aria-label=\"Disabled side\" defaultValue=\"buy\" disabled>\n        <option value=\"buy\">Buy</option>\n        <option value=\"sell\">Sell</option>\n      </NativeSelect>\n      <Field.Root invalid hasError>\n        <Field.Label>Venue</Field.Label>\n        <NativeSelect defaultValue=\"\" required aria-invalid>\n          <option value=\"\" disabled>\n            Choose a venue\n          </option>\n          <option value=\"nasdaq\">NASDAQ</option>\n          <option value=\"nyse\">NYSE</option>\n        </NativeSelect>\n        <Field.Error>Choose a venue.</Field.Error>\n      </Field.Root>\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -4820,11 +4820,11 @@
       "nameZh": "数字输入框",
       "slug": "number-field",
       "category": "forms",
-      "package": "@xui/react",
-      "importPath": "@xui/react/number-field",
+      "package": "@xunserver/xui",
+      "importPath": "@xunserver/xui/number-field",
       "imports": [
-        "@xui/react",
-        "@xui/react/number-field"
+        "@xunserver/xui",
+        "@xunserver/xui/number-field"
       ],
       "stability": "stable",
       "since": "1.0.0-rc.0",
@@ -5009,7 +5009,7 @@
           "descriptionZh": "使用原生 number 语义输入数字，并保留步长与范围约束。",
           "path": "docs/components/examples/number-field/basic.tsx",
           "publishedPath": "docs/examples/number-field/basic.tsx",
-          "source": "import { NumberField } from '@xui/react'\n\nexport default function NumberFieldBasic() {\n  return (\n    <div data-testid=\"example-number-field-basic\">\n      <NumberField aria-label=\"Quantity\" defaultValue={10} min={0} step={1} />\n    </div>\n  )\n}\n"
+          "source": "import { NumberField } from '@xunserver/xui'\n\nexport default function NumberFieldBasic() {\n  return (\n    <div data-testid=\"example-number-field-basic\">\n      <NumberField aria-label=\"Quantity\" defaultValue={10} min={0} step={1} />\n    </div>\n  )\n}\n"
         },
         {
           "id": "states",
@@ -5019,7 +5019,7 @@
           "descriptionZh": "展示禁用与只读状态。",
           "path": "docs/components/examples/number-field/states.tsx",
           "publishedPath": "docs/examples/number-field/states.tsx",
-          "source": "import { Field, NumberField } from '@xui/react'\n\nexport default function NumberFieldStates() {\n  return (\n    <div data-testid=\"example-number-field-states\" style={{ display: 'grid', gap: 12, maxWidth: 320 }}>\n      <NumberField aria-label=\"Disabled quantity\" disabled defaultValue={10} />\n      <NumberField aria-label=\"Read-only quantity\" readOnly defaultValue={25} />\n      <Field.Root invalid hasError>\n        <Field.Label>Invalid quantity</Field.Label>\n        <NumberField defaultValue={-1} min={0} required />\n        <Field.Error>Quantity must be zero or greater.</Field.Error>\n      </Field.Root>\n    </div>\n  )\n}\n"
+          "source": "import { Field, NumberField } from '@xunserver/xui'\n\nexport default function NumberFieldStates() {\n  return (\n    <div data-testid=\"example-number-field-states\" style={{ display: 'grid', gap: 12, maxWidth: 320 }}>\n      <NumberField aria-label=\"Disabled quantity\" disabled defaultValue={10} />\n      <NumberField aria-label=\"Read-only quantity\" readOnly defaultValue={25} />\n      <Field.Root invalid hasError>\n        <Field.Label>Invalid quantity</Field.Label>\n        <NumberField defaultValue={-1} min={0} required />\n        <Field.Error>Quantity must be zero or greater.</Field.Error>\n      </Field.Root>\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -5036,11 +5036,11 @@
       "nameZh": "单选组",
       "slug": "radio-group",
       "category": "forms",
-      "package": "@xui/react",
-      "importPath": "@xui/react/radio-group",
+      "package": "@xunserver/xui",
+      "importPath": "@xunserver/xui/radio-group",
       "imports": [
-        "@xui/react",
-        "@xui/react/radio-group"
+        "@xunserver/xui",
+        "@xunserver/xui/radio-group"
       ],
       "stability": "stable",
       "since": "1.0.0-rc.0",
@@ -5332,7 +5332,7 @@
           "descriptionZh": "一组互斥选项，使用方向键移动并选择。",
           "path": "docs/components/examples/radio-group/basic.tsx",
           "publishedPath": "docs/examples/radio-group/basic.tsx",
-          "source": "import { Radio, RadioGroup } from '@xui/react'\n\nexport default function RadioGroupBasic() {\n  return (\n    <div data-testid=\"example-radio-group-basic\">\n      <RadioGroup defaultValue=\"free\" aria-label=\"Plan\">\n        <Radio value=\"free\">Free</Radio>\n        <Radio value=\"pro\">Pro</Radio>\n      </RadioGroup>\n    </div>\n  )\n}\n"
+          "source": "import { Radio, RadioGroup } from '@xunserver/xui'\n\nexport default function RadioGroupBasic() {\n  return (\n    <div data-testid=\"example-radio-group-basic\">\n      <RadioGroup defaultValue=\"free\" aria-label=\"Plan\">\n        <Radio value=\"free\">Free</Radio>\n        <Radio value=\"pro\">Pro</Radio>\n      </RadioGroup>\n    </div>\n  )\n}\n"
         },
         {
           "id": "states",
@@ -5342,7 +5342,7 @@
           "descriptionZh": "展示选中、未选中与禁用状态。",
           "path": "docs/components/examples/radio-group/states.tsx",
           "publishedPath": "docs/examples/radio-group/states.tsx",
-          "source": "import { Radio, RadioGroup } from '@xui/react'\n\nexport default function RadioGroupStates() {\n  return (\n    <div data-testid=\"example-radio-group-states\" style={{ display: 'grid', gap: 12 }}>\n      <RadioGroup defaultValue=\"limit\" aria-label=\"Order type\">\n        <Radio value=\"market\">Market</Radio>\n        <Radio value=\"limit\">Limit</Radio>\n        <Radio value=\"stop\">Stop</Radio>\n      </RadioGroup>\n      <RadioGroup defaultValue=\"day\" disabled aria-label=\"Disabled order type\">\n        <Radio value=\"day\">Day</Radio>\n        <Radio value=\"gtc\">GTC</Radio>\n      </RadioGroup>\n      <RadioGroup orientation=\"horizontal\" defaultValue=\"buy\" aria-label=\"Side\">\n        <Radio value=\"buy\">Buy</Radio>\n        <Radio value=\"sell\">Sell</Radio>\n      </RadioGroup>\n    </div>\n  )\n}\n"
+          "source": "import { Radio, RadioGroup } from '@xunserver/xui'\n\nexport default function RadioGroupStates() {\n  return (\n    <div data-testid=\"example-radio-group-states\" style={{ display: 'grid', gap: 12 }}>\n      <RadioGroup defaultValue=\"limit\" aria-label=\"Order type\">\n        <Radio value=\"market\">Market</Radio>\n        <Radio value=\"limit\">Limit</Radio>\n        <Radio value=\"stop\">Stop</Radio>\n      </RadioGroup>\n      <RadioGroup defaultValue=\"day\" disabled aria-label=\"Disabled order type\">\n        <Radio value=\"day\">Day</Radio>\n        <Radio value=\"gtc\">GTC</Radio>\n      </RadioGroup>\n      <RadioGroup orientation=\"horizontal\" defaultValue=\"buy\" aria-label=\"Side\">\n        <Radio value=\"buy\">Buy</Radio>\n        <Radio value=\"sell\">Sell</Radio>\n      </RadioGroup>\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -5359,11 +5359,11 @@
       "nameZh": "选择器",
       "slug": "select",
       "category": "forms",
-      "package": "@xui/react",
-      "importPath": "@xui/react/select",
+      "package": "@xunserver/xui",
+      "importPath": "@xunserver/xui/select",
       "imports": [
-        "@xui/react",
-        "@xui/react/select"
+        "@xunserver/xui",
+        "@xunserver/xui/select"
       ],
       "stability": "stable",
       "since": "1.0.0-rc.0",
@@ -5919,7 +5919,7 @@
           "descriptionZh": "用 defaultValue 提供非受控初始值，触发器通过 aria-label 命名。",
           "path": "docs/components/examples/select/basic.tsx",
           "publishedPath": "docs/examples/select/basic.tsx",
-          "source": "import { Select } from '@xui/react'\n\nexport default function SelectBasic() {\n  return (\n    <div data-testid=\"example-select-basic\">\n      <Select.Root defaultValue=\"aapl\">\n        <Select.Trigger aria-label=\"Symbol\">\n          <Select.Value placeholder=\"Choose a symbol\" />\n        </Select.Trigger>\n        <Select.Content>\n          <Select.Item value=\"aapl\" textValue=\"Apple\">Apple</Select.Item>\n          <Select.Item value=\"msft\" textValue=\"Microsoft\">Microsoft</Select.Item>\n          <Select.Item value=\"nvda\" textValue=\"NVIDIA\">NVIDIA</Select.Item>\n        </Select.Content>\n      </Select.Root>\n    </div>\n  )\n}\n"
+          "source": "import { Select } from '@xunserver/xui'\n\nexport default function SelectBasic() {\n  return (\n    <div data-testid=\"example-select-basic\">\n      <Select.Root defaultValue=\"aapl\">\n        <Select.Trigger aria-label=\"Symbol\">\n          <Select.Value placeholder=\"Choose a symbol\" />\n        </Select.Trigger>\n        <Select.Content>\n          <Select.Item value=\"aapl\" textValue=\"Apple\">Apple</Select.Item>\n          <Select.Item value=\"msft\" textValue=\"Microsoft\">Microsoft</Select.Item>\n          <Select.Item value=\"nvda\" textValue=\"NVIDIA\">NVIDIA</Select.Item>\n        </Select.Content>\n      </Select.Root>\n    </div>\n  )\n}\n"
         },
         {
           "id": "controlled",
@@ -5929,7 +5929,7 @@
           "descriptionZh": "用 value/onValueChange 控制选中值，并同步展示当前状态。",
           "path": "docs/components/examples/select/controlled.tsx",
           "publishedPath": "docs/examples/select/controlled.tsx",
-          "source": "import { useState } from 'react'\nimport { Select } from '@xui/react'\n\nexport default function SelectControlled() {\n  const [value, setValue] = useState('aapl')\n  const [open, setOpen] = useState(false)\n\n  return (\n    <div data-testid=\"example-select-controlled\">\n      <Select.Root value={value} onValueChange={setValue} open={open} onOpenChange={setOpen}>\n        <Select.Trigger aria-label=\"Symbol\">\n          <Select.Value placeholder=\"Choose a symbol\" />\n        </Select.Trigger>\n        <Select.Content>\n          <Select.Item value=\"aapl\" textValue=\"Apple\">Apple</Select.Item>\n          <Select.Item value=\"msft\" textValue=\"Microsoft\">Microsoft</Select.Item>\n          <Select.Item value=\"nvda\" textValue=\"NVIDIA\">NVIDIA</Select.Item>\n        </Select.Content>\n      </Select.Root>\n      <p role=\"status\">\n        Selected {value}; {open ? 'open' : 'closed'}\n      </p>\n    </div>\n  )\n}\n"
+          "source": "import { useState } from 'react'\nimport { Select } from '@xunserver/xui'\n\nexport default function SelectControlled() {\n  const [value, setValue] = useState('aapl')\n  const [open, setOpen] = useState(false)\n\n  return (\n    <div data-testid=\"example-select-controlled\">\n      <Select.Root value={value} onValueChange={setValue} open={open} onOpenChange={setOpen}>\n        <Select.Trigger aria-label=\"Symbol\">\n          <Select.Value placeholder=\"Choose a symbol\" />\n        </Select.Trigger>\n        <Select.Content>\n          <Select.Item value=\"aapl\" textValue=\"Apple\">Apple</Select.Item>\n          <Select.Item value=\"msft\" textValue=\"Microsoft\">Microsoft</Select.Item>\n          <Select.Item value=\"nvda\" textValue=\"NVIDIA\">NVIDIA</Select.Item>\n        </Select.Content>\n      </Select.Root>\n      <p role=\"status\">\n        Selected {value}; {open ? 'open' : 'closed'}\n      </p>\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -5946,11 +5946,11 @@
       "nameZh": "开关",
       "slug": "switch",
       "category": "forms",
-      "package": "@xui/react",
-      "importPath": "@xui/react/switch",
+      "package": "@xunserver/xui",
+      "importPath": "@xunserver/xui/switch",
       "imports": [
-        "@xui/react",
-        "@xui/react/switch"
+        "@xunserver/xui",
+        "@xunserver/xui/switch"
       ],
       "stability": "stable",
       "since": "1.0.0-rc.0",
@@ -6189,7 +6189,7 @@
           "descriptionZh": "用标签关联一个立即生效的开关。",
           "path": "docs/components/examples/switch/basic.tsx",
           "publishedPath": "docs/examples/switch/basic.tsx",
-          "source": "import { Switch } from '@xui/react'\n\nexport default function SwitchBasic() {\n  return (\n    <div data-testid=\"example-switch-basic\">\n      <Switch aria-label=\"Live updates\" defaultChecked />\n    </div>\n  )\n}\n"
+          "source": "import { Switch } from '@xunserver/xui'\n\nexport default function SwitchBasic() {\n  return (\n    <div data-testid=\"example-switch-basic\">\n      <Switch aria-label=\"Live updates\" defaultChecked />\n    </div>\n  )\n}\n"
         },
         {
           "id": "states",
@@ -6199,7 +6199,7 @@
           "descriptionZh": "展示开启、关闭与禁用状态。",
           "path": "docs/components/examples/switch/states.tsx",
           "publishedPath": "docs/examples/switch/states.tsx",
-          "source": "import { Switch } from '@xui/react'\n\nexport default function SwitchStates() {\n  return (\n    <div data-testid=\"example-switch-states\" style={{ display: 'flex', flexWrap: 'wrap', gap: 16 }}>\n      <Switch aria-label=\"Off\" />\n      <Switch aria-label=\"On\" defaultChecked />\n      <Switch aria-label=\"Disabled on\" defaultChecked disabled />\n      <Switch aria-label=\"Disabled off\" disabled />\n    </div>\n  )\n}\n"
+          "source": "import { Switch } from '@xunserver/xui'\n\nexport default function SwitchStates() {\n  return (\n    <div data-testid=\"example-switch-states\" style={{ display: 'flex', flexWrap: 'wrap', gap: 16 }}>\n      <Switch aria-label=\"Off\" />\n      <Switch aria-label=\"On\" defaultChecked />\n      <Switch aria-label=\"Disabled on\" defaultChecked disabled />\n      <Switch aria-label=\"Disabled off\" disabled />\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -6216,11 +6216,11 @@
       "nameZh": "多行文本框",
       "slug": "textarea",
       "category": "forms",
-      "package": "@xui/react",
-      "importPath": "@xui/react/textarea",
+      "package": "@xunserver/xui",
+      "importPath": "@xunserver/xui/textarea",
       "imports": [
-        "@xui/react",
-        "@xui/react/textarea"
+        "@xunserver/xui",
+        "@xunserver/xui/textarea"
       ],
       "stability": "stable",
       "since": "1.0.0-rc.0",
@@ -6373,7 +6373,7 @@
           "descriptionZh": "使用原生 textarea 输入多行文本。",
           "path": "docs/components/examples/textarea/basic.tsx",
           "publishedPath": "docs/examples/textarea/basic.tsx",
-          "source": "import { Textarea } from '@xui/react'\n\nexport default function TextareaBasic() {\n  return (\n    <div data-testid=\"example-textarea-basic\">\n      <Textarea aria-label=\"Desk note\" rows={3} defaultValue=\"Watch the open.\" />\n    </div>\n  )\n}\n"
+          "source": "import { Textarea } from '@xunserver/xui'\n\nexport default function TextareaBasic() {\n  return (\n    <div data-testid=\"example-textarea-basic\">\n      <Textarea aria-label=\"Desk note\" rows={3} defaultValue=\"Watch the open.\" />\n    </div>\n  )\n}\n"
         },
         {
           "id": "states",
@@ -6383,7 +6383,7 @@
           "descriptionZh": "展示禁用与只读状态。",
           "path": "docs/components/examples/textarea/states.tsx",
           "publishedPath": "docs/examples/textarea/states.tsx",
-          "source": "import { Field, Textarea } from '@xui/react'\n\nexport default function TextareaStates() {\n  return (\n    <div data-testid=\"example-textarea-states\" style={{ display: 'grid', gap: 12, maxWidth: 340 }}>\n      <Textarea aria-label=\"Disabled note\" disabled defaultValue=\"Disabled\" rows={2} />\n      <Textarea aria-label=\"Read-only note\" readOnly defaultValue=\"Read only\" rows={2} />\n      <Field.Root invalid hasError>\n        <Field.Label>Invalid note</Field.Label>\n        <Textarea defaultValue=\"Short\" rows={2} required />\n        <Field.Error>Use at least twenty characters.</Field.Error>\n      </Field.Root>\n    </div>\n  )\n}\n"
+          "source": "import { Field, Textarea } from '@xunserver/xui'\n\nexport default function TextareaStates() {\n  return (\n    <div data-testid=\"example-textarea-states\" style={{ display: 'grid', gap: 12, maxWidth: 340 }}>\n      <Textarea aria-label=\"Disabled note\" disabled defaultValue=\"Disabled\" rows={2} />\n      <Textarea aria-label=\"Read-only note\" readOnly defaultValue=\"Read only\" rows={2} />\n      <Field.Root invalid hasError>\n        <Field.Label>Invalid note</Field.Label>\n        <Textarea defaultValue=\"Short\" rows={2} required />\n        <Field.Error>Use at least twenty characters.</Field.Error>\n      </Field.Root>\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -6400,11 +6400,11 @@
       "nameZh": "警告对话框",
       "slug": "alert-dialog",
       "category": "overlay",
-      "package": "@xui/react",
-      "importPath": "@xui/react/alert-dialog",
+      "package": "@xunserver/xui",
+      "importPath": "@xunserver/xui/alert-dialog",
       "imports": [
-        "@xui/react",
-        "@xui/react/alert-dialog"
+        "@xunserver/xui",
+        "@xunserver/xui/alert-dialog"
       ],
       "stability": "stable",
       "since": "1.0.0-rc.0",
@@ -6988,7 +6988,7 @@
           "descriptionZh": "删除操作前要求用户明确确认或取消。",
           "path": "docs/components/examples/alert-dialog/basic.tsx",
           "publishedPath": "docs/examples/alert-dialog/basic.tsx",
-          "source": "import { AlertDialog } from '@xui/react'\n\nexport default function AlertDialogBasic() {\n  return (\n    <div data-testid=\"example-alert-dialog-basic\">\n      <AlertDialog.Root>\n        <AlertDialog.Trigger>Delete trade</AlertDialog.Trigger>\n        <AlertDialog.Content>\n          <AlertDialog.Header>\n            <AlertDialog.Title>Delete trade?</AlertDialog.Title>\n            <AlertDialog.Description>This cannot be undone.</AlertDialog.Description>\n          </AlertDialog.Header>\n          <AlertDialog.Body>Deleting removes the order from the blotter.</AlertDialog.Body>\n          <AlertDialog.Footer>\n            <AlertDialog.Cancel>Cancel</AlertDialog.Cancel>\n            <AlertDialog.Action>Delete</AlertDialog.Action>\n          </AlertDialog.Footer>\n        </AlertDialog.Content>\n      </AlertDialog.Root>\n    </div>\n  )\n}\n"
+          "source": "import { AlertDialog } from '@xunserver/xui'\n\nexport default function AlertDialogBasic() {\n  return (\n    <div data-testid=\"example-alert-dialog-basic\">\n      <AlertDialog.Root>\n        <AlertDialog.Trigger>Delete trade</AlertDialog.Trigger>\n        <AlertDialog.Content>\n          <AlertDialog.Header>\n            <AlertDialog.Title>Delete trade?</AlertDialog.Title>\n            <AlertDialog.Description>This cannot be undone.</AlertDialog.Description>\n          </AlertDialog.Header>\n          <AlertDialog.Body>Deleting removes the order from the blotter.</AlertDialog.Body>\n          <AlertDialog.Footer>\n            <AlertDialog.Cancel>Cancel</AlertDialog.Cancel>\n            <AlertDialog.Action>Delete</AlertDialog.Action>\n          </AlertDialog.Footer>\n        </AlertDialog.Content>\n      </AlertDialog.Root>\n    </div>\n  )\n}\n"
         },
         {
           "id": "destructive",
@@ -6998,7 +6998,7 @@
           "descriptionZh": "用危险按钮呈现不可逆操作，并说明后果。",
           "path": "docs/components/examples/alert-dialog/destructive.tsx",
           "publishedPath": "docs/examples/alert-dialog/destructive.tsx",
-          "source": "import { AlertDialog, Button } from '@xui/react'\n\nexport default function AlertDialogDestructive() {\n  return (\n    <div data-testid=\"example-alert-dialog-destructive\">\n      <AlertDialog.Root>\n        <AlertDialog.Trigger>Close account</AlertDialog.Trigger>\n        <AlertDialog.Content>\n          <AlertDialog.Header>\n            <AlertDialog.Title>Close this account?</AlertDialog.Title>\n            <AlertDialog.Description>\n              Open orders are cancelled and remaining positions are liquidated.\n            </AlertDialog.Description>\n          </AlertDialog.Header>\n          <AlertDialog.Body>\n            The account keeps read-only access to statements for 30 days.\n          </AlertDialog.Body>\n          <AlertDialog.Footer>\n            <AlertDialog.Cancel>Keep account</AlertDialog.Cancel>\n            <AlertDialog.Action render={<Button variant=\"danger\">Close account</Button>} />\n          </AlertDialog.Footer>\n        </AlertDialog.Content>\n      </AlertDialog.Root>\n    </div>\n  )\n}\n"
+          "source": "import { AlertDialog, Button } from '@xunserver/xui'\n\nexport default function AlertDialogDestructive() {\n  return (\n    <div data-testid=\"example-alert-dialog-destructive\">\n      <AlertDialog.Root>\n        <AlertDialog.Trigger>Close account</AlertDialog.Trigger>\n        <AlertDialog.Content>\n          <AlertDialog.Header>\n            <AlertDialog.Title>Close this account?</AlertDialog.Title>\n            <AlertDialog.Description>\n              Open orders are cancelled and remaining positions are liquidated.\n            </AlertDialog.Description>\n          </AlertDialog.Header>\n          <AlertDialog.Body>\n            The account keeps read-only access to statements for 30 days.\n          </AlertDialog.Body>\n          <AlertDialog.Footer>\n            <AlertDialog.Cancel>Keep account</AlertDialog.Cancel>\n            <AlertDialog.Action render={<Button variant=\"danger\">Close account</Button>} />\n          </AlertDialog.Footer>\n        </AlertDialog.Content>\n      </AlertDialog.Root>\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -7015,11 +7015,11 @@
       "nameZh": "上下文菜单",
       "slug": "context-menu",
       "category": "overlay",
-      "package": "@xui/react",
-      "importPath": "@xui/react/context-menu",
+      "package": "@xunserver/xui",
+      "importPath": "@xunserver/xui/context-menu",
       "imports": [
-        "@xui/react",
-        "@xui/react/context-menu"
+        "@xunserver/xui",
+        "@xunserver/xui/context-menu"
       ],
       "stability": "stable",
       "since": "1.0.0-rc.0",
@@ -7941,7 +7941,7 @@
           "descriptionZh": "在目标区域右键打开菜单，并执行一条命令。",
           "path": "docs/components/examples/context-menu/basic.tsx",
           "publishedPath": "docs/examples/context-menu/basic.tsx",
-          "source": "import { ContextMenu } from '@xui/react'\n\nexport default function ContextMenuBasic() {\n  return (\n    <div data-testid=\"example-context-menu-basic\">\n      <ContextMenu.Root>\n        <ContextMenu.Trigger tabIndex={0}>Right-click this region</ContextMenu.Trigger>\n        <ContextMenu.Content>\n          <ContextMenu.Item typeaheadText=\"Copy\">Copy</ContextMenu.Item>\n          <ContextMenu.Item typeaheadText=\"Paste\" disabled>Paste</ContextMenu.Item>\n          <ContextMenu.Separator />\n          <ContextMenu.Sub>\n            <ContextMenu.SubTrigger typeaheadText=\"More\">More</ContextMenu.SubTrigger>\n            <ContextMenu.SubContent>\n              <ContextMenu.Item typeaheadText=\"Export\">Export</ContextMenu.Item>\n            </ContextMenu.SubContent>\n          </ContextMenu.Sub>\n        </ContextMenu.Content>\n      </ContextMenu.Root>\n    </div>\n  )\n}\n"
+          "source": "import { ContextMenu } from '@xunserver/xui'\n\nexport default function ContextMenuBasic() {\n  return (\n    <div data-testid=\"example-context-menu-basic\">\n      <ContextMenu.Root>\n        <ContextMenu.Trigger tabIndex={0}>Right-click this region</ContextMenu.Trigger>\n        <ContextMenu.Content>\n          <ContextMenu.Item typeaheadText=\"Copy\">Copy</ContextMenu.Item>\n          <ContextMenu.Item typeaheadText=\"Paste\" disabled>Paste</ContextMenu.Item>\n          <ContextMenu.Separator />\n          <ContextMenu.Sub>\n            <ContextMenu.SubTrigger typeaheadText=\"More\">More</ContextMenu.SubTrigger>\n            <ContextMenu.SubContent>\n              <ContextMenu.Item typeaheadText=\"Export\">Export</ContextMenu.Item>\n            </ContextMenu.SubContent>\n          </ContextMenu.Sub>\n        </ContextMenu.Content>\n      </ContextMenu.Root>\n    </div>\n  )\n}\n"
         },
         {
           "id": "selection",
@@ -7951,7 +7951,7 @@
           "descriptionZh": "在同一菜单中展示复选项和单选项的勾选状态。",
           "path": "docs/components/examples/context-menu/selection.tsx",
           "publishedPath": "docs/examples/context-menu/selection.tsx",
-          "source": "import { ContextMenu } from '@xui/react'\n\nexport default function ContextMenuSelection() {\n  return (\n    <div data-testid=\"example-context-menu-selection\">\n      <ContextMenu.Root>\n        <ContextMenu.Trigger tabIndex={0}>Right-click the order row</ContextMenu.Trigger>\n        <ContextMenu.Content>\n          <ContextMenu.Label>Columns</ContextMenu.Label>\n          <ContextMenu.CheckboxItem defaultChecked typeaheadText=\"Price\">\n            Price\n          </ContextMenu.CheckboxItem>\n          <ContextMenu.CheckboxItem typeaheadText=\"Volume\">Volume</ContextMenu.CheckboxItem>\n          <ContextMenu.Separator />\n          <ContextMenu.RadioGroup defaultValue=\"today\">\n            <ContextMenu.RadioItem value=\"today\" typeaheadText=\"Today\">\n              Today\n            </ContextMenu.RadioItem>\n            <ContextMenu.RadioItem value=\"week\" typeaheadText=\"This week\">\n              This week\n            </ContextMenu.RadioItem>\n          </ContextMenu.RadioGroup>\n        </ContextMenu.Content>\n      </ContextMenu.Root>\n    </div>\n  )\n}\n"
+          "source": "import { ContextMenu } from '@xunserver/xui'\n\nexport default function ContextMenuSelection() {\n  return (\n    <div data-testid=\"example-context-menu-selection\">\n      <ContextMenu.Root>\n        <ContextMenu.Trigger tabIndex={0}>Right-click the order row</ContextMenu.Trigger>\n        <ContextMenu.Content>\n          <ContextMenu.Label>Columns</ContextMenu.Label>\n          <ContextMenu.CheckboxItem defaultChecked typeaheadText=\"Price\">\n            Price\n          </ContextMenu.CheckboxItem>\n          <ContextMenu.CheckboxItem typeaheadText=\"Volume\">Volume</ContextMenu.CheckboxItem>\n          <ContextMenu.Separator />\n          <ContextMenu.RadioGroup defaultValue=\"today\">\n            <ContextMenu.RadioItem value=\"today\" typeaheadText=\"Today\">\n              Today\n            </ContextMenu.RadioItem>\n            <ContextMenu.RadioItem value=\"week\" typeaheadText=\"This week\">\n              This week\n            </ContextMenu.RadioItem>\n          </ContextMenu.RadioGroup>\n        </ContextMenu.Content>\n      </ContextMenu.Root>\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -7968,11 +7968,11 @@
       "nameZh": "对话框",
       "slug": "dialog",
       "category": "overlay",
-      "package": "@xui/react",
-      "importPath": "@xui/react/dialog",
+      "package": "@xunserver/xui",
+      "importPath": "@xunserver/xui/dialog",
       "imports": [
-        "@xui/react",
-        "@xui/react/dialog"
+        "@xunserver/xui",
+        "@xunserver/xui/dialog"
       ],
       "stability": "stable",
       "since": "1.0.0-rc.0",
@@ -8450,7 +8450,7 @@
           "descriptionZh": "非受控对话框，包含标题、描述和关闭操作。",
           "path": "docs/components/examples/dialog/basic.tsx",
           "publishedPath": "docs/examples/dialog/basic.tsx",
-          "source": "import { Dialog } from '@xui/react'\n\nexport default function DialogBasic() {\n  return (\n    <div data-testid=\"example-dialog-basic\">\n      <Dialog.Root>\n        <Dialog.Trigger>Edit trade</Dialog.Trigger>\n        <Dialog.Content>\n          <Dialog.Header>\n            <Dialog.Title>Edit trade</Dialog.Title>\n            <Dialog.Description>Update the quantity for this order.</Dialog.Description>\n          </Dialog.Header>\n          <Dialog.Body>Quantity: 10 shares</Dialog.Body>\n          <Dialog.Footer>\n            <Dialog.Close>Cancel</Dialog.Close>\n          </Dialog.Footer>\n        </Dialog.Content>\n      </Dialog.Root>\n    </div>\n  )\n}\n"
+          "source": "import { Dialog } from '@xunserver/xui'\n\nexport default function DialogBasic() {\n  return (\n    <div data-testid=\"example-dialog-basic\">\n      <Dialog.Root>\n        <Dialog.Trigger>Edit trade</Dialog.Trigger>\n        <Dialog.Content>\n          <Dialog.Header>\n            <Dialog.Title>Edit trade</Dialog.Title>\n            <Dialog.Description>Update the quantity for this order.</Dialog.Description>\n          </Dialog.Header>\n          <Dialog.Body>Quantity: 10 shares</Dialog.Body>\n          <Dialog.Footer>\n            <Dialog.Close>Cancel</Dialog.Close>\n          </Dialog.Footer>\n        </Dialog.Content>\n      </Dialog.Root>\n    </div>\n  )\n}\n"
         },
         {
           "id": "controlled",
@@ -8460,7 +8460,7 @@
           "descriptionZh": "用 open/onOpenChange 控制开关，并在页面中展示当前状态。",
           "path": "docs/components/examples/dialog/controlled.tsx",
           "publishedPath": "docs/examples/dialog/controlled.tsx",
-          "source": "import { useState } from 'react'\nimport { Dialog } from '@xui/react'\n\nexport default function DialogControlled() {\n  const [open, setOpen] = useState(false)\n\n  return (\n    <div data-testid=\"example-dialog-controlled\">\n      <Dialog.Root open={open} onOpenChange={setOpen}>\n        <Dialog.Trigger>Open controlled dialog</Dialog.Trigger>\n        <Dialog.Content>\n          <Dialog.Header>\n            <Dialog.Title>Controlled dialog</Dialog.Title>\n            <Dialog.Description>Escape calls onOpenChange(false).</Dialog.Description>\n          </Dialog.Header>\n          <Dialog.Body>The parent owns the open state.</Dialog.Body>\n          <Dialog.Footer>\n            <Dialog.Close>Close</Dialog.Close>\n          </Dialog.Footer>\n        </Dialog.Content>\n      </Dialog.Root>\n      <p role=\"status\">{open ? 'Dialog is open' : 'Dialog is closed'}</p>\n    </div>\n  )\n}\n"
+          "source": "import { useState } from 'react'\nimport { Dialog } from '@xunserver/xui'\n\nexport default function DialogControlled() {\n  const [open, setOpen] = useState(false)\n\n  return (\n    <div data-testid=\"example-dialog-controlled\">\n      <Dialog.Root open={open} onOpenChange={setOpen}>\n        <Dialog.Trigger>Open controlled dialog</Dialog.Trigger>\n        <Dialog.Content>\n          <Dialog.Header>\n            <Dialog.Title>Controlled dialog</Dialog.Title>\n            <Dialog.Description>Escape calls onOpenChange(false).</Dialog.Description>\n          </Dialog.Header>\n          <Dialog.Body>The parent owns the open state.</Dialog.Body>\n          <Dialog.Footer>\n            <Dialog.Close>Close</Dialog.Close>\n          </Dialog.Footer>\n        </Dialog.Content>\n      </Dialog.Root>\n      <p role=\"status\">{open ? 'Dialog is open' : 'Dialog is closed'}</p>\n    </div>\n  )\n}\n"
         },
         {
           "id": "scroll",
@@ -8470,7 +8470,7 @@
           "descriptionZh": "正文超出视口时只滚动 Body，标题和底部操作保持可见。",
           "path": "docs/components/examples/dialog/scroll.tsx",
           "publishedPath": "docs/examples/dialog/scroll.tsx",
-          "source": "import { Dialog } from '@xui/react'\n\nconst events = [\n  'Submitted · 09:31:02',\n  'Accepted · 09:31:02',\n  'Partially filled · 09:31:08',\n  'Filled · 09:31:14',\n  'Settled · 16:00:00',\n  'Booked to ledger · 16:00:04',\n  'Fee applied · 16:00:04',\n  'Statement generated · 16:00:09',\n]\n\nexport default function DialogScroll() {\n  return (\n    <div data-testid=\"example-dialog-scroll\">\n      <Dialog.Root>\n        <Dialog.Trigger>View order history</Dialog.Trigger>\n        <Dialog.Content>\n          <Dialog.Header>\n            <Dialog.Title>Order history</Dialog.Title>\n            <Dialog.Description>Every state change for order #4812.</Dialog.Description>\n          </Dialog.Header>\n          <Dialog.Body>\n            <ol style={{ display: 'grid', gap: 8, margin: 0, paddingInlineStart: 20 }}>\n              {events.map((event) => (\n                <li key={event}>{event}</li>\n              ))}\n            </ol>\n          </Dialog.Body>\n          <Dialog.Footer>\n            <Dialog.Close>Close</Dialog.Close>\n          </Dialog.Footer>\n        </Dialog.Content>\n      </Dialog.Root>\n    </div>\n  )\n}\n"
+          "source": "import { Dialog } from '@xunserver/xui'\n\nconst events = [\n  'Submitted · 09:31:02',\n  'Accepted · 09:31:02',\n  'Partially filled · 09:31:08',\n  'Filled · 09:31:14',\n  'Settled · 16:00:00',\n  'Booked to ledger · 16:00:04',\n  'Fee applied · 16:00:04',\n  'Statement generated · 16:00:09',\n]\n\nexport default function DialogScroll() {\n  return (\n    <div data-testid=\"example-dialog-scroll\">\n      <Dialog.Root>\n        <Dialog.Trigger>View order history</Dialog.Trigger>\n        <Dialog.Content>\n          <Dialog.Header>\n            <Dialog.Title>Order history</Dialog.Title>\n            <Dialog.Description>Every state change for order #4812.</Dialog.Description>\n          </Dialog.Header>\n          <Dialog.Body>\n            <ol style={{ display: 'grid', gap: 8, margin: 0, paddingInlineStart: 20 }}>\n              {events.map((event) => (\n                <li key={event}>{event}</li>\n              ))}\n            </ol>\n          </Dialog.Body>\n          <Dialog.Footer>\n            <Dialog.Close>Close</Dialog.Close>\n          </Dialog.Footer>\n        </Dialog.Content>\n      </Dialog.Root>\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -8487,11 +8487,11 @@
       "nameZh": "抽屉",
       "slug": "drawer",
       "category": "overlay",
-      "package": "@xui/react",
-      "importPath": "@xui/react/drawer",
+      "package": "@xunserver/xui",
+      "importPath": "@xunserver/xui/drawer",
       "imports": [
-        "@xui/react",
-        "@xui/react/drawer"
+        "@xunserver/xui",
+        "@xunserver/xui/drawer"
       ],
       "stability": "stable",
       "since": "1.0.0-rc.0",
@@ -9012,7 +9012,7 @@
           "descriptionZh": "从右侧打开详情面板，并保留页面上下文。",
           "path": "docs/components/examples/drawer/basic.tsx",
           "publishedPath": "docs/examples/drawer/basic.tsx",
-          "source": "import { Drawer } from '@xui/react'\n\nexport default function DrawerBasic() {\n  return (\n    <div data-testid=\"example-drawer-basic\">\n      <Drawer.Root>\n        <Drawer.Trigger>Open filters</Drawer.Trigger>\n        <Drawer.Content side=\"right\">\n          <Drawer.Header>\n            <Drawer.Title>Filters</Drawer.Title>\n            <Drawer.Description>Refine the blotter.</Drawer.Description>\n          </Drawer.Header>\n          <Drawer.Body>Venue and symbol filters.</Drawer.Body>\n          <Drawer.Footer>\n            <Drawer.Close>Close</Drawer.Close>\n          </Drawer.Footer>\n        </Drawer.Content>\n      </Drawer.Root>\n    </div>\n  )\n}\n"
+          "source": "import { Drawer } from '@xunserver/xui'\n\nexport default function DrawerBasic() {\n  return (\n    <div data-testid=\"example-drawer-basic\">\n      <Drawer.Root>\n        <Drawer.Trigger>Open filters</Drawer.Trigger>\n        <Drawer.Content side=\"right\">\n          <Drawer.Header>\n            <Drawer.Title>Filters</Drawer.Title>\n            <Drawer.Description>Refine the blotter.</Drawer.Description>\n          </Drawer.Header>\n          <Drawer.Body>Venue and symbol filters.</Drawer.Body>\n          <Drawer.Footer>\n            <Drawer.Close>Close</Drawer.Close>\n          </Drawer.Footer>\n        </Drawer.Content>\n      </Drawer.Root>\n    </div>\n  )\n}\n"
         },
         {
           "id": "form-combobox",
@@ -9022,7 +9022,7 @@
           "descriptionZh": "在抽屉中组合 Field 与 Combobox，演示浮层在模态内的行为。",
           "path": "docs/components/examples/drawer/form-combobox.tsx",
           "publishedPath": "docs/examples/drawer/form-combobox.tsx",
-          "source": "import { useState } from 'react'\nimport { Button, Combobox, Drawer, Field } from '@xui/react'\n\nexport default function DrawerFormCombobox() {\n  const [symbol, setSymbol] = useState('AAPL')\n  const [result, setResult] = useState('')\n  return (\n    <div data-testid=\"example-drawer-form-combobox\">\n    <Drawer.Root>\n      <Drawer.Trigger>New order</Drawer.Trigger>\n      <Drawer.Content>\n        <Drawer.Header>\n          <Drawer.Title>New order</Drawer.Title>\n        </Drawer.Header>\n        <Drawer.Body>\n          <form\n            noValidate\n            onSubmit={(event) => {\n              event.preventDefault()\n              setResult(symbol)\n            }}\n          >\n            <Field.Root required>\n              <Field.Label>Symbol</Field.Label>\n              <Combobox.Root value={symbol} onValueChange={setSymbol}>\n                <Combobox.Input aria-label=\"Symbol\" />\n                <Combobox.Content>\n                  <Combobox.Item value=\"AAPL\">AAPL</Combobox.Item>\n                  <Combobox.Item value=\"MSFT\">MSFT</Combobox.Item>\n                  <Combobox.Item value=\"NVDA\">NVDA</Combobox.Item>\n                </Combobox.Content>\n              </Combobox.Root>\n              <Field.Error>Choose a symbol.</Field.Error>\n            </Field.Root>\n            <Button type=\"submit\">Review order</Button>\n            <output data-testid=\"example-drawer-form-result\">{result}</output>\n          </form>\n        </Drawer.Body>\n      </Drawer.Content>\n    </Drawer.Root>\n    </div>\n  )\n}\n"
+          "source": "import { useState } from 'react'\nimport { Button, Combobox, Drawer, Field } from '@xunserver/xui'\n\nexport default function DrawerFormCombobox() {\n  const [symbol, setSymbol] = useState('AAPL')\n  const [result, setResult] = useState('')\n  return (\n    <div data-testid=\"example-drawer-form-combobox\">\n    <Drawer.Root>\n      <Drawer.Trigger>New order</Drawer.Trigger>\n      <Drawer.Content>\n        <Drawer.Header>\n          <Drawer.Title>New order</Drawer.Title>\n        </Drawer.Header>\n        <Drawer.Body>\n          <form\n            noValidate\n            onSubmit={(event) => {\n              event.preventDefault()\n              setResult(symbol)\n            }}\n          >\n            <Field.Root required>\n              <Field.Label>Symbol</Field.Label>\n              <Combobox.Root value={symbol} onValueChange={setSymbol}>\n                <Combobox.Input aria-label=\"Symbol\" />\n                <Combobox.Content>\n                  <Combobox.Item value=\"AAPL\">AAPL</Combobox.Item>\n                  <Combobox.Item value=\"MSFT\">MSFT</Combobox.Item>\n                  <Combobox.Item value=\"NVDA\">NVDA</Combobox.Item>\n                </Combobox.Content>\n              </Combobox.Root>\n              <Field.Error>Choose a symbol.</Field.Error>\n            </Field.Root>\n            <Button type=\"submit\">Review order</Button>\n            <output data-testid=\"example-drawer-form-result\">{result}</output>\n          </form>\n        </Drawer.Body>\n      </Drawer.Content>\n    </Drawer.Root>\n    </div>\n  )\n}\n"
         },
         {
           "id": "left",
@@ -9032,7 +9032,7 @@
           "descriptionZh": "使用 side 从容器的另一侧打开抽屉，并保留贴边布局。",
           "path": "docs/components/examples/drawer/left.tsx",
           "publishedPath": "docs/examples/drawer/left.tsx",
-          "source": "import { Drawer } from '@xui/react'\n\nexport default function DrawerLeft() {\n  return (\n    <div data-testid=\"example-drawer-left\">\n      <Drawer.Root>\n        <Drawer.Trigger>Open watchlist</Drawer.Trigger>\n        <Drawer.Content side=\"left\">\n          <Drawer.Header>\n            <Drawer.Title>Watchlist</Drawer.Title>\n            <Drawer.Description>Pinned symbols for this session.</Drawer.Description>\n          </Drawer.Header>\n          <Drawer.Body>\n            <ul style={{ display: 'grid', gap: 8, margin: 0, paddingInlineStart: 20 }}>\n              <li>AAPL · Apple</li>\n              <li>MSFT · Microsoft</li>\n              <li>NVDA · NVIDIA</li>\n            </ul>\n          </Drawer.Body>\n          <Drawer.Footer>\n            <Drawer.Close>Close</Drawer.Close>\n          </Drawer.Footer>\n        </Drawer.Content>\n      </Drawer.Root>\n    </div>\n  )\n}\n"
+          "source": "import { Drawer } from '@xunserver/xui'\n\nexport default function DrawerLeft() {\n  return (\n    <div data-testid=\"example-drawer-left\">\n      <Drawer.Root>\n        <Drawer.Trigger>Open watchlist</Drawer.Trigger>\n        <Drawer.Content side=\"left\">\n          <Drawer.Header>\n            <Drawer.Title>Watchlist</Drawer.Title>\n            <Drawer.Description>Pinned symbols for this session.</Drawer.Description>\n          </Drawer.Header>\n          <Drawer.Body>\n            <ul style={{ display: 'grid', gap: 8, margin: 0, paddingInlineStart: 20 }}>\n              <li>AAPL · Apple</li>\n              <li>MSFT · Microsoft</li>\n              <li>NVDA · NVIDIA</li>\n            </ul>\n          </Drawer.Body>\n          <Drawer.Footer>\n            <Drawer.Close>Close</Drawer.Close>\n          </Drawer.Footer>\n        </Drawer.Content>\n      </Drawer.Root>\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -9049,11 +9049,11 @@
       "nameZh": "下拉菜单",
       "slug": "dropdown-menu",
       "category": "overlay",
-      "package": "@xui/react",
-      "importPath": "@xui/react/dropdown-menu",
+      "package": "@xunserver/xui",
+      "importPath": "@xunserver/xui/dropdown-menu",
       "imports": [
-        "@xui/react",
-        "@xui/react/dropdown-menu"
+        "@xunserver/xui",
+        "@xunserver/xui/dropdown-menu"
       ],
       "stability": "stable",
       "since": "1.0.0-rc.0",
@@ -10076,7 +10076,7 @@
           "descriptionZh": "由按钮打开菜单，并执行一条命令。",
           "path": "docs/components/examples/dropdown-menu/basic.tsx",
           "publishedPath": "docs/examples/dropdown-menu/basic.tsx",
-          "source": "import { DropdownMenu } from '@xui/react'\n\nexport default function DropdownMenuBasic() {\n  return (\n    <div data-testid=\"example-dropdown-menu-basic\">\n      <DropdownMenu.Root>\n        <DropdownMenu.Trigger>Actions</DropdownMenu.Trigger>\n        <DropdownMenu.Content>\n          <DropdownMenu.Label>Trade</DropdownMenu.Label>\n          <DropdownMenu.Item typeaheadText=\"Buy\">Buy</DropdownMenu.Item>\n          <DropdownMenu.Item typeaheadText=\"Sell\" disabled>Sell</DropdownMenu.Item>\n          <DropdownMenu.Separator />\n          <DropdownMenu.CheckboxItem defaultChecked typeaheadText=\"Auto\">\n            Auto refresh\n          </DropdownMenu.CheckboxItem>\n          <DropdownMenu.RadioGroup defaultValue=\"day\">\n            <DropdownMenu.RadioItem value=\"day\" typeaheadText=\"Day\">Day</DropdownMenu.RadioItem>\n            <DropdownMenu.RadioItem value=\"week\" typeaheadText=\"Week\">Week</DropdownMenu.RadioItem>\n          </DropdownMenu.RadioGroup>\n          <DropdownMenu.Sub>\n            <DropdownMenu.SubTrigger typeaheadText=\"More\">More</DropdownMenu.SubTrigger>\n            <DropdownMenu.SubContent>\n              <DropdownMenu.Item typeaheadText=\"Export\">Export</DropdownMenu.Item>\n            </DropdownMenu.SubContent>\n          </DropdownMenu.Sub>\n        </DropdownMenu.Content>\n      </DropdownMenu.Root>\n    </div>\n  )\n}\n"
+          "source": "import { DropdownMenu } from '@xunserver/xui'\n\nexport default function DropdownMenuBasic() {\n  return (\n    <div data-testid=\"example-dropdown-menu-basic\">\n      <DropdownMenu.Root>\n        <DropdownMenu.Trigger>Actions</DropdownMenu.Trigger>\n        <DropdownMenu.Content>\n          <DropdownMenu.Label>Trade</DropdownMenu.Label>\n          <DropdownMenu.Item typeaheadText=\"Buy\">Buy</DropdownMenu.Item>\n          <DropdownMenu.Item typeaheadText=\"Sell\" disabled>Sell</DropdownMenu.Item>\n          <DropdownMenu.Separator />\n          <DropdownMenu.CheckboxItem defaultChecked typeaheadText=\"Auto\">\n            Auto refresh\n          </DropdownMenu.CheckboxItem>\n          <DropdownMenu.RadioGroup defaultValue=\"day\">\n            <DropdownMenu.RadioItem value=\"day\" typeaheadText=\"Day\">Day</DropdownMenu.RadioItem>\n            <DropdownMenu.RadioItem value=\"week\" typeaheadText=\"Week\">Week</DropdownMenu.RadioItem>\n          </DropdownMenu.RadioGroup>\n          <DropdownMenu.Sub>\n            <DropdownMenu.SubTrigger typeaheadText=\"More\">More</DropdownMenu.SubTrigger>\n            <DropdownMenu.SubContent>\n              <DropdownMenu.Item typeaheadText=\"Export\">Export</DropdownMenu.Item>\n            </DropdownMenu.SubContent>\n          </DropdownMenu.Sub>\n        </DropdownMenu.Content>\n      </DropdownMenu.Root>\n    </div>\n  )\n}\n"
         },
         {
           "id": "placement",
@@ -10086,7 +10086,7 @@
           "descriptionZh": "用 side 与 align 把菜单放到触发器的上方并右对齐。",
           "path": "docs/components/examples/dropdown-menu/placement.tsx",
           "publishedPath": "docs/examples/dropdown-menu/placement.tsx",
-          "source": "import { DropdownMenu } from '@xui/react'\n\nexport default function DropdownMenuPlacement() {\n  return (\n    <div data-testid=\"example-dropdown-menu-placement\">\n      <DropdownMenu.Root>\n        <DropdownMenu.Trigger>Row actions</DropdownMenu.Trigger>\n        <DropdownMenu.Content side=\"top\" align=\"end\">\n          <DropdownMenu.Label>Order #4812</DropdownMenu.Label>\n          <DropdownMenu.Item typeaheadText=\"Duplicate\">Duplicate</DropdownMenu.Item>\n          <DropdownMenu.Item typeaheadText=\"Move to top\">Move to top</DropdownMenu.Item>\n          <DropdownMenu.Separator />\n          <DropdownMenu.Item typeaheadText=\"Cancel order\" disabled>\n            Cancel order\n          </DropdownMenu.Item>\n        </DropdownMenu.Content>\n      </DropdownMenu.Root>\n    </div>\n  )\n}\n"
+          "source": "import { DropdownMenu } from '@xunserver/xui'\n\nexport default function DropdownMenuPlacement() {\n  return (\n    <div data-testid=\"example-dropdown-menu-placement\">\n      <DropdownMenu.Root>\n        <DropdownMenu.Trigger>Row actions</DropdownMenu.Trigger>\n        <DropdownMenu.Content side=\"top\" align=\"end\">\n          <DropdownMenu.Label>Order #4812</DropdownMenu.Label>\n          <DropdownMenu.Item typeaheadText=\"Duplicate\">Duplicate</DropdownMenu.Item>\n          <DropdownMenu.Item typeaheadText=\"Move to top\">Move to top</DropdownMenu.Item>\n          <DropdownMenu.Separator />\n          <DropdownMenu.Item typeaheadText=\"Cancel order\" disabled>\n            Cancel order\n          </DropdownMenu.Item>\n        </DropdownMenu.Content>\n      </DropdownMenu.Root>\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -10103,11 +10103,11 @@
       "nameZh": "气泡卡片",
       "slug": "popover",
       "category": "overlay",
-      "package": "@xui/react",
-      "importPath": "@xui/react/popover",
+      "package": "@xunserver/xui",
+      "importPath": "@xunserver/xui/popover",
       "imports": [
-        "@xui/react",
-        "@xui/react/popover"
+        "@xunserver/xui",
+        "@xunserver/xui/popover"
       ],
       "stability": "stable",
       "since": "1.0.0-rc.0",
@@ -10520,7 +10520,7 @@
           "descriptionZh": "点击触发器打开包含交互内容的气泡卡片。",
           "path": "docs/components/examples/popover/basic.tsx",
           "publishedPath": "docs/examples/popover/basic.tsx",
-          "source": "import { Popover } from '@xui/react'\n\nexport default function PopoverBasic() {\n  return (\n    <div data-testid=\"example-popover-basic\">\n      <Popover.Root>\n        <Popover.Trigger>Account details</Popover.Trigger>\n        <Popover.Content aria-label=\"Account details\">\n          <p>Margin used: 62%</p>\n          <Popover.Close>Close</Popover.Close>\n        </Popover.Content>\n      </Popover.Root>\n    </div>\n  )\n}\n"
+          "source": "import { Popover } from '@xunserver/xui'\n\nexport default function PopoverBasic() {\n  return (\n    <div data-testid=\"example-popover-basic\">\n      <Popover.Root>\n        <Popover.Trigger>Account details</Popover.Trigger>\n        <Popover.Content aria-label=\"Account details\">\n          <p>Margin used: 62%</p>\n          <Popover.Close>Close</Popover.Close>\n        </Popover.Content>\n      </Popover.Root>\n    </div>\n  )\n}\n"
         },
         {
           "id": "controlled",
@@ -10530,7 +10530,7 @@
           "descriptionZh": "用 open/onOpenChange 控制浮层，并在外部展示状态。",
           "path": "docs/components/examples/popover/controlled.tsx",
           "publishedPath": "docs/examples/popover/controlled.tsx",
-          "source": "import { useState } from 'react'\nimport { Popover } from '@xui/react'\n\nexport default function PopoverControlled() {\n  const [open, setOpen] = useState(false)\n\n  return (\n    <div data-testid=\"example-popover-controlled\">\n      <Popover.Root open={open} onOpenChange={setOpen}>\n        <Popover.Trigger>Toggle details</Popover.Trigger>\n        <Popover.Content aria-label=\"Account details\">\n          <p>Margin used: 62%</p>\n          <Popover.Close>Close</Popover.Close>\n        </Popover.Content>\n      </Popover.Root>\n      <p role=\"status\">{open ? 'Popover is open' : 'Popover is closed'}</p>\n    </div>\n  )\n}\n"
+          "source": "import { useState } from 'react'\nimport { Popover } from '@xunserver/xui'\n\nexport default function PopoverControlled() {\n  const [open, setOpen] = useState(false)\n\n  return (\n    <div data-testid=\"example-popover-controlled\">\n      <Popover.Root open={open} onOpenChange={setOpen}>\n        <Popover.Trigger>Toggle details</Popover.Trigger>\n        <Popover.Content aria-label=\"Account details\">\n          <p>Margin used: 62%</p>\n          <Popover.Close>Close</Popover.Close>\n        </Popover.Content>\n      </Popover.Root>\n      <p role=\"status\">{open ? 'Popover is open' : 'Popover is closed'}</p>\n    </div>\n  )\n}\n"
         },
         {
           "id": "placement",
@@ -10540,7 +10540,7 @@
           "descriptionZh": "把气泡卡片放在触发器右侧，并在窄屏上自动避让。",
           "path": "docs/components/examples/popover/placement.tsx",
           "publishedPath": "docs/examples/popover/placement.tsx",
-          "source": "import { Popover } from '@xui/react'\n\nexport default function PopoverPlacement() {\n  return (\n    <div data-testid=\"example-popover-placement\">\n      <Popover.Root>\n        <Popover.Trigger>Open order summary</Popover.Trigger>\n        <Popover.Content side=\"right\" align=\"start\" aria-label=\"Order summary\">\n          <p style={{ margin: 0 }}>Filled 40 of 100 shares at an average of 187.42.</p>\n          <p style={{ margin: '8px 0 0', color: 'var(--xui-muted-foreground)' }}>\n            Remaining quantity stays working until 16:00.\n          </p>\n          <Popover.Close>Dismiss</Popover.Close>\n        </Popover.Content>\n      </Popover.Root>\n    </div>\n  )\n}\n"
+          "source": "import { Popover } from '@xunserver/xui'\n\nexport default function PopoverPlacement() {\n  return (\n    <div data-testid=\"example-popover-placement\">\n      <Popover.Root>\n        <Popover.Trigger>Open order summary</Popover.Trigger>\n        <Popover.Content side=\"right\" align=\"start\" aria-label=\"Order summary\">\n          <p style={{ margin: 0 }}>Filled 40 of 100 shares at an average of 187.42.</p>\n          <p style={{ margin: '8px 0 0', color: 'var(--xui-muted-foreground)' }}>\n            Remaining quantity stays working until 16:00.\n          </p>\n          <Popover.Close>Dismiss</Popover.Close>\n        </Popover.Content>\n      </Popover.Root>\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -10557,11 +10557,11 @@
       "nameZh": "文字提示",
       "slug": "tooltip",
       "category": "overlay",
-      "package": "@xui/react",
-      "importPath": "@xui/react/tooltip",
+      "package": "@xunserver/xui",
+      "importPath": "@xunserver/xui/tooltip",
       "imports": [
-        "@xui/react",
-        "@xui/react/tooltip"
+        "@xunserver/xui",
+        "@xunserver/xui/tooltip"
       ],
       "stability": "stable",
       "since": "1.0.0-rc.0",
@@ -10977,7 +10977,7 @@
           "descriptionZh": "在悬停或聚焦触发器时显示简短提示。",
           "path": "docs/components/examples/tooltip/basic.tsx",
           "publishedPath": "docs/examples/tooltip/basic.tsx",
-          "source": "import { Tooltip } from '@xui/react'\n\nexport default function TooltipBasic() {\n  return (\n    <div data-testid=\"example-tooltip-basic\">\n      <Tooltip.Root>\n        <Tooltip.Trigger>Hover for help</Tooltip.Trigger>\n        <Tooltip.Content>Shortcuts are listed in the help menu.</Tooltip.Content>\n      </Tooltip.Root>\n    </div>\n  )\n}\n"
+          "source": "import { Tooltip } from '@xunserver/xui'\n\nexport default function TooltipBasic() {\n  return (\n    <div data-testid=\"example-tooltip-basic\">\n      <Tooltip.Root>\n        <Tooltip.Trigger>Hover for help</Tooltip.Trigger>\n        <Tooltip.Content>Shortcuts are listed in the help menu.</Tooltip.Content>\n      </Tooltip.Root>\n    </div>\n  )\n}\n"
         },
         {
           "id": "sides",
@@ -10987,7 +10987,7 @@
           "descriptionZh": "用 side 指定提示出现在触发器的上方、右侧、下方或左侧。",
           "path": "docs/components/examples/tooltip/sides.tsx",
           "publishedPath": "docs/examples/tooltip/sides.tsx",
-          "source": "import { Tooltip } from '@xui/react'\n\nconst sides = [\n  { side: 'top', label: 'Top' },\n  { side: 'right', label: 'Right' },\n  { side: 'bottom', label: 'Bottom' },\n  { side: 'left', label: 'Left' },\n] as const\n\nexport default function TooltipSides() {\n  return (\n    <div\n      data-testid=\"example-tooltip-sides\"\n      style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}\n    >\n      {sides.map(({ side, label }) => (\n        <Tooltip.Root key={side}>\n          <Tooltip.Trigger>{label}</Tooltip.Trigger>\n          <Tooltip.Content side={side}>{`Tooltip on the ${side}`}</Tooltip.Content>\n        </Tooltip.Root>\n      ))}\n    </div>\n  )\n}\n"
+          "source": "import { Tooltip } from '@xunserver/xui'\n\nconst sides = [\n  { side: 'top', label: 'Top' },\n  { side: 'right', label: 'Right' },\n  { side: 'bottom', label: 'Bottom' },\n  { side: 'left', label: 'Left' },\n] as const\n\nexport default function TooltipSides() {\n  return (\n    <div\n      data-testid=\"example-tooltip-sides\"\n      style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}\n    >\n      {sides.map(({ side, label }) => (\n        <Tooltip.Root key={side}>\n          <Tooltip.Trigger>{label}</Tooltip.Trigger>\n          <Tooltip.Content side={side}>{`Tooltip on the ${side}`}</Tooltip.Content>\n        </Tooltip.Root>\n      ))}\n    </div>\n  )\n}\n"
         },
         {
           "id": "alignment",
@@ -10997,7 +10997,7 @@
           "descriptionZh": "用 align 与 alignmentOffset 调整提示与锚点的对齐位置。",
           "path": "docs/components/examples/tooltip/alignment.tsx",
           "publishedPath": "docs/examples/tooltip/alignment.tsx",
-          "source": "import { Tooltip } from '@xui/react'\n\nconst placements = [\n  { align: 'start', label: 'Start', alignmentOffset: 0 },\n  { align: 'center', label: 'Center', alignmentOffset: 0 },\n  { align: 'end', label: 'End', alignmentOffset: 0 },\n  { align: 'center', label: 'Offset', alignmentOffset: 24 },\n] as const\n\nexport default function TooltipAlignment() {\n  return (\n    <div\n      data-testid=\"example-tooltip-alignment\"\n      style={{\n        display: 'flex',\n        flexWrap: 'wrap',\n        justifyContent: 'space-between',\n        gap: 8,\n        paddingInline: 'var(--xui-space-6)',\n      }}\n    >\n      {placements.map(({ align, label, alignmentOffset }) => (\n        <Tooltip.Root key={label}>\n          <Tooltip.Trigger>{label}</Tooltip.Trigger>\n          <Tooltip.Content side=\"top\" align={align} alignmentOffset={alignmentOffset}>\n            {`Aligned ${align}${alignmentOffset === 0 ? '' : ` with a ${alignmentOffset}px offset`}.`}\n          </Tooltip.Content>\n        </Tooltip.Root>\n      ))}\n    </div>\n  )\n}\n"
+          "source": "import { Tooltip } from '@xunserver/xui'\n\nconst placements = [\n  { align: 'start', label: 'Start', alignmentOffset: 0 },\n  { align: 'center', label: 'Center', alignmentOffset: 0 },\n  { align: 'end', label: 'End', alignmentOffset: 0 },\n  { align: 'center', label: 'Offset', alignmentOffset: 24 },\n] as const\n\nexport default function TooltipAlignment() {\n  return (\n    <div\n      data-testid=\"example-tooltip-alignment\"\n      style={{\n        display: 'flex',\n        flexWrap: 'wrap',\n        justifyContent: 'space-between',\n        gap: 8,\n        paddingInline: 'var(--xui-space-6)',\n      }}\n    >\n      {placements.map(({ align, label, alignmentOffset }) => (\n        <Tooltip.Root key={label}>\n          <Tooltip.Trigger>{label}</Tooltip.Trigger>\n          <Tooltip.Content side=\"top\" align={align} alignmentOffset={alignmentOffset}>\n            {`Aligned ${align}${alignmentOffset === 0 ? '' : ` with a ${alignmentOffset}px offset`}.`}\n          </Tooltip.Content>\n        </Tooltip.Root>\n      ))}\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -11014,11 +11014,11 @@
       "nameZh": "手风琴",
       "slug": "accordion",
       "category": "navigation",
-      "package": "@xui/react",
-      "importPath": "@xui/react/accordion",
+      "package": "@xunserver/xui",
+      "importPath": "@xunserver/xui/accordion",
       "imports": [
-        "@xui/react",
-        "@xui/react/accordion"
+        "@xunserver/xui",
+        "@xunserver/xui/accordion"
       ],
       "stability": "stable",
       "since": "1.0.0-rc.0",
@@ -11525,7 +11525,7 @@
           "descriptionZh": "单开手风琴：一次只展开一个面板，适合设置项或分组说明。",
           "path": "docs/components/examples/accordion/basic.tsx",
           "publishedPath": "docs/examples/accordion/basic.tsx",
-          "source": "import { Accordion } from '@xui/react'\n\nexport default function AccordionBasic() {\n  return (\n    <div data-testid=\"example-accordion-basic\">\n      <Accordion.Root selectionMode=\"single\" defaultValue=\"shipping\">\n        <Accordion.Item value=\"shipping\">\n          <Accordion.Header>\n            <Accordion.Trigger>\n              Shipping\n              <Accordion.Indicator>+</Accordion.Indicator>\n            </Accordion.Trigger>\n          </Accordion.Header>\n          <Accordion.Content>Ships today.</Accordion.Content>\n        </Accordion.Item>\n        <Accordion.Item value=\"returns\">\n          <Accordion.Header>\n            <Accordion.Trigger>Returns</Accordion.Trigger>\n          </Accordion.Header>\n          <Accordion.Content>Thirty-day returns.</Accordion.Content>\n        </Accordion.Item>\n      </Accordion.Root>\n    </div>\n  )\n}\n"
+          "source": "import { Accordion } from '@xunserver/xui'\n\nexport default function AccordionBasic() {\n  return (\n    <div data-testid=\"example-accordion-basic\">\n      <Accordion.Root selectionMode=\"single\" defaultValue=\"shipping\">\n        <Accordion.Item value=\"shipping\">\n          <Accordion.Header>\n            <Accordion.Trigger>\n              Shipping\n              <Accordion.Indicator>+</Accordion.Indicator>\n            </Accordion.Trigger>\n          </Accordion.Header>\n          <Accordion.Content>Ships today.</Accordion.Content>\n        </Accordion.Item>\n        <Accordion.Item value=\"returns\">\n          <Accordion.Header>\n            <Accordion.Trigger>Returns</Accordion.Trigger>\n          </Accordion.Header>\n          <Accordion.Content>Thirty-day returns.</Accordion.Content>\n        </Accordion.Item>\n      </Accordion.Root>\n    </div>\n  )\n}\n"
         },
         {
           "id": "multiple",
@@ -11535,7 +11535,7 @@
           "descriptionZh": "多开模式：允许同时展开多个面板，便于对照阅读。",
           "path": "docs/components/examples/accordion/multiple.tsx",
           "publishedPath": "docs/examples/accordion/multiple.tsx",
-          "source": "import { Accordion } from '@xui/react'\n\nexport default function AccordionMultiple() {\n  return (\n    <div data-testid=\"example-accordion-multiple\">\n      <Accordion.Root selectionMode=\"multiple\" defaultValue={['shipping', 'returns']}>\n        <Accordion.Item value=\"shipping\">\n          <Accordion.Header>\n            <Accordion.Trigger>\n              Shipping\n              <Accordion.Indicator>+</Accordion.Indicator>\n            </Accordion.Trigger>\n          </Accordion.Header>\n          <Accordion.Content>Ships today.</Accordion.Content>\n        </Accordion.Item>\n        <Accordion.Item value=\"returns\">\n          <Accordion.Header>\n            <Accordion.Trigger>Returns</Accordion.Trigger>\n          </Accordion.Header>\n          <Accordion.Content>Thirty-day returns.</Accordion.Content>\n        </Accordion.Item>\n        <Accordion.Item value=\"fees\">\n          <Accordion.Header>\n            <Accordion.Trigger>Fees</Accordion.Trigger>\n          </Accordion.Header>\n          <Accordion.Content>No account fees.</Accordion.Content>\n        </Accordion.Item>\n      </Accordion.Root>\n    </div>\n  )\n}\n"
+          "source": "import { Accordion } from '@xunserver/xui'\n\nexport default function AccordionMultiple() {\n  return (\n    <div data-testid=\"example-accordion-multiple\">\n      <Accordion.Root selectionMode=\"multiple\" defaultValue={['shipping', 'returns']}>\n        <Accordion.Item value=\"shipping\">\n          <Accordion.Header>\n            <Accordion.Trigger>\n              Shipping\n              <Accordion.Indicator>+</Accordion.Indicator>\n            </Accordion.Trigger>\n          </Accordion.Header>\n          <Accordion.Content>Ships today.</Accordion.Content>\n        </Accordion.Item>\n        <Accordion.Item value=\"returns\">\n          <Accordion.Header>\n            <Accordion.Trigger>Returns</Accordion.Trigger>\n          </Accordion.Header>\n          <Accordion.Content>Thirty-day returns.</Accordion.Content>\n        </Accordion.Item>\n        <Accordion.Item value=\"fees\">\n          <Accordion.Header>\n            <Accordion.Trigger>Fees</Accordion.Trigger>\n          </Accordion.Header>\n          <Accordion.Content>No account fees.</Accordion.Content>\n        </Accordion.Item>\n      </Accordion.Root>\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -11552,11 +11552,11 @@
       "nameZh": "面包屑",
       "slug": "breadcrumb",
       "category": "navigation",
-      "package": "@xui/react",
-      "importPath": "@xui/react/breadcrumb",
+      "package": "@xunserver/xui",
+      "importPath": "@xunserver/xui/breadcrumb",
       "imports": [
-        "@xui/react",
-        "@xui/react/breadcrumb"
+        "@xunserver/xui",
+        "@xunserver/xui/breadcrumb"
       ],
       "stability": "stable",
       "since": "1.0.0-rc.0",
@@ -11839,7 +11839,7 @@
           "descriptionZh": "展示从根节点到当前页面的路径，当前页不作为链接。",
           "path": "docs/components/examples/breadcrumb/basic.tsx",
           "publishedPath": "docs/examples/breadcrumb/basic.tsx",
-          "source": "import { Breadcrumb } from '@xui/react'\n\nexport default function BreadcrumbBasic() {\n  return (\n    <div data-testid=\"example-breadcrumb-basic\">\n      <Breadcrumb.Root>\n        <Breadcrumb.List>\n          <Breadcrumb.Item>\n            <Breadcrumb.Link href=\"#components\">Components</Breadcrumb.Link>\n          </Breadcrumb.Item>\n          <Breadcrumb.Separator />\n          <Breadcrumb.Item>\n            <Breadcrumb.Link href=\"#installation\">Guides</Breadcrumb.Link>\n          </Breadcrumb.Item>\n          <Breadcrumb.Separator />\n          <Breadcrumb.Item>\n            <Breadcrumb.Page>Button</Breadcrumb.Page>\n          </Breadcrumb.Item>\n        </Breadcrumb.List>\n      </Breadcrumb.Root>\n    </div>\n  )\n}\n"
+          "source": "import { Breadcrumb } from '@xunserver/xui'\n\nexport default function BreadcrumbBasic() {\n  return (\n    <div data-testid=\"example-breadcrumb-basic\">\n      <Breadcrumb.Root>\n        <Breadcrumb.List>\n          <Breadcrumb.Item>\n            <Breadcrumb.Link href=\"#components\">Components</Breadcrumb.Link>\n          </Breadcrumb.Item>\n          <Breadcrumb.Separator />\n          <Breadcrumb.Item>\n            <Breadcrumb.Link href=\"#installation\">Guides</Breadcrumb.Link>\n          </Breadcrumb.Item>\n          <Breadcrumb.Separator />\n          <Breadcrumb.Item>\n            <Breadcrumb.Page>Button</Breadcrumb.Page>\n          </Breadcrumb.Item>\n        </Breadcrumb.List>\n      </Breadcrumb.Root>\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -11856,11 +11856,11 @@
       "nameZh": "折叠面板",
       "slug": "collapsible",
       "category": "navigation",
-      "package": "@xui/react",
-      "importPath": "@xui/react/collapsible",
+      "package": "@xunserver/xui",
+      "importPath": "@xunserver/xui/collapsible",
       "imports": [
-        "@xui/react",
-        "@xui/react/collapsible"
+        "@xunserver/xui",
+        "@xunserver/xui/collapsible"
       ],
       "stability": "stable",
       "since": "1.0.0-rc.0",
@@ -12189,7 +12189,7 @@
           "descriptionZh": "用一个触发器展开或收起一段内容。",
           "path": "docs/components/examples/collapsible/basic.tsx",
           "publishedPath": "docs/examples/collapsible/basic.tsx",
-          "source": "import { Collapsible } from '@xui/react'\n\nexport default function CollapsibleBasic() {\n  return (\n    <div data-testid=\"example-collapsible-basic\">\n      <Collapsible.Root defaultOpen>\n        <Collapsible.Trigger>\n          Details\n          <Collapsible.Indicator>+</Collapsible.Indicator>\n        </Collapsible.Trigger>\n        <Collapsible.Content>Position details and fees.</Collapsible.Content>\n      </Collapsible.Root>\n    </div>\n  )\n}\n"
+          "source": "import { Collapsible } from '@xunserver/xui'\n\nexport default function CollapsibleBasic() {\n  return (\n    <div data-testid=\"example-collapsible-basic\">\n      <Collapsible.Root defaultOpen>\n        <Collapsible.Trigger>\n          Details\n          <Collapsible.Indicator>+</Collapsible.Indicator>\n        </Collapsible.Trigger>\n        <Collapsible.Content>Position details and fees.</Collapsible.Content>\n      </Collapsible.Root>\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -12206,11 +12206,11 @@
       "nameZh": "分页",
       "slug": "pagination",
       "category": "navigation",
-      "package": "@xui/react",
-      "importPath": "@xui/react/pagination",
+      "package": "@xunserver/xui",
+      "importPath": "@xunserver/xui/pagination",
       "imports": [
-        "@xui/react",
-        "@xui/react/pagination"
+        "@xunserver/xui",
+        "@xunserver/xui/pagination"
       ],
       "stability": "stable",
       "since": "1.0.0-rc.0",
@@ -12418,7 +12418,7 @@
           "descriptionZh": "受控分页，展示当前页、上一页、下一页与省略号。",
           "path": "docs/components/examples/pagination/basic.tsx",
           "publishedPath": "docs/examples/pagination/basic.tsx",
-          "source": "import { useState } from 'react'\nimport { Pagination } from '@xui/react'\n\nexport default function PaginationBasic() {\n  const [page, setPage] = useState(3)\n  return (\n    <div data-testid=\"example-pagination-basic\">\n      <Pagination page={page} pageCount={10} onPageChange={setPage} />\n    </div>\n  )\n}\n"
+          "source": "import { useState } from 'react'\nimport { Pagination } from '@xunserver/xui'\n\nexport default function PaginationBasic() {\n  const [page, setPage] = useState(3)\n  return (\n    <div data-testid=\"example-pagination-basic\">\n      <Pagination page={page} pageCount={10} onPageChange={setPage} />\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -12435,11 +12435,11 @@
       "nameZh": "标签页",
       "slug": "tabs",
       "category": "navigation",
-      "package": "@xui/react",
-      "importPath": "@xui/react/tabs",
+      "package": "@xunserver/xui",
+      "importPath": "@xunserver/xui/tabs",
       "imports": [
-        "@xui/react",
-        "@xui/react/tabs"
+        "@xunserver/xui",
+        "@xunserver/xui/tabs"
       ],
       "stability": "stable",
       "since": "1.0.0-rc.0",
@@ -12805,7 +12805,7 @@
           "descriptionZh": "三个标签与对应面板，使用字符串值标识。",
           "path": "docs/components/examples/tabs/basic.tsx",
           "publishedPath": "docs/examples/tabs/basic.tsx",
-          "source": "import { Tabs } from '@xui/react'\n\nexport default function TabsBasic() {\n  return (\n    <div data-testid=\"example-tabs-basic\">\n      <Tabs.Root defaultValue=\"overview\">\n        <Tabs.List>\n          <Tabs.Trigger value=\"overview\">Overview</Tabs.Trigger>\n          <Tabs.Trigger value=\"activity\">Activity</Tabs.Trigger>\n        </Tabs.List>\n        <Tabs.Content value=\"overview\">Positions and exposure.</Tabs.Content>\n        <Tabs.Content value=\"activity\">Recent fills.</Tabs.Content>\n      </Tabs.Root>\n    </div>\n  )\n}\n"
+          "source": "import { Tabs } from '@xunserver/xui'\n\nexport default function TabsBasic() {\n  return (\n    <div data-testid=\"example-tabs-basic\">\n      <Tabs.Root defaultValue=\"overview\">\n        <Tabs.List>\n          <Tabs.Trigger value=\"overview\">Overview</Tabs.Trigger>\n          <Tabs.Trigger value=\"activity\">Activity</Tabs.Trigger>\n        </Tabs.List>\n        <Tabs.Content value=\"overview\">Positions and exposure.</Tabs.Content>\n        <Tabs.Content value=\"activity\">Recent fills.</Tabs.Content>\n      </Tabs.Root>\n    </div>\n  )\n}\n"
         },
         {
           "id": "manual",
@@ -12815,7 +12815,7 @@
           "descriptionZh": "方向键只移动焦点，按 Enter/Space 才切换面板。",
           "path": "docs/components/examples/tabs/manual.tsx",
           "publishedPath": "docs/examples/tabs/manual.tsx",
-          "source": "import { Tabs } from '@xui/react'\n\nexport default function TabsManual() {\n  return (\n    <div data-testid=\"example-tabs-manual\">\n      <Tabs.Root defaultValue=\"overview\" activationMode=\"manual\">\n        <Tabs.List aria-label=\"Position views\">\n          <Tabs.Trigger value=\"overview\">Overview</Tabs.Trigger>\n          <Tabs.Trigger value=\"activity\">Activity</Tabs.Trigger>\n          <Tabs.Trigger value=\"orders\">Orders</Tabs.Trigger>\n        </Tabs.List>\n        <Tabs.Content value=\"overview\">Positions and exposure.</Tabs.Content>\n        <Tabs.Content value=\"activity\">Recent fills.</Tabs.Content>\n        <Tabs.Content value=\"orders\">Working orders.</Tabs.Content>\n      </Tabs.Root>\n    </div>\n  )\n}\n"
+          "source": "import { Tabs } from '@xunserver/xui'\n\nexport default function TabsManual() {\n  return (\n    <div data-testid=\"example-tabs-manual\">\n      <Tabs.Root defaultValue=\"overview\" activationMode=\"manual\">\n        <Tabs.List aria-label=\"Position views\">\n          <Tabs.Trigger value=\"overview\">Overview</Tabs.Trigger>\n          <Tabs.Trigger value=\"activity\">Activity</Tabs.Trigger>\n          <Tabs.Trigger value=\"orders\">Orders</Tabs.Trigger>\n        </Tabs.List>\n        <Tabs.Content value=\"overview\">Positions and exposure.</Tabs.Content>\n        <Tabs.Content value=\"activity\">Recent fills.</Tabs.Content>\n        <Tabs.Content value=\"orders\">Working orders.</Tabs.Content>\n      </Tabs.Root>\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -12832,11 +12832,11 @@
       "nameZh": "警告提示",
       "slug": "alert",
       "category": "feedback",
-      "package": "@xui/react",
-      "importPath": "@xui/react/alert",
+      "package": "@xunserver/xui",
+      "importPath": "@xunserver/xui/alert",
       "imports": [
-        "@xui/react",
-        "@xui/react/alert"
+        "@xunserver/xui",
+        "@xunserver/xui/alert"
       ],
       "stability": "stable",
       "since": "1.0.0-rc.0",
@@ -13065,7 +13065,7 @@
           "descriptionZh": "在页面内展示一条带标题和说明的状态提示。",
           "path": "docs/components/examples/alert/basic.tsx",
           "publishedPath": "docs/examples/alert/basic.tsx",
-          "source": "import { Alert, Button } from '@xui/react'\n\nexport default function AlertBasic() {\n  return (\n    <div data-testid=\"example-alert-basic\">\n      <Alert.Root tone=\"warning\">\n        <Alert.Title>Session expiring</Alert.Title>\n        <Alert.Description>Your session ends in five minutes.</Alert.Description>\n        <Alert.Action>\n          <Button size=\"sm\">Stay signed in</Button>\n        </Alert.Action>\n      </Alert.Root>\n    </div>\n  )\n}\n"
+          "source": "import { Alert, Button } from '@xunserver/xui'\n\nexport default function AlertBasic() {\n  return (\n    <div data-testid=\"example-alert-basic\">\n      <Alert.Root tone=\"warning\">\n        <Alert.Title>Session expiring</Alert.Title>\n        <Alert.Description>Your session ends in five minutes.</Alert.Description>\n        <Alert.Action>\n          <Button size=\"sm\">Stay signed in</Button>\n        </Alert.Action>\n      </Alert.Root>\n    </div>\n  )\n}\n"
         },
         {
           "id": "tones",
@@ -13075,7 +13075,7 @@
           "descriptionZh": "用不同语气区分信息、成功、警告、危险和中性提示。",
           "path": "docs/components/examples/alert/tones.tsx",
           "publishedPath": "docs/examples/alert/tones.tsx",
-          "source": "import { Alert } from '@xui/react'\n\nexport default function AlertTones() {\n  return (\n    <div data-testid=\"example-alert-tones\" style={{ display: 'grid', gap: 8 }}>\n      {(['neutral', 'info', 'success', 'warning', 'danger'] as const).map((tone) => (\n        <Alert.Root key={tone} tone={tone}>\n          <Alert.Title>{tone}</Alert.Title>\n          <Alert.Description>The {tone} tone.</Alert.Description>\n        </Alert.Root>\n      ))}\n    </div>\n  )\n}\n"
+          "source": "import { Alert } from '@xunserver/xui'\n\nexport default function AlertTones() {\n  return (\n    <div data-testid=\"example-alert-tones\" style={{ display: 'grid', gap: 8 }}>\n      {(['neutral', 'info', 'success', 'warning', 'danger'] as const).map((tone) => (\n        <Alert.Root key={tone} tone={tone}>\n          <Alert.Title>{tone}</Alert.Title>\n          <Alert.Description>The {tone} tone.</Alert.Description>\n        </Alert.Root>\n      ))}\n    </div>\n  )\n}\n"
         },
         {
           "id": "error",
@@ -13085,7 +13085,7 @@
           "descriptionZh": "在危险提示中说明原因，并提供一个明确的下一步操作。",
           "path": "docs/components/examples/alert/error.tsx",
           "publishedPath": "docs/examples/alert/error.tsx",
-          "source": "import { Alert, Button } from '@xui/react'\n\nexport default function AlertError() {\n  return (\n    <div data-testid=\"example-alert-error\">\n      <Alert.Root tone=\"danger\">\n        <Alert.Title>Order rejected</Alert.Title>\n        <Alert.Description>\n          Buying power is 1,240 short for this order. Reduce the quantity or add funds.\n        </Alert.Description>\n        <Alert.Action>\n          <Button size=\"sm\" variant=\"outline\">\n            Review limits\n          </Button>\n        </Alert.Action>\n      </Alert.Root>\n    </div>\n  )\n}\n"
+          "source": "import { Alert, Button } from '@xunserver/xui'\n\nexport default function AlertError() {\n  return (\n    <div data-testid=\"example-alert-error\">\n      <Alert.Root tone=\"danger\">\n        <Alert.Title>Order rejected</Alert.Title>\n        <Alert.Description>\n          Buying power is 1,240 short for this order. Reduce the quantity or add funds.\n        </Alert.Description>\n        <Alert.Action>\n          <Button size=\"sm\" variant=\"outline\">\n            Review limits\n          </Button>\n        </Alert.Action>\n      </Alert.Root>\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -13102,11 +13102,11 @@
       "nameZh": "空状态",
       "slug": "empty-state",
       "category": "feedback",
-      "package": "@xui/react",
-      "importPath": "@xui/react/empty-state",
+      "package": "@xunserver/xui",
+      "importPath": "@xunserver/xui/empty-state",
       "imports": [
-        "@xui/react",
-        "@xui/react/empty-state"
+        "@xunserver/xui",
+        "@xunserver/xui/empty-state"
       ],
       "stability": "stable",
       "since": "1.0.0-rc.0",
@@ -13311,7 +13311,7 @@
           "descriptionZh": "在没有结果时解释原因，并提供一个下一步操作。",
           "path": "docs/components/examples/empty-state/basic.tsx",
           "publishedPath": "docs/examples/empty-state/basic.tsx",
-          "source": "import { Button, EmptyState } from '@xui/react'\n\nexport default function EmptyStateBasic() {\n  return (\n    <div data-testid=\"example-empty-state-basic\">\n      <EmptyState.Root>\n        <EmptyState.Title>No positions</EmptyState.Title>\n        <EmptyState.Description>Open a position to begin.</EmptyState.Description>\n        <EmptyState.Actions>\n          <Button size=\"sm\">New order</Button>\n        </EmptyState.Actions>\n      </EmptyState.Root>\n    </div>\n  )\n}\n"
+          "source": "import { Button, EmptyState } from '@xunserver/xui'\n\nexport default function EmptyStateBasic() {\n  return (\n    <div data-testid=\"example-empty-state-basic\">\n      <EmptyState.Root>\n        <EmptyState.Title>No positions</EmptyState.Title>\n        <EmptyState.Description>Open a position to begin.</EmptyState.Description>\n        <EmptyState.Actions>\n          <Button size=\"sm\">New order</Button>\n        </EmptyState.Actions>\n      </EmptyState.Root>\n    </div>\n  )\n}\n"
         },
         {
           "id": "with-icon",
@@ -13321,7 +13321,7 @@
           "descriptionZh": "用图标强化空状态，并提供清除筛选和新建两个操作。",
           "path": "docs/components/examples/empty-state/with-icon.tsx",
           "publishedPath": "docs/examples/empty-state/with-icon.tsx",
-          "source": "import { Button, EmptyState } from '@xui/react'\n\nfunction SearchIcon() {\n  return (\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"1.6\" aria-hidden=\"true\">\n      <circle cx=\"10.5\" cy=\"10.5\" r=\"6.5\" />\n      <path d=\"m15.4 15.4 4.1 4.1\" strokeLinecap=\"round\" />\n    </svg>\n  )\n}\n\nexport default function EmptyStateWithIcon() {\n  return (\n    <div data-testid=\"example-empty-state-with-icon\">\n      <EmptyState.Root>\n        <SearchIcon />\n        <EmptyState.Title>No matching orders</EmptyState.Title>\n        <EmptyState.Description>\n          No orders match the current symbol and status filters.\n        </EmptyState.Description>\n        <EmptyState.Actions>\n          <Button size=\"sm\">Clear filters</Button>\n          <Button size=\"sm\" variant=\"outline\">\n            New order\n          </Button>\n        </EmptyState.Actions>\n      </EmptyState.Root>\n    </div>\n  )\n}\n"
+          "source": "import { Button, EmptyState } from '@xunserver/xui'\n\nfunction SearchIcon() {\n  return (\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"1.6\" aria-hidden=\"true\">\n      <circle cx=\"10.5\" cy=\"10.5\" r=\"6.5\" />\n      <path d=\"m15.4 15.4 4.1 4.1\" strokeLinecap=\"round\" />\n    </svg>\n  )\n}\n\nexport default function EmptyStateWithIcon() {\n  return (\n    <div data-testid=\"example-empty-state-with-icon\">\n      <EmptyState.Root>\n        <SearchIcon />\n        <EmptyState.Title>No matching orders</EmptyState.Title>\n        <EmptyState.Description>\n          No orders match the current symbol and status filters.\n        </EmptyState.Description>\n        <EmptyState.Actions>\n          <Button size=\"sm\">Clear filters</Button>\n          <Button size=\"sm\" variant=\"outline\">\n            New order\n          </Button>\n        </EmptyState.Actions>\n      </EmptyState.Root>\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -13338,11 +13338,11 @@
       "nameZh": "进度条",
       "slug": "progress",
       "category": "feedback",
-      "package": "@xui/react",
-      "importPath": "@xui/react/progress",
+      "package": "@xunserver/xui",
+      "importPath": "@xunserver/xui/progress",
       "imports": [
-        "@xui/react",
-        "@xui/react/progress"
+        "@xunserver/xui",
+        "@xunserver/xui/progress"
       ],
       "stability": "stable",
       "since": "1.0.0-rc.0",
@@ -13495,7 +13495,7 @@
           "descriptionZh": "展示确定进度和不确定进度。",
           "path": "docs/components/examples/progress/basic.tsx",
           "publishedPath": "docs/examples/progress/basic.tsx",
-          "source": "import { Progress } from '@xui/react'\n\nexport default function ProgressBasic() {\n  return (\n    <div data-testid=\"example-progress-basic\">\n      <Progress value={60} max={100} label=\"Upload progress\" />\n      <Progress label=\"Indeterminate progress\" />\n    </div>\n  )\n}\n"
+          "source": "import { Progress } from '@xunserver/xui'\n\nexport default function ProgressBasic() {\n  return (\n    <div data-testid=\"example-progress-basic\">\n      <Progress value={60} max={100} label=\"Upload progress\" />\n      <Progress label=\"Indeterminate progress\" />\n    </div>\n  )\n}\n"
         },
         {
           "id": "values",
@@ -13505,7 +13505,7 @@
           "descriptionZh": "并排展示 0%、25%、60% 和 100% 的填充状态。",
           "path": "docs/components/examples/progress/values.tsx",
           "publishedPath": "docs/examples/progress/values.tsx",
-          "source": "import { Progress } from '@xui/react'\n\nconst values = [0, 25, 60, 100]\n\nexport default function ProgressValues() {\n  return (\n    <div data-testid=\"example-progress-values\" style={{ display: 'grid', gap: 12 }}>\n      {values.map((value) => (\n        <div key={value} style={{ display: 'grid', gap: 4 }}>\n          <span style={{ fontSize: 'var(--xui-font-size-sm)', color: 'var(--xui-muted-foreground)' }}>\n            {value}% complete\n          </span>\n          <Progress value={value} max={100} label={`${value}% complete`} />\n        </div>\n      ))}\n      <Progress label=\"Reconciling ledger\" />\n    </div>\n  )\n}\n"
+          "source": "import { Progress } from '@xunserver/xui'\n\nconst values = [0, 25, 60, 100]\n\nexport default function ProgressValues() {\n  return (\n    <div data-testid=\"example-progress-values\" style={{ display: 'grid', gap: 12 }}>\n      {values.map((value) => (\n        <div key={value} style={{ display: 'grid', gap: 4 }}>\n          <span style={{ fontSize: 'var(--xui-font-size-sm)', color: 'var(--xui-muted-foreground)' }}>\n            {value}% complete\n          </span>\n          <Progress value={value} max={100} label={`${value}% complete`} />\n        </div>\n      ))}\n      <Progress label=\"Reconciling ledger\" />\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -13522,11 +13522,11 @@
       "nameZh": "骨架屏",
       "slug": "skeleton",
       "category": "feedback",
-      "package": "@xui/react",
-      "importPath": "@xui/react/skeleton",
+      "package": "@xunserver/xui",
+      "importPath": "@xunserver/xui/skeleton",
       "imports": [
-        "@xui/react",
-        "@xui/react/skeleton"
+        "@xunserver/xui",
+        "@xunserver/xui/skeleton"
       ],
       "stability": "stable",
       "since": "1.0.0-rc.0",
@@ -13660,7 +13660,7 @@
           "descriptionZh": "在内容加载期间展示占位形状，保持布局稳定。",
           "path": "docs/components/examples/skeleton/basic.tsx",
           "publishedPath": "docs/examples/skeleton/basic.tsx",
-          "source": "import { Skeleton } from '@xui/react'\n\nexport default function SkeletonBasic() {\n  return (\n    <div data-testid=\"example-skeleton-basic\">\n      <Skeleton shape=\"text\" />\n      <Skeleton shape=\"rect\" />\n      <Skeleton shape=\"circle\" />\n    </div>\n  )\n}\n"
+          "source": "import { Skeleton } from '@xunserver/xui'\n\nexport default function SkeletonBasic() {\n  return (\n    <div data-testid=\"example-skeleton-basic\">\n      <Skeleton shape=\"text\" />\n      <Skeleton shape=\"rect\" />\n      <Skeleton shape=\"circle\" />\n    </div>\n  )\n}\n"
         },
         {
           "id": "card",
@@ -13670,7 +13670,7 @@
           "descriptionZh": "组合圆形、文本和矩形骨架，模拟一条正在加载的头寸。",
           "path": "docs/components/examples/skeleton/card.tsx",
           "publishedPath": "docs/examples/skeleton/card.tsx",
-          "source": "import { Skeleton } from '@xui/react'\n\nexport default function SkeletonCard() {\n  return (\n    <div\n      data-testid=\"example-skeleton-card\"\n      aria-busy=\"true\"\n      aria-label=\"Loading position\"\n      style={{ display: 'flex', gap: 12, alignItems: 'flex-start' }}\n    >\n      <Skeleton shape=\"circle\" />\n      <div style={{ display: 'grid', gap: 6, flex: '1 1 auto' }}>\n        <Skeleton shape=\"text\" style={{ width: '48%' }} />\n        <Skeleton shape=\"text\" style={{ width: '72%' }} />\n        <Skeleton shape=\"rect\" style={{ height: '3rem' }} />\n      </div>\n    </div>\n  )\n}\n"
+          "source": "import { Skeleton } from '@xunserver/xui'\n\nexport default function SkeletonCard() {\n  return (\n    <div\n      data-testid=\"example-skeleton-card\"\n      aria-busy=\"true\"\n      aria-label=\"Loading position\"\n      style={{ display: 'flex', gap: 12, alignItems: 'flex-start' }}\n    >\n      <Skeleton shape=\"circle\" />\n      <div style={{ display: 'grid', gap: 6, flex: '1 1 auto' }}>\n        <Skeleton shape=\"text\" style={{ width: '48%' }} />\n        <Skeleton shape=\"text\" style={{ width: '72%' }} />\n        <Skeleton shape=\"rect\" style={{ height: '3rem' }} />\n      </div>\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -13687,11 +13687,11 @@
       "nameZh": "加载指示器",
       "slug": "spinner",
       "category": "feedback",
-      "package": "@xui/react",
-      "importPath": "@xui/react/spinner",
+      "package": "@xunserver/xui",
+      "importPath": "@xunserver/xui/spinner",
       "imports": [
-        "@xui/react",
-        "@xui/react/spinner"
+        "@xunserver/xui",
+        "@xunserver/xui/spinner"
       ],
       "stability": "stable",
       "since": "1.0.0-rc.0",
@@ -13834,7 +13834,7 @@
           "descriptionZh": "展示一个带可访问标签的紧凑加载指示器。",
           "path": "docs/components/examples/spinner/basic.tsx",
           "publishedPath": "docs/examples/spinner/basic.tsx",
-          "source": "import { Spinner } from '@xui/react'\n\nexport default function SpinnerBasic() {\n  return (\n    <div data-testid=\"example-spinner-basic\">\n      <Spinner label=\"Loading positions\" />\n    </div>\n  )\n}\n"
+          "source": "import { Spinner } from '@xunserver/xui'\n\nexport default function SpinnerBasic() {\n  return (\n    <div data-testid=\"example-spinner-basic\">\n      <Spinner label=\"Loading positions\" />\n    </div>\n  )\n}\n"
         },
         {
           "id": "sizes",
@@ -13844,7 +13844,7 @@
           "descriptionZh": "并排展示 sm、md、lg 尺寸，并配合同一行加载文字。",
           "path": "docs/components/examples/spinner/sizes.tsx",
           "publishedPath": "docs/examples/spinner/sizes.tsx",
-          "source": "import { Spinner } from '@xui/react'\n\nexport default function SpinnerSizes() {\n  return (\n    <div\n      data-testid=\"example-spinner-sizes\"\n      style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}\n    >\n      <Spinner size=\"sm\" label=\"Loading compact view\" />\n      <Spinner label=\"Loading positions\" />\n      <Spinner size=\"lg\" label=\"Loading blotter\" />\n      <span style={{ fontSize: 'var(--xui-font-size-sm)', color: 'var(--xui-muted-foreground)' }}>\n        Syncing positions…\n      </span>\n    </div>\n  )\n}\n"
+          "source": "import { Spinner } from '@xunserver/xui'\n\nexport default function SpinnerSizes() {\n  return (\n    <div\n      data-testid=\"example-spinner-sizes\"\n      style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}\n    >\n      <Spinner size=\"sm\" label=\"Loading compact view\" />\n      <Spinner label=\"Loading positions\" />\n      <Spinner size=\"lg\" label=\"Loading blotter\" />\n      <span style={{ fontSize: 'var(--xui-font-size-sm)', color: 'var(--xui-muted-foreground)' }}>\n        Syncing positions…\n      </span>\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -13861,11 +13861,11 @@
       "nameZh": "轻提示",
       "slug": "toast",
       "category": "feedback",
-      "package": "@xui/react",
-      "importPath": "@xui/react/toast",
+      "package": "@xunserver/xui",
+      "importPath": "@xunserver/xui/toast",
       "imports": [
-        "@xui/react",
-        "@xui/react/toast"
+        "@xunserver/xui",
+        "@xunserver/xui/toast"
       ],
       "stability": "stable",
       "since": "1.0.0-rc.0",
@@ -14070,7 +14070,7 @@
           "descriptionZh": "通过 useToast 触发一条带标题和描述的通知。",
           "path": "docs/components/examples/toast/basic.tsx",
           "publishedPath": "docs/examples/toast/basic.tsx",
-          "source": "import { Button, useToast } from '@xui/react'\n\nfunction ToastTrigger() {\n  const toast = useToast()\n  return (\n    <Button\n      onClick={() =>\n        toast.show({\n          title: 'Saved',\n          description: 'Your changes are stored.',\n          tone: 'success',\n        })\n      }\n    >\n      Show toast\n    </Button>\n  )\n}\n\nexport default function ToastBasic() {\n  return (\n    <div data-testid=\"example-toast-basic\">\n      <ToastTrigger />\n    </div>\n  )\n}\n"
+          "source": "import { Button, useToast } from '@xunserver/xui'\n\nfunction ToastTrigger() {\n  const toast = useToast()\n  return (\n    <Button\n      onClick={() =>\n        toast.show({\n          title: 'Saved',\n          description: 'Your changes are stored.',\n          tone: 'success',\n        })\n      }\n    >\n      Show toast\n    </Button>\n  )\n}\n\nexport default function ToastBasic() {\n  return (\n    <div data-testid=\"example-toast-basic\">\n      <ToastTrigger />\n    </div>\n  )\n}\n"
         },
         {
           "id": "tones",
@@ -14080,7 +14080,7 @@
           "descriptionZh": "用信息、成功、警告和危险语气区分通知的紧急程度。",
           "path": "docs/components/examples/toast/tones.tsx",
           "publishedPath": "docs/examples/toast/tones.tsx",
-          "source": "import { Button, useToast } from '@xui/react'\n\nconst tones = [\n  { tone: 'info', label: 'Info' },\n  { tone: 'success', label: 'Success' },\n  { tone: 'warning', label: 'Warning' },\n  { tone: 'danger', label: 'Danger' },\n] as const\n\nfunction ToneButtons() {\n  const toast = useToast()\n  return (\n    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>\n      {tones.map(({ tone, label }) => (\n        <Button\n          key={tone}\n          size=\"sm\"\n          variant=\"outline\"\n          onClick={() =>\n            toast.show({\n              title: `${label} notification`,\n              description: `The ${tone} tone keeps its border and accent.`,\n              tone,\n            })\n          }\n        >\n          {label}\n        </Button>\n      ))}\n    </div>\n  )\n}\n\nexport default function ToastTones() {\n  return (\n    <div data-testid=\"example-toast-tones\">\n      <ToneButtons />\n    </div>\n  )\n}\n"
+          "source": "import { Button, useToast } from '@xunserver/xui'\n\nconst tones = [\n  { tone: 'info', label: 'Info' },\n  { tone: 'success', label: 'Success' },\n  { tone: 'warning', label: 'Warning' },\n  { tone: 'danger', label: 'Danger' },\n] as const\n\nfunction ToneButtons() {\n  const toast = useToast()\n  return (\n    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>\n      {tones.map(({ tone, label }) => (\n        <Button\n          key={tone}\n          size=\"sm\"\n          variant=\"outline\"\n          onClick={() =>\n            toast.show({\n              title: `${label} notification`,\n              description: `The ${tone} tone keeps its border and accent.`,\n              tone,\n            })\n          }\n        >\n          {label}\n        </Button>\n      ))}\n    </div>\n  )\n}\n\nexport default function ToastTones() {\n  return (\n    <div data-testid=\"example-toast-tones\">\n      <ToneButtons />\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -14097,11 +14097,11 @@
       "nameZh": "头像",
       "slug": "avatar",
       "category": "display",
-      "package": "@xui/react",
-      "importPath": "@xui/react/avatar",
+      "package": "@xunserver/xui",
+      "importPath": "@xunserver/xui/avatar",
       "imports": [
-        "@xui/react",
-        "@xui/react/avatar"
+        "@xunserver/xui",
+        "@xunserver/xui/avatar"
       ],
       "stability": "stable",
       "since": "1.0.0-rc.0",
@@ -14315,7 +14315,7 @@
           "descriptionZh": "展示图片头像和首字母回退，覆盖不同尺寸与形状。",
           "path": "docs/components/examples/avatar/basic.tsx",
           "publishedPath": "docs/examples/avatar/basic.tsx",
-          "source": "import { Avatar } from '@xui/react'\n\nexport default function AvatarBasic() {\n  return (\n    <div data-testid=\"example-avatar-basic\">\n      <Avatar name=\"Ada Lovelace\" size=\"md\" />\n      <Avatar name=\"Grace Hopper\" size=\"lg\" shape=\"square\" />\n    </div>\n  )\n}\n"
+          "source": "import { Avatar } from '@xunserver/xui'\n\nexport default function AvatarBasic() {\n  return (\n    <div data-testid=\"example-avatar-basic\">\n      <Avatar name=\"Ada Lovelace\" size=\"md\" />\n      <Avatar name=\"Grace Hopper\" size=\"lg\" shape=\"square\" />\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -14332,11 +14332,11 @@
       "nameZh": "徽标",
       "slug": "badge",
       "category": "display",
-      "package": "@xui/react",
-      "importPath": "@xui/react/badge",
+      "package": "@xunserver/xui",
+      "importPath": "@xunserver/xui/badge",
       "imports": [
-        "@xui/react",
-        "@xui/react/badge"
+        "@xunserver/xui",
+        "@xunserver/xui/badge"
       ],
       "stability": "stable",
       "since": "1.0.0-rc.0",
@@ -14463,7 +14463,7 @@
           "descriptionZh": "在文本旁展示不同语气的状态徽标。",
           "path": "docs/components/examples/badge/basic.tsx",
           "publishedPath": "docs/examples/badge/basic.tsx",
-          "source": "import { Badge } from '@xui/react'\n\nexport default function BadgeBasic() {\n  return (\n    <div data-testid=\"example-badge-basic\">\n      <Badge tone=\"neutral\">Neutral</Badge> <Badge tone=\"primary\">Primary</Badge>{' '}\n      <Badge tone=\"success\">Filled</Badge> <Badge tone=\"warning\">Partial</Badge>{' '}\n      <Badge tone=\"danger\">Rejected</Badge>\n    </div>\n  )\n}\n"
+          "source": "import { Badge } from '@xunserver/xui'\n\nexport default function BadgeBasic() {\n  return (\n    <div data-testid=\"example-badge-basic\">\n      <Badge tone=\"neutral\">Neutral</Badge> <Badge tone=\"primary\">Primary</Badge>{' '}\n      <Badge tone=\"success\">Filled</Badge> <Badge tone=\"warning\">Partial</Badge>{' '}\n      <Badge tone=\"danger\">Rejected</Badge>\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -14480,11 +14480,11 @@
       "nameZh": "卡片",
       "slug": "card",
       "category": "display",
-      "package": "@xui/react",
-      "importPath": "@xui/react/card",
+      "package": "@xunserver/xui",
+      "importPath": "@xunserver/xui/card",
       "imports": [
-        "@xui/react",
-        "@xui/react/card"
+        "@xunserver/xui",
+        "@xunserver/xui/card"
       ],
       "stability": "stable",
       "since": "1.0.0-rc.0",
@@ -14769,7 +14769,7 @@
           "descriptionZh": "用页眉、正文和页脚组织一组相关内容。",
           "path": "docs/components/examples/card/basic.tsx",
           "publishedPath": "docs/examples/card/basic.tsx",
-          "source": "import { Badge, Card } from '@xui/react'\n\nexport default function CardBasic() {\n  return (\n    <div data-testid=\"example-card-basic\">\n      <Card.Root>\n        <Card.Header>\n          <Card.Title>Account summary</Card.Title>\n          <Card.Description>Today</Card.Description>\n        </Card.Header>\n        <Card.Content>Balance and exposure.</Card.Content>\n        <Card.Footer>\n          <Badge tone=\"success\">Healthy</Badge>\n        </Card.Footer>\n      </Card.Root>\n    </div>\n  )\n}\n"
+          "source": "import { Badge, Card } from '@xunserver/xui'\n\nexport default function CardBasic() {\n  return (\n    <div data-testid=\"example-card-basic\">\n      <Card.Root>\n        <Card.Header>\n          <Card.Title>Account summary</Card.Title>\n          <Card.Description>Today</Card.Description>\n        </Card.Header>\n        <Card.Content>Balance and exposure.</Card.Content>\n        <Card.Footer>\n          <Badge tone=\"success\">Healthy</Badge>\n        </Card.Footer>\n      </Card.Root>\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -14786,11 +14786,11 @@
       "nameZh": "描述列表",
       "slug": "description-list",
       "category": "display",
-      "package": "@xui/react",
-      "importPath": "@xui/react/description-list",
+      "package": "@xunserver/xui",
+      "importPath": "@xunserver/xui/description-list",
       "imports": [
-        "@xui/react",
-        "@xui/react/description-list"
+        "@xunserver/xui",
+        "@xunserver/xui/description-list"
       ],
       "stability": "stable",
       "since": "1.0.0-rc.0",
@@ -14925,7 +14925,7 @@
           "descriptionZh": "展示一组术语与描述配对的只读信息。",
           "path": "docs/components/examples/description-list/basic.tsx",
           "publishedPath": "docs/examples/description-list/basic.tsx",
-          "source": "import { DescriptionList } from '@xui/react'\n\nexport default function DescriptionListBasic() {\n  return (\n    <div data-testid=\"example-description-list-basic\">\n      <DescriptionList.Root>\n        <DescriptionList.Term>Symbol</DescriptionList.Term>\n        <DescriptionList.Description>AAPL</DescriptionList.Description>\n        <DescriptionList.Term>Quantity</DescriptionList.Term>\n        <DescriptionList.Description>10</DescriptionList.Description>\n      </DescriptionList.Root>\n    </div>\n  )\n}\n"
+          "source": "import { DescriptionList } from '@xunserver/xui'\n\nexport default function DescriptionListBasic() {\n  return (\n    <div data-testid=\"example-description-list-basic\">\n      <DescriptionList.Root>\n        <DescriptionList.Term>Symbol</DescriptionList.Term>\n        <DescriptionList.Description>AAPL</DescriptionList.Description>\n        <DescriptionList.Term>Quantity</DescriptionList.Term>\n        <DescriptionList.Description>10</DescriptionList.Description>\n      </DescriptionList.Root>\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -14942,11 +14942,11 @@
       "nameZh": "键盘按键",
       "slug": "kbd",
       "category": "display",
-      "package": "@xui/react",
-      "importPath": "@xui/react/kbd",
+      "package": "@xunserver/xui",
+      "importPath": "@xunserver/xui/kbd",
       "imports": [
-        "@xui/react",
-        "@xui/react/kbd"
+        "@xunserver/xui",
+        "@xunserver/xui/kbd"
       ],
       "stability": "stable",
       "since": "1.0.0-rc.0",
@@ -15040,7 +15040,7 @@
           "descriptionZh": "用等宽样式展示单个按键和组合键。",
           "path": "docs/components/examples/kbd/basic.tsx",
           "publishedPath": "docs/examples/kbd/basic.tsx",
-          "source": "import { Kbd } from '@xui/react'\n\nexport default function KbdBasic() {\n  return (\n    <div data-testid=\"example-kbd-basic\">\n      <Kbd>Ctrl</Kbd> + <Kbd>K</Kbd>\n    </div>\n  )\n}\n"
+          "source": "import { Kbd } from '@xunserver/xui'\n\nexport default function KbdBasic() {\n  return (\n    <div data-testid=\"example-kbd-basic\">\n      <Kbd>Ctrl</Kbd> + <Kbd>K</Kbd>\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -15057,11 +15057,11 @@
       "nameZh": "分割线",
       "slug": "separator",
       "category": "display",
-      "package": "@xui/react",
-      "importPath": "@xui/react/separator",
+      "package": "@xunserver/xui",
+      "importPath": "@xunserver/xui/separator",
       "imports": [
-        "@xui/react",
-        "@xui/react/separator"
+        "@xunserver/xui",
+        "@xunserver/xui/separator"
       ],
       "stability": "stable",
       "since": "1.0.0-rc.0",
@@ -15181,7 +15181,7 @@
           "descriptionZh": "用水平与垂直分隔线划分内容区域。",
           "path": "docs/components/examples/separator/basic.tsx",
           "publishedPath": "docs/examples/separator/basic.tsx",
-          "source": "import { Separator } from '@xui/react'\n\nexport default function SeparatorBasic() {\n  return (\n    <div data-testid=\"example-separator-basic\" style={{ display: 'flex', gap: 12 }}>\n      <span>Left</span>\n      <Separator orientation=\"vertical\" />\n      <span>Right</span>\n      <Separator />\n    </div>\n  )\n}\n"
+          "source": "import { Separator } from '@xunserver/xui'\n\nexport default function SeparatorBasic() {\n  return (\n    <div data-testid=\"example-separator-basic\" style={{ display: 'flex', gap: 12 }}>\n      <span>Left</span>\n      <Separator orientation=\"vertical\" />\n      <span>Right</span>\n      <Separator />\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -15198,11 +15198,11 @@
       "nameZh": "面板",
       "slug": "panel",
       "category": "desktop",
-      "package": "@xui/react",
-      "importPath": "@xui/react/panel",
+      "package": "@xunserver/xui",
+      "importPath": "@xunserver/xui/panel",
       "imports": [
-        "@xui/react",
-        "@xui/react/panel"
+        "@xunserver/xui",
+        "@xunserver/xui/panel"
       ],
       "stability": "stable",
       "since": "1.0.0-rc.0",
@@ -15399,7 +15399,7 @@
           "descriptionZh": "带页眉和可滚动主体的高密度面板。",
           "path": "docs/components/examples/panel/basic.tsx",
           "publishedPath": "docs/examples/panel/basic.tsx",
-          "source": "import { Panel } from '@xui/react'\n\nexport default function PanelBasic() {\n  return (\n    <div data-testid=\"example-panel-basic\" style={{ height: 180 }}>\n      <Panel.Root>\n        <Panel.Header>Positions</Panel.Header>\n        <Panel.Body>AAPL 10 · NVDA 4</Panel.Body>\n      </Panel.Root>\n    </div>\n  )\n}\n"
+          "source": "import { Panel } from '@xunserver/xui'\n\nexport default function PanelBasic() {\n  return (\n    <div data-testid=\"example-panel-basic\" style={{ height: 180 }}>\n      <Panel.Root>\n        <Panel.Header>Positions</Panel.Header>\n        <Panel.Body>AAPL 10 · NVDA 4</Panel.Body>\n      </Panel.Root>\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -15414,11 +15414,11 @@
       "nameZh": "可调整布局",
       "slug": "resizable",
       "category": "desktop",
-      "package": "@xui/react",
-      "importPath": "@xui/react/resizable",
+      "package": "@xunserver/xui",
+      "importPath": "@xunserver/xui/resizable",
       "imports": [
-        "@xui/react",
-        "@xui/react/resizable"
+        "@xunserver/xui",
+        "@xunserver/xui/resizable"
       ],
       "stability": "stable",
       "since": "1.0.0-rc.0",
@@ -15794,7 +15794,7 @@
           "descriptionZh": "两个可拖拽调整尺寸的面板，使用明确单位。",
           "path": "docs/components/examples/resizable/basic.tsx",
           "publishedPath": "docs/examples/resizable/basic.tsx",
-          "source": "import { Resizable } from '@xui/react'\n\nexport default function ResizableBasic() {\n  return (\n    <div data-testid=\"example-resizable-basic\" style={{ height: 220 }}>\n      <Resizable.Root style={{ height: '100%' }}>\n        <Resizable.Panel id=\"sidebar\" initialSize=\"40%\">\n          Sidebar\n        </Resizable.Panel>\n        <Resizable.Handle aria-label=\"Resize sidebar\" />\n        <Resizable.Panel id=\"main\">Main</Resizable.Panel>\n      </Resizable.Root>\n    </div>\n  )\n}\n"
+          "source": "import { Resizable } from '@xunserver/xui'\n\nexport default function ResizableBasic() {\n  return (\n    <div data-testid=\"example-resizable-basic\" style={{ height: 220 }}>\n      <Resizable.Root style={{ height: '100%' }}>\n        <Resizable.Panel id=\"sidebar\" initialSize=\"40%\">\n          Sidebar\n        </Resizable.Panel>\n        <Resizable.Handle aria-label=\"Resize sidebar\" />\n        <Resizable.Panel id=\"main\">Main</Resizable.Panel>\n      </Resizable.Root>\n    </div>\n  )\n}\n"
         },
         {
           "id": "nested",
@@ -15804,7 +15804,7 @@
           "descriptionZh": "在分栏中再嵌套分栏，展示复杂桌面布局。",
           "path": "docs/components/examples/resizable/nested.tsx",
           "publishedPath": "docs/examples/resizable/nested.tsx",
-          "source": "import { Resizable } from '@xui/react'\n\nexport default function ResizableNested() {\n  return (\n    <div data-testid=\"example-resizable-nested\" style={{ height: 220 }}>\n      <Resizable.Root style={{ height: '100%' }}>\n        <Resizable.Panel id=\"left\" initialSize=\"50%\">\n          <Resizable.Root orientation=\"vertical\" style={{ height: '100%' }}>\n            <Resizable.Panel id=\"top\" initialSize=\"50%\">\n              Top\n            </Resizable.Panel>\n            <Resizable.Handle aria-label=\"Resize top panel\" />\n            <Resizable.Panel id=\"bottom\">Bottom</Resizable.Panel>\n          </Resizable.Root>\n        </Resizable.Panel>\n        <Resizable.Handle aria-label=\"Resize left panel\" />\n        <Resizable.Panel id=\"right\" disabled>\n          Disabled\n        </Resizable.Panel>\n      </Resizable.Root>\n    </div>\n  )\n}\n"
+          "source": "import { Resizable } from '@xunserver/xui'\n\nexport default function ResizableNested() {\n  return (\n    <div data-testid=\"example-resizable-nested\" style={{ height: 220 }}>\n      <Resizable.Root style={{ height: '100%' }}>\n        <Resizable.Panel id=\"left\" initialSize=\"50%\">\n          <Resizable.Root orientation=\"vertical\" style={{ height: '100%' }}>\n            <Resizable.Panel id=\"top\" initialSize=\"50%\">\n              Top\n            </Resizable.Panel>\n            <Resizable.Handle aria-label=\"Resize top panel\" />\n            <Resizable.Panel id=\"bottom\">Bottom</Resizable.Panel>\n          </Resizable.Root>\n        </Resizable.Panel>\n        <Resizable.Handle aria-label=\"Resize left panel\" />\n        <Resizable.Panel id=\"right\" disabled>\n          Disabled\n        </Resizable.Panel>\n      </Resizable.Root>\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -15819,11 +15819,11 @@
       "nameZh": "工具栏",
       "slug": "toolbar",
       "category": "desktop",
-      "package": "@xui/react",
-      "importPath": "@xui/react/toolbar",
+      "package": "@xunserver/xui",
+      "importPath": "@xunserver/xui/toolbar",
       "imports": [
-        "@xui/react",
-        "@xui/react/toolbar"
+        "@xunserver/xui",
+        "@xunserver/xui/toolbar"
       ],
       "stability": "stable",
       "since": "1.0.0-rc.0",
@@ -16143,7 +16143,7 @@
           "descriptionZh": "一组桌面操作，使用方向键在按钮之间移动。",
           "path": "docs/components/examples/toolbar/basic.tsx",
           "publishedPath": "docs/examples/toolbar/basic.tsx",
-          "source": "import { Toolbar } from '@xui/react'\n\nexport default function ToolbarBasic() {\n  return (\n    <div data-testid=\"example-toolbar-basic\">\n      <Toolbar.Root aria-label=\"Editor toolbar\">\n        <Toolbar.Item>Bold</Toolbar.Item>\n        <Toolbar.Item>Italic</Toolbar.Item>\n        <Toolbar.Separator />\n        <Toolbar.Link href=\"#components\">Components</Toolbar.Link>\n      </Toolbar.Root>\n    </div>\n  )\n}\n"
+          "source": "import { Toolbar } from '@xunserver/xui'\n\nexport default function ToolbarBasic() {\n  return (\n    <div data-testid=\"example-toolbar-basic\">\n      <Toolbar.Root aria-label=\"Editor toolbar\">\n        <Toolbar.Item>Bold</Toolbar.Item>\n        <Toolbar.Item>Italic</Toolbar.Item>\n        <Toolbar.Separator />\n        <Toolbar.Link href=\"#components\">Components</Toolbar.Link>\n      </Toolbar.Root>\n    </div>\n  )\n}\n"
         },
         {
           "id": "states",
@@ -16153,7 +16153,7 @@
           "descriptionZh": "展示禁用与按下状态在工具栏中的表现。",
           "path": "docs/components/examples/toolbar/states.tsx",
           "publishedPath": "docs/examples/toolbar/states.tsx",
-          "source": "import { Toolbar } from '@xui/react'\n\nexport default function ToolbarStates() {\n  return (\n    <div data-testid=\"example-toolbar-states\">\n      <Toolbar.Root aria-label=\"Formatting toolbar\">\n        <Toolbar.Item>Bold</Toolbar.Item>\n        <Toolbar.Item loading>Saving</Toolbar.Item>\n        <Toolbar.Separator />\n        <Toolbar.Item disabled>Disabled</Toolbar.Item>\n        <Toolbar.Link href=\"#components\">Components</Toolbar.Link>\n      </Toolbar.Root>\n    </div>\n  )\n}\n"
+          "source": "import { Toolbar } from '@xunserver/xui'\n\nexport default function ToolbarStates() {\n  return (\n    <div data-testid=\"example-toolbar-states\">\n      <Toolbar.Root aria-label=\"Formatting toolbar\">\n        <Toolbar.Item>Bold</Toolbar.Item>\n        <Toolbar.Item loading>Saving</Toolbar.Item>\n        <Toolbar.Separator />\n        <Toolbar.Item disabled>Disabled</Toolbar.Item>\n        <Toolbar.Link href=\"#components\">Components</Toolbar.Link>\n      </Toolbar.Root>\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -16168,11 +16168,11 @@
       "nameZh": "表格",
       "slug": "table",
       "category": "data",
-      "package": "@xui/react",
-      "importPath": "@xui/react/table",
+      "package": "@xunserver/xui",
+      "importPath": "@xunserver/xui/table",
       "imports": [
-        "@xui/react",
-        "@xui/react/table"
+        "@xunserver/xui",
+        "@xunserver/xui/table"
       ],
       "stability": "stable",
       "since": "1.0.0-rc.0",
@@ -16432,7 +16432,7 @@
           "descriptionZh": "带标题、表头和行表头的基础数据表。",
           "path": "docs/components/examples/table/basic.tsx",
           "publishedPath": "docs/examples/table/basic.tsx",
-          "source": "import { Table } from '@xui/react'\n\nexport default function TableBasic() {\n  return (\n    <div data-testid=\"example-table-basic\">\n      <Table.Root>\n        <Table.Caption>Positions</Table.Caption>\n        <Table.Header>\n          <Table.Row>\n            <Table.Head scope=\"col\">Symbol</Table.Head>\n            <Table.Head scope=\"col\">Quantity</Table.Head>\n          </Table.Row>\n        </Table.Header>\n        <Table.Body>\n          <Table.Row>\n            <Table.Head scope=\"row\">AAPL</Table.Head>\n            <Table.Cell>10</Table.Cell>\n          </Table.Row>\n          <Table.Row>\n            <Table.Head scope=\"row\">NVDA</Table.Head>\n            <Table.Cell>4</Table.Cell>\n          </Table.Row>\n        </Table.Body>\n        <Table.Footer>\n          <Table.Row>\n            <Table.Cell>Total</Table.Cell>\n            <Table.Cell>14</Table.Cell>\n          </Table.Row>\n        </Table.Footer>\n      </Table.Root>\n    </div>\n  )\n}\n"
+          "source": "import { Table } from '@xunserver/xui'\n\nexport default function TableBasic() {\n  return (\n    <div data-testid=\"example-table-basic\">\n      <Table.Root>\n        <Table.Caption>Positions</Table.Caption>\n        <Table.Header>\n          <Table.Row>\n            <Table.Head scope=\"col\">Symbol</Table.Head>\n            <Table.Head scope=\"col\">Quantity</Table.Head>\n          </Table.Row>\n        </Table.Header>\n        <Table.Body>\n          <Table.Row>\n            <Table.Head scope=\"row\">AAPL</Table.Head>\n            <Table.Cell>10</Table.Cell>\n          </Table.Row>\n          <Table.Row>\n            <Table.Head scope=\"row\">NVDA</Table.Head>\n            <Table.Cell>4</Table.Cell>\n          </Table.Row>\n        </Table.Body>\n        <Table.Footer>\n          <Table.Row>\n            <Table.Cell>Total</Table.Cell>\n            <Table.Cell>14</Table.Cell>\n          </Table.Row>\n        </Table.Footer>\n      </Table.Root>\n    </div>\n  )\n}\n"
         }
       ],
       "related": [],
@@ -16444,11 +16444,11 @@
       "nameZh": "语言环境",
       "slug": "locale",
       "category": "utility",
-      "package": "@xui/react",
-      "importPath": "@xui/react/locale",
+      "package": "@xunserver/xui",
+      "importPath": "@xunserver/xui/locale",
       "imports": [
-        "@xui/react",
-        "@xui/react/locale"
+        "@xunserver/xui",
+        "@xunserver/xui/locale"
       ],
       "stability": "stable",
       "since": "1.0.0",
@@ -16586,7 +16586,7 @@
           "descriptionZh": "在子树中提供语言标签，并展示组件读取到的值。",
           "path": "docs/components/examples/locale/basic.tsx",
           "publishedPath": "docs/examples/locale/basic.tsx",
-          "source": "import { Button, LocaleProvider, useLocale } from '@xui/react'\n\nfunction LocaleReadout() {\n  return <span data-testid=\"locale-example-value\">{useLocale()}</span>\n}\n\nexport default function LocaleBasic() {\n  return (\n    <div data-testid=\"example-locale-basic\">\n      <LocaleProvider locale=\"de-DE\">\n        <Button>\n          Locale: <LocaleReadout />\n        </Button>\n      </LocaleProvider>\n    </div>\n  )\n}\n"
+          "source": "import { Button, LocaleProvider, useLocale } from '@xunserver/xui'\n\nfunction LocaleReadout() {\n  return <span data-testid=\"locale-example-value\">{useLocale()}</span>\n}\n\nexport default function LocaleBasic() {\n  return (\n    <div data-testid=\"example-locale-basic\">\n      <LocaleProvider locale=\"de-DE\">\n        <Button>\n          Locale: <LocaleReadout />\n        </Button>\n      </LocaleProvider>\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -16600,11 +16600,11 @@
       "nameZh": "视觉隐藏",
       "slug": "visually-hidden",
       "category": "utility",
-      "package": "@xui/react",
-      "importPath": "@xui/react/visually-hidden",
+      "package": "@xunserver/xui",
+      "importPath": "@xunserver/xui/visually-hidden",
       "imports": [
-        "@xui/react",
-        "@xui/react/visually-hidden"
+        "@xunserver/xui",
+        "@xunserver/xui/visually-hidden"
       ],
       "stability": "stable",
       "since": "1.0.0-rc.0",
@@ -16706,7 +16706,7 @@
           "descriptionZh": "提供只对辅助技术可见的文本。",
           "path": "docs/components/examples/visually-hidden/basic.tsx",
           "publishedPath": "docs/examples/visually-hidden/basic.tsx",
-          "source": "import { VisuallyHidden } from '@xui/react'\n\nexport default function VisuallyHiddenBasic() {\n  return (\n    <div data-testid=\"example-visually-hidden-basic\">\n      <button type=\"button\" className=\"xui-icon-button\">\n        <span aria-hidden=\"true\">⚙</span>\n        <VisuallyHidden>Open settings</VisuallyHidden>\n      </button>\n    </div>\n  )\n}\n"
+          "source": "import { VisuallyHidden } from '@xunserver/xui'\n\nexport default function VisuallyHiddenBasic() {\n  return (\n    <div data-testid=\"example-visually-hidden-basic\">\n      <button type=\"button\" className=\"xui-icon-button\">\n        <span aria-hidden=\"true\">⚙</span>\n        <VisuallyHidden>Open settings</VisuallyHidden>\n      </button>\n    </div>\n  )\n}\n"
         }
       ],
       "related": [],
@@ -16718,10 +16718,10 @@
       "nameZh": "数据网格",
       "slug": "data-grid",
       "category": "data-grid",
-      "package": "@xui/data-grid",
-      "importPath": "@xui/data-grid",
+      "package": "@xunserver/xui/data-grid",
+      "importPath": "@xunserver/xui/data-grid",
       "imports": [
-        "@xui/data-grid"
+        "@xunserver/xui/data-grid"
       ],
       "stability": "beta",
       "since": "0.1.0",
@@ -17933,7 +17933,7 @@
           "descriptionZh": "最小虚拟化网格，使用 getRowId 提供稳定行标识。",
           "path": "docs/components/examples/data-grid/basic.tsx",
           "publishedPath": "docs/examples/data-grid/basic.tsx",
-          "source": "import { DataGrid, type DataGridColumn } from '@xui/data-grid'\n\ninterface Trade {\n  id: string\n  symbol: string\n  price: number\n  venue: string\n}\n\nconst rows: Trade[] = [\n  { id: 't-1', symbol: 'AAPL', price: 101.25, venue: 'NASDAQ' },\n  { id: 't-2', symbol: 'MSFT', price: 402.1, venue: 'NASDAQ' },\n  { id: 't-3', symbol: 'NVDA', price: 121.4, venue: 'NYSE' },\n]\n\nconst columns: DataGridColumn<Trade>[] = [\n  { id: 'symbol', header: 'Symbol', width: 120, sortable: true },\n  { id: 'price', header: 'Price', width: 120, align: 'end', sortable: true },\n  { id: 'venue', header: 'Venue', width: 120 },\n]\n\nexport default function DataGridBasic() {\n  return (\n    <div data-testid=\"example-data-grid-basic\" style={{ height: 240 }}>\n      <DataGrid\n        aria-label=\"Trade blotter\"\n        rows={rows}\n        columns={columns}\n        getRowId={(row) => row.id}\n        height={220}\n        selectionMode=\"multiple\"\n      />\n    </div>\n  )\n}\n"
+          "source": "import { DataGrid, type DataGridColumn } from '@xunserver/xui/data-grid'\n\ninterface Trade {\n  id: string\n  symbol: string\n  price: number\n  venue: string\n}\n\nconst rows: Trade[] = [\n  { id: 't-1', symbol: 'AAPL', price: 101.25, venue: 'NASDAQ' },\n  { id: 't-2', symbol: 'MSFT', price: 402.1, venue: 'NASDAQ' },\n  { id: 't-3', symbol: 'NVDA', price: 121.4, venue: 'NYSE' },\n]\n\nconst columns: DataGridColumn<Trade>[] = [\n  { id: 'symbol', header: 'Symbol', width: 120, sortable: true },\n  { id: 'price', header: 'Price', width: 120, align: 'end', sortable: true },\n  { id: 'venue', header: 'Venue', width: 120 },\n]\n\nexport default function DataGridBasic() {\n  return (\n    <div data-testid=\"example-data-grid-basic\" style={{ height: 240 }}>\n      <DataGrid\n        aria-label=\"Trade blotter\"\n        rows={rows}\n        columns={columns}\n        getRowId={(row) => row.id}\n        height={220}\n        selectionMode=\"multiple\"\n      />\n    </div>\n  )\n}\n"
         },
         {
           "id": "columns",
@@ -17943,7 +17943,7 @@
           "descriptionZh": "用 DataGridColumn 描述表头、访问器、单元格渲染、宽度和对齐。",
           "path": "docs/components/examples/data-grid/columns.tsx",
           "publishedPath": "docs/examples/data-grid/columns.tsx",
-          "source": "import { DataGrid, type DataGridColumn } from '@xui/data-grid'\n\ninterface Trade {\n  id: string\n  symbol: string\n  price: number\n  change: number\n}\n\nconst rows: Trade[] = [\n  { id: 't-1', symbol: 'AAPL', price: 101.25, change: 1.4 },\n  { id: 't-2', symbol: 'MSFT', price: 402.1, change: -0.6 },\n  { id: 't-3', symbol: 'NVDA', price: 121.4, change: 2.1 },\n]\n\nconst columns: DataGridColumn<Trade>[] = [\n  { id: 'symbol', header: 'Symbol', width: 110, sortable: true },\n  {\n    id: 'price',\n    header: 'Price',\n    width: 120,\n    minWidth: 90,\n    maxWidth: 180,\n    align: 'end',\n    resizable: true,\n    accessor: (row) => row.price,\n    sortable: true,\n  },\n  {\n    id: 'change',\n    header: 'Change',\n    width: 110,\n    align: 'end',\n    cell: ({ value }) => {\n      const change = Number(value)\n      return `${change > 0 ? '+' : ''}${change}%`\n    },\n  },\n]\n\nexport default function DataGridColumns() {\n  return (\n    <div data-testid=\"example-data-grid-columns\" style={{ height: 220 }}>\n      <DataGrid\n        aria-label=\"Column shapes\"\n        rows={rows}\n        columns={columns}\n        getRowId={(row) => row.id}\n        height={200}\n      />\n    </div>\n  )\n}\n"
+          "source": "import { DataGrid, type DataGridColumn } from '@xunserver/xui/data-grid'\n\ninterface Trade {\n  id: string\n  symbol: string\n  price: number\n  change: number\n}\n\nconst rows: Trade[] = [\n  { id: 't-1', symbol: 'AAPL', price: 101.25, change: 1.4 },\n  { id: 't-2', symbol: 'MSFT', price: 402.1, change: -0.6 },\n  { id: 't-3', symbol: 'NVDA', price: 121.4, change: 2.1 },\n]\n\nconst columns: DataGridColumn<Trade>[] = [\n  { id: 'symbol', header: 'Symbol', width: 110, sortable: true },\n  {\n    id: 'price',\n    header: 'Price',\n    width: 120,\n    minWidth: 90,\n    maxWidth: 180,\n    align: 'end',\n    resizable: true,\n    accessor: (row) => row.price,\n    sortable: true,\n  },\n  {\n    id: 'change',\n    header: 'Change',\n    width: 110,\n    align: 'end',\n    cell: ({ value }) => {\n      const change = Number(value)\n      return `${change > 0 ? '+' : ''}${change}%`\n    },\n  },\n]\n\nexport default function DataGridColumns() {\n  return (\n    <div data-testid=\"example-data-grid-columns\" style={{ height: 220 }}>\n      <DataGrid\n        aria-label=\"Column shapes\"\n        rows={rows}\n        columns={columns}\n        getRowId={(row) => row.id}\n        height={200}\n      />\n    </div>\n  )\n}\n"
         },
         {
           "id": "controlled",
@@ -17953,7 +17953,7 @@
           "descriptionZh": "用 state/onStateChange 控制排序、列可见性和列宽。",
           "path": "docs/components/examples/data-grid/controlled.tsx",
           "publishedPath": "docs/examples/data-grid/controlled.tsx",
-          "source": "import { useState } from 'react'\nimport { DataGrid, type DataGridColumn, type DataGridState } from '@xui/data-grid'\n\ninterface Trade {\n  id: string\n  symbol: string\n  price: number\n  venue: string\n}\n\nconst rows: Trade[] = [\n  { id: 't-1', symbol: 'AAPL', price: 101.25, venue: 'NASDAQ' },\n  { id: 't-2', symbol: 'MSFT', price: 402.1, venue: 'NASDAQ' },\n  { id: 't-3', symbol: 'NVDA', price: 121.4, venue: 'NYSE' },\n]\n\nconst columns: DataGridColumn<Trade>[] = [\n  { id: 'symbol', header: 'Symbol', width: 120, sortable: true },\n  { id: 'price', header: 'Price', width: 120, align: 'end', sortable: true },\n  { id: 'venue', header: 'Venue', width: 120 },\n]\n\nconst initialState: DataGridState = {\n  sorting: [],\n  rowSelection: [],\n  columnOrder: [],\n  columnVisibility: {},\n  columnSizing: {},\n  columnPinning: { left: [], right: [] },\n}\n\nexport default function DataGridControlled() {\n  const [state, setState] = useState<DataGridState>(initialState)\n  return (\n    <div data-testid=\"example-data-grid-controlled\" style={{ height: 240 }}>\n      <DataGrid\n        aria-label=\"Controlled blotter\"\n        rows={rows}\n        columns={columns}\n        getRowId={(row) => row.id}\n        height={220}\n        state={state}\n        onStateChange={setState}\n      />\n    </div>\n  )\n}\n"
+          "source": "import { useState } from 'react'\nimport { DataGrid, type DataGridColumn, type DataGridState } from '@xunserver/xui/data-grid'\n\ninterface Trade {\n  id: string\n  symbol: string\n  price: number\n  venue: string\n}\n\nconst rows: Trade[] = [\n  { id: 't-1', symbol: 'AAPL', price: 101.25, venue: 'NASDAQ' },\n  { id: 't-2', symbol: 'MSFT', price: 402.1, venue: 'NASDAQ' },\n  { id: 't-3', symbol: 'NVDA', price: 121.4, venue: 'NYSE' },\n]\n\nconst columns: DataGridColumn<Trade>[] = [\n  { id: 'symbol', header: 'Symbol', width: 120, sortable: true },\n  { id: 'price', header: 'Price', width: 120, align: 'end', sortable: true },\n  { id: 'venue', header: 'Venue', width: 120 },\n]\n\nconst initialState: DataGridState = {\n  sorting: [],\n  rowSelection: [],\n  columnOrder: [],\n  columnVisibility: {},\n  columnSizing: {},\n  columnPinning: { left: [], right: [] },\n}\n\nexport default function DataGridControlled() {\n  const [state, setState] = useState<DataGridState>(initialState)\n  return (\n    <div data-testid=\"example-data-grid-controlled\" style={{ height: 240 }}>\n      <DataGrid\n        aria-label=\"Controlled blotter\"\n        rows={rows}\n        columns={columns}\n        getRowId={(row) => row.id}\n        height={220}\n        state={state}\n        onStateChange={setState}\n      />\n    </div>\n  )\n}\n"
         },
         {
           "id": "realtime",
@@ -17963,7 +17963,7 @@
           "descriptionZh": "从应用自管 store 订阅实时值，并由网格按需重渲染。",
           "path": "docs/components/examples/data-grid/realtime.tsx",
           "publishedPath": "docs/examples/data-grid/realtime.tsx",
-          "source": "import { DataGrid, type DataGridColumn, type DataGridRealtimeStore } from '@xui/data-grid'\n\ninterface Trade {\n  id: string\n  symbol: string\n  price: number\n  venue: string\n}\n\nconst rows: Trade[] = [\n  { id: 't-1', symbol: 'AAPL', price: 101.25, venue: 'NASDAQ' },\n  { id: 't-2', symbol: 'MSFT', price: 402.1, venue: 'NASDAQ' },\n  { id: 't-3', symbol: 'NVDA', price: 121.4, venue: 'NYSE' },\n]\n\nconst columns: DataGridColumn<Trade>[] = [\n  { id: 'symbol', header: 'Symbol', width: 120, sortable: true },\n  { id: 'price', header: 'Price', width: 120, align: 'end', sortable: true },\n  { id: 'venue', header: 'Venue', width: 120 },\n]\n\nconst listeners = new Map<string, Set<() => void>>()\nconst prices: Record<string, number> = {\n  't-1:price': 101.5,\n  't-2:price': 402.25,\n  't-3:price': 121.75,\n}\n\nconst store: DataGridRealtimeStore<number> = {\n  subscribe(key, listener) {\n    const id = key.rowId + ':' + key.columnId\n    const listenersForCell = listeners.get(id) ?? new Set<() => void>()\n    listenersForCell.add(listener)\n    listeners.set(id, listenersForCell)\n    return () => {\n      listenersForCell.delete(listener)\n    }\n  },\n  getSnapshot(key) {\n    return prices[key.rowId + ':' + key.columnId] ?? 0\n  },\n}\n\nconst realtimeColumns: DataGridColumn<Trade>[] = [\n  { id: 'symbol', header: 'Symbol', width: 120 },\n  {\n    id: 'price',\n    header: 'Price',\n    width: 140,\n    align: 'end',\n    cell: ({ realtimeValue, value }) => String(realtimeValue ?? value),\n  },\n]\n\nexport default function DataGridRealtime() {\n  return (\n    <div data-testid=\"example-data-grid-realtime\" style={{ height: 240 }}>\n      <DataGrid\n        aria-label=\"Realtime blotter\"\n        rows={rows}\n        columns={realtimeColumns}\n        getRowId={(row) => row.id}\n        height={220}\n        realtime={{ store, columnIds: ['price'] }}\n      />\n    </div>\n  )\n}\n"
+          "source": "import { DataGrid, type DataGridColumn, type DataGridRealtimeStore } from '@xunserver/xui/data-grid'\n\ninterface Trade {\n  id: string\n  symbol: string\n  price: number\n  venue: string\n}\n\nconst rows: Trade[] = [\n  { id: 't-1', symbol: 'AAPL', price: 101.25, venue: 'NASDAQ' },\n  { id: 't-2', symbol: 'MSFT', price: 402.1, venue: 'NASDAQ' },\n  { id: 't-3', symbol: 'NVDA', price: 121.4, venue: 'NYSE' },\n]\n\nconst columns: DataGridColumn<Trade>[] = [\n  { id: 'symbol', header: 'Symbol', width: 120, sortable: true },\n  { id: 'price', header: 'Price', width: 120, align: 'end', sortable: true },\n  { id: 'venue', header: 'Venue', width: 120 },\n]\n\nconst listeners = new Map<string, Set<() => void>>()\nconst prices: Record<string, number> = {\n  't-1:price': 101.5,\n  't-2:price': 402.25,\n  't-3:price': 121.75,\n}\n\nconst store: DataGridRealtimeStore<number> = {\n  subscribe(key, listener) {\n    const id = key.rowId + ':' + key.columnId\n    const listenersForCell = listeners.get(id) ?? new Set<() => void>()\n    listenersForCell.add(listener)\n    listeners.set(id, listenersForCell)\n    return () => {\n      listenersForCell.delete(listener)\n    }\n  },\n  getSnapshot(key) {\n    return prices[key.rowId + ':' + key.columnId] ?? 0\n  },\n}\n\nconst realtimeColumns: DataGridColumn<Trade>[] = [\n  { id: 'symbol', header: 'Symbol', width: 120 },\n  {\n    id: 'price',\n    header: 'Price',\n    width: 140,\n    align: 'end',\n    cell: ({ realtimeValue, value }) => String(realtimeValue ?? value),\n  },\n]\n\nexport default function DataGridRealtime() {\n  return (\n    <div data-testid=\"example-data-grid-realtime\" style={{ height: 240 }}>\n      <DataGrid\n        aria-label=\"Realtime blotter\"\n        rows={rows}\n        columns={realtimeColumns}\n        getRowId={(row) => row.id}\n        height={220}\n        realtime={{ store, columnIds: ['price'] }}\n      />\n    </div>\n  )\n}\n"
         },
         {
           "id": "manual-sorting",
@@ -17973,7 +17973,7 @@
           "descriptionZh": "由应用完成排序，网格只负责展示和触发回调。",
           "path": "docs/components/examples/data-grid/manual-sorting.tsx",
           "publishedPath": "docs/examples/data-grid/manual-sorting.tsx",
-          "source": "import { useState } from 'react'\nimport { DataGrid, type DataGridColumn, type DataGridSort } from '@xui/data-grid'\n\ninterface Trade {\n  id: string\n  symbol: string\n  price: number\n  venue: string\n}\n\nconst rows: Trade[] = [\n  { id: 't-1', symbol: 'AAPL', price: 101.25, venue: 'NASDAQ' },\n  { id: 't-2', symbol: 'MSFT', price: 402.1, venue: 'NASDAQ' },\n  { id: 't-3', symbol: 'NVDA', price: 121.4, venue: 'NYSE' },\n]\n\nconst columns: DataGridColumn<Trade>[] = [\n  { id: 'symbol', header: 'Symbol', width: 120, sortable: true },\n  { id: 'price', header: 'Price', width: 120, align: 'end', sortable: true },\n  { id: 'venue', header: 'Venue', width: 120 },\n]\n\nexport default function DataGridManualSorting() {\n  const [sorting, setSorting] = useState<readonly DataGridSort[]>([])\n  return (\n    <div data-testid=\"example-data-grid-manual-sorting\" style={{ height: 240 }}>\n      <DataGrid\n        aria-label=\"Server-sorted blotter\"\n        rows={rows}\n        columns={columns}\n        getRowId={(row) => row.id}\n        height={220}\n        manualSorting\n        state={{ sorting }}\n        onStateChange={(next) => setSorting(next.sorting)}\n      />\n    </div>\n  )\n}\n"
+          "source": "import { useState } from 'react'\nimport { DataGrid, type DataGridColumn, type DataGridSort } from '@xunserver/xui/data-grid'\n\ninterface Trade {\n  id: string\n  symbol: string\n  price: number\n  venue: string\n}\n\nconst rows: Trade[] = [\n  { id: 't-1', symbol: 'AAPL', price: 101.25, venue: 'NASDAQ' },\n  { id: 't-2', symbol: 'MSFT', price: 402.1, venue: 'NASDAQ' },\n  { id: 't-3', symbol: 'NVDA', price: 121.4, venue: 'NYSE' },\n]\n\nconst columns: DataGridColumn<Trade>[] = [\n  { id: 'symbol', header: 'Symbol', width: 120, sortable: true },\n  { id: 'price', header: 'Price', width: 120, align: 'end', sortable: true },\n  { id: 'venue', header: 'Venue', width: 120 },\n]\n\nexport default function DataGridManualSorting() {\n  const [sorting, setSorting] = useState<readonly DataGridSort[]>([])\n  return (\n    <div data-testid=\"example-data-grid-manual-sorting\" style={{ height: 240 }}>\n      <DataGrid\n        aria-label=\"Server-sorted blotter\"\n        rows={rows}\n        columns={columns}\n        getRowId={(row) => row.id}\n        height={220}\n        manualSorting\n        state={{ sorting }}\n        onStateChange={(next) => setSorting(next.sorting)}\n      />\n    </div>\n  )\n}\n"
         }
       ],
       "related": [

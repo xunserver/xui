@@ -3,8 +3,8 @@ name: Dialog
 nameZh: 对话框
 slug: dialog
 category: overlay
-package: "@xui/react"
-importPath: "@xui/react/dialog"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/dialog"
 stability: stable
 since: 1.0.0-rc.0
 summary: 带焦点陷阱和必需标题语义的模态对话框。
@@ -107,7 +107,7 @@ Dialog 是模态表面，会锁定背景交互并把焦点限制在对话框内�
 
 ```tsx
 import { useState } from 'react'
-import { Dialog } from '@xui/react'
+import { Dialog } from '@xunserver/xui'
 
 // Uncontrolled
 <Dialog.Root>
@@ -127,7 +127,7 @@ const [open, setOpen] = useState(false)
 </Dialog.Root>
 ```
 
-Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/dialog` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+Server-safe: 可以从 `@xunserver/xui` 导入命名空间，或从 `@xunserver/xui/dialog` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
 ## Props
 

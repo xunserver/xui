@@ -2,8 +2,8 @@
 name: IconButton
 slug: icon-button
 category: actions
-package: "@xui/react"
-importPath: "@xui/react/icon-button"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/icon-button"
 stability: stable
 since: 1.0.0-rc.0
 summary: Square action control with a required accessible label.
@@ -66,12 +66,12 @@ IconButton is a compact button for a single icon. The required `label` prop is i
 ## Usage
 
 ```tsx
-import { IconButton } from '@xui/react'
+import { IconButton } from '@xunserver/xui'
 
 <IconButton label="Close panel">×</IconButton>
 ```
 
-Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/icon-button`. Only components that own browser state need a client boundary.
+Server-safe: import the namespace from `@xunserver/xui` or the part from `@xunserver/xui/icon-button`. Only components that own browser state need a client boundary.
 
 ## Props
 
@@ -132,7 +132,7 @@ An icon-only control with a required accessible label.
 Published source: [`docs/examples/icon-button/basic.tsx`](../examples/icon-button/basic.tsx).
 
 ```tsx
-import { IconButton } from '@xui/react'
+import { IconButton } from '@xunserver/xui'
 
 export default function IconButtonBasic() {
   return (
@@ -150,7 +150,7 @@ Disabled and loading states keep the square target stable.
 Published source: [`docs/examples/icon-button/states.tsx`](../examples/icon-button/states.tsx).
 
 ```tsx
-import { IconButton } from '@xui/react'
+import { IconButton } from '@xunserver/xui'
 
 export default function IconButtonStates() {
   return (

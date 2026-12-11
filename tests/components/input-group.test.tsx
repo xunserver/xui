@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { act, createElement } from 'react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Input } from '../../packages/react/src/input/input.tsx'
-import { InputGroup } from '../../packages/react/src/input-group/input-group.tsx'
+import { Input } from '../../packages/xui/src/input/input.tsx'
+import { InputGroup } from '../../packages/xui/src/input-group/input-group.tsx'
 import { render } from './test-helpers.tsx'
 
 afterEach(() => {

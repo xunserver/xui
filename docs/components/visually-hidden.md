@@ -3,8 +3,8 @@ name: VisuallyHidden
 nameZh: 视觉隐藏
 slug: visually-hidden
 category: utility
-package: "@xui/react"
-importPath: "@xui/react/visually-hidden"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/visually-hidden"
 stability: stable
 since: 1.0.0-rc.0
 summary: 在视觉上隐藏内容，同时保持辅助技术可访问。
@@ -53,12 +53,12 @@ VisuallyHidden 只在视觉上隐藏内容，仍保留给辅助技术。它常�
 需要只对读屏器可见的文本时使用；不要用它隐藏所有人都不该看到的内容。
 
 ```tsx
-import { VisuallyHidden } from '@xui/react'
+import { VisuallyHidden } from '@xunserver/xui'
 
 <VisuallyHidden>Open settings</VisuallyHidden>
 ```
 
-Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/visually-hidden` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+Server-safe: 可以从 `@xunserver/xui` 导入命名空间，或从 `@xunserver/xui/visually-hidden` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
 ## Props
 

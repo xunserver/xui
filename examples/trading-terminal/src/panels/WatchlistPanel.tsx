@@ -1,4 +1,4 @@
-import { Popover, Table } from '@xui/react'
+import { Popover, Table } from '@xunserver/xui'
 import { useQuote } from '../store/use-market-data.js'
 import { PanelFrame } from '../shell/PanelFrame.js'
 

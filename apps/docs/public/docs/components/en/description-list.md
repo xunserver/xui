@@ -2,8 +2,8 @@
 name: DescriptionList
 slug: description-list
 category: display
-package: "@xui/react"
-importPath: "@xui/react/description-list"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/description-list"
 stability: stable
 since: 1.0.0-rc.0
 summary: Semantic term and description pairs.
@@ -63,7 +63,7 @@ DescriptionList groups terms and their descriptions as a native `<dl>`.
 ## Usage
 
 ```tsx
-import { DescriptionList } from '@xui/react'
+import { DescriptionList } from '@xunserver/xui'
 
 <DescriptionList.Root>
   <DescriptionList.Term>Symbol</DescriptionList.Term>
@@ -71,7 +71,7 @@ import { DescriptionList } from '@xui/react'
 </DescriptionList.Root>
 ```
 
-Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/description-list`. Only components that own browser state need a client boundary.
+Server-safe: import the namespace from `@xunserver/xui` or the part from `@xunserver/xui/description-list`. Only components that own browser state need a client boundary.
 
 ## Props
 
@@ -153,7 +153,7 @@ Show read-only term and description pairs.
 Published source: [`docs/examples/description-list/basic.tsx`](../examples/description-list/basic.tsx).
 
 ```tsx
-import { DescriptionList } from '@xui/react'
+import { DescriptionList } from '@xunserver/xui'
 
 export default function DescriptionListBasic() {
   return (

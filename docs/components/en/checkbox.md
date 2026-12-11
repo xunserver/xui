@@ -2,8 +2,8 @@
 name: Checkbox
 slug: checkbox
 category: forms
-package: "@xui/react"
-importPath: "@xui/react/checkbox"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/checkbox"
 stability: stable
 since: 1.0.0-rc.0
 summary: Tri-state checkbox with boolean and indeterminate values.
@@ -63,12 +63,12 @@ Checkbox is a tri-state control: checked, unchecked, or indeterminate. It is not
 ## Usage
 
 ```tsx
-import { Checkbox } from '@xui/react'
+import { Checkbox } from '@xunserver/xui'
 
 <Checkbox aria-label="Hedge position" defaultChecked />
 ```
 
-Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/checkbox`. Only components that own browser state need a client boundary.
+Server-safe: import the namespace from `@xunserver/xui` or the part from `@xunserver/xui/checkbox`. Only components that own browser state need a client boundary.
 
 ## Props
 

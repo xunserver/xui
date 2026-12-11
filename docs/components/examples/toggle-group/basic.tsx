@@ -1,4 +1,4 @@
-import { ToggleGroup } from '@xui/react'
+import { ToggleGroup } from '@xunserver/xui'
 
 export default function ToggleGroupBasic() {
   return (

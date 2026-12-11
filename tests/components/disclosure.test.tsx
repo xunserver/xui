@@ -10,13 +10,13 @@ import {
   AccordionItem,
   AccordionRoot,
   AccordionTrigger,
-} from '../../packages/react/src/accordion/index.ts'
+} from '../../packages/xui/src/accordion/index.ts'
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleRoot,
   CollapsibleTrigger,
-} from '../../packages/react/src/collapsible/index.ts'
+} from '../../packages/xui/src/collapsible/index.ts'
 
 ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 

@@ -1,4 +1,4 @@
-import { Popover } from '@xui/react'
+import { Popover } from '@xunserver/xui'
 
 export default function PopoverBasic() {
   return (

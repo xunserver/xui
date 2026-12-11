@@ -1,4 +1,4 @@
-import { Spinner } from '@xui/react'
+import { Spinner } from '@xunserver/xui'
 
 export default function SpinnerBasic() {
   return (

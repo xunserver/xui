@@ -2,8 +2,8 @@
 name: Progress
 slug: progress
 category: feedback
-package: "@xui/react"
-importPath: "@xui/react/progress"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/progress"
 stability: stable
 since: 1.0.0-rc.0
 summary: Determinate or indeterminate progress indicator.
@@ -61,12 +61,12 @@ Progress reports task completion. Omit `value` when the duration is unknown.
 ## Usage
 
 ```tsx
-import { Progress } from '@xui/react'
+import { Progress } from '@xunserver/xui'
 
 <Progress value={60} max={100} label="Upload" />
 ```
 
-Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/progress`. Only components that own browser state need a client boundary.
+Server-safe: import the namespace from `@xunserver/xui` or the part from `@xunserver/xui/progress`. Only components that own browser state need a client boundary.
 
 ## Props
 
@@ -120,7 +120,7 @@ Show determinate and indeterminate progress.
 Published source: [`docs/examples/progress/basic.tsx`](../examples/progress/basic.tsx).
 
 ```tsx
-import { Progress } from '@xui/react'
+import { Progress } from '@xunserver/xui'
 
 export default function ProgressBasic() {
   return (
@@ -139,7 +139,7 @@ Compare the filled state at 0%, 25%, 60%, and 100%.
 Published source: [`docs/examples/progress/values.tsx`](../examples/progress/values.tsx).
 
 ```tsx
-import { Progress } from '@xui/react'
+import { Progress } from '@xunserver/xui'
 
 const values = [0, 25, 60, 100]
 

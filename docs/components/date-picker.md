@@ -3,8 +3,8 @@ name: "DatePicker"
 nameZh: "日期选择器"
 slug: "date-picker"
 category: "forms"
-package: "@xui/react"
-importPath: "@xui/react/date-picker"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/date-picker"
 stability: "stable"
 since: "1.0.0"
 summary: "由分段日期输入框与日历浮层组成的民用日期控件。"
@@ -108,7 +108,7 @@ DatePicker 把分段日期输入框与 Calendar 浮层组合在一起。键入�
 ## Usage
 
 ```tsx
-import { DatePicker, Field } from '@xui/react'
+import { DatePicker, Field } from '@xunserver/xui'
 
 <Field.Root>
   <Field.Label>Due date</Field.Label>
@@ -124,7 +124,7 @@ import { DatePicker, Field } from '@xui/react'
 
 没有 `Field.Root` 时，`DatePicker.Input` 回退为 `aria-label="Date"`；只要存在可见标签或描述，就应把它包在 Field 中。
 
-Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/date-picker` 导入部件。只有自身持有浏览器状态的组件才需要 client boundary。
+Server-safe: 可以从 `@xunserver/xui` 导入命名空间，或从 `@xunserver/xui/date-picker` 导入部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
 ## Props
 

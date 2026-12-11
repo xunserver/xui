@@ -2,10 +2,10 @@
 import { act, useState, type ReactElement } from 'react'
 import { createRoot } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { DatePicker } from '../../packages/react/src/date-picker/index.ts'
-import { Field } from '../../packages/react/src/field/index.ts'
-import { LocaleProvider } from '../../packages/react/src/locale/index.ts'
-import type { XuiDate } from '../../packages/react/src/shared/date-types.ts'
+import { DatePicker } from '../../packages/xui/src/date-picker/index.ts'
+import { Field } from '../../packages/xui/src/field/index.ts'
+import { LocaleProvider } from '../../packages/xui/src/locale/index.ts'
+import type { XuiDate } from '../../packages/xui/src/shared/date-types.ts'
 
 ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 

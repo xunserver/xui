@@ -8,7 +8,7 @@ import {
   NumberField,
   Switch,
   useToast,
-} from '@xui/react'
+} from '@xunserver/xui'
 import { marketData } from '../store/market-data-store.js'
 
 export function StrategyEditor() {

@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { createElement } from 'react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { IconButton } from '../../packages/react/src/icon-button/icon-button.tsx'
+import { IconButton } from '../../packages/xui/src/icon-button/icon-button.tsx'
 import { click, render } from './test-helpers.tsx'
 
 afterEach(() => {

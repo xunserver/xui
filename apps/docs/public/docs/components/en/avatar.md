@@ -2,8 +2,8 @@
 name: Avatar
 slug: avatar
 category: display
-package: "@xui/react"
-importPath: "@xui/react/avatar"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/avatar"
 stability: stable
 since: 1.0.0-rc.0
 summary: User image with initials fallback, three sizes, and two shapes.
@@ -62,12 +62,12 @@ Avatar shows a person or entity image and falls back to initials from `name`.
 ## Usage
 
 ```tsx
-import { Avatar } from '@xui/react'
+import { Avatar } from '@xunserver/xui'
 
 <Avatar name="Ada Lovelace" />
 ```
 
-Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/avatar`. Only components that own browser state need a client boundary.
+Server-safe: import the namespace from `@xunserver/xui` or the part from `@xunserver/xui/avatar`. Only components that own browser state need a client boundary.
 
 ## Props
 
@@ -127,7 +127,7 @@ Show an image avatar and an initials fallback across sizes and shapes.
 Published source: [`docs/examples/avatar/basic.tsx`](../examples/avatar/basic.tsx).
 
 ```tsx
-import { Avatar } from '@xui/react'
+import { Avatar } from '@xunserver/xui'
 
 export default function AvatarBasic() {
   return (

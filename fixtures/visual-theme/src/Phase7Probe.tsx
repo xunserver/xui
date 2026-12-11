@@ -22,7 +22,7 @@ import {
   Toast,
   useLocale,
   useToast,
-} from '@xui/react'
+} from '@xunserver/xui'
 
 const COMPONENTS = [
   'date-picker',

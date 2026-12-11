@@ -3,8 +3,8 @@ name: Alert
 nameZh: 警告提示
 slug: alert
 category: feedback
-package: "@xui/react"
-importPath: "@xui/react/alert"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/alert"
 stability: stable
 since: 1.0.0-rc.0
 summary: 内联状态提示，支持五种语气和可选操作。
@@ -85,7 +85,7 @@ Alert 是页面内的状态提示，支持信息、成功、警告、危险和�
 在表单、设置或数据区域旁持续展示说明或风险时使用 Alert；短暂反馈交给 Toast。
 
 ```tsx
-import { Alert } from '@xui/react'
+import { Alert } from '@xunserver/xui'
 
 <Alert.Root tone="warning">
   <Alert.Title>Session expiring</Alert.Title>
@@ -93,7 +93,7 @@ import { Alert } from '@xui/react'
 </Alert.Root>
 ```
 
-Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/alert` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+Server-safe: 可以从 `@xunserver/xui` 导入命名空间，或从 `@xunserver/xui/alert` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
 ## Props
 

@@ -2,8 +2,8 @@
 import { act, createElement, type ReactElement } from 'react'
 import { createRoot } from 'react-dom/client'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Field } from '../../packages/react/src/field/index.ts'
-import { Input } from '../../packages/react/src/input/input.tsx'
+import { Field } from '../../packages/xui/src/field/index.ts'
+import { Input } from '../../packages/xui/src/input/input.tsx'
 
 ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 

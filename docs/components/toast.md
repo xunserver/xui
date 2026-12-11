@@ -3,8 +3,8 @@ name: Toast
 nameZh: 轻提示
 slug: toast
 category: feedback
-package: "@xui/react"
-importPath: "@xui/react/toast"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/toast"
 stability: stable
 since: 1.0.0-rc.0
 summary: 由 Toast.Provider 管理的瞬时通知队列。
@@ -79,14 +79,14 @@ Toast 展示短暂通知。`Toast.Provider` 持有队列，`useToast` 负责添�
 在应用根部放置 Provider 和 Viewport，然后在事件处理器中调用 useToast。
 
 ```tsx
-import { Toast, useToast } from '@xui/react'
+import { Toast, useToast } from '@xunserver/xui'
 
 <Toast.Provider>
   <Toast.Viewport />
 </Toast.Provider>
 ```
 
-Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/toast` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+Server-safe: 可以从 `@xunserver/xui` 导入命名空间，或从 `@xunserver/xui/toast` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
 ## Props
 

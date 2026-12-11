@@ -1,7 +1,7 @@
 import { createElement, createRef } from 'react'
 import { describe, expect, it, vi } from 'vitest'
-import { mergeProps } from '../../packages/react/src/internal/composition/merge-props.ts'
-import { composeRender } from '../../packages/react/src/internal/composition/render.tsx'
+import { mergeProps } from '../../packages/xui/src/internal/composition/merge-props.ts'
+import { composeRender } from '../../packages/xui/src/internal/composition/render.tsx'
 
 describe('mergeProps', () => {
   it('lets the later argument win scalars while chaining events and merging class/style', () => {

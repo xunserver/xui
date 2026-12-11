@@ -1,4 +1,4 @@
-import { Radio, RadioGroup } from '@xui/react'
+import { Radio, RadioGroup } from '@xunserver/xui'
 
 export default function RadioGroupStates() {
   return (

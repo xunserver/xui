@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import type { XuiDate } from '@xui/react'
+import type { XuiDate } from '@xunserver/xui'
 import {
   Button,
   AlertDialog,
@@ -14,7 +14,7 @@ import {
   Popover,
   Select,
   Tooltip,
-} from '@xui/react'
+} from '@xunserver/xui'
 
 function FloatingFields({ prefix }: { prefix: string }) {
   const [comboboxValue, setComboboxValue] = useState('')

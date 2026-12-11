@@ -2,8 +2,8 @@
 name: "DatePicker"
 slug: "date-picker"
 category: "forms"
-package: "@xui/react"
-importPath: "@xui/react/date-picker"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/date-picker"
 stability: "stable"
 since: "1.0.0"
 summary: "Segmented civil-date field composed with a calendar popover."
@@ -78,7 +78,7 @@ DatePicker combines a segmented date field with the Calendar popover. Typing edi
 ## Usage
 
 ```tsx
-import { DatePicker, Field } from '@xui/react'
+import { DatePicker, Field } from '@xunserver/xui'
 
 <Field.Root>
   <Field.Label>Due date</Field.Label>
@@ -94,7 +94,7 @@ import { DatePicker, Field } from '@xui/react'
 
 Without `Field.Root`, `DatePicker.Input` falls back to `aria-label="Date"`; wrap it in Field whenever a visible label or description is available.
 
-Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/date-picker`. Only components that own browser state need a client boundary.
+Server-safe: import the namespace from `@xunserver/xui` or the part from `@xunserver/xui/date-picker`. Only components that own browser state need a client boundary.
 
 ## Props
 

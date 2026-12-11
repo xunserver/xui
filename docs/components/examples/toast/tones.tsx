@@ -1,4 +1,4 @@
-import { Button, useToast } from '@xui/react'
+import { Button, useToast } from '@xunserver/xui'
 
 const tones = [
   { tone: 'info', label: 'Info' },

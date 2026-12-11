@@ -1,4 +1,4 @@
-import { Skeleton } from '@xui/react'
+import { Skeleton } from '@xunserver/xui'
 
 export default function SkeletonBasic() {
   return (

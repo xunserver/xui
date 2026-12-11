@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { DatePicker, LocaleProvider, type XuiDate } from '@xui/react'
+import { DatePicker, LocaleProvider, type XuiDate } from '@xunserver/xui'
 
 const LOCALES = ['en-US', 'ja-JP', 'de-DE'] as const
 

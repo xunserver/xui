@@ -32,7 +32,7 @@ import type {
   TooltipProviderProps,
   TooltipRootProps,
   TooltipTriggerProps,
-} from '@xui/react'
+} from '@xunserver/xui'
 
 type OwnKeys<T, E extends keyof JSX.IntrinsicElements> = Exclude<
   keyof T,
@@ -263,7 +263,7 @@ import type {
   ToolbarLinkProps,
   ToolbarRootProps,
   ToolbarSeparatorProps,
-} from '@xui/react'
+} from '@xunserver/xui'
 
 type _ResizableRootKeys = Expect<
   Equal<
@@ -364,7 +364,7 @@ import type {
   SpinnerProps,
   ToastProviderProps,
   ToastViewportProps,
-} from '@xui/react'
+} from '@xunserver/xui'
 
 type _BadgeKeys = Expect<Equal<OwnKeys<BadgeProps, 'span'>, 'tone'>>
 type _SpinnerKeys = Expect<Equal<OwnKeys<SpinnerProps, 'span'>, 'size' | 'label'>>

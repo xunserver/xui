@@ -348,10 +348,9 @@ function renderType(node, source, aliases, depth = 0) {
 }
 
 function loadDeclarations() {
-  const rootNames = [
-    ...walk(path.join(repoRoot, 'packages/react/dist')).filter((file) => file.endsWith('.d.ts')),
-    ...walk(path.join(repoRoot, 'packages/data-grid/dist')).filter((file) => file.endsWith('.d.ts')),
-  ]
+  const rootNames = walk(path.join(repoRoot, 'packages/xui/dist')).filter((file) =>
+    file.endsWith('.d.ts'),
+  )
   const program = ts.createProgram(rootNames, {
     target: ts.ScriptTarget.ES2022,
     module: ts.ModuleKind.NodeNext,
@@ -478,7 +477,7 @@ function parseCssVariables(text) {
 
 function parseThemeTokens() {
   const reference = new Map()
-  for (const match of read('packages/theme/src/tokens.css').matchAll(/(--xui-[a-z0-9-]+)\s*:\s*([^;]+);/gi)) {
+  for (const match of read('packages/xui/src/theme/tokens.css').matchAll(/(--xui-[a-z0-9-]+)\s*:\s*([^;]+);/gi)) {
     reference.set(match[1], match[2].trim())
   }
   const resolve = (value, depth = 0) => {
@@ -489,8 +488,8 @@ function parseThemeTokens() {
     return next === undefined ? value : resolve(next, depth + 1)
   }
   const themes = [
-    { name: 'trading-dark', file: 'packages/theme/src/trading-dark.css' },
-    { name: 'trading-light', file: 'packages/theme/src/trading-light.css' },
+    { name: 'trading-dark', file: 'packages/xui/src/theme/trading-dark.css' },
+    { name: 'trading-light', file: 'packages/xui/src/theme/trading-light.css' },
     { name: 'company', file: 'fixtures/company-theme/src/company-theme.css' },
   ]
   const values = new Map()
@@ -509,23 +508,23 @@ function parseThemeTokens() {
 }
 
 function densities() {
-  const text = read('packages/theme/src/tokens.css')
+  const text = read('packages/xui/src/theme/tokens.css')
   const found = [...text.matchAll(/\[data-xui-density='([a-z-]+)'\]/g)].map((match) => match[1])
   return [...new Set(['compact', 'default', 'comfortable', ...found])]
 }
 
 function classCorpus() {
   return [
-    read('packages/react/dist/styles.css'),
-    read('packages/data-grid/dist/styles.css'),
+    read('packages/xui/dist/styles.css'),
+    read('packages/xui/dist/data-grid/styles.css'),
   ].join('\n')
 }
 
 function sourceCorpus() {
   return [
     classCorpus(),
-    ...walk(path.join(repoRoot, 'packages/react/src')).filter((file) => /\.(ts|tsx|css)$/.test(file)).map((file) => readFileSync(file, 'utf8')),
-    ...walk(path.join(repoRoot, 'packages/data-grid/src')).filter((file) => /\.(ts|tsx|css)$/.test(file)).map((file) => readFileSync(file, 'utf8')),
+    ...walk(path.join(repoRoot, 'packages/xui/src')).filter((file) => /\.(ts|tsx|css)$/.test(file)).map((file) => readFileSync(file, 'utf8')),
+    ...walk(path.join(repoRoot, 'packages/xui/src/data-grid')).filter((file) => /\.(ts|tsx|css)$/.test(file)).map((file) => readFileSync(file, 'utf8')),
   ].join('\n')
 }
 
@@ -1028,17 +1027,14 @@ export function computeArtifacts() {
     }
 
     const packageName = frontmatter.package
-    const coreExports = new Set(Object.keys(readJson('packages/react/package.json').exports))
-    const dataGridExports = new Set(Object.keys(readJson('packages/data-grid/package.json').exports))
+    const coreExports = new Set(Object.keys(readJson('packages/xui/package.json').exports))
     const derivedImportPath =
-      packageName === '@xui/data-grid'
-        ? dataGridExports.has(`./${slug}`)
-          ? `@xui/data-grid/${slug}`
-          : '@xui/data-grid'
+      packageName === '@xunserver/xui/data-grid'
+        ? '@xunserver/xui/data-grid'
         : coreExports.has(`./${slug}`)
-          ? `@xui/react/${slug}`
+          ? `@xunserver/xui/${slug}`
           : coreExports.has('.')
-            ? '@xui/react'
+            ? '@xunserver/xui'
             : null
     if (derivedImportPath === null) {
       errors.push(`${fragment.file}: cannot derive importPath from package exports`)
@@ -1050,9 +1046,9 @@ export function computeArtifacts() {
       )
     }
     const imports =
-      packageName === '@xui/data-grid'
+      packageName === '@xunserver/xui/data-grid'
         ? [derivedImportPath]
-        : sortStrings(['@xui/react', derivedImportPath])
+        : sortStrings(['@xunserver/xui', derivedImportPath])
 
     const zhKeyboard = normalizeKeyboard(frontmatter.a11y?.keyboard)
     const enKeyboard = normalizeKeyboard(enFrontmatter.a11y?.keyboard)
@@ -1171,22 +1167,23 @@ export function computeArtifacts() {
     return category !== 0 ? category : a.name.localeCompare(b.name)
   })
 
-  const corePackage = readJson('packages/react/package.json')
-  const dataGridPackage = readJson('packages/data-grid/package.json')
+  const corePackage = readJson('packages/xui/package.json')
   const subpaths = Object.keys(corePackage.exports)
-    .filter((key) => key.startsWith('./') && !key.endsWith('.css') && key !== './package.json')
+    .filter((key) => key.startsWith('./') && typeof corePackage.exports[key] === 'object')
+    .filter((key) => key !== './package.json')
     .map((key) => key.slice(2))
+    .filter((subpath) => subpath !== 'data-grid')
     .sort((a, b) => a.localeCompare(b))
 
   const componentSlugs = new Set(components.map((component) => component.slug))
   for (const subpath of subpaths) {
-    if (!componentSlugs.has(subpath)) errors.push(`packages/react exports ./${subpath} but no docs fragment exists`)
+    if (!componentSlugs.has(subpath)) errors.push(`packages/xui exports ./${subpath} but no docs fragment exists`)
   }
   for (const component of components) {
-    if (component.package === '@xui/react' && !subpaths.includes(component.slug)) {
+    if (component.package === '@xunserver/xui' && !subpaths.includes(component.slug)) {
       errors.push(`docs fragment ${component.slug} does not map to a public subpath`)
     }
-    if (component.package !== '@xui/react' && component.package !== '@xui/data-grid') {
+    if (component.package !== '@xunserver/xui' && component.package !== '@xunserver/xui/data-grid') {
       errors.push(`docs fragment ${component.slug} points at an unknown package ${component.package}`)
     }
   }
@@ -1205,8 +1202,8 @@ export function computeArtifacts() {
         subpaths,
       },
       dataGrid: {
-        package: dataGridPackage.name,
-        version: dataGridPackage.version,
+        package: `${corePackage.name}/data-grid`,
+        version: corePackage.version,
         stability: 'beta',
       },
       themes: ['trading-dark', 'trading-light', 'company'],
@@ -1224,20 +1221,19 @@ export function computeArtifacts() {
   }
   for (const file of examples) inputs.push([file, read(file)])
   for (const file of [
-    ...walk(path.join(repoRoot, 'packages/react/dist')).filter((file) => file.endsWith('.d.ts')),
-    ...walk(path.join(repoRoot, 'packages/data-grid/dist')).filter((file) => file.endsWith('.d.ts')),
+    ...walk(path.join(repoRoot, 'packages/xui/dist')).filter((file) => file.endsWith('.d.ts')),
+    ...walk(path.join(repoRoot, 'packages/xui/dist/data-grid')).filter((file) => file.endsWith('.d.ts')),
   ]) {
     inputs.push([posix(path.relative(repoRoot, file)), readFileSync(file, 'utf8')])
   }
   for (const file of [
-    'packages/react/dist/styles.css',
-    'packages/data-grid/dist/styles.css',
-    'packages/theme/src/tokens.css',
-    'packages/theme/src/trading-dark.css',
-    'packages/theme/src/trading-light.css',
+    'packages/xui/dist/styles.css',
+    'packages/xui/dist/data-grid/styles.css',
+    'packages/xui/src/theme/tokens.css',
+    'packages/xui/src/theme/trading-dark.css',
+    'packages/xui/src/theme/trading-light.css',
     'fixtures/company-theme/src/company-theme.css',
-    'packages/react/package.json',
-    'packages/data-grid/package.json',
+    'packages/xui/package.json',
     'docs/components/props-i18n.yml',
   ]) {
     inputs.push([file, read(file)])
@@ -1324,7 +1320,7 @@ function renderRegistry(components) {
     for (const example of component.examples) {
       index += 1
       const name = `Example${index}`
-      imports.push(`import ${name} from '@xui/docs-examples/${component.slug}/${example.id}'`)
+      imports.push(`import ${name} from '@xunserver/xui-docs-examples/${component.slug}/${example.id}'`)
       entries.push(`  '${component.slug}/${example.id}': ${name},`)
     }
   }
@@ -1384,27 +1380,27 @@ ${zh ? '完整片段：' : 'Fragment: '}[\`${fragment}\`](${fragment})`
 
 由 \`scripts/docs/build.mjs\` 生成。源码哈希：\`${manifest.sourceHash}\`。
 
-发布阶段：\`${manifest.releaseStage}\`。仓库中的 Core 版本为 \`${core.version}\`，DataGrid 版本为 \`${manifest.dataGrid.version}\`；API 仍处于 1.0 之前，请固定版本后再使用。片段中的 \`since\` 描述目标 1.0 版本线，不代表已经发布稳定版。
+发布阶段：\`${manifest.releaseStage}\`。仓库中的单包版本为 \`${core.version}\`；DataGrid 是该包内的 beta 子路径。API 仍处于 1.0 之前，请固定版本后再使用。片段中的 \`since\` 描述目标 1.0 版本线，不代表已经发布稳定版。
 
-Core 包：\`${core.package}\` ${core.version}。DataGrid：\`@xui/data-grid\` ${manifest.dataGrid.version}（beta）。
+包：\`${core.package}\` ${core.version}。DataGrid：\`@xunserver/xui/data-grid\`（beta，子路径）。
 
 ## 安装
 
 \`\`\`bash
-pnpm add ${core.package} @xui/theme
+pnpm add ${core.package}
 \`\`\`
 
-需要虚拟化网格时单独安装 \`@xui/data-grid\`；它是独立的 0.x 包。
+DataGrid 随同一包提供，通过 \`@xunserver/xui/data-grid\` 子路径使用，仍标记为 beta。
 
 ## CSS 引入顺序
 
 先引入主题，再引入 Core 样式，然后引入 DataGrid 样式，最后是可选的 Tailwind 桥接层：
 
 \`\`\`css
-@import "@xui/theme/trading-dark.css";
-@import "@xui/react/styles.css";
-@import "@xui/data-grid/styles.css";
-@import "@xui/tailwind";
+@import "@xunserver/xui/theme/trading-dark.css";
+@import "@xunserver/xui/styles.css";
+@import "@xunserver/xui/data-grid/styles.css";
+@import "@xunserver/xui/tailwind";
 \`\`\`
 
 Tailwind 是可选项，Core 运行时不依赖 Tailwind。
@@ -1426,13 +1422,13 @@ Tailwind 是可选项，Core 运行时不依赖 Tailwind。
 复合组件族是服务端安全的命名空间。可以从包根导入整个命名空间，也可以从子路径导入具名部件：
 
 \`\`\`tsx
-import { Dialog } from '@xui/react'
-import { Dialog as DialogPart } from '@xui/react/dialog'
+import { Dialog } from '@xunserver/xui'
+import { Dialog as DialogPart } from '@xunserver/xui/dialog'
 \`\`\`
 
 不要为了修复打包问题而随意添加 client 指令。只有自身持有浏览器状态的组件才是客户端组件。
 
-## DataGrid（独立的 0.x 包）
+## DataGrid（同一包内的 beta 子路径）
 
 DataGrid 不是增强版 Table。它拥有自己的滚动视口，必须通过 \`getRowId\` 提供稳定行标识，使用固定行高，并且仍是 beta。Table 是不做虚拟化的语义化 HTML 表格。
 
@@ -1484,27 +1480,27 @@ ${fragments}
 
 Generated by \`scripts/docs/build.mjs\`. Source hash: \`${manifest.sourceHash}\`.
 
-Release stage: \`${manifest.releaseStage}\`. The packages in this repository report \`${core.version}\` for Core and \`${manifest.dataGrid.version}\` for DataGrid; treat the API as pre-1.0 and pin versions. The stable-looking \`since\` values in fragments describe the target 1.0 release line, not a published stable version.
+Release stage: \`${manifest.releaseStage}\`. The single package in this repository reports \`${core.version}\`; DataGrid is a beta subpath inside it. Treat the API as pre-1.0 and pin versions. The stable-looking \`since\` values in fragments describe the target 1.0 release line, not a published stable version.
 
-Core package: \`${core.package}\` ${core.version}. DataGrid: \`@xui/data-grid\` ${manifest.dataGrid.version} (beta).
+Package: \`${core.package}\` ${core.version}. DataGrid: \`@xunserver/xui/data-grid\` (beta, subpath).
 
 ## Install
 
 \`\`\`bash
-pnpm add ${core.package} @xui/theme
+pnpm add ${core.package}
 \`\`\`
 
-Add \`@xui/data-grid\` separately when you need the virtualized grid. It is a separate 0.x package.
+DataGrid ships in the same package through the \`@xunserver/xui/data-grid\` subpath and remains beta.
 
 ## CSS order
 
 Import the theme first, then Core styles, then DataGrid styles, then the optional Tailwind bridge:
 
 \`\`\`css
-@import "@xui/theme/trading-dark.css";
-@import "@xui/react/styles.css";
-@import "@xui/data-grid/styles.css";
-@import "@xui/tailwind";
+@import "@xunserver/xui/theme/trading-dark.css";
+@import "@xunserver/xui/styles.css";
+@import "@xunserver/xui/data-grid/styles.css";
+@import "@xunserver/xui/tailwind";
 \`\`\`
 
 Tailwind is optional. Core has no Tailwind runtime requirement.
@@ -1526,13 +1522,13 @@ Components accept a \`render\` element when you need to change the rendered elem
 Compound families are server-safe namespaces. Import the namespace from the package root, or a named part from its subpath:
 
 \`\`\`tsx
-import { Dialog } from '@xui/react'
-import { Dialog as DialogPart } from '@xui/react/dialog'
+import { Dialog } from '@xunserver/xui'
+import { Dialog as DialogPart } from '@xunserver/xui/dialog'
 \`\`\`
 
 Do not add a client directive to repair packaging. Only components that own browser state are Client Components.
 
-## DataGrid (separate 0.x package)
+## DataGrid (beta subpath in the same package)
 
 DataGrid is not an advanced Table. It owns its scroll viewport, requires stable row identity through \`getRowId\`, uses a fixed row height, and is beta. Table is the semantic HTML table with no virtualization.
 

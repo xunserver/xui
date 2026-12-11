@@ -3,8 +3,8 @@ name: Accordion
 nameZh: 手风琴
 slug: accordion
 category: navigation
-package: "@xui/react"
-importPath: "@xui/react/accordion"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/accordion"
 stability: stable
 since: 1.0.0-rc.0
 summary: 可单项或多项展开的折叠列表，用于收纳同级内容。
@@ -94,7 +94,7 @@ Accordion 把一组同级内容收进可展开的面板。单开模式一次只�
 需要把设置项、说明或分组内容收纳起来时，用标题承载摘要，让用户按需展开。
 
 ```tsx
-import { Accordion } from '@xui/react'
+import { Accordion } from '@xunserver/xui'
 
 <Accordion.Root selectionMode="single" defaultValue="shipping">
   <Accordion.Item value="shipping">
@@ -104,7 +104,7 @@ import { Accordion } from '@xui/react'
 </Accordion.Root>
 ```
 
-Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/accordion` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+Server-safe: 可以从 `@xunserver/xui` 导入命名空间，或从 `@xunserver/xui/accordion` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
 ## Props
 

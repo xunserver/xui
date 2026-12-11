@@ -3,8 +3,8 @@ name: Spinner
 nameZh: 加载指示器
 slug: spinner
 category: feedback
-package: "@xui/react"
-importPath: "@xui/react/spinner"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/spinner"
 stability: stable
 since: 1.0.0-rc.0
 summary: 带可访问标签的紧凑加载指示器。
@@ -67,12 +67,12 @@ Spinner 是紧凑的加载指示器，通过 `label` 播报正在加载什么。
 无法预知进度时使用；已知完成比例时用 Progress。
 
 ```tsx
-import { Spinner } from '@xui/react'
+import { Spinner } from '@xunserver/xui'
 
 <Spinner label="Loading positions" />
 ```
 
-Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/spinner` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+Server-safe: 可以从 `@xunserver/xui` 导入命名空间，或从 `@xunserver/xui/spinner` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
 ## Props
 

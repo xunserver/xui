@@ -1,4 +1,4 @@
-import { Drawer } from '@xui/react'
+import { Drawer } from '@xunserver/xui'
 
 export default function DrawerLeft() {
   return (

@@ -1,4 +1,4 @@
-import { Field, NumberField } from '@xui/react'
+import { Field, NumberField } from '@xunserver/xui'
 
 export interface PriceInputProps {
   label: string

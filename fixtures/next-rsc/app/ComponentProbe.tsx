@@ -21,7 +21,7 @@ import {
   Textarea,
   Toggle,
   ToggleGroup,
-} from '@xui/react'
+} from '@xunserver/xui'
 import { Phase5Probe } from './Phase5Probe'
 import { Phase6Probe } from './Phase6Probe'
 import { Phase7Probe } from './Phase7Probe'

@@ -2,8 +2,8 @@
 name: DataGrid
 slug: data-grid
 category: data-grid
-package: "@xui/data-grid"
-importPath: "@xui/data-grid"
+package: "@xunserver/xui/data-grid"
+importPath: "@xunserver/xui/data-grid"
 stability: beta
 since: 0.1.0
 summary: Virtualized data grid with stable row identity, controlled state, and app-owned realtime stores.
@@ -114,7 +114,7 @@ keywords:
 
 ## Overview
 
-DataGrid is a separate beta package for large, virtualized datasets. It is not an advanced Table and does not live in `@xui/react`. It owns its scroll viewport, requires stable row identity through `getRowId`, and uses a fixed row height in 0.x.
+DataGrid is a separate beta package for large, virtualized datasets. It is not an advanced Table and does not live in `@xunserver/xui`. It owns its scroll viewport, requires stable row identity through `getRowId`, and uses a fixed row height in 0.x.
 
 The public contract is:
 
@@ -128,7 +128,7 @@ The public contract is:
 ## Usage
 
 ```tsx
-import { DataGrid, type DataGridColumn } from '@xui/data-grid'
+import { DataGrid, type DataGridColumn } from '@xunserver/xui/data-grid'
 
 interface Trade {
   id: string
@@ -151,9 +151,9 @@ const columns: DataGridColumn<Trade>[] = [
 />
 ```
 
-Import the DataGrid stylesheet after Core styles: `@import "@xui/data-grid/styles.css"`. The grid needs a bounded height (`height` or a sized parent) and a fixed `rowHeight` (default 32).
+Import the DataGrid stylesheet after Core styles: `@import "@xunserver/xui/data-grid/styles.css"`. The grid needs a bounded height (`height` or a sized parent) and a fixed `rowHeight` (default 32).
 
-Server-safe: import the namespace from `@xui/data-grid` or the part from `@xui/data-grid`. Only components that own browser state need a client boundary.
+Server-safe: import the namespace from `@xunserver/xui/data-grid` or the part from `@xunserver/xui/data-grid`. Only components that own browser state need a client boundary.
 
 ## Props
 
@@ -395,7 +395,7 @@ The smallest virtualized grid with stable row identity from getRowId.
 Published source: [`docs/examples/data-grid/basic.tsx`](../examples/data-grid/basic.tsx).
 
 ```tsx
-import { DataGrid, type DataGridColumn } from '@xui/data-grid'
+import { DataGrid, type DataGridColumn } from '@xunserver/xui/data-grid'
 
 interface Trade {
   id: string
@@ -439,7 +439,7 @@ Describe headers, accessors, cell renderers, widths, and alignment with DataGrid
 Published source: [`docs/examples/data-grid/columns.tsx`](../examples/data-grid/columns.tsx).
 
 ```tsx
-import { DataGrid, type DataGridColumn } from '@xui/data-grid'
+import { DataGrid, type DataGridColumn } from '@xunserver/xui/data-grid'
 
 interface Trade {
   id: string
@@ -502,7 +502,7 @@ Published source: [`docs/examples/data-grid/controlled.tsx`](../examples/data-gr
 
 ```tsx
 import { useState } from 'react'
-import { DataGrid, type DataGridColumn, type DataGridState } from '@xui/data-grid'
+import { DataGrid, type DataGridColumn, type DataGridState } from '@xunserver/xui/data-grid'
 
 interface Trade {
   id: string
@@ -557,7 +557,7 @@ Subscribe to an application-owned store and let the grid re-render cells on dema
 Published source: [`docs/examples/data-grid/realtime.tsx`](../examples/data-grid/realtime.tsx).
 
 ```tsx
-import { DataGrid, type DataGridColumn, type DataGridRealtimeStore } from '@xui/data-grid'
+import { DataGrid, type DataGridColumn, type DataGridRealtimeStore } from '@xunserver/xui/data-grid'
 
 interface Trade {
   id: string
@@ -635,7 +635,7 @@ Published source: [`docs/examples/data-grid/manual-sorting.tsx`](../examples/dat
 
 ```tsx
 import { useState } from 'react'
-import { DataGrid, type DataGridColumn, type DataGridSort } from '@xui/data-grid'
+import { DataGrid, type DataGridColumn, type DataGridSort } from '@xunserver/xui/data-grid'
 
 interface Trade {
   id: string

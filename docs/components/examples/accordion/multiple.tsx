@@ -1,4 +1,4 @@
-import { Accordion } from '@xui/react'
+import { Accordion } from '@xunserver/xui'
 
 export default function AccordionMultiple() {
   return (

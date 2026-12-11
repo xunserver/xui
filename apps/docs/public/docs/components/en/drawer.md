@@ -2,8 +2,8 @@
 name: Drawer
 slug: drawer
 category: overlay
-package: "@xui/react"
-importPath: "@xui/react/drawer"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/drawer"
 stability: stable
 since: 1.0.0-rc.0
 summary: Edge-anchored modal panel that slides in from any side.
@@ -96,7 +96,7 @@ Drawer is a modal panel anchored to an edge. Use it for filters or details that 
 ## Usage
 
 ```tsx
-import { Drawer } from '@xui/react'
+import { Drawer } from '@xunserver/xui'
 
 <Drawer.Root>
   <Drawer.Trigger>Filters</Drawer.Trigger>
@@ -104,7 +104,7 @@ import { Drawer } from '@xui/react'
 </Drawer.Root>
 ```
 
-Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/drawer`. Only components that own browser state need a client boundary.
+Server-safe: import the namespace from `@xunserver/xui` or the part from `@xunserver/xui/drawer`. Only components that own browser state need a client boundary.
 
 ## Props
 
@@ -287,7 +287,7 @@ Open a detail panel from the right while keeping page context.
 Published source: [`docs/examples/drawer/basic.tsx`](../examples/drawer/basic.tsx).
 
 ```tsx
-import { Drawer } from '@xui/react'
+import { Drawer } from '@xunserver/xui'
 
 export default function DrawerBasic() {
   return (
@@ -318,7 +318,7 @@ Published source: [`docs/examples/drawer/form-combobox.tsx`](../examples/drawer/
 
 ```tsx
 import { useState } from 'react'
-import { Button, Combobox, Drawer, Field } from '@xui/react'
+import { Button, Combobox, Drawer, Field } from '@xunserver/xui'
 
 export default function DrawerFormCombobox() {
   const [symbol, setSymbol] = useState('AAPL')
@@ -369,7 +369,7 @@ Use side to open from the other edge while keeping the flush layout.
 Published source: [`docs/examples/drawer/left.tsx`](../examples/drawer/left.tsx).
 
 ```tsx
-import { Drawer } from '@xui/react'
+import { Drawer } from '@xunserver/xui'
 
 export default function DrawerLeft() {
   return (

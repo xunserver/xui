@@ -1,4 +1,4 @@
-import { Button, type ButtonProps } from '@xui/react'
+import { Button, type ButtonProps } from '@xunserver/xui'
 
 export function BuyButton({ className, loading, children, ...props }: ButtonProps) {
   return (

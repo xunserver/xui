@@ -3,8 +3,8 @@ name: EmptyState
 nameZh: 空状态
 slug: empty-state
 category: feedback
-package: "@xui/react"
-importPath: "@xui/react/empty-state"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/empty-state"
 stability: stable
 since: 1.0.0-rc.0
 summary: 由标题、描述和操作组成的空结果状态。
@@ -74,7 +74,7 @@ EmptyState 解释列表、搜索或数据区域为什么为空，并给出一个
 没有结果时使用；加载中用 Skeleton 或 Spinner，请求失败用错误提示或 Alert。
 
 ```tsx
-import { EmptyState } from '@xui/react'
+import { EmptyState } from '@xunserver/xui'
 
 <EmptyState.Root>
   <EmptyState.Title>No positions</EmptyState.Title>
@@ -82,7 +82,7 @@ import { EmptyState } from '@xui/react'
 </EmptyState.Root>
 ```
 
-Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/empty-state` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+Server-safe: 可以从 `@xunserver/xui` 导入命名空间，或从 `@xunserver/xui/empty-state` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
 ## Props
 

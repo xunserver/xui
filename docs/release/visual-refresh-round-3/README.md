@@ -157,7 +157,7 @@ XUI_PW_PORT_OFFSET=9000 pnpm test:browser
 
 - `tests/browser/docs-overlays.spec.ts` 是第三轮新增的回归：键盘开关、焦点恢复、390 px 浮层定位、减少动态效果、双主题表面与对比度，以及 Toast / Alert / Progress / 菜单状态。
 - `tests/contracts/frozen-visual.json` 与 144 张视觉基线随有意视觉变更更新；部分相邻组件截图因页面高度变化产生 1 px 级位移。
-- 未改动公开 props、CSS 钩子、语义令牌、密度高度或键盘交互；`@xui/react` 只需 patch changeset。
+- 未改动公开 props、CSS 钩子、语义令牌、密度高度或键盘交互；`@xunserver/xui` 只需 patch changeset。
 
 ## 评审问题修复（#68–#71）
 

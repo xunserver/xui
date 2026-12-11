@@ -2,8 +2,8 @@
 name: EmptyState
 slug: empty-state
 category: feedback
-package: "@xui/react"
-importPath: "@xui/react/empty-state"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/empty-state"
 stability: stable
 since: 1.0.0-rc.0
 summary: Empty result composition with title, description, and actions.
@@ -70,7 +70,7 @@ EmptyState replaces an empty table or list with an explanation and next action.
 ## Usage
 
 ```tsx
-import { EmptyState } from '@xui/react'
+import { EmptyState } from '@xunserver/xui'
 
 <EmptyState.Root>
   <EmptyState.Title>No positions</EmptyState.Title>
@@ -78,7 +78,7 @@ import { EmptyState } from '@xui/react'
 </EmptyState.Root>
 ```
 
-Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/empty-state`. Only components that own browser state need a client boundary.
+Server-safe: import the namespace from `@xunserver/xui` or the part from `@xunserver/xui/empty-state`. Only components that own browser state need a client boundary.
 
 ## Props
 

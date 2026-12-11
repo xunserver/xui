@@ -3,8 +3,8 @@ name: Toolbar
 nameZh: 工具栏
 slug: toolbar
 category: desktop
-package: "@xui/react"
-importPath: "@xui/react/toolbar"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/toolbar"
 stability: stable
 since: 1.0.0-rc.0
 summary: 用于桌面操作组的漫游焦点工具栏。
@@ -77,14 +77,14 @@ Toolbar 把桌面操作组织成工具栏，使用漫游焦点：方向键在操
 需要集中放置格式化、视图或编辑命令时使用；只需要贴合排列时用 ButtonGroup。
 
 ```tsx
-import { Toolbar } from '@xui/react'
+import { Toolbar } from '@xunserver/xui'
 
 <Toolbar.Root aria-label="Editor toolbar">
   <Toolbar.Item>Bold</Toolbar.Item>
 </Toolbar.Root>
 ```
 
-服务端安全（Server-safe）： 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/toolbar` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+服务端安全（Server-safe）： 可以从 `@xunserver/xui` 导入命名空间，或从 `@xunserver/xui/toolbar` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
 ## 属性
 ### `Toolbar.Root`
@@ -178,7 +178,7 @@ import { Toolbar } from '@xui/react'
 已发布源码：[`docs/examples/toolbar/basic.tsx`](../examples/toolbar/basic.tsx)。
 
 ```tsx
-import { Toolbar } from '@xui/react'
+import { Toolbar } from '@xunserver/xui'
 
 export default function ToolbarBasic() {
   return (
@@ -201,7 +201,7 @@ export default function ToolbarBasic() {
 已发布源码：[`docs/examples/toolbar/states.tsx`](../examples/toolbar/states.tsx)。
 
 ```tsx
-import { Toolbar } from '@xui/react'
+import { Toolbar } from '@xunserver/xui'
 
 export default function ToolbarStates() {
   return (

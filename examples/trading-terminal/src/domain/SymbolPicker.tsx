@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Combobox } from '@xui/react'
+import { Combobox } from '@xunserver/xui'
 import { useQuote } from '../store/use-market-data.js'
 
 const INSTRUMENTS = ['AAPL', 'MSFT', 'NVDA', 'AMZN', 'GOOGL', 'TSLA', 'META', 'AMD'] as const

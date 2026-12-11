@@ -7,7 +7,7 @@ export default defineConfig({
   },
   resolve: {
     alias: {
-      '@xui/docs-examples': fileURLToPath(new URL('./docs/components/examples', import.meta.url)),
+      '@xunserver/xui-docs-examples': fileURLToPath(new URL('./docs/components/examples', import.meta.url)),
     },
   },
   test: {

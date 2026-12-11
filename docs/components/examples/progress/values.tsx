@@ -1,4 +1,4 @@
-import { Progress } from '@xui/react'
+import { Progress } from '@xunserver/xui'
 
 const values = [0, 25, 60, 100]
 

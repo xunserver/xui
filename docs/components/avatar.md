@@ -3,8 +3,8 @@ name: Avatar
 nameZh: 头像
 slug: avatar
 category: display
-package: "@xui/react"
-importPath: "@xui/react/avatar"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/avatar"
 stability: stable
 since: 1.0.0-rc.0
 summary: 用户头像，支持首字母回退、三种尺寸和两种形状。
@@ -72,12 +72,12 @@ Avatar 展示用户或实体身份。图片缺失或加载失败时可以回退�
 在列表、评论或账户区域展示身份；需要点击时把 Avatar 放进按钮或链接。
 
 ```tsx
-import { Avatar } from '@xui/react'
+import { Avatar } from '@xunserver/xui'
 
 <Avatar name="Ada Lovelace" />
 ```
 
-Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/avatar` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+Server-safe: 可以从 `@xunserver/xui` 导入命名空间，或从 `@xunserver/xui/avatar` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
 ## Props
 

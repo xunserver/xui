@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { createElement } from 'react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Field } from '../../packages/react/src/field/index.ts'
-import { Switch } from '../../packages/react/src/switch/switch.tsx'
+import { Field } from '../../packages/xui/src/field/index.ts'
+import { Switch } from '../../packages/xui/src/switch/switch.tsx'
 import { click, render } from './test-helpers.tsx'
 
 afterEach(() => {

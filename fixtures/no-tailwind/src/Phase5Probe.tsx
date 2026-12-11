@@ -17,7 +17,7 @@ import {
   Select,
   Tabs,
   Tooltip,
-} from '@xui/react'
+} from '@xunserver/xui'
 
 interface ProbeQuery {
   enabled: boolean

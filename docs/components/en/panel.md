@@ -2,8 +2,8 @@
 name: Panel
 slug: panel
 category: desktop
-package: "@xui/react"
-importPath: "@xui/react/panel"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/panel"
 stability: stable
 since: 1.0.0-rc.0
 summary: Dense surface with an optional header and a scrolling body.
@@ -64,7 +64,7 @@ Panel is a desktop surface with a header and a body that owns scrolling.
 ## Usage
 
 ```tsx
-import { Panel } from '@xui/react'
+import { Panel } from '@xunserver/xui'
 
 <Panel.Root>
   <Panel.Header>Positions</Panel.Header>
@@ -72,7 +72,7 @@ import { Panel } from '@xui/react'
 </Panel.Root>
 ```
 
-Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/panel`. Only components that own browser state need a client boundary.
+Server-safe: import the namespace from `@xunserver/xui` or the part from `@xunserver/xui/panel`. Only components that own browser state need a client boundary.
 
 ## Props
 

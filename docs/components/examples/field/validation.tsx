@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import { Button, Field, Input } from '@xui/react'
+import { Button, Field, Input } from '@xunserver/xui'
 
 export default function FieldValidation() {
   const [email, setEmail] = useState('not-an-email')

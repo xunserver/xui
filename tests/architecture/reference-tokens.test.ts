@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { parseCustomProperties, readCss, themeTokens } from './css-tokens.ts'
 
-const tokens = parseCustomProperties(readCss('packages/theme/src/tokens.css'))
+const tokens = parseCustomProperties(readCss('packages/xui/src/theme/tokens.css'))
 
 describe('reference and shared tokens', () => {
   it('ships the reference palette, spacing, radius, and type scales', () => {
@@ -52,9 +52,9 @@ describe('reference and shared tokens', () => {
   })
 
   it('ships four control heights for compact, default, and comfortable densities', () => {
-    const compact = themeTokens('packages/theme/src/tokens.css', "[data-xui-density='compact']")
-    const standard = themeTokens('packages/theme/src/tokens.css', "[data-xui-density='default']")
-    const comfortable = themeTokens('packages/theme/src/tokens.css', "[data-xui-density='comfortable']")
+    const compact = themeTokens('packages/xui/src/theme/tokens.css', "[data-xui-density='compact']")
+    const standard = themeTokens('packages/xui/src/theme/tokens.css', "[data-xui-density='default']")
+    const comfortable = themeTokens('packages/xui/src/theme/tokens.css', "[data-xui-density='comfortable']")
 
     for (const map of [compact, standard, comfortable]) {
       for (const size of ['xs', 'sm', 'md', 'lg']) {
@@ -68,7 +68,7 @@ describe('reference and shared tokens', () => {
   })
 
   it('uses compact as the no-attribute density default', () => {
-    const css = readCss('packages/theme/src/tokens.css')
+    const css = readCss('packages/xui/src/theme/tokens.css')
     expect(css).toContain(':where(:root:not([data-xui-density]))')
   })
 })

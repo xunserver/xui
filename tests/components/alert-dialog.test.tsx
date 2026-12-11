@@ -14,8 +14,8 @@ import {
   AlertDialogRoot,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from '../../packages/react/src/alert-dialog/index.ts'
-import { Button } from '../../packages/react/src/button/index.ts'
+} from '../../packages/xui/src/alert-dialog/index.ts'
+import { Button } from '../../packages/xui/src/button/index.ts'
 
 ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 

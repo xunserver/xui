@@ -3,14 +3,14 @@ import { act, createElement } from 'react'
 import { createRoot } from 'react-dom/client'
 import { describe, expect, it, vi } from 'vitest'
 
-vi.mock('../../packages/data-grid/src/model/sorting.js', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('../../packages/data-grid/src/model/sorting.js')>()
+vi.mock('../../packages/xui/src/data-grid/model/sorting.js', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../../packages/xui/src/data-grid/model/sorting.js')>()
   return { ...actual, sortRows: vi.fn(actual.sortRows) }
 })
 
-import { DataGrid } from '../../packages/data-grid/src/data-grid.tsx'
-import { sortRows } from '../../packages/data-grid/src/model/sorting.js'
-import type { DataGridColumn, DataGridHandle } from '../../packages/data-grid/src/types.ts'
+import { DataGrid } from '../../packages/xui/src/data-grid/data-grid.tsx'
+import { sortRows } from '../../packages/xui/src/data-grid/model/sorting.js'
+import type { DataGridColumn, DataGridHandle } from '../../packages/xui/src/data-grid/types.ts'
 
 ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 

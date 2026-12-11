@@ -3,8 +3,8 @@ name: Drawer
 nameZh: 抽屉
 slug: drawer
 category: overlay
-package: "@xui/react"
-importPath: "@xui/react/drawer"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/drawer"
 stability: stable
 since: 1.0.0-rc.0
 summary: 从任意边缘滑入的贴边模态面板。
@@ -107,7 +107,7 @@ Drawer 是锚定在屏幕边缘的模态面板。它适合筛选、详情或表�
 从右侧打开抽屉，保留页面上下文。
 
 ```tsx
-import { Drawer } from '@xui/react'
+import { Drawer } from '@xunserver/xui'
 
 <Drawer.Root>
   <Drawer.Trigger>Filters</Drawer.Trigger>
@@ -115,7 +115,7 @@ import { Drawer } from '@xui/react'
 </Drawer.Root>
 ```
 
-Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/drawer` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+Server-safe: 可以从 `@xunserver/xui` 导入命名空间，或从 `@xunserver/xui/drawer` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
 ## Props
 

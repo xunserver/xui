@@ -3,8 +3,8 @@ name: IconButton
 nameZh: 图标按钮
 slug: icon-button
 category: actions
-package: "@xui/react"
-importPath: "@xui/react/icon-button"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/icon-button"
 stability: stable
 since: 1.0.0-rc.0
 summary: 方形操作控件，必须提供可访问名称。
@@ -74,12 +74,12 @@ IconButton 是只放一个图标的紧凑按钮。必需的 `label` 属性为它
 图标按钮必须提供 `label`。下面是最小用法：
 
 ```tsx
-import { IconButton } from '@xui/react'
+import { IconButton } from '@xunserver/xui'
 
 <IconButton label="Close panel">×</IconButton>
 ```
 
-服务端安全（Server-safe）： 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/icon-button` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+服务端安全（Server-safe）： 可以从 `@xunserver/xui` 导入命名空间，或从 `@xunserver/xui/icon-button` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
 ## 属性
 ### `IconButton`
@@ -136,7 +136,7 @@ import { IconButton } from '@xui/react'
 已发布源码：[`docs/examples/icon-button/basic.tsx`](../examples/icon-button/basic.tsx)。
 
 ```tsx
-import { IconButton } from '@xui/react'
+import { IconButton } from '@xunserver/xui'
 
 export default function IconButtonBasic() {
   return (
@@ -154,7 +154,7 @@ export default function IconButtonBasic() {
 已发布源码：[`docs/examples/icon-button/states.tsx`](../examples/icon-button/states.tsx)。
 
 ```tsx
-import { IconButton } from '@xui/react'
+import { IconButton } from '@xunserver/xui'
 
 export default function IconButtonStates() {
   return (

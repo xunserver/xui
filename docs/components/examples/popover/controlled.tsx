@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Popover } from '@xui/react'
+import { Popover } from '@xunserver/xui'
 
 export default function PopoverControlled() {
   const [open, setOpen] = useState(false)

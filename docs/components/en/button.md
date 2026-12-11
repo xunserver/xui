@@ -2,8 +2,8 @@
 name: Button
 slug: button
 category: actions
-package: "@xui/react"
-importPath: "@xui/react/button"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/button"
 stability: stable
 since: 1.0.0-rc.0
 summary: Primary action control with five variants and four sizes.
@@ -74,12 +74,12 @@ Button is the standard action control. It renders a native button unless you com
 ## Usage
 
 ```tsx
-import { Button } from '@xui/react'
+import { Button } from '@xunserver/xui'
 
 <Button variant="primary">Save changes</Button>
 ```
 
-Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/button`. Only components that own browser state need a client boundary.
+Server-safe: import the namespace from `@xunserver/xui` or the part from `@xunserver/xui/button`. Only components that own browser state need a client boundary.
 
 ## Props
 

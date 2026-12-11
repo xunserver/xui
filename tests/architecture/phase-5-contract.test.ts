@@ -76,13 +76,13 @@ function firstLine(relative: string): string | undefined {
 }
 
 function publicFiles(directory: string): string[] {
-  const root = path.join(repoRoot(), 'packages/react/src', directory)
+  const root = path.join(repoRoot(), 'packages/xui/src', directory)
   return readdirSync(root).filter((name) => /\.(ts|tsx)$/.test(name))
 }
 
 describe('Phase 5 public contract', () => {
   it('keeps the Phase 5 subpaths as later phases expand the map', () => {
-    const pkg = readRepoJson<{ exports: Record<string, unknown> }>('packages/react/package.json')
+    const pkg = readRepoJson<{ exports: Record<string, unknown> }>('packages/xui/package.json')
     expect(Object.keys(pkg.exports)).toEqual(
       expect.arrayContaining([
         '.',
@@ -99,10 +99,10 @@ describe('Phase 5 public contract', () => {
       const files = publicFiles(directory)
       const part = `${directory}/${directory}.tsx`
       expect(files, directory).toContain(`${directory}.tsx`)
-      expect(firstLine(`packages/react/src/${part}`), part).toBe("'use client'")
+      expect(firstLine(`packages/xui/src/${part}`), part).toBe("'use client'")
       expect(files, directory).toContain('index.ts')
       expect(
-        firstLine(`packages/react/src/${directory}/index.ts`),
+        firstLine(`packages/xui/src/${directory}/index.ts`),
         directory,
       ).not.toBe("'use client'")
     }
@@ -121,11 +121,11 @@ describe('Phase 5 public contract', () => {
     ]
     for (const [name, directory] of namespaces) {
       expect(
-        readRepoText(`packages/react/src/${directory}/index.ts`),
+        readRepoText(`packages/xui/src/${directory}/index.ts`),
         directory,
       ).toContain(`export const ${name} = {`)
       expect(
-        readRepoText(`packages/react/src/${directory}/${directory}.tsx`),
+        readRepoText(`packages/xui/src/${directory}/${directory}.tsx`),
         directory,
       ).not.toContain(`export const ${name} = {`)
     }
@@ -134,7 +134,7 @@ describe('Phase 5 public contract', () => {
   it('keeps engine imports and low-level overlay primitives out of public modules', () => {
     for (const directory of phase5Directories) {
       for (const file of publicFiles(directory)) {
-        const source = readRepoText(`packages/react/src/${directory}/${file}`)
+        const source = readRepoText(`packages/xui/src/${directory}/${file}`)
         for (const forbidden of [
           '@radix-ui',
           'react-remove-scroll',
@@ -156,7 +156,7 @@ describe('Phase 5 public contract', () => {
   it('does not expose composition aliases, engine props, routing, or workspace APIs', () => {
     for (const directory of phase5Directories) {
       for (const file of publicFiles(directory)) {
-        const source = readRepoText(`packages/react/src/${directory}/${file}`)
+        const source = readRepoText(`packages/xui/src/${directory}/${file}`)
         for (const forbidden of [
           'asChild',
           'forceMount',
@@ -178,7 +178,7 @@ describe('Phase 5 public contract', () => {
     const offenders: string[] = []
     for (const directory of phase5Directories) {
       for (const file of publicFiles(directory)) {
-        const relative = `packages/react/src/${directory}/${file}`
+        const relative = `packages/xui/src/${directory}/${file}`
         const source = readRepoText(relative)
         for (const identifier of enginePrivateIdentifiers) {
           if (new RegExp(`^\\s*${identifier}\\??\\s*:`, 'm').test(source)) {
@@ -191,7 +191,7 @@ describe('Phase 5 public contract', () => {
   })
 
   it('keeps Tabs string-identified with no index props', () => {
-    const source = readRepoText('packages/react/src/tabs/tabs.tsx')
+    const source = readRepoText('packages/xui/src/tabs/tabs.tsx')
     for (const forbidden of ['index?', 'activeIndex', 'selectedIndex', 'tabIndex?']) {
       expect(source).not.toContain(forbidden)
     }
@@ -199,31 +199,31 @@ describe('Phase 5 public contract', () => {
   })
 
   it('keeps Tooltip non-interactive and Menu separate from Select', () => {
-    const tooltip = readRepoText('packages/react/src/tooltip/tooltip.tsx')
+    const tooltip = readRepoText('packages/xui/src/tooltip/tooltip.tsx')
     expect(tooltip).not.toContain('interactive?')
-    const root = readRepoText('packages/react/src/dropdown-menu/dropdown-menu.tsx')
+    const root = readRepoText('packages/xui/src/dropdown-menu/dropdown-menu.tsx')
     expect(root).not.toContain('DropdownMenuRootProps {\n  value')
-    const readme = readRepoText('packages/react/README.md')
+    const readme = readRepoText('packages/xui/README.md')
     expect(readme).toMatch(/Tooltip content is \*\*non-interactive\*\*/)
     expect(readme).toMatch(/menu is \*\*not a select\*\*/i)
   })
 
   it('documents the Tabs, Accordion, Drawer, and AlertDialog boundaries', () => {
-    const readme = readRepoText('packages/react/README.md')
+    const readme = readRepoText('packages/xui/README.md')
     expect(readme).toMatch(/do \*\*not\*\* implicitly select/i)
     expect(readme).toMatch(/mounted and hidden/i)
     expect(readme).toMatch(/string\s*`value`/i)
     expect(readme).toMatch(/not\*\* a Sidebar, a\s+DockPanel, or a persistent Inspector/i)
     expect(readme).toMatch(/Outside pointer-down does not dismiss/i)
-    const alertDialog = readRepoText('packages/react/src/alert-dialog/index.ts')
+    const alertDialog = readRepoText('packages/xui/src/alert-dialog/index.ts')
     expect(alertDialog).not.toContain('Close:')
-    const alertDialogPart = readRepoText('packages/react/src/alert-dialog/alert-dialog.tsx')
+    const alertDialogPart = readRepoText('packages/xui/src/alert-dialog/alert-dialog.tsx')
     expect(alertDialogPart).not.toContain('onPointerDownOutside')
   })
 
   it('ships the documented classes, data attributes, and local variables without engine tokens', () => {
-    const css = readRepoText('packages/react/src/styles.css')
-    const readme = readRepoText('packages/react/README.md')
+    const css = readRepoText('packages/xui/src/styles.css')
+    const readme = readRepoText('packages/xui/README.md')
     for (const marker of [
       '.xui-tooltip-content',
       '.xui-menu-content',
@@ -270,7 +270,7 @@ describe('Phase 5 public contract', () => {
 describe('Phase 5 source tree', () => {
   it('keeps every Phase 5 directory present with a part module and an index', () => {
     for (const directory of phase5Directories) {
-      const root = path.join(repoRoot(), 'packages/react/src', directory)
+      const root = path.join(repoRoot(), 'packages/xui/src', directory)
       expect(statSync(root).isDirectory(), directory).toBe(true)
       const names = readdirSync(root)
       expect(names, directory).toContain(`${directory}.tsx`)

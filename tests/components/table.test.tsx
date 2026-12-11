@@ -12,7 +12,7 @@ import {
   TableHeader,
   TableRoot,
   TableRow,
-} from '../../packages/react/src/table/index.ts'
+} from '../../packages/xui/src/table/index.ts'
 
 ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 

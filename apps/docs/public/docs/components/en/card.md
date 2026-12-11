@@ -2,8 +2,8 @@
 name: Card
 slug: card
 category: display
-package: "@xui/react"
-importPath: "@xui/react/card"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/card"
 stability: stable
 since: 1.0.0-rc.0
 summary: Surface composition with header, title, description, content, and footer.
@@ -76,7 +76,7 @@ Card groups related content on a raised surface. Headings and structure come fro
 ## Usage
 
 ```tsx
-import { Card } from '@xui/react'
+import { Card } from '@xunserver/xui'
 
 <Card.Root>
   <Card.Header><Card.Title>Account</Card.Title></Card.Header>
@@ -84,7 +84,7 @@ import { Card } from '@xui/react'
 </Card.Root>
 ```
 
-Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/card`. Only components that own browser state need a client boundary.
+Server-safe: import the namespace from `@xunserver/xui` or the part from `@xunserver/xui/card`. Only components that own browser state need a client boundary.
 
 ## Props
 
@@ -227,7 +227,7 @@ Organize related content with a header, body, and footer.
 Published source: [`docs/examples/card/basic.tsx`](../examples/card/basic.tsx).
 
 ```tsx
-import { Badge, Card } from '@xui/react'
+import { Badge, Card } from '@xunserver/xui'
 
 export default function CardBasic() {
   return (

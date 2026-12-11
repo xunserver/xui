@@ -12,8 +12,8 @@ test('server page renders XUI markup without a page-level use client directive',
 
   const pageSource = readFileSync(path.join(repoRoot, 'fixtures/next-rsc/app/page.tsx'), 'utf8')
   expect(pageSource.trimStart().startsWith("'use client'")).toBe(false)
-  expect(pageSource).toContain("from '@xui/react/table'")
-  expect(pageSource).toContain("from '@xui/react/card'")
+  expect(pageSource).toContain("from '@xunserver/xui/table'")
+  expect(pageSource).toContain("from '@xunserver/xui/card'")
 
   const response = await page.request.get('/')
   const html = await response.text()

@@ -2,8 +2,8 @@
 name: Skeleton
 slug: skeleton
 category: feedback
-package: "@xui/react"
-importPath: "@xui/react/skeleton"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/skeleton"
 stability: stable
 since: 1.0.0-rc.0
 summary: Placeholder shape for content that is still loading.
@@ -61,12 +61,12 @@ Skeleton reserves space while content loads. It is always hidden from assistive 
 ## Usage
 
 ```tsx
-import { Skeleton } from '@xui/react'
+import { Skeleton } from '@xunserver/xui'
 
 <Skeleton shape="rect" />
 ```
 
-Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/skeleton`. Only components that own browser state need a client boundary.
+Server-safe: import the namespace from `@xunserver/xui` or the part from `@xunserver/xui/skeleton`. Only components that own browser state need a client boundary.
 
 ## Props
 

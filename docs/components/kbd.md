@@ -3,8 +3,8 @@ name: Kbd
 nameZh: 键盘按键
 slug: kbd
 category: display
-package: "@xui/react"
-importPath: "@xui/react/kbd"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/kbd"
 stability: stable
 since: 1.0.0-rc.0
 summary: 使用等宽字体呈现的键盘按键标签。
@@ -59,12 +59,12 @@ Kbd 用等宽样式展示键盘按键或组合键，是说明文本，不监听�
 在文档或提示中展示按键时使用；可点击操作仍用 Button。
 
 ```tsx
-import { Kbd } from '@xui/react'
+import { Kbd } from '@xunserver/xui'
 
 <Kbd>Ctrl</Kbd> + <Kbd>K</Kbd>
 ```
 
-Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/kbd` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+Server-safe: 可以从 `@xunserver/xui` 导入命名空间，或从 `@xunserver/xui/kbd` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
 ## Props
 

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Button } from '@xui/react'
+import { Button } from '@xunserver/xui'
 import { ui } from '../i18n'
 import type { Lang } from '../router'
 

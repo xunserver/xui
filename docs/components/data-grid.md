@@ -3,8 +3,8 @@ name: DataGrid
 nameZh: 数据网格
 slug: data-grid
 category: data-grid
-package: "@xui/data-grid"
-importPath: "@xui/data-grid"
+package: "@xunserver/xui/data-grid"
+importPath: "@xunserver/xui/data-grid"
 stability: beta
 since: 0.1.0
 summary: 带稳定行标识、受控状态和应用自管实时数据的虚拟化数据网格。
@@ -132,7 +132,7 @@ propsZh:
 
 ## Overview
 
-DataGrid 是独立的 beta 包，面向大型、需要虚拟化的数据集。它不是增强版 Table，也不在 `@xui/react` 中。它拥有自己的滚动视口，要求通过 `getRowId` 提供稳定行标识，并在 0.x 中使用固定行高。
+DataGrid 是独立的 beta 包，面向大型、需要虚拟化的数据集。它不是增强版 Table，也不在 `@xunserver/xui` 中。它拥有自己的滚动视口，要求通过 `getRowId` 提供稳定行标识，并在 0.x 中使用固定行高。
 
 公开契约包括：
 
@@ -147,7 +147,7 @@ DataGrid 是独立的 beta 包，面向大型、需要虚拟化的数据集。�
 最小用法需要提供 `rows`、`columns` 和 `getRowId`。
 
 ```tsx
-import { DataGrid, type DataGridColumn } from '@xui/data-grid'
+import { DataGrid, type DataGridColumn } from '@xunserver/xui/data-grid'
 
 interface Trade {
   id: string
@@ -170,7 +170,7 @@ const columns: DataGridColumn<Trade>[] = [
 />
 ```
 
-Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/data-grid` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+Server-safe: 可以从 `@xunserver/xui` 导入命名空间，或从 `@xunserver/xui/data-grid` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
 ## Props
 

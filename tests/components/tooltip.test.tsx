@@ -8,7 +8,7 @@ import {
   TooltipProvider,
   TooltipRoot,
   TooltipTrigger,
-} from '../../packages/react/src/tooltip/index.ts'
+} from '../../packages/xui/src/tooltip/index.ts'
 
 ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 

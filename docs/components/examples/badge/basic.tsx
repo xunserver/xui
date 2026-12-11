@@ -1,4 +1,4 @@
-import { Badge } from '@xui/react'
+import { Badge } from '@xunserver/xui'
 
 export default function BadgeBasic() {
   return (

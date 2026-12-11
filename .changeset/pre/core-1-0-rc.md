@@ -1,7 +1,5 @@
 ---
-"@xui/react": major
-"@xui/theme": major
-"@xui/tailwind": major
+"@xunserver/xui": major
 ---
 
 XUI Core 1.0 release candidate: freeze the component catalog, public props and

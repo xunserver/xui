@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { act, createElement } from 'react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Field } from '../../packages/react/src/field/index.ts'
-import { NativeSelect } from '../../packages/react/src/native-select/native-select.tsx'
+import { Field } from '../../packages/xui/src/field/index.ts'
+import { NativeSelect } from '../../packages/xui/src/native-select/native-select.tsx'
 import { render } from './test-helpers.tsx'
 
 afterEach(() => {

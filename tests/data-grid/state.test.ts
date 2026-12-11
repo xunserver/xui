@@ -5,7 +5,7 @@ import {
   normalizeState,
   resolveStateUpdate,
   reuseStateSlices,
-} from '../../packages/data-grid/src/model/state.ts'
+} from '../../packages/xui/src/data-grid/model/state.ts'
 
 describe('DataGrid state', () => {
   it('normalizes a partial state without mutating the input', () => {

@@ -2,8 +2,8 @@
 name: Alert
 slug: alert
 category: feedback
-package: "@xui/react"
-importPath: "@xui/react/alert"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/alert"
 stability: stable
 since: 1.0.0-rc.0
 summary: Inline status message with five tones and an optional action.
@@ -80,7 +80,7 @@ Alert keeps a status message in the page flow. Tones are neutral, info, success,
 ## Usage
 
 ```tsx
-import { Alert } from '@xui/react'
+import { Alert } from '@xunserver/xui'
 
 <Alert.Root tone="warning">
   <Alert.Title>Session expiring</Alert.Title>
@@ -88,7 +88,7 @@ import { Alert } from '@xui/react'
 </Alert.Root>
 ```
 
-Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/alert`. Only components that own browser state need a client boundary.
+Server-safe: import the namespace from `@xunserver/xui` or the part from `@xunserver/xui/alert`. Only components that own browser state need a client boundary.
 
 ## Props
 

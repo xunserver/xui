@@ -1,8 +1,8 @@
-@import '@xui/theme/tokens.css';
-@import '@xui/theme/trading-dark.css';
-@import '@xui/theme/trading-light.css';
-@import '@xui/react/styles.css';
-@import '@xui/data-grid/styles.css';
+@import '@xunserver/xui/theme/tokens.css';
+@import '@xunserver/xui/theme/trading-dark.css';
+@import '@xunserver/xui/theme/trading-light.css';
+@import '@xunserver/xui/styles.css';
+@import '@xunserver/xui/data-grid/styles.css';
 
 [data-xui-theme='company'] {
   --xui-background: #ffffff;

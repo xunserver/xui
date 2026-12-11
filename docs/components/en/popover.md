@@ -2,8 +2,8 @@
 name: Popover
 slug: popover
 category: overlay
-package: "@xui/react"
-importPath: "@xui/react/popover"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/popover"
 stability: stable
 since: 1.0.0-rc.0
 summary: Non-modal floating surface anchored to a trigger.
@@ -79,7 +79,7 @@ Popover anchors an interactive floating panel to a trigger. Use Tooltip for non-
 ## Usage
 
 ```tsx
-import { Popover } from '@xui/react'
+import { Popover } from '@xunserver/xui'
 
 <Popover.Root>
   <Popover.Trigger>Details</Popover.Trigger>
@@ -87,7 +87,7 @@ import { Popover } from '@xui/react'
 </Popover.Root>
 ```
 
-Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/popover`. Only components that own browser state need a client boundary.
+Server-safe: import the namespace from `@xunserver/xui` or the part from `@xunserver/xui/popover`. Only components that own browser state need a client boundary.
 
 ## Props
 

@@ -2,8 +2,8 @@
 name: Button
 slug: button
 category: actions
-package: "@xui/react"
-importPath: "@xui/react/button"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/button"
 stability: stable
 since: 1.0.0-rc.0
 summary: Primary action control with five variants and four sizes.
@@ -74,12 +74,12 @@ Button is the standard action control. It renders a native button unless you com
 ## Usage
 
 ```tsx
-import { Button } from '@xui/react'
+import { Button } from '@xunserver/xui'
 
 <Button variant="primary">Save changes</Button>
 ```
 
-Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/button`. Only components that own browser state need a client boundary.
+Server-safe: import the namespace from `@xunserver/xui` or the part from `@xunserver/xui/button`. Only components that own browser state need a client boundary.
 
 ## Props
 
@@ -140,7 +140,7 @@ The smallest action control, using the default secondary variant.
 Published source: [`docs/examples/button/basic.tsx`](../examples/button/basic.tsx).
 
 ```tsx
-import { Button } from '@xui/react'
+import { Button } from '@xunserver/xui'
 
 export default function ButtonBasic() {
   return (
@@ -158,7 +158,7 @@ Use variants to express hierarchy; reserve primary for the most important action
 Published source: [`docs/examples/button/variants.tsx`](../examples/button/variants.tsx).
 
 ```tsx
-import { Button } from '@xui/react'
+import { Button } from '@xunserver/xui'
 
 export default function ButtonVariants() {
   return (
@@ -188,7 +188,7 @@ Disabled and loading states; loading keeps the width and blocks repeat submissio
 Published source: [`docs/examples/button/states.tsx`](../examples/button/states.tsx).
 
 ```tsx
-import { Button } from '@xui/react'
+import { Button } from '@xunserver/xui'
 
 export default function ButtonStates() {
   return (

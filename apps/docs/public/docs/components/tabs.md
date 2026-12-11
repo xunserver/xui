@@ -3,8 +3,8 @@ name: Tabs
 nameZh: 标签页
 slug: tabs
 category: navigation
-package: "@xui/react"
-importPath: "@xui/react/tabs"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/tabs"
 stability: stable
 since: 1.0.0-rc.0
 summary: 使用字符串标识和手动或自动激活的标签列表与面板。
@@ -85,7 +85,7 @@ Tabs 通过字符串值在多个面板之间切换。没有提供 `value` 或 `d
 用字符串值把标签与面板关联。需要手动激活时使用 `activationMode="manual"`。
 
 ```tsx
-import { Tabs } from '@xui/react'
+import { Tabs } from '@xunserver/xui'
 
 <Tabs.Root defaultValue="overview">
   <Tabs.List><Tabs.Trigger value="overview">Overview</Tabs.Trigger></Tabs.List>
@@ -93,7 +93,7 @@ import { Tabs } from '@xui/react'
 </Tabs.Root>
 ```
 
-服务端安全（Server-safe）： 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/tabs` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+服务端安全（Server-safe）： 可以从 `@xunserver/xui` 导入命名空间，或从 `@xunserver/xui/tabs` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
 ## 属性
 ### `Tabs.Root`
@@ -181,7 +181,7 @@ _None._
 已发布源码：[`docs/examples/tabs/basic.tsx`](../examples/tabs/basic.tsx)。
 
 ```tsx
-import { Tabs } from '@xui/react'
+import { Tabs } from '@xunserver/xui'
 
 export default function TabsBasic() {
   return (
@@ -206,7 +206,7 @@ export default function TabsBasic() {
 已发布源码：[`docs/examples/tabs/manual.tsx`](../examples/tabs/manual.tsx)。
 
 ```tsx
-import { Tabs } from '@xui/react'
+import { Tabs } from '@xunserver/xui'
 
 export default function TabsManual() {
   return (

@@ -13,30 +13,30 @@ type ThemePackage = {
   files: string[]
 }
 
-describe('@xui/theme', () => {
-  it('is a public CSS package with explicit theme exports', () => {
-    const pkg = readRepoJson<ThemePackage>('packages/theme/package.json')
-    expect(pkg.name).toBe('@xui/theme')
+describe('@xunserver/xui theme subpaths', () => {
+  it('exposes explicit theme CSS subpaths from the single package', () => {
+    const pkg = readRepoJson<ThemePackage>('packages/xui/package.json')
+    expect(pkg.name).toBe('@xunserver/xui')
     expect(pkg.version).toBe('1.0.0-rc.0')
     expect(pkg.private).not.toBe(true)
     expect(pkg.type).toBe('module')
     expect(pkg.sideEffects).toEqual(['**/*.css'])
-    expect(pkg.exports['./tokens.css']).toBe('./src/tokens.css')
-    expect(pkg.exports['./trading-dark.css']).toBe('./src/trading-dark.css')
-    expect(pkg.exports['./trading-light.css']).toBe('./src/trading-light.css')
-    expect(pkg.exports['.']).toBeUndefined()
-    expect(pkg.files).toEqual(expect.arrayContaining(['src', 'README.md']))
+    expect(pkg.exports['./theme/tokens.css']).toBe('./dist/theme/tokens.css')
+    expect(pkg.exports['./theme/trading-dark.css']).toBe('./dist/theme/trading-dark.css')
+    expect(pkg.exports['./theme/trading-light.css']).toBe('./dist/theme/trading-light.css')
+    expect(pkg.exports['./theme.css']).toBe('./dist/theme.css')
+    expect(pkg.files).toEqual(expect.arrayContaining(['dist', 'README.md']))
   })
 
   it('resolves CSS subpaths from the package name', () => {
     const require = createRequire(import.meta.url)
-    const themeRoot = path.dirname(
-      require.resolve('@xui/theme/package.json', {
+    const packageRoot = path.dirname(
+      require.resolve('@xunserver/xui/package.json', {
         paths: [path.join(repoRoot(), 'fixtures/vite-react')],
       }),
     )
-    expect(readRepoText(path.relative(repoRoot(), path.join(themeRoot, 'src/trading-dark.css')))).toContain('trading-dark')
-    expect(readRepoText(path.relative(repoRoot(), path.join(themeRoot, 'src/trading-light.css')))).toContain('trading-light')
-    expect(readRepoText(path.relative(repoRoot(), path.join(themeRoot, 'src/tokens.css')))).toContain('Reference')
+    expect(readRepoText(path.relative(repoRoot(), path.join(packageRoot, 'src/theme/trading-dark.css')))).toContain('trading-dark')
+    expect(readRepoText(path.relative(repoRoot(), path.join(packageRoot, 'src/theme/trading-light.css')))).toContain('trading-light')
+    expect(readRepoText(path.relative(repoRoot(), path.join(packageRoot, 'src/theme/tokens.css')))).toContain('Reference')
   })
 })

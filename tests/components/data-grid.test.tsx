@@ -3,7 +3,7 @@ import { act, createElement, type ReactElement } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { DataGrid } from '../../packages/data-grid/src/data-grid.tsx'
+import { DataGrid } from '../../packages/xui/src/data-grid/data-grid.tsx'
 import type {
   DataGridCellKey,
   DataGridColumn,
@@ -11,7 +11,7 @@ import type {
   DataGridProps,
   DataGridRealtimeStore,
   DataGridState,
-} from '../../packages/data-grid/src/types.ts'
+} from '../../packages/xui/src/data-grid/types.ts'
 
 ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 

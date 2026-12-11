@@ -21,7 +21,7 @@
     "types": ["vite/client", "node"],
     "baseUrl": ".",
     "paths": {
-      "@xui/docs-examples/*": ["../../docs/components/examples/*"]
+      "@xunserver/xui-docs-examples/*": ["../../docs/components/examples/*"]
     }
   },
   "include": [

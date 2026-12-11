@@ -19,7 +19,7 @@ import {
   Textarea,
   Toggle,
   ToggleGroup,
-} from '@xui/react'
+} from '@xunserver/xui'
 
 const instruments = [
   { value: 'aapl', label: 'Apple' },

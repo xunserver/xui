@@ -2,8 +2,8 @@
 name: NativeSelect
 slug: native-select
 category: forms
-package: "@xui/react"
-importPath: "@xui/react/native-select"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/native-select"
 stability: stable
 since: 1.0.0-rc.0
 summary: Native select element with the XUI control surface.
@@ -64,14 +64,14 @@ NativeSelect keeps the platform dropdown. Use Select when you need a styled list
 ## Usage
 
 ```tsx
-import { NativeSelect } from '@xui/react'
+import { NativeSelect } from '@xunserver/xui'
 
 <NativeSelect aria-label="Side" defaultValue="buy">
   <option value="buy">Buy</option>
 </NativeSelect>
 ```
 
-Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/native-select`. Only components that own browser state need a client boundary.
+Server-safe: import the namespace from `@xunserver/xui` or the part from `@xunserver/xui/native-select`. Only components that own browser state need a client boundary.
 
 ## Props
 
@@ -136,7 +136,7 @@ Use native select semantics to show a fixed set of options.
 Published source: [`docs/examples/native-select/basic.tsx`](../examples/native-select/basic.tsx).
 
 ```tsx
-import { NativeSelect } from '@xui/react'
+import { NativeSelect } from '@xunserver/xui'
 
 export default function NativeSelectBasic() {
   return (
@@ -157,7 +157,7 @@ Show disabled and invalid states.
 Published source: [`docs/examples/native-select/states.tsx`](../examples/native-select/states.tsx).
 
 ```tsx
-import { Field, NativeSelect } from '@xui/react'
+import { Field, NativeSelect } from '@xunserver/xui'
 
 export default function NativeSelectStates() {
   return (

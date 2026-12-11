@@ -2,7 +2,7 @@
 import { act, createElement, type ReactElement } from 'react'
 import { createRoot } from 'react-dom/client'
 import { afterEach, describe, expect, it } from 'vitest'
-import { Panel, PanelBody, PanelHeader, PanelRoot } from '../../packages/react/src/panel/index.ts'
+import { Panel, PanelBody, PanelHeader, PanelRoot } from '../../packages/xui/src/panel/index.ts'
 
 ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 

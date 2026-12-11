@@ -1,4 +1,4 @@
-import { Alert, Button } from '@xui/react'
+import { Alert, Button } from '@xunserver/xui'
 
 export default function AlertBasic() {
   return (

@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { createElement } from 'react'
 import { afterEach, describe, expect, it } from 'vitest'
-import { ButtonGroup } from '../../packages/react/src/button-group/button-group.tsx'
+import { ButtonGroup } from '../../packages/xui/src/button-group/button-group.tsx'
 import { render } from './test-helpers.tsx'
 
 afterEach(() => {

@@ -27,8 +27,8 @@ const semanticColors = [
   'focus-ring',
 ]
 
-describe('@xui/tailwind bridge', () => {
-  const css = readCss('packages/tailwind/src/index.css')
+describe('@xunserver/xui/tailwind bridge', () => {
+  const css = readCss('packages/xui/src/tailwind/index.css')
 
   it('uses a Tailwind v4 @theme inline block', () => {
     expect(css).toContain('@theme inline')
@@ -58,12 +58,12 @@ describe('@xui/tailwind bridge', () => {
     )
   })
 
-  it('keeps @xui/tailwind optional for @xui/react', () => {
-    const react = readRepoJson<Pkg>('packages/react/package.json')
-    expect(react.dependencies?.['@xui/tailwind']).toBeUndefined()
-    expect(react.peerDependencies?.['@xui/tailwind']).toBeUndefined()
+  it('keeps @xunserver/xui/tailwind optional for @xunserver/xui', () => {
+    const react = readRepoJson<Pkg>('packages/xui/package.json')
+    expect(react.dependencies?.['@xunserver/xui/tailwind']).toBeUndefined()
+    expect(react.peerDependencies?.['@xunserver/xui/tailwind']).toBeUndefined()
 
-    const tailwind = readRepoJson<Pkg>('packages/tailwind/package.json')
+    const tailwind = readRepoJson<Pkg>('packages/xui/package.json')
     expect(tailwind.peerDependencies?.tailwindcss).toBe('^4.0.0')
     expect(tailwind.peerDependenciesMeta?.tailwindcss?.optional).toBe(true)
   })

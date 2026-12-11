@@ -3,8 +3,8 @@ name: Drawer
 nameZh: 抽屉
 slug: drawer
 category: overlay
-package: "@xui/react"
-importPath: "@xui/react/drawer"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/drawer"
 stability: stable
 since: 1.0.0-rc.0
 summary: 从任意边缘滑入的贴边模态面板。
@@ -105,7 +105,7 @@ Drawer 是锚定在屏幕边缘的模态面板。它适合筛选、详情或表�
 从右侧打开抽屉，保留页面上下文。
 
 ```tsx
-import { Drawer } from '@xui/react'
+import { Drawer } from '@xunserver/xui'
 
 <Drawer.Root>
   <Drawer.Trigger>Filters</Drawer.Trigger>
@@ -113,7 +113,7 @@ import { Drawer } from '@xui/react'
 </Drawer.Root>
 ```
 
-服务端安全（Server-safe）： 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/drawer` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+服务端安全（Server-safe）： 可以从 `@xunserver/xui` 导入命名空间，或从 `@xunserver/xui/drawer` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
 ## 属性
 ### `Drawer.Root`
@@ -292,7 +292,7 @@ _None._
 已发布源码：[`docs/examples/drawer/basic.tsx`](../examples/drawer/basic.tsx)。
 
 ```tsx
-import { Drawer } from '@xui/react'
+import { Drawer } from '@xunserver/xui'
 
 export default function DrawerBasic() {
   return (
@@ -323,7 +323,7 @@ export default function DrawerBasic() {
 
 ```tsx
 import { useState } from 'react'
-import { Button, Combobox, Drawer, Field } from '@xui/react'
+import { Button, Combobox, Drawer, Field } from '@xunserver/xui'
 
 export default function DrawerFormCombobox() {
   const [symbol, setSymbol] = useState('AAPL')
@@ -374,7 +374,7 @@ export default function DrawerFormCombobox() {
 已发布源码：[`docs/examples/drawer/left.tsx`](../examples/drawer/left.tsx)。
 
 ```tsx
-import { Drawer } from '@xui/react'
+import { Drawer } from '@xunserver/xui'
 
 export default function DrawerLeft() {
   return (

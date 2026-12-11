@@ -3,7 +3,7 @@ import {
   claimEscape,
   registerEscapeLayer,
   unregisterEscapeLayer,
-} from '../../packages/react/src/internal/escape-stack.ts'
+} from '../../packages/xui/src/internal/escape-stack.ts'
 
 function escapeEvent() {
   return {

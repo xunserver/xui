@@ -7,6 +7,8 @@ import { fileURLToPath } from 'node:url'
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const artifacts = path.join(root, 'artifacts/release')
 const consumer = path.join(artifacts, 'consumer')
+const packageDirectory = path.join(root, 'packages/xui')
+const packageName = '@xunserver/xui'
 
 function run(command, args, options = {}) {
   execFileSync(command, args, {
@@ -20,45 +22,42 @@ function run(command, args, options = {}) {
 rmSync(artifacts, { recursive: true, force: true })
 mkdirSync(artifacts, { recursive: true })
 
-const pack = (directory) => {
-  const output = execFileSync('npm', ['pack', '--json', '--pack-destination', artifacts], {
-    cwd: path.join(root, directory),
-    encoding: 'utf8',
-  })
-  const parsed = JSON.parse(output)
-  const entry = Array.isArray(parsed) ? parsed[0] : Object.values(parsed)[0]
-  return path.join(artifacts, entry.filename)
+const packed = execFileSync(
+  'npm',
+  ['pack', '--json', '--pack-destination', artifacts],
+  { cwd: packageDirectory, encoding: 'utf8' },
+)
+const parsed = JSON.parse(packed)
+const entry = Array.isArray(parsed) ? parsed[0] : Object.values(parsed)[0]
+const tarball = path.join(artifacts, entry.filename)
+
+// One tarball, one manifest, no internal package dependencies.
+const listing = execFileSync('tar', ['-tzf', tarball], { encoding: 'utf8' })
+  .split('\n')
+  .filter(Boolean)
+const manifests = listing.filter((name) => name.endsWith('package.json'))
+if (manifests.length !== 1 || manifests[0] !== 'package/package.json') {
+  throw new Error(`expected exactly one package.json in the tarball, found: ${manifests.join(', ')}`)
 }
-
-const reactTarball = pack('packages/react')
-const themeTarball = pack('packages/theme')
-const tailwindTarball = pack('packages/tailwind')
-const packedGrid = pack('packages/data-grid')
-const gridTarball = path.join(artifacts, 'xui-data-grid-release.tgz')
-const extracted = path.join(artifacts, 'grid-extract')
-mkdirSync(extracted, { recursive: true })
-run('tar', ['-xzf', packedGrid, '-C', extracted])
-const gridPackage = JSON.parse(readFileSync(path.join(extracted, 'package/package.json'), 'utf8'))
-gridPackage.dependencies['@xui/react'] = reactPackageVersion()
-writeFileSync(path.join(extracted, 'package/package.json'), `${JSON.stringify(gridPackage, null, 2)}\n`)
-run('tar', ['-czf', gridTarball, '-C', extracted, 'package'])
-rmSync(packedGrid, { force: true })
-rmSync(extracted, { recursive: true, force: true })
-
-function reactPackageVersion() {
-  return JSON.parse(readFileSync(path.join(root, 'packages/react/package.json'), 'utf8')).version
+const packedManifest = JSON.parse(
+  execFileSync('tar', ['-xOf', tarball, 'package/package.json'], { encoding: 'utf8' }),
+)
+if (packedManifest.name !== packageName) {
+  throw new Error(`packed name is ${packedManifest.name}, expected ${packageName}`)
+}
+for (const [name, range] of Object.entries(packedManifest.dependencies ?? {})) {
+  if (name.startsWith('@xunserver/') || name.startsWith('@xui/') || String(range).startsWith('workspace:')) {
+    throw new Error(`packed manifest depends on an internal package: ${name}@${range}`)
+  }
+}
+const workspaceManifest = JSON.parse(readFileSync(path.join(packageDirectory, 'package.json'), 'utf8'))
+if (packedManifest.version !== workspaceManifest.version) {
+  throw new Error('packed version does not match the workspace manifest')
 }
 
 cpSync(path.join(root, 'fixtures/release-consumer'), consumer, { recursive: true })
 const packageJson = JSON.parse(readFileSync(path.join(consumer, 'package.json'), 'utf8'))
-for (const [name, tarball] of Object.entries({
-  '@xui/react': reactTarball,
-  '@xui/theme': themeTarball,
-  '@xui/tailwind': tailwindTarball,
-  '@xui/data-grid': gridTarball,
-})) {
-  packageJson.dependencies[name] = `file:${path.relative(consumer, tarball)}`
-}
+packageJson.dependencies[packageName] = `file:${path.relative(consumer, tarball)}`
 for (const name of ['react', 'react-dom']) {
   packageJson.dependencies[name] = `file:${path.join(root, 'node_modules', name)}`
 }
@@ -72,18 +71,18 @@ packageJson.devDependencies = {
 }
 writeFileSync(path.join(consumer, 'package.json'), `${JSON.stringify(packageJson, null, 2)}\n`)
 
-const reactPackage = JSON.parse(readFileSync(path.join(root, 'packages/react/package.json'), 'utf8'))
-const subpaths = Object.keys(reactPackage.exports)
-  .filter((key) => key.startsWith('./') && !key.endsWith('.css') && key !== './package.json')
+const exportsMap = packedManifest.exports
+const subpaths = Object.keys(exportsMap)
+  .filter((key) => key.startsWith('./') && typeof exportsMap[key] === 'object' && key !== './package.json')
   .map((key) => key.slice(2))
 const subpathImports = [
+  `import * as Root from '${packageName}'`,
   ...subpaths.map(
-    (subpath) => `import * as Subpath_${subpath.replaceAll('-', '_')} from '@xui/react/${subpath}'`,
+    (subpath) => `import * as Subpath_${subpath.replaceAll('-', '_')} from '${packageName}/${subpath}'`,
   ),
-  "import * as grid from '@xui/data-grid'",
   '',
+  'void Root',
   ...subpaths.map((subpath) => `void Subpath_${subpath.replaceAll('-', '_')}`),
-  'void grid;',
 ]
 writeFileSync(path.join(consumer, 'src/subpaths.ts'), `${subpathImports.join('\n')}\n`)
 
@@ -95,8 +94,8 @@ run(path.join(consumer, 'node_modules/.bin/vite'), ['build', '--config', path.jo
 run('node', [path.join(consumer, 'ssr.mjs')], { cwd: consumer })
 run(path.join(root, 'node_modules/.bin/playwright'), ['test', '--config', 'playwright.release.config.ts'])
 
-const installed = path.join(consumer, 'node_modules/@xui')
-function declarationClosure(entry) {
+const installed = path.join(consumer, 'node_modules', packageName)
+function declarationClosure(entryFile) {
   const seen = new Set()
   const text = []
   const visit = (file) => {
@@ -108,35 +107,21 @@ function declarationClosure(entry) {
       visit(path.resolve(path.dirname(file), match[1]).replace(/\.js$/, '.d.ts'))
     }
   }
-  visit(entry)
+  visit(entryFile)
   return { text: text.join('\n'), files: [...seen] }
 }
-function entries(packageDirectory) {
-  const pkg = JSON.parse(readFileSync(path.join(packageDirectory, 'package.json'), 'utf8'))
-  const files = [path.join(packageDirectory, 'dist/index.d.ts')]
-  for (const key of Object.keys(pkg.exports)) {
-    if (key === './package.json' || key.endsWith('.css')) continue
-    const name = key.replace(/^\.\//, '')
-    files.push(path.join(packageDirectory, 'dist', name, 'index.d.ts'))
-  }
-  return files
+const gridClosure = declarationClosure(path.join(installed, 'dist/data-grid/index.d.ts'))
+if (!gridClosure.text.includes('DataGridHandle') || !gridClosure.text.includes('DataGridColumn')) {
+  throw new Error('DataGridHandle/DataGridColumn missing from the /data-grid declaration closure')
 }
-const closureFiles = new Set()
-const declarationText = []
-for (const packageDirectory of [path.join(installed, 'react'), path.join(installed, 'data-grid')]) {
-  for (const entry of entries(packageDirectory)) {
-    const closure = declarationClosure(entry)
-    declarationText.push(closure.text)
-    for (const file of closure.files) closureFiles.add(file)
-  }
-}
-const allDeclarations = declarationText.join('\n')
-if (/@radix-ui|ariakit|@tanstack|react-resizable-panels/i.test(allDeclarations)) {
+const rootClosure = declarationClosure(path.join(installed, 'dist/index.d.ts'))
+if (/@radix-ui|ariakit|@tanstack|react-resizable-panels/i.test(rootClosure.text)) {
   throw new Error('engine package leaked into the public declaration closure')
 }
-if (!existsSync(path.join(installed, 'react/dist/visually-hidden/index.d.ts'))) {
+if (!existsSync(path.join(installed, 'dist/visually-hidden/index.d.ts'))) {
   throw new Error('visually-hidden subpath missing from the packed artifact')
 }
+
 function walkFiles(directory, prefix = '') {
   return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
     const relative = path.join(prefix, entry.name)
@@ -144,40 +129,42 @@ function walkFiles(directory, prefix = '') {
     return entry.isDirectory() ? walkFiles(full, relative) : [relative]
   })
 }
-for (const packageName of ['react', 'data-grid']) {
-  const packageDirectory = path.join(installed, packageName)
-  const pkg = JSON.parse(readFileSync(path.join(packageDirectory, 'package.json'), 'utf8'))
-  for (const [key, target] of Object.entries(pkg.exports)) {
-    if (key.includes('internal') || key.includes('src')) {
-      throw new Error(`${packageName} exports a private path: ${key}`)
+for (const [key, target] of Object.entries(exportsMap)) {
+  if (key.includes('internal') || key.includes('src')) {
+    throw new Error(`package exports a private path: ${key}`)
+  }
+  for (const value of typeof target === 'string' ? [target] : Object.values(target)) {
+    if (typeof value !== 'string') continue
+    if (value.includes('/internal/') || value.includes('/src/')) {
+      throw new Error(`export ${key} points at a private path: ${value}`)
     }
-    for (const value of typeof target === 'string' ? [target] : Object.values(target)) {
-      if (typeof value === 'string' && (value.includes('/internal/') || value.includes('/src/'))) {
-        throw new Error(`${packageName} export ${key} points at a private path: ${value}`)
-      }
+    if (!existsSync(path.join(installed, value))) {
+      throw new Error(`export ${key} points at a missing file: ${value}`)
     }
   }
-  for (const file of walkFiles(packageDirectory)) {
-    if (!file.endsWith('.map')) continue
-    const map = JSON.parse(readFileSync(path.join(packageDirectory, file), 'utf8'))
-    const mapDirectory = path.dirname(path.join(packageDirectory, file))
-    for (const source of map.sources ?? []) {
-      if (typeof source !== 'string' || source.startsWith('webpack://')) continue
-      const resolved = path.resolve(mapDirectory, source.split('?')[0])
-      if (!resolved.startsWith(packageDirectory) || !existsSync(resolved)) {
-        throw new Error(`${packageName} source map ${file} points outside the tarball: ${source}`)
-      }
+}
+for (const file of walkFiles(installed)) {
+  if (!file.endsWith('.map')) continue
+  const map = JSON.parse(readFileSync(path.join(installed, file), 'utf8'))
+  const mapDirectory = path.dirname(path.join(installed, file))
+  for (const source of map.sources ?? []) {
+    if (typeof source !== 'string' || source.startsWith('webpack://')) continue
+    const resolved = path.resolve(mapDirectory, source.split('?')[0])
+    if (!resolved.startsWith(installed) || !existsSync(resolved)) {
+      throw new Error(`source map ${file} points outside the tarball: ${source}`)
     }
   }
 }
 for (const file of [
-  'theme/src/tokens.css',
-  'theme/src/trading-dark.css',
-  'theme/src/trading-light.css',
-  'tailwind/src/index.css',
+  'dist/styles.css',
+  'dist/data-grid/styles.css',
+  'dist/theme.css',
+  'dist/theme/tokens.css',
+  'dist/theme/trading-dark.css',
+  'dist/theme/trading-light.css',
+  'dist/tailwind/index.css',
+  'dist/tailwind.css',
 ]) {
-  if (!existsSync(path.join(consumer, 'node_modules/@xui', file))) {
-    throw new Error(`${file} missing from the packed artifacts`)
-  }
+  if (!existsSync(path.join(installed, file))) throw new Error(`${file} missing from the packed artifact`)
 }
 console.log('verify:release passed')

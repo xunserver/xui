@@ -1,4 +1,4 @@
-import { Calendar } from '@xui/react/calendar'
+import { Calendar } from '@xunserver/xui/calendar'
 
 export default function CalendarPage() {
   return (

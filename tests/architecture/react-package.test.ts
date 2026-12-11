@@ -18,17 +18,17 @@ type ReactPackage = {
   files: string[]
 }
 
-describe('@xui/react', () => {
+describe('@xunserver/xui', () => {
   it('publishes ESM-only React 19 exports without internal wildcards', () => {
-    const pkg = readRepoJson<ReactPackage>('packages/react/package.json')
-    expect(pkg.name).toBe('@xui/react')
+    const pkg = readRepoJson<ReactPackage>('packages/xui/package.json')
+    expect(pkg.name).toBe('@xunserver/xui')
     expect(pkg.version).toBe('1.0.0-rc.0')
     expect(pkg.type).toBe('module')
     expect(pkg.peerDependencies.react).toBe('^19.0.0')
     expect(pkg.peerDependencies['react-dom']).toBe('^19.0.0')
     expect(pkg.peerDependencies.react).not.toContain('18')
-    expect(pkg.dependencies?.['@xui/data-grid']).toBeUndefined()
-    expect(pkg.dependencies?.['@xui/tailwind']).toBeUndefined()
+    expect(pkg.dependencies?.['@xunserver/xui/data-grid']).toBeUndefined()
+    expect(pkg.dependencies?.['@xunserver/xui/tailwind']).toBeUndefined()
     expect(pkg.exports['.']).toEqual({
       types: './dist/index.d.ts',
       import: './dist/index.js',
@@ -98,11 +98,11 @@ describe('@xui/react', () => {
   })
 
   it('does not import CSS from the JS entry', () => {
-    expect(readRepoText('packages/react/src/index.ts')).not.toMatch(/\.css['"]/)
+    expect(readRepoText('packages/xui/src/index.ts')).not.toMatch(/\.css['"]/)
   })
 
   it('emits unbundled ESM, d.ts, source maps, and styles.css', () => {
-    const dist = path.join(repoRoot(), 'packages/react/dist')
+    const dist = path.join(repoRoot(), 'packages/xui/dist')
     expect(existsSync(path.join(dist, 'index.js'))).toBe(true)
     expect(existsSync(path.join(dist, 'index.d.ts'))).toBe(true)
     expect(existsSync(path.join(dist, 'index.js.map'))).toBe(true)

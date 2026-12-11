@@ -10,8 +10,8 @@ import {
   BreadcrumbPage,
   BreadcrumbRoot,
   BreadcrumbSeparator,
-} from '../../packages/react/src/breadcrumb/index.ts'
-import { Pagination } from '../../packages/react/src/pagination/index.ts'
+} from '../../packages/xui/src/breadcrumb/index.ts'
+import { Pagination } from '../../packages/xui/src/pagination/index.ts'
 
 ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 

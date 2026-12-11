@@ -2,8 +2,8 @@
 name: Collapsible
 slug: collapsible
 category: navigation
-package: "@xui/react"
-importPath: "@xui/react/collapsible"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/collapsible"
 stability: stable
 since: 1.0.0-rc.0
 summary: Single disclosure region with an explicit trigger and content.
@@ -67,7 +67,7 @@ Collapsible is one expandable region. Use Accordion when several sections share 
 ## Usage
 
 ```tsx
-import { Collapsible } from '@xui/react'
+import { Collapsible } from '@xunserver/xui'
 
 <Collapsible.Root defaultOpen>
   <Collapsible.Trigger>Details</Collapsible.Trigger>
@@ -75,7 +75,7 @@ import { Collapsible } from '@xui/react'
 </Collapsible.Root>
 ```
 
-Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/collapsible`. Only components that own browser state need a client boundary.
+Server-safe: import the namespace from `@xunserver/xui` or the part from `@xunserver/xui/collapsible`. Only components that own browser state need a client boundary.
 
 ## Props
 
@@ -167,7 +167,7 @@ Use one trigger to expand or collapse a region.
 Published source: [`docs/examples/collapsible/basic.tsx`](../examples/collapsible/basic.tsx).
 
 ```tsx
-import { Collapsible } from '@xui/react'
+import { Collapsible } from '@xunserver/xui'
 
 export default function CollapsibleBasic() {
   return (

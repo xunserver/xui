@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url'
 const repoRoot = fileURLToPath(new URL('../..', import.meta.url))
 const examplesRoot = fileURLToPath(new URL('../../docs/components/examples', import.meta.url))
 
-const version = JSON.parse(readFileSync(new URL('../../packages/react/package.json', import.meta.url), 'utf8')).version
+const version = JSON.parse(readFileSync(new URL('../../packages/xui/package.json', import.meta.url), 'utf8')).version
 const siteBase = process.env.XUI_SITE_BASE ?? '/'
 
 export default defineConfig({
@@ -18,7 +18,7 @@ export default defineConfig({
   },
   resolve: {
     alias: {
-      '@xui/docs-examples': examplesRoot,
+      '@xunserver/xui-docs-examples': examplesRoot,
     },
   },
   server: {
@@ -31,6 +31,6 @@ export default defineConfig({
     emptyOutDir: true,
   },
   ssr: {
-    noExternal: ['@xui/react', '@xui/data-grid', '@xui/theme', '@xui/tailwind'],
+    noExternal: ['@xunserver/xui', '@xunserver/xui/data-grid', '@xunserver/xui/theme.css', '@xunserver/xui/tailwind'],
   },
 })

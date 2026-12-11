@@ -2,8 +2,8 @@
 name: Toast
 slug: toast
 category: feedback
-package: "@xui/react"
-importPath: "@xui/react/toast"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/toast"
 stability: stable
 since: 1.0.0-rc.0
 summary: Transient notification queue owned by Toast.Provider.
@@ -70,14 +70,14 @@ Toast shows short-lived notifications. Toast.Provider owns the queue and useToas
 ## Usage
 
 ```tsx
-import { Toast, useToast } from '@xui/react'
+import { Toast, useToast } from '@xunserver/xui'
 
 <Toast.Provider>
   <Toast.Viewport />
 </Toast.Provider>
 ```
 
-Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/toast`. Only components that own browser state need a client boundary.
+Server-safe: import the namespace from `@xunserver/xui` or the part from `@xunserver/xui/toast`. Only components that own browser state need a client boundary.
 
 ## Props
 
@@ -147,7 +147,7 @@ Show a notification with a title and description through useToast.
 Published source: [`docs/examples/toast/basic.tsx`](../examples/toast/basic.tsx).
 
 ```tsx
-import { Button, useToast } from '@xui/react'
+import { Button, useToast } from '@xunserver/xui'
 
 function ToastTrigger() {
   const toast = useToast()
@@ -182,7 +182,7 @@ Use info, success, warning, and danger tones to convey urgency.
 Published source: [`docs/examples/toast/tones.tsx`](../examples/toast/tones.tsx).
 
 ```tsx
-import { Button, useToast } from '@xui/react'
+import { Button, useToast } from '@xunserver/xui'
 
 const tones = [
   { tone: 'info', label: 'Info' },

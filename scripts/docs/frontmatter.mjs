@@ -113,14 +113,17 @@ export function validateFragment(frontmatter, body, options = {}) {
   if (typeof frontmatter.summary !== 'string' || frontmatter.summary.length < 12) {
     errors.push('summary must be a meaningful sentence')
   }
-  if (typeof frontmatter.importPath !== 'string' || !frontmatter.importPath.startsWith('@xui/')) {
-    errors.push('importPath must point at a public XUI package')
+  if (
+    typeof frontmatter.importPath !== 'string' ||
+    !frontmatter.importPath.startsWith('@xunserver/xui')
+  ) {
+    errors.push('importPath must point at the public @xunserver/xui package')
   }
-  if (frontmatter.package === '@xui/data-grid' && frontmatter.stability !== 'beta') {
-    errors.push('@xui/data-grid must be documented as beta')
+  if (frontmatter.package === '@xunserver/xui/data-grid' && frontmatter.stability !== 'beta') {
+    errors.push('@xunserver/xui/data-grid must be documented as beta')
   }
-  if (frontmatter.package === '@xui/react' && frontmatter.stability !== 'stable') {
-    errors.push('@xui/react components must be documented as stable')
+  if (frontmatter.package === '@xunserver/xui' && frontmatter.stability !== 'stable') {
+    errors.push('@xunserver/xui components must be documented as stable')
   }
 
   const parts = Array.isArray(frontmatter.parts) ? frontmatter.parts : []

@@ -2,8 +2,8 @@
 name: Alert
 slug: alert
 category: feedback
-package: "@xui/react"
-importPath: "@xui/react/alert"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/alert"
 stability: stable
 since: 1.0.0-rc.0
 summary: Inline status message with five tones and an optional action.
@@ -80,7 +80,7 @@ Alert keeps a status message in the page flow. Tones are neutral, info, success,
 ## Usage
 
 ```tsx
-import { Alert } from '@xui/react'
+import { Alert } from '@xunserver/xui'
 
 <Alert.Root tone="warning">
   <Alert.Title>Session expiring</Alert.Title>
@@ -88,7 +88,7 @@ import { Alert } from '@xui/react'
 </Alert.Root>
 ```
 
-Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/alert`. Only components that own browser state need a client boundary.
+Server-safe: import the namespace from `@xunserver/xui` or the part from `@xunserver/xui/alert`. Only components that own browser state need a client boundary.
 
 ## Props
 
@@ -191,7 +191,7 @@ Show an inline status message with a title and description.
 Published source: [`docs/examples/alert/basic.tsx`](../examples/alert/basic.tsx).
 
 ```tsx
-import { Alert, Button } from '@xui/react'
+import { Alert, Button } from '@xunserver/xui'
 
 export default function AlertBasic() {
   return (
@@ -215,7 +215,7 @@ Use tones to distinguish info, success, warning, danger, and neutral messages.
 Published source: [`docs/examples/alert/tones.tsx`](../examples/alert/tones.tsx).
 
 ```tsx
-import { Alert } from '@xui/react'
+import { Alert } from '@xunserver/xui'
 
 export default function AlertTones() {
   return (
@@ -238,7 +238,7 @@ Explain the cause in a danger alert and offer one clear next action.
 Published source: [`docs/examples/alert/error.tsx`](../examples/alert/error.tsx).
 
 ```tsx
-import { Alert, Button } from '@xui/react'
+import { Alert, Button } from '@xunserver/xui'
 
 export default function AlertError() {
   return (

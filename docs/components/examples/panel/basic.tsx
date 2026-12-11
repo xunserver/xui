@@ -1,4 +1,4 @@
-import { Panel } from '@xui/react'
+import { Panel } from '@xunserver/xui'
 
 export default function PanelBasic() {
   return (

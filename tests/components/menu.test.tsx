@@ -14,8 +14,8 @@ import {
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
-} from '../../packages/react/src/dropdown-menu/index.ts'
-import { ContextMenu } from '../../packages/react/src/context-menu/index.ts'
+} from '../../packages/xui/src/dropdown-menu/index.ts'
+import { ContextMenu } from '../../packages/xui/src/context-menu/index.ts'
 
 ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 

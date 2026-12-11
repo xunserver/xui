@@ -3,8 +3,8 @@ name: DescriptionList
 nameZh: 描述列表
 slug: description-list
 category: display
-package: "@xui/react"
-importPath: "@xui/react/description-list"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/description-list"
 stability: stable
 since: 1.0.0-rc.0
 summary: 语义化的术语与描述配对列表。
@@ -65,7 +65,7 @@ DescriptionList 用语义化的 `dl`、`dt`、`dd` 展示只读的术语与描�
 需要只读的键值展示时使用；可排序、可比较的多列数据用 Table。
 
 ```tsx
-import { DescriptionList } from '@xui/react'
+import { DescriptionList } from '@xunserver/xui'
 
 <DescriptionList.Root>
   <DescriptionList.Term>Symbol</DescriptionList.Term>
@@ -73,7 +73,7 @@ import { DescriptionList } from '@xui/react'
 </DescriptionList.Root>
 ```
 
-服务端安全（Server-safe）： 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/description-list` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+服务端安全（Server-safe）： 可以从 `@xunserver/xui` 导入命名空间，或从 `@xunserver/xui/description-list` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
 ## 属性
 ### `DescriptionList.Root`
@@ -151,7 +151,7 @@ _None._
 已发布源码：[`docs/examples/description-list/basic.tsx`](../examples/description-list/basic.tsx)。
 
 ```tsx
-import { DescriptionList } from '@xui/react'
+import { DescriptionList } from '@xunserver/xui'
 
 export default function DescriptionListBasic() {
   return (

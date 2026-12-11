@@ -3,8 +3,8 @@ name: Combobox
 nameZh: 组合框
 slug: combobox
 category: forms
-package: "@xui/react"
-importPath: "@xui/react/combobox"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/combobox"
 stability: stable
 since: 1.0.0-rc.0
 summary: 可过滤的单选输入框，查询状态与选中值分离。
@@ -90,7 +90,7 @@ Combobox 是可过滤的单选输入框。它把查询文本（`inputValue`）�
 选项较多、需要先输入关键字过滤时使用；选项固定且较短时用 Select。
 
 ```tsx
-import { Combobox } from '@xui/react'
+import { Combobox } from '@xunserver/xui'
 
 <Combobox.Root>
   <Combobox.Input aria-label="Instrument" />
@@ -98,7 +98,7 @@ import { Combobox } from '@xui/react'
 </Combobox.Root>
 ```
 
-Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/combobox` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+Server-safe: 可以从 `@xunserver/xui` 导入命名空间，或从 `@xunserver/xui/combobox` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
 ## Props
 

@@ -10,10 +10,10 @@ import {
   Table,
   Tabs,
   VisuallyHidden,
-} from '@xui/react'
-import { CardHeader } from '@xui/react/card'
-import { TableRow } from '@xui/react/table'
-import { TabsList } from '@xui/react/tabs'
+} from '@xunserver/xui'
+import { CardHeader } from '@xunserver/xui/card'
+import { TableRow } from '@xunserver/xui/table'
+import { TabsList } from '@xunserver/xui/tabs'
 import { ComponentProbe } from './ComponentProbe'
 import { PortalProbe } from './PortalProbe'
 

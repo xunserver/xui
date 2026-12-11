@@ -2,8 +2,8 @@
 name: Kbd
 slug: kbd
 category: display
-package: "@xui/react"
-importPath: "@xui/react/kbd"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/kbd"
 stability: stable
 since: 1.0.0-rc.0
 summary: Keyboard key label with monospace styling.
@@ -56,12 +56,12 @@ Kbd renders a key or shortcut label. It does not register keyboard handlers.
 ## Usage
 
 ```tsx
-import { Kbd } from '@xui/react'
+import { Kbd } from '@xunserver/xui'
 
 <Kbd>Ctrl</Kbd> + <Kbd>K</Kbd>
 ```
 
-Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/kbd`. Only components that own browser state need a client boundary.
+Server-safe: import the namespace from `@xunserver/xui` or the part from `@xunserver/xui/kbd`. Only components that own browser state need a client boundary.
 
 ## Props
 
@@ -116,7 +116,7 @@ Show single keys and key combinations with monospace styling.
 Published source: [`docs/examples/kbd/basic.tsx`](../examples/kbd/basic.tsx).
 
 ```tsx
-import { Kbd } from '@xui/react'
+import { Kbd } from '@xunserver/xui'
 
 export default function KbdBasic() {
   return (

@@ -4,7 +4,7 @@ import path from 'node:path'
 import { expect, test } from '@playwright/test'
 
 const root = process.cwd()
-const coreVersion = (JSON.parse(readFileSync(path.join(root, 'packages/react/package.json'), 'utf8')) as { version: string }).version
+const coreVersion = (JSON.parse(readFileSync(path.join(root, 'packages/xui/package.json'), 'utf8')) as { version: string }).version
 const manifest = JSON.parse(readFileSync(path.join(root, 'apps/docs/public/components.json'), 'utf8')) as { components: Array<{ slug: string; importPath: string; package: string }>; dataGrid: { version: string } }
 
 async function expectBasedLinks(page: import('@playwright/test').Page) {
@@ -42,7 +42,7 @@ test('serves prerendered routes, assets, and AI artifacts under /xui/', async ({
   const response = await page.goto('./')
   expect(response?.status()).toBe(200)
   await expect(page.getByTestId('site-status')).toContainText(coreVersion)
-  const coreComponents = manifest.components.filter((component) => component.package === '@xui/react').length
+  const coreComponents = manifest.components.filter((component) => component.package === '@xunserver/xui').length
   await expect(page.getByTestId('site-status')).toContainText(`${coreComponents} Core + DataGrid beta`)
   await expect(page.getByTestId('site-status')).toContainText(`${manifest.dataGrid.version} beta`)
   await expect(page.getByTestId('site-status')).toContainText('最后更新')

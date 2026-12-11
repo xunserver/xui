@@ -3,8 +3,8 @@ name: InputGroup
 nameZh: 输入框组
 slug: input-group
 category: forms
-package: "@xui/react"
-importPath: "@xui/react/input-group"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/input-group"
 stability: stable
 since: 1.0.0-rc.0
 summary: 在输入框周围添加前缀、后缀、附加项和操作。
@@ -76,7 +76,7 @@ InputGroup 在输入框前后组合前缀、后缀、单位或附加操作，让
 需要前后缀或附加按钮时使用；标签和说明仍由 Field 提供。
 
 ```tsx
-import { Input, InputGroup } from '@xui/react'
+import { Input, InputGroup } from '@xunserver/xui'
 
 <InputGroup.Root>
   <InputGroup.Prefix>$</InputGroup.Prefix>
@@ -85,7 +85,7 @@ import { Input, InputGroup } from '@xui/react'
 </InputGroup.Root>
 ```
 
-Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/input-group` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+Server-safe: 可以从 `@xunserver/xui` 导入命名空间，或从 `@xunserver/xui/input-group` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
 ## Props
 

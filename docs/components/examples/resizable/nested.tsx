@@ -1,4 +1,4 @@
-import { Resizable } from '@xui/react'
+import { Resizable } from '@xunserver/xui'
 
 export default function ResizableNested() {
   return (

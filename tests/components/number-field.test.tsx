@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { act, createElement } from 'react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Field } from '../../packages/react/src/field/index.ts'
-import { NumberField } from '../../packages/react/src/number-field/number-field.tsx'
+import { Field } from '../../packages/xui/src/field/index.ts'
+import { NumberField } from '../../packages/xui/src/number-field/number-field.tsx'
 import { render } from './test-helpers.tsx'
 
 afterEach(() => {

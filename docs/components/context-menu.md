@@ -3,8 +3,8 @@ name: ContextMenu
 nameZh: 上下文菜单
 slug: context-menu
 category: overlay
-package: "@xui/react"
-importPath: "@xui/react/context-menu"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/context-menu"
 stability: stable
 since: 1.0.0-rc.0
 summary: 由右键或上下文菜单键在指针位置打开的菜单。
@@ -119,7 +119,7 @@ ContextMenu 在指针位置打开一组与当前对象相关的命令，支持�
 需要右键或上下文菜单键打开命令时使用；按钮触发的菜单用 DropdownMenu。
 
 ```tsx
-import { ContextMenu } from '@xui/react'
+import { ContextMenu } from '@xunserver/xui'
 
 <ContextMenu.Root>
   <ContextMenu.Trigger>Right-click this region</ContextMenu.Trigger>
@@ -127,7 +127,7 @@ import { ContextMenu } from '@xui/react'
 </ContextMenu.Root>
 ```
 
-Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/context-menu` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+Server-safe: 可以从 `@xunserver/xui` 导入命名空间，或从 `@xunserver/xui/context-menu` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
 ## Props
 

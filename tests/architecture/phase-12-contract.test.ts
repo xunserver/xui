@@ -71,14 +71,14 @@ const ENGINE_PROPS = [
 describe('Phase 12 docs contract', () => {
   it('keeps the docs app private with no publish configuration', () => {
     const packageJson = JSON.parse(read('apps/docs/package.json')) as Record<string, unknown>
-    expect(packageJson['name']).toBe('@xui/docs')
+    expect(packageJson['name']).toBe('@xunserver/xui-docs')
     expect(packageJson['private']).toBe(true)
     expect(packageJson['publishConfig']).toBeUndefined()
     expect(packageJson['files']).toBeUndefined()
   })
 
   it('uses public imports only in examples', () => {
-    const allowedPrefixes = ['@xui/react', '@xui/data-grid', '@xui/theme', '@xui/tailwind']
+    const allowedPrefixes = ['@xunserver/xui', '@xunserver/xui/data-grid', '@xunserver/xui/theme.css', '@xunserver/xui/tailwind']
     for (const example of examples) {
       for (const match of example.text.matchAll(/(?:from|import)\s+['"]([^'"]+)['"]/g)) {
         const specifier = match[1] ?? ''
@@ -146,10 +146,10 @@ describe('Phase 12 docs contract', () => {
   })
 
   it('does not let the docs app reach into package internals', () => {
-    expect(docsAppSource).not.toContain('packages/react/src')
-    expect(docsAppSource).not.toContain('packages/data-grid/src')
-    expect(docsAppSource).not.toContain('@xui/react/internal')
-    expect(docsAppSource).not.toContain('@xui/react/src')
+    expect(docsAppSource).not.toContain('packages/xui/src')
+    expect(docsAppSource).not.toContain('packages/xui/src/data-grid')
+    expect(docsAppSource).not.toContain('@xunserver/xui/internal')
+    expect(docsAppSource).not.toContain('@xunserver/xui/src')
     expect(docsAppSource).not.toMatch(/from\s+['"][^'"]*\/internal\//)
   })
 

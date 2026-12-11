@@ -12,24 +12,22 @@ type Pkg = {
 describe('vite fixtures', () => {
   it('vite-react uses the official theme, XUI CSS, Tailwind v4, and the bridge', () => {
     const pkg = readRepoJson<Pkg>('fixtures/vite-react/package.json')
-    expect(pkg.name).toBe('@xui/fixture-vite-react')
+    expect(pkg.name).toBe('@xunserver/xui-fixture-vite-react')
     expect(pkg.private).toBe(true)
-    expect(pkg.dependencies?.['@xui/react']).toBe('workspace:*')
-    expect(pkg.dependencies?.['@xui/theme']).toBe('workspace:*')
-    expect(pkg.dependencies?.['@xui/tailwind']).toBe('workspace:*')
+    expect(pkg.dependencies?.['@xunserver/xui']).toBe('workspace:*')
     expect(pkg.dependencies?.tailwindcss).toBe('4.3.3')
     expect(pkg.scripts.preview).toContain('--port 4173')
 
     const css = readRepoText('fixtures/vite-react/src/index.css')
-    expect(css).toContain('@import "@xui/theme/trading-dark.css"')
-    expect(css).toContain('@import "@xui/theme/trading-light.css"')
-    expect(css).toContain('@import "@xui/react/styles.css"')
+    expect(css).toContain('@import "@xunserver/xui/theme/trading-dark.css"')
+    expect(css).toContain('@import "@xunserver/xui/theme/trading-light.css"')
+    expect(css).toContain('@import "@xunserver/xui/styles.css"')
     expect(css).toContain('@import "tailwindcss"')
-    expect(css).toContain('@import "@xui/tailwind"')
-    expect(css.indexOf('@xui/theme/trading-dark.css')).toBeLessThan(
+    expect(css).toContain('@import "@xunserver/xui/tailwind"')
+    expect(css.indexOf('@xunserver/xui/theme/trading-dark.css')).toBeLessThan(
       css.indexOf('@import "tailwindcss"'),
     )
-    expect(css.indexOf('@xui/react/styles.css')).toBeLessThan(
+    expect(css.indexOf('@xunserver/xui/styles.css')).toBeLessThan(
       css.indexOf('@import "tailwindcss"'),
     )
 
@@ -48,18 +46,18 @@ describe('vite fixtures', () => {
 
   it('no-tailwind works without Tailwind packages', () => {
     const pkg = readRepoJson<Pkg>('fixtures/no-tailwind/package.json')
-    expect(pkg.name).toBe('@xui/fixture-no-tailwind')
+    expect(pkg.name).toBe('@xunserver/xui-fixture-no-tailwind')
     expect(pkg.private).toBe(true)
     expect(pkg.dependencies?.tailwindcss).toBeUndefined()
     expect(pkg.devDependencies?.tailwindcss).toBeUndefined()
-    expect(pkg.dependencies?.['@xui/tailwind']).toBeUndefined()
-    expect(pkg.devDependencies?.['@xui/tailwind']).toBeUndefined()
+    expect(pkg.dependencies?.['@xunserver/xui/tailwind']).toBeUndefined()
+    expect(pkg.devDependencies?.['@xunserver/xui/tailwind']).toBeUndefined()
     expect(pkg.scripts.preview).toContain('--port 4174')
 
     const css = readRepoText('fixtures/no-tailwind/src/index.css')
     expect(css).not.toContain('tailwindcss')
-    expect(css).toContain('@import "@xui/theme/trading-dark.css"')
-    expect(css).toContain('@import "@xui/react/styles.css"')
+    expect(css).toContain('@import "@xunserver/xui/theme/trading-dark.css"')
+    expect(css).toContain('@import "@xunserver/xui/styles.css"')
 
     const app = readRepoText('fixtures/no-tailwind/src/App.tsx')
     expect(app).toContain('XUI no-tailwind fixture')

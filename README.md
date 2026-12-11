@@ -35,15 +35,14 @@ pnpm verify
 pnpm test:browser
 ```
 
-`pnpm verify` builds unbundled ESM, typechecks, runs contract tests, and dry-run packs public packages.
+`pnpm verify` builds unbundled ESM, typechecks, runs contract tests, and dry-run packs the public package.
 
-Phase 1 ships the CSS design foundation: `@xui/theme` semantic tokens,
-trading-dark / trading-light scoping, three densities, and the optional
-`@xui/tailwind` bridge. Phase 2 adds the unpublished internal infrastructure
-inside `@xui/react` (composition, merge helpers, controlled state, allowed
-context topics, and overlay adapters over one replaceable behavior engine) and
-publishes only `VisuallyHidden`. Button, Input, Field, Popover, and Dialog start
-in Phase 3.
+The published package is `@xunserver/xui` (1.0.0-rc line). It carries all Core
+components, the semantic theme (`theme.css`, `theme/tokens.css`,
+`theme/trading-dark.css`, `theme/trading-light.css`), the optional Tailwind
+bridge (`tailwind` / `tailwind.css`), and DataGrid (`data-grid`, beta). Core
+component CSS is `styles.css`; DataGrid CSS is `data-grid/styles.css`. Internal
+workspaces are private and never appear in the tarball.
 
 Consumer fixtures live in `fixtures/`:
 

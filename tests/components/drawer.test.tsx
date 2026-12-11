@@ -13,7 +13,7 @@ import {
   DrawerRoot,
   DrawerTitle,
   DrawerTrigger,
-} from '../../packages/react/src/drawer/index.ts'
+} from '../../packages/xui/src/drawer/index.ts'
 
 ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 

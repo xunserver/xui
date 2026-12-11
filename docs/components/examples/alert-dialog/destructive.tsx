@@ -1,4 +1,4 @@
-import { AlertDialog, Button } from '@xui/react'
+import { AlertDialog, Button } from '@xunserver/xui'
 
 export default function AlertDialogDestructive() {
   return (

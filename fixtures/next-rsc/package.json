@@ -1,5 +1,5 @@
 {
-  "name": "@xui/fixture-next-rsc",
+  "name": "@xunserver/xui-fixture-next-rsc",
   "private": true,
   "type": "module",
   "scripts": {
@@ -8,11 +8,10 @@
     "start": "next start --hostname 127.0.0.1 --port 3000"
   },
   "dependencies": {
-    "@xui/react": "workspace:*",
-    "@xui/theme": "workspace:*",
     "next": "16.5.0",
     "react": "19.2.0",
-    "react-dom": "19.2.0"
+    "react-dom": "19.2.0",
+    "@xunserver/xui": "workspace:*"
   },
   "devDependencies": {
     "@types/react": "19.2.18",

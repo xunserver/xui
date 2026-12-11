@@ -1,4 +1,4 @@
-import { Field, NativeSelect } from '@xui/react'
+import { Field, NativeSelect } from '@xunserver/xui'
 
 export default function NativeSelectStates() {
   return (

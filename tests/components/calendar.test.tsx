@@ -2,8 +2,8 @@
 import { act, type ReactElement } from 'react'
 import { createRoot } from 'react-dom/client'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Calendar, type CalendarRootProps } from '../../packages/react/src/calendar/index.ts'
-import { LocaleProvider } from '../../packages/react/src/locale/index.ts'
+import { Calendar, type CalendarRootProps } from '../../packages/xui/src/calendar/index.ts'
+import { LocaleProvider } from '../../packages/xui/src/locale/index.ts'
 
 ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 

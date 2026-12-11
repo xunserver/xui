@@ -3,8 +3,8 @@ name: Textarea
 nameZh: 多行文本框
 slug: textarea
 category: forms
-package: "@xui/react"
-importPath: "@xui/react/textarea"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/textarea"
 stability: stable
 since: 1.0.0-rc.0
 summary: 采用 XUI 控件外观的原生多行文本输入控件。
@@ -63,12 +63,12 @@ Textarea 是采用 XUI 外观的原生多行文本控件，保留原生换行、
 输入多行文本时使用；单行文本用 Input，固定选项用 Select。
 
 ```tsx
-import { Textarea } from '@xui/react'
+import { Textarea } from '@xunserver/xui'
 
 <Textarea aria-label="Notes" rows={3} />
 ```
 
-服务端安全（Server-safe）： 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/textarea` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+服务端安全（Server-safe）： 可以从 `@xunserver/xui` 导入命名空间，或从 `@xunserver/xui/textarea` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
 ## 属性
 ### `Textarea`
@@ -132,7 +132,7 @@ import { Textarea } from '@xui/react'
 已发布源码：[`docs/examples/textarea/basic.tsx`](../examples/textarea/basic.tsx)。
 
 ```tsx
-import { Textarea } from '@xui/react'
+import { Textarea } from '@xunserver/xui'
 
 export default function TextareaBasic() {
   return (
@@ -150,7 +150,7 @@ export default function TextareaBasic() {
 已发布源码：[`docs/examples/textarea/states.tsx`](../examples/textarea/states.tsx)。
 
 ```tsx
-import { Field, Textarea } from '@xui/react'
+import { Field, Textarea } from '@xunserver/xui'
 
 export default function TextareaStates() {
   return (

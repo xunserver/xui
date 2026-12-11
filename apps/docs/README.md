@@ -1,4 +1,4 @@
-# @xui/docs
+# @xunserver/xui-docs
 
 Private documentation site for XUI. It is never published to npm.
 
@@ -65,6 +65,6 @@ docs/examples/<slug>/<name>.tsx
 
 ## Dependencies
 
-Public packages only: `@xui/react`, `@xui/data-grid`, `@xui/theme`,
-`@xui/tailwind`, plus `react`, `react-dom`, `marked`, and `yaml`. The app must
+Public packages only: `@xunserver/xui`, `@xunserver/xui/data-grid`, `@xunserver/xui/theme.css`,
+`@xunserver/xui/tailwind`, plus `react`, `react-dom`, `marked`, and `yaml`. The app must
 not import package internals or third-party engine types.

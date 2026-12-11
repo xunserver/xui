@@ -1,4 +1,4 @@
-import { Tabs } from '@xui/react'
+import { Tabs } from '@xunserver/xui'
 
 export default function TabsManual() {
   return (

@@ -2,8 +2,8 @@
 name: Field
 slug: field
 category: forms
-package: "@xui/react"
-importPath: "@xui/react/field"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/field"
 stability: stable
 since: 1.0.0-rc.0
 summary: Composes a label, control, description, and error with shared ids and ARIA.
@@ -81,7 +81,7 @@ Field owns ids and ARIA wiring: `Field.Label` gets `htmlFor`, the control gets t
 ## Usage
 
 ```tsx
-import { Field, Input } from '@xui/react'
+import { Field, Input } from '@xunserver/xui'
 
 <Field.Root>
   <Field.Label>Email</Field.Label>
@@ -108,7 +108,7 @@ State-driven validation with a controlled value, native `onChange`, `onSubmit`, 
 </form>
 ```
 
-Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/field`. Only components that own browser state need a client boundary.
+Server-safe: import the namespace from `@xunserver/xui` or the part from `@xunserver/xui/field`. Only components that own browser state need a client boundary.
 
 ## Props
 
@@ -219,7 +219,7 @@ Compose a label, input, and description with automatic id and ARIA wiring.
 Published source: [`docs/examples/field/basic.tsx`](../examples/field/basic.tsx).
 
 ```tsx
-import { Field, Input } from '@xui/react'
+import { Field, Input } from '@xunserver/xui'
 
 export default function FieldBasic() {
   return (
@@ -243,7 +243,7 @@ Published source: [`docs/examples/field/validation.tsx`](../examples/field/valid
 
 ```tsx
 import { useState, type FormEvent } from 'react'
-import { Button, Field, Input } from '@xui/react'
+import { Button, Field, Input } from '@xunserver/xui'
 
 export default function FieldValidation() {
   const [email, setEmail] = useState('not-an-email')

@@ -8,7 +8,7 @@ import {
   TabsList,
   TabsRoot,
   TabsTrigger,
-} from '../../packages/react/src/tabs/index.ts'
+} from '../../packages/xui/src/tabs/index.ts'
 
 ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 

@@ -1,4 +1,4 @@
-import { Button, EmptyState } from '@xui/react'
+import { Button, EmptyState } from '@xunserver/xui'
 
 export default function EmptyStateBasic() {
   return (

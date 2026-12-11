@@ -3,12 +3,12 @@ import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { readRepoText, repoRoot } from './helpers.ts'
 
-const publicRoot = path.join(repoRoot(), 'packages/react/src')
+const publicRoot = path.join(repoRoot(), 'packages/xui/src')
 
 function publicComponentFiles(): string[] {
   return readdirSync(publicRoot)
     .filter((name) => {
-      if (name === 'internal' || name === 'engine') return false
+      if (name === 'internal' || name === 'engine' || name === 'data-grid') return false
       const full = path.join(publicRoot, name)
       return statSync(full).isDirectory() && !name.startsWith('.')
     })
@@ -40,7 +40,7 @@ const forbiddenEvents = ['onPress', 'onSelect', 'onVisibleChange', 'onValueChang
 describe('Phase 8 API consistency', () => {
   it('does not expose boolean or composition aliases on public components', () => {
     for (const file of publicComponentFiles()) {
-      const source = readRepoText(`packages/react/src/${file}`)
+      const source = readRepoText(`packages/xui/src/${file}`)
       for (const alias of aliasProps) {
         expect(source, `${file} ${alias}`).not.toMatch(
           new RegExp(`\\b${alias}\\??\\s*:`),
@@ -56,17 +56,20 @@ describe('Phase 8 API consistency', () => {
   })
 
   it('keeps public declarations free of engine and internal types', () => {
-    const dist = path.join(repoRoot(), 'packages/react/dist')
+    const dist = path.join(repoRoot(), 'packages/xui/dist')
     const declarations: string[] = []
-    const walk = (directory: string): void => {
-      for (const name of readdirSync(directory)) {
-        const full = path.join(directory, name)
-        if (statSync(full).isDirectory()) walk(full)
-        else if (name.endsWith('.d.ts')) declarations.push(full)
+    const seen = new Set<string>()
+    const visit = (file: string): void => {
+      if (!file.endsWith('.d.ts') || seen.has(file)) return
+      seen.add(file)
+      const source = readFileSyncSafe(file)
+      declarations.push(file)
+      for (const match of source.matchAll(/from ['"](\.[^'"]+)['"]/g)) {
+        visit(path.resolve(path.dirname(file), match[1]!).replace(/\.js$/, '.d.ts'))
       }
     }
-    walk(path.join(dist, 'internal'))
-    walk(dist)
+    visit(path.join(dist, 'index.d.ts'))
+    visit(path.join(dist, 'data-grid/index.d.ts'))
     const publicDeclarations = declarations.filter(
       (file) => !path.relative(dist, file).startsWith(`internal${path.sep}`),
     )
@@ -87,7 +90,7 @@ describe('Phase 8 API consistency', () => {
   })
 
   it('uses only xui classes and kebab-case data attributes', () => {
-    const styles = readRepoText('packages/react/src/styles.css')
+    const styles = readRepoText('packages/xui/src/styles.css')
     for (const line of styles.split('\n')) {
       const trimmed = line.trim()
       if (!trimmed.startsWith('.')) continue
@@ -106,7 +109,7 @@ describe('Phase 8 API consistency', () => {
     expect(styles).not.toMatch(/\bdata-(radix|floating-ui|react-resizable)/)
 
     for (const file of publicComponentFiles()) {
-      const source = readRepoText(`packages/react/src/${file}`)
+      const source = readRepoText(`packages/xui/src/${file}`)
       for (const match of source.matchAll(/className=(["'])(.*?)\1/g)) {
         for (const token of (match[2] ?? '').split(/\s+/).filter(Boolean)) {
           expect(token, `${file} ${token}`).toMatch(/^xui-/)
@@ -124,7 +127,7 @@ describe('Phase 8 API consistency', () => {
 
   it('keeps exact state triples, common states, and presentation props', () => {
     const publicSource = publicComponentFiles()
-      .map((file) => readRepoText(`packages/react/src/${file}`))
+      .map((file) => readRepoText(`packages/xui/src/${file}`))
       .join('\n')
     for (const triple of [
       ['open', 'defaultOpen', 'onOpenChange'],

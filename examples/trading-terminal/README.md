@@ -20,8 +20,8 @@ the toolbar's **Tick** action advances one deterministic tick.
 
 ## What it proves
 
-- **Public packages only.** The app imports `@xui/react`, `@xui/theme`,
-  `@xui/tailwind`, and `@xui/data-grid`; it never imports Core internals or
+- **Public packages only.** The app imports `@xunserver/xui`, `@xunserver/xui/theme.css`,
+  `@xunserver/xui/tailwind`, and `@xunserver/xui/data-grid`; it never imports Core internals or
   engine packages.
 - **No Workspace/Docking API.** The shell is Tailwind layout plus `Toolbar`,
   `Panel`, `Resizable`, `Tabs`, `Table`, and `DataGrid`.

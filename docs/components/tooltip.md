@@ -3,8 +3,8 @@ name: Tooltip
 nameZh: 文字提示
 slug: tooltip
 category: overlay
-package: "@xui/react"
-importPath: "@xui/react/tooltip"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/tooltip"
 stability: stable
 since: 1.0.0-rc.0
 summary: 在悬停或聚焦时显示的非交互式浮动提示。
@@ -93,7 +93,7 @@ Tooltip 在悬停或聚焦时显示非交互式简短提示，通过 `aria-descr
 需要解释图标或补充短说明时使用；需要交互内容时用 Popover。
 
 ```tsx
-import { Tooltip } from '@xui/react'
+import { Tooltip } from '@xunserver/xui'
 
 <Tooltip.Root>
   <Tooltip.Trigger>Hover for help</Tooltip.Trigger>
@@ -101,7 +101,7 @@ import { Tooltip } from '@xui/react'
 </Tooltip.Root>
 ```
 
-Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/tooltip` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+Server-safe: 可以从 `@xunserver/xui` 导入命名空间，或从 `@xunserver/xui/tooltip` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
 ## Props
 

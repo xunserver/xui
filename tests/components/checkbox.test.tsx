@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { createElement } from 'react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Checkbox } from '../../packages/react/src/checkbox/checkbox.tsx'
-import { Field } from '../../packages/react/src/field/index.ts'
+import { Checkbox } from '../../packages/xui/src/checkbox/checkbox.tsx'
+import { Field } from '../../packages/xui/src/field/index.ts'
 import { click, render } from './test-helpers.tsx'
 
 afterEach(() => {

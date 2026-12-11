@@ -1,4 +1,4 @@
-import { Button, Checkbox, Input, NativeSelect, Switch } from '@xui/react'
+import { Button, Checkbox, Input, NativeSelect, Switch } from '@xunserver/xui'
 import { rewriteMarkdownLinks, siteHref } from '../base'
 import type { GuideSlug, Lang } from '../router'
 import { llms, llmsEn, manifest } from '../docs'
@@ -78,21 +78,21 @@ interface ThemingCopy {
   next: GuideLink[]
 }
 
-const installationCode = 'pnpm add @xui/react @xui/theme'
+const installationCode = 'pnpm add @xunserver/xui @xunserver/xui/theme.css'
 
-const orderCode = (lang: Lang) => `@import "@xui/theme/trading-dark.css"; /* ${
+const orderCode = (lang: Lang) => `@import "@xunserver/xui/theme/trading-dark.css"; /* ${
   lang === 'zh' ? '或 trading-light.css' : 'or trading-light.css'
 } */
-@import "@xui/react/styles.css";`
+@import "@xunserver/xui/styles.css";`
 
-const dataGridInstallCode = 'pnpm add @xui/data-grid'
-const dataGridStyleCode = '@import "@xui/data-grid/styles.css";'
-const tailwindInstallCode = 'pnpm add @xui/tailwind'
-const tailwindStyleCode = '@import "@xui/tailwind";'
+const dataGridInstallCode = 'pnpm add @xunserver/xui/data-grid'
+const dataGridStyleCode = '@import "@xunserver/xui/data-grid/styles.css";'
+const tailwindInstallCode = 'pnpm add @xunserver/xui/tailwind'
+const tailwindStyleCode = '@import "@xunserver/xui/tailwind";'
 
 const setupCode = `<html data-xui-theme="trading-dark" data-xui-density="compact">`
 
-const firstCode = (lang: Lang) => `import { Button } from '@xui/react'
+const firstCode = (lang: Lang) => `import { Button } from '@xunserver/xui'
 
 export function SaveButton() {
   return <Button variant="primary">${lang === 'zh' ? '保存更改' : 'Save changes'}</Button>
@@ -107,25 +107,25 @@ const copy: Record<Lang, { installation: InstallationCopy; theming: ThemingCopy 
         'Core 组件与主题是两个包。DataGrid 是独立的 beta 子系统，Tailwind 桥接层完全可选；按需安装，不要一次引入全部。',
       packages: [
         {
-          name: '@xui/react',
+          name: '@xunserver/xui',
           version: manifest.core.version,
           required: true,
           body: 'Core 组件、预编译 CSS 与具名子路径导入。',
         },
         {
-          name: '@xui/theme',
+          name: '@xunserver/xui/theme.css',
           version: manifest.core.version,
           required: true,
           body: '语义令牌、trading-dark 与 trading-light。',
         },
         {
-          name: '@xui/data-grid',
+          name: '@xunserver/xui/data-grid',
           version: `${manifest.dataGrid.version} beta`,
           required: false,
           body: '虚拟化数据网格，不是增强版 Table。',
         },
         {
-          name: '@xui/tailwind',
+          name: '@xunserver/xui/tailwind',
           version: 'optional',
           required: false,
           body: '把语义令牌映射到 Tailwind v4 工具类。',
@@ -155,7 +155,7 @@ const copy: Record<Lang, { installation: InstallationCopy; theming: ThemingCopy 
       sampleOption: 'NASDAQ',
       firstTitle: '使用第一个组件',
       firstBody:
-        '所有组件都从 @xui/react 具名导入。只有自身持有浏览器状态的组件需要 client boundary；数据展示组件可以在服务端渲染。',
+        '所有组件都从 @xunserver/xui 具名导入。只有自身持有浏览器状态的组件需要 client boundary；数据展示组件可以在服务端渲染。',
       firstCode: firstCode('zh'),
       nextTitle: '下一步',
       next: [
@@ -195,7 +195,7 @@ const copy: Record<Lang, { installation: InstallationCopy; theming: ThemingCopy 
       },
       tailwindTitle: 'Tailwind',
       tailwindBody:
-        '@xui/tailwind 把语义令牌映射到 Tailwind 工具类。它是可选的，Core 运行时不依赖 Tailwind；不安装桥接层也能使用完整的发布样式。',
+        '@xunserver/xui/tailwind 把语义令牌映射到 Tailwind 工具类。它是可选的，Core 运行时不依赖 Tailwind；不安装桥接层也能使用完整的发布样式。',
       nextTitle: '下一步',
       next: [
         { href: '/guides/installation/', title: '安装', body: '按顺序引入主题与组件 CSS。' },
@@ -212,25 +212,25 @@ const copy: Record<Lang, { installation: InstallationCopy; theming: ThemingCopy 
         'Core components and themes are separate packages. DataGrid is an independent beta subsystem and the Tailwind bridge is fully optional; install only what you need.',
       packages: [
         {
-          name: '@xui/react',
+          name: '@xunserver/xui',
           version: manifest.core.version,
           required: true,
           body: 'Core components, precompiled CSS, and named subpath imports.',
         },
         {
-          name: '@xui/theme',
+          name: '@xunserver/xui/theme.css',
           version: manifest.core.version,
           required: true,
           body: 'Semantic tokens, trading-dark, and trading-light.',
         },
         {
-          name: '@xui/data-grid',
+          name: '@xunserver/xui/data-grid',
           version: `${manifest.dataGrid.version} beta`,
           required: false,
           body: 'A virtualized grid, not an advanced Table.',
         },
         {
-          name: '@xui/tailwind',
+          name: '@xunserver/xui/tailwind',
           version: 'optional',
           required: false,
           body: 'Maps semantic tokens to Tailwind v4 utilities.',
@@ -262,7 +262,7 @@ const copy: Record<Lang, { installation: InstallationCopy; theming: ThemingCopy 
       sampleOption: 'NASDAQ',
       firstTitle: 'Use the first component',
       firstBody:
-        'Every component is a named import from @xui/react. Only components that own browser state need a client boundary; display components can render on the server.',
+        'Every component is a named import from @xunserver/xui. Only components that own browser state need a client boundary; display components can render on the server.',
       firstCode: firstCode('en'),
       nextTitle: 'Next steps',
       next: [
@@ -302,7 +302,7 @@ const copy: Record<Lang, { installation: InstallationCopy; theming: ThemingCopy 
       },
       tailwindTitle: 'Tailwind',
       tailwindBody:
-        '@xui/tailwind maps semantic tokens to Tailwind utilities. It is optional; Core does not require Tailwind at runtime, and the published styles work without the bridge.',
+        '@xunserver/xui/tailwind maps semantic tokens to Tailwind utilities. It is optional; Core does not require Tailwind at runtime, and the published styles work without the bridge.',
       nextTitle: 'Next steps',
       next: [
         { href: '/en/guides/installation/', title: 'Installation', body: 'Import theme and component CSS in order.' },
@@ -723,15 +723,15 @@ export function GuidePage({ slug, lang }: { slug: GuideSlug; lang: Lang }) {
 const dataGridGuide: Record<Lang, string> = {
   zh: `## DataGrid 是独立包
 
-\`@xui/data-grid\` 是 0.x beta 子系统。它不是 Core 组件，也不是增强版 \`Table\`。Core \`Table\` 仍然是不做虚拟化的语义化 HTML 表格。本站记录 Core \`${manifest.core.version}\` 与 DataGrid \`${manifest.dataGrid.version}\` beta；请固定已发布版本。
+\`@xunserver/xui/data-grid\` 是 0.x beta 子系统。它不是 Core 组件，也不是增强版 \`Table\`。Core \`Table\` 仍然是不做虚拟化的语义化 HTML 表格。本站记录 Core \`${manifest.core.version}\` 与 DataGrid \`${manifest.dataGrid.version}\` beta；请固定已发布版本。
 
 ## 样式
 
 \`\`\`css
-@import "@xui/theme/trading-dark.css"; /* 主题令牌 */
-@import "@xui/react/styles.css";
-@import "@xui/data-grid/styles.css";
-@import "@xui/tailwind"; /* 可选 */
+@import "@xunserver/xui/theme/trading-dark.css"; /* 主题令牌 */
+@import "@xunserver/xui/styles.css";
+@import "@xunserver/xui/data-grid/styles.css";
+@import "@xunserver/xui/tailwind"; /* 可选 */
 \`\`\`
 
 ## 行标识与几何
@@ -750,14 +750,14 @@ const dataGridGuide: Record<Lang, string> = {
 DataGrid 可以在 Core 1.0 冻结后继续保持 beta。升级前请固定版本并阅读变更记录。`,
   en: `## DataGrid is a separate package
 
-\`@xui/data-grid\` is a 0.x beta subsystem. It is not a Core component and not an advanced \`Table\`. Core \`Table\` remains the semantic, non-virtualized HTML table. This site documents Core \`${manifest.core.version}\` and DataGrid \`${manifest.dataGrid.version}\` beta; pin the published versions.
+\`@xunserver/xui/data-grid\` is a 0.x beta subsystem. It is not a Core component and not an advanced \`Table\`. Core \`Table\` remains the semantic, non-virtualized HTML table. This site documents Core \`${manifest.core.version}\` and DataGrid \`${manifest.dataGrid.version}\` beta; pin the published versions.
 
 ## Styles
 
 \`\`\`css
-@import "@xui/theme/trading-dark.css";
-@import "@xui/react/styles.css";
-@import "@xui/data-grid/styles.css";
+@import "@xunserver/xui/theme/trading-dark.css";
+@import "@xunserver/xui/styles.css";
+@import "@xunserver/xui/data-grid/styles.css";
 \`\`\`
 
 ## Row identity and geometry

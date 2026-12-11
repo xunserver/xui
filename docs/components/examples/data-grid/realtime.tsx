@@ -1,4 +1,4 @@
-import { DataGrid, type DataGridColumn, type DataGridRealtimeStore } from '@xui/data-grid'
+import { DataGrid, type DataGridColumn, type DataGridRealtimeStore } from '@xunserver/xui/data-grid'
 
 interface Trade {
   id: string

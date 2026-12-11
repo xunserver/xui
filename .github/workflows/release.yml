@@ -15,11 +15,11 @@ on:
         type: boolean
         default: true
       publish_core:
-        description: Publish @xui/theme, @xui/react, @xui/tailwind
+        description: Publish @xunserver/xui/theme.css, @xunserver/xui, @xunserver/xui/tailwind
         type: boolean
         default: true
       publish_data_grid:
-        description: Publish @xui/data-grid (0.x, beta tag)
+        description: Publish @xunserver/xui/data-grid (0.x, beta tag)
         type: boolean
         default: false
 
@@ -84,11 +84,11 @@ jobs:
         run: |
           set -euo pipefail
           if [ "${{ inputs.publish_core }}" = "true" ]; then
-            THEME="$(node -p "require('./packages/theme/package.json').version")"
-            REACT="$(node -p "require('./packages/react/package.json').version")"
-            TAILWIND="$(node -p "require('./packages/tailwind/package.json').version")"
+            THEME="$(node -p "require('./packages/xui/package.json').version")"
+            REACT="$(node -p "require('./packages/xui/package.json').version")"
+            TAILWIND="$(node -p "require('./packages/xui/package.json').version")"
             if [ "$THEME" != "$REACT" ] || [ "$THEME" != "$TAILWIND" ]; then
-              echo "::error::Core package versions must match: @xui/theme=$THEME @xui/react=$REACT @xui/tailwind=$TAILWIND"
+              echo "::error::Core package versions must match: @xunserver/xui/theme.css=$THEME @xunserver/xui=$REACT @xunserver/xui/tailwind=$TAILWIND"
               exit 1
             fi
             if [ "${{ inputs.dist_tag }}" = "rc" ]; then
@@ -102,11 +102,11 @@ jobs:
             fi
           fi
           if [ "${{ inputs.publish_data_grid }}" = "true" ]; then
-            GRID="$(node -p "require('./packages/data-grid/package.json').version")"
+            GRID="$(node -p "require('./packages/xui/package.json').version")"
             case "$GRID" in
               0.*) ;;
               *)
-                echo "::error::@xui/data-grid must stay on 0.x, got $GRID"
+                echo "::error::@xunserver/xui/data-grid must stay on 0.x, got $GRID"
                 exit 1
                 ;;
             esac
@@ -123,8 +123,8 @@ jobs:
             done
           fi
           if [ "${{ inputs.publish_data_grid }}" = "true" ]; then
-            version="$(node -p "require('./packages/data-grid/package.json').version")"
-            targets+=("@xui/data-grid@$version")
+            version="$(node -p "require('./packages/xui/package.json').version")"
+            targets+=("@xunserver/xui/data-grid@$version")
           fi
 
           npm_error_code() {
@@ -165,25 +165,25 @@ jobs:
           done
 
           if [ "${{ inputs.publish_data_grid }}" = "true" ]; then
-            REACT_VERSION="$(node -p "require('./packages/react/package.json').version")"
+            REACT_VERSION="$(node -p "require('./packages/xui/package.json').version")"
             set +e
-            DEP_OUTPUT="$(npm view "@xui/react@$REACT_VERSION" version --json 2>/dev/null)"
+            DEP_OUTPUT="$(npm view "@xunserver/xui@$REACT_VERSION" version --json 2>/dev/null)"
             DEP_STATUS=$?
             set -e
 
             if [ "$DEP_STATUS" -ne 0 ]; then
               DEP_CODE="$(printf '%s' "$DEP_OUTPUT" | npm_error_code)"
               if [ "$DEP_CODE" = "E404" ]; then
-                echo "::error::@xui/react@$REACT_VERSION is not on npm. Publish Core first, then run data-grid in a separate release."
+                echo "::error::@xunserver/xui@$REACT_VERSION is not on npm. Publish Core first, then run data-grid in a separate release."
               else
-                echo "::error::Registry check failed for @xui/react@$REACT_VERSION (code: $DEP_CODE); aborting before publish."
+                echo "::error::Registry check failed for @xunserver/xui@$REACT_VERSION (code: $DEP_CODE); aborting before publish."
               fi
               exit 1
             fi
           fi
 
           if [ "${{ inputs.publish_core }}" = "true" ]; then
-            CORE_VERSION="$(node -p "require('./packages/react/package.json').version")"
+            CORE_VERSION="$(node -p "require('./packages/xui/package.json').version")"
             ERR="$(mktemp)"
             set +e
             TAGS="$(git ls-remote --tags origin "refs/tags/v$CORE_VERSION" 2>"$ERR")"
@@ -207,7 +207,7 @@ jobs:
           fi
 
           if [ "${{ inputs.publish_data_grid }}" = "true" ]; then
-            GRID_VERSION="$(node -p "require('./packages/data-grid/package.json').version")"
+            GRID_VERSION="$(node -p "require('./packages/xui/package.json').version")"
             ERR="$(mktemp)"
             set +e
             TAGS="$(git ls-remote --tags origin "refs/tags/data-grid-v$GRID_VERSION" 2>"$ERR")"
@@ -253,7 +253,7 @@ jobs:
             npm publish "$tgz" "${DRY[@]}" --provenance --access public --tag "$tag"
           }
 
-          for pkg in @xui/theme @xui/react @xui/tailwind; do
+          for pkg in @xunserver/xui/theme.css @xunserver/xui @xunserver/xui/tailwind; do
             pack_and_publish "$pkg" "${{ inputs.dist_tag }}"
           done
       - name: Publish DataGrid beta
@@ -280,7 +280,7 @@ jobs:
             npm publish "$tgz" "${DRY[@]}" --provenance --access public --tag "$tag"
           }
 
-          pack_and_publish @xui/data-grid beta
+          pack_and_publish @xunserver/xui/data-grid beta
 
   tag:
     name: tag
@@ -301,7 +301,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          VERSION="$(node -p "require('./packages/react/package.json').version")"
+          VERSION="$(node -p "require('./packages/xui/package.json').version")"
           gh release create "v$VERSION" --target "$GITHUB_SHA" --title "v$VERSION" --generate-notes
       - name: Create DataGrid release
         if: ${{ inputs.publish_data_grid }}
@@ -310,5 +310,5 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          VERSION="$(node -p "require('./packages/data-grid/package.json').version")"
+          VERSION="$(node -p "require('./packages/xui/package.json').version")"
           gh release create "data-grid-v$VERSION" --target "$GITHUB_SHA" --title "data-grid v$VERSION" --generate-notes

@@ -1,4 +1,4 @@
-import { Breadcrumb } from '@xui/react'
+import { Breadcrumb } from '@xunserver/xui'
 
 export default function BreadcrumbBasic() {
   return (

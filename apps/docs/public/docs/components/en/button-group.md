@@ -2,8 +2,8 @@
 name: ButtonGroup
 slug: button-group
 category: actions
-package: "@xui/react"
-importPath: "@xui/react/button-group"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/button-group"
 stability: stable
 since: 1.0.0-rc.0
 summary: Joins related buttons into one horizontal or vertical control group.
@@ -56,7 +56,7 @@ ButtonGroup removes the doubled border between adjacent buttons. It is presentat
 ## Usage
 
 ```tsx
-import { Button, ButtonGroup } from '@xui/react'
+import { Button, ButtonGroup } from '@xunserver/xui'
 
 <ButtonGroup>
   <Button>Day</Button>
@@ -64,7 +64,7 @@ import { Button, ButtonGroup } from '@xui/react'
 </ButtonGroup>
 ```
 
-Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/button-group`. Only components that own browser state need a client boundary.
+Server-safe: import the namespace from `@xunserver/xui` or the part from `@xunserver/xui/button-group`. Only components that own browser state need a client boundary.
 
 ## Props
 
@@ -115,7 +115,7 @@ Join related buttons into one group with shared borders and spacing.
 Published source: [`docs/examples/button-group/basic.tsx`](../examples/button-group/basic.tsx).
 
 ```tsx
-import { Button, ButtonGroup } from '@xui/react'
+import { Button, ButtonGroup } from '@xunserver/xui'
 
 export default function ButtonGroupBasic() {
   return (

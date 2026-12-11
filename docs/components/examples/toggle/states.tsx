@@ -1,4 +1,4 @@
-import { Toggle } from '@xui/react'
+import { Toggle } from '@xunserver/xui'
 
 export default function ToggleStates() {
   return (

@@ -2,8 +2,8 @@
 name: Combobox
 slug: combobox
 category: forms
-package: "@xui/react"
-importPath: "@xui/react/combobox"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/combobox"
 stability: stable
 since: 1.0.0-rc.0
 summary: Filterable single-select input with separate query and value state.
@@ -80,7 +80,7 @@ Combobox filters a list as the user types. The application owns the option data 
 ## Usage
 
 ```tsx
-import { Combobox } from '@xui/react'
+import { Combobox } from '@xunserver/xui'
 
 <Combobox.Root>
   <Combobox.Input aria-label="Instrument" />
@@ -88,7 +88,7 @@ import { Combobox } from '@xui/react'
 </Combobox.Root>
 ```
 
-Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/combobox`. Only components that own browser state need a client boundary.
+Server-safe: import the namespace from `@xunserver/xui` or the part from `@xunserver/xui/combobox`. Only components that own browser state need a client boundary.
 
 ## Props
 
@@ -215,7 +215,7 @@ Type to filter options, then select one value.
 Published source: [`docs/examples/combobox/basic.tsx`](../examples/combobox/basic.tsx).
 
 ```tsx
-import { Combobox } from '@xui/react'
+import { Combobox } from '@xunserver/xui'
 
 export default function ComboboxBasic() {
   return (
@@ -241,7 +241,7 @@ Published source: [`docs/examples/combobox/controlled.tsx`](../examples/combobox
 
 ```tsx
 import { useState } from 'react'
-import { Combobox } from '@xui/react'
+import { Combobox } from '@xunserver/xui'
 
 export default function ComboboxControlled() {
   const [value, setValue] = useState('')

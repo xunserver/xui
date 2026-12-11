@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Toast, Tooltip } from '@xui/react'
+import { Toast, Tooltip } from '@xunserver/xui'
 import { marketData } from './store/market-data-store.js'
 import { AppShell } from './shell/AppShell.js'
 import { TopToolbar } from './shell/TopToolbar.js'

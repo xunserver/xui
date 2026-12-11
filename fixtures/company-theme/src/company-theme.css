@@ -1,7 +1,7 @@
 /*
  * Company replacement theme. It supplies the complete semantic contract
  * without importing trading-dark.css or trading-light.css. Shared reference
- * tokens and density control heights come from @xui/theme/tokens.css.
+ * tokens and density control heights come from @xunserver/xui/theme/tokens.css.
  */
 @layer xui.tokens {
   [data-xui-theme='company'] {

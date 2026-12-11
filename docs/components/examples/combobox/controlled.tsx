@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Combobox } from '@xui/react'
+import { Combobox } from '@xunserver/xui'
 
 export default function ComboboxControlled() {
   const [value, setValue] = useState('')

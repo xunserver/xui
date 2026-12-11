@@ -3,8 +3,8 @@ name: Pagination
 nameZh: 分页
 slug: pagination
 category: navigation
-package: "@xui/react"
-importPath: "@xui/react/pagination"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/pagination"
 stability: stable
 since: 1.0.0-rc.0
 summary: 带省略号、上一页和下一页控件的分页导航。
@@ -70,12 +70,12 @@ Pagination 提供页码、上一页、下一页和省略号，当前页明确标
 长列表或表格需要分页时使用；无限滚动或虚拟列表由 DataGrid 自己管理。
 
 ```tsx
-import { Pagination } from '@xui/react'
+import { Pagination } from '@xunserver/xui'
 
 <Pagination page={3} pageCount={10} onPageChange={() => {}} />
 ```
 
-服务端安全（Server-safe）： 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/pagination` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+服务端安全（Server-safe）： 可以从 `@xunserver/xui` 导入命名空间，或从 `@xunserver/xui/pagination` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
 ## 属性
 ### `Pagination`
@@ -135,7 +135,7 @@ import { Pagination } from '@xui/react'
 
 ```tsx
 import { useState } from 'react'
-import { Pagination } from '@xui/react'
+import { Pagination } from '@xunserver/xui'
 
 export default function PaginationBasic() {
   const [page, setPage] = useState(3)

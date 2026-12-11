@@ -1,7 +1,4 @@
 {
   "files": [],
-  "references": [
-    { "path": "./packages/react" },
-    { "path": "./packages/data-grid" }
-  ]
+  "references": [{ "path": "./packages/xui" }]
 }

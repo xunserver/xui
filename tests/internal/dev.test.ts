@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { isDevelopment } from '../../packages/react/src/internal/dev.ts'
+import { isDevelopment } from '../../packages/xui/src/internal/dev.ts'
 
 describe('isDevelopment', () => {
   afterEach(() => {

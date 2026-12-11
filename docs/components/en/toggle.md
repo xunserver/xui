@@ -2,8 +2,8 @@
 name: Toggle
 slug: toggle
 category: actions
-package: "@xui/react"
-importPath: "@xui/react/toggle"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/toggle"
 stability: stable
 since: 1.0.0-rc.0
 summary: Two-state action button with a pressed state.
@@ -64,12 +64,12 @@ Toggle is a button that stays pressed. Use it for formatting or view modes; use 
 ## Usage
 
 ```tsx
-import { Toggle } from '@xui/react'
+import { Toggle } from '@xunserver/xui'
 
 <Toggle defaultPressed>Bold</Toggle>
 ```
 
-Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/toggle`. Only components that own browser state need a client boundary.
+Server-safe: import the namespace from `@xunserver/xui` or the part from `@xunserver/xui/toggle`. Only components that own browser state need a client boundary.
 
 ## Props
 

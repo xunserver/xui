@@ -1,4 +1,4 @@
-import { Button, Dialog, Popover } from '@xui/react'
+import { Button, Dialog, Popover } from '@xunserver/xui'
 import { ComponentProbe } from './ComponentProbe.tsx'
 import { DataGridProbe } from './DataGridProbe.tsx'
 import { DatePickerLocaleProbe } from './DatePickerLocaleProbe.tsx'

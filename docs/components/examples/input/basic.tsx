@@ -1,4 +1,4 @@
-import { Input } from '@xui/react'
+import { Input } from '@xunserver/xui'
 
 export default function InputBasic() {
   return (

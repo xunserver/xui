@@ -29,8 +29,8 @@ describe.each([
   ['trading-dark', 'dark'],
   ['trading-light', 'light'],
 ])('%s theme', (theme, colorScheme) => {
-  const css = readCss(`packages/theme/src/${theme}.css`)
-  const tokens = themeTokens(`packages/theme/src/${theme}.css`, `[data-xui-theme='${theme}']`)
+  const css = readCss(`packages/xui/src/theme/${theme}.css`)
+  const tokens = themeTokens(`packages/xui/src/theme/${theme}.css`, `[data-xui-theme='${theme}']`)
 
   it('defines the complete semantic token contract', () => {
     for (const name of required) {
@@ -57,7 +57,7 @@ describe.each([
 
 describe('theme scoping', () => {
   it('applies trading-dark when no theme attribute is present', () => {
-    expect(readCss('packages/theme/src/trading-dark.css')).toContain(
+    expect(readCss('packages/xui/src/theme/trading-dark.css')).toContain(
       ':where(:root:not([data-xui-theme]))',
     )
   })

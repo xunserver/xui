@@ -3,8 +3,8 @@ name: Panel
 nameZh: 面板
 slug: panel
 category: desktop
-package: "@xui/react"
-importPath: "@xui/react/panel"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/panel"
 stability: stable
 since: 1.0.0-rc.0
 summary: 带可选页眉和可滚动主体的高密度表面容器。
@@ -67,7 +67,7 @@ Panel 是桌面布局中的高密度表面，可带页眉，主体区域独立�
 需要把复杂内容分块并让主体滚动时使用；需要滑入面板时用 Drawer。
 
 ```tsx
-import { Panel } from '@xui/react'
+import { Panel } from '@xunserver/xui'
 
 <Panel.Root>
   <Panel.Header>Positions</Panel.Header>
@@ -75,7 +75,7 @@ import { Panel } from '@xui/react'
 </Panel.Root>
 ```
 
-Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/panel` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+Server-safe: 可以从 `@xunserver/xui` 导入命名空间，或从 `@xunserver/xui/panel` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
 ## Props
 

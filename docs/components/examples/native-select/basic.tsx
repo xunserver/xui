@@ -1,4 +1,4 @@
-import { NativeSelect } from '@xui/react'
+import { NativeSelect } from '@xunserver/xui'
 
 export default function NativeSelectBasic() {
   return (

@@ -1,4 +1,4 @@
-import { Input, InputGroup } from '@xui/react'
+import { Input, InputGroup } from '@xunserver/xui'
 
 export default function InputGroupBasic() {
   return (

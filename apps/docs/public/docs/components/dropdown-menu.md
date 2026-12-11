@@ -3,8 +3,8 @@ name: DropdownMenu
 nameZh: 下拉菜单
 slug: dropdown-menu
 category: overlay
-package: "@xui/react"
-importPath: "@xui/react/dropdown-menu"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/dropdown-menu"
 stability: stable
 since: 1.0.0-rc.0
 summary: 由按钮触发的菜单，支持复选、单选和嵌套子菜单。
@@ -122,7 +122,7 @@ DropdownMenu 由按钮触发，提供完整的菜单键盘模型，并支持复�
 需要把一组命令收进按钮菜单时使用；需要导航时通过 `render` 组合链接组件。
 
 ```tsx
-import { DropdownMenu } from '@xui/react'
+import { DropdownMenu } from '@xunserver/xui'
 
 <DropdownMenu.Root>
   <DropdownMenu.Trigger>Actions</DropdownMenu.Trigger>
@@ -130,7 +130,7 @@ import { DropdownMenu } from '@xui/react'
 </DropdownMenu.Root>
 ```
 
-服务端安全（Server-safe）： 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/dropdown-menu` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+服务端安全（Server-safe）： 可以从 `@xunserver/xui` 导入命名空间，或从 `@xunserver/xui/dropdown-menu` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
 ## 属性
 ### `DropdownMenu.Root`
@@ -357,7 +357,7 @@ _None._
 已发布源码：[`docs/examples/dropdown-menu/basic.tsx`](../examples/dropdown-menu/basic.tsx)。
 
 ```tsx
-import { DropdownMenu } from '@xui/react'
+import { DropdownMenu } from '@xunserver/xui'
 
 export default function DropdownMenuBasic() {
   return (
@@ -396,7 +396,7 @@ export default function DropdownMenuBasic() {
 已发布源码：[`docs/examples/dropdown-menu/placement.tsx`](../examples/dropdown-menu/placement.tsx)。
 
 ```tsx
-import { DropdownMenu } from '@xui/react'
+import { DropdownMenu } from '@xunserver/xui'
 
 export default function DropdownMenuPlacement() {
   return (

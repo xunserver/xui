@@ -2,8 +2,8 @@
 name: Resizable
 slug: resizable
 category: desktop
-package: "@xui/react"
-importPath: "@xui/react/resizable"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/resizable"
 stability: stable
 since: 1.0.0-rc.0
 summary: Split layout with explicit percentage or pixel panel sizes.
@@ -70,7 +70,7 @@ Resizable splits space between panels. Every size is explicit and the applicatio
 ## Usage
 
 ```tsx
-import { Resizable } from '@xui/react'
+import { Resizable } from '@xunserver/xui'
 
 <Resizable.Root>
   <Resizable.Panel id="left" initialSize="40%">Left</Resizable.Panel>
@@ -79,7 +79,7 @@ import { Resizable } from '@xui/react'
 </Resizable.Root>
 ```
 
-Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/resizable`. Only components that own browser state need a client boundary.
+Server-safe: import the namespace from `@xunserver/xui` or the part from `@xunserver/xui/resizable`. Only components that own browser state need a client boundary.
 
 ## Props
 

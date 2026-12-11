@@ -11,8 +11,8 @@ import {
   Select,
   useLocale,
   VisuallyHidden,
-} from '@xui/react'
-import { DataGrid } from '@xui/data-grid'
+} from '@xunserver/xui'
+import { DataGrid } from '@xunserver/xui/data-grid'
 
 function LocaleReadout() {
   return <output data-testid="release-locale">{useLocale()}</output>

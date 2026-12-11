@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { contrastRatio, parseCustomProperties, readCss, resolveToken, themeTokens } from './css-tokens.ts'
 
-const reference = parseCustomProperties(readCss('packages/theme/src/tokens.css'))
+const reference = parseCustomProperties(readCss('packages/xui/src/theme/tokens.css'))
 
 const textPairs: Array<[string, string]> = [
   ['--xui-foreground', '--xui-background'],
@@ -29,7 +29,7 @@ const uiPairs: Array<[string, string]> = [
 ]
 
 describe.each(['trading-dark', 'trading-light'])('%s palette contrast', (theme) => {
-  const tokens = themeTokens(`packages/theme/src/${theme}.css`, `[data-xui-theme='${theme}']`)
+  const tokens = themeTokens(`packages/xui/src/theme/${theme}.css`, `[data-xui-theme='${theme}']`)
   const value = (name: string) => resolveToken(name, tokens, reference)
 
   it.each(textPairs)('%s on %s meets WCAG AA text contrast', (foreground, background) => {

@@ -2,8 +2,8 @@
 name: Popover
 slug: popover
 category: overlay
-package: "@xui/react"
-importPath: "@xui/react/popover"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/popover"
 stability: stable
 since: 1.0.0-rc.0
 summary: Non-modal floating surface anchored to a trigger.
@@ -79,7 +79,7 @@ Popover anchors an interactive floating panel to a trigger. Use Tooltip for non-
 ## Usage
 
 ```tsx
-import { Popover } from '@xui/react'
+import { Popover } from '@xunserver/xui'
 
 <Popover.Root>
   <Popover.Trigger>Details</Popover.Trigger>
@@ -87,7 +87,7 @@ import { Popover } from '@xui/react'
 </Popover.Root>
 ```
 
-Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/popover`. Only components that own browser state need a client boundary.
+Server-safe: import the namespace from `@xunserver/xui` or the part from `@xunserver/xui/popover`. Only components that own browser state need a client boundary.
 
 ## Props
 
@@ -201,7 +201,7 @@ Open an anchored panel with interactive content from a trigger.
 Published source: [`docs/examples/popover/basic.tsx`](../examples/popover/basic.tsx).
 
 ```tsx
-import { Popover } from '@xui/react'
+import { Popover } from '@xunserver/xui'
 
 export default function PopoverBasic() {
   return (
@@ -226,7 +226,7 @@ Published source: [`docs/examples/popover/controlled.tsx`](../examples/popover/c
 
 ```tsx
 import { useState } from 'react'
-import { Popover } from '@xui/react'
+import { Popover } from '@xunserver/xui'
 
 export default function PopoverControlled() {
   const [open, setOpen] = useState(false)
@@ -253,7 +253,7 @@ Place the anchored panel to the right and let it avoid collisions on narrow scre
 Published source: [`docs/examples/popover/placement.tsx`](../examples/popover/placement.tsx).
 
 ```tsx
-import { Popover } from '@xui/react'
+import { Popover } from '@xunserver/xui'
 
 export default function PopoverPlacement() {
   return (

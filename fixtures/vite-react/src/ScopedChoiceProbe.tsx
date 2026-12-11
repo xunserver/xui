@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Combobox, Select } from '@xui/react'
+import { Combobox, Select } from '@xunserver/xui'
 
 const instruments = [
   { value: 'aapl', label: 'Apple' },

@@ -3,8 +3,8 @@ name: Select
 nameZh: 选择器
 slug: select
 category: forms
-package: "@xui/react"
-importPath: "@xui/react/select"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/select"
 stability: stable
 since: 1.0.0-rc.0
 summary: 自定义单选列表箱，使用受控值。
@@ -102,7 +102,7 @@ Select 是带样式的单选列表箱。它把选中值、展开状态和浮层�
 用 `defaultValue` 提供非受控初始值，并为触发器提供可访问名称。
 
 ```tsx
-import { Select } from '@xui/react'
+import { Select } from '@xunserver/xui'
 
 <Select.Root defaultValue="aapl">
   <Select.Trigger aria-label="Symbol"><Select.Value /></Select.Trigger>
@@ -110,7 +110,7 @@ import { Select } from '@xui/react'
 </Select.Root>
 ```
 
-Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/select` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+Server-safe: 可以从 `@xunserver/xui` 导入命名空间，或从 `@xunserver/xui/select` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
 ## Props
 

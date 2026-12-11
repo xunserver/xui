@@ -2,8 +2,8 @@
 name: ContextMenu
 slug: context-menu
 category: overlay
-package: "@xui/react"
-importPath: "@xui/react/context-menu"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/context-menu"
 stability: stable
 since: 1.0.0-rc.0
 summary: Pointer-positioned menu opened by right click or the context-menu key.
@@ -110,7 +110,7 @@ ContextMenu opens at the pointer or at the focused region. It shares item behavi
 ## Usage
 
 ```tsx
-import { ContextMenu } from '@xui/react'
+import { ContextMenu } from '@xunserver/xui'
 
 <ContextMenu.Root>
   <ContextMenu.Trigger>Right-click this region</ContextMenu.Trigger>
@@ -118,7 +118,7 @@ import { ContextMenu } from '@xui/react'
 </ContextMenu.Root>
 ```
 
-Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/context-menu`. Only components that own browser state need a client boundary.
+Server-safe: import the namespace from `@xunserver/xui` or the part from `@xunserver/xui/context-menu`. Only components that own browser state need a client boundary.
 
 ## Props
 
@@ -342,7 +342,7 @@ Right-click a target to open a menu and run a command.
 Published source: [`docs/examples/context-menu/basic.tsx`](../examples/context-menu/basic.tsx).
 
 ```tsx
-import { ContextMenu } from '@xui/react'
+import { ContextMenu } from '@xunserver/xui'
 
 export default function ContextMenuBasic() {
   return (
@@ -373,7 +373,7 @@ Show checked state for checkbox and radio items in one menu.
 Published source: [`docs/examples/context-menu/selection.tsx`](../examples/context-menu/selection.tsx).
 
 ```tsx
-import { ContextMenu } from '@xui/react'
+import { ContextMenu } from '@xunserver/xui'
 
 export default function ContextMenuSelection() {
   return (
