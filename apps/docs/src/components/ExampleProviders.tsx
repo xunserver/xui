@@ -1,17 +1,19 @@
 import { useEffect, useState, type ReactNode } from 'react'
-import { Toast, Tooltip } from '@xui/react'
+import { LocaleProvider, Toast, Tooltip } from '@xui/react'
 
-export function ExampleProviders({ children }: { children: ReactNode }) {
+export function ExampleProviders({ children, locale = 'en' }: { children: ReactNode; locale?: string }) {
   const [mounted, setMounted] = useState(false)
   useEffect(() => {
     setMounted(true)
   }, [])
   return (
-    <Tooltip.Provider>
-      <Toast.Provider>
-        {children}
-        {mounted ? <Toast.Viewport /> : null}
-      </Toast.Provider>
-    </Tooltip.Provider>
+    <LocaleProvider locale={locale}>
+      <Tooltip.Provider>
+        <Toast.Provider>
+          {children}
+          {mounted ? <Toast.Viewport /> : null}
+        </Toast.Provider>
+      </Tooltip.Provider>
+    </LocaleProvider>
   )
 }
