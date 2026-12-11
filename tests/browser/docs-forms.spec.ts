@@ -1,6 +1,40 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 
+type Rgba = [number, number, number, number]
+
+function parseColor(value: string): Rgba {
+  const srgb = /^color\(srgb ([\d.]+) ([\d.]+) ([\d.]+)(?: \/ ([\d.]+))?\)$/.exec(value)
+  if (srgb !== null) {
+    return [
+      Number(srgb[1]) * 255,
+      Number(srgb[2]) * 255,
+      Number(srgb[3]) * 255,
+      Number(srgb[4] ?? 1),
+    ]
+  }
+  const match = /rgba?\(([^)]+)\)/.exec(value)
+  if (match === null) return [0, 0, 0, 0]
+  const parts = (match[1] ?? '').split(',').map((part) => Number(part.trim()))
+  return [parts[0] ?? 0, parts[1] ?? 0, parts[2] ?? 0, parts[3] ?? 1]
+}
+
+function luminance([red, green, blue]: Rgba): number {
+  const channel = (value: number) => {
+    const normalized = value / 255
+    return normalized <= 0.03928
+      ? normalized / 12.92
+      : ((normalized + 0.055) / 1.055) ** 2.4
+  }
+  return 0.2126 * channel(red) + 0.7152 * channel(green) + 0.0722 * channel(blue)
+}
+
+function contrast(foreground: Rgba, background: Rgba): number {
+  const first = luminance(foreground)
+  const second = luminance(background)
+  return (Math.max(first, second) + 0.05) / (Math.min(first, second) + 0.05)
+}
+
 const ROUND_TWO_COMPONENTS = [
   'button-group',
   'icon-button',
@@ -285,5 +319,56 @@ test('installation code blocks are keyboard-focusable and copyable at narrow wid
         ).toEqual([])
       }
     }
+  }
+})
+
+test('calendar selected day keeps 4.5:1 while resting, hovered, and focused', async ({ page }) => {
+  for (const theme of ['trading-dark', 'trading-light']) {
+    await page.goto('/components/calendar/')
+    await page.evaluate((value) => {
+      localStorage.setItem('xui-docs-theme', value)
+      document.documentElement.dataset.xuiTheme = value
+    }, theme)
+    const selected = page.locator('.xui-calendar-day[data-selected]')
+    await expect(selected).toBeVisible()
+
+    const read = () =>
+      selected.evaluate((element) => {
+        const style = getComputedStyle(element)
+        return { foreground: style.color, background: style.backgroundColor }
+      })
+
+    const resting = await read()
+    expect(
+      contrast(parseColor(resting.foreground), parseColor(resting.background)),
+      `${theme} resting`,
+    ).toBeGreaterThanOrEqual(4.5)
+
+    await selected.hover()
+    await page.waitForTimeout(200)
+    const hovered = await read()
+    expect(
+      contrast(parseColor(hovered.foreground), parseColor(hovered.background)),
+      `${theme} hovered`,
+    ).toBeGreaterThanOrEqual(4.5)
+
+    await page.mouse.move(1, 1)
+    await selected.focus()
+    const focused = await read()
+    expect(
+      contrast(parseColor(focused.foreground), parseColor(focused.background)),
+      `${theme} focused`,
+    ).toBeGreaterThanOrEqual(4.5)
+
+    const other = page.locator('.xui-calendar-day[data-date="2026-03-06"]')
+    await other.evaluate((element) => element.setAttribute('data-today', ''))
+    await page.waitForTimeout(200)
+    const today = await other.evaluate((element) => {
+      const style = getComputedStyle(element)
+      return { background: style.backgroundColor, border: style.borderTopColor }
+    })
+    expect(today.background).not.toBe(focused.background)
+    expect(parseColor(today.background)[3]).toBe(0)
+    expect(parseColor(today.border)[3]).toBeGreaterThan(0)
   }
 })

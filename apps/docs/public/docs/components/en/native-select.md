@@ -35,6 +35,7 @@ theming:
     - --native-select-bg
     - --native-select-border
     - --native-select-fg
+    - --native-select-icon
 related:
   - field
   - input
@@ -124,6 +125,7 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 - `--native-select-bg`
 - `--native-select-border`
 - `--native-select-fg`
+- `--native-select-icon`
 
 ## Examples
 

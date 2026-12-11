@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceHash": "sha256:7b6e48823f04ea7e38b31ec4f36d14d95a398737ef3cb74af725a706d5166e7e",
+  "sourceHash": "sha256:cd7738ad3afe6b2fb3236a75e239d97b8a77eaca039348ffa3af653bbe041e35",
   "generatedBy": "scripts/docs/build.mjs",
   "releaseStage": "pre-1.0",
   "defaultLocale": "zh-CN",
@@ -2913,7 +2913,8 @@
         "--combobox-bg",
         "--combobox-border",
         "--combobox-content-bg",
-        "--combobox-content-border"
+        "--combobox-content-border",
+        "--combobox-icon"
       ],
       "a11y": {
         "keyboard": [
@@ -4765,7 +4766,8 @@
       "cssVariables": [
         "--native-select-bg",
         "--native-select-border",
-        "--native-select-fg"
+        "--native-select-fg",
+        "--native-select-icon"
       ],
       "a11y": {
         "keyboard": [
