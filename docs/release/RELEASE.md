@@ -195,9 +195,12 @@ GitHub environment 参考：
 | 当前状态 | 命令 | 结果 |
 | --- | --- | --- |
 | 当前已提交 `1.0.0-rc.0`（pre mode） | `pnpm changeset pre enter rc` | 退出 1：`cannot be run when in pre mode`，这是预期 |
-| 当前 pre mode，需要下一个 RC | `pnpm changeset version` | `1.0.0-rc.1` |
+| 当前 pre mode，需要下一个 RC | `pnpm changeset version` | `1.0.0-rc.1`（前提是有待发布 changeset） |
 | 退出预发布，转正式版 | `pnpm changeset pre exit` 然后 `pnpm changeset version` | `1.0.0`，`.changeset/pre.json` 被删除 |
 | 非 pre 状态，开始 RC 线 | `pnpm changeset pre enter rc` 然后 `pnpm changeset version` | 进入 `-rc.<n>` 版本线 |
+
+如果 `.changeset/` 中没有待发布 changeset，`changeset version` 不会产生新版本；
+先用 `pnpm changeset` 添加并提交一个 changeset，再执行版本化。
 
 RC 版本提交：
 
