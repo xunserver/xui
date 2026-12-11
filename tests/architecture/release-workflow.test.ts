@@ -277,6 +277,7 @@ describe('release runbook', () => {
       '0.0.0-stage',
       '--no-provenance',
       '--provenance=false',
+      '--tag rc',
       'tag/Release 归属',
       '1.0.0-rc.1',
     ]) {
@@ -284,6 +285,19 @@ describe('release runbook', () => {
     }
     expect(document).toContain('github-pages')
     expect(document).toContain('protected: false')
+  })
+
+  it('documents staged tag/provenance verification and direct publish permission', () => {
+    expect(document).toContain(
+      'npm stage publish "$PACK_DIR"/*.tgz --access public --tag rc --no-provenance --dry-run',
+    )
+    expect(document).toContain(
+      'You must specify a tag using --tag when publishing a prerelease version.',
+    )
+    expect(document).toMatch(/必须显式勾选允许\*\*直接[\s\S]*?npm publish/)
+    expect(document).toMatch(/npm stage publish[\s\S]*?默认允许/)
+    expect(document).toContain('不能证明 scope 所有权')
+    expect(document).toContain('`npm-publish` 单项对照')
   })
 
   it('documents the dry-run boundary and the 1.0.1 patch recovery', () => {

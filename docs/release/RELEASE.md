@@ -72,24 +72,32 @@ GitHub Release 都必须绑定这同一组值。
    npm publish "$PACK_DIR"/*.tgz --access public --tag rc --no-provenance
    # 等价写法：--provenance=false
    ```
-   不要修改 `publishConfig.provenance`；workflow 的 OIDC 发布需要它。
+   预发布版本必须显式带 `--tag rc`；npm 11.15.0 在缺少 `--tag` 时会以
+   `You must specify a tag using --tag when publishing a prerelease version.`
+   退出。不要修改 `publishConfig.provenance`；workflow 的 OIDC 发布需要它。
 2. **npm 官方 staged 首发**：适合需要审批的新包。staged 发布需要 npm CLI
    **11.15.0** 或更高、Node 22.14 或更高；新包会先创建一个公开的
    `0.0.0-stage` 占位包，stage 内容在审批前不可见。stage 本身不要求 2FA，
    审批必须由 maintainer 用 2FA 完成：
    ```bash
-   # 本地无法生成 provenance，staged 发布同样需要关闭它
-   NPM_CONFIG_PROVENANCE=false npm stage publish "$PACK_DIR"/*.tgz --access public
+   # 先用真实 tarball 做 dry-run，只验证打包和参数，不会 stage
+   npm stage publish "$PACK_DIR"/*.tgz --access public --tag rc --no-provenance --dry-run
+   # 正式 stage：--tag rc 对预发布版本是必需的
+   npm stage publish "$PACK_DIR"/*.tgz --access public --tag rc --no-provenance
    npm stage list @xunserver/xui
    npm stage approve <stage-id>
-   # 如果 staged 发布没有带上 rc 标签，审批后再设置：
-   npm dist-tag add @xunserver/xui@<version> rc
    ```
+   `--no-provenance` 必须作为命令行选项传入；`NPM_CONFIG_PROVENANCE=false`
+   可能被 tarball 内的 `publishConfig.provenance=true` 覆盖。不要把
+   `--tag rc` 留到审批后补：npm 在 stage 阶段就会拒绝缺少 tag 的预发布版本。
    有 bypass 2FA 的 granular token 也不能绕过 staged 审批的 2FA。
 3. **已有包的 Trusted Publisher**：仅适用于包已经存在于 npm 之后。在
    `@xunserver/xui` 的 package settings 中配置 GitHub Actions publisher：
    Organization/user `xunserver`、Repository `xui`、Workflow filename
-   `release.yml`、Environment `npm-publish`。新建的 trusted publisher 配置必须在
+   `release.yml`、Environment `npm-publish`。必须显式勾选允许**直接
+   `npm publish`**；新建配置默认允许 `npm stage publish`，但直接发布是独立的
+   可选权限，而 workflow 使用的是直接 `npm publish`。如果还要在回滚时移动
+   dist-tag，同时允许 dist-tag 管理。新建的 trusted publisher 配置必须在
    **2 天**内完成第一次成功的 OIDC 发布，否则配置失效。
 
 官方参考：
@@ -137,26 +145,56 @@ dry-run 会跳过 `npm publish`。第一次 OIDC 正式发布必须是新的已�
 “已存在/未存在 × dry-run/real”、tag 已存在、registry 非 E404 错误、dry-run
 跳过发布和 patch 版本门禁；测试不会触发真实发布。
 
+### 3.5 用真实 RC tarball 独立验证首发参数
+
+对当前 `1.0.0-rc.0` 的真实 tarball，用 npm 11.15.0 做过以下 dry-run 验证
+（不 stage、不发布、不写 registry）：
+
+```bash
+# 1. 缺少 --tag：预发布版本被拒绝
+npm stage publish <tarball> --access public --no-provenance --dry-run
+# exit 1: You must specify a tag using --tag when publishing a prerelease version.
+
+# 2. 显式 --tag rc + 命令行 --no-provenance：通过
+npm stage publish <tarball> --access public --tag rc --no-provenance --dry-run
+# exit 0: ... has been staged with tag rc (dry-run)
+
+# 3. 直接发布路径同样需要 --tag rc
+npm publish <tarball> --access public --tag rc --no-provenance --dry-run
+# exit 0
+```
+
+这些 dry-run 只验证 tarball、参数和 npm 的预发布 tag 规则；不会生成
+provenance 签名，也不会验证 2FA、OIDC、environment 审批或真实 registry 写入。
+
 ## 4. Owner 配置清单（账户与仓库设置，代码不能代替）
 
 1. **npm scope 与发布权限**：owner 的 npm 账户必须是 `@xunserver` org 的
-   owner/maintainer，或拥有 `@xunserver/xui` 的发布权限。首次发布前确认包名
-   在 npm 上未被占用（404）。若 scope 尚未创建，只有 npm org owner 能创建。
-2. **直接发布权限**：本地直发需要 npm 账户启用 2FA，或使用带 bypass 2FA 的
-   granular token；staged 审批必须 2FA，bypass token 无效。
+   owner/maintainer，或拥有 `@xunserver/xui` 的发布权限。公开 registry 对
+   `1.0.0-rc.0` 返回 `E404` 只能说明该版本未发布，**不能证明 scope 所有权或
+   创建权限**；owner 必须在 npm 账户设置中确认 `@xunserver` scope 的归属和
+   发布权限。若 scope 尚未创建，只有 npm org owner 能创建。
+2. **直接发布权限与 2FA**：本地直发需要 npm 账户启用 2FA，或使用带 bypass
+   2FA 的 granular token；staged 审批必须 2FA，bypass token 无效。没有 2FA 的
+   账户无法完成首发或 staged 审批。
 3. **GitHub `npm-publish` environment**：当前仓库的 environments 只有
-   `github-pages`，`npm-publish` 不存在。GitHub 在第一次引用不存在的
-   environment 时会**自动创建一个没有保护规则的 environment**，所以 owner
-   必须在第一次 dry-run 之前手工创建 `npm-publish`，并核对：
+   `github-pages`，`npm-publish` 不存在。注意 API 证据的边界：未认证的公共
+   列表可以返回 200 但只显示公开可见的 environment，`npm-publish` 单项对照
+   GET 返回 404；最终以 owner 登录 GitHub Settings 看到的实况为准。GitHub 在
+   第一次引用不存在的 environment 时会**自动创建一个没有保护规则的
+   environment**，所以 owner 必须在第一次 dry-run 之前手工创建
+   `npm-publish`，并核对：
    - required reviewers（owner 审批），关闭 bypass；
    - deployment branch policy 只允许 `main`；
    - 与 branch protection 一起确认发布只能从受保护的 `main` 触发。
-4. **`main` 的 branch protection**：当前 GitHub API 显示 `protected: false`。
-   owner 需要启用：要求 PR、要求 CI 的 `verify` 通过、禁止 force push、禁止
-   删除分支；可选地为 `v*` tag 增加保护。
-5. **Trusted Publisher 的两天窗口**：配置完成后必须在 2 天内完成首次 OIDC
-   发布；否则重新配置。第一次 OIDC 发布使用 `npm-publish` environment 和
-   `id-token: write`，不使用长期 token。
+4. **`main` 的 branch protection**：当前公开分支 API 显示
+   `protected: false`。owner 需要在 Settings 中启用：要求 PR、要求 CI 的
+   `verify` 通过、禁止 force push、禁止删除分支；可选地为 `v*` tag 增加保护。
+5. **Trusted Publisher 的直接发布权限与两天窗口**：配置完成后必须在 2 天内
+   完成首次 OIDC 发布；否则重新配置。必须显式允许**直接 `npm publish`**；
+   `npm stage publish` 默认允许，但直接发布是独立的可选权限，workflow 用的是
+   直接发布。回滚需要移动 dist-tag 时，同时允许 dist-tag 管理。第一次 OIDC
+   发布使用 `npm-publish` environment 和 `id-token: write`，不使用长期 token。
 6. **package.json 元数据**：`repository.url` 必须精确匹配
    `git+https://github.com/xunserver/xui.git`；仓库公开；首次发布显式
    `--access public`。
