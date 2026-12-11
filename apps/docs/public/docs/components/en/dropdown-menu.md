@@ -51,6 +51,9 @@ examples:
   - id: basic
     title: Basic usage
     description: Open a menu from a button and run a command.
+  - id: placement
+    title: Placement and alignment
+    description: Place the menu above the trigger and align it to the end with side and align.
 propDefaults:
   side: bottom
   distance: "4"
@@ -376,6 +379,35 @@ export default function DropdownMenuBasic() {
               <DropdownMenu.Item typeaheadText="Export">Export</DropdownMenu.Item>
             </DropdownMenu.SubContent>
           </DropdownMenu.Sub>
+        </DropdownMenu.Content>
+      </DropdownMenu.Root>
+    </div>
+  )
+}
+```
+
+### Placement and alignment
+
+Place the menu above the trigger and align it to the end with side and align.
+
+Published source: [`docs/examples/dropdown-menu/placement.tsx`](../examples/dropdown-menu/placement.tsx).
+
+```tsx
+import { DropdownMenu } from '@xui/react'
+
+export default function DropdownMenuPlacement() {
+  return (
+    <div data-testid="example-dropdown-menu-placement">
+      <DropdownMenu.Root>
+        <DropdownMenu.Trigger>Row actions</DropdownMenu.Trigger>
+        <DropdownMenu.Content side="top" align="end">
+          <DropdownMenu.Label>Order #4812</DropdownMenu.Label>
+          <DropdownMenu.Item typeaheadText="Duplicate">Duplicate</DropdownMenu.Item>
+          <DropdownMenu.Item typeaheadText="Move to top">Move to top</DropdownMenu.Item>
+          <DropdownMenu.Separator />
+          <DropdownMenu.Item typeaheadText="Cancel order" disabled>
+            Cancel order
+          </DropdownMenu.Item>
         </DropdownMenu.Content>
       </DropdownMenu.Root>
     </div>

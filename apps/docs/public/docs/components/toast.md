@@ -19,6 +19,9 @@ examples:
   - id: basic
     title: 基础用法
     description: 通过 useToast 触发一条带标题和描述的通知。
+  - id: tones
+    title: 四种语气
+    description: 用信息、成功、警告和危险语气区分通知的紧急程度。
 propDefaults: {}
 a11y:
   keyboard:
@@ -38,6 +41,7 @@ theming:
     - data-state
     - data-tone
   cssVariables:
+    - --toast-accent
     - --toast-bg
     - --toast-border
 related:
@@ -134,6 +138,7 @@ import { Toast, useToast } from '@xui/react'
 
 **CSS 变量**
 
+- `--toast-accent`
 - `--toast-bg`
 - `--toast-border`
 
@@ -168,6 +173,55 @@ export default function ToastBasic() {
   return (
     <div data-testid="example-toast-basic">
       <ToastTrigger />
+    </div>
+  )
+}
+```
+
+### 四种语气
+
+用信息、成功、警告和危险语气区分通知的紧急程度。
+
+已发布源码：[`docs/examples/toast/tones.tsx`](../examples/toast/tones.tsx)。
+
+```tsx
+import { Button, useToast } from '@xui/react'
+
+const tones = [
+  { tone: 'info', label: 'Info' },
+  { tone: 'success', label: 'Success' },
+  { tone: 'warning', label: 'Warning' },
+  { tone: 'danger', label: 'Danger' },
+] as const
+
+function ToneButtons() {
+  const toast = useToast()
+  return (
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+      {tones.map(({ tone, label }) => (
+        <Button
+          key={tone}
+          size="sm"
+          variant="outline"
+          onClick={() =>
+            toast.show({
+              title: `${label} notification`,
+              description: `The ${tone} tone keeps its border and accent.`,
+              tone,
+            })
+          }
+        >
+          {label}
+        </Button>
+      ))}
+    </div>
+  )
+}
+
+export default function ToastTones() {
+  return (
+    <div data-testid="example-toast-tones">
+      <ToneButtons />
     </div>
   )
 }

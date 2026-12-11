@@ -7,6 +7,7 @@ import {
   useContext,
   useMemo,
   type ComponentPropsWithoutRef,
+  type CSSProperties,
   type ReactElement,
   type ReactNode,
 } from 'react'
@@ -137,6 +138,8 @@ export const TooltipOverlayContent = forwardRef<HTMLDivElement, TooltipOverlayCo
       alignmentOffset = 0,
       keepInView = true,
       viewportPadding = 8,
+      style,
+      children,
       ...props
     },
     ref,
@@ -150,6 +153,12 @@ export const TooltipOverlayContent = forwardRef<HTMLDivElement, TooltipOverlayCo
           if (layer !== null) claimEscape(layer, event)
         }}
         ref={ref}
+        style={
+          {
+            '--xui-floating-available-width': 'var(--radix-popper-available-width, 100vw)',
+            ...style,
+          } as CSSProperties
+        }
         side={placement}
         align={alignment}
         sideOffset={offset}
@@ -157,7 +166,10 @@ export const TooltipOverlayContent = forwardRef<HTMLDivElement, TooltipOverlayCo
         avoidCollisions={keepInView}
         collisionPadding={viewportPadding}
         data-state={open === undefined ? undefined : open ? 'open' : 'closed'}
-      />
+      >
+        <EngineTooltip.Arrow className="xui-tooltip-arrow" width={10} height={5} aria-hidden="true" />
+        {children}
+      </EngineTooltip.Content>
     )
   },
 )

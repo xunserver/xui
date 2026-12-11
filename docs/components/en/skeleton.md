@@ -15,6 +15,9 @@ examples:
   - id: basic
     title: Basic usage
     description: Show placeholder shapes during loading to keep the layout stable.
+  - id: card
+    title: Loading card
+    description: Combine circle, text, and rect skeletons to stand in for a loading position.
 propDefaults:
   shape: text
 a11y:
@@ -30,6 +33,7 @@ theming:
     - data-shape
   cssVariables:
     - --skeleton-bg
+    - --skeleton-highlight
 related:
   - alert
   - toast

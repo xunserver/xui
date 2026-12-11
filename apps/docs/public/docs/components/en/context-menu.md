@@ -51,6 +51,9 @@ examples:
   - id: basic
     title: Basic usage
     description: Right-click a target to open a menu and run a command.
+  - id: selection
+    title: Checkbox and radio items
+    description: Show checked state for checkbox and radio items in one menu.
 propDefaults: {}
 a11y:
   keyboard:
@@ -64,6 +67,7 @@ a11y:
     - The menu uses menu/menuitem semantics; keyboard users must reach the same commands.
 theming:
   classes:
+    - .xui-context-menu-trigger
     - .xui-menu-checkbox-item
     - .xui-menu-content
     - .xui-menu-item
@@ -307,6 +311,7 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 
 **Classes**
 
+- `.xui-context-menu-trigger`
 - `.xui-menu-checkbox-item`
 - `.xui-menu-content`
 - `.xui-menu-item`
@@ -354,6 +359,42 @@ export default function ContextMenuBasic() {
               <ContextMenu.Item typeaheadText="Export">Export</ContextMenu.Item>
             </ContextMenu.SubContent>
           </ContextMenu.Sub>
+        </ContextMenu.Content>
+      </ContextMenu.Root>
+    </div>
+  )
+}
+```
+
+### Checkbox and radio items
+
+Show checked state for checkbox and radio items in one menu.
+
+Published source: [`docs/examples/context-menu/selection.tsx`](../examples/context-menu/selection.tsx).
+
+```tsx
+import { ContextMenu } from '@xui/react'
+
+export default function ContextMenuSelection() {
+  return (
+    <div data-testid="example-context-menu-selection">
+      <ContextMenu.Root>
+        <ContextMenu.Trigger tabIndex={0}>Right-click the order row</ContextMenu.Trigger>
+        <ContextMenu.Content>
+          <ContextMenu.Label>Columns</ContextMenu.Label>
+          <ContextMenu.CheckboxItem defaultChecked typeaheadText="Price">
+            Price
+          </ContextMenu.CheckboxItem>
+          <ContextMenu.CheckboxItem typeaheadText="Volume">Volume</ContextMenu.CheckboxItem>
+          <ContextMenu.Separator />
+          <ContextMenu.RadioGroup defaultValue="today">
+            <ContextMenu.RadioItem value="today" typeaheadText="Today">
+              Today
+            </ContextMenu.RadioItem>
+            <ContextMenu.RadioItem value="week" typeaheadText="This week">
+              This week
+            </ContextMenu.RadioItem>
+          </ContextMenu.RadioGroup>
         </ContextMenu.Content>
       </ContextMenu.Root>
     </div>

@@ -16,6 +16,9 @@ examples:
   - id: basic
     title: 基础用法
     description: 展示确定进度和不确定进度。
+  - id: values
+    title: 进度值
+    description: 并排展示 0%、25%、60% 和 100% 的填充状态。
 propDefaults:
   max: "100"
 a11y:
@@ -126,6 +129,34 @@ export default function ProgressBasic() {
     <div data-testid="example-progress-basic">
       <Progress value={60} max={100} label="Upload progress" />
       <Progress label="Indeterminate progress" />
+    </div>
+  )
+}
+```
+
+### 进度值
+
+并排展示 0%、25%、60% 和 100% 的填充状态。
+
+已发布源码：[`docs/examples/progress/values.tsx`](../examples/progress/values.tsx)。
+
+```tsx
+import { Progress } from '@xui/react'
+
+const values = [0, 25, 60, 100]
+
+export default function ProgressValues() {
+  return (
+    <div data-testid="example-progress-values" style={{ display: 'grid', gap: 12 }}>
+      {values.map((value) => (
+        <div key={value} style={{ display: 'grid', gap: 4 }}>
+          <span style={{ fontSize: 'var(--xui-font-size-sm)', color: 'var(--xui-muted-foreground)' }}>
+            {value}% complete
+          </span>
+          <Progress value={value} max={100} label={`${value}% complete`} />
+        </div>
+      ))}
+      <Progress label="Reconciling ledger" />
     </div>
   )
 }

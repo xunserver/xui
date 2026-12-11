@@ -15,6 +15,9 @@ examples:
   - id: basic
     title: Basic usage
     description: Show a compact loading indicator with an accessible label.
+  - id: sizes
+    title: Three sizes
+    description: Compare the sm, md, and lg sizes next to an inline loading label.
 propDefaults:
   size: md
 a11y:
@@ -31,6 +34,7 @@ theming:
     - data-size
   cssVariables:
     - --spinner-fg
+    - --spinner-track
 related:
   - alert
   - toast
@@ -106,6 +110,7 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 **CSS variables**
 
 - `--spinner-fg`
+- `--spinner-track`
 
 ## Examples
 
@@ -122,6 +127,32 @@ export default function SpinnerBasic() {
   return (
     <div data-testid="example-spinner-basic">
       <Spinner label="Loading positions" />
+    </div>
+  )
+}
+```
+
+### Three sizes
+
+Compare the sm, md, and lg sizes next to an inline loading label.
+
+Published source: [`docs/examples/spinner/sizes.tsx`](../examples/spinner/sizes.tsx).
+
+```tsx
+import { Spinner } from '@xui/react'
+
+export default function SpinnerSizes() {
+  return (
+    <div
+      data-testid="example-spinner-sizes"
+      style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}
+    >
+      <Spinner size="sm" label="Loading compact view" />
+      <Spinner label="Loading positions" />
+      <Spinner size="lg" label="Loading blotter" />
+      <span style={{ fontSize: 'var(--xui-font-size-sm)', color: 'var(--xui-muted-foreground)' }}>
+        Syncing positions…
+      </span>
     </div>
   )
 }

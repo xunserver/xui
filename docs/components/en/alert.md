@@ -27,6 +27,9 @@ examples:
   - id: tones
     title: Tones
     description: Use tones to distinguish info, success, warning, danger, and neutral messages.
+  - id: error
+    title: Error with an action
+    description: Explain the cause in a danger alert and offer one clear next action.
 propDefaults:
   tone: neutral
 a11y:
@@ -44,6 +47,7 @@ theming:
   dataAttributes:
     - data-tone
   cssVariables:
+    - --alert-accent
     - --alert-bg
     - --alert-border
     - --alert-dialog-bg

@@ -42,6 +42,9 @@ examples:
   - id: basic
     title: Basic usage
     description: Require an explicit confirm or cancel before a destructive delete.
+  - id: destructive
+    title: Destructive action
+    description: Present an irreversible action with a danger button and spell out the consequences.
 propDefaults: {}
 a11y:
   keyboard:
@@ -62,6 +65,7 @@ theming:
     - .xui-alert-dialog-header
     - .xui-alert-dialog-overlay
     - .xui-alert-dialog-title
+    - .xui-alert-dialog-trigger
   dataAttributes: []
   cssVariables:
     - --alert-dialog-bg
@@ -263,6 +267,7 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 - `.xui-alert-dialog-header`
 - `.xui-alert-dialog-overlay`
 - `.xui-alert-dialog-title`
+- `.xui-alert-dialog-trigger`
 
 **Data attributes**
 
@@ -298,6 +303,41 @@ export default function AlertDialogBasic() {
           <AlertDialog.Footer>
             <AlertDialog.Cancel>Cancel</AlertDialog.Cancel>
             <AlertDialog.Action>Delete</AlertDialog.Action>
+          </AlertDialog.Footer>
+        </AlertDialog.Content>
+      </AlertDialog.Root>
+    </div>
+  )
+}
+```
+
+### Destructive action
+
+Present an irreversible action with a danger button and spell out the consequences.
+
+Published source: [`docs/examples/alert-dialog/destructive.tsx`](../examples/alert-dialog/destructive.tsx).
+
+```tsx
+import { AlertDialog, Button } from '@xui/react'
+
+export default function AlertDialogDestructive() {
+  return (
+    <div data-testid="example-alert-dialog-destructive">
+      <AlertDialog.Root>
+        <AlertDialog.Trigger>Close account</AlertDialog.Trigger>
+        <AlertDialog.Content>
+          <AlertDialog.Header>
+            <AlertDialog.Title>Close this account?</AlertDialog.Title>
+            <AlertDialog.Description>
+              Open orders are cancelled and remaining positions are liquidated.
+            </AlertDialog.Description>
+          </AlertDialog.Header>
+          <AlertDialog.Body>
+            The account keeps read-only access to statements for 30 days.
+          </AlertDialog.Body>
+          <AlertDialog.Footer>
+            <AlertDialog.Cancel>Keep account</AlertDialog.Cancel>
+            <AlertDialog.Action render={<Button variant="danger">Close account</Button>} />
           </AlertDialog.Footer>
         </AlertDialog.Content>
       </AlertDialog.Root>

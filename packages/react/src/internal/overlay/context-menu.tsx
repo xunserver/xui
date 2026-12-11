@@ -11,6 +11,7 @@ import {
   useRef,
   useState,
   type ComponentPropsWithoutRef,
+  type CSSProperties,
   type ReactElement,
   type ReactNode,
 } from 'react'
@@ -137,7 +138,7 @@ export interface ContextMenuOverlayContentProps extends ComponentPropsWithoutRef
 }
 
 export const ContextMenuOverlayContent = forwardRef<HTMLDivElement, ContextMenuOverlayContentProps>(
-  function ContextMenuOverlayContent({ onDismiss, children, ...props }, ref) {
+  function ContextMenuOverlayContent({ onDismiss, style, children, ...props }, ref) {
     const wrapFocusState = useContext(ContextMenuWrapFocusContext)
     const layer = useContext(ContextMenuLayerContext)
     const subEntries = useRef<SubRegistration[]>([])
@@ -162,6 +163,13 @@ export const ContextMenuOverlayContent = forwardRef<HTMLDivElement, ContextMenuO
       <EngineContextMenu.Content
         {...props}
         ref={ref}
+        style={
+          {
+            '--xui-floating-available-width': 'var(--radix-popper-available-width, 100vw)',
+            ...style,
+          } as CSSProperties
+        }
+        collisionPadding={8}
         loop={wrapFocusState?.wrapFocus ?? true}
         onEscapeKeyDown={(event) => {
           if (registry.closeOpenSub()) {
@@ -200,6 +208,7 @@ export const ContextMenuOverlaySubContent = forwardRef<
     keepInView = true,
     viewportPadding = 8,
     onDismiss,
+    style,
     ...props
   },
   ref,
@@ -210,6 +219,12 @@ export const ContextMenuOverlaySubContent = forwardRef<
     <EngineContextMenu.SubContent
       {...props}
       ref={ref}
+      style={
+        {
+          '--xui-floating-available-width': 'var(--radix-popper-available-width, 100vw)',
+          ...style,
+        } as CSSProperties
+      }
       align={alignment}
       sideOffset={offset}
       alignOffset={alignmentOffset}

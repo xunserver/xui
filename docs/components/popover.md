@@ -28,6 +28,9 @@ examples:
   - id: controlled
     title: 受控用法
     description: 用 open/onOpenChange 控制浮层，并在外部展示状态。
+  - id: placement
+    title: 侧向定位
+    description: 把气泡卡片放在触发器右侧，并在窄屏上自动避让。
 propDefaults:
   side: bottom
   distance: "4"
@@ -45,6 +48,7 @@ theming:
   classes:
     - .xui-popover-close
     - .xui-popover-content
+    - .xui-popover-trigger
   dataAttributes: []
   cssVariables:
     - --popover-bg

@@ -25,6 +25,9 @@ examples:
   - id: basic
     title: 基础用法
     description: 在没有结果时解释原因，并提供一个下一步操作。
+  - id: with-icon
+    title: 图标与多个操作
+    description: 用图标强化空状态，并提供清除筛选和新建两个操作。
 propDefaults: {}
 a11y:
   keyboard:
@@ -189,6 +192,45 @@ export default function EmptyStateBasic() {
         <EmptyState.Description>Open a position to begin.</EmptyState.Description>
         <EmptyState.Actions>
           <Button size="sm">New order</Button>
+        </EmptyState.Actions>
+      </EmptyState.Root>
+    </div>
+  )
+}
+```
+
+### 图标与多个操作
+
+用图标强化空状态，并提供清除筛选和新建两个操作。
+
+已发布源码：[`docs/examples/empty-state/with-icon.tsx`](../examples/empty-state/with-icon.tsx)。
+
+```tsx
+import { Button, EmptyState } from '@xui/react'
+
+function SearchIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+      <circle cx="10.5" cy="10.5" r="6.5" />
+      <path d="m15.4 15.4 4.1 4.1" strokeLinecap="round" />
+    </svg>
+  )
+}
+
+export default function EmptyStateWithIcon() {
+  return (
+    <div data-testid="example-empty-state-with-icon">
+      <EmptyState.Root>
+        <SearchIcon />
+        <EmptyState.Title>No matching orders</EmptyState.Title>
+        <EmptyState.Description>
+          No orders match the current symbol and status filters.
+        </EmptyState.Description>
+        <EmptyState.Actions>
+          <Button size="sm">Clear filters</Button>
+          <Button size="sm" variant="outline">
+            New order
+          </Button>
         </EmptyState.Actions>
       </EmptyState.Root>
     </div>

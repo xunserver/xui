@@ -43,6 +43,9 @@ examples:
   - id: form-combobox
     title: 表单与组合框
     description: 在抽屉中组合 Field 与 Combobox，演示浮层在模态内的行为。
+  - id: left
+    title: 左侧抽屉
+    description: 使用 side 从容器的另一侧打开抽屉，并保留贴边布局。
 propDefaults: {}
 a11y:
   keyboard:
@@ -62,6 +65,7 @@ theming:
     - .xui-drawer-header
     - .xui-drawer-overlay
     - .xui-drawer-title
+    - .xui-drawer-trigger
   dataAttributes: []
   cssVariables:
     - --drawer-bg
@@ -269,6 +273,7 @@ import { Drawer } from '@xui/react'
 - `.xui-drawer-header`
 - `.xui-drawer-overlay`
 - `.xui-drawer-title`
+- `.xui-drawer-trigger`
 
 **数据属性**
 
@@ -357,6 +362,42 @@ export default function DrawerFormCombobox() {
         </Drawer.Body>
       </Drawer.Content>
     </Drawer.Root>
+    </div>
+  )
+}
+```
+
+### 左侧抽屉
+
+使用 side 从容器的另一侧打开抽屉，并保留贴边布局。
+
+已发布源码：[`docs/examples/drawer/left.tsx`](../examples/drawer/left.tsx)。
+
+```tsx
+import { Drawer } from '@xui/react'
+
+export default function DrawerLeft() {
+  return (
+    <div data-testid="example-drawer-left">
+      <Drawer.Root>
+        <Drawer.Trigger>Open watchlist</Drawer.Trigger>
+        <Drawer.Content side="left">
+          <Drawer.Header>
+            <Drawer.Title>Watchlist</Drawer.Title>
+            <Drawer.Description>Pinned symbols for this session.</Drawer.Description>
+          </Drawer.Header>
+          <Drawer.Body>
+            <ul style={{ display: 'grid', gap: 8, margin: 0, paddingInlineStart: 20 }}>
+              <li>AAPL · Apple</li>
+              <li>MSFT · Microsoft</li>
+              <li>NVDA · NVIDIA</li>
+            </ul>
+          </Drawer.Body>
+          <Drawer.Footer>
+            <Drawer.Close>Close</Drawer.Close>
+          </Drawer.Footer>
+        </Drawer.Content>
+      </Drawer.Root>
     </div>
   )
 }

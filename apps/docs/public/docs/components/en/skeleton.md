@@ -15,6 +15,9 @@ examples:
   - id: basic
     title: Basic usage
     description: Show placeholder shapes during loading to keep the layout stable.
+  - id: card
+    title: Loading card
+    description: Combine circle, text, and rect skeletons to stand in for a loading position.
 propDefaults:
   shape: text
 a11y:
@@ -30,6 +33,7 @@ theming:
     - data-shape
   cssVariables:
     - --skeleton-bg
+    - --skeleton-highlight
 related:
   - alert
   - toast
@@ -103,6 +107,7 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 **CSS variables**
 
 - `--skeleton-bg`
+- `--skeleton-highlight`
 
 ## Examples
 
@@ -121,6 +126,34 @@ export default function SkeletonBasic() {
       <Skeleton shape="text" />
       <Skeleton shape="rect" />
       <Skeleton shape="circle" />
+    </div>
+  )
+}
+```
+
+### Loading card
+
+Combine circle, text, and rect skeletons to stand in for a loading position.
+
+Published source: [`docs/examples/skeleton/card.tsx`](../examples/skeleton/card.tsx).
+
+```tsx
+import { Skeleton } from '@xui/react'
+
+export default function SkeletonCard() {
+  return (
+    <div
+      data-testid="example-skeleton-card"
+      aria-busy="true"
+      aria-label="Loading position"
+      style={{ display: 'flex', gap: 12, alignItems: 'flex-start' }}
+    >
+      <Skeleton shape="circle" />
+      <div style={{ display: 'grid', gap: 6, flex: '1 1 auto' }}>
+        <Skeleton shape="text" style={{ width: '48%' }} />
+        <Skeleton shape="text" style={{ width: '72%' }} />
+        <Skeleton shape="rect" style={{ height: '3rem' }} />
+      </div>
     </div>
   )
 }

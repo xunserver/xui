@@ -15,6 +15,9 @@ examples:
   - id: basic
     title: Basic usage
     description: Show determinate and indeterminate progress.
+  - id: values
+    title: Progress values
+    description: Compare the filled state at 0%, 25%, 60%, and 100%.
 propDefaults:
   max: "100"
 a11y:

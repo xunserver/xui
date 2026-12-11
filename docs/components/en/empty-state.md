@@ -24,6 +24,9 @@ examples:
   - id: basic
     title: Basic usage
     description: Explain why the result is empty and offer one next step.
+  - id: with-icon
+    title: Icon and multiple actions
+    description: Reinforce the empty state with an icon and offer clear filters and new order actions.
 propDefaults: {}
 a11y:
   keyboard:

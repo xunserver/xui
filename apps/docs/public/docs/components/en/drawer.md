@@ -42,6 +42,9 @@ examples:
   - id: form-combobox
     title: Form and combobox
     description: Compose Field and Combobox inside a drawer to show overlay behavior in a modal.
+  - id: left
+    title: Left drawer
+    description: Use side to open from the other edge while keeping the flush layout.
 propDefaults: {}
 a11y:
   keyboard:
@@ -61,6 +64,7 @@ theming:
     - .xui-drawer-header
     - .xui-drawer-overlay
     - .xui-drawer-title
+    - .xui-drawer-trigger
   dataAttributes: []
   cssVariables:
     - --drawer-bg
@@ -263,6 +267,7 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 - `.xui-drawer-header`
 - `.xui-drawer-overlay`
 - `.xui-drawer-title`
+- `.xui-drawer-trigger`
 
 **Data attributes**
 
@@ -352,6 +357,42 @@ export default function DrawerFormCombobox() {
         </Drawer.Body>
       </Drawer.Content>
     </Drawer.Root>
+    </div>
+  )
+}
+```
+
+### Left drawer
+
+Use side to open from the other edge while keeping the flush layout.
+
+Published source: [`docs/examples/drawer/left.tsx`](../examples/drawer/left.tsx).
+
+```tsx
+import { Drawer } from '@xui/react'
+
+export default function DrawerLeft() {
+  return (
+    <div data-testid="example-drawer-left">
+      <Drawer.Root>
+        <Drawer.Trigger>Open watchlist</Drawer.Trigger>
+        <Drawer.Content side="left">
+          <Drawer.Header>
+            <Drawer.Title>Watchlist</Drawer.Title>
+            <Drawer.Description>Pinned symbols for this session.</Drawer.Description>
+          </Drawer.Header>
+          <Drawer.Body>
+            <ul style={{ display: 'grid', gap: 8, margin: 0, paddingInlineStart: 20 }}>
+              <li>AAPL · Apple</li>
+              <li>MSFT · Microsoft</li>
+              <li>NVDA · NVIDIA</li>
+            </ul>
+          </Drawer.Body>
+          <Drawer.Footer>
+            <Drawer.Close>Close</Drawer.Close>
+          </Drawer.Footer>
+        </Drawer.Content>
+      </Drawer.Root>
     </div>
   )
 }

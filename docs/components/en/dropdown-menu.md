@@ -51,6 +51,9 @@ examples:
   - id: basic
     title: Basic usage
     description: Open a menu from a button and run a command.
+  - id: placement
+    title: Placement and alignment
+    description: Place the menu above the trigger and align it to the end with side and align.
 propDefaults:
   side: bottom
   distance: "4"

@@ -42,6 +42,9 @@ examples:
   - id: form-combobox
     title: Form and combobox
     description: Compose Field and Combobox inside a drawer to show overlay behavior in a modal.
+  - id: left
+    title: Left drawer
+    description: Use side to open from the other edge while keeping the flush layout.
 propDefaults: {}
 a11y:
   keyboard:
@@ -61,6 +64,7 @@ theming:
     - .xui-drawer-header
     - .xui-drawer-overlay
     - .xui-drawer-title
+    - .xui-drawer-trigger
   dataAttributes: []
   cssVariables:
     - --drawer-bg

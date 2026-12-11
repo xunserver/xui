@@ -52,6 +52,9 @@ examples:
   - id: basic
     title: 基础用法
     description: 由按钮打开菜单，并执行一条命令。
+  - id: placement
+    title: 定位与对齐
+    description: 用 side 与 align 把菜单放到触发器的上方并右对齐。
 propDefaults:
   side: bottom
   distance: "4"
@@ -379,6 +382,35 @@ export default function DropdownMenuBasic() {
               <DropdownMenu.Item typeaheadText="Export">Export</DropdownMenu.Item>
             </DropdownMenu.SubContent>
           </DropdownMenu.Sub>
+        </DropdownMenu.Content>
+      </DropdownMenu.Root>
+    </div>
+  )
+}
+```
+
+### 定位与对齐
+
+用 side 与 align 把菜单放到触发器的上方并右对齐。
+
+已发布源码：[`docs/examples/dropdown-menu/placement.tsx`](../examples/dropdown-menu/placement.tsx)。
+
+```tsx
+import { DropdownMenu } from '@xui/react'
+
+export default function DropdownMenuPlacement() {
+  return (
+    <div data-testid="example-dropdown-menu-placement">
+      <DropdownMenu.Root>
+        <DropdownMenu.Trigger>Row actions</DropdownMenu.Trigger>
+        <DropdownMenu.Content side="top" align="end">
+          <DropdownMenu.Label>Order #4812</DropdownMenu.Label>
+          <DropdownMenu.Item typeaheadText="Duplicate">Duplicate</DropdownMenu.Item>
+          <DropdownMenu.Item typeaheadText="Move to top">Move to top</DropdownMenu.Item>
+          <DropdownMenu.Separator />
+          <DropdownMenu.Item typeaheadText="Cancel order" disabled>
+            Cancel order
+          </DropdownMenu.Item>
         </DropdownMenu.Content>
       </DropdownMenu.Root>
     </div>

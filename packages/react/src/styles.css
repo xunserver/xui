@@ -15,6 +15,91 @@
   }
 }
 
+@keyframes xui-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes xui-overlay-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes xui-drawer-in-end {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes xui-drawer-in-start {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes xui-drawer-in-bottom {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes xui-drawer-in-top {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes xui-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes xui-skeleton-shimmer {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes xui-progress-indeterminate {
+  from {
+    background-position: -40% 0;
+  }
+  to {
+    background-position: 140% 0;
+  }
+}
+
 @layer xui.components {
   /*
    * Layer-precedence probe. The browser test proves Tailwind preflight no
@@ -1315,21 +1400,130 @@
     color: var(--xui-muted-foreground);
   }
 
+  /*
+   * Plain triggers are real controls, so they get the same surface, hover and
+   * keyboard language as buttons. A trigger composed onto Button keeps its
+   * `.xui-button` variant, which is why these rules exclude that class.
+   */
+  .xui-dialog-trigger:not(.xui-button),
+  .xui-drawer-trigger:not(.xui-button),
+  .xui-alert-dialog-trigger:not(.xui-button),
+  .xui-popover-trigger:not(.xui-button, .xui-date-picker-trigger),
+  .xui-menu-trigger:not(.xui-button),
+  .xui-tooltip-trigger:not(.xui-button) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--xui-space-2);
+    height: var(--xui-control-height-md);
+    padding-inline: var(--xui-space-3);
+    border: 1px solid var(--xui-border);
+    border-radius: var(--xui-radius-control);
+    background-color: var(--xui-surface-raised);
+    color: var(--xui-foreground);
+    font-family: var(--xui-font-sans);
+    font-size: var(--xui-font-size-md);
+    font-weight: 600;
+    line-height: var(--xui-line-height-tight);
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    transition:
+      background-color var(--xui-duration-fast) var(--xui-ease-standard),
+      border-color var(--xui-duration-fast) var(--xui-ease-standard),
+      color var(--xui-duration-fast) var(--xui-ease-standard);
+  }
+
+  .xui-dialog-trigger:not(.xui-button):hover:not(:disabled),
+  .xui-drawer-trigger:not(.xui-button):hover:not(:disabled),
+  .xui-alert-dialog-trigger:not(.xui-button):hover:not(:disabled),
+  .xui-popover-trigger:not(.xui-button, .xui-date-picker-trigger):hover:not(:disabled),
+  .xui-menu-trigger:not(.xui-button):hover:not(:disabled),
+  .xui-tooltip-trigger:not(.xui-button):hover:not(:disabled) {
+    border-color: var(--xui-border-strong);
+    background-color: var(--xui-muted);
+  }
+
+  .xui-dialog-trigger:not(.xui-button):active:not(:disabled),
+  .xui-drawer-trigger:not(.xui-button):active:not(:disabled),
+  .xui-alert-dialog-trigger:not(.xui-button):active:not(:disabled),
+  .xui-popover-trigger:not(.xui-button, .xui-date-picker-trigger):active:not(:disabled),
+  .xui-menu-trigger:not(.xui-button):active:not(:disabled),
+  .xui-tooltip-trigger:not(.xui-button):active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+  .xui-dialog-trigger:not(.xui-button):focus-visible,
+  .xui-drawer-trigger:not(.xui-button):focus-visible,
+  .xui-alert-dialog-trigger:not(.xui-button):focus-visible,
+  .xui-popover-trigger:not(.xui-button, .xui-date-picker-trigger):focus-visible,
+  .xui-menu-trigger:not(.xui-button):focus-visible,
+  .xui-tooltip-trigger:not(.xui-button):focus-visible,
+  .xui-context-menu-trigger:focus-visible {
+    outline: 2px solid var(--xui-focus-ring);
+    outline-offset: 2px;
+  }
+
+  .xui-menu-trigger:not(.xui-button)[aria-expanded='true'] {
+    border-color: var(--xui-border-strong);
+    background-color: var(--xui-muted);
+  }
+
+  .xui-context-menu-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(var(--xui-control-height-lg) + var(--xui-space-4));
+    padding: var(--xui-space-3) var(--xui-space-4);
+    border: 1px dashed var(--xui-border);
+    border-radius: var(--xui-radius-control);
+    background-color: var(--xui-surface-sunken);
+    color: var(--xui-muted-foreground);
+    font-family: var(--xui-font-sans);
+    font-size: var(--xui-font-size-md);
+    text-align: center;
+    cursor: context-menu;
+    user-select: none;
+    transition:
+      background-color var(--xui-duration-fast) var(--xui-ease-standard),
+      border-color var(--xui-duration-fast) var(--xui-ease-standard),
+      color var(--xui-duration-fast) var(--xui-ease-standard);
+  }
+
+  .xui-context-menu-trigger:hover {
+    border-color: var(--xui-border-strong);
+    background-color: var(--xui-muted);
+    color: var(--xui-foreground);
+  }
+
   .xui-popover-content {
     --popover-bg: var(--xui-surface-raised);
     --popover-border: var(--xui-border);
 
     z-index: 50;
-    min-width: 10rem;
+    min-width: min(10rem, var(--xui-floating-available-width, 10rem));
+    max-width: min(28rem, var(--xui-floating-available-width, calc(100vw - 2 * var(--xui-space-4))));
+    max-height: min(80vh, 32rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
     padding: var(--xui-space-3);
     border: 1px solid var(--popover-border);
     border-radius: var(--xui-radius-overlay);
     background-color: var(--popover-bg);
+    background-image: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--xui-foreground) 3%, transparent),
+      transparent 42%
+    );
     color: var(--xui-foreground);
     box-shadow: var(--xui-shadow-floating);
     font-family: var(--xui-font-sans);
     font-size: var(--xui-font-size-md);
     outline: none;
+  }
+
+  .xui-popover-content[data-state='open'] {
+    animation: xui-fade-in var(--xui-duration-normal) var(--xui-ease-decelerate);
   }
 
   .xui-popover-content:focus-visible {
@@ -1347,11 +1541,17 @@
     border-radius: var(--xui-radius-control);
     background-color: transparent;
     color: var(--xui-foreground);
-    font: inherit;
+    font-family: var(--xui-font-sans);
+    font-size: var(--xui-font-size-sm);
+    font-weight: 600;
     cursor: pointer;
+    transition:
+      background-color var(--xui-duration-fast) var(--xui-ease-standard),
+      border-color var(--xui-duration-fast) var(--xui-ease-standard);
   }
 
   .xui-popover-close:hover {
+    border-color: var(--xui-border);
     background-color: var(--xui-muted);
   }
 
@@ -1367,6 +1567,11 @@
     inset: 0;
     z-index: 40;
     background-color: var(--dialog-overlay-bg);
+    backdrop-filter: blur(1px);
+  }
+
+  .xui-dialog-overlay[data-state='open'] {
+    animation: xui-fade-in var(--xui-duration-normal) var(--xui-ease-standard);
   }
 
   .xui-modal-portal-host {
@@ -1410,6 +1615,10 @@
     outline: none;
   }
 
+  .xui-dialog-content[data-state='open'] {
+    animation: xui-overlay-in var(--xui-duration-slow) var(--xui-ease-decelerate);
+  }
+
   .xui-dialog-content:focus-visible {
     outline: 2px solid var(--xui-focus-ring);
     outline-offset: 2px;
@@ -1420,6 +1629,7 @@
     flex-direction: column;
     gap: var(--xui-space-1);
     padding: var(--xui-space-4);
+    padding-block-end: var(--xui-space-3);
   }
 
   .xui-dialog-title {
@@ -1457,16 +1667,26 @@
     justify-content: center;
     height: var(--xui-control-height-md);
     padding-inline: var(--xui-space-3);
-    border: 1px solid transparent;
+    border: 1px solid var(--xui-border);
     border-radius: var(--xui-radius-control);
-    background-color: transparent;
+    background-color: var(--xui-surface-raised);
     color: var(--xui-foreground);
-    font: inherit;
+    font-family: var(--xui-font-sans);
+    font-size: var(--xui-font-size-md);
+    font-weight: 600;
     cursor: pointer;
+    transition:
+      background-color var(--xui-duration-fast) var(--xui-ease-standard),
+      border-color var(--xui-duration-fast) var(--xui-ease-standard);
   }
 
   .xui-dialog-close:hover {
+    border-color: var(--xui-border-strong);
     background-color: var(--xui-muted);
+  }
+
+  .xui-dialog-close:active {
+    transform: translateY(1px);
   }
 
   .xui-dialog-close:focus-visible {
@@ -1480,8 +1700,8 @@
     --tooltip-border: var(--xui-border-strong);
 
     z-index: 70;
-    max-width: 20rem;
-    padding: var(--xui-space-1) var(--xui-space-2);
+    max-width: min(20rem, var(--xui-floating-available-width, calc(100vw - 2 * var(--xui-space-4))));
+    padding: var(--xui-space-2) var(--xui-space-3);
     border: 1px solid var(--tooltip-border);
     border-radius: var(--xui-radius-control);
     background-color: var(--tooltip-bg);
@@ -1489,7 +1709,17 @@
     box-shadow: var(--xui-shadow-floating);
     font-family: var(--xui-font-sans);
     font-size: var(--xui-font-size-sm);
+    font-weight: 500;
     line-height: var(--xui-line-height-tight);
+  }
+
+  .xui-tooltip-content[data-state='open'] {
+    animation: xui-fade-in var(--xui-duration-fast) var(--xui-ease-decelerate);
+  }
+
+  .xui-tooltip-arrow {
+    fill: var(--tooltip-bg);
+    stroke: none;
   }
 
   .xui-menu-content,
@@ -1499,7 +1729,11 @@
     --menu-item-highlight-bg: var(--xui-muted);
 
     z-index: 60;
-    min-width: 10rem;
+    min-width: min(10rem, var(--xui-floating-available-width, 10rem));
+    max-width: min(18rem, var(--xui-floating-available-width, calc(100vw - 2 * var(--xui-space-4))));
+    max-height: min(70vh, 24rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
     padding: var(--xui-space-1);
     border: 1px solid var(--menu-border);
     border-radius: var(--xui-radius-overlay);
@@ -1509,6 +1743,11 @@
     font-family: var(--xui-font-sans);
     font-size: var(--xui-font-size-md);
     outline: none;
+  }
+
+  .xui-menu-content[data-state='open'],
+  .xui-menu-sub-content[data-state='open'] {
+    animation: xui-fade-in var(--xui-duration-fast) var(--xui-ease-decelerate);
   }
 
   .xui-menu-sub-content {
@@ -1524,11 +1763,14 @@
     gap: var(--xui-space-2);
     min-height: var(--xui-control-height-sm);
     padding-inline: var(--xui-space-2);
-    border-radius: var(--xui-radius-control);
+    border-radius: var(--xui-radius-xs);
     color: var(--xui-foreground);
-    cursor: default;
+    cursor: pointer;
     outline: none;
     user-select: none;
+    transition:
+      background-color var(--xui-duration-fast) var(--xui-ease-standard),
+      color var(--xui-duration-fast) var(--xui-ease-standard);
   }
 
   .xui-menu-item[data-highlighted],
@@ -1539,17 +1781,37 @@
     background-color: var(--menu-item-highlight-bg);
   }
 
+  .xui-menu-item:focus-visible,
+  .xui-menu-checkbox-item:focus-visible,
+  .xui-menu-radio-item:focus-visible,
+  .xui-menu-sub-trigger:focus-visible {
+    outline: 2px solid var(--xui-focus-ring);
+    outline-offset: -2px;
+  }
+
   .xui-menu-item[data-disabled],
   .xui-menu-checkbox-item[data-disabled],
   .xui-menu-radio-item[data-disabled],
   .xui-menu-sub-trigger[data-disabled] {
-    opacity: 0.55;
+    color: var(--xui-muted-foreground);
+    cursor: not-allowed;
+    opacity: 1;
+  }
+
+  .xui-menu-item[data-disabled][data-highlighted],
+  .xui-menu-checkbox-item[data-disabled][data-highlighted],
+  .xui-menu-radio-item[data-disabled][data-highlighted],
+  .xui-menu-sub-trigger[data-disabled][data-highlighted] {
+    background-color: transparent;
   }
 
   .xui-menu-label {
     padding: var(--xui-space-1) var(--xui-space-2);
     color: var(--xui-muted-foreground);
-    font-size: var(--xui-font-size-sm);
+    font-size: var(--xui-font-size-xs);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
   }
 
   .xui-menu-separator {
@@ -1563,10 +1825,16 @@
     flex: 0 0 1rem;
     align-items: center;
     justify-content: center;
+    color: var(--xui-primary);
   }
 
   .xui-menu-sub-trigger {
     justify-content: space-between;
+  }
+
+  .xui-menu-sub-trigger > svg {
+    flex: 0 0 auto;
+    color: var(--xui-muted-foreground);
   }
 
   .xui-menu-trigger[aria-expanded='true'] {
@@ -1578,6 +1846,11 @@
     inset: 0;
     z-index: 40;
     background-color: color-mix(in srgb, var(--xui-background) 62%, transparent);
+    backdrop-filter: blur(1px);
+  }
+
+  .xui-alert-dialog-overlay[data-state='open'] {
+    animation: xui-fade-in var(--xui-duration-normal) var(--xui-ease-standard);
   }
 
   .xui-alert-dialog-content {
@@ -1601,6 +1874,10 @@
     font-family: var(--xui-font-sans);
     font-size: var(--xui-font-size-md);
     outline: none;
+  }
+
+  .xui-alert-dialog-content[data-state='open'] {
+    animation: xui-overlay-in var(--xui-duration-slow) var(--xui-ease-decelerate);
   }
 
   .xui-alert-dialog-header {
@@ -1640,8 +1917,52 @@
 
   .xui-alert-dialog-action,
   .xui-alert-dialog-cancel {
-    font: inherit;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: var(--xui-control-height-md);
+    padding-inline: var(--xui-space-3);
+    border: 1px solid var(--xui-border);
+    border-radius: var(--xui-radius-control);
+    background-color: var(--xui-surface-raised);
+    color: var(--xui-foreground);
+    font-family: var(--xui-font-sans);
+    font-size: var(--xui-font-size-md);
+    font-weight: 600;
+    line-height: var(--xui-line-height-tight);
+    white-space: nowrap;
     cursor: pointer;
+    user-select: none;
+    transition:
+      background-color var(--xui-duration-fast) var(--xui-ease-standard),
+      border-color var(--xui-duration-fast) var(--xui-ease-standard),
+      color var(--xui-duration-fast) var(--xui-ease-standard);
+  }
+
+  .xui-alert-dialog-cancel:hover {
+    border-color: var(--xui-border-strong);
+    background-color: var(--xui-muted);
+  }
+
+  .xui-alert-dialog-action {
+    border-color: var(--xui-primary);
+    background-color: var(--xui-primary);
+    color: var(--xui-primary-foreground);
+  }
+
+  .xui-alert-dialog-action:hover {
+    background-color: color-mix(in srgb, var(--xui-primary) 88%, var(--xui-background));
+  }
+
+  .xui-alert-dialog-action:active,
+  .xui-alert-dialog-cancel:active {
+    transform: translateY(1px);
+  }
+
+  .xui-alert-dialog-action:focus-visible,
+  .xui-alert-dialog-cancel:focus-visible {
+    outline: 2px solid var(--xui-focus-ring);
+    outline-offset: 2px;
   }
 
   .xui-drawer-overlay {
@@ -1649,6 +1970,11 @@
     inset: 0;
     z-index: 40;
     background-color: color-mix(in srgb, var(--xui-background) 62%, transparent);
+    backdrop-filter: blur(1px);
+  }
+
+  .xui-drawer-overlay[data-state='open'] {
+    animation: xui-fade-in var(--xui-duration-normal) var(--xui-ease-standard);
   }
 
   .xui-drawer-content {
@@ -1661,11 +1987,40 @@
     flex-direction: column;
     border: 1px solid var(--drawer-border);
     background-color: var(--drawer-bg);
+    background-image: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--xui-foreground) 3%, transparent),
+      transparent 32%
+    );
     color: var(--xui-foreground);
     box-shadow: var(--xui-shadow-modal);
     font-family: var(--xui-font-sans);
     font-size: var(--xui-font-size-md);
     outline: none;
+  }
+
+  .xui-drawer-content[data-state='open'][data-side='right'] {
+    animation: xui-drawer-in-end var(--xui-duration-slow) var(--xui-ease-decelerate);
+  }
+
+  .xui-drawer-content[data-state='open'][data-side='right']:dir(rtl) {
+    animation-name: xui-drawer-in-start;
+  }
+
+  .xui-drawer-content[data-state='open'][data-side='left'] {
+    animation: xui-drawer-in-start var(--xui-duration-slow) var(--xui-ease-decelerate);
+  }
+
+  .xui-drawer-content[data-state='open'][data-side='left']:dir(rtl) {
+    animation-name: xui-drawer-in-end;
+  }
+
+  .xui-drawer-content[data-state='open'][data-side='bottom'] {
+    animation: xui-drawer-in-bottom var(--xui-duration-slow) var(--xui-ease-decelerate);
+  }
+
+  .xui-drawer-content[data-state='open'][data-side='top'] {
+    animation: xui-drawer-in-top var(--xui-duration-slow) var(--xui-ease-decelerate);
   }
 
   .xui-drawer-content[data-side='right'] {
@@ -1707,6 +2062,7 @@
     min-height: var(--xui-control-height-lg);
     padding: var(--xui-space-4);
     border-bottom: 1px solid var(--xui-border);
+    background-color: color-mix(in srgb, var(--xui-surface) 88%, var(--xui-muted));
   }
 
   .xui-drawer-title {
@@ -1744,16 +2100,26 @@
     justify-content: center;
     height: var(--xui-control-height-md);
     padding-inline: var(--xui-space-3);
-    border: 1px solid transparent;
+    border: 1px solid var(--xui-border);
     border-radius: var(--xui-radius-control);
-    background-color: transparent;
+    background-color: var(--xui-surface-raised);
     color: var(--xui-foreground);
-    font: inherit;
+    font-family: var(--xui-font-sans);
+    font-size: var(--xui-font-size-md);
+    font-weight: 600;
     cursor: pointer;
+    transition:
+      background-color var(--xui-duration-fast) var(--xui-ease-standard),
+      border-color var(--xui-duration-fast) var(--xui-ease-standard);
   }
 
   .xui-drawer-close:hover {
+    border-color: var(--xui-border-strong);
     background-color: var(--xui-muted);
+  }
+
+  .xui-drawer-close:active {
+    transform: translateY(1px);
   }
 
   .xui-drawer-close:focus-visible {
@@ -2170,6 +2536,7 @@
   .xui-alert {
     --alert-bg: var(--xui-surface);
     --alert-border: var(--xui-border);
+    --alert-accent: var(--xui-border-strong);
 
     display: flex;
     flex-direction: column;
@@ -2177,8 +2544,14 @@
     padding: var(--xui-space-2) var(--xui-space-3);
     border: 1px solid var(--alert-border);
     border-inline-start-width: 3px;
+    border-inline-start-color: var(--alert-accent);
     border-radius: var(--xui-radius-control);
     background-color: var(--alert-bg);
+    background-image: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--alert-accent) 10%, transparent),
+      transparent 48%
+    );
     color: var(--xui-foreground);
     font-family: var(--xui-font-sans);
     font-size: var(--xui-font-size-md);
@@ -2186,18 +2559,22 @@
 
   .xui-alert[data-tone='info'] {
     --alert-border: var(--xui-info);
+    --alert-accent: var(--xui-info);
   }
 
   .xui-alert[data-tone='success'] {
     --alert-border: var(--xui-success);
+    --alert-accent: var(--xui-success);
   }
 
   .xui-alert[data-tone='warning'] {
     --alert-border: var(--xui-warning);
+    --alert-accent: var(--xui-warning);
   }
 
   .xui-alert[data-tone='danger'] {
     --alert-border: var(--xui-danger);
+    --alert-accent: var(--xui-danger);
   }
 
   .xui-alert-title {
@@ -2205,12 +2582,14 @@
     color: var(--xui-foreground);
     font-size: var(--xui-font-size-md);
     font-weight: 600;
+    line-height: var(--xui-line-height-tight);
   }
 
   .xui-alert-description {
     margin: 0;
     color: var(--xui-muted-foreground);
     font-size: var(--xui-font-size-sm);
+    line-height: var(--xui-line-height-normal);
   }
 
   .xui-alert-action {
@@ -2221,27 +2600,39 @@
 
   .xui-toast-viewport {
     position: fixed;
-    inset-block-end: var(--xui-space-4);
-    inset-inline-end: var(--xui-space-4);
+    inset-block-end: max(var(--xui-space-4), env(safe-area-inset-bottom));
+    inset-inline-end: max(var(--xui-space-4), env(safe-area-inset-right));
     z-index: 80;
     display: flex;
     flex-direction: column;
     gap: var(--xui-space-2);
     width: min(22rem, calc(100vw - 2 * var(--xui-space-4)));
+    max-height: calc(100vh - 2 * var(--xui-space-4));
+    overflow-y: auto;
+    overscroll-behavior: contain;
     pointer-events: none;
   }
 
   .xui-toast {
     --toast-bg: var(--xui-surface-raised);
     --toast-border: var(--xui-border);
+    --toast-accent: var(--xui-border-strong);
 
     display: flex;
     align-items: flex-start;
     gap: var(--xui-space-2);
     padding: var(--xui-space-2) var(--xui-space-3);
+    padding-inline-start: calc(var(--xui-space-3) + 3px);
     border: 1px solid var(--toast-border);
+    border-inline-start-width: 3px;
+    border-inline-start-color: var(--toast-accent);
     border-radius: var(--xui-radius-overlay);
     background-color: var(--toast-bg);
+    background-image: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--toast-accent) 9%, transparent),
+      transparent 52%
+    );
     color: var(--xui-foreground);
     box-shadow: var(--xui-shadow-floating);
     font-family: var(--xui-font-sans);
@@ -2249,20 +2640,28 @@
     pointer-events: auto;
   }
 
+  .xui-toast[data-state='open'] {
+    animation: xui-toast-in var(--xui-duration-normal) var(--xui-ease-decelerate);
+  }
+
   .xui-toast[data-tone='info'] {
     --toast-border: var(--xui-info);
+    --toast-accent: var(--xui-info);
   }
 
   .xui-toast[data-tone='success'] {
     --toast-border: var(--xui-success);
+    --toast-accent: var(--xui-success);
   }
 
   .xui-toast[data-tone='warning'] {
     --toast-border: var(--xui-warning);
+    --toast-accent: var(--xui-warning);
   }
 
   .xui-toast[data-tone='danger'] {
     --toast-border: var(--xui-danger);
+    --toast-accent: var(--xui-danger);
   }
 
   .xui-toast-content {
@@ -2273,12 +2672,14 @@
   .xui-toast-title {
     margin: 0;
     font-weight: 600;
+    line-height: var(--xui-line-height-tight);
   }
 
   .xui-toast-description {
     margin: var(--xui-space-1) 0 0;
     color: var(--xui-muted-foreground);
     font-size: var(--xui-font-size-sm);
+    line-height: var(--xui-line-height-normal);
   }
 
   .xui-toast-close {
@@ -2288,15 +2689,20 @@
     justify-content: center;
     width: var(--xui-control-height-sm);
     height: var(--xui-control-height-sm);
-    border: 0;
+    border: 1px solid transparent;
     border-radius: var(--xui-radius-control);
     background-color: transparent;
     color: var(--xui-muted-foreground);
     font: inherit;
     cursor: pointer;
+    transition:
+      background-color var(--xui-duration-fast) var(--xui-ease-standard),
+      border-color var(--xui-duration-fast) var(--xui-ease-standard),
+      color var(--xui-duration-fast) var(--xui-ease-standard);
   }
 
   .xui-toast-close:hover {
+    border-color: var(--xui-border);
     background-color: var(--xui-muted);
     color: var(--xui-foreground);
   }
@@ -2323,12 +2729,15 @@
     background-image: linear-gradient(
       90deg,
       transparent 0%,
+      color-mix(in srgb, var(--progress-bar) 72%, transparent) 34%,
       var(--progress-bar) 50%,
+      color-mix(in srgb, var(--progress-bar) 72%, transparent) 66%,
       transparent 100%
     );
     background-repeat: no-repeat;
     background-size: 40% 100%;
     background-position: 30% 0;
+    animation: xui-progress-indeterminate 1.2s var(--xui-ease-standard) infinite;
   }
 
   .xui-progress::-webkit-progress-bar {
@@ -2337,29 +2746,43 @@
   }
 
   .xui-progress::-webkit-progress-value {
-    background-color: var(--progress-bar);
     border-radius: 999px;
+    background-color: var(--progress-bar);
+    background-image: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--progress-bar) 88%, var(--xui-foreground)),
+      var(--progress-bar)
+    );
   }
 
   .xui-progress::-moz-progress-bar {
-    background-color: var(--progress-bar);
     border-radius: 999px;
+    background-color: var(--progress-bar);
+    background-image: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--progress-bar) 88%, var(--xui-foreground)),
+      var(--progress-bar)
+    );
   }
 
   .xui-progress[data-state='indeterminate']::-moz-progress-bar {
     background-image: linear-gradient(
       90deg,
       transparent 0%,
+      color-mix(in srgb, var(--progress-bar) 72%, transparent) 34%,
       var(--progress-bar) 50%,
+      color-mix(in srgb, var(--progress-bar) 72%, transparent) 66%,
       transparent 100%
     );
     background-repeat: no-repeat;
     background-size: 40% 100%;
     background-position: 30% 0;
+    animation: xui-progress-indeterminate 1.2s var(--xui-ease-standard) infinite;
   }
 
   .xui-spinner {
     --spinner-fg: var(--xui-muted-foreground);
+    --spinner-track: color-mix(in srgb, currentColor 22%, transparent);
 
     display: inline-flex;
     align-items: center;
@@ -2370,10 +2793,10 @@
   .xui-spinner-indicator {
     width: 1rem;
     height: 1rem;
-    border: 2px solid currentColor;
-    border-inline-end-color: transparent;
+    border: 2px solid var(--spinner-track);
+    border-inline-end-color: var(--spinner-fg);
     border-radius: 999px;
-    animation: xui-spin var(--xui-duration-slow) linear infinite;
+    animation: xui-spin calc(var(--xui-duration-slow) * 3) linear infinite;
   }
 
   .xui-spinner[data-size='sm'] .xui-spinner-indicator {
@@ -2393,17 +2816,63 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .xui-spinner-indicator {
+    .xui-spinner-indicator,
+    .xui-popover-content[data-state='open'],
+    .xui-menu-content[data-state='open'],
+    .xui-menu-sub-content[data-state='open'],
+    .xui-tooltip-content[data-state='open'],
+    .xui-dialog-content[data-state='open'],
+    .xui-dialog-overlay[data-state='open'],
+    .xui-alert-dialog-content[data-state='open'],
+    .xui-alert-dialog-overlay[data-state='open'],
+    .xui-drawer-content[data-state='open'][data-side],
+    .xui-drawer-overlay[data-state='open'],
+    .xui-toast[data-state='open'] {
       animation: none;
+    }
+
+    /*
+     * Keep the vendor pseudo-elements in their own rules: an unsupported
+     * pseudo-element invalidates the whole selector list, which would drop
+     * every other reduced-motion rule in the same block.
+     */
+    .xui-progress[data-state='indeterminate']::-webkit-progress-bar {
+      animation: none;
+    }
+
+    .xui-progress[data-state='indeterminate']::-moz-progress-bar {
+      animation: none;
+    }
+
+    .xui-skeleton::after {
+      display: none;
     }
   }
 
   .xui-skeleton {
     --skeleton-bg: var(--xui-muted);
+    --skeleton-highlight: color-mix(in srgb, var(--xui-foreground) 7%, transparent);
 
+    position: relative;
+    overflow: hidden;
     min-height: 1em;
-    border-radius: var(--xui-radius-control);
+    border-radius: var(--xui-radius-xs);
     background-color: var(--skeleton-bg);
+  }
+
+  .xui-skeleton::after {
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      var(--skeleton-highlight) 50%,
+      transparent 100%
+    );
+    content: '';
+    transform: translateX(-100%);
+    animation: xui-skeleton-shimmer 1.4s var(--xui-ease-standard) infinite;
+    pointer-events: none;
   }
 
   .xui-skeleton[data-shape='text'] {
@@ -2430,10 +2899,19 @@
     align-items: center;
     justify-content: center;
     gap: var(--xui-space-2);
-    padding: var(--xui-space-6);
+    max-width: 28rem;
+    margin-inline: auto;
+    padding: var(--xui-space-8) var(--xui-space-4);
     color: var(--empty-state-fg);
     font-family: var(--xui-font-sans);
     text-align: center;
+  }
+
+  .xui-empty-state > svg {
+    width: 2.25rem;
+    height: 2.25rem;
+    margin-block-end: var(--xui-space-1);
+    color: var(--xui-muted-foreground);
   }
 
   .xui-empty-state-title {
@@ -2441,16 +2919,21 @@
     color: var(--xui-foreground);
     font-size: var(--xui-font-size-lg);
     font-weight: 600;
+    line-height: var(--xui-line-height-tight);
   }
 
   .xui-empty-state-description {
     margin: 0;
     font-size: var(--xui-font-size-sm);
+    line-height: var(--xui-line-height-normal);
   }
 
   .xui-empty-state-actions {
     display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: var(--xui-space-2);
+    margin-block-start: var(--xui-space-1);
   }
 
   .xui-badge {

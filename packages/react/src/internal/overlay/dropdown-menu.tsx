@@ -11,6 +11,7 @@ import {
   useRef,
   useState,
   type ComponentPropsWithoutRef,
+  type CSSProperties,
   type ReactElement,
   type ReactNode,
 } from 'react'
@@ -209,6 +210,7 @@ export const MenuOverlayContent = forwardRef<HTMLDivElement, MenuOverlayContentP
       keepInView,
       viewportPadding,
       onDismiss,
+      style,
       children,
       ...rest
     } = props
@@ -236,6 +238,12 @@ export const MenuOverlayContent = forwardRef<HTMLDivElement, MenuOverlayContentP
       <EngineDropdownMenu.Content
         {...rest}
         ref={ref}
+        style={
+          {
+            '--xui-floating-available-width': 'var(--radix-popper-available-width, 100vw)',
+            ...style,
+          } as CSSProperties
+        }
         loop={wrapFocusState?.wrapFocus ?? true}
         {...menuPositioning({ placement, alignment, offset, alignmentOffset, keepInView, viewportPadding })}
         onEscapeKeyDown={(event) => {
@@ -275,6 +283,7 @@ export const MenuOverlaySubContent = forwardRef<HTMLDivElement, MenuOverlaySubCo
       keepInView = true,
       viewportPadding = 8,
       onDismiss,
+      style,
       ...rest
     },
     ref,
@@ -285,6 +294,12 @@ export const MenuOverlaySubContent = forwardRef<HTMLDivElement, MenuOverlaySubCo
       <EngineDropdownMenu.SubContent
         {...rest}
         ref={ref}
+        style={
+          {
+            '--xui-floating-available-width': 'var(--radix-popper-available-width, 100vw)',
+            ...style,
+          } as CSSProperties
+        }
         align={alignment}
         sideOffset={offset}
         alignOffset={alignmentOffset}

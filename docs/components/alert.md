@@ -28,6 +28,9 @@ examples:
   - id: tones
     title: 五种语气
     description: 用不同语气区分信息、成功、警告、危险和中性提示。
+  - id: error
+    title: 错误与操作
+    description: 在危险提示中说明原因，并提供一个明确的下一步操作。
 propDefaults:
   tone: neutral
 a11y:
@@ -45,6 +48,7 @@ theming:
   dataAttributes:
     - data-tone
   cssVariables:
+    - --alert-accent
     - --alert-bg
     - --alert-border
     - --alert-dialog-bg

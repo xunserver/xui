@@ -27,6 +27,9 @@ examples:
   - id: controlled
     title: Controlled usage
     description: Control open state with open and onOpenChange, and mirror it outside.
+  - id: placement
+    title: Side placement
+    description: Place the anchored panel to the right and let it avoid collisions on narrow screens.
 propDefaults:
   side: bottom
   distance: "4"
@@ -44,6 +47,7 @@ theming:
   classes:
     - .xui-popover-close
     - .xui-popover-content
+    - .xui-popover-trigger
   dataAttributes: []
   cssVariables:
     - --popover-bg
@@ -177,6 +181,7 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 
 - `.xui-popover-close`
 - `.xui-popover-content`
+- `.xui-popover-trigger`
 
 **Data attributes**
 
@@ -236,6 +241,33 @@ export default function PopoverControlled() {
         </Popover.Content>
       </Popover.Root>
       <p role="status">{open ? 'Popover is open' : 'Popover is closed'}</p>
+    </div>
+  )
+}
+```
+
+### Side placement
+
+Place the anchored panel to the right and let it avoid collisions on narrow screens.
+
+Published source: [`docs/examples/popover/placement.tsx`](../examples/popover/placement.tsx).
+
+```tsx
+import { Popover } from '@xui/react'
+
+export default function PopoverPlacement() {
+  return (
+    <div data-testid="example-popover-placement">
+      <Popover.Root>
+        <Popover.Trigger>Open order summary</Popover.Trigger>
+        <Popover.Content side="right" align="start" aria-label="Order summary">
+          <p style={{ margin: 0 }}>Filled 40 of 100 shares at an average of 187.42.</p>
+          <p style={{ margin: '8px 0 0', color: 'var(--xui-muted-foreground)' }}>
+            Remaining quantity stays working until 16:00.
+          </p>
+          <Popover.Close>Dismiss</Popover.Close>
+        </Popover.Content>
+      </Popover.Root>
     </div>
   )
 }

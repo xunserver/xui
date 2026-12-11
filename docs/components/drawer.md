@@ -43,6 +43,9 @@ examples:
   - id: form-combobox
     title: 表单与组合框
     description: 在抽屉中组合 Field 与 Combobox，演示浮层在模态内的行为。
+  - id: left
+    title: 左侧抽屉
+    description: 使用 side 从容器的另一侧打开抽屉，并保留贴边布局。
 propDefaults: {}
 a11y:
   keyboard:
@@ -62,6 +65,7 @@ theming:
     - .xui-drawer-header
     - .xui-drawer-overlay
     - .xui-drawer-title
+    - .xui-drawer-trigger
   dataAttributes: []
   cssVariables:
     - --drawer-bg
