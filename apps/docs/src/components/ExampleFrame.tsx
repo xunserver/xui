@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import { ExampleProviders } from './ExampleProviders'
 import { exampleComponent, exampleSource } from '../docs'
 import { siteHref } from '../base'
@@ -22,6 +22,7 @@ export function ExampleFrame({
   const Example = exampleComponent(slug, id)
   const source = exampleSource(slug, id)
   const [copied, setCopied] = useState(false)
+  const sourceId = useId()
   const path = `/docs/examples/${slug}/${id}.tsx`
   const href = siteHref(path)
 
@@ -56,27 +57,26 @@ export function ExampleFrame({
         </ExampleProviders>
       </div>
       <div className="docs-example-source">
-        <div className="docs-example-toolbar">
-          <span>{strings.sourceCode}</span>
-          <button
-            type="button"
-            className="docs-copy-button"
-            onClick={copy}
-            disabled={source === null}
-            data-testid={`docs-copy-${slug}-${id}`}
-          >
-            {copied ? strings.copied : strings.copyCode}
-          </button>
-        </div>
         <details>
-          <summary>{strings.sourceCode}</summary>
+          <summary aria-controls={sourceId}>{strings.sourceCode}</summary>
+        </details>
+        <button
+          type="button"
+          className="docs-copy-button"
+          onClick={copy}
+          disabled={source === null}
+          data-testid={`docs-copy-${slug}-${id}`}
+        >
+          {copied ? strings.copied : strings.copyCode}
+        </button>
+        <div className="docs-example-source-panel" id={sourceId}>
           <p className="docs-example-source-link">
             <a href={href}>{path}</a>
           </p>
-          <pre>
+          <pre tabIndex={0}>
             <code>{source ?? strings.noExamples}</code>
           </pre>
-        </details>
+        </div>
       </div>
     </article>
   )

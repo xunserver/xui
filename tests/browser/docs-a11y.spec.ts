@@ -8,11 +8,13 @@ const PAGES = [
   { name: 'home', path: '/' },
   { name: 'components index', path: '/components/' },
   { name: 'button', path: '/components/button/' },
+  { name: 'field', path: '/components/field/' },
   { name: 'dialog', path: '/components/dialog/' },
   { name: 'installation guide', path: '/guides/installation/' },
   { name: 'en home', path: '/en/' },
   { name: 'en components index', path: '/en/components/' },
   { name: 'en button', path: '/en/components/button/' },
+  { name: 'en field', path: '/en/components/field/' },
   { name: 'en dialog', path: '/en/components/dialog/' },
   { name: 'en installation guide', path: '/en/guides/installation/' },
 ] as const
@@ -27,6 +29,10 @@ async function openTheme(page: Page, path: string, theme: (typeof THEMES)[number
 }
 
 function parseColor(value: string): Rgba {
+  const srgb = /^color\(srgb ([\d.]+) ([\d.]+) ([\d.]+)\)$/.exec(value)
+  if (srgb !== null) {
+    return [Number(srgb[1]) * 255, Number(srgb[2]) * 255, Number(srgb[3]) * 255, 1]
+  }
   const match = /rgba?\(([^)]+)\)/.exec(value)
   if (match === null) return [0, 0, 0, 0]
   const parts = (match[1] ?? '').split(',').map((part) => Number(part.trim()))
@@ -131,6 +137,25 @@ for (const theme of THEMES) {
     const code = page.locator('.docs-prose pre code').first()
     await expect(code).toBeVisible()
     expect(await readContrast(code), `${theme} code block`).toBeGreaterThanOrEqual(4.5)
+
+    const demo = page.locator('.docs-home-demo')
+    const email = demo.getByRole('textbox')
+    const save = demo.getByRole('button', { name: '保存更改' })
+    expect(await readContrast(save), `${theme} primary button`).toBeGreaterThanOrEqual(4.5)
+    await save.hover()
+    await save.evaluate(async (element) => {
+      await Promise.all(element.getAnimations().map((animation) => animation.finished))
+    })
+    expect(await readContrast(save), `${theme} hovered primary button`).toBeGreaterThanOrEqual(4.5)
+    await email.press('Enter')
+    const error = demo.locator('.xui-field-error')
+    await expect(error).toBeVisible()
+    expect(await readContrast(error), `${theme} error text`).toBeGreaterThanOrEqual(4.5)
+    await email.fill('dev@example.com')
+    await email.press('Enter')
+    const success = demo.getByRole('status')
+    await expect(success).toHaveText('已在此示例中保存。')
+    expect(await readContrast(success), `${theme} success text`).toBeGreaterThanOrEqual(4.5)
 
     await openTheme(page, '/components/button/', theme)
     const tableHeader = page.locator('thead th').first()

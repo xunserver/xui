@@ -38,7 +38,12 @@ export function DocsShell({ route, children }: { route: Route; children: ReactNo
       </header>
       <div className="docs-body">
         <aside className="docs-sidebar">
-          <Nav route={route} />
+          <details className="docs-mobile-menu">
+            <summary aria-controls="docs-site-navigation" data-testid="docs-mobile-nav">{strings.navLabel}</summary>
+          </details>
+          <div id="docs-site-navigation">
+            <Nav route={route} />
+          </div>
         </aside>
         <main id="main" className="docs-main" tabIndex={-1}>
           {children}

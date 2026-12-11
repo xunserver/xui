@@ -2,6 +2,148 @@ import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 
 test.describe('docs site', () => {
+  for (const lang of ['', '/en']) {
+    for (const theme of ['trading-dark', 'trading-light']) {
+      for (const width of [320, 390]) {
+        test(`Calendar and Toolbar fit in ${lang || '/'} at ${width}px (${theme})`, async ({ page }) => {
+          await page.setViewportSize({ width, height: 844 })
+          await page.addInitScript((value) => localStorage.setItem('xui-docs-theme', value), theme)
+          await page.goto(`${lang}/components/calendar/`)
+          await expect(page.locator('html')).toHaveAttribute('data-xui-theme', theme)
+          const calendar = page.getByTestId('docs-example-calendar-basic')
+          const panel = calendar.locator('.xui-calendar')
+          await expect(panel.getByRole('columnheader')).toHaveCount(7)
+          const calendarBounds = (await calendar.boundingBox())!
+          const panelBounds = (await panel.boundingBox())!
+          expect(panelBounds.x + panelBounds.width + 4).toBeLessThan(calendarBounds.x + calendarBounds.width)
+          const next = panel.locator('.xui-calendar-nav').last()
+          const title = panel.locator('.xui-calendar-title')
+          const initialMonth = await title.innerText()
+          await next.click()
+          await expect(title).not.toHaveText(initialMonth)
+          const nextMonth = await title.innerText()
+          await next.press('Enter')
+          await expect(title).not.toHaveText(nextMonth)
+          expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
+
+          await page.goto(`${lang}/components/toolbar/`)
+          const toolbar = page.getByTestId('docs-example-toolbar-states')
+          const link = toolbar.getByRole('link', { name: 'Components' })
+          await toolbar.getByRole('button', { name: 'Bold' }).press('End')
+          await expect(link).toBeFocused()
+          await expect(link).toHaveCSS('outline-style', 'solid')
+          const card = (await toolbar.boundingBox())!
+          const target = (await link.boundingBox())!
+          expect(target.x + target.width + 4).toBeLessThan(card.x + card.width)
+          await link.press('Enter')
+          await expect(page).toHaveURL(/#components$/)
+          await link.click()
+          expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
+        })
+      }
+    }
+  }
+
+  for (const { path, email, save, saved, error } of [
+    { path: '/', email: '电子邮箱', save: '保存更改', saved: '已在此示例中保存。', error: '请输入有效的电子邮箱。' },
+    { path: '/en/', email: 'Email address', save: 'Save changes', saved: 'Saved in this demo.', error: 'Enter a valid email address.' },
+  ]) {
+    test(`home form validates and saves at phone width (${path})`, async ({ page }) => {
+      await page.setViewportSize({ width: 390, height: 844 })
+      await page.goto(path)
+      await expect(page.getByTestId('docs-language-toggle')).toBeVisible()
+      await expect(page.getByTestId('docs-nav-search')).toBeHidden()
+      await page.getByTestId('docs-mobile-nav').press('Space')
+      await expect(page.getByTestId('docs-nav-search')).toBeVisible()
+      await page.getByTestId('docs-mobile-nav').press('Space')
+
+      const input = page.getByRole('textbox', { name: email })
+      const submit = page.getByRole('button', { name: save })
+      await input.fill('invalid')
+      await input.press('Enter')
+      await expect(input).toHaveAttribute('aria-invalid', 'true')
+      await expect(input).toHaveAccessibleDescription(new RegExp(error.replace('.', '\\.')))
+      await input.fill('dev@example.com')
+      await input.press('Enter')
+      await expect(page.locator('main').getByRole('status')).toHaveText(saved)
+      await expect(input).not.toHaveAttribute('aria-invalid', 'true')
+      await input.press('Tab')
+      await expect(submit).toBeFocused()
+      await expect(submit).toHaveCSS('outline-style', 'solid')
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
+    })
+  }
+
+  test('component detail starts with a working example and keeps related navigation', async ({ page }) => {
+    await page.goto('/en/components/field/')
+    await expect(page.locator('.docs-component-page > section').first()).toHaveAttribute('id', 'examples')
+    const example = page.getByTestId('docs-example-field-validation')
+    await example.getByRole('button', { name: 'Save' }).click()
+    await expect(example.getByRole('textbox', { name: 'Email' })).toHaveAttribute('aria-invalid', 'true')
+    await expect(page.getByTestId('docs-toc').getByRole('link', { name: 'When to use' })).toBeVisible()
+  })
+
+  test('English Field keeps its API table and source within a phone viewport', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto('/en/components/field/')
+    const example = page.getByTestId('docs-example-field-basic')
+    await example.locator('summary').press('Enter')
+    await expect(example.locator('pre')).toBeVisible()
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
+  })
+
+  for (const { lang, copied } of [{ lang: '', copied: '已复制' }, { lang: '/en', copied: 'Copied' }]) {
+    for (const width of [390, 1440]) {
+      test(`source controls follow reading order in ${lang || '/'} at ${width}px`, async ({ page, context }) => {
+        await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+        await page.setViewportSize({ width, height: 844 })
+        await page.goto(`${lang}/components/field/`)
+        const example = page.getByTestId('docs-example-field-basic')
+        const summary = example.locator('summary')
+        const copy = example.getByTestId('docs-copy-field-basic')
+        const file = example.locator('a[href$="/field/basic.tsx"]')
+        const code = example.locator('pre')
+
+        await expect(file).toBeHidden()
+        await summary.focus()
+        await page.keyboard.press('Tab')
+        await expect(copy).toBeFocused()
+        await page.keyboard.press('Shift+Tab')
+        await expect(summary).toBeFocused()
+
+        await page.keyboard.press('Enter')
+        await expect(file).toBeVisible()
+        await page.keyboard.press('Tab')
+        await expect(copy).toBeFocused()
+        await expect(copy).toHaveCSS('outline-style', 'solid')
+        await page.keyboard.press('Space')
+        await expect(copy).toHaveText(copied)
+        expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('function FieldBasic')
+
+        await page.keyboard.press('Tab')
+        await expect(file).toBeFocused()
+        await page.keyboard.press('Tab')
+        await expect(code).toBeFocused()
+        await expect(code).toHaveCSS('outline-style', 'solid')
+        if (width === 390) {
+          await page.keyboard.press('ArrowRight')
+          await expect.poll(() => code.evaluate((element) => element.scrollLeft)).toBeGreaterThan(0)
+        }
+        for (const control of [file, copy, summary]) {
+          await page.keyboard.press('Shift+Tab')
+          await expect(control).toBeFocused()
+        }
+        await page.keyboard.press('Space')
+        await expect(file).toBeHidden()
+        await page.keyboard.press('Tab')
+        await expect(copy).toBeFocused()
+        await page.evaluate(() => navigator.clipboard.writeText(''))
+        await page.keyboard.press('Enter')
+        await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toContain('function FieldBasic')
+      })
+    }
+  }
+
   test('serves every Chinese route as a real document', async ({ page }) => {
     await page.goto('/')
     await expect(page.getByRole('heading', { level: 1 })).toContainText('会描述自己的组件库')
