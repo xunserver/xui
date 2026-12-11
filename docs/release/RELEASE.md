@@ -52,6 +52,7 @@ owner 手动完成；workflow 的第一笔真实 OIDC 发布只能是**之后新
 pnpm install --frozen-lockfile
 pnpm verify
 pnpm build
+pnpm verify:release   # 在干净消费项目中验证 tarball、类型、CSS、Tailwind 与 DataGrid
 PACK_DIR="$(mktemp -d)"
 pnpm --filter @xunserver/xui pack --pack-destination "$PACK_DIR"
 tar -tzf "$PACK_DIR"/*.tgz | grep -c '/package\.json$'   # 必须为 1
