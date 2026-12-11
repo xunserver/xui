@@ -263,6 +263,32 @@ describe('release preflight and dry-run guards', () => {
     }
   })
 
+  it('skips npm publish for an existing stable version in dry-run mode', () => {
+    const cwd = workspace('1.0.0')
+    writeFileSync(stubs.npmLog, '')
+    try {
+      const result = runShell(
+        expressions(publish, {
+          dryRun: true,
+          alreadyPublished: true,
+          distTag: 'latest',
+        }),
+        cwd,
+        {
+          ...process.env,
+          PATH: `${stubs.directory}:${process.env.PATH}`,
+          STUB_NPM_LOG: stubs.npmLog,
+          TGZ: '/tmp/fake.tgz',
+        },
+      )
+      expect(result.status).toBe(0)
+      expect(result.stdout).toContain('skipping npm publish')
+      expect(readFileSync(stubs.npmLog, 'utf8')).toBe('')
+    } finally {
+      rmSync(cwd, { recursive: true, force: true })
+    }
+  })
+
   it('skips npm publish for the actual packed tarball when the version is already published', () => {
     const packDirectory = mkdtempSync(path.join(os.tmpdir(), 'x-release-actual-pack-'))
     try {
