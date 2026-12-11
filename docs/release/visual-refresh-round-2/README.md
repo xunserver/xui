@@ -110,11 +110,11 @@ pnpm verify          # 构建、类型、单元、consumer、打包、契约、�
 pnpm docs:check      # 生成产物一致
 pnpm test:docs       # 123 个文档测试
 XUI_PW_PORT_OFFSET=3000 pnpm test:visual             # 18 通过 / 12 跳过
-XUI_PW_PORT_OFFSET=3000 pnpm test:browser            # 495 通过 / 840 跳过（项目矩阵）
+XUI_PW_PORT_OFFSET=3000 pnpm test:browser            # 496 通过 / 840 跳过（项目矩阵）
 XUI_PW_PORT_OFFSET=3000 pnpm exec playwright test \
   tests/browser/docs.spec.ts tests/browser/docs-a11y.spec.ts \
   tests/browser/docs-visual.spec.ts tests/browser/docs-forms.spec.ts --project=docs
-# 103 通过
+# 104 通过
 ```
 
 - `tests/browser/docs-forms.spec.ts` 是第二轮新增的回归：状态辨识、焦点环、错误 / 禁用、组合控件交互、主题与密度预览、CJK 平台字体、320 / 390 px 溢出、Installation 代码块焦点 / 复制，以及 Calendar 选中态对比度。
@@ -136,6 +136,15 @@ XUI_PW_PORT_OFFSET=3000 pnpm exec playwright test \
 | [#65](https://github.com/xunserver/xui/issues/65) Installation 代码块键盘与复制 | `9113bb9` | 四步代码块均为 `tabIndex=0` 的命名 region，带复制按钮、可见焦点和 `role=status` 成功反馈；`docs-forms.spec.ts` 在中英文 320 / 390px、明暗主题下复制完整原文并通过 axe `scrollable-region-focusable`。 |
 
 视觉基线与契约随修复更新于 `a877455`。上述问题单保持开放，等待原评审会话复验。
+
+### 二次复验修复（#61、#65）
+
+| 问题 | 修复提交 | 修复与证据 |
+| --- | --- | --- |
+| [#61](https://github.com/xunserver/xui/issues/61) RTL 箭头与 Combobox 方向 | `9dc3650` | Native Select 在 `:dir(rtl)` 下保持两层渐变“第一层在左、第二层在右”的物理顺序（`8px` / `13px`），箭头仍是完整向下的 V；Combobox 图标改用物理 `left/right`，并以 `.xui-combobox-input:dir(rtl)` 决定落点，直接在输入上设 `dir="rtl"` 或从祖先继承都能对齐预留 padding。证据：[LTR 深色](followup/after-native-select-ltr-dark.png)、[RTL 深色](followup/after-native-select-rtl-dark.png)、[RTL 浅色](followup/after-native-select-rtl-light.png)、[Combobox 直接 RTL 浅色](followup/after-combobox-direct-rtl-light.png)。 |
+| [#65](https://github.com/xunserver/xui/issues/65) 复制成功态名称 | `9dc3650` | `CodeBlock` 的可访问名称随状态包含可见文字：待复制为“复制代码: …”/“Copy code: …”，成功为“已复制: …”/“Copied: …”。新增成功态 axe 回归，在中英文、320 / 390px、明暗主题下断言 `label-content-name-mismatch` 为零。证据：[中文成功态](followup/after-installation-copy-success-zh-dark.png)、[英文成功态](followup/after-installation-copy-success-en-light.png)。 |
+
+`review-round-2.spec.ts` 现在同时断言 RTL 箭头层顺序，以及 Combobox 在“直接设输入 `dir`”和“祖先继承 RTL”两种用法下的图标与 padding；`docs-forms.spec.ts` 覆盖复制前后可访问名称与成功态 axe。
 
 ## 遗留事项
 
