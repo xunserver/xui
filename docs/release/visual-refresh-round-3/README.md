@@ -33,15 +33,15 @@ pnpm docs:dev
 | 组件 | 实际改进 | 已覆盖状态 |
 | --- | --- | --- |
 | Alert Dialog | Cancel / Action 成为真实按钮；内容面板增加遮罩模糊、入场动效、窄屏宽度和键盘焦点环。 | 打开、危险操作（render 组合危险 Button）、Escape / Cancel、焦点回到触发器、亮暗主题、390 px |
-| Context Menu | 触发区域改为虚线目标面；菜单项、选中勾选、禁用项和子菜单箭头统一。 | 右键打开、键盘 Shift+F10、复选 / 单选、禁用项、Escape 与焦点恢复、亮暗主题 |
+| Context Menu | 触发区域改为虚线目标面；菜单项、选中勾选、禁用项和子菜单箭头统一。根菜单与子菜单都使用可用宽度和 8 px 碰撞边距。 | 右键打开、键盘 Shift+F10、复选 / 单选、禁用项、320 / 390 px 长标签根菜单与子菜单、Escape 与焦点恢复、亮暗主题 |
 | Dialog | 面板入场、遮罩模糊、页脚分隔、关闭按钮描边、长正文仅滚动 Body。 | 打开 / Escape、受控用法、长内容滚动、390 px、焦点陷阱与恢复 |
 | Drawer | 按 `side` 从对应边缘滑入，左右方向在 RTL 下翻转；标题带浅色带，正文滚动，页脚操作保持可见。 | 右侧 / 左侧打开、390 px、Escape 与焦点恢复、亮暗主题 |
 | Dropdown Menu | 菜单内容限制最大高度并滚动；分组标签、选中勾选、禁用色和子菜单箭头可辨。 | 打开、方向键、Escape、禁用项、`side="top"` / `align="end"`、亮暗主题 |
 | Popover | 最大宽高与滚动边界；关闭按钮描边；入场淡入；按可用宽度避让窄屏。 | 打开 / 受控、`side="right"`、390 px 定位、Escape 与焦点恢复 |
-| Tooltip | 文本内边距与字重提升；物理方向箭头；最大宽度与淡入。 | 悬停 / 聚焦打开、上下左右四个方向、Escape、390 px 定位、亮暗主题 |
+| Tooltip | 文本内边距与字重提升；使用引擎箭头随锚点定位；最大宽度与淡入。 | 悬停 / 聚焦打开、上下左右四个方向、start / center / end 与 24 px 偏移、长文本贴边 shift、箭头指向锚点、390 px 定位、亮暗主题 |
 | Alert | `--alert-accent` 语气描边与低透明度渐变；标题、描述和操作间距分层。 | 五种语气、危险语气加操作、亮暗主题对比度 |
 | Empty State | 图标尺寸、28 rem 阅读宽度、间距和可换行操作组。 | 基础用法、图标 + 两个操作、390 px |
-| Progress | 确定进度使用语义渐变；不确定进度增加扫动动画；轨道令牌保持不变。 | 0 / 25 / 60 / 100%、不确定、减少动态效果、填充 / 轨道对比度 |
+| Progress | 确定进度使用语义渐变；不确定进度增加扫动动画；轨道令牌保持不变。 | 0 / 25 / 60 / 100%、不确定、减少动态效果、实际绘制像素的填充 / 轨道对比度 |
 | Skeleton | 在 `--skeleton-bg` 上叠加 `--skeleton-highlight` 微光，保持形状与 `aria-hidden`。 | text / rect / circle、加载卡片、减少动态效果 |
 | Spinner | 轨道加前景弧线，三种尺寸几何不变，旋转周期改为 3 × slow 令牌。 | sm / md / lg、同行加载文字、`role="status"`、减少动态效果 |
 | Toast | 语气描边和渐变、入场动效、视口安全区与滚动、关闭按钮命中区。 | 四种语气、危险语气 `role="alert"`、焦点不进入视口、390 px |
@@ -58,7 +58,7 @@ pnpm docs:dev
 | Drawer | `left`：从左侧打开贴边面板 |
 | Dropdown Menu | `placement`：上方、末端对齐与禁用项 |
 | Popover | `placement`：右侧定位与窄屏避让 |
-| Tooltip | `sides`：上、右、下、左四个方向 |
+| Tooltip | `sides`：上、右、下、左四个方向；`alignment`：start / center / end 与 24 px 偏移 |
 | Alert | `error`：危险语气、原因说明与下一步操作 |
 | Empty State | `with-icon`：图标、清除筛选和新建操作 |
 | Progress | `values`：0%、25%、60%、100% 与不确定状态 |
@@ -125,7 +125,9 @@ pnpm docs:dev
 | 菜单分组标签 / 菜单表面 | 6.63:1 | 5.77:1 |
 | Alert Dialog 取消文字 / 填充 | 14.46:1 | 19.22:1 |
 | Alert Dialog 确认文字 / 填充 | 5.17:1 | 6.70:1 |
-| Progress 填充 / 轨道 | 3.84:1 | 5.96:1 |
+| Progress 填充起点 / 轨道 | 4.64:1 | 6.87:1 |
+| Progress 填充末端 / 轨道 | 3.84:1 | 5.96:1 |
+| Progress 不确定带 / 轨道（减少动态） | 3.83:1 | 5.90:1 |
 | Empty State 描述 / 页面 | 7.83:1 | 5.46:1 |
 
 Skeleton 填充是装饰性 `aria-hidden` 占位，不承担文字或控件对比度要求。
@@ -135,13 +137,13 @@ Skeleton 填充是装饰性 `aria-hidden` 占位，不承担文字或控件对�
 ```sh
 pnpm verify                 # 构建、类型、813 单元、consumer、打包、契约、时区
 pnpm docs:check             # 生成产物一致
-pnpm test:docs              # 136 个文档测试
+pnpm test:docs              # 137 个文档测试
 pnpm test:visual            # 18 通过（基线已更新）
 XUI_PW_PORT_OFFSET=9000 pnpm exec playwright test \
   tests/browser/docs.spec.ts tests/browser/docs-a11y.spec.ts \
   tests/browser/docs-visual.spec.ts tests/browser/docs-forms.spec.ts \
   tests/browser/docs-overlays.spec.ts --project=docs
-# 117 通过
+# 120 通过
 XUI_PW_PORT_OFFSET=9000 pnpm exec playwright test \
   tests/browser/phase-5.spec.ts tests/browser/phase-5-theme.spec.ts \
   tests/browser/phase-7.spec.ts tests/browser/phase-7-theme.spec.ts \
@@ -150,12 +152,23 @@ XUI_PW_PORT_OFFSET=9000 pnpm exec playwright test \
   tests/browser/phase-8-contrast.spec.ts tests/browser/axe.spec.ts
 # 93 通过
 XUI_PW_PORT_OFFSET=9000 pnpm test:browser
-# 509 通过 / 840 跳过（完整项目矩阵）
+# 512 通过 / 840 跳过（完整项目矩阵）
 ```
 
 - `tests/browser/docs-overlays.spec.ts` 是第三轮新增的回归：键盘开关、焦点恢复、390 px 浮层定位、减少动态效果、双主题表面与对比度，以及 Toast / Alert / Progress / 菜单状态。
 - `tests/contracts/frozen-visual.json` 与 144 张视觉基线随有意视觉变更更新；部分相邻组件截图因页面高度变化产生 1 px 级位移。
 - 未改动公开 props、CSS 钩子、语义令牌、密度高度或键盘交互；`@xui/react` 只需 patch changeset。
+
+## 评审问题修复（#68–#71）
+
+| 问题单 | 修复内容 | 验证与证据 |
+| --- | --- | --- |
+| [#68](https://github.com/xunserver/xui/issues/68) Progress 深色填充对比度 | 确定态渐变起点改为与前景混色，不再向页面背景变暗；测试改为对实际渲染像素取色。 | `docs-overlays.spec.ts` 采样 25% / 60% 填充两端、轨道与减少动态下的不确定带；暗色最低 3.83:1，亮色最低 5.90:1。对比度表已按实测更新。[深色进度](followup/progress-dark-values-1440.png) |
+| [#69](https://github.com/xunserver/xui/issues/69) 共享触发器改变 Date Picker | 通用 Popover 触发器规则排除 `.xui-date-picker-trigger`，恢复输入组内的分隔边框、零圆角、字号、字重、禁用与密度契约。 | 18 张 Date Picker 基线中 17 张与 `394568e` 逐字节一致（含全部关闭态）；唯一差异是打开态日历浮层的第三轮阴影/表面，差异区域限定在浮层，不在触发器行。`docs-overlays.spec.ts` 覆盖两主题、三档密度、焦点和禁用。[触发器](followup/date-picker-trigger-light-1440.png) |
+| [#70](https://github.com/xunserver/xui/issues/70) Context Menu 长标签越界 | Context Menu 根菜单与子菜单适配器注入 `--xui-floating-available-width`，根菜单补上 8 px 碰撞边距。 | `docs-overlays.spec.ts` 在 320 / 390 px、两主题下向 Volume / Export 注入长标签，并覆盖触发器左右边缘的根菜单与子菜单；均保留 8 px 边距并完整留在视口，Escape 后焦点回到触发器。[390 px 长标签](followup/context-menu-long-label-dark-390.png) |
+| [#71](https://github.com/xunserver/xui/issues/71) Tooltip 箭头指偏 | 用引擎 Arrow 元素替换固定 50% 的伪元素箭头，由浮层引擎按锚点、对齐、偏移、shift 和 flip 定位。 | 新增 Tooltip `alignment` 双语示例；`docs-overlays.spec.ts` 覆盖四方向、start / center / end、24 px 偏移、长文本贴边 shift，箭头中心始终落在触发器范围内且浮层保持相邻。[长文本箭头](followup/tooltip-long-text-arrow-390.png)、[对齐偏移](followup/tooltip-alignment-offset-light-390.png) |
+
+上述问题单保持开放，等待原评审会话 `orca_session_id:f046981d-a918-47f4-afe3-35884509588c` 复验。
 
 ## 遗留事项
 

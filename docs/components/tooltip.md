@@ -28,6 +28,9 @@ examples:
   - id: sides
     title: 四个方向
     description: 用 side 指定提示出现在触发器的上方、右侧、下方或左侧。
+  - id: alignment
+    title: 对齐与偏移
+    description: 用 align 与 alignmentOffset 调整提示与锚点的对齐位置。
 propDefaults:
   side: top
   distance: "4"
@@ -43,9 +46,11 @@ a11y:
     - 提示通过 aria-describedby 关联触发器；内容不可交互。
 theming:
   classes:
+    - .xui-tooltip-arrow
     - .xui-tooltip-content
     - .xui-tooltip-trigger
-  dataAttributes: []
+  dataAttributes:
+    - data-side
   cssVariables:
     - --tooltip-bg
     - --tooltip-border

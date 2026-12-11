@@ -41,15 +41,41 @@ async function styles(locator: Locator, names: string[]) {
   }, names)
 }
 
-async function resolvedColor(locator: Locator, variable: string) {
-  return locator.evaluate((element, name) => {
-    const probe = document.createElement('span')
-    probe.style.color = getComputedStyle(element).getPropertyValue(name)
-    element.appendChild(probe)
-    const color = getComputedStyle(probe).color
-    probe.remove()
-    return color
-  }, variable)
+async function samplePixels(
+  page: Page,
+  locator: Locator,
+  points: Array<{ x: number; y: number }>,
+): Promise<Rgba[]> {
+  const image = (await locator.screenshot({ animations: 'disabled' })).toString('base64')
+  return page.evaluate(
+    async ({ source, samples }) => {
+      const element = new Image()
+      element.src = `data:image/png;base64,${source}`
+      await element.decode()
+      const canvas = document.createElement('canvas')
+      canvas.width = element.naturalWidth
+      canvas.height = element.naturalHeight
+      const context = canvas.getContext('2d')
+      if (context === null) throw new Error('2d canvas unavailable')
+      context.drawImage(element, 0, 0)
+      return samples.map(({ x, y }) => {
+        const pixel = context.getImageData(x, y, 1, 1).data
+        return [pixel[0] ?? 0, pixel[1] ?? 0, pixel[2] ?? 0, (pixel[3] ?? 255) / 255]
+      })
+    },
+    { source: image, samples: points },
+  )
+}
+
+async function expectInsideViewport(page: Page, locator: Locator, padding = 0) {
+  const box = await locator.boundingBox()
+  const viewport = page.viewportSize()
+  expect(box, 'floating content has a box').not.toBeNull()
+  expect(viewport).not.toBeNull()
+  expect(box!.x, 'left edge').toBeGreaterThanOrEqual(padding - 0.5)
+  expect(box!.y, 'top edge').toBeGreaterThanOrEqual(padding - 0.5)
+  expect(box!.x + box!.width, 'right edge').toBeLessThanOrEqual(viewport!.width - padding + 0.5)
+  expect(box!.y + box!.height, 'bottom edge').toBeLessThanOrEqual(viewport!.height - padding + 1.5)
 }
 
 async function prepare(page: Page, theme: 'trading-dark' | 'trading-light' = 'trading-dark') {
@@ -60,17 +86,6 @@ async function prepare(page: Page, theme: 'trading-dark' | 'trading-light' = 'tr
 
 function example(page: Page, slug: string, id = 'basic'): Locator {
   return page.getByTestId(`docs-example-${slug}-${id}`)
-}
-
-async function expectInsideViewport(page: Page, locator: Locator) {
-  const box = await locator.boundingBox()
-  const viewport = page.viewportSize()
-  expect(box, 'floating content has a box').not.toBeNull()
-  expect(viewport).not.toBeNull()
-  expect(box!.x, 'left edge').toBeGreaterThanOrEqual(-0.5)
-  expect(box!.y, 'top edge').toBeGreaterThanOrEqual(-0.5)
-  expect(box!.x + box!.width, 'right edge').toBeLessThanOrEqual(viewport!.width + 0.5)
-  expect(box!.y + box!.height, 'bottom edge').toBeLessThanOrEqual(viewport!.height + 1.5)
 }
 
 test.describe('round-three overlay keyboard and focus', () => {
@@ -410,10 +425,11 @@ test.describe('round-three semantic surfaces and contrast', () => {
       expect(
         contrast(parseColor(tooltipStyles.color), parseColor(tooltipStyles['background-color'])),
       ).toBeGreaterThanOrEqual(4.5)
-      const arrow = await tooltip.evaluate(
-        (element) => getComputedStyle(element, '::after').backgroundColor,
+      const arrow = tooltip.locator('.xui-tooltip-arrow')
+      await expect(arrow).toHaveCount(1)
+      expect(await arrow.evaluate((element) => getComputedStyle(element).fill)).toBe(
+        tooltipStyles['background-color'],
       )
-      expect(arrow).toBe(tooltipStyles['background-color'])
 
       await page.goto('/components/dropdown-menu/')
       await example(page, 'dropdown-menu').getByRole('button', { name: 'Actions' }).click()
@@ -442,12 +458,291 @@ test.describe('round-three semantic surfaces and contrast', () => {
       await page.keyboard.press('Escape')
 
       await page.goto('/components/progress/')
-      const progress = page.locator('progress.xui-progress').first()
-      const progressTrack = await progress.evaluate(
-        (element) => getComputedStyle(element, '::-webkit-progress-bar').backgroundColor,
-      )
-      const progressBar = await resolvedColor(progress, '--progress-bar')
-      expect(contrast(parseColor(progressBar), parseColor(progressTrack))).toBeGreaterThanOrEqual(3)
+      const progressBars = example(page, 'progress', 'values').locator('progress.xui-progress')
+      await expect(progressBars).toHaveCount(5)
+      for (const index of [1, 2]) {
+        const bar = progressBars.nth(index)
+        const box = await bar.boundingBox()
+        expect(box).not.toBeNull()
+        const center = Math.floor(box!.height / 2)
+        const ratio = index === 1 ? 0.25 : 0.6
+        const [start, end, track] = await samplePixels(page, bar, [
+          { x: 2, y: center },
+          { x: Math.floor(box!.width * ratio) - 2, y: center },
+          { x: Math.floor(box!.width) - 3, y: center },
+        ])
+        expect(contrast(start!, track!), `${index} fill start / track`).toBeGreaterThanOrEqual(3)
+        expect(contrast(end!, track!), `${index} fill end / track`).toBeGreaterThanOrEqual(3)
+      }
+
+      await page.emulateMedia({ reducedMotion: 'reduce' })
+      await page.goto('/components/progress/')
+      const indeterminate = example(page, 'progress').locator('progress.xui-progress').nth(1)
+      const indeterminateBox = await indeterminate.boundingBox()
+      expect(indeterminateBox).not.toBeNull()
+      const center = Math.floor(indeterminateBox!.height / 2)
+      const [band, indeterminateTrack] = await samplePixels(page, indeterminate, [
+        { x: Math.round(indeterminateBox!.width * 0.38), y: center },
+        { x: Math.floor(indeterminateBox!.width) - 3, y: center },
+      ])
+      expect(contrast(band!, indeterminateTrack!), 'indeterminate band / track').toBeGreaterThanOrEqual(3)
     })
   }
+})
+
+test.describe('round-three follow-up fixes', () => {
+  test('date picker trigger keeps its compact shell while plain popover triggers use the control surface', async ({
+    page,
+  }) => {
+    for (const theme of ['trading-dark', 'trading-light'] as const) {
+      for (const density of ['compact', 'default', 'comfortable'] as const) {
+        await prepare(page, theme)
+        await page.goto('/en/components/date-picker/')
+        await page.evaluate((value) => {
+          document.documentElement.setAttribute('data-xui-density', value)
+        }, density)
+        const trigger = page.getByTestId('date-picker-trigger').first()
+        const computed = await styles(trigger, [
+          'border-top-width',
+          'border-inline-start-width',
+          'border-top-left-radius',
+          'background-color',
+          'font-size',
+          'font-weight',
+          'color',
+          'min-height',
+        ])
+        const expectedHeight = await trigger.evaluate((element) => {
+          const probe = document.createElement('div')
+          probe.style.height = 'var(--xui-control-height-md)'
+          element.appendChild(probe)
+          const height = getComputedStyle(probe).height
+          probe.remove()
+          return height
+        })
+        expect(computed['border-top-width'], `${theme}/${density}`).toBe('0px')
+        expect(computed['border-inline-start-width'], `${theme}/${density}`).toBe('1px')
+        expect(computed['border-top-left-radius'], `${theme}/${density}`).toBe('0px')
+        expect(computed['background-color'], `${theme}/${density}`).toBe('rgba(0, 0, 0, 0)')
+        expect(computed['font-size'], `${theme}/${density}`).toBe('12px')
+        expect(computed['font-weight'], `${theme}/${density}`).toBe('500')
+        expect(Number.parseFloat(computed['min-height']), `${theme}/${density}`).toBeCloseTo(
+          Number.parseFloat(expectedHeight) - 2,
+          1,
+        )
+
+        await trigger.focus()
+        const focused = await styles(trigger, ['outline-offset', 'outline-width', 'color'])
+        expect(focused['outline-width'], `${theme}/${density} focus`).not.toBe('0px')
+
+        await trigger.evaluate((element) => {
+          ;(element as HTMLButtonElement).disabled = true
+        })
+        expect(
+          await trigger.evaluate((element) => getComputedStyle(element).color),
+          `${theme}/${density} disabled`,
+        ).not.toBe(computed.color)
+        await trigger.evaluate((element) => {
+          ;(element as HTMLButtonElement).disabled = false
+        })
+      }
+    }
+
+    await prepare(page, 'trading-dark')
+    await page.goto('/en/components/popover/')
+    const popoverTrigger = example(page, 'popover').getByRole('button', { name: 'Account details' })
+    const popoverStyles = await styles(popoverTrigger, [
+      'border-top-width',
+      'border-top-left-radius',
+      'background-color',
+    ])
+    expect(popoverStyles['border-top-width']).toBe('1px')
+    expect(popoverStyles['border-top-left-radius']).not.toBe('0px')
+    expect(popoverStyles['background-color']).not.toBe('rgba(0, 0, 0, 0)')
+  })
+
+  test('context menu root and submenu keep long labels inside narrow viewports', async ({
+    page,
+  }) => {
+    test.setTimeout(120_000)
+    const longLabel =
+      'Volume — This is a deliberately long translated menu label with enough words to wrap at a mobile viewport edge.'
+    for (const width of [320, 390]) {
+      for (const theme of ['trading-dark', 'trading-light'] as const) {
+        await page.setViewportSize({ width, height: 844 })
+        await prepare(page, theme)
+        await page.goto('/en/components/context-menu/')
+
+        const trigger = example(page, 'context-menu', 'selection').locator(
+          '.xui-context-menu-trigger',
+        )
+        await trigger.click({ button: 'right' })
+        const menu = page.locator('.xui-menu-content')
+        await expect(menu).toBeVisible()
+        await menu.getByText('Volume', { exact: true }).evaluate((element, value) => {
+          element.textContent = value
+        }, longLabel)
+        await page.waitForTimeout(150)
+        await expectInsideViewport(page, menu, 8)
+        await expect(menu).toContainText('deliberately long translated')
+
+        await page.keyboard.press('Escape')
+        await expect(menu).toBeHidden()
+        await expect(trigger).toBeFocused()
+
+        const triggerBox = await trigger.boundingBox()
+        expect(triggerBox).not.toBeNull()
+        await trigger.click({
+          button: 'right',
+          position: { x: triggerBox!.width - 4, y: 20 },
+        })
+        const edgeMenu = page.locator('.xui-menu-content')
+        await expect(edgeMenu).toBeVisible()
+        await edgeMenu.getByText('Volume', { exact: true }).evaluate((element, value) => {
+          element.textContent = value
+        }, longLabel)
+        await page.waitForTimeout(150)
+        await expectInsideViewport(page, edgeMenu, 8)
+        await page.keyboard.press('Escape')
+
+        await page.goto('/en/components/context-menu/')
+        const basic = example(page, 'context-menu')
+        const basicTrigger = basic.locator('.xui-context-menu-trigger')
+        await basicTrigger.click({ button: 'right' })
+        const rootMenu = page.locator('.xui-menu-content')
+        await expect(rootMenu).toBeVisible()
+        await rootMenu.getByText('More', { exact: true }).hover()
+        const submenu = page.locator('.xui-menu-sub-content')
+        await expect(submenu).toBeVisible()
+        await submenu.getByText('Export', { exact: true }).evaluate((element, value) => {
+          element.textContent = value
+        }, longLabel)
+        await page.waitForTimeout(150)
+        await expectInsideViewport(page, submenu, 8)
+        await page.keyboard.press('Escape')
+        await page.keyboard.press('Escape')
+        await expect(basicTrigger).toBeFocused()
+
+        const basicBox = await basicTrigger.boundingBox()
+        expect(basicBox).not.toBeNull()
+        await basicTrigger.click({
+          button: 'right',
+          position: { x: basicBox!.width - 4, y: 20 },
+        })
+        const edgeRoot = page.locator('.xui-menu-content')
+        await expect(edgeRoot).toBeVisible()
+        await edgeRoot.getByText('More', { exact: true }).hover()
+        const edgeSubmenu = page.locator('.xui-menu-sub-content')
+        await expect(edgeSubmenu).toBeVisible()
+        await edgeSubmenu.getByText('Export', { exact: true }).evaluate((element, value) => {
+          element.textContent = value
+        }, longLabel)
+        await page.waitForTimeout(150)
+        await expectInsideViewport(page, edgeRoot, 8)
+        await expectInsideViewport(page, edgeSubmenu, 8)
+        await page.keyboard.press('Escape')
+        await page.keyboard.press('Escape')
+        await expect(basicTrigger).toBeFocused()
+      }
+    }
+  })
+
+  test('tooltip arrow points at the anchor across sides, alignment, and edge shifts', async ({
+    page,
+  }) => {
+    test.setTimeout(120_000)
+    await page.setViewportSize({ width: 390, height: 844 })
+    await prepare(page, 'trading-dark')
+
+    const arrowAimsAt = async (
+      trigger: Locator,
+      arrow: Locator,
+      axis: 'x' | 'y',
+    ): Promise<void> => {
+      const triggerBox = await trigger.boundingBox()
+      const arrowBox = await arrow.boundingBox()
+      expect(triggerBox).not.toBeNull()
+      expect(arrowBox).not.toBeNull()
+      const arrowCenter =
+        axis === 'x' ? arrowBox!.x + arrowBox!.width / 2 : arrowBox!.y + arrowBox!.height / 2
+      const start = axis === 'x' ? triggerBox!.x : triggerBox!.y
+      const end = axis === 'x' ? triggerBox!.x + triggerBox!.width : triggerBox!.y + triggerBox!.height
+      expect(arrowCenter).toBeGreaterThanOrEqual(start - 1)
+      expect(arrowCenter).toBeLessThanOrEqual(end + 1)
+    }
+
+    const expectAdjacent = async (
+      trigger: Locator,
+      tooltip: Locator,
+      side: string | null,
+    ): Promise<void> => {
+      const triggerBox = await trigger.boundingBox()
+      const tooltipBox = await tooltip.boundingBox()
+      expect(triggerBox).not.toBeNull()
+      expect(tooltipBox).not.toBeNull()
+      const gap =
+        side === 'top'
+          ? triggerBox!.y - (tooltipBox!.y + tooltipBox!.height)
+          : side === 'bottom'
+            ? tooltipBox!.y - (triggerBox!.y + triggerBox!.height)
+            : side === 'left'
+              ? triggerBox!.x - (tooltipBox!.x + tooltipBox!.width)
+              : tooltipBox!.x - (triggerBox!.x + triggerBox!.width)
+      expect(gap, `${side} gap`).toBeGreaterThanOrEqual(0)
+      expect(gap, `${side} gap`).toBeLessThanOrEqual(20)
+    }
+
+    await page.goto('/en/components/tooltip/')
+    for (const label of ['Top', 'Right', 'Bottom', 'Left']) {
+      const trigger = example(page, 'tooltip', 'sides').getByRole('button', { name: label })
+      await trigger.focus()
+      await trigger.hover()
+      const tooltip = page.getByRole('tooltip')
+      await expect(tooltip).toBeVisible()
+      const side = await tooltip.getAttribute('data-side')
+      const arrow = tooltip.locator('.xui-tooltip-arrow')
+      await expect(arrow).toBeVisible()
+      await expect(arrow).not.toHaveCSS('visibility', 'hidden')
+      await arrowAimsAt(trigger, arrow, side === 'left' || side === 'right' ? 'y' : 'x')
+      await expectAdjacent(trigger, tooltip, side)
+      await page.keyboard.press('Escape')
+      await expect(tooltip).toBeHidden()
+      await expect(trigger).toBeFocused()
+    }
+
+    const topTrigger = example(page, 'tooltip', 'sides').getByRole('button', { name: 'Top' })
+    await topTrigger.focus()
+    await topTrigger.hover()
+    const shiftedTooltip = page.getByRole('tooltip')
+    await expect(shiftedTooltip).toBeVisible()
+    await shiftedTooltip.evaluate((element) => {
+      const text = Array.from(element.childNodes).find((node) => node.nodeType === 3)
+      if (text !== undefined) {
+        text.textContent =
+          'A long tooltip with enough words to shift toward the viewport center at the leading edge.'
+      }
+    })
+    await page.waitForTimeout(150)
+    await expectInsideViewport(page, shiftedTooltip, 8)
+    await arrowAimsAt(topTrigger, shiftedTooltip.locator('.xui-tooltip-arrow'), 'x')
+    await expectAdjacent(topTrigger, shiftedTooltip, await shiftedTooltip.getAttribute('data-side'))
+
+    await page.goto('/en/components/tooltip/')
+    for (const label of ['Start', 'Center', 'End', 'Offset']) {
+      const trigger = example(page, 'tooltip', 'alignment').getByRole('button', { name: label })
+      await trigger.focus()
+      await trigger.hover()
+      const tooltip = page.getByRole('tooltip')
+      await expect(tooltip).toBeVisible()
+      const side = await tooltip.getAttribute('data-side')
+      await arrowAimsAt(
+        trigger,
+        tooltip.locator('.xui-tooltip-arrow'),
+        side === 'left' || side === 'right' ? 'y' : 'x',
+      )
+      await expectAdjacent(trigger, tooltip, side)
+      await page.keyboard.press('Escape')
+      await expect(tooltip).toBeHidden()
+    }
+  })
 })

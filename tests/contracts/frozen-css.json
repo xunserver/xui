@@ -189,6 +189,7 @@
     ".xui-toolbar-item",
     ".xui-toolbar-link",
     ".xui-toolbar-separator",
+    ".xui-tooltip-arrow",
     ".xui-tooltip-content",
     ".xui-tooltip-trigger",
     ".xui-visually-hidden"

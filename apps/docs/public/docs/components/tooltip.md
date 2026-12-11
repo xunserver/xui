@@ -28,6 +28,9 @@ examples:
   - id: sides
     title: 四个方向
     description: 用 side 指定提示出现在触发器的上方、右侧、下方或左侧。
+  - id: alignment
+    title: 对齐与偏移
+    description: 用 align 与 alignmentOffset 调整提示与锚点的对齐位置。
 propDefaults:
   side: top
   distance: "4"
@@ -43,9 +46,11 @@ a11y:
     - 提示通过 aria-describedby 关联触发器；内容不可交互。
 theming:
   classes:
+    - .xui-tooltip-arrow
     - .xui-tooltip-content
     - .xui-tooltip-trigger
-  dataAttributes: []
+  dataAttributes:
+    - data-side
   cssVariables:
     - --tooltip-bg
     - --tooltip-border
@@ -161,12 +166,13 @@ import { Tooltip } from '@xui/react'
 
 **类名**
 
+- `.xui-tooltip-arrow`
 - `.xui-tooltip-content`
 - `.xui-tooltip-trigger`
 
 **数据属性**
 
-_None._
+- `data-side`
 
 **CSS 变量**
 
@@ -222,6 +228,47 @@ export default function TooltipSides() {
         <Tooltip.Root key={side}>
           <Tooltip.Trigger>{label}</Tooltip.Trigger>
           <Tooltip.Content side={side}>{`Tooltip on the ${side}`}</Tooltip.Content>
+        </Tooltip.Root>
+      ))}
+    </div>
+  )
+}
+```
+
+### 对齐与偏移
+
+用 align 与 alignmentOffset 调整提示与锚点的对齐位置。
+
+已发布源码：[`docs/examples/tooltip/alignment.tsx`](../examples/tooltip/alignment.tsx)。
+
+```tsx
+import { Tooltip } from '@xui/react'
+
+const placements = [
+  { align: 'start', label: 'Start', alignmentOffset: 0 },
+  { align: 'center', label: 'Center', alignmentOffset: 0 },
+  { align: 'end', label: 'End', alignmentOffset: 0 },
+  { align: 'center', label: 'Offset', alignmentOffset: 24 },
+] as const
+
+export default function TooltipAlignment() {
+  return (
+    <div
+      data-testid="example-tooltip-alignment"
+      style={{
+        display: 'flex',
+        flexWrap: 'wrap',
+        justifyContent: 'space-between',
+        gap: 8,
+        paddingInline: 'var(--xui-space-6)',
+      }}
+    >
+      {placements.map(({ align, label, alignmentOffset }) => (
+        <Tooltip.Root key={label}>
+          <Tooltip.Trigger>{label}</Tooltip.Trigger>
+          <Tooltip.Content side="top" align={align} alignmentOffset={alignmentOffset}>
+            {`Aligned ${align}${alignmentOffset === 0 ? '' : ` with a ${alignmentOffset}px offset`}.`}
+          </Tooltip.Content>
         </Tooltip.Root>
       ))}
     </div>

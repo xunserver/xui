@@ -27,6 +27,9 @@ examples:
   - id: sides
     title: Four sides
     description: Use side to place the hint above, right, below, or left of the trigger.
+  - id: alignment
+    title: Alignment and offset
+    description: Use align and alignmentOffset to adjust where the hint points.
 propDefaults:
   side: top
   distance: "4"
@@ -42,9 +45,11 @@ a11y:
     - The tooltip is associated through aria-describedby; its content is not interactive.
 theming:
   classes:
+    - .xui-tooltip-arrow
     - .xui-tooltip-content
     - .xui-tooltip-trigger
-  dataAttributes: []
+  dataAttributes:
+    - data-side
   cssVariables:
     - --tooltip-bg
     - --tooltip-border

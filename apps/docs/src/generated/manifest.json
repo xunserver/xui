@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceHash": "sha256:909832e5949ce084007855db8895ddc58df77a88d6c527c0230cb87cdac5b9ae",
+  "sourceHash": "sha256:14c419de7814ad7b2597a1afa63ad6697d9544d71c3391908d4fedfba37fc595",
   "generatedBy": "scripts/docs/build.mjs",
   "releaseStage": "pre-1.0",
   "defaultLocale": "zh-CN",
@@ -10936,10 +10936,13 @@
       "variants": [],
       "sizes": [],
       "classes": [
+        ".xui-tooltip-arrow",
         ".xui-tooltip-content",
         ".xui-tooltip-trigger"
       ],
-      "dataAttributes": [],
+      "dataAttributes": [
+        "data-side"
+      ],
       "cssVariables": [
         "--tooltip-bg",
         "--tooltip-border",
@@ -10985,6 +10988,16 @@
           "path": "docs/components/examples/tooltip/sides.tsx",
           "publishedPath": "docs/examples/tooltip/sides.tsx",
           "source": "import { Tooltip } from '@xui/react'\n\nconst sides = [\n  { side: 'top', label: 'Top' },\n  { side: 'right', label: 'Right' },\n  { side: 'bottom', label: 'Bottom' },\n  { side: 'left', label: 'Left' },\n] as const\n\nexport default function TooltipSides() {\n  return (\n    <div\n      data-testid=\"example-tooltip-sides\"\n      style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}\n    >\n      {sides.map(({ side, label }) => (\n        <Tooltip.Root key={side}>\n          <Tooltip.Trigger>{label}</Tooltip.Trigger>\n          <Tooltip.Content side={side}>{`Tooltip on the ${side}`}</Tooltip.Content>\n        </Tooltip.Root>\n      ))}\n    </div>\n  )\n}\n"
+        },
+        {
+          "id": "alignment",
+          "title": "Alignment and offset",
+          "titleZh": "对齐与偏移",
+          "description": "Use align and alignmentOffset to adjust where the hint points.",
+          "descriptionZh": "用 align 与 alignmentOffset 调整提示与锚点的对齐位置。",
+          "path": "docs/components/examples/tooltip/alignment.tsx",
+          "publishedPath": "docs/examples/tooltip/alignment.tsx",
+          "source": "import { Tooltip } from '@xui/react'\n\nconst placements = [\n  { align: 'start', label: 'Start', alignmentOffset: 0 },\n  { align: 'center', label: 'Center', alignmentOffset: 0 },\n  { align: 'end', label: 'End', alignmentOffset: 0 },\n  { align: 'center', label: 'Offset', alignmentOffset: 24 },\n] as const\n\nexport default function TooltipAlignment() {\n  return (\n    <div\n      data-testid=\"example-tooltip-alignment\"\n      style={{\n        display: 'flex',\n        flexWrap: 'wrap',\n        justifyContent: 'space-between',\n        gap: 8,\n        paddingInline: 'var(--xui-space-6)',\n      }}\n    >\n      {placements.map(({ align, label, alignmentOffset }) => (\n        <Tooltip.Root key={label}>\n          <Tooltip.Trigger>{label}</Tooltip.Trigger>\n          <Tooltip.Content side=\"top\" align={align} alignmentOffset={alignmentOffset}>\n            {`Aligned ${align}${alignmentOffset === 0 ? '' : ` with a ${alignmentOffset}px offset`}.`}\n          </Tooltip.Content>\n        </Tooltip.Root>\n      ))}\n    </div>\n  )\n}\n"
         }
       ],
       "related": [

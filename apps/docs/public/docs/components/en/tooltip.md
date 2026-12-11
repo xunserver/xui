@@ -27,6 +27,9 @@ examples:
   - id: sides
     title: Four sides
     description: Use side to place the hint above, right, below, or left of the trigger.
+  - id: alignment
+    title: Alignment and offset
+    description: Use align and alignmentOffset to adjust where the hint points.
 propDefaults:
   side: top
   distance: "4"
@@ -42,9 +45,11 @@ a11y:
     - The tooltip is associated through aria-describedby; its content is not interactive.
 theming:
   classes:
+    - .xui-tooltip-arrow
     - .xui-tooltip-content
     - .xui-tooltip-trigger
-  dataAttributes: []
+  dataAttributes:
+    - data-side
   cssVariables:
     - --tooltip-bg
     - --tooltip-border
@@ -154,12 +159,13 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 
 **Classes**
 
+- `.xui-tooltip-arrow`
 - `.xui-tooltip-content`
 - `.xui-tooltip-trigger`
 
 **Data attributes**
 
-_None._
+- `data-side`
 
 **CSS variables**
 
@@ -216,6 +222,47 @@ export default function TooltipSides() {
         <Tooltip.Root key={side}>
           <Tooltip.Trigger>{label}</Tooltip.Trigger>
           <Tooltip.Content side={side}>{`Tooltip on the ${side}`}</Tooltip.Content>
+        </Tooltip.Root>
+      ))}
+    </div>
+  )
+}
+```
+
+### Alignment and offset
+
+Use align and alignmentOffset to adjust where the hint points.
+
+Published source: [`docs/examples/tooltip/alignment.tsx`](../examples/tooltip/alignment.tsx).
+
+```tsx
+import { Tooltip } from '@xui/react'
+
+const placements = [
+  { align: 'start', label: 'Start', alignmentOffset: 0 },
+  { align: 'center', label: 'Center', alignmentOffset: 0 },
+  { align: 'end', label: 'End', alignmentOffset: 0 },
+  { align: 'center', label: 'Offset', alignmentOffset: 24 },
+] as const
+
+export default function TooltipAlignment() {
+  return (
+    <div
+      data-testid="example-tooltip-alignment"
+      style={{
+        display: 'flex',
+        flexWrap: 'wrap',
+        justifyContent: 'space-between',
+        gap: 8,
+        paddingInline: 'var(--xui-space-6)',
+      }}
+    >
+      {placements.map(({ align, label, alignmentOffset }) => (
+        <Tooltip.Root key={label}>
+          <Tooltip.Trigger>{label}</Tooltip.Trigger>
+          <Tooltip.Content side="top" align={align} alignmentOffset={alignmentOffset}>
+            {`Aligned ${align}${alignmentOffset === 0 ? '' : ` with a ${alignmentOffset}px offset`}.`}
+          </Tooltip.Content>
         </Tooltip.Root>
       ))}
     </div>

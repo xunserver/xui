@@ -1408,7 +1408,7 @@
   .xui-dialog-trigger:not(.xui-button),
   .xui-drawer-trigger:not(.xui-button),
   .xui-alert-dialog-trigger:not(.xui-button),
-  .xui-popover-trigger:not(.xui-button),
+  .xui-popover-trigger:not(.xui-button, .xui-date-picker-trigger),
   .xui-menu-trigger:not(.xui-button),
   .xui-tooltip-trigger:not(.xui-button) {
     display: inline-flex;
@@ -1437,7 +1437,7 @@
   .xui-dialog-trigger:not(.xui-button):hover:not(:disabled),
   .xui-drawer-trigger:not(.xui-button):hover:not(:disabled),
   .xui-alert-dialog-trigger:not(.xui-button):hover:not(:disabled),
-  .xui-popover-trigger:not(.xui-button):hover:not(:disabled),
+  .xui-popover-trigger:not(.xui-button, .xui-date-picker-trigger):hover:not(:disabled),
   .xui-menu-trigger:not(.xui-button):hover:not(:disabled),
   .xui-tooltip-trigger:not(.xui-button):hover:not(:disabled) {
     border-color: var(--xui-border-strong);
@@ -1447,7 +1447,7 @@
   .xui-dialog-trigger:not(.xui-button):active:not(:disabled),
   .xui-drawer-trigger:not(.xui-button):active:not(:disabled),
   .xui-alert-dialog-trigger:not(.xui-button):active:not(:disabled),
-  .xui-popover-trigger:not(.xui-button):active:not(:disabled),
+  .xui-popover-trigger:not(.xui-button, .xui-date-picker-trigger):active:not(:disabled),
   .xui-menu-trigger:not(.xui-button):active:not(:disabled),
   .xui-tooltip-trigger:not(.xui-button):active:not(:disabled) {
     transform: translateY(1px);
@@ -1456,7 +1456,7 @@
   .xui-dialog-trigger:not(.xui-button):focus-visible,
   .xui-drawer-trigger:not(.xui-button):focus-visible,
   .xui-alert-dialog-trigger:not(.xui-button):focus-visible,
-  .xui-popover-trigger:not(.xui-button):focus-visible,
+  .xui-popover-trigger:not(.xui-button, .xui-date-picker-trigger):focus-visible,
   .xui-menu-trigger:not(.xui-button):focus-visible,
   .xui-tooltip-trigger:not(.xui-button):focus-visible,
   .xui-context-menu-trigger:focus-visible {
@@ -1717,42 +1717,9 @@
     animation: xui-fade-in var(--xui-duration-fast) var(--xui-ease-decelerate);
   }
 
-  .xui-tooltip-content::after {
-    position: absolute;
-    width: 8px;
-    height: 8px;
-    border: 1px solid var(--tooltip-border);
-    background-color: var(--tooltip-bg);
-    content: '';
-    transform: rotate(45deg);
-  }
-
-  .xui-tooltip-content[data-side='top']::after {
-    bottom: -5px;
-    left: calc(50% - 4px);
-    border-top: 0;
-    border-left: 0;
-  }
-
-  .xui-tooltip-content[data-side='bottom']::after {
-    top: -5px;
-    left: calc(50% - 4px);
-    border-bottom: 0;
-    border-right: 0;
-  }
-
-  .xui-tooltip-content[data-side='left']::after {
-    right: -5px;
-    top: calc(50% - 4px);
-    border-bottom: 0;
-    border-left: 0;
-  }
-
-  .xui-tooltip-content[data-side='right']::after {
-    left: -5px;
-    top: calc(50% - 4px);
-    border-top: 0;
-    border-right: 0;
+  .xui-tooltip-arrow {
+    fill: var(--tooltip-bg);
+    stroke: none;
   }
 
   .xui-menu-content,
@@ -2783,7 +2750,7 @@
     background-color: var(--progress-bar);
     background-image: linear-gradient(
       90deg,
-      color-mix(in srgb, var(--progress-bar) 78%, var(--xui-background)),
+      color-mix(in srgb, var(--progress-bar) 88%, var(--xui-foreground)),
       var(--progress-bar)
     );
   }
@@ -2793,7 +2760,7 @@
     background-color: var(--progress-bar);
     background-image: linear-gradient(
       90deg,
-      color-mix(in srgb, var(--progress-bar) 78%, var(--xui-background)),
+      color-mix(in srgb, var(--progress-bar) 88%, var(--xui-foreground)),
       var(--progress-bar)
     );
   }

@@ -139,6 +139,7 @@ export const TooltipOverlayContent = forwardRef<HTMLDivElement, TooltipOverlayCo
       keepInView = true,
       viewportPadding = 8,
       style,
+      children,
       ...props
     },
     ref,
@@ -165,7 +166,10 @@ export const TooltipOverlayContent = forwardRef<HTMLDivElement, TooltipOverlayCo
         avoidCollisions={keepInView}
         collisionPadding={viewportPadding}
         data-state={open === undefined ? undefined : open ? 'open' : 'closed'}
-      />
+      >
+        <EngineTooltip.Arrow className="xui-tooltip-arrow" width={10} height={5} aria-hidden="true" />
+        {children}
+      </EngineTooltip.Content>
     )
   },
 )
