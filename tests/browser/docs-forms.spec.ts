@@ -216,7 +216,8 @@ test('component index exposes families, examples, and import paths', async ({ pa
 test('installation and theming guides render live previews and token groups', async ({ page }) => {
   await page.goto('/guides/installation/')
   await expect(page.locator('.docs-guide-step')).toHaveCount(4)
-  await expect(page.locator('.docs-package-card')).toHaveCount(4)
+  await expect(page.locator('.docs-package-card')).toHaveCount(1)
+  await expect(page.locator('.docs-package-card')).toContainText('@xunserver/xui')
   await expect(page.locator('[data-testid="theme-preview-trading-dark"]')).toBeVisible()
   await expect(page.locator('[data-testid="theme-preview-trading-light"]')).toBeVisible()
 
