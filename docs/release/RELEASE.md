@@ -77,7 +77,8 @@ GitHub Release 都必须绑定这同一组值。
    `0.0.0-stage` 占位包，stage 内容在审批前不可见。stage 本身不要求 2FA，
    审批必须由 maintainer 用 2FA 完成：
    ```bash
-   npm stage publish "$PACK_DIR"/*.tgz --access public --no-provenance
+   # 本地无法生成 provenance，staged 发布同样需要关闭它
+   NPM_CONFIG_PROVENANCE=false npm stage publish "$PACK_DIR"/*.tgz --access public
    npm stage list @xunserver/xui
    npm stage approve <stage-id>
    # 如果 staged 发布没有带上 rc 标签，审批后再设置：
