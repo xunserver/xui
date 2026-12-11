@@ -6,7 +6,7 @@ category: data-grid
 package: "@xunserver/xui/data-grid"
 importPath: "@xunserver/xui/data-grid"
 stability: beta
-since: 0.1.0
+since: 1.0.0
 summary: 带稳定行标识、受控状态和应用自管实时数据的虚拟化数据网格。
 parts:
   - name: DataGrid

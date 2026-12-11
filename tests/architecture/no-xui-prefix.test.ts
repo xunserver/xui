@@ -45,8 +45,6 @@ const textExtensions = new Set(['.ts', '.tsx', '.mts', '.js', '.mjs', '.css', '.
 
 function isExcluded(relative) {
   if (historical.some((prefix) => relative === prefix || relative.startsWith(prefix))) return true
-  // The release workflow is migrated in the release commit.
-  if (relative === '.github/workflows/release.yml') return true
   return false
 }
 

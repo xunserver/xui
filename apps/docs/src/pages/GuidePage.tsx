@@ -78,16 +78,16 @@ interface ThemingCopy {
   next: GuideLink[]
 }
 
-const installationCode = 'pnpm add @xunserver/xui @xunserver/xui/theme.css'
+const installationCode = 'pnpm add @xunserver/xui'
 
 const orderCode = (lang: Lang) => `@import "@xunserver/xui/theme/trading-dark.css"; /* ${
   lang === 'zh' ? '或 trading-light.css' : 'or trading-light.css'
 } */
 @import "@xunserver/xui/styles.css";`
 
-const dataGridInstallCode = 'pnpm add @xunserver/xui/data-grid'
+const dataGridInstallCode = '// @xunserver/xui/data-grid (included, beta)'
 const dataGridStyleCode = '@import "@xunserver/xui/data-grid/styles.css";'
-const tailwindInstallCode = 'pnpm add @xunserver/xui/tailwind'
+const tailwindInstallCode = '// @xunserver/xui/tailwind (included, optional)'
 const tailwindStyleCode = '@import "@xunserver/xui/tailwind";'
 
 const setupCode = `<html data-x-theme="trading-dark" data-x-density="compact">`
@@ -104,44 +104,26 @@ const copy: Record<Lang, { installation: InstallationCopy; theming: ThemingCopy 
       lede: '从安装依赖到渲染第一个控件，四步接入 XUI 的发布包。',
       installTitle: '安装依赖',
       installBody:
-        'Core 组件与主题是两个包。DataGrid 是独立的 beta 子系统，Tailwind 桥接层完全可选；按需安装，不要一次引入全部。',
+        '只发布一个包 @xunserver/xui：Core 组件、主题、Tailwind 桥和 DataGrid beta 子路径都在同一个 tarball 里。安装一次，按需导入子路径。',
       packages: [
         {
           name: '@xunserver/xui',
           version: manifest.core.version,
           required: true,
-          body: 'Core 组件、预编译 CSS 与具名子路径导入。',
-        },
-        {
-          name: '@xunserver/xui/theme.css',
-          version: manifest.core.version,
-          required: true,
-          body: '语义令牌、trading-dark 与 trading-light。',
-        },
-        {
-          name: '@xunserver/xui/data-grid',
-          version: `${manifest.dataGrid.version} beta`,
-          required: false,
-          body: '虚拟化数据网格，不是增强版 Table。',
-        },
-        {
-          name: '@xunserver/xui/tailwind',
-          version: 'optional',
-          required: false,
-          body: '把语义令牌映射到 Tailwind v4 工具类。',
+          body: 'Core 组件、预编译 CSS、语义主题、Tailwind 桥与 DataGrid beta 子路径。',
         },
       ],
       installCode: installationCode,
       orderTitle: '按顺序引入样式',
       orderBody:
-        '只安装 Core 时，复制下面两行即可构建：先加载主题令牌，再加载组件 CSS。XUI 的层顺序会保证工具类仍可覆盖组件默认值。DataGrid 和 Tailwind 是可选包，按需追加下方对应命令。',
+        '安装一次后，按下面顺序导入主题令牌与组件 CSS。XUI 的层顺序会保证工具类仍可覆盖组件默认值。DataGrid 和 Tailwind 是同包内的可选子路径，按需追加导入。',
       orderCode: orderCode('zh'),
-      optionalTitle: '可选包',
-      optionalBody: '只有需要 DataGrid 或 Tailwind 时才追加对应的安装命令和导入；只装 Core 的项目不要复制它们。',
-      dataGridLabel: 'DataGrid（beta）',
+      optionalTitle: '可选子路径',
+      optionalBody: '只有需要 DataGrid 或 Tailwind 时才追加对应的导入；不需要额外安装命令。',
+      dataGridLabel: 'DataGrid（beta 子路径）',
       dataGridInstallCode,
       dataGridStyleCode,
-      tailwindLabel: 'Tailwind（可选）',
+      tailwindLabel: 'Tailwind（可选子路径）',
       tailwindInstallCode,
       tailwindStyleCode,
       setupTitle: '设置主题与密度',
@@ -206,48 +188,30 @@ const copy: Record<Lang, { installation: InstallationCopy; theming: ThemingCopy 
   },
   en: {
     installation: {
-      lede: 'Go from dependencies to the first control in four steps with the published XUI packages.',
+      lede: 'Go from dependencies to the first control in four steps with the published XUI package.',
       installTitle: 'Install dependencies',
       installBody:
-        'Core components and themes are separate packages. DataGrid is an independent beta subsystem and the Tailwind bridge is fully optional; install only what you need.',
+        'XUI publishes one package, @xunserver/xui: Core components, the theme, the Tailwind bridge, and the DataGrid beta subpath all ship in the same tarball. Install once and import the subpaths you use.',
       packages: [
         {
           name: '@xunserver/xui',
           version: manifest.core.version,
           required: true,
-          body: 'Core components, precompiled CSS, and named subpath imports.',
-        },
-        {
-          name: '@xunserver/xui/theme.css',
-          version: manifest.core.version,
-          required: true,
-          body: 'Semantic tokens, trading-dark, and trading-light.',
-        },
-        {
-          name: '@xunserver/xui/data-grid',
-          version: `${manifest.dataGrid.version} beta`,
-          required: false,
-          body: 'A virtualized grid, not an advanced Table.',
-        },
-        {
-          name: '@xunserver/xui/tailwind',
-          version: 'optional',
-          required: false,
-          body: 'Maps semantic tokens to Tailwind v4 utilities.',
+          body: 'Core components, precompiled CSS, semantic themes, the Tailwind bridge, and the DataGrid beta subpath.',
         },
       ],
       installCode: installationCode,
       orderTitle: 'Import styles in order',
       orderBody:
-        'With only Core installed, copy the two lines below: theme tokens first, then component CSS. The XUI layer order keeps utilities able to override component defaults. DataGrid and Tailwind are optional; append their commands below only when you use them.',
+        'After one install, import the theme tokens and component CSS in the order below. The XUI layer order keeps utilities able to override component defaults. DataGrid and Tailwind are optional subpaths in the same package; add their imports when needed.',
       orderCode: orderCode('en'),
-      optionalTitle: 'Optional packages',
+      optionalTitle: 'Optional subpaths',
       optionalBody:
-        'Append these commands and imports only when you use DataGrid or Tailwind. Do not copy them into a Core-only project.',
-      dataGridLabel: 'DataGrid (beta)',
+        'Add the DataGrid or Tailwind import only when needed; no extra install command is required.',
+      dataGridLabel: 'DataGrid (beta subpath)',
       dataGridInstallCode,
       dataGridStyleCode,
-      tailwindLabel: 'Tailwind (optional)',
+      tailwindLabel: 'Tailwind (optional subpath)',
       tailwindInstallCode,
       tailwindStyleCode,
       setupTitle: 'Set theme and density',
@@ -721,9 +685,9 @@ export function GuidePage({ slug, lang }: { slug: GuideSlug; lang: Lang }) {
 }
 
 const dataGridGuide: Record<Lang, string> = {
-  zh: `## DataGrid 是独立包
+  zh: `## DataGrid 是同一包内的 beta 子路径
 
-\`@xunserver/xui/data-grid\` 是 0.x beta 子系统。它不是 Core 组件，也不是增强版 \`Table\`。Core \`Table\` 仍然是不做虚拟化的语义化 HTML 表格。本站记录 Core \`${manifest.core.version}\` 与 DataGrid \`${manifest.dataGrid.version}\` beta；请固定已发布版本。
+\`@xunserver/xui/data-grid\` 是同一发布包内的 beta 子系统，不再是独立包，也没有独立版本号。它不是 Core 组件，也不是增强版 \`Table\`。Core \`Table\` 仍然是不做虚拟化的语义化 HTML 表格。本站记录单包版本 \`${manifest.core.version}\`；DataGrid 以 \`${manifest.dataGrid.stability}\` 状态随同一版本发布。
 
 ## 样式
 
@@ -737,7 +701,7 @@ const dataGridGuide: Record<Lang, string> = {
 ## 行标识与几何
 
 - \`getRowId(row)\` 是唯一的行标识，重复 id 会抛错。
-- 0.x 中 \`rowHeight\` 固定（默认 32 px）；表头高度来自 CSS。
+- beta 中 \`rowHeight\` 固定（默认 32 px）；表头高度来自 CSS。
 - \`data-x-density\` 不会改变网格行高。
 - DataGrid 拥有自己的滚动视口，不要再套一层滚动容器。
 
@@ -747,10 +711,10 @@ const dataGridGuide: Record<Lang, string> = {
 
 ## Beta
 
-DataGrid 可以在 Core 1.0 冻结后继续保持 beta。升级前请固定版本并阅读变更记录。`,
-  en: `## DataGrid is a separate package
+DataGrid 随同一包发布并保持 beta。升级前请固定版本并阅读变更记录。`,
+  en: `## DataGrid is a beta subpath in the same package
 
-\`@xunserver/xui/data-grid\` is a 0.x beta subsystem. It is not a Core component and not an advanced \`Table\`. Core \`Table\` remains the semantic, non-virtualized HTML table. This site documents Core \`${manifest.core.version}\` and DataGrid \`${manifest.dataGrid.version}\` beta; pin the published versions.
+\`@xunserver/xui/data-grid\` is a beta subsystem inside the single published package. It is not a separate package and has no independent version. It is not a Core component and not an advanced \`Table\`. Core \`Table\` remains the semantic, non-virtualized HTML table. This site documents the single package version \`${manifest.core.version}\`; DataGrid ships in that version with stability \`${manifest.dataGrid.stability}\`.
 
 ## Styles
 
@@ -763,7 +727,7 @@ DataGrid 可以在 Core 1.0 冻结后继续保持 beta。升级前请固定版�
 ## Row identity and geometry
 
 - \`getRowId(row)\` is the only row identity. Duplicate ids throw.
-- \`rowHeight\` is fixed in 0.x (default 32 px); the header height comes from CSS.
+- \`rowHeight\` is fixed in beta (default 32 px); the header height comes from CSS.
 - \`data-x-density\` does not resize the grid.
 - DataGrid owns its scroll viewport; do not wrap it in another scroll container.
 
@@ -773,5 +737,5 @@ Controlled state is partial: omitted keys stay uncontrolled. \`onStateChange\` r
 
 ## Beta
 
-DataGrid can remain beta independently of the Core 1.0 freeze. Pin the version and review the changelog before upgrading.`,
+DataGrid ships in the same package and remains beta. Pin the version and review the changelog before upgrading.`,
 }

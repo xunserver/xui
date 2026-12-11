@@ -24,49 +24,29 @@ type Pkg = {
 
 type RootPackage = { scripts: Record<string, string> }
 
-const packages = [{ directory: 'packages/xui', hasPeers: true }] as const
-
 describe('release workflow', () => {
   const yaml = readRepoText('.github/workflows/release.yml')
 
-  it('is manually dispatched only', () => {
+  it('is manually dispatched only and defaults to a dry run', () => {
     expect(yaml).toContain('workflow_dispatch:')
     expect(yaml).not.toContain('push:')
     expect(yaml).not.toContain('pull_request:')
+    expect(yaml).toContain('dry_run:')
+    expect(yaml).toContain('type: boolean')
+    expect(yaml).toContain('default: true')
   })
 
-  it('defaults to a dry run and exposes publish selectors', () => {
-    const inputs = yaml.slice(yaml.indexOf('inputs:'), yaml.indexOf('permissions:'))
-
-    const dryRun = inputs.slice(inputs.indexOf('dry_run:'), inputs.indexOf('publish_core:'))
-    expect(dryRun).toContain('type: boolean')
-    expect(dryRun).toContain('default: true')
-
-    const core = inputs.slice(
-      inputs.indexOf('publish_core:'),
-      inputs.indexOf('publish_data_grid:'),
-    )
-    expect(core).toContain('type: boolean')
-    expect(core).toContain('default: true')
-
-    const grid = inputs.slice(inputs.indexOf('publish_data_grid:'))
-    expect(grid).toContain('type: boolean')
-    expect(grid).toContain('default: false')
+  it('exposes only the dist-tag selector for the single package', () => {
+    expect(yaml).toContain('dist_tag:')
+    expect(yaml).toContain('- rc')
+    expect(yaml).toContain('- latest')
+    expect(yaml).not.toContain('publish_core')
+    expect(yaml).not.toContain('publish_data_grid')
   })
 
-  it('requires at least one publish target', () => {
-    const start = yaml.indexOf('- name: Validate publish selection')
-    expect(start).toBeGreaterThan(-1)
-
-    const block = yaml.slice(start, yaml.indexOf('- name:', start + 10))
-    expect(block).toContain('publish_core')
-    expect(block).toContain('publish_data_grid')
-    expect(block).toContain('separate runs')
-    expect(block).toContain('::error::')
-  })
-
-  it('only runs the release job on main', () => {
+  it('only runs the release job on main under the npm-publish environment', () => {
     expect(yaml).toContain("if: github.ref == 'refs/heads/main'")
+    expect(yaml).toContain('environment: npm-publish')
   })
 
   it('keeps write permission inside the tag job', () => {
@@ -79,111 +59,90 @@ describe('release workflow', () => {
     expect(yaml.slice(tagStart)).toContain('contents: write')
   })
 
-  it('publishes packed tarballs with npm and provenance', () => {
+  it('installs an npm CLI that supports trusted publishing', () => {
+    expect(yaml).toContain('npm install --global npm@11.5.1')
+    expect(yaml).toContain('npm --version')
+    expect(yaml).toContain('11.5.1')
+  })
+
+  it('packs one tarball and publishes it with npm, provenance, and public access', () => {
     for (const token of [
-      'pnpm pack',
-      'npm publish "$tgz"',
+      'pnpm --filter @xunserver/xui pack',
+      'npm publish "$TGZ"',
       '"${DRY[@]}"',
       '--provenance',
+      '--access public',
       '--dry-run',
       '--tag',
+      'expected exactly one package.json in the tarball',
     ]) {
       expect(yaml).toContain(token)
     }
     expect(yaml).not.toContain('pnpm publish')
-    expect(yaml).not.toContain('--filter "$pkg" publish')
-    expect(yaml).toContain('environment: npm-publish')
+    expect(yaml).not.toContain('@xunserver/xui/data-grid')
+    expect(yaml).not.toContain('@xunserver/xui/theme.css')
+    expect(yaml).not.toContain('@xunserver/xui/tailwind')
   })
 
-  it('locks dry-run flags into every publish command', () => {
-    const dryRunAssignment =
-      'if [ "${{ inputs.dry_run }}" = "true" ]; then DRY=(--dry-run); fi'
-    expect(yaml.split(dryRunAssignment)).toHaveLength(3)
-
+  it('locks the dry-run flag into the publish command', () => {
+    expect(yaml).toContain(
+      'if [ "${{ inputs.dry_run }}" = "true" ]; then DRY=(--dry-run); fi',
+    )
     const publishCommands = yaml
       .split('\n')
       .filter((line) => line.trim().startsWith('npm publish'))
-    expect(publishCommands).toHaveLength(2)
-    for (const command of publishCommands) {
-      expect(command).toContain('npm publish "$tgz" "${DRY[@]}"')
-    }
+    expect(publishCommands).toHaveLength(1)
+    expect(publishCommands[0]).toContain('npm publish "$TGZ" "${DRY[@]}"')
   })
 
   it('does not version packages in the workflow', () => {
     expect(yaml).not.toContain('changeset version')
-    const runbook = readRepoText('docs/release/RELEASE.md')
-    expect(runbook).toContain('changeset pre enter rc')
-    expect(runbook).toContain(
-      '临时把 @xunserver/xui/data-grid 加入 .changeset/config.json 的 ignore',
-    )
-    expect(runbook).toContain('恢复为原来的四个 fixture')
-    expect(runbook).toContain('changesets 3.0.3')
-  })
-
-  it('requires a temporary data-grid ignore in the 1.0.0 Version Packages PR', () => {
-    const runbook = readRepoText('docs/release/RELEASE.md')
-    const start = runbook.indexOf('### 4.4 转为正式版')
-    expect(start).toBeGreaterThan(-1)
-
-    const section = runbook.slice(start, runbook.indexOf('\n## 5.', start))
-    expect(section).toContain('pnpm changeset pre exit')
-    expect(section).toContain('1.0.0')
-    expect(section).toContain('临时把 @xunserver/xui/data-grid')
-    expect(section).toContain('updateInternalDependencies: patch')
-    expect(section).toContain('无条件')
   })
 
   it('runs the release gates and registry preflight before publishing', () => {
-    expect(yaml).toContain('pnpm test:visual')
-    expect(yaml).toContain('pnpm test:artifact')
-    expect(yaml).toContain('npm view')
+    for (const token of [
+      'pnpm verify',
+      'pnpm test:visual',
+      'pnpm test:artifact',
+      'pnpm contracts:check',
+      'pnpm verify:release',
+      'npm view',
+    ]) {
+      expect(yaml).toContain(token)
+    }
   })
 
   it('builds the trading terminal before browser tests', () => {
-    expect(yaml).toContain('pnpm terminal:build')
-
     const terminalBuild = yaml.indexOf('- name: Terminal build')
     const browserTests = yaml.indexOf('- name: Browser tests')
-
     expect(terminalBuild).toBeGreaterThan(-1)
     expect(browserTests).toBeGreaterThan(-1)
     expect(terminalBuild).toBeLessThan(browserTests)
   })
 
-  it('runs the contract freeze and packed release gates before publishing', () => {
-    expect(yaml).toContain('pnpm contracts:check')
-    expect(yaml).toContain('pnpm verify:release')
-    expect(yaml).toContain('timeout-minutes: 60')
-
+  it('runs the contract and packed release gates before publishing', () => {
     const contractGate = yaml.indexOf('- name: Contract freeze check')
     const releaseGate = yaml.indexOf('- name: Release gate on packed artifacts')
-    const firstPublish = yaml.indexOf('- name: Publish')
+    const publish = yaml.indexOf('- name: Pack and publish')
 
     expect(contractGate).toBeGreaterThan(-1)
     expect(releaseGate).toBeGreaterThan(-1)
-    expect(firstPublish).toBeGreaterThan(-1)
-    expect(contractGate).toBeLessThan(firstPublish)
-    expect(releaseGate).toBeLessThan(firstPublish)
+    expect(publish).toBeGreaterThan(-1)
+    expect(contractGate).toBeLessThan(publish)
+    expect(releaseGate).toBeLessThan(publish)
   })
 
-  it('enforces Core-first data-grid releases and free tags', () => {
-    const start = yaml.indexOf('- name: Preflight registry check')
-    const publishStart = yaml.indexOf('- name: Publish Core packages')
-    expect(start).toBeGreaterThan(-1)
-    expect(publishStart).toBeGreaterThan(start)
-
-    const preflight = yaml.slice(start, publishStart)
-    expect(preflight).toContain('npm view "@xunserver/xui@')
-    expect(preflight).toContain('Publish Core first')
-    expect(preflight).toContain('git ls-remote --tags')
-    expect(preflight).toContain('refs/tags/v$CORE_VERSION')
-    expect(preflight).toContain('data-grid-v$GRID_VERSION')
+  it('validates the committed version against the dist tag', () => {
+    expect(yaml).toContain('Validate committed version')
+    expect(yaml).toContain('1.0.0-rc')
+    expect(yaml).toContain('1.0.0')
+    expect(yaml).not.toContain('0.*')
   })
 
   it('fails closed when the registry or tag check errors', () => {
-    const start = yaml.indexOf('- name: Preflight registry check')
-    const publishStart = yaml.indexOf('- name: Publish Core packages')
-    const preflight = yaml.slice(start, publishStart)
+    const start = yaml.indexOf('- name: Preflight registry and tag')
+    const publish = yaml.indexOf('- name: Pack and publish')
+    const preflight = yaml.slice(start, publish)
 
     for (const token of ['E404', 'set +e', 'Registry check failed', 'Tag check failed']) {
       expect(preflight).toContain(token)
@@ -195,30 +154,8 @@ describe('release workflow', () => {
     expect(preflight).toContain('2>"$ERR"')
     expect(preflight).toContain('::warning::')
     expect(preflight).toContain('git ls-remote --tags')
-
-    expect(preflight).toMatch(
-      /::error::\$target is already published[\s\S]*?exit 1/,
-    )
-
-    const depStart = preflight.indexOf('REACT_VERSION="$(node -p')
-    const depEnd = preflight.indexOf('if [ "${{ inputs.publish_core }}"', depStart)
-    expect(depStart).toBeGreaterThan(-1)
-    expect(depEnd).toBeGreaterThan(depStart)
-
-    const dependencyBlock = preflight.slice(depStart, depEnd)
-    expect(dependencyBlock).toContain('DEP_STATUS=$?')
-    expect(dependencyBlock).toContain('DEP_CODE=')
-    expect(dependencyBlock).toContain('version --json')
-    expect(dependencyBlock).toContain('E404')
-    expect(dependencyBlock).toContain('Registry check failed')
-    expect(dependencyBlock).toContain('Publish Core first')
-  })
-
-  it('validates committed versions against the dist tag', () => {
-    expect(yaml).toContain('Validate committed versions')
-    expect(yaml).toContain('1.0.0-rc')
-    expect(yaml).toContain('1.0.0')
-    expect(yaml).toContain('0.*')
+    expect(preflight).toContain('refs/tags/v$VERSION')
+    expect(preflight).toMatch(/::error::\$TARGET is already published[\s\S]*?exit 1/)
   })
 
   it('pins third-party actions to commit SHAs', () => {
@@ -234,36 +171,7 @@ describe('release workflow', () => {
     expect(yaml).not.toContain('changesets/action')
   })
 
-  it('publishes only the three Core packages from the Core step', () => {
-    const coreStart = yaml.indexOf('- name: Publish Core packages')
-    const gridStart = yaml.indexOf('- name: Publish DataGrid beta')
-    expect(coreStart).toBeGreaterThan(-1)
-    expect(gridStart).toBeGreaterThan(coreStart)
-
-    const coreBlock = yaml.slice(coreStart, gridStart)
-    expect(coreBlock).toContain('if: ${{ inputs.publish_core }}')
-    expect(coreBlock).toContain('@xunserver/xui/theme.css')
-    expect(coreBlock).toContain('@xunserver/xui')
-    expect(coreBlock).toContain('@xunserver/xui/tailwind')
-    expect(coreBlock).not.toContain('@xunserver/xui/data-grid')
-  })
-
-  it('publishes data-grid separately under the beta tag', () => {
-    const gridStart = yaml.indexOf('- name: Publish DataGrid beta')
-    expect(gridStart).toBeGreaterThan(-1)
-
-    const gridBlock = yaml.slice(gridStart, yaml.indexOf('\n  tag:'))
-    expect(gridBlock).toContain('if: ${{ inputs.publish_data_grid }}')
-    expect(gridBlock).toContain('pack_and_publish @xunserver/xui/data-grid beta')
-    expect(gridBlock).toContain('npm publish "$tgz"')
-  })
-
-  it('lints workflows in CI', () => {
-    const ci = readRepoText('.github/workflows/ci.yml')
-    expect(ci).toContain('actionlint@v1.7.7')
-  })
-
-  it('creates tags and releases only after a real publish', () => {
+  it('creates one tag and release only after a real publish', () => {
     const tagStart = yaml.indexOf('\n  tag:')
     expect(tagStart).toBeGreaterThan(-1)
 
@@ -274,7 +182,7 @@ describe('release workflow', () => {
     expect(tagJob).toContain('gh release create')
     expect(tagJob).toContain('secrets.GITHUB_TOKEN')
     expect(tagJob).toContain('v$VERSION')
-    expect(tagJob).toContain('data-grid-v$VERSION')
+    expect(tagJob).not.toContain('data-grid-v')
   })
 
   it('avoids token-based and wildcard publishing', () => {
@@ -288,6 +196,10 @@ describe('release workflow', () => {
     }
     expect(yaml).not.toMatch(/secrets\.[A-Za-z0-9_]*NPM/i)
   })
+
+  it('lints workflows in CI', () => {
+    expect(readRepoText('.github/workflows/ci.yml')).toContain('actionlint@v1.7.7')
+  })
 })
 
 describe('release metadata', () => {
@@ -296,31 +208,32 @@ describe('release metadata', () => {
     expect(root.scripts['test:artifact']).toBe('vitest run tests/package-artifact')
   })
 
-  it.each(packages)('$directory declares repository and publish fields', ({ directory, hasPeers }) => {
-    const pkg = readRepoJson<Pkg>(`${directory}/package.json`)
+  it('declares repository, publish, license, and engine fields', () => {
+    const pkg = readRepoJson<Pkg>('packages/xui/package.json')
+    expect(pkg.name).toBe('@xunserver/xui')
     expect(pkg.repository?.url).toBe('git+https://github.com/xunserver/xui.git')
-    expect(pkg.repository?.directory).toBe(directory)
+    expect(pkg.repository?.directory).toBe('packages/xui')
     expect(pkg.license).toBe('MIT')
     expect(pkg.files).toEqual(expect.arrayContaining(['LICENSE', 'README.md']))
     expect(pkg.publishConfig?.access).toBe('public')
     expect(pkg.publishConfig?.provenance).toBe(true)
     expect(pkg.engines?.node).toBe('>=22.13.0')
-    if (hasPeers) {
-      expect(Object.keys(pkg.peerDependencies ?? {}).length).toBeGreaterThan(0)
-    }
+    expect(Object.keys(pkg.peerDependencies ?? {}).length).toBeGreaterThan(0)
   })
 
-  it.each(packages)('$directory ships a LICENSE identical to the root license', ({ directory }) => {
-    const licensePath = `${directory}/LICENSE`
+  it('ships a LICENSE identical to the root license', () => {
+    const licensePath = 'packages/xui/LICENSE'
     expect(existsSync(path.join(repoRoot(), licensePath))).toBe(true)
     expect(readRepoText(licensePath)).toBe(readRepoText('LICENSE'))
   })
 })
 
 describe('release runbook', () => {
-  it('documents the RC, 1.0.0, owner configuration, and rollback flow', () => {
-    const document = readRepoText('docs/release/RELEASE.md')
+  const document = readRepoText('docs/release/RELEASE.md')
+
+  it('documents the single package, RC, 1.0.0, and rollback flow', () => {
     for (const token of [
+      '@xunserver/xui',
       '1.0.0-rc',
       '1.0.0',
       'Trusted Publishing',
@@ -331,58 +244,59 @@ describe('release runbook', () => {
     ]) {
       expect(document).toContain(token)
     }
+    expect(document).not.toContain('@xunserver/xui/theme.css` |')
+    expect(document).not.toContain('四个包')
+    expect(document).not.toContain('独立的 0.x')
   })
 
-  it('documents the Version Packages order and tarball verification', () => {
-    const document = readRepoText('docs/release/RELEASE.md')
-    expect(document).toContain('Phase 8 视觉基线合并')
-    expect(document).toContain('Phase 11 Version Packages PR')
-    expect(document).toContain('Release workflow')
-    expect(document).toContain('test:artifact')
-    expect(document).toContain('tsc')
-    expect(document).toContain('SSR/RSC')
+  it('documents the first publish and OIDC configuration requirements', () => {
+    for (const token of [
+      '首次发布',
+      'npm 11.5.1',
+      'Node',
+      'id-token: write',
+      'repository.url',
+      '--access public',
+      'OIDC',
+      '2 天',
+    ]) {
+      expect(document).toContain(token)
+    }
+    expect(document).toMatch(/package settings|包设置/)
+    expect(document).toMatch(/手动|manual/i)
   })
 
-  it('documents Core-first data-grid publishing and manual tag recovery', () => {
-    const document = readRepoText('docs/release/RELEASE.md')
-    expect(document).toContain('publish Core first')
-    expect(document).toContain('@xunserver/xui@<version>')
-    expect(document).toContain('git tag v<version>')
-    expect(document).toContain('gh release create v<version>')
+  it('documents version packages, dry run, and tarball verification', () => {
+    for (const token of [
+      'pnpm changeset pre enter rc',
+      'pnpm changeset pre exit',
+      'dry_run',
+      'pnpm pack',
+      'npm publish',
+      'pnpm verify:release',
+      'test:artifact',
+      'tsc',
+      'SSR',
+    ]) {
+      expect(document).toContain(token)
+    }
   })
 
-  it('documents the fail-closed preflight', () => {
-    const document = readRepoText('docs/release/RELEASE.md')
-    expect(document).toContain('fail-closed')
-    expect(document).toContain('404')
+  it('documents rollback and post-publish smoke checks', () => {
+    for (const token of [
+      'npm deprecate',
+      'npm dist-tag add',
+      'npm unpublish',
+      'npm audit signatures',
+      'npm view @xunserver/xui dist-tags',
+    ]) {
+      expect(document).toContain(token)
+    }
   })
 
-  it('documents the independent data-grid publish path', () => {
-    const document = readRepoText('docs/release/RELEASE.md')
-    expect(document).toContain('publish_core=false')
-    expect(document).toContain('publish_data_grid=true')
-    expect(document).toContain('--tag beta')
-  })
-
-  it('documents tarball publishing, separate runs, and build prerequisites', () => {
-    const document = readRepoText('docs/release/RELEASE.md')
-    expect(document).toContain('pnpm pack')
-    expect(document).toContain('npm publish')
-    expect(document).toContain('分两次运行')
-    expect(document).toContain('先发 Core')
-    expect(document).toContain('必须先执行 `pnpm build`')
-    expect(document).toContain('复验')
-    expect(document).toContain('warning')
-  })
-
-  it('documents partial Core publish recovery and lockfile commits', () => {
-    const document = readRepoText('docs/release/RELEASE.md')
-    expect(document).toContain('Core 串行发布部分失败')
-    expect(document).toContain('判断发到哪一步')
-    expect(document).toContain('npm view "@xunserver/xui/theme.css@<version>" version --json')
-    expect(document).toContain('不要直接整轮重跑')
-    expect(document).toContain('pnpm-lock.yaml')
-    expect(document).toContain('pnpm install --frozen-lockfile')
-    expect(document.match(/git add \.changeset packages pnpm-lock\.yaml/g)).toHaveLength(2)
+  it('does not print or require credentials', () => {
+    expect(document).not.toContain('NPM_TOKEN')
+    expect(document).not.toMatch(/npm_[A-Za-z0-9]{20,}/)
+    expect(document).not.toContain('publish_data_grid')
   })
 })

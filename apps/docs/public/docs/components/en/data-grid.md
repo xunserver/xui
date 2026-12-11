@@ -5,7 +5,7 @@ category: data-grid
 package: "@xunserver/xui/data-grid"
 importPath: "@xunserver/xui/data-grid"
 stability: beta
-since: 0.1.0
+since: 1.0.0
 summary: Virtualized data grid with stable row identity, controlled state, and app-owned realtime stores.
 parts:
   - name: DataGrid
