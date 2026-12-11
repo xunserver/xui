@@ -145,7 +145,7 @@ export const SelectContent = forwardRef<HTMLDivElement, SelectContentProps>(
           collisionPadding={collisionPadding}
           className={className}
         >
-          <EngineSelect.Viewport className="xui-select-viewport">{children}</EngineSelect.Viewport>
+          <EngineSelect.Viewport className="x-select-viewport">{children}</EngineSelect.Viewport>
         </EngineSelect.Content>
         </ScopedPortalContent>
       </EngineSelect.Portal>
@@ -163,7 +163,7 @@ export const SelectItem = forwardRef<HTMLDivElement, SelectItemProps>(
     return (
       <EngineSelect.Item {...props} ref={ref}>
         <EngineSelect.ItemText>{children}</EngineSelect.ItemText>
-        <EngineSelect.ItemIndicator className="xui-select-item-indicator" aria-hidden="true">
+        <EngineSelect.ItemIndicator className="x-select-item-indicator" aria-hidden="true">
           ✓
         </EngineSelect.ItemIndicator>
       </EngineSelect.Item>

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" data-xui-lang="zh" data-xui-home="0" data-xui-theme="trading-dark" data-xui-density="default">
+<html lang="zh-CN" data-x-lang="zh" data-x-home="0" data-x-theme="trading-dark" data-x-density="default">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,14 +9,14 @@
     />
     <script>
       // Redirect home before the first paint when the remembered language
-      // differs from the URL. Prerendered pages carry data-xui-lang/home.
+      // differs from the URL. Prerendered pages carry data-x-lang/home.
       (function () {
         try {
           var root = document.documentElement
-          var lang = root.dataset.xuiLang
-          var isHome = root.dataset.xuiHome === '1'
+          var lang = root.dataset.xLang
+          var isHome = root.dataset.xHome === '1'
           if (!isHome || (lang !== 'zh' && lang !== 'en')) return
-          var stored = window.localStorage.getItem('xui-docs-lang')
+          var stored = window.localStorage.getItem('x-docs-lang')
           if (stored !== 'zh' && stored !== 'en') return
           if (stored === lang) return
           var path = location.pathname
@@ -37,13 +37,13 @@
       // Apply the stored theme and density before the first paint so the
       // static HTML and the hydrated app never flash the wrong palette.
       try {
-        var storedTheme = window.localStorage.getItem('xui-docs-theme')
+        var storedTheme = window.localStorage.getItem('x-docs-theme')
         if (storedTheme === 'trading-light' || storedTheme === 'trading-dark') {
-          document.documentElement.dataset.xuiTheme = storedTheme
+          document.documentElement.dataset.xTheme = storedTheme
         }
-        var storedDensity = window.localStorage.getItem('xui-docs-density')
+        var storedDensity = window.localStorage.getItem('x-docs-density')
         if (storedDensity === 'compact' || storedDensity === 'default' || storedDensity === 'comfortable') {
-          document.documentElement.dataset.xuiDensity = storedDensity
+          document.documentElement.dataset.xDensity = storedDensity
         }
       } catch (error) {
         // Storage can be unavailable in private modes; the dark default stays.

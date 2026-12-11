@@ -106,10 +106,10 @@ test.describe('Phase 7 computed theme and density', () => {
       for (const density of DENSITIES) {
         await open(page, 'badge', theme, density)
         const badge = await readColor(
-          page.locator('.xui-badge').first(),
-          '--xui-muted',
-          '--xui-border',
-          '--xui-control-height-xs',
+          page.locator('.x-badge').first(),
+          '--x-muted',
+          '--x-border',
+          '--x-control-height-xs',
         )
         expect(badge.background).toBe(badge.expectedBackground)
         expect(badge.border).toBe(badge.expectedBorder)
@@ -117,10 +117,10 @@ test.describe('Phase 7 computed theme and density', () => {
 
         await open(page, 'pagination', theme, density)
         const link = await readColor(
-          page.locator('.xui-pagination-link').nth(1),
-          '--xui-surface-raised',
-          '--xui-border',
-          '--xui-control-height-sm',
+          page.locator('.x-pagination-link').nth(1),
+          '--x-surface-raised',
+          '--x-border',
+          '--x-control-height-sm',
           'borderTopColor',
           'height',
         )
@@ -138,10 +138,10 @@ test.describe('Phase 7 computed theme and density', () => {
       for (const density of DENSITIES) {
         await open(page, 'alert', theme, density)
         const alert = await readColor(
-          page.locator('.xui-alert'),
-          '--xui-surface',
-          '--xui-danger',
-          '--xui-control-height-sm',
+          page.locator('.x-alert'),
+          '--x-surface',
+          '--x-danger',
+          '--x-control-height-sm',
           'borderInlineStartColor',
         )
         expect(alert.background).toBe(alert.expectedBackground)
@@ -149,20 +149,20 @@ test.describe('Phase 7 computed theme and density', () => {
 
         await open(page, 'toast', theme, density, 'open')
         const toast = await readColor(
-          page.locator('.xui-toast'),
-          '--xui-surface-raised',
-          '--xui-success',
-          '--xui-control-height-sm',
+          page.locator('.x-toast'),
+          '--x-surface-raised',
+          '--x-success',
+          '--x-control-height-sm',
         )
         expect(toast.background).toBe(toast.expectedBackground)
         expect(toast.border).toBe(toast.expectedBorder)
 
         await open(page, 'card', theme, density)
         const card = await readColor(
-          page.locator('.xui-card'),
-          '--xui-surface',
-          '--xui-border',
-          '--xui-control-height-sm',
+          page.locator('.x-card'),
+          '--x-surface',
+          '--x-border',
+          '--x-control-height-sm',
         )
         expect(card.background).toBe(card.expectedBackground)
         expect(card.border).toBe(card.expectedBorder)
@@ -176,18 +176,18 @@ test.describe('Phase 7 computed theme and density', () => {
     for (const theme of themes) {
       for (const density of DENSITIES) {
         await open(page, 'toast', theme, density, 'open', true)
-        const toast = page.locator('.xui-toast')
+        const toast = page.locator('.x-toast')
         const colors = await readColor(
           toast,
-          '--xui-surface-raised',
-          '--xui-success',
-          '--xui-control-height-sm',
+          '--x-surface-raised',
+          '--x-success',
+          '--x-control-height-sm',
         )
         expect(colors.background).toBe(colors.expectedBackground)
         expect(colors.border).toBe(colors.expectedBorder)
         const scope = await toast.evaluate((element) => ({
-          theme: element.closest('[data-xui-theme]')?.getAttribute('data-xui-theme'),
-          density: element.closest('[data-xui-density]')?.getAttribute('data-xui-density'),
+          theme: element.closest('[data-x-theme]')?.getAttribute('data-x-theme'),
+          density: element.closest('[data-x-density]')?.getAttribute('data-x-density'),
         }))
         expect(scope.theme).toBe(theme)
         expect(scope.density).toBe(density)
@@ -201,20 +201,20 @@ test.describe('Phase 7 computed theme and density', () => {
     for (const theme of themes) {
       await open(page, 'progress', theme, 'compact')
       const track = await readStyle(
-        page.locator('progress.xui-progress'),
+        page.locator('progress.x-progress'),
         '::-webkit-progress-bar',
         'background-color',
-        '--xui-surface-sunken',
+        '--x-surface-sunken',
       )
       expect(track.actual).toBe(track.expected)
-      const bar = await page.locator('progress.xui-progress').evaluate((element) => {
+      const bar = await page.locator('progress.x-progress').evaluate((element) => {
         const probe = document.createElement('div')
         probe.style.position = 'absolute'
         probe.style.visibility = 'hidden'
         ;(element.parentElement ?? element).appendChild(probe)
         probe.style.color = getComputedStyle(element).getPropertyValue('--progress-bar')
         const actual = getComputedStyle(probe).color
-        probe.style.color = 'var(--xui-primary)'
+        probe.style.color = 'var(--x-primary)'
         const expected = getComputedStyle(probe).color
         probe.remove()
         return { actual, expected }
@@ -223,85 +223,85 @@ test.describe('Phase 7 computed theme and density', () => {
 
       await open(page, 'skeleton', theme, 'compact')
       const skeleton = await readStyle(
-        page.locator('.xui-skeleton').first(),
+        page.locator('.x-skeleton').first(),
         '',
         'background-color',
-        '--xui-muted',
+        '--x-muted',
       )
       expect(skeleton.actual).toBe(skeleton.expected)
 
       await open(page, 'empty-state', theme, 'compact')
       const empty = await readStyle(
-        page.locator('.xui-empty-state'),
+        page.locator('.x-empty-state'),
         '',
         'color',
-        '--xui-muted-foreground',
+        '--x-muted-foreground',
       )
       expect(empty.actual).toBe(empty.expected)
       const emptyTitle = await readStyle(
-        page.locator('.xui-empty-state-title'),
+        page.locator('.x-empty-state-title'),
         '',
         'color',
-        '--xui-foreground',
+        '--x-foreground',
       )
       expect(emptyTitle.actual).toBe(emptyTitle.expected)
 
       await open(page, 'avatar', theme, 'compact')
       const avatar = await readStyle(
-        page.locator('.xui-avatar').first(),
+        page.locator('.x-avatar').first(),
         '',
         'background-color',
-        '--xui-surface-raised',
+        '--x-surface-raised',
       )
       expect(avatar.actual).toBe(avatar.expected)
 
       await open(page, 'kbd', theme, 'compact')
       const kbd = await readStyle(
-        page.locator('.xui-kbd').first(),
+        page.locator('.x-kbd').first(),
         '',
         'background-color',
-        '--xui-surface-raised',
+        '--x-surface-raised',
       )
       expect(kbd.actual).toBe(kbd.expected)
       const kbdBorder = await readStyle(
-        page.locator('.xui-kbd').first(),
+        page.locator('.x-kbd').first(),
         '',
         'border-top-color',
-        '--xui-border',
+        '--x-border',
       )
       expect(kbdBorder.actual).toBe(kbdBorder.expected)
 
       await open(page, 'separator', theme, 'compact')
       const separator = await readStyle(
-        page.locator('hr.xui-separator'),
+        page.locator('hr.x-separator'),
         '',
         'background-color',
-        '--xui-border',
+        '--x-border',
       )
       expect(separator.actual).toBe(separator.expected)
 
       await open(page, 'description-list', theme, 'compact')
       const term = await readStyle(
-        page.locator('.xui-description-list-term').first(),
+        page.locator('.x-description-list-term').first(),
         '',
         'color',
-        '--xui-muted-foreground',
+        '--x-muted-foreground',
       )
       expect(term.actual).toBe(term.expected)
       const description = await readStyle(
-        page.locator('.xui-description-list-description').first(),
+        page.locator('.x-description-list-description').first(),
         '',
         'color',
-        '--xui-foreground',
+        '--x-foreground',
       )
       expect(description.actual).toBe(description.expected)
 
       await open(page, 'breadcrumb', theme, 'compact')
       const current = await readStyle(
-        page.locator('.xui-breadcrumb-page'),
+        page.locator('.x-breadcrumb-page'),
         '',
         'color',
-        '--xui-foreground',
+        '--x-foreground',
       )
       expect(current.actual).toBe(current.expected)
     }
@@ -314,7 +314,7 @@ test.describe('Phase 7 computed theme and density', () => {
       for (const density of DENSITIES) {
         await open(page, 'spinner', theme, density)
         const width = await page
-          .locator('.xui-spinner-indicator')
+          .locator('.x-spinner-indicator')
           .evaluate((element) => getComputedStyle(element).width)
         expect(width).toBe('16px')
       }

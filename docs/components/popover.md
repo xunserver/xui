@@ -46,9 +46,9 @@ a11y:
     - 非模态浮层仍必须支持键盘操作；触发器应暴露展开状态。
 theming:
   classes:
-    - .xui-popover-close
-    - .xui-popover-content
-    - .xui-popover-trigger
+    - .x-popover-close
+    - .x-popover-content
+    - .x-popover-trigger
   dataAttributes: []
   cssVariables:
     - --popover-bg

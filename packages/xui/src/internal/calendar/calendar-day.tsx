@@ -2,10 +2,10 @@
 
 import type { EngineCalendarDate } from '../engine/adapter.js'
 import { formatEngineDate } from '../date/civil.js'
-import type { XuiDate } from '../../shared/date-types.js'
+import type { XDate } from '../../shared/date-types.js'
 import { useCalendarContext } from './context.js'
 
-export function CalendarDay({ date, today }: { date: EngineCalendarDate; today: XuiDate }) {
+export function CalendarDay({ date, today }: { date: EngineCalendarDate; today: XDate }) {
   const { state, locale } = useCalendarContext()
   const value = formatEngineDate(date)
   const disabled = state.isCellDisabled(date) || state.isCellUnavailable(date)
@@ -32,7 +32,7 @@ export function CalendarDay({ date, today }: { date: EngineCalendarDate; today: 
       data-disabled={disabled ? '' : undefined}
       data-today={value === today ? '' : undefined}
       data-outside-month={outsideMonth ? '' : undefined}
-      className="xui-calendar-day"
+      className="x-calendar-day"
       onClick={() => {
         if (!disabled) state.selectDate(date)
       }}

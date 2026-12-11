@@ -102,7 +102,7 @@ describe('Phase 10 trading terminal contract', () => {
         expect(readFileSync(file, 'utf8'), path.relative(repoRoot(), file)).not.toContain(name)
       }
     }
-    for (const token of ['--xui-market', '--xui-profit', '--xui-loss', '--xui-buy', '--xui-sell', '--xui-bid', '--xui-ask']) {
+    for (const token of ['--x-market', '--x-profit', '--x-loss', '--x-buy', '--x-sell', '--x-bid', '--x-ask']) {
       expect(readRepoText('packages/xui/src/styles.css'), token).not.toContain(token)
     }
   })

@@ -30,9 +30,9 @@ a11y:
     - Use native dl/dt/dd structure so screen readers associate terms and descriptions.
 theming:
   classes:
-    - .xui-description-list
-    - .xui-description-list-description
-    - .xui-description-list-term
+    - .x-description-list
+    - .x-description-list-description
+    - .x-description-list-term
   dataAttributes: []
   cssVariables:
     - --description-list-term-fg

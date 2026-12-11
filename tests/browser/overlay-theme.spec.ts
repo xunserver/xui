@@ -14,8 +14,8 @@ async function computed(locator: Locator) {
 
 async function expectScope(locator: Locator, theme: string) {
   const closestTheme = await locator.evaluate((element) => {
-    const scope = element.closest('[data-xui-theme]')
-    return scope?.getAttribute('data-xui-theme') ?? null
+    const scope = element.closest('[data-x-theme]')
+    return scope?.getAttribute('data-x-theme') ?? null
   })
   expect(closestTheme).toBe(theme)
 }
@@ -59,7 +59,7 @@ test.describe('portaled theme scope', () => {
     await expect(dialog).toHaveAttribute('aria-modal', 'true')
 
     const overlayColor = await page
-      .locator('.xui-dialog-overlay')
+      .locator('.x-dialog-overlay')
       .evaluate((element) => getComputedStyle(element).backgroundColor)
     expect(overlayColor).not.toBe('rgba(0, 0, 0, 0.5)')
     await page.keyboard.press('Escape')

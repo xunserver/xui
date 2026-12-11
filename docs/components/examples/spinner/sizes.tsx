@@ -9,7 +9,7 @@ export default function SpinnerSizes() {
       <Spinner size="sm" label="Loading compact view" />
       <Spinner label="Loading positions" />
       <Spinner size="lg" label="Loading blotter" />
-      <span style={{ fontSize: 'var(--xui-font-size-sm)', color: 'var(--xui-muted-foreground)' }}>
+      <span style={{ fontSize: 'var(--x-font-size-sm)', color: 'var(--x-muted-foreground)' }}>
         Syncing positions…
       </span>
     </div>

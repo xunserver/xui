@@ -40,7 +40,7 @@ export const DialogTrigger = forwardRef<HTMLButtonElement, DialogTriggerProps>(
         {...props}
         ref={ref}
         type={type}
-        className={joinClassNames('xui-dialog-trigger', className)}
+        className={joinClassNames('x-dialog-trigger', className)}
       />
     )
   },
@@ -52,11 +52,11 @@ export const DialogContent = forwardRef<HTMLDivElement, DialogContentProps>(
   function DialogContent({ className, children, ...props }, ref) {
     return (
       <ModalOverlayPortal>
-        <ModalOverlayBackdrop className="xui-dialog-overlay" />
+        <ModalOverlayBackdrop className="x-dialog-overlay" />
         <ModalOverlayContent
           {...props}
           ref={ref}
-          className={joinClassNames('xui-dialog-content', className)}
+          className={joinClassNames('x-dialog-content', className)}
         >
           {children}
         </ModalOverlayContent>
@@ -71,7 +71,7 @@ export const DialogHeader = forwardRef<HTMLDivElement, DialogHeaderProps>(functi
   { className, ...props },
   ref,
 ) {
-  return <div {...props} ref={ref} className={joinClassNames('xui-dialog-header', className)} />
+  return <div {...props} ref={ref} className={joinClassNames('x-dialog-header', className)} />
 })
 
 export interface DialogBodyProps extends ComponentPropsWithoutRef<'div'> {}
@@ -80,7 +80,7 @@ export const DialogBody = forwardRef<HTMLDivElement, DialogBodyProps>(function D
   { className, ...props },
   ref,
 ) {
-  return <div {...props} ref={ref} className={joinClassNames('xui-dialog-body', className)} />
+  return <div {...props} ref={ref} className={joinClassNames('x-dialog-body', className)} />
 })
 
 export interface DialogFooterProps extends ComponentPropsWithoutRef<'div'> {}
@@ -89,7 +89,7 @@ export const DialogFooter = forwardRef<HTMLDivElement, DialogFooterProps>(functi
   { className, ...props },
   ref,
 ) {
-  return <div {...props} ref={ref} className={joinClassNames('xui-dialog-footer', className)} />
+  return <div {...props} ref={ref} className={joinClassNames('x-dialog-footer', className)} />
 })
 
 export interface DialogTitleProps extends ComponentPropsWithoutRef<'h2'> {}
@@ -100,7 +100,7 @@ export const DialogTitle = forwardRef<HTMLHeadingElement, DialogTitleProps>(
       <ModalOverlayTitle
         {...props}
         ref={ref}
-        className={joinClassNames('xui-dialog-title', className)}
+        className={joinClassNames('x-dialog-title', className)}
       />
     )
   },
@@ -114,7 +114,7 @@ export const DialogDescription = forwardRef<HTMLParagraphElement, DialogDescript
       <ModalOverlayDescription
         {...props}
         ref={ref}
-        className={joinClassNames('xui-dialog-description', className)}
+        className={joinClassNames('x-dialog-description', className)}
       />
     )
   },
@@ -129,7 +129,7 @@ export const DialogClose = forwardRef<HTMLButtonElement, DialogCloseProps>(
         {...props}
         ref={ref}
         type={type}
-        className={joinClassNames('xui-dialog-close', className)}
+        className={joinClassNames('x-dialog-close', className)}
       />
     )
   },

@@ -12,7 +12,7 @@ describe('IconButton', () => {
   it('renders an accessible square button with the Button variant contract', () => {
     const view = render(createElement(IconButton, { label: 'Close' }, '×'))
     const button = view.container.querySelector('button')!
-    expect(button.className).toBe('xui-icon-button')
+    expect(button.className).toBe('x-icon-button')
     expect(button.type).toBe('button')
     expect(button.getAttribute('aria-label')).toBe('Close')
     expect(button.getAttribute('data-variant')).toBe('secondary')
@@ -73,7 +73,7 @@ describe('IconButton', () => {
     )
     const link = view.container.querySelector('a')!
     expect(link.tagName).toBe('A')
-    expect(link.className).toBe('xui-icon-button')
+    expect(link.className).toBe('x-icon-button')
     expect(link.getAttribute('aria-label')).toBe('Orders')
     view.unmount()
   })

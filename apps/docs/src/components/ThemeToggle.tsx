@@ -7,7 +7,7 @@ type Theme = 'trading-dark' | 'trading-light'
 
 function readStoredTheme(): Theme {
   if (typeof window === 'undefined') return 'trading-dark'
-  const stored = window.localStorage.getItem('xui-docs-theme')
+  const stored = window.localStorage.getItem('x-docs-theme')
   return stored === 'trading-light' ? 'trading-light' : 'trading-dark'
 }
 
@@ -18,14 +18,14 @@ export function ThemeToggle({ lang }: { lang: Lang }) {
   useEffect(() => {
     const stored = readStoredTheme()
     setTheme(stored)
-    document.documentElement.dataset.xuiTheme = stored
+    document.documentElement.dataset.xTheme = stored
   }, [])
 
   const toggle = () => {
     const next: Theme = theme === 'trading-dark' ? 'trading-light' : 'trading-dark'
     setTheme(next)
-    document.documentElement.dataset.xuiTheme = next
-    window.localStorage.setItem('xui-docs-theme', next)
+    document.documentElement.dataset.xTheme = next
+    window.localStorage.setItem('x-docs-theme', next)
   }
 
   const label = theme === 'trading-dark' ? strings.themeLight : strings.themeDark

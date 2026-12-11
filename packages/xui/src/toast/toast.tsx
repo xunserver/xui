@@ -96,7 +96,7 @@ export function ToastProvider({
   const show = useCallback(
     (options: ToastOptions) => {
       counter.current += 1
-      const id = `xui-toast-${counter.current}`
+      const id = `x-toast-${counter.current}`
       if (max <= 0) return id
       const record: ToastRecord = {
         id,
@@ -168,25 +168,25 @@ export const ToastViewport = forwardRef<HTMLDivElement, ToastViewportProps>(
           role="region"
           aria-label={context.label}
           data-testid="toast-viewport"
-          className={joinClassNames('xui-toast-viewport', className)}
+          className={joinClassNames('x-toast-viewport', className)}
         >
           {context.toasts.map((toast) => (
             <div
               key={toast.id}
-              className="xui-toast"
+              className="x-toast"
               data-tone={toast.tone}
               data-state="open"
               role={toast.tone === 'danger' ? 'alert' : 'status'}
             >
-              <div className="xui-toast-content">
-                <p className="xui-toast-title">{toast.title}</p>
+              <div className="x-toast-content">
+                <p className="x-toast-title">{toast.title}</p>
                 {toast.description !== undefined ? (
-                  <p className="xui-toast-description">{toast.description}</p>
+                  <p className="x-toast-description">{toast.description}</p>
                 ) : null}
               </div>
               <button
                 type="button"
-                className="xui-toast-close"
+                className="x-toast-close"
                 aria-label="Dismiss notification"
                 onClick={() => context.dismiss(toast.id)}
               >
@@ -199,7 +199,7 @@ export const ToastViewport = forwardRef<HTMLDivElement, ToastViewportProps>(
     )
     return (
       <>
-        <div ref={anchorRef} hidden data-xui-toast-anchor="" />
+        <div ref={anchorRef} hidden data-x-toast-anchor="" />
         {container === undefined || container === null
           ? viewport
           : createPortal(viewport, container)}

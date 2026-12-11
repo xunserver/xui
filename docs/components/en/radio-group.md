@@ -30,11 +30,11 @@ a11y:
     - The group uses radiogroup semantics; every Radio has an accessible name.
 theming:
   classes:
-    - .xui-radio
-    - .xui-radio-field
-    - .xui-radio-group
-    - .xui-radio-indicator
-    - .xui-radio-label
+    - .x-radio
+    - .x-radio-field
+    - .x-radio-group
+    - .x-radio-indicator
+    - .x-radio-label
   dataAttributes:
     - data-disabled
     - data-invalid

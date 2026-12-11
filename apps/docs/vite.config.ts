@@ -7,7 +7,7 @@ const repoRoot = fileURLToPath(new URL('../..', import.meta.url))
 const examplesRoot = fileURLToPath(new URL('../../docs/components/examples', import.meta.url))
 
 const version = JSON.parse(readFileSync(new URL('../../packages/xui/package.json', import.meta.url), 'utf8')).version
-const siteBase = process.env.XUI_SITE_BASE ?? '/'
+const siteBase = process.env.X_SITE_BASE ?? '/'
 
 export default defineConfig({
   base: siteBase.endsWith('/') ? siteBase : `${siteBase}/`,

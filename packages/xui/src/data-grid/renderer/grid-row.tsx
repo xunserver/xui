@@ -57,7 +57,7 @@ export function GridRow<T>(props: GridRowProps<T>): ReactNode {
       aria-rowindex={rowIndex + 2}
       aria-selected={selectionEnabled ? selected : undefined}
       aria-label={getRowLabel?.(row)}
-      className="xui-data-grid-row"
+      className="x-data-grid-row"
       data-row-id={rowId}
       data-row-index={rowIndex}
       data-row-parity={rowIndex % 2 === 0 ? 'even' : 'odd'}

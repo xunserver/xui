@@ -50,7 +50,7 @@ export const NumberField = forwardRef<HTMLInputElement, NumberFieldProps>(functi
       disabled={resolvedDisabled}
       aria-invalid={resolvedInvalid}
       aria-describedby={describedBy === '' ? undefined : describedBy}
-      className={joinClassNames('xui-number-field', className)}
+      className={joinClassNames('x-number-field', className)}
       data-invalid={invalid ? '' : undefined}
       data-disabled={resolvedDisabled ? '' : undefined}
     />

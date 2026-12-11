@@ -41,9 +41,9 @@ a11y:
     - 输入框使用 combobox 语义，并通过 aria-activedescendant 指向当前选项。
 theming:
   classes:
-    - .xui-combobox-content
-    - .xui-combobox-input
-    - .xui-combobox-item
+    - .x-combobox-content
+    - .x-combobox-input
+    - .x-combobox-item
   dataAttributes:
     - data-disabled
     - data-invalid
@@ -194,9 +194,9 @@ import { Combobox } from '@xunserver/xui'
 
 **类名**
 
-- `.xui-combobox-content`
-- `.xui-combobox-input`
-- `.xui-combobox-item`
+- `.x-combobox-content`
+- `.x-combobox-input`
+- `.x-combobox-item`
 
 **数据属性**
 

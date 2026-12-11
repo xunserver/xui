@@ -47,9 +47,9 @@ a11y:
     - The grid exposes role=grid, gridcell, aria-selected, aria-current="date", and aria-disabled.
 theming:
   classes:
-    - .xui-calendar
-    - .xui-calendar-grid
-    - .xui-calendar-day
+    - .x-calendar
+    - .x-calendar-grid
+    - .x-calendar-day
   dataAttributes:
     - data-selected
     - data-today

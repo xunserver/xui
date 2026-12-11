@@ -58,7 +58,7 @@ export function ComponentProbe() {
         <Button data-testid="button-link" render={<a href="#orders" />}>
           Orders
         </Button>
-        <Button data-testid="button-tailwind" className="bg-xui-surface">
+        <Button data-testid="button-tailwind" className="bg-x-surface">
           Tailwind override
         </Button>
         <output data-testid="click-count">{clicks}</output>

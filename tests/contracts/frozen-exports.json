@@ -290,7 +290,7 @@
         "useToast",
         "VisuallyHidden",
         "VisuallyHiddenProps",
-        "XuiDate"
+        "XDate"
       ],
       "subpaths": {
         "./accordion": [

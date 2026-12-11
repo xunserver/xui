@@ -11,59 +11,59 @@ interface PortaledComponent {
 
 const THEME_COLORS: Record<string, Record<string, string>> = {
   company: {
-    '--xui-surface': 'rgb(255, 255, 255)',
-    '--xui-surface-raised': 'rgb(255, 255, 255)',
-    '--xui-foreground': 'rgb(4, 47, 46)',
-    '--xui-border': 'rgb(15, 118, 110)',
-    '--xui-border-strong': 'rgb(19, 78, 74)',
+    '--x-surface': 'rgb(255, 255, 255)',
+    '--x-surface-raised': 'rgb(255, 255, 255)',
+    '--x-foreground': 'rgb(4, 47, 46)',
+    '--x-border': 'rgb(15, 118, 110)',
+    '--x-border-strong': 'rgb(19, 78, 74)',
   },
   'trading-light': {
-    '--xui-surface': 'rgb(255, 255, 255)',
-    '--xui-surface-raised': 'rgb(255, 255, 255)',
-    '--xui-foreground': 'rgb(11, 15, 20)',
-    '--xui-border': 'rgb(123, 138, 153)',
-    '--xui-border-strong': 'rgb(101, 116, 130)',
+    '--x-surface': 'rgb(255, 255, 255)',
+    '--x-surface-raised': 'rgb(255, 255, 255)',
+    '--x-foreground': 'rgb(11, 15, 20)',
+    '--x-border': 'rgb(123, 138, 153)',
+    '--x-border-strong': 'rgb(101, 116, 130)',
   },
 }
 
 const COMPONENTS: PortaledComponent[] = [
   {
     key: 'tooltip',
-    selector: '.xui-tooltip-content',
-    backgroundToken: '--xui-foreground',
-    borderToken: '--xui-border-strong',
+    selector: '.x-tooltip-content',
+    backgroundToken: '--x-foreground',
+    borderToken: '--x-border-strong',
     borderProperty: 'borderTopColor',
     hasRadius: true,
   },
   {
     key: 'dropdown-menu',
-    selector: '.xui-menu-content',
-    backgroundToken: '--xui-surface-raised',
-    borderToken: '--xui-border',
+    selector: '.x-menu-content',
+    backgroundToken: '--x-surface-raised',
+    borderToken: '--x-border',
     borderProperty: 'borderTopColor',
     hasRadius: true,
   },
   {
     key: 'context-menu',
-    selector: '.xui-menu-content',
-    backgroundToken: '--xui-surface-raised',
-    borderToken: '--xui-border',
+    selector: '.x-menu-content',
+    backgroundToken: '--x-surface-raised',
+    borderToken: '--x-border',
     borderProperty: 'borderTopColor',
     hasRadius: true,
   },
   {
     key: 'alert-dialog',
-    selector: '.xui-alert-dialog-content',
-    backgroundToken: '--xui-surface-raised',
-    borderToken: '--xui-border',
+    selector: '.x-alert-dialog-content',
+    backgroundToken: '--x-surface-raised',
+    borderToken: '--x-border',
     borderProperty: 'borderTopColor',
     hasRadius: true,
   },
   {
     key: 'drawer',
-    selector: '.xui-drawer-content',
-    backgroundToken: '--xui-surface',
-    borderToken: '--xui-border',
+    selector: '.x-drawer-content',
+    backgroundToken: '--x-surface',
+    borderToken: '--x-border',
     borderProperty: 'borderLeftColor',
     hasRadius: false,
   },
@@ -88,8 +88,8 @@ async function readStyle(
 ) {
   return locator.evaluate(
     (element, tokens) => {
-      const themeScope = element.closest('[data-xui-theme]')
-      const densityScope = element.closest('[data-xui-density]')
+      const themeScope = element.closest('[data-x-theme]')
+      const densityScope = element.closest('[data-x-density]')
       const style = getComputedStyle(element)
       const probe = document.createElement('div')
       probe.style.position = 'absolute'
@@ -105,8 +105,8 @@ async function readStyle(
       const borderColor =
         tokens.borderProperty === 'borderTopColor' ? style.borderTopColor : style.borderLeftColor
       const result = {
-        theme: themeScope?.getAttribute('data-xui-theme') ?? null,
-        density: densityScope?.getAttribute('data-xui-density') ?? null,
+        theme: themeScope?.getAttribute('data-x-theme') ?? null,
+        density: densityScope?.getAttribute('data-x-density') ?? null,
         background: style.backgroundColor,
         expectedBackground,
         borderColor,

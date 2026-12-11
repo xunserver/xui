@@ -240,7 +240,7 @@ export const MenuOverlayContent = forwardRef<HTMLDivElement, MenuOverlayContentP
         ref={ref}
         style={
           {
-            '--xui-floating-available-width': 'var(--radix-popper-available-width, 100vw)',
+            '--x-floating-available-width': 'var(--radix-popper-available-width, 100vw)',
             ...style,
           } as CSSProperties
         }
@@ -296,7 +296,7 @@ export const MenuOverlaySubContent = forwardRef<HTMLDivElement, MenuOverlaySubCo
         ref={ref}
         style={
           {
-            '--xui-floating-available-width': 'var(--radix-popper-available-width, 100vw)',
+            '--x-floating-available-width': 'var(--radix-popper-available-width, 100vw)',
             ...style,
           } as CSSProperties
         }

@@ -25,11 +25,11 @@ a11y:
     - 当前页使用 aria-current="page"；每个页码控件都需要可访问名称。
 theming:
   classes:
-    - .xui-pagination
-    - .xui-pagination-ellipsis
-    - .xui-pagination-item
-    - .xui-pagination-link
-    - .xui-pagination-list
+    - .x-pagination
+    - .x-pagination-ellipsis
+    - .x-pagination-item
+    - .x-pagination-link
+    - .x-pagination-list
   dataAttributes:
     - data-disabled
     - data-state
@@ -110,11 +110,11 @@ import { Pagination } from '@xunserver/xui'
 
 **类名**
 
-- `.xui-pagination`
-- `.xui-pagination-ellipsis`
-- `.xui-pagination-item`
-- `.xui-pagination-link`
-- `.xui-pagination-list`
+- `.x-pagination`
+- `.x-pagination-ellipsis`
+- `.x-pagination-item`
+- `.x-pagination-link`
+- `.x-pagination-list`
 
 **数据属性**
 

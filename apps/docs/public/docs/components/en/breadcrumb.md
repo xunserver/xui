@@ -39,12 +39,12 @@ a11y:
     - The current page uses aria-current="page"; the breadcrumb container needs an accessible name.
 theming:
   classes:
-    - .xui-breadcrumb
-    - .xui-breadcrumb-item
-    - .xui-breadcrumb-link
-    - .xui-breadcrumb-list
-    - .xui-breadcrumb-page
-    - .xui-breadcrumb-separator
+    - .x-breadcrumb
+    - .x-breadcrumb-item
+    - .x-breadcrumb-link
+    - .x-breadcrumb-list
+    - .x-breadcrumb-page
+    - .x-breadcrumb-separator
   dataAttributes:
     - data-state
   cssVariables:
@@ -181,12 +181,12 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 
 **Classes**
 
-- `.xui-breadcrumb`
-- `.xui-breadcrumb-item`
-- `.xui-breadcrumb-link`
-- `.xui-breadcrumb-list`
-- `.xui-breadcrumb-page`
-- `.xui-breadcrumb-separator`
+- `.x-breadcrumb`
+- `.x-breadcrumb-item`
+- `.x-breadcrumb-link`
+- `.x-breadcrumb-list`
+- `.x-breadcrumb-page`
+- `.x-breadcrumb-separator`
 
 **Data attributes**
 

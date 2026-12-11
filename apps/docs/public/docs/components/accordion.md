@@ -48,12 +48,12 @@ a11y:
     - 标题按钮通过 aria-expanded 暴露展开状态；面板与标题保持关联。
 theming:
   classes:
-    - .xui-accordion
-    - .xui-accordion-content
-    - .xui-accordion-header
-    - .xui-accordion-indicator
-    - .xui-accordion-item
-    - .xui-accordion-trigger
+    - .x-accordion
+    - .x-accordion-content
+    - .x-accordion-header
+    - .x-accordion-indicator
+    - .x-accordion-item
+    - .x-accordion-trigger
   dataAttributes: []
   cssVariables:
     - --accordion-bg
@@ -220,12 +220,12 @@ import { Accordion } from '@xunserver/xui'
 
 **类名**
 
-- `.xui-accordion`
-- `.xui-accordion-content`
-- `.xui-accordion-header`
-- `.xui-accordion-indicator`
-- `.xui-accordion-item`
-- `.xui-accordion-trigger`
+- `.x-accordion`
+- `.x-accordion-content`
+- `.x-accordion-header`
+- `.x-accordion-indicator`
+- `.x-accordion-item`
+- `.x-accordion-trigger`
 
 **数据属性**
 

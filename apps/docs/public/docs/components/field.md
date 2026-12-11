@@ -37,10 +37,10 @@ a11y:
     - Field 负责 id、aria-describedby、aria-invalid 与 required 的关联；错误文本必须可被读到。
 theming:
   classes:
-    - .xui-field
-    - .xui-field-description
-    - .xui-field-error
-    - .xui-field-label
+    - .x-field
+    - .x-field-description
+    - .x-field-error
+    - .x-field-label
   dataAttributes:
     - data-disabled
     - data-group
@@ -177,10 +177,10 @@ import { Field, Input } from '@xunserver/xui'
 
 **类名**
 
-- `.xui-field`
-- `.xui-field-description`
-- `.xui-field-error`
-- `.xui-field-label`
+- `.x-field`
+- `.x-field-description`
+- `.x-field-error`
+- `.x-field-label`
 
 **数据属性**
 
@@ -241,7 +241,7 @@ export default function FieldValidation() {
 
   return (
     <div data-testid="example-field-validation">
-      <form noValidate onSubmit={handleSubmit} style={{ display: 'grid', gap: 'var(--xui-space-3)', justifyItems: 'start' }}>
+      <form noValidate onSubmit={handleSubmit} style={{ display: 'grid', gap: 'var(--x-space-3)', justifyItems: 'start' }}>
         <Field.Root invalid={invalid} hasError>
           <Field.Label>Email</Field.Label>
           <Input

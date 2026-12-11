@@ -26,7 +26,7 @@ a11y:
     - 按钮组应通过可见标题或 aria-label 说明这组操作的用途。
 theming:
   classes:
-    - .xui-button-group
+    - .x-button-group
   dataAttributes:
     - data-orientation
   cssVariables: []
@@ -97,7 +97,7 @@ import { Button, ButtonGroup } from '@xunserver/xui'
 
 **类名**
 
-- `.xui-button-group`
+- `.x-button-group`
 
 **数据属性**
 

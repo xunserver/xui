@@ -10,7 +10,7 @@ const dateEngines = ['@react-aria/', '@react-stately/', '@internationalized/date
 const tolerance = 1024
 
 async function bundle(entrySource: string): Promise<{ output: string; raw: number; gzip: number; engineInputs: number }> {
-  const directory = mkdtempSync(path.join(os.tmpdir(), 'xui-root-import-'))
+  const directory = mkdtempSync(path.join(os.tmpdir(), 'x-root-import-'))
   const entry = path.join(directory, 'entry.ts')
   writeFileSync(entry, entrySource)
   const result = await build({
@@ -46,7 +46,7 @@ describe('root import isolation before date components', () => {
     expect(root.raw - button.raw).toBeLessThanOrEqual(tolerance)
     expect(root.gzip - button.gzip).toBeLessThanOrEqual(tolerance)
     for (const engine of dateEngines) expect(root.output).not.toContain(engine)
-    expect(root.output).not.toContain('xui-calendar')
+    expect(root.output).not.toContain('x-calendar')
     expect(root.output).not.toContain('CalendarDate')
 
     // Metafile inputs are diagnostics only: a tree-shaken module can appear in
@@ -61,7 +61,7 @@ describe('root import isolation before date components', () => {
     const dist = path.join(repoRoot(), 'packages/xui/dist').replaceAll('\\', '/')
     const button = await bundle(entryFor(`${dist}/button/index.js`))
     const calendar = await bundle(`import { Calendar } from '${dist}/calendar/index.js'\nconsole.log(Calendar.Root.name)\n`)
-    expect(calendar.output).toContain('xui-calendar')
+    expect(calendar.output).toContain('x-calendar')
     expect(calendar.raw).toBeGreaterThan(button.raw + 10000)
   })
 

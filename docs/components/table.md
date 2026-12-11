@@ -46,14 +46,14 @@ a11y:
     - 表头使用正确的 scope；标题通过 Table.Caption 提供。
 theming:
   classes:
-    - .xui-table
-    - .xui-table-body
-    - .xui-table-caption
-    - .xui-table-cell
-    - .xui-table-footer
-    - .xui-table-head
-    - .xui-table-header
-    - .xui-table-row
+    - .x-table
+    - .x-table-body
+    - .x-table-caption
+    - .x-table-cell
+    - .x-table-footer
+    - .x-table-head
+    - .x-table-header
+    - .x-table-row
   dataAttributes: []
   cssVariables:
     - --table-header-bg

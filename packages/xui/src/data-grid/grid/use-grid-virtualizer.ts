@@ -1,7 +1,7 @@
 'use client'
 
 import { useCallback, useMemo, type RefObject } from 'react'
-import { useXuiVirtualizer } from '../engine/adapter.js'
+import { useXVirtualizer } from '../engine/adapter.js'
 
 export interface GridVirtualItem {
   readonly index: number
@@ -45,7 +45,7 @@ export function useGridVirtualizer(
   )
   const observesElement = typeof ResizeObserver !== 'undefined'
 
-  const engine = useXuiVirtualizer<HTMLDivElement, HTMLDivElement>({
+  const engine = useXVirtualizer<HTMLDivElement, HTMLDivElement>({
     count,
     getScrollElement: useCallback(() => scrollRef.current, [scrollRef]),
     estimateSize: useCallback(() => rowHeight, [rowHeight]),

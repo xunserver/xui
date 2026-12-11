@@ -25,7 +25,7 @@ a11y:
     - Give the group a visible title or aria-label that explains the set of actions.
 theming:
   classes:
-    - .xui-button-group
+    - .x-button-group
   dataAttributes:
     - data-orientation
   cssVariables: []
@@ -96,7 +96,7 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 
 **Classes**
 
-- `.xui-button-group`
+- `.x-button-group`
 
 **Data attributes**
 

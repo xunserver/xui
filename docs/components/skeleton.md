@@ -29,7 +29,7 @@ a11y:
     - Skeleton 本身 aria-hidden；加载状态需要单独的文本或 Spinner 播报。
 theming:
   classes:
-    - .xui-skeleton
+    - .x-skeleton
   dataAttributes:
     - data-shape
   cssVariables:

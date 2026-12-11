@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs'
-import { XuiVirtualizerEngine } from '../dist/data-grid/engine/adapter.js'
+import { XVirtualizerEngine } from '../dist/data-grid/engine/adapter.js'
 import { resolveColumns } from '../dist/data-grid/model/columns.js'
 import { normalizeState } from '../dist/data-grid/model/state.js'
 import { sortRows } from '../dist/data-grid/model/sorting.js'
@@ -139,7 +139,7 @@ function measureSortedInteraction() {
 }
 
 function createVirtualizer() {
-  return new XuiVirtualizerEngine({
+  return new XVirtualizerEngine({
     count: rows.length,
     estimateSize: () => scenario.rowHeight,
     getScrollElement: () => null,

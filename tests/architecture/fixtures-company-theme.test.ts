@@ -22,27 +22,27 @@ type Pkg = {
 }
 
 const required = [
-  '--xui-background',
-  '--xui-foreground',
-  '--xui-surface',
-  '--xui-surface-raised',
-  '--xui-surface-sunken',
-  '--xui-muted',
-  '--xui-muted-foreground',
-  '--xui-border',
-  '--xui-border-strong',
-  '--xui-primary',
-  '--xui-primary-foreground',
-  '--xui-danger',
-  '--xui-success',
-  '--xui-warning',
-  '--xui-info',
-  '--xui-focus-ring',
-  '--xui-shadow-floating',
-  '--xui-shadow-modal',
-  '--xui-radius-control',
-  '--xui-radius-surface',
-  '--xui-radius-overlay',
+  '--x-background',
+  '--x-foreground',
+  '--x-surface',
+  '--x-surface-raised',
+  '--x-surface-sunken',
+  '--x-muted',
+  '--x-muted-foreground',
+  '--x-border',
+  '--x-border-strong',
+  '--x-primary',
+  '--x-primary-foreground',
+  '--x-danger',
+  '--x-success',
+  '--x-warning',
+  '--x-info',
+  '--x-focus-ring',
+  '--x-shadow-floating',
+  '--x-shadow-modal',
+  '--x-radius-control',
+  '--x-radius-surface',
+  '--x-radius-overlay',
 ]
 
 describe('company-theme fixture', () => {
@@ -61,12 +61,12 @@ describe('company-theme fixture', () => {
     expect(css).not.toContain('trading-light')
 
     const app = readRepoText('fixtures/company-theme/src/App.tsx')
-    expect(app).toContain('data-xui-theme="company"')
+    expect(app).toContain('data-x-theme="company"')
     expect(app).toContain('data-testid="theme-scope"')
     expect(app).toContain('XUI company-theme fixture')
 
     const theme = readRepoText('fixtures/company-theme/src/company-theme.css')
-    expect(theme).toContain("[data-xui-theme='company']")
+    expect(theme).toContain("[data-x-theme='company']")
     expect(theme).toContain('color-scheme: light')
     const tokens = parseCustomProperties(theme)
     for (const name of required) {

@@ -24,7 +24,7 @@ export const Separator = forwardRef<HTMLElement, SeparatorProps>(function Separa
         role={decorative ? 'presentation' : 'separator'}
         aria-orientation={decorative ? undefined : 'vertical'}
         data-orientation="vertical"
-        className={joinClassNames('xui-separator', 'xui-separator-vertical', className)}
+        className={joinClassNames('x-separator', 'x-separator-vertical', className)}
       />
     )
   }
@@ -34,7 +34,7 @@ export const Separator = forwardRef<HTMLElement, SeparatorProps>(function Separa
       ref={ref as Ref<HTMLHRElement>}
       role={decorative ? 'presentation' : undefined}
       data-orientation="horizontal"
-      className={joinClassNames('xui-separator', 'xui-separator-horizontal', className)}
+      className={joinClassNames('x-separator', 'x-separator-horizontal', className)}
     />
   )
 })

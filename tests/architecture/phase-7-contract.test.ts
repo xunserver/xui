@@ -120,7 +120,7 @@ describe('Phase 7 public contract', () => {
     for (const directory of phase7Directories) {
       for (const file of publicFiles(directory)) {
         const source = readRepoText(`packages/xui/src/${directory}/${file}`)
-        for (const forbidden of ['PnL', 'pnl', '--xui-domain', 'profit', 'loss']) {
+        for (const forbidden of ['PnL', 'pnl', '--x-domain', 'profit', 'loss']) {
           expect(source, `${directory}/${file}`).not.toContain(forbidden)
         }
         expect(source, `${directory}/${file}`).not.toMatch(/\bbuy\b|\bsell\b/)
@@ -155,29 +155,29 @@ describe('Phase 7 public contract', () => {
   it('ships the documented classes, data attributes, and local variables', () => {
     const css = readRepoText('packages/xui/src/styles.css')
     for (const marker of [
-      '.xui-alert', '.xui-alert-title', '.xui-alert-description', '.xui-alert-action',
-      '.xui-toast-viewport', '.xui-toast', '.xui-toast-title', '.xui-toast-description', '.xui-toast-close',
-      '.xui-progress', '.xui-spinner', '.xui-skeleton', '.xui-empty-state',
-      '.xui-badge', '.xui-avatar', '.xui-card', '.xui-card-header', '.xui-card-content', '.xui-card-footer',
-      '.xui-kbd', '.xui-separator', '.xui-description-list', '.xui-breadcrumb', '.xui-pagination',
+      '.x-alert', '.x-alert-title', '.x-alert-description', '.x-alert-action',
+      '.x-toast-viewport', '.x-toast', '.x-toast-title', '.x-toast-description', '.x-toast-close',
+      '.x-progress', '.x-spinner', '.x-skeleton', '.x-empty-state',
+      '.x-badge', '.x-avatar', '.x-card', '.x-card-header', '.x-card-content', '.x-card-footer',
+      '.x-kbd', '.x-separator', '.x-description-list', '.x-breadcrumb', '.x-pagination',
       "[data-tone='danger']", "[data-shape='circle']", "[data-state='active']",
-      '--alert-bg: var(--xui-surface)', '--alert-border: var(--xui-border)',
-      '--toast-bg: var(--xui-surface-raised)', '--toast-border: var(--xui-border)',
-      '--progress-track: var(--xui-surface-sunken)', '--progress-bar: var(--xui-primary)',
-      '--spinner-fg: var(--xui-muted-foreground)', '--skeleton-bg: var(--xui-muted)',
-      '--empty-state-fg: var(--xui-muted-foreground)',
-      '--badge-bg: var(--xui-muted)', '--badge-fg: var(--xui-foreground)', '--badge-border: var(--xui-border)',
-      '--avatar-bg: var(--xui-surface-raised)', '--avatar-fg: var(--xui-foreground)',
-      '--card-bg: var(--xui-surface)', '--card-border: var(--xui-border)',
-      '--kbd-bg: var(--xui-surface-raised)', '--kbd-border: var(--xui-border)',
-      '--separator-color: var(--xui-border)',
-      '--description-list-term-fg: var(--xui-muted-foreground)',
-      '--breadcrumb-fg: var(--xui-muted-foreground)', '--breadcrumb-current-fg: var(--xui-foreground)',
-      '--pagination-bg: var(--xui-surface-raised)', '--pagination-active-bg: var(--xui-primary)',
+      '--alert-bg: var(--x-surface)', '--alert-border: var(--x-border)',
+      '--toast-bg: var(--x-surface-raised)', '--toast-border: var(--x-border)',
+      '--progress-track: var(--x-surface-sunken)', '--progress-bar: var(--x-primary)',
+      '--spinner-fg: var(--x-muted-foreground)', '--skeleton-bg: var(--x-muted)',
+      '--empty-state-fg: var(--x-muted-foreground)',
+      '--badge-bg: var(--x-muted)', '--badge-fg: var(--x-foreground)', '--badge-border: var(--x-border)',
+      '--avatar-bg: var(--x-surface-raised)', '--avatar-fg: var(--x-foreground)',
+      '--card-bg: var(--x-surface)', '--card-border: var(--x-border)',
+      '--kbd-bg: var(--x-surface-raised)', '--kbd-border: var(--x-border)',
+      '--separator-color: var(--x-border)',
+      '--description-list-term-fg: var(--x-muted-foreground)',
+      '--breadcrumb-fg: var(--x-muted-foreground)', '--breadcrumb-current-fg: var(--x-foreground)',
+      '--pagination-bg: var(--x-surface-raised)', '--pagination-active-bg: var(--x-primary)',
     ]) {
       expect(css, marker).toContain(marker)
     }
-    for (const forbidden of ['--radix-', '--floating-ui-', '--xui-domain', 'data-radix-', '!important']) {
+    for (const forbidden of ['--radix-', '--floating-ui-', '--x-domain', 'data-radix-', '!important']) {
       expect(css, forbidden).not.toContain(forbidden)
     }
   })

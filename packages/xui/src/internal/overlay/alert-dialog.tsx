@@ -121,7 +121,7 @@ export const AlertDialogOverlayContent = forwardRef<
         if (!claimed) onDismiss?.('escape')
       }}
     >
-      <div ref={setHost} className="xui-modal-portal-host" />
+      <div ref={setHost} className="x-modal-portal-host" />
       <PortalContainerProvider container={host}>{children}</PortalContainerProvider>
     </EngineAlertDialog.Content>
   )

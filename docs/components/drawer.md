@@ -57,15 +57,15 @@ a11y:
     - 必须提供 Title；关闭后焦点回到触发器。
 theming:
   classes:
-    - .xui-drawer-body
-    - .xui-drawer-close
-    - .xui-drawer-content
-    - .xui-drawer-description
-    - .xui-drawer-footer
-    - .xui-drawer-header
-    - .xui-drawer-overlay
-    - .xui-drawer-title
-    - .xui-drawer-trigger
+    - .x-drawer-body
+    - .x-drawer-close
+    - .x-drawer-content
+    - .x-drawer-description
+    - .x-drawer-footer
+    - .x-drawer-header
+    - .x-drawer-overlay
+    - .x-drawer-title
+    - .x-drawer-trigger
   dataAttributes: []
   cssVariables:
     - --drawer-bg

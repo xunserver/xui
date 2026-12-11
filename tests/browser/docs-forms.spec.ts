@@ -121,46 +121,46 @@ test('choice controls keep checked, invalid, and disabled states legible', async
   const switches = page.getByTestId('docs-example-switch-states')
   const on = switches.getByRole('switch', { name: 'On', exact: true })
   const off = switches.getByRole('switch', { name: 'Off', exact: true })
-  expect(await computed(on.locator('.xui-switch-thumb'), 'transform')).not.toBe(
-    await computed(off.locator('.xui-switch-thumb'), 'transform'),
+  expect(await computed(on.locator('.x-switch-thumb'), 'transform')).not.toBe(
+    await computed(off.locator('.x-switch-thumb'), 'transform'),
   )
   expect(await computed(on, 'background-color')).not.toBe(await computed(off, 'background-color'))
   await expect(switches.getByRole('switch', { name: 'Disabled on', exact: true })).toHaveCSS('opacity', '1')
 
   await page.goto('/components/native-select/')
   const selects = page.getByTestId('docs-example-native-select-states')
-  await expect(selects.locator('.xui-native-select[data-disabled]')).toHaveCSS('opacity', '1')
-  const invalid = selects.locator('.xui-native-select[data-invalid]')
+  await expect(selects.locator('.x-native-select[data-disabled]')).toHaveCSS('opacity', '1')
+  const invalid = selects.locator('.x-native-select[data-invalid]')
   await expect(invalid).toBeVisible()
   expect(await computed(invalid, 'border-color')).not.toBe(
-    await computed(selects.locator('.xui-native-select[data-disabled]'), 'border-color'),
+    await computed(selects.locator('.x-native-select[data-disabled]'), 'border-color'),
   )
 })
 
 test('text entry controls share focus, invalid, read-only, and disabled treatment', async ({ page }) => {
   await page.goto('/components/input-group/')
-  const group = page.getByTestId('docs-example-input-group-basic').locator('.xui-input-group')
+  const group = page.getByTestId('docs-example-input-group-basic').locator('.x-input-group')
   await group.getByRole('textbox').focus()
   await expect(group).toHaveCSS('outline-style', 'solid')
   await expect(group).toHaveCSS('outline-width', '2px')
 
   await page.goto('/components/number-field/')
   const numbers = page.getByTestId('docs-example-number-field-states')
-  const fields = numbers.locator('.xui-number-field')
+  const fields = numbers.locator('.x-number-field')
   await expect(fields.nth(0)).toHaveCSS('opacity', '1')
   await expect(fields.nth(1)).toHaveAttribute('readonly', '')
-  await expect(numbers.locator('.xui-number-field[data-invalid]')).toBeVisible()
+  await expect(numbers.locator('.x-number-field[data-invalid]')).toBeVisible()
   expect(await computed(fields.nth(0), 'background-color')).not.toBe(
     await computed(fields.nth(1), 'background-color'),
   )
 
   await page.goto('/components/textarea/')
   const textareas = page.getByTestId('docs-example-textarea-states')
-  const invalid = textareas.locator('.xui-textarea[data-invalid]')
+  const invalid = textareas.locator('.x-textarea[data-invalid]')
   await expect(invalid).toBeVisible()
-  await expect(textareas.locator('.xui-textarea[data-disabled]')).toHaveCSS('opacity', '1')
+  await expect(textareas.locator('.x-textarea[data-disabled]')).toHaveCSS('opacity', '1')
   expect(await computed(invalid, 'border-color')).not.toBe(
-    await computed(textareas.locator('.xui-textarea[data-disabled]'), 'border-color'),
+    await computed(textareas.locator('.x-textarea[data-disabled]'), 'border-color'),
   )
 })
 
@@ -180,7 +180,7 @@ test('select, combobox, date picker, and calendar keep their interaction contrac
   await expect(page.getByRole('option', { name: 'NVIDIA' })).toBeVisible()
 
   await page.goto('/components/date-picker/')
-  const picker = page.getByTestId('docs-example-date-picker-basic').locator('.xui-date-picker')
+  const picker = page.getByTestId('docs-example-date-picker-basic').locator('.x-date-picker')
   await expect(picker).toHaveCSS('border-top-width', '1px')
   await page.getByTestId('date-picker-trigger').click()
   await expect(page.getByRole('grid')).toBeVisible()
@@ -223,8 +223,8 @@ test('installation and theming guides render live previews and token groups', as
   await page.goto('/guides/theming/')
   const dark = page.getByTestId('theme-preview-trading-dark')
   const light = page.getByTestId('theme-preview-trading-light')
-  await expect(dark).toHaveAttribute('data-xui-theme', 'trading-dark')
-  await expect(light).toHaveAttribute('data-xui-theme', 'trading-light')
+  await expect(dark).toHaveAttribute('data-x-theme', 'trading-dark')
+  await expect(light).toHaveAttribute('data-x-theme', 'trading-light')
   expect(await computed(dark, 'background-color')).not.toBe(await computed(light, 'background-color'))
   await expect(page.getByTestId('docs-token-table').locator('tbody tr')).not.toHaveCount(0)
   expect(await page.locator('.docs-token-swatch').count()).toBeGreaterThan(10)
@@ -281,8 +281,8 @@ test('installation code blocks are keyboard-focusable and copyable at narrow wid
         await page.setViewportSize({ width, height: 844 })
         await page.goto(`${lang}/guides/installation/`)
         await page.evaluate((value) => {
-          localStorage.setItem('xui-docs-theme', value)
-          document.documentElement.dataset.xuiTheme = value
+          localStorage.setItem('x-docs-theme', value)
+          document.documentElement.dataset.xTheme = value
         }, theme)
         expect(
           await page.evaluate(() => document.documentElement.scrollWidth),
@@ -330,10 +330,10 @@ test('calendar selected day keeps 4.5:1 while resting, hovered, and focused', as
   for (const theme of ['trading-dark', 'trading-light']) {
     await page.goto('/components/calendar/')
     await page.evaluate((value) => {
-      localStorage.setItem('xui-docs-theme', value)
-      document.documentElement.dataset.xuiTheme = value
+      localStorage.setItem('x-docs-theme', value)
+      document.documentElement.dataset.xTheme = value
     }, theme)
-    const selected = page.locator('.xui-calendar-day[data-selected]')
+    const selected = page.locator('.x-calendar-day[data-selected]')
     await expect(selected).toBeVisible()
 
     const read = () =>
@@ -364,7 +364,7 @@ test('calendar selected day keeps 4.5:1 while resting, hovered, and focused', as
       `${theme} focused`,
     ).toBeGreaterThanOrEqual(4.5)
 
-    const other = page.locator('.xui-calendar-day[data-date="2026-03-06"]')
+    const other = page.locator('.x-calendar-day[data-date="2026-03-06"]')
     await other.evaluate((element) => element.setAttribute('data-today', ''))
     await page.waitForTimeout(200)
     const today = await other.evaluate((element) => {
@@ -388,8 +388,8 @@ test('installation copy success keeps visible and accessible labels aligned', as
         await page.setViewportSize({ width, height: 844 })
         await page.goto(`${lang}/guides/installation/`)
         await page.evaluate((value) => {
-          localStorage.setItem('xui-docs-theme', value)
-          document.documentElement.dataset.xuiTheme = value
+          localStorage.setItem('x-docs-theme', value)
+          document.documentElement.dataset.xTheme = value
         }, theme)
         const copy = page.getByTestId('docs-code-install-copy')
         const copyLabel = lang === '/en' ? 'Copy code' : '复制代码'

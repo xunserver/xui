@@ -4,46 +4,46 @@
  * Default XUI theme: trading-dark.
  * Default density: compact (declared by tokens.css).
  *
- * Applications opt in with data-xui-theme="trading-dark"; when no theme
+ * Applications opt in with data-x-theme="trading-dark"; when no theme
  * attribute is present this file also supplies the default dark values.
  */
-@layer xui.tokens {
-  :where(:root:not([data-xui-theme])),
-  [data-xui-theme='trading-dark'] {
+@layer x.tokens {
+  :where(:root:not([data-x-theme])),
+  [data-x-theme='trading-dark'] {
     color-scheme: dark;
 
-    --xui-background: var(--xui-gray-900);
-    --xui-foreground: var(--xui-gray-100);
-    --xui-surface: var(--xui-gray-875);
-    --xui-surface-raised: var(--xui-gray-850);
-    --xui-surface-sunken: var(--xui-gray-950);
-    --xui-muted: var(--xui-gray-800);
-    --xui-muted-foreground: var(--xui-gray-400);
-    --xui-border: var(--xui-gray-700);
-    --xui-border-strong: var(--xui-gray-500);
-    --xui-primary: var(--xui-blue-600);
-    --xui-primary-foreground: var(--xui-gray-0);
-    --xui-danger: var(--xui-red-400);
-    --xui-success: var(--xui-green-400);
-    --xui-warning: var(--xui-amber-400);
-    --xui-info: var(--xui-blue-400);
-    --xui-focus-ring: var(--xui-blue-400);
-    --xui-shadow-floating: 0 8px 24px rgb(0 0 0 / 0.45);
-    --xui-shadow-modal: 0 24px 64px rgb(0 0 0 / 0.6);
-    --xui-radius-control: var(--xui-radius-sm);
-    --xui-radius-surface: var(--xui-radius-md);
-    --xui-radius-overlay: var(--xui-radius-lg);
+    --x-background: var(--x-gray-900);
+    --x-foreground: var(--x-gray-100);
+    --x-surface: var(--x-gray-875);
+    --x-surface-raised: var(--x-gray-850);
+    --x-surface-sunken: var(--x-gray-950);
+    --x-muted: var(--x-gray-800);
+    --x-muted-foreground: var(--x-gray-400);
+    --x-border: var(--x-gray-700);
+    --x-border-strong: var(--x-gray-500);
+    --x-primary: var(--x-blue-600);
+    --x-primary-foreground: var(--x-gray-0);
+    --x-danger: var(--x-red-400);
+    --x-success: var(--x-green-400);
+    --x-warning: var(--x-amber-400);
+    --x-info: var(--x-blue-400);
+    --x-focus-ring: var(--x-blue-400);
+    --x-shadow-floating: 0 8px 24px rgb(0 0 0 / 0.45);
+    --x-shadow-modal: 0 24px 64px rgb(0 0 0 / 0.6);
+    --x-radius-control: var(--x-radius-sm);
+    --x-radius-surface: var(--x-radius-md);
+    --x-radius-overlay: var(--x-radius-lg);
     /*
      * Optional trading domain tokens. Core components must not read these.
      * BUY/SELL/BID/ASK are market vocabulary, not Core component variants.
      */
-    --xui-market-up: var(--xui-green-400);
-    --xui-market-down: var(--xui-red-400);
-    --xui-profit: var(--xui-green-400);
-    --xui-loss: var(--xui-red-400);
-    --xui-buy: var(--xui-blue-400);
-    --xui-sell: var(--xui-red-400);
-    --xui-bid: var(--xui-blue-400);
-    --xui-ask: var(--xui-red-400);
+    --x-market-up: var(--x-green-400);
+    --x-market-down: var(--x-red-400);
+    --x-profit: var(--x-green-400);
+    --x-loss: var(--x-red-400);
+    --x-buy: var(--x-blue-400);
+    --x-sell: var(--x-red-400);
+    --x-bid: var(--x-blue-400);
+    --x-ask: var(--x-red-400);
   }
 }

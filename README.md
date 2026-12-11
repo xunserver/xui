@@ -60,11 +60,11 @@ Fragments and examples are the source of truth. The manifest, props tables, type
 ## Local Playwright isolation
 
 Playwright fixture servers use slot-based port offsets so parallel sessions on
-one machine do not share builds or fight over ports. `XUI_PW_PORT_OFFSET` must
+one machine do not share builds or fight over ports. `X_PW_PORT_OFFSET` must
 be a multiple of 3000 from 0 to 60000 (0, 3000, 6000, …); any two different
 slots have disjoint port sets. CI uses `0`. Servers are not reused by default:
 if a port is already occupied, the run fails instead of attaching to another
-checkout's build. Reuse is opt-in only with `XUI_REUSE_SERVERS=1`.
+checkout's build. Reuse is opt-in only with `X_REUSE_SERVERS=1`.
 
 Run parallel sessions from independent checkouts. Two `pnpm test:browser` runs in
 the same checkout still contend in the fixture build phase (Next reports

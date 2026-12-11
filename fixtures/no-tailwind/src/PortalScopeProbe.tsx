@@ -30,7 +30,7 @@ export function PortalScopeProbe({ theme }: { theme: Theme }) {
 
   return (
     <div data-testid="portal-scope-probe">
-      <section data-xui-theme={theme} data-xui-density="compact" data-testid="scope-dialog">
+      <section data-x-theme={theme} data-x-density="compact" data-testid="scope-dialog">
         <Button data-testid="scope-dialog-open" onClick={() => setDialogOpen(true)}>
           Open dialog
         </Button>
@@ -43,7 +43,7 @@ export function PortalScopeProbe({ theme }: { theme: Theme }) {
         </Dialog.Root>
       </section>
 
-      <section data-xui-theme={theme} data-xui-density="compact" data-testid="scope-alert-dialog">
+      <section data-x-theme={theme} data-x-density="compact" data-testid="scope-alert-dialog">
         <Button data-testid="scope-alert-dialog-open" onClick={() => setAlertOpen(true)}>
           Open alert
         </Button>
@@ -56,7 +56,7 @@ export function PortalScopeProbe({ theme }: { theme: Theme }) {
         </AlertDialog.Root>
       </section>
 
-      <section data-xui-theme={theme} data-xui-density="compact" data-testid="scope-drawer">
+      <section data-x-theme={theme} data-x-density="compact" data-testid="scope-drawer">
         <Button data-testid="scope-drawer-open" onClick={() => setDrawerOpen(true)}>
           Open drawer
         </Button>
@@ -69,7 +69,7 @@ export function PortalScopeProbe({ theme }: { theme: Theme }) {
         </Drawer.Root>
       </section>
 
-      <section data-xui-theme={theme} data-xui-density="compact" data-testid="scope-popover">
+      <section data-x-theme={theme} data-x-density="compact" data-testid="scope-popover">
         <Button data-testid="scope-popover-open" onClick={() => setPopoverOpen(true)}>
           Open popover
         </Button>
@@ -78,7 +78,7 @@ export function PortalScopeProbe({ theme }: { theme: Theme }) {
         </Popover.Root>
       </section>
 
-      <section data-xui-theme={theme} data-xui-density="compact" data-testid="scope-dropdown-menu">
+      <section data-x-theme={theme} data-x-density="compact" data-testid="scope-dropdown-menu">
         <Button data-testid="scope-dropdown-menu-open" onClick={() => setMenuOpen(true)}>
           Open menu
         </Button>
@@ -89,7 +89,7 @@ export function PortalScopeProbe({ theme }: { theme: Theme }) {
         </DropdownMenu.Root>
       </section>
 
-      <section data-xui-theme={theme} data-xui-density="compact" data-testid="scope-context-menu">
+      <section data-x-theme={theme} data-x-density="compact" data-testid="scope-context-menu">
         <Button data-testid="scope-context-menu-open" onClick={() => setContextOpen(true)}>
           Open context menu
         </Button>
@@ -100,7 +100,7 @@ export function PortalScopeProbe({ theme }: { theme: Theme }) {
         </ContextMenu.Root>
       </section>
 
-      <section data-xui-theme={theme} data-xui-density="compact" data-testid="scope-tooltip">
+      <section data-x-theme={theme} data-x-density="compact" data-testid="scope-tooltip">
         <Button data-testid="scope-tooltip-open" onClick={() => setTooltipOpen(true)}>
           Open tooltip
         </Button>
@@ -111,7 +111,7 @@ export function PortalScopeProbe({ theme }: { theme: Theme }) {
         </Tooltip.Provider>
       </section>
 
-      <section data-xui-theme={theme} data-xui-density="compact" data-testid="scope-select">
+      <section data-x-theme={theme} data-x-density="compact" data-testid="scope-select">
         <Button data-testid="scope-select-open" onClick={() => setSelectOpen(true)}>
           Open select
         </Button>
@@ -122,7 +122,7 @@ export function PortalScopeProbe({ theme }: { theme: Theme }) {
         </Select.Root>
       </section>
 
-      <section data-xui-theme={theme} data-xui-density="compact" data-testid="scope-combobox">
+      <section data-x-theme={theme} data-x-density="compact" data-testid="scope-combobox">
         <Button data-testid="scope-combobox-open" onClick={() => setComboboxOpen(true)}>
           Open combobox
         </Button>
@@ -134,12 +134,12 @@ export function PortalScopeProbe({ theme }: { theme: Theme }) {
       </section>
 
       <section
-        data-xui-theme="trading-light"
-        data-xui-density="compact"
+        data-x-theme="trading-light"
+        data-x-density="compact"
         data-testid="scope-trigger-priority"
       >
         <Dialog.Root open={priorityOpen} onOpenChange={setPriorityOpen}>
-          <span data-xui-theme="company">
+          <span data-x-theme="company">
             <Dialog.Trigger data-testid="scope-trigger-priority-open">
               Open scoped trigger
             </Dialog.Trigger>

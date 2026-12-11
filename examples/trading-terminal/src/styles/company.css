@@ -3,40 +3,40 @@
  * without importing trading-dark.css or trading-light.css. Shared reference
  * tokens and density control heights come from @xunserver/xui/theme/tokens.css.
  */
-@layer xui.tokens {
-  [data-xui-theme='company'] {
+@layer x.tokens {
+  [data-x-theme='company'] {
     color-scheme: light;
 
-    --xui-background: #f0fdfa;
-    --xui-foreground: #042f2e;
-    --xui-surface: #ffffff;
-    --xui-surface-raised: #ffffff;
-    --xui-surface-sunken: #ccfbf1;
-    --xui-muted: #ccfbf1;
-    --xui-muted-foreground: #115e59;
-    --xui-border: #0f766e;
-    --xui-border-strong: #134e4a;
-    --xui-primary: #0f766e;
-    --xui-primary-foreground: #ffffff;
-    --xui-danger: #b91c1c;
-    --xui-success: #15803d;
-    --xui-warning: #a16207;
-    --xui-info: #1d4ed8;
-    --xui-focus-ring: #0d9488;
-    --xui-shadow-floating: 0 8px 24px rgb(4 47 46 / 0.12);
-    --xui-shadow-modal: 0 24px 64px rgb(4 47 46 / 0.2);
-    --xui-radius-control: var(--xui-radius-xs);
-    --xui-radius-surface: var(--xui-radius-md);
-    --xui-radius-overlay: var(--xui-radius-lg);
+    --x-background: #f0fdfa;
+    --x-foreground: #042f2e;
+    --x-surface: #ffffff;
+    --x-surface-raised: #ffffff;
+    --x-surface-sunken: #ccfbf1;
+    --x-muted: #ccfbf1;
+    --x-muted-foreground: #115e59;
+    --x-border: #0f766e;
+    --x-border-strong: #134e4a;
+    --x-primary: #0f766e;
+    --x-primary-foreground: #ffffff;
+    --x-danger: #b91c1c;
+    --x-success: #15803d;
+    --x-warning: #a16207;
+    --x-info: #1d4ed8;
+    --x-focus-ring: #0d9488;
+    --x-shadow-floating: 0 8px 24px rgb(4 47 46 / 0.12);
+    --x-shadow-modal: 0 24px 64px rgb(4 47 46 / 0.2);
+    --x-radius-control: var(--x-radius-xs);
+    --x-radius-surface: var(--x-radius-md);
+    --x-radius-overlay: var(--x-radius-lg);
   }
 }
 
 /* Example domain tokens for the company skin (never read by Core). */
-[data-xui-theme='company'] {
-  --xui-market-up: #0f766e;
-  --xui-market-down: #b91c1c;
-  --xui-profit: #0f766e;
-  --xui-loss: #b91c1c;
-  --xui-bid: #1d4ed8;
-  --xui-ask: #b91c1c;
+[data-x-theme='company'] {
+  --x-market-up: #0f766e;
+  --x-market-down: #b91c1c;
+  --x-profit: #0f766e;
+  --x-loss: #b91c1c;
+  --x-bid: #1d4ed8;
+  --x-ask: #b91c1c;
 }

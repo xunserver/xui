@@ -30,7 +30,7 @@ a11y:
     - label 提供可访问名称，图标本身不应作为唯一信息来源。
 theming:
   classes:
-    - .xui-icon-button
+    - .x-icon-button
   dataAttributes:
     - data-disabled
     - data-loading

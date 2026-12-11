@@ -47,12 +47,12 @@ a11y:
     - The trigger must have an accessible name; keep option values separate from display text.
 theming:
   classes:
-    - .xui-select-content
-    - .xui-select-item
-    - .xui-select-item-indicator
-    - .xui-select-trigger
-    - .xui-select-value
-    - .xui-select-viewport
+    - .x-select-content
+    - .x-select-item
+    - .x-select-item-indicator
+    - .x-select-trigger
+    - .x-select-value
+    - .x-select-viewport
   dataAttributes:
     - data-invalid
   cssVariables:

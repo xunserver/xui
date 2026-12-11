@@ -45,9 +45,9 @@ a11y:
     - The tooltip is associated through aria-describedby; its content is not interactive.
 theming:
   classes:
-    - .xui-tooltip-arrow
-    - .xui-tooltip-content
-    - .xui-tooltip-trigger
+    - .x-tooltip-arrow
+    - .x-tooltip-content
+    - .x-tooltip-trigger
   dataAttributes:
     - data-side
   cssVariables:
@@ -159,9 +159,9 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 
 **Classes**
 
-- `.xui-tooltip-arrow`
-- `.xui-tooltip-content`
-- `.xui-tooltip-trigger`
+- `.x-tooltip-arrow`
+- `.x-tooltip-content`
+- `.x-tooltip-trigger`
 
 **Data attributes**
 
@@ -254,7 +254,7 @@ export default function TooltipAlignment() {
         flexWrap: 'wrap',
         justifyContent: 'space-between',
         gap: 8,
-        paddingInline: 'var(--xui-space-6)',
+        paddingInline: 'var(--x-space-6)',
       }}
     >
       {placements.map(({ align, label, alignmentOffset }) => (

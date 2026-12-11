@@ -15,7 +15,7 @@ export function LanguageToggle({ route }: { route: Route }) {
       data-testid="docs-language-toggle"
       onClick={() => {
         try {
-          window.localStorage.setItem('xui-docs-lang', nextLang)
+          window.localStorage.setItem('x-docs-lang', nextLang)
         } catch {
           // Storage can be unavailable in private modes; the route still wins.
         }

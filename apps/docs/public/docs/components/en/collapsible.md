@@ -33,10 +33,10 @@ a11y:
     - The trigger is associated with the region through aria-expanded and aria-controls.
 theming:
   classes:
-    - .xui-collapsible
-    - .xui-collapsible-content
-    - .xui-collapsible-indicator
-    - .xui-collapsible-trigger
+    - .x-collapsible
+    - .x-collapsible-content
+    - .x-collapsible-indicator
+    - .x-collapsible-trigger
   dataAttributes: []
   cssVariables:
     - --collapsible-trigger-hover-bg
@@ -145,10 +145,10 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 
 **Classes**
 
-- `.xui-collapsible`
-- `.xui-collapsible-content`
-- `.xui-collapsible-indicator`
-- `.xui-collapsible-trigger`
+- `.x-collapsible`
+- `.x-collapsible-content`
+- `.x-collapsible-indicator`
+- `.x-collapsible-trigger`
 
 **Data attributes**
 

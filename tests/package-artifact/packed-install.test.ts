@@ -19,8 +19,8 @@ const packageName = '@xunserver/xui'
 describe('packed artifact', () => {
   it('installs one tarball and exposes core, theme, tailwind, and data-grid contracts', () => {
     const root = repoRoot()
-    const packDestination = mkdtempSync(path.join(os.tmpdir(), 'xui-pack-'))
-    const consumer = mkdtempSync(path.join(os.tmpdir(), 'xui-artifact-'))
+    const packDestination = mkdtempSync(path.join(os.tmpdir(), 'x-pack-'))
+    const consumer = mkdtempSync(path.join(os.tmpdir(), 'x-artifact-'))
 
     try {
       execFileSync(
@@ -35,7 +35,7 @@ describe('packed artifact', () => {
       writeFileSync(
         path.join(consumer, 'package.json'),
         JSON.stringify({
-          name: 'xui-artifact-consumer',
+          name: 'x-artifact-consumer',
           private: true,
           type: 'module',
           dependencies: {
@@ -57,14 +57,14 @@ describe('packed artifact', () => {
 
       const theme = readInstalled('dist/theme/trading-dark.css')
       expect(theme).toContain('@import "./tokens.css";')
-      expect(theme).toContain('--xui-background')
+      expect(theme).toContain('--x-background')
 
       const tokens = readInstalled('dist/theme/tokens.css')
-      expect(tokens).toContain('--xui-gray-900')
-      expect(tokens).toContain('--xui-control-height-md')
+      expect(tokens).toContain('--x-gray-900')
+      expect(tokens).toContain('--x-control-height-md')
 
       const themeLight = readInstalled('dist/theme/trading-light.css')
-      expect(themeLight).toContain("data-xui-theme='trading-light'")
+      expect(themeLight).toContain("data-x-theme='trading-light'")
 
       const aggregate = readInstalled('dist/theme.css')
       expect(aggregate).toContain('@import "./theme/tokens.css";')
@@ -72,51 +72,51 @@ describe('packed artifact', () => {
       expect(aggregate).toContain('@import "./theme/trading-light.css";')
 
       const reactStyles = readInstalled('dist/styles.css')
-      expect(reactStyles).toContain('@layer theme, base, xui.tokens, xui.base, xui.components;')
+      expect(reactStyles).toContain('@layer theme, base, x.tokens, x.base, x.components;')
       for (const marker of [
-        '.xui-button',
-        '.xui-input',
-        '.xui-field',
-        '.xui-popover-content',
-        '.xui-dialog-content',
-        '.xui-select-content',
-        '.xui-combobox-content',
-        '.xui-tooltip-content',
-        '.xui-menu-content',
-        '.xui-alert-dialog-content',
-        '.xui-drawer-content',
-        '.xui-tabs-trigger',
-        '.xui-accordion-trigger',
-        '.xui-toolbar',
-        '.xui-panel',
-        '.xui-resizable-handle',
-        '.xui-table',
-        '.xui-alert',
-        '.xui-toast',
-        '.xui-progress',
-        '.xui-spinner',
-        '.xui-skeleton',
-        '.xui-empty-state',
-        '.xui-badge',
-        '.xui-avatar',
-        '.xui-card',
-        '.xui-kbd',
-        '.xui-separator',
-        '.xui-description-list',
-        '.xui-breadcrumb',
-        '.xui-pagination',
+        '.x-button',
+        '.x-input',
+        '.x-field',
+        '.x-popover-content',
+        '.x-dialog-content',
+        '.x-select-content',
+        '.x-combobox-content',
+        '.x-tooltip-content',
+        '.x-menu-content',
+        '.x-alert-dialog-content',
+        '.x-drawer-content',
+        '.x-tabs-trigger',
+        '.x-accordion-trigger',
+        '.x-toolbar',
+        '.x-panel',
+        '.x-resizable-handle',
+        '.x-table',
+        '.x-alert',
+        '.x-toast',
+        '.x-progress',
+        '.x-spinner',
+        '.x-skeleton',
+        '.x-empty-state',
+        '.x-badge',
+        '.x-avatar',
+        '.x-card',
+        '.x-kbd',
+        '.x-separator',
+        '.x-description-list',
+        '.x-breadcrumb',
+        '.x-pagination',
       ]) {
         expect(reactStyles).toContain(marker)
       }
 
       const tailwind = readInstalled('dist/tailwind/index.css')
       expect(tailwind).toContain('@theme inline')
-      expect(tailwind).toContain('--color-xui-background: var(--xui-background);')
+      expect(tailwind).toContain('--color-x-background: var(--x-background);')
       expect(readInstalled('dist/tailwind.css')).toBe(tailwind)
 
       const gridStyles = readInstalled('dist/data-grid/styles.css')
-      expect(gridStyles).toContain('.xui-data-grid')
-      expect(gridStyles).toContain('.xui-data-grid-cell')
+      expect(gridStyles).toContain('.x-data-grid')
+      expect(gridStyles).toContain('.x-data-grid-cell')
 
       const gridTypes = readInstalled('dist/data-grid/index.d.ts')
       expect(gridTypes).toContain('DataGridHandle')
@@ -169,14 +169,14 @@ describe('packed artifact', () => {
 
       writeFileSync(
         path.join(consumer, 'consumer.tsx'),
-        `import { Button, Card, Field, Table, Toast, type ButtonProps, type XuiDate } from '@xunserver/xui'
+        `import { Button, Card, Field, Table, Toast, type ButtonProps, type XDate } from '@xunserver/xui'
 import { CardHeader } from '@xunserver/xui/card'
 import { TableRow } from '@xunserver/xui/table'
 import { DataGrid, type DataGridColumn } from '@xunserver/xui/data-grid'
 
 const button: ButtonProps = { variant: 'primary' }
 const provider = Toast.Provider
-const date: XuiDate = '2026-03-05'
+const date: XDate = '2026-03-05'
 const columns: DataGridColumn<{ id: string }>[] = [{ id: 'id', header: 'ID' }]
 void provider
 void date
@@ -238,7 +238,7 @@ export function App() {
         [
           '--input-type=module',
           '-e',
-          "import React from 'react'; import { renderToStaticMarkup } from 'react-dom/server'; import { Button } from '@xunserver/xui/button'; import { Card } from '@xunserver/xui/card'; const html = renderToStaticMarkup(React.createElement(Card.Root, null, React.createElement(Button, null, 'Artifact'))); console.log(html.includes('xui-card') && html.includes('xui-button') ? 'ssr-ok' : html)",
+          "import React from 'react'; import { renderToStaticMarkup } from 'react-dom/server'; import { Button } from '@xunserver/xui/button'; import { Card } from '@xunserver/xui/card'; const html = renderToStaticMarkup(React.createElement(Card.Root, null, React.createElement(Button, null, 'Artifact'))); console.log(html.includes('x-card') && html.includes('x-button') ? 'ssr-ok' : html)",
         ],
         { cwd: consumer, encoding: 'utf8' },
       )

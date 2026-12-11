@@ -29,7 +29,7 @@ a11y:
     - 使用 progressbar 语义，并提供 label 与当前值；不确定状态不要伪造百分比。
 theming:
   classes:
-    - .xui-progress
+    - .x-progress
   dataAttributes:
     - data-state
   cssVariables:

@@ -48,7 +48,7 @@ export const IconButton = forwardRef<HTMLElement, IconButtonProps>(function Icon
   const ownProps: Record<string, unknown> = {
     ...rest,
     'aria-label': ariaLabel ?? label,
-    className: joinClassNames('xui-icon-button', className),
+    className: joinClassNames('x-icon-button', className),
     'data-variant': variant,
     'data-size': size,
     'data-disabled': disabled ? '' : undefined,

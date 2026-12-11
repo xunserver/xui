@@ -38,10 +38,10 @@ a11y:
     - The toolbar needs an aria-label; roving focus leaves one tab stop.
 theming:
   classes:
-    - .xui-toolbar
-    - .xui-toolbar-item
-    - .xui-toolbar-link
-    - .xui-toolbar-separator
+    - .x-toolbar
+    - .x-toolbar-item
+    - .x-toolbar-link
+    - .x-toolbar-separator
   dataAttributes:
     - data-orientation
   cssVariables:

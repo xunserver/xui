@@ -40,12 +40,12 @@ a11y:
     - 当前页面使用 aria-current="page"；面包屑容器应有可访问名称。
 theming:
   classes:
-    - .xui-breadcrumb
-    - .xui-breadcrumb-item
-    - .xui-breadcrumb-link
-    - .xui-breadcrumb-list
-    - .xui-breadcrumb-page
-    - .xui-breadcrumb-separator
+    - .x-breadcrumb
+    - .x-breadcrumb-item
+    - .x-breadcrumb-link
+    - .x-breadcrumb-list
+    - .x-breadcrumb-page
+    - .x-breadcrumb-separator
   dataAttributes:
     - data-state
   cssVariables:
@@ -180,12 +180,12 @@ import { Breadcrumb } from '@xunserver/xui'
 
 **类名**
 
-- `.xui-breadcrumb`
-- `.xui-breadcrumb-item`
-- `.xui-breadcrumb-link`
-- `.xui-breadcrumb-list`
-- `.xui-breadcrumb-page`
-- `.xui-breadcrumb-separator`
+- `.x-breadcrumb`
+- `.x-breadcrumb-item`
+- `.x-breadcrumb-link`
+- `.x-breadcrumb-list`
+- `.x-breadcrumb-page`
+- `.x-breadcrumb-separator`
 
 **数据属性**
 

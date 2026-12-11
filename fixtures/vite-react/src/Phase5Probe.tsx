@@ -267,7 +267,7 @@ function ControlledNoTriggerSection() {
   const [lightOpen, setLightOpen] = useState(false)
   return (
     <>
-      <section data-xui-theme="company" data-xui-density="compact" data-testid="p5-no-trigger-company">
+      <section data-x-theme="company" data-x-density="compact" data-testid="p5-no-trigger-company">
         <Button data-testid="p5-no-trigger-company-open" onClick={() => setCompanyOpen(true)}>
           Open company dialog
         </Button>
@@ -282,7 +282,7 @@ function ControlledNoTriggerSection() {
           </AlertDialog.Content>
         </AlertDialog.Root>
       </section>
-      <section data-xui-theme="trading-light" data-xui-density="compact" data-testid="p5-no-trigger-light">
+      <section data-x-theme="trading-light" data-x-density="compact" data-testid="p5-no-trigger-light">
         <Button data-testid="p5-no-trigger-light-open" onClick={() => setLightOpen(true)}>
           Open light drawer
         </Button>
@@ -478,8 +478,8 @@ export function Phase5Probe() {
   const query = useProbeQuery()
   if (!query.enabled) return null
   const scopeProps: Record<string, string> = { 'data-testid': 'phase5-probe' }
-  if (query.theme !== undefined) scopeProps['data-xui-theme'] = query.theme
-  if (query.density !== undefined) scopeProps['data-xui-density'] = query.density
+  if (query.theme !== undefined) scopeProps['data-x-theme'] = query.theme
+  if (query.density !== undefined) scopeProps['data-x-density'] = query.density
 
   if (query.component !== 'all') {
     return <div {...scopeProps}>{renderSection(query)}</div>

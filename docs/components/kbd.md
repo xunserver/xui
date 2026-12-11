@@ -25,7 +25,7 @@ a11y:
     - Kbd 只表达文本；快捷键行为需要由应用真正实现。
 theming:
   classes:
-    - .xui-kbd
+    - .x-kbd
   dataAttributes: []
   cssVariables:
     - --kbd-bg

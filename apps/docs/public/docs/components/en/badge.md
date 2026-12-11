@@ -25,7 +25,7 @@ a11y:
     - Do not rely on color alone; badge text should explain the status.
 theming:
   classes:
-    - .xui-badge
+    - .x-badge
   dataAttributes:
     - data-tone
   cssVariables:
@@ -97,7 +97,7 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 
 **Classes**
 
-- `.xui-badge`
+- `.x-badge`
 
 **Data attributes**
 

@@ -58,12 +58,12 @@ describe('@xunserver/xui public surface', () => {
 
   it('ships the documented component CSS without engine variables', () => {
     const css = readRepoText('packages/xui/src/styles.css')
-    expect(css).toContain('.xui-visually-hidden')
-    expect(css).toContain('.xui-button')
-    expect(css).toContain('.xui-input')
-    expect(css).toContain('.xui-field')
-    expect(css).toContain('.xui-popover-content')
-    expect(css).toContain('.xui-dialog-content')
+    expect(css).toContain('.x-visually-hidden')
+    expect(css).toContain('.x-button')
+    expect(css).toContain('.x-input')
+    expect(css).toContain('.x-field')
+    expect(css).toContain('.x-popover-content')
+    expect(css).toContain('.x-dialog-content')
     expect(css).not.toMatch(/--radix-/)
   })
 

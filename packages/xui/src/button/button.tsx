@@ -46,7 +46,7 @@ export const Button = forwardRef<HTMLElement, ButtonProps>(function Button(
 
   const ownProps: Record<string, unknown> = {
     ...rest,
-    className: joinClassNames('xui-button', className),
+    className: joinClassNames('x-button', className),
     'data-variant': variant,
     'data-size': size,
     'data-disabled': disabled ? '' : undefined,

@@ -16,7 +16,7 @@ jobs:
     name: verify
     runs-on: ubuntu-24.04
     env:
-      XUI_PW_PORT_OFFSET: "0"
+      X_PW_PORT_OFFSET: "0"
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4

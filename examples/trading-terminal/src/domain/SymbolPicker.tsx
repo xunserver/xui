@@ -44,7 +44,7 @@ function SymbolItem({ symbol }: { symbol: string }) {
   return (
     <Combobox.Item value={symbol}>
       <span className="font-medium">{symbol}</span>
-      <span className="ml-2 text-xui-muted-foreground">{quote.name}</span>
+      <span className="ml-2 text-x-muted-foreground">{quote.name}</span>
     </Combobox.Item>
   )
 }

@@ -27,9 +27,9 @@ a11y:
     - 图片需要 alt；装饰性头像应使用空 alt 或从辅助技术隐藏。
 theming:
   classes:
-    - .xui-avatar
-    - .xui-avatar-fallback
-    - .xui-avatar-image
+    - .x-avatar
+    - .x-avatar-fallback
+    - .x-avatar-image
   dataAttributes:
     - data-shape
     - data-size
@@ -109,9 +109,9 @@ import { Avatar } from '@xunserver/xui'
 
 **类名**
 
-- `.xui-avatar`
-- `.xui-avatar-fallback`
-- `.xui-avatar-image`
+- `.x-avatar`
+- `.x-avatar-fallback`
+- `.x-avatar-image`
 
 **数据属性**
 

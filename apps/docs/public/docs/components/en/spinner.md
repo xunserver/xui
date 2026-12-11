@@ -28,8 +28,8 @@ a11y:
     - Spinner announces status through label; do not leave it as the only unlabeled loading signal.
 theming:
   classes:
-    - .xui-spinner
-    - .xui-spinner-indicator
+    - .x-spinner
+    - .x-spinner-indicator
   dataAttributes:
     - data-size
   cssVariables:
@@ -100,8 +100,8 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 
 **Classes**
 
-- `.xui-spinner`
-- `.xui-spinner-indicator`
+- `.x-spinner`
+- `.x-spinner-indicator`
 
 **Data attributes**
 
@@ -150,7 +150,7 @@ export default function SpinnerSizes() {
       <Spinner size="sm" label="Loading compact view" />
       <Spinner label="Loading positions" />
       <Spinner size="lg" label="Loading blotter" />
-      <span style={{ fontSize: 'var(--xui-font-size-sm)', color: 'var(--xui-muted-foreground)' }}>
+      <span style={{ fontSize: 'var(--x-font-size-sm)', color: 'var(--x-muted-foreground)' }}>
         Syncing positions…
       </span>
     </div>

@@ -82,7 +82,7 @@ export function AccordionRoot(props: AccordionRootProps) {
         const next = (counts.current.get(value) ?? 0) + 1
         counts.current.set(value, next)
         if (next > 1 && isDevelopment()) {
-          console.error(`[xui] Accordion value "${value}" is duplicated within one Accordion.Root.`)
+          console.error(`[x] Accordion value "${value}" is duplicated within one Accordion.Root.`)
         }
         return () => {
           const current = (counts.current.get(value) ?? 1) - 1
@@ -113,7 +113,7 @@ export function AccordionRoot(props: AccordionRootProps) {
         onValueChange={handleValueChange}
         disabled={props.disabled}
         orientation={props.orientation}
-        className={joinClassNames('xui-accordion', className)}
+        className={joinClassNames('x-accordion', className)}
       >
         {children}
       </AccordionOverlayRoot>
@@ -138,7 +138,7 @@ export const AccordionItem = forwardRef<HTMLDivElement, AccordionItemProps>(func
       ref={ref}
       value={value}
       disabled={disabled}
-      className={joinClassNames('xui-accordion-item', className)}
+      className={joinClassNames('x-accordion-item', className)}
     />
   )
 })
@@ -151,7 +151,7 @@ export const AccordionHeader = forwardRef<HTMLHeadingElement, AccordionHeaderPro
       <AccordionOverlayHeader
         {...props}
         ref={ref}
-        className={joinClassNames('xui-accordion-header', className)}
+        className={joinClassNames('x-accordion-header', className)}
       />
     )
   },
@@ -165,7 +165,7 @@ export const AccordionTrigger = forwardRef<HTMLElement, AccordionTriggerProps>(
   function AccordionTrigger({ className, type = 'button', render, ...props }, ref) {
     const ownProps: Record<string, unknown> = {
       ...props,
-      className: joinClassNames('xui-accordion-trigger', className),
+      className: joinClassNames('x-accordion-trigger', className),
     }
     if (render !== undefined) {
       const composed = composeRender(render, ownProps, ref)
@@ -189,7 +189,7 @@ export const AccordionIndicator = forwardRef<HTMLSpanElement, AccordionIndicator
       <span
         {...props}
         ref={ref}
-        className={joinClassNames('xui-accordion-indicator', className)}
+        className={joinClassNames('x-accordion-indicator', className)}
         aria-hidden="true"
       >
         {children ?? <ChevronDownIcon />}
@@ -206,7 +206,7 @@ export const AccordionContent = forwardRef<HTMLDivElement, AccordionContentProps
       <AccordionOverlayContent
         {...props}
         ref={ref}
-        className={joinClassNames('xui-accordion-content', className)}
+        className={joinClassNames('x-accordion-content', className)}
       />
     )
   },

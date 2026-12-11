@@ -41,10 +41,10 @@ a11y:
     - 标签与面板通过稳定的字符串值关联；手动激活模式不会在焦点移动时切换内容。
 theming:
   classes:
-    - .xui-tabs
-    - .xui-tabs-content
-    - .xui-tabs-list
-    - .xui-tabs-trigger
+    - .x-tabs
+    - .x-tabs-content
+    - .x-tabs-list
+    - .x-tabs-trigger
   dataAttributes: []
   cssVariables:
     - --tabs-list-bg
@@ -158,10 +158,10 @@ import { Tabs } from '@xunserver/xui'
 
 **类名**
 
-- `.xui-tabs`
-- `.xui-tabs-content`
-- `.xui-tabs-list`
-- `.xui-tabs-trigger`
+- `.x-tabs`
+- `.x-tabs-content`
+- `.x-tabs-list`
+- `.x-tabs-trigger`
 
 **数据属性**
 

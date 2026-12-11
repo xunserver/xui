@@ -33,7 +33,7 @@ a11y:
     - Icon-only buttons must provide an accessible name.
 theming:
   classes:
-    - .xui-button
+    - .x-button
   dataAttributes:
     - data-disabled
     - data-loading
@@ -116,7 +116,7 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 
 **Classes**
 
-- `.xui-button`
+- `.x-button`
 
 **Data attributes**
 

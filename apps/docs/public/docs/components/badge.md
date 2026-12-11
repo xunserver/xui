@@ -26,7 +26,7 @@ a11y:
     - 状态不能只靠颜色表达，徽标文字应说明含义。
 theming:
   classes:
-    - .xui-badge
+    - .x-badge
   dataAttributes:
     - data-tone
   cssVariables:
@@ -97,7 +97,7 @@ import { Badge } from '@xunserver/xui'
 
 **类名**
 
-- `.xui-badge`
+- `.x-badge`
 
 **数据属性**
 

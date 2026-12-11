@@ -27,7 +27,7 @@ a11y:
     - Keep native number semantics; explain range and step in visible guidance.
 theming:
   classes:
-    - .xui-number-field
+    - .x-number-field
   dataAttributes:
     - data-disabled
     - data-invalid
@@ -120,7 +120,7 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 
 **Classes**
 
-- `.xui-number-field`
+- `.x-number-field`
 
 **Data attributes**
 

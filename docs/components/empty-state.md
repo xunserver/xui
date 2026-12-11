@@ -37,10 +37,10 @@ a11y:
     - 空状态标题应说明结果为空；操作使用普通按钮或链接语义。
 theming:
   classes:
-    - .xui-empty-state
-    - .xui-empty-state-actions
-    - .xui-empty-state-description
-    - .xui-empty-state-title
+    - .x-empty-state
+    - .x-empty-state-actions
+    - .x-empty-state-description
+    - .x-empty-state-title
   dataAttributes: []
   cssVariables:
     - --empty-state-fg

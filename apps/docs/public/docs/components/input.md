@@ -28,7 +28,7 @@ a11y:
     - 无效状态必须同时提供可见错误说明，并让 Field 关联到控件。
 theming:
   classes:
-    - .xui-input
+    - .x-input
   dataAttributes:
     - data-disabled
     - data-invalid
@@ -127,7 +127,7 @@ import { Field, Input } from '@xunserver/xui'
 
 **类名**
 
-- `.xui-input`
+- `.x-input`
 
 **数据属性**
 

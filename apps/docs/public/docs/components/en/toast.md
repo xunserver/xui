@@ -30,12 +30,12 @@ a11y:
     - Do not put required controls only inside a toast; focus does not move into it automatically.
 theming:
   classes:
-    - .xui-toast
-    - .xui-toast-close
-    - .xui-toast-content
-    - .xui-toast-description
-    - .xui-toast-title
-    - .xui-toast-viewport
+    - .x-toast
+    - .x-toast-close
+    - .x-toast-content
+    - .x-toast-description
+    - .x-toast-title
+    - .x-toast-viewport
   dataAttributes:
     - data-state
     - data-tone
@@ -120,12 +120,12 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 
 **Classes**
 
-- `.xui-toast`
-- `.xui-toast-close`
-- `.xui-toast-content`
-- `.xui-toast-description`
-- `.xui-toast-title`
-- `.xui-toast-viewport`
+- `.x-toast`
+- `.x-toast-close`
+- `.x-toast-content`
+- `.x-toast-description`
+- `.x-toast-title`
+- `.x-toast-viewport`
 
 **Data attributes**
 

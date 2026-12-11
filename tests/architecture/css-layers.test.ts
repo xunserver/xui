@@ -1,14 +1,14 @@
 import { describe, expect, it } from 'vitest'
 import { readCss, stripCssComments } from './css-tokens.ts'
 
-const layerOrder = '@layer theme, base, xui.tokens, xui.base, xui.components;'
+const layerOrder = '@layer theme, base, x.tokens, x.base, x.components;'
 
 describe('CSS layers', () => {
   it('declares Tailwind theme/base before the XUI layers and leaves utilities last', () => {
     for (const file of ['packages/xui/src/styles.css', 'packages/xui/src/theme/tokens.css']) {
       const css = readCss(file)
       expect(css).toContain(layerOrder)
-      expect(css.indexOf('theme, base')).toBeLessThan(css.indexOf('xui.components'))
+      expect(css.indexOf('theme, base')).toBeLessThan(css.indexOf('x.components'))
       // Tailwind's utilities layer must stay unregistered here so it is
       // appended after the XUI layers and can override XUI defaults. Check
       // only the layer statement so prose in comments cannot match.
@@ -19,8 +19,8 @@ describe('CSS layers', () => {
 
   it('puts the layer probe in the component layer', () => {
     const css = readCss('packages/xui/src/styles.css')
-    expect(css).toContain('@layer xui.components')
-    expect(css).toContain('.xui-layer-probe')
+    expect(css).toContain('@layer x.components')
+    expect(css).toContain('.x-layer-probe')
   })
 
   it('does not use !important or global element styling in XUI CSS', () => {

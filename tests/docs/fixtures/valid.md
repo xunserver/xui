@@ -20,7 +20,7 @@ a11y:
     - "Fixture note."
 theming:
   classes:
-    - ".xui-button"
+    - ".x-button"
   dataAttributes: []
   cssVariables: []
 related: []

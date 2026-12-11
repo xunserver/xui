@@ -254,7 +254,7 @@ test.describe('Phase 5 overlay and navigation', () => {
     await page.keyboard.press('ArrowRight')
     await expect(activity).toBeFocused()
     await expect(activity).toHaveAttribute('data-state', 'active')
-    const overviewPanel = tabs.locator('.xui-tabs-content').first()
+    const overviewPanel = tabs.locator('.x-tabs-content').first()
     await expect(overviewPanel).toHaveAttribute('hidden', '')
     await expect(page.getByTestId('p5-tabs-input')).toHaveValue('typed state')
     expect(await page.evaluate(() => window.location.href)).toContain('/')

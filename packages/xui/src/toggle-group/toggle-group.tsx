@@ -45,7 +45,7 @@ export function ToggleGroupRoot(props: ToggleGroupProps) {
     <InternalToggleGroupRoot
       {...rest}
       orientation={orientation}
-      className={joinClassNames('xui-toggle-group', className)}
+      className={joinClassNames('x-toggle-group', className)}
       data-orientation={orientation}
     />
   )
@@ -67,7 +67,7 @@ export const ToggleGroupItem = forwardRef<HTMLButtonElement, ToggleGroupItemProp
         {...props}
         ref={ref}
         type={type}
-        className={joinClassNames('xui-toggle-group-item', className)}
+        className={joinClassNames('x-toggle-group-item', className)}
         data-variant={variant}
         data-size={size}
       />

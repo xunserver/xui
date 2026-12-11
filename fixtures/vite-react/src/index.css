@@ -9,8 +9,8 @@
 [data-testid='phase5-probe'],
 [data-testid='phase6-probe'],
 [data-testid='phase7-probe'] {
-  background-color: var(--xui-background);
-  color: var(--xui-foreground);
+  background-color: var(--x-background);
+  color: var(--x-foreground);
 }
 
 [data-testid='theme-scope'] {

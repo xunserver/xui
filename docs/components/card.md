@@ -40,12 +40,12 @@ a11y:
     - 卡片本身不需要角色；标题层级应与页面结构一致。
 theming:
   classes:
-    - .xui-card
-    - .xui-card-content
-    - .xui-card-description
-    - .xui-card-footer
-    - .xui-card-header
-    - .xui-card-title
+    - .x-card
+    - .x-card-content
+    - .x-card-description
+    - .x-card-footer
+    - .x-card-header
+    - .x-card-title
   dataAttributes: []
   cssVariables:
     - --card-bg

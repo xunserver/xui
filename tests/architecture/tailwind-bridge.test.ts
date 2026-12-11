@@ -36,19 +36,19 @@ describe('@xunserver/xui/tailwind bridge', () => {
 
   it('maps the semantic color contract under the xui namespace', () => {
     for (const name of semanticColors) {
-      expect(css).toContain(`--color-xui-${name}: var(--xui-${name});`)
+      expect(css).toContain(`--color-x-${name}: var(--x-${name});`)
     }
   })
 
   it('maps the semantic radius, shadow, and typography contracts', () => {
     for (const name of ['control', 'surface', 'overlay']) {
-      expect(css).toContain(`--radius-xui-${name}: var(--xui-radius-${name});`)
+      expect(css).toContain(`--radius-x-${name}: var(--x-radius-${name});`)
     }
     for (const name of ['floating', 'modal']) {
-      expect(css).toContain(`--shadow-xui-${name}: var(--xui-shadow-${name});`)
+      expect(css).toContain(`--shadow-x-${name}: var(--x-shadow-${name});`)
     }
-    expect(css).toContain('--font-xui-sans: var(--xui-font-sans);')
-    expect(css).toContain('--font-xui-mono: var(--xui-font-mono);')
+    expect(css).toContain('--font-x-sans: var(--x-font-sans);')
+    expect(css).toContain('--font-x-mono: var(--x-font-mono);')
   })
 
   it('does not claim generic Tailwind names or domain tokens', () => {

@@ -73,7 +73,7 @@ export const TooltipTrigger = forwardRef<HTMLElement, TooltipTriggerProps>(
   function TooltipTrigger({ className, type = 'button', render, ...props }, ref) {
     const ownProps: Record<string, unknown> = {
       ...props,
-      className: joinClassNames('xui-tooltip-trigger', className),
+      className: joinClassNames('x-tooltip-trigger', className),
     }
     if (render !== undefined) {
       const composed = composeRender(render, ownProps, ref)
@@ -127,7 +127,7 @@ export const TooltipContent = forwardRef<HTMLDivElement, TooltipContentProps>(
           if (node.querySelector(interactiveSelector) !== null) {
             warnedRef.current = true
             console.error(
-              '[xui] Tooltip.Content is non-interactive and must not contain focusable controls. Use Popover or a menu for interactive surfaces.',
+              '[x] Tooltip.Content is non-interactive and must not contain focusable controls. Use Popover or a menu for interactive surfaces.',
             )
           }
         }, forwardedRef),
@@ -145,7 +145,7 @@ export const TooltipContent = forwardRef<HTMLDivElement, TooltipContentProps>(
           alignmentOffset={alignmentOffset}
           keepInView={keepInView}
           viewportPadding={viewportPadding}
-          className={joinClassNames('xui-tooltip-content', className)}
+          className={joinClassNames('x-tooltip-content', className)}
         />
       </TooltipOverlayPortal>
     )

@@ -95,14 +95,14 @@ describe('Phase 3 public components', () => {
   it('documents the structural classes, state attributes, and component-local variables', () => {
     const css = readRepoText('packages/xui/src/styles.css')
     for (const marker of [
-      '.xui-button',
-      '.xui-input',
-      '.xui-field',
-      '.xui-field-label',
-      '.xui-field-description',
-      '.xui-field-error',
-      '.xui-popover-content',
-      '.xui-dialog-content',
+      '.x-button',
+      '.x-input',
+      '.x-field',
+      '.x-field-label',
+      '.x-field-description',
+      '.x-field-error',
+      '.x-popover-content',
+      '.x-dialog-content',
       '[data-variant=',
       '[data-size=',
       '[data-loading]',

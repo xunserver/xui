@@ -28,8 +28,8 @@ a11y:
     - Spinner announces status through label; do not leave it as the only unlabeled loading signal.
 theming:
   classes:
-    - .xui-spinner
-    - .xui-spinner-indicator
+    - .x-spinner
+    - .x-spinner-indicator
   dataAttributes:
     - data-size
   cssVariables:

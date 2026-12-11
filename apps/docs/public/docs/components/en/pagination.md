@@ -24,11 +24,11 @@ a11y:
     - The current page uses aria-current="page"; every page control needs an accessible name.
 theming:
   classes:
-    - .xui-pagination
-    - .xui-pagination-ellipsis
-    - .xui-pagination-item
-    - .xui-pagination-link
-    - .xui-pagination-list
+    - .x-pagination
+    - .x-pagination-ellipsis
+    - .x-pagination-item
+    - .x-pagination-link
+    - .x-pagination-list
   dataAttributes:
     - data-disabled
     - data-state
@@ -105,11 +105,11 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 
 **Classes**
 
-- `.xui-pagination`
-- `.xui-pagination-ellipsis`
-- `.xui-pagination-item`
-- `.xui-pagination-link`
-- `.xui-pagination-list`
+- `.x-pagination`
+- `.x-pagination-ellipsis`
+- `.x-pagination-item`
+- `.x-pagination-link`
+- `.x-pagination-list`
 
 **Data attributes**
 

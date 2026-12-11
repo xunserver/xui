@@ -37,11 +37,11 @@ a11y:
     - 前后缀只是视觉辅助；标签和说明仍通过 Field 关联到输入框。
 theming:
   classes:
-    - .xui-input-group
-    - .xui-input-group-action
-    - .xui-input-group-addon
-    - .xui-input-group-prefix
-    - .xui-input-group-suffix
+    - .x-input-group
+    - .x-input-group-action
+    - .x-input-group-addon
+    - .x-input-group-prefix
+    - .x-input-group-suffix
   dataAttributes: []
   cssVariables:
     - --input-group-bg
@@ -181,11 +181,11 @@ import { Input, InputGroup } from '@xunserver/xui'
 
 **类名**
 
-- `.xui-input-group`
-- `.xui-input-group-action`
-- `.xui-input-group-addon`
-- `.xui-input-group-prefix`
-- `.xui-input-group-suffix`
+- `.x-input-group`
+- `.x-input-group-action`
+- `.x-input-group-addon`
+- `.x-input-group-prefix`
+- `.x-input-group-suffix`
 
 **数据属性**
 

@@ -155,7 +155,7 @@ export const TooltipOverlayContent = forwardRef<HTMLDivElement, TooltipOverlayCo
         ref={ref}
         style={
           {
-            '--xui-floating-available-width': 'var(--radix-popper-available-width, 100vw)',
+            '--x-floating-available-width': 'var(--radix-popper-available-width, 100vw)',
             ...style,
           } as CSSProperties
         }
@@ -167,7 +167,7 @@ export const TooltipOverlayContent = forwardRef<HTMLDivElement, TooltipOverlayCo
         collisionPadding={viewportPadding}
         data-state={open === undefined ? undefined : open ? 'open' : 'closed'}
       >
-        <EngineTooltip.Arrow className="xui-tooltip-arrow" width={10} height={5} aria-hidden="true" />
+        <EngineTooltip.Arrow className="x-tooltip-arrow" width={10} height={5} aria-hidden="true" />
         {children}
       </EngineTooltip.Content>
     )

@@ -9,7 +9,7 @@ export interface InputGroupRootProps extends ComponentPropsWithoutRef<'div'> {}
 export const InputGroupRoot = forwardRef<HTMLDivElement, InputGroupRootProps>(
   function InputGroupRoot({ className, ...props }, ref) {
     return (
-      <div {...props} ref={ref} className={joinClassNames('xui-input-group', className)} />
+      <div {...props} ref={ref} className={joinClassNames('x-input-group', className)} />
     )
   },
 )
@@ -22,7 +22,7 @@ export const InputGroupPrefix = forwardRef<HTMLSpanElement, InputGroupPrefixProp
       <span
         {...props}
         ref={ref}
-        className={joinClassNames('xui-input-group-prefix', className)}
+        className={joinClassNames('x-input-group-prefix', className)}
       />
     )
   },
@@ -36,7 +36,7 @@ export const InputGroupSuffix = forwardRef<HTMLSpanElement, InputGroupSuffixProp
       <span
         {...props}
         ref={ref}
-        className={joinClassNames('xui-input-group-suffix', className)}
+        className={joinClassNames('x-input-group-suffix', className)}
       />
     )
   },
@@ -47,7 +47,7 @@ export interface InputGroupAddonProps extends ComponentPropsWithoutRef<'span'> {
 export const InputGroupAddon = forwardRef<HTMLSpanElement, InputGroupAddonProps>(
   function InputGroupAddon({ className, ...props }, ref) {
     return (
-      <span {...props} ref={ref} className={joinClassNames('xui-input-group-addon', className)} />
+      <span {...props} ref={ref} className={joinClassNames('x-input-group-addon', className)} />
     )
   },
 )
@@ -57,7 +57,7 @@ export interface InputGroupActionProps extends ComponentPropsWithoutRef<'div'> {
 export const InputGroupAction = forwardRef<HTMLDivElement, InputGroupActionProps>(
   function InputGroupAction({ className, ...props }, ref) {
     return (
-      <div {...props} ref={ref} className={joinClassNames('xui-input-group-action', className)} />
+      <div {...props} ref={ref} className={joinClassNames('x-input-group-action', className)} />
     )
   },
 )

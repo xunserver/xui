@@ -569,14 +569,14 @@ function DataGridInner<T>(
   return (
     <div
       id={id}
-      className={joinClassNames('xui-data-grid', className)}
+      className={joinClassNames('x-data-grid', className)}
       style={rootStyle}
       data-selection-mode={selectionMode}
       data-testid={testId}
     >
       <div
         ref={scrollRef}
-        className="xui-data-grid-viewport"
+        className="x-data-grid-viewport"
         role="grid"
         tabIndex={tabStop === null ? 0 : -1}
         aria-label={gridLabel}
@@ -625,14 +625,14 @@ function DataGridInner<T>(
           onReorder={reorderBefore}
         />
         {sortedRows.length === 0 ? (
-          <div className="xui-data-grid-empty" role="row" aria-rowindex={2}>
+          <div className="x-data-grid-empty" role="row" aria-rowindex={2}>
             <div role="gridcell" aria-colindex={1} tabIndex={-1}>
               {emptyMessage ?? 'No rows'}
             </div>
           </div>
         ) : (
           <div
-            className="xui-data-grid-body"
+            className="x-data-grid-body"
             style={{
               height: virtualizer.totalSize,
               width: resolved.totalWidth,

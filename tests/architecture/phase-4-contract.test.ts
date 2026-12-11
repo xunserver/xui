@@ -203,21 +203,21 @@ describe('Phase 4 public components', () => {
   it('documents the Phase 4 structural classes and component variables', () => {
     const css = readRepoText('packages/xui/src/styles.css')
     for (const marker of [
-      '.xui-icon-button',
-      '.xui-button-group',
-      '.xui-toggle',
-      '.xui-toggle-group',
-      '.xui-input-group',
-      '.xui-textarea',
-      '.xui-number-field',
-      '.xui-checkbox',
-      '.xui-switch',
-      '.xui-radio',
-      '.xui-native-select',
-      '.xui-select-trigger',
-      '.xui-select-content',
-      '.xui-combobox-input',
-      '.xui-combobox-content',
+      '.x-icon-button',
+      '.x-button-group',
+      '.x-toggle',
+      '.x-toggle-group',
+      '.x-input-group',
+      '.x-textarea',
+      '.x-number-field',
+      '.x-checkbox',
+      '.x-switch',
+      '.x-radio',
+      '.x-native-select',
+      '.x-select-trigger',
+      '.x-select-content',
+      '.x-combobox-input',
+      '.x-combobox-content',
       '--icon-button-bg',
       '--toggle-bg',
       '--input-group-bg',
@@ -244,7 +244,7 @@ describe('Phase 4 public components', () => {
 
   it('makes Combobox content the collection scroll owner', () => {
     const css = readRepoText('packages/xui/src/styles.css')
-    const combobox = /\.xui-combobox-content\s*\{[^}]*\}/.exec(css)?.[0] ?? ''
+    const combobox = /\.x-combobox-content\s*\{[^}]*\}/.exec(css)?.[0] ?? ''
     expect(combobox).toContain('overflow-y: auto')
     expect(combobox).toContain('max-height')
   })

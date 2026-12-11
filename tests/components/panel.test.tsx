@@ -38,16 +38,16 @@ describe('Panel public parts', () => {
         createElement(PanelBody, { 'data-testid': 'body' }, 'Body'),
       ),
     )
-    expect(container.querySelector('.xui-panel')?.tagName).toBe('DIV')
-    expect(container.querySelector('.xui-panel-header')?.textContent).toBe('Title')
-    expect(container.querySelector('.xui-panel-body')?.textContent).toBe('Body')
+    expect(container.querySelector('.x-panel')?.tagName).toBe('DIV')
+    expect(container.querySelector('.x-panel-header')?.textContent).toBe('Title')
+    expect(container.querySelector('.x-panel-body')?.textContent).toBe('Body')
   })
 
   it('does not set an inline overflow style on the body', () => {
     const container = render(
       createElement(PanelRoot, null, createElement(PanelBody, null, 'Body')),
     )
-    const body = container.querySelector('.xui-panel-body') as HTMLElement
+    const body = container.querySelector('.x-panel-body') as HTMLElement
     expect(body.style.overflow).toBe('')
   })
 
@@ -55,7 +55,7 @@ describe('Panel public parts', () => {
     const container = render(
       createElement(PanelRoot, { className: 'tailwind-extra', id: 'panel-1' }, 'x'),
     )
-    const root = container.querySelector('.xui-panel')!
+    const root = container.querySelector('.x-panel')!
     expect(root.classList.contains('tailwind-extra')).toBe(true)
     expect(root.getAttribute('id')).toBe('panel-1')
   })

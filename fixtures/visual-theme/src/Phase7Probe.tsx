@@ -460,8 +460,8 @@ export function Phase7Probe() {
   const query = useProbeQuery()
   if (!query.enabled) return null
   const scopeProps: Record<string, string> = { 'data-testid': 'phase7-probe' }
-  if (query.theme !== undefined) scopeProps['data-xui-theme'] = query.theme
-  if (query.density !== undefined) scopeProps['data-xui-density'] = query.density
+  if (query.theme !== undefined) scopeProps['data-x-theme'] = query.theme
+  if (query.density !== undefined) scopeProps['data-x-density'] = query.density
   if (query.component !== 'all') {
     return <div {...scopeProps}>{renderSection(query)}</div>
   }

@@ -52,7 +52,7 @@ a11y:
     - "Any complete input that is not a real date, is outside min/max, or is rejected by isDateDisabled is invalid: it never calls onValueChange, leaves the hidden form input empty, and reports onInvalidChange. Partial input behaves the same."
     - "Escape restores the last committed value without calling onValueChange; an open popover consumes Escape only to close. An invalid display keeps its typed text on blur."
 theming:
-  classes: [".xui-date-picker", ".xui-date-picker-field", ".xui-date-picker-segment"]
+  classes: [".x-date-picker", ".x-date-picker-field", ".x-date-picker-segment"]
   dataAttributes: ["data-invalid", "data-disabled", "data-readonly"]
   cssVariables: []
 related: ["calendar", "field", "popover"]

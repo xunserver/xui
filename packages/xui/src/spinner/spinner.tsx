@@ -21,9 +21,9 @@ export const Spinner = forwardRef<HTMLSpanElement, SpinnerProps>(function Spinne
       role={role}
       aria-label={props['aria-label'] ?? label}
       data-size={size}
-      className={joinClassNames('xui-spinner', className)}
+      className={joinClassNames('x-spinner', className)}
     >
-      <span aria-hidden="true" className="xui-spinner-indicator" />
+      <span aria-hidden="true" className="x-spinner-indicator" />
     </span>
   )
 })

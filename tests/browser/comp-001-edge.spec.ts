@@ -14,7 +14,7 @@ test('Popover and Select keep an 8px viewport edge inset', async ({ page }, test
   if (viewport === null) throw new Error('missing viewport')
 
   await page.getByTestId('popover-trigger').click()
-  const popover = page.locator('.xui-popover-content')
+  const popover = page.locator('.x-popover-content')
   await expect(popover).toBeVisible()
   const popoverBox = await popover.boundingBox()
   expect(popoverBox).not.toBeNull()
@@ -22,7 +22,7 @@ test('Popover and Select keep an 8px viewport edge inset', async ({ page }, test
   await page.keyboard.press('Escape')
 
   await page.getByTestId('select-trigger').click()
-  const select = page.locator('.xui-select-content')
+  const select = page.locator('.x-select-content')
   await expect(select).toBeVisible()
   const selectBox = await select.boundingBox()
   expect(selectBox).not.toBeNull()

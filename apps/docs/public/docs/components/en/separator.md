@@ -26,9 +26,9 @@ a11y:
     - Decorative rules should set decorative to avoid meaningless semantics.
 theming:
   classes:
-    - .xui-separator
-    - .xui-separator-horizontal
-    - .xui-separator-vertical
+    - .x-separator
+    - .x-separator-horizontal
+    - .x-separator-vertical
   dataAttributes:
     - data-orientation
   cssVariables:
@@ -96,9 +96,9 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 
 **Classes**
 
-- `.xui-separator`
-- `.xui-separator-horizontal`
-- `.xui-separator-vertical`
+- `.x-separator`
+- `.x-separator-horizontal`
+- `.x-separator-vertical`
 
 **Data attributes**
 

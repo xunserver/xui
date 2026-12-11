@@ -28,8 +28,8 @@ a11y:
     - 使用 role=switch 和 aria-checked；标签应说明开启后的效果。
 theming:
   classes:
-    - .xui-switch
-    - .xui-switch-thumb
+    - .x-switch
+    - .x-switch-thumb
   dataAttributes:
     - data-disabled
     - data-invalid
@@ -108,8 +108,8 @@ import { Switch } from '@xunserver/xui'
 
 **类名**
 
-- `.xui-switch`
-- `.xui-switch-thumb`
+- `.x-switch`
+- `.x-switch-thumb`
 
 **数据属性**
 

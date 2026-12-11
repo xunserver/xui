@@ -47,12 +47,12 @@ a11y:
     - Header buttons expose aria-expanded; each panel stays associated with its header.
 theming:
   classes:
-    - .xui-accordion
-    - .xui-accordion-content
-    - .xui-accordion-header
-    - .xui-accordion-indicator
-    - .xui-accordion-item
-    - .xui-accordion-trigger
+    - .x-accordion
+    - .x-accordion-content
+    - .x-accordion-header
+    - .x-accordion-indicator
+    - .x-accordion-item
+    - .x-accordion-trigger
   dataAttributes: []
   cssVariables:
     - --accordion-bg
@@ -215,12 +215,12 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 
 **Classes**
 
-- `.xui-accordion`
-- `.xui-accordion-content`
-- `.xui-accordion-header`
-- `.xui-accordion-indicator`
-- `.xui-accordion-item`
-- `.xui-accordion-trigger`
+- `.x-accordion`
+- `.x-accordion-content`
+- `.x-accordion-header`
+- `.x-accordion-indicator`
+- `.x-accordion-item`
+- `.x-accordion-trigger`
 
 **Data attributes**
 

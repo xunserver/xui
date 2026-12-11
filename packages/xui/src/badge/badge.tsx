@@ -18,7 +18,7 @@ export const Badge = forwardRef<HTMLSpanElement, BadgeProps>(function Badge(
       {...props}
       ref={ref}
       data-tone={tone}
-      className={joinClassNames('xui-badge', className)}
+      className={joinClassNames('x-badge', className)}
     />
   )
 })

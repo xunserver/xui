@@ -56,16 +56,16 @@ a11y:
     - The title and description must explain the consequence; focus stays inside the dialog.
 theming:
   classes:
-    - .xui-alert-dialog-action
-    - .xui-alert-dialog-body
-    - .xui-alert-dialog-cancel
-    - .xui-alert-dialog-content
-    - .xui-alert-dialog-description
-    - .xui-alert-dialog-footer
-    - .xui-alert-dialog-header
-    - .xui-alert-dialog-overlay
-    - .xui-alert-dialog-title
-    - .xui-alert-dialog-trigger
+    - .x-alert-dialog-action
+    - .x-alert-dialog-body
+    - .x-alert-dialog-cancel
+    - .x-alert-dialog-content
+    - .x-alert-dialog-description
+    - .x-alert-dialog-footer
+    - .x-alert-dialog-header
+    - .x-alert-dialog-overlay
+    - .x-alert-dialog-title
+    - .x-alert-dialog-trigger
   dataAttributes: []
   cssVariables:
     - --alert-dialog-bg

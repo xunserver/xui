@@ -30,7 +30,7 @@ a11y:
     - 使用 aria-pressed 暴露状态；视觉上也要区分按下与未按下。
 theming:
   classes:
-    - .xui-toggle
+    - .x-toggle
   dataAttributes:
     - data-size
     - data-variant

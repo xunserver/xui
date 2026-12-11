@@ -24,7 +24,7 @@ a11y:
     - Kbd only expresses text; the application must implement the actual shortcut.
 theming:
   classes:
-    - .xui-kbd
+    - .x-kbd
   dataAttributes: []
   cssVariables:
     - --kbd-bg
@@ -96,7 +96,7 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 
 **Classes**
 
-- `.xui-kbd`
+- `.x-kbd`
 
 **Data attributes**
 

@@ -330,7 +330,7 @@ function renderType(node, source, aliases, depth = 0) {
     return node.types.map((member) => renderType(member, source, aliases, depth + 1)).join(' | ')
   }
   if (ts.isTypeReferenceNode(node) && ts.isIdentifier(node.typeName)) {
-    if (['XuiDate', 'XuiTime', 'XuiOption'].includes(node.typeName.text)) {
+    if (['XDate', 'XTime', 'XOption'].includes(node.typeName.text)) {
       return node.typeName.text
     }
     const alias = aliases.get(node.typeName.text)
@@ -477,12 +477,12 @@ function parseCssVariables(text) {
 
 function parseThemeTokens() {
   const reference = new Map()
-  for (const match of read('packages/xui/src/theme/tokens.css').matchAll(/(--xui-[a-z0-9-]+)\s*:\s*([^;]+);/gi)) {
+  for (const match of read('packages/xui/src/theme/tokens.css').matchAll(/(--x-[a-z0-9-]+)\s*:\s*([^;]+);/gi)) {
     reference.set(match[1], match[2].trim())
   }
   const resolve = (value, depth = 0) => {
     if (depth > 8) return value
-    const match = /^var\((--xui-[a-z0-9-]+)\)$/.exec(value)
+    const match = /^var\((--x-[a-z0-9-]+)\)$/.exec(value)
     if (match === null) return value
     const next = reference.get(match[1])
     return next === undefined ? value : resolve(next, depth + 1)
@@ -495,7 +495,7 @@ function parseThemeTokens() {
   const values = new Map()
   for (const theme of themes) {
     const text = read(theme.file)
-    for (const match of text.matchAll(/(--xui-[a-z0-9-]+)\s*:\s*([^;]+);/gi)) {
+    for (const match of text.matchAll(/(--x-[a-z0-9-]+)\s*:\s*([^;]+);/gi)) {
       const name = match[1]
       const record = values.get(name) ?? {}
       record[theme.name] = resolve(match[2].trim())
@@ -509,7 +509,7 @@ function parseThemeTokens() {
 
 function densities() {
   const text = read('packages/xui/src/theme/tokens.css')
-  const found = [...text.matchAll(/\[data-xui-density='([a-z-]+)'\]/g)].map((match) => match[1])
+  const found = [...text.matchAll(/\[data-x-density='([a-z-]+)'\]/g)].map((match) => match[1])
   return [...new Set(['compact', 'default', 'comfortable', ...found])]
 }
 
@@ -1407,7 +1407,7 @@ Tailwind 是可选项，Core 运行时不依赖 Tailwind。
 
 ## 主题与密度
 
-把 \`data-xui-theme\` 设为 \`trading-dark\`、\`trading-light\` 或应用自定义主题。把 \`data-xui-density\` 设为 \`compact\`、\`default\` 或 \`comfortable\`。两个属性都会继承，因此可以只作用于某个子树。
+把 \`data-x-theme\` 设为 \`trading-dark\`、\`trading-light\` 或应用自定义主题。把 \`data-x-density\` 设为 \`compact\`、\`default\` 或 \`comfortable\`。两个属性都会继承，因此可以只作用于某个子树。
 
 ## 组合方式（仅 render）
 
@@ -1507,7 +1507,7 @@ Tailwind is optional. Core has no Tailwind runtime requirement.
 
 ## Theme and density
 
-Set \`data-xui-theme\` to \`trading-dark\`, \`trading-light\`, or an application theme. Set \`data-xui-density\` to \`compact\`, \`default\`, or \`comfortable\`. Both attributes are inherited, so they can scope a subtree.
+Set \`data-x-theme\` to \`trading-dark\`, \`trading-light\`, or an application theme. Set \`data-x-density\` to \`compact\`, \`default\`, or \`comfortable\`. Both attributes are inherited, so they can scope a subtree.
 
 ## Composition (render only)
 

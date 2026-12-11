@@ -25,7 +25,7 @@ a11y:
     - 只对辅助技术隐藏；可聚焦子元素仍会进入焦点顺序。
 theming:
   classes:
-    - .xui-visually-hidden
+    - .x-visually-hidden
   dataAttributes: []
   cssVariables: []
 related: []
@@ -90,7 +90,7 @@ import { VisuallyHidden } from '@xunserver/xui'
 
 **类名**
 
-- `.xui-visually-hidden`
+- `.x-visually-hidden`
 
 **数据属性**
 
@@ -113,7 +113,7 @@ import { VisuallyHidden } from '@xunserver/xui'
 export default function VisuallyHiddenBasic() {
   return (
     <div data-testid="example-visually-hidden-basic">
-      <button type="button" className="xui-icon-button">
+      <button type="button" className="x-icon-button">
         <span aria-hidden="true">⚙</span>
         <VisuallyHidden>Open settings</VisuallyHidden>
       </button>

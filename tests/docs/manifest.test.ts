@@ -181,7 +181,7 @@ describe('docs manifest', () => {
     expect(manifest.densities).toEqual(['compact', 'default', 'comfortable'])
     expect(manifest.tokens.length).toBeGreaterThan(10)
     for (const token of manifest.tokens) {
-      expect(token.name).toMatch(/^--xui-[a-z0-9-]+$/)
+      expect(token.name).toMatch(/^--x-[a-z0-9-]+$/)
       expect(token.values['trading-dark'], token.name).toBeDefined()
       expect(token.values['trading-light'], token.name).toBeDefined()
     }
@@ -508,7 +508,7 @@ it('renders Calendar date prop types without truncation', () => {
   }
   const calendar = manifest.components.find((component) => component.slug === 'calendar')
   for (const name of ['value', 'month', 'min', 'max', 'today']) {
-    expect(calendar?.props.find((prop) => prop.name === name)?.type, name).toContain('XuiDate')
+    expect(calendar?.props.find((prop) => prop.name === name)?.type, name).toContain('XDate')
   }
   for (const component of manifest.components) {
     for (const prop of component.props) {

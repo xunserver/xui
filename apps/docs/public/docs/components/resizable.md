@@ -36,9 +36,9 @@ a11y:
     - 调整手柄使用 separator 语义并暴露 aria-valuenow/min/max；键盘必须可调整。
 theming:
   classes:
-    - .xui-resizable-handle
-    - .xui-resizable-panel
-    - .xui-resizable-root
+    - .x-resizable-handle
+    - .x-resizable-panel
+    - .x-resizable-root
   dataAttributes:
     - data-disabled
     - data-orientation
@@ -145,9 +145,9 @@ import { Resizable } from '@xunserver/xui'
 
 **类名**
 
-- `.xui-resizable-handle`
-- `.xui-resizable-panel`
-- `.xui-resizable-root`
+- `.x-resizable-handle`
+- `.x-resizable-panel`
+- `.x-resizable-root`
 
 **数据属性**
 

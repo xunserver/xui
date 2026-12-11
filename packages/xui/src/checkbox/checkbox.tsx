@@ -74,11 +74,11 @@ export const Checkbox = forwardRef<HTMLButtonElement, CheckboxProps>(function Ch
       checked={checked}
       defaultChecked={defaultChecked}
       onCheckedChange={onCheckedChange}
-      className={joinClassNames('xui-checkbox', className)}
+      className={joinClassNames('x-checkbox', className)}
       data-invalid={invalid ? '' : undefined}
       data-disabled={resolvedDisabled ? '' : undefined}
     >
-      <CheckboxIndicator className="xui-checkbox-indicator" aria-hidden="true" />
+      <CheckboxIndicator className="x-checkbox-indicator" aria-hidden="true" />
     </CheckboxRoot>
   )
 })

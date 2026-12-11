@@ -23,8 +23,8 @@ import {
   type EngineCalendarState,
   type EngineDateValue,
 } from '../internal/engine/adapter.js'
-import type { XuiDate } from '../shared/date-types.js'
-import { formatEngineDate, todayXuiDate } from '../internal/date/civil.js'
+import type { XDate } from '../shared/date-types.js'
+import { formatEngineDate, todayXDate } from '../internal/date/civil.js'
 import { CalendarContext, type CalendarContextValue, useCalendarContext } from '../internal/calendar/context.js'
 import { CalendarDay } from '../internal/calendar/calendar-day.js'
 
@@ -44,22 +44,22 @@ export interface CalendarGridProps {
 }
 
 export interface CalendarRootProps {
-  value?: XuiDate | null | undefined
-  defaultValue?: XuiDate | null | undefined
-  onValueChange?: ((value: XuiDate | null) => void) | undefined
-  month?: XuiDate | undefined
-  defaultMonth?: XuiDate | undefined
-  onMonthChange?: ((month: XuiDate) => void) | undefined
-  min?: XuiDate | undefined
-  max?: XuiDate | undefined
-  isDateDisabled?: ((date: XuiDate) => boolean) | undefined
-  today?: XuiDate | undefined
+  value?: XDate | null | undefined
+  defaultValue?: XDate | null | undefined
+  onValueChange?: ((value: XDate | null) => void) | undefined
+  month?: XDate | undefined
+  defaultMonth?: XDate | undefined
+  onMonthChange?: ((month: XDate) => void) | undefined
+  min?: XDate | undefined
+  max?: XDate | undefined
+  isDateDisabled?: ((date: XDate) => boolean) | undefined
+  today?: XDate | undefined
   disabled?: boolean | undefined
   readOnly?: boolean | undefined
   children?: ReactNode
 }
 
-function toEngineDate(value: XuiDate | null | undefined): EngineCalendarDate | null {
+function toEngineDate(value: XDate | null | undefined): EngineCalendarDate | null {
   return value === undefined || value === null ? null : EngineParseDate(value)
 }
 
@@ -79,10 +79,10 @@ export function CalendarRoot({
   children,
 }: CalendarRootProps) {
   const locale = useLocale()
-  const [internalValue, setInternalValue] = useState<XuiDate | null>(defaultValue ?? null)
+  const [internalValue, setInternalValue] = useState<XDate | null>(defaultValue ?? null)
   const isControlled = value !== undefined
   const resolvedValue = isControlled ? value : internalValue
-  const pinnedToday = today ?? todayXuiDate()
+  const pinnedToday = today ?? todayXDate()
   const titleId = useId()
   const initialMonth = month ?? defaultMonth ?? resolvedValue ?? pinnedToday
   const [internalMonth, setInternalMonth] = useState(() =>
@@ -156,7 +156,7 @@ export function CalendarRoot({
     <CalendarContext.Provider value={context}>
       <div
         {...calendar.calendarProps}
-        className="xui-calendar"
+        className="x-calendar"
         data-testid="calendar-root"
         data-disabled={disabled ? '' : undefined}
         data-readonly={readOnly ? '' : undefined}
@@ -168,7 +168,7 @@ export function CalendarRoot({
 }
 
 export const CalendarHeader = ({ children }: CalendarHeaderProps) => (
-  <div className="xui-calendar-header">
+  <div className="x-calendar-header">
     <CalendarPrevButton />
     <CalendarTitle />
     <CalendarNextButton />
@@ -183,7 +183,7 @@ export function CalendarTitle({ className }: CalendarTitleProps = {}) {
     [locale, state.visibleRange.start],
   )
   return (
-    <h2 className={['xui-calendar-title', className].filter(Boolean).join(' ')} id={titleId} aria-live="polite">
+    <h2 className={['x-calendar-title', className].filter(Boolean).join(' ')} id={titleId} aria-live="polite">
       {heading}
     </h2>
   )
@@ -201,7 +201,7 @@ export function CalendarPrevButton({
     <button
       {...props}
       aria-label={ariaLabel ?? 'Previous month'}
-      className={['xui-calendar-nav', className].filter(Boolean).join(' ')}
+      className={['x-calendar-nav', className].filter(Boolean).join(' ')}
       type="button"
       disabled={disabledProp || state.isDisabled || state.isPreviousVisibleRangeInvalid()}
       onClick={(event) => {
@@ -226,7 +226,7 @@ export function CalendarNextButton({
     <button
       {...props}
       aria-label={ariaLabel ?? 'Next month'}
-      className={['xui-calendar-nav', className].filter(Boolean).join(' ')}
+      className={['x-calendar-nav', className].filter(Boolean).join(' ')}
       type="button"
       disabled={disabledProp || state.isDisabled || state.isNextVisibleRangeInvalid()}
       onClick={(event) => {
@@ -288,14 +288,14 @@ export function CalendarGrid({ 'aria-label': ariaLabel = 'Calendar' }: CalendarG
   return (
     <div
       ref={gridRef}
-      className="xui-calendar-grid"
+      className="x-calendar-grid"
       role="grid"
       aria-label={ariaLabel}
       aria-labelledby={ariaLabel === 'Calendar' ? titleId : undefined}
       tabIndex={-1}
       onKeyDown={onKeyDown}
     >
-      <div role="row" className="xui-calendar-weekdays">
+      <div role="row" className="x-calendar-weekdays">
         {weekdays.map((weekday: string, index: number) => (
           <div key={`${weekday}-${index}`} role="columnheader" aria-label={weekday}>
             {weekday}
@@ -303,7 +303,7 @@ export function CalendarGrid({ 'aria-label': ariaLabel = 'Calendar' }: CalendarG
         ))}
       </div>
       {dates.map((week, weekIndex) => (
-        <div role="row" key={weekIndex} className="xui-calendar-week">
+        <div role="row" key={weekIndex} className="x-calendar-week">
           {week.map((date: EngineCalendarDate | null, dayIndex: number) =>
             date === null ? (
               <div key={dayIndex} role="gridcell" aria-disabled="true" />

@@ -28,7 +28,7 @@ a11y:
     - Use progressbar semantics with a label and current value; do not fake a percentage when indeterminate.
 theming:
   classes:
-    - .xui-progress
+    - .x-progress
   dataAttributes:
     - data-state
   cssVariables:
@@ -100,7 +100,7 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 
 **Classes**
 
-- `.xui-progress`
+- `.x-progress`
 
 **Data attributes**
 
@@ -148,7 +148,7 @@ export default function ProgressValues() {
     <div data-testid="example-progress-values" style={{ display: 'grid', gap: 12 }}>
       {values.map((value) => (
         <div key={value} style={{ display: 'grid', gap: 4 }}>
-          <span style={{ fontSize: 'var(--xui-font-size-sm)', color: 'var(--xui-muted-foreground)' }}>
+          <span style={{ fontSize: 'var(--x-font-size-sm)', color: 'var(--x-muted-foreground)' }}>
             {value}% complete
           </span>
           <Progress value={value} max={100} label={`${value}% complete`} />

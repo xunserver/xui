@@ -17,9 +17,9 @@ async function readBackground(locator: import('@playwright/test').Locator, token
 test('Tailwind utilities override XUI defaults', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'vite-react', 'Tailwind fixture')
   await page.goto('/')
-  const override = await readBackground(page.getByTestId('button-tailwind'), '--xui-surface')
+  const override = await readBackground(page.getByTestId('button-tailwind'), '--x-surface')
   expect(override.actual).toBe(override.expected)
-  const fallback = await readBackground(page.getByTestId('button-default'), '--xui-surface-raised')
+  const fallback = await readBackground(page.getByTestId('button-default'), '--x-surface-raised')
   expect(fallback.actual).toBe(fallback.expected)
   expect(override.actual).not.toBe(fallback.actual)
 })
@@ -27,8 +27,8 @@ test('Tailwind utilities override XUI defaults', async ({ page }, testInfo) => {
 test('no-tailwind computes XUI defaults from tokens', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'no-tailwind', 'no-tailwind fixture')
   await page.goto('/')
-  const button = await readBackground(page.getByTestId('button-default'), '--xui-surface-raised')
+  const button = await readBackground(page.getByTestId('button-default'), '--x-surface-raised')
   expect(button.actual).toBe(button.expected)
-  const scope = await readBackground(page.getByTestId('theme-scope'), '--xui-background')
+  const scope = await readBackground(page.getByTestId('theme-scope'), '--x-background')
   expect(scope.actual).toBe(scope.expected)
 })

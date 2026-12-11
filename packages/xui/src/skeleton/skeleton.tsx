@@ -19,7 +19,7 @@ export const Skeleton = forwardRef<HTMLDivElement, SkeletonProps>(function Skele
       ref={ref}
       aria-hidden={ariaHidden ?? true}
       data-shape={shape}
-      className={joinClassNames('xui-skeleton', className)}
+      className={joinClassNames('x-skeleton', className)}
     />
   )
 })

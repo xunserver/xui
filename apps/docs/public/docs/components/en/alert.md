@@ -40,10 +40,10 @@ a11y:
     - Use appropriate live-region semantics for urgent messages; ordinary explanations should not steal focus.
 theming:
   classes:
-    - .xui-alert
-    - .xui-alert-action
-    - .xui-alert-description
-    - .xui-alert-title
+    - .x-alert
+    - .x-alert-action
+    - .x-alert-description
+    - .x-alert-title
   dataAttributes:
     - data-tone
   cssVariables:
@@ -165,10 +165,10 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 
 **Classes**
 
-- `.xui-alert`
-- `.xui-alert-action`
-- `.xui-alert-description`
-- `.xui-alert-title`
+- `.x-alert`
+- `.x-alert-action`
+- `.x-alert-description`
+- `.x-alert-title`
 
 **Data attributes**
 

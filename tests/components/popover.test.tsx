@@ -25,10 +25,10 @@ describe('Popover public parts', () => {
         ),
       ),
     )
-    const trigger = container.querySelector('.xui-popover-trigger')!
+    const trigger = container.querySelector('.x-popover-trigger')!
     expect(trigger.tagName).toBe('BUTTON')
     expect(trigger.getAttribute('type')).toBe('button')
-    expect(container.querySelector('.xui-popover-content')).toBeNull()
+    expect(container.querySelector('.x-popover-content')).toBeNull()
     act(() => root.unmount())
   })
 })

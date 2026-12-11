@@ -69,11 +69,11 @@ export const Switch = forwardRef<HTMLButtonElement, SwitchProps>(function Switch
       checked={checked}
       defaultChecked={defaultChecked}
       onCheckedChange={onCheckedChange}
-      className={joinClassNames('xui-switch', className)}
+      className={joinClassNames('x-switch', className)}
       data-invalid={invalid ? '' : undefined}
       data-disabled={resolvedDisabled ? '' : undefined}
     >
-      <SwitchThumb className="xui-switch-thumb" />
+      <SwitchThumb className="x-switch-thumb" />
     </SwitchRoot>
   )
 })

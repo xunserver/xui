@@ -4,32 +4,32 @@ import { contrastRatio, parseCustomProperties, readCss, resolveToken, themeToken
 const reference = parseCustomProperties(readCss('packages/xui/src/theme/tokens.css'))
 
 const textPairs: Array<[string, string]> = [
-  ['--xui-foreground', '--xui-background'],
-  ['--xui-foreground', '--xui-surface'],
-  ['--xui-foreground', '--xui-surface-raised'],
-  ['--xui-muted-foreground', '--xui-background'],
-  ['--xui-muted-foreground', '--xui-muted'],
-  ['--xui-muted-foreground', '--xui-surface'],
-  ['--xui-primary-foreground', '--xui-primary'],
-  ['--xui-danger', '--xui-background'],
-  ['--xui-danger', '--xui-surface'],
-  ['--xui-success', '--xui-background'],
-  ['--xui-success', '--xui-surface'],
-  ['--xui-warning', '--xui-background'],
-  ['--xui-warning', '--xui-surface'],
-  ['--xui-info', '--xui-background'],
-  ['--xui-info', '--xui-surface'],
+  ['--x-foreground', '--x-background'],
+  ['--x-foreground', '--x-surface'],
+  ['--x-foreground', '--x-surface-raised'],
+  ['--x-muted-foreground', '--x-background'],
+  ['--x-muted-foreground', '--x-muted'],
+  ['--x-muted-foreground', '--x-surface'],
+  ['--x-primary-foreground', '--x-primary'],
+  ['--x-danger', '--x-background'],
+  ['--x-danger', '--x-surface'],
+  ['--x-success', '--x-background'],
+  ['--x-success', '--x-surface'],
+  ['--x-warning', '--x-background'],
+  ['--x-warning', '--x-surface'],
+  ['--x-info', '--x-background'],
+  ['--x-info', '--x-surface'],
 ]
 
 const uiPairs: Array<[string, string]> = [
-  ['--xui-border', '--xui-background'],
-  ['--xui-border', '--xui-surface'],
-  ['--xui-border-strong', '--xui-background'],
-  ['--xui-focus-ring', '--xui-background'],
+  ['--x-border', '--x-background'],
+  ['--x-border', '--x-surface'],
+  ['--x-border-strong', '--x-background'],
+  ['--x-focus-ring', '--x-background'],
 ]
 
 describe.each(['trading-dark', 'trading-light'])('%s palette contrast', (theme) => {
-  const tokens = themeTokens(`packages/xui/src/theme/${theme}.css`, `[data-xui-theme='${theme}']`)
+  const tokens = themeTokens(`packages/xui/src/theme/${theme}.css`, `[data-x-theme='${theme}']`)
   const value = (name: string) => resolveToken(name, tokens, reference)
 
   it.each(textPairs)('%s on %s meets WCAG AA text contrast', (foreground, background) => {

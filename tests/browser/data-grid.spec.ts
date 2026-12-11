@@ -15,15 +15,15 @@ test.describe('Phase 9 DataGrid', () => {
     await expect(grid.locator('[role="grid"]')).toHaveAttribute('aria-colcount', '12')
     expect(
       await grid
-        .locator('.xui-data-grid-header')
+        .locator('.x-data-grid-header')
         .evaluate((element) => getComputedStyle(element).position),
     ).toBe('sticky')
 
-    const mounted = await grid.locator('.xui-data-grid-body [role="row"]').count()
+    const mounted = await grid.locator('.x-data-grid-body [role="row"]').count()
     expect(mounted).toBeGreaterThan(10)
     expect(mounted).toBeLessThan(200)
 
-    await grid.locator('.xui-data-grid-viewport').evaluate((element) => {
+    await grid.locator('.x-data-grid-viewport').evaluate((element) => {
       element.scrollTop = element.scrollHeight
     })
     await page.waitForTimeout(100)
@@ -94,7 +94,7 @@ test.describe('Phase 9 DataGrid', () => {
     ).toBeFocused()
 
     const pageSize = await grid
-      .locator('.xui-data-grid-viewport')
+      .locator('.x-data-grid-viewport')
       .evaluate((element) => Math.max(1, Math.floor(element.clientHeight / 32) - 1))
     const pageRow = `trade-${String(pageSize).padStart(4, '0')}`
     await page.keyboard.press('PageDown')
@@ -164,7 +164,7 @@ test.describe('Phase 9 DataGrid', () => {
 
   test('keeps a cell tab stop after scrolling far down', async ({ page }) => {
     const grid = page.getByTestId('data-grid')
-    await grid.locator('.xui-data-grid-viewport').evaluate((element) => {
+    await grid.locator('.x-data-grid-viewport').evaluate((element) => {
       element.scrollTop = element.scrollHeight
     })
     await page.waitForTimeout(100)
@@ -196,7 +196,7 @@ test.describe('Phase 9 DataGrid', () => {
     const header = grid.locator('[role="columnheader"][data-column-id="price"]')
     await header.scrollIntoViewIfNeeded()
     const initial = await header.boundingBox()
-    const handle = header.locator('.xui-data-grid-resize-handle')
+    const handle = header.locator('.x-data-grid-resize-handle')
     const grip = await handle.boundingBox()
     expect(initial).not.toBeNull()
     expect(grip).not.toBeNull()
@@ -232,7 +232,7 @@ test.describe('Phase 9 DataGrid', () => {
 
     const cell = grid.locator('[data-row-id="trade-0000"][data-column-id="symbol"]')
     const before = await cell.boundingBox()
-    await grid.locator('.xui-data-grid-viewport').evaluate((element) => {
+    await grid.locator('.x-data-grid-viewport').evaluate((element) => {
       element.scrollLeft = 400
     })
     const after = await cell.boundingBox()
@@ -244,7 +244,7 @@ test.describe('Phase 9 DataGrid', () => {
   test('reorders columns by dragging a header', async ({ page }) => {
     const grid = page.getByTestId('data-grid')
     const venueLabel = grid.locator(
-      '[role="columnheader"][data-column-id="venue"] .xui-data-grid-header-label',
+      '[role="columnheader"][data-column-id="venue"] .x-data-grid-header-label',
     )
     const symbol = grid.locator('[role="columnheader"][data-column-id="symbol"]')
 
@@ -280,11 +280,11 @@ test.describe('Phase 9 DataGrid', () => {
     await tick.click()
     await expect.poll(async () => Number(await subscriptionCount.textContent())).toBeGreaterThan(0)
 
-    const mountedRows = await realtime.locator('.xui-data-grid-body [role="row"]').count()
+    const mountedRows = await realtime.locator('.x-data-grid-body [role="row"]').count()
     await expect(subscriptionCount).toHaveText(String(mountedRows * 2))
 
     const firstPrice = realtime
-      .locator('.xui-data-grid-body [role="row"]')
+      .locator('.x-data-grid-body [role="row"]')
       .first()
       .locator('[data-column-id="price"]')
     const before = await firstPrice.textContent()
@@ -332,7 +332,7 @@ test('does not leave a focused ghost after a row is virtualized away', async ({ 
   const cell = grid.locator('[data-row-id="trade-0000"][data-column-id="symbol"]')
   await cell.click()
   await expect(cell).toHaveAttribute('data-focused', '')
-  const viewport = grid.locator('.xui-data-grid-viewport')
+  const viewport = grid.locator('.x-data-grid-viewport')
   await viewport.evaluate((element) => {
     element.scrollTop = element.scrollHeight
   })
@@ -350,7 +350,7 @@ test('keeps one body tab stop and leaves header handles separate in an empty gri
   const grid = page.getByTestId('data-grid')
   await expect(grid.locator('[role="grid"]')).toHaveAttribute('aria-rowcount', '2')
   await expect(grid.locator('[tabindex="0"]')).toHaveCount(1)
-  const viewport = grid.locator('.xui-data-grid-viewport')
+  const viewport = grid.locator('.x-data-grid-viewport')
   await expect(viewport).toHaveAttribute('tabindex', '0')
   await viewport.focus()
   await page.keyboard.press('ArrowUp')
@@ -362,7 +362,7 @@ test('keeps one body tab stop and leaves header handles separate in an empty gri
       () => document.activeElement?.closest('[role="columnheader"]') !== null,
     ),
   ).toBe(true)
-  const headerResize = firstHeader.locator('.xui-data-grid-resize-handle')
+  const headerResize = firstHeader.locator('.x-data-grid-resize-handle')
   await page.keyboard.press('ArrowRight')
   await expect(headerResize).toBeFocused()
   const handleBefore = Number(await headerResize.getAttribute('aria-valuenow'))
@@ -399,7 +399,7 @@ test('keeps one grid tab stop when rows exist and reaches header controls with t
   expect(
     await page.evaluate(() => document.activeElement?.getAttribute('tabindex')),
   ).toBe('-1')
-  const headerResize = headerCell.locator('.xui-data-grid-resize-handle')
+  const headerResize = headerCell.locator('.x-data-grid-resize-handle')
   await page.keyboard.press('ArrowRight')
   await expect(headerResize).toBeFocused()
   const handleBefore = Number(await headerResize.getAttribute('aria-valuenow'))
@@ -408,5 +408,5 @@ test('keeps one grid tab stop when rows exist and reaches header controls with t
     .poll(async () => Number(await headerResize.getAttribute('aria-valuenow')))
     .toBeGreaterThan(handleBefore)
   await page.keyboard.press('ArrowUp')
-  await expect(headerCell.locator('.xui-data-grid-sort')).toBeFocused()
+  await expect(headerCell.locator('.x-data-grid-sort')).toBeFocused()
 })

@@ -86,7 +86,7 @@ export const SelectTrigger = forwardRef<HTMLButtonElement, SelectTriggerProps>(
         type={type}
         aria-invalid={resolvedInvalid}
         aria-describedby={describedBy === '' ? undefined : describedBy}
-        className={joinClassNames('xui-select-trigger', className)}
+        className={joinClassNames('x-select-trigger', className)}
         data-invalid={invalid ? '' : undefined}
       />
     )
@@ -100,7 +100,7 @@ export interface SelectValueProps extends Omit<ComponentPropsWithoutRef<'span'>,
 export const SelectValue = forwardRef<HTMLSpanElement, SelectValueProps>(
   function SelectValue({ className, ...props }, ref) {
     return (
-      <span className={joinClassNames('xui-select-value', className)}>
+      <span className={joinClassNames('x-select-value', className)}>
         <InternalSelectValue {...props} ref={ref} />
       </span>
     )
@@ -136,7 +136,7 @@ export const SelectContent = forwardRef<HTMLDivElement, SelectContentProps>(
         alignOffset={alignmentOffset}
         avoidCollisions={keepInView}
         collisionPadding={viewportPadding}
-        className={joinClassNames('xui-select-content', className)}
+        className={joinClassNames('x-select-content', className)}
       />
     )
   },
@@ -153,7 +153,7 @@ export const SelectItem = forwardRef<HTMLDivElement, SelectItemProps>(
       <InternalSelectItem
         {...props}
         ref={ref}
-        className={joinClassNames('xui-select-item', className)}
+        className={joinClassNames('x-select-item', className)}
       />
     )
   },

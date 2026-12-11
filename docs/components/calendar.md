@@ -48,9 +48,9 @@ a11y:
     - 网格使用 role=grid、gridcell、aria-selected、aria-current="date" 和 aria-disabled。
 theming:
   classes:
-    - .xui-calendar
-    - .xui-calendar-grid
-    - .xui-calendar-day
+    - .x-calendar
+    - .x-calendar-grid
+    - .x-calendar-day
   dataAttributes:
     - data-selected
     - data-today

@@ -21,7 +21,7 @@ export const Progress = forwardRef<HTMLProgressElement, ProgressProps>(function 
       max={max}
       aria-label={ariaLabel ?? label}
       data-state={value === undefined ? 'indeterminate' : 'determinate'}
-      className={joinClassNames('xui-progress', className)}
+      className={joinClassNames('x-progress', className)}
     />
   )
 })

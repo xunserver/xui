@@ -31,9 +31,9 @@ a11y:
     - 面板页眉应使用合适的标题层级；滚动区域要能被键盘访问。
 theming:
   classes:
-    - .xui-panel
-    - .xui-panel-body
-    - .xui-panel-header
+    - .x-panel
+    - .x-panel-body
+    - .x-panel-header
   dataAttributes: []
   cssVariables:
     - --panel-bg
@@ -143,9 +143,9 @@ import { Panel } from '@xunserver/xui'
 
 **类名**
 
-- `.xui-panel`
-- `.xui-panel-body`
-- `.xui-panel-header`
+- `.x-panel`
+- `.x-panel-body`
+- `.x-panel-header`
 
 **数据属性**
 

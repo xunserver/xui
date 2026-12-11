@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceHash": "sha256:2cb5509a66eb24c1676d706e1ee626f0e6e72b84c3b41f93706a68bd5a3161eb",
+  "sourceHash": "sha256:e054ba4ee03b811b50893dd456ddc3589f2b859fac204be2afe8c5e81d217f68",
   "generatedBy": "scripts/docs/build.mjs",
   "releaseStage": "pre-1.0",
   "defaultLocale": "zh-CN",
@@ -79,14 +79,14 @@
   ],
   "tokens": [
     {
-      "name": "--xui-ask",
+      "name": "--x-ask",
       "values": {
         "trading-dark": "#f87171",
         "trading-light": "#b91c1c"
       }
     },
     {
-      "name": "--xui-background",
+      "name": "--x-background",
       "values": {
         "trading-dark": "#0b0f14",
         "trading-light": "#f7f9fb",
@@ -94,14 +94,14 @@
       }
     },
     {
-      "name": "--xui-bid",
+      "name": "--x-bid",
       "values": {
         "trading-dark": "#60a5fa",
         "trading-light": "#1d4ed8"
       }
     },
     {
-      "name": "--xui-border",
+      "name": "--x-border",
       "values": {
         "trading-dark": "#556a7f",
         "trading-light": "#7b8a99",
@@ -109,7 +109,7 @@
       }
     },
     {
-      "name": "--xui-border-strong",
+      "name": "--x-border-strong",
       "values": {
         "trading-dark": "#7b8a99",
         "trading-light": "#657482",
@@ -117,14 +117,14 @@
       }
     },
     {
-      "name": "--xui-buy",
+      "name": "--x-buy",
       "values": {
         "trading-dark": "#60a5fa",
         "trading-light": "#1d4ed8"
       }
     },
     {
-      "name": "--xui-danger",
+      "name": "--x-danger",
       "values": {
         "trading-dark": "#f87171",
         "trading-light": "#b91c1c",
@@ -132,7 +132,7 @@
       }
     },
     {
-      "name": "--xui-focus-ring",
+      "name": "--x-focus-ring",
       "values": {
         "trading-dark": "#60a5fa",
         "trading-light": "#2563eb",
@@ -140,7 +140,7 @@
       }
     },
     {
-      "name": "--xui-foreground",
+      "name": "--x-foreground",
       "values": {
         "trading-dark": "#eef2f6",
         "trading-light": "#0b0f14",
@@ -148,7 +148,7 @@
       }
     },
     {
-      "name": "--xui-info",
+      "name": "--x-info",
       "values": {
         "trading-dark": "#60a5fa",
         "trading-light": "#1d4ed8",
@@ -156,28 +156,28 @@
       }
     },
     {
-      "name": "--xui-loss",
+      "name": "--x-loss",
       "values": {
         "trading-dark": "#f87171",
         "trading-light": "#b91c1c"
       }
     },
     {
-      "name": "--xui-market-down",
+      "name": "--x-market-down",
       "values": {
         "trading-dark": "#f87171",
         "trading-light": "#b91c1c"
       }
     },
     {
-      "name": "--xui-market-up",
+      "name": "--x-market-up",
       "values": {
         "trading-dark": "#4ade80",
         "trading-light": "#15803d"
       }
     },
     {
-      "name": "--xui-muted",
+      "name": "--x-muted",
       "values": {
         "trading-dark": "#263341",
         "trading-light": "#eef2f6",
@@ -185,7 +185,7 @@
       }
     },
     {
-      "name": "--xui-muted-foreground",
+      "name": "--x-muted-foreground",
       "values": {
         "trading-dark": "#9aa7b4",
         "trading-light": "#5b6775",
@@ -193,7 +193,7 @@
       }
     },
     {
-      "name": "--xui-primary",
+      "name": "--x-primary",
       "values": {
         "trading-dark": "#2563eb",
         "trading-light": "#1d4ed8",
@@ -201,7 +201,7 @@
       }
     },
     {
-      "name": "--xui-primary-foreground",
+      "name": "--x-primary-foreground",
       "values": {
         "trading-dark": "#ffffff",
         "trading-light": "#ffffff",
@@ -209,14 +209,14 @@
       }
     },
     {
-      "name": "--xui-profit",
+      "name": "--x-profit",
       "values": {
         "trading-dark": "#4ade80",
         "trading-light": "#15803d"
       }
     },
     {
-      "name": "--xui-radius-control",
+      "name": "--x-radius-control",
       "values": {
         "trading-dark": "0.375rem",
         "trading-light": "0.375rem",
@@ -224,7 +224,7 @@
       }
     },
     {
-      "name": "--xui-radius-overlay",
+      "name": "--x-radius-overlay",
       "values": {
         "trading-dark": "0.75rem",
         "trading-light": "0.75rem",
@@ -232,7 +232,7 @@
       }
     },
     {
-      "name": "--xui-radius-surface",
+      "name": "--x-radius-surface",
       "values": {
         "trading-dark": "0.5rem",
         "trading-light": "0.5rem",
@@ -240,14 +240,14 @@
       }
     },
     {
-      "name": "--xui-sell",
+      "name": "--x-sell",
       "values": {
         "trading-dark": "#f87171",
         "trading-light": "#b91c1c"
       }
     },
     {
-      "name": "--xui-shadow-floating",
+      "name": "--x-shadow-floating",
       "values": {
         "trading-dark": "0 8px 24px rgb(0 0 0 / 0.45)",
         "trading-light": "0 8px 24px rgb(15 23 32 / 0.12)",
@@ -255,7 +255,7 @@
       }
     },
     {
-      "name": "--xui-shadow-modal",
+      "name": "--x-shadow-modal",
       "values": {
         "trading-dark": "0 24px 64px rgb(0 0 0 / 0.6)",
         "trading-light": "0 24px 64px rgb(15 23 32 / 0.2)",
@@ -263,7 +263,7 @@
       }
     },
     {
-      "name": "--xui-success",
+      "name": "--x-success",
       "values": {
         "trading-dark": "#4ade80",
         "trading-light": "#15803d",
@@ -271,7 +271,7 @@
       }
     },
     {
-      "name": "--xui-surface",
+      "name": "--x-surface",
       "values": {
         "trading-dark": "#111820",
         "trading-light": "#ffffff",
@@ -279,7 +279,7 @@
       }
     },
     {
-      "name": "--xui-surface-raised",
+      "name": "--x-surface-raised",
       "values": {
         "trading-dark": "#18212b",
         "trading-light": "#ffffff",
@@ -287,7 +287,7 @@
       }
     },
     {
-      "name": "--xui-surface-sunken",
+      "name": "--x-surface-sunken",
       "values": {
         "trading-dark": "#070a0e",
         "trading-light": "#eef2f6",
@@ -295,7 +295,7 @@
       }
     },
     {
-      "name": "--xui-warning",
+      "name": "--x-warning",
       "values": {
         "trading-dark": "#fbbf24",
         "trading-light": "#a16207",
@@ -511,7 +511,7 @@
         "lg"
       ],
       "classes": [
-        ".xui-button"
+        ".x-button"
       ],
       "dataAttributes": [
         "data-disabled",
@@ -696,7 +696,7 @@
       "variants": [],
       "sizes": [],
       "classes": [
-        ".xui-button-group"
+        ".x-button-group"
       ],
       "dataAttributes": [
         "data-orientation"
@@ -954,7 +954,7 @@
         "lg"
       ],
       "classes": [
-        ".xui-icon-button"
+        ".x-icon-button"
       ],
       "dataAttributes": [
         "data-disabled",
@@ -1212,7 +1212,7 @@
         "lg"
       ],
       "classes": [
-        ".xui-toggle"
+        ".x-toggle"
       ],
       "dataAttributes": [
         "data-size",
@@ -1595,8 +1595,8 @@
         "lg"
       ],
       "classes": [
-        ".xui-toggle-group",
-        ".xui-toggle-group-item"
+        ".x-toggle-group",
+        ".x-toggle-group-item"
       ],
       "dataAttributes": [
         "data-orientation",
@@ -1716,70 +1716,70 @@
           "props": [
             {
               "name": "value",
-              "type": "XuiDate | null",
+              "type": "XDate | null",
               "optional": true,
               "description": "Current value.",
               "descriptionZh": "受控的选中日期，使用 YYYY-MM-DD 民用日期字符串。"
             },
             {
               "name": "defaultValue",
-              "type": "XuiDate | null",
+              "type": "XDate | null",
               "optional": true,
               "description": "Initial value for uncontrolled usage.",
               "descriptionZh": "非受控用法下的初始选中日期。"
             },
             {
               "name": "onValueChange",
-              "type": "((value: XuiDate | null) => void)",
+              "type": "((value: XDate | null) => void)",
               "optional": true,
               "description": "Called with the next selected value.",
               "descriptionZh": "选中值变化时返回下一个值。"
             },
             {
               "name": "month",
-              "type": "XuiDate",
+              "type": "XDate",
               "optional": true,
               "description": "Controlled visible month.",
               "descriptionZh": "受控的显示月份。"
             },
             {
               "name": "defaultMonth",
-              "type": "XuiDate",
+              "type": "XDate",
               "optional": true,
               "description": "Initial visible month for uncontrolled usage.",
               "descriptionZh": "非受控用法下初始显示的月份。"
             },
             {
               "name": "onMonthChange",
-              "type": "((month: XuiDate) => void)",
+              "type": "((month: XDate) => void)",
               "optional": true,
               "description": "Called with the next visible month.",
               "descriptionZh": "显示月份变化时返回下一个月。"
             },
             {
               "name": "min",
-              "type": "XuiDate",
+              "type": "XDate",
               "optional": true,
               "description": "Minimum selectable value.",
               "descriptionZh": "可选的最早日期。"
             },
             {
               "name": "max",
-              "type": "XuiDate",
+              "type": "XDate",
               "optional": true,
               "description": "Maximum selectable value.",
               "descriptionZh": "可选的最晚日期。"
             },
             {
               "name": "isDateDisabled",
-              "type": "((date: XuiDate) => boolean)",
+              "type": "((date: XDate) => boolean)",
               "optional": true,
               "description": "Returns whether a date cannot be selected.",
               "descriptionZh": "返回某个日期是否不可选择。"
             },
             {
               "name": "today",
-              "type": "XuiDate",
+              "type": "XDate",
               "optional": true,
               "description": "Date treated as today by the calendar.",
               "descriptionZh": "日历视为“今天”的日期，用于 aria-current 和默认焦点。"
@@ -1875,70 +1875,70 @@
       "props": [
         {
           "name": "value",
-          "type": "XuiDate | null",
+          "type": "XDate | null",
           "optional": true,
           "description": "Current value.",
           "descriptionZh": "受控的选中日期，使用 YYYY-MM-DD 民用日期字符串。"
         },
         {
           "name": "defaultValue",
-          "type": "XuiDate | null",
+          "type": "XDate | null",
           "optional": true,
           "description": "Initial value for uncontrolled usage.",
           "descriptionZh": "非受控用法下的初始选中日期。"
         },
         {
           "name": "onValueChange",
-          "type": "((value: XuiDate | null) => void)",
+          "type": "((value: XDate | null) => void)",
           "optional": true,
           "description": "Called with the next selected value.",
           "descriptionZh": "选中值变化时返回下一个值。"
         },
         {
           "name": "month",
-          "type": "XuiDate",
+          "type": "XDate",
           "optional": true,
           "description": "Controlled visible month.",
           "descriptionZh": "受控的显示月份。"
         },
         {
           "name": "defaultMonth",
-          "type": "XuiDate",
+          "type": "XDate",
           "optional": true,
           "description": "Initial visible month for uncontrolled usage.",
           "descriptionZh": "非受控用法下初始显示的月份。"
         },
         {
           "name": "onMonthChange",
-          "type": "((month: XuiDate) => void)",
+          "type": "((month: XDate) => void)",
           "optional": true,
           "description": "Called with the next visible month.",
           "descriptionZh": "显示月份变化时返回下一个月。"
         },
         {
           "name": "min",
-          "type": "XuiDate",
+          "type": "XDate",
           "optional": true,
           "description": "Minimum selectable value.",
           "descriptionZh": "可选的最早日期。"
         },
         {
           "name": "max",
-          "type": "XuiDate",
+          "type": "XDate",
           "optional": true,
           "description": "Maximum selectable value.",
           "descriptionZh": "可选的最晚日期。"
         },
         {
           "name": "isDateDisabled",
-          "type": "((date: XuiDate) => boolean)",
+          "type": "((date: XDate) => boolean)",
           "optional": true,
           "description": "Returns whether a date cannot be selected.",
           "descriptionZh": "返回某个日期是否不可选择。"
         },
         {
           "name": "today",
-          "type": "XuiDate",
+          "type": "XDate",
           "optional": true,
           "description": "Date treated as today by the calendar.",
           "descriptionZh": "日历视为“今天”的日期，用于 aria-current 和默认焦点。"
@@ -1982,15 +1982,15 @@
       "typeShapes": [
         {
           "name": "CalendarRootProps",
-          "declaration": "export interface CalendarRootProps {\n    value?: XuiDate | null | undefined;\n    defaultValue?: XuiDate | null | undefined;\n    onValueChange?: ((value: XuiDate | null) => void) | undefined;\n    month?: XuiDate | undefined;\n    defaultMonth?: XuiDate | undefined;\n    onMonthChange?: ((month: XuiDate) => void) | undefined;\n    min?: XuiDate | undefined;\n    max?: XuiDate | undefined;\n    isDateDisabled?: ((date: XuiDate) => boolean) | undefined;\n    today?: XuiDate | undefined;\n    disabled?: boolean | undefined;\n    readOnly?: boolean | undefined;\n    children?: ReactNode;\n}",
+          "declaration": "export interface CalendarRootProps {\n    value?: XDate | null | undefined;\n    defaultValue?: XDate | null | undefined;\n    onValueChange?: ((value: XDate | null) => void) | undefined;\n    month?: XDate | undefined;\n    defaultMonth?: XDate | undefined;\n    onMonthChange?: ((month: XDate) => void) | undefined;\n    min?: XDate | undefined;\n    max?: XDate | undefined;\n    isDateDisabled?: ((date: XDate) => boolean) | undefined;\n    today?: XDate | undefined;\n    disabled?: boolean | undefined;\n    readOnly?: boolean | undefined;\n    children?: ReactNode;\n}",
           "fields": [
             {
               "kind": "property",
               "name": "value",
-              "signature": "value: XuiDate | null | undefined",
+              "signature": "value: XDate | null | undefined",
               "parameters": [],
-              "returnType": "XuiDate | null | undefined",
-              "type": "XuiDate | null | undefined",
+              "returnType": "XDate | null | undefined",
+              "type": "XDate | null | undefined",
               "required": false,
               "default": null,
               "description": ""
@@ -1998,10 +1998,10 @@
             {
               "kind": "property",
               "name": "defaultValue",
-              "signature": "defaultValue: XuiDate | null | undefined",
+              "signature": "defaultValue: XDate | null | undefined",
               "parameters": [],
-              "returnType": "XuiDate | null | undefined",
-              "type": "XuiDate | null | undefined",
+              "returnType": "XDate | null | undefined",
+              "type": "XDate | null | undefined",
               "required": false,
               "default": null,
               "description": ""
@@ -2009,10 +2009,10 @@
             {
               "kind": "property",
               "name": "onValueChange",
-              "signature": "onValueChange: ((value: XuiDate | null) => void) | undefined",
+              "signature": "onValueChange: ((value: XDate | null) => void) | undefined",
               "parameters": [],
-              "returnType": "((value: XuiDate | null) => void) | undefined",
-              "type": "((value: XuiDate | null) => void) | undefined",
+              "returnType": "((value: XDate | null) => void) | undefined",
+              "type": "((value: XDate | null) => void) | undefined",
               "required": false,
               "default": null,
               "description": ""
@@ -2020,10 +2020,10 @@
             {
               "kind": "property",
               "name": "month",
-              "signature": "month: XuiDate | undefined",
+              "signature": "month: XDate | undefined",
               "parameters": [],
-              "returnType": "XuiDate | undefined",
-              "type": "XuiDate | undefined",
+              "returnType": "XDate | undefined",
+              "type": "XDate | undefined",
               "required": false,
               "default": null,
               "description": ""
@@ -2031,10 +2031,10 @@
             {
               "kind": "property",
               "name": "defaultMonth",
-              "signature": "defaultMonth: XuiDate | undefined",
+              "signature": "defaultMonth: XDate | undefined",
               "parameters": [],
-              "returnType": "XuiDate | undefined",
-              "type": "XuiDate | undefined",
+              "returnType": "XDate | undefined",
+              "type": "XDate | undefined",
               "required": false,
               "default": null,
               "description": ""
@@ -2042,10 +2042,10 @@
             {
               "kind": "property",
               "name": "onMonthChange",
-              "signature": "onMonthChange: ((month: XuiDate) => void) | undefined",
+              "signature": "onMonthChange: ((month: XDate) => void) | undefined",
               "parameters": [],
-              "returnType": "((month: XuiDate) => void) | undefined",
-              "type": "((month: XuiDate) => void) | undefined",
+              "returnType": "((month: XDate) => void) | undefined",
+              "type": "((month: XDate) => void) | undefined",
               "required": false,
               "default": null,
               "description": ""
@@ -2053,10 +2053,10 @@
             {
               "kind": "property",
               "name": "min",
-              "signature": "min: XuiDate | undefined",
+              "signature": "min: XDate | undefined",
               "parameters": [],
-              "returnType": "XuiDate | undefined",
-              "type": "XuiDate | undefined",
+              "returnType": "XDate | undefined",
+              "type": "XDate | undefined",
               "required": false,
               "default": null,
               "description": ""
@@ -2064,10 +2064,10 @@
             {
               "kind": "property",
               "name": "max",
-              "signature": "max: XuiDate | undefined",
+              "signature": "max: XDate | undefined",
               "parameters": [],
-              "returnType": "XuiDate | undefined",
-              "type": "XuiDate | undefined",
+              "returnType": "XDate | undefined",
+              "type": "XDate | undefined",
               "required": false,
               "default": null,
               "description": ""
@@ -2075,10 +2075,10 @@
             {
               "kind": "property",
               "name": "isDateDisabled",
-              "signature": "isDateDisabled: ((date: XuiDate) => boolean) | undefined",
+              "signature": "isDateDisabled: ((date: XDate) => boolean) | undefined",
               "parameters": [],
-              "returnType": "((date: XuiDate) => boolean) | undefined",
-              "type": "((date: XuiDate) => boolean) | undefined",
+              "returnType": "((date: XDate) => boolean) | undefined",
+              "type": "((date: XDate) => boolean) | undefined",
               "required": false,
               "default": null,
               "description": ""
@@ -2086,10 +2086,10 @@
             {
               "kind": "property",
               "name": "today",
-              "signature": "today: XuiDate | undefined",
+              "signature": "today: XDate | undefined",
               "parameters": [],
-              "returnType": "XuiDate | undefined",
-              "type": "XuiDate | undefined",
+              "returnType": "XDate | undefined",
+              "type": "XDate | undefined",
               "required": false,
               "default": null,
               "description": ""
@@ -2133,9 +2133,9 @@
       "variants": [],
       "sizes": [],
       "classes": [
-        ".xui-calendar",
-        ".xui-calendar-day",
-        ".xui-calendar-grid"
+        ".x-calendar",
+        ".x-calendar-day",
+        ".x-calendar-grid"
       ],
       "dataAttributes": [
         "data-disabled",
@@ -2406,8 +2406,8 @@
       "variants": [],
       "sizes": [],
       "classes": [
-        ".xui-checkbox",
-        ".xui-checkbox-indicator"
+        ".x-checkbox",
+        ".x-checkbox-indicator"
       ],
       "dataAttributes": [
         "data-disabled",
@@ -2901,9 +2901,9 @@
       "variants": [],
       "sizes": [],
       "classes": [
-        ".xui-combobox-content",
-        ".xui-combobox-input",
-        ".xui-combobox-item"
+        ".x-combobox-content",
+        ".x-combobox-input",
+        ".x-combobox-item"
       ],
       "dataAttributes": [
         "data-disabled",
@@ -3030,21 +3030,21 @@
           "props": [
             {
               "name": "value",
-              "type": "XuiDate | null",
+              "type": "XDate | null",
               "optional": true,
               "description": "Current value.",
               "descriptionZh": "受控日期，使用民用 YYYY-MM-DD 字符串；null 表示无值。"
             },
             {
               "name": "defaultValue",
-              "type": "XuiDate | null",
+              "type": "XDate | null",
               "optional": true,
               "description": "Initial value for uncontrolled usage.",
               "descriptionZh": "非受控用法下的初始日期。"
             },
             {
               "name": "onValueChange",
-              "type": "((value: XuiDate | null) => void)",
+              "type": "((value: XDate | null) => void)",
               "optional": true,
               "description": "Called with the next selected value.",
               "descriptionZh": "提交有效日期时返回下一个 YYYY-MM-DD 值，清空时返回 null。"
@@ -3072,28 +3072,28 @@
             },
             {
               "name": "min",
-              "type": "XuiDate",
+              "type": "XDate",
               "optional": true,
               "description": "Minimum selectable value.",
               "descriptionZh": "可选择的最早日期，包含边界。"
             },
             {
               "name": "max",
-              "type": "XuiDate",
+              "type": "XDate",
               "optional": true,
               "description": "Maximum selectable value.",
               "descriptionZh": "可选择的最晚日期，包含边界。"
             },
             {
               "name": "isDateDisabled",
-              "type": "((date: XuiDate) => boolean)",
+              "type": "((date: XDate) => boolean)",
               "optional": true,
               "description": "Returns whether a date cannot be selected.",
               "descriptionZh": "返回某个日期是否不可选择。"
             },
             {
               "name": "today",
-              "type": "XuiDate",
+              "type": "XDate",
               "optional": true,
               "description": "Date treated as today by the calendar.",
               "descriptionZh": "固定“今天”的民用日期，用于确定性渲染。"
@@ -3327,21 +3327,21 @@
       "props": [
         {
           "name": "value",
-          "type": "XuiDate | null",
+          "type": "XDate | null",
           "optional": true,
           "description": "Current value.",
           "descriptionZh": "受控日期，使用民用 YYYY-MM-DD 字符串；null 表示无值。"
         },
         {
           "name": "defaultValue",
-          "type": "XuiDate | null",
+          "type": "XDate | null",
           "optional": true,
           "description": "Initial value for uncontrolled usage.",
           "descriptionZh": "非受控用法下的初始日期。"
         },
         {
           "name": "onValueChange",
-          "type": "((value: XuiDate | null) => void)",
+          "type": "((value: XDate | null) => void)",
           "optional": true,
           "description": "Called with the next selected value.",
           "descriptionZh": "提交有效日期时返回下一个 YYYY-MM-DD 值，清空时返回 null。"
@@ -3369,28 +3369,28 @@
         },
         {
           "name": "min",
-          "type": "XuiDate",
+          "type": "XDate",
           "optional": true,
           "description": "Minimum selectable value.",
           "descriptionZh": "可选择的最早日期，包含边界。"
         },
         {
           "name": "max",
-          "type": "XuiDate",
+          "type": "XDate",
           "optional": true,
           "description": "Maximum selectable value.",
           "descriptionZh": "可选择的最晚日期，包含边界。"
         },
         {
           "name": "isDateDisabled",
-          "type": "((date: XuiDate) => boolean)",
+          "type": "((date: XDate) => boolean)",
           "optional": true,
           "description": "Returns whether a date cannot be selected.",
           "descriptionZh": "返回某个日期是否不可选择。"
         },
         {
           "name": "today",
-          "type": "XuiDate",
+          "type": "XDate",
           "optional": true,
           "description": "Date treated as today by the calendar.",
           "descriptionZh": "固定“今天”的民用日期，用于确定性渲染。"
@@ -3511,15 +3511,15 @@
       "typeShapes": [
         {
           "name": "DatePickerRootProps",
-          "declaration": "export interface DatePickerRootProps {\n    value?: XuiDate | null | undefined;\n    defaultValue?: XuiDate | null | undefined;\n    onValueChange?: ((value: XuiDate | null) => void) | undefined;\n    open?: boolean | undefined;\n    defaultOpen?: boolean | undefined;\n    onOpenChange?: ((open: boolean) => void) | undefined;\n    min?: XuiDate | undefined;\n    max?: XuiDate | undefined;\n    isDateDisabled?: ((date: XuiDate) => boolean) | undefined;\n    today?: XuiDate | undefined;\n    name?: string | undefined;\n    form?: string | undefined;\n    disabled?: boolean | undefined;\n    readOnly?: boolean | undefined;\n    required?: boolean | undefined;\n    invalid?: boolean | undefined;\n    onInvalidChange?: ((invalid: boolean) => void) | undefined;\n    children?: ReactNode;\n}",
+          "declaration": "export interface DatePickerRootProps {\n    value?: XDate | null | undefined;\n    defaultValue?: XDate | null | undefined;\n    onValueChange?: ((value: XDate | null) => void) | undefined;\n    open?: boolean | undefined;\n    defaultOpen?: boolean | undefined;\n    onOpenChange?: ((open: boolean) => void) | undefined;\n    min?: XDate | undefined;\n    max?: XDate | undefined;\n    isDateDisabled?: ((date: XDate) => boolean) | undefined;\n    today?: XDate | undefined;\n    name?: string | undefined;\n    form?: string | undefined;\n    disabled?: boolean | undefined;\n    readOnly?: boolean | undefined;\n    required?: boolean | undefined;\n    invalid?: boolean | undefined;\n    onInvalidChange?: ((invalid: boolean) => void) | undefined;\n    children?: ReactNode;\n}",
           "fields": [
             {
               "kind": "property",
               "name": "value",
-              "signature": "value: XuiDate | null | undefined",
+              "signature": "value: XDate | null | undefined",
               "parameters": [],
-              "returnType": "XuiDate | null | undefined",
-              "type": "XuiDate | null | undefined",
+              "returnType": "XDate | null | undefined",
+              "type": "XDate | null | undefined",
               "required": false,
               "default": null,
               "description": ""
@@ -3527,10 +3527,10 @@
             {
               "kind": "property",
               "name": "defaultValue",
-              "signature": "defaultValue: XuiDate | null | undefined",
+              "signature": "defaultValue: XDate | null | undefined",
               "parameters": [],
-              "returnType": "XuiDate | null | undefined",
-              "type": "XuiDate | null | undefined",
+              "returnType": "XDate | null | undefined",
+              "type": "XDate | null | undefined",
               "required": false,
               "default": null,
               "description": ""
@@ -3538,10 +3538,10 @@
             {
               "kind": "property",
               "name": "onValueChange",
-              "signature": "onValueChange: ((value: XuiDate | null) => void) | undefined",
+              "signature": "onValueChange: ((value: XDate | null) => void) | undefined",
               "parameters": [],
-              "returnType": "((value: XuiDate | null) => void) | undefined",
-              "type": "((value: XuiDate | null) => void) | undefined",
+              "returnType": "((value: XDate | null) => void) | undefined",
+              "type": "((value: XDate | null) => void) | undefined",
               "required": false,
               "default": null,
               "description": ""
@@ -3582,10 +3582,10 @@
             {
               "kind": "property",
               "name": "min",
-              "signature": "min: XuiDate | undefined",
+              "signature": "min: XDate | undefined",
               "parameters": [],
-              "returnType": "XuiDate | undefined",
-              "type": "XuiDate | undefined",
+              "returnType": "XDate | undefined",
+              "type": "XDate | undefined",
               "required": false,
               "default": null,
               "description": ""
@@ -3593,10 +3593,10 @@
             {
               "kind": "property",
               "name": "max",
-              "signature": "max: XuiDate | undefined",
+              "signature": "max: XDate | undefined",
               "parameters": [],
-              "returnType": "XuiDate | undefined",
-              "type": "XuiDate | undefined",
+              "returnType": "XDate | undefined",
+              "type": "XDate | undefined",
               "required": false,
               "default": null,
               "description": ""
@@ -3604,10 +3604,10 @@
             {
               "kind": "property",
               "name": "isDateDisabled",
-              "signature": "isDateDisabled: ((date: XuiDate) => boolean) | undefined",
+              "signature": "isDateDisabled: ((date: XDate) => boolean) | undefined",
               "parameters": [],
-              "returnType": "((date: XuiDate) => boolean) | undefined",
-              "type": "((date: XuiDate) => boolean) | undefined",
+              "returnType": "((date: XDate) => boolean) | undefined",
+              "type": "((date: XDate) => boolean) | undefined",
               "required": false,
               "default": null,
               "description": ""
@@ -3615,10 +3615,10 @@
             {
               "kind": "property",
               "name": "today",
-              "signature": "today: XuiDate | undefined",
+              "signature": "today: XDate | undefined",
               "parameters": [],
-              "returnType": "XuiDate | undefined",
-              "type": "XuiDate | undefined",
+              "returnType": "XDate | undefined",
+              "type": "XDate | undefined",
               "required": false,
               "default": null,
               "description": ""
@@ -3717,9 +3717,9 @@
       "variants": [],
       "sizes": [],
       "classes": [
-        ".xui-date-picker",
-        ".xui-date-picker-field",
-        ".xui-date-picker-segment"
+        ".x-date-picker",
+        ".x-date-picker-field",
+        ".x-date-picker-segment"
       ],
       "dataAttributes": [
         "data-disabled",
@@ -3793,7 +3793,7 @@
           "descriptionZh": "使用 Field 提供标签与说明，并通过受控值同步当前日期。",
           "path": "docs/components/examples/date-picker/basic.tsx",
           "publishedPath": "docs/examples/date-picker/basic.tsx",
-          "source": "import { useState } from 'react'\nimport { DatePicker, Field, type XuiDate } from '@xunserver/xui'\n\nexport default function DatePickerBasic() {\n  const [value, setValue] = useState<XuiDate | null>('2026-03-05')\n  return (\n    <div data-testid=\"example-date-picker-basic\">\n      <Field.Root>\n        <Field.Label>Due date</Field.Label>\n        <DatePicker.Root value={value} onValueChange={setValue} today=\"2026-03-05\">\n          <DatePicker.Input />\n          <DatePicker.Trigger />\n          <DatePicker.Content />\n          <DatePicker.Clear />\n        </DatePicker.Root>\n        <Field.Description>Uses Field for the label and help text wiring.</Field.Description>\n      </Field.Root>\n      <output data-testid=\"example-date-picker-value\">{value ?? ''}</output>\n    </div>\n  )\n}\n"
+          "source": "import { useState } from 'react'\nimport { DatePicker, Field, type XDate } from '@xunserver/xui'\n\nexport default function DatePickerBasic() {\n  const [value, setValue] = useState<XDate | null>('2026-03-05')\n  return (\n    <div data-testid=\"example-date-picker-basic\">\n      <Field.Root>\n        <Field.Label>Due date</Field.Label>\n        <DatePicker.Root value={value} onValueChange={setValue} today=\"2026-03-05\">\n          <DatePicker.Input />\n          <DatePicker.Trigger />\n          <DatePicker.Content />\n          <DatePicker.Clear />\n        </DatePicker.Root>\n        <Field.Description>Uses Field for the label and help text wiring.</Field.Description>\n      </Field.Root>\n      <output data-testid=\"example-date-picker-value\">{value ?? ''}</output>\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -4103,10 +4103,10 @@
       "variants": [],
       "sizes": [],
       "classes": [
-        ".xui-field",
-        ".xui-field-description",
-        ".xui-field-error",
-        ".xui-field-label"
+        ".x-field",
+        ".x-field-description",
+        ".x-field-error",
+        ".x-field-label"
       ],
       "dataAttributes": [
         "data-disabled",
@@ -4149,7 +4149,7 @@
           "descriptionZh": "用 invalid 与 Field.Error 展示错误，并在 noValidate 表单中提交。",
           "path": "docs/components/examples/field/validation.tsx",
           "publishedPath": "docs/examples/field/validation.tsx",
-          "source": "import { useState, type FormEvent } from 'react'\nimport { Button, Field, Input } from '@xunserver/xui'\n\nexport default function FieldValidation() {\n  const [email, setEmail] = useState('not-an-email')\n  const [invalid, setInvalid] = useState(false)\n  const [submitted, setSubmitted] = useState(false)\n\n  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {\n    event.preventDefault()\n    const valid = /^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(email)\n    setInvalid(!valid)\n    setSubmitted(valid)\n  }\n\n  return (\n    <div data-testid=\"example-field-validation\">\n      <form noValidate onSubmit={handleSubmit} style={{ display: 'grid', gap: 'var(--xui-space-3)', justifyItems: 'start' }}>\n        <Field.Root invalid={invalid} hasError>\n          <Field.Label>Email</Field.Label>\n          <Input\n            type=\"email\"\n            name=\"email\"\n            value={email}\n            onChange={(event) => setEmail(event.target.value)}\n            required\n          />\n          <Field.Description>Used for confirmations.</Field.Description>\n          <Field.Error>Enter a valid email address.</Field.Error>\n        </Field.Root>\n        <Button type=\"submit\" variant=\"primary\">Save</Button>\n        {submitted ? <p role=\"status\">Saved.</p> : null}\n      </form>\n    </div>\n  )\n}\n"
+          "source": "import { useState, type FormEvent } from 'react'\nimport { Button, Field, Input } from '@xunserver/xui'\n\nexport default function FieldValidation() {\n  const [email, setEmail] = useState('not-an-email')\n  const [invalid, setInvalid] = useState(false)\n  const [submitted, setSubmitted] = useState(false)\n\n  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {\n    event.preventDefault()\n    const valid = /^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(email)\n    setInvalid(!valid)\n    setSubmitted(valid)\n  }\n\n  return (\n    <div data-testid=\"example-field-validation\">\n      <form noValidate onSubmit={handleSubmit} style={{ display: 'grid', gap: 'var(--x-space-3)', justifyItems: 'start' }}>\n        <Field.Root invalid={invalid} hasError>\n          <Field.Label>Email</Field.Label>\n          <Input\n            type=\"email\"\n            name=\"email\"\n            value={email}\n            onChange={(event) => setEmail(event.target.value)}\n            required\n          />\n          <Field.Description>Used for confirmations.</Field.Description>\n          <Field.Error>Enter a valid email address.</Field.Error>\n        </Field.Root>\n        <Button type=\"submit\" variant=\"primary\">Save</Button>\n        {submitted ? <p role=\"status\">Saved.</p> : null}\n      </form>\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -4321,7 +4321,7 @@
       "variants": [],
       "sizes": [],
       "classes": [
-        ".xui-input"
+        ".x-input"
       ],
       "dataAttributes": [
         "data-disabled",
@@ -4601,11 +4601,11 @@
       "variants": [],
       "sizes": [],
       "classes": [
-        ".xui-input-group",
-        ".xui-input-group-action",
-        ".xui-input-group-addon",
-        ".xui-input-group-prefix",
-        ".xui-input-group-suffix"
+        ".x-input-group",
+        ".x-input-group-action",
+        ".x-input-group-addon",
+        ".x-input-group-prefix",
+        ".x-input-group-suffix"
       ],
       "dataAttributes": [],
       "cssVariables": [
@@ -4757,7 +4757,7 @@
       "variants": [],
       "sizes": [],
       "classes": [
-        ".xui-native-select"
+        ".x-native-select"
       ],
       "dataAttributes": [
         "data-disabled",
@@ -4974,7 +4974,7 @@
       "variants": [],
       "sizes": [],
       "classes": [
-        ".xui-number-field"
+        ".x-number-field"
       ],
       "dataAttributes": [
         "data-disabled",
@@ -5292,11 +5292,11 @@
       "variants": [],
       "sizes": [],
       "classes": [
-        ".xui-radio",
-        ".xui-radio-field",
-        ".xui-radio-group",
-        ".xui-radio-indicator",
-        ".xui-radio-label"
+        ".x-radio",
+        ".x-radio-field",
+        ".x-radio-group",
+        ".x-radio-indicator",
+        ".x-radio-label"
       ],
       "dataAttributes": [
         "data-disabled",
@@ -5869,12 +5869,12 @@
       "variants": [],
       "sizes": [],
       "classes": [
-        ".xui-select-content",
-        ".xui-select-item",
-        ".xui-select-item-indicator",
-        ".xui-select-trigger",
-        ".xui-select-value",
-        ".xui-select-viewport"
+        ".x-select-content",
+        ".x-select-item",
+        ".x-select-item-indicator",
+        ".x-select-trigger",
+        ".x-select-value",
+        ".x-select-viewport"
       ],
       "dataAttributes": [
         "data-invalid"
@@ -6154,8 +6154,8 @@
       "variants": [],
       "sizes": [],
       "classes": [
-        ".xui-switch",
-        ".xui-switch-thumb"
+        ".x-switch",
+        ".x-switch-thumb"
       ],
       "dataAttributes": [
         "data-disabled",
@@ -6338,7 +6338,7 @@
       "variants": [],
       "sizes": [],
       "classes": [
-        ".xui-textarea"
+        ".x-textarea"
       ],
       "dataAttributes": [
         "data-disabled",
@@ -6943,16 +6943,16 @@
       "variants": [],
       "sizes": [],
       "classes": [
-        ".xui-alert-dialog-action",
-        ".xui-alert-dialog-body",
-        ".xui-alert-dialog-cancel",
-        ".xui-alert-dialog-content",
-        ".xui-alert-dialog-description",
-        ".xui-alert-dialog-footer",
-        ".xui-alert-dialog-header",
-        ".xui-alert-dialog-overlay",
-        ".xui-alert-dialog-title",
-        ".xui-alert-dialog-trigger"
+        ".x-alert-dialog-action",
+        ".x-alert-dialog-body",
+        ".x-alert-dialog-cancel",
+        ".x-alert-dialog-content",
+        ".x-alert-dialog-description",
+        ".x-alert-dialog-footer",
+        ".x-alert-dialog-header",
+        ".x-alert-dialog-overlay",
+        ".x-alert-dialog-title",
+        ".x-alert-dialog-trigger"
       ],
       "dataAttributes": [],
       "cssVariables": [
@@ -7889,17 +7889,17 @@
       "variants": [],
       "sizes": [],
       "classes": [
-        ".xui-context-menu-trigger",
-        ".xui-menu-checkbox-item",
-        ".xui-menu-content",
-        ".xui-menu-item",
-        ".xui-menu-item-indicator",
-        ".xui-menu-label",
-        ".xui-menu-radio-item",
-        ".xui-menu-separator",
-        ".xui-menu-sub-content",
-        ".xui-menu-sub-trigger",
-        ".xui-menu-trigger"
+        ".x-context-menu-trigger",
+        ".x-menu-checkbox-item",
+        ".x-menu-content",
+        ".x-menu-item",
+        ".x-menu-item-indicator",
+        ".x-menu-label",
+        ".x-menu-radio-item",
+        ".x-menu-separator",
+        ".x-menu-sub-content",
+        ".x-menu-sub-trigger",
+        ".x-menu-trigger"
       ],
       "dataAttributes": [],
       "cssVariables": [
@@ -8406,15 +8406,15 @@
       "variants": [],
       "sizes": [],
       "classes": [
-        ".xui-dialog-body",
-        ".xui-dialog-close",
-        ".xui-dialog-content",
-        ".xui-dialog-description",
-        ".xui-dialog-footer",
-        ".xui-dialog-header",
-        ".xui-dialog-overlay",
-        ".xui-dialog-title",
-        ".xui-dialog-trigger"
+        ".x-dialog-body",
+        ".x-dialog-close",
+        ".x-dialog-content",
+        ".x-dialog-description",
+        ".x-dialog-footer",
+        ".x-dialog-header",
+        ".x-dialog-overlay",
+        ".x-dialog-title",
+        ".x-dialog-trigger"
       ],
       "dataAttributes": [],
       "cssVariables": [
@@ -8968,15 +8968,15 @@
       "variants": [],
       "sizes": [],
       "classes": [
-        ".xui-drawer-body",
-        ".xui-drawer-close",
-        ".xui-drawer-content",
-        ".xui-drawer-description",
-        ".xui-drawer-footer",
-        ".xui-drawer-header",
-        ".xui-drawer-overlay",
-        ".xui-drawer-title",
-        ".xui-drawer-trigger"
+        ".x-drawer-body",
+        ".x-drawer-close",
+        ".x-drawer-content",
+        ".x-drawer-description",
+        ".x-drawer-footer",
+        ".x-drawer-header",
+        ".x-drawer-overlay",
+        ".x-drawer-title",
+        ".x-drawer-trigger"
       ],
       "dataAttributes": [],
       "cssVariables": [
@@ -10020,16 +10020,16 @@
       "variants": [],
       "sizes": [],
       "classes": [
-        ".xui-menu-checkbox-item",
-        ".xui-menu-content",
-        ".xui-menu-item",
-        ".xui-menu-item-indicator",
-        ".xui-menu-label",
-        ".xui-menu-radio-item",
-        ".xui-menu-separator",
-        ".xui-menu-sub-content",
-        ".xui-menu-sub-trigger",
-        ".xui-menu-trigger"
+        ".x-menu-checkbox-item",
+        ".x-menu-content",
+        ".x-menu-item",
+        ".x-menu-item-indicator",
+        ".x-menu-label",
+        ".x-menu-radio-item",
+        ".x-menu-separator",
+        ".x-menu-sub-content",
+        ".x-menu-sub-trigger",
+        ".x-menu-trigger"
       ],
       "dataAttributes": [],
       "cssVariables": [
@@ -10482,9 +10482,9 @@
       "variants": [],
       "sizes": [],
       "classes": [
-        ".xui-popover-close",
-        ".xui-popover-content",
-        ".xui-popover-trigger"
+        ".x-popover-close",
+        ".x-popover-content",
+        ".x-popover-trigger"
       ],
       "dataAttributes": [],
       "cssVariables": [
@@ -10540,7 +10540,7 @@
           "descriptionZh": "把气泡卡片放在触发器右侧，并在窄屏上自动避让。",
           "path": "docs/components/examples/popover/placement.tsx",
           "publishedPath": "docs/examples/popover/placement.tsx",
-          "source": "import { Popover } from '@xunserver/xui'\n\nexport default function PopoverPlacement() {\n  return (\n    <div data-testid=\"example-popover-placement\">\n      <Popover.Root>\n        <Popover.Trigger>Open order summary</Popover.Trigger>\n        <Popover.Content side=\"right\" align=\"start\" aria-label=\"Order summary\">\n          <p style={{ margin: 0 }}>Filled 40 of 100 shares at an average of 187.42.</p>\n          <p style={{ margin: '8px 0 0', color: 'var(--xui-muted-foreground)' }}>\n            Remaining quantity stays working until 16:00.\n          </p>\n          <Popover.Close>Dismiss</Popover.Close>\n        </Popover.Content>\n      </Popover.Root>\n    </div>\n  )\n}\n"
+          "source": "import { Popover } from '@xunserver/xui'\n\nexport default function PopoverPlacement() {\n  return (\n    <div data-testid=\"example-popover-placement\">\n      <Popover.Root>\n        <Popover.Trigger>Open order summary</Popover.Trigger>\n        <Popover.Content side=\"right\" align=\"start\" aria-label=\"Order summary\">\n          <p style={{ margin: 0 }}>Filled 40 of 100 shares at an average of 187.42.</p>\n          <p style={{ margin: '8px 0 0', color: 'var(--x-muted-foreground)' }}>\n            Remaining quantity stays working until 16:00.\n          </p>\n          <Popover.Close>Dismiss</Popover.Close>\n        </Popover.Content>\n      </Popover.Root>\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -10936,9 +10936,9 @@
       "variants": [],
       "sizes": [],
       "classes": [
-        ".xui-tooltip-arrow",
-        ".xui-tooltip-content",
-        ".xui-tooltip-trigger"
+        ".x-tooltip-arrow",
+        ".x-tooltip-content",
+        ".x-tooltip-trigger"
       ],
       "dataAttributes": [
         "data-side"
@@ -10997,7 +10997,7 @@
           "descriptionZh": "用 align 与 alignmentOffset 调整提示与锚点的对齐位置。",
           "path": "docs/components/examples/tooltip/alignment.tsx",
           "publishedPath": "docs/examples/tooltip/alignment.tsx",
-          "source": "import { Tooltip } from '@xunserver/xui'\n\nconst placements = [\n  { align: 'start', label: 'Start', alignmentOffset: 0 },\n  { align: 'center', label: 'Center', alignmentOffset: 0 },\n  { align: 'end', label: 'End', alignmentOffset: 0 },\n  { align: 'center', label: 'Offset', alignmentOffset: 24 },\n] as const\n\nexport default function TooltipAlignment() {\n  return (\n    <div\n      data-testid=\"example-tooltip-alignment\"\n      style={{\n        display: 'flex',\n        flexWrap: 'wrap',\n        justifyContent: 'space-between',\n        gap: 8,\n        paddingInline: 'var(--xui-space-6)',\n      }}\n    >\n      {placements.map(({ align, label, alignmentOffset }) => (\n        <Tooltip.Root key={label}>\n          <Tooltip.Trigger>{label}</Tooltip.Trigger>\n          <Tooltip.Content side=\"top\" align={align} alignmentOffset={alignmentOffset}>\n            {`Aligned ${align}${alignmentOffset === 0 ? '' : ` with a ${alignmentOffset}px offset`}.`}\n          </Tooltip.Content>\n        </Tooltip.Root>\n      ))}\n    </div>\n  )\n}\n"
+          "source": "import { Tooltip } from '@xunserver/xui'\n\nconst placements = [\n  { align: 'start', label: 'Start', alignmentOffset: 0 },\n  { align: 'center', label: 'Center', alignmentOffset: 0 },\n  { align: 'end', label: 'End', alignmentOffset: 0 },\n  { align: 'center', label: 'Offset', alignmentOffset: 24 },\n] as const\n\nexport default function TooltipAlignment() {\n  return (\n    <div\n      data-testid=\"example-tooltip-alignment\"\n      style={{\n        display: 'flex',\n        flexWrap: 'wrap',\n        justifyContent: 'space-between',\n        gap: 8,\n        paddingInline: 'var(--x-space-6)',\n      }}\n    >\n      {placements.map(({ align, label, alignmentOffset }) => (\n        <Tooltip.Root key={label}>\n          <Tooltip.Trigger>{label}</Tooltip.Trigger>\n          <Tooltip.Content side=\"top\" align={align} alignmentOffset={alignmentOffset}>\n            {`Aligned ${align}${alignmentOffset === 0 ? '' : ` with a ${alignmentOffset}px offset`}.`}\n          </Tooltip.Content>\n        </Tooltip.Root>\n      ))}\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -11484,12 +11484,12 @@
       "variants": [],
       "sizes": [],
       "classes": [
-        ".xui-accordion",
-        ".xui-accordion-content",
-        ".xui-accordion-header",
-        ".xui-accordion-indicator",
-        ".xui-accordion-item",
-        ".xui-accordion-trigger"
+        ".x-accordion",
+        ".x-accordion-content",
+        ".x-accordion-header",
+        ".x-accordion-indicator",
+        ".x-accordion-item",
+        ".x-accordion-trigger"
       ],
       "dataAttributes": [],
       "cssVariables": [
@@ -11801,12 +11801,12 @@
       "variants": [],
       "sizes": [],
       "classes": [
-        ".xui-breadcrumb",
-        ".xui-breadcrumb-item",
-        ".xui-breadcrumb-link",
-        ".xui-breadcrumb-list",
-        ".xui-breadcrumb-page",
-        ".xui-breadcrumb-separator"
+        ".x-breadcrumb",
+        ".x-breadcrumb-item",
+        ".x-breadcrumb-link",
+        ".x-breadcrumb-list",
+        ".x-breadcrumb-page",
+        ".x-breadcrumb-separator"
       ],
       "dataAttributes": [
         "data-state"
@@ -12156,10 +12156,10 @@
       "variants": [],
       "sizes": [],
       "classes": [
-        ".xui-collapsible",
-        ".xui-collapsible-content",
-        ".xui-collapsible-indicator",
-        ".xui-collapsible-trigger"
+        ".x-collapsible",
+        ".x-collapsible-content",
+        ".x-collapsible-indicator",
+        ".x-collapsible-trigger"
       ],
       "dataAttributes": [],
       "cssVariables": [
@@ -12380,11 +12380,11 @@
       "variants": [],
       "sizes": [],
       "classes": [
-        ".xui-pagination",
-        ".xui-pagination-ellipsis",
-        ".xui-pagination-item",
-        ".xui-pagination-link",
-        ".xui-pagination-list"
+        ".x-pagination",
+        ".x-pagination-ellipsis",
+        ".x-pagination-item",
+        ".x-pagination-link",
+        ".x-pagination-list"
       ],
       "dataAttributes": [
         "data-disabled",
@@ -12760,10 +12760,10 @@
       "variants": [],
       "sizes": [],
       "classes": [
-        ".xui-tabs",
-        ".xui-tabs-content",
-        ".xui-tabs-list",
-        ".xui-tabs-trigger"
+        ".x-tabs",
+        ".x-tabs-content",
+        ".x-tabs-list",
+        ".x-tabs-trigger"
       ],
       "dataAttributes": [],
       "cssVariables": [
@@ -13026,10 +13026,10 @@
       "variants": [],
       "sizes": [],
       "classes": [
-        ".xui-alert",
-        ".xui-alert-action",
-        ".xui-alert-description",
-        ".xui-alert-title"
+        ".x-alert",
+        ".x-alert-action",
+        ".x-alert-description",
+        ".x-alert-title"
       ],
       "dataAttributes": [
         "data-tone"
@@ -13278,10 +13278,10 @@
       "variants": [],
       "sizes": [],
       "classes": [
-        ".xui-empty-state",
-        ".xui-empty-state-actions",
-        ".xui-empty-state-description",
-        ".xui-empty-state-title"
+        ".x-empty-state",
+        ".x-empty-state-actions",
+        ".x-empty-state-description",
+        ".x-empty-state-title"
       ],
       "dataAttributes": [],
       "cssVariables": [
@@ -13462,7 +13462,7 @@
       "variants": [],
       "sizes": [],
       "classes": [
-        ".xui-progress"
+        ".x-progress"
       ],
       "dataAttributes": [
         "data-state"
@@ -13505,7 +13505,7 @@
           "descriptionZh": "并排展示 0%、25%、60% 和 100% 的填充状态。",
           "path": "docs/components/examples/progress/values.tsx",
           "publishedPath": "docs/examples/progress/values.tsx",
-          "source": "import { Progress } from '@xunserver/xui'\n\nconst values = [0, 25, 60, 100]\n\nexport default function ProgressValues() {\n  return (\n    <div data-testid=\"example-progress-values\" style={{ display: 'grid', gap: 12 }}>\n      {values.map((value) => (\n        <div key={value} style={{ display: 'grid', gap: 4 }}>\n          <span style={{ fontSize: 'var(--xui-font-size-sm)', color: 'var(--xui-muted-foreground)' }}>\n            {value}% complete\n          </span>\n          <Progress value={value} max={100} label={`${value}% complete`} />\n        </div>\n      ))}\n      <Progress label=\"Reconciling ledger\" />\n    </div>\n  )\n}\n"
+          "source": "import { Progress } from '@xunserver/xui'\n\nconst values = [0, 25, 60, 100]\n\nexport default function ProgressValues() {\n  return (\n    <div data-testid=\"example-progress-values\" style={{ display: 'grid', gap: 12 }}>\n      {values.map((value) => (\n        <div key={value} style={{ display: 'grid', gap: 4 }}>\n          <span style={{ fontSize: 'var(--x-font-size-sm)', color: 'var(--x-muted-foreground)' }}>\n            {value}% complete\n          </span>\n          <Progress value={value} max={100} label={`${value}% complete`} />\n        </div>\n      ))}\n      <Progress label=\"Reconciling ledger\" />\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -13627,7 +13627,7 @@
       "variants": [],
       "sizes": [],
       "classes": [
-        ".xui-skeleton"
+        ".x-skeleton"
       ],
       "dataAttributes": [
         "data-shape"
@@ -13800,8 +13800,8 @@
         "lg"
       ],
       "classes": [
-        ".xui-spinner",
-        ".xui-spinner-indicator"
+        ".x-spinner",
+        ".x-spinner-indicator"
       ],
       "dataAttributes": [
         "data-size"
@@ -13844,7 +13844,7 @@
           "descriptionZh": "并排展示 sm、md、lg 尺寸，并配合同一行加载文字。",
           "path": "docs/components/examples/spinner/sizes.tsx",
           "publishedPath": "docs/examples/spinner/sizes.tsx",
-          "source": "import { Spinner } from '@xunserver/xui'\n\nexport default function SpinnerSizes() {\n  return (\n    <div\n      data-testid=\"example-spinner-sizes\"\n      style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}\n    >\n      <Spinner size=\"sm\" label=\"Loading compact view\" />\n      <Spinner label=\"Loading positions\" />\n      <Spinner size=\"lg\" label=\"Loading blotter\" />\n      <span style={{ fontSize: 'var(--xui-font-size-sm)', color: 'var(--xui-muted-foreground)' }}>\n        Syncing positions…\n      </span>\n    </div>\n  )\n}\n"
+          "source": "import { Spinner } from '@xunserver/xui'\n\nexport default function SpinnerSizes() {\n  return (\n    <div\n      data-testid=\"example-spinner-sizes\"\n      style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}\n    >\n      <Spinner size=\"sm\" label=\"Loading compact view\" />\n      <Spinner label=\"Loading positions\" />\n      <Spinner size=\"lg\" label=\"Loading blotter\" />\n      <span style={{ fontSize: 'var(--x-font-size-sm)', color: 'var(--x-muted-foreground)' }}>\n        Syncing positions…\n      </span>\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -14030,12 +14030,12 @@
       "variants": [],
       "sizes": [],
       "classes": [
-        ".xui-toast",
-        ".xui-toast-close",
-        ".xui-toast-content",
-        ".xui-toast-description",
-        ".xui-toast-title",
-        ".xui-toast-viewport"
+        ".x-toast",
+        ".x-toast-close",
+        ".x-toast-content",
+        ".x-toast-description",
+        ".x-toast-title",
+        ".x-toast-viewport"
       ],
       "dataAttributes": [
         "data-state",
@@ -14279,9 +14279,9 @@
         "lg"
       ],
       "classes": [
-        ".xui-avatar",
-        ".xui-avatar-fallback",
-        ".xui-avatar-image"
+        ".x-avatar",
+        ".x-avatar-fallback",
+        ".x-avatar-image"
       ],
       "dataAttributes": [
         "data-shape",
@@ -14429,7 +14429,7 @@
       "variants": [],
       "sizes": [],
       "classes": [
-        ".xui-badge"
+        ".x-badge"
       ],
       "dataAttributes": [
         "data-tone"
@@ -14733,12 +14733,12 @@
       "variants": [],
       "sizes": [],
       "classes": [
-        ".xui-card",
-        ".xui-card-content",
-        ".xui-card-description",
-        ".xui-card-footer",
-        ".xui-card-header",
-        ".xui-card-title"
+        ".x-card",
+        ".x-card-content",
+        ".x-card-description",
+        ".x-card-footer",
+        ".x-card-header",
+        ".x-card-title"
       ],
       "dataAttributes": [],
       "cssVariables": [
@@ -14893,9 +14893,9 @@
       "variants": [],
       "sizes": [],
       "classes": [
-        ".xui-description-list",
-        ".xui-description-list-description",
-        ".xui-description-list-term"
+        ".x-description-list",
+        ".x-description-list-description",
+        ".x-description-list-term"
       ],
       "dataAttributes": [],
       "cssVariables": [
@@ -15009,7 +15009,7 @@
       "variants": [],
       "sizes": [],
       "classes": [
-        ".xui-kbd"
+        ".x-kbd"
       ],
       "dataAttributes": [],
       "cssVariables": [
@@ -15147,9 +15147,9 @@
       "variants": [],
       "sizes": [],
       "classes": [
-        ".xui-separator",
-        ".xui-separator-horizontal",
-        ".xui-separator-vertical"
+        ".x-separator",
+        ".x-separator-horizontal",
+        ".x-separator-vertical"
       ],
       "dataAttributes": [
         "data-orientation"
@@ -15365,9 +15365,9 @@
       "variants": [],
       "sizes": [],
       "classes": [
-        ".xui-panel",
-        ".xui-panel-body",
-        ".xui-panel-header"
+        ".x-panel",
+        ".x-panel-body",
+        ".x-panel-header"
       ],
       "dataAttributes": [],
       "cssVariables": [
@@ -15753,9 +15753,9 @@
       "variants": [],
       "sizes": [],
       "classes": [
-        ".xui-resizable-handle",
-        ".xui-resizable-panel",
-        ".xui-resizable-root"
+        ".x-resizable-handle",
+        ".x-resizable-panel",
+        ".x-resizable-root"
       ],
       "dataAttributes": [
         "data-disabled",
@@ -16102,10 +16102,10 @@
       "variants": [],
       "sizes": [],
       "classes": [
-        ".xui-toolbar",
-        ".xui-toolbar-item",
-        ".xui-toolbar-link",
-        ".xui-toolbar-separator"
+        ".x-toolbar",
+        ".x-toolbar-item",
+        ".x-toolbar-link",
+        ".x-toolbar-separator"
       ],
       "dataAttributes": [
         "data-orientation"
@@ -16394,14 +16394,14 @@
       "variants": [],
       "sizes": [],
       "classes": [
-        ".xui-table",
-        ".xui-table-body",
-        ".xui-table-caption",
-        ".xui-table-cell",
-        ".xui-table-footer",
-        ".xui-table-head",
-        ".xui-table-header",
-        ".xui-table-row"
+        ".x-table",
+        ".x-table-body",
+        ".x-table-caption",
+        ".x-table-cell",
+        ".x-table-footer",
+        ".x-table-head",
+        ".x-table-header",
+        ".x-table-row"
       ],
       "dataAttributes": [],
       "cssVariables": [
@@ -16678,7 +16678,7 @@
       "variants": [],
       "sizes": [],
       "classes": [
-        ".xui-visually-hidden"
+        ".x-visually-hidden"
       ],
       "dataAttributes": [],
       "cssVariables": [],
@@ -16706,7 +16706,7 @@
           "descriptionZh": "提供只对辅助技术可见的文本。",
           "path": "docs/components/examples/visually-hidden/basic.tsx",
           "publishedPath": "docs/examples/visually-hidden/basic.tsx",
-          "source": "import { VisuallyHidden } from '@xunserver/xui'\n\nexport default function VisuallyHiddenBasic() {\n  return (\n    <div data-testid=\"example-visually-hidden-basic\">\n      <button type=\"button\" className=\"xui-icon-button\">\n        <span aria-hidden=\"true\">⚙</span>\n        <VisuallyHidden>Open settings</VisuallyHidden>\n      </button>\n    </div>\n  )\n}\n"
+          "source": "import { VisuallyHidden } from '@xunserver/xui'\n\nexport default function VisuallyHiddenBasic() {\n  return (\n    <div data-testid=\"example-visually-hidden-basic\">\n      <button type=\"button\" className=\"x-icon-button\">\n        <span aria-hidden=\"true\">⚙</span>\n        <VisuallyHidden>Open settings</VisuallyHidden>\n      </button>\n    </div>\n  )\n}\n"
         }
       ],
       "related": [],
@@ -17854,19 +17854,19 @@
       "variants": [],
       "sizes": [],
       "classes": [
-        ".xui-data-grid",
-        ".xui-data-grid-body",
-        ".xui-data-grid-cell",
-        ".xui-data-grid-empty",
-        ".xui-data-grid-header",
-        ".xui-data-grid-header-cell",
-        ".xui-data-grid-header-label",
-        ".xui-data-grid-resize-handle",
-        ".xui-data-grid-row",
-        ".xui-data-grid-sort",
-        ".xui-data-grid-sort-indicator",
-        ".xui-data-grid-sort-label",
-        ".xui-data-grid-viewport"
+        ".x-data-grid",
+        ".x-data-grid-body",
+        ".x-data-grid-cell",
+        ".x-data-grid-empty",
+        ".x-data-grid-header",
+        ".x-data-grid-header-cell",
+        ".x-data-grid-header-label",
+        ".x-data-grid-resize-handle",
+        ".x-data-grid-row",
+        ".x-data-grid-sort",
+        ".x-data-grid-sort-indicator",
+        ".x-data-grid-sort-label",
+        ".x-data-grid-viewport"
       ],
       "dataAttributes": [
         "data-align",

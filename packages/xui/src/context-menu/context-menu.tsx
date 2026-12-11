@@ -89,7 +89,7 @@ export const ContextMenuTrigger = forwardRef<HTMLSpanElement, ContextMenuTrigger
         {...props}
         ref={ref}
         disabled={disabled}
-        className={joinClassNames('xui-context-menu-trigger', className)}
+        className={joinClassNames('x-context-menu-trigger', className)}
       />
     )
   },
@@ -107,7 +107,7 @@ export const ContextMenuContent = forwardRef<HTMLDivElement, ContextMenuContentP
           {...props}
           ref={ref}
           onDismiss={onDismiss}
-          className={joinClassNames('xui-menu-content', className)}
+          className={joinClassNames('x-menu-content', className)}
         >
           {children}
         </ContextMenuOverlayContent>
@@ -124,7 +124,7 @@ export const ContextMenuGroup = forwardRef<HTMLDivElement, ContextMenuGroupProps
       <ContextMenuOverlayGroup
         {...props}
         ref={ref}
-        className={joinClassNames('xui-menu-group', className)}
+        className={joinClassNames('x-menu-group', className)}
       />
     )
   },
@@ -138,7 +138,7 @@ export const ContextMenuLabel = forwardRef<HTMLDivElement, ContextMenuLabelProps
       <ContextMenuOverlayLabel
         {...props}
         ref={ref}
-        className={joinClassNames('xui-menu-label', className)}
+        className={joinClassNames('x-menu-label', className)}
       />
     )
   },
@@ -152,7 +152,7 @@ export const ContextMenuSeparator = forwardRef<HTMLDivElement, ContextMenuSepara
       <ContextMenuOverlaySeparator
         {...props}
         ref={ref}
-        className={joinClassNames('xui-menu-separator', className)}
+        className={joinClassNames('x-menu-separator', className)}
       />
     )
   },
@@ -181,7 +181,7 @@ export const ContextMenuItem = forwardRef<HTMLDivElement, ContextMenuItemProps>(
   ) {
     const ownProps: Record<string, unknown> = {
       ...props,
-      className: joinClassNames('xui-menu-item', className),
+      className: joinClassNames('x-menu-item', className),
       children,
     }
     if (render !== undefined) {
@@ -226,9 +226,9 @@ export const ContextMenuCheckboxItem = forwardRef<HTMLDivElement, ContextMenuChe
       <ContextMenuOverlayCheckboxItem
         {...props}
         ref={ref}
-        className={joinClassNames('xui-menu-checkbox-item', className)}
+        className={joinClassNames('x-menu-checkbox-item', className)}
       >
-        <ContextMenuOverlayItemIndicator className="xui-menu-item-indicator">
+        <ContextMenuOverlayItemIndicator className="x-menu-item-indicator">
           <CheckIcon />
         </ContextMenuOverlayItemIndicator>
         {children}
@@ -257,7 +257,7 @@ export const ContextMenuRadioGroup = forwardRef<HTMLDivElement, ContextMenuRadio
         defaultValue={defaultValue}
         onValueChange={onValueChange}
         wrapFocus={wrapFocus}
-        className={joinClassNames('xui-menu-radio-group', className)}
+        className={joinClassNames('x-menu-radio-group', className)}
       />
     )
   },
@@ -275,9 +275,9 @@ export const ContextMenuRadioItem = forwardRef<HTMLDivElement, ContextMenuRadioI
       <ContextMenuOverlayRadioItem
         {...props}
         ref={ref}
-        className={joinClassNames('xui-menu-radio-item', className)}
+        className={joinClassNames('x-menu-radio-item', className)}
       >
-        <ContextMenuOverlayItemIndicator className="xui-menu-item-indicator">
+        <ContextMenuOverlayItemIndicator className="x-menu-item-indicator">
           <CheckIcon />
         </ContextMenuOverlayItemIndicator>
         {children}
@@ -305,7 +305,7 @@ export const ContextMenuSubTrigger = forwardRef<HTMLDivElement, ContextMenuSubTr
     )
     const ownProps: Record<string, unknown> = {
       ...props,
-      className: joinClassNames('xui-menu-sub-trigger', className),
+      className: joinClassNames('x-menu-sub-trigger', className),
       children: content,
     }
     if (render !== undefined) {
@@ -363,7 +363,7 @@ export const ContextMenuSubContent = forwardRef<HTMLDivElement, ContextMenuSubCo
           alignmentOffset={alignmentOffset}
           keepInView={keepInView}
           viewportPadding={viewportPadding}
-          className={joinClassNames('xui-menu-sub-content', className)}
+          className={joinClassNames('x-menu-sub-content', className)}
         >
           {children}
         </ContextMenuOverlaySubContent>

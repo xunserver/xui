@@ -20,7 +20,7 @@ XUI CSS **must** be imported before Tailwind:
 ```
 
 `styles.css` declares the cascade layer order
-(`theme`, `base`, `xui.tokens`, `xui.base`, `xui.components`) so Tailwind
+(`theme`, `base`, `x.tokens`, `x.base`, `x.components`) so Tailwind
 preflight sorts before XUI component defaults while Tailwind utilities
 override them. If Tailwind's layer declaration is parsed first, XUI's
 statement appends the `xui.*` layers after `utilities` and utilities stop
@@ -61,7 +61,7 @@ import { Dialog } from '@xunserver/xui/dialog'
 - `Button` does not accept `color`, `block`, `icon`, `iconPosition`, `rounded`,
   or `elevation`.
 
-Documented class: `.xui-button`.
+Documented class: `.x-button`.
 Documented state: `data-variant`, `data-size`, `data-loading`, `data-disabled`.
 Component variables: `--button-bg`, `--button-fg`, `--button-border`.
 
@@ -74,7 +74,7 @@ Component variables: `--button-bg`, `--button-fg`, `--button-border`.
 `Input` is a native `<input>` and keeps the native React API. It has no
 `label`, `error`, `prefix`, or `suffix` props.
 
-Documented class: `.xui-input`.
+Documented class: `.x-input`.
 Documented state: `data-invalid`, `data-disabled`.
 Component variables: `--input-bg`, `--input-fg`, `--input-border`.
 
@@ -134,8 +134,8 @@ label then omits `htmlFor` and the group is associated through
 `Field.Error` renders only while invalid. Browser `:invalid` is not used as the
 application's validation timing.
 
-Documented classes: `.xui-field`, `.xui-field-label`, `.xui-field-description`,
-`.xui-field-error`.
+Documented classes: `.x-field`, `.x-field-label`, `.x-field-description`,
+`.x-field-error`.
 Documented state: `data-invalid`, `data-required`, `data-disabled`, `data-group`.
 
 ### Popover
@@ -151,7 +151,7 @@ Documented state: `data-invalid`, `data-required`, `data-disabled`, `data-group`
 ```
 
 `Popover` uses the internal high-level floating adapter. Content is portaled
-automatically and inherits the nearest `data-xui-theme` / `data-xui-density`
+automatically and inherits the nearest `data-x-theme` / `data-x-density`
 scope, so portaled content keeps the active theme. Parts stay shallow and
 namespaced: `Root`, `Trigger`, `Content`, `Close`. Popover is not a Menu or a
 Tooltip.
@@ -164,8 +164,8 @@ in XUI vocabulary. Engine callback names such as `onEscapeKeyDown`,
 `sideOffset`, `alignOffset`, `avoidCollisions`, and `collisionPadding` are not
 public. `Tooltip` and the menu surfaces use the same names.
 
-Documented classes: `.xui-popover-trigger`, `.xui-popover-content`,
-`.xui-popover-close`.
+Documented classes: `.x-popover-trigger`, `.x-popover-content`,
+`.x-popover-close`.
 Component variables: `--popover-bg`, `--popover-border`.
 
 ### Dialog
@@ -198,9 +198,9 @@ content inherits the nearest theme scope. `Dialog.Body` is the only scrolling
 region and does not seize scroll from an inner scroll container. Dialog does
 not manage form submission.
 
-Documented classes: `.xui-dialog-overlay`, `.xui-dialog-content`,
-`.xui-dialog-header`, `.xui-dialog-body`, `.xui-dialog-footer`,
-`.xui-dialog-title`, `.xui-dialog-description`, `.xui-dialog-close`.
+Documented classes: `.x-dialog-overlay`, `.x-dialog-content`,
+`.x-dialog-header`, `.x-dialog-body`, `.x-dialog-footer`,
+`.x-dialog-title`, `.x-dialog-description`, `.x-dialog-close`.
 Documented state: `data-state`.
 Component variable: `--dialog-bg`.
 
@@ -223,7 +223,7 @@ Every export has an explicit subpath (`@xunserver/xui/<name>`).
 an accessible `label`. `ButtonGroup` is a visual `role="group"` wrapper and
 owns no value or selection state.
 
-Documented classes: `.xui-icon-button`, `.xui-button-group`.
+Documented classes: `.x-icon-button`, `.x-button-group`.
 Documented state: `data-variant`, `data-size`, `data-loading`, `data-disabled`,
 `aria-busy`, `data-orientation`.
 
@@ -242,8 +242,8 @@ Documented state: `data-variant`, `data-size`, `data-loading`, `data-disabled`,
 `string[]` for `type="multiple"`). Single-mode items expose radio semantics;
 multiple-mode items expose `aria-pressed`.
 
-Documented classes: `.xui-toggle`, `.xui-toggle-group`,
-`.xui-toggle-group-item`.
+Documented classes: `.x-toggle`, `.x-toggle-group`,
+`.x-toggle-group-item`.
 Documented state: `aria-pressed`, `data-state`, `data-variant`, `data-size`,
 `data-orientation`, `data-disabled`.
 
@@ -269,9 +269,9 @@ and never owns a value. `Textarea` is a native `<textarea>`.
 it is not `PriceInput` and does not parse, format, or own a numeric model. All
 three compose with `Field` and keep native React `onChange(event)`.
 
-Documented classes: `.xui-input-group`, `.xui-input-group-prefix`,
-`.xui-input-group-suffix`, `.xui-input-group-addon`,
-`.xui-input-group-action`, `.xui-textarea`, `.xui-number-field`.
+Documented classes: `.x-input-group`, `.x-input-group-prefix`,
+`.x-input-group-suffix`, `.x-input-group-addon`,
+`.x-input-group-action`, `.x-textarea`, `.x-number-field`.
 Documented state: `data-invalid`, `data-disabled`.
 
 ### Checkbox, Switch, RadioGroup, Radio
@@ -305,9 +305,9 @@ is omitted. Form values come from the checked state, not from any text input.
 </form>
 ```
 
-Documented classes: `.xui-checkbox`, `.xui-checkbox-indicator`, `.xui-switch`,
-`.xui-switch-thumb`, `.xui-radio-group`, `.xui-radio`,
-`.xui-radio-indicator`, `.xui-radio-field`, `.xui-radio-label`.
+Documented classes: `.x-checkbox`, `.x-checkbox-indicator`, `.x-switch`,
+`.x-switch-thumb`, `.x-radio-group`, `.x-radio`,
+`.x-radio-indicator`, `.x-radio-field`, `.x-radio-label`.
 Documented state: `data-state`, `data-invalid`, `data-disabled`,
 `data-orientation`.
 
@@ -357,11 +357,11 @@ The family is split; these are three different components.
 - `Combobox.Root` accepts `name` and `form`. It renders a hidden input carrying
   only the selected `value`; the query `inputValue` is never submitted.
 - Select and Combobox content are portaled and inherit the nearest
-  `data-xui-theme` / `data-xui-density` scope.
+  `data-x-theme` / `data-x-density` scope.
 
-Documented classes: `.xui-native-select`, `.xui-select-trigger`,
-`.xui-select-value`, `.xui-select-content`, `.xui-select-item`,
-`.xui-combobox-input`, `.xui-combobox-content`, `.xui-combobox-item`.
+Documented classes: `.x-native-select`, `.x-select-trigger`,
+`.x-select-value`, `.x-select-content`, `.x-select-item`,
+`.x-combobox-input`, `.x-combobox-content`, `.x-combobox-item`.
 Documented state: `data-invalid`, `data-disabled`.
 Component variables: `--native-select-*`, `--select-*`, `--combobox-*`.
 
@@ -454,18 +454,18 @@ import { Tabs, TabsRoot } from '@xunserver/xui'
 import { TabsList } from '@xunserver/xui/tabs'
 ```
 
-Portaled overlays capture the nearest `data-xui-theme` / `data-xui-density`
+Portaled overlays capture the nearest `data-x-theme` / `data-x-density`
 scope at their **Root**. A hidden anchor rendered at the Root's mount location
 covers the no-Trigger path, including a controlled `open` opened from outside
 the Root; a rendered Trigger's capture takes priority over that anchor. Capture
 happens at mount: changing theme or density after mount does not re-capture
 (remount the overlay root, or the Toast viewport, to move it). The
-`data-xui-scope-anchor` attribute is an internal marker, not public API.
+`data-x-scope-anchor` attribute is an internal marker, not public API.
 
 ### Tooltip
 
 Parts: `Provider`, `Root`, `Trigger`, `Content`. Classes:
-`.xui-tooltip-trigger`, `.xui-tooltip-content`. States: normalized
+`.x-tooltip-trigger`, `.x-tooltip-content`. States: normalized
 `data-state="open|closed"` plus documented `data-side` / `data-align`. Local
 variables: `--tooltip-bg`, `--tooltip-fg`, `--tooltip-border`.
 
@@ -478,10 +478,10 @@ blur, is not focus-trapped, and never locks scroll.
 
 Parts: `Root`, `Trigger`, `Content`, `Group`, `Label`, `Item`, `CheckboxItem`,
 `RadioGroup`, `RadioItem`, `Separator`, `Sub`, `SubTrigger`, `SubContent`
-(`ContextMenu.Trigger` is a right-click region). Classes: `.xui-menu-trigger`,
-`.xui-context-menu-trigger`, `.xui-menu-content`, `.xui-menu-item`,
-`.xui-menu-checkbox-item`, `.xui-menu-radio-item`, `.xui-menu-indicator`,
-`.xui-menu-sub-trigger`, `.xui-menu-sub-content`. States: `data-state`,
+(`ContextMenu.Trigger` is a right-click region). Classes: `.x-menu-trigger`,
+`.x-context-menu-trigger`, `.x-menu-content`, `.x-menu-item`,
+`.x-menu-checkbox-item`, `.x-menu-radio-item`, `.x-menu-indicator`,
+`.x-menu-sub-trigger`, `.x-menu-sub-content`. States: `data-state`,
 `data-highlighted`, `data-disabled`, `data-side`, `data-align`. Local variables:
 `--menu-bg`, `--menu-border`, `--menu-item-highlight-bg`.
 
@@ -494,7 +494,7 @@ modal by default; the `modal` prop is not exposed.
 
 Parts: `Root`, `Trigger`, `Content`, `Header`, `Body`, `Footer`, `Title`,
 `Description`, `Action`, `Cancel`. It has no `Close` part. Classes:
-`.xui-alert-dialog-overlay`, `-content`, `-header`, `-body`, `-footer`,
+`.x-alert-dialog-overlay`, `-content`, `-header`, `-body`, `-footer`,
 `-title`, `-description`, `-action`, `-cancel`. Local variables:
 `--alert-dialog-bg`, `--alert-dialog-border`.
 
@@ -506,7 +506,7 @@ component and has no default danger chrome.
 ### Drawer
 
 Parts: `Root`, `Trigger`, `Content`, `Header`, `Body`, `Footer`, `Title`,
-`Description`, `Close`. Classes: `.xui-drawer-overlay`, `-content`, `-header`,
+`Description`, `Close`. Classes: `.x-drawer-overlay`, `-content`, `-header`,
 `-body`, `-footer`, `-title`, `-description`, `-close`. States: `data-state`
 and `data-side="top|right|bottom|left"`. Local variables: `--drawer-bg`,
 `--drawer-border`.
@@ -517,8 +517,8 @@ not participate in layout; closing removes the portal and restores focus.
 
 ### Tabs
 
-Parts: `Root`, `List`, `Trigger`, `Content`. Classes: `.xui-tabs`,
-`.xui-tabs-list`, `.xui-tabs-trigger`, `.xui-tabs-content`. States:
+Parts: `Root`, `List`, `Trigger`, `Content`. Classes: `.x-tabs`,
+`.x-tabs-list`, `.x-tabs-trigger`, `.x-tabs-content`. States:
 `data-state="active|inactive"`, `data-orientation`, `data-disabled`. Local
 variables: `--tabs-list-bg`, `--tabs-trigger-fg`, `--tabs-trigger-active-bg`.
 
@@ -534,7 +534,7 @@ preserving local state. Tabs are not routing.
 Accordion parts: `Root`, `Item`, `Header`, `Trigger`, `Indicator`, `Content`
 (`selectionMode="single" | "multiple"`, `allowCollapse` on single). Collapsible
 parts: `Root`, `Trigger`, `Indicator`, `Content` (`keepMounted`). Classes:
-`.xui-accordion*`, `.xui-collapsible*`. Local variables: `--accordion-bg`,
+`.x-accordion*`, `.x-collapsible*`. Local variables: `--accordion-bg`,
 `--accordion-trigger-hover-bg`, `--collapsible-trigger-hover-bg`.
 
 Accordion item identity is a string `value`; values must be unique and
@@ -551,8 +551,8 @@ manager, and no DataGrid behavior in these components.
 
 ### Toolbar
 
-Parts: `Root`, `Item`, `Link`, `Separator`. Classes: `.xui-toolbar`,
-`.xui-toolbar-item`, `.xui-toolbar-link`, `.xui-toolbar-separator`. States:
+Parts: `Root`, `Item`, `Link`, `Separator`. Classes: `.x-toolbar`,
+`.x-toolbar-item`, `.x-toolbar-link`, `.x-toolbar-separator`. States:
 `data-orientation`, plus Button's `data-disabled` / `data-loading`. Local
 variables: `--toolbar-bg`, `--toolbar-border`.
 
@@ -563,8 +563,8 @@ defaults to the opposite orientation of the root.
 
 ### Panel
 
-Parts: `Root`, `Header`, `Body`. Classes: `.xui-panel`, `.xui-panel-header`,
-`.xui-panel-body`. Local variables: `--panel-bg`, `--panel-border`,
+Parts: `Root`, `Header`, `Body`. Classes: `.x-panel`, `.x-panel-header`,
+`.x-panel-body`. Local variables: `--panel-bg`, `--panel-border`,
 `--panel-header-bg`.
 
 Panel is a visual surface. Panel does not resize, collapse, dock, drag, or own
@@ -573,8 +573,8 @@ has no `overflow` declaration (§34).
 
 ### Resizable
 
-Parts: `Root`, `Panel`, `Handle`. Classes: `.xui-resizable-root`,
-`.xui-resizable-panel`, `.xui-resizable-handle`. States: `data-orientation`,
+Parts: `Root`, `Panel`, `Handle`. Classes: `.x-resizable-root`,
+`.x-resizable-panel`, `.x-resizable-handle`. States: `data-orientation`,
 `data-disabled`. Local variables: `--resizable-handle-bg`,
 `--resizable-handle-active-bg`.
 
@@ -595,9 +595,9 @@ dependency.
 ### Table
 
 Parts: `Root`, `Header`, `Body`, `Footer`, `Row`, `Head`, `Cell`, `Caption`.
-Classes: `.xui-table`, `.xui-table-header`, `.xui-table-body`,
-`.xui-table-footer`, `.xui-table-row`, `.xui-table-head`, `.xui-table-cell`,
-`.xui-table-caption`. Local variables: `--table-header-bg`,
+Classes: `.x-table`, `.x-table-header`, `.x-table-body`,
+`.x-table-footer`, `.x-table-row`, `.x-table-head`, `.x-table-cell`,
+`.x-table-caption`. Local variables: `--table-header-bg`,
 `--table-row-hover-bg`.
 
 Table is native semantic HTML (`table > thead > tr > th`, `tbody > tr > td`).
@@ -614,7 +614,7 @@ native-first and use existing semantic tokens only; there are no trading domain 
 dependencies.
 
 - `Alert` is a static feedback band (`Root`, `Title`, `Description`, `Action`) with a semantic `tone`. Danger uses `role="alert"`; other tones use `role="status"`. Alert is not an AlertDialog.
-- `Toast` is a queue plus a live region (`Provider`, `Viewport`, `useToast`). Toast never steals focus, is not a Dialog, and is not modal. The viewport is a labelled positioning region (`role="region"` with no `aria-live`); each toast is its own live region (`role="status"` normally, `role="alert"`/assertive for danger). Dismiss with the close button; auto-dismiss uses `duration`; `max={0}` disables toasts; there is no `onDismiss` callback in v1. Toast density is N/A: its typography and padding are not density-driven, so visual coverage uses compact across themes. The viewport can portal into an app-provided `container`; it captures the nearest `data-xui-theme`/`data-xui-density` at its mount location and applies that scope inside the portal, and that captured scope wins over the container's ancestors.
+- `Toast` is a queue plus a live region (`Provider`, `Viewport`, `useToast`). Toast never steals focus, is not a Dialog, and is not modal. The viewport is a labelled positioning region (`role="region"` with no `aria-live`); each toast is its own live region (`role="status"` normally, `role="alert"`/assertive for danger). Dismiss with the close button; auto-dismiss uses `duration`; `max={0}` disables toasts; there is no `onDismiss` callback in v1. Toast density is N/A: its typography and padding are not density-driven, so visual coverage uses compact across themes. The viewport can portal into an app-provided `container`; it captures the nearest `data-x-theme`/`data-x-density` at its mount location and applies that scope inside the portal, and that captured scope wins over the container's ancestors.
 - `Progress` is a native `<progress>` (determinate with `value`, indeterminate without). `Spinner` and `Skeleton` are decorative (Spinner exposes `role="status"` with a label; Skeleton is `aria-hidden` by default).
 - `EmptyState` (`Root`, `Title`, `Description`, `Actions`) composes outside any layout component.
 - `Badge` has semantic tones (neutral/primary/success/warning/danger), never PnL colors. `Avatar` renders an image with an initials fallback. `Kbd` is a native `<kbd>`. `Separator` is a native `<hr>` for horizontal and an ARIA separator for vertical; `decorative` removes it from the accessibility tree.
@@ -627,9 +627,9 @@ These components do not add Workspace APIs, DataGrid behavior, or new token role
 ## Runtime and implementation notes
 
 - **Bundler consumption.** XUI is consumed through a bundler (Vite, Next, webpack, etc.). Development warnings are gated by the literal `process.env.NODE_ENV` expression so bundlers replace it at build time; production bundles contain no dev-warning bodies. A no-bundler native ESM browser is not a supported target.
-- **Engine DOM details.** Primitive engines may leave the following in SSR or hydrated markup; they are implementation details, not public API: generated ids prefixed `radix-`, `data-radix-collection-item`, `animation-duration:0s` on Tabs content, and inline positioning/`pointer-events` styles on `aria-hidden` internal inputs. The accepted range is exactly those; XUI rejects engine class names, engine-prefixed data attributes other than `data-radix-collection-item`, engine-prefixed custom properties, and engine types in public declarations. The public contract remains documented `.xui-*` classes, documented `data-*` states, and documented CSS variables.
+- **Engine DOM details.** Primitive engines may leave the following in SSR or hydrated markup; they are implementation details, not public API: generated ids prefixed `radix-`, `data-radix-collection-item`, `animation-duration:0s` on Tabs content, and inline positioning/`pointer-events` styles on `aria-hidden` internal inputs. The accepted range is exactly those; XUI rejects engine class names, engine-prefixed data attributes other than `data-radix-collection-item`, engine-prefixed custom properties, and engine types in public declarations. The public contract remains documented `.x-*` classes, documented `data-*` states, and documented CSS variables.
 - **Escape ownership.** When XUI owns Escape for the top overlay, it calls `preventDefault()` and `stopImmediatePropagation()`. Document-level Escape listeners registered after XUI do not run for that event; applications that must observe it should listen in the capture phase or check `defaultPrevented`. Within XUI, once a layer handles an Escape event, lower XUI layers do not close for that same event (the stack marks the event as handled).
-- **Toast scope capture.** `Toast.Viewport` captures the nearest `data-xui-theme`/`data-xui-density` at mount and carries it through the portal. Dynamic theme or density changes after mount are not re-captured; remount the viewport (for example with a `key`) to move it to a new scope.
+- **Toast scope capture.** `Toast.Viewport` captures the nearest `data-x-theme`/`data-x-density` at mount and carries it through the portal. Dynamic theme or density changes after mount are not re-captured; remount the viewport (for example with a `key`) to move it to a new scope.
 - **Menu submenu timing.** Submenus are supported with hover-only or keyboard-only input. Mixing a hover-opened submenu with a keyboard Escape inside the hover delay is explicitly unsupported; use keyboard-only interaction for deterministic Escape ownership.
 - **Controlled close.** `onOpenChange(false)` is emitted once per Escape even when the engine and XUI both request the close.
 
@@ -659,7 +659,7 @@ registers XUI layers before Tailwind's `utilities` layer:
 ```
 
 `trading-light.css` is the opt-in light companion. Import it as well if the
-application uses `data-xui-theme="trading-light"`.
+application uses `data-x-theme="trading-light"`.
 
 ### Scoping
 
@@ -667,8 +667,8 @@ Theme and density are CSS-cascade scoped. They are never carried by React
 Context and nested scopes work:
 
 ```html
-<div data-xui-theme="trading-dark" data-xui-density="compact">
-  <div data-xui-theme="trading-light" data-xui-density="comfortable">...</div>
+<div data-x-theme="trading-dark" data-x-density="compact">
+  <div data-x-theme="trading-light" data-x-density="comfortable">...</div>
 </div>
 ```
 
@@ -684,7 +684,7 @@ the density attribute is absent).
   `buy`, ...). Core packages never read domain tokens.
 
 A company theme imports `@xunserver/xui/theme/tokens.css` and supplies the complete
-semantic set under its own `data-xui-theme` value. It does not need to import
+semantic set under its own `data-x-theme` value. It does not need to import
 the official trading theme files.
 
 ### Tailwind bridge
@@ -701,12 +701,12 @@ Optional Tailwind CSS v4 bridge for the XUI semantic token contract.
 The bridge only claims namespaced utilities:
 
 ```text
-bg-xui-background
-bg-xui-surface
-text-xui-foreground
-border-xui-border
+bg-x-background
+bg-x-surface
+text-x-foreground
+border-x-border
 rounded-xui-control
-shadow-xui-floating
+shadow-x-floating
 font-xui-mono
 ```
 
@@ -764,7 +764,7 @@ throw. Fixed row height is required in 0.x.
 ### Geometry, density, and client boundary
 
 Grid geometry is fixed in 0.x: `rowHeight` controls body rows (default 32 px) and
-the header is 36 px via CSS. `data-xui-density` changes control sizing elsewhere
+the header is 36 px via CSS. `data-x-density` changes control sizing elsewhere
 but deliberately does not resize the grid. `DataGrid` is a Client Component
 (`'use client'`); mount it inside a Client Component in Next.js and keep its
 props reference-stable.
@@ -909,24 +909,24 @@ scroll viewport is the only scroll owner.
 Stable classes:
 
 ```text
-.xui-data-grid
-.xui-data-grid-viewport
-.xui-data-grid-header
-.xui-data-grid-header-cell
-.xui-data-grid-sort
-.xui-data-grid-resize-handle
-.xui-data-grid-body
-.xui-data-grid-row
-.xui-data-grid-cell
-.xui-data-grid-empty
+.x-data-grid
+.x-data-grid-viewport
+.x-data-grid-header
+.x-data-grid-header-cell
+.x-data-grid-sort
+.x-data-grid-resize-handle
+.x-data-grid-body
+.x-data-grid-row
+.x-data-grid-cell
+.x-data-grid-empty
 ```
 
 Stable state attributes: `data-selection-mode`, `data-column-id`, `data-row-id`,
 `data-row-index`, `data-row-parity`, `data-pinned`, `data-selected`,
 `data-focused`, `data-align`. Component variables use the `--data-grid-*` prefix
-and map semantic `--xui-*` tokens only. Rows use `data-row-parity` for stable
+and map semantic `--x-*` tokens only. Rows use `data-row-parity` for stable
 zebra striping, so scrolling does not shift the stripes. Row hover uses
-`--xui-surface-raised`; `data-focused` is present only while a cell actually has
+`--x-surface-raised`; `data-focused` is present only while a cell actually has
 focus, so the grid does not paint an initial focus ring.
 
 ### Benchmark

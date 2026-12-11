@@ -23,7 +23,7 @@ describe('NumberField', () => {
     )
     const input = view.container.querySelector('input')!
     expect(input.type).toBe('number')
-    expect(input.className).toBe('xui-number-field')
+    expect(input.className).toBe('x-number-field')
     expect(input.name).toBe('quantity')
     expect(input.min).toBe('0')
     expect(input.max).toBe('100')
@@ -60,7 +60,7 @@ describe('NumberField', () => {
     expect(input.disabled).toBe(true)
     expect(input.getAttribute('aria-invalid')).toBe('true')
     expect(input.hasAttribute('data-invalid')).toBe(true)
-    expect(input.id).toBe(view.container.querySelector('.xui-field-label')!.getAttribute('for'))
+    expect(input.id).toBe(view.container.querySelector('.x-field-label')!.getAttribute('for'))
     view.unmount()
   })
 })

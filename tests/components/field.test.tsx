@@ -42,7 +42,7 @@ describe('Field and Input', () => {
     const view = render(fieldDemo())
     const label = view.container.querySelector('label')!
     const input = view.container.querySelector('input')!
-    const description = view.container.querySelector('.xui-field-description')!
+    const description = view.container.querySelector('.x-field-description')!
 
     expect(label.htmlFor).toBe(input.id)
     expect(input.id).not.toBe('')
@@ -55,9 +55,9 @@ describe('Field and Input', () => {
 
   it('propagates invalid, required, and disabled without owning value', () => {
     const view = render(fieldDemo({ invalid: true, required: true, disabled: true }))
-    const root = view.container.querySelector('.xui-field')!
+    const root = view.container.querySelector('.x-field')!
     const input = view.container.querySelector('input')!
-    const error = view.container.querySelector('.xui-field-error')!
+    const error = view.container.querySelector('.x-field-error')!
 
     expect(root.hasAttribute('data-invalid')).toBe(true)
     expect(root.hasAttribute('data-required')).toBe(true)
@@ -73,7 +73,7 @@ describe('Field and Input', () => {
 
   it('renders no error element while valid, and drops the error reference', () => {
     const view = render(fieldDemo({ invalid: false }))
-    expect(view.container.querySelector('.xui-field-error')).toBeNull()
+    expect(view.container.querySelector('.x-field-error')).toBeNull()
     const describedBy = view.container.querySelector('input')!.getAttribute('aria-describedby')!
     expect(describedBy).not.toContain('-error')
     view.unmount()
@@ -112,7 +112,7 @@ describe('Field and Input', () => {
         createElement(Input, null),
       ),
     )
-    const root = view.container.querySelector('.xui-field')!
+    const root = view.container.querySelector('.x-field')!
     const input = view.container.querySelector('input')!
     expect(root.id).toBe('root-id')
     expect(input.id).toBe('custom-control')
@@ -159,8 +159,8 @@ describe('Field and Input', () => {
       ),
     )
     const input = view.container.querySelector('input')!
-    const description = view.container.querySelector('.xui-field-description')!
-    const error = view.container.querySelector('.xui-field-error')!
+    const description = view.container.querySelector('.x-field-description')!
+    const error = view.container.querySelector('.x-field-error')!
     const describedBy = (input.getAttribute('aria-describedby') ?? '').split(' ')
     expect(describedBy).toEqual(expect.arrayContaining([description.id, error.id]))
     view.unmount()
@@ -175,8 +175,8 @@ describe('Field and Input', () => {
         createElement(Input, null),
       ),
     )
-    const root = view.container.querySelector('.xui-field')!
-    const label = view.container.querySelector('.xui-field-label')!
+    const root = view.container.querySelector('.x-field')!
+    const label = view.container.querySelector('.x-field-label')!
     expect(root.hasAttribute('data-group')).toBe(true)
     expect(label.hasAttribute('for')).toBe(false)
     view.unmount()

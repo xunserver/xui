@@ -33,7 +33,7 @@ a11y:
     - Icon-only buttons must provide an accessible name.
 theming:
   classes:
-    - .xui-button
+    - .x-button
   dataAttributes:
     - data-disabled
     - data-loading

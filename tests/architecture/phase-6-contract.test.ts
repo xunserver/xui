@@ -173,33 +173,33 @@ describe('Phase 6 public contract', () => {
   it('uses only documented classes and data attributes in public CSS', () => {
     const css = readRepoText('packages/xui/src/styles.css')
     for (const marker of [
-      '.xui-toolbar',
-      '.xui-toolbar-item',
-      '.xui-toolbar-link',
-      '.xui-toolbar-separator',
-      '.xui-panel',
-      '.xui-panel-header',
-      '.xui-panel-body',
-      '.xui-resizable-root',
-      '.xui-resizable-panel',
-      '.xui-resizable-handle',
-      '.xui-table',
-      '.xui-table-header',
-      '.xui-table-body',
-      '.xui-table-row',
-      '.xui-table-head',
-      '.xui-table-cell',
-      '.xui-table-caption',
+      '.x-toolbar',
+      '.x-toolbar-item',
+      '.x-toolbar-link',
+      '.x-toolbar-separator',
+      '.x-panel',
+      '.x-panel-header',
+      '.x-panel-body',
+      '.x-resizable-root',
+      '.x-resizable-panel',
+      '.x-resizable-handle',
+      '.x-table',
+      '.x-table-header',
+      '.x-table-body',
+      '.x-table-row',
+      '.x-table-head',
+      '.x-table-cell',
+      '.x-table-caption',
       "[data-orientation='vertical']",
-      '--toolbar-bg: var(--xui-surface)',
-      '--toolbar-border: var(--xui-border)',
-      '--panel-bg: var(--xui-surface)',
-      '--panel-border: var(--xui-border)',
-      '--panel-header-bg: var(--xui-surface-raised)',
-      '--resizable-handle-bg: var(--xui-border)',
-      '--resizable-handle-active-bg: var(--xui-focus-ring)',
-      '--table-header-bg: var(--xui-surface-raised)',
-      '--table-row-hover-bg: var(--xui-muted)',
+      '--toolbar-bg: var(--x-surface)',
+      '--toolbar-border: var(--x-border)',
+      '--panel-bg: var(--x-surface)',
+      '--panel-border: var(--x-border)',
+      '--panel-header-bg: var(--x-surface-raised)',
+      '--resizable-handle-bg: var(--x-border)',
+      '--resizable-handle-active-bg: var(--x-focus-ring)',
+      '--table-header-bg: var(--x-surface-raised)',
+      '--table-row-hover-bg: var(--x-muted)',
     ]) {
       expect(css, marker).toContain(marker)
     }
@@ -215,8 +215,8 @@ describe('Phase 6 public contract', () => {
     ]) {
       expect(css, forbidden).not.toContain(forbidden)
     }
-    expect(cssBlock(css, '.xui-panel-body')).not.toContain('overflow')
-    expect(cssBlock(css, '.xui-table')).not.toContain('overflow')
+    expect(cssBlock(css, '.x-panel-body')).not.toContain('overflow')
+    expect(cssBlock(css, '.x-table')).not.toContain('overflow')
   })
 
   it('documents the component boundaries', () => {

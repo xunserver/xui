@@ -31,9 +31,9 @@ a11y:
     - 使用原生 dl/dt/dd 结构，让读屏器正确关联术语与描述。
 theming:
   classes:
-    - .xui-description-list
-    - .xui-description-list-description
-    - .xui-description-list-term
+    - .x-description-list
+    - .x-description-list-description
+    - .x-description-list-term
   dataAttributes: []
   cssVariables:
     - --description-list-term-fg

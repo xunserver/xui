@@ -29,7 +29,7 @@ a11y:
     - The label prop supplies the accessible name; the icon must not be the only source of meaning.
 theming:
   classes:
-    - .xui-icon-button
+    - .x-icon-button
   dataAttributes:
     - data-disabled
     - data-loading

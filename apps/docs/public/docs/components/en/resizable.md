@@ -35,9 +35,9 @@ a11y:
     - Resize handles use separator semantics with aria-valuenow/min/max and must be keyboard adjustable.
 theming:
   classes:
-    - .xui-resizable-handle
-    - .xui-resizable-panel
-    - .xui-resizable-root
+    - .x-resizable-handle
+    - .x-resizable-panel
+    - .x-resizable-root
   dataAttributes:
     - data-disabled
     - data-orientation
@@ -142,9 +142,9 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 
 **Classes**
 
-- `.xui-resizable-handle`
-- `.xui-resizable-panel`
-- `.xui-resizable-root`
+- `.x-resizable-handle`
+- `.x-resizable-panel`
+- `.x-resizable-root`
 
 **Data attributes**
 

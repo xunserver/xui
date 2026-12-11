@@ -38,7 +38,7 @@ function activate(element: Element): void {
 }
 
 function tabs(container: HTMLDivElement): Element {
-  const element = container.querySelector('.xui-tabs')
+  const element = container.querySelector('.x-tabs')
   if (element === null) throw new Error('tabs not rendered')
   return element
 }

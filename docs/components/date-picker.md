@@ -60,7 +60,7 @@ a11y:
     - "任何完整输入只要不是真实日期、超出 min/max 或被 isDateDisabled 拒绝，就视为非法：不会调用 onValueChange，隐藏表单输入保持为空，并报告 onInvalidChange；不完整输入的判定相同。"
     - "Escape 在不调用 onValueChange 的情况下恢复最近一次提交的值；展开的浮层只把 Escape 用于关闭。非法显示值在失焦时保留用户输入。"
 theming:
-  classes: [".xui-date-picker", ".xui-date-picker-field", ".xui-date-picker-segment"]
+  classes: [".x-date-picker", ".x-date-picker-field", ".x-date-picker-segment"]
   dataAttributes: ["data-invalid", "data-disabled", "data-readonly"]
   cssVariables: []
 related: ["calendar", "field", "popover"]

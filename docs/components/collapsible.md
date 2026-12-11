@@ -34,10 +34,10 @@ a11y:
     - 触发器通过 aria-expanded 和 aria-controls 与区域关联。
 theming:
   classes:
-    - .xui-collapsible
-    - .xui-collapsible-content
-    - .xui-collapsible-indicator
-    - .xui-collapsible-trigger
+    - .x-collapsible
+    - .x-collapsible-content
+    - .x-collapsible-indicator
+    - .x-collapsible-trigger
   dataAttributes: []
   cssVariables:
     - --collapsible-trigger-hover-bg

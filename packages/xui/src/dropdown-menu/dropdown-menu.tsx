@@ -87,7 +87,7 @@ export const DropdownMenuTrigger = forwardRef<HTMLElement, DropdownMenuTriggerPr
   function DropdownMenuTrigger({ className, type = 'button', render, ...props }, ref) {
     const ownProps: Record<string, unknown> = {
       ...props,
-      className: joinClassNames('xui-menu-trigger', className),
+      className: joinClassNames('x-menu-trigger', className),
     }
     if (render !== undefined) {
       const composed = composeRender(render, ownProps, ref)
@@ -136,7 +136,7 @@ export const DropdownMenuContent = forwardRef<HTMLDivElement, DropdownMenuConten
           keepInView={keepInView}
           viewportPadding={viewportPadding}
           onDismiss={onDismiss}
-          className={joinClassNames('xui-menu-content', className)}
+          className={joinClassNames('x-menu-content', className)}
         >
           {children}
         </MenuOverlayContent>
@@ -150,7 +150,7 @@ export interface DropdownMenuGroupProps extends ComponentPropsWithoutRef<'div'> 
 export const DropdownMenuGroup = forwardRef<HTMLDivElement, DropdownMenuGroupProps>(
   function DropdownMenuGroup({ className, ...props }, ref) {
     return (
-      <MenuOverlayGroup {...props} ref={ref} className={joinClassNames('xui-menu-group', className)} />
+      <MenuOverlayGroup {...props} ref={ref} className={joinClassNames('x-menu-group', className)} />
     )
   },
 )
@@ -160,7 +160,7 @@ export interface DropdownMenuLabelProps extends ComponentPropsWithoutRef<'div'> 
 export const DropdownMenuLabel = forwardRef<HTMLDivElement, DropdownMenuLabelProps>(
   function DropdownMenuLabel({ className, ...props }, ref) {
     return (
-      <MenuOverlayLabel {...props} ref={ref} className={joinClassNames('xui-menu-label', className)} />
+      <MenuOverlayLabel {...props} ref={ref} className={joinClassNames('x-menu-label', className)} />
     )
   },
 )
@@ -173,7 +173,7 @@ export const DropdownMenuSeparator = forwardRef<HTMLDivElement, DropdownMenuSepa
       <MenuOverlaySeparator
         {...props}
         ref={ref}
-        className={joinClassNames('xui-menu-separator', className)}
+        className={joinClassNames('x-menu-separator', className)}
       />
     )
   },
@@ -202,7 +202,7 @@ export const DropdownMenuItem = forwardRef<HTMLDivElement, DropdownMenuItemProps
   ) {
     const ownProps: Record<string, unknown> = {
       ...props,
-      className: joinClassNames('xui-menu-item', className),
+      className: joinClassNames('x-menu-item', className),
       children,
     }
     if (render !== undefined) {
@@ -247,9 +247,9 @@ export const DropdownMenuCheckboxItem = forwardRef<HTMLDivElement, DropdownMenuC
       <MenuOverlayCheckboxItem
         {...props}
         ref={ref}
-        className={joinClassNames('xui-menu-checkbox-item', className)}
+        className={joinClassNames('x-menu-checkbox-item', className)}
       >
-        <MenuOverlayItemIndicator className="xui-menu-item-indicator">
+        <MenuOverlayItemIndicator className="x-menu-item-indicator">
           <CheckIcon />
         </MenuOverlayItemIndicator>
         {children}
@@ -278,7 +278,7 @@ export const DropdownMenuRadioGroup = forwardRef<HTMLDivElement, DropdownMenuRad
         defaultValue={defaultValue}
         onValueChange={onValueChange}
         wrapFocus={wrapFocus}
-        className={joinClassNames('xui-menu-radio-group', className)}
+        className={joinClassNames('x-menu-radio-group', className)}
       />
     )
   },
@@ -296,9 +296,9 @@ export const DropdownMenuRadioItem = forwardRef<HTMLDivElement, DropdownMenuRadi
       <MenuOverlayRadioItem
         {...props}
         ref={ref}
-        className={joinClassNames('xui-menu-radio-item', className)}
+        className={joinClassNames('x-menu-radio-item', className)}
       >
-        <MenuOverlayItemIndicator className="xui-menu-item-indicator">
+        <MenuOverlayItemIndicator className="x-menu-item-indicator">
           <CheckIcon />
         </MenuOverlayItemIndicator>
         {children}
@@ -326,7 +326,7 @@ export const DropdownMenuSubTrigger = forwardRef<HTMLDivElement, DropdownMenuSub
     )
     const ownProps: Record<string, unknown> = {
       ...props,
-      className: joinClassNames('xui-menu-sub-trigger', className),
+      className: joinClassNames('x-menu-sub-trigger', className),
       children: content,
     }
     if (render !== undefined) {
@@ -387,7 +387,7 @@ export const DropdownMenuSubContent = forwardRef<HTMLDivElement, DropdownMenuSub
           keepInView={keepInView}
           viewportPadding={viewportPadding}
           onDismiss={onDismiss}
-          className={joinClassNames('xui-menu-sub-content', className)}
+          className={joinClassNames('x-menu-sub-content', className)}
         >
           {children}
         </MenuOverlaySubContent>

@@ -45,9 +45,9 @@ a11y:
     - Non-modal content must remain keyboard operable; the trigger should expose its expanded state.
 theming:
   classes:
-    - .xui-popover-close
-    - .xui-popover-content
-    - .xui-popover-trigger
+    - .x-popover-close
+    - .x-popover-content
+    - .x-popover-trigger
   dataAttributes: []
   cssVariables:
     - --popover-bg

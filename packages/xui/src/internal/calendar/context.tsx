@@ -2,14 +2,14 @@
 
 import { createContext, useContext } from 'react'
 import type { EngineCalendarState } from '../engine/adapter.js'
-import type { XuiDate } from '../../shared/date-types.js'
+import type { XDate } from '../../shared/date-types.js'
 
 export interface CalendarContextValue {
   state: EngineCalendarState
   title: string
   titleId: string
   locale: string
-  today: XuiDate
+  today: XDate
 }
 
 export const CalendarContext = createContext<CalendarContextValue | null>(null)

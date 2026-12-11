@@ -16,7 +16,7 @@ export default function TooltipAlignment() {
         flexWrap: 'wrap',
         justifyContent: 'space-between',
         gap: 8,
-        paddingInline: 'var(--xui-space-6)',
+        paddingInline: 'var(--x-space-6)',
       }}
     >
       {placements.map(({ align, label, alignmentOffset }) => (

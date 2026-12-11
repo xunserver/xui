@@ -35,8 +35,8 @@ a11y:
     - Each toggle uses aria-pressed; the group needs an accessible name.
 theming:
   classes:
-    - .xui-toggle-group
-    - .xui-toggle-group-item
+    - .x-toggle-group
+    - .x-toggle-group-item
   dataAttributes:
     - data-orientation
     - data-size

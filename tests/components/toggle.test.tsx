@@ -15,7 +15,7 @@ describe('Toggle', () => {
     expect(button.type).toBe('button')
     expect(button.getAttribute('aria-pressed')).toBe('false')
     expect(button.getAttribute('data-state')).toBe('off')
-    expect(button.className).toBe('xui-toggle')
+    expect(button.className).toBe('x-toggle')
     view.unmount()
   })
 

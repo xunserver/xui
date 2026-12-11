@@ -26,9 +26,9 @@ a11y:
     - Images need alt text; decorative avatars should use empty alt or be hidden from assistive technology.
 theming:
   classes:
-    - .xui-avatar
-    - .xui-avatar-fallback
-    - .xui-avatar-image
+    - .x-avatar
+    - .x-avatar-fallback
+    - .x-avatar-image
   dataAttributes:
     - data-shape
     - data-size
@@ -104,9 +104,9 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 
 **Classes**
 
-- `.xui-avatar`
-- `.xui-avatar-fallback`
-- `.xui-avatar-image`
+- `.x-avatar`
+- `.x-avatar-fallback`
+- `.x-avatar-image`
 
 **Data attributes**
 

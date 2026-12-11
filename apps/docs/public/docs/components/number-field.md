@@ -28,7 +28,7 @@ a11y:
     - 保留原生 number 语义；范围与步长应同时通过可见说明表达。
 theming:
   classes:
-    - .xui-number-field
+    - .x-number-field
   dataAttributes:
     - data-disabled
     - data-invalid
@@ -117,7 +117,7 @@ import { NumberField } from '@xunserver/xui'
 
 **类名**
 
-- `.xui-number-field`
+- `.x-number-field`
 
 **数据属性**
 

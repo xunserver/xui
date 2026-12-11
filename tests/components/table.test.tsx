@@ -79,7 +79,7 @@ describe('Table public parts', () => {
     )
     const table = container.firstElementChild!
     expect(table.tagName).toBe('TABLE')
-    expect(table.classList.contains('xui-table')).toBe(true)
+    expect(table.classList.contains('x-table')).toBe(true)
     expect(container.querySelector('table > thead > tr > th')?.textContent).toBe('Symbol')
     expect(container.querySelector('table > tbody > tr > td')?.textContent).toBe('AAPL')
     expect(container.querySelector('table > tfoot > tr > td')?.textContent).toBe('Total')

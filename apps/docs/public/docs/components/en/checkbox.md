@@ -27,8 +27,8 @@ a11y:
     - Use native checkbox semantics and aria-checked; expose the indeterminate state as mixed.
 theming:
   classes:
-    - .xui-checkbox
-    - .xui-checkbox-indicator
+    - .x-checkbox
+    - .x-checkbox-indicator
   dataAttributes:
     - data-disabled
     - data-invalid
@@ -106,8 +106,8 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 
 **Classes**
 
-- `.xui-checkbox`
-- `.xui-checkbox-indicator`
+- `.x-checkbox`
+- `.x-checkbox-indicator`
 
 **Data attributes**
 

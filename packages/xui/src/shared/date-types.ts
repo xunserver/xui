@@ -1,1 +1,1 @@
-export type XuiDate = `${number}-${number}-${number}`
+export type XDate = `${number}-${number}-${number}`

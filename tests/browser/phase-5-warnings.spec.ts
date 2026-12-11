@@ -10,7 +10,7 @@ test.describe('development diagnostics', () => {
     await page.goto('/?warnings=1')
     await page.getByTestId('warning-probe').waitFor()
     await page.waitForTimeout(300)
-    expect(errors.filter((text) => text.includes('[xui]'))).toEqual([])
+    expect(errors.filter((text) => text.includes('[x]'))).toEqual([])
   })
 
   test('development builds warn', async ({ page }, testInfo) => {
@@ -22,7 +22,7 @@ test.describe('development diagnostics', () => {
     await page.goto('/?warnings=1')
     await page.getByTestId('warning-probe').waitFor()
     await expect
-      .poll(() => errors.filter((text) => text.includes('[xui]')).length)
+      .poll(() => errors.filter((text) => text.includes('[x]')).length)
       .toBeGreaterThanOrEqual(2)
   })
 })

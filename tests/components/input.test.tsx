@@ -33,7 +33,7 @@ describe('Input', () => {
       ),
     )
     const input = container.querySelector('input')!
-    expect(input.className).toBe('xui-input extra')
+    expect(input.className).toBe('x-input extra')
     expect(input.name).toBe('symbol')
     expect(input.getAttribute('form')).toBe('trade-form')
     expect(input.min).toBe('1')

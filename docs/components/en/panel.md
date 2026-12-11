@@ -30,9 +30,9 @@ a11y:
     - Use appropriate heading levels in the panel header; the scroll region must be keyboard reachable.
 theming:
   classes:
-    - .xui-panel
-    - .xui-panel-body
-    - .xui-panel-header
+    - .x-panel
+    - .x-panel-body
+    - .x-panel-header
   dataAttributes: []
   cssVariables:
     - --panel-bg

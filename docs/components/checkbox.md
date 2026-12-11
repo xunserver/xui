@@ -28,8 +28,8 @@ a11y:
     - 使用原生 checkbox 语义和 aria-checked；不确定状态应暴露为 mixed。
 theming:
   classes:
-    - .xui-checkbox
-    - .xui-checkbox-indicator
+    - .x-checkbox
+    - .x-checkbox-indicator
   dataAttributes:
     - data-disabled
     - data-invalid

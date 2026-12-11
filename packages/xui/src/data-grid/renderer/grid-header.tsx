@@ -36,7 +36,7 @@ export function GridHeader<T>(props: GridHeaderProps<T>): ReactNode {
 
   return (
     <div
-      className="xui-data-grid-header"
+      className="x-data-grid-header"
       role="row"
       aria-rowindex={1}
       style={{ width: columns.totalWidth, minWidth: '100%' }}
@@ -63,7 +63,7 @@ export function GridHeader<T>(props: GridHeaderProps<T>): ReactNode {
                     : 'none'
                 : undefined
             }
-            className="xui-data-grid-header-cell"
+            className="x-data-grid-header-cell"
             data-column-id={column.id}
             tabIndex={-1}
             onKeyDown={(event) => {
@@ -80,7 +80,7 @@ export function GridHeader<T>(props: GridHeaderProps<T>): ReactNode {
               }
               if (event.key === 'ArrowDown' || event.key === 'Enter' || event.key === ' ') {
                 const control = cell.querySelector<HTMLElement>(
-                  '.xui-data-grid-sort, .xui-data-grid-resize-handle',
+                  '.x-data-grid-sort, .x-data-grid-resize-handle',
                 )
                 if (control !== null) {
                   event.preventDefault()
@@ -97,42 +97,42 @@ export function GridHeader<T>(props: GridHeaderProps<T>): ReactNode {
             }}
             onDrop={(event) => {
               event.preventDefault()
-              const sourceId = event.dataTransfer.getData('text/xui-data-grid-column')
+              const sourceId = event.dataTransfer.getData('text/x-data-grid-column')
               if (sourceId !== '') onReorder(sourceId, column.id)
             }}
           >
             <div
-              className="xui-data-grid-header-label"
+              className="x-data-grid-header-label"
               draggable
               onDragStart={(event) => {
-                event.dataTransfer.setData('text/xui-data-grid-column', column.id)
+                event.dataTransfer.setData('text/x-data-grid-column', column.id)
                 event.dataTransfer.effectAllowed = 'move'
               }}
             >
               {sortable ? (
                 <button
                   type="button"
-                  className="xui-data-grid-sort"
+                  className="x-data-grid-sort"
                   tabIndex={-1}
                   onClick={(event) => onToggleSort(column.id, event.shiftKey)}
                   onKeyDown={(event) => {
                     if (event.key !== 'ArrowRight') return
                     const handle = event.currentTarget
                       .closest('[role="columnheader"]')
-                      ?.querySelector<HTMLElement>('.xui-data-grid-resize-handle')
+                      ?.querySelector<HTMLElement>('.x-data-grid-resize-handle')
                     if (handle !== null && handle !== undefined) {
                       event.preventDefault()
                       handle.focus()
                     }
                   }}
                 >
-                  <span className="xui-data-grid-sort-label">{content}</span>
-                  <span className="xui-data-grid-sort-indicator" aria-hidden="true">
+                  <span className="x-data-grid-sort-label">{content}</span>
+                  <span className="x-data-grid-sort-indicator" aria-hidden="true">
                     {direction === 'asc' ? '▲' : direction === 'desc' ? '▼' : ''}
                   </span>
                 </button>
               ) : (
-                <span className="xui-data-grid-sort-label">{content}</span>
+                <span className="x-data-grid-sort-label">{content}</span>
               )}
             </div>
             {column.column.resizable === false ? null : (
@@ -144,7 +144,7 @@ export function GridHeader<T>(props: GridHeaderProps<T>): ReactNode {
                 aria-valuemin={column.column.minWidth ?? DEFAULT_MIN_COLUMN_WIDTH}
                 aria-valuemax={column.column.maxWidth ?? DEFAULT_MAX_COLUMN_WIDTH}
                 tabIndex={-1}
-                className="xui-data-grid-resize-handle"
+                className="x-data-grid-resize-handle"
                 onPointerDown={(event) => onResizeStart(event, column)}
                 onKeyDown={(event) => {
                   if (event.key === 'ArrowLeft') {
@@ -155,7 +155,7 @@ export function GridHeader<T>(props: GridHeaderProps<T>): ReactNode {
                     onResizeKey(column, 16)
                   } else if (event.key === 'ArrowUp') {
                     const sort = event.currentTarget.parentElement?.querySelector<HTMLElement>(
-                      '.xui-data-grid-sort',
+                      '.x-data-grid-sort',
                     )
                     if (sort !== null && sort !== undefined) {
                       event.preventDefault()

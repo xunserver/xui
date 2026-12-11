@@ -28,7 +28,7 @@ a11y:
     - Skeleton is aria-hidden; loading needs a separate text or Spinner announcement.
 theming:
   classes:
-    - .xui-skeleton
+    - .x-skeleton
   dataAttributes:
     - data-shape
   cssVariables:
@@ -98,7 +98,7 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 
 **Classes**
 
-- `.xui-skeleton`
+- `.x-skeleton`
 
 **Data attributes**
 

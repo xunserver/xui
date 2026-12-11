@@ -15,7 +15,7 @@ describe('Textarea', () => {
       createElement(Textarea, { 'aria-label': 'Notes', name: 'notes', rows: 4, defaultValue: 'Hi' }),
     )
     const textarea = view.container.querySelector('textarea')!
-    expect(textarea.className).toBe('xui-textarea')
+    expect(textarea.className).toBe('x-textarea')
     expect(textarea.name).toBe('notes')
     expect(textarea.rows).toBe(4)
     expect(textarea.value).toBe('Hi')
@@ -48,9 +48,9 @@ describe('Textarea', () => {
       ),
     )
     const textarea = view.container.querySelector('textarea')!
-    const label = view.container.querySelector('.xui-field-label')!
-    const description = view.container.querySelector('.xui-field-description')!
-    const error = view.container.querySelector('.xui-field-error')!
+    const label = view.container.querySelector('.x-field-label')!
+    const description = view.container.querySelector('.x-field-description')!
+    const error = view.container.querySelector('.x-field-error')!
     expect(textarea.id).toBe(label.getAttribute('for'))
     expect(textarea.required).toBe(true)
     expect(textarea.getAttribute('aria-invalid')).toBe('true')

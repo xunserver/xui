@@ -60,7 +60,7 @@ export const PopoverTrigger = forwardRef<HTMLButtonElement, PopoverTriggerProps>
         {...props}
         ref={ref}
         type={type}
-        className={joinClassNames('xui-popover-trigger', className)}
+        className={joinClassNames('x-popover-trigger', className)}
       />
     )
   },
@@ -103,7 +103,7 @@ export const PopoverContent = forwardRef<HTMLDivElement, PopoverContentProps>(
           avoidCollisions={keepInView}
           collisionPadding={viewportPadding}
           onDismiss={onDismiss}
-          className={joinClassNames('xui-popover-content', className)}
+          className={joinClassNames('x-popover-content', className)}
         >
           {children}
         </FloatingOverlayContent>
@@ -121,7 +121,7 @@ export const PopoverClose = forwardRef<HTMLButtonElement, PopoverCloseProps>(
         {...props}
         ref={ref}
         type={type}
-        className={joinClassNames('xui-popover-close', className)}
+        className={joinClassNames('x-popover-close', className)}
       />
     )
   },

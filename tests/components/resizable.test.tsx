@@ -72,11 +72,11 @@ describe('Resizable public parts', () => {
         createElement(ResizablePanel, { id: 'main' }, 'Main'),
       ),
     )
-    expect(container.querySelector('.xui-resizable-root')?.getAttribute('data-orientation')).toBe(
+    expect(container.querySelector('.x-resizable-root')?.getAttribute('data-orientation')).toBe(
       'horizontal',
     )
-    expect(container.querySelector('.xui-resizable-panel')).not.toBeNull()
-    expect(container.querySelector('.xui-resizable-handle')?.getAttribute('data-orientation')).toBe(
+    expect(container.querySelector('.x-resizable-panel')).not.toBeNull()
+    expect(container.querySelector('.x-resizable-handle')?.getAttribute('data-orientation')).toBe(
       'vertical',
     )
   })

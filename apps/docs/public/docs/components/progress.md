@@ -29,7 +29,7 @@ a11y:
     - 使用 progressbar 语义，并提供 label 与当前值；不确定状态不要伪造百分比。
 theming:
   classes:
-    - .xui-progress
+    - .x-progress
   dataAttributes:
     - data-state
   cssVariables:
@@ -103,7 +103,7 @@ import { Progress } from '@xunserver/xui'
 
 **类名**
 
-- `.xui-progress`
+- `.x-progress`
 
 **数据属性**
 
@@ -150,7 +150,7 @@ export default function ProgressValues() {
     <div data-testid="example-progress-values" style={{ display: 'grid', gap: 12 }}>
       {values.map((value) => (
         <div key={value} style={{ display: 'grid', gap: 4 }}>
-          <span style={{ fontSize: 'var(--xui-font-size-sm)', color: 'var(--xui-muted-foreground)' }}>
+          <span style={{ fontSize: 'var(--x-font-size-sm)', color: 'var(--x-muted-foreground)' }}>
             {value}% complete
           </span>
           <Progress value={value} max={100} label={`${value}% complete`} />

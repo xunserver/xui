@@ -19,7 +19,7 @@ export const ButtonGroup = forwardRef<HTMLDivElement, ButtonGroupProps>(function
       {...props}
       ref={ref}
       role={role}
-      className={joinClassNames('xui-button-group', className)}
+      className={joinClassNames('x-button-group', className)}
       data-orientation={orientation}
     />
   )

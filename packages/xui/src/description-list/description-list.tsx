@@ -8,7 +8,7 @@ export interface DescriptionListRootProps extends ComponentPropsWithoutRef<'dl'>
 export const DescriptionListRoot = forwardRef<HTMLDListElement, DescriptionListRootProps>(
   function DescriptionListRoot({ className, ...props }, ref) {
     return (
-      <dl {...props} ref={ref} className={joinClassNames('xui-description-list', className)} />
+      <dl {...props} ref={ref} className={joinClassNames('x-description-list', className)} />
     )
   },
 )
@@ -18,7 +18,7 @@ export interface DescriptionListTermProps extends ComponentPropsWithoutRef<'dt'>
 export const DescriptionListTerm = forwardRef<HTMLElement, DescriptionListTermProps>(
   function DescriptionListTerm({ className, ...props }, ref) {
     return (
-      <dt {...props} ref={ref} className={joinClassNames('xui-description-list-term', className)} />
+      <dt {...props} ref={ref} className={joinClassNames('x-description-list-term', className)} />
     )
   },
 )
@@ -33,7 +33,7 @@ export const DescriptionListDescription = forwardRef<
     <dd
       {...props}
       ref={ref}
-      className={joinClassNames('xui-description-list-description', className)}
+      className={joinClassNames('x-description-list-description', className)}
     />
   )
 })

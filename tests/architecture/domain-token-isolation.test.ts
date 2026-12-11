@@ -31,9 +31,9 @@ function walk(directory: string): string[] {
 describe('domain token isolation', () => {
   it('defines every optional domain token in both official trading themes', () => {
     for (const theme of ['trading-dark', 'trading-light']) {
-      const tokens = themeTokens(`packages/xui/src/theme/${theme}.css`, `[data-xui-theme='${theme}']`)
+      const tokens = themeTokens(`packages/xui/src/theme/${theme}.css`, `[data-x-theme='${theme}']`)
       for (const name of domainTokens) {
-        expect(tokens.has(`--xui-${name}`), `${theme} ${name}`).toBe(true)
+        expect(tokens.has(`--x-${name}`), `${theme} ${name}`).toBe(true)
       }
     }
   })
@@ -53,8 +53,8 @@ describe('domain token isolation', () => {
       for (const file of files) {
         const source = readFileSync(file, 'utf8')
         for (const name of domainTokens) {
-          if (source.includes(`--xui-${name}`)) {
-            hits.push(`${path.relative(repoRoot(), file)} mentions --xui-${name}`)
+          if (source.includes(`--x-${name}`)) {
+            hits.push(`${path.relative(repoRoot(), file)} mentions --x-${name}`)
           }
         }
       }

@@ -116,7 +116,7 @@ export const DrawerOverlayContent = forwardRef<HTMLDivElement, DrawerOverlayCont
         }}
         onPointerDownOutside={() => onDismiss?.('outside-press')}
       >
-        <div ref={setHost} className="xui-modal-portal-host" />
+        <div ref={setHost} className="x-modal-portal-host" />
         <PortalContainerProvider container={host}>{children}</PortalContainerProvider>
       </EngineDialog.Content>
     )

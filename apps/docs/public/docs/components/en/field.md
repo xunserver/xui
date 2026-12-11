@@ -36,10 +36,10 @@ a11y:
     - Field connects ids, aria-describedby, aria-invalid, and required; error text must be announced.
 theming:
   classes:
-    - .xui-field
-    - .xui-field-description
-    - .xui-field-error
-    - .xui-field-label
+    - .x-field
+    - .x-field-description
+    - .x-field-error
+    - .x-field-label
   dataAttributes:
     - data-disabled
     - data-group
@@ -194,10 +194,10 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 
 **Classes**
 
-- `.xui-field`
-- `.xui-field-description`
-- `.xui-field-error`
-- `.xui-field-label`
+- `.x-field`
+- `.x-field-description`
+- `.x-field-error`
+- `.x-field-label`
 
 **Data attributes**
 
@@ -259,7 +259,7 @@ export default function FieldValidation() {
 
   return (
     <div data-testid="example-field-validation">
-      <form noValidate onSubmit={handleSubmit} style={{ display: 'grid', gap: 'var(--xui-space-3)', justifyItems: 'start' }}>
+      <form noValidate onSubmit={handleSubmit} style={{ display: 'grid', gap: 'var(--x-space-3)', justifyItems: 'start' }}>
         <Field.Root invalid={invalid} hasError>
           <Field.Label>Email</Field.Label>
           <Input

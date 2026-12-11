@@ -24,7 +24,7 @@ a11y:
     - Hidden only from sight; focusable children remain in the focus order.
 theming:
   classes:
-    - .xui-visually-hidden
+    - .x-visually-hidden
   dataAttributes: []
   cssVariables: []
 related: []

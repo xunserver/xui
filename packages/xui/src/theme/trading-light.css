@@ -2,45 +2,45 @@
 
 /*
  * Official light companion to trading-dark. Applications opt in with
- * data-xui-theme="trading-light"; importing this file does not change the
+ * data-x-theme="trading-light"; importing this file does not change the
  * default dark theme.
  */
-@layer xui.tokens {
-  [data-xui-theme='trading-light'] {
+@layer x.tokens {
+  [data-x-theme='trading-light'] {
     color-scheme: light;
 
-    --xui-background: var(--xui-gray-50);
-    --xui-foreground: var(--xui-gray-900);
-    --xui-surface: var(--xui-gray-0);
-    --xui-surface-raised: var(--xui-gray-0);
-    --xui-surface-sunken: var(--xui-gray-100);
-    --xui-muted: var(--xui-gray-100);
-    --xui-muted-foreground: var(--xui-gray-650);
-    --xui-border: var(--xui-gray-500);
-    --xui-border-strong: var(--xui-gray-600);
-    --xui-primary: var(--xui-blue-700);
-    --xui-primary-foreground: var(--xui-gray-0);
-    --xui-danger: var(--xui-red-700);
-    --xui-success: var(--xui-green-700);
-    --xui-warning: var(--xui-amber-700);
-    --xui-info: var(--xui-blue-700);
-    --xui-focus-ring: var(--xui-blue-600);
-    --xui-shadow-floating: 0 8px 24px rgb(15 23 32 / 0.12);
-    --xui-shadow-modal: 0 24px 64px rgb(15 23 32 / 0.2);
-    --xui-radius-control: var(--xui-radius-sm);
-    --xui-radius-surface: var(--xui-radius-md);
-    --xui-radius-overlay: var(--xui-radius-lg);
+    --x-background: var(--x-gray-50);
+    --x-foreground: var(--x-gray-900);
+    --x-surface: var(--x-gray-0);
+    --x-surface-raised: var(--x-gray-0);
+    --x-surface-sunken: var(--x-gray-100);
+    --x-muted: var(--x-gray-100);
+    --x-muted-foreground: var(--x-gray-650);
+    --x-border: var(--x-gray-500);
+    --x-border-strong: var(--x-gray-600);
+    --x-primary: var(--x-blue-700);
+    --x-primary-foreground: var(--x-gray-0);
+    --x-danger: var(--x-red-700);
+    --x-success: var(--x-green-700);
+    --x-warning: var(--x-amber-700);
+    --x-info: var(--x-blue-700);
+    --x-focus-ring: var(--x-blue-600);
+    --x-shadow-floating: 0 8px 24px rgb(15 23 32 / 0.12);
+    --x-shadow-modal: 0 24px 64px rgb(15 23 32 / 0.2);
+    --x-radius-control: var(--x-radius-sm);
+    --x-radius-surface: var(--x-radius-md);
+    --x-radius-overlay: var(--x-radius-lg);
     /*
      * Optional trading domain tokens. Core components must not read these.
      * BUY/SELL/BID/ASK are market vocabulary, not Core component variants.
      */
-    --xui-market-up: var(--xui-green-700);
-    --xui-market-down: var(--xui-red-700);
-    --xui-profit: var(--xui-green-700);
-    --xui-loss: var(--xui-red-700);
-    --xui-buy: var(--xui-blue-700);
-    --xui-sell: var(--xui-red-700);
-    --xui-bid: var(--xui-blue-700);
-    --xui-ask: var(--xui-red-700);
+    --x-market-up: var(--x-green-700);
+    --x-market-down: var(--x-red-700);
+    --x-profit: var(--x-green-700);
+    --x-loss: var(--x-red-700);
+    --x-buy: var(--x-blue-700);
+    --x-sell: var(--x-red-700);
+    --x-bid: var(--x-blue-700);
+    --x-ask: var(--x-red-700);
   }
 }

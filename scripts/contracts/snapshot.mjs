@@ -317,7 +317,7 @@ function semanticTokens() {
     const values = new Map(base)
     for (const [name, value] of cssVariables([`packages/xui/src/theme/${theme}.css`])) values.set(name, value)
     themes[theme] = sortObject(
-      Object.fromEntries([...values].filter(([name]) => name.startsWith('--xui-'))),
+      Object.fromEntries([...values].filter(([name]) => name.startsWith('--x-'))),
     )
   }
   return themes
@@ -330,10 +330,10 @@ function cssContract() {
     .map((file) => read(file))
     .join('\n')
   return {
-    classes: sortUnique([...text.matchAll(/\.(xui-[A-Za-z0-9-]+)/g)].map((match) => `.${match[1]}`)),
+    classes: sortUnique([...text.matchAll(/\.(x-[A-Za-z0-9-]+)/g)].map((match) => `.${match[1]}`)),
     dataAttributes: sortUnique([...text.matchAll(/(data-[A-Za-z0-9-]+)/g)].map((match) => match[1])),
-    semanticVariables: sortUnique([...`${text}\n${themeText}`.matchAll(/(--xui-[A-Za-z0-9-]+)\s*:/g)].map((match) => match[1])),
-    componentVariables: sortUnique([...text.matchAll(/(--(?!xui-)[A-Za-z0-9-]+)\s*:/g)].map((match) => match[1])),
+    semanticVariables: sortUnique([...`${text}\n${themeText}`.matchAll(/(--x-[A-Za-z0-9-]+)\s*:/g)].map((match) => match[1])),
+    componentVariables: sortUnique([...text.matchAll(/(--(?!x-)[A-Za-z0-9-]+)\s*:/g)].map((match) => match[1])),
   }
 }
 
@@ -468,7 +468,7 @@ if (command === '--check' || command === '--update') {
       for (const error of errors) console.error(`contracts: ${error}`)
       process.exit(1)
     }
-    const directory = path.join(tmpdir(), `xui-contracts-${process.pid}`)
+    const directory = path.join(tmpdir(), `x-contracts-${process.pid}`)
     mkdirSync(directory, { recursive: true })
     const drift = []
     for (const [name, content] of Object.entries(contracts)) {

@@ -165,7 +165,7 @@ export const ContextMenuOverlayContent = forwardRef<HTMLDivElement, ContextMenuO
         ref={ref}
         style={
           {
-            '--xui-floating-available-width': 'var(--radix-popper-available-width, 100vw)',
+            '--x-floating-available-width': 'var(--radix-popper-available-width, 100vw)',
             ...style,
           } as CSSProperties
         }
@@ -221,7 +221,7 @@ export const ContextMenuOverlaySubContent = forwardRef<
       ref={ref}
       style={
         {
-          '--xui-floating-available-width': 'var(--radix-popper-available-width, 100vw)',
+          '--x-floating-available-width': 'var(--radix-popper-available-width, 100vw)',
           ...style,
         } as CSSProperties
       }

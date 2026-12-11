@@ -25,7 +25,7 @@ a11y:
     - Do not rely on color alone; badge text should explain the status.
 theming:
   classes:
-    - .xui-badge
+    - .x-badge
   dataAttributes:
     - data-tone
   cssVariables:

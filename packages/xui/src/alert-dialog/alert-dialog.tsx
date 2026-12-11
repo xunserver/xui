@@ -49,7 +49,7 @@ export const AlertDialogTrigger = forwardRef<HTMLElement, AlertDialogTriggerProp
   function AlertDialogTrigger({ className, type = 'button', render, ...props }, ref) {
     const ownProps: Record<string, unknown> = {
       ...props,
-      className: joinClassNames('xui-alert-dialog-trigger', className),
+      className: joinClassNames('x-alert-dialog-trigger', className),
     }
     if (render !== undefined) {
       const composed = composeRender(render, ownProps, ref)
@@ -73,12 +73,12 @@ export const AlertDialogContent = forwardRef<HTMLDivElement, AlertDialogContentP
   function AlertDialogContent({ className, onDismiss, children, ...props }, ref) {
     return (
       <AlertDialogOverlayPortal>
-        <AlertDialogOverlayBackdrop className="xui-alert-dialog-overlay" />
+        <AlertDialogOverlayBackdrop className="x-alert-dialog-overlay" />
         <AlertDialogOverlayContent
           {...props}
           ref={ref}
           onDismiss={onDismiss}
-          className={joinClassNames('xui-alert-dialog-content', className)}
+          className={joinClassNames('x-alert-dialog-content', className)}
         >
           {children}
         </AlertDialogOverlayContent>
@@ -92,7 +92,7 @@ export interface AlertDialogHeaderProps extends ComponentPropsWithoutRef<'div'> 
 export const AlertDialogHeader = forwardRef<HTMLDivElement, AlertDialogHeaderProps>(
   function AlertDialogHeader({ className, ...props }, ref) {
     return (
-      <div {...props} ref={ref} className={joinClassNames('xui-alert-dialog-header', className)} />
+      <div {...props} ref={ref} className={joinClassNames('x-alert-dialog-header', className)} />
     )
   },
 )
@@ -101,7 +101,7 @@ export interface AlertDialogBodyProps extends ComponentPropsWithoutRef<'div'> {}
 
 export const AlertDialogBody = forwardRef<HTMLDivElement, AlertDialogBodyProps>(
   function AlertDialogBody({ className, ...props }, ref) {
-    return <div {...props} ref={ref} className={joinClassNames('xui-alert-dialog-body', className)} />
+    return <div {...props} ref={ref} className={joinClassNames('x-alert-dialog-body', className)} />
   },
 )
 
@@ -110,7 +110,7 @@ export interface AlertDialogFooterProps extends ComponentPropsWithoutRef<'div'> 
 export const AlertDialogFooter = forwardRef<HTMLDivElement, AlertDialogFooterProps>(
   function AlertDialogFooter({ className, ...props }, ref) {
     return (
-      <div {...props} ref={ref} className={joinClassNames('xui-alert-dialog-footer', className)} />
+      <div {...props} ref={ref} className={joinClassNames('x-alert-dialog-footer', className)} />
     )
   },
 )
@@ -123,7 +123,7 @@ export const AlertDialogTitle = forwardRef<HTMLHeadingElement, AlertDialogTitleP
       <AlertDialogOverlayTitle
         {...props}
         ref={ref}
-        className={joinClassNames('xui-alert-dialog-title', className)}
+        className={joinClassNames('x-alert-dialog-title', className)}
       />
     )
   },
@@ -137,7 +137,7 @@ export const AlertDialogDescription = forwardRef<HTMLParagraphElement, AlertDial
       <AlertDialogOverlayDescription
         {...props}
         ref={ref}
-        className={joinClassNames('xui-alert-dialog-description', className)}
+        className={joinClassNames('x-alert-dialog-description', className)}
       />
     )
   },
@@ -151,7 +151,7 @@ export const AlertDialogAction = forwardRef<HTMLElement, AlertDialogActionProps>
   function AlertDialogAction({ className, type = 'button', render, ...props }, ref) {
     const ownProps: Record<string, unknown> = {
       ...props,
-      className: joinClassNames('xui-alert-dialog-action', className),
+      className: joinClassNames('x-alert-dialog-action', className),
     }
     if (render !== undefined) {
       const composed = composeRender(render, ownProps, ref)
@@ -175,7 +175,7 @@ export const AlertDialogCancel = forwardRef<HTMLElement, AlertDialogCancelProps>
   function AlertDialogCancel({ className, type = 'button', render, ...props }, ref) {
     const ownProps: Record<string, unknown> = {
       ...props,
-      className: joinClassNames('xui-alert-dialog-cancel', className),
+      className: joinClassNames('x-alert-dialog-cancel', className),
     }
     if (render !== undefined) {
       const composed = composeRender(render, ownProps, ref)

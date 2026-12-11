@@ -49,7 +49,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function 
       disabled={resolvedDisabled}
       aria-invalid={resolvedInvalid}
       aria-describedby={describedBy === '' ? undefined : describedBy}
-      className={joinClassNames('xui-textarea', className)}
+      className={joinClassNames('x-textarea', className)}
       data-invalid={invalid ? '' : undefined}
       data-disabled={resolvedDisabled ? '' : undefined}
     />

@@ -41,10 +41,10 @@ a11y:
     - 紧急提示应使用合适的 live region 语义；普通说明不要抢占读屏器焦点。
 theming:
   classes:
-    - .xui-alert
-    - .xui-alert-action
-    - .xui-alert-description
-    - .xui-alert-title
+    - .x-alert
+    - .x-alert-action
+    - .x-alert-description
+    - .x-alert-title
   dataAttributes:
     - data-tone
   cssVariables:

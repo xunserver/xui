@@ -32,9 +32,9 @@ the toolbar's **Tick** action advances one deterministic tick.
   `PnLCell`, `OrderBook`, `OrderEntry`, `PositionPanel`, `StrategyEditor`, and
   `SymbolPicker` live only under `src/domain/`. They compose public components
   and map documented component variables (for example
-  `--button-bg: var(--xui-market-up)`) without forking Core.
+  `--button-bg: var(--x-market-up)`) without forking Core.
 - **CSS-only skins.** `trading-dark` and the company override are imported once
-  and selected with `data-xui-theme`; switching does not reload or rebuild the
+  and selected with `data-x-theme`; switching does not reload or rebuild the
   app. `trading-light` is available from the theme package but is not a
   terminal skin.
 - **Persisted layout.** `Resizable.onLayoutCommit` writes percentage layouts to

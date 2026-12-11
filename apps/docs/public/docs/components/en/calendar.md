@@ -47,9 +47,9 @@ a11y:
     - The grid exposes role=grid, gridcell, aria-selected, aria-current="date", and aria-disabled.
 theming:
   classes:
-    - .xui-calendar
-    - .xui-calendar-grid
-    - .xui-calendar-day
+    - .x-calendar
+    - .x-calendar-grid
+    - .x-calendar-day
   dataAttributes:
     - data-selected
     - data-today
@@ -99,16 +99,16 @@ Props type: `CalendarRootProps`. Renders `<div>`.
 
 | Prop | Description | Type | Default |
 | --- | --- | --- | --- |
-| `value` | Current value. | `XuiDate \| null` | — |
-| `defaultValue` | Initial value for uncontrolled usage. | `XuiDate \| null` | — |
-| `onValueChange` | Called with the next selected value. | `((value: XuiDate \| null) => void)` | — |
-| `month` | Controlled visible month. | `XuiDate` | — |
-| `defaultMonth` | Initial visible month for uncontrolled usage. | `XuiDate` | — |
-| `onMonthChange` | Called with the next visible month. | `((month: XuiDate) => void)` | — |
-| `min` | Minimum selectable value. | `XuiDate` | — |
-| `max` | Maximum selectable value. | `XuiDate` | — |
-| `isDateDisabled` | Returns whether a date cannot be selected. | `((date: XuiDate) => boolean)` | — |
-| `today` | Date treated as today by the calendar. | `XuiDate` | — |
+| `value` | Current value. | `XDate \| null` | — |
+| `defaultValue` | Initial value for uncontrolled usage. | `XDate \| null` | — |
+| `onValueChange` | Called with the next selected value. | `((value: XDate \| null) => void)` | — |
+| `month` | Controlled visible month. | `XDate` | — |
+| `defaultMonth` | Initial visible month for uncontrolled usage. | `XDate` | — |
+| `onMonthChange` | Called with the next visible month. | `((month: XDate) => void)` | — |
+| `min` | Minimum selectable value. | `XDate` | — |
+| `max` | Maximum selectable value. | `XDate` | — |
+| `isDateDisabled` | Returns whether a date cannot be selected. | `((date: XDate) => boolean)` | — |
+| `today` | Date treated as today by the calendar. | `XDate` | — |
 | `disabled` | Disables the control and removes it from interaction. | `boolean` | — |
 | `readOnly` | Keeps the value readable but not editable. | `boolean` | — |
 | `children` | Child content rendered inside the component. | `ReactNode` | — |
@@ -155,16 +155,16 @@ Props type: `CalendarGridProps`. Renders `<div>`.
 
 ```ts
 export interface CalendarRootProps {
-    value?: XuiDate | null | undefined;
-    defaultValue?: XuiDate | null | undefined;
-    onValueChange?: ((value: XuiDate | null) => void) | undefined;
-    month?: XuiDate | undefined;
-    defaultMonth?: XuiDate | undefined;
-    onMonthChange?: ((month: XuiDate) => void) | undefined;
-    min?: XuiDate | undefined;
-    max?: XuiDate | undefined;
-    isDateDisabled?: ((date: XuiDate) => boolean) | undefined;
-    today?: XuiDate | undefined;
+    value?: XDate | null | undefined;
+    defaultValue?: XDate | null | undefined;
+    onValueChange?: ((value: XDate | null) => void) | undefined;
+    month?: XDate | undefined;
+    defaultMonth?: XDate | undefined;
+    onMonthChange?: ((month: XDate) => void) | undefined;
+    min?: XDate | undefined;
+    max?: XDate | undefined;
+    isDateDisabled?: ((date: XDate) => boolean) | undefined;
+    today?: XDate | undefined;
     disabled?: boolean | undefined;
     readOnly?: boolean | undefined;
     children?: ReactNode;
@@ -192,9 +192,9 @@ Calendar uses the existing surface, border, primary, muted, focus-ring, and cont
 
 **Classes**
 
-- `.xui-calendar`
-- `.xui-calendar-day`
-- `.xui-calendar-grid`
+- `.x-calendar`
+- `.x-calendar-day`
+- `.x-calendar-grid`
 
 **Data attributes**
 

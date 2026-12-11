@@ -29,7 +29,7 @@ export function App() {
   const [shortFruit, setShortFruit] = useState('apple')
   const [outsideFruit, setOutsideFruit] = useState('apple')
   return (
-    <div data-xui-theme={theme} data-xui-density="compact" data-testid="release-root">
+    <div data-x-theme={theme} data-x-density="compact" data-testid="release-root">
       <VisuallyHidden>Release consumer</VisuallyHidden>
       <Calendar.Root today="2026-03-05" defaultValue="2026-03-05">
         <Calendar.Header />

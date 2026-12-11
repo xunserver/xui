@@ -74,6 +74,7 @@ const scopeRules = {
     [/([a-z])Xui([A-Z])/g, '$1X$2'],
     [/\bxuiLayers\b/g, 'xLayers'],
     [/\bxuiTheme\b/g, 'xTheme'],
+    [/\bxui([A-Z])/g, 'x$1'],
     [/(?<!-)xui-/g, 'x-'],
   ],
   tailwind: [

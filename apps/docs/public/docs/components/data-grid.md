@@ -56,19 +56,19 @@ a11y:
     - 行标识必须来自 getRowId；固定行高有助于保持虚拟滚动中的焦点稳定。
 theming:
   classes:
-    - .xui-data-grid
-    - .xui-data-grid-body
-    - .xui-data-grid-cell
-    - .xui-data-grid-empty
-    - .xui-data-grid-header
-    - .xui-data-grid-header-cell
-    - .xui-data-grid-header-label
-    - .xui-data-grid-resize-handle
-    - .xui-data-grid-row
-    - .xui-data-grid-sort
-    - .xui-data-grid-sort-indicator
-    - .xui-data-grid-sort-label
-    - .xui-data-grid-viewport
+    - .x-data-grid
+    - .x-data-grid-body
+    - .x-data-grid-cell
+    - .x-data-grid-empty
+    - .x-data-grid-header
+    - .x-data-grid-header-cell
+    - .x-data-grid-header-label
+    - .x-data-grid-resize-handle
+    - .x-data-grid-row
+    - .x-data-grid-sort
+    - .x-data-grid-sort-indicator
+    - .x-data-grid-sort-label
+    - .x-data-grid-viewport
   dataAttributes:
     - data-align
     - data-column-id
@@ -356,19 +356,19 @@ export interface DataGridScrollOptions {
 
 **类名**
 
-- `.xui-data-grid`
-- `.xui-data-grid-body`
-- `.xui-data-grid-cell`
-- `.xui-data-grid-empty`
-- `.xui-data-grid-header`
-- `.xui-data-grid-header-cell`
-- `.xui-data-grid-header-label`
-- `.xui-data-grid-resize-handle`
-- `.xui-data-grid-row`
-- `.xui-data-grid-sort`
-- `.xui-data-grid-sort-indicator`
-- `.xui-data-grid-sort-label`
-- `.xui-data-grid-viewport`
+- `.x-data-grid`
+- `.x-data-grid-body`
+- `.x-data-grid-cell`
+- `.x-data-grid-empty`
+- `.x-data-grid-header`
+- `.x-data-grid-header-cell`
+- `.x-data-grid-header-label`
+- `.x-data-grid-resize-handle`
+- `.x-data-grid-row`
+- `.x-data-grid-sort`
+- `.x-data-grid-sort-indicator`
+- `.x-data-grid-sort-label`
+- `.x-data-grid-viewport`
 
 **数据属性**
 

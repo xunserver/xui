@@ -106,7 +106,7 @@ for (const modal of [
     const expectedTheme = testInfo.project.name === 'company-theme' ? 'company' : 'trading-dark'
     expect(
       await content.evaluate(
-        (element) => element.closest('[data-xui-theme]')?.getAttribute('data-xui-theme') ?? null,
+        (element) => element.closest('[data-x-theme]')?.getAttribute('data-x-theme') ?? null,
       ),
     ).toBe(expectedTheme)
 
@@ -172,7 +172,7 @@ test('non-modal floating overlays still portal outside the dialog', async ({ pag
   const content = page.getByTestId('popover-content')
   await expect(content).toBeVisible()
   expect(
-    await content.evaluate((element) => element.closest('.xui-dialog-content, .xui-drawer-content, .xui-alert-dialog-content') === null),
+    await content.evaluate((element) => element.closest('.x-dialog-content, .x-drawer-content, .x-alert-dialog-content') === null),
   ).toBe(true)
 })
 
@@ -181,10 +181,10 @@ async function popoverSurface(page: Page, prefix: string) {
   const content = page.getByTestId(`${prefix}-popover-content`)
   await expect(content).toBeVisible()
   return content.evaluate((element) => {
-    const scope = element.closest('[data-xui-theme]')
+    const scope = element.closest('[data-x-theme]')
     if (scope === null) throw new Error('missing theme scope')
     const probe = document.createElement('div')
-    probe.style.backgroundColor = 'var(--xui-surface-raised)'
+    probe.style.backgroundColor = 'var(--x-surface-raised)'
     scope.appendChild(probe)
     const token = getComputedStyle(probe).backgroundColor
     probe.remove()
@@ -384,7 +384,7 @@ for (const modal of [
     const expectedTheme = testInfo.project.name === 'company-theme' ? 'company' : 'trading-dark'
     expect(
       await content.evaluate(
-        (element) => element.closest('[data-xui-theme]')?.getAttribute('data-xui-theme') ?? null,
+        (element) => element.closest('[data-x-theme]')?.getAttribute('data-x-theme') ?? null,
       ),
     ).toBe(expectedTheme)
     await grid.locator('[data-date="2026-03-10"]').click()

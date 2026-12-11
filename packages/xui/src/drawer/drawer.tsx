@@ -49,7 +49,7 @@ export const DrawerTrigger = forwardRef<HTMLElement, DrawerTriggerProps>(
   function DrawerTrigger({ className, type = 'button', render, ...props }, ref) {
     const ownProps: Record<string, unknown> = {
       ...props,
-      className: joinClassNames('xui-drawer-trigger', className),
+      className: joinClassNames('x-drawer-trigger', className),
     }
     if (render !== undefined) {
       const composed = composeRender(render, ownProps, ref)
@@ -74,13 +74,13 @@ export const DrawerContent = forwardRef<HTMLDivElement, DrawerContentProps>(
   function DrawerContent({ className, side = 'right', onDismiss, children, ...props }, ref) {
     return (
       <DrawerOverlayPortal>
-        <DrawerOverlayBackdrop className="xui-drawer-overlay" />
+        <DrawerOverlayBackdrop className="x-drawer-overlay" />
         <DrawerOverlayContent
           {...props}
           ref={ref}
           side={side}
           onDismiss={onDismiss}
-          className={joinClassNames('xui-drawer-content', className)}
+          className={joinClassNames('x-drawer-content', className)}
         >
           {children}
         </DrawerOverlayContent>
@@ -93,7 +93,7 @@ export interface DrawerHeaderProps extends ComponentPropsWithoutRef<'div'> {}
 
 export const DrawerHeader = forwardRef<HTMLDivElement, DrawerHeaderProps>(
   function DrawerHeader({ className, ...props }, ref) {
-    return <div {...props} ref={ref} className={joinClassNames('xui-drawer-header', className)} />
+    return <div {...props} ref={ref} className={joinClassNames('x-drawer-header', className)} />
   },
 )
 
@@ -101,7 +101,7 @@ export interface DrawerBodyProps extends ComponentPropsWithoutRef<'div'> {}
 
 export const DrawerBody = forwardRef<HTMLDivElement, DrawerBodyProps>(
   function DrawerBody({ className, ...props }, ref) {
-    return <div {...props} ref={ref} className={joinClassNames('xui-drawer-body', className)} />
+    return <div {...props} ref={ref} className={joinClassNames('x-drawer-body', className)} />
   },
 )
 
@@ -109,7 +109,7 @@ export interface DrawerFooterProps extends ComponentPropsWithoutRef<'div'> {}
 
 export const DrawerFooter = forwardRef<HTMLDivElement, DrawerFooterProps>(
   function DrawerFooter({ className, ...props }, ref) {
-    return <div {...props} ref={ref} className={joinClassNames('xui-drawer-footer', className)} />
+    return <div {...props} ref={ref} className={joinClassNames('x-drawer-footer', className)} />
   },
 )
 
@@ -121,7 +121,7 @@ export const DrawerTitle = forwardRef<HTMLHeadingElement, DrawerTitleProps>(
       <DrawerOverlayTitle
         {...props}
         ref={ref}
-        className={joinClassNames('xui-drawer-title', className)}
+        className={joinClassNames('x-drawer-title', className)}
       />
     )
   },
@@ -135,7 +135,7 @@ export const DrawerDescription = forwardRef<HTMLParagraphElement, DrawerDescript
       <DrawerOverlayDescription
         {...props}
         ref={ref}
-        className={joinClassNames('xui-drawer-description', className)}
+        className={joinClassNames('x-drawer-description', className)}
       />
     )
   },
@@ -150,7 +150,7 @@ export const DrawerClose = forwardRef<HTMLButtonElement, DrawerCloseProps>(
         {...props}
         ref={ref}
         type={type}
-        className={joinClassNames('xui-drawer-close', className)}
+        className={joinClassNames('x-drawer-close', className)}
       />
     )
   },

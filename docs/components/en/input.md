@@ -27,7 +27,7 @@ a11y:
     - An invalid state must include a visible error message associated through Field.
 theming:
   classes:
-    - .xui-input
+    - .x-input
   dataAttributes:
     - data-disabled
     - data-invalid

@@ -15,7 +15,7 @@ export default function FieldValidation() {
 
   return (
     <div data-testid="example-field-validation">
-      <form noValidate onSubmit={handleSubmit} style={{ display: 'grid', gap: 'var(--xui-space-3)', justifyItems: 'start' }}>
+      <form noValidate onSubmit={handleSubmit} style={{ display: 'grid', gap: 'var(--x-space-3)', justifyItems: 'start' }}>
         <Field.Root invalid={invalid} hasError>
           <Field.Label>Email</Field.Label>
           <Input

@@ -68,40 +68,40 @@ describe('Toast', () => {
     trigger.focus()
     act(() => trigger.click())
 
-    const viewport = container.querySelector('.xui-toast-viewport')!
+    const viewport = container.querySelector('.x-toast-viewport')!
     expect(viewport.getAttribute('role')).toBe('region')
     expect(viewport.getAttribute('aria-live')).toBeNull()
-    const toast = container.querySelector('.xui-toast')!
+    const toast = container.querySelector('.x-toast')!
     expect(toast.getAttribute('role')).toBe('status')
     expect(toast.getAttribute('data-state')).toBe('open')
-    expect(container.querySelector('.xui-toast-title')?.textContent).toBe('Toast 1')
-    expect(container.querySelector('.xui-toast-description')?.textContent).toBe('Details')
+    expect(container.querySelector('.x-toast-title')?.textContent).toBe('Toast 1')
+    expect(container.querySelector('.x-toast-description')?.textContent).toBe('Details')
     expect(document.activeElement).toBe(trigger)
   })
 
   it('uses role alert for danger toasts', () => {
     const container = mount({ tone: 'danger' })
     act(() => (container.querySelector('[data-testid="show-toast"]') as HTMLButtonElement).click())
-    expect(container.querySelector('.xui-toast')?.getAttribute('role')).toBe('alert')
+    expect(container.querySelector('.x-toast')?.getAttribute('role')).toBe('alert')
   })
 
   it('auto-dismisses after the duration', () => {
     const container = mount({ duration: 1000 })
     act(() => (container.querySelector('[data-testid="show-toast"]') as HTMLButtonElement).click())
-    expect(container.querySelectorAll('.xui-toast').length).toBe(1)
+    expect(container.querySelectorAll('.x-toast').length).toBe(1)
     act(() => {
       vi.advanceTimersByTime(1000)
     })
-    expect(container.querySelectorAll('.xui-toast').length).toBe(0)
+    expect(container.querySelectorAll('.x-toast').length).toBe(0)
   })
 
   it('dismisses manually from the close button', () => {
     const container = mount()
     act(() => (container.querySelector('[data-testid="show-toast"]') as HTMLButtonElement).click())
-    const close = container.querySelector('.xui-toast-close') as HTMLButtonElement
+    const close = container.querySelector('.x-toast-close') as HTMLButtonElement
     expect(close.getAttribute('aria-label')).toBe('Dismiss notification')
     act(() => close.click())
-    expect(container.querySelectorAll('.xui-toast').length).toBe(0)
+    expect(container.querySelectorAll('.x-toast').length).toBe(0)
   })
 
   it('keeps only the newest toasts up to max', () => {
@@ -110,7 +110,7 @@ describe('Toast', () => {
     act(() => trigger.click())
     act(() => trigger.click())
     act(() => trigger.click())
-    const titles = Array.from(container.querySelectorAll('.xui-toast-title')).map(
+    const titles = Array.from(container.querySelectorAll('.x-toast-title')).map(
       (element) => element.textContent,
     )
     expect(titles).toEqual(['Toast 2', 'Toast 3'])
@@ -128,8 +128,8 @@ describe('Toast', () => {
       ),
     )
     act(() => (container.querySelector('[data-testid="show-toast"]') as HTMLButtonElement).click())
-    expect(host.querySelectorAll('.xui-toast').length).toBe(1)
-    expect(container.querySelectorAll('.xui-toast').length).toBe(0)
+    expect(host.querySelectorAll('.x-toast').length).toBe(1)
+    expect(container.querySelectorAll('.x-toast').length).toBe(0)
   })
 
   it('carries the nearest theme/density scope through the portal', () => {
@@ -138,7 +138,7 @@ describe('Toast', () => {
     const container = render(
       createElement(
         'div',
-        { 'data-xui-theme': 'company', 'data-xui-density': 'comfortable' },
+        { 'data-x-theme': 'company', 'data-x-density': 'comfortable' },
         createElement(
           ToastProvider,
           null,
@@ -148,9 +148,9 @@ describe('Toast', () => {
       ),
     )
     act(() => (container.querySelector('[data-testid="show-toast"]') as HTMLButtonElement).click())
-    const toast = host.querySelector('.xui-toast')!
-    expect(toast.closest('[data-xui-theme]')?.getAttribute('data-xui-theme')).toBe('company')
-    expect(toast.closest('[data-xui-density]')?.getAttribute('data-xui-density')).toBe(
+    const toast = host.querySelector('.x-toast')!
+    expect(toast.closest('[data-x-theme]')?.getAttribute('data-x-theme')).toBe('company')
+    expect(toast.closest('[data-x-density]')?.getAttribute('data-x-density')).toBe(
       'comfortable',
     )
   })
@@ -158,11 +158,11 @@ describe('Toast', () => {
   it('does nothing when max is zero and creates no timer', () => {
     const container = mount({ max: 0 })
     act(() => (container.querySelector('[data-testid="show-toast"]') as HTMLButtonElement).click())
-    expect(container.querySelectorAll('.xui-toast').length).toBe(0)
+    expect(container.querySelectorAll('.x-toast').length).toBe(0)
     act(() => {
       vi.advanceTimersByTime(10000)
     })
-    expect(container.querySelectorAll('.xui-toast').length).toBe(0)
+    expect(container.querySelectorAll('.x-toast').length).toBe(0)
   })
 
   it('captures the scope once at mount', () => {
@@ -171,7 +171,7 @@ describe('Toast', () => {
     const container = render(
       createElement(
         'div',
-        { 'data-xui-theme': 'trading-dark' },
+        { 'data-x-theme': 'trading-dark' },
         createElement(
           ToastProvider,
           null,
@@ -181,13 +181,13 @@ describe('Toast', () => {
       ),
     )
     act(() => (container.querySelector('[data-testid="show-toast"]') as HTMLButtonElement).click())
-    const scopeElement = container.querySelector('[data-xui-theme]')!
+    const scopeElement = container.querySelector('[data-x-theme]')!
     expect(
-      host.querySelector('.xui-toast')?.closest('[data-xui-theme]')?.getAttribute('data-xui-theme'),
+      host.querySelector('.x-toast')?.closest('[data-x-theme]')?.getAttribute('data-x-theme'),
     ).toBe('trading-dark')
-    act(() => scopeElement.setAttribute('data-xui-theme', 'company'))
+    act(() => scopeElement.setAttribute('data-x-theme', 'company'))
     expect(
-      host.querySelector('.xui-toast')?.closest('[data-xui-theme]')?.getAttribute('data-xui-theme'),
+      host.querySelector('.x-toast')?.closest('[data-x-theme]')?.getAttribute('data-x-theme'),
     ).toBe('trading-dark')
   })
 

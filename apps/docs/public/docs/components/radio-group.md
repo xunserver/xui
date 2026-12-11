@@ -31,11 +31,11 @@ a11y:
     - 组使用 radiogroup 语义；每个 Radio 都有可访问名称。
 theming:
   classes:
-    - .xui-radio
-    - .xui-radio-field
-    - .xui-radio-group
-    - .xui-radio-indicator
-    - .xui-radio-label
+    - .x-radio
+    - .x-radio-field
+    - .x-radio-group
+    - .x-radio-indicator
+    - .x-radio-label
   dataAttributes:
     - data-disabled
     - data-invalid
@@ -129,11 +129,11 @@ import { Radio, RadioGroup } from '@xunserver/xui'
 
 **类名**
 
-- `.xui-radio`
-- `.xui-radio-field`
-- `.xui-radio-group`
-- `.xui-radio-indicator`
-- `.xui-radio-label`
+- `.x-radio`
+- `.x-radio-field`
+- `.x-radio-group`
+- `.x-radio-indicator`
+- `.x-radio-label`
 
 **数据属性**
 

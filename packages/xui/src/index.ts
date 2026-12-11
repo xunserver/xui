@@ -304,6 +304,6 @@ export {
 export { LocaleProvider, useLocale, type LocaleProviderProps } from './locale/index.js'
 
 export { Calendar, type CalendarRootProps } from './calendar/index.js'
-export type { XuiDate } from './shared/date-types.js'
+export type { XDate } from './shared/date-types.js'
 
 export { DatePicker, type DatePickerRootProps } from './date-picker/index.js'

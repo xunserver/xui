@@ -20,7 +20,7 @@ describe('NativeSelect', () => {
       ),
     )
     const select = view.container.querySelector('select')!
-    expect(select.className).toBe('xui-native-select')
+    expect(select.className).toBe('x-native-select')
     expect(select.name).toBe('side')
     expect(select.value).toBe('buy')
     expect(select.multiple).toBe(false)
@@ -59,7 +59,7 @@ describe('NativeSelect', () => {
       ),
     )
     const select = view.container.querySelector('select')!
-    expect(select.id).toBe(view.container.querySelector('.xui-field-label')!.getAttribute('for'))
+    expect(select.id).toBe(view.container.querySelector('.x-field-label')!.getAttribute('for'))
     expect(select.required).toBe(true)
     expect(select.getAttribute('aria-invalid')).toBe('true')
     expect(select.hasAttribute('data-invalid')).toBe(true)

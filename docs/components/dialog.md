@@ -57,15 +57,15 @@ a11y:
     - 必须提供 Dialog.Title；描述会与标题一起被读屏器播报。
 theming:
   classes:
-    - .xui-dialog-body
-    - .xui-dialog-close
-    - .xui-dialog-content
-    - .xui-dialog-description
-    - .xui-dialog-footer
-    - .xui-dialog-header
-    - .xui-dialog-overlay
-    - .xui-dialog-title
-    - .xui-dialog-trigger
+    - .x-dialog-body
+    - .x-dialog-close
+    - .x-dialog-content
+    - .x-dialog-description
+    - .x-dialog-footer
+    - .x-dialog-header
+    - .x-dialog-overlay
+    - .x-dialog-title
+    - .x-dialog-trigger
   dataAttributes: []
   cssVariables:
     - --dialog-bg

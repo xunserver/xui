@@ -40,9 +40,9 @@ a11y:
     - The input uses combobox semantics and points to the active option with aria-activedescendant.
 theming:
   classes:
-    - .xui-combobox-content
-    - .xui-combobox-input
-    - .xui-combobox-item
+    - .x-combobox-content
+    - .x-combobox-input
+    - .x-combobox-item
   dataAttributes:
     - data-disabled
     - data-invalid
@@ -189,9 +189,9 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 
 **Classes**
 
-- `.xui-combobox-content`
-- `.xui-combobox-input`
-- `.xui-combobox-item`
+- `.x-combobox-content`
+- `.x-combobox-input`
+- `.x-combobox-item`
 
 **Data attributes**
 

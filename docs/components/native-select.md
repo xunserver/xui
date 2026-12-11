@@ -28,7 +28,7 @@ a11y:
     - 保留原生 select 语义；标签通过 Field 或 aria-label 提供。
 theming:
   classes:
-    - .xui-native-select
+    - .x-native-select
   dataAttributes:
     - data-disabled
     - data-invalid

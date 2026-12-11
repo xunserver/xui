@@ -112,7 +112,7 @@ describe('Drawer public parts', () => {
       const content = dialog()
       expect(content.getAttribute('data-side')).toBe(side)
       expect(content.getAttribute('aria-modal')).toBe('true')
-      expect(content.querySelector('.xui-drawer-body')).not.toBeNull()
+      expect(content.querySelector('.x-drawer-body')).not.toBeNull()
       view.unmount()
     }
   })

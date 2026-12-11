@@ -36,10 +36,10 @@ a11y:
     - Field connects ids, aria-describedby, aria-invalid, and required; error text must be announced.
 theming:
   classes:
-    - .xui-field
-    - .xui-field-description
-    - .xui-field-error
-    - .xui-field-label
+    - .x-field
+    - .x-field-description
+    - .x-field-error
+    - .x-field-label
   dataAttributes:
     - data-disabled
     - data-group

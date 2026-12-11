@@ -21,7 +21,7 @@ export const BreadcrumbRoot = forwardRef<HTMLElement, BreadcrumbRootProps>(
         {...props}
         ref={ref as Ref<HTMLElement>}
         aria-label={ariaLabel ?? 'Breadcrumb'}
-        className={joinClassNames('xui-breadcrumb', className)}
+        className={joinClassNames('x-breadcrumb', className)}
       />
     )
   },
@@ -32,7 +32,7 @@ export interface BreadcrumbListProps extends ComponentPropsWithoutRef<'ol'> {}
 export const BreadcrumbList = forwardRef<HTMLOListElement, BreadcrumbListProps>(
   function BreadcrumbList({ className, ...props }, ref) {
     return (
-      <ol {...props} ref={ref} className={joinClassNames('xui-breadcrumb-list', className)} />
+      <ol {...props} ref={ref} className={joinClassNames('x-breadcrumb-list', className)} />
     )
   },
 )
@@ -42,7 +42,7 @@ export interface BreadcrumbItemProps extends ComponentPropsWithoutRef<'li'> {}
 export const BreadcrumbItem = forwardRef<HTMLLIElement, BreadcrumbItemProps>(
   function BreadcrumbItem({ className, ...props }, ref) {
     return (
-      <li {...props} ref={ref} className={joinClassNames('xui-breadcrumb-item', className)} />
+      <li {...props} ref={ref} className={joinClassNames('x-breadcrumb-item', className)} />
     )
   },
 )
@@ -56,7 +56,7 @@ export const BreadcrumbLink = forwardRef<HTMLAnchorElement, BreadcrumbLinkProps>
     const ownProps: Record<string, unknown> = {
       ...props,
       children,
-      className: joinClassNames('xui-breadcrumb-link', className),
+      className: joinClassNames('x-breadcrumb-link', className),
     }
     if (render !== undefined) {
       const composed = composeRender(render, ownProps, ref)
@@ -76,7 +76,7 @@ export const BreadcrumbPage = forwardRef<HTMLSpanElement, BreadcrumbPageProps>(
         ref={ref}
         aria-current="page"
         data-state="current"
-        className={joinClassNames('xui-breadcrumb-page', className)}
+        className={joinClassNames('x-breadcrumb-page', className)}
       />
     )
   },
@@ -94,7 +94,7 @@ export const BreadcrumbSeparator = forwardRef<HTMLLIElement, BreadcrumbSeparator
         ref={ref}
         role="presentation"
         aria-hidden="true"
-        className={joinClassNames('xui-breadcrumb-separator', className)}
+        className={joinClassNames('x-breadcrumb-separator', className)}
       >
         {children ?? '/'}
       </li>

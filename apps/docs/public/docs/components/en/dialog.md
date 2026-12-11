@@ -56,15 +56,15 @@ a11y:
     - Dialog.Title is required; the description is announced alongside the title.
 theming:
   classes:
-    - .xui-dialog-body
-    - .xui-dialog-close
-    - .xui-dialog-content
-    - .xui-dialog-description
-    - .xui-dialog-footer
-    - .xui-dialog-header
-    - .xui-dialog-overlay
-    - .xui-dialog-title
-    - .xui-dialog-trigger
+    - .x-dialog-body
+    - .x-dialog-close
+    - .x-dialog-content
+    - .x-dialog-description
+    - .x-dialog-footer
+    - .x-dialog-header
+    - .x-dialog-overlay
+    - .x-dialog-title
+    - .x-dialog-trigger
   dataAttributes: []
   cssVariables:
     - --dialog-bg
@@ -292,15 +292,15 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 
 **Classes**
 
-- `.xui-dialog-body`
-- `.xui-dialog-close`
-- `.xui-dialog-content`
-- `.xui-dialog-description`
-- `.xui-dialog-footer`
-- `.xui-dialog-header`
-- `.xui-dialog-overlay`
-- `.xui-dialog-title`
-- `.xui-dialog-trigger`
+- `.x-dialog-body`
+- `.x-dialog-close`
+- `.x-dialog-content`
+- `.x-dialog-description`
+- `.x-dialog-footer`
+- `.x-dialog-header`
+- `.x-dialog-overlay`
+- `.x-dialog-title`
+- `.x-dialog-trigger`
 
 **Data attributes**
 

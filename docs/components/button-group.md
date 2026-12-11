@@ -26,7 +26,7 @@ a11y:
     - 按钮组应通过可见标题或 aria-label 说明这组操作的用途。
 theming:
   classes:
-    - .xui-button-group
+    - .x-button-group
   dataAttributes:
     - data-orientation
   cssVariables: []

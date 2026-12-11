@@ -40,11 +40,11 @@ export const Avatar = forwardRef<HTMLDivElement, AvatarProps>(function Avatar(
       ref={ref}
       data-size={size}
       data-shape={shape}
-      className={joinClassNames('xui-avatar', className)}
+      className={joinClassNames('x-avatar', className)}
     >
       {showImage ? (
         <img
-          className="xui-avatar-image"
+          className="x-avatar-image"
           src={src}
           alt={alt ?? name ?? ''}
           onError={(event) => {
@@ -54,7 +54,7 @@ export const Avatar = forwardRef<HTMLDivElement, AvatarProps>(function Avatar(
         />
       ) : (
         <span
-          className="xui-avatar-fallback"
+          className="x-avatar-fallback"
           role={alt !== undefined ? 'img' : undefined}
           aria-label={alt}
         >

@@ -1,18 +1,18 @@
-@layer xui.components {
-  .xui-data-grid {
-    --data-grid-bg: var(--xui-background);
-    --data-grid-header-bg: var(--xui-surface);
-    --data-grid-row-bg: var(--xui-background);
-    --data-grid-row-alt-bg: var(--xui-surface-sunken);
-    --data-grid-border: var(--xui-border);
-    --data-grid-fg: var(--xui-foreground);
-    --data-grid-muted-fg: var(--xui-muted-foreground);
+@layer x.components {
+  .x-data-grid {
+    --data-grid-bg: var(--x-background);
+    --data-grid-header-bg: var(--x-surface);
+    --data-grid-row-bg: var(--x-background);
+    --data-grid-row-alt-bg: var(--x-surface-sunken);
+    --data-grid-border: var(--x-border);
+    --data-grid-fg: var(--x-foreground);
+    --data-grid-muted-fg: var(--x-muted-foreground);
     --data-grid-selected-bg: color-mix(
       in srgb,
-      var(--xui-primary) 18%,
+      var(--x-primary) 18%,
       var(--data-grid-row-bg)
     );
-    --data-grid-focus-ring: var(--xui-focus-ring);
+    --data-grid-focus-ring: var(--x-focus-ring);
     --data-grid-header-height: 36px;
 
     position: relative;
@@ -21,12 +21,12 @@
     border: 1px solid var(--data-grid-border);
     background-color: var(--data-grid-bg);
     color: var(--data-grid-fg);
-    font-family: var(--xui-font-sans);
-    font-size: var(--xui-font-size-sm);
-    line-height: var(--xui-line-height-tight);
+    font-family: var(--x-font-sans);
+    font-size: var(--x-font-size-sm);
+    line-height: var(--x-line-height-tight);
   }
 
-  .xui-data-grid-viewport {
+  .x-data-grid-viewport {
     position: relative;
     height: 100%;
     overflow: auto;
@@ -35,7 +35,7 @@
     overscroll-behavior: contain;
   }
 
-  .xui-data-grid-header {
+  .x-data-grid-header {
     position: sticky;
     top: 0;
     z-index: 3;
@@ -46,29 +46,29 @@
     background-color: var(--data-grid-header-bg);
   }
 
-  .xui-data-grid-header-cell {
+  .x-data-grid-header-cell {
     position: relative;
     display: flex;
     align-items: center;
     box-sizing: border-box;
     min-width: 0;
     height: 100%;
-    padding-inline: var(--xui-space-2);
+    padding-inline: var(--x-space-2);
     border-right: 1px solid var(--data-grid-border);
     background-color: var(--data-grid-header-bg);
     color: var(--data-grid-muted-fg);
-    font-size: var(--xui-font-size-xs);
+    font-size: var(--x-font-size-xs);
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.04em;
   }
 
-  .xui-data-grid-header-cell[data-pinned] {
+  .x-data-grid-header-cell[data-pinned] {
     position: sticky;
     z-index: 4;
   }
 
-  .xui-data-grid-header-label {
+  .x-data-grid-header-label {
     display: flex;
     flex: 1 1 auto;
     align-items: center;
@@ -77,7 +77,7 @@
     cursor: grab;
   }
 
-  .xui-data-grid-sort {
+  .x-data-grid-sort {
     display: inline-flex;
     flex: 1 1 auto;
     align-items: center;
@@ -94,27 +94,27 @@
     cursor: pointer;
   }
 
-  .xui-data-grid-sort:hover {
+  .x-data-grid-sort:hover {
     color: var(--data-grid-fg);
   }
 
-  .xui-data-grid-sort-label {
+  .x-data-grid-sort-label {
     overflow: hidden;
     min-width: 0;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
 
-  .xui-data-grid-sort-indicator {
+  .x-data-grid-sort-indicator {
     flex: 0 0 auto;
     width: 1.5em;
-    margin-inline-start: var(--xui-space-1);
+    margin-inline-start: var(--x-space-1);
     color: var(--data-grid-muted-fg);
     font-size: 0.75em;
     text-align: center;
   }
 
-  .xui-data-grid-resize-handle {
+  .x-data-grid-resize-handle {
     position: absolute;
     top: 0;
     right: -3px;
@@ -125,15 +125,15 @@
     touch-action: none;
   }
 
-  .xui-data-grid-resize-handle:hover {
+  .x-data-grid-resize-handle:hover {
     background-color: var(--data-grid-focus-ring);
   }
 
-  .xui-data-grid-body {
+  .x-data-grid-body {
     box-sizing: border-box;
   }
 
-  .xui-data-grid-row {
+  .x-data-grid-row {
     --data-grid-current-row-bg: var(--data-grid-row-bg);
 
     display: flex;
@@ -141,29 +141,29 @@
     border-bottom: 1px solid var(--data-grid-border);
   }
 
-  .xui-data-grid-row[data-row-parity='odd'] {
+  .x-data-grid-row[data-row-parity='odd'] {
     --data-grid-current-row-bg: var(--data-grid-row-alt-bg);
   }
 
-  .xui-data-grid-row:hover {
-    --data-grid-current-row-bg: var(--xui-surface-raised);
+  .x-data-grid-row:hover {
+    --data-grid-current-row-bg: var(--x-surface-raised);
   }
 
-  .xui-data-grid-row[data-selected] {
+  .x-data-grid-row[data-selected] {
     --data-grid-current-row-bg: var(--data-grid-selected-bg);
   }
 
-  .xui-data-grid-row[data-selected]:hover {
+  .x-data-grid-row[data-selected]:hover {
     --data-grid-current-row-bg: var(--data-grid-selected-bg);
   }
 
-  .xui-data-grid-cell {
+  .x-data-grid-cell {
     display: flex;
     align-items: center;
     box-sizing: border-box;
     min-width: 0;
     height: 100%;
-    padding-inline: var(--xui-space-2);
+    padding-inline: var(--x-space-2);
     border-right: 1px solid var(--data-grid-border);
     background-color: var(--data-grid-current-row-bg);
     overflow: hidden;
@@ -172,34 +172,34 @@
     outline: none;
   }
 
-  .xui-data-grid-cell[data-pinned] {
+  .x-data-grid-cell[data-pinned] {
     position: sticky;
     z-index: 2;
     box-shadow: 0 0 6px -2px var(--data-grid-border);
   }
 
-  .xui-data-grid-cell[data-align='center'],
-  .xui-data-grid-header-cell[data-align='center'] {
+  .x-data-grid-cell[data-align='center'],
+  .x-data-grid-header-cell[data-align='center'] {
     justify-content: center;
     text-align: center;
   }
 
-  .xui-data-grid-cell[data-align='end'],
-  .xui-data-grid-header-cell[data-align='end'] {
+  .x-data-grid-cell[data-align='end'],
+  .x-data-grid-header-cell[data-align='end'] {
     justify-content: flex-end;
     text-align: end;
   }
 
-  .xui-data-grid-cell[data-focused] {
+  .x-data-grid-cell[data-focused] {
     outline: 2px solid var(--data-grid-focus-ring);
     outline-offset: -2px;
   }
 
-  .xui-data-grid-empty {
+  .x-data-grid-empty {
     display: flex;
     align-items: center;
-    min-height: calc(var(--data-grid-header-height) + var(--xui-space-4));
-    padding: var(--xui-space-3);
+    min-height: calc(var(--data-grid-header-height) + var(--x-space-4));
+    padding: var(--x-space-3);
     color: var(--data-grid-muted-fg);
   }
 }

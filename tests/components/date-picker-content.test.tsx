@@ -71,7 +71,7 @@ describe('DatePicker.Content floating props', () => {
       keepInView: false,
       viewportPadding: 20,
       'data-testid': 'custom-content',
-      className: 'xui-date-picker-content',
+      className: 'x-date-picker-content',
     })
     view.unmount()
   })

@@ -33,7 +33,7 @@ describe('Combobox', () => {
         ),
       ),
     )
-    const input = view.container.querySelector('.xui-combobox-input')!
+    const input = view.container.querySelector('.x-combobox-input')!
     expect(input.tagName).toBe('INPUT')
     expect(input.getAttribute('role')).toBe('combobox')
     expect(input.getAttribute('aria-expanded')).toBe('false')

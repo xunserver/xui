@@ -84,8 +84,8 @@ export function App() {
   return (
     <div
       className="terminal-root flex h-dvh flex-col overflow-hidden"
-      data-xui-theme={skin}
-      data-xui-density={density}
+      data-x-theme={skin}
+      data-x-density={density}
       data-testid="terminal-root"
     >
       <StreamContext.Provider value={{ paused: !running }}>

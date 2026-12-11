@@ -45,9 +45,9 @@ a11y:
     - The tooltip is associated through aria-describedby; its content is not interactive.
 theming:
   classes:
-    - .xui-tooltip-arrow
-    - .xui-tooltip-content
-    - .xui-tooltip-trigger
+    - .x-tooltip-arrow
+    - .x-tooltip-content
+    - .x-tooltip-trigger
   dataAttributes:
     - data-side
   cssVariables:

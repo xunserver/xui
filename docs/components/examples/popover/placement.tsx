@@ -7,7 +7,7 @@ export default function PopoverPlacement() {
         <Popover.Trigger>Open order summary</Popover.Trigger>
         <Popover.Content side="right" align="start" aria-label="Order summary">
           <p style={{ margin: 0 }}>Filled 40 of 100 shares at an average of 187.42.</p>
-          <p style={{ margin: '8px 0 0', color: 'var(--xui-muted-foreground)' }}>
+          <p style={{ margin: '8px 0 0', color: 'var(--x-muted-foreground)' }}>
             Remaining quantity stays working until 16:00.
           </p>
           <Popover.Close>Dismiss</Popover.Close>

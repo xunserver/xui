@@ -115,7 +115,7 @@ export const FloatingOverlayContent = forwardRef<HTMLDivElement, FloatingOverlay
         ref={ref}
         style={
           {
-            '--xui-floating-available-width': 'var(--radix-popper-available-width, 100vw)',
+            '--x-floating-available-width': 'var(--radix-popper-available-width, 100vw)',
             ...style,
           } as CSSProperties
         }

@@ -73,7 +73,7 @@ describe('RSC / SSR module top-level', () => {
   })
 
   it('finds a top-level browser global and allows one inside a function', () => {
-    const dir = mkdtempSync(path.join(os.tmpdir(), 'xui-rsc-'))
+    const dir = mkdtempSync(path.join(os.tmpdir(), 'x-rsc-'))
     const file = path.join(dir, 'probe.ts')
 
     writeFileSync(file, 'export const width = window.innerWidth\n')

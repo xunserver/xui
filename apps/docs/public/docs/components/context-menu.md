@@ -68,17 +68,17 @@ a11y:
     - 菜单使用 menu/menuitem 语义；键盘必须能到达同一组命令。
 theming:
   classes:
-    - .xui-context-menu-trigger
-    - .xui-menu-checkbox-item
-    - .xui-menu-content
-    - .xui-menu-item
-    - .xui-menu-item-indicator
-    - .xui-menu-label
-    - .xui-menu-radio-item
-    - .xui-menu-separator
-    - .xui-menu-sub-content
-    - .xui-menu-sub-trigger
-    - .xui-menu-trigger
+    - .x-context-menu-trigger
+    - .x-menu-checkbox-item
+    - .x-menu-content
+    - .x-menu-item
+    - .x-menu-item-indicator
+    - .x-menu-label
+    - .x-menu-radio-item
+    - .x-menu-separator
+    - .x-menu-sub-content
+    - .x-menu-sub-trigger
+    - .x-menu-trigger
   dataAttributes: []
   cssVariables:
     - --menu-bg
@@ -315,17 +315,17 @@ import { ContextMenu } from '@xunserver/xui'
 
 **类名**
 
-- `.xui-context-menu-trigger`
-- `.xui-menu-checkbox-item`
-- `.xui-menu-content`
-- `.xui-menu-item`
-- `.xui-menu-item-indicator`
-- `.xui-menu-label`
-- `.xui-menu-radio-item`
-- `.xui-menu-separator`
-- `.xui-menu-sub-content`
-- `.xui-menu-sub-trigger`
-- `.xui-menu-trigger`
+- `.x-context-menu-trigger`
+- `.x-menu-checkbox-item`
+- `.x-menu-content`
+- `.x-menu-item`
+- `.x-menu-item-indicator`
+- `.x-menu-label`
+- `.x-menu-radio-item`
+- `.x-menu-separator`
+- `.x-menu-sub-content`
+- `.x-menu-sub-trigger`
+- `.x-menu-trigger`
 
 **数据属性**
 

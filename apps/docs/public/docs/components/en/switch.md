@@ -27,8 +27,8 @@ a11y:
     - Use role=switch and aria-checked; the label should explain the effect of enabling it.
 theming:
   classes:
-    - .xui-switch
-    - .xui-switch-thumb
+    - .x-switch
+    - .x-switch-thumb
   dataAttributes:
     - data-disabled
     - data-invalid
@@ -105,8 +105,8 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 
 **Classes**
 
-- `.xui-switch`
-- `.xui-switch-thumb`
+- `.x-switch`
+- `.x-switch-thumb`
 
 **Data attributes**
 

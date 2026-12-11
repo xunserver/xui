@@ -90,7 +90,7 @@ const dataGridStyleCode = '@import "@xunserver/xui/data-grid/styles.css";'
 const tailwindInstallCode = 'pnpm add @xunserver/xui/tailwind'
 const tailwindStyleCode = '@import "@xunserver/xui/tailwind";'
 
-const setupCode = `<html data-xui-theme="trading-dark" data-xui-density="compact">`
+const setupCode = `<html data-x-theme="trading-dark" data-x-density="compact">`
 
 const firstCode = (lang: Lang) => `import { Button } from '@xunserver/xui'
 
@@ -146,7 +146,7 @@ const copy: Record<Lang, { installation: InstallationCopy; theming: ThemingCopy 
       tailwindStyleCode,
       setupTitle: '设置主题与密度',
       setupBody:
-        '在 <html> 或任意作用域容器上设置 data-xui-theme 与 data-xui-density。样式入口导入 trading-dark.css 或 trading-light.css；没有主题属性时默认 trading-dark。密度只改变控件高度，不改变 API。',
+        '在 <html> 或任意作用域容器上设置 data-x-theme 与 data-x-density。样式入口导入 trading-dark.css 或 trading-light.css；没有主题属性时默认 trading-dark。密度只改变控件高度，不改变 API。',
       setupCode,
       previewTitle: '同一组控件，两种官方主题',
       previewBody: '下面的控件直接使用发布样式，可以切换文档站主题查看页面外壳的变化。',
@@ -180,13 +180,13 @@ const copy: Record<Lang, { installation: InstallationCopy; theming: ThemingCopy 
       sampleSelect: 'NASDAQ',
       densityTitle: '密度',
       densityBody:
-        'data-xui-density 接受 compact、default 或 comfortable。密度通过 --xui-control-height-* 令牌改变控件高度；字号、边框和语义状态保持不变。',
+        'data-x-density 接受 compact、default 或 comfortable。密度通过 --x-control-height-* 令牌改变控件高度；字号、边框和语义状态保持不变。',
       compact: '紧凑',
       standard: '默认',
       comfortable: '宽松',
       tokensTitle: '语义令牌',
       tokensBody:
-        '主题契约是这些语义自定义属性。像 --xui-gray-900 这样的引用令牌是内部输入；应用替换主题时只需要覆盖语义层。',
+        '主题契约是这些语义自定义属性。像 --x-gray-900 这样的引用令牌是内部输入；应用替换主题时只需要覆盖语义层。',
       tokenGroups: {
         surface: '表面与文字',
         status: '状态与焦点',
@@ -252,7 +252,7 @@ const copy: Record<Lang, { installation: InstallationCopy; theming: ThemingCopy 
       tailwindStyleCode,
       setupTitle: 'Set theme and density',
       setupBody:
-        'Apply data-xui-theme and data-xui-density on <html> or any scoped container. Import trading-dark.css or trading-light.css; trading-dark is the default when no theme attribute is present. Density changes control heights, never the API.',
+        'Apply data-x-theme and data-x-density on <html> or any scoped container. Import trading-dark.css or trading-light.css; trading-dark is the default when no theme attribute is present. Density changes control heights, never the API.',
       setupCode,
       previewTitle: 'One control set, two official themes',
       previewBody:
@@ -287,13 +287,13 @@ const copy: Record<Lang, { installation: InstallationCopy; theming: ThemingCopy 
       sampleSelect: 'NASDAQ',
       densityTitle: 'Density',
       densityBody:
-        'data-xui-density accepts compact, default, or comfortable. Density changes control heights through the --xui-control-height-* tokens; type size, borders, and semantic states stay the same.',
+        'data-x-density accepts compact, default, or comfortable. Density changes control heights through the --x-control-height-* tokens; type size, borders, and semantic states stay the same.',
       compact: 'Compact',
       standard: 'Default',
       comfortable: 'Comfortable',
       tokensTitle: 'Semantic tokens',
       tokensBody:
-        'The theme contract is these semantic custom properties. Reference tokens such as --xui-gray-900 are internal inputs; replacing a theme only means overriding the semantic layer.',
+        'The theme contract is these semantic custom properties. Reference tokens such as --x-gray-900 are internal inputs; replacing a theme only means overriding the semantic layer.',
       tokenGroups: {
         surface: 'Surface and text',
         status: 'Status and focus',
@@ -317,50 +317,50 @@ const TOKEN_GROUPS = [
   {
     key: 'surface',
     names: [
-      '--xui-background',
-      '--xui-surface',
-      '--xui-surface-raised',
-      '--xui-surface-sunken',
-      '--xui-muted',
-      '--xui-foreground',
-      '--xui-muted-foreground',
-      '--xui-border',
-      '--xui-border-strong',
+      '--x-background',
+      '--x-surface',
+      '--x-surface-raised',
+      '--x-surface-sunken',
+      '--x-muted',
+      '--x-foreground',
+      '--x-muted-foreground',
+      '--x-border',
+      '--x-border-strong',
     ],
   },
   {
     key: 'status',
     names: [
-      '--xui-primary',
-      '--xui-primary-foreground',
-      '--xui-focus-ring',
-      '--xui-info',
-      '--xui-success',
-      '--xui-warning',
-      '--xui-danger',
+      '--x-primary',
+      '--x-primary-foreground',
+      '--x-focus-ring',
+      '--x-info',
+      '--x-success',
+      '--x-warning',
+      '--x-danger',
     ],
   },
   {
     key: 'elevation',
     names: [
-      '--xui-shadow-floating',
-      '--xui-shadow-modal',
-      '--xui-radius-control',
-      '--xui-radius-surface',
-      '--xui-radius-overlay',
+      '--x-shadow-floating',
+      '--x-shadow-modal',
+      '--x-radius-control',
+      '--x-radius-surface',
+      '--x-radius-overlay',
     ],
   },
   {
     key: 'trading',
     names: [
-      '--xui-market-up',
-      '--xui-market-down',
-      '--xui-profit',
-      '--xui-loss',
-      '--xui-buy',
-      '--xui-sell',
-      '--xui-bid',
-      '--xui-ask',
+      '--x-market-up',
+      '--x-market-down',
+      '--x-profit',
+      '--x-loss',
+      '--x-buy',
+      '--x-sell',
+      '--x-bid',
+      '--x-ask',
     ],
   },
 ] as const
@@ -378,7 +378,7 @@ function ThemePreview({
 }) {
   const theming = copy[lang].theming
   return (
-    <article className="docs-theme-card" data-xui-theme={theme} data-testid={`theme-preview-${theme}`}>
+    <article className="docs-theme-card" data-x-theme={theme} data-testid={`theme-preview-${theme}`}>
       <header className="docs-theme-card-head">
         <strong>{theme}</strong>
         <span>{theme === 'trading-dark' ? theming.darkLabel : theming.lightLabel}</span>
@@ -601,7 +601,7 @@ function ThemingGuide({ lang }: { lang: Lang }) {
               ['comfortable', guide.comfortable],
             ] as const
           ).map(([density, label]) => (
-            <div className="docs-density-sample" data-xui-density={density} key={density} data-testid={`density-${density}`}>
+            <div className="docs-density-sample" data-x-density={density} key={density} data-testid={`density-${density}`}>
               <span className="docs-preview-label">{label}</span>
               <div className="docs-preview-row">
                 <Button variant="primary" size="sm">
@@ -738,7 +738,7 @@ const dataGridGuide: Record<Lang, string> = {
 
 - \`getRowId(row)\` 是唯一的行标识，重复 id 会抛错。
 - 0.x 中 \`rowHeight\` 固定（默认 32 px）；表头高度来自 CSS。
-- \`data-xui-density\` 不会改变网格行高。
+- \`data-x-density\` 不会改变网格行高。
 - DataGrid 拥有自己的滚动视口，不要再套一层滚动容器。
 
 ## 状态与实时数据
@@ -764,7 +764,7 @@ DataGrid 可以在 Core 1.0 冻结后继续保持 beta。升级前请固定版�
 
 - \`getRowId(row)\` is the only row identity. Duplicate ids throw.
 - \`rowHeight\` is fixed in 0.x (default 32 px); the header height comes from CSS.
-- \`data-xui-density\` does not resize the grid.
+- \`data-x-density\` does not resize the grid.
 - DataGrid owns its scroll viewport; do not wrap it in another scroll container.
 
 ## State and realtime

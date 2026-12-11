@@ -29,8 +29,8 @@ a11y:
     - Spinner 通过 label 播报状态；不要让它成为唯一且无文本的加载信号。
 theming:
   classes:
-    - .xui-spinner
-    - .xui-spinner-indicator
+    - .x-spinner
+    - .x-spinner-indicator
   dataAttributes:
     - data-size
   cssVariables:

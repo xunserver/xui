@@ -1,4 +1,4 @@
 'use client'
 
-export { Virtualizer as XuiVirtualizerEngine } from '@tanstack/react-virtual'
-export { useVirtualizer as useXuiVirtualizer } from '@tanstack/react-virtual'
+export { Virtualizer as XVirtualizerEngine } from '@tanstack/react-virtual'
+export { useVirtualizer as useXVirtualizer } from '@tanstack/react-virtual'

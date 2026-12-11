@@ -2,7 +2,7 @@
 
 > XUI 是面向高密度桌面界面的 React 组件库。本文件由构建产物与组件片段生成，供 AI 代理直接阅读。
 
-由 `scripts/docs/build.mjs` 生成。源码哈希：`sha256:2cb5509a66eb24c1676d706e1ee626f0e6e72b84c3b41f93706a68bd5a3161eb`。
+由 `scripts/docs/build.mjs` 生成。源码哈希：`sha256:e054ba4ee03b811b50893dd456ddc3589f2b859fac204be2afe8c5e81d217f68`。
 
 发布阶段：`pre-1.0`。仓库中的单包版本为 `1.0.0-rc.0`；DataGrid 是该包内的 beta 子路径。API 仍处于 1.0 之前，请固定版本后再使用。片段中的 `since` 描述目标 1.0 版本线，不代表已经发布稳定版。
 
@@ -31,7 +31,7 @@ Tailwind 是可选项，Core 运行时不依赖 Tailwind。
 
 ## 主题与密度
 
-把 `data-xui-theme` 设为 `trading-dark`、`trading-light` 或应用自定义主题。把 `data-xui-density` 设为 `compact`、`default` 或 `comfortable`。两个属性都会继承，因此可以只作用于某个子树。
+把 `data-x-theme` 设为 `trading-dark`、`trading-light` 或应用自定义主题。把 `data-x-density` 设为 `compact`、`default` 或 `comfortable`。两个属性都会继承，因此可以只作用于某个子树。
 
 ## 组合方式（仅 render）
 
@@ -264,10 +264,10 @@ export default function ComboboxBasic() {
 
 ```tsx
 import { useState } from 'react'
-import { DatePicker, Field, type XuiDate } from '@xunserver/xui'
+import { DatePicker, Field, type XDate } from '@xunserver/xui'
 
 export default function DatePickerBasic() {
-  const [value, setValue] = useState<XuiDate | null>('2026-03-05')
+  const [value, setValue] = useState<XDate | null>('2026-03-05')
   return (
     <div data-testid="example-date-picker-basic">
       <Field.Root>
@@ -1151,7 +1151,7 @@ import { VisuallyHidden } from '@xunserver/xui'
 export default function VisuallyHiddenBasic() {
   return (
     <div data-testid="example-visually-hidden-basic">
-      <button type="button" className="xui-icon-button">
+      <button type="button" className="x-icon-button">
         <span aria-hidden="true">⚙</span>
         <VisuallyHidden>Open settings</VisuallyHidden>
       </button>

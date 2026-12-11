@@ -5,9 +5,9 @@ import { Panel, Resizable, Table, Toolbar, type ResizableLayout } from '@xunserv
 
 declare global {
   interface Window {
-    __xuiLayoutChangeCount?: number
-    __xuiCommitCount?: number
-    __xuiLastCommit?: { layout: Record<string, string>; isUserInteraction: boolean }
+    __xLayoutChangeCount?: number
+    __xCommitCount?: number
+    __xLastCommit?: { layout: Record<string, string>; isUserInteraction: boolean }
   }
 }
 
@@ -96,12 +96,12 @@ function ResizableSection({ mode }: { mode: ResizeMode }) {
         disabled={disabled}
         initialLayout={initialLayout}
         onLayoutChange={(layout) => {
-          window.__xuiLayoutChangeCount = (window.__xuiLayoutChangeCount ?? 0) + 1
+          window.__xLayoutChangeCount = (window.__xLayoutChangeCount ?? 0) + 1
           void layout
         }}
         onLayoutCommit={(layout, detail) => {
-          window.__xuiCommitCount = (window.__xuiCommitCount ?? 0) + 1
-          window.__xuiLastCommit = { layout, isUserInteraction: detail.isUserInteraction }
+          window.__xCommitCount = (window.__xCommitCount ?? 0) + 1
+          window.__xLastCommit = { layout, isUserInteraction: detail.isUserInteraction }
         }}
         style={{ height: 240 }}
         data-testid="p6-resizable-root"
@@ -213,8 +213,8 @@ export function Phase6Probe() {
   const query = useProbeQuery()
   if (!query.enabled) return null
   const scopeProps: Record<string, string> = { 'data-testid': 'phase6-probe' }
-  if (query.theme !== undefined) scopeProps['data-xui-theme'] = query.theme
-  if (query.density !== undefined) scopeProps['data-xui-density'] = query.density
+  if (query.theme !== undefined) scopeProps['data-x-theme'] = query.theme
+  if (query.density !== undefined) scopeProps['data-x-density'] = query.density
 
   if (query.component !== 'all') {
     return <div {...scopeProps}>{renderSection(query)}</div>

@@ -36,8 +36,8 @@ a11y:
     - 每个切换项使用 aria-pressed；组应有可访问名称。
 theming:
   classes:
-    - .xui-toggle-group
-    - .xui-toggle-group-item
+    - .x-toggle-group
+    - .x-toggle-group-item
   dataAttributes:
     - data-orientation
     - data-size
@@ -143,8 +143,8 @@ import { ToggleGroup } from '@xunserver/xui'
 
 **类名**
 
-- `.xui-toggle-group`
-- `.xui-toggle-group-item`
+- `.x-toggle-group`
+- `.x-toggle-group-item`
 
 **数据属性**
 

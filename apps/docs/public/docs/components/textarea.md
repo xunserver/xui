@@ -28,7 +28,7 @@ a11y:
     - 必须通过 Field 或 aria-label 提供标签；错误说明要与控件关联。
 theming:
   classes:
-    - .xui-textarea
+    - .x-textarea
   dataAttributes:
     - data-disabled
     - data-invalid
@@ -111,7 +111,7 @@ import { Textarea } from '@xunserver/xui'
 
 **类名**
 
-- `.xui-textarea`
+- `.x-textarea`
 
 **数据属性**
 

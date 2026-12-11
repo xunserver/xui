@@ -29,7 +29,7 @@ a11y:
     - Expose state with aria-pressed and distinguish pressed visually.
 theming:
   classes:
-    - .xui-toggle
+    - .x-toggle
   dataAttributes:
     - data-size
     - data-variant

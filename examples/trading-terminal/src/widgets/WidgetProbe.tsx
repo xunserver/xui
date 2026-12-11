@@ -78,7 +78,7 @@ export function WidgetProbe({ name }: { name: string }) {
           <button
             type="button"
             data-testid="widget-tick"
-            className="mb-2 xui-button"
+            className="mb-2 x-button"
             data-variant="secondary"
             data-size="sm"
             onClick={() => marketData.tick()}

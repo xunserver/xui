@@ -25,7 +25,7 @@ a11y:
     - 只对辅助技术隐藏；可聚焦子元素仍会进入焦点顺序。
 theming:
   classes:
-    - .xui-visually-hidden
+    - .x-visually-hidden
   dataAttributes: []
   cssVariables: []
 related: []

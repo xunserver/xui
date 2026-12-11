@@ -18,14 +18,14 @@ export function parsePortOffset(raw: string | undefined): number {
   const text = raw ?? '0'
   if (!/^\d+$/.test(text)) {
     throw new Error(
-      `XUI_PW_PORT_OFFSET must be a non-negative decimal integer multiple of ${PORT_OFFSET_STEP} ` +
+      `X_PW_PORT_OFFSET must be a non-negative decimal integer multiple of ${PORT_OFFSET_STEP} ` +
         `(0, 3000, 6000, … ${PORT_OFFSET_MAX}), received ${JSON.stringify(raw)}.`,
     )
   }
   const offset = Number(text)
   if (offset > PORT_OFFSET_MAX || offset % PORT_OFFSET_STEP !== 0) {
     throw new Error(
-      `XUI_PW_PORT_OFFSET must be a multiple of ${PORT_OFFSET_STEP} between 0 and ${PORT_OFFSET_MAX} ` +
+      `X_PW_PORT_OFFSET must be a multiple of ${PORT_OFFSET_STEP} between 0 and ${PORT_OFFSET_MAX} ` +
         `(0, 3000, 6000, … ${PORT_OFFSET_MAX}), received ${JSON.stringify(raw)}.`,
     )
   }

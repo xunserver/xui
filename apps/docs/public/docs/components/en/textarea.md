@@ -27,7 +27,7 @@ a11y:
     - Provide a label through Field or aria-label; associate error text with the control.
 theming:
   classes:
-    - .xui-textarea
+    - .x-textarea
   dataAttributes:
     - data-disabled
     - data-invalid
@@ -113,7 +113,7 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 
 **Classes**
 
-- `.xui-textarea`
+- `.x-textarea`
 
 **Data attributes**
 

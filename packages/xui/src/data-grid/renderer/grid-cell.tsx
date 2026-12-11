@@ -74,7 +74,7 @@ export function GridCell<T>(props: GridCellProps<T>): ReactNode {
       role="gridcell"
       aria-colindex={columnIndex + 1}
       tabIndex={tabbable ? 0 : -1}
-      className="xui-data-grid-cell"
+      className="x-data-grid-cell"
       data-row-id={rowId}
       data-column-id={column.id}
       data-pinned={column.group === 'center' ? undefined : column.group}

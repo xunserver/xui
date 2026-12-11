@@ -12,7 +12,7 @@ export const PanelRoot = forwardRef<HTMLDivElement, PanelRootProps>(function Pan
   { className, ...props },
   ref,
 ) {
-  return <div {...props} ref={ref} className={joinClassNames('xui-panel', className)} />
+  return <div {...props} ref={ref} className={joinClassNames('x-panel', className)} />
 })
 
 export interface PanelHeaderProps extends ComponentPropsWithoutRef<'div'> {}
@@ -22,7 +22,7 @@ export const PanelHeader = forwardRef<HTMLDivElement, PanelHeaderProps>(function
   ref,
 ) {
   return (
-    <div {...props} ref={ref} className={joinClassNames('xui-panel-header', className)} />
+    <div {...props} ref={ref} className={joinClassNames('x-panel-header', className)} />
   )
 })
 
@@ -32,5 +32,5 @@ export const PanelBody = forwardRef<HTMLDivElement, PanelBodyProps>(function Pan
   { className, ...props },
   ref,
 ) {
-  return <div {...props} ref={ref} className={joinClassNames('xui-panel-body', className)} />
+  return <div {...props} ref={ref} className={joinClassNames('x-panel-body', className)} />
 })

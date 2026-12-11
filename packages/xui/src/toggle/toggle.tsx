@@ -40,7 +40,7 @@ export const Toggle = forwardRef<HTMLButtonElement, ToggleProps>(function Toggle
       pressed={pressed}
       defaultPressed={defaultPressed}
       onPressedChange={onPressedChange}
-      className={joinClassNames('xui-toggle', className)}
+      className={joinClassNames('x-toggle', className)}
       data-variant={variant}
       data-size={size}
     />

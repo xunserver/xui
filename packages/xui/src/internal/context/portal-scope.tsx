@@ -27,8 +27,8 @@ const useIsomorphicLayoutEffect =
 
 export function readPortalScope(element: Element | null): PortalScope {
   if (element === null) return EMPTY_SCOPE
-  const theme = element.closest('[data-xui-theme]')?.getAttribute('data-xui-theme')
-  const density = element.closest('[data-xui-density]')?.getAttribute('data-xui-density')
+  const theme = element.closest('[data-x-theme]')?.getAttribute('data-x-theme')
+  const density = element.closest('[data-x-density]')?.getAttribute('data-x-density')
   return {
     theme: theme ?? undefined,
     density: density ?? undefined,
@@ -108,15 +108,15 @@ export function PortalScopeAnchor() {
   useIsomorphicLayoutEffect(() => {
     capture(ref.current)
   }, [capture])
-  return <div ref={ref} hidden data-xui-scope-anchor="" />
+  return <div ref={ref} hidden data-x-scope-anchor="" />
 }
 
 export function portalScopeAttributes(scope: PortalScope): {
-  'data-xui-theme': string | undefined
-  'data-xui-density': string | undefined
+  'data-x-theme': string | undefined
+  'data-x-density': string | undefined
 } {
   return {
-    'data-xui-theme': scope.theme,
-    'data-xui-density': scope.density,
+    'data-x-theme': scope.theme,
+    'data-x-density': scope.density,
   }
 }

@@ -16,7 +16,7 @@ describe('packed manifest', () => {
   // manifest and no workspace protocols or internal package dependencies.
   it('contains exactly one manifest with no internal dependencies', () => {
     const root = repoRoot()
-    const destination = mkdtempSync(path.join(os.tmpdir(), 'xui-pack-'))
+    const destination = mkdtempSync(path.join(os.tmpdir(), 'x-pack-'))
 
     try {
       execFileSync(

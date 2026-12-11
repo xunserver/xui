@@ -56,7 +56,7 @@ export function CollapsibleRoot({
       defaultOpen={defaultOpen}
       onOpenChange={onOpenChange}
       disabled={disabled}
-      className={joinClassNames('xui-collapsible', className)}
+      className={joinClassNames('x-collapsible', className)}
     >
       {children}
     </CollapsibleOverlayRoot>
@@ -71,7 +71,7 @@ export const CollapsibleTrigger = forwardRef<HTMLElement, CollapsibleTriggerProp
   function CollapsibleTrigger({ className, type = 'button', render, ...props }, ref) {
     const ownProps: Record<string, unknown> = {
       ...props,
-      className: joinClassNames('xui-collapsible-trigger', className),
+      className: joinClassNames('x-collapsible-trigger', className),
     }
     if (render !== undefined) {
       const composed = composeRender(render, ownProps, ref)
@@ -95,7 +95,7 @@ export const CollapsibleIndicator = forwardRef<HTMLSpanElement, CollapsibleIndic
       <span
         {...props}
         ref={ref}
-        className={joinClassNames('xui-collapsible-indicator', className)}
+        className={joinClassNames('x-collapsible-indicator', className)}
         aria-hidden="true"
       >
         {children ?? <ChevronDownIcon />}
@@ -115,7 +115,7 @@ export const CollapsibleContent = forwardRef<HTMLDivElement, CollapsibleContentP
         {...props}
         ref={ref}
         keepMounted={keepMounted}
-        className={joinClassNames('xui-collapsible-content', className)}
+        className={joinClassNames('x-collapsible-content', className)}
       />
     )
   },

@@ -6,7 +6,7 @@ import { expect, test, type Locator, type Page, type TestInfo } from '@playwrigh
  * focus-visible, and active sweeps are asserted by the behavior specs; they
  * are not part of the committed evidence set until Phase 8 baselines.
  */
-const requireBaselines = process.env.XUI_VISUAL_BASELINES === '1'
+const requireBaselines = process.env.X_VISUAL_BASELINES === '1'
 
 const fontBase64 = (name: string): string =>
   readFileSync(new URL(`../visual/fonts/${name}`, import.meta.url)).toString('base64')
@@ -32,9 +32,9 @@ const deterministicFontCss = `
   }
   html, body { font-family: 'XUI Visual Sans', sans-serif; }
   button, input, select, textarea { font: inherit; }
-  :root, [data-xui-theme] {
-    --xui-font-sans: 'XUI Visual Sans', sans-serif;
-    --xui-font-mono: 'XUI Visual Mono', monospace;
+  :root, [data-x-theme] {
+    --x-font-sans: 'XUI Visual Sans', sans-serif;
+    --x-font-mono: 'XUI Visual Mono', monospace;
   }
 `
 
@@ -116,10 +116,10 @@ async function openProbe(
   // an element screenshot cannot capture an unstyled floating surface.
   await page.waitForFunction(
     () =>
-      getComputedStyle(document.documentElement).getPropertyValue('--xui-gray-900').trim().length > 0 &&
+      getComputedStyle(document.documentElement).getPropertyValue('--x-gray-900').trim().length > 0 &&
       Array.from(document.styleSheets).some((sheet) => {
         try {
-          return Array.from(sheet.cssRules).some((rule) => rule.cssText.includes('.xui-tooltip-content'))
+          return Array.from(sheet.cssRules).some((rule) => rule.cssText.includes('.x-tooltip-content'))
         } catch {
           return false
         }
@@ -167,7 +167,7 @@ function phase7Target(
   probeState: string,
 ): Locator {
   return component.key === 'toast' && probeState === 'open'
-    ? page.locator('.xui-toast')
+    ? page.locator('.x-toast')
     : phaseTarget(page, 'phase7')
 }
 
@@ -312,11 +312,11 @@ test('captures the Phase 6 grid and state sweep', async ({ page }, testInfo) => 
         expect(await segment.evaluate((element) => element.matches(':focus-visible'))).toBe(true)
       }
       if (component.key === 'date-picker' && state === 'invalid') {
-        const field = page.locator('[data-testid="p7-date-picker"] .xui-date-picker')
+        const field = page.locator('[data-testid="p7-date-picker"] .x-date-picker')
         const colors = await field.evaluate((element) => {
-          const scope = element.closest('[data-xui-theme]')
+          const scope = element.closest('[data-x-theme]')
           const probe = document.createElement('div')
-          probe.style.borderColor = 'var(--xui-danger)'
+          probe.style.borderColor = 'var(--x-danger)'
           ;(scope ?? document.body).appendChild(probe)
           const danger = getComputedStyle(probe).borderColor
           probe.remove()
@@ -408,7 +408,7 @@ test('captures the Phase 6 state matrix', async ({ page }, testInfo) => {
   test.setTimeout(180_000)
 
   const toolbar = page.getByTestId('p6-toolbar')
-  const toolbarItem = toolbar.locator('.xui-toolbar-item').first()
+  const toolbarItem = toolbar.locator('.x-toolbar-item').first()
   const table = page.getByTestId('p6-table')
   const resizable = page.getByTestId('p6-resizable')
   const resizableHandle = page.getByTestId('p6-resizable-handle')
@@ -445,7 +445,7 @@ test('captures the Phase 6 state matrix', async ({ page }, testInfo) => {
 
   await openProbe(page, 'toolbar', 'trading-dark', 'compact', 'default')
   await page.mouse.move(1, 1)
-  const disabledItem = toolbar.locator('.xui-toolbar-item[data-disabled]').first()
+  const disabledItem = toolbar.locator('.x-toolbar-item[data-disabled]').first()
   await disabledItem.hover()
   const disabledStyle = await disabledItem.evaluate((element) => {
     const style = getComputedStyle(element)
@@ -456,13 +456,13 @@ test('captures the Phase 6 state matrix', async ({ page }, testInfo) => {
 
   await openProbe(page, 'toolbar', 'trading-dark', 'compact', 'default')
   await page.mouse.move(1, 1)
-  const loadingItem = toolbar.locator('.xui-toolbar-item[data-loading]').first()
+  const loadingItem = toolbar.locator('.x-toolbar-item[data-loading]').first()
   await loadingItem.hover()
   await capture(page, testInfo, 'toolbar--trading-dark--compact--loading', loadingItem)
 
   await openProbe(page, 'table', 'trading-dark', 'compact', 'default')
   await page.mouse.move(1, 1)
-  await page.locator('.xui-table-body .xui-table-row').first().hover()
+  await page.locator('.x-table-body .x-table-row').first().hover()
   await capture(page, testInfo, 'table--trading-dark--compact--hover', table)
 
   await openProbe(page, 'resizable', 'trading-dark', 'compact', 'default')
@@ -598,11 +598,11 @@ test('captures the Phase 7 grid and state sweep', async ({ page }, testInfo) => 
         expect(await segment.evaluate((element) => element.matches(':focus-visible'))).toBe(true)
       }
       if (component.key === 'date-picker' && state === 'invalid') {
-        const field = page.locator('[data-testid="p7-date-picker"] .xui-date-picker')
+        const field = page.locator('[data-testid="p7-date-picker"] .x-date-picker')
         const colors = await field.evaluate((element) => {
-          const scope = element.closest('[data-xui-theme]')
+          const scope = element.closest('[data-x-theme]')
           const probe = document.createElement('div')
-          probe.style.borderColor = 'var(--xui-danger)'
+          probe.style.borderColor = 'var(--x-danger)'
           ;(scope ?? document.body).appendChild(probe)
           const danger = getComputedStyle(probe).borderColor
           probe.remove()
@@ -632,7 +632,7 @@ test('captures the Phase 7 grid and state sweep', async ({ page }, testInfo) => 
 
   const pagination = page.getByTestId('p7-pagination')
   await openProbe(page, 'pagination', 'trading-dark', 'compact', 'default')
-  const pageLink = page.locator('.xui-pagination-link').nth(1)
+  const pageLink = page.locator('.x-pagination-link').nth(1)
   await page.mouse.move(1, 1)
   await pageLink.hover()
   await capture(page, testInfo, 'pagination--trading-dark--compact--hover', pagination)
@@ -663,7 +663,7 @@ test('captures the Phase 7 grid and state sweep', async ({ page }, testInfo) => 
 
   const breadcrumb = page.getByTestId('p7-breadcrumb')
   await openProbe(page, 'breadcrumb', 'trading-dark', 'compact', 'default')
-  const breadcrumbLink = page.locator('.xui-breadcrumb-link').first()
+  const breadcrumbLink = page.locator('.x-breadcrumb-link').first()
   await page.mouse.move(1, 1)
   await breadcrumbLink.hover()
   await capture(page, testInfo, 'breadcrumb--trading-dark--compact--hover', breadcrumb)
@@ -679,8 +679,8 @@ test('captures the Phase 7 grid and state sweep', async ({ page }, testInfo) => 
   )
 
   await openProbe(page, 'toast', 'trading-dark', 'compact', 'open')
-  const toast = page.locator('.xui-toast')
-  const toastClose = page.locator('.xui-toast-close')
+  const toast = page.locator('.x-toast')
+  const toastClose = page.locator('.x-toast-close')
   await keyboardFocus(page, toastClose)
   expect(await toastClose.evaluate((element) => element.matches(':focus-visible'))).toBe(true)
   await capture(page, testInfo, 'toast--trading-dark--compact--close-focus-visible', toast)

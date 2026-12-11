@@ -7,7 +7,7 @@ export interface EmptyStateRootProps extends ComponentPropsWithoutRef<'div'> {}
 
 export const EmptyStateRoot = forwardRef<HTMLDivElement, EmptyStateRootProps>(
   function EmptyStateRoot({ className, ...props }, ref) {
-    return <div {...props} ref={ref} className={joinClassNames('xui-empty-state', className)} />
+    return <div {...props} ref={ref} className={joinClassNames('x-empty-state', className)} />
   },
 )
 
@@ -16,7 +16,7 @@ export interface EmptyStateTitleProps extends ComponentPropsWithoutRef<'h2'> {}
 export const EmptyStateTitle = forwardRef<HTMLHeadingElement, EmptyStateTitleProps>(
   function EmptyStateTitle({ className, ...props }, ref) {
     return (
-      <h2 {...props} ref={ref} className={joinClassNames('xui-empty-state-title', className)} />
+      <h2 {...props} ref={ref} className={joinClassNames('x-empty-state-title', className)} />
     )
   },
 )
@@ -29,7 +29,7 @@ export const EmptyStateDescription = forwardRef<HTMLParagraphElement, EmptyState
       <p
         {...props}
         ref={ref}
-        className={joinClassNames('xui-empty-state-description', className)}
+        className={joinClassNames('x-empty-state-description', className)}
       />
     )
   },
@@ -40,7 +40,7 @@ export interface EmptyStateActionsProps extends ComponentPropsWithoutRef<'div'> 
 export const EmptyStateActions = forwardRef<HTMLDivElement, EmptyStateActionsProps>(
   function EmptyStateActions({ className, ...props }, ref) {
     return (
-      <div {...props} ref={ref} className={joinClassNames('xui-empty-state-actions', className)} />
+      <div {...props} ref={ref} className={joinClassNames('x-empty-state-actions', className)} />
     )
   },
 )

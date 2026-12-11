@@ -40,10 +40,10 @@ a11y:
     - Tabs and panels are associated by stable string values; manual activation does not switch content on focus.
 theming:
   classes:
-    - .xui-tabs
-    - .xui-tabs-content
-    - .xui-tabs-list
-    - .xui-tabs-trigger
+    - .x-tabs
+    - .x-tabs-content
+    - .x-tabs-list
+    - .x-tabs-trigger
   dataAttributes: []
   cssVariables:
     - --tabs-list-bg

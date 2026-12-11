@@ -56,15 +56,15 @@ a11y:
     - A Title is required; focus returns to the trigger after closing.
 theming:
   classes:
-    - .xui-drawer-body
-    - .xui-drawer-close
-    - .xui-drawer-content
-    - .xui-drawer-description
-    - .xui-drawer-footer
-    - .xui-drawer-header
-    - .xui-drawer-overlay
-    - .xui-drawer-title
-    - .xui-drawer-trigger
+    - .x-drawer-body
+    - .x-drawer-close
+    - .x-drawer-content
+    - .x-drawer-description
+    - .x-drawer-footer
+    - .x-drawer-header
+    - .x-drawer-overlay
+    - .x-drawer-title
+    - .x-drawer-trigger
   dataAttributes: []
   cssVariables:
     - --drawer-bg

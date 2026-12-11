@@ -141,21 +141,21 @@ describe('Phase 9 package contract', () => {
   it('documents only data-grid classes and semantic-token variables', () => {
     const css = readRepoText('packages/xui/src/data-grid/styles.css')
     for (const marker of [
-      '.xui-data-grid',
-      '.xui-data-grid-viewport',
-      '.xui-data-grid-header',
-      '.xui-data-grid-header-cell',
-      '.xui-data-grid-row',
-      '.xui-data-grid-cell',
-      '.xui-data-grid-sort',
-      '.xui-data-grid-resize-handle',
+      '.x-data-grid',
+      '.x-data-grid-viewport',
+      '.x-data-grid-header',
+      '.x-data-grid-header-cell',
+      '.x-data-grid-row',
+      '.x-data-grid-cell',
+      '.x-data-grid-sort',
+      '.x-data-grid-resize-handle',
       '[data-pinned',
       '[data-selected]',
       '[data-focused]',
       '[data-row-parity=',
       ':hover',
       '--data-grid-',
-      'var(--xui-',
+      'var(--x-',
     ]) {
       expect(css).toContain(marker)
     }

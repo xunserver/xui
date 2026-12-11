@@ -92,7 +92,7 @@ export const FieldRoot = forwardRef<HTMLDivElement, FieldRootProps>(function Fie
       <div
         {...props}
         ref={ref}
-        className={joinClassNames('xui-field', className)}
+        className={joinClassNames('x-field', className)}
         data-invalid={invalid ? '' : undefined}
         data-required={required ? '' : undefined}
         data-disabled={disabled ? '' : undefined}
@@ -117,7 +117,7 @@ export const FieldLabel = forwardRef<HTMLLabelElement, FieldLabelProps>(function
       ref={ref}
       id={id ?? field.labelId}
       htmlFor={field.group ? undefined : (htmlFor ?? field.controlId)}
-      className={joinClassNames('xui-field-label', className)}
+      className={joinClassNames('x-field-label', className)}
       data-disabled={field.disabled ? '' : undefined}
     >
       {children}
@@ -135,7 +135,7 @@ export const FieldDescription = forwardRef<HTMLDivElement, FieldDescriptionProps
         {...props}
         ref={ref}
         id={id ?? field.descriptionId}
-        className={joinClassNames('xui-field-description', className)}
+        className={joinClassNames('x-field-description', className)}
       >
         {children}
       </div>
@@ -156,7 +156,7 @@ export const FieldError = forwardRef<HTMLDivElement, FieldErrorProps>(function F
       {...props}
       ref={ref}
       id={id ?? field.errorId}
-      className={joinClassNames('xui-field-error', className)}
+      className={joinClassNames('x-field-error', className)}
       data-invalid=""
     >
       {children}

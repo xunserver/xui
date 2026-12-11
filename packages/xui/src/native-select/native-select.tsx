@@ -50,7 +50,7 @@ export const NativeSelect = forwardRef<HTMLSelectElement, NativeSelectProps>(
         disabled={resolvedDisabled}
         aria-invalid={resolvedInvalid}
         aria-describedby={describedBy === '' ? undefined : describedBy}
-        className={joinClassNames('xui-native-select', className)}
+        className={joinClassNames('x-native-select', className)}
         data-invalid={invalid ? '' : undefined}
         data-disabled={resolvedDisabled ? '' : undefined}
       />

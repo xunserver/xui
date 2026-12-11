@@ -36,11 +36,11 @@ a11y:
     - Prefixes and suffixes are visual aids; Field still connects the label and description to the input.
 theming:
   classes:
-    - .xui-input-group
-    - .xui-input-group-action
-    - .xui-input-group-addon
-    - .xui-input-group-prefix
-    - .xui-input-group-suffix
+    - .x-input-group
+    - .x-input-group-action
+    - .x-input-group-addon
+    - .x-input-group-prefix
+    - .x-input-group-suffix
   dataAttributes: []
   cssVariables:
     - --input-group-bg

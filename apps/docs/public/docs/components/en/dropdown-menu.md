@@ -73,16 +73,16 @@ a11y:
     - The menu uses menu/menuitem semantics; submenus stay associated with their parent item.
 theming:
   classes:
-    - .xui-menu-checkbox-item
-    - .xui-menu-content
-    - .xui-menu-item
-    - .xui-menu-item-indicator
-    - .xui-menu-label
-    - .xui-menu-radio-item
-    - .xui-menu-separator
-    - .xui-menu-sub-content
-    - .xui-menu-sub-trigger
-    - .xui-menu-trigger
+    - .x-menu-checkbox-item
+    - .x-menu-content
+    - .x-menu-item
+    - .x-menu-item-indicator
+    - .x-menu-label
+    - .x-menu-radio-item
+    - .x-menu-separator
+    - .x-menu-sub-content
+    - .x-menu-sub-trigger
+    - .x-menu-trigger
   dataAttributes: []
   cssVariables:
     - --menu-bg
@@ -324,16 +324,16 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 
 **Classes**
 
-- `.xui-menu-checkbox-item`
-- `.xui-menu-content`
-- `.xui-menu-item`
-- `.xui-menu-item-indicator`
-- `.xui-menu-label`
-- `.xui-menu-radio-item`
-- `.xui-menu-separator`
-- `.xui-menu-sub-content`
-- `.xui-menu-sub-trigger`
-- `.xui-menu-trigger`
+- `.x-menu-checkbox-item`
+- `.x-menu-content`
+- `.x-menu-item`
+- `.x-menu-item-indicator`
+- `.x-menu-label`
+- `.x-menu-radio-item`
+- `.x-menu-separator`
+- `.x-menu-sub-content`
+- `.x-menu-sub-trigger`
+- `.x-menu-trigger`
 
 **Data attributes**
 

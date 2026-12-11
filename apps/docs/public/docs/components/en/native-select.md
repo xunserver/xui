@@ -27,7 +27,7 @@ a11y:
     - Keep native select semantics; provide a label through Field or aria-label.
 theming:
   classes:
-    - .xui-native-select
+    - .x-native-select
   dataAttributes:
     - data-disabled
     - data-invalid
@@ -113,7 +113,7 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 
 **Classes**
 
-- `.xui-native-select`
+- `.x-native-select`
 
 **Data attributes**
 

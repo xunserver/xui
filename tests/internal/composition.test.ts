@@ -57,7 +57,7 @@ describe('composeRender', () => {
       'aria-label': 'render label',
     })
     const element = composeRender(render, {
-      className: 'xui-button',
+      className: 'x-button',
       style: { margin: 4 },
       onClick: ownHandler,
       'aria-expanded': true,
@@ -68,7 +68,7 @@ describe('composeRender', () => {
     expect(element!.type).toBe('a')
     expect(element!.props).toMatchObject({
       href: '/orders',
-      className: 'link xui-button',
+      className: 'link x-button',
       style: { color: 'blue', margin: 4 },
       'aria-label': 'render label',
       'aria-expanded': true,

@@ -46,9 +46,9 @@ a11y:
     - 提示通过 aria-describedby 关联触发器；内容不可交互。
 theming:
   classes:
-    - .xui-tooltip-arrow
-    - .xui-tooltip-content
-    - .xui-tooltip-trigger
+    - .x-tooltip-arrow
+    - .x-tooltip-content
+    - .x-tooltip-trigger
   dataAttributes:
     - data-side
   cssVariables:

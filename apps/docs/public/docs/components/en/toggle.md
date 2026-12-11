@@ -29,7 +29,7 @@ a11y:
     - Expose state with aria-pressed and distinguish pressed visually.
 theming:
   classes:
-    - .xui-toggle
+    - .x-toggle
   dataAttributes:
     - data-size
     - data-variant
@@ -105,7 +105,7 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 
 **Classes**
 
-- `.xui-toggle`
+- `.x-toggle`
 
 **Data attributes**
 

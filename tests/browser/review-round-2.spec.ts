@@ -81,7 +81,7 @@ test.describe('round-two review fixes', () => {
 
     const field = page.getByTestId('combobox-input').locator('..')
     const combobox = page.getByTestId('combobox-input')
-    const icon = field.locator('.xui-combobox-icon')
+    const icon = field.locator('.x-combobox-icon')
     await expect(icon).toHaveCount(1)
     const comboboxBackground = await combobox.evaluate(
       (element) => getComputedStyle(element).backgroundColor,
@@ -210,7 +210,7 @@ test.describe('round-two review fixes', () => {
     const animated = await loading.evaluate(
       (element) => getComputedStyle(element, '::after').animationName,
     )
-    expect(animated).toBe('xui-control-spin')
+    expect(animated).toBe('x-control-spin')
   })
 
   test('select keeps a highlighted focus outline and a persistent selected marker', async ({
@@ -228,14 +228,14 @@ test.describe('round-two review fixes', () => {
 
       await page.keyboard.press('ArrowDown')
       await page.waitForTimeout(150)
-      const highlighted = page.locator('.xui-select-item[data-highlighted]').first()
+      const highlighted = page.locator('.x-select-item[data-highlighted]').first()
       await expect(highlighted).toBeFocused()
       await expect(highlighted).toHaveCSS('outline-style', 'solid')
       await expect(highlighted).toHaveCSS('outline-width', '2px')
 
-      const selected = page.locator('.xui-select-item[data-state="checked"]').first()
+      const selected = page.locator('.x-select-item[data-state="checked"]').first()
       await expect(selected).toHaveAttribute('data-state', 'checked')
-      await expect(selected.locator('.xui-select-item-indicator')).toBeVisible()
+      await expect(selected.locator('.x-select-item-indicator')).toBeVisible()
       const selectedBackground = await selected.evaluate(
         (element) => getComputedStyle(element).backgroundColor,
       )

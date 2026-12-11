@@ -27,7 +27,7 @@ function assertSize(name: string, value: string | undefined): string | undefined
   if (!sizePattern.test(value)) {
     if (isDevelopment()) {
       console.error(
-        `[xui] Resizable ${name} must be an explicit size like "30%", "240px", or "20rem".`,
+        `[x] Resizable ${name} must be an explicit size like "30%", "240px", or "20rem".`,
       )
     }
     return undefined
@@ -42,7 +42,7 @@ function validateLayout(layout: ResizableLayout | undefined): ResizableLayout | 
     if (percentagePattern.test(value)) {
       entries.push([id, value])
     } else if (isDevelopment()) {
-      console.error(`[xui] Resizable initialLayout["${id}"] must be a percentage like "30%".`)
+      console.error(`[x] Resizable initialLayout["${id}"] must be a percentage like "30%".`)
     }
   }
   return Object.fromEntries(entries)
@@ -83,7 +83,7 @@ export const ResizableRoot = forwardRef<HTMLDivElement, ResizableRootProps>(
         disabled={disabled}
         data-orientation={orientation}
         data-disabled={disabled ? '' : undefined}
-        className={joinClassNames('xui-resizable-root', className)}
+        className={joinClassNames('x-resizable-root', className)}
       >
         {children}
       </ResizableOverlayRoot>
@@ -131,7 +131,7 @@ export const ResizablePanel = forwardRef<HTMLDivElement, ResizablePanelProps>(
         collapsed={assertSize('collapsed', collapsed)}
         disabled={disabled}
         data-disabled={disabled ? '' : undefined}
-        className={joinClassNames('xui-resizable-panel', className)}
+        className={joinClassNames('x-resizable-panel', className)}
       >
         {children}
       </ResizableOverlayPanel>
@@ -150,7 +150,7 @@ export const ResizableHandle = forwardRef<HTMLDivElement, ResizableHandleProps>(
         {...props}
         ref={ref}
         disabled={disabled}
-        className={joinClassNames('xui-resizable-handle', className)}
+        className={joinClassNames('x-resizable-handle', className)}
       />
     )
   },

@@ -48,12 +48,12 @@ a11y:
     - 触发器必须提供可访问名称；选项值应与展示文本分开维护。
 theming:
   classes:
-    - .xui-select-content
-    - .xui-select-item
-    - .xui-select-item-indicator
-    - .xui-select-trigger
-    - .xui-select-value
-    - .xui-select-viewport
+    - .x-select-content
+    - .x-select-item
+    - .x-select-item-indicator
+    - .x-select-trigger
+    - .x-select-value
+    - .x-select-viewport
   dataAttributes:
     - data-invalid
   cssVariables:
@@ -204,12 +204,12 @@ import { Select } from '@xunserver/xui'
 
 **类名**
 
-- `.xui-select-content`
-- `.xui-select-item`
-- `.xui-select-item-indicator`
-- `.xui-select-trigger`
-- `.xui-select-value`
-- `.xui-select-viewport`
+- `.x-select-content`
+- `.x-select-item`
+- `.x-select-item-indicator`
+- `.x-select-trigger`
+- `.x-select-value`
+- `.x-select-viewport`
 
 **数据属性**
 

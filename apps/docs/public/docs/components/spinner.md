@@ -29,8 +29,8 @@ a11y:
     - Spinner 通过 label 播报状态；不要让它成为唯一且无文本的加载信号。
 theming:
   classes:
-    - .xui-spinner
-    - .xui-spinner-indicator
+    - .x-spinner
+    - .x-spinner-indicator
   dataAttributes:
     - data-size
   cssVariables:
@@ -100,8 +100,8 @@ import { Spinner } from '@xunserver/xui'
 
 **类名**
 
-- `.xui-spinner`
-- `.xui-spinner-indicator`
+- `.x-spinner`
+- `.x-spinner-indicator`
 
 **数据属性**
 
@@ -149,7 +149,7 @@ export default function SpinnerSizes() {
       <Spinner size="sm" label="Loading compact view" />
       <Spinner label="Loading positions" />
       <Spinner size="lg" label="Loading blotter" />
-      <span style={{ fontSize: 'var(--xui-font-size-sm)', color: 'var(--xui-muted-foreground)' }}>
+      <span style={{ fontSize: 'var(--x-font-size-sm)', color: 'var(--x-muted-foreground)' }}>
         Syncing positions…
       </span>
     </div>

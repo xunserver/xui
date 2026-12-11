@@ -98,7 +98,7 @@ describe('Phase 8 API consistency', () => {
       for (const part of selector.split(',')) {
         const selectorClass = /^\.[A-Za-z0-9_-]+/.exec(part.trim())?.[0]
         if (selectorClass !== undefined) {
-          expect(selectorClass, part.trim()).toMatch(/^\.xui-[a-z0-9-]+$/)
+          expect(selectorClass, part.trim()).toMatch(/^\.x-[a-z0-9-]+$/)
         }
       }
     }
@@ -112,13 +112,13 @@ describe('Phase 8 API consistency', () => {
       const source = readRepoText(`packages/xui/src/${file}`)
       for (const match of source.matchAll(/className=(["'])(.*?)\1/g)) {
         for (const token of (match[2] ?? '').split(/\s+/).filter(Boolean)) {
-          expect(token, `${file} ${token}`).toMatch(/^xui-/)
+          expect(token, `${file} ${token}`).toMatch(/^x-/)
         }
       }
       for (const call of source.matchAll(/joinClassNames\(([^)]*)\)/g)) {
         for (const literal of (call[1] ?? '').matchAll(/(['"])([^'"]+)\1/g)) {
           for (const token of (literal[2] ?? '').split(/\s+/).filter(Boolean)) {
-            if (!token.includes('$')) expect(token, `${file} ${token}`).toMatch(/^xui-/)
+            if (!token.includes('$')) expect(token, `${file} ${token}`).toMatch(/^x-/)
           }
         }
       }

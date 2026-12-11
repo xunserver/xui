@@ -155,7 +155,7 @@ describe('DataGrid rendering', () => {
     expect(view.container.querySelector('[role="grid"]')?.getAttribute('aria-rowcount')).toBe(
       '2',
     )
-    const emptyRow = view.container.querySelector('.xui-data-grid-empty')
+    const emptyRow = view.container.querySelector('.x-data-grid-empty')
     expect(emptyRow?.getAttribute('aria-rowindex')).toBe('2')
     expect(emptyRow?.querySelector('[role="gridcell"]')?.getAttribute('aria-colindex')).toBe(
       '1',
@@ -633,7 +633,7 @@ describe('DataGrid review regressions', () => {
 
     const firstRowId =
       view.container
-        .querySelector('.xui-data-grid-body [role="row"]')
+        .querySelector('.x-data-grid-body [role="row"]')
         ?.getAttribute('data-row-id') ?? ''
     expect(firstRowId).not.toBe('')
     act(() => (cell(view.container, firstRowId, 'symbol') as HTMLElement).click())

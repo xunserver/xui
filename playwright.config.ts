@@ -1,9 +1,9 @@
 import { defineConfig, devices } from '@playwright/test'
 import { parsePortOffset, portsForOffset } from './playwright.ports.js'
 
-const offset = parsePortOffset(process.env.XUI_PW_PORT_OFFSET)
+const offset = parsePortOffset(process.env.X_PW_PORT_OFFSET)
 const ports = portsForOffset(offset)
-const reuseExistingServer = process.env.XUI_REUSE_SERVERS === '1'
+const reuseExistingServer = process.env.X_REUSE_SERVERS === '1'
 
 const docsOnly =
   process.argv.includes('--project=docs') ||

@@ -34,7 +34,7 @@ a11y:
     - 只有图标的按钮必须提供可访问名称。
 theming:
   classes:
-    - .xui-button
+    - .x-button
   dataAttributes:
     - data-disabled
     - data-loading

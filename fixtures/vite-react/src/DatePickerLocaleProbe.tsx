@@ -1,12 +1,12 @@
 'use client'
 
 import { useState } from 'react'
-import { DatePicker, LocaleProvider, type XuiDate } from '@xunserver/xui'
+import { DatePicker, LocaleProvider, type XDate } from '@xunserver/xui'
 
 const LOCALES = ['en-US', 'ja-JP', 'de-DE'] as const
 
 function LocalePicker({ locale }: { locale: (typeof LOCALES)[number] }) {
-  const [value, setValue] = useState<XuiDate | null>(null)
+  const [value, setValue] = useState<XDate | null>(null)
   const [emitted, setEmitted] = useState<string[]>([])
   return (
     <section aria-label={`${locale} date picker`} data-testid={`dp-${locale}`}>

@@ -61,7 +61,7 @@ export function TabsRoot({
         const next = (counts.get(value) ?? 0) + 1
         counts.set(value, next)
         if (next > 1 && isDevelopment()) {
-          console.error(`[xui] Tabs ${kind} value "${value}" is duplicated within one Tabs.Root.`)
+          console.error(`[x] Tabs ${kind} value "${value}" is duplicated within one Tabs.Root.`)
         }
         return () => {
           const current = (counts.get(value) ?? 1) - 1
@@ -80,7 +80,7 @@ export function TabsRoot({
         onValueChange={onValueChange}
         orientation={orientation}
         activationMode={activationMode}
-        className={joinClassNames('xui-tabs', className)}
+        className={joinClassNames('x-tabs', className)}
       >
         {children}
       </TabsOverlayRoot>
@@ -101,7 +101,7 @@ export const TabsList = forwardRef<HTMLDivElement, TabsListProps>(function TabsL
       {...props}
       ref={ref}
       wrapFocus={wrapFocus}
-      className={joinClassNames('xui-tabs-list', className)}
+      className={joinClassNames('x-tabs-list', className)}
     />
   )
 })
@@ -123,7 +123,7 @@ export const TabsTrigger = forwardRef<HTMLButtonElement, TabsTriggerProps>(funct
       type={type}
       value={value}
       disabled={disabled}
-      className={joinClassNames('xui-tabs-trigger', className)}
+      className={joinClassNames('x-tabs-trigger', className)}
     />
   )
 })
@@ -143,7 +143,7 @@ export const TabsContent = forwardRef<HTMLDivElement, TabsContentProps>(function
       {...props}
       value={value}
       ref={ref}
-      className={joinClassNames('xui-tabs-content', className)}
+      className={joinClassNames('x-tabs-content', className)}
     />
   )
 })

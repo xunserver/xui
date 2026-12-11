@@ -45,7 +45,7 @@ export function ToolbarRoot({
         orientation={orientation}
         aria-label={ariaLabel}
         aria-orientation={orientation}
-        className={joinClassNames('xui-toolbar', className)}
+        className={joinClassNames('x-toolbar', className)}
       >
         {children}
       </ToolbarOverlayRoot>
@@ -67,7 +67,7 @@ export const ToolbarItem = forwardRef<HTMLElement, ToolbarItemProps>(function To
           variant={variant}
           size={size}
           {...props}
-          className={joinClassNames('xui-toolbar-item', className)}
+          className={joinClassNames('x-toolbar-item', className)}
         />
       }
     />
@@ -85,7 +85,7 @@ export const ToolbarLink = forwardRef<HTMLAnchorElement, ToolbarLinkProps>(funct
   const ownProps: Record<string, unknown> = {
     ...props,
     children,
-    className: joinClassNames('xui-toolbar-link', className),
+    className: joinClassNames('x-toolbar-link', className),
   }
   if (render !== undefined) {
     const composed = composeRender(render, ownProps, ref)
@@ -113,7 +113,7 @@ export const ToolbarSeparator = forwardRef<HTMLDivElement, ToolbarSeparatorProps
         ref={ref}
         orientation={resolved}
         data-orientation={resolved}
-        className={joinClassNames('xui-toolbar-separator', className)}
+        className={joinClassNames('x-toolbar-separator', className)}
       />
     )
   },

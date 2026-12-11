@@ -28,7 +28,7 @@ a11y:
     - Use progressbar semantics with a label and current value; do not fake a percentage when indeterminate.
 theming:
   classes:
-    - .xui-progress
+    - .x-progress
   dataAttributes:
     - data-state
   cssVariables:

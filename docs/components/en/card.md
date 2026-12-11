@@ -39,12 +39,12 @@ a11y:
     - Card needs no role; keep heading levels consistent with the page structure.
 theming:
   classes:
-    - .xui-card
-    - .xui-card-content
-    - .xui-card-description
-    - .xui-card-footer
-    - .xui-card-header
-    - .xui-card-title
+    - .x-card
+    - .x-card-content
+    - .x-card-description
+    - .x-card-footer
+    - .x-card-header
+    - .x-card-title
   dataAttributes: []
   cssVariables:
     - --card-bg

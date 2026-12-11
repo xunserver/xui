@@ -110,21 +110,21 @@ test.describe('Phase 8 interactive contrast', () => {
       test.skip(testInfo.project.name !== 'visual-theme', 'runs on visual-theme')
       await open(page, 'toolbar', theme)
       const toolbar = page.getByTestId('p6-toolbar')
-      const item = toolbar.locator('.xui-toolbar-item').first()
+      const item = toolbar.locator('.x-toolbar-item').first()
       expect(await readContrast(item), `${theme} toolbar default`).toBeGreaterThanOrEqual(4.5)
       await item.hover()
       expect(await readContrast(item), `${theme} toolbar hover`).toBeGreaterThanOrEqual(4.5)
       expect(await pressAndRead(page, item), `${theme} toolbar active`).toBeGreaterThanOrEqual(4.5)
       await keyboardFocus(page, item)
       expect(await readContrast(item), `${theme} toolbar focus-visible`).toBeGreaterThanOrEqual(4.5)
-      const disabled = toolbar.locator('.xui-toolbar-item[data-disabled]').first()
+      const disabled = toolbar.locator('.x-toolbar-item[data-disabled]').first()
       expect(await readContrast(disabled), `${theme} toolbar disabled`).toBeGreaterThanOrEqual(3)
     })
 
     test(`pagination states meet text contrast (${theme})`, async ({ page }, testInfo) => {
       test.skip(testInfo.project.name !== 'visual-theme', 'runs on visual-theme')
       await open(page, 'pagination', theme)
-      const link = page.locator('.xui-pagination-link').nth(1)
+      const link = page.locator('.x-pagination-link').nth(1)
       expect(await readContrast(link), `${theme} pagination default`).toBeGreaterThanOrEqual(4.5)
       await link.hover()
       expect(await readContrast(link), `${theme} pagination hover`).toBeGreaterThanOrEqual(4.5)
@@ -134,7 +134,7 @@ test.describe('Phase 8 interactive contrast', () => {
         4.5,
       )
       await open(page, 'pagination', theme, 'first')
-      const disabled = page.locator('.xui-pagination-link[data-disabled]').first()
+      const disabled = page.locator('.x-pagination-link[data-disabled]').first()
       expect(await readContrast(disabled), `${theme} pagination disabled`).toBeGreaterThanOrEqual(3)
     })
   }

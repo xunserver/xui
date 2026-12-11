@@ -33,7 +33,7 @@ const escapeLayers: EscapeLayer[] = []
 const handledEscapeEvents = new WeakSet<object>()
 
 export function useEscapeLayer(close: () => void, enabled: boolean): symbol {
-  const id = useMemo(() => Symbol('xui-escape-layer'), [])
+  const id = useMemo(() => Symbol('x-escape-layer'), [])
   const closingRef = useRef(false)
   const guardedClose = useCallback(() => {
     if (closingRef.current) return
@@ -55,7 +55,7 @@ export function useEscapeLayer(close: () => void, enabled: boolean): symbol {
 
 // Exported for the escape-stack unit tests; production code uses the hook.
 export function registerEscapeLayer(close: () => void): symbol {
-  const id = Symbol('xui-escape-layer')
+  const id = Symbol('x-escape-layer')
   escapeLayers.push({ id, close })
   return id
 }

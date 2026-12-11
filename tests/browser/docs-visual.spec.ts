@@ -18,7 +18,7 @@ const CATEGORY_PAGES: Array<{ category: string; slug: string }> = [
 
 async function prepare(page: Page, theme: 'trading-dark' | 'trading-light' = 'trading-dark') {
   await page.addInitScript((value) => {
-    window.localStorage.setItem('xui-docs-theme', value)
+    window.localStorage.setItem('x-docs-theme', value)
   }, theme)
   await page.emulateMedia({ reducedMotion: 'reduce' })
 }
@@ -34,8 +34,8 @@ async function expectChineseTypography(page: Page) {
     await document.fonts.load('16px "XUI Noto Sans SC"', '中文排版')
     const probe = document.createElement('span')
     probe.textContent = '中文排版'
-    probe.style.fontSize = 'var(--xui-font-size-lg)'
-    probe.style.lineHeight = 'var(--xui-line-height-normal)'
+    probe.style.fontSize = 'var(--x-font-size-lg)'
+    probe.style.lineHeight = 'var(--x-line-height-normal)'
     document.body.appendChild(probe)
     const probeStyle = getComputedStyle(probe)
     const bodyStyle = getComputedStyle(document.body)
@@ -55,10 +55,10 @@ async function expectChineseTypography(page: Page) {
     typography.bundledLoaded,
     'the bundled Noto Sans SC subset must load without a system CJK font',
   ).toBe(true)
-  expect(typography.fontSize, 'body font-size comes from --xui-font-size-lg').toBe(
+  expect(typography.fontSize, 'body font-size comes from --x-font-size-lg').toBe(
     typography.tokenFontSize,
   )
-  expect(typography.lineHeight, 'body line-height comes from --xui-line-height-normal').toBe(
+  expect(typography.lineHeight, 'body line-height comes from --x-line-height-normal').toBe(
     typography.tokenLineHeight,
   )
 }
@@ -164,7 +164,7 @@ test.describe('docs visual evidence', () => {
 
     await prepare(page, 'trading-light')
     await page.goto('/')
-    await expect(page.locator('html')).toHaveAttribute('data-xui-theme', 'trading-light')
+    await expect(page.locator('html')).toHaveAttribute('data-x-theme', 'trading-light')
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
     await capture(page, testInfo, 'docs--light--home--1440x900')
   })

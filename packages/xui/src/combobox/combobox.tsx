@@ -72,8 +72,8 @@ export const ComboboxInput = forwardRef<HTMLInputElement, ComboboxInputProps>(
       .join(' ')
 
     return (
-      <span className="xui-combobox-field">
-        <span className="xui-combobox-icon" aria-hidden="true" />
+      <span className="x-combobox-field">
+        <span className="x-combobox-icon" aria-hidden="true" />
         <InternalComboboxInput
           {...props}
           ref={ref}
@@ -82,7 +82,7 @@ export const ComboboxInput = forwardRef<HTMLInputElement, ComboboxInputProps>(
           disabled={resolvedDisabled}
           aria-invalid={resolvedInvalid}
           aria-describedby={describedBy === '' ? undefined : describedBy}
-          className={joinClassNames('xui-combobox-input', className)}
+          className={joinClassNames('x-combobox-input', className)}
           data-invalid={invalid ? '' : undefined}
           data-disabled={resolvedDisabled ? '' : undefined}
         />
@@ -99,7 +99,7 @@ export const ComboboxContent = forwardRef<HTMLDivElement, ComboboxContentProps>(
       <InternalComboboxContent
         {...props}
         ref={ref}
-        className={joinClassNames('xui-combobox-content', className)}
+        className={joinClassNames('x-combobox-content', className)}
       />
     )
   },
@@ -115,7 +115,7 @@ export const ComboboxItem = forwardRef<HTMLDivElement, ComboboxItemProps>(
       <InternalComboboxItem
         {...props}
         ref={ref}
-        className={joinClassNames('xui-combobox-item', className)}
+        className={joinClassNames('x-combobox-item', className)}
       />
     )
   },

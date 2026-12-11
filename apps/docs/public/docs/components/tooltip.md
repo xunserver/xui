@@ -46,9 +46,9 @@ a11y:
     - 提示通过 aria-describedby 关联触发器；内容不可交互。
 theming:
   classes:
-    - .xui-tooltip-arrow
-    - .xui-tooltip-content
-    - .xui-tooltip-trigger
+    - .x-tooltip-arrow
+    - .x-tooltip-content
+    - .x-tooltip-trigger
   dataAttributes:
     - data-side
   cssVariables:
@@ -166,9 +166,9 @@ import { Tooltip } from '@xunserver/xui'
 
 **类名**
 
-- `.xui-tooltip-arrow`
-- `.xui-tooltip-content`
-- `.xui-tooltip-trigger`
+- `.x-tooltip-arrow`
+- `.x-tooltip-content`
+- `.x-tooltip-trigger`
 
 **数据属性**
 
@@ -260,7 +260,7 @@ export default function TooltipAlignment() {
         flexWrap: 'wrap',
         justifyContent: 'space-between',
         gap: 8,
-        paddingInline: 'var(--xui-space-6)',
+        paddingInline: 'var(--x-space-6)',
       }}
     >
       {placements.map(({ align, label, alignmentOffset }) => (

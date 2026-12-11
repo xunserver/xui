@@ -57,13 +57,13 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagi
       {...props}
       ref={ref as Ref<HTMLElement>}
       aria-label={ariaLabel ?? label}
-      className={joinClassNames('xui-pagination', className)}
+      className={joinClassNames('x-pagination', className)}
     >
-      <ul className="xui-pagination-list">
-        <li className="xui-pagination-item">
+      <ul className="x-pagination-list">
+        <li className="x-pagination-item">
           <button
             type="button"
-            className="xui-pagination-link"
+            className="x-pagination-link"
             aria-label={previousLabel}
             disabled={current <= 1}
             data-disabled={current <= 1 ? '' : undefined}
@@ -75,16 +75,16 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagi
         {pageItems(current, count, siblingCount).map((item, index) => (
           <li
             key={item === 'ellipsis' ? `ellipsis-${index}` : item}
-            className="xui-pagination-item"
+            className="x-pagination-item"
           >
             {item === 'ellipsis' ? (
-              <span aria-hidden="true" className="xui-pagination-ellipsis">
+              <span aria-hidden="true" className="x-pagination-ellipsis">
                 {'\u2026'}
               </span>
             ) : (
               <button
                 type="button"
-                className="xui-pagination-link"
+                className="x-pagination-link"
                 data-state={item === current ? 'active' : undefined}
                 aria-current={item === current ? 'page' : undefined}
                 onClick={() => go(item)}
@@ -94,10 +94,10 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagi
             )}
           </li>
         ))}
-        <li className="xui-pagination-item">
+        <li className="x-pagination-item">
           <button
             type="button"
-            className="xui-pagination-link"
+            className="x-pagination-link"
             aria-label={nextLabel}
             disabled={current >= pageCount}
             data-disabled={current >= pageCount ? '' : undefined}

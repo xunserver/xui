@@ -36,10 +36,10 @@ a11y:
     - The empty-state title should state that there are no results; actions use normal button or link semantics.
 theming:
   classes:
-    - .xui-empty-state
-    - .xui-empty-state-actions
-    - .xui-empty-state-description
-    - .xui-empty-state-title
+    - .x-empty-state
+    - .x-empty-state-actions
+    - .x-empty-state-description
+    - .x-empty-state-title
   dataAttributes: []
   cssVariables:
     - --empty-state-fg

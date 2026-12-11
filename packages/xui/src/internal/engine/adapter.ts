@@ -25,7 +25,7 @@ export {
 export type { Layout as EngineResizableLayout } from 'react-resizable-panels'
 export { DirectionProvider as EngineDirectionProvider } from '@radix-ui/react-direction'
 
-// Calendar family (React Aria). Dates cross the public boundary only as XuiDate strings.
+// Calendar family (React Aria). Dates cross the public boundary only as XDate strings.
 export { useCalendar as EngineUseCalendar, type CalendarAria as EngineCalendarAria } from '@react-aria/calendar'
 export {
   useCalendarState as EngineUseCalendarState,
@@ -43,7 +43,7 @@ export {
   type DateValue as EngineDateValue,
 } from '@internationalized/date'
 
-// Date field family (React Aria) for DatePicker; dates cross the boundary as XuiDate strings.
+// Date field family (React Aria) for DatePicker; dates cross the boundary as XDate strings.
 export {
   useDateField as EngineUseDateField,
   useDateSegment as EngineUseDateSegment,

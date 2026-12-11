@@ -39,10 +39,10 @@ a11y:
     - 工具栏需要 aria-label；使用漫游焦点时只有一个 Tab 停靠点。
 theming:
   classes:
-    - .xui-toolbar
-    - .xui-toolbar-item
-    - .xui-toolbar-link
-    - .xui-toolbar-separator
+    - .x-toolbar
+    - .x-toolbar-item
+    - .x-toolbar-link
+    - .x-toolbar-separator
   dataAttributes:
     - data-orientation
   cssVariables:

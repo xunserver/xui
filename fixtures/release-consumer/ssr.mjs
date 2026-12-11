@@ -6,7 +6,7 @@ import * as DataGrid from '@xunserver/xui/data-grid'
 const html = renderToString(
   createElement(
     'div',
-    { 'data-xui-theme': 'trading-dark' },
+    { 'data-x-theme': 'trading-dark' },
     createElement(React.Button, null, 'SSR button'),
     createElement(React.Accordion.Root, { type: 'single' }, createElement(React.Accordion.Item, { value: 'a' }, createElement(React.Accordion.Trigger, null, 'Trigger'))),
     createElement(DataGrid.DataGrid, {

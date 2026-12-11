@@ -24,7 +24,7 @@ a11y:
     - Hidden only from sight; focusable children remain in the focus order.
 theming:
   classes:
-    - .xui-visually-hidden
+    - .x-visually-hidden
   dataAttributes: []
   cssVariables: []
 related: []
@@ -92,7 +92,7 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 
 **Classes**
 
-- `.xui-visually-hidden`
+- `.x-visually-hidden`
 
 **Data attributes**
 
@@ -116,7 +116,7 @@ import { VisuallyHidden } from '@xunserver/xui'
 export default function VisuallyHiddenBasic() {
   return (
     <div data-testid="example-visually-hidden-basic">
-      <button type="button" className="xui-icon-button">
+      <button type="button" className="x-icon-button">
         <span aria-hidden="true">⚙</span>
         <VisuallyHidden>Open settings</VisuallyHidden>
       </button>

@@ -27,9 +27,9 @@ a11y:
     - 装饰性分隔线应设置 decorative，避免无意义的语义输出。
 theming:
   classes:
-    - .xui-separator
-    - .xui-separator-horizontal
-    - .xui-separator-vertical
+    - .x-separator
+    - .x-separator-horizontal
+    - .x-separator-vertical
   dataAttributes:
     - data-orientation
   cssVariables:
@@ -97,9 +97,9 @@ import { Separator } from '@xunserver/xui'
 
 **类名**
 
-- `.xui-separator`
-- `.xui-separator-horizontal`
-- `.xui-separator-vertical`
+- `.x-separator`
+- `.x-separator-horizontal`
+- `.x-separator-vertical`
 
 **数据属性**
 

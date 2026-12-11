@@ -77,14 +77,14 @@ describe('Phase 11 frozen contracts', () => {
   it('freezes semantic tokens per theme and documented CSS surface', () => {
     const tokens = readJson('tests/contracts/frozen-tokens.json')
     for (const theme of ['trading-dark', 'trading-light']) {
-      expect(tokens.themes[theme]['--xui-background']).toBeTruthy()
+      expect(tokens.themes[theme]['--x-background']).toBeTruthy()
     }
     const css = readJson('tests/contracts/frozen-css.json')
-    expect(css.classes).toContain('.xui-button')
-    expect(css.classes).toContain('.xui-data-grid')
+    expect(css.classes).toContain('.x-button')
+    expect(css.classes).toContain('.x-data-grid')
     expect(css.dataAttributes).toContain('data-disabled')
     expect(css.dataAttributes).toContain('data-state')
-    expect(css.semanticVariables).toContain('--xui-background')
+    expect(css.semanticVariables).toContain('--x-background')
     expect(css.componentVariables).toContain('--button-bg')
   })
 

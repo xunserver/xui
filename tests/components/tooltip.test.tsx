@@ -71,7 +71,7 @@ describe('Tooltip public parts', () => {
         ),
       ),
     )
-    const content = document.querySelector('.xui-tooltip-content')!
+    const content = document.querySelector('.x-tooltip-content')!
     expect(content).not.toBeNull()
     expect(content.getAttribute('role')).toBe('tooltip')
     expect(content.getAttribute('data-state')).toBe('open')
@@ -90,7 +90,7 @@ describe('Tooltip public parts', () => {
         ),
       ),
     )
-    const trigger = container.querySelector('.xui-tooltip-trigger')!
+    const trigger = container.querySelector('.x-tooltip-trigger')!
     expect(trigger.tagName).toBe('A')
     expect(trigger.getAttribute('href')).toBe('#help')
     expect(trigger.hasAttribute('type')).toBe(false)
@@ -107,7 +107,7 @@ describe('Tooltip public parts', () => {
         ),
       ),
     )
-    const trigger = container.querySelector('.xui-tooltip-trigger') as HTMLButtonElement
+    const trigger = container.querySelector('.x-tooltip-trigger') as HTMLButtonElement
     act(() => trigger.focus())
     expect(container.querySelector('[role="tooltip"]')).toBeNull()
   })

@@ -75,7 +75,7 @@ describe('docs examples', () => {
 
       const exampleRoot = container.querySelector(`[data-testid="example-${slug}-${id}"]`)
       expect(exampleRoot, key).not.toBeNull()
-      expect(exampleRoot?.querySelector('[class*="xui-"]'), `${key} documents a class`).not.toBeNull()
+      expect(exampleRoot?.querySelector('[class*="x-"]'), `${key} documents a class`).not.toBeNull()
       expect(consoleErrors, `${key} console errors`).toEqual([])
 
       await act(async () => {

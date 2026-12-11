@@ -22,8 +22,8 @@ import type {
   EngineDateSegment,
   EngineDateValue,
 } from '../internal/engine/adapter.js'
-import type { XuiDate } from '../shared/date-types.js'
-import { formatEngineDate, parseXuiDate } from '../internal/date/civil.js'
+import type { XDate } from '../shared/date-types.js'
+import { formatEngineDate, parseXDate } from '../internal/date/civil.js'
 import {
   DatePickerContext,
   useDatePickerContext,
@@ -66,16 +66,16 @@ export interface DatePickerContentProps
 export interface DatePickerClearProps extends ButtonHTMLAttributes<HTMLButtonElement> {}
 
 export interface DatePickerRootProps {
-  value?: XuiDate | null | undefined
-  defaultValue?: XuiDate | null | undefined
-  onValueChange?: ((value: XuiDate | null) => void) | undefined
+  value?: XDate | null | undefined
+  defaultValue?: XDate | null | undefined
+  onValueChange?: ((value: XDate | null) => void) | undefined
   open?: boolean | undefined
   defaultOpen?: boolean | undefined
   onOpenChange?: ((open: boolean) => void) | undefined
-  min?: XuiDate | undefined
-  max?: XuiDate | undefined
-  isDateDisabled?: ((date: XuiDate) => boolean) | undefined
-  today?: XuiDate | undefined
+  min?: XDate | undefined
+  max?: XDate | undefined
+  isDateDisabled?: ((date: XDate) => boolean) | undefined
+  today?: XDate | undefined
   name?: string | undefined
   form?: string | undefined
   disabled?: boolean | undefined
@@ -86,9 +86,9 @@ export interface DatePickerRootProps {
   children?: ReactNode
 }
 
-function toEngineDate(value: XuiDate | null | undefined): EngineCalendarDate | null {
+function toEngineDate(value: XDate | null | undefined): EngineCalendarDate | null {
   if (value === undefined || value === null) return null
-  return parseXuiDate(value) === null ? null : EngineParseDate(value)
+  return parseXDate(value) === null ? null : EngineParseDate(value)
 }
 
 interface DateDisplay {
@@ -99,7 +99,7 @@ interface DateDisplay {
   /** A YYYY-MM-DD candidate when all segments are numeric, even if invalid. */
   candidate: string | null
   /** The parsed date, or null when the input is partial or not a real date. */
-  date: XuiDate | null
+  date: XDate | null
 }
 
 // The public value is a civil YYYY-MM-DD string, so an incomplete year is never
@@ -131,14 +131,14 @@ function readDateDisplay(segments: readonly EngineDateSegment[]): DateDisplay {
     return { complete: false, key: null, candidate: null, date: null }
   }
   const key = `${year.text}-${String(monthNumber).padStart(2, '0')}-${String(dayNumber).padStart(2, '0')}`
-  return { complete: true, key, candidate: key, date: parseXuiDate(key) }
+  return { complete: true, key, candidate: key, date: parseXDate(key) }
 }
 
 function isAllowedDate(
-  date: XuiDate,
-  min: XuiDate | undefined,
-  max: XuiDate | undefined,
-  isDateDisabled: ((date: XuiDate) => boolean) | undefined,
+  date: XDate,
+  min: XDate | undefined,
+  max: XDate | undefined,
+  isDateDisabled: ((date: XDate) => boolean) | undefined,
 ): boolean {
   if (min !== undefined && date < min) return false
   if (max !== undefined && date > max) return false
@@ -153,12 +153,12 @@ const DATE_SHAPE = /^\d{4}-\d{2}-\d{2}$/
 // complete inputs are invalid (nonexistent dates, out-of-range, disabled).
 function classifyDateInput(
   value: string,
-  min: XuiDate | undefined,
-  max: XuiDate | undefined,
-  isDateDisabled: ((date: XuiDate) => boolean) | undefined,
+  min: XDate | undefined,
+  max: XDate | undefined,
+  isDateDisabled: ((date: XDate) => boolean) | undefined,
 ): DateInputStatus {
   if (!DATE_SHAPE.test(value)) return 'unknown'
-  const parsed = parseXuiDate(value)
+  const parsed = parseXDate(value)
   if (parsed === null) return 'invalid'
   return isAllowedDate(parsed, min, max, isDateDisabled) ? 'valid' : 'invalid'
 }
@@ -187,19 +187,19 @@ export function DatePickerRoot({
   const field = useFieldContext()
   const disabled = disabledProp ?? field?.disabled ?? false
   const required = requiredProp ?? field?.required ?? false
-  const initialValueRef = useRef<XuiDate | null | undefined>(
+  const initialValueRef = useRef<XDate | null | undefined>(
     value === undefined ? defaultValue : value,
   )
   const [internalOpen, setInternalOpen] = useState(defaultOpen ?? false)
   const [internalInvalid, setInternalInvalid] = useState(false)
-  const [committed, setCommitted] = useState<XuiDate | null>(initialValueRef.current ?? null)
+  const [committed, setCommitted] = useState<XDate | null>(initialValueRef.current ?? null)
   const lastInvalidRef = useRef<boolean | null>(null)
-  const lastSyncedValueRef = useRef<XuiDate | null>(initialValueRef.current ?? null)
+  const lastSyncedValueRef = useRef<XDate | null>(initialValueRef.current ?? null)
   const dismissRef = useRef<((reason: PopoverDismissReason) => void) | undefined>(undefined)
   const restoreFocusOnCloseRef = useRef(false)
   const fieldRef = useRef<HTMLDivElement>(null)
-  const restoreTargetRef = useRef<XuiDate | null>(initialValueRef.current ?? null)
-  const lastEmittedRef = useRef<XuiDate | null>(initialValueRef.current ?? null)
+  const restoreTargetRef = useRef<XDate | null>(initialValueRef.current ?? null)
+  const lastEmittedRef = useRef<XDate | null>(initialValueRef.current ?? null)
   const onValueChangeRef = useRef(onValueChange)
   onValueChangeRef.current = onValueChange
   const resolvedOpen = open ?? internalOpen
@@ -252,7 +252,7 @@ export function DatePickerRoot({
   // The single commit path: emit a value, remember it as the Escape target, and
   // treat it as the new committed baseline. Values are only emitted by explicit
   // signals, never while digits are being typed.
-  const commitValue = (date: XuiDate | null) => {
+  const commitValue = (date: XDate | null) => {
     restoreTargetRef.current = date
     setCommitted(date)
     setInternalInvalid(false)
@@ -277,7 +277,7 @@ export function DatePickerRoot({
   }, [display.key])
   // Reads the segments as they exist right now, so an emit can never describe a
   // date other than the one on screen.
-  const readVisibleDate = (): XuiDate | null => {
+  const readVisibleDate = (): XDate | null => {
     const current = readDateDisplay(fieldState.segments)
     if (!current.complete || current.date === null) return null
     return classifyDateInput(current.date, min, max, isDateDisabled) === 'valid'
@@ -306,7 +306,7 @@ export function DatePickerRoot({
       setInternalInvalid(true)
       return 'handled'
     }
-    commitValue(next as XuiDate)
+    commitValue(next as XDate)
     fieldState.setValue(EngineParseDate(next))
     return 'handled'
   }
@@ -369,7 +369,7 @@ export function DatePickerRoot({
         }}
       >
         <div
-          className="xui-date-picker"
+          className="x-date-picker"
           data-disabled={disabled ? '' : undefined}
           data-readonly={readOnly ? '' : undefined}
           data-invalid={resolvedInvalid ? '' : undefined}
@@ -434,7 +434,7 @@ export function DatePickerInput({
       {...props}
       ref={ref}
       id={id ?? field?.controlId}
-      className={['xui-date-picker-field', className].filter(Boolean).join(' ')}
+      className={['x-date-picker-field', className].filter(Boolean).join(' ')}
       data-testid={testId}
       aria-invalid={invalid ? true : undefined}
       onPaste={(event) => {
@@ -483,7 +483,7 @@ export function DatePickerTrigger({ children = 'Open calendar', ...props }: Date
   return (
     <Popover.Trigger
       {...props}
-      className={['xui-date-picker-trigger', props.className].filter(Boolean).join(' ')}
+      className={['x-date-picker-trigger', props.className].filter(Boolean).join(' ')}
       data-testid={props['data-testid'] ?? 'date-picker-trigger'}
       disabled={disabled || readOnly || props.disabled}
     >
@@ -544,7 +544,7 @@ export function DatePickerContent({
       {...(alignmentOffset === undefined ? {} : { alignmentOffset })}
       {...(keepInView === undefined ? {} : { keepInView })}
       {...(viewportPadding === undefined ? {} : { viewportPadding })}
-      className={['xui-date-picker-content', className].filter(Boolean).join(' ')}
+      className={['x-date-picker-content', className].filter(Boolean).join(' ')}
       data-testid={testId}
     >
       <Calendar.Root
@@ -577,7 +577,7 @@ export function DatePickerClear(props: DatePickerClearProps) {
       {...props}
       type="button"
       disabled={disabled || readOnly}
-      className="xui-date-picker-clear"
+      className="x-date-picker-clear"
       data-testid="date-picker-clear"
       onClick={() => {
         commitValue(null)

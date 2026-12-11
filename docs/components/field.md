@@ -37,10 +37,10 @@ a11y:
     - Field 负责 id、aria-describedby、aria-invalid 与 required 的关联；错误文本必须可被读到。
 theming:
   classes:
-    - .xui-field
-    - .xui-field-description
-    - .xui-field-error
-    - .xui-field-label
+    - .x-field
+    - .x-field-description
+    - .x-field-error
+    - .x-field-label
   dataAttributes:
     - data-disabled
     - data-group

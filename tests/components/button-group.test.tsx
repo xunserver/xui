@@ -18,7 +18,7 @@ describe('ButtonGroup', () => {
         createElement('button', { type: 'button' }, 'Two'),
       ),
     )
-    const group = view.container.querySelector('.xui-button-group')!
+    const group = view.container.querySelector('.x-button-group')!
     expect(group.getAttribute('role')).toBe('group')
     expect(group.getAttribute('data-orientation')).toBe('horizontal')
     expect(group.querySelectorAll('button')).toHaveLength(2)
@@ -29,9 +29,9 @@ describe('ButtonGroup', () => {
     const view = render(
       createElement(ButtonGroup, { orientation: 'vertical', className: 'extra' }),
     )
-    const group = view.container.querySelector('.xui-button-group')!
+    const group = view.container.querySelector('.x-button-group')!
     expect(group.getAttribute('data-orientation')).toBe('vertical')
-    expect(group.className).toBe('xui-button-group extra')
+    expect(group.className).toBe('x-button-group extra')
     view.unmount()
   })
 

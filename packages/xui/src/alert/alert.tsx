@@ -20,7 +20,7 @@ export const AlertRoot = forwardRef<HTMLDivElement, AlertRootProps>(function Ale
       ref={ref}
       role={resolvedRole}
       data-tone={tone}
-      className={joinClassNames('xui-alert', className)}
+      className={joinClassNames('x-alert', className)}
     />
   )
 })
@@ -30,7 +30,7 @@ export interface AlertTitleProps extends ComponentPropsWithoutRef<'p'> {}
 export const AlertTitle = forwardRef<HTMLParagraphElement, AlertTitleProps>(
   function AlertTitle({ className, ...props }, ref) {
     return (
-      <p {...props} ref={ref} className={joinClassNames('xui-alert-title', className)} />
+      <p {...props} ref={ref} className={joinClassNames('x-alert-title', className)} />
     )
   },
 )
@@ -40,7 +40,7 @@ export interface AlertDescriptionProps extends ComponentPropsWithoutRef<'p'> {}
 export const AlertDescription = forwardRef<HTMLParagraphElement, AlertDescriptionProps>(
   function AlertDescription({ className, ...props }, ref) {
     return (
-      <p {...props} ref={ref} className={joinClassNames('xui-alert-description', className)} />
+      <p {...props} ref={ref} className={joinClassNames('x-alert-description', className)} />
     )
   },
 )
@@ -49,6 +49,6 @@ export interface AlertActionProps extends ComponentPropsWithoutRef<'div'> {}
 
 export const AlertAction = forwardRef<HTMLDivElement, AlertActionProps>(
   function AlertAction({ className, ...props }, ref) {
-    return <div {...props} ref={ref} className={joinClassNames('xui-alert-action', className)} />
+    return <div {...props} ref={ref} className={joinClassNames('x-alert-action', className)} />
   },
 )

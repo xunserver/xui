@@ -78,7 +78,7 @@ describe('internal engine boundary', () => {
     const contextDir = path.join(internalRoot, 'context')
     for (const file of walk(contextDir)) {
       const source = readFileSync(file, 'utf8')
-      expect(source).not.toMatch(/--xui-/)
+      expect(source).not.toMatch(/--x-/)
       expect(source).not.toMatch(/\btokens?\b/i)
     }
   })

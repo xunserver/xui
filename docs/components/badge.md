@@ -26,7 +26,7 @@ a11y:
     - 状态不能只靠颜色表达，徽标文字应说明含义。
 theming:
   classes:
-    - .xui-badge
+    - .x-badge
   dataAttributes:
     - data-tone
   cssVariables:
