@@ -110,17 +110,32 @@ pnpm verify          # 构建、类型、单元、consumer、打包、契约、�
 pnpm docs:check      # 生成产物一致
 pnpm test:docs       # 123 个文档测试
 XUI_PW_PORT_OFFSET=3000 pnpm test:visual             # 18 通过 / 12 跳过
-XUI_PW_PORT_OFFSET=3000 pnpm test:browser            # 489 通过 / 828 跳过（项目矩阵）
+XUI_PW_PORT_OFFSET=3000 pnpm test:browser            # 495 通过 / 840 跳过（项目矩阵）
 XUI_PW_PORT_OFFSET=3000 pnpm exec playwright test \
   tests/browser/docs.spec.ts tests/browser/docs-a11y.spec.ts \
   tests/browser/docs-visual.spec.ts tests/browser/docs-forms.spec.ts --project=docs
-# 101 通过
+# 103 通过
 ```
 
-- `tests/browser/docs-forms.spec.ts` 是第二轮新增的回归：状态辨识、焦点环、错误 / 禁用、组合控件交互、主题与密度预览、CJK 平台字体以及 320 / 390 px 溢出。
+- `tests/browser/docs-forms.spec.ts` 是第二轮新增的回归：状态辨识、焦点环、错误 / 禁用、组合控件交互、主题与密度预览、CJK 平台字体、320 / 390 px 溢出、Installation 代码块焦点 / 复制，以及 Calendar 选中态对比度。
+- `tests/browser/review-round-2.spec.ts` 在只加载发布 CSS 的 vite-react fixture 上锁定 #61–#64：语义图标颜色与 RTL、禁用按下 Toggle / Toggle Group、减少动态效果、Select 键盘焦点与选中标记。
 - `tests/browser/visual.spec.ts` 与 `tests/contracts/frozen-visual.json` 已按有意视觉变更更新；契约快照通过 `pnpm contracts:update` 重新生成。
 - Date Picker 在中文文档中使用年-月-日顺序（`zh-CN`），英文页保持月-日-年；相关文档测试已改为按 `data-segment-type` 定位，保留输入、粘贴、清除、提交与非法输入契约。
 - DataGrid 列宽测试在读取缩放句柄前先把表头滚入视口。表单控件略微增高后 fixture 页面变长，拖拽交互本身未变。
+
+## 评审问题修复（#59–#65）
+
+| 问题单 | 修复提交 | 修复与复验入口 |
+| --- | --- | --- |
+| [#59](https://github.com/xunserver/xui/issues/59) Calendar 选中悬停对比度 | `a4fa833` | 悬停填充改为 `color-mix(primary 86%, #000)`；`docs-forms.spec.ts` 的 “calendar selected day keeps 4.5:1…” 在明暗主题测量静止 / 悬停 / 焦点，均 ≥ 4.5:1，并验证“今天”仍有独立描边。 |
+| [#60](https://github.com/xunserver/xui/issues/60) Installation Core 示例可构建 | `9113bb9` | 必需安装只含 `@xui/react` + `@xui/theme`，CSS 只导入主题与组件；DataGrid / Tailwind 拆为独立可选命令和导入块。用打包后的两个 Core 包在干净 Vite 项目构建 `trading-dark` 与 `trading-light` 均通过。 |
+| [#61](https://github.com/xunserver/xui/issues/61) Native Select / Combobox 图标 | `a4fa833` | 图标改用 `--native-select-icon` / `--combobox-icon`（默认 `--xui-muted-foreground`），逻辑 padding 与 `:dir(rtl)` / `inset-inline-start` 对齐；`forced-colors` 回退原生下拉并隐藏搜索图标。`review-round-2.spec.ts` 覆盖双主题对比度、LTR/RTL 和强制颜色。 |
+| [#62](https://github.com/xunserver/xui/issues/62) Toggle 禁用按下变体 | `a4fa833` | 变体与按下规则加 `:not([data-disabled])`，禁用按下态使用弱化表面、边框和内描边；覆盖 primary / danger / outline / ghost 与 Toggle Group Item，并验证禁用项不改变 `aria-pressed`。 |
+| [#63](https://github.com/xunserver/xui/issues/63) Icon Button 减少动态效果 | `a4fa833` | `prefers-reduced-motion: reduce` 下加载环停止动画并保留静态高亮段；`review-round-2.spec.ts` 覆盖 md / sm、`aria-label`、`aria-busy`，常规模式仍为 `xui-control-spin`。 |
+| [#64](https://github.com/xunserver/xui/issues/64) Select 键盘焦点 | `a4fa833` | `data-highlighted` / `:focus-visible` 选项获得 2px 焦点环；已选项保留 `data-state="checked"` 浅主色与 ✓ 标记。`review-round-2.spec.ts` 在深色与嵌套浅色 Select 上验证方向键、焦点与 Escape。 |
+| [#65](https://github.com/xunserver/xui/issues/65) Installation 代码块键盘与复制 | `9113bb9` | 四步代码块均为 `tabIndex=0` 的命名 region，带复制按钮、可见焦点和 `role=status` 成功反馈；`docs-forms.spec.ts` 在中英文 320 / 390px、明暗主题下复制完整原文并通过 axe `scrollable-region-focusable`。 |
+
+视觉基线与契约随修复更新于 `a877455`。上述问题单保持开放，等待原评审会话复验。
 
 ## 遗留事项
 
