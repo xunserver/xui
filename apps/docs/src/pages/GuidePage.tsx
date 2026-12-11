@@ -2,6 +2,7 @@ import { Button, Checkbox, Input, NativeSelect, Switch } from '@xui/react'
 import { rewriteMarkdownLinks, siteHref } from '../base'
 import type { GuideSlug, Lang } from '../router'
 import { llms, llmsEn, manifest } from '../docs'
+import { CodeBlock } from '../components/CodeBlock'
 import { Markdown } from '../components/Markdown'
 import { ui } from '../i18n'
 
@@ -27,6 +28,14 @@ interface InstallationCopy {
   orderTitle: string
   orderBody: string
   orderCode: string
+  optionalTitle: string
+  optionalBody: string
+  dataGridLabel: string
+  dataGridInstallCode: string
+  dataGridStyleCode: string
+  tailwindLabel: string
+  tailwindInstallCode: string
+  tailwindStyleCode: string
   setupTitle: string
   setupBody: string
   setupCode: string
@@ -69,15 +78,17 @@ interface ThemingCopy {
   next: GuideLink[]
 }
 
-const installationCode = (lang: Lang) => `pnpm add @xui/react @xui/theme
-pnpm add @xui/data-grid   # ${
-  lang === 'zh' ? '可选，独立的 0.x 包' : 'optional, separate 0.x package'
-}`
+const installationCode = 'pnpm add @xui/react @xui/theme'
 
-const orderCode = `@import "@xui/theme/trading-dark.css";
-@import "@xui/react/styles.css";
-@import "@xui/data-grid/styles.css";
-@import "@xui/tailwind"; /* optional */`
+const orderCode = (lang: Lang) => `@import "@xui/theme/trading-dark.css"; /* ${
+  lang === 'zh' ? '或 trading-light.css' : 'or trading-light.css'
+} */
+@import "@xui/react/styles.css";`
+
+const dataGridInstallCode = 'pnpm add @xui/data-grid'
+const dataGridStyleCode = '@import "@xui/data-grid/styles.css";'
+const tailwindInstallCode = 'pnpm add @xui/tailwind'
+const tailwindStyleCode = '@import "@xui/tailwind";'
 
 const setupCode = `<html data-xui-theme="trading-dark" data-xui-density="compact">`
 
@@ -120,14 +131,22 @@ const copy: Record<Lang, { installation: InstallationCopy; theming: ThemingCopy 
           body: '把语义令牌映射到 Tailwind v4 工具类。',
         },
       ],
-      installCode: installationCode('zh'),
+      installCode: installationCode,
       orderTitle: '按顺序引入样式',
       orderBody:
-        '先加载主题令牌，再加载组件 CSS。Tailwind 桥接层放在最后，DataGrid 只在使用时加载。XUI 的层顺序会保证工具类仍可覆盖组件默认值。',
-      orderCode,
+        '只安装 Core 时，复制下面两行即可构建：先加载主题令牌，再加载组件 CSS。XUI 的层顺序会保证工具类仍可覆盖组件默认值。DataGrid 和 Tailwind 是可选包，按需追加下方对应命令。',
+      orderCode: orderCode('zh'),
+      optionalTitle: '可选包',
+      optionalBody: '只有需要 DataGrid 或 Tailwind 时才追加对应的安装命令和导入；只装 Core 的项目不要复制它们。',
+      dataGridLabel: 'DataGrid（beta）',
+      dataGridInstallCode,
+      dataGridStyleCode,
+      tailwindLabel: 'Tailwind（可选）',
+      tailwindInstallCode,
+      tailwindStyleCode,
       setupTitle: '设置主题与密度',
       setupBody:
-        '在 <html> 或任意作用域容器上设置 data-xui-theme 与 data-xui-density。没有主题属性时默认 trading-dark；密度只改变控件高度，不改变 API。',
+        '在 <html> 或任意作用域容器上设置 data-xui-theme 与 data-xui-density。样式入口导入 trading-dark.css 或 trading-light.css；没有主题属性时默认 trading-dark。密度只改变控件高度，不改变 API。',
       setupCode,
       previewTitle: '同一组控件，两种官方主题',
       previewBody: '下面的控件直接使用发布样式，可以切换文档站主题查看页面外壳的变化。',
@@ -217,14 +236,23 @@ const copy: Record<Lang, { installation: InstallationCopy; theming: ThemingCopy 
           body: 'Maps semantic tokens to Tailwind v4 utilities.',
         },
       ],
-      installCode: installationCode('en'),
+      installCode: installationCode,
       orderTitle: 'Import styles in order',
       orderBody:
-        'Load theme tokens first, then component CSS. The Tailwind bridge goes last, and DataGrid loads only where it is used. The XUI layer order keeps utilities able to override component defaults.',
-      orderCode,
+        'With only Core installed, copy the two lines below: theme tokens first, then component CSS. The XUI layer order keeps utilities able to override component defaults. DataGrid and Tailwind are optional; append their commands below only when you use them.',
+      orderCode: orderCode('en'),
+      optionalTitle: 'Optional packages',
+      optionalBody:
+        'Append these commands and imports only when you use DataGrid or Tailwind. Do not copy them into a Core-only project.',
+      dataGridLabel: 'DataGrid (beta)',
+      dataGridInstallCode,
+      dataGridStyleCode,
+      tailwindLabel: 'Tailwind (optional)',
+      tailwindInstallCode,
+      tailwindStyleCode,
       setupTitle: 'Set theme and density',
       setupBody:
-        'Apply data-xui-theme and data-xui-density on <html> or any scoped container. trading-dark is the default when no theme attribute is present; density changes control heights, never the API.',
+        'Apply data-xui-theme and data-xui-density on <html> or any scoped container. Import trading-dark.css or trading-light.css; trading-dark is the default when no theme attribute is present. Density changes control heights, never the API.',
       setupCode,
       previewTitle: 'One control set, two official themes',
       previewBody:
@@ -429,7 +457,13 @@ function InstallationGuide({ lang }: { lang: Lang }) {
                 </div>
               ))}
             </div>
-            <Markdown source={'```bash\n' + guide.installCode + '\n```'} />
+            <CodeBlock
+              code={guide.installCode}
+              label={guide.installTitle}
+              copyLabel={strings.copyCode}
+              copiedLabel={strings.copied}
+              testId="docs-code-install"
+            />
           </div>
         </section>
 
@@ -440,7 +474,47 @@ function InstallationGuide({ lang }: { lang: Lang }) {
           <div className="docs-guide-step-body">
             <h2>{guide.orderTitle}</h2>
             <p>{guide.orderBody}</p>
-            <Markdown source={'```css\n' + guide.orderCode + '\n```'} />
+            <CodeBlock
+              code={guide.orderCode}
+              label={guide.orderTitle}
+              copyLabel={strings.copyCode}
+              copiedLabel={strings.copied}
+              testId="docs-code-order"
+            />
+            <div className="docs-optional-block">
+              <h3>{guide.optionalTitle}</h3>
+              <p>{guide.optionalBody}</p>
+              <h4>{guide.dataGridLabel}</h4>
+              <CodeBlock
+                code={guide.dataGridInstallCode}
+                label={guide.dataGridLabel}
+                copyLabel={strings.copyCode}
+                copiedLabel={strings.copied}
+                testId="docs-code-data-grid-install"
+              />
+              <CodeBlock
+                code={guide.dataGridStyleCode}
+                label={guide.dataGridLabel}
+                copyLabel={strings.copyCode}
+                copiedLabel={strings.copied}
+                testId="docs-code-data-grid-style"
+              />
+              <h4>{guide.tailwindLabel}</h4>
+              <CodeBlock
+                code={guide.tailwindInstallCode}
+                label={guide.tailwindLabel}
+                copyLabel={strings.copyCode}
+                copiedLabel={strings.copied}
+                testId="docs-code-tailwind-install"
+              />
+              <CodeBlock
+                code={guide.tailwindStyleCode}
+                label={guide.tailwindLabel}
+                copyLabel={strings.copyCode}
+                copiedLabel={strings.copied}
+                testId="docs-code-tailwind-style"
+              />
+            </div>
           </div>
         </section>
 
@@ -451,7 +525,13 @@ function InstallationGuide({ lang }: { lang: Lang }) {
           <div className="docs-guide-step-body">
             <h2>{guide.setupTitle}</h2>
             <p>{guide.setupBody}</p>
-            <Markdown source={'```html\n' + guide.setupCode + '\n```'} />
+            <CodeBlock
+              code={guide.setupCode}
+              label={guide.setupTitle}
+              copyLabel={strings.copyCode}
+              copiedLabel={strings.copied}
+              testId="docs-code-setup"
+            />
           </div>
         </section>
 
@@ -462,7 +542,13 @@ function InstallationGuide({ lang }: { lang: Lang }) {
           <div className="docs-guide-step-body">
             <h2>{guide.firstTitle}</h2>
             <p>{guide.firstBody}</p>
-            <Markdown source={'```tsx\n' + guide.firstCode + '\n```'} />
+            <CodeBlock
+              code={guide.firstCode}
+              label={guide.firstTitle}
+              copyLabel={strings.copyCode}
+              copiedLabel={strings.copied}
+              testId="docs-code-first"
+            />
           </div>
         </section>
       </div>

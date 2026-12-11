@@ -1,3 +1,4 @@
+import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 
 const ROUND_TWO_COMPONENTS = [
@@ -225,6 +226,64 @@ test('round-two pages keep a narrow viewport without horizontal overflow', async
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
       const scrollWidth = await page.evaluate(() => document.documentElement.scrollWidth)
       expect(scrollWidth, `${route} at ${width}px`).toBeLessThanOrEqual(width)
+    }
+  }
+})
+
+test('installation code blocks are keyboard-focusable and copyable at narrow widths', async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+  const requiredBlocks = [
+    'docs-code-install',
+    'docs-code-order',
+    'docs-code-setup',
+    'docs-code-first',
+  ]
+  for (const lang of ['', '/en']) {
+    for (const theme of ['trading-dark', 'trading-light']) {
+      for (const width of [320, 390]) {
+        await page.setViewportSize({ width, height: 844 })
+        await page.goto(`${lang}/guides/installation/`)
+        await page.evaluate((value) => {
+          localStorage.setItem('xui-docs-theme', value)
+          document.documentElement.dataset.xuiTheme = value
+        }, theme)
+        expect(
+          await page.evaluate(() => document.documentElement.scrollWidth),
+          `${lang || '/'} ${theme} ${width}px`,
+        ).toBeLessThanOrEqual(width)
+
+        for (const id of requiredBlocks) {
+          const pre = page.getByTestId(`${id}-pre`)
+          await expect(pre).toHaveAttribute('role', 'region')
+          await expect(pre).toHaveAttribute('tabindex', '0')
+
+          const code = (await pre.locator('code').textContent()) ?? ''
+          expect(code.length).toBeGreaterThan(0)
+          const copy = page.getByTestId(`${id}-copy`)
+          await copy.click()
+          await expect(copy).toHaveText(lang === '/en' ? 'Copied' : '已复制')
+          await expect
+            .poll(() => page.evaluate(() => navigator.clipboard.readText()))
+            .toBe(code)
+
+          await page.keyboard.press('Tab')
+          await expect(pre, `${id} keyboard focus`).toBeFocused()
+          await expect(pre, `${id} focus ring`).toHaveCSS('outline-style', 'solid')
+        }
+
+        const results = await new AxeBuilder({ page })
+          .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+          .analyze()
+        expect(
+          results.violations
+            .filter((violation) => violation.id === 'scrollable-region-focusable')
+            .map((violation) => violation.id),
+          `${lang || '/'} ${theme} ${width}px`,
+        ).toEqual([])
+      }
     }
   }
 })
