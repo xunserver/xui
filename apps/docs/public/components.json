@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceHash": "sha256:a917e5f06a7459d045b029b4eea607a1d69f9205bc69b7148054f98c483887a2",
+  "sourceHash": "sha256:909832e5949ce084007855db8895ddc58df77a88d6c527c0230cb87cdac5b9ae",
   "generatedBy": "scripts/docs/build.mjs",
   "releaseStage": "pre-1.0",
   "defaultLocale": "zh-CN",
@@ -6951,7 +6951,8 @@
         ".xui-alert-dialog-footer",
         ".xui-alert-dialog-header",
         ".xui-alert-dialog-overlay",
-        ".xui-alert-dialog-title"
+        ".xui-alert-dialog-title",
+        ".xui-alert-dialog-trigger"
       ],
       "dataAttributes": [],
       "cssVariables": [
@@ -7888,6 +7889,7 @@
       "variants": [],
       "sizes": [],
       "classes": [
+        ".xui-context-menu-trigger",
         ".xui-menu-checkbox-item",
         ".xui-menu-content",
         ".xui-menu-item",
@@ -8411,7 +8413,8 @@
         ".xui-dialog-footer",
         ".xui-dialog-header",
         ".xui-dialog-overlay",
-        ".xui-dialog-title"
+        ".xui-dialog-title",
+        ".xui-dialog-trigger"
       ],
       "dataAttributes": [],
       "cssVariables": [
@@ -8972,7 +8975,8 @@
         ".xui-drawer-footer",
         ".xui-drawer-header",
         ".xui-drawer-overlay",
-        ".xui-drawer-title"
+        ".xui-drawer-title",
+        ".xui-drawer-trigger"
       ],
       "dataAttributes": [],
       "cssVariables": [
@@ -10479,7 +10483,8 @@
       "sizes": [],
       "classes": [
         ".xui-popover-close",
-        ".xui-popover-content"
+        ".xui-popover-content",
+        ".xui-popover-trigger"
       ],
       "dataAttributes": [],
       "cssVariables": [
@@ -10931,7 +10936,8 @@
       "variants": [],
       "sizes": [],
       "classes": [
-        ".xui-tooltip-content"
+        ".xui-tooltip-content",
+        ".xui-tooltip-trigger"
       ],
       "dataAttributes": [],
       "cssVariables": [

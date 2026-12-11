@@ -47,6 +47,7 @@ theming:
   classes:
     - .xui-popover-close
     - .xui-popover-content
+    - .xui-popover-trigger
   dataAttributes: []
   cssVariables:
     - --popover-bg
@@ -180,6 +181,7 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 
 - `.xui-popover-close`
 - `.xui-popover-content`
+- `.xui-popover-trigger`
 
 **Data attributes**
 

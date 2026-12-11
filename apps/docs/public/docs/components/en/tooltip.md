@@ -43,6 +43,7 @@ a11y:
 theming:
   classes:
     - .xui-tooltip-content
+    - .xui-tooltip-trigger
   dataAttributes: []
   cssVariables:
     - --tooltip-bg
@@ -154,6 +155,7 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 **Classes**
 
 - `.xui-tooltip-content`
+- `.xui-tooltip-trigger`
 
 **Data attributes**
 

@@ -43,6 +43,7 @@ a11y:
 theming:
   classes:
     - .xui-tooltip-content
+    - .xui-tooltip-trigger
   dataAttributes: []
   cssVariables:
     - --tooltip-bg

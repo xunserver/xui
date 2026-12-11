@@ -44,6 +44,7 @@ a11y:
 theming:
   classes:
     - .xui-tooltip-content
+    - .xui-tooltip-trigger
   dataAttributes: []
   cssVariables:
     - --tooltip-bg
@@ -161,6 +162,7 @@ import { Tooltip } from '@xui/react'
 **类名**
 
 - `.xui-tooltip-content`
+- `.xui-tooltip-trigger`
 
 **数据属性**
 

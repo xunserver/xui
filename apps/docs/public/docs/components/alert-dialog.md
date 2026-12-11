@@ -66,6 +66,7 @@ theming:
     - .xui-alert-dialog-header
     - .xui-alert-dialog-overlay
     - .xui-alert-dialog-title
+    - .xui-alert-dialog-trigger
   dataAttributes: []
   cssVariables:
     - --alert-dialog-bg
@@ -271,6 +272,7 @@ import { AlertDialog } from '@xui/react'
 - `.xui-alert-dialog-header`
 - `.xui-alert-dialog-overlay`
 - `.xui-alert-dialog-title`
+- `.xui-alert-dialog-trigger`
 
 **数据属性**
 

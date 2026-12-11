@@ -48,6 +48,7 @@ theming:
   classes:
     - .xui-popover-close
     - .xui-popover-content
+    - .xui-popover-trigger
   dataAttributes: []
   cssVariables:
     - --popover-bg

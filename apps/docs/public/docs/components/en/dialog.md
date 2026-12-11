@@ -64,6 +64,7 @@ theming:
     - .xui-dialog-header
     - .xui-dialog-overlay
     - .xui-dialog-title
+    - .xui-dialog-trigger
   dataAttributes: []
   cssVariables:
     - --dialog-bg
@@ -299,6 +300,7 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 - `.xui-dialog-header`
 - `.xui-dialog-overlay`
 - `.xui-dialog-title`
+- `.xui-dialog-trigger`
 
 **Data attributes**
 

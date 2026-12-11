@@ -65,6 +65,7 @@ theming:
     - .xui-drawer-header
     - .xui-drawer-overlay
     - .xui-drawer-title
+    - .xui-drawer-trigger
   dataAttributes: []
   cssVariables:
     - --drawer-bg
@@ -272,6 +273,7 @@ import { Drawer } from '@xui/react'
 - `.xui-drawer-header`
 - `.xui-drawer-overlay`
 - `.xui-drawer-title`
+- `.xui-drawer-trigger`
 
 **数据属性**
 

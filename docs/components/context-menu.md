@@ -68,6 +68,7 @@ a11y:
     - 菜单使用 menu/menuitem 语义；键盘必须能到达同一组命令。
 theming:
   classes:
+    - .xui-context-menu-trigger
     - .xui-menu-checkbox-item
     - .xui-menu-content
     - .xui-menu-item

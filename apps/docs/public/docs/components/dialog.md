@@ -65,6 +65,7 @@ theming:
     - .xui-dialog-header
     - .xui-dialog-overlay
     - .xui-dialog-title
+    - .xui-dialog-trigger
   dataAttributes: []
   cssVariables:
     - --dialog-bg
@@ -301,6 +302,7 @@ const [open, setOpen] = useState(false)
 - `.xui-dialog-header`
 - `.xui-dialog-overlay`
 - `.xui-dialog-title`
+- `.xui-dialog-trigger`
 
 **数据属性**
 

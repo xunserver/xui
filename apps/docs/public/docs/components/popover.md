@@ -48,6 +48,7 @@ theming:
   classes:
     - .xui-popover-close
     - .xui-popover-content
+    - .xui-popover-trigger
   dataAttributes: []
   cssVariables:
     - --popover-bg
@@ -189,6 +190,7 @@ import { Popover } from '@xui/react'
 
 - `.xui-popover-close`
 - `.xui-popover-content`
+- `.xui-popover-trigger`
 
 **数据属性**
 

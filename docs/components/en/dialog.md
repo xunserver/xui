@@ -64,6 +64,7 @@ theming:
     - .xui-dialog-header
     - .xui-dialog-overlay
     - .xui-dialog-title
+    - .xui-dialog-trigger
   dataAttributes: []
   cssVariables:
     - --dialog-bg

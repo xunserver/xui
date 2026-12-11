@@ -67,6 +67,7 @@ a11y:
     - The menu uses menu/menuitem semantics; keyboard users must reach the same commands.
 theming:
   classes:
+    - .xui-context-menu-trigger
     - .xui-menu-checkbox-item
     - .xui-menu-content
     - .xui-menu-item
@@ -310,6 +311,7 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 
 **Classes**
 
+- `.xui-context-menu-trigger`
 - `.xui-menu-checkbox-item`
 - `.xui-menu-content`
 - `.xui-menu-item`

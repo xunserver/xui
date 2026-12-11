@@ -65,6 +65,7 @@ theming:
     - .xui-alert-dialog-header
     - .xui-alert-dialog-overlay
     - .xui-alert-dialog-title
+    - .xui-alert-dialog-trigger
   dataAttributes: []
   cssVariables:
     - --alert-dialog-bg
@@ -266,6 +267,7 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 - `.xui-alert-dialog-header`
 - `.xui-alert-dialog-overlay`
 - `.xui-alert-dialog-title`
+- `.xui-alert-dialog-trigger`
 
 **Data attributes**
 

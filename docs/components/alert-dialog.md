@@ -66,6 +66,7 @@ theming:
     - .xui-alert-dialog-header
     - .xui-alert-dialog-overlay
     - .xui-alert-dialog-title
+    - .xui-alert-dialog-trigger
   dataAttributes: []
   cssVariables:
     - --alert-dialog-bg

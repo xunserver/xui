@@ -64,6 +64,7 @@ theming:
     - .xui-drawer-header
     - .xui-drawer-overlay
     - .xui-drawer-title
+    - .xui-drawer-trigger
   dataAttributes: []
   cssVariables:
     - --drawer-bg
@@ -266,6 +267,7 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 - `.xui-drawer-header`
 - `.xui-drawer-overlay`
 - `.xui-drawer-title`
+- `.xui-drawer-trigger`
 
 **Data attributes**
 
