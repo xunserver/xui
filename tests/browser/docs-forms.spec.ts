@@ -1616,8 +1616,10 @@ test('combobox long list scrolls vertically and keeps the closed focus ring', as
     }))
     expect(start.scrollHeight).toBeGreaterThan(start.clientHeight + 50)
 
-    for (let step = 0; step < 23; step += 1) await page.keyboard.press('ArrowDown')
-    await expect(page.getByRole('option', { name: /long instrument name/ })).toBeVisible()
+    for (let step = 0; step < 24; step += 1) await page.keyboard.press('ArrowDown')
+    const longOption = page.getByRole('option', { name: /long instrument name/ })
+    await expect(longOption).toBeVisible()
+    await expect(longOption).toBeInViewport()
     const end = await content.evaluate((element) => element.scrollTop)
     expect(end).toBeGreaterThan(start.scrollTop)
     expect(await pageOverflow(page)).toBeLessThanOrEqual(0)

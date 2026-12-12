@@ -115,6 +115,196 @@ for (const lang of ['zh', 'en']) {
     }
   }
 }
+
+async function captureTarget(page, meta, target = null) {
+  const file = `${prefix}__${meta.name}.png`
+  const path = `${out}/${file}`
+  if (target === null) {
+    await page.screenshot({ path, animations: 'disabled', caret: 'hide' })
+  } else {
+    await target.screenshot({ path, animations: 'disabled', caret: 'hide' })
+  }
+  const buffer = readFileSync(path)
+  images.push({
+    order: images.length + 1,
+    file,
+    scene: meta.scene,
+    route: meta.route,
+    theme: meta.theme,
+    density: meta.density,
+    viewport: meta.viewport,
+    state: meta.state,
+    lang: meta.lang,
+    checks: meta.checks,
+    width: buffer.readUInt32BE(16),
+    height: buffer.readUInt32BE(20),
+    bytes: statSync(path).size,
+    sha256: createHash('sha256').update(buffer).digest('hex'),
+  })
+}
+
+// A selection can re-scroll the toolbar after the focus-visible ring appears.
+// Capture the closed state from both pointer-opened and keyboard-opened paths.
+for (const lang of ['zh', 'en']) {
+  for (const width of [320, 390]) {
+    for (const theme of ['trading-dark', 'trading-light']) {
+      for (const mode of ['click', 'keyboard']) {
+        const context = await browser.newContext({
+          viewport: { width, height: 844 },
+          deviceScaleFactor: 1,
+          reducedMotion: 'reduce',
+        })
+        await context.addInitScript(
+          ({ theme, locale }) => {
+            localStorage.setItem('x-docs-theme', theme)
+            localStorage.setItem('x-docs-density', 'default')
+            localStorage.setItem('x-docs-lang', locale)
+          },
+          { theme, locale: lang },
+        )
+        const page = await context.newPage()
+        const route = lang === 'en' ? '/en/design-system/' : '/design-system/'
+        await page.goto(base + route)
+        await page.locator('h1').first().waitFor()
+        await page.evaluate(() => document.fonts.ready)
+        const toolbar = page.getByTestId('p1-compact-toolbar')
+        const scroll = page.getByTestId('p1-toolbar-scroll')
+        await toolbar.scrollIntoViewIfNeeded()
+        const input = toolbar.getByRole('combobox', {
+          name: lang === 'en' ? 'Symbol' : '标的',
+        })
+        await input.focus()
+        if (mode === 'click') await input.click()
+        else await page.keyboard.press('ArrowDown')
+        await page.getByRole('listbox').waitFor()
+        for (let step = 0; step < 4; step += 1) await page.keyboard.press('ArrowDown')
+        await page.keyboard.press('Enter')
+        await page.getByRole('listbox').waitFor({ state: 'detached' }).catch(() => {})
+        await page.waitForTimeout(250)
+        const state = await page.evaluate(() => {
+          const input = document.querySelector(
+            '[data-testid="p1-compact-toolbar"] [role="combobox"]',
+          )
+          const scroll = document.querySelector('[data-testid="p1-toolbar-scroll"]')
+          const inputBox = input.getBoundingClientRect()
+          const scrollBox = scroll.getBoundingClientRect()
+          return {
+            focused: document.activeElement === input,
+            focusVisible: input.matches(':focus-visible'),
+            input: [inputBox.left, inputBox.right],
+            ring: [inputBox.left - 4, inputBox.right + 4],
+            scroll: [scrollBox.left, scrollBox.right],
+            scrollLeft: scroll.scrollLeft,
+            overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+            value: input.value,
+          }
+        })
+        if (
+          !state.focused ||
+          !state.focusVisible ||
+          state.ring[0] < state.scroll[0] - 0.5 ||
+          state.ring[1] > state.scroll[1] + 0.5
+        ) {
+          throw new Error(`${lang}/${theme}/${width}/${mode}: closed focus ring clipped`)
+        }
+        await captureTarget(
+          page,
+          {
+            name: `combobox-closed-focus__${lang}__${theme}__default__${width}x844__${mode}`,
+            scene: 'combobox-closed-focus',
+            route,
+            theme,
+            density: 'default',
+            viewport: `${width}x844`,
+            state: mode,
+            lang,
+            checks: [
+              `page overflow: ${state.overflow}`,
+              `value: ${state.value}`,
+              `input: ${state.input.map((value) => Math.round(value)).join('..')}`,
+              `ring: ${state.ring.map((value) => Math.round(value)).join('..')}`,
+              `scrollport: ${state.scroll.map((value) => Math.round(value)).join('..')}`,
+              `focused: ${state.focused}`,
+              `focus-visible: ${state.focusVisible}`,
+            ],
+          },
+          scroll,
+        )
+        await context.close()
+      }
+    }
+  }
+}
+
+// Real 24-option list: vertical scroll amount and closed ring.
+for (const width of [320, 390]) {
+  const context = await browser.newContext({
+    viewport: { width, height: 844 },
+    deviceScaleFactor: 1,
+    reducedMotion: 'reduce',
+  })
+  await context.addInitScript(() => {
+    localStorage.setItem('x-docs-theme', 'trading-light')
+    localStorage.setItem('x-docs-density', 'default')
+  })
+  const page = await context.newPage()
+  const route = '/en/components/combobox/'
+  await page.goto(base + route)
+  await page.locator('h1').first().waitFor()
+  await page.evaluate(() => document.fonts.ready)
+  const example = page.getByTestId('example-combobox-long-list')
+  await example.scrollIntoViewIfNeeded()
+  const input = example.getByRole('combobox')
+  await input.focus()
+  await page.keyboard.press('ArrowDown')
+  await page.getByRole('listbox').waitFor()
+  const content = page.locator('.x-combobox-content[data-open="true"]')
+  const start = await content.evaluate((element) => ({
+    scrollTop: element.scrollTop,
+    scrollHeight: element.scrollHeight,
+    clientHeight: element.clientHeight,
+  }))
+  for (let step = 0; step < 24; step += 1) await page.keyboard.press('ArrowDown')
+  const longOption = page.getByRole('option', { name: /long instrument name/ })
+  await longOption.waitFor()
+  await longOption.scrollIntoViewIfNeeded()
+  const end = await content.evaluate((element) => ({
+    scrollTop: element.scrollTop,
+    overflowX: element.scrollWidth - element.clientWidth,
+  }))
+  const closed = await page.evaluate(() => {
+    const input = document.querySelector(
+      '[data-testid="example-combobox-long-list"] [role="combobox"]',
+    )
+    const box = input.getBoundingClientRect()
+    return {
+      focused: document.activeElement === input,
+      ring: [box.left - 4, box.right + 4],
+      overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    }
+  })
+  await captureTarget(page, {
+    name: `combobox-long-list__en__trading-light__default__${width}x844__scrolled`,
+    scene: 'combobox-long-list',
+    route,
+    theme: 'trading-light',
+    density: 'default',
+    viewport: `${width}x844`,
+    state: 'scrolled',
+    lang: 'en',
+    checks: [
+      `scrollTop ${start.scrollTop} -> ${end.scrollTop}`,
+      `scrollHeight ${start.scrollHeight} / clientHeight ${start.clientHeight}`,
+      `horizontal content scroll: ${end.overflowX}px`,
+      `page overflow: ${closed.overflow}`,
+      `focused: ${closed.focused}`,
+      `ring: ${closed.ring.map((value) => Math.round(value)).join('..')}`,
+    ],
+  }, content)
+  await page.keyboard.press('Enter')
+  await context.close()
+}
+
 await browser.close()
 writeFileSync(
   `${out}/manifest.json`,
