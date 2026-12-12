@@ -1,0 +1,1286 @@
+{
+  "pairs": [
+    {
+      "key": "alert-dialog-example__zh__trading-dark__default__1440x900__state.png",
+      "old": [
+        840,
+        202
+      ],
+      "new": [
+        840,
+        202
+      ],
+      "ratio": 0,
+      "bbox": null
+    },
+    {
+      "key": "alert-dialog-example__zh__trading-light__default__1440x900__state.png",
+      "old": [
+        840,
+        202
+      ],
+      "new": [
+        840,
+        202
+      ],
+      "ratio": 0,
+      "bbox": null
+    },
+    {
+      "key": "alert-dialog-narrow__zh__trading-dark__default__320x844__open.png",
+      "old": [
+        288,
+        248
+      ],
+      "new": [
+        288,
+        268
+      ],
+      "ratio": 0.205055451907131,
+      "bbox": [
+        0,
+        0,
+        288,
+        268
+      ]
+    },
+    {
+      "key": "alert-dialog-narrow__zh__trading-dark__default__390x844__open.png",
+      "old": [
+        358,
+        230
+      ],
+      "new": [
+        358,
+        250
+      ],
+      "ratio": 0.2009832402234637,
+      "bbox": [
+        0,
+        0,
+        358,
+        250
+      ]
+    },
+    {
+      "key": "alert-dialog-narrow__zh__trading-light__default__320x844__open.png",
+      "old": [
+        288,
+        248
+      ],
+      "new": [
+        288,
+        268
+      ],
+      "ratio": 0.20289179104477612,
+      "bbox": [
+        0,
+        0,
+        288,
+        268
+      ]
+    },
+    {
+      "key": "alert-dialog-narrow__zh__trading-light__default__390x844__open.png",
+      "old": [
+        358,
+        230
+      ],
+      "new": [
+        358,
+        250
+      ],
+      "ratio": 0.19912849162011173,
+      "bbox": [
+        0,
+        0,
+        358,
+        250
+      ]
+    },
+    {
+      "key": "alert-dialog-open__zh__trading-dark__default__1440x900__open.png",
+      "old": [
+        448,
+        230
+      ],
+      "new": [
+        448,
+        250
+      ],
+      "ratio": 0.17391964285714287,
+      "bbox": [
+        0,
+        45,
+        448,
+        205
+      ]
+    },
+    {
+      "key": "alert-dialog-open__zh__trading-light__default__1440x900__open.png",
+      "old": [
+        448,
+        230
+      ],
+      "new": [
+        448,
+        250
+      ],
+      "ratio": 0.17641071428571428,
+      "bbox": [
+        0,
+        45,
+        448,
+        205
+      ]
+    },
+    {
+      "key": "alert-example__zh__trading-dark__default__1440x900__state.png",
+      "old": [
+        840,
+        597
+      ],
+      "new": [
+        840,
+        637
+      ],
+      "ratio": 0.41480152500560663,
+      "bbox": [
+        0,
+        93,
+        840,
+        544
+      ]
+    },
+    {
+      "key": "alert-example__zh__trading-light__default__1440x900__state.png",
+      "old": [
+        840,
+        597
+      ],
+      "new": [
+        840,
+        637
+      ],
+      "ratio": 0.24986917844060702,
+      "bbox": [
+        0,
+        93,
+        840,
+        544
+      ]
+    },
+    {
+      "key": "context-menu-example__zh__trading-dark__default__1440x900__state.png",
+      "old": [
+        840,
+        222
+      ],
+      "new": [
+        840,
+        222
+      ],
+      "ratio": 0,
+      "bbox": null
+    },
+    {
+      "key": "context-menu-example__zh__trading-light__default__1440x900__state.png",
+      "old": [
+        840,
+        222
+      ],
+      "new": [
+        840,
+        222
+      ],
+      "ratio": 0,
+      "bbox": null
+    },
+    {
+      "key": "context-menu-narrow__zh__trading-dark__default__320x844__open.png",
+      "old": [
+        160,
+        103
+      ],
+      "new": [
+        160,
+        115
+      ],
+      "ratio": 0.1808695652173913,
+      "bbox": [
+        0,
+        14,
+        160,
+        101
+      ]
+    },
+    {
+      "key": "context-menu-narrow__zh__trading-dark__default__390x844__open.png",
+      "old": [
+        160,
+        103
+      ],
+      "new": [
+        160,
+        115
+      ],
+      "ratio": 0.1808695652173913,
+      "bbox": [
+        0,
+        14,
+        160,
+        101
+      ]
+    },
+    {
+      "key": "context-menu-narrow__zh__trading-light__default__320x844__open.png",
+      "old": [
+        160,
+        103
+      ],
+      "new": [
+        160,
+        115
+      ],
+      "ratio": 0.18081521739130435,
+      "bbox": [
+        0,
+        14,
+        160,
+        101
+      ]
+    },
+    {
+      "key": "context-menu-narrow__zh__trading-light__default__390x844__open.png",
+      "old": [
+        160,
+        103
+      ],
+      "new": [
+        160,
+        115
+      ],
+      "ratio": 0.18081521739130435,
+      "bbox": [
+        0,
+        14,
+        160,
+        101
+      ]
+    },
+    {
+      "key": "context-menu-open__zh__trading-dark__default__1440x900__open.png",
+      "old": [
+        160,
+        103
+      ],
+      "new": [
+        160,
+        115
+      ],
+      "ratio": 0.18065217391304347,
+      "bbox": [
+        0,
+        14,
+        160,
+        101
+      ]
+    },
+    {
+      "key": "context-menu-open__zh__trading-light__default__1440x900__open.png",
+      "old": [
+        160,
+        103
+      ],
+      "new": [
+        160,
+        115
+      ],
+      "ratio": 0.18081521739130435,
+      "bbox": [
+        0,
+        14,
+        160,
+        101
+      ]
+    },
+    {
+      "key": "design-system__en__trading-dark__comfortable__1280x800__full.png",
+      "old": [
+        1280,
+        6151
+      ],
+      "new": [
+        1280,
+        8817
+      ],
+      "ratio": 0.3448117805092435,
+      "bbox": [
+        0,
+        5171,
+        1280,
+        3646
+      ]
+    },
+    {
+      "key": "design-system__en__trading-dark__compact__1280x800__full.png",
+      "old": [
+        1280,
+        5704
+      ],
+      "new": [
+        1280,
+        8186
+      ],
+      "ratio": 0.34908303811385294,
+      "bbox": [
+        0,
+        4733,
+        1280,
+        3453
+      ]
+    },
+    {
+      "key": "design-system__en__trading-dark__default__1280x800__full.png",
+      "old": [
+        1280,
+        5927
+      ],
+      "new": [
+        1280,
+        8481
+      ],
+      "ratio": 0.3464662738769013,
+      "bbox": [
+        0,
+        4951,
+        1280,
+        3530
+      ]
+    },
+    {
+      "key": "design-system__en__trading-light__comfortable__1280x800__full.png",
+      "old": [
+        1280,
+        6151
+      ],
+      "new": [
+        1280,
+        8817
+      ],
+      "ratio": 0.32397853578314617,
+      "bbox": [
+        0,
+        5171,
+        1280,
+        3646
+      ]
+    },
+    {
+      "key": "design-system__en__trading-light__compact__1280x800__full.png",
+      "old": [
+        1280,
+        5704
+      ],
+      "new": [
+        1280,
+        8186
+      ],
+      "ratio": 0.3257582496029807,
+      "bbox": [
+        0,
+        4733,
+        1280,
+        3453
+      ]
+    },
+    {
+      "key": "design-system__en__trading-light__default__1280x800__full.png",
+      "old": [
+        1280,
+        5927
+      ],
+      "new": [
+        1280,
+        8481
+      ],
+      "ratio": 0.3235342235585426,
+      "bbox": [
+        0,
+        4951,
+        1280,
+        3530
+      ]
+    },
+    {
+      "key": "design-system__zh__trading-dark__comfortable__1280x800__full.png",
+      "old": [
+        1280,
+        6115
+      ],
+      "new": [
+        1280,
+        8604
+      ],
+      "ratio": 0.3339823773826127,
+      "bbox": [
+        0,
+        5134,
+        1280,
+        3470
+      ]
+    },
+    {
+      "key": "design-system__zh__trading-dark__compact__1280x800__full.png",
+      "old": [
+        1280,
+        5645
+      ],
+      "new": [
+        1280,
+        7958
+      ],
+      "ratio": 0.33315855507036946,
+      "bbox": [
+        0,
+        4672,
+        1280,
+        3286
+      ]
+    },
+    {
+      "key": "design-system__zh__trading-dark__default__1280x800__full.png",
+      "old": [
+        1280,
+        5879
+      ],
+      "new": [
+        1280,
+        8260
+      ],
+      "ratio": 0.33186743341404357,
+      "bbox": [
+        0,
+        4902,
+        1280,
+        3358
+      ]
+    },
+    {
+      "key": "design-system__zh__trading-light__comfortable__1280x800__full.png",
+      "old": [
+        1280,
+        6115
+      ],
+      "new": [
+        1280,
+        8604
+      ],
+      "ratio": 0.31399676022780104,
+      "bbox": [
+        0,
+        5134,
+        1280,
+        3470
+      ]
+    },
+    {
+      "key": "design-system__zh__trading-light__compact__1280x800__full.png",
+      "old": [
+        1280,
+        5645
+      ],
+      "new": [
+        1280,
+        7958
+      ],
+      "ratio": 0.31560428578160343,
+      "bbox": [
+        0,
+        4672,
+        1280,
+        3286
+      ]
+    },
+    {
+      "key": "design-system__zh__trading-light__default__1280x800__full.png",
+      "old": [
+        1280,
+        5879
+      ],
+      "new": [
+        1280,
+        8260
+      ],
+      "ratio": 0.312957116374092,
+      "bbox": [
+        0,
+        4902,
+        1280,
+        3358
+      ]
+    },
+    {
+      "key": "dialog-example__zh__trading-dark__default__1440x900__state.png",
+      "old": [
+        840,
+        202
+      ],
+      "new": [
+        840,
+        202
+      ],
+      "ratio": 0,
+      "bbox": null
+    },
+    {
+      "key": "dialog-example__zh__trading-light__default__1440x900__state.png",
+      "old": [
+        840,
+        202
+      ],
+      "new": [
+        840,
+        202
+      ],
+      "ratio": 0,
+      "bbox": null
+    },
+    {
+      "key": "dialog-narrow__zh__trading-dark__default__320x844__open.png",
+      "old": [
+        288,
+        242
+      ],
+      "new": [
+        288,
+        242
+      ],
+      "ratio": 0,
+      "bbox": null
+    },
+    {
+      "key": "dialog-narrow__zh__trading-dark__default__390x844__open.png",
+      "old": [
+        358,
+        242
+      ],
+      "new": [
+        358,
+        242
+      ],
+      "ratio": 0,
+      "bbox": null
+    },
+    {
+      "key": "dialog-narrow__zh__trading-light__default__320x844__open.png",
+      "old": [
+        288,
+        242
+      ],
+      "new": [
+        288,
+        242
+      ],
+      "ratio": 0,
+      "bbox": null
+    },
+    {
+      "key": "dialog-narrow__zh__trading-light__default__390x844__open.png",
+      "old": [
+        358,
+        242
+      ],
+      "new": [
+        358,
+        242
+      ],
+      "ratio": 0,
+      "bbox": null
+    },
+    {
+      "key": "dialog-open__zh__trading-dark__default__1440x900__open.png",
+      "old": [
+        512,
+        242
+      ],
+      "new": [
+        512,
+        242
+      ],
+      "ratio": 0,
+      "bbox": null
+    },
+    {
+      "key": "dialog-open__zh__trading-light__default__1440x900__open.png",
+      "old": [
+        512,
+        242
+      ],
+      "new": [
+        512,
+        242
+      ],
+      "ratio": 0,
+      "bbox": null
+    },
+    {
+      "key": "drawer-example__zh__trading-dark__default__1440x900__state.png",
+      "old": [
+        840,
+        202
+      ],
+      "new": [
+        840,
+        202
+      ],
+      "ratio": 0,
+      "bbox": null
+    },
+    {
+      "key": "drawer-example__zh__trading-light__default__1440x900__state.png",
+      "old": [
+        840,
+        202
+      ],
+      "new": [
+        840,
+        202
+      ],
+      "ratio": 0,
+      "bbox": null
+    },
+    {
+      "key": "drawer-narrow__zh__trading-dark__default__320x844__open.png",
+      "old": [
+        320,
+        844
+      ],
+      "new": [
+        320,
+        844
+      ],
+      "ratio": 0.7137255627962086,
+      "bbox": [
+        1,
+        43,
+        319,
+        801
+      ]
+    },
+    {
+      "key": "drawer-narrow__zh__trading-dark__default__390x844__open.png",
+      "old": [
+        384,
+        844
+      ],
+      "new": [
+        390,
+        844
+      ],
+      "ratio": 0.7175446591323369,
+      "bbox": [
+        1,
+        0,
+        389,
+        844
+      ]
+    },
+    {
+      "key": "drawer-narrow__zh__trading-light__default__320x844__open.png",
+      "old": [
+        320,
+        844
+      ],
+      "new": [
+        320,
+        844
+      ],
+      "ratio": 0.01752443720379147,
+      "bbox": [
+        1,
+        43,
+        319,
+        785
+      ]
+    },
+    {
+      "key": "drawer-narrow__zh__trading-light__default__390x844__open.png",
+      "old": [
+        384,
+        844
+      ],
+      "new": [
+        390,
+        844
+      ],
+      "ratio": 0.03037124802527646,
+      "bbox": [
+        1,
+        0,
+        389,
+        844
+      ]
+    },
+    {
+      "key": "drawer-open__zh__trading-dark__default__1440x900__open.png",
+      "old": [
+        384,
+        900
+      ],
+      "new": [
+        448,
+        900
+      ],
+      "ratio": 0.7537326388888889,
+      "bbox": [
+        1,
+        0,
+        447,
+        900
+      ]
+    },
+    {
+      "key": "drawer-open__zh__trading-light__default__1440x900__open.png",
+      "old": [
+        384,
+        900
+      ],
+      "new": [
+        448,
+        900
+      ],
+      "ratio": 0.15449404761904761,
+      "bbox": [
+        1,
+        0,
+        447,
+        900
+      ]
+    },
+    {
+      "key": "dropdown-menu-example__zh__trading-dark__default__1440x900__state.png",
+      "old": [
+        840,
+        202
+      ],
+      "new": [
+        840,
+        202
+      ],
+      "ratio": 0,
+      "bbox": null
+    },
+    {
+      "key": "dropdown-menu-example__zh__trading-light__default__1440x900__state.png",
+      "old": [
+        840,
+        202
+      ],
+      "new": [
+        840,
+        202
+      ],
+      "ratio": 0,
+      "bbox": null
+    },
+    {
+      "key": "dropdown-menu-narrow__zh__trading-dark__default__320x844__open.png",
+      "old": [
+        160,
+        211
+      ],
+      "new": [
+        160,
+        235
+      ],
+      "ratio": 0.1711436170212766,
+      "bbox": [
+        0,
+        38,
+        160,
+        197
+      ]
+    },
+    {
+      "key": "dropdown-menu-narrow__zh__trading-dark__default__390x844__open.png",
+      "old": [
+        160,
+        211
+      ],
+      "new": [
+        160,
+        235
+      ],
+      "ratio": 0.1711436170212766,
+      "bbox": [
+        0,
+        38,
+        160,
+        197
+      ]
+    },
+    {
+      "key": "dropdown-menu-narrow__zh__trading-light__default__320x844__open.png",
+      "old": [
+        160,
+        211
+      ],
+      "new": [
+        160,
+        235
+      ],
+      "ratio": 0.17013297872340424,
+      "bbox": [
+        0,
+        38,
+        160,
+        197
+      ]
+    },
+    {
+      "key": "dropdown-menu-narrow__zh__trading-light__default__390x844__open.png",
+      "old": [
+        160,
+        211
+      ],
+      "new": [
+        160,
+        235
+      ],
+      "ratio": 0.17013297872340424,
+      "bbox": [
+        0,
+        38,
+        160,
+        197
+      ]
+    },
+    {
+      "key": "dropdown-menu-open__zh__trading-dark__default__1440x900__open.png",
+      "old": [
+        160,
+        211
+      ],
+      "new": [
+        160,
+        235
+      ],
+      "ratio": 0.17111702127659575,
+      "bbox": [
+        0,
+        38,
+        160,
+        197
+      ]
+    },
+    {
+      "key": "dropdown-menu-open__zh__trading-light__default__1440x900__open.png",
+      "old": [
+        160,
+        211
+      ],
+      "new": [
+        160,
+        235
+      ],
+      "ratio": 0.1700531914893617,
+      "bbox": [
+        0,
+        38,
+        160,
+        197
+      ]
+    },
+    {
+      "key": "empty-state-example__zh__trading-dark__default__1440x900__state.png",
+      "old": [
+        840,
+        372
+      ],
+      "new": [
+        840,
+        356
+      ],
+      "ratio": 0.11770673323092679,
+      "bbox": [
+        0,
+        143,
+        840,
+        229
+      ]
+    },
+    {
+      "key": "empty-state-example__zh__trading-light__default__1440x900__state.png",
+      "old": [
+        840,
+        372
+      ],
+      "new": [
+        840,
+        356
+      ],
+      "ratio": 0.074881592421915,
+      "bbox": [
+        0,
+        143,
+        840,
+        229
+      ]
+    },
+    {
+      "key": "popover-example__zh__trading-dark__default__1440x900__state.png",
+      "old": [
+        840,
+        202
+      ],
+      "new": [
+        840,
+        202
+      ],
+      "ratio": 0,
+      "bbox": null
+    },
+    {
+      "key": "popover-example__zh__trading-light__default__1440x900__state.png",
+      "old": [
+        840,
+        202
+      ],
+      "new": [
+        840,
+        202
+      ],
+      "ratio": 0,
+      "bbox": null
+    },
+    {
+      "key": "popover-open__zh__trading-dark__default__1440x900__open.png",
+      "old": [
+        160,
+        85
+      ],
+      "new": [
+        160,
+        85
+      ],
+      "ratio": 0,
+      "bbox": null
+    },
+    {
+      "key": "popover-open__zh__trading-light__default__1440x900__open.png",
+      "old": [
+        160,
+        85
+      ],
+      "new": [
+        160,
+        85
+      ],
+      "ratio": 0,
+      "bbox": null
+    },
+    {
+      "key": "progress-example__zh__trading-dark__default__1440x900__state.png",
+      "old": [
+        840,
+        344
+      ],
+      "new": [
+        840,
+        334
+      ],
+      "ratio": 0.20065753045404208,
+      "bbox": [
+        0,
+        113,
+        840,
+        231
+      ]
+    },
+    {
+      "key": "progress-example__zh__trading-light__default__1440x900__state.png",
+      "old": [
+        840,
+        344
+      ],
+      "new": [
+        840,
+        334
+      ],
+      "ratio": 0.1751142026578073,
+      "bbox": [
+        0,
+        119,
+        840,
+        225
+      ]
+    },
+    {
+      "key": "skeleton-example__zh__trading-dark__default__1440x900__state.png",
+      "old": [
+        840,
+        305
+      ],
+      "new": [
+        840,
+        305
+      ],
+      "ratio": 0,
+      "bbox": null
+    },
+    {
+      "key": "skeleton-example__zh__trading-light__default__1440x900__state.png",
+      "old": [
+        840,
+        305
+      ],
+      "new": [
+        840,
+        305
+      ],
+      "ratio": 0,
+      "bbox": null
+    },
+    {
+      "key": "spinner-example__zh__trading-dark__default__1440x900__state.png",
+      "old": [
+        840,
+        190
+      ],
+      "new": [
+        840,
+        190
+      ],
+      "ratio": 0,
+      "bbox": null
+    },
+    {
+      "key": "spinner-example__zh__trading-light__default__1440x900__state.png",
+      "old": [
+        840,
+        190
+      ],
+      "new": [
+        840,
+        190
+      ],
+      "ratio": 0,
+      "bbox": null
+    },
+    {
+      "key": "toast-example__zh__trading-dark__default__1440x900__state.png",
+      "old": [
+        840,
+        198
+      ],
+      "new": [
+        840,
+        198
+      ],
+      "ratio": 0,
+      "bbox": null
+    },
+    {
+      "key": "toast-example__zh__trading-light__default__1440x900__state.png",
+      "old": [
+        840,
+        198
+      ],
+      "new": [
+        840,
+        198
+      ],
+      "ratio": 0,
+      "bbox": null
+    },
+    {
+      "key": "tooltip-example__zh__trading-dark__default__1440x900__state.png",
+      "old": [
+        840,
+        202
+      ],
+      "new": [
+        840,
+        202
+      ],
+      "ratio": 0,
+      "bbox": null
+    },
+    {
+      "key": "tooltip-example__zh__trading-light__default__1440x900__state.png",
+      "old": [
+        840,
+        202
+      ],
+      "new": [
+        840,
+        202
+      ],
+      "ratio": 0,
+      "bbox": null
+    },
+    {
+      "key": "tooltip-narrow__zh__trading-dark__default__320x844__open.png",
+      "old": [
+        253,
+        33
+      ],
+      "new": [
+        245,
+        29
+      ],
+      "ratio": 0.38830997724278354,
+      "bbox": [
+        0,
+        0,
+        253,
+        33
+      ]
+    },
+    {
+      "key": "tooltip-narrow__zh__trading-dark__default__390x844__open.png",
+      "old": [
+        253,
+        33
+      ],
+      "new": [
+        245,
+        29
+      ],
+      "ratio": 0.3880704275961193,
+      "bbox": [
+        0,
+        0,
+        253,
+        33
+      ]
+    },
+    {
+      "key": "tooltip-narrow__zh__trading-light__default__320x844__open.png",
+      "old": [
+        253,
+        33
+      ],
+      "new": [
+        245,
+        29
+      ],
+      "ratio": 0.39226254641274405,
+      "bbox": [
+        0,
+        0,
+        253,
+        33
+      ]
+    },
+    {
+      "key": "tooltip-narrow__zh__trading-light__default__390x844__open.png",
+      "old": [
+        253,
+        33
+      ],
+      "new": [
+        245,
+        29
+      ],
+      "ratio": 0.39202299676607977,
+      "bbox": [
+        0,
+        0,
+        253,
+        33
+      ]
+    },
+    {
+      "key": "tooltip-open__zh__trading-dark__default__1440x900__open.png",
+      "old": [
+        253,
+        33
+      ],
+      "new": [
+        245,
+        29
+      ],
+      "ratio": 0.38830997724278354,
+      "bbox": [
+        0,
+        0,
+        253,
+        33
+      ]
+    },
+    {
+      "key": "tooltip-open__zh__trading-light__default__1440x900__open.png",
+      "old": [
+        253,
+        33
+      ],
+      "new": [
+        245,
+        29
+      ],
+      "ratio": 0.39226254641274405,
+      "bbox": [
+        0,
+        0,
+        253,
+        33
+      ]
+    }
+  ],
+  "extras": [
+    "p2-alert-dialog-open__en__trading-dark__default__1440x900__open.png",
+    "p2-alert-dialog-open__en__trading-light__default__1440x900__open.png",
+    "p2-alert-dialog-open__zh__trading-dark__default__1440x900__open.png",
+    "p2-alert-dialog-open__zh__trading-light__default__1440x900__open.png",
+    "p2-dialog-open__en__trading-dark__default__1440x900__open.png",
+    "p2-dialog-open__en__trading-light__default__1440x900__open.png",
+    "p2-dialog-open__zh__trading-dark__default__1440x900__open.png",
+    "p2-dialog-open__zh__trading-light__default__1440x900__open.png",
+    "p2-drawer-open__en__trading-dark__default__1440x900__open.png",
+    "p2-drawer-open__en__trading-light__default__1440x900__open.png",
+    "p2-drawer-open__zh__trading-dark__default__1440x900__open.png",
+    "p2-drawer-open__zh__trading-light__default__1440x900__open.png",
+    "p2-menu-open__en__trading-dark__default__1440x900__open.png",
+    "p2-menu-open__en__trading-light__default__1440x900__open.png",
+    "p2-menu-open__zh__trading-dark__default__1440x900__open.png",
+    "p2-menu-open__zh__trading-light__default__1440x900__open.png",
+    "p2-popover-open__en__trading-dark__default__1440x900__open.png",
+    "p2-popover-open__en__trading-light__default__1440x900__open.png",
+    "p2-popover-open__zh__trading-dark__default__1440x900__open.png",
+    "p2-popover-open__zh__trading-light__default__1440x900__open.png",
+    "p2-showcase-after-flow__en__trading-dark__default__1440x900__section.png",
+    "p2-showcase-after-flow__en__trading-light__default__1440x900__section.png",
+    "p2-showcase-after-flow__zh__trading-dark__default__1440x900__section.png",
+    "p2-showcase-after-flow__zh__trading-light__default__1440x900__section.png",
+    "p2-showcase__en__trading-dark__comfortable__1440x900__section.png",
+    "p2-showcase__en__trading-dark__compact__1440x900__section.png",
+    "p2-showcase__en__trading-dark__default__1440x900__section.png",
+    "p2-showcase__en__trading-light__comfortable__1440x900__section.png",
+    "p2-showcase__en__trading-light__compact__1440x900__section.png",
+    "p2-showcase__en__trading-light__default__1440x900__section.png",
+    "p2-showcase__zh__trading-dark__comfortable__1440x900__section.png",
+    "p2-showcase__zh__trading-dark__compact__1440x900__section.png",
+    "p2-showcase__zh__trading-dark__default__1440x900__section.png",
+    "p2-showcase__zh__trading-dark__default__320x844__section.png",
+    "p2-showcase__zh__trading-dark__default__390x844__section.png",
+    "p2-showcase__zh__trading-light__comfortable__1440x900__section.png",
+    "p2-showcase__zh__trading-light__compact__1440x900__section.png",
+    "p2-showcase__zh__trading-light__default__1440x900__section.png",
+    "p2-showcase__zh__trading-light__default__320x844__section.png",
+    "p2-showcase__zh__trading-light__default__390x844__section.png",
+    "p2-toast-queue__en__trading-dark__default__1440x900__open.png",
+    "p2-toast-queue__en__trading-light__default__1440x900__open.png",
+    "p2-toast-queue__zh__trading-dark__default__1440x900__open.png",
+    "p2-toast-queue__zh__trading-light__default__1440x900__open.png",
+    "p2-workspace-empty__en__trading-dark__default__1440x900__empty.png",
+    "p2-workspace-empty__en__trading-light__default__1440x900__empty.png",
+    "p2-workspace-empty__zh__trading-dark__default__1440x900__empty.png",
+    "p2-workspace-empty__zh__trading-light__default__1440x900__empty.png",
+    "p2-workspace-sync__en__trading-dark__default__1440x900__success.png",
+    "p2-workspace-sync__en__trading-light__default__1440x900__success.png",
+    "p2-workspace-sync__zh__trading-dark__default__1440x900__success.png",
+    "p2-workspace-sync__zh__trading-light__default__1440x900__success.png"
+  ]
+}

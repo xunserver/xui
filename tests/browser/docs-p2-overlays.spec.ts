@@ -185,8 +185,13 @@ test.describe('P2 menu grammar', () => {
     expect(await indicator.evaluate((element) => getComputedStyle(element).visibility)).toBe(
       'visible',
     )
-    const background = await checkedItem.evaluate((element) => getComputedStyle(element).backgroundColor)
-    expect(parseColor(background)[3]).toBeGreaterThan(0)
+    await expect
+      .poll(async () =>
+        parseColor(
+          await checkedItem.evaluate((element) => getComputedStyle(element).backgroundColor),
+        )[3],
+      )
+      .toBeGreaterThan(0)
     await page.keyboard.press('ArrowDown')
     expect(await indicator.evaluate((element) => getComputedStyle(element).visibility)).toBe(
       'visible',
