@@ -1134,6 +1134,25 @@ test('P1 time filter reports and clears an inverted range from pointer and keybo
     await expect(end).toHaveAttribute('data-invalid', '')
     await expect(status).toContainText('2026-03-10')
 
+    const startSegment = start.locator('[role="spinbutton"]').first()
+    const endSegment = end.locator('[role="spinbutton"]').first()
+    const startDescribedBy = await startSegment.getAttribute('aria-describedby')
+    const endDescribedBy = await endSegment.getAttribute('aria-describedby')
+    expect(startDescribedBy, `${lang || '/'} start describedby`).toBeTruthy()
+    expect(endDescribedBy, `${lang || '/'} end describedby`).toBeTruthy()
+    for (const describedBy of [startDescribedBy!, endDescribedBy!]) {
+      const text = await page.evaluate((ids) =>
+        ids
+          .split(/\s+/)
+          .map((id) => document.getElementById(id)?.textContent ?? '')
+          .join(' '),
+        describedBy,
+      )
+      expect(text).toContain(
+        lang === '' ? '开始日期晚于结束日期' : 'start date is after the end date',
+      )
+    }
+
     const later = filter.locator('.x-calendar-day[data-date="2026-03-20"]')
     await later.focus()
     await page.keyboard.press('Enter')
@@ -1141,6 +1160,8 @@ test('P1 time filter reports and clears an inverted range from pointer and keybo
     await expect(start).not.toHaveAttribute('data-invalid', '')
     await expect(end).not.toHaveAttribute('data-invalid', '')
     await expect(status).toContainText('2026-03-20')
+    expect(await startSegment.getAttribute('aria-describedby')).not.toBe(startDescribedBy)
+    expect(await endSegment.getAttribute('aria-describedby')).not.toBe(endDescribedBy)
 
     const trigger = filter.locator('.x-date-picker-trigger').first()
     await trigger.click()
@@ -1407,5 +1428,80 @@ test('P1 rendered text, boundaries, and focus keep their contrast floors', async
       contrast(parseColor(await computed(input, 'outline-color')), surface),
       `${theme} focus ring`,
     ).toBeGreaterThanOrEqual(3)
+  }
+})
+
+test('P1 toolbar keeps the full focus ring inside the scrollport in 48 bidirectional layouts', async ({
+  page,
+}) => {
+  test.setTimeout(300_000)
+  const configs = []
+  for (const lang of ['', '/en'] as const) {
+    for (const theme of ['trading-dark', 'trading-light'] as const) {
+      for (const density of ['compact', 'default', 'comfortable'] as const) {
+        for (const width of [320, 390, 1280, 1440]) {
+          configs.push({ lang, theme, density, width })
+        }
+      }
+    }
+  }
+  expect(configs).toHaveLength(48)
+
+  const fits = async (
+    page: Page,
+    scroll: ReturnType<Page['locator']>,
+    target: ReturnType<Page['locator']>,
+    label: string,
+  ) => {
+    const box = await target.boundingBox()
+    const viewport = await scroll.boundingBox()
+    expect(box, label).not.toBeNull()
+    expect(viewport, label).not.toBeNull()
+    const ring = 4
+    expect(box!.x - ring, `${label} left`).toBeGreaterThanOrEqual(viewport!.x - 0.5)
+    expect(box!.x + box!.width + ring, `${label} right`).toBeLessThanOrEqual(
+      viewport!.x + viewport!.width + 0.5,
+    )
+    expect(box!.y - ring, `${label} top`).toBeGreaterThanOrEqual(viewport!.y - 0.5)
+    expect(box!.y + box!.height + ring, `${label} bottom`).toBeLessThanOrEqual(
+      viewport!.y + viewport!.height + 0.5,
+    )
+  }
+
+  for (const config of configs) {
+    const { lang, theme, density, width } = config
+    await page.setViewportSize({ width, height: 844 })
+    await setP1Preferences(page, theme, density)
+    await page.goto(`${lang}/design-system/`)
+    const toolbar = page.getByTestId('p1-compact-toolbar')
+    const scroll = page.getByTestId('p1-toolbar-scroll')
+    await toolbar.scrollIntoViewIfNeeded()
+    const splitName = lang === '' ? '拆分' : 'Split'
+    const applyName = lang === '' ? '应用' : 'Apply'
+    const split = toolbar.getByRole('button', { name: splitName })
+    const apply = toolbar.getByRole('button', { name: applyName })
+
+    await split.focus()
+    await fits(page, scroll, split, `${lang || 'zh'}/${theme}/${density}/${width} split start`)
+    let forward = 0
+    while (!(await apply.evaluate((element) => element === document.activeElement))) {
+      await page.keyboard.press('Tab')
+      forward += 1
+      const active = page.locator(':focus')
+      await fits(page, scroll, active, `${lang || 'zh'}/${theme}/${density}/${width} forward ${forward}`)
+      expect(forward, `${lang || 'zh'}/${theme}/${density}/${width} forward stops`).toBeLessThan(12)
+    }
+    expect(forward).toBeGreaterThanOrEqual(7)
+
+    let reverse = 0
+    while (!(await split.evaluate((element) => element === document.activeElement))) {
+      await page.keyboard.press('Shift+Tab')
+      reverse += 1
+      const active = page.locator(':focus')
+      await fits(page, scroll, active, `${lang || 'zh'}/${theme}/${density}/${width} reverse ${reverse}`)
+      expect(reverse, `${lang || 'zh'}/${theme}/${density}/${width} reverse stops`).toBeLessThan(12)
+    }
+    expect(reverse).toBeGreaterThanOrEqual(7)
+    expect(await pageOverflow(page), `${lang || 'zh'}/${theme}/${density}/${width} overflow`).toBeLessThanOrEqual(0)
   }
 })

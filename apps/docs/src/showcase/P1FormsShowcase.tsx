@@ -261,10 +261,14 @@ function ToolbarDemo({ t, lang }: { t: Copy; lang: Lang }) {
           const target = event.target as HTMLElement
           const targetBox = target.getBoundingClientRect()
           const containerBox = container.getBoundingClientRect()
-          if (targetBox.left < containerBox.left) {
-            container.scrollLeft -= containerBox.left - targetBox.left + 5
-          } else if (targetBox.right > containerBox.right) {
-            container.scrollLeft += targetBox.right - containerBox.right + 5
+          // A 2px outline plus a 2px offset paints outside the control box.
+          // Keep a 5px margin on both edges so forward and reverse Tab keep
+          // all four ring sides inside the scrollport.
+          const ring = 5
+          if (targetBox.left - ring < containerBox.left) {
+            container.scrollLeft -= containerBox.left - (targetBox.left - ring)
+          } else if (targetBox.right + ring > containerBox.right) {
+            container.scrollLeft += targetBox.right + ring - containerBox.right
           }
         }}
       >
@@ -594,7 +598,7 @@ function TimeFilterDemo({ t, lang }: { t: Copy; lang: Lang }) {
       </header>
       <div className="ds-time-layout">
         <div className="ds-time-controls">
-          <Field.Root invalid={rangeInvalid}>
+          <Field.Root invalid={rangeInvalid} hasError>
             <Field.Label>{t.startDate}</Field.Label>
             <DatePicker.Root
               value={start}
@@ -606,6 +610,11 @@ function TimeFilterDemo({ t, lang }: { t: Copy; lang: Lang }) {
               <DatePicker.Trigger />
               <DatePicker.Content />
             </DatePicker.Root>
+            {rangeInvalid ? (
+              <Field.Error className="x-field-error-assistive">
+                {t.rangeInvalid}
+              </Field.Error>
+            ) : null}
           </Field.Root>
           <Field.Root invalid={rangeInvalid} hasError>
             <Field.Label>{t.endDate}</Field.Label>

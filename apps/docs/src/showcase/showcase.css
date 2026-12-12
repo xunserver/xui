@@ -398,6 +398,20 @@
   max-width: 100%;
 }
 
+/* The start date needs the same range error id in its aria-describedby as the
+   end date, but the visible message is rendered once under the end field. */
+.x-field-error-assistive {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 
 .ds-workbench {
   min-width: 0;
