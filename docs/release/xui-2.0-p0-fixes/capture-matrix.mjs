@@ -12,7 +12,8 @@
  *     --sha <sha> \
  *     --mode all
  *
- * Modes: core | workbench | fullpage | states | selected-scroll | all
+ * Modes: core | workbench | fullpage | states | selected-scroll | evidence | all
+ * (`evidence` and `all` capture the complete set; use one mode for a targeted rerun)
  *
  * Routes and scenes:
  * - core: /components/{button,input,select,dialog,alert-dialog,data-grid}/ at 1440×900
@@ -304,11 +305,12 @@ async function selectedScroll() {
   }
 }
 
-if (mode === 'all' || mode === 'core') await core()
-if (mode === 'all' || mode === 'workbench') await workbench()
-if (mode === 'all' || mode === 'fullpage') await fullpage()
-if (mode === 'all' || mode === 'states') await states()
-if (mode === 'all' || mode === 'selected-scroll') await selectedScroll()
+const run = (name) => mode === 'all' || mode === 'evidence' || mode === name
+if (run('core')) await core()
+if (run('workbench')) await workbench()
+if (run('fullpage')) await fullpage()
+if (run('states')) await states()
+if (run('selected-scroll')) await selectedScroll()
 await browser.close()
 
 const manifest = {

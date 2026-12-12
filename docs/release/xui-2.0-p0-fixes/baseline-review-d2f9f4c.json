@@ -1,0 +1,1802 @@
+{
+  "from": "d2f9f4c^",
+  "fromSha": "1b5c7518fdff87bf79b2079581b6432d54fb861a",
+  "to": "d2f9f4c",
+  "toSha": "d2f9f4cd87c03c8b6a8efbc2709ceb192d732eb7",
+  "reason": "Historical intermediate refresh: unconditional company DividerProbe changed page height; superseded by 8cceb18",
+  "command": "node docs/release/xui-2.0-p0-fixes/review-baselines.mjs --from d2f9f4c^ --to d2f9f4c --out docs/release/xui-2.0-p0-fixes/baseline-review-d2f9f4c --reason \"Historical intermediate refresh: unconditional company DividerProbe changed page height; superseded by 8cceb18\"",
+  "count": 33,
+  "groups": {
+    "company-theme": {
+      "count": 33,
+      "changedPixels": 1090356,
+      "sizeChanges": 0,
+      "wholesale": 7,
+      "anomalies": 9
+    }
+  },
+  "files": [
+    {
+      "file": "tests/visual/__screenshots__/company-theme/accordion--company--compact--closed.png",
+      "project": "company-theme",
+      "status": "changed",
+      "reason": "Historical intermediate refresh: unconditional company DividerProbe changed page height; superseded by 8cceb18",
+      "sizeChanged": false,
+      "wholesale": true,
+      "anomaly": false,
+      "width": 1280,
+      "height": 68,
+      "sizeBefore": [
+        1280,
+        68
+      ],
+      "sizeAfter": [
+        1280,
+        68
+      ],
+      "changed": 85720,
+      "total": 87040,
+      "ratio": 0.9848345588235294,
+      "bbox": [
+        0,
+        0,
+        1280,
+        67
+      ],
+      "colors": [
+        {
+          "color": "rgba(255,255,255,255)",
+          "count": 79482
+        },
+        {
+          "color": "rgba(15,118,110,255)",
+          "count": 3908
+        },
+        {
+          "color": "rgba(116,140,139,255)",
+          "count": 644
+        },
+        {
+          "color": "rgba(4,47,46,255)",
+          "count": 268
+        },
+        {
+          "color": "rgba(130,151,151,255)",
+          "count": 59
+        },
+        {
+          "color": "rgba(199,209,209,255)",
+          "count": 54
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/company-theme/accordion--company--compact--open.png",
+      "project": "company-theme",
+      "status": "changed",
+      "reason": "Historical intermediate refresh: unconditional company DividerProbe changed page height; superseded by 8cceb18",
+      "sizeChanged": false,
+      "wholesale": true,
+      "anomaly": false,
+      "width": 1280,
+      "height": 102,
+      "sizeBefore": [
+        1280,
+        102
+      ],
+      "sizeAfter": [
+        1280,
+        102
+      ],
+      "changed": 129240,
+      "total": 130560,
+      "ratio": 0.9898897058823529,
+      "bbox": [
+        0,
+        0,
+        1280,
+        101
+      ],
+      "colors": [
+        {
+          "color": "rgba(255,255,255,255)",
+          "count": 122359
+        },
+        {
+          "color": "rgba(15,118,110,255)",
+          "count": 3976
+        },
+        {
+          "color": "rgba(116,140,139,255)",
+          "count": 644
+        },
+        {
+          "color": "rgba(4,47,46,255)",
+          "count": 291
+        },
+        {
+          "color": "rgba(130,151,151,255)",
+          "count": 59
+        },
+        {
+          "color": "rgba(199,209,209,255)",
+          "count": 54
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/company-theme/alert--company--compact--default.png",
+      "project": "company-theme",
+      "status": "changed",
+      "reason": "Historical intermediate refresh: unconditional company DividerProbe changed page height; superseded by 8cceb18",
+      "sizeChanged": false,
+      "wholesale": true,
+      "anomaly": false,
+      "width": 1280,
+      "height": 88,
+      "sizeBefore": [
+        1280,
+        88
+      ],
+      "sizeAfter": [
+        1280,
+        88
+      ],
+      "changed": 111356,
+      "total": 112640,
+      "ratio": 0.9886008522727273,
+      "bbox": [
+        0,
+        0,
+        1280,
+        87
+      ],
+      "colors": [
+        {
+          "color": "rgba(255,255,255,255)",
+          "count": 58786
+        },
+        {
+          "color": "rgba(185,28,28,255)",
+          "count": 2872
+        },
+        {
+          "color": "rgba(251,242,242,255)",
+          "count": 2285
+        },
+        {
+          "color": "rgba(252,245,245,255)",
+          "count": 2284
+        },
+        {
+          "color": "rgba(253,248,248,255)",
+          "count": 2191
+        },
+        {
+          "color": "rgba(253,249,249,255)",
+          "count": 2189
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/company-theme/alert-dialog--company--compact--closed.png",
+      "project": "company-theme",
+      "status": "changed",
+      "reason": "Historical intermediate refresh: unconditional company DividerProbe changed page height; superseded by 8cceb18",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": false,
+      "width": 1280,
+      "height": 29,
+      "sizeBefore": [
+        1280,
+        29
+      ],
+      "sizeAfter": [
+        1280,
+        29
+      ],
+      "changed": 3524,
+      "total": 37120,
+      "ratio": 0.09493534482758621,
+      "bbox": [
+        0,
+        0,
+        126,
+        28
+      ],
+      "colors": [
+        {
+          "color": "rgba(255,255,255,255)",
+          "count": 2508
+        },
+        {
+          "color": "rgba(15,118,110,255)",
+          "count": 276
+        },
+        {
+          "color": "rgba(4,47,46,255)",
+          "count": 49
+        },
+        {
+          "color": "rgba(255,255,248,255)",
+          "count": 30
+        },
+        {
+          "color": "rgba(11,66,117,255)",
+          "count": 28
+        },
+        {
+          "color": "rgba(255,255,241,255)",
+          "count": 27
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/company-theme/avatar--company--compact--default.png",
+      "project": "company-theme",
+      "status": "changed",
+      "reason": "Historical intermediate refresh: unconditional company DividerProbe changed page height; superseded by 8cceb18",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": false,
+      "width": 1280,
+      "height": 41,
+      "sizeBefore": [
+        1280,
+        41
+      ],
+      "sizeAfter": [
+        1280,
+        41
+      ],
+      "changed": 2423,
+      "total": 52480,
+      "ratio": 0.046169969512195125,
+      "bbox": [
+        0,
+        0,
+        72,
+        40
+      ],
+      "colors": [
+        {
+          "color": "rgba(255,255,255,255)",
+          "count": 2074
+        },
+        {
+          "color": "rgba(4,47,46,255)",
+          "count": 29
+        },
+        {
+          "color": "rgba(252,255,254,255)",
+          "count": 20
+        },
+        {
+          "color": "rgba(254,255,255,255)",
+          "count": 18
+        },
+        {
+          "color": "rgba(105,73,46,255)",
+          "count": 18
+        },
+        {
+          "color": "rgba(4,47,52,255)",
+          "count": 18
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/company-theme/badge--company--compact--default.png",
+      "project": "company-theme",
+      "status": "changed",
+      "reason": "Historical intermediate refresh: unconditional company DividerProbe changed page height; superseded by 8cceb18",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": true,
+      "width": 1280,
+      "height": 23,
+      "sizeBefore": [
+        1280,
+        23
+      ],
+      "sizeAfter": [
+        1280,
+        23
+      ],
+      "changed": 6338,
+      "total": 29440,
+      "ratio": 0.21528532608695652,
+      "bbox": [
+        0,
+        1,
+        328,
+        22
+      ],
+      "colors": [
+        {
+          "color": "rgba(15,118,110,255)",
+          "count": 1043
+        },
+        {
+          "color": "rgba(207,234,221,255)",
+          "count": 872
+        },
+        {
+          "color": "rgba(228,230,213,255)",
+          "count": 834
+        },
+        {
+          "color": "rgba(232,219,216,255)",
+          "count": 781
+        },
+        {
+          "color": "rgba(204,251,241,255)",
+          "count": 771
+        },
+        {
+          "color": "rgba(161,98,7,255)",
+          "count": 84
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/company-theme/breadcrumb--company--compact--default.png",
+      "project": "company-theme",
+      "status": "changed",
+      "reason": "Historical intermediate refresh: unconditional company DividerProbe changed page height; superseded by 8cceb18",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": false,
+      "width": 1280,
+      "height": 31,
+      "sizeBefore": [
+        1280,
+        31
+      ],
+      "sizeAfter": [
+        1280,
+        31
+      ],
+      "changed": 904,
+      "total": 39680,
+      "ratio": 0.022782258064516128,
+      "bbox": [
+        8,
+        9,
+        152,
+        11
+      ],
+      "colors": [
+        {
+          "color": "rgba(107,201,237,255)",
+          "count": 25
+        },
+        {
+          "color": "rgba(240,243,214,255)",
+          "count": 24
+        },
+        {
+          "color": "rgba(114,213,239,255)",
+          "count": 21
+        },
+        {
+          "color": "rgba(240,240,199,255)",
+          "count": 20
+        },
+        {
+          "color": "rgba(17,94,89,255)",
+          "count": 20
+        },
+        {
+          "color": "rgba(107,85,84,255)",
+          "count": 19
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/company-theme/calendar--company--compact--default.png",
+      "project": "company-theme",
+      "status": "changed",
+      "reason": "Historical intermediate refresh: unconditional company DividerProbe changed page height; superseded by 8cceb18",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": true,
+      "width": 1280,
+      "height": 232,
+      "sizeBefore": [
+        1280,
+        232
+      ],
+      "sizeAfter": [
+        1280,
+        232
+      ],
+      "changed": 64794,
+      "total": 296960,
+      "ratio": 0.21819100215517243,
+      "bbox": [
+        0,
+        0,
+        280,
+        232
+      ],
+      "colors": [
+        {
+          "color": "rgba(255,255,255,255)",
+          "count": 53940
+        },
+        {
+          "color": "rgba(15,118,110,255)",
+          "count": 1791
+        },
+        {
+          "color": "rgba(239,252,249,255)",
+          "count": 1163
+        },
+        {
+          "color": "rgba(238,251,248,255)",
+          "count": 746
+        },
+        {
+          "color": "rgba(236,249,246,255)",
+          "count": 630
+        },
+        {
+          "color": "rgba(237,250,247,255)",
+          "count": 496
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/company-theme/card--company--compact--default.png",
+      "project": "company-theme",
+      "status": "changed",
+      "reason": "Historical intermediate refresh: unconditional company DividerProbe changed page height; superseded by 8cceb18",
+      "sizeChanged": false,
+      "wholesale": true,
+      "anomaly": false,
+      "width": 1280,
+      "height": 156,
+      "sizeBefore": [
+        1280,
+        156
+      ],
+      "sizeAfter": [
+        1280,
+        156
+      ],
+      "changed": 198360,
+      "total": 199680,
+      "ratio": 0.9933894230769231,
+      "bbox": [
+        0,
+        0,
+        1280,
+        155
+      ],
+      "colors": [
+        {
+          "color": "rgba(255,255,255,255)",
+          "count": 189927
+        },
+        {
+          "color": "rgba(15,118,110,255)",
+          "count": 5490
+        },
+        {
+          "color": "rgba(4,47,46,255)",
+          "count": 275
+        },
+        {
+          "color": "rgba(247,255,255,255)",
+          "count": 85
+        },
+        {
+          "color": "rgba(255,255,248,255)",
+          "count": 76
+        },
+        {
+          "color": "rgba(255,248,222,255)",
+          "count": 55
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/company-theme/collapsible--company--compact--closed.png",
+      "project": "company-theme",
+      "status": "changed",
+      "reason": "Historical intermediate refresh: unconditional company DividerProbe changed page height; superseded by 8cceb18",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": false,
+      "width": 1280,
+      "height": 25,
+      "sizeBefore": [
+        1280,
+        25
+      ],
+      "sizeAfter": [
+        1280,
+        25
+      ],
+      "changed": 602,
+      "total": 32000,
+      "ratio": 0.0188125,
+      "bbox": [
+        7,
+        6,
+        95,
+        12
+      ],
+      "colors": [
+        {
+          "color": "rgba(4,47,46,255)",
+          "count": 31
+        },
+        {
+          "color": "rgba(210,246,250,255)",
+          "count": 27
+        },
+        {
+          "color": "rgba(18,98,167,255)",
+          "count": 26
+        },
+        {
+          "color": "rgba(232,253,250,255)",
+          "count": 15
+        },
+        {
+          "color": "rgba(240,246,218,255)",
+          "count": 13
+        },
+        {
+          "color": "rgba(240,253,237,255)",
+          "count": 12
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/company-theme/collapsible--company--compact--open.png",
+      "project": "company-theme",
+      "status": "changed",
+      "reason": "Historical intermediate refresh: unconditional company DividerProbe changed page height; superseded by 8cceb18",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": false,
+      "width": 1280,
+      "height": 47,
+      "sizeBefore": [
+        1280,
+        47
+      ],
+      "sizeAfter": [
+        1280,
+        47
+      ],
+      "changed": 1315,
+      "total": 60160,
+      "ratio": 0.02185837765957447,
+      "bbox": [
+        7,
+        6,
+        114,
+        36
+      ],
+      "colors": [
+        {
+          "color": "rgba(4,47,46,255)",
+          "count": 60
+        },
+        {
+          "color": "rgba(225,253,250,255)",
+          "count": 41
+        },
+        {
+          "color": "rgba(210,246,250,255)",
+          "count": 32
+        },
+        {
+          "color": "rgba(240,253,237,255)",
+          "count": 27
+        },
+        {
+          "color": "rgba(18,98,167,255)",
+          "count": 26
+        },
+        {
+          "color": "rgba(232,253,250,255)",
+          "count": 26
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/company-theme/context-menu--company--compact--closed.png",
+      "project": "company-theme",
+      "status": "changed",
+      "reason": "Historical intermediate refresh: unconditional company DividerProbe changed page height; superseded by 8cceb18",
+      "sizeChanged": false,
+      "wholesale": true,
+      "anomaly": false,
+      "width": 1280,
+      "height": 75,
+      "sizeBefore": [
+        1280,
+        75
+      ],
+      "sizeAfter": [
+        1280,
+        75
+      ],
+      "changed": 94716,
+      "total": 96000,
+      "ratio": 0.986625,
+      "bbox": [
+        0,
+        0,
+        1280,
+        74
+      ],
+      "colors": [
+        {
+          "color": "rgba(204,251,241,255)",
+          "count": 91891
+        },
+        {
+          "color": "rgba(15,118,110,255)",
+          "count": 1339
+        },
+        {
+          "color": "rgba(158,219,209,255)",
+          "count": 204
+        },
+        {
+          "color": "rgba(61,150,142,255)",
+          "count": 204
+        },
+        {
+          "color": "rgba(198,251,241,255)",
+          "count": 63
+        },
+        {
+          "color": "rgba(204,246,212,255)",
+          "count": 56
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/company-theme/date-picker--company--compact--default.png",
+      "project": "company-theme",
+      "status": "changed",
+      "reason": "Historical intermediate refresh: unconditional company DividerProbe changed page height; superseded by 8cceb18",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": true,
+      "width": 1280,
+      "height": 31,
+      "sizeBefore": [
+        1280,
+        31
+      ],
+      "sizeAfter": [
+        1280,
+        31
+      ],
+      "changed": 9536,
+      "total": 39680,
+      "ratio": 0.2403225806451613,
+      "bbox": [
+        0,
+        0,
+        318,
+        30
+      ],
+      "colors": [
+        {
+          "color": "rgba(255,255,255,255)",
+          "count": 7115
+        },
+        {
+          "color": "rgba(15,118,110,255)",
+          "count": 720
+        },
+        {
+          "color": "rgba(4,47,46,255)",
+          "count": 69
+        },
+        {
+          "color": "rgba(255,255,241,255)",
+          "count": 59
+        },
+        {
+          "color": "rgba(192,131,72,255)",
+          "count": 50
+        },
+        {
+          "color": "rgba(255,255,248,255)",
+          "count": 45
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/company-theme/description-list--company--compact--default.png",
+      "project": "company-theme",
+      "status": "changed",
+      "reason": "Historical intermediate refresh: unconditional company DividerProbe changed page height; superseded by 8cceb18",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": false,
+      "width": 1280,
+      "height": 35,
+      "sizeBefore": [
+        1280,
+        35
+      ],
+      "sizeAfter": [
+        1280,
+        35
+      ],
+      "changed": 969,
+      "total": 44800,
+      "ratio": 0.021629464285714287,
+      "bbox": [
+        0,
+        1,
+        98,
+        32
+      ],
+      "colors": [
+        {
+          "color": "rgba(114,213,239,255)",
+          "count": 30
+        },
+        {
+          "color": "rgba(233,253,250,255)",
+          "count": 28
+        },
+        {
+          "color": "rgba(240,238,204,255)",
+          "count": 23
+        },
+        {
+          "color": "rgba(240,246,224,255)",
+          "count": 23
+        },
+        {
+          "color": "rgba(4,47,46,255)",
+          "count": 21
+        },
+        {
+          "color": "rgba(114,123,119,255)",
+          "count": 18
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/company-theme/drawer--company--compact--closed.png",
+      "project": "company-theme",
+      "status": "changed",
+      "reason": "Historical intermediate refresh: unconditional company DividerProbe changed page height; superseded by 8cceb18",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": false,
+      "width": 1280,
+      "height": 29,
+      "sizeBefore": [
+        1280,
+        29
+      ],
+      "sizeAfter": [
+        1280,
+        29
+      ],
+      "changed": 3328,
+      "total": 37120,
+      "ratio": 0.0896551724137931,
+      "bbox": [
+        0,
+        0,
+        119,
+        28
+      ],
+      "colors": [
+        {
+          "color": "rgba(255,255,255,255)",
+          "count": 2353
+        },
+        {
+          "color": "rgba(15,118,110,255)",
+          "count": 262
+        },
+        {
+          "color": "rgba(255,255,241,255)",
+          "count": 40
+        },
+        {
+          "color": "rgba(4,47,46,255)",
+          "count": 33
+        },
+        {
+          "color": "rgba(192,131,72,255)",
+          "count": 31
+        },
+        {
+          "color": "rgba(184,235,255,255)",
+          "count": 26
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/company-theme/dropdown-menu--company--compact--closed.png",
+      "project": "company-theme",
+      "status": "changed",
+      "reason": "Historical intermediate refresh: unconditional company DividerProbe changed page height; superseded by 8cceb18",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": false,
+      "width": 1280,
+      "height": 29,
+      "sizeBefore": [
+        1280,
+        29
+      ],
+      "sizeAfter": [
+        1280,
+        29
+      ],
+      "changed": 2348,
+      "total": 37120,
+      "ratio": 0.06325431034482759,
+      "bbox": [
+        0,
+        0,
+        84,
+        28
+      ],
+      "colors": [
+        {
+          "color": "rgba(255,255,255,255)",
+          "count": 1684
+        },
+        {
+          "color": "rgba(15,118,110,255)",
+          "count": 192
+        },
+        {
+          "color": "rgba(4,47,46,255)",
+          "count": 20
+        },
+        {
+          "color": "rgba(11,66,117,255)",
+          "count": 18
+        },
+        {
+          "color": "rgba(255,255,241,255)",
+          "count": 18
+        },
+        {
+          "color": "rgba(255,255,248,255)",
+          "count": 15
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/company-theme/dropdown-menu--company--compact--open.png",
+      "project": "company-theme",
+      "status": "changed",
+      "reason": "Historical intermediate refresh: unconditional company DividerProbe changed page height; superseded by 8cceb18",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": false,
+      "width": 170,
+      "height": 184,
+      "sizeBefore": [
+        170,
+        184
+      ],
+      "sizeAfter": [
+        170,
+        184
+      ],
+      "changed": 120,
+      "total": 31280,
+      "ratio": 0.0038363171355498722,
+      "bbox": [
+        0,
+        0,
+        170,
+        184
+      ],
+      "colors": [
+        {
+          "color": "rgba(18,21,22,255)",
+          "count": 32
+        },
+        {
+          "color": "rgba(14,116,108,255)",
+          "count": 14
+        },
+        {
+          "color": "rgba(19,22,22,255)",
+          "count": 10
+        },
+        {
+          "color": "rgba(19,22,23,255)",
+          "count": 4
+        },
+        {
+          "color": "rgba(18,22,23,255)",
+          "count": 4
+        },
+        {
+          "color": "rgba(37,92,88,255)",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/company-theme/empty-state--company--compact--default.png",
+      "project": "company-theme",
+      "status": "changed",
+      "reason": "Historical intermediate refresh: unconditional company DividerProbe changed page height; superseded by 8cceb18",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": false,
+      "width": 1280,
+      "height": 144,
+      "sizeBefore": [
+        1280,
+        144
+      ],
+      "sizeAfter": [
+        1280,
+        144
+      ],
+      "changed": 3593,
+      "total": 184320,
+      "ratio": 0.019493272569444445,
+      "bbox": [
+        564,
+        35,
+        152,
+        77
+      ],
+      "colors": [
+        {
+          "color": "rgba(255,255,255,255)",
+          "count": 1218
+        },
+        {
+          "color": "rgba(4,47,46,255)",
+          "count": 189
+        },
+        {
+          "color": "rgba(15,118,110,255)",
+          "count": 174
+        },
+        {
+          "color": "rgba(240,238,204,255)",
+          "count": 41
+        },
+        {
+          "color": "rgba(144,92,52,255)",
+          "count": 39
+        },
+        {
+          "color": "rgba(114,213,239,255)",
+          "count": 38
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/company-theme/kbd--company--compact--default.png",
+      "project": "company-theme",
+      "status": "changed",
+      "reason": "Historical intermediate refresh: unconditional company DividerProbe changed page height; superseded by 8cceb18",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": false,
+      "width": 1280,
+      "height": 20,
+      "sizeBefore": [
+        1280,
+        20
+      ],
+      "sizeAfter": [
+        1280,
+        20
+      ],
+      "changed": 1150,
+      "total": 25600,
+      "ratio": 0.044921875,
+      "bbox": [
+        0,
+        3,
+        89,
+        17
+      ],
+      "colors": [
+        {
+          "color": "rgba(255,255,255,255)",
+          "count": 691
+        },
+        {
+          "color": "rgba(15,118,110,255)",
+          "count": 136
+        },
+        {
+          "color": "rgba(215,232,231,255)",
+          "count": 16
+        },
+        {
+          "color": "rgba(4,47,46,255)",
+          "count": 15
+        },
+        {
+          "color": "rgba(217,239,235,255)",
+          "count": 14
+        },
+        {
+          "color": "rgba(215,248,255,255)",
+          "count": 9
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/company-theme/locale--company--compact--default.png",
+      "project": "company-theme",
+      "status": "changed",
+      "reason": "Historical intermediate refresh: unconditional company DividerProbe changed page height; superseded by 8cceb18",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": true,
+      "width": 1280,
+      "height": 25,
+      "sizeBefore": [
+        1280,
+        25
+      ],
+      "sizeAfter": [
+        1280,
+        25
+      ],
+      "changed": 5224,
+      "total": 32000,
+      "ratio": 0.16325,
+      "bbox": [
+        0,
+        0,
+        218,
+        24
+      ],
+      "colors": [
+        {
+          "color": "rgba(255,255,255,255)",
+          "count": 3501
+        },
+        {
+          "color": "rgba(15,118,110,255)",
+          "count": 468
+        },
+        {
+          "color": "rgba(255,255,248,255)",
+          "count": 84
+        },
+        {
+          "color": "rgba(4,47,46,255)",
+          "count": 72
+        },
+        {
+          "color": "rgba(215,164,91,255)",
+          "count": 50
+        },
+        {
+          "color": "rgba(11,47,78,255)",
+          "count": 41
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/company-theme/pagination--company--compact--default.png",
+      "project": "company-theme",
+      "status": "changed",
+      "reason": "Historical intermediate refresh: unconditional company DividerProbe changed page height; superseded by 8cceb18",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": false,
+      "width": 1280,
+      "height": 60,
+      "sizeBefore": [
+        1280,
+        60
+      ],
+      "sizeAfter": [
+        1280,
+        60
+      ],
+      "changed": 4548,
+      "total": 76800,
+      "ratio": 0.05921875,
+      "bbox": [
+        8,
+        8,
+        266,
+        39
+      ],
+      "colors": [
+        {
+          "color": "rgba(255,255,255,255)",
+          "count": 2852
+        },
+        {
+          "color": "rgba(15,118,110,255)",
+          "count": 958
+        },
+        {
+          "color": "rgba(217,239,235,255)",
+          "count": 56
+        },
+        {
+          "color": "rgba(215,232,231,255)",
+          "count": 48
+        },
+        {
+          "color": "rgba(129,186,181,255)",
+          "count": 24
+        },
+        {
+          "color": "rgba(52,140,133,255)",
+          "count": 24
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/company-theme/panel--company--compact--default.png",
+      "project": "company-theme",
+      "status": "changed",
+      "reason": "Historical intermediate refresh: unconditional company DividerProbe changed page height; superseded by 8cceb18",
+      "sizeChanged": false,
+      "wholesale": true,
+      "anomaly": false,
+      "width": 1280,
+      "height": 79,
+      "sizeBefore": [
+        1280,
+        79
+      ],
+      "sizeAfter": [
+        1280,
+        79
+      ],
+      "changed": 99800,
+      "total": 101120,
+      "ratio": 0.9869462025316456,
+      "bbox": [
+        0,
+        0,
+        1280,
+        78
+      ],
+      "colors": [
+        {
+          "color": "rgba(255,255,255,255)",
+          "count": 94168
+        },
+        {
+          "color": "rgba(15,118,110,255)",
+          "count": 3930
+        },
+        {
+          "color": "rgba(255,255,241,255)",
+          "count": 78
+        },
+        {
+          "color": "rgba(255,255,248,255)",
+          "count": 72
+        },
+        {
+          "color": "rgba(4,47,46,255)",
+          "count": 57
+        },
+        {
+          "color": "rgba(11,66,117,255)",
+          "count": 57
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/company-theme/progress--company--compact--default.png",
+      "project": "company-theme",
+      "status": "changed",
+      "reason": "Historical intermediate refresh: unconditional company DividerProbe changed page height; superseded by 8cceb18",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": true,
+      "width": 1280,
+      "height": 20,
+      "sizeBefore": [
+        1280,
+        20
+      ],
+      "sizeAfter": [
+        1280,
+        20
+      ],
+      "changed": 10236,
+      "total": 25600,
+      "ratio": 0.39984375,
+      "bbox": [
+        0,
+        10,
+        1280,
+        8
+      ],
+      "colors": [
+        {
+          "color": "rgba(204,251,241,255)",
+          "count": 4088
+        },
+        {
+          "color": "rgba(15,117,109,255)",
+          "count": 623
+        },
+        {
+          "color": "rgba(14,111,104,255)",
+          "count": 502
+        },
+        {
+          "color": "rgba(14,110,103,255)",
+          "count": 459
+        },
+        {
+          "color": "rgba(15,116,108,255)",
+          "count": 436
+        },
+        {
+          "color": "rgba(14,112,105,255)",
+          "count": 403
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/company-theme/resizable--company--compact--default.png",
+      "project": "company-theme",
+      "status": "changed",
+      "reason": "Historical intermediate refresh: unconditional company DividerProbe changed page height; superseded by 8cceb18",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": true,
+      "width": 1280,
+      "height": 257,
+      "sizeBefore": [
+        1280,
+        257
+      ],
+      "sizeAfter": [
+        1280,
+        257
+      ],
+      "changed": 58275,
+      "total": 328960,
+      "ratio": 0.17714919747081712,
+      "bbox": [
+        0,
+        8,
+        1280,
+        249
+      ],
+      "colors": [
+        {
+          "color": "rgba(255,255,255,255)",
+          "count": 54705
+        },
+        {
+          "color": "rgba(15,118,110,255)",
+          "count": 2818
+        },
+        {
+          "color": "rgba(255,255,248,255)",
+          "count": 39
+        },
+        {
+          "color": "rgba(4,47,46,255)",
+          "count": 36
+        },
+        {
+          "color": "rgba(255,255,241,255)",
+          "count": 28
+        },
+        {
+          "color": "rgba(184,235,255,255)",
+          "count": 27
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/company-theme/separator--company--compact--default.png",
+      "project": "company-theme",
+      "status": "changed",
+      "reason": "Historical intermediate refresh: unconditional company DividerProbe changed page height; superseded by 8cceb18",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": false,
+      "width": 1280,
+      "height": 50,
+      "sizeBefore": [
+        1280,
+        50
+      ],
+      "sizeAfter": [
+        1280,
+        50
+      ],
+      "changed": 1902,
+      "total": 64000,
+      "ratio": 0.02971875,
+      "bbox": [
+        0,
+        0,
+        1280,
+        49
+      ],
+      "colors": [
+        {
+          "color": "rgba(15,118,110,255)",
+          "count": 1320
+        },
+        {
+          "color": "rgba(240,253,243,255)",
+          "count": 39
+        },
+        {
+          "color": "rgba(4,47,46,255)",
+          "count": 36
+        },
+        {
+          "color": "rgba(240,253,237,255)",
+          "count": 28
+        },
+        {
+          "color": "rgba(173,233,250,255)",
+          "count": 27
+        },
+        {
+          "color": "rgba(11,66,116,255)",
+          "count": 25
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/company-theme/spinner--company--compact--default.png",
+      "project": "company-theme",
+      "status": "changed",
+      "reason": "Historical intermediate refresh: unconditional company DividerProbe changed page height; superseded by 8cceb18",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": false,
+      "width": 1280,
+      "height": 25,
+      "sizeBefore": [
+        1280,
+        25
+      ],
+      "sizeAfter": [
+        1280,
+        25
+      ],
+      "changed": 166,
+      "total": 32000,
+      "ratio": 0.0051875,
+      "bbox": [
+        0,
+        0,
+        20,
+        20
+      ],
+      "colors": [
+        {
+          "color": "rgba(190,217,214,255)",
+          "count": 33
+        },
+        {
+          "color": "rgba(17,94,89,255)",
+          "count": 10
+        },
+        {
+          "color": "rgba(220,239,236,255)",
+          "count": 9
+        },
+        {
+          "color": "rgba(217,236,233,255)",
+          "count": 6
+        },
+        {
+          "color": "rgba(233,248,245,255)",
+          "count": 4
+        },
+        {
+          "color": "rgba(202,225,222,255)",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/company-theme/table--company--compact--default.png",
+      "project": "company-theme",
+      "status": "changed",
+      "reason": "Historical intermediate refresh: unconditional company DividerProbe changed page height; superseded by 8cceb18",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": true,
+      "width": 1280,
+      "height": 120,
+      "sizeBefore": [
+        1280,
+        120
+      ],
+      "sizeAfter": [
+        1280,
+        120
+      ],
+      "changed": 36281,
+      "total": 153600,
+      "ratio": 0.23620442708333333,
+      "bbox": [
+        0,
+        0,
+        1280,
+        113
+      ],
+      "colors": [
+        {
+          "color": "rgba(255,255,255,255)",
+          "count": 29917
+        },
+        {
+          "color": "rgba(15,118,110,255)",
+          "count": 3840
+        },
+        {
+          "color": "rgba(17,94,89,255)",
+          "count": 158
+        },
+        {
+          "color": "rgba(4,47,46,255)",
+          "count": 59
+        },
+        {
+          "color": "rgba(240,246,224,255)",
+          "count": 50
+        },
+        {
+          "color": "rgba(232,253,250,255)",
+          "count": 37
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/company-theme/tabs--company--compact--active.png",
+      "project": "company-theme",
+      "status": "changed",
+      "reason": "Historical intermediate refresh: unconditional company DividerProbe changed page height; superseded by 8cceb18",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": true,
+      "width": 1280,
+      "height": 67,
+      "sizeBefore": [
+        1280,
+        67
+      ],
+      "sizeAfter": [
+        1280,
+        67
+      ],
+      "changed": 50744,
+      "total": 85760,
+      "ratio": 0.5916977611940298,
+      "bbox": [
+        0,
+        0,
+        1280,
+        66
+      ],
+      "colors": [
+        {
+          "color": "rgba(204,251,241,255)",
+          "count": 37004
+        },
+        {
+          "color": "rgba(255,255,255,255)",
+          "count": 8242
+        },
+        {
+          "color": "rgba(15,118,110,255)",
+          "count": 3080
+        },
+        {
+          "color": "rgba(201,248,238,255)",
+          "count": 230
+        },
+        {
+          "color": "rgba(190,234,224,255)",
+          "count": 125
+        },
+        {
+          "color": "rgba(166,204,196,255)",
+          "count": 91
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/company-theme/tabs--company--compact--open.png",
+      "project": "company-theme",
+      "status": "changed",
+      "reason": "Historical intermediate refresh: unconditional company DividerProbe changed page height; superseded by 8cceb18",
+      "sizeChanged": false,
+      "wholesale": true,
+      "anomaly": false,
+      "width": 1280,
+      "height": 35,
+      "sizeBefore": [
+        1280,
+        35
+      ],
+      "sizeAfter": [
+        1280,
+        35
+      ],
+      "changed": 43516,
+      "total": 44800,
+      "ratio": 0.9713392857142857,
+      "bbox": [
+        0,
+        0,
+        1280,
+        34
+      ],
+      "colors": [
+        {
+          "color": "rgba(204,251,241,255)",
+          "count": 39344
+        },
+        {
+          "color": "rgba(15,118,110,255)",
+          "count": 2596
+        },
+        {
+          "color": "rgba(204,251,236,255)",
+          "count": 83
+        },
+        {
+          "color": "rgba(17,94,89,255)",
+          "count": 64
+        },
+        {
+          "color": "rgba(22,108,136,255)",
+          "count": 61
+        },
+        {
+          "color": "rgba(168,167,112,255)",
+          "count": 58
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/company-theme/toast--company--compact--default.png",
+      "project": "company-theme",
+      "status": "changed",
+      "reason": "Historical intermediate refresh: unconditional company DividerProbe changed page height; superseded by 8cceb18",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": false,
+      "width": 1280,
+      "height": 61,
+      "sizeBefore": [
+        1280,
+        61
+      ],
+      "sizeAfter": [
+        1280,
+        61
+      ],
+      "changed": 3584,
+      "total": 78080,
+      "ratio": 0.04590163934426229,
+      "bbox": [
+        0,
+        3,
+        147,
+        57
+      ],
+      "colors": [
+        {
+          "color": "rgba(239,239,239,255)",
+          "count": 1715
+        },
+        {
+          "color": "rgba(118,118,118,255)",
+          "count": 234
+        },
+        {
+          "color": "rgba(4,47,46,255)",
+          "count": 42
+        },
+        {
+          "color": "rgba(239,239,231,255)",
+          "count": 30
+        },
+        {
+          "color": "rgba(18,104,173,255)",
+          "count": 29
+        },
+        {
+          "color": "rgba(210,253,250,255)",
+          "count": 29
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/company-theme/toolbar--company--compact--default.png",
+      "project": "company-theme",
+      "status": "changed",
+      "reason": "Historical intermediate refresh: unconditional company DividerProbe changed page height; superseded by 8cceb18",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": true,
+      "width": 1280,
+      "height": 59,
+      "sizeBefore": [
+        1280,
+        59
+      ],
+      "sizeAfter": [
+        1280,
+        59
+      ],
+      "changed": 51630,
+      "total": 75520,
+      "ratio": 0.6836599576271186,
+      "bbox": [
+        8,
+        8,
+        1264,
+        42
+      ],
+      "colors": [
+        {
+          "color": "rgba(255,255,255,255)",
+          "count": 47036
+        },
+        {
+          "color": "rgba(15,118,110,255)",
+          "count": 2580
+        },
+        {
+          "color": "rgba(148,196,192,255)",
+          "count": 188
+        },
+        {
+          "color": "rgba(255,255,248,255)",
+          "count": 97
+        },
+        {
+          "color": "rgba(87,141,138,255)",
+          "count": 57
+        },
+        {
+          "color": "rgba(11,66,117,255)",
+          "count": 55
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/company-theme/tooltip--company--compact--closed.png",
+      "project": "company-theme",
+      "status": "changed",
+      "reason": "Historical intermediate refresh: unconditional company DividerProbe changed page height; superseded by 8cceb18",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": false,
+      "width": 1280,
+      "height": 29,
+      "sizeBefore": [
+        1280,
+        29
+      ],
+      "sizeAfter": [
+        1280,
+        29
+      ],
+      "changed": 3944,
+      "total": 37120,
+      "ratio": 0.10625,
+      "bbox": [
+        0,
+        0,
+        141,
+        28
+      ],
+      "colors": [
+        {
+          "color": "rgba(255,255,255,255)",
+          "count": 2811
+        },
+        {
+          "color": "rgba(15,118,110,255)",
+          "count": 306
+        },
+        {
+          "color": "rgba(255,255,241,255)",
+          "count": 45
+        },
+        {
+          "color": "rgba(192,131,72,255)",
+          "count": 42
+        },
+        {
+          "color": "rgba(255,255,248,255)",
+          "count": 32
+        },
+        {
+          "color": "rgba(11,73,124,255)",
+          "count": 31
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/company-theme/tooltip--company--compact--open.png",
+      "project": "company-theme",
+      "status": "changed",
+      "reason": "Historical intermediate refresh: unconditional company DividerProbe changed page height; superseded by 8cceb18",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": false,
+      "width": 146,
+      "height": 33,
+      "sizeBefore": [
+        146,
+        33
+      ],
+      "sizeAfter": [
+        146,
+        33
+      ],
+      "changed": 170,
+      "total": 4818,
+      "ratio": 0.0352843503528435,
+      "bbox": [
+        0,
+        0,
+        146,
+        33
+      ],
+      "colors": [
+        {
+          "color": "rgba(18,23,24,255)",
+          "count": 102
+        },
+        {
+          "color": "rgba(18,22,23,255)",
+          "count": 22
+        },
+        {
+          "color": "rgba(18,21,22,255)",
+          "count": 6
+        },
+        {
+          "color": "rgba(18,25,26,255)",
+          "count": 4
+        },
+        {
+          "color": "rgba(17,69,67,255)",
+          "count": 4
+        },
+        {
+          "color": "rgba(18,27,27,255)",
+          "count": 4
+        }
+      ]
+    }
+  ]
+}

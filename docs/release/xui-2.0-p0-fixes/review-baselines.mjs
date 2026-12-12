@@ -92,7 +92,7 @@ for (const file of original) {
   const before = added.has(file) ? null : show(from, file)
   const after = worktree ? show('worktree', file) : show(to, file)
   if (before === null || after === null) {
-    files.push({ file, project: file.split('/')[2] ?? 'unknown', status: before === null ? 'added' : 'deleted', reason })
+    files.push({ file, project: file.split('/')[3] ?? 'unknown', status: before === null ? 'added' : 'deleted', reason })
     continue
   }
   const stats = await page.evaluate(
@@ -153,16 +153,18 @@ for (const file of original) {
     { before: before.toString('base64'), after: after.toString('base64') },
   )
   const sizeChanged = stats.sizeBefore.join('x') !== stats.sizeAfter.join('x')
-  const anomaly =
-    sizeChanged ||
-    stats.ratio > 0.5 ||
-    (stats.bbox !== null && stats.bbox[2] * stats.bbox[3] >= stats.total * 0.9)
+  // A wholesale change is expected when a theme palette changes. An anomaly is
+  // a size change or a large localized change inside an otherwise unchanged
+  // surface, which needs a per-file explanation.
+  const wholesale = stats.ratio >= 0.9
+  const anomaly = sizeChanged || (!wholesale && stats.changed >= 5000)
   files.push({
     file,
-    project: file.split('/')[2] ?? 'unknown',
+    project: file.split('/')[3] ?? 'unknown',
     status: 'changed',
     reason,
     sizeChanged,
+    wholesale,
     anomaly,
     ...stats,
   })
@@ -171,10 +173,11 @@ await browser.close()
 
 const groups = {}
 for (const entry of files) {
-  groups[entry.project] ??= { count: 0, changedPixels: 0, sizeChanges: 0, anomalies: 0 }
+  groups[entry.project] ??= { count: 0, changedPixels: 0, sizeChanges: 0, wholesale: 0, anomalies: 0 }
   groups[entry.project].count += 1
   groups[entry.project].changedPixels += entry.changed ?? 0
   groups[entry.project].sizeChanges += entry.sizeChanged ? 1 : 0
+  groups[entry.project].wholesale += entry.wholesale ? 1 : 0
   groups[entry.project].anomalies += entry.anomaly ? 1 : 0
 }
 const report = {
@@ -192,8 +195,8 @@ writeFileSync(`${out}.json`, JSON.stringify(report, null, 2) + '\n')
 
 const rows = files.map((entry) =>
   entry.status === 'changed'
-    ? `| \`${entry.file}\` | ${entry.project} | ${entry.changed} | ${(entry.ratio * 100).toFixed(2)}% | ${entry.sizeBefore.join('×')} → ${entry.sizeAfter.join('×')} | ${entry.bbox?.join(',') ?? '—'} | ${entry.colors?.map((color) => color.color).join('<br>') ?? '—'} | ${entry.anomaly ? '**yes**' : 'no'} | ${entry.reason} |`
-    : `| \`${entry.file}\` | ${entry.project} | ${entry.status} | — | — | — | — | — | ${entry.reason} |`,
+    ? `| \`${entry.file}\` | ${entry.project} | ${entry.changed} | ${(entry.ratio * 100).toFixed(2)}% | ${entry.sizeBefore.join('×')} → ${entry.sizeAfter.join('×')} | ${entry.bbox?.join(',') ?? '—'} | ${entry.colors?.map((color) => color.color).join('<br>') ?? '—'} | ${entry.wholesale ? 'wholesale' : 'localized'} | ${entry.anomaly ? '**yes**' : 'no'} | ${entry.reason} |`
+    : `| \`${entry.file}\` | ${entry.project} | ${entry.status} | — | — | — | — | — | — | ${entry.reason} |`,
 )
 const markdown = [
   `# Visual baseline review: \`${from}..${to}\``,
@@ -205,17 +208,17 @@ const markdown = [
   '',
   '## Groups',
   '',
-  '| Project | Files | Changed pixels | Size changes | Anomalies |',
-  '| --- | --- | --- | --- | --- |',
+  '| Project | Files | Changed pixels | Size changes | Wholesale | Anomalies |',
+  '| --- | --- | --- | --- | --- | --- |',
   ...Object.entries(groups).map(
     ([project, value]) =>
-      `| ${project} | ${value.count} | ${value.changedPixels} | ${value.sizeChanges} | ${value.anomalies} |`,
+      `| ${project} | ${value.count} | ${value.changedPixels} | ${value.sizeChanges} | ${value.wholesale} | ${value.anomalies} |`,
   ),
   '',
   '## Files',
   '',
-  '| File | Project | Changed px | Ratio | Size before → after | BBox x,y,w,h | Top diff colors (after) | Anomaly | Reason |',
-  '| --- | --- | --- | --- | --- | --- | --- | --- | --- |',
+  '| File | Project | Changed px | Ratio | Size before → after | BBox x,y,w,h | Top diff colors (after) | Scope | Anomaly | Reason |',
+  '| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |',
   ...rows,
   '',
 ].join('\n')
