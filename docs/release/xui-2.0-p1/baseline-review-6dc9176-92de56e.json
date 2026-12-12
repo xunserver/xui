@@ -1,0 +1,2146 @@
+{
+  "from": "6dc9176",
+  "fromSha": "6dc91762f2f0da49fa1593824bad244e6c8302b5",
+  "to": "92de56e",
+  "toSha": "92de56e49ffd619d113059d040c3df97755446f4",
+  "reason": "P1 #78 control recipe for the 18 basic action/form components",
+  "command": "node docs/release/xui-2.0-p0-fixes/review-baselines.mjs --from 6dc9176 --to 92de56e --out docs/release/xui-2.0-p1/baseline-review-6dc9176-92de56e --reason \"P1 #78 control recipe for the 18 basic action/form components\"",
+  "count": 39,
+  "groups": {
+    "company-theme": {
+      "count": 2,
+      "changedPixels": 5014,
+      "sizeChanges": 0,
+      "wholesale": 0,
+      "anomalies": 0
+    },
+    "next-rsc": {
+      "count": 2,
+      "changedPixels": 5047,
+      "sizeChanges": 0,
+      "wholesale": 0,
+      "anomalies": 0
+    },
+    "no-tailwind": {
+      "count": 2,
+      "changedPixels": 5047,
+      "sizeChanges": 0,
+      "wholesale": 0,
+      "anomalies": 0
+    },
+    "visual-theme": {
+      "count": 28,
+      "changedPixels": 133587,
+      "sizeChanges": 0,
+      "wholesale": 1,
+      "anomalies": 6
+    },
+    "vite-react": {
+      "count": 5,
+      "changedPixels": 5414,
+      "sizeChanges": 0,
+      "wholesale": 0,
+      "anomalies": 0
+    }
+  },
+  "files": [
+    {
+      "file": "tests/visual/__screenshots__/company-theme/date-picker--company--compact--default.png",
+      "project": "company-theme",
+      "status": "changed",
+      "reason": "P1 #78 control recipe for the 18 basic action/form components",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": false,
+      "width": 1280,
+      "height": 31,
+      "sizeBefore": [
+        1280,
+        31
+      ],
+      "sizeAfter": [
+        1280,
+        31
+      ],
+      "changed": 4436,
+      "total": 39680,
+      "ratio": 0.11179435483870968,
+      "bbox": [
+        132,
+        1,
+        186,
+        30
+      ],
+      "colors": [
+        {
+          "color": "rgba(240,253,250,255)",
+          "count": 3960
+        },
+        {
+          "color": "rgba(255,255,255,255)",
+          "count": 252
+        },
+        {
+          "color": "rgba(15,118,110,255)",
+          "count": 50
+        },
+        {
+          "color": "rgba(17,94,89,255)",
+          "count": 43
+        },
+        {
+          "color": "rgba(136,174,172,255)",
+          "count": 16
+        },
+        {
+          "color": "rgba(111,158,155,255)",
+          "count": 12
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/company-theme/toolbar--company--compact--default.png",
+      "project": "company-theme",
+      "status": "changed",
+      "reason": "P1 #78 control recipe for the 18 basic action/form components",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": false,
+      "width": 1280,
+      "height": 59,
+      "sizeBefore": [
+        1280,
+        59
+      ],
+      "sizeAfter": [
+        1280,
+        59
+      ],
+      "changed": 578,
+      "total": 75520,
+      "ratio": 0.007653601694915254,
+      "bbox": [
+        229,
+        21,
+        63,
+        18
+      ],
+      "colors": [
+        {
+          "color": "rgba(255,255,255,255)",
+          "count": 428
+        },
+        {
+          "color": "rgba(4,47,46,255)",
+          "count": 17
+        },
+        {
+          "color": "rgba(117,140,140,255)",
+          "count": 17
+        },
+        {
+          "color": "rgba(121,144,143,255)",
+          "count": 3
+        },
+        {
+          "color": "rgba(75,106,105,255)",
+          "count": 3
+        },
+        {
+          "color": "rgba(229,233,233,255)",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/next-rsc/date-picker--trading-dark--compact--default.png",
+      "project": "next-rsc",
+      "status": "changed",
+      "reason": "P1 #78 control recipe for the 18 basic action/form components",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": false,
+      "width": 1280,
+      "height": 31,
+      "sizeBefore": [
+        1280,
+        31
+      ],
+      "sizeAfter": [
+        1280,
+        31
+      ],
+      "changed": 4453,
+      "total": 39680,
+      "ratio": 0.11222278225806452,
+      "bbox": [
+        0,
+        1,
+        318,
+        30
+      ],
+      "colors": [
+        {
+          "color": "rgba(8,9,10,255)",
+          "count": 3960
+        },
+        {
+          "color": "rgba(20,21,22,255)",
+          "count": 261
+        },
+        {
+          "color": "rgba(106,110,118,255)",
+          "count": 46
+        },
+        {
+          "color": "rgba(161,163,171,255)",
+          "count": 43
+        },
+        {
+          "color": "rgba(91,92,97,255)",
+          "count": 16
+        },
+        {
+          "color": "rgba(104,106,111,255)",
+          "count": 12
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/next-rsc/toolbar--trading-dark--compact--default.png",
+      "project": "next-rsc",
+      "status": "changed",
+      "reason": "P1 #78 control recipe for the 18 basic action/form components",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": false,
+      "width": 1280,
+      "height": 59,
+      "sizeBefore": [
+        1280,
+        59
+      ],
+      "sizeAfter": [
+        1280,
+        59
+      ],
+      "changed": 594,
+      "total": 75520,
+      "ratio": 0.007865466101694914,
+      "bbox": [
+        229,
+        21,
+        63,
+        18
+      ],
+      "colors": [
+        {
+          "color": "rgba(20,21,22,255)",
+          "count": 444
+        },
+        {
+          "color": "rgba(247,248,248,255)",
+          "count": 17
+        },
+        {
+          "color": "rgba(145,145,145,255)",
+          "count": 17
+        },
+        {
+          "color": "rgba(31,32,33,255)",
+          "count": 4
+        },
+        {
+          "color": "rgba(141,141,142,255)",
+          "count": 3
+        },
+        {
+          "color": "rgba(181,183,183,255)",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/no-tailwind/date-picker--trading-dark--compact--default.png",
+      "project": "no-tailwind",
+      "status": "changed",
+      "reason": "P1 #78 control recipe for the 18 basic action/form components",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": false,
+      "width": 1280,
+      "height": 31,
+      "sizeBefore": [
+        1280,
+        31
+      ],
+      "sizeAfter": [
+        1280,
+        31
+      ],
+      "changed": 4453,
+      "total": 39680,
+      "ratio": 0.11222278225806452,
+      "bbox": [
+        0,
+        1,
+        318,
+        30
+      ],
+      "colors": [
+        {
+          "color": "rgba(8,9,10,255)",
+          "count": 3960
+        },
+        {
+          "color": "rgba(20,21,22,255)",
+          "count": 261
+        },
+        {
+          "color": "rgba(106,110,118,255)",
+          "count": 46
+        },
+        {
+          "color": "rgba(161,163,171,255)",
+          "count": 43
+        },
+        {
+          "color": "rgba(91,92,97,255)",
+          "count": 16
+        },
+        {
+          "color": "rgba(104,106,111,255)",
+          "count": 12
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/no-tailwind/toolbar--trading-dark--compact--default.png",
+      "project": "no-tailwind",
+      "status": "changed",
+      "reason": "P1 #78 control recipe for the 18 basic action/form components",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": false,
+      "width": 1280,
+      "height": 59,
+      "sizeBefore": [
+        1280,
+        59
+      ],
+      "sizeAfter": [
+        1280,
+        59
+      ],
+      "changed": 594,
+      "total": 75520,
+      "ratio": 0.007865466101694914,
+      "bbox": [
+        229,
+        21,
+        63,
+        18
+      ],
+      "colors": [
+        {
+          "color": "rgba(20,21,22,255)",
+          "count": 444
+        },
+        {
+          "color": "rgba(247,248,248,255)",
+          "count": 17
+        },
+        {
+          "color": "rgba(145,145,145,255)",
+          "count": 17
+        },
+        {
+          "color": "rgba(31,32,33,255)",
+          "count": 4
+        },
+        {
+          "color": "rgba(141,141,142,255)",
+          "count": 3
+        },
+        {
+          "color": "rgba(181,183,183,255)",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/visual-theme/date-picker--company--comfortable--default.png",
+      "project": "visual-theme",
+      "status": "changed",
+      "reason": "P1 #78 control recipe for the 18 basic action/form components",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": true,
+      "width": 1280,
+      "height": 39,
+      "sizeBefore": [
+        1280,
+        39
+      ],
+      "sizeAfter": [
+        1280,
+        39
+      ],
+      "changed": 6601,
+      "total": 49920,
+      "ratio": 0.1322315705128205,
+      "bbox": [
+        0,
+        0,
+        1280,
+        39
+      ],
+      "colors": [
+        {
+          "color": "rgba(240,253,250,255)",
+          "count": 4788
+        },
+        {
+          "color": "rgba(8,9,10,255)",
+          "count": 1280
+        },
+        {
+          "color": "rgba(255,255,255,255)",
+          "count": 293
+        },
+        {
+          "color": "rgba(15,118,110,255)",
+          "count": 66
+        },
+        {
+          "color": "rgba(17,94,89,255)",
+          "count": 43
+        },
+        {
+          "color": "rgba(136,174,172,255)",
+          "count": 16
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/visual-theme/date-picker--company--compact--default.png",
+      "project": "visual-theme",
+      "status": "changed",
+      "reason": "P1 #78 control recipe for the 18 basic action/form components",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": true,
+      "width": 1280,
+      "height": 31,
+      "sizeBefore": [
+        1280,
+        31
+      ],
+      "sizeAfter": [
+        1280,
+        31
+      ],
+      "changed": 5716,
+      "total": 39680,
+      "ratio": 0.1440524193548387,
+      "bbox": [
+        0,
+        0,
+        1280,
+        31
+      ],
+      "colors": [
+        {
+          "color": "rgba(240,253,250,255)",
+          "count": 3960
+        },
+        {
+          "color": "rgba(8,9,10,255)",
+          "count": 1280
+        },
+        {
+          "color": "rgba(255,255,255,255)",
+          "count": 252
+        },
+        {
+          "color": "rgba(15,118,110,255)",
+          "count": 50
+        },
+        {
+          "color": "rgba(17,94,89,255)",
+          "count": 43
+        },
+        {
+          "color": "rgba(136,174,172,255)",
+          "count": 16
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/visual-theme/date-picker--company--default--default.png",
+      "project": "visual-theme",
+      "status": "changed",
+      "reason": "P1 #78 control recipe for the 18 basic action/form components",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": true,
+      "width": 1280,
+      "height": 35,
+      "sizeBefore": [
+        1280,
+        35
+      ],
+      "sizeAfter": [
+        1280,
+        35
+      ],
+      "changed": 6252,
+      "total": 44800,
+      "ratio": 0.13955357142857142,
+      "bbox": [
+        0,
+        0,
+        1280,
+        35
+      ],
+      "colors": [
+        {
+          "color": "rgba(240,253,250,255)",
+          "count": 4488
+        },
+        {
+          "color": "rgba(8,9,10,255)",
+          "count": 1280
+        },
+        {
+          "color": "rgba(255,255,255,255)",
+          "count": 252
+        },
+        {
+          "color": "rgba(15,118,110,255)",
+          "count": 58
+        },
+        {
+          "color": "rgba(17,94,89,255)",
+          "count": 43
+        },
+        {
+          "color": "rgba(136,174,172,255)",
+          "count": 16
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/visual-theme/date-picker--trading-dark--comfortable--default.png",
+      "project": "visual-theme",
+      "status": "changed",
+      "reason": "P1 #78 control recipe for the 18 basic action/form components",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": true,
+      "width": 1280,
+      "height": 39,
+      "sizeBefore": [
+        1280,
+        39
+      ],
+      "sizeAfter": [
+        1280,
+        39
+      ],
+      "changed": 5341,
+      "total": 49920,
+      "ratio": 0.10699118589743589,
+      "bbox": [
+        0,
+        1,
+        318,
+        38
+      ],
+      "colors": [
+        {
+          "color": "rgba(8,9,10,255)",
+          "count": 4788
+        },
+        {
+          "color": "rgba(20,21,22,255)",
+          "count": 305
+        },
+        {
+          "color": "rgba(106,110,118,255)",
+          "count": 62
+        },
+        {
+          "color": "rgba(161,163,171,255)",
+          "count": 43
+        },
+        {
+          "color": "rgba(91,92,97,255)",
+          "count": 16
+        },
+        {
+          "color": "rgba(104,106,111,255)",
+          "count": 12
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/visual-theme/date-picker--trading-dark--compact--default.png",
+      "project": "visual-theme",
+      "status": "changed",
+      "reason": "P1 #78 control recipe for the 18 basic action/form components",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": false,
+      "width": 1280,
+      "height": 31,
+      "sizeBefore": [
+        1280,
+        31
+      ],
+      "sizeAfter": [
+        1280,
+        31
+      ],
+      "changed": 4453,
+      "total": 39680,
+      "ratio": 0.11222278225806452,
+      "bbox": [
+        0,
+        1,
+        318,
+        30
+      ],
+      "colors": [
+        {
+          "color": "rgba(8,9,10,255)",
+          "count": 3960
+        },
+        {
+          "color": "rgba(20,21,22,255)",
+          "count": 261
+        },
+        {
+          "color": "rgba(106,110,118,255)",
+          "count": 46
+        },
+        {
+          "color": "rgba(161,163,171,255)",
+          "count": 43
+        },
+        {
+          "color": "rgba(91,92,97,255)",
+          "count": 16
+        },
+        {
+          "color": "rgba(104,106,111,255)",
+          "count": 12
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/visual-theme/date-picker--trading-dark--compact--disabled.png",
+      "project": "visual-theme",
+      "status": "changed",
+      "reason": "P1 #78 control recipe for the 18 basic action/form components",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": false,
+      "width": 1280,
+      "height": 31,
+      "sizeBefore": [
+        1280,
+        31
+      ],
+      "sizeAfter": [
+        1280,
+        31
+      ],
+      "changed": 4445,
+      "total": 39680,
+      "ratio": 0.1120211693548387,
+      "bbox": [
+        1,
+        1,
+        317,
+        30
+      ],
+      "colors": [
+        {
+          "color": "rgba(8,9,10,255)",
+          "count": 3960
+        },
+        {
+          "color": "rgba(25,26,28,255)",
+          "count": 252
+        },
+        {
+          "color": "rgba(103,105,110,255)",
+          "count": 43
+        },
+        {
+          "color": "rgba(106,110,118,255)",
+          "count": 28
+        },
+        {
+          "color": "rgba(74,76,82,255)",
+          "count": 18
+        },
+        {
+          "color": "rgba(64,66,69,255)",
+          "count": 17
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/visual-theme/date-picker--trading-dark--compact--empty.png",
+      "project": "visual-theme",
+      "status": "changed",
+      "reason": "P1 #78 control recipe for the 18 basic action/form components",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": false,
+      "width": 1280,
+      "height": 31,
+      "sizeBefore": [
+        1280,
+        31
+      ],
+      "sizeAfter": [
+        1280,
+        31
+      ],
+      "changed": 4453,
+      "total": 39680,
+      "ratio": 0.11222278225806452,
+      "bbox": [
+        0,
+        1,
+        346,
+        30
+      ],
+      "colors": [
+        {
+          "color": "rgba(8,9,10,255)",
+          "count": 3960
+        },
+        {
+          "color": "rgba(20,21,22,255)",
+          "count": 261
+        },
+        {
+          "color": "rgba(106,110,118,255)",
+          "count": 46
+        },
+        {
+          "color": "rgba(161,163,171,255)",
+          "count": 43
+        },
+        {
+          "color": "rgba(91,92,97,255)",
+          "count": 16
+        },
+        {
+          "color": "rgba(104,106,111,255)",
+          "count": 12
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/visual-theme/date-picker--trading-dark--compact--focus-visible.png",
+      "project": "visual-theme",
+      "status": "changed",
+      "reason": "P1 #78 control recipe for the 18 basic action/form components",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": false,
+      "width": 1280,
+      "height": 31,
+      "sizeBefore": [
+        1280,
+        31
+      ],
+      "sizeAfter": [
+        1280,
+        31
+      ],
+      "changed": 4620,
+      "total": 39680,
+      "ratio": 0.11643145161290322,
+      "bbox": [
+        0,
+        0,
+        322,
+        31
+      ],
+      "colors": [
+        {
+          "color": "rgba(8,9,10,255)",
+          "count": 3965
+        },
+        {
+          "color": "rgba(20,21,22,255)",
+          "count": 261
+        },
+        {
+          "color": "rgba(137,148,245,255)",
+          "count": 103
+        },
+        {
+          "color": "rgba(161,163,171,255)",
+          "count": 43
+        },
+        {
+          "color": "rgba(106,110,118,255)",
+          "count": 28
+        },
+        {
+          "color": "rgba(91,92,97,255)",
+          "count": 16
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/visual-theme/date-picker--trading-dark--compact--invalid.png",
+      "project": "visual-theme",
+      "status": "changed",
+      "reason": "P1 #78 control recipe for the 18 basic action/form components",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": false,
+      "width": 1280,
+      "height": 31,
+      "sizeBefore": [
+        1280,
+        31
+      ],
+      "sizeAfter": [
+        1280,
+        31
+      ],
+      "changed": 4454,
+      "total": 39680,
+      "ratio": 0.11224798387096774,
+      "bbox": [
+        0,
+        1,
+        318,
+        30
+      ],
+      "colors": [
+        {
+          "color": "rgba(8,9,10,255)",
+          "count": 3960
+        },
+        {
+          "color": "rgba(20,21,22,255)",
+          "count": 261
+        },
+        {
+          "color": "rgba(161,163,171,255)",
+          "count": 43
+        },
+        {
+          "color": "rgba(106,110,118,255)",
+          "count": 28
+        },
+        {
+          "color": "rgba(248,113,113,255)",
+          "count": 18
+        },
+        {
+          "color": "rgba(91,92,97,255)",
+          "count": 16
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/visual-theme/date-picker--trading-dark--compact--open.png",
+      "project": "visual-theme",
+      "status": "changed",
+      "reason": "P1 #78 control recipe for the 18 basic action/form components",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": true,
+      "width": 1280,
+      "height": 1000,
+      "sizeBefore": [
+        1280,
+        1000
+      ],
+      "sizeAfter": [
+        1280,
+        1000
+      ],
+      "changed": 57849,
+      "total": 1280000,
+      "ratio": 0.04519453125,
+      "bbox": [
+        0,
+        81,
+        351,
+        301
+      ],
+      "colors": [
+        {
+          "color": "rgba(8,9,10,255)",
+          "count": 35051
+        },
+        {
+          "color": "rgba(28,29,31,255)",
+          "count": 14915
+        },
+        {
+          "color": "rgba(20,21,22,255)",
+          "count": 1948
+        },
+        {
+          "color": "rgba(94,106,210,255)",
+          "count": 844
+        },
+        {
+          "color": "rgba(106,110,118,255)",
+          "count": 724
+        },
+        {
+          "color": "rgba(247,248,248,255)",
+          "count": 424
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/visual-theme/date-picker--trading-dark--default--default.png",
+      "project": "visual-theme",
+      "status": "changed",
+      "reason": "P1 #78 control recipe for the 18 basic action/form components",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": false,
+      "width": 1280,
+      "height": 35,
+      "sizeBefore": [
+        1280,
+        35
+      ],
+      "sizeAfter": [
+        1280,
+        35
+      ],
+      "changed": 4989,
+      "total": 44800,
+      "ratio": 0.11136160714285714,
+      "bbox": [
+        0,
+        1,
+        318,
+        34
+      ],
+      "colors": [
+        {
+          "color": "rgba(8,9,10,255)",
+          "count": 4488
+        },
+        {
+          "color": "rgba(20,21,22,255)",
+          "count": 261
+        },
+        {
+          "color": "rgba(106,110,118,255)",
+          "count": 54
+        },
+        {
+          "color": "rgba(161,163,171,255)",
+          "count": 43
+        },
+        {
+          "color": "rgba(91,92,97,255)",
+          "count": 16
+        },
+        {
+          "color": "rgba(104,106,111,255)",
+          "count": 12
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/visual-theme/date-picker--trading-light--comfortable--default.png",
+      "project": "visual-theme",
+      "status": "changed",
+      "reason": "P1 #78 control recipe for the 18 basic action/form components",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": true,
+      "width": 1280,
+      "height": 39,
+      "sizeBefore": [
+        1280,
+        39
+      ],
+      "sizeAfter": [
+        1280,
+        39
+      ],
+      "changed": 5331,
+      "total": 49920,
+      "ratio": 0.10679086538461538,
+      "bbox": [
+        1,
+        1,
+        317,
+        38
+      ],
+      "colors": [
+        {
+          "color": "rgba(247,248,250,255)",
+          "count": 4788
+        },
+        {
+          "color": "rgba(255,255,255,255)",
+          "count": 293
+        },
+        {
+          "color": "rgba(133,137,146,255)",
+          "count": 62
+        },
+        {
+          "color": "rgba(98,101,112,255)",
+          "count": 43
+        },
+        {
+          "color": "rgba(176,178,183,255)",
+          "count": 16
+        },
+        {
+          "color": "rgba(160,162,169,255)",
+          "count": 12
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/visual-theme/date-picker--trading-light--compact--default.png",
+      "project": "visual-theme",
+      "status": "changed",
+      "reason": "P1 #78 control recipe for the 18 basic action/form components",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": false,
+      "width": 1280,
+      "height": 31,
+      "sizeBefore": [
+        1280,
+        31
+      ],
+      "sizeAfter": [
+        1280,
+        31
+      ],
+      "changed": 4446,
+      "total": 39680,
+      "ratio": 0.11204637096774193,
+      "bbox": [
+        1,
+        1,
+        317,
+        30
+      ],
+      "colors": [
+        {
+          "color": "rgba(247,248,250,255)",
+          "count": 3960
+        },
+        {
+          "color": "rgba(255,255,255,255)",
+          "count": 252
+        },
+        {
+          "color": "rgba(133,137,146,255)",
+          "count": 46
+        },
+        {
+          "color": "rgba(98,101,112,255)",
+          "count": 43
+        },
+        {
+          "color": "rgba(176,178,183,255)",
+          "count": 16
+        },
+        {
+          "color": "rgba(160,162,169,255)",
+          "count": 12
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/visual-theme/date-picker--trading-light--default--default.png",
+      "project": "visual-theme",
+      "status": "changed",
+      "reason": "P1 #78 control recipe for the 18 basic action/form components",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": false,
+      "width": 1280,
+      "height": 35,
+      "sizeBefore": [
+        1280,
+        35
+      ],
+      "sizeAfter": [
+        1280,
+        35
+      ],
+      "changed": 4982,
+      "total": 44800,
+      "ratio": 0.11120535714285715,
+      "bbox": [
+        1,
+        1,
+        317,
+        34
+      ],
+      "colors": [
+        {
+          "color": "rgba(247,248,250,255)",
+          "count": 4488
+        },
+        {
+          "color": "rgba(255,255,255,255)",
+          "count": 252
+        },
+        {
+          "color": "rgba(133,137,146,255)",
+          "count": 54
+        },
+        {
+          "color": "rgba(98,101,112,255)",
+          "count": 43
+        },
+        {
+          "color": "rgba(176,178,183,255)",
+          "count": 16
+        },
+        {
+          "color": "rgba(160,162,169,255)",
+          "count": 12
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/visual-theme/toolbar--company--comfortable--default.png",
+      "project": "visual-theme",
+      "status": "changed",
+      "reason": "P1 #78 control recipe for the 18 basic action/form components",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": false,
+      "width": 1280,
+      "height": 67,
+      "sizeBefore": [
+        1280,
+        67
+      ],
+      "sizeAfter": [
+        1280,
+        67
+      ],
+      "changed": 578,
+      "total": 85760,
+      "ratio": 0.0067397388059701495,
+      "bbox": [
+        229,
+        25,
+        63,
+        18
+      ],
+      "colors": [
+        {
+          "color": "rgba(255,255,255,255)",
+          "count": 428
+        },
+        {
+          "color": "rgba(4,47,46,255)",
+          "count": 17
+        },
+        {
+          "color": "rgba(117,140,140,255)",
+          "count": 17
+        },
+        {
+          "color": "rgba(121,144,143,255)",
+          "count": 3
+        },
+        {
+          "color": "rgba(75,106,105,255)",
+          "count": 3
+        },
+        {
+          "color": "rgba(229,233,233,255)",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/visual-theme/toolbar--company--compact--default.png",
+      "project": "visual-theme",
+      "status": "changed",
+      "reason": "P1 #78 control recipe for the 18 basic action/form components",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": false,
+      "width": 1280,
+      "height": 59,
+      "sizeBefore": [
+        1280,
+        59
+      ],
+      "sizeAfter": [
+        1280,
+        59
+      ],
+      "changed": 578,
+      "total": 75520,
+      "ratio": 0.007653601694915254,
+      "bbox": [
+        229,
+        21,
+        63,
+        18
+      ],
+      "colors": [
+        {
+          "color": "rgba(255,255,255,255)",
+          "count": 428
+        },
+        {
+          "color": "rgba(4,47,46,255)",
+          "count": 17
+        },
+        {
+          "color": "rgba(117,140,140,255)",
+          "count": 17
+        },
+        {
+          "color": "rgba(121,144,143,255)",
+          "count": 3
+        },
+        {
+          "color": "rgba(75,106,105,255)",
+          "count": 3
+        },
+        {
+          "color": "rgba(229,233,233,255)",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/visual-theme/toolbar--company--default--default.png",
+      "project": "visual-theme",
+      "status": "changed",
+      "reason": "P1 #78 control recipe for the 18 basic action/form components",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": false,
+      "width": 1280,
+      "height": 63,
+      "sizeBefore": [
+        1280,
+        63
+      ],
+      "sizeAfter": [
+        1280,
+        63
+      ],
+      "changed": 578,
+      "total": 80640,
+      "ratio": 0.00716765873015873,
+      "bbox": [
+        229,
+        23,
+        63,
+        18
+      ],
+      "colors": [
+        {
+          "color": "rgba(255,255,255,255)",
+          "count": 428
+        },
+        {
+          "color": "rgba(4,47,46,255)",
+          "count": 17
+        },
+        {
+          "color": "rgba(117,140,140,255)",
+          "count": 17
+        },
+        {
+          "color": "rgba(121,144,143,255)",
+          "count": 3
+        },
+        {
+          "color": "rgba(75,106,105,255)",
+          "count": 3
+        },
+        {
+          "color": "rgba(229,233,233,255)",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/visual-theme/toolbar--trading-dark--comfortable--default.png",
+      "project": "visual-theme",
+      "status": "changed",
+      "reason": "P1 #78 control recipe for the 18 basic action/form components",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": false,
+      "width": 1280,
+      "height": 67,
+      "sizeBefore": [
+        1280,
+        67
+      ],
+      "sizeAfter": [
+        1280,
+        67
+      ],
+      "changed": 594,
+      "total": 85760,
+      "ratio": 0.006926305970149254,
+      "bbox": [
+        229,
+        25,
+        63,
+        18
+      ],
+      "colors": [
+        {
+          "color": "rgba(20,21,22,255)",
+          "count": 444
+        },
+        {
+          "color": "rgba(247,248,248,255)",
+          "count": 17
+        },
+        {
+          "color": "rgba(145,145,145,255)",
+          "count": 17
+        },
+        {
+          "color": "rgba(31,32,33,255)",
+          "count": 4
+        },
+        {
+          "color": "rgba(141,141,142,255)",
+          "count": 3
+        },
+        {
+          "color": "rgba(181,183,183,255)",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/visual-theme/toolbar--trading-dark--compact--active.png",
+      "project": "visual-theme",
+      "status": "changed",
+      "reason": "P1 #78 control recipe for the 18 basic action/form components",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": false,
+      "width": 1280,
+      "height": 59,
+      "sizeBefore": [
+        1280,
+        59
+      ],
+      "sizeAfter": [
+        1280,
+        59
+      ],
+      "changed": 594,
+      "total": 75520,
+      "ratio": 0.007865466101694914,
+      "bbox": [
+        229,
+        21,
+        63,
+        18
+      ],
+      "colors": [
+        {
+          "color": "rgba(20,21,22,255)",
+          "count": 444
+        },
+        {
+          "color": "rgba(247,248,248,255)",
+          "count": 17
+        },
+        {
+          "color": "rgba(145,145,145,255)",
+          "count": 17
+        },
+        {
+          "color": "rgba(31,32,33,255)",
+          "count": 4
+        },
+        {
+          "color": "rgba(141,141,142,255)",
+          "count": 3
+        },
+        {
+          "color": "rgba(181,183,183,255)",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/visual-theme/toolbar--trading-dark--compact--default.png",
+      "project": "visual-theme",
+      "status": "changed",
+      "reason": "P1 #78 control recipe for the 18 basic action/form components",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": false,
+      "width": 1280,
+      "height": 59,
+      "sizeBefore": [
+        1280,
+        59
+      ],
+      "sizeAfter": [
+        1280,
+        59
+      ],
+      "changed": 594,
+      "total": 75520,
+      "ratio": 0.007865466101694914,
+      "bbox": [
+        229,
+        21,
+        63,
+        18
+      ],
+      "colors": [
+        {
+          "color": "rgba(20,21,22,255)",
+          "count": 444
+        },
+        {
+          "color": "rgba(247,248,248,255)",
+          "count": 17
+        },
+        {
+          "color": "rgba(145,145,145,255)",
+          "count": 17
+        },
+        {
+          "color": "rgba(31,32,33,255)",
+          "count": 4
+        },
+        {
+          "color": "rgba(141,141,142,255)",
+          "count": 3
+        },
+        {
+          "color": "rgba(181,183,183,255)",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/visual-theme/toolbar--trading-dark--compact--focus-visible.png",
+      "project": "visual-theme",
+      "status": "changed",
+      "reason": "P1 #78 control recipe for the 18 basic action/form components",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": false,
+      "width": 1280,
+      "height": 59,
+      "sizeBefore": [
+        1280,
+        59
+      ],
+      "sizeAfter": [
+        1280,
+        59
+      ],
+      "changed": 594,
+      "total": 75520,
+      "ratio": 0.007865466101694914,
+      "bbox": [
+        229,
+        21,
+        63,
+        18
+      ],
+      "colors": [
+        {
+          "color": "rgba(20,21,22,255)",
+          "count": 444
+        },
+        {
+          "color": "rgba(247,248,248,255)",
+          "count": 17
+        },
+        {
+          "color": "rgba(145,145,145,255)",
+          "count": 17
+        },
+        {
+          "color": "rgba(31,32,33,255)",
+          "count": 4
+        },
+        {
+          "color": "rgba(141,141,142,255)",
+          "count": 3
+        },
+        {
+          "color": "rgba(181,183,183,255)",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/visual-theme/toolbar--trading-dark--compact--hover.png",
+      "project": "visual-theme",
+      "status": "changed",
+      "reason": "P1 #78 control recipe for the 18 basic action/form components",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": false,
+      "width": 1280,
+      "height": 59,
+      "sizeBefore": [
+        1280,
+        59
+      ],
+      "sizeAfter": [
+        1280,
+        59
+      ],
+      "changed": 594,
+      "total": 75520,
+      "ratio": 0.007865466101694914,
+      "bbox": [
+        229,
+        21,
+        63,
+        18
+      ],
+      "colors": [
+        {
+          "color": "rgba(20,21,22,255)",
+          "count": 444
+        },
+        {
+          "color": "rgba(247,248,248,255)",
+          "count": 17
+        },
+        {
+          "color": "rgba(145,145,145,255)",
+          "count": 17
+        },
+        {
+          "color": "rgba(31,32,33,255)",
+          "count": 4
+        },
+        {
+          "color": "rgba(141,141,142,255)",
+          "count": 3
+        },
+        {
+          "color": "rgba(181,183,183,255)",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/visual-theme/toolbar--trading-dark--compact--loading.png",
+      "project": "visual-theme",
+      "status": "changed",
+      "reason": "P1 #78 control recipe for the 18 basic action/form components",
+      "sizeChanged": false,
+      "wholesale": true,
+      "anomaly": false,
+      "width": 81,
+      "height": 25,
+      "sizeBefore": [
+        81,
+        25
+      ],
+      "sizeAfter": [
+        81,
+        25
+      ],
+      "changed": 2025,
+      "total": 2025,
+      "ratio": 1,
+      "bbox": [
+        0,
+        0,
+        81,
+        25
+      ],
+      "colors": [
+        {
+          "color": "rgba(20,21,22,255)",
+          "count": 1875
+        },
+        {
+          "color": "rgba(247,248,248,255)",
+          "count": 17
+        },
+        {
+          "color": "rgba(145,145,145,255)",
+          "count": 17
+        },
+        {
+          "color": "rgba(31,32,33,255)",
+          "count": 4
+        },
+        {
+          "color": "rgba(141,141,142,255)",
+          "count": 3
+        },
+        {
+          "color": "rgba(181,183,183,255)",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/visual-theme/toolbar--trading-dark--compact--vertical.png",
+      "project": "visual-theme",
+      "status": "changed",
+      "reason": "P1 #78 control recipe for the 18 basic action/form components",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": false,
+      "width": 1280,
+      "height": 176,
+      "sizeBefore": [
+        1280,
+        176
+      ],
+      "sizeAfter": [
+        1280,
+        176
+      ],
+      "changed": 598,
+      "total": 225280,
+      "ratio": 0.002654474431818182,
+      "bbox": [
+        609,
+        101,
+        63,
+        18
+      ],
+      "colors": [
+        {
+          "color": "rgba(20,21,22,255)",
+          "count": 446
+        },
+        {
+          "color": "rgba(247,248,248,255)",
+          "count": 17
+        },
+        {
+          "color": "rgba(145,145,145,255)",
+          "count": 17
+        },
+        {
+          "color": "rgba(143,144,144,255)",
+          "count": 4
+        },
+        {
+          "color": "rgba(141,141,142,255)",
+          "count": 3
+        },
+        {
+          "color": "rgba(181,183,183,255)",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/visual-theme/toolbar--trading-dark--default--default.png",
+      "project": "visual-theme",
+      "status": "changed",
+      "reason": "P1 #78 control recipe for the 18 basic action/form components",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": false,
+      "width": 1280,
+      "height": 63,
+      "sizeBefore": [
+        1280,
+        63
+      ],
+      "sizeAfter": [
+        1280,
+        63
+      ],
+      "changed": 594,
+      "total": 80640,
+      "ratio": 0.007366071428571428,
+      "bbox": [
+        229,
+        23,
+        63,
+        18
+      ],
+      "colors": [
+        {
+          "color": "rgba(20,21,22,255)",
+          "count": 444
+        },
+        {
+          "color": "rgba(247,248,248,255)",
+          "count": 17
+        },
+        {
+          "color": "rgba(145,145,145,255)",
+          "count": 17
+        },
+        {
+          "color": "rgba(31,32,33,255)",
+          "count": 4
+        },
+        {
+          "color": "rgba(141,141,142,255)",
+          "count": 3
+        },
+        {
+          "color": "rgba(181,183,183,255)",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/visual-theme/toolbar--trading-light--comfortable--default.png",
+      "project": "visual-theme",
+      "status": "changed",
+      "reason": "P1 #78 control recipe for the 18 basic action/form components",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": false,
+      "width": 1280,
+      "height": 67,
+      "sizeBefore": [
+        1280,
+        67
+      ],
+      "sizeAfter": [
+        1280,
+        67
+      ],
+      "changed": 578,
+      "total": 85760,
+      "ratio": 0.0067397388059701495,
+      "bbox": [
+        229,
+        25,
+        63,
+        18
+      ],
+      "colors": [
+        {
+          "color": "rgba(255,255,255,255)",
+          "count": 428
+        },
+        {
+          "color": "rgba(32,33,36,255)",
+          "count": 17
+        },
+        {
+          "color": "rgba(132,133,134,255)",
+          "count": 17
+        },
+        {
+          "color": "rgba(136,136,138,255)",
+          "count": 3
+        },
+        {
+          "color": "rgba(193,194,194,255)",
+          "count": 3
+        },
+        {
+          "color": "rgba(95,96,98,255)",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/visual-theme/toolbar--trading-light--compact--default.png",
+      "project": "visual-theme",
+      "status": "changed",
+      "reason": "P1 #78 control recipe for the 18 basic action/form components",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": false,
+      "width": 1280,
+      "height": 59,
+      "sizeBefore": [
+        1280,
+        59
+      ],
+      "sizeAfter": [
+        1280,
+        59
+      ],
+      "changed": 578,
+      "total": 75520,
+      "ratio": 0.007653601694915254,
+      "bbox": [
+        229,
+        21,
+        63,
+        18
+      ],
+      "colors": [
+        {
+          "color": "rgba(255,255,255,255)",
+          "count": 428
+        },
+        {
+          "color": "rgba(32,33,36,255)",
+          "count": 17
+        },
+        {
+          "color": "rgba(132,133,134,255)",
+          "count": 17
+        },
+        {
+          "color": "rgba(136,136,138,255)",
+          "count": 3
+        },
+        {
+          "color": "rgba(193,194,194,255)",
+          "count": 3
+        },
+        {
+          "color": "rgba(95,96,98,255)",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/visual-theme/toolbar--trading-light--default--default.png",
+      "project": "visual-theme",
+      "status": "changed",
+      "reason": "P1 #78 control recipe for the 18 basic action/form components",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": false,
+      "width": 1280,
+      "height": 63,
+      "sizeBefore": [
+        1280,
+        63
+      ],
+      "sizeAfter": [
+        1280,
+        63
+      ],
+      "changed": 578,
+      "total": 80640,
+      "ratio": 0.00716765873015873,
+      "bbox": [
+        229,
+        23,
+        63,
+        18
+      ],
+      "colors": [
+        {
+          "color": "rgba(255,255,255,255)",
+          "count": 428
+        },
+        {
+          "color": "rgba(32,33,36,255)",
+          "count": 17
+        },
+        {
+          "color": "rgba(132,133,134,255)",
+          "count": 17
+        },
+        {
+          "color": "rgba(136,136,138,255)",
+          "count": 3
+        },
+        {
+          "color": "rgba(193,194,194,255)",
+          "count": 3
+        },
+        {
+          "color": "rgba(95,96,98,255)",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/vite-react/badge--trading-dark--compact--default.png",
+      "project": "vite-react",
+      "status": "changed",
+      "reason": "P1 #78 control recipe for the 18 basic action/form components",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": false,
+      "width": 1280,
+      "height": 25,
+      "sizeBefore": [
+        1280,
+        25
+      ],
+      "sizeAfter": [
+        1280,
+        25
+      ],
+      "changed": 135,
+      "total": 32000,
+      "ratio": 0.00421875,
+      "bbox": [
+        208,
+        24,
+        135,
+        1
+      ],
+      "colors": [
+        {
+          "color": "rgba(8,9,10,255)",
+          "count": 132
+        },
+        {
+          "color": "rgba(97,101,108,255)",
+          "count": 1
+        },
+        {
+          "color": "rgba(78,82,88,255)",
+          "count": 1
+        },
+        {
+          "color": "rgba(40,42,45,255)",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/vite-react/button--loading.png",
+      "project": "vite-react",
+      "status": "changed",
+      "reason": "P1 #78 control recipe for the 18 basic action/form components",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": false,
+      "width": 79,
+      "height": 28,
+      "sizeBefore": [
+        79,
+        28
+      ],
+      "sizeAfter": [
+        79,
+        28
+      ],
+      "changed": 490,
+      "total": 2212,
+      "ratio": 0.22151898734177214,
+      "bbox": [
+        13,
+        7,
+        53,
+        15
+      ],
+      "colors": [
+        {
+          "color": "rgba(28,29,31,255)",
+          "count": 375
+        },
+        {
+          "color": "rgba(247,248,248,255)",
+          "count": 16
+        },
+        {
+          "color": "rgba(148,149,150,255)",
+          "count": 16
+        },
+        {
+          "color": "rgba(42,43,45,255)",
+          "count": 4
+        },
+        {
+          "color": "rgba(91,91,93,255)",
+          "count": 3
+        },
+        {
+          "color": "rgba(223,225,225,255)",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/vite-react/date-picker--trading-dark--compact--default.png",
+      "project": "vite-react",
+      "status": "changed",
+      "reason": "P1 #78 control recipe for the 18 basic action/form components",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": false,
+      "width": 1280,
+      "height": 28,
+      "sizeBefore": [
+        1280,
+        28
+      ],
+      "sizeAfter": [
+        1280,
+        28
+      ],
+      "changed": 4185,
+      "total": 35840,
+      "ratio": 0.11676897321428571,
+      "bbox": [
+        0,
+        0,
+        318,
+        28
+      ],
+      "colors": [
+        {
+          "color": "rgba(8,9,10,255)",
+          "count": 3696
+        },
+        {
+          "color": "rgba(20,21,22,255)",
+          "count": 261
+        },
+        {
+          "color": "rgba(161,163,171,255)",
+          "count": 43
+        },
+        {
+          "color": "rgba(106,110,118,255)",
+          "count": 42
+        },
+        {
+          "color": "rgba(91,92,97,255)",
+          "count": 16
+        },
+        {
+          "color": "rgba(104,106,111,255)",
+          "count": 12
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/vite-react/select--closed.png",
+      "project": "vite-react",
+      "status": "changed",
+      "reason": "P1 #78 control recipe for the 18 basic action/form components",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": false,
+      "width": 144,
+      "height": 28,
+      "sizeBefore": [
+        144,
+        28
+      ],
+      "sizeAfter": [
+        144,
+        28
+      ],
+      "changed": 53,
+      "total": 4032,
+      "ratio": 0.01314484126984127,
+      "bbox": [
+        119,
+        11,
+        14,
+        7
+      ],
+      "colors": [
+        {
+          "color": "rgba(20,21,22,255)",
+          "count": 19
+        },
+        {
+          "color": "rgba(158,160,168,255)",
+          "count": 6
+        },
+        {
+          "color": "rgba(25,26,27,255)",
+          "count": 3
+        },
+        {
+          "color": "rgba(126,127,133,255)",
+          "count": 3
+        },
+        {
+          "color": "rgba(61,62,65,255)",
+          "count": 3
+        },
+        {
+          "color": "rgba(23,24,25,255)",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/vite-react/toolbar--trading-dark--compact--default.png",
+      "project": "vite-react",
+      "status": "changed",
+      "reason": "P1 #78 control recipe for the 18 basic action/form components",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": false,
+      "width": 1280,
+      "height": 50,
+      "sizeBefore": [
+        1280,
+        50
+      ],
+      "sizeAfter": [
+        1280,
+        50
+      ],
+      "changed": 551,
+      "total": 64000,
+      "ratio": 0.008609375,
+      "bbox": [
+        229,
+        18,
+        63,
+        15
+      ],
+      "colors": [
+        {
+          "color": "rgba(20,21,22,255)",
+          "count": 437
+        },
+        {
+          "color": "rgba(247,248,248,255)",
+          "count": 16
+        },
+        {
+          "color": "rgba(145,145,145,255)",
+          "count": 16
+        },
+        {
+          "color": "rgba(34,35,36,255)",
+          "count": 4
+        },
+        {
+          "color": "rgba(83,84,84,255)",
+          "count": 4
+        },
+        {
+          "color": "rgba(85,86,86,255)",
+          "count": 3
+        }
+      ]
+    }
+  ]
+}
