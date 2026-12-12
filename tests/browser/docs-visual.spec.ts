@@ -218,4 +218,17 @@ test.describe('docs visual evidence', () => {
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
     await capture(page, testInfo, 'docs--dark--home--390x844')
   })
+
+  test('design system showcase in both themes', async ({ page }, testInfo) => {
+    await prepare(page, 'trading-dark')
+    await page.goto('/design-system/')
+    await expect(page.getByRole('heading', { level: 1, name: '设计系统' })).toBeVisible()
+    await expect(page.getByTestId('design-system-page')).toBeVisible()
+    await capture(page, testInfo, 'docs--dark--design-system--1440x900')
+
+    await prepare(page, 'trading-light')
+    await page.goto('/design-system/')
+    await expect(page.locator('html')).toHaveAttribute('data-x-theme', 'trading-light')
+    await capture(page, testInfo, 'docs--light--design-system--1440x900')
+  })
 })

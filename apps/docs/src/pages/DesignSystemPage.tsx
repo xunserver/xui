@@ -1,0 +1,389 @@
+import { useState, type ReactNode } from 'react'
+import {
+  Alert,
+  Button,
+  Checkbox,
+  Dialog,
+  Field,
+  IconButton,
+  Input,
+  Progress,
+  Select,
+  Switch,
+  Tabs,
+} from '@xunserver/xui'
+import { DataGrid } from '@xunserver/xui/data-grid'
+import { demoColumns, demoRows } from '../showcase/showcase-data'
+import type { Lang } from '../router'
+import '../showcase/showcase.css'
+
+const copy = {
+  zh: {
+    eyebrow: 'XUI 2.0 · P0',
+    title: '设计系统',
+    lede: '中性石墨表面、XUI 靛蓝信号与数据优先的工作台。组件外观来自公开包的真实 CSS，不是官网专用样式。',
+    foundations: '基础',
+    foundationsLede: '语义色、字体、密度与层级。切换页头主题和密度可验证真实 token。',
+    surfaces: '表面层级',
+    type: '字体',
+    density: '密度',
+    controls: '操作与表单',
+    controlsLede: '真实 Button、Input、Field、Select、Checkbox、Switch 与 Tabs 状态。',
+    actions: '操作',
+    form: '表单',
+    choice: '选择',
+    tabs: '标签页',
+    overlays: '浮层与反馈',
+    overlaysLede: '真实 Dialog 与 Select 打开态；反馈组件以紧凑条带展示。',
+    dialogTitle: '编辑策略',
+    dialogBody: '修改将在保存后生效。',
+    dialogCancel: '取消',
+    dialogSave: '保存',
+    openDialog: '打开对话框',
+    selectLabel: '交易场所',
+    feedback: '反馈',
+    workbench: '工作台组合',
+    workbenchLede: 'XUI 自己的数据工作台：工具栏、筛选、真实 DataGrid 与详情面板。',
+    filter: '筛选',
+    allVenues: '全部场所',
+    refresh: '刷新',
+    positions: '持仓',
+    inspector: '详情',
+    symbol: '标的',
+    quantity: '数量',
+    note: '备注',
+    notePlaceholder: '为这笔持仓添加备注',
+    save: '保存更改',
+    status: '24 条确定性演示数据 · 非实时行情',
+    demo: 'DEMO',
+    densityCompact: '紧凑',
+    densityDefault: '默认',
+    densityComfortable: '舒适',
+  },
+  en: {
+    eyebrow: 'XUI 2.0 · P0',
+    title: 'Design system',
+    lede: 'Graphite surfaces, the XUI indigo signal, and a data-first workbench. Component appearance comes from the published package CSS, not docs-only styling.',
+    foundations: 'Foundations',
+    foundationsLede: 'Semantic color, type, density, and elevation. Use the header theme and density controls to verify the real tokens.',
+    surfaces: 'Surface levels',
+    type: 'Typography',
+    density: 'Density',
+    controls: 'Actions and forms',
+    controlsLede: 'Real Button, Input, Field, Select, Checkbox, Switch, and Tabs states.',
+    actions: 'Actions',
+    form: 'Form',
+    choice: 'Choice',
+    tabs: 'Tabs',
+    overlays: 'Overlay and feedback',
+    overlaysLede: 'Real Dialog and Select open states; feedback components appear as a compact strip.',
+    dialogTitle: 'Edit strategy',
+    dialogBody: 'Changes take effect after saving.',
+    dialogCancel: 'Cancel',
+    dialogSave: 'Save',
+    openDialog: 'Open dialog',
+    selectLabel: 'Venue',
+    feedback: 'Feedback',
+    workbench: 'Workbench composition',
+    workbenchLede: 'XUI’s own data workbench: toolbar, filters, a real DataGrid, and an inspector.',
+    filter: 'Filter',
+    allVenues: 'All venues',
+    refresh: 'Refresh',
+    positions: 'Positions',
+    inspector: 'Inspector',
+    symbol: 'Symbol',
+    quantity: 'Quantity',
+    note: 'Note',
+    notePlaceholder: 'Add a note to this position',
+    save: 'Save changes',
+    status: '24 deterministic demo rows · not live market data',
+    demo: 'DEMO',
+    densityCompact: 'Compact',
+    densityDefault: 'Default',
+    densityComfortable: 'Comfortable',
+  },
+} as const
+
+const semanticSwatches = [
+  ['background', '--x-background'],
+  ['surface', '--x-surface'],
+  ['surface raised', '--x-surface-raised'],
+  ['surface sunken', '--x-surface-sunken'],
+  ['muted', '--x-muted'],
+  ['foreground', '--x-foreground'],
+  ['muted foreground', '--x-muted-foreground'],
+  ['border', '--x-border'],
+  ['border strong', '--x-border-strong'],
+  ['divider', '--x-divider'],
+  ['primary', '--x-primary'],
+  ['danger', '--x-danger'],
+  ['success', '--x-success'],
+  ['warning', '--x-warning'],
+  ['info', '--x-info'],
+  ['focus ring', '--x-focus-ring'],
+] as const
+
+function Section({
+  id,
+  title,
+  lede,
+  children,
+}: {
+  id: string
+  title: string
+  lede: string
+  children: ReactNode
+}) {
+  return (
+    <section className="ds-showcase-section" id={id} aria-labelledby={`${id}-title`}>
+      <header className="ds-showcase-section-header">
+        <h2 id={`${id}-title`}>{title}</h2>
+        <p>{lede}</p>
+      </header>
+      {children}
+    </section>
+  )
+}
+
+export function DesignSystemPage({ lang }: { lang: Lang }) {
+  const t = copy[lang]
+  const [venue, setVenue] = useState('all')
+  const [watch, setWatch] = useState(true)
+  const [compact, setCompact] = useState(false)
+
+  return (
+    <article className="docs-page ds-showcase" data-testid="design-system-page">
+      <header className="ds-showcase-intro">
+        <div>
+          <p className="docs-eyebrow">{t.eyebrow}</p>
+          <h1>{t.title}</h1>
+          <p className="docs-lede">{t.lede}</p>
+        </div>
+        <span className="ds-showcase-demo-tag">{t.demo}</span>
+      </header>
+
+      <Section id="foundations" title={t.foundations} lede={t.foundationsLede}>
+        <div className="ds-showcase-foundations">
+          <div className="ds-showcase-panel">
+            <h3>{t.surfaces}</h3>
+            <div className="ds-swatch-grid">
+              {semanticSwatches.map(([label, token]) => (
+                <div className="ds-swatch" key={token}>
+                  <span className="ds-swatch-chip" style={{ background: `var(${token})` }} />
+                  <code>{token}</code>
+                  <small>{label}</small>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="ds-showcase-panel">
+            <h3>{t.type}</h3>
+            <div className="ds-type-stack">
+              <p className="ds-type-18">XUI 18px / 600</p>
+              <p className="ds-type-16">XUI 16px / 600</p>
+              <p className="ds-type-13">XUI 13px / 500 body</p>
+              <p className="ds-type-12">XUI 12px secondary</p>
+              <p className="ds-type-11">XUI 11px metadata</p>
+              <p className="ds-type-num">1,248,930.42</p>
+            </div>
+            <h3>{t.density}</h3>
+            <div className="ds-density-matrix">
+              {[
+                ['compact', t.densityCompact],
+                ['default', t.densityDefault],
+                ['comfortable', t.densityComfortable],
+              ].map(([density, label]) => (
+                <div className="ds-density-sample" data-x-density={density} key={density}>
+                  <small>{label}</small>
+                  <Button>Save</Button>
+                  <Input aria-label={`${label} input`} placeholder="0.00" />
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </Section>
+
+      <Section id="controls" title={t.controls} lede={t.controlsLede}>
+        <div className="ds-showcase-grid">
+          <div className="ds-showcase-panel">
+            <h3>{t.actions}</h3>
+            <div className="ds-inline">
+              <Button variant="primary">Primary</Button>
+              <Button>Secondary</Button>
+              <Button variant="outline">Outline</Button>
+              <Button variant="ghost">Ghost</Button>
+              <Button variant="danger">Danger</Button>
+            </div>
+            <div className="ds-inline">
+              <IconButton label={t.refresh}>
+                <span aria-hidden="true">↻</span>
+              </IconButton>
+              <Button loading>{t.save}</Button>
+              <Button disabled>{t.save}</Button>
+            </div>
+          </div>
+
+          <div className="ds-showcase-panel">
+            <h3>{t.form}</h3>
+            <Field.Root>
+              <Field.Label>{t.symbol}</Field.Label>
+              <Input defaultValue="AAPL" />
+              <Field.Description>{t.notePlaceholder}</Field.Description>
+            </Field.Root>
+            <Field.Root invalid hasError>
+              <Field.Label>{t.quantity}</Field.Label>
+              <Input defaultValue="0" aria-invalid="true" />
+              <Field.Error>{lang === 'zh' ? '数量必须大于 0。' : 'Quantity must be greater than 0.'}</Field.Error>
+            </Field.Root>
+            <Field.Root>
+              <Field.Label>{t.selectLabel}</Field.Label>
+              <Select.Root value={venue} onValueChange={setVenue}>
+                <Select.Trigger aria-label={t.selectLabel}>
+                  <Select.Value placeholder={t.allVenues} />
+                </Select.Trigger>
+                <Select.Content>
+                  <Select.Item value="all" textValue={t.allVenues}>{t.allVenues}</Select.Item>
+                  <Select.Item value="nasdaq" textValue="NASDAQ">NASDAQ</Select.Item>
+                  <Select.Item value="nyse" textValue="NYSE">NYSE</Select.Item>
+                  <Select.Item value="arca" textValue="ARCA">ARCA</Select.Item>
+                </Select.Content>
+              </Select.Root>
+            </Field.Root>
+          </div>
+
+          <div className="ds-showcase-panel">
+            <h3>{t.choice}</h3>
+            <label className="ds-check-row">
+              <Checkbox defaultChecked />
+              <span>{lang === 'zh' ? '显示已完成' : 'Show completed'}</span>
+            </label>
+            <label className="ds-check-row">
+              <Checkbox defaultChecked="indeterminate" />
+              <span>{lang === 'zh' ? '部分选中' : 'Partially selected'}</span>
+            </label>
+            <label className="ds-check-row">
+              <Switch checked={watch} onCheckedChange={setWatch} />
+              <span>{lang === 'zh' ? '自动刷新' : 'Auto refresh'}</span>
+            </label>
+            <label className="ds-check-row">
+              <Switch defaultChecked disabled />
+              <span>{lang === 'zh' ? '禁用开启' : 'Disabled on'}</span>
+            </label>
+            <h3>{t.tabs}</h3>
+            <Tabs.Root defaultValue="overview">
+              <Tabs.List>
+                <Tabs.Trigger value="overview">{lang === 'zh' ? '概览' : 'Overview'}</Tabs.Trigger>
+                <Tabs.Trigger value="activity">{lang === 'zh' ? '活动' : 'Activity'}</Tabs.Trigger>
+              </Tabs.List>
+              <Tabs.Content value="overview">{lang === 'zh' ? '持仓与敞口。' : 'Positions and exposure.'}</Tabs.Content>
+              <Tabs.Content value="activity">{lang === 'zh' ? '最近成交。' : 'Recent fills.'}</Tabs.Content>
+            </Tabs.Root>
+          </div>
+        </div>
+      </Section>
+
+      <Section id="overlays" title={t.overlays} lede={t.overlaysLede}>
+        <div className="ds-showcase-grid">
+          <div className="ds-showcase-panel">
+            <Dialog.Root>
+              <Dialog.Trigger>{t.openDialog}</Dialog.Trigger>
+              <Dialog.Content>
+                <Dialog.Header>
+                  <Dialog.Title>{t.dialogTitle}</Dialog.Title>
+                  <Dialog.Description>{t.dialogBody}</Dialog.Description>
+                </Dialog.Header>
+                <Dialog.Body>
+                  <Field.Root>
+                    <Field.Label>{t.symbol}</Field.Label>
+                    <Input defaultValue="AAPL" />
+                  </Field.Root>
+                </Dialog.Body>
+                <Dialog.Footer>
+                  <Dialog.Close>{t.dialogCancel}</Dialog.Close>
+                  <Button variant="primary">{t.dialogSave}</Button>
+                </Dialog.Footer>
+              </Dialog.Content>
+            </Dialog.Root>
+            <div className="ds-inline" style={{ marginTop: 'var(--x-space-3)' }}>
+              <Button
+                variant="outline"
+                aria-pressed={compact}
+                onClick={() => setCompact((value) => !value)}
+              >
+                {compact ? t.densityCompact : t.densityDefault}
+              </Button>
+            </div>
+          </div>
+          <div className="ds-showcase-panel">
+            <h3>{t.feedback}</h3>
+            <Alert.Root tone="info">
+              <Alert.Title>{lang === 'zh' ? '会话将在 5 分钟后过期' : 'Session expires in 5 minutes'}</Alert.Title>
+              <Alert.Description>{lang === 'zh' ? '保存工作或继续登录。' : 'Save your work or stay signed in.'}</Alert.Description>
+            </Alert.Root>
+            <Progress value={62} max={100} label={lang === 'zh' ? '加载进度' : 'Loading progress'} />
+            <Progress label={lang === 'zh' ? '不确定进度' : 'Indeterminate progress'} />
+          </div>
+        </div>
+      </Section>
+
+      <Section id="workbench" title={t.workbench} lede={t.workbenchLede}>
+        <div className="ds-workbench" data-x-density={compact ? 'compact' : 'default'}>
+          <div className="ds-workbench-toolbar">
+            <strong>{t.positions}</strong>
+            <div className="ds-workbench-tools">
+              <Input aria-label={t.filter} placeholder={t.filter} />
+              <Select.Root value={venue} onValueChange={setVenue}>
+                <Select.Trigger aria-label={t.selectLabel}>
+                  <Select.Value placeholder={t.allVenues} />
+                </Select.Trigger>
+                <Select.Content>
+                  <Select.Item value="all" textValue={t.allVenues}>{t.allVenues}</Select.Item>
+                  <Select.Item value="nasdaq" textValue="NASDAQ">NASDAQ</Select.Item>
+                  <Select.Item value="nyse" textValue="NYSE">NYSE</Select.Item>
+                </Select.Content>
+              </Select.Root>
+              <IconButton label={t.refresh}><span aria-hidden="true">↻</span></IconButton>
+            </div>
+          </div>
+          <div className="ds-workbench-body">
+            <aside className="ds-workbench-rail" aria-label={t.filter}>
+              <p>{t.filter}</p>
+              <label className="ds-check-row"><Checkbox defaultChecked /><span>{lang === 'zh' ? '多头' : 'Long'}</span></label>
+              <label className="ds-check-row"><Checkbox defaultChecked /><span>{lang === 'zh' ? '空头' : 'Short'}</span></label>
+              <label className="ds-check-row"><Checkbox /><span>{lang === 'zh' ? '仅今日' : 'Today only'}</span></label>
+            </aside>
+            <div className="ds-workbench-grid">
+              <DataGrid
+                aria-label={t.positions}
+                rows={demoRows}
+                columns={demoColumns}
+                getRowId={(row) => row.id}
+                height={360}
+                selectionMode="multiple"
+              />
+            </div>
+            <aside className="ds-workbench-inspector" aria-label={t.inspector}>
+              <h3>{t.inspector}</h3>
+              <Field.Root>
+                <Field.Label>{t.symbol}</Field.Label>
+                <Input defaultValue="AAPL" />
+              </Field.Root>
+              <Field.Root>
+                <Field.Label>{t.quantity}</Field.Label>
+                <Input defaultValue="120" />
+              </Field.Root>
+              <Field.Root>
+                <Field.Label>{t.note}</Field.Label>
+                <Input placeholder={t.notePlaceholder} />
+              </Field.Root>
+              <label className="ds-check-row"><Switch defaultChecked /><span>{lang === 'zh' ? '监控告警' : 'Monitor alerts'}</span></label>
+              <Button variant="primary">{t.save}</Button>
+            </aside>
+          </div>
+          <footer className="ds-workbench-status">{t.status}</footer>
+        </div>
+      </Section>
+    </article>
+  )
+}

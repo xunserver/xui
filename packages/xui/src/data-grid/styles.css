@@ -5,6 +5,7 @@
     --data-grid-row-bg: var(--x-background);
     --data-grid-row-alt-bg: var(--x-surface-sunken);
     --data-grid-border: var(--x-border);
+    --data-grid-divider: var(--x-divider, var(--x-border));
     --data-grid-fg: var(--x-foreground);
     --data-grid-muted-fg: var(--x-muted-foreground);
     --data-grid-selected-bg: color-mix(
@@ -22,7 +23,8 @@
     background-color: var(--data-grid-bg);
     color: var(--data-grid-fg);
     font-family: var(--x-font-sans);
-    font-size: var(--x-font-size-sm);
+    font-size: var(--x-font-size-md);
+    font-variant-numeric: var(--x-font-variant-numeric);
     line-height: var(--x-line-height-tight);
   }
 
@@ -42,7 +44,7 @@
     display: flex;
     box-sizing: border-box;
     height: var(--data-grid-header-height);
-    border-bottom: 1px solid var(--data-grid-border);
+    border-bottom: 1px solid var(--data-grid-divider);
     background-color: var(--data-grid-header-bg);
   }
 
@@ -54,7 +56,7 @@
     min-width: 0;
     height: 100%;
     padding-inline: var(--x-space-2);
-    border-right: 1px solid var(--data-grid-border);
+    border-right: 1px solid var(--data-grid-divider);
     background-color: var(--data-grid-header-bg);
     color: var(--data-grid-muted-fg);
     font-size: var(--x-font-size-xs);
@@ -138,7 +140,7 @@
 
     display: flex;
     box-sizing: border-box;
-    border-bottom: 1px solid var(--data-grid-border);
+    border-bottom: 1px solid var(--data-grid-divider);
   }
 
   .x-data-grid-row[data-row-parity='odd'] {
@@ -164,7 +166,7 @@
     min-width: 0;
     height: 100%;
     padding-inline: var(--x-space-2);
-    border-right: 1px solid var(--data-grid-border);
+    border-right: 1px solid var(--data-grid-divider);
     background-color: var(--data-grid-current-row-bg);
     overflow: hidden;
     text-overflow: ellipsis;

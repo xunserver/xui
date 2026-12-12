@@ -15,21 +15,32 @@
   :root {
     /* Reference palette */
     --x-gray-0: #ffffff;
-    --x-gray-50: #f7f9fb;
-    --x-gray-100: #eef2f6;
-    --x-gray-200: #d5dde5;
-    --x-gray-300: #b9c4cf;
-    --x-gray-400: #9aa7b4;
-    --x-gray-500: #7b8a99;
-    --x-gray-600: #657482;
-    --x-gray-650: #5b6775;
-    --x-gray-700: #556a7f;
-    --x-gray-750: #3d4f61;
-    --x-gray-800: #263341;
-    --x-gray-850: #18212b;
-    --x-gray-875: #111820;
-    --x-gray-900: #0b0f14;
-    --x-gray-950: #070a0e;
+    --x-gray-50: #f7f8fa;
+    --x-gray-100: #edeef1;
+    --x-gray-200: #dfe1e5;
+    --x-gray-300: #c7c9ce;
+    --x-gray-400: #a1a3ab;
+    --x-gray-450: #8a8f99;
+    --x-gray-500: #858992;
+    --x-gray-600: #6a6e76;
+    --x-gray-700: #6b6f78;
+    --x-gray-800: #292a2e;
+    --x-gray-850: #222326;
+    --x-gray-875: #1c1d1f;
+    --x-gray-900: #141516;
+    --x-gray-925: #101112;
+    --x-gray-950: #08090a;
+
+    /* Text inks are separate from surfaces so light and dark can share names
+       without one theme's surface value leaking into the other's text. */
+    --x-ink-50: #f7f8f8;
+    --x-ink-400: #a1a3ab;
+    --x-ink-600: #626570;
+    --x-ink-800: #202124;
+
+    --x-indigo-400: #8994f5;
+    --x-indigo-500: #5e6ad2;
+    --x-indigo-600: #505cc4;
 
     --x-blue-400: #60a5fa;
     --x-blue-600: #2563eb;
@@ -40,9 +51,11 @@
 
     --x-green-400: #4ade80;
     --x-green-700: #15803d;
+    --x-green-800: #166534;
 
     --x-amber-400: #fbbf24;
     --x-amber-700: #a16207;
+    --x-amber-800: #854d0e;
 
     /* Reference spacing */
     --x-space-0: 0;
@@ -65,6 +78,7 @@
     --x-font-size-md: 0.8125rem;
     --x-font-size-lg: 0.9375rem;
     --x-font-size-xl: 1.125rem;
+    --x-font-size-2xl: 1rem;
     --x-line-height-tight: 1.2;
     --x-line-height-normal: 1.45;
 

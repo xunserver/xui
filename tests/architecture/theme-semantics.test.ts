@@ -11,6 +11,7 @@ const required = [
   '--x-muted-foreground',
   '--x-border',
   '--x-border-strong',
+  '--x-divider',
   '--x-primary',
   '--x-primary-foreground',
   '--x-danger',

@@ -56,6 +56,7 @@ export const routes = [
   "/guides/ai/",
   "/guides/data-grid/",
   "/live-demo/",
+  "/design-system/",
   "/en/",
   "/en/components/",
   "/en/components/button/",
@@ -111,5 +112,6 @@ export const routes = [
   "/en/guides/theming/",
   "/en/guides/ai/",
   "/en/guides/data-grid/",
-  "/en/live-demo/"
+  "/en/live-demo/",
+  "/en/design-system/"
 ]

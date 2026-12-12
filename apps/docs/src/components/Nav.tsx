@@ -41,6 +41,13 @@ export function Nav({ route }: { route: Route }) {
           {strings.liveDemo}
         </a>
         <a
+          data-testid="nav-design-system"
+          href={siteHref(lang === 'en' ? '/en/design-system/' : '/design-system/')}
+          aria-current={route.kind === 'design-system' ? 'page' : undefined}
+        >
+          {strings.designSystem}
+        </a>
+        <a
           href={siteHref(lang === 'en' ? '/en/components/' : '/components/')}
           aria-current={route.kind === 'components' ? 'page' : undefined}
         >

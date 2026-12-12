@@ -96,18 +96,18 @@ test.describe('portaled theme scope', () => {
     await expectScope(popover, 'trading-light')
     expect(await computed(popover)).toEqual({
       background: 'rgb(255, 255, 255)',
-      borderColor: 'rgb(123, 138, 153)',
+      borderColor: 'rgb(133, 137, 146)',
       borderRadius: '12px',
-      boxShadow: 'rgba(15, 23, 32, 0.12) 0px 8px 24px 0px',
+      boxShadow: 'rgba(10, 12, 16, 0.1) 0px 8px 24px 0px',
     })
 
     const dialog = await openDialog(page, 'light-dialog-trigger', 'light-dialog-content')
     await expectScope(dialog, 'trading-light')
     expect(await computed(dialog)).toEqual({
       background: 'rgb(255, 255, 255)',
-      borderColor: 'rgb(123, 138, 153)',
+      borderColor: 'rgb(133, 137, 146)',
       borderRadius: '12px',
-      boxShadow: 'rgba(15, 23, 32, 0.2) 0px 24px 64px 0px',
+      boxShadow: 'rgba(10, 12, 16, 0.18) 0px 24px 64px 0px',
     })
     await page.keyboard.press('Escape')
 
@@ -117,9 +117,9 @@ test.describe('portaled theme scope', () => {
     await expectScope(selectContent, 'trading-light')
     expect(await computed(selectContent)).toEqual({
       background: 'rgb(255, 255, 255)',
-      borderColor: 'rgb(123, 138, 153)',
+      borderColor: 'rgb(133, 137, 146)',
       borderRadius: '12px',
-      boxShadow: 'rgba(15, 23, 32, 0.12) 0px 8px 24px 0px',
+      boxShadow: 'rgba(10, 12, 16, 0.1) 0px 8px 24px 0px',
     })
     await page.keyboard.press('Escape')
 
@@ -129,9 +129,9 @@ test.describe('portaled theme scope', () => {
     await expectScope(comboboxContent, 'trading-light')
     expect(await computed(comboboxContent)).toEqual({
       background: 'rgb(255, 255, 255)',
-      borderColor: 'rgb(123, 138, 153)',
+      borderColor: 'rgb(133, 137, 146)',
       borderRadius: '12px',
-      boxShadow: 'rgba(15, 23, 32, 0.12) 0px 8px 24px 0px',
+      boxShadow: 'rgba(10, 12, 16, 0.1) 0px 8px 24px 0px',
     })
   })
 })
@@ -165,7 +165,7 @@ test('controlled nested trading-light overlay without a Trigger inherits the lig
   expect(await computed(lightDrawer)).toMatchObject({ background: 'rgb(255, 255, 255)' })
   expect(
     await lightDrawer.evaluate((element) => getComputedStyle(element).borderInlineStartColor),
-  ).toBe('rgb(123, 138, 153)')
+  ).toBe('rgb(133, 137, 146)')
   await page.keyboard.press('Escape')
   await expect(lightDrawer).toHaveCount(0)
 })
@@ -206,7 +206,9 @@ async function expectNoTriggerScope(
   const tooltip =
     expectedTheme === 'company'
       ? { background: 'rgb(4, 47, 46)', border: 'rgb(19, 78, 74)' }
-      : { background: 'rgb(11, 15, 20)', border: 'rgb(101, 116, 130)' }
+      : expectedTheme === 'trading-light'
+        ? { background: 'rgb(32, 33, 36)', border: 'rgb(107, 111, 120)' }
+        : { background: 'rgb(247, 248, 248)', border: 'rgb(138, 143, 153)' }
   expect(colors.background).toBe(name === 'tooltip' ? tooltip.background : 'rgb(255, 255, 255)')
   expect(colors.topWidth === '0px' ? colors.inline : colors.top).toBe(
     name === 'tooltip' ? tooltip.border : expectedBorder,
@@ -228,7 +230,7 @@ test('every nested trading-light overlay without a Trigger inherits light tokens
     'runs on light-capable fixtures',
   )
   for (const name of NO_TRIGGER_OVERLAYS) {
-    await expectNoTriggerScope(page, name, 'trading-light', 'rgb(123, 138, 153)')
+    await expectNoTriggerScope(page, name, 'trading-light', 'rgb(133, 137, 146)')
   }
 })
 

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceHash": "sha256:7d983514941ee16aff592875469808b51f8e4815d57771e203b549013c9b757d",
+  "sourceHash": "sha256:826056ca519973d60527dc254f5e30c0bcde4587fe75e660c7c3d894bc5888f0",
   "generatedBy": "scripts/docs/build.mjs",
   "releaseStage": "pre-1.0",
   "defaultLocale": "zh-CN",
@@ -88,8 +88,8 @@
     {
       "name": "--x-background",
       "values": {
-        "trading-dark": "#0b0f14",
-        "trading-light": "#f7f9fb",
+        "trading-dark": "#08090a",
+        "trading-light": "#f7f8fa",
         "company": "#f0fdfa"
       }
     },
@@ -103,16 +103,16 @@
     {
       "name": "--x-border",
       "values": {
-        "trading-dark": "#556a7f",
-        "trading-light": "#7b8a99",
+        "trading-dark": "#6a6e76",
+        "trading-light": "#858992",
         "company": "#0f766e"
       }
     },
     {
       "name": "--x-border-strong",
       "values": {
-        "trading-dark": "#7b8a99",
-        "trading-light": "#657482",
+        "trading-dark": "#8a8f99",
+        "trading-light": "#6b6f78",
         "company": "#134e4a"
       }
     },
@@ -132,18 +132,25 @@
       }
     },
     {
+      "name": "--x-divider",
+      "values": {
+        "trading-dark": "#292a2e",
+        "trading-light": "#dfe1e5"
+      }
+    },
+    {
       "name": "--x-focus-ring",
       "values": {
-        "trading-dark": "#60a5fa",
-        "trading-light": "#2563eb",
+        "trading-dark": "#8994f5",
+        "trading-light": "#505cc4",
         "company": "#0d9488"
       }
     },
     {
       "name": "--x-foreground",
       "values": {
-        "trading-dark": "#eef2f6",
-        "trading-light": "#0b0f14",
+        "trading-dark": "#f7f8f8",
+        "trading-light": "#202124",
         "company": "#042f2e"
       }
     },
@@ -179,24 +186,24 @@
     {
       "name": "--x-muted",
       "values": {
-        "trading-dark": "#263341",
-        "trading-light": "#eef2f6",
+        "trading-dark": "#222326",
+        "trading-light": "#edeef1",
         "company": "#ccfbf1"
       }
     },
     {
       "name": "--x-muted-foreground",
       "values": {
-        "trading-dark": "#9aa7b4",
-        "trading-light": "#5b6775",
+        "trading-dark": "#a1a3ab",
+        "trading-light": "#626570",
         "company": "#115e59"
       }
     },
     {
       "name": "--x-primary",
       "values": {
-        "trading-dark": "#2563eb",
-        "trading-light": "#1d4ed8",
+        "trading-dark": "#5e6ad2",
+        "trading-light": "#5e6ad2",
         "company": "#0f766e"
       }
     },
@@ -249,16 +256,16 @@
     {
       "name": "--x-shadow-floating",
       "values": {
-        "trading-dark": "0 8px 24px rgb(0 0 0 / 0.45)",
-        "trading-light": "0 8px 24px rgb(15 23 32 / 0.12)",
+        "trading-dark": "0 8px 24px rgb(0 0 0 / 0.5)",
+        "trading-light": "0 8px 24px rgb(10 12 16 / 0.1)",
         "company": "0 8px 24px rgb(4 47 46 / 0.12)"
       }
     },
     {
       "name": "--x-shadow-modal",
       "values": {
-        "trading-dark": "0 24px 64px rgb(0 0 0 / 0.6)",
-        "trading-light": "0 24px 64px rgb(15 23 32 / 0.2)",
+        "trading-dark": "0 24px 64px rgb(0 0 0 / 0.65)",
+        "trading-light": "0 24px 64px rgb(10 12 16 / 0.18)",
         "company": "0 24px 64px rgb(4 47 46 / 0.2)"
       }
     },
@@ -266,14 +273,14 @@
       "name": "--x-success",
       "values": {
         "trading-dark": "#4ade80",
-        "trading-light": "#15803d",
+        "trading-light": "#166534",
         "company": "#15803d"
       }
     },
     {
       "name": "--x-surface",
       "values": {
-        "trading-dark": "#111820",
+        "trading-dark": "#141516",
         "trading-light": "#ffffff",
         "company": "#ffffff"
       }
@@ -281,7 +288,7 @@
     {
       "name": "--x-surface-raised",
       "values": {
-        "trading-dark": "#18212b",
+        "trading-dark": "#1c1d1f",
         "trading-light": "#ffffff",
         "company": "#ffffff"
       }
@@ -289,8 +296,8 @@
     {
       "name": "--x-surface-sunken",
       "values": {
-        "trading-dark": "#070a0e",
-        "trading-light": "#eef2f6",
+        "trading-dark": "#101112",
+        "trading-light": "#edeef1",
         "company": "#ccfbf1"
       }
     },
@@ -298,7 +305,7 @@
       "name": "--x-warning",
       "values": {
         "trading-dark": "#fbbf24",
-        "trading-light": "#a16207",
+        "trading-light": "#854d0e",
         "company": "#a16207"
       }
     }

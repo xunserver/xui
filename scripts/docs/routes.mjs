@@ -12,6 +12,7 @@ export function docRoutes(componentSlugs) {
     ...componentSlugs.map((slug) => `/components/${slug}/`),
     ...GUIDE_ROUTES,
     '/live-demo/',
+    '/design-system/',
   ]
   const en = zh.map((route) => (route === '/' ? '/en/' : `/en${route}`))
   return { zh, en }

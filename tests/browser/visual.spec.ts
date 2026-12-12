@@ -451,7 +451,7 @@ test('captures the Phase 6 state matrix', async ({ page }, testInfo) => {
     const style = getComputedStyle(element)
     return { opacity: style.opacity, cursor: style.cursor }
   })
-  expect(disabledStyle).toEqual({ opacity: '0.55', cursor: 'not-allowed' })
+  expect(disabledStyle).toEqual({ opacity: '0.7', cursor: 'not-allowed' })
   await capture(page, testInfo, 'toolbar--trading-dark--compact--disabled', disabledItem)
 
   await openProbe(page, 'toolbar', 'trading-dark', 'compact', 'default')

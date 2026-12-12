@@ -20,9 +20,9 @@ const THEME_COLORS: Record<string, Record<string, string>> = {
   'trading-light': {
     '--x-surface': 'rgb(255, 255, 255)',
     '--x-surface-raised': 'rgb(255, 255, 255)',
-    '--x-foreground': 'rgb(11, 15, 20)',
-    '--x-border': 'rgb(123, 138, 153)',
-    '--x-border-strong': 'rgb(101, 116, 130)',
+    '--x-foreground': 'rgb(32, 33, 36)',
+    '--x-border': 'rgb(133, 137, 146)',
+    '--x-border-strong': 'rgb(107, 111, 120)',
   },
 }
 
