@@ -38,6 +38,7 @@ const historical = [
   'docs/adr/',
   'docs/reviews/',
   'docs/superpowers/plans/',
+  'docs/release/',
   'packages/xui/CHANGELOG.md',
 ]
 

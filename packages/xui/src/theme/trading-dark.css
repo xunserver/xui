@@ -12,24 +12,25 @@
   [data-x-theme='trading-dark'] {
     color-scheme: dark;
 
-    --x-background: var(--x-gray-900);
-    --x-foreground: var(--x-gray-100);
-    --x-surface: var(--x-gray-875);
-    --x-surface-raised: var(--x-gray-850);
-    --x-surface-sunken: var(--x-gray-950);
-    --x-muted: var(--x-gray-800);
-    --x-muted-foreground: var(--x-gray-400);
-    --x-border: var(--x-gray-700);
-    --x-border-strong: var(--x-gray-500);
-    --x-primary: var(--x-blue-600);
+    --x-background: var(--x-gray-950);
+    --x-foreground: var(--x-ink-50);
+    --x-surface: var(--x-gray-900);
+    --x-surface-raised: var(--x-gray-875);
+    --x-surface-sunken: var(--x-gray-925);
+    --x-muted: var(--x-gray-850);
+    --x-muted-foreground: var(--x-ink-400);
+    --x-border: var(--x-gray-600);
+    --x-border-strong: var(--x-gray-450);
+    --x-divider: var(--x-gray-800);
+    --x-primary: var(--x-indigo-500);
     --x-primary-foreground: var(--x-gray-0);
     --x-danger: var(--x-red-400);
     --x-success: var(--x-green-400);
     --x-warning: var(--x-amber-400);
     --x-info: var(--x-blue-400);
-    --x-focus-ring: var(--x-blue-400);
-    --x-shadow-floating: 0 8px 24px rgb(0 0 0 / 0.45);
-    --x-shadow-modal: 0 24px 64px rgb(0 0 0 / 0.6);
+    --x-focus-ring: var(--x-indigo-400);
+    --x-shadow-floating: 0 8px 24px rgb(0 0 0 / 0.5);
+    --x-shadow-modal: 0 24px 64px rgb(0 0 0 / 0.65);
     --x-radius-control: var(--x-radius-sm);
     --x-radius-surface: var(--x-radius-md);
     --x-radius-overlay: var(--x-radius-lg);

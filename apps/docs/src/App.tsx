@@ -8,6 +8,7 @@ import { ComponentsPage } from './pages/ComponentsPage'
 import { ComponentPage } from './pages/ComponentPage'
 import { GuidePage } from './pages/GuidePage'
 import { DemoPage } from './pages/DemoPage'
+import { DesignSystemPage } from './pages/DesignSystemPage'
 import { HomePage } from './pages/HomePage'
 import { NotFoundPage } from './pages/NotFoundPage'
 
@@ -17,6 +18,8 @@ function RoutePage({ route }: { route: Route }) {
       return <HomePage lang={route.lang} />
     case 'demo':
       return <DemoPage lang={route.lang} />
+    case 'design-system':
+      return <DesignSystemPage lang={route.lang} />
     case 'components':
       return <ComponentsPage lang={route.lang} />
     case 'component':
@@ -120,6 +123,7 @@ export function renderRouteTitle(path: string): string {
     return `${labels[route.slug]} · XUI`
   }
   if (route.kind === 'demo') return `${strings.demoTitle} · XUI`
+  if (route.kind === 'design-system') return `${strings.designSystem} · XUI`
   if (route.kind === 'components') return `${strings.componentsTitle} · XUI`
   return route.lang === 'zh' ? 'XUI 中文文档' : 'XUI documentation'
 }

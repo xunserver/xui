@@ -1,0 +1,1979 @@
+{
+  "from": "fdd9dc0",
+  "fromSha": "fdd9dc098639ebf835cb15b8c6e26b639f484918",
+  "to": "9eb454b",
+  "toSha": "9eb454be53de57e1858fb508686f820a1fb7ccae",
+  "reason": "Fixed head this-round diff (reviewer measurement)",
+  "command": "node docs/release/xui-2.0-p0-fixes/review-baselines.mjs --from fdd9dc0 --to 9eb454b --out docs/release/xui-2.0-p0-fixes/baseline-review-fdd9dc0-9eb454b --reason \"Fixed head this-round diff (reviewer measurement)\"",
+  "count": 38,
+  "groups": {
+    "company-theme": {
+      "count": 34,
+      "changedPixels": 217356,
+      "sizeChanges": 3,
+      "wholesale": 0,
+      "anomalies": 14
+    },
+    "visual-theme": {
+      "count": 4,
+      "changedPixels": 11680,
+      "sizeChanges": 0,
+      "wholesale": 0,
+      "anomalies": 0
+    }
+  },
+  "files": [
+    {
+      "file": "tests/visual/__screenshots__/company-theme/accordion--company--compact--closed.png",
+      "project": "company-theme",
+      "status": "changed",
+      "reason": "Fixed head this-round diff (reviewer measurement)",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": true,
+      "width": 1280,
+      "height": 68,
+      "sizeBefore": [
+        1280,
+        68
+      ],
+      "sizeAfter": [
+        1280,
+        68
+      ],
+      "changed": 7731,
+      "total": 87040,
+      "ratio": 0.08882123161764706,
+      "bbox": [
+        0,
+        0,
+        1280,
+        68
+      ],
+      "colors": [
+        {
+          "color": "rgba(15,118,110,255)",
+          "count": 3808
+        },
+        {
+          "color": "rgba(255,255,255,255)",
+          "count": 2556
+        },
+        {
+          "color": "rgba(240,253,250,255)",
+          "count": 1283
+        },
+        {
+          "color": "rgba(232,242,241,255)",
+          "count": 6
+        },
+        {
+          "color": "rgba(36,130,123,255)",
+          "count": 4
+        },
+        {
+          "color": "rgba(80,157,150,255)",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/company-theme/accordion--company--compact--open.png",
+      "project": "company-theme",
+      "status": "changed",
+      "reason": "Fixed head this-round diff (reviewer measurement)",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": true,
+      "width": 1280,
+      "height": 102,
+      "sizeBefore": [
+        1280,
+        102
+      ],
+      "sizeAfter": [
+        1280,
+        102
+      ],
+      "changed": 8275,
+      "total": 130560,
+      "ratio": 0.06338082107843138,
+      "bbox": [
+        0,
+        0,
+        1280,
+        102
+      ],
+      "colors": [
+        {
+          "color": "rgba(15,118,110,255)",
+          "count": 3808
+        },
+        {
+          "color": "rgba(255,255,255,255)",
+          "count": 2677
+        },
+        {
+          "color": "rgba(240,253,250,255)",
+          "count": 1283
+        },
+        {
+          "color": "rgba(4,47,46,255)",
+          "count": 24
+        },
+        {
+          "color": "rgba(255,242,202,255)",
+          "count": 14
+        },
+        {
+          "color": "rgba(113,203,241,255)",
+          "count": 11
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/company-theme/alert--company--compact--default.png",
+      "project": "company-theme",
+      "status": "changed",
+      "reason": "Fixed head this-round diff (reviewer measurement)",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": true,
+      "width": 1280,
+      "height": 88,
+      "sizeBefore": [
+        1280,
+        88
+      ],
+      "sizeAfter": [
+        1280,
+        88
+      ],
+      "changed": 8909,
+      "total": 112640,
+      "ratio": 0.0790926846590909,
+      "bbox": [
+        0,
+        0,
+        1280,
+        88
+      ],
+      "colors": [
+        {
+          "color": "rgba(185,28,28,255)",
+          "count": 2548
+        },
+        {
+          "color": "rgba(240,253,250,255)",
+          "count": 1280
+        },
+        {
+          "color": "rgba(255,255,255,255)",
+          "count": 739
+        },
+        {
+          "color": "rgba(249,237,237,255)",
+          "count": 148
+        },
+        {
+          "color": "rgba(249,235,235,255)",
+          "count": 140
+        },
+        {
+          "color": "rgba(251,243,243,255)",
+          "count": 140
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/company-theme/alert-dialog--company--compact--closed.png",
+      "project": "company-theme",
+      "status": "changed",
+      "reason": "Fixed head this-round diff (reviewer measurement)",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": false,
+      "width": 1280,
+      "height": 29,
+      "sizeBefore": [
+        1280,
+        29
+      ],
+      "sizeAfter": [
+        1280,
+        29
+      ],
+      "changed": 532,
+      "total": 37120,
+      "ratio": 0.014331896551724137,
+      "bbox": [
+        0,
+        0,
+        126,
+        29
+      ],
+      "colors": [
+        {
+          "color": "rgba(15,118,110,255)",
+          "count": 238
+        },
+        {
+          "color": "rgba(240,253,250,255)",
+          "count": 126
+        },
+        {
+          "color": "rgba(255,255,255,255)",
+          "count": 124
+        },
+        {
+          "color": "rgba(215,232,231,255)",
+          "count": 8
+        },
+        {
+          "color": "rgba(217,239,235,255)",
+          "count": 6
+        },
+        {
+          "color": "rgba(129,186,181,255)",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/company-theme/avatar--company--compact--default.png",
+      "project": "company-theme",
+      "status": "changed",
+      "reason": "Fixed head this-round diff (reviewer measurement)",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": false,
+      "width": 1280,
+      "height": 41,
+      "sizeBefore": [
+        1280,
+        41
+      ],
+      "sizeAfter": [
+        1280,
+        41
+      ],
+      "changed": 461,
+      "total": 52480,
+      "ratio": 0.008784298780487806,
+      "bbox": [
+        0,
+        0,
+        72,
+        41
+      ],
+      "colors": [
+        {
+          "color": "rgba(255,255,255,255)",
+          "count": 119
+        },
+        {
+          "color": "rgba(240,253,250,255)",
+          "count": 78
+        },
+        {
+          "color": "rgba(4,47,46,255)",
+          "count": 27
+        },
+        {
+          "color": "rgba(252,255,254,255)",
+          "count": 20
+        },
+        {
+          "color": "rgba(254,255,255,255)",
+          "count": 18
+        },
+        {
+          "color": "rgba(241,253,250,255)",
+          "count": 12
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/company-theme/badge--company--compact--default.png",
+      "project": "company-theme",
+      "status": "changed",
+      "reason": "Fixed head this-round diff (reviewer measurement)",
+      "sizeChanged": true,
+      "wholesale": false,
+      "anomaly": true,
+      "width": 1280,
+      "height": 24,
+      "sizeBefore": [
+        1280,
+        24
+      ],
+      "sizeAfter": [
+        1280,
+        23
+      ],
+      "changed": 2500,
+      "total": 30720,
+      "ratio": 0.08138020833333333,
+      "bbox": [
+        0,
+        0,
+        1280,
+        24
+      ],
+      "colors": [
+        {
+          "color": "rgba(0,0,0,0)",
+          "count": 1280
+        },
+        {
+          "color": "rgba(207,234,221,255)",
+          "count": 75
+        },
+        {
+          "color": "rgba(228,230,213,255)",
+          "count": 57
+        },
+        {
+          "color": "rgba(232,219,216,255)",
+          "count": 54
+        },
+        {
+          "color": "rgba(15,118,110,255)",
+          "count": 52
+        },
+        {
+          "color": "rgba(204,251,241,255)",
+          "count": 49
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/company-theme/breadcrumb--company--compact--default.png",
+      "project": "company-theme",
+      "status": "changed",
+      "reason": "Fixed head this-round diff (reviewer measurement)",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": false,
+      "width": 1280,
+      "height": 31,
+      "sizeBefore": [
+        1280,
+        31
+      ],
+      "sizeAfter": [
+        1280,
+        31
+      ],
+      "changed": 869,
+      "total": 39680,
+      "ratio": 0.021900201612903226,
+      "bbox": [
+        1,
+        0,
+        159,
+        21
+      ],
+      "colors": [
+        {
+          "color": "rgba(240,253,250,255)",
+          "count": 197
+        },
+        {
+          "color": "rgba(17,94,89,255)",
+          "count": 20
+        },
+        {
+          "color": "rgba(4,47,46,255)",
+          "count": 18
+        },
+        {
+          "color": "rgba(233,253,250,255)",
+          "count": 15
+        },
+        {
+          "color": "rgba(240,253,244,255)",
+          "count": 12
+        },
+        {
+          "color": "rgba(240,243,209,255)",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/company-theme/calendar--company--compact--default.png",
+      "project": "company-theme",
+      "status": "changed",
+      "reason": "Fixed head this-round diff (reviewer measurement)",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": false,
+      "width": 1280,
+      "height": 232,
+      "sizeBefore": [
+        1280,
+        232
+      ],
+      "sizeAfter": [
+        1280,
+        232
+      ],
+      "changed": 2603,
+      "total": 296960,
+      "ratio": 0.008765490301724138,
+      "bbox": [
+        0,
+        0,
+        280,
+        232
+      ],
+      "colors": [
+        {
+          "color": "rgba(255,255,255,255)",
+          "count": 610
+        },
+        {
+          "color": "rgba(15,118,110,255)",
+          "count": 560
+        },
+        {
+          "color": "rgba(229,244,241,255)",
+          "count": 200
+        },
+        {
+          "color": "rgba(17,94,89,255)",
+          "count": 115
+        },
+        {
+          "color": "rgba(230,245,242,255)",
+          "count": 28
+        },
+        {
+          "color": "rgba(238,251,248,255)",
+          "count": 26
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/company-theme/card--company--compact--default.png",
+      "project": "company-theme",
+      "status": "changed",
+      "reason": "Fixed head this-round diff (reviewer measurement)",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": true,
+      "width": 1280,
+      "height": 156,
+      "sizeBefore": [
+        1280,
+        156
+      ],
+      "sizeAfter": [
+        1280,
+        156
+      ],
+      "changed": 12790,
+      "total": 199680,
+      "ratio": 0.06405248397435898,
+      "bbox": [
+        0,
+        0,
+        1280,
+        156
+      ],
+      "colors": [
+        {
+          "color": "rgba(15,118,110,255)",
+          "count": 5184
+        },
+        {
+          "color": "rgba(255,255,255,255)",
+          "count": 4420
+        },
+        {
+          "color": "rgba(240,253,250,255)",
+          "count": 1283
+        },
+        {
+          "color": "rgba(4,47,46,255)",
+          "count": 136
+        },
+        {
+          "color": "rgba(247,255,255,255)",
+          "count": 47
+        },
+        {
+          "color": "rgba(239,255,255,255)",
+          "count": 25
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/company-theme/collapsible--company--compact--closed.png",
+      "project": "company-theme",
+      "status": "changed",
+      "reason": "Fixed head this-round diff (reviewer measurement)",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": false,
+      "width": 1280,
+      "height": 25,
+      "sizeBefore": [
+        1280,
+        25
+      ],
+      "sizeAfter": [
+        1280,
+        25
+      ],
+      "changed": 6,
+      "total": 32000,
+      "ratio": 0.0001875,
+      "bbox": [
+        1,
+        0,
+        8,
+        1
+      ],
+      "colors": [
+        {
+          "color": "rgba(240,253,250,255)",
+          "count": 6
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/company-theme/collapsible--company--compact--open.png",
+      "project": "company-theme",
+      "status": "changed",
+      "reason": "Fixed head this-round diff (reviewer measurement)",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": false,
+      "width": 1280,
+      "height": 47,
+      "sizeBefore": [
+        1280,
+        47
+      ],
+      "sizeAfter": [
+        1280,
+        47
+      ],
+      "changed": 746,
+      "total": 60160,
+      "ratio": 0.012400265957446808,
+      "bbox": [
+        1,
+        0,
+        120,
+        43
+      ],
+      "colors": [
+        {
+          "color": "rgba(240,253,250,255)",
+          "count": 158
+        },
+        {
+          "color": "rgba(4,47,46,255)",
+          "count": 30
+        },
+        {
+          "color": "rgba(240,253,237,255)",
+          "count": 11
+        },
+        {
+          "color": "rgba(240,246,218,255)",
+          "count": 11
+        },
+        {
+          "color": "rgba(232,253,250,255)",
+          "count": 11
+        },
+        {
+          "color": "rgba(225,253,250,255)",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/company-theme/context-menu--company--compact--closed.png",
+      "project": "company-theme",
+      "status": "changed",
+      "reason": "Fixed head this-round diff (reviewer measurement)",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": false,
+      "width": 1280,
+      "height": 75,
+      "sizeBefore": [
+        1280,
+        75
+      ],
+      "sizeAfter": [
+        1280,
+        75
+      ],
+      "changed": 4470,
+      "total": 96000,
+      "ratio": 0.0465625,
+      "bbox": [
+        0,
+        0,
+        1280,
+        75
+      ],
+      "colors": [
+        {
+          "color": "rgba(204,251,241,255)",
+          "count": 1306
+        },
+        {
+          "color": "rgba(15,118,110,255)",
+          "count": 1300
+        },
+        {
+          "color": "rgba(240,253,250,255)",
+          "count": 1280
+        },
+        {
+          "color": "rgba(158,219,209,255)",
+          "count": 204
+        },
+        {
+          "color": "rgba(61,150,142,255)",
+          "count": 204
+        },
+        {
+          "color": "rgba(157,219,209,255)",
+          "count": 50
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/company-theme/date-picker--company--compact--default.png",
+      "project": "company-theme",
+      "status": "changed",
+      "reason": "Fixed head this-round diff (reviewer measurement)",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": false,
+      "width": 1280,
+      "height": 31,
+      "sizeBefore": [
+        1280,
+        31
+      ],
+      "sizeAfter": [
+        1280,
+        31
+      ],
+      "changed": 1296,
+      "total": 39680,
+      "ratio": 0.032661290322580645,
+      "bbox": [
+        0,
+        0,
+        318,
+        31
+      ],
+      "colors": [
+        {
+          "color": "rgba(15,118,110,255)",
+          "count": 620
+        },
+        {
+          "color": "rgba(240,253,250,255)",
+          "count": 318
+        },
+        {
+          "color": "rgba(255,255,255,255)",
+          "count": 314
+        },
+        {
+          "color": "rgba(215,232,231,255)",
+          "count": 8
+        },
+        {
+          "color": "rgba(217,239,235,255)",
+          "count": 6
+        },
+        {
+          "color": "rgba(129,186,181,255)",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/company-theme/description-list--company--compact--default.png",
+      "project": "company-theme",
+      "status": "changed",
+      "reason": "Fixed head this-round diff (reviewer measurement)",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": false,
+      "width": 1280,
+      "height": 35,
+      "sizeBefore": [
+        1280,
+        35
+      ],
+      "sizeAfter": [
+        1280,
+        35
+      ],
+      "changed": 934,
+      "total": 44800,
+      "ratio": 0.020848214285714286,
+      "bbox": [
+        0,
+        0,
+        98,
+        34
+      ],
+      "colors": [
+        {
+          "color": "rgba(240,253,250,255)",
+          "count": 197
+        },
+        {
+          "color": "rgba(4,47,46,255)",
+          "count": 21
+        },
+        {
+          "color": "rgba(233,253,250,255)",
+          "count": 19
+        },
+        {
+          "color": "rgba(17,94,89,255)",
+          "count": 16
+        },
+        {
+          "color": "rgba(240,253,244,255)",
+          "count": 11
+        },
+        {
+          "color": "rgba(232,253,250,255)",
+          "count": 9
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/company-theme/drawer--company--compact--closed.png",
+      "project": "company-theme",
+      "status": "changed",
+      "reason": "Fixed head this-round diff (reviewer measurement)",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": false,
+      "width": 1280,
+      "height": 29,
+      "sizeBefore": [
+        1280,
+        29
+      ],
+      "sizeAfter": [
+        1280,
+        29
+      ],
+      "changed": 504,
+      "total": 37120,
+      "ratio": 0.013577586206896551,
+      "bbox": [
+        0,
+        0,
+        119,
+        29
+      ],
+      "colors": [
+        {
+          "color": "rgba(15,118,110,255)",
+          "count": 224
+        },
+        {
+          "color": "rgba(240,253,250,255)",
+          "count": 119
+        },
+        {
+          "color": "rgba(255,255,255,255)",
+          "count": 117
+        },
+        {
+          "color": "rgba(215,232,231,255)",
+          "count": 8
+        },
+        {
+          "color": "rgba(217,239,235,255)",
+          "count": 6
+        },
+        {
+          "color": "rgba(129,186,181,255)",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/company-theme/dropdown-menu--company--compact--closed.png",
+      "project": "company-theme",
+      "status": "changed",
+      "reason": "Fixed head this-round diff (reviewer measurement)",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": false,
+      "width": 1280,
+      "height": 29,
+      "sizeBefore": [
+        1280,
+        29
+      ],
+      "sizeAfter": [
+        1280,
+        29
+      ],
+      "changed": 364,
+      "total": 37120,
+      "ratio": 0.009806034482758621,
+      "bbox": [
+        0,
+        0,
+        84,
+        29
+      ],
+      "colors": [
+        {
+          "color": "rgba(15,118,110,255)",
+          "count": 154
+        },
+        {
+          "color": "rgba(240,253,250,255)",
+          "count": 84
+        },
+        {
+          "color": "rgba(255,255,255,255)",
+          "count": 82
+        },
+        {
+          "color": "rgba(215,232,231,255)",
+          "count": 8
+        },
+        {
+          "color": "rgba(217,239,235,255)",
+          "count": 6
+        },
+        {
+          "color": "rgba(129,186,181,255)",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/company-theme/dropdown-menu--company--compact--open.png",
+      "project": "company-theme",
+      "status": "changed",
+      "reason": "Fixed head this-round diff (reviewer measurement)",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": false,
+      "width": 170,
+      "height": 184,
+      "sizeBefore": [
+        170,
+        184
+      ],
+      "sizeAfter": [
+        170,
+        184
+      ],
+      "changed": 120,
+      "total": 31280,
+      "ratio": 0.0038363171355498722,
+      "bbox": [
+        0,
+        0,
+        170,
+        184
+      ],
+      "colors": [
+        {
+          "color": "rgba(18,21,22,255)",
+          "count": 32
+        },
+        {
+          "color": "rgba(14,116,108,255)",
+          "count": 14
+        },
+        {
+          "color": "rgba(19,22,22,255)",
+          "count": 10
+        },
+        {
+          "color": "rgba(19,22,23,255)",
+          "count": 4
+        },
+        {
+          "color": "rgba(18,22,23,255)",
+          "count": 4
+        },
+        {
+          "color": "rgba(37,92,88,255)",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/company-theme/empty-state--company--compact--default.png",
+      "project": "company-theme",
+      "status": "changed",
+      "reason": "Fixed head this-round diff (reviewer measurement)",
+      "sizeChanged": true,
+      "wholesale": false,
+      "anomaly": true,
+      "width": 1280,
+      "height": 145,
+      "sizeBefore": [
+        1280,
+        145
+      ],
+      "sizeAfter": [
+        1280,
+        144
+      ],
+      "changed": 3218,
+      "total": 185600,
+      "ratio": 0.017338362068965517,
+      "bbox": [
+        0,
+        0,
+        1280,
+        145
+      ],
+      "colors": [
+        {
+          "color": "rgba(0,0,0,0)",
+          "count": 1280
+        },
+        {
+          "color": "rgba(240,253,250,255)",
+          "count": 323
+        },
+        {
+          "color": "rgba(255,255,255,255)",
+          "count": 94
+        },
+        {
+          "color": "rgba(4,47,46,255)",
+          "count": 90
+        },
+        {
+          "color": "rgba(17,94,89,255)",
+          "count": 23
+        },
+        {
+          "color": "rgba(233,253,250,255)",
+          "count": 19
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/company-theme/kbd--company--compact--default.png",
+      "project": "company-theme",
+      "status": "changed",
+      "reason": "Fixed head this-round diff (reviewer measurement)",
+      "sizeChanged": true,
+      "wholesale": false,
+      "anomaly": true,
+      "width": 1280,
+      "height": 21,
+      "sizeBefore": [
+        1280,
+        21
+      ],
+      "sizeAfter": [
+        1280,
+        20
+      ],
+      "changed": 1659,
+      "total": 26880,
+      "ratio": 0.06171875,
+      "bbox": [
+        0,
+        0,
+        1280,
+        21
+      ],
+      "colors": [
+        {
+          "color": "rgba(0,0,0,0)",
+          "count": 1280
+        },
+        {
+          "color": "rgba(255,255,255,255)",
+          "count": 107
+        },
+        {
+          "color": "rgba(15,118,110,255)",
+          "count": 54
+        },
+        {
+          "color": "rgba(240,253,250,255)",
+          "count": 18
+        },
+        {
+          "color": "rgba(4,47,46,255)",
+          "count": 15
+        },
+        {
+          "color": "rgba(215,232,231,255)",
+          "count": 8
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/company-theme/locale--company--compact--default.png",
+      "project": "company-theme",
+      "status": "changed",
+      "reason": "Fixed head this-round diff (reviewer measurement)",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": false,
+      "width": 1280,
+      "height": 25,
+      "sizeBefore": [
+        1280,
+        25
+      ],
+      "sizeAfter": [
+        1280,
+        25
+      ],
+      "changed": 928,
+      "total": 32000,
+      "ratio": 0.029,
+      "bbox": [
+        0,
+        0,
+        218,
+        25
+      ],
+      "colors": [
+        {
+          "color": "rgba(15,118,110,255)",
+          "count": 408
+        },
+        {
+          "color": "rgba(240,253,250,255)",
+          "count": 218
+        },
+        {
+          "color": "rgba(255,255,255,255)",
+          "count": 214
+        },
+        {
+          "color": "rgba(215,232,231,255)",
+          "count": 16
+        },
+        {
+          "color": "rgba(217,239,235,255)",
+          "count": 14
+        },
+        {
+          "color": "rgba(129,186,181,255)",
+          "count": 8
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/company-theme/pagination--company--compact--default.png",
+      "project": "company-theme",
+      "status": "changed",
+      "reason": "Fixed head this-round diff (reviewer measurement)",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": false,
+      "width": 1280,
+      "height": 60,
+      "sizeBefore": [
+        1280,
+        60
+      ],
+      "sizeAfter": [
+        1280,
+        60
+      ],
+      "changed": 1356,
+      "total": 76800,
+      "ratio": 0.01765625,
+      "bbox": [
+        1,
+        0,
+        273,
+        48
+      ],
+      "colors": [
+        {
+          "color": "rgba(15,118,110,255)",
+          "count": 277
+        },
+        {
+          "color": "rgba(240,253,250,255)",
+          "count": 236
+        },
+        {
+          "color": "rgba(255,255,255,255)",
+          "count": 217
+        },
+        {
+          "color": "rgba(217,239,235,255)",
+          "count": 56
+        },
+        {
+          "color": "rgba(215,232,231,255)",
+          "count": 48
+        },
+        {
+          "color": "rgba(129,186,181,255)",
+          "count": 24
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/company-theme/panel--company--compact--default.png",
+      "project": "company-theme",
+      "status": "changed",
+      "reason": "Fixed head this-round diff (reviewer measurement)",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": true,
+      "width": 1280,
+      "height": 79,
+      "sizeBefore": [
+        1280,
+        79
+      ],
+      "sizeAfter": [
+        1280,
+        79
+      ],
+      "changed": 8704,
+      "total": 101120,
+      "ratio": 0.08607594936708861,
+      "bbox": [
+        0,
+        0,
+        1280,
+        79
+      ],
+      "colors": [
+        {
+          "color": "rgba(15,118,110,255)",
+          "count": 3808
+        },
+        {
+          "color": "rgba(255,255,255,255)",
+          "count": 2752
+        },
+        {
+          "color": "rgba(240,253,250,255)",
+          "count": 1283
+        },
+        {
+          "color": "rgba(4,47,46,255)",
+          "count": 39
+        },
+        {
+          "color": "rgba(239,255,255,255)",
+          "count": 17
+        },
+        {
+          "color": "rgba(255,255,241,255)",
+          "count": 15
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/company-theme/progress--company--compact--default.png",
+      "project": "company-theme",
+      "status": "changed",
+      "reason": "Fixed head this-round diff (reviewer measurement)",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": true,
+      "width": 1280,
+      "height": 20,
+      "sizeBefore": [
+        1280,
+        20
+      ],
+      "sizeAfter": [
+        1280,
+        20
+      ],
+      "changed": 7210,
+      "total": 25600,
+      "ratio": 0.281640625,
+      "bbox": [
+        0,
+        0,
+        1280,
+        19
+      ],
+      "colors": [
+        {
+          "color": "rgba(240,253,250,255)",
+          "count": 1286
+        },
+        {
+          "color": "rgba(204,251,241,255)",
+          "count": 514
+        },
+        {
+          "color": "rgba(15,117,109,255)",
+          "count": 423
+        },
+        {
+          "color": "rgba(14,111,104,255)",
+          "count": 397
+        },
+        {
+          "color": "rgba(15,116,108,255)",
+          "count": 364
+        },
+        {
+          "color": "rgba(14,112,105,255)",
+          "count": 358
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/company-theme/resizable--company--compact--default.png",
+      "project": "company-theme",
+      "status": "changed",
+      "reason": "Fixed head this-round diff (reviewer measurement)",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": true,
+      "width": 1280,
+      "height": 257,
+      "sizeBefore": [
+        1280,
+        257
+      ],
+      "sizeAfter": [
+        1280,
+        257
+      ],
+      "changed": 6892,
+      "total": 328960,
+      "ratio": 0.02095087548638132,
+      "bbox": [
+        0,
+        0,
+        1280,
+        257
+      ],
+      "colors": [
+        {
+          "color": "rgba(255,255,255,255)",
+          "count": 2646
+        },
+        {
+          "color": "rgba(15,118,110,255)",
+          "count": 2467
+        },
+        {
+          "color": "rgba(240,253,250,255)",
+          "count": 1270
+        },
+        {
+          "color": "rgba(4,47,46,255)",
+          "count": 36
+        },
+        {
+          "color": "rgba(232,242,241,255)",
+          "count": 12
+        },
+        {
+          "color": "rgba(184,235,255,255)",
+          "count": 11
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/company-theme/separator--company--compact--default.png",
+      "project": "company-theme",
+      "status": "changed",
+      "reason": "Fixed head this-round diff (reviewer measurement)",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": false,
+      "width": 1280,
+      "height": 50,
+      "sizeBefore": [
+        1280,
+        50
+      ],
+      "sizeAfter": [
+        1280,
+        50
+      ],
+      "changed": 3006,
+      "total": 64000,
+      "ratio": 0.04696875,
+      "bbox": [
+        0,
+        0,
+        1280,
+        50
+      ],
+      "colors": [
+        {
+          "color": "rgba(240,253,250,255)",
+          "count": 1386
+        },
+        {
+          "color": "rgba(15,118,110,255)",
+          "count": 1281
+        },
+        {
+          "color": "rgba(4,47,46,255)",
+          "count": 36
+        },
+        {
+          "color": "rgba(173,233,250,255)",
+          "count": 11
+        },
+        {
+          "color": "rgba(240,253,243,255)",
+          "count": 9
+        },
+        {
+          "color": "rgba(240,253,237,255)",
+          "count": 7
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/company-theme/skeleton--company--compact--default.png",
+      "project": "company-theme",
+      "status": "changed",
+      "reason": "Fixed head this-round diff (reviewer measurement)",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": true,
+      "width": 1280,
+      "height": 121,
+      "sizeBefore": [
+        1280,
+        121
+      ],
+      "sizeAfter": [
+        1280,
+        121
+      ],
+      "changed": 106280,
+      "total": 154880,
+      "ratio": 0.6862086776859504,
+      "bbox": [
+        0,
+        0,
+        1280,
+        121
+      ],
+      "colors": [
+        {
+          "color": "rgba(227,253,247,255)",
+          "count": 103549
+        },
+        {
+          "color": "rgba(240,253,250,255)",
+          "count": 2582
+        },
+        {
+          "color": "rgba(230,253,248,255)",
+          "count": 28
+        },
+        {
+          "color": "rgba(236,253,249,255)",
+          "count": 18
+        },
+        {
+          "color": "rgba(239,253,250,255)",
+          "count": 18
+        },
+        {
+          "color": "rgba(232,253,248,255)",
+          "count": 18
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/company-theme/spinner--company--compact--default.png",
+      "project": "company-theme",
+      "status": "changed",
+      "reason": "Fixed head this-round diff (reviewer measurement)",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": false,
+      "width": 1280,
+      "height": 25,
+      "sizeBefore": [
+        1280,
+        25
+      ],
+      "sizeAfter": [
+        1280,
+        25
+      ],
+      "changed": 187,
+      "total": 32000,
+      "ratio": 0.00584375,
+      "bbox": [
+        0,
+        0,
+        20,
+        21
+      ],
+      "colors": [
+        {
+          "color": "rgba(240,253,250,255)",
+          "count": 37
+        },
+        {
+          "color": "rgba(190,217,214,255)",
+          "count": 26
+        },
+        {
+          "color": "rgba(220,239,236,255)",
+          "count": 9
+        },
+        {
+          "color": "rgba(217,236,233,255)",
+          "count": 6
+        },
+        {
+          "color": "rgba(233,248,245,255)",
+          "count": 4
+        },
+        {
+          "color": "rgba(202,225,222,255)",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/company-theme/table--company--compact--default.png",
+      "project": "company-theme",
+      "status": "changed",
+      "reason": "Fixed head this-round diff (reviewer measurement)",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": false,
+      "width": 1280,
+      "height": 120,
+      "sizeBefore": [
+        1280,
+        120
+      ],
+      "sizeAfter": [
+        1280,
+        120
+      ],
+      "changed": 4970,
+      "total": 153600,
+      "ratio": 0.03235677083333333,
+      "bbox": [
+        0,
+        0,
+        1280,
+        66
+      ],
+      "colors": [
+        {
+          "color": "rgba(255,255,255,255)",
+          "count": 1413
+        },
+        {
+          "color": "rgba(240,253,250,255)",
+          "count": 1358
+        },
+        {
+          "color": "rgba(15,118,110,255)",
+          "count": 1280
+        },
+        {
+          "color": "rgba(17,94,89,255)",
+          "count": 69
+        },
+        {
+          "color": "rgba(4,47,46,255)",
+          "count": 22
+        },
+        {
+          "color": "rgba(17,94,94,255)",
+          "count": 19
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/company-theme/tabs--company--compact--active.png",
+      "project": "company-theme",
+      "status": "changed",
+      "reason": "Fixed head this-round diff (reviewer measurement)",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": true,
+      "width": 1280,
+      "height": 67,
+      "sizeBefore": [
+        1280,
+        67
+      ],
+      "sizeAfter": [
+        1280,
+        67
+      ],
+      "changed": 6287,
+      "total": 85760,
+      "ratio": 0.07330923507462686,
+      "bbox": [
+        0,
+        0,
+        1280,
+        67
+      ],
+      "colors": [
+        {
+          "color": "rgba(15,118,110,255)",
+          "count": 2766
+        },
+        {
+          "color": "rgba(204,251,241,255)",
+          "count": 1381
+        },
+        {
+          "color": "rgba(240,253,250,255)",
+          "count": 1282
+        },
+        {
+          "color": "rgba(255,255,255,255)",
+          "count": 323
+        },
+        {
+          "color": "rgba(201,248,238,255)",
+          "count": 192
+        },
+        {
+          "color": "rgba(190,234,224,255)",
+          "count": 95
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/company-theme/tabs--company--compact--open.png",
+      "project": "company-theme",
+      "status": "changed",
+      "reason": "Fixed head this-round diff (reviewer measurement)",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": true,
+      "width": 1280,
+      "height": 35,
+      "sizeBefore": [
+        1280,
+        35
+      ],
+      "sizeAfter": [
+        1280,
+        35
+      ],
+      "changed": 5148,
+      "total": 44800,
+      "ratio": 0.11491071428571428,
+      "bbox": [
+        0,
+        0,
+        1280,
+        35
+      ],
+      "colors": [
+        {
+          "color": "rgba(15,118,110,255)",
+          "count": 2546
+        },
+        {
+          "color": "rgba(240,253,250,255)",
+          "count": 1280
+        },
+        {
+          "color": "rgba(204,251,241,255)",
+          "count": 1278
+        },
+        {
+          "color": "rgba(217,239,235,255)",
+          "count": 6
+        },
+        {
+          "color": "rgba(49,139,132,255)",
+          "count": 6
+        },
+        {
+          "color": "rgba(172,229,219,255)",
+          "count": 6
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/company-theme/toast--company--compact--default.png",
+      "project": "company-theme",
+      "status": "changed",
+      "reason": "Fixed head this-round diff (reviewer measurement)",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": false,
+      "width": 1280,
+      "height": 61,
+      "sizeBefore": [
+        1280,
+        61
+      ],
+      "sizeAfter": [
+        1280,
+        61
+      ],
+      "changed": 2006,
+      "total": 78080,
+      "ratio": 0.025691598360655737,
+      "bbox": [
+        0,
+        3,
+        147,
+        58
+      ],
+      "colors": [
+        {
+          "color": "rgba(240,253,250,255)",
+          "count": 296
+        },
+        {
+          "color": "rgba(239,239,239,255)",
+          "count": 225
+        },
+        {
+          "color": "rgba(118,118,118,255)",
+          "count": 198
+        },
+        {
+          "color": "rgba(4,47,46,255)",
+          "count": 42
+        },
+        {
+          "color": "rgba(0,0,0,255)",
+          "count": 23
+        },
+        {
+          "color": "rgba(239,239,231,255)",
+          "count": 19
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/company-theme/toolbar--company--compact--default.png",
+      "project": "company-theme",
+      "status": "changed",
+      "reason": "Fixed head this-round diff (reviewer measurement)",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": true,
+      "width": 1280,
+      "height": 59,
+      "sizeBefore": [
+        1280,
+        59
+      ],
+      "sizeAfter": [
+        1280,
+        59
+      ],
+      "changed": 5633,
+      "total": 75520,
+      "ratio": 0.07458951271186441,
+      "bbox": [
+        1,
+        0,
+        1271,
+        51
+      ],
+      "colors": [
+        {
+          "color": "rgba(15,118,110,255)",
+          "count": 2499
+        },
+        {
+          "color": "rgba(255,255,255,255)",
+          "count": 1383
+        },
+        {
+          "color": "rgba(240,253,250,255)",
+          "count": 1270
+        },
+        {
+          "color": "rgba(148,196,192,255)",
+          "count": 158
+        },
+        {
+          "color": "rgba(241,253,251,255)",
+          "count": 84
+        },
+        {
+          "color": "rgba(4,47,46,255)",
+          "count": 9
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/company-theme/tooltip--company--compact--closed.png",
+      "project": "company-theme",
+      "status": "changed",
+      "reason": "Fixed head this-round diff (reviewer measurement)",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": false,
+      "width": 1280,
+      "height": 29,
+      "sizeBefore": [
+        1280,
+        29
+      ],
+      "sizeAfter": [
+        1280,
+        29
+      ],
+      "changed": 592,
+      "total": 37120,
+      "ratio": 0.015948275862068966,
+      "bbox": [
+        0,
+        0,
+        141,
+        29
+      ],
+      "colors": [
+        {
+          "color": "rgba(15,118,110,255)",
+          "count": 268
+        },
+        {
+          "color": "rgba(240,253,250,255)",
+          "count": 141
+        },
+        {
+          "color": "rgba(255,255,255,255)",
+          "count": 139
+        },
+        {
+          "color": "rgba(215,232,231,255)",
+          "count": 8
+        },
+        {
+          "color": "rgba(217,239,235,255)",
+          "count": 6
+        },
+        {
+          "color": "rgba(129,186,181,255)",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/company-theme/tooltip--company--compact--open.png",
+      "project": "company-theme",
+      "status": "changed",
+      "reason": "Fixed head this-round diff (reviewer measurement)",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": false,
+      "width": 146,
+      "height": 33,
+      "sizeBefore": [
+        146,
+        33
+      ],
+      "sizeAfter": [
+        146,
+        33
+      ],
+      "changed": 170,
+      "total": 4818,
+      "ratio": 0.0352843503528435,
+      "bbox": [
+        0,
+        0,
+        146,
+        33
+      ],
+      "colors": [
+        {
+          "color": "rgba(18,23,24,255)",
+          "count": 102
+        },
+        {
+          "color": "rgba(18,22,23,255)",
+          "count": 22
+        },
+        {
+          "color": "rgba(18,21,22,255)",
+          "count": 6
+        },
+        {
+          "color": "rgba(18,25,26,255)",
+          "count": 4
+        },
+        {
+          "color": "rgba(17,69,67,255)",
+          "count": 4
+        },
+        {
+          "color": "rgba(18,27,27,255)",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/visual-theme/dropdown-menu--company--comfortable--open.png",
+      "project": "visual-theme",
+      "status": "changed",
+      "reason": "Fixed head this-round diff (reviewer measurement)",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": false,
+      "width": 170,
+      "height": 232,
+      "sizeBefore": [
+        170,
+        232
+      ],
+      "sizeAfter": [
+        170,
+        232
+      ],
+      "changed": 160,
+      "total": 39440,
+      "ratio": 0.004056795131845842,
+      "bbox": [
+        5,
+        94,
+        160,
+        1
+      ],
+      "colors": [
+        {
+          "color": "rgba(15,118,110,255)",
+          "count": 160
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/visual-theme/table--company--comfortable--default.png",
+      "project": "visual-theme",
+      "status": "changed",
+      "reason": "Fixed head this-round diff (reviewer measurement)",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": false,
+      "width": 1280,
+      "height": 129,
+      "sizeBefore": [
+        1280,
+        129
+      ],
+      "sizeAfter": [
+        1280,
+        129
+      ],
+      "changed": 3840,
+      "total": 165120,
+      "ratio": 0.023255813953488372,
+      "bbox": [
+        0,
+        32,
+        1280,
+        51
+      ],
+      "colors": [
+        {
+          "color": "rgba(15,118,110,255)",
+          "count": 3840
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/visual-theme/table--company--compact--default.png",
+      "project": "visual-theme",
+      "status": "changed",
+      "reason": "Fixed head this-round diff (reviewer measurement)",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": false,
+      "width": 1280,
+      "height": 121,
+      "sizeBefore": [
+        1280,
+        121
+      ],
+      "sizeAfter": [
+        1280,
+        121
+      ],
+      "changed": 3840,
+      "total": 154880,
+      "ratio": 0.024793388429752067,
+      "bbox": [
+        0,
+        24,
+        1280,
+        51
+      ],
+      "colors": [
+        {
+          "color": "rgba(15,118,110,255)",
+          "count": 3840
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/visual-theme/table--company--default--default.png",
+      "project": "visual-theme",
+      "status": "changed",
+      "reason": "Fixed head this-round diff (reviewer measurement)",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": false,
+      "width": 1280,
+      "height": 125,
+      "sizeBefore": [
+        1280,
+        125
+      ],
+      "sizeAfter": [
+        1280,
+        125
+      ],
+      "changed": 3840,
+      "total": 160000,
+      "ratio": 0.024,
+      "bbox": [
+        0,
+        28,
+        1280,
+        51
+      ],
+      "colors": [
+        {
+          "color": "rgba(15,118,110,255)",
+          "count": 3840
+        }
+      ]
+    }
+  ]
+}

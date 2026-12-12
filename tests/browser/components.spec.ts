@@ -162,7 +162,7 @@ test.describe('theme and CSS override', () => {
     const background = await page
       .getByTestId('button-tailwind')
       .evaluate((element) => getComputedStyle(element).backgroundColor)
-    expect(background).toBe('rgb(17, 24, 32)')
+    expect(background).toBe('rgb(20, 21, 22)')
   })
 
   test('Button defaults still paint without Tailwind', async ({ page }, testInfo) => {
@@ -172,8 +172,8 @@ test.describe('theme and CSS override', () => {
       const style = getComputedStyle(element)
       return { background: style.backgroundColor, color: style.color }
     })
-    expect(styles.background).toBe('rgb(24, 33, 43)')
-    expect(styles.color).toBe('rgb(238, 242, 246)')
+    expect(styles.background).toBe('rgb(28, 29, 31)')
+    expect(styles.color).toBe('rgb(247, 248, 248)')
   })
 
   test('company theme replaces component colors', async ({ page }, testInfo) => {
@@ -191,6 +191,6 @@ test.describe('theme and CSS override', () => {
     const background = await page
       .getByTestId('button-light')
       .evaluate((element) => getComputedStyle(element).backgroundColor)
-    expect(background).toBe('rgb(29, 78, 216)')
+    expect(background).toBe('rgb(94, 106, 210)')
   })
 })

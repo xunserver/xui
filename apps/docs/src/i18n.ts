@@ -6,6 +6,7 @@ export interface UiStrings {
   navLabel: string
   overview: string
   liveDemo: string
+  designSystem: string
   allComponents: string
   allComponentsCount: (core: number) => string
   guides: string
@@ -111,6 +112,7 @@ const zh: UiStrings = {
   navLabel: '文档导航',
   overview: '概览',
   liveDemo: '在线演示',
+  designSystem: '设计系统',
   allComponents: '全部组件',
   allComponentsCount: (core) => `全部组件（${core} 个 Core + DataGrid）`,
   guides: '指南',
@@ -223,6 +225,7 @@ const en: UiStrings = {
   navLabel: 'Documentation',
   overview: 'Overview',
   liveDemo: 'Live demo',
+  designSystem: 'Design system',
   allComponents: 'All components',
   allComponentsCount: (core) => `All components (${core} Core + DataGrid)`,
   guides: 'Guides',

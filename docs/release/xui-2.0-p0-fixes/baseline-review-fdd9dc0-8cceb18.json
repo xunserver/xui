@@ -1,0 +1,251 @@
+{
+  "from": "fdd9dc0",
+  "fromSha": "fdd9dc098639ebf835cb15b8c6e26b639f484918",
+  "to": "8cceb18",
+  "toSha": "8cceb182b5fedd5005b337a0df4b02601325efb6",
+  "reason": "This-round fixes: company divider restoration, sticky selection marker, Select wrapping",
+  "command": "node docs/release/xui-2.0-p0-fixes/review-baselines.mjs --from fdd9dc0 --to 8cceb18 --out docs/release/xui-2.0-p0-fixes/baseline-review-fdd9dc0-8cceb18 --reason \"This-round fixes: company divider restoration, sticky selection marker, Select wrapping\"",
+  "count": 6,
+  "groups": {
+    "company-theme": {
+      "count": 2,
+      "changedPixels": 176,
+      "sizeChanges": 0,
+      "wholesale": 0,
+      "anomalies": 0
+    },
+    "visual-theme": {
+      "count": 4,
+      "changedPixels": 11680,
+      "sizeChanges": 0,
+      "wholesale": 0,
+      "anomalies": 0
+    }
+  },
+  "files": [
+    {
+      "file": "tests/visual/__screenshots__/company-theme/calendar--company--compact--default.png",
+      "project": "company-theme",
+      "status": "changed",
+      "reason": "This-round fixes: company divider restoration, sticky selection marker, Select wrapping",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": false,
+      "width": 1280,
+      "height": 232,
+      "sizeBefore": [
+        1280,
+        232
+      ],
+      "sizeAfter": [
+        1280,
+        232
+      ],
+      "changed": 170,
+      "total": 296960,
+      "ratio": 0.0005724676724137931,
+      "bbox": [
+        1,
+        199,
+        261,
+        30
+      ],
+      "colors": [
+        {
+          "color": "rgba(255,255,255,255)",
+          "count": 32
+        },
+        {
+          "color": "rgba(147,182,179,255)",
+          "count": 14
+        },
+        {
+          "color": "rgba(148,183,180,255)",
+          "count": 9
+        },
+        {
+          "color": "rgba(222,233,232,255)",
+          "count": 8
+        },
+        {
+          "color": "rgba(234,241,240,255)",
+          "count": 7
+        },
+        {
+          "color": "rgba(244,248,248,255)",
+          "count": 6
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/company-theme/collapsible--company--compact--closed.png",
+      "project": "company-theme",
+      "status": "changed",
+      "reason": "This-round fixes: company divider restoration, sticky selection marker, Select wrapping",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": false,
+      "width": 1280,
+      "height": 25,
+      "sizeBefore": [
+        1280,
+        25
+      ],
+      "sizeAfter": [
+        1280,
+        25
+      ],
+      "changed": 6,
+      "total": 32000,
+      "ratio": 0.0001875,
+      "bbox": [
+        1,
+        0,
+        8,
+        1
+      ],
+      "colors": [
+        {
+          "color": "rgba(240,253,250,255)",
+          "count": 6
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/visual-theme/dropdown-menu--company--comfortable--open.png",
+      "project": "visual-theme",
+      "status": "changed",
+      "reason": "This-round fixes: company divider restoration, sticky selection marker, Select wrapping",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": false,
+      "width": 170,
+      "height": 232,
+      "sizeBefore": [
+        170,
+        232
+      ],
+      "sizeAfter": [
+        170,
+        232
+      ],
+      "changed": 160,
+      "total": 39440,
+      "ratio": 0.004056795131845842,
+      "bbox": [
+        5,
+        94,
+        160,
+        1
+      ],
+      "colors": [
+        {
+          "color": "rgba(15,118,110,255)",
+          "count": 160
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/visual-theme/table--company--comfortable--default.png",
+      "project": "visual-theme",
+      "status": "changed",
+      "reason": "This-round fixes: company divider restoration, sticky selection marker, Select wrapping",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": false,
+      "width": 1280,
+      "height": 129,
+      "sizeBefore": [
+        1280,
+        129
+      ],
+      "sizeAfter": [
+        1280,
+        129
+      ],
+      "changed": 3840,
+      "total": 165120,
+      "ratio": 0.023255813953488372,
+      "bbox": [
+        0,
+        32,
+        1280,
+        51
+      ],
+      "colors": [
+        {
+          "color": "rgba(15,118,110,255)",
+          "count": 3840
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/visual-theme/table--company--compact--default.png",
+      "project": "visual-theme",
+      "status": "changed",
+      "reason": "This-round fixes: company divider restoration, sticky selection marker, Select wrapping",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": false,
+      "width": 1280,
+      "height": 121,
+      "sizeBefore": [
+        1280,
+        121
+      ],
+      "sizeAfter": [
+        1280,
+        121
+      ],
+      "changed": 3840,
+      "total": 154880,
+      "ratio": 0.024793388429752067,
+      "bbox": [
+        0,
+        24,
+        1280,
+        51
+      ],
+      "colors": [
+        {
+          "color": "rgba(15,118,110,255)",
+          "count": 3840
+        }
+      ]
+    },
+    {
+      "file": "tests/visual/__screenshots__/visual-theme/table--company--default--default.png",
+      "project": "visual-theme",
+      "status": "changed",
+      "reason": "This-round fixes: company divider restoration, sticky selection marker, Select wrapping",
+      "sizeChanged": false,
+      "wholesale": false,
+      "anomaly": false,
+      "width": 1280,
+      "height": 125,
+      "sizeBefore": [
+        1280,
+        125
+      ],
+      "sizeAfter": [
+        1280,
+        125
+      ],
+      "changed": 3840,
+      "total": 160000,
+      "ratio": 0.024,
+      "bbox": [
+        0,
+        28,
+        1280,
+        51
+      ],
+      "colors": [
+        {
+          "color": "rgba(15,118,110,255)",
+          "count": 3840
+        }
+      ]
+    }
+  ]
+}

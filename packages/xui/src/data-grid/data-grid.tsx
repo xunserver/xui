@@ -641,6 +641,21 @@ function DataGridInner<T>(
             }}
           >
             {virtualItems.map((item) => {
+              const rowId = rowIds[item.index]
+              if (rowId === undefined || !selectionSet.has(rowId)) return null
+              return (
+                <span
+                  key={`selected-${item.key}`}
+                  className="x-data-grid-selected-marker-track"
+                  data-selected-row-id={rowId}
+                  style={{ top: item.start, height: rowHeight }}
+                  aria-hidden="true"
+                >
+                  <span className="x-data-grid-selected-marker" />
+                </span>
+              )
+            })}
+            {virtualItems.map((item) => {
               const row = sortedRows[item.index]
               const rowId = rowIds[item.index]
               if (row === undefined || rowId === undefined) return null

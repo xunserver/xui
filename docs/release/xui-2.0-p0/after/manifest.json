@@ -1,0 +1,140 @@
+{
+  "implementation": "XUI 2.0 P0",
+  "capturedAt": "2026-12-12",
+  "base": "post PR #73",
+  "images": [
+    {
+      "file": "xui-2.0-p0-after__en-design-system__trading-dark__default__1440x900__full.png",
+      "width": 2134,
+      "height": 3199,
+      "bytes": 417229,
+      "sha256": "9561bdcf214b3ee1ed326d0d2b582b1d5cb94d7f3d42c7c11b47748e907689bc"
+    },
+    {
+      "file": "xui-2.0-p0-after__zh-button__trading-dark__compact__1440x900__full.png",
+      "width": 2134,
+      "height": 4584,
+      "bytes": 709429,
+      "sha256": "ac5a89718aea05900879a402a4adbb79590b358ce8845f9cf44f9d849f60b24c"
+    },
+    {
+      "file": "xui-2.0-p0-after__zh-components__trading-dark__default__1440x900__full.png",
+      "width": 2134,
+      "height": 5366,
+      "bytes": 1082733,
+      "sha256": "88213bf00d0332c8a9b33f43493f87a2fbe3e5e0c8cf1d02ce421bb09b407a6a"
+    },
+    {
+      "file": "xui-2.0-p0-after__zh-data-grid__trading-dark__compact__1440x900__full.png",
+      "width": 2134,
+      "height": 11146,
+      "bytes": 1463083,
+      "sha256": "4757be8db91352c3d4dbb5ebc217a714ad4e1790c912197bf29da983765a6593"
+    },
+    {
+      "file": "xui-2.0-p0-after__zh-design-system__trading-dark__comfortable__1440x900__full.png",
+      "width": 2134,
+      "height": 3188,
+      "bytes": 429739,
+      "sha256": "6c9116bc697605906eead066b7cf9a2bbf5bdd7dc1301c4ed5fc60f6a7729893"
+    },
+    {
+      "file": "xui-2.0-p0-after__zh-design-system__trading-dark__compact__1440x900__full.png",
+      "width": 2134,
+      "height": 3152,
+      "bytes": 430007,
+      "sha256": "0511d704808a811863a9296d117930217e45b4981bb4f69bdda95fc7540c6420"
+    },
+    {
+      "file": "xui-2.0-p0-after__zh-design-system__trading-dark__default__1440x900__dialog-open.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 244294,
+      "sha256": "f9d6784c0bb9c47985dda705972ba2902c6cb55da38ef0be26d0bec526508eb5"
+    },
+    {
+      "file": "xui-2.0-p0-after__zh-design-system__trading-dark__default__1440x900__full.png",
+      "width": 2134,
+      "height": 3170,
+      "bytes": 429425,
+      "sha256": "766069d8d57ebb43d6eaa98f6b0018e712924f76244a5910aeb6fd44af2acb02"
+    },
+    {
+      "file": "xui-2.0-p0-after__zh-design-system__trading-dark__default__320x844mobile__full.png",
+      "width": 480,
+      "height": 6101,
+      "bytes": 328001,
+      "sha256": "ed4baac01f62ed0b73310543820f72310a3ad82e5047daf81a39d9e32cea3e84"
+    },
+    {
+      "file": "xui-2.0-p0-after__zh-design-system__trading-light__default__1440x900__full.png",
+      "width": 2134,
+      "height": 3170,
+      "bytes": 435601,
+      "sha256": "4c78b1b38683739bde7ca904e368d7607cd9ba5385e098a68f1b7828273895f1"
+    },
+    {
+      "file": "xui-2.0-p0-after__zh-design-system__trading-light__default__390x844mobile__full.png",
+      "width": 585,
+      "height": 5529,
+      "bytes": 332083,
+      "sha256": "68d98840e984a1540fb2a90585e7e70cce9de6b833a42a09276bed19379476d7"
+    },
+    {
+      "file": "xui-2.0-p0-after__zh-dialog__trading-dark__default__1440x900__full.png",
+      "width": 2134,
+      "height": 8837,
+      "bytes": 1090750,
+      "sha256": "d1cfd7bf24a2ec388ba2807b748547a87485e9ee05cea3037fd3d00e634c3659"
+    },
+    {
+      "file": "xui-2.0-p0-after__zh-dropdown-menu__trading-dark__default__1440x900__menu-open.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 132136,
+      "sha256": "396e7079c07db0cc77c9ac08c6a86cfe501327beb639b36e99c76ace4f4328bf"
+    },
+    {
+      "file": "xui-2.0-p0-after__zh-home__trading-dark__default__1440x900__full.png",
+      "width": 2134,
+      "height": 2073,
+      "bytes": 438476,
+      "sha256": "c59b22e3d4f9c049058b229997353d014754f2a5a0ad01f92d87e1e5a072dc8d"
+    },
+    {
+      "file": "xui-2.0-p0-after__zh-home__trading-dark__default__320x844mobile__full.png",
+      "width": 480,
+      "height": 4043,
+      "bytes": 352317,
+      "sha256": "7dc703609a5cbb079d9d0d7a4934939766bf6419c9da4aa0667e67d8c1579f98"
+    },
+    {
+      "file": "xui-2.0-p0-after__zh-home__trading-dark__default__390x844mobile__full.png",
+      "width": 585,
+      "height": 3471,
+      "bytes": 357888,
+      "sha256": "140eb595f9c1acbbf424e67ab7903f0d9f4816bad0921d4666a6e5615091049d"
+    },
+    {
+      "file": "xui-2.0-p0-after__zh-home__trading-light__default__1440x900__full.png",
+      "width": 2134,
+      "height": 2073,
+      "bytes": 439472,
+      "sha256": "9df4fa7a2f79fe5360dc98d494b4a3e7f792f919ec292c3737dcf3ea369adf1e"
+    },
+    {
+      "file": "xui-2.0-p0-after__zh-input__trading-dark__default__1440x900__full.png",
+      "width": 2134,
+      "height": 4296,
+      "bytes": 613425,
+      "sha256": "be155bc73b977c3130ceaf3c527d4c45dcde5394dbd2e86ff1417379045bd17d"
+    },
+    {
+      "file": "xui-2.0-p0-after__zh-select__trading-dark__default__1440x900__select-open.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 138168,
+      "sha256": "582cf0a1fa2be15a5ebef355eaa2b9867b05fc6103e0ec10877d685ef7d8933a"
+    }
+  ]
+}

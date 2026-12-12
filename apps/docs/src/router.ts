@@ -5,6 +5,7 @@ export type GuideSlug = 'installation' | 'theming' | 'ai' | 'data-grid'
 export type Route =
   | { lang: Lang; kind: 'home' }
   | { lang: Lang; kind: 'demo' }
+  | { lang: Lang; kind: 'design-system' }
   | { lang: Lang; kind: 'components' }
   | { lang: Lang; kind: 'component'; slug: string }
   | { lang: Lang; kind: 'guide'; slug: GuideSlug }
@@ -20,6 +21,7 @@ export function parseRoute(pathname: string): Route {
 
   if (segments.length === 0) return { lang, kind: 'home' }
   if (segments[0] === 'live-demo' && segments.length === 1) return { lang, kind: 'demo' }
+  if (segments[0] === 'design-system' && segments.length === 1) return { lang, kind: 'design-system' }
   if (segments[0] === 'components' && segments.length === 1) return { lang, kind: 'components' }
   if (segments[0] === 'components' && segments.length === 2) {
     return { lang, kind: 'component', slug: segments[1] ?? '' }
@@ -39,6 +41,8 @@ export function routePath(route: Route): string {
       return route.lang === 'en' ? '/en/' : '/'
     case 'demo':
       return route.lang === 'en' ? '/en/live-demo/' : '/live-demo/'
+    case 'design-system':
+      return route.lang === 'en' ? '/en/design-system/' : '/design-system/'
     case 'components':
       return route.lang === 'en' ? '/en/components/' : '/components/'
     case 'component':

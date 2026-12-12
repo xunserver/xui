@@ -2,14 +2,14 @@ import { expect, test } from '@playwright/test'
 
 const expected = {
   'vite-react': {
-    background: '#0b0f14',
-    foreground: '#eef2f6',
+    background: '#08090a',
+    foreground: '#f7f8f8',
     controlHeightMd: '1.75rem',
     colorScheme: 'dark',
   },
   'no-tailwind': {
-    background: '#0b0f14',
-    foreground: '#eef2f6',
+    background: '#08090a',
+    foreground: '#f7f8f8',
     controlHeightMd: '1.75rem',
     colorScheme: 'dark',
   },
@@ -20,8 +20,8 @@ const expected = {
     colorScheme: 'light',
   },
   'next-rsc': {
-    background: '#0b0f14',
-    foreground: '#eef2f6',
+    background: '#08090a',
+    foreground: '#f7f8f8',
     controlHeightMd: '1.75rem',
     colorScheme: 'dark',
   },
@@ -60,8 +60,8 @@ test('nested theme and density scopes change computed variables', async ({ page 
     }
   })
 
-  expect(outer).toEqual({ background: '#0b0f14', controlHeightMd: '1.75rem' })
-  expect(inner).toEqual({ background: '#f7f9fb', controlHeightMd: '2.25rem' })
+  expect(outer).toEqual({ background: '#08090a', controlHeightMd: '1.75rem' })
+  expect(inner).toEqual({ background: '#f7f8fa', controlHeightMd: '2.25rem' })
 })
 
 test('no-attribute pages fall back to trading-dark and compact', async ({ page }, testInfo) => {
@@ -82,7 +82,7 @@ test('no-attribute pages fall back to trading-dark and compact', async ({ page }
       controlHeightMd: style.getPropertyValue('--x-control-height-md').trim(),
     }
   })
-  expect(values).toEqual({ background: '#0b0f14', controlHeightMd: '1.75rem' })
+  expect(values).toEqual({ background: '#08090a', controlHeightMd: '1.75rem' })
 })
 
 test('Tailwind bridge utilities override the XUI component layer', async ({ page }, testInfo) => {
@@ -98,8 +98,8 @@ test('Tailwind bridge utilities override the XUI component layer', async ({ page
   // Tailwind preflight lives in `base`, which now sorts before the XUI
   // layers, so its `padding: 0` reset must lose. The utilities layer must
   // still win with the semantic color and surface.
-  expect(probe.color).toBe('rgb(238, 242, 246)')
-  expect(probe.backgroundColor).toBe('rgb(17, 24, 32)')
+  expect(probe.color).toBe('rgb(247, 248, 248)')
+  expect(probe.backgroundColor).toBe('rgb(20, 21, 22)')
   expect(probe.padding).toBe('13px')
 })
 
@@ -112,8 +112,8 @@ test('company theme replaces official trading values', async ({ page }, testInfo
     .evaluate((element) => getComputedStyle(element).getPropertyValue('--x-background').trim())
 
   expect(background).toBe('#f0fdfa')
-  expect(background).not.toBe('#0b0f14')
-  expect(background).not.toBe('#f7f9fb')
+  expect(background).not.toBe('#08090a')
+  expect(background).not.toBe('#f7f8fa')
 })
 
 test('no-tailwind fixture has no Tailwind utility CSS', async ({ page }, testInfo) => {

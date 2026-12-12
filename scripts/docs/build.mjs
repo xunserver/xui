@@ -1307,7 +1307,7 @@ export function computeArtifacts() {
 function renderRoutes(components) {
   const zh = ['/', '/components/']
   for (const component of components) zh.push(`/components/${component.slug}/`)
-  zh.push('/guides/installation/', '/guides/theming/', '/guides/ai/', '/guides/data-grid/', '/live-demo/')
+  zh.push('/guides/installation/', '/guides/theming/', '/guides/ai/', '/guides/data-grid/', '/live-demo/', '/design-system/')
   const en = zh.map((route) => (route === '/' ? '/en/' : `/en${route}`))
   return [...zh, ...en]
 }
