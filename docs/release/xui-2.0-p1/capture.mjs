@@ -602,6 +602,82 @@ async function captureDemos() {
     }
   }
 
+  // Bidirectional edge focus: forward and reverse Tab at the scrollport edges.
+  const edgeRuns = [
+    { lang: 'zh', theme: 'trading-dark', density: 'compact', width: 320, target: '标的', state: 'reverse-symbol' },
+    { lang: 'en', theme: 'trading-light', density: 'compact', width: 390, target: 'Symbol', state: 'reverse-symbol' },
+    { lang: 'zh', theme: 'trading-light', density: 'compact', width: 320, target: '应用', state: 'forward-apply' },
+    { lang: 'en', theme: 'trading-dark', density: 'default', width: 390, target: 'Apply', state: 'forward-apply' },
+    { lang: 'zh', theme: 'trading-light', density: 'comfortable', width: 390, target: '刷新', state: 'reverse-refresh' },
+    { lang: 'en', theme: 'trading-dark', density: 'compact', width: 320, target: 'Apply', state: 'forward-apply' },
+  ]
+  for (const run of edgeRuns) {
+    const route = run.lang === 'en' ? '/en/design-system/' : '/design-system/'
+    const { context, page } = await open(run.theme, run.density, run.width, 844, run.lang)
+    await page.goto(base + route)
+    await settle(page)
+    const toolbar = page.getByTestId('p1-compact-toolbar')
+    const scroll = page.getByTestId('p1-toolbar-scroll')
+    await toolbar.scrollIntoViewIfNeeded()
+    const apply = toolbar.getByRole('button', {
+      name: run.lang === 'en' ? 'Apply' : '应用',
+    })
+    const split = toolbar.getByRole('button', {
+      name: run.lang === 'en' ? 'Split' : '拆分',
+    })
+    if (run.state.startsWith('reverse')) {
+      await apply.focus()
+      for (let step = 0; step < 10; step += 1) {
+        const active = page.locator(':focus')
+        const label = (await active.getAttribute('aria-label')) ?? (await active.innerText())
+        if (label === run.target) break
+        await page.keyboard.press('Shift+Tab')
+      }
+    } else {
+      await split.focus()
+      for (let step = 0; step < 12; step += 1) {
+        const active = page.locator(':focus')
+        const label = (await active.getAttribute('aria-label')) ?? (await active.innerText())
+        if (label === run.target) break
+        await page.keyboard.press('Tab')
+      }
+    }
+    const active = page.locator(':focus')
+    const label = (await active.getAttribute('aria-label')) ?? (await active.innerText())
+    const geometry = await active.evaluate((element) => {
+      const box = element.getBoundingClientRect()
+      const container = element.closest('.ds-demo-toolbar-scroll').getBoundingClientRect()
+      return {
+        fits:
+          box.left - 4 >= container.left &&
+          box.right + 4 <= container.right &&
+          box.top - 4 >= container.top &&
+          box.bottom + 4 <= container.bottom,
+        left: Math.round(box.left),
+        right: Math.round(box.right),
+        containerLeft: Math.round(container.left),
+        containerRight: Math.round(container.right),
+      }
+    })
+    await shot(
+      page,
+      meta(
+        `p1-toolbar-focus-edge__${run.lang}__${run.theme}__${run.density}__${run.width}x844__${run.state}`,
+        'p1-toolbar-focus-edge',
+        route,
+        run.theme,
+        run.density,
+        `${run.width}x844`,
+        run.state,
+        run.lang,
+        [`focused: ${label}`, `ring inside scrollport: ${geometry.fits}`, JSON.stringify(geometry)],
+      ),
+      false,
+      scroll,
+    )
+    await context.close()
+  }
+
   // Forced colors: both system schemes, masked icons remain visible.
   for (const colorScheme of ['light', 'dark']) {
     const { context, page } = await open('trading-dark', 'default', 1440, 900, 'zh')

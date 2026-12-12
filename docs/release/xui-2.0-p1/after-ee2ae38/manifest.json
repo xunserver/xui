@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "issue": 78,
-  "base": "http://127.0.0.1:43223",
-  "sha": "9108cb3",
-  "prefix": "after-9108cb3",
+  "base": "http://127.0.0.1:43225",
+  "sha": "ee2ae38",
+  "prefix": "after-ee2ae38",
   "browser": "Playwright Chromium 140.0.7339.16",
-  "capturedAt": "2026-12-12T11:35:11.255Z",
+  "capturedAt": "2026-12-12T12:12:02.269Z",
   "settings": {
     "deviceScaleFactor": 1,
     "reducedMotion": "reduce",
@@ -15,7 +15,7 @@
   "images": [
     {
       "order": 1,
-      "file": "after-9108cb3__button-example__zh__trading-dark__default__1440x900__state.png",
+      "file": "after-ee2ae38__button-example__zh__trading-dark__default__1440x900__state.png",
       "scene": "button-example",
       "route": "/components/button/",
       "theme": "trading-dark",
@@ -33,7 +33,7 @@
     },
     {
       "order": 2,
-      "file": "after-9108cb3__icon-button-example__zh__trading-dark__default__1440x900__state.png",
+      "file": "after-ee2ae38__icon-button-example__zh__trading-dark__default__1440x900__state.png",
       "scene": "icon-button-example",
       "route": "/components/icon-button/",
       "theme": "trading-dark",
@@ -51,7 +51,7 @@
     },
     {
       "order": 3,
-      "file": "after-9108cb3__button-group-example__zh__trading-dark__default__1440x900__state.png",
+      "file": "after-ee2ae38__button-group-example__zh__trading-dark__default__1440x900__state.png",
       "scene": "button-group-example",
       "route": "/components/button-group/",
       "theme": "trading-dark",
@@ -69,7 +69,7 @@
     },
     {
       "order": 4,
-      "file": "after-9108cb3__toggle-example__zh__trading-dark__default__1440x900__state.png",
+      "file": "after-ee2ae38__toggle-example__zh__trading-dark__default__1440x900__state.png",
       "scene": "toggle-example",
       "route": "/components/toggle/",
       "theme": "trading-dark",
@@ -87,7 +87,7 @@
     },
     {
       "order": 5,
-      "file": "after-9108cb3__toggle-group-example__zh__trading-dark__default__1440x900__state.png",
+      "file": "after-ee2ae38__toggle-group-example__zh__trading-dark__default__1440x900__state.png",
       "scene": "toggle-group-example",
       "route": "/components/toggle-group/",
       "theme": "trading-dark",
@@ -105,7 +105,7 @@
     },
     {
       "order": 6,
-      "file": "after-9108cb3__input-example__zh__trading-dark__default__1440x900__state.png",
+      "file": "after-ee2ae38__input-example__zh__trading-dark__default__1440x900__state.png",
       "scene": "input-example",
       "route": "/components/input/",
       "theme": "trading-dark",
@@ -123,7 +123,7 @@
     },
     {
       "order": 7,
-      "file": "after-9108cb3__input-group-example__zh__trading-dark__default__1440x900__state.png",
+      "file": "after-ee2ae38__input-group-example__zh__trading-dark__default__1440x900__state.png",
       "scene": "input-group-example",
       "route": "/components/input-group/",
       "theme": "trading-dark",
@@ -141,7 +141,7 @@
     },
     {
       "order": 8,
-      "file": "after-9108cb3__field-example__zh__trading-dark__default__1440x900__state.png",
+      "file": "after-ee2ae38__field-example__zh__trading-dark__default__1440x900__state.png",
       "scene": "field-example",
       "route": "/components/field/",
       "theme": "trading-dark",
@@ -159,7 +159,7 @@
     },
     {
       "order": 9,
-      "file": "after-9108cb3__textarea-example__zh__trading-dark__default__1440x900__state.png",
+      "file": "after-ee2ae38__textarea-example__zh__trading-dark__default__1440x900__state.png",
       "scene": "textarea-example",
       "route": "/components/textarea/",
       "theme": "trading-dark",
@@ -177,7 +177,7 @@
     },
     {
       "order": 10,
-      "file": "after-9108cb3__number-field-example__zh__trading-dark__default__1440x900__state.png",
+      "file": "after-ee2ae38__number-field-example__zh__trading-dark__default__1440x900__state.png",
       "scene": "number-field-example",
       "route": "/components/number-field/",
       "theme": "trading-dark",
@@ -195,7 +195,7 @@
     },
     {
       "order": 11,
-      "file": "after-9108cb3__checkbox-example__zh__trading-dark__default__1440x900__state.png",
+      "file": "after-ee2ae38__checkbox-example__zh__trading-dark__default__1440x900__state.png",
       "scene": "checkbox-example",
       "route": "/components/checkbox/",
       "theme": "trading-dark",
@@ -213,7 +213,7 @@
     },
     {
       "order": 12,
-      "file": "after-9108cb3__radio-group-example__zh__trading-dark__default__1440x900__state.png",
+      "file": "after-ee2ae38__radio-group-example__zh__trading-dark__default__1440x900__state.png",
       "scene": "radio-group-example",
       "route": "/components/radio-group/",
       "theme": "trading-dark",
@@ -231,7 +231,7 @@
     },
     {
       "order": 13,
-      "file": "after-9108cb3__switch-example__zh__trading-dark__default__1440x900__state.png",
+      "file": "after-ee2ae38__switch-example__zh__trading-dark__default__1440x900__state.png",
       "scene": "switch-example",
       "route": "/components/switch/",
       "theme": "trading-dark",
@@ -249,7 +249,7 @@
     },
     {
       "order": 14,
-      "file": "after-9108cb3__select-example__zh__trading-dark__default__1440x900__state.png",
+      "file": "after-ee2ae38__select-example__zh__trading-dark__default__1440x900__state.png",
       "scene": "select-example",
       "route": "/components/select/",
       "theme": "trading-dark",
@@ -267,7 +267,7 @@
     },
     {
       "order": 15,
-      "file": "after-9108cb3__native-select-example__zh__trading-dark__default__1440x900__state.png",
+      "file": "after-ee2ae38__native-select-example__zh__trading-dark__default__1440x900__state.png",
       "scene": "native-select-example",
       "route": "/components/native-select/",
       "theme": "trading-dark",
@@ -285,7 +285,7 @@
     },
     {
       "order": 16,
-      "file": "after-9108cb3__combobox-example__zh__trading-dark__default__1440x900__state.png",
+      "file": "after-ee2ae38__combobox-example__zh__trading-dark__default__1440x900__state.png",
       "scene": "combobox-example",
       "route": "/components/combobox/",
       "theme": "trading-dark",
@@ -303,7 +303,7 @@
     },
     {
       "order": 17,
-      "file": "after-9108cb3__calendar-example__zh__trading-dark__default__1440x900__state.png",
+      "file": "after-ee2ae38__calendar-example__zh__trading-dark__default__1440x900__state.png",
       "scene": "calendar-example",
       "route": "/components/calendar/",
       "theme": "trading-dark",
@@ -321,7 +321,7 @@
     },
     {
       "order": 18,
-      "file": "after-9108cb3__date-picker-example__zh__trading-dark__default__1440x900__state.png",
+      "file": "after-ee2ae38__date-picker-example__zh__trading-dark__default__1440x900__state.png",
       "scene": "date-picker-example",
       "route": "/components/date-picker/",
       "theme": "trading-dark",
@@ -339,7 +339,7 @@
     },
     {
       "order": 19,
-      "file": "after-9108cb3__button-example__zh__trading-light__default__1440x900__state.png",
+      "file": "after-ee2ae38__button-example__zh__trading-light__default__1440x900__state.png",
       "scene": "button-example",
       "route": "/components/button/",
       "theme": "trading-light",
@@ -357,7 +357,7 @@
     },
     {
       "order": 20,
-      "file": "after-9108cb3__icon-button-example__zh__trading-light__default__1440x900__state.png",
+      "file": "after-ee2ae38__icon-button-example__zh__trading-light__default__1440x900__state.png",
       "scene": "icon-button-example",
       "route": "/components/icon-button/",
       "theme": "trading-light",
@@ -375,7 +375,7 @@
     },
     {
       "order": 21,
-      "file": "after-9108cb3__button-group-example__zh__trading-light__default__1440x900__state.png",
+      "file": "after-ee2ae38__button-group-example__zh__trading-light__default__1440x900__state.png",
       "scene": "button-group-example",
       "route": "/components/button-group/",
       "theme": "trading-light",
@@ -393,7 +393,7 @@
     },
     {
       "order": 22,
-      "file": "after-9108cb3__toggle-example__zh__trading-light__default__1440x900__state.png",
+      "file": "after-ee2ae38__toggle-example__zh__trading-light__default__1440x900__state.png",
       "scene": "toggle-example",
       "route": "/components/toggle/",
       "theme": "trading-light",
@@ -411,7 +411,7 @@
     },
     {
       "order": 23,
-      "file": "after-9108cb3__toggle-group-example__zh__trading-light__default__1440x900__state.png",
+      "file": "after-ee2ae38__toggle-group-example__zh__trading-light__default__1440x900__state.png",
       "scene": "toggle-group-example",
       "route": "/components/toggle-group/",
       "theme": "trading-light",
@@ -429,7 +429,7 @@
     },
     {
       "order": 24,
-      "file": "after-9108cb3__input-example__zh__trading-light__default__1440x900__state.png",
+      "file": "after-ee2ae38__input-example__zh__trading-light__default__1440x900__state.png",
       "scene": "input-example",
       "route": "/components/input/",
       "theme": "trading-light",
@@ -447,7 +447,7 @@
     },
     {
       "order": 25,
-      "file": "after-9108cb3__input-group-example__zh__trading-light__default__1440x900__state.png",
+      "file": "after-ee2ae38__input-group-example__zh__trading-light__default__1440x900__state.png",
       "scene": "input-group-example",
       "route": "/components/input-group/",
       "theme": "trading-light",
@@ -465,7 +465,7 @@
     },
     {
       "order": 26,
-      "file": "after-9108cb3__field-example__zh__trading-light__default__1440x900__state.png",
+      "file": "after-ee2ae38__field-example__zh__trading-light__default__1440x900__state.png",
       "scene": "field-example",
       "route": "/components/field/",
       "theme": "trading-light",
@@ -483,7 +483,7 @@
     },
     {
       "order": 27,
-      "file": "after-9108cb3__textarea-example__zh__trading-light__default__1440x900__state.png",
+      "file": "after-ee2ae38__textarea-example__zh__trading-light__default__1440x900__state.png",
       "scene": "textarea-example",
       "route": "/components/textarea/",
       "theme": "trading-light",
@@ -501,7 +501,7 @@
     },
     {
       "order": 28,
-      "file": "after-9108cb3__number-field-example__zh__trading-light__default__1440x900__state.png",
+      "file": "after-ee2ae38__number-field-example__zh__trading-light__default__1440x900__state.png",
       "scene": "number-field-example",
       "route": "/components/number-field/",
       "theme": "trading-light",
@@ -519,7 +519,7 @@
     },
     {
       "order": 29,
-      "file": "after-9108cb3__checkbox-example__zh__trading-light__default__1440x900__state.png",
+      "file": "after-ee2ae38__checkbox-example__zh__trading-light__default__1440x900__state.png",
       "scene": "checkbox-example",
       "route": "/components/checkbox/",
       "theme": "trading-light",
@@ -537,7 +537,7 @@
     },
     {
       "order": 30,
-      "file": "after-9108cb3__radio-group-example__zh__trading-light__default__1440x900__state.png",
+      "file": "after-ee2ae38__radio-group-example__zh__trading-light__default__1440x900__state.png",
       "scene": "radio-group-example",
       "route": "/components/radio-group/",
       "theme": "trading-light",
@@ -555,7 +555,7 @@
     },
     {
       "order": 31,
-      "file": "after-9108cb3__switch-example__zh__trading-light__default__1440x900__state.png",
+      "file": "after-ee2ae38__switch-example__zh__trading-light__default__1440x900__state.png",
       "scene": "switch-example",
       "route": "/components/switch/",
       "theme": "trading-light",
@@ -573,7 +573,7 @@
     },
     {
       "order": 32,
-      "file": "after-9108cb3__select-example__zh__trading-light__default__1440x900__state.png",
+      "file": "after-ee2ae38__select-example__zh__trading-light__default__1440x900__state.png",
       "scene": "select-example",
       "route": "/components/select/",
       "theme": "trading-light",
@@ -591,7 +591,7 @@
     },
     {
       "order": 33,
-      "file": "after-9108cb3__native-select-example__zh__trading-light__default__1440x900__state.png",
+      "file": "after-ee2ae38__native-select-example__zh__trading-light__default__1440x900__state.png",
       "scene": "native-select-example",
       "route": "/components/native-select/",
       "theme": "trading-light",
@@ -609,7 +609,7 @@
     },
     {
       "order": 34,
-      "file": "after-9108cb3__combobox-example__zh__trading-light__default__1440x900__state.png",
+      "file": "after-ee2ae38__combobox-example__zh__trading-light__default__1440x900__state.png",
       "scene": "combobox-example",
       "route": "/components/combobox/",
       "theme": "trading-light",
@@ -627,7 +627,7 @@
     },
     {
       "order": 35,
-      "file": "after-9108cb3__calendar-example__zh__trading-light__default__1440x900__state.png",
+      "file": "after-ee2ae38__calendar-example__zh__trading-light__default__1440x900__state.png",
       "scene": "calendar-example",
       "route": "/components/calendar/",
       "theme": "trading-light",
@@ -645,7 +645,7 @@
     },
     {
       "order": 36,
-      "file": "after-9108cb3__date-picker-example__zh__trading-light__default__1440x900__state.png",
+      "file": "after-ee2ae38__date-picker-example__zh__trading-light__default__1440x900__state.png",
       "scene": "date-picker-example",
       "route": "/components/date-picker/",
       "theme": "trading-light",
@@ -663,7 +663,7 @@
     },
     {
       "order": 37,
-      "file": "after-9108cb3__button__zh__trading-dark__default__1440x900__full.png",
+      "file": "after-ee2ae38__button__zh__trading-dark__default__1440x900__full.png",
       "scene": "button",
       "route": "/components/button/",
       "theme": "trading-dark",
@@ -679,7 +679,7 @@
     },
     {
       "order": 38,
-      "file": "after-9108cb3__icon-button__zh__trading-dark__default__1440x900__full.png",
+      "file": "after-ee2ae38__icon-button__zh__trading-dark__default__1440x900__full.png",
       "scene": "icon-button",
       "route": "/components/icon-button/",
       "theme": "trading-dark",
@@ -695,7 +695,7 @@
     },
     {
       "order": 39,
-      "file": "after-9108cb3__button-group__zh__trading-dark__default__1440x900__full.png",
+      "file": "after-ee2ae38__button-group__zh__trading-dark__default__1440x900__full.png",
       "scene": "button-group",
       "route": "/components/button-group/",
       "theme": "trading-dark",
@@ -711,7 +711,7 @@
     },
     {
       "order": 40,
-      "file": "after-9108cb3__toggle__zh__trading-dark__default__1440x900__full.png",
+      "file": "after-ee2ae38__toggle__zh__trading-dark__default__1440x900__full.png",
       "scene": "toggle",
       "route": "/components/toggle/",
       "theme": "trading-dark",
@@ -727,7 +727,7 @@
     },
     {
       "order": 41,
-      "file": "after-9108cb3__toggle-group__zh__trading-dark__default__1440x900__full.png",
+      "file": "after-ee2ae38__toggle-group__zh__trading-dark__default__1440x900__full.png",
       "scene": "toggle-group",
       "route": "/components/toggle-group/",
       "theme": "trading-dark",
@@ -743,7 +743,7 @@
     },
     {
       "order": 42,
-      "file": "after-9108cb3__input__zh__trading-dark__default__1440x900__full.png",
+      "file": "after-ee2ae38__input__zh__trading-dark__default__1440x900__full.png",
       "scene": "input",
       "route": "/components/input/",
       "theme": "trading-dark",
@@ -759,7 +759,7 @@
     },
     {
       "order": 43,
-      "file": "after-9108cb3__input-group__zh__trading-dark__default__1440x900__full.png",
+      "file": "after-ee2ae38__input-group__zh__trading-dark__default__1440x900__full.png",
       "scene": "input-group",
       "route": "/components/input-group/",
       "theme": "trading-dark",
@@ -775,7 +775,7 @@
     },
     {
       "order": 44,
-      "file": "after-9108cb3__field__zh__trading-dark__default__1440x900__full.png",
+      "file": "after-ee2ae38__field__zh__trading-dark__default__1440x900__full.png",
       "scene": "field",
       "route": "/components/field/",
       "theme": "trading-dark",
@@ -791,7 +791,7 @@
     },
     {
       "order": 45,
-      "file": "after-9108cb3__textarea__zh__trading-dark__default__1440x900__full.png",
+      "file": "after-ee2ae38__textarea__zh__trading-dark__default__1440x900__full.png",
       "scene": "textarea",
       "route": "/components/textarea/",
       "theme": "trading-dark",
@@ -807,7 +807,7 @@
     },
     {
       "order": 46,
-      "file": "after-9108cb3__number-field__zh__trading-dark__default__1440x900__full.png",
+      "file": "after-ee2ae38__number-field__zh__trading-dark__default__1440x900__full.png",
       "scene": "number-field",
       "route": "/components/number-field/",
       "theme": "trading-dark",
@@ -823,7 +823,7 @@
     },
     {
       "order": 47,
-      "file": "after-9108cb3__checkbox__zh__trading-dark__default__1440x900__full.png",
+      "file": "after-ee2ae38__checkbox__zh__trading-dark__default__1440x900__full.png",
       "scene": "checkbox",
       "route": "/components/checkbox/",
       "theme": "trading-dark",
@@ -839,7 +839,7 @@
     },
     {
       "order": 48,
-      "file": "after-9108cb3__radio-group__zh__trading-dark__default__1440x900__full.png",
+      "file": "after-ee2ae38__radio-group__zh__trading-dark__default__1440x900__full.png",
       "scene": "radio-group",
       "route": "/components/radio-group/",
       "theme": "trading-dark",
@@ -855,7 +855,7 @@
     },
     {
       "order": 49,
-      "file": "after-9108cb3__switch__zh__trading-dark__default__1440x900__full.png",
+      "file": "after-ee2ae38__switch__zh__trading-dark__default__1440x900__full.png",
       "scene": "switch",
       "route": "/components/switch/",
       "theme": "trading-dark",
@@ -871,7 +871,7 @@
     },
     {
       "order": 50,
-      "file": "after-9108cb3__select__zh__trading-dark__default__1440x900__full.png",
+      "file": "after-ee2ae38__select__zh__trading-dark__default__1440x900__full.png",
       "scene": "select",
       "route": "/components/select/",
       "theme": "trading-dark",
@@ -887,7 +887,7 @@
     },
     {
       "order": 51,
-      "file": "after-9108cb3__native-select__zh__trading-dark__default__1440x900__full.png",
+      "file": "after-ee2ae38__native-select__zh__trading-dark__default__1440x900__full.png",
       "scene": "native-select",
       "route": "/components/native-select/",
       "theme": "trading-dark",
@@ -903,7 +903,7 @@
     },
     {
       "order": 52,
-      "file": "after-9108cb3__combobox__zh__trading-dark__default__1440x900__full.png",
+      "file": "after-ee2ae38__combobox__zh__trading-dark__default__1440x900__full.png",
       "scene": "combobox",
       "route": "/components/combobox/",
       "theme": "trading-dark",
@@ -919,7 +919,7 @@
     },
     {
       "order": 53,
-      "file": "after-9108cb3__calendar__zh__trading-dark__default__1440x900__full.png",
+      "file": "after-ee2ae38__calendar__zh__trading-dark__default__1440x900__full.png",
       "scene": "calendar",
       "route": "/components/calendar/",
       "theme": "trading-dark",
@@ -935,7 +935,7 @@
     },
     {
       "order": 54,
-      "file": "after-9108cb3__date-picker__zh__trading-dark__default__1440x900__full.png",
+      "file": "after-ee2ae38__date-picker__zh__trading-dark__default__1440x900__full.png",
       "scene": "date-picker",
       "route": "/components/date-picker/",
       "theme": "trading-dark",
@@ -951,7 +951,7 @@
     },
     {
       "order": 55,
-      "file": "after-9108cb3__button__zh__trading-light__default__1440x900__full.png",
+      "file": "after-ee2ae38__button__zh__trading-light__default__1440x900__full.png",
       "scene": "button",
       "route": "/components/button/",
       "theme": "trading-light",
@@ -967,7 +967,7 @@
     },
     {
       "order": 56,
-      "file": "after-9108cb3__icon-button__zh__trading-light__default__1440x900__full.png",
+      "file": "after-ee2ae38__icon-button__zh__trading-light__default__1440x900__full.png",
       "scene": "icon-button",
       "route": "/components/icon-button/",
       "theme": "trading-light",
@@ -983,7 +983,7 @@
     },
     {
       "order": 57,
-      "file": "after-9108cb3__button-group__zh__trading-light__default__1440x900__full.png",
+      "file": "after-ee2ae38__button-group__zh__trading-light__default__1440x900__full.png",
       "scene": "button-group",
       "route": "/components/button-group/",
       "theme": "trading-light",
@@ -999,7 +999,7 @@
     },
     {
       "order": 58,
-      "file": "after-9108cb3__toggle__zh__trading-light__default__1440x900__full.png",
+      "file": "after-ee2ae38__toggle__zh__trading-light__default__1440x900__full.png",
       "scene": "toggle",
       "route": "/components/toggle/",
       "theme": "trading-light",
@@ -1015,7 +1015,7 @@
     },
     {
       "order": 59,
-      "file": "after-9108cb3__toggle-group__zh__trading-light__default__1440x900__full.png",
+      "file": "after-ee2ae38__toggle-group__zh__trading-light__default__1440x900__full.png",
       "scene": "toggle-group",
       "route": "/components/toggle-group/",
       "theme": "trading-light",
@@ -1031,7 +1031,7 @@
     },
     {
       "order": 60,
-      "file": "after-9108cb3__input__zh__trading-light__default__1440x900__full.png",
+      "file": "after-ee2ae38__input__zh__trading-light__default__1440x900__full.png",
       "scene": "input",
       "route": "/components/input/",
       "theme": "trading-light",
@@ -1047,7 +1047,7 @@
     },
     {
       "order": 61,
-      "file": "after-9108cb3__input-group__zh__trading-light__default__1440x900__full.png",
+      "file": "after-ee2ae38__input-group__zh__trading-light__default__1440x900__full.png",
       "scene": "input-group",
       "route": "/components/input-group/",
       "theme": "trading-light",
@@ -1063,7 +1063,7 @@
     },
     {
       "order": 62,
-      "file": "after-9108cb3__field__zh__trading-light__default__1440x900__full.png",
+      "file": "after-ee2ae38__field__zh__trading-light__default__1440x900__full.png",
       "scene": "field",
       "route": "/components/field/",
       "theme": "trading-light",
@@ -1079,7 +1079,7 @@
     },
     {
       "order": 63,
-      "file": "after-9108cb3__textarea__zh__trading-light__default__1440x900__full.png",
+      "file": "after-ee2ae38__textarea__zh__trading-light__default__1440x900__full.png",
       "scene": "textarea",
       "route": "/components/textarea/",
       "theme": "trading-light",
@@ -1095,7 +1095,7 @@
     },
     {
       "order": 64,
-      "file": "after-9108cb3__number-field__zh__trading-light__default__1440x900__full.png",
+      "file": "after-ee2ae38__number-field__zh__trading-light__default__1440x900__full.png",
       "scene": "number-field",
       "route": "/components/number-field/",
       "theme": "trading-light",
@@ -1111,7 +1111,7 @@
     },
     {
       "order": 65,
-      "file": "after-9108cb3__checkbox__zh__trading-light__default__1440x900__full.png",
+      "file": "after-ee2ae38__checkbox__zh__trading-light__default__1440x900__full.png",
       "scene": "checkbox",
       "route": "/components/checkbox/",
       "theme": "trading-light",
@@ -1127,7 +1127,7 @@
     },
     {
       "order": 66,
-      "file": "after-9108cb3__radio-group__zh__trading-light__default__1440x900__full.png",
+      "file": "after-ee2ae38__radio-group__zh__trading-light__default__1440x900__full.png",
       "scene": "radio-group",
       "route": "/components/radio-group/",
       "theme": "trading-light",
@@ -1143,7 +1143,7 @@
     },
     {
       "order": 67,
-      "file": "after-9108cb3__switch__zh__trading-light__default__1440x900__full.png",
+      "file": "after-ee2ae38__switch__zh__trading-light__default__1440x900__full.png",
       "scene": "switch",
       "route": "/components/switch/",
       "theme": "trading-light",
@@ -1159,7 +1159,7 @@
     },
     {
       "order": 68,
-      "file": "after-9108cb3__select__zh__trading-light__default__1440x900__full.png",
+      "file": "after-ee2ae38__select__zh__trading-light__default__1440x900__full.png",
       "scene": "select",
       "route": "/components/select/",
       "theme": "trading-light",
@@ -1175,7 +1175,7 @@
     },
     {
       "order": 69,
-      "file": "after-9108cb3__native-select__zh__trading-light__default__1440x900__full.png",
+      "file": "after-ee2ae38__native-select__zh__trading-light__default__1440x900__full.png",
       "scene": "native-select",
       "route": "/components/native-select/",
       "theme": "trading-light",
@@ -1191,7 +1191,7 @@
     },
     {
       "order": 70,
-      "file": "after-9108cb3__combobox__zh__trading-light__default__1440x900__full.png",
+      "file": "after-ee2ae38__combobox__zh__trading-light__default__1440x900__full.png",
       "scene": "combobox",
       "route": "/components/combobox/",
       "theme": "trading-light",
@@ -1207,7 +1207,7 @@
     },
     {
       "order": 71,
-      "file": "after-9108cb3__calendar__zh__trading-light__default__1440x900__full.png",
+      "file": "after-ee2ae38__calendar__zh__trading-light__default__1440x900__full.png",
       "scene": "calendar",
       "route": "/components/calendar/",
       "theme": "trading-light",
@@ -1223,7 +1223,7 @@
     },
     {
       "order": 72,
-      "file": "after-9108cb3__date-picker__zh__trading-light__default__1440x900__full.png",
+      "file": "after-ee2ae38__date-picker__zh__trading-light__default__1440x900__full.png",
       "scene": "date-picker",
       "route": "/components/date-picker/",
       "theme": "trading-light",
@@ -1239,7 +1239,7 @@
     },
     {
       "order": 73,
-      "file": "after-9108cb3__button__en__trading-dark__default__1440x900__full.png",
+      "file": "after-ee2ae38__button__en__trading-dark__default__1440x900__full.png",
       "scene": "button",
       "route": "/en/components/button/",
       "theme": "trading-dark",
@@ -1255,7 +1255,7 @@
     },
     {
       "order": 74,
-      "file": "after-9108cb3__icon-button__en__trading-dark__default__1440x900__full.png",
+      "file": "after-ee2ae38__icon-button__en__trading-dark__default__1440x900__full.png",
       "scene": "icon-button",
       "route": "/en/components/icon-button/",
       "theme": "trading-dark",
@@ -1271,7 +1271,7 @@
     },
     {
       "order": 75,
-      "file": "after-9108cb3__button-group__en__trading-dark__default__1440x900__full.png",
+      "file": "after-ee2ae38__button-group__en__trading-dark__default__1440x900__full.png",
       "scene": "button-group",
       "route": "/en/components/button-group/",
       "theme": "trading-dark",
@@ -1287,7 +1287,7 @@
     },
     {
       "order": 76,
-      "file": "after-9108cb3__toggle__en__trading-dark__default__1440x900__full.png",
+      "file": "after-ee2ae38__toggle__en__trading-dark__default__1440x900__full.png",
       "scene": "toggle",
       "route": "/en/components/toggle/",
       "theme": "trading-dark",
@@ -1303,7 +1303,7 @@
     },
     {
       "order": 77,
-      "file": "after-9108cb3__toggle-group__en__trading-dark__default__1440x900__full.png",
+      "file": "after-ee2ae38__toggle-group__en__trading-dark__default__1440x900__full.png",
       "scene": "toggle-group",
       "route": "/en/components/toggle-group/",
       "theme": "trading-dark",
@@ -1319,7 +1319,7 @@
     },
     {
       "order": 78,
-      "file": "after-9108cb3__input__en__trading-dark__default__1440x900__full.png",
+      "file": "after-ee2ae38__input__en__trading-dark__default__1440x900__full.png",
       "scene": "input",
       "route": "/en/components/input/",
       "theme": "trading-dark",
@@ -1335,7 +1335,7 @@
     },
     {
       "order": 79,
-      "file": "after-9108cb3__input-group__en__trading-dark__default__1440x900__full.png",
+      "file": "after-ee2ae38__input-group__en__trading-dark__default__1440x900__full.png",
       "scene": "input-group",
       "route": "/en/components/input-group/",
       "theme": "trading-dark",
@@ -1351,7 +1351,7 @@
     },
     {
       "order": 80,
-      "file": "after-9108cb3__field__en__trading-dark__default__1440x900__full.png",
+      "file": "after-ee2ae38__field__en__trading-dark__default__1440x900__full.png",
       "scene": "field",
       "route": "/en/components/field/",
       "theme": "trading-dark",
@@ -1367,7 +1367,7 @@
     },
     {
       "order": 81,
-      "file": "after-9108cb3__textarea__en__trading-dark__default__1440x900__full.png",
+      "file": "after-ee2ae38__textarea__en__trading-dark__default__1440x900__full.png",
       "scene": "textarea",
       "route": "/en/components/textarea/",
       "theme": "trading-dark",
@@ -1383,7 +1383,7 @@
     },
     {
       "order": 82,
-      "file": "after-9108cb3__number-field__en__trading-dark__default__1440x900__full.png",
+      "file": "after-ee2ae38__number-field__en__trading-dark__default__1440x900__full.png",
       "scene": "number-field",
       "route": "/en/components/number-field/",
       "theme": "trading-dark",
@@ -1399,7 +1399,7 @@
     },
     {
       "order": 83,
-      "file": "after-9108cb3__checkbox__en__trading-dark__default__1440x900__full.png",
+      "file": "after-ee2ae38__checkbox__en__trading-dark__default__1440x900__full.png",
       "scene": "checkbox",
       "route": "/en/components/checkbox/",
       "theme": "trading-dark",
@@ -1415,7 +1415,7 @@
     },
     {
       "order": 84,
-      "file": "after-9108cb3__radio-group__en__trading-dark__default__1440x900__full.png",
+      "file": "after-ee2ae38__radio-group__en__trading-dark__default__1440x900__full.png",
       "scene": "radio-group",
       "route": "/en/components/radio-group/",
       "theme": "trading-dark",
@@ -1431,7 +1431,7 @@
     },
     {
       "order": 85,
-      "file": "after-9108cb3__switch__en__trading-dark__default__1440x900__full.png",
+      "file": "after-ee2ae38__switch__en__trading-dark__default__1440x900__full.png",
       "scene": "switch",
       "route": "/en/components/switch/",
       "theme": "trading-dark",
@@ -1447,7 +1447,7 @@
     },
     {
       "order": 86,
-      "file": "after-9108cb3__select__en__trading-dark__default__1440x900__full.png",
+      "file": "after-ee2ae38__select__en__trading-dark__default__1440x900__full.png",
       "scene": "select",
       "route": "/en/components/select/",
       "theme": "trading-dark",
@@ -1463,7 +1463,7 @@
     },
     {
       "order": 87,
-      "file": "after-9108cb3__native-select__en__trading-dark__default__1440x900__full.png",
+      "file": "after-ee2ae38__native-select__en__trading-dark__default__1440x900__full.png",
       "scene": "native-select",
       "route": "/en/components/native-select/",
       "theme": "trading-dark",
@@ -1479,7 +1479,7 @@
     },
     {
       "order": 88,
-      "file": "after-9108cb3__combobox__en__trading-dark__default__1440x900__full.png",
+      "file": "after-ee2ae38__combobox__en__trading-dark__default__1440x900__full.png",
       "scene": "combobox",
       "route": "/en/components/combobox/",
       "theme": "trading-dark",
@@ -1495,7 +1495,7 @@
     },
     {
       "order": 89,
-      "file": "after-9108cb3__calendar__en__trading-dark__default__1440x900__full.png",
+      "file": "after-ee2ae38__calendar__en__trading-dark__default__1440x900__full.png",
       "scene": "calendar",
       "route": "/en/components/calendar/",
       "theme": "trading-dark",
@@ -1511,7 +1511,7 @@
     },
     {
       "order": 90,
-      "file": "after-9108cb3__date-picker__en__trading-dark__default__1440x900__full.png",
+      "file": "after-ee2ae38__date-picker__en__trading-dark__default__1440x900__full.png",
       "scene": "date-picker",
       "route": "/en/components/date-picker/",
       "theme": "trading-dark",
@@ -1527,7 +1527,7 @@
     },
     {
       "order": 91,
-      "file": "after-9108cb3__select-open__zh__trading-dark__default__1440x900__open.png",
+      "file": "after-ee2ae38__select-open__zh__trading-dark__default__1440x900__open.png",
       "scene": "select-open",
       "route": "/components/select/",
       "theme": "trading-dark",
@@ -1546,7 +1546,7 @@
     },
     {
       "order": 92,
-      "file": "after-9108cb3__combobox-open__zh__trading-dark__default__1440x900__open.png",
+      "file": "after-ee2ae38__combobox-open__zh__trading-dark__default__1440x900__open.png",
       "scene": "combobox-open",
       "route": "/components/combobox/",
       "theme": "trading-dark",
@@ -1564,7 +1564,7 @@
     },
     {
       "order": 93,
-      "file": "after-9108cb3__date-picker-open__zh__trading-dark__default__1440x900__open.png",
+      "file": "after-ee2ae38__date-picker-open__zh__trading-dark__default__1440x900__open.png",
       "scene": "date-picker-open",
       "route": "/components/date-picker/",
       "theme": "trading-dark",
@@ -1582,7 +1582,7 @@
     },
     {
       "order": 94,
-      "file": "after-9108cb3__select-open__zh__trading-light__default__1440x900__open.png",
+      "file": "after-ee2ae38__select-open__zh__trading-light__default__1440x900__open.png",
       "scene": "select-open",
       "route": "/components/select/",
       "theme": "trading-light",
@@ -1601,7 +1601,7 @@
     },
     {
       "order": 95,
-      "file": "after-9108cb3__combobox-open__zh__trading-light__default__1440x900__open.png",
+      "file": "after-ee2ae38__combobox-open__zh__trading-light__default__1440x900__open.png",
       "scene": "combobox-open",
       "route": "/components/combobox/",
       "theme": "trading-light",
@@ -1619,7 +1619,7 @@
     },
     {
       "order": 96,
-      "file": "after-9108cb3__date-picker-open__zh__trading-light__default__1440x900__open.png",
+      "file": "after-ee2ae38__date-picker-open__zh__trading-light__default__1440x900__open.png",
       "scene": "date-picker-open",
       "route": "/components/date-picker/",
       "theme": "trading-light",
@@ -1637,7 +1637,7 @@
     },
     {
       "order": 97,
-      "file": "after-9108cb3__select-open__en__trading-dark__default__1440x900__open.png",
+      "file": "after-ee2ae38__select-open__en__trading-dark__default__1440x900__open.png",
       "scene": "select-open",
       "route": "/en/components/select/",
       "theme": "trading-dark",
@@ -1656,7 +1656,7 @@
     },
     {
       "order": 98,
-      "file": "after-9108cb3__combobox-open__en__trading-dark__default__1440x900__open.png",
+      "file": "after-ee2ae38__combobox-open__en__trading-dark__default__1440x900__open.png",
       "scene": "combobox-open",
       "route": "/en/components/combobox/",
       "theme": "trading-dark",
@@ -1674,7 +1674,7 @@
     },
     {
       "order": 99,
-      "file": "after-9108cb3__date-picker-open__en__trading-dark__default__1440x900__open.png",
+      "file": "after-ee2ae38__date-picker-open__en__trading-dark__default__1440x900__open.png",
       "scene": "date-picker-open",
       "route": "/en/components/date-picker/",
       "theme": "trading-dark",
@@ -1692,7 +1692,7 @@
     },
     {
       "order": 100,
-      "file": "after-9108cb3__design-system-controls__zh__trading-dark__compact__1440x900__section.png",
+      "file": "after-ee2ae38__design-system-controls__zh__trading-dark__compact__1440x900__section.png",
       "scene": "design-system-controls",
       "route": "/design-system/",
       "theme": "trading-dark",
@@ -1708,7 +1708,7 @@
     },
     {
       "order": 101,
-      "file": "after-9108cb3__design-system-controls__zh__trading-dark__default__1440x900__section.png",
+      "file": "after-ee2ae38__design-system-controls__zh__trading-dark__default__1440x900__section.png",
       "scene": "design-system-controls",
       "route": "/design-system/",
       "theme": "trading-dark",
@@ -1724,7 +1724,7 @@
     },
     {
       "order": 102,
-      "file": "after-9108cb3__design-system-controls__zh__trading-dark__comfortable__1440x900__section.png",
+      "file": "after-ee2ae38__design-system-controls__zh__trading-dark__comfortable__1440x900__section.png",
       "scene": "design-system-controls",
       "route": "/design-system/",
       "theme": "trading-dark",
@@ -1740,7 +1740,7 @@
     },
     {
       "order": 103,
-      "file": "after-9108cb3__design-system-controls__zh__trading-light__compact__1440x900__section.png",
+      "file": "after-ee2ae38__design-system-controls__zh__trading-light__compact__1440x900__section.png",
       "scene": "design-system-controls",
       "route": "/design-system/",
       "theme": "trading-light",
@@ -1756,7 +1756,7 @@
     },
     {
       "order": 104,
-      "file": "after-9108cb3__design-system-controls__zh__trading-light__default__1440x900__section.png",
+      "file": "after-ee2ae38__design-system-controls__zh__trading-light__default__1440x900__section.png",
       "scene": "design-system-controls",
       "route": "/design-system/",
       "theme": "trading-light",
@@ -1767,12 +1767,12 @@
       "lang": "zh",
       "width": 984,
       "height": 563,
-      "bytes": 65966,
-      "sha256": "d8448a71cafc1cc3cba78a835fe7d21f3170a0e2873b0f221989a5e5042433db"
+      "bytes": 65920,
+      "sha256": "869f0f0903e4308232cd210c76ceb13c9c949c825e925221782946eb14d3738e"
     },
     {
       "order": 105,
-      "file": "after-9108cb3__design-system-controls__zh__trading-light__comfortable__1440x900__section.png",
+      "file": "after-ee2ae38__design-system-controls__zh__trading-light__comfortable__1440x900__section.png",
       "scene": "design-system-controls",
       "route": "/design-system/",
       "theme": "trading-light",
@@ -1788,7 +1788,7 @@
     },
     {
       "order": 106,
-      "file": "after-9108cb3__design-system-controls__en__trading-dark__compact__1440x900__section.png",
+      "file": "after-ee2ae38__design-system-controls__en__trading-dark__compact__1440x900__section.png",
       "scene": "design-system-controls",
       "route": "/en/design-system/",
       "theme": "trading-dark",
@@ -1804,7 +1804,7 @@
     },
     {
       "order": 107,
-      "file": "after-9108cb3__design-system-controls__en__trading-dark__default__1440x900__section.png",
+      "file": "after-ee2ae38__design-system-controls__en__trading-dark__default__1440x900__section.png",
       "scene": "design-system-controls",
       "route": "/en/design-system/",
       "theme": "trading-dark",
@@ -1820,7 +1820,7 @@
     },
     {
       "order": 108,
-      "file": "after-9108cb3__design-system-controls__en__trading-dark__comfortable__1440x900__section.png",
+      "file": "after-ee2ae38__design-system-controls__en__trading-dark__comfortable__1440x900__section.png",
       "scene": "design-system-controls",
       "route": "/en/design-system/",
       "theme": "trading-dark",
@@ -1836,7 +1836,7 @@
     },
     {
       "order": 109,
-      "file": "after-9108cb3__design-system-controls__en__trading-light__compact__1440x900__section.png",
+      "file": "after-ee2ae38__design-system-controls__en__trading-light__compact__1440x900__section.png",
       "scene": "design-system-controls",
       "route": "/en/design-system/",
       "theme": "trading-light",
@@ -1852,7 +1852,7 @@
     },
     {
       "order": 110,
-      "file": "after-9108cb3__design-system-controls__en__trading-light__default__1440x900__section.png",
+      "file": "after-ee2ae38__design-system-controls__en__trading-light__default__1440x900__section.png",
       "scene": "design-system-controls",
       "route": "/en/design-system/",
       "theme": "trading-light",
@@ -1868,7 +1868,7 @@
     },
     {
       "order": 111,
-      "file": "after-9108cb3__design-system-controls__en__trading-light__comfortable__1440x900__section.png",
+      "file": "after-ee2ae38__design-system-controls__en__trading-light__comfortable__1440x900__section.png",
       "scene": "design-system-controls",
       "route": "/en/design-system/",
       "theme": "trading-light",
@@ -1884,7 +1884,7 @@
     },
     {
       "order": 112,
-      "file": "after-9108cb3__design-system__zh__trading-dark__default__1440x900__full.png",
+      "file": "after-ee2ae38__design-system__zh__trading-dark__default__1440x900__full.png",
       "scene": "design-system",
       "route": "/design-system/",
       "theme": "trading-dark",
@@ -1900,7 +1900,7 @@
     },
     {
       "order": 113,
-      "file": "after-9108cb3__design-system__zh__trading-light__default__1440x900__full.png",
+      "file": "after-ee2ae38__design-system__zh__trading-light__default__1440x900__full.png",
       "scene": "design-system",
       "route": "/design-system/",
       "theme": "trading-light",
@@ -1916,7 +1916,7 @@
     },
     {
       "order": 114,
-      "file": "after-9108cb3__design-system__zh__trading-dark__compact__1440x900__full.png",
+      "file": "after-ee2ae38__design-system__zh__trading-dark__compact__1440x900__full.png",
       "scene": "design-system",
       "route": "/design-system/",
       "theme": "trading-dark",
@@ -1932,7 +1932,7 @@
     },
     {
       "order": 115,
-      "file": "after-9108cb3__design-system__zh__trading-dark__comfortable__1440x900__full.png",
+      "file": "after-ee2ae38__design-system__zh__trading-dark__comfortable__1440x900__full.png",
       "scene": "design-system",
       "route": "/design-system/",
       "theme": "trading-dark",
@@ -1948,7 +1948,7 @@
     },
     {
       "order": 116,
-      "file": "after-9108cb3__design-system__zh__trading-dark__default__1280x800__full.png",
+      "file": "after-ee2ae38__design-system__zh__trading-dark__default__1280x800__full.png",
       "scene": "design-system",
       "route": "/design-system/",
       "theme": "trading-dark",
@@ -1964,7 +1964,7 @@
     },
     {
       "order": 117,
-      "file": "after-9108cb3__design-system__zh__trading-light__default__1280x800__full.png",
+      "file": "after-ee2ae38__design-system__zh__trading-light__default__1280x800__full.png",
       "scene": "design-system",
       "route": "/design-system/",
       "theme": "trading-light",
@@ -1980,7 +1980,7 @@
     },
     {
       "order": 118,
-      "file": "after-9108cb3__design-system__en__trading-dark__default__1440x900__full.png",
+      "file": "after-ee2ae38__design-system__en__trading-dark__default__1440x900__full.png",
       "scene": "design-system",
       "route": "/en/design-system/",
       "theme": "trading-dark",
@@ -1996,7 +1996,7 @@
     },
     {
       "order": 119,
-      "file": "after-9108cb3__design-system__en__trading-light__default__1440x900__full.png",
+      "file": "after-ee2ae38__design-system__en__trading-light__default__1440x900__full.png",
       "scene": "design-system",
       "route": "/en/design-system/",
       "theme": "trading-light",
@@ -2012,7 +2012,7 @@
     },
     {
       "order": 120,
-      "file": "after-9108cb3__design-system__zh__trading-dark__default__390x844__full.png",
+      "file": "after-ee2ae38__design-system__zh__trading-dark__default__390x844__full.png",
       "scene": "design-system",
       "route": "/design-system/",
       "theme": "trading-dark",
@@ -2030,7 +2030,7 @@
     },
     {
       "order": 121,
-      "file": "after-9108cb3__design-system__zh__trading-dark__default__320x844__full.png",
+      "file": "after-ee2ae38__design-system__zh__trading-dark__default__320x844__full.png",
       "scene": "design-system",
       "route": "/design-system/",
       "theme": "trading-dark",
@@ -2048,7 +2048,7 @@
     },
     {
       "order": 122,
-      "file": "after-9108cb3__button-loading__zh__trading-dark__default__1440x900__state.png",
+      "file": "after-ee2ae38__button-loading__zh__trading-dark__default__1440x900__state.png",
       "scene": "button-loading",
       "route": "/design-system/",
       "theme": "trading-dark",
@@ -2067,7 +2067,7 @@
     },
     {
       "order": 123,
-      "file": "after-9108cb3__button-loading__zh__trading-light__default__1440x900__state.png",
+      "file": "after-ee2ae38__button-loading__zh__trading-light__default__1440x900__state.png",
       "scene": "button-loading",
       "route": "/design-system/",
       "theme": "trading-light",
@@ -2086,7 +2086,7 @@
     },
     {
       "order": 124,
-      "file": "after-9108cb3__p1-compact-toolbar__zh__trading-dark__compact__1440x900__demo.png",
+      "file": "after-ee2ae38__p1-compact-toolbar__zh__trading-dark__compact__1440x900__demo.png",
       "scene": "p1-compact-toolbar",
       "route": "/design-system/",
       "theme": "trading-dark",
@@ -2102,7 +2102,7 @@
     },
     {
       "order": 125,
-      "file": "after-9108cb3__p1-settings-panel__zh__trading-dark__compact__1440x900__demo.png",
+      "file": "after-ee2ae38__p1-settings-panel__zh__trading-dark__compact__1440x900__demo.png",
       "scene": "p1-settings-panel",
       "route": "/design-system/",
       "theme": "trading-dark",
@@ -2118,7 +2118,7 @@
     },
     {
       "order": 126,
-      "file": "after-9108cb3__p1-time-filter__zh__trading-dark__compact__1440x900__demo.png",
+      "file": "after-ee2ae38__p1-time-filter__zh__trading-dark__compact__1440x900__demo.png",
       "scene": "p1-time-filter",
       "route": "/design-system/",
       "theme": "trading-dark",
@@ -2134,7 +2134,7 @@
     },
     {
       "order": 127,
-      "file": "after-9108cb3__p1-compact-toolbar__zh__trading-dark__default__1440x900__demo.png",
+      "file": "after-ee2ae38__p1-compact-toolbar__zh__trading-dark__default__1440x900__demo.png",
       "scene": "p1-compact-toolbar",
       "route": "/design-system/",
       "theme": "trading-dark",
@@ -2150,7 +2150,7 @@
     },
     {
       "order": 128,
-      "file": "after-9108cb3__p1-settings-panel__zh__trading-dark__default__1440x900__demo.png",
+      "file": "after-ee2ae38__p1-settings-panel__zh__trading-dark__default__1440x900__demo.png",
       "scene": "p1-settings-panel",
       "route": "/design-system/",
       "theme": "trading-dark",
@@ -2166,7 +2166,7 @@
     },
     {
       "order": 129,
-      "file": "after-9108cb3__p1-time-filter__zh__trading-dark__default__1440x900__demo.png",
+      "file": "after-ee2ae38__p1-time-filter__zh__trading-dark__default__1440x900__demo.png",
       "scene": "p1-time-filter",
       "route": "/design-system/",
       "theme": "trading-dark",
@@ -2182,7 +2182,7 @@
     },
     {
       "order": 130,
-      "file": "after-9108cb3__p1-settings-error__zh__trading-dark__default__1440x900__error.png",
+      "file": "after-ee2ae38__p1-settings-error__zh__trading-dark__default__1440x900__error.png",
       "scene": "p1-settings-error",
       "route": "/design-system/",
       "theme": "trading-dark",
@@ -2198,7 +2198,7 @@
     },
     {
       "order": 131,
-      "file": "after-9108cb3__p1-time-filter-error__zh__trading-dark__default__1440x900__error.png",
+      "file": "after-ee2ae38__p1-time-filter-error__zh__trading-dark__default__1440x900__error.png",
       "scene": "p1-time-filter-error",
       "route": "/design-system/",
       "theme": "trading-dark",
@@ -2209,12 +2209,12 @@
       "lang": "zh",
       "width": 984,
       "height": 443,
-      "bytes": 48961,
-      "sha256": "3c549aa8d781531448132f6a2b7b107f772e4db86aafd938886a73d00258867f"
+      "bytes": 48963,
+      "sha256": "149d8eef9b3027dd9e988f824d6f6c8d9b07ba482581d5cb178eadda6e9375d0"
     },
     {
       "order": 132,
-      "file": "after-9108cb3__p1-compact-toolbar__zh__trading-dark__comfortable__1440x900__demo.png",
+      "file": "after-ee2ae38__p1-compact-toolbar__zh__trading-dark__comfortable__1440x900__demo.png",
       "scene": "p1-compact-toolbar",
       "route": "/design-system/",
       "theme": "trading-dark",
@@ -2230,7 +2230,7 @@
     },
     {
       "order": 133,
-      "file": "after-9108cb3__p1-settings-panel__zh__trading-dark__comfortable__1440x900__demo.png",
+      "file": "after-ee2ae38__p1-settings-panel__zh__trading-dark__comfortable__1440x900__demo.png",
       "scene": "p1-settings-panel",
       "route": "/design-system/",
       "theme": "trading-dark",
@@ -2246,7 +2246,7 @@
     },
     {
       "order": 134,
-      "file": "after-9108cb3__p1-time-filter__zh__trading-dark__comfortable__1440x900__demo.png",
+      "file": "after-ee2ae38__p1-time-filter__zh__trading-dark__comfortable__1440x900__demo.png",
       "scene": "p1-time-filter",
       "route": "/design-system/",
       "theme": "trading-dark",
@@ -2262,7 +2262,7 @@
     },
     {
       "order": 135,
-      "file": "after-9108cb3__p1-compact-toolbar__zh__trading-light__compact__1440x900__demo.png",
+      "file": "after-ee2ae38__p1-compact-toolbar__zh__trading-light__compact__1440x900__demo.png",
       "scene": "p1-compact-toolbar",
       "route": "/design-system/",
       "theme": "trading-light",
@@ -2278,7 +2278,7 @@
     },
     {
       "order": 136,
-      "file": "after-9108cb3__p1-settings-panel__zh__trading-light__compact__1440x900__demo.png",
+      "file": "after-ee2ae38__p1-settings-panel__zh__trading-light__compact__1440x900__demo.png",
       "scene": "p1-settings-panel",
       "route": "/design-system/",
       "theme": "trading-light",
@@ -2294,7 +2294,7 @@
     },
     {
       "order": 137,
-      "file": "after-9108cb3__p1-time-filter__zh__trading-light__compact__1440x900__demo.png",
+      "file": "after-ee2ae38__p1-time-filter__zh__trading-light__compact__1440x900__demo.png",
       "scene": "p1-time-filter",
       "route": "/design-system/",
       "theme": "trading-light",
@@ -2310,7 +2310,7 @@
     },
     {
       "order": 138,
-      "file": "after-9108cb3__p1-compact-toolbar__zh__trading-light__default__1440x900__demo.png",
+      "file": "after-ee2ae38__p1-compact-toolbar__zh__trading-light__default__1440x900__demo.png",
       "scene": "p1-compact-toolbar",
       "route": "/design-system/",
       "theme": "trading-light",
@@ -2326,7 +2326,7 @@
     },
     {
       "order": 139,
-      "file": "after-9108cb3__p1-settings-panel__zh__trading-light__default__1440x900__demo.png",
+      "file": "after-ee2ae38__p1-settings-panel__zh__trading-light__default__1440x900__demo.png",
       "scene": "p1-settings-panel",
       "route": "/design-system/",
       "theme": "trading-light",
@@ -2342,7 +2342,7 @@
     },
     {
       "order": 140,
-      "file": "after-9108cb3__p1-time-filter__zh__trading-light__default__1440x900__demo.png",
+      "file": "after-ee2ae38__p1-time-filter__zh__trading-light__default__1440x900__demo.png",
       "scene": "p1-time-filter",
       "route": "/design-system/",
       "theme": "trading-light",
@@ -2358,7 +2358,7 @@
     },
     {
       "order": 141,
-      "file": "after-9108cb3__p1-compact-toolbar__zh__trading-light__comfortable__1440x900__demo.png",
+      "file": "after-ee2ae38__p1-compact-toolbar__zh__trading-light__comfortable__1440x900__demo.png",
       "scene": "p1-compact-toolbar",
       "route": "/design-system/",
       "theme": "trading-light",
@@ -2374,7 +2374,7 @@
     },
     {
       "order": 142,
-      "file": "after-9108cb3__p1-settings-panel__zh__trading-light__comfortable__1440x900__demo.png",
+      "file": "after-ee2ae38__p1-settings-panel__zh__trading-light__comfortable__1440x900__demo.png",
       "scene": "p1-settings-panel",
       "route": "/design-system/",
       "theme": "trading-light",
@@ -2390,7 +2390,7 @@
     },
     {
       "order": 143,
-      "file": "after-9108cb3__p1-time-filter__zh__trading-light__comfortable__1440x900__demo.png",
+      "file": "after-ee2ae38__p1-time-filter__zh__trading-light__comfortable__1440x900__demo.png",
       "scene": "p1-time-filter",
       "route": "/design-system/",
       "theme": "trading-light",
@@ -2406,7 +2406,7 @@
     },
     {
       "order": 144,
-      "file": "after-9108cb3__p1-compact-toolbar__en__trading-dark__default__1440x900__demo.png",
+      "file": "after-ee2ae38__p1-compact-toolbar__en__trading-dark__default__1440x900__demo.png",
       "scene": "p1-compact-toolbar",
       "route": "/en/design-system/",
       "theme": "trading-dark",
@@ -2422,7 +2422,7 @@
     },
     {
       "order": 145,
-      "file": "after-9108cb3__p1-settings-panel__en__trading-dark__default__1440x900__demo.png",
+      "file": "after-ee2ae38__p1-settings-panel__en__trading-dark__default__1440x900__demo.png",
       "scene": "p1-settings-panel",
       "route": "/en/design-system/",
       "theme": "trading-dark",
@@ -2438,7 +2438,7 @@
     },
     {
       "order": 146,
-      "file": "after-9108cb3__p1-time-filter__en__trading-dark__default__1440x900__demo.png",
+      "file": "after-ee2ae38__p1-time-filter__en__trading-dark__default__1440x900__demo.png",
       "scene": "p1-time-filter",
       "route": "/en/design-system/",
       "theme": "trading-dark",
@@ -2454,7 +2454,7 @@
     },
     {
       "order": 147,
-      "file": "after-9108cb3__p1-settings-error__en__trading-dark__default__1440x900__error.png",
+      "file": "after-ee2ae38__p1-settings-error__en__trading-dark__default__1440x900__error.png",
       "scene": "p1-settings-error",
       "route": "/en/design-system/",
       "theme": "trading-dark",
@@ -2470,7 +2470,7 @@
     },
     {
       "order": 148,
-      "file": "after-9108cb3__p1-time-filter-error__en__trading-dark__default__1440x900__error.png",
+      "file": "after-ee2ae38__p1-time-filter-error__en__trading-dark__default__1440x900__error.png",
       "scene": "p1-time-filter-error",
       "route": "/en/design-system/",
       "theme": "trading-dark",
@@ -2481,12 +2481,12 @@
       "lang": "en",
       "width": 984,
       "height": 434,
-      "bytes": 46630,
-      "sha256": "16a1a870c8d3a390a97b4e57c492c0919e76f930195c8ec39756b9af699f1970"
+      "bytes": 46628,
+      "sha256": "8865b1a63e0d7ba2fd08f83baa5e9b98fc30427a059e353644e1d405bb925e54"
     },
     {
       "order": 149,
-      "file": "after-9108cb3__p1-compact-toolbar__en__trading-light__default__1440x900__demo.png",
+      "file": "after-ee2ae38__p1-compact-toolbar__en__trading-light__default__1440x900__demo.png",
       "scene": "p1-compact-toolbar",
       "route": "/en/design-system/",
       "theme": "trading-light",
@@ -2502,7 +2502,7 @@
     },
     {
       "order": 150,
-      "file": "after-9108cb3__p1-settings-panel__en__trading-light__default__1440x900__demo.png",
+      "file": "after-ee2ae38__p1-settings-panel__en__trading-light__default__1440x900__demo.png",
       "scene": "p1-settings-panel",
       "route": "/en/design-system/",
       "theme": "trading-light",
@@ -2518,7 +2518,7 @@
     },
     {
       "order": 151,
-      "file": "after-9108cb3__p1-time-filter__en__trading-light__default__1440x900__demo.png",
+      "file": "after-ee2ae38__p1-time-filter__en__trading-light__default__1440x900__demo.png",
       "scene": "p1-time-filter",
       "route": "/en/design-system/",
       "theme": "trading-light",
@@ -2534,7 +2534,7 @@
     },
     {
       "order": 152,
-      "file": "after-9108cb3__p1-group-actions__zh__trading-dark__default__1440x900__matrix-segment.png",
+      "file": "after-ee2ae38__p1-group-actions__zh__trading-dark__default__1440x900__matrix-segment.png",
       "scene": "p1-group-actions",
       "route": "/design-system/",
       "theme": "trading-dark",
@@ -2553,7 +2553,7 @@
     },
     {
       "order": 153,
-      "file": "after-9108cb3__p1-group-inputs__zh__trading-dark__default__1440x900__matrix-segment.png",
+      "file": "after-ee2ae38__p1-group-inputs__zh__trading-dark__default__1440x900__matrix-segment.png",
       "scene": "p1-group-inputs",
       "route": "/design-system/",
       "theme": "trading-dark",
@@ -2572,7 +2572,7 @@
     },
     {
       "order": 154,
-      "file": "after-9108cb3__p1-group-selection__zh__trading-dark__default__1440x900__matrix-segment.png",
+      "file": "after-ee2ae38__p1-group-selection__zh__trading-dark__default__1440x900__matrix-segment.png",
       "scene": "p1-group-selection",
       "route": "/design-system/",
       "theme": "trading-dark",
@@ -2591,7 +2591,7 @@
     },
     {
       "order": 155,
-      "file": "after-9108cb3__p1-group-actions__zh__trading-light__default__1440x900__matrix-segment.png",
+      "file": "after-ee2ae38__p1-group-actions__zh__trading-light__default__1440x900__matrix-segment.png",
       "scene": "p1-group-actions",
       "route": "/design-system/",
       "theme": "trading-light",
@@ -2610,7 +2610,7 @@
     },
     {
       "order": 156,
-      "file": "after-9108cb3__p1-group-inputs__zh__trading-light__default__1440x900__matrix-segment.png",
+      "file": "after-ee2ae38__p1-group-inputs__zh__trading-light__default__1440x900__matrix-segment.png",
       "scene": "p1-group-inputs",
       "route": "/design-system/",
       "theme": "trading-light",
@@ -2629,7 +2629,7 @@
     },
     {
       "order": 157,
-      "file": "after-9108cb3__p1-group-selection__zh__trading-light__default__1440x900__matrix-segment.png",
+      "file": "after-ee2ae38__p1-group-selection__zh__trading-light__default__1440x900__matrix-segment.png",
       "scene": "p1-group-selection",
       "route": "/design-system/",
       "theme": "trading-light",
@@ -2648,7 +2648,7 @@
     },
     {
       "order": 158,
-      "file": "after-9108cb3__p1-group-actions__en__trading-dark__default__1440x900__matrix-segment.png",
+      "file": "after-ee2ae38__p1-group-actions__en__trading-dark__default__1440x900__matrix-segment.png",
       "scene": "p1-group-actions",
       "route": "/en/design-system/",
       "theme": "trading-dark",
@@ -2667,7 +2667,7 @@
     },
     {
       "order": 159,
-      "file": "after-9108cb3__p1-group-inputs__en__trading-dark__default__1440x900__matrix-segment.png",
+      "file": "after-ee2ae38__p1-group-inputs__en__trading-dark__default__1440x900__matrix-segment.png",
       "scene": "p1-group-inputs",
       "route": "/en/design-system/",
       "theme": "trading-dark",
@@ -2686,7 +2686,7 @@
     },
     {
       "order": 160,
-      "file": "after-9108cb3__p1-group-selection__en__trading-dark__default__1440x900__matrix-segment.png",
+      "file": "after-ee2ae38__p1-group-selection__en__trading-dark__default__1440x900__matrix-segment.png",
       "scene": "p1-group-selection",
       "route": "/en/design-system/",
       "theme": "trading-dark",
@@ -2705,7 +2705,7 @@
     },
     {
       "order": 161,
-      "file": "after-9108cb3__p1-group-actions__en__trading-light__default__1440x900__matrix-segment.png",
+      "file": "after-ee2ae38__p1-group-actions__en__trading-light__default__1440x900__matrix-segment.png",
       "scene": "p1-group-actions",
       "route": "/en/design-system/",
       "theme": "trading-light",
@@ -2724,7 +2724,7 @@
     },
     {
       "order": 162,
-      "file": "after-9108cb3__p1-group-inputs__en__trading-light__default__1440x900__matrix-segment.png",
+      "file": "after-ee2ae38__p1-group-inputs__en__trading-light__default__1440x900__matrix-segment.png",
       "scene": "p1-group-inputs",
       "route": "/en/design-system/",
       "theme": "trading-light",
@@ -2743,7 +2743,7 @@
     },
     {
       "order": 163,
-      "file": "after-9108cb3__p1-group-selection__en__trading-light__default__1440x900__matrix-segment.png",
+      "file": "after-ee2ae38__p1-group-selection__en__trading-light__default__1440x900__matrix-segment.png",
       "scene": "p1-group-selection",
       "route": "/en/design-system/",
       "theme": "trading-light",
@@ -2762,7 +2762,7 @@
     },
     {
       "order": 164,
-      "file": "after-9108cb3__select-narrow__zh__trading-dark__default__320x844__open.png",
+      "file": "after-ee2ae38__select-narrow__zh__trading-dark__default__320x844__open.png",
       "scene": "select-narrow",
       "route": "/design-system/",
       "theme": "trading-dark",
@@ -2775,12 +2775,12 @@
       "lang": "zh",
       "width": 320,
       "height": 844,
-      "bytes": 72202,
-      "sha256": "efbcc33bfa56f8e23831fd977e2d945d0d2337b40dad60042613880e1ae3a482"
+      "bytes": 72270,
+      "sha256": "c891cbb12b9e9c4523363108ad49b71e4cade7c55f71f0c5c39b6711bb706b52"
     },
     {
       "order": 165,
-      "file": "after-9108cb3__combobox-narrow__zh__trading-dark__default__320x844__open.png",
+      "file": "after-ee2ae38__combobox-narrow__zh__trading-dark__default__320x844__open.png",
       "scene": "combobox-narrow",
       "route": "/design-system/",
       "theme": "trading-dark",
@@ -2793,12 +2793,12 @@
       "lang": "zh",
       "width": 320,
       "height": 844,
-      "bytes": 78633,
-      "sha256": "c9ec1ca536da7dadf597aa2bad015a87251e8ee8cc4b29f4474573341b7ea2e2"
+      "bytes": 78661,
+      "sha256": "56e596f1e209417f8bd039dc3c91be1557cb1dcf35de2b3e103371ca709c1db7"
     },
     {
       "order": 166,
-      "file": "after-9108cb3__date-picker-narrow__zh__trading-dark__default__320x844__open.png",
+      "file": "after-ee2ae38__date-picker-narrow__zh__trading-dark__default__320x844__open.png",
       "scene": "date-picker-narrow",
       "route": "/design-system/",
       "theme": "trading-dark",
@@ -2816,7 +2816,7 @@
     },
     {
       "order": 167,
-      "file": "after-9108cb3__p1-toolbar-focus-end__zh__trading-dark__default__320x844__focus.png",
+      "file": "after-ee2ae38__p1-toolbar-focus-end__zh__trading-dark__default__320x844__focus.png",
       "scene": "p1-toolbar-focus-end",
       "route": "/design-system/",
       "theme": "trading-dark",
@@ -2834,7 +2834,7 @@
     },
     {
       "order": 168,
-      "file": "after-9108cb3__select-narrow__zh__trading-light__default__320x844__open.png",
+      "file": "after-ee2ae38__select-narrow__zh__trading-light__default__320x844__open.png",
       "scene": "select-narrow",
       "route": "/design-system/",
       "theme": "trading-light",
@@ -2847,12 +2847,12 @@
       "lang": "zh",
       "width": 320,
       "height": 844,
-      "bytes": 71461,
-      "sha256": "82cfb49aca83e246a1cff5ca1175f28ec1296a989ce549655dec008fc104a6e8"
+      "bytes": 71484,
+      "sha256": "e906ac16148e5c2f2808718499ba2e8ff8c9a219657a83f40c090f529aa1d514"
     },
     {
       "order": 169,
-      "file": "after-9108cb3__combobox-narrow__zh__trading-light__default__320x844__open.png",
+      "file": "after-ee2ae38__combobox-narrow__zh__trading-light__default__320x844__open.png",
       "scene": "combobox-narrow",
       "route": "/design-system/",
       "theme": "trading-light",
@@ -2865,12 +2865,12 @@
       "lang": "zh",
       "width": 320,
       "height": 844,
-      "bytes": 77453,
-      "sha256": "a6b621ada391c457bf79541193b655ef17ad15125d70d0f34ccf91e97ac92ae7"
+      "bytes": 77478,
+      "sha256": "9e0a7069f1022d43dee0248c391b6a24e10153fa547d688d13d2d9cc69ff6823"
     },
     {
       "order": 170,
-      "file": "after-9108cb3__date-picker-narrow__zh__trading-light__default__320x844__open.png",
+      "file": "after-ee2ae38__date-picker-narrow__zh__trading-light__default__320x844__open.png",
       "scene": "date-picker-narrow",
       "route": "/design-system/",
       "theme": "trading-light",
@@ -2888,7 +2888,7 @@
     },
     {
       "order": 171,
-      "file": "after-9108cb3__p1-toolbar-focus-end__zh__trading-light__default__320x844__focus.png",
+      "file": "after-ee2ae38__p1-toolbar-focus-end__zh__trading-light__default__320x844__focus.png",
       "scene": "p1-toolbar-focus-end",
       "route": "/design-system/",
       "theme": "trading-light",
@@ -2906,7 +2906,7 @@
     },
     {
       "order": 172,
-      "file": "after-9108cb3__select-narrow__en__trading-dark__default__320x844__open.png",
+      "file": "after-ee2ae38__select-narrow__en__trading-dark__default__320x844__open.png",
       "scene": "select-narrow",
       "route": "/en/design-system/",
       "theme": "trading-dark",
@@ -2924,7 +2924,7 @@
     },
     {
       "order": 173,
-      "file": "after-9108cb3__combobox-narrow__en__trading-dark__default__320x844__open.png",
+      "file": "after-ee2ae38__combobox-narrow__en__trading-dark__default__320x844__open.png",
       "scene": "combobox-narrow",
       "route": "/en/design-system/",
       "theme": "trading-dark",
@@ -2942,7 +2942,7 @@
     },
     {
       "order": 174,
-      "file": "after-9108cb3__date-picker-narrow__en__trading-dark__default__320x844__open.png",
+      "file": "after-ee2ae38__date-picker-narrow__en__trading-dark__default__320x844__open.png",
       "scene": "date-picker-narrow",
       "route": "/en/design-system/",
       "theme": "trading-dark",
@@ -2960,7 +2960,7 @@
     },
     {
       "order": 175,
-      "file": "after-9108cb3__p1-toolbar-focus-end__en__trading-dark__default__320x844__focus.png",
+      "file": "after-ee2ae38__p1-toolbar-focus-end__en__trading-dark__default__320x844__focus.png",
       "scene": "p1-toolbar-focus-end",
       "route": "/en/design-system/",
       "theme": "trading-dark",
@@ -2978,7 +2978,7 @@
     },
     {
       "order": 176,
-      "file": "after-9108cb3__select-narrow__en__trading-light__default__320x844__open.png",
+      "file": "after-ee2ae38__select-narrow__en__trading-light__default__320x844__open.png",
       "scene": "select-narrow",
       "route": "/en/design-system/",
       "theme": "trading-light",
@@ -2996,7 +2996,7 @@
     },
     {
       "order": 177,
-      "file": "after-9108cb3__combobox-narrow__en__trading-light__default__320x844__open.png",
+      "file": "after-ee2ae38__combobox-narrow__en__trading-light__default__320x844__open.png",
       "scene": "combobox-narrow",
       "route": "/en/design-system/",
       "theme": "trading-light",
@@ -3014,7 +3014,7 @@
     },
     {
       "order": 178,
-      "file": "after-9108cb3__date-picker-narrow__en__trading-light__default__320x844__open.png",
+      "file": "after-ee2ae38__date-picker-narrow__en__trading-light__default__320x844__open.png",
       "scene": "date-picker-narrow",
       "route": "/en/design-system/",
       "theme": "trading-light",
@@ -3032,7 +3032,7 @@
     },
     {
       "order": 179,
-      "file": "after-9108cb3__p1-toolbar-focus-end__en__trading-light__default__320x844__focus.png",
+      "file": "after-ee2ae38__p1-toolbar-focus-end__en__trading-light__default__320x844__focus.png",
       "scene": "p1-toolbar-focus-end",
       "route": "/en/design-system/",
       "theme": "trading-light",
@@ -3050,7 +3050,7 @@
     },
     {
       "order": 180,
-      "file": "after-9108cb3__select-narrow__zh__trading-dark__default__390x844__open.png",
+      "file": "after-ee2ae38__select-narrow__zh__trading-dark__default__390x844__open.png",
       "scene": "select-narrow",
       "route": "/design-system/",
       "theme": "trading-dark",
@@ -3063,12 +3063,12 @@
       "lang": "zh",
       "width": 390,
       "height": 844,
-      "bytes": 76702,
-      "sha256": "2df13183944f4c72cc3c8e9de5f414d15445b088717b4bf56bbd304d8a99eed3"
+      "bytes": 76711,
+      "sha256": "a1f318f1656be9d0d086733e618bda5e47a75d08c73b983bc319dd1cd07dcbdc"
     },
     {
       "order": 181,
-      "file": "after-9108cb3__combobox-narrow__zh__trading-dark__default__390x844__open.png",
+      "file": "after-ee2ae38__combobox-narrow__zh__trading-dark__default__390x844__open.png",
       "scene": "combobox-narrow",
       "route": "/design-system/",
       "theme": "trading-dark",
@@ -3081,12 +3081,12 @@
       "lang": "zh",
       "width": 390,
       "height": 844,
-      "bytes": 84127,
-      "sha256": "f5bc6d85490a1433a19b29cf712cf5a5788426712dbb3e120e86e06b259d545d"
+      "bytes": 84032,
+      "sha256": "bc5678d4d33d7666906d256b840123ae703c9639c2586b1d516c66393cd3bb43"
     },
     {
       "order": 182,
-      "file": "after-9108cb3__date-picker-narrow__zh__trading-dark__default__390x844__open.png",
+      "file": "after-ee2ae38__date-picker-narrow__zh__trading-dark__default__390x844__open.png",
       "scene": "date-picker-narrow",
       "route": "/design-system/",
       "theme": "trading-dark",
@@ -3104,7 +3104,7 @@
     },
     {
       "order": 183,
-      "file": "after-9108cb3__p1-toolbar-focus-end__zh__trading-dark__default__390x844__focus.png",
+      "file": "after-ee2ae38__p1-toolbar-focus-end__zh__trading-dark__default__390x844__focus.png",
       "scene": "p1-toolbar-focus-end",
       "route": "/design-system/",
       "theme": "trading-dark",
@@ -3122,7 +3122,7 @@
     },
     {
       "order": 184,
-      "file": "after-9108cb3__select-narrow__zh__trading-light__default__390x844__open.png",
+      "file": "after-ee2ae38__select-narrow__zh__trading-light__default__390x844__open.png",
       "scene": "select-narrow",
       "route": "/design-system/",
       "theme": "trading-light",
@@ -3135,12 +3135,12 @@
       "lang": "zh",
       "width": 390,
       "height": 844,
-      "bytes": 75793,
-      "sha256": "d4b078b0621793edca0ef9f8c0b2e149c8635251a8e444084d8745a29ec6f202"
+      "bytes": 75794,
+      "sha256": "762fce73f73c62b6f70fecce68a6f85767ad2e0070ad51a27f2bec15f86ae0e0"
     },
     {
       "order": 185,
-      "file": "after-9108cb3__combobox-narrow__zh__trading-light__default__390x844__open.png",
+      "file": "after-ee2ae38__combobox-narrow__zh__trading-light__default__390x844__open.png",
       "scene": "combobox-narrow",
       "route": "/design-system/",
       "theme": "trading-light",
@@ -3153,12 +3153,12 @@
       "lang": "zh",
       "width": 390,
       "height": 844,
-      "bytes": 82876,
-      "sha256": "8d7dcffd83995c7d3f4fc1855e564f51701049535e58f0cecc0f53ab8f8404f3"
+      "bytes": 82783,
+      "sha256": "b95740860fa8daf56e1047c2aaf4ec84fff1829a51c51a0d1999fc6614751ff8"
     },
     {
       "order": 186,
-      "file": "after-9108cb3__date-picker-narrow__zh__trading-light__default__390x844__open.png",
+      "file": "after-ee2ae38__date-picker-narrow__zh__trading-light__default__390x844__open.png",
       "scene": "date-picker-narrow",
       "route": "/design-system/",
       "theme": "trading-light",
@@ -3176,7 +3176,7 @@
     },
     {
       "order": 187,
-      "file": "after-9108cb3__p1-toolbar-focus-end__zh__trading-light__default__390x844__focus.png",
+      "file": "after-ee2ae38__p1-toolbar-focus-end__zh__trading-light__default__390x844__focus.png",
       "scene": "p1-toolbar-focus-end",
       "route": "/design-system/",
       "theme": "trading-light",
@@ -3194,7 +3194,7 @@
     },
     {
       "order": 188,
-      "file": "after-9108cb3__select-narrow__en__trading-dark__default__390x844__open.png",
+      "file": "after-ee2ae38__select-narrow__en__trading-dark__default__390x844__open.png",
       "scene": "select-narrow",
       "route": "/en/design-system/",
       "theme": "trading-dark",
@@ -3212,7 +3212,7 @@
     },
     {
       "order": 189,
-      "file": "after-9108cb3__combobox-narrow__en__trading-dark__default__390x844__open.png",
+      "file": "after-ee2ae38__combobox-narrow__en__trading-dark__default__390x844__open.png",
       "scene": "combobox-narrow",
       "route": "/en/design-system/",
       "theme": "trading-dark",
@@ -3230,7 +3230,7 @@
     },
     {
       "order": 190,
-      "file": "after-9108cb3__date-picker-narrow__en__trading-dark__default__390x844__open.png",
+      "file": "after-ee2ae38__date-picker-narrow__en__trading-dark__default__390x844__open.png",
       "scene": "date-picker-narrow",
       "route": "/en/design-system/",
       "theme": "trading-dark",
@@ -3248,7 +3248,7 @@
     },
     {
       "order": 191,
-      "file": "after-9108cb3__p1-toolbar-focus-end__en__trading-dark__default__390x844__focus.png",
+      "file": "after-ee2ae38__p1-toolbar-focus-end__en__trading-dark__default__390x844__focus.png",
       "scene": "p1-toolbar-focus-end",
       "route": "/en/design-system/",
       "theme": "trading-dark",
@@ -3266,7 +3266,7 @@
     },
     {
       "order": 192,
-      "file": "after-9108cb3__select-narrow__en__trading-light__default__390x844__open.png",
+      "file": "after-ee2ae38__select-narrow__en__trading-light__default__390x844__open.png",
       "scene": "select-narrow",
       "route": "/en/design-system/",
       "theme": "trading-light",
@@ -3284,7 +3284,7 @@
     },
     {
       "order": 193,
-      "file": "after-9108cb3__combobox-narrow__en__trading-light__default__390x844__open.png",
+      "file": "after-ee2ae38__combobox-narrow__en__trading-light__default__390x844__open.png",
       "scene": "combobox-narrow",
       "route": "/en/design-system/",
       "theme": "trading-light",
@@ -3302,7 +3302,7 @@
     },
     {
       "order": 194,
-      "file": "after-9108cb3__date-picker-narrow__en__trading-light__default__390x844__open.png",
+      "file": "after-ee2ae38__date-picker-narrow__en__trading-light__default__390x844__open.png",
       "scene": "date-picker-narrow",
       "route": "/en/design-system/",
       "theme": "trading-light",
@@ -3320,7 +3320,7 @@
     },
     {
       "order": 195,
-      "file": "after-9108cb3__p1-toolbar-focus-end__en__trading-light__default__390x844__focus.png",
+      "file": "after-ee2ae38__p1-toolbar-focus-end__en__trading-light__default__390x844__focus.png",
       "scene": "p1-toolbar-focus-end",
       "route": "/en/design-system/",
       "theme": "trading-light",
@@ -3338,7 +3338,127 @@
     },
     {
       "order": 196,
-      "file": "after-9108cb3__p1-forced-colors__zh__light__default__1440x900__forced-colors.png",
+      "file": "after-ee2ae38__p1-toolbar-focus-edge__zh__trading-dark__compact__320x844__reverse-symbol.png",
+      "scene": "p1-toolbar-focus-edge",
+      "route": "/design-system/",
+      "theme": "trading-dark",
+      "density": "compact",
+      "viewport": "320x844",
+      "state": "reverse-symbol",
+      "checks": [
+        "focused: 标的",
+        "ring inside scrollport: true",
+        "{\"fits\":true,\"left\":29,\"right\":221,\"containerLeft\":24,\"containerRight\":296}"
+      ],
+      "lang": "zh",
+      "width": 272,
+      "height": 39,
+      "bytes": 4476,
+      "sha256": "91173ac5b60fecdce80b20b3f2cc7c3247c624cf93f8fc0d5b57ce3036b2cdcc"
+    },
+    {
+      "order": 197,
+      "file": "after-ee2ae38__p1-toolbar-focus-edge__en__trading-light__compact__390x844__reverse-symbol.png",
+      "scene": "p1-toolbar-focus-edge",
+      "route": "/en/design-system/",
+      "theme": "trading-light",
+      "density": "compact",
+      "viewport": "390x844",
+      "state": "reverse-symbol",
+      "checks": [
+        "focused: Symbol",
+        "ring inside scrollport: true",
+        "{\"fits\":true,\"left\":29,\"right\":221,\"containerLeft\":24,\"containerRight\":366}"
+      ],
+      "lang": "en",
+      "width": 342,
+      "height": 39,
+      "bytes": 4413,
+      "sha256": "9c045c846bf41cdc1727377f1ec997ee57247cf43f88e4be4e0ca40056b7b37e"
+    },
+    {
+      "order": 198,
+      "file": "after-ee2ae38__p1-toolbar-focus-edge__zh__trading-light__compact__320x844__forward-apply.png",
+      "scene": "p1-toolbar-focus-edge",
+      "route": "/design-system/",
+      "theme": "trading-light",
+      "density": "compact",
+      "viewport": "320x844",
+      "state": "forward-apply",
+      "checks": [
+        "focused: 应用",
+        "ring inside scrollport: true",
+        "{\"fits\":true,\"left\":239,\"right\":291,\"containerLeft\":24,\"containerRight\":296}"
+      ],
+      "lang": "zh",
+      "width": 272,
+      "height": 39,
+      "bytes": 3467,
+      "sha256": "0209169961dad2eb98fb3c4f4a202c00b664810cf43a9f1b39e078a7e95be5a4"
+    },
+    {
+      "order": 199,
+      "file": "after-ee2ae38__p1-toolbar-focus-edge__en__trading-dark__default__390x844__forward-apply.png",
+      "scene": "p1-toolbar-focus-edge",
+      "route": "/en/design-system/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "forward-apply",
+      "checks": [
+        "focused: Apply",
+        "ring inside scrollport: true",
+        "{\"fits\":true,\"left\":298,\"right\":361,\"containerLeft\":24,\"containerRight\":366}"
+      ],
+      "lang": "en",
+      "width": 342,
+      "height": 43,
+      "bytes": 4286,
+      "sha256": "b82d1cdc634893a15fdee13ad229c5248aee474c45a0761aeb184072ed887682"
+    },
+    {
+      "order": 200,
+      "file": "after-ee2ae38__p1-toolbar-focus-edge__zh__trading-light__comfortable__390x844__reverse-refresh.png",
+      "scene": "p1-toolbar-focus-edge",
+      "route": "/design-system/",
+      "theme": "trading-light",
+      "density": "comfortable",
+      "viewport": "390x844",
+      "state": "reverse-refresh",
+      "checks": [
+        "focused: 刷新",
+        "ring inside scrollport: true",
+        "{\"fits\":true,\"left\":29,\"right\":65,\"containerLeft\":24,\"containerRight\":366}"
+      ],
+      "lang": "zh",
+      "width": 342,
+      "height": 47,
+      "bytes": 6104,
+      "sha256": "b7a73a164aeffbb751fbeb1b495d244fc35cd9764b725a0368c5c60a29f3ec5d"
+    },
+    {
+      "order": 201,
+      "file": "after-ee2ae38__p1-toolbar-focus-edge__en__trading-dark__compact__320x844__forward-apply.png",
+      "scene": "p1-toolbar-focus-edge",
+      "route": "/en/design-system/",
+      "theme": "trading-dark",
+      "density": "compact",
+      "viewport": "320x844",
+      "state": "forward-apply",
+      "checks": [
+        "focused: Apply",
+        "ring inside scrollport: true",
+        "{\"fits\":true,\"left\":228,\"right\":291,\"containerLeft\":24,\"containerRight\":296}"
+      ],
+      "lang": "en",
+      "width": 272,
+      "height": 39,
+      "bytes": 3286,
+      "sha256": "3c85f4fb313ebce82f56cf890b6efab7bf22f495ab1e5dadc510fe63d847e847"
+    },
+    {
+      "order": 202,
+      "file": "after-ee2ae38__p1-forced-colors__zh__light__default__1440x900__forced-colors.png",
       "scene": "p1-forced-colors",
       "route": "/design-system/",
       "theme": "trading-light",
@@ -3355,8 +3475,8 @@
       "sha256": "15391e0d27ee3618f9b48cd6f0b68f006d78a9808a0e2fd8241f519745295c5a"
     },
     {
-      "order": 197,
-      "file": "after-9108cb3__p1-forced-colors__zh__dark__default__1440x900__forced-colors.png",
+      "order": 203,
+      "file": "after-ee2ae38__p1-forced-colors__zh__dark__default__1440x900__forced-colors.png",
       "scene": "p1-forced-colors",
       "route": "/design-system/",
       "theme": "trading-light",

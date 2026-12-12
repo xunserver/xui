@@ -5,8 +5,8 @@
 | State | SHA | Directory |
 | --- | --- | --- |
 | Before (P0 merge) | `6dc91762f2f0da49fa1593824bad244e6c8302b5` | [`before-6dc9176/`](./before-6dc9176/) |
-| Review-fix implementation | `9108cb3361c3c521315a2a1336522b364f4805a6` | [`after-9108cb3/`](./after-9108cb3/) |
-| Visual-baseline review | `6dc9176..9108cb3` | [`baseline-review-6dc9176-9108cb3.md`](./baseline-review-6dc9176-9108cb3.md) |
+| Review-fix implementation | `ee2ae38f956a90698cdcc26d9a75a9d4cd11200b` | [`after-ee2ae38/`](./after-ee2ae38/) |
+| Visual-baseline review | `6dc9176..ee2ae38` | [`baseline-review-6dc9176-ee2ae38.md`](./baseline-review-6dc9176-ee2ae38.md) |
 
 Both capture sets use the same script, browser, viewport, theme, density, state, language, fonts, and reduced-motion setting. Every image is recorded in its directory's `manifest.json` (route, scene, theme, density, viewport, state, language, pixels, bytes, SHA-256) and in `SHA256SUMS`. The manifest language matches the real route: `/components/...` is `zh`, `/en/components/...` is `en`.
 
@@ -35,24 +35,26 @@ Every before image has an after counterpart with the same name after the prefix.
 | Component example crops (zh) | 36 | `/components/{slug}/`, both themes | Each published component's documented example renders from package CSS |
 | Component pages (zh) | 36 | `/components/{slug}/`, both themes | Full Chinese docs page, states, API, examples |
 | Component pages (en) | 18 | `/en/components/{slug}/`, dark | Real English routes; no mislabelled `/components/...` `en` rows |
-| Open overlays | 9 | Select / Combobox / DatePicker, zh both themes + en dark | Floating surfaces, selected vs highlighted, focus return |
+| Open overlays | 9 | Select / Combobox / DatePicker, zh both themes + en dark | Floating surfaces, selected vs highlighted, and open-state bounds |
 | `#controls` section | 12 | `/design-system/` + `/en/design-system/`, both themes × three densities | P0 samples revalidated after shared P1 changes |
 | Showcase full pages | 10 | Both languages, compact/default/comfortable, 1280×800, 390/320 | Page-level composition, density, locale, narrow viewport |
 | Button loading | 2 | `#controls` loading button, both themes | Width-stable spinner state |
+
+Focus return is **not** inferred from these screenshots. It is asserted by `P1 joined and layered controls keep one boundary and one surface` (Escape returns to the date segment) and `P1 keyboard paths work across toggle group, radio group, calendar, and date picker` (selection closes the grid and restores the segment).
 
 ### Representative before / after
 
 | Scene | Before | After |
 | --- | --- | --- |
-| Button loading | `before-6dc9176/before-6dc9176__button-loading__zh__trading-dark__default__1440x900__state.png` | `after-9108cb3/after-9108cb3__button-loading__zh__trading-dark__default__1440x900__state.png` |
-| DatePicker | `before-6dc9176/before-6dc9176__date-picker-example__zh__trading-dark__default__1440x900__state.png` | `after-9108cb3/after-9108cb3__date-picker-example__zh__trading-dark__default__1440x900__state.png` |
-| Select closed | `before-6dc9176/before-6dc9176__select-example__zh__trading-light__default__1440x900__state.png` | `after-9108cb3/after-9108cb3__select-example__zh__trading-light__default__1440x900__state.png` |
-| Select open | `before-6dc9176/before-6dc9176__select-open__zh__trading-dark__default__1440x900__open.png` | `after-9108cb3/after-9108cb3__select-open__zh__trading-dark__default__1440x900__open.png` |
-| DatePicker open | `before-6dc9176/before-6dc9176__date-picker-open__zh__trading-dark__default__1440x900__open.png` | `after-9108cb3/after-9108cb3__date-picker-open__zh__trading-dark__default__1440x900__open.png` |
-| Controls · compact dark | `before-6dc9176/before-6dc9176__design-system-controls__zh__trading-dark__compact__1440x900__section.png` | `after-9108cb3/after-9108cb3__design-system-controls__zh__trading-dark__compact__1440x900__section.png` |
-| Showcase · light comfortable | `before-6dc9176/before-6dc9176__design-system__zh__trading-light__comfortable__1440x900__full.png` | `after-9108cb3/after-9108cb3__design-system__zh__trading-light__comfortable__1440x900__full.png` |
+| Button loading | `before-6dc9176/before-6dc9176__button-loading__zh__trading-dark__default__1440x900__state.png` | `after-ee2ae38/after-ee2ae38__button-loading__zh__trading-dark__default__1440x900__state.png` |
+| DatePicker | `before-6dc9176/before-6dc9176__date-picker-example__zh__trading-dark__default__1440x900__state.png` | `after-ee2ae38/after-ee2ae38__date-picker-example__zh__trading-dark__default__1440x900__state.png` |
+| Select closed | `before-6dc9176/before-6dc9176__select-example__zh__trading-light__default__1440x900__state.png` | `after-ee2ae38/after-ee2ae38__select-example__zh__trading-light__default__1440x900__state.png` |
+| Select open | `before-6dc9176/before-6dc9176__select-open__zh__trading-dark__default__1440x900__open.png` | `after-ee2ae38/after-ee2ae38__select-open__zh__trading-dark__default__1440x900__open.png` |
+| DatePicker open | `before-6dc9176/before-6dc9176__date-picker-open__zh__trading-dark__default__1440x900__open.png` | `after-ee2ae38/after-ee2ae38__date-picker-open__zh__trading-dark__default__1440x900__open.png` |
+| Controls · compact dark | `before-6dc9176/before-6dc9176__design-system-controls__zh__trading-dark__compact__1440x900__section.png` | `after-ee2ae38/after-ee2ae38__design-system-controls__zh__trading-dark__compact__1440x900__section.png` |
+| Showcase · light comfortable | `before-6dc9176/before-6dc9176__design-system__zh__trading-light__comfortable__1440x900__full.png` | `after-ee2ae38/after-ee2ae38__design-system__zh__trading-light__comfortable__1440x900__full.png` |
 
-## After-only review scenes (74)
+## After-only review scenes (80)
 
 | Scene | Count | What it proves |
 | --- | --- | --- |
@@ -64,13 +66,14 @@ Every before image has an after counterpart with the same name after the prefix.
 | `p1-time-filter-error` | 2 | #98: inverted-range error state |
 | `select-narrow` / `combobox-narrow` / `date-picker-narrow` | 24 | #96/#99: 320/390, zh/en, both themes, open overlays inside the viewport |
 | `p1-toolbar-focus-end` | 8 | #96/#108: Apply focused at the scroll end at 320/390 |
+| `p1-toolbar-focus-edge` | 6 | #108: forward/reverse focus at the scrollport edges; 4px ring inside on all sides |
 | `p1-forced-colors` | 2 | #104: light/dark forced-color schemes keep the masked icons |
 
 ## Issue-by-issue evidence map
 
 | Issue | Fix | Re-runnable evidence |
 | --- | --- | --- |
-| #95 | Completed matrix variants/sizes/states and per-component assertions | `after-9108cb3__p1-group-*`; test `P1 matrix exposes every public variant...` |
+| #95 | Completed matrix variants/sizes/states and per-component assertions | `after-ee2ae38__p1-group-*`; test `P1 matrix exposes every public variant...` |
 | #96 | Toolbar actions, applied snapshot, keyboard scroll, narrow Combobox | `p1-compact-toolbar*`, `select/combobox-narrow`, `p1-toolbar-focus-end`; tests `P1 toolbar actions...`, `P1 toolbar keeps every control...` |
 | #97 | Submit/error/quantity/reset consistency | `p1-settings-error*`; test `P1 settings submit result...` |
 | #98 | Live range validation through DatePicker and Calendar | `p1-time-filter-error*`; test `P1 time filter reports and clears...` |
@@ -83,15 +86,15 @@ Every before image has an after counterpart with the same name after the prefix.
 | #105 | Field label ownership | `p1-group-inputs`; test `nested Field keeps the required marker...`; Field unit test |
 | #106 | Live portal theme | Test `open and later overlays follow live theme switches...` |
 | #107 | Segmented matrix captures | `p1-group-*` images |
-| #108 | Toolbar focus ring room and scroll-into-view | `p1-toolbar-focus-end`; same keyboard test |
+| #108 | Toolbar focus ring room at both scroll edges and bidirectional scroll-into-view | `p1-toolbar-focus-end`, `p1-toolbar-focus-edge`; `P1 toolbar keeps the full focus ring inside the scrollport in 48 bidirectional layouts` |
 
 ## Visual-baseline review (39 files, unchanged)
 
-`baseline-review-6dc9176-9108cb3.md` records per-file pixels, ratio, bbox, diff colors, and scope. The review pass did not add or change any baseline image; the 39 files are the same P1 changes from the previous implementation.
+`baseline-review-6dc9176-ee2ae38.md` records per-file pixels, ratio, bbox, diff colors, and scope. The review pass did not add or change any baseline image; the 39 files are the same P1 changes from the previous implementation.
 
 | Category | Files | Explanation |
 | --- | --- | --- |
-| `toolbar--*` other than loading | 17 | Child Select chevron only (63×18 bbox); the Toolbar API is unchanged and P3 owns its full migration |
+| `toolbar--*` other than loading | 17 | Child Select chevron only (63×18 bbox; the vite-react `toolbar--trading-dark--compact--default` is the 63×15 exception, still the chevron); the Toolbar API is unchanged and P3 owns its full migration |
 | `toolbar--trading-dark--compact--loading` | 1 | **Separate button effect**: the 81×25 `Toolbar.Item` changes 2025/2025 pixels because the old “Loading” text becomes a spinner; it is not a Select chevron change |
 | `date-picker--company--{compact,default,comfortable}--default` | 3 | Company-theme primary/border colors across the full trigger; icon trigger/clear plus segment/Calendar surface |
 | `date-picker--trading-dark--compact--open` | 1 | Open Calendar: selected/today/disabled cells plus the single popover surface |
@@ -105,12 +108,12 @@ The six `date-picker` rows flagged `anomaly: yes` are the three company-theme de
 
 ## Render and consumer coverage
 
-- **Contrast:** `P1 rendered contrast holds...` checks painted primary text and Calendar today; `tests/architecture/palette-contrast.test.ts` checks the semantic matrix; axe runs on the showcase closed/Dialog-open/Select-open states.
+- **Contrast:** `P1 rendered contrast holds...` checks painted primary text and Calendar today; `P1 rendered text, boundaries, and focus keep their contrast floors` checks field description, error text, control boundary, and focus ring in both themes; `tests/architecture/palette-contrast.test.ts` checks the semantic matrix; axe runs on the showcase closed/Dialog-open/Select-open states.
 - **Tailwind:** `tests/visual/__screenshots__/vite-react/{button--loading,select--closed,date-picker--*,toolbar--*}.png`.
 - **No Tailwind:** `tests/visual/__screenshots__/no-tailwind/{toolbar,date-picker}*.png`.
 - **Custom/company theme:** `tests/visual/__screenshots__/company-theme/*` and `tests/browser/overlay-theme.spec.ts` explicit nested-scope probes.
 - **Next RSC:** `tests/visual/__screenshots__/next-rsc/{toolbar,date-picker}*.png`.
-- **Narrow open overlays:** `select-narrow`, `combobox-narrow`, `date-picker-narrow` after-only scenes at 320/390 in zh/en and both themes.
+- **Narrow open overlays:** `select-narrow`, `combobox-narrow`, `date-picker-narrow` after-only scenes at 320/390 in zh/en and both themes; edge focus is also captured in `p1-toolbar-focus-edge`.
 
 ## Acceptance mapping for #78
 
@@ -122,7 +125,7 @@ The six `date-picker` rows flagged `anomaly: yes` are the three company-theme de
 | 4.5:1 text, 3:1 non-text; not color-only; focus-visible; reduced motion | Rendered/palette contrast tests; `P1 reduced motion...`; Calendar today underline |
 | Controlled/uncontrolled, keyboard, native forms, disabled/error/locale/custom theme preserved | Existing component suites; docs browser suites; company/no-tailwind/next fixtures |
 | Real consumer appearance without docs-only CSS | Published `@xunserver/xui` CSS drives the page; fixture baselines above |
-| Before/after screenshots, state matrix, three runnable compositions, verification and known issues | `before-6dc9176/`, `after-9108cb3/`, this README, `docs/design/P1-FORMS.md` |
+| Before/after screenshots, state matrix, three runnable compositions, verification and known issues | `before-6dc9176/`, `after-ee2ae38/`, this README, `docs/design/P1-FORMS.md` |
 | Continue #77 system; overlays/feedback remain P2 | No palette/token changes; #79–#83 untouched |
 
 ## Commands and results
@@ -131,12 +134,12 @@ Environment: Node 24.21.0, pnpm 11.25.0, Playwright Chromium 140.0.7339.16, DPR 
 
 ```text
 pnpm verify                  -> PASS (872 unit tests, build, typecheck, consumer, pack, contracts, four timezones)
-pnpm test:browser            -> PASS (547 passed, 843 skipped)
+pnpm test:browser            -> PASS (548 passed, 843 skipped)
 pnpm docs:check              -> PASS
 pnpm test:docs               -> PASS (137 tests)
 pnpm test:visual             -> PASS (18 passed, 12 skipped; 39 reviewed baselines, no new drift)
 pnpm docs:visual:evidence    -> PASS (19 tests)
-pnpm site:check              -> PASS (13 tests, X_SITE_PORT=14193)
+pnpm site:check              -> PASS (13 tests, X_SITE_PORT=14194)
 ```
 
 `site:check` rebuilds the trading-terminal demo with the `/xui/demo/` base. Run `pnpm terminal:build` again before a root-served browser run; that ordering issue caused one discarded local run, not a product failure.
@@ -151,7 +154,7 @@ pnpm docs:build
 pnpm --filter @xunserver/xui-docs exec vite preview \
   --host 127.0.0.1 --port 43210 --strictPort
 
-# After capture (197 images)
+# After capture (203 images)
 node docs/release/xui-2.0-p1/capture.mjs \
   --base http://127.0.0.1:43210 \
   --out docs/release/xui-2.0-p1/after-<sha> \
