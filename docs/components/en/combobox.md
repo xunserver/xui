@@ -24,6 +24,9 @@ examples:
   - id: basic
     title: Basic usage
     description: Type to filter options, then select one value.
+  - id: long-list
+    title: Long list
+    description: Twenty-four options scroll inside the constrained popover; the last long label wraps and stays selectable.
   - id: controlled
     title: Controlled usage
     description: Control query text and selected value separately, and mirror the state outside.

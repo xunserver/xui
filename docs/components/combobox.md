@@ -25,6 +25,9 @@ examples:
   - id: basic
     title: 基础用法
     description: 输入关键字过滤选项，再选择一个值。
+  - id: long-list
+    title: 长列表
+    description: 24 个候选项在受限高度内纵向滚动，末项长文本可换行并可选。
   - id: controlled
     title: 受控用法
     description: 分别控制查询文本与选中值，并同步展示当前状态。

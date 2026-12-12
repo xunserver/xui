@@ -24,6 +24,9 @@ examples:
   - id: basic
     title: Basic usage
     description: Type to filter options, then select one value.
+  - id: long-list
+    title: Long list
+    description: Twenty-four options scroll inside the constrained popover; the last long label wraps and stays selectable.
   - id: controlled
     title: Controlled usage
     description: Control query text and selected value separately, and mirror the state outside.
@@ -226,6 +229,41 @@ export default function ComboboxBasic() {
           <Combobox.Item value="aapl">Apple</Combobox.Item>
           <Combobox.Item value="msft">Microsoft</Combobox.Item>
           <Combobox.Item value="nvda">NVIDIA</Combobox.Item>
+        </Combobox.Content>
+      </Combobox.Root>
+    </div>
+  )
+}
+```
+
+### Long list
+
+Twenty-four options scroll inside the constrained popover; the last long label wraps and stays selectable.
+
+Published source: [`docs/examples/combobox/long-list.tsx`](../examples/combobox/long-list.tsx).
+
+```tsx
+import { Combobox } from '@xunserver/xui'
+
+const instruments = Array.from({ length: 24 }, (_, index) => ({
+  value: `instrument-${index + 1}`,
+  label:
+    index === 23
+      ? 'A very long instrument name used to verify narrow viewport scrolling and wrapping'
+      : `Instrument ${index + 1}`,
+}))
+
+export default function ComboboxLongList() {
+  return (
+    <div data-testid="example-combobox-long-list" style={{ maxWidth: 320 }}>
+      <Combobox.Root>
+        <Combobox.Input aria-label="Long list instrument" placeholder="Filter 24 instruments" />
+        <Combobox.Content>
+          {instruments.map((instrument) => (
+            <Combobox.Item key={instrument.value} value={instrument.value}>
+              {instrument.label}
+            </Combobox.Item>
+          ))}
         </Combobox.Content>
       </Combobox.Root>
     </div>

@@ -2,7 +2,7 @@
 
 > XUI 是面向高密度桌面界面的 React 组件库。本文件由构建产物与组件片段生成，供 AI 代理直接阅读。
 
-由 `scripts/docs/build.mjs` 生成。源码哈希：`sha256:6f17ce2e0bb32526c8b294c400752c75e34a8c7a534740b9297e53a29ada2533`。
+由 `scripts/docs/build.mjs` 生成。源码哈希：`sha256:2daaf2d10ffdfff4d5cca7b61c4c5de5a40aa2f55d65cee26b158b35068b7552`。
 
 发布阶段：`pre-1.0`。仓库中的单包版本为 `1.0.0-rc.0`；DataGrid 是该包内的 beta 子路径。API 仍处于 1.0 之前，请固定版本后再使用。片段中的 `since` 描述目标 1.0 版本线，不代表已经发布稳定版。
 

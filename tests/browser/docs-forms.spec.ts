@@ -1507,57 +1507,132 @@ test('P1 toolbar keeps the full focus ring inside the scrollport in 48 bidirecti
 })
 
 test('combobox popover stays inside 320/390 in both languages and themes', async ({ page }) => {
+  const ringInside = async (
+    input: ReturnType<Page['locator']>,
+    scroll: ReturnType<Page['locator']>,
+    label: string,
+  ) => {
+    const inputBox = await input.boundingBox()
+    const scrollBox = await scroll.boundingBox()
+    expect(inputBox, label).not.toBeNull()
+    expect(scrollBox, label).not.toBeNull()
+    const ring = 4
+    expect(inputBox!.x - ring, `${label} left`).toBeGreaterThanOrEqual(scrollBox!.x - 0.5)
+    expect(inputBox!.x + inputBox!.width + ring, `${label} right`).toBeLessThanOrEqual(
+      scrollBox!.x + scrollBox!.width + 0.5,
+    )
+    expect(inputBox!.y - ring, `${label} top`).toBeGreaterThanOrEqual(scrollBox!.y - 0.5)
+    expect(inputBox!.y + inputBox!.height + ring, `${label} bottom`).toBeLessThanOrEqual(
+      scrollBox!.y + scrollBox!.height + 0.5,
+    )
+  }
+
   for (const lang of ['', '/en'] as const) {
     for (const width of [320, 390] as const) {
       for (const theme of ['trading-dark', 'trading-light'] as const) {
-        await page.setViewportSize({ width, height: 844 })
-        await setP1Preferences(page, theme, 'default')
-        await page.goto(`${lang}/design-system/`)
-        const toolbar = page.getByTestId('p1-compact-toolbar')
-        await toolbar.scrollIntoViewIfNeeded()
-        const input = toolbar.getByRole('combobox', {
-          name: lang === '' ? '标的' : 'Symbol',
-        })
-        await input.focus()
-        await expect(input).toHaveCSS('outline-width', '2px')
-        await input.click()
-        const listbox = page.getByRole('listbox')
-        await expect(listbox).toBeVisible()
-
-        expect(await pageOverflow(page), `${lang || 'zh'}/${theme}/${width} overflow`).toBeLessThanOrEqual(0)
-        const box = await listbox.boundingBox()
-        expect(box).not.toBeNull()
-        expect(box!.x, `${lang || 'zh'}/${theme}/${width} left`).toBeGreaterThanOrEqual(0)
-        expect(box!.x + box!.width, `${lang || 'zh'}/${theme}/${width} right`).toBeLessThanOrEqual(width)
-
-        const content = page.locator('.x-combobox-content[data-open="true"]')
-        const scrolling = await content.evaluate((element) => {
-          const style = getComputedStyle(element)
-          return {
-            overflowY: style.overflowY,
-            scrollWidth: element.scrollWidth,
-            clientWidth: element.clientWidth,
+        for (const mode of ['click', 'keyboard'] as const) {
+          await page.setViewportSize({ width, height: 844 })
+          await setP1Preferences(page, theme, 'default')
+          await page.goto(`${lang}/design-system/`)
+          const toolbar = page.getByTestId('p1-compact-toolbar')
+          const scroll = page.getByTestId('p1-toolbar-scroll')
+          await toolbar.scrollIntoViewIfNeeded()
+          const input = toolbar.getByRole('combobox', {
+            name: lang === '' ? '标的' : 'Symbol',
+          })
+          await input.focus()
+          await expect(input).toHaveCSS('outline-width', '2px')
+          if (mode === 'click') {
+            await input.click()
+          } else {
+            await page.keyboard.press('ArrowDown')
           }
-        })
-        expect(scrolling.overflowY, `${lang || 'zh'}/${theme}/${width} vertical scroll`).toBe('auto')
-        expect(scrolling.scrollWidth).toBeLessThanOrEqual(scrolling.clientWidth + 1)
+          const listbox = page.getByRole('listbox')
+          await expect(listbox).toBeVisible()
 
-        const longOption = page.getByRole('option', {
-          name: lang === '' ? /非常长的标的名称为窄屏验证/ : /very long symbol name/,
-        })
-        await expect(longOption).toBeVisible()
-        const optionBox = await longOption.boundingBox()
-        expect(optionBox!.x).toBeGreaterThanOrEqual(box!.x)
-        expect(optionBox!.x + optionBox!.width).toBeLessThanOrEqual(box!.x + box!.width)
+          expect(
+            await pageOverflow(page),
+            `${lang || 'zh'}/${theme}/${width}/${mode} overflow`,
+          ).toBeLessThanOrEqual(0)
+          const box = await listbox.boundingBox()
+          expect(box).not.toBeNull()
+          expect(box!.x).toBeGreaterThanOrEqual(0)
+          expect(box!.x + box!.width).toBeLessThanOrEqual(width)
 
-        await page.keyboard.press('ArrowDown')
-        await page.keyboard.press('ArrowDown')
-        await page.keyboard.press('Enter')
-        await expect(listbox).toHaveCount(0)
-        expect(await input.inputValue()).not.toBe('')
-        await expect(input).toBeFocused()
-        expect(await pageOverflow(page)).toBeLessThanOrEqual(0)
+          const content = page.locator('.x-combobox-content[data-open="true"]')
+          const scrolling = await content.evaluate((element) => {
+            const style = getComputedStyle(element)
+            return {
+              overflowY: style.overflowY,
+              scrollWidth: element.scrollWidth,
+              clientWidth: element.clientWidth,
+            }
+          })
+          expect(scrolling.overflowY).toBe('auto')
+          expect(scrolling.scrollWidth).toBeLessThanOrEqual(scrolling.clientWidth + 1)
+
+          const longOption = page.getByRole('option', {
+            name: lang === '' ? /非常长的标的名称为窄屏验证/ : /very long symbol name/,
+          })
+          await expect(longOption).toBeVisible()
+          const optionBox = await longOption.boundingBox()
+          expect(optionBox!.x).toBeGreaterThanOrEqual(box!.x)
+          expect(optionBox!.x + optionBox!.width).toBeLessThanOrEqual(box!.x + box!.width)
+
+          await page.keyboard.press('ArrowDown')
+          await page.keyboard.press('ArrowDown')
+          await page.keyboard.press('Enter')
+          await expect(listbox).toHaveCount(0)
+          expect(await input.inputValue()).not.toBe('')
+          await expect(input).toBeFocused()
+          await expect
+            .poll(() => input.evaluate((element) => element.matches(':focus-visible')))
+            .toBe(true)
+          await ringInside(input, scroll, `${lang || 'zh'}/${theme}/${width}/${mode} closed ring`)
+          expect(await pageOverflow(page)).toBeLessThanOrEqual(0)
+        }
       }
     }
+  }
+})
+
+test('combobox long list scrolls vertically and keeps the closed focus ring', async ({ page }) => {
+  for (const width of [320, 390] as const) {
+    await page.setViewportSize({ width, height: 844 })
+    await setP1Preferences(page, 'trading-light', 'default')
+    await page.goto('/en/components/combobox/')
+    const example = page.getByTestId('example-combobox-long-list')
+    await example.scrollIntoViewIfNeeded()
+    const input = example.getByRole('combobox')
+    await input.focus()
+    await page.keyboard.press('ArrowDown')
+    const listbox = page.getByRole('listbox')
+    await expect(listbox).toBeVisible()
+    const content = page.locator('.x-combobox-content[data-open="true"]')
+    const start = await content.evaluate((element) => ({
+      scrollTop: element.scrollTop,
+      scrollHeight: element.scrollHeight,
+      clientHeight: element.clientHeight,
+    }))
+    expect(start.scrollHeight).toBeGreaterThan(start.clientHeight + 50)
+
+    for (let step = 0; step < 23; step += 1) await page.keyboard.press('ArrowDown')
+    await expect(page.getByRole('option', { name: /long instrument name/ })).toBeVisible()
+    const end = await content.evaluate((element) => element.scrollTop)
+    expect(end).toBeGreaterThan(start.scrollTop)
+    expect(await pageOverflow(page)).toBeLessThanOrEqual(0)
+    expect(
+      await content.evaluate((element) => element.scrollWidth <= element.clientWidth + 1),
+    ).toBe(true)
+
+    await page.keyboard.press('Enter')
+    await expect(listbox).toHaveCount(0)
+    await expect(input).toBeFocused()
+    await expect
+      .poll(() => input.evaluate((element) => element.matches(':focus-visible')))
+      .toBe(true)
+    const box = await input.boundingBox()
+    expect(box!.x - 4).toBeGreaterThanOrEqual(0)
+    expect(box!.x + box!.width + 4).toBeLessThanOrEqual(width)
   }
 })
