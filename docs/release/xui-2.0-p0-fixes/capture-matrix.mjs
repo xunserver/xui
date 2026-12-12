@@ -14,13 +14,18 @@
  *
  * Modes: core | workbench | fullpage | states | selected-scroll | evidence | all
  * (`evidence` and `all` capture the complete set; use one mode for a targeted rerun)
+ * Options:
+ *   --fullpage home|both  fullpage mode routes (default both; use home for 039f577)
+ *   --merge               merge captured files into an existing manifest by filename
  *
  * Routes and scenes:
  * - core: /components/{button,input,select,dialog,alert-dialog,data-grid}/ at 1440×900
  * - workbench: /design-system/ and /en/design-system/ at 1440×900, 1280×800,
  *   390/320 open Dialog/Select, filtered-empty, two-row selected
- * - fullpage: / and /design-system/ full page at 1440×900 in both themes
- * - states: #controls per theme × density, plus per-state crops at default
+ * - fullpage: / and/or /design-system/ full page at 1440×900 in both themes
+ * - states: #controls overview plus per-state crops at every theme × density;
+ *   hover/pressed/focus-visible/disabled/invalid/loading are really triggered and
+ *   asserted before the screenshot
  * - selected-scroll: 320/390, two selected rows, focus outside, scrollLeft 0 → 200
  *
  * Environment: Playwright Chromium 1.55.0, DPR 1, reduced-motion reduce,
@@ -43,18 +48,33 @@ const prefix = args.prefix
 const mode = args.mode ?? 'all'
 const sha = args.sha ?? 'unknown'
 const role = args.role ?? 'P0 review fixes'
+const fullpageRoutes = args.fullpage === 'home' ? ['home-fullpage'] : ['home-fullpage', 'design-system-fullpage']
+const merge = args.merge !== undefined
 if (!out || !prefix) {
   console.error('--out and --prefix are required')
   process.exit(1)
 }
 mkdirSync(out, { recursive: true })
 
+const existing = new Map()
+let sequence = 0
+if (merge) {
+  try {
+    const previous = JSON.parse(readFileSync(`${out}/manifest.json`, 'utf8'))
+    for (const image of previous.images ?? []) {
+      existing.set(image.file, image)
+      sequence = Math.max(sequence, image.order ?? 0)
+    }
+  } catch {
+    // No previous manifest: start a fresh one.
+  }
+}
+const images = []
+
 const browser = await chromium.launch()
 const browserVersion = `Playwright Chromium ${browser.version()}`
 const themes = ['trading-dark', 'trading-light']
 const densities = ['compact', 'default', 'comfortable']
-const images = []
-let sequence = 0
 
 async function open(theme, density, width = 1440, height = 900, lang = 'zh') {
   const context = await browser.newContext({
@@ -86,12 +106,26 @@ function pngSize(path) {
 }
 
 async function shot(page, meta, fullPage = false, target = null) {
-  sequence += 1
   const file = `${prefix}__${meta.name}.png`
   const path = `${out}/${file}`
   const options = { path, animations: 'disabled', caret: 'hide' }
   if (target === null) {
     await page.screenshot({ ...options, fullPage })
+  } else if (meta.padding !== undefined) {
+    await target.waitFor()
+    await target.scrollIntoViewIfNeeded()
+    const box = await target.boundingBox()
+    if (box === null) throw new Error(`${meta.name}: no bounding box for padded crop`)
+    const padding = meta.padding
+    await page.screenshot({
+      ...options,
+      clip: {
+        x: Math.max(0, box.x - padding),
+        y: Math.max(0, box.y - padding),
+        width: box.width + padding * 2,
+        height: box.height + padding * 2,
+      },
+    })
   } else {
     await target.waitFor()
     await target.screenshot(options)
@@ -99,8 +133,10 @@ async function shot(page, meta, fullPage = false, target = null) {
   const { width, height } = pngSize(path)
   const bytes = statSync(path).size
   const digest = createHash('sha256').update(readFileSync(path)).digest('hex')
-  images.push({
-    order: sequence,
+  const previous = existing.get(file)
+  const order = previous?.order ?? ++sequence
+  const entry = {
+    order,
     file,
     scene: meta.scene,
     route: meta.route,
@@ -108,13 +144,38 @@ async function shot(page, meta, fullPage = false, target = null) {
     density: meta.density,
     viewport: meta.viewport,
     state: meta.state,
+    checks: meta.checks ?? [],
     lang: meta.lang ?? 'zh',
     width,
     height,
     bytes,
     sha256: digest,
-  })
+  }
+  existing.set(file, entry)
+  const index = images.findIndex((image) => image.file === file)
+  if (index === -1) images.push(entry)
+  else images[index] = entry
+  sequence = Math.max(sequence, order)
 }
+
+async function assertState(locator, label, check) {
+  const result = await check(locator)
+  if (!result.ok) throw new Error(`${label} was not triggered: ${result.detail}`)
+  return `${label}: ${result.detail}`
+}
+
+async function focusWithKeyboard(page, locator, label, maxTabs = 180) {
+  for (let tab = 0; tab < maxTabs; tab += 1) {
+    await page.keyboard.press('Tab')
+    if (await locator.evaluate((element) => element === document.activeElement)) break
+  }
+  const active = await locator.evaluate((element) => element === document.activeElement)
+  if (!active) throw new Error(`${label}: keyboard focus did not reach the target`)
+  const focusVisible = await locator.evaluate((element) => element.matches(':focus-visible'))
+  if (!focusVisible) throw new Error(`${label}: target is focused but does not match :focus-visible`)
+  return `${label}: keyboard Tab focus; activeElement matches; :focus-visible true`
+}
+
 
 async function core() {
   const pages = [
@@ -208,70 +269,201 @@ async function workbench() {
 }
 
 async function fullpage() {
+  const routes = [
+    ['home-fullpage', '/'],
+    ['design-system-fullpage', '/design-system/'],
+  ].filter(([scene]) => fullpageRoutes.includes(scene))
   for (const theme of themes) {
-    for (const [scene, route] of [
-      ['home-fullpage', '/'],
-      ['design-system-fullpage', '/design-system/'],
-    ]) {
+    for (const [scene, route] of routes) {
       const { context, page } = await open(theme, 'default')
       await page.goto(base + route)
       await settle(page)
-      await shot(page, { name: `${scene}__${theme}__default__1440x900__full`, scene, route, theme, density: 'default', viewport: '1440x900', state: 'full-page' }, true)
+      await shot(page, { name: `${scene}__${theme}__default__1440x900__full`, scene, route, theme, density: 'default', viewport: '1440x900', state: 'full-page', checks: [`route ${route} rendered; document.fonts.ready`] }, true)
       await context.close()
     }
   }
 }
 
 async function states() {
+  const route = '/design-system/'
+  const viewport = '1440x900'
   for (const theme of themes) {
     for (const density of densities) {
       const { context, page } = await open(theme, density)
-      await page.goto(base + '/design-system/')
+      await page.goto(base + route)
       await settle(page)
       await page.locator('#controls').scrollIntoViewIfNeeded()
-      await shot(page, { name: `controls-states__${theme}__${density}__1440x900__all`, scene: 'controls-states', route: '/design-system/', theme, density, viewport: '1440x900', state: 'default-hover-pressed-disabled-invalid-loading' }, false, page.locator('#controls'))
+      const meta = (name, state, checks) => ({
+        name: `state__${name}__${theme}__${density}__${viewport}__${state}`,
+        scene: `state-${name}`,
+        route,
+        theme,
+        density,
+        viewport,
+        state,
+        checks,
+      })
+
+      await shot(
+        page,
+        meta('controls-overview', 'default-disabled-loading-invalid-readonly-long', [
+          'overview: static default, disabled, loading, invalid, readonly and long-text controls are in frame',
+          'overview does not claim hover, focus-visible or pressed; those are the per-state crops below',
+        ]),
+        false,
+        page.locator('#controls'),
+      )
+
+      const primary = page.getByTestId('primary-button')
+      await primary.scrollIntoViewIfNeeded()
+      const defaultStyle = await primary.evaluate((element) => {
+        const style = getComputedStyle(element)
+        return { background: style.backgroundColor, color: style.color }
+      })
+      await shot(
+        page,
+        meta('button-primary', 'default', [
+          `static default background ${defaultStyle.background}`,
+        ]),
+        false,
+        primary,
+      )
+
+      // Keyboard first: :focus-visible must come from a keyboard interaction.
+      const focusCheck = await focusWithKeyboard(page, primary, 'button focus-visible')
+      const focusStyle = await primary.evaluate((element) => {
+        const style = getComputedStyle(element)
+        return { outlineWidth: style.outlineWidth, outlineStyle: style.outlineStyle, boxShadow: style.boxShadow }
+      })
+      if (focusStyle.outlineStyle === 'none' && focusStyle.boxShadow === 'none') {
+        throw new Error('button focus-visible has no visible outline or shadow')
+      }
+      await shot(
+        page,
+        { ...meta('button-primary', 'focus-visible', [
+          focusCheck,
+          `outline ${focusStyle.outlineWidth} ${focusStyle.outlineStyle}; box-shadow ${focusStyle.boxShadow}`,
+        ]), padding: 6 },
+        false,
+        primary,
+      )
+
+      await primary.hover()
+      await page.waitForTimeout(200)
+      const hoverCheck = await assertState(primary, 'button hover', async (element) => {
+        const hovered = await element.evaluate((node) => node.matches(':hover'))
+        const background = await element.evaluate((node) => getComputedStyle(node).backgroundColor)
+        return {
+          ok: hovered && background !== defaultStyle.background,
+          detail: `matches(:hover)=${hovered}; background ${defaultStyle.background} -> ${background}`,
+        }
+      })
+      await shot(page, meta('button-primary', 'hover', [hoverCheck]), false, primary)
+
+      const box = await primary.boundingBox()
+      if (box === null) throw new Error('primary button has no bounding box')
+      await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
+      await page.mouse.down()
+      await page.waitForTimeout(100)
+      const pressedCheck = await assertState(primary, 'button pressed', async (element) => {
+        const active = await element.evaluate((node) => node.matches(':active'))
+        const background = await element.evaluate((node) => getComputedStyle(node).backgroundColor)
+        return { ok: active, detail: `matches(:active)=${active}; background ${background}` }
+      })
+      await shot(page, meta('button-primary', 'pressed', [pressedCheck]), false, primary)
+      await page.mouse.up()
+
+      const disabledButton = page.getByTestId('disabled-button')
+      const disabledButtonCheck = await assertState(disabledButton, 'button disabled', async (element) => {
+        const disabled = await element.evaluate((node) => node.disabled === true)
+        const style = await element.evaluate((node) => {
+          const computed = getComputedStyle(node)
+          return { opacity: computed.opacity, cursor: computed.cursor }
+        })
+        return {
+          ok: disabled && style.opacity === '0.7' && style.cursor === 'not-allowed',
+          detail: `disabled=${disabled}; opacity ${style.opacity}; cursor ${style.cursor}`,
+        }
+      })
+      await shot(
+        page,
+        meta('button-primary', 'disabled', [disabledButtonCheck]),
+        false,
+        disabledButton,
+      )
+
+      const loadingButton = page.getByTestId('loading-button')
+      const loadingCheck = await assertState(loadingButton, 'button loading', async (element) => {
+        const busy = await element.evaluate((node) => node.getAttribute('aria-busy') === 'true')
+        const loading = await element.evaluate((node) => node.hasAttribute('data-loading'))
+        return { ok: busy && loading, detail: `aria-busy=${busy}; data-loading=${loading}` }
+      })
+      await shot(page, meta('button-primary', 'loading', [loadingCheck]), false, loadingButton)
+
+      const longInput = page.getByTestId('long-input')
+      await longInput.scrollIntoViewIfNeeded()
+      const inputFocusCheck = await focusWithKeyboard(page, longInput, 'input focus-visible')
+      const inputFocusStyle = await longInput.evaluate((element) => {
+        const style = getComputedStyle(element)
+        return { outlineWidth: style.outlineWidth, outlineStyle: style.outlineStyle, boxShadow: style.boxShadow }
+      })
+      await shot(
+        page,
+        { ...meta('input-long', 'focus-visible', [
+          inputFocusCheck,
+          `outline ${inputFocusStyle.outlineWidth} ${inputFocusStyle.outlineStyle}; box-shadow ${inputFocusStyle.boxShadow}`,
+        ]), padding: 6 },
+        false,
+        longInput,
+      )
+
+      const longBorder = await longInput.evaluate((element) => getComputedStyle(element).borderTopColor)
+      const invalidInput = page.getByTestId('invalid-input')
+      const invalidCheck = await assertState(invalidInput, 'input invalid', async (element) => {
+        const invalid = await element.evaluate((node) => node.getAttribute('aria-invalid') === 'true')
+        const border = await element.evaluate((node) => getComputedStyle(node).borderTopColor)
+        return {
+          ok: invalid && border !== longBorder,
+          detail: `aria-invalid=${invalid}; border ${longBorder} -> ${border}`,
+        }
+      })
+      await shot(page, meta('input-invalid', 'invalid', [invalidCheck]), false, invalidInput)
+
+      const disabledInput = page.getByTestId('disabled-input')
+      const disabledInputCheck = await assertState(disabledInput, 'input disabled', async (element) => {
+        const disabled = await element.evaluate((node) => node.disabled === true)
+        const cursor = await element.evaluate((node) => getComputedStyle(node).cursor)
+        return { ok: disabled && cursor === 'not-allowed', detail: `disabled=${disabled}; cursor ${cursor}` }
+      })
+      await shot(page, meta('input-disabled', 'disabled', [disabledInputCheck]), false, disabledInput)
+
+      const readonlyInput = page.getByTestId('readonly-input')
+      const readonlyCheck = await assertState(readonlyInput, 'input readonly', async (element) => {
+        const readonly = await element.evaluate((node) => node.readOnly === true)
+        return { ok: readonly, detail: `readOnly=${readonly}` }
+      })
+      await shot(page, meta('input-readonly', 'readonly', [readonlyCheck]), false, readonlyInput)
+
+      const disabledCheckbox = page.getByTestId('disabled-checkbox')
+      const checkboxCheck = await assertState(disabledCheckbox, 'checkbox disabled', async (element) => {
+        const disabled = await element.evaluate((node) => node.disabled === true)
+        return { ok: disabled, detail: `disabled=${disabled}` }
+      })
+      await shot(page, meta('checkbox', 'disabled', [checkboxCheck]), false, disabledCheckbox)
+
+      const select = page.locator('#controls').getByRole('combobox', { name: '交易场所' })
+      await select.scrollIntoViewIfNeeded()
+      await select.click()
+      const listbox = page.getByRole('listbox')
+      await listbox.waitFor()
+      const selectCheck = await assertState(listbox, 'select open', async (element) => {
+        const visible = await element.isVisible()
+        const options = await element.getByRole('option').count()
+        return { ok: visible && options > 0, detail: `visible=${visible}; options=${options}` }
+      })
+      await shot(page, meta('select-long-option', 'open', [selectCheck]), false, listbox)
       await context.close()
     }
-
-    const { context, page } = await open(theme, 'default')
-    await page.goto(base + '/design-system/')
-    await settle(page)
-    const route = '/design-system/'
-    const meta = (name, state) => ({ name: `state__${name}__${theme}__default__1440x900__${state}`, scene: `state-${name}`, route, theme, density: 'default', viewport: '1440x900', state })
-
-    const primary = page.getByTestId('primary-button')
-    await primary.scrollIntoViewIfNeeded()
-    await shot(page, meta('button-primary', 'default'), false, primary)
-    await primary.hover()
-    await page.waitForTimeout(200)
-    await shot(page, meta('button-primary', 'hover'), false, primary)
-    const box = await primary.boundingBox()
-    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
-    await page.mouse.down()
-    await page.waitForTimeout(100)
-    await shot(page, meta('button-primary', 'pressed'), false, primary)
-    await page.mouse.up()
-    await primary.focus()
-    await shot(page, meta('button-primary', 'focus'), false, primary)
-    await shot(page, meta('button-primary', 'disabled'), false, page.getByTestId('disabled-button'))
-    await shot(page, meta('button-primary', 'loading'), false, page.getByTestId('loading-button'))
-
-    const longInput = page.getByTestId('long-input')
-    await longInput.scrollIntoViewIfNeeded()
-    await longInput.focus()
-    await shot(page, meta('input-long', 'focus'), false, longInput)
-    await shot(page, meta('input-invalid', 'invalid'), false, page.getByTestId('invalid-input'))
-    await shot(page, meta('input-disabled', 'disabled'), false, page.getByTestId('disabled-input'))
-    await shot(page, meta('input-readonly', 'readonly'), false, page.getByTestId('readonly-input'))
-    await shot(page, meta('checkbox', 'disabled'), false, page.getByTestId('disabled-checkbox'))
-
-    const select = page.locator('#controls').getByRole('combobox', { name: '交易场所' })
-    await select.scrollIntoViewIfNeeded()
-    await select.click()
-    const listbox = page.getByRole('listbox')
-    await listbox.waitFor()
-    await shot(page, meta('select-long-option', 'open'), false, listbox)
-    await context.close()
   }
 }
 
@@ -313,6 +505,9 @@ if (run('states')) await states()
 if (run('selected-scroll')) await selectedScroll()
 await browser.close()
 
+const finalImages = (merge ? [...existing.values()] : images).sort(
+  (a, b) => a.order - b.order || a.file.localeCompare(b.file),
+)
 const manifest = {
   sha,
   role,
@@ -322,11 +517,12 @@ const manifest = {
   capturedAt: new Date().toISOString().slice(0, 10),
   base,
   mode,
-  images,
+  fullpageRoutes,
+  images: finalImages,
 }
 writeFileSync(`${out}/manifest.json`, JSON.stringify(manifest, null, 2) + '\n')
 writeFileSync(
   `${out}/SHA256SUMS`,
-  images.map((image) => `${image.sha256}  ${image.file}`).join('\n') + '\n',
+  finalImages.map((image) => `${image.sha256}  ${image.file}`).join('\n') + '\n',
 )
-console.log(`${images.length} images -> ${out}`)
+console.log(`${finalImages.length} images -> ${out}`)

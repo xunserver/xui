@@ -1,0 +1,51 @@
+{
+  "sha": "039f577",
+  "role": "039f577 homepage baseline",
+  "browser": "Playwright Chromium 140.0.7339.16",
+  "deviceScaleFactor": 1,
+  "reducedMotion": "reduce",
+  "capturedAt": "2026-12-12",
+  "base": "http://127.0.0.1:43198",
+  "mode": "fullpage",
+  "fullpageRoutes": [
+    "home-fullpage"
+  ],
+  "images": [
+    {
+      "order": 1,
+      "file": "before-039f577-fullpage__home-fullpage__trading-dark__default__1440x900__full.png",
+      "scene": "home-fullpage",
+      "route": "/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "full-page",
+      "checks": [
+        "route / rendered; document.fonts.ready"
+      ],
+      "lang": "zh",
+      "width": 1440,
+      "height": 1387,
+      "bytes": 286528,
+      "sha256": "d9dfecc4dc04a5a2f8f9146c3f643d2f6499ca9bbe6524833cc786a379cfa063"
+    },
+    {
+      "order": 2,
+      "file": "before-039f577-fullpage__home-fullpage__trading-light__default__1440x900__full.png",
+      "scene": "home-fullpage",
+      "route": "/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "full-page",
+      "checks": [
+        "route / rendered; document.fonts.ready"
+      ],
+      "lang": "zh",
+      "width": 1440,
+      "height": 1387,
+      "bytes": 286163,
+      "sha256": "372a52609317c22f827fe9f4b3f608afd89df37f050ccd7985153efa39310d01"
+    }
+  ]
+}

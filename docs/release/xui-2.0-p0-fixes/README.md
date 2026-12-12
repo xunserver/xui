@@ -1,7 +1,8 @@
 # XUI 2.0 P0 review fixes — evidence (#85–#93)
 
 **Fix commit:** `8cceb182b5fedd5005b337a0df4b02601325efb6` (rendering, tests, baselines, capture scripts).
-**Evidence commit:** the commit that adds this README, `after-8cceb18/`, and the `baseline-review-*` reports; the PR head is reported in the review thread.
+**Evidence commit:** the commit that adds this README, `after-8cceb18/`, `baseline-039f577-fullpage/`, and the `baseline-review-*` reports; the PR head is reported in the review thread.
+**Second evidence pass:** dynamic states were re-shot with real triggers at all three densities, and the `039f577` homepage baseline was re-captured with the same script; see “Actual recapture” in #89.
 **PR:** #84. **Umbrella:** #77.
 
 ## Baselines
@@ -13,7 +14,7 @@
 | `d2f9f4cd87c03c8b6a8efbc2709ceb192d732eb7` | Historical intermediate baseline refresh | Audit of the 33-image churn; superseded by `8cceb18` |
 | `9eb454be53de57e1858fb508686f820a1fb7ccae` | Fixed head before this round | Reproduces the reviewer's 277/38 counts |
 
-**Capture environment:** Playwright Chromium 1.55.0, DPR 1, `reducedMotion: 'reduce'`,
+**Capture environment:** Playwright 1.55.0 with Chromium 140.0.7339.16, DPR 1, `reducedMotion: 'reduce'`,
 bundled Noto Sans SC, animations disabled, same viewport/theme/density/state in each pair.
 Full-page screenshots can be 1425px wide at a 1440px viewport because the page scrollbar is
 part of the image; every pair uses the same browser and viewport.
@@ -37,22 +38,58 @@ node docs/release/xui-2.0-p0-fixes/capture-matrix.mjs \
 ```
 
 - Modes: `core`, `workbench`, `fullpage`, `states`, `selected-scroll`, `evidence`/`all`
-  (the last two capture the complete 92-image set; use one mode for a targeted rerun).
+  (the last two capture the complete 140-image set; use one mode for a targeted rerun).
+- `--fullpage home` limits full-page capture to `/` (needed for `039f577`, which has no
+  `/design-system/` route). `--merge` replaces only the files captured in this run and
+  keeps the rest of an existing manifest.
 - Routes: `/components/{button,input,select,dialog,alert-dialog,data-grid}/`,
   `/design-system/`, `/en/design-system/`, and `/` for full-page pairs.
 - Each image is recorded in `after-8cceb18/manifest.json` with scene, route, theme,
-  density, viewport, state, language, pixel size, bytes and SHA-256, and in `SHA256SUMS`.
+  density, viewport, state, language, pixel size, bytes and SHA-256, plus the
+  pre-capture `checks` for dynamic states, and in `SHA256SUMS`.
 - `workbench*__…__full.png` is an **element crop of `#workbench`** (960×565 at a 1440
   viewport), not the whole page. Whole-page evidence is the `*-fullpage` series below.
 
-### Baseline builds
+### Baseline builds and captures
 
 ```bash
-git worktree add --detach /tmp/xui-039f577 039f577
-git worktree add --detach /tmp/xui-fdd9dc0 fdd9dc0
-# In each worktree: pnpm install --frozen-lockfile && pnpm docs:build
-# Serve each on its own port and run capture-matrix with --mode core / --mode workbench.
+# 039f577 homepage baseline, re-captured with the same script.
+git worktree add --detach /tmp/xui-039f577-evidence 039f577
+(cd /tmp/xui-039f577-evidence && pnpm install --frozen-lockfile && pnpm docs:build)
+(cd /tmp/xui-039f577-evidence && pnpm --filter @xunserver/xui-docs exec \
+  vite preview --host 127.0.0.1 --port 43198 --strictPort)
+
+# From this worktree; --fullpage home is required because /design-system/ did not
+# exist at 039f577 and must not be captured as a 404.
+node docs/release/xui-2.0-p0-fixes/capture-matrix.mjs \
+  --base http://127.0.0.1:43198 \
+  --out docs/release/xui-2.0-p0-fixes/baseline-039f577-fullpage \
+  --prefix before-039f577-fullpage \
+  --sha 039f577 \
+  --mode fullpage --fullpage home
+
+# Current homepage, same script and config.
+node docs/release/xui-2.0-p0-fixes/capture-matrix.mjs \
+  --base http://127.0.0.1:43197 \
+  --out docs/release/xui-2.0-p0-fixes/after-8cceb18 \
+  --prefix after-8cceb18 \
+  --sha 8cceb18 \
+  --mode fullpage
+
+# Other baselines: same pattern, then --mode core (039f577) or --mode workbench
+# (fdd9dc0); the committed before-fdd9dc0 set is the 26 names in the pair table.
+git worktree add --detach /tmp/xui-fdd9dc0-evidence fdd9dc0
+# In that worktree: pnpm install --frozen-lockfile && pnpm docs:build, then serve
+# it on its own port and run capture-matrix with --mode workbench.
 ```
+
+Environment for the homepage baseline: Playwright 1.55.0 with Chromium 140.0.7339.16, DPR 1,
+`reducedMotion: 'reduce'`, bundled Noto Sans SC, 1440×900, `zh`, default density,
+`trading-dark` and `trading-light`. Result: 1440×1387 in both themes, and the
+SHA-256 is **identical** to the existing
+`docs/release/xui-2.0-p0-migration/post-73-039f577__zh-home__{theme}__default__1440x900__full.png`
+(`d9dfecc4…` dark, `372a5260…` light), which proves the new entry reproduces the
+old baseline rather than relying on an unexplained image.
 
 ### Snapshot audit (pixel diffs, not hash-only)
 
@@ -82,10 +119,10 @@ and anomaly flag.
 
 | Fixture | Build / serve | Route | Evidence |
 | --- | --- | --- | --- |
-| Vite + React + Tailwind | `pnpm --filter @xunserver/xui-fixture-vite-react build` then `… exec vite preview --port 45985` | `/` | `after-a29ab0b/after-a29ab0b__fixture-vite-react__1440x900__full.png` |
-| No Tailwind | `pnpm --filter @xunserver/xui-fixture-no-tailwind build` then `… exec vite preview --port 44985` | `/` | `after-a29ab0b/after-a29ab0b__fixture-no-tailwind__1440x900__full.png` |
-| Company theme | `pnpm --filter @xunserver/xui-fixture-company-theme build` then `… exec vite preview --port 45987` | `/?divider=1` for the divider probe; `/` for the theme scope | `after-a29ab0b/after-a29ab0b__fixture-company-theme__1440x900__full.png` |
-| Next RSC | `pnpm --filter @xunserver/xui-fixture-next-rsc build` then `… exec next start --port 3100` | `/` | `after-a29ab0b/after-a29ab0b__fixture-next-rsc__1440x900__full.png` |
+| Vite + React + Tailwind | `pnpm --filter @xunserver/xui-fixture-vite-react build` then `… exec vite preview --port 45985` | `/` | [after-a29ab0b/after-a29ab0b__fixture-vite-react__1440x900__full.png](after-a29ab0b/after-a29ab0b__fixture-vite-react__1440x900__full.png) |
+| No Tailwind | `pnpm --filter @xunserver/xui-fixture-no-tailwind build` then `… exec vite preview --port 44985` | `/` | [after-a29ab0b/after-a29ab0b__fixture-no-tailwind__1440x900__full.png](after-a29ab0b/after-a29ab0b__fixture-no-tailwind__1440x900__full.png) |
+| Company theme | `pnpm --filter @xunserver/xui-fixture-company-theme build` then `… exec vite preview --port 45987` | `/?divider=1` for the divider probe; `/` for the theme scope | [after-a29ab0b/after-a29ab0b__fixture-company-theme__1440x900__full.png](after-a29ab0b/after-a29ab0b__fixture-company-theme__1440x900__full.png) |
+| Next RSC | `pnpm --filter @xunserver/xui-fixture-next-rsc build` then `… exec next start --port 3100` | `/` | [after-a29ab0b/after-a29ab0b__fixture-next-rsc__1440x900__full.png](after-a29ab0b/after-a29ab0b__fixture-next-rsc__1440x900__full.png) |
 
 The four fixture images were captured at `a29ab0b`; the only route change since is the
 company `DividerProbe` moving behind `?divider=1` (same probe DOM, same computed colors;
@@ -96,59 +133,61 @@ the regression test loads that route explicitly).
 - `baseline-039f577/` — 14 core-page screenshots.
 - `before-fdd9dc0/` — 26 workbench screenshots.
 - `after-a29ab0b/` — 44 screenshots from the first fix round (historical).
-- `after-8cceb18/` — 92 current screenshots: 14 core, 32 workbench, 4 full-page,
-  30 state crops, 12 selected-scroll/grid.
+- `after-8cceb18/` — 140 current screenshots: 14 core, 32 workbench, 4 full-page,
+  78 state crops (6 overview + 72 per-density), 12 selected-scroll/grid.
+- `baseline-039f577-fullpage/` — 2 homepage baseline screenshots re-captured with the
+  same script, byte-identical to the `xui-2.0-p0-migration` homepage images.
 - `baseline-review-*.md` / `.json` — per-file pixel-diff audits.
 - Each image directory has `manifest.json` and `SHA256SUMS`.
 
 ## Paired before/after matrix
 
 40 same-configuration pairs: 14 core (`039f577` → `8cceb18`) and 26 workbench
-(`fdd9dc0` → `8cceb18`). Every pair uses Chromium 1.55, DPR 1, reduced-motion, and the
+(`fdd9dc0` → `8cceb18`). Every pair uses Playwright 1.55 / Chromium 140, DPR 1, reduced-motion, and the
 same viewport/theme/density/state.
 
 | Scene | Before | After | Base | Config |
 | --- | --- | --- | --- | --- |
-| alert-dialog | `baseline-039f577/before-039f577__alert-dialog__trading-dark__default__1440x900__full.png` | `after-8cceb18/after-8cceb18__alert-dialog__trading-dark__default__1440x900__full.png` | 039f577 | Chromium 1.55, DPR 1, reduced-motion, 1440×900, default |
-| alert-dialog | `baseline-039f577/before-039f577__alert-dialog__trading-dark__default__1440x900__open.png` | `after-8cceb18/after-8cceb18__alert-dialog__trading-dark__default__1440x900__open.png` | 039f577 | … open |
-| alert-dialog | `baseline-039f577/before-039f577__alert-dialog__trading-light__default__1440x900__full.png` | `after-8cceb18/after-8cceb18__alert-dialog__trading-light__default__1440x900__full.png` | 039f577 | … light, default |
-| alert-dialog | `baseline-039f577/before-039f577__alert-dialog__trading-light__default__1440x900__open.png` | `after-8cceb18/after-8cceb18__alert-dialog__trading-light__default__1440x900__open.png` | 039f577 | … light, open |
-| button | `baseline-039f577/before-039f577__button__trading-dark__default__1440x900__full.png` | `after-8cceb18/after-8cceb18__button__trading-dark__default__1440x900__full.png` | 039f577 | dark, full |
-| button | `baseline-039f577/before-039f577__button__trading-light__default__1440x900__full.png` | `after-8cceb18/after-8cceb18__button__trading-light__default__1440x900__full.png` | 039f577 | light, full |
-| data-grid | `baseline-039f577/before-039f577__data-grid__trading-dark__default__1440x900__full.png` | `after-8cceb18/after-8cceb18__data-grid__trading-dark__default__1440x900__full.png` | 039f577 | dark, full |
-| data-grid | `baseline-039f577/before-039f577__data-grid__trading-light__default__1440x900__full.png` | `after-8cceb18/after-8cceb18__data-grid__trading-light__default__1440x900__full.png` | 039f577 | light, full |
-| dialog | `baseline-039f577/before-039f577__dialog__trading-dark__default__1440x900__full.png` | `after-8cceb18/after-8cceb18__dialog__trading-dark__default__1440x900__full.png` | 039f577 | dark, full |
-| dialog | `baseline-039f577/before-039f577__dialog__trading-light__default__1440x900__full.png` | `after-8cceb18/after-8cceb18__dialog__trading-light__default__1440x900__full.png` | 039f577 | light, full |
-| input | `baseline-039f577/before-039f577__input__trading-dark__default__1440x900__full.png` | `after-8cceb18/after-8cceb18__input__trading-dark__default__1440x900__full.png` | 039f577 | dark, full |
-| input | `baseline-039f577/before-039f577__input__trading-light__default__1440x900__full.png` | `after-8cceb18/after-8cceb18__input__trading-light__default__1440x900__full.png` | 039f577 | light, full |
-| select | `baseline-039f577/before-039f577__select__trading-dark__default__1440x900__full.png` | `after-8cceb18/after-8cceb18__select__trading-dark__default__1440x900__full.png` | 039f577 | dark, full |
-| select | `baseline-039f577/before-039f577__select__trading-light__default__1440x900__full.png` | `after-8cceb18/after-8cceb18__select__trading-light__default__1440x900__full.png` | 039f577 | light, full |
-| design-system-dialog-open | `before-fdd9dc0/before-fdd9dc0__design-system-dialog-open__trading-dark__default__320x844__open.png` | `after-8cceb18/after-8cceb18__design-system-dialog-open__trading-dark__default__320x844__open.png` | trading-dark default 320x844 open |
-| design-system-dialog-open | `before-fdd9dc0/before-fdd9dc0__design-system-dialog-open__trading-dark__default__390x844__open.png` | `after-8cceb18/after-8cceb18__design-system-dialog-open__trading-dark__default__390x844__open.png` | trading-dark default 390x844 open |
-| design-system-dialog-open | `before-fdd9dc0/before-fdd9dc0__design-system-dialog-open__trading-light__default__320x844__open.png` | `after-8cceb18/after-8cceb18__design-system-dialog-open__trading-light__default__320x844__open.png` | trading-light default 320x844 open |
-| design-system-dialog-open | `before-fdd9dc0/before-fdd9dc0__design-system-dialog-open__trading-light__default__390x844__open.png` | `after-8cceb18/after-8cceb18__design-system-dialog-open__trading-light__default__390x844__open.png` | trading-light default 390x844 open |
-| design-system-select-open | `before-fdd9dc0/before-fdd9dc0__design-system-select-open__trading-dark__default__320x844__open.png` | `after-8cceb18/after-8cceb18__design-system-select-open__trading-dark__default__320x844__open.png` | trading-dark default 320x844 open |
-| design-system-select-open | `before-fdd9dc0/before-fdd9dc0__design-system-select-open__trading-dark__default__390x844__open.png` | `after-8cceb18/after-8cceb18__design-system-select-open__trading-dark__default__390x844__open.png` | trading-dark default 390x844 open |
-| design-system-select-open | `before-fdd9dc0/before-fdd9dc0__design-system-select-open__trading-light__default__320x844__open.png` | `after-8cceb18/after-8cceb18__design-system-select-open__trading-light__default__320x844__open.png` | trading-light default 320x844 open |
-| design-system-select-open | `before-fdd9dc0/before-fdd9dc0__design-system-select-open__trading-light__default__390x844__open.png` | `after-8cceb18/after-8cceb18__design-system-select-open__trading-light__default__390x844__open.png` | trading-light default 390x844 open |
-| workbench-en | `before-fdd9dc0/before-fdd9dc0__workbench-en__trading-dark__comfortable__1440x900__full.png` | `after-8cceb18/after-8cceb18__workbench-en__trading-dark__comfortable__1440x900__full.png` | trading-dark comfortable 1440x900 full |
-| workbench-en | `before-fdd9dc0/before-fdd9dc0__workbench-en__trading-dark__compact__1440x900__full.png` | `after-8cceb18/after-8cceb18__workbench-en__trading-dark__compact__1440x900__full.png` | trading-dark compact 1440x900 full |
-| workbench-en | `before-fdd9dc0/before-fdd9dc0__workbench-en__trading-dark__default__1440x900__full.png` | `after-8cceb18/after-8cceb18__workbench-en__trading-dark__default__1440x900__full.png` | trading-dark default 1440x900 full |
-| workbench-en | `before-fdd9dc0/before-fdd9dc0__workbench-en__trading-light__comfortable__1440x900__full.png` | `after-8cceb18/after-8cceb18__workbench-en__trading-light__comfortable__1440x900__full.png` | trading-light comfortable 1440x900 full |
-| workbench-en | `before-fdd9dc0/before-fdd9dc0__workbench-en__trading-light__compact__1440x900__full.png` | `after-8cceb18/after-8cceb18__workbench-en__trading-light__compact__1440x900__full.png` | trading-light compact 1440x900 full |
-| workbench-en | `before-fdd9dc0/before-fdd9dc0__workbench-en__trading-light__default__1440x900__full.png` | `after-8cceb18/after-8cceb18__workbench-en__trading-light__default__1440x900__full.png` | trading-light default 1440x900 full |
-| workbench-filter-empty | `before-fdd9dc0/before-fdd9dc0__workbench-filter-empty__trading-dark__default__1440x900__filtered.png` | `after-8cceb18/after-8cceb18__workbench-filter-empty__trading-dark__default__1440x900__filtered.png` | trading-dark default 1440x900 filtered |
-| workbench-filter-empty | `before-fdd9dc0/before-fdd9dc0__workbench-filter-empty__trading-light__default__1440x900__filtered.png` | `after-8cceb18/after-8cceb18__workbench-filter-empty__trading-light__default__1440x900__filtered.png` | trading-light default 1440x900 filtered |
-| workbench-selected | `before-fdd9dc0/before-fdd9dc0__workbench-selected__trading-dark__default__1440x900__selected.png` | `after-8cceb18/after-8cceb18__workbench-selected__trading-dark__default__1440x900__selected.png` | trading-dark default 1440x900 selected |
-| workbench-selected | `before-fdd9dc0/before-fdd9dc0__workbench-selected__trading-light__default__1440x900__selected.png` | `after-8cceb18/after-8cceb18__workbench-selected__trading-light__default__1440x900__selected.png` | trading-light default 1440x900 selected |
-| workbench | `before-fdd9dc0/before-fdd9dc0__workbench__trading-dark__comfortable__1440x900__full.png` | `after-8cceb18/after-8cceb18__workbench__trading-dark__comfortable__1440x900__full.png` | trading-dark comfortable 1440x900 full |
-| workbench | `before-fdd9dc0/before-fdd9dc0__workbench__trading-dark__compact__1440x900__full.png` | `after-8cceb18/after-8cceb18__workbench__trading-dark__compact__1440x900__full.png` | trading-dark compact 1440x900 full |
-| workbench | `before-fdd9dc0/before-fdd9dc0__workbench__trading-dark__default__1280x800__full.png` | `after-8cceb18/after-8cceb18__workbench__trading-dark__default__1280x800__full.png` | trading-dark default 1280x800 full |
-| workbench | `before-fdd9dc0/before-fdd9dc0__workbench__trading-dark__default__1440x900__full.png` | `after-8cceb18/after-8cceb18__workbench__trading-dark__default__1440x900__full.png` | trading-dark default 1440x900 full |
-| workbench | `before-fdd9dc0/before-fdd9dc0__workbench__trading-light__comfortable__1440x900__full.png` | `after-8cceb18/after-8cceb18__workbench__trading-light__comfortable__1440x900__full.png` | trading-light comfortable 1440x900 full |
-| workbench | `before-fdd9dc0/before-fdd9dc0__workbench__trading-light__compact__1440x900__full.png` | `after-8cceb18/after-8cceb18__workbench__trading-light__compact__1440x900__full.png` | trading-light compact 1440x900 full |
-| workbench | `before-fdd9dc0/before-fdd9dc0__workbench__trading-light__default__1280x800__full.png` | `after-8cceb18/after-8cceb18__workbench__trading-light__default__1280x800__full.png` | trading-light default 1280x800 full |
-| workbench | `before-fdd9dc0/before-fdd9dc0__workbench__trading-light__default__1440x900__full.png` | `after-8cceb18/after-8cceb18__workbench__trading-light__default__1440x900__full.png` | trading-light default 1440x900 full |
+| alert-dialog | [baseline-039f577/before-039f577__alert-dialog__trading-dark__default__1440x900__full.png](baseline-039f577/before-039f577__alert-dialog__trading-dark__default__1440x900__full.png) | [after-8cceb18/after-8cceb18__alert-dialog__trading-dark__default__1440x900__full.png](after-8cceb18/after-8cceb18__alert-dialog__trading-dark__default__1440x900__full.png) | 039f577 | Playwright 1.55 / Chromium 140, DPR 1, reduced-motion, 1440×900, default |
+| alert-dialog | [baseline-039f577/before-039f577__alert-dialog__trading-dark__default__1440x900__open.png](baseline-039f577/before-039f577__alert-dialog__trading-dark__default__1440x900__open.png) | [after-8cceb18/after-8cceb18__alert-dialog__trading-dark__default__1440x900__open.png](after-8cceb18/after-8cceb18__alert-dialog__trading-dark__default__1440x900__open.png) | 039f577 | … open |
+| alert-dialog | [baseline-039f577/before-039f577__alert-dialog__trading-light__default__1440x900__full.png](baseline-039f577/before-039f577__alert-dialog__trading-light__default__1440x900__full.png) | [after-8cceb18/after-8cceb18__alert-dialog__trading-light__default__1440x900__full.png](after-8cceb18/after-8cceb18__alert-dialog__trading-light__default__1440x900__full.png) | 039f577 | … light, default |
+| alert-dialog | [baseline-039f577/before-039f577__alert-dialog__trading-light__default__1440x900__open.png](baseline-039f577/before-039f577__alert-dialog__trading-light__default__1440x900__open.png) | [after-8cceb18/after-8cceb18__alert-dialog__trading-light__default__1440x900__open.png](after-8cceb18/after-8cceb18__alert-dialog__trading-light__default__1440x900__open.png) | 039f577 | … light, open |
+| button | [baseline-039f577/before-039f577__button__trading-dark__default__1440x900__full.png](baseline-039f577/before-039f577__button__trading-dark__default__1440x900__full.png) | [after-8cceb18/after-8cceb18__button__trading-dark__default__1440x900__full.png](after-8cceb18/after-8cceb18__button__trading-dark__default__1440x900__full.png) | 039f577 | dark, full |
+| button | [baseline-039f577/before-039f577__button__trading-light__default__1440x900__full.png](baseline-039f577/before-039f577__button__trading-light__default__1440x900__full.png) | [after-8cceb18/after-8cceb18__button__trading-light__default__1440x900__full.png](after-8cceb18/after-8cceb18__button__trading-light__default__1440x900__full.png) | 039f577 | light, full |
+| data-grid | [baseline-039f577/before-039f577__data-grid__trading-dark__default__1440x900__full.png](baseline-039f577/before-039f577__data-grid__trading-dark__default__1440x900__full.png) | [after-8cceb18/after-8cceb18__data-grid__trading-dark__default__1440x900__full.png](after-8cceb18/after-8cceb18__data-grid__trading-dark__default__1440x900__full.png) | 039f577 | dark, full |
+| data-grid | [baseline-039f577/before-039f577__data-grid__trading-light__default__1440x900__full.png](baseline-039f577/before-039f577__data-grid__trading-light__default__1440x900__full.png) | [after-8cceb18/after-8cceb18__data-grid__trading-light__default__1440x900__full.png](after-8cceb18/after-8cceb18__data-grid__trading-light__default__1440x900__full.png) | 039f577 | light, full |
+| dialog | [baseline-039f577/before-039f577__dialog__trading-dark__default__1440x900__full.png](baseline-039f577/before-039f577__dialog__trading-dark__default__1440x900__full.png) | [after-8cceb18/after-8cceb18__dialog__trading-dark__default__1440x900__full.png](after-8cceb18/after-8cceb18__dialog__trading-dark__default__1440x900__full.png) | 039f577 | dark, full |
+| dialog | [baseline-039f577/before-039f577__dialog__trading-light__default__1440x900__full.png](baseline-039f577/before-039f577__dialog__trading-light__default__1440x900__full.png) | [after-8cceb18/after-8cceb18__dialog__trading-light__default__1440x900__full.png](after-8cceb18/after-8cceb18__dialog__trading-light__default__1440x900__full.png) | 039f577 | light, full |
+| input | [baseline-039f577/before-039f577__input__trading-dark__default__1440x900__full.png](baseline-039f577/before-039f577__input__trading-dark__default__1440x900__full.png) | [after-8cceb18/after-8cceb18__input__trading-dark__default__1440x900__full.png](after-8cceb18/after-8cceb18__input__trading-dark__default__1440x900__full.png) | 039f577 | dark, full |
+| input | [baseline-039f577/before-039f577__input__trading-light__default__1440x900__full.png](baseline-039f577/before-039f577__input__trading-light__default__1440x900__full.png) | [after-8cceb18/after-8cceb18__input__trading-light__default__1440x900__full.png](after-8cceb18/after-8cceb18__input__trading-light__default__1440x900__full.png) | 039f577 | light, full |
+| select | [baseline-039f577/before-039f577__select__trading-dark__default__1440x900__full.png](baseline-039f577/before-039f577__select__trading-dark__default__1440x900__full.png) | [after-8cceb18/after-8cceb18__select__trading-dark__default__1440x900__full.png](after-8cceb18/after-8cceb18__select__trading-dark__default__1440x900__full.png) | 039f577 | dark, full |
+| select | [baseline-039f577/before-039f577__select__trading-light__default__1440x900__full.png](baseline-039f577/before-039f577__select__trading-light__default__1440x900__full.png) | [after-8cceb18/after-8cceb18__select__trading-light__default__1440x900__full.png](after-8cceb18/after-8cceb18__select__trading-light__default__1440x900__full.png) | 039f577 | light, full |
+| design-system-dialog-open | [before-fdd9dc0/before-fdd9dc0__design-system-dialog-open__trading-dark__default__320x844__open.png](before-fdd9dc0/before-fdd9dc0__design-system-dialog-open__trading-dark__default__320x844__open.png) | [after-8cceb18/after-8cceb18__design-system-dialog-open__trading-dark__default__320x844__open.png](after-8cceb18/after-8cceb18__design-system-dialog-open__trading-dark__default__320x844__open.png) | trading-dark default 320x844 open |
+| design-system-dialog-open | [before-fdd9dc0/before-fdd9dc0__design-system-dialog-open__trading-dark__default__390x844__open.png](before-fdd9dc0/before-fdd9dc0__design-system-dialog-open__trading-dark__default__390x844__open.png) | [after-8cceb18/after-8cceb18__design-system-dialog-open__trading-dark__default__390x844__open.png](after-8cceb18/after-8cceb18__design-system-dialog-open__trading-dark__default__390x844__open.png) | trading-dark default 390x844 open |
+| design-system-dialog-open | [before-fdd9dc0/before-fdd9dc0__design-system-dialog-open__trading-light__default__320x844__open.png](before-fdd9dc0/before-fdd9dc0__design-system-dialog-open__trading-light__default__320x844__open.png) | [after-8cceb18/after-8cceb18__design-system-dialog-open__trading-light__default__320x844__open.png](after-8cceb18/after-8cceb18__design-system-dialog-open__trading-light__default__320x844__open.png) | trading-light default 320x844 open |
+| design-system-dialog-open | [before-fdd9dc0/before-fdd9dc0__design-system-dialog-open__trading-light__default__390x844__open.png](before-fdd9dc0/before-fdd9dc0__design-system-dialog-open__trading-light__default__390x844__open.png) | [after-8cceb18/after-8cceb18__design-system-dialog-open__trading-light__default__390x844__open.png](after-8cceb18/after-8cceb18__design-system-dialog-open__trading-light__default__390x844__open.png) | trading-light default 390x844 open |
+| design-system-select-open | [before-fdd9dc0/before-fdd9dc0__design-system-select-open__trading-dark__default__320x844__open.png](before-fdd9dc0/before-fdd9dc0__design-system-select-open__trading-dark__default__320x844__open.png) | [after-8cceb18/after-8cceb18__design-system-select-open__trading-dark__default__320x844__open.png](after-8cceb18/after-8cceb18__design-system-select-open__trading-dark__default__320x844__open.png) | trading-dark default 320x844 open |
+| design-system-select-open | [before-fdd9dc0/before-fdd9dc0__design-system-select-open__trading-dark__default__390x844__open.png](before-fdd9dc0/before-fdd9dc0__design-system-select-open__trading-dark__default__390x844__open.png) | [after-8cceb18/after-8cceb18__design-system-select-open__trading-dark__default__390x844__open.png](after-8cceb18/after-8cceb18__design-system-select-open__trading-dark__default__390x844__open.png) | trading-dark default 390x844 open |
+| design-system-select-open | [before-fdd9dc0/before-fdd9dc0__design-system-select-open__trading-light__default__320x844__open.png](before-fdd9dc0/before-fdd9dc0__design-system-select-open__trading-light__default__320x844__open.png) | [after-8cceb18/after-8cceb18__design-system-select-open__trading-light__default__320x844__open.png](after-8cceb18/after-8cceb18__design-system-select-open__trading-light__default__320x844__open.png) | trading-light default 320x844 open |
+| design-system-select-open | [before-fdd9dc0/before-fdd9dc0__design-system-select-open__trading-light__default__390x844__open.png](before-fdd9dc0/before-fdd9dc0__design-system-select-open__trading-light__default__390x844__open.png) | [after-8cceb18/after-8cceb18__design-system-select-open__trading-light__default__390x844__open.png](after-8cceb18/after-8cceb18__design-system-select-open__trading-light__default__390x844__open.png) | trading-light default 390x844 open |
+| workbench-en | [before-fdd9dc0/before-fdd9dc0__workbench-en__trading-dark__comfortable__1440x900__full.png](before-fdd9dc0/before-fdd9dc0__workbench-en__trading-dark__comfortable__1440x900__full.png) | [after-8cceb18/after-8cceb18__workbench-en__trading-dark__comfortable__1440x900__full.png](after-8cceb18/after-8cceb18__workbench-en__trading-dark__comfortable__1440x900__full.png) | trading-dark comfortable 1440x900 full |
+| workbench-en | [before-fdd9dc0/before-fdd9dc0__workbench-en__trading-dark__compact__1440x900__full.png](before-fdd9dc0/before-fdd9dc0__workbench-en__trading-dark__compact__1440x900__full.png) | [after-8cceb18/after-8cceb18__workbench-en__trading-dark__compact__1440x900__full.png](after-8cceb18/after-8cceb18__workbench-en__trading-dark__compact__1440x900__full.png) | trading-dark compact 1440x900 full |
+| workbench-en | [before-fdd9dc0/before-fdd9dc0__workbench-en__trading-dark__default__1440x900__full.png](before-fdd9dc0/before-fdd9dc0__workbench-en__trading-dark__default__1440x900__full.png) | [after-8cceb18/after-8cceb18__workbench-en__trading-dark__default__1440x900__full.png](after-8cceb18/after-8cceb18__workbench-en__trading-dark__default__1440x900__full.png) | trading-dark default 1440x900 full |
+| workbench-en | [before-fdd9dc0/before-fdd9dc0__workbench-en__trading-light__comfortable__1440x900__full.png](before-fdd9dc0/before-fdd9dc0__workbench-en__trading-light__comfortable__1440x900__full.png) | [after-8cceb18/after-8cceb18__workbench-en__trading-light__comfortable__1440x900__full.png](after-8cceb18/after-8cceb18__workbench-en__trading-light__comfortable__1440x900__full.png) | trading-light comfortable 1440x900 full |
+| workbench-en | [before-fdd9dc0/before-fdd9dc0__workbench-en__trading-light__compact__1440x900__full.png](before-fdd9dc0/before-fdd9dc0__workbench-en__trading-light__compact__1440x900__full.png) | [after-8cceb18/after-8cceb18__workbench-en__trading-light__compact__1440x900__full.png](after-8cceb18/after-8cceb18__workbench-en__trading-light__compact__1440x900__full.png) | trading-light compact 1440x900 full |
+| workbench-en | [before-fdd9dc0/before-fdd9dc0__workbench-en__trading-light__default__1440x900__full.png](before-fdd9dc0/before-fdd9dc0__workbench-en__trading-light__default__1440x900__full.png) | [after-8cceb18/after-8cceb18__workbench-en__trading-light__default__1440x900__full.png](after-8cceb18/after-8cceb18__workbench-en__trading-light__default__1440x900__full.png) | trading-light default 1440x900 full |
+| workbench-filter-empty | [before-fdd9dc0/before-fdd9dc0__workbench-filter-empty__trading-dark__default__1440x900__filtered.png](before-fdd9dc0/before-fdd9dc0__workbench-filter-empty__trading-dark__default__1440x900__filtered.png) | [after-8cceb18/after-8cceb18__workbench-filter-empty__trading-dark__default__1440x900__filtered.png](after-8cceb18/after-8cceb18__workbench-filter-empty__trading-dark__default__1440x900__filtered.png) | trading-dark default 1440x900 filtered |
+| workbench-filter-empty | [before-fdd9dc0/before-fdd9dc0__workbench-filter-empty__trading-light__default__1440x900__filtered.png](before-fdd9dc0/before-fdd9dc0__workbench-filter-empty__trading-light__default__1440x900__filtered.png) | [after-8cceb18/after-8cceb18__workbench-filter-empty__trading-light__default__1440x900__filtered.png](after-8cceb18/after-8cceb18__workbench-filter-empty__trading-light__default__1440x900__filtered.png) | trading-light default 1440x900 filtered |
+| workbench-selected | [before-fdd9dc0/before-fdd9dc0__workbench-selected__trading-dark__default__1440x900__selected.png](before-fdd9dc0/before-fdd9dc0__workbench-selected__trading-dark__default__1440x900__selected.png) | [after-8cceb18/after-8cceb18__workbench-selected__trading-dark__default__1440x900__selected.png](after-8cceb18/after-8cceb18__workbench-selected__trading-dark__default__1440x900__selected.png) | trading-dark default 1440x900 selected |
+| workbench-selected | [before-fdd9dc0/before-fdd9dc0__workbench-selected__trading-light__default__1440x900__selected.png](before-fdd9dc0/before-fdd9dc0__workbench-selected__trading-light__default__1440x900__selected.png) | [after-8cceb18/after-8cceb18__workbench-selected__trading-light__default__1440x900__selected.png](after-8cceb18/after-8cceb18__workbench-selected__trading-light__default__1440x900__selected.png) | trading-light default 1440x900 selected |
+| workbench | [before-fdd9dc0/before-fdd9dc0__workbench__trading-dark__comfortable__1440x900__full.png](before-fdd9dc0/before-fdd9dc0__workbench__trading-dark__comfortable__1440x900__full.png) | [after-8cceb18/after-8cceb18__workbench__trading-dark__comfortable__1440x900__full.png](after-8cceb18/after-8cceb18__workbench__trading-dark__comfortable__1440x900__full.png) | trading-dark comfortable 1440x900 full |
+| workbench | [before-fdd9dc0/before-fdd9dc0__workbench__trading-dark__compact__1440x900__full.png](before-fdd9dc0/before-fdd9dc0__workbench__trading-dark__compact__1440x900__full.png) | [after-8cceb18/after-8cceb18__workbench__trading-dark__compact__1440x900__full.png](after-8cceb18/after-8cceb18__workbench__trading-dark__compact__1440x900__full.png) | trading-dark compact 1440x900 full |
+| workbench | [before-fdd9dc0/before-fdd9dc0__workbench__trading-dark__default__1280x800__full.png](before-fdd9dc0/before-fdd9dc0__workbench__trading-dark__default__1280x800__full.png) | [after-8cceb18/after-8cceb18__workbench__trading-dark__default__1280x800__full.png](after-8cceb18/after-8cceb18__workbench__trading-dark__default__1280x800__full.png) | trading-dark default 1280x800 full |
+| workbench | [before-fdd9dc0/before-fdd9dc0__workbench__trading-dark__default__1440x900__full.png](before-fdd9dc0/before-fdd9dc0__workbench__trading-dark__default__1440x900__full.png) | [after-8cceb18/after-8cceb18__workbench__trading-dark__default__1440x900__full.png](after-8cceb18/after-8cceb18__workbench__trading-dark__default__1440x900__full.png) | trading-dark default 1440x900 full |
+| workbench | [before-fdd9dc0/before-fdd9dc0__workbench__trading-light__comfortable__1440x900__full.png](before-fdd9dc0/before-fdd9dc0__workbench__trading-light__comfortable__1440x900__full.png) | [after-8cceb18/after-8cceb18__workbench__trading-light__comfortable__1440x900__full.png](after-8cceb18/after-8cceb18__workbench__trading-light__comfortable__1440x900__full.png) | trading-light comfortable 1440x900 full |
+| workbench | [before-fdd9dc0/before-fdd9dc0__workbench__trading-light__compact__1440x900__full.png](before-fdd9dc0/before-fdd9dc0__workbench__trading-light__compact__1440x900__full.png) | [after-8cceb18/after-8cceb18__workbench__trading-light__compact__1440x900__full.png](after-8cceb18/after-8cceb18__workbench__trading-light__compact__1440x900__full.png) | trading-light compact 1440x900 full |
+| workbench | [before-fdd9dc0/before-fdd9dc0__workbench__trading-light__default__1280x800__full.png](before-fdd9dc0/before-fdd9dc0__workbench__trading-light__default__1280x800__full.png) | [after-8cceb18/after-8cceb18__workbench__trading-light__default__1280x800__full.png](after-8cceb18/after-8cceb18__workbench__trading-light__default__1280x800__full.png) | trading-light default 1280x800 full |
+| workbench | [before-fdd9dc0/before-fdd9dc0__workbench__trading-light__default__1440x900__full.png](before-fdd9dc0/before-fdd9dc0__workbench__trading-light__default__1440x900__full.png) | [after-8cceb18/after-8cceb18__workbench__trading-light__default__1440x900__full.png](after-8cceb18/after-8cceb18__workbench__trading-light__default__1440x900__full.png) | trading-light default 1440x900 full |
 
 Additional `8cceb18`-only scenes (no pre-fix capture exists for these exact scenes):
 
@@ -163,10 +202,14 @@ Additional `8cceb18`-only scenes (no pre-fix capture exists for these exact scen
 Full-page home pairs (the pre-migration showcase route did not exist, so the same-route
 home page is the full-page comparison):
 
-| Theme | Before (`039f577`) | After (`8cceb18`) |
+| Theme | Before (`039f577`, re-captured) | After (`8cceb18`) |
 | --- | --- | --- |
-| trading-dark | `../xui-2.0-p0-migration/post-73-039f577__zh-home__trading-dark__default__1440x900__full.png` | `after-8cceb18/after-8cceb18__home-fullpage__trading-dark__default__1440x900__full.png` |
-| trading-light | `../xui-2.0-p0-migration/post-73-039f577__zh-home__trading-light__default__1440x900__full.png` | `after-8cceb18/after-8cceb18__home-fullpage__trading-light__default__1440x900__full.png` |
+| trading-dark | [`before-039f577-fullpage__home-fullpage__trading-dark__default__1440x900__full.png`](baseline-039f577-fullpage/before-039f577-fullpage__home-fullpage__trading-dark__default__1440x900__full.png) | [`after-8cceb18__home-fullpage__trading-dark__default__1440x900__full.png`](after-8cceb18/after-8cceb18__home-fullpage__trading-dark__default__1440x900__full.png) |
+| trading-light | [`before-039f577-fullpage__home-fullpage__trading-light__default__1440x900__full.png`](baseline-039f577-fullpage/before-039f577-fullpage__home-fullpage__trading-light__default__1440x900__full.png) | [`after-8cceb18__home-fullpage__trading-light__default__1440x900__full.png`](after-8cceb18/after-8cceb18__home-fullpage__trading-light__default__1440x900__full.png) |
+
+The re-captured baseline is byte-identical to the migration image
+([`post-73-039f577__zh-home__trading-dark…`](../xui-2.0-p0-migration/post-73-039f577__zh-home__trading-dark__default__1440x900__full.png),
+[`…trading-light…`](../xui-2.0-p0-migration/post-73-039f577__zh-home__trading-light__default__1440x900__full.png)).
 
 ## Issue-by-issue results
 
@@ -233,18 +276,42 @@ home page is the full-page comparison):
 ### #89 — comparable visual matrix and baseline review
 
 - 40 same-configuration pairs (14 core + 26 workbench) plus 20 additional current scenes,
-  2 full-page home pairs, 30 state crops, and 4 consumer fixture images. The number is
+  2 full-page home pairs, 78 state crops, and 4 consumer fixture images. The number is
   **40 pairs**, not the 34 the earlier note claimed; the earlier note counted only the
   workbench half. Both READMEs now use the same counts.
 - `#workbench` `full` images are element crops (960×565). The full-page home pairs above
   cover the whole document; the showcase full-page image is after-only because
   `/design-system/` did not exist at `039f577`.
-- Hover/focus/disabled/invalid/loading evidence is mapped per theme × density: the six
-  `controls-states__{theme}__{density}__all.png` crops show every state at once, and the
-  30 `state__*` crops isolate Button default/hover/pressed/focus/disabled/loading,
-  Input long/focus/invalid/disabled/readonly, Checkbox disabled, and the long-option
-  Select open. These are the same states asserted in
-  `tests/browser/docs-showcase.spec.ts`.
+- Hover/focus-visible/disabled/invalid/loading evidence is captured per theme × density,
+  and every dynamic state is **really triggered and asserted before the screenshot**.
+  `manifest.json` stores the passed checks in each image's `checks` array.
+
+| Evidence group | Real trigger / pre-capture assertion | Matching Playwright assertion |
+| --- | --- | --- |
+| `state__controls-overview__{theme}__{density}__1440x900__default-disabled-loading-invalid-readonly-long.png` | Static frame only: default, disabled, loading, invalid, readonly and long-text controls are present. The label deliberately does **not** claim hover, focus-visible or pressed. | `covers both themes and all three densities with applicable control states` |
+| `state__button-primary__{theme}__{density}…__default.png` | Static default; records the painted background. | same test — default contrast |
+| `state__button-primary__{theme}__{density}…__hover.png` | `hover()` then `matches(:hover) === true` **and** computed background changed from default. | same test — hover contrast |
+| `state__button-primary__{theme}__{density}…__pressed.png` | Mouse down then `matches(:active) === true`. | same test — pressed contrast |
+| `state__button-primary__{theme}__{density}…__focus-visible.png` | Keyboard `Tab` until `document.activeElement` is the button, then `matches(':focus-visible') === true` and a non-none outline; crop includes the 2px outline. | same test — `focus-visible` outline |
+| `state__button-primary__{theme}__{density}…__disabled.png` | `disabled === true`, `opacity === 0.7`, `cursor === not-allowed`. | same test — disabled state |
+| `state__button-primary__{theme}__{density}…__loading.png` | `aria-busy="true"` and `data-loading` present. | same test — loading state |
+| `state__input-long__{theme}__{density}…__focus-visible.png` | Keyboard `Tab`, activeElement match, `:focus-visible`, outline present; crop includes the ring. | same test — input focus |
+| `state__input-invalid__{theme}__{density}…__invalid.png` | `aria-invalid="true"` and border color differs from the valid long input. | same test — invalid state |
+| `state__input-disabled__{theme}__{density}…__disabled.png` | `disabled === true`, `cursor === not-allowed`. | same test — disabled input |
+| `state__input-readonly__{theme}__{density}…__readonly.png` | `readOnly === true`. | same test — readonly input |
+| `state__checkbox__{theme}__{density}…__disabled.png` | `disabled === true`. | same test — disabled checkbox |
+| `state__select-long-option__{theme}__{density}…__open.png` | Click the trigger, listbox visible with options. | `opens Dialog and Select at 320/390px…` and `English narrow route handles long labels and closed/open Select states` |
+
+  The earlier `controls-states__…__all` naming and the default-only `state__*…__focus`
+  crops are gone; the overview filename now states exactly what is visible, and every
+  density has the twelve triggered state crops.
+
+  Playwright assertions live in
+  [`tests/browser/docs-showcase.spec.ts`](https://github.com/xunserver/xui/blob/8cceb182b5fedd5005b337a0df4b02601325efb6/tests/browser/docs-showcase.spec.ts#L366):
+  `covers both themes and all three densities with applicable control states` for the
+  Button/Input/Checkbox states, `opens Dialog and Select at 320/390px…` (L253) and
+  `English narrow route handles long labels and closed/open Select states` (L318) for
+  the Select open state.
 - **Three snapshot counts, three explicit ranges** (do not conflate):
 
 | Range | Files | Projects | Report |
@@ -285,6 +352,15 @@ home page is the full-page comparison):
   changes. These are the transient layout/subpixel shifts from the unconditional probe,
   not semantic component changes; 28 of the 33 files are byte-identical to `039f577`
   again at `8cceb18`, and the remaining 5 are the P0-recipe/antialias set above.
+- **Actual recapture (this round):** the previous 92-image set was re-shot to **140**
+  images with the updated script. The 6 overview crops now use the label
+  `default-disabled-loading-invalid-readonly-long`; the 30 default-only dynamic crops
+  were replaced by **72 per-density crops** captured only after the real trigger
+  assertions passed. The `039f577` homepage baseline was re-captured from a temporary
+  worktree with `--mode fullpage --fullpage home` and is byte-identical
+  (`d9dfecc4…` dark, `372a5260…` light) to the migration homepage images. Non-state
+  images were re-shot with the same config; the 40 pair filenames are unchanged and
+  `manifest.json` / `SHA256SUMS` were regenerated.
 - **Validation versions:** screenshots and test runs are from `8cceb18` (rendering,
   tests, baselines). The evidence commit only adds images/reports/README; it does not
   change rendering. The `a29ab0b` images remain as the first-round historical set and are
@@ -313,7 +389,9 @@ home page is the full-page comparison):
   isolation is covered by an explicit focus-containment assertion).
 - Tests: `tests/browser/docs-showcase.spec.ts` (12 tests),
   `tests/browser/design-system-regressions.spec.ts`.
-- Evidence: `after-8cceb18/…controls-states…` and `…state__*…`.
+- Evidence: `after-8cceb18/…state__controls-overview…` (6 static overview crops) and
+  the 72 per-density `…state__*…` crops. Each dynamic crop was captured only after the
+  trigger assertion above passed; the passed checks are stored in the manifest.
 
 ### #91 — workbench follows all three global densities
 
