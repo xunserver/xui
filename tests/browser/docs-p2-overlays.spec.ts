@@ -516,7 +516,7 @@ test.describe('P2 integrated workspace', () => {
     await page.getByTestId('p2-workspace-empty').getByRole('button', { name: '创建示例记录' }).click()
     await expect(page.locator('[data-testid^="p2-workspace-row-"]')).toHaveCount(1)
     await page.getByTestId('p2-workspace-reset').click()
-    await expect(page.locator('[data-testid^="p2-workspace-row-"]')).toHaveCount(4)
+    await expect(page.locator('[data-testid^="p2-workspace-row-"]')).toHaveCount(5)
   })
 
   test('showcase pages stay inside 320, 390, and a 200% zoom proxy without overflow', async ({

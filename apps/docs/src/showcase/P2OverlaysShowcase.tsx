@@ -59,7 +59,12 @@ function rowsFor(lang: Lang): WorkRow[] {
       status: 'open',
     },
     {
-      id: '4815-LONG-8F3A9C1E7B2D4F6A8C0E2B4D6F8A0C2E',
+      id: '4815',
+      name: lang === 'zh' ? 'TSLA · 买入 60' : 'TSLA · Buy 60',
+      status: 'filled',
+    },
+    {
+      id: '4816-LONG-8F3A9C1E7B2D4F6A8C0E2B4D6F8A0C2E',
       name:
         lang === 'zh'
           ? '这是一条用于验证长标识符与窄屏换行的持仓记录说明'
