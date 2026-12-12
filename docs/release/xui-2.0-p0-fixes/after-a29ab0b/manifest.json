@@ -189,6 +189,48 @@
       "sha256": "c598a532c1938c9a014f3b4c9954aa725972a364185bea7e9c5976eb9640c27d"
     },
     {
+      "file": "after-a29ab0b__workbench-en__trading-dark__comfortable__1440x900__full.png",
+      "width": 960,
+      "height": 569,
+      "bytes": 66605,
+      "sha256": "ef92969fcbd182fdf9c5f8be9ca691767278aa5b3f887474b92640cd98d48f1b"
+    },
+    {
+      "file": "after-a29ab0b__workbench-en__trading-dark__compact__1440x900__full.png",
+      "width": 960,
+      "height": 561,
+      "bytes": 66248,
+      "sha256": "f668537bc58a1c5217d6c760b68a6b27bcf8bfd8932526a28a0ac26ba89ff76c"
+    },
+    {
+      "file": "after-a29ab0b__workbench-en__trading-dark__default__1440x900__full.png",
+      "width": 960,
+      "height": 565,
+      "bytes": 66343,
+      "sha256": "cec5be8a2248611bec7dc24f576f86a88acf825d56dcef2206faf835d4d82ec7"
+    },
+    {
+      "file": "after-a29ab0b__workbench-en__trading-light__comfortable__1440x900__full.png",
+      "width": 960,
+      "height": 569,
+      "bytes": 65732,
+      "sha256": "9fc1345bbe8f52c7638c7cc89935107422ae5c2cda9c5d476af449823d191824"
+    },
+    {
+      "file": "after-a29ab0b__workbench-en__trading-light__compact__1440x900__full.png",
+      "width": 960,
+      "height": 561,
+      "bytes": 65549,
+      "sha256": "0fbda72758e65b99d0cb501b2a53b42003a90097d1762bd7501125694b30f223"
+    },
+    {
+      "file": "after-a29ab0b__workbench-en__trading-light__default__1440x900__full.png",
+      "width": 960,
+      "height": 565,
+      "bytes": 65523,
+      "sha256": "b6da51c3bdfcefb4ac3f2101d16f1cdda3801aa64197fc7580d302f62ed08efc"
+    },
+    {
       "file": "after-a29ab0b__workbench-filter-empty__trading-dark__default__1440x900__filtered.png",
       "width": 960,
       "height": 588,

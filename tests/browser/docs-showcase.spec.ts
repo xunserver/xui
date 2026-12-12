@@ -320,6 +320,22 @@ test.describe('design system showcase', () => {
     }
   })
 
+  test('English route workbench follows both themes and all three densities', async ({ page }) => {
+    for (const theme of ['trading-dark', 'trading-light'] as const) {
+      for (const density of ['compact', 'default', 'comfortable'] as const) {
+        await setPreferences(page, theme, density)
+        await page.goto('/en/design-system/')
+        await page.locator('#workbench').scrollIntoViewIfNeeded()
+        await expect(page.locator('html')).toHaveAttribute('data-x-theme', theme)
+        await expect(page.locator('html')).toHaveAttribute('data-x-density', density)
+        expect(await workbenchHeights(page)).toEqual({
+          input: DENSITY[density].px,
+          select: DENSITY[density].px,
+        })
+      }
+    }
+  })
+
   test('reduced motion removes the dialog entry animation but keeps the open state', async ({
     page,
   }) => {

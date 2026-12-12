@@ -12,8 +12,8 @@
 ## Directory layout
 
 - `baseline-039f577/` — 14 core-page screenshots (Button, Input, Select, Dialog, AlertDialog, DataGrid × dark/light, plus AlertDialog open).
-- `before-fdd9dc0/` — 20 workbench screenshots (dark/light × compact/default/comfortable, 1280×800, filtered-empty, selected, 320/390 Dialog and Select open).
-- `after-a29ab0b/` — 38 screenshots: 14 core, 20 workbench, 4 consumer fixtures.
+- `before-fdd9dc0/` — 26 workbench screenshots (Chinese and English dark/light × compact/default/comfortable, 1280×800, filtered-empty, selected, 320/390 Dialog and Select open).
+- `after-a29ab0b/` — 44 screenshots: 14 core, 26 workbench (Chinese and English, both themes × three densities, narrow open states, filtered/selected), 4 consumer fixtures.
 - Each directory has `manifest.json` (scene, theme, density, viewport, pixel size, SHA-256) and `SHA256SUMS`.
 
 ## Paired before/after matrix
@@ -42,6 +42,12 @@
 | design-system-select-open | `before-fdd9dc0__design-system-select-open__trading-dark__default__390x844__open.png` | `after-a29ab0b__design-system-select-open__trading-dark__default__390x844__open.png` | Chromium 1.55, DPR 1, reduced-motion, same viewport/theme/density/state |
 | design-system-select-open | `before-fdd9dc0__design-system-select-open__trading-light__default__320x844__open.png` | `after-a29ab0b__design-system-select-open__trading-light__default__320x844__open.png` | Chromium 1.55, DPR 1, reduced-motion, same viewport/theme/density/state |
 | design-system-select-open | `before-fdd9dc0__design-system-select-open__trading-light__default__390x844__open.png` | `after-a29ab0b__design-system-select-open__trading-light__default__390x844__open.png` | Chromium 1.55, DPR 1, reduced-motion, same viewport/theme/density/state |
+| workbench-en | `before-fdd9dc0__workbench-en__trading-dark__comfortable__1440x900__full.png` | `after-a29ab0b__workbench-en__trading-dark__comfortable__1440x900__full.png` | Chromium 1.55, DPR 1, reduced-motion, same viewport/theme/density/state |
+| workbench-en | `before-fdd9dc0__workbench-en__trading-dark__compact__1440x900__full.png` | `after-a29ab0b__workbench-en__trading-dark__compact__1440x900__full.png` | Chromium 1.55, DPR 1, reduced-motion, same viewport/theme/density/state |
+| workbench-en | `before-fdd9dc0__workbench-en__trading-dark__default__1440x900__full.png` | `after-a29ab0b__workbench-en__trading-dark__default__1440x900__full.png` | Chromium 1.55, DPR 1, reduced-motion, same viewport/theme/density/state |
+| workbench-en | `before-fdd9dc0__workbench-en__trading-light__comfortable__1440x900__full.png` | `after-a29ab0b__workbench-en__trading-light__comfortable__1440x900__full.png` | Chromium 1.55, DPR 1, reduced-motion, same viewport/theme/density/state |
+| workbench-en | `before-fdd9dc0__workbench-en__trading-light__compact__1440x900__full.png` | `after-a29ab0b__workbench-en__trading-light__compact__1440x900__full.png` | Chromium 1.55, DPR 1, reduced-motion, same viewport/theme/density/state |
+| workbench-en | `before-fdd9dc0__workbench-en__trading-light__default__1440x900__full.png` | `after-a29ab0b__workbench-en__trading-light__default__1440x900__full.png` | Chromium 1.55, DPR 1, reduced-motion, same viewport/theme/density/state |
 | workbench-filter-empty | `before-fdd9dc0__workbench-filter-empty__trading-dark__default__1440x900__filtered.png` | `after-a29ab0b__workbench-filter-empty__trading-dark__default__1440x900__filtered.png` | Chromium 1.55, DPR 1, reduced-motion, same viewport/theme/density/state |
 | workbench-filter-empty | `before-fdd9dc0__workbench-filter-empty__trading-light__default__1440x900__filtered.png` | `after-a29ab0b__workbench-filter-empty__trading-light__default__1440x900__filtered.png` | Chromium 1.55, DPR 1, reduced-motion, same viewport/theme/density/state |
 | workbench-selected | `before-fdd9dc0__workbench-selected__trading-dark__default__1440x900__selected.png` | `after-a29ab0b__workbench-selected__trading-dark__default__1440x900__selected.png` | Chromium 1.55, DPR 1, reduced-motion, same viewport/theme/density/state |
