@@ -55,6 +55,9 @@ examples:
   - id: placement
     title: 定位与对齐
     description: 用 side 与 align 把菜单放到触发器的上方并右对齐。
+  - id: states
+    title: 完整菜单状态
+    description: 展示分组、快捷键、单选、复选、子菜单、禁用与危险项。
 propDefaults:
   side: bottom
   distance: "4"
@@ -81,10 +84,12 @@ theming:
     - .x-menu-label
     - .x-menu-radio-item
     - .x-menu-separator
+    - .x-menu-shortcut
     - .x-menu-sub-content
     - .x-menu-sub-trigger
     - .x-menu-trigger
-  dataAttributes: []
+  dataAttributes:
+    - data-tone
   cssVariables:
     - --menu-bg
     - --menu-border
@@ -335,13 +340,14 @@ import { DropdownMenu } from '@xunserver/xui'
 - `.x-menu-label`
 - `.x-menu-radio-item`
 - `.x-menu-separator`
+- `.x-menu-shortcut`
 - `.x-menu-sub-content`
 - `.x-menu-sub-trigger`
 - `.x-menu-trigger`
 
 **数据属性**
 
-_None._
+- `data-tone`
 
 **CSS 变量**
 
@@ -410,6 +416,77 @@ export default function DropdownMenuPlacement() {
           <DropdownMenu.Separator />
           <DropdownMenu.Item typeaheadText="Cancel order" disabled>
             Cancel order
+          </DropdownMenu.Item>
+        </DropdownMenu.Content>
+      </DropdownMenu.Root>
+    </div>
+  )
+}
+```
+
+### 完整菜单状态
+
+展示分组、快捷键、单选、复选、子菜单、禁用与危险项。
+
+已发布源码：[`docs/examples/dropdown-menu/states.tsx`](../examples/dropdown-menu/states.tsx)。
+
+```tsx
+import { DropdownMenu } from '@xunserver/xui'
+
+export default function DropdownMenuStates() {
+  return (
+    <div data-testid="example-dropdown-menu-states">
+      <DropdownMenu.Root>
+        <DropdownMenu.Trigger>Actions</DropdownMenu.Trigger>
+        <DropdownMenu.Content style={{ minWidth: 232 }}>
+          <DropdownMenu.Label>Actions</DropdownMenu.Label>
+          <DropdownMenu.Item typeaheadText="Open details">
+            Open details
+            <span className="x-menu-shortcut">↵</span>
+          </DropdownMenu.Item>
+          <DropdownMenu.Item typeaheadText="Copy ID">
+            Copy ID
+            <span className="x-menu-shortcut">Ctrl C</span>
+          </DropdownMenu.Item>
+          <DropdownMenu.Item typeaheadText="Rename">Rename</DropdownMenu.Item>
+          <DropdownMenu.Separator />
+          <DropdownMenu.Label>Display</DropdownMenu.Label>
+          <DropdownMenu.CheckboxItem defaultChecked typeaheadText="Show completed">
+            Show completed
+          </DropdownMenu.CheckboxItem>
+          <DropdownMenu.RadioGroup defaultValue="default">
+            <DropdownMenu.RadioItem value="compact" typeaheadText="Compact">
+              Compact
+            </DropdownMenu.RadioItem>
+            <DropdownMenu.RadioItem value="default" typeaheadText="Default">
+              Default
+            </DropdownMenu.RadioItem>
+            <DropdownMenu.RadioItem value="comfortable" typeaheadText="Comfortable">
+              Comfortable
+            </DropdownMenu.RadioItem>
+          </DropdownMenu.RadioGroup>
+          <DropdownMenu.Sub>
+            <DropdownMenu.SubTrigger typeaheadText="Sort by">Sort by</DropdownMenu.SubTrigger>
+            <DropdownMenu.SubContent>
+              <DropdownMenu.RadioGroup defaultValue="created">
+                <DropdownMenu.RadioItem value="created" typeaheadText="Created">
+                  Created
+                </DropdownMenu.RadioItem>
+                <DropdownMenu.RadioItem value="name" typeaheadText="Name">
+                  Name
+                </DropdownMenu.RadioItem>
+              </DropdownMenu.RadioGroup>
+            </DropdownMenu.SubContent>
+          </DropdownMenu.Sub>
+          <DropdownMenu.Separator />
+          <DropdownMenu.Item disabled typeaheadText="Export">
+            Export (unavailable)
+          </DropdownMenu.Item>
+          <DropdownMenu.Item
+            typeaheadText="Delete record"
+            {...({ 'data-tone': 'danger' } as Record<string, unknown>)}
+          >
+            Delete record
           </DropdownMenu.Item>
         </DropdownMenu.Content>
       </DropdownMenu.Root>

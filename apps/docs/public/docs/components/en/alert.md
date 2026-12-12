@@ -30,6 +30,9 @@ examples:
   - id: error
     title: Error with an action
     description: Explain the cause in a danger alert and offer one clear next action.
+  - id: long
+    title: Long copy and narrow containers
+    description: Let long descriptions wrap in a narrow container without actions covering the text.
 propDefaults:
   tone: neutral
 a11y:
@@ -254,6 +257,48 @@ export default function AlertError() {
           </Button>
         </Alert.Action>
       </Alert.Root>
+    </div>
+  )
+}
+```
+
+### Long copy and narrow containers
+
+Let long descriptions wrap in a narrow container without actions covering the text.
+
+Published source: [`docs/examples/alert/long.tsx`](../examples/alert/long.tsx).
+
+```tsx
+import { Alert, Button } from '@xunserver/xui'
+
+const tones = [
+  ['neutral', 'Using the default profile', 'There are no custom overrides for this workspace.'],
+  ['info', 'Update available', 'Reload to use the new execution engine.'],
+  ['success', 'Settings saved', 'The new strategy settings are active.'],
+  ['warning', 'Connection expiring', 'This session ends in five minutes. Save your work or continue.'],
+  [
+    'danger',
+    'Sync failed',
+    'The market data service is unreachable. Check the network, confirm the venue is available, and retry the operation.',
+  ],
+] as const
+
+export default function AlertLong() {
+  return (
+    <div data-testid="example-alert-long" style={{ display: 'grid', gap: 8, maxWidth: 420 }}>
+      {tones.map(([tone, title, body]) => (
+        <Alert.Root key={tone} tone={tone}>
+          <Alert.Title>{title}</Alert.Title>
+          <Alert.Description>{body}</Alert.Description>
+          {tone === 'danger' ? (
+            <Alert.Action>
+              <Button size="sm" variant="outline">
+                Retry
+              </Button>
+            </Alert.Action>
+          ) : null}
+        </Alert.Root>
+      ))}
     </div>
   )
 }

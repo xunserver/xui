@@ -22,6 +22,9 @@ examples:
   - id: tones
     title: 四种语气
     description: 用信息、成功、警告和危险语气区分通知的紧急程度。
+  - id: queue
+    title: 队列与长文本
+    description: 上限 2 条时连续推入三条，验证 FIFO 淘汰与长文本换行。
 propDefaults: {}
 a11y:
   keyboard:

@@ -45,6 +45,9 @@ examples:
   - id: left
     title: Left drawer
     description: Use side to open from the other edge while keeping the flush layout.
+  - id: sides
+    title: Four sides
+    description: Verify top, right, bottom, and left edges, including scrolling and the close action.
 propDefaults: {}
 a11y:
   keyboard:

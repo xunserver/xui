@@ -508,8 +508,9 @@ export const MenuOverlaySubTrigger = forwardRef<HTMLDivElement, MenuOverlaySubTr
   },
 )
 
-export const MenuOverlayItemIndicator = forwardRef<HTMLSpanElement, ComponentPropsWithoutRef<'span'>>(
-  function MenuOverlayItemIndicator(props, ref) {
-    return <EngineDropdownMenu.ItemIndicator {...props} ref={ref} />
-  },
-)
+export const MenuOverlayItemIndicator = forwardRef<
+  HTMLSpanElement,
+  ComponentPropsWithoutRef<'span'>
+>(function MenuOverlayItemIndicator(props, ref) {
+  return <EngineDropdownMenu.ItemIndicator forceMount {...props} ref={ref} />
+})

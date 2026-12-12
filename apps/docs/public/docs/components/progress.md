@@ -19,6 +19,9 @@ examples:
   - id: values
     title: 进度值
     description: 并排展示 0%、25%、60% 和 100% 的填充状态。
+  - id: low
+    title: 低百分比与分数
+    description: 展示 0%、1%、5%、99%、100% 与 3/12，避免低值伪装。
 propDefaults:
   max: "100"
 a11y:
@@ -157,6 +160,45 @@ export default function ProgressValues() {
         </div>
       ))}
       <Progress label="Reconciling ledger" />
+    </div>
+  )
+}
+```
+
+### 低百分比与分数
+
+展示 0%、1%、5%、99%、100% 与 3/12，避免低值伪装。
+
+已发布源码：[`docs/examples/progress/low.tsx`](../examples/progress/low.tsx)。
+
+```tsx
+import { Progress } from '@xunserver/xui'
+
+const values = [0, 1, 5, 25, 60, 99, 100]
+
+export default function ProgressLow() {
+  return (
+    <div data-testid="example-progress-low" style={{ display: 'grid', gap: 10, maxWidth: 260 }}>
+      {values.map((value) => (
+        <div key={value} style={{ display: 'grid', gap: 4 }}>
+          <span style={{ fontSize: 'var(--x-font-size-xs)', color: 'var(--x-muted-foreground)' }}>
+            {`${value}%`}
+          </span>
+          <Progress value={value} max={100} label={`${value}% complete`} />
+        </div>
+      ))}
+      <div style={{ display: 'grid', gap: 4 }}>
+        <span style={{ fontSize: 'var(--x-font-size-xs)', color: 'var(--x-muted-foreground)' }}>
+          3 / 12
+        </span>
+        <Progress value={3} max={12} label="3 of 12 steps" />
+      </div>
+      <div style={{ display: 'grid', gap: 4 }}>
+        <span style={{ fontSize: 'var(--x-font-size-xs)', color: 'var(--x-muted-foreground)' }}>
+          Indeterminate
+        </span>
+        <Progress label="Reconciling ledger" />
+      </div>
     </div>
   )
 }

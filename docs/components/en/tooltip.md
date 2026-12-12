@@ -30,6 +30,9 @@ examples:
   - id: alignment
     title: Alignment and offset
     description: Use align and alignmentOffset to adjust where the hint points.
+  - id: edge
+    title: Edge avoidance
+    description: Show a long hint at the leading and trailing edges and keep the arrow inside the trigger after shift or flip.
 propDefaults:
   side: top
   distance: "4"

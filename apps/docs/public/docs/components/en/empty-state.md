@@ -27,6 +27,12 @@ examples:
   - id: with-icon
     title: Icon and multiple actions
     description: Reinforce the empty state with an icon and offer clear filters and new order actions.
+  - id: search
+    title: No search results
+    description: Explain the empty result and offer a real clear-filters action.
+  - id: no-permission
+    title: No permission
+    description: Use permission copy without inventing an authorization action.
 propDefaults: {}
 a11y:
   keyboard:
@@ -234,6 +240,73 @@ export default function EmptyStateWithIcon() {
             New order
           </Button>
         </EmptyState.Actions>
+      </EmptyState.Root>
+    </div>
+  )
+}
+```
+
+### No search results
+
+Explain the empty result and offer a real clear-filters action.
+
+Published source: [`docs/examples/empty-state/search.tsx`](../examples/empty-state/search.tsx).
+
+```tsx
+import { Button, EmptyState } from '@xunserver/xui'
+
+function SearchIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+      <circle cx="10.5" cy="10.5" r="6.5" />
+      <path d="m15.4 15.4 4.1 4.1" strokeLinecap="round" />
+    </svg>
+  )
+}
+
+export default function EmptyStateSearch() {
+  return (
+    <div data-testid="example-empty-state-search">
+      <EmptyState.Root>
+        <SearchIcon />
+        <EmptyState.Title>No matching results</EmptyState.Title>
+        <EmptyState.Description>Try another keyword or clear the filter.</EmptyState.Description>
+        <EmptyState.Actions>
+          <Button size="sm">Clear filters</Button>
+        </EmptyState.Actions>
+      </EmptyState.Root>
+    </div>
+  )
+}
+```
+
+### No permission
+
+Use permission copy without inventing an authorization action.
+
+Published source: [`docs/examples/empty-state/no-permission.tsx`](../examples/empty-state/no-permission.tsx).
+
+```tsx
+import { EmptyState } from '@xunserver/xui'
+
+function LockIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+      <rect x="5" y="10" width="14" height="10" rx="2" />
+      <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+    </svg>
+  )
+}
+
+export default function EmptyStateNoPermission() {
+  return (
+    <div data-testid="example-empty-state-no-permission">
+      <EmptyState.Root>
+        <LockIcon />
+        <EmptyState.Title>You do not have access</EmptyState.Title>
+        <EmptyState.Description>
+          Ask a workspace owner for permission to view these records.
+        </EmptyState.Description>
       </EmptyState.Root>
     </div>
   )

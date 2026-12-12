@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceHash": "sha256:2daaf2d10ffdfff4d5cca7b61c4c5de5a40aa2f55d65cee26b158b35068b7552",
+  "sourceHash": "sha256:cc79cbc393f1d0a895dde40a50ef8a502c499109ef06b6e7ae19b8963e369344",
   "generatedBy": "scripts/docs/build.mjs",
   "releaseStage": "pre-1.0",
   "defaultLocale": "zh-CN",
@@ -7024,6 +7024,16 @@
           "path": "docs/components/examples/alert-dialog/destructive.tsx",
           "publishedPath": "docs/examples/alert-dialog/destructive.tsx",
           "source": "import { AlertDialog, Button } from '@xunserver/xui'\n\nexport default function AlertDialogDestructive() {\n  return (\n    <div data-testid=\"example-alert-dialog-destructive\">\n      <AlertDialog.Root>\n        <AlertDialog.Trigger>Close account</AlertDialog.Trigger>\n        <AlertDialog.Content>\n          <AlertDialog.Header>\n            <AlertDialog.Title>Close this account?</AlertDialog.Title>\n            <AlertDialog.Description>\n              Open orders are cancelled and remaining positions are liquidated.\n            </AlertDialog.Description>\n          </AlertDialog.Header>\n          <AlertDialog.Body>\n            The account keeps read-only access to statements for 30 days.\n          </AlertDialog.Body>\n          <AlertDialog.Footer>\n            <AlertDialog.Cancel>Keep account</AlertDialog.Cancel>\n            <AlertDialog.Action render={<Button variant=\"danger\">Close account</Button>} />\n          </AlertDialog.Footer>\n        </AlertDialog.Content>\n      </AlertDialog.Root>\n    </div>\n  )\n}\n"
+        },
+        {
+          "id": "long",
+          "title": "Long content and narrow screens",
+          "titleZh": "长标题与窄屏",
+          "description": "Keep a long title, six lines of body copy, and the danger confirmation reachable at 320px and 200% zoom.",
+          "descriptionZh": "长标题、六行说明与危险确认在 320px 和 200% 缩放下保持可达。",
+          "path": "docs/components/examples/alert-dialog/long.tsx",
+          "publishedPath": "docs/examples/alert-dialog/long.tsx",
+          "source": "import { AlertDialog, Button } from '@xunserver/xui'\n\nexport default function AlertDialogLong() {\n  return (\n    <div data-testid=\"example-alert-dialog-long\">\n      <AlertDialog.Root>\n        <AlertDialog.Trigger>Delete 3 records</AlertDialog.Trigger>\n        <AlertDialog.Content>\n          <AlertDialog.Header>\n            <AlertDialog.Title>\n              Delete these three records and their execution history?\n            </AlertDialog.Title>\n            <AlertDialog.Description>This cannot be undone.</AlertDialog.Description>\n          </AlertDialog.Header>\n          <AlertDialog.Body>\n            <p style={{ margin: 0 }}>\n              The records are removed from the local blotter. Open orders are cancelled, and the\n              linked audit entries remain read-only for thirty days. Downstream statements keep a\n              reference to the deleted identifiers so reconciliation can still explain the change.\n            </p>\n            <p style={{ margin: '8px 0 0' }}>\n              删除后无法恢复。关联的审计记录与对账单仍会保留只读引用，用于后续核对。\n            </p>\n          </AlertDialog.Body>\n          <AlertDialog.Footer>\n            <AlertDialog.Cancel>Cancel</AlertDialog.Cancel>\n            <AlertDialog.Action\n              render={\n                <Button variant=\"danger\">\n                  Delete records\n                </Button>\n              }\n            />\n          </AlertDialog.Footer>\n        </AlertDialog.Content>\n      </AlertDialog.Root>\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -7922,11 +7932,14 @@
         ".x-menu-label",
         ".x-menu-radio-item",
         ".x-menu-separator",
+        ".x-menu-shortcut",
         ".x-menu-sub-content",
         ".x-menu-sub-trigger",
         ".x-menu-trigger"
       ],
-      "dataAttributes": [],
+      "dataAttributes": [
+        "data-tone"
+      ],
       "cssVariables": [
         "--menu-bg",
         "--menu-border",
@@ -7977,6 +7990,16 @@
           "path": "docs/components/examples/context-menu/selection.tsx",
           "publishedPath": "docs/examples/context-menu/selection.tsx",
           "source": "import { ContextMenu } from '@xunserver/xui'\n\nexport default function ContextMenuSelection() {\n  return (\n    <div data-testid=\"example-context-menu-selection\">\n      <ContextMenu.Root>\n        <ContextMenu.Trigger tabIndex={0}>Right-click the order row</ContextMenu.Trigger>\n        <ContextMenu.Content>\n          <ContextMenu.Label>Columns</ContextMenu.Label>\n          <ContextMenu.CheckboxItem defaultChecked typeaheadText=\"Price\">\n            Price\n          </ContextMenu.CheckboxItem>\n          <ContextMenu.CheckboxItem typeaheadText=\"Volume\">Volume</ContextMenu.CheckboxItem>\n          <ContextMenu.Separator />\n          <ContextMenu.RadioGroup defaultValue=\"today\">\n            <ContextMenu.RadioItem value=\"today\" typeaheadText=\"Today\">\n              Today\n            </ContextMenu.RadioItem>\n            <ContextMenu.RadioItem value=\"week\" typeaheadText=\"This week\">\n              This week\n            </ContextMenu.RadioItem>\n          </ContextMenu.RadioGroup>\n        </ContextMenu.Content>\n      </ContextMenu.Root>\n    </div>\n  )\n}\n"
+        },
+        {
+          "id": "long-label",
+          "title": "Long labels and edges",
+          "titleZh": "长翻译与边缘",
+          "description": "Open long Chinese and English menus and submenus from leading and trailing triggers and keep them inside the viewport.",
+          "descriptionZh": "在靠左和靠右的触发区展示长中英文菜单与子菜单，验证视口避让。",
+          "path": "docs/components/examples/context-menu/long-label.tsx",
+          "publishedPath": "docs/examples/context-menu/long-label.tsx",
+          "source": "import { ContextMenu } from '@xunserver/xui'\n\nconst longEnglish =\n  'Volume — This is a deliberately long translated menu label with enough words to wrap at a mobile viewport edge.'\n\nexport default function ContextMenuLongLabel() {\n  return (\n    <div\n      data-testid=\"example-context-menu-long-label\"\n      style={{ display: 'flex', justifyContent: 'space-between', gap: 12 }}\n    >\n      <ContextMenu.Root>\n        <ContextMenu.Trigger tabIndex={0}>Right-click the leading edge</ContextMenu.Trigger>\n        <ContextMenu.Content>\n          <ContextMenu.Label>Volume</ContextMenu.Label>\n          <ContextMenu.Item typeaheadText={longEnglish}>{longEnglish}</ContextMenu.Item>\n          <ContextMenu.Item typeaheadText=\"常量成交量\">这是一个用于验证窄屏换行与视口避让的较长中文菜单项说明</ContextMenu.Item>\n          <ContextMenu.Separator />\n          <ContextMenu.Item typeaheadText=\"Copy\">Copy</ContextMenu.Item>\n        </ContextMenu.Content>\n      </ContextMenu.Root>\n      <ContextMenu.Root>\n        <ContextMenu.Trigger tabIndex={0}>Right-click the trailing edge</ContextMenu.Trigger>\n        <ContextMenu.Content>\n          <ContextMenu.Label>Volume</ContextMenu.Label>\n          <ContextMenu.Item typeaheadText={longEnglish}>{longEnglish}</ContextMenu.Item>\n          <ContextMenu.Sub>\n            <ContextMenu.SubTrigger typeaheadText=\"More\">More</ContextMenu.SubTrigger>\n            <ContextMenu.SubContent>\n              <ContextMenu.Item typeaheadText=\"Export\">\n                Export — a deliberately long submenu label that still stays inside the viewport.\n              </ContextMenu.Item>\n            </ContextMenu.SubContent>\n          </ContextMenu.Sub>\n          <ContextMenu.Item typeaheadText=\"Delete\" {...({ 'data-tone': 'danger' } as Record<string, unknown>)}>\n            Delete\n          </ContextMenu.Item>\n        </ContextMenu.Content>\n      </ContextMenu.Root>\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -8496,6 +8519,16 @@
           "path": "docs/components/examples/dialog/scroll.tsx",
           "publishedPath": "docs/examples/dialog/scroll.tsx",
           "source": "import { Dialog } from '@xunserver/xui'\n\nconst events = [\n  'Submitted · 09:31:02',\n  'Accepted · 09:31:02',\n  'Partially filled · 09:31:08',\n  'Filled · 09:31:14',\n  'Settled · 16:00:00',\n  'Booked to ledger · 16:00:04',\n  'Fee applied · 16:00:04',\n  'Statement generated · 16:00:09',\n]\n\nexport default function DialogScroll() {\n  return (\n    <div data-testid=\"example-dialog-scroll\">\n      <Dialog.Root>\n        <Dialog.Trigger>View order history</Dialog.Trigger>\n        <Dialog.Content>\n          <Dialog.Header>\n            <Dialog.Title>Order history</Dialog.Title>\n            <Dialog.Description>Every state change for order #4812.</Dialog.Description>\n          </Dialog.Header>\n          <Dialog.Body>\n            <ol style={{ display: 'grid', gap: 8, margin: 0, paddingInlineStart: 20 }}>\n              {events.map((event) => (\n                <li key={event}>{event}</li>\n              ))}\n            </ol>\n          </Dialog.Body>\n          <Dialog.Footer>\n            <Dialog.Close>Close</Dialog.Close>\n          </Dialog.Footer>\n        </Dialog.Content>\n      </Dialog.Root>\n    </div>\n  )\n}\n"
+        },
+        {
+          "id": "form",
+          "title": "Form and nested overlays",
+          "titleZh": "表单与嵌套浮层",
+          "description": "Compose Field, Select, Textarea, and Tooltip inside a dialog while focus stays inside the modal.",
+          "descriptionZh": "在对话框内组合 Field、Select、Textarea 与 Tooltip，焦点保持在模态内。",
+          "path": "docs/components/examples/dialog/form.tsx",
+          "publishedPath": "docs/examples/dialog/form.tsx",
+          "source": "import { Button, Dialog, Field, Input, Select, Textarea, Tooltip } from '@xunserver/xui'\nimport { IconButton } from '@xunserver/xui'\n\nexport default function DialogForm() {\n  return (\n    <div data-testid=\"example-dialog-form\">\n      <Dialog.Root>\n        <Dialog.Trigger>Edit strategy</Dialog.Trigger>\n        <Dialog.Content>\n          <Dialog.Header>\n            <Dialog.Title>Edit strategy name</Dialog.Title>\n            <Dialog.Description>Changes take effect after saving.</Dialog.Description>\n            <Dialog.Close aria-label=\"Close\">×</Dialog.Close>\n          </Dialog.Header>\n          <Dialog.Body>\n            <div style={{ display: 'grid', gap: 12 }}>\n              <Field.Root>\n                <Field.Label>Name</Field.Label>\n                <Input defaultValue=\"Momentum strategy A\" />\n              </Field.Root>\n              <Field.Root>\n                <Field.Label>Venue</Field.Label>\n                <Select.Root defaultValue=\"nasdaq\">\n                  <Select.Trigger aria-label=\"Venue\">\n                    <Select.Value placeholder=\"Venue\" />\n                  </Select.Trigger>\n                  <Select.Content>\n                    <Select.Item value=\"nasdaq\">NASDAQ</Select.Item>\n                    <Select.Item value=\"nyse\">NYSE</Select.Item>\n                    <Select.Item value=\"arca\">ARCA</Select.Item>\n                  </Select.Content>\n                </Select.Root>\n              </Field.Root>\n              <Field.Root>\n                <Field.Label>Notes</Field.Label>\n                <Textarea rows={3} placeholder=\"Add an execution note\" />\n              </Field.Root>\n              <Tooltip.Root>\n                <Tooltip.Trigger\n                  render={\n                    <IconButton label=\"Help\" variant=\"ghost\" size=\"sm\">\n                      ?\n                    </IconButton>\n                  }\n                />\n                <Tooltip.Content>Nested tooltips stay inside the modal layer.</Tooltip.Content>\n              </Tooltip.Root>\n            </div>\n          </Dialog.Body>\n          <Dialog.Footer>\n            <Dialog.Close>Cancel</Dialog.Close>\n            <Button variant=\"primary\">Save</Button>\n          </Dialog.Footer>\n        </Dialog.Content>\n      </Dialog.Root>\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -9058,6 +9091,16 @@
           "path": "docs/components/examples/drawer/left.tsx",
           "publishedPath": "docs/examples/drawer/left.tsx",
           "source": "import { Drawer } from '@xunserver/xui'\n\nexport default function DrawerLeft() {\n  return (\n    <div data-testid=\"example-drawer-left\">\n      <Drawer.Root>\n        <Drawer.Trigger>Open watchlist</Drawer.Trigger>\n        <Drawer.Content side=\"left\">\n          <Drawer.Header>\n            <Drawer.Title>Watchlist</Drawer.Title>\n            <Drawer.Description>Pinned symbols for this session.</Drawer.Description>\n          </Drawer.Header>\n          <Drawer.Body>\n            <ul style={{ display: 'grid', gap: 8, margin: 0, paddingInlineStart: 20 }}>\n              <li>AAPL · Apple</li>\n              <li>MSFT · Microsoft</li>\n              <li>NVDA · NVIDIA</li>\n            </ul>\n          </Drawer.Body>\n          <Drawer.Footer>\n            <Drawer.Close>Close</Drawer.Close>\n          </Drawer.Footer>\n        </Drawer.Content>\n      </Drawer.Root>\n    </div>\n  )\n}\n"
+        },
+        {
+          "id": "sides",
+          "title": "Four sides",
+          "titleZh": "四个方向",
+          "description": "Verify top, right, bottom, and left edges, including scrolling and the close action.",
+          "descriptionZh": "逐个验证 top、right、bottom、left 的贴边布局、滚动与关闭操作。",
+          "path": "docs/components/examples/drawer/sides.tsx",
+          "publishedPath": "docs/examples/drawer/sides.tsx",
+          "source": "import { Button, Drawer } from '@xunserver/xui'\n\nconst sides = ['top', 'right', 'bottom', 'left'] as const\n\nexport default function DrawerSides() {\n  return (\n    <div\n      data-testid=\"example-drawer-sides\"\n      style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}\n    >\n      {sides.map((side) => (\n        <Drawer.Root key={side}>\n          <Drawer.Trigger>{`Open ${side}`}</Drawer.Trigger>\n          <Drawer.Content side={side}>\n            <Drawer.Header>\n              <Drawer.Title>{`${side} drawer`}</Drawer.Title>\n              <Drawer.Description>Each edge keeps its own entry direction.</Drawer.Description>\n              <Drawer.Close aria-label=\"Close\">×</Drawer.Close>\n            </Drawer.Header>\n            <Drawer.Body>\n              <p style={{ margin: 0 }}>\n                The panel is attached to the {side} edge without an extra outer margin or a second\n                border. Header and footer actions stay reachable while the body scrolls.\n              </p>\n              {Array.from({ length: 12 }, (_, index) => (\n                <p key={index} style={{ margin: '8px 0 0' }}>\n                  {`Execution parameter ${index + 1}`}\n                </p>\n              ))}\n            </Drawer.Body>\n            <Drawer.Footer>\n              <Drawer.Close>Cancel</Drawer.Close>\n              <Button variant=\"primary\">Save</Button>\n            </Drawer.Footer>\n          </Drawer.Content>\n        </Drawer.Root>\n      ))}\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -10052,11 +10095,14 @@
         ".x-menu-label",
         ".x-menu-radio-item",
         ".x-menu-separator",
+        ".x-menu-shortcut",
         ".x-menu-sub-content",
         ".x-menu-sub-trigger",
         ".x-menu-trigger"
       ],
-      "dataAttributes": [],
+      "dataAttributes": [
+        "data-tone"
+      ],
       "cssVariables": [
         "--menu-bg",
         "--menu-border",
@@ -10112,6 +10158,16 @@
           "path": "docs/components/examples/dropdown-menu/placement.tsx",
           "publishedPath": "docs/examples/dropdown-menu/placement.tsx",
           "source": "import { DropdownMenu } from '@xunserver/xui'\n\nexport default function DropdownMenuPlacement() {\n  return (\n    <div data-testid=\"example-dropdown-menu-placement\">\n      <DropdownMenu.Root>\n        <DropdownMenu.Trigger>Row actions</DropdownMenu.Trigger>\n        <DropdownMenu.Content side=\"top\" align=\"end\">\n          <DropdownMenu.Label>Order #4812</DropdownMenu.Label>\n          <DropdownMenu.Item typeaheadText=\"Duplicate\">Duplicate</DropdownMenu.Item>\n          <DropdownMenu.Item typeaheadText=\"Move to top\">Move to top</DropdownMenu.Item>\n          <DropdownMenu.Separator />\n          <DropdownMenu.Item typeaheadText=\"Cancel order\" disabled>\n            Cancel order\n          </DropdownMenu.Item>\n        </DropdownMenu.Content>\n      </DropdownMenu.Root>\n    </div>\n  )\n}\n"
+        },
+        {
+          "id": "states",
+          "title": "Full menu state set",
+          "titleZh": "完整菜单状态",
+          "description": "Show groups, shortcuts, radios, checkboxes, submenus, disabled items, and a danger item.",
+          "descriptionZh": "展示分组、快捷键、单选、复选、子菜单、禁用与危险项。",
+          "path": "docs/components/examples/dropdown-menu/states.tsx",
+          "publishedPath": "docs/examples/dropdown-menu/states.tsx",
+          "source": "import { DropdownMenu } from '@xunserver/xui'\n\nexport default function DropdownMenuStates() {\n  return (\n    <div data-testid=\"example-dropdown-menu-states\">\n      <DropdownMenu.Root>\n        <DropdownMenu.Trigger>Actions</DropdownMenu.Trigger>\n        <DropdownMenu.Content style={{ minWidth: 232 }}>\n          <DropdownMenu.Label>Actions</DropdownMenu.Label>\n          <DropdownMenu.Item typeaheadText=\"Open details\">\n            Open details\n            <span className=\"x-menu-shortcut\">↵</span>\n          </DropdownMenu.Item>\n          <DropdownMenu.Item typeaheadText=\"Copy ID\">\n            Copy ID\n            <span className=\"x-menu-shortcut\">Ctrl C</span>\n          </DropdownMenu.Item>\n          <DropdownMenu.Item typeaheadText=\"Rename\">Rename</DropdownMenu.Item>\n          <DropdownMenu.Separator />\n          <DropdownMenu.Label>Display</DropdownMenu.Label>\n          <DropdownMenu.CheckboxItem defaultChecked typeaheadText=\"Show completed\">\n            Show completed\n          </DropdownMenu.CheckboxItem>\n          <DropdownMenu.RadioGroup defaultValue=\"default\">\n            <DropdownMenu.RadioItem value=\"compact\" typeaheadText=\"Compact\">\n              Compact\n            </DropdownMenu.RadioItem>\n            <DropdownMenu.RadioItem value=\"default\" typeaheadText=\"Default\">\n              Default\n            </DropdownMenu.RadioItem>\n            <DropdownMenu.RadioItem value=\"comfortable\" typeaheadText=\"Comfortable\">\n              Comfortable\n            </DropdownMenu.RadioItem>\n          </DropdownMenu.RadioGroup>\n          <DropdownMenu.Sub>\n            <DropdownMenu.SubTrigger typeaheadText=\"Sort by\">Sort by</DropdownMenu.SubTrigger>\n            <DropdownMenu.SubContent>\n              <DropdownMenu.RadioGroup defaultValue=\"created\">\n                <DropdownMenu.RadioItem value=\"created\" typeaheadText=\"Created\">\n                  Created\n                </DropdownMenu.RadioItem>\n                <DropdownMenu.RadioItem value=\"name\" typeaheadText=\"Name\">\n                  Name\n                </DropdownMenu.RadioItem>\n              </DropdownMenu.RadioGroup>\n            </DropdownMenu.SubContent>\n          </DropdownMenu.Sub>\n          <DropdownMenu.Separator />\n          <DropdownMenu.Item disabled typeaheadText=\"Export\">\n            Export (unavailable)\n          </DropdownMenu.Item>\n          <DropdownMenu.Item\n            typeaheadText=\"Delete record\"\n            {...({ 'data-tone': 'danger' } as Record<string, unknown>)}\n          >\n            Delete record\n          </DropdownMenu.Item>\n        </DropdownMenu.Content>\n      </DropdownMenu.Root>\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -10566,6 +10622,16 @@
           "path": "docs/components/examples/popover/placement.tsx",
           "publishedPath": "docs/examples/popover/placement.tsx",
           "source": "import { Popover } from '@xunserver/xui'\n\nexport default function PopoverPlacement() {\n  return (\n    <div data-testid=\"example-popover-placement\">\n      <Popover.Root>\n        <Popover.Trigger>Open order summary</Popover.Trigger>\n        <Popover.Content side=\"right\" align=\"start\" aria-label=\"Order summary\">\n          <p style={{ margin: 0 }}>Filled 40 of 100 shares at an average of 187.42.</p>\n          <p style={{ margin: '8px 0 0', color: 'var(--x-muted-foreground)' }}>\n            Remaining quantity stays working until 16:00.\n          </p>\n          <Popover.Close>Dismiss</Popover.Close>\n        </Popover.Content>\n      </Popover.Root>\n    </div>\n  )\n}\n"
+        },
+        {
+          "id": "filter",
+          "title": "Quick filter",
+          "titleZh": "快速筛选",
+          "description": "Compose checkbox rows and action buttons in a compact anchored panel for lightweight filtering.",
+          "descriptionZh": "在紧凑气泡中组合复选项与操作按钮，适合轻量筛选。",
+          "path": "docs/components/examples/popover/filter.tsx",
+          "publishedPath": "docs/examples/popover/filter.tsx",
+          "source": "import { Button, Checkbox, Popover } from '@xunserver/xui'\n\nexport default function PopoverFilter() {\n  return (\n    <div data-testid=\"example-popover-filter\">\n      <Popover.Root>\n        <Popover.Trigger>Filter</Popover.Trigger>\n        <Popover.Content aria-label=\"Filter conditions\" style={{ minWidth: 260 }}>\n          <h3 style={{ margin: 0, fontSize: 'var(--x-font-size-md)' }}>Filter conditions</h3>\n          <p style={{ margin: '4px 0 12px', color: 'var(--x-muted-foreground)', fontSize: 'var(--x-font-size-sm)' }}>\n            Show only matching records.\n          </p>\n          <div style={{ display: 'grid', gap: 8 }}>\n            <label style={{ display: 'flex', alignItems: 'center', gap: 8 }}>\n              <Checkbox defaultChecked />\n              <span>Open</span>\n            </label>\n            <label style={{ display: 'flex', alignItems: 'center', gap: 8 }}>\n              <Checkbox defaultChecked />\n              <span>Filled</span>\n            </label>\n            <label style={{ display: 'flex', alignItems: 'center', gap: 8 }}>\n              <Checkbox />\n              <span>Cancelled</span>\n            </label>\n          </div>\n          <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8, marginTop: 12 }}>\n            <Popover.Close>Reset</Popover.Close>\n            <Button size=\"sm\" variant=\"primary\">\n              Apply\n            </Button>\n          </div>\n        </Popover.Content>\n      </Popover.Root>\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -11023,6 +11089,16 @@
           "path": "docs/components/examples/tooltip/alignment.tsx",
           "publishedPath": "docs/examples/tooltip/alignment.tsx",
           "source": "import { Tooltip } from '@xunserver/xui'\n\nconst placements = [\n  { align: 'start', label: 'Start', alignmentOffset: 0 },\n  { align: 'center', label: 'Center', alignmentOffset: 0 },\n  { align: 'end', label: 'End', alignmentOffset: 0 },\n  { align: 'center', label: 'Offset', alignmentOffset: 24 },\n] as const\n\nexport default function TooltipAlignment() {\n  return (\n    <div\n      data-testid=\"example-tooltip-alignment\"\n      style={{\n        display: 'flex',\n        flexWrap: 'wrap',\n        justifyContent: 'space-between',\n        gap: 8,\n        paddingInline: 'var(--x-space-6)',\n      }}\n    >\n      {placements.map(({ align, label, alignmentOffset }) => (\n        <Tooltip.Root key={label}>\n          <Tooltip.Trigger>{label}</Tooltip.Trigger>\n          <Tooltip.Content side=\"top\" align={align} alignmentOffset={alignmentOffset}>\n            {`Aligned ${align}${alignmentOffset === 0 ? '' : ` with a ${alignmentOffset}px offset`}.`}\n          </Tooltip.Content>\n        </Tooltip.Root>\n      ))}\n    </div>\n  )\n}\n"
+        },
+        {
+          "id": "edge",
+          "title": "Edge avoidance",
+          "titleZh": "边缘避让",
+          "description": "Show a long hint at the leading and trailing edges and keep the arrow inside the trigger after shift or flip.",
+          "descriptionZh": "在左右边缘展示长提示，翻转或位移后箭头仍指向触发器。",
+          "path": "docs/components/examples/tooltip/edge.tsx",
+          "publishedPath": "docs/examples/tooltip/edge.tsx",
+          "source": "import { Tooltip } from '@xunserver/xui'\n\nconst longText =\n  'A long tooltip with enough words to shift toward the viewport center at the leading edge.'\n\nexport default function TooltipEdge() {\n  return (\n    <div\n      data-testid=\"example-tooltip-edge\"\n      style={{ display: 'flex', justifyContent: 'space-between', gap: 12 }}\n    >\n      <Tooltip.Root>\n        <Tooltip.Trigger>Leading edge</Tooltip.Trigger>\n        <Tooltip.Content side=\"top\">{longText}</Tooltip.Content>\n      </Tooltip.Root>\n      <Tooltip.Root>\n        <Tooltip.Trigger>Trailing edge</Tooltip.Trigger>\n        <Tooltip.Content side=\"top\">{longText}</Tooltip.Content>\n      </Tooltip.Root>\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -13111,6 +13187,16 @@
           "path": "docs/components/examples/alert/error.tsx",
           "publishedPath": "docs/examples/alert/error.tsx",
           "source": "import { Alert, Button } from '@xunserver/xui'\n\nexport default function AlertError() {\n  return (\n    <div data-testid=\"example-alert-error\">\n      <Alert.Root tone=\"danger\">\n        <Alert.Title>Order rejected</Alert.Title>\n        <Alert.Description>\n          Buying power is 1,240 short for this order. Reduce the quantity or add funds.\n        </Alert.Description>\n        <Alert.Action>\n          <Button size=\"sm\" variant=\"outline\">\n            Review limits\n          </Button>\n        </Alert.Action>\n      </Alert.Root>\n    </div>\n  )\n}\n"
+        },
+        {
+          "id": "long",
+          "title": "Long copy and narrow containers",
+          "titleZh": "长文与窄容器",
+          "description": "Let long descriptions wrap in a narrow container without actions covering the text.",
+          "descriptionZh": "五种语气的长说明在窄容器中自然换行，操作不覆盖文字。",
+          "path": "docs/components/examples/alert/long.tsx",
+          "publishedPath": "docs/examples/alert/long.tsx",
+          "source": "import { Alert, Button } from '@xunserver/xui'\n\nconst tones = [\n  ['neutral', 'Using the default profile', 'There are no custom overrides for this workspace.'],\n  ['info', 'Update available', 'Reload to use the new execution engine.'],\n  ['success', 'Settings saved', 'The new strategy settings are active.'],\n  ['warning', 'Connection expiring', 'This session ends in five minutes. Save your work or continue.'],\n  [\n    'danger',\n    'Sync failed',\n    'The market data service is unreachable. Check the network, confirm the venue is available, and retry the operation.',\n  ],\n] as const\n\nexport default function AlertLong() {\n  return (\n    <div data-testid=\"example-alert-long\" style={{ display: 'grid', gap: 8, maxWidth: 420 }}>\n      {tones.map(([tone, title, body]) => (\n        <Alert.Root key={tone} tone={tone}>\n          <Alert.Title>{title}</Alert.Title>\n          <Alert.Description>{body}</Alert.Description>\n          {tone === 'danger' ? (\n            <Alert.Action>\n              <Button size=\"sm\" variant=\"outline\">\n                Retry\n              </Button>\n            </Alert.Action>\n          ) : null}\n        </Alert.Root>\n      ))}\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -13347,6 +13433,26 @@
           "path": "docs/components/examples/empty-state/with-icon.tsx",
           "publishedPath": "docs/examples/empty-state/with-icon.tsx",
           "source": "import { Button, EmptyState } from '@xunserver/xui'\n\nfunction SearchIcon() {\n  return (\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"1.6\" aria-hidden=\"true\">\n      <circle cx=\"10.5\" cy=\"10.5\" r=\"6.5\" />\n      <path d=\"m15.4 15.4 4.1 4.1\" strokeLinecap=\"round\" />\n    </svg>\n  )\n}\n\nexport default function EmptyStateWithIcon() {\n  return (\n    <div data-testid=\"example-empty-state-with-icon\">\n      <EmptyState.Root>\n        <SearchIcon />\n        <EmptyState.Title>No matching orders</EmptyState.Title>\n        <EmptyState.Description>\n          No orders match the current symbol and status filters.\n        </EmptyState.Description>\n        <EmptyState.Actions>\n          <Button size=\"sm\">Clear filters</Button>\n          <Button size=\"sm\" variant=\"outline\">\n            New order\n          </Button>\n        </EmptyState.Actions>\n      </EmptyState.Root>\n    </div>\n  )\n}\n"
+        },
+        {
+          "id": "search",
+          "title": "No search results",
+          "titleZh": "搜索无结果",
+          "description": "Explain the empty result and offer a real clear-filters action.",
+          "descriptionZh": "说明没有匹配结果，并提供清除筛选的真实操作。",
+          "path": "docs/components/examples/empty-state/search.tsx",
+          "publishedPath": "docs/examples/empty-state/search.tsx",
+          "source": "import { Button, EmptyState } from '@xunserver/xui'\n\nfunction SearchIcon() {\n  return (\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"1.6\" aria-hidden=\"true\">\n      <circle cx=\"10.5\" cy=\"10.5\" r=\"6.5\" />\n      <path d=\"m15.4 15.4 4.1 4.1\" strokeLinecap=\"round\" />\n    </svg>\n  )\n}\n\nexport default function EmptyStateSearch() {\n  return (\n    <div data-testid=\"example-empty-state-search\">\n      <EmptyState.Root>\n        <SearchIcon />\n        <EmptyState.Title>No matching results</EmptyState.Title>\n        <EmptyState.Description>Try another keyword or clear the filter.</EmptyState.Description>\n        <EmptyState.Actions>\n          <Button size=\"sm\">Clear filters</Button>\n        </EmptyState.Actions>\n      </EmptyState.Root>\n    </div>\n  )\n}\n"
+        },
+        {
+          "id": "no-permission",
+          "title": "No permission",
+          "titleZh": "无权限",
+          "description": "Use permission copy without inventing an authorization action.",
+          "descriptionZh": "使用无权限文案，不虚构授权操作。",
+          "path": "docs/components/examples/empty-state/no-permission.tsx",
+          "publishedPath": "docs/examples/empty-state/no-permission.tsx",
+          "source": "import { EmptyState } from '@xunserver/xui'\n\nfunction LockIcon() {\n  return (\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"1.5\" aria-hidden=\"true\">\n      <rect x=\"5\" y=\"10\" width=\"14\" height=\"10\" rx=\"2\" />\n      <path d=\"M8 10V7a4 4 0 0 1 8 0v3\" />\n    </svg>\n  )\n}\n\nexport default function EmptyStateNoPermission() {\n  return (\n    <div data-testid=\"example-empty-state-no-permission\">\n      <EmptyState.Root>\n        <LockIcon />\n        <EmptyState.Title>You do not have access</EmptyState.Title>\n        <EmptyState.Description>\n          Ask a workspace owner for permission to view these records.\n        </EmptyState.Description>\n      </EmptyState.Root>\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -13531,6 +13637,16 @@
           "path": "docs/components/examples/progress/values.tsx",
           "publishedPath": "docs/examples/progress/values.tsx",
           "source": "import { Progress } from '@xunserver/xui'\n\nconst values = [0, 25, 60, 100]\n\nexport default function ProgressValues() {\n  return (\n    <div data-testid=\"example-progress-values\" style={{ display: 'grid', gap: 12 }}>\n      {values.map((value) => (\n        <div key={value} style={{ display: 'grid', gap: 4 }}>\n          <span style={{ fontSize: 'var(--x-font-size-sm)', color: 'var(--x-muted-foreground)' }}>\n            {value}% complete\n          </span>\n          <Progress value={value} max={100} label={`${value}% complete`} />\n        </div>\n      ))}\n      <Progress label=\"Reconciling ledger\" />\n    </div>\n  )\n}\n"
+        },
+        {
+          "id": "low",
+          "title": "Low percentages and fractions",
+          "titleZh": "低百分比与分数",
+          "description": "Show 0%, 1%, 5%, 99%, 100%, and 3 of 12 without padding low values.",
+          "descriptionZh": "展示 0%、1%、5%、99%、100% 与 3/12，避免低值伪装。",
+          "path": "docs/components/examples/progress/low.tsx",
+          "publishedPath": "docs/examples/progress/low.tsx",
+          "source": "import { Progress } from '@xunserver/xui'\n\nconst values = [0, 1, 5, 25, 60, 99, 100]\n\nexport default function ProgressLow() {\n  return (\n    <div data-testid=\"example-progress-low\" style={{ display: 'grid', gap: 10, maxWidth: 260 }}>\n      {values.map((value) => (\n        <div key={value} style={{ display: 'grid', gap: 4 }}>\n          <span style={{ fontSize: 'var(--x-font-size-xs)', color: 'var(--x-muted-foreground)' }}>\n            {`${value}%`}\n          </span>\n          <Progress value={value} max={100} label={`${value}% complete`} />\n        </div>\n      ))}\n      <div style={{ display: 'grid', gap: 4 }}>\n        <span style={{ fontSize: 'var(--x-font-size-xs)', color: 'var(--x-muted-foreground)' }}>\n          3 / 12\n        </span>\n        <Progress value={3} max={12} label=\"3 of 12 steps\" />\n      </div>\n      <div style={{ display: 'grid', gap: 4 }}>\n        <span style={{ fontSize: 'var(--x-font-size-xs)', color: 'var(--x-muted-foreground)' }}>\n          Indeterminate\n        </span>\n        <Progress label=\"Reconciling ledger\" />\n      </div>\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -13696,6 +13812,16 @@
           "path": "docs/components/examples/skeleton/card.tsx",
           "publishedPath": "docs/examples/skeleton/card.tsx",
           "source": "import { Skeleton } from '@xunserver/xui'\n\nexport default function SkeletonCard() {\n  return (\n    <div\n      data-testid=\"example-skeleton-card\"\n      aria-busy=\"true\"\n      aria-label=\"Loading position\"\n      style={{ display: 'flex', gap: 12, alignItems: 'flex-start' }}\n    >\n      <Skeleton shape=\"circle\" />\n      <div style={{ display: 'grid', gap: 6, flex: '1 1 auto' }}>\n        <Skeleton shape=\"text\" style={{ width: '48%' }} />\n        <Skeleton shape=\"text\" style={{ width: '72%' }} />\n        <Skeleton shape=\"rect\" style={{ height: '3rem' }} />\n      </div>\n    </div>\n  )\n}\n"
+        },
+        {
+          "id": "list",
+          "title": "List skeleton",
+          "titleZh": "列表占位",
+          "description": "Five rows of avatar, primary/secondary text, and a trailing value that match the real row height.",
+          "descriptionZh": "五行头像、主次文字与右侧数值占位，和真实行高一致。",
+          "path": "docs/components/examples/skeleton/list.tsx",
+          "publishedPath": "docs/examples/skeleton/list.tsx",
+          "source": "import { Skeleton } from '@xunserver/xui'\n\nexport default function SkeletonList() {\n  return (\n    <div\n      data-testid=\"example-skeleton-list\"\n      aria-busy=\"true\"\n      aria-label=\"Loading records\"\n      style={{ display: 'grid', gap: 10, maxWidth: 420 }}\n    >\n      {Array.from({ length: 5 }, (_, index) => (\n        <div\n          key={index}\n          style={{\n            display: 'grid',\n            gridTemplateColumns: '2.5rem minmax(0, 1fr) 3rem',\n            alignItems: 'center',\n            gap: 8,\n            minHeight: 40,\n          }}\n        >\n          <Skeleton shape=\"circle\" />\n          <div style={{ display: 'grid', gap: 4 }}>\n            <Skeleton shape=\"text\" style={{ width: `${58 + (index % 3) * 8}%` }} />\n            <Skeleton shape=\"text\" style={{ width: `${32 + (index % 2) * 6}%` }} />\n          </div>\n          <Skeleton shape=\"text\" style={{ width: '100%' }} />\n        </div>\n      ))}\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -13870,6 +13996,16 @@
           "path": "docs/components/examples/spinner/sizes.tsx",
           "publishedPath": "docs/examples/spinner/sizes.tsx",
           "source": "import { Spinner } from '@xunserver/xui'\n\nexport default function SpinnerSizes() {\n  return (\n    <div\n      data-testid=\"example-spinner-sizes\"\n      style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}\n    >\n      <Spinner size=\"sm\" label=\"Loading compact view\" />\n      <Spinner label=\"Loading positions\" />\n      <Spinner size=\"lg\" label=\"Loading blotter\" />\n      <span style={{ fontSize: 'var(--x-font-size-sm)', color: 'var(--x-muted-foreground)' }}>\n        Syncing positions…\n      </span>\n    </div>\n  )\n}\n"
+        },
+        {
+          "id": "scenes",
+          "title": "Loading scenes",
+          "titleZh": "加载场景",
+          "description": "Cover a standalone panel, inline text, and a loading button that keeps its size.",
+          "descriptionZh": "独立面板、行内文字和按钮加载三种场景，按钮尺寸保持稳定。",
+          "path": "docs/components/examples/spinner/scenes.tsx",
+          "publishedPath": "docs/examples/spinner/scenes.tsx",
+          "source": "import { Button, Spinner } from '@xunserver/xui'\n\nexport default function SpinnerScenes() {\n  return (\n    <div data-testid=\"example-spinner-scenes\" style={{ display: 'grid', gap: 16 }}>\n      <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>\n        <Spinner size=\"sm\" label=\"Loading records\" />\n        <span style={{ fontSize: 'var(--x-font-size-sm)' }}>Loading records…</span>\n      </div>\n      <div\n        style={{\n          display: 'flex',\n          alignItems: 'center',\n          justifyContent: 'center',\n          minHeight: 96,\n          border: '1px solid var(--x-divider, var(--x-border))',\n          borderRadius: 'var(--x-radius-control)',\n          backgroundColor: 'var(--x-surface-sunken)',\n        }}\n      >\n        <Spinner size=\"lg\" label=\"Loading position panel\" />\n      </div>\n      <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>\n        <Button loading>Saving</Button>\n        <Button variant=\"outline\">Cancel</Button>\n      </div>\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -14106,6 +14242,16 @@
           "path": "docs/components/examples/toast/tones.tsx",
           "publishedPath": "docs/examples/toast/tones.tsx",
           "source": "import { Button, useToast } from '@xunserver/xui'\n\nconst tones = [\n  { tone: 'info', label: 'Info' },\n  { tone: 'success', label: 'Success' },\n  { tone: 'warning', label: 'Warning' },\n  { tone: 'danger', label: 'Danger' },\n] as const\n\nfunction ToneButtons() {\n  const toast = useToast()\n  return (\n    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>\n      {tones.map(({ tone, label }) => (\n        <Button\n          key={tone}\n          size=\"sm\"\n          variant=\"outline\"\n          onClick={() =>\n            toast.show({\n              title: `${label} notification`,\n              description: `The ${tone} tone keeps its border and accent.`,\n              tone,\n            })\n          }\n        >\n          {label}\n        </Button>\n      ))}\n    </div>\n  )\n}\n\nexport default function ToastTones() {\n  return (\n    <div data-testid=\"example-toast-tones\">\n      <ToneButtons />\n    </div>\n  )\n}\n"
+        },
+        {
+          "id": "queue",
+          "title": "Queue and long text",
+          "titleZh": "队列与长文本",
+          "description": "Push three notifications with a limit of two to verify FIFO eviction and wrapping long text.",
+          "descriptionZh": "上限 2 条时连续推入三条，验证 FIFO 淘汰与长文本换行。",
+          "path": "docs/components/examples/toast/queue.tsx",
+          "publishedPath": "docs/examples/toast/queue.tsx",
+          "source": "import { Button, Toast, useToast } from '@xunserver/xui'\n\nfunction QueueButtons() {\n  const toast = useToast()\n  return (\n    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>\n      <Button\n        size=\"sm\"\n        onClick={() => {\n          toast.show({ title: 'Export started', description: 'First', tone: 'info', duration: 20000 })\n          toast.show({ title: 'Connection unstable', description: 'Second', tone: 'warning', duration: 20000 })\n          toast.show({ title: 'Sync failed', description: 'Third', tone: 'danger', duration: 20000 })\n        }}\n      >\n        Add three\n      </Button>\n      <Button\n        size=\"sm\"\n        variant=\"outline\"\n        onClick={() =>\n          toast.show({\n            title: 'Long notification',\n            description:\n              'This longer notification verifies that the close action never collides with wrapping text on a narrow viewport.',\n            tone: 'warning',\n            duration: 20000,\n          })\n        }\n      >\n        Long text\n      </Button>\n      <Button size=\"sm\" variant=\"ghost\" onClick={() => toast.show({ title: 'Saved', tone: 'success', duration: 800 })}>\n        Short duration\n      </Button>\n    </div>\n  )\n}\n\nexport default function ToastQueue() {\n  return (\n    <div data-testid=\"example-toast-queue\">\n      <Toast.Provider max={2} duration={5000}>\n        <QueueButtons />\n        <Toast.Viewport />\n      </Toast.Provider>\n    </div>\n  )\n}\n"
         }
       ],
       "related": [

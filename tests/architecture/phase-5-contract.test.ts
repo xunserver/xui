@@ -249,7 +249,7 @@ describe('Phase 5 public contract', () => {
       "--menu-item-highlight-bg: var(--x-muted)",
       "--alert-dialog-bg: var(--x-surface-raised)",
       "--alert-dialog-border: var(--x-border)",
-      "--drawer-bg: var(--x-surface)",
+      "--drawer-bg: var(--x-surface-raised)",
       "--drawer-border: var(--x-border)",
       "--tabs-list-bg: var(--x-surface-sunken)",
       "--tabs-trigger-fg: var(--x-muted-foreground)",

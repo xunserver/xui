@@ -31,6 +31,9 @@ examples:
   - id: placement
     title: 侧向定位
     description: 把气泡卡片放在触发器右侧，并在窄屏上自动避让。
+  - id: filter
+    title: 快速筛选
+    description: 在紧凑气泡中组合复选项与操作按钮，适合轻量筛选。
 propDefaults:
   side: bottom
   distance: "4"

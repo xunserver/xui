@@ -31,6 +31,9 @@ examples:
   - id: error
     title: 错误与操作
     description: 在危险提示中说明原因，并提供一个明确的下一步操作。
+  - id: long
+    title: 长文与窄容器
+    description: 五种语气的长说明在窄容器中自然换行，操作不覆盖文字。
 propDefaults:
   tone: neutral
 a11y:

@@ -19,6 +19,9 @@ examples:
   - id: values
     title: 进度值
     description: 并排展示 0%、25%、60% 和 100% 的填充状态。
+  - id: low
+    title: 低百分比与分数
+    description: 展示 0%、1%、5%、99%、100% 与 3/12，避免低值伪装。
 propDefaults:
   max: "100"
 a11y:

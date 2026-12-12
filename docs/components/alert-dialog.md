@@ -46,6 +46,9 @@ examples:
   - id: destructive
     title: 危险操作
     description: 用危险按钮呈现不可逆操作，并说明后果。
+  - id: long
+    title: 长标题与窄屏
+    description: 长标题、六行说明与危险确认在 320px 和 200% 缩放下保持可达。
 propDefaults: {}
 a11y:
   keyboard:

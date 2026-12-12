@@ -19,6 +19,9 @@ examples:
   - id: sizes
     title: 三种尺寸
     description: 并排展示 sm、md、lg 尺寸，并配合同一行加载文字。
+  - id: scenes
+    title: 加载场景
+    description: 独立面板、行内文字和按钮加载三种场景，按钮尺寸保持稳定。
 propDefaults:
   size: md
 a11y:
@@ -152,6 +155,44 @@ export default function SpinnerSizes() {
       <span style={{ fontSize: 'var(--x-font-size-sm)', color: 'var(--x-muted-foreground)' }}>
         Syncing positions…
       </span>
+    </div>
+  )
+}
+```
+
+### 加载场景
+
+独立面板、行内文字和按钮加载三种场景，按钮尺寸保持稳定。
+
+已发布源码：[`docs/examples/spinner/scenes.tsx`](../examples/spinner/scenes.tsx)。
+
+```tsx
+import { Button, Spinner } from '@xunserver/xui'
+
+export default function SpinnerScenes() {
+  return (
+    <div data-testid="example-spinner-scenes" style={{ display: 'grid', gap: 16 }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+        <Spinner size="sm" label="Loading records" />
+        <span style={{ fontSize: 'var(--x-font-size-sm)' }}>Loading records…</span>
+      </div>
+      <div
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          minHeight: 96,
+          border: '1px solid var(--x-divider, var(--x-border))',
+          borderRadius: 'var(--x-radius-control)',
+          backgroundColor: 'var(--x-surface-sunken)',
+        }}
+      >
+        <Spinner size="lg" label="Loading position panel" />
+      </div>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+        <Button loading>Saving</Button>
+        <Button variant="outline">Cancel</Button>
+      </div>
     </div>
   )
 }

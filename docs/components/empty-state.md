@@ -28,6 +28,12 @@ examples:
   - id: with-icon
     title: 图标与多个操作
     description: 用图标强化空状态，并提供清除筛选和新建两个操作。
+  - id: search
+    title: 搜索无结果
+    description: 说明没有匹配结果，并提供清除筛选的真实操作。
+  - id: no-permission
+    title: 无权限
+    description: 使用无权限文案，不虚构授权操作。
 propDefaults: {}
 a11y:
   keyboard:

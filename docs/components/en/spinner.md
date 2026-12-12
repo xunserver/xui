@@ -18,6 +18,9 @@ examples:
   - id: sizes
     title: Three sizes
     description: Compare the sm, md, and lg sizes next to an inline loading label.
+  - id: scenes
+    title: Loading scenes
+    description: Cover a standalone panel, inline text, and a loading button that keeps its size.
 propDefaults:
   size: md
 a11y:

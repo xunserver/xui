@@ -163,7 +163,7 @@ describe('Phase 7 public contract', () => {
       "[data-tone='danger']", "[data-shape='circle']", "[data-state='active']",
       '--alert-bg: var(--x-surface)', '--alert-border: var(--x-border)',
       '--toast-bg: var(--x-surface-raised)', '--toast-border: var(--x-border)',
-      '--progress-track: var(--x-surface-sunken)', '--progress-bar: var(--x-primary)',
+      '--progress-track: var(--x-muted)', '--progress-bar: var(--x-primary)',
       '--spinner-fg: var(--x-muted-foreground)', '--skeleton-bg: var(--x-muted)',
       '--empty-state-fg: var(--x-muted-foreground)',
       '--badge-bg: var(--x-muted)', '--badge-fg: var(--x-foreground)', '--badge-border: var(--x-border)',

@@ -22,6 +22,9 @@ examples:
   - id: tones
     title: 四种语气
     description: 用信息、成功、警告和危险语气区分通知的紧急程度。
+  - id: queue
+    title: 队列与长文本
+    description: 上限 2 条时连续推入三条，验证 FIFO 淘汰与长文本换行。
 propDefaults: {}
 a11y:
   keyboard:
@@ -222,6 +225,63 @@ export default function ToastTones() {
   return (
     <div data-testid="example-toast-tones">
       <ToneButtons />
+    </div>
+  )
+}
+```
+
+### 队列与长文本
+
+上限 2 条时连续推入三条，验证 FIFO 淘汰与长文本换行。
+
+已发布源码：[`docs/examples/toast/queue.tsx`](../examples/toast/queue.tsx)。
+
+```tsx
+import { Button, Toast, useToast } from '@xunserver/xui'
+
+function QueueButtons() {
+  const toast = useToast()
+  return (
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+      <Button
+        size="sm"
+        onClick={() => {
+          toast.show({ title: 'Export started', description: 'First', tone: 'info', duration: 20000 })
+          toast.show({ title: 'Connection unstable', description: 'Second', tone: 'warning', duration: 20000 })
+          toast.show({ title: 'Sync failed', description: 'Third', tone: 'danger', duration: 20000 })
+        }}
+      >
+        Add three
+      </Button>
+      <Button
+        size="sm"
+        variant="outline"
+        onClick={() =>
+          toast.show({
+            title: 'Long notification',
+            description:
+              'This longer notification verifies that the close action never collides with wrapping text on a narrow viewport.',
+            tone: 'warning',
+            duration: 20000,
+          })
+        }
+      >
+        Long text
+      </Button>
+      <Button size="sm" variant="ghost" onClick={() => toast.show({ title: 'Saved', tone: 'success', duration: 800 })}>
+        Short duration
+      </Button>
+    </div>
+  )
+}
+
+export default function ToastQueue() {
+  return (
+    <div data-testid="example-toast-queue">
+      <Toast.Provider max={2} duration={5000}>
+        <QueueButtons />
+        <Toast.Viewport />
+      </Toast.Provider>
     </div>
   )
 }

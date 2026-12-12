@@ -45,6 +45,9 @@ examples:
   - id: destructive
     title: Destructive action
     description: Present an irreversible action with a danger button and spell out the consequences.
+  - id: long
+    title: Long content and narrow screens
+    description: Keep a long title, six lines of body copy, and the danger confirmation reachable at 320px and 200% zoom.
 propDefaults: {}
 a11y:
   keyboard:

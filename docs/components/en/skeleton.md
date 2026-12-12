@@ -18,6 +18,9 @@ examples:
   - id: card
     title: Loading card
     description: Combine circle, text, and rect skeletons to stand in for a loading position.
+  - id: list
+    title: List skeleton
+    description: Five rows of avatar, primary/secondary text, and a trailing value that match the real row height.
 propDefaults:
   shape: text
 a11y:

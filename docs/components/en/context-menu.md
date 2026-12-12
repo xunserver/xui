@@ -54,6 +54,9 @@ examples:
   - id: selection
     title: Checkbox and radio items
     description: Show checked state for checkbox and radio items in one menu.
+  - id: long-label
+    title: Long labels and edges
+    description: Open long Chinese and English menus and submenus from leading and trailing triggers and keep them inside the viewport.
 propDefaults: {}
 a11y:
   keyboard:
@@ -75,10 +78,12 @@ theming:
     - .x-menu-label
     - .x-menu-radio-item
     - .x-menu-separator
+    - .x-menu-shortcut
     - .x-menu-sub-content
     - .x-menu-sub-trigger
     - .x-menu-trigger
-  dataAttributes: []
+  dataAttributes:
+    - data-tone
   cssVariables:
     - --menu-bg
     - --menu-border

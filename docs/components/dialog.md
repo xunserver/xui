@@ -46,6 +46,9 @@ examples:
   - id: scroll
     title: 长内容滚动
     description: 正文超出视口时只滚动 Body，标题和底部操作保持可见。
+  - id: form
+    title: 表单与嵌套浮层
+    description: 在对话框内组合 Field、Select、Textarea 与 Tooltip，焦点保持在模态内。
 propDefaults: {}
 a11y:
   keyboard:

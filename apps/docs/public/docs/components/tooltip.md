@@ -31,6 +31,9 @@ examples:
   - id: alignment
     title: 对齐与偏移
     description: 用 align 与 alignmentOffset 调整提示与锚点的对齐位置。
+  - id: edge
+    title: 边缘避让
+    description: 在左右边缘展示长提示，翻转或位移后箭头仍指向触发器。
 propDefaults:
   side: top
   distance: "4"
@@ -271,6 +274,37 @@ export default function TooltipAlignment() {
           </Tooltip.Content>
         </Tooltip.Root>
       ))}
+    </div>
+  )
+}
+```
+
+### 边缘避让
+
+在左右边缘展示长提示，翻转或位移后箭头仍指向触发器。
+
+已发布源码：[`docs/examples/tooltip/edge.tsx`](../examples/tooltip/edge.tsx)。
+
+```tsx
+import { Tooltip } from '@xunserver/xui'
+
+const longText =
+  'A long tooltip with enough words to shift toward the viewport center at the leading edge.'
+
+export default function TooltipEdge() {
+  return (
+    <div
+      data-testid="example-tooltip-edge"
+      style={{ display: 'flex', justifyContent: 'space-between', gap: 12 }}
+    >
+      <Tooltip.Root>
+        <Tooltip.Trigger>Leading edge</Tooltip.Trigger>
+        <Tooltip.Content side="top">{longText}</Tooltip.Content>
+      </Tooltip.Root>
+      <Tooltip.Root>
+        <Tooltip.Trigger>Trailing edge</Tooltip.Trigger>
+        <Tooltip.Content side="top">{longText}</Tooltip.Content>
+      </Tooltip.Root>
     </div>
   )
 }

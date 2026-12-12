@@ -19,6 +19,9 @@ examples:
   - id: card
     title: 加载卡片
     description: 组合圆形、文本和矩形骨架，模拟一条正在加载的头寸。
+  - id: list
+    title: 列表占位
+    description: 五行头像、主次文字与右侧数值占位，和真实行高一致。
 propDefaults:
   shape: text
 a11y:
@@ -151,6 +154,47 @@ export default function SkeletonCard() {
         <Skeleton shape="text" style={{ width: '72%' }} />
         <Skeleton shape="rect" style={{ height: '3rem' }} />
       </div>
+    </div>
+  )
+}
+```
+
+### 列表占位
+
+五行头像、主次文字与右侧数值占位，和真实行高一致。
+
+已发布源码：[`docs/examples/skeleton/list.tsx`](../examples/skeleton/list.tsx)。
+
+```tsx
+import { Skeleton } from '@xunserver/xui'
+
+export default function SkeletonList() {
+  return (
+    <div
+      data-testid="example-skeleton-list"
+      aria-busy="true"
+      aria-label="Loading records"
+      style={{ display: 'grid', gap: 10, maxWidth: 420 }}
+    >
+      {Array.from({ length: 5 }, (_, index) => (
+        <div
+          key={index}
+          style={{
+            display: 'grid',
+            gridTemplateColumns: '2.5rem minmax(0, 1fr) 3rem',
+            alignItems: 'center',
+            gap: 8,
+            minHeight: 40,
+          }}
+        >
+          <Skeleton shape="circle" />
+          <div style={{ display: 'grid', gap: 4 }}>
+            <Skeleton shape="text" style={{ width: `${58 + (index % 3) * 8}%` }} />
+            <Skeleton shape="text" style={{ width: `${32 + (index % 2) * 6}%` }} />
+          </div>
+          <Skeleton shape="text" style={{ width: '100%' }} />
+        </div>
+      ))}
     </div>
   )
 }

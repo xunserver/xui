@@ -55,6 +55,9 @@ examples:
   - id: placement
     title: 定位与对齐
     description: 用 side 与 align 把菜单放到触发器的上方并右对齐。
+  - id: states
+    title: 完整菜单状态
+    description: 展示分组、快捷键、单选、复选、子菜单、禁用与危险项。
 propDefaults:
   side: bottom
   distance: "4"
@@ -81,10 +84,12 @@ theming:
     - .x-menu-label
     - .x-menu-radio-item
     - .x-menu-separator
+    - .x-menu-shortcut
     - .x-menu-sub-content
     - .x-menu-sub-trigger
     - .x-menu-trigger
-  dataAttributes: []
+  dataAttributes:
+    - data-tone
   cssVariables:
     - --menu-bg
     - --menu-border

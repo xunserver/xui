@@ -18,6 +18,9 @@ examples:
   - id: card
     title: Loading card
     description: Combine circle, text, and rect skeletons to stand in for a loading position.
+  - id: list
+    title: List skeleton
+    description: Five rows of avatar, primary/secondary text, and a trailing value that match the real row height.
 propDefaults:
   shape: text
 a11y:
@@ -154,6 +157,47 @@ export default function SkeletonCard() {
         <Skeleton shape="text" style={{ width: '72%' }} />
         <Skeleton shape="rect" style={{ height: '3rem' }} />
       </div>
+    </div>
+  )
+}
+```
+
+### List skeleton
+
+Five rows of avatar, primary/secondary text, and a trailing value that match the real row height.
+
+Published source: [`docs/examples/skeleton/list.tsx`](../examples/skeleton/list.tsx).
+
+```tsx
+import { Skeleton } from '@xunserver/xui'
+
+export default function SkeletonList() {
+  return (
+    <div
+      data-testid="example-skeleton-list"
+      aria-busy="true"
+      aria-label="Loading records"
+      style={{ display: 'grid', gap: 10, maxWidth: 420 }}
+    >
+      {Array.from({ length: 5 }, (_, index) => (
+        <div
+          key={index}
+          style={{
+            display: 'grid',
+            gridTemplateColumns: '2.5rem minmax(0, 1fr) 3rem',
+            alignItems: 'center',
+            gap: 8,
+            minHeight: 40,
+          }}
+        >
+          <Skeleton shape="circle" />
+          <div style={{ display: 'grid', gap: 4 }}>
+            <Skeleton shape="text" style={{ width: `${58 + (index % 3) * 8}%` }} />
+            <Skeleton shape="text" style={{ width: `${32 + (index % 2) * 6}%` }} />
+          </div>
+          <Skeleton shape="text" style={{ width: '100%' }} />
+        </div>
+      ))}
     </div>
   )
 }

@@ -45,6 +45,9 @@ examples:
   - id: destructive
     title: Destructive action
     description: Present an irreversible action with a danger button and spell out the consequences.
+  - id: long
+    title: Long content and narrow screens
+    description: Keep a long title, six lines of body copy, and the danger confirmation reachable at 320px and 200% zoom.
 propDefaults: {}
 a11y:
   keyboard:
@@ -338,6 +341,54 @@ export default function AlertDialogDestructive() {
           <AlertDialog.Footer>
             <AlertDialog.Cancel>Keep account</AlertDialog.Cancel>
             <AlertDialog.Action render={<Button variant="danger">Close account</Button>} />
+          </AlertDialog.Footer>
+        </AlertDialog.Content>
+      </AlertDialog.Root>
+    </div>
+  )
+}
+```
+
+### Long content and narrow screens
+
+Keep a long title, six lines of body copy, and the danger confirmation reachable at 320px and 200% zoom.
+
+Published source: [`docs/examples/alert-dialog/long.tsx`](../examples/alert-dialog/long.tsx).
+
+```tsx
+import { AlertDialog, Button } from '@xunserver/xui'
+
+export default function AlertDialogLong() {
+  return (
+    <div data-testid="example-alert-dialog-long">
+      <AlertDialog.Root>
+        <AlertDialog.Trigger>Delete 3 records</AlertDialog.Trigger>
+        <AlertDialog.Content>
+          <AlertDialog.Header>
+            <AlertDialog.Title>
+              Delete these three records and their execution history?
+            </AlertDialog.Title>
+            <AlertDialog.Description>This cannot be undone.</AlertDialog.Description>
+          </AlertDialog.Header>
+          <AlertDialog.Body>
+            <p style={{ margin: 0 }}>
+              The records are removed from the local blotter. Open orders are cancelled, and the
+              linked audit entries remain read-only for thirty days. Downstream statements keep a
+              reference to the deleted identifiers so reconciliation can still explain the change.
+            </p>
+            <p style={{ margin: '8px 0 0' }}>
+              删除后无法恢复。关联的审计记录与对账单仍会保留只读引用，用于后续核对。
+            </p>
+          </AlertDialog.Body>
+          <AlertDialog.Footer>
+            <AlertDialog.Cancel>Cancel</AlertDialog.Cancel>
+            <AlertDialog.Action
+              render={
+                <Button variant="danger">
+                  Delete records
+                </Button>
+              }
+            />
           </AlertDialog.Footer>
         </AlertDialog.Content>
       </AlertDialog.Root>

@@ -479,5 +479,5 @@ export const ContextMenuOverlayItemIndicator = forwardRef<
   HTMLSpanElement,
   ComponentPropsWithoutRef<'span'>
 >(function ContextMenuOverlayItemIndicator(props, ref) {
-  return <EngineContextMenu.ItemIndicator {...props} ref={ref} />
+  return <EngineContextMenu.ItemIndicator forceMount {...props} ref={ref} />
 })

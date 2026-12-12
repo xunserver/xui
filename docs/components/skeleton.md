@@ -19,6 +19,9 @@ examples:
   - id: card
     title: 加载卡片
     description: 组合圆形、文本和矩形骨架，模拟一条正在加载的头寸。
+  - id: list
+    title: 列表占位
+    description: 五行头像、主次文字与右侧数值占位，和真实行高一致。
 propDefaults:
   shape: text
 a11y:

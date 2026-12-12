@@ -54,6 +54,9 @@ examples:
   - id: placement
     title: Placement and alignment
     description: Place the menu above the trigger and align it to the end with side and align.
+  - id: states
+    title: Full menu state set
+    description: Show groups, shortcuts, radios, checkboxes, submenus, disabled items, and a danger item.
 propDefaults:
   side: bottom
   distance: "4"
@@ -80,10 +83,12 @@ theming:
     - .x-menu-label
     - .x-menu-radio-item
     - .x-menu-separator
+    - .x-menu-shortcut
     - .x-menu-sub-content
     - .x-menu-sub-trigger
     - .x-menu-trigger
-  dataAttributes: []
+  dataAttributes:
+    - data-tone
   cssVariables:
     - --menu-bg
     - --menu-border
@@ -331,13 +336,14 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 - `.x-menu-label`
 - `.x-menu-radio-item`
 - `.x-menu-separator`
+- `.x-menu-shortcut`
 - `.x-menu-sub-content`
 - `.x-menu-sub-trigger`
 - `.x-menu-trigger`
 
 **Data attributes**
 
-_None._
+- `data-tone`
 
 **CSS variables**
 
@@ -407,6 +413,77 @@ export default function DropdownMenuPlacement() {
           <DropdownMenu.Separator />
           <DropdownMenu.Item typeaheadText="Cancel order" disabled>
             Cancel order
+          </DropdownMenu.Item>
+        </DropdownMenu.Content>
+      </DropdownMenu.Root>
+    </div>
+  )
+}
+```
+
+### Full menu state set
+
+Show groups, shortcuts, radios, checkboxes, submenus, disabled items, and a danger item.
+
+Published source: [`docs/examples/dropdown-menu/states.tsx`](../examples/dropdown-menu/states.tsx).
+
+```tsx
+import { DropdownMenu } from '@xunserver/xui'
+
+export default function DropdownMenuStates() {
+  return (
+    <div data-testid="example-dropdown-menu-states">
+      <DropdownMenu.Root>
+        <DropdownMenu.Trigger>Actions</DropdownMenu.Trigger>
+        <DropdownMenu.Content style={{ minWidth: 232 }}>
+          <DropdownMenu.Label>Actions</DropdownMenu.Label>
+          <DropdownMenu.Item typeaheadText="Open details">
+            Open details
+            <span className="x-menu-shortcut">↵</span>
+          </DropdownMenu.Item>
+          <DropdownMenu.Item typeaheadText="Copy ID">
+            Copy ID
+            <span className="x-menu-shortcut">Ctrl C</span>
+          </DropdownMenu.Item>
+          <DropdownMenu.Item typeaheadText="Rename">Rename</DropdownMenu.Item>
+          <DropdownMenu.Separator />
+          <DropdownMenu.Label>Display</DropdownMenu.Label>
+          <DropdownMenu.CheckboxItem defaultChecked typeaheadText="Show completed">
+            Show completed
+          </DropdownMenu.CheckboxItem>
+          <DropdownMenu.RadioGroup defaultValue="default">
+            <DropdownMenu.RadioItem value="compact" typeaheadText="Compact">
+              Compact
+            </DropdownMenu.RadioItem>
+            <DropdownMenu.RadioItem value="default" typeaheadText="Default">
+              Default
+            </DropdownMenu.RadioItem>
+            <DropdownMenu.RadioItem value="comfortable" typeaheadText="Comfortable">
+              Comfortable
+            </DropdownMenu.RadioItem>
+          </DropdownMenu.RadioGroup>
+          <DropdownMenu.Sub>
+            <DropdownMenu.SubTrigger typeaheadText="Sort by">Sort by</DropdownMenu.SubTrigger>
+            <DropdownMenu.SubContent>
+              <DropdownMenu.RadioGroup defaultValue="created">
+                <DropdownMenu.RadioItem value="created" typeaheadText="Created">
+                  Created
+                </DropdownMenu.RadioItem>
+                <DropdownMenu.RadioItem value="name" typeaheadText="Name">
+                  Name
+                </DropdownMenu.RadioItem>
+              </DropdownMenu.RadioGroup>
+            </DropdownMenu.SubContent>
+          </DropdownMenu.Sub>
+          <DropdownMenu.Separator />
+          <DropdownMenu.Item disabled typeaheadText="Export">
+            Export (unavailable)
+          </DropdownMenu.Item>
+          <DropdownMenu.Item
+            typeaheadText="Delete record"
+            {...({ 'data-tone': 'danger' } as Record<string, unknown>)}
+          >
+            Delete record
           </DropdownMenu.Item>
         </DropdownMenu.Content>
       </DropdownMenu.Root>

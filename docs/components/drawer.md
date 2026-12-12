@@ -46,6 +46,9 @@ examples:
   - id: left
     title: 左侧抽屉
     description: 使用 side 从容器的另一侧打开抽屉，并保留贴边布局。
+  - id: sides
+    title: 四个方向
+    description: 逐个验证 top、right、bottom、left 的贴边布局、滚动与关闭操作。
 propDefaults: {}
 a11y:
   keyboard:
