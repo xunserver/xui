@@ -206,7 +206,7 @@
         160,
         115
       ],
-      "ratio": 0.1808695652173913,
+      "ratio": 0.18119565217391304,
       "bbox": [
         0,
         14,
@@ -224,7 +224,7 @@
         160,
         115
       ],
-      "ratio": 0.1808695652173913,
+      "ratio": 0.18119565217391304,
       "bbox": [
         0,
         14,
@@ -242,7 +242,7 @@
         160,
         115
       ],
-      "ratio": 0.18081521739130435,
+      "ratio": 0.18114130434782608,
       "bbox": [
         0,
         14,
@@ -260,7 +260,7 @@
         160,
         115
       ],
-      "ratio": 0.18081521739130435,
+      "ratio": 0.18114130434782608,
       "bbox": [
         0,
         14,
@@ -278,7 +278,7 @@
         160,
         115
       ],
-      "ratio": 0.18065217391304347,
+      "ratio": 0.18097826086956523,
       "bbox": [
         0,
         14,
@@ -296,7 +296,7 @@
         160,
         115
       ],
-      "ratio": 0.18081521739130435,
+      "ratio": 0.18114130434782608,
       "bbox": [
         0,
         14,
@@ -312,14 +312,14 @@
       ],
       "new": [
         1280,
-        8812
+        9140
       ],
-      "ratio": 0.3370591948479346,
+      "ratio": 0.3595460373358862,
       "bbox": [
         0,
         5171,
         1280,
-        3641
+        3969
       ]
     },
     {
@@ -330,14 +330,14 @@
       ],
       "new": [
         1280,
-        8190
+        8509
       ],
-      "ratio": 0.34663318452380953,
+      "ratio": 0.3700408207486191,
       "bbox": [
         0,
         4733,
         1280,
-        3457
+        3776
       ]
     },
     {
@@ -348,14 +348,14 @@
       ],
       "new": [
         1280,
-        8480
+        8804
       ],
-      "ratio": 0.34022884728773584,
+      "ratio": 0.36330094985233985,
       "bbox": [
         0,
         4951,
         1280,
-        3529
+        3853
       ]
     },
     {
@@ -366,14 +366,14 @@
       ],
       "new": [
         1280,
-        8812
+        9140
       ],
-      "ratio": 0.3246245354346346,
+      "ratio": 0.3485669105579869,
       "bbox": [
         0,
         5171,
         1280,
-        3641
+        3969
       ]
     },
     {
@@ -384,14 +384,14 @@
       ],
       "new": [
         1280,
-        8190
+        8509
       ],
-      "ratio": 0.32608468788156286,
+      "ratio": 0.35097185700434835,
       "bbox": [
         0,
         4733,
         1280,
-        3457
+        3776
       ]
     },
     {
@@ -402,14 +402,14 @@
       ],
       "new": [
         1280,
-        8480
+        8804
       ],
-      "ratio": 0.3234598872346698,
+      "ratio": 0.3481704871365289,
       "bbox": [
         0,
         4951,
         1280,
-        3529
+        3853
       ]
     },
     {
@@ -420,14 +420,14 @@
       ],
       "new": [
         1280,
-        8618
+        8927
       ],
-      "ratio": 0.34082797270248316,
+      "ratio": 0.3640013267335051,
       "bbox": [
         0,
         5134,
         1280,
-        3484
+        3793
       ]
     },
     {
@@ -438,14 +438,14 @@
       ],
       "new": [
         1280,
-        7979
+        8281
       ],
-      "ratio": 0.3403553468479759,
+      "ratio": 0.3654515985388238,
       "bbox": [
         0,
         4672,
         1280,
-        3307
+        3609
       ]
     },
     {
@@ -456,14 +456,14 @@
       ],
       "new": [
         1280,
-        8278
+        8583
       ],
-      "ratio": 0.34024352953611986,
+      "ratio": 0.36344481824536873,
       "bbox": [
         0,
         4902,
         1280,
-        3376
+        3681
       ]
     },
     {
@@ -474,14 +474,14 @@
       ],
       "new": [
         1280,
-        8618
+        8927
       ],
-      "ratio": 0.3153951032722209,
+      "ratio": 0.3392727119973115,
       "bbox": [
         0,
         5134,
         1280,
-        3484
+        3793
       ]
     },
     {
@@ -492,14 +492,14 @@
       ],
       "new": [
         1280,
-        7979
+        8281
       ],
-      "ratio": 0.31845410609098884,
+      "ratio": 0.3436286755826591,
       "bbox": [
         0,
         4672,
         1280,
-        3307
+        3609
       ]
     },
     {
@@ -510,14 +510,14 @@
       ],
       "new": [
         1280,
-        8278
+        8583
       ],
-      "ratio": 0.3148409187001691,
+      "ratio": 0.33938135340207387,
       "bbox": [
         0,
         4902,
         1280,
-        3376
+        3681
       ]
     },
     {
@@ -794,7 +794,7 @@
         160,
         235
       ],
-      "ratio": 0.1711436170212766,
+      "ratio": 0.1711968085106383,
       "bbox": [
         0,
         38,
@@ -812,7 +812,7 @@
         160,
         235
       ],
-      "ratio": 0.1711436170212766,
+      "ratio": 0.1711968085106383,
       "bbox": [
         0,
         38,
@@ -830,7 +830,7 @@
         160,
         235
       ],
-      "ratio": 0.17013297872340424,
+      "ratio": 0.17018617021276597,
       "bbox": [
         0,
         38,
@@ -848,7 +848,7 @@
         160,
         235
       ],
-      "ratio": 0.17013297872340424,
+      "ratio": 0.17018617021276597,
       "bbox": [
         0,
         38,
@@ -866,7 +866,7 @@
         160,
         235
       ],
-      "ratio": 0.17111702127659575,
+      "ratio": 0.17117021276595745,
       "bbox": [
         0,
         38,
@@ -884,7 +884,7 @@
         160,
         235
       ],
-      "ratio": 0.1700531914893617,
+      "ratio": 0.1701063829787234,
       "bbox": [
         0,
         38,
@@ -1234,6 +1234,88 @@
     "p2-alert-dialog-open__en__trading-light__default__1440x900__open.png",
     "p2-alert-dialog-open__zh__trading-dark__default__1440x900__open.png",
     "p2-alert-dialog-open__zh__trading-light__default__1440x900__open.png",
+    "p2-context-submenu__zh__trading-dark__default__320x844__open.png",
+    "p2-context-submenu__zh__trading-dark__default__390x844__open.png",
+    "p2-context-submenu__zh__trading-light__default__320x844__open.png",
+    "p2-context-submenu__zh__trading-light__default__390x844__open.png",
+    "p2-density-alert-dialog-example__zh__trading-dark__comfortable__1440x900__state.png",
+    "p2-density-alert-dialog-example__zh__trading-dark__compact__1440x900__state.png",
+    "p2-density-alert-dialog-example__zh__trading-dark__default__1440x900__state.png",
+    "p2-density-alert-dialog-example__zh__trading-light__comfortable__1440x900__state.png",
+    "p2-density-alert-dialog-example__zh__trading-light__compact__1440x900__state.png",
+    "p2-density-alert-dialog-example__zh__trading-light__default__1440x900__state.png",
+    "p2-density-alert-example__zh__trading-dark__comfortable__1440x900__state.png",
+    "p2-density-alert-example__zh__trading-dark__compact__1440x900__state.png",
+    "p2-density-alert-example__zh__trading-dark__default__1440x900__state.png",
+    "p2-density-alert-example__zh__trading-light__comfortable__1440x900__state.png",
+    "p2-density-alert-example__zh__trading-light__compact__1440x900__state.png",
+    "p2-density-alert-example__zh__trading-light__default__1440x900__state.png",
+    "p2-density-context-menu-example__zh__trading-dark__comfortable__1440x900__state.png",
+    "p2-density-context-menu-example__zh__trading-dark__compact__1440x900__state.png",
+    "p2-density-context-menu-example__zh__trading-dark__default__1440x900__state.png",
+    "p2-density-context-menu-example__zh__trading-light__comfortable__1440x900__state.png",
+    "p2-density-context-menu-example__zh__trading-light__compact__1440x900__state.png",
+    "p2-density-context-menu-example__zh__trading-light__default__1440x900__state.png",
+    "p2-density-dialog-example__zh__trading-dark__comfortable__1440x900__state.png",
+    "p2-density-dialog-example__zh__trading-dark__compact__1440x900__state.png",
+    "p2-density-dialog-example__zh__trading-dark__default__1440x900__state.png",
+    "p2-density-dialog-example__zh__trading-light__comfortable__1440x900__state.png",
+    "p2-density-dialog-example__zh__trading-light__compact__1440x900__state.png",
+    "p2-density-dialog-example__zh__trading-light__default__1440x900__state.png",
+    "p2-density-drawer-example__zh__trading-dark__comfortable__1440x900__state.png",
+    "p2-density-drawer-example__zh__trading-dark__compact__1440x900__state.png",
+    "p2-density-drawer-example__zh__trading-dark__default__1440x900__state.png",
+    "p2-density-drawer-example__zh__trading-light__comfortable__1440x900__state.png",
+    "p2-density-drawer-example__zh__trading-light__compact__1440x900__state.png",
+    "p2-density-drawer-example__zh__trading-light__default__1440x900__state.png",
+    "p2-density-dropdown-menu-example__zh__trading-dark__comfortable__1440x900__state.png",
+    "p2-density-dropdown-menu-example__zh__trading-dark__compact__1440x900__state.png",
+    "p2-density-dropdown-menu-example__zh__trading-dark__default__1440x900__state.png",
+    "p2-density-dropdown-menu-example__zh__trading-light__comfortable__1440x900__state.png",
+    "p2-density-dropdown-menu-example__zh__trading-light__compact__1440x900__state.png",
+    "p2-density-dropdown-menu-example__zh__trading-light__default__1440x900__state.png",
+    "p2-density-empty-state-example__zh__trading-dark__comfortable__1440x900__state.png",
+    "p2-density-empty-state-example__zh__trading-dark__compact__1440x900__state.png",
+    "p2-density-empty-state-example__zh__trading-dark__default__1440x900__state.png",
+    "p2-density-empty-state-example__zh__trading-light__comfortable__1440x900__state.png",
+    "p2-density-empty-state-example__zh__trading-light__compact__1440x900__state.png",
+    "p2-density-empty-state-example__zh__trading-light__default__1440x900__state.png",
+    "p2-density-popover-example__zh__trading-dark__comfortable__1440x900__state.png",
+    "p2-density-popover-example__zh__trading-dark__compact__1440x900__state.png",
+    "p2-density-popover-example__zh__trading-dark__default__1440x900__state.png",
+    "p2-density-popover-example__zh__trading-light__comfortable__1440x900__state.png",
+    "p2-density-popover-example__zh__trading-light__compact__1440x900__state.png",
+    "p2-density-popover-example__zh__trading-light__default__1440x900__state.png",
+    "p2-density-progress-example__zh__trading-dark__comfortable__1440x900__state.png",
+    "p2-density-progress-example__zh__trading-dark__compact__1440x900__state.png",
+    "p2-density-progress-example__zh__trading-dark__default__1440x900__state.png",
+    "p2-density-progress-example__zh__trading-light__comfortable__1440x900__state.png",
+    "p2-density-progress-example__zh__trading-light__compact__1440x900__state.png",
+    "p2-density-progress-example__zh__trading-light__default__1440x900__state.png",
+    "p2-density-skeleton-example__zh__trading-dark__comfortable__1440x900__state.png",
+    "p2-density-skeleton-example__zh__trading-dark__compact__1440x900__state.png",
+    "p2-density-skeleton-example__zh__trading-dark__default__1440x900__state.png",
+    "p2-density-skeleton-example__zh__trading-light__comfortable__1440x900__state.png",
+    "p2-density-skeleton-example__zh__trading-light__compact__1440x900__state.png",
+    "p2-density-skeleton-example__zh__trading-light__default__1440x900__state.png",
+    "p2-density-spinner-example__zh__trading-dark__comfortable__1440x900__state.png",
+    "p2-density-spinner-example__zh__trading-dark__compact__1440x900__state.png",
+    "p2-density-spinner-example__zh__trading-dark__default__1440x900__state.png",
+    "p2-density-spinner-example__zh__trading-light__comfortable__1440x900__state.png",
+    "p2-density-spinner-example__zh__trading-light__compact__1440x900__state.png",
+    "p2-density-spinner-example__zh__trading-light__default__1440x900__state.png",
+    "p2-density-toast-example__zh__trading-dark__comfortable__1440x900__state.png",
+    "p2-density-toast-example__zh__trading-dark__compact__1440x900__state.png",
+    "p2-density-toast-example__zh__trading-dark__default__1440x900__state.png",
+    "p2-density-toast-example__zh__trading-light__comfortable__1440x900__state.png",
+    "p2-density-toast-example__zh__trading-light__compact__1440x900__state.png",
+    "p2-density-toast-example__zh__trading-light__default__1440x900__state.png",
+    "p2-density-tooltip-example__zh__trading-dark__comfortable__1440x900__state.png",
+    "p2-density-tooltip-example__zh__trading-dark__compact__1440x900__state.png",
+    "p2-density-tooltip-example__zh__trading-dark__default__1440x900__state.png",
+    "p2-density-tooltip-example__zh__trading-light__comfortable__1440x900__state.png",
+    "p2-density-tooltip-example__zh__trading-light__compact__1440x900__state.png",
+    "p2-density-tooltip-example__zh__trading-light__default__1440x900__state.png",
     "p2-dialog-open__en__trading-dark__default__1440x900__open.png",
     "p2-dialog-open__en__trading-light__default__1440x900__open.png",
     "p2-dialog-open__zh__trading-dark__default__1440x900__open.png",
@@ -1242,10 +1324,64 @@
     "p2-drawer-open__en__trading-light__default__1440x900__open.png",
     "p2-drawer-open__zh__trading-dark__default__1440x900__open.png",
     "p2-drawer-open__zh__trading-light__default__1440x900__open.png",
+    "p2-integrated-workspace__zh__trading-dark__default__1280x800__section.png",
+    "p2-integrated-workspace__zh__trading-light__default__1280x800__section.png",
     "p2-menu-open__en__trading-dark__default__1440x900__open.png",
     "p2-menu-open__en__trading-light__default__1440x900__open.png",
     "p2-menu-open__zh__trading-dark__default__1440x900__open.png",
     "p2-menu-open__zh__trading-light__default__1440x900__open.png",
+    "p2-narrow-alert-dialog-example__zh__trading-dark__default__320x844__state.png",
+    "p2-narrow-alert-dialog-example__zh__trading-dark__default__390x844__state.png",
+    "p2-narrow-alert-dialog-example__zh__trading-light__default__320x844__state.png",
+    "p2-narrow-alert-dialog-example__zh__trading-light__default__390x844__state.png",
+    "p2-narrow-alert-example__zh__trading-dark__default__320x844__state.png",
+    "p2-narrow-alert-example__zh__trading-dark__default__390x844__state.png",
+    "p2-narrow-alert-example__zh__trading-light__default__320x844__state.png",
+    "p2-narrow-alert-example__zh__trading-light__default__390x844__state.png",
+    "p2-narrow-context-menu-example__zh__trading-dark__default__320x844__state.png",
+    "p2-narrow-context-menu-example__zh__trading-dark__default__390x844__state.png",
+    "p2-narrow-context-menu-example__zh__trading-light__default__320x844__state.png",
+    "p2-narrow-context-menu-example__zh__trading-light__default__390x844__state.png",
+    "p2-narrow-dialog-example__zh__trading-dark__default__320x844__state.png",
+    "p2-narrow-dialog-example__zh__trading-dark__default__390x844__state.png",
+    "p2-narrow-dialog-example__zh__trading-light__default__320x844__state.png",
+    "p2-narrow-dialog-example__zh__trading-light__default__390x844__state.png",
+    "p2-narrow-drawer-example__zh__trading-dark__default__320x844__state.png",
+    "p2-narrow-drawer-example__zh__trading-dark__default__390x844__state.png",
+    "p2-narrow-drawer-example__zh__trading-light__default__320x844__state.png",
+    "p2-narrow-drawer-example__zh__trading-light__default__390x844__state.png",
+    "p2-narrow-dropdown-menu-example__zh__trading-dark__default__320x844__state.png",
+    "p2-narrow-dropdown-menu-example__zh__trading-dark__default__390x844__state.png",
+    "p2-narrow-dropdown-menu-example__zh__trading-light__default__320x844__state.png",
+    "p2-narrow-dropdown-menu-example__zh__trading-light__default__390x844__state.png",
+    "p2-narrow-empty-state-example__zh__trading-dark__default__320x844__state.png",
+    "p2-narrow-empty-state-example__zh__trading-dark__default__390x844__state.png",
+    "p2-narrow-empty-state-example__zh__trading-light__default__320x844__state.png",
+    "p2-narrow-empty-state-example__zh__trading-light__default__390x844__state.png",
+    "p2-narrow-popover-example__zh__trading-dark__default__320x844__state.png",
+    "p2-narrow-popover-example__zh__trading-dark__default__390x844__state.png",
+    "p2-narrow-popover-example__zh__trading-light__default__320x844__state.png",
+    "p2-narrow-popover-example__zh__trading-light__default__390x844__state.png",
+    "p2-narrow-progress-example__zh__trading-dark__default__320x844__state.png",
+    "p2-narrow-progress-example__zh__trading-dark__default__390x844__state.png",
+    "p2-narrow-progress-example__zh__trading-light__default__320x844__state.png",
+    "p2-narrow-progress-example__zh__trading-light__default__390x844__state.png",
+    "p2-narrow-skeleton-example__zh__trading-dark__default__320x844__state.png",
+    "p2-narrow-skeleton-example__zh__trading-dark__default__390x844__state.png",
+    "p2-narrow-skeleton-example__zh__trading-light__default__320x844__state.png",
+    "p2-narrow-skeleton-example__zh__trading-light__default__390x844__state.png",
+    "p2-narrow-spinner-example__zh__trading-dark__default__320x844__state.png",
+    "p2-narrow-spinner-example__zh__trading-dark__default__390x844__state.png",
+    "p2-narrow-spinner-example__zh__trading-light__default__320x844__state.png",
+    "p2-narrow-spinner-example__zh__trading-light__default__390x844__state.png",
+    "p2-narrow-toast-example__zh__trading-dark__default__320x844__state.png",
+    "p2-narrow-toast-example__zh__trading-dark__default__390x844__state.png",
+    "p2-narrow-toast-example__zh__trading-light__default__320x844__state.png",
+    "p2-narrow-toast-example__zh__trading-light__default__390x844__state.png",
+    "p2-narrow-tooltip-example__zh__trading-dark__default__320x844__state.png",
+    "p2-narrow-tooltip-example__zh__trading-dark__default__390x844__state.png",
+    "p2-narrow-tooltip-example__zh__trading-light__default__320x844__state.png",
+    "p2-narrow-tooltip-example__zh__trading-light__default__390x844__state.png",
     "p2-popover-open__en__trading-dark__default__1440x900__open.png",
     "p2-popover-open__en__trading-light__default__1440x900__open.png",
     "p2-popover-open__zh__trading-dark__default__1440x900__open.png",
@@ -1274,6 +1410,18 @@
     "p2-toast-queue__en__trading-light__default__1440x900__open.png",
     "p2-toast-queue__zh__trading-dark__default__1440x900__open.png",
     "p2-toast-queue__zh__trading-light__default__1440x900__open.png",
+    "p2-toast-unbroken__zh__trading-dark__default__320x844__open.png",
+    "p2-toast-unbroken__zh__trading-dark__default__390x844__open.png",
+    "p2-toast-unbroken__zh__trading-light__default__320x844__open.png",
+    "p2-toast-unbroken__zh__trading-light__default__390x844__open.png",
+    "p2-touch-dialog__zh__trading-dark__default__390x844__open.png",
+    "p2-touch-dialog__zh__trading-light__default__390x844__open.png",
+    "p2-touch-popover__zh__trading-dark__default__390x844__open.png",
+    "p2-touch-popover__zh__trading-light__default__390x844__open.png",
+    "p2-touch-toast__zh__trading-dark__default__390x844__open.png",
+    "p2-touch-toast__zh__trading-light__default__390x844__open.png",
+    "p2-workbench__zh__trading-dark__default__1280x800__section.png",
+    "p2-workbench__zh__trading-light__default__1280x800__section.png",
     "p2-workspace-empty__en__trading-dark__default__1440x900__empty.png",
     "p2-workspace-empty__en__trading-light__default__1440x900__empty.png",
     "p2-workspace-empty__zh__trading-dark__default__1440x900__empty.png",
@@ -1281,6 +1429,12 @@
     "p2-workspace-sync__en__trading-dark__default__1440x900__success.png",
     "p2-workspace-sync__en__trading-light__default__1440x900__success.png",
     "p2-workspace-sync__zh__trading-dark__default__1440x900__success.png",
-    "p2-workspace-sync__zh__trading-light__default__1440x900__success.png"
+    "p2-workspace-sync__zh__trading-light__default__1440x900__success.png",
+    "p2-zoom-dialog__zh__trading-dark__default__720x450-dpr2__open.png",
+    "p2-zoom-dialog__zh__trading-light__default__720x450-dpr2__open.png",
+    "p2-zoom-menu__zh__trading-dark__default__720x450-dpr2__open.png",
+    "p2-zoom-menu__zh__trading-light__default__720x450-dpr2__open.png",
+    "p2-zoom-toast__zh__trading-dark__default__720x450-dpr2__open.png",
+    "p2-zoom-toast__zh__trading-light__default__720x450-dpr2__open.png"
   ]
 }

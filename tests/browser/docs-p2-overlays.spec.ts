@@ -1074,4 +1074,59 @@ test.describe('P2 review follow-ups', () => {
       }
     }
   })
+  test('touch taps and the 200% zoom equivalent keep overlays reachable', async ({ browser }) => {
+    const touchContext = await browser.newContext({
+      viewport: { width: 390, height: 844 },
+      hasTouch: true,
+      reducedMotion: 'reduce',
+    })
+    await touchContext.addInitScript(() => {
+      localStorage.setItem('x-docs-theme', 'trading-dark')
+      localStorage.setItem('x-docs-density', 'default')
+      localStorage.setItem('x-docs-lang', 'zh')
+    })
+    const touch = await touchContext.newPage()
+    await touch.goto('/design-system/#overlays')
+    await touch.waitForLoadState('load')
+    await touch.getByTestId('p2-overlays-showcase').scrollIntoViewIfNeeded()
+    await touch.getByTestId('p2-quick-filter-trigger').tap()
+    await expect(touch.getByTestId('p2-quick-filter')).toBeVisible()
+    await touch.keyboard.press('Escape')
+    await touch.getByTestId('p2-dialog-trigger').tap()
+    await expect(touch.getByTestId('p2-dialog')).toBeVisible()
+    await touch.keyboard.press('Escape')
+    await touch.getByTestId('p2-toast-info').tap()
+    await expect(touch.locator('.x-toast')).toHaveCount(1)
+    await touchContext.close()
+
+    const zoomContext = await browser.newContext({
+      viewport: { width: 720, height: 450 },
+      deviceScaleFactor: 2,
+      reducedMotion: 'reduce',
+    })
+    await zoomContext.addInitScript(() => {
+      localStorage.setItem('x-docs-theme', 'trading-light')
+      localStorage.setItem('x-docs-density', 'default')
+      localStorage.setItem('x-docs-lang', 'zh')
+    })
+    const zoom = await zoomContext.newPage()
+    await zoom.goto('/design-system/#overlays')
+    await zoom.waitForLoadState('load')
+    await zoom.getByTestId('p2-overlays-showcase').scrollIntoViewIfNeeded()
+    expect(
+      await zoom.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      ),
+    ).toBe(0)
+    await zoom.getByTestId('p2-dialog-trigger').click()
+    await expect(zoom.getByTestId('p2-dialog')).toBeVisible()
+    await zoom.keyboard.press('Escape')
+    await zoom.getByTestId('p2-menu-anatomy-trigger').click()
+    await expect(zoom.getByTestId('p2-menu-anatomy')).toBeVisible()
+    await zoom.keyboard.press('Escape')
+    await zoom.getByTestId('p2-toast-three').click()
+    await expect(zoom.locator('.x-toast')).toHaveCount(2)
+    await zoomContext.close()
+  })
+
 })

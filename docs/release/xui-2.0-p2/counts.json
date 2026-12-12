@@ -1,0 +1,46 @@
+{
+  "before": {
+    "sha": "5c4f74b",
+    "images": 76
+  },
+  "after": {
+    "sha": "7e90b97",
+    "images": 282
+  },
+  "pairs": {
+    "total": 76,
+    "groups": {
+      "component-example": 26,
+      "narrow": 24,
+      "desktop-open": 14,
+      "design-system": 12
+    }
+  },
+  "afterOnly": {
+    "total": 206,
+    "groups": {
+      "p2-alert-dialog-open": 4,
+      "p2-context-submenu": 4,
+      "p2-density-example": 78,
+      "p2-dialog-open": 4,
+      "p2-drawer-open": 4,
+      "p2-integrated-workspace": 2,
+      "p2-menu-open": 4,
+      "p2-narrow-example": 52,
+      "p2-popover-open": 4,
+      "p2-showcase-after-flow": 4,
+      "p2-showcase": 16,
+      "p2-toast-queue": 4,
+      "p2-toast-unbroken": 4,
+      "p2-touch": 6,
+      "p2-workbench": 2,
+      "p2-workspace-empty": 4,
+      "p2-workspace-sync": 4,
+      "p2-zoom-200": 6
+    }
+  },
+  "visualBaselines": {
+    "total": 57,
+    "review": "Ran X_VISUAL_BASELINES=1 with the updated package; the 57 changed baselines from the P2 implementation remain the reviewed set. No new visual drift was introduced by the review fixes."
+  }
+}

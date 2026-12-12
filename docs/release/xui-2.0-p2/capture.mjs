@@ -66,10 +66,11 @@ const images = []
 const browser = await chromium.launch()
 const browserVersion = `Playwright Chromium ${browser.version()}`
 
-async function open(theme, density, width = 1440, height = 900, lang = 'zh') {
+async function open(theme, density, width = 1440, height = 900, lang = 'zh', options = {}) {
   const context = await browser.newContext({
     viewport: { width, height },
-    deviceScaleFactor: 1,
+    deviceScaleFactor: options.deviceScaleFactor ?? 1,
+    hasTouch: options.hasTouch ?? false,
     reducedMotion: 'reduce',
   })
   await context.addInitScript(
@@ -379,6 +380,305 @@ async function captureDesignSystemPages() {
   }
 }
 
+async function captureDensityExampleCrops() {
+  for (const theme of themes) {
+    for (const density of densities) {
+      for (const [slug, id] of COMPONENT_EXAMPLES) {
+        const route = `/components/${slug}/`
+        const { context, page } = await open(theme, density)
+        await page.goto(base + route)
+        await settle(page)
+        const target = example(page, slug, id)
+        await target.waitFor()
+        await shot(
+          page,
+          meta(
+            `p2-density-${slug}-example__zh__${theme}__${density}__1440x900__state`,
+            `${slug}-density-example`,
+            route,
+            theme,
+            density,
+            '1440x900',
+            'state',
+            'zh',
+            [`example ${id} at ${density}`],
+          ),
+          false,
+          target,
+        )
+        await context.close()
+      }
+    }
+  }
+}
+
+async function captureNarrowExampleCrops() {
+  for (const viewport of [
+    { width: 390, height: 844, label: '390x844' },
+    { width: 320, height: 844, label: '320x844' },
+  ]) {
+    for (const theme of themes) {
+      for (const [slug, id] of COMPONENT_EXAMPLES) {
+        const route = `/components/${slug}/`
+        const { context, page } = await open(theme, 'default', viewport.width, viewport.height)
+        await page.goto(base + route)
+        await settle(page)
+        const target = example(page, slug, id)
+        await target.waitFor()
+        await shot(
+          page,
+          meta(
+            `p2-narrow-${slug}-example__zh__${theme}__default__${viewport.label}__state`,
+            `${slug}-narrow-example`,
+            route,
+            theme,
+            'default',
+            viewport.label,
+            'state',
+            'zh',
+            [`example ${id} at ${viewport.label}`],
+          ),
+          false,
+          target,
+        )
+        await context.close()
+      }
+    }
+  }
+}
+
+async function captureZoomScenes() {
+  for (const theme of themes) {
+    const { context, page } = await open(theme, 'default', 720, 450, 'zh', {
+      deviceScaleFactor: 2,
+    })
+    await page.goto(base + '/design-system/#overlays')
+    await settle(page)
+    await page.getByTestId('p2-overlays-showcase').scrollIntoViewIfNeeded()
+    await page.getByTestId('p2-dialog-trigger').click()
+    await page.getByTestId('p2-dialog').waitFor()
+    await shot(
+      page,
+      meta(
+        `p2-zoom-dialog__zh__${theme}__default__720x450-dpr2__open`,
+        'p2-zoom-dialog',
+        '/design-system/',
+        theme,
+        'default',
+        '720x450@2x',
+        'open',
+        'zh',
+        ['200% zoom equivalent: 720x450 CSS viewport, DPR 2', 'dialog open and reachable'],
+      ),
+    )
+    await page.keyboard.press('Escape')
+    await page.getByTestId('p2-menu-anatomy-trigger').click()
+    await page.getByTestId('p2-menu-anatomy').waitFor()
+    await shot(
+      page,
+      meta(
+        `p2-zoom-menu__zh__${theme}__default__720x450-dpr2__open`,
+        'p2-zoom-menu',
+        '/design-system/',
+        theme,
+        'default',
+        '720x450@2x',
+        'open',
+        'zh',
+        ['200% zoom equivalent', 'menu open inside the viewport'],
+      ),
+    )
+    await page.keyboard.press('Escape')
+    await page.getByTestId('p2-toast-three').click()
+    await page.waitForTimeout(180)
+    await shot(
+      page,
+      meta(
+        `p2-zoom-toast__zh__${theme}__default__720x450-dpr2__open`,
+        'p2-zoom-toast',
+        '/design-system/',
+        theme,
+        'default',
+        '720x450@2x',
+        'open',
+        'zh',
+        ['200% zoom equivalent', 'toast queue open'],
+      ),
+      false,
+      page.locator('.x-toast-viewport'),
+    )
+    await context.close()
+  }
+}
+
+async function captureTouchScenes() {
+  for (const theme of themes) {
+    const { context, page } = await open(theme, 'default', 390, 844, 'zh', { hasTouch: true })
+    await page.goto(base + '/design-system/#overlays')
+    await settle(page)
+    await page.getByTestId('p2-overlays-showcase').scrollIntoViewIfNeeded()
+    await page.getByTestId('p2-quick-filter-trigger').tap()
+    await page.getByTestId('p2-quick-filter').waitFor()
+    await shot(
+      page,
+      meta(
+        `p2-touch-popover__zh__${theme}__default__390x844__open`,
+        'p2-touch-popover',
+        '/design-system/',
+        theme,
+        'default',
+        '390x844',
+        'open',
+        'zh',
+        ['touch tap opens the quick filter'],
+      ),
+    )
+    await page.keyboard.press('Escape')
+    await page.getByTestId('p2-dialog-trigger').tap()
+    await page.getByTestId('p2-dialog').waitFor()
+    await shot(
+      page,
+      meta(
+        `p2-touch-dialog__zh__${theme}__default__390x844__open`,
+        'p2-touch-dialog',
+        '/design-system/',
+        theme,
+        'default',
+        '390x844',
+        'open',
+        'zh',
+        ['touch tap opens the dialog'],
+      ),
+    )
+    await page.keyboard.press('Escape')
+    await page.getByTestId('p2-toast-info').tap()
+    await page.waitForTimeout(150)
+    await shot(
+      page,
+      meta(
+        `p2-touch-toast__zh__${theme}__default__390x844__open`,
+        'p2-touch-toast',
+        '/design-system/',
+        theme,
+        'default',
+        '390x844',
+        'open',
+        'zh',
+        ['touch tap adds a toast'],
+      ),
+      false,
+      page.locator('.x-toast-viewport'),
+    )
+    await context.close()
+  }
+}
+
+async function captureNarrowSubmenuAndToast() {
+  for (const viewport of [
+    { width: 390, height: 844, label: '390x844' },
+    { width: 320, height: 844, label: '320x844' },
+  ]) {
+    for (const theme of themes) {
+      {
+        const { context, page } = await open(theme, 'default', viewport.width, viewport.height)
+        await page.goto(base + '/components/context-menu/')
+        await settle(page)
+        const frame = await example(page, 'context-menu', 'long-label')
+        await frame.locator('.x-context-menu-trigger').nth(1).click({ button: 'right' })
+        const menu = page.locator('.x-menu-content')
+        await menu.waitFor()
+        await menu.locator('.x-menu-sub-trigger').click()
+        const submenu = page.locator('.x-menu-sub-content')
+        await submenu.waitFor()
+        await shot(
+          page,
+          meta(
+            `p2-context-submenu__zh__${theme}__default__${viewport.label}__open`,
+            'p2-context-submenu',
+            '/components/context-menu/',
+            theme,
+            'default',
+            viewport.label,
+            'open',
+            'zh',
+            ['long context submenu inside the narrow viewport'],
+          ),
+          false,
+          submenu,
+        )
+        await context.close()
+      }
+      {
+        const { context, page } = await open(theme, 'default', viewport.width, viewport.height)
+        await page.goto(base + '/components/toast/')
+        await settle(page)
+        const frame = await example(page, 'toast', 'queue')
+        await frame.getByTestId('toast-queue-unbroken').click()
+        const toast = page.locator('.x-toast').last()
+        await toast.waitFor()
+        await shot(
+          page,
+          meta(
+            `p2-toast-unbroken__zh__${theme}__default__${viewport.label}__open`,
+            'p2-toast-unbroken',
+            '/components/toast/',
+            theme,
+            'default',
+            viewport.label,
+            'open',
+            'zh',
+            ['unbroken Toast text stays inside the content column'],
+          ),
+          false,
+          toast,
+        )
+        await context.close()
+      }
+    }
+  }
+}
+
+async function captureWorkbenchSections() {
+  for (const theme of themes) {
+    const { context, page } = await open(theme, 'default', 1280, 800)
+    await page.goto(base + '/design-system/')
+    await settle(page)
+    await shot(
+      page,
+      meta(
+        `p2-workbench__zh__${theme}__default__1280x800__section`,
+        'p2-workbench',
+        '/design-system/',
+        theme,
+        'default',
+        '1280x800',
+        'section',
+        'zh',
+        ['full workbench composition'],
+      ),
+      false,
+      page.locator('#workbench'),
+    )
+    await shot(
+      page,
+      meta(
+        `p2-integrated-workspace__zh__${theme}__default__1280x800__section`,
+        'p2-integrated-workspace',
+        '/design-system/',
+        theme,
+        'default',
+        '1280x800',
+        'section',
+        'zh',
+        ['integrated workspace composition'],
+      ),
+      false,
+      page.getByTestId('p2-workspace'),
+    )
+    await context.close()
+  }
+}
+
 async function captureP2Showcase() {
   const routes = [
     { lang: 'zh', route: '/design-system/' },
@@ -652,6 +952,12 @@ if (run === 'after' || run === 'all') {
   await captureOpenStates()
   await captureNarrowOverlays()
   await captureDesignSystemPages()
+  await captureDensityExampleCrops()
+  await captureNarrowExampleCrops()
+  await captureZoomScenes()
+  await captureTouchScenes()
+  await captureNarrowSubmenuAndToast()
+  await captureWorkbenchSections()
   await captureP2Showcase()
 }
 
