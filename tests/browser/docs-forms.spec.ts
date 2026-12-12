@@ -1505,3 +1505,59 @@ test('P1 toolbar keeps the full focus ring inside the scrollport in 48 bidirecti
     expect(await pageOverflow(page), `${lang || 'zh'}/${theme}/${density}/${width} overflow`).toBeLessThanOrEqual(0)
   }
 })
+
+test('combobox popover stays inside 320/390 in both languages and themes', async ({ page }) => {
+  for (const lang of ['', '/en'] as const) {
+    for (const width of [320, 390] as const) {
+      for (const theme of ['trading-dark', 'trading-light'] as const) {
+        await page.setViewportSize({ width, height: 844 })
+        await setP1Preferences(page, theme, 'default')
+        await page.goto(`${lang}/design-system/`)
+        const toolbar = page.getByTestId('p1-compact-toolbar')
+        await toolbar.scrollIntoViewIfNeeded()
+        const input = toolbar.getByRole('combobox', {
+          name: lang === '' ? '标的' : 'Symbol',
+        })
+        await input.focus()
+        await expect(input).toHaveCSS('outline-width', '2px')
+        await input.click()
+        const listbox = page.getByRole('listbox')
+        await expect(listbox).toBeVisible()
+
+        expect(await pageOverflow(page), `${lang || 'zh'}/${theme}/${width} overflow`).toBeLessThanOrEqual(0)
+        const box = await listbox.boundingBox()
+        expect(box).not.toBeNull()
+        expect(box!.x, `${lang || 'zh'}/${theme}/${width} left`).toBeGreaterThanOrEqual(0)
+        expect(box!.x + box!.width, `${lang || 'zh'}/${theme}/${width} right`).toBeLessThanOrEqual(width)
+
+        const content = page.locator('.x-combobox-content[data-open="true"]')
+        const scrolling = await content.evaluate((element) => {
+          const style = getComputedStyle(element)
+          return {
+            overflowY: style.overflowY,
+            scrollWidth: element.scrollWidth,
+            clientWidth: element.clientWidth,
+          }
+        })
+        expect(scrolling.overflowY, `${lang || 'zh'}/${theme}/${width} vertical scroll`).toBe('auto')
+        expect(scrolling.scrollWidth).toBeLessThanOrEqual(scrolling.clientWidth + 1)
+
+        const longOption = page.getByRole('option', {
+          name: lang === '' ? /非常长的标的名称为窄屏验证/ : /very long symbol name/,
+        })
+        await expect(longOption).toBeVisible()
+        const optionBox = await longOption.boundingBox()
+        expect(optionBox!.x).toBeGreaterThanOrEqual(box!.x)
+        expect(optionBox!.x + optionBox!.width).toBeLessThanOrEqual(box!.x + box!.width)
+
+        await page.keyboard.press('ArrowDown')
+        await page.keyboard.press('ArrowDown')
+        await page.keyboard.press('Enter')
+        await expect(listbox).toHaveCount(0)
+        expect(await input.inputValue()).not.toBe('')
+        await expect(input).toBeFocused()
+        expect(await pageOverflow(page)).toBeLessThanOrEqual(0)
+      }
+    }
+  }
+})
