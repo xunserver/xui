@@ -8,7 +8,7 @@
 | Before (origin/main with #109) | `5c4f74b466841b49d1e0529ee290f84dea152f76` | [`before-5c4f74b/`](./before-5c4f74b/) |
 | After (P2 implementation) | `695af17f91c83c8bfbdaaae8a92a7ad7f81391b1` | [`after-695af17/`](./after-695af17/) |
 
-Both sets use the same script, browser, viewport, theme, density, locale, fonts, and reduced-motion setting. Each directory has `manifest.json` and `SHA256SUMS` with route, scene, theme, density, viewport, state, language, pixels, bytes, and SHA-256.
+Both sets use the same script, browser, viewport, theme, density, locale, fonts, and reduced-motion setting. Each directory has `manifest.json` and `SHA256SUMS` with route, scene, theme, density, viewport, state, language, pixels, bytes, and SHA-256. The after set was regenerated after the locale-clean and five-row showcase follow-ups; component CSS is identical to `695af17`.
 
 - **128** after images: **76** same-scene pairs plus **52** after-only P2 scenes.
 - Pair pixel statistics: [`pair-diff.json`](./pair-diff.json) (ratio and diff bounding box per pair; after-only scene list).

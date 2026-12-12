@@ -344,14 +344,15 @@
 }
 
 .p2-progress-live {
-  display: grid;
+  display: flex;
+  flex-wrap: wrap;
   gap: var(--x-space-2);
   padding-block-start: var(--x-space-2);
   border-top: 1px solid var(--x-divider, var(--x-border));
 }
 
-.p2-progress-live .x-button {
-  justify-self: start;
+.p2-progress-live .x-progress {
+  flex: 1 1 100%;
 }
 
 .p2-loading-toggle {
