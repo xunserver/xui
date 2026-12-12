@@ -5,7 +5,7 @@
 | State | SHA | Directory |
 | --- | --- | --- |
 | Before (production, ops capture) | `8da8e50` | [`before-8da8e50/`](./before-8da8e50/) |
-| Fix | `8d6d7465868a388e787bf47e4f7c091c8bfc38c6` | [`after-8d6d746/`](./after-8d6d746/) |
+| Fix | `90f486d3588ff37b35e928242a27b087118347f9` | [`after-90f486d/`](./after-90f486d/) |
 
 ## Reproduction
 
@@ -29,7 +29,8 @@ Vertical scrolling stays on the content (`max-height: 16rem`, `overflow-y: auto`
 Closed focus-ring fix (`apps/docs/src/showcase/P1FormsShowcase.tsx` composition only):
 
 - Selecting an option (pointer or keyboard) can re-scroll the toolbar so the input lands on/over the scrollport edge **after** the focus-visible ring appears. No focus event fires at that point, so the original onFocus margin was skipped.
-- The toolbar now re-checks the focused control's ring box on every scroll and nudges `scrollLeft` by the 4px ring plus 1px margin. This covers click-open and keyboard-open selection and keeps all four ring sides inside the scrollport.
+- The toolbar re-checks the focused control's ring box on focus and key-up (with a double frame for selection's delayed re-scroll), and nudges `scrollLeft` by the 4px ring plus 1px margin. It no longer listens to `scroll`, so a focused input can be manually scrolled aside to reach Apply.
+- Manual scroll while the input remains focused reaches the scrollport end; the next Tab/Shift+Tab returns the ring into view.
 - Added a real 24-option docs example (`docs/components/examples/combobox/long-list.tsx`) so the internal vertical scroll path is exercised with natural overflow.
 
 ## Evidence
@@ -38,14 +39,14 @@ All images use Playwright Chromium, DPR 1, `reducedMotion: reduce`, animations d
 
 | Language | Theme | Viewport | Before | After |
 | --- | --- | --- | --- | --- |
-| en | trading-light | 320 | `before-8da8e50__combobox-open__en__trading-light__default__320x844__open.png` | `after-8d6d746__combobox-open__en__trading-light__default__320x844__open.png` |
-| en | trading-dark | 320 | `before-8da8e50__combobox-open__en__trading-dark__default__320x844__open.png` | `after-8d6d746__combobox-open__en__trading-dark__default__320x844__open.png` |
-| en | trading-light | 390 | `before-8da8e50__combobox-open__en__trading-light__default__390x844__open.png` | `after-8d6d746__combobox-open__en__trading-light__default__390x844__open.png` |
-| en | trading-dark | 390 | `before-8da8e50__combobox-open__en__trading-dark__default__390x844__open.png` | `after-8d6d746__combobox-open__en__trading-dark__default__390x844__open.png` |
-| zh | trading-light | 320 | `before-8da8e50__combobox-open__zh__trading-light__default__320x844__open.png` | `after-8d6d746__combobox-open__zh__trading-light__default__320x844__open.png` |
-| zh | trading-dark | 320 | `before-8da8e50__combobox-open__zh__trading-dark__default__320x844__open.png` | `after-8d6d746__combobox-open__zh__trading-dark__default__320x844__open.png` |
-| zh | trading-light | 390 | `before-8da8e50__combobox-open__zh__trading-light__default__390x844__open.png` | `after-8d6d746__combobox-open__zh__trading-light__default__390x844__open.png` |
-| zh | trading-dark | 390 | `before-8da8e50__combobox-open__zh__trading-dark__default__390x844__open.png` | `after-8d6d746__combobox-open__zh__trading-dark__default__390x844__open.png` |
+| en | trading-light | 320 | `before-8da8e50__combobox-open__en__trading-light__default__320x844__open.png` | `after-90f486d__combobox-open__en__trading-light__default__320x844__open.png` |
+| en | trading-dark | 320 | `before-8da8e50__combobox-open__en__trading-dark__default__320x844__open.png` | `after-90f486d__combobox-open__en__trading-dark__default__320x844__open.png` |
+| en | trading-light | 390 | `before-8da8e50__combobox-open__en__trading-light__default__390x844__open.png` | `after-90f486d__combobox-open__en__trading-light__default__390x844__open.png` |
+| en | trading-dark | 390 | `before-8da8e50__combobox-open__en__trading-dark__default__390x844__open.png` | `after-90f486d__combobox-open__en__trading-dark__default__390x844__open.png` |
+| zh | trading-light | 320 | `before-8da8e50__combobox-open__zh__trading-light__default__320x844__open.png` | `after-90f486d__combobox-open__zh__trading-light__default__320x844__open.png` |
+| zh | trading-dark | 320 | `before-8da8e50__combobox-open__zh__trading-dark__default__320x844__open.png` | `after-90f486d__combobox-open__zh__trading-dark__default__320x844__open.png` |
+| zh | trading-light | 390 | `before-8da8e50__combobox-open__zh__trading-light__default__390x844__open.png` | `after-90f486d__combobox-open__zh__trading-light__default__390x844__open.png` |
+| zh | trading-dark | 390 | `before-8da8e50__combobox-open__zh__trading-dark__default__390x844__open.png` | `after-90f486d__combobox-open__zh__trading-dark__default__390x844__open.png` |
 
 After-only review scenes (18 files, no before counterpart):
 
@@ -53,8 +54,10 @@ After-only review scenes (18 files, no before counterpart):
 | --- | --- | --- |
 | `combobox-closed-focus` | 16 | Closed/selected ring after click-open and keyboard-open selection in zh/en × 320/390 × light/dark |
 | `combobox-long-list` | 2 | Real 24-option internal scroll at 320/390; last long label wrapped and selectable |
+| `combobox-manual-scroll` | 8 | Input stays focused while wheel-scrolling to Apply; `scrollLeft` stays put after the gesture |
+| `combobox-manual-scroll-keyboard` | 8 | Tab to Select and Shift+Tab back restore the complete ring after the manual scroll |
 
-The before images are the targeted ops captures from `docs/release/xui-2.0-p1/live-8da8e50/` at production `8da8e50`; only these eight Combobox scenes are copied into this patch. `before-8da8e50/SHA256SUMS` and `after-8d6d746/{manifest.json,SHA256SUMS}` record the files.
+The before images are the targeted ops captures from `docs/release/xui-2.0-p1/live-8da8e50/` at production `8da8e50`; only these eight Combobox scenes are copied into this patch. `before-8da8e50/SHA256SUMS` and `after-90f486d/{manifest.json,SHA256SUMS}` record the files.
 
 After checks (from the manifest):
 
@@ -64,6 +67,7 @@ After checks (from the manifest):
 - Long option wraps; keyboard ArrowDown/Enter selects without reopening overflow.
 - 16 closed-focus scenes (zh/en × 320/390 × light/dark × click/keyboard) record the input value, `focus-visible`, and the 4px ring box inside the scrollport; no scene clips a side.
 - The 24-option example scrolls `scrollTop 0 → 551` at 320 and `0 → 532` at 390 (`scrollHeight 809/790` vs `clientHeight 254`); the last long label wraps, is in the viewport, and is selected with Enter while the closed ring stays visible.
+- English 320 dark: after selection, a right wheel gesture moves `scrollLeft 429 → 601` (max 601), keeps the input focused, exposes Apply at `228..291` inside the `24..296` scrollport, and stays at 601 after 400ms. Tab to Venue and Shift+Tab back restore complete 4px rings.
 
 ## Verification
 
@@ -71,11 +75,11 @@ Environment: Node 24.21.0, pnpm 11.25.0, Playwright Chromium 140.0.7339.16, DPR 
 
 ```text
 pnpm verify                  -> PASS (872 unit tests, build, typecheck, consumer, pack, contracts, four timezones)
-pnpm test:browser            -> PASS (550 passed, 843 skipped)
+pnpm test:browser            -> PASS (551 passed, 843 skipped)
 pnpm test:visual             -> PASS (18 passed, 12 skipped; no baseline drift)
 pnpm docs:check              -> PASS
 pnpm test:docs               -> PASS (138 tests)
-pnpm site:check              -> PASS (13 tests, X_SITE_PORT=14196)
+pnpm site:check              -> PASS (13 tests, X_SITE_PORT=14197)
 ```
 
 ## Automation
@@ -87,6 +91,8 @@ combobox popover stays inside 320/390 in both languages and themes
 ```
 
 For zh/en × 320/390 × light/dark × click/keyboard it opens the real toolbar Combobox and asserts: page overflow ≤ 0, listbox within the viewport, vertical scroll retained, no horizontal content scroll, long option inside the listbox, focus ring 2px, ArrowDown/Enter selection, focus returning to the input, `:focus-visible`, and the closed ring's four sides inside the toolbar scrollport.
+
+A third test wheel-scrolls after selection with the input still focused, asserts Apply becomes visible, the scroll position is not corrected, then Tab/Shift+Tab restore the focused ring and the adjacent Select keeps its highlight and Escape focus return.
 
 A second test opens the 24-option example and asserts natural `scrollHeight > clientHeight`, a real `scrollTop` increase, the last long option in the viewport, zero horizontal content/page overflow, focus return, and the closed focus ring at 320/390.
 
@@ -102,8 +108,8 @@ X_PW_PORT_OFFSET=6000 pnpm exec playwright test \
 
 node docs/release/xui-p1-109/capture.mjs \
   --base http://127.0.0.1:43230 \
-  --out docs/release/xui-p1-109/after-8d6d746 \
-  --prefix after-8d6d746 --sha 8d6d7465868a388e787bf47e4f7c091c8bfc38c6
+  --out docs/release/xui-p1-109/after-90f486d \
+  --prefix after-90f486d --sha 90f486d3588ff37b35e928242a27b087118347f9
 ```
 
 ## Scope

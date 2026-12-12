@@ -236,6 +236,145 @@ for (const lang of ['zh', 'en']) {
   }
 }
 
+// Manual horizontal scroll while the input stays focused, then keyboard return.
+for (const lang of ['zh', 'en']) {
+  for (const width of [320, 390]) {
+    for (const theme of ['trading-dark', 'trading-light']) {
+      const context = await browser.newContext({
+        viewport: { width, height: 844 },
+        deviceScaleFactor: 1,
+        reducedMotion: 'reduce',
+      })
+      await context.addInitScript(
+        ({ theme, locale }) => {
+          localStorage.setItem('x-docs-theme', theme)
+          localStorage.setItem('x-docs-density', 'default')
+          localStorage.setItem('x-docs-lang', locale)
+        },
+        { theme, locale: lang },
+      )
+      const page = await context.newPage()
+      const route = lang === 'en' ? '/en/design-system/' : '/design-system/'
+      await page.goto(base + route)
+      await page.locator('h1').first().waitFor()
+      await page.evaluate(() => document.fonts.ready)
+      const toolbar = page.getByTestId('p1-compact-toolbar')
+      const scroll = page.getByTestId('p1-toolbar-scroll')
+      await toolbar.scrollIntoViewIfNeeded()
+      const input = toolbar.getByRole('combobox', {
+        name: lang === 'en' ? 'Symbol' : '标的',
+      })
+      await input.click()
+      await page.getByRole('listbox').waitFor()
+      for (let step = 0; step < 4; step += 1) await page.keyboard.press('ArrowDown')
+      await page.keyboard.press('Enter')
+      await page.getByRole('listbox').waitFor({ state: 'detached' }).catch(() => {})
+      await page.waitForTimeout(250)
+      const before = await scroll.evaluate((element) => element.scrollLeft)
+      const scrollBox = await scroll.boundingBox()
+      await page.mouse.move(scrollBox.x + scrollBox.width / 2, scrollBox.y + scrollBox.height / 2)
+      await page.mouse.wheel(400, 0)
+      await page.waitForTimeout(400)
+      const apply = toolbar.getByRole('button', {
+        name: lang === 'en' ? 'Apply' : '应用',
+      })
+      const applyBox = await apply.boundingBox()
+      const manual = await page.evaluate(() => {
+        const scroll = document.querySelector('[data-testid="p1-toolbar-scroll"]')
+        return {
+          scrollLeft: scroll.scrollLeft,
+          max: scroll.scrollWidth - scroll.clientWidth,
+          overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        }
+      })
+      await page.waitForTimeout(400)
+      const stable = await scroll.evaluate((element) => element.scrollLeft)
+      if (manual.scrollLeft <= before || stable !== manual.scrollLeft) {
+        throw new Error(`${lang}/${theme}/${width}: manual scroll was corrected`)
+      }
+      await captureTarget(
+        page,
+        {
+          name: `combobox-manual-scroll__${lang}__${theme}__default__${width}x844__focused`,
+          scene: 'combobox-manual-scroll',
+          route,
+          theme,
+          density: 'default',
+          viewport: `${width}x844`,
+          state: 'focused',
+          lang,
+          checks: [
+            `scrollLeft ${before} -> ${manual.scrollLeft} (max ${manual.max})`,
+            `stable after gesture: ${stable}`,
+            `input focused: ${await input.evaluate((element) => element === document.activeElement)}`,
+            `Apply: ${Math.round(applyBox.x)}..${Math.round(applyBox.x + applyBox.width)} inside scrollport`,
+            `page overflow: ${manual.overflow}`,
+          ],
+        },
+        scroll,
+      )
+
+      await page.keyboard.press('Tab')
+      await page.waitForTimeout(200)
+      const venue = toolbar.getByRole('combobox', {
+        name: lang === 'en' ? 'Venue' : '交易场所',
+      })
+      await venue.waitFor()
+      const venueState = await venue.evaluate((element) => {
+        const box = element.getBoundingClientRect()
+        const scroll = element.closest('.ds-demo-toolbar-scroll').getBoundingClientRect()
+        return {
+          focused: document.activeElement === element,
+          focusVisible: element.matches(':focus-visible'),
+          ring: [box.left - 4, box.right + 4],
+          scroll: [scroll.left, scroll.right],
+        }
+      })
+      await page.keyboard.press('Shift+Tab')
+      await page.waitForTimeout(200)
+      const inputState = await input.evaluate((element) => {
+        const box = element.getBoundingClientRect()
+        const scroll = element.closest('.ds-demo-toolbar-scroll').getBoundingClientRect()
+        return {
+          focused: document.activeElement === element,
+          focusVisible: element.matches(':focus-visible'),
+          ring: [box.left - 4, box.right + 4],
+          scroll: [scroll.left, scroll.right],
+        }
+      })
+      if (
+        !venueState.focused ||
+        !venueState.focusVisible ||
+        !inputState.focused ||
+        !inputState.focusVisible ||
+        inputState.ring[0] < inputState.scroll[0] - 0.5 ||
+        inputState.ring[1] > inputState.scroll[1] + 0.5
+      ) {
+        throw new Error(`${lang}/${theme}/${width}: keyboard return ring clipped`)
+      }
+      await captureTarget(
+        page,
+        {
+          name: `combobox-manual-scroll-keyboard__${lang}__${theme}__default__${width}x844__return`,
+          scene: 'combobox-manual-scroll-keyboard',
+          route,
+          theme,
+          density: 'default',
+          viewport: `${width}x844`,
+          state: 'return',
+          lang,
+          checks: [
+            `Tab focus: ${venueState.focused}, ring ${venueState.ring.map((value) => Math.round(value)).join('..')} inside ${venueState.scroll.map((value) => Math.round(value)).join('..')}`,
+            `Shift+Tab focus: ${inputState.focused}, ring ${inputState.ring.map((value) => Math.round(value)).join('..')} inside ${inputState.scroll.map((value) => Math.round(value)).join('..')}`,
+          ],
+        },
+        scroll,
+      )
+      await context.close()
+    }
+  }
+}
+
 // Real 24-option list: vertical scroll amount and closed ring.
 for (const width of [320, 390]) {
   const context = await browser.newContext({
