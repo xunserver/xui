@@ -634,7 +634,6 @@
     display: inline-flex;
     align-items: stretch;
     min-width: 0;
-    overflow: hidden;
     border: 1px solid var(--input-group-border);
     border-radius: var(--x-radius-control);
     background-color: var(--input-group-bg);
@@ -686,6 +685,18 @@
     border-radius: 0;
     background-color: transparent;
     outline: none;
+  }
+
+  /* Keep the single rounded group surface without an overflow clip, so a
+     focused child's outline can paint outside the group. */
+  .x-input-group > :first-child {
+    border-start-start-radius: var(--x-radius-control);
+    border-end-start-radius: var(--x-radius-control);
+  }
+
+  .x-input-group > :last-child {
+    border-start-end-radius: var(--x-radius-control);
+    border-end-end-radius: var(--x-radius-control);
   }
 
   .x-input-group > .x-input:hover,
@@ -979,6 +990,10 @@
 
   .x-switch[data-state='checked'] .x-switch-thumb {
     transform: translateX(1rem);
+  }
+
+  .x-switch[data-state='checked']:dir(rtl) .x-switch-thumb {
+    transform: translateX(-1rem);
   }
 
   .x-switch:focus-visible {
@@ -1474,7 +1489,7 @@
     font-weight: 500;
   }
 
-  .x-field[data-required] .x-field-label::after {
+  .x-field-label[data-required]::after {
     content: '*' / '';
     margin-inline-start: 2px;
     color: var(--x-danger);
@@ -3652,6 +3667,16 @@
 
     .x-combobox-input {
       padding-inline-start: var(--x-space-3);
+    }
+
+    /* Masked icons are painted with background-color, which forced colors
+       otherwise replaces with Canvas. Pin them to CanvasText so the Select
+       chevron and both DatePicker actions stay visible. */
+    .x-select-trigger::after,
+    .x-date-picker-trigger-icon,
+    .x-date-picker-clear-icon {
+      forced-color-adjust: none;
+      background-color: CanvasText;
     }
   }
 }

@@ -93,7 +93,11 @@ The full 18-component state matrix is `data-testid="p1-component-matrix"`.
 - Calendar `today` uses the focus-ring color plus an underline, so it clears 4.5:1 text contrast and is not color-only. Selected hover no longer hard-codes black.
 - DatePicker trigger and clear default to 14px icons with accessible names (`Open calendar`, `Clear`); consumers can still pass text children. The popover shell no longer adds a second border/shadow around the Calendar.
 - NumberField exposes the platform stepper with a compact, always-identifiable treatment and keeps tabular numerals.
-- Field renders a required marker from `Field.Root required` without changing the public API.
+- Field renders a required marker from `Field.Root required` without changing the public API; the marker follows the label's own Field context, including nested and wrapped labels.
+- Switch uses logical thumb travel in RTL so both states stay inside the track.
+- DatePicker trigger and clear use one `children == null` fallback for both the icon and the accessible name.
+- Portal scope inherits a document-root theme/density instead of pinning mount-time values, so Select, Combobox, and DatePicker follow a live light/dark switch; explicit nested scopes still travel with the portal.
+- Forced colors pin masked Select/DatePicker icons to `CanvasText`.
 
 No public props, exports, variants, sizes, density tokens, theme names, or form semantics changed.
 
@@ -116,9 +120,31 @@ node docs/release/xui-2.0-p1/capture.mjs \
   --prefix after-<sha> --sha <sha> --mode after
 ```
 
-## 7. Known constraints
+## 7. Review follow-up (#95–#108)
+
+The P1 review opened #95–#108. They stay open for the original reviewers; each fix is verified by the same public docs build.
+
+| Issue | Change | Browser/unit entry |
+| --- | --- | --- |
+| #95 | Matrix now shows every IconButton/Toggle/ToggleGroup Item variant and size, Combobox disabled/invalid, Switch disabled-off, and all 18 components' representative states | `P1 matrix exposes every public variant, size, and representative state` |
+| #96 | Toolbar Split/Merge/Refresh/Today/Symbol/Venue/Apply produce observable results; the applied snapshot is stable; focused controls scroll fully into view at 320/390 | `P1 toolbar actions...`, `P1 toolbar keeps every control keyboard reachable...` |
+| #97 | Settings submit clears on edit, validates name and 1–1000 / 0.5 steps, keeps one error at a time, and resets defaults | `P1 settings submit result matches the current validation state` |
+| #98 | Time filter derives invalid from the live start/end range and clears it when corrected by keyboard or the inline Calendar | `P1 time filter reports and clears an inverted range...` |
+| #99 | Capture metadata uses the real route language; English component pages, open overlays, segmented matrices, narrow overlays, focus/error states, and consumer baselines are recorded | `docs/release/xui-2.0-p1/` |
+| #100 | InputGroup no longer clips child focus rings; the joined boundary keeps its corners via first/last-child radii | `InputGroup keeps a focused action ring visible...` |
+| #101 | RTL Switch uses `translateX(-1rem)`; checked travel stays inside the track | `RTL Switch keeps both thumbs inside the track...` |
+| #102 | DatePicker Trigger/Clear treat `null` and omitted children identically for icon and default name | `DatePicker icon fallbacks keep names when children are null`; date-picker unit test |
+| #103 | Baseline README separates Toolbar loading from Select chevrons and explains each DatePicker anomaly | `docs/release/xui-2.0-p1/README.md` |
+| #104 | Forced colors keep Select/DatePicker masked icons visible with `CanvasText` and `forced-color-adjust: none` | `forced colors keep Select and DatePicker icons distinguishable` |
+| #105 | Required marker is attached by `FieldLabel` from its own context, not an ancestor selector | `nested Field keeps the required marker with its own context`; Field unit test |
+| #106 | Root theme/density are inherited by portals instead of captured once | `open and later overlays follow live theme switches...` |
+| #107 | Matrix evidence is split into actions/inputs/selection segment crops with no sticky header | Captured `p1-group-*` segments |
+| #108 | Toolbar scroll container reserves outline+offset room on every edge and scrolls focused controls fully into view | `P1 toolbar keeps every control keyboard reachable...` |
+
+## 8. Known constraints
 
 - Combobox has no public `loading` prop at this SHA; P1 styles the existing query/open/selected/empty states and does not add API.
 - NativeSelect deliberately keeps the platform menu; its closed shell matches the Select trigger, but the open menu is OS-owned.
+- Forced colors cover the masked icons; native platform menus and the platform NumberField stepper remain system-owned.
 - NumberField keeps native `input[type=number]` behavior; the visible stepper is UA-rendered (Chromium exposes styled spin buttons, Firefox exposes its own). P1 does not wrap the input or change the ref contract.
 - Overlay/feedback families outside Select/Combobox/DatePicker remain P2 scope (#79).

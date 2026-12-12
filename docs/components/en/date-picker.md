@@ -61,7 +61,7 @@ whenToUse:
   - Use when the date must stay a civil YYYY-MM-DD string with no time-zone conversion.
   - Use with Field when the date needs a label, description, error, or required semantics.
 notes:
-  - DatePicker.Trigger and DatePicker.Clear default to icon buttons with accessible names; pass children to use text instead.
+  - DatePicker.Trigger and DatePicker.Clear default to icon buttons with accessible names; omitted or null children use the same fallback, while text children override it.
   - The calendar popover reuses the public Calendar surface; the outer Popover does not add a second border or shadow.
   - Values are always civil YYYY-MM-DD strings; the public API performs no Date or time-zone conversion.
   - Entry is the engine's native per-segment input; there is no digit-stream parser and no MMDDYYYY or YYYYMMDD reordering.

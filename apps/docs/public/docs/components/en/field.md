@@ -58,7 +58,7 @@ whenToUse:
 notes:
   - Field does not own the value or validation state; the control owns the value and invalid is the app result.
   - invalid controls the error state, hasError tells the client composition that a Field.Error child exists, and Field.Error renders only when invalid is true.
-  - Field.Root required propagates native required and renders a visible required marker after the label; set noValidate on the form when onSubmit should run XUI validation.
+  - Field.Root required propagates native required and renders a visible required marker after the label; the marker follows the label's own Field context and does not leak into nested or wrapped optional fields. Set noValidate on the form when onSubmit should run XUI validation.
   - In Server Components the client cannot inspect server-rendered children, so pass hasDescription and hasError explicitly.
   - Use InputGroup for prefixes or attached actions instead of hand-wiring ids and ARIA around Field.
 keywords:

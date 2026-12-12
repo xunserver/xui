@@ -119,6 +119,7 @@ export const FieldLabel = forwardRef<HTMLLabelElement, FieldLabelProps>(function
       htmlFor={field.group ? undefined : (htmlFor ?? field.controlId)}
       className={joinClassNames('x-field-label', className)}
       data-disabled={field.disabled ? '' : undefined}
+      data-required={field.required ? '' : undefined}
     >
       {children}
     </label>

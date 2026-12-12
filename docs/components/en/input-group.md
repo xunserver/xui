@@ -59,6 +59,7 @@ notes:
   - Prefix or suffix text does not replace a label; Field still provides the label.
   - Do not cram multiple independent inputs into one InputGroup; compose them with Field.
   - Attached buttons need accessible names; do not rely on an icon alone.
+  - A focused child action paints its full outline outside the rounded group boundary.
 keywords:
   - input group
   - prefix

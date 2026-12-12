@@ -483,10 +483,10 @@ export function DatePickerTrigger({ children, ...props }: DatePickerTriggerProps
   return (
     <Popover.Trigger
       {...props}
-      aria-label={props['aria-label'] ?? (children === undefined ? 'Open calendar' : undefined)}
+      aria-label={props['aria-label'] ?? (children == null ? 'Open calendar' : undefined)}
       className={[
         'x-date-picker-trigger',
-        children === undefined ? undefined : 'x-date-picker-trigger--text',
+        children == null ? undefined : 'x-date-picker-trigger--text',
         props.className,
       ]
         .filter(Boolean)
@@ -583,11 +583,11 @@ export function DatePickerClear({ children, ...props }: DatePickerClearProps) {
     <button
       {...props}
       type="button"
-      aria-label={props['aria-label'] ?? (children === undefined ? 'Clear' : undefined)}
+      aria-label={props['aria-label'] ?? (children == null ? 'Clear' : undefined)}
       disabled={disabled || readOnly}
       className={[
         'x-date-picker-clear',
-        children === undefined ? undefined : 'x-date-picker-clear--text',
+        children == null ? undefined : 'x-date-picker-clear--text',
       ]
         .filter(Boolean)
         .join(' ')}

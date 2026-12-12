@@ -240,6 +240,13 @@
   min-width: 0;
 }
 
+.ds-p1-scroll-x {
+  min-width: 0;
+  overflow-x: auto;
+  padding: 5px;
+  margin: -5px;
+}
+
 .ds-p1-row .x-input,
 .ds-p1-row .x-select-trigger {
   max-width: 100%;
@@ -288,7 +295,10 @@
   min-width: 0;
   overflow-x: auto;
   overscroll-behavior-x: contain;
-  padding-block: 2px;
+  /* Leave room for the 2px outline + 2px offset on every edge; the negative
+     margins keep the composition height unchanged. */
+  padding: 5px;
+  margin: -5px;
 }
 
 .ds-demo-toolbar {
@@ -308,6 +318,9 @@
 }
 
 .ds-demo-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--x-space-1) var(--x-space-3);
   margin: 0;
   color: var(--x-muted-foreground);
   font-size: var(--x-font-size-xs);

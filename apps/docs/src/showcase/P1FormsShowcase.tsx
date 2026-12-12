@@ -41,6 +41,15 @@ const copy = {
     split: '拆分',
     merge: '合并',
     refresh: '刷新',
+    layoutSplit: '布局：拆分',
+    layoutMerged: '布局：合并',
+    refreshed: (count: number) => `刷新 ${count} 次`,
+    todayOn: '仅今日',
+    todayOff: '全部日期',
+    symbolAll: '全部标的',
+    notApplied: '尚未应用',
+    appliedSnapshot: (view: string, venue: string, today: string, symbol: string) =>
+      `已应用：${view} · ${venue} · ${today} · ${symbol}`,
     viewTable: '表格',
     viewList: '列表',
     viewBoard: '看板',
@@ -59,6 +68,7 @@ const copy = {
     notesPlaceholder: '为这个策略添加说明',
     quantity: '数量',
     quantityHelp: '范围 1–1000，允许小数。',
+    quantityError: '请输入 1–1000 之间且符合 0.5 步进的数值。',
     readonlyValue: '只读值',
     readonlyHelp: '只读字段仍可聚焦和复制。',
     disabledValue: '禁用字段',
@@ -79,6 +89,8 @@ const copy = {
     timezone: '时区',
     timezoneLong: 'Asia/Shanghai（中国标准时间）',
     invalidDate: '结束日期不能早于开始日期。',
+    rangeInvalid: '日期范围无效：开始日期晚于结束日期。',
+    dateHelp: '结束日期需不早于开始日期；可输入或从日历选择。',
     calendar: '快速选择',
     clear: '清除',
     dateRange: (start: string, end: string) => `范围 ${start || '未选择'} → ${end || '未选择'}`,
@@ -99,6 +111,15 @@ const copy = {
     split: 'Split',
     merge: 'Merge',
     refresh: 'Refresh',
+    layoutSplit: 'Layout: split',
+    layoutMerged: 'Layout: merged',
+    refreshed: (count: number) => `Refreshed ${count}×`,
+    todayOn: 'Today only',
+    todayOff: 'All dates',
+    symbolAll: 'All symbols',
+    notApplied: 'Not applied',
+    appliedSnapshot: (view: string, venue: string, today: string, symbol: string) =>
+      `Applied: ${view} · ${venue} · ${today} · ${symbol}`,
     viewTable: 'Table',
     viewList: 'List',
     viewBoard: 'Board',
@@ -117,6 +138,7 @@ const copy = {
     notesPlaceholder: 'Add a note for this strategy',
     quantity: 'Quantity',
     quantityHelp: 'Range 1–1000, decimals allowed.',
+    quantityError: 'Enter a value from 1–1000 in 0.5 steps.',
     readonlyValue: 'Read-only value',
     readonlyHelp: 'Read-only fields stay focusable and copyable.',
     disabledValue: 'Disabled field',
@@ -137,6 +159,8 @@ const copy = {
     timezone: 'Time zone',
     timezoneLong: 'Asia/Shanghai (China Standard Time)',
     invalidDate: 'The end date cannot be earlier than the start date.',
+    rangeInvalid: 'Invalid range: the start date is after the end date.',
+    dateHelp: 'The end date must not be earlier than the start date; type it or pick it from the calendar.',
     calendar: 'Quick select',
     clear: 'Clear',
     dateRange: (start: string, end: string) =>
@@ -149,12 +173,14 @@ const copy = {
 function Group({
   title,
   children,
+  testId,
 }: {
   title: string
   children: ReactNode
+  testId?: string | undefined
 }) {
   return (
-    <div className="ds-p1-group">
+    <div className="ds-p1-group" data-testid={testId}>
       <h3>{title}</h3>
       <div className="ds-p1-blocks">{children}</div>
     </div>
@@ -176,7 +202,14 @@ function ToolbarDemo({ t, lang }: { t: Copy; lang: Lang }) {
   const [venue, setVenue] = useState('all')
   const [query, setQuery] = useState('')
   const [selected, setSelected] = useState('')
-  const [applied, setApplied] = useState(false)
+  const [layout, setLayout] = useState<'split' | 'merged'>('split')
+  const [refreshCount, setRefreshCount] = useState(0)
+  const [appliedSnapshot, setAppliedSnapshot] = useState<{
+    view: string
+    venue: string
+    today: boolean
+    symbol: string
+  } | null>(null)
   const symbols = useMemo<Array<readonly [string, string]>>(
     () => [
       ['aapl', 'AAPL · Apple Inc.'],
@@ -194,6 +227,25 @@ function ToolbarDemo({ t, lang }: { t: Copy; lang: Lang }) {
     view === 'table' ? t.viewTable : view === 'list' ? t.viewList : t.viewBoard
   const venueLabel =
     venue === 'all' ? t.allVenues : venue === 'long' ? t.longText : venue.toUpperCase()
+  const symbolLabel = symbols.find(([value]) => value === selected)?.[1] ?? t.symbolAll
+  const todayLabel = pressed ? t.todayOn : t.todayOff
+  const appliedView = appliedSnapshot
+    ? appliedSnapshot.view === 'table'
+      ? t.viewTable
+      : appliedSnapshot.view === 'list'
+        ? t.viewList
+        : t.viewBoard
+    : ''
+  const appliedVenue = appliedSnapshot
+    ? appliedSnapshot.venue === 'all'
+      ? t.allVenues
+      : appliedSnapshot.venue === 'long'
+        ? t.longText
+        : appliedSnapshot.venue.toUpperCase()
+    : ''
+  const appliedSymbol = appliedSnapshot
+    ? (symbols.find(([value]) => value === appliedSnapshot.symbol)?.[1] ?? t.symbolAll)
+    : ''
 
   return (
     <div className="ds-demo-block" data-testid="p1-compact-toolbar">
@@ -201,21 +253,47 @@ function ToolbarDemo({ t, lang }: { t: Copy; lang: Lang }) {
         <h3>{t.toolbarTitle}</h3>
         <p>{t.toolbarLede}</p>
       </header>
-      <div className="ds-demo-toolbar-scroll">
+      <div
+        className="ds-demo-toolbar-scroll"
+        data-testid="p1-toolbar-scroll"
+        onFocus={(event) => {
+          const container = event.currentTarget
+          const target = event.target as HTMLElement
+          const targetBox = target.getBoundingClientRect()
+          const containerBox = container.getBoundingClientRect()
+          if (targetBox.left < containerBox.left) {
+            container.scrollLeft -= containerBox.left - targetBox.left + 5
+          } else if (targetBox.right > containerBox.right) {
+            container.scrollLeft += targetBox.right - containerBox.right + 5
+          }
+        }}
+      >
         <div className="ds-demo-toolbar" role="toolbar" aria-label={t.toolbarTitle}>
           <ButtonGroup aria-label={lang === 'zh' ? '布局' : 'Layout'}>
-            <Button variant="outline">
+            <Button
+              variant="outline"
+              aria-pressed={layout === 'split'}
+              onClick={() => setLayout('split')}
+            >
               {t.split}
             </Button>
-            <Button variant="outline">
+            <Button
+              variant="outline"
+              aria-pressed={layout === 'merged'}
+              onClick={() => setLayout('merged')}
+            >
               {t.merge}
             </Button>
           </ButtonGroup>
-          <IconButton label={t.refresh} variant="ghost">
+          <IconButton
+            label={t.refresh}
+            variant="ghost"
+            onClick={() => setRefreshCount((count) => count + 1)}
+          >
             <span aria-hidden="true">↻</span>
           </IconButton>
           <Toggle pressed={pressed} onPressedChange={setPressed} variant="ghost">
-            {lang === 'zh' ? '仅今日' : 'Today'}
+            {todayLabel}
           </Toggle>
           <ToggleGroup.Root
             type="single"
@@ -275,40 +353,88 @@ function ToolbarDemo({ t, lang }: { t: Copy; lang: Lang }) {
               </Select.Item>
             </Select.Content>
           </Select.Root>
-          <Button variant="primary" onClick={() => setApplied(true)}>
+          <Button
+            variant="primary"
+            onClick={() =>
+              setAppliedSnapshot({ view, venue, today: pressed, symbol: selected })
+            }
+          >
             {t.apply}
           </Button>
         </div>
       </div>
-      <p className="ds-demo-status" role="status">
-        {applied ? `${t.applied} · ${viewLabel} · ${venueLabel}` : `${viewLabel} · ${venueLabel}`}
+      <p className="ds-demo-status" role="status" data-testid="p1-toolbar-status">
+        <span>{`${viewLabel} · ${venueLabel} · ${todayLabel} · ${symbolLabel}`}</span>
+        <span data-testid="p1-toolbar-applied">
+          {appliedSnapshot
+            ? t.appliedSnapshot(
+                appliedView,
+                appliedVenue,
+                appliedSnapshot.today ? t.todayOn : t.todayOff,
+                appliedSymbol,
+              )
+            : t.notApplied}
+        </span>
+        <span>
+          {layout === 'split' ? t.layoutSplit : t.layoutMerged} · {t.refreshed(refreshCount)}
+        </span>
       </p>
     </div>
   )
 }
 
 function SettingsDemo({ t, lang }: { t: Copy; lang: Lang }) {
-  const [name, setName] = useState('Momentum')
-  const [notes, setNotes] = useState('')
-  const [quantity, setQuantity] = useState<number | string>(120)
-  const [alerts, setAlerts] = useState(true)
-  const [compact, setCompact] = useState(false)
-  const [mode, setMode] = useState('limit')
-  const [refresh, setRefresh] = useState(true)
+  const defaults = {
+    name: 'Momentum',
+    notes: '',
+    quantity: '120' as number | string,
+    alerts: true,
+    compact: false,
+    mode: 'limit',
+    refresh: true,
+  }
+  const [name, setName] = useState(defaults.name)
+  const [notes, setNotes] = useState(defaults.notes)
+  const [quantity, setQuantity] = useState<number | string>(defaults.quantity)
+  const [alerts, setAlerts] = useState(defaults.alerts)
+  const [compact, setCompact] = useState(defaults.compact)
+  const [mode, setMode] = useState(defaults.mode)
+  const [refresh, setRefresh] = useState(defaults.refresh)
   const [saved, setSaved] = useState(false)
-  const [touched, setTouched] = useState(false)
-  const invalidName = touched && name.trim() === ''
+  const [attempted, setAttempted] = useState(false)
 
+  const quantityNumber = Number(quantity)
+  const invalidName = attempted && name.trim() === ''
+  const invalidQuantity =
+    attempted &&
+    (!Number.isFinite(quantityNumber) ||
+      quantityNumber < 1 ||
+      quantityNumber > 1000 ||
+      Math.abs(quantityNumber * 2 - Math.round(quantityNumber * 2)) > 1e-9)
+
+  const markDirty = () => setSaved(false)
+  const updateName = (value: string) => {
+    setName(value)
+    markDirty()
+  }
+  const updateNotes = (value: string) => {
+    setNotes(value)
+    markDirty()
+  }
+  const updateQuantity = (value: number | string) => {
+    setQuantity(value)
+    markDirty()
+  }
   const reset = () => {
-    setName('Momentum')
-    setNotes('')
-    setQuantity(120)
-    setAlerts(true)
-    setCompact(false)
-    setMode('limit')
-    setRefresh(true)
+    setName(defaults.name)
+    setNotes(defaults.notes)
+    setQuantity(defaults.quantity)
+    setAlerts(defaults.alerts)
+    setCompact(defaults.compact)
+    setMode(defaults.mode)
+    setRefresh(defaults.refresh)
     setSaved(false)
-    setTouched(false)
+    setAttempted(false)
   }
 
   return (
@@ -322,8 +448,19 @@ function SettingsDemo({ t, lang }: { t: Copy; lang: Lang }) {
         noValidate
         onSubmit={(event) => {
           event.preventDefault()
-          setTouched(true)
-          if (name.trim() === '') return
+          setAttempted(true)
+          if (name.trim() === '' || invalidQuantity || !Number.isFinite(quantityNumber)) {
+            setSaved(false)
+            return
+          }
+          const validQuantity =
+            quantityNumber >= 1 &&
+            quantityNumber <= 1000 &&
+            Math.abs(quantityNumber * 2 - Math.round(quantityNumber * 2)) <= 1e-9
+          if (!validQuantity) {
+            setSaved(false)
+            return
+          }
           setSaved(true)
         }}
         onReset={reset}
@@ -334,7 +471,7 @@ function SettingsDemo({ t, lang }: { t: Copy; lang: Lang }) {
             <Input
               name="display-name"
               value={name}
-              onChange={(event) => setName(event.target.value)}
+              onChange={(event) => updateName(event.target.value)}
               aria-invalid={invalidName ? true : undefined}
             />
             {invalidName ? <Field.Error>{t.nameRequired}</Field.Error> : <Field.Description>{t.displayNameHelp}</Field.Description>}
@@ -346,10 +483,10 @@ function SettingsDemo({ t, lang }: { t: Copy; lang: Lang }) {
               rows={3}
               value={notes}
               placeholder={t.notesPlaceholder}
-              onChange={(event) => setNotes(event.target.value)}
+              onChange={(event) => updateNotes(event.target.value)}
             />
           </Field.Root>
-          <Field.Root>
+          <Field.Root invalid={invalidQuantity} hasError>
             <Field.Label>{t.quantity}</Field.Label>
             <NumberField
               name="quantity"
@@ -357,9 +494,10 @@ function SettingsDemo({ t, lang }: { t: Copy; lang: Lang }) {
               max={1000}
               step={0.5}
               value={quantity}
-              onChange={(event) => setQuantity(event.target.value)}
+              onChange={(event) => updateQuantity(event.target.value)}
+              aria-invalid={invalidQuantity ? true : undefined}
             />
-            <Field.Description>{t.quantityHelp}</Field.Description>
+            {invalidQuantity ? <Field.Error>{t.quantityError}</Field.Error> : <Field.Description>{t.quantityHelp}</Field.Description>}
           </Field.Root>
         </div>
         <div className="ds-settings-column">
@@ -374,21 +512,49 @@ function SettingsDemo({ t, lang }: { t: Copy; lang: Lang }) {
           </Field.Root>
           <div className="ds-settings-choice">
             <label className="ds-check-row">
-              <Checkbox aria-label={t.alerts} checked={alerts} onCheckedChange={(value) => setAlerts(value === true)} />
+              <Checkbox
+                aria-label={t.alerts}
+                checked={alerts}
+                onCheckedChange={(value) => {
+                  setAlerts(value === true)
+                  markDirty()
+                }}
+              />
               <span>{t.alerts}</span>
             </label>
             <label className="ds-check-row">
-              <Checkbox aria-label={t.compactRows} checked={compact} onCheckedChange={(value) => setCompact(value === true)} />
+              <Checkbox
+                aria-label={t.compactRows}
+                checked={compact}
+                onCheckedChange={(value) => {
+                  setCompact(value === true)
+                  markDirty()
+                }}
+              />
               <span>{t.compactRows}</span>
             </label>
             <label className="ds-check-row">
-              <Switch aria-label={t.autoRefresh} checked={refresh} onCheckedChange={setRefresh} />
+              <Switch
+                aria-label={t.autoRefresh}
+                checked={refresh}
+                onCheckedChange={(value) => {
+                  setRefresh(value)
+                  markDirty()
+                }}
+              />
               <span>{t.autoRefresh}</span>
             </label>
           </div>
           <Field.Root group>
             <Field.Label>{t.orderType}</Field.Label>
-            <RadioGroup value={mode} onValueChange={setMode} aria-label={t.orderType}>
+            <RadioGroup
+              value={mode}
+              onValueChange={(value) => {
+                setMode(value)
+                markDirty()
+              }}
+              aria-label={t.orderType}
+            >
               <Radio value="market">{t.market}</Radio>
               <Radio value="limit">{t.limit}</Radio>
               <Radio value="stop">{t.stop}</Radio>
@@ -402,7 +568,7 @@ function SettingsDemo({ t, lang }: { t: Copy; lang: Lang }) {
               {t.reset}
             </Button>
             {saved ? (
-              <span className="ds-demo-status" role="status">
+              <span className="ds-demo-status" role="status" data-testid="p1-settings-saved">
                 {t.saved}
               </span>
             ) : null}
@@ -418,6 +584,7 @@ function TimeFilterDemo({ t, lang }: { t: Copy; lang: Lang }) {
   const [end, setEnd] = useState<XDate | null>('2026-03-05')
   const [month, setMonth] = useState<XDate>('2026-03-01')
   const [zone, setZone] = useState('shanghai')
+  const rangeInvalid = start !== null && end !== null && start > end
 
   return (
     <div className="ds-demo-block" data-testid="p1-time-filter">
@@ -427,21 +594,38 @@ function TimeFilterDemo({ t, lang }: { t: Copy; lang: Lang }) {
       </header>
       <div className="ds-time-layout">
         <div className="ds-time-controls">
-          <Field.Root>
+          <Field.Root invalid={rangeInvalid}>
             <Field.Label>{t.startDate}</Field.Label>
-            <DatePicker.Root value={start} onValueChange={setStart} today="2026-03-05">
+            <DatePicker.Root
+              value={start}
+              onValueChange={setStart}
+              invalid={rangeInvalid}
+              today="2026-03-05"
+            >
               <DatePicker.Input aria-label={t.startDate} />
               <DatePicker.Trigger />
               <DatePicker.Content />
             </DatePicker.Root>
           </Field.Root>
-          <Field.Root>
+          <Field.Root invalid={rangeInvalid} hasError>
             <Field.Label>{t.endDate}</Field.Label>
-            <DatePicker.Root value={end} onValueChange={setEnd} today="2026-03-05">
+            <DatePicker.Root
+              value={end}
+              onValueChange={setEnd}
+              invalid={rangeInvalid}
+              today="2026-03-05"
+            >
               <DatePicker.Input aria-label={t.endDate} />
               <DatePicker.Trigger />
               <DatePicker.Content />
             </DatePicker.Root>
+            {rangeInvalid ? (
+              <Field.Error>
+                <span data-testid="p1-range-error">{t.rangeInvalid}</span>
+              </Field.Error>
+            ) : (
+              <Field.Description>{t.dateHelp}</Field.Description>
+            )}
           </Field.Root>
           <Field.Root>
             <Field.Label>{t.timezone}</Field.Label>
@@ -462,16 +646,7 @@ function TimeFilterDemo({ t, lang }: { t: Copy; lang: Lang }) {
               </Select.Content>
             </Select.Root>
           </Field.Root>
-          <Field.Root invalid hasError>
-            <Field.Label>{lang === 'zh' ? '错误示例' : 'Error example'}</Field.Label>
-            <DatePicker.Root invalid today="2026-03-05">
-              <DatePicker.Input aria-label={lang === 'zh' ? '错误示例' : 'Error example'} />
-              <DatePicker.Trigger />
-              <DatePicker.Content />
-            </DatePicker.Root>
-            <Field.Error>{t.invalidDate}</Field.Error>
-          </Field.Root>
-          <p className="ds-demo-status" role="status">
+          <p className="ds-demo-status" role="status" data-testid="p1-date-range">
             {t.dateRange(start ?? '', end ?? '')}
           </p>
         </div>
@@ -505,7 +680,7 @@ export function P1FormsShowcase({ lang }: { lang: Lang }) {
           <p>{t.matrixLede}</p>
         </header>
         <div className="ds-p1-matrix" data-testid="p1-component-matrix">
-          <Group title={t.actions}>
+          <Group title={t.actions} testId="p1-group-actions">
             <Block title="Button">
               <div className="ds-p1-stack">
                 <div className="ds-p1-row">
@@ -526,21 +701,30 @@ export function P1FormsShowcase({ lang }: { lang: Lang }) {
               </div>
             </Block>
             <Block title="IconButton">
-              <IconButton label={t.refresh}>
-                <span aria-hidden="true">↻</span>
-              </IconButton>
-              <IconButton label={t.refresh} variant="outline">
-                <span aria-hidden="true">↻</span>
-              </IconButton>
-              <IconButton label={t.refresh} variant="ghost">
-                <span aria-hidden="true">↻</span>
-              </IconButton>
-              <IconButton label={t.refresh} loading>
-                <span aria-hidden="true">↻</span>
-              </IconButton>
-              <IconButton label={t.refresh} disabled>
-                <span aria-hidden="true">↻</span>
-              </IconButton>
+              <div className="ds-p1-stack">
+                <div className="ds-p1-row">
+                  {(['primary', 'secondary', 'outline', 'ghost', 'danger'] as const).map((variant) => (
+                    <IconButton key={variant} label={`${t.refresh} ${variant}`} variant={variant}>
+                      <span aria-hidden="true">↻</span>
+                    </IconButton>
+                  ))}
+                </div>
+                <div className="ds-p1-row">
+                  {(['xs', 'sm', 'md', 'lg'] as const).map((size) => (
+                    <IconButton key={size} label={`${t.refresh} ${size}`} size={size}>
+                      <span aria-hidden="true">↻</span>
+                    </IconButton>
+                  ))}
+                </div>
+                <div className="ds-p1-row">
+                  <IconButton label={`${t.refresh} loading`} loading>
+                    <span aria-hidden="true">↻</span>
+                  </IconButton>
+                  <IconButton label={`${t.refresh} disabled`} disabled>
+                    <span aria-hidden="true">↻</span>
+                  </IconButton>
+                </div>
+              </div>
             </Block>
             <Block title="ButtonGroup">
               <ButtonGroup aria-label={lang === 'zh' ? '水平组' : 'Horizontal group'}>
@@ -556,27 +740,81 @@ export function P1FormsShowcase({ lang }: { lang: Lang }) {
               </ButtonGroup>
             </Block>
             <Block title="Toggle">
-              <Toggle defaultPressed>{lang === 'zh' ? '已按下' : 'Pressed'}</Toggle>
-              <Toggle>{lang === 'zh' ? '未按下' : 'Unpressed'}</Toggle>
-              <Toggle variant="primary" defaultPressed>
-                Primary
-              </Toggle>
-              <Toggle disabled>{lang === 'zh' ? '禁用' : 'Disabled'}</Toggle>
+              <div className="ds-p1-stack">
+                <div className="ds-p1-row">
+                  {(['primary', 'secondary', 'outline', 'ghost', 'danger'] as const).map((variant) => (
+                    <Toggle key={variant} variant={variant} defaultPressed>
+                      {variant}
+                    </Toggle>
+                  ))}
+                  <Toggle>{lang === 'zh' ? '未按下' : 'Unpressed'}</Toggle>
+                </div>
+                <div className="ds-p1-row">
+                  {(['xs', 'sm', 'md', 'lg'] as const).map((size) => (
+                    <Toggle key={size} size={size} defaultPressed>
+                      {size.toUpperCase()}
+                    </Toggle>
+                  ))}
+                </div>
+                <div className="ds-p1-row">
+                  <Toggle defaultPressed disabled>
+                    {lang === 'zh' ? '禁用按下' : 'Disabled pressed'}
+                  </Toggle>
+                  <Toggle disabled>{lang === 'zh' ? '禁用未按下' : 'Disabled unpressed'}</Toggle>
+                </div>
+              </div>
             </Block>
             <Block title="ToggleGroup">
-              <ToggleGroup.Root type="single" defaultValue="table" aria-label={t.viewTable}>
-                <ToggleGroup.Item value="table">{t.viewTable}</ToggleGroup.Item>
-                <ToggleGroup.Item value="list">{t.viewList}</ToggleGroup.Item>
-                <ToggleGroup.Item value="board">{t.viewBoard}</ToggleGroup.Item>
-              </ToggleGroup.Root>
-              <ToggleGroup.Root type="multiple" defaultValue={['alerts']} aria-label={t.alerts}>
-                <ToggleGroup.Item value="alerts">{t.alerts}</ToggleGroup.Item>
-                <ToggleGroup.Item value="rows">{t.compactRows}</ToggleGroup.Item>
-              </ToggleGroup.Root>
+              <div className="ds-p1-stack">
+                <ToggleGroup.Root type="single" defaultValue="table" aria-label={t.viewTable}>
+                  <ToggleGroup.Item value="table">{t.viewTable}</ToggleGroup.Item>
+                  <ToggleGroup.Item value="list">{t.viewList}</ToggleGroup.Item>
+                  <ToggleGroup.Item value="board">{t.viewBoard}</ToggleGroup.Item>
+                </ToggleGroup.Root>
+                <ToggleGroup.Root
+                  type="single"
+                  defaultValue="a"
+                  orientation="vertical"
+                  aria-label={`${t.viewTable} vertical`}
+                >
+                  <ToggleGroup.Item value="a">{t.viewTable}</ToggleGroup.Item>
+                  <ToggleGroup.Item value="b">{t.viewList}</ToggleGroup.Item>
+                </ToggleGroup.Root>
+                <ToggleGroup.Root type="multiple" defaultValue={['alerts']} aria-label={t.alerts}>
+                  <ToggleGroup.Item value="alerts">{t.alerts}</ToggleGroup.Item>
+                  <ToggleGroup.Item value="rows">{t.compactRows}</ToggleGroup.Item>
+                </ToggleGroup.Root>
+                <div className="ds-p1-scroll-x">
+                  <ToggleGroup.Root
+                    type="single"
+                    defaultValue="one"
+                    aria-label={`${t.viewTable} variants`}
+                  >
+                    {(['primary', 'secondary', 'outline', 'ghost', 'danger'] as const).map((variant) => (
+                      <ToggleGroup.Item key={variant} value={variant} variant={variant}>
+                        {variant}
+                      </ToggleGroup.Item>
+                    ))}
+                  </ToggleGroup.Root>
+                </div>
+                <div className="ds-p1-scroll-x">
+                  <ToggleGroup.Root
+                    type="single"
+                    defaultValue="md"
+                    aria-label={`${t.viewTable} sizes`}
+                  >
+                    {(['xs', 'sm', 'md', 'lg'] as const).map((size) => (
+                      <ToggleGroup.Item key={size} value={size} size={size}>
+                        {size.toUpperCase()}
+                      </ToggleGroup.Item>
+                    ))}
+                  </ToggleGroup.Root>
+                </div>
+              </div>
             </Block>
           </Group>
 
-          <Group title={t.inputs}>
+          <Group title={t.inputs} testId="p1-group-inputs">
             <Block title="Input">
               <Input aria-label={lang === 'zh' ? '默认输入' : 'Default input'} placeholder={lang === 'zh' ? '占位符' : 'Placeholder'} />
               <Input aria-label={lang === 'zh' ? '已填写' : 'Filled'} defaultValue="AAPL" />
@@ -593,7 +831,12 @@ export function P1FormsShowcase({ lang }: { lang: Lang }) {
               <InputGroup.Root>
                 <Input aria-label={lang === 'zh' ? '带操作' : 'With action'} defaultValue="AAPL" />
                 <InputGroup.Action>
-                  <IconButton label={t.clear} size="sm" variant="ghost">
+                  <IconButton
+                    data-testid="p1-input-group-action"
+                    label={t.clear}
+                    size="sm"
+                    variant="ghost"
+                  >
                     <span aria-hidden="true">×</span>
                   </IconButton>
                 </InputGroup.Action>
@@ -621,6 +864,20 @@ export function P1FormsShowcase({ lang }: { lang: Lang }) {
                 <Field.Label>{t.disabledValue}</Field.Label>
                 <Input disabled defaultValue="—" />
               </Field.Root>
+              <Field.Root required>
+                <Field.Label>{lang === 'zh' ? '外层必填' : 'Outer required'}</Field.Label>
+                <Input aria-label={lang === 'zh' ? '外层必填' : 'Outer required'} defaultValue="outer" />
+                <Field.Root>
+                  <Field.Label>{lang === 'zh' ? '内层可选' : 'Inner optional'}</Field.Label>
+                  <Input aria-label={lang === 'zh' ? '内层可选' : 'Inner optional'} defaultValue="inner" />
+                </Field.Root>
+                <Field.Root>
+                  <div>
+                    <Field.Label>{lang === 'zh' ? '包装可选' : 'Wrapped optional'}</Field.Label>
+                  </div>
+                  <Input aria-label={lang === 'zh' ? '包装可选' : 'Wrapped optional'} defaultValue="wrapped" />
+                </Field.Root>
+              </Field.Root>
             </Block>
             <Block title="Textarea">
               <Textarea aria-label={t.notes} rows={2} placeholder={t.notesPlaceholder} />
@@ -637,7 +894,7 @@ export function P1FormsShowcase({ lang }: { lang: Lang }) {
             </Block>
           </Group>
 
-          <Group title={t.selection}>
+          <Group title={t.selection} testId="p1-group-selection">
             <Block title="Checkbox">
               <Checkbox aria-label={lang === 'zh' ? '未选中' : 'Unchecked'} />
               <Checkbox aria-label={lang === 'zh' ? '已选中' : 'Checked'} defaultChecked />
@@ -664,7 +921,12 @@ export function P1FormsShowcase({ lang }: { lang: Lang }) {
               <Switch aria-label={lang === 'zh' ? '关闭' : 'Off'} />
               <Switch aria-label={lang === 'zh' ? '开启' : 'On'} defaultChecked />
               <Switch aria-label={lang === 'zh' ? '禁用开关（开）' : 'Disabled switch on'} defaultChecked disabled />
+              <Switch aria-label={lang === 'zh' ? '禁用开关（关）' : 'Disabled switch off'} disabled />
               <Switch aria-label={lang === 'zh' ? '错误' : 'Invalid'} aria-invalid="true" />
+              <div className="ds-p1-row" dir="rtl" data-testid="p1-switch-rtl">
+                <Switch aria-label={lang === 'zh' ? 'RTL 开启' : 'RTL on'} defaultChecked />
+                <Switch aria-label={lang === 'zh' ? 'RTL 关闭' : 'RTL off'} />
+              </div>
             </Block>
             <Block title="Select">
               <Select.Root defaultValue="nasdaq">
@@ -721,10 +983,23 @@ export function P1FormsShowcase({ lang }: { lang: Lang }) {
                 </Combobox.Content>
               </Combobox.Root>
               <Combobox.Root defaultValue="nvda" defaultInputValue="NVIDIA">
-                <Combobox.Input aria-label={t.symbol} placeholder={t.symbolPlaceholder} />
+                <Combobox.Input aria-label={`${t.symbol} selected`} placeholder={t.symbolPlaceholder} />
                 <Combobox.Content>
                   <Combobox.Item value="nvda">NVIDIA</Combobox.Item>
                 </Combobox.Content>
+              </Combobox.Root>
+              <Combobox.Root disabled>
+                <Combobox.Input
+                  aria-label={`${t.symbol} disabled`}
+                  disabled
+                  placeholder={lang === 'zh' ? '禁用' : 'Disabled'}
+                />
+              </Combobox.Root>
+              <Combobox.Root defaultInputValue="0">
+                <Combobox.Input
+                  aria-label={`${t.symbol} invalid`}
+                  aria-invalid="true"
+                />
               </Combobox.Root>
             </Block>
             <Block title="Calendar">
@@ -743,8 +1018,9 @@ export function P1FormsShowcase({ lang }: { lang: Lang }) {
                 <Field.Label>{t.startDate}</Field.Label>
                 <DatePicker.Root defaultValue="2026-03-05" today="2026-03-05">
                   <DatePicker.Input aria-label={t.startDate} />
-                  <DatePicker.Trigger />
+                  <DatePicker.Trigger>{null}</DatePicker.Trigger>
                   <DatePicker.Content />
+                  <DatePicker.Clear>{null}</DatePicker.Clear>
                 </DatePicker.Root>
                 <Field.Description>{t.longText}</Field.Description>
               </Field.Root>

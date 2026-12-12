@@ -196,3 +196,34 @@ describe('Field and Input', () => {
     view.unmount()
   })
 })
+
+describe('Field label ownership', () => {
+  it('marks only the label that belongs to the required Field context', () => {
+    const view = render(
+      createElement(
+        Field.Root,
+        { required: true },
+        createElement(Field.Label, null, 'Outer'),
+        createElement(Input, { 'aria-label': 'Outer' }),
+        createElement(
+          Field.Root,
+          null,
+          createElement(Field.Label, null, 'Inner'),
+          createElement(Input, { 'aria-label': 'Inner' }),
+          createElement(
+            'div',
+            null,
+            createElement(Field.Label, null, 'Wrapped'),
+          ),
+          createElement(Input, { 'aria-label': 'Wrapped' }),
+        ),
+      ),
+    )
+    const labels = [...view.container.querySelectorAll('.x-field-label')]
+    expect(labels.map((label) => label.textContent)).toEqual(['Outer', 'Inner', 'Wrapped'])
+    expect(labels[0]!.hasAttribute('data-required')).toBe(true)
+    expect(labels[1]!.hasAttribute('data-required')).toBe(false)
+    expect(labels[2]!.hasAttribute('data-required')).toBe(false)
+    view.unmount()
+  })
+})

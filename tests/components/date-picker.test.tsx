@@ -1225,3 +1225,22 @@ it('renders an initially open content', () => {
   )
   expect(document.querySelector('[data-testid="date-picker-content"]')).not.toBeNull()
 })
+
+it('keeps default names and icon fallbacks for null children', () => {
+  const view = render(
+    <LocaleProvider locale="en-US">
+      <DatePicker.Root today="2026-03-05" defaultValue="2026-03-05">
+        <DatePicker.Input />
+        <DatePicker.Trigger>{null}</DatePicker.Trigger>
+        <DatePicker.Content />
+        <DatePicker.Clear>{null}</DatePicker.Clear>
+      </DatePicker.Root>
+    </LocaleProvider>,
+  )
+  const trigger = view.container.querySelector('[data-testid="date-picker-trigger"]') as HTMLButtonElement
+  const clear = view.container.querySelector('[data-testid="date-picker-clear"]') as HTMLButtonElement
+  expect(trigger.getAttribute('aria-label')).toBe('Open calendar')
+  expect(trigger.querySelector('.x-date-picker-trigger-icon')).not.toBeNull()
+  expect(clear.getAttribute('aria-label')).toBe('Clear')
+  expect(clear.querySelector('.x-date-picker-clear-icon')).not.toBeNull()
+})

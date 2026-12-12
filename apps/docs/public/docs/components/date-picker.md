@@ -70,7 +70,7 @@ whenToUse:
   - 日期必须保持为 YYYY-MM-DD 民用字符串、不能发生时区换算时使用。
   - 需要用 Field 提供标签、描述、错误与必填语义时使用。
 notes:
-  - DatePicker.Trigger 与 DatePicker.Clear 默认使用带可访问名称的图标按钮；传入 children 可覆盖为文本。
+  - DatePicker.Trigger 与 DatePicker.Clear 默认使用带可访问名称的图标按钮；省略 children 或传入 null 都回退到默认图标与名称，传入文本则覆盖。
   - 日历浮层复用 Calendar 的公开表面，外层 Popover 不再叠加第二层边框或阴影。
   - 值始终是民用 YYYY-MM-DD 字符串；公开 API 不进行 Date 或时区换算。
   - 输入使用引擎原生的按段录入，没有数字流解析，也不会按 MMDDYYYY 或 YYYYMMDD 重排。
