@@ -41,17 +41,33 @@ interface WorkRow {
   status: RowStatus
 }
 
-const initialRows: WorkRow[] = [
-  { id: '4812', name: 'AAPL · Buy 100', status: 'open' },
-  { id: '4813', name: 'MSFT · Sell 40', status: 'filled' },
-  { id: '4814', name: 'NVDA · Buy 25', status: 'open' },
-  {
-    id: '4815-LONG-8F3A9C1E7B2D4F6A8C0E2B4D6F8A0C2E',
-    name:
-      'LONG IDENTIFIER POSITION WITH A DELIBERATELY LONG UNBROKEN REFERENCE 8F3A9C1E7B2D4F6A8C0E2B4D6F8A0C2E',
-    status: 'cancelled',
-  },
-]
+function rowsFor(lang: Lang): WorkRow[] {
+  return [
+    {
+      id: '4812',
+      name: lang === 'zh' ? 'AAPL · 买入 100' : 'AAPL · Buy 100',
+      status: 'open',
+    },
+    {
+      id: '4813',
+      name: lang === 'zh' ? 'MSFT · 卖出 40' : 'MSFT · Sell 40',
+      status: 'filled',
+    },
+    {
+      id: '4814',
+      name: lang === 'zh' ? 'NVDA · 买入 25' : 'NVDA · Buy 25',
+      status: 'open',
+    },
+    {
+      id: '4815-LONG-8F3A9C1E7B2D4F6A8C0E2B4D6F8A0C2E',
+      name:
+        lang === 'zh'
+          ? '这是一条用于验证长标识符与窄屏换行的持仓记录说明'
+          : 'LONG IDENTIFIER POSITION WITH A DELIBERATELY LONG UNBROKEN REFERENCE 8F3A9C1E7B2D4F6A8C0E2B4D6F8A0C2E',
+      status: 'cancelled',
+    },
+  ]
+}
 
 const copy = {
   zh: {
@@ -552,8 +568,8 @@ function P2ShowcaseBody({ lang }: { lang: Lang }) {
   const t = copy[lang]
   const toast = useToast()
   const [narrow, setNarrow] = useState(false)
-  const [rows, setRows] = useState<WorkRow[]>(initialRows)
-  const [selectedId, setSelectedId] = useState<string | null>(initialRows[0]?.id ?? null)
+  const [rows, setRows] = useState<WorkRow[]>(() => rowsFor(lang))
+  const [selectedId, setSelectedId] = useState<string | null>(() => rowsFor(lang)[0]?.id ?? null)
   const [filter, setFilter] = useState('')
   const [statusFilter, setStatusFilter] = useState<Record<RowStatus, boolean>>({
     open: true,
@@ -623,8 +639,9 @@ function P2ShowcaseBody({ lang }: { lang: Lang }) {
   }
 
   const resetWorkspace = () => {
-    setRows(initialRows)
-    setSelectedId(initialRows[0]?.id ?? null)
+    const nextRows = rowsFor(lang)
+    setRows(nextRows)
+    setSelectedId(nextRows[0]?.id ?? null)
     setFilter('')
     setStatusFilter({ open: true, filled: true, cancelled: true })
     setSortBy('created')
@@ -1785,7 +1802,7 @@ function WorkspaceArea({
           </p>
           {selected !== null ? (
             <p className="p2-note">
-              {lang === 'zh' ? '当前选择' : 'Current selection'}: #{selected.id}
+              {lang === 'zh' ? `当前选择：${selected.id}` : `Current selection: ${selected.id}`}
             </p>
           ) : null}
         </div>

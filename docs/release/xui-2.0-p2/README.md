@@ -133,7 +133,9 @@ Environment: Node 24.21.0, pnpm 11.25.0, Playwright Chromium 140.0.7339.16.
 ```text
 pnpm verify                 -> PASS (887 unit/architecture/docs tests, build, typecheck, consumer, pack, contracts, four timezones)
 pnpm docs:check             -> PASS
+pnpm test:docs              -> PASS (152 tests)
 pnpm docs:visual:evidence   -> PASS (19 tests)
+pnpm site:check             -> PASS (13 tests, X_SITE_PORT=14192)
 pnpm test:visual            -> PASS (18 passed, 12 skipped; 57 reviewed baselines)
 pnpm test:browser           -> PASS (565 passed, 843 skipped, 0 failed)
 pnpm test:artifact          -> PASS (2 tests)

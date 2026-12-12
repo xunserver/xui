@@ -376,9 +376,6 @@ export default function AlertDialogLong() {
               linked audit entries remain read-only for thirty days. Downstream statements keep a
               reference to the deleted identifiers so reconciliation can still explain the change.
             </p>
-            <p style={{ margin: '8px 0 0' }}>
-              删除后无法恢复。关联的审计记录与对账单仍会保留只读引用，用于后续核对。
-            </p>
           </AlertDialog.Body>
           <AlertDialog.Footer>
             <AlertDialog.Cancel>Cancel</AlertDialog.Cancel>

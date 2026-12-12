@@ -129,7 +129,7 @@ node docs/release/xui-2.0-p2/capture.mjs \
 ## 8. Known constraints
 
 - Menu shortcut text is display-only; the component does not register global shortcuts.
-- The Token "queue limit 2" is a showcase provider configuration, not a new default; the public default remains `max = 4`.
+- The "queue limit 2" is a showcase provider configuration, not a new default; the public default remains `max = 4`.
 - Native Select/NumberField platform menus and steppers remain OS-owned and are outside P2.
 - DataGrid remains P4; the integrated workspace uses public layout primitives, while every overlay/feedback component is real.
 - `docs/architecture.md` remains absent from the tree (recorded in #77); this issue uses the ADRs, design docs, and architecture tests.

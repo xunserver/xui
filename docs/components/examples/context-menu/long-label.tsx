@@ -14,7 +14,6 @@ export default function ContextMenuLongLabel() {
         <ContextMenu.Content>
           <ContextMenu.Label>Volume</ContextMenu.Label>
           <ContextMenu.Item typeaheadText={longEnglish}>{longEnglish}</ContextMenu.Item>
-          <ContextMenu.Item typeaheadText="常量成交量">这是一个用于验证窄屏换行与视口避让的较长中文菜单项说明</ContextMenu.Item>
           <ContextMenu.Separator />
           <ContextMenu.Item typeaheadText="Copy">Copy</ContextMenu.Item>
         </ContextMenu.Content>
