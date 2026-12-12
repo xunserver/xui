@@ -552,11 +552,15 @@ test.describe('P2 integrated workspace', () => {
     const menu = page.getByTestId('p2-menu-anatomy')
     await menu.waitFor()
     const before = await menu.evaluate((element) => getComputedStyle(element).backgroundColor)
+    const densityBefore = await menu.evaluate((element) => getComputedStyle(element).paddingTop)
     await page.evaluate(() => {
       document.documentElement.dataset.xTheme = 'trading-light'
+      document.documentElement.dataset.xDensity = 'comfortable'
     })
     const after = await menu.evaluate((element) => getComputedStyle(element).backgroundColor)
+    const densityAfter = await menu.evaluate((element) => getComputedStyle(element).paddingTop)
     expect(parseColor(after)).not.toEqual(parseColor(before))
+    expect(densityAfter).not.toBe(densityBefore)
   })
 })
 
