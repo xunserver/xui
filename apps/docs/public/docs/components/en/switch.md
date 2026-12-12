@@ -49,6 +49,7 @@ notes:
   - Use Checkbox when the choice should apply only after the user saves.
   - Associate a label with the switch and explain the effect of turning it on.
   - Toggle feedback should be immediate; roll back and explain when an async change fails.
+  - In RTL the checked thumb moves left; both LTR and RTL keep both states inside the track.
 keywords:
   - switch
   - toggle

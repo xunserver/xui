@@ -27,11 +27,22 @@ const useIsomorphicLayoutEffect =
 
 export function readPortalScope(element: Element | null): PortalScope {
   if (element === null) return EMPTY_SCOPE
-  const theme = element.closest('[data-x-theme]')?.getAttribute('data-x-theme')
-  const density = element.closest('[data-x-density]')?.getAttribute('data-x-density')
+  const themeElement = element.closest('[data-x-theme]')
+  const densityElement = element.closest('[data-x-density]')
+  // A scope on the document root is live: omit it from the portal wrapper so
+  // the portaled subtree inherits the current root theme/density. Writing the
+  // mount-time value would pin an already-open or later-opened overlay to the
+  // old theme after a CSS-only switch. Nested explicit scopes still travel.
+  const root = typeof document === 'undefined' ? null : document.documentElement
   return {
-    theme: theme ?? undefined,
-    density: density ?? undefined,
+    theme:
+      themeElement === root
+        ? undefined
+        : (themeElement?.getAttribute('data-x-theme') ?? undefined),
+    density:
+      densityElement === root
+        ? undefined
+        : (densityElement?.getAttribute('data-x-density') ?? undefined),
   }
 }
 

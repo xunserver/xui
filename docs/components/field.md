@@ -60,7 +60,7 @@ whenToUse:
 notes:
   - Field 不持有值或校验状态；值仍由控件控制，invalid 是应用传入的校验结果。
   - invalid 控制错误状态，hasError 告诉客户端存在 Field.Error 子元素；只有 invalid 为 true 时 Field.Error 才渲染。
-  - Field.Root required 会传递原生 required；若想用 onSubmit 运行 XUI 校验，请在表单上设置 noValidate。
+  - Field.Root required 会传递原生 required，并在标签后渲染必填标记；标记跟随标签所属的 Field 上下文，不会泄漏到嵌套或包装的可选字段。若想用 onSubmit 运行 XUI 校验，请在表单上设置 noValidate。
   - 在服务端组件中，客户端无法检查服务端渲染的子元素，必须显式传入 hasDescription 和 hasError。
   - 需要前后缀或附加操作时用 InputGroup，不要绕过 Field 自己拼 id 和 ARIA。
 keywords:

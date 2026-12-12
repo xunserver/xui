@@ -107,4 +107,5 @@ P6 is not a set of per-component snapshots. Build one SHA with P1–P5 applied, 
 
 - P0 implementation and evidence: PR [#84](https://github.com/xunserver/xui/pull/84).
 - Follow-up fixes for #85–#93 stay on the same PR/branch; they do not start P1–P6.
+- P1 (#78) applies this matrix to the 18 basic action/form components. Its per-component breakdown, density contract, three composition examples, and evidence commands are in [`P1-FORMS.md`](./P1-FORMS.md).
 - Each downstream issue cites this matrix and the P0 token/design docs; each migration PR updates its row only if the manifest or test entry changes.

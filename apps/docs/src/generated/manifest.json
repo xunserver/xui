@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceHash": "sha256:266596af30761a31259b672bae885c6b09d2f64042400c2cce0743ada9f4e6be",
+  "sourceHash": "sha256:92fd9a278053a9556c6dccc04be35ac36cb4b4dd070cc2cc5612a88e69485779",
   "generatedBy": "scripts/docs/build.mjs",
   "releaseStage": "pre-1.0",
   "defaultLocale": "zh-CN",
@@ -3005,12 +3005,16 @@
         "需要用 Field 提供标签、描述、错误与必填语义时使用。"
       ],
       "notes": [
+        "DatePicker.Trigger and DatePicker.Clear default to icon buttons with accessible names; omitted or null children use the same fallback, while text children override it.",
+        "The calendar popover reuses the public Calendar surface; the outer Popover does not add a second border or shadow.",
         "Values are always civil YYYY-MM-DD strings; the public API performs no Date or time-zone conversion.",
         "Entry is the engine's native per-segment input; there is no digit-stream parser and no MMDDYYYY or YYYYMMDD reordering.",
         "Partial or invalid input never calls onValueChange, leaves the hidden form value empty, and reports through onInvalidChange.",
         "With the popover open, Escape only closes the popover; Escape inside the field restores the last committed value."
       ],
       "notesZh": [
+        "DatePicker.Trigger 与 DatePicker.Clear 默认使用带可访问名称的图标按钮；省略 children 或传入 null 都回退到默认图标与名称，传入文本则覆盖。",
+        "日历浮层复用 Calendar 的公开表面，外层 Popover 不再叠加第二层边框或阴影。",
         "值始终是民用 YYYY-MM-DD 字符串；公开 API 不进行 Date 或时区换算。",
         "输入使用引擎原生的按段录入，没有数字流解析，也不会按 MMDDYYYY 或 YYYYMMDD 重排。",
         "不完整或非法输入不会调用 onValueChange，隐藏表单值保持为空，并通过 onInvalidChange 报告。",
@@ -3839,14 +3843,14 @@
       "notes": [
         "Field does not own the value or validation state; the control owns the value and invalid is the app result.",
         "invalid controls the error state, hasError tells the client composition that a Field.Error child exists, and Field.Error renders only when invalid is true.",
-        "Field.Root required propagates native required; set noValidate on the form when onSubmit should run XUI validation.",
+        "Field.Root required propagates native required and renders a visible required marker after the label; the marker follows the label's own Field context and does not leak into nested or wrapped optional fields. Set noValidate on the form when onSubmit should run XUI validation.",
         "In Server Components the client cannot inspect server-rendered children, so pass hasDescription and hasError explicitly.",
         "Use InputGroup for prefixes or attached actions instead of hand-wiring ids and ARIA around Field."
       ],
       "notesZh": [
         "Field 不持有值或校验状态；值仍由控件控制，invalid 是应用传入的校验结果。",
         "invalid 控制错误状态，hasError 告诉客户端存在 Field.Error 子元素；只有 invalid 为 true 时 Field.Error 才渲染。",
-        "Field.Root required 会传递原生 required；若想用 onSubmit 运行 XUI 校验，请在表单上设置 noValidate。",
+        "Field.Root required 会传递原生 required，并在标签后渲染必填标记；标记跟随标签所属的 Field 上下文，不会泄漏到嵌套或包装的可选字段。若想用 onSubmit 运行 XUI 校验，请在表单上设置 noValidate。",
         "在服务端组件中，客户端无法检查服务端渲染的子元素，必须显式传入 hasDescription 和 hasError。",
         "需要前后缀或附加操作时用 InputGroup，不要绕过 Field 自己拼 id 和 ARIA。"
       ],
@@ -4416,13 +4420,15 @@
         "InputGroup is visual composition only; it does not own the value or change the native input API.",
         "Prefix or suffix text does not replace a label; Field still provides the label.",
         "Do not cram multiple independent inputs into one InputGroup; compose them with Field.",
-        "Attached buttons need accessible names; do not rely on an icon alone."
+        "Attached buttons need accessible names; do not rely on an icon alone.",
+        "A focused child action paints its full outline outside the rounded group boundary."
       ],
       "notesZh": [
         "InputGroup 只负责视觉组合，不持有值，也不改变输入框的原生 API。",
         "前缀/后缀文本不应替代标签；标签仍由 Field 提供。",
         "需要多个独立输入时不要硬塞进一个 InputGroup；使用 Field 组合。",
-        "附加按钮必须有可访问名称；不要只用图标表达操作。"
+        "附加按钮必须有可访问名称；不要只用图标表达操作。",
+        "聚焦组内按钮时焦点环完整绘制在圆角组边界之外，不裁切上下边。"
       ],
       "keywords": [
         "addon",
@@ -5977,13 +5983,15 @@
         "Switch uses role=switch and has no indeterminate state; use Checkbox mixed for partial selection.",
         "Use Checkbox when the choice should apply only after the user saves.",
         "Associate a label with the switch and explain the effect of turning it on.",
-        "Toggle feedback should be immediate; roll back and explain when an async change fails."
+        "Toggle feedback should be immediate; roll back and explain when an async change fails.",
+        "In RTL the checked thumb moves left; both LTR and RTL keep both states inside the track."
       ],
       "notesZh": [
         "Switch 使用 role=switch，没有不确定状态；部分选中用 Checkbox 的 mixed。",
         "需要用户点击“保存”后才生效的选项用 Checkbox。",
         "标签必须与开关关联，并说明开启后的效果。",
-        "切换应立即反馈；异步失败时要回滚并提示。"
+        "切换应立即反馈；异步失败时要回滚并提示。",
+        "RTL 方向下选中滑块向左移动，LTR/RTL 的两种状态都保持在轨道内。"
       ],
       "keywords": [
         "on off",

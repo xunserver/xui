@@ -234,7 +234,23 @@
   }
 
   .x-button[data-loading] {
+    position: relative;
+    color: transparent;
     cursor: progress;
+  }
+
+  /* The label stays in layout (transparent) so a text button keeps its measured
+     width while the spinner marks the busy state. */
+  .x-button[data-loading]::after {
+    content: '';
+    position: absolute;
+    width: 0.875rem;
+    height: 0.875rem;
+    border: 2px solid color-mix(in srgb, var(--button-fg) 28%, transparent);
+    border-top-color: var(--button-fg);
+    border-radius: 999px;
+    animation: x-control-spin 720ms linear infinite;
+    pointer-events: none;
   }
 
   .x-icon-button {
@@ -640,11 +656,24 @@
     --input-group-border: var(--x-danger);
   }
 
+  /* Invalid and focused are independent signals: keep the danger boundary and
+     paint the focus ring around it instead of replacing the border. */
+  .x-input-group:has([aria-invalid='true']):focus-within {
+    border-color: var(--x-danger);
+    outline-color: var(--x-focus-ring);
+  }
+
   .x-input-group:has([disabled]) {
     --input-group-bg: color-mix(in srgb, var(--x-surface) 62%, var(--x-muted));
     --input-group-border: color-mix(in srgb, var(--x-border) 60%, transparent);
     color: var(--x-muted-foreground);
     cursor: not-allowed;
+  }
+
+  .x-input-group:has([disabled]) .x-input-group-prefix,
+  .x-input-group:has([disabled]) .x-input-group-suffix,
+  .x-input-group:has([disabled]) .x-input-group-addon {
+    color: var(--x-muted-foreground);
   }
 
   .x-input-group > .x-input,
@@ -656,6 +685,18 @@
     border-radius: 0;
     background-color: transparent;
     outline: none;
+  }
+
+  /* Keep the single rounded group surface without an overflow clip, so a
+     focused child's outline can paint outside the group. */
+  .x-input-group > :first-child {
+    border-start-start-radius: var(--x-radius-control);
+    border-end-start-radius: var(--x-radius-control);
+  }
+
+  .x-input-group > :last-child {
+    border-start-end-radius: var(--x-radius-control);
+    border-end-end-radius: var(--x-radius-control);
   }
 
   .x-input-group > .x-input:hover,
@@ -806,6 +847,22 @@
     opacity: 1;
   }
 
+  /* Keep the platform stepper (native number semantics) but make it a light,
+     always-identifiable control that stays inside the field. */
+  .x-number-field::-webkit-inner-spin-button,
+  .x-number-field::-webkit-outer-spin-button {
+    height: 1.25rem;
+    margin-inline-end: calc(var(--x-space-1) * -1);
+    opacity: 1;
+    cursor: pointer;
+  }
+
+  .x-number-field[data-disabled]::-webkit-inner-spin-button,
+  .x-number-field[data-disabled]::-webkit-outer-spin-button {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
   .x-checkbox {
     --checkbox-bg: var(--x-surface);
     --checkbox-border: var(--x-border);
@@ -933,6 +990,10 @@
 
   .x-switch[data-state='checked'] .x-switch-thumb {
     transform: translateX(1rem);
+  }
+
+  .x-switch[data-state='checked']:dir(rtl) .x-switch-thumb {
+    transform: translateX(-1rem);
   }
 
   .x-switch:focus-visible {
@@ -1139,13 +1200,16 @@
   .x-select-trigger::after {
     content: '';
     flex: 0 0 auto;
-    width: 0.4rem;
-    height: 0.4rem;
+    width: 14px;
+    height: 14px;
     margin-inline-start: var(--x-space-1);
-    border-right: 1.5px solid currentColor;
-    border-bottom: 1.5px solid currentColor;
-    opacity: 0.65;
-    transform: translateY(-1px) rotate(45deg);
+    background-color: var(--x-muted-foreground);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cpath d='m3.5 5.25 3.5 3.5 3.5-3.5' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+    transition: transform var(--x-duration-fast) var(--x-ease-standard);
+  }
+
+  .x-select-trigger[aria-expanded='true']::after {
+    transform: rotate(180deg);
   }
 
   .x-select-trigger:hover:not([data-invalid], [data-disabled]) {
@@ -1165,6 +1229,15 @@
 
   .x-select-trigger[data-invalid] {
     --select-border: var(--x-danger);
+  }
+
+  .x-select-trigger[data-invalid]:focus-visible,
+  .x-select-trigger[data-invalid][aria-expanded='true'] {
+    border-color: var(--x-danger);
+  }
+
+  .x-select-trigger[data-disabled]::after {
+    opacity: 0.6;
   }
 
   .x-select-trigger[data-disabled] {
@@ -1361,7 +1434,7 @@
     align-items: center;
     justify-content: space-between;
     gap: var(--x-space-2);
-    min-height: var(--x-control-height-sm);
+    min-height: var(--x-control-height-md);
     padding-block: var(--x-space-1);
     padding-inline: var(--x-space-2);
     border-radius: var(--x-radius-xs);
@@ -1370,13 +1443,18 @@
     user-select: none;
   }
 
-  .x-combobox-item:hover,
-  .x-combobox-item[data-active-item],
-  .x-combobox-item[aria-selected='true'] {
+  .x-combobox-item:hover {
     background-color: var(--x-muted);
   }
 
+  .x-combobox-item[data-active-item] {
+    background-color: var(--x-muted);
+    outline: 2px solid var(--x-focus-ring);
+    outline-offset: -2px;
+  }
+
   .x-combobox-item[aria-selected='true'] {
+    background-color: color-mix(in srgb, var(--x-primary) 12%, transparent);
     font-weight: 600;
   }
 
@@ -1384,6 +1462,19 @@
     content: '✓';
     color: var(--x-primary);
     font-weight: 700;
+  }
+
+  .x-combobox-item[data-disabled] {
+    color: var(--x-muted-foreground);
+    cursor: not-allowed;
+    opacity: 1;
+  }
+
+  .x-combobox-empty {
+    padding: var(--x-space-3) var(--x-space-2);
+    color: var(--x-muted-foreground);
+    font-size: var(--x-font-size-sm);
+    text-align: center;
   }
 
   .x-field {
@@ -1396,6 +1487,12 @@
     font-family: var(--x-font-sans);
     font-size: var(--x-font-size-md);
     font-weight: 500;
+  }
+
+  .x-field-label[data-required]::after {
+    content: '*' / '';
+    margin-inline-start: 2px;
+    color: var(--x-danger);
   }
 
   .x-field-description {
@@ -3382,13 +3479,15 @@
   }
 
   .x-calendar-day[data-selected]:hover:not([data-disabled]) {
-    background-color: color-mix(in srgb, var(--x-primary) 86%, #000);
+    background-color: color-mix(in srgb, var(--x-primary) 86%, var(--x-ink-800));
   }
 
   .x-calendar-day[data-today]:not([data-selected]) {
-    border-color: var(--x-primary);
-    color: var(--x-primary);
+    border-color: var(--x-focus-ring);
+    color: var(--x-focus-ring);
     font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 2px;
   }
 
   .x-calendar-day[data-outside-month]:not([data-selected]) {
@@ -3476,22 +3575,49 @@
   .x-date-picker-segment[data-focused] {
     background-color: var(--x-primary);
     color: var(--x-primary-foreground);
+    box-shadow: inset 0 0 0 1px var(--x-focus-ring);
   }
 
   .x-date-picker-trigger,
   .x-date-picker-clear {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: calc(var(--x-control-height-md) - 2px);
     min-height: calc(var(--x-control-height-md) - 2px);
     padding: 0 var(--x-space-2);
     border: 0;
     border-inline-start: 1px solid var(--x-border);
     border-radius: 0;
     background-color: transparent;
-    color: var(--x-foreground);
+    color: var(--x-muted-foreground);
     font-family: var(--x-font-sans);
     font-size: var(--x-font-size-sm);
     font-weight: 500;
     cursor: pointer;
     transition: background-color var(--x-duration-fast) var(--x-ease-standard);
+  }
+
+  .x-date-picker-trigger-icon,
+  .x-date-picker-clear-icon {
+    width: 14px;
+    height: 14px;
+    background-color: currentColor;
+  }
+
+  .x-date-picker-trigger--text,
+  .x-date-picker-clear--text {
+    min-width: auto;
+    padding-inline: var(--x-space-3);
+    color: var(--x-foreground);
+  }
+
+  .x-date-picker-trigger-icon {
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Crect x='1.75' y='2.75' width='10.5' height='9.5' rx='1.5' fill='none' stroke='black' stroke-width='1.4'/%3E%3Cpath d='M1.75 5.75h10.5M4.5 1.5v2.5M9.5 1.5v2.5' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+
+  .x-date-picker-clear-icon {
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cpath d='m3.5 3.5 7 7m0-7-7 7' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
   }
 
   .x-date-picker-trigger:hover:not(:disabled),
@@ -3507,7 +3633,7 @@
 
   .x-date-picker-trigger:disabled,
   .x-date-picker-clear:disabled {
-    color: var(--x-muted-foreground);
+    color: color-mix(in srgb, var(--x-muted-foreground) 58%, transparent);
     cursor: not-allowed;
   }
 
@@ -3515,6 +3641,13 @@
     padding: 0;
     border: 0;
     background: transparent;
+    background-image: none;
+    box-shadow: none;
+  }
+
+  .x-date-picker-trigger:hover:not(:disabled),
+  .x-date-picker-clear:hover:not(:disabled) {
+    color: var(--x-foreground);
   }
 }
 
@@ -3535,17 +3668,33 @@
     .x-combobox-input {
       padding-inline-start: var(--x-space-3);
     }
+
+    /* Masked icons are painted with background-color, which forced colors
+       otherwise replaces with Canvas. Pin them to CanvasText so the Select
+       chevron and both DatePicker actions stay visible. */
+    .x-select-trigger::after,
+    .x-date-picker-trigger-icon,
+    .x-date-picker-clear-icon {
+      forced-color-adjust: none;
+      background-color: CanvasText;
+    }
   }
 }
 
 @layer x.components {
   /* Reduced motion keeps a visible, static loading marker. */
   @media (prefers-reduced-motion: reduce) {
+    .x-button[data-loading]::after,
     .x-icon-button[data-loading]::after {
       animation: none;
-      border-color: color-mix(in srgb, var(--icon-button-fg) 55%, transparent);
-      border-top-color: var(--icon-button-fg);
-      border-right-color: var(--icon-button-fg);
+      border-color: color-mix(in srgb, var(--icon-button-fg, var(--button-fg)) 55%, transparent);
+      border-top-color: var(--icon-button-fg, var(--button-fg));
+      border-right-color: var(--icon-button-fg, var(--button-fg));
+    }
+
+    .x-switch-thumb,
+    .x-select-trigger::after {
+      transition: none;
     }
   }
 }
