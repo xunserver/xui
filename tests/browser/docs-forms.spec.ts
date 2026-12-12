@@ -1638,3 +1638,92 @@ test('combobox long list scrolls vertically and keeps the closed focus ring', as
     expect(box!.x + box!.width + 4).toBeLessThanOrEqual(width)
   }
 })
+
+test('combobox allows manual scroll while focused and restores the ring on keyboard navigation', async ({
+  page,
+}) => {
+  for (const lang of ['', '/en'] as const) {
+    for (const width of [320, 390] as const) {
+      for (const theme of ['trading-dark', 'trading-light'] as const) {
+        await page.setViewportSize({ width, height: 844 })
+        await setP1Preferences(page, theme, 'default')
+        await page.goto(`${lang}/design-system/`)
+        const toolbar = page.getByTestId('p1-compact-toolbar')
+        const scroll = page.getByTestId('p1-toolbar-scroll')
+        await toolbar.scrollIntoViewIfNeeded()
+        const input = toolbar.getByRole('combobox', {
+          name: lang === '' ? '标的' : 'Symbol',
+        })
+        await input.click()
+        await page.getByRole('listbox').waitFor()
+        for (let step = 0; step < 4; step += 1) await page.keyboard.press('ArrowDown')
+        await page.keyboard.press('Enter')
+        await expect(page.getByRole('listbox')).toHaveCount(0)
+        await expect(input).toBeFocused()
+
+        const before = await scroll.evaluate((element) => element.scrollLeft)
+        const box = await scroll.boundingBox()
+        await page.mouse.move(box!.x + box!.width / 2, box!.y + box!.height / 2)
+        await page.mouse.wheel(400, 0)
+        await page.waitForTimeout(300)
+        const manual = await scroll.evaluate((element) => ({
+          scrollLeft: element.scrollLeft,
+          max: element.scrollWidth - element.clientWidth,
+        }))
+        expect(manual.scrollLeft, `${lang || 'zh'}/${theme}/${width} manual scroll`).toBeGreaterThan(
+          before,
+        )
+        await expect(input).toBeFocused()
+
+        const apply = toolbar.getByRole('button', {
+          name: lang === '' ? '应用' : 'Apply',
+        })
+        const applyBox = await apply.boundingBox()
+        const scrollBox = await scroll.boundingBox()
+        expect(applyBox!.x).toBeGreaterThanOrEqual(scrollBox!.x)
+        expect(applyBox!.x + applyBox!.width).toBeLessThanOrEqual(
+          scrollBox!.x + scrollBox!.width,
+        )
+        expect(await pageOverflow(page)).toBeLessThanOrEqual(0)
+
+        // No scroll listener may pull the focused input back after the gesture.
+        await page.waitForTimeout(400)
+        expect(await scroll.evaluate((element) => element.scrollLeft)).toBe(manual.scrollLeft)
+
+        await page.keyboard.press('Tab')
+        await page.waitForTimeout(150)
+        const venue = toolbar.getByRole('combobox', {
+          name: lang === '' ? '交易场所' : 'Venue',
+        })
+        await expect(venue).toBeFocused()
+        const venueBox = await venue.boundingBox()
+        expect(venueBox!.x - 4).toBeGreaterThanOrEqual(scrollBox!.x - 0.5)
+        expect(venueBox!.x + venueBox!.width + 4).toBeLessThanOrEqual(
+          scrollBox!.x + scrollBox!.width + 0.5,
+        )
+
+        await page.keyboard.press('Shift+Tab')
+        await page.waitForTimeout(150)
+        await expect(input).toBeFocused()
+        const inputBox = await input.boundingBox()
+        expect(inputBox!.x - 4).toBeGreaterThanOrEqual(scrollBox!.x - 0.5)
+        expect(inputBox!.x + inputBox!.width + 4).toBeLessThanOrEqual(
+          scrollBox!.x + scrollBox!.width + 0.5,
+        )
+
+        // Adjacent Select keeps its keyboard highlight and Escape focus return.
+        await page.keyboard.press('Tab')
+        await expect(venue).toBeFocused()
+        await page.keyboard.press('Enter')
+        const listbox = page.getByRole('listbox')
+        await expect(listbox).toBeVisible()
+        await page.keyboard.press('ArrowDown')
+        await expect(listbox.locator('[data-highlighted]')).toHaveCount(1)
+        await page.keyboard.press('Escape')
+        await expect(listbox).toHaveCount(0)
+        await expect(venue).toBeFocused()
+        expect(await pageOverflow(page)).toBeLessThanOrEqual(0)
+      }
+    }
+  }
+})

@@ -227,6 +227,12 @@ function ToolbarDemo({ t, lang }: { t: Copy; lang: Lang }) {
     symbol: string
   } | null>(null)
   const scrollFrame = useRef(0)
+  const scheduleRingCheck = (container: HTMLElement) => {
+    cancelAnimationFrame(scrollFrame.current)
+    scrollFrame.current = requestAnimationFrame(() => {
+      scrollFrame.current = requestAnimationFrame(() => keepFocusRingVisible(container))
+    })
+  }
   const symbols = useMemo<Array<readonly [string, string]>>(
     () => [
       ['aapl', 'AAPL · Apple Inc.'],
@@ -273,12 +279,11 @@ function ToolbarDemo({ t, lang }: { t: Copy; lang: Lang }) {
       <div
         className="ds-demo-toolbar-scroll"
         data-testid="p1-toolbar-scroll"
-        onFocus={(event) => keepFocusRingVisible(event.currentTarget)}
-        onScroll={(event) => {
-          const container = event.currentTarget
-          cancelAnimationFrame(scrollFrame.current)
-          scrollFrame.current = requestAnimationFrame(() => keepFocusRingVisible(container))
+        onFocus={(event) => {
+          keepFocusRingVisible(event.currentTarget)
+          scheduleRingCheck(event.currentTarget)
         }}
+        onKeyUp={(event) => scheduleRingCheck(event.currentTarget)}
       >
         <div className="ds-demo-toolbar" role="toolbar" aria-label={t.toolbarTitle}>
           <ButtonGroup aria-label={lang === 'zh' ? '布局' : 'Layout'}>
