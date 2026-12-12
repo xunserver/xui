@@ -13,11 +13,12 @@
  *     --sha 6dc9176 --mode before
  *
  * Modes: before | after | pairs | demos | all
- *   before  component example crops, component pages, overlay open states,
- *           design-system #controls and full page (scenes that exist at 6dc9176)
- *   after   all of `before` plus the three P1 composition demos and the P1 matrix
- *   pairs   the stable example crops only (fast rerun)
- *   demos   the three P1 composition examples only
+ *   before  zh example crops, zh/en component pages, overlays, controls,
+ *           showcase pages, and button loading (scenes that exist at 6dc9176)
+ *   after   all of `before` plus P1 demos, segmented matrix, error states,
+ *           narrow open overlays, toolbar focus ends, and forced colors
+ *   pairs   the stable zh example crops only (fast rerun)
+ *   demos   the after-only P1 review scenes
  *
  * Environment: Playwright Chromium, DPR 1, reducedMotion: reduce, animations
  * disabled, bundled Noto Sans SC from the docs build. Every image is recorded in
@@ -173,14 +174,14 @@ async function captureExampleCrops() {
       await shot(
         page,
         meta(
-          `${slug}-example__${theme}__default__1440x900__state`,
+          `${slug}-example__zh__${theme}__default__1440x900__state`,
           `${slug}-example`,
           route,
           theme,
           'default',
           '1440x900',
           'state',
-          'en',
+          'zh',
           checks,
         ),
         false,
@@ -192,15 +193,28 @@ async function captureExampleCrops() {
 }
 
 async function captureComponentPages() {
-  for (const theme of themes) {
+  const runs = [
+    ...themes.map((theme) => ({ lang: 'zh', theme, route: (slug) => `/components/${slug}/` })),
+    { lang: 'en', theme: 'trading-dark', route: (slug) => `/en/components/${slug}/` },
+  ]
+  for (const run of runs) {
     for (const [slug] of COMPONENTS) {
-      const route = `/components/${slug}/`
-      const { context, page } = await open(theme, 'default')
+      const route = run.route(slug)
+      const { context, page } = await open(run.theme, 'default', 1440, 900, run.lang)
       await page.goto(base + route)
       await settle(page)
       await shot(
         page,
-        meta(`${slug}__${theme}__default__1440x900__full`, slug, route, theme, 'default', '1440x900', 'full', 'en'),
+        meta(
+          `${slug}__${run.lang}__${run.theme}__default__1440x900__full`,
+          slug,
+          route,
+          run.theme,
+          'default',
+          '1440x900',
+          'full',
+          run.lang,
+        ),
         true,
       )
       await context.close()
@@ -212,7 +226,6 @@ async function captureOverlayStates() {
   const overlays = [
     {
       name: 'select-open',
-      route: '/components/select/',
       open: async (page) => {
         await page.getByTestId('example-select-controlled').getByRole('combobox', { name: 'Symbol' }).click()
         await page.getByRole('listbox').waitFor()
@@ -222,7 +235,6 @@ async function captureOverlayStates() {
     },
     {
       name: 'combobox-open',
-      route: '/components/combobox/',
       open: async (page) => {
         await page.getByTestId('example-combobox-basic').getByRole('combobox').click()
         await page.getByRole('listbox').waitFor()
@@ -231,7 +243,6 @@ async function captureOverlayStates() {
     },
     {
       name: 'date-picker-open',
-      route: '/components/date-picker/',
       open: async (page) => {
         await page.getByTestId('date-picker-trigger').click()
         await page.getByRole('grid').waitFor()
@@ -239,15 +250,31 @@ async function captureOverlayStates() {
       checks: ['calendar grid visible'],
     },
   ]
-  for (const theme of themes) {
+  const runs = [
+    ...themes.map((theme) => ({ lang: 'zh', theme })),
+    { lang: 'en', theme: 'trading-dark' },
+  ]
+  for (const run of runs) {
     for (const overlay of overlays) {
-      const { context, page } = await open(theme, 'default')
-      await page.goto(base + overlay.route)
+      const slug = overlay.name.replace('-open', '')
+      const route = `${run.lang === 'en' ? '/en' : ''}/components/${slug}/`
+      const { context, page } = await open(run.theme, 'default', 1440, 900, run.lang)
+      await page.goto(base + route)
       await settle(page)
       await overlay.open(page)
       await shot(
         page,
-        meta(`${overlay.name}__${theme}__default__1440x900__open`, overlay.name, overlay.route, theme, 'default', '1440x900', 'open', 'en', overlay.checks),
+        meta(
+          `${overlay.name}__${run.lang}__${run.theme}__default__1440x900__open`,
+          overlay.name,
+          route,
+          run.theme,
+          'default',
+          '1440x900',
+          'open',
+          run.lang,
+          overlay.checks,
+        ),
         true,
       )
       await context.close()
@@ -255,17 +282,64 @@ async function captureOverlayStates() {
   }
 }
 
-async function captureControlsSection() {
+async function captureButtonLoading() {
   for (const theme of themes) {
+    const { context, page } = await open(theme, 'default')
+    await page.goto(base + '/design-system/')
+    await settle(page)
+    const button = page.getByTestId('loading-button')
+    await button.waitFor()
+    await shot(
+      page,
+      {
+        ...meta(
+          `button-loading__zh__${theme}__default__1440x900__state`,
+          'button-loading',
+          '/design-system/',
+          theme,
+          'default',
+          '1440x900',
+          'state',
+          'zh',
+          ['aria-busy true', 'spinner ::after'],
+        ),
+        padding: 12,
+      },
+      false,
+      button,
+    )
+    await context.close()
+  }
+}
+
+async function captureControlsSection() {
+  const runs = [
+    ...themes.map((theme) => ({ lang: 'zh', theme })),
+    { lang: 'en', theme: 'trading-dark' },
+    { lang: 'en', theme: 'trading-light' },
+  ]
+  for (const run of runs) {
     for (const density of densities) {
-      const route = '/design-system/'
-      const { context, page } = await open(theme, density)
+      const route = run.lang === 'en' ? '/en/design-system/' : '/design-system/'
+      const { context, page } = await open(run.theme, density, 1440, 900, run.lang)
       await page.goto(base + route)
       await settle(page)
       const target = page.locator('#controls')
       await shot(
         page,
-        { ...meta(`design-system-controls__${theme}__${density}__1440x900__section`, 'design-system-controls', route, theme, density, '1440x900', 'section'), padding: 12 },
+        {
+          ...meta(
+            `design-system-controls__${run.lang}__${run.theme}__${density}__1440x900__section`,
+            'design-system-controls',
+            route,
+            run.theme,
+            density,
+            '1440x900',
+            'section',
+            run.lang,
+          ),
+          padding: 12,
+        },
         false,
         target,
       )
@@ -322,43 +396,249 @@ async function captureDemos() {
     ['p1-settings-panel', 'p1-settings-panel'],
     ['p1-time-filter', 'p1-time-filter'],
   ]
-  for (const theme of themes) {
-    for (const density of densities) {
-      const route = '/design-system/'
-      const { context, page } = await open(theme, density)
+  const demoRuns = [
+    ...themes.flatMap((theme) =>
+      densities.map((density) => ({ lang: 'zh', theme, density })),
+    ),
+    ...themes.map((theme) => ({ lang: 'en', theme, density: 'default' })),
+  ]
+  for (const run of demoRuns) {
+    const route = run.lang === 'en' ? '/en/design-system/' : '/design-system/'
+    const { context, page } = await open(run.theme, run.density, 1440, 900, run.lang)
+    await page.goto(base + route)
+    await settle(page)
+    await page.getByTestId('p1-composition-demos').waitFor()
+    for (const [name, testId] of demos) {
+      const demo = page.getByTestId(testId)
+      await demo.waitFor()
+      await shot(
+        page,
+        {
+          ...meta(
+            `${name}__${run.lang}__${run.theme}__${run.density}__1440x900__demo`,
+            name,
+            route,
+            run.theme,
+            run.density,
+            '1440x900',
+            'demo',
+            run.lang,
+          ),
+          padding: 12,
+        },
+        false,
+        demo,
+      )
+    }
+    if (run.theme === 'trading-dark' && run.density === 'default') {
+      const settings = page.getByTestId('p1-settings-panel')
+      await settings.getByRole('button', { name: run.lang === 'en' ? 'Save settings' : '保存设置' }).click()
+      await settings
+        .getByRole('textbox', { name: run.lang === 'en' ? 'Display name' : '显示名称' })
+        .fill('')
+      await settings.getByRole('button', { name: run.lang === 'en' ? 'Save settings' : '保存设置' }).click()
+      await expectVisible(settings.locator('.x-field-error'))
+      await shot(
+        page,
+        {
+          ...meta(
+            `p1-settings-error__${run.lang}__${run.theme}__default__1440x900__error`,
+            'p1-settings-error',
+            route,
+            run.theme,
+            'default',
+            '1440x900',
+            'error',
+            run.lang,
+          ),
+          padding: 12,
+        },
+        false,
+        settings,
+      )
+
+      const filter = page.getByTestId('p1-time-filter')
+      const startPicker = filter.locator('.x-date-picker').first()
+      await startPicker.locator('.x-date-picker-trigger').click()
+      const grid = page.getByTestId('date-picker-content').getByRole('grid')
+      await grid.waitFor()
+      await grid.locator('.x-calendar-day[data-date="2026-03-10"]').click()
+      await expectVisible(page.getByTestId('p1-range-error'))
+      await shot(
+        page,
+        {
+          ...meta(
+            `p1-time-filter-error__${run.lang}__${run.theme}__default__1440x900__error`,
+            'p1-time-filter-error',
+            route,
+            run.theme,
+            'default',
+            '1440x900',
+            'error',
+            run.lang,
+          ),
+          padding: 12,
+        },
+        false,
+        filter,
+      )
+    }
+    await context.close()
+  }
+
+  // Segmented matrix captures: every group is shown from its heading to its last
+  // control, and the sticky site header is kept outside the element crop.
+  for (const lang of ['zh', 'en']) {
+    for (const theme of themes) {
+      const route = lang === 'en' ? '/en/design-system/' : '/design-system/'
+      const { context, page } = await open(theme, 'default', 1440, 900, lang)
       await page.goto(base + route)
       await settle(page)
-      const target = page.getByTestId('p1-composition-demos')
-      await target.waitFor()
-      for (const [name, testId] of demos) {
-        const demo = page.getByTestId(testId)
-        await demo.waitFor()
+      for (const [name, testId] of [
+        ['p1-group-actions', 'p1-group-actions'],
+        ['p1-group-inputs', 'p1-group-inputs'],
+        ['p1-group-selection', 'p1-group-selection'],
+      ]) {
+        const target = page.getByTestId(testId)
+        await target.waitFor()
+        await target.evaluate((element) => {
+          const top = element.getBoundingClientRect().top + window.scrollY
+          window.scrollTo(0, Math.max(0, top - 80))
+        })
         await shot(
           page,
-          meta(`${name}__${theme}__${density}__1440x900__demo`, name, route, theme, density, '1440x900', 'demo'),
+          meta(
+            `${name}__${lang}__${theme}__default__1440x900__matrix-segment`,
+            name,
+            route,
+            theme,
+            'default',
+            '1440x900',
+            'matrix-segment',
+            lang,
+            ['segment starts at its group heading', 'sticky header outside the crop'],
+          ),
           false,
-          demo,
-          12,
+          target,
         )
       }
       await context.close()
     }
   }
-  // The P1 state matrix, both themes.
-  for (const theme of themes) {
-    const { context, page } = await open(theme, 'default')
+
+  // Narrow open overlays and toolbar focus at the scroll end.
+  for (const width of [320, 390]) {
+    for (const lang of ['zh', 'en']) {
+      for (const theme of themes) {
+        const route = lang === 'en' ? '/en/design-system/' : '/design-system/'
+        const { context, page } = await open(theme, 'default', width, 844, lang)
+        await page.goto(base + route)
+        await settle(page)
+        const toolbar = page.getByTestId('p1-compact-toolbar')
+        await toolbar.scrollIntoViewIfNeeded()
+        const names =
+          lang === 'en'
+            ? { venue: 'Venue', symbol: 'Symbol', start: 'Start date', apply: 'Apply' }
+            : { venue: '交易场所', symbol: '标的', start: '开始日期', apply: '应用' }
+        const openers = [
+          ['select-narrow', async () => {
+            await toolbar.getByRole('combobox', { name: names.venue }).click()
+            await page.getByRole('listbox').waitFor()
+          }],
+          ['combobox-narrow', async () => {
+            await toolbar.getByRole('combobox', { name: names.symbol }).click()
+            await page.getByRole('listbox').waitFor()
+          }],
+          ['date-picker-narrow', async () => {
+            await page
+              .getByTestId('p1-time-filter')
+              .locator('.x-date-picker-trigger')
+              .first()
+              .click()
+            await page.getByTestId('date-picker-content').getByRole('grid').waitFor()
+          }],
+        ]
+        for (const [name, openOverlay] of openers) {
+          await openOverlay()
+          const overflow = await page.evaluate(
+            () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+          )
+          await shot(
+            page,
+            meta(
+              `${name}__${lang}__${theme}__default__${width}x844__open`,
+              name,
+              route,
+              theme,
+              'default',
+              `${width}x844`,
+              'open',
+              lang,
+              [`page overflow: ${overflow}`],
+            ),
+            false,
+          )
+          await page.keyboard.press('Escape')
+        }
+        await toolbar.getByRole('button', { name: names.apply }).focus()
+        await shot(
+          page,
+          meta(
+            `p1-toolbar-focus-end__${lang}__${theme}__default__${width}x844__focus`,
+            'p1-toolbar-focus-end',
+            route,
+            theme,
+            'default',
+            `${width}x844`,
+            'focus',
+            lang,
+            ['Apply is focused and fully scrolled into view'],
+          ),
+          false,
+          page.getByTestId('p1-toolbar-scroll'),
+        )
+        await context.close()
+      }
+    }
+  }
+
+  // Forced colors: both system schemes, masked icons remain visible.
+  for (const colorScheme of ['light', 'dark']) {
+    const { context, page } = await open('trading-dark', 'default', 1440, 900, 'zh')
+    await context.addInitScript(() => {
+      window.localStorage.setItem('x-docs-theme', 'trading-light')
+    })
+    await page.emulateMedia({ forcedColors: 'active', colorScheme })
     await page.goto(base + '/design-system/')
     await settle(page)
-    const target = page.getByTestId('p1-component-matrix')
-    await target.waitFor()
+    const target = page.getByTestId('p1-group-selection')
+    await target.evaluate((element) => {
+      const top = element.getBoundingClientRect().top + window.scrollY
+      window.scrollTo(0, Math.max(0, top - 80))
+    })
     await shot(
       page,
-      { ...meta(`p1-matrix__${theme}__default__1440x900__matrix`, 'p1-matrix', '/design-system/', theme, 'default', '1440x900', 'matrix'), padding: 12 },
+      meta(
+        `p1-forced-colors__zh__${colorScheme}__default__1440x900__forced-colors`,
+        'p1-forced-colors',
+        '/design-system/',
+        'trading-light',
+        'default',
+        '1440x900',
+        `forced-colors-${colorScheme}`,
+        'zh',
+        ['Select chevron, DatePicker trigger and clear icons use CanvasText'],
+      ),
       false,
       target,
     )
     await context.close()
   }
+}
+
+async function expectVisible(locator) {
+  await locator.first().waitFor({ state: 'visible' })
+  return locator
 }
 
 if (mode === 'before' || mode === 'after' || mode === 'all') {
@@ -367,6 +647,7 @@ if (mode === 'before' || mode === 'after' || mode === 'all') {
   await captureOverlayStates()
   await captureControlsSection()
   await captureShowcasePages()
+  await captureButtonLoading()
 }
 if (mode === 'after' || mode === 'demos' || mode === 'all') {
   await captureDemos()

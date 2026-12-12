@@ -969,6 +969,8 @@ test('P1 toolbar actions update visible results and keep the applied snapshot st
   await toolbar.getByRole('button', { name: '刷新' }).click()
   await expect(status).toContainText('刷新 1 次')
   await expect(applied).toHaveText('尚未应用')
+  await toolbar.getByRole('button', { name: '应用' }).click()
+  await expect(applied).toContainText('已应用：表格 · 全部场所 · 仅今日 · 全部标的')
 
   const today = toolbar.getByRole('button', { name: '仅今日' })
   await today.click()
@@ -989,6 +991,28 @@ test('P1 toolbar actions update visible results and keep the applied snapshot st
   await expect(toolbar.getByRole('radio', { name: '看板' })).toBeFocused()
   await page.keyboard.press('Space')
   await expect(toolbar.getByRole('radio', { name: '看板' })).toHaveAttribute('data-state', 'on')
+
+  await toolbar.getByRole('button', { name: '拆分' }).focus()
+  await page.keyboard.press('Enter')
+  await expect(status).toContainText('布局：拆分')
+
+  await toolbar.getByRole('combobox', { name: '交易场所' }).click()
+  await page.getByRole('option', { name: 'NASDAQ' }).click()
+  await toolbar.getByRole('button', { name: '应用' }).click()
+  await expect(applied).toContainText('已应用：看板 · NASDAQ · 全部日期 · AAPL')
+
+  await page.goto('/en/design-system/')
+  const english = page.getByTestId('p1-compact-toolbar')
+  await english.scrollIntoViewIfNeeded()
+  await english.getByRole('button', { name: 'Split' }).click()
+  await english.getByRole('button', { name: 'Refresh' }).click()
+  await english.getByRole('button', { name: 'Today only' }).click()
+  await english.getByRole('combobox', { name: 'Symbol' }).click()
+  await page.getByRole('option', { name: /MSFT/ }).click()
+  await english.getByRole('button', { name: 'Apply' }).click()
+  await expect(page.getByTestId('p1-toolbar-status')).toContainText('Layout: split')
+  await expect(page.getByTestId('p1-toolbar-status')).toContainText('Refreshed 1×')
+  await expect(page.getByTestId('p1-toolbar-applied')).toContainText('Table · All venues · All dates · MSFT')
 })
 
 test('P1 toolbar keeps every control keyboard reachable at 320 and 390', async ({ page }) => {
@@ -1333,5 +1357,55 @@ test('open and later overlays follow live theme switches in both languages and d
         document.documentElement.dataset.xTheme = 'trading-light'
       })
     }
+  }
+})
+
+test('P1 rendered text, boundaries, and focus keep their contrast floors', async ({ page }) => {
+  const readColor = (value: string) =>
+    page.evaluate((input) => {
+      const probe = document.createElement('div')
+      probe.style.color = input
+      document.body.append(probe)
+      const color = getComputedStyle(probe).color
+      probe.remove()
+      return color
+    }, value)
+
+  for (const theme of ['trading-dark', 'trading-light'] as const) {
+    await setP1Preferences(page, theme, 'default')
+    await page.goto('/design-system/')
+    const matrix = page.getByTestId('p1-component-matrix')
+    await matrix.scrollIntoViewIfNeeded()
+    const surface = parseColor(
+      await readColor(
+        await page.evaluate(() =>
+          getComputedStyle(document.documentElement).getPropertyValue('--x-surface').trim(),
+        ),
+      ),
+    )
+
+    const description = matrix.locator('.x-field-description').first()
+    expect(
+      contrast(parseColor(await computed(description, 'color')), surface),
+      `${theme} description`,
+    ).toBeGreaterThanOrEqual(4.5)
+
+    const error = matrix.locator('.x-field-error').first()
+    expect(
+      contrast(parseColor(await computed(error, 'color')), surface),
+      `${theme} error`,
+    ).toBeGreaterThanOrEqual(4.5)
+
+    const input = matrix.locator('.x-input').first()
+    expect(
+      contrast(parseColor(await computed(input, 'border-top-color')), surface),
+      `${theme} control boundary`,
+    ).toBeGreaterThanOrEqual(3)
+
+    await input.focus()
+    expect(
+      contrast(parseColor(await computed(input, 'outline-color')), surface),
+      `${theme} focus ring`,
+    ).toBeGreaterThanOrEqual(3)
   }
 })

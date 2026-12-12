@@ -1,130 +1,175 @@
-# XUI 2.0 P1 — basic actions and forms evidence (#78)
+# XUI 2.0 P1 — basic actions and forms evidence (#78, #95–#108)
 
-**Issue:** [#78](https://github.com/xunserver/xui/issues/78) · **Umbrella:** [#53](https://github.com/xunserver/xui/issues/53) · **Design basis:** [#77](https://github.com/xunserver/xui/issues/77), [`docs/design/P1-FORMS.md`](../../design/P1-FORMS.md)
+**Issue:** [#78](https://github.com/xunserver/xui/issues/78) · **Review follow-ups:** [#95](https://github.com/xunserver/xui/issues/95)–[#108](https://github.com/xunserver/xui/issues/108) · **Umbrella:** [#53](https://github.com/xunserver/xui/issues/53) · **Design basis:** [#77](https://github.com/xunserver/xui/issues/77), [`docs/design/P1-FORMS.md`](../../design/P1-FORMS.md)
 
 | State | SHA | Directory |
 | --- | --- | --- |
 | Before (P0 merge) | `6dc91762f2f0da49fa1593824bad244e6c8302b5` | [`before-6dc9176/`](./before-6dc9176/) |
-| P1 implementation | `92de56e49ffd619d113059d040c3df97755446f4` | [`after-92de56e/`](./after-92de56e/) |
-| Visual-baseline review | `6dc9176..92de56e` | [`baseline-review-6dc9176-92de56e.md`](./baseline-review-6dc9176-92de56e.md) |
+| Review-fix implementation | `9108cb3361c3c521315a2a1336522b364f4805a6` | [`after-9108cb3/`](./after-9108cb3/) |
+| Visual-baseline review | `6dc9176..9108cb3` | [`baseline-review-6dc9176-9108cb3.md`](./baseline-review-6dc9176-9108cb3.md) |
 
-Both capture sets use the same script, browser, viewport, theme, density, state, language, fonts, and reduced-motion setting. Every image is recorded in its directory's `manifest.json` (route, scene, theme, density, viewport, state, language, pixels, bytes, SHA-256) and in `SHA256SUMS`.
+Both capture sets use the same script, browser, viewport, theme, density, state, language, fonts, and reduced-motion setting. Every image is recorded in its directory's `manifest.json` (route, scene, theme, density, viewport, state, language, pixels, bytes, SHA-256) and in `SHA256SUMS`. The manifest language matches the real route: `/components/...` is `zh`, `/en/components/...` is `en`.
 
-## What changed
+## What changed in the review pass
 
-- All 18 basic action/form components use the P0 control recipe: Button, IconButton, ButtonGroup, Toggle, ToggleGroup, Input, InputGroup, Field, Textarea, NumberField, Checkbox, RadioGroup, Switch, Select, NativeSelect, Combobox, Calendar, DatePicker.
-- Button loading now keeps its measured width and paints a reduced-motion-aware spinner.
-- Select and Combobox share a 14px chevron, density-matched rows, independent selected/highlighted states, and invalid + focus boundaries that do not replace each other.
-- InputGroup keeps one joined boundary, clips its rounded surface, and keeps invalid + focus independent.
-- Field renders a required marker; NumberField exposes the native stepper; Calendar today clears 4.5:1 and is not color-only.
-- DatePicker trigger and clear default to 14px icons with accessible names; the popover no longer adds a second border or shadow around Calendar.
-- The design-system showcase gains the full 18-component state matrix and three interactive bilingual compositions.
+- **#100** InputGroup no longer clips a focused child action; first/last children carry the group radii instead of `overflow: hidden`.
+- **#101** RTL Switch uses logical thumb travel and keeps both states inside the track.
+- **#102** DatePicker Trigger/Clear treat `children={null}` exactly like omitted children for icon and default accessible name.
+- **#104** Forced colors pin masked Select/DatePicker icons to `CanvasText` with `forced-color-adjust: none`.
+- **#105** The required marker is attached by `FieldLabel` from its own Field context, so nested/wrapped optional labels do not inherit it.
+- **#106** Portal surfaces inherit a document-root theme/density instead of a mount-time value; Select, Combobox, and DatePicker follow live light/dark switches, including while open.
+- **#96** Toolbar Split/Merge/Refresh/Today/Symbol/Venue/Apply produce observable results; the applied snapshot is stable; focused controls scroll fully into view at 320/390.
+- **#97** Settings submit clears on edit, validates name and 1–1000 / 0.5 steps, keeps the error state consistent, and resets defaults.
+- **#98** Time filter derives `invalid` from the live start/end range and clears it when corrected by keyboard or inline Calendar.
+- **#95** Matrix shows every IconButton/Toggle/ToggleGroup Item variant and size, Combobox disabled/invalid, Switch disabled-off, nested Field, and RTL Switch.
+- **#99/#103/#107** Evidence captures real zh/en pages, segments the matrix, adds narrow open overlays/focus/error/forced-color states, and corrects the baseline narrative.
 
-No public props, exports, variants, sizes, density tokens, theme names, or interaction contracts changed. Overlay/feedback families outside Select/Combobox/DatePicker remain P2 (#79); DataGrid, site navigation, and the homepage remain out of P1 scope.
+No public props, exports, variants, sizes, density tokens, theme names, or interaction contracts changed.
 
-## Same-scene pairs (94)
+## Same-scene pairs (123)
 
-Every before image has an after counterpart with the same name after the prefix:
+Every before image has an after counterpart with the same name after the prefix.
 
 | Group | Count | Route / scene | What it proves |
 | --- | --- | --- | --- |
-| Component example crops | 36 | `/components/{slug}/`, both themes, 1440×900 | Each published component's documented example renders from package CSS |
-| Component pages | 36 | `/components/{slug}/`, both themes, 1440×900 | Full bilingual docs page, states, API, and examples |
-| Open overlays | 6 | Select / Combobox / DatePicker, both themes | Floating surfaces, selected vs highlighted, focus return |
-| `#controls` section | 6 | `/design-system/`, both themes × three densities | P0 sample legend revalidated after the P1 shared changes |
-| Showcase full pages | 10 | `/design-system/` + `/en/design-system/`, both themes, compact/default/comfortable, 1280×800, 390/320 | Page-level composition, density, locale, and narrow viewport |
+| Component example crops (zh) | 36 | `/components/{slug}/`, both themes | Each published component's documented example renders from package CSS |
+| Component pages (zh) | 36 | `/components/{slug}/`, both themes | Full Chinese docs page, states, API, examples |
+| Component pages (en) | 18 | `/en/components/{slug}/`, dark | Real English routes; no mislabelled `/components/...` `en` rows |
+| Open overlays | 9 | Select / Combobox / DatePicker, zh both themes + en dark | Floating surfaces, selected vs highlighted, focus return |
+| `#controls` section | 12 | `/design-system/` + `/en/design-system/`, both themes × three densities | P0 samples revalidated after shared P1 changes |
+| Showcase full pages | 10 | Both languages, compact/default/comfortable, 1280×800, 390/320 | Page-level composition, density, locale, narrow viewport |
+| Button loading | 2 | `#controls` loading button, both themes | Width-stable spinner state |
 
-### Before / after examples
+### Representative before / after
 
 | Scene | Before | After |
 | --- | --- | --- |
-| Button loading | `before-6dc9176/before-6dc9176__button-example__trading-dark__default__1440x900__state.png` | `after-92de56e/after-92de56e__button-example__trading-dark__default__1440x900__state.png` |
-| DatePicker | `before-6dc9176/before-6dc9176__date-picker-example__trading-dark__default__1440x900__state.png` | `after-92de56e/after-92de56e__date-picker-example__trading-dark__default__1440x900__state.png` |
-| Select closed | `before-6dc9176/before-6dc9176__select-example__trading-light__default__1440x900__state.png` | `after-92de56e/after-92de56e__select-example__trading-light__default__1440x900__state.png` |
-| Select open | `before-6dc9176/before-6dc9176__select-open__trading-dark__default__1440x900__open.png` | `after-92de56e/after-92de56e__select-open__trading-dark__default__1440x900__open.png` |
-| DatePicker open | `before-6dc9176/before-6dc9176__date-picker-open__trading-dark__default__1440x900__open.png` | `after-92de56e/after-92de56e__date-picker-open__trading-dark__default__1440x900__open.png` |
-| Controls · compact dark | `before-6dc9176/before-6dc9176__design-system-controls__trading-dark__compact__1440x900__section.png` | `after-92de56e/after-92de56e__design-system-controls__trading-dark__compact__1440x900__section.png` |
-| Showcase · light comfortable | `before-6dc9176/before-6dc9176__design-system__zh__trading-light__comfortable__1440x900__full.png` | `after-92de56e/after-92de56e__design-system__zh__trading-light__comfortable__1440x900__full.png` |
+| Button loading | `before-6dc9176/before-6dc9176__button-loading__zh__trading-dark__default__1440x900__state.png` | `after-9108cb3/after-9108cb3__button-loading__zh__trading-dark__default__1440x900__state.png` |
+| DatePicker | `before-6dc9176/before-6dc9176__date-picker-example__zh__trading-dark__default__1440x900__state.png` | `after-9108cb3/after-9108cb3__date-picker-example__zh__trading-dark__default__1440x900__state.png` |
+| Select closed | `before-6dc9176/before-6dc9176__select-example__zh__trading-light__default__1440x900__state.png` | `after-9108cb3/after-9108cb3__select-example__zh__trading-light__default__1440x900__state.png` |
+| Select open | `before-6dc9176/before-6dc9176__select-open__zh__trading-dark__default__1440x900__open.png` | `after-9108cb3/after-9108cb3__select-open__zh__trading-dark__default__1440x900__open.png` |
+| DatePicker open | `before-6dc9176/before-6dc9176__date-picker-open__zh__trading-dark__default__1440x900__open.png` | `after-9108cb3/after-9108cb3__date-picker-open__zh__trading-dark__default__1440x900__open.png` |
+| Controls · compact dark | `before-6dc9176/before-6dc9176__design-system-controls__zh__trading-dark__compact__1440x900__section.png` | `after-9108cb3/after-9108cb3__design-system-controls__zh__trading-dark__compact__1440x900__section.png` |
+| Showcase · light comfortable | `before-6dc9176/before-6dc9176__design-system__zh__trading-light__comfortable__1440x900__full.png` | `after-9108cb3/after-9108cb3__design-system__zh__trading-light__comfortable__1440x900__full.png` |
 
-## After-only P1 scenes (20)
+## After-only review scenes (74)
 
-These scenes did not exist at `6dc9176`; they prove the new P1 deliverable.
-
-| Scene | Files | Route | States |
-| --- | --- | --- | --- |
-| `p1-component-matrix` | 2 | `/design-system/` | all 18 components, both themes |
-| `p1-compact-toolbar` | 6 | `#compositions` | both themes × compact/default/comfortable |
-| `p1-settings-panel` | 6 | `#compositions` | both themes × three densities |
-| `p1-time-filter` | 6 | `#compositions` | both themes × three densities |
-
-The three compositions are real interactive examples:
-
-- **Compact toolbar** (`data-testid="p1-compact-toolbar"`): ButtonGroup, IconButton, Toggle, ToggleGroup, Combobox, Select, primary Button in one row, with an internal scroll area below 520px.
-- **Settings panel** (`data-testid="p1-settings-panel"`): Field + Input, Textarea, NumberField, Checkbox, RadioGroup, Switch in a real `noValidate` form with default, filled, error, read-only, and disabled states.
-- **Time filter** (`data-testid="p1-time-filter"`): two DatePickers, long bilingual timezone Select, invalid DatePicker with Field.Error, and an inline Calendar sharing the end date. LocaleProvider switches the grid/segments between `zh-CN` and `en-US`.
-
-## Visual-baseline review (39 files)
-
-`baseline-review-6dc9176-92de56e.md` records per-file changed pixels, ratio, bounding box, top diff colors, and scope for every committed baseline change.
-
-| Category | Files | Reviewed change |
+| Scene | Count | What it proves |
 | --- | --- | --- |
-| `date-picker--*` | 18 | 14px calendar/close icons, trigger disabled/focus treatment, segment focus inset ring, Calendar today color/underline, single popover surface |
-| `toolbar--*` | 18 | Child Select chevron changes (63×18 bbox); Toolbar API/CSS is unchanged and P3 owns its full migration |
+| `p1-group-actions/inputs/selection` | 12 | #107: each matrix segment runs from its group heading to the last control; no sticky header; variants/sizes are fully visible |
+| `p1-compact-toolbar` | 6 zh + 2 en | #96: both languages, both themes, three zh densities |
+| `p1-settings-panel` | 6 zh + 2 en | #97: real form states |
+| `p1-time-filter` | 6 zh + 2 en | #98: range inputs, inline Calendar, long timezone |
+| `p1-settings-error` | 2 | #97: empty-name error state |
+| `p1-time-filter-error` | 2 | #98: inverted-range error state |
+| `select-narrow` / `combobox-narrow` / `date-picker-narrow` | 24 | #96/#99: 320/390, zh/en, both themes, open overlays inside the viewport |
+| `p1-toolbar-focus-end` | 8 | #96/#108: Apply focused at the scroll end at 320/390 |
+| `p1-forced-colors` | 2 | #104: light/dark forced-color schemes keep the masked icons |
+
+## Issue-by-issue evidence map
+
+| Issue | Fix | Re-runnable evidence |
+| --- | --- | --- |
+| #95 | Completed matrix variants/sizes/states and per-component assertions | `after-9108cb3__p1-group-*`; test `P1 matrix exposes every public variant...` |
+| #96 | Toolbar actions, applied snapshot, keyboard scroll, narrow Combobox | `p1-compact-toolbar*`, `select/combobox-narrow`, `p1-toolbar-focus-end`; tests `P1 toolbar actions...`, `P1 toolbar keeps every control...` |
+| #97 | Submit/error/quantity/reset consistency | `p1-settings-error*`; test `P1 settings submit result...` |
+| #98 | Live range validation through DatePicker and Calendar | `p1-time-filter-error*`; test `P1 time filter reports and clears...` |
+| #99 | Correct language metadata, real en pages, full acceptance coverage | This README; both manifests; `mislabeled en = 0` |
+| #100 | InputGroup focus ring outside the rounded group | Test `InputGroup keeps a focused action ring visible...` (pixel ring count above/below) |
+| #101 | RTL Switch geometry | Test `RTL Switch keeps both thumbs inside the track...` |
+| #102 | Null-children icon/name fallback | Test `DatePicker icon fallbacks keep names...`; date-picker unit test |
+| #103 | Baseline narrative split and per-anomaly explanation | [Visual-baseline review](#visual-baseline-review-39-files-unchanged) below |
+| #104 | Forced-color icons | `p1-forced-colors`; test `forced colors keep Select and DatePicker icons...` |
+| #105 | Field label ownership | `p1-group-inputs`; test `nested Field keeps the required marker...`; Field unit test |
+| #106 | Live portal theme | Test `open and later overlays follow live theme switches...` |
+| #107 | Segmented matrix captures | `p1-group-*` images |
+| #108 | Toolbar focus ring room and scroll-into-view | `p1-toolbar-focus-end`; same keyboard test |
+
+## Visual-baseline review (39 files, unchanged)
+
+`baseline-review-6dc9176-9108cb3.md` records per-file pixels, ratio, bbox, diff colors, and scope. The review pass did not add or change any baseline image; the 39 files are the same P1 changes from the previous implementation.
+
+| Category | Files | Explanation |
+| --- | --- | --- |
+| `toolbar--*` other than loading | 17 | Child Select chevron only (63×18 bbox); the Toolbar API is unchanged and P3 owns its full migration |
+| `toolbar--trading-dark--compact--loading` | 1 | **Separate button effect**: the 81×25 `Toolbar.Item` changes 2025/2025 pixels because the old “Loading” text becomes a spinner; it is not a Select chevron change |
+| `date-picker--company--{compact,default,comfortable}--default` | 3 | Company-theme primary/border colors across the full trigger; icon trigger/clear plus segment/Calendar surface |
+| `date-picker--trading-dark--compact--open` | 1 | Open Calendar: selected/today/disabled cells plus the single popover surface |
+| `date-picker--trading-dark--comfortable--default` | 1 | Dark comfortable closed trigger/day segments; full-width localized change |
+| `date-picker--trading-light--comfortable--default` | 1 | Light comfortable closed trigger/day segments; full-width localized change |
 | `button--loading` | 1 | Transparent label + centered spinner; 79×28 size unchanged |
 | `select--closed` | 1 | Masked 14px chevron replaces the border glyph |
 | `badge--*` (vite-react only) | 1 | 1px fractional bottom-edge antialias in the Vite fixture; no Badge CSS/API changed and the visual-theme Badge baseline is byte-identical |
 
-Six `visual-theme` date-picker rows are flagged `anomaly: yes` because the company theme and the open calendar change a full-width band; both are expected palette/surface changes, not layout drift. No size changes were recorded in any baseline.
+The six `date-picker` rows flagged `anomaly: yes` are the three company-theme defaults, the dark open state, and the two comfortable defaults listed above. No baseline has a size change.
+
+## Render and consumer coverage
+
+- **Contrast:** `P1 rendered contrast holds...` checks painted primary text and Calendar today; `tests/architecture/palette-contrast.test.ts` checks the semantic matrix; axe runs on the showcase closed/Dialog-open/Select-open states.
+- **Tailwind:** `tests/visual/__screenshots__/vite-react/{button--loading,select--closed,date-picker--*,toolbar--*}.png`.
+- **No Tailwind:** `tests/visual/__screenshots__/no-tailwind/{toolbar,date-picker}*.png`.
+- **Custom/company theme:** `tests/visual/__screenshots__/company-theme/*` and `tests/browser/overlay-theme.spec.ts` explicit nested-scope probes.
+- **Next RSC:** `tests/visual/__screenshots__/next-rsc/{toolbar,date-picker}*.png`.
+- **Narrow open overlays:** `select-narrow`, `combobox-narrow`, `date-picker-narrow` after-only scenes at 320/390 in zh/en and both themes.
+
+## Acceptance mapping for #78
+
+| #78 requirement | Evidence / test |
+| --- | --- |
+| All 18 components, variants, sizes, states, compositions | `p1-group-*` segments; `P1 matrix renders...`; `P1 matrix exposes every public variant...`; `docs/design/P1-FORMS.md` |
+| Both themes × three densities; equal heights/baselines; no double borders/radius/icon drift/clipping/jitter | `design-system-controls*`; `P1 compact toolbar shares one md height...`; `P1 joined and layered controls...`; `p1-group-*` |
+| 1440×900 / 1280×800; 320/390 no page overflow; long zh/en | Showcase full pages; `P1 compositions stay inside 320 and 390...`; narrow overlay scenes |
+| 4.5:1 text, 3:1 non-text; not color-only; focus-visible; reduced motion | Rendered/palette contrast tests; `P1 reduced motion...`; Calendar today underline |
+| Controlled/uncontrolled, keyboard, native forms, disabled/error/locale/custom theme preserved | Existing component suites; docs browser suites; company/no-tailwind/next fixtures |
+| Real consumer appearance without docs-only CSS | Published `@xunserver/xui` CSS drives the page; fixture baselines above |
+| Before/after screenshots, state matrix, three runnable compositions, verification and known issues | `before-6dc9176/`, `after-9108cb3/`, this README, `docs/design/P1-FORMS.md` |
+| Continue #77 system; overlays/feedback remain P2 | No palette/token changes; #79–#83 untouched |
 
 ## Commands and results
 
-Environment: Node 24.21.0, pnpm 11.25.0, Playwright Chromium 140.0.7339.16, DPR 1, reduced-motion reduce, bundled Noto Sans SC. Browser work used `X_PW_PORT_OFFSET=6000`; the docs evidence server used its own port.
+Environment: Node 24.21.0, pnpm 11.25.0, Playwright Chromium 140.0.7339.16, DPR 1, reduced-motion reduce, bundled Noto Sans SC. Browser work used `X_PW_PORT_OFFSET=6000`; the evidence server used its own port.
 
 ```text
-pnpm verify                  -> PASS (build, typecheck, 870 unit tests, consumer, pack, contracts, four timezones)
-pnpm test:browser            -> PASS (535 passed, 843 skipped)
+pnpm verify                  -> PASS (872 unit tests, build, typecheck, consumer, pack, contracts, four timezones)
+pnpm test:browser            -> PASS (547 passed, 843 skipped)
 pnpm docs:check              -> PASS
 pnpm test:docs               -> PASS (137 tests)
-pnpm test:visual             -> PASS (18 passed, 12 skipped; 39 reviewed baselines)
+pnpm test:visual             -> PASS (18 passed, 12 skipped; 39 reviewed baselines, no new drift)
 pnpm docs:visual:evidence    -> PASS (19 tests)
 pnpm site:check              -> PASS (13 tests, X_SITE_PORT=14192)
-pnpm contracts:update        -> updated frozen-css with 6 additive classes + data-required
 ```
 
-`pnpm test:visual` was run after rebuilding every fixture from the final CSS. The browser suite needs `pnpm terminal:build` first because the example dist is not produced by the default docs build. `site:check` rebuilds that demo with the `/xui/demo/` base, so run `pnpm terminal:build` again before a root-served browser run; this ordering issue caused one discarded run, not a product failure. The terminal itself is untouched by P1.
+`site:check` rebuilds the trading-terminal demo with the `/xui/demo/` base. Run `pnpm terminal:build` again before a root-served browser run; that ordering issue caused one discarded local run, not a product failure.
 
 ## Reproduce
 
 ```bash
-# Fresh worktree at the implementation SHA
 pnpm install --frozen-lockfile
 pnpm terminal:build
 pnpm docs:build
 
-# Evidence server (do not reuse another worktree's 4190)
 pnpm --filter @xunserver/xui-docs exec vite preview \
   --host 127.0.0.1 --port 43210 --strictPort
 
-# After capture (114 images)
+# After capture (197 images)
 node docs/release/xui-2.0-p1/capture.mjs \
   --base http://127.0.0.1:43210 \
   --out docs/release/xui-2.0-p1/after-<sha> \
   --prefix after-<sha> --sha <sha> --mode after
 
-# Baseline capture: build and serve a 6dc9176 worktree, then run this same script
-# from the P1 commit with --mode before (the script did not exist at 6dc9176).
-# Visual-baseline review:
+# Baseline: build/serve 6dc9176, then run this same script from the review-fix
+# commit with --mode before.
 node docs/release/xui-2.0-p0-fixes/review-baselines.mjs \
   --from 6dc9176 --to <sha> \
-  --reason "P1 #78 control recipe for the 18 basic action/form components" \
+  --reason "P1 #78 review follow-up #95-#108" \
   --out docs/release/xui-2.0-p1/baseline-review-6dc9176-<sha>
 ```
 
-## Known gaps / notes
+## Known constraints
 
-- Combobox has no public `loading` prop at this SHA. P1 styles the existing query/open/selected/empty states and does not add API.
-- NativeSelect keeps the platform menu. NumberField keeps native `input[type=number]` semantics; Chromium shows the styled spin buttons, Firefox uses its own stepper.
-- DatePicker keeps its existing focus-return contract: closing the calendar returns focus to the date segment, not the trigger.
+- Combobox has no public `loading` prop at this SHA; P1 styles query/open/selected/empty states without adding API.
+- NativeSelect keeps the platform menu; NumberField keeps native `input[type=number]` semantics and the platform stepper.
+- DatePicker closing returns focus to the date segment (existing contract), not the trigger.
+- Forced colors cover the masked icons; platform menus and the NumberField stepper remain system-owned.
 - `docs/architecture.md` is still absent (recorded in #77); P1 uses the ADRs, design docs, and architecture tests.
-- No npm publish, release, version migration, or #79–#83 work was performed. Umbrella #53 stays open.
+- #95–#108 stay open for the original reviewers. No npm publish, release, or #79–#83 work was performed; umbrella #53 stays open.
