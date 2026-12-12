@@ -415,3 +415,420 @@ test('installation copy success keeps visible and accessible labels aligned', as
     }
   }
 })
+
+const P1_DENSITY = { compact: 28, default: 32, comfortable: 36 } as const
+
+async function setP1Preferences(page: Page, theme: string, density: string) {
+  await page.addInitScript(
+    ({ theme, density }) => {
+      localStorage.setItem('x-docs-theme', theme)
+      localStorage.setItem('x-docs-density', density)
+    },
+    { theme, density },
+  )
+}
+
+async function pageOverflow(page: Page): Promise<number> {
+  return page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  )
+}
+
+test('P1 matrix renders all 18 components with their variants, sizes, and states', async ({
+  page,
+}) => {
+  await setP1Preferences(page, 'trading-dark', 'default')
+  await page.goto('/design-system/')
+  const matrix = page.getByTestId('p1-component-matrix')
+  await expect(matrix).toBeVisible()
+
+  const required = [
+    'x-button',
+    'x-icon-button',
+    'x-button-group',
+    'x-toggle',
+    'x-toggle-group',
+    'x-input',
+    'x-input-group',
+    'x-field',
+    'x-textarea',
+    'x-number-field',
+    'x-checkbox',
+    'x-radio-group',
+    'x-switch',
+    'x-select-trigger',
+    'x-native-select',
+    'x-combobox-input',
+    'x-calendar',
+    'x-date-picker',
+  ]
+  for (const className of required) {
+    expect(await matrix.locator(`.${className}`).count(), className).toBeGreaterThan(0)
+  }
+
+  for (const variant of ['primary', 'secondary', 'outline', 'ghost', 'danger']) {
+    expect(
+      await matrix.locator(`.x-button[data-variant="${variant}"]`).count(),
+      `button variant ${variant}`,
+    ).toBeGreaterThan(0)
+  }
+  for (const size of ['xs', 'sm', 'md', 'lg']) {
+    expect(
+      await matrix.locator(`.x-button[data-size="${size}"]`).count(),
+      `button size ${size}`,
+    ).toBeGreaterThan(0)
+  }
+
+  expect(await matrix.locator('.x-button[data-loading]').count()).toBeGreaterThan(0)
+  expect(await matrix.locator('.x-button[data-disabled]').count()).toBeGreaterThan(0)
+  expect(await matrix.locator('.x-input[data-invalid]').count()).toBeGreaterThan(0)
+  expect(await matrix.locator('.x-input[data-disabled]').count()).toBeGreaterThan(0)
+  expect(await matrix.locator('.x-textarea[data-invalid]').count()).toBeGreaterThan(0)
+  expect(await matrix.locator('.x-number-field[data-invalid]').count()).toBeGreaterThan(0)
+  expect(await matrix.locator('.x-checkbox[data-state="indeterminate"]').count()).toBeGreaterThan(0)
+  expect(await matrix.locator('.x-checkbox[data-disabled]').count()).toBeGreaterThan(0)
+  expect(await matrix.locator('.x-switch[data-disabled]').count()).toBeGreaterThan(0)
+  expect(await matrix.locator('.x-select-trigger[data-disabled]').count()).toBeGreaterThan(0)
+  expect(await matrix.locator('.x-native-select[data-disabled]').count()).toBeGreaterThan(0)
+  expect(await matrix.locator('.x-calendar-day[data-today]').count()).toBeGreaterThan(0)
+  expect(await matrix.locator('.x-calendar-day[data-outside-month]').count()).toBeGreaterThan(0)
+  expect(await matrix.locator('.x-calendar-day[data-disabled]').count()).toBeGreaterThan(0)
+  expect(await matrix.locator('.x-date-picker[data-invalid]').count()).toBeGreaterThan(0)
+  expect(await matrix.locator('.x-date-picker[data-disabled]').count()).toBeGreaterThan(0)
+  expect(await matrix.locator('.x-date-picker[data-readonly]').count()).toBeGreaterThan(0)
+})
+
+test('P1 compact toolbar shares one md height and paints clean seams', async ({ page }) => {
+  for (const theme of ['trading-dark', 'trading-light'] as const) {
+    for (const density of ['compact', 'default', 'comfortable'] as const) {
+      await page.context().clearCookies()
+      await setP1Preferences(page, theme, density)
+      await page.goto('/design-system/')
+      await page.locator('#compositions').scrollIntoViewIfNeeded()
+      const toolbar = page.getByTestId('p1-compact-toolbar').locator('.ds-demo-toolbar')
+      const boxes = await toolbar.evaluate((element) =>
+        Array.from(element.children)
+          .map((child) => {
+            const box = child.getBoundingClientRect()
+            return {
+              className: child.className,
+              height: box.height,
+              top: box.top,
+              center: box.top + box.height / 2,
+            }
+          })
+          .filter((box) => box.height > 0),
+      )
+      expect(boxes.length, `${theme}/${density} toolbar children`).toBeGreaterThanOrEqual(7)
+      for (const box of boxes) {
+        expect(box.height, `${theme}/${density} ${box.className} height`).toBe(P1_DENSITY[density])
+      }
+      const centers = boxes.map((box) => box.center)
+      expect(Math.max(...centers) - Math.min(...centers)).toBeLessThanOrEqual(1)
+
+      const group = page.getByTestId('p1-compact-toolbar').locator('.x-button-group').first()
+      const seams = await group.evaluate((element) => {
+        const children = Array.from(element.children) as HTMLElement[]
+        const style = getComputedStyle(element)
+        return {
+          overflow: style.overflow,
+          firstBorderStart: getComputedStyle(children[0]!).borderInlineStartWidth,
+          secondBorderStart: getComputedStyle(children[1]!).borderInlineStartWidth,
+          secondMarginStart: getComputedStyle(children[1]!).marginInlineStart,
+        }
+      })
+      expect(seams.overflow).toBe('visible')
+      expect(seams.firstBorderStart).toBe('1px')
+      expect(seams.secondBorderStart).toBe('1px')
+      expect(seams.secondMarginStart).toBe('-1px')
+
+      const first = group.getByRole('button').first()
+      await first.focus()
+      await expect(first).toHaveCSS('outline-width', '2px')
+      await expect(first).toHaveCSS('outline-style', 'solid')
+    }
+  }
+})
+
+test('P1 joined and layered controls keep one boundary and one surface', async ({ page }) => {
+  await setP1Preferences(page, 'trading-dark', 'default')
+  await page.goto('/design-system/')
+  await page.locator('#p1-components').scrollIntoViewIfNeeded()
+  const matrix = page.getByTestId('p1-component-matrix')
+
+  const group = matrix.locator('.x-input-group').first()
+  expect(await computed(group, 'border-top-width')).toBe('1px')
+  const groupChild = group.locator('.x-input').first()
+  expect(await computed(groupChild, 'border-top-width')).toBe('0px')
+  expect(await computed(group, 'overflow')).toBe('hidden')
+
+  const picker = page.getByTestId('p1-time-filter').locator('.x-date-picker').first()
+  expect(await computed(picker, 'border-top-width')).toBe('1px')
+  expect(await computed(picker.locator('.x-date-picker-field'), 'border-top-width')).toBe('0px')
+  const trigger = picker.locator('.x-date-picker-trigger')
+  expect(await computed(trigger, 'border-inline-start-width')).toBe('1px')
+  await expect(trigger).toHaveAccessibleName('Open calendar')
+  expect(await trigger.locator('.x-date-picker-trigger-icon').count()).toBe(1)
+  expect(
+    await trigger.locator('.x-date-picker-trigger-icon').evaluate((element) => {
+      const style = getComputedStyle(element)
+      return { width: style.width, height: style.height }
+    }),
+  ).toEqual({ width: '14px', height: '14px' })
+
+  await trigger.click()
+  const content = page.getByTestId('date-picker-content')
+  const grid = content.getByRole('grid')
+  await expect(grid).toBeVisible()
+  expect(await computed(content, 'border-top-width')).toBe('0px')
+  expect(await computed(content, 'box-shadow')).toBe('none')
+  expect(await computed(page.locator('#compositions .x-calendar').first(), 'border-top-width')).toBe('1px')
+  await page.keyboard.press('Escape')
+  await expect(grid).toBeHidden()
+  await expect(picker.locator('[role="spinbutton"]').first()).toBeFocused()
+})
+
+test('P1 selection states stay independently identifiable', async ({ page }) => {
+  await setP1Preferences(page, 'trading-dark', 'default')
+  await page.goto('/design-system/')
+  await page.locator('#p1-components').scrollIntoViewIfNeeded()
+  const matrix = page.getByTestId('p1-component-matrix')
+
+  const checked = matrix.locator('.x-checkbox[data-state="checked"]').first()
+  const unchecked = matrix.locator('.x-checkbox[data-state="unchecked"]').first()
+  const indeterminate = matrix.locator('.x-checkbox[data-state="indeterminate"]').first()
+  expect(await computed(checked, 'background-color')).not.toBe(
+    await computed(unchecked, 'background-color'),
+  )
+  expect(
+    await indeterminate.evaluate((element) => getComputedStyle(element, '::before').content),
+  ).toBe('none')
+  expect(
+    await indeterminate.locator('.x-checkbox-indicator').evaluate(
+      (element) => getComputedStyle(element, '::before').content,
+    ),
+  ).toContain('–')
+
+  const on = matrix.locator('.x-switch[data-state="checked"]').first()
+  const off = matrix.locator('.x-switch[data-state="unchecked"]').first()
+  expect(await computed(on, 'background-color')).not.toBe(await computed(off, 'background-color'))
+  expect(
+    await on.locator('.x-switch-thumb').evaluate((element) => getComputedStyle(element).transform),
+  ).not.toBe(
+    await off
+      .locator('.x-switch-thumb')
+      .evaluate((element) => getComputedStyle(element).transform),
+  )
+
+  const timeFilter = page.getByTestId('p1-time-filter')
+  await timeFilter.scrollIntoViewIfNeeded()
+  const select = timeFilter.getByRole('combobox', { name: '时区' })
+  await select.click()
+  const listbox = page.getByRole('listbox')
+  await expect(listbox).toBeVisible()
+  const selected = listbox.locator('[data-state="checked"]')
+  await expect(selected).toContainText('Asia/Shanghai')
+  const selectedBackground = await computed(selected, 'background-color')
+  const other = listbox.getByRole('option', { name: 'America/New_York' })
+  await other.hover()
+  expect(await computed(other, 'background-color')).not.toBe(selectedBackground)
+  await page.mouse.move(1, 1)
+  await page.keyboard.press('ArrowDown')
+  const highlighted = listbox.locator('[data-highlighted]')
+  await expect(highlighted).toHaveCount(1)
+  await expect
+    .poll(() => computed(highlighted, 'outline-width'))
+    .toBe('2px')
+  await expect(selected).toHaveAttribute('data-state', 'checked')
+  await page.keyboard.press('Escape')
+  await expect(select).toBeFocused()
+})
+
+test('P1 empty combobox, long text, and error states remain readable', async ({ page }) => {
+  await setP1Preferences(page, 'trading-light', 'default')
+  await page.goto('/design-system/')
+  const toolbar = page.getByTestId('p1-compact-toolbar')
+  await toolbar.scrollIntoViewIfNeeded()
+  const combobox = toolbar.getByRole('combobox', { name: '标的' })
+  await combobox.click()
+  await combobox.fill('ZZZZ_NOT_FOUND')
+  const empty = page.locator('.x-combobox-empty')
+  await expect(empty).toBeVisible()
+  const emptyColors = await empty.evaluate((element) => ({
+    foreground: getComputedStyle(element).color,
+    background: getComputedStyle(element.parentElement!).backgroundColor,
+  }))
+  expect(
+    contrast(parseColor(emptyColors.foreground), parseColor(emptyColors.background)),
+  ).toBeGreaterThanOrEqual(4.5)
+  await page.keyboard.press('Escape')
+
+  const errorField = page
+    .getByTestId('p1-time-filter')
+    .locator('.x-field[data-invalid]')
+    .first()
+  await expect(errorField.locator('.x-field-error')).toContainText('结束日期不能早于开始日期')
+  const invalidPicker = errorField.locator('.x-date-picker')
+  await expect(invalidPicker).toHaveAttribute('data-invalid', '')
+  const segment = invalidPicker.locator('[role="spinbutton"]').first()
+  await segment.focus()
+  await expect(invalidPicker).toHaveCSS('outline-width', '2px')
+  expect(await computed(invalidPicker, 'border-top-color')).not.toBe(
+    await computed(page.getByTestId('p1-time-filter').locator('.x-date-picker').first(), 'border-top-color'),
+  )
+})
+
+test('P1 keyboard paths work across toggle group, radio group, calendar, and date picker', async ({
+  page,
+}) => {
+  await setP1Preferences(page, 'trading-dark', 'default')
+  await page.goto('/design-system/')
+  const toolbar = page.getByTestId('p1-compact-toolbar')
+  await toolbar.scrollIntoViewIfNeeded()
+  const group = toolbar.locator('.x-toggle-group[aria-label="视图"]')
+  const table = group.getByRole('radio', { name: '表格' })
+  await table.focus()
+  await page.keyboard.press('ArrowRight')
+  await expect(group.getByRole('radio', { name: '列表' })).toBeFocused()
+  await page.keyboard.press('Space')
+  await expect(group.getByRole('radio', { name: '列表' })).toHaveAttribute('data-state', 'on')
+
+  const settings = page.getByTestId('p1-settings-panel')
+  await settings.scrollIntoViewIfNeeded()
+  const radios = settings.getByRole('radiogroup', { name: '订单类型' })
+  const limit = radios.getByRole('radio', { name: '限价' })
+  await limit.focus()
+  await page.keyboard.press('ArrowRight')
+  await expect(radios.getByRole('radio', { name: '止损' })).toBeFocused()
+  await page.keyboard.press('Space')
+  await expect(radios.getByRole('radio', { name: '止损' })).toHaveAttribute('data-state', 'checked')
+
+  const timeFilter = page.getByTestId('p1-time-filter')
+  await timeFilter.scrollIntoViewIfNeeded()
+  const trigger = timeFilter.locator('.x-date-picker').first().locator('.x-date-picker-trigger')
+  await trigger.click()
+  const grid = page.getByTestId('date-picker-content').getByRole('grid')
+  await expect(grid).toBeVisible()
+  await grid.locator('[data-selected]').focus()
+  await page.keyboard.press('ArrowRight')
+  await page.keyboard.press('ArrowRight')
+  await page.keyboard.press('Enter')
+  await expect(grid).toBeHidden()
+  await expect(timeFilter.locator('[role="spinbutton"]').first()).toBeFocused()
+  await expect(timeFilter.getByRole('status').first()).not.toContainText('未选择')
+
+  const calendar = timeFilter.locator('.x-calendar')
+  const selectedDay = calendar.locator('.x-calendar-day[data-selected]')
+  const startDate = await selectedDay.getAttribute('data-date')
+  await selectedDay.focus()
+  await page.keyboard.press('ArrowRight')
+  await page.keyboard.press('Enter')
+  const nextDay = calendar.locator('.x-calendar-day[data-selected]')
+  await expect(nextDay).not.toHaveAttribute('data-date', startDate ?? '')
+})
+
+test('P1 reduced motion removes the spin, slide, and chevron transitions but keeps state', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await setP1Preferences(page, 'trading-dark', 'default')
+  await page.goto('/design-system/')
+  await page.locator('#compositions').scrollIntoViewIfNeeded()
+  const loading = page.getByTestId('p1-component-matrix').locator('.x-button[data-loading]').first()
+  expect(
+    await loading.evaluate((element) => getComputedStyle(element, '::after').animationName),
+  ).toBe('none')
+  const thumb = page.getByTestId('p1-settings-panel').locator('.x-switch-thumb').first()
+  expect(await computed(thumb, 'transition-duration')).toBe('0s')
+  const chevron = page.getByTestId('p1-compact-toolbar').locator('.x-select-trigger').first()
+  expect(
+    await chevron.evaluate((element) => getComputedStyle(element, '::after').transitionDuration),
+  ).toBe('0s')
+
+  const toggle = page.getByTestId('p1-settings-panel').getByRole('switch', { name: '自动刷新' })
+  await expect(toggle).toHaveAttribute('data-state', 'checked')
+  await toggle.click()
+  await expect(toggle).toHaveAttribute('data-state', 'unchecked')
+})
+
+test('P1 compositions stay inside 320 and 390 without page overflow', async ({ page }) => {
+  for (const width of [320, 390]) {
+    await page.setViewportSize({ width, height: 844 })
+    for (const lang of ['', '/en']) {
+      await page.goto(`${lang}/design-system/`)
+      expect(await pageOverflow(page), `${lang || '/'} ${width}px`).toBeLessThanOrEqual(0)
+      await page.locator('#compositions').scrollIntoViewIfNeeded()
+      expect(await pageOverflow(page), `${lang || '/'} ${width}px compositions`).toBeLessThanOrEqual(0)
+
+      const scroll = page.getByTestId('p1-compact-toolbar').locator('.ds-demo-toolbar-scroll')
+      const scrollState = await scroll.evaluate((element) => {
+        const style = getComputedStyle(element)
+        return {
+          overflowX: style.overflowX,
+          clientWidth: element.clientWidth,
+          scrollWidth: element.scrollWidth,
+        }
+      })
+      expect(scrollState.overflowX).toBe('auto')
+      expect(scrollState.scrollWidth).toBeGreaterThan(scrollState.clientWidth)
+
+      const timeFilter = page.getByTestId('p1-time-filter')
+      const trigger = timeFilter.locator('.x-date-picker-trigger').first()
+      await trigger.scrollIntoViewIfNeeded()
+      await trigger.click()
+      const grid = page.getByTestId('date-picker-content').getByRole('grid')
+      await expect(grid).toBeVisible()
+      const box = await grid.boundingBox()
+      expect(box).not.toBeNull()
+      expect(box!.x).toBeGreaterThanOrEqual(0)
+      expect(box!.x + box!.width).toBeLessThanOrEqual(width)
+      expect(await pageOverflow(page)).toBeLessThanOrEqual(0)
+      await page.keyboard.press('Escape')
+
+      const select = timeFilter.getByRole('combobox').first()
+      await select.scrollIntoViewIfNeeded()
+      await select.click()
+      const listbox = page.getByRole('listbox')
+      await expect(listbox).toBeVisible()
+      const listboxBox = await listbox.boundingBox()
+      expect(listboxBox).not.toBeNull()
+      expect(listboxBox!.x).toBeGreaterThanOrEqual(0)
+      expect(listboxBox!.x + listboxBox!.width).toBeLessThanOrEqual(width)
+      await page.keyboard.press('Escape')
+      expect(await pageOverflow(page)).toBeLessThanOrEqual(0)
+    }
+  }
+})
+
+test('P1 rendered contrast holds for primary actions and calendar today', async ({ page }) => {
+  for (const theme of ['trading-dark', 'trading-light'] as const) {
+    await setP1Preferences(page, theme, 'default')
+    await page.goto('/design-system/')
+    const matrix = page.getByTestId('p1-component-matrix')
+    await matrix.scrollIntoViewIfNeeded()
+    const primary = matrix.locator('.x-button[data-variant="primary"]').first()
+    const primaryColors = await primary.evaluate((element) => {
+      const style = getComputedStyle(element)
+      return { foreground: style.color, background: style.backgroundColor }
+    })
+    expect(
+      contrast(parseColor(primaryColors.foreground), parseColor(primaryColors.background)),
+      `${theme} primary`,
+    ).toBeGreaterThanOrEqual(4.5)
+
+    const today = matrix.locator('.x-calendar-day[data-today]').first()
+    const todayColors = await today.evaluate((element) => {
+      const style = getComputedStyle(element)
+      return {
+        foreground: style.color,
+        background: style.backgroundColor,
+        parent: getComputedStyle(element.closest('.x-calendar')!).backgroundColor,
+      }
+    })
+    const background =
+      parseColor(todayColors.background)[3] === 0
+        ? parseColor(todayColors.parent)
+        : parseColor(todayColors.background)
+    expect(contrast(parseColor(todayColors.foreground), background), `${theme} today`).toBeGreaterThanOrEqual(4.5)
+  }
+})

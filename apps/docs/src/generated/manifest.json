@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceHash": "sha256:266596af30761a31259b672bae885c6b09d2f64042400c2cce0743ada9f4e6be",
+  "sourceHash": "sha256:46768dddc9b97e4fe5759706436e8268a1447fd84f2f8603575e7713e7997cc7",
   "generatedBy": "scripts/docs/build.mjs",
   "releaseStage": "pre-1.0",
   "defaultLocale": "zh-CN",
@@ -3005,12 +3005,16 @@
         "需要用 Field 提供标签、描述、错误与必填语义时使用。"
       ],
       "notes": [
+        "DatePicker.Trigger and DatePicker.Clear default to icon buttons with accessible names; pass children to use text instead.",
+        "The calendar popover reuses the public Calendar surface; the outer Popover does not add a second border or shadow.",
         "Values are always civil YYYY-MM-DD strings; the public API performs no Date or time-zone conversion.",
         "Entry is the engine's native per-segment input; there is no digit-stream parser and no MMDDYYYY or YYYYMMDD reordering.",
         "Partial or invalid input never calls onValueChange, leaves the hidden form value empty, and reports through onInvalidChange.",
         "With the popover open, Escape only closes the popover; Escape inside the field restores the last committed value."
       ],
       "notesZh": [
+        "DatePicker.Trigger 与 DatePicker.Clear 默认使用带可访问名称的图标按钮；传入 children 可覆盖为文本。",
+        "日历浮层复用 Calendar 的公开表面，外层 Popover 不再叠加第二层边框或阴影。",
         "值始终是民用 YYYY-MM-DD 字符串；公开 API 不进行 Date 或时区换算。",
         "输入使用引擎原生的按段录入，没有数字流解析，也不会按 MMDDYYYY 或 YYYYMMDD 重排。",
         "不完整或非法输入不会调用 onValueChange，隐藏表单值保持为空，并通过 onInvalidChange 报告。",
@@ -3839,14 +3843,14 @@
       "notes": [
         "Field does not own the value or validation state; the control owns the value and invalid is the app result.",
         "invalid controls the error state, hasError tells the client composition that a Field.Error child exists, and Field.Error renders only when invalid is true.",
-        "Field.Root required propagates native required; set noValidate on the form when onSubmit should run XUI validation.",
+        "Field.Root required propagates native required and renders a visible required marker after the label; set noValidate on the form when onSubmit should run XUI validation.",
         "In Server Components the client cannot inspect server-rendered children, so pass hasDescription and hasError explicitly.",
         "Use InputGroup for prefixes or attached actions instead of hand-wiring ids and ARIA around Field."
       ],
       "notesZh": [
         "Field 不持有值或校验状态；值仍由控件控制，invalid 是应用传入的校验结果。",
         "invalid 控制错误状态，hasError 告诉客户端存在 Field.Error 子元素；只有 invalid 为 true 时 Field.Error 才渲染。",
-        "Field.Root required 会传递原生 required；若想用 onSubmit 运行 XUI 校验，请在表单上设置 noValidate。",
+        "Field.Root required 会传递原生 required，并在标签后渲染必填标记；若想用 onSubmit 运行 XUI 校验，请在表单上设置 noValidate。",
         "在服务端组件中，客户端无法检查服务端渲染的子元素，必须显式传入 hasDescription 和 hasError。",
         "需要前后缀或附加操作时用 InputGroup，不要绕过 Field 自己拼 id 和 ARIA。"
       ],

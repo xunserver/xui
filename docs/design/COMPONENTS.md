@@ -89,6 +89,6 @@ All samples use the published package CSS and the official theme entry. Document
 
 ## Downstream direction
 
-- P1 (#78): apply this control recipe to all 18 basic action/form components; no new palette.
+- P1 (#78): apply this control recipe to all 18 basic action/form components; no new palette. The per-component breakdown, density contract, composition examples, and evidence entry points are in [`P1-FORMS.md`](./P1-FORMS.md).
 - P2 (#79): use the same floating surface, menu row density, and motion for all 13 overlay/feedback components.
 - P3–P5: navigation/layout/data display, DataGrid/terminal, and site consistency reuse the same tokens and state language.

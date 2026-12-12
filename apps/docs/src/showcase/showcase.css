@@ -181,6 +181,211 @@
   font-size: var(--x-font-size-md);
 }
 
+.ds-p1-matrix {
+  display: grid;
+  gap: var(--x-space-4);
+  min-width: 0;
+}
+
+.ds-p1-group {
+  display: grid;
+  gap: var(--x-space-2);
+  min-width: 0;
+}
+
+.ds-p1-group > h3 {
+  margin: 0;
+  color: var(--x-muted-foreground);
+  font-size: var(--x-font-size-xs);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.ds-p1-blocks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--x-space-3);
+  min-width: 0;
+}
+
+.ds-p1-block {
+  display: grid;
+  align-content: start;
+  gap: var(--x-space-2);
+  min-width: 0;
+  padding-block: var(--x-space-2);
+  border-top: 1px solid var(--x-divider, var(--x-border));
+}
+
+.ds-p1-block-title {
+  margin: 0;
+  color: var(--x-muted-foreground);
+  font-size: var(--x-font-size-xs);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.ds-p1-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--x-space-2);
+  min-width: 0;
+}
+
+.ds-p1-stack {
+  display: grid;
+  gap: var(--x-space-2);
+  min-width: 0;
+}
+
+.ds-p1-row .x-input,
+.ds-p1-row .x-select-trigger {
+  max-width: 100%;
+  width: 11rem;
+}
+
+.ds-p1-row .x-combobox-field {
+  max-width: 100%;
+  width: 12rem;
+}
+
+.ds-p1-row .x-calendar {
+  max-width: 100%;
+}
+
+.ds-compositions {
+  display: grid;
+  gap: var(--x-space-4);
+  min-width: 0;
+}
+
+.ds-demo-block {
+  display: grid;
+  gap: var(--x-space-3);
+  min-width: 0;
+  padding: var(--x-space-4);
+  border: 1px solid var(--x-border);
+  border-radius: var(--x-radius-surface);
+  background: var(--x-surface);
+}
+
+.ds-demo-header h3 {
+  margin: 0;
+  font-size: var(--x-font-size-lg);
+  font-weight: 600;
+}
+
+.ds-demo-header p {
+  max-width: 78ch;
+  margin: var(--x-space-1) 0 0;
+  color: var(--x-muted-foreground);
+  font-size: var(--x-font-size-md);
+}
+
+.ds-demo-toolbar-scroll {
+  min-width: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  padding-block: 2px;
+}
+
+.ds-demo-toolbar {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: var(--x-space-2);
+  min-width: max-content;
+}
+
+.ds-demo-toolbar .x-combobox-field {
+  width: 12rem;
+}
+
+.ds-demo-toolbar .x-select-trigger {
+  min-width: 8rem;
+}
+
+.ds-demo-status {
+  margin: 0;
+  color: var(--x-muted-foreground);
+  font-size: var(--x-font-size-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.ds-settings-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--x-space-6);
+  min-width: 0;
+}
+
+.ds-settings-column {
+  display: grid;
+  align-content: start;
+  gap: var(--x-space-4);
+  min-width: 0;
+}
+
+.ds-settings-column .x-input,
+.ds-settings-column .x-number-field,
+.ds-settings-column .x-textarea {
+  width: 100%;
+}
+
+.ds-settings-choice {
+  display: grid;
+  gap: var(--x-space-2);
+  min-width: 0;
+}
+
+.ds-demo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--x-space-2);
+}
+
+.ds-time-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--x-space-6);
+  min-width: 0;
+}
+
+.ds-time-controls {
+  display: grid;
+  align-content: start;
+  gap: var(--x-space-4);
+  min-width: 0;
+}
+
+.ds-time-controls .x-date-picker {
+  width: 100%;
+}
+
+.ds-time-controls .x-date-picker-field {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.ds-time-controls .x-select-trigger {
+  width: 100%;
+}
+
+.ds-time-calendar {
+  display: grid;
+  align-content: start;
+  gap: var(--x-space-2);
+  min-width: 0;
+}
+
+.ds-time-calendar .x-calendar {
+  max-width: 100%;
+}
+
+
 .ds-workbench {
   min-width: 0;
   overflow: hidden;
@@ -289,6 +494,14 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .ds-p1-blocks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ds-time-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .ds-workbench-body {
     grid-template-columns: 160px minmax(0, 1fr);
   }
@@ -304,6 +517,11 @@
 @media (max-width: 820px) {
   .ds-showcase-foundations,
   .ds-showcase-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ds-p1-blocks,
+  .ds-settings-form {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -324,6 +542,10 @@
 @media (max-width: 520px) {
   .ds-showcase-intro {
     flex-direction: column;
+  }
+
+  .ds-demo-block {
+    padding: var(--x-space-3);
   }
 
   .ds-workbench-toolbar {

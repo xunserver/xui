@@ -14,6 +14,7 @@ import {
 } from '@xunserver/xui'
 import { DataGrid, type DataGridState } from '@xunserver/xui/data-grid'
 import { demoColumns, demoRows } from '../showcase/showcase-data'
+import { P1FormsShowcase } from '../showcase/P1FormsShowcase'
 import type { Lang } from '../router'
 import '../showcase/showcase.css'
 
@@ -353,6 +354,8 @@ export function DesignSystemPage({ lang }: { lang: Lang }) {
           </div>
         </div>
       </Section>
+
+      <P1FormsShowcase lang={lang} />
 
       <Section id="overlays" title={t.overlays} lede={t.overlaysLede}>
         <div className="ds-showcase-grid">

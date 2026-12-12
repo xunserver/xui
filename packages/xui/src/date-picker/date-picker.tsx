@@ -478,16 +478,23 @@ export function DatePickerInput({
   )
 }
 
-export function DatePickerTrigger({ children = 'Open calendar', ...props }: DatePickerTriggerProps) {
+export function DatePickerTrigger({ children, ...props }: DatePickerTriggerProps) {
   const { disabled, readOnly } = useDatePickerContext()
   return (
     <Popover.Trigger
       {...props}
-      className={['x-date-picker-trigger', props.className].filter(Boolean).join(' ')}
+      aria-label={props['aria-label'] ?? (children === undefined ? 'Open calendar' : undefined)}
+      className={[
+        'x-date-picker-trigger',
+        children === undefined ? undefined : 'x-date-picker-trigger--text',
+        props.className,
+      ]
+        .filter(Boolean)
+        .join(' ')}
       data-testid={props['data-testid'] ?? 'date-picker-trigger'}
       disabled={disabled || readOnly || props.disabled}
     >
-      {children}
+      {children ?? <span className="x-date-picker-trigger-icon" aria-hidden="true" />}
     </Popover.Trigger>
   )
 }
@@ -570,21 +577,27 @@ export function DatePickerContent({
   )
 }
 
-export function DatePickerClear(props: DatePickerClearProps) {
+export function DatePickerClear({ children, ...props }: DatePickerClearProps) {
   const { fieldState, disabled, readOnly, commitValue } = useDatePickerContext()
   return (
     <button
       {...props}
       type="button"
+      aria-label={props['aria-label'] ?? (children === undefined ? 'Clear' : undefined)}
       disabled={disabled || readOnly}
-      className="x-date-picker-clear"
+      className={[
+        'x-date-picker-clear',
+        children === undefined ? undefined : 'x-date-picker-clear--text',
+      ]
+        .filter(Boolean)
+        .join(' ')}
       data-testid="date-picker-clear"
       onClick={() => {
         commitValue(null)
         fieldState.setValue(null)
       }}
     >
-      Clear
+      {children ?? <span className="x-date-picker-clear-icon" aria-hidden="true" />}
     </button>
   )
 }
