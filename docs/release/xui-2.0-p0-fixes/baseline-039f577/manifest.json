@@ -1,0 +1,108 @@
+{
+  "sha": "039f5771936a0970c2a13f1fa6df9bf8d1ccc2b1",
+  "role": "post-PR #73 baseline",
+  "browser": "Playwright Chromium 1.55.0",
+  "deviceScaleFactor": 1,
+  "reducedMotion": "reduce",
+  "capturedAt": "2026-12-12",
+  "images": [
+    {
+      "file": "before-039f577__alert-dialog__trading-dark__default__1440x900__full.png",
+      "width": 1440,
+      "height": 6476,
+      "bytes": 791544,
+      "sha256": "1a581dd33b021ecb078b70b9d3b8545f9ddfdb76d2e46488b1331ba5b9183cb1"
+    },
+    {
+      "file": "before-039f577__alert-dialog__trading-dark__default__1440x900__open.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 177446,
+      "sha256": "f7cce549cad79df9884005c386f0516639916ee3ef382bd8f64a5bae389408cc"
+    },
+    {
+      "file": "before-039f577__alert-dialog__trading-light__default__1440x900__full.png",
+      "width": 1440,
+      "height": 6476,
+      "bytes": 795600,
+      "sha256": "34bd852c9248918da232419f3a172b2651c31dcd29c3322c6e0c5d069c26b5ba"
+    },
+    {
+      "file": "before-039f577__alert-dialog__trading-light__default__1440x900__open.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 178592,
+      "sha256": "fccbc52e1079cab333b29c13bc4b8d37dd99ffc103c959af342145ed96b13ce0"
+    },
+    {
+      "file": "before-039f577__button__trading-dark__default__1440x900__full.png",
+      "width": 1440,
+      "height": 3073,
+      "bytes": 451528,
+      "sha256": "e47ae8921ec0907491d4932089731a7210fb7ef0fd1995d64e7a44e4cff1815d"
+    },
+    {
+      "file": "before-039f577__button__trading-light__default__1440x900__full.png",
+      "width": 1440,
+      "height": 3073,
+      "bytes": 455909,
+      "sha256": "fa0d300f69f7a9b687cffb9b4d21bcd420f40d837f9907cda2fd43526cafd301"
+    },
+    {
+      "file": "before-039f577__data-grid__trading-dark__default__1440x900__full.png",
+      "width": 1440,
+      "height": 7414,
+      "bytes": 958147,
+      "sha256": "c83be4f24aed26bfd193854ea9839549e80763cdea9a0033666bad8edfd60768"
+    },
+    {
+      "file": "before-039f577__data-grid__trading-light__default__1440x900__full.png",
+      "width": 1440,
+      "height": 7414,
+      "bytes": 949671,
+      "sha256": "e9e629473db6253b24b8eb5bc299b4bbcd93ce23845ff3044443567ee23c8416"
+    },
+    {
+      "file": "before-039f577__dialog__trading-dark__default__1440x900__full.png",
+      "width": 1440,
+      "height": 5939,
+      "bytes": 695220,
+      "sha256": "e7910f9a6586b482bd8bcf50b7c837b3607300380cd26db14ac57a3edf908a54"
+    },
+    {
+      "file": "before-039f577__dialog__trading-light__default__1440x900__full.png",
+      "width": 1440,
+      "height": 5939,
+      "bytes": 699242,
+      "sha256": "72ac30c420522ef1da6e9c3c506ccef3687d9678b8ee45c40a7f7ea231476c05"
+    },
+    {
+      "file": "before-039f577__input__trading-dark__default__1440x900__full.png",
+      "width": 1440,
+      "height": 2863,
+      "bytes": 377586,
+      "sha256": "475293121cffff2b2f7a1f6bc50dfa90a2f21e54e948abdb1c28ff1cdfd04196"
+    },
+    {
+      "file": "before-039f577__input__trading-light__default__1440x900__full.png",
+      "width": 1440,
+      "height": 2863,
+      "bytes": 381772,
+      "sha256": "51cc6cf0093db3477086ee91d2c49da229272f9d640a9f85f838d14591793e7a"
+    },
+    {
+      "file": "before-039f577__select__trading-dark__default__1440x900__full.png",
+      "width": 1440,
+      "height": 4517,
+      "bytes": 617768,
+      "sha256": "2b7b3b778b7b3a8ad78311a358fdb43177f04148c22bccf810a160b5bfc87033"
+    },
+    {
+      "file": "before-039f577__select__trading-light__default__1440x900__full.png",
+      "width": 1440,
+      "height": 4517,
+      "bytes": 621973,
+      "sha256": "2e87ed167bf8dea6520a21b0bbd78daeaab0c7d8578439326ff420cbe6bbeced"
+    }
+  ]
+}

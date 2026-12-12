@@ -89,3 +89,18 @@ The local acceptance run used `X_PW_PORT_OFFSET=3000` to avoid sharing a slot wi
 - The full visual baseline set is updated only after reviewing the intentional palette/state diffs.
 - DataGrid remains a compatibility preview; its engine/API are unchanged.
 - No npm publish or release was performed.
+
+
+## Review fixes (#85–#93)
+
+The P0 review follow-up is recorded separately in
+[`../xui-2.0-p0-fixes/README.md`](../xui-2.0-p0-fixes/README.md). Code fix SHA
+`a29ab0b` keeps AlertDialog confirm states above 4.5:1, restores the old
+company-theme divider fallback, adds an independent selected-row marker, makes
+the workbench filters real, and makes the workbench follow all three global
+densities. It also adds the old/new token table and the full 49-entry P1–P6
+migration matrix.
+
+The final full-suite result for the fixes is `pnpm verify` PASS (870 tests) and
+`pnpm test:browser` PASS (524 passed, 843 skipped). The 37 changed visual
+baselines are all company-theme divider surfaces explained by #86.
