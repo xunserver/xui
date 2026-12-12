@@ -5,7 +5,7 @@ test.describe('P0 review regressions', () => {
     page,
   }, testInfo) => {
     test.skip(testInfo.project.name !== 'company-theme', 'company-theme fixture')
-    await page.goto('/')
+    await page.goto('/?divider=1')
     await page.getByTestId('divider-probe').waitFor()
     await page.getByTestId('divider-dialog-open').click()
     await page.getByTestId('divider-dialog-content').waitFor()

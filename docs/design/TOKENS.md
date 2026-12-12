@@ -78,11 +78,27 @@ Values are the public semantic contract; `frozen-tokens.json` is the machine che
 | `--x-warning` | `#fbbf24` → `#FBBF24` | `#A16207` → `#854D0E` | changed (light) | Light 800 value keeps text ≥5.91:1 on sunken/muted |
 | `--x-info` | `#60a5fa` → `#60A5FA` | `#1d4ed8` → `#1D4ED8` | unchanged | Case-only normalization |
 | `--x-focus-ring` | `#60a5fa` → `#8994F5` | `#2563eb` → `#505CC4` | changed | Theme-specific ring; ≥5.70:1 dark / ≥4.93:1 light |
-| `--x-shadow-floating` | `0 8px 24px rgb(0 0 0 / 0.45)` → `rgb(0 0 0 / 0.5)` | `rgb(15 23 32 / 0.12)` → `rgb(10 12 16 / 0.1)` | changed | Neutral shadow tint; softer light elevation |
-| `--x-shadow-modal` | `0 24px 64px rgb(0 0 0 / 0.6)` → `rgb(0 0 0 / 0.65)` | `rgb(15 23 32 / 0.2)` → `rgb(10 12 16 / 0.18)` | changed | Neutral modal elevation |
+| `--x-shadow-floating` | `0 8px 24px rgb(0 0 0 / 0.45)` → `0 8px 24px rgb(0 0 0 / 0.5)` | `0 8px 24px rgb(15 23 32 / 0.12)` → `0 8px 24px rgb(10 12 16 / 0.1)` | changed (color/alpha only) | Offset/blur/spread stay `0 8px 24px`; only the neutral tint and alpha change |
+| `--x-shadow-modal` | `0 24px 64px rgb(0 0 0 / 0.6)` → `0 24px 64px rgb(0 0 0 / 0.65)` | `0 24px 64px rgb(15 23 32 / 0.2)` → `0 24px 64px rgb(10 12 16 / 0.18)` | changed (color/alpha only) | Offset/blur/spread stay `0 24px 64px`; only the neutral tint and alpha change |
 | `--x-radius-control` | `6px` → `6px` | `6px` → `6px` | unchanged | Contract preserved |
 | `--x-radius-surface` | `8px` → `8px` | `8px` → `8px` | unchanged | Contract preserved |
 | `--x-radius-overlay` | `12px` → `12px` | `12px` → `12px` | unchanged | Contract preserved |
+
+### Shared public typography and density tokens
+
+These seven public tokens are theme-independent. Values are identical at `039f577` and the current head; they are listed here so the migration is complete rather than only color-focused.
+
+| Public token | `039f577` | Current | Status | Scope |
+| --- | --- | --- | --- | --- |
+| `--x-font-sans` | `ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif` | same | unchanged | Shared typography contract |
+| `--x-font-mono` | `ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace` | same | unchanged | Shared typography contract |
+| `--x-font-variant-numeric` | `tabular-nums` | same | unchanged | Shared numeric contract |
+| `--x-control-height-xs` | compact/default/comfortable: `1.25rem` / `1.5rem` / `1.75rem` | same | unchanged | Density contract |
+| `--x-control-height-sm` | compact/default/comfortable: `1.5rem` / `1.75rem` / `2rem` | same | unchanged | Density contract |
+| `--x-control-height-md` | compact/default/comfortable: `1.75rem` / `2rem` / `2.25rem` | same | unchanged | Density contract |
+| `--x-control-height-lg` | compact/default/comfortable: `2rem` / `2.25rem` / `2.5rem` | same | unchanged | Density contract |
+
+The four control-height tokens are density-scoped, not theme-scoped. A theme override does not change them; only `data-x-density` does. The machine snapshot is `tests/contracts/frozen-tokens.json`.
 
 Optional domain tokens (`--x-market-up`, `--x-market-down`, `--x-profit`, `--x-loss`, `--x-buy`, `--x-sell`, `--x-bid`, `--x-ask`) keep their existing reference values in both themes. They remain optional and must not be read by Core components.
 

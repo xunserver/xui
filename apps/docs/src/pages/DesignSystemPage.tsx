@@ -41,6 +41,12 @@ const copy = {
     dialogSave: '保存',
     openDialog: '打开对话框',
     selectLabel: '交易场所',
+    disabled: '禁用',
+    readonly: '只读',
+    longLabel: '长文本字段',
+    longValue: '这是一个用于窄屏换行与截断验证的非常长的中文交易场所名称',
+    longVenue: '非常长的交易场所名称用于窄屏验证',
+    longDialogText: '这是一段用于窄屏换行验证的较长中文说明，确保对话框正文不会撑破视口，也不会遮挡关闭与保存操作。',
     feedback: '反馈',
     workbench: '工作台组合',
     workbenchLede: 'XUI 自己的数据工作台：工具栏、筛选、真实 DataGrid 与详情面板。',
@@ -91,6 +97,12 @@ const copy = {
     dialogSave: 'Save',
     openDialog: 'Open dialog',
     selectLabel: 'Venue',
+    disabled: 'Disabled',
+    readonly: 'Read-only',
+    longLabel: 'Long text field',
+    longValue: 'A very long venue name used to verify wrapping and truncation on narrow screens',
+    longVenue: 'A very long venue name used to verify the narrow viewport',
+    longDialogText: 'This is a longer English description used to verify wrapping inside the dialog at a narrow viewport without hiding the close or save actions.',
     feedback: 'Feedback',
     workbench: 'Workbench composition',
     workbenchLede: 'XUI’s own data workbench: toolbar, filters, a real DataGrid, and an inspector.',
@@ -251,7 +263,7 @@ export function DesignSystemPage({ lang }: { lang: Lang }) {
           <div className="ds-showcase-panel">
             <h3>{t.actions}</h3>
             <div className="ds-inline">
-              <Button variant="primary">Primary</Button>
+              <Button data-testid="primary-button" variant="primary">Primary</Button>
               <Button>Secondary</Button>
               <Button variant="outline">Outline</Button>
               <Button variant="ghost">Ghost</Button>
@@ -261,8 +273,8 @@ export function DesignSystemPage({ lang }: { lang: Lang }) {
               <IconButton label={t.refresh}>
                 <span aria-hidden="true">↻</span>
               </IconButton>
-              <Button loading>{t.save}</Button>
-              <Button disabled>{t.save}</Button>
+              <Button data-testid="loading-button" loading>{t.save}</Button>
+              <Button data-testid="disabled-button" disabled>{t.save}</Button>
             </div>
           </div>
 
@@ -275,8 +287,20 @@ export function DesignSystemPage({ lang }: { lang: Lang }) {
             </Field.Root>
             <Field.Root invalid hasError>
               <Field.Label>{t.quantity}</Field.Label>
-              <Input defaultValue="0" aria-invalid="true" />
+              <Input data-testid="invalid-input" defaultValue="0" aria-invalid="true" />
               <Field.Error>{lang === 'zh' ? '数量必须大于 0。' : 'Quantity must be greater than 0.'}</Field.Error>
+            </Field.Root>
+            <Field.Root disabled>
+              <Field.Label>{t.disabled}</Field.Label>
+              <Input data-testid="disabled-input" disabled defaultValue={t.longValue} />
+            </Field.Root>
+            <Field.Root>
+              <Field.Label>{t.readonly}</Field.Label>
+              <Input data-testid="readonly-input" readOnly defaultValue={t.longValue} />
+            </Field.Root>
+            <Field.Root>
+              <Field.Label>{t.longLabel}</Field.Label>
+              <Input data-testid="long-input" defaultValue={t.longValue} />
             </Field.Root>
             <Field.Root>
               <Field.Label>{t.selectLabel}</Field.Label>
@@ -289,6 +313,7 @@ export function DesignSystemPage({ lang }: { lang: Lang }) {
                   <Select.Item value="nasdaq" textValue="NASDAQ">NASDAQ</Select.Item>
                   <Select.Item value="nyse" textValue="NYSE">NYSE</Select.Item>
                   <Select.Item value="arca" textValue="ARCA">ARCA</Select.Item>
+                  <Select.Item value="long" textValue={t.longVenue}>{t.longVenue}</Select.Item>
                 </Select.Content>
               </Select.Root>
             </Field.Root>
@@ -307,6 +332,10 @@ export function DesignSystemPage({ lang }: { lang: Lang }) {
             <label className="ds-check-row">
               <Switch checked={watch} onCheckedChange={setWatch} />
               <span>{lang === 'zh' ? '自动刷新' : 'Auto refresh'}</span>
+            </label>
+            <label className="ds-check-row">
+              <Checkbox data-testid="disabled-checkbox" disabled />
+              <span>{t.disabled}</span>
             </label>
             <label className="ds-check-row">
               <Switch defaultChecked disabled />
@@ -340,6 +369,9 @@ export function DesignSystemPage({ lang }: { lang: Lang }) {
                     <Field.Label>{t.symbol}</Field.Label>
                     <Input defaultValue="AAPL" />
                   </Field.Root>
+                  <p data-testid="dialog-long-text" style={{ marginBlock: 'var(--x-space-2) 0' }}>
+                    {t.longDialogText}
+                  </p>
                 </Dialog.Body>
                 <Dialog.Footer>
                   <Dialog.Close>{t.dialogCancel}</Dialog.Close>

@@ -27,6 +27,19 @@ describe('XUI 2.0 P0 design contract', () => {
     expect(tokens).toContain('var(--x-divider, var(--x-border))')
     expect(tokens).toContain('Migration from `039f577`')
     expect(tokens).toContain('Custom theme divider fallback')
+    for (const token of [
+      '--x-font-sans',
+      '--x-font-mono',
+      '--x-font-variant-numeric',
+      '--x-control-height-xs',
+      '--x-control-height-sm',
+      '--x-control-height-md',
+      '--x-control-height-lg',
+    ]) {
+      expect(tokens).toContain(token)
+    }
+    expect(tokens).toContain('0 8px 24px rgb(0 0 0 / 0.45)` → `0 8px 24px rgb(0 0 0 / 0.5)')
+    expect(tokens).toContain('0 24px 64px rgb(15 23 32 / 0.2)` → `0 24px 64px rgb(10 12 16 / 0.18)')
   })
 
   it('lists the full 49-entry migration matrix and P1–P6 sequence', () => {

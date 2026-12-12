@@ -1192,6 +1192,7 @@
 
     z-index: 50;
     min-width: 8rem;
+    max-width: min(24rem, var(--x-floating-available-width, calc(100vw - 2 * var(--x-space-4))));
     max-height: 20rem;
     overflow: hidden;
     border: 1px solid var(--select-content-border);
@@ -1205,6 +1206,7 @@
 
   .x-select-viewport {
     max-height: 20rem;
+    overflow-x: hidden;
     overflow-y: auto;
     padding: var(--x-space-1);
   }
@@ -1213,11 +1215,14 @@
     display: flex;
     align-items: center;
     gap: var(--x-space-2);
+    min-width: 0;
     min-height: var(--x-control-height-md);
     padding-block: var(--x-space-1);
     padding-inline: var(--x-space-2);
     border-radius: var(--x-radius-xs);
     outline: none;
+    overflow-wrap: anywhere;
+    white-space: normal;
     cursor: pointer;
     user-select: none;
   }
