@@ -135,13 +135,6 @@
       "height": 900,
       "bytes": 138168,
       "sha256": "582cf0a1fa2be15a5ebef355eaa2b9867b05fc6103e0ec10877d685ef7d8933a"
-    },
-    {
-      "file": "zh-design-system__trading-dark__default__1440x900__full.png",
-      "width": 2134,
-      "height": 3170,
-      "bytes": 427371,
-      "sha256": "97b380b3ae2ec96512eb214d4e81319d9600f52bffab781c3c5f7dbc1fa7ff9c"
     }
   ]
 }

@@ -40,7 +40,7 @@ The old baseline is **not** the implementation "before" for layout changes; it i
 - zh light 390×844, zh dark 320×844.
 - Dialog open, 1440×900 dark/default; Select open and Dropdown Menu open on the component pages.
 
-`after/manifest.json` and `after/SHA256SUMS` record all 20 implementation images.
+`after/manifest.json` and `after/SHA256SUMS` record all 19 implementation images.
 
 ## Measured tokens
 
