@@ -99,7 +99,7 @@
 ### #89 — comparable visual matrix and baseline review
 
 - 34 same-config before/after pairs above; 4 consumer fixture images; 320/390 open Dialog and Select; 1280×800; both themes × three densities.
-- Snapshot review: **37** committed visual baselines changed. **All 37 are company-theme divider surfaces** (33 `company-theme/*`, 4 `visual-theme/*` company variants). They changed from the inherited official divider to the company border, which is exactly #86; no unrelated visual drift was approved.
+- Snapshot review: **33** committed visual baselines changed. **All 33 are `company-theme/*` divider surfaces**. They changed from the inherited official divider to the company border, which is exactly #86; no unrelated visual drift was approved.
 - Commands and exit codes are below.
 
 ### #90 — executable hot states, exact density, narrow open states
@@ -134,7 +134,7 @@
 | --- | --- |
 | `pnpm verify` | PASS (build, typecheck, 870 tests, consumer, pack, contracts, timezone) |
 | `pnpm test:browser` | PASS (524 passed, 843 skipped) |
-| `pnpm test:visual` | PASS (18 passed, 12 skipped after 37 reviewed baseline updates) |
+| `pnpm test:visual` | PASS (18 passed, 12 skipped after 33 reviewed baseline updates) |
 | `pnpm docs:check` | PASS |
 | `pnpm test:docs` | PASS (137 tests) |
 | `pnpm docs:visual:evidence` | PASS (19 tests) |
