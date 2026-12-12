@@ -24,6 +24,9 @@ examples:
   - id: queue
     title: Queue and long text
     description: Push three notifications with a limit of two to verify FIFO eviction and wrapping long text.
+  - id: container
+    title: Custom container
+    description: Mount the notification viewport into an application-provided container.
 propDefaults: {}
 a11y:
   keyboard:

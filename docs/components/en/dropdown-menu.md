@@ -57,6 +57,9 @@ examples:
   - id: states
     title: Full menu state set
     description: Show groups, shortcuts, radios, checkboxes, submenus, disabled items, and a danger item.
+  - id: alignment
+    title: Alignment sample
+    description: Show one text axis across icon, plain, checkbox, and submenu items.
 propDefaults:
   side: bottom
   distance: "4"

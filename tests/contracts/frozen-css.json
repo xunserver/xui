@@ -131,8 +131,10 @@
     ".x-menu-radio-item",
     ".x-menu-separator",
     ".x-menu-shortcut",
+    ".x-menu-sub-chevron",
     ".x-menu-sub-content",
     ".x-menu-sub-trigger",
+    ".x-menu-sub-trigger-label",
     ".x-menu-trigger",
     ".x-modal-portal-host",
     ".x-native-select",
@@ -252,10 +254,10 @@
     "data-state",
     "data-today",
     "data-tone",
-    "data-variant",
-    "data-x-density"
+    "data-variant"
   ],
   "semanticVariables": [
+    "--x-alert-padding",
     "--x-amber-400",
     "--x-amber-700",
     "--x-amber-800",
@@ -323,8 +325,12 @@
     "--x-loss",
     "--x-market-down",
     "--x-market-up",
+    "--x-menu-container-padding",
+    "--x-menu-item-padding-inline",
     "--x-muted",
     "--x-muted-foreground",
+    "--x-overlay-padding",
+    "--x-popover-padding",
     "--x-primary",
     "--x-primary-foreground",
     "--x-profit",
@@ -351,6 +357,7 @@
     "--x-surface",
     "--x-surface-raised",
     "--x-surface-sunken",
+    "--x-toast-padding",
     "--x-warning"
   ],
   "componentVariables": [

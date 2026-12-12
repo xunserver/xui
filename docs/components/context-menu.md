@@ -58,6 +58,9 @@ examples:
   - id: long-label
     title: 长翻译与边缘
     description: 在靠左和靠右的触发区展示长中英文菜单与子菜单，验证视口避让。
+  - id: alignment
+    title: 对齐样板
+    description: 展示带图标、无图标、复选与子菜单项的文字轴对齐。
 propDefaults: {}
 a11y:
   keyboard:

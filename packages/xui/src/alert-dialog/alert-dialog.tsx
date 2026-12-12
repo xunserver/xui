@@ -73,7 +73,15 @@ export const AlertDialogContent = forwardRef<HTMLDivElement, AlertDialogContentP
   function AlertDialogContent({ className, onDismiss, children, ...props }, ref) {
     return (
       <AlertDialogOverlayPortal>
-        <AlertDialogOverlayBackdrop className="x-alert-dialog-overlay" />
+        <AlertDialogOverlayBackdrop
+          className="x-alert-dialog-overlay"
+          onPointerDown={(event) => {
+            // AlertDialog never dismisses on an outside press. Preventing the
+            // pointer default keeps the active control focused instead of
+            // letting the browser move focus to body.
+            event.preventDefault()
+          }}
+        />
         <AlertDialogOverlayContent
           {...props}
           ref={ref}

@@ -12,6 +12,7 @@ import {
   Checkbox,
   Combobox,
   ContextMenu,
+  DatePicker,
   Dialog,
   Drawer,
   DropdownMenu,
@@ -29,6 +30,7 @@ import {
   Toast,
   Tooltip,
   useToast,
+  type XDate,
 } from '@xunserver/xui'
 import type { Lang } from '../router'
 import './P2OverlaysShowcase.css'
@@ -116,6 +118,14 @@ const copy = {
     lastAction: '最近操作：',
     none: '无',
     menusNote: '快捷键文字只描述示例行为，组件不会注册全局快捷键。',
+    nestedDensity: '嵌套密度',
+    nestedDensityLede: '外层密度不穿透内层作用域；直接渲染与 portal 都使用最近的 compact 或 comfortable 间距。',
+    compactProbe: '内层 compact',
+    comfortableProbe: '内层 comfortable',
+    nestedAlert: '嵌套密度提示',
+    openProbePopover: '打开内层 Popover',
+    openProbeMenu: '打开内层菜单',
+    probeItem: '内层菜单项',
     overlays: '浮层',
     overlaysLede: 'Dialog、AlertDialog、Drawer 与 Popover 共享 raised surface、遮罩、焦点陷阱与关闭语义；模态内可继续嵌套浮层。',
     openDialog: '打开对话框',
@@ -142,6 +152,13 @@ const copy = {
     left: '左侧',
     symbol: '标的',
     quantity: '数量',
+    executionDate: '执行日期',
+    openCalendar: '打开日历',
+    quantityError: '数量必须大于 0。',
+    progressInput: '自定义进度值',
+    progressIndeterminate: '不确定',
+    progressDeterminate: '确定',
+    progressComplete: '完成',
     notes: '备注',
     notesPlaceholder: '为策略添加执行备注',
     monitor: '监控告警',
@@ -157,7 +174,7 @@ const copy = {
     topRight: '右上',
     bottomLeft: '左下',
     bottomRight: '右下',
-    popoverBody: '锚点与面板保持 4px 距离，箭头指向真实触发器。',
+    popoverBody: '面板与触发器保持 4px 距离，贴边时由引擎自动避让。',
     feedback: '内联反馈',
     alertsTitle: 'Alert 状态',
     emptyStatesTitle: 'Empty State 样本',
@@ -243,6 +260,7 @@ const copy = {
     syncFailToast: '同步失败',
     createdToast: '已新建记录',
     resetToast: '工作台已重置',
+    copiedToast: '已复制 ID',
     resetDone: '工作台已重置',
     cancelToast: '已取消',
     recordsVisible: (count: number, total: number) => `显示 ${count} / ${total} 条`,
@@ -289,6 +307,14 @@ const copy = {
     lastAction: 'Last action: ',
     none: 'None',
     menusNote: 'Shortcut text describes the sample behavior only; the component does not register global shortcuts.',
+    nestedDensity: 'Nested density',
+    nestedDensityLede: 'An outer density does not cross an inner scope; direct rendering and portals both use the nearest compact or comfortable spacing.',
+    compactProbe: 'Inner compact',
+    comfortableProbe: 'Inner comfortable',
+    nestedAlert: 'Nested density alert',
+    openProbePopover: 'Open inner popover',
+    openProbeMenu: 'Open inner menu',
+    probeItem: 'Inner menu item',
     overlays: 'Overlays',
     overlaysLede: 'Dialog, AlertDialog, Drawer, and Popover share the raised surface, backdrop, focus trap, and close semantics; overlays can nest inside a modal.',
     openDialog: 'Open dialog',
@@ -315,6 +341,13 @@ const copy = {
     left: 'Left',
     symbol: 'Symbol',
     quantity: 'Quantity',
+    executionDate: 'Execution date',
+    openCalendar: 'Open calendar',
+    quantityError: 'Quantity must be greater than 0.',
+    progressInput: 'Custom progress value',
+    progressIndeterminate: 'Indeterminate',
+    progressDeterminate: 'Determinate',
+    progressComplete: 'Complete',
     notes: 'Notes',
     notesPlaceholder: 'Add an execution note to this strategy',
     monitor: 'Monitor alerts',
@@ -330,7 +363,7 @@ const copy = {
     topRight: 'Top right',
     bottomLeft: 'Bottom left',
     bottomRight: 'Bottom right',
-    popoverBody: 'The surface keeps a 4px distance from its anchor and the arrow points at the real trigger.',
+    popoverBody: 'The surface keeps a 4px distance from its trigger and shifts or flips automatically near an edge.',
     feedback: 'Inline feedback',
     alertsTitle: 'Alert states',
     emptyStatesTitle: 'Empty State samples',
@@ -416,6 +449,7 @@ const copy = {
     syncFailToast: 'Sync failed',
     createdToast: 'Record created',
     resetToast: 'Workspace reset',
+    copiedToast: 'ID copied',
     resetDone: 'Workspace reset',
     cancelToast: 'Cancelled',
     recordsVisible: (count: number, total: number) => `${count} of ${total} records`,
@@ -591,9 +625,17 @@ function P2ShowcaseBody({ lang }: { lang: Lang }) {
   const [drawerSide, setDrawerSide] = useState<'top' | 'right' | 'bottom' | 'left'>('right')
   const [drawerOpen, setDrawerOpen] = useState(false)
   const [drawerSymbol, setDrawerSymbol] = useState('AAPL')
+  const [drawerDate, setDrawerDate] = useState<XDate | null>('2026-12-12')
+  const [drawerQuantity, setDrawerQuantity] = useState('120')
   const [progressValue, setProgressValue] = useState(60)
+  const [progressMode, setProgressMode] = useState<'indeterminate' | 'determinate' | 'complete'>(
+    'determinate',
+  )
   const [loadingReady, setLoadingReady] = useState(false)
   const [emptyMode, setEmptyMode] = useState<'populated' | 'search' | 'records'>('search')
+  const [workspaceResetToken, setWorkspaceResetToken] = useState(0)
+  const previousEditing = useRef<string | null>(null)
+  const previousDeleting = useRef<string | null>(null)
   const renamedRow = rows.find((row) => row.id === editingId) ?? null
   const deletingRow = rows.find((row) => row.id === deletingId) ?? null
 
@@ -611,6 +653,42 @@ function P2ShowcaseBody({ lang }: { lang: Lang }) {
   }, [rows, statusFilter, normalized, sortBy, t])
 
   const selectedRow = rows.find((row) => row.id === selectedId) ?? null
+
+  const restoreWorkspaceFocus = (id: string | null) => {
+    window.requestAnimationFrame(() => {
+      const row =
+        id === null
+          ? null
+          : document.querySelector<HTMLElement>(
+              `[data-testid="p2-workspace-row-${CSS.escape(id)}"]`,
+            )
+      if (row !== null) {
+        row.focus()
+        return
+      }
+      const nextRow = document.querySelector<HTMLElement>('[data-testid^="p2-workspace-row-"]')
+      if (nextRow !== null) {
+        nextRow.focus()
+        return
+      }
+      const fallback = document.querySelector<HTMLElement>('[data-testid="p2-workspace-reset"]')
+      fallback?.focus()
+    })
+  }
+
+  useEffect(() => {
+    if (previousEditing.current !== null && editingId === null) {
+      restoreWorkspaceFocus(previousEditing.current)
+    }
+    previousEditing.current = editingId
+  }, [editingId])
+
+  useEffect(() => {
+    if (previousDeleting.current !== null && deletingId === null) {
+      restoreWorkspaceFocus(previousDeleting.current)
+    }
+    previousDeleting.current = deletingId
+  }, [deletingId])
 
   const openRename = (row: WorkRow) => {
     setSelectedId(row.id)
@@ -653,6 +731,7 @@ function P2ShowcaseBody({ lang }: { lang: Lang }) {
     setLastAction(t.none)
     setEditingId(null)
     setDeletingId(null)
+    setWorkspaceResetToken((value) => value + 1)
     toast.show({ title: t.resetToast, tone: 'info', duration: 2600 })
   }
 
@@ -764,6 +843,12 @@ function P2ShowcaseBody({ lang }: { lang: Lang }) {
                       typeaheadText={t.copy}
                       onActivate={() => {
                         setLastAction(`${t.copy}: ${selectedRow?.id ?? t.none}`)
+                        toast.show({
+                          title: t.copiedToast,
+                          description: selectedRow?.id ?? t.none,
+                          tone: 'info',
+                          duration: 2400,
+                        })
                       }}
                     >
                       {t.copy}
@@ -876,7 +961,15 @@ function P2ShowcaseBody({ lang }: { lang: Lang }) {
                         </ContextMenu.Item>
                         <ContextMenu.Item
                           typeaheadText={t.copy}
-                          onActivate={() => setLastAction(`${t.copy}: #${row.id}`)}
+                          onActivate={() => {
+                            setLastAction(`${t.copy}: #${row.id}`)
+                            toast.show({
+                              title: t.copiedToast,
+                              description: row.id,
+                              tone: 'info',
+                              duration: 2400,
+                            })
+                          }}
                         >
                           {t.copy}
                           <span className="x-menu-shortcut">Ctrl C</span>
@@ -941,7 +1034,17 @@ function P2ShowcaseBody({ lang }: { lang: Lang }) {
                     {t.openDetails}
                     <span className="x-menu-shortcut">↵</span>
                   </DropdownMenu.Item>
-                  <DropdownMenu.Item typeaheadText={t.copy}>
+                  <DropdownMenu.Item
+                    typeaheadText={t.copy}
+                    onActivate={() =>
+                      toast.show({
+                        title: t.copiedToast,
+                        description: t.copy,
+                        tone: 'info',
+                        duration: 2400,
+                      })
+                    }
+                  >
                     {t.copy}
                     <span className="x-menu-shortcut">Ctrl C</span>
                   </DropdownMenu.Item>
@@ -991,6 +1094,60 @@ function P2ShowcaseBody({ lang }: { lang: Lang }) {
               </DropdownMenu.Root>
             </div>
           </div>
+          <div className="p2-density-probes" data-testid="p2-density-probes">
+            <h3>{t.nestedDensity}</h3>
+            <p className="p2-note">{t.nestedDensityLede}</p>
+            <div className="p2-density-grid">
+              <div className="p2-panel" data-x-density="compact" data-testid="p2-density-compact">
+                <strong>{t.compactProbe}</strong>
+                <Alert.Root tone="info">
+                  <Alert.Title>{t.nestedAlert}</Alert.Title>
+                </Alert.Root>
+                <div className="p2-inline-actions">
+                  <Popover.Root>
+                    <Popover.Trigger data-testid="p2-density-compact-popover">
+                      {t.openProbePopover}
+                    </Popover.Trigger>
+                    <Popover.Content data-testid="p2-density-compact-popover-content">
+                      {t.nestedDensityLede}
+                    </Popover.Content>
+                  </Popover.Root>
+                  <DropdownMenu.Root>
+                    <DropdownMenu.Trigger data-testid="p2-density-compact-menu">
+                      {t.openProbeMenu}
+                    </DropdownMenu.Trigger>
+                    <DropdownMenu.Content data-testid="p2-density-compact-menu-content">
+                      <DropdownMenu.Item>{t.probeItem}</DropdownMenu.Item>
+                    </DropdownMenu.Content>
+                  </DropdownMenu.Root>
+                </div>
+              </div>
+              <div className="p2-panel" data-x-density="comfortable" data-testid="p2-density-comfortable">
+                <strong>{t.comfortableProbe}</strong>
+                <Alert.Root tone="info">
+                  <Alert.Title>{t.nestedAlert}</Alert.Title>
+                </Alert.Root>
+                <div className="p2-inline-actions">
+                  <Popover.Root>
+                    <Popover.Trigger data-testid="p2-density-comfortable-popover">
+                      {t.openProbePopover}
+                    </Popover.Trigger>
+                    <Popover.Content data-testid="p2-density-comfortable-popover-content">
+                      {t.nestedDensityLede}
+                    </Popover.Content>
+                  </Popover.Root>
+                  <DropdownMenu.Root>
+                    <DropdownMenu.Trigger data-testid="p2-density-comfortable-menu">
+                      {t.openProbeMenu}
+                    </DropdownMenu.Trigger>
+                    <DropdownMenu.Content data-testid="p2-density-comfortable-menu-content">
+                      <DropdownMenu.Item>{t.probeItem}</DropdownMenu.Item>
+                    </DropdownMenu.Content>
+                  </DropdownMenu.Root>
+                </div>
+              </div>
+            </div>
+          </div>
         </Area>
 
         <Area id="p2-overlays" title={t.overlays} lede={t.overlaysLede}>
@@ -1025,6 +1182,17 @@ function P2ShowcaseBody({ lang }: { lang: Lang }) {
                             <Select.Item value="nvda">NVDA</Select.Item>
                           </Select.Content>
                         </Select.Root>
+                      </Field.Root>
+                      <Field.Root>
+                        <Field.Label>{t.symbol}</Field.Label>
+                        <Combobox.Root defaultValue="AAPL" defaultInputValue="AAPL">
+                          <Combobox.Input aria-label={t.symbol} data-testid="p2-dialog-combobox" />
+                          <Combobox.Content>
+                            <Combobox.Item value="AAPL">AAPL</Combobox.Item>
+                            <Combobox.Item value="MSFT">MSFT</Combobox.Item>
+                            <Combobox.Item value="NVDA">NVDA</Combobox.Item>
+                          </Combobox.Content>
+                        </Combobox.Root>
                       </Field.Root>
                       <Popover.Root>
                         <Popover.Trigger>{t.nestedPopover}</Popover.Trigger>
@@ -1095,9 +1263,36 @@ function P2ShowcaseBody({ lang }: { lang: Lang }) {
                           </Combobox.Content>
                         </Combobox.Root>
                       </Field.Root>
-                      <Field.Root>
+                      <Field.Root
+                        invalid={Number(drawerQuantity) <= 0}
+                        hasError={Number(drawerQuantity) <= 0}
+                      >
                         <Field.Label>{t.quantity}</Field.Label>
-                        <Input defaultValue="120" inputMode="numeric" />
+                        <Input
+                          value={drawerQuantity}
+                          inputMode="numeric"
+                          aria-invalid={Number(drawerQuantity) <= 0 ? true : undefined}
+                          onChange={(event) => setDrawerQuantity(event.target.value)}
+                          data-testid="p2-drawer-quantity"
+                        />
+                        {Number(drawerQuantity) <= 0 ? (
+                          <Field.Error data-testid="p2-drawer-quantity-error">
+                            {t.quantityError}
+                          </Field.Error>
+                        ) : null}
+                      </Field.Root>
+                      <Field.Root>
+                        <Field.Label>{t.executionDate}</Field.Label>
+                        <DatePicker.Root
+                          value={drawerDate}
+                          onValueChange={setDrawerDate}
+                          today="2026-12-12"
+                        >
+                          <DatePicker.Input />
+                          <DatePicker.Trigger aria-label={t.openCalendar} />
+                          <DatePicker.Content />
+                          <DatePicker.Clear />
+                        </DatePicker.Root>
                       </Field.Root>
                       <label className="p2-check">
                         <Switch defaultChecked />
@@ -1312,21 +1507,68 @@ function P2ShowcaseBody({ lang }: { lang: Lang }) {
               </div>
               <div className="p2-progress-live">
                 <Progress
-                  value={progressValue}
+                  value={
+                    progressMode === 'indeterminate'
+                      ? undefined
+                      : progressMode === 'complete'
+                        ? 100
+                        : progressValue
+                  }
                   max={100}
-                  label={t.valueLabel(progressValue)}
+                  label={t.valueLabel(progressMode === 'complete' ? 100 : progressValue)}
                   data-testid="p2-progress-live"
                 />
+                <Button
+                  size="sm"
+                  variant={progressMode === 'indeterminate' ? 'secondary' : 'outline'}
+                  onClick={() => setProgressMode('indeterminate')}
+                >
+                  {t.progressIndeterminate}
+                </Button>
+                <Button
+                  size="sm"
+                  variant={progressMode === 'determinate' ? 'secondary' : 'outline'}
+                  onClick={() => setProgressMode('determinate')}
+                >
+                  {t.progressDeterminate}
+                </Button>
+                <Button
+                  size="sm"
+                  variant={progressMode === 'complete' ? 'secondary' : 'outline'}
+                  onClick={() => {
+                    setProgressValue(100)
+                    setProgressMode('complete')
+                  }}
+                >
+                  {t.progressComplete}
+                </Button>
                 {[0, 25, 60, 100].map((value) => (
                   <Button
                     key={value}
                     size="sm"
-                    variant={progressValue === value ? 'secondary' : 'outline'}
-                    onClick={() => setProgressValue(value)}
+                    variant={progressMode === 'determinate' && progressValue === value ? 'secondary' : 'outline'}
+                    onClick={() => {
+                      setProgressValue(value)
+                      setProgressMode('determinate')
+                    }}
                   >
                     {t.setValue(value)}
                   </Button>
                 ))}
+                <Input
+                  type="number"
+                  min={0}
+                  max={100}
+                  aria-label={t.progressInput}
+                  value={progressValue}
+                  style={{ width: 96 }}
+                  onChange={(event) => {
+                    const next = Math.max(0, Math.min(100, Number(event.target.value) || 0))
+                    setProgressValue(next)
+                    setProgressMode('determinate')
+                  }}
+                  data-testid="p2-progress-input"
+                />
               </div>
             </div>
 
@@ -1402,6 +1644,7 @@ function P2ShowcaseBody({ lang }: { lang: Lang }) {
             onFilter={setFilter}
             filter={filter}
             onCreate={createSample}
+            resetToken={workspaceResetToken}
           />
         </Area>
       </div>
@@ -1593,6 +1836,7 @@ function WorkspaceArea({
   onFilter,
   filter,
   onCreate,
+  resetToken,
 }: {
   t: Copy
   lang: Lang
@@ -1605,12 +1849,19 @@ function WorkspaceArea({
   onFilter: (value: string) => void
   filter: string
   onCreate: () => void
+  resetToken: number
 }) {
   const toast = useToast()
   const [sync, setSync] = useState<'idle' | 'running' | 'success' | 'error'>('idle')
   const [progress, setProgress] = useState(0)
   const [fail, setFail] = useState(false)
   const selected = rows.find((row) => row.id === selectedId) ?? null
+
+  useEffect(() => {
+    setSync('idle')
+    setProgress(0)
+    setFail(false)
+  }, [resetToken])
   const visible = rows.filter((row) => {
     const normalized = filter.trim().toLowerCase()
     return normalized.length === 0 || `${row.id} ${row.name}`.toLowerCase().includes(normalized)
@@ -1740,7 +1991,18 @@ function WorkspaceArea({
                   <ContextMenu.Item typeaheadText={t.rename} onActivate={() => onRename(row)}>
                     {t.rename}
                   </ContextMenu.Item>
-                  <ContextMenu.Item typeaheadText={t.copy}>
+                  <ContextMenu.Item
+                    typeaheadText={t.copy}
+                    onActivate={() => {
+                      void navigator.clipboard?.writeText(row.id).catch(() => undefined)
+                      toast.show({
+                        title: t.copiedToast,
+                        description: row.id,
+                        tone: 'info',
+                        duration: 2400,
+                      })
+                    }}
+                  >
                     {t.copy}
                     <span className="x-menu-shortcut">Ctrl C</span>
                   </ContextMenu.Item>

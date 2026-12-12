@@ -489,3 +489,29 @@
 .p2-form-stack > .x-button {
   justify-self: start;
 }
+
+.p2-density-probes {
+  display: grid;
+  gap: var(--x-space-2);
+  margin-block-start: var(--x-space-4);
+  padding-block-start: var(--x-space-3);
+  border-top: 1px solid var(--x-divider, var(--x-border));
+}
+
+.p2-density-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--x-space-2);
+}
+
+.p2-density-grid .p2-panel {
+  display: grid;
+  gap: var(--x-space-2);
+  align-content: start;
+}
+
+@media (max-width: 720px) {
+  .p2-density-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

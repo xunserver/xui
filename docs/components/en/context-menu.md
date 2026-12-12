@@ -57,6 +57,9 @@ examples:
   - id: long-label
     title: Long labels and edges
     description: Open long Chinese and English menus and submenus from leading and trailing triggers and keep them inside the viewport.
+  - id: alignment
+    title: Alignment sample
+    description: Show one text axis across icon, plain, checkbox, and submenu items.
 propDefaults: {}
 a11y:
   keyboard:

@@ -1621,7 +1621,7 @@
     max-height: min(80vh, 32rem);
     overflow-y: auto;
     overscroll-behavior: contain;
-    padding: var(--x-space-3);
+    padding: var(--x-popover-padding, var(--x-space-3));
     border: 1px solid var(--popover-border);
     border-radius: var(--x-radius-overlay);
     background-color: var(--popover-bg);
@@ -1632,9 +1632,6 @@
     outline: none;
   }
 
-  [data-x-density='comfortable'] .x-popover-content {
-    padding: var(--x-space-4);
-  }
 
   .x-popover-content[data-state='open'] {
     animation: x-fade-in var(--x-duration-normal) var(--x-ease-decelerate);
@@ -1708,7 +1705,7 @@
 
   .x-dialog-content {
     --dialog-bg: var(--x-surface-raised);
-    --dialog-padding: calc(var(--x-space-4) + var(--x-space-1));
+    --dialog-padding: var(--x-overlay-padding, calc(var(--x-space-4) + var(--x-space-1)));
 
     position: fixed;
     inset: 0;
@@ -1729,9 +1726,6 @@
     outline: none;
   }
 
-  [data-x-density='comfortable'] .x-dialog-content {
-    --dialog-padding: var(--x-space-6);
-  }
 
   .x-dialog-content[data-state='open'] {
     animation: x-overlay-in var(--x-duration-normal) var(--x-ease-decelerate);
@@ -1743,7 +1737,6 @@
   }
 
   .x-dialog-header {
-    position: relative;
     display: flex;
     flex-direction: column;
     gap: var(--x-space-1);
@@ -1752,7 +1745,14 @@
   }
 
   .x-dialog-header:has(> .x-dialog-close) {
-    padding-inline-end: calc(var(--dialog-padding) + var(--x-control-height-md));
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: var(--x-space-2);
+    align-items: start;
+  }
+
+  .x-dialog-header:has(> .x-dialog-close) > :not(.x-dialog-close) {
+    grid-column: 1;
   }
 
   .x-dialog-title {
@@ -1805,16 +1805,21 @@
   }
 
   .x-dialog-header > .x-dialog-close {
-    position: absolute;
-    inset-block-start: calc(var(--dialog-padding) - 2px);
-    inset-inline-end: calc(var(--dialog-padding) - 2px);
-    width: var(--x-control-height-md);
-    padding-inline: 0;
+    grid-column: 2;
+    grid-row: 1;
+    width: auto;
+    min-width: var(--x-control-height-md);
+    max-width: 100%;
+    height: auto;
+    min-height: var(--x-control-height-md);
+    padding-inline: var(--x-space-2);
     border-color: transparent;
     background-color: transparent;
     color: var(--x-muted-foreground);
     font-size: var(--x-font-size-lg);
     line-height: 1;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 
   .x-dialog-header > .x-dialog-close:hover {
@@ -1866,8 +1871,8 @@
     --menu-bg: var(--x-surface-raised);
     --menu-border: var(--x-border);
     --menu-item-highlight-bg: var(--x-muted);
-    --menu-item-padding-inline: var(--x-space-2);
-    --menu-container-padding: var(--x-space-1);
+    --menu-item-padding-inline: var(--x-menu-item-padding-inline, var(--x-space-2));
+    --menu-container-padding: var(--x-menu-container-padding, var(--x-space-1));
 
     z-index: 60;
     min-width: min(10rem, var(--x-floating-available-width, 10rem));
@@ -1886,11 +1891,6 @@
     outline: none;
   }
 
-  [data-x-density='comfortable'] .x-menu-content,
-  [data-x-density='comfortable'] .x-menu-sub-content {
-    --menu-item-padding-inline: var(--x-space-3);
-    --menu-container-padding: 6px;
-  }
 
   .x-menu-content[data-state='open'],
   .x-menu-sub-content[data-state='open'] {
@@ -1927,30 +1927,53 @@
   .x-menu-radio-item > svg,
   .x-menu-sub-trigger > svg {
     flex: 0 0 auto;
-    width: 14px;
-    height: 14px;
+    width: 16px;
+    height: 16px;
   }
 
   /*
-   * Icons and check indicators share one leading column. Items without a
-   * leading glyph reserve the same column so menu text keeps one axis without
-   * requiring consumers to render an empty spacer.
+   * Icons and check indicators share one 16px leading column in both the root
+   * and submenu surfaces. Items without a leading glyph reserve the same
+   * column so menu text keeps one axis without an empty consumer spacer. A
+   * SubTrigger only counts as having a leading icon when its first child is an
+   * SVG; the generated trailing chevron must not suppress the reservation.
    */
   .x-menu-content:has(
       .x-menu-item-indicator,
       .x-menu-item > svg,
       .x-menu-checkbox-item > svg,
-      .x-menu-radio-item > svg
+      .x-menu-radio-item > svg,
+      .x-menu-sub-trigger-label > svg
     )
     .x-menu-item:not(:has(> svg, > .x-menu-item-indicator)),
+  .x-menu-sub-content:has(
+      .x-menu-item-indicator,
+      .x-menu-item > svg,
+      .x-menu-checkbox-item > svg,
+      .x-menu-radio-item > svg,
+      .x-menu-sub-trigger-label > svg
+    )
+    .x-menu-item:not(:has(> svg, > .x-menu-item-indicator)) {
+    padding-inline-start: calc(var(--menu-item-padding-inline) + 1rem + var(--x-space-2));
+  }
+
   .x-menu-content:has(
       .x-menu-item-indicator,
       .x-menu-item > svg,
       .x-menu-checkbox-item > svg,
-      .x-menu-radio-item > svg
+      .x-menu-radio-item > svg,
+      .x-menu-sub-trigger-label > svg
     )
-    .x-menu-sub-trigger {
-    padding-inline-start: calc(var(--menu-item-padding-inline) + 1rem + var(--x-space-2));
+    .x-menu-sub-trigger-label:not(:has(> svg)),
+  .x-menu-sub-content:has(
+      .x-menu-item-indicator,
+      .x-menu-item > svg,
+      .x-menu-checkbox-item > svg,
+      .x-menu-radio-item > svg,
+      .x-menu-sub-trigger-label > svg
+    )
+    .x-menu-sub-trigger-label:not(:has(> svg)) {
+    padding-inline-start: calc(1rem + var(--x-space-2));
   }
 
   .x-menu-item[data-highlighted],
@@ -2048,9 +2071,25 @@
     justify-content: space-between;
   }
 
-  .x-menu-sub-trigger > svg {
+  .x-menu-sub-trigger-label {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    gap: var(--x-space-2);
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .x-menu-sub-trigger > svg,
+  .x-menu-sub-trigger-label > svg {
     flex: 0 0 auto;
+    width: 16px;
+    height: 16px;
     color: var(--x-muted-foreground);
+  }
+
+  .x-menu-sub-chevron {
+    margin-inline-start: auto;
   }
 
   .x-menu-trigger[aria-expanded='true'] {
@@ -2071,7 +2110,7 @@
   .x-alert-dialog-content {
     --alert-dialog-bg: var(--x-surface-raised);
     --alert-dialog-border: var(--x-border);
-    --alert-dialog-padding: calc(var(--x-space-4) + var(--x-space-1));
+    --alert-dialog-padding: var(--x-overlay-padding, calc(var(--x-space-4) + var(--x-space-1)));
 
     position: fixed;
     inset: 0;
@@ -2092,9 +2131,6 @@
     outline: none;
   }
 
-  [data-x-density='comfortable'] .x-alert-dialog-content {
-    --alert-dialog-padding: var(--x-space-6);
-  }
 
   .x-alert-dialog-content[data-state='open'] {
     animation: x-overlay-in var(--x-duration-normal) var(--x-ease-decelerate);
@@ -2204,7 +2240,7 @@
   .x-drawer-content {
     --drawer-bg: var(--x-surface-raised);
     --drawer-border: var(--x-border);
-    --drawer-padding: calc(var(--x-space-4) + var(--x-space-1));
+    --drawer-padding: var(--x-overlay-padding, calc(var(--x-space-4) + var(--x-space-1)));
 
     position: fixed;
     z-index: 50;
@@ -2219,9 +2255,6 @@
     outline: none;
   }
 
-  [data-x-density='comfortable'] .x-drawer-content {
-    --drawer-padding: var(--x-space-6);
-  }
 
   .x-drawer-content[data-state='open'][data-side='right'] {
     animation: x-drawer-in-end var(--x-duration-normal) var(--x-ease-decelerate);
@@ -2280,7 +2313,6 @@
   }
 
   .x-drawer-header {
-    position: relative;
     display: flex;
     flex-direction: column;
     gap: var(--x-space-1);
@@ -2291,7 +2323,14 @@
   }
 
   .x-drawer-header:has(> .x-drawer-close) {
-    padding-inline-end: calc(var(--drawer-padding) + var(--x-control-height-md));
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: var(--x-space-2);
+    align-items: start;
+  }
+
+  .x-drawer-header:has(> .x-drawer-close) > :not(.x-drawer-close) {
+    grid-column: 1;
   }
 
   .x-drawer-title {
@@ -2343,16 +2382,21 @@
   }
 
   .x-drawer-header > .x-drawer-close {
-    position: absolute;
-    inset-block-start: calc(var(--drawer-padding) - 2px);
-    inset-inline-end: calc(var(--drawer-padding) - 2px);
-    width: var(--x-control-height-md);
-    padding-inline: 0;
+    grid-column: 2;
+    grid-row: 1;
+    width: auto;
+    min-width: var(--x-control-height-md);
+    max-width: 100%;
+    height: auto;
+    min-height: var(--x-control-height-md);
+    padding-inline: var(--x-space-2);
     border-color: transparent;
     background-color: transparent;
     color: var(--x-muted-foreground);
     font-size: var(--x-font-size-lg);
     line-height: 1;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 
   .x-drawer-header > .x-drawer-close:hover {
@@ -2790,7 +2834,7 @@
     display: flex;
     flex-direction: column;
     gap: var(--x-space-1);
-    padding: var(--x-space-3);
+    padding: var(--x-alert-padding, var(--x-space-3));
     border: 1px solid var(--alert-border);
     border-inline-start-width: 3px;
     border-inline-start-color: var(--alert-accent);
@@ -2821,9 +2865,6 @@
     grid-column: 2;
   }
 
-  [data-x-density='comfortable'] .x-alert {
-    padding: var(--x-space-4);
-  }
 
   .x-alert[data-tone='info'] {
     --alert-accent: var(--x-info);
@@ -2885,8 +2926,8 @@
     display: flex;
     align-items: flex-start;
     gap: var(--x-space-2);
-    padding: var(--x-space-3);
-    padding-inline-start: calc(var(--x-space-3) + 3px);
+    padding: var(--x-toast-padding, var(--x-space-3));
+    padding-inline-start: calc(var(--x-toast-padding, var(--x-space-3)) + 3px);
     border: 1px solid var(--toast-border);
     border-inline-start-width: 3px;
     border-inline-start-color: var(--toast-accent);
@@ -2907,10 +2948,6 @@
     color: var(--toast-accent);
   }
 
-  [data-x-density='comfortable'] .x-toast {
-    padding: var(--x-space-4);
-    padding-inline-start: calc(var(--x-space-4) + 3px);
-  }
 
   .x-toast[data-state='open'] {
     animation: x-toast-in var(--x-duration-normal) var(--x-ease-decelerate);
@@ -2935,12 +2972,16 @@
   .x-toast-content {
     flex: 1 1 auto;
     min-width: 0;
+    overflow-wrap: anywhere;
+    word-break: break-word;
   }
 
   .x-toast-title {
     margin: 0;
     font-weight: 600;
     line-height: var(--x-line-height-tight);
+    overflow-wrap: anywhere;
+    word-break: break-word;
   }
 
   .x-toast-description {
@@ -2948,6 +2989,8 @@
     color: var(--x-muted-foreground);
     font-size: var(--x-font-size-sm);
     line-height: var(--x-line-height-normal);
+    overflow-wrap: anywhere;
+    word-break: break-word;
   }
 
   .x-toast-close {

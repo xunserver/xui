@@ -2,6 +2,7 @@
   "schemaVersion": 1,
   "themes": {
     "trading-dark": {
+      "--x-alert-padding": "0.75rem",
       "--x-amber-400": "#fbbf24",
       "--x-amber-700": "#a16207",
       "--x-amber-800": "#854d0e",
@@ -69,8 +70,12 @@
       "--x-loss": "var(--x-red-400)",
       "--x-market-down": "var(--x-red-400)",
       "--x-market-up": "var(--x-green-400)",
+      "--x-menu-container-padding": "0.25rem",
+      "--x-menu-item-padding-inline": "0.5rem",
       "--x-muted": "var(--x-gray-850)",
       "--x-muted-foreground": "var(--x-ink-400)",
+      "--x-overlay-padding": "1.25rem",
+      "--x-popover-padding": "0.75rem",
       "--x-primary": "var(--x-indigo-500)",
       "--x-primary-foreground": "var(--x-gray-0)",
       "--x-profit": "var(--x-green-400)",
@@ -97,9 +102,11 @@
       "--x-surface": "var(--x-gray-900)",
       "--x-surface-raised": "var(--x-gray-875)",
       "--x-surface-sunken": "var(--x-gray-925)",
+      "--x-toast-padding": "0.75rem",
       "--x-warning": "var(--x-amber-400)"
     },
     "trading-light": {
+      "--x-alert-padding": "0.75rem",
       "--x-amber-400": "#fbbf24",
       "--x-amber-700": "#a16207",
       "--x-amber-800": "#854d0e",
@@ -167,8 +174,12 @@
       "--x-loss": "var(--x-red-700)",
       "--x-market-down": "var(--x-red-700)",
       "--x-market-up": "var(--x-green-700)",
+      "--x-menu-container-padding": "0.25rem",
+      "--x-menu-item-padding-inline": "0.5rem",
       "--x-muted": "var(--x-gray-100)",
       "--x-muted-foreground": "var(--x-ink-600)",
+      "--x-overlay-padding": "1.25rem",
+      "--x-popover-padding": "0.75rem",
       "--x-primary": "var(--x-indigo-500)",
       "--x-primary-foreground": "var(--x-gray-0)",
       "--x-profit": "var(--x-green-700)",
@@ -195,6 +206,7 @@
       "--x-surface": "var(--x-gray-0)",
       "--x-surface-raised": "var(--x-gray-0)",
       "--x-surface-sunken": "var(--x-gray-100)",
+      "--x-toast-padding": "0.75rem",
       "--x-warning": "var(--x-amber-800)"
     }
   }

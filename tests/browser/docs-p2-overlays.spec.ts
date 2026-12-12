@@ -90,7 +90,7 @@ async function expectInsideViewport(page: Page, locator: Locator, padding = 0) {
 
 test.describe('P2 menu grammar', () => {
   test('menu rows follow density and keep one text axis across item kinds', async ({ page }) => {
-    await page.goto('/components/dropdown-menu/')
+    await page.goto('/en/components/dropdown-menu/')
     for (const [density, expected] of [
       ['compact', 28],
       ['default', 32],
@@ -172,7 +172,7 @@ test.describe('P2 menu grammar', () => {
   test('checked state survives focus movement and disabled items cannot activate', async ({
     page,
   }) => {
-    await page.goto('/components/dropdown-menu/')
+    await page.goto('/en/components/dropdown-menu/')
     await setPrefs(page, 'trading-dark', 'default')
     await page.reload()
     const frame = await example(page, 'dropdown-menu', 'states')
@@ -264,7 +264,7 @@ test.describe('P2 tooltip and modal layers', () => {
   test('nested dialog overlays close the top layer first and restore the trigger', async ({
     page,
   }) => {
-    await page.goto('/components/dialog/')
+    await page.goto('/en/components/dialog/')
     await setPrefs(page, 'trading-dark', 'default')
     await page.reload()
     const frame = await example(page, 'dialog', 'form')
@@ -288,7 +288,7 @@ test.describe('P2 tooltip and modal layers', () => {
     page,
   }) => {
     await page.setViewportSize({ width: 390, height: 844 })
-    await page.goto('/components/drawer/')
+    await page.goto('/en/components/drawer/')
     await setPrefs(page, 'trading-dark', 'default')
     await page.reload()
     const frame = await example(page, 'drawer', 'sides')
@@ -383,7 +383,7 @@ test.describe('P2 feedback contracts', () => {
     page,
   }) => {
     await page.setViewportSize({ width: 390, height: 844 })
-    await page.goto('/components/toast/')
+    await page.goto('/en/components/toast/')
     await setPrefs(page, 'trading-dark', 'default')
     await page.reload()
     const frame = await example(page, 'toast', 'queue')
@@ -557,5 +557,521 @@ test.describe('P2 integrated workspace', () => {
     })
     const after = await menu.evaluate((element) => getComputedStyle(element).backgroundColor)
     expect(parseColor(after)).not.toEqual(parseColor(before))
+  })
+})
+
+async function activeTestId(page: Page): Promise<string | null> {
+  return page.evaluate(() => document.activeElement?.getAttribute('data-testid') ?? null)
+}
+
+async function activeInside(page: Page, selector: string): Promise<boolean> {
+  return page.evaluate(
+    (value) => document.activeElement?.closest(value) !== null,
+    selector,
+  )
+}
+
+async function measureMenuLabels(root: Locator): Promise<number[]> {
+  return root
+    .locator('.x-menu-item, .x-menu-checkbox-item, .x-menu-sub-trigger')
+    .evaluateAll((elements) =>
+      elements.flatMap((element) => {
+        const label = element.querySelector('.x-menu-sub-trigger-label') ?? element
+        const walker = document.createTreeWalker(label, NodeFilter.SHOW_TEXT)
+        let node = walker.nextNode()
+        while (node !== null && (node.textContent ?? '').trim().length === 0) {
+          node = walker.nextNode()
+        }
+        if (node === null) return []
+        const range = document.createRange()
+        range.selectNodeContents(node)
+        return [range.getBoundingClientRect().left]
+      }),
+    )
+}
+
+test.describe('P2 review follow-ups', () => {
+  test('AlertDialog keeps focus inside when the backdrop is pressed', async ({ page }) => {
+    for (const width of [320, 390]) {
+      for (const theme of ['trading-dark', 'trading-light'] as const) {
+        await page.setViewportSize({ width, height: 844 })
+        await page.goto('/components/alert-dialog/')
+        await setPrefs(page, theme, 'default')
+        await page.reload()
+        const frame = await example(page, 'alert-dialog', 'basic')
+        const trigger = frame.getByRole('button', { name: 'Delete trade' })
+        await trigger.focus()
+        await page.keyboard.press('Enter')
+        const dialog = page.getByRole('alertdialog')
+        await dialog.waitFor()
+        expect(await activeInside(page, '[role="alertdialog"]')).toBe(true)
+        await page.mouse.click(3, 3)
+        await expect(dialog).toBeVisible()
+        expect(await activeInside(page, '[role="alertdialog"]')).toBe(true)
+        await page.keyboard.press('Shift+Tab')
+        expect(await activeInside(page, '[role="alertdialog"]')).toBe(true)
+        await page.keyboard.press('Tab')
+        expect(await activeInside(page, '[role="alertdialog"]')).toBe(true)
+        await page.keyboard.press('Escape')
+        await expect(dialog).toBeHidden()
+        await expect(trigger).toBeFocused()
+      }
+    }
+  })
+
+  test('workspace Save, Cancel, and delete restore focus to a live row or control', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 800 })
+    await page.goto('/en/design-system/#overlays')
+    await setPrefs(page, 'trading-dark', 'compact')
+    await page.reload()
+    const row = page.getByTestId('p2-workspace-row-4812')
+    await row.scrollIntoViewIfNeeded()
+
+    await row.click({ button: 'right' })
+    await page.getByRole('menuitem', { name: 'Rename' }).click()
+    const rename = page.getByTestId('p2-rename-dialog')
+    await rename.waitFor()
+    await page.getByTestId('p2-rename-input').fill('AAPL · Focus restored')
+    await page.getByTestId('p2-rename-save').click()
+    await expect(rename).toBeHidden()
+    await expect.poll(() => activeTestId(page)).toBe('p2-workspace-row-4812')
+    await page.keyboard.press('Tab')
+    expect(await activeInside(page, '[data-testid="p2-workspace"]')).toBe(true)
+
+    await row.click({ button: 'right' })
+    await page.getByRole('menuitem', { name: 'Delete record' }).click()
+    const dialog = page.getByTestId('p2-delete-dialog')
+    await dialog.waitFor()
+    await dialog.getByRole('button', { name: 'Cancel' }).click()
+    await expect(dialog).toBeHidden()
+    await expect.poll(() => activeTestId(page)).toBe('p2-workspace-row-4812')
+
+    await row.click()
+    await page.getByTestId('p2-workspace-delete').click()
+    await dialog.waitFor()
+    await dialog.getByRole('button', { name: 'Cancel' }).click()
+    await expect(dialog).toBeHidden()
+    await expect.poll(() => activeTestId(page)).toBe('p2-workspace-row-4812')
+
+    await row.click({ button: 'right' })
+    await page.getByRole('menuitem', { name: 'Delete record' }).click()
+    await dialog.waitFor()
+    await page.getByTestId('p2-delete-confirm').click()
+    await expect(dialog).toBeHidden()
+    await expect
+      .poll(async () => {
+        const id = await activeTestId(page)
+        if (id === 'p2-workspace-reset') return true
+        const live = await page.evaluate(
+          () => document.activeElement?.closest('[data-testid="p2-workspace"]') !== null,
+        )
+        return id?.startsWith('p2-workspace-row-') === true && live
+      })
+      .toBe(true)
+  })
+
+  test('workspace reset clears sync results, the failure switch, and in-flight timers', async ({
+    page,
+  }) => {
+    await page.goto('/en/design-system/#overlays')
+    await setPrefs(page, 'trading-dark', 'compact')
+    await page.reload()
+    const state = page.getByTestId('p2-workspace-state')
+    const fail = state.getByRole('checkbox', { name: 'Simulate sync failure' })
+    const sync = page.getByTestId('p2-workspace-sync')
+    const reset = page.getByTestId('p2-workspace-reset')
+    await state.scrollIntoViewIfNeeded()
+
+    await fail.click()
+    await expect(fail).toBeChecked()
+    await sync.click()
+    await expect(page.getByTestId('p2-workspace-error')).toBeVisible({ timeout: 5000 })
+    await reset.click()
+    await expect(state).toContainText('Not synced yet')
+    await expect(fail).not.toBeChecked()
+    await page.waitForTimeout(1200)
+    await expect(page.getByTestId('p2-workspace-success')).toHaveCount(0)
+    await expect(page.getByTestId('p2-workspace-error')).toHaveCount(0)
+    await expect(page.locator('[data-testid^="p2-workspace-row-"]')).toHaveCount(5)
+
+    await sync.click()
+    await page.waitForTimeout(120)
+    await reset.click()
+    await page.waitForTimeout(1200)
+    await expect(page.getByTestId('p2-workspace-success')).toHaveCount(0)
+    await expect(page.getByTestId('p2-workspace-error')).toHaveCount(0)
+    await expect(state).toContainText('Not synced yet')
+  })
+
+  test('right-click rename, copy, cancel, delete, and reset complete the workspace flow', async ({
+    page,
+  }) => {
+    await page.goto('/en/design-system/#overlays')
+    await setPrefs(page, 'trading-dark', 'compact')
+    await page.reload()
+    const row = page.getByTestId('p2-workspace-row-4812')
+    await row.scrollIntoViewIfNeeded()
+
+    await row.click({ button: 'right' })
+    await page.getByRole('menuitem', { name: 'Rename' }).click()
+    await page.getByTestId('p2-rename-dialog').waitFor()
+    await page.getByTestId('p2-rename-input').fill('AAPL · Context renamed')
+    await page.getByTestId('p2-rename-save').click()
+    await expect(row).toContainText('AAPL · Context renamed')
+
+    await row.click({ button: 'right' })
+    await page.getByRole('menuitem', { name: 'Copy ID' }).click()
+    await expect(page.locator('.x-toast-title').filter({ hasText: 'ID copied' })).toHaveCount(1)
+
+    await row.click({ button: 'right' })
+    await page.getByRole('menuitem', { name: 'Delete record' }).click()
+    const dialog = page.getByTestId('p2-delete-dialog')
+    await dialog.waitFor()
+    await dialog.getByRole('button', { name: 'Cancel' }).click()
+    await expect(row).toHaveCount(1)
+
+    let remaining = await page.locator('[data-testid^="p2-workspace-row-"]').count()
+    while (remaining > 0) {
+      const first = page.locator('[data-testid^="p2-workspace-row-"]').first()
+      await first.click({ button: 'right' })
+      await page.getByRole('menuitem', { name: 'Delete record' }).click()
+      await dialog.waitFor()
+      await page.getByTestId('p2-delete-confirm').click()
+      await expect(dialog).toBeHidden()
+      remaining -= 1
+    }
+    await expect(page.getByTestId('p2-workspace-empty')).toBeVisible()
+    await page.getByTestId('p2-workspace-reset').click()
+    await expect(page.locator('[data-testid^="p2-workspace-row-"]')).toHaveCount(5)
+  })
+
+  test('nested density uses the nearest scope for direct and portalled surfaces', async ({
+    page,
+  }) => {
+    for (const [rootDensity, probeDensity] of [
+      ['comfortable', 'compact'],
+      ['compact', 'comfortable'],
+    ] as const) {
+      await page.goto('/design-system/#overlays')
+      await setPrefs(page, 'trading-dark', rootDensity)
+      await page.reload()
+      const panel = page.getByTestId(`p2-density-${probeDensity}`)
+      await panel.scrollIntoViewIfNeeded()
+      const compact = probeDensity === 'compact'
+      await expect(panel.locator('.x-alert')).toHaveCSS('padding-top', compact ? '12px' : '16px')
+      const toastPadding = await panel.evaluate((element) =>
+        getComputedStyle(element).getPropertyValue('--x-toast-padding').trim(),
+      )
+      expect(toastPadding).toBe(compact ? '.75rem' : '1rem')
+
+      await page.getByTestId(`p2-density-${probeDensity}-popover`).click()
+      const popover = page.getByTestId(`p2-density-${probeDensity}-popover-content`)
+      await popover.waitFor()
+      await expect(popover).toHaveCSS('padding-top', compact ? '12px' : '16px')
+      expect(
+        await popover.evaluate(
+          (element) => element.closest('[data-x-density]')?.getAttribute('data-x-density'),
+        ),
+      ).toBe(probeDensity)
+      await page.keyboard.press('Escape')
+
+      await page.getByTestId(`p2-density-${probeDensity}-menu`).click()
+      const menu = page.getByTestId(`p2-density-${probeDensity}-menu-content`)
+      await menu.waitFor()
+      await expect(menu).toHaveCSS('padding-top', compact ? '4px' : '6px')
+      const item = menu.locator('.x-menu-item').first()
+      await expect(item).toHaveCSS('min-height', compact ? '28px' : '36px')
+      await expect(item).toHaveCSS('padding-inline-start', compact ? '8px' : '12px')
+      expect(
+        await menu.evaluate(
+          (element) => element.closest('[data-x-density]')?.getAttribute('data-x-density'),
+        ),
+      ).toBe(probeDensity)
+      await page.keyboard.press('Escape')
+    }
+  })
+
+  test('text close buttons fit and stay clear of the title at narrow widths', async ({ page }) => {
+    for (const width of [320, 390]) {
+      for (const theme of ['trading-dark', 'trading-light'] as const) {
+        for (const density of ['compact', 'default', 'comfortable'] as const) {
+          for (const [slug, id, triggerName, closeTestId] of [
+            ['dialog', 'header-close', '打开对话框', 'dialog-header-close'],
+            ['drawer', 'header-close', '打开抽屉', 'drawer-header-close'],
+          ] as const) {
+            await page.setViewportSize({ width, height: 844 })
+            await page.goto(`/components/${slug}/`)
+            await setPrefs(page, theme, density)
+            await page.reload()
+            const frame = await example(page, slug, id)
+            const trigger = frame.getByRole('button', { name: triggerName })
+            await trigger.click()
+            const dialog = page.getByRole('dialog')
+            await dialog.waitFor()
+            await page.waitForTimeout(220)
+            const close = page.getByTestId(closeTestId)
+            const metrics = await close.evaluate((element) => ({
+              scrollWidth: element.scrollWidth,
+              clientWidth: element.clientWidth,
+              scrollHeight: element.scrollHeight,
+              clientHeight: element.clientHeight,
+            }))
+            expect(metrics.scrollWidth).toBeLessThanOrEqual(metrics.clientWidth + 1)
+            expect(metrics.scrollHeight).toBeLessThanOrEqual(metrics.clientHeight + 1)
+            const titleBox = await dialog
+              .locator(slug === 'dialog' ? '.x-dialog-title' : '.x-drawer-title')
+              .boundingBox()
+            const closeBox = await close.boundingBox()
+            expect(titleBox).not.toBeNull()
+            expect(closeBox).not.toBeNull()
+            expect(closeBox!.x).toBeGreaterThanOrEqual(titleBox!.x + titleBox!.width - 1)
+            let focused = false
+            for (let attempt = 0; attempt < 6; attempt += 1) {
+              await page.keyboard.press('Tab')
+              if (await close.evaluate((element) => document.activeElement === element)) {
+                focused = true
+                break
+              }
+            }
+            expect(focused, `${slug} header close is reachable with Tab`).toBe(true)
+            const outline = await close.evaluate((element) => {
+              const style = getComputedStyle(element)
+              return { width: style.outlineWidth, style: style.outlineStyle }
+            })
+            expect(outline).toEqual({ width: '2px', style: 'solid' })
+            await close.click()
+            await expect(dialog).toBeHidden()
+            await expect(trigger).toBeFocused()
+          }
+        }
+      }
+    }
+  })
+
+  test('root and submenu text axes align across icon, plain, checked, and subtrigger items', async ({
+    page,
+  }) => {
+    for (const slug of ['dropdown-menu', 'context-menu'] as const) {
+      for (const theme of ['trading-dark', 'trading-light'] as const) {
+        for (const density of ['compact', 'default', 'comfortable'] as const) {
+          await page.goto(`/components/${slug}/`)
+          await setPrefs(page, theme, density)
+          await page.reload()
+          const frame = await example(page, slug, 'alignment')
+          if (slug === 'dropdown-menu') {
+            await frame.getByRole('button', { name: '操作' }).click()
+          } else {
+            await frame.locator('.x-context-menu-trigger').click({ button: 'right' })
+          }
+          const menu = page.locator('.x-menu-content')
+          await menu.waitFor()
+          const rootLabels = await measureMenuLabels(menu)
+          expect(rootLabels.length).toBeGreaterThanOrEqual(5)
+          expect(Math.max(...rootLabels) - Math.min(...rootLabels)).toBeLessThanOrEqual(1)
+          await menu.locator('.x-menu-sub-trigger').first().click()
+          const submenu = page.locator('.x-menu-sub-content')
+          await submenu.waitFor()
+          const subLabels = await measureMenuLabels(submenu)
+          expect(subLabels.length).toBeGreaterThanOrEqual(2)
+          expect(Math.max(...subLabels) - Math.min(...subLabels)).toBeLessThanOrEqual(1)
+          await page.keyboard.press('Escape')
+          await page.keyboard.press('Escape')
+        }
+      }
+    }
+  })
+
+  test('unbroken Toast text stays inside the content column in default and custom containers', async ({
+    page,
+  }) => {
+    for (const width of [320, 390]) {
+      for (const theme of ['trading-dark', 'trading-light'] as const) {
+        await page.setViewportSize({ width, height: 400 })
+        await page.goto('/components/toast/')
+        await setPrefs(page, theme, 'default')
+        await page.reload()
+
+        for (const [buttonId, containerId] of [
+          ['toast-queue-unbroken', null],
+          ['toast-container-long', 'toast-custom-container'],
+        ] as const) {
+          const frame = await example(page, 'toast', containerId === null ? 'queue' : 'container')
+          await frame.getByTestId(buttonId).click()
+          const toast = page.locator('.x-toast').last()
+          await toast.waitFor()
+          const content = toast.locator('.x-toast-content')
+          const title = toast.locator('.x-toast-title')
+          const description = toast.locator('.x-toast-description')
+          for (const element of [content, title, description]) {
+            const metrics = await element.evaluate((node) => ({
+              scrollWidth: node.scrollWidth,
+              clientWidth: node.clientWidth,
+            }))
+            expect(metrics.scrollWidth).toBeLessThanOrEqual(metrics.clientWidth + 1)
+          }
+          const contentBox = await content.boundingBox()
+          const closeBox = await toast.locator('.x-toast-close').boundingBox()
+          expect(contentBox).not.toBeNull()
+          expect(closeBox).not.toBeNull()
+          expect(closeBox!.x).toBeGreaterThanOrEqual(contentBox!.x + contentBox!.width - 0.5)
+          if (containerId !== null) {
+            expect(
+              await page.evaluate((id) => {
+                const container = document.querySelector(`[data-testid="${id}"]`)
+                const viewport = container?.querySelector('.x-toast-viewport') ?? null
+                return container !== null && viewport !== null
+              }, containerId),
+            ).toBe(true)
+          }
+        }
+      }
+    }
+  })
+
+  test('new examples render localized text and accessible names in both languages', async ({
+    page,
+  }) => {
+    const cases = [
+      ['alert-dialog', 'long', '删除 3 条记录', 'Delete 3 records'],
+      ['alert', 'long', '当前使用默认配置', 'Using the default profile'],
+      ['context-menu', 'long-label', '右键点击左侧区域', 'Right-click the leading edge'],
+      ['dialog', 'form', '编辑策略', 'Edit strategy'],
+      ['drawer', 'sides', '打开右侧抽屉', 'Open right'],
+      ['dropdown-menu', 'states', '操作', 'Actions'],
+      ['dropdown-menu', 'alignment', '操作', 'Actions'],
+      ['context-menu', 'alignment', '操作', 'Actions'],
+      ['empty-state', 'no-permission', '无权查看此内容', 'You do not have access'],
+      ['empty-state', 'search', '未找到匹配结果', 'No matching results'],
+      ['popover', 'filter', '筛选', 'Filter'],
+      ['progress', 'low', '不确定', 'Indeterminate'],
+      ['spinner', 'scenes', '正在加载记录…', 'Loading records…'],
+      ['toast', 'queue', '连续添加三条', 'Add three'],
+      ['toast', 'container', '无空格长标识符', 'Unbroken ID'],
+      ['dialog', 'header-close', '打开对话框', 'Open dialog'],
+      ['drawer', 'header-close', '打开抽屉', 'Open drawer'],
+    ] as const
+    for (const [slug, id, zhMarker, enMarker] of cases) {
+      await page.goto(`/components/${slug}/`)
+      await page.waitForLoadState('load')
+      const zhFrame = page.getByTestId(`docs-example-${slug}-${id}`)
+      await expect(zhFrame).toContainText(zhMarker)
+      await page.goto(`/en/components/${slug}/`)
+      await page.waitForLoadState('load')
+      const enFrame = page.getByTestId(`docs-example-${slug}-${id}`)
+      await expect(enFrame).toContainText(enMarker)
+      expect(await enFrame.innerText()).not.toMatch(/[一-鿿]/)
+    }
+
+    await page.goto('/components/skeleton/')
+    await page.waitForLoadState('load')
+    await expect(page.getByTestId('example-skeleton-list')).toHaveAttribute(
+      'aria-label',
+      '正在加载记录',
+    )
+    await page.goto('/en/components/skeleton/')
+    await page.waitForLoadState('load')
+    await expect(page.getByTestId('example-skeleton-list')).toHaveAttribute(
+      'aria-label',
+      'Loading records',
+    )
+  })
+
+  test('EmptyState search clears the filter, restores records, and can search again', async ({
+    page,
+  }) => {
+    for (const lang of ['zh', 'en'] as const) {
+      await page.goto(lang === 'zh' ? '/components/empty-state/' : '/en/components/empty-state/')
+      await page.waitForLoadState('load')
+      const frame = page.getByTestId('docs-example-empty-state-search')
+      const clearName = lang === 'zh' ? '清除筛选' : 'Clear filters'
+      const againName = lang === 'zh' ? '重新搜索' : 'Search again'
+      const clear = frame.getByRole('button', { name: clearName })
+      await clear.focus()
+      await page.keyboard.press('Enter')
+      await expect(frame.getByTestId('empty-state-results')).toBeVisible()
+      await expect(frame.getByTestId('empty-state-results').locator('li')).toHaveCount(3)
+      await frame.getByRole('button', { name: againName }).click()
+      await expect(frame.getByRole('button', { name: clearName })).toBeVisible()
+    }
+  })
+
+  test('Dialog nests Combobox, Drawer opens DatePicker and errors, Progress switches modes', async ({
+    page,
+  }) => {
+    await page.goto('/design-system/#overlays')
+    await setPrefs(page, 'trading-dark', 'default')
+    await page.reload()
+    await page.getByTestId('p2-overlays-showcase').scrollIntoViewIfNeeded()
+
+    await page.getByTestId('p2-dialog-trigger').click()
+    const dialog = page.getByTestId('p2-dialog')
+    await dialog.waitFor()
+    await dialog.getByTestId('p2-dialog-combobox').click()
+    await expect(page.getByRole('listbox')).toBeVisible()
+    await page.keyboard.press('Escape')
+    await expect(page.getByRole('listbox')).toHaveCount(0)
+    await expect(dialog).toBeVisible()
+    await dialog.locator('.x-select-trigger').click()
+    await expect(page.getByRole('listbox')).toBeVisible()
+    await page.keyboard.press('Escape')
+    await dialog.getByRole('button', { name: '嵌套 Popover' }).click()
+    await expect(page.getByRole('dialog', { name: '嵌套 Popover' })).toBeVisible()
+    await page.keyboard.press('Escape')
+    await expect(dialog).toBeVisible()
+    await page.keyboard.press('Escape')
+    await expect(dialog).toBeHidden()
+
+    await page.getByTestId('p2-drawer-trigger').click()
+    const drawer = page.getByTestId('p2-drawer')
+    await drawer.waitFor()
+    await page.waitForTimeout(220)
+    await drawer.getByRole('button', { name: '打开日历' }).click()
+    await expect(page.getByRole('grid')).toBeVisible()
+    await page.keyboard.press('Escape')
+    await drawer.getByTestId('p2-drawer-quantity').fill('0')
+    await expect(drawer.getByTestId('p2-drawer-quantity-error')).toBeVisible()
+    await expect(drawer.getByRole('button', { name: '保存更改' })).toBeVisible()
+    await page.keyboard.press('Escape')
+    await expect(drawer).toBeHidden()
+
+    const progress = page.getByTestId('p2-progress-live')
+    await page.getByRole('button', { name: '不确定', exact: true }).first().click()
+    await expect(progress).toHaveAttribute('data-state', 'indeterminate')
+    await page.getByTestId('p2-progress-input').fill('37')
+    await expect(progress).toHaveAttribute('data-state', 'determinate')
+    await expect(progress).toHaveAttribute('value', '37')
+    await page.getByRole('button', { name: '完成', exact: true }).click()
+    await expect(progress).toHaveAttribute('value', '100')
+  })
+
+  test('corner Popover copy matches an arrowless panel in both languages', async ({ page }) => {
+    for (const [route, titles, body, forbidden] of [
+      [
+        '/design-system/#overlays',
+        ['左上', '右上', '左下', '右下'],
+        '面板与触发器保持 4px 距离',
+        '箭头',
+      ],
+      [
+        '/en/design-system/#overlays',
+        ['Top left', 'Top right', 'Bottom left', 'Bottom right'],
+        'surface keeps a 4px distance',
+        'arrow',
+      ],
+    ] as const) {
+      await page.goto(route)
+      await page.waitForLoadState('load')
+      for (const title of titles) {
+        await page.getByRole('button', { name: title }).click()
+        const panel = page.getByRole('dialog', { name: title })
+        await panel.waitFor()
+        await expect(panel).toContainText(body)
+        expect(await panel.innerText()).not.toContain(forbidden)
+        await expect(panel.locator('.x-popover-arrow')).toHaveCount(0)
+        await page.keyboard.press('Escape')
+      }
+    }
   })
 })

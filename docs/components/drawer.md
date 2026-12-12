@@ -49,6 +49,9 @@ examples:
   - id: sides
     title: 四个方向
     description: 逐个验证 top、right、bottom、left 的贴边布局、滚动与关闭操作。
+  - id: header-close
+    title: 文字关闭按钮
+    description: 在头部使用较长的文字关闭按钮并保持标题对齐。
 propDefaults: {}
 a11y:
   keyboard:

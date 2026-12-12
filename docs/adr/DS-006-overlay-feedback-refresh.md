@@ -29,3 +29,14 @@ P0 defined the graphite surface language and the P1 recipe covered basic actions
 - Visual baselines for menus, dialogs, drawers, tooltips, alerts, toasts, progress, skeleton, spinner, and empty state move intentionally. Each changed image is reviewed before the frozen visual baseline is accepted.
 - Browser coverage is added in `tests/browser/docs-p2-overlays.spec.ts`, including density rows, selection versus highlight, long labels at 320/390, tooltip arrow containment, nested modal escape, toast FIFO, painted progress contrast, reduced motion, and the integrated workspace.
 - The bilingual showcase lives at `/design-system/#overlays` and `/en/design-system/#overlays` and uses only published package CSS.
+
+## Review follow-ups (#112–#123)
+
+- **AlertDialog outside press.** The backdrop prevents the pointer default, so an outside press neither dismisses the alert dialog nor moves focus from the active modal control to `body`.
+- **Nested density.** Overlay spacing is defined as density-scoped CSS variables (`--x-overlay-padding`, `--x-menu-container-padding`, `--x-menu-item-padding-inline`, `--x-popover-padding`, `--x-alert-padding`, `--x-toast-padding`). An inner `data-x-density` scope overrides the outer scope for both direct rendering and portalled content, including when the root density is comfortable and the inner scope is compact.
+- **Header close sizing.** Dialog and Drawer headers place the close action in a grid column instead of forcing an icon-sized absolute button. Icon-only closes keep the 28/32/36px target; text closes expand to their label without covering the title.
+- **Menu alignment.** Menu icons and indicators use a 16px leading column. SubTriggers wrap their label separately from the generated chevron, so root and submenu text axes remain aligned for icon, plain, checkbox, radio, and both leading-icon and plain SubTriggers.
+- **Toast wrapping.** Toast titles, descriptions, and content use `overflow-wrap: anywhere`, keeping unbroken IDs inside the content column next to the close action.
+- **Workspace focus and reset.** Save, cancel, and confirm actions restore focus to the live record row or the next workspace control. Reset clears the failure switch and sync result and cancels in-flight timers; Copy ID executes a real copy and emits a toast.
+- **Bilingual examples.** Shared examples resolve their copy through the docs locale, with Chinese copy encoded as escapes so English markdown artifacts remain CJK-free. The EmptyState search example restores real records; the Dialog/Drawer/Progress samples cover nested Combobox, DatePicker, validation error, and indeterminate → determinate → complete.
+- **Corner Popover copy.** The four-corner sample describes side/align and collision avoidance without claiming an arrow that Popover does not render.

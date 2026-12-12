@@ -58,6 +58,9 @@ examples:
   - id: states
     title: 完整菜单状态
     description: 展示分组、快捷键、单选、复选、子菜单、禁用与危险项。
+  - id: alignment
+    title: 对齐样板
+    description: 展示带图标、无图标、复选与子菜单项的文字轴对齐。
 propDefaults:
   side: bottom
   distance: "4"

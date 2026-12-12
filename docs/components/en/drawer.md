@@ -48,6 +48,9 @@ examples:
   - id: sides
     title: Four sides
     description: Verify top, right, bottom, and left edges, including scrolling and the close action.
+  - id: header-close
+    title: Text close action
+    description: Use a longer text close action in the header while keeping title alignment.
 propDefaults: {}
 a11y:
   keyboard:
