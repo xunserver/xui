@@ -1,4 +1,4 @@
-import { useMemo, useState, type ReactNode } from 'react'
+import { useMemo, useRef, useState, type ReactNode } from 'react'
 import {
   Button,
   ButtonGroup,
@@ -196,6 +196,22 @@ function Block({ title, children }: { title: string; children: ReactNode }) {
   )
 }
 
+function keepFocusRingVisible(container: HTMLElement) {
+  const active = document.activeElement
+  if (!(active instanceof HTMLElement) || !container.contains(active)) return
+  const targetBox = active.getBoundingClientRect()
+  const containerBox = container.getBoundingClientRect()
+  // 2px outline + 2px offset, with one extra pixel for subpixel rounding.
+  const ring = 5
+  let delta = 0
+  if (targetBox.left - ring < containerBox.left) {
+    delta = targetBox.left - ring - containerBox.left
+  } else if (targetBox.right + ring > containerBox.right) {
+    delta = targetBox.right + ring - containerBox.right
+  }
+  if (delta !== 0) container.scrollLeft += delta
+}
+
 function ToolbarDemo({ t, lang }: { t: Copy; lang: Lang }) {
   const [view, setView] = useState('table')
   const [pressed, setPressed] = useState(true)
@@ -210,6 +226,13 @@ function ToolbarDemo({ t, lang }: { t: Copy; lang: Lang }) {
     today: boolean
     symbol: string
   } | null>(null)
+  const scrollFrame = useRef(0)
+  const scheduleRingCheck = (container: HTMLElement) => {
+    cancelAnimationFrame(scrollFrame.current)
+    scrollFrame.current = requestAnimationFrame(() => {
+      scrollFrame.current = requestAnimationFrame(() => keepFocusRingVisible(container))
+    })
+  }
   const symbols = useMemo<Array<readonly [string, string]>>(
     () => [
       ['aapl', 'AAPL · Apple Inc.'],
@@ -257,20 +280,10 @@ function ToolbarDemo({ t, lang }: { t: Copy; lang: Lang }) {
         className="ds-demo-toolbar-scroll"
         data-testid="p1-toolbar-scroll"
         onFocus={(event) => {
-          const container = event.currentTarget
-          const target = event.target as HTMLElement
-          const targetBox = target.getBoundingClientRect()
-          const containerBox = container.getBoundingClientRect()
-          // A 2px outline plus a 2px offset paints outside the control box.
-          // Keep a 5px margin on both edges so forward and reverse Tab keep
-          // all four ring sides inside the scrollport.
-          const ring = 5
-          if (targetBox.left - ring < containerBox.left) {
-            container.scrollLeft -= containerBox.left - (targetBox.left - ring)
-          } else if (targetBox.right + ring > containerBox.right) {
-            container.scrollLeft += targetBox.right + ring - containerBox.right
-          }
+          keepFocusRingVisible(event.currentTarget)
+          scheduleRingCheck(event.currentTarget)
         }}
+        onKeyUp={(event) => scheduleRingCheck(event.currentTarget)}
       >
         <div className="ds-demo-toolbar" role="toolbar" aria-label={t.toolbarTitle}>
           <ButtonGroup aria-label={lang === 'zh' ? '布局' : 'Layout'}>

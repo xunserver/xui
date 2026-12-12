@@ -1414,7 +1414,8 @@
     --combobox-content-border: var(--x-border);
 
     z-index: 50;
-    min-width: 10rem;
+    min-width: min(10rem, var(--x-floating-available-width, 10rem));
+    max-width: min(24rem, var(--x-floating-available-width, calc(100vw - 2 * var(--x-space-4))));
     min-height: 0;
     height: auto;
     max-height: 16rem;
@@ -1435,10 +1436,12 @@
     justify-content: space-between;
     gap: var(--x-space-2);
     min-height: var(--x-control-height-md);
+    min-width: 0;
     padding-block: var(--x-space-1);
     padding-inline: var(--x-space-2);
     border-radius: var(--x-radius-xs);
     outline: none;
+    overflow-wrap: anywhere;
     cursor: pointer;
     user-select: none;
   }

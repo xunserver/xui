@@ -25,6 +25,9 @@ examples:
   - id: basic
     title: 基础用法
     description: 输入关键字过滤选项，再选择一个值。
+  - id: long-list
+    title: 长列表
+    description: 24 个候选项在受限高度内纵向滚动，末项长文本可换行并可选。
   - id: controlled
     title: 受控用法
     description: 分别控制查询文本与选中值，并同步展示当前状态。
@@ -230,6 +233,41 @@ export default function ComboboxBasic() {
           <Combobox.Item value="aapl">Apple</Combobox.Item>
           <Combobox.Item value="msft">Microsoft</Combobox.Item>
           <Combobox.Item value="nvda">NVIDIA</Combobox.Item>
+        </Combobox.Content>
+      </Combobox.Root>
+    </div>
+  )
+}
+```
+
+### 长列表
+
+24 个候选项在受限高度内纵向滚动，末项长文本可换行并可选。
+
+已发布源码：[`docs/examples/combobox/long-list.tsx`](../examples/combobox/long-list.tsx)。
+
+```tsx
+import { Combobox } from '@xunserver/xui'
+
+const instruments = Array.from({ length: 24 }, (_, index) => ({
+  value: `instrument-${index + 1}`,
+  label:
+    index === 23
+      ? 'A very long instrument name used to verify narrow viewport scrolling and wrapping'
+      : `Instrument ${index + 1}`,
+}))
+
+export default function ComboboxLongList() {
+  return (
+    <div data-testid="example-combobox-long-list" style={{ maxWidth: 320 }}>
+      <Combobox.Root>
+        <Combobox.Input aria-label="Long list instrument" placeholder="Filter 24 instruments" />
+        <Combobox.Content>
+          {instruments.map((instrument) => (
+            <Combobox.Item key={instrument.value} value={instrument.value}>
+              {instrument.label}
+            </Combobox.Item>
+          ))}
         </Combobox.Content>
       </Combobox.Root>
     </div>

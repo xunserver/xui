@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceHash": "sha256:92fd9a278053a9556c6dccc04be35ac36cb4b4dd070cc2cc5612a88e69485779",
+  "sourceHash": "sha256:2daaf2d10ffdfff4d5cca7b61c4c5de5a40aa2f55d65cee26b158b35068b7552",
   "generatedBy": "scripts/docs/build.mjs",
   "releaseStage": "pre-1.0",
   "defaultLocale": "zh-CN",
@@ -2958,6 +2958,16 @@
           "path": "docs/components/examples/combobox/basic.tsx",
           "publishedPath": "docs/examples/combobox/basic.tsx",
           "source": "import { Combobox } from '@xunserver/xui'\n\nexport default function ComboboxBasic() {\n  return (\n    <div data-testid=\"example-combobox-basic\">\n      <Combobox.Root>\n        <Combobox.Input aria-label=\"Instrument\" placeholder=\"Filter instruments\" />\n        <Combobox.Content>\n          <Combobox.Item value=\"aapl\">Apple</Combobox.Item>\n          <Combobox.Item value=\"msft\">Microsoft</Combobox.Item>\n          <Combobox.Item value=\"nvda\">NVIDIA</Combobox.Item>\n        </Combobox.Content>\n      </Combobox.Root>\n    </div>\n  )\n}\n"
+        },
+        {
+          "id": "long-list",
+          "title": "Long list",
+          "titleZh": "长列表",
+          "description": "Twenty-four options scroll inside the constrained popover; the last long label wraps and stays selectable.",
+          "descriptionZh": "24 个候选项在受限高度内纵向滚动，末项长文本可换行并可选。",
+          "path": "docs/components/examples/combobox/long-list.tsx",
+          "publishedPath": "docs/examples/combobox/long-list.tsx",
+          "source": "import { Combobox } from '@xunserver/xui'\n\nconst instruments = Array.from({ length: 24 }, (_, index) => ({\n  value: `instrument-${index + 1}`,\n  label:\n    index === 23\n      ? 'A very long instrument name used to verify narrow viewport scrolling and wrapping'\n      : `Instrument ${index + 1}`,\n}))\n\nexport default function ComboboxLongList() {\n  return (\n    <div data-testid=\"example-combobox-long-list\" style={{ maxWidth: 320 }}>\n      <Combobox.Root>\n        <Combobox.Input aria-label=\"Long list instrument\" placeholder=\"Filter 24 instruments\" />\n        <Combobox.Content>\n          {instruments.map((instrument) => (\n            <Combobox.Item key={instrument.value} value={instrument.value}>\n              {instrument.label}\n            </Combobox.Item>\n          ))}\n        </Combobox.Content>\n      </Combobox.Root>\n    </div>\n  )\n}\n"
         },
         {
           "id": "controlled",
