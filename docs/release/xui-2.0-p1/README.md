@@ -136,7 +136,7 @@ pnpm docs:check              -> PASS
 pnpm test:docs               -> PASS (137 tests)
 pnpm test:visual             -> PASS (18 passed, 12 skipped; 39 reviewed baselines, no new drift)
 pnpm docs:visual:evidence    -> PASS (19 tests)
-pnpm site:check              -> PASS (13 tests, X_SITE_PORT=14192)
+pnpm site:check              -> PASS (13 tests, X_SITE_PORT=14193)
 ```
 
 `site:check` rebuilds the trading-terminal demo with the `/xui/demo/` base. Run `pnpm terminal:build` again before a root-served browser run; that ordering issue caused one discarded local run, not a product failure.
