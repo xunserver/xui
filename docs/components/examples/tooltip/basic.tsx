@@ -1,4 +1,4 @@
-import { Tooltip } from '@xui/react'
+import { Tooltip } from '@xunserver/xui'
 
 export default function TooltipBasic() {
   return (

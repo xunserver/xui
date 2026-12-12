@@ -3,8 +3,8 @@ name: Button
 nameZh: 按钮
 slug: button
 category: actions
-package: "@xui/react"
-importPath: "@xui/react/button"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/button"
 stability: stable
 since: 1.0.0-rc.0
 summary: 主要操作控件，提供五种变体和四种尺寸。
@@ -34,7 +34,7 @@ a11y:
     - 只有图标的按钮必须提供可访问名称。
 theming:
   classes:
-    - .xui-button
+    - .x-button
   dataAttributes:
     - data-disabled
     - data-loading
@@ -79,12 +79,12 @@ Button 是标准操作控件。它默认渲染原生 `button`，需要与路由�
 最常见的用法是放置一个主操作按钮。默认变体是 secondary，需要强调时显式使用 primary。
 
 ```tsx
-import { Button } from '@xui/react'
+import { Button } from '@xunserver/xui'
 
 <Button variant="primary">Save changes</Button>
 ```
 
-服务端安全（Server-safe）： 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/button` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+服务端安全（Server-safe）： 可以从 `@xunserver/xui` 导入命名空间，或从 `@xunserver/xui/button` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
 ## 属性
 ### `Button`
@@ -118,7 +118,7 @@ import { Button } from '@xui/react'
 
 **类名**
 
-- `.xui-button`
+- `.x-button`
 
 **数据属性**
 
@@ -141,7 +141,7 @@ import { Button } from '@xui/react'
 已发布源码：[`docs/examples/button/basic.tsx`](../examples/button/basic.tsx)。
 
 ```tsx
-import { Button } from '@xui/react'
+import { Button } from '@xunserver/xui'
 
 export default function ButtonBasic() {
   return (
@@ -159,7 +159,7 @@ export default function ButtonBasic() {
 已发布源码：[`docs/examples/button/variants.tsx`](../examples/button/variants.tsx)。
 
 ```tsx
-import { Button } from '@xui/react'
+import { Button } from '@xunserver/xui'
 
 export default function ButtonVariants() {
   return (
@@ -189,7 +189,7 @@ export default function ButtonVariants() {
 已发布源码：[`docs/examples/button/states.tsx`](../examples/button/states.tsx)。
 
 ```tsx
-import { Button } from '@xui/react'
+import { Button } from '@xunserver/xui'
 
 export default function ButtonStates() {
   return (

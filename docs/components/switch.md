@@ -3,8 +3,8 @@ name: Switch
 nameZh: 开关
 slug: switch
 category: forms
-package: "@xui/react"
-importPath: "@xui/react/switch"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/switch"
 stability: stable
 since: 1.0.0-rc.0
 summary: 具有开关语义的持久化开关控件。
@@ -28,8 +28,8 @@ a11y:
     - 使用 role=switch 和 aria-checked；标签应说明开启后的效果。
 theming:
   classes:
-    - .xui-switch
-    - .xui-switch-thumb
+    - .x-switch
+    - .x-switch-thumb
   dataAttributes:
     - data-disabled
     - data-invalid
@@ -70,12 +70,12 @@ Switch 是立即生效的持久开关，使用 `role="switch"` 和 `aria-checked
 需要立即切换持久设置时使用；需要保存后才生效的选择用 Checkbox。
 
 ```tsx
-import { Switch } from '@xui/react'
+import { Switch } from '@xunserver/xui'
 
 <Switch aria-label="Live updates" defaultChecked />
 ```
 
-Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/switch` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+Server-safe: 可以从 `@xunserver/xui` 导入命名空间，或从 `@xunserver/xui/switch` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
 ## Props
 

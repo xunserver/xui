@@ -21,10 +21,10 @@ const PAGES = [
 
 async function openTheme(page: Page, path: string, theme: (typeof THEMES)[number]) {
   await page.addInitScript((value) => {
-    window.localStorage.setItem('xui-docs-theme', value)
+    window.localStorage.setItem('x-docs-theme', value)
   }, theme)
   await page.goto(path)
-  await expect(page.locator('html')).toHaveAttribute('data-xui-theme', theme)
+  await expect(page.locator('html')).toHaveAttribute('data-x-theme', theme)
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
 }
 
@@ -148,7 +148,7 @@ for (const theme of THEMES) {
     })
     expect(await readContrast(save), `${theme} hovered primary button`).toBeGreaterThanOrEqual(4.5)
     await email.press('Enter')
-    const error = demo.locator('.xui-field-error')
+    const error = demo.locator('.x-field-error')
     await expect(error).toBeVisible()
     expect(await readContrast(error), `${theme} error text`).toBeGreaterThanOrEqual(4.5)
     await email.fill('dev@example.com')
@@ -198,10 +198,10 @@ test('docs theme toggle exposes exactly two official states', async ({ page }, t
   const toggle = page.getByTestId('docs-theme-toggle')
   await expect(toggle).toHaveText('浅色主题')
   await toggle.click()
-  await expect(page.locator('html')).toHaveAttribute('data-xui-theme', 'trading-light')
+  await expect(page.locator('html')).toHaveAttribute('data-x-theme', 'trading-light')
   await expect(toggle).toHaveText('深色主题')
   await toggle.click()
-  await expect(page.locator('html')).toHaveAttribute('data-xui-theme', 'trading-dark')
+  await expect(page.locator('html')).toHaveAttribute('data-x-theme', 'trading-dark')
   await expect(toggle).toHaveText('浅色主题')
 
   await openTheme(page, '/en/', 'trading-dark')

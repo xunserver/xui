@@ -3,8 +3,8 @@ name: Checkbox
 nameZh: 复选框
 slug: checkbox
 category: forms
-package: "@xui/react"
-importPath: "@xui/react/checkbox"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/checkbox"
 stability: stable
 since: 1.0.0-rc.0
 summary: 支持布尔值和不确定状态的三态复选框。
@@ -28,8 +28,8 @@ a11y:
     - 使用原生 checkbox 语义和 aria-checked；不确定状态应暴露为 mixed。
 theming:
   classes:
-    - .xui-checkbox
-    - .xui-checkbox-indicator
+    - .x-checkbox
+    - .x-checkbox-indicator
   dataAttributes:
     - data-disabled
     - data-invalid
@@ -71,12 +71,12 @@ Checkbox 表达可独立选择的多选项，支持布尔值和不确定状态�
 需要用户独立勾选多个项目时使用；立即生效的持久开关用 Switch，互斥选择用 RadioGroup。
 
 ```tsx
-import { Checkbox } from '@xui/react'
+import { Checkbox } from '@xunserver/xui'
 
 <Checkbox aria-label="Hedge position" defaultChecked />
 ```
 
-Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/checkbox` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+Server-safe: 可以从 `@xunserver/xui` 导入命名空间，或从 `@xunserver/xui/checkbox` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
 ## Props
 

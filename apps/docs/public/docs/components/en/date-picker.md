@@ -2,8 +2,8 @@
 name: "DatePicker"
 slug: "date-picker"
 category: "forms"
-package: "@xui/react"
-importPath: "@xui/react/date-picker"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/date-picker"
 stability: "stable"
 since: "1.0.0"
 summary: "Segmented civil-date field composed with a calendar popover."
@@ -52,7 +52,7 @@ a11y:
     - "Any complete input that is not a real date, is outside min/max, or is rejected by isDateDisabled is invalid: it never calls onValueChange, leaves the hidden form input empty, and reports onInvalidChange. Partial input behaves the same."
     - "Escape restores the last committed value without calling onValueChange; an open popover consumes Escape only to close. An invalid display keeps its typed text on blur."
 theming:
-  classes: [".xui-date-picker", ".xui-date-picker-field", ".xui-date-picker-segment"]
+  classes: [".x-date-picker", ".x-date-picker-field", ".x-date-picker-segment"]
   dataAttributes: ["data-invalid", "data-disabled", "data-readonly"]
   cssVariables: []
 related: ["calendar", "field", "popover"]
@@ -78,7 +78,7 @@ DatePicker combines a segmented date field with the Calendar popover. Typing edi
 ## Usage
 
 ```tsx
-import { DatePicker, Field } from '@xui/react'
+import { DatePicker, Field } from '@xunserver/xui'
 
 <Field.Root>
   <Field.Label>Due date</Field.Label>
@@ -94,7 +94,7 @@ import { DatePicker, Field } from '@xui/react'
 
 Without `Field.Root`, `DatePicker.Input` falls back to `aria-label="Date"`; wrap it in Field whenever a visible label or description is available.
 
-Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/date-picker`. Only components that own browser state need a client boundary.
+Server-safe: import the namespace from `@xunserver/xui` or the part from `@xunserver/xui/date-picker`. Only components that own browser state need a client boundary.
 
 ## Props
 
@@ -104,16 +104,16 @@ Props type: `DatePickerRootProps`. Renders `<div>`.
 
 | Prop | Description | Type | Default |
 | --- | --- | --- | --- |
-| `value` | Current value. | `XuiDate \| null` | — |
-| `defaultValue` | Initial value for uncontrolled usage. | `XuiDate \| null` | — |
-| `onValueChange` | Called with the next selected value. | `((value: XuiDate \| null) => void)` | — |
+| `value` | Current value. | `XDate \| null` | — |
+| `defaultValue` | Initial value for uncontrolled usage. | `XDate \| null` | — |
+| `onValueChange` | Called with the next selected value. | `((value: XDate \| null) => void)` | — |
 | `open` | Controlled open state. | `boolean` | — |
 | `defaultOpen` | Initial open state for uncontrolled usage. | `boolean` | — |
 | `onOpenChange` | Called with the next open state. | `((open: boolean) => void)` | — |
-| `min` | Minimum selectable value. | `XuiDate` | — |
-| `max` | Maximum selectable value. | `XuiDate` | — |
-| `isDateDisabled` | Returns whether a date cannot be selected. | `((date: XuiDate) => boolean)` | — |
-| `today` | Date treated as today by the calendar. | `XuiDate` | — |
+| `min` | Minimum selectable value. | `XDate` | — |
+| `max` | Maximum selectable value. | `XDate` | — |
+| `isDateDisabled` | Returns whether a date cannot be selected. | `((date: XDate) => boolean)` | — |
+| `today` | Date treated as today by the calendar. | `XDate` | — |
 | `name` | Form field name submitted with the form. | `string` | — |
 | `form` | ID of the form that owns this control. | `string` | — |
 | `disabled` | Disables the control and removes it from interaction. | `boolean` | — |
@@ -170,16 +170,16 @@ No component-specific props. It accepts the native props listed below.
 
 ```ts
 export interface DatePickerRootProps {
-    value?: XuiDate | null | undefined;
-    defaultValue?: XuiDate | null | undefined;
-    onValueChange?: ((value: XuiDate | null) => void) | undefined;
+    value?: XDate | null | undefined;
+    defaultValue?: XDate | null | undefined;
+    onValueChange?: ((value: XDate | null) => void) | undefined;
     open?: boolean | undefined;
     defaultOpen?: boolean | undefined;
     onOpenChange?: ((open: boolean) => void) | undefined;
-    min?: XuiDate | undefined;
-    max?: XuiDate | undefined;
-    isDateDisabled?: ((date: XuiDate) => boolean) | undefined;
-    today?: XuiDate | undefined;
+    min?: XDate | undefined;
+    max?: XDate | undefined;
+    isDateDisabled?: ((date: XDate) => boolean) | undefined;
+    today?: XDate | undefined;
     name?: string | undefined;
     form?: string | undefined;
     disabled?: boolean | undefined;
@@ -250,9 +250,9 @@ Uses Field border/danger/focus roles, surface/raised, and the Calendar tokens; n
 
 **Classes**
 
-- `.xui-date-picker`
-- `.xui-date-picker-field`
-- `.xui-date-picker-segment`
+- `.x-date-picker`
+- `.x-date-picker-field`
+- `.x-date-picker-segment`
 
 **Data attributes**
 
@@ -274,10 +274,10 @@ Published source: [`docs/examples/date-picker/basic.tsx`](../examples/date-picke
 
 ```tsx
 import { useState } from 'react'
-import { DatePicker, Field, type XuiDate } from '@xui/react'
+import { DatePicker, Field, type XDate } from '@xunserver/xui'
 
 export default function DatePickerBasic() {
-  const [value, setValue] = useState<XuiDate | null>('2026-03-05')
+  const [value, setValue] = useState<XDate | null>('2026-03-05')
   return (
     <div data-testid="example-date-picker-basic">
       <Field.Root>

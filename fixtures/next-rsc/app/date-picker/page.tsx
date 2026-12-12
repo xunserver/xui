@@ -1,4 +1,4 @@
-import { DatePicker } from '@xui/react/date-picker'
+import { DatePicker } from '@xunserver/xui/date-picker'
 
 export default function DatePickerPage() {
   return (

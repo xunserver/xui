@@ -1,4 +1,4 @@
-import { Combobox } from '@xui/react'
+import { Combobox } from '@xunserver/xui'
 
 export default function ComboboxBasic() {
   return (

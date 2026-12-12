@@ -11,7 +11,7 @@ import {
   ModalOverlayPortal,
   ModalOverlayTitle,
   ModalOverlayTrigger,
-} from '../../../packages/react/src/internal/overlay/index.js'
+} from '../../../packages/xui/src/internal/overlay/index.js'
 
 function NestedModal() {
   return (

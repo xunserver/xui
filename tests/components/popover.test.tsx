@@ -2,7 +2,7 @@
 import { act, createElement } from 'react'
 import { createRoot } from 'react-dom/client'
 import { afterEach, describe, expect, it } from 'vitest'
-import { Popover } from '../../packages/react/src/popover/index.ts'
+import { Popover } from '../../packages/xui/src/popover/index.ts'
 
 ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 
@@ -25,10 +25,10 @@ describe('Popover public parts', () => {
         ),
       ),
     )
-    const trigger = container.querySelector('.xui-popover-trigger')!
+    const trigger = container.querySelector('.x-popover-trigger')!
     expect(trigger.tagName).toBe('BUTTON')
     expect(trigger.getAttribute('type')).toBe('button')
-    expect(container.querySelector('.xui-popover-content')).toBeNull()
+    expect(container.querySelector('.x-popover-content')).toBeNull()
     act(() => root.unmount())
   })
 })

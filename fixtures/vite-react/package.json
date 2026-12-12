@@ -1,5 +1,5 @@
 {
-  "name": "@xui/fixture-vite-react",
+  "name": "@xunserver/xui-fixture-vite-react",
   "private": true,
   "type": "module",
   "scripts": {
@@ -8,13 +8,10 @@
     "preview": "vite preview --host 127.0.0.1 --port 4173 --strictPort"
   },
   "dependencies": {
-    "@xui/data-grid": "workspace:*",
-    "@xui/react": "workspace:*",
-    "@xui/tailwind": "workspace:*",
-    "@xui/theme": "workspace:*",
     "react": "19.2.0",
     "react-dom": "19.2.0",
-    "tailwindcss": "4.3.3"
+    "tailwindcss": "4.3.3",
+    "@xunserver/xui": "workspace:*"
   },
   "devDependencies": {
     "@tailwindcss/vite": "4.3.3",

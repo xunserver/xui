@@ -1,5 +1,5 @@
 {
-  "name": "@xui/fixture-company-theme",
+  "name": "@xunserver/xui-fixture-company-theme",
   "private": true,
   "type": "module",
   "scripts": {
@@ -8,10 +8,9 @@
     "preview": "vite preview --host 127.0.0.1 --port 4175 --strictPort"
   },
   "dependencies": {
-    "@xui/react": "workspace:*",
-    "@xui/theme": "workspace:*",
     "react": "19.2.0",
-    "react-dom": "19.2.0"
+    "react-dom": "19.2.0",
+    "@xunserver/xui": "workspace:*"
   },
   "devDependencies": {
     "@types/react": "19.2.18",

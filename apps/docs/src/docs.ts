@@ -284,7 +284,7 @@ export function componentCount(): number {
 }
 
 export function coreComponentCount(): number {
-  return manifest.components.filter((component) => component.package === '@xui/react').length
+  return manifest.components.filter((component) => component.package === '@xunserver/xui').length
 }
 
 function searchText(component: DocComponent): string {

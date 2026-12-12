@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { DataGrid, type DataGridColumn, type DataGridSort } from '@xui/data-grid'
+import { DataGrid, type DataGridColumn, type DataGridSort } from '@xunserver/xui/data-grid'
 
 interface Trade {
   id: string

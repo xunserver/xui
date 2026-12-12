@@ -1,4 +1,4 @@
-import { Button } from '@xui/react'
+import { Button } from '@xunserver/xui'
 
 export default function ButtonVariants() {
   return (

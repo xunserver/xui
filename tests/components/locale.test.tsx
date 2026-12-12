@@ -1,6 +1,6 @@
 import { renderToString } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
-import { LocaleProvider, useLocale } from '../../packages/react/src/locale/index.ts'
+import { LocaleProvider, useLocale } from '../../packages/xui/src/locale/index.ts'
 
 function Readout() {
   return <output data-testid="locale-readout">{useLocale()}</output>

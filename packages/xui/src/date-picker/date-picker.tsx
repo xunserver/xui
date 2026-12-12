@@ -1,0 +1,598 @@
+'use client'
+
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ButtonHTMLAttributes,
+  type ComponentPropsWithoutRef,
+  type ReactNode,
+} from 'react'
+import { useLocale } from '../locale/index.js'
+import { useFieldContext } from '../field/field-context.js'
+import {
+  EngineCreateCalendar,
+  EngineParseDate,
+  EngineUseDateField,
+  EngineUseDateFieldState,
+} from '../internal/engine/adapter.js'
+import type {
+  EngineCalendarDate,
+  EngineDateSegment,
+  EngineDateValue,
+} from '../internal/engine/adapter.js'
+import type { XDate } from '../shared/date-types.js'
+import { formatEngineDate, parseXDate } from '../internal/date/civil.js'
+import {
+  DatePickerContext,
+  useDatePickerContext,
+  type DatePickerContextValue,
+} from '../internal/date-picker/context.js'
+import { DateSegment } from '../internal/date-picker/date-segment.js'
+import { Calendar } from '../calendar/index.js'
+import {
+  Popover,
+  type PopoverAlign,
+  type PopoverContentProps,
+  type PopoverDismissReason,
+  type PopoverSide,
+} from '../popover/index.js'
+
+export interface DatePickerInputProps
+  extends Omit<
+    ComponentPropsWithoutRef<'div'>,
+    'children' | 'onBlur' | 'onKeyDown' | 'onPaste'
+  > {
+  'data-testid'?: string | undefined
+}
+
+export interface DatePickerTriggerProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+  'data-testid'?: string | undefined
+}
+
+export interface DatePickerContentProps
+  extends Omit<ComponentPropsWithoutRef<'div'>, 'onDismiss'> {
+  side?: PopoverSide | undefined
+  align?: PopoverAlign | undefined
+  distance?: number | undefined
+  alignmentOffset?: number | undefined
+  keepInView?: boolean | undefined
+  viewportPadding?: number | Partial<Record<PopoverSide, number>> | undefined
+  onDismiss?: ((reason: PopoverDismissReason) => void) | undefined
+  'data-testid'?: string | undefined
+}
+
+export interface DatePickerClearProps extends ButtonHTMLAttributes<HTMLButtonElement> {}
+
+export interface DatePickerRootProps {
+  value?: XDate | null | undefined
+  defaultValue?: XDate | null | undefined
+  onValueChange?: ((value: XDate | null) => void) | undefined
+  open?: boolean | undefined
+  defaultOpen?: boolean | undefined
+  onOpenChange?: ((open: boolean) => void) | undefined
+  min?: XDate | undefined
+  max?: XDate | undefined
+  isDateDisabled?: ((date: XDate) => boolean) | undefined
+  today?: XDate | undefined
+  name?: string | undefined
+  form?: string | undefined
+  disabled?: boolean | undefined
+  readOnly?: boolean | undefined
+  required?: boolean | undefined
+  invalid?: boolean | undefined
+  onInvalidChange?: ((invalid: boolean) => void) | undefined
+  children?: ReactNode
+}
+
+function toEngineDate(value: XDate | null | undefined): EngineCalendarDate | null {
+  if (value === undefined || value === null) return null
+  return parseXDate(value) === null ? null : EngineParseDate(value)
+}
+
+interface DateDisplay {
+  /** True when year, month, and day all carry a user-entered value. */
+  complete: boolean
+  /** Stable key for change detection; null while the input is partial. */
+  key: string | null
+  /** A YYYY-MM-DD candidate when all segments are numeric, even if invalid. */
+  candidate: string | null
+  /** The parsed date, or null when the input is partial or not a real date. */
+  date: XDate | null
+}
+
+// The public value is a civil YYYY-MM-DD string, so an incomplete year is never
+// a commit: typing 2026 one key at a time must not emit 0002, 0020, or 0202.
+const YEAR_PATTERN = /^\d{4}$/
+
+function readDateDisplay(segments: readonly EngineDateSegment[]): DateDisplay {
+  const year = segments.find((segment) => segment.type === 'year')
+  const month = segments.find((segment) => segment.type === 'month')
+  const day = segments.find((segment) => segment.type === 'day')
+  if (year === undefined || month === undefined || day === undefined) {
+    return { complete: false, key: null, candidate: null, date: null }
+  }
+  if (year.isPlaceholder || month.isPlaceholder || day.isPlaceholder) {
+    return { complete: false, key: null, candidate: null, date: null }
+  }
+  const monthNumber = Number(month.text)
+  const dayNumber = Number(day.text)
+  if (!Number.isInteger(monthNumber) || !Number.isInteger(dayNumber)) {
+    return {
+      complete: true,
+      key: `invalid:${year.text}-${month.text}-${day.text}`,
+      candidate: null,
+      date: null,
+    }
+  }
+  if (!YEAR_PATTERN.test(year.text)) {
+    // An entered year of another length is not a committable civil year.
+    return { complete: false, key: null, candidate: null, date: null }
+  }
+  const key = `${year.text}-${String(monthNumber).padStart(2, '0')}-${String(dayNumber).padStart(2, '0')}`
+  return { complete: true, key, candidate: key, date: parseXDate(key) }
+}
+
+function isAllowedDate(
+  date: XDate,
+  min: XDate | undefined,
+  max: XDate | undefined,
+  isDateDisabled: ((date: XDate) => boolean) | undefined,
+): boolean {
+  if (min !== undefined && date < min) return false
+  if (max !== undefined && date > max) return false
+  return isDateDisabled?.(date) !== true
+}
+
+type DateInputStatus = 'valid' | 'invalid' | 'unknown'
+
+const DATE_SHAPE = /^\d{4}-\d{2}-\d{2}$/
+
+// Shared by the typed-segment path and the paste path so both agree on which
+// complete inputs are invalid (nonexistent dates, out-of-range, disabled).
+function classifyDateInput(
+  value: string,
+  min: XDate | undefined,
+  max: XDate | undefined,
+  isDateDisabled: ((date: XDate) => boolean) | undefined,
+): DateInputStatus {
+  if (!DATE_SHAPE.test(value)) return 'unknown'
+  const parsed = parseXDate(value)
+  if (parsed === null) return 'invalid'
+  return isAllowedDate(parsed, min, max, isDateDisabled) ? 'valid' : 'invalid'
+}
+
+export function DatePickerRoot({
+  value,
+  defaultValue,
+  onValueChange,
+  open,
+  defaultOpen,
+  onOpenChange,
+  min,
+  max,
+  isDateDisabled,
+  today,
+  name,
+  form,
+  disabled: disabledProp,
+  readOnly = false,
+  required: requiredProp,
+  invalid,
+  onInvalidChange,
+  children,
+}: DatePickerRootProps) {
+  const locale = useLocale()
+  const field = useFieldContext()
+  const disabled = disabledProp ?? field?.disabled ?? false
+  const required = requiredProp ?? field?.required ?? false
+  const initialValueRef = useRef<XDate | null | undefined>(
+    value === undefined ? defaultValue : value,
+  )
+  const [internalOpen, setInternalOpen] = useState(defaultOpen ?? false)
+  const [internalInvalid, setInternalInvalid] = useState(false)
+  const [committed, setCommitted] = useState<XDate | null>(initialValueRef.current ?? null)
+  const lastInvalidRef = useRef<boolean | null>(null)
+  const lastSyncedValueRef = useRef<XDate | null>(initialValueRef.current ?? null)
+  const dismissRef = useRef<((reason: PopoverDismissReason) => void) | undefined>(undefined)
+  const restoreFocusOnCloseRef = useRef(false)
+  const fieldRef = useRef<HTMLDivElement>(null)
+  const restoreTargetRef = useRef<XDate | null>(initialValueRef.current ?? null)
+  const lastEmittedRef = useRef<XDate | null>(initialValueRef.current ?? null)
+  const onValueChangeRef = useRef(onValueChange)
+  onValueChangeRef.current = onValueChange
+  const resolvedOpen = open ?? internalOpen
+  const setOpen = (next: boolean) => {
+    if (open === undefined) setInternalOpen(next)
+    onOpenChange?.(next)
+  }
+  const engineDefault = useMemo(() => toEngineDate(initialValueRef.current), [])
+  const engineMin = useMemo(() => toEngineDate(min), [min])
+  const engineMax = useMemo(() => toEngineDate(max), [max])
+  const placeholder = useMemo(
+    () => (today === undefined ? null : EngineParseDate(today)),
+    [today],
+  )
+  const fieldState = EngineUseDateFieldState<EngineCalendarDate>({
+    defaultValue: engineDefault,
+    locale,
+    createCalendar: EngineCreateCalendar,
+    granularity: 'day',
+    ...(engineMin === null ? {} : { minValue: engineMin }),
+    ...(engineMax === null ? {} : { maxValue: engineMax }),
+    ...(isDateDisabled === undefined
+      ? {}
+      : {
+          isDateUnavailable: (date: EngineDateValue) =>
+            isDateDisabled(formatEngineDate(date)),
+        }),
+    ...(placeholder === null ? {} : { placeholderValue: placeholder }),
+    ...{ ['isDisabled']: disabled },
+    ...{ ['isReadOnly']: readOnly },
+    ...{ ['isRequired']: required },
+    ...((invalid === true || field?.invalid === true) ? { ['isInvalid']: true } : {}),
+  })
+  const display = readDateDisplay(fieldState.segments)
+  const displayStatus: DateInputStatus = display.complete
+    ? display.candidate === null
+      ? 'invalid'
+      : classifyDateInput(display.candidate, min, max, isDateDisabled)
+    : 'unknown'
+  const displayAllowed = displayStatus === 'valid'
+  const displayEntered = fieldState.segments.some(
+    (segment) =>
+      (segment.type === 'year' || segment.type === 'month' || segment.type === 'day') &&
+      !segment.isPlaceholder,
+  )
+  // The visible segments differ from the last committed value, so the field
+  // reports invalid until an end signal commits them.
+  const displayDirty =
+    displayEntered && (display.date === null || display.date !== committed)
+  // The single commit path: emit a value, remember it as the Escape target, and
+  // treat it as the new committed baseline. Values are only emitted by explicit
+  // signals, never while digits are being typed.
+  const commitValue = (date: XDate | null) => {
+    restoreTargetRef.current = date
+    setCommitted(date)
+    setInternalInvalid(false)
+    if (lastEmittedRef.current === date) return
+    lastEmittedRef.current = date
+    if (value !== undefined && date === value) return
+    onValueChangeRef.current?.(date)
+  }
+  useEffect(() => {
+    if (value === undefined) return
+    if (value === lastSyncedValueRef.current) return
+    lastSyncedValueRef.current = value
+    restoreTargetRef.current = value
+    lastEmittedRef.current = value
+    setCommitted(value)
+    setInternalInvalid(false)
+    fieldState.setValue(value === null ? null : EngineParseDate(value))
+  }, [fieldState, value])
+  // A rejected paste owns the invalid state until the user edits again.
+  useEffect(() => {
+    setInternalInvalid(false)
+  }, [display.key])
+  // Reads the segments as they exist right now, so an emit can never describe a
+  // date other than the one on screen.
+  const readVisibleDate = (): XDate | null => {
+    const current = readDateDisplay(fieldState.segments)
+    if (!current.complete || current.date === null) return null
+    return classifyDateInput(current.date, min, max, isDateDisabled) === 'valid'
+      ? current.date
+      : null
+  }
+  // Commits only a complete, real, allowed display. Returns whether the visible
+  // display was committable so callers can decide how to treat the engine.
+  const commitDisplay = (): boolean => {
+    const date = readVisibleDate()
+    if (date === null) return false
+    commitValue(date)
+    return true
+  }
+  const restoreCommitted = () => {
+    setInternalInvalid(false)
+    const target = restoreTargetRef.current
+    setCommitted(target)
+    fieldState.setValue(target === null ? null : EngineParseDate(target))
+  }
+  const commitPastedText = (text: string): 'unknown' | 'handled' => {
+    const next = text.trim()
+    const status = classifyDateInput(next, min, max, isDateDisabled)
+    if (status === 'unknown') return 'unknown'
+    if (status === 'invalid') {
+      setInternalInvalid(true)
+      return 'handled'
+    }
+    commitValue(next as XDate)
+    fieldState.setValue(EngineParseDate(next))
+    return 'handled'
+  }
+  const partialInvalid = !display.complete && displayEntered
+  const resolvedInvalid =
+    invalid === true ||
+    field?.invalid === true ||
+    internalInvalid ||
+    partialInvalid ||
+    displayDirty ||
+    (display.complete && !displayAllowed) ||
+    fieldState.isInvalid
+  useEffect(() => {
+    if (lastInvalidRef.current === resolvedInvalid) return
+    lastInvalidRef.current = resolvedInvalid
+    onInvalidChange?.(resolvedInvalid)
+  }, [resolvedInvalid, onInvalidChange])
+  useEffect(() => {
+    if (resolvedOpen) {
+      restoreFocusOnCloseRef.current = false
+      return
+    }
+    if (!restoreFocusOnCloseRef.current) return
+    fieldRef.current?.querySelector<HTMLElement>('[role="spinbutton"]')?.focus()
+  }, [resolvedOpen])
+  const context: DatePickerContextValue = {
+    fieldState,
+    locale,
+    today,
+    invalid: resolvedInvalid,
+    disabled,
+    readOnly,
+    required,
+    min,
+    max,
+    isDateDisabled,
+    setOpen,
+    fieldRef,
+    name,
+    form,
+    restoreTargetRef,
+    field,
+    open: resolvedOpen,
+    committedValue: committed,
+    dismissRef,
+    restoreFocusOnCloseRef,
+    restoreCommitted,
+    commitDisplay,
+    commitValue,
+    commitPastedText,
+  }
+  return (
+    <DatePickerContext.Provider value={context}>
+      <Popover.Root
+        open={resolvedOpen}
+        onOpenChange={setOpen}
+        onDismiss={(reason) => {
+          dismissRef.current?.(reason)
+          if (reason === 'escape') restoreFocusOnCloseRef.current = true
+        }}
+      >
+        <div
+          className="x-date-picker"
+          data-disabled={disabled ? '' : undefined}
+          data-readonly={readOnly ? '' : undefined}
+          data-invalid={resolvedInvalid ? '' : undefined}
+        >
+          {children}
+        </div>
+      </Popover.Root>
+    </DatePickerContext.Provider>
+  )
+}
+
+export function DatePickerInput({
+  className,
+  id,
+  'data-testid': testId = 'date-picker-input',
+  ...props
+}: DatePickerInputProps = {}) {
+  const {
+    fieldState,
+    invalid,
+    disabled,
+    readOnly,
+    required,
+    fieldRef,
+    name,
+    form,
+    field,
+    open,
+    committedValue,
+    restoreCommitted,
+    commitDisplay,
+    commitPastedText,
+  } = useDatePickerContext()
+  const ref = fieldRef
+  const describedBy = [
+    field?.hasDescription ? field.descriptionId : undefined,
+    invalid && field?.hasError ? field.errorId : undefined,
+  ]
+    .filter((value): value is string => Boolean(value))
+    .join(' ')
+  const { fieldProps, inputProps } = EngineUseDateField(
+    {
+      ...(field === null ? { 'aria-label': 'Date' } : { 'aria-labelledby': field.labelId }),
+      ...(describedBy === '' ? {} : { 'aria-describedby': describedBy }),
+      ...(invalid ? { ['isInvalid']: true } : {}),
+      ...(disabled || fieldState.isDisabled ? { ['isDisabled']: true } : {}),
+      ...(readOnly || fieldState.isReadOnly ? { ['isReadOnly']: true } : {}),
+      ...(required ? { ['isRequired']: true } : {}),
+      ...(name === undefined ? {} : { name }),
+      ...(form === undefined ? {} : { form }),
+    },
+    fieldState,
+    ref,
+  )
+  const { onBlur: engineOnBlur, onKeyDown: engineOnKeyDown, ...restFieldProps } = fieldProps
+  // The form value is the last committed date; an uncommitted display never
+  // reaches native form submission.
+  const hiddenValue = committedValue ?? ''
+  return (
+    <div
+      {...restFieldProps}
+      {...props}
+      ref={ref}
+      id={id ?? field?.controlId}
+      className={['x-date-picker-field', className].filter(Boolean).join(' ')}
+      data-testid={testId}
+      aria-invalid={invalid ? true : undefined}
+      onPaste={(event) => {
+        if (disabled || readOnly) return
+        const text = event.clipboardData?.getData('text/plain').trim() ?? ''
+        if (commitPastedText(text) !== 'unknown') event.preventDefault()
+      }}
+      onKeyDown={(event) => {
+        if (event.key === 'Enter') {
+          commitDisplay()
+          engineOnKeyDown?.(event)
+          return
+        }
+        if (event.key !== 'Escape') {
+          engineOnKeyDown?.(event)
+          return
+        }
+        if (disabled || readOnly) return
+        // An open popover owns Escape: let it close without touching the value.
+        if (open) return
+        event.preventDefault()
+        event.stopPropagation()
+        restoreCommitted()
+      }}
+      onBlur={(event) => {
+        const leaving = !fieldRef.current?.contains(event.relatedTarget as Node | null)
+        if (leaving) {
+          // A complete, allowed display commits on blur. Anything else keeps its
+          // typed text: letting the engine confirm the placeholder would
+          // constrain an invalid or partial display and silently rewrite it.
+          if (!commitDisplay()) return
+        }
+        engineOnBlur?.(event)
+      }}
+    >
+      {fieldState.segments.map((segment: EngineDateSegment, index: number) => (
+        <DateSegment key={`${segment.type}-${index}`} segment={segment} />
+      ))}
+      <input {...inputProps} type="hidden" value={hiddenValue} />
+    </div>
+  )
+}
+
+export function DatePickerTrigger({ children = 'Open calendar', ...props }: DatePickerTriggerProps) {
+  const { disabled, readOnly } = useDatePickerContext()
+  return (
+    <Popover.Trigger
+      {...props}
+      className={['x-date-picker-trigger', props.className].filter(Boolean).join(' ')}
+      data-testid={props['data-testid'] ?? 'date-picker-trigger'}
+      disabled={disabled || readOnly || props.disabled}
+    >
+      {children}
+    </Popover.Trigger>
+  )
+}
+
+export function DatePickerContent({
+  side,
+  align,
+  distance,
+  alignmentOffset,
+  keepInView,
+  viewportPadding,
+  onDismiss,
+  className,
+  'data-testid': testId = 'date-picker-content',
+  ...props
+}: DatePickerContentProps = {}) {
+  const {
+    fieldState,
+    today,
+    min,
+    max,
+    isDateDisabled,
+    disabled,
+    readOnly,
+    setOpen,
+    fieldRef,
+    open,
+    dismissRef,
+    restoreFocusOnCloseRef,
+    commitValue,
+  } = useDatePickerContext()
+  useEffect(() => {
+    dismissRef.current = onDismiss
+    return () => {
+      dismissRef.current = undefined
+    }
+  }, [dismissRef, onDismiss])
+  if (!open) return null
+  const closeAutoFocus = (event: Event) => {
+    if (!restoreFocusOnCloseRef.current) return
+    restoreFocusOnCloseRef.current = false
+    event.preventDefault()
+    fieldRef.current?.querySelector<HTMLElement>('[role="spinbutton"]')?.focus()
+  }
+  return (
+    <Popover.Content
+      {...props}
+      // Popover.Content forwards unknown props to the engine's focus scope;
+      // this handler is internal to DatePicker and not part of its public props.
+      {...({ onCloseAutoFocus: closeAutoFocus } as PopoverContentProps)}
+      {...(side === undefined ? {} : { side })}
+      {...(align === undefined ? {} : { align })}
+      {...(distance === undefined ? {} : { distance })}
+      {...(alignmentOffset === undefined ? {} : { alignmentOffset })}
+      {...(keepInView === undefined ? {} : { keepInView })}
+      {...(viewportPadding === undefined ? {} : { viewportPadding })}
+      className={['x-date-picker-content', className].filter(Boolean).join(' ')}
+      data-testid={testId}
+    >
+      <Calendar.Root
+        value={fieldState.value === null ? null : formatEngineDate(fieldState.value)}
+        today={today}
+        min={min}
+        max={max}
+        isDateDisabled={isDateDisabled}
+        disabled={disabled}
+        readOnly={readOnly}
+        onValueChange={(next) => {
+          if (next === null) return
+          restoreFocusOnCloseRef.current = true
+          commitValue(next)
+          fieldState.setValue(EngineParseDate(next))
+          setOpen(false)
+        }}
+      >
+        <Calendar.Header />
+        <Calendar.Grid />
+      </Calendar.Root>
+    </Popover.Content>
+  )
+}
+
+export function DatePickerClear(props: DatePickerClearProps) {
+  const { fieldState, disabled, readOnly, commitValue } = useDatePickerContext()
+  return (
+    <button
+      {...props}
+      type="button"
+      disabled={disabled || readOnly}
+      className="x-date-picker-clear"
+      data-testid="date-picker-clear"
+      onClick={() => {
+        commitValue(null)
+        fieldState.setValue(null)
+      }}
+    >
+      Clear
+    </button>
+  )
+}
+
+export const DatePicker = {
+  Root: DatePickerRoot,
+  Input: DatePickerInput,
+  Trigger: DatePickerTrigger,
+  Content: DatePickerContent,
+  Clear: DatePickerClear,
+}

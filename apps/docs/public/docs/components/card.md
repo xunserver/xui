@@ -3,8 +3,8 @@ name: Card
 nameZh: 卡片
 slug: card
 category: display
-package: "@xui/react"
-importPath: "@xui/react/card"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/card"
 stability: stable
 since: 1.0.0-rc.0
 summary: 由页眉、标题、描述、内容和页脚组成的表面容器。
@@ -40,12 +40,12 @@ a11y:
     - 卡片本身不需要角色；标题层级应与页面结构一致。
 theming:
   classes:
-    - .xui-card
-    - .xui-card-content
-    - .xui-card-description
-    - .xui-card-footer
-    - .xui-card-header
-    - .xui-card-title
+    - .x-card
+    - .x-card-content
+    - .x-card-description
+    - .x-card-footer
+    - .x-card-header
+    - .x-card-title
   dataAttributes: []
   cssVariables:
     - --card-bg
@@ -78,7 +78,7 @@ Card 是有边界的表面容器，通常由页眉、标题、描述、正文和
 把一组相关内容放进同一张卡片；页面主布局交给 Tailwind 或 Panel。
 
 ```tsx
-import { Card } from '@xui/react'
+import { Card } from '@xunserver/xui'
 
 <Card.Root>
   <Card.Header><Card.Title>Account</Card.Title></Card.Header>
@@ -86,7 +86,7 @@ import { Card } from '@xui/react'
 </Card.Root>
 ```
 
-服务端安全（Server-safe）： 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/card` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+服务端安全（Server-safe）： 可以从 `@xunserver/xui` 导入命名空间，或从 `@xunserver/xui/card` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
 ## 属性
 ### `Card.Root`
@@ -201,12 +201,12 @@ import { Card } from '@xui/react'
 
 **类名**
 
-- `.xui-card`
-- `.xui-card-content`
-- `.xui-card-description`
-- `.xui-card-footer`
-- `.xui-card-header`
-- `.xui-card-title`
+- `.x-card`
+- `.x-card-content`
+- `.x-card-description`
+- `.x-card-footer`
+- `.x-card-header`
+- `.x-card-title`
 
 **数据属性**
 
@@ -225,7 +225,7 @@ _None._
 已发布源码：[`docs/examples/card/basic.tsx`](../examples/card/basic.tsx)。
 
 ```tsx
-import { Badge, Card } from '@xui/react'
+import { Badge, Card } from '@xunserver/xui'
 
 export default function CardBasic() {
   return (

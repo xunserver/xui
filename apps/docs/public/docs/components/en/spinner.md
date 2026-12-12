@@ -2,8 +2,8 @@
 name: Spinner
 slug: spinner
 category: feedback
-package: "@xui/react"
-importPath: "@xui/react/spinner"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/spinner"
 stability: stable
 since: 1.0.0-rc.0
 summary: Compact loading indicator with an accessible label.
@@ -28,8 +28,8 @@ a11y:
     - Spinner announces status through label; do not leave it as the only unlabeled loading signal.
 theming:
   classes:
-    - .xui-spinner
-    - .xui-spinner-indicator
+    - .x-spinner
+    - .x-spinner-indicator
   dataAttributes:
     - data-size
   cssVariables:
@@ -62,12 +62,12 @@ Spinner marks a short wait. It is decorative motion plus a status label, not a p
 ## Usage
 
 ```tsx
-import { Spinner } from '@xui/react'
+import { Spinner } from '@xunserver/xui'
 
 <Spinner label="Loading positions" />
 ```
 
-Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/spinner`. Only components that own browser state need a client boundary.
+Server-safe: import the namespace from `@xunserver/xui` or the part from `@xunserver/xui/spinner`. Only components that own browser state need a client boundary.
 
 ## Props
 
@@ -100,8 +100,8 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 
 **Classes**
 
-- `.xui-spinner`
-- `.xui-spinner-indicator`
+- `.x-spinner`
+- `.x-spinner-indicator`
 
 **Data attributes**
 
@@ -121,7 +121,7 @@ Show a compact loading indicator with an accessible label.
 Published source: [`docs/examples/spinner/basic.tsx`](../examples/spinner/basic.tsx).
 
 ```tsx
-import { Spinner } from '@xui/react'
+import { Spinner } from '@xunserver/xui'
 
 export default function SpinnerBasic() {
   return (
@@ -139,7 +139,7 @@ Compare the sm, md, and lg sizes next to an inline loading label.
 Published source: [`docs/examples/spinner/sizes.tsx`](../examples/spinner/sizes.tsx).
 
 ```tsx
-import { Spinner } from '@xui/react'
+import { Spinner } from '@xunserver/xui'
 
 export default function SpinnerSizes() {
   return (
@@ -150,7 +150,7 @@ export default function SpinnerSizes() {
       <Spinner size="sm" label="Loading compact view" />
       <Spinner label="Loading positions" />
       <Spinner size="lg" label="Loading blotter" />
-      <span style={{ fontSize: 'var(--xui-font-size-sm)', color: 'var(--xui-muted-foreground)' }}>
+      <span style={{ fontSize: 'var(--x-font-size-sm)', color: 'var(--x-muted-foreground)' }}>
         Syncing positions…
       </span>
     </div>

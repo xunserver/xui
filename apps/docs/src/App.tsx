@@ -41,7 +41,7 @@ export function App({ path }: { path: string }) {
   useEffect(() => {
     document.title = renderRouteTitle(current)
     document.documentElement.lang = route.lang === 'zh' ? 'zh-CN' : 'en'
-    document.documentElement.dataset.xuiLang = route.lang
+    document.documentElement.dataset.xLang = route.lang
   }, [current, route.lang])
 
   const navigate = useCallback((href: string) => {
@@ -53,7 +53,7 @@ export function App({ path }: { path: string }) {
   useEffect(() => {
     if (route.kind !== 'home') return
     try {
-      const stored = window.localStorage.getItem('xui-docs-lang')
+      const stored = window.localStorage.getItem('x-docs-lang')
       if ((stored === 'zh' || stored === 'en') && stored !== route.lang) {
         navigate(stored === 'en' ? '/en/' : '/')
       }

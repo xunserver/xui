@@ -27,8 +27,8 @@ const semanticColors = [
   'focus-ring',
 ]
 
-describe('@xui/tailwind bridge', () => {
-  const css = readCss('packages/tailwind/src/index.css')
+describe('@xunserver/xui/tailwind bridge', () => {
+  const css = readCss('packages/xui/src/tailwind/index.css')
 
   it('uses a Tailwind v4 @theme inline block', () => {
     expect(css).toContain('@theme inline')
@@ -36,19 +36,19 @@ describe('@xui/tailwind bridge', () => {
 
   it('maps the semantic color contract under the xui namespace', () => {
     for (const name of semanticColors) {
-      expect(css).toContain(`--color-xui-${name}: var(--xui-${name});`)
+      expect(css).toContain(`--color-x-${name}: var(--x-${name});`)
     }
   })
 
   it('maps the semantic radius, shadow, and typography contracts', () => {
     for (const name of ['control', 'surface', 'overlay']) {
-      expect(css).toContain(`--radius-xui-${name}: var(--xui-radius-${name});`)
+      expect(css).toContain(`--radius-x-${name}: var(--x-radius-${name});`)
     }
     for (const name of ['floating', 'modal']) {
-      expect(css).toContain(`--shadow-xui-${name}: var(--xui-shadow-${name});`)
+      expect(css).toContain(`--shadow-x-${name}: var(--x-shadow-${name});`)
     }
-    expect(css).toContain('--font-xui-sans: var(--xui-font-sans);')
-    expect(css).toContain('--font-xui-mono: var(--xui-font-mono);')
+    expect(css).toContain('--font-x-sans: var(--x-font-sans);')
+    expect(css).toContain('--font-x-mono: var(--x-font-mono);')
   })
 
   it('does not claim generic Tailwind names or domain tokens', () => {
@@ -58,12 +58,12 @@ describe('@xui/tailwind bridge', () => {
     )
   })
 
-  it('keeps @xui/tailwind optional for @xui/react', () => {
-    const react = readRepoJson<Pkg>('packages/react/package.json')
-    expect(react.dependencies?.['@xui/tailwind']).toBeUndefined()
-    expect(react.peerDependencies?.['@xui/tailwind']).toBeUndefined()
+  it('keeps @xunserver/xui/tailwind optional for @xunserver/xui', () => {
+    const react = readRepoJson<Pkg>('packages/xui/package.json')
+    expect(react.dependencies?.['@xunserver/xui/tailwind']).toBeUndefined()
+    expect(react.peerDependencies?.['@xunserver/xui/tailwind']).toBeUndefined()
 
-    const tailwind = readRepoJson<Pkg>('packages/tailwind/package.json')
+    const tailwind = readRepoJson<Pkg>('packages/xui/package.json')
     expect(tailwind.peerDependencies?.tailwindcss).toBe('^4.0.0')
     expect(tailwind.peerDependenciesMeta?.tailwindcss?.optional).toBe(true)
   })

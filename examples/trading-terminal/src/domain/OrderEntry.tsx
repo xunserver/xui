@@ -7,7 +7,7 @@ import {
   NumberField,
   Select,
   useToast,
-} from '@xui/react'
+} from '@xunserver/xui'
 import { marketData } from '../store/market-data-store.js'
 import { useQuote } from '../store/use-market-data.js'
 import type { OrderSide, OrderType, TimeInForce } from '../store/types.js'

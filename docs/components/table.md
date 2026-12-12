@@ -3,8 +3,8 @@ name: Table
 nameZh: 表格
 slug: table
 category: data
-package: "@xui/react"
-importPath: "@xui/react/table"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/table"
 stability: stable
 since: 1.0.0-rc.0
 summary: 带标题、分区和行表头的语义化 HTML 表格。
@@ -46,14 +46,14 @@ a11y:
     - 表头使用正确的 scope；标题通过 Table.Caption 提供。
 theming:
   classes:
-    - .xui-table
-    - .xui-table-body
-    - .xui-table-caption
-    - .xui-table-cell
-    - .xui-table-footer
-    - .xui-table-head
-    - .xui-table-header
-    - .xui-table-row
+    - .x-table
+    - .x-table-body
+    - .x-table-caption
+    - .x-table-cell
+    - .x-table-footer
+    - .x-table-head
+    - .x-table-header
+    - .x-table-row
   dataAttributes: []
   cssVariables:
     - --table-header-bg
@@ -85,7 +85,7 @@ Table 渲染语义化的 HTML 表格结构。它不提供虚拟化、排序或�
 Table 保持语义化表格结构；表头应使用正确的 scope。
 
 ```tsx
-import { Table } from '@xui/react'
+import { Table } from '@xunserver/xui'
 
 <Table.Root>
   <Table.Caption>Positions</Table.Caption>
@@ -94,7 +94,7 @@ import { Table } from '@xui/react'
 </Table.Root>
 ```
 
-Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/table` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+Server-safe: 可以从 `@xunserver/xui` 导入命名空间，或从 `@xunserver/xui/table` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
 ## Props
 

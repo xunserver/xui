@@ -80,7 +80,7 @@ async function expectInsideViewport(page: Page, locator: Locator, padding = 0) {
 
 async function prepare(page: Page, theme: 'trading-dark' | 'trading-light' = 'trading-dark') {
   await page.addInitScript((value) => {
-    window.localStorage.setItem('xui-docs-theme', value)
+    window.localStorage.setItem('x-docs-theme', value)
   }, theme)
 }
 
@@ -104,7 +104,7 @@ test.describe('round-three overlay keyboard and focus', () => {
       await page.keyboard.press('Tab')
       expect(
         await page.evaluate(
-          () => document.activeElement?.closest('.xui-dialog-content') !== null,
+          () => document.activeElement?.closest('.x-dialog-content') !== null,
         ),
       ).toBe(true)
     }
@@ -160,7 +160,7 @@ test.describe('round-three overlay keyboard and focus', () => {
   test('context menu opens from the keyboard and restores focus', async ({ page }) => {
     await prepare(page)
     await page.goto('/en/components/context-menu/')
-    const trigger = example(page, 'context-menu').locator('.xui-context-menu-trigger')
+    const trigger = example(page, 'context-menu').locator('.x-context-menu-trigger')
     await trigger.focus()
     await page.keyboard.press('Shift+F10')
     const menu = page.getByRole('menu')
@@ -176,7 +176,7 @@ test.describe('round-three overlay keyboard and focus', () => {
     const trigger = example(page, 'popover').getByRole('button', { name: 'Account details' })
     await trigger.focus()
     await page.keyboard.press('Enter')
-    const popover = page.locator('.xui-popover-content')
+    const popover = page.locator('.x-popover-content')
     await expect(popover).toBeVisible()
     await page.keyboard.press('Escape')
     await expect(popover).toBeHidden()
@@ -200,7 +200,7 @@ test.describe('round-three overlay keyboard and focus', () => {
     await page.goto('/components/toast/')
     const tones = example(page, 'toast', 'tones')
     await tones.getByRole('button', { name: 'Danger' }).click()
-    const toast = page.locator('.xui-toast').last()
+    const toast = page.locator('.x-toast').last()
     await expect(toast).toHaveAttribute('role', 'alert')
     await expect(toast).toHaveAttribute('data-tone', 'danger')
     expect(
@@ -226,7 +226,7 @@ test.describe('round-three narrow viewport positioning', () => {
     await example(page, 'popover', 'placement')
       .getByRole('button', { name: 'Open order summary' })
       .click()
-    const popover = page.locator('.xui-popover-content')
+    const popover = page.locator('.x-popover-content')
     await expect(popover).toBeVisible()
     await expectInsideViewport(page, popover)
     await page.keyboard.press('Escape')
@@ -255,7 +255,7 @@ test.describe('round-three narrow viewport positioning', () => {
 
     await page.goto('/components/toast/')
     await example(page, 'toast').getByRole('button', { name: 'Show toast' }).click()
-    const toast = page.locator('.xui-toast').first()
+    const toast = page.locator('.x-toast').first()
     await expect(toast).toBeVisible()
     await expectInsideViewport(page, toast)
   })
@@ -270,15 +270,15 @@ test.describe('round-three reduced motion', () => {
     await example(page, 'dialog').getByRole('button', { name: 'Edit trade' }).click()
     await expect(page.getByRole('dialog')).toBeVisible()
     expect(
-      await page.locator('.xui-dialog-content').evaluate((element) => getComputedStyle(element).animationName),
+      await page.locator('.x-dialog-content').evaluate((element) => getComputedStyle(element).animationName),
     ).toBe('none')
     await page.keyboard.press('Escape')
 
     await page.goto('/components/popover/')
     await example(page, 'popover').getByRole('button', { name: 'Account details' }).click()
-    await expect(page.locator('.xui-popover-content')).toBeVisible()
+    await expect(page.locator('.x-popover-content')).toBeVisible()
     expect(
-      await page.locator('.xui-popover-content').evaluate((element) => getComputedStyle(element).animationName),
+      await page.locator('.x-popover-content').evaluate((element) => getComputedStyle(element).animationName),
     ).toBe('none')
     await page.keyboard.press('Escape')
 
@@ -294,34 +294,34 @@ test.describe('round-three reduced motion', () => {
     await example(page, 'drawer').getByRole('button', { name: 'Open filters' }).click()
     await expect(page.getByRole('dialog', { name: 'Filters' })).toBeVisible()
     expect(
-      await page.locator('.xui-drawer-content').evaluate((element) => getComputedStyle(element).animationName),
+      await page.locator('.x-drawer-content').evaluate((element) => getComputedStyle(element).animationName),
     ).toBe('none')
     await page.keyboard.press('Escape')
 
     await page.goto('/components/toast/')
     await example(page, 'toast').getByRole('button', { name: 'Show toast' }).click()
-    await expect(page.locator('.xui-toast').first()).toBeVisible()
+    await expect(page.locator('.x-toast').first()).toBeVisible()
     expect(
-      await page.locator('.xui-toast').first().evaluate((element) => getComputedStyle(element).animationName),
+      await page.locator('.x-toast').first().evaluate((element) => getComputedStyle(element).animationName),
     ).toBe('none')
 
     await page.goto('/components/skeleton/')
     expect(
-      await page.locator('.xui-skeleton').first().evaluate(
+      await page.locator('.x-skeleton').first().evaluate(
         (element) => getComputedStyle(element, '::after').display,
       ),
     ).toBe('none')
 
     await page.goto('/components/spinner/')
     expect(
-      await page.locator('.xui-spinner-indicator').first().evaluate(
+      await page.locator('.x-spinner-indicator').first().evaluate(
         (element) => getComputedStyle(element).animationName,
       ),
     ).toBe('none')
 
     await page.goto('/components/progress/')
     expect(
-      await page.locator('progress.xui-progress').last().evaluate(
+      await page.locator('progress.x-progress').last().evaluate(
         (element) => getComputedStyle(element, '::-webkit-progress-bar').animationName,
       ),
     ).toBe('none')
@@ -335,38 +335,38 @@ test.describe('round-three reduced motion', () => {
     await example(page, 'dialog').getByRole('button', { name: 'Edit trade' }).click()
     await expect(page.getByRole('dialog')).toBeVisible()
     expect(
-      await page.locator('.xui-dialog-content').evaluate((element) => getComputedStyle(element).animationName),
-    ).toBe('xui-overlay-in')
+      await page.locator('.x-dialog-content').evaluate((element) => getComputedStyle(element).animationName),
+    ).toBe('x-overlay-in')
     await page.keyboard.press('Escape')
 
     await page.goto('/components/skeleton/')
     expect(
-      await page.locator('.xui-skeleton').first().evaluate(
+      await page.locator('.x-skeleton').first().evaluate(
         (element) => getComputedStyle(element, '::after').animationName,
       ),
-    ).toBe('xui-skeleton-shimmer')
+    ).toBe('x-skeleton-shimmer')
 
     await page.goto('/components/spinner/')
     expect(
-      await page.locator('.xui-spinner-indicator').first().evaluate(
+      await page.locator('.x-spinner-indicator').first().evaluate(
         (element) => getComputedStyle(element).animationName,
       ),
-    ).toBe('xui-spin')
+    ).toBe('x-spin')
 
     await page.goto('/components/dropdown-menu/')
     await example(page, 'dropdown-menu').getByRole('button', { name: 'Actions' }).click()
     await expect(page.getByRole('menu')).toBeVisible()
     expect(
       await page.getByRole('menu').evaluate((element) => getComputedStyle(element).animationName),
-    ).toBe('xui-fade-in')
+    ).toBe('x-fade-in')
     await page.keyboard.press('Escape')
 
     await page.goto('/components/toast/')
     await example(page, 'toast').getByRole('button', { name: 'Show toast' }).click()
-    await expect(page.locator('.xui-toast').first()).toBeVisible()
+    await expect(page.locator('.x-toast').first()).toBeVisible()
     expect(
-      await page.locator('.xui-toast').first().evaluate((element) => getComputedStyle(element).animationName),
-    ).toBe('xui-toast-in')
+      await page.locator('.x-toast').first().evaluate((element) => getComputedStyle(element).animationName),
+    ).toBe('x-toast-in')
   })
 })
 
@@ -378,13 +378,13 @@ test.describe('round-three semantic surfaces and contrast', () => {
       await prepare(page, theme)
 
       await page.goto('/components/alert/')
-      await expect(page.locator('html')).toHaveAttribute('data-xui-theme', theme)
-      const alerts = example(page, 'alert', 'tones').locator('.xui-alert')
+      await expect(page.locator('html')).toHaveAttribute('data-x-theme', theme)
+      const alerts = example(page, 'alert', 'tones').locator('.x-alert')
       await expect(alerts).toHaveCount(5)
-      const alertTitle = alerts.filter({ hasText: 'danger' }).locator('.xui-alert-title')
+      const alertTitle = alerts.filter({ hasText: 'danger' }).locator('.x-alert-title')
       const alertDescription = alerts
         .filter({ hasText: 'danger' })
-        .locator('.xui-alert-description')
+        .locator('.x-alert-description')
       const alertBackground = await alerts.first().evaluate(
         (element) => getComputedStyle(element).backgroundColor,
       )
@@ -406,10 +406,10 @@ test.describe('round-three semantic surfaces and contrast', () => {
 
       await page.goto('/components/toast/')
       await example(page, 'toast', 'tones').getByRole('button', { name: 'Success' }).click()
-      const toast = page.locator('.xui-toast').first()
+      const toast = page.locator('.x-toast').first()
       await expect(toast).toBeVisible()
       const toastBackground = await toast.evaluate((element) => getComputedStyle(element).backgroundColor)
-      const toastDescription = toast.locator('.xui-toast-description')
+      const toastDescription = toast.locator('.x-toast-description')
       expect(
         contrast(
           parseColor(await toastDescription.evaluate((element) => getComputedStyle(element).color)),
@@ -425,7 +425,7 @@ test.describe('round-three semantic surfaces and contrast', () => {
       expect(
         contrast(parseColor(tooltipStyles.color), parseColor(tooltipStyles['background-color'])),
       ).toBeGreaterThanOrEqual(4.5)
-      const arrow = tooltip.locator('.xui-tooltip-arrow')
+      const arrow = tooltip.locator('.x-tooltip-arrow')
       await expect(arrow).toHaveCount(1)
       expect(await arrow.evaluate((element) => getComputedStyle(element).fill)).toBe(
         tooltipStyles['background-color'],
@@ -435,7 +435,7 @@ test.describe('round-three semantic surfaces and contrast', () => {
       await example(page, 'dropdown-menu').getByRole('button', { name: 'Actions' }).click()
       const menu = page.getByRole('menu')
       await expect(menu).toBeVisible()
-      const disabled = menu.locator('.xui-menu-item[data-disabled]').first()
+      const disabled = menu.locator('.x-menu-item[data-disabled]').first()
       const menuBackground = await menu.evaluate((element) => getComputedStyle(element).backgroundColor)
       expect(
         contrast(
@@ -458,7 +458,7 @@ test.describe('round-three semantic surfaces and contrast', () => {
       await page.keyboard.press('Escape')
 
       await page.goto('/components/progress/')
-      const progressBars = example(page, 'progress', 'values').locator('progress.xui-progress')
+      const progressBars = example(page, 'progress', 'values').locator('progress.x-progress')
       await expect(progressBars).toHaveCount(5)
       for (const index of [1, 2]) {
         const bar = progressBars.nth(index)
@@ -477,7 +477,7 @@ test.describe('round-three semantic surfaces and contrast', () => {
 
       await page.emulateMedia({ reducedMotion: 'reduce' })
       await page.goto('/components/progress/')
-      const indeterminate = example(page, 'progress').locator('progress.xui-progress').nth(1)
+      const indeterminate = example(page, 'progress').locator('progress.x-progress').nth(1)
       const indeterminateBox = await indeterminate.boundingBox()
       expect(indeterminateBox).not.toBeNull()
       const center = Math.floor(indeterminateBox!.height / 2)
@@ -499,7 +499,7 @@ test.describe('round-three follow-up fixes', () => {
         await prepare(page, theme)
         await page.goto('/en/components/date-picker/')
         await page.evaluate((value) => {
-          document.documentElement.setAttribute('data-xui-density', value)
+          document.documentElement.setAttribute('data-x-density', value)
         }, density)
         const trigger = page.getByTestId('date-picker-trigger').first()
         const computed = await styles(trigger, [
@@ -514,7 +514,7 @@ test.describe('round-three follow-up fixes', () => {
         ])
         const expectedHeight = await trigger.evaluate((element) => {
           const probe = document.createElement('div')
-          probe.style.height = 'var(--xui-control-height-md)'
+          probe.style.height = 'var(--x-control-height-md)'
           element.appendChild(probe)
           const height = getComputedStyle(probe).height
           probe.remove()
@@ -574,10 +574,10 @@ test.describe('round-three follow-up fixes', () => {
         await page.goto('/en/components/context-menu/')
 
         const trigger = example(page, 'context-menu', 'selection').locator(
-          '.xui-context-menu-trigger',
+          '.x-context-menu-trigger',
         )
         await trigger.click({ button: 'right' })
-        const menu = page.locator('.xui-menu-content')
+        const menu = page.locator('.x-menu-content')
         await expect(menu).toBeVisible()
         await menu.getByText('Volume', { exact: true }).evaluate((element, value) => {
           element.textContent = value
@@ -596,7 +596,7 @@ test.describe('round-three follow-up fixes', () => {
           button: 'right',
           position: { x: triggerBox!.width - 4, y: 20 },
         })
-        const edgeMenu = page.locator('.xui-menu-content')
+        const edgeMenu = page.locator('.x-menu-content')
         await expect(edgeMenu).toBeVisible()
         await edgeMenu.getByText('Volume', { exact: true }).evaluate((element, value) => {
           element.textContent = value
@@ -607,12 +607,12 @@ test.describe('round-three follow-up fixes', () => {
 
         await page.goto('/en/components/context-menu/')
         const basic = example(page, 'context-menu')
-        const basicTrigger = basic.locator('.xui-context-menu-trigger')
+        const basicTrigger = basic.locator('.x-context-menu-trigger')
         await basicTrigger.click({ button: 'right' })
-        const rootMenu = page.locator('.xui-menu-content')
+        const rootMenu = page.locator('.x-menu-content')
         await expect(rootMenu).toBeVisible()
         await rootMenu.getByText('More', { exact: true }).hover()
-        const submenu = page.locator('.xui-menu-sub-content')
+        const submenu = page.locator('.x-menu-sub-content')
         await expect(submenu).toBeVisible()
         await submenu.getByText('Export', { exact: true }).evaluate((element, value) => {
           element.textContent = value
@@ -629,10 +629,10 @@ test.describe('round-three follow-up fixes', () => {
           button: 'right',
           position: { x: basicBox!.width - 4, y: 20 },
         })
-        const edgeRoot = page.locator('.xui-menu-content')
+        const edgeRoot = page.locator('.x-menu-content')
         await expect(edgeRoot).toBeVisible()
         await edgeRoot.getByText('More', { exact: true }).hover()
-        const edgeSubmenu = page.locator('.xui-menu-sub-content')
+        const edgeSubmenu = page.locator('.x-menu-sub-content')
         await expect(edgeSubmenu).toBeVisible()
         await edgeSubmenu.getByText('Export', { exact: true }).evaluate((element, value) => {
           element.textContent = value
@@ -700,7 +700,7 @@ test.describe('round-three follow-up fixes', () => {
       const tooltip = page.getByRole('tooltip')
       await expect(tooltip).toBeVisible()
       const side = await tooltip.getAttribute('data-side')
-      const arrow = tooltip.locator('.xui-tooltip-arrow')
+      const arrow = tooltip.locator('.x-tooltip-arrow')
       await expect(arrow).toBeVisible()
       await expect(arrow).not.toHaveCSS('visibility', 'hidden')
       await arrowAimsAt(trigger, arrow, side === 'left' || side === 'right' ? 'y' : 'x')
@@ -724,7 +724,7 @@ test.describe('round-three follow-up fixes', () => {
     })
     await page.waitForTimeout(150)
     await expectInsideViewport(page, shiftedTooltip, 8)
-    await arrowAimsAt(topTrigger, shiftedTooltip.locator('.xui-tooltip-arrow'), 'x')
+    await arrowAimsAt(topTrigger, shiftedTooltip.locator('.x-tooltip-arrow'), 'x')
     await expectAdjacent(topTrigger, shiftedTooltip, await shiftedTooltip.getAttribute('data-side'))
 
     await page.goto('/en/components/tooltip/')
@@ -737,7 +737,7 @@ test.describe('round-three follow-up fixes', () => {
       const side = await tooltip.getAttribute('data-side')
       await arrowAimsAt(
         trigger,
-        tooltip.locator('.xui-tooltip-arrow'),
+        tooltip.locator('.x-tooltip-arrow'),
         side === 'left' || side === 'right' ? 'y' : 'x',
       )
       await expectAdjacent(trigger, tooltip, side)

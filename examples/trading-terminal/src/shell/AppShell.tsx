@@ -1,4 +1,4 @@
-import { Resizable } from '@xui/react'
+import { Resizable } from '@xunserver/xui'
 import type { PersistedLayout, LayoutGroup } from './layout.js'
 import { WatchlistPanel } from '../panels/WatchlistPanel.js'
 import { ChartPanel } from '../panels/ChartPanel.js'

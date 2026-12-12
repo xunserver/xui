@@ -2,8 +2,8 @@
 name: Breadcrumb
 slug: breadcrumb
 category: navigation
-package: "@xui/react"
-importPath: "@xui/react/breadcrumb"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/breadcrumb"
 stability: stable
 since: 1.0.0-rc.0
 summary: Semantic trail of links ending in the current page.
@@ -39,12 +39,12 @@ a11y:
     - The current page uses aria-current="page"; the breadcrumb container needs an accessible name.
 theming:
   classes:
-    - .xui-breadcrumb
-    - .xui-breadcrumb-item
-    - .xui-breadcrumb-link
-    - .xui-breadcrumb-list
-    - .xui-breadcrumb-page
-    - .xui-breadcrumb-separator
+    - .x-breadcrumb
+    - .x-breadcrumb-item
+    - .x-breadcrumb-link
+    - .x-breadcrumb-list
+    - .x-breadcrumb-page
+    - .x-breadcrumb-separator
   dataAttributes:
     - data-state
   cssVariables:
@@ -77,7 +77,7 @@ Breadcrumb shows the path to the current page. Intermediate items are links; the
 ## Usage
 
 ```tsx
-import { Breadcrumb } from '@xui/react'
+import { Breadcrumb } from '@xunserver/xui'
 
 <Breadcrumb.Root>
   <Breadcrumb.List>
@@ -88,7 +88,7 @@ import { Breadcrumb } from '@xui/react'
 </Breadcrumb.Root>
 ```
 
-Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/breadcrumb`. Only components that own browser state need a client boundary.
+Server-safe: import the namespace from `@xunserver/xui` or the part from `@xunserver/xui/breadcrumb`. Only components that own browser state need a client boundary.
 
 ## Props
 
@@ -181,12 +181,12 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 
 **Classes**
 
-- `.xui-breadcrumb`
-- `.xui-breadcrumb-item`
-- `.xui-breadcrumb-link`
-- `.xui-breadcrumb-list`
-- `.xui-breadcrumb-page`
-- `.xui-breadcrumb-separator`
+- `.x-breadcrumb`
+- `.x-breadcrumb-item`
+- `.x-breadcrumb-link`
+- `.x-breadcrumb-list`
+- `.x-breadcrumb-page`
+- `.x-breadcrumb-separator`
 
 **Data attributes**
 
@@ -206,7 +206,7 @@ Show the path from the root to the current page, with the current page not linke
 Published source: [`docs/examples/breadcrumb/basic.tsx`](../examples/breadcrumb/basic.tsx).
 
 ```tsx
-import { Breadcrumb } from '@xui/react'
+import { Breadcrumb } from '@xunserver/xui'
 
 export default function BreadcrumbBasic() {
   return (

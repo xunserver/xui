@@ -2,8 +2,8 @@
 name: Calendar
 slug: calendar
 category: forms
-package: "@xui/react"
-importPath: "@xui/react/calendar"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/calendar"
 stability: stable
 since: 1.0.0
 summary: Accessible single-date calendar grid with civil YYYY-MM-DD values.
@@ -47,9 +47,9 @@ a11y:
     - The grid exposes role=grid, gridcell, aria-selected, aria-current="date", and aria-disabled.
 theming:
   classes:
-    - .xui-calendar
-    - .xui-calendar-grid
-    - .xui-calendar-day
+    - .x-calendar
+    - .x-calendar-grid
+    - .x-calendar-day
   dataAttributes:
     - data-selected
     - data-today
@@ -81,7 +81,7 @@ Calendar renders one month of civil dates with roving keyboard focus, min/max, a
 ## Usage
 
 ```tsx
-import { Calendar } from '@xui/react'
+import { Calendar } from '@xunserver/xui'
 
 <Calendar.Root defaultValue="2026-03-05" today="2026-03-05">
   <Calendar.Header />
@@ -89,7 +89,7 @@ import { Calendar } from '@xui/react'
 </Calendar.Root>
 ```
 
-Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/calendar`. Only components that own browser state need a client boundary.
+Server-safe: import the namespace from `@xunserver/xui` or the part from `@xunserver/xui/calendar`. Only components that own browser state need a client boundary.
 
 ## Props
 

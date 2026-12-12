@@ -3,8 +3,8 @@ name: Calendar
 nameZh: 日历
 slug: calendar
 category: forms
-package: "@xui/react"
-importPath: "@xui/react/calendar"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/calendar"
 stability: stable
 since: 1.0.0
 summary: 可访问的单日期日历网格，使用 YYYY-MM-DD 民用日期值。
@@ -48,9 +48,9 @@ a11y:
     - 网格使用 role=grid、gridcell、aria-selected、aria-current="date" 和 aria-disabled。
 theming:
   classes:
-    - .xui-calendar
-    - .xui-calendar-grid
-    - .xui-calendar-day
+    - .x-calendar
+    - .x-calendar-grid
+    - .x-calendar-day
   dataAttributes:
     - data-selected
     - data-today
@@ -95,7 +95,7 @@ Calendar 是可访问的内联月历，使用民用 `YYYY-MM-DD` 日期值，不
 需要直接在页面中选择单个日期时使用；需要输入框与浮层组合时用 DatePicker。
 
 ```tsx
-import { Calendar } from '@xui/react'
+import { Calendar } from '@xunserver/xui'
 
 <Calendar.Root defaultValue="2026-03-05" today="2026-03-05">
   <Calendar.Header />
@@ -103,7 +103,7 @@ import { Calendar } from '@xui/react'
 </Calendar.Root>
 ```
 
-Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/calendar` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+Server-safe: 可以从 `@xunserver/xui` 导入命名空间，或从 `@xunserver/xui/calendar` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
 ## Props
 

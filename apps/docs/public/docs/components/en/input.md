@@ -2,8 +2,8 @@
 name: Input
 slug: input
 category: forms
-package: "@xui/react"
-importPath: "@xui/react/input"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/input"
 stability: stable
 since: 1.0.0-rc.0
 summary: Native text input with the XUI control surface.
@@ -27,7 +27,7 @@ a11y:
     - An invalid state must include a visible error message associated through Field.
 theming:
   classes:
-    - .xui-input
+    - .x-input
   dataAttributes:
     - data-disabled
     - data-invalid
@@ -68,7 +68,7 @@ Use `type` for native validation and keyboard behavior (`email`, `password`, `se
 ## Usage
 
 ```tsx
-import { Field, Input } from '@xui/react'
+import { Field, Input } from '@xunserver/xui'
 
 <Field.Root>
   <Field.Label>Email</Field.Label>
@@ -79,7 +79,7 @@ import { Field, Input } from '@xui/react'
 <Input aria-label="Read only" readOnly defaultValue="Locked" />
 ```
 
-Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/input`. Only components that own browser state need a client boundary.
+Server-safe: import the namespace from `@xunserver/xui` or the part from `@xunserver/xui/input`. Only components that own browser state need a client boundary.
 
 ## Props
 
@@ -131,7 +131,7 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 
 **Classes**
 
-- `.xui-input`
+- `.x-input`
 
 **Data attributes**
 
@@ -155,7 +155,7 @@ Compose with Field and use the native value and onChange API.
 Published source: [`docs/examples/input/basic.tsx`](../examples/input/basic.tsx).
 
 ```tsx
-import { Input } from '@xui/react'
+import { Input } from '@xunserver/xui'
 
 export default function InputBasic() {
   return (
@@ -173,7 +173,7 @@ Disabled and read-only states; read-only values remain focusable and copyable.
 Published source: [`docs/examples/input/states.tsx`](../examples/input/states.tsx).
 
 ```tsx
-import { Field, Input } from '@xui/react'
+import { Field, Input } from '@xunserver/xui'
 
 export default function InputStates() {
   return (

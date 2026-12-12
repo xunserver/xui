@@ -3,8 +3,8 @@ name: RadioGroup
 nameZh: 单选组
 slug: radio-group
 category: forms
-package: "@xui/react"
-importPath: "@xui/react/radio-group"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/radio-group"
 stability: stable
 since: 1.0.0-rc.0
 summary: 带漫游焦点的单选组，由 Radio 项组成。
@@ -31,11 +31,11 @@ a11y:
     - 组使用 radiogroup 语义；每个 Radio 都有可访问名称。
 theming:
   classes:
-    - .xui-radio
-    - .xui-radio-field
-    - .xui-radio-group
-    - .xui-radio-indicator
-    - .xui-radio-label
+    - .x-radio
+    - .x-radio-field
+    - .x-radio-group
+    - .x-radio-indicator
+    - .x-radio-label
   dataAttributes:
     - data-disabled
     - data-invalid
@@ -76,7 +76,7 @@ RadioGroup 管理一组互斥选项，组持有选中值，方向键在组内移
 选项较少、需要一次看清全部选择时使用；选项较多时用 Select 或 Combobox。
 
 ```tsx
-import { Radio, RadioGroup } from '@xui/react'
+import { Radio, RadioGroup } from '@xunserver/xui'
 
 <RadioGroup defaultValue="free" aria-label="Plan">
   <Radio value="free">Free</Radio>
@@ -84,7 +84,7 @@ import { Radio, RadioGroup } from '@xui/react'
 </RadioGroup>
 ```
 
-服务端安全（Server-safe）： 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/radio-group` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+服务端安全（Server-safe）： 可以从 `@xunserver/xui` 导入命名空间，或从 `@xunserver/xui/radio-group` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
 ## 属性
 ### `RadioGroup`
@@ -129,11 +129,11 @@ import { Radio, RadioGroup } from '@xui/react'
 
 **类名**
 
-- `.xui-radio`
-- `.xui-radio-field`
-- `.xui-radio-group`
-- `.xui-radio-indicator`
-- `.xui-radio-label`
+- `.x-radio`
+- `.x-radio-field`
+- `.x-radio-group`
+- `.x-radio-indicator`
+- `.x-radio-label`
 
 **数据属性**
 
@@ -155,7 +155,7 @@ import { Radio, RadioGroup } from '@xui/react'
 已发布源码：[`docs/examples/radio-group/basic.tsx`](../examples/radio-group/basic.tsx)。
 
 ```tsx
-import { Radio, RadioGroup } from '@xui/react'
+import { Radio, RadioGroup } from '@xunserver/xui'
 
 export default function RadioGroupBasic() {
   return (
@@ -176,7 +176,7 @@ export default function RadioGroupBasic() {
 已发布源码：[`docs/examples/radio-group/states.tsx`](../examples/radio-group/states.tsx)。
 
 ```tsx
-import { Radio, RadioGroup } from '@xui/react'
+import { Radio, RadioGroup } from '@xunserver/xui'
 
 export default function RadioGroupStates() {
   return (

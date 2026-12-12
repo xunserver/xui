@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const siteDist = path.join(root, 'site-dist')
-const port = Number(process.env.XUI_SITE_PORT ?? 4192)
+const port = Number(process.env.X_SITE_PORT ?? 4192)
 const prefix = '/xui'
 
 const types = {

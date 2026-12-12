@@ -45,7 +45,7 @@ pnpm docs:dev
 - **组件索引（中 / 英）**：新增 48 Core、49 文档条目、2 套官方主题、29 个语义令牌的统计条；每个分类增加一句用途说明；卡片显示导入路径与示例数量；320 / 390 px 单列布局无横向溢出。
 - **Installation（中 / 英）**：四步结构（安装依赖、样式顺序、主题与密度、第一个组件），包含必需 / 可选包卡片、可复制代码块、双主题实时控件预览和下一步链接。
 - **Theming（中 / 英）**：并排展示 `trading-dark` 与 `trading-light` 的实时表单控件；三档密度实测控件高度递增；语义令牌按表面 / 状态 / 圆角阴影 / 交易领域分组，并显示颜色样本。
-- **CJK**：文档站把 `--xui-font-sans` 指向内置 Noto Sans SC 子集；组件内部的中文标签不再落回系统字体缺失的方框。示例通过 `LocaleProvider` 使用 `zh-CN` / `en-US`，中文日历显示“2026年3月”和中文星期。
+- **CJK**：文档站把 `--x-font-sans` 指向内置 Noto Sans SC 子集；组件内部的中文标签不再落回系统字体缺失的方框。示例通过 `LocaleProvider` 使用 `zh-CN` / `en-US`，中文日历显示“2026年3月”和中文星期。
 
 ## 同场景前后对照
 
@@ -109,9 +109,9 @@ pnpm docs:dev
 pnpm verify          # 构建、类型、单元、consumer、打包、契约、时区
 pnpm docs:check      # 生成产物一致
 pnpm test:docs       # 123 个文档测试
-XUI_PW_PORT_OFFSET=3000 pnpm test:visual             # 18 通过 / 12 跳过
-XUI_PW_PORT_OFFSET=3000 pnpm test:browser            # 496 通过 / 840 跳过（项目矩阵）
-XUI_PW_PORT_OFFSET=3000 pnpm exec playwright test \
+X_PW_PORT_OFFSET=3000 pnpm test:visual             # 18 通过 / 12 跳过
+X_PW_PORT_OFFSET=3000 pnpm test:browser            # 496 通过 / 840 跳过（项目矩阵）
+X_PW_PORT_OFFSET=3000 pnpm exec playwright test \
   tests/browser/docs.spec.ts tests/browser/docs-a11y.spec.ts \
   tests/browser/docs-visual.spec.ts tests/browser/docs-forms.spec.ts --project=docs
 # 104 通过
@@ -128,10 +128,10 @@ XUI_PW_PORT_OFFSET=3000 pnpm exec playwright test \
 | 问题单 | 修复提交 | 修复与复验入口 |
 | --- | --- | --- |
 | [#59](https://github.com/xunserver/xui/issues/59) Calendar 选中悬停对比度 | `a4fa833` | 悬停填充改为 `color-mix(primary 86%, #000)`；`docs-forms.spec.ts` 的 “calendar selected day keeps 4.5:1…” 在明暗主题测量静止 / 悬停 / 焦点，均 ≥ 4.5:1，并验证“今天”仍有独立描边。 |
-| [#60](https://github.com/xunserver/xui/issues/60) Installation Core 示例可构建 | `9113bb9` | 必需安装只含 `@xui/react` + `@xui/theme`，CSS 只导入主题与组件；DataGrid / Tailwind 拆为独立可选命令和导入块。用打包后的两个 Core 包在干净 Vite 项目构建 `trading-dark` 与 `trading-light` 均通过。 |
-| [#61](https://github.com/xunserver/xui/issues/61) Native Select / Combobox 图标 | `a4fa833` | 图标改用 `--native-select-icon` / `--combobox-icon`（默认 `--xui-muted-foreground`），逻辑 padding 与 `:dir(rtl)` / `inset-inline-start` 对齐；`forced-colors` 回退原生下拉并隐藏搜索图标。`review-round-2.spec.ts` 覆盖双主题对比度、LTR/RTL 和强制颜色。 |
+| [#60](https://github.com/xunserver/xui/issues/60) Installation Core 示例可构建 | `9113bb9` | 必需安装只含 `@xunserver/xui` + `@xunserver/xui/theme.css`，CSS 只导入主题与组件；DataGrid / Tailwind 拆为独立可选命令和导入块。用打包后的两个 Core 包在干净 Vite 项目构建 `trading-dark` 与 `trading-light` 均通过。 |
+| [#61](https://github.com/xunserver/xui/issues/61) Native Select / Combobox 图标 | `a4fa833` | 图标改用 `--native-select-icon` / `--combobox-icon`（默认 `--x-muted-foreground`），逻辑 padding 与 `:dir(rtl)` / `inset-inline-start` 对齐；`forced-colors` 回退原生下拉并隐藏搜索图标。`review-round-2.spec.ts` 覆盖双主题对比度、LTR/RTL 和强制颜色。 |
 | [#62](https://github.com/xunserver/xui/issues/62) Toggle 禁用按下变体 | `a4fa833` | 变体与按下规则加 `:not([data-disabled])`，禁用按下态使用弱化表面、边框和内描边；覆盖 primary / danger / outline / ghost 与 Toggle Group Item，并验证禁用项不改变 `aria-pressed`。 |
-| [#63](https://github.com/xunserver/xui/issues/63) Icon Button 减少动态效果 | `a4fa833` | `prefers-reduced-motion: reduce` 下加载环停止动画并保留静态高亮段；`review-round-2.spec.ts` 覆盖 md / sm、`aria-label`、`aria-busy`，常规模式仍为 `xui-control-spin`。 |
+| [#63](https://github.com/xunserver/xui/issues/63) Icon Button 减少动态效果 | `a4fa833` | `prefers-reduced-motion: reduce` 下加载环停止动画并保留静态高亮段；`review-round-2.spec.ts` 覆盖 md / sm、`aria-label`、`aria-busy`，常规模式仍为 `x-control-spin`。 |
 | [#64](https://github.com/xunserver/xui/issues/64) Select 键盘焦点 | `a4fa833` | `data-highlighted` / `:focus-visible` 选项获得 2px 焦点环；已选项保留 `data-state="checked"` 浅主色与 ✓ 标记。`review-round-2.spec.ts` 在深色与嵌套浅色 Select 上验证方向键、焦点与 Escape。 |
 | [#65](https://github.com/xunserver/xui/issues/65) Installation 代码块键盘与复制 | `9113bb9` | 四步代码块均为 `tabIndex=0` 的命名 region，带复制按钮、可见焦点和 `role=status` 成功反馈；`docs-forms.spec.ts` 在中英文 320 / 390px、明暗主题下复制完整原文并通过 axe `scrollable-region-focusable`。 |
 
@@ -141,7 +141,7 @@ XUI_PW_PORT_OFFSET=3000 pnpm exec playwright test \
 
 | 问题 | 修复提交 | 修复与证据 |
 | --- | --- | --- |
-| [#61](https://github.com/xunserver/xui/issues/61) RTL 箭头与 Combobox 方向 | `9dc3650` | Native Select 在 `:dir(rtl)` 下保持两层渐变“第一层在左、第二层在右”的物理顺序（`8px` / `13px`），箭头仍是完整向下的 V；Combobox 图标改用物理 `left/right`，并以 `.xui-combobox-input:dir(rtl)` 决定落点，直接在输入上设 `dir="rtl"` 或从祖先继承都能对齐预留 padding。证据：[LTR 深色](followup/after-native-select-ltr-dark.png)、[RTL 深色](followup/after-native-select-rtl-dark.png)、[RTL 浅色](followup/after-native-select-rtl-light.png)、[Combobox 直接 RTL 浅色](followup/after-combobox-direct-rtl-light.png)。 |
+| [#61](https://github.com/xunserver/xui/issues/61) RTL 箭头与 Combobox 方向 | `9dc3650` | Native Select 在 `:dir(rtl)` 下保持两层渐变“第一层在左、第二层在右”的物理顺序（`8px` / `13px`），箭头仍是完整向下的 V；Combobox 图标改用物理 `left/right`，并以 `.x-combobox-input:dir(rtl)` 决定落点，直接在输入上设 `dir="rtl"` 或从祖先继承都能对齐预留 padding。证据：[LTR 深色](followup/after-native-select-ltr-dark.png)、[RTL 深色](followup/after-native-select-rtl-dark.png)、[RTL 浅色](followup/after-native-select-rtl-light.png)、[Combobox 直接 RTL 浅色](followup/after-combobox-direct-rtl-light.png)。 |
 | [#65](https://github.com/xunserver/xui/issues/65) 复制成功态名称 | `9dc3650` | `CodeBlock` 的可访问名称随状态包含可见文字：待复制为“复制代码: …”/“Copy code: …”，成功为“已复制: …”/“Copied: …”。新增成功态 axe 回归，在中英文、320 / 390px、明暗主题下断言 `label-content-name-mismatch` 为零。证据：[中文成功态](followup/after-installation-copy-success-zh-dark.png)、[英文成功态](followup/after-installation-copy-success-en-light.png)。 |
 
 `review-round-2.spec.ts` 现在同时断言 RTL 箭头层顺序，以及 Combobox 在“直接设输入 `dir`”和“祖先继承 RTL”两种用法下的图标与 padding；`docs-forms.spec.ts` 覆盖复制前后可访问名称与成功态 axe。
@@ -150,4 +150,4 @@ XUI_PW_PORT_OFFSET=3000 pnpm exec playwright test \
 
 - 等待协调者安排独立评审；评审通过后由运维合并上线。
 - 公用 Issue #53 保持开放，本轮不关闭。
-- 未改动公开 props、CSS 钩子、密度令牌或交互契约；`@xui/react` 只需 patch changeset。
+- 未改动公开 props、CSS 钩子、密度令牌或交互契约；`@xunserver/xui` 只需 patch changeset。

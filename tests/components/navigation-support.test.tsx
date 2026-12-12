@@ -10,8 +10,8 @@ import {
   BreadcrumbPage,
   BreadcrumbRoot,
   BreadcrumbSeparator,
-} from '../../packages/react/src/breadcrumb/index.ts'
-import { Pagination } from '../../packages/react/src/pagination/index.ts'
+} from '../../packages/xui/src/breadcrumb/index.ts'
+import { Pagination } from '../../packages/xui/src/pagination/index.ts'
 
 ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 
@@ -47,19 +47,19 @@ describe('Breadcrumb', () => {
       ),
     )
     expect(Breadcrumb.Root).toBe(BreadcrumbRoot)
-    const nav = container.querySelector('.xui-breadcrumb')!
+    const nav = container.querySelector('.x-breadcrumb')!
     expect(nav.tagName).toBe('NAV')
     expect(nav.getAttribute('aria-label')).toBe('Location')
-    expect(container.querySelector('.xui-breadcrumb-list')?.tagName).toBe('OL')
-    expect(container.querySelectorAll('.xui-breadcrumb-item').length).toBe(2)
-    expect(container.querySelector('.xui-breadcrumb-link')?.tagName).toBe('A')
-    expect(container.querySelector('.xui-breadcrumb-page')?.getAttribute('aria-current')).toBe(
+    expect(container.querySelector('.x-breadcrumb-list')?.tagName).toBe('OL')
+    expect(container.querySelectorAll('.x-breadcrumb-item').length).toBe(2)
+    expect(container.querySelector('.x-breadcrumb-link')?.tagName).toBe('A')
+    expect(container.querySelector('.x-breadcrumb-page')?.getAttribute('aria-current')).toBe(
       'page',
     )
-    expect(container.querySelector('.xui-breadcrumb-page')?.getAttribute('data-state')).toBe(
+    expect(container.querySelector('.x-breadcrumb-page')?.getAttribute('data-state')).toBe(
       'current',
     )
-    expect(container.querySelector('.xui-breadcrumb-separator')?.getAttribute('aria-hidden')).toBe(
+    expect(container.querySelector('.x-breadcrumb-separator')?.getAttribute('aria-hidden')).toBe(
       'true',
     )
   })
@@ -84,7 +84,7 @@ describe('Breadcrumb', () => {
         ),
       ),
     )
-    const link = container.querySelector('.xui-breadcrumb-link')!
+    const link = container.querySelector('.x-breadcrumb-link')!
     expect(link.getAttribute('href')).toBe('#custom')
     expect(link.getAttribute('data-custom')).toBe('yes')
     expect(link.textContent).toBe('Custom')
@@ -95,23 +95,23 @@ describe('Breadcrumb', () => {
 describe('Pagination', () => {
   it('renders a page range with ellipses', () => {
     const container = render(createElement(Pagination, { page: 5, pageCount: 10 }))
-    const labels = Array.from(container.querySelectorAll('.xui-pagination-link'))
+    const labels = Array.from(container.querySelectorAll('.x-pagination-link'))
       .map((button) => button.textContent)
       .filter((text) => text !== '‹' && text !== '›')
     expect(labels).toEqual(['1', '4', '5', '6', '10'])
-    expect(container.querySelectorAll('.xui-pagination-ellipsis').length).toBe(2)
+    expect(container.querySelectorAll('.x-pagination-ellipsis').length).toBe(2)
     expect(container.querySelector('[aria-current="page"]')?.textContent).toBe('5')
-    expect(container.querySelector('.xui-pagination')?.tagName).toBe('NAV')
+    expect(container.querySelector('.x-pagination')?.tagName).toBe('NAV')
   })
 
   it('disables previous at the first page and next at the last page', () => {
     const first = render(createElement(Pagination, { page: 1, pageCount: 5 }))
-    const firstButtons = first.querySelectorAll('.xui-pagination-link')
+    const firstButtons = first.querySelectorAll('.x-pagination-link')
     expect((firstButtons[0] as HTMLButtonElement).disabled).toBe(true)
     expect((firstButtons[firstButtons.length - 1] as HTMLButtonElement).disabled).toBe(false)
 
     const last = render(createElement(Pagination, { page: 5, pageCount: 5 }))
-    const lastButtons = last.querySelectorAll('.xui-pagination-link')
+    const lastButtons = last.querySelectorAll('.x-pagination-link')
     expect((lastButtons[0] as HTMLButtonElement).disabled).toBe(false)
     expect((lastButtons[lastButtons.length - 1] as HTMLButtonElement).disabled).toBe(true)
   })
@@ -121,7 +121,7 @@ describe('Pagination', () => {
     const container = render(
       createElement(Pagination, { page: 3, pageCount: 5, onPageChange }),
     )
-    const buttons = Array.from(container.querySelectorAll('.xui-pagination-link'))
+    const buttons = Array.from(container.querySelectorAll('.x-pagination-link'))
     for (const button of buttons) {
       expect(button.tagName).toBe('BUTTON')
       expect(button.getAttribute('type')).toBe('button')

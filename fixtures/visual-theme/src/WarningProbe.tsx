@@ -1,6 +1,6 @@
 'use client'
 
-import { Tabs, Tooltip } from '@xui/react'
+import { Tabs, Tooltip } from '@xunserver/xui'
 
 export function WarningProbe() {
   return (

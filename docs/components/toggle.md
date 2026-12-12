@@ -3,8 +3,8 @@ name: Toggle
 nameZh: 切换按钮
 slug: toggle
 category: actions
-package: "@xui/react"
-importPath: "@xui/react/toggle"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/toggle"
 stability: stable
 since: 1.0.0-rc.0
 summary: 带按下状态的双态操作按钮。
@@ -30,7 +30,7 @@ a11y:
     - 使用 aria-pressed 暴露状态；视觉上也要区分按下与未按下。
 theming:
   classes:
-    - .xui-toggle
+    - .x-toggle
   dataAttributes:
     - data-size
     - data-variant
@@ -71,12 +71,12 @@ Toggle 是带按下状态的按钮，使用 `aria-pressed` 表达状态，而不
 需要可保持的按下状态时使用；一次性操作用 Button，多个相关切换项用 ToggleGroup。
 
 ```tsx
-import { Toggle } from '@xui/react'
+import { Toggle } from '@xunserver/xui'
 
 <Toggle defaultPressed>Bold</Toggle>
 ```
 
-Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/toggle` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+Server-safe: 可以从 `@xunserver/xui` 导入命名空间，或从 `@xunserver/xui/toggle` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
 ## Props
 

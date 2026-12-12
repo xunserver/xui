@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Select } from '@xui/react'
+import { Select } from '@xunserver/xui'
 
 export default function SelectControlled() {
   const [value, setValue] = useState('aapl')

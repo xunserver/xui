@@ -2,8 +2,8 @@
 name: ToggleGroup
 slug: toggle-group
 category: actions
-package: "@xui/react"
-importPath: "@xui/react/toggle-group"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/toggle-group"
 stability: stable
 since: 1.0.0-rc.0
 summary: Groups toggles with single or multiple selection.
@@ -35,8 +35,8 @@ a11y:
     - Each toggle uses aria-pressed; the group needs an accessible name.
 theming:
   classes:
-    - .xui-toggle-group
-    - .xui-toggle-group-item
+    - .x-toggle-group
+    - .x-toggle-group-item
   dataAttributes:
     - data-orientation
     - data-size
@@ -72,14 +72,14 @@ ToggleGroup coordinates pressed items. Single mode keeps one value; multiple mod
 ## Usage
 
 ```tsx
-import { ToggleGroup } from '@xui/react'
+import { ToggleGroup } from '@xunserver/xui'
 
 <ToggleGroup.Root type="single" defaultValue="left">
   <ToggleGroup.Item value="left">Left</ToggleGroup.Item>
 </ToggleGroup.Root>
 ```
 
-Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/toggle-group`. Only components that own browser state need a client boundary.
+Server-safe: import the namespace from `@xunserver/xui` or the part from `@xunserver/xui/toggle-group`. Only components that own browser state need a client boundary.
 
 ## Props
 

@@ -1,4 +1,4 @@
-import type { ResizableLayout } from '@xui/react'
+import type { ResizableLayout } from '@xunserver/xui'
 
 export type LayoutGroup = 'main' | 'center' | 'right'
 

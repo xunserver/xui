@@ -1,4 +1,4 @@
-import { Collapsible } from '@xui/react'
+import { Collapsible } from '@xunserver/xui'
 
 export default function CollapsibleBasic() {
   return (

@@ -2,8 +2,8 @@
 name: ContextMenu
 slug: context-menu
 category: overlay
-package: "@xui/react"
-importPath: "@xui/react/context-menu"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/context-menu"
 stability: stable
 since: 1.0.0-rc.0
 summary: Pointer-positioned menu opened by right click or the context-menu key.
@@ -67,17 +67,17 @@ a11y:
     - The menu uses menu/menuitem semantics; keyboard users must reach the same commands.
 theming:
   classes:
-    - .xui-context-menu-trigger
-    - .xui-menu-checkbox-item
-    - .xui-menu-content
-    - .xui-menu-item
-    - .xui-menu-item-indicator
-    - .xui-menu-label
-    - .xui-menu-radio-item
-    - .xui-menu-separator
-    - .xui-menu-sub-content
-    - .xui-menu-sub-trigger
-    - .xui-menu-trigger
+    - .x-context-menu-trigger
+    - .x-menu-checkbox-item
+    - .x-menu-content
+    - .x-menu-item
+    - .x-menu-item-indicator
+    - .x-menu-label
+    - .x-menu-radio-item
+    - .x-menu-separator
+    - .x-menu-sub-content
+    - .x-menu-sub-trigger
+    - .x-menu-trigger
   dataAttributes: []
   cssVariables:
     - --menu-bg
@@ -110,7 +110,7 @@ ContextMenu opens at the pointer or at the focused region. It shares item behavi
 ## Usage
 
 ```tsx
-import { ContextMenu } from '@xui/react'
+import { ContextMenu } from '@xunserver/xui'
 
 <ContextMenu.Root>
   <ContextMenu.Trigger>Right-click this region</ContextMenu.Trigger>
@@ -118,7 +118,7 @@ import { ContextMenu } from '@xui/react'
 </ContextMenu.Root>
 ```
 
-Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/context-menu`. Only components that own browser state need a client boundary.
+Server-safe: import the namespace from `@xunserver/xui` or the part from `@xunserver/xui/context-menu`. Only components that own browser state need a client boundary.
 
 ## Props
 

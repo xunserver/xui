@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest'
 import { repoRoot, readRepoJson, readRepoText } from './helpers.ts'
 import { parseCustomProperties, stripCssComments } from './css-tokens.ts'
 
-const tradingReferences = ['trading-dark', 'trading-light', '@xui/theme/trading']
+const tradingReferences = ['trading-dark', 'trading-light', '@xunserver/xui/theme/trading']
 
 function sourceFiles(directory: string): string[] {
   return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
@@ -22,52 +22,51 @@ type Pkg = {
 }
 
 const required = [
-  '--xui-background',
-  '--xui-foreground',
-  '--xui-surface',
-  '--xui-surface-raised',
-  '--xui-surface-sunken',
-  '--xui-muted',
-  '--xui-muted-foreground',
-  '--xui-border',
-  '--xui-border-strong',
-  '--xui-primary',
-  '--xui-primary-foreground',
-  '--xui-danger',
-  '--xui-success',
-  '--xui-warning',
-  '--xui-info',
-  '--xui-focus-ring',
-  '--xui-shadow-floating',
-  '--xui-shadow-modal',
-  '--xui-radius-control',
-  '--xui-radius-surface',
-  '--xui-radius-overlay',
+  '--x-background',
+  '--x-foreground',
+  '--x-surface',
+  '--x-surface-raised',
+  '--x-surface-sunken',
+  '--x-muted',
+  '--x-muted-foreground',
+  '--x-border',
+  '--x-border-strong',
+  '--x-primary',
+  '--x-primary-foreground',
+  '--x-danger',
+  '--x-success',
+  '--x-warning',
+  '--x-info',
+  '--x-focus-ring',
+  '--x-shadow-floating',
+  '--x-shadow-modal',
+  '--x-radius-control',
+  '--x-radius-surface',
+  '--x-radius-overlay',
 ]
 
 describe('company-theme fixture', () => {
   it('replaces the official trading theme with a complete semantic set', () => {
     const pkg = readRepoJson<Pkg>('fixtures/company-theme/package.json')
-    expect(pkg.name).toBe('@xui/fixture-company-theme')
+    expect(pkg.name).toBe('@xunserver/xui-fixture-company-theme')
     expect(pkg.private).toBe(true)
-    expect(pkg.dependencies?.['@xui/react']).toBe('workspace:*')
-    expect(pkg.dependencies?.['@xui/theme']).toBe('workspace:*')
+    expect(pkg.dependencies?.['@xunserver/xui']).toBe('workspace:*')
     expect(pkg.scripts.preview).toContain('--port 4175')
 
     const css = readRepoText('fixtures/company-theme/src/index.css')
-    expect(css).toContain('@import "@xui/theme/tokens.css"')
-    expect(css).toContain('@import "@xui/react/styles.css"')
+    expect(css).toContain('@import "@xunserver/xui/theme/tokens.css"')
+    expect(css).toContain('@import "@xunserver/xui/styles.css"')
     expect(css).toContain('@import "./company-theme.css"')
     expect(css).not.toContain('trading-dark')
     expect(css).not.toContain('trading-light')
 
     const app = readRepoText('fixtures/company-theme/src/App.tsx')
-    expect(app).toContain('data-xui-theme="company"')
+    expect(app).toContain('data-x-theme="company"')
     expect(app).toContain('data-testid="theme-scope"')
     expect(app).toContain('XUI company-theme fixture')
 
     const theme = readRepoText('fixtures/company-theme/src/company-theme.css')
-    expect(theme).toContain("[data-xui-theme='company']")
+    expect(theme).toContain("[data-x-theme='company']")
     expect(theme).toContain('color-scheme: light')
     const tokens = parseCustomProperties(theme)
     for (const name of required) {

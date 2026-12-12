@@ -10,7 +10,7 @@ const dateEngines = ['@react-aria/', '@react-stately/', '@internationalized/date
 const tolerance = 1024
 
 async function bundle(entrySource: string): Promise<{ output: string; raw: number; gzip: number; engineInputs: number }> {
-  const directory = mkdtempSync(path.join(os.tmpdir(), 'xui-root-import-'))
+  const directory = mkdtempSync(path.join(os.tmpdir(), 'x-root-import-'))
   const entry = path.join(directory, 'entry.ts')
   writeFileSync(entry, entrySource)
   const result = await build({
@@ -36,7 +36,7 @@ function entryFor(specifier: string): string {
 
 describe('root import isolation before date components', () => {
   it('keeps a Button-only root consumer at the subpath bundle size', async () => {
-    const dist = path.join(repoRoot(), 'packages/react/dist').replaceAll('\\', '/')
+    const dist = path.join(repoRoot(), 'packages/xui/dist').replaceAll('\\', '/')
     const root = await bundle(entryFor(`${dist}/index.js`))
     const button = await bundle(entryFor(`${dist}/button/index.js`))
 
@@ -46,7 +46,7 @@ describe('root import isolation before date components', () => {
     expect(root.raw - button.raw).toBeLessThanOrEqual(tolerance)
     expect(root.gzip - button.gzip).toBeLessThanOrEqual(tolerance)
     for (const engine of dateEngines) expect(root.output).not.toContain(engine)
-    expect(root.output).not.toContain('xui-calendar')
+    expect(root.output).not.toContain('x-calendar')
     expect(root.output).not.toContain('CalendarDate')
 
     // Metafile inputs are diagnostics only: a tree-shaken module can appear in
@@ -58,15 +58,15 @@ describe('root import isolation before date components', () => {
   })
 
   it('detects a calendar subpath bundle with calendar code and a larger size', async () => {
-    const dist = path.join(repoRoot(), 'packages/react/dist').replaceAll('\\', '/')
+    const dist = path.join(repoRoot(), 'packages/xui/dist').replaceAll('\\', '/')
     const button = await bundle(entryFor(`${dist}/button/index.js`))
     const calendar = await bundle(`import { Calendar } from '${dist}/calendar/index.js'\nconsole.log(Calendar.Root.name)\n`)
-    expect(calendar.output).toContain('xui-calendar')
+    expect(calendar.output).toContain('x-calendar')
     expect(calendar.raw).toBeGreaterThan(button.raw + 10000)
   })
 
   it('keeps Calendar and DatePicker subpath gzip increments within the D2 budgets', async () => {
-    const dist = path.join(repoRoot(), 'packages/react/dist').replaceAll('\\', '/')
+    const dist = path.join(repoRoot(), 'packages/xui/dist').replaceAll('\\', '/')
     const button = await bundle(entryFor(`${dist}/button/index.js`))
     const calendar = await bundle(
       `import { Calendar } from '${dist}/calendar/index.js'\nconsole.log(Calendar.Root.name)\n`,
@@ -87,13 +87,13 @@ describe('root import isolation before date components', () => {
   })
 
   it('keeps the public root barrel free of direct date-engine specifiers', () => {
-    const source = readFileSync(path.join(repoRoot(), 'packages/react/src/index.ts'), 'utf8')
+    const source = readFileSync(path.join(repoRoot(), 'packages/xui/src/index.ts'), 'utf8')
     for (const engine of dateEngines) expect(source).not.toContain(engine)
   })
 
   it('keeps JavaScript tree-shakeable while CSS side effects remain', () => {
     const pkg = JSON.parse(
-      readFileSync(path.join(repoRoot(), 'packages/react/package.json'), 'utf8'),
+      readFileSync(path.join(repoRoot(), 'packages/xui/package.json'), 'utf8'),
     ) as { sideEffects?: string[] }
     expect(pkg.sideEffects).toEqual(['**/*.css'])
   })

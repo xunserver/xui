@@ -2,8 +2,8 @@
 name: Separator
 slug: separator
 category: display
-package: "@xui/react"
-importPath: "@xui/react/separator"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/separator"
 stability: stable
 since: 1.0.0-rc.0
 summary: Horizontal or vertical rule with optional decorative semantics.
@@ -26,9 +26,9 @@ a11y:
     - Decorative rules should set decorative to avoid meaningless semantics.
 theming:
   classes:
-    - .xui-separator
-    - .xui-separator-horizontal
-    - .xui-separator-vertical
+    - .x-separator
+    - .x-separator-horizontal
+    - .x-separator-vertical
   dataAttributes:
     - data-orientation
   cssVariables:
@@ -60,12 +60,12 @@ Separator divides content. Non-decorative separators expose a separator role.
 ## Usage
 
 ```tsx
-import { Separator } from '@xui/react'
+import { Separator } from '@xunserver/xui'
 
 <Separator />
 ```
 
-Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/separator`. Only components that own browser state need a client boundary.
+Server-safe: import the namespace from `@xunserver/xui` or the part from `@xunserver/xui/separator`. Only components that own browser state need a client boundary.
 
 ## Props
 

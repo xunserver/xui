@@ -3,8 +3,8 @@ name: Popover
 nameZh: 气泡卡片
 slug: popover
 category: overlay
-package: "@xui/react"
-importPath: "@xui/react/popover"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/popover"
 stability: stable
 since: 1.0.0-rc.0
 summary: 锚定在触发器上的非模态浮层。
@@ -46,9 +46,9 @@ a11y:
     - 非模态浮层仍必须支持键盘操作；触发器应暴露展开状态。
 theming:
   classes:
-    - .xui-popover-close
-    - .xui-popover-content
-    - .xui-popover-trigger
+    - .x-popover-close
+    - .x-popover-content
+    - .x-popover-trigger
   dataAttributes: []
   cssVariables:
     - --popover-bg
@@ -93,7 +93,7 @@ Popover 把可交互的浮层锚定到触发器上。纯文字提示用 Tooltip�
 点击触发器打开气泡卡片；内容可以包含按钮、输入等交互元素。
 
 ```tsx
-import { Popover } from '@xui/react'
+import { Popover } from '@xunserver/xui'
 
 <Popover.Root>
   <Popover.Trigger>Details</Popover.Trigger>
@@ -101,7 +101,7 @@ import { Popover } from '@xui/react'
 </Popover.Root>
 ```
 
-Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/popover` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+Server-safe: 可以从 `@xunserver/xui` 导入命名空间，或从 `@xunserver/xui/popover` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
 ## Props
 

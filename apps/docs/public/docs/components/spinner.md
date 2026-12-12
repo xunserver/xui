@@ -3,8 +3,8 @@ name: Spinner
 nameZh: 加载指示器
 slug: spinner
 category: feedback
-package: "@xui/react"
-importPath: "@xui/react/spinner"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/spinner"
 stability: stable
 since: 1.0.0-rc.0
 summary: 带可访问标签的紧凑加载指示器。
@@ -29,8 +29,8 @@ a11y:
     - Spinner 通过 label 播报状态；不要让它成为唯一且无文本的加载信号。
 theming:
   classes:
-    - .xui-spinner
-    - .xui-spinner-indicator
+    - .x-spinner
+    - .x-spinner-indicator
   dataAttributes:
     - data-size
   cssVariables:
@@ -65,12 +65,12 @@ Spinner 是紧凑的加载指示器，通过 `label` 播报正在加载什么。
 无法预知进度时使用；已知完成比例时用 Progress。
 
 ```tsx
-import { Spinner } from '@xui/react'
+import { Spinner } from '@xunserver/xui'
 
 <Spinner label="Loading positions" />
 ```
 
-服务端安全（Server-safe）： 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/spinner` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+服务端安全（Server-safe）： 可以从 `@xunserver/xui` 导入命名空间，或从 `@xunserver/xui/spinner` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
 ## 属性
 ### `Spinner`
@@ -100,8 +100,8 @@ import { Spinner } from '@xui/react'
 
 **类名**
 
-- `.xui-spinner`
-- `.xui-spinner-indicator`
+- `.x-spinner`
+- `.x-spinner-indicator`
 
 **数据属性**
 
@@ -120,7 +120,7 @@ import { Spinner } from '@xui/react'
 已发布源码：[`docs/examples/spinner/basic.tsx`](../examples/spinner/basic.tsx)。
 
 ```tsx
-import { Spinner } from '@xui/react'
+import { Spinner } from '@xunserver/xui'
 
 export default function SpinnerBasic() {
   return (
@@ -138,7 +138,7 @@ export default function SpinnerBasic() {
 已发布源码：[`docs/examples/spinner/sizes.tsx`](../examples/spinner/sizes.tsx)。
 
 ```tsx
-import { Spinner } from '@xui/react'
+import { Spinner } from '@xunserver/xui'
 
 export default function SpinnerSizes() {
   return (
@@ -149,7 +149,7 @@ export default function SpinnerSizes() {
       <Spinner size="sm" label="Loading compact view" />
       <Spinner label="Loading positions" />
       <Spinner size="lg" label="Loading blotter" />
-      <span style={{ fontSize: 'var(--xui-font-size-sm)', color: 'var(--xui-muted-foreground)' }}>
+      <span style={{ fontSize: 'var(--x-font-size-sm)', color: 'var(--x-muted-foreground)' }}>
         Syncing positions…
       </span>
     </div>

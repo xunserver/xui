@@ -1,0 +1,110 @@
+/*
+ * XUI reference and shared tokens.
+ *
+ * Reference tokens (--x-gray-*, --x-blue-*, --x-space-*, ...) are
+ * internal implementation inputs. Applications consume the semantic tokens
+ * defined by trading-dark.css, trading-light.css, or their own theme.
+ *
+ * Tailwind's `theme` and `base` layers are pre-registered ahead of the XUI
+ * layers so preflight sorts before XUI component rules, while Tailwind's
+ * `utilities` layer still sorts after them and overrides XUI defaults.
+ */
+@layer theme, base, x.tokens, x.base, x.components;
+
+@layer x.tokens {
+  :root {
+    /* Reference palette */
+    --x-gray-0: #ffffff;
+    --x-gray-50: #f7f9fb;
+    --x-gray-100: #eef2f6;
+    --x-gray-200: #d5dde5;
+    --x-gray-300: #b9c4cf;
+    --x-gray-400: #9aa7b4;
+    --x-gray-500: #7b8a99;
+    --x-gray-600: #657482;
+    --x-gray-650: #5b6775;
+    --x-gray-700: #556a7f;
+    --x-gray-750: #3d4f61;
+    --x-gray-800: #263341;
+    --x-gray-850: #18212b;
+    --x-gray-875: #111820;
+    --x-gray-900: #0b0f14;
+    --x-gray-950: #070a0e;
+
+    --x-blue-400: #60a5fa;
+    --x-blue-600: #2563eb;
+    --x-blue-700: #1d4ed8;
+
+    --x-red-400: #f87171;
+    --x-red-700: #b91c1c;
+
+    --x-green-400: #4ade80;
+    --x-green-700: #15803d;
+
+    --x-amber-400: #fbbf24;
+    --x-amber-700: #a16207;
+
+    /* Reference spacing */
+    --x-space-0: 0;
+    --x-space-1: 0.25rem;
+    --x-space-2: 0.5rem;
+    --x-space-3: 0.75rem;
+    --x-space-4: 1rem;
+    --x-space-6: 1.5rem;
+    --x-space-8: 2rem;
+
+    /* Reference radii */
+    --x-radius-xs: 0.25rem;
+    --x-radius-sm: 0.375rem;
+    --x-radius-md: 0.5rem;
+    --x-radius-lg: 0.75rem;
+
+    /* Reference type scale */
+    --x-font-size-xs: 0.6875rem;
+    --x-font-size-sm: 0.75rem;
+    --x-font-size-md: 0.8125rem;
+    --x-font-size-lg: 0.9375rem;
+    --x-font-size-xl: 1.125rem;
+    --x-line-height-tight: 1.2;
+    --x-line-height-normal: 1.45;
+
+    /* Typography contract */
+    --x-font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --x-font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    --x-font-variant-numeric: tabular-nums;
+
+    /* Motion contract */
+    --x-duration-fast: 120ms;
+    --x-duration-normal: 180ms;
+    --x-duration-slow: 240ms;
+    --x-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+    --x-ease-decelerate: cubic-bezier(0, 0, 0.2, 1);
+    --x-ease-accelerate: cubic-bezier(0.4, 0, 1, 1);
+  }
+
+  /*
+   * Density controls physical control height. Size (xs / sm / md / lg) is a
+   * component concept; density decides how large that size is on screen.
+   */
+  :where(:root:not([data-x-density])),
+  [data-x-density='compact'] {
+    --x-control-height-xs: 1.25rem;
+    --x-control-height-sm: 1.5rem;
+    --x-control-height-md: 1.75rem;
+    --x-control-height-lg: 2rem;
+  }
+
+  [data-x-density='default'] {
+    --x-control-height-xs: 1.5rem;
+    --x-control-height-sm: 1.75rem;
+    --x-control-height-md: 2rem;
+    --x-control-height-lg: 2.25rem;
+  }
+
+  [data-x-density='comfortable'] {
+    --x-control-height-xs: 1.75rem;
+    --x-control-height-sm: 2rem;
+    --x-control-height-md: 2.25rem;
+    --x-control-height-lg: 2.5rem;
+  }
+}

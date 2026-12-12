@@ -3,8 +3,8 @@ import {
   DataGrid,
   type DataGridColumn,
   type DataGridRealtimeStore,
-} from '@xui/data-grid'
-import { Drawer, Tabs } from '@xui/react'
+} from '@xunserver/xui/data-grid'
+import { Drawer, Tabs } from '@xunserver/xui'
 import { marketData } from '../store/market-data-store.js'
 import { useOrders, usePositions } from '../store/use-market-data.js'
 import type { Order } from '../store/types.js'

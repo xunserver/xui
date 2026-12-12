@@ -1,4 +1,4 @@
-import { Button, LocaleProvider, useLocale } from '@xui/react'
+import { Button, LocaleProvider, useLocale } from '@xunserver/xui'
 
 function LocaleReadout() {
   return <span data-testid="locale-example-value">{useLocale()}</span>

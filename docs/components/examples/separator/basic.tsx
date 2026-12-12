@@ -1,4 +1,4 @@
-import { Separator } from '@xui/react'
+import { Separator } from '@xunserver/xui'
 
 export default function SeparatorBasic() {
   return (

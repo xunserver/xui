@@ -60,7 +60,7 @@ function collectPublicInterfaces(files: string[]): Map<string, PublicInterface> 
 }
 
 const publicFiles = declarationClosure(
-  path.join(repoRoot(), 'packages/react/dist/index.d.ts'),
+  path.join(repoRoot(), 'packages/xui/dist/index.d.ts'),
 )
 const interfaces = collectPublicInterfaces(publicFiles)
 

@@ -2,36 +2,36 @@
 
 > XUI 是面向高密度桌面界面的 React 组件库。本文件由构建产物与组件片段生成，供 AI 代理直接阅读。
 
-由 `scripts/docs/build.mjs` 生成。源码哈希：`sha256:14c419de7814ad7b2597a1afa63ad6697d9544d71c3391908d4fedfba37fc595`。
+由 `scripts/docs/build.mjs` 生成。源码哈希：`sha256:7d983514941ee16aff592875469808b51f8e4815d57771e203b549013c9b757d`。
 
-发布阶段：`pre-1.0`。仓库中的 Core 版本为 `1.0.0-rc.0`，DataGrid 版本为 `0.1.0`；API 仍处于 1.0 之前，请固定版本后再使用。片段中的 `since` 描述目标 1.0 版本线，不代表已经发布稳定版。
+发布阶段：`pre-1.0`。仓库中的单包版本为 `1.0.0-rc.0`；DataGrid 是该包内的 beta 子路径。API 仍处于 1.0 之前，请固定版本后再使用。片段中的 `since` 描述目标 1.0 版本线，不代表已经发布稳定版。
 
-Core 包：`@xui/react` 1.0.0-rc.0。DataGrid：`@xui/data-grid` 0.1.0（beta）。
+包：`@xunserver/xui` 1.0.0-rc.0。DataGrid：`@xunserver/xui/data-grid`（beta，子路径）。
 
 ## 安装
 
 ```bash
-pnpm add @xui/react @xui/theme
+pnpm add @xunserver/xui
 ```
 
-需要虚拟化网格时单独安装 `@xui/data-grid`；它是独立的 0.x 包。
+DataGrid 随同一包提供，通过 `@xunserver/xui/data-grid` 子路径使用，仍标记为 beta。
 
 ## CSS 引入顺序
 
 先引入主题，再引入 Core 样式，然后引入 DataGrid 样式，最后是可选的 Tailwind 桥接层：
 
 ```css
-@import "@xui/theme/trading-dark.css";
-@import "@xui/react/styles.css";
-@import "@xui/data-grid/styles.css";
-@import "@xui/tailwind";
+@import "@xunserver/xui/theme/trading-dark.css";
+@import "@xunserver/xui/styles.css";
+@import "@xunserver/xui/data-grid/styles.css";
+@import "@xunserver/xui/tailwind";
 ```
 
 Tailwind 是可选项，Core 运行时不依赖 Tailwind。
 
 ## 主题与密度
 
-把 `data-xui-theme` 设为 `trading-dark`、`trading-light` 或应用自定义主题。把 `data-xui-density` 设为 `compact`、`default` 或 `comfortable`。两个属性都会继承，因此可以只作用于某个子树。
+把 `data-x-theme` 设为 `trading-dark`、`trading-light` 或应用自定义主题。把 `data-x-density` 设为 `compact`、`default` 或 `comfortable`。两个属性都会继承，因此可以只作用于某个子树。
 
 ## 组合方式（仅 render）
 
@@ -46,13 +46,13 @@ Tailwind 是可选项，Core 运行时不依赖 Tailwind。
 复合组件族是服务端安全的命名空间。可以从包根导入整个命名空间，也可以从子路径导入具名部件：
 
 ```tsx
-import { Dialog } from '@xui/react'
-import { Dialog as DialogPart } from '@xui/react/dialog'
+import { Dialog } from '@xunserver/xui'
+import { Dialog as DialogPart } from '@xunserver/xui/dialog'
 ```
 
 不要为了修复打包问题而随意添加 client 指令。只有自身持有浏览器状态的组件才是客户端组件。
 
-## DataGrid（独立的 0.x 包）
+## DataGrid（同一包内的 beta 子路径）
 
 DataGrid 不是增强版 Table。它拥有自己的滚动视口，必须通过 `getRowId` 提供稳定行标识，使用固定行高，并且仍是 beta。Table 是不做虚拟化的语义化 HTML 表格。
 
@@ -60,55 +60,55 @@ DataGrid 不是增强版 Table。它拥有自己的滚动视口，必须通过 `
 
 | 名称 | 导入 | 简介 | 文档 |
 | --- | --- | --- | --- |
-| 按钮 (Button) | `@xui/react/button` | 主要操作控件，提供五种变体和四种尺寸。 | /components/button/ |
-| 按钮组 (ButtonGroup) | `@xui/react/button-group` | 把相关按钮组合成水平或垂直的一组控件。 | /components/button-group/ |
-| 图标按钮 (IconButton) | `@xui/react/icon-button` | 方形操作控件，必须提供可访问名称。 | /components/icon-button/ |
-| 切换按钮 (Toggle) | `@xui/react/toggle` | 带按下状态的双态操作按钮。 | /components/toggle/ |
-| 切换按钮组 (ToggleGroup) | `@xui/react/toggle-group` | 把切换按钮组合成单选或多选。 | /components/toggle-group/ |
-| 日历 (Calendar) | `@xui/react/calendar` | 可访问的单日期日历网格，使用 YYYY-MM-DD 民用日期值。 | /components/calendar/ |
-| 复选框 (Checkbox) | `@xui/react/checkbox` | 支持布尔值和不确定状态的三态复选框。 | /components/checkbox/ |
-| 组合框 (Combobox) | `@xui/react/combobox` | 可过滤的单选输入框，查询状态与选中值分离。 | /components/combobox/ |
-| 日期选择器 (DatePicker) | `@xui/react/date-picker` | 由分段日期输入框与日历浮层组成的民用日期控件。 | /components/date-picker/ |
-| 表单域 (Field) | `@xui/react/field` | 组合标签、控件、描述和错误信息，并共享 id 与 ARIA 属性。 | /components/field/ |
-| 输入框 (Input) | `@xui/react/input` | 采用 XUI 控件外观的原生文本输入框。 | /components/input/ |
-| 输入框组 (InputGroup) | `@xui/react/input-group` | 在输入框周围添加前缀、后缀、附加项和操作。 | /components/input-group/ |
-| 原生选择器 (NativeSelect) | `@xui/react/native-select` | 采用 XUI 控件外观的原生 select 元素。 | /components/native-select/ |
-| 数字输入框 (NumberField) | `@xui/react/number-field` | 具有原生数字语义的数字输入框。 | /components/number-field/ |
-| 单选组 (RadioGroup) | `@xui/react/radio-group` | 带漫游焦点的单选组，由 Radio 项组成。 | /components/radio-group/ |
-| 选择器 (Select) | `@xui/react/select` | 自定义单选列表箱，使用受控值。 | /components/select/ |
-| 开关 (Switch) | `@xui/react/switch` | 具有开关语义的持久化开关控件。 | /components/switch/ |
-| 多行文本框 (Textarea) | `@xui/react/textarea` | 采用 XUI 控件外观的原生多行文本输入控件。 | /components/textarea/ |
-| 警告对话框 (AlertDialog) | `@xui/react/alert-dialog` | 用于破坏性或不可逆操作的模态确认对话框。 | /components/alert-dialog/ |
-| 上下文菜单 (ContextMenu) | `@xui/react/context-menu` | 由右键或上下文菜单键在指针位置打开的菜单。 | /components/context-menu/ |
-| 对话框 (Dialog) | `@xui/react/dialog` | 带焦点陷阱和必需标题语义的模态对话框。 | /components/dialog/ |
-| 抽屉 (Drawer) | `@xui/react/drawer` | 从任意边缘滑入的贴边模态面板。 | /components/drawer/ |
-| 下拉菜单 (DropdownMenu) | `@xui/react/dropdown-menu` | 由按钮触发的菜单，支持复选、单选和嵌套子菜单。 | /components/dropdown-menu/ |
-| 气泡卡片 (Popover) | `@xui/react/popover` | 锚定在触发器上的非模态浮层。 | /components/popover/ |
-| 文字提示 (Tooltip) | `@xui/react/tooltip` | 在悬停或聚焦时显示的非交互式浮动提示。 | /components/tooltip/ |
-| 手风琴 (Accordion) | `@xui/react/accordion` | 可单项或多项展开的折叠列表，用于收纳同级内容。 | /components/accordion/ |
-| 面包屑 (Breadcrumb) | `@xui/react/breadcrumb` | 以当前页面结尾的语义化链接路径。 | /components/breadcrumb/ |
-| 折叠面板 (Collapsible) | `@xui/react/collapsible` | 带有明确触发器和内容的单项折叠区域。 | /components/collapsible/ |
-| 分页 (Pagination) | `@xui/react/pagination` | 带省略号、上一页和下一页控件的分页导航。 | /components/pagination/ |
-| 标签页 (Tabs) | `@xui/react/tabs` | 使用字符串标识和手动或自动激活的标签列表与面板。 | /components/tabs/ |
-| 警告提示 (Alert) | `@xui/react/alert` | 内联状态提示，支持五种语气和可选操作。 | /components/alert/ |
-| 空状态 (EmptyState) | `@xui/react/empty-state` | 由标题、描述和操作组成的空结果状态。 | /components/empty-state/ |
-| 进度条 (Progress) | `@xui/react/progress` | 确定或不确定的进度指示器。 | /components/progress/ |
-| 骨架屏 (Skeleton) | `@xui/react/skeleton` | 内容加载期间的占位形状。 | /components/skeleton/ |
-| 加载指示器 (Spinner) | `@xui/react/spinner` | 带可访问标签的紧凑加载指示器。 | /components/spinner/ |
-| 轻提示 (Toast) | `@xui/react/toast` | 由 Toast.Provider 管理的瞬时通知队列。 | /components/toast/ |
-| 头像 (Avatar) | `@xui/react/avatar` | 用户头像，支持首字母回退、三种尺寸和两种形状。 | /components/avatar/ |
-| 徽标 (Badge) | `@xui/react/badge` | 紧凑的状态标签，支持五种语气。 | /components/badge/ |
-| 卡片 (Card) | `@xui/react/card` | 由页眉、标题、描述、内容和页脚组成的表面容器。 | /components/card/ |
-| 描述列表 (DescriptionList) | `@xui/react/description-list` | 语义化的术语与描述配对列表。 | /components/description-list/ |
-| 键盘按键 (Kbd) | `@xui/react/kbd` | 使用等宽字体呈现的键盘按键标签。 | /components/kbd/ |
-| 分割线 (Separator) | `@xui/react/separator` | 水平或垂直分隔线，可选择装饰性语义。 | /components/separator/ |
-| 面板 (Panel) | `@xui/react/panel` | 带可选页眉和可滚动主体的高密度表面容器。 | /components/panel/ |
-| 可调整布局 (Resizable) | `@xui/react/resizable` | 使用明确百分比或像素面板尺寸的分栏布局。 | /components/resizable/ |
-| 工具栏 (Toolbar) | `@xui/react/toolbar` | 用于桌面操作组的漫游焦点工具栏。 | /components/toolbar/ |
-| 表格 (Table) | `@xui/react/table` | 带标题、分区和行表头的语义化 HTML 表格。 | /components/table/ |
-| 语言环境 (Locale) | `@xui/react/locale` | 向 XUI 组件提供 BCP 47 语言标签，不改变文档方向。 | /components/locale/ |
-| 视觉隐藏 (VisuallyHidden) | `@xui/react/visually-hidden` | 在视觉上隐藏内容，同时保持辅助技术可访问。 | /components/visually-hidden/ |
-| 数据网格 (DataGrid) | `@xui/data-grid` | 带稳定行标识、受控状态和应用自管实时数据的虚拟化数据网格。 | /components/data-grid/ |
+| 按钮 (Button) | `@xunserver/xui/button` | 主要操作控件，提供五种变体和四种尺寸。 | /components/button/ |
+| 按钮组 (ButtonGroup) | `@xunserver/xui/button-group` | 把相关按钮组合成水平或垂直的一组控件。 | /components/button-group/ |
+| 图标按钮 (IconButton) | `@xunserver/xui/icon-button` | 方形操作控件，必须提供可访问名称。 | /components/icon-button/ |
+| 切换按钮 (Toggle) | `@xunserver/xui/toggle` | 带按下状态的双态操作按钮。 | /components/toggle/ |
+| 切换按钮组 (ToggleGroup) | `@xunserver/xui/toggle-group` | 把切换按钮组合成单选或多选。 | /components/toggle-group/ |
+| 日历 (Calendar) | `@xunserver/xui/calendar` | 可访问的单日期日历网格，使用 YYYY-MM-DD 民用日期值。 | /components/calendar/ |
+| 复选框 (Checkbox) | `@xunserver/xui/checkbox` | 支持布尔值和不确定状态的三态复选框。 | /components/checkbox/ |
+| 组合框 (Combobox) | `@xunserver/xui/combobox` | 可过滤的单选输入框，查询状态与选中值分离。 | /components/combobox/ |
+| 日期选择器 (DatePicker) | `@xunserver/xui/date-picker` | 由分段日期输入框与日历浮层组成的民用日期控件。 | /components/date-picker/ |
+| 表单域 (Field) | `@xunserver/xui/field` | 组合标签、控件、描述和错误信息，并共享 id 与 ARIA 属性。 | /components/field/ |
+| 输入框 (Input) | `@xunserver/xui/input` | 采用 XUI 控件外观的原生文本输入框。 | /components/input/ |
+| 输入框组 (InputGroup) | `@xunserver/xui/input-group` | 在输入框周围添加前缀、后缀、附加项和操作。 | /components/input-group/ |
+| 原生选择器 (NativeSelect) | `@xunserver/xui/native-select` | 采用 XUI 控件外观的原生 select 元素。 | /components/native-select/ |
+| 数字输入框 (NumberField) | `@xunserver/xui/number-field` | 具有原生数字语义的数字输入框。 | /components/number-field/ |
+| 单选组 (RadioGroup) | `@xunserver/xui/radio-group` | 带漫游焦点的单选组，由 Radio 项组成。 | /components/radio-group/ |
+| 选择器 (Select) | `@xunserver/xui/select` | 自定义单选列表箱，使用受控值。 | /components/select/ |
+| 开关 (Switch) | `@xunserver/xui/switch` | 具有开关语义的持久化开关控件。 | /components/switch/ |
+| 多行文本框 (Textarea) | `@xunserver/xui/textarea` | 采用 XUI 控件外观的原生多行文本输入控件。 | /components/textarea/ |
+| 警告对话框 (AlertDialog) | `@xunserver/xui/alert-dialog` | 用于破坏性或不可逆操作的模态确认对话框。 | /components/alert-dialog/ |
+| 上下文菜单 (ContextMenu) | `@xunserver/xui/context-menu` | 由右键或上下文菜单键在指针位置打开的菜单。 | /components/context-menu/ |
+| 对话框 (Dialog) | `@xunserver/xui/dialog` | 带焦点陷阱和必需标题语义的模态对话框。 | /components/dialog/ |
+| 抽屉 (Drawer) | `@xunserver/xui/drawer` | 从任意边缘滑入的贴边模态面板。 | /components/drawer/ |
+| 下拉菜单 (DropdownMenu) | `@xunserver/xui/dropdown-menu` | 由按钮触发的菜单，支持复选、单选和嵌套子菜单。 | /components/dropdown-menu/ |
+| 气泡卡片 (Popover) | `@xunserver/xui/popover` | 锚定在触发器上的非模态浮层。 | /components/popover/ |
+| 文字提示 (Tooltip) | `@xunserver/xui/tooltip` | 在悬停或聚焦时显示的非交互式浮动提示。 | /components/tooltip/ |
+| 手风琴 (Accordion) | `@xunserver/xui/accordion` | 可单项或多项展开的折叠列表，用于收纳同级内容。 | /components/accordion/ |
+| 面包屑 (Breadcrumb) | `@xunserver/xui/breadcrumb` | 以当前页面结尾的语义化链接路径。 | /components/breadcrumb/ |
+| 折叠面板 (Collapsible) | `@xunserver/xui/collapsible` | 带有明确触发器和内容的单项折叠区域。 | /components/collapsible/ |
+| 分页 (Pagination) | `@xunserver/xui/pagination` | 带省略号、上一页和下一页控件的分页导航。 | /components/pagination/ |
+| 标签页 (Tabs) | `@xunserver/xui/tabs` | 使用字符串标识和手动或自动激活的标签列表与面板。 | /components/tabs/ |
+| 警告提示 (Alert) | `@xunserver/xui/alert` | 内联状态提示，支持五种语气和可选操作。 | /components/alert/ |
+| 空状态 (EmptyState) | `@xunserver/xui/empty-state` | 由标题、描述和操作组成的空结果状态。 | /components/empty-state/ |
+| 进度条 (Progress) | `@xunserver/xui/progress` | 确定或不确定的进度指示器。 | /components/progress/ |
+| 骨架屏 (Skeleton) | `@xunserver/xui/skeleton` | 内容加载期间的占位形状。 | /components/skeleton/ |
+| 加载指示器 (Spinner) | `@xunserver/xui/spinner` | 带可访问标签的紧凑加载指示器。 | /components/spinner/ |
+| 轻提示 (Toast) | `@xunserver/xui/toast` | 由 Toast.Provider 管理的瞬时通知队列。 | /components/toast/ |
+| 头像 (Avatar) | `@xunserver/xui/avatar` | 用户头像，支持首字母回退、三种尺寸和两种形状。 | /components/avatar/ |
+| 徽标 (Badge) | `@xunserver/xui/badge` | 紧凑的状态标签，支持五种语气。 | /components/badge/ |
+| 卡片 (Card) | `@xunserver/xui/card` | 由页眉、标题、描述、内容和页脚组成的表面容器。 | /components/card/ |
+| 描述列表 (DescriptionList) | `@xunserver/xui/description-list` | 语义化的术语与描述配对列表。 | /components/description-list/ |
+| 键盘按键 (Kbd) | `@xunserver/xui/kbd` | 使用等宽字体呈现的键盘按键标签。 | /components/kbd/ |
+| 分割线 (Separator) | `@xunserver/xui/separator` | 水平或垂直分隔线，可选择装饰性语义。 | /components/separator/ |
+| 面板 (Panel) | `@xunserver/xui/panel` | 带可选页眉和可滚动主体的高密度表面容器。 | /components/panel/ |
+| 可调整布局 (Resizable) | `@xunserver/xui/resizable` | 使用明确百分比或像素面板尺寸的分栏布局。 | /components/resizable/ |
+| 工具栏 (Toolbar) | `@xunserver/xui/toolbar` | 用于桌面操作组的漫游焦点工具栏。 | /components/toolbar/ |
+| 表格 (Table) | `@xunserver/xui/table` | 带标题、分区和行表头的语义化 HTML 表格。 | /components/table/ |
+| 语言环境 (Locale) | `@xunserver/xui/locale` | 向 XUI 组件提供 BCP 47 语言标签，不改变文档方向。 | /components/locale/ |
+| 视觉隐藏 (VisuallyHidden) | `@xunserver/xui/visually-hidden` | 在视觉上隐藏内容，同时保持辅助技术可访问。 | /components/visually-hidden/ |
+| 数据网格 (DataGrid) | `@xunserver/xui/data-grid` | 带稳定行标识、受控状态和应用自管实时数据的虚拟化数据网格。 | /components/data-grid/ |
 
 ## 快速开始示例
 
@@ -117,7 +117,7 @@ DataGrid 不是增强版 Table。它拥有自己的滚动视口，必须通过 `
 ### 基础用法
 
 ```tsx
-import { Button } from '@xui/react'
+import { Button } from '@xunserver/xui'
 
 export default function ButtonBasic() {
   return (
@@ -133,7 +133,7 @@ export default function ButtonBasic() {
 ### 基础用法
 
 ```tsx
-import { Button, ButtonGroup } from '@xui/react'
+import { Button, ButtonGroup } from '@xunserver/xui'
 
 export default function ButtonGroupBasic() {
   return (
@@ -153,7 +153,7 @@ export default function ButtonGroupBasic() {
 ### 基础用法
 
 ```tsx
-import { IconButton } from '@xui/react'
+import { IconButton } from '@xunserver/xui'
 
 export default function IconButtonBasic() {
   return (
@@ -169,7 +169,7 @@ export default function IconButtonBasic() {
 ### 基础用法
 
 ```tsx
-import { Toggle } from '@xui/react'
+import { Toggle } from '@xunserver/xui'
 
 export default function ToggleBasic() {
   return (
@@ -185,7 +185,7 @@ export default function ToggleBasic() {
 ### 基础用法
 
 ```tsx
-import { ToggleGroup } from '@xui/react'
+import { ToggleGroup } from '@xunserver/xui'
 
 export default function ToggleGroupBasic() {
   return (
@@ -205,7 +205,7 @@ export default function ToggleGroupBasic() {
 ### 基础用法
 
 ```tsx
-import { Calendar } from '@xui/react'
+import { Calendar } from '@xunserver/xui'
 
 export default function CalendarBasic() {
   return (
@@ -224,7 +224,7 @@ export default function CalendarBasic() {
 ### 基础用法
 
 ```tsx
-import { Checkbox } from '@xui/react'
+import { Checkbox } from '@xunserver/xui'
 
 export default function CheckboxBasic() {
   return (
@@ -240,7 +240,7 @@ export default function CheckboxBasic() {
 ### 基础用法
 
 ```tsx
-import { Combobox } from '@xui/react'
+import { Combobox } from '@xunserver/xui'
 
 export default function ComboboxBasic() {
   return (
@@ -264,10 +264,10 @@ export default function ComboboxBasic() {
 
 ```tsx
 import { useState } from 'react'
-import { DatePicker, Field, type XuiDate } from '@xui/react'
+import { DatePicker, Field, type XDate } from '@xunserver/xui'
 
 export default function DatePickerBasic() {
-  const [value, setValue] = useState<XuiDate | null>('2026-03-05')
+  const [value, setValue] = useState<XDate | null>('2026-03-05')
   return (
     <div data-testid="example-date-picker-basic">
       <Field.Root>
@@ -291,7 +291,7 @@ export default function DatePickerBasic() {
 ### 基础用法
 
 ```tsx
-import { Field, Input } from '@xui/react'
+import { Field, Input } from '@xunserver/xui'
 
 export default function FieldBasic() {
   return (
@@ -312,7 +312,7 @@ export default function FieldBasic() {
 ### 基础用法
 
 ```tsx
-import { Input } from '@xui/react'
+import { Input } from '@xunserver/xui'
 
 export default function InputBasic() {
   return (
@@ -328,7 +328,7 @@ export default function InputBasic() {
 ### 基础用法
 
 ```tsx
-import { Input, InputGroup } from '@xui/react'
+import { Input, InputGroup } from '@xunserver/xui'
 
 export default function InputGroupBasic() {
   return (
@@ -348,7 +348,7 @@ export default function InputGroupBasic() {
 ### 基础用法
 
 ```tsx
-import { NativeSelect } from '@xui/react'
+import { NativeSelect } from '@xunserver/xui'
 
 export default function NativeSelectBasic() {
   return (
@@ -367,7 +367,7 @@ export default function NativeSelectBasic() {
 ### 基础用法
 
 ```tsx
-import { NumberField } from '@xui/react'
+import { NumberField } from '@xunserver/xui'
 
 export default function NumberFieldBasic() {
   return (
@@ -383,7 +383,7 @@ export default function NumberFieldBasic() {
 ### 基础用法
 
 ```tsx
-import { Radio, RadioGroup } from '@xui/react'
+import { Radio, RadioGroup } from '@xunserver/xui'
 
 export default function RadioGroupBasic() {
   return (
@@ -402,7 +402,7 @@ export default function RadioGroupBasic() {
 ### 基础用法
 
 ```tsx
-import { Select } from '@xui/react'
+import { Select } from '@xunserver/xui'
 
 export default function SelectBasic() {
   return (
@@ -427,7 +427,7 @@ export default function SelectBasic() {
 ### 基础用法
 
 ```tsx
-import { Switch } from '@xui/react'
+import { Switch } from '@xunserver/xui'
 
 export default function SwitchBasic() {
   return (
@@ -443,7 +443,7 @@ export default function SwitchBasic() {
 ### 基础用法
 
 ```tsx
-import { Textarea } from '@xui/react'
+import { Textarea } from '@xunserver/xui'
 
 export default function TextareaBasic() {
   return (
@@ -459,7 +459,7 @@ export default function TextareaBasic() {
 ### 基础用法
 
 ```tsx
-import { AlertDialog } from '@xui/react'
+import { AlertDialog } from '@xunserver/xui'
 
 export default function AlertDialogBasic() {
   return (
@@ -488,7 +488,7 @@ export default function AlertDialogBasic() {
 ### 基础用法
 
 ```tsx
-import { ContextMenu } from '@xui/react'
+import { ContextMenu } from '@xunserver/xui'
 
 export default function ContextMenuBasic() {
   return (
@@ -517,7 +517,7 @@ export default function ContextMenuBasic() {
 ### 基础用法
 
 ```tsx
-import { Dialog } from '@xui/react'
+import { Dialog } from '@xunserver/xui'
 
 export default function DialogBasic() {
   return (
@@ -545,7 +545,7 @@ export default function DialogBasic() {
 ### 基础用法
 
 ```tsx
-import { Drawer } from '@xui/react'
+import { Drawer } from '@xunserver/xui'
 
 export default function DrawerBasic() {
   return (
@@ -573,7 +573,7 @@ export default function DrawerBasic() {
 ### 基础用法
 
 ```tsx
-import { DropdownMenu } from '@xui/react'
+import { DropdownMenu } from '@xunserver/xui'
 
 export default function DropdownMenuBasic() {
   return (
@@ -610,7 +610,7 @@ export default function DropdownMenuBasic() {
 ### 基础用法
 
 ```tsx
-import { Popover } from '@xui/react'
+import { Popover } from '@xunserver/xui'
 
 export default function PopoverBasic() {
   return (
@@ -632,7 +632,7 @@ export default function PopoverBasic() {
 ### 基础用法
 
 ```tsx
-import { Tooltip } from '@xui/react'
+import { Tooltip } from '@xunserver/xui'
 
 export default function TooltipBasic() {
   return (
@@ -651,7 +651,7 @@ export default function TooltipBasic() {
 ### 基础用法
 
 ```tsx
-import { Accordion } from '@xui/react'
+import { Accordion } from '@xunserver/xui'
 
 export default function AccordionBasic() {
   return (
@@ -683,7 +683,7 @@ export default function AccordionBasic() {
 ### 基础用法
 
 ```tsx
-import { Breadcrumb } from '@xui/react'
+import { Breadcrumb } from '@xunserver/xui'
 
 export default function BreadcrumbBasic() {
   return (
@@ -713,7 +713,7 @@ export default function BreadcrumbBasic() {
 ### 基础用法
 
 ```tsx
-import { Collapsible } from '@xui/react'
+import { Collapsible } from '@xunserver/xui'
 
 export default function CollapsibleBasic() {
   return (
@@ -736,7 +736,7 @@ export default function CollapsibleBasic() {
 
 ```tsx
 import { useState } from 'react'
-import { Pagination } from '@xui/react'
+import { Pagination } from '@xunserver/xui'
 
 export default function PaginationBasic() {
   const [page, setPage] = useState(3)
@@ -753,7 +753,7 @@ export default function PaginationBasic() {
 ### 基础用法
 
 ```tsx
-import { Tabs } from '@xui/react'
+import { Tabs } from '@xunserver/xui'
 
 export default function TabsBasic() {
   return (
@@ -776,7 +776,7 @@ export default function TabsBasic() {
 ### 基础用法
 
 ```tsx
-import { Alert, Button } from '@xui/react'
+import { Alert, Button } from '@xunserver/xui'
 
 export default function AlertBasic() {
   return (
@@ -798,7 +798,7 @@ export default function AlertBasic() {
 ### 基础用法
 
 ```tsx
-import { Button, EmptyState } from '@xui/react'
+import { Button, EmptyState } from '@xunserver/xui'
 
 export default function EmptyStateBasic() {
   return (
@@ -820,7 +820,7 @@ export default function EmptyStateBasic() {
 ### 基础用法
 
 ```tsx
-import { Progress } from '@xui/react'
+import { Progress } from '@xunserver/xui'
 
 export default function ProgressBasic() {
   return (
@@ -837,7 +837,7 @@ export default function ProgressBasic() {
 ### 基础用法
 
 ```tsx
-import { Skeleton } from '@xui/react'
+import { Skeleton } from '@xunserver/xui'
 
 export default function SkeletonBasic() {
   return (
@@ -855,7 +855,7 @@ export default function SkeletonBasic() {
 ### 基础用法
 
 ```tsx
-import { Spinner } from '@xui/react'
+import { Spinner } from '@xunserver/xui'
 
 export default function SpinnerBasic() {
   return (
@@ -871,7 +871,7 @@ export default function SpinnerBasic() {
 ### 基础用法
 
 ```tsx
-import { Button, useToast } from '@xui/react'
+import { Button, useToast } from '@xunserver/xui'
 
 function ToastTrigger() {
   const toast = useToast()
@@ -904,7 +904,7 @@ export default function ToastBasic() {
 ### 基础用法
 
 ```tsx
-import { Avatar } from '@xui/react'
+import { Avatar } from '@xunserver/xui'
 
 export default function AvatarBasic() {
   return (
@@ -921,7 +921,7 @@ export default function AvatarBasic() {
 ### 基础用法
 
 ```tsx
-import { Badge } from '@xui/react'
+import { Badge } from '@xunserver/xui'
 
 export default function BadgeBasic() {
   return (
@@ -939,7 +939,7 @@ export default function BadgeBasic() {
 ### 基础用法
 
 ```tsx
-import { Badge, Card } from '@xui/react'
+import { Badge, Card } from '@xunserver/xui'
 
 export default function CardBasic() {
   return (
@@ -964,7 +964,7 @@ export default function CardBasic() {
 ### 基础用法
 
 ```tsx
-import { DescriptionList } from '@xui/react'
+import { DescriptionList } from '@xunserver/xui'
 
 export default function DescriptionListBasic() {
   return (
@@ -985,7 +985,7 @@ export default function DescriptionListBasic() {
 ### 基础用法
 
 ```tsx
-import { Kbd } from '@xui/react'
+import { Kbd } from '@xunserver/xui'
 
 export default function KbdBasic() {
   return (
@@ -1001,7 +1001,7 @@ export default function KbdBasic() {
 ### 基础用法
 
 ```tsx
-import { Separator } from '@xui/react'
+import { Separator } from '@xunserver/xui'
 
 export default function SeparatorBasic() {
   return (
@@ -1020,7 +1020,7 @@ export default function SeparatorBasic() {
 ### 基础用法
 
 ```tsx
-import { Panel } from '@xui/react'
+import { Panel } from '@xunserver/xui'
 
 export default function PanelBasic() {
   return (
@@ -1039,7 +1039,7 @@ export default function PanelBasic() {
 ### 基础用法
 
 ```tsx
-import { Resizable } from '@xui/react'
+import { Resizable } from '@xunserver/xui'
 
 export default function ResizableBasic() {
   return (
@@ -1061,7 +1061,7 @@ export default function ResizableBasic() {
 ### 基础用法
 
 ```tsx
-import { Toolbar } from '@xui/react'
+import { Toolbar } from '@xunserver/xui'
 
 export default function ToolbarBasic() {
   return (
@@ -1082,7 +1082,7 @@ export default function ToolbarBasic() {
 ### 基础用法
 
 ```tsx
-import { Table } from '@xui/react'
+import { Table } from '@xunserver/xui'
 
 export default function TableBasic() {
   return (
@@ -1122,7 +1122,7 @@ export default function TableBasic() {
 ### 基础用法
 
 ```tsx
-import { Button, LocaleProvider, useLocale } from '@xui/react'
+import { Button, LocaleProvider, useLocale } from '@xunserver/xui'
 
 function LocaleReadout() {
   return <span data-testid="locale-example-value">{useLocale()}</span>
@@ -1146,12 +1146,12 @@ export default function LocaleBasic() {
 ### 基础用法
 
 ```tsx
-import { VisuallyHidden } from '@xui/react'
+import { VisuallyHidden } from '@xunserver/xui'
 
 export default function VisuallyHiddenBasic() {
   return (
     <div data-testid="example-visually-hidden-basic">
-      <button type="button" className="xui-icon-button">
+      <button type="button" className="x-icon-button">
         <span aria-hidden="true">⚙</span>
         <VisuallyHidden>Open settings</VisuallyHidden>
       </button>
@@ -1165,7 +1165,7 @@ export default function VisuallyHiddenBasic() {
 ### 基础用法
 
 ```tsx
-import { DataGrid, type DataGridColumn } from '@xui/data-grid'
+import { DataGrid, type DataGridColumn } from '@xunserver/xui/data-grid'
 
 interface Trade {
   id: string

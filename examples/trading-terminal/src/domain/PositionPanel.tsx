@@ -1,4 +1,4 @@
-import { DataGrid, type DataGridColumn, type DataGridRealtimeStore } from '@xui/data-grid'
+import { DataGrid, type DataGridColumn, type DataGridRealtimeStore } from '@xunserver/xui/data-grid'
 import { marketData } from '../store/market-data-store.js'
 import type { Position } from '../store/types.js'
 import { PnLCell } from './PnLCell.js'

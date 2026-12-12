@@ -2,8 +2,8 @@
 name: Tooltip
 slug: tooltip
 category: overlay
-package: "@xui/react"
-importPath: "@xui/react/tooltip"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/tooltip"
 stability: stable
 since: 1.0.0-rc.0
 summary: Non-interactive floating hint shown on hover or focus.
@@ -45,9 +45,9 @@ a11y:
     - The tooltip is associated through aria-describedby; its content is not interactive.
 theming:
   classes:
-    - .xui-tooltip-arrow
-    - .xui-tooltip-content
-    - .xui-tooltip-trigger
+    - .x-tooltip-arrow
+    - .x-tooltip-content
+    - .x-tooltip-trigger
   dataAttributes:
     - data-side
   cssVariables:
@@ -81,7 +81,7 @@ Tooltip supplies a short, non-interactive hint. Wrap the application once in Too
 ## Usage
 
 ```tsx
-import { Tooltip } from '@xui/react'
+import { Tooltip } from '@xunserver/xui'
 
 <Tooltip.Root>
   <Tooltip.Trigger>Hover for help</Tooltip.Trigger>
@@ -89,7 +89,7 @@ import { Tooltip } from '@xui/react'
 </Tooltip.Root>
 ```
 
-Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/tooltip`. Only components that own browser state need a client boundary.
+Server-safe: import the namespace from `@xunserver/xui` or the part from `@xunserver/xui/tooltip`. Only components that own browser state need a client boundary.
 
 ## Props
 
@@ -159,9 +159,9 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 
 **Classes**
 
-- `.xui-tooltip-arrow`
-- `.xui-tooltip-content`
-- `.xui-tooltip-trigger`
+- `.x-tooltip-arrow`
+- `.x-tooltip-content`
+- `.x-tooltip-trigger`
 
 **Data attributes**
 
@@ -182,7 +182,7 @@ Show a short hint when the trigger is hovered or focused.
 Published source: [`docs/examples/tooltip/basic.tsx`](../examples/tooltip/basic.tsx).
 
 ```tsx
-import { Tooltip } from '@xui/react'
+import { Tooltip } from '@xunserver/xui'
 
 export default function TooltipBasic() {
   return (
@@ -203,7 +203,7 @@ Use side to place the hint above, right, below, or left of the trigger.
 Published source: [`docs/examples/tooltip/sides.tsx`](../examples/tooltip/sides.tsx).
 
 ```tsx
-import { Tooltip } from '@xui/react'
+import { Tooltip } from '@xunserver/xui'
 
 const sides = [
   { side: 'top', label: 'Top' },
@@ -236,7 +236,7 @@ Use align and alignmentOffset to adjust where the hint points.
 Published source: [`docs/examples/tooltip/alignment.tsx`](../examples/tooltip/alignment.tsx).
 
 ```tsx
-import { Tooltip } from '@xui/react'
+import { Tooltip } from '@xunserver/xui'
 
 const placements = [
   { align: 'start', label: 'Start', alignmentOffset: 0 },
@@ -254,7 +254,7 @@ export default function TooltipAlignment() {
         flexWrap: 'wrap',
         justifyContent: 'space-between',
         gap: 8,
-        paddingInline: 'var(--xui-space-6)',
+        paddingInline: 'var(--x-space-6)',
       }}
     >
       {placements.map(({ align, label, alignmentOffset }) => (

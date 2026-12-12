@@ -14,8 +14,8 @@ import {
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
-} from '../../packages/react/src/dropdown-menu/index.ts'
-import { ContextMenu } from '../../packages/react/src/context-menu/index.ts'
+} from '../../packages/xui/src/dropdown-menu/index.ts'
+import { ContextMenu } from '../../packages/xui/src/context-menu/index.ts'
 
 ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 
@@ -83,7 +83,7 @@ describe('DropdownMenu public parts', () => {
       ),
     )
     const content = menu()
-    expect(content.classList.contains('xui-menu-content')).toBe(true)
+    expect(content.classList.contains('x-menu-content')).toBe(true)
     expect(content.querySelectorAll('[role="menuitem"]').length).toBe(2)
   })
 
@@ -106,7 +106,7 @@ describe('DropdownMenu public parts', () => {
     const item = menu().querySelector('[role="menuitem"]')!
     expect(item.tagName).toBe('A')
     expect(item.getAttribute('href')).toBe('#settings')
-    expect(item.classList.contains('xui-menu-item')).toBe(true)
+    expect(item.classList.contains('x-menu-item')).toBe(true)
     expect(item.hasAttribute('type')).toBe(false)
     expect(item.textContent).toBe('Settings')
   })
@@ -160,7 +160,7 @@ describe('DropdownMenu public parts', () => {
     )
     const item = menu().querySelector('[role="menuitemcheckbox"]')!
     expect(item.getAttribute('aria-checked')).toBe('true')
-    expect(item.querySelector('.xui-menu-item-indicator')).not.toBeNull()
+    expect(item.querySelector('.x-menu-item-indicator')).not.toBeNull()
     act(() => (item as HTMLElement).click())
     expect(item.getAttribute('aria-checked')).toBe('false')
   })
@@ -243,7 +243,7 @@ describe('ContextMenu public parts', () => {
       ),
     )
     const content = menu()
-    expect(content.classList.contains('xui-menu-content')).toBe(true)
+    expect(content.classList.contains('x-menu-content')).toBe(true)
     expect(content.querySelectorAll('[role="menuitem"]').length).toBe(1)
   })
 
@@ -262,6 +262,6 @@ describe('ContextMenu public parts', () => {
     const item = menu().querySelector('[role="menuitem"]')!
     expect(item.tagName).toBe('A')
     expect(item.getAttribute('href')).toBe('#copy')
-    expect(item.classList.contains('xui-menu-item')).toBe(true)
+    expect(item.classList.contains('x-menu-item')).toBe(true)
   })
 })

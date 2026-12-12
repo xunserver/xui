@@ -10,16 +10,16 @@ test.describe('Phase 6 desktop foundation', () => {
     await page.goto('/?shell=1')
     const shell = page.getByTestId('desktop-shell')
     await expect(shell).toBeVisible()
-    await expect(shell.locator('.xui-toolbar')).toBeVisible()
-    await expect(shell.locator('.xui-resizable-root').first()).toBeVisible()
-    await expect(shell.locator('.xui-panel')).not.toHaveCount(0)
+    await expect(shell.locator('.x-toolbar')).toBeVisible()
+    await expect(shell.locator('.x-resizable-root').first()).toBeVisible()
+    await expect(shell.locator('.x-panel')).not.toHaveCount(0)
     await expect(shell.getByRole('tab', { name: 'Positions' })).toBeVisible()
-    await expect(shell.locator('.xui-table').first()).toBeVisible()
+    await expect(shell.locator('.x-table').first()).toBeVisible()
 
     const ownership = await page.evaluate(() => {
       const regions = Array.from(document.querySelectorAll<HTMLElement>('[data-scroll-owner]'))
       return regions.map((owner) => {
-        const panelBody = owner.closest('.xui-panel-body')
+        const panelBody = owner.closest('.x-panel-body')
         if (panelBody === null) return -1
         const scrollable = Array.from(panelBody.querySelectorAll<HTMLElement>('*')).filter(
           (element) => {
@@ -37,10 +37,10 @@ test.describe('Phase 6 desktop foundation', () => {
     expect(ownership.every((count) => count === 1)).toBe(true)
 
     const overflows = await page.evaluate(() => ({
-      panelBody: getComputedStyle(document.querySelector('.xui-panel-body')!).overflow,
-      root: getComputedStyle(document.querySelector('.xui-resizable-root')!).overflow,
-      panel: getComputedStyle(document.querySelector('.xui-resizable-panel')!).overflow,
-      table: getComputedStyle(document.querySelector('.xui-table')!).overflow,
+      panelBody: getComputedStyle(document.querySelector('.x-panel-body')!).overflow,
+      root: getComputedStyle(document.querySelector('.x-resizable-root')!).overflow,
+      panel: getComputedStyle(document.querySelector('.x-resizable-panel')!).overflow,
+      table: getComputedStyle(document.querySelector('.x-table')!).overflow,
     }))
     expect(overflows.panelBody).toBe('visible')
     // The engine may clip its group, but neither the root nor its panels is a
@@ -53,9 +53,9 @@ test.describe('Phase 6 desktop foundation', () => {
   test('pointer drag changes geometry per move and commits once', async ({ page }) => {
     await page.goto('/?probe=1&component=resizable')
     await page.evaluate(() => {
-      window.__xuiLayoutChangeCount = 0
-      window.__xuiCommitCount = 0
-      window.__xuiLastCommit = undefined
+      window.__xLayoutChangeCount = 0
+      window.__xCommitCount = 0
+      window.__xLastCommit = undefined
     })
     const left = page.getByTestId('p6-resizable-left')
     const handle = page.getByTestId('p6-resizable-handle')
@@ -70,9 +70,9 @@ test.describe('Phase 6 desktop foundation', () => {
     await page.mouse.up()
 
     const result = await page.evaluate(() => ({
-      changes: window.__xuiLayoutChangeCount ?? 0,
-      commits: window.__xuiCommitCount ?? 0,
-      last: window.__xuiLastCommit,
+      changes: window.__xLayoutChangeCount ?? 0,
+      commits: window.__xCommitCount ?? 0,
+      last: window.__xLastCommit,
     }))
     expect(during?.width).not.toBe(before.width)
     expect(result.changes).toBeGreaterThan(1)
@@ -87,7 +87,7 @@ test.describe('Phase 6 desktop foundation', () => {
   test('keyboard resize changes geometry and commits', async ({ page }) => {
     await page.goto('/?probe=1&component=resizable')
     await page.evaluate(() => {
-      window.__xuiCommitCount = 0
+      window.__xCommitCount = 0
     })
     const handle = page.getByTestId('p6-resizable-handle')
     const left = page.getByTestId('p6-resizable-left')
@@ -97,8 +97,8 @@ test.describe('Phase 6 desktop foundation', () => {
     await page.keyboard.press('ArrowRight')
     const after = await left.boundingBox()
     expect(after?.width).not.toBe(before?.width)
-    await expect.poll(() => page.evaluate(() => window.__xuiCommitCount ?? 0)).toBeGreaterThan(0)
-    expect(await page.evaluate(() => window.__xuiLastCommit?.isUserInteraction)).toBe(true)
+    await expect.poll(() => page.evaluate(() => window.__xCommitCount ?? 0)).toBeGreaterThan(0)
+    expect(await page.evaluate(() => window.__xLastCommit?.isUserInteraction)).toBe(true)
   })
 
   test('pointer resize does not rerender the application subtree', async ({ page }) => {
@@ -108,7 +108,7 @@ test.describe('Phase 6 desktop foundation', () => {
     const before = await sidebar.boundingBox()
     const box = await handle.boundingBox()
     if (before === null || box === null) throw new Error('missing shell geometry')
-    const renderCount = await page.evaluate(() => window.__xuiResizeRenderCount)
+    const renderCount = await page.evaluate(() => window.__xResizeRenderCount)
     const heavyWidth = await page.getByTestId('heavy-child').getAttribute('data-width')
 
     await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
@@ -118,7 +118,7 @@ test.describe('Phase 6 desktop foundation', () => {
 
     const after = await sidebar.boundingBox()
     expect(after?.width).not.toBe(before.width)
-    expect(await page.evaluate(() => window.__xuiResizeRenderCount)).toBe(renderCount)
+    expect(await page.evaluate(() => window.__xResizeRenderCount)).toBe(renderCount)
     await expect
       .poll(() => page.getByTestId('heavy-child').getAttribute('data-width'))
       .not.toBe(heavyWidth)
@@ -202,8 +202,8 @@ test.describe('Phase 6 desktop foundation', () => {
   test('Resizable keyboard resize stops at constraints', async ({ page }) => {
     await page.goto('/?probe=1&component=resizable&state=constraints')
     await page.evaluate(() => {
-      window.__xuiCommitCount = 0
-      window.__xuiLastCommit = undefined
+      window.__xCommitCount = 0
+      window.__xLastCommit = undefined
     })
     const root = page.getByTestId('p6-resizable-root')
     const left = page.getByTestId('p6-resizable-left')
@@ -217,7 +217,7 @@ test.describe('Phase 6 desktop foundation', () => {
     for (let index = 0; index < 80; index += 1) await page.keyboard.press('ArrowLeft')
     const minWidth = (await left.boundingBox())?.width ?? 0
     expect(minWidth).toBeGreaterThanOrEqual(119)
-    expect(await page.evaluate(() => window.__xuiLastCommit?.isUserInteraction)).toBe(true)
+    expect(await page.evaluate(() => window.__xLastCommit?.isUserInteraction)).toBe(true)
   })
 
   test('Resizable collapses and expands', async ({ page }) => {
@@ -285,7 +285,7 @@ test.describe('Phase 6 desktop foundation', () => {
     await page.goto('/?probe=1&component=toolbar')
     const toolbar = page.getByTestId('p6-toolbar').getByRole('toolbar')
     await expect(toolbar).toHaveAttribute('aria-label', 'Editor toolbar')
-    const items = toolbar.locator('.xui-toolbar-item')
+    const items = toolbar.locator('.x-toolbar-item')
     await expect(items).not.toHaveCount(0)
     await items.first().focus()
     await page.keyboard.press('ArrowRight')
@@ -300,17 +300,17 @@ test.describe('Phase 6 desktop foundation', () => {
 
 declare global {
   interface Window {
-    __xuiLayoutChangeCount?: number
-    __xuiCommitCount?: number
-    __xuiLastCommit?: { layout: Record<string, string>; isUserInteraction: boolean }
-    __xuiResizeRenderCount?: number
+    __xLayoutChangeCount?: number
+    __xCommitCount?: number
+    __xLastCommit?: { layout: Record<string, string>; isUserInteraction: boolean }
+    __xResizeRenderCount?: number
   }
 }
 
 test('forwards dir=rtl and reverses toolbar arrow navigation', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'vite-react', 'toolbar probe is mounted in vite-react')
   await page.goto('/?probe=1')
-  const rtl = page.getByTestId('p6-toolbar-rtl').locator('.xui-toolbar')
+  const rtl = page.getByTestId('p6-toolbar-rtl').locator('.x-toolbar')
   await expect(rtl).toHaveAttribute('dir', 'rtl')
   const items = rtl.getByRole('button')
   await expect(items).toHaveCount(3)

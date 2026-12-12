@@ -2,8 +2,8 @@
 name: Locale
 slug: locale
 category: utility
-package: "@xui/react"
-importPath: "@xui/react/locale"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/locale"
 stability: stable
 since: 1.0.0
 summary: Provides a BCP 47 locale tag to XUI components without adding document direction.
@@ -53,7 +53,7 @@ keywords:
 ## Usage
 
 ```tsx
-import { LocaleProvider, useLocale } from '@xui/react'
+import { LocaleProvider, useLocale } from '@xunserver/xui'
 
 function LocaleLabel() {
   return <span>{useLocale()}</span>
@@ -64,7 +64,7 @@ function LocaleLabel() {
 </LocaleProvider>
 ```
 
-Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/locale`. `LocaleProvider` is a client component; a Server Component may render it around server children. Only components that own browser state need a client boundary. `useLocale` is client-only. The provider does not set `lang`, direction, or a time zone.
+Server-safe: import the namespace from `@xunserver/xui` or the part from `@xunserver/xui/locale`. `LocaleProvider` is a client component; a Server Component may render it around server children. Only components that own browser state need a client boundary. `useLocale` is client-only. The provider does not set `lang`, direction, or a time zone.
 
 ## Props
 

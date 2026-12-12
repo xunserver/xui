@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Locator } from '@playwright/test'
 
 function dateSegment(example: Locator, type: 'year' | 'month' | 'day'): Locator {
-  return example.locator(`.xui-date-picker-segment[data-segment-type="${type}"]`)
+  return example.locator(`.x-date-picker-segment[data-segment-type="${type}"]`)
 }
 
 test.describe('docs site', () => {
@@ -11,17 +11,17 @@ test.describe('docs site', () => {
       for (const width of [320, 390]) {
         test(`Calendar and Toolbar fit in ${lang || '/'} at ${width}px (${theme})`, async ({ page }) => {
           await page.setViewportSize({ width, height: 844 })
-          await page.addInitScript((value) => localStorage.setItem('xui-docs-theme', value), theme)
+          await page.addInitScript((value) => localStorage.setItem('x-docs-theme', value), theme)
           await page.goto(`${lang}/components/calendar/`)
-          await expect(page.locator('html')).toHaveAttribute('data-xui-theme', theme)
+          await expect(page.locator('html')).toHaveAttribute('data-x-theme', theme)
           const calendar = page.getByTestId('docs-example-calendar-basic')
-          const panel = calendar.locator('.xui-calendar')
+          const panel = calendar.locator('.x-calendar')
           await expect(panel.getByRole('columnheader')).toHaveCount(7)
           const calendarBounds = (await calendar.boundingBox())!
           const panelBounds = (await panel.boundingBox())!
           expect(panelBounds.x + panelBounds.width + 4).toBeLessThan(calendarBounds.x + calendarBounds.width)
-          const next = panel.locator('.xui-calendar-nav').last()
-          const title = panel.locator('.xui-calendar-title')
+          const next = panel.locator('.x-calendar-nav').last()
+          const title = panel.locator('.x-calendar-title')
           const initialMonth = await title.innerText()
           await next.click()
           await expect(title).not.toHaveText(initialMonth)
@@ -162,7 +162,7 @@ test.describe('docs site', () => {
     await page.goto('/components/button/')
     await expect(page.getByRole('heading', { level: 1 })).toContainText('按钮')
     await expect(page.getByTestId('docs-props')).toContainText('variant')
-    await expect(page.getByTestId('docs-theming')).toContainText('.xui-button')
+    await expect(page.getByTestId('docs-theming')).toContainText('.x-button')
     await expect(page.getByTestId('docs-example-button-basic')).toBeVisible()
     await expect(page.getByTestId('docs-toc')).toBeVisible()
     await expect(page.locator('#when-to-use')).toContainText('何时使用')
@@ -271,7 +271,7 @@ test.describe('docs site', () => {
     expect(fragment).toContain('slug: button')
     expect(fragment).toContain('| 参数 | 说明 | 类型 | 默认值 |')
     expect(fragment).toContain('已发布源码：')
-    expect(fragment).toContain("import { Button } from '@xui/react'")
+    expect(fragment).toContain("import { Button } from '@xunserver/xui'")
 
     const englishFragment = await (await request.get('/docs/components/en/button.md')).text()
     expect(englishFragment).toContain('slug: button')
@@ -299,26 +299,26 @@ test.describe('docs site', () => {
     await page.goto('/components/')
     const html = page.locator('html')
     const backgroundBefore = await page.evaluate(() =>
-      getComputedStyle(document.documentElement).getPropertyValue('--xui-background').trim(),
+      getComputedStyle(document.documentElement).getPropertyValue('--x-background').trim(),
     )
     await page.getByTestId('docs-theme-toggle').click()
-    await expect(html).toHaveAttribute('data-xui-theme', 'trading-light')
+    await expect(html).toHaveAttribute('data-x-theme', 'trading-light')
     const backgroundAfter = await page.evaluate(() =>
-      getComputedStyle(document.documentElement).getPropertyValue('--xui-background').trim(),
+      getComputedStyle(document.documentElement).getPropertyValue('--x-background').trim(),
     )
     expect(backgroundAfter).not.toBe(backgroundBefore)
     await expect(page.getByTestId('docs-theme-toggle')).toHaveAttribute('aria-pressed', 'true')
 
     const density = page.getByTestId('docs-density-toggle')
-    await expect(html).toHaveAttribute('data-xui-density', 'default')
+    await expect(html).toHaveAttribute('data-x-density', 'default')
     await density.click()
-    await expect(html).toHaveAttribute('data-xui-density', 'comfortable')
+    await expect(html).toHaveAttribute('data-x-density', 'comfortable')
     await density.click()
-    await expect(html).toHaveAttribute('data-xui-density', 'compact')
+    await expect(html).toHaveAttribute('data-x-density', 'compact')
   })
 
-  test('sets html lang and data-xui-lang for every locale', async ({ page }) => {
-    for (const [route, lang, xuiLang] of [
+  test('sets html lang and data-x-lang for every locale', async ({ page }) => {
+    for (const [route, lang, xLang] of [
       ['/', 'zh-CN', 'zh'],
       ['/components/button/', 'zh-CN', 'zh'],
       ['/en/', 'en', 'en'],
@@ -326,7 +326,7 @@ test.describe('docs site', () => {
     ] as const) {
       await page.goto(route)
       await expect(page.locator('html'), route).toHaveAttribute('lang', lang)
-      await expect(page.locator('html'), route).toHaveAttribute('data-xui-lang', xuiLang)
+      await expect(page.locator('html'), route).toHaveAttribute('data-x-lang', xLang)
     }
   })
 
@@ -355,12 +355,12 @@ test.describe('docs site', () => {
 
   test('applies the remembered language before hydration on home', async ({ page }) => {
     await page.addInitScript(() => {
-      window.localStorage.setItem('xui-docs-lang', 'en')
+      window.localStorage.setItem('x-docs-lang', 'en')
     })
     await page.goto('/')
     await expect(page).toHaveURL(/\/en\/$/)
     await expect(page.locator('html')).toHaveAttribute('lang', 'en')
-    await expect(page.locator('html')).toHaveAttribute('data-xui-lang', 'en')
+    await expect(page.locator('html')).toHaveAttribute('data-x-lang', 'en')
     await expect(page.getByRole('heading', { level: 1 })).toContainText(
       'Components that describe themselves',
     )
@@ -488,7 +488,7 @@ test.describe('docs site', () => {
     await page.goto('/components/field/')
     const example = page.getByTestId('docs-example-field-validation')
     await example.getByRole('button', { name: 'Save' }).click()
-    await expect(example.locator('.xui-field-error')).toHaveText('Enter a valid email address.')
+    await expect(example.locator('.x-field-error')).toHaveText('Enter a valid email address.')
     await example.getByRole('textbox', { name: 'Email' }).fill('desk@example.com')
     await example.getByRole('button', { name: 'Save' }).click()
     await expect(example.locator('p[role="status"]')).toHaveText('Saved.')
@@ -615,7 +615,7 @@ test('date-picker docs page exposes segments and calendar and has no axe violati
   await page.goto('/components/date-picker/')
   await expect(page.getByRole('heading', { level: 1 })).toContainText('日期选择器')
   const example = page.getByTestId('example-date-picker-basic')
-  await expect(example.locator('.xui-date-picker-segment').first()).toBeVisible()
+  await expect(example.locator('.x-date-picker-segment').first()).toBeVisible()
   const segments = example.getByRole('spinbutton')
   await expect(segments).toHaveCount(3)
   await page.mouse.click(1, 1)
@@ -691,7 +691,7 @@ test('date-picker does not reorder an unsupported year-first stream', async ({ p
   await page.keyboard.type('20260321')
   await page.waitForTimeout(400)
   await expect(value).toBeEmpty()
-  await expect(example.locator('.xui-date-picker')).toHaveAttribute('data-invalid', '')
+  await expect(example.locator('.x-date-picker')).toHaveAttribute('data-invalid', '')
 })
 
 test('date-picker unit-digit month and day typing commits only on Enter', async ({ page }) => {
@@ -769,7 +769,7 @@ test('date-picker backspace keeps the committed value until an explicit signal',
   await expect(dateSegment(example, 'day')).toHaveText('2')
   await expect(value).toHaveText('2026-03-21')
   await expect(hidden).toHaveValue('2026-03-21')
-  await expect(example.locator('.xui-date-picker')).toHaveAttribute('data-invalid', '')
+  await expect(example.locator('.x-date-picker')).toHaveAttribute('data-invalid', '')
 
   await page.keyboard.press('Enter')
   await expect(value).toHaveText('2026-03-02')
@@ -789,7 +789,7 @@ test('date-picker rejects the ambiguous 01020304 keyboard stream', async ({ page
 
   await expect(value).toBeEmpty()
   await expect(hidden).toHaveValue('')
-  await expect(example.locator('.xui-date-picker')).toHaveAttribute('data-invalid', '')
+  await expect(example.locator('.x-date-picker')).toHaveAttribute('data-invalid', '')
 })
 
 test('date-picker advances focus between segments as they fill', async ({ page }) => {

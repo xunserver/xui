@@ -3,8 +3,8 @@ name: AlertDialog
 nameZh: 警告对话框
 slug: alert-dialog
 category: overlay
-package: "@xui/react"
-importPath: "@xui/react/alert-dialog"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/alert-dialog"
 stability: stable
 since: 1.0.0-rc.0
 summary: 用于破坏性或不可逆操作的模态确认对话框。
@@ -57,16 +57,16 @@ a11y:
     - 标题和描述必须说明操作后果；焦点限制在确认框内。
 theming:
   classes:
-    - .xui-alert-dialog-action
-    - .xui-alert-dialog-body
-    - .xui-alert-dialog-cancel
-    - .xui-alert-dialog-content
-    - .xui-alert-dialog-description
-    - .xui-alert-dialog-footer
-    - .xui-alert-dialog-header
-    - .xui-alert-dialog-overlay
-    - .xui-alert-dialog-title
-    - .xui-alert-dialog-trigger
+    - .x-alert-dialog-action
+    - .x-alert-dialog-body
+    - .x-alert-dialog-cancel
+    - .x-alert-dialog-content
+    - .x-alert-dialog-description
+    - .x-alert-dialog-footer
+    - .x-alert-dialog-header
+    - .x-alert-dialog-overlay
+    - .x-alert-dialog-title
+    - .x-alert-dialog-trigger
   dataAttributes: []
   cssVariables:
     - --alert-dialog-bg
@@ -105,7 +105,7 @@ AlertDialog 强制用户在确认与取消之间做出选择。它用于删除�
 危险操作前用 AlertDialog 要求明确确认。Action 的文案应直接说明后果。
 
 ```tsx
-import { AlertDialog } from '@xui/react'
+import { AlertDialog } from '@xunserver/xui'
 
 <AlertDialog.Root>
   <AlertDialog.Trigger>Delete</AlertDialog.Trigger>
@@ -113,7 +113,7 @@ import { AlertDialog } from '@xui/react'
 </AlertDialog.Root>
 ```
 
-服务端安全（Server-safe）： 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/alert-dialog` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+服务端安全（Server-safe）： 可以从 `@xunserver/xui` 导入命名空间，或从 `@xunserver/xui/alert-dialog` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
 ## 属性
 ### `AlertDialog.Root`
@@ -263,16 +263,16 @@ import { AlertDialog } from '@xui/react'
 
 **类名**
 
-- `.xui-alert-dialog-action`
-- `.xui-alert-dialog-body`
-- `.xui-alert-dialog-cancel`
-- `.xui-alert-dialog-content`
-- `.xui-alert-dialog-description`
-- `.xui-alert-dialog-footer`
-- `.xui-alert-dialog-header`
-- `.xui-alert-dialog-overlay`
-- `.xui-alert-dialog-title`
-- `.xui-alert-dialog-trigger`
+- `.x-alert-dialog-action`
+- `.x-alert-dialog-body`
+- `.x-alert-dialog-cancel`
+- `.x-alert-dialog-content`
+- `.x-alert-dialog-description`
+- `.x-alert-dialog-footer`
+- `.x-alert-dialog-header`
+- `.x-alert-dialog-overlay`
+- `.x-alert-dialog-title`
+- `.x-alert-dialog-trigger`
 
 **数据属性**
 
@@ -291,7 +291,7 @@ _None._
 已发布源码：[`docs/examples/alert-dialog/basic.tsx`](../examples/alert-dialog/basic.tsx)。
 
 ```tsx
-import { AlertDialog } from '@xui/react'
+import { AlertDialog } from '@xunserver/xui'
 
 export default function AlertDialogBasic() {
   return (
@@ -322,7 +322,7 @@ export default function AlertDialogBasic() {
 已发布源码：[`docs/examples/alert-dialog/destructive.tsx`](../examples/alert-dialog/destructive.tsx)。
 
 ```tsx
-import { AlertDialog, Button } from '@xui/react'
+import { AlertDialog, Button } from '@xunserver/xui'
 
 export default function AlertDialogDestructive() {
   return (

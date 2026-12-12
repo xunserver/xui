@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { createElement } from 'react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Toggle } from '../../packages/react/src/toggle/toggle.tsx'
+import { Toggle } from '../../packages/xui/src/toggle/toggle.tsx'
 import { click, render } from './test-helpers.tsx'
 
 afterEach(() => {
@@ -15,7 +15,7 @@ describe('Toggle', () => {
     expect(button.type).toBe('button')
     expect(button.getAttribute('aria-pressed')).toBe('false')
     expect(button.getAttribute('data-state')).toBe('off')
-    expect(button.className).toBe('xui-toggle')
+    expect(button.className).toBe('x-toggle')
     view.unmount()
   })
 

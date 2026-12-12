@@ -98,29 +98,29 @@ const ENGINE_PROPS = [
   'offset',
 ]
 
-const css = read('packages/react/dist/styles.css') + '\n' + read('packages/data-grid/dist/styles.css')
+const css = read('packages/xui/dist/styles.css') + '\n' + read('packages/xui/dist/data-grid/styles.css')
 const sources = [
-  ...readdirSync(path.join(root, 'packages/react/src'), { recursive: true })
+  ...readdirSync(path.join(root, 'packages/xui/src'), { recursive: true })
     .map((entry) => String(entry))
     .filter((entry) => /\.(ts|tsx)$/.test(entry))
-    .map((entry) => read(path.join('packages/react/src', entry))),
-  ...readdirSync(path.join(root, 'packages/data-grid/src'), { recursive: true })
+    .map((entry) => read(path.join('packages/xui/src', entry))),
+  ...readdirSync(path.join(root, 'packages/xui/src/data-grid'), { recursive: true })
     .map((entry) => String(entry))
     .filter((entry) => /\.(ts|tsx)$/.test(entry))
-    .map((entry) => read(path.join('packages/data-grid/src', entry))),
+    .map((entry) => read(path.join('packages/xui/src/data-grid', entry))),
 ].join('\n')
 
 function declarationText(component: { slug: string; package: string }): string {
-  if (component.package === '@xui/data-grid') {
+  if (component.package === '@xunserver/xui/data-grid') {
     return ['index.d.ts', 'types.d.ts', 'data-grid.d.ts']
-      .map((file) => read(`packages/data-grid/dist/${file}`))
+      .map((file) => read(`packages/xui/dist/data-grid/${file}`))
       .join('\n')
   }
-  const directory = path.join(root, 'packages/react/dist', component.slug)
-  if (!existsSync(directory)) return read('packages/react/dist/index.d.ts')
+  const directory = path.join(root, 'packages/xui/dist', component.slug)
+  if (!existsSync(directory)) return read('packages/xui/dist/index.d.ts')
   return readdirSync(directory)
     .filter((file) => file.endsWith('.d.ts'))
-    .map((file) => read(`packages/react/dist/${component.slug}/${file}`))
+    .map((file) => read(`packages/xui/dist/${component.slug}/${file}`))
     .join('\n')
 }
 
@@ -148,11 +148,17 @@ describe('docs manifest', () => {
   })
 
   it('covers every public subpath, VisuallyHidden, and DataGrid', () => {
-    const reactPackage = JSON.parse(read('packages/react/package.json')) as {
+    const reactPackage = JSON.parse(read('packages/xui/package.json')) as {
       exports: Record<string, unknown>
     }
     const subpaths = Object.keys(reactPackage.exports)
-      .filter((key) => key.startsWith('./') && !key.endsWith('.css') && key !== './package.json')
+      .filter(
+        (key) =>
+          key.startsWith('./') &&
+          typeof reactPackage.exports[key] === 'object' &&
+          key !== './package.json' &&
+          key !== './data-grid',
+      )
       .map((key) => key.slice(2))
       .sort()
     expect(manifest.core.subpaths).toEqual(subpaths)
@@ -162,25 +168,25 @@ describe('docs manifest', () => {
     expect(slugs.has('visually-hidden')).toBe(true)
     expect(slugs.has('data-grid')).toBe(true)
     expect(manifest.components).toHaveLength(subpaths.length + 1)
-    expect(manifest.components.filter((component) => component.package === '@xui/react')).toHaveLength(
+    expect(manifest.components.filter((component) => component.package === '@xunserver/xui')).toHaveLength(
       subpaths.length,
     )
   })
 
   it('records stable Core and beta DataGrid versions and the theme contract', () => {
-    expect(manifest.core.package).toBe('@xui/react')
-    expect(manifest.dataGrid.package).toBe('@xui/data-grid')
+    expect(manifest.core.package).toBe('@xunserver/xui')
+    expect(manifest.dataGrid.package).toBe('@xunserver/xui/data-grid')
     expect(manifest.dataGrid.stability).toBe('beta')
     expect(manifest.themes).toEqual(['trading-dark', 'trading-light', 'company'])
     expect(manifest.densities).toEqual(['compact', 'default', 'comfortable'])
     expect(manifest.tokens.length).toBeGreaterThan(10)
     for (const token of manifest.tokens) {
-      expect(token.name).toMatch(/^--xui-[a-z0-9-]+$/)
+      expect(token.name).toMatch(/^--x-[a-z0-9-]+$/)
       expect(token.values['trading-dark'], token.name).toBeDefined()
       expect(token.values['trading-light'], token.name).toBeDefined()
     }
     for (const component of manifest.components) {
-      expect(component.stability).toBe(component.package === '@xui/data-grid' ? 'beta' : 'stable')
+      expect(component.stability).toBe(component.package === '@xunserver/xui/data-grid' ? 'beta' : 'stable')
       expect(component.docs).toBe(`/components/${component.slug}/`)
       expect(component.docsEn).toBe(`/en/components/${component.slug}/`)
       expect(component.docs.startsWith('#')).toBe(false)
@@ -362,26 +368,27 @@ describe('docs manifest', () => {
   })
 
   it('derives every importPath from real package exports', () => {
-    const reactExports = Object.keys(
-      (JSON.parse(read('packages/react/package.json')) as { exports: Record<string, unknown> }).exports,
-    )
-    const dataGridExports = Object.keys(
-      (JSON.parse(read('packages/data-grid/package.json')) as { exports: Record<string, unknown> }).exports,
-    )
-    const publicReact = reactExports
-      .filter((key) => key.startsWith('./') && !key.endsWith('.css') && key !== './package.json')
-      .map((key) => `@xui/react/${key.slice(2)}`)
-    const publicDataGrid = dataGridExports
-      .filter((key) => key.startsWith('./') && !key.endsWith('.css') && key !== './package.json')
-      .map((key) => (key === '.' ? '@xui/data-grid' : `@xui/data-grid/${key.slice(2)}`))
+    const exportsMap = (
+      JSON.parse(read('packages/xui/package.json')) as { exports: Record<string, unknown> }
+    ).exports
+    const publicReact = Object.keys(exportsMap)
+      .filter(
+        (key) =>
+          key.startsWith('./') &&
+          typeof exportsMap[key] === 'object' &&
+          key !== './package.json' &&
+          key !== './data-grid',
+      )
+      .map((key) => `@xunserver/xui/${key.slice(2)}`)
+    const publicDataGrid = ['@xunserver/xui/data-grid']
     const manifestPaths = new Set(manifest.components.map((component) => component.importPath))
     for (const importPath of publicReact) expect(manifestPaths, importPath).toContain(importPath)
     for (const importPath of publicDataGrid) expect(manifestPaths, importPath).toContain(importPath)
     for (const component of manifest.components) {
       const valid =
-        component.package === '@xui/react'
-          ? component.importPath === '@xui/react' || publicReact.includes(component.importPath)
-          : component.importPath === '@xui/data-grid' || publicDataGrid.includes(component.importPath)
+        component.package === '@xunserver/xui'
+          ? component.importPath === '@xunserver/xui' || publicReact.includes(component.importPath)
+          : component.importPath === '@xunserver/xui/data-grid'
       expect(valid, `${component.slug} -> ${component.importPath}`).toBe(true)
     }
   })
@@ -421,7 +428,7 @@ describe('docs manifest', () => {
       '## 组合方式（仅 render）',
       '## 状态词汇',
       '## 服务端组件与复合命名空间',
-      '## DataGrid（独立的 0.x 包）',
+      '## DataGrid（同一包内的 beta 子路径）',
       '## 组件',
       '## 常见陷阱',
       '## 机器可读清单',
@@ -435,7 +442,7 @@ describe('docs manifest', () => {
       '## Composition (render only)',
       '## State vocabulary',
       '## Server Components and compound namespaces',
-      '## DataGrid (separate 0.x package)',
+      '## DataGrid (beta subpath in the same package)',
       '## Components',
       '## Common pitfalls',
       '## Machine-readable manifest',
@@ -501,7 +508,7 @@ it('renders Calendar date prop types without truncation', () => {
   }
   const calendar = manifest.components.find((component) => component.slug === 'calendar')
   for (const name of ['value', 'month', 'min', 'max', 'today']) {
-    expect(calendar?.props.find((prop) => prop.name === name)?.type, name).toContain('XuiDate')
+    expect(calendar?.props.find((prop) => prop.name === name)?.type, name).toContain('XDate')
   }
   for (const component of manifest.components) {
     for (const prop of component.props) {

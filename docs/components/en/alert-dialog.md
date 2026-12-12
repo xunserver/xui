@@ -2,8 +2,8 @@
 name: AlertDialog
 slug: alert-dialog
 category: overlay
-package: "@xui/react"
-importPath: "@xui/react/alert-dialog"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/alert-dialog"
 stability: stable
 since: 1.0.0-rc.0
 summary: Modal confirmation dialog for destructive or irreversible actions.
@@ -56,16 +56,16 @@ a11y:
     - The title and description must explain the consequence; focus stays inside the dialog.
 theming:
   classes:
-    - .xui-alert-dialog-action
-    - .xui-alert-dialog-body
-    - .xui-alert-dialog-cancel
-    - .xui-alert-dialog-content
-    - .xui-alert-dialog-description
-    - .xui-alert-dialog-footer
-    - .xui-alert-dialog-header
-    - .xui-alert-dialog-overlay
-    - .xui-alert-dialog-title
-    - .xui-alert-dialog-trigger
+    - .x-alert-dialog-action
+    - .x-alert-dialog-body
+    - .x-alert-dialog-cancel
+    - .x-alert-dialog-content
+    - .x-alert-dialog-description
+    - .x-alert-dialog-footer
+    - .x-alert-dialog-header
+    - .x-alert-dialog-overlay
+    - .x-alert-dialog-title
+    - .x-alert-dialog-trigger
   dataAttributes: []
   cssVariables:
     - --alert-dialog-bg
@@ -97,7 +97,7 @@ AlertDialog forces a confirm or cancel decision. Use it for irreversible actions
 ## Usage
 
 ```tsx
-import { AlertDialog } from '@xui/react'
+import { AlertDialog } from '@xunserver/xui'
 
 <AlertDialog.Root>
   <AlertDialog.Trigger>Delete</AlertDialog.Trigger>
@@ -105,7 +105,7 @@ import { AlertDialog } from '@xui/react'
 </AlertDialog.Root>
 ```
 
-Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/alert-dialog`. Only components that own browser state need a client boundary.
+Server-safe: import the namespace from `@xunserver/xui` or the part from `@xunserver/xui/alert-dialog`. Only components that own browser state need a client boundary.
 
 ## Props
 

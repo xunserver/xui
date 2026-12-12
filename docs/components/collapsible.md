@@ -3,8 +3,8 @@ name: Collapsible
 nameZh: 折叠面板
 slug: collapsible
 category: navigation
-package: "@xui/react"
-importPath: "@xui/react/collapsible"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/collapsible"
 stability: stable
 since: 1.0.0-rc.0
 summary: 带有明确触发器和内容的单项折叠区域。
@@ -34,10 +34,10 @@ a11y:
     - 触发器通过 aria-expanded 和 aria-controls 与区域关联。
 theming:
   classes:
-    - .xui-collapsible
-    - .xui-collapsible-content
-    - .xui-collapsible-indicator
-    - .xui-collapsible-trigger
+    - .x-collapsible
+    - .x-collapsible-content
+    - .x-collapsible-indicator
+    - .x-collapsible-trigger
   dataAttributes: []
   cssVariables:
     - --collapsible-trigger-hover-bg
@@ -76,7 +76,7 @@ Collapsible 管理一个触发器与一块内容之间的单项展开/收起关�
 内容默认收起、但用户需要时能原地展开时使用；多个面板成组时用 Accordion。
 
 ```tsx
-import { Collapsible } from '@xui/react'
+import { Collapsible } from '@xunserver/xui'
 
 <Collapsible.Root defaultOpen>
   <Collapsible.Trigger>Details</Collapsible.Trigger>
@@ -84,7 +84,7 @@ import { Collapsible } from '@xui/react'
 </Collapsible.Root>
 ```
 
-Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/collapsible` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+Server-safe: 可以从 `@xunserver/xui` 导入命名空间，或从 `@xunserver/xui/collapsible` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
 ## Props
 

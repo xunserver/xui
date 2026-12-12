@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { createElement } from 'react'
 import { afterEach, describe, expect, it } from 'vitest'
-import { Select } from '../../packages/react/src/select/index.ts'
+import { Select } from '../../packages/xui/src/select/index.ts'
 import { render } from './test-helpers.tsx'
 
 afterEach(() => {
@@ -30,12 +30,12 @@ describe('Select', () => {
         ),
       ),
     )
-    const trigger = view.container.querySelector('.xui-select-trigger')!
+    const trigger = view.container.querySelector('.x-select-trigger')!
     expect(trigger.tagName).toBe('BUTTON')
     expect(trigger.getAttribute('type')).toBe('button')
     expect(trigger.getAttribute('role')).toBe('combobox')
     expect(trigger.getAttribute('aria-expanded')).toBe('false')
-    expect(view.container.querySelector('.xui-select-content')).toBeNull()
+    expect(view.container.querySelector('.x-select-content')).toBeNull()
     view.unmount()
   })
 
@@ -51,7 +51,7 @@ describe('Select', () => {
         ),
       ),
     )
-    expect(view.container.querySelector('.xui-select-value')!.textContent).toBe(
+    expect(view.container.querySelector('.x-select-value')!.textContent).toBe(
       'Choose a symbol',
     )
     view.unmount()
@@ -74,7 +74,7 @@ describe('Select', () => {
         ),
       ),
     )
-    expect(view.container.querySelector('.xui-select-trigger')).not.toBeNull()
+    expect(view.container.querySelector('.x-select-trigger')).not.toBeNull()
     view.unmount()
   })
 })

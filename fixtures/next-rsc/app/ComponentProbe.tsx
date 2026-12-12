@@ -21,7 +21,7 @@ import {
   Textarea,
   Toggle,
   ToggleGroup,
-} from '@xui/react'
+} from '@xunserver/xui'
 import { Phase5Probe } from './Phase5Probe'
 import { Phase6Probe } from './Phase6Probe'
 import { Phase7Probe } from './Phase7Probe'
@@ -63,7 +63,7 @@ export function ComponentProbe() {
         <Button data-testid="button-link" render={<a href="#orders" />}>
           Orders
         </Button>
-        <Button data-testid="button-tailwind" className="bg-xui-surface">
+        <Button data-testid="button-tailwind" className="bg-x-surface">
           Tailwind override
         </Button>
         <output data-testid="click-count">{clicks}</output>

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Combobox } from '@xui/react'
+import { Combobox } from '@xunserver/xui'
 import { useQuote } from '../store/use-market-data.js'
 
 const INSTRUMENTS = ['AAPL', 'MSFT', 'NVDA', 'AMZN', 'GOOGL', 'TSLA', 'META', 'AMD'] as const
@@ -44,7 +44,7 @@ function SymbolItem({ symbol }: { symbol: string }) {
   return (
     <Combobox.Item value={symbol}>
       <span className="font-medium">{symbol}</span>
-      <span className="ml-2 text-xui-muted-foreground">{quote.name}</span>
+      <span className="ml-2 text-x-muted-foreground">{quote.name}</span>
     </Combobox.Item>
   )
 }

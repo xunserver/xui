@@ -17,7 +17,7 @@ describe('Playwright port isolation', () => {
     expect(parsePortOffset('60000')).toBe(60000)
     expect(parsePortOffset('03000')).toBe(3000)
     for (const invalid of ['-1', '1.5', 'abc', '', '0x10', '1e3', '1000', '2000', '10001', '62000', '63000']) {
-      expect(() => parsePortOffset(invalid)).toThrow(/XUI_PW_PORT_OFFSET/)
+      expect(() => parsePortOffset(invalid)).toThrow(/X_PW_PORT_OFFSET/)
     }
   })
 
@@ -71,18 +71,18 @@ describe('Playwright port isolation', () => {
   })
 
   it('sets the CI offset to 0', () => {
-    expect(readRepoText('.github/workflows/ci.yml')).toContain('XUI_PW_PORT_OFFSET: "0"')
+    expect(readRepoText('.github/workflows/ci.yml')).toContain('X_PW_PORT_OFFSET: "0"')
   })
 
   it('does not reuse servers by default and documents the offset', () => {
     const config = readRepoText('playwright.config.ts')
-    expect(config).toContain('XUI_PW_PORT_OFFSET')
-    expect(config).toContain('XUI_REUSE_SERVERS')
+    expect(config).toContain('X_PW_PORT_OFFSET')
+    expect(config).toContain('X_REUSE_SERVERS')
     expect(config).toContain('timeout: 120_000')
     expect(config).toContain('workers: 4')
     expect(config).toContain('strictPort')
     const readme = readRepoText('README.md')
-    expect(readme).toContain('XUI_PW_PORT_OFFSET')
-    expect(readme).toContain('XUI_REUSE_SERVERS')
+    expect(readme).toContain('X_PW_PORT_OFFSET')
+    expect(readme).toContain('X_REUSE_SERVERS')
   })
 })

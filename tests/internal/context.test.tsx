@@ -5,13 +5,13 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import {
   DirectionProvider,
   useDirection,
-} from '../../packages/react/src/internal/context/direction.tsx'
-import { LocaleProvider, useLocale } from '../../packages/react/src/internal/context/locale.tsx'
+} from '../../packages/xui/src/internal/context/direction.tsx'
+import { LocaleProvider, useLocale } from '../../packages/xui/src/internal/context/locale.tsx'
 import {
   PortalContainerProvider,
   usePortalContainer,
-} from '../../packages/react/src/internal/context/portal-container.tsx'
-import { ServicesProvider, useServices } from '../../packages/react/src/internal/context/services.tsx'
+} from '../../packages/xui/src/internal/context/portal-container.tsx'
+import { ServicesProvider, useServices } from '../../packages/xui/src/internal/context/services.tsx'
 
 ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 

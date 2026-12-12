@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { createElement } from 'react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Field } from '../../packages/react/src/field/index.ts'
-import { Radio, RadioGroup } from '../../packages/react/src/radio-group/radio-group.tsx'
+import { Field } from '../../packages/xui/src/field/index.ts'
+import { Radio, RadioGroup } from '../../packages/xui/src/radio-group/radio-group.tsx'
 import { click, render } from './test-helpers.tsx'
 
 afterEach(() => {
@@ -10,7 +10,7 @@ afterEach(() => {
 })
 
 function radios(container: HTMLElement): HTMLElement[] {
-  return [...container.querySelectorAll('.xui-radio')]
+  return [...container.querySelectorAll('.x-radio')]
 }
 
 describe('RadioGroup', () => {
@@ -23,7 +23,7 @@ describe('RadioGroup', () => {
         createElement(Radio, { value: 'pro' }, 'Pro'),
       ),
     )
-    expect(view.container.querySelector('.xui-radio-group')!.getAttribute('role')).toBe(
+    expect(view.container.querySelector('.x-radio-group')!.getAttribute('role')).toBe(
       'radiogroup',
     )
     const [free, pro] = radios(view.container)
@@ -85,15 +85,15 @@ describe('RadioGroup', () => {
         createElement(Field.Error, null, 'Pick one'),
       ),
     )
-    const group = view.container.querySelector('.xui-radio-group')!
-    const label = view.container.querySelector('.xui-field-label')!
+    const group = view.container.querySelector('.x-radio-group')!
+    const label = view.container.querySelector('.x-field-label')!
     expect(label.hasAttribute('for')).toBe(false)
     expect(group.getAttribute('aria-labelledby')).toBe(label.id)
     expect(group.getAttribute('aria-invalid')).toBe('true')
     expect(group.getAttribute('aria-required')).toBe('true')
     expect(group.hasAttribute('data-invalid')).toBe(true)
     expect(group.getAttribute('aria-describedby')).toBe(
-      view.container.querySelector('.xui-field-error')!.id,
+      view.container.querySelector('.x-field-error')!.id,
     )
     view.unmount()
   })
@@ -111,7 +111,7 @@ describe('RadioGroup', () => {
         ),
       ),
     )
-    const group = view.container.querySelector('.xui-radio-group')!
+    const group = view.container.querySelector('.x-radio-group')!
     expect(group.getAttribute('aria-describedby')).toBeNull()
     view.unmount()
   })

@@ -1,0 +1,8 @@
+/*
+ * Aggregate XUI theme entry: reference tokens plus the official dark and light
+ * trading themes. Import this once when an application wants both themes and
+ * switches with data-x-theme.
+ */
+@import "./theme/tokens.css";
+@import "./theme/trading-dark.css";
+@import "./theme/trading-light.css";

@@ -2,8 +2,8 @@
 name: Select
 slug: select
 category: forms
-package: "@xui/react"
-importPath: "@xui/react/select"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/select"
 stability: stable
 since: 1.0.0-rc.0
 summary: Custom single-select listbox with a controlled value.
@@ -47,12 +47,12 @@ a11y:
     - The trigger must have an accessible name; keep option values separate from display text.
 theming:
   classes:
-    - .xui-select-content
-    - .xui-select-item
-    - .xui-select-item-indicator
-    - .xui-select-trigger
-    - .xui-select-value
-    - .xui-select-viewport
+    - .x-select-content
+    - .x-select-item
+    - .x-select-item-indicator
+    - .x-select-trigger
+    - .x-select-value
+    - .x-select-viewport
   dataAttributes:
     - data-invalid
   cssVariables:
@@ -88,7 +88,7 @@ Select is a styled single-select listbox. It separates value, open state, and po
 ## Usage
 
 ```tsx
-import { Select } from '@xui/react'
+import { Select } from '@xunserver/xui'
 
 <Select.Root defaultValue="aapl">
   <Select.Trigger aria-label="Symbol"><Select.Value /></Select.Trigger>
@@ -96,7 +96,7 @@ import { Select } from '@xui/react'
 </Select.Root>
 ```
 
-Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/select`. Only components that own browser state need a client boundary.
+Server-safe: import the namespace from `@xunserver/xui` or the part from `@xunserver/xui/select`. Only components that own browser state need a client boundary.
 
 ## Props
 
@@ -195,12 +195,12 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 
 **Classes**
 
-- `.xui-select-content`
-- `.xui-select-item`
-- `.xui-select-item-indicator`
-- `.xui-select-trigger`
-- `.xui-select-value`
-- `.xui-select-viewport`
+- `.x-select-content`
+- `.x-select-item`
+- `.x-select-item-indicator`
+- `.x-select-trigger`
+- `.x-select-value`
+- `.x-select-viewport`
 
 **Data attributes**
 
@@ -222,7 +222,7 @@ Provide an uncontrolled initial value with defaultValue and name the trigger.
 Published source: [`docs/examples/select/basic.tsx`](../examples/select/basic.tsx).
 
 ```tsx
-import { Select } from '@xui/react'
+import { Select } from '@xunserver/xui'
 
 export default function SelectBasic() {
   return (
@@ -250,7 +250,7 @@ Published source: [`docs/examples/select/controlled.tsx`](../examples/select/con
 
 ```tsx
 import { useState } from 'react'
-import { Select } from '@xui/react'
+import { Select } from '@xunserver/xui'
 
 export default function SelectControlled() {
   const [value, setValue] = useState('aapl')

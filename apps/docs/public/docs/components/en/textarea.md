@@ -2,8 +2,8 @@
 name: Textarea
 slug: textarea
 category: forms
-package: "@xui/react"
-importPath: "@xui/react/textarea"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/textarea"
 stability: stable
 since: 1.0.0-rc.0
 summary: Native multi-line text control.
@@ -27,7 +27,7 @@ a11y:
     - Provide a label through Field or aria-label; associate error text with the control.
 theming:
   classes:
-    - .xui-textarea
+    - .x-textarea
   dataAttributes:
     - data-disabled
     - data-invalid
@@ -62,12 +62,12 @@ Textarea is a native multi-line input with the XUI control surface.
 ## Usage
 
 ```tsx
-import { Textarea } from '@xui/react'
+import { Textarea } from '@xunserver/xui'
 
 <Textarea aria-label="Notes" rows={3} />
 ```
 
-Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/textarea`. Only components that own browser state need a client boundary.
+Server-safe: import the namespace from `@xunserver/xui` or the part from `@xunserver/xui/textarea`. Only components that own browser state need a client boundary.
 
 ## Props
 
@@ -113,7 +113,7 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 
 **Classes**
 
-- `.xui-textarea`
+- `.x-textarea`
 
 **Data attributes**
 
@@ -135,7 +135,7 @@ Enter multiple lines with a native textarea.
 Published source: [`docs/examples/textarea/basic.tsx`](../examples/textarea/basic.tsx).
 
 ```tsx
-import { Textarea } from '@xui/react'
+import { Textarea } from '@xunserver/xui'
 
 export default function TextareaBasic() {
   return (
@@ -153,7 +153,7 @@ Show disabled and read-only states.
 Published source: [`docs/examples/textarea/states.tsx`](../examples/textarea/states.tsx).
 
 ```tsx
-import { Field, Textarea } from '@xui/react'
+import { Field, Textarea } from '@xunserver/xui'
 
 export default function TextareaStates() {
   return (

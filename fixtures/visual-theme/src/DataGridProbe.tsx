@@ -6,7 +6,7 @@ import {
   type DataGridHandle,
   type DataGridRealtimeStore,
   type DataGridState,
-} from '@xui/data-grid'
+} from '@xunserver/xui/data-grid'
 
 type TradeRow = {
   id: string

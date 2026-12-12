@@ -30,7 +30,7 @@ test('boots with the complete shell and no page errors', async ({ page }) => {
 test('switches skins by attribute without reloading', async ({ page }) => {
   const root = page.getByTestId('terminal-root')
   const before = await root.evaluate((element) =>
-    getComputedStyle(element).getPropertyValue('--xui-background'),
+    getComputedStyle(element).getPropertyValue('--x-background'),
   )
   const navigation = page.evaluate(() => performance.getEntriesByType('navigation').length)
   let scriptRequests = 0
@@ -38,25 +38,25 @@ test('switches skins by attribute without reloading', async ({ page }) => {
     if (request.resourceType() === 'script') scriptRequests += 1
   })
   await page.getByTestId('skin-select').selectOption('company')
-  await expect(root).toHaveAttribute('data-xui-theme', 'company')
+  await expect(root).toHaveAttribute('data-x-theme', 'company')
   const after = await root.evaluate((element) =>
-    getComputedStyle(element).getPropertyValue('--xui-background'),
+    getComputedStyle(element).getPropertyValue('--x-background'),
   )
   expect(after).not.toBe(before)
   expect(await navigation).toBe(1)
   expect(scriptRequests).toBe(0)
   await page.getByTestId('skin-select').selectOption('trading-dark')
-  await expect(root).toHaveAttribute('data-xui-theme', 'trading-dark')
+  await expect(root).toHaveAttribute('data-x-theme', 'trading-dark')
 })
 
 test('switches density and changes control height', async ({ page }) => {
   const root = page.getByTestId('terminal-root')
   const buy = page.getByTestId('order-buy')
   await page.getByTestId('density-select').selectOption('compact')
-  await expect(root).toHaveAttribute('data-xui-density', 'compact')
+  await expect(root).toHaveAttribute('data-x-density', 'compact')
   const compact = await buy.evaluate((element) => element.getBoundingClientRect().height)
   await page.getByTestId('density-select').selectOption('comfortable')
-  await expect(root).toHaveAttribute('data-xui-density', 'comfortable')
+  await expect(root).toHaveAttribute('data-x-density', 'comfortable')
   const comfortable = await buy.evaluate((element) => element.getBoundingClientRect().height)
   expect(comfortable).toBeGreaterThan(compact)
 })
@@ -131,7 +131,7 @@ test('validates the order form and submits into the blotter', async ({ page }) =
   const countBefore = Number(await page.getByTestId('order-count').textContent())
   await expect(page.getByTestId('order-confirm-dialog')).toBeVisible()
   await page.getByTestId('order-confirm').click()
-  await expect(page.locator('.xui-toast')).toContainText('Buy order submitted')
+  await expect(page.locator('.x-toast')).toContainText('Buy order submitted')
   await page.getByRole('tab', { name: 'Orders' }).click()
   await expect(page.getByTestId('order-count')).toHaveText(String(countBefore + 1))
   await expect(page.getByTestId('blotter-grid').getByRole('row').nth(1)).toContainText('AAPL')
@@ -340,12 +340,12 @@ test('company Confirm dialog inherits company tokens', async ({ page }) => {
     probe.style.position = 'absolute'
     probe.style.visibility = 'hidden'
     element.appendChild(probe)
-    probe.style.backgroundColor = 'var(--xui-surface)'
-    probe.style.color = 'var(--xui-foreground)'
+    probe.style.backgroundColor = 'var(--x-surface)'
+    probe.style.color = 'var(--x-foreground)'
     const probeStyle = getComputedStyle(probe)
     const style = getComputedStyle(element)
     return {
-      theme: element.closest('[data-xui-theme]')?.getAttribute('data-xui-theme') ?? null,
+      theme: element.closest('[data-x-theme]')?.getAttribute('data-x-theme') ?? null,
       background: style.backgroundColor,
       expectedBackground: probeStyle.backgroundColor,
       color: style.color,

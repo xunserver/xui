@@ -3,7 +3,7 @@ import {
   NativeSelect,
   Toolbar,
   Tooltip,
-} from '@xui/react'
+} from '@xunserver/xui'
 import { marketData } from '../store/market-data-store.js'
 import { StrategyEditor } from '../domain/StrategyEditor.js'
 import { SymbolPicker } from '../domain/SymbolPicker.js'
@@ -33,7 +33,7 @@ export function TopToolbar({
 }: TopToolbarProps) {
   return (
     <header
-      className="flex shrink-0 flex-wrap items-center gap-2 border-b border-xui-border bg-xui-surface-raised p-2"
+      className="flex shrink-0 flex-wrap items-center gap-2 border-b border-x-border bg-x-surface-raised p-2"
       data-testid="top-toolbar"
     >
       <Toolbar.Root aria-label="Terminal actions" orientation="horizontal">
@@ -61,7 +61,7 @@ export function TopToolbar({
       </DropdownMenu.Root>
       <SymbolPicker value={selectedSymbol} onChange={onSelectSymbol} />
       <StrategyEditor />
-      <label className="ml-auto flex items-center gap-1 text-xs text-xui-muted-foreground">
+      <label className="ml-auto flex items-center gap-1 text-xs text-x-muted-foreground">
         Skin
         <NativeSelect
           data-testid="skin-select"
@@ -72,7 +72,7 @@ export function TopToolbar({
           <option value="company">Company</option>
         </NativeSelect>
       </label>
-      <label className="flex items-center gap-1 text-xs text-xui-muted-foreground">
+      <label className="flex items-center gap-1 text-xs text-x-muted-foreground">
         Density
         <NativeSelect
           data-testid="density-select"

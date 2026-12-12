@@ -1,0 +1,46 @@
+@import "./tokens.css";
+
+/*
+ * Official light companion to trading-dark. Applications opt in with
+ * data-x-theme="trading-light"; importing this file does not change the
+ * default dark theme.
+ */
+@layer x.tokens {
+  [data-x-theme='trading-light'] {
+    color-scheme: light;
+
+    --x-background: var(--x-gray-50);
+    --x-foreground: var(--x-gray-900);
+    --x-surface: var(--x-gray-0);
+    --x-surface-raised: var(--x-gray-0);
+    --x-surface-sunken: var(--x-gray-100);
+    --x-muted: var(--x-gray-100);
+    --x-muted-foreground: var(--x-gray-650);
+    --x-border: var(--x-gray-500);
+    --x-border-strong: var(--x-gray-600);
+    --x-primary: var(--x-blue-700);
+    --x-primary-foreground: var(--x-gray-0);
+    --x-danger: var(--x-red-700);
+    --x-success: var(--x-green-700);
+    --x-warning: var(--x-amber-700);
+    --x-info: var(--x-blue-700);
+    --x-focus-ring: var(--x-blue-600);
+    --x-shadow-floating: 0 8px 24px rgb(15 23 32 / 0.12);
+    --x-shadow-modal: 0 24px 64px rgb(15 23 32 / 0.2);
+    --x-radius-control: var(--x-radius-sm);
+    --x-radius-surface: var(--x-radius-md);
+    --x-radius-overlay: var(--x-radius-lg);
+    /*
+     * Optional trading domain tokens. Core components must not read these.
+     * BUY/SELL/BID/ASK are market vocabulary, not Core component variants.
+     */
+    --x-market-up: var(--x-green-700);
+    --x-market-down: var(--x-red-700);
+    --x-profit: var(--x-green-700);
+    --x-loss: var(--x-red-700);
+    --x-buy: var(--x-blue-700);
+    --x-sell: var(--x-red-700);
+    --x-bid: var(--x-blue-700);
+    --x-ask: var(--x-red-700);
+  }
+}

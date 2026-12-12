@@ -1,4 +1,4 @@
-import { Field, Input } from '@xui/react'
+import { Field, Input } from '@xunserver/xui'
 
 export default function FieldBasic() {
   return (

@@ -21,9 +21,9 @@ function publicDeclarationClosure(entry: string): string[] {
   return sources
 }
 
-describe('@xui/react public surface', () => {
+describe('@xunserver/xui public surface', () => {
   it('exports the Phase 3 components and no composition aliases', () => {
-    const source = readRepoText('packages/react/src/index.ts')
+    const source = readRepoText('packages/xui/src/index.ts')
     expect(source).toContain('VisuallyHidden')
     expect(source).toContain('Button')
     expect(source).toContain('Field')
@@ -37,7 +37,7 @@ describe('@xui/react public surface', () => {
 
   it('keeps engine types out of the public declaration closure', () => {
     const closure = publicDeclarationClosure(
-      path.join(repoRoot(), 'packages/react/dist/index.d.ts'),
+      path.join(repoRoot(), 'packages/xui/dist/index.d.ts'),
     )
     expect(closure.length).toBeGreaterThan(0)
     const text = closure.join('\n')
@@ -57,18 +57,18 @@ describe('@xui/react public surface', () => {
   })
 
   it('ships the documented component CSS without engine variables', () => {
-    const css = readRepoText('packages/react/src/styles.css')
-    expect(css).toContain('.xui-visually-hidden')
-    expect(css).toContain('.xui-button')
-    expect(css).toContain('.xui-input')
-    expect(css).toContain('.xui-field')
-    expect(css).toContain('.xui-popover-content')
-    expect(css).toContain('.xui-dialog-content')
+    const css = readRepoText('packages/xui/src/styles.css')
+    expect(css).toContain('.x-visually-hidden')
+    expect(css).toContain('.x-button')
+    expect(css).toContain('.x-input')
+    expect(css).toContain('.x-field')
+    expect(css).toContain('.x-popover-content')
+    expect(css).toContain('.x-dialog-content')
     expect(css).not.toMatch(/--radix-/)
   })
 
   it('keeps the public export map free of internal subpaths', () => {
-    const pkg = readRepoJson<{ exports: Record<string, unknown> }>('packages/react/package.json')
+    const pkg = readRepoJson<{ exports: Record<string, unknown> }>('packages/xui/package.json')
     expect(Object.keys(pkg.exports)).toEqual(
       expect.arrayContaining([
         '.',

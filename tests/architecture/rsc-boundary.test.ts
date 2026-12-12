@@ -58,8 +58,8 @@ function topLevelBrowserGlobals(file: string): string[] {
 describe('RSC / SSR module top-level', () => {
   it('does not touch browser globals at module top level in published TS/JS', () => {
     const roots = [
-      path.join(repoRoot(), 'packages/react/src'),
-      path.join(repoRoot(), 'packages/data-grid/src'),
+      path.join(repoRoot(), 'packages/xui/src'),
+      path.join(repoRoot(), 'packages/xui/src/data-grid'),
     ]
     const hits: string[] = []
     for (const root of roots) {
@@ -73,7 +73,7 @@ describe('RSC / SSR module top-level', () => {
   })
 
   it('finds a top-level browser global and allows one inside a function', () => {
-    const dir = mkdtempSync(path.join(os.tmpdir(), 'xui-rsc-'))
+    const dir = mkdtempSync(path.join(os.tmpdir(), 'x-rsc-'))
     const file = path.join(dir, 'probe.ts')
 
     writeFileSync(file, 'export const width = window.innerWidth\n')

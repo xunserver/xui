@@ -3,7 +3,7 @@ import { act, createElement, type ReactElement } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { DataGrid } from '../../packages/data-grid/src/data-grid.tsx'
+import { DataGrid } from '../../packages/xui/src/data-grid/data-grid.tsx'
 import type {
   DataGridCellKey,
   DataGridColumn,
@@ -11,7 +11,7 @@ import type {
   DataGridProps,
   DataGridRealtimeStore,
   DataGridState,
-} from '../../packages/data-grid/src/types.ts'
+} from '../../packages/xui/src/data-grid/types.ts'
 
 ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 
@@ -155,7 +155,7 @@ describe('DataGrid rendering', () => {
     expect(view.container.querySelector('[role="grid"]')?.getAttribute('aria-rowcount')).toBe(
       '2',
     )
-    const emptyRow = view.container.querySelector('.xui-data-grid-empty')
+    const emptyRow = view.container.querySelector('.x-data-grid-empty')
     expect(emptyRow?.getAttribute('aria-rowindex')).toBe('2')
     expect(emptyRow?.querySelector('[role="gridcell"]')?.getAttribute('aria-colindex')).toBe(
       '1',
@@ -633,7 +633,7 @@ describe('DataGrid review regressions', () => {
 
     const firstRowId =
       view.container
-        .querySelector('.xui-data-grid-body [role="row"]')
+        .querySelector('.x-data-grid-body [role="row"]')
         ?.getAttribute('data-row-id') ?? ''
     expect(firstRowId).not.toBe('')
     act(() => (cell(view.container, firstRowId, 'symbol') as HTMLElement).click())

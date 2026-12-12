@@ -1,8 +1,6 @@
 import { copyFileSync, mkdirSync, readdirSync, statSync } from 'node:fs'
 import path from 'node:path'
 
-const packages = ['react', 'data-grid']
-
 function copyCss(fromDir, toDir) {
   if (!existsDir(fromDir)) {
     return
@@ -28,6 +26,4 @@ function existsDir(dir) {
   }
 }
 
-for (const pkg of packages) {
-  copyCss(path.join('packages', pkg, 'src'), path.join('packages', pkg, 'dist'))
-}
+copyCss(path.join('packages', 'xui', 'src'), path.join('packages', 'xui', 'dist'))

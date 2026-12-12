@@ -1,4 +1,4 @@
-import { NumberField } from '@xui/react'
+import { NumberField } from '@xunserver/xui'
 
 export default function NumberFieldBasic() {
   return (

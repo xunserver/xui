@@ -1,4 +1,4 @@
-import { Button, Dialog, Popover } from '@xui/react'
+import { Button, Dialog, Popover } from '@xunserver/xui'
 import { ComponentProbe } from './ComponentProbe.tsx'
 import { DataGridProbe } from './DataGridProbe.tsx'
 import { DatePickerLocaleProbe } from './DatePickerLocaleProbe.tsx'
@@ -20,11 +20,11 @@ const probeDensity = probeParams?.get('density') ?? 'compact'
 
 export function App() {
   return (
-    <div data-xui-theme="trading-dark" data-xui-density="compact" data-testid="theme-scope">
+    <div data-x-theme="trading-dark" data-x-density="compact" data-testid="theme-scope">
       <h1>XUI vite-react fixture</h1>
       <div
-        data-xui-theme="trading-light"
-        data-xui-density="comfortable"
+        data-x-theme="trading-light"
+        data-x-density="comfortable"
         data-testid="nested-scope"
       >
         nested light / comfortable
@@ -46,14 +46,14 @@ export function App() {
         <ScopedChoiceProbe />
       </div>
       <div
-        className="xui-layer-probe bg-xui-surface text-xui-foreground"
+        className="x-layer-probe bg-x-surface text-x-foreground"
         data-testid="tailwind-probe"
       >
         tailwind bridge and layer precedence
       </div>
       <OverlayProbe />
       <ComponentProbe />
-      <div data-xui-theme={probeTheme} data-xui-density={probeDensity} data-testid="datagrid-scope">
+      <div data-x-theme={probeTheme} data-x-density={probeDensity} data-testid="datagrid-scope">
         <DataGridProbe />
       </div>
       <Phase5Probe />

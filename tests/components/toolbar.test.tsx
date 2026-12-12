@@ -8,7 +8,7 @@ import {
   ToolbarLink,
   ToolbarRoot,
   ToolbarSeparator,
-} from '../../packages/react/src/toolbar/index.ts'
+} from '../../packages/xui/src/toolbar/index.ts'
 
 ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 
@@ -45,7 +45,7 @@ describe('Toolbar public parts', () => {
         createElement(ToolbarItem, null, 'Save'),
       ),
     )
-    const toolbar = container.querySelector('.xui-toolbar')!
+    const toolbar = container.querySelector('.x-toolbar')!
     expect(toolbar.getAttribute('role')).toBe('toolbar')
     expect(toolbar.getAttribute('aria-label')).toBe('Actions')
     expect(toolbar.getAttribute('aria-orientation')).toBe('horizontal')
@@ -59,9 +59,9 @@ describe('Toolbar public parts', () => {
         createElement(ToolbarItem, null, 'Save'),
       ),
     )
-    const item = container.querySelector('.xui-toolbar-item')!
+    const item = container.querySelector('.x-toolbar-item')!
     expect(item.tagName).toBe('BUTTON')
-    expect(item.classList.contains('xui-button')).toBe(true)
+    expect(item.classList.contains('x-button')).toBe(true)
     expect(item.getAttribute('data-variant')).toBe('ghost')
     expect(item.getAttribute('data-size')).toBe('sm')
   })
@@ -74,7 +74,7 @@ describe('Toolbar public parts', () => {
         createElement(ToolbarLink, { href: '#help' }, 'Help'),
       ),
     )
-    const link = container.querySelector('.xui-toolbar-link')!
+    const link = container.querySelector('.x-toolbar-link')!
     expect(link.tagName).toBe('A')
     expect(link.getAttribute('href')).toBe('#help')
   })
@@ -87,7 +87,7 @@ describe('Toolbar public parts', () => {
         createElement(ToolbarSeparator, { 'data-testid': 'sep' }),
       ),
     )
-    expect(horizontal.querySelector('.xui-toolbar-separator')?.getAttribute('data-orientation')).toBe(
+    expect(horizontal.querySelector('.x-toolbar-separator')?.getAttribute('data-orientation')).toBe(
       'vertical',
     )
 
@@ -98,7 +98,7 @@ describe('Toolbar public parts', () => {
         createElement(ToolbarSeparator, { 'data-testid': 'sep' }),
       ),
     )
-    const separators = vertical.querySelectorAll('.xui-toolbar-separator')
+    const separators = vertical.querySelectorAll('.x-toolbar-separator')
     expect(separators[separators.length - 1]?.getAttribute('data-orientation')).toBe('horizontal')
   })
 
@@ -111,7 +111,7 @@ describe('Toolbar public parts', () => {
         createElement(ToolbarItem, { loading: true, onClick }, 'Saving'),
       ),
     )
-    const item = container.querySelector('.xui-toolbar-item') as HTMLButtonElement
+    const item = container.querySelector('.x-toolbar-item') as HTMLButtonElement
     expect(item.getAttribute('aria-busy')).toBe('true')
     act(() => item.click())
     expect(onClick).not.toHaveBeenCalled()

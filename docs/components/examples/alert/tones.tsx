@@ -1,4 +1,4 @@
-import { Alert } from '@xui/react'
+import { Alert } from '@xunserver/xui'
 
 export default function AlertTones() {
   return (

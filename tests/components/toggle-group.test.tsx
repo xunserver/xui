@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { createElement } from 'react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { ToggleGroup } from '../../packages/react/src/toggle-group/index.ts'
+import { ToggleGroup } from '../../packages/xui/src/toggle-group/index.ts'
 import { click, render } from './test-helpers.tsx'
 
 afterEach(() => {
@@ -19,8 +19,8 @@ describe('ToggleGroup', () => {
         createElement(ToggleGroup.Item, { value: 'center' }, 'Center'),
       ),
     )
-    const items = [...view.container.querySelectorAll('.xui-toggle-group-item')]
-    expect(view.container.querySelector('.xui-toggle-group')).not.toBeNull()
+    const items = [...view.container.querySelectorAll('.x-toggle-group-item')]
+    expect(view.container.querySelector('.x-toggle-group')).not.toBeNull()
     expect(items[0]!.getAttribute('role')).toBe('radio')
     expect(items[0]!.getAttribute('aria-checked')).toBe('true')
     expect(items[1]!.getAttribute('aria-checked')).toBe('false')
@@ -42,7 +42,7 @@ describe('ToggleGroup', () => {
         createElement(ToggleGroup.Item, { value: 'italic' }, 'Italic'),
       ),
     )
-    const items = [...view.container.querySelectorAll('.xui-toggle-group-item')]
+    const items = [...view.container.querySelectorAll('.x-toggle-group-item')]
     expect(items[0]!.getAttribute('aria-pressed')).toBe('true')
 
     click(items[1]!)
@@ -59,8 +59,8 @@ describe('ToggleGroup', () => {
         createElement(ToggleGroup.Item, { value: 'a', variant: 'primary', size: 'sm' }, 'A'),
       ),
     )
-    const group = view.container.querySelector('.xui-toggle-group')!
-    const item = view.container.querySelector('.xui-toggle-group-item')!
+    const group = view.container.querySelector('.x-toggle-group')!
+    const item = view.container.querySelector('.x-toggle-group-item')!
     expect(group.getAttribute('data-orientation')).toBe('vertical')
     expect(item.getAttribute('data-variant')).toBe('primary')
     expect(item.getAttribute('data-size')).toBe('sm')

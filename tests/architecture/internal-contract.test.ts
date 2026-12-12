@@ -4,7 +4,7 @@ import { pathToFileURL } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import { repoRoot, readRepoText } from './helpers.ts'
 
-const internalRoot = path.join(repoRoot(), 'packages/react/src/internal')
+const internalRoot = path.join(repoRoot(), 'packages/xui/src/internal')
 
 function walk(dir: string): string[] {
   const out: string[] = []
@@ -78,7 +78,7 @@ describe('internal engine boundary', () => {
     const contextDir = path.join(internalRoot, 'context')
     for (const file of walk(contextDir)) {
       const source = readFileSync(file, 'utf8')
-      expect(source).not.toMatch(/--xui-/)
+      expect(source).not.toMatch(/--x-/)
       expect(source).not.toMatch(/\btokens?\b/i)
     }
   })
@@ -89,7 +89,7 @@ describe('internal engine boundary', () => {
       (name) => /\.(ts|tsx)$/.test(name) && name !== 'index.ts',
     )
     expect(modules.length).toBeGreaterThan(0)
-    const publicSources = walk(path.join(repoRoot(), 'packages/react/src'))
+    const publicSources = walk(path.join(repoRoot(), 'packages/xui/src'))
       .filter((file) => !file.startsWith(path.join(internalRoot) + path.sep))
       .map((file) => readFileSync(file, 'utf8'))
       .join('\n')
@@ -100,7 +100,7 @@ describe('internal engine boundary', () => {
   })
 
   it('imports every built internal module without browser globals at module top level', async () => {
-    const distRoot = path.join(repoRoot(), 'packages/react/dist/internal')
+    const distRoot = path.join(repoRoot(), 'packages/xui/dist/internal')
     const modules = walk(distRoot).filter((file) => file.endsWith('.js'))
     expect(modules.length).toBeGreaterThan(0)
     for (const file of modules) {
@@ -111,7 +111,7 @@ describe('internal engine boundary', () => {
 
 describe('public internal documentation', () => {
   it('documents only the accepted engine metadata range', () => {
-    for (const relative of ['packages/react/src/styles.css', 'packages/react/README.md']) {
+    for (const relative of ['packages/xui/src/styles.css', 'packages/xui/README.md']) {
       const source = readRepoText(relative)
       expect(source).not.toMatch(/--radix-/)
       expect(source).not.toMatch(/--floating-ui-/)

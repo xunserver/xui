@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Button } from '@xui/react'
+import { Button } from '@xunserver/xui'
 import { ui } from '../i18n'
 import type { Lang } from '../router'
 
@@ -9,7 +9,7 @@ const ORDER: Density[] = ['compact', 'default', 'comfortable']
 
 function readStoredDensity(): Density {
   if (typeof window === 'undefined') return 'default'
-  const stored = window.localStorage.getItem('xui-docs-density')
+  const stored = window.localStorage.getItem('x-docs-density')
   return stored === 'compact' || stored === 'comfortable' ? stored : 'default'
 }
 
@@ -27,15 +27,15 @@ export function DensityToggle({ lang }: { lang: Lang }) {
   useEffect(() => {
     const stored = readStoredDensity()
     setDensity(stored)
-    document.documentElement.dataset.xuiDensity = stored
+    document.documentElement.dataset.xDensity = stored
   }, [])
 
   const cycle = () => {
     const index = ORDER.indexOf(density)
     const next = ORDER[(index + 1) % ORDER.length] ?? 'default'
     setDensity(next)
-    document.documentElement.dataset.xuiDensity = next
-    window.localStorage.setItem('xui-docs-density', next)
+    document.documentElement.dataset.xDensity = next
+    window.localStorage.setItem('x-docs-density', next)
   }
 
   const label = `${strings.densityLabel}${strings.labelSeparator}${labelFor(density, lang)}`

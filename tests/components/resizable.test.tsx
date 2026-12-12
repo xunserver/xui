@@ -7,11 +7,11 @@ import {
   ResizableHandle,
   ResizablePanel,
   ResizableRoot,
-} from '../../packages/react/src/resizable/index.ts'
+} from '../../packages/xui/src/resizable/index.ts'
 import {
   fromResizableLayout,
   toResizableLayout,
-} from '../../packages/react/src/internal/layout/index.ts'
+} from '../../packages/xui/src/internal/layout/index.ts'
 
 ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 
@@ -72,11 +72,11 @@ describe('Resizable public parts', () => {
         createElement(ResizablePanel, { id: 'main' }, 'Main'),
       ),
     )
-    expect(container.querySelector('.xui-resizable-root')?.getAttribute('data-orientation')).toBe(
+    expect(container.querySelector('.x-resizable-root')?.getAttribute('data-orientation')).toBe(
       'horizontal',
     )
-    expect(container.querySelector('.xui-resizable-panel')).not.toBeNull()
-    expect(container.querySelector('.xui-resizable-handle')?.getAttribute('data-orientation')).toBe(
+    expect(container.querySelector('.x-resizable-panel')).not.toBeNull()
+    expect(container.querySelector('.x-resizable-handle')?.getAttribute('data-orientation')).toBe(
       'vertical',
     )
   })

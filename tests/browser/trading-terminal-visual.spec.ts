@@ -346,9 +346,9 @@ test.describe('trading terminal visual evidence', () => {
         if (state === 'submitting') {
           await expect(page.getByTestId('order-confirm')).toHaveAttribute('data-loading', '')
           await shot('widget-order-entry--submitting', container)
-          await expect(page.locator('.xui-toast')).toBeVisible()
+          await expect(page.locator('.x-toast')).toBeVisible()
         } else {
-          await expect(page.locator('.xui-toast')).toContainText('Buy order submitted')
+          await expect(page.locator('.x-toast')).toContainText('Buy order submitted')
           await shot('widget-order-entry--success')
         }
         continue
@@ -384,7 +384,7 @@ test.describe('trading terminal visual evidence', () => {
       } else if (state === 'saved') {
         await page.getByTestId('strategy-name').fill('Momentum v2')
         await page.getByTestId('strategy-save').click()
-        await expect(page.locator('.xui-toast')).toContainText('Strategy saved')
+        await expect(page.locator('.x-toast')).toContainText('Strategy saved')
         await shot('widget-strategy-editor--saved')
       } else {
         await shot('widget-strategy-editor--open')

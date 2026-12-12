@@ -146,7 +146,7 @@ const zh: UiStrings = {
   statusUpdated: '最后更新',
   statusLastUpdated: '最后更新',
   homeLede: (coreVersion, gridVersion) =>
-    `XUI 是面向高密度桌面界面的 React 组件库。每个公开组件都有 Markdown 片段、生成的属性表、经过测试的示例，以及清单中的机器可读条目。本站跟踪 Core ${coreVersion} 与 DataGrid ${gridVersion} beta；请固定已发布版本。`,
+    `XUI 是面向高密度桌面界面的 React 组件库。每个公开组件都有 Markdown 片段、生成的属性表、经过测试的示例，以及清单中的机器可读条目。本站跟踪单包 ${coreVersion}，DataGrid 以 ${gridVersion} beta 随同一版本发布；请固定已发布版本。`,
   browseComponents: (count) => `浏览 ${count} 个 Core 组件`,
   openDemo: '打开在线演示',
   readLlms: '阅读 llms.txt',
@@ -164,7 +164,7 @@ const zh: UiStrings = {
   componentsEyebrow: '组件',
   componentsTitle: '全部组件',
   componentsLede: (core) =>
-    `${core} 个 Core 组件，以及独立的 beta DataGrid。每个条目都有片段、生成的属性和至少一个真实示例。`,
+    `${core} 个 Core 组件，以及同一包内的 DataGrid beta 子路径。每个条目都有片段、生成的属性和至少一个真实示例。`,
   guideEyebrow: '指南',
   aiGuideLede: '本页渲染生成的中文 llms.txt 指南；同样的文本会作为产物发布，供不渲染 HTML 的代理读取。',
   tokenManifest: '令牌清单',
@@ -259,7 +259,7 @@ const en: UiStrings = {
   statusUpdated: 'Last updated',
   statusLastUpdated: 'Last updated',
   homeLede: (coreVersion, gridVersion) =>
-    `XUI is a React component library for dense desktop interfaces. Every public component has a Markdown fragment, a generated props table, tested examples, and a machine-readable entry in the manifest. This site tracks Core ${coreVersion} and DataGrid ${gridVersion} beta; pin the published versions.`,
+    `XUI is a React component library for dense desktop interfaces. Every public component has a Markdown fragment, a generated props table, tested examples, and a machine-readable entry in the manifest. This site tracks the single package ${coreVersion}; DataGrid ships at ${gridVersion} beta in the same version.`,
   browseComponents: (count) => `Browse ${count} Core components`,
   openDemo: 'Open the live demo',
   readLlms: 'Read llms.txt',
@@ -277,7 +277,7 @@ const en: UiStrings = {
   componentsEyebrow: 'Components',
   componentsTitle: 'All components',
   componentsLede: (core) =>
-    `${core} Core components plus the separate beta DataGrid. Every entry has a fragment, generated props, and at least one real example.`,
+    `${core} Core components plus the DataGrid beta subpath in the same package. Every entry has a fragment, generated props, and at least one real example.`,
   guideEyebrow: 'Guide',
   aiGuideLede:
     'This page renders the generated llms guide. The same text is published at the artifact root for agents that do not render HTML.',

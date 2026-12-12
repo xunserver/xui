@@ -2,10 +2,10 @@
 import { act, useState, type ReactElement } from 'react'
 import { createRoot } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { DatePicker } from '../../packages/react/src/date-picker/index.ts'
-import { Field } from '../../packages/react/src/field/index.ts'
-import { LocaleProvider } from '../../packages/react/src/locale/index.ts'
-import type { XuiDate } from '../../packages/react/src/shared/date-types.ts'
+import { DatePicker } from '../../packages/xui/src/date-picker/index.ts'
+import { Field } from '../../packages/xui/src/field/index.ts'
+import { LocaleProvider } from '../../packages/xui/src/locale/index.ts'
+import type { XDate } from '../../packages/xui/src/shared/date-types.ts'
 
 ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 
@@ -48,15 +48,15 @@ function render(element: ReactElement) {
 }
 
 interface PickerProps {
-  value?: XuiDate | null
-  defaultValue?: XuiDate | null
-  min?: XuiDate
-  max?: XuiDate
-  isDateDisabled?: (date: XuiDate) => boolean
+  value?: XDate | null
+  defaultValue?: XDate | null
+  min?: XDate
+  max?: XDate
+  isDateDisabled?: (date: XDate) => boolean
   open?: boolean
   defaultOpen?: boolean
   onOpenChange?: (open: boolean) => void
-  onValueChange?: (value: XuiDate | null) => void
+  onValueChange?: (value: XDate | null) => void
   onInvalidChange?: (invalid: boolean) => void
   name?: string
   form?: string
@@ -167,14 +167,14 @@ function hiddenInput(container: Element): HTMLInputElement {
 }
 
 /** The civil date the visible segments spell, or null when it is not committable. */
-function visibleDate(container: Element): XuiDate | null {
+function visibleDate(container: Element): XDate | null {
   const text = (type: string) =>
     segment(container, type as 'month' | 'day' | 'year').textContent ?? ''
   const year = text('year')
   const month = text('month')
   const day = text('day')
   if (!/^\d{4}$/.test(year) || !/^\d+$/.test(month) || !/^\d+$/.test(day)) return null
-  return `${year}-${String(Number(month)).padStart(2, '0')}-${String(Number(day)).padStart(2, '0')}` as XuiDate
+  return `${year}-${String(Number(month)).padStart(2, '0')}-${String(Number(day)).padStart(2, '0')}` as XDate
 }
 
 function ControlledTypingPicker({
@@ -182,9 +182,9 @@ function ControlledTypingPicker({
   onValueChange,
 }: {
   locale?: string
-  onValueChange?: (value: XuiDate | null) => void
+  onValueChange?: (value: XDate | null) => void
 }) {
-  const [value, setValue] = useState<XuiDate | null>(null)
+  const [value, setValue] = useState<XDate | null>(null)
   return (
     <LocaleProvider locale={locale}>
       <DatePicker.Root
@@ -210,12 +210,12 @@ function ControlledValuePicker({
   onValueChange,
   onInvalidChange,
 }: {
-  initial: XuiDate
+  initial: XDate
   locale?: string
-  onValueChange?: (value: XuiDate | null) => void
+  onValueChange?: (value: XDate | null) => void
   onInvalidChange?: (invalid: boolean) => void
 }) {
-  const [value, setValue] = useState<XuiDate | null>(initial)
+  const [value, setValue] = useState<XDate | null>(initial)
   return (
     <LocaleProvider locale={locale}>
       <DatePicker.Root
@@ -236,7 +236,7 @@ function ControlledValuePicker({
   )
 }
 
-function FormPicker({ onValueChange }: { onValueChange?: (value: XuiDate | null) => void }) {
+function FormPicker({ onValueChange }: { onValueChange?: (value: XDate | null) => void }) {
   return (
     <LocaleProvider locale="en-US">
       <form data-testid="date-form" onSubmit={(event) => event.preventDefault()}>
@@ -254,7 +254,7 @@ describe('DatePicker', () => {
     const view = renderPicker({ defaultValue: '2026-03-05' })
     const field = view.container.querySelector('[data-testid="date-picker-input"]')
     expect(field).not.toBeNull()
-    expect(view.container.querySelectorAll('.xui-date-picker-segment').length).toBeGreaterThan(2)
+    expect(view.container.querySelectorAll('.x-date-picker-segment').length).toBeGreaterThan(2)
     expect(hiddenInput(view.container).value).toBe('2026-03-05')
   })
 
@@ -266,10 +266,10 @@ describe('DatePicker', () => {
       onInvalidChange,
     })
     expect(onInvalidChange).toHaveBeenCalledWith(true)
-    expect(view.container.querySelector('.xui-date-picker')?.hasAttribute('data-invalid')).toBe(true)
+    expect(view.container.querySelector('.x-date-picker')?.hasAttribute('data-invalid')).toBe(true)
     view.unmount()
     const valid = renderPicker({ value: '2026-03-01', min: '2026-02-01', onInvalidChange })
-    expect(valid.container.querySelector('.xui-date-picker')?.hasAttribute('data-invalid')).toBe(false)
+    expect(valid.container.querySelector('.x-date-picker')?.hasAttribute('data-invalid')).toBe(false)
   })
 
   it('wires name/form and disables clear/trigger when disabled', () => {
@@ -335,7 +335,7 @@ describe('DatePicker disabled and read-only', () => {
   it('readOnly pasting does not change the value', () => {
     const onValueChange = vi.fn()
     const view = renderPicker({ defaultValue: '2026-03-05', readOnly: true, onValueChange })
-    const field = view.container.querySelector('.xui-date-picker-field') as HTMLElement
+    const field = view.container.querySelector('.x-date-picker-field') as HTMLElement
     const trigger = view.container.querySelector(
       '[data-testid="date-picker-trigger"]',
     ) as HTMLButtonElement
@@ -363,7 +363,7 @@ describe('DatePicker disabled and read-only', () => {
   it('disabled ignores typing, paste, backspace, and calendar trigger', () => {
     const onValueChange = vi.fn()
     const view = renderPicker({ defaultValue: '2026-03-05', disabled: true, onValueChange })
-    const field = view.container.querySelector('.xui-date-picker-field') as HTMLElement
+    const field = view.container.querySelector('.x-date-picker-field') as HTMLElement
     const trigger = view.container.querySelector(
       '[data-testid="date-picker-trigger"]',
     ) as HTMLButtonElement
@@ -461,7 +461,7 @@ describe('DatePicker invalid input', () => {
     expect(onValueChange).not.toHaveBeenCalled()
     expect(hiddenInput(view.container).value).toBe('')
     expect(onInvalidChange).toHaveBeenLastCalledWith(true)
-    expect(view.container.querySelector('.xui-date-picker')?.hasAttribute('data-invalid')).toBe(true)
+    expect(view.container.querySelector('.x-date-picker')?.hasAttribute('data-invalid')).toBe(true)
 
     const year = segment(view.container, 'year')
     act(() => year.focus())
@@ -484,7 +484,7 @@ describe('DatePicker invalid input', () => {
     advance(300)
     expect(onValueChange).not.toHaveBeenCalled()
     expect(hiddenInput(view.container).value).toBe('')
-    expect(view.container.querySelector('.xui-date-picker')?.hasAttribute('data-invalid')).toBe(true)
+    expect(view.container.querySelector('.x-date-picker')?.hasAttribute('data-invalid')).toBe(true)
 
     typeKeys(view.container, 'year', '6')
     advance(300)
@@ -506,7 +506,7 @@ describe('DatePicker invalid input', () => {
     advance(300)
     expect(onValueChange).not.toHaveBeenCalled()
     expect(onInvalidChange).toHaveBeenLastCalledWith(true)
-    expect(view.container.querySelector('.xui-date-picker')?.hasAttribute('data-invalid')).toBe(true)
+    expect(view.container.querySelector('.x-date-picker')?.hasAttribute('data-invalid')).toBe(true)
     expect(hiddenInput(view.container).value).toBe('')
   })
 
@@ -525,7 +525,7 @@ describe('DatePicker invalid input', () => {
 
     expect(onValueChange).not.toHaveBeenCalled()
     expect(hiddenInput(view.container).value).toBe('2026-03-05')
-    expect(view.container.querySelector('.xui-date-picker')?.hasAttribute('data-invalid')).toBe(true)
+    expect(view.container.querySelector('.x-date-picker')?.hasAttribute('data-invalid')).toBe(true)
     expect(onInvalidChange).toHaveBeenLastCalledWith(true)
   })
 
@@ -537,13 +537,13 @@ describe('DatePicker invalid input', () => {
       onValueChange,
       onInvalidChange,
     })
-    const field = view.container.querySelector('.xui-date-picker-field') as HTMLElement
+    const field = view.container.querySelector('.x-date-picker-field') as HTMLElement
 
     paste(field, '2026-02-30')
 
     expect(onValueChange).not.toHaveBeenCalled()
     expect(hiddenInput(view.container).value).toBe('2026-03-05')
-    expect(view.container.querySelector('.xui-date-picker')?.hasAttribute('data-invalid')).toBe(true)
+    expect(view.container.querySelector('.x-date-picker')?.hasAttribute('data-invalid')).toBe(true)
     expect(onInvalidChange).toHaveBeenLastCalledWith(true)
     expect(segment(view.container, 'month').textContent).toBe('3')
     expect(segment(view.container, 'day').textContent).toBe('5')
@@ -564,7 +564,7 @@ describe('DatePicker invalid input', () => {
 
     expect(onValueChange).not.toHaveBeenCalled()
     expect(hiddenInput(view.container).value).toBe('2026-03-05')
-    expect(view.container.querySelector('.xui-date-picker')?.hasAttribute('data-invalid')).toBe(true)
+    expect(view.container.querySelector('.x-date-picker')?.hasAttribute('data-invalid')).toBe(true)
     expect(onInvalidChange).toHaveBeenLastCalledWith(true)
   })
 
@@ -582,7 +582,7 @@ describe('DatePicker invalid input', () => {
 
     expect(onValueChange).not.toHaveBeenCalled()
     expect(hiddenInput(view.container).value).toBe('2026-03-05')
-    expect(view.container.querySelector('.xui-date-picker')?.hasAttribute('data-invalid')).toBe(true)
+    expect(view.container.querySelector('.x-date-picker')?.hasAttribute('data-invalid')).toBe(true)
     expect(onInvalidChange).toHaveBeenLastCalledWith(true)
   })
 
@@ -595,7 +595,7 @@ describe('DatePicker invalid input', () => {
       onValueChange,
       onInvalidChange,
     })
-    paste(view.container.querySelector('.xui-date-picker-field') as HTMLElement, '2026-03-10')
+    paste(view.container.querySelector('.x-date-picker-field') as HTMLElement, '2026-03-10')
 
     expect(onValueChange).not.toHaveBeenCalled()
     expect(hiddenInput(view.container).value).toBe('2026-03-05')
@@ -611,7 +611,7 @@ describe('DatePicker invalid input', () => {
       onValueChange,
       onInvalidChange,
     })
-    paste(view.container.querySelector('.xui-date-picker-field') as HTMLElement, '2026-03-10')
+    paste(view.container.querySelector('.x-date-picker-field') as HTMLElement, '2026-03-10')
 
     expect(onValueChange).not.toHaveBeenCalled()
     expect(hiddenInput(view.container).value).toBe('2026-03-05')
@@ -642,12 +642,12 @@ describe('DatePicker invalid input', () => {
   it('rejects pasted month 13 and nonexistent dates without changing the value', () => {
     const onValueChange = vi.fn()
     const view = renderPicker({ defaultValue: '2026-03-05', onValueChange })
-    const field = view.container.querySelector('.xui-date-picker-field') as HTMLElement
+    const field = view.container.querySelector('.x-date-picker-field') as HTMLElement
 
     paste(field, '2026-13-05')
     expect(onValueChange).not.toHaveBeenCalled()
     expect(hiddenInput(view.container).value).toBe('2026-03-05')
-    expect(view.container.querySelector('.xui-date-picker')?.hasAttribute('data-invalid')).toBe(true)
+    expect(view.container.querySelector('.x-date-picker')?.hasAttribute('data-invalid')).toBe(true)
 
     paste(field, '2026-02-30')
     expect(onValueChange).not.toHaveBeenCalled()
@@ -666,7 +666,7 @@ describe('DatePicker invalid input', () => {
       min: '2026-03-06',
       onValueChange,
     })
-    expect(view.container.querySelector('.xui-date-picker')?.hasAttribute('data-invalid')).toBe(true)
+    expect(view.container.querySelector('.x-date-picker')?.hasAttribute('data-invalid')).toBe(true)
     expect(hiddenInput(view.container).value).toBe('2026-03-05')
     expect(onValueChange).not.toHaveBeenCalled()
   })
@@ -695,7 +695,7 @@ describe('DatePicker locale-order typing', () => {
     ],
   } as const
 
-  function startView(mode: 'uncontrolled' | 'controlled', locale: string, onChange?: (v: XuiDate | null) => void) {
+  function startView(mode: 'uncontrolled' | 'controlled', locale: string, onChange?: (v: XDate | null) => void) {
     return mode === 'controlled'
       ? render(<ControlledTypingPicker locale={locale} onValueChange={onChange} />)
       : renderPicker({ locale, onValueChange: onChange })
@@ -851,13 +851,13 @@ describe('DatePicker commit triggers', () => {
     advance(5000)
     expect(onValueChange).not.toHaveBeenCalled()
     expect(hiddenInput(view.container).value).toBe('')
-    expect(view.container.querySelector('.xui-date-picker')?.hasAttribute('data-invalid')).toBe(true)
+    expect(view.container.querySelector('.x-date-picker')?.hasAttribute('data-invalid')).toBe(true)
   })
 
   it('paste of a complete ISO date commits once', () => {
     const onValueChange = vi.fn()
     const view = renderPicker({ onValueChange })
-    paste(view.container.querySelector('.xui-date-picker-field') as HTMLElement, '2026-04-02')
+    paste(view.container.querySelector('.x-date-picker-field') as HTMLElement, '2026-04-02')
     expect(onValueChange).toHaveBeenCalledTimes(1)
     expect(onValueChange).toHaveBeenCalledWith('2026-04-02')
     expect(segment(view.container, 'year').textContent).toBe('2026')
@@ -887,7 +887,7 @@ describe('DatePicker native keyboard behavior', () => {
     expect(segment(view.container, 'day').textContent).toBe('6')
     expect(onValueChange).not.toHaveBeenCalled()
     expect(hiddenInput(view.container).value).toBe('2026-03-05')
-    expect(view.container.querySelector('.xui-date-picker')?.hasAttribute('data-invalid')).toBe(true)
+    expect(view.container.querySelector('.x-date-picker')?.hasAttribute('data-invalid')).toBe(true)
 
     pressEnter(segment(view.container, 'day'))
     expect(onValueChange).toHaveBeenCalledTimes(1)
@@ -932,7 +932,7 @@ describe('DatePicker native keyboard behavior', () => {
 
       expect(onValueChange).not.toHaveBeenCalled()
       expect(hiddenInput(view.container).value).toBe('2026-03-21')
-      expect(view.container.querySelector('.xui-date-picker')?.hasAttribute('data-invalid')).toBe(true)
+      expect(view.container.querySelector('.x-date-picker')?.hasAttribute('data-invalid')).toBe(true)
       const invalidCalls = onInvalidChange.mock.calls.filter(([invalid]) => invalid === true)
       expect(invalidCalls).toHaveLength(1)
     })
@@ -963,7 +963,7 @@ describe('DatePicker native keyboard behavior', () => {
     advance(1000)
     expect(onValueChange).not.toHaveBeenCalled()
     expect(hiddenInput(view.container).value).toBe('2026-03-05')
-    expect(view.container.querySelector('.xui-date-picker')?.hasAttribute('data-invalid')).toBe(true)
+    expect(view.container.querySelector('.x-date-picker')?.hasAttribute('data-invalid')).toBe(true)
   })
 })
 
@@ -1103,7 +1103,7 @@ describe('DatePicker never silently commits', () => {
             for (let index = 0; index < length; index += 1) {
               digits += String(Math.floor(random() * 10))
             }
-            const emissions: Array<{ emitted: XuiDate | null; visible: XuiDate | null }> = []
+            const emissions: Array<{ emitted: XDate | null; visible: XDate | null }> = []
             const view = renderPicker({
               locale,
               onValueChange: (next) => {
@@ -1116,7 +1116,7 @@ describe('DatePicker never silently commits', () => {
             expect(emissions).toHaveLength(0)
 
             const visible = visibleDate(view.container)
-            pressEnter(view.container.querySelector('.xui-date-picker-field') as HTMLElement)
+            pressEnter(view.container.querySelector('.x-date-picker-field') as HTMLElement)
             advance(1000)
 
             if (visible === null) {
@@ -1150,10 +1150,10 @@ describe('DatePicker with Field', () => {
         </Field.Root>
       </LocaleProvider>,
     )
-    const field = view.container.querySelector('.xui-date-picker-field') as HTMLElement
+    const field = view.container.querySelector('.x-date-picker-field') as HTMLElement
     const label = view.container.querySelector('label') as HTMLLabelElement
-    const description = view.container.querySelector('.xui-field-description') as HTMLElement
-    const error = view.container.querySelector('.xui-field-error') as HTMLElement
+    const description = view.container.querySelector('.x-field-description') as HTMLElement
+    const error = view.container.querySelector('.x-field-error') as HTMLElement
 
     expect(label.htmlFor).toBe(field.id)
     expect(field.getAttribute('aria-invalid')).toBe('true')
@@ -1176,8 +1176,8 @@ describe('DatePicker with Field', () => {
         </Field.Root>
       </LocaleProvider>,
     )
-    const field = view.container.querySelector('.xui-date-picker-field') as HTMLElement
-    const description = view.container.querySelector('.xui-field-description') as HTMLElement
+    const field = view.container.querySelector('.x-date-picker-field') as HTMLElement
+    const description = view.container.querySelector('.x-field-description') as HTMLElement
 
     expect(field.getAttribute('aria-invalid')).toBe('true')
     const describedBy = field.getAttribute('aria-describedby') ?? ''

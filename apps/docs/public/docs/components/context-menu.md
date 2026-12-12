@@ -3,8 +3,8 @@ name: ContextMenu
 nameZh: 上下文菜单
 slug: context-menu
 category: overlay
-package: "@xui/react"
-importPath: "@xui/react/context-menu"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/context-menu"
 stability: stable
 since: 1.0.0-rc.0
 summary: 由右键或上下文菜单键在指针位置打开的菜单。
@@ -68,17 +68,17 @@ a11y:
     - 菜单使用 menu/menuitem 语义；键盘必须能到达同一组命令。
 theming:
   classes:
-    - .xui-context-menu-trigger
-    - .xui-menu-checkbox-item
-    - .xui-menu-content
-    - .xui-menu-item
-    - .xui-menu-item-indicator
-    - .xui-menu-label
-    - .xui-menu-radio-item
-    - .xui-menu-separator
-    - .xui-menu-sub-content
-    - .xui-menu-sub-trigger
-    - .xui-menu-trigger
+    - .x-context-menu-trigger
+    - .x-menu-checkbox-item
+    - .x-menu-content
+    - .x-menu-item
+    - .x-menu-item-indicator
+    - .x-menu-label
+    - .x-menu-radio-item
+    - .x-menu-separator
+    - .x-menu-sub-content
+    - .x-menu-sub-trigger
+    - .x-menu-trigger
   dataAttributes: []
   cssVariables:
     - --menu-bg
@@ -117,7 +117,7 @@ ContextMenu 在指针位置打开一组与当前对象相关的命令，支持�
 需要右键或上下文菜单键打开命令时使用；按钮触发的菜单用 DropdownMenu。
 
 ```tsx
-import { ContextMenu } from '@xui/react'
+import { ContextMenu } from '@xunserver/xui'
 
 <ContextMenu.Root>
   <ContextMenu.Trigger>Right-click this region</ContextMenu.Trigger>
@@ -125,7 +125,7 @@ import { ContextMenu } from '@xui/react'
 </ContextMenu.Root>
 ```
 
-服务端安全（Server-safe）： 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/context-menu` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+服务端安全（Server-safe）： 可以从 `@xunserver/xui` 导入命名空间，或从 `@xunserver/xui/context-menu` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
 ## 属性
 ### `ContextMenu.Root`
@@ -315,17 +315,17 @@ import { ContextMenu } from '@xui/react'
 
 **类名**
 
-- `.xui-context-menu-trigger`
-- `.xui-menu-checkbox-item`
-- `.xui-menu-content`
-- `.xui-menu-item`
-- `.xui-menu-item-indicator`
-- `.xui-menu-label`
-- `.xui-menu-radio-item`
-- `.xui-menu-separator`
-- `.xui-menu-sub-content`
-- `.xui-menu-sub-trigger`
-- `.xui-menu-trigger`
+- `.x-context-menu-trigger`
+- `.x-menu-checkbox-item`
+- `.x-menu-content`
+- `.x-menu-item`
+- `.x-menu-item-indicator`
+- `.x-menu-label`
+- `.x-menu-radio-item`
+- `.x-menu-separator`
+- `.x-menu-sub-content`
+- `.x-menu-sub-trigger`
+- `.x-menu-trigger`
 
 **数据属性**
 
@@ -345,7 +345,7 @@ _None._
 已发布源码：[`docs/examples/context-menu/basic.tsx`](../examples/context-menu/basic.tsx)。
 
 ```tsx
-import { ContextMenu } from '@xui/react'
+import { ContextMenu } from '@xunserver/xui'
 
 export default function ContextMenuBasic() {
   return (
@@ -376,7 +376,7 @@ export default function ContextMenuBasic() {
 已发布源码：[`docs/examples/context-menu/selection.tsx`](../examples/context-menu/selection.tsx)。
 
 ```tsx
-import { ContextMenu } from '@xui/react'
+import { ContextMenu } from '@xunserver/xui'
 
 export default function ContextMenuSelection() {
   return (

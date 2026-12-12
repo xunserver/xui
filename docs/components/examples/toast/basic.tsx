@@ -1,4 +1,4 @@
-import { Button, useToast } from '@xui/react'
+import { Button, useToast } from '@xunserver/xui'
 
 function ToastTrigger() {
   const toast = useToast()

@@ -1,5 +1,5 @@
 import { useRef, useState, type FormEvent } from 'react'
-import { Button, Field, Input } from '@xui/react'
+import { Button, Field, Input } from '@xunserver/xui'
 import { siteHref } from '../base'
 import { routePath, type Lang } from '../router'
 

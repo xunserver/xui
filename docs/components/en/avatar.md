@@ -2,8 +2,8 @@
 name: Avatar
 slug: avatar
 category: display
-package: "@xui/react"
-importPath: "@xui/react/avatar"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/avatar"
 stability: stable
 since: 1.0.0-rc.0
 summary: User image with initials fallback, three sizes, and two shapes.
@@ -26,9 +26,9 @@ a11y:
     - Images need alt text; decorative avatars should use empty alt or be hidden from assistive technology.
 theming:
   classes:
-    - .xui-avatar
-    - .xui-avatar-fallback
-    - .xui-avatar-image
+    - .x-avatar
+    - .x-avatar-fallback
+    - .x-avatar-image
   dataAttributes:
     - data-shape
     - data-size
@@ -62,12 +62,12 @@ Avatar shows a person or entity image and falls back to initials from `name`.
 ## Usage
 
 ```tsx
-import { Avatar } from '@xui/react'
+import { Avatar } from '@xunserver/xui'
 
 <Avatar name="Ada Lovelace" />
 ```
 
-Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/avatar`. Only components that own browser state need a client boundary.
+Server-safe: import the namespace from `@xunserver/xui` or the part from `@xunserver/xui/avatar`. Only components that own browser state need a client boundary.
 
 ## Props
 

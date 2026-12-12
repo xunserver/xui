@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Dialog } from '@xui/react'
+import { Dialog } from '@xunserver/xui'
 
 export default function DialogControlled() {
   const [open, setOpen] = useState(false)

@@ -2,8 +2,8 @@
 name: Tabs
 slug: tabs
 category: navigation
-package: "@xui/react"
-importPath: "@xui/react/tabs"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/tabs"
 stability: stable
 since: 1.0.0-rc.0
 summary: Tab list and panels with string identity and manual or automatic activation.
@@ -40,10 +40,10 @@ a11y:
     - Tabs and panels are associated by stable string values; manual activation does not switch content on focus.
 theming:
   classes:
-    - .xui-tabs
-    - .xui-tabs-content
-    - .xui-tabs-list
-    - .xui-tabs-trigger
+    - .x-tabs
+    - .x-tabs-content
+    - .x-tabs-list
+    - .x-tabs-trigger
   dataAttributes: []
   cssVariables:
     - --tabs-list-bg
@@ -76,7 +76,7 @@ Tabs switch between panels by string value. Nothing is selected until a value or
 ## Usage
 
 ```tsx
-import { Tabs } from '@xui/react'
+import { Tabs } from '@xunserver/xui'
 
 <Tabs.Root defaultValue="overview">
   <Tabs.List><Tabs.Trigger value="overview">Overview</Tabs.Trigger></Tabs.List>
@@ -84,7 +84,7 @@ import { Tabs } from '@xui/react'
 </Tabs.Root>
 ```
 
-Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/tabs`. Only components that own browser state need a client boundary.
+Server-safe: import the namespace from `@xunserver/xui` or the part from `@xunserver/xui/tabs`. Only components that own browser state need a client boundary.
 
 ## Props
 
@@ -152,10 +152,10 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 
 **Classes**
 
-- `.xui-tabs`
-- `.xui-tabs-content`
-- `.xui-tabs-list`
-- `.xui-tabs-trigger`
+- `.x-tabs`
+- `.x-tabs-content`
+- `.x-tabs-list`
+- `.x-tabs-trigger`
 
 **Data attributes**
 
@@ -176,7 +176,7 @@ Three tabs with matching panels identified by string values.
 Published source: [`docs/examples/tabs/basic.tsx`](../examples/tabs/basic.tsx).
 
 ```tsx
-import { Tabs } from '@xui/react'
+import { Tabs } from '@xunserver/xui'
 
 export default function TabsBasic() {
   return (
@@ -201,7 +201,7 @@ Arrow keys move focus only; Enter or Space changes the panel.
 Published source: [`docs/examples/tabs/manual.tsx`](../examples/tabs/manual.tsx).
 
 ```tsx
-import { Tabs } from '@xui/react'
+import { Tabs } from '@xunserver/xui'
 
 export default function TabsManual() {
   return (

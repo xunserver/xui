@@ -3,8 +3,8 @@ name: Separator
 nameZh: 分割线
 slug: separator
 category: display
-package: "@xui/react"
-importPath: "@xui/react/separator"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/separator"
 stability: stable
 since: 1.0.0-rc.0
 summary: 水平或垂直分隔线，可选择装饰性语义。
@@ -27,9 +27,9 @@ a11y:
     - 装饰性分隔线应设置 decorative，避免无意义的语义输出。
 theming:
   classes:
-    - .xui-separator
-    - .xui-separator-horizontal
-    - .xui-separator-vertical
+    - .x-separator
+    - .x-separator-horizontal
+    - .x-separator-vertical
   dataAttributes:
     - data-orientation
   cssVariables:
@@ -66,12 +66,12 @@ Separator 用水平或垂直分隔线划分内容区域。纯装饰分隔线应�
 需要表达内容分隔时使用；不要用分隔线模拟表格边框。
 
 ```tsx
-import { Separator } from '@xui/react'
+import { Separator } from '@xunserver/xui'
 
 <Separator />
 ```
 
-Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/separator` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+Server-safe: 可以从 `@xunserver/xui` 导入命名空间，或从 `@xunserver/xui/separator` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
 ## Props
 

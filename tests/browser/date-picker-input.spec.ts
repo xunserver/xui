@@ -131,7 +131,7 @@ test('ArrowUp changes the display without committing it', async ({ page }) => {
   await expect(value).toHaveText('2026-03-21')
   await expect(emitted).toHaveText('2026-03-21')
   await expect(root.locator('input[type="hidden"]')).toHaveValue('2026-03-21')
-  await expect(root.locator('.xui-date-picker')).toHaveAttribute('data-invalid', '')
+  await expect(root.locator('.x-date-picker')).toHaveAttribute('data-invalid', '')
 
   await page.keyboard.press('Enter')
   await expect(value).toHaveText('2026-03-22')
@@ -151,7 +151,7 @@ test('Backspace after a commit keeps the value and marks the field invalid', asy
   await expect(value).toHaveText('2026-03-21')
   await expect(emitted).toHaveText('2026-03-21')
   await expect(root.locator('input[type="hidden"]')).toHaveValue('2026-03-21')
-  await expect(root.locator('.xui-date-picker')).toHaveAttribute('data-invalid', '')
+  await expect(root.locator('.x-date-picker')).toHaveAttribute('data-invalid', '')
 
   await page.keyboard.press('Enter')
   await expect(value).toHaveText('2026-03-02')

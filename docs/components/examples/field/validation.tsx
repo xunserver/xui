@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import { Button, Field, Input } from '@xui/react'
+import { Button, Field, Input } from '@xunserver/xui'
 
 export default function FieldValidation() {
   const [email, setEmail] = useState('not-an-email')
@@ -15,7 +15,7 @@ export default function FieldValidation() {
 
   return (
     <div data-testid="example-field-validation">
-      <form noValidate onSubmit={handleSubmit} style={{ display: 'grid', gap: 'var(--xui-space-3)', justifyItems: 'start' }}>
+      <form noValidate onSubmit={handleSubmit} style={{ display: 'grid', gap: 'var(--x-space-3)', justifyItems: 'start' }}>
         <Field.Root invalid={invalid} hasError>
           <Field.Label>Email</Field.Label>
           <Input

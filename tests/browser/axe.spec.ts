@@ -51,16 +51,16 @@ for (const scan of SCANS) {
       expect(sections).toBeGreaterThan(0)
     }
     if (scan.url.includes('datagrid=1')) {
-      await expect(page.locator('.xui-data-grid').first()).toBeVisible()
+      await expect(page.locator('.x-data-grid').first()).toBeVisible()
       const requestedTheme = new URL(scan.url, 'http://localhost').searchParams.get('theme')
       if (requestedTheme !== null) {
         expect(
           await page
-            .locator('.xui-data-grid')
+            .locator('.x-data-grid')
             .first()
             .evaluate(
               (element) =>
-                element.closest('[data-xui-theme]')?.getAttribute('data-xui-theme') ?? null,
+                element.closest('[data-x-theme]')?.getAttribute('data-x-theme') ?? null,
             ),
         ).toBe(requestedTheme)
       }
@@ -99,7 +99,7 @@ test('axe: vite dialog open', async ({ page }, testInfo) => {
 test('axe: vite toast open', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'vite-react', 'runs on vite-react')
   await page.goto('/?component=toast&state=open')
-  await expect(page.locator('.xui-toast')).toBeVisible()
+  await expect(page.locator('.x-toast')).toBeVisible()
   const results = await new AxeBuilder({ page })
     .include('[data-testid="toast-viewport"]')
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])

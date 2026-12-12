@@ -1,4 +1,4 @@
-import { Button, Checkbox, Input, NativeSelect, Switch } from '@xui/react'
+import { Button, Checkbox, Input, NativeSelect, Switch } from '@xunserver/xui'
 import { rewriteMarkdownLinks, siteHref } from '../base'
 import type { GuideSlug, Lang } from '../router'
 import { llms, llmsEn, manifest } from '../docs'
@@ -78,21 +78,21 @@ interface ThemingCopy {
   next: GuideLink[]
 }
 
-const installationCode = 'pnpm add @xui/react @xui/theme'
+const installationCode = 'pnpm add @xunserver/xui'
 
-const orderCode = (lang: Lang) => `@import "@xui/theme/trading-dark.css"; /* ${
+const orderCode = (lang: Lang) => `@import "@xunserver/xui/theme/trading-dark.css"; /* ${
   lang === 'zh' ? '或 trading-light.css' : 'or trading-light.css'
 } */
-@import "@xui/react/styles.css";`
+@import "@xunserver/xui/styles.css";`
 
-const dataGridInstallCode = 'pnpm add @xui/data-grid'
-const dataGridStyleCode = '@import "@xui/data-grid/styles.css";'
-const tailwindInstallCode = 'pnpm add @xui/tailwind'
-const tailwindStyleCode = '@import "@xui/tailwind";'
+const dataGridInstallCode = '// @xunserver/xui/data-grid (included, beta)'
+const dataGridStyleCode = '@import "@xunserver/xui/data-grid/styles.css";'
+const tailwindInstallCode = '// @xunserver/xui/tailwind (included, optional)'
+const tailwindStyleCode = '@import "@xunserver/xui/tailwind";'
 
-const setupCode = `<html data-xui-theme="trading-dark" data-xui-density="compact">`
+const setupCode = `<html data-x-theme="trading-dark" data-x-density="compact">`
 
-const firstCode = (lang: Lang) => `import { Button } from '@xui/react'
+const firstCode = (lang: Lang) => `import { Button } from '@xunserver/xui'
 
 export function SaveButton() {
   return <Button variant="primary">${lang === 'zh' ? '保存更改' : 'Save changes'}</Button>
@@ -104,49 +104,31 @@ const copy: Record<Lang, { installation: InstallationCopy; theming: ThemingCopy 
       lede: '从安装依赖到渲染第一个控件，四步接入 XUI 的发布包。',
       installTitle: '安装依赖',
       installBody:
-        'Core 组件与主题是两个包。DataGrid 是独立的 beta 子系统，Tailwind 桥接层完全可选；按需安装，不要一次引入全部。',
+        '只发布一个包 @xunserver/xui：Core 组件、主题、Tailwind 桥和 DataGrid beta 子路径都在同一个 tarball 里。安装一次，按需导入子路径。',
       packages: [
         {
-          name: '@xui/react',
+          name: '@xunserver/xui',
           version: manifest.core.version,
           required: true,
-          body: 'Core 组件、预编译 CSS 与具名子路径导入。',
-        },
-        {
-          name: '@xui/theme',
-          version: manifest.core.version,
-          required: true,
-          body: '语义令牌、trading-dark 与 trading-light。',
-        },
-        {
-          name: '@xui/data-grid',
-          version: `${manifest.dataGrid.version} beta`,
-          required: false,
-          body: '虚拟化数据网格，不是增强版 Table。',
-        },
-        {
-          name: '@xui/tailwind',
-          version: 'optional',
-          required: false,
-          body: '把语义令牌映射到 Tailwind v4 工具类。',
+          body: 'Core 组件、预编译 CSS、语义主题、Tailwind 桥与 DataGrid beta 子路径。',
         },
       ],
       installCode: installationCode,
       orderTitle: '按顺序引入样式',
       orderBody:
-        '只安装 Core 时，复制下面两行即可构建：先加载主题令牌，再加载组件 CSS。XUI 的层顺序会保证工具类仍可覆盖组件默认值。DataGrid 和 Tailwind 是可选包，按需追加下方对应命令。',
+        '安装一次后，按下面顺序导入主题令牌与组件 CSS。XUI 的层顺序会保证工具类仍可覆盖组件默认值。DataGrid 和 Tailwind 是同包内的可选子路径，按需追加导入。',
       orderCode: orderCode('zh'),
-      optionalTitle: '可选包',
-      optionalBody: '只有需要 DataGrid 或 Tailwind 时才追加对应的安装命令和导入；只装 Core 的项目不要复制它们。',
-      dataGridLabel: 'DataGrid（beta）',
+      optionalTitle: '可选子路径',
+      optionalBody: '只有需要 DataGrid 或 Tailwind 时才追加对应的导入；不需要额外安装命令。',
+      dataGridLabel: 'DataGrid（beta 子路径）',
       dataGridInstallCode,
       dataGridStyleCode,
-      tailwindLabel: 'Tailwind（可选）',
+      tailwindLabel: 'Tailwind（可选子路径）',
       tailwindInstallCode,
       tailwindStyleCode,
       setupTitle: '设置主题与密度',
       setupBody:
-        '在 <html> 或任意作用域容器上设置 data-xui-theme 与 data-xui-density。样式入口导入 trading-dark.css 或 trading-light.css；没有主题属性时默认 trading-dark。密度只改变控件高度，不改变 API。',
+        '在 <html> 或任意作用域容器上设置 data-x-theme 与 data-x-density。样式入口导入 trading-dark.css 或 trading-light.css；没有主题属性时默认 trading-dark。密度只改变控件高度，不改变 API。',
       setupCode,
       previewTitle: '同一组控件，两种官方主题',
       previewBody: '下面的控件直接使用发布样式，可以切换文档站主题查看页面外壳的变化。',
@@ -155,7 +137,7 @@ const copy: Record<Lang, { installation: InstallationCopy; theming: ThemingCopy 
       sampleOption: 'NASDAQ',
       firstTitle: '使用第一个组件',
       firstBody:
-        '所有组件都从 @xui/react 具名导入。只有自身持有浏览器状态的组件需要 client boundary；数据展示组件可以在服务端渲染。',
+        '所有组件都从 @xunserver/xui 具名导入。只有自身持有浏览器状态的组件需要 client boundary；数据展示组件可以在服务端渲染。',
       firstCode: firstCode('zh'),
       nextTitle: '下一步',
       next: [
@@ -180,13 +162,13 @@ const copy: Record<Lang, { installation: InstallationCopy; theming: ThemingCopy 
       sampleSelect: 'NASDAQ',
       densityTitle: '密度',
       densityBody:
-        'data-xui-density 接受 compact、default 或 comfortable。密度通过 --xui-control-height-* 令牌改变控件高度；字号、边框和语义状态保持不变。',
+        'data-x-density 接受 compact、default 或 comfortable。密度通过 --x-control-height-* 令牌改变控件高度；字号、边框和语义状态保持不变。',
       compact: '紧凑',
       standard: '默认',
       comfortable: '宽松',
       tokensTitle: '语义令牌',
       tokensBody:
-        '主题契约是这些语义自定义属性。像 --xui-gray-900 这样的引用令牌是内部输入；应用替换主题时只需要覆盖语义层。',
+        '主题契约是这些语义自定义属性。像 --x-gray-900 这样的引用令牌是内部输入；应用替换主题时只需要覆盖语义层。',
       tokenGroups: {
         surface: '表面与文字',
         status: '状态与焦点',
@@ -195,7 +177,7 @@ const copy: Record<Lang, { installation: InstallationCopy; theming: ThemingCopy 
       },
       tailwindTitle: 'Tailwind',
       tailwindBody:
-        '@xui/tailwind 把语义令牌映射到 Tailwind 工具类。它是可选的，Core 运行时不依赖 Tailwind；不安装桥接层也能使用完整的发布样式。',
+        '@xunserver/xui/tailwind 把语义令牌映射到 Tailwind 工具类。它是可选的，Core 运行时不依赖 Tailwind；不安装桥接层也能使用完整的发布样式。',
       nextTitle: '下一步',
       next: [
         { href: '/guides/installation/', title: '安装', body: '按顺序引入主题与组件 CSS。' },
@@ -206,53 +188,35 @@ const copy: Record<Lang, { installation: InstallationCopy; theming: ThemingCopy 
   },
   en: {
     installation: {
-      lede: 'Go from dependencies to the first control in four steps with the published XUI packages.',
+      lede: 'Go from dependencies to the first control in four steps with the published XUI package.',
       installTitle: 'Install dependencies',
       installBody:
-        'Core components and themes are separate packages. DataGrid is an independent beta subsystem and the Tailwind bridge is fully optional; install only what you need.',
+        'XUI publishes one package, @xunserver/xui: Core components, the theme, the Tailwind bridge, and the DataGrid beta subpath all ship in the same tarball. Install once and import the subpaths you use.',
       packages: [
         {
-          name: '@xui/react',
+          name: '@xunserver/xui',
           version: manifest.core.version,
           required: true,
-          body: 'Core components, precompiled CSS, and named subpath imports.',
-        },
-        {
-          name: '@xui/theme',
-          version: manifest.core.version,
-          required: true,
-          body: 'Semantic tokens, trading-dark, and trading-light.',
-        },
-        {
-          name: '@xui/data-grid',
-          version: `${manifest.dataGrid.version} beta`,
-          required: false,
-          body: 'A virtualized grid, not an advanced Table.',
-        },
-        {
-          name: '@xui/tailwind',
-          version: 'optional',
-          required: false,
-          body: 'Maps semantic tokens to Tailwind v4 utilities.',
+          body: 'Core components, precompiled CSS, semantic themes, the Tailwind bridge, and the DataGrid beta subpath.',
         },
       ],
       installCode: installationCode,
       orderTitle: 'Import styles in order',
       orderBody:
-        'With only Core installed, copy the two lines below: theme tokens first, then component CSS. The XUI layer order keeps utilities able to override component defaults. DataGrid and Tailwind are optional; append their commands below only when you use them.',
+        'After one install, import the theme tokens and component CSS in the order below. The XUI layer order keeps utilities able to override component defaults. DataGrid and Tailwind are optional subpaths in the same package; add their imports when needed.',
       orderCode: orderCode('en'),
-      optionalTitle: 'Optional packages',
+      optionalTitle: 'Optional subpaths',
       optionalBody:
-        'Append these commands and imports only when you use DataGrid or Tailwind. Do not copy them into a Core-only project.',
-      dataGridLabel: 'DataGrid (beta)',
+        'Add the DataGrid or Tailwind import only when needed; no extra install command is required.',
+      dataGridLabel: 'DataGrid (beta subpath)',
       dataGridInstallCode,
       dataGridStyleCode,
-      tailwindLabel: 'Tailwind (optional)',
+      tailwindLabel: 'Tailwind (optional subpath)',
       tailwindInstallCode,
       tailwindStyleCode,
       setupTitle: 'Set theme and density',
       setupBody:
-        'Apply data-xui-theme and data-xui-density on <html> or any scoped container. Import trading-dark.css or trading-light.css; trading-dark is the default when no theme attribute is present. Density changes control heights, never the API.',
+        'Apply data-x-theme and data-x-density on <html> or any scoped container. Import trading-dark.css or trading-light.css; trading-dark is the default when no theme attribute is present. Density changes control heights, never the API.',
       setupCode,
       previewTitle: 'One control set, two official themes',
       previewBody:
@@ -262,7 +226,7 @@ const copy: Record<Lang, { installation: InstallationCopy; theming: ThemingCopy 
       sampleOption: 'NASDAQ',
       firstTitle: 'Use the first component',
       firstBody:
-        'Every component is a named import from @xui/react. Only components that own browser state need a client boundary; display components can render on the server.',
+        'Every component is a named import from @xunserver/xui. Only components that own browser state need a client boundary; display components can render on the server.',
       firstCode: firstCode('en'),
       nextTitle: 'Next steps',
       next: [
@@ -287,13 +251,13 @@ const copy: Record<Lang, { installation: InstallationCopy; theming: ThemingCopy 
       sampleSelect: 'NASDAQ',
       densityTitle: 'Density',
       densityBody:
-        'data-xui-density accepts compact, default, or comfortable. Density changes control heights through the --xui-control-height-* tokens; type size, borders, and semantic states stay the same.',
+        'data-x-density accepts compact, default, or comfortable. Density changes control heights through the --x-control-height-* tokens; type size, borders, and semantic states stay the same.',
       compact: 'Compact',
       standard: 'Default',
       comfortable: 'Comfortable',
       tokensTitle: 'Semantic tokens',
       tokensBody:
-        'The theme contract is these semantic custom properties. Reference tokens such as --xui-gray-900 are internal inputs; replacing a theme only means overriding the semantic layer.',
+        'The theme contract is these semantic custom properties. Reference tokens such as --x-gray-900 are internal inputs; replacing a theme only means overriding the semantic layer.',
       tokenGroups: {
         surface: 'Surface and text',
         status: 'Status and focus',
@@ -302,7 +266,7 @@ const copy: Record<Lang, { installation: InstallationCopy; theming: ThemingCopy 
       },
       tailwindTitle: 'Tailwind',
       tailwindBody:
-        '@xui/tailwind maps semantic tokens to Tailwind utilities. It is optional; Core does not require Tailwind at runtime, and the published styles work without the bridge.',
+        '@xunserver/xui/tailwind maps semantic tokens to Tailwind utilities. It is optional; Core does not require Tailwind at runtime, and the published styles work without the bridge.',
       nextTitle: 'Next steps',
       next: [
         { href: '/en/guides/installation/', title: 'Installation', body: 'Import theme and component CSS in order.' },
@@ -317,50 +281,50 @@ const TOKEN_GROUPS = [
   {
     key: 'surface',
     names: [
-      '--xui-background',
-      '--xui-surface',
-      '--xui-surface-raised',
-      '--xui-surface-sunken',
-      '--xui-muted',
-      '--xui-foreground',
-      '--xui-muted-foreground',
-      '--xui-border',
-      '--xui-border-strong',
+      '--x-background',
+      '--x-surface',
+      '--x-surface-raised',
+      '--x-surface-sunken',
+      '--x-muted',
+      '--x-foreground',
+      '--x-muted-foreground',
+      '--x-border',
+      '--x-border-strong',
     ],
   },
   {
     key: 'status',
     names: [
-      '--xui-primary',
-      '--xui-primary-foreground',
-      '--xui-focus-ring',
-      '--xui-info',
-      '--xui-success',
-      '--xui-warning',
-      '--xui-danger',
+      '--x-primary',
+      '--x-primary-foreground',
+      '--x-focus-ring',
+      '--x-info',
+      '--x-success',
+      '--x-warning',
+      '--x-danger',
     ],
   },
   {
     key: 'elevation',
     names: [
-      '--xui-shadow-floating',
-      '--xui-shadow-modal',
-      '--xui-radius-control',
-      '--xui-radius-surface',
-      '--xui-radius-overlay',
+      '--x-shadow-floating',
+      '--x-shadow-modal',
+      '--x-radius-control',
+      '--x-radius-surface',
+      '--x-radius-overlay',
     ],
   },
   {
     key: 'trading',
     names: [
-      '--xui-market-up',
-      '--xui-market-down',
-      '--xui-profit',
-      '--xui-loss',
-      '--xui-buy',
-      '--xui-sell',
-      '--xui-bid',
-      '--xui-ask',
+      '--x-market-up',
+      '--x-market-down',
+      '--x-profit',
+      '--x-loss',
+      '--x-buy',
+      '--x-sell',
+      '--x-bid',
+      '--x-ask',
     ],
   },
 ] as const
@@ -378,7 +342,7 @@ function ThemePreview({
 }) {
   const theming = copy[lang].theming
   return (
-    <article className="docs-theme-card" data-xui-theme={theme} data-testid={`theme-preview-${theme}`}>
+    <article className="docs-theme-card" data-x-theme={theme} data-testid={`theme-preview-${theme}`}>
       <header className="docs-theme-card-head">
         <strong>{theme}</strong>
         <span>{theme === 'trading-dark' ? theming.darkLabel : theming.lightLabel}</span>
@@ -601,7 +565,7 @@ function ThemingGuide({ lang }: { lang: Lang }) {
               ['comfortable', guide.comfortable],
             ] as const
           ).map(([density, label]) => (
-            <div className="docs-density-sample" data-xui-density={density} key={density} data-testid={`density-${density}`}>
+            <div className="docs-density-sample" data-x-density={density} key={density} data-testid={`density-${density}`}>
               <span className="docs-preview-label">{label}</span>
               <div className="docs-preview-row">
                 <Button variant="primary" size="sm">
@@ -721,24 +685,24 @@ export function GuidePage({ slug, lang }: { slug: GuideSlug; lang: Lang }) {
 }
 
 const dataGridGuide: Record<Lang, string> = {
-  zh: `## DataGrid 是独立包
+  zh: `## DataGrid 是同一包内的 beta 子路径
 
-\`@xui/data-grid\` 是 0.x beta 子系统。它不是 Core 组件，也不是增强版 \`Table\`。Core \`Table\` 仍然是不做虚拟化的语义化 HTML 表格。本站记录 Core \`${manifest.core.version}\` 与 DataGrid \`${manifest.dataGrid.version}\` beta；请固定已发布版本。
+\`@xunserver/xui/data-grid\` 是同一发布包内的 beta 子系统，不再是独立包，也没有独立版本号。它不是 Core 组件，也不是增强版 \`Table\`。Core \`Table\` 仍然是不做虚拟化的语义化 HTML 表格。本站记录单包版本 \`${manifest.core.version}\`；DataGrid 以 \`${manifest.dataGrid.stability}\` 状态随同一版本发布。
 
 ## 样式
 
 \`\`\`css
-@import "@xui/theme/trading-dark.css"; /* 主题令牌 */
-@import "@xui/react/styles.css";
-@import "@xui/data-grid/styles.css";
-@import "@xui/tailwind"; /* 可选 */
+@import "@xunserver/xui/theme/trading-dark.css"; /* 主题令牌 */
+@import "@xunserver/xui/styles.css";
+@import "@xunserver/xui/data-grid/styles.css";
+@import "@xunserver/xui/tailwind"; /* 可选 */
 \`\`\`
 
 ## 行标识与几何
 
 - \`getRowId(row)\` 是唯一的行标识，重复 id 会抛错。
-- 0.x 中 \`rowHeight\` 固定（默认 32 px）；表头高度来自 CSS。
-- \`data-xui-density\` 不会改变网格行高。
+- beta 中 \`rowHeight\` 固定（默认 32 px）；表头高度来自 CSS。
+- \`data-x-density\` 不会改变网格行高。
 - DataGrid 拥有自己的滚动视口，不要再套一层滚动容器。
 
 ## 状态与实时数据
@@ -747,24 +711,24 @@ const dataGridGuide: Record<Lang, string> = {
 
 ## Beta
 
-DataGrid 可以在 Core 1.0 冻结后继续保持 beta。升级前请固定版本并阅读变更记录。`,
-  en: `## DataGrid is a separate package
+DataGrid 随同一包发布并保持 beta。升级前请固定版本并阅读变更记录。`,
+  en: `## DataGrid is a beta subpath in the same package
 
-\`@xui/data-grid\` is a 0.x beta subsystem. It is not a Core component and not an advanced \`Table\`. Core \`Table\` remains the semantic, non-virtualized HTML table. This site documents Core \`${manifest.core.version}\` and DataGrid \`${manifest.dataGrid.version}\` beta; pin the published versions.
+\`@xunserver/xui/data-grid\` is a beta subsystem inside the single published package. It is not a separate package and has no independent version. It is not a Core component and not an advanced \`Table\`. Core \`Table\` remains the semantic, non-virtualized HTML table. This site documents the single package version \`${manifest.core.version}\`; DataGrid ships in that version with stability \`${manifest.dataGrid.stability}\`.
 
 ## Styles
 
 \`\`\`css
-@import "@xui/theme/trading-dark.css";
-@import "@xui/react/styles.css";
-@import "@xui/data-grid/styles.css";
+@import "@xunserver/xui/theme/trading-dark.css";
+@import "@xunserver/xui/styles.css";
+@import "@xunserver/xui/data-grid/styles.css";
 \`\`\`
 
 ## Row identity and geometry
 
 - \`getRowId(row)\` is the only row identity. Duplicate ids throw.
-- \`rowHeight\` is fixed in 0.x (default 32 px); the header height comes from CSS.
-- \`data-xui-density\` does not resize the grid.
+- \`rowHeight\` is fixed in beta (default 32 px); the header height comes from CSS.
+- \`data-x-density\` does not resize the grid.
 - DataGrid owns its scroll viewport; do not wrap it in another scroll container.
 
 ## State and realtime
@@ -773,5 +737,5 @@ Controlled state is partial: omitted keys stay uncontrolled. \`onStateChange\` r
 
 ## Beta
 
-DataGrid can remain beta independently of the Core 1.0 freeze. Pin the version and review the changelog before upgrading.`,
+DataGrid ships in the same package and remains beta. Pin the version and review the changelog before upgrading.`,
 }

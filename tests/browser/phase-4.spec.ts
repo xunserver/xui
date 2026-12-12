@@ -12,7 +12,7 @@ test.describe('Phase 4 controls', () => {
     await expect(iconButton).toHaveAttribute('aria-label', 'Close panel')
     await expect(iconButton).toHaveAttribute('data-variant', 'secondary')
     await expect(iconButton).toHaveAttribute('type', 'button')
-    await expect(iconButton).toHaveClass(/\bxui-icon-button\b/)
+    await expect(iconButton).toHaveClass(/\bx-icon-button\b/)
 
     const group = page.getByTestId('button-group')
     await expect(group).toHaveAttribute('role', 'group')
@@ -47,8 +47,8 @@ test.describe('Phase 4 controls', () => {
       'aria-describedby',
       (await description.getAttribute('id')) ?? '',
     )
-    await expect(page.locator('.xui-input-group-prefix')).toHaveText('$')
-    await expect(page.locator('.xui-input-group-suffix')).toHaveText('USD')
+    await expect(page.locator('.x-input-group-prefix')).toHaveText('$')
+    await expect(page.locator('.x-input-group-suffix')).toHaveText('USD')
 
     await fieldInput.fill('2500')
     await expect(fieldInput).toHaveValue('2500')

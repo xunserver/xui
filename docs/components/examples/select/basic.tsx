@@ -1,4 +1,4 @@
-import { Select } from '@xui/react'
+import { Select } from '@xunserver/xui'
 
 export default function SelectBasic() {
   return (

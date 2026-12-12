@@ -2,8 +2,8 @@
 name: EmptyState
 slug: empty-state
 category: feedback
-package: "@xui/react"
-importPath: "@xui/react/empty-state"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/empty-state"
 stability: stable
 since: 1.0.0-rc.0
 summary: Empty result composition with title, description, and actions.
@@ -36,10 +36,10 @@ a11y:
     - The empty-state title should state that there are no results; actions use normal button or link semantics.
 theming:
   classes:
-    - .xui-empty-state
-    - .xui-empty-state-actions
-    - .xui-empty-state-description
-    - .xui-empty-state-title
+    - .x-empty-state
+    - .x-empty-state-actions
+    - .x-empty-state-description
+    - .x-empty-state-title
   dataAttributes: []
   cssVariables:
     - --empty-state-fg
@@ -70,7 +70,7 @@ EmptyState replaces an empty table or list with an explanation and next action.
 ## Usage
 
 ```tsx
-import { EmptyState } from '@xui/react'
+import { EmptyState } from '@xunserver/xui'
 
 <EmptyState.Root>
   <EmptyState.Title>No positions</EmptyState.Title>
@@ -78,7 +78,7 @@ import { EmptyState } from '@xui/react'
 </EmptyState.Root>
 ```
 
-Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/empty-state`. Only components that own browser state need a client boundary.
+Server-safe: import the namespace from `@xunserver/xui` or the part from `@xunserver/xui/empty-state`. Only components that own browser state need a client boundary.
 
 ## Props
 
@@ -162,10 +162,10 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 
 **Classes**
 
-- `.xui-empty-state`
-- `.xui-empty-state-actions`
-- `.xui-empty-state-description`
-- `.xui-empty-state-title`
+- `.x-empty-state`
+- `.x-empty-state-actions`
+- `.x-empty-state-description`
+- `.x-empty-state-title`
 
 **Data attributes**
 
@@ -184,7 +184,7 @@ Explain why the result is empty and offer one next step.
 Published source: [`docs/examples/empty-state/basic.tsx`](../examples/empty-state/basic.tsx).
 
 ```tsx
-import { Button, EmptyState } from '@xui/react'
+import { Button, EmptyState } from '@xunserver/xui'
 
 export default function EmptyStateBasic() {
   return (
@@ -208,7 +208,7 @@ Reinforce the empty state with an icon and offer clear filters and new order act
 Published source: [`docs/examples/empty-state/with-icon.tsx`](../examples/empty-state/with-icon.tsx).
 
 ```tsx
-import { Button, EmptyState } from '@xui/react'
+import { Button, EmptyState } from '@xunserver/xui'
 
 function SearchIcon() {
   return (

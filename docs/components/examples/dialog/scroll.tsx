@@ -1,4 +1,4 @@
-import { Dialog } from '@xui/react'
+import { Dialog } from '@xunserver/xui'
 
 const events = [
   'Submitted · 09:31:02',

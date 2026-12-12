@@ -1,7 +1,7 @@
 import { createElement, createRef } from 'react'
 import { describe, expect, it, vi } from 'vitest'
-import { mergeProps } from '../../packages/react/src/internal/composition/merge-props.ts'
-import { composeRender } from '../../packages/react/src/internal/composition/render.tsx'
+import { mergeProps } from '../../packages/xui/src/internal/composition/merge-props.ts'
+import { composeRender } from '../../packages/xui/src/internal/composition/render.tsx'
 
 describe('mergeProps', () => {
   it('lets the later argument win scalars while chaining events and merging class/style', () => {
@@ -57,7 +57,7 @@ describe('composeRender', () => {
       'aria-label': 'render label',
     })
     const element = composeRender(render, {
-      className: 'xui-button',
+      className: 'x-button',
       style: { margin: 4 },
       onClick: ownHandler,
       'aria-expanded': true,
@@ -68,7 +68,7 @@ describe('composeRender', () => {
     expect(element!.type).toBe('a')
     expect(element!.props).toMatchObject({
       href: '/orders',
-      className: 'link xui-button',
+      className: 'link x-button',
       style: { color: 'blue', margin: 4 },
       'aria-label': 'render label',
       'aria-expanded': true,

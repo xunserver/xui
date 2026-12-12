@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { act, createElement } from 'react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Input } from '../../packages/react/src/input/input.tsx'
-import { InputGroup } from '../../packages/react/src/input-group/input-group.tsx'
+import { Input } from '../../packages/xui/src/input/input.tsx'
+import { InputGroup } from '../../packages/xui/src/input-group/input-group.tsx'
 import { render } from './test-helpers.tsx'
 
 afterEach(() => {
@@ -23,11 +23,11 @@ describe('InputGroup', () => {
       ),
     )
 
-    expect(view.container.querySelector('.xui-input-group')).not.toBeNull()
-    expect(view.container.querySelector('.xui-input-group-prefix')!.textContent).toBe('$')
-    expect(view.container.querySelector('.xui-input-group-suffix')!.textContent).toBe('USD')
-    expect(view.container.querySelector('.xui-input-group-addon')!.textContent).toBe('Addon')
-    expect(view.container.querySelector('.xui-input-group-action button')!.textContent).toBe('Go')
+    expect(view.container.querySelector('.x-input-group')).not.toBeNull()
+    expect(view.container.querySelector('.x-input-group-prefix')!.textContent).toBe('$')
+    expect(view.container.querySelector('.x-input-group-suffix')!.textContent).toBe('USD')
+    expect(view.container.querySelector('.x-input-group-addon')!.textContent).toBe('Addon')
+    expect(view.container.querySelector('.x-input-group-action button')!.textContent).toBe('Go')
     const input = view.container.querySelector('input')!
     expect(input.value).toBe('10')
     view.unmount()

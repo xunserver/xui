@@ -1,4 +1,4 @@
-import { Progress } from '@xui/react'
+import { Progress } from '@xunserver/xui'
 
 export default function ProgressBasic() {
   return (

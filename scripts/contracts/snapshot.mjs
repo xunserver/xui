@@ -72,13 +72,6 @@ function declarationExports(file) {
 
 function packageExports(packageName, packageDirectory) {
   const pkg = readJson(`${packageDirectory}/package.json`)
-  if (packageName === '@xui/theme') {
-    return {
-      subpaths: Object.keys(pkg.exports)
-        .filter((key) => key !== './package.json')
-        .sort((a, b) => a.localeCompare(b)),
-    }
-  }
   const fileFor = (key) => {
     if (key === '.') return `${packageDirectory}/dist/index.d.ts`
     const name = key.replace(/^\.\//, '')
@@ -88,9 +81,14 @@ function packageExports(packageName, packageDirectory) {
   const entries = {}
   const subpaths = {}
   for (const key of Object.keys(pkg.exports)) {
-    if (key === './package.json' || key.endsWith('.css')) continue
+    if (key === './package.json') continue
     const file = fileFor(key)
-    if (file === null) continue
+    if (file === null) {
+      // CSS and other non-JS subpaths are part of the public surface but have
+      // no declarations.
+      subpaths[key] = []
+      continue
+    }
     const names = declarationExports(path.join(repoRoot, file))
     if (key === '.') entries.root = names
     else subpaths[key] = names
@@ -106,8 +104,8 @@ function exportedProps(publicNames) {
   const aliases = new Map()
   const interfaces = new Map()
   const files = [
-    ...declarationClosure(path.join(repoRoot, 'packages/react/dist/index.d.ts')),
-    ...declarationClosure(path.join(repoRoot, 'packages/data-grid/dist/index.d.ts')),
+    ...declarationClosure(path.join(repoRoot, 'packages/xui/dist/index.d.ts')),
+    ...declarationClosure(path.join(repoRoot, 'packages/xui/dist/data-grid/index.d.ts')),
   ].filter((file) => !file.includes(`${path.sep}dist${path.sep}internal${path.sep}`))
   for (const file of files) {
     const source = ts.createSourceFile(file, readFileSync(file, 'utf8'), ts.ScriptTarget.Latest, true)
@@ -273,8 +271,8 @@ function exportedProps(publicNames) {
 function exportedPropsAliases(publicNames) {
   const aliases = new Map()
   const files = [
-    ...declarationClosure(path.join(repoRoot, 'packages/react/dist/index.d.ts')),
-    ...declarationClosure(path.join(repoRoot, 'packages/data-grid/dist/index.d.ts')),
+    ...declarationClosure(path.join(repoRoot, 'packages/xui/dist/index.d.ts')),
+    ...declarationClosure(path.join(repoRoot, 'packages/xui/dist/data-grid/index.d.ts')),
   ].filter((file) => !file.includes(`${path.sep}dist${path.sep}internal${path.sep}`))
   for (const file of files) {
     const source = ts.createSourceFile(file, readFileSync(file, 'utf8'), ts.ScriptTarget.Latest, true)
@@ -313,29 +311,29 @@ function cssVariables(files) {
 }
 
 function semanticTokens() {
-  const base = cssVariables(['packages/theme/src/tokens.css'])
+  const base = cssVariables(['packages/xui/src/theme/tokens.css'])
   const themes = {}
   for (const theme of ['trading-dark', 'trading-light']) {
     const values = new Map(base)
-    for (const [name, value] of cssVariables([`packages/theme/src/${theme}.css`])) values.set(name, value)
+    for (const [name, value] of cssVariables([`packages/xui/src/theme/${theme}.css`])) values.set(name, value)
     themes[theme] = sortObject(
-      Object.fromEntries([...values].filter(([name]) => name.startsWith('--xui-'))),
+      Object.fromEntries([...values].filter(([name]) => name.startsWith('--x-'))),
     )
   }
   return themes
 }
 
 function cssContract() {
-  const files = ['packages/react/dist/styles.css', 'packages/data-grid/dist/styles.css']
+  const files = ['packages/xui/dist/styles.css', 'packages/xui/dist/data-grid/styles.css']
   const text = files.map((file) => read(file)).join('\n')
-  const themeText = ['packages/theme/src/tokens.css', 'packages/theme/src/trading-dark.css', 'packages/theme/src/trading-light.css']
+  const themeText = ['packages/xui/src/theme/tokens.css', 'packages/xui/src/theme/trading-dark.css', 'packages/xui/src/theme/trading-light.css']
     .map((file) => read(file))
     .join('\n')
   return {
-    classes: sortUnique([...text.matchAll(/\.(xui-[A-Za-z0-9-]+)/g)].map((match) => `.${match[1]}`)),
+    classes: sortUnique([...text.matchAll(/\.(x-[A-Za-z0-9-]+)/g)].map((match) => `.${match[1]}`)),
     dataAttributes: sortUnique([...text.matchAll(/(data-[A-Za-z0-9-]+)/g)].map((match) => match[1])),
-    semanticVariables: sortUnique([...`${text}\n${themeText}`.matchAll(/(--xui-[A-Za-z0-9-]+)\s*:/g)].map((match) => match[1])),
-    componentVariables: sortUnique([...text.matchAll(/(--(?!xui-)[A-Za-z0-9-]+)\s*:/g)].map((match) => match[1])),
+    semanticVariables: sortUnique([...`${text}\n${themeText}`.matchAll(/(--x-[A-Za-z0-9-]+)\s*:/g)].map((match) => match[1])),
+    componentVariables: sortUnique([...text.matchAll(/(--(?!x-)[A-Za-z0-9-]+)\s*:/g)].map((match) => match[1])),
   }
 }
 
@@ -396,44 +394,37 @@ function behaviorContract() {
 
 export function computeContracts() {
   const manifest = readJson('apps/docs/public/components.json')
-  const reactExports = packageExports('@xui/react', 'packages/react')
-  const dataGridExports = packageExports('@xui/data-grid', 'packages/data-grid')
-  const themeExports = packageExports('@xui/theme', 'packages/theme')
-  const tailwindPackage = readJson('packages/tailwind/package.json')
-  const tailwindExports = {
-    subpaths: Object.keys(tailwindPackage.exports).sort((a, b) => a.localeCompare(b)),
-  }
+  const singleExports = packageExports('@xunserver/xui', 'packages/xui')
+  const dataGridExports = { root: singleExports.subpaths?.['./data-grid'] ?? [] }
   const errors = []
   const publicNames = new Set()
-  for (const pkg of [reactExports, dataGridExports]) {
-    for (const name of pkg.root ?? []) publicNames.add(name)
-    for (const names of Object.values(pkg.subpaths ?? {})) {
-      if (Array.isArray(names)) for (const name of names) publicNames.add(name)
-    }
+  for (const name of singleExports.root ?? []) publicNames.add(name)
+  for (const names of Object.values(singleExports.subpaths ?? {})) {
+    if (Array.isArray(names)) for (const name of names) publicNames.add(name)
   }
-  const publicReact = Object.keys(reactExports.subpaths).map((key) => `@xui/react/${key.slice(2)}`)
+  const publicReact = Object.keys(singleExports.subpaths)
+    .filter((key) => key !== './data-grid')
+    .filter((key) => (singleExports.subpaths[key] ?? []).length > 0)
+    .map((key) => `@xunserver/xui/${key.slice(2)}`)
   const manifestPaths = new Set(manifest.components.map((component) => component.importPath))
   for (const importPath of publicReact) {
     if (!manifestPaths.has(importPath)) errors.push(`manifest is missing ${importPath}`)
   }
-  if (!manifestPaths.has('@xui/data-grid')) errors.push('manifest is missing @xui/data-grid')
+  if (!manifestPaths.has('@xunserver/xui/data-grid')) errors.push('manifest is missing @xunserver/xui/data-grid')
   if (manifest.components.length !== 49) errors.push(`manifest has ${manifest.components.length} components, expected 49`)
   for (const component of manifest.components) {
     const ok =
-      component.package === '@xui/data-grid'
-        ? component.importPath === '@xui/data-grid'
+      component.package === '@xunserver/xui/data-grid'
+        ? component.importPath === '@xunserver/xui/data-grid'
         : publicReact.includes(component.importPath)
     if (!ok) errors.push(`${component.slug}: ${component.importPath} is not a public export`)
   }
 
   const exportsSnapshot = {
     schemaVersion: 1,
-    packages: sortObject({
-      '@xui/react': reactExports,
-      '@xui/theme': themeExports,
-      '@xui/tailwind': tailwindExports,
-      '@xui/data-grid': dataGridExports,
-    }),
+    packages: {
+      '@xunserver/xui': singleExports,
+    },
   }
   const css = cssContract()
   const contracts = {
@@ -477,7 +468,7 @@ if (command === '--check' || command === '--update') {
       for (const error of errors) console.error(`contracts: ${error}`)
       process.exit(1)
     }
-    const directory = path.join(tmpdir(), `xui-contracts-${process.pid}`)
+    const directory = path.join(tmpdir(), `x-contracts-${process.pid}`)
     mkdirSync(directory, { recursive: true })
     const drift = []
     for (const [name, content] of Object.entries(contracts)) {

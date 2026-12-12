@@ -3,8 +3,8 @@ name: Badge
 nameZh: 徽标
 slug: badge
 category: display
-package: "@xui/react"
-importPath: "@xui/react/badge"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/badge"
 stability: stable
 since: 1.0.0-rc.0
 summary: 紧凑的状态标签，支持五种语气。
@@ -26,7 +26,7 @@ a11y:
     - 状态不能只靠颜色表达，徽标文字应说明含义。
 theming:
   classes:
-    - .xui-badge
+    - .x-badge
   dataAttributes:
     - data-tone
   cssVariables:
@@ -65,12 +65,12 @@ Badge 是紧凑的静态状态标签，支持五种语气，用于在名称或�
 在文本旁补充简短状态或计数；较长说明改用 Alert 或正文。
 
 ```tsx
-import { Badge } from '@xui/react'
+import { Badge } from '@xunserver/xui'
 
 <Badge tone="success">Filled</Badge>
 ```
 
-Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/badge` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+Server-safe: 可以从 `@xunserver/xui` 导入命名空间，或从 `@xunserver/xui/badge` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
 ## Props
 

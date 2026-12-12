@@ -33,14 +33,14 @@ test.describe('Phase 3 components', () => {
     const link = page.getByTestId('button-link')
     await expect(link).toHaveRole('link')
     await expect(link).toHaveAttribute('href', '#orders')
-    await expect(link).toHaveClass(/\bxui-button\b/)
+    await expect(link).toHaveClass(/\bx-button\b/)
     await expect(link).toHaveAttribute('data-variant', 'secondary')
   })
 
   test('Field owns label, description, error, and ARIA propagation', async ({ page }) => {
     const input = page.getByTestId('field-input')
     const inputId = await input.getAttribute('id')
-    const label = page.getByTestId('field-root').locator('.xui-field-label')
+    const label = page.getByTestId('field-root').locator('.x-field-label')
     await expect(label).toHaveAttribute('for', inputId ?? '')
     await expect(input).toHaveAttribute('aria-invalid', 'true')
     await expect(input).toHaveAttribute('data-invalid', '')

@@ -1,4 +1,4 @@
-import { Kbd } from '@xui/react'
+import { Kbd } from '@xunserver/xui'
 
 export default function KbdBasic() {
   return (

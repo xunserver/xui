@@ -2,8 +2,8 @@
 name: Resizable
 slug: resizable
 category: desktop
-package: "@xui/react"
-importPath: "@xui/react/resizable"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/resizable"
 stability: stable
 since: 1.0.0-rc.0
 summary: Split layout with explicit percentage or pixel panel sizes.
@@ -35,9 +35,9 @@ a11y:
     - Resize handles use separator semantics with aria-valuenow/min/max and must be keyboard adjustable.
 theming:
   classes:
-    - .xui-resizable-handle
-    - .xui-resizable-panel
-    - .xui-resizable-root
+    - .x-resizable-handle
+    - .x-resizable-panel
+    - .x-resizable-root
   dataAttributes:
     - data-disabled
     - data-orientation
@@ -70,7 +70,7 @@ Resizable splits space between panels. Every size is explicit and the applicatio
 ## Usage
 
 ```tsx
-import { Resizable } from '@xui/react'
+import { Resizable } from '@xunserver/xui'
 
 <Resizable.Root>
   <Resizable.Panel id="left" initialSize="40%">Left</Resizable.Panel>
@@ -79,7 +79,7 @@ import { Resizable } from '@xui/react'
 </Resizable.Root>
 ```
 
-Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/resizable`. Only components that own browser state need a client boundary.
+Server-safe: import the namespace from `@xunserver/xui` or the part from `@xunserver/xui/resizable`. Only components that own browser state need a client boundary.
 
 ## Props
 
@@ -142,9 +142,9 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 
 **Classes**
 
-- `.xui-resizable-handle`
-- `.xui-resizable-panel`
-- `.xui-resizable-root`
+- `.x-resizable-handle`
+- `.x-resizable-panel`
+- `.x-resizable-root`
 
 **Data attributes**
 
@@ -165,7 +165,7 @@ Two panes with draggable sizing and explicit units.
 Published source: [`docs/examples/resizable/basic.tsx`](../examples/resizable/basic.tsx).
 
 ```tsx
-import { Resizable } from '@xui/react'
+import { Resizable } from '@xunserver/xui'
 
 export default function ResizableBasic() {
   return (
@@ -189,7 +189,7 @@ Nest splits inside a split for complex desktop layouts.
 Published source: [`docs/examples/resizable/nested.tsx`](../examples/resizable/nested.tsx).
 
 ```tsx
-import { Resizable } from '@xui/react'
+import { Resizable } from '@xunserver/xui'
 
 export default function ResizableNested() {
   return (

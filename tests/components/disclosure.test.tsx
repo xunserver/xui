@@ -10,13 +10,13 @@ import {
   AccordionItem,
   AccordionRoot,
   AccordionTrigger,
-} from '../../packages/react/src/accordion/index.ts'
+} from '../../packages/xui/src/accordion/index.ts'
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleRoot,
   CollapsibleTrigger,
-} from '../../packages/react/src/collapsible/index.ts'
+} from '../../packages/xui/src/collapsible/index.ts'
 
 ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 
@@ -79,7 +79,7 @@ function items(
 }
 
 function triggers(container: HTMLDivElement): NodeListOf<HTMLElement> {
-  return container.querySelectorAll('.xui-accordion-trigger')
+  return container.querySelectorAll('.x-accordion-trigger')
 }
 
 describe('Accordion public parts', () => {
@@ -95,7 +95,7 @@ describe('Accordion public parts', () => {
     act(() => triggers(container)[1]?.click())
     expect(triggers(container)[0]?.getAttribute('aria-expanded')).toBe('false')
     expect(triggers(container)[1]?.getAttribute('aria-expanded')).toBe('true')
-    const contents = container.querySelectorAll('.xui-accordion-content')
+    const contents = container.querySelectorAll('.x-accordion-content')
     expect(contents[0]?.hasAttribute('hidden')).toBe(true)
     expect(contents[1]?.hasAttribute('hidden')).toBe(false)
   })
@@ -104,7 +104,7 @@ describe('Accordion public parts', () => {
     const { container } = render(items('multiple', { defaultValue: ['a', 'b'] }))
     expect(triggers(container)[0]?.getAttribute('aria-expanded')).toBe('true')
     expect(triggers(container)[1]?.getAttribute('aria-expanded')).toBe('true')
-    const contents = container.querySelectorAll('.xui-accordion-content')
+    const contents = container.querySelectorAll('.x-accordion-content')
     expect(contents[0]?.hasAttribute('hidden')).toBe(false)
     expect(contents[1]?.hasAttribute('hidden')).toBe(false)
   })
@@ -113,7 +113,7 @@ describe('Accordion public parts', () => {
     const { container } = render(items('single', { defaultValue: 'a', allowCollapse: true }))
     act(() => triggers(container)[0]?.click())
     expect(triggers(container)[0]?.getAttribute('aria-expanded')).toBe('false')
-    expect(container.querySelector('.xui-accordion-content')?.hasAttribute('hidden')).toBe(true)
+    expect(container.querySelector('.x-accordion-content')?.hasAttribute('hidden')).toBe(true)
   })
 
   it('reports value shapes that follow selectionMode', () => {
@@ -170,12 +170,12 @@ describe('Collapsible public parts', () => {
         createElement(CollapsibleContent, null, 'More'),
       ),
     )
-    const trigger = container.querySelector('.xui-collapsible-trigger') as HTMLElement
+    const trigger = container.querySelector('.x-collapsible-trigger') as HTMLElement
     expect(trigger.getAttribute('aria-expanded')).toBe('false')
-    expect(container.querySelector('.xui-collapsible-content')?.hasAttribute('hidden')).toBe(true)
+    expect(container.querySelector('.x-collapsible-content')?.hasAttribute('hidden')).toBe(true)
     act(() => trigger.click())
     expect(trigger.getAttribute('aria-expanded')).toBe('true')
-    const openContent = container.querySelector('.xui-collapsible-content')
+    const openContent = container.querySelector('.x-collapsible-content')
     expect(openContent?.hasAttribute('hidden')).toBe(false)
     expect(openContent?.textContent).toBe('More')
   })
@@ -189,7 +189,7 @@ describe('Collapsible public parts', () => {
         createElement(CollapsibleContent, { keepMounted: true }, 'More'),
       ),
     )
-    const content = container.querySelector('.xui-collapsible-content')
+    const content = container.querySelector('.x-collapsible-content')
     expect(content).not.toBeNull()
     expect(content?.hasAttribute('hidden')).toBe(true)
     expect(content?.getAttribute('data-state')).toBe('closed')
@@ -205,9 +205,9 @@ describe('Collapsible public parts', () => {
         createElement(CollapsibleContent, null, 'More'),
       ),
     )
-    const trigger = container.querySelector('.xui-collapsible-trigger') as HTMLElement
+    const trigger = container.querySelector('.x-collapsible-trigger') as HTMLElement
     expect(trigger.hasAttribute('disabled')).toBe(true)
     act(() => trigger.click())
-    expect(container.querySelector('.xui-collapsible-content')?.hasAttribute('hidden')).toBe(true)
+    expect(container.querySelector('.x-collapsible-content')?.hasAttribute('hidden')).toBe(true)
   })
 })

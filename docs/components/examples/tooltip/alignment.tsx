@@ -1,4 +1,4 @@
-import { Tooltip } from '@xui/react'
+import { Tooltip } from '@xunserver/xui'
 
 const placements = [
   { align: 'start', label: 'Start', alignmentOffset: 0 },
@@ -16,7 +16,7 @@ export default function TooltipAlignment() {
         flexWrap: 'wrap',
         justifyContent: 'space-between',
         gap: 8,
-        paddingInline: 'var(--xui-space-6)',
+        paddingInline: 'var(--x-space-6)',
       }}
     >
       {placements.map(({ align, label, alignmentOffset }) => (

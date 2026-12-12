@@ -1,14 +1,14 @@
-@import "@xui/theme/trading-dark.css";
-@import "@xui/theme/trading-light.css";
-@import "@xui/react/styles.css";
-@import "@xui/data-grid/styles.css";
+@import "@xunserver/xui/theme/trading-dark.css";
+@import "@xunserver/xui/theme/trading-light.css";
+@import "@xunserver/xui/styles.css";
+@import "@xunserver/xui/data-grid/styles.css";
 
 [data-testid='theme-scope'],
 [data-testid='phase5-probe'],
 [data-testid='phase6-probe'],
 [data-testid='phase7-probe'] {
-  background-color: var(--xui-background);
-  color: var(--xui-foreground);
+  background-color: var(--x-background);
+  color: var(--x-foreground);
 }
 
 [data-testid='theme-scope'] {

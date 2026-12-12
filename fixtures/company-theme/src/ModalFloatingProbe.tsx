@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import type { XuiDate } from '@xui/react'
+import type { XDate } from '@xunserver/xui'
 import {
   Button,
   AlertDialog,
@@ -14,7 +14,7 @@ import {
   Popover,
   Select,
   Tooltip,
-} from '@xui/react'
+} from '@xunserver/xui'
 
 function FloatingFields({ prefix }: { prefix: string }) {
   const [comboboxValue, setComboboxValue] = useState('')
@@ -120,7 +120,7 @@ function CompactFloatingFields({ prefix }: { prefix: string }) {
 
 
 function ModalDatePicker({ prefix }: { prefix: string }) {
-  const [value, setValue] = useState<XuiDate | null>('2026-03-05')
+  const [value, setValue] = useState<XDate | null>('2026-03-05')
   return (
     <div data-testid={prefix}>
       <DatePicker.Root value={value} onValueChange={setValue} today="2026-03-05">

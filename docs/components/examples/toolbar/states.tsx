@@ -1,4 +1,4 @@
-import { Toolbar } from '@xui/react'
+import { Toolbar } from '@xunserver/xui'
 
 export default function ToolbarStates() {
   return (

@@ -2,10 +2,10 @@
 name: DataGrid
 slug: data-grid
 category: data-grid
-package: "@xui/data-grid"
-importPath: "@xui/data-grid"
+package: "@xunserver/xui/data-grid"
+importPath: "@xunserver/xui/data-grid"
 stability: beta
-since: 0.1.0
+since: 1.0.0
 summary: Virtualized data grid with stable row identity, controlled state, and app-owned realtime stores.
 parts:
   - name: DataGrid
@@ -55,19 +55,19 @@ a11y:
     - Row identity always comes from getRowId; a fixed row height keeps focus stable during virtual scrolling.
 theming:
   classes:
-    - .xui-data-grid
-    - .xui-data-grid-body
-    - .xui-data-grid-cell
-    - .xui-data-grid-empty
-    - .xui-data-grid-header
-    - .xui-data-grid-header-cell
-    - .xui-data-grid-header-label
-    - .xui-data-grid-resize-handle
-    - .xui-data-grid-row
-    - .xui-data-grid-sort
-    - .xui-data-grid-sort-indicator
-    - .xui-data-grid-sort-label
-    - .xui-data-grid-viewport
+    - .x-data-grid
+    - .x-data-grid-body
+    - .x-data-grid-cell
+    - .x-data-grid-empty
+    - .x-data-grid-header
+    - .x-data-grid-header-cell
+    - .x-data-grid-header-label
+    - .x-data-grid-resize-handle
+    - .x-data-grid-row
+    - .x-data-grid-sort
+    - .x-data-grid-sort-indicator
+    - .x-data-grid-sort-label
+    - .x-data-grid-viewport
   dataAttributes:
     - data-align
     - data-column-id
@@ -114,7 +114,7 @@ keywords:
 
 ## Overview
 
-DataGrid is a separate beta package for large, virtualized datasets. It is not an advanced Table and does not live in `@xui/react`. It owns its scroll viewport, requires stable row identity through `getRowId`, and uses a fixed row height in 0.x.
+DataGrid is a separate beta package for large, virtualized datasets. It is not an advanced Table and does not live in `@xunserver/xui`. It owns its scroll viewport, requires stable row identity through `getRowId`, and uses a fixed row height in 0.x.
 
 The public contract is:
 
@@ -128,7 +128,7 @@ The public contract is:
 ## Usage
 
 ```tsx
-import { DataGrid, type DataGridColumn } from '@xui/data-grid'
+import { DataGrid, type DataGridColumn } from '@xunserver/xui/data-grid'
 
 interface Trade {
   id: string
@@ -151,9 +151,9 @@ const columns: DataGridColumn<Trade>[] = [
 />
 ```
 
-Import the DataGrid stylesheet after Core styles: `@import "@xui/data-grid/styles.css"`. The grid needs a bounded height (`height` or a sized parent) and a fixed `rowHeight` (default 32).
+Import the DataGrid stylesheet after Core styles: `@import "@xunserver/xui/data-grid/styles.css"`. The grid needs a bounded height (`height` or a sized parent) and a fixed `rowHeight` (default 32).
 
-Server-safe: import the namespace from `@xui/data-grid` or the part from `@xui/data-grid`. Only components that own browser state need a client boundary.
+Server-safe: import the namespace from `@xunserver/xui/data-grid` or the part from `@xunserver/xui/data-grid`. Only components that own browser state need a client boundary.
 
 ## Props
 

@@ -3,8 +3,8 @@ name: Locale
 nameZh: 语言环境
 slug: locale
 category: utility
-package: "@xui/react"
-importPath: "@xui/react/locale"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/locale"
 stability: stable
 since: 1.0.0
 summary: 向 XUI 组件提供 BCP 47 语言标签，不改变文档方向。
@@ -57,7 +57,7 @@ LocaleProvider 向子树提供 BCP 47 语言标签，不添加 DOM 包裹，也�
 需要为组件提供语言上下文时使用；整页语言与方向仍由应用设置 `html lang/dir`。
 
 ```tsx
-import { LocaleProvider, useLocale } from '@xui/react'
+import { LocaleProvider, useLocale } from '@xunserver/xui'
 
 function LocaleLabel() {
   return <span>{useLocale()}</span>
@@ -68,7 +68,7 @@ function LocaleLabel() {
 </LocaleProvider>
 ```
 
-Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/locale` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+Server-safe: 可以从 `@xunserver/xui` 导入命名空间，或从 `@xunserver/xui/locale` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
 ## Props
 

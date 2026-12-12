@@ -34,10 +34,7 @@ describe('Phase 10 trading terminal contract', () => {
     expect(pkg.private).toBe(true)
     const dependencies = Object.keys({ ...pkg.dependencies, ...pkg.devDependencies })
     const allowed = new Set([
-      '@xui/react',
-      '@xui/theme',
-      '@xui/tailwind',
-      '@xui/data-grid',
+      '@xunserver/xui',
       'react',
       'react-dom',
       'tailwindcss',
@@ -51,7 +48,7 @@ describe('Phase 10 trading terminal contract', () => {
       expect(allowed.has(dependency), dependency).toBe(true)
     }
     for (const [name, version] of Object.entries({ ...pkg.dependencies, ...pkg.devDependencies })) {
-      if (name.startsWith('@xui/')) expect(version, name).toBe('workspace:*')
+      if (name === '@xunserver/xui') expect(version, name).toBe('workspace:*')
     }
   })
 
@@ -70,16 +67,16 @@ describe('Phase 10 trading terminal contract', () => {
         '@radix-ui',
         'react-resizable-panels',
         '@tanstack',
-        'packages/react/src/internal',
+        'packages/xui/src/internal',
         'asChild',
       ]) {
         expect(source, path.relative(exampleRoot, file)).not.toContain(forbidden)
       }
       for (const match of source.matchAll(/from\s+['"]([^'"]+)['"]/g)) {
         const specifier = match[1] ?? ''
-        if (!specifier.startsWith('@xui/')) continue
+        if (!specifier.startsWith('@xunserver/xui')) continue
         expect(specifier, path.relative(exampleRoot, file)).toMatch(
-          /^@xui\/(react|theme|tailwind|data-grid)(\/[a-z0-9-]+)?$/,
+          /^@xunserver\/xui(\/[a-z0-9-]+)?$/,
         )
         expect(specifier).not.toContain('/src/')
         expect(specifier).not.toContain('internal')
@@ -88,13 +85,13 @@ describe('Phase 10 trading terminal contract', () => {
   })
 
   it('keeps the nine domain widgets and tokens out of Core', () => {
-    const coreSourceRoot = path.join(repoRoot(), 'packages/react/src')
+    const coreSourceRoot = path.join(repoRoot(), 'packages/xui/src')
     const coreDirectories = readdirSync(coreSourceRoot)
     const coreSources = walk(coreSourceRoot).filter(
       (file) => file.endsWith('.ts') || file.endsWith('.tsx') || file.endsWith('.css'),
     )
     const packageJson = readRepoJson<{ exports: Record<string, unknown> }>(
-      'packages/react/package.json',
+      'packages/xui/package.json',
     )
     for (const name of DOMAIN_NAMES) {
       expect(coreDirectories.map((entry) => entry.toLowerCase())).not.toContain(name.toLowerCase())
@@ -105,8 +102,8 @@ describe('Phase 10 trading terminal contract', () => {
         expect(readFileSync(file, 'utf8'), path.relative(repoRoot(), file)).not.toContain(name)
       }
     }
-    for (const token of ['--xui-market', '--xui-profit', '--xui-loss', '--xui-buy', '--xui-sell', '--xui-bid', '--xui-ask']) {
-      expect(readRepoText('packages/react/src/styles.css'), token).not.toContain(token)
+    for (const token of ['--x-market', '--x-profit', '--x-loss', '--x-buy', '--x-sell', '--x-bid', '--x-ask']) {
+      expect(readRepoText('packages/xui/src/styles.css'), token).not.toContain(token)
     }
   })
 

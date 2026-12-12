@@ -32,5 +32,5 @@ uvx --from 'fonttools[woff]' pyftsubset NotoSansSC-Bold.otf \
 
 `apps/docs/src/styles.css` loads the subset with `font-display: swap` and a CJK
 `unicode-range`, then falls back to PingFang SC, Hiragino Sans GB, Microsoft
-YaHei, and the existing `--xui-font-sans` token. English and code keep their
+YaHei, and the existing `--x-font-sans` token. English and code keep their
 existing stacks.

@@ -3,8 +3,8 @@ name: Progress
 nameZh: 进度条
 slug: progress
 category: feedback
-package: "@xui/react"
-importPath: "@xui/react/progress"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/progress"
 stability: stable
 since: 1.0.0-rc.0
 summary: 确定或不确定的进度指示器。
@@ -29,7 +29,7 @@ a11y:
     - 使用 progressbar 语义，并提供 label 与当前值；不确定状态不要伪造百分比。
 theming:
   classes:
-    - .xui-progress
+    - .x-progress
   dataAttributes:
     - data-state
   cssVariables:
@@ -67,12 +67,12 @@ Progress 展示确定或不确定的任务进度。省略 `value` 表示不确�
 需要展示任务完成比例或活动状态时使用；不要把 Progress 当作评分或容量。
 
 ```tsx
-import { Progress } from '@xui/react'
+import { Progress } from '@xunserver/xui'
 
 <Progress value={60} max={100} label="Upload" />
 ```
 
-服务端安全（Server-safe）： 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/progress` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+服务端安全（Server-safe）： 可以从 `@xunserver/xui` 导入命名空间，或从 `@xunserver/xui/progress` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
 ## 属性
 ### `Progress`
@@ -103,7 +103,7 @@ import { Progress } from '@xui/react'
 
 **类名**
 
-- `.xui-progress`
+- `.x-progress`
 
 **数据属性**
 
@@ -122,7 +122,7 @@ import { Progress } from '@xui/react'
 已发布源码：[`docs/examples/progress/basic.tsx`](../examples/progress/basic.tsx)。
 
 ```tsx
-import { Progress } from '@xui/react'
+import { Progress } from '@xunserver/xui'
 
 export default function ProgressBasic() {
   return (
@@ -141,7 +141,7 @@ export default function ProgressBasic() {
 已发布源码：[`docs/examples/progress/values.tsx`](../examples/progress/values.tsx)。
 
 ```tsx
-import { Progress } from '@xui/react'
+import { Progress } from '@xunserver/xui'
 
 const values = [0, 25, 60, 100]
 
@@ -150,7 +150,7 @@ export default function ProgressValues() {
     <div data-testid="example-progress-values" style={{ display: 'grid', gap: 12 }}>
       {values.map((value) => (
         <div key={value} style={{ display: 'grid', gap: 4 }}>
-          <span style={{ fontSize: 'var(--xui-font-size-sm)', color: 'var(--xui-muted-foreground)' }}>
+          <span style={{ fontSize: 'var(--x-font-size-sm)', color: 'var(--x-muted-foreground)' }}>
             {value}% complete
           </span>
           <Progress value={value} max={100} label={`${value}% complete`} />

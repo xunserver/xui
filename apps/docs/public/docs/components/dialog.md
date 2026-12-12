@@ -3,8 +3,8 @@ name: Dialog
 nameZh: 对话框
 slug: dialog
 category: overlay
-package: "@xui/react"
-importPath: "@xui/react/dialog"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/dialog"
 stability: stable
 since: 1.0.0-rc.0
 summary: 带焦点陷阱和必需标题语义的模态对话框。
@@ -57,15 +57,15 @@ a11y:
     - 必须提供 Dialog.Title；描述会与标题一起被读屏器播报。
 theming:
   classes:
-    - .xui-dialog-body
-    - .xui-dialog-close
-    - .xui-dialog-content
-    - .xui-dialog-description
-    - .xui-dialog-footer
-    - .xui-dialog-header
-    - .xui-dialog-overlay
-    - .xui-dialog-title
-    - .xui-dialog-trigger
+    - .x-dialog-body
+    - .x-dialog-close
+    - .x-dialog-content
+    - .x-dialog-description
+    - .x-dialog-footer
+    - .x-dialog-header
+    - .x-dialog-overlay
+    - .x-dialog-title
+    - .x-dialog-trigger
   dataAttributes: []
   cssVariables:
     - --dialog-bg
@@ -105,7 +105,7 @@ Dialog 是模态表面，会锁定背景交互并把焦点限制在对话框内�
 
 ```tsx
 import { useState } from 'react'
-import { Dialog } from '@xui/react'
+import { Dialog } from '@xunserver/xui'
 
 // Uncontrolled
 <Dialog.Root>
@@ -125,7 +125,7 @@ const [open, setOpen] = useState(false)
 </Dialog.Root>
 ```
 
-服务端安全（Server-safe）： 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/dialog` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+服务端安全（Server-safe）： 可以从 `@xunserver/xui` 导入命名空间，或从 `@xunserver/xui/dialog` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
 ## 属性
 ### `Dialog.Root`
@@ -294,15 +294,15 @@ const [open, setOpen] = useState(false)
 
 **类名**
 
-- `.xui-dialog-body`
-- `.xui-dialog-close`
-- `.xui-dialog-content`
-- `.xui-dialog-description`
-- `.xui-dialog-footer`
-- `.xui-dialog-header`
-- `.xui-dialog-overlay`
-- `.xui-dialog-title`
-- `.xui-dialog-trigger`
+- `.x-dialog-body`
+- `.x-dialog-close`
+- `.x-dialog-content`
+- `.x-dialog-description`
+- `.x-dialog-footer`
+- `.x-dialog-header`
+- `.x-dialog-overlay`
+- `.x-dialog-title`
+- `.x-dialog-trigger`
 
 **数据属性**
 
@@ -321,7 +321,7 @@ _None._
 已发布源码：[`docs/examples/dialog/basic.tsx`](../examples/dialog/basic.tsx)。
 
 ```tsx
-import { Dialog } from '@xui/react'
+import { Dialog } from '@xunserver/xui'
 
 export default function DialogBasic() {
   return (
@@ -352,7 +352,7 @@ export default function DialogBasic() {
 
 ```tsx
 import { useState } from 'react'
-import { Dialog } from '@xui/react'
+import { Dialog } from '@xunserver/xui'
 
 export default function DialogControlled() {
   const [open, setOpen] = useState(false)
@@ -385,7 +385,7 @@ export default function DialogControlled() {
 已发布源码：[`docs/examples/dialog/scroll.tsx`](../examples/dialog/scroll.tsx)。
 
 ```tsx
-import { Dialog } from '@xui/react'
+import { Dialog } from '@xunserver/xui'
 
 const events = [
   'Submitted · 09:31:02',

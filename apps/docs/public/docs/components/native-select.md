@@ -3,8 +3,8 @@ name: NativeSelect
 nameZh: 原生选择器
 slug: native-select
 category: forms
-package: "@xui/react"
-importPath: "@xui/react/native-select"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/native-select"
 stability: stable
 since: 1.0.0-rc.0
 summary: 采用 XUI 控件外观的原生 select 元素。
@@ -28,7 +28,7 @@ a11y:
     - 保留原生 select 语义；标签通过 Field 或 aria-label 提供。
 theming:
   classes:
-    - .xui-native-select
+    - .x-native-select
   dataAttributes:
     - data-disabled
     - data-invalid
@@ -64,14 +64,14 @@ NativeSelect 是采用 XUI 外观的原生 `select`，保留平台选择器、�
 需要原生平台行为或移动端选择器时使用；需要自定义选项渲染或搜索过滤时用 Select 或 Combobox。
 
 ```tsx
-import { NativeSelect } from '@xui/react'
+import { NativeSelect } from '@xunserver/xui'
 
 <NativeSelect aria-label="Side" defaultValue="buy">
   <option value="buy">Buy</option>
 </NativeSelect>
 ```
 
-服务端安全（Server-safe）： 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/native-select` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+服务端安全（Server-safe）： 可以从 `@xunserver/xui` 导入命名空间，或从 `@xunserver/xui/native-select` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
 ## 属性
 ### `NativeSelect`
@@ -110,7 +110,7 @@ import { NativeSelect } from '@xui/react'
 
 **类名**
 
-- `.xui-native-select`
+- `.x-native-select`
 
 **数据属性**
 
@@ -132,7 +132,7 @@ import { NativeSelect } from '@xui/react'
 已发布源码：[`docs/examples/native-select/basic.tsx`](../examples/native-select/basic.tsx)。
 
 ```tsx
-import { NativeSelect } from '@xui/react'
+import { NativeSelect } from '@xunserver/xui'
 
 export default function NativeSelectBasic() {
   return (
@@ -153,7 +153,7 @@ export default function NativeSelectBasic() {
 已发布源码：[`docs/examples/native-select/states.tsx`](../examples/native-select/states.tsx)。
 
 ```tsx
-import { Field, NativeSelect } from '@xui/react'
+import { Field, NativeSelect } from '@xunserver/xui'
 
 export default function NativeSelectStates() {
   return (

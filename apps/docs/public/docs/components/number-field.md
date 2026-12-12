@@ -3,8 +3,8 @@ name: NumberField
 nameZh: 数字输入框
 slug: number-field
 category: forms
-package: "@xui/react"
-importPath: "@xui/react/number-field"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/number-field"
 stability: stable
 since: 1.0.0-rc.0
 summary: 具有原生数字语义的数字输入框。
@@ -28,7 +28,7 @@ a11y:
     - 保留原生 number 语义；范围与步长应同时通过可见说明表达。
 theming:
   classes:
-    - .xui-number-field
+    - .x-number-field
   dataAttributes:
     - data-disabled
     - data-invalid
@@ -63,12 +63,12 @@ NumberField 是保留原生 number 语义的数字输入框，支持最小值、
 需要输入数字并保留原生约束时使用；格式化展示由应用负责。
 
 ```tsx
-import { NumberField } from '@xui/react'
+import { NumberField } from '@xunserver/xui'
 
 <NumberField aria-label="Quantity" defaultValue={10} />
 ```
 
-服务端安全（Server-safe）： 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/number-field` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+服务端安全（Server-safe）： 可以从 `@xunserver/xui` 导入命名空间，或从 `@xunserver/xui/number-field` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
 ## 属性
 ### `NumberField`
@@ -117,7 +117,7 @@ import { NumberField } from '@xui/react'
 
 **类名**
 
-- `.xui-number-field`
+- `.x-number-field`
 
 **数据属性**
 
@@ -138,7 +138,7 @@ import { NumberField } from '@xui/react'
 已发布源码：[`docs/examples/number-field/basic.tsx`](../examples/number-field/basic.tsx)。
 
 ```tsx
-import { NumberField } from '@xui/react'
+import { NumberField } from '@xunserver/xui'
 
 export default function NumberFieldBasic() {
   return (
@@ -156,7 +156,7 @@ export default function NumberFieldBasic() {
 已发布源码：[`docs/examples/number-field/states.tsx`](../examples/number-field/states.tsx)。
 
 ```tsx
-import { Field, NumberField } from '@xui/react'
+import { Field, NumberField } from '@xunserver/xui'
 
 export default function NumberFieldStates() {
   return (

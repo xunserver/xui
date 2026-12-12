@@ -1,15 +1,15 @@
 {
-  "name": "@xui/fixture-release-consumer",
+  "name": "@xunserver/xui-fixture-release-consumer",
   "private": true,
   "type": "module",
-  "scripts": { "build": "vite build", "preview": "vite preview" },
+  "scripts": {
+    "build": "vite build",
+    "preview": "vite preview"
+  },
   "dependencies": {
-    "@xui/react": "file:../xui-react.tgz",
-    "@xui/theme": "file:../xui-theme.tgz",
-    "@xui/tailwind": "file:../xui-tailwind.tgz",
-    "@xui/data-grid": "file:../xui-data-grid.tgz",
     "react": "file:../node_modules/react",
-    "react-dom": "file:../node_modules/react-dom"
+    "react-dom": "file:../node_modules/react-dom",
+    "@xunserver/xui": "file:../xunserver-xui.tgz"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "file:../node_modules/@vitejs/plugin-react",

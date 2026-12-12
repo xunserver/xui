@@ -2,8 +2,8 @@
 name: Table
 slug: table
 category: data
-package: "@xui/react"
-importPath: "@xui/react/table"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/table"
 stability: stable
 since: 1.0.0-rc.0
 summary: Semantic HTML table with caption, sections, and row headers.
@@ -45,14 +45,14 @@ a11y:
     - Headers use the correct scope; provide a title through Table.Caption.
 theming:
   classes:
-    - .xui-table
-    - .xui-table-body
-    - .xui-table-caption
-    - .xui-table-cell
-    - .xui-table-footer
-    - .xui-table-head
-    - .xui-table-header
-    - .xui-table-row
+    - .x-table
+    - .x-table-body
+    - .x-table-caption
+    - .x-table-cell
+    - .x-table-footer
+    - .x-table-head
+    - .x-table-header
+    - .x-table-row
   dataAttributes: []
   cssVariables:
     - --table-header-bg
@@ -80,7 +80,7 @@ Table renders semantic HTML table markup. It has no virtualization, sorting, or 
 ## Usage
 
 ```tsx
-import { Table } from '@xui/react'
+import { Table } from '@xunserver/xui'
 
 <Table.Root>
   <Table.Caption>Positions</Table.Caption>
@@ -89,7 +89,7 @@ import { Table } from '@xui/react'
 </Table.Root>
 ```
 
-Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/table`. Only components that own browser state need a client boundary.
+Server-safe: import the namespace from `@xunserver/xui` or the part from `@xunserver/xui/table`. Only components that own browser state need a client boundary.
 
 ## Props
 

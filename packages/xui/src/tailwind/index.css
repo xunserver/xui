@@ -1,0 +1,43 @@
+/*
+ * Optional Tailwind CSS v4 bridge for the XUI semantic token contract.
+ *
+ * Every utility is namespaced with x-. XUI never claims generic names such
+ * as bg-primary or text-muted; applications may add their own alias mappings.
+ *
+ * Import order: import XUI theme and component CSS before tailwindcss so the
+ * XUI @layer statement is registered before Tailwind's utilities layer.
+ */
+@theme inline {
+  --color-x-background: var(--x-background);
+  --color-x-foreground: var(--x-foreground);
+
+  --color-x-surface: var(--x-surface);
+  --color-x-surface-raised: var(--x-surface-raised);
+  --color-x-surface-sunken: var(--x-surface-sunken);
+
+  --color-x-muted: var(--x-muted);
+  --color-x-muted-foreground: var(--x-muted-foreground);
+
+  --color-x-border: var(--x-border);
+  --color-x-border-strong: var(--x-border-strong);
+
+  --color-x-primary: var(--x-primary);
+  --color-x-primary-foreground: var(--x-primary-foreground);
+
+  --color-x-danger: var(--x-danger);
+  --color-x-success: var(--x-success);
+  --color-x-warning: var(--x-warning);
+  --color-x-info: var(--x-info);
+
+  --color-x-focus-ring: var(--x-focus-ring);
+
+  --radius-x-control: var(--x-radius-control);
+  --radius-x-surface: var(--x-radius-surface);
+  --radius-x-overlay: var(--x-radius-overlay);
+
+  --shadow-x-floating: var(--x-shadow-floating);
+  --shadow-x-modal: var(--x-shadow-modal);
+
+  --font-x-sans: var(--x-font-sans);
+  --font-x-mono: var(--x-font-mono);
+}

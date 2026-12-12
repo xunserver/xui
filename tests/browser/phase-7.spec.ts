@@ -33,11 +33,11 @@ test.describe('Phase 7 supporting components', () => {
     await expect(viewport).toBeVisible()
     await expect(viewport).toHaveAttribute('role', 'region')
     await expect(viewport).not.toHaveAttribute('aria-live', /.*/)
-    const toast = page.locator('.xui-toast')
+    const toast = page.locator('.x-toast')
     await expect(toast).toBeVisible()
     await expect(toast).toHaveAttribute('role', 'status')
     await expect(toast).toHaveAttribute('data-state', 'open')
-    await expect(toast.locator('.xui-toast-title')).toHaveText('Order filled')
+    await expect(toast.locator('.x-toast-title')).toHaveText('Order filled')
 
     const focusInside = await page.evaluate(() => {
       const viewportElement = document.querySelector('[data-testid="toast-viewport"]')
@@ -46,7 +46,7 @@ test.describe('Phase 7 supporting components', () => {
     expect(focusInside).toBe(false)
 
     await page.getByRole('button', { name: 'Dismiss notification' }).click()
-    await expect(page.locator('.xui-toast')).toHaveCount(0)
+    await expect(page.locator('.x-toast')).toHaveCount(0)
   })
 
   test('Toast keeps focus on its trigger and uses alert for danger', async ({ page }) => {
@@ -54,26 +54,26 @@ test.describe('Phase 7 supporting components', () => {
     const trigger = page.getByTestId('toast-trigger')
     await trigger.focus()
     await trigger.click()
-    await expect(page.locator('.xui-toast')).toBeVisible()
+    await expect(page.locator('.x-toast')).toBeVisible()
     await expect(trigger).toBeFocused()
 
     await page.goto('/?component=toast&state=danger')
-    await expect(page.locator('.xui-toast')).toHaveAttribute('role', 'alert')
+    await expect(page.locator('.x-toast')).toHaveAttribute('role', 'alert')
   })
 
   test('Pagination shows ellipses and disables next at the last page', async ({ page }) => {
     await page.goto('/?component=pagination')
-    const nav = page.locator('.xui-pagination')
-    await expect(nav.locator('.xui-pagination-ellipsis')).toHaveCount(2)
+    const nav = page.locator('.x-pagination')
+    await expect(nav.locator('.x-pagination-ellipsis')).toHaveCount(2)
     await page.goto('/?component=pagination&state=last')
     await expect(nav.locator('[aria-current="page"]')).toHaveText('10')
-    await expect(nav.locator('.xui-pagination-ellipsis')).toHaveCount(1)
+    await expect(nav.locator('.x-pagination-ellipsis')).toHaveCount(1)
     await expect(nav.getByRole('button', { name: 'Next page' })).toBeDisabled()
   })
 
   test('Pagination changes pages by pointer and keyboard with ARIA', async ({ page }) => {
     await page.goto('/?component=pagination')
-    const nav = page.locator('.xui-pagination')
+    const nav = page.locator('.x-pagination')
     await expect(nav).toHaveAttribute('aria-label', 'Pagination')
     await expect(nav.locator('[aria-current="page"]')).toHaveText('5')
 
@@ -90,7 +90,7 @@ test.describe('Phase 7 supporting components', () => {
 
   test('Pagination disables previous at the first page', async ({ page }) => {
     await page.goto('/?component=pagination&state=first')
-    const nav = page.locator('.xui-pagination')
+    const nav = page.locator('.x-pagination')
     await expect(nav.getByRole('button', { name: 'Previous page' })).toBeDisabled()
     await expect(nav.locator('[aria-current="page"]')).toHaveText('1')
   })
@@ -100,13 +100,13 @@ test.describe('Phase 7 supporting components', () => {
     const nav = page.getByRole('navigation', { name: 'Breadcrumb' })
     await expect(nav.locator('[aria-current="page"]')).toHaveText('Details')
     await expect(nav.getByRole('link', { name: 'Home' })).toHaveAttribute('href', '#home')
-    await expect(nav.locator('.xui-breadcrumb-separator')).toHaveCount(2)
+    await expect(nav.locator('.x-breadcrumb-separator')).toHaveCount(2)
   })
 
   test('Separator renders native horizontal and ARIA vertical orientations', async ({ page }) => {
     await page.goto('/?component=separator')
     const section = page.getByTestId('p7-separator')
-    const horizontal = section.locator('hr.xui-separator')
+    const horizontal = section.locator('hr.x-separator')
     await expect(horizontal).toHaveAttribute('data-orientation', 'horizontal')
     const vertical = section.locator('[role="separator"]')
     await expect(vertical).toHaveAttribute('aria-orientation', 'vertical')
@@ -115,9 +115,9 @@ test.describe('Phase 7 supporting components', () => {
 
   test('Progress reflects determinate and indeterminate states', async ({ page }) => {
     await page.goto('/?component=progress')
-    await expect(page.locator('progress.xui-progress')).toHaveAttribute('data-state', 'determinate')
+    await expect(page.locator('progress.x-progress')).toHaveAttribute('data-state', 'determinate')
     await page.goto('/?component=progress&state=indeterminate')
-    await expect(page.locator('progress.xui-progress')).toHaveAttribute(
+    await expect(page.locator('progress.x-progress')).toHaveAttribute(
       'data-state',
       'indeterminate',
     )
@@ -135,29 +135,29 @@ test.describe('Phase 7 supporting components', () => {
     )
 
     await page.goto('/?component=badge')
-    await expect(page.getByTestId('p7-badge').locator('.xui-badge')).toHaveCount(5)
+    await expect(page.getByTestId('p7-badge').locator('.x-badge')).toHaveCount(5)
 
     await page.goto('/?component=avatar')
-    await expect(page.getByTestId('p7-avatar').locator('.xui-avatar-fallback').first()).toHaveText(
+    await expect(page.getByTestId('p7-avatar').locator('.x-avatar-fallback').first()).toHaveText(
       'AL',
     )
 
     await page.goto('/?component=spinner')
-    await expect(page.locator('.xui-spinner')).toHaveAttribute('role', 'status')
+    await expect(page.locator('.x-spinner')).toHaveAttribute('role', 'status')
 
     await page.goto('/?component=skeleton')
-    await expect(page.getByTestId('p7-skeleton').locator('.xui-skeleton')).toHaveCount(3)
+    await expect(page.getByTestId('p7-skeleton').locator('.x-skeleton')).toHaveCount(3)
 
     await page.goto('/?component=empty-state')
-    await expect(page.locator('.xui-empty-state-title')).toHaveText('No positions')
+    await expect(page.locator('.x-empty-state-title')).toHaveText('No positions')
 
     await page.goto('/?component=card')
-    await expect(page.locator('.xui-card-title')).toHaveText('Account summary')
+    await expect(page.locator('.x-card-title')).toHaveText('Account summary')
 
     await page.goto('/?component=kbd')
-    await expect(page.getByTestId('p7-kbd').locator('kbd.xui-kbd')).toHaveCount(2)
+    await expect(page.getByTestId('p7-kbd').locator('kbd.x-kbd')).toHaveCount(2)
 
     await page.goto('/?component=description-list')
-    await expect(page.getByTestId('p7-description-list').locator('dl.xui-description-list')).toBeVisible()
+    await expect(page.getByTestId('p7-description-list').locator('dl.x-description-list')).toBeVisible()
   })
 })

@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest'
-import { resolveColumns } from '../../packages/data-grid/src/model/columns.ts'
-import { normalizeState } from '../../packages/data-grid/src/model/state.ts'
+import { resolveColumns } from '../../packages/xui/src/data-grid/model/columns.ts'
+import { normalizeState } from '../../packages/xui/src/data-grid/model/state.ts'
 import {
   compareValues,
   getColumnValue,
   nextSorting,
   sortRows,
-} from '../../packages/data-grid/src/model/sorting.ts'
-import type { DataGridColumn } from '../../packages/data-grid/src/types.ts'
+} from '../../packages/xui/src/data-grid/model/sorting.ts'
+import type { DataGridColumn } from '../../packages/xui/src/data-grid/types.ts'
 
 type Row = {
   id: string

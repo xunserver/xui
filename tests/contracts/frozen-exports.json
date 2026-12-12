@@ -1,27 +1,7 @@
 {
   "schemaVersion": 1,
   "packages": {
-    "@xui/data-grid": {
-      "root": [
-        "DataGrid",
-        "DataGridCellContext",
-        "DataGridCellKey",
-        "DataGridColumn",
-        "DataGridColumnPinning",
-        "DataGridHandle",
-        "DataGridHeaderContext",
-        "DataGridProps",
-        "DataGridRealtimeOptions",
-        "DataGridRealtimeStore",
-        "DataGridRowId",
-        "DataGridScrollOptions",
-        "DataGridSelectionMode",
-        "DataGridSort",
-        "DataGridState",
-        "DataGridStateUpdater"
-      ]
-    },
-    "@xui/react": {
+    "@xunserver/xui": {
       "root": [
         "Accordion",
         "AccordionContentProps",
@@ -310,7 +290,7 @@
         "useToast",
         "VisuallyHidden",
         "VisuallyHiddenProps",
-        "XuiDate"
+        "XDate"
       ],
       "subpaths": {
         "./accordion": [
@@ -489,6 +469,25 @@
           "ContextMenuTrigger",
           "ContextMenuTriggerProps"
         ],
+        "./data-grid": [
+          "DataGrid",
+          "DataGridCellContext",
+          "DataGridCellKey",
+          "DataGridColumn",
+          "DataGridColumnPinning",
+          "DataGridHandle",
+          "DataGridHeaderContext",
+          "DataGridProps",
+          "DataGridRealtimeOptions",
+          "DataGridRealtimeStore",
+          "DataGridRowId",
+          "DataGridScrollOptions",
+          "DataGridSelectionMode",
+          "DataGridSort",
+          "DataGridState",
+          "DataGridStateUpdater"
+        ],
+        "./data-grid/styles.css": [],
         "./date-picker": [
           "DatePicker",
           "DatePickerClear",
@@ -703,6 +702,7 @@
           "SpinnerProps",
           "SpinnerSize"
         ],
+        "./styles.css": [],
         "./switch": [
           "Switch",
           "SwitchProps"
@@ -739,10 +739,16 @@
           "TabsTrigger",
           "TabsTriggerProps"
         ],
+        "./tailwind": [],
+        "./tailwind.css": [],
         "./textarea": [
           "Textarea",
           "TextareaProps"
         ],
+        "./theme.css": [],
+        "./theme/tokens.css": [],
+        "./theme/trading-dark.css": [],
+        "./theme/trading-light.css": [],
         "./toast": [
           "Toast",
           "ToastApi",
@@ -798,20 +804,6 @@
           "VisuallyHiddenProps"
         ]
       }
-    },
-    "@xui/tailwind": {
-      "subpaths": [
-        ".",
-        "./index.css",
-        "./package.json"
-      ]
-    },
-    "@xui/theme": {
-      "subpaths": [
-        "./tokens.css",
-        "./trading-dark.css",
-        "./trading-light.css"
-      ]
     }
   }
 }

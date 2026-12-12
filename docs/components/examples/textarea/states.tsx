@@ -1,4 +1,4 @@
-import { Field, Textarea } from '@xui/react'
+import { Field, Textarea } from '@xunserver/xui'
 
 export default function TextareaStates() {
   return (

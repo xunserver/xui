@@ -3,8 +3,8 @@ name: Resizable
 nameZh: 可调整布局
 slug: resizable
 category: desktop
-package: "@xui/react"
-importPath: "@xui/react/resizable"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/resizable"
 stability: stable
 since: 1.0.0-rc.0
 summary: 使用明确百分比或像素面板尺寸的分栏布局。
@@ -36,9 +36,9 @@ a11y:
     - 调整手柄使用 separator 语义并暴露 aria-valuenow/min/max；键盘必须可调整。
 theming:
   classes:
-    - .xui-resizable-handle
-    - .xui-resizable-panel
-    - .xui-resizable-root
+    - .x-resizable-handle
+    - .x-resizable-panel
+    - .x-resizable-root
   dataAttributes:
     - data-disabled
     - data-orientation
@@ -76,7 +76,7 @@ Resizable 提供可拖拽调整尺寸的分栏布局，尺寸必须带明确单�
 需要用户调整面板尺寸时使用；固定布局交给 Tailwind。
 
 ```tsx
-import { Resizable } from '@xui/react'
+import { Resizable } from '@xunserver/xui'
 
 <Resizable.Root>
   <Resizable.Panel id="left" initialSize="40%">Left</Resizable.Panel>
@@ -85,7 +85,7 @@ import { Resizable } from '@xui/react'
 </Resizable.Root>
 ```
 
-服务端安全（Server-safe）： 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/resizable` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+服务端安全（Server-safe）： 可以从 `@xunserver/xui` 导入命名空间，或从 `@xunserver/xui/resizable` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
 ## 属性
 ### `Resizable.Root`
@@ -145,9 +145,9 @@ import { Resizable } from '@xui/react'
 
 **类名**
 
-- `.xui-resizable-handle`
-- `.xui-resizable-panel`
-- `.xui-resizable-root`
+- `.x-resizable-handle`
+- `.x-resizable-panel`
+- `.x-resizable-root`
 
 **数据属性**
 
@@ -167,7 +167,7 @@ import { Resizable } from '@xui/react'
 已发布源码：[`docs/examples/resizable/basic.tsx`](../examples/resizable/basic.tsx)。
 
 ```tsx
-import { Resizable } from '@xui/react'
+import { Resizable } from '@xunserver/xui'
 
 export default function ResizableBasic() {
   return (
@@ -191,7 +191,7 @@ export default function ResizableBasic() {
 已发布源码：[`docs/examples/resizable/nested.tsx`](../examples/resizable/nested.tsx)。
 
 ```tsx
-import { Resizable } from '@xui/react'
+import { Resizable } from '@xunserver/xui'
 
 export default function ResizableNested() {
   return (

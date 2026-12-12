@@ -3,8 +3,8 @@ name: Breadcrumb
 nameZh: 面包屑
 slug: breadcrumb
 category: navigation
-package: "@xui/react"
-importPath: "@xui/react/breadcrumb"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/breadcrumb"
 stability: stable
 since: 1.0.0-rc.0
 summary: 以当前页面结尾的语义化链接路径。
@@ -40,12 +40,12 @@ a11y:
     - 当前页面使用 aria-current="page"；面包屑容器应有可访问名称。
 theming:
   classes:
-    - .xui-breadcrumb
-    - .xui-breadcrumb-item
-    - .xui-breadcrumb-link
-    - .xui-breadcrumb-list
-    - .xui-breadcrumb-page
-    - .xui-breadcrumb-separator
+    - .x-breadcrumb
+    - .x-breadcrumb-item
+    - .x-breadcrumb-link
+    - .x-breadcrumb-list
+    - .x-breadcrumb-page
+    - .x-breadcrumb-separator
   dataAttributes:
     - data-state
   cssVariables:
@@ -79,7 +79,7 @@ Breadcrumb 用语义化链接展示从根节点到当前页面的路径。当前
 在层级较深的页面中展示位置和返回路径；主导航仍应放在导航栏或侧边栏。
 
 ```tsx
-import { Breadcrumb } from '@xui/react'
+import { Breadcrumb } from '@xunserver/xui'
 
 <Breadcrumb.Root>
   <Breadcrumb.List>
@@ -90,7 +90,7 @@ import { Breadcrumb } from '@xui/react'
 </Breadcrumb.Root>
 ```
 
-服务端安全（Server-safe）： 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/breadcrumb` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+服务端安全（Server-safe）： 可以从 `@xunserver/xui` 导入命名空间，或从 `@xunserver/xui/breadcrumb` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
 ## 属性
 ### `Breadcrumb.Root`
@@ -180,12 +180,12 @@ import { Breadcrumb } from '@xui/react'
 
 **类名**
 
-- `.xui-breadcrumb`
-- `.xui-breadcrumb-item`
-- `.xui-breadcrumb-link`
-- `.xui-breadcrumb-list`
-- `.xui-breadcrumb-page`
-- `.xui-breadcrumb-separator`
+- `.x-breadcrumb`
+- `.x-breadcrumb-item`
+- `.x-breadcrumb-link`
+- `.x-breadcrumb-list`
+- `.x-breadcrumb-page`
+- `.x-breadcrumb-separator`
 
 **数据属性**
 
@@ -204,7 +204,7 @@ import { Breadcrumb } from '@xui/react'
 已发布源码：[`docs/examples/breadcrumb/basic.tsx`](../examples/breadcrumb/basic.tsx)。
 
 ```tsx
-import { Breadcrumb } from '@xui/react'
+import { Breadcrumb } from '@xunserver/xui'
 
 export default function BreadcrumbBasic() {
   return (

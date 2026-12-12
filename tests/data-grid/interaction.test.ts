@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import { toggleRowSelection } from '../../packages/data-grid/src/model/selection.ts'
+import { toggleRowSelection } from '../../packages/xui/src/data-grid/model/selection.ts'
 import {
   nextGridCell,
   type GridKeyContext,
   type GridKeyInput,
-} from '../../packages/data-grid/src/interaction/keyboard.ts'
-import { clampColumnWidth } from '../../packages/data-grid/src/interaction/resize.ts'
+} from '../../packages/xui/src/data-grid/interaction/keyboard.ts'
+import { clampColumnWidth } from '../../packages/xui/src/data-grid/interaction/resize.ts'
 
 const context: GridKeyContext = {
   rowCount: 100,

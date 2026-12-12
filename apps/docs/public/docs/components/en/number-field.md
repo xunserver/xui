@@ -2,8 +2,8 @@
 name: NumberField
 slug: number-field
 category: forms
-package: "@xui/react"
-importPath: "@xui/react/number-field"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/number-field"
 stability: stable
 since: 1.0.0-rc.0
 summary: Numeric input with native number semantics.
@@ -27,7 +27,7 @@ a11y:
     - Keep native number semantics; explain range and step in visible guidance.
 theming:
   classes:
-    - .xui-number-field
+    - .x-number-field
   dataAttributes:
     - data-disabled
     - data-invalid
@@ -63,12 +63,12 @@ NumberField is a numeric native input. It owns no formatting or market behavior.
 ## Usage
 
 ```tsx
-import { NumberField } from '@xui/react'
+import { NumberField } from '@xunserver/xui'
 
 <NumberField aria-label="Quantity" defaultValue={10} />
 ```
 
-Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/number-field`. Only components that own browser state need a client boundary.
+Server-safe: import the namespace from `@xunserver/xui` or the part from `@xunserver/xui/number-field`. Only components that own browser state need a client boundary.
 
 ## Props
 
@@ -120,7 +120,7 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 
 **Classes**
 
-- `.xui-number-field`
+- `.x-number-field`
 
 **Data attributes**
 
@@ -142,7 +142,7 @@ Enter a number with native number semantics, step, and range constraints.
 Published source: [`docs/examples/number-field/basic.tsx`](../examples/number-field/basic.tsx).
 
 ```tsx
-import { NumberField } from '@xui/react'
+import { NumberField } from '@xunserver/xui'
 
 export default function NumberFieldBasic() {
   return (
@@ -160,7 +160,7 @@ Show disabled and read-only states.
 Published source: [`docs/examples/number-field/states.tsx`](../examples/number-field/states.tsx).
 
 ```tsx
-import { Field, NumberField } from '@xui/react'
+import { Field, NumberField } from '@xunserver/xui'
 
 export default function NumberFieldStates() {
   return (

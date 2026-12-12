@@ -1,4 +1,4 @@
-import { AlertDialog } from '@xui/react'
+import { AlertDialog } from '@xunserver/xui'
 
 export default function AlertDialogBasic() {
   return (

@@ -3,8 +3,8 @@ name: EmptyState
 nameZh: 空状态
 slug: empty-state
 category: feedback
-package: "@xui/react"
-importPath: "@xui/react/empty-state"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/empty-state"
 stability: stable
 since: 1.0.0-rc.0
 summary: 由标题、描述和操作组成的空结果状态。
@@ -37,10 +37,10 @@ a11y:
     - 空状态标题应说明结果为空；操作使用普通按钮或链接语义。
 theming:
   classes:
-    - .xui-empty-state
-    - .xui-empty-state-actions
-    - .xui-empty-state-description
-    - .xui-empty-state-title
+    - .x-empty-state
+    - .x-empty-state-actions
+    - .x-empty-state-description
+    - .x-empty-state-title
   dataAttributes: []
   cssVariables:
     - --empty-state-fg
@@ -72,7 +72,7 @@ EmptyState 解释列表、搜索或数据区域为什么为空，并给出一个
 没有结果时使用；加载中用 Skeleton 或 Spinner，请求失败用错误提示或 Alert。
 
 ```tsx
-import { EmptyState } from '@xui/react'
+import { EmptyState } from '@xunserver/xui'
 
 <EmptyState.Root>
   <EmptyState.Title>No positions</EmptyState.Title>
@@ -80,7 +80,7 @@ import { EmptyState } from '@xui/react'
 </EmptyState.Root>
 ```
 
-服务端安全（Server-safe）： 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/empty-state` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+服务端安全（Server-safe）： 可以从 `@xunserver/xui` 导入命名空间，或从 `@xunserver/xui/empty-state` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
 ## 属性
 ### `EmptyState.Root`
@@ -161,10 +161,10 @@ import { EmptyState } from '@xui/react'
 
 **类名**
 
-- `.xui-empty-state`
-- `.xui-empty-state-actions`
-- `.xui-empty-state-description`
-- `.xui-empty-state-title`
+- `.x-empty-state`
+- `.x-empty-state-actions`
+- `.x-empty-state-description`
+- `.x-empty-state-title`
 
 **数据属性**
 
@@ -182,7 +182,7 @@ _None._
 已发布源码：[`docs/examples/empty-state/basic.tsx`](../examples/empty-state/basic.tsx)。
 
 ```tsx
-import { Button, EmptyState } from '@xui/react'
+import { Button, EmptyState } from '@xunserver/xui'
 
 export default function EmptyStateBasic() {
   return (
@@ -206,7 +206,7 @@ export default function EmptyStateBasic() {
 已发布源码：[`docs/examples/empty-state/with-icon.tsx`](../examples/empty-state/with-icon.tsx)。
 
 ```tsx
-import { Button, EmptyState } from '@xui/react'
+import { Button, EmptyState } from '@xunserver/xui'
 
 function SearchIcon() {
   return (

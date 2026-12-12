@@ -1,4 +1,4 @@
-import { ContextMenu } from '@xui/react'
+import { ContextMenu } from '@xunserver/xui'
 
 export default function ContextMenuSelection() {
   return (

@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { createElement } from 'react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Field } from '../../packages/react/src/field/index.ts'
-import { Switch } from '../../packages/react/src/switch/switch.tsx'
+import { Field } from '../../packages/xui/src/field/index.ts'
+import { Switch } from '../../packages/xui/src/switch/switch.tsx'
 import { click, render } from './test-helpers.tsx'
 
 afterEach(() => {
@@ -19,7 +19,7 @@ describe('Switch', () => {
         createElement(Switch, { 'aria-label': 'Enabled', defaultChecked: true }),
       ),
     )
-    const [off, on] = [...view.container.querySelectorAll('.xui-switch')]
+    const [off, on] = [...view.container.querySelectorAll('.x-switch')]
     expect(off!.getAttribute('role')).toBe('switch')
     expect(off!.getAttribute('aria-checked')).toBe('false')
     expect(off!.getAttribute('data-state')).toBe('unchecked')
@@ -36,7 +36,7 @@ describe('Switch', () => {
         onCheckedChange: uncontrolledChange,
       }),
     )
-    const uncontrolledSwitch = uncontrolled.container.querySelector('.xui-switch')!
+    const uncontrolledSwitch = uncontrolled.container.querySelector('.x-switch')!
     click(uncontrolledSwitch)
     expect(uncontrolledChange).toHaveBeenLastCalledWith(true)
     expect(uncontrolledSwitch.getAttribute('aria-checked')).toBe('true')
@@ -50,7 +50,7 @@ describe('Switch', () => {
         onCheckedChange: controlledChange,
       }),
     )
-    const controlledSwitch = controlled.container.querySelector('.xui-switch')!
+    const controlledSwitch = controlled.container.querySelector('.x-switch')!
     click(controlledSwitch)
     expect(controlledChange).toHaveBeenCalledWith(true)
     expect(controlledSwitch.getAttribute('aria-checked')).toBe('false')
@@ -66,12 +66,12 @@ describe('Switch', () => {
         createElement(Field.Error, null, 'Unavailable'),
       ),
     )
-    const control = view.container.querySelector('.xui-switch')!
+    const control = view.container.querySelector('.x-switch')!
     expect(control.disabled).toBe(true)
     expect(control.getAttribute('aria-invalid')).toBe('true')
     expect(control.hasAttribute('data-disabled')).toBe(true)
     expect(control.getAttribute('aria-describedby')).toBe(
-      view.container.querySelector('.xui-field-error')!.id,
+      view.container.querySelector('.x-field-error')!.id,
     )
     view.unmount()
   })
@@ -90,7 +90,7 @@ describe('Switch', () => {
       ),
     )
     const form = view.container.querySelector('form')!
-    const control = view.container.querySelector('.xui-switch')!
+    const control = view.container.querySelector('.x-switch')!
 
     expect(form.checkValidity()).toBe(false)
     click(control)

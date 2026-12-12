@@ -3,8 +3,8 @@ name: ToggleGroup
 nameZh: 切换按钮组
 slug: toggle-group
 category: actions
-package: "@xui/react"
-importPath: "@xui/react/toggle-group"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/toggle-group"
 stability: stable
 since: 1.0.0-rc.0
 summary: 把切换按钮组合成单选或多选。
@@ -36,8 +36,8 @@ a11y:
     - 每个切换项使用 aria-pressed；组应有可访问名称。
 theming:
   classes:
-    - .xui-toggle-group
-    - .xui-toggle-group-item
+    - .x-toggle-group
+    - .x-toggle-group-item
   dataAttributes:
     - data-orientation
     - data-size
@@ -78,14 +78,14 @@ ToggleGroup 把切换按钮组织成单选或多选，支持方向键移动和�
 需要一组可保持按下状态的操作时使用；需要切换视图时用 Tabs。
 
 ```tsx
-import { ToggleGroup } from '@xui/react'
+import { ToggleGroup } from '@xunserver/xui'
 
 <ToggleGroup.Root type="single" defaultValue="left">
   <ToggleGroup.Item value="left">Left</ToggleGroup.Item>
 </ToggleGroup.Root>
 ```
 
-服务端安全（Server-safe）： 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/toggle-group` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+服务端安全（Server-safe）： 可以从 `@xunserver/xui` 导入命名空间，或从 `@xunserver/xui/toggle-group` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
 ## 属性
 ### `ToggleGroup.Root (single)`
@@ -143,8 +143,8 @@ import { ToggleGroup } from '@xui/react'
 
 **类名**
 
-- `.xui-toggle-group`
-- `.xui-toggle-group-item`
+- `.x-toggle-group`
+- `.x-toggle-group-item`
 
 **数据属性**
 
@@ -166,7 +166,7 @@ import { ToggleGroup } from '@xui/react'
 已发布源码：[`docs/examples/toggle-group/basic.tsx`](../examples/toggle-group/basic.tsx)。
 
 ```tsx
-import { ToggleGroup } from '@xui/react'
+import { ToggleGroup } from '@xunserver/xui'
 
 export default function ToggleGroupBasic() {
   return (
@@ -188,7 +188,7 @@ export default function ToggleGroupBasic() {
 已发布源码：[`docs/examples/toggle-group/multiple.tsx`](../examples/toggle-group/multiple.tsx)。
 
 ```tsx
-import { ToggleGroup } from '@xui/react'
+import { ToggleGroup } from '@xunserver/xui'
 
 export default function ToggleGroupMultiple() {
   return (

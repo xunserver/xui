@@ -2,8 +2,8 @@
 name: Badge
 slug: badge
 category: display
-package: "@xui/react"
-importPath: "@xui/react/badge"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/badge"
 stability: stable
 since: 1.0.0-rc.0
 summary: Compact status label with five tones.
@@ -25,7 +25,7 @@ a11y:
     - Do not rely on color alone; badge text should explain the status.
 theming:
   classes:
-    - .xui-badge
+    - .x-badge
   dataAttributes:
     - data-tone
   cssVariables:
@@ -60,12 +60,12 @@ Badge labels a short status or category. Tones are neutral, primary, success, wa
 ## Usage
 
 ```tsx
-import { Badge } from '@xui/react'
+import { Badge } from '@xunserver/xui'
 
 <Badge tone="success">Filled</Badge>
 ```
 
-Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/badge`. Only components that own browser state need a client boundary.
+Server-safe: import the namespace from `@xunserver/xui` or the part from `@xunserver/xui/badge`. Only components that own browser state need a client boundary.
 
 ## Props
 

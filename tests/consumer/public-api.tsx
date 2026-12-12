@@ -5,7 +5,7 @@ import {
   type DataGridHandle,
   type DataGridRealtimeStore,
   type DataGridState,
-} from '@xui/data-grid'
+} from '@xunserver/xui/data-grid'
 import {
   Accordion,
   AlertDialog,
@@ -35,22 +35,22 @@ import {
   ToggleGroup,
   Tooltip,
   VisuallyHidden,
-} from '@xui/react'
-import { Tabs as SubpathTabs } from '@xui/react/tabs'
-import { Button as SubpathButton } from '@xui/react/button'
-import { Checkbox as SubpathCheckbox } from '@xui/react/checkbox'
-import { Combobox as SubpathCombobox } from '@xui/react/combobox'
-import { Dialog as SubpathDialog } from '@xui/react/dialog'
-import { Field as SubpathField } from '@xui/react/field'
-import { Input as SubpathInput } from '@xui/react/input'
-import { InputGroup as SubpathInputGroup } from '@xui/react/input-group'
-import { NativeSelect as SubpathNativeSelect } from '@xui/react/native-select'
-import { Popover as SubpathPopover } from '@xui/react/popover'
-import { RadioGroup as SubpathRadioGroup } from '@xui/react/radio-group'
-import { Select as SubpathSelect } from '@xui/react/select'
-import { Switch as SubpathSwitch } from '@xui/react/switch'
-import { Toggle as SubpathToggle } from '@xui/react/toggle'
-import { ToggleGroup as SubpathToggleGroup } from '@xui/react/toggle-group'
+} from '@xunserver/xui'
+import { Tabs as SubpathTabs } from '@xunserver/xui/tabs'
+import { Button as SubpathButton } from '@xunserver/xui/button'
+import { Checkbox as SubpathCheckbox } from '@xunserver/xui/checkbox'
+import { Combobox as SubpathCombobox } from '@xunserver/xui/combobox'
+import { Dialog as SubpathDialog } from '@xunserver/xui/dialog'
+import { Field as SubpathField } from '@xunserver/xui/field'
+import { Input as SubpathInput } from '@xunserver/xui/input'
+import { InputGroup as SubpathInputGroup } from '@xunserver/xui/input-group'
+import { NativeSelect as SubpathNativeSelect } from '@xunserver/xui/native-select'
+import { Popover as SubpathPopover } from '@xunserver/xui/popover'
+import { RadioGroup as SubpathRadioGroup } from '@xunserver/xui/radio-group'
+import { Select as SubpathSelect } from '@xunserver/xui/select'
+import { Switch as SubpathSwitch } from '@xunserver/xui/switch'
+import { Toggle as SubpathToggle } from '@xunserver/xui/toggle'
+import { ToggleGroup as SubpathToggleGroup } from '@xunserver/xui/toggle-group'
 
 export const hidden = <VisuallyHidden>Screen reader only</VisuallyHidden>
 export const button = (
@@ -209,7 +209,7 @@ export const selectFamily = (
 )
 
 // @ts-expect-error -- internal subpaths are not exported
-import { composeRender } from '@xui/react/internal/composition/render.js'
+import { composeRender } from '@xunserver/xui/internal/composition/render.js'
 
 // @ts-expect-error -- the public contract does not accept asChild
 export const asChild = <VisuallyHidden asChild />
@@ -230,7 +230,7 @@ export const labelInput = <Input label="Email" />
 export const dirtyField = <Field.Root dirty />
 
 // @ts-expect-error -- compound parts are namespaced, not flat value exports
-import { FieldRoot } from '@xui/react/field'
+import { FieldRoot } from '@xunserver/xui/field'
 
 // @ts-expect-error -- unknown Dialog part
 export const unknownPart = <Dialog.Nope />
@@ -409,7 +409,7 @@ export const dockedDrawer = <Drawer.Content docked />
 export const menuValue = <DropdownMenu.Root value="x" />
 
 // @ts-expect-error -- MultiSelect is out of scope
-import { MultiSelect } from '@xui/react'
+import { MultiSelect } from '@xunserver/xui'
 type GridRow = { id: string; price: number }
 
 const gridColumns: DataGridColumn<GridRow>[] = [
@@ -461,19 +461,19 @@ export function readGridHandle(handle: DataGridHandle) {
 }
 
 // @ts-expect-error -- engine ColumnDef is not the public column type
-import type { ColumnDef } from '@xui/data-grid'
+import type { ColumnDef } from '@xunserver/xui/data-grid'
 
 // @ts-expect-error -- DataGrid is a single component, not a compound root
 export const gridRoot = <DataGrid.Root />
 
 // @ts-expect-error -- engine subpaths are not exported
-import type {} from '@xui/data-grid/virtual'
+import type {} from '@xunserver/xui/data-grid/virtual'
 
 // @ts-expect-error -- row selection is string[]
 export const badGridState: DataGridState = { ...gridState, rowSelection: [1] }
 
-import { Panel, Resizable, Table, Toolbar } from '@xui/react'
-import { Table as SubpathTable } from '@xui/react/table'
+import { Panel, Resizable, Table, Toolbar } from '@xunserver/xui'
+import { Table as SubpathTable } from '@xunserver/xui/table'
 
 export const toolbar = (
   <Toolbar.Root aria-label="Actions">
@@ -569,7 +569,7 @@ import {
   Spinner,
   Toast,
   useToast,
-} from '@xui/react'
+} from '@xunserver/xui'
 
 export const alert = (
   <Alert.Root tone="danger">
@@ -652,14 +652,14 @@ export const modalToast = <Toast.Provider modal />
 // @ts-expect-error Card is not a layout DSL
 export const cardDirection = <Card.Root direction="row" />
 
-import { VisuallyHidden as VisuallyHiddenSubpath } from '@xui/react/visually-hidden'
+import { VisuallyHidden as VisuallyHiddenSubpath } from '@xunserver/xui/visually-hidden'
 export const visuallyHiddenSubpath = <VisuallyHiddenSubpath>Hidden label</VisuallyHiddenSubpath>
 
-import { LocaleProvider as LocaleSubpathProvider } from '@xui/react/locale'
+import { LocaleProvider as LocaleSubpathProvider } from '@xunserver/xui/locale'
 export const localeProvider = <LocaleSubpathProvider locale="en">Locale</LocaleSubpathProvider>
 
-import { Calendar as CalendarSubpath } from '@xui/react/calendar'
+import { Calendar as CalendarSubpath } from '@xunserver/xui/calendar'
 export const calendarSubpath = <CalendarSubpath.Root today="2026-03-05" />
 
-import { DatePicker as DatePickerSubpath } from '@xui/react/date-picker'
+import { DatePicker as DatePickerSubpath } from '@xunserver/xui/date-picker'
 export const datePickerSubpath = <DatePickerSubpath.Root today="2026-03-05" />

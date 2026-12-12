@@ -1,4 +1,4 @@
-import { IconButton } from '@xui/react'
+import { IconButton } from '@xunserver/xui'
 
 export default function IconButtonStates() {
   return (

@@ -2,7 +2,7 @@
 import { act, createElement, type ReactElement } from 'react'
 import { createRoot } from 'react-dom/client'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Button } from '../../packages/react/src/button/button.tsx'
+import { Button } from '../../packages/xui/src/button/button.tsx'
 
 ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 
@@ -29,7 +29,7 @@ describe('Button', () => {
     const view = render(createElement(Button, null, 'Save'))
     const button = view.container.querySelector('button')!
     expect(button.type).toBe('button')
-    expect(button.className).toBe('xui-button')
+    expect(button.className).toBe('x-button')
     expect(button.getAttribute('data-variant')).toBe('secondary')
     expect(button.getAttribute('data-size')).toBe('md')
     expect(button.hasAttribute('data-loading')).toBe(false)
@@ -43,7 +43,7 @@ describe('Button', () => {
     const button = view.container.querySelector('button')!
     expect(button.getAttribute('data-variant')).toBe('danger')
     expect(button.getAttribute('data-size')).toBe('lg')
-    expect(button.className).toBe('xui-button extra')
+    expect(button.className).toBe('x-button extra')
     view.unmount()
   })
 
@@ -135,14 +135,14 @@ describe('Button', () => {
         {
           render: createElement('a', { href: '/orders', className: 'link', onClick }),
           ref,
-          className: 'xui-button-extra',
+          className: 'x-button-extra',
         },
         'Orders',
       ),
     )
     const link = view.container.querySelector('a')!
     expect(link.getAttribute('href')).toBe('/orders')
-    expect(link.className).toBe('link xui-button xui-button-extra')
+    expect(link.className).toBe('link x-button x-button-extra')
     expect(link.getAttribute('data-variant')).toBe('secondary')
     expect(ref.current).toBe(link)
     act(() => {

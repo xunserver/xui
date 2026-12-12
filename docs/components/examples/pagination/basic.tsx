@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Pagination } from '@xui/react'
+import { Pagination } from '@xunserver/xui'
 
 export default function PaginationBasic() {
   const [page, setPage] = useState(3)

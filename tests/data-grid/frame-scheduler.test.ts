@@ -2,11 +2,11 @@ import { describe, expect, it, vi } from 'vitest'
 import {
   GridFrameScheduler,
   type GridFrameSchedulerOptions,
-} from '../../packages/data-grid/src/realtime/frame-scheduler.ts'
+} from '../../packages/xui/src/data-grid/realtime/frame-scheduler.ts'
 import type {
   DataGridCellKey,
   DataGridRealtimeStore,
-} from '../../packages/data-grid/src/types.ts'
+} from '../../packages/xui/src/data-grid/types.ts'
 
 function keyId(key: DataGridCellKey): string {
   return `${key.rowId}:${key.columnId}`

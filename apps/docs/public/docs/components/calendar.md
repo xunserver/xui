@@ -3,8 +3,8 @@ name: Calendar
 nameZh: 日历
 slug: calendar
 category: forms
-package: "@xui/react"
-importPath: "@xui/react/calendar"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/calendar"
 stability: stable
 since: 1.0.0
 summary: 可访问的单日期日历网格，使用 YYYY-MM-DD 民用日期值。
@@ -48,9 +48,9 @@ a11y:
     - 网格使用 role=grid、gridcell、aria-selected、aria-current="date" 和 aria-disabled。
 theming:
   classes:
-    - .xui-calendar
-    - .xui-calendar-grid
-    - .xui-calendar-day
+    - .x-calendar
+    - .x-calendar-grid
+    - .x-calendar-day
   dataAttributes:
     - data-selected
     - data-today
@@ -93,7 +93,7 @@ Calendar 是可访问的内联月历，使用民用 `YYYY-MM-DD` 日期值，不
 需要直接在页面中选择单个日期时使用；需要输入框与浮层组合时用 DatePicker。
 
 ```tsx
-import { Calendar } from '@xui/react'
+import { Calendar } from '@xunserver/xui'
 
 <Calendar.Root defaultValue="2026-03-05" today="2026-03-05">
   <Calendar.Header />
@@ -101,7 +101,7 @@ import { Calendar } from '@xui/react'
 </Calendar.Root>
 ```
 
-服务端安全（Server-safe）： 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/calendar` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+服务端安全（Server-safe）： 可以从 `@xunserver/xui` 导入命名空间，或从 `@xunserver/xui/calendar` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
 ## 属性
 ### `Calendar.Root`
@@ -110,16 +110,16 @@ import { Calendar } from '@xui/react'
 
 | 参数 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| `value` | 受控的选中日期，使用 YYYY-MM-DD 民用日期字符串。 | `XuiDate \| null` | — |
-| `defaultValue` | 非受控用法下的初始选中日期。 | `XuiDate \| null` | — |
-| `onValueChange` | 选中值变化时返回下一个值。 | `((value: XuiDate \| null) => void)` | — |
-| `month` | 受控的显示月份。 | `XuiDate` | — |
-| `defaultMonth` | 非受控用法下初始显示的月份。 | `XuiDate` | — |
-| `onMonthChange` | 显示月份变化时返回下一个月。 | `((month: XuiDate) => void)` | — |
-| `min` | 可选的最早日期。 | `XuiDate` | — |
-| `max` | 可选的最晚日期。 | `XuiDate` | — |
-| `isDateDisabled` | 返回某个日期是否不可选择。 | `((date: XuiDate) => boolean)` | — |
-| `today` | 日历视为“今天”的日期，用于 aria-current 和默认焦点。 | `XuiDate` | — |
+| `value` | 受控的选中日期，使用 YYYY-MM-DD 民用日期字符串。 | `XDate \| null` | — |
+| `defaultValue` | 非受控用法下的初始选中日期。 | `XDate \| null` | — |
+| `onValueChange` | 选中值变化时返回下一个值。 | `((value: XDate \| null) => void)` | — |
+| `month` | 受控的显示月份。 | `XDate` | — |
+| `defaultMonth` | 非受控用法下初始显示的月份。 | `XDate` | — |
+| `onMonthChange` | 显示月份变化时返回下一个月。 | `((month: XDate) => void)` | — |
+| `min` | 可选的最早日期。 | `XDate` | — |
+| `max` | 可选的最晚日期。 | `XDate` | — |
+| `isDateDisabled` | 返回某个日期是否不可选择。 | `((date: XDate) => boolean)` | — |
+| `today` | 日历视为“今天”的日期，用于 aria-current 和默认焦点。 | `XDate` | — |
 | `disabled` | 禁用控件并阻止交互。 | `boolean` | — |
 | `readOnly` | 值可读但不可编辑。 | `boolean` | — |
 | `children` | 组件内部渲染的子内容。 | `ReactNode` | — |
@@ -166,16 +166,16 @@ import { Calendar } from '@xui/react'
 
 ```ts
 export interface CalendarRootProps {
-    value?: XuiDate | null | undefined;
-    defaultValue?: XuiDate | null | undefined;
-    onValueChange?: ((value: XuiDate | null) => void) | undefined;
-    month?: XuiDate | undefined;
-    defaultMonth?: XuiDate | undefined;
-    onMonthChange?: ((month: XuiDate) => void) | undefined;
-    min?: XuiDate | undefined;
-    max?: XuiDate | undefined;
-    isDateDisabled?: ((date: XuiDate) => boolean) | undefined;
-    today?: XuiDate | undefined;
+    value?: XDate | null | undefined;
+    defaultValue?: XDate | null | undefined;
+    onValueChange?: ((value: XDate | null) => void) | undefined;
+    month?: XDate | undefined;
+    defaultMonth?: XDate | undefined;
+    onMonthChange?: ((month: XDate) => void) | undefined;
+    min?: XDate | undefined;
+    max?: XDate | undefined;
+    isDateDisabled?: ((date: XDate) => boolean) | undefined;
+    today?: XDate | undefined;
     disabled?: boolean | undefined;
     readOnly?: boolean | undefined;
     children?: ReactNode;
@@ -201,9 +201,9 @@ Calendar 复用现有的 surface、border、primary、muted、focus-ring 和 con
 
 **类名**
 
-- `.xui-calendar`
-- `.xui-calendar-day`
-- `.xui-calendar-grid`
+- `.x-calendar`
+- `.x-calendar-day`
+- `.x-calendar-grid`
 
 **数据属性**
 
@@ -225,7 +225,7 @@ _None._
 已发布源码：[`docs/examples/calendar/basic.tsx`](../examples/calendar/basic.tsx)。
 
 ```tsx
-import { Calendar } from '@xui/react'
+import { Calendar } from '@xunserver/xui'
 
 export default function CalendarBasic() {
   return (

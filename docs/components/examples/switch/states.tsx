@@ -1,4 +1,4 @@
-import { Switch } from '@xui/react'
+import { Switch } from '@xunserver/xui'
 
 export default function SwitchStates() {
   return (

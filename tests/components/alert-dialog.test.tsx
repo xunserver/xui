@@ -14,8 +14,8 @@ import {
   AlertDialogRoot,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from '../../packages/react/src/alert-dialog/index.ts'
-import { Button } from '../../packages/react/src/button/index.ts'
+} from '../../packages/xui/src/alert-dialog/index.ts'
+import { Button } from '../../packages/xui/src/button/index.ts'
 
 ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 
@@ -109,11 +109,11 @@ describe('AlertDialog public parts', () => {
     )
     const content = dialog()
     expect(content.getAttribute('aria-modal')).toBe('true')
-    expect(content.querySelector('.xui-alert-dialog-title')?.textContent).toBe('Delete trade?')
-    expect(content.querySelector('.xui-alert-dialog-description')?.textContent).toBe(
+    expect(content.querySelector('.x-alert-dialog-title')?.textContent).toBe('Delete trade?')
+    expect(content.querySelector('.x-alert-dialog-description')?.textContent).toBe(
       'This cannot be undone.',
     )
-    expect(document.querySelector('.xui-alert-dialog-overlay')).not.toBeNull()
+    expect(document.querySelector('.x-alert-dialog-overlay')).not.toBeNull()
   })
 
   it('orders Cancel before Action and never renders a corner close affordance', () => {
@@ -135,13 +135,13 @@ describe('AlertDialog public parts', () => {
       ),
     )
     const content = dialog()
-    const cancel = content.querySelector('.xui-alert-dialog-cancel')!
-    const action = content.querySelector('.xui-alert-dialog-action')!
+    const cancel = content.querySelector('.x-alert-dialog-cancel')!
+    const action = content.querySelector('.x-alert-dialog-action')!
     expect(
       cancel.compareDocumentPosition(action) & Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy()
     expect(content.querySelector('[aria-label="Close"]')).toBeNull()
-    expect(content.querySelector('.xui-alert-dialog-close')).toBeNull()
+    expect(content.querySelector('.x-alert-dialog-close')).toBeNull()
   })
 
   it('composes a Button into Action and Cancel while keeping the decision classes', () => {
@@ -170,11 +170,11 @@ describe('AlertDialog public parts', () => {
         ),
       ),
     )
-    const action = dialog().querySelector('.xui-alert-dialog-action')!
-    const cancel = dialog().querySelector('.xui-alert-dialog-cancel')!
-    expect(action.classList.contains('xui-button')).toBe(true)
+    const action = dialog().querySelector('.x-alert-dialog-action')!
+    const cancel = dialog().querySelector('.x-alert-dialog-cancel')!
+    expect(action.classList.contains('x-button')).toBe(true)
     expect(action.getAttribute('data-variant')).toBe('danger')
-    expect(cancel.classList.contains('xui-button')).toBe(true)
+    expect(cancel.classList.contains('x-button')).toBe(true)
     expect(cancel.getAttribute('data-variant')).toBe('ghost')
   })
 

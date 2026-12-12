@@ -31,6 +31,6 @@ test('next-rsc renders DatePicker through its public subpath', async ({ page }, 
   const errors: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))
   await page.goto('/date-picker')
-  await expect(page.locator('.xui-date-picker-segment').first()).toBeVisible()
+  await expect(page.locator('.x-date-picker-segment').first()).toBeVisible()
   expect(errors).toEqual([])
 })

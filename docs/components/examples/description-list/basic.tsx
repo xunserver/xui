@@ -1,4 +1,4 @@
-import { DescriptionList } from '@xui/react'
+import { DescriptionList } from '@xunserver/xui'
 
 export default function DescriptionListBasic() {
   return (

@@ -22,10 +22,10 @@ describe('changesets', () => {
     expect(config.linked).toEqual([])
     expect(config.ignore).toEqual(
       expect.arrayContaining([
-        '@xui/fixture-vite-react',
-        '@xui/fixture-next-rsc',
-        '@xui/fixture-no-tailwind',
-        '@xui/fixture-company-theme',
+        '@xunserver/xui-fixture-vite-react',
+        '@xunserver/xui-fixture-next-rsc',
+        '@xunserver/xui-fixture-no-tailwind',
+        '@xunserver/xui-fixture-company-theme',
       ]),
     )
     const root = readRepoJson<RootPackage>('package.json')

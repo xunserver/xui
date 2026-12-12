@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { createElement } from 'react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { Checkbox } from '../../packages/react/src/checkbox/checkbox.tsx'
-import { Field } from '../../packages/react/src/field/index.ts'
+import { Checkbox } from '../../packages/xui/src/checkbox/checkbox.tsx'
+import { Field } from '../../packages/xui/src/field/index.ts'
 import { click, render } from './test-helpers.tsx'
 
 afterEach(() => {
@@ -20,7 +20,7 @@ describe('Checkbox', () => {
         createElement(Checkbox, { 'aria-label': 'Mixed', defaultChecked: 'indeterminate' }),
       ),
     )
-    const [unchecked, checked, mixed] = [...view.container.querySelectorAll('.xui-checkbox')]
+    const [unchecked, checked, mixed] = [...view.container.querySelectorAll('.x-checkbox')]
     expect(unchecked!.getAttribute('role')).toBe('checkbox')
     expect(unchecked!.getAttribute('aria-checked')).toBe('false')
     expect(unchecked!.getAttribute('data-state')).toBe('unchecked')
@@ -39,7 +39,7 @@ describe('Checkbox', () => {
         onCheckedChange: uncontrolledChange,
       }),
     )
-    const uncontrolledBox = uncontrolled.container.querySelector('.xui-checkbox')!
+    const uncontrolledBox = uncontrolled.container.querySelector('.x-checkbox')!
     click(uncontrolledBox)
     expect(uncontrolledChange).toHaveBeenLastCalledWith(true)
     expect(uncontrolledBox.getAttribute('aria-checked')).toBe('true')
@@ -53,7 +53,7 @@ describe('Checkbox', () => {
         onCheckedChange: controlledChange,
       }),
     )
-    const controlledBox = controlled.container.querySelector('.xui-checkbox')!
+    const controlledBox = controlled.container.querySelector('.x-checkbox')!
     click(controlledBox)
     expect(controlledChange).toHaveBeenCalledWith(true)
     expect(controlledBox.getAttribute('aria-checked')).toBe('false')
@@ -71,10 +71,10 @@ describe('Checkbox', () => {
         createElement(Field.Error, null, 'Please accept'),
       ),
     )
-    const box = view.container.querySelector('.xui-checkbox')!
-    const label = view.container.querySelector('.xui-field-label')!
-    const description = view.container.querySelector('.xui-field-description')!
-    const error = view.container.querySelector('.xui-field-error')!
+    const box = view.container.querySelector('.x-checkbox')!
+    const label = view.container.querySelector('.x-field-label')!
+    const description = view.container.querySelector('.x-field-description')!
+    const error = view.container.querySelector('.x-field-error')!
     expect(box.id).toBe(label.getAttribute('for'))
     expect(box.getAttribute('aria-required')).toBe('true')
     expect(box.getAttribute('aria-invalid')).toBe('true')
@@ -86,7 +86,7 @@ describe('Checkbox', () => {
 
   it('exposes disabled state', () => {
     const view = render(createElement(Checkbox, { 'aria-label': 'Disabled', disabled: true }))
-    const box = view.container.querySelector('.xui-checkbox')!
+    const box = view.container.querySelector('.x-checkbox')!
     expect(box.disabled).toBe(true)
     expect(box.hasAttribute('data-disabled')).toBe(true)
     view.unmount()
@@ -106,7 +106,7 @@ describe('Checkbox', () => {
       ),
     )
     const form = view.container.querySelector('form')!
-    const box = view.container.querySelector('.xui-checkbox')!
+    const box = view.container.querySelector('.x-checkbox')!
 
     expect(form.checkValidity()).toBe(false)
     click(box)

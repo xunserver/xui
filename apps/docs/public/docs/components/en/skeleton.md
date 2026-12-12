@@ -2,8 +2,8 @@
 name: Skeleton
 slug: skeleton
 category: feedback
-package: "@xui/react"
-importPath: "@xui/react/skeleton"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/skeleton"
 stability: stable
 since: 1.0.0-rc.0
 summary: Placeholder shape for content that is still loading.
@@ -28,7 +28,7 @@ a11y:
     - Skeleton is aria-hidden; loading needs a separate text or Spinner announcement.
 theming:
   classes:
-    - .xui-skeleton
+    - .x-skeleton
   dataAttributes:
     - data-shape
   cssVariables:
@@ -61,12 +61,12 @@ Skeleton reserves space while content loads. It is always hidden from assistive 
 ## Usage
 
 ```tsx
-import { Skeleton } from '@xui/react'
+import { Skeleton } from '@xunserver/xui'
 
 <Skeleton shape="rect" />
 ```
 
-Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/skeleton`. Only components that own browser state need a client boundary.
+Server-safe: import the namespace from `@xunserver/xui` or the part from `@xunserver/xui/skeleton`. Only components that own browser state need a client boundary.
 
 ## Props
 
@@ -98,7 +98,7 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 
 **Classes**
 
-- `.xui-skeleton`
+- `.x-skeleton`
 
 **Data attributes**
 
@@ -118,7 +118,7 @@ Show placeholder shapes during loading to keep the layout stable.
 Published source: [`docs/examples/skeleton/basic.tsx`](../examples/skeleton/basic.tsx).
 
 ```tsx
-import { Skeleton } from '@xui/react'
+import { Skeleton } from '@xunserver/xui'
 
 export default function SkeletonBasic() {
   return (
@@ -138,7 +138,7 @@ Combine circle, text, and rect skeletons to stand in for a loading position.
 Published source: [`docs/examples/skeleton/card.tsx`](../examples/skeleton/card.tsx).
 
 ```tsx
-import { Skeleton } from '@xui/react'
+import { Skeleton } from '@xunserver/xui'
 
 export default function SkeletonCard() {
   return (

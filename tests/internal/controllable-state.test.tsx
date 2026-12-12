@@ -2,11 +2,11 @@
 import { act, type ReactElement } from 'react'
 import { createRoot } from 'react-dom/client'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { useCheckedState } from '../../packages/react/src/internal/state/use-checked-state.ts'
-import { useControllableState } from '../../packages/react/src/internal/state/use-controllable-state.ts'
-import { useOpenState } from '../../packages/react/src/internal/state/use-open-state.ts'
-import { usePressedState } from '../../packages/react/src/internal/state/use-pressed-state.ts'
-import { useValueState } from '../../packages/react/src/internal/state/use-value-state.ts'
+import { useCheckedState } from '../../packages/xui/src/internal/state/use-checked-state.ts'
+import { useControllableState } from '../../packages/xui/src/internal/state/use-controllable-state.ts'
+import { useOpenState } from '../../packages/xui/src/internal/state/use-open-state.ts'
+import { usePressedState } from '../../packages/xui/src/internal/state/use-pressed-state.ts'
+import { useValueState } from '../../packages/xui/src/internal/state/use-value-state.ts'
 
 ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 

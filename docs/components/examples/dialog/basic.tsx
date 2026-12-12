@@ -1,4 +1,4 @@
-import { Dialog } from '@xui/react'
+import { Dialog } from '@xunserver/xui'
 
 export default function DialogBasic() {
   return (

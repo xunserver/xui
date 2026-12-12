@@ -9,9 +9,9 @@ const showDataGrid =
 
 export function App() {
   return (
-    <div data-xui-theme="trading-dark" data-xui-density="compact" data-testid="theme-scope">
+    <div data-x-theme="trading-dark" data-x-density="compact" data-testid="theme-scope">
       <h1>XUI no-tailwind fixture</h1>
-      <div className="bg-xui-surface" data-testid="no-tailwind-probe">
+      <div className="bg-x-surface" data-testid="no-tailwind-probe">
         no Tailwind utilities
       </div>
       <ComponentProbe />

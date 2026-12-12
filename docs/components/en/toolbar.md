@@ -2,8 +2,8 @@
 name: Toolbar
 slug: toolbar
 category: desktop
-package: "@xui/react"
-importPath: "@xui/react/toolbar"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/toolbar"
 stability: stable
 since: 1.0.0-rc.0
 summary: Roving-focus toolbar for desktop action groups.
@@ -38,10 +38,10 @@ a11y:
     - The toolbar needs an aria-label; roving focus leaves one tab stop.
 theming:
   classes:
-    - .xui-toolbar
-    - .xui-toolbar-item
-    - .xui-toolbar-link
-    - .xui-toolbar-separator
+    - .x-toolbar
+    - .x-toolbar-item
+    - .x-toolbar-link
+    - .x-toolbar-separator
   dataAttributes:
     - data-orientation
   cssVariables:
@@ -72,14 +72,14 @@ Toolbar groups desktop actions with one roving tab stop. It is designed for dens
 ## Usage
 
 ```tsx
-import { Toolbar } from '@xui/react'
+import { Toolbar } from '@xunserver/xui'
 
 <Toolbar.Root aria-label="Editor toolbar">
   <Toolbar.Item>Bold</Toolbar.Item>
 </Toolbar.Root>
 ```
 
-Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/toolbar`. Only components that own browser state need a client boundary.
+Server-safe: import the namespace from `@xunserver/xui` or the part from `@xunserver/xui/toolbar`. Only components that own browser state need a client boundary.
 
 ## Props
 

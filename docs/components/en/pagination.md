@@ -2,8 +2,8 @@
 name: Pagination
 slug: pagination
 category: navigation
-package: "@xui/react"
-importPath: "@xui/react/pagination"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/pagination"
 stability: stable
 since: 1.0.0-rc.0
 summary: Page navigation with ellipsis, previous, and next controls.
@@ -24,11 +24,11 @@ a11y:
     - The current page uses aria-current="page"; every page control needs an accessible name.
 theming:
   classes:
-    - .xui-pagination
-    - .xui-pagination-ellipsis
-    - .xui-pagination-item
-    - .xui-pagination-link
-    - .xui-pagination-list
+    - .x-pagination
+    - .x-pagination-ellipsis
+    - .x-pagination-item
+    - .x-pagination-link
+    - .x-pagination-list
   dataAttributes:
     - data-disabled
     - data-state
@@ -62,12 +62,12 @@ Pagination renders numbered page controls with ellipses. The application owns th
 ## Usage
 
 ```tsx
-import { Pagination } from '@xui/react'
+import { Pagination } from '@xunserver/xui'
 
 <Pagination page={3} pageCount={10} onPageChange={() => {}} />
 ```
 
-Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/pagination`. Only components that own browser state need a client boundary.
+Server-safe: import the namespace from `@xunserver/xui` or the part from `@xunserver/xui/pagination`. Only components that own browser state need a client boundary.
 
 ## Props
 

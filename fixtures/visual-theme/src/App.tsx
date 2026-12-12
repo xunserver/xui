@@ -16,7 +16,7 @@ const probeDensity = probeParams?.get('density') ?? 'compact'
 
 export function App() {
   return (
-    <div data-xui-theme="trading-dark" data-xui-density="compact" data-testid="theme-scope">
+    <div data-x-theme="trading-dark" data-x-density="compact" data-testid="theme-scope">
       <h1>XUI visual-theme fixture</h1>
       {showWarnings ? (
         <WarningProbe />
@@ -28,7 +28,7 @@ export function App() {
         </>
       )}
       {showDataGrid ? (
-        <div data-xui-theme={probeTheme} data-xui-density={probeDensity} data-testid="datagrid-scope">
+        <div data-x-theme={probeTheme} data-x-density={probeDensity} data-testid="datagrid-scope">
           <DataGridProbe />
         </div>
       ) : null}

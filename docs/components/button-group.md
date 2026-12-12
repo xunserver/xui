@@ -3,8 +3,8 @@ name: ButtonGroup
 nameZh: 按钮组
 slug: button-group
 category: actions
-package: "@xui/react"
-importPath: "@xui/react/button-group"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/button-group"
 stability: stable
 since: 1.0.0-rc.0
 summary: 把相关按钮组合成水平或垂直的一组控件。
@@ -26,7 +26,7 @@ a11y:
     - 按钮组应通过可见标题或 aria-label 说明这组操作的用途。
 theming:
   classes:
-    - .xui-button-group
+    - .x-button-group
   dataAttributes:
     - data-orientation
   cssVariables: []
@@ -62,7 +62,7 @@ ButtonGroup 把相关按钮贴合排列成水平或垂直的一组，共享边�
 把同一组紧密相关的操作放在一起；需要按下状态时用 ToggleGroup，需要菜单时用 DropdownMenu。
 
 ```tsx
-import { Button, ButtonGroup } from '@xui/react'
+import { Button, ButtonGroup } from '@xunserver/xui'
 
 <ButtonGroup>
   <Button>Day</Button>
@@ -70,7 +70,7 @@ import { Button, ButtonGroup } from '@xui/react'
 </ButtonGroup>
 ```
 
-Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/button-group` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+Server-safe: 可以从 `@xunserver/xui` 导入命名空间，或从 `@xunserver/xui/button-group` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
 ## Props
 

@@ -1,5 +1,5 @@
 {
-  "name": "@xui/docs",
+  "name": "@xunserver/xui-docs",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -11,14 +11,11 @@
     "typecheck": "tsc -p tsconfig.json --pretty false"
   },
   "dependencies": {
-    "@xui/data-grid": "workspace:*",
-    "@xui/react": "workspace:*",
-    "@xui/tailwind": "workspace:*",
-    "@xui/theme": "workspace:*",
     "marked": "18.4.0",
     "react": "19.2.0",
     "react-dom": "19.2.0",
-    "yaml": "2.9.1"
+    "yaml": "2.9.1",
+    "@xunserver/xui": "workspace:*"
   },
   "devDependencies": {
     "@types/react": "19.2.18",

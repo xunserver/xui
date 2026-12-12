@@ -1,4 +1,4 @@
-import { Popover, Table } from '@xui/react'
+import { Popover, Table } from '@xunserver/xui'
 import { useQuote } from '../store/use-market-data.js'
 import { PanelFrame } from '../shell/PanelFrame.js'
 
@@ -39,7 +39,7 @@ function WatchlistDetails({ symbol }: { symbol: string }) {
       <Popover.Trigger
         data-testid="watchlist-popover-trigger"
         type="button"
-        className="xui-button"
+        className="x-button"
         data-variant="ghost"
         data-size="sm"
       >
@@ -52,7 +52,7 @@ function WatchlistDetails({ symbol }: { symbol: string }) {
         aria-label={`${symbol} details`}
       >
         <p className="font-medium">{symbol}</p>
-        <p className="text-sm text-xui-muted-foreground">{quote.name}</p>
+        <p className="text-sm text-x-muted-foreground">{quote.name}</p>
         <p className="tabular-nums">
           Last {quote.last.toFixed(2)} · Bid {quote.bid.toFixed(2)} · Ask {quote.ask.toFixed(2)}
         </p>

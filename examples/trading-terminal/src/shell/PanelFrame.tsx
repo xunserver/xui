@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { Panel } from '@xui/react'
+import { Panel } from '@xunserver/xui'
 
 export interface PanelFrameProps {
   title: string

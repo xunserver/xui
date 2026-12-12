@@ -1,22 +1,24 @@
-@import '@xui/theme/tokens.css';
-@import '@xui/theme/trading-dark.css';
-@import '@xui/theme/trading-light.css';
-@import '@xui/react/styles.css';
-@import '@xui/data-grid/styles.css';
+@import '@xunserver/xui/theme/tokens.css';
+@import '@xunserver/xui/theme/trading-dark.css';
+@import '@xunserver/xui/theme/trading-light.css';
+@import '@xunserver/xui/styles.css';
+@import '@xunserver/xui/data-grid/styles.css';
+@import 'tailwindcss';
+@import '@xunserver/xui/tailwind';
 
-[data-xui-theme='company'] {
-  --xui-background: #ffffff;
-  --xui-surface: #f4f6fb;
-  --xui-surface-raised: #ffffff;
-  --xui-foreground: #162033;
-  --xui-muted: #e8edf7;
-  --xui-border: #c9d3e4;
-  --xui-accent: #2457d6;
+[data-x-theme='company'] {
+  --x-background: #ffffff;
+  --x-surface: #f4f6fb;
+  --x-surface-raised: #ffffff;
+  --x-foreground: #162033;
+  --x-muted: #e8edf7;
+  --x-border: #c9d3e4;
+  --x-accent: #2457d6;
 }
 
-[data-xui-theme] {
-  background-color: var(--xui-background);
-  color: var(--xui-foreground);
+[data-x-theme] {
+  background-color: var(--x-background);
+  color: var(--x-foreground);
   min-height: 100vh;
   padding: 24px;
 }

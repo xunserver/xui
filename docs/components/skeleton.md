@@ -3,8 +3,8 @@ name: Skeleton
 nameZh: 骨架屏
 slug: skeleton
 category: feedback
-package: "@xui/react"
-importPath: "@xui/react/skeleton"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/skeleton"
 stability: stable
 since: 1.0.0-rc.0
 summary: 内容加载期间的占位形状。
@@ -29,7 +29,7 @@ a11y:
     - Skeleton 本身 aria-hidden；加载状态需要单独的文本或 Spinner 播报。
 theming:
   classes:
-    - .xui-skeleton
+    - .x-skeleton
   dataAttributes:
     - data-shape
   cssVariables:
@@ -64,12 +64,12 @@ Skeleton 在内容加载期间提供占位形状，帮助保持布局稳定。�
 加载结构已知、希望减少布局跳动时使用；短暂加载不要显示 Skeleton。
 
 ```tsx
-import { Skeleton } from '@xui/react'
+import { Skeleton } from '@xunserver/xui'
 
 <Skeleton shape="rect" />
 ```
 
-Server-safe: 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/skeleton` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
+Server-safe: 可以从 `@xunserver/xui` 导入命名空间，或从 `@xunserver/xui/skeleton` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
 ## Props
 

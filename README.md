@@ -35,15 +35,14 @@ pnpm verify
 pnpm test:browser
 ```
 
-`pnpm verify` builds unbundled ESM, typechecks, runs contract tests, and dry-run packs public packages.
+`pnpm verify` builds unbundled ESM, typechecks, runs contract tests, and dry-run packs the public package.
 
-Phase 1 ships the CSS design foundation: `@xui/theme` semantic tokens,
-trading-dark / trading-light scoping, three densities, and the optional
-`@xui/tailwind` bridge. Phase 2 adds the unpublished internal infrastructure
-inside `@xui/react` (composition, merge helpers, controlled state, allowed
-context topics, and overlay adapters over one replaceable behavior engine) and
-publishes only `VisuallyHidden`. Button, Input, Field, Popover, and Dialog start
-in Phase 3.
+The published package is `@xunserver/xui` (1.0.0-rc line). It carries all Core
+components, the semantic theme (`theme.css`, `theme/tokens.css`,
+`theme/trading-dark.css`, `theme/trading-light.css`), the optional Tailwind
+bridge (`tailwind` / `tailwind.css`), and DataGrid (`data-grid`, beta). Core
+component CSS is `styles.css`; DataGrid CSS is `data-grid/styles.css`. Internal
+workspaces are private and never appear in the tarball.
 
 Consumer fixtures live in `fixtures/`:
 
@@ -61,11 +60,11 @@ Fragments and examples are the source of truth. The manifest, props tables, type
 ## Local Playwright isolation
 
 Playwright fixture servers use slot-based port offsets so parallel sessions on
-one machine do not share builds or fight over ports. `XUI_PW_PORT_OFFSET` must
+one machine do not share builds or fight over ports. `X_PW_PORT_OFFSET` must
 be a multiple of 3000 from 0 to 60000 (0, 3000, 6000, …); any two different
 slots have disjoint port sets. CI uses `0`. Servers are not reused by default:
 if a port is already occupied, the run fails instead of attaching to another
-checkout's build. Reuse is opt-in only with `XUI_REUSE_SERVERS=1`.
+checkout's build. Reuse is opt-in only with `X_REUSE_SERVERS=1`.
 
 Run parallel sessions from independent checkouts. Two `pnpm test:browser` runs in
 the same checkout still contend in the fixture build phase (Next reports

@@ -6,24 +6,24 @@ import { ui } from '../i18n'
 import type { Lang } from '../router'
 
 const quickStart: Record<Lang, string> = {
-  zh: `pnpm add @xui/react @xui/theme
+  zh: `pnpm add @xunserver/xui @xunserver/xui/theme.css
 
 # 应用入口
-import '@xui/theme/trading-dark.css'
-import '@xui/react/styles.css'
+import '@xunserver/xui/theme/trading-dark.css'
+import '@xunserver/xui/styles.css'
 
-import { Button } from '@xui/react'
+import { Button } from '@xunserver/xui'
 
 export function Example() {
   return <Button variant="primary">保存更改</Button>
 }`,
-  en: `pnpm add @xui/react @xui/theme
+  en: `pnpm add @xunserver/xui @xunserver/xui/theme.css
 
 # app entry
-import '@xui/theme/trading-dark.css'
-import '@xui/react/styles.css'
+import '@xunserver/xui/theme/trading-dark.css'
+import '@xunserver/xui/styles.css'
 
-import { Button } from '@xui/react'
+import { Button } from '@xunserver/xui'
 
 export function Example() {
   return <Button variant="primary">Save changes</Button>

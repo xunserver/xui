@@ -2,8 +2,8 @@
 name: InputGroup
 slug: input-group
 category: forms
-package: "@xui/react"
-importPath: "@xui/react/input-group"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/input-group"
 stability: stable
 since: 1.0.0-rc.0
 summary: Adds prefixes, suffixes, addons, and actions around an input.
@@ -36,11 +36,11 @@ a11y:
     - Prefixes and suffixes are visual aids; Field still connects the label and description to the input.
 theming:
   classes:
-    - .xui-input-group
-    - .xui-input-group-action
-    - .xui-input-group-addon
-    - .xui-input-group-prefix
-    - .xui-input-group-suffix
+    - .x-input-group
+    - .x-input-group-action
+    - .x-input-group-addon
+    - .x-input-group-prefix
+    - .x-input-group-suffix
   dataAttributes: []
   cssVariables:
     - --input-group-bg
@@ -73,7 +73,7 @@ InputGroup decorates one control with fixed text or an action. It does not creat
 ## Usage
 
 ```tsx
-import { Input, InputGroup } from '@xui/react'
+import { Input, InputGroup } from '@xunserver/xui'
 
 <InputGroup.Root>
   <InputGroup.Prefix>$</InputGroup.Prefix>
@@ -82,7 +82,7 @@ import { Input, InputGroup } from '@xui/react'
 </InputGroup.Root>
 ```
 
-Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/input-group`. Only components that own browser state need a client boundary.
+Server-safe: import the namespace from `@xunserver/xui` or the part from `@xunserver/xui/input-group`. Only components that own browser state need a client boundary.
 
 ## Props
 
@@ -183,11 +183,11 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 
 **Classes**
 
-- `.xui-input-group`
-- `.xui-input-group-action`
-- `.xui-input-group-addon`
-- `.xui-input-group-prefix`
-- `.xui-input-group-suffix`
+- `.x-input-group`
+- `.x-input-group-action`
+- `.x-input-group-addon`
+- `.x-input-group-prefix`
+- `.x-input-group-suffix`
 
 **Data attributes**
 
@@ -207,7 +207,7 @@ Compose a text prefix and attached action around an input.
 Published source: [`docs/examples/input-group/basic.tsx`](../examples/input-group/basic.tsx).
 
 ```tsx
-import { Input, InputGroup } from '@xui/react'
+import { Input, InputGroup } from '@xunserver/xui'
 
 export default function InputGroupBasic() {
   return (

@@ -8,7 +8,7 @@ import {
   TabsList,
   TabsRoot,
   TabsTrigger,
-} from '../../packages/react/src/tabs/index.ts'
+} from '../../packages/xui/src/tabs/index.ts'
 
 ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 
@@ -38,7 +38,7 @@ function activate(element: Element): void {
 }
 
 function tabs(container: HTMLDivElement): Element {
-  const element = container.querySelector('.xui-tabs')
+  const element = container.querySelector('.x-tabs')
   if (element === null) throw new Error('tabs not rendered')
   return element
 }

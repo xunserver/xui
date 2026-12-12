@@ -7,9 +7,9 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const siteDist = path.join(root, 'site-dist')
 const docsDist = path.join(root, 'apps/docs/dist')
 const demoDist = path.join(root, 'examples/trading-terminal/dist')
-const base = (process.env.XUI_SITE_BASE ?? '/').endsWith('/')
-  ? (process.env.XUI_SITE_BASE ?? '/')
-  : `${process.env.XUI_SITE_BASE}/`
+const base = (process.env.X_SITE_BASE ?? '/').endsWith('/')
+  ? (process.env.X_SITE_BASE ?? '/')
+  : `${process.env.X_SITE_BASE}/`
 const prefix = base === '/' ? '' : base.replace(/\/$/, '')
 
 if (!existsSync(path.join(docsDist, 'index.html'))) throw new Error('docs build is missing')

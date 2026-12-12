@@ -25,8 +25,8 @@ pnpm docs:dev
 - **动效可关闭**：入场、骨架微光、旋转和不确定进度都使用既有 motion 令牌；`prefers-reduced-motion: reduce` 下全部停止，并保留静态可辨识状态。
 - **触发器就是控件**：普通 Dialog / Drawer / Alert Dialog / Popover / Dropdown Menu / Tooltip 触发器获得与 Button 一致的表面、悬停、按下和焦点；用 `render` 组合到 Button 时保留 Button 变体。
 - **动作按钮显式化**：Alert Dialog 的 Cancel 使用中性表面，Action 使用主色表面，不再依赖浏览器默认按钮。
-- **窄屏约束**：内部浮层适配器把引擎测得的可用宽度注入 `--xui-floating-available-width`，发布 CSS 用它限制 Popover、菜单和 Tooltip 的宽度；发布 CSS 中不出现引擎变量。
-- **语气不替换基础表面**：Alert 和 Toast 的 `background-color` 仍是 `--xui-surface` / `--xui-surface-raised`，通过 `--alert-accent` / `--toast-accent`、起始边框和低透明度渐变表达语气。
+- **窄屏约束**：内部浮层适配器把引擎测得的可用宽度注入 `--x-floating-available-width`，发布 CSS 用它限制 Popover、菜单和 Tooltip 的宽度；发布 CSS 中不出现引擎变量。
+- **语气不替换基础表面**：Alert 和 Toast 的 `background-color` 仍是 `--x-surface` / `--x-surface-raised`，通过 `--alert-accent` / `--toast-accent`、起始边框和低透明度渐变表达语气。
 
 ## 组件覆盖清单
 
@@ -139,33 +139,33 @@ pnpm verify                 # 构建、类型、813 单元、consumer、打包�
 pnpm docs:check             # 生成产物一致
 pnpm test:docs              # 137 个文档测试
 pnpm test:visual            # 18 通过（基线已更新）
-XUI_PW_PORT_OFFSET=9000 pnpm exec playwright test \
+X_PW_PORT_OFFSET=9000 pnpm exec playwright test \
   tests/browser/docs.spec.ts tests/browser/docs-a11y.spec.ts \
   tests/browser/docs-visual.spec.ts tests/browser/docs-forms.spec.ts \
   tests/browser/docs-overlays.spec.ts --project=docs
 # 120 通过
-XUI_PW_PORT_OFFSET=9000 pnpm exec playwright test \
+X_PW_PORT_OFFSET=9000 pnpm exec playwright test \
   tests/browser/phase-5.spec.ts tests/browser/phase-5-theme.spec.ts \
   tests/browser/phase-7.spec.ts tests/browser/phase-7-theme.spec.ts \
   tests/browser/phase-8-a11y.spec.ts tests/browser/overlay.spec.ts \
   tests/browser/overlay-theme.spec.ts tests/browser/review-round-2.spec.ts \
   tests/browser/phase-8-contrast.spec.ts tests/browser/axe.spec.ts
 # 93 通过
-XUI_PW_PORT_OFFSET=9000 pnpm test:browser
+X_PW_PORT_OFFSET=9000 pnpm test:browser
 # 512 通过 / 840 跳过（完整项目矩阵）
 ```
 
 - `tests/browser/docs-overlays.spec.ts` 是第三轮新增的回归：键盘开关、焦点恢复、390 px 浮层定位、减少动态效果、双主题表面与对比度，以及 Toast / Alert / Progress / 菜单状态。
 - `tests/contracts/frozen-visual.json` 与 144 张视觉基线随有意视觉变更更新；部分相邻组件截图因页面高度变化产生 1 px 级位移。
-- 未改动公开 props、CSS 钩子、语义令牌、密度高度或键盘交互；`@xui/react` 只需 patch changeset。
+- 未改动公开 props、CSS 钩子、语义令牌、密度高度或键盘交互；`@xunserver/xui` 只需 patch changeset。
 
 ## 评审问题修复（#68–#71）
 
 | 问题单 | 修复内容 | 验证与证据 |
 | --- | --- | --- |
 | [#68](https://github.com/xunserver/xui/issues/68) Progress 深色填充对比度 | 确定态渐变起点改为与前景混色，不再向页面背景变暗；测试改为对实际渲染像素取色。 | `docs-overlays.spec.ts` 采样 25% / 60% 填充两端、轨道与减少动态下的不确定带；暗色最低 3.83:1，亮色最低 5.90:1。对比度表已按实测更新。[深色进度](followup/progress-dark-values-1440.png) |
-| [#69](https://github.com/xunserver/xui/issues/69) 共享触发器改变 Date Picker | 通用 Popover 触发器规则排除 `.xui-date-picker-trigger`，恢复输入组内的分隔边框、零圆角、字号、字重、禁用与密度契约。 | 18 张 Date Picker 基线中 17 张与 `394568e` 逐字节一致（含全部关闭态）；唯一差异是打开态日历浮层的第三轮阴影/表面，差异区域限定在浮层，不在触发器行。`docs-overlays.spec.ts` 覆盖两主题、三档密度、焦点和禁用。[触发器](followup/date-picker-trigger-light-1440.png) |
-| [#70](https://github.com/xunserver/xui/issues/70) Context Menu 长标签越界 | Context Menu 根菜单与子菜单适配器注入 `--xui-floating-available-width`，根菜单补上 8 px 碰撞边距。 | `docs-overlays.spec.ts` 在 320 / 390 px、两主题下向 Volume / Export 注入长标签，并覆盖触发器左右边缘的根菜单与子菜单；均保留 8 px 边距并完整留在视口，Escape 后焦点回到触发器。[390 px 长标签](followup/context-menu-long-label-dark-390.png) |
+| [#69](https://github.com/xunserver/xui/issues/69) 共享触发器改变 Date Picker | 通用 Popover 触发器规则排除 `.x-date-picker-trigger`，恢复输入组内的分隔边框、零圆角、字号、字重、禁用与密度契约。 | 18 张 Date Picker 基线中 17 张与 `394568e` 逐字节一致（含全部关闭态）；唯一差异是打开态日历浮层的第三轮阴影/表面，差异区域限定在浮层，不在触发器行。`docs-overlays.spec.ts` 覆盖两主题、三档密度、焦点和禁用。[触发器](followup/date-picker-trigger-light-1440.png) |
+| [#70](https://github.com/xunserver/xui/issues/70) Context Menu 长标签越界 | Context Menu 根菜单与子菜单适配器注入 `--x-floating-available-width`，根菜单补上 8 px 碰撞边距。 | `docs-overlays.spec.ts` 在 320 / 390 px、两主题下向 Volume / Export 注入长标签，并覆盖触发器左右边缘的根菜单与子菜单；均保留 8 px 边距并完整留在视口，Escape 后焦点回到触发器。[390 px 长标签](followup/context-menu-long-label-dark-390.png) |
 | [#71](https://github.com/xunserver/xui/issues/71) Tooltip 箭头指偏 | 用引擎 Arrow 元素替换固定 50% 的伪元素箭头，由浮层引擎按锚点、对齐、偏移、shift 和 flip 定位。 | 新增 Tooltip `alignment` 双语示例；`docs-overlays.spec.ts` 覆盖四方向、start / center / end、24 px 偏移、长文本贴边 shift，箭头中心始终落在触发器范围内且浮层保持相邻。[长文本箭头](followup/tooltip-long-text-arrow-390.png)、[对齐偏移](followup/tooltip-alignment-offset-light-390.png) |
 
 上述问题单保持开放，等待原评审会话 `orca_session_id:f046981d-a918-47f4-afe3-35884509588c` 复验。

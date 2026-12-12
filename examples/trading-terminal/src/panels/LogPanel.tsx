@@ -1,4 +1,4 @@
-import { Table } from '@xui/react'
+import { Table } from '@xunserver/xui'
 import { useActivity } from '../store/use-market-data.js'
 
 export function LogPanel() {

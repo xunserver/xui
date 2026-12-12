@@ -3,8 +3,8 @@ name: "DatePicker"
 nameZh: "日期选择器"
 slug: "date-picker"
 category: "forms"
-package: "@xui/react"
-importPath: "@xui/react/date-picker"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/date-picker"
 stability: "stable"
 since: "1.0.0"
 summary: "由分段日期输入框与日历浮层组成的民用日期控件。"
@@ -60,7 +60,7 @@ a11y:
     - "任何完整输入只要不是真实日期、超出 min/max 或被 isDateDisabled 拒绝，就视为非法：不会调用 onValueChange，隐藏表单输入保持为空，并报告 onInvalidChange；不完整输入的判定相同。"
     - "Escape 在不调用 onValueChange 的情况下恢复最近一次提交的值；展开的浮层只把 Escape 用于关闭。非法显示值在失焦时保留用户输入。"
 theming:
-  classes: [".xui-date-picker", ".xui-date-picker-field", ".xui-date-picker-segment"]
+  classes: [".x-date-picker", ".x-date-picker-field", ".x-date-picker-segment"]
   dataAttributes: ["data-invalid", "data-disabled", "data-readonly"]
   cssVariables: []
 related: ["calendar", "field", "popover"]
@@ -106,7 +106,7 @@ DatePicker 把分段日期输入框与 Calendar 浮层组合在一起。键入�
 
 ## 用法
 ```tsx
-import { DatePicker, Field } from '@xui/react'
+import { DatePicker, Field } from '@xunserver/xui'
 
 <Field.Root>
   <Field.Label>Due date</Field.Label>
@@ -122,7 +122,7 @@ import { DatePicker, Field } from '@xui/react'
 
 没有 `Field.Root` 时，`DatePicker.Input` 回退为 `aria-label="Date"`；只要存在可见标签或描述，就应把它包在 Field 中。
 
-服务端安全（Server-safe）： 可以从 `@xui/react` 导入命名空间，或从 `@xui/react/date-picker` 导入部件。只有自身持有浏览器状态的组件才需要 client boundary。
+服务端安全（Server-safe）： 可以从 `@xunserver/xui` 导入命名空间，或从 `@xunserver/xui/date-picker` 导入部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
 ## 属性
 ### `DatePicker.Root`
@@ -131,16 +131,16 @@ import { DatePicker, Field } from '@xui/react'
 
 | 参数 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| `value` | 受控日期，使用民用 YYYY-MM-DD 字符串；null 表示无值。 | `XuiDate \| null` | — |
-| `defaultValue` | 非受控用法下的初始日期。 | `XuiDate \| null` | — |
-| `onValueChange` | 提交有效日期时返回下一个 YYYY-MM-DD 值，清空时返回 null。 | `((value: XuiDate \| null) => void)` | — |
+| `value` | 受控日期，使用民用 YYYY-MM-DD 字符串；null 表示无值。 | `XDate \| null` | — |
+| `defaultValue` | 非受控用法下的初始日期。 | `XDate \| null` | — |
+| `onValueChange` | 提交有效日期时返回下一个 YYYY-MM-DD 值，清空时返回 null。 | `((value: XDate \| null) => void)` | — |
 | `open` | 受控的日历浮层展开状态。 | `boolean` | — |
 | `defaultOpen` | 非受控用法下的初始展开状态。 | `boolean` | — |
 | `onOpenChange` | 日历浮层展开状态变化时调用。 | `((open: boolean) => void)` | — |
-| `min` | 可选择的最早日期，包含边界。 | `XuiDate` | — |
-| `max` | 可选择的最晚日期，包含边界。 | `XuiDate` | — |
-| `isDateDisabled` | 返回某个日期是否不可选择。 | `((date: XuiDate) => boolean)` | — |
-| `today` | 固定“今天”的民用日期，用于确定性渲染。 | `XuiDate` | — |
+| `min` | 可选择的最早日期，包含边界。 | `XDate` | — |
+| `max` | 可选择的最晚日期，包含边界。 | `XDate` | — |
+| `isDateDisabled` | 返回某个日期是否不可选择。 | `((date: XDate) => boolean)` | — |
+| `today` | 固定“今天”的民用日期，用于确定性渲染。 | `XDate` | — |
 | `name` | 隐藏表单输入的名称。 | `string` | — |
 | `form` | 拥有隐藏表单输入的表单 id。 | `string` | — |
 | `disabled` | 禁用整个日期选择器。 | `boolean` | — |
@@ -197,16 +197,16 @@ import { DatePicker, Field } from '@xui/react'
 
 ```ts
 export interface DatePickerRootProps {
-    value?: XuiDate | null | undefined;
-    defaultValue?: XuiDate | null | undefined;
-    onValueChange?: ((value: XuiDate | null) => void) | undefined;
+    value?: XDate | null | undefined;
+    defaultValue?: XDate | null | undefined;
+    onValueChange?: ((value: XDate | null) => void) | undefined;
     open?: boolean | undefined;
     defaultOpen?: boolean | undefined;
     onOpenChange?: ((open: boolean) => void) | undefined;
-    min?: XuiDate | undefined;
-    max?: XuiDate | undefined;
-    isDateDisabled?: ((date: XuiDate) => boolean) | undefined;
-    today?: XuiDate | undefined;
+    min?: XDate | undefined;
+    max?: XDate | undefined;
+    isDateDisabled?: ((date: XDate) => boolean) | undefined;
+    today?: XDate | undefined;
     name?: string | undefined;
     form?: string | undefined;
     disabled?: boolean | undefined;
@@ -275,9 +275,9 @@ export interface DatePickerRootProps {
 
 **类名**
 
-- `.xui-date-picker`
-- `.xui-date-picker-field`
-- `.xui-date-picker-segment`
+- `.x-date-picker`
+- `.x-date-picker-field`
+- `.x-date-picker-segment`
 
 **数据属性**
 
@@ -298,10 +298,10 @@ _None._
 
 ```tsx
 import { useState } from 'react'
-import { DatePicker, Field, type XuiDate } from '@xui/react'
+import { DatePicker, Field, type XDate } from '@xunserver/xui'
 
 export default function DatePickerBasic() {
-  const [value, setValue] = useState<XuiDate | null>('2026-03-05')
+  const [value, setValue] = useState<XDate | null>('2026-03-05')
   return (
     <div data-testid="example-date-picker-basic">
       <Field.Root>

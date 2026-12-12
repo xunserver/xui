@@ -2,8 +2,8 @@
 name: DropdownMenu
 slug: dropdown-menu
 category: overlay
-package: "@xui/react"
-importPath: "@xui/react/dropdown-menu"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/dropdown-menu"
 stability: stable
 since: 1.0.0-rc.0
 summary: Button-triggered menu with checkbox, radio, and nested submenus.
@@ -73,16 +73,16 @@ a11y:
     - The menu uses menu/menuitem semantics; submenus stay associated with their parent item.
 theming:
   classes:
-    - .xui-menu-checkbox-item
-    - .xui-menu-content
-    - .xui-menu-item
-    - .xui-menu-item-indicator
-    - .xui-menu-label
-    - .xui-menu-radio-item
-    - .xui-menu-separator
-    - .xui-menu-sub-content
-    - .xui-menu-sub-trigger
-    - .xui-menu-trigger
+    - .x-menu-checkbox-item
+    - .x-menu-content
+    - .x-menu-item
+    - .x-menu-item-indicator
+    - .x-menu-label
+    - .x-menu-radio-item
+    - .x-menu-separator
+    - .x-menu-sub-content
+    - .x-menu-sub-trigger
+    - .x-menu-trigger
   dataAttributes: []
   cssVariables:
     - --menu-bg
@@ -115,7 +115,7 @@ DropdownMenu is an action menu attached to a button. It supports checkbox items,
 ## Usage
 
 ```tsx
-import { DropdownMenu } from '@xui/react'
+import { DropdownMenu } from '@xunserver/xui'
 
 <DropdownMenu.Root>
   <DropdownMenu.Trigger>Actions</DropdownMenu.Trigger>
@@ -123,7 +123,7 @@ import { DropdownMenu } from '@xui/react'
 </DropdownMenu.Root>
 ```
 
-Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/dropdown-menu`. Only components that own browser state need a client boundary.
+Server-safe: import the namespace from `@xunserver/xui` or the part from `@xunserver/xui/dropdown-menu`. Only components that own browser state need a client boundary.
 
 ## Props
 
@@ -324,16 +324,16 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 
 **Classes**
 
-- `.xui-menu-checkbox-item`
-- `.xui-menu-content`
-- `.xui-menu-item`
-- `.xui-menu-item-indicator`
-- `.xui-menu-label`
-- `.xui-menu-radio-item`
-- `.xui-menu-separator`
-- `.xui-menu-sub-content`
-- `.xui-menu-sub-trigger`
-- `.xui-menu-trigger`
+- `.x-menu-checkbox-item`
+- `.x-menu-content`
+- `.x-menu-item`
+- `.x-menu-item-indicator`
+- `.x-menu-label`
+- `.x-menu-radio-item`
+- `.x-menu-separator`
+- `.x-menu-sub-content`
+- `.x-menu-sub-trigger`
+- `.x-menu-trigger`
 
 **Data attributes**
 
@@ -354,7 +354,7 @@ Open a menu from a button and run a command.
 Published source: [`docs/examples/dropdown-menu/basic.tsx`](../examples/dropdown-menu/basic.tsx).
 
 ```tsx
-import { DropdownMenu } from '@xui/react'
+import { DropdownMenu } from '@xunserver/xui'
 
 export default function DropdownMenuBasic() {
   return (
@@ -393,7 +393,7 @@ Place the menu above the trigger and align it to the end with side and align.
 Published source: [`docs/examples/dropdown-menu/placement.tsx`](../examples/dropdown-menu/placement.tsx).
 
 ```tsx
-import { DropdownMenu } from '@xui/react'
+import { DropdownMenu } from '@xunserver/xui'
 
 export default function DropdownMenuPlacement() {
   return (

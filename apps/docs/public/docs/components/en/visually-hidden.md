@@ -2,8 +2,8 @@
 name: VisuallyHidden
 slug: visually-hidden
 category: utility
-package: "@xui/react"
-importPath: "@xui/react/visually-hidden"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/visually-hidden"
 stability: stable
 since: 1.0.0-rc.0
 summary: Hides content visually while keeping it available to assistive technology.
@@ -24,7 +24,7 @@ a11y:
     - Hidden only from sight; focusable children remain in the focus order.
 theming:
   classes:
-    - .xui-visually-hidden
+    - .x-visually-hidden
   dataAttributes: []
   cssVariables: []
 related: []
@@ -50,12 +50,12 @@ VisuallyHidden removes content from the visual layout without removing it from t
 ## Usage
 
 ```tsx
-import { VisuallyHidden } from '@xui/react'
+import { VisuallyHidden } from '@xunserver/xui'
 
 <VisuallyHidden>Open settings</VisuallyHidden>
 ```
 
-Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/visually-hidden`. Only components that own browser state need a client boundary.
+Server-safe: import the namespace from `@xunserver/xui` or the part from `@xunserver/xui/visually-hidden`. Only components that own browser state need a client boundary.
 
 ## Props
 
@@ -92,7 +92,7 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 
 **Classes**
 
-- `.xui-visually-hidden`
+- `.x-visually-hidden`
 
 **Data attributes**
 
@@ -111,12 +111,12 @@ Provide text that only assistive technology can read.
 Published source: [`docs/examples/visually-hidden/basic.tsx`](../examples/visually-hidden/basic.tsx).
 
 ```tsx
-import { VisuallyHidden } from '@xui/react'
+import { VisuallyHidden } from '@xunserver/xui'
 
 export default function VisuallyHiddenBasic() {
   return (
     <div data-testid="example-visually-hidden-basic">
-      <button type="button" className="xui-icon-button">
+      <button type="button" className="x-icon-button">
         <span aria-hidden="true">⚙</span>
         <VisuallyHidden>Open settings</VisuallyHidden>
       </button>

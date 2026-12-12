@@ -2,8 +2,8 @@
 name: RadioGroup
 slug: radio-group
 category: forms
-package: "@xui/react"
-importPath: "@xui/react/radio-group"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/radio-group"
 stability: stable
 since: 1.0.0-rc.0
 summary: Single-choice group with roving focus and Radio items.
@@ -30,11 +30,11 @@ a11y:
     - The group uses radiogroup semantics; every Radio has an accessible name.
 theming:
   classes:
-    - .xui-radio
-    - .xui-radio-field
-    - .xui-radio-group
-    - .xui-radio-indicator
-    - .xui-radio-label
+    - .x-radio
+    - .x-radio-field
+    - .x-radio-group
+    - .x-radio-indicator
+    - .x-radio-label
   dataAttributes:
     - data-disabled
     - data-invalid
@@ -70,7 +70,7 @@ RadioGroup owns the selected value and arrow-key navigation. Radio renders one c
 ## Usage
 
 ```tsx
-import { Radio, RadioGroup } from '@xui/react'
+import { Radio, RadioGroup } from '@xunserver/xui'
 
 <RadioGroup defaultValue="free" aria-label="Plan">
   <Radio value="free">Free</Radio>
@@ -78,7 +78,7 @@ import { Radio, RadioGroup } from '@xui/react'
 </RadioGroup>
 ```
 
-Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/radio-group`. Only components that own browser state need a client boundary.
+Server-safe: import the namespace from `@xunserver/xui` or the part from `@xunserver/xui/radio-group`. Only components that own browser state need a client boundary.
 
 ## Props
 

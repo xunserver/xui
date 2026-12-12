@@ -1,11 +1,11 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { Panel, Resizable, Table, Tabs, Toolbar } from '@xui/react'
+import { Panel, Resizable, Table, Tabs, Toolbar } from '@xunserver/xui'
 
 declare global {
   interface Window {
-    __xuiResizeRenderCount?: number
+    __xResizeRenderCount?: number
   }
 }
 
@@ -13,7 +13,7 @@ function RenderCounter() {
   const renders = useRef(0)
   renders.current += 1
   useEffect(() => {
-    window.__xuiResizeRenderCount = renders.current
+    window.__xResizeRenderCount = renders.current
   })
   return <output data-testid="render-count">{renders.current}</output>
 }

@@ -55,7 +55,7 @@ const interactiveLeaves = [
 ]
 
 function firstLine(relative: string): string | undefined {
-  return readFileSync(path.join(repoRoot(), 'packages/react/src', relative), 'utf8')
+  return readFileSync(path.join(repoRoot(), 'packages/xui/src', relative), 'utf8')
     .split('\n')[0]
     ?.trim()
 }
@@ -72,7 +72,7 @@ function walk(dir: string): string[] {
 
 describe('Phase 4 public components', () => {
   it('keeps the Phase 4 subpaths after later phases expand the map', () => {
-    const pkg = readRepoJson<{ exports: Record<string, unknown> }>('packages/react/package.json')
+    const pkg = readRepoJson<{ exports: Record<string, unknown> }>('packages/xui/package.json')
     expect(Object.keys(pkg.exports)).toEqual(
       expect.arrayContaining(['.', ...componentSubpaths, './styles.css', './package.json']),
     )
@@ -80,7 +80,7 @@ describe('Phase 4 public components', () => {
   })
 
   it('re-exports every Phase 4 component from the root barrel', () => {
-    const source = readRepoText('packages/react/src/index.ts')
+    const source = readRepoText('packages/xui/src/index.ts')
     for (const name of [
       'IconButton',
       'ButtonGroup',
@@ -104,7 +104,7 @@ describe('Phase 4 public components', () => {
   it('keeps engine imports out of public modules', () => {
     for (const relative of publicModules) {
       for (const forbidden of ['@radix-ui', '@ariakit', 'react-remove-scroll', '@floating-ui']) {
-        expect(readRepoText(`packages/react/src/${relative}`), relative).not.toContain(forbidden)
+        expect(readRepoText(`packages/xui/src/${relative}`), relative).not.toContain(forbidden)
       }
     }
   })
@@ -139,35 +139,35 @@ describe('Phase 4 public components', () => {
     ]) {
       expect(firstLine(`${entry.dir}/index.ts`), entry.dir).not.toBe("'use client'")
       expect(
-        readRepoText(`packages/react/src/${entry.dir}/${entry.dir}.tsx`),
+        readRepoText(`packages/xui/src/${entry.dir}/${entry.dir}.tsx`),
         entry.dir,
       ).not.toContain(`export const ${entry.name} = {`)
     }
   })
 
   it('keeps the §17 state vocabulary distinct', () => {
-    const checkbox = readRepoText('packages/react/src/checkbox/checkbox.tsx')
+    const checkbox = readRepoText('packages/xui/src/checkbox/checkbox.tsx')
     expect(checkbox).toContain("'indeterminate'")
     expect(checkbox).toContain('onCheckedChange')
 
-    const switchSource = readRepoText('packages/react/src/switch/switch.tsx')
+    const switchSource = readRepoText('packages/xui/src/switch/switch.tsx')
     expect(switchSource).toContain('onCheckedChange')
     expect(switchSource).not.toContain('indeterminate')
 
-    const toggle = readRepoText('packages/react/src/toggle/toggle.tsx')
+    const toggle = readRepoText('packages/xui/src/toggle/toggle.tsx')
     expect(toggle).toContain('pressed')
     expect(toggle).toContain('defaultPressed')
     expect(toggle).toContain('onPressedChange')
     expect(toggle).not.toContain('onCheckedChange')
 
-    const radio = readRepoText('packages/react/src/radio-group/radio-group.tsx')
+    const radio = readRepoText('packages/xui/src/radio-group/radio-group.tsx')
     expect(radio).toContain('onValueChange')
     expect(radio).toContain('value?: string')
   })
 
   it('keeps Select and Combobox separate with no searchable flag', () => {
-    const select = readRepoText('packages/react/src/select/select.tsx')
-    const combobox = readRepoText('packages/react/src/combobox/combobox.tsx')
+    const select = readRepoText('packages/xui/src/select/select.tsx')
+    const combobox = readRepoText('packages/xui/src/combobox/combobox.tsx')
     for (const source of [select, combobox]) {
       expect(source).not.toContain('searchable')
     }
@@ -191,7 +191,7 @@ describe('Phase 4 public components', () => {
       'SymbolPicker',
     ]
     const hits: string[] = []
-    for (const file of walk(path.join(repoRoot(), 'packages/react/src'))) {
+    for (const file of walk(path.join(repoRoot(), 'packages/xui/src'))) {
       const source = readFileSync(file, 'utf8')
       for (const name of forbidden) {
         if (source.includes(name)) hits.push(`${path.relative(repoRoot(), file)}: ${name}`)
@@ -201,23 +201,23 @@ describe('Phase 4 public components', () => {
   })
 
   it('documents the Phase 4 structural classes and component variables', () => {
-    const css = readRepoText('packages/react/src/styles.css')
+    const css = readRepoText('packages/xui/src/styles.css')
     for (const marker of [
-      '.xui-icon-button',
-      '.xui-button-group',
-      '.xui-toggle',
-      '.xui-toggle-group',
-      '.xui-input-group',
-      '.xui-textarea',
-      '.xui-number-field',
-      '.xui-checkbox',
-      '.xui-switch',
-      '.xui-radio',
-      '.xui-native-select',
-      '.xui-select-trigger',
-      '.xui-select-content',
-      '.xui-combobox-input',
-      '.xui-combobox-content',
+      '.x-icon-button',
+      '.x-button-group',
+      '.x-toggle',
+      '.x-toggle-group',
+      '.x-input-group',
+      '.x-textarea',
+      '.x-number-field',
+      '.x-checkbox',
+      '.x-switch',
+      '.x-radio',
+      '.x-native-select',
+      '.x-select-trigger',
+      '.x-select-content',
+      '.x-combobox-input',
+      '.x-combobox-content',
       '--icon-button-bg',
       '--toggle-bg',
       '--input-group-bg',
@@ -243,14 +243,14 @@ describe('Phase 4 public components', () => {
   })
 
   it('makes Combobox content the collection scroll owner', () => {
-    const css = readRepoText('packages/react/src/styles.css')
-    const combobox = /\.xui-combobox-content\s*\{[^}]*\}/.exec(css)?.[0] ?? ''
+    const css = readRepoText('packages/xui/src/styles.css')
+    const combobox = /\.x-combobox-content\s*\{[^}]*\}/.exec(css)?.[0] ?? ''
     expect(combobox).toContain('overflow-y: auto')
     expect(combobox).toContain('max-height')
   })
 
   it('keeps InputGroup free of value ownership', () => {
-    const source = readRepoText('packages/react/src/input-group/input-group.tsx')
+    const source = readRepoText('packages/xui/src/input-group/input-group.tsx')
     expect(source).not.toContain('value?:')
     expect(source).not.toContain('defaultValue')
     expect(source).not.toContain('onValueChange')

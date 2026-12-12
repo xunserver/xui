@@ -2,8 +2,8 @@
 name: Dialog
 slug: dialog
 category: overlay
-package: "@xui/react"
-importPath: "@xui/react/dialog"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/dialog"
 stability: stable
 since: 1.0.0-rc.0
 summary: Modal dialog with a focus trap and required title semantics.
@@ -56,15 +56,15 @@ a11y:
     - Dialog.Title is required; the description is announced alongside the title.
 theming:
   classes:
-    - .xui-dialog-body
-    - .xui-dialog-close
-    - .xui-dialog-content
-    - .xui-dialog-description
-    - .xui-dialog-footer
-    - .xui-dialog-header
-    - .xui-dialog-overlay
-    - .xui-dialog-title
-    - .xui-dialog-trigger
+    - .x-dialog-body
+    - .x-dialog-close
+    - .x-dialog-content
+    - .x-dialog-description
+    - .x-dialog-footer
+    - .x-dialog-header
+    - .x-dialog-overlay
+    - .x-dialog-title
+    - .x-dialog-trigger
   dataAttributes: []
   cssVariables:
     - --dialog-bg
@@ -100,7 +100,7 @@ Dialog is a modal surface that traps focus and locks background interaction. It 
 
 ```tsx
 import { useState } from 'react'
-import { Dialog } from '@xui/react'
+import { Dialog } from '@xunserver/xui'
 
 // Uncontrolled
 <Dialog.Root>
@@ -120,7 +120,7 @@ const [open, setOpen] = useState(false)
 </Dialog.Root>
 ```
 
-Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/dialog`. Only components that own browser state need a client boundary.
+Server-safe: import the namespace from `@xunserver/xui` or the part from `@xunserver/xui/dialog`. Only components that own browser state need a client boundary.
 
 ## Props
 
@@ -292,15 +292,15 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 
 **Classes**
 
-- `.xui-dialog-body`
-- `.xui-dialog-close`
-- `.xui-dialog-content`
-- `.xui-dialog-description`
-- `.xui-dialog-footer`
-- `.xui-dialog-header`
-- `.xui-dialog-overlay`
-- `.xui-dialog-title`
-- `.xui-dialog-trigger`
+- `.x-dialog-body`
+- `.x-dialog-close`
+- `.x-dialog-content`
+- `.x-dialog-description`
+- `.x-dialog-footer`
+- `.x-dialog-header`
+- `.x-dialog-overlay`
+- `.x-dialog-title`
+- `.x-dialog-trigger`
 
 **Data attributes**
 
@@ -320,7 +320,7 @@ An uncontrolled dialog with a title, description, and close action.
 Published source: [`docs/examples/dialog/basic.tsx`](../examples/dialog/basic.tsx).
 
 ```tsx
-import { Dialog } from '@xui/react'
+import { Dialog } from '@xunserver/xui'
 
 export default function DialogBasic() {
   return (
@@ -351,7 +351,7 @@ Published source: [`docs/examples/dialog/controlled.tsx`](../examples/dialog/con
 
 ```tsx
 import { useState } from 'react'
-import { Dialog } from '@xui/react'
+import { Dialog } from '@xunserver/xui'
 
 export default function DialogControlled() {
   const [open, setOpen] = useState(false)
@@ -384,7 +384,7 @@ Scroll only the body when content exceeds the viewport and keep the title and fo
 Published source: [`docs/examples/dialog/scroll.tsx`](../examples/dialog/scroll.tsx).
 
 ```tsx
-import { Dialog } from '@xui/react'
+import { Dialog } from '@xunserver/xui'
 
 const events = [
   'Submitted · 09:31:02',

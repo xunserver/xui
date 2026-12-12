@@ -2,8 +2,8 @@
 name: Combobox
 slug: combobox
 category: forms
-package: "@xui/react"
-importPath: "@xui/react/combobox"
+package: "@xunserver/xui"
+importPath: "@xunserver/xui/combobox"
 stability: stable
 since: 1.0.0-rc.0
 summary: Filterable single-select input with separate query and value state.
@@ -40,9 +40,9 @@ a11y:
     - The input uses combobox semantics and points to the active option with aria-activedescendant.
 theming:
   classes:
-    - .xui-combobox-content
-    - .xui-combobox-input
-    - .xui-combobox-item
+    - .x-combobox-content
+    - .x-combobox-input
+    - .x-combobox-item
   dataAttributes:
     - data-disabled
     - data-invalid
@@ -80,7 +80,7 @@ Combobox filters a list as the user types. The application owns the option data 
 ## Usage
 
 ```tsx
-import { Combobox } from '@xui/react'
+import { Combobox } from '@xunserver/xui'
 
 <Combobox.Root>
   <Combobox.Input aria-label="Instrument" />
@@ -88,7 +88,7 @@ import { Combobox } from '@xui/react'
 </Combobox.Root>
 ```
 
-Server-safe: import the namespace from `@xui/react` or the part from `@xui/react/combobox`. Only components that own browser state need a client boundary.
+Server-safe: import the namespace from `@xunserver/xui` or the part from `@xunserver/xui/combobox`. Only components that own browser state need a client boundary.
 
 ## Props
 

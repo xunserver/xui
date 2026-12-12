@@ -35,8 +35,8 @@ async function readColors(
   return locator.evaluate(
     (element, tokens) => {
       const style = getComputedStyle(element)
-      const themeScope = element.closest('[data-xui-theme]')
-      const densityScope = element.closest('[data-xui-density]')
+      const themeScope = element.closest('[data-x-theme]')
+      const densityScope = element.closest('[data-x-density]')
       const probe = document.createElement('div')
       probe.style.position = 'absolute'
       probe.style.visibility = 'hidden'
@@ -56,8 +56,8 @@ async function readColors(
         expectedBorder: color(tokens.borderToken),
         minHeight: style.minHeight,
         expectedMinHeight: height(tokens.heightToken),
-        theme: themeScope?.getAttribute('data-xui-theme') ?? null,
-        density: densityScope?.getAttribute('data-xui-density') ?? null,
+        theme: themeScope?.getAttribute('data-x-theme') ?? null,
+        density: densityScope?.getAttribute('data-x-density') ?? null,
       }
       probe.remove()
       return result
@@ -73,13 +73,13 @@ test.describe('Phase 6 computed theme and density', () => {
     for (const theme of themes) {
       for (const density of DENSITIES) {
         await open(page, 'toolbar', theme, density)
-        const toolbar = page.locator('.xui-toolbar')
+        const toolbar = page.locator('.x-toolbar')
         await expect(toolbar).toBeVisible()
         const result = await readColors(
           toolbar,
-          '--xui-surface',
-          '--xui-border',
-          '--xui-control-height-lg',
+          '--x-surface',
+          '--x-border',
+          '--x-control-height-lg',
         )
         expect(result.theme).toBe(theme)
         expect(result.density).toBe(density)
@@ -97,10 +97,10 @@ test.describe('Phase 6 computed theme and density', () => {
       for (const density of DENSITIES) {
         await open(page, 'panel', theme, density)
         const panel = await readColors(
-          page.locator('.xui-panel'),
-          '--xui-surface',
-          '--xui-border',
-          '--xui-control-height-lg',
+          page.locator('.x-panel'),
+          '--x-surface',
+          '--x-border',
+          '--x-control-height-lg',
         )
         expect(panel.theme).toBe(theme)
         expect(panel.density).toBe(density)
@@ -108,10 +108,10 @@ test.describe('Phase 6 computed theme and density', () => {
         expect(panel.border).toBe(panel.expectedBorder)
 
         const header = await readColors(
-          page.locator('.xui-panel-header'),
-          '--xui-surface-raised',
-          '--xui-border',
-          '--xui-control-height-lg',
+          page.locator('.x-panel-header'),
+          '--x-surface-raised',
+          '--x-border',
+          '--x-control-height-lg',
         )
         expect(header.background).toBe(header.expectedBackground)
         expect(header.minHeight).toBe(header.expectedMinHeight)
@@ -125,7 +125,7 @@ test.describe('Phase 6 computed theme and density', () => {
     for (const theme of themes) {
       for (const density of DENSITIES) {
         await open(page, 'table', theme, density)
-        const head = page.locator('.xui-table-header .xui-table-head').first()
+        const head = page.locator('.x-table-header .x-table-head').first()
         await expect(head).toBeVisible()
         const style = await head.evaluate((element) => {
           const computed = getComputedStyle(element)
@@ -133,10 +133,10 @@ test.describe('Phase 6 computed theme and density', () => {
           probe.style.position = 'absolute'
           probe.style.visibility = 'hidden'
           element.appendChild(probe)
-          probe.style.backgroundColor = 'var(--xui-surface-raised)'
+          probe.style.backgroundColor = 'var(--x-surface-raised)'
           const background = getComputedStyle(probe).backgroundColor
           probe.style.backgroundColor = ''
-          probe.style.height = 'var(--xui-control-height-sm)'
+          probe.style.height = 'var(--x-control-height-sm)'
           const height = getComputedStyle(probe).height
           probe.remove()
           return {
@@ -166,7 +166,7 @@ test.describe('Phase 6 computed theme and density', () => {
           probe.style.position = 'absolute'
           probe.style.visibility = 'hidden'
           element.appendChild(probe)
-          probe.style.backgroundColor = 'var(--xui-border)'
+          probe.style.backgroundColor = 'var(--x-border)'
           const border = getComputedStyle(probe).backgroundColor
           probe.remove()
           return {
@@ -186,7 +186,7 @@ test.describe('Phase 6 computed theme and density', () => {
           probe.style.position = 'absolute'
           probe.style.visibility = 'hidden'
           element.appendChild(probe)
-          probe.style.backgroundColor = 'var(--xui-focus-ring)'
+          probe.style.backgroundColor = 'var(--x-focus-ring)'
           const focus = getComputedStyle(probe).backgroundColor
           probe.remove()
           return { background: computed.backgroundColor, expected: focus }
