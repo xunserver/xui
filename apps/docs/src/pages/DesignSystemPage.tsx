@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import { useMemo, useState, type ReactNode } from 'react'
 import {
   Alert,
   Button,
@@ -12,7 +12,7 @@ import {
   Switch,
   Tabs,
 } from '@xunserver/xui'
-import { DataGrid } from '@xunserver/xui/data-grid'
+import { DataGrid, type DataGridState } from '@xunserver/xui/data-grid'
 import { demoColumns, demoRows } from '../showcase/showcase-data'
 import type { Lang } from '../router'
 import '../showcase/showcase.css'
@@ -54,7 +54,15 @@ const copy = {
     note: '备注',
     notePlaceholder: '为这笔持仓添加备注',
     save: '保存更改',
-    status: '24 条确定性演示数据 · 非实时行情',
+    reset: '重置筛选',
+    noResults: '没有匹配的持仓。',
+    long: '多头',
+    short: '空头',
+    todayOnly: '仅今日',
+    rowCount: (visible: number, total: number) => `显示 ${visible} / ${total} 条持仓`,
+    selectedRows: (count: number) => `已选 ${count} 行`,
+    statusNote: '筛选实时生效；刷新按钮仅为展示。',
+    overlayNote: 'Dialog 与 Select 可从本页直接打开；筛选与选择在工作台内验证。',
     demo: 'DEMO',
     densityCompact: '紧凑',
     densityDefault: '默认',
@@ -96,7 +104,15 @@ const copy = {
     note: 'Note',
     notePlaceholder: 'Add a note to this position',
     save: 'Save changes',
-    status: '24 deterministic demo rows · not live market data',
+    reset: 'Reset filters',
+    noResults: 'No matching positions.',
+    long: 'Long',
+    short: 'Short',
+    todayOnly: 'Today only',
+    rowCount: (visible: number, total: number) => `${visible} of ${total} positions`,
+    selectedRows: (count: number) => `${count} selected`,
+    statusNote: 'Filters are live; refresh is display-only.',
+    overlayNote: 'Dialog and Select open directly here; filtering and selection are verified in the workbench.',
     demo: 'DEMO',
     densityCompact: 'Compact',
     densityDefault: 'Default',
@@ -149,7 +165,33 @@ export function DesignSystemPage({ lang }: { lang: Lang }) {
   const t = copy[lang]
   const [venue, setVenue] = useState('all')
   const [watch, setWatch] = useState(true)
-  const [compact, setCompact] = useState(false)
+  const [query, setQuery] = useState('')
+  const [workbenchVenue, setWorkbenchVenue] = useState('all')
+  const [showLong, setShowLong] = useState(true)
+  const [showShort, setShowShort] = useState(true)
+  const [todayOnly, setTodayOnly] = useState(false)
+  const [selectedRows, setSelectedRows] = useState(0)
+  const filteredRows = useMemo(() => {
+    const normalized = query.trim().toLowerCase()
+    return demoRows.filter((row) => {
+      if (normalized.length > 0) {
+        const haystack = `${row.symbol} ${row.venue} ${row.side}`.toLowerCase()
+        if (!haystack.includes(normalized)) return false
+      }
+      if (workbenchVenue !== 'all' && row.venue.toLowerCase() !== workbenchVenue) return false
+      if (row.side === 'Buy' && !showLong) return false
+      if (row.side === 'Sell' && !showShort) return false
+      if (todayOnly && !row.today) return false
+      return true
+    })
+  }, [query, workbenchVenue, showLong, showShort, todayOnly])
+  const resetFilters = () => {
+    setQuery('')
+    setWorkbenchVenue('all')
+    setShowLong(true)
+    setShowShort(true)
+    setTodayOnly(false)
+  }
 
   return (
     <article className="docs-page ds-showcase" data-testid="design-system-page">
@@ -305,15 +347,7 @@ export function DesignSystemPage({ lang }: { lang: Lang }) {
                 </Dialog.Footer>
               </Dialog.Content>
             </Dialog.Root>
-            <div className="ds-inline" style={{ marginTop: 'var(--x-space-3)' }}>
-              <Button
-                variant="outline"
-                aria-pressed={compact}
-                onClick={() => setCompact((value) => !value)}
-              >
-                {compact ? t.densityCompact : t.densityDefault}
-              </Button>
-            </div>
+            <p className="docs-muted">{t.overlayNote}</p>
           </div>
           <div className="ds-showcase-panel">
             <h3>{t.feedback}</h3>
@@ -328,39 +362,55 @@ export function DesignSystemPage({ lang }: { lang: Lang }) {
       </Section>
 
       <Section id="workbench" title={t.workbench} lede={t.workbenchLede}>
-        <div className="ds-workbench" data-x-density={compact ? 'compact' : 'default'}>
+        <div className="ds-workbench" data-testid="workbench">
           <div className="ds-workbench-toolbar">
             <strong>{t.positions}</strong>
             <div className="ds-workbench-tools">
-              <Input aria-label={t.filter} placeholder={t.filter} />
-              <Select.Root value={venue} onValueChange={setVenue}>
-                <Select.Trigger aria-label={t.selectLabel}>
+              <Input
+                data-testid="workbench-filter"
+                aria-label={t.filter}
+                placeholder={t.filter}
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+              />
+              <Select.Root value={workbenchVenue} onValueChange={setWorkbenchVenue}>
+                <Select.Trigger data-testid="workbench-venue" aria-label={t.selectLabel}>
                   <Select.Value placeholder={t.allVenues} />
                 </Select.Trigger>
                 <Select.Content>
                   <Select.Item value="all" textValue={t.allVenues}>{t.allVenues}</Select.Item>
                   <Select.Item value="nasdaq" textValue="NASDAQ">NASDAQ</Select.Item>
                   <Select.Item value="nyse" textValue="NYSE">NYSE</Select.Item>
+                  <Select.Item value="arca" textValue="ARCA">ARCA</Select.Item>
                 </Select.Content>
               </Select.Root>
+              <Button data-testid="workbench-reset" variant="outline" onClick={resetFilters}>
+                {t.reset}
+              </Button>
               <IconButton label={t.refresh}><span aria-hidden="true">↻</span></IconButton>
             </div>
           </div>
           <div className="ds-workbench-body">
             <aside className="ds-workbench-rail" aria-label={t.filter}>
               <p>{t.filter}</p>
-              <label className="ds-check-row"><Checkbox defaultChecked /><span>{lang === 'zh' ? '多头' : 'Long'}</span></label>
-              <label className="ds-check-row"><Checkbox defaultChecked /><span>{lang === 'zh' ? '空头' : 'Short'}</span></label>
-              <label className="ds-check-row"><Checkbox /><span>{lang === 'zh' ? '仅今日' : 'Today only'}</span></label>
+              <label className="ds-check-row"><Checkbox checked={showLong} onCheckedChange={(value) => setShowLong(value === true)} /><span>{t.long}</span></label>
+              <label className="ds-check-row"><Checkbox checked={showShort} onCheckedChange={(value) => setShowShort(value === true)} /><span>{t.short}</span></label>
+              <label className="ds-check-row"><Checkbox checked={todayOnly} onCheckedChange={(value) => setTodayOnly(value === true)} /><span>{t.todayOnly}</span></label>
             </aside>
             <div className="ds-workbench-grid">
+              {filteredRows.length === 0 ? (
+                <p className="ds-workbench-empty" role="status" data-testid="workbench-empty">
+                  {t.noResults}
+                </p>
+              ) : null}
               <DataGrid
                 aria-label={t.positions}
-                rows={demoRows}
+                rows={filteredRows}
                 columns={demoColumns}
                 getRowId={(row) => row.id}
                 height={360}
                 selectionMode="multiple"
+                onStateChange={(state: DataGridState) => setSelectedRows(state.rowSelection.length)}
               />
             </div>
             <aside className="ds-workbench-inspector" aria-label={t.inspector}>
@@ -381,7 +431,11 @@ export function DesignSystemPage({ lang }: { lang: Lang }) {
               <Button variant="primary">{t.save}</Button>
             </aside>
           </div>
-          <footer className="ds-workbench-status">{t.status}</footer>
+          <footer className="ds-workbench-status">
+            <span data-testid="workbench-rowcount">{t.rowCount(filteredRows.length, demoRows.length)}</span>
+            <span data-testid="workbench-selection-summary">{t.selectedRows(selectedRows)}</span>
+            <span className="ds-workbench-note">{t.statusNote}</span>
+          </footer>
         </div>
       </Section>
     </article>

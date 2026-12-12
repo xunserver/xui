@@ -8,6 +8,7 @@ export interface DemoPosition {
   price: number
   venue: string
   pnl: number
+  today: boolean
 }
 
 const symbols = ['AAPL', 'MSFT', 'NVDA', 'AMZN', 'TSLA', 'META', 'GOOGL', 'AMD']
@@ -26,6 +27,7 @@ export const demoRows: DemoPosition[] = Array.from({ length: 24 }, (_, index) =>
     price,
     venue: venues[index % venues.length] ?? 'NASDAQ',
     pnl,
+    today: index % 2 === 0,
   }
 })
 

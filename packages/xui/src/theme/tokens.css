@@ -121,4 +121,16 @@
     --x-control-height-md: 2.25rem;
     --x-control-height-lg: 2.5rem;
   }
+
+  /*
+   * Custom themes that provide the old --x-border contract but not the new
+   * --x-divider keep their own border for decorative dividers, even when the
+   * theme is nested inside an official theme. The whole selector is in
+   * :where() so an explicit custom --x-divider wins at normal specificity.
+   */
+  :where(
+    [data-x-theme]:not([data-x-theme='trading-dark']):not([data-x-theme='trading-light'])
+  ) {
+    --x-divider: var(--x-border);
+  }
 }

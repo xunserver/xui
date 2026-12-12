@@ -206,6 +206,7 @@
 
 .ds-workbench-tools {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: flex-end;
   gap: var(--x-space-2);
@@ -261,10 +262,26 @@
 }
 
 .ds-workbench-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--x-space-1) var(--x-space-3);
   padding: var(--x-space-2) var(--x-space-3);
   border-top: 1px solid var(--x-divider, var(--x-border));
   color: var(--x-muted-foreground);
   font-size: var(--x-font-size-xs);
+}
+
+.ds-workbench-note {
+  margin-inline-start: auto;
+}
+
+.ds-workbench-empty {
+  margin: 0;
+  padding: var(--x-space-6) var(--x-space-3);
+  color: var(--x-muted-foreground);
+  font-size: var(--x-font-size-md);
+  text-align: center;
 }
 
 @media (max-width: 1100px) {

@@ -7,7 +7,7 @@ const read = (relative: string) => readFileSync(path.join(repoRoot(), relative),
 
 describe('XUI 2.0 P0 design contract', () => {
   it('ships the design documents named by #77', () => {
-    for (const file of ['DESIGN.md', 'TOKENS.md', 'COMPONENTS.md', 'MOTION.md']) {
+    for (const file of ['DESIGN.md', 'TOKENS.md', 'COMPONENTS.md', 'MOTION.md', 'MIGRATION.md']) {
       expect(read(`docs/design/${file}`).length, file).toBeGreaterThan(400)
     }
   })
@@ -25,6 +25,17 @@ describe('XUI 2.0 P0 design contract', () => {
     const tokens = read('docs/design/TOKENS.md')
     expect(tokens).toContain('--x-divider')
     expect(tokens).toContain('var(--x-divider, var(--x-border))')
+    expect(tokens).toContain('Migration from `039f577`')
+    expect(tokens).toContain('Custom theme divider fallback')
+  })
+
+  it('lists the full 49-entry migration matrix and P1–P6 sequence', () => {
+    const migration = read('docs/design/MIGRATION.md')
+    const rows = migration.split('\n').filter((line) => /^\| `[a-z0-9-]+` \|/.test(line))
+    expect(rows).toHaveLength(49)
+    for (const phase of ['P1', 'P2', 'P3', 'P4', 'P5', 'P6']) {
+      expect(migration).toContain(`| ${phase} |`)
+    }
   })
 
   it('adds a changeset for the single published package', () => {

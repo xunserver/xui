@@ -1,6 +1,6 @@
 # XUI 2.0 Component Guidance (P0)
 
-**Scope:** P0 samples only: Button / IconButton, Input / Field, Select, Checkbox / Switch, Tabs, Dialog, and a DataGrid compatibility preview. Full family migration is #78–#83.
+**Scope:** P0 samples only: Button / IconButton, Input / Field, Select, Checkbox / Switch, Tabs, Dialog, and a DataGrid compatibility preview. The full 49-entry catalog, phase ownership, and P1–P6 sequence are in [`MIGRATION.md`](./MIGRATION.md).
 
 All samples use the published package CSS and the official theme entry. Documentation-only CSS may lay out the page; it must not fake component appearance.
 
@@ -61,11 +61,13 @@ All samples use the published package CSS and the official theme entry. Document
 - Content: raised surface, 1px border, overlay radius, modal shadow; width `min(32rem, 100vw - 32px)`.
 - Header/body/footer: 20px padding; title 16px/600; description 12–13px muted; footer divider uses `--x-divider`.
 - Entry: 180ms fade/translate; reduced motion removes it.
+- Confirm/Action uses the primary fill with white text in default, hover, and pressed; hover/pressed darken with the ink reference instead of mixing with the page background.
 - Portal, focus trap, initial focus, Escape, focus restore, scroll lock, and controlled behavior unchanged.
 
 ## DataGrid (compatibility only)
 
 - P0 changes tokens only: header/row/selected/current background, dividers, focus ring, muted text, numerals, and 13px body text.
+- Selected rows add a 3px leading `--x-foreground` bar plus a `--x-border-strong` inset outline, so selection is identifiable when focus is elsewhere and when the row tint is too close to the background. The engine/API are unchanged.
 - Do not change engine, virtualization, column layout, selection, sorting, or public API.
 - Internal horizontal scroll is allowed at 390px; the page itself must not overflow.
 - A dedicated DataGrid visual refactor remains P4.

@@ -152,7 +152,20 @@
   }
 
   .x-data-grid-row[data-selected] {
+    position: relative;
     --data-grid-current-row-bg: var(--data-grid-selected-bg);
+    box-shadow: inset 0 0 0 1px var(--x-border-strong);
+  }
+
+  .x-data-grid-row[data-selected]::before {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    z-index: 5;
+    width: 3px;
+    background-color: var(--x-foreground);
+    pointer-events: none;
   }
 
   .x-data-grid-row[data-selected]:hover {

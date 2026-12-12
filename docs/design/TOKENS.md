@@ -54,6 +54,40 @@ Reference implementation:
 - Light success/warning are intentionally `#166534` / `#854D0E` (not the older `#15803D` / `#A16207`) so status text keeps ≥4.5:1 on `surface-sunken` and `muted`.
 - The old blue-gray reference scale (`#0b0f14` / `#111820` / `#18212b` / `#556a7f` / …) is retired.
 
+## Migration from `039f577` (old → new)
+
+Baseline: `039f5771936a0970c2a13f1fa6df9bf8d1ccc2b1` (PR #73 merge, before XUI 2.0).
+Values are the public semantic contract; `frozen-tokens.json` is the machine check.
+
+| Public semantic token | Dark old → new | Light old → new | Status | Reason / compatibility |
+| --- | --- | --- | --- | --- |
+| `--x-background` | `#0b0f14` → `#08090A` | `#f7f9fb` → `#F7F8FA` | changed | Neutral graphite; removes the blue-gray page cast |
+| `--x-foreground` | `#eef2f6` → `#F7F8F8` | `#0b0f14` → `#202124` | changed | Graphite text inks; both ≥13.88:1 on every surface |
+| `--x-surface` | `#111820` → `#141516` | `#ffffff` → `#FFFFFF` | changed (dark) | Neutral panel; light value unchanged |
+| `--x-surface-raised` | `#18212b` → `#1C1D1F` | `#ffffff` → `#FFFFFF` | changed (dark) | Overlay/raised neutral; light unchanged |
+| `--x-surface-sunken` | `#070a0e` → `#101112` | `#eef2f6` → `#EDEEF1` | changed | Neutral wells; light slightly neutralized |
+| `--x-muted` | `#263341` → `#222326` | `#eef2f6` → `#EDEEF1` | changed | Neutral muted fill |
+| `--x-muted-foreground` | `#9aa7b4` → `#A1A3AB` | `#5b6775` → `#626570` | changed | Neutral secondary text; minimum 5.01:1 |
+| `--x-border` | `#556a7f` → `#6A6E76` | `#7b8a99` → `#858992` | changed | Control boundary; ≥3.02:1 on all five surfaces |
+| `--x-border-strong` | `#7b8a99` → `#8A8F99` | `#657482` → `#6B6F78` | changed | Hover/selected boundary; ≥4.34:1 |
+| `--x-divider` | (none) → `#292A2E` | (none) → `#DFE1E5` | **new** | Decorative hairline; custom themes fall back to their `--x-border` |
+| `--x-primary` | `#2563eb` → `#5E6AD2` | `#1d4ed8` → `#5E6AD2` | changed | #77 candidate indigo; white text 4.70:1 |
+| `--x-primary-foreground` | `#ffffff` → `#FFFFFF` | `#ffffff` → `#FFFFFF` | unchanged | Case-only normalization |
+| `--x-danger` | `#f87171` → `#F87171` | `#b91c1c` → `#B91C1C` | unchanged | Case-only normalization |
+| `--x-success` | `#4ade80` → `#4ADE80` | `#15803D` → `#166534` | changed (light) | Light 800 value keeps text ≥6.15:1 on sunken/muted |
+| `--x-warning` | `#fbbf24` → `#FBBF24` | `#A16207` → `#854D0E` | changed (light) | Light 800 value keeps text ≥5.91:1 on sunken/muted |
+| `--x-info` | `#60a5fa` → `#60A5FA` | `#1d4ed8` → `#1D4ED8` | unchanged | Case-only normalization |
+| `--x-focus-ring` | `#60a5fa` → `#8994F5` | `#2563eb` → `#505CC4` | changed | Theme-specific ring; ≥5.70:1 dark / ≥4.93:1 light |
+| `--x-shadow-floating` | `0 8px 24px rgb(0 0 0 / 0.45)` → `rgb(0 0 0 / 0.5)` | `rgb(15 23 32 / 0.12)` → `rgb(10 12 16 / 0.1)` | changed | Neutral shadow tint; softer light elevation |
+| `--x-shadow-modal` | `0 24px 64px rgb(0 0 0 / 0.6)` → `rgb(0 0 0 / 0.65)` | `rgb(15 23 32 / 0.2)` → `rgb(10 12 16 / 0.18)` | changed | Neutral modal elevation |
+| `--x-radius-control` | `6px` → `6px` | `6px` → `6px` | unchanged | Contract preserved |
+| `--x-radius-surface` | `8px` → `8px` | `8px` → `8px` | unchanged | Contract preserved |
+| `--x-radius-overlay` | `12px` → `12px` | `12px` → `12px` | unchanged | Contract preserved |
+
+Optional domain tokens (`--x-market-up`, `--x-market-down`, `--x-profit`, `--x-loss`, `--x-buy`, `--x-sell`, `--x-bid`, `--x-ask`) keep their existing reference values in both themes. They remain optional and must not be read by Core components.
+
+Internal reference tokens (`--x-gray-*`, `--x-ink-*`, `--x-indigo-*`, `--x-blue-*`, `--x-red-*`, `--x-green-*`, `--x-amber-*`, spacing, radius scale, type scale, motion) are implementation inputs. Applications must consume semantic tokens; reference values may change between releases.
+
 ## Measured contrast
 
 WCAG 2.x relative luminance. Columns are `background / surface / surface-raised / surface-sunken / muted`.
@@ -98,5 +132,6 @@ Rules:
 2. **One additive token.** `--x-divider` has a `--x-border` fallback. A company theme that supplies only the old semantic set still renders.
 3. **Control boundaries stay strong.** `--x-border` / `--x-border-strong` remain control-recognition contracts; they are not replaced by the decorative divider.
 4. **Light status adjustment.** `--x-success` / `--x-warning` move to 800-level values for text safety. A theme that deliberately supplies its own values is unaffected.
-5. **Changeset.** This is a public theme-value change; `@xunserver/xui` receives a changeset. No package name, export, prop, density, or behavior change.
+5. **Custom theme divider fallback.** Official themes define `--x-divider`. A custom theme that supplies the old contract but not `--x-divider` keeps its own border: `tokens.css` applies `--x-divider: var(--x-border)` at zero specificity to any non-official `[data-x-theme]` scope. An explicit custom `--x-divider` wins at normal specificity, and nested custom themes no longer inherit an official divider.
+6. **Changeset.** This is a public theme-value change; `@xunserver/xui` receives a changeset. No package name, export, prop, density, or behavior change.
 6. **Visual baselines.** Every changed baseline is reviewed against the intended palette/state diff before `frozen-visual.json` is updated.

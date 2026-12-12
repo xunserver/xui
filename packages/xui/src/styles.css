@@ -1956,10 +1956,15 @@
   }
 
   .x-alert-dialog-action:hover {
-    background-color: color-mix(in srgb, var(--x-primary) 88%, var(--x-background));
+    background-color: color-mix(in srgb, var(--x-primary) 90%, var(--x-ink-800));
+    border-color: color-mix(in srgb, var(--x-primary) 90%, var(--x-ink-800));
   }
 
-  .x-alert-dialog-action:active,
+  .x-alert-dialog-action:active {
+    background-color: color-mix(in srgb, var(--x-primary) 82%, var(--x-ink-800));
+    border-color: color-mix(in srgb, var(--x-primary) 82%, var(--x-ink-800));
+  }
+
   .x-alert-dialog-cancel:active {
     transform: translateY(1px);
   }
