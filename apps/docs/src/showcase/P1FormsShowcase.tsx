@@ -788,6 +788,7 @@ export function P1FormsShowcase({ lang }: { lang: Lang }) {
                   <ToggleGroup.Root
                     type="single"
                     defaultValue="one"
+                    orientation="vertical"
                     aria-label={`${t.viewTable} variants`}
                   >
                     {(['primary', 'secondary', 'outline', 'ghost', 'danger'] as const).map((variant) => (
@@ -801,6 +802,7 @@ export function P1FormsShowcase({ lang }: { lang: Lang }) {
                   <ToggleGroup.Root
                     type="single"
                     defaultValue="md"
+                    orientation="vertical"
                     aria-label={`${t.viewTable} sizes`}
                   >
                     {(['xs', 'sm', 'md', 'lg'] as const).map((size) => (
