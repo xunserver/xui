@@ -132,3 +132,193 @@ test('non-modal Combobox options stay in the viewport with real clicks', async (
   await option.click()
   await expect(page.getByTestId('release-outside-combobox-value')).toHaveText('banana')
 })
+
+type MenuMetrics = {
+  height: number
+  clientHeight: number
+  scrollHeight: number
+  scrollTop: number
+  maxHeight: string
+  availableHeight: string
+  boxSizing: string
+}
+
+async function menuMetrics(locator: import('@playwright/test').Locator): Promise<MenuMetrics> {
+  return locator.evaluate((element) => {
+    const style = getComputedStyle(element)
+    return {
+      height: element.getBoundingClientRect().height,
+      clientHeight: element.clientHeight,
+      scrollHeight: element.scrollHeight,
+      scrollTop: element.scrollTop,
+      maxHeight: style.maxHeight,
+      availableHeight: style.getPropertyValue('--x-menu-available-height').trim(),
+      boxSizing: style.boxSizing,
+    }
+  })
+}
+
+async function expectMenuInset(
+  page: import('@playwright/test').Page,
+  locator: import('@playwright/test').Locator,
+  inset: { top: number; bottom: number; left: number; right: number },
+) {
+  const box = await locator.boundingBox()
+  const viewport = page.viewportSize()
+  expect(box, 'menu has a box').not.toBeNull()
+  expect(viewport).not.toBeNull()
+  expect(box!.y, 'menu top').toBeGreaterThanOrEqual(inset.top - 0.5)
+  expect(box!.y + box!.height, 'menu bottom').toBeLessThanOrEqual(
+    viewport!.height - inset.bottom + 0.5,
+  )
+  expect(box!.x, 'menu left').toBeGreaterThanOrEqual(inset.left - 0.5)
+  expect(box!.x + box!.width, 'menu right').toBeLessThanOrEqual(viewport!.width - inset.right + 0.5)
+}
+
+async function expectItemInside(
+  panel: import('@playwright/test').Locator,
+  item: import('@playwright/test').Locator,
+) {
+  const panelBox = await panel.boundingBox()
+  const itemBox = await item.boundingBox()
+  expect(panelBox).not.toBeNull()
+  expect(itemBox).not.toBeNull()
+  expect(itemBox!.y).toBeGreaterThanOrEqual(panelBox!.y - 0.5)
+  expect(itemBox!.y + itemBox!.height).toBeLessThanOrEqual(
+    panelBox!.y + panelBox!.height + 0.5,
+  )
+}
+
+// A single row can be taller than a narrow submenu (for example an unbroken
+// 80-character ID at 320px), so require a visible intersection plus a
+// horizontal fit instead of full vertical containment.
+async function expectItemReachable(
+  panel: import('@playwright/test').Locator,
+  item: import('@playwright/test').Locator,
+) {
+  const panelBox = await panel.boundingBox()
+  const itemBox = await item.boundingBox()
+  expect(panelBox).not.toBeNull()
+  expect(itemBox).not.toBeNull()
+  expect(itemBox!.x).toBeGreaterThanOrEqual(panelBox!.x - 0.5)
+  expect(itemBox!.x + itemBox!.width).toBeLessThanOrEqual(
+    panelBox!.x + panelBox!.width + 0.5,
+  )
+  expect(itemBox!.y + itemBox!.height, 'item intersects the panel').toBeGreaterThan(
+    panelBox!.y + 0.5,
+  )
+  expect(itemBox!.y).toBeLessThan(panelBox!.y + panelBox!.height - 0.5)
+}
+
+test('packed Dropdown long menus keep their border box and keyboard reach', async ({ page }) => {
+  for (const viewport of [
+    { width: 720, height: 450 },
+    { width: 320, height: 400 },
+  ]) {
+    for (const theme of ['trading-dark', 'trading-light']) {
+      await page.setViewportSize(viewport)
+      await page.goto(`/menu.html?theme=${theme}`)
+      const trigger = page.getByTestId('release-menu-dropdown-trigger')
+      await trigger.focus()
+      await page.keyboard.press('Enter')
+      const root = page.getByTestId('release-menu-dropdown')
+      await expect(root).toBeVisible()
+
+      const rootMetrics = await menuMetrics(root)
+      expect(rootMetrics.boxSizing, 'published CSS sets border-box').toBe('border-box')
+      expect(rootMetrics.availableHeight).not.toBe('')
+      expect(rootMetrics.height).toBeLessThanOrEqual(parseFloat(rootMetrics.maxHeight) + 0.5)
+      expect(rootMetrics.scrollHeight).toBeGreaterThan(rootMetrics.clientHeight)
+      await expectMenuInset(page, root, { top: 0, bottom: 0, left: 0, right: 0 })
+      const rootItems = root.locator('[role^="menuitem"]:not([data-disabled])')
+      await page.keyboard.press('End')
+      await expect(rootItems.last(), 'Dropdown root reaches its last item').toBeFocused()
+      await expectItemInside(root, rootItems.last())
+      expect(await root.evaluate((element) => element.scrollTop)).toBeGreaterThan(0)
+
+      const subTrigger = page.getByTestId('release-menu-dropdown-sub-trigger')
+      await subTrigger.focus()
+      await page.keyboard.press('ArrowRight')
+      const sub = page.getByTestId('release-menu-dropdown-sub')
+      await expect(sub).toBeVisible()
+      const subMetrics = await menuMetrics(sub)
+      expect(subMetrics.boxSizing).toBe('border-box')
+      expect(subMetrics.availableHeight).not.toBe('')
+      expect(parseFloat(subMetrics.availableHeight)).toBeLessThanOrEqual(
+        viewport.height - 200 + 0.5,
+      )
+      expect(subMetrics.height).toBeLessThanOrEqual(parseFloat(subMetrics.maxHeight) + 0.5)
+      expect(subMetrics.scrollHeight).toBeGreaterThan(subMetrics.clientHeight)
+      await expectMenuInset(page, sub, { top: 100, bottom: 100, left: 8, right: 8 })
+      const subItems = sub.locator('[role^="menuitem"]:not([data-disabled])')
+      await page.keyboard.press('End')
+      await expect(subItems.last(), 'Dropdown submenu reaches its last item').toBeFocused()
+      expect(await sub.evaluate((element) => element.scrollTop)).toBeGreaterThan(0)
+      await expectItemReachable(sub, subItems.last())
+
+      await page.keyboard.press('Escape')
+      await expect(sub).toHaveCount(0)
+      await expect(root).toBeVisible()
+      await expect(subTrigger, 'closing the submenu restores its parent item').toBeFocused()
+      await page.keyboard.press('Escape')
+      await expect(root).toHaveCount(0)
+      await expect(trigger, 'closing the root restores its launcher').toBeFocused()
+    }
+  }
+})
+
+test('packed Context long menus keep their border box and keyboard reach', async ({ page }) => {
+  for (const viewport of [
+    { width: 720, height: 450 },
+    { width: 320, height: 400 },
+  ]) {
+    for (const theme of ['trading-dark', 'trading-light']) {
+      await page.setViewportSize(viewport)
+      await page.goto(`/menu.html?theme=${theme}`)
+      const trigger = page.getByTestId('release-menu-context-trigger')
+      await trigger.click({ button: 'right' })
+      const root = page.getByTestId('release-menu-context')
+      await expect(root).toBeVisible()
+
+      const rootMetrics = await menuMetrics(root)
+      expect(rootMetrics.boxSizing, 'published CSS sets border-box').toBe('border-box')
+      expect(rootMetrics.availableHeight).not.toBe('')
+      expect(rootMetrics.height).toBeLessThanOrEqual(parseFloat(rootMetrics.maxHeight) + 0.5)
+      expect(rootMetrics.scrollHeight).toBeGreaterThan(rootMetrics.clientHeight)
+      await expectMenuInset(page, root, { top: 0, bottom: 0, left: 0, right: 0 })
+      const rootItems = root.locator('[role^="menuitem"]:not([data-disabled])')
+      await page.keyboard.press('End')
+      await expect(rootItems.last(), 'Context root reaches its last item').toBeFocused()
+      await expectItemInside(root, rootItems.last())
+      expect(await root.evaluate((element) => element.scrollTop)).toBeGreaterThan(0)
+
+      const subTrigger = page.getByTestId('release-menu-context-sub-trigger')
+      await subTrigger.focus()
+      await page.keyboard.press('ArrowRight')
+      const sub = page.getByTestId('release-menu-context-sub')
+      await expect(sub).toBeVisible()
+      const subMetrics = await menuMetrics(sub)
+      expect(subMetrics.boxSizing).toBe('border-box')
+      expect(subMetrics.availableHeight, 'Context submenu maps the available height').not.toBe('')
+      expect(parseFloat(subMetrics.availableHeight)).toBeLessThanOrEqual(
+        viewport.height - 200 + 0.5,
+      )
+      expect(subMetrics.height).toBeLessThanOrEqual(parseFloat(subMetrics.maxHeight) + 0.5)
+      expect(subMetrics.scrollHeight).toBeGreaterThan(subMetrics.clientHeight)
+      await expectMenuInset(page, sub, { top: 100, bottom: 100, left: 8, right: 8 })
+      const subItems = sub.locator('[role^="menuitem"]:not([data-disabled])')
+      await page.keyboard.press('End')
+      await expect(subItems.last(), 'Context submenu reaches its last item').toBeFocused()
+      expect(await sub.evaluate((element) => element.scrollTop)).toBeGreaterThan(0)
+      await expectItemReachable(sub, subItems.last())
+
+      await page.keyboard.press('Escape')
+      await expect(sub).toHaveCount(0)
+      await expect(root).toBeVisible()
+      await expect(subTrigger, 'closing the submenu restores its parent item').toBeFocused()
+      await page.keyboard.press('Escape')
+      await expect(root).toHaveCount(0)
+      await expect(trigger, 'closing the root restores its launcher').toBeFocused()
+    }
+  }
+})

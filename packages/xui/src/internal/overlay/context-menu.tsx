@@ -223,6 +223,7 @@ export const ContextMenuOverlaySubContent = forwardRef<
       style={
         {
           '--x-floating-available-width': 'var(--radix-popper-available-width, 100vw)',
+          '--x-menu-available-height': 'var(--radix-popper-available-height, 100vh)',
           ...style,
         } as CSSProperties
       }

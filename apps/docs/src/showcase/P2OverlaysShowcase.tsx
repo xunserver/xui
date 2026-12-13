@@ -103,6 +103,8 @@ const copy = {
     openLongMenuTop: '从上方打开长菜单',
     longMenuTitle: '长菜单',
     longMenuOption: (index: number) => `操作 ${index}`,
+    longMenuLabel: '这是一条用于验证长菜单换行与右缘子菜单定位的中文长标签',
+    longMenuSub: '更多操作',
     actions: '操作',
     openDetails: '打开详情',
     copy: '复制 ID',
@@ -299,6 +301,9 @@ const copy = {
     openLongMenuTop: 'Open long menu from above',
     longMenuTitle: 'Long menu',
     longMenuOption: (index: number) => `Option ${index}`,
+    longMenuLabel:
+      'A long localized label that verifies wrapping and the right-edge submenu placement',
+    longMenuSub: 'More actions',
     actions: 'Actions',
     openDetails: 'Open details',
     copy: 'Copy ID',
@@ -478,13 +483,28 @@ const statusOrder = ['open', 'filled', 'cancelled'] as const
 
 const LONG_MENU_UNBROKEN_ID = 'REC-' + '0123456789ABCDEF'.repeat(4) + '0123456789AB'
 
-type LongMenuCopy = Pick<Copy, 'longMenuTitle' | 'longMenuOption'>
+type LongMenuCopy = Pick<
+  Copy,
+  | 'longMenuTitle'
+  | 'longMenuOption'
+  | 'longMenuLabel'
+  | 'longMenuSub'
+  | 'copy'
+  | 'created'
+  | 'name'
+>
 
-function LongMenuItems({ t }: { t: LongMenuCopy }) {
+function LongMenuItems({
+  t,
+  subTriggerTestId,
+}: {
+  t: LongMenuCopy
+  subTriggerTestId: string
+}) {
   return (
     <>
       <DropdownMenu.Label>{t.longMenuTitle}</DropdownMenu.Label>
-      {Array.from({ length: 29 }, (_, index) => {
+      {Array.from({ length: 26 }, (_, index) => {
         const label = t.longMenuOption(index + 1)
         return (
           <DropdownMenu.Item key={label} typeaheadText={label}>
@@ -492,6 +512,25 @@ function LongMenuItems({ t }: { t: LongMenuCopy }) {
           </DropdownMenu.Item>
         )
       })}
+      <DropdownMenu.Item typeaheadText={t.longMenuLabel}>
+        {t.longMenuLabel}
+      </DropdownMenu.Item>
+      <DropdownMenu.Item typeaheadText={t.copy}>
+        {t.copy}
+        <span className="x-menu-shortcut">Ctrl C</span>
+      </DropdownMenu.Item>
+      <DropdownMenu.Sub>
+        <DropdownMenu.SubTrigger
+          typeaheadText={t.longMenuSub}
+          data-testid={subTriggerTestId}
+        >
+          {t.longMenuSub}
+        </DropdownMenu.SubTrigger>
+        <DropdownMenu.SubContent>
+          <DropdownMenu.Item typeaheadText={t.created}>{t.created}</DropdownMenu.Item>
+          <DropdownMenu.Item typeaheadText={t.name}>{t.name}</DropdownMenu.Item>
+        </DropdownMenu.SubContent>
+      </DropdownMenu.Sub>
       <DropdownMenu.Item typeaheadText={LONG_MENU_UNBROKEN_ID}>
         {LONG_MENU_UNBROKEN_ID}
       </DropdownMenu.Item>
@@ -1151,29 +1190,31 @@ function P2ShowcaseBody({ lang }: { lang: Lang }) {
                     }
                   />
                   <DropdownMenu.Content data-testid="p2-menu-long" style={{ minWidth: 232 }}>
-                    <LongMenuItems t={t} />
+                    <LongMenuItems t={t} subTriggerTestId="p2-menu-long-sub-trigger" />
                   </DropdownMenu.Content>
                 </DropdownMenu.Root>
-                <DropdownMenu.Root>
-                  <DropdownMenu.Trigger
-                    render={
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        data-testid="p2-menu-long-top-trigger"
-                      >
-                        {t.openLongMenuTop}
-                      </Button>
-                    }
-                  />
-                  <DropdownMenu.Content
-                    data-testid="p2-menu-long-top"
-                    side="top"
-                    style={{ minWidth: 232 }}
-                  >
-                    <LongMenuItems t={t} />
-                  </DropdownMenu.Content>
-                </DropdownMenu.Root>
+                <div style={{ marginLeft: 'auto' }}>
+                  <DropdownMenu.Root>
+                    <DropdownMenu.Trigger
+                      render={
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          data-testid="p2-menu-long-top-trigger"
+                        >
+                          {t.openLongMenuTop}
+                        </Button>
+                      }
+                    />
+                    <DropdownMenu.Content
+                      data-testid="p2-menu-long-top"
+                      side="top"
+                      style={{ minWidth: 232 }}
+                    >
+                      <LongMenuItems t={t} subTriggerTestId="p2-menu-long-top-sub-trigger" />
+                    </DropdownMenu.Content>
+                  </DropdownMenu.Root>
+                </div>
               </div>
             </div>
           </div>
