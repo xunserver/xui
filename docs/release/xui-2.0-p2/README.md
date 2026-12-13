@@ -7,11 +7,13 @@
 | State | SHA | Directory |
 | --- | --- | --- |
 | Before (origin/main with #109) | `5c4f74b466841b49d1e0529ee290f84dea152f76` | [`before-5c4f74b/`](./before-5c4f74b/) |
-| After (review-fix capture) | `7e90b9729b4790ee7fbe53e1d1cae44bd733b1c7` | [`after-7e90b97/`](./after-7e90b97/) |
+| After (review-fix capture) | `880155f3d9032825c060ad88c022007f2e5cbdb0` | [`after-880155f/`](./after-880155f/) |
 
-Both sets use the same capture script, browser, viewport, theme, density, locale, fonts, and reduced-motion setting. Each directory has `manifest.json` and `SHA256SUMS` with route, scene, theme, density, viewport, state, language, pixels, bytes, and SHA-256. Counts are recomputed from those manifests and `pair-diff.json` by [`summarize.mjs`](./summarize.mjs); the machine output is [`counts.json`](./counts.json).
+Both sets use the same capture script, browser, viewport, theme, density, locale, fonts, and reduced-motion setting. Each directory has `manifest.json` and `SHA256SUMS` with route, scene, theme, density, viewport, state, language, pixels, bytes, and SHA-256. Counts are recomputed from those manifests and `pair-diff.json` by [`summarize.mjs`](./summarize.mjs); the machine output is [`counts.json`](./counts.json). `pair-diff.mjs` recomputes the pairs and extras from the two manifests, decoding PNG pixels and counting a pixel as changed when any channel differs by more than 8/255 (rerun rasterizer noise stays at ratio 0, while layout and color changes are flagged).
 
-- **282** after images: **76** same-scene pairs plus **206** after-only review scenes.
+`after-880155f/` was captured from commit `880155f3d9032825c060ad88c022007f2e5cbdb0`. The evidence commit that adds this directory and README follows it; product and example rendering source are identical between the two, while the later commit only adds tests and release evidence.
+
+- **296** after images: **76** same-scene pairs plus **220** after-only review scenes.
 - **76** pairs: 26 component examples, 14 desktop open states, 24 narrow states, 12 design-system pages.
 - Browser: Playwright Chromium `140.0.7339.16`; DPR 1 unless noted; `reducedMotion: reduce`; animations disabled; bundled Noto Sans SC.
 
@@ -27,7 +29,7 @@ No public prop, export, variant, density token, theme name, queue rule, auto-clo
 
 ## Same-scene pairs (76)
 
-Every before image has an after counterpart with the same name after the prefix. Component examples that do not show an open state are pixel-identical (ratio 0.000); state, open, and narrow scenes carry the intentional changes.
+Every before image has an after counterpart with the same name after the prefix. Twenty of the 26 component-example crops are pixel-identical (ratio 0.000). The six non-zero examples are Alert, Empty State, and Progress in both themes: their closed-state cargo repaints because the P2 surface, padding, track, and fill changed. Open, state, and narrow scenes carry the intentional changes. The exact per-pair numbers come from `pair-diff.json` and `counts.json`.
 
 | Group | Count | What it proves |
 | --- | --- | --- |
@@ -40,18 +42,18 @@ Representative pairs:
 
 | Scene | Before | After |
 | --- | --- | --- |
-| Alert · dark | `before-5c4f74b/before-5c4f74b__alert-example__zh__trading-dark__default__1440x900__state.png` | `after-7e90b97/after-7e90b97__alert-example__zh__trading-dark__default__1440x900__state.png` |
-| Alert Dialog open · dark | `before-5c4f74b/before-5c4f74b__alert-dialog-open__zh__trading-dark__default__1440x900__open.png` | `after-7e90b97/after-7e90b97__alert-dialog-open__zh__trading-dark__default__1440x900__open.png` |
-| Context Menu narrow · dark | `before-5c4f74b/before-5c4f74b__context-menu-narrow__zh__trading-dark__default__390x844__open.png` | `after-7e90b97/after-7e90b97__context-menu-narrow__zh__trading-dark__default__390x844__open.png` |
-| Dropdown Menu open · dark | `before-5c4f74b/before-5c4f74b__dropdown-menu-open__zh__trading-dark__default__1440x900__open.png` | `after-7e90b97/after-7e90b97__dropdown-menu-open__zh__trading-dark__default__1440x900__open.png` |
-| Drawer open · dark | `before-5c4f74b/before-5c4f74b__drawer-open__zh__trading-dark__default__1440x900__open.png` | `after-7e90b97/after-7e90b97__drawer-open__zh__trading-dark__default__1440x900__open.png` |
-| Empty State · dark | `before-5c4f74b/before-5c4f74b__empty-state-example__zh__trading-dark__default__1440x900__state.png` | `after-7e90b97/after-7e90b97__empty-state-example__zh__trading-dark__default__1440x900__state.png` |
-| Progress · dark | `before-5c4f74b/before-5c4f74b__progress-example__zh__trading-dark__default__1440x900__state.png` | `after-7e90b97/after-7e90b97__progress-example__zh__trading-dark__default__1440x900__state.png` |
-| Toast · dark | `before-5c4f74b/before-5c4f74b__toast-example__zh__trading-dark__default__1440x900__state.png` | `after-7e90b97/after-7e90b97__toast-example__zh__trading-dark__default__1440x900__state.png` |
-| Tooltip narrow · dark | `before-5c4f74b/before-5c4f74b__tooltip-narrow__zh__trading-dark__default__390x844__open.png` | `after-7e90b97/after-7e90b97__tooltip-narrow__zh__trading-dark__default__390x844__open.png` |
-| Design system · dark default | `before-5c4f74b/before-5c4f74b__design-system__zh__trading-dark__default__1280x800__full.png` | `after-7e90b97/after-7e90b97__design-system__zh__trading-dark__default__1280x800__full.png` |
+| Alert · dark | `before-5c4f74b/before-5c4f74b__alert-example__zh__trading-dark__default__1440x900__state.png` | `after-880155f/after-880155f__alert-example__zh__trading-dark__default__1440x900__state.png` |
+| Alert Dialog open · dark | `before-5c4f74b/before-5c4f74b__alert-dialog-open__zh__trading-dark__default__1440x900__open.png` | `after-880155f/after-880155f__alert-dialog-open__zh__trading-dark__default__1440x900__open.png` |
+| Context Menu narrow · dark | `before-5c4f74b/before-5c4f74b__context-menu-narrow__zh__trading-dark__default__390x844__open.png` | `after-880155f/after-880155f__context-menu-narrow__zh__trading-dark__default__390x844__open.png` |
+| Dropdown Menu open · dark | `before-5c4f74b/before-5c4f74b__dropdown-menu-open__zh__trading-dark__default__1440x900__open.png` | `after-880155f/after-880155f__dropdown-menu-open__zh__trading-dark__default__1440x900__open.png` |
+| Drawer open · dark | `before-5c4f74b/before-5c4f74b__drawer-open__zh__trading-dark__default__1440x900__open.png` | `after-880155f/after-880155f__drawer-open__zh__trading-dark__default__1440x900__open.png` |
+| Empty State · dark | `before-5c4f74b/before-5c4f74b__empty-state-example__zh__trading-dark__default__1440x900__state.png` | `after-880155f/after-880155f__empty-state-example__zh__trading-dark__default__1440x900__state.png` |
+| Progress · dark | `before-5c4f74b/before-5c4f74b__progress-example__zh__trading-dark__default__1440x900__state.png` | `after-880155f/after-880155f__progress-example__zh__trading-dark__default__1440x900__state.png` |
+| Toast · dark | `before-5c4f74b/before-5c4f74b__toast-example__zh__trading-dark__default__1440x900__state.png` | `after-880155f/after-880155f__toast-example__zh__trading-dark__default__1440x900__state.png` |
+| Tooltip narrow · dark | `before-5c4f74b/before-5c4f74b__tooltip-narrow__zh__trading-dark__default__390x844__open.png` | `after-880155f/after-880155f__tooltip-narrow__zh__trading-dark__default__390x844__open.png` |
+| Design system · dark default | `before-5c4f74b/before-5c4f74b__design-system__zh__trading-dark__default__1280x800__full.png` | `after-880155f/after-880155f__design-system__zh__trading-dark__default__1280x800__full.png` |
 
-## After-only scenes (206)
+## After-only scenes (220)
 
 | Scene group | Count | What it proves |
 | --- | --- | --- |
@@ -66,17 +68,26 @@ Representative pairs:
 | `p2-toast-queue` | 4 | FIFO limit 2, neutral surface, small accent |
 | `p2-context-submenu` | 4 | Long submenu inside 320/390 |
 | `p2-toast-unbroken` | 4 | Unbroken ID inside the content column at 320/390 |
-| `p2-zoom-200` | 6 | 720×450 CSS viewport at DPR 2 (200% equivalent), dialog/menu/toast open |
+| `p2-zoom-200` | 6 | 720×450 CSS viewport at DPR 2 (**equivalent viewport**, not native browser zoom), dialog/menu/toast open |
 | `p2-touch` | 6 | Touch-tap Popover, Dialog, Toast at 390×844 |
 | `p2-workbench` / `p2-integrated-workspace` | 4 | Full workbench and integrated workspace sections in both themes |
 | `p2-workspace-sync` / `p2-workspace-empty` | 8 | Sync success and delete-to-empty states |
 | `p2-showcase-after-flow` | 4 | Full section after the workspace flow |
+| `p2-review-*` | 14 | #112–#122 follow-ups: launcher vs workspace delete focus, clipboard success/denied, long header close labels, localized Tooltip edge, indeterminate Progress label, Dialog-nested Tooltip |
+
+The review scenes carry extra manifest fields: `focus`, `expectation`, `clipboard`, `titleClientWidth`, `titleRight`, `closeLeft`, `tooltipText`, `progressAriaLabel`, and `progressState`. They are captured by `capture.mjs --mode review` and included in the normal after run.
+
+## Native browser 200% (fixed review commit 0600381)
+
+[`native-zoom-0600381/`](./native-zoom-0600381/) contains 12 openable PNGs and a manifest: native Chromium browser zoom set with `chrome.tabs.setZoom(2)` (`getZoom()` returned 2), `devicePixelRatio` 2, a 720×450 CSS viewport, and 1440×900 PNG pixels. They cover zh/en × both themes × long Dialog, Dropdown menu, and Toast FIFO queue, and record the focused element. The independent review captured them at fixed commit `0600381686a7b0d6541906f6638844e5476b6770`; they are copied into this directory so the delivery link opens without the review host. Each file's SHA-256 is in [`manifest.json`](./native-zoom-0600381/manifest.json) and [`SHA256SUMS`](./native-zoom-0600381/SHA256SUMS).
+
+This is **native** browser zoom. It is deliberately separate from the `p2-zoom-200` scenes in `after-880155f/`, which are **equivalent-viewport** captures (720×450 CSS at DPR 2) produced by `capture.mjs`. The native scenes show the Dialog header icon close, Dropdown menu, and Toast queue, whose product rendering is unchanged between `0600381` and the after capture `880155f`; the later commits only add tests and evidence.
 
 The before design-system full-page image contains the pre-P2 P0 workbench; the after set adds the same `#workbench` section and the new integrated workspace. A true before/after of the new integrated flow is not possible because that composition did not exist at `5c4f74b`; the shared P0 workbench is the same-scene reference.
 
 ## Visual-baseline review (57 files)
 
-`pnpm test:visual` compared 382 committed baselines. **57** changed in the P2 implementation and were reviewed by category before `frozen-visual.json` was updated. The review-fix commit was re-run against the same baselines and introduced **no new visual drift**.
+`pnpm test:visual` compared 382 committed baselines. **57** changed in the P2 implementation and were reviewed by category before `frozen-visual.json` was updated. The review-fix commits were re-run against the same baselines and introduced **no new visual drift**.
 
 | Category | Files | Size / diff | Explanation |
 | --- | --- | --- | --- |
@@ -109,19 +120,19 @@ All rows passed in both official themes; `N/A` items are noted.
 
 | ID | Component | Result | Evidence / test |
 | --- | --- | --- | --- |
-| B01 | Alert Dialog | **Pass** | Basic/destructive/long examples; open/narrow pairs; `AlertDialog keeps focus inside when the backdrop is pressed`; danger action color in visual review |
-| B02 | Dialog | **Pass** | Form/scroll examples; open/narrow pairs; `Dialog nests Combobox, Drawer opens DatePicker and errors`; existing focus-trap/restore tests |
-| B03 | Drawer | **Pass** | Four-side example; open/narrow pairs; `P2 drawer sides attach ... 390`; Combobox portal and DatePicker/error sample |
+| B01 | Alert Dialog | **Pass** | Basic/destructive/long examples; open/narrow pairs; `AlertDialog keeps focus inside when the backdrop is pressed`; `showcase overlay delete returns focus to its own launcher`; danger action color in visual review |
+| B02 | Dialog | **Pass** | Form/scroll examples; open/narrow pairs; `Dialog nests Combobox, Drawer opens DatePicker and errors`; `Dialog form Help tooltip opens across themes, densities, and narrow widths`; `text close buttons fit...`; `a long header close label...`; existing focus-trap/restore tests |
+| B03 | Drawer | **Pass** | Four-side example; open/narrow pairs; `drawer sides attach ... 390`; Combobox portal and DatePicker/error sample; long header-close label test; Drawer opened in the 200% equivalent test |
 | B04 | Dropdown Menu | **Pass** | `states` + `alignment` examples; density/axis tests; submenu and disabled/focus tests |
 | B05 | Context Menu | **Pass** | `selection`, `long-label`, `alignment`; narrow submenu capture; #70 re-verified |
 | B06 | Popover | **Pass** | `filter`, corner grid, nested density probes; open pair; non-modal focus test; copy matches arrowless panel |
-| B07 | Tooltip | **Pass** | `edge` example; arrow containment test at both edges; #71 re-verified |
+| B07 | Tooltip | **Pass** | `edge` example in both languages; arrow containment test at both edges; `Tooltip edge opens localized copy behind both trigger names`; #71 re-verified |
 | B08 | Alert | **Pass** | Five tones with icons; long-copy example; neutral-border/accent test; rendered contrast report |
 | B09 | Empty State | **Pass** | No-data, search (functional clear/restore), no-permission; workspace empty; height delta ≤1px |
-| B10 | Progress | **Pass** | 0/1/5/25/60/99/100/3-of-12/indeterminate; mode switch test; painted contrast report; #68 re-verified |
+| B10 | Progress | **Pass** | 0/1/5/25/60/99/100/3-of-12/indeterminate; mode switch test asserts `不确定进度` instead of a stale percent; painted contrast report; #68 re-verified |
 | B11 | Skeleton | **Pass** | Shapes/list/card; height test; reduced-motion static shimmer test |
 | B12 | Spinner | **Pass** | sm/md/lg + inline/panel/button; reduced-motion static ring; workspace sync |
-| B13 | Toast | **Pass** | Four tones, queue/FIFO, unbroken/default+custom container, focus retention, reduced motion |
+| B13 | Toast | **Pass** | Four tones, queue/FIFO, unbroken/default+custom container, focus retention, reduced motion; clipboard success/denied feedback is delivered through the queue |
 
 ### Review follow-ups
 
@@ -130,25 +141,86 @@ All rows passed in both official themes; `N/A` items are noted.
 - **#71:** Tooltip fits both edges; the engine arrow stays inside the trigger range at 320 and 390.
 - **#106:** An open menu follows a live root theme switch; the P2 test asserts the computed background changes.
 - **#109:** The Combobox narrow-popover and focus-ring tests remain green in `docs-forms.spec.ts`.
-- **#117/#122:** Backdrop presses keep AlertDialog focus on the modal control; Save/Cancel/confirm return focus to the live row or workspace control.
+- **#112:** 296 after images recomputed from the manifest (76 pairs + 220 after-only, including 14 review scenes); `counts.json` matches `pair-diff.mjs`; the pixel-identical wording now names the six non-zero Alert/Empty State/Progress example pairs; native 200% evidence is linked separately from the equivalent-viewport scenes; the D table below records each state's coverage or N/A reason.
+- **#113:** The 14 new examples, including Tooltip `edge`, follow `useLocale()`. The localization test covers 18 example entrances (17 body markers plus the new Tooltip edge entry) and the separate Skeleton aria-label; the open Tooltip body and trigger names are asserted in both languages, and the English #71 reproduction copy is unchanged.
+- **#114:** Copy ID reports the actual clipboard result. The success path writes and reads back `4812`; a denied `writeText` shows `Copy failed` and leaves the sentinel unchanged. Reset, sync, rename, delete, and right-click flows stay green.
+- **#116:** The indeterminate Progress switch uses the bilingual `不确定进度` / `Indeterminate progress` label instead of the previous percent; the Dialog form Help tooltip is opened across both themes, three densities, and 320/390.
+- **#117/#122:** Backdrop presses keep AlertDialog focus on the modal control. The overlay section's own `Confirm deletion` launcher regains focus on Escape, while the workspace right-click/toolbar entry still restores the live row (both asserted).
 - **#118:** Static nested compact/comfortable probes verify direct rendering and portal spacing from the nearest density scope.
-- **#119:** Text close buttons stay inside their 320/390 button box and clear of the title in both themes and all densities.
+- **#119:** Text close buttons stay inside their 320/390 box and clear of the title in both themes and all densities. The title column now keeps `min-content` plus a `fit-content(45%)` close column; a 320 comfortable long Chinese label leaves a non-zero title column (123–141px) and the title/description text bounds stay left of the close column.
 - **#120:** Root and submenu text axes differ by ≤1px across icon/plain/checked/unchecked/SubTrigger items in both themes and all densities.
 - **#121:** ≥100-character unbroken Toast text stays inside the content column in default and custom containers at 320/390.
-- **#113/#115/#116/#123:** Localized examples, functional EmptyState search, Dialog/Drawer/Progress samples, and arrowless Popover copy are covered by the follow-up spec.
+- **#123:** Functional EmptyState search and arrowless Popover copy are covered by the follow-up spec.
+- **#115:** Dialog/Drawer/Progress acceptance samples (Combobox, DatePicker/error, mode switch) remain covered by `Dialog nests Combobox, Drawer opens DatePicker and errors, Progress switches modes`.
 
-## D matrix
+## D per-state coverage
+
+Each row lists the applicable state from [`docs/design/P2-OVERLAYS.md`](../../design/P2-OVERLAYS.md), the executable assertion, and the capture that shows it. The density/narrow captures cover both themes; the menu, header-close, and Tooltip tests loop both themes and all three densities where noted. `N/A` states give the reason.
+
+| ID | Applicable state | Assertion / capture | Themes × densities | N/A or limit |
+| --- | --- | --- | --- | --- |
+| B01 | basic, destructive, long title/body | `basic` / `destructive` / `long` examples; `alert-dialog-open` pair | both × default (examples); density captures | — |
+| B01 | 320/390 narrow | `AlertDialog keeps focus inside when the backdrop is pressed`; narrow pair | both × default | — |
+| B01 | keyboard initial focus, Shift+Tab/Tab | same backdrop test | both × default | — |
+| B01 | backdrop press ignored | same test; no Action callback | both × default | — |
+| B01 | Escape focus restore | `showcase overlay delete returns focus to its own launcher`; workspace Save/Cancel/delete test | both themes | — |
+| B01 | 200% | `touch taps and the 200% zoom equivalent...` opens AlertDialog | light × default | Native 200% capture opens Dialog, not AlertDialog; equivalent viewport covers AlertDialog |
+| B01 | reduced motion | Shared modal adapter; `entry and loading animations stop when reduced motion is requested` covers Dialog/Drawer/Popover/Toast | both themes | No AlertDialog-specific reduced-motion assertion; it uses the same adapter path |
+| B02 | basic, controlled, long scroll, form | `basic` / `controlled` / `scroll` / `form` examples; `dialog opens from the keyboard...` | both × default (examples) | — |
+| B02 | nested Select, Combobox, Popover, Tooltip | `Dialog nests Combobox, Drawer opens DatePicker and errors`; `Dialog form Help tooltip opens...` | both × all three densities for the Tooltip test | — |
+| B02 | header long text close | `text close buttons fit...`; `a long header close label...`; review long-close scenes | both × all three densities | Public `Dialog.Close` has no `asChild`; custom children stay inside the button |
+| B02 | 320/390 | both header-close tests; narrow pair | both × all three densities | — |
+| B02 | 200% | equivalent test + native-200 long Dialog | light/dark native; equivalent light | — |
+| B03 | right/left/top/bottom | `drawer sides attach to the viewport at 390...` | both × default | — |
+| B03 | long form, Combobox portal, DatePicker, error | `Dialog nests Combobox, Drawer opens DatePicker and errors` | both × default | — |
+| B03 | header long text close | `text close buttons fit...`; `a long header close label...`; review long-close scenes | both × all three densities | Public `Drawer.Close` has no `asChild` |
+| B03 | 320/390 scroll and focus restore | drawer-sides and header-close tests | both × all three densities | — |
+| B03 | 200% | equivalent test opens Drawer | light × default | Native 200% capture does not include Drawer; equivalent viewport does |
+| B04 | density rows 28/32/36, one text axis | `menu rows follow density and keep one text axis...` | both × all three densities | — |
+| B04 | checked, checked+focus, focus, disabled | `checked state survives focus movement...`; committed visual baselines | both × all three densities | hover paint is reviewed through the visual baseline, not a scripted hover assertion |
+| B04 | danger, shortcut, submenu, long list | menu grammar test; alignment test; `open` pair | both × all three densities | — |
+| B04 | global shortcut | — | — | N/A: `.x-menu-shortcut` is display-only; no shortcut registration is part of P2 |
+| B05 | pointer position, keyboard Context key | `context menu opens from the keyboard...`; narrow submenu test | both × default | — |
+| B05 | selection, long zh/en, submenu, danger | `context menu long labels and submenus stay inside 320 and 390`; `long-label` example | both × default | — |
+| B06 | simple, filter, controlled, side/align/offset, four corners | `popover opens from the keyboard...`; `corner Popover copy...`; `popover... inside the viewport` | both × default | — |
+| B06 | nested in a modal | nested dialog overlay test | both × default | — |
+| B06 | narrow | `showcase pages stay inside 320, 390...`; narrow captures | both × default | — |
+| B07 | hover, keyboard focus, Escape | `tooltip opens on trigger focus...`; `tooltip stays in the viewport...` | both × default | — |
+| B07 | short/long, four sides, align/offset, edge shift/flip, arrow | `tooltip arrow points at the anchor...`; `Tooltip edge opens localized copy...` | both × default; edge capture 390 | — |
+| B08 | neutral/info/success/warning/danger, icon, action | `alert and toast keep a neutral surface...`; five-tone example | both × all three densities (captures) | — |
+| B08 | long copy, narrow | `long` example; narrow captures | both × default | — |
+| B08 | rendered contrast | `contrast-report.json` (text, border, focus ring) | both themes | — |
+| B09 | no data, no search result, no permission | `basic`/`search`/`no-permission` examples; EmptyState search test | both × default | — |
+| B09 | icon/no icon, one/two actions, small/large container | examples; `showcase pages stay inside...` | both × default | — |
+| B09 | workspace empty | `rename, sync success/failure, delete to empty, create, and reset` | both × default | — |
+| B10 | 0/1/5/25/60/99/100/3-of-12, widths | `values` / `low` examples; painted contrast test | both × all three densities (captures) | — |
+| B10 | indeterminate label, mode switch | `Dialog nests Combobox... Progress switches modes` asserts `不确定进度`; review indeterminate scene | both × default | — |
+| B10 | reduced motion | `reduced motion keeps skeleton, spinner, progress, and toast identifiable` | both × default | — |
+| B11 | text/rect/circle, five-row list, loading→ready height | `basic`/`card`/`list` examples; `skeleton loading and ready rows...` | both × all three densities (captures) | — |
+| B11 | reduced motion | reduced-motion test | both × default | — |
+| B12 | sm/md/lg, inline/panel/button | `basic`/`sizes`/`scenes` examples; workspace sync | both × all three densities (captures) | — |
+| B12 | reduced motion | reduced-motion test | both × default | — |
+| B13 | four tones, queue/FIFO, auto/manual close | `toast queue is FIFO...`; `toast/queue` example | both × default | — |
+| B13 | long/unbroken text, default/custom container | `unbroken Toast text stays inside...` | both × default | — |
+| B13 | no focus steal, reduced motion | `toast keeps focus out of the live region...`; reduced-motion test | both × default | — |
+| B13 | clipboard result feedback | `right-click rename, copy...` reads back `4812`; `right-click Copy ID reports a denied clipboard write...` | light/dark | — |
+| All | native browser 200% | [`native-zoom-0600381/`](./native-zoom-0600381/) `chrome.tabs.setZoom(2)` | zh/en × both | Native evidence covers Dialog/Menu/Toast at 0600381; equivalent viewport covers Dialog/AlertDialog/Drawer/Menu/Toast at 880155f |
+| All | OS-native Select/NumberField menus | — | — | N/A: platform menus and steppers remain OS-owned |
+| All | DataGrid | — | — | N/A: DataGrid remains P4 |
+| All | before/after of the new integrated flow | — | — | N/A: the composition did not exist at `5c4f74b`; the shared P0 workbench is the same-scene reference |
+
+### D matrix summary
 
 | Matrix | Result |
 | --- | --- |
 | 2 themes × 3 densities | 78 component example captures + showcase sections; menu rows measured 28/32/36 |
 | 1440×900, 1280×800, 390×844, 320×844 | Same-scene pairs and 52 narrow component captures; page overflow 0 |
-| 200% zoom | 720×450 CSS viewport at DPR 2 with dialog, menu, and toast interacted; 6 captures + test |
+| 200% zoom | Native: 12 PNGs via `chrome.tabs.setZoom(2)` at 0600381. Equivalent viewport: 720×450 CSS at DPR 2 with Dialog, AlertDialog, Drawer, Menu, and Toast opened at 880155f |
 | Touch | `hasTouch` context at 390×844; tap Popover, Dialog, Toast; 6 captures + test |
 | zh/en, long zh, long en, unbroken ID | Localized examples, long record IDs, unbroken Toast, long context labels |
 | Mouse / keyboard / reduced motion | Playwright keyboard paths; reduced-motion test for skeleton/spinner/progress/toast |
 | Four edges/corners, side/align/offset, scroll, submenu, nested modal | Corner Popovers, edge Tooltip, narrow submenu, Dialog-nested Select/Combobox/Popover/Tooltip |
-| AlertDialog outside press ignored; focus trap/restore; scroll lock | Focus test plus existing overlay suite |
+| AlertDialog outside press ignored; focus trap/restore; scroll lock | Focus tests plus the existing overlay suite |
 | Toast tones, auto/manual close, queue cap, long text, no focus steal | `toast/queue` + `toast/container` examples and P2 queue test |
 | Alert 5 tones, Empty 3 semantics, Progress values, Skeleton shapes, Spinner sizes | Inline feedback section and per-component examples |
 
@@ -160,14 +232,15 @@ Environment: Node 24.21.0, pnpm 11.25.0, Playwright Chromium 140.0.7339.16.
 pnpm verify                 -> PASS (892 unit/architecture/docs tests, build, typecheck, consumer, pack, contracts, four timezones)
 pnpm docs:check             -> PASS
 pnpm test:docs              -> PASS (157 tests)
-pnpm docs:visual:evidence   -> PASS (19 tests)
-pnpm site:check             -> PASS (13 tests, X_SITE_PORT=14192)
 pnpm test:visual            -> PASS (18 passed, 12 skipped; 57 reviewed baselines, no new drift)
-pnpm test:browser           -> PASS (578 passed, 843 skipped, 0 failed)
-pnpm test:artifact          -> PASS (2 tests)
+pnpm test:browser           -> PASS (583 passed, 843 skipped, 0 failed)
+node capture.mjs --mode after        -> 296 images
+node pair-diff.mjs --after after-880155f -> 76 pairs, 220 extras, 48 non-zero pairs
+node summarize.mjs --after after-880155f -> counts.json
+node contrast-report.mjs    -> PASS (minimum text 6.70/5.81, non-text 3.30/3.51)
 ```
 
-The authoritative browser run used `X_PW_PORT_OFFSET=12000`. The P2 spec alone passes 27/27; `docs-overlays.spec.ts` passes 16/16; `docs-showcase.spec.ts` passes 12/12; `docs-forms.spec.ts`, `docs-a11y.spec.ts`, and `docs.spec.ts` pass 111/111 together.
+The authoritative browser run used `X_PW_PORT_OFFSET=12000`. The P2 spec alone passes 32/32; `docs-overlays.spec.ts` passes 16/16; `docs-showcase.spec.ts` passes 12/12; `docs-forms.spec.ts`, `docs-a11y.spec.ts`, and `docs.spec.ts` pass 111/111 together. PR #111 CI additionally runs `terminal:build`, `bench:data-grid:check`, `verify:release` (packed package), and `site:check` in the verify, release, and site jobs.
 
 ## Reproduce
 
@@ -180,12 +253,15 @@ pnpm --filter @xunserver/xui-docs exec vite preview \
 
 node docs/release/xui-2.0-p2/capture.mjs \
   --base http://127.0.0.1:43210 \
-  --out docs/release/xui-2.0-p2/after-7e90b97 \
-  --prefix after-7e90b97 --sha 7e90b97 --mode after
+  --out docs/release/xui-2.0-p2/after-880155f \
+  --prefix after-880155f --sha 880155f3d9032825c060ad88c022007f2e5cbdb0 --mode after
 
-node docs/release/xui-2.0-p2/summarize.mjs
+node docs/release/xui-2.0-p2/pair-diff.mjs --after docs/release/xui-2.0-p2/after-880155f
+node docs/release/xui-2.0-p2/summarize.mjs --after after-880155f
 node docs/release/xui-2.0-p2/contrast-report.mjs http://127.0.0.1:43210
 ```
+
+`--mode review` captures only the 14 #112–#122 follow-up scenes (for example while iterating on one issue). `--mode after` includes them in the full set.
 
 For the before set, build/serve `5c4f74b` and run the same script with `--mode before`.
 

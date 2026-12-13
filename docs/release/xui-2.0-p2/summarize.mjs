@@ -54,7 +54,8 @@ for (const key of pairDiff.extras) {
   else if (key.startsWith('p2-toast-queue')) group = 'p2-toast-queue'
   else if (key.startsWith('p2-workspace-sync')) group = 'p2-workspace-sync'
   else if (key.startsWith('p2-workspace-empty')) group = 'p2-workspace-empty'
-  else if (key.startsWith('p2-review-')) group = 'p2-review-followup'
+  else if (key.startsWith('p2-review-') || key.startsWith('review-'))
+    group = 'p2-review-followup'
   else group = 'other'
   extraGroups[group] = (extraGroups[group] ?? 0) + 1
 }
