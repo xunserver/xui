@@ -1877,17 +1877,7 @@
     z-index: 60;
     min-width: min(10rem, var(--x-floating-available-width, 10rem));
     max-width: min(18rem, var(--x-floating-available-width, calc(100vw - 2 * var(--x-space-4))));
-    max-height: min(
-      70vh,
-      24rem,
-      var(
-        --radix-dropdown-menu-content-available-height,
-        var(
-          --radix-context-menu-content-available-height,
-          var(--radix-popper-available-height, 100vh)
-        )
-      )
-    );
+    max-height: min(70vh, 24rem, var(--x-menu-available-height, 100vh));
     overflow-y: auto;
     overscroll-behavior: contain;
     padding: var(--menu-container-padding);
