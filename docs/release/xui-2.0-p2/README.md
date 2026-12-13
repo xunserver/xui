@@ -7,11 +7,11 @@
 | State | SHA | Directory |
 | --- | --- | --- |
 | Before (origin/main with #109) | `5c4f74b466841b49d1e0529ee290f84dea152f76` | [`before-5c4f74b/`](./before-5c4f74b/) |
-| After (review-fix capture) | `2a9bec2ada6adcf6e9f3079fef978a8b03ba2c84` | [`after-2a9bec2/`](./after-2a9bec2/) |
+| After (review-fix capture) | `8dd8f971785056204ff7e7b6cfd79b210d862c58` | [`after-8dd8f97/`](./after-8dd8f97/) |
 
 Both sets use the same capture script, browser, viewport, theme, density, locale, fonts, and reduced-motion setting. Each directory has `manifest.json` and `SHA256SUMS` with route, scene, theme, density, viewport, state, language, pixels, bytes, and SHA-256. Counts are recomputed from those manifests and `pair-diff.json` by [`summarize.mjs`](./summarize.mjs); the machine output is [`counts.json`](./counts.json). `pair-diff.mjs` recomputes the pairs and extras from the two manifests, decoding PNG pixels and counting a pixel as changed when any channel differs by more than 8/255 (rerun rasterizer noise stays at ratio 0, while layout and color changes are flagged).
 
-`after-2a9bec2/` was captured from commit `2a9bec2ada6adcf6e9f3079fef978a8b03ba2c84`. The evidence commit that adds this directory and README follows it; product rendering source is identical between the two, while the later commit only adds tests and release evidence.
+`after-8dd8f97/` was captured from commit `8dd8f971785056204ff7e7b6cfd79b210d862c58`. The evidence commit that adds this directory and README follows it; product rendering source is identical between the two, while the later commit only adds tests and release evidence.
 
 - **296** after images: **76** same-scene pairs plus **220** after-only review scenes.
 - **76** pairs: 26 component examples, 14 desktop open states, 24 narrow states, 12 design-system pages.
@@ -19,7 +19,7 @@ Both sets use the same capture script, browser, viewport, theme, density, locale
 
 ## What changed
 
-- **Menu grammar.** Dropdown Menu and Context Menu use `md` density rows (28/32/36px), 4px container padding (6px comfortable), 8/12px item inline padding, one 16px leading icon/check column, `.x-menu-shortcut`, and a restrained `data-tone="danger"` item. Checked state survives focus movement; disabled items never paint the highlight. Root and submenu text axes align across icon, plain, checkbox, radio, and both leading-icon and plain SubTriggers. Menu and submenu height is capped by the Radix available height, so a long menu at native 200% stays inside all four viewport edges and scrolls internally instead of clipping above the viewport.
+- **Menu grammar.** Dropdown Menu and Context Menu use `md` density rows (28/32/36px), 4px container padding (6px comfortable), 8/12px item inline padding, one 16px leading icon/check column, `.x-menu-shortcut`, and a restrained `data-tone="danger"` item. Checked state survives focus movement; disabled items never paint the highlight. Root and submenu text axes align across icon, plain, checkbox, radio, and both leading-icon and plain SubTriggers. Menu and submenu height is capped by the Radix available height (mapped as `--x-menu-available-height`, including `ContextMenu.SubContent`) with `box-sizing: border-box`, so the outer box stays inside all four viewport edges and scrolls internally even without a consumer box-sizing reset.
 - **Modal families.** Dialog, Alert Dialog, and Drawer share the raised surface, 20/24px content padding, divider hairlines, and header close alignment. Alert Dialog backdrop presses no longer move focus to `body`. Text close buttons size to their label instead of overflowing; icon closes keep the 28/32/36px target.
 - **Density scoping.** Overlay spacing is density-scoped (`--x-overlay-padding`, `--x-menu-*`, `--x-popover-padding`, `--x-alert-padding`, `--x-toast-padding`), so an inner compact/default/comfortable scope controls both direct rendering and portals without leaking the outer scope.
 - **Triggers and feedback.** Plain trigger styling excludes `.x-button` and `.x-icon-button`; Alert and Toast keep neutral borders/surfaces with a 3px tone accent; Progress uses a 6px `--x-muted` track; Toast wraps unbroken IDs inside its content column.
@@ -42,16 +42,16 @@ Representative pairs:
 
 | Scene | Before | After |
 | --- | --- | --- |
-| Alert · dark | `before-5c4f74b/before-5c4f74b__alert-example__zh__trading-dark__default__1440x900__state.png` | `after-2a9bec2/after-2a9bec2__alert-example__zh__trading-dark__default__1440x900__state.png` |
-| Alert Dialog open · dark | `before-5c4f74b/before-5c4f74b__alert-dialog-open__zh__trading-dark__default__1440x900__open.png` | `after-2a9bec2/after-2a9bec2__alert-dialog-open__zh__trading-dark__default__1440x900__open.png` |
-| Context Menu narrow · dark | `before-5c4f74b/before-5c4f74b__context-menu-narrow__zh__trading-dark__default__390x844__open.png` | `after-2a9bec2/after-2a9bec2__context-menu-narrow__zh__trading-dark__default__390x844__open.png` |
-| Dropdown Menu open · dark | `before-5c4f74b/before-5c4f74b__dropdown-menu-open__zh__trading-dark__default__1440x900__open.png` | `after-2a9bec2/after-2a9bec2__dropdown-menu-open__zh__trading-dark__default__1440x900__open.png` |
-| Drawer open · dark | `before-5c4f74b/before-5c4f74b__drawer-open__zh__trading-dark__default__1440x900__open.png` | `after-2a9bec2/after-2a9bec2__drawer-open__zh__trading-dark__default__1440x900__open.png` |
-| Empty State · dark | `before-5c4f74b/before-5c4f74b__empty-state-example__zh__trading-dark__default__1440x900__state.png` | `after-2a9bec2/after-2a9bec2__empty-state-example__zh__trading-dark__default__1440x900__state.png` |
-| Progress · dark | `before-5c4f74b/before-5c4f74b__progress-example__zh__trading-dark__default__1440x900__state.png` | `after-2a9bec2/after-2a9bec2__progress-example__zh__trading-dark__default__1440x900__state.png` |
-| Toast · dark | `before-5c4f74b/before-5c4f74b__toast-example__zh__trading-dark__default__1440x900__state.png` | `after-2a9bec2/after-2a9bec2__toast-example__zh__trading-dark__default__1440x900__state.png` |
-| Tooltip narrow · dark | `before-5c4f74b/before-5c4f74b__tooltip-narrow__zh__trading-dark__default__390x844__open.png` | `after-2a9bec2/after-2a9bec2__tooltip-narrow__zh__trading-dark__default__390x844__open.png` |
-| Design system · dark default | `before-5c4f74b/before-5c4f74b__design-system__zh__trading-dark__default__1280x800__full.png` | `after-2a9bec2/after-2a9bec2__design-system__zh__trading-dark__default__1280x800__full.png` |
+| Alert · dark | `before-5c4f74b/before-5c4f74b__alert-example__zh__trading-dark__default__1440x900__state.png` | `after-8dd8f97/after-8dd8f97__alert-example__zh__trading-dark__default__1440x900__state.png` |
+| Alert Dialog open · dark | `before-5c4f74b/before-5c4f74b__alert-dialog-open__zh__trading-dark__default__1440x900__open.png` | `after-8dd8f97/after-8dd8f97__alert-dialog-open__zh__trading-dark__default__1440x900__open.png` |
+| Context Menu narrow · dark | `before-5c4f74b/before-5c4f74b__context-menu-narrow__zh__trading-dark__default__390x844__open.png` | `after-8dd8f97/after-8dd8f97__context-menu-narrow__zh__trading-dark__default__390x844__open.png` |
+| Dropdown Menu open · dark | `before-5c4f74b/before-5c4f74b__dropdown-menu-open__zh__trading-dark__default__1440x900__open.png` | `after-8dd8f97/after-8dd8f97__dropdown-menu-open__zh__trading-dark__default__1440x900__open.png` |
+| Drawer open · dark | `before-5c4f74b/before-5c4f74b__drawer-open__zh__trading-dark__default__1440x900__open.png` | `after-8dd8f97/after-8dd8f97__drawer-open__zh__trading-dark__default__1440x900__open.png` |
+| Empty State · dark | `before-5c4f74b/before-5c4f74b__empty-state-example__zh__trading-dark__default__1440x900__state.png` | `after-8dd8f97/after-8dd8f97__empty-state-example__zh__trading-dark__default__1440x900__state.png` |
+| Progress · dark | `before-5c4f74b/before-5c4f74b__progress-example__zh__trading-dark__default__1440x900__state.png` | `after-8dd8f97/after-8dd8f97__progress-example__zh__trading-dark__default__1440x900__state.png` |
+| Toast · dark | `before-5c4f74b/before-5c4f74b__toast-example__zh__trading-dark__default__1440x900__state.png` | `after-8dd8f97/after-8dd8f97__toast-example__zh__trading-dark__default__1440x900__state.png` |
+| Tooltip narrow · dark | `before-5c4f74b/before-5c4f74b__tooltip-narrow__zh__trading-dark__default__390x844__open.png` | `after-8dd8f97/after-8dd8f97__tooltip-narrow__zh__trading-dark__default__390x844__open.png` |
+| Design system · dark default | `before-5c4f74b/before-5c4f74b__design-system__zh__trading-dark__default__1280x800__full.png` | `after-8dd8f97/after-8dd8f97__design-system__zh__trading-dark__default__1280x800__full.png` |
 
 ## After-only scenes (220)
 
@@ -77,19 +77,19 @@ Representative pairs:
 
 The review scenes carry extra manifest fields: `focus`, `expectation`, `clipboard`, `titleClientWidth`, `titleRight`, `closeLeft`, `tooltipText`, `progressAriaLabel`, and `progressState`. They are captured by `capture.mjs --mode review` and included in the normal after run.
 
-## Native browser 200% (capture commit 2a9bec2)
+## Native browser 200% (capture commit 8dd8f97)
 
-[`native-zoom-2a9bec2/`](./native-zoom-2a9bec2/) contains 24 openable PNGs and a manifest produced by [`native-capture.mjs`](./native-capture.mjs): real Chromium browser page zoom set with `chrome.tabs.setZoom(2)` (`getZoom()` returned 2), `devicePixelRatio` 2, a 720×450 CSS viewport, and 1440×900 PNG pixels. It covers zh/en × both themes × six states: long Dialog, Dropdown Menu anatomy, a 30-item long menu below the trigger, the same menu scrolled to its last 80-character unbroken item, the above-trigger long menu, and the Toast FIFO queue. Each menu scene records `rect`, `clientHeight`, `scrollHeight`, `scrollTop`, item count, first/last item bounds, available height, viewport, DPR, and focus. The capture asserts every panel edge stays inside `0…720 × 0…450` and that the panel scrolls internally; for the 30-item menus the last row is inside the panel after scrolling. Each SHA-256 is in [`manifest.json`](./native-zoom-2a9bec2/manifest.json) and [`SHA256SUMS`](./native-zoom-2a9bec2/SHA256SUMS).
+[`native-zoom-8dd8f97/`](./native-zoom-8dd8f97/) contains 32 openable PNGs and a manifest produced by [`native-capture.mjs`](./native-capture.mjs): real Chromium browser page zoom set with `chrome.tabs.setZoom(2)` (`getZoom()` returned 2), `devicePixelRatio` 2, a 720×450 CSS viewport, and 1440×900 PNG pixels. It covers zh/en × both themes × eight states: long Dialog, Dropdown Menu anatomy, a 30-item long menu below the trigger, the same menu scrolled to its last 80-character unbroken item, the above-trigger long menu, its right-edge submenu, that submenu after `End`, and the Toast FIFO queue. The long menu carries a Chinese long label, a shortcut, and a SubTrigger. The above-trigger long menu sits at x=424–712, so its submenu collides with the right edge and flips left to x=269–429; the manifest records `parentFocus` (`p2-menu-long-top-sub-trigger`) and `triggerFocus` (`p2-menu-long-top-trigger`) after the stepwise Escape. Each menu scene records `rect`, `clientHeight`, `scrollHeight`, `scrollTop`, item count, first/last item bounds, available height, viewport, DPR, and focus. The capture asserts every panel edge stays inside `0…720 × 0…450` and that the 30-item panels scroll internally; the long menu's last row is inside the panel after scrolling. Each SHA-256 is in [`manifest.json`](./native-zoom-8dd8f97/manifest.json) and [`SHA256SUMS`](./native-zoom-8dd8f97/SHA256SUMS).
 
-This is **native** browser zoom. It is deliberately separate from the `p2-zoom-200` scenes in `after-2a9bec2/`, which are **equivalent-viewport** captures (720×450 CSS at DPR 2 with a fixed device-metrics viewport) produced by `capture.mjs`. The earlier [`native-zoom-0600381/`](./native-zoom-0600381/) set from the independent review is retained for provenance, but its menu scene predates the available-height fix and is superseded by the 2a9bec2 set. The intermediate `after-0ce6c4e/` and `native-zoom-0ce6c4e/` sets are also retained; they were captured before the engine-token mapping and show the same menu geometry.
+This is **native** browser zoom. It is deliberately separate from the `p2-zoom-200` scenes in `after-8dd8f97/`, which are **equivalent-viewport** captures (720×450 CSS at DPR 2 with a fixed device-metrics viewport) produced by `capture.mjs`. The earlier [`native-zoom-0600381/`](./native-zoom-0600381/) set from the independent review is retained for provenance, but its menu scene predates the available-height fix and is superseded by the 8dd8f97 set. The intermediate `after-0ce6c4e/`, `native-zoom-0ce6c4e/`, `after-2a9bec2/`, and `native-zoom-2a9bec2/` sets are also retained for review provenance.
 
 ```bash
 pnpm docs:build
 pnpm --filter @xunserver/xui-docs exec vite preview --host 127.0.0.1 --port 43210 --strictPort
 node docs/release/xui-2.0-p2/native-capture.mjs \
   --base http://127.0.0.1:43210 \
-  --out docs/release/xui-2.0-p2/native-zoom-2a9bec2 \
-  --prefix 2a9bec2 --sha 2a9bec2ada6adcf6e9f3079fef978a8b03ba2c84
+  --out docs/release/xui-2.0-p2/native-zoom-8dd8f97 \
+  --prefix 8dd8f97 --sha 8dd8f971785056204ff7e7b6cfd79b210d862c58
 ```
 
 The host needs a Chromium channel that can load extensions and its browser dependencies (`pnpm exec playwright install-deps chromium`). `native-capture.mjs` creates its own temporary Manifest V3 extension and removes it afterwards.
@@ -133,8 +133,8 @@ All rows passed in both official themes; `N/A` items are noted.
 | --- | --- | --- | --- |
 | B01 | Alert Dialog | **Pass** | Basic/destructive/long examples; open/narrow pairs; `AlertDialog keeps focus inside when the backdrop is pressed`; `showcase overlay delete returns focus to its own launcher`; danger action color in visual review |
 | B02 | Dialog | **Pass** | Form/scroll examples; open/narrow pairs; `Dialog nests Combobox, Drawer opens DatePicker and errors`; `Dialog form Help tooltip opens across themes, densities, and narrow widths`; `text close buttons fit...`; `a long header close label...`; existing focus-trap/restore tests |
-| B03 | Drawer | **Pass** | Four-side example in both themes; open/narrow pairs; `drawer sides attach ... 390`; Combobox portal and DatePicker/error sample in both themes; long header-close label test; Drawer opened in the 200% equivalent test |
-| B04 | Dropdown Menu | **Pass** | `states` + `alignment` examples; density/axis tests; submenu and disabled/focus tests; 30-item DM-05 long menu with an 80-character unbroken row in both themes, keyboard/wheel scroll, and native 200% captures |
+| B03 | Drawer | **Pass** | Four-side example in both themes; open/narrow pairs; `drawer sides attach ... 390`; `Dialog nests Combobox, Drawer opens DatePicker and errors` asserts the Drawer Combobox listbox open/Escape plus DatePicker/error in both themes; long header-close label test; Drawer opened in the 200% equivalent test |
+| B04 | Dropdown Menu | **Pass** | `states` + `alignment` examples; density/axis tests; submenu and disabled/focus tests; 30-item DM-05 long menu with a Chinese long label, shortcut, 80-character unbroken row, right-edge submenu, and parent refocus in both themes; tarball consumer boundary tests; native 200% captures |
 | B05 | Context Menu | **Pass** | `selection`, `long-label`, `alignment`; narrow submenu capture; #70 re-verified |
 | B06 | Popover | **Pass** | `filter`, corner grid, nested density probes; open pair; non-modal focus test; copy matches arrowless panel |
 | B07 | Tooltip | **Pass** | `edge` example in both languages; arrow containment test at both edges; `Tooltip edge opens localized copy behind both trigger names`; #71 re-verified |
@@ -152,7 +152,7 @@ All rows passed in both official themes; `N/A` items are noted.
 - **#71:** Tooltip fits both edges; the engine arrow stays inside the trigger range at 320 and 390.
 - **#106:** An open menu follows a live root theme switch; the P2 test asserts the computed background changes.
 - **#109:** The Combobox narrow-popover and focus-ring tests remain green in `docs-forms.spec.ts`.
-- **#112:** Menu and submenu height now follows the Radix available height, so the reported native-200% anchor (`Open menu sample` at y≈211 CSS px, 720×450 CSS, DPR 2) keeps the panel inside all four viewport edges (`top 8`, `bottom 207.2`) and scrolls internally. `long menus stay inside the 200% viewport and scroll to every item` asserts both themes, bottom/top long-menu probes, 30 items, the 80-character unbroken row, first/last keyboard wrap, wheel scrolling, submenu containment, and Escape refocus. 296 after images were recaptured at `2a9bec2` (76 pairs + 220 after-only, including 14 review scenes); `counts.json` and `pair-diff.json` were regenerated; native 200% evidence is 24 PNGs in `native-zoom-2a9bec2/`. The D table below records actual theme coverage or N/A, including DM-05.
+- **#112:** Menu height follows the Radix available height in both families (`ContextMenu.SubContent` now maps it as well) and `box-sizing: border-box` keeps the published outer box inside `max-height` without a consumer reset. At the reported native-200% anchor (720×450 CSS, DPR 2) the menu stays at `top 8 / bottom 207.2`; without a reset the Dropdown root is 199px high (was 209px), and the 30-item Context submenu with `viewportPadding={{top:100,bottom:100}}` is `y=100–350` (was 100–415). `long menus stay inside the 200% viewport and scroll to every item` adds a Chinese long label, shortcut, right-edge submenu, `End`, and parent refocus. The no-Tailwind tarball consumer page [`fixtures/release-consumer/menu.html`](../../../fixtures/release-consumer/menu.html) asserts both families' root/submenu bounds at 720×450 and 320×400, internal scroll, `End` reachability, and stepwise Escape focus; `pnpm verify:release` passes 7 tests. 296 after images were recaptured at `8dd8f97` (76 pairs + 220 after-only, including 14 review scenes); `counts.json` and `pair-diff.json` were regenerated; native 200% evidence is 32 PNGs in `native-zoom-8dd8f97/`. The D table below records actual theme coverage or N/A, including DM-05 and the Drawer Combobox citation.
 - **#113:** The 14 new examples, including Tooltip `edge`, follow `useLocale()`. The localization test covers 18 example entrances (17 body markers plus the new Tooltip edge entry) and the separate Skeleton aria-label; the open Tooltip body and trigger names are asserted in both languages, and the English #71 reproduction copy is unchanged.
 - **#114:** Copy ID reports the actual clipboard result. The success path writes and reads back `4812`; a denied `writeText` shows `Copy failed` and leaves the sentinel unchanged. Reset, sync, rename, delete, and right-click flows stay green.
 - **#116:** The indeterminate Progress switch uses the bilingual `不确定进度` / `Indeterminate progress` label instead of the previous percent; the Dialog form Help tooltip is opened across both themes, three densities, and 320/390.
@@ -183,14 +183,14 @@ Each row lists the applicable state from [`docs/design/P2-OVERLAYS.md`](../../de
 | B02 | 320/390 | both header-close tests; narrow pair | both × all three densities | — |
 | B02 | 200% | equivalent test + native-200 long Dialog | light/dark native; equivalent light | — |
 | B03 | right/left/top/bottom | `drawer sides attach to the viewport at 390...` (test loops both themes) | both × default | — |
-| B03 | long form, Combobox portal, DatePicker, error | `Dialog nests Combobox, Drawer opens DatePicker and errors` (test loops both themes) | both × default | — |
+| B03 | long form, Combobox portal, DatePicker, error | `Dialog nests Combobox, Drawer opens DatePicker and errors` (test loops both themes; includes the Drawer Combobox listbox) | both × default | — |
 | B03 | header long text close | `text close buttons fit...`; `a long header close label...`; review long-close scenes | both × all three densities | Public `Drawer.Close` has no `asChild` |
 | B03 | 320/390 scroll and focus restore | drawer-sides and header-close tests | both × all three densities | — |
 | B03 | 200% | equivalent test opens Drawer | light × default | Native 200% capture does not include Drawer; equivalent viewport does |
 | B04 | density rows 28/32/36, one text axis | `menu rows follow density and keep one text axis...` | both × all three densities | — |
 | B04 | checked, checked+focus, focus, disabled | `checked state survives focus movement...`; committed visual baselines | both × all three densities | hover paint is reviewed through the visual baseline, not a scripted hover assertion |
 | B04 | danger, shortcut, submenu | menu grammar test; alignment test; `open` pair | both × all three densities | — |
-| B04 | DM-05 long menu: 30 items, 80-char unbroken row, internal scroll | `long menus stay inside the 200% viewport and scroll to every item`; `p2-menu-long-*` native scenes | both × default at 720×450 CSS / DPR 2; native zh/en × both | — |
+| B04 | DM-05 long menu: 30 items, Chinese long label, shortcut, 80-char unbroken row, right-edge submenu, internal scroll, parent refocus | `long menus stay inside the 200% viewport and scroll to every item`; `p2-menu-long-*` native scenes | both × default at 720×450 CSS / DPR 2; native zh/en × both | — |
 | B04 | global shortcut | — | — | N/A: `.x-menu-shortcut` is display-only; no shortcut registration is part of P2 |
 | B05 | pointer position, keyboard Context key | `context menu opens from the keyboard...`; narrow submenu test | both × default | — |
 | B05 | selection, long zh/en, submenu, danger | `context menu long labels and submenus stay inside 320 and 390`; `long-label` example | both × default | — |
@@ -216,7 +216,8 @@ Each row lists the applicable state from [`docs/design/P2-OVERLAYS.md`](../../de
 | B13 | long/unbroken text, default/custom container | `unbroken Toast text stays inside...` | both × default | — |
 | B13 | no focus steal, reduced motion | `toast keeps focus out of the live region...`; reduced-motion test | both × default | — |
 | B13 | clipboard result feedback | `right-click rename, copy...` reads back `4812`; `right-click Copy ID reports a denied clipboard write...` | light/dark | — |
-| All | native browser 200% | [`native-zoom-2a9bec2/`](./native-zoom-2a9bec2/) `chrome.tabs.setZoom(2)` | zh/en × both | Native evidence covers long Dialog, Menu, 30-item long menus, and Toast at 2a9bec2; equivalent viewport covers Dialog/AlertDialog/Drawer/Menu/Toast at 2a9bec2 |
+| All | published CSS without a Tailwind/reset (packed tarball) | `tests/release/release.spec.ts` packed Dropdown/Context long menus | 720×450 and 320×400 × both themes | — |
+| All | native browser 200% | [`native-zoom-8dd8f97/`](./native-zoom-8dd8f97/) `chrome.tabs.setZoom(2)` | zh/en × both | Native evidence covers long Dialog, Menu, 30-item long menus, right-edge submenu with End/parent refocus, and Toast at 8dd8f97; equivalent viewport covers Dialog/AlertDialog/Drawer/Menu/Toast at 8dd8f97 |
 | All | OS-native Select/NumberField menus | — | — | N/A: platform menus and steppers remain OS-owned |
 | All | DataGrid | — | — | N/A: DataGrid remains P4 |
 | All | before/after of the new integrated flow | — | — | N/A: the composition did not exist at `5c4f74b`; the shared P0 workbench is the same-scene reference |
@@ -227,7 +228,7 @@ Each row lists the applicable state from [`docs/design/P2-OVERLAYS.md`](../../de
 | --- | --- |
 | 2 themes × 3 densities | 78 component example captures + showcase sections; menu rows measured 28/32/36 |
 | 1440×900, 1280×800, 390×844, 320×844 | Same-scene pairs and 52 narrow component captures; page overflow 0 |
-| 200% zoom | Native: 24 PNGs via `chrome.tabs.setZoom(2)` at 2a9bec2, including bottom/top 30-item long menus and the 80-character last row. Equivalent viewport: 720×450 CSS at DPR 2 with Dialog, AlertDialog, Drawer, Menu, long menus, and Toast opened at 2a9bec2 |
+| 200% zoom | Native: 32 PNGs via `chrome.tabs.setZoom(2)` at 8dd8f97, including bottom/top 30-item long menus, the 80-character last row, and the right-edge submenu open/End/refocus. Equivalent viewport: 720×450 CSS at DPR 2 with Dialog, AlertDialog, Drawer, Menu, long menus, and Toast opened at 8dd8f97 |
 | Touch | `hasTouch` context at 390×844; tap Popover, Dialog, Toast; 6 captures + test |
 | zh/en, long zh, long en, unbroken ID | Localized examples, long record IDs, unbroken Toast, long context labels |
 | Mouse / keyboard / reduced motion | Playwright keyboard paths; reduced-motion test for skeleton/spinner/progress/toast |
@@ -246,13 +247,14 @@ pnpm docs:check             -> PASS
 pnpm test:docs              -> PASS (157 tests)
 pnpm test:visual            -> PASS (18 passed, 12 skipped; 57 reviewed baselines, no new drift)
 pnpm test:browser           -> PASS (584 passed, 843 skipped, 0 failed)
+pnpm verify:release         -> PASS (packed consumer build, SSR, 7 release tests)
 node capture.mjs --mode after        -> 296 images
-node pair-diff.mjs --after after-2a9bec2 -> 76 pairs, 220 extras, 48 non-zero pairs
-node summarize.mjs --after after-2a9bec2 -> counts.json
+node pair-diff.mjs --after after-8dd8f97 -> 76 pairs, 220 extras, 48 non-zero pairs
+node summarize.mjs --after after-8dd8f97 -> counts.json
 node contrast-report.mjs    -> PASS (minimum text 6.70/5.81, non-text 3.30/3.51)
 ```
 
-The authoritative browser run used `X_PW_PORT_OFFSET=12000`. The P2 spec alone passes 33/33; `docs-overlays.spec.ts` passes 16/16; `docs-showcase.spec.ts` passes 12/12; `docs-forms.spec.ts`, `docs-a11y.spec.ts`, and `docs.spec.ts` pass 111/111 together. PR #111 CI additionally runs `terminal:build`, `bench:data-grid:check`, `verify:release` (packed package), and `site:check` in the verify, release, and site jobs.
+The authoritative browser run used `X_PW_PORT_OFFSET=12000`. The P2 spec alone passes 33/33; `docs-overlays.spec.ts` passes 16/16; `docs-showcase.spec.ts` passes 12/12; `docs-forms.spec.ts`, `docs-a11y.spec.ts`, and `docs.spec.ts` pass 111/111 together. PR #111 CI additionally runs `terminal:build`, `bench:data-grid:check`, `verify:release` (packed package), and `site:check` in the verify, release, and site jobs. `verify:release` builds `fixtures/release-consumer/menu.html` from the packed tarball without Tailwind or a box-sizing reset and runs 7 release tests, including both long-menu boundary tests.
 
 ## Reproduce
 
@@ -265,16 +267,16 @@ pnpm --filter @xunserver/xui-docs exec vite preview \
 
 node docs/release/xui-2.0-p2/capture.mjs \
   --base http://127.0.0.1:43210 \
-  --out docs/release/xui-2.0-p2/after-2a9bec2 \
-  --prefix after-2a9bec2 --sha 2a9bec2ada6adcf6e9f3079fef978a8b03ba2c84 --mode after
+  --out docs/release/xui-2.0-p2/after-8dd8f97 \
+  --prefix after-8dd8f97 --sha 8dd8f971785056204ff7e7b6cfd79b210d862c58 --mode after
 
 node docs/release/xui-2.0-p2/native-capture.mjs \
   --base http://127.0.0.1:43210 \
-  --out docs/release/xui-2.0-p2/native-zoom-2a9bec2 \
-  --prefix 2a9bec2 --sha 2a9bec2ada6adcf6e9f3079fef978a8b03ba2c84
+  --out docs/release/xui-2.0-p2/native-zoom-8dd8f97 \
+  --prefix 8dd8f97 --sha 8dd8f971785056204ff7e7b6cfd79b210d862c58
 
-node docs/release/xui-2.0-p2/pair-diff.mjs --after docs/release/xui-2.0-p2/after-2a9bec2
-node docs/release/xui-2.0-p2/summarize.mjs --after after-2a9bec2
+node docs/release/xui-2.0-p2/pair-diff.mjs --after docs/release/xui-2.0-p2/after-8dd8f97
+node docs/release/xui-2.0-p2/summarize.mjs --after after-8dd8f97
 node docs/release/xui-2.0-p2/contrast-report.mjs http://127.0.0.1:43210
 ```
 

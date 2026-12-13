@@ -120,9 +120,9 @@ async function shot(page, state, meta) {
   return entry
 }
 
-async function geometry(page, panelId) {
-  return page.evaluate((panelId) => {
-    const panel = document.querySelector(`[data-testid="${panelId}"]`)
+async function geometryOf(page, selector) {
+  return page.evaluate((selector) => {
+    const panel = document.querySelector(selector)
     const rect = panel.getBoundingClientRect()
     const items = [...panel.querySelectorAll('[role^="menuitem"]:not([data-disabled])')]
     const first = items[0].getBoundingClientRect()
@@ -138,9 +138,7 @@ async function geometry(page, panelId) {
       clientHeight: panel.clientHeight,
       scrollHeight: panel.scrollHeight,
       scrollTop: panel.scrollTop,
-      availableHeight: getComputedStyle(panel).getPropertyValue(
-        '--radix-dropdown-menu-content-available-height',
-      ),
+      availableHeight: getComputedStyle(panel).getPropertyValue('--x-menu-available-height'),
       itemCount: items.length,
       first: { top: first.top, bottom: first.bottom },
       last: { top: last.top, bottom: last.bottom },
@@ -148,11 +146,15 @@ async function geometry(page, panelId) {
       innerHeight,
       devicePixelRatio,
     }
-  }, panelId)
+  }, selector)
 }
 
-function assertGeometry(menu, label) {
-  const { rect, clientHeight, scrollHeight, innerWidth, innerHeight } = menu
+async function geometry(page, panelId) {
+  return geometryOf(page, `[data-testid="${panelId}"]`)
+}
+
+function assertInside(menu, label) {
+  const { rect, innerWidth, innerHeight } = menu
   if (
     rect.top < -0.5 ||
     rect.left < -0.5 ||
@@ -161,7 +163,13 @@ function assertGeometry(menu, label) {
   ) {
     throw new Error(`${label} clipped: ${JSON.stringify({ rect, innerWidth, innerHeight })}`)
   }
-  if (scrollHeight <= clientHeight) throw new Error(`${label} does not scroll internally`)
+}
+
+function assertGeometry(menu, label) {
+  assertInside(menu, label)
+  if (menu.scrollHeight <= menu.clientHeight) {
+    throw new Error(`${label} does not scroll internally`)
+  }
 }
 
 const worker = context.serviceWorkers()[0] ?? (await context.waitForEvent('serviceworker'))
@@ -271,8 +279,38 @@ try {
         theme,
         extra: { menu: longTopGeometry },
       })
+      const longSubTrigger = page.getByTestId('p2-menu-long-top-sub-trigger')
+      await longSubTrigger.focus()
+      await page.keyboard.press('ArrowRight')
+      const longSubmenu = page.locator('.x-menu-sub-content')
+      await longSubmenu.waitFor()
+      await page.waitForTimeout(150)
+      const submenuGeometry = await geometryOf(page, '.x-menu-sub-content')
+      assertInside(submenuGeometry, `${lang}/${theme} right-edge submenu`)
+      await shot(page, 'native-200-menu-long-sub', {
+        lang,
+        theme,
+        extra: { submenu: submenuGeometry },
+      })
+      await page.keyboard.press('End')
+      await page.waitForTimeout(120)
+      const submenuEndGeometry = await geometryOf(page, '.x-menu-sub-content')
+      assertInside(submenuEndGeometry, `${lang}/${theme} right-edge submenu end`)
+      const submenuEndEntry = await shot(page, 'native-200-menu-long-sub-last', {
+        lang,
+        theme,
+        extra: { submenu: submenuEndGeometry },
+      })
+      await page.keyboard.press('Escape')
+      await longSubmenu.waitFor({ state: 'hidden' })
+      submenuEndEntry.parentFocus = await page.evaluate(() =>
+        document.activeElement?.getAttribute('data-testid'),
+      )
       await page.keyboard.press('Escape')
       await longTop.waitFor({ state: 'hidden' })
+      submenuEndEntry.triggerFocus = await page.evaluate(() =>
+        document.activeElement?.getAttribute('data-testid'),
+      )
 
       await page.getByTestId('p2-toast-three').click()
       await page.locator('.x-toast').nth(1).waitFor()
@@ -291,7 +329,7 @@ try {
         method:
           'Real Chromium browser zoom through chrome.tabs.setZoom(2); getZoom() returned 2 and devicePixelRatio stayed 2.',
         interaction:
-          'Long Dialog with the long-content checkbox, Dropdown Menu anatomy, 30-item long menus below and above, and the Toast FIFO queue.',
+          'Long Dialog with the long-content checkbox, Dropdown Menu anatomy, 30-item long menus below and above with a Chinese long label, shortcut, and right-edge submenu scrolled to its last row, and the Toast FIFO queue.',
         provenance: `Captured from ${sha} with the bundled docs build at ${base}.`,
         distinctFrom:
           'after-* p2-zoom-200 scenes are 720x450 CSS at DPR 2 with a fixed device-metrics viewport; this directory is native browser page zoom.',
