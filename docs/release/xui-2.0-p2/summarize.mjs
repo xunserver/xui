@@ -9,8 +9,15 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = path.dirname(fileURLToPath(import.meta.url))
+const args = Object.fromEntries(
+  process.argv.slice(2).reduce((entries, value, index, all) => {
+    if (value.startsWith('--')) entries.push([value.slice(2), all[index + 1]])
+    return entries
+  }, []),
+)
+const afterDir = args.after ?? 'after-7e90b97'
 const before = JSON.parse(readFileSync(path.join(root, 'before-5c4f74b', 'manifest.json'), 'utf8'))
-const after = JSON.parse(readFileSync(path.join(root, 'after-7e90b97', 'manifest.json'), 'utf8'))
+const after = JSON.parse(readFileSync(path.join(root, afterDir, 'manifest.json'), 'utf8'))
 const pairDiff = JSON.parse(readFileSync(path.join(root, 'pair-diff.json'), 'utf8'))
 const pairs = pairDiff.pairs
 
@@ -47,6 +54,7 @@ for (const key of pairDiff.extras) {
   else if (key.startsWith('p2-toast-queue')) group = 'p2-toast-queue'
   else if (key.startsWith('p2-workspace-sync')) group = 'p2-workspace-sync'
   else if (key.startsWith('p2-workspace-empty')) group = 'p2-workspace-empty'
+  else if (key.startsWith('p2-review-')) group = 'p2-review-followup'
   else group = 'other'
   extraGroups[group] = (extraGroups[group] ?? 0) + 1
 }

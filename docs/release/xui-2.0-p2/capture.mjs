@@ -81,6 +81,7 @@ async function open(theme, density, width = 1440, height = 900, lang = 'zh', opt
     },
     { theme, density, lang },
   )
+  if (options.initScript !== undefined) await context.addInitScript(options.initScript)
   return { context, page: await context.newPage() }
 }
 
@@ -940,8 +941,300 @@ async function captureP2Showcase() {
   }
 }
 
+async function focusInfo(page) {
+  return page.evaluate(() => {
+    const element = document.activeElement
+    if (!(element instanceof HTMLElement)) return [null, null, null]
+    return [
+      element.tagName,
+      element.getAttribute('data-testid'),
+      element.className,
+    ]
+  })
+}
+
+async function captureReviewFollowUps() {
+  // #122: the overlay section's own delete launcher keeps its close focus;
+  // the workspace entry keeps the row focus covered by #117.
+  for (const lang of ['zh', 'en']) {
+    for (const theme of themes) {
+      const route = lang === 'zh' ? '/design-system/#overlays' : '/en/design-system/#overlays'
+      const { context, page } = await open(theme, 'default', 390, 844, lang)
+      await page.goto(base + route)
+      await settle(page)
+      await page.getByTestId('p2-overlays-showcase').scrollIntoViewIfNeeded()
+      const launcher = page.getByTestId('p2-overlay-confirm-delete')
+      await launcher.focus()
+      await page.keyboard.press('Enter')
+      await page.getByTestId('p2-delete-dialog').waitFor()
+      await page.keyboard.press('Escape')
+      await page.getByTestId('p2-delete-dialog').waitFor({ state: 'hidden' })
+      await page.waitForTimeout(120)
+      const entry = await shot(
+        page,
+        meta(
+          `review-overlay-delete-escape__${lang}__${theme}__default__390x844__focus`,
+          'p2-review-overlay-delete-escape',
+          route,
+          theme,
+          'default',
+          '390x844',
+          'escape-focus',
+          lang,
+          ['overlay launcher receives focus after Escape'],
+        ),
+      )
+      entry.focus = await focusInfo(page)
+      entry.expectation = 'p2-overlay-confirm-delete'
+      await context.close()
+    }
+  }
+
+  // #114: clipboard results drive the toast.
+  {
+    const { context, page } = await open('trading-dark', 'default', 1280, 800, 'en')
+    await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+    await page.goto(base + '/en/design-system/#overlays')
+    await settle(page)
+    const row = page.getByTestId('p2-workspace-row-4812')
+    await row.scrollIntoViewIfNeeded()
+    await row.click({ button: 'right' })
+    await page.getByRole('menuitem', { name: 'Copy ID' }).click()
+    await page.locator('.x-toast-title').filter({ hasText: 'ID copied' }).waitFor()
+    const entry = await shot(
+      page,
+      meta(
+        'review-copy-success__en__trading-dark__default__1280x800__toast',
+        'p2-review-copy-success',
+        '/en/design-system/',
+        'trading-dark',
+        'default',
+        '1280x800',
+        'success-toast',
+        'en',
+        ['clipboard write succeeded'],
+      ),
+    )
+    entry.clipboard = await page.evaluate(() => navigator.clipboard.readText())
+    await context.close()
+  }
+  {
+    const { context, page } = await open('trading-light', 'default', 1280, 800, 'en', {
+      initScript: () => {
+        Object.defineProperty(navigator, 'clipboard', {
+          configurable: true,
+          value: {
+            writeText: () => Promise.reject(new DOMException('Write denied', 'NotAllowedError')),
+            readText: () => Promise.resolve('clipboard sentinel'),
+          },
+        })
+      },
+    })
+    await page.goto(base + '/en/design-system/#overlays')
+    await settle(page)
+    const row = page.getByTestId('p2-workspace-row-4812')
+    await row.scrollIntoViewIfNeeded()
+    await row.click({ button: 'right' })
+    await page.getByRole('menuitem', { name: 'Copy ID' }).click()
+    await page.locator('.x-toast-title').filter({ hasText: 'Copy failed' }).waitFor()
+    const entry = await shot(
+      page,
+      meta(
+        'review-copy-denied__en__trading-light__default__1280x800__toast',
+        'p2-review-copy-denied',
+        '/en/design-system/',
+        'trading-light',
+        'default',
+        '1280x800',
+        'failure-toast',
+        'en',
+        ['clipboard write denied'],
+      ),
+    )
+    entry.clipboard = await page.evaluate(() => navigator.clipboard.readText())
+    await context.close()
+  }
+
+  // #119: a long localized close label keeps the title and description.
+  for (const lang of ['zh', 'en']) {
+    for (const [slug, id, triggerName, closeTestId] of [
+      ['dialog', 'header-close', lang === 'zh' ? '打开对话框' : 'Open dialog', 'dialog-header-close'],
+      ['drawer', 'header-close', lang === 'zh' ? '打开抽屉' : 'Open drawer', 'drawer-header-close'],
+    ]) {
+      const { context, page } = await open('trading-light', 'comfortable', 320, 844, lang)
+      const route = lang === 'zh' ? `/components/${slug}/` : `/en/components/${slug}/`
+      await page.goto(base + route)
+      await settle(page)
+      const frame = example(page, slug, id)
+      await frame.getByRole('button', { name: triggerName }).click()
+      const dialog = page.getByRole('dialog')
+      await dialog.waitFor()
+      await page.waitForTimeout(220)
+      const close = page.getByTestId(closeTestId)
+      const title = dialog.locator(slug === 'dialog' ? '.x-dialog-title' : '.x-drawer-title')
+      const description = dialog.locator(
+        slug === 'dialog' ? '.x-dialog-description' : '.x-drawer-description',
+      )
+      await title.evaluate((element) => {
+        element.textContent = 'Visible title'
+      })
+      if ((await description.count()) > 0) {
+        await description.evaluate((element) => {
+          element.textContent = 'Supporting text'
+        })
+      }
+      await close.evaluate((element, label) => {
+        element.textContent = label
+      }, lang === 'zh' ? '取消关闭并返回尚未完成的所有对账记录和过滤条件' : 'Cancel and return to every unfinished reconciliation and filter')
+      await page.waitForTimeout(80)
+      const measured = await dialog.evaluate((element) => {
+        const read = (target) => {
+          const range = document.createRange()
+          range.selectNodeContents(target)
+          const rect = range.getBoundingClientRect()
+          return {
+            clientWidth: target.clientWidth,
+            scrollWidth: target.scrollWidth,
+            right: rect.right,
+          }
+        }
+        const closeElement = element.querySelector('.x-dialog-close, .x-drawer-close')
+        const closeRect = closeElement.getBoundingClientRect()
+        return {
+          close: { clientWidth: closeElement.clientWidth, scrollWidth: closeElement.scrollWidth },
+          closeLeft: closeRect.left,
+          title: read(element.querySelector('.x-dialog-title, .x-drawer-title')),
+          description: (() => {
+            const target = element.querySelector('.x-dialog-description, .x-drawer-description')
+            return target === null ? null : read(target)
+          })(),
+        }
+      })
+      const entry = await shot(
+        page,
+        meta(
+          `review-long-close-${slug}__${lang}__trading-light__comfortable__320x844__open`,
+          `p2-review-long-close-${slug}`,
+          route,
+          'trading-light',
+          'comfortable',
+          '320x844',
+          'open',
+          lang,
+          [
+            `title clientWidth ${measured.title.clientWidth}px`,
+            `title right ${measured.title.right.toFixed(1)}px <= close left ${measured.closeLeft.toFixed(1)}px`,
+          ],
+        ),
+        false,
+        dialog,
+      )
+      entry.titleClientWidth = measured.title.clientWidth
+      entry.titleRight = measured.title.right
+      entry.closeLeft = measured.closeLeft
+      entry.description = measured.description
+      await page.keyboard.press('Escape')
+      await context.close()
+    }
+  }
+
+  // #113: localized Tooltip edge.
+  for (const lang of ['zh', 'en']) {
+    const { context, page } = await open('trading-dark', 'default', 390, 844, lang)
+    await page.goto(base + (lang === 'zh' ? '/components/tooltip/' : '/en/components/tooltip/'))
+    await settle(page)
+    const frame = example(page, 'tooltip', 'edge')
+    await frame.getByRole('button', { name: lang === 'zh' ? '左边缘' : 'Leading edge' }).hover()
+    const tooltip = page.getByRole('tooltip')
+    await tooltip.waitFor()
+    await page.waitForTimeout(150)
+    const entry = await shot(
+      page,
+      meta(
+        `review-tooltip-edge__${lang}__trading-dark__default__390x844__open`,
+        'p2-review-tooltip-edge',
+        lang === 'zh' ? '/components/tooltip/' : '/en/components/tooltip/',
+        'trading-dark',
+        'default',
+        '390x844',
+        'open',
+        lang,
+        ['edge tooltip open with localized trigger and body'],
+      ),
+    )
+    entry.tooltipText = await tooltip.innerText()
+    await context.close()
+  }
+
+  // #116: indeterminate Progress has no stale percentage label.
+  {
+    const { context, page } = await open('trading-dark', 'default', 1440, 900, 'zh')
+    await page.goto(base + '/design-system/#overlays')
+    await settle(page)
+    await page.getByTestId('p2-overlays-showcase').scrollIntoViewIfNeeded()
+    await page.getByRole('button', { name: '不确定', exact: true }).first().click()
+    const progress = page.getByTestId('p2-progress-live')
+    await progress.waitFor()
+    const entry = await shot(
+      page,
+      meta(
+        'review-progress-indeterminate__zh__trading-dark__default__1440x900__state',
+        'p2-review-progress-indeterminate',
+        '/design-system/',
+        'trading-dark',
+        'default',
+        '1440x900',
+        'indeterminate',
+        'zh',
+        ['indeterminate progress uses a percentage-free label'],
+      ),
+      false,
+      page.locator('#p2-feedback'),
+    )
+    entry.progressAriaLabel = await progress.getAttribute('aria-label')
+    entry.progressState = await progress.getAttribute('data-state')
+    await context.close()
+  }
+
+  // #116: Dialog-nested Tooltip.
+  {
+    const { context, page } = await open('trading-dark', 'default', 1440, 900, 'zh')
+    await page.goto(base + '/components/dialog/')
+    await settle(page)
+    const frame = example(page, 'dialog', 'form')
+    await frame.getByRole('button', { name: '编辑策略' }).click()
+    const dialog = page.getByRole('dialog')
+    await dialog.waitFor()
+    const help = dialog.getByRole('button', { name: '帮助' })
+    await help.focus()
+    await help.hover()
+    const tooltip = page.getByRole('tooltip')
+    await tooltip.waitFor()
+    const entry = await shot(
+      page,
+      meta(
+        'review-dialog-tooltip__zh__trading-dark__default__1440x900__open',
+        'p2-review-dialog-tooltip',
+        '/components/dialog/',
+        'trading-dark',
+        'default',
+        '1440x900',
+        'open',
+        'zh',
+        ['Dialog-nested Help tooltip open'],
+      ),
+      false,
+      dialog,
+    )
+    entry.tooltipText = await tooltip.innerText()
+    await context.close()
+  }
+}
+
 const run = mode === 'pairs' ? 'pairs' : mode
-if (run === 'before' || run === 'all') {
+if (run === 'review') {
+  await captureReviewFollowUps()
+} else if (run === 'before' || run === 'all') {
   await captureExampleCrops()
   await captureOpenStates()
   await captureNarrowOverlays()
@@ -959,6 +1252,7 @@ if (run === 'after' || run === 'all') {
   await captureNarrowSubmenuAndToast()
   await captureWorkbenchSections()
   await captureP2Showcase()
+  await captureReviewFollowUps()
 }
 
 const manifest = {

@@ -157,6 +157,7 @@ const copy = {
     quantityError: '数量必须大于 0。',
     progressInput: '自定义进度值',
     progressIndeterminate: '不确定',
+    progressIndeterminateLabel: '不确定进度',
     progressDeterminate: '确定',
     progressComplete: '完成',
     notes: '备注',
@@ -261,6 +262,8 @@ const copy = {
     createdToast: '已新建记录',
     resetToast: '工作台已重置',
     copiedToast: '已复制 ID',
+    copyFailedToast: '复制失败',
+    copyFailedBody: '无法写入剪贴板，请检查浏览器权限。',
     resetDone: '工作台已重置',
     cancelToast: '已取消',
     recordsVisible: (count: number, total: number) => `显示 ${count} / ${total} 条`,
@@ -346,6 +349,7 @@ const copy = {
     quantityError: 'Quantity must be greater than 0.',
     progressInput: 'Custom progress value',
     progressIndeterminate: 'Indeterminate',
+    progressIndeterminateLabel: 'Indeterminate progress',
     progressDeterminate: 'Determinate',
     progressComplete: 'Complete',
     notes: 'Notes',
@@ -450,6 +454,8 @@ const copy = {
     createdToast: 'Record created',
     resetToast: 'Workspace reset',
     copiedToast: 'ID copied',
+    copyFailedToast: 'Copy failed',
+    copyFailedBody: 'The clipboard could not be written. Check browser permission.',
     resetDone: 'Workspace reset',
     cancelToast: 'Cancelled',
     recordsVisible: (count: number, total: number) => `${count} of ${total} records`,
@@ -636,6 +642,7 @@ function P2ShowcaseBody({ lang }: { lang: Lang }) {
   const [workspaceResetToken, setWorkspaceResetToken] = useState(0)
   const previousEditing = useRef<string | null>(null)
   const previousDeleting = useRef<string | null>(null)
+  const deleteReturnFocus = useRef<HTMLElement | null>(null)
   const renamedRow = rows.find((row) => row.id === editingId) ?? null
   const deletingRow = rows.find((row) => row.id === deletingId) ?? null
 
@@ -653,6 +660,22 @@ function P2ShowcaseBody({ lang }: { lang: Lang }) {
   }, [rows, statusFilter, normalized, sortBy, t])
 
   const selectedRow = rows.find((row) => row.id === selectedId) ?? null
+
+  const copyId = async (id: string) => {
+    setLastAction(`${t.copy}: ${id}`)
+    try {
+      if (navigator.clipboard?.writeText === undefined) throw new Error('clipboard unavailable')
+      await navigator.clipboard.writeText(id)
+      toast.show({ title: t.copiedToast, description: id, tone: 'info', duration: 2400 })
+    } catch {
+      toast.show({
+        title: t.copyFailedToast,
+        description: t.copyFailedBody,
+        tone: 'danger',
+        duration: 3200,
+      })
+    }
+  }
 
   const restoreWorkspaceFocus = (id: string | null) => {
     window.requestAnimationFrame(() => {
@@ -685,7 +708,13 @@ function P2ShowcaseBody({ lang }: { lang: Lang }) {
 
   useEffect(() => {
     if (previousDeleting.current !== null && deletingId === null) {
-      restoreWorkspaceFocus(previousDeleting.current)
+      const trigger = deleteReturnFocus.current
+      deleteReturnFocus.current = null
+      if (trigger !== null && trigger.isConnected) {
+        window.requestAnimationFrame(() => trigger.focus())
+      } else {
+        restoreWorkspaceFocus(previousDeleting.current)
+      }
     }
     previousDeleting.current = deletingId
   }, [deletingId])
@@ -696,7 +725,8 @@ function P2ShowcaseBody({ lang }: { lang: Lang }) {
     setDraftName(row.name)
   }
 
-  const openDelete = (row: WorkRow) => {
+  const openDelete = (row: WorkRow, trigger: HTMLElement | null = null) => {
+    deleteReturnFocus.current = trigger
     setSelectedId(row.id)
     setDeletingId(row.id)
   }
@@ -842,13 +872,7 @@ function P2ShowcaseBody({ lang }: { lang: Lang }) {
                     <DropdownMenu.Item
                       typeaheadText={t.copy}
                       onActivate={() => {
-                        setLastAction(`${t.copy}: ${selectedRow?.id ?? t.none}`)
-                        toast.show({
-                          title: t.copiedToast,
-                          description: selectedRow?.id ?? t.none,
-                          tone: 'info',
-                          duration: 2400,
-                        })
+                        if (selectedRow !== null) void copyId(selectedRow.id)
                       }}
                     >
                       {t.copy}
@@ -962,13 +986,7 @@ function P2ShowcaseBody({ lang }: { lang: Lang }) {
                         <ContextMenu.Item
                           typeaheadText={t.copy}
                           onActivate={() => {
-                            setLastAction(`${t.copy}: #${row.id}`)
-                            toast.show({
-                              title: t.copiedToast,
-                              description: row.id,
-                              tone: 'info',
-                              duration: 2400,
-                            })
+                            void copyId(row.id)
                           }}
                         >
                           {t.copy}
@@ -1230,9 +1248,10 @@ function P2ShowcaseBody({ lang }: { lang: Lang }) {
 
               <Button
                 variant="danger"
-                onClick={() => {
-                  if (selectedRow !== null) openDelete(selectedRow)
-                  else if (rows[0] !== undefined) openDelete(rows[0])
+                data-testid="p2-overlay-confirm-delete"
+                onClick={(event) => {
+                  const row = selectedRow ?? rows[0]
+                  if (row !== undefined) openDelete(row, event.currentTarget)
                 }}
               >
                 {t.confirmDelete}
@@ -1515,7 +1534,11 @@ function P2ShowcaseBody({ lang }: { lang: Lang }) {
                         : progressValue
                   }
                   max={100}
-                  label={t.valueLabel(progressMode === 'complete' ? 100 : progressValue)}
+                  label={
+                    progressMode === 'indeterminate'
+                      ? t.progressIndeterminateLabel
+                      : t.valueLabel(progressMode === 'complete' ? 100 : progressValue)
+                  }
                   data-testid="p2-progress-live"
                 />
                 <Button
@@ -1640,6 +1663,7 @@ function P2ShowcaseBody({ lang }: { lang: Lang }) {
             onSelect={setSelectedId}
             onRename={openRename}
             onDelete={openDelete}
+            onCopy={copyId}
             onReset={resetWorkspace}
             onFilter={setFilter}
             filter={filter}
@@ -1832,6 +1856,7 @@ function WorkspaceArea({
   onSelect,
   onRename,
   onDelete,
+  onCopy,
   onReset,
   onFilter,
   filter,
@@ -1845,6 +1870,7 @@ function WorkspaceArea({
   onSelect: (id: string) => void
   onRename: (row: WorkRow) => void
   onDelete: (row: WorkRow) => void
+  onCopy: (id: string) => void
   onReset: () => void
   onFilter: (value: string) => void
   filter: string
@@ -1994,13 +2020,7 @@ function WorkspaceArea({
                   <ContextMenu.Item
                     typeaheadText={t.copy}
                     onActivate={() => {
-                      void navigator.clipboard?.writeText(row.id).catch(() => undefined)
-                      toast.show({
-                        title: t.copiedToast,
-                        description: row.id,
-                        tone: 'info',
-                        duration: 2400,
-                      })
+                      onCopy(row.id)
                     }}
                   >
                     {t.copy}

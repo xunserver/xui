@@ -623,6 +623,30 @@ test.describe('P2 review follow-ups', () => {
     }
   })
 
+  test('showcase overlay delete returns focus to its own launcher, not the workbench', async ({
+    page,
+  }) => {
+    for (const [route, theme] of [
+      ['/design-system/#overlays', 'trading-dark'],
+      ['/en/design-system/#overlays', 'trading-light'],
+    ] as const) {
+      await page.setViewportSize({ width: 390, height: 844 })
+      await page.goto(route)
+      await setPrefs(page, theme, 'default')
+      await page.reload()
+      await page.getByTestId('p2-overlays-showcase').scrollIntoViewIfNeeded()
+      const launcher = page.getByTestId('p2-overlay-confirm-delete')
+      await launcher.focus()
+      await page.keyboard.press('Enter')
+      const dialog = page.getByTestId('p2-delete-dialog')
+      await dialog.waitFor()
+      expect(await activeInside(page, '[role="alertdialog"]')).toBe(true)
+      await page.keyboard.press('Escape')
+      await expect(dialog).toBeHidden()
+      await expect(launcher).toBeFocused()
+    }
+  })
+
   test('workspace Save, Cancel, and delete restore focus to a live row or control', async ({
     page,
   }) => {
@@ -712,6 +736,7 @@ test.describe('P2 review follow-ups', () => {
   test('right-click rename, copy, cancel, delete, and reset complete the workspace flow', async ({
     page,
   }) => {
+    await page.context().grantPermissions(['clipboard-read', 'clipboard-write'])
     await page.goto('/en/design-system/#overlays')
     await setPrefs(page, 'trading-dark', 'compact')
     await page.reload()
@@ -724,10 +749,12 @@ test.describe('P2 review follow-ups', () => {
     await page.getByTestId('p2-rename-input').fill('AAPL · Context renamed')
     await page.getByTestId('p2-rename-save').click()
     await expect(row).toContainText('AAPL · Context renamed')
+    await expect(page.locator('.x-toast-title').filter({ hasText: 'Saved' })).toHaveCount(1)
 
     await row.click({ button: 'right' })
     await page.getByRole('menuitem', { name: 'Copy ID' }).click()
     await expect(page.locator('.x-toast-title').filter({ hasText: 'ID copied' })).toHaveCount(1)
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('4812')
 
     await row.click({ button: 'right' })
     await page.getByRole('menuitem', { name: 'Delete record' }).click()
@@ -749,6 +776,34 @@ test.describe('P2 review follow-ups', () => {
     await expect(page.getByTestId('p2-workspace-empty')).toBeVisible()
     await page.getByTestId('p2-workspace-reset').click()
     await expect(page.locator('[data-testid^="p2-workspace-row-"]')).toHaveCount(5)
+  })
+
+  test('right-click Copy ID reports a denied clipboard write instead of success', async ({
+    page,
+  }) => {
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, 'clipboard', {
+        configurable: true,
+        value: {
+          writeText: () => Promise.reject(new DOMException('Write denied', 'NotAllowedError')),
+          readText: () => Promise.resolve('clipboard sentinel'),
+        },
+      })
+    })
+    await page.goto('/en/design-system/#overlays')
+    await setPrefs(page, 'trading-light', 'default')
+    await page.reload()
+    const row = page.getByTestId('p2-workspace-row-4812')
+    await row.scrollIntoViewIfNeeded()
+
+    await row.click({ button: 'right' })
+    await page.getByRole('menuitem', { name: 'Copy ID' }).click()
+    await expect(page.locator('.x-toast-title').filter({ hasText: 'Copy failed' })).toHaveCount(1)
+    await expect(page.locator('.x-toast-title').filter({ hasText: 'ID copied' })).toHaveCount(0)
+    await expect(
+      page.locator('.x-toast-description').filter({ hasText: 'clipboard could not be written' }),
+    ).toHaveCount(1)
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('clipboard sentinel')
   })
 
   test('nested density uses the nearest scope for direct and portalled surfaces', async ({
@@ -824,13 +879,38 @@ test.describe('P2 review follow-ups', () => {
             }))
             expect(metrics.scrollWidth).toBeLessThanOrEqual(metrics.clientWidth + 1)
             expect(metrics.scrollHeight).toBeLessThanOrEqual(metrics.clientHeight + 1)
-            const titleBox = await dialog
-              .locator(slug === 'dialog' ? '.x-dialog-title' : '.x-drawer-title')
-              .boundingBox()
+            const title = dialog.locator(
+              slug === 'dialog' ? '.x-dialog-title' : '.x-drawer-title',
+            )
+            const titleBox = await title.boundingBox()
             const closeBox = await close.boundingBox()
             expect(titleBox).not.toBeNull()
             expect(closeBox).not.toBeNull()
             expect(closeBox!.x).toBeGreaterThanOrEqual(titleBox!.x + titleBox!.width - 1)
+            expect(titleBox!.width).toBeGreaterThan(0)
+            for (const textElement of [
+              title,
+              ...(slug === 'dialog'
+                ? [dialog.locator('.x-dialog-description')]
+                : []),
+            ]) {
+              const textMetrics = await textElement.evaluate((element) => {
+                const range = document.createRange()
+                range.selectNodeContents(element)
+                const rect = range.getBoundingClientRect()
+                return {
+                  clientWidth: element.clientWidth,
+                  scrollWidth: element.scrollWidth,
+                  right: rect.right,
+                }
+              })
+              expect(textMetrics.clientWidth, `${slug} header text keeps a readable column`).toBeGreaterThan(0)
+              expect(textMetrics.scrollWidth).toBeLessThanOrEqual(textMetrics.clientWidth + 1)
+              expect(
+                textMetrics.right,
+                `${slug} header text stays clear of the close column`,
+              ).toBeLessThanOrEqual(closeBox!.x + 0.5)
+            }
             let focused = false
             for (let attempt = 0; attempt < 6; attempt += 1) {
               await page.keyboard.press('Tab')
@@ -851,6 +931,69 @@ test.describe('P2 review follow-ups', () => {
           }
         }
       }
+    }
+  })
+
+  test('a long header close label leaves the title and description readable', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 844 })
+    for (const [slug, id, triggerName, closeTestId] of [
+      ['dialog', 'header-close', '打开对话框', 'dialog-header-close'],
+      ['drawer', 'header-close', '打开抽屉', 'drawer-header-close'],
+    ] as const) {
+      await page.goto(`/components/${slug}/`)
+      await setPrefs(page, 'trading-light', 'comfortable')
+      await page.reload()
+      const frame = await example(page, slug, id)
+      await frame.getByRole('button', { name: triggerName }).click()
+      const dialog = page.getByRole('dialog')
+      await dialog.waitFor()
+      await page.waitForTimeout(220)
+      const close = page.getByTestId(closeTestId)
+      const title = dialog.locator(slug === 'dialog' ? '.x-dialog-title' : '.x-drawer-title')
+      const description = dialog.locator(
+        slug === 'dialog' ? '.x-dialog-description' : '.x-drawer-description',
+      )
+      await title.evaluate((element) => {
+        element.textContent = 'Visible title'
+      })
+      if ((await description.count()) > 0) {
+        await description.evaluate((element) => {
+          element.textContent = 'Supporting text'
+        })
+      }
+      await close.evaluate((element) => {
+        element.textContent = '取消关闭并返回尚未完成的所有对账记录和过滤条件'
+      })
+      await page.waitForTimeout(80)
+
+      const closeMetrics = await close.evaluate((element) => ({
+        clientWidth: element.clientWidth,
+        scrollWidth: element.scrollWidth,
+      }))
+      expect(closeMetrics.scrollWidth).toBeLessThanOrEqual(closeMetrics.clientWidth + 1)
+      const closeBox = await close.boundingBox()
+      expect(closeBox).not.toBeNull()
+      for (const textElement of [
+        title,
+        ...((await description.count()) > 0 ? [description] : []),
+      ]) {
+        const metrics = await textElement.evaluate((element) => {
+          const range = document.createRange()
+          range.selectNodeContents(element)
+          const rect = range.getBoundingClientRect()
+          return {
+            clientWidth: element.clientWidth,
+            scrollWidth: element.scrollWidth,
+            right: rect.right,
+          }
+        })
+        expect(metrics.clientWidth).toBeGreaterThan(0)
+        expect(metrics.scrollWidth).toBeLessThanOrEqual(metrics.clientWidth + 1)
+        expect(metrics.right).toBeLessThanOrEqual(closeBox!.x + 0.5)
+      }
+      await page.keyboard.press('Escape')
+      await expect(dialog).toBeHidden()
+      await expect(frame.getByRole('button', { name: triggerName })).toBeFocused()
     }
   })
 
@@ -953,6 +1096,7 @@ test.describe('P2 review follow-ups', () => {
       ['spinner', 'scenes', '正在加载记录…', 'Loading records…'],
       ['toast', 'queue', '连续添加三条', 'Add three'],
       ['toast', 'container', '无空格长标识符', 'Unbroken ID'],
+      ['tooltip', 'edge', '左边缘', 'Leading edge'],
       ['dialog', 'header-close', '打开对话框', 'Open dialog'],
       ['drawer', 'header-close', '打开抽屉', 'Open drawer'],
     ] as const
@@ -980,6 +1124,39 @@ test.describe('P2 review follow-ups', () => {
       'aria-label',
       'Loading records',
     )
+  })
+
+  test('Tooltip edge opens localized copy behind both trigger names', async ({ page }) => {
+    for (const [route, leading, trailing, body] of [
+      [
+        '/components/tooltip/',
+        '左边缘',
+        '右边缘',
+        '将指针悬停在边缘触发器上时，长提示会向视口中心方向调整，并保持完整可读。',
+      ],
+      [
+        '/en/components/tooltip/',
+        'Leading edge',
+        'Trailing edge',
+        'A long tooltip with enough words to shift toward the viewport center at the leading edge.',
+      ],
+    ] as const) {
+      await page.goto(route)
+      await page.waitForLoadState('load')
+      const frame = await example(page, 'tooltip', 'edge')
+      for (const name of [leading, trailing]) {
+        const trigger = frame.getByRole('button', { name })
+        await expect(trigger).toBeVisible()
+        await trigger.focus()
+        await trigger.hover()
+        const tooltip = page.getByRole('tooltip')
+        await expect(tooltip).toBeVisible()
+        await expect(tooltip).toContainText(body)
+        await page.keyboard.press('Escape')
+        await expect(tooltip).toBeHidden()
+        await expect(trigger).toBeFocused()
+      }
+    }
   })
 
   test('EmptyState search clears the filter, restores records, and can search again', async ({
@@ -1043,11 +1220,42 @@ test.describe('P2 review follow-ups', () => {
     const progress = page.getByTestId('p2-progress-live')
     await page.getByRole('button', { name: '不确定', exact: true }).first().click()
     await expect(progress).toHaveAttribute('data-state', 'indeterminate')
+    await expect(progress).toHaveAttribute('aria-label', '不确定进度')
     await page.getByTestId('p2-progress-input').fill('37')
     await expect(progress).toHaveAttribute('data-state', 'determinate')
     await expect(progress).toHaveAttribute('value', '37')
+    await expect(progress).toHaveAttribute('aria-label', '37%')
     await page.getByRole('button', { name: '完成', exact: true }).click()
     await expect(progress).toHaveAttribute('value', '100')
+  })
+
+  test('Dialog form Help tooltip opens across themes, densities, and narrow widths', async ({
+    page,
+  }) => {
+    for (const width of [320, 390]) {
+      for (const theme of ['trading-dark', 'trading-light'] as const) {
+        for (const density of ['compact', 'default', 'comfortable'] as const) {
+          await page.setViewportSize({ width, height: 844 })
+          await page.goto('/components/dialog/')
+          await setPrefs(page, theme, density)
+          await page.reload()
+          const frame = await example(page, 'dialog', 'form')
+          await frame.getByRole('button', { name: '编辑策略' }).click()
+          const dialog = page.getByRole('dialog')
+          await dialog.waitFor()
+          const help = dialog.getByRole('button', { name: '帮助' })
+          await help.focus()
+          await help.hover()
+          const tooltip = page.getByRole('tooltip')
+          await expect(tooltip).toBeVisible()
+          await expect(tooltip).toContainText('嵌套 Tooltip 保持在模态层内。')
+          await page.keyboard.press('Escape')
+          await expect(tooltip).toBeHidden()
+          await page.keyboard.press('Escape')
+          await expect(dialog).toBeHidden()
+        }
+      }
+    }
   })
 
   test('corner Popover copy matches an arrowless panel in both languages', async ({ page }) => {

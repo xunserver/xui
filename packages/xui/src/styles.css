@@ -1746,7 +1746,7 @@
 
   .x-dialog-header:has(> .x-dialog-close) {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(min-content, 1fr) fit-content(45%);
     column-gap: var(--x-space-2);
     align-items: start;
   }
@@ -2324,7 +2324,7 @@
 
   .x-drawer-header:has(> .x-drawer-close) {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(min-content, 1fr) fit-content(45%);
     column-gap: var(--x-space-2);
     align-items: start;
   }
