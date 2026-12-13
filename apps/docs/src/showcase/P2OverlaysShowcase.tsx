@@ -99,6 +99,10 @@ const copy = {
     menuAnatomy: '菜单状态样板',
     menuAnatomyLede: '选中标记、键盘焦点与禁用状态彼此独立。',
     openMenu: '打开菜单样板',
+    openLongMenu: '打开长菜单',
+    openLongMenuTop: '从上方打开长菜单',
+    longMenuTitle: '长菜单',
+    longMenuOption: (index: number) => `操作 ${index}`,
     actions: '操作',
     openDetails: '打开详情',
     copy: '复制 ID',
@@ -291,6 +295,10 @@ const copy = {
     menuAnatomy: 'Menu state sample',
     menuAnatomyLede: 'Selection marks, keyboard focus, and disabled state stay independent.',
     openMenu: 'Open menu sample',
+    openLongMenu: 'Open long menu',
+    openLongMenuTop: 'Open long menu from above',
+    longMenuTitle: 'Long menu',
+    longMenuOption: (index: number) => `Option ${index}`,
     actions: 'Actions',
     openDetails: 'Open details',
     copy: 'Copy ID',
@@ -467,6 +475,29 @@ type Copy = (typeof copy)[Lang]
 
 const toneOrder = ['neutral', 'info', 'success', 'warning', 'danger'] as const
 const statusOrder = ['open', 'filled', 'cancelled'] as const
+
+const LONG_MENU_UNBROKEN_ID = 'REC-' + '0123456789ABCDEF'.repeat(4) + '0123456789AB'
+
+type LongMenuCopy = Pick<Copy, 'longMenuTitle' | 'longMenuOption'>
+
+function LongMenuItems({ t }: { t: LongMenuCopy }) {
+  return (
+    <>
+      <DropdownMenu.Label>{t.longMenuTitle}</DropdownMenu.Label>
+      {Array.from({ length: 29 }, (_, index) => {
+        const label = t.longMenuOption(index + 1)
+        return (
+          <DropdownMenu.Item key={label} typeaheadText={label}>
+            {label}
+          </DropdownMenu.Item>
+        )
+      })}
+      <DropdownMenu.Item typeaheadText={LONG_MENU_UNBROKEN_ID}>
+        {LONG_MENU_UNBROKEN_ID}
+      </DropdownMenu.Item>
+    </>
+  )
+}
 
 function IconSearch() {
   return (
@@ -1110,6 +1141,40 @@ function P2ShowcaseBody({ lang }: { lang: Lang }) {
                   </DropdownMenu.Item>
                 </DropdownMenu.Content>
               </DropdownMenu.Root>
+              <div className="p2-inline-actions" data-testid="p2-long-menu-probes">
+                <DropdownMenu.Root>
+                  <DropdownMenu.Trigger
+                    render={
+                      <Button variant="outline" size="sm" data-testid="p2-menu-long-trigger">
+                        {t.openLongMenu}
+                      </Button>
+                    }
+                  />
+                  <DropdownMenu.Content data-testid="p2-menu-long" style={{ minWidth: 232 }}>
+                    <LongMenuItems t={t} />
+                  </DropdownMenu.Content>
+                </DropdownMenu.Root>
+                <DropdownMenu.Root>
+                  <DropdownMenu.Trigger
+                    render={
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        data-testid="p2-menu-long-top-trigger"
+                      >
+                        {t.openLongMenuTop}
+                      </Button>
+                    }
+                  />
+                  <DropdownMenu.Content
+                    data-testid="p2-menu-long-top"
+                    side="top"
+                    style={{ minWidth: 232 }}
+                  >
+                    <LongMenuItems t={t} />
+                  </DropdownMenu.Content>
+                </DropdownMenu.Root>
+              </div>
             </div>
           </div>
           <div className="p2-density-probes" data-testid="p2-density-probes">

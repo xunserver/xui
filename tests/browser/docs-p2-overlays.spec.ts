@@ -88,6 +88,21 @@ async function expectInsideViewport(page: Page, locator: Locator, padding = 0) {
   expect(box!.y + box!.height, 'bottom edge').toBeLessThanOrEqual(viewport!.height - padding + 1)
 }
 
+async function expectItemInsidePanel(panel: Locator, item: Locator) {
+  const panelBox = await panel.boundingBox()
+  const itemBox = await item.boundingBox()
+  expect(panelBox, 'menu has a box').not.toBeNull()
+  expect(itemBox, 'menu item has a box').not.toBeNull()
+  expect(itemBox!.y, 'item top stays inside the menu').toBeGreaterThanOrEqual(panelBox!.y - 0.5)
+  expect(itemBox!.y + itemBox!.height, 'item bottom stays inside the menu').toBeLessThanOrEqual(
+    panelBox!.y + panelBox!.height + 0.5,
+  )
+  expect(itemBox!.x, 'item left stays inside the menu').toBeGreaterThanOrEqual(panelBox!.x - 0.5)
+  expect(itemBox!.x + itemBox!.width, 'item right stays inside the menu').toBeLessThanOrEqual(
+    panelBox!.x + panelBox!.width + 0.5,
+  )
+}
+
 test.describe('P2 menu grammar', () => {
   test('menu rows follow density and keep one text axis across item kinds', async ({ page }) => {
     await page.goto('/en/components/dropdown-menu/')
@@ -288,19 +303,21 @@ test.describe('P2 tooltip and modal layers', () => {
     page,
   }) => {
     await page.setViewportSize({ width: 390, height: 844 })
-    await page.goto('/en/components/drawer/')
-    await setPrefs(page, 'trading-dark', 'default')
-    await page.reload()
-    const frame = await example(page, 'drawer', 'sides')
-    for (const side of ['top', 'right', 'bottom', 'left']) {
-      await frame.getByRole('button', { name: `Open ${side}` }).click()
-      const drawer = page.getByRole('dialog', { name: `${side} drawer` })
-      await drawer.waitFor()
-      await page.waitForTimeout(260)
-      await expectInsideViewport(page, drawer, 0)
-      await expect(drawer.getByRole('button', { name: 'Close' })).toBeVisible()
-      await drawer.getByRole('button', { name: 'Close' }).click()
-      await expect(drawer).toBeHidden()
+    for (const theme of ['trading-dark', 'trading-light'] as const) {
+      await page.goto('/en/components/drawer/')
+      await setPrefs(page, theme, 'default')
+      await page.reload()
+      const frame = await example(page, 'drawer', 'sides')
+      for (const side of ['top', 'right', 'bottom', 'left']) {
+        await frame.getByRole('button', { name: `Open ${side}` }).click()
+        const drawer = page.getByRole('dialog', { name: `${side} drawer` })
+        await drawer.waitFor()
+        await page.waitForTimeout(260)
+        await expectInsideViewport(page, drawer, 0)
+        await expect(drawer.getByRole('button', { name: 'Close' })).toBeVisible()
+        await drawer.getByRole('button', { name: 'Close' }).click()
+        await expect(drawer).toBeHidden()
+      }
     }
   })
 })
@@ -1181,52 +1198,54 @@ test.describe('P2 review follow-ups', () => {
   test('Dialog nests Combobox, Drawer opens DatePicker and errors, Progress switches modes', async ({
     page,
   }) => {
-    await page.goto('/design-system/#overlays')
-    await setPrefs(page, 'trading-dark', 'default')
-    await page.reload()
-    await page.getByTestId('p2-overlays-showcase').scrollIntoViewIfNeeded()
+    for (const theme of ['trading-dark', 'trading-light'] as const) {
+      await page.goto('/design-system/#overlays')
+      await setPrefs(page, theme, 'default')
+      await page.reload()
+      await page.getByTestId('p2-overlays-showcase').scrollIntoViewIfNeeded()
 
-    await page.getByTestId('p2-dialog-trigger').click()
-    const dialog = page.getByTestId('p2-dialog')
-    await dialog.waitFor()
-    await dialog.getByTestId('p2-dialog-combobox').click()
-    await expect(page.getByRole('listbox')).toBeVisible()
-    await page.keyboard.press('Escape')
-    await expect(page.getByRole('listbox')).toHaveCount(0)
-    await expect(dialog).toBeVisible()
-    await dialog.locator('.x-select-trigger').click()
-    await expect(page.getByRole('listbox')).toBeVisible()
-    await page.keyboard.press('Escape')
-    await dialog.getByRole('button', { name: '嵌套 Popover' }).click()
-    await expect(page.getByRole('dialog', { name: '嵌套 Popover' })).toBeVisible()
-    await page.keyboard.press('Escape')
-    await expect(dialog).toBeVisible()
-    await page.keyboard.press('Escape')
-    await expect(dialog).toBeHidden()
+      await page.getByTestId('p2-dialog-trigger').click()
+      const dialog = page.getByTestId('p2-dialog')
+      await dialog.waitFor()
+      await dialog.getByTestId('p2-dialog-combobox').click()
+      await expect(page.getByRole('listbox')).toBeVisible()
+      await page.keyboard.press('Escape')
+      await expect(page.getByRole('listbox')).toHaveCount(0)
+      await expect(dialog).toBeVisible()
+      await dialog.locator('.x-select-trigger').click()
+      await expect(page.getByRole('listbox')).toBeVisible()
+      await page.keyboard.press('Escape')
+      await dialog.getByRole('button', { name: '嵌套 Popover' }).click()
+      await expect(page.getByRole('dialog', { name: '嵌套 Popover' })).toBeVisible()
+      await page.keyboard.press('Escape')
+      await expect(dialog).toBeVisible()
+      await page.keyboard.press('Escape')
+      await expect(dialog).toBeHidden()
 
-    await page.getByTestId('p2-drawer-trigger').click()
-    const drawer = page.getByTestId('p2-drawer')
-    await drawer.waitFor()
-    await page.waitForTimeout(220)
-    await drawer.getByRole('button', { name: '打开日历' }).click()
-    await expect(page.getByRole('grid')).toBeVisible()
-    await page.keyboard.press('Escape')
-    await drawer.getByTestId('p2-drawer-quantity').fill('0')
-    await expect(drawer.getByTestId('p2-drawer-quantity-error')).toBeVisible()
-    await expect(drawer.getByRole('button', { name: '保存更改' })).toBeVisible()
-    await page.keyboard.press('Escape')
-    await expect(drawer).toBeHidden()
+      await page.getByTestId('p2-drawer-trigger').click()
+      const drawer = page.getByTestId('p2-drawer')
+      await drawer.waitFor()
+      await page.waitForTimeout(220)
+      await drawer.getByRole('button', { name: '打开日历' }).click()
+      await expect(page.getByRole('grid')).toBeVisible()
+      await page.keyboard.press('Escape')
+      await drawer.getByTestId('p2-drawer-quantity').fill('0')
+      await expect(drawer.getByTestId('p2-drawer-quantity-error')).toBeVisible()
+      await expect(drawer.getByRole('button', { name: '保存更改' })).toBeVisible()
+      await page.keyboard.press('Escape')
+      await expect(drawer).toBeHidden()
 
-    const progress = page.getByTestId('p2-progress-live')
-    await page.getByRole('button', { name: '不确定', exact: true }).first().click()
-    await expect(progress).toHaveAttribute('data-state', 'indeterminate')
-    await expect(progress).toHaveAttribute('aria-label', '不确定进度')
-    await page.getByTestId('p2-progress-input').fill('37')
-    await expect(progress).toHaveAttribute('data-state', 'determinate')
-    await expect(progress).toHaveAttribute('value', '37')
-    await expect(progress).toHaveAttribute('aria-label', '37%')
-    await page.getByRole('button', { name: '完成', exact: true }).click()
-    await expect(progress).toHaveAttribute('value', '100')
+      const progress = page.getByTestId('p2-progress-live')
+      await page.getByRole('button', { name: '不确定', exact: true }).first().click()
+      await expect(progress).toHaveAttribute('data-state', 'indeterminate')
+      await expect(progress).toHaveAttribute('aria-label', '不确定进度')
+      await page.getByTestId('p2-progress-input').fill('37')
+      await expect(progress).toHaveAttribute('data-state', 'determinate')
+      await expect(progress).toHaveAttribute('value', '37')
+      await expect(progress).toHaveAttribute('aria-label', '37%')
+      await page.getByRole('button', { name: '完成', exact: true }).click()
+      await expect(progress).toHaveAttribute('value', '100')
+    }
   })
 
   test('Dialog form Help tooltip opens across themes, densities, and narrow widths', async ({
@@ -1346,6 +1365,133 @@ test.describe('P2 review follow-ups', () => {
     await zoom.getByTestId('p2-toast-three').click()
     await expect(zoom.locator('.x-toast')).toHaveCount(2)
     await zoomContext.close()
+  })
+
+  test('long menus stay inside the 200% viewport and scroll to every item', async ({ browser }) => {
+    const context = await browser.newContext({
+      viewport: { width: 720, height: 450 },
+      deviceScaleFactor: 2,
+      reducedMotion: 'reduce',
+    })
+    await context.addInitScript(() => {
+      localStorage.setItem('x-docs-theme', 'trading-dark')
+      localStorage.setItem('x-docs-density', 'default')
+      localStorage.setItem('x-docs-lang', 'zh')
+    })
+    const page = await context.newPage()
+    await page.goto('/design-system/#overlays')
+    await page.waitForLoadState('load')
+    await page.getByTestId('p2-overlays-showcase').scrollIntoViewIfNeeded()
+    await page.getByTestId('p2-dialog-trigger').click()
+    const dialog = page.getByTestId('p2-dialog')
+    await dialog.waitFor()
+    await dialog.getByRole('checkbox').click()
+    await page.keyboard.press('Escape')
+    await expect(dialog).toBeHidden()
+
+    const menus = [
+      ['p2-menu-long-trigger', 'p2-menu-long'],
+      ['p2-menu-long-top-trigger', 'p2-menu-long-top'],
+      ['p2-menu-anatomy-trigger', 'p2-menu-anatomy'],
+    ] as const
+
+    for (const theme of ['trading-dark', 'trading-light'] as const) {
+      await setPrefs(page, theme, 'default')
+      await page.reload()
+      await page.getByTestId('p2-overlays-showcase').scrollIntoViewIfNeeded()
+      for (const [triggerId, panelId] of menus) {
+        await page.evaluate((id) => {
+          const trigger = document.querySelector(`[data-testid="${id}"]`)
+          if (!(trigger instanceof HTMLElement)) throw new Error(`missing ${id}`)
+          window.scrollBy(0, trigger.getBoundingClientRect().top - 211)
+        }, triggerId)
+        const trigger = page.getByTestId(triggerId)
+        await trigger.click()
+        const panel = page.getByTestId(panelId)
+        await panel.waitFor()
+        await page.waitForTimeout(120)
+
+        await expectInsideViewport(page, panel, 0)
+        const metrics = await panel.evaluate((element) => ({
+          clientHeight: element.clientHeight,
+          scrollHeight: element.scrollHeight,
+          scrollTop: element.scrollTop,
+        }))
+        expect(metrics.scrollHeight, `${panelId} scrolls internally`).toBeGreaterThan(
+          metrics.clientHeight,
+        )
+
+        const items = panel.locator('[role^="menuitem"]:not([data-disabled])')
+        const first = items.first()
+        const last = items.last()
+        const lastLabel = (await last.innerText()).trim()
+        if (triggerId.startsWith('p2-menu-long')) {
+          await expect(items).toHaveCount(30)
+          expect(lastLabel, 'DM-05 keeps an 80-character unbroken item').toHaveLength(80)
+        }
+
+        await page.keyboard.press('ArrowDown')
+        await expect(first, `${panelId} reaches the first item`).toBeFocused()
+        expect(await panel.evaluate((element) => element.scrollTop)).toBe(0)
+        await expectItemInsidePanel(panel, first)
+
+        await page.keyboard.press('ArrowUp')
+        await expect(last, `${panelId} wraps to the last item`).toBeFocused()
+        expect(
+          await panel.evaluate((element) => element.scrollTop),
+          `${panelId} scrolls to the last item`,
+        ).toBeGreaterThan(0)
+        await expectItemInsidePanel(panel, last)
+
+        await page.keyboard.press('ArrowDown')
+        await expect(first, `${panelId} wraps back to the first item`).toBeFocused()
+        expect(await panel.evaluate((element) => element.scrollTop)).toBe(0)
+
+        await page.keyboard.press('Escape')
+        await expect(panel).toBeHidden()
+        await expect(trigger, `${panelId} restores focus to its trigger`).toBeFocused()
+      }
+    }
+
+    await page.evaluate(() => {
+      const trigger = document.querySelector('[data-testid="p2-menu-long-trigger"]')
+      if (!(trigger instanceof HTMLElement)) throw new Error('missing long menu trigger')
+      window.scrollBy(0, trigger.getBoundingClientRect().top - 211)
+    })
+    await page.getByTestId('p2-menu-long-trigger').click()
+    const longPanel = page.getByTestId('p2-menu-long')
+    await longPanel.waitFor()
+    await page.waitForTimeout(120)
+    const longBox = await longPanel.boundingBox()
+    expect(longBox).not.toBeNull()
+    await page.mouse.move(longBox!.x + longBox!.width / 2, longBox!.y + longBox!.height / 2)
+    await page.mouse.wheel(0, 600)
+    await expect
+      .poll(() => longPanel.evaluate((element) => element.scrollTop), {
+        message: 'the mouse wheel scrolls the long menu',
+      })
+      .toBeGreaterThan(0)
+    await longPanel.evaluate((element) => element.scrollTo({ top: element.scrollHeight }))
+    await expectItemInsidePanel(longPanel, longPanel.locator('[role^="menuitem"]').last())
+    await page.keyboard.press('Escape')
+    await expect(longPanel).toBeHidden()
+
+    await page.getByTestId('p2-menu-anatomy-trigger').click()
+    const anatomy = page.getByTestId('p2-menu-anatomy')
+    await anatomy.waitFor()
+    const subTrigger = anatomy.getByRole('menuitem', { name: '排序方式' })
+    await subTrigger.focus()
+    await page.keyboard.press('ArrowRight')
+    const submenu = page.locator('.x-menu-sub-content')
+    await submenu.waitFor()
+    await expectInsideViewport(page, submenu, 0)
+    await page.keyboard.press('Escape')
+    await expect(submenu).toHaveCount(0)
+    await expect(anatomy).toBeVisible()
+    await page.keyboard.press('Escape')
+    await expect(anatomy).toBeHidden()
+    await expect(page.getByTestId('p2-menu-anatomy-trigger')).toBeFocused()
+    await context.close()
   })
 
 })
