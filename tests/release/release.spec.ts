@@ -680,3 +680,72 @@ test('packed Context submenu Home reveals the first item after a resize cycle', 
     }
   }
 })
+
+test('packed submenus resize between 360 and 320 while open', async ({ page }) => {
+  test.setTimeout(90_000)
+  await page.addInitScript(() => {
+    const original = window.requestAnimationFrame.bind(window)
+    window.__rafCount = 0
+    window.requestAnimationFrame = (callback) =>
+      original((time) => {
+        window.__rafCount += 1
+        callback(time)
+      })
+  })
+
+  for (const kind of ['dropdown', 'context'] as const) {
+    await page.setViewportSize({ width: 360, height: 400 })
+    await page.goto('/menu-lifecycle.html?theme=trading-dark&pad=120')
+    const base = `lifecycle-${kind}`
+    const trigger = page.getByTestId(`${base}-trigger`)
+    if (kind === 'context') await trigger.click({ button: 'right' })
+    else {
+      await trigger.focus()
+      await page.keyboard.press('Enter')
+    }
+    const root = page.getByTestId(base)
+    await expect(root).toBeVisible()
+    const subTrigger = page.getByTestId(`${base}-sub-trigger`)
+    await subTrigger.focus()
+    await page.keyboard.press('ArrowRight')
+    const sub = page.getByTestId(`${base}-sub`)
+    await expect(sub).toBeVisible()
+    await page.waitForTimeout(400)
+
+    const box = () => sub.boundingBox()
+    const expectSpan = async (left: number, right: number, width: number) => {
+      await expect
+        .poll(async () => (await box())?.width ?? 0, {
+          message: `${base} width ${width}`,
+        })
+        .toBeCloseTo(width, 0)
+      const current = await box()
+      expect(current).not.toBeNull()
+      expect(current!.x).toBeGreaterThanOrEqual(left - 0.5)
+      expect(current!.x + current!.width).toBeLessThanOrEqual(right + 0.5)
+    }
+
+    await expectSpan(120, 240, 120)
+    await page.setViewportSize({ width: 320, height: 400 })
+    await expectSpan(120, 200, 80)
+    const before = await page.evaluate(() => window.__rafCount)
+    await page.waitForTimeout(400)
+    const after = await page.evaluate(() => window.__rafCount)
+    expect(after - before, `${base} settles at 80px`).toBeLessThanOrEqual(2)
+
+    await page.setViewportSize({ width: 360, height: 400 })
+    await expectSpan(120, 240, 120)
+    const recovered = await page.evaluate(() => window.__rafCount)
+    await page.waitForTimeout(400)
+    const stable = await page.evaluate(() => window.__rafCount)
+    expect(stable - recovered, `${base} settles back at 120px`).toBeLessThanOrEqual(2)
+
+    await page.keyboard.press('Escape')
+    await expect(sub).toHaveCount(0)
+    await expect(root).toBeVisible()
+    await expect(subTrigger, `${base} resize Escape restores its parent`).toBeFocused()
+    await page.keyboard.press('Escape')
+    await expect(root).toHaveCount(0)
+    await expect(trigger, `${base} resize Escape restores its launcher`).toBeFocused()
+  }
+})

@@ -209,7 +209,47 @@ try {
     }
   }
 
-  // 3. Context Home after the resize/clear cycle.
+  // 3. Shrink and recover the fallback width while the menu stays open.
+  for (const kind of ['dropdown', 'context']) {
+    const page = await browser.newPage({
+      viewport: { width: 360, height: 400 },
+      reducedMotion: 'reduce',
+    })
+    await page.goto(`${base}/menu-lifecycle.html?theme=trading-dark&pad=120`)
+    await open(page, kind)
+    await page.waitForTimeout(300)
+    await shot(page, `${prefix}__packed-lifecycle__${kind}__resize-opened-120px__360x400.png`, {
+      scene: 'resize-while-open',
+      kind,
+      theme: 'trading-dark',
+      viewport: '360x400',
+      expected: 'x 120-240, width 120',
+      metrics: await metrics(page, kind),
+    })
+    await page.setViewportSize({ width: 320, height: 400 })
+    await page.waitForTimeout(300)
+    await shot(page, `${prefix}__packed-lifecycle__${kind}__resize-narrow-80px__320x400.png`, {
+      scene: 'resize-while-open',
+      kind,
+      theme: 'trading-dark',
+      viewport: '320x400',
+      expected: 'x 120-200, width 80',
+      metrics: await metrics(page, kind),
+    })
+    await page.setViewportSize({ width: 360, height: 400 })
+    await page.waitForTimeout(300)
+    await shot(page, `${prefix}__packed-lifecycle__${kind}__resize-recovered-120px__360x400.png`, {
+      scene: 'resize-while-open',
+      kind,
+      theme: 'trading-dark',
+      viewport: '360x400',
+      expected: 'x 120-240, width 120',
+      metrics: await metrics(page, kind),
+    })
+    await page.close()
+  }
+
+  // 4. Context Home after the resize/clear cycle.
   for (const width of [320, 390]) {
     for (const theme of ['trading-dark', 'trading-light']) {
       const page = await browser.newPage({

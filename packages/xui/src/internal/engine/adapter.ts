@@ -165,10 +165,16 @@ export function EngineUseReadableSubmenu(
       const width = overlayWidth()
       if (width <= 0) return
       const rect = element.getBoundingClientRect()
-      // Re-apply only when the rendered box is narrower than the fallback
-      // width. A legitimately smaller viewport (for example 80px between
-      // 120px side paddings) must still be positioned, not re-scheduled.
-      if (rect.width < width - 0.5) {
+      // The fallback owns the width unless the consumer changed the inline
+      // width constraints. When it does own the width, a smaller target on
+      // resize must shrink the box as well. A consumer-owned override that
+      // becomes too narrow (for example after removing both properties) still
+      // falls back to the readable width.
+      const widthOwnedByConsumer =
+        element.style.minWidth !== written.minWidth ||
+        element.style.maxWidth !== written.maxWidth
+      const tooNarrow = rect.width < Math.min(READABLE_SUBMENU_WIDTH, width) - 0.5
+      if (tooNarrow || (!widthOwnedByConsumer && Math.abs(rect.width - width) > 0.5)) {
         if (applyOverlayWidth()) schedule()
         return
       }
