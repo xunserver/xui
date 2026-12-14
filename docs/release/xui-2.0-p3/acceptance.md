@@ -1,6 +1,7 @@
 # XUI 2.0 P3 acceptance — #80
 
 **Integration SHA:** `520fbbc76ff22756b1d05d7b5416fd1bac182140`
+**PR HEAD at verification:** `e67d4e911e07b28f3fb5f8f4e8ecdd9bff1a81a1` (adds the final test-selector fix; code identical to the integration SHA)
 **Baseline SHA:** `ce807e4d67a9ace69dc80c94ce00943b10340ad7`
 **Package:** `@xunserver/xui` `1.0.0-rc.0` · **Branch:** `xunserver/xui-2-p3-desktop`
 **Evidence:** [`manifest.json`](./after-520fbbc/manifest.json), [`pair-diff.json`](./pair-diff.json), [`contrast-report.json`](./contrast-report.json), [`before-ce807e4/`](./before-ce807e4/)
