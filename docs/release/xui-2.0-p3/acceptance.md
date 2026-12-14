@@ -1,9 +1,9 @@
 # XUI 2.0 P3 acceptance — #80
 
-**Integration SHA:** `1244241b1c6fa67b44363c916c13783050c7d7c9`
+**Integration SHA:** `520fbbc76ff22756b1d05d7b5416fd1bac182140`
 **Baseline SHA:** `ce807e4d67a9ace69dc80c94ce00943b10340ad7`
 **Package:** `@xunserver/xui` `1.0.0-rc.0` · **Branch:** `xunserver/xui-2-p3-desktop`
-**Evidence:** [`manifest.json`](./after-1244241/manifest.json), [`pair-diff.json`](./pair-diff.json), [`contrast-report.json`](./contrast-report.json), [`before-ce807e4/`](./before-ce807e4/)
+**Evidence:** [`manifest.json`](./after-520fbbc/manifest.json), [`pair-diff.json`](./pair-diff.json), [`contrast-report.json`](./contrast-report.json), [`before-ce807e4/`](./before-ce807e4/)
 
 All 88 criteria from #80 are listed with an explicit status. `PASS` means the behavior is covered by the named browser/unit test and, where applicable, the after capture scene. `PASS (LIMITATION)` records behavior that existed at `ce807e4` and is documented rather than changed. No blanket “all PASS” claim is made; the independent review issues #125–#146 are mapped at the end.
 
@@ -18,7 +18,7 @@ All 88 criteria from #80 are listed with an explicit status. `PASS` means the be
 
 | Criterion | Result | Evidence |
 | --- | --- | --- |
-| TB-01 thin underline, shared header axis | PASS | `docs-p3-navigation` TB-01; `after-1244241/p3-navigation__zh__trading-dark__default__1440x900__section.png`; `tabs-basic` pair |
+| TB-01 thin underline, shared header axis | PASS | `docs-p3-navigation` TB-01; `after-520fbbc/p3-navigation__zh__trading-dark__default__1440x900__section.png`; `tabs-basic` pair |
 | TB-02 six states, geometry stable | PASS | TB-02 test; visual `visual-theme/tabs--trading-dark--default--active.png` |
 | TB-03 manual/auto, Home/End, wrapFocus | PASS | TB-03 test |
 | TB-04 horizontal/vertical, 200px column, no default selection | PASS | TB-04 test; `tabs-vertical` example |

@@ -13,7 +13,7 @@ This directory holds the P3 before/after browser evidence and the reproducible c
 | `pair-diff.mjs` | Matches before/after manifests by scene, theme, density, viewport, state, and language. |
 | `contrast-report.mjs` | Samples resolved text/outline and composited background colors in both themes. |
 | `before-ce807e4/` | 166 baseline images plus `manifest.json`, `SHA256SUMS`, and `counts.json`. |
-| `after-1244241/` | 264 integrated images (166 comparable + 98 after-only sections/scenes) plus `manifest.json`, `SHA256SUMS`, and `counts.json`. |
+| `after-520fbbc/` | 264 integrated images (166 comparable + 98 after-only sections/scenes) plus `manifest.json`, `SHA256SUMS`, and `counts.json`. |
 | `T16-COMPATIBILITY.md` | LocaleProvider / VisuallyHidden compatibility verification (UT-01..03). |
 | `pair-diff.json` | 166 comparable pairs, all changed; 98 after-only captures; 0 removed. |
 | `contrast-report.json` | 24 painted-color pairs, 0 below threshold in both themes. |
@@ -23,7 +23,7 @@ This directory holds the P3 before/after browser evidence and the reproducible c
 
 - **Source SHA:** `ce807e4d67a9ace69dc80c94ce00943b10340ad7` (the P2 merge, before the T0 P3 baseline).
 - **Source package:** `@xunserver/xui` `1.0.0-rc.0`.
-- **Final integration code SHA:** `1244241b1c6fa67b44363c916c13783050c7d7c9`; the after directory is committed on top of that SHA.
+- **Final integration code SHA:** `520fbbc76ff22756b1d05d7b5416fd1bac182140`; the after directory is committed on top of that SHA.
 - **Branch label:** `xunserver/xui-2-p3-desktop`.
 - **Isolation:** the baseline was built and captured in a detached `git worktree` at `/tmp/xui-p3-before-ce807e4`, created from `ce807e4` and removed after capture. No other worktree, branch, or generated artifact was modified. T0 (`3f4c97a`) changes no component CSS, so its rendering is visually identical to `ce807e4`, but the before evidence is deliberately taken from the original SHA.
 - **P3 development branches:** both start from `3f4c97a037a51b6b6a0921f8c1b5922455d1ddd8`.
@@ -54,7 +54,7 @@ Every image entry records `scene`, `component`, `criterion`, `route`, `theme`, `
 
 ## Capture matrix (after)
 
-`after-1244241/` contains 264 images for integration SHA `1244241b1c6fa67b44363c916c13783050c7d7c9`:
+`after-520fbbc/` contains 264 images for integration SHA `520fbbc76ff22756b1d05d7b5416fd1bac182140`:
 
 | Scene | Count | Keys |
 | --- | --- | --- |
