@@ -5,8 +5,15 @@ import './menu-lifecycle.css'
 
 const UNBROKEN = 'REC-' + '0123456789ABCDEF'.repeat(4) + '0123456789AB'
 const indexes = Array.from({ length: 29 }, (_, index) => index)
-const theme = new URLSearchParams(window.location.search).get('theme') ?? 'trading-dark'
-const tightPadding = { top: 100, bottom: 100, left: 8, right: 8 }
+const params = new URLSearchParams(window.location.search)
+const theme = params.get('theme') ?? 'trading-dark'
+const horizontalPadding = Number(params.get('pad') ?? 8)
+const tightPadding = {
+  top: 100,
+  bottom: 100,
+  left: horizontalPadding,
+  right: horizontalPadding,
+}
 
 function DropdownOptions() {
   return (

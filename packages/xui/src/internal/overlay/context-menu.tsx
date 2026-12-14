@@ -218,7 +218,7 @@ export const ContextMenuOverlaySubContent = forwardRef<
   const layer = useContext(ContextMenuLayerContext)
   const contentRef = useRef<HTMLDivElement | null>(null)
   const mergedRef = useMemo(() => mergeRefs(ref, contentRef), [ref])
-  EngineUseReadableSubmenu(contentRef, keepInView, viewportPadding)
+  EngineUseReadableSubmenu(contentRef, keepInView, viewportPadding, style)
   return (
     <EngineContextMenu.SubContent
       {...props}

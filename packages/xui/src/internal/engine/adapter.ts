@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, type RefObject } from 'react'
+import { useEffect, useRef, type CSSProperties, type RefObject } from 'react'
 
 export * as EngineAccordion from '@radix-ui/react-accordion'
 export * as EngineAlertDialog from '@radix-ui/react-alert-dialog'
@@ -71,31 +71,49 @@ function paddingFor(viewportPadding: ViewportPadding, side: 'left' | 'right'): n
   return viewportPadding?.[side] ?? 8
 }
 
+type SubmenuStyle = Pick<CSSProperties, 'minWidth' | 'maxWidth' | 'transform'>
+type MenuStyle = { minWidth: string; maxWidth: string; transform: string }
+
+function cssValue(value: string | number | undefined): string {
+  if (value === undefined || value === null) return ''
+  return typeof value === 'number' ? `${value}px` : String(value)
+}
+
 export function EngineUseReadableSubmenu(
   ref: RefObject<HTMLDivElement | null>,
   enabled: boolean,
   viewportPadding: ViewportPadding,
+  style: SubmenuStyle | undefined,
 ) {
   const leftPadding = paddingFor(viewportPadding, 'left')
   const rightPadding = paddingFor(viewportPadding, 'right')
+  const consumerStyle: MenuStyle = {
+    minWidth: cssValue(style?.minWidth),
+    maxWidth: cssValue(style?.maxWidth),
+    transform: cssValue(style?.transform),
+  }
+  const latestRef = useRef<MenuStyle>({ ...consumerStyle })
+  const scheduleRef = useRef<(() => void) | null>(null)
+
+  // The React style prop is the source of truth for consumer-owned values,
+  // even when it equals the adapter's temporary fallback value.
+  useEffect(() => {
+    latestRef.current = { ...consumerStyle }
+    scheduleRef.current?.()
+  }, [consumerStyle.maxWidth, consumerStyle.minWidth, consumerStyle.transform])
 
   useEffect(() => {
     if (!enabled) return
     const element = ref.current
     if (element === null) return
 
-    type MenuStyle = { minWidth: string; maxWidth: string; transform: string }
     const readStyle = (): MenuStyle => ({
       minWidth: element.style.minWidth,
       maxWidth: element.style.maxWidth,
       transform: element.style.transform,
     })
 
-    // `latest` is the newest consumer-owned style, including removals.
-    // `written` is what the fallback last put on the element; a difference
-    // means React or another caller updated the inline style while open.
-    let latest = readStyle()
-    let written: MenuStyle = { ...latest }
+    let written: MenuStyle = readStyle()
     let active = false
     let shift = 0
     let scheduled = 0
@@ -109,17 +127,18 @@ export function EngineUseReadableSubmenu(
     const restore = () => {
       active = false
       shift = 0
+      const latest = latestRef.current
       written = { ...latest }
       element.style.minWidth = latest.minWidth
       element.style.maxWidth = latest.maxWidth
       element.style.transform = latest.transform
     }
 
+    const overlayWidth = () =>
+      Math.min(PREFERRED_SUBMENU_WIDTH, window.innerWidth - leftPadding - rightPadding)
+
     const applyOverlayWidth = () => {
-      const width = Math.min(
-        PREFERRED_SUBMENU_WIDTH,
-        window.innerWidth - leftPadding - rightPadding,
-      )
+      const width = overlayWidth()
       if (width <= 0) return false
       active = true
       shift = 0
@@ -143,11 +162,16 @@ export function EngineUseReadableSubmenu(
         if (applyOverlayWidth()) schedule()
         return
       }
-      if (element.getBoundingClientRect().width < READABLE_SUBMENU_WIDTH) {
+      const width = overlayWidth()
+      if (width <= 0) return
+      const rect = element.getBoundingClientRect()
+      // Re-apply only when the rendered box is narrower than the fallback
+      // width. A legitimately smaller viewport (for example 80px between
+      // 120px side paddings) must still be positioned, not re-scheduled.
+      if (rect.width < width - 0.5) {
         if (applyOverlayWidth()) schedule()
         return
       }
-      const rect = element.getBoundingClientRect()
       const baseLeft = rect.left - shift
       const baseRight = rect.right - shift
       const minLeft = leftPadding
@@ -157,7 +181,7 @@ export function EngineUseReadableSubmenu(
       else if (baseRight > maxRight) next = maxRight - baseRight
       if (next === shift) return
       shift = next
-      write('transform', next === 0 ? latest.transform : `translateX(${next}px)`)
+      write('transform', next === 0 ? latestRef.current.transform : `translateX(${next}px)`)
     }
 
     function schedule() {
@@ -170,7 +194,7 @@ export function EngineUseReadableSubmenu(
       let external = false
       for (const property of ['minWidth', 'maxWidth', 'transform'] as const) {
         if (current[property] !== written[property]) {
-          latest[property] = current[property]
+          latestRef.current[property] = current[property]
           if (property === 'transform') shift = 0
           external = true
         }
@@ -178,6 +202,18 @@ export function EngineUseReadableSubmenu(
       if (external) schedule()
     })
     styleObserver.observe(element, { attributes: true, attributeFilter: ['style'] })
+
+    const handleFocusIn = (event: FocusEvent) => {
+      const target = event.target
+      if (
+        target instanceof HTMLElement &&
+        target !== element &&
+        target.getAttribute('role')?.startsWith('menuitem') === true
+      ) {
+        target.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+      }
+    }
+    element.addEventListener('focusin', handleFocusIn)
 
     const wrapper =
       element.closest('[data-radix-popper-content-wrapper]') ?? element.parentElement
@@ -188,12 +224,15 @@ export function EngineUseReadableSubmenu(
     }
     window.addEventListener('resize', schedule)
     window.addEventListener('scroll', schedule, true)
+    scheduleRef.current = schedule
     // Radix's size middleware can reposition after the first frame.
     retry = setTimeout(schedule, 80)
     schedule()
 
     return () => {
+      scheduleRef.current = null
       styleObserver.disconnect()
+      element.removeEventListener('focusin', handleFocusIn)
       observer?.disconnect()
       window.removeEventListener('resize', schedule)
       window.removeEventListener('scroll', schedule, true)

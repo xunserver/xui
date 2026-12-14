@@ -2,6 +2,12 @@ import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 import { expectTextFullyVisible } from '../helpers/menu-text'
 
+declare global {
+  interface Window {
+    __rafCount: number
+  }
+}
+
 test('packed consumer renders, themes, and exposes no engine metadata', async ({ page }) => {
   await page.goto('/?theme=trading-dark')
   await expect(page.getByTestId('release-root')).toBeVisible()
@@ -379,13 +385,162 @@ test('packed Context long menus keep their border box and keyboard reach', async
 })
 
 test('packed submenus preserve live consumer styles across fallback exit', async ({ page }) => {
+  test.setTimeout(120_000)
+  const setWidth = (kind: 'dropdown' | 'context', value: number | undefined) =>
+    page.evaluate(
+      ({ kind, value }) => {
+        const host = window as unknown as Record<string, unknown>
+        const setter = host[kind === 'dropdown' ? 'setDropdownWidth' : 'setContextWidth']
+        if (typeof setter === 'function') (setter as (v: number | undefined) => void)(value)
+      },
+      { kind, value },
+    )
+  const setTransform = (kind: 'dropdown' | 'context', value: string) =>
+    page.evaluate(
+      ({ kind, value }) => {
+        const host = window as unknown as Record<string, unknown>
+        const setter =
+          host[kind === 'dropdown' ? 'setDropdownTransform' : 'setContextTransform']
+        if (typeof setter === 'function') (setter as (v: string) => void)(value)
+      },
+      { kind, value },
+    )
+
   for (const kind of ['dropdown', 'context'] as const) {
-    for (const viewport of [
-      { width: 320, height: 400 },
-      { width: 390, height: 400 },
-    ]) {
-      await page.setViewportSize(viewport)
-      await page.goto('/menu-lifecycle.html?theme=trading-dark')
+    for (const theme of ['trading-dark', 'trading-light'] as const) {
+      for (const viewport of [
+        { width: 320, height: 400 },
+        { width: 390, height: 400 },
+      ]) {
+        await page.setViewportSize(viewport)
+        await page.goto(`/menu-lifecycle.html?theme=${theme}`)
+        const base = `lifecycle-${kind}`
+        const trigger = page.getByTestId(`${base}-trigger`)
+        if (kind === 'context') await trigger.click({ button: 'right' })
+        else {
+          await trigger.focus()
+          await page.keyboard.press('Enter')
+        }
+        const root = page.getByTestId(base)
+        await expect(root).toBeVisible()
+        const subTrigger = page.getByTestId(`${base}-sub-trigger`)
+        await subTrigger.focus()
+        await page.keyboard.press('ArrowRight')
+        const sub = page.getByTestId(`${base}-sub`)
+        await expect(sub).toBeVisible()
+        await expect
+          .poll(async () => (await sub.boundingBox())?.width ?? 0, {
+            message: `${base}/${theme} keeps a readable fallback width`,
+          })
+          .toBeGreaterThanOrEqual(95.5)
+        await expect
+          .poll(() => sub.evaluate((element) => element.style.minWidth), {
+            message: `${base}/${theme} exercises the readable fallback`,
+          })
+          .toBe('160px')
+        const items = sub.locator('[role^="menuitem"]:not([data-disabled])')
+        await expectTextFullyVisible(items.first(), sub, `${base}/${theme} first item`)
+        await page.keyboard.press('End')
+        await expect(items.last(), `${base}/${theme} End reaches the last item`).toBeFocused()
+        await expectTextFullyVisible(items.last(), sub, `${base}/${theme} last item`)
+
+        // The consumer writes the same maxWidth the fallback is using.
+        await setWidth(kind, 160)
+        await setTransform(kind, 'translateY(2px)')
+        await page.setViewportSize({ width: 900, height: 450 })
+        await expect
+          .poll(() => sub.evaluate((element) => element.style.maxWidth), {
+            message: `${base}/${theme} keeps a consumer maxWidth equal to the fallback`,
+          })
+          .toBe('160px')
+        await expect.poll(() => sub.evaluate((element) => element.style.minWidth)).toBe('')
+        await expect
+          .poll(() => sub.evaluate((element) => element.style.transform))
+          .toBe('translateY(2px)')
+
+        // Re-enter the fallback, then update to a different width.
+        await page.setViewportSize(viewport)
+        await expect
+          .poll(async () => (await sub.boundingBox())?.width ?? 0)
+          .toBeGreaterThanOrEqual(95.5)
+        await expect
+          .poll(() => sub.evaluate((element) => element.style.minWidth), {
+            message: `${base}/${theme} re-enters the readable fallback`,
+          })
+          .toBe('160px')
+        await setWidth(kind, 225)
+        await expect.poll(() => sub.evaluate((element) => element.style.maxWidth)).toBe('225px')
+        await page.setViewportSize({ width: 900, height: 450 })
+        await expect
+          .poll(() => sub.evaluate((element) => element.style.maxWidth), {
+            message: `${base}/${theme} keeps the latest consumer maxWidth`,
+          })
+          .toBe('225px')
+        await expect.poll(() => sub.evaluate((element) => element.style.minWidth)).toBe('')
+        await expect
+          .poll(() => sub.evaluate((element) => element.style.transform))
+          .toBe('translateY(2px)')
+
+        // Back to the narrow layout, then remove the consumer styles while open.
+        await page.setViewportSize(viewport)
+        await expect
+          .poll(async () => (await sub.boundingBox())?.width ?? 0)
+          .toBeGreaterThanOrEqual(95.5)
+        await setWidth(kind, undefined)
+        await setTransform(kind, '')
+        await page.setViewportSize({ width: 900, height: 450 })
+        await expect
+          .poll(() => sub.evaluate((element) => element.style.maxWidth), {
+            message: `${base}/${theme} keeps the removed maxWidth`,
+          })
+          .toBe('')
+        await expect.poll(() => sub.evaluate((element) => element.style.minWidth)).toBe('')
+        await expect.poll(() => sub.evaluate((element) => element.style.transform)).toBe('')
+
+        await page.keyboard.press('Escape')
+        await expect(sub).toHaveCount(0)
+        await expect(root).toBeVisible()
+        await expect(subTrigger, `${base}/${theme} submenu Escape restores its parent`).toBeFocused()
+        await page.keyboard.press('Escape')
+        await expect(root).toHaveCount(0)
+        await expect(trigger, `${base}/${theme} root Escape restores its launcher`).toBeFocused()
+
+        // Mouse selection in a fresh narrow open.
+        await page.setViewportSize(viewport)
+        if (kind === 'context') await trigger.click({ button: 'right' })
+        else await trigger.press('Enter')
+        await expect(root).toBeVisible()
+        await subTrigger.focus()
+        await page.keyboard.press('ArrowRight')
+        await expect(sub).toBeVisible()
+        await page.waitForTimeout(150)
+        const mouseItem = sub.locator('[role^="menuitem"]:not([data-disabled])').first()
+        await expectTextFullyVisible(mouseItem, sub, `${base}/${theme} mouse item`)
+        await mouseItem.click()
+        await expect(sub).toHaveCount(0)
+        await expect(root).toHaveCount(0)
+        await expect(trigger, `${base}/${theme} selection restores its launcher`).toBeFocused()
+      }
+    }
+  }
+})
+
+test('packed submenus use the valid width between narrow side paddings', async ({ page }) => {
+  test.setTimeout(90_000)
+  await page.addInitScript(() => {
+    const original = window.requestAnimationFrame.bind(window)
+    window.__rafCount = 0
+    window.requestAnimationFrame = (callback) =>
+      original((time) => {
+        window.__rafCount += 1
+        callback(time)
+      })
+  })
+
+  for (const kind of ['dropdown', 'context'] as const) {
+    for (const pad of [120, 100]) {
+      await page.setViewportSize({ width: 320, height: 400 })
+      await page.goto(`/menu-lifecycle.html?theme=trading-dark&pad=${pad}`)
       const base = `lifecycle-${kind}`
       const trigger = page.getByTestId(`${base}-trigger`)
       if (kind === 'context') await trigger.click({ button: 'right' })
@@ -395,100 +550,133 @@ test('packed submenus preserve live consumer styles across fallback exit', async
       }
       const root = page.getByTestId(base)
       await expect(root).toBeVisible()
-      const subTrigger = page.getByTestId(`${base}-sub-trigger`)
-      await subTrigger.focus()
+      await page.getByTestId(`${base}-sub-trigger`).focus()
       await page.keyboard.press('ArrowRight')
       const sub = page.getByTestId(`${base}-sub`)
       await expect(sub).toBeVisible()
-      await expect
-        .poll(async () => (await sub.boundingBox())?.width ?? 0, {
-          message: `${base} keeps a readable fallback width`,
-        })
-        .toBeGreaterThanOrEqual(95.5)
-      expect(
-        await sub.evaluate((element) => element.style.minWidth),
-        `${base} exercises the readable fallback`,
-      ).toBe('160px')
-      const items = sub.locator('[role^="menuitem"]:not([data-disabled])')
-      await expectTextFullyVisible(items.first(), sub, `${base} first item`)
-      await page.keyboard.press('End')
-      await expect(items.last(), `${base} End reaches the last item`).toBeFocused()
-      await expectTextFullyVisible(items.last(), sub, `${base} last item`)
+      await page.waitForTimeout(400)
 
-      // Update the consumer-owned styles while the fallback is open. The
-      // menu is modal, so drive the React state from the page directly.
-      const setWidth = (value: number | undefined) =>
-        page.evaluate(
-          ({ kind, value }) => {
-            const host = window as unknown as Record<string, unknown>
-            const setter = host[kind === 'dropdown' ? 'setDropdownWidth' : 'setContextWidth']
-            if (typeof setter === 'function') (setter as (v: number | undefined) => void)(value)
-          },
-          { kind, value },
-        )
-      const setTransform = (value: string) =>
-        page.evaluate(
-          ({ kind, value }) => {
-            const host = window as unknown as Record<string, unknown>
-            const setter =
-              host[kind === 'dropdown' ? 'setDropdownTransform' : 'setContextTransform']
-            if (typeof setter === 'function') (setter as (v: string) => void)(value)
-          },
-          { kind, value },
-        )
+      const expectedWidth = Math.min(160, 320 - 2 * pad)
+      const box = await sub.boundingBox()
+      expect(box, `${base}/${pad} has a box`).not.toBeNull()
+      expect(box!.width, `${base}/${pad} uses the valid width`).toBeCloseTo(expectedWidth, 0)
+      expect(box!.x, `${base}/${pad} starts after the left padding`).toBeGreaterThanOrEqual(
+        pad - 0.5,
+      )
+      expect(
+        box!.x + box!.width,
+        `${base}/${pad} ends before the right padding`,
+      ).toBeLessThanOrEqual(320 - pad + 0.5)
+      expect(box!.y).toBeGreaterThanOrEqual(99.5)
+      expect(box!.y + box!.height).toBeLessThanOrEqual(300.5)
+
+      const before = await page.evaluate(() => window.__rafCount)
+      await page.waitForTimeout(400)
+      const after = await page.evaluate(() => window.__rafCount)
+      expect(after - before, `${base}/${pad} stops requesting animation frames`).toBeLessThanOrEqual(
+        2,
+      )
+
+      await page.keyboard.press('Escape')
+      await expect(sub).toHaveCount(0)
+      await page.keyboard.press('Escape')
+      await expect(root).toHaveCount(0)
+    }
+  }
+})
+
+test('packed Context submenu Home reveals the first item after a resize cycle', async ({
+  page,
+}) => {
+  test.setTimeout(90_000)
+  const setWidth = (value: number | undefined) =>
+    page.evaluate((value) => {
+      const host = window as unknown as Record<string, unknown>
+      const setter = host.setContextWidth
+      if (typeof setter === 'function') (setter as (v: number | undefined) => void)(value)
+    }, value)
+  const setTransform = (value: string) =>
+    page.evaluate((value) => {
+      const host = window as unknown as Record<string, unknown>
+      const setter = host.setContextTransform
+      if (typeof setter === 'function') (setter as (v: string) => void)(value)
+    }, value)
+
+  for (const width of [320, 390]) {
+    for (const theme of ['trading-dark', 'trading-light'] as const) {
+      const viewport = { width, height: 400 }
+      await page.setViewportSize(viewport)
+      await page.goto(`/menu-lifecycle.html?theme=${theme}`)
+      const trigger = page.getByTestId('lifecycle-context-trigger')
+      await trigger.click({ button: 'right' })
+      const root = page.getByTestId('lifecycle-context')
+      await expect(root).toBeVisible()
+      await page.getByTestId('lifecycle-context-sub-trigger').focus()
+      await page.keyboard.press('ArrowRight')
+      const sub = page.getByTestId('lifecycle-context-sub')
+      await expect(sub).toBeVisible()
+
       await setWidth(225)
-      await expect.poll(() => sub.evaluate((element) => element.style.maxWidth)).toBe('225px')
       await setTransform('translateY(2px)')
       await page.setViewportSize({ width: 900, height: 450 })
-      await expect
-        .poll(() => sub.evaluate((element) => element.style.maxWidth), {
-          message: `${base} keeps the latest consumer maxWidth`,
-        })
-        .toBe('225px')
-      await expect.poll(() => sub.evaluate((element) => element.style.minWidth)).toBe('')
-      await expect
-        .poll(() => sub.evaluate((element) => element.style.transform))
-        .toBe('translateY(2px)')
-
-      // Back to the narrow layout, then remove the consumer styles while open.
+      await page.waitForTimeout(250)
       await page.setViewportSize(viewport)
-      await expect
-        .poll(async () => (await sub.boundingBox())?.width ?? 0)
-        .toBeGreaterThanOrEqual(95.5)
+      await page.waitForTimeout(250)
+      await page.keyboard.press('End')
+      const items = sub.locator('[role^="menuitem"]:not([data-disabled])')
+      await expect(items.last(), `${width}/${theme} End reaches the last item`).toBeFocused()
+      const endScroll = await sub.evaluate((element) => element.scrollTop)
+      expect(endScroll).toBeGreaterThan(0)
+
       await setWidth(undefined)
       await setTransform('')
       await page.setViewportSize({ width: 900, height: 450 })
-      await expect
-        .poll(() => sub.evaluate((element) => element.style.maxWidth), {
-          message: `${base} keeps the removed maxWidth`,
-        })
-        .toBe('')
-      await expect.poll(() => sub.evaluate((element) => element.style.minWidth)).toBe('')
-      await expect.poll(() => sub.evaluate((element) => element.style.transform)).toBe('')
+      await page.waitForTimeout(300)
+      await page.keyboard.press('Home')
+      await page.waitForTimeout(300)
+      await expect(items.first(), `${width}/${theme} Home focuses the first item`).toBeFocused()
+      const home = await sub.evaluate((panel) => {
+        const first = panel.querySelector('[role^="menuitem"]')
+        const panelRect = panel.getBoundingClientRect()
+        const firstRect = first.getBoundingClientRect()
+        return {
+          scrollTop: panel.scrollTop,
+          firstTop: firstRect.top,
+          firstBottom: firstRect.bottom,
+          panelTop: panelRect.top,
+          panelBottom: panelRect.bottom,
+        }
+      })
+      expect(home.scrollTop, `${width}/${theme} Home scrolls the first item into view`).toBeLessThan(
+        endScroll,
+      )
+      expect(home.scrollTop).toBeLessThan(40)
+      expect(home.firstTop).toBeGreaterThanOrEqual(home.panelTop - 0.5)
+      expect(home.firstBottom).toBeLessThanOrEqual(home.panelBottom + 0.5)
+      await expectTextFullyVisible(items.first(), sub, `${width}/${theme} Home first item`)
 
-      await page.keyboard.press('Escape')
+      await items.first().click()
       await expect(sub).toHaveCount(0)
-      await expect(root).toBeVisible()
-      await expect(subTrigger, `${base} submenu Escape restores its parent`).toBeFocused()
-      await page.keyboard.press('Escape')
       await expect(root).toHaveCount(0)
-      await expect(trigger, `${base} root Escape restores its launcher`).toBeFocused()
+      await expect(trigger, `${width}/${theme} Home selection restores its launcher`).toBeFocused()
 
-      // Mouse selection in a fresh narrow open.
-      await page.setViewportSize(viewport)
-      if (kind === 'context') await trigger.click({ button: 'right' })
-      else await trigger.press('Enter')
+      await trigger.click({ button: 'right' })
       await expect(root).toBeVisible()
-      await subTrigger.focus()
+      await page.getByTestId('lifecycle-context-sub-trigger').focus()
       await page.keyboard.press('ArrowRight')
       await expect(sub).toBeVisible()
-      await page.waitForTimeout(150)
-      const mouseItem = sub.locator('[role^="menuitem"]:not([data-disabled])').first()
-      await expectTextFullyVisible(mouseItem, sub, `${base} mouse item`)
-      await mouseItem.click()
+      await page.keyboard.press('End')
+      await expect(items.last()).toBeFocused()
+      await page.keyboard.press('Escape')
       await expect(sub).toHaveCount(0)
+      await expect(root).toBeVisible()
+      await expect(
+        page.getByTestId('lifecycle-context-sub-trigger'),
+        `${width}/${theme} submenu Escape restores its parent`,
+      ).toBeFocused()
+      await page.keyboard.press('Escape')
       await expect(root).toHaveCount(0)
-      await expect(trigger, `${base} selection restores its launcher`).toBeFocused()
+      await expect(trigger, `${width}/${theme} root Escape restores its launcher`).toBeFocused()
     }
   }
 })
