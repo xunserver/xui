@@ -84,22 +84,35 @@ export function EngineUseReadableSubmenu(
     const element = ref.current
     if (element === null) return
 
-    const original = {
+    type MenuStyle = { minWidth: string; maxWidth: string; transform: string }
+    const readStyle = (): MenuStyle => ({
       minWidth: element.style.minWidth,
       maxWidth: element.style.maxWidth,
       transform: element.style.transform,
-    }
+    })
+
+    // `latest` is the newest consumer-owned style, including removals.
+    // `written` is what the fallback last put on the element; a difference
+    // means React or another caller updated the inline style while open.
+    let latest = readStyle()
+    let written: MenuStyle = { ...latest }
     let active = false
     let shift = 0
     let scheduled = 0
     let retry: ReturnType<typeof setTimeout> | undefined
 
+    const write = (property: keyof MenuStyle, value: string) => {
+      element.style[property] = value
+      written[property] = value
+    }
+
     const restore = () => {
       active = false
       shift = 0
-      element.style.minWidth = original.minWidth
-      element.style.maxWidth = original.maxWidth
-      element.style.transform = original.transform
+      written = { ...latest }
+      element.style.minWidth = latest.minWidth
+      element.style.maxWidth = latest.maxWidth
+      element.style.transform = latest.transform
     }
 
     const applyOverlayWidth = () => {
@@ -110,8 +123,8 @@ export function EngineUseReadableSubmenu(
       if (width <= 0) return false
       active = true
       shift = 0
-      element.style.minWidth = `${width}px`
-      element.style.maxWidth = `${width}px`
+      write('minWidth', `${width}px`)
+      write('maxWidth', `${width}px`)
       return true
     }
 
@@ -130,6 +143,10 @@ export function EngineUseReadableSubmenu(
         if (applyOverlayWidth()) schedule()
         return
       }
+      if (element.getBoundingClientRect().width < READABLE_SUBMENU_WIDTH) {
+        if (applyOverlayWidth()) schedule()
+        return
+      }
       const rect = element.getBoundingClientRect()
       const baseLeft = rect.left - shift
       const baseRight = rect.right - shift
@@ -140,13 +157,27 @@ export function EngineUseReadableSubmenu(
       else if (baseRight > maxRight) next = maxRight - baseRight
       if (next === shift) return
       shift = next
-      element.style.transform = next === 0 ? original.transform : `translateX(${next}px)`
+      write('transform', next === 0 ? latest.transform : `translateX(${next}px)`)
     }
 
     function schedule() {
       if (scheduled !== 0) cancelAnimationFrame(scheduled)
       scheduled = requestAnimationFrame(reposition)
     }
+
+    const styleObserver = new MutationObserver(() => {
+      const current = readStyle()
+      let external = false
+      for (const property of ['minWidth', 'maxWidth', 'transform'] as const) {
+        if (current[property] !== written[property]) {
+          latest[property] = current[property]
+          if (property === 'transform') shift = 0
+          external = true
+        }
+      }
+      if (external) schedule()
+    })
+    styleObserver.observe(element, { attributes: true, attributeFilter: ['style'] })
 
     const wrapper =
       element.closest('[data-radix-popper-content-wrapper]') ?? element.parentElement
@@ -162,6 +193,7 @@ export function EngineUseReadableSubmenu(
     schedule()
 
     return () => {
+      styleObserver.disconnect()
       observer?.disconnect()
       window.removeEventListener('resize', schedule)
       window.removeEventListener('scroll', schedule, true)
