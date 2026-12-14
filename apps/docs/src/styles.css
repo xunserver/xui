@@ -452,21 +452,21 @@ ol {
   font-weight: 400;
 }
 
-table {
+table:not(.x-table) {
   width: 100%;
   border-collapse: collapse;
   font-size: 0.9rem;
 }
 
-th,
-td {
+table:not(.x-table) th,
+table:not(.x-table) td {
   border-bottom: 1px solid var(--x-border);
   padding: 6px 10px;
   text-align: left;
   vertical-align: top;
 }
 
-thead th {
+table:not(.x-table) thead th {
   background: var(--x-surface-sunken);
   color: var(--x-muted-foreground);
   font-size: 0.76rem;

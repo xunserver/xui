@@ -51,7 +51,7 @@ describe('Toolbar public parts', () => {
     expect(toolbar.getAttribute('aria-orientation')).toBe('horizontal')
   })
 
-  it('composes Items from Button with ghost/sm defaults', () => {
+  it('composes Items from Button with ghost/md defaults', () => {
     const container = render(
       createElement(
         ToolbarRoot,
@@ -63,7 +63,7 @@ describe('Toolbar public parts', () => {
     expect(item.tagName).toBe('BUTTON')
     expect(item.classList.contains('x-button')).toBe(true)
     expect(item.getAttribute('data-variant')).toBe('ghost')
-    expect(item.getAttribute('data-size')).toBe('sm')
+    expect(item.getAttribute('data-size')).toBe('md')
   })
 
   it('renders Link as an anchor with the documented class', () => {

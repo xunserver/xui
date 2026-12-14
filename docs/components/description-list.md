@@ -22,6 +22,9 @@ examples:
   - id: basic
     title: 基础用法
     description: 展示一组术语与描述配对的只读信息。
+  - id: detail
+    title: 详情键值
+    description: 八组详情，包含 Badge、Kbd、链接、长 ID 和空值。
 propDefaults: {}
 a11y:
   keyboard:
@@ -51,7 +54,8 @@ notes:
   - DescriptionList 是只读展示，不承载输入或编辑。
   - 需要可排序、可比较的多列数据时用 Table；需要批量数据时用 DataGrid。
   - 术语与描述必须一一对应，不要用空 dd 占位。
-  - 布局由外部容器控制；不要把 DescriptionList 当作网格系统。
+  - term 使用 12px muted foreground，description 使用 13px foreground；值可以组合 Badge、Kbd 和链接。
+  - 宽详情区保持两列对齐，窄区自然堆叠；布局仍由外部容器控制，不要把 DescriptionList 当作网格系统。
 keywords:
   - 描述列表
   - 键值
@@ -60,7 +64,7 @@ keywords:
 
 ## Overview
 
-DescriptionList 用语义化的 `dl`、`dt`、`dd` 展示只读的术语与描述配对，适合订单摘要、账户信息等键值场景。
+DescriptionList 用语义化的 `dl`、`dt`、`dd` 展示只读的术语与描述配对。term 为 12px muted foreground，description 为 13px foreground；宽区两列对齐，窄区自然堆叠，适合订单摘要、账户信息等键值场景。
 
 ## Usage
 

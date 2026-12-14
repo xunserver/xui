@@ -25,6 +25,9 @@ examples:
   - id: nested
     title: 嵌套分栏
     description: 在分栏中再嵌套分栏，展示复杂桌面布局。
+  - id: vertical
+    title: 垂直分栏
+    description: 上下两个面板，手柄方向与键盘操作一致。
 propDefaults: {}
 a11y:
   keyboard:
@@ -57,6 +60,8 @@ notes:
   - 尺寸必须带明确单位（%、px、rem）；无单位数字不会被猜测。
   - 布局持久化属于应用；XUI 不保存布局。
   - 键盘用户必须能用方向键调整手柄；Home/End 移到极限。
+  - 静止手柄是 1px 低噪声分隔线；可操作命中区约 9px，不靠粗圆柱或永久高亮表达可拖动。
+  - 相邻 Panel 共用一条接缝；不要为每一个 Pane 再包一层厚重卡片。
   - 不要用 Resizable 做普通栅格；固定布局交给 Tailwind。
 keywords:
   - 可调整布局
@@ -71,7 +76,7 @@ propsZh:
 
 ## Overview
 
-Resizable 提供可拖拽调整尺寸的分栏布局，尺寸必须带明确单位（`%`、`px` 或 `rem`）。它支持嵌套分栏，布局持久化属于应用。
+Resizable 提供可拖拽调整尺寸的分栏布局，尺寸必须带明确单位（`%`、`px` 或 `rem`）。静止时只有 1px 分隔线，指针命中区扩展到约 9px；支持横向、纵向与嵌套分栏，布局持久化属于应用。
 
 ## Usage
 

@@ -1,0 +1,171 @@
+/* Docs-only layout for the P3 display showcase.
+ * Component appearance comes from the published @xunserver/xui CSS. */
+
+.p3-display-showcase {
+  display: grid;
+  gap: var(--x-space-8);
+  margin-block-start: var(--x-space-8);
+  padding-block-start: var(--x-space-8);
+  border-top: 1px solid var(--x-divider, var(--x-border));
+  min-width: 0;
+}
+
+.p3-display-showcase-intro {
+  display: grid;
+  gap: var(--x-space-1);
+  max-width: 78ch;
+}
+
+.p3-display-showcase-intro h2 {
+  margin: 0;
+  font-size: var(--x-font-size-xl);
+  font-weight: 600;
+  line-height: var(--x-line-height-tight);
+}
+
+.p3-display-showcase-intro .docs-lede {
+  margin: 0;
+}
+
+.p3-display-block {
+  display: grid;
+  gap: var(--x-space-4);
+  min-width: 0;
+  padding-block-start: var(--x-space-4);
+  border-top: 1px solid var(--x-divider, var(--x-border));
+}
+
+.p3-display-heading {
+  display: grid;
+  gap: var(--x-space-1);
+}
+
+.p3-display-heading h3 {
+  margin: 0;
+  font-size: var(--x-font-size-lg);
+  font-weight: 600;
+}
+
+.p3-display-heading p {
+  max-width: 78ch;
+  margin: 0;
+  color: var(--x-muted-foreground);
+  font-size: var(--x-font-size-md);
+}
+
+.p3-display-label {
+  color: var(--x-muted-foreground);
+  font-size: var(--x-font-size-xs);
+  font-weight: 500;
+}
+
+.p3-avatar-matrix {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--x-space-4);
+  min-width: 0;
+}
+
+.p3-avatar-cell {
+  display: grid;
+  gap: var(--x-space-2);
+  min-width: 0;
+  padding: var(--x-space-3);
+  border: 1px solid var(--x-divider, var(--x-border));
+  border-radius: var(--x-radius-surface);
+  background-color: var(--x-surface);
+}
+
+.p3-avatar-row {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--x-space-4);
+  flex-wrap: wrap;
+}
+
+.p3-avatar-sample {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--x-space-1);
+  min-width: 0;
+  color: var(--x-muted-foreground);
+  font-size: var(--x-font-size-xs);
+  text-align: center;
+}
+
+.p3-avatar-fallbacks {
+  display: grid;
+  gap: var(--x-space-2);
+}
+
+.p3-badge-groups,
+.p3-kbd-groups,
+.p3-separator-groups {
+  display: grid;
+  gap: var(--x-space-4);
+  min-width: 0;
+}
+
+.p3-badge-row,
+.p3-kbd-row {
+  display: flex;
+  align-items: center;
+  gap: var(--x-space-2);
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.p3-badge-dot {
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 999px;
+  background-color: currentColor;
+}
+
+.p3-kbd-row {
+  gap: var(--x-space-3);
+}
+
+.p3-kbd-combo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--x-space-1);
+  flex-wrap: wrap;
+  color: var(--x-muted-foreground);
+  font-size: var(--x-font-size-xs);
+}
+
+.p3-separator-horizontal {
+  display: grid;
+  gap: var(--x-space-3);
+  max-width: 640px;
+  min-width: 0;
+}
+
+.p3-separator-horizontal p {
+  margin: 0;
+  font-size: var(--x-font-size-md);
+}
+
+.p3-separator-toolbar {
+  display: flex;
+  max-width: 640px;
+  min-width: 0;
+}
+
+@media (max-width: 900px) {
+  .p3-avatar-matrix {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .p3-avatar-matrix {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .p3-display-showcase {
+    gap: var(--x-space-6);
+  }
+}

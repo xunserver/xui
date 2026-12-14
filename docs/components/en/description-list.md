@@ -21,6 +21,9 @@ examples:
   - id: basic
     title: Basic usage
     description: Show read-only term and description pairs.
+  - id: detail
+    title: Detail pairs
+    description: Eight detail pairs with Badge, Kbd, a link, a long ID, and an empty value.
 propDefaults: {}
 a11y:
   keyboard:
@@ -49,7 +52,8 @@ notes:
   - DescriptionList is read-only and does not carry inputs or editing.
   - Use Table for sortable, comparable columns and DataGrid for large datasets.
   - Every term must have a description; do not use empty dd placeholders.
-  - Layout belongs to the surrounding container; do not treat DescriptionList as a grid system.
+  - Terms use 12px muted foreground and descriptions use 13px foreground; values can combine Badge, Kbd, and links.
+  - Wide detail areas keep two aligned columns and narrow areas stack naturally; layout still belongs to the surrounding container, so do not treat DescriptionList as a grid system.
 keywords:
   - description list
   - term
@@ -58,7 +62,7 @@ keywords:
 
 ## Overview
 
-DescriptionList groups terms and their descriptions as a native `<dl>`.
+DescriptionList groups terms and their descriptions as a native `<dl>`. Terms use 12px muted foreground, descriptions use 13px foreground, wide areas keep two aligned columns, and narrow areas stack naturally.
 
 ## Usage
 

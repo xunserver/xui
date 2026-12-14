@@ -16,6 +16,9 @@ examples:
   - id: basic
     title: 基础用法
     description: 展示图片头像和首字母回退，覆盖不同尺寸与形状。
+  - id: matrix
+    title: 尺寸与形状
+    description: sm、md、lg 与圆形、方形组合，尺寸固定不随密度变化。
 propDefaults:
   size: md
   shape: circle
@@ -48,8 +51,10 @@ whenToUse:
   - 需要用三种尺寸和两种形状匹配不同密度时使用。
 notes:
   - 提供 alt 描述图片内容；首字母回退应能从名称得到稳定缩写。
+  - sm/md/lg 固定为 20/28/36px，与密度无关；尺寸变化不改变 API。
   - Avatar 本身不可聚焦、不可点击；需要打开账户菜单时把 Avatar 放进按钮或链接。
   - 纯装饰头像应设置空 alt 或从辅助技术隐藏，避免重复朗读姓名。
+  - "图片使用 object-fit: cover 填满容器；回退使用中性低饱和背景和可读前景。"
   - 不要在 Avatar 中承载关键状态；状态标签用 Badge 或独立文本。
 keywords:
   - 头像
@@ -65,7 +70,7 @@ propsZh:
 
 ## Overview
 
-Avatar 展示用户或实体身份。图片缺失或加载失败时可以回退到首字母；支持三种尺寸和两种形状。它本身不可聚焦，也不承载点击行为。
+Avatar 展示用户或实体身份。图片缺失或加载失败时可以回退到首字母；支持固定为 20/28/36px 的三种尺寸和圆形、方形两种形状。它本身不可聚焦，也不承载点击行为。
 
 ## Usage
 

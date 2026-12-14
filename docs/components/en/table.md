@@ -36,6 +36,9 @@ examples:
   - id: basic
     title: Basic usage
     description: A basic table with a caption, column headers, and row headers.
+  - id: wide
+    title: Wide table
+    description: Six strategy columns, right-aligned numbers, and a footer summary.
 propDefaults: {}
 a11y:
   keyboard:
@@ -66,6 +69,8 @@ notes:
   - Use DataGrid for large datasets, fixed row heights, and virtual scrolling; Table does not virtualize.
   - Table does not own sorting, filtering, or selection state; the application implements those.
   - Every data column should have a header; do not use Table for layout.
+  - Headers and short rows are 28/32/36px (`--x-table-row-height`), and cells use 8/10/12px inline padding (`--x-cell-padding-inline`).
+  - Numeric alignment is applied by the application with right alignment and tabular numerals; the component adds no alignment API.
   - For horizontal scrolling, wrap the Table in a controlled scroll container and keep the semantic structure.
 keywords:
   - table
@@ -75,7 +80,7 @@ keywords:
 
 ## Overview
 
-Table renders semantic HTML table markup. It has no virtualization, sorting, or selection; DataGrid owns those.
+Table renders semantic HTML table markup with a continuous surface, fine horizontal dividers, 12px medium headers, and 13px body text. It has no virtualization, sorting, or selection; DataGrid owns those.
 
 ## Usage
 
