@@ -129,6 +129,17 @@
       "background": "rgb(34, 35, 38)"
     },
     {
+      "theme": "trading-dark",
+      "name": "tabs-disabled",
+      "route": "/components/tabs/",
+      "selector": "#examples .x-tabs-trigger[data-disabled]",
+      "threshold": 3,
+      "ratio": 4.81,
+      "pass": true,
+      "foreground": "rgb(161, 163, 171)",
+      "background": "rgba(0, 0, 0, 0)"
+    },
+    {
       "theme": "trading-light",
       "name": "badge-neutral",
       "route": "/design-system/#display",
@@ -248,6 +259,17 @@
       "pass": true,
       "foreground": "rgb(80, 92, 196)",
       "background": "rgb(237, 238, 241)"
+    },
+    {
+      "theme": "trading-light",
+      "name": "tabs-disabled",
+      "route": "/components/tabs/",
+      "selector": "#examples .x-tabs-trigger[data-disabled]",
+      "threshold": 3,
+      "ratio": 3.25,
+      "pass": true,
+      "foreground": "rgb(98, 101, 112)",
+      "background": "rgba(0, 0, 0, 0)"
     }
   ]
 }

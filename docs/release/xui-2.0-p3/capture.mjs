@@ -381,7 +381,7 @@ async function captureAfterScenes() {
         sceneA,
       )
 
-      await page.getByRole('tab', { name: '运行中' }).click()
+      await sceneA.getByRole('tab', { name: '运行中' }).click()
       await shot(
         page,
         meta(
@@ -399,7 +399,7 @@ async function captureAfterScenes() {
         sceneA,
       )
 
-      await page.getByRole('tab', { name: '全部' }).click()
+      await sceneA.getByRole('tab', { name: '全部' }).click()
       await page
         .getByTestId('p3w-pagination')
         .getByRole('button', { name: '2', exact: true })

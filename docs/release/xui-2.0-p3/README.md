@@ -13,10 +13,10 @@ This directory holds the P3 before/after browser evidence and the reproducible c
 | `pair-diff.mjs` | Matches before/after manifests by scene, theme, density, viewport, state, and language. |
 | `contrast-report.mjs` | Samples resolved text/outline and composited background colors in both themes. |
 | `before-ce807e4/` | 166 baseline images plus `manifest.json`, `SHA256SUMS`, and `counts.json`. |
-| `after-f635402/` | 252 integrated images (166 comparable + 82 after-only sections/scenes) plus `manifest.json`, `SHA256SUMS`, and `counts.json`. |
+| `after-dfd90d3/` | 252 integrated images (166 comparable + 86 after-only sections/scenes) plus `manifest.json`, `SHA256SUMS`, and `counts.json`. |
 | `T16-COMPATIBILITY.md` | LocaleProvider / VisuallyHidden compatibility verification (UT-01..03). |
-| `pair-diff.json` | 166 comparable pairs, all changed; 82 after-only captures; 0 removed. |
-| `contrast-report.json` | 22 painted-color pairs, 0 below threshold in both themes. |
+| `pair-diff.json` | 166 comparable pairs, all changed; 86 after-only captures; 0 removed. |
+| `contrast-report.json` | 24 painted-color pairs, 0 below threshold in both themes. |
 | `acceptance.md` | All 88 P3 criteria with pass result and evidence. |
 
 ## Baseline provenance
@@ -53,7 +53,7 @@ Every image entry records `scene`, `component`, `criterion`, `route`, `theme`, `
 
 ## Capture matrix (after)
 
-`after-f635402/` contains 252 images for integration SHA `f6354026dae672fe7076efc8eabf0792611c64b2`:
+`after-dfd90d3/` contains 252 images for integration SHA `dfd90d339a1542521b547ca76bab95f805058c7e`:
 
 | Scene | Count | Keys |
 | --- | --- | --- |
@@ -65,7 +65,7 @@ Every image entry records `scene`, `component`, `criterion`, `route`, `theme`, `
 | Scene A narrow and 200% | 6 | 390/320 wide and 720×450 DPR 2, both themes |
 | **Total** | **252** | 0 page-level overflow samples |
 
-`pair-diff.json` pairs 166 images by scene + theme + density + viewport + state + language: all 166 changed, 82 after-only captures, 0 removed. `contrast-report.json` samples 22 badge/text/panel/focus pairs in both themes with 0 below threshold.
+`pair-diff.json` pairs 166 images by scene + theme + density + viewport + state + language: all 166 changed, 86 after-only captures, 0 removed. `contrast-report.json` samples 24 badge/text/panel/focus pairs in both themes with 0 below threshold.
 
 ## Comparable range at the baseline
 
