@@ -173,7 +173,7 @@ describe('Phase 7 public contract', () => {
       '--separator-color: var(--x-divider, var(--x-border))',
       '--description-list-term-fg: var(--x-muted-foreground)',
       '--breadcrumb-fg: var(--x-muted-foreground)', '--breadcrumb-current-fg: var(--x-foreground)',
-      '--pagination-bg: var(--x-surface-raised)', '--pagination-active-bg: var(--x-primary)',
+      '--pagination-bg: transparent', '--pagination-active-bg: var(--x-muted)',
     ]) {
       expect(css, marker).toContain(marker)
     }

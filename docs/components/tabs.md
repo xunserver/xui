@@ -24,10 +24,22 @@ parts:
 examples:
   - id: basic
     title: 基础用法
-    description: 三个标签与对应面板，使用字符串值标识。
+    description: Overview、Orders、Settings 三个标签，选中态使用细下划线标记。
   - id: manual
     title: 手动激活
     description: 方向键只移动焦点，按 Enter/Space 才切换面板。
+  - id: states
+    title: 状态对照
+    description: 选中、未选中、禁用与无默认选中值的行为。
+  - id: controlled
+    title: 受控切换
+    description: 由外部状态驱动当前标签，并在重复点击当前项时保持稳定。
+  - id: vertical
+    title: 纵向标签
+    description: 在 200px 详情列中使用纵向标签，选中标记随方向适配。
+  - id: many
+    title: 多标签与窄容器
+    description: 10 个标签和长英文标签在窄容器内滚动，不挤压正文。
 propDefaults: {}
 a11y:
   keyboard:
@@ -45,7 +57,10 @@ theming:
     - .x-tabs-content
     - .x-tabs-list
     - .x-tabs-trigger
-  dataAttributes: []
+  dataAttributes:
+    - data-state
+    - data-disabled
+    - data-orientation
   cssVariables:
     - --tabs-list-bg
     - --tabs-trigger-active-bg
@@ -82,9 +97,13 @@ propsZh:
 
 Tabs 通过字符串值在多个面板之间切换。没有提供 `value` 或 `defaultValue` 时，不会默认选中任何标签。
 
+标签行使用 `--x-nav-row-height`，与 Panel.Header 共享同一文字轴。选中态是文字权重加一条细下划线（纵向时为起始侧细线），hover 只使用轻微中性背景；焦点环与选中标记彼此独立，切换不会改变行高或相邻标签宽度。
+
 ## Usage
 
 用字符串值把标签与面板关联。需要手动激活时使用 `activationMode="manual"`。
+
+标签较多或容器较窄时，标签条在自身范围内横向滚动，正文不会被挤压，也不需要新增溢出菜单 API。
 
 ```tsx
 import { Tabs } from '@xunserver/xui'

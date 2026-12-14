@@ -24,10 +24,9 @@ test.describe('Phase 6 desktop foundation', () => {
         const scrollable = Array.from(panelBody.querySelectorAll<HTMLElement>('*')).filter(
           (element) => {
             const style = getComputedStyle(element)
-            return (
-              ['auto', 'scroll'].includes(style.overflowY) ||
-              ['auto', 'scroll'].includes(style.overflowX)
-            )
+            // P3 tab strips are horizontal scrollers; a content region still
+            // has exactly one vertical scroll owner.
+            return ['auto', 'scroll'].includes(style.overflowY)
           },
         )
         return scrollable.length
@@ -42,7 +41,7 @@ test.describe('Phase 6 desktop foundation', () => {
       panel: getComputedStyle(document.querySelector('.x-resizable-panel')!).overflow,
       table: getComputedStyle(document.querySelector('.x-table')!).overflow,
     }))
-    expect(overflows.panelBody).toBe('visible')
+    expect(overflows.panelBody).toBe('auto')
     // The engine may clip its group, but neither the root nor its panels is a
     // scroll owner (§34): no auto/scroll overflow.
     expect(['auto', 'scroll']).not.toContain(overflows.root)

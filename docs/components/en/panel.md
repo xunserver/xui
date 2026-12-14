@@ -20,7 +20,16 @@ parts:
 examples:
   - id: basic
     title: Basic usage
-    description: A dense panel with a header and a scrolling body.
+    description: A 480×360 panel with a title, Badge, and trailing actions in the header and a list body.
+  - id: scrolling
+    title: Body owns scrolling
+    description: Fifty rows scroll inside the body while the header stays visible.
+  - id: no-header
+    title: Body only
+    description: No header means no phantom height or double padding.
+  - id: header-actions
+    title: Header actions
+    description: Five header actions stay reachable in a narrow container on the same baseline as the title.
 propDefaults: {}
 a11y:
   keyboard:
@@ -60,6 +69,8 @@ keywords:
 ## Overview
 
 Panel is a desktop surface with a header and a body that owns scrolling.
+
+Panel, Header, and Body share one continuous `--x-surface` without a Card-style outer stroke or heavy shadow. The header uses `--x-chrome-row-height` (36/40/44px) and `--x-panel-header-padding-inline`; the body aligns to the same left axis and owns `overflow: auto; min-height: 0` in CSS, with no inline overflow.
 
 ## Usage
 

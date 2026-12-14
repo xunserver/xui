@@ -21,7 +21,16 @@ parts:
 examples:
   - id: basic
     title: 基础用法
-    description: 带页眉和可滚动主体的高密度面板。
+    description: 480×360 面板，Header 含标题、Badge 与右侧操作，Body 为列表。
+  - id: scrolling
+    title: Body 独立滚动
+    description: 50 行内容在 Body 内滚动，Header 保持可见。
+  - id: no-header
+    title: 仅正文
+    description: 没有 Header 时不产生多余高度或双层内边距。
+  - id: header-actions
+    title: Header 操作
+    description: 5 个 Header 操作在窄容器内保持可达，并与标题共享基线。
 propDefaults: {}
 a11y:
   keyboard:
@@ -61,6 +70,8 @@ keywords:
 ## Overview
 
 Panel 是桌面布局中的高密度表面，可带页眉，主体区域独立滚动。它是常驻容器，不是模态。
+
+Panel、Header 与 Body 使用连续的 `--x-surface`，不叠加 Card 式外边框和重阴影。Header 使用 `--x-chrome-row-height`（36/40/44px）和 `--x-panel-header-padding-inline`；Body 与 Header 共享左对齐轴，并在 CSS 中拥有 `overflow: auto; min-height: 0` 的滚动区域，不写内联 overflow。
 
 ## Usage
 

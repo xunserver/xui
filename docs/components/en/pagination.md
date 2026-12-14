@@ -14,7 +14,13 @@ parts:
 examples:
   - id: basic
     title: Basic usage
-    description: Controlled pagination with the current page, previous, next, and ellipsis.
+    description: Controlled pagination with pageCount=20, current page 7, and siblingCount=1.
+  - id: boundaries
+    title: Page boundaries
+    description: One, two, seven, and ten-thousand pages with siblingCount 0/1/2 at first, middle, and last pages.
+  - id: table
+    title: Table pagination
+    description: Fifty-three records at ten per page keep the table and pagination bar stable while paging.
 propDefaults: {}
 a11y:
   keyboard:
@@ -58,6 +64,8 @@ keywords:
 ## Overview
 
 Pagination renders numbered page controls with ellipses. The application owns the current page.
+
+Every control uses the 28px standard control height (28/32/36px by density) with tabular numerals. The current page uses a neutral fill, stronger border, 600 weight, and `aria-current="page"`, never a large primary-colored block. Previous/next keep the existing text glyphs; no icon runtime is added.
 
 ## Usage
 

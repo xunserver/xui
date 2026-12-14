@@ -33,10 +33,19 @@ parts:
 examples:
   - id: basic
     title: 基础用法
-    description: 单开手风琴：一次只展开一个面板，适合设置项或分组说明。
+    description: 单开手风琴：三个同级设置区，使用薄分隔线而非独立卡片。
   - id: multiple
     title: 多项展开
     description: 多开模式：允许同时展开多个面板，便于对照阅读。
+  - id: states
+    title: 状态对照
+    description: 打开、关闭、禁用与 allowCollapse 收起行为。
+  - id: settings
+    title: 设置内容
+    description: 面板内组合 Field、Input、Textarea 与 Switch，标题与指示器保持稳定。
+  - id: dense
+    title: 窄容器与长内容
+    description: 10 个分组、长标题和长正文在 320px 的 Panel 内独立滚动。
 propDefaults: {}
 a11y:
   keyboard:
@@ -54,7 +63,9 @@ theming:
     - .x-accordion-indicator
     - .x-accordion-item
     - .x-accordion-trigger
-  dataAttributes: []
+  dataAttributes:
+    - data-state
+    - data-disabled
   cssVariables:
     - --accordion-bg
     - --accordion-trigger-hover-bg
@@ -89,6 +100,8 @@ propsZh:
 
 Accordion 把一组同级内容收进可展开的面板。单开模式一次只展开一个面板，多开模式允许同时展开多个；`selectionMode` 决定模式，单开模式下 `allowCollapse` 决定是否允许全部收起。
 
+分组本身是一组共享表面的行：标题行使用 `--x-nav-row-height`、13px medium 文字，行之间用 1px 装饰分隔线，不再把整组画成带边框和圆角的卡片。指示器随展开旋转，但 `aria-expanded` 才是语义来源。
+
 ## Usage
 
 需要把设置项、说明或分组内容收纳起来时，用标题承载摘要，让用户按需展开。
@@ -103,6 +116,8 @@ import { Accordion } from '@xunserver/xui'
   </Accordion.Item>
 </Accordion.Root>
 ```
+
+内容较重时可以把 Accordion 放进 Panel.Body，由 Panel 提供唯一的滚动区域。
 
 Server-safe: 可以从 `@xunserver/xui` 导入命名空间，或从 `@xunserver/xui/accordion` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 

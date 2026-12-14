@@ -23,7 +23,13 @@ parts:
 examples:
   - id: basic
     title: Basic usage
-    description: Use one trigger to expand or collapse a region.
+    description: A collapsed "Advanced options" region that reveals three fields.
+  - id: keep-mounted
+    title: Keep mounted
+    description: keepMounted preserves the input value after the region closes.
+  - id: independent
+    title: Several independent regions in one panel
+    description: Three Collapsible regions in one Panel expand independently.
 propDefaults: {}
 a11y:
   keyboard:
@@ -37,7 +43,9 @@ theming:
     - .x-collapsible-content
     - .x-collapsible-indicator
     - .x-collapsible-trigger
-  dataAttributes: []
+  dataAttributes:
+    - data-state
+    - data-disabled
   cssVariables:
     - --collapsible-trigger-hover-bg
 related:
@@ -63,6 +71,8 @@ keywords:
 ## Overview
 
 Collapsible is one expandable region. Use Accordion when several sections share one selection model.
+
+The trigger is a full-row hit target with the same `--x-nav-row-height`, 13px medium text, and trailing indicator as Accordion. Standalone use adds no group border or card; `aria-expanded` and the `hidden` attribute describe the actual content state.
 
 ## Usage
 
