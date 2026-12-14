@@ -96,16 +96,16 @@ The host needs a Chromium channel that can load extensions and its browser depen
 
 The before design-system full-page image contains the pre-P2 P0 workbench; the after set adds the same `#workbench` section and the new integrated workspace. A true before/after of the new integrated flow is not possible because that composition did not exist at `5c4f74b`; the shared P0 workbench is the same-scene reference.
 
-## Packed-consumer lifecycle evidence (54984ed)
+## Packed-consumer lifecycle evidence (2f9f78d)
 
-[`lifecycle-2f9f78d/`](./lifecycle-2f9f78d/) contains 16 PNGs and `independent-trajectory.json` from the packed tarball consumer, captured by [`lifecycle-capture.mjs`](./lifecycle-capture.mjs) and [`resize-timing-probe.mjs`](./resize-timing-probe.mjs). The consumer loads only the published CSS with no Tailwind or global reset.
+[`lifecycle-2f9f78d/`](./lifecycle-2f9f78d/) contains 16 PNGs and `independent-trajectory.json` from the packed tarball consumer, captured by [`lifecycle-capture.mjs`](./lifecycle-capture.mjs) and [`resize-timing-probe.mjs`](./resize-timing-probe.mjs). The consumer loads only the published CSS with no Tailwind or global reset. The independent probe entry is committed under [`independent-probe/`](./independent-probe/); the timing script bundles it against `artifacts/release/consumer` and serves it on an ephemeral loopback port, so no host-specific probe files are needed.
 
 | Scene | Files | What it proves |
 | --- | --- | --- |
 | Same-value wide | 2 | A consumer `maxWidth: 160px` equal to the fallback survives exit: `maxWidth=160px`, `minWidth=""`, `transform=translateY(2px)` on both menu families |
 | Valid side width | 4 | With 120px side paddings the 80px box sits at x=120–200; with 100px paddings the 120px box sits at x=100–220 |
 | Resize while open | 6 | Single-menu StrictMode probe at the independent 35%/46% position: 360→320→360 keeps the menu open at x=120–240/120px, x=120–200/80px, x=120–240/120px for both families, with no repeated animation frames after settling |
-| Frame timing | 2 JSON runs | [`resize-timing-probe.mjs`](./resize-timing-probe.mjs) samples every animation frame across 360→320→360→320→360: 54/55 frames per family, 0 outside the side paddings and 0 clipped |
+| Frame timing | 2 JSON runs | [`resize-timing-probe.mjs`](./resize-timing-probe.mjs) samples every animation frame across 360→320→360→320→360. The archived run records 55/55 frames per family; reruns vary with wall-clock sampling (for example 54–56), but every run records 0 outside the side paddings and 0 clipped |
 | Context Home | 4 | 320/390 × both themes: Home after the resize/clear cycle focuses the first item, `scrollTop=0`, first-row glyphs 4/4 visible and hit-testable |
 
 Representative images:
@@ -125,6 +125,11 @@ node docs/release/xui-2.0-p2/lifecycle-capture.mjs \
   --base http://127.0.0.1:4191 \
   --out docs/release/xui-2.0-p2/lifecycle-2f9f78d \
   --prefix 2f9f78d --sha 2f9f78d7c4367c35c5ef2737ac7e3547f87da6f8
+
+# Builds/serves independent-probe/ from the packed consumer, then samples both kinds.
+node docs/release/xui-2.0-p2/resize-timing-probe.mjs \
+  --out docs/release/xui-2.0-p2/lifecycle-2f9f78d/independent-trajectory.json \
+  --sha 2f9f78d7c4367c35c5ef2737ac7e3547f87da6f8
 ```
 
 ## Visual-baseline review (69 files)
