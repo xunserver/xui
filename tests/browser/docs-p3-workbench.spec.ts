@@ -257,6 +257,7 @@ test.describe('P3 docs link ink', () => {  test('breadcrumb and toolbar links ke
     for (const theme of ['trading-dark', 'trading-light'] as const) {
       await test.step(theme, async () => {
         await openDocs(page, { theme })
+        await page.mouse.move(1, 1)
         const scene = page.getByTestId('p3-workbench')
         await scene.scrollIntoViewIfNeeded()
 
@@ -266,6 +267,7 @@ test.describe('P3 docs link ink', () => {  test('breadcrumb and toolbar links ke
         )
         await breadcrumbLink.hover()
         expect(await computedColor(breadcrumbLink)).toBe(await tokenColor(page, '--x-foreground'))
+        await page.mouse.move(1, 1)
 
         const toolbarLink = scene.locator('.x-toolbar-link').first()
         expect(await computedColor(toolbarLink)).toBe(await tokenColor(page, '--x-foreground'))
