@@ -23,7 +23,7 @@ import {
   usePortalScopeCapture,
   usePortalScopeState,
 } from '../context/portal-scope.js'
-import { EngineContextMenu } from '../engine/adapter.js'
+import { EngineContextMenu, EngineUseReadableSubmenu } from '../engine/adapter.js'
 import {
   claimEscape,
   isEscapeLayerActive,
@@ -32,7 +32,6 @@ import {
 import { ScopedPortalContent } from '../scoped-portal.js'
 import { useControllableState } from '../state/use-controllable-state.js'
 import { useOpenState } from '../state/use-open-state.js'
-import { useReadableSubmenu } from './use-readable-submenu.js'
 
 const ContextMenuLayerContext = createContext<symbol | null>(null)
 
@@ -219,7 +218,7 @@ export const ContextMenuOverlaySubContent = forwardRef<
   const layer = useContext(ContextMenuLayerContext)
   const contentRef = useRef<HTMLDivElement | null>(null)
   const mergedRef = useMemo(() => mergeRefs(ref, contentRef), [ref])
-  useReadableSubmenu(contentRef, keepInView, viewportPadding)
+  EngineUseReadableSubmenu(contentRef, keepInView, viewportPadding)
   return (
     <EngineContextMenu.SubContent
       {...props}
