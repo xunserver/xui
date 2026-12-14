@@ -96,9 +96,9 @@ The host needs a Chromium channel that can load extensions and its browser depen
 
 The before design-system full-page image contains the pre-P2 P0 workbench; the after set adds the same `#workbench` section and the new integrated workspace. A true before/after of the new integrated flow is not possible because that composition did not exist at `5c4f74b`; the shared P0 workbench is the same-scene reference.
 
-## Visual-baseline review (57 files)
+## Visual-baseline review (69 files)
 
-`pnpm test:visual` compared 382 committed baselines. **57** changed in the P2 implementation and were reviewed by category before `frozen-visual.json` was updated. The review-fix commits were re-run against the same baselines and introduced **no new visual drift**.
+`pnpm test:visual` compared 382 committed baselines. **57** changed in the P2 implementation and were reviewed by category before `frozen-visual.json` was updated. The review-fix commits were re-run against the same baselines and introduced **no new visual drift**. The menu `border-box` fix then changed **12** further open-menu baselines (Dropdown/Context in no-tailwind, company-theme, next-rsc, and visual-theme). They were reviewed: the outer width shrinks by the container padding and border (170→160 compact/default, 174→160 comfortable) while text, colors, and row heights stay unchanged; the updated baselines are committed.
 
 | Category | Files | Size / diff | Explanation |
 | --- | --- | --- | --- |
@@ -107,12 +107,13 @@ The before design-system full-page image contains the pre-P2 P0 workbench; the a
 | `context-menu--*--open` | 6 | +12px height (3 rows) / +4px width comfortable | Menu rows 24→28 compact; comfortable container padding 4→6 |
 | `drawer--*--open` | 6 | 385→449 wide | 24rem→28rem; raised surface replaces the tinted header band |
 | `dropdown-menu--*--open` | 6 | +24px height (6 rows) / +4px width comfortable | Menu rows 24→28 compact; stable leading column and container padding |
+| `context-menu` / `dropdown-menu` open (border-box) | 12 | Width 170→160 compact/default, 174→160 comfortable; height unchanged | Outer box now includes container padding and border; content and colors identical |
 | `empty-state--*` | 7 | 1280×145→129, full repaint | Block padding 32→24; icon 36→32 |
 | `progress--*` | 8 | Same box; fill/track repaint | 8→6px track; `--x-surface-sunken`→`--x-muted`; foreground-mixed fill |
 | `toast--*` | 4 | 352×55→63 | 8→12px padding; neutral border with a 3px tone accent |
 | `tooltip--*` | 6 | 146×33→138×29 | Padding 8×12→6×8; same 12px text |
 
-No size change occurred in Dialog, Popover, Skeleton, Spinner, or non-open menu baselines.
+No other size change occurred in Dialog, Popover, Skeleton, Spinner, or non-open menu baselines.
 
 ## Rendered contrast
 
@@ -245,7 +246,7 @@ Environment: Node 24.21.0, pnpm 11.25.0, Playwright Chromium 140.0.7339.16.
 pnpm verify                 -> PASS (892 unit/architecture/docs tests, build, typecheck, consumer, pack, contracts, four timezones)
 pnpm docs:check             -> PASS
 pnpm test:docs              -> PASS (157 tests)
-pnpm test:visual            -> PASS (18 passed, 12 skipped; 57 reviewed baselines, no new drift)
+pnpm test:visual            -> PASS (18 passed, 12 skipped; 69 reviewed baselines, no new drift)
 pnpm test:browser           -> PASS (584 passed, 843 skipped, 0 failed)
 pnpm verify:release         -> PASS (packed consumer build, SSR, 7 release tests)
 node capture.mjs --mode after        -> 296 images

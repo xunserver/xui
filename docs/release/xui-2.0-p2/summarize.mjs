@@ -78,9 +78,9 @@ const counts = {
     groups: extraGroups,
   },
   visualBaselines: {
-    total: 57,
+    total: 69,
     review:
-      'Ran X_VISUAL_BASELINES=1 with the updated package; the 57 changed baselines from the P2 implementation remain the reviewed set. No new visual drift was introduced by the review fixes.',
+      'Ran X_VISUAL_BASELINES=1 with the updated package; 57 P2 baselines plus 12 menu border-box baselines were reviewed and updated. The frozen set shows no new visual drift.',
   },
 }
 
