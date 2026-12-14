@@ -92,24 +92,33 @@ import Example89 from '@xunserver/xui-docs-examples/toast/tones'
 import Example90 from '@xunserver/xui-docs-examples/toast/queue'
 import Example91 from '@xunserver/xui-docs-examples/toast/container'
 import Example92 from '@xunserver/xui-docs-examples/avatar/basic'
-import Example93 from '@xunserver/xui-docs-examples/badge/basic'
-import Example94 from '@xunserver/xui-docs-examples/card/basic'
-import Example95 from '@xunserver/xui-docs-examples/description-list/basic'
-import Example96 from '@xunserver/xui-docs-examples/kbd/basic'
-import Example97 from '@xunserver/xui-docs-examples/separator/basic'
-import Example98 from '@xunserver/xui-docs-examples/panel/basic'
-import Example99 from '@xunserver/xui-docs-examples/resizable/basic'
-import Example100 from '@xunserver/xui-docs-examples/resizable/nested'
-import Example101 from '@xunserver/xui-docs-examples/toolbar/basic'
-import Example102 from '@xunserver/xui-docs-examples/toolbar/states'
-import Example103 from '@xunserver/xui-docs-examples/table/basic'
-import Example104 from '@xunserver/xui-docs-examples/locale/basic'
-import Example105 from '@xunserver/xui-docs-examples/visually-hidden/basic'
-import Example106 from '@xunserver/xui-docs-examples/data-grid/basic'
-import Example107 from '@xunserver/xui-docs-examples/data-grid/columns'
-import Example108 from '@xunserver/xui-docs-examples/data-grid/controlled'
-import Example109 from '@xunserver/xui-docs-examples/data-grid/realtime'
-import Example110 from '@xunserver/xui-docs-examples/data-grid/manual-sorting'
+import Example93 from '@xunserver/xui-docs-examples/avatar/matrix'
+import Example94 from '@xunserver/xui-docs-examples/badge/basic'
+import Example95 from '@xunserver/xui-docs-examples/badge/long'
+import Example96 from '@xunserver/xui-docs-examples/card/basic'
+import Example97 from '@xunserver/xui-docs-examples/card/stats'
+import Example98 from '@xunserver/xui-docs-examples/description-list/basic'
+import Example99 from '@xunserver/xui-docs-examples/description-list/detail'
+import Example100 from '@xunserver/xui-docs-examples/kbd/basic'
+import Example101 from '@xunserver/xui-docs-examples/kbd/platforms'
+import Example102 from '@xunserver/xui-docs-examples/separator/basic'
+import Example103 from '@xunserver/xui-docs-examples/separator/toolbar'
+import Example104 from '@xunserver/xui-docs-examples/panel/basic'
+import Example105 from '@xunserver/xui-docs-examples/resizable/basic'
+import Example106 from '@xunserver/xui-docs-examples/resizable/nested'
+import Example107 from '@xunserver/xui-docs-examples/resizable/vertical'
+import Example108 from '@xunserver/xui-docs-examples/toolbar/basic'
+import Example109 from '@xunserver/xui-docs-examples/toolbar/states'
+import Example110 from '@xunserver/xui-docs-examples/toolbar/vertical'
+import Example111 from '@xunserver/xui-docs-examples/table/basic'
+import Example112 from '@xunserver/xui-docs-examples/table/wide'
+import Example113 from '@xunserver/xui-docs-examples/locale/basic'
+import Example114 from '@xunserver/xui-docs-examples/visually-hidden/basic'
+import Example115 from '@xunserver/xui-docs-examples/data-grid/basic'
+import Example116 from '@xunserver/xui-docs-examples/data-grid/columns'
+import Example117 from '@xunserver/xui-docs-examples/data-grid/controlled'
+import Example118 from '@xunserver/xui-docs-examples/data-grid/realtime'
+import Example119 from '@xunserver/xui-docs-examples/data-grid/manual-sorting'
 
 export const examples: Readonly<Record<string, ComponentType>> = {
   'button/basic': Example1,
@@ -204,24 +213,33 @@ export const examples: Readonly<Record<string, ComponentType>> = {
   'toast/queue': Example90,
   'toast/container': Example91,
   'avatar/basic': Example92,
-  'badge/basic': Example93,
-  'card/basic': Example94,
-  'description-list/basic': Example95,
-  'kbd/basic': Example96,
-  'separator/basic': Example97,
-  'panel/basic': Example98,
-  'resizable/basic': Example99,
-  'resizable/nested': Example100,
-  'toolbar/basic': Example101,
-  'toolbar/states': Example102,
-  'table/basic': Example103,
-  'locale/basic': Example104,
-  'visually-hidden/basic': Example105,
-  'data-grid/basic': Example106,
-  'data-grid/columns': Example107,
-  'data-grid/controlled': Example108,
-  'data-grid/realtime': Example109,
-  'data-grid/manual-sorting': Example110,
+  'avatar/matrix': Example93,
+  'badge/basic': Example94,
+  'badge/long': Example95,
+  'card/basic': Example96,
+  'card/stats': Example97,
+  'description-list/basic': Example98,
+  'description-list/detail': Example99,
+  'kbd/basic': Example100,
+  'kbd/platforms': Example101,
+  'separator/basic': Example102,
+  'separator/toolbar': Example103,
+  'panel/basic': Example104,
+  'resizable/basic': Example105,
+  'resizable/nested': Example106,
+  'resizable/vertical': Example107,
+  'toolbar/basic': Example108,
+  'toolbar/states': Example109,
+  'toolbar/vertical': Example110,
+  'table/basic': Example111,
+  'table/wide': Example112,
+  'locale/basic': Example113,
+  'visually-hidden/basic': Example114,
+  'data-grid/basic': Example115,
+  'data-grid/columns': Example116,
+  'data-grid/controlled': Example117,
+  'data-grid/realtime': Example118,
+  'data-grid/manual-sorting': Example119,
 }
 
 export function getExample(slug: string, id: string): ComponentType | undefined {

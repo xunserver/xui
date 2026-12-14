@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceHash": "sha256:0c003f057680a914f36bddd68e2e3da15e444968ddc198630fb994578c265f47",
+  "sourceHash": "sha256:19acf858555a1e226c062fec5ede6f821b2ff9dd3c8d0da0f5b03d623500ca09",
   "generatedBy": "scripts/docs/build.mjs",
   "releaseStage": "pre-1.0",
   "defaultLocale": "zh-CN",
@@ -14340,14 +14340,18 @@
       ],
       "notes": [
         "Provide alt for the image; the initials fallback should derive a stable short form from the name.",
+        "sm/md/lg are fixed at 20/28/36px and independent of density; changing size never changes the API.",
         "Avatar itself is not focusable or clickable; place it inside a button or link when it opens an account menu.",
         "Hide purely decorative avatars from assistive technology to avoid repeating the name.",
+        "Images use object-fit: cover; the fallback uses a neutral low-saturation surface with readable foreground.",
         "Do not carry critical state in an Avatar; use Badge or separate text."
       ],
       "notesZh": [
         "提供 alt 描述图片内容；首字母回退应能从名称得到稳定缩写。",
+        "sm/md/lg 固定为 20/28/36px，与密度无关；尺寸变化不改变 API。",
         "Avatar 本身不可聚焦、不可点击；需要打开账户菜单时把 Avatar 放进按钮或链接。",
         "纯装饰头像应设置空 alt 或从辅助技术隐藏，避免重复朗读姓名。",
+        "图片使用 object-fit: cover 填满容器；回退使用中性低饱和背景和可读前景。",
         "不要在 Avatar 中承载关键状态；状态标签用 Badge 或独立文本。"
       ],
       "keywords": [
@@ -14537,6 +14541,16 @@
           "path": "docs/components/examples/avatar/basic.tsx",
           "publishedPath": "docs/examples/avatar/basic.tsx",
           "source": "import { Avatar } from '@xunserver/xui'\n\nexport default function AvatarBasic() {\n  return (\n    <div data-testid=\"example-avatar-basic\">\n      <Avatar name=\"Ada Lovelace\" size=\"md\" />\n      <Avatar name=\"Grace Hopper\" size=\"lg\" shape=\"square\" />\n    </div>\n  )\n}\n"
+        },
+        {
+          "id": "matrix",
+          "title": "Sizes and shapes",
+          "titleZh": "尺寸与形状",
+          "description": "sm, md, and lg with circle and square; sizes stay fixed across densities.",
+          "descriptionZh": "sm、md、lg 与圆形、方形组合，尺寸固定不随密度变化。",
+          "path": "docs/components/examples/avatar/matrix.tsx",
+          "publishedPath": "docs/examples/avatar/matrix.tsx",
+          "source": "import { Avatar } from '@xunserver/xui'\n\nexport default function AvatarMatrix() {\n  return (\n    <div\n      data-testid=\"example-avatar-matrix\"\n      style={{ display: 'grid', gap: 12, justifyItems: 'start' }}\n    >\n      <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>\n        <Avatar size=\"sm\" name=\"Alex Chen\" />\n        <Avatar size=\"sm\" name=\"Alex Chen\" shape=\"square\" />\n      </div>\n      <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>\n        <Avatar size=\"md\" name=\"杨小明\" />\n        <Avatar size=\"md\" name=\"杨小明\" shape=\"square\" />\n      </div>\n      <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>\n        <Avatar size=\"lg\" name=\"A\" />\n        <Avatar size=\"lg\" name=\"A\" shape=\"square\" />\n      </div>\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -14575,15 +14589,19 @@
       ],
       "notes": [
         "Badge is static text, not a control; use a button or link when interaction is needed.",
+        "The height stays at 20px with 11px text, a fine radius, and 6px inline padding; long text does not force it taller.",
         "Keep badge copy short; move longer explanations to Alert or body text.",
         "Pair color with text so tone is not the only signal.",
-        "Explain what a count badge counts; do not leave screen readers with a bare number."
+        "Explain what a count badge counts; do not leave screen readers with a bare number.",
+        "The"
       ],
       "notesZh": [
         "Badge 是静态文本，不可点击；需要交互时使用按钮或链接。",
+        "高度固定为 20px、字号 11px、细圆角与 6px 水平内边距；长文本不强行变高。",
         "不要把长句塞进 Badge；超过几个词的状态应改用 Alert 或正文说明。",
         "颜色之外还应提供文字，避免只靠语气区分状态。",
-        "计数徽标要说明计数含义，避免读屏器只读到一个数字。"
+        "计数徽标要说明计数含义，避免读屏器只读到一个数字。",
+        "#80 的 `info` 语气映射到现有公开 union 的 `primary`；不新增 `info` prop 值。"
       ],
       "keywords": [
         "badge",
@@ -14685,6 +14703,16 @@
           "path": "docs/components/examples/badge/basic.tsx",
           "publishedPath": "docs/examples/badge/basic.tsx",
           "source": "import { Badge } from '@xunserver/xui'\n\nexport default function BadgeBasic() {\n  return (\n    <div data-testid=\"example-badge-basic\">\n      <Badge tone=\"neutral\">Neutral</Badge> <Badge tone=\"primary\">Primary</Badge>{' '}\n      <Badge tone=\"success\">Filled</Badge> <Badge tone=\"warning\">Partial</Badge>{' '}\n      <Badge tone=\"danger\">Rejected</Badge>\n    </div>\n  )\n}\n"
+        },
+        {
+          "id": "long",
+          "title": "Long text and counts",
+          "titleZh": "长文本与计数",
+          "description": "Long Chinese, long English, and counts keep a stable height.",
+          "descriptionZh": "长中文、长英文和计数徽标保持稳定高度。",
+          "path": "docs/components/examples/badge/long.tsx",
+          "publishedPath": "docs/examples/badge/long.tsx",
+          "source": "import { Badge } from '@xunserver/xui'\n\nexport default function BadgeLong() {\n  return (\n    <div\n      data-testid=\"example-badge-long\"\n      style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}\n    >\n      <Badge tone=\"neutral\">1</Badge>\n      <Badge tone=\"neutral\">9</Badge>\n      <Badge tone=\"neutral\">99</Badge>\n      <Badge tone=\"neutral\">999+</Badge>\n      <Badge tone=\"primary\">等待交易所确认</Badge>\n      <Badge tone=\"warning\">Awaiting exchange confirmation</Badge>\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -14725,12 +14753,16 @@
         "Card is a surface container, not a clickable component; put links or buttons in the title or a dedicated area.",
         "Do not use Card for page layout; leave layout to Tailwind or Panel.",
         "One card should express one topic; do not mix unrelated tasks.",
+        "Padding follows `--x-card-padding` (12/16/20px); Header, Content, and Footer add no default section borders.",
+        "Missing optional parts should leave no ghost padding or empty strip; the card itself is not a tab stop.",
         "Use Collapsible for collapsible content and Dialog for modal content."
       ],
       "notesZh": [
         "Card 是表面容器，不是可点击组件；需要整卡点击时把链接或按钮放进标题或独立区域。",
         "不要用 Card 做页面主布局；布局交给 Tailwind 或 Panel。",
         "一个卡片只表达一个主题，不要把多个无关任务塞进同一张卡。",
+        "内边距跟随 `--x-card-padding`（12/16/20px）；Header、Content、Footer 默认不再各加一层边框。",
+        "缺少某个可选部件时不应留下幽灵内边距或空白条；卡片本身不进入 Tab 顺序。",
         "需要可折叠内容时用 Collapsible，需要模态内容时用 Dialog。"
       ],
       "keywords": [
@@ -14991,6 +15023,16 @@
           "path": "docs/components/examples/card/basic.tsx",
           "publishedPath": "docs/examples/card/basic.tsx",
           "source": "import { Badge, Card } from '@xunserver/xui'\n\nexport default function CardBasic() {\n  return (\n    <div data-testid=\"example-card-basic\">\n      <Card.Root>\n        <Card.Header>\n          <Card.Title>Account summary</Card.Title>\n          <Card.Description>Today</Card.Description>\n        </Card.Header>\n        <Card.Content>Balance and exposure.</Card.Content>\n        <Card.Footer>\n          <Badge tone=\"success\">Healthy</Badge>\n        </Card.Footer>\n      </Card.Root>\n    </div>\n  )\n}\n"
+        },
+        {
+          "id": "stats",
+          "title": "Statistics summary",
+          "titleZh": "统计摘要",
+          "description": "A standalone statistics card with a main value, helper text, and footer.",
+          "descriptionZh": "带主值、辅助值和页脚的独立统计卡片。",
+          "path": "docs/components/examples/card/stats.tsx",
+          "publishedPath": "docs/examples/card/stats.tsx",
+          "source": "import { Badge, Card } from '@xunserver/xui'\n\nexport default function CardStats() {\n  return (\n    <div data-testid=\"example-card-stats\" style={{ display: 'grid', gap: 12, gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))' }}>\n      <Card.Root>\n        <Card.Header>\n          <Card.Title>Execution stats</Card.Title>\n          <Card.Description>Last 24 hours</Card.Description>\n        </Card.Header>\n        <Card.Content>\n          <p style={{ margin: 0, fontSize: 28, fontWeight: 600, fontVariantNumeric: 'tabular-nums' }}>\n            128\n          </p>\n          <p style={{ margin: 0, color: 'var(--x-muted-foreground)', fontSize: 12 }}>\n            124 succeeded / 4 failed\n          </p>\n        </Card.Content>\n        <Card.Footer>\n          <a href=\"#components\">View details</a>\n        </Card.Footer>\n      </Card.Root>\n      <Card.Root>\n        <Card.Header>\n          <Card.Title>Status</Card.Title>\n          <Card.Description>Current run</Card.Description>\n        </Card.Header>\n        <Card.Content>\n          <Badge tone=\"success\">Healthy</Badge>\n        </Card.Content>\n      </Card.Root>\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -15031,13 +15073,15 @@
         "DescriptionList is read-only and does not carry inputs or editing.",
         "Use Table for sortable, comparable columns and DataGrid for large datasets.",
         "Every term must have a description; do not use empty dd placeholders.",
-        "Layout belongs to the surrounding container; do not treat DescriptionList as a grid system."
+        "Terms use 12px muted foreground and descriptions use 13px foreground; values can combine Badge, Kbd, and links.",
+        "Wide detail areas keep two aligned columns and narrow areas stack naturally; layout still belongs to the surrounding container, so do not treat DescriptionList as a grid system."
       ],
       "notesZh": [
         "DescriptionList 是只读展示，不承载输入或编辑。",
         "需要可排序、可比较的多列数据时用 Table；需要批量数据时用 DataGrid。",
         "术语与描述必须一一对应，不要用空 dd 占位。",
-        "布局由外部容器控制；不要把 DescriptionList 当作网格系统。"
+        "term 使用 12px muted foreground，description 使用 13px foreground；值可以组合 Badge、Kbd 和链接。",
+        "宽详情区保持两列对齐，窄区自然堆叠；布局仍由外部容器控制，不要把 DescriptionList 当作网格系统。"
       ],
       "keywords": [
         "definition",
@@ -15147,6 +15191,16 @@
           "path": "docs/components/examples/description-list/basic.tsx",
           "publishedPath": "docs/examples/description-list/basic.tsx",
           "source": "import { DescriptionList } from '@xunserver/xui'\n\nexport default function DescriptionListBasic() {\n  return (\n    <div data-testid=\"example-description-list-basic\">\n      <DescriptionList.Root>\n        <DescriptionList.Term>Symbol</DescriptionList.Term>\n        <DescriptionList.Description>AAPL</DescriptionList.Description>\n        <DescriptionList.Term>Quantity</DescriptionList.Term>\n        <DescriptionList.Description>10</DescriptionList.Description>\n      </DescriptionList.Root>\n    </div>\n  )\n}\n"
+        },
+        {
+          "id": "detail",
+          "title": "Detail pairs",
+          "titleZh": "详情键值",
+          "description": "Eight detail pairs with Badge, Kbd, a link, a long ID, and an empty value.",
+          "descriptionZh": "八组详情，包含 Badge、Kbd、链接、长 ID 和空值。",
+          "path": "docs/components/examples/description-list/detail.tsx",
+          "publishedPath": "docs/examples/description-list/detail.tsx",
+          "source": "import { Badge, DescriptionList, Kbd } from '@xunserver/xui'\n\nexport default function DescriptionListDetail() {\n  return (\n    <div data-testid=\"example-description-list-detail\">\n      <DescriptionList.Root>\n        <DescriptionList.Term>Strategy</DescriptionList.Term>\n        <DescriptionList.Description>\n          <a href=\"#components\">Mean reversion</a>\n        </DescriptionList.Description>\n        <DescriptionList.Term>Strategy ID</DescriptionList.Term>\n        <DescriptionList.Description>\n          STR-001-8F3A9C1E7B2D4F6A8C0E2B4D6F8A0C2E\n        </DescriptionList.Description>\n        <DescriptionList.Term>Status</DescriptionList.Term>\n        <DescriptionList.Description>\n          <Badge tone=\"success\">Running</Badge>\n        </DescriptionList.Description>\n        <DescriptionList.Term>Created</DescriptionList.Term>\n        <DescriptionList.Description>2026-12-01 09:30</DescriptionList.Description>\n        <DescriptionList.Term>Updated</DescriptionList.Term>\n        <DescriptionList.Description>2026-12-14 13:45</DescriptionList.Description>\n        <DescriptionList.Term>Frequency</DescriptionList.Term>\n        <DescriptionList.Description>\n          <Kbd>⌘</Kbd> + <Kbd>K</Kbd>\n        </DescriptionList.Description>\n        <DescriptionList.Term>Version</DescriptionList.Term>\n        <DescriptionList.Description>3.4.0</DescriptionList.Description>\n        <DescriptionList.Term>Notes</DescriptionList.Term>\n        <DescriptionList.Description>—</DescriptionList.Description>\n      </DescriptionList.Root>\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -15185,14 +15239,18 @@
       ],
       "notes": [
         "Kbd is explanatory text; it does not listen for keys or register shortcuts.",
+        "The visual height stays at 20px with 11px text, mono type, a hairline border, and a light fill; the label is centered.",
         "Match the platform behavior; do not mix macOS and Windows conventions.",
         "Do not use Kbd as a button; use Button for clickable actions.",
+        "Long names such as PageDown and Backspace keep their natural width without shifting the baseline.",
         "Screen readers treat Kbd as text; add context such as \"press\" when needed."
       ],
       "notesZh": [
         "Kbd 是说明文本，不监听键盘事件，也不注册快捷键。",
+        "视觉高度固定为 20px、字号 11px，使用等宽字体、细边界和浅填充；按键文字居中。",
         "按键名称应与平台实际行为一致，不要在 macOS 与 Windows 之间混用文案。",
         "不要把 Kbd 当作按钮；需要可点击操作时用 Button。",
+        "PageDown、Backspace 等长键名保持自然宽度，不导致基线错位。",
         "读屏器会把 Kbd 当普通文本；必要时在上下文中补充“按”或“快捷键”说明。"
       ],
       "keywords": [
@@ -15262,6 +15320,16 @@
           "path": "docs/components/examples/kbd/basic.tsx",
           "publishedPath": "docs/examples/kbd/basic.tsx",
           "source": "import { Kbd } from '@xunserver/xui'\n\nexport default function KbdBasic() {\n  return (\n    <div data-testid=\"example-kbd-basic\">\n      <Kbd>Ctrl</Kbd> + <Kbd>K</Kbd>\n    </div>\n  )\n}\n"
+        },
+        {
+          "id": "platforms",
+          "title": "Platform combinations",
+          "titleZh": "平台组合键",
+          "description": "macOS and Windows/Linux combinations plus long names such as PageDown.",
+          "descriptionZh": "macOS 与 Windows/Linux 的组合键，以及 PageDown 等长键名。",
+          "path": "docs/components/examples/kbd/platforms.tsx",
+          "publishedPath": "docs/examples/kbd/platforms.tsx",
+          "source": "import { Kbd } from '@xunserver/xui'\n\nexport default function KbdPlatforms() {\n  return (\n    <div\n      data-testid=\"example-kbd-platforms\"\n      style={{ display: 'grid', gap: 8, justifyItems: 'start' }}\n    >\n      <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>\n        <span>macOS</span>\n        <Kbd>⌘</Kbd>\n        <span aria-hidden=\"true\">+</span>\n        <Kbd>K</Kbd>\n      </div>\n      <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>\n        <span>Windows / Linux</span>\n        <Kbd>Ctrl</Kbd>\n        <span aria-hidden=\"true\">+</span>\n        <Kbd>K</Kbd>\n      </div>\n      <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>\n        <Kbd>PageDown</Kbd>\n        <Kbd>Backspace</Kbd>\n        <Kbd>Shift</Kbd>\n        <span aria-hidden=\"true\">+</span>\n        <Kbd>Enter</Kbd>\n      </div>\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -15300,12 +15368,16 @@
       ],
       "notes": [
         "Set decorative on purely visual rules so screen readers do not announce a meaningless separator.",
+        "The line is a 1px low-noise decorative color; it does not use the default hr double line, shadow, or extra margins.",
+        "Inside a toolbar a vertical divider stays 16–20px tall and optically centered without touching the edges.",
         "Separator does not own spacing; keep spacing in the layout.",
         "Do not simulate table borders with multiple separators; use Table.",
         "A vertical separator needs a parent with a defined height."
       ],
       "notesZh": [
         "纯装饰分隔线设置 decorative，避免读屏器读出无意义的分隔符。",
+        "线条为 1px 低噪声装饰色；不使用默认 hr 的双线、阴影或额外内外边距。",
+        "垂直分隔线在工具条内保持 16–20px 的视觉长度并光学居中，不顶住上下边缘。",
         "Separator 不负责间距；间距仍由布局控制。",
         "不要用多条分隔线模拟表格边框；表格用 Table。",
         "垂直分隔线需要父容器有明确高度。"
@@ -15403,6 +15475,16 @@
           "path": "docs/components/examples/separator/basic.tsx",
           "publishedPath": "docs/examples/separator/basic.tsx",
           "source": "import { Separator } from '@xunserver/xui'\n\nexport default function SeparatorBasic() {\n  return (\n    <div data-testid=\"example-separator-basic\" style={{ display: 'flex', gap: 12 }}>\n      <span>Left</span>\n      <Separator orientation=\"vertical\" />\n      <span>Right</span>\n      <Separator />\n    </div>\n  )\n}\n"
+        },
+        {
+          "id": "toolbar",
+          "title": "Toolbar dividers",
+          "titleZh": "工具条分隔",
+          "description": "Use 1px vertical dividers between toolbar groups and compare decorative and semantic roles.",
+          "descriptionZh": "在工具栏组之间使用 1px 垂直分隔线，并区分装饰与非装饰语义。",
+          "path": "docs/components/examples/separator/toolbar.tsx",
+          "publishedPath": "docs/examples/separator/toolbar.tsx",
+          "source": "import { Separator, Toolbar } from '@xunserver/xui'\n\nexport default function SeparatorToolbar() {\n  return (\n    <div data-testid=\"example-separator-toolbar\">\n      <Toolbar.Root aria-label=\"Records toolbar\">\n        <Toolbar.Item>Refresh</Toolbar.Item>\n        <Toolbar.Item>Filter</Toolbar.Item>\n        <Separator orientation=\"vertical\" />\n        <Toolbar.Item>View</Toolbar.Item>\n        <Separator orientation=\"vertical\" decorative />\n        <Toolbar.Item>Export</Toolbar.Item>\n      </Toolbar.Root>\n      <Separator />\n      <p>Content below the horizontal divider.</p>\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -15659,12 +15741,16 @@
         "Sizes require explicit units (%, px, rem); unitless numbers are not guessed.",
         "Layout persistence belongs to the application; XUI does not store layouts.",
         "Keyboard users must resize with arrow keys; Home/End move to the limits.",
+        "The resting handle is a 1px low-noise divider; the pointer target grows to about 9px without a thick cylinder or permanent highlight.",
+        "Adjacent panels share one seam; do not wrap every pane in another heavy card.",
         "Do not use Resizable as a general grid; use Tailwind for fixed layouts."
       ],
       "notesZh": [
         "尺寸必须带明确单位（%、px、rem）；无单位数字不会被猜测。",
         "布局持久化属于应用；XUI 不保存布局。",
         "键盘用户必须能用方向键调整手柄；Home/End 移到极限。",
+        "静止手柄是 1px 低噪声分隔线；可操作命中区约 9px，不靠粗圆柱或永久高亮表达可拖动。",
+        "相邻 Panel 共用一条接缝；不要为每一个 Pane 再包一层厚重卡片。",
         "不要用 Resizable 做普通栅格；固定布局交给 Tailwind。"
       ],
       "keywords": [
@@ -16026,6 +16112,16 @@
           "path": "docs/components/examples/resizable/nested.tsx",
           "publishedPath": "docs/examples/resizable/nested.tsx",
           "source": "import { Resizable } from '@xunserver/xui'\n\nexport default function ResizableNested() {\n  return (\n    <div data-testid=\"example-resizable-nested\" style={{ height: 220 }}>\n      <Resizable.Root style={{ height: '100%' }}>\n        <Resizable.Panel id=\"left\" initialSize=\"50%\">\n          <Resizable.Root orientation=\"vertical\" style={{ height: '100%' }}>\n            <Resizable.Panel id=\"top\" initialSize=\"50%\">\n              Top\n            </Resizable.Panel>\n            <Resizable.Handle aria-label=\"Resize top panel\" />\n            <Resizable.Panel id=\"bottom\">Bottom</Resizable.Panel>\n          </Resizable.Root>\n        </Resizable.Panel>\n        <Resizable.Handle aria-label=\"Resize left panel\" />\n        <Resizable.Panel id=\"right\" disabled>\n          Disabled\n        </Resizable.Panel>\n      </Resizable.Root>\n    </div>\n  )\n}\n"
+        },
+        {
+          "id": "vertical",
+          "title": "Vertical split",
+          "titleZh": "垂直分栏",
+          "description": "Two stacked panels whose handle direction matches the keyboard axis.",
+          "descriptionZh": "上下两个面板，手柄方向与键盘操作一致。",
+          "path": "docs/components/examples/resizable/vertical.tsx",
+          "publishedPath": "docs/examples/resizable/vertical.tsx",
+          "source": "import { Resizable } from '@xunserver/xui'\n\nexport default function ResizableVertical() {\n  return (\n    <div data-testid=\"example-resizable-vertical\" style={{ height: 220 }}>\n      <Resizable.Root orientation=\"vertical\" style={{ height: '100%' }}>\n        <Resizable.Panel id=\"top\" initialSize=\"50%\" minimum=\"30%\">\n          <div style={{ padding: 12 }}>Top</div>\n        </Resizable.Panel>\n        <Resizable.Handle aria-label=\"Resize vertical panels\" />\n        <Resizable.Panel id=\"bottom\" minimum=\"30%\">\n          <div style={{ padding: 12 }}>Bottom</div>\n        </Resizable.Panel>\n      </Resizable.Root>\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -16062,13 +16158,17 @@
       ],
       "notes": [
         "Toolbar.Root requires an aria-label that explains the toolbar purpose.",
-        "Toolbars are for actions, not form fields or long content.",
+        "A single toolbar row uses `--x-chrome-row-height` (36/40/44px) and actions use `--x-control-height-md` (28/32/36px).",
+        "Keep 2–4px gaps inside groups and use a low-noise Separator between groups; actions stay transparent or neutral by default.",
+        "Toolbars are for actions, not form fields or long content; place a search input in an adjacent region.",
         "Use ButtonGroup for joined layout without roving focus.",
         "Keep disabled items out of the focus order and explain why they are unavailable."
       ],
       "notesZh": [
         "Toolbar.Root 必须有 aria-label，说明工具栏用途。",
-        "工具栏适合动作，不适合表单字段或长内容。",
+        "单行工具栏使用 `--x-chrome-row-height`（36/40/44px），操作使用 `--x-control-height-md`（28/32/36px）。",
+        "组内间距 2–4px，组间使用低噪声 Separator；默认操作保持透明或中性，避免整条工具栏都是实心主色。",
+        "工具栏适合动作，不适合表单字段或长内容；搜索输入应放在相邻的独立区域。",
         "需要贴合排列但不需要漫游焦点时用 ButtonGroup。",
         "禁用项仍应保留在焦点顺序之外，并说明不可用原因。"
       ],
@@ -16375,6 +16475,16 @@
           "path": "docs/components/examples/toolbar/states.tsx",
           "publishedPath": "docs/examples/toolbar/states.tsx",
           "source": "import { Toolbar } from '@xunserver/xui'\n\nexport default function ToolbarStates() {\n  return (\n    <div data-testid=\"example-toolbar-states\">\n      <Toolbar.Root aria-label=\"Formatting toolbar\">\n        <Toolbar.Item>Bold</Toolbar.Item>\n        <Toolbar.Item loading>Saving</Toolbar.Item>\n        <Toolbar.Separator />\n        <Toolbar.Item disabled>Disabled</Toolbar.Item>\n        <Toolbar.Link href=\"#components\">Components</Toolbar.Link>\n      </Toolbar.Root>\n    </div>\n  )\n}\n"
+        },
+        {
+          "id": "vertical",
+          "title": "Vertical toolbar",
+          "titleZh": "垂直工具栏",
+          "description": "Five icon actions move with up/down arrows, and separators follow the orientation.",
+          "descriptionZh": "五个图标操作使用上下方向键移动，分隔线随方向切换。",
+          "path": "docs/components/examples/toolbar/vertical.tsx",
+          "publishedPath": "docs/examples/toolbar/vertical.tsx",
+          "source": "import { Toolbar } from '@xunserver/xui'\n\nexport default function ToolbarVertical() {\n  return (\n    <div data-testid=\"example-toolbar-vertical\">\n      <Toolbar.Root aria-label=\"Vertical editor toolbar\" orientation=\"vertical\">\n        <Toolbar.Item aria-label=\"Bold\">B</Toolbar.Item>\n        <Toolbar.Item aria-label=\"Italic\">I</Toolbar.Item>\n        <Toolbar.Separator />\n        <Toolbar.Item aria-label=\"Align left\">L</Toolbar.Item>\n        <Toolbar.Item aria-label=\"Align center\">C</Toolbar.Item>\n        <Toolbar.Item aria-label=\"Align right\" disabled>\n          R\n        </Toolbar.Item>\n      </Toolbar.Root>\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -16413,12 +16523,16 @@
         "Use DataGrid for large datasets, fixed row heights, and virtual scrolling; Table does not virtualize.",
         "Table does not own sorting, filtering, or selection state; the application implements those.",
         "Every data column should have a header; do not use Table for layout.",
+        "Headers and short rows are 28/32/36px (`--x-table-row-height`), and cells use 8/10/12px inline padding (`--x-cell-padding-inline`).",
+        "Numeric alignment is applied by the application with right alignment and tabular numerals; the component adds no alignment API.",
         "For horizontal scrolling, wrap the Table in a controlled scroll container and keep the semantic structure."
       ],
       "notesZh": [
         "大数据集、固定行高和虚拟滚动场景用 DataGrid；Table 不做虚拟化。",
         "Table 不负责排序、筛选或选择状态；这些由应用自己实现。",
         "每个数据列都应有表头；纯布局不要用 Table。",
+        "表头与短行为 28/32/36px（`--x-table-row-height`），单元格水平内边距为 8/10/12px（`--x-cell-padding-inline`）。",
+        "数值列由应用添加右对齐与 tabular-nums；组件不新增对齐 API。",
         "需要横向滚动时把 Table 放在受控的滚动容器中，并保留语义结构。"
       ],
       "keywords": [
@@ -16654,6 +16768,16 @@
           "path": "docs/components/examples/table/basic.tsx",
           "publishedPath": "docs/examples/table/basic.tsx",
           "source": "import { Table } from '@xunserver/xui'\n\nexport default function TableBasic() {\n  return (\n    <div data-testid=\"example-table-basic\">\n      <Table.Root>\n        <Table.Caption>Positions</Table.Caption>\n        <Table.Header>\n          <Table.Row>\n            <Table.Head scope=\"col\">Symbol</Table.Head>\n            <Table.Head scope=\"col\">Quantity</Table.Head>\n          </Table.Row>\n        </Table.Header>\n        <Table.Body>\n          <Table.Row>\n            <Table.Head scope=\"row\">AAPL</Table.Head>\n            <Table.Cell>10</Table.Cell>\n          </Table.Row>\n          <Table.Row>\n            <Table.Head scope=\"row\">NVDA</Table.Head>\n            <Table.Cell>4</Table.Cell>\n          </Table.Row>\n        </Table.Body>\n        <Table.Footer>\n          <Table.Row>\n            <Table.Cell>Total</Table.Cell>\n            <Table.Cell>14</Table.Cell>\n          </Table.Row>\n        </Table.Footer>\n      </Table.Root>\n    </div>\n  )\n}\n"
+        },
+        {
+          "id": "wide",
+          "title": "Wide table",
+          "titleZh": "宽表格",
+          "description": "Six strategy columns, right-aligned numbers, and a footer summary.",
+          "descriptionZh": "六列策略数据、数值右对齐和页脚汇总行。",
+          "path": "docs/components/examples/table/wide.tsx",
+          "publishedPath": "docs/examples/table/wide.tsx",
+          "source": "import { Table } from '@xunserver/xui'\n\nconst numeric = { textAlign: 'right', fontVariantNumeric: 'tabular-nums' } as const\n\nconst rows = [\n  ['Mean Reversion', 'STR-001', 'Running', '120', '12.34', '+1,480.80'],\n  ['Momentum', 'STR-002', 'Draft', '0', '—', '0.00'],\n  ['Spread Monitor', 'STR-003', 'Failed', '30', '105.20', '−3,156.00'],\n] as const\n\nexport default function TableWide() {\n  return (\n    <div data-testid=\"example-table-wide\" style={{ overflowX: 'auto' }}>\n      <Table.Root style={{ minWidth: 720 }}>\n        <Table.Caption>Strategies</Table.Caption>\n        <Table.Header>\n          <Table.Row>\n            <Table.Head scope=\"col\">Name</Table.Head>\n            <Table.Head scope=\"col\">ID</Table.Head>\n            <Table.Head scope=\"col\">Status</Table.Head>\n            <Table.Head scope=\"col\" style={numeric}>\n              Quantity\n            </Table.Head>\n            <Table.Head scope=\"col\" style={numeric}>\n              Price\n            </Table.Head>\n            <Table.Head scope=\"col\" style={numeric}>\n              Amount\n            </Table.Head>\n          </Table.Row>\n        </Table.Header>\n        <Table.Body>\n          {rows.map((row) => (\n            <Table.Row key={row[1]}>\n              <Table.Head scope=\"row\">{row[0]}</Table.Head>\n              <Table.Cell>{row[1]}</Table.Cell>\n              <Table.Cell>{row[2]}</Table.Cell>\n              <Table.Cell style={numeric}>{row[3]}</Table.Cell>\n              <Table.Cell style={numeric}>{row[4]}</Table.Cell>\n              <Table.Cell style={numeric}>{row[5]}</Table.Cell>\n            </Table.Row>\n          ))}\n        </Table.Body>\n        <Table.Footer>\n          <Table.Row>\n            <Table.Cell colSpan={3}>Total</Table.Cell>\n            <Table.Cell style={numeric}>150</Table.Cell>\n            <Table.Cell style={numeric}>—</Table.Cell>\n            <Table.Cell style={numeric}>−1,675.20</Table.Cell>\n          </Table.Row>\n        </Table.Footer>\n      </Table.Root>\n    </div>\n  )\n}\n"
         }
       ],
       "related": [],

@@ -13,6 +13,9 @@ import { DataGrid, type DataGridState } from '@xunserver/xui/data-grid'
 import { demoColumns, demoRows } from '../showcase/showcase-data'
 import { P1FormsShowcase } from '../showcase/P1FormsShowcase'
 import { P2OverlaysShowcase } from '../showcase/P2OverlaysShowcase'
+import { P3DataShowcase } from '../showcase/P3DataShowcase'
+import { P3DesktopShowcase } from '../showcase/P3DesktopShowcase'
+import { P3DisplayShowcase } from '../showcase/P3DisplayShowcase'
 import type { Lang } from '../router'
 import '../showcase/showcase.css'
 
@@ -356,6 +359,12 @@ export function DesignSystemPage({ lang }: { lang: Lang }) {
       <P1FormsShowcase lang={lang} />
 
       <P2OverlaysShowcase lang={lang} />
+
+      <P3DesktopShowcase lang={lang} />
+
+      <P3DataShowcase lang={lang} />
+
+      <P3DisplayShowcase lang={lang} />
 
       <Section id="workbench" title={t.workbench} lede={t.workbenchLede}>
         <div className="ds-workbench" data-testid="workbench">

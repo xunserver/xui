@@ -22,6 +22,9 @@ examples:
   - id: basic
     title: 基础用法
     description: 展示一组术语与描述配对的只读信息。
+  - id: detail
+    title: 详情键值
+    description: 八组详情，包含 Badge、Kbd、链接、长 ID 和空值。
 propDefaults: {}
 a11y:
   keyboard:
@@ -51,7 +54,8 @@ notes:
   - DescriptionList 是只读展示，不承载输入或编辑。
   - 需要可排序、可比较的多列数据时用 Table；需要批量数据时用 DataGrid。
   - 术语与描述必须一一对应，不要用空 dd 占位。
-  - 布局由外部容器控制；不要把 DescriptionList 当作网格系统。
+  - term 使用 12px muted foreground，description 使用 13px foreground；值可以组合 Badge、Kbd 和链接。
+  - 宽详情区保持两列对齐，窄区自然堆叠；布局仍由外部容器控制，不要把 DescriptionList 当作网格系统。
 keywords:
   - 描述列表
   - 键值
@@ -59,7 +63,7 @@ keywords:
 ---
 
 ## 概述
-DescriptionList 用语义化的 `dl`、`dt`、`dd` 展示只读的术语与描述配对，适合订单摘要、账户信息等键值场景。
+DescriptionList 用语义化的 `dl`、`dt`、`dd` 展示只读的术语与描述配对。term 为 12px muted foreground，description 为 13px foreground；宽区两列对齐，窄区自然堆叠，适合订单摘要、账户信息等键值场景。
 
 ## 用法
 需要只读的键值展示时使用；可排序、可比较的多列数据用 Table。
@@ -161,6 +165,49 @@ export default function DescriptionListBasic() {
         <DescriptionList.Description>AAPL</DescriptionList.Description>
         <DescriptionList.Term>Quantity</DescriptionList.Term>
         <DescriptionList.Description>10</DescriptionList.Description>
+      </DescriptionList.Root>
+    </div>
+  )
+}
+```
+
+### 详情键值
+
+八组详情，包含 Badge、Kbd、链接、长 ID 和空值。
+
+已发布源码：[`docs/examples/description-list/detail.tsx`](../examples/description-list/detail.tsx)。
+
+```tsx
+import { Badge, DescriptionList, Kbd } from '@xunserver/xui'
+
+export default function DescriptionListDetail() {
+  return (
+    <div data-testid="example-description-list-detail">
+      <DescriptionList.Root>
+        <DescriptionList.Term>Strategy</DescriptionList.Term>
+        <DescriptionList.Description>
+          <a href="#components">Mean reversion</a>
+        </DescriptionList.Description>
+        <DescriptionList.Term>Strategy ID</DescriptionList.Term>
+        <DescriptionList.Description>
+          STR-001-8F3A9C1E7B2D4F6A8C0E2B4D6F8A0C2E
+        </DescriptionList.Description>
+        <DescriptionList.Term>Status</DescriptionList.Term>
+        <DescriptionList.Description>
+          <Badge tone="success">Running</Badge>
+        </DescriptionList.Description>
+        <DescriptionList.Term>Created</DescriptionList.Term>
+        <DescriptionList.Description>2026-12-01 09:30</DescriptionList.Description>
+        <DescriptionList.Term>Updated</DescriptionList.Term>
+        <DescriptionList.Description>2026-12-14 13:45</DescriptionList.Description>
+        <DescriptionList.Term>Frequency</DescriptionList.Term>
+        <DescriptionList.Description>
+          <Kbd>⌘</Kbd> + <Kbd>K</Kbd>
+        </DescriptionList.Description>
+        <DescriptionList.Term>Version</DescriptionList.Term>
+        <DescriptionList.Description>3.4.0</DescriptionList.Description>
+        <DescriptionList.Term>Notes</DescriptionList.Term>
+        <DescriptionList.Description>—</DescriptionList.Description>
       </DescriptionList.Root>
     </div>
   )

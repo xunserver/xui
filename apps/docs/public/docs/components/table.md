@@ -37,6 +37,9 @@ examples:
   - id: basic
     title: 基础用法
     description: 带标题、表头和行表头的基础数据表。
+  - id: wide
+    title: 宽表格
+    description: 六列策略数据、数值右对齐和页脚汇总行。
 propDefaults: {}
 a11y:
   keyboard:
@@ -68,6 +71,8 @@ notes:
   - 大数据集、固定行高和虚拟滚动场景用 DataGrid；Table 不做虚拟化。
   - Table 不负责排序、筛选或选择状态；这些由应用自己实现。
   - 每个数据列都应有表头；纯布局不要用 Table。
+  - 表头与短行为 28/32/36px（`--x-table-row-height`），单元格水平内边距为 8/10/12px（`--x-cell-padding-inline`）。
+  - 数值列由应用添加右对齐与 tabular-nums；组件不新增对齐 API。
   - 需要横向滚动时把 Table 放在受控的滚动容器中，并保留语义结构。
 keywords:
   - 表格
@@ -77,7 +82,7 @@ propsZh: {}
 ---
 
 ## 概述
-Table 渲染语义化的 HTML 表格结构。它不提供虚拟化、排序或选择；这些属于 DataGrid 或应用自身。
+Table 渲染语义化的 HTML 表格结构。它使用连续表面和细水平分隔线，表头 12px medium、正文 13px；不提供虚拟化、排序或选择，这些属于 DataGrid 或应用自身。
 
 ## 用法
 Table 保持语义化表格结构；表头应使用正确的 scope。
@@ -273,6 +278,70 @@ export default function TableBasic() {
           <Table.Row>
             <Table.Cell>Total</Table.Cell>
             <Table.Cell>14</Table.Cell>
+          </Table.Row>
+        </Table.Footer>
+      </Table.Root>
+    </div>
+  )
+}
+```
+
+### 宽表格
+
+六列策略数据、数值右对齐和页脚汇总行。
+
+已发布源码：[`docs/examples/table/wide.tsx`](../examples/table/wide.tsx)。
+
+```tsx
+import { Table } from '@xunserver/xui'
+
+const numeric = { textAlign: 'right', fontVariantNumeric: 'tabular-nums' } as const
+
+const rows = [
+  ['Mean Reversion', 'STR-001', 'Running', '120', '12.34', '+1,480.80'],
+  ['Momentum', 'STR-002', 'Draft', '0', '—', '0.00'],
+  ['Spread Monitor', 'STR-003', 'Failed', '30', '105.20', '−3,156.00'],
+] as const
+
+export default function TableWide() {
+  return (
+    <div data-testid="example-table-wide" style={{ overflowX: 'auto' }}>
+      <Table.Root style={{ minWidth: 720 }}>
+        <Table.Caption>Strategies</Table.Caption>
+        <Table.Header>
+          <Table.Row>
+            <Table.Head scope="col">Name</Table.Head>
+            <Table.Head scope="col">ID</Table.Head>
+            <Table.Head scope="col">Status</Table.Head>
+            <Table.Head scope="col" style={numeric}>
+              Quantity
+            </Table.Head>
+            <Table.Head scope="col" style={numeric}>
+              Price
+            </Table.Head>
+            <Table.Head scope="col" style={numeric}>
+              Amount
+            </Table.Head>
+          </Table.Row>
+        </Table.Header>
+        <Table.Body>
+          {rows.map((row) => (
+            <Table.Row key={row[1]}>
+              <Table.Head scope="row">{row[0]}</Table.Head>
+              <Table.Cell>{row[1]}</Table.Cell>
+              <Table.Cell>{row[2]}</Table.Cell>
+              <Table.Cell style={numeric}>{row[3]}</Table.Cell>
+              <Table.Cell style={numeric}>{row[4]}</Table.Cell>
+              <Table.Cell style={numeric}>{row[5]}</Table.Cell>
+            </Table.Row>
+          ))}
+        </Table.Body>
+        <Table.Footer>
+          <Table.Row>
+            <Table.Cell colSpan={3}>Total</Table.Cell>
+            <Table.Cell style={numeric}>150</Table.Cell>
+            <Table.Cell style={numeric}>—</Table.Cell>
+            <Table.Cell style={numeric}>−1,675.20</Table.Cell>
           </Table.Row>
         </Table.Footer>
       </Table.Root>

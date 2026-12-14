@@ -15,6 +15,9 @@ examples:
   - id: basic
     title: Basic usage
     description: Show an image avatar and an initials fallback across sizes and shapes.
+  - id: matrix
+    title: Sizes and shapes
+    description: sm, md, and lg with circle and square; sizes stay fixed across densities.
 propDefaults:
   size: md
   shape: circle
@@ -46,8 +49,10 @@ whenToUse:
   - Use the three sizes and two shapes to match different densities.
 notes:
   - Provide alt for the image; the initials fallback should derive a stable short form from the name.
+  - sm/md/lg are fixed at 20/28/36px and independent of density; changing size never changes the API.
   - Avatar itself is not focusable or clickable; place it inside a button or link when it opens an account menu.
   - Hide purely decorative avatars from assistive technology to avoid repeating the name.
+  - "Images use object-fit: cover; the fallback uses a neutral low-saturation surface with readable foreground."
   - Do not carry critical state in an Avatar; use Badge or separate text.
 keywords:
   - avatar
@@ -57,7 +62,7 @@ keywords:
 
 ## Overview
 
-Avatar shows a person or entity image and falls back to initials from `name`.
+Avatar shows a person or entity image and falls back to initials from `name`. Sizes are fixed at 20/28/36px and stay independent of density; circle and square shapes share the same surface and foreground.
 
 ## Usage
 
@@ -134,6 +139,38 @@ export default function AvatarBasic() {
     <div data-testid="example-avatar-basic">
       <Avatar name="Ada Lovelace" size="md" />
       <Avatar name="Grace Hopper" size="lg" shape="square" />
+    </div>
+  )
+}
+```
+
+### Sizes and shapes
+
+sm, md, and lg with circle and square; sizes stay fixed across densities.
+
+Published source: [`docs/examples/avatar/matrix.tsx`](../examples/avatar/matrix.tsx).
+
+```tsx
+import { Avatar } from '@xunserver/xui'
+
+export default function AvatarMatrix() {
+  return (
+    <div
+      data-testid="example-avatar-matrix"
+      style={{ display: 'grid', gap: 12, justifyItems: 'start' }}
+    >
+      <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+        <Avatar size="sm" name="Alex Chen" />
+        <Avatar size="sm" name="Alex Chen" shape="square" />
+      </div>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+        <Avatar size="md" name="杨小明" />
+        <Avatar size="md" name="杨小明" shape="square" />
+      </div>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+        <Avatar size="lg" name="A" />
+        <Avatar size="lg" name="A" shape="square" />
+      </div>
     </div>
   )
 }
