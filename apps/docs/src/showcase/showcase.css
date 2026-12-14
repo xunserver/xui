@@ -589,3 +589,35 @@
     width: 100%;
   }
 }
+
+.ds-showcase-jump {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-block: 20px 8px;
+  padding-block: 8px;
+  border-block: 1px solid var(--x-divider, var(--x-border));
+  font-size: 12px;
+}
+
+.ds-showcase-jump > span {
+  color: var(--x-muted-foreground);
+}
+
+.ds-tools-compat {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.ds-tools-compat h3 {
+  margin: 0 0 6px;
+  font-size: 13px;
+}
+
+.ds-tools-compat p {
+  margin: 0 0 8px;
+  color: var(--x-muted-foreground);
+  font-size: 13px;
+}

@@ -24,6 +24,9 @@ examples:
   - id: nested
     title: Nested splits
     description: Nest splits inside a split for complex desktop layouts.
+  - id: vertical
+    title: Vertical split
+    description: Two stacked panels whose handle direction matches the keyboard axis.
 propDefaults: {}
 a11y:
   keyboard:
@@ -55,6 +58,8 @@ notes:
   - Sizes require explicit units (%, px, rem); unitless numbers are not guessed.
   - Layout persistence belongs to the application; XUI does not store layouts.
   - Keyboard users must resize with arrow keys; Home/End move to the limits.
+  - The resting handle is a 1px low-noise divider; the pointer target grows to about 9px without a thick cylinder or permanent highlight.
+  - Adjacent panels share one seam; do not wrap every pane in another heavy card.
   - Do not use Resizable as a general grid; use Tailwind for fixed layouts.
 keywords:
   - resizable
@@ -65,7 +70,7 @@ keywords:
 
 ## Overview
 
-Resizable splits space between panels. Every size is explicit and the application can observe layout changes.
+Resizable splits space between panels. Every size is explicit and the application can observe layout changes. At rest it paints a 1px divider, the pointer target grows to about 9px, and horizontal, vertical, and nested splits share the same keyboard contract.
 
 ## Usage
 

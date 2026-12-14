@@ -6,15 +6,15 @@ export default function BreadcrumbBasic() {
       <Breadcrumb.Root>
         <Breadcrumb.List>
           <Breadcrumb.Item>
-            <Breadcrumb.Link href="#components">Components</Breadcrumb.Link>
+            <Breadcrumb.Link href="#workspace">Workspace</Breadcrumb.Link>
           </Breadcrumb.Item>
-          <Breadcrumb.Separator />
+          <Breadcrumb.Separator>{'›'}</Breadcrumb.Separator>
           <Breadcrumb.Item>
-            <Breadcrumb.Link href="#installation">Guides</Breadcrumb.Link>
+            <Breadcrumb.Link href="#strategies">Strategies</Breadcrumb.Link>
           </Breadcrumb.Item>
-          <Breadcrumb.Separator />
+          <Breadcrumb.Separator>{'›'}</Breadcrumb.Separator>
           <Breadcrumb.Item>
-            <Breadcrumb.Page>Button</Breadcrumb.Page>
+            <Breadcrumb.Page>Mean reversion</Breadcrumb.Page>
           </Breadcrumb.Item>
         </Breadcrumb.List>
       </Breadcrumb.Root>

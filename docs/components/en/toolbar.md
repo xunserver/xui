@@ -27,6 +27,9 @@ examples:
   - id: states
     title: States
     description: Show disabled and pressed states in a toolbar.
+  - id: vertical
+    title: Vertical toolbar
+    description: Five icon actions move with up/down arrows, and separators follow the orientation.
 propDefaults: {}
 a11y:
   keyboard:
@@ -56,7 +59,9 @@ whenToUse:
   - Use to gather formatting, view, or editing commands in one row.
 notes:
   - Toolbar.Root requires an aria-label that explains the toolbar purpose.
-  - Toolbars are for actions, not form fields or long content.
+  - A single toolbar row uses `--x-chrome-row-height` (36/40/44px) and actions use `--x-control-height-md` (28/32/36px).
+  - Keep 2–4px gaps inside groups and use a low-noise Separator between groups; actions stay transparent or neutral by default.
+  - Toolbars are for actions, not form fields or long content; place a search input in an adjacent region.
   - Use ButtonGroup for joined layout without roving focus.
   - Keep disabled items out of the focus order and explain why they are unavailable.
 keywords:
@@ -67,7 +72,7 @@ keywords:
 
 ## Overview
 
-Toolbar groups desktop actions with one roving tab stop. It is designed for dense application chrome.
+Toolbar groups desktop actions with one roving tab stop. A single row is 36/40/44px by density, actions use the 28/32/36px `md` size, gaps inside groups stay at 2–4px, and a low-noise Separator divides groups. It is designed for dense application chrome.
 
 ## Usage
 

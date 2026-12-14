@@ -15,7 +15,13 @@ parts:
 examples:
   - id: basic
     title: 基础用法
-    description: 受控分页，展示当前页、上一页、下一页与省略号。
+    description: pageCount=20、当前页 7、siblingCount=1 的受控分页。
+  - id: boundaries
+    title: 页数边界
+    description: 1/2/7/10000 页与 siblingCount=0/1/2 的首页、中间页和末页。
+  - id: table
+    title: 表格分页
+    description: 53 条记录每页 10 条，翻页时表格与分页栏保持稳定。
 propDefaults: {}
 a11y:
   keyboard:
@@ -65,6 +71,8 @@ propsZh:
 
 ## 概述
 Pagination 提供页码、上一页、下一页和省略号，当前页明确标记。它只通过 `onPageChange` 通知应用，不负责数据请求。
+
+每个控件使用 28px 的标准控制高度（随密度为 28/32/36px）和等宽数字。当前页使用中性填充、较强边界和 600 字重，并通过 `aria-current="page"` 标记，不使用大面积品牌色。上一页/下一页保留既有文本字形，不新增图标运行时。
 
 ## 用法
 长列表或表格需要分页时使用；无限滚动或虚拟列表由 DataGrid 自己管理。
@@ -129,7 +137,7 @@ import { Pagination } from '@xunserver/xui'
 ## 示例
 ### 基础用法
 
-受控分页，展示当前页、上一页、下一页与省略号。
+pageCount=20、当前页 7、siblingCount=1 的受控分页。
 
 已发布源码：[`docs/examples/pagination/basic.tsx`](../examples/pagination/basic.tsx)。
 
@@ -138,10 +146,108 @@ import { useState } from 'react'
 import { Pagination } from '@xunserver/xui'
 
 export default function PaginationBasic() {
-  const [page, setPage] = useState(3)
+  const [page, setPage] = useState(7)
   return (
-    <div data-testid="example-pagination-basic">
-      <Pagination page={page} pageCount={10} onPageChange={setPage} />
+    <div data-testid="example-pagination-basic" style={{ display: 'grid', gap: 8 }}>
+      <Pagination page={page} pageCount={20} siblingCount={1} onPageChange={setPage} />
+      <p>Showing 121–140 of 398 records</p>
+      <p>Current page: {page}</p>
+    </div>
+  )
+}
+```
+
+### 页数边界
+
+1/2/7/10000 页与 siblingCount=0/1/2 的首页、中间页和末页。
+
+已发布源码：[`docs/examples/pagination/boundaries.tsx`](../examples/pagination/boundaries.tsx)。
+
+```tsx
+import { useState } from 'react'
+import { Pagination } from '@xunserver/xui'
+
+function Boundary({ pageCount, siblingCount, start }: { pageCount: number; siblingCount: number; start: number }) {
+  const [page, setPage] = useState(start)
+  return (
+    <div style={{ display: 'grid', gap: 4 }}>
+      <small>
+        pageCount={pageCount} siblingCount={siblingCount} page={page}
+      </small>
+      <Pagination page={page} pageCount={pageCount} siblingCount={siblingCount} onPageChange={setPage} />
+    </div>
+  )
+}
+
+export default function PaginationBoundaries() {
+  return (
+    <div data-testid="example-pagination-boundaries" style={{ display: 'grid', gap: 16 }}>
+      <Boundary pageCount={1} siblingCount={1} start={1} />
+      <Boundary pageCount={2} siblingCount={1} start={1} />
+      <Boundary pageCount={7} siblingCount={0} start={4} />
+      <Boundary pageCount={7} siblingCount={2} start={4} />
+      <Boundary pageCount={10000} siblingCount={1} start={500} />
+      <Boundary pageCount={0} siblingCount={1} start={1} />
+    </div>
+  )
+}
+```
+
+### 表格分页
+
+53 条记录每页 10 条，翻页时表格与分页栏保持稳定。
+
+已发布源码：[`docs/examples/pagination/table.tsx`](../examples/pagination/table.tsx)。
+
+```tsx
+import { useState } from 'react'
+import { Pagination, Table } from '@xunserver/xui'
+
+const records = Array.from({ length: 53 }, (_, index) => ({
+  id: `REC-${String(index + 1).padStart(3, '0')}`,
+  name: `Record ${index + 1}`,
+  quantity: (index + 1) * 10,
+}))
+
+const PAGE_SIZE = 10
+
+export default function PaginationTable() {
+  const [page, setPage] = useState(1)
+  const start = (page - 1) * PAGE_SIZE
+  const visible = records.slice(start, start + PAGE_SIZE)
+  return (
+    <div data-testid="example-pagination-table" style={{ display: 'grid', gap: 12 }}>
+      <Table.Root>
+        <Table.Caption>Records</Table.Caption>
+        <Table.Header>
+          <Table.Row>
+            <Table.Head scope="col">ID</Table.Head>
+            <Table.Head scope="col">Name</Table.Head>
+            <Table.Head scope="col" style={{ textAlign: 'right' }}>
+              Quantity
+            </Table.Head>
+          </Table.Row>
+        </Table.Header>
+        <Table.Body>
+          {visible.map((record) => (
+            <Table.Row key={record.id} data-testid="example-pagination-row">
+              <Table.Cell>{record.id}</Table.Cell>
+              <Table.Cell>{record.name}</Table.Cell>
+              <Table.Cell style={{ textAlign: 'right', fontVariantNumeric: 'tabular-nums' }}>
+                {record.quantity}
+              </Table.Cell>
+            </Table.Row>
+          ))}
+        </Table.Body>
+      </Table.Root>
+      <p data-testid="example-pagination-range">
+        Showing {start + 1}–{Math.min(start + PAGE_SIZE, records.length)} of {records.length}
+      </p>
+      <Pagination
+        page={page}
+        pageCount={Math.ceil(records.length / PAGE_SIZE)}
+        onPageChange={setPage}
+      />
     </div>
   )
 }

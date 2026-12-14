@@ -30,6 +30,9 @@ examples:
   - id: basic
     title: Basic usage
     description: Organize related content with a header, body, and footer.
+  - id: stats
+    title: Statistics summary
+    description: A standalone statistics card with a main value, helper text, and footer.
 propDefaults: {}
 a11y:
   keyboard:
@@ -62,6 +65,8 @@ notes:
   - Card is a surface container, not a clickable component; put links or buttons in the title or a dedicated area.
   - Do not use Card for page layout; leave layout to Tailwind or Panel.
   - One card should express one topic; do not mix unrelated tasks.
+  - Padding follows `--x-card-padding` (12/16/20px); Header, Content, and Footer add no default section borders.
+  - Missing optional parts should leave no ghost padding or empty strip; the card itself is not a tab stop.
   - Use Collapsible for collapsible content and Dialog for modal content.
 keywords:
   - card
@@ -71,7 +76,7 @@ keywords:
 
 ## Overview
 
-Card groups related content on a raised surface. Headings and structure come from the composed parts.
+Card groups related content on a single content surface. Padding follows `--x-card-padding`, sections have no default borders or heavy shadow, and headings and structure come from the composed parts.
 
 ## Usage
 

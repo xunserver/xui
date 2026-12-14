@@ -23,10 +23,22 @@ parts:
 examples:
   - id: basic
     title: Basic usage
-    description: Three tabs with matching panels identified by string values.
+    description: Overview, Orders, and Settings tabs with a thin underline for the selected tab.
   - id: manual
     title: Manual activation
     description: Arrow keys move focus only; Enter or Space changes the panel.
+  - id: states
+    title: State comparison
+    description: Selected, unselected, disabled, and no-default-selection behavior.
+  - id: controlled
+    title: Controlled switching
+    description: External state drives the current tab and repeated clicks stay stable.
+  - id: vertical
+    title: Vertical tabs
+    description: A vertical tab list in a 200px detail column with a direction-aware marker.
+  - id: many
+    title: Many tabs in a narrow container
+    description: Ten tabs, including a long English label, scroll inside the strip without squeezing content.
 propDefaults: {}
 a11y:
   keyboard:
@@ -44,7 +56,10 @@ theming:
     - .x-tabs-content
     - .x-tabs-list
     - .x-tabs-trigger
-  dataAttributes: []
+  dataAttributes:
+    - data-state
+    - data-disabled
+    - data-orientation
   cssVariables:
     - --tabs-list-bg
     - --tabs-trigger-active-bg
@@ -73,6 +88,8 @@ keywords:
 
 Tabs switch between panels by string value. Nothing is selected until a value or defaultValue is supplied.
 
+The tab row uses `--x-nav-row-height` and shares its text axis with Panel.Header. Selection is stronger text plus a thin underline (a start-edge line when vertical); hover uses only a muted fill. The focus ring and the selection marker stay independent, and switching never changes row height or adjacent tab width.
+
 ## Usage
 
 ```tsx
@@ -83,6 +100,8 @@ import { Tabs } from '@xunserver/xui'
   <Tabs.Content value="overview">Positions</Tabs.Content>
 </Tabs.Root>
 ```
+
+With many tabs or a narrow container, the strip scrolls inside its own bounds instead of squeezing the content or adding an overflow-menu API.
 
 Server-safe: import the namespace from `@xunserver/xui` or the part from `@xunserver/xui/tabs`. Only components that own browser state need a client boundary.
 

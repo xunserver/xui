@@ -16,6 +16,9 @@ examples:
   - id: basic
     title: 基础用法
     description: 在文本旁展示不同语气的状态徽标。
+  - id: long
+    title: 长文本与计数
+    description: 长中文、长英文和计数徽标保持稳定高度。
 propDefaults:
   tone: neutral
 a11y:
@@ -45,9 +48,11 @@ whenToUse:
   - 需要在不增加交互的前提下补充计数或分类时使用。
 notes:
   - Badge 是静态文本，不可点击；需要交互时使用按钮或链接。
+  - 高度固定为 20px、字号 11px、细圆角与 6px 水平内边距；长文本不强行变高。
   - 不要把长句塞进 Badge；超过几个词的状态应改用 Alert 或正文说明。
   - 颜色之外还应提供文字，避免只靠语气区分状态。
   - 计数徽标要说明计数含义，避免读屏器只读到一个数字。
+  - "#80 的 `info` 语气映射到现有公开 union 的 `primary`；不新增 `info` prop 值。"
 keywords:
   - 徽标
   - 状态
@@ -57,7 +62,7 @@ propsZh:
 ---
 
 ## 概述
-Badge 是紧凑的静态状态标签，支持五种语气，用于在名称或列表项旁补充状态、分类或计数。它不可点击，也不表达交互。
+Badge 是紧凑的静态状态标签，支持 `neutral/primary/success/warning/danger` 五种语气，用于在名称或列表项旁补充状态、分类或计数。它使用 20px 高、11px 字号和低饱和语义表面，不可点击，也不表达交互。
 
 ## 用法
 在文本旁补充简短状态或计数；较长说明改用 Alert 或正文。
@@ -125,6 +130,34 @@ export default function BadgeBasic() {
       <Badge tone="neutral">Neutral</Badge> <Badge tone="primary">Primary</Badge>{' '}
       <Badge tone="success">Filled</Badge> <Badge tone="warning">Partial</Badge>{' '}
       <Badge tone="danger">Rejected</Badge>
+    </div>
+  )
+}
+```
+
+### 长文本与计数
+
+长中文、长英文和计数徽标保持稳定高度。
+
+已发布源码：[`docs/examples/badge/long.tsx`](../examples/badge/long.tsx)。
+
+```tsx
+import { Badge, useLocale } from '@xunserver/xui'
+
+export default function BadgeLong() {
+  const chinese = useLocale().startsWith('zh')
+  const longCopy = chinese ? '\u7b49\u5f85\u4ea4\u6613\u6240\u786e\u8ba4' : 'Awaiting exchange confirmation'
+  return (
+    <div
+      data-testid="example-badge-long"
+      style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}
+    >
+      <Badge tone="neutral">1</Badge>
+      <Badge tone="neutral">9</Badge>
+      <Badge tone="neutral">99</Badge>
+      <Badge tone="neutral">999+</Badge>
+      <Badge tone="primary">{longCopy}</Badge>
+      <Badge tone="warning">{longCopy}</Badge>
     </div>
   )
 }

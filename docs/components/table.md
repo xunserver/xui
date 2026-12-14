@@ -37,6 +37,9 @@ examples:
   - id: basic
     title: 基础用法
     description: 带标题、表头和行表头的基础数据表。
+  - id: wide
+    title: 宽表格
+    description: 六列策略数据、数值右对齐和页脚汇总行。
 propDefaults: {}
 a11y:
   keyboard:
@@ -68,6 +71,8 @@ notes:
   - 大数据集、固定行高和虚拟滚动场景用 DataGrid；Table 不做虚拟化。
   - Table 不负责排序、筛选或选择状态；这些由应用自己实现。
   - 每个数据列都应有表头；纯布局不要用 Table。
+  - 表头与短行为 28/32/36px（`--x-table-row-height`），单元格水平内边距为 8/10/12px（`--x-cell-padding-inline`）。
+  - 数值列由应用添加右对齐与 tabular-nums；组件不新增对齐 API。
   - 需要横向滚动时把 Table 放在受控的滚动容器中，并保留语义结构。
 keywords:
   - 表格
@@ -78,7 +83,7 @@ propsZh: {}
 
 ## Overview
 
-Table 渲染语义化的 HTML 表格结构。它不提供虚拟化、排序或选择；这些属于 DataGrid 或应用自身。
+Table 渲染语义化的 HTML 表格结构。它使用连续表面和细水平分隔线，表头 12px medium、正文 13px；不提供虚拟化、排序或选择，这些属于 DataGrid 或应用自身。
 
 ## Usage
 

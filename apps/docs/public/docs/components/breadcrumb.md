@@ -30,7 +30,10 @@ parts:
 examples:
   - id: basic
     title: 基础用法
-    description: 展示从根节点到当前页面的路径，当前页不作为链接。
+    description: Workspace / Strategies / Mean reversion 三级路径，使用低噪声箭头分隔。
+  - id: long-path
+    title: 长路径与窄容器
+    description: 6 级路径和 80 字符 ID 在 240px 容器内自然换行，保留当前页与最近父级。
 propDefaults: {}
 a11y:
   keyboard:
@@ -75,8 +78,12 @@ keywords:
 ## 概述
 Breadcrumb 用语义化链接展示从根节点到当前页面的路径。当前页面通过 `Breadcrumb.Page` 标记，不使用链接，并暴露 `aria-current`。
 
+路径行使用 12px 辅助字号和 4px 间距，链接与当前页都保持 28px 的控制高度。当前页通过 600 字重、前景色和 `aria-current` 共同区分，不只依赖颜色。分隔符保持 `aria-hidden` 且不进入 Tab 顺序。
+
 ## 用法
 在层级较深的页面中展示位置和返回路径；主导航仍应放在导航栏或侧边栏。
+
+`Breadcrumb.Separator` 的默认内容是 `/`。需要更轻的箭头时，通过 `children` 传入 `›` 等合法图形即可，不新增图标运行时：
 
 ```tsx
 import { Breadcrumb } from '@xunserver/xui'
@@ -199,7 +206,7 @@ import { Breadcrumb } from '@xunserver/xui'
 ## 示例
 ### 基础用法
 
-展示从根节点到当前页面的路径，当前页不作为链接。
+Workspace / Strategies / Mean reversion 三级路径，使用低噪声箭头分隔。
 
 已发布源码：[`docs/examples/breadcrumb/basic.tsx`](../examples/breadcrumb/basic.tsx)。
 
@@ -212,15 +219,56 @@ export default function BreadcrumbBasic() {
       <Breadcrumb.Root>
         <Breadcrumb.List>
           <Breadcrumb.Item>
-            <Breadcrumb.Link href="#components">Components</Breadcrumb.Link>
+            <Breadcrumb.Link href="#workspace">Workspace</Breadcrumb.Link>
           </Breadcrumb.Item>
-          <Breadcrumb.Separator />
+          <Breadcrumb.Separator>{'›'}</Breadcrumb.Separator>
           <Breadcrumb.Item>
-            <Breadcrumb.Link href="#installation">Guides</Breadcrumb.Link>
+            <Breadcrumb.Link href="#strategies">Strategies</Breadcrumb.Link>
           </Breadcrumb.Item>
-          <Breadcrumb.Separator />
+          <Breadcrumb.Separator>{'›'}</Breadcrumb.Separator>
           <Breadcrumb.Item>
-            <Breadcrumb.Page>Button</Breadcrumb.Page>
+            <Breadcrumb.Page>Mean reversion</Breadcrumb.Page>
+          </Breadcrumb.Item>
+        </Breadcrumb.List>
+      </Breadcrumb.Root>
+    </div>
+  )
+}
+```
+
+### 长路径与窄容器
+
+6 级路径和 80 字符 ID 在 240px 容器内自然换行，保留当前页与最近父级。
+
+已发布源码：[`docs/examples/breadcrumb/long-path.tsx`](../examples/breadcrumb/long-path.tsx)。
+
+```tsx
+import { Fragment } from 'react'
+import { Breadcrumb } from '@xunserver/xui'
+
+const path = [
+  { label: 'Workspace', href: '#workspace' },
+  { label: 'Strategies', href: '#strategies' },
+  { label: 'Execution and risk controls', href: '#execution' },
+  { label: 'Reconciliation history', href: '#history' },
+  { label: 'STR-8F3A9C1E7B2D4F6A8C0E2B4D6F8A0C2E', href: '#strategy' },
+]
+
+export default function BreadcrumbLongPath() {
+  return (
+    <div data-testid="example-breadcrumb-long-path" style={{ maxWidth: 240 }}>
+      <Breadcrumb.Root>
+        <Breadcrumb.List>
+          {path.map((item) => (
+            <Fragment key={item.href}>
+              <Breadcrumb.Item>
+                <Breadcrumb.Link href={item.href}>{item.label}</Breadcrumb.Link>
+              </Breadcrumb.Item>
+              <Breadcrumb.Separator>{'›'}</Breadcrumb.Separator>
+            </Fragment>
+          ))}
+          <Breadcrumb.Item>
+            <Breadcrumb.Page>Overview</Breadcrumb.Page>
           </Breadcrumb.Item>
         </Breadcrumb.List>
       </Breadcrumb.Root>

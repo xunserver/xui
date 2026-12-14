@@ -29,7 +29,10 @@ parts:
 examples:
   - id: basic
     title: Basic usage
-    description: Show the path from the root to the current page, with the current page not linked.
+    description: A three-level Workspace / Strategies / Mean reversion path with low-noise arrow separators.
+  - id: long-path
+    title: Long path in a narrow container
+    description: Six levels and an 80-character ID wrap naturally in a 240px container while keeping the current page and nearest parent.
 propDefaults: {}
 a11y:
   keyboard:
@@ -74,7 +77,11 @@ keywords:
 
 Breadcrumb shows the path to the current page. Intermediate items are links; the final item is a page marker.
 
+The trail uses 12px secondary text and 4px gaps, with 28px control height for links and the current page. The current page is distinguished by 600 weight, foreground color, and `aria-current`, not color alone. Separators stay `aria-hidden` and out of the tab order.
+
 ## Usage
+
+`Breadcrumb.Separator` defaults to `/`. Pass a legal glyph such as `›` through `children` for a lighter arrow; no icon runtime or new prop is added.
 
 ```tsx
 import { Breadcrumb } from '@xunserver/xui'
@@ -201,7 +208,7 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 
 ### Basic usage
 
-Show the path from the root to the current page, with the current page not linked.
+A three-level Workspace / Strategies / Mean reversion path with low-noise arrow separators.
 
 Published source: [`docs/examples/breadcrumb/basic.tsx`](../examples/breadcrumb/basic.tsx).
 
@@ -214,15 +221,56 @@ export default function BreadcrumbBasic() {
       <Breadcrumb.Root>
         <Breadcrumb.List>
           <Breadcrumb.Item>
-            <Breadcrumb.Link href="#components">Components</Breadcrumb.Link>
+            <Breadcrumb.Link href="#workspace">Workspace</Breadcrumb.Link>
           </Breadcrumb.Item>
-          <Breadcrumb.Separator />
+          <Breadcrumb.Separator>{'›'}</Breadcrumb.Separator>
           <Breadcrumb.Item>
-            <Breadcrumb.Link href="#installation">Guides</Breadcrumb.Link>
+            <Breadcrumb.Link href="#strategies">Strategies</Breadcrumb.Link>
           </Breadcrumb.Item>
-          <Breadcrumb.Separator />
+          <Breadcrumb.Separator>{'›'}</Breadcrumb.Separator>
           <Breadcrumb.Item>
-            <Breadcrumb.Page>Button</Breadcrumb.Page>
+            <Breadcrumb.Page>Mean reversion</Breadcrumb.Page>
+          </Breadcrumb.Item>
+        </Breadcrumb.List>
+      </Breadcrumb.Root>
+    </div>
+  )
+}
+```
+
+### Long path in a narrow container
+
+Six levels and an 80-character ID wrap naturally in a 240px container while keeping the current page and nearest parent.
+
+Published source: [`docs/examples/breadcrumb/long-path.tsx`](../examples/breadcrumb/long-path.tsx).
+
+```tsx
+import { Fragment } from 'react'
+import { Breadcrumb } from '@xunserver/xui'
+
+const path = [
+  { label: 'Workspace', href: '#workspace' },
+  { label: 'Strategies', href: '#strategies' },
+  { label: 'Execution and risk controls', href: '#execution' },
+  { label: 'Reconciliation history', href: '#history' },
+  { label: 'STR-8F3A9C1E7B2D4F6A8C0E2B4D6F8A0C2E', href: '#strategy' },
+]
+
+export default function BreadcrumbLongPath() {
+  return (
+    <div data-testid="example-breadcrumb-long-path" style={{ maxWidth: 240 }}>
+      <Breadcrumb.Root>
+        <Breadcrumb.List>
+          {path.map((item) => (
+            <Fragment key={item.href}>
+              <Breadcrumb.Item>
+                <Breadcrumb.Link href={item.href}>{item.label}</Breadcrumb.Link>
+              </Breadcrumb.Item>
+              <Breadcrumb.Separator>{'›'}</Breadcrumb.Separator>
+            </Fragment>
+          ))}
+          <Breadcrumb.Item>
+            <Breadcrumb.Page>Overview</Breadcrumb.Page>
           </Breadcrumb.Item>
         </Breadcrumb.List>
       </Breadcrumb.Root>

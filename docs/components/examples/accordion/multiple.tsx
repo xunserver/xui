@@ -2,7 +2,7 @@ import { Accordion } from '@xunserver/xui'
 
 export default function AccordionMultiple() {
   return (
-    <div data-testid="example-accordion-multiple">
+    <div data-testid="example-accordion-multiple" style={{ width: '100%', maxWidth: 520 }}>
       <Accordion.Root selectionMode="multiple" defaultValue={['shipping', 'returns']}>
         <Accordion.Item value="shipping">
           <Accordion.Header>

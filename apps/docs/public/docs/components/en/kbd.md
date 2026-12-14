@@ -15,6 +15,9 @@ examples:
   - id: basic
     title: Basic usage
     description: Show single keys and key combinations with monospace styling.
+  - id: platforms
+    title: Platform combinations
+    description: macOS and Windows/Linux combinations plus long names such as PageDown.
 propDefaults: {}
 a11y:
   keyboard:
@@ -40,8 +43,10 @@ whenToUse:
   - Use to keep combinations such as Ctrl + K legible.
 notes:
   - Kbd is explanatory text; it does not listen for keys or register shortcuts.
+  - The visual height stays at 20px with 11px text, mono type, a hairline border, and a light fill; the label is centered.
   - Match the platform behavior; do not mix macOS and Windows conventions.
   - Do not use Kbd as a button; use Button for clickable actions.
+  - Long names such as PageDown and Backspace keep their natural width without shifting the baseline.
   - Screen readers treat Kbd as text; add context such as "press" when needed.
 keywords:
   - kbd
@@ -51,7 +56,7 @@ keywords:
 
 ## Overview
 
-Kbd renders a key or shortcut label. It does not register keyboard handlers.
+Kbd renders a key or shortcut label at a 20px visual height with 11px mono text, a hairline border, and a light fill. It does not register keyboard handlers.
 
 ## Usage
 
@@ -122,6 +127,45 @@ export default function KbdBasic() {
   return (
     <div data-testid="example-kbd-basic">
       <Kbd>Ctrl</Kbd> + <Kbd>K</Kbd>
+    </div>
+  )
+}
+```
+
+### Platform combinations
+
+macOS and Windows/Linux combinations plus long names such as PageDown.
+
+Published source: [`docs/examples/kbd/platforms.tsx`](../examples/kbd/platforms.tsx).
+
+```tsx
+import { Kbd } from '@xunserver/xui'
+
+export default function KbdPlatforms() {
+  return (
+    <div
+      data-testid="example-kbd-platforms"
+      style={{ display: 'grid', gap: 8, justifyItems: 'start' }}
+    >
+      <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+        <span>macOS</span>
+        <Kbd>⌘</Kbd>
+        <span aria-hidden="true">+</span>
+        <Kbd>K</Kbd>
+      </div>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+        <span>Windows / Linux</span>
+        <Kbd>Ctrl</Kbd>
+        <span aria-hidden="true">+</span>
+        <Kbd>K</Kbd>
+      </div>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+        <Kbd>PageDown</Kbd>
+        <Kbd>Backspace</Kbd>
+        <Kbd>Shift</Kbd>
+        <span aria-hidden="true">+</span>
+        <Kbd>Enter</Kbd>
+      </div>
     </div>
   )
 }

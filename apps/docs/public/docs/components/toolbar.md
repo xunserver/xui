@@ -28,6 +28,9 @@ examples:
   - id: states
     title: 状态
     description: 展示禁用与按下状态在工具栏中的表现。
+  - id: vertical
+    title: 垂直工具栏
+    description: 五个图标操作使用上下方向键移动，分隔线随方向切换。
 propDefaults: {}
 a11y:
   keyboard:
@@ -58,7 +61,9 @@ whenToUse:
   - 需要把格式化、视图切换或编辑命令集中在一行时使用。
 notes:
   - Toolbar.Root 必须有 aria-label，说明工具栏用途。
-  - 工具栏适合动作，不适合表单字段或长内容。
+  - 单行工具栏使用 `--x-chrome-row-height`（36/40/44px），操作使用 `--x-control-height-md`（28/32/36px）。
+  - 组内间距 2–4px，组间使用低噪声 Separator；默认操作保持透明或中性，避免整条工具栏都是实心主色。
+  - 工具栏适合动作，不适合表单字段或长内容；搜索输入应放在相邻的独立区域。
   - 需要贴合排列但不需要漫游焦点时用 ButtonGroup。
   - 禁用项仍应保留在焦点顺序之外，并说明不可用原因。
 keywords:
@@ -71,7 +76,7 @@ propsZh:
 ---
 
 ## 概述
-Toolbar 把桌面操作组织成工具栏，使用漫游焦点：方向键在操作之间移动，整组只保留一个 Tab 停靠点。`Toolbar.Root` 必须有 `aria-label`。
+Toolbar 把桌面操作组织成工具栏，使用漫游焦点：方向键在操作之间移动，整组只保留一个 Tab 停靠点。`Toolbar.Root` 必须有 `aria-label`。单行高度跟随密度为 36/40/44px，操作使用 28/32/36px 的 `md` 尺寸；组内间距 2–4px，组间用低噪声 Separator 分隔。
 
 ## 用法
 需要集中放置格式化、视图或编辑命令时使用；只需要贴合排列时用 ButtonGroup。
@@ -201,17 +206,49 @@ export default function ToolbarBasic() {
 已发布源码：[`docs/examples/toolbar/states.tsx`](../examples/toolbar/states.tsx)。
 
 ```tsx
+import { useState } from 'react'
 import { Toolbar } from '@xunserver/xui'
 
 export default function ToolbarStates() {
+  const [pressed, setPressed] = useState(false)
   return (
     <div data-testid="example-toolbar-states">
       <Toolbar.Root aria-label="Formatting toolbar">
         <Toolbar.Item>Bold</Toolbar.Item>
+        <Toolbar.Item aria-pressed={pressed} onClick={() => setPressed((value) => !value)}>
+          Italic
+        </Toolbar.Item>
         <Toolbar.Item loading>Saving</Toolbar.Item>
         <Toolbar.Separator />
         <Toolbar.Item disabled>Disabled</Toolbar.Item>
         <Toolbar.Link href="#components">Components</Toolbar.Link>
+      </Toolbar.Root>
+    </div>
+  )
+}
+```
+
+### 垂直工具栏
+
+五个图标操作使用上下方向键移动，分隔线随方向切换。
+
+已发布源码：[`docs/examples/toolbar/vertical.tsx`](../examples/toolbar/vertical.tsx)。
+
+```tsx
+import { Toolbar } from '@xunserver/xui'
+
+export default function ToolbarVertical() {
+  return (
+    <div data-testid="example-toolbar-vertical">
+      <Toolbar.Root aria-label="Vertical editor toolbar" orientation="vertical">
+        <Toolbar.Item aria-label="Bold">B</Toolbar.Item>
+        <Toolbar.Item aria-label="Italic">I</Toolbar.Item>
+        <Toolbar.Separator />
+        <Toolbar.Item aria-label="Align left">L</Toolbar.Item>
+        <Toolbar.Item aria-label="Align center">C</Toolbar.Item>
+        <Toolbar.Item aria-label="Align right" disabled>
+          R
+        </Toolbar.Item>
       </Toolbar.Root>
     </div>
   )

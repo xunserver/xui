@@ -16,6 +16,9 @@ examples:
   - id: basic
     title: 基础用法
     description: 用水平与垂直分隔线划分内容区域。
+  - id: toolbar
+    title: 工具条分隔
+    description: 在工具栏组之间使用 1px 垂直分隔线，并区分装饰与非装饰语义。
 propDefaults:
   orientation: horizontal
   decorative: "false"
@@ -46,6 +49,8 @@ whenToUse:
   - 需要在语义上分隔两组内容、而不是纯装饰时使用。
 notes:
   - 纯装饰分隔线设置 decorative，避免读屏器读出无意义的分隔符。
+  - 线条为 1px 低噪声装饰色；不使用默认 hr 的双线、阴影或额外内外边距。
+  - 垂直分隔线在工具条内保持 16–20px 的视觉长度并光学居中，不顶住上下边缘。
   - Separator 不负责间距；间距仍由布局控制。
   - 不要用多条分隔线模拟表格边框；表格用 Table。
   - 垂直分隔线需要父容器有明确高度。
@@ -58,7 +63,7 @@ propsZh:
 ---
 
 ## 概述
-Separator 用水平或垂直分隔线划分内容区域。纯装饰分隔线应设置 `decorative`，避免读屏器读出无意义的分隔符。
+Separator 用 1px 水平或垂直分隔线划分内容区域。垂直线在工具条内保持 16–20px 并光学居中；纯装饰分隔线应设置 `decorative`，避免读屏器读出无意义的分隔符。
 
 ## 用法
 需要表达内容分隔时使用；不要用分隔线模拟表格边框。
@@ -126,6 +131,33 @@ export default function SeparatorBasic() {
       <Separator orientation="vertical" />
       <span>Right</span>
       <Separator />
+    </div>
+  )
+}
+```
+
+### 工具条分隔
+
+在工具栏组之间使用 1px 垂直分隔线，并区分装饰与非装饰语义。
+
+已发布源码：[`docs/examples/separator/toolbar.tsx`](../examples/separator/toolbar.tsx)。
+
+```tsx
+import { Separator, Toolbar } from '@xunserver/xui'
+
+export default function SeparatorToolbar() {
+  return (
+    <div data-testid="example-separator-toolbar">
+      <Toolbar.Root aria-label="Records toolbar">
+        <Toolbar.Item>Refresh</Toolbar.Item>
+        <Toolbar.Item>Filter</Toolbar.Item>
+        <Separator orientation="vertical" />
+        <Toolbar.Item>View</Toolbar.Item>
+        <Separator orientation="vertical" decorative />
+        <Toolbar.Item>Export</Toolbar.Item>
+      </Toolbar.Root>
+      <Separator />
+      <p>Content below the horizontal divider.</p>
     </div>
   )
 }

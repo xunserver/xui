@@ -32,10 +32,19 @@ parts:
 examples:
   - id: basic
     title: Basic usage
-    description: "Single-open accordion: one panel at a time for settings or grouped guidance."
+    description: "Single-open accordion with three settings sections and thin dividers instead of separate cards."
   - id: multiple
     title: Multiple open
     description: "Multiple mode: keep several panels open for side-by-side reading."
+  - id: states
+    title: State comparison
+    description: Open, closed, disabled, and allowCollapse behavior.
+  - id: settings
+    title: Settings content
+    description: Field, Input, Textarea, and Switch compose inside panels with stable titles and indicators.
+  - id: dense
+    title: Narrow container with long content
+    description: Ten groups with long titles and bodies scroll inside a 320px Panel.
 propDefaults: {}
 a11y:
   keyboard:
@@ -53,7 +62,9 @@ theming:
     - .x-accordion-indicator
     - .x-accordion-item
     - .x-accordion-trigger
-  dataAttributes: []
+  dataAttributes:
+    - data-state
+    - data-disabled
   cssVariables:
     - --accordion-bg
     - --accordion-trigger-hover-bg
@@ -69,7 +80,7 @@ whenToUse:
 notes:
   - Single mode allows the open panel to collapse by default; set allowCollapse when at least one panel must stay open.
   - Accordion groups content; it is not page navigation. Use Tabs or side navigation for routing.
-  - Consider keepMounted for heavy panels so expanding does not remount content.
+  - Accordion has no keepMounted API; closing unmounts the content. Lift field state into the application when a value must survive a collapse.
   - Accordion manages a set of panels; Collapsible is a single disclosure region.
 keywords:
   - accordion
@@ -80,6 +91,8 @@ keywords:
 ## Overview
 
 Accordion expands one or more sections. `selectionMode` is required so the value type is explicit.
+
+The group is a set of rows on one surface: titles use `--x-nav-row-height` and 13px medium text, and 1px decorative dividers separate rows instead of a bordered, rounded card. The indicator rotates with state, but `aria-expanded` remains the semantic source.
 
 ## Usage
 
@@ -93,6 +106,8 @@ import { Accordion } from '@xunserver/xui'
   </Accordion.Item>
 </Accordion.Root>
 ```
+
+For heavy content, place the Accordion inside Panel.Body so the Panel owns the only scroll region.
 
 Server-safe: import the namespace from `@xunserver/xui` or the part from `@xunserver/xui/accordion`. Only components that own browser state need a client boundary.
 

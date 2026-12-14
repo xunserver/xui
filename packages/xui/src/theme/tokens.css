@@ -9,7 +9,7 @@
  * layers so preflight sorts before XUI component rules, while Tailwind's
  * `utilities` layer still sorts after them and overrides XUI defaults.
  */
-@layer theme, base, x.tokens, x.base, x.components;
+@layer theme, base, x.tokens, x.base, x.docs, x.components;
 
 @layer x.tokens {
   :root {
@@ -99,6 +99,10 @@
   /*
    * Density controls physical control height. Size (xs / sm / md / lg) is a
    * component concept; density decides how large that size is on screen.
+   *
+   * P3 workspace metrics are density-scoped too: `--x-nav-row-height` covers
+   * Tabs and disclosure titles, `--x-chrome-row-height` covers Panel headers
+   * and Toolbars, and `--x-table-row-height` covers table headers and rows.
    */
   :where(:root:not([data-x-density])),
   [data-x-density='compact'] {
@@ -112,6 +116,12 @@
     --x-popover-padding: 0.75rem;
     --x-alert-padding: 0.75rem;
     --x-toast-padding: 0.75rem;
+    --x-nav-row-height: 2rem;
+    --x-chrome-row-height: 2.25rem;
+    --x-table-row-height: 1.75rem;
+    --x-cell-padding-inline: 0.5rem;
+    --x-panel-header-padding-inline: 0.75rem;
+    --x-card-padding: 0.75rem;
   }
 
   [data-x-density='default'] {
@@ -125,6 +135,12 @@
     --x-popover-padding: 0.75rem;
     --x-alert-padding: 0.75rem;
     --x-toast-padding: 0.75rem;
+    --x-nav-row-height: 2.25rem;
+    --x-chrome-row-height: 2.5rem;
+    --x-table-row-height: 2rem;
+    --x-cell-padding-inline: 0.625rem;
+    --x-panel-header-padding-inline: 0.75rem;
+    --x-card-padding: 1rem;
   }
 
   [data-x-density='comfortable'] {
@@ -138,6 +154,12 @@
     --x-popover-padding: 1rem;
     --x-alert-padding: 1rem;
     --x-toast-padding: 1rem;
+    --x-nav-row-height: 2.5rem;
+    --x-chrome-row-height: 2.75rem;
+    --x-table-row-height: 2.25rem;
+    --x-cell-padding-inline: 0.75rem;
+    --x-panel-header-padding-inline: 1rem;
+    --x-card-padding: 1.25rem;
   }
 
   /*

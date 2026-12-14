@@ -24,10 +24,22 @@ parts:
 examples:
   - id: basic
     title: 基础用法
-    description: 三个标签与对应面板，使用字符串值标识。
+    description: Overview、Orders、Settings 三个标签，选中态使用细下划线标记。
   - id: manual
     title: 手动激活
     description: 方向键只移动焦点，按 Enter/Space 才切换面板。
+  - id: states
+    title: 状态对照
+    description: 选中、未选中、禁用与无默认选中值的行为。
+  - id: controlled
+    title: 受控切换
+    description: 由外部状态驱动当前标签，并在重复点击当前项时保持稳定。
+  - id: vertical
+    title: 纵向标签
+    description: 在 200px 详情列中使用纵向标签，选中标记随方向适配。
+  - id: many
+    title: 多标签与窄容器
+    description: 10 个标签和长英文标签在窄容器内滚动，不挤压正文。
 propDefaults: {}
 a11y:
   keyboard:
@@ -45,7 +57,10 @@ theming:
     - .x-tabs-content
     - .x-tabs-list
     - .x-tabs-trigger
-  dataAttributes: []
+  dataAttributes:
+    - data-state
+    - data-disabled
+    - data-orientation
   cssVariables:
     - --tabs-list-bg
     - --tabs-trigger-active-bg
@@ -81,8 +96,12 @@ propsZh:
 ## 概述
 Tabs 通过字符串值在多个面板之间切换。没有提供 `value` 或 `defaultValue` 时，不会默认选中任何标签。
 
+标签行使用 `--x-nav-row-height`，与 Panel.Header 共享同一文字轴。选中态是文字权重加一条细下划线（纵向时为起始侧细线），hover 只使用轻微中性背景；焦点环与选中标记彼此独立，切换不会改变行高或相邻标签宽度。
+
 ## 用法
 用字符串值把标签与面板关联。需要手动激活时使用 `activationMode="manual"`。
+
+标签较多或容器较窄时，标签条在自身范围内横向滚动，正文不会被挤压，也不需要新增溢出菜单 API。
 
 ```tsx
 import { Tabs } from '@xunserver/xui'
@@ -165,7 +184,9 @@ import { Tabs } from '@xunserver/xui'
 
 **数据属性**
 
-_None._
+- `data-disabled`
+- `data-orientation`
+- `data-state`
 
 **CSS 变量**
 
@@ -176,7 +197,7 @@ _None._
 ## 示例
 ### 基础用法
 
-三个标签与对应面板，使用字符串值标识。
+Overview、Orders、Settings 三个标签，选中态使用细下划线标记。
 
 已发布源码：[`docs/examples/tabs/basic.tsx`](../examples/tabs/basic.tsx)。
 
@@ -187,12 +208,14 @@ export default function TabsBasic() {
   return (
     <div data-testid="example-tabs-basic">
       <Tabs.Root defaultValue="overview">
-        <Tabs.List>
+        <Tabs.List aria-label="Strategy views">
           <Tabs.Trigger value="overview">Overview</Tabs.Trigger>
-          <Tabs.Trigger value="activity">Activity</Tabs.Trigger>
+          <Tabs.Trigger value="orders">Orders</Tabs.Trigger>
+          <Tabs.Trigger value="settings">Settings</Tabs.Trigger>
         </Tabs.List>
         <Tabs.Content value="overview">Positions and exposure.</Tabs.Content>
-        <Tabs.Content value="activity">Recent fills.</Tabs.Content>
+        <Tabs.Content value="orders">Working and filled orders.</Tabs.Content>
+        <Tabs.Content value="settings">Execution preferences.</Tabs.Content>
       </Tabs.Root>
     </div>
   )
@@ -220,6 +243,155 @@ export default function TabsManual() {
         <Tabs.Content value="overview">Positions and exposure.</Tabs.Content>
         <Tabs.Content value="activity">Recent fills.</Tabs.Content>
         <Tabs.Content value="orders">Working orders.</Tabs.Content>
+      </Tabs.Root>
+    </div>
+  )
+}
+```
+
+### 状态对照
+
+选中、未选中、禁用与无默认选中值的行为。
+
+已发布源码：[`docs/examples/tabs/states.tsx`](../examples/tabs/states.tsx)。
+
+```tsx
+import { Tabs } from '@xunserver/xui'
+
+export default function TabsStates() {
+  return (
+    <div data-testid="example-tabs-states" style={{ display: 'grid', gap: 20 }}>
+      <Tabs.Root defaultValue="overview">
+        <Tabs.List aria-label="Tab states">
+          <Tabs.Trigger value="overview">Overview</Tabs.Trigger>
+          <Tabs.Trigger value="activity">Activity</Tabs.Trigger>
+          <Tabs.Trigger value="disabled" disabled>
+            Disabled
+          </Tabs.Trigger>
+          <Tabs.Trigger value="settings">Settings</Tabs.Trigger>
+        </Tabs.List>
+        <Tabs.Content value="overview">Overview panel.</Tabs.Content>
+        <Tabs.Content value="activity">Activity panel.</Tabs.Content>
+        <Tabs.Content value="disabled">Disabled panel.</Tabs.Content>
+        <Tabs.Content value="settings">Settings panel.</Tabs.Content>
+      </Tabs.Root>
+
+      <Tabs.Root>
+        <Tabs.List aria-label="Tabs without a default value">
+          <Tabs.Trigger value="one">One</Tabs.Trigger>
+          <Tabs.Trigger value="two">Two</Tabs.Trigger>
+        </Tabs.List>
+        <Tabs.Content value="one">First panel.</Tabs.Content>
+        <Tabs.Content value="two">Second panel.</Tabs.Content>
+      </Tabs.Root>
+    </div>
+  )
+}
+```
+
+### 受控切换
+
+由外部状态驱动当前标签，并在重复点击当前项时保持稳定。
+
+已发布源码：[`docs/examples/tabs/controlled.tsx`](../examples/tabs/controlled.tsx)。
+
+```tsx
+import { useState } from 'react'
+import { Button, Tabs } from '@xunserver/xui'
+
+export default function TabsControlled() {
+  const [value, setValue] = useState('overview')
+  return (
+    <div data-testid="example-tabs-controlled" style={{ display: 'grid', gap: 12 }}>
+      <Tabs.Root value={value} onValueChange={setValue}>
+        <Tabs.List aria-label="Controlled tabs">
+          <Tabs.Trigger value="overview">Overview</Tabs.Trigger>
+          <Tabs.Trigger value="orders">Orders</Tabs.Trigger>
+          <Tabs.Trigger value="settings">Settings</Tabs.Trigger>
+        </Tabs.List>
+        <Tabs.Content value="overview">Overview panel.</Tabs.Content>
+        <Tabs.Content value="orders">Orders panel.</Tabs.Content>
+        <Tabs.Content value="settings">Settings panel.</Tabs.Content>
+      </Tabs.Root>
+      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+        <Button size="sm" variant="outline" onClick={() => setValue('orders')}>
+          Select orders
+        </Button>
+        <Button size="sm" variant="outline" onClick={() => setValue('overview')}>
+          Select overview
+        </Button>
+      </div>
+      <p data-testid="example-tabs-controlled-value">Selected: {value}</p>
+    </div>
+  )
+}
+```
+
+### 纵向标签
+
+在 200px 详情列中使用纵向标签，选中标记随方向适配。
+
+已发布源码：[`docs/examples/tabs/vertical.tsx`](../examples/tabs/vertical.tsx)。
+
+```tsx
+import { Tabs } from '@xunserver/xui'
+
+export default function TabsVertical() {
+  return (
+    <div data-testid="example-tabs-vertical" style={{ maxWidth: 360 }}>
+      <Tabs.Root defaultValue="summary" orientation="vertical">
+        <Tabs.List aria-label="Detail sections" style={{ width: 200 }}>
+          <Tabs.Trigger value="summary">Summary</Tabs.Trigger>
+          <Tabs.Trigger value="execution">Execution</Tabs.Trigger>
+          <Tabs.Trigger value="permissions">Permissions</Tabs.Trigger>
+        </Tabs.List>
+        <Tabs.Content value="summary">Strategy summary and exposure.</Tabs.Content>
+        <Tabs.Content value="execution">Execution parameters.</Tabs.Content>
+        <Tabs.Content value="permissions">Access and permissions.</Tabs.Content>
+      </Tabs.Root>
+    </div>
+  )
+}
+```
+
+### 多标签与窄容器
+
+10 个标签和长英文标签在窄容器内滚动，不挤压正文。
+
+已发布源码：[`docs/examples/tabs/many.tsx`](../examples/tabs/many.tsx)。
+
+```tsx
+import { Tabs } from '@xunserver/xui'
+
+const labels = [
+  'Overview',
+  'Orders',
+  'Settings',
+  'Advanced execution parameters and risk controls',
+  'Audit log',
+  'Allocations',
+  'Fills',
+  'Positions',
+  'Reconciliation',
+  'Reports',
+]
+
+export default function TabsMany() {
+  return (
+    <div data-testid="example-tabs-many" style={{ maxWidth: 360, minWidth: 0 }}>
+      <Tabs.Root defaultValue="overview">
+        <Tabs.List aria-label="Many tabs">
+          {labels.map((label, index) => (
+            <Tabs.Trigger key={label} value={index === 0 ? 'overview' : `tab-${index}`}>
+              {label}
+            </Tabs.Trigger>
+          ))}
+        </Tabs.List>
+        {labels.map((label, index) => (
+          <Tabs.Content key={label} value={index === 0 ? 'overview' : `tab-${index}`}>
+            {label} panel.
+          </Tabs.Content>
+        ))}
       </Tabs.Root>
     </div>
   )

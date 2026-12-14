@@ -20,7 +20,16 @@ parts:
 examples:
   - id: basic
     title: Basic usage
-    description: A dense panel with a header and a scrolling body.
+    description: A 480×360 panel with a title, Badge, and trailing actions in the header and a list body.
+  - id: scrolling
+    title: Body owns scrolling
+    description: Fifty rows scroll inside the body while the header stays visible.
+  - id: no-header
+    title: Body only
+    description: No header means no phantom height or double padding.
+  - id: header-actions
+    title: Header actions
+    description: Five header actions stay reachable in a narrow container on the same baseline as the title.
 propDefaults: {}
 a11y:
   keyboard:
@@ -60,6 +69,8 @@ keywords:
 ## Overview
 
 Panel is a desktop surface with a header and a body that owns scrolling.
+
+Panel, Header, and Body share one continuous `--x-surface` without a Card-style outer stroke or heavy shadow. The header uses `--x-chrome-row-height` (36/40/44px) and `--x-panel-header-padding-inline`; the body aligns to the same left axis and owns `overflow: auto; min-height: 0` in CSS, with no inline overflow.
 
 ## Usage
 
@@ -163,19 +174,129 @@ _None._
 
 ### Basic usage
 
-A dense panel with a header and a scrolling body.
+A 480×360 panel with a title, Badge, and trailing actions in the header and a list body.
 
 Published source: [`docs/examples/panel/basic.tsx`](../examples/panel/basic.tsx).
 
 ```tsx
-import { Panel } from '@xunserver/xui'
+import { Badge, Button, IconButton, Panel } from '@xunserver/xui'
 
 export default function PanelBasic() {
   return (
-    <div data-testid="example-panel-basic" style={{ height: 180 }}>
+    <div data-testid="example-panel-basic" style={{ width: 480, maxWidth: '100%', height: 360 }}>
+      <Panel.Root style={{ height: '100%' }}>
+        <Panel.Header>
+          <span>Strategies</span>
+          <Badge tone="neutral">12</Badge>
+          <span style={{ marginInlineStart: 'auto', display: 'inline-flex', gap: 4 }}>
+            <IconButton label="Refresh" size="sm" variant="ghost">
+              <span aria-hidden="true">↻</span>
+            </IconButton>
+            <Button size="sm" variant="outline">
+              New
+            </Button>
+          </span>
+        </Panel.Header>
+        <Panel.Body>
+          <ul style={{ display: 'grid', gap: 8, margin: 0, padding: 0, listStyle: 'none' }}>
+            {['Mean reversion', 'Momentum', 'Spread monitor', 'Pairs'].map((name) => (
+              <li key={name}>{name}</li>
+            ))}
+          </ul>
+        </Panel.Body>
+      </Panel.Root>
+    </div>
+  )
+}
+```
+
+### Body owns scrolling
+
+Fifty rows scroll inside the body while the header stays visible.
+
+Published source: [`docs/examples/panel/scrolling.tsx`](../examples/panel/scrolling.tsx).
+
+```tsx
+import { Panel } from '@xunserver/xui'
+
+const rows = Array.from({ length: 50 }, (_, index) => `Row ${index + 1}`)
+
+export default function PanelScrolling() {
+  return (
+    <div data-testid="example-panel-scrolling" style={{ width: 480, maxWidth: '100%', height: 260 }}>
+      <Panel.Root style={{ height: '100%' }}>
+        <Panel.Header>Scrolling body</Panel.Header>
+        <Panel.Body>
+          <ol style={{ margin: 0, paddingInlineStart: 20 }}>
+            {rows.map((row) => (
+              <li key={row}>{row}</li>
+            ))}
+          </ol>
+        </Panel.Body>
+      </Panel.Root>
+    </div>
+  )
+}
+```
+
+### Body only
+
+No header means no phantom height or double padding.
+
+Published source: [`docs/examples/panel/no-header.tsx`](../examples/panel/no-header.tsx).
+
+```tsx
+import { Panel } from '@xunserver/xui'
+
+export default function PanelNoHeader() {
+  return (
+    <div data-testid="example-panel-no-header" style={{ width: 320 }}>
       <Panel.Root>
-        <Panel.Header>Positions</Panel.Header>
-        <Panel.Body>AAPL 10 · NVDA 4</Panel.Body>
+        <Panel.Body>A body-only panel has no phantom header or double padding.</Panel.Body>
+      </Panel.Root>
+    </div>
+  )
+}
+```
+
+### Header actions
+
+Five header actions stay reachable in a narrow container on the same baseline as the title.
+
+Published source: [`docs/examples/panel/header-actions.tsx`](../examples/panel/header-actions.tsx).
+
+```tsx
+import { IconButton, Panel, Separator } from '@xunserver/xui'
+
+const actions = [
+  { label: 'Refresh', glyph: '↻' },
+  { label: 'Filter', glyph: '≡' },
+  { label: 'Columns', glyph: '▤' },
+  { label: 'Copy', glyph: '⧉' },
+  { label: 'Export', glyph: '↥' },
+]
+
+export default function PanelHeaderActions() {
+  return (
+    <div data-testid="example-panel-header-actions" style={{ width: 480, maxWidth: '100%' }}>
+      <Panel.Root>
+        <Panel.Header>
+          <span>Orders</span>
+          <span style={{ marginInlineStart: 'auto', display: 'inline-flex', alignItems: 'center', gap: 2 }}>
+            {actions.slice(0, 3).map((action) => (
+              <IconButton key={action.label} label={action.label} size="sm" variant="ghost">
+                <span aria-hidden="true">{action.glyph}</span>
+              </IconButton>
+            ))}
+            <Separator orientation="vertical" decorative />
+            {actions.slice(3).map((action) => (
+              <IconButton key={action.label} label={action.label} size="sm" variant="ghost">
+                <span aria-hidden="true">{action.glyph}</span>
+              </IconButton>
+            ))}
+          </span>
+        </Panel.Header>
+        <Panel.Body>Five header actions stay reachable at narrow widths.</Panel.Body>
       </Panel.Root>
     </div>
   )

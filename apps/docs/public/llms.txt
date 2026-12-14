@@ -2,7 +2,7 @@
 
 > XUI 是面向高密度桌面界面的 React 组件库。本文件由构建产物与组件片段生成，供 AI 代理直接阅读。
 
-由 `scripts/docs/build.mjs` 生成。源码哈希：`sha256:9d311999a24378629e5d2f5b4ac3cbd288ec70d64b7c6eca8856290255ae443f`。
+由 `scripts/docs/build.mjs` 生成。源码哈希：`sha256:7ce604d1c125c3e3f8b7c664be010d64985e04b3facff65016bf112837dcae73`。
 
 发布阶段：`pre-1.0`。仓库中的单包版本为 `1.0.0-rc.0`；DataGrid 是该包内的 beta 子路径。API 仍处于 1.0 之前，请固定版本后再使用。片段中的 `since` 描述目标 1.0 版本线，不代表已经发布稳定版。
 
@@ -655,22 +655,34 @@ import { Accordion } from '@xunserver/xui'
 
 export default function AccordionBasic() {
   return (
-    <div data-testid="example-accordion-basic">
-      <Accordion.Root selectionMode="single" defaultValue="shipping">
-        <Accordion.Item value="shipping">
+    <div data-testid="example-accordion-basic" style={{ width: '100%', maxWidth: 520 }}>
+      <Accordion.Root selectionMode="single" defaultValue="general">
+        <Accordion.Item value="general">
           <Accordion.Header>
             <Accordion.Trigger>
-              Shipping
-              <Accordion.Indicator>+</Accordion.Indicator>
+              <span>General</span>
+              <Accordion.Indicator />
             </Accordion.Trigger>
           </Accordion.Header>
-          <Accordion.Content>Ships today.</Accordion.Content>
+          <Accordion.Content>Strategy name, owner, and description.</Accordion.Content>
         </Accordion.Item>
-        <Accordion.Item value="returns">
+        <Accordion.Item value="execution">
           <Accordion.Header>
-            <Accordion.Trigger>Returns</Accordion.Trigger>
+            <Accordion.Trigger>
+              <span>Execution</span>
+              <Accordion.Indicator />
+            </Accordion.Trigger>
           </Accordion.Header>
-          <Accordion.Content>Thirty-day returns.</Accordion.Content>
+          <Accordion.Content>Order type, venue, and size.</Accordion.Content>
+        </Accordion.Item>
+        <Accordion.Item value="risk">
+          <Accordion.Header>
+            <Accordion.Trigger>
+              <span>Risk limits</span>
+              <Accordion.Indicator />
+            </Accordion.Trigger>
+          </Accordion.Header>
+          <Accordion.Content>Daily loss and exposure limits.</Accordion.Content>
         </Accordion.Item>
       </Accordion.Root>
     </div>
@@ -691,15 +703,15 @@ export default function BreadcrumbBasic() {
       <Breadcrumb.Root>
         <Breadcrumb.List>
           <Breadcrumb.Item>
-            <Breadcrumb.Link href="#components">Components</Breadcrumb.Link>
+            <Breadcrumb.Link href="#workspace">Workspace</Breadcrumb.Link>
           </Breadcrumb.Item>
-          <Breadcrumb.Separator />
+          <Breadcrumb.Separator>{'›'}</Breadcrumb.Separator>
           <Breadcrumb.Item>
-            <Breadcrumb.Link href="#installation">Guides</Breadcrumb.Link>
+            <Breadcrumb.Link href="#strategies">Strategies</Breadcrumb.Link>
           </Breadcrumb.Item>
-          <Breadcrumb.Separator />
+          <Breadcrumb.Separator>{'›'}</Breadcrumb.Separator>
           <Breadcrumb.Item>
-            <Breadcrumb.Page>Button</Breadcrumb.Page>
+            <Breadcrumb.Page>Mean reversion</Breadcrumb.Page>
           </Breadcrumb.Item>
         </Breadcrumb.List>
       </Breadcrumb.Root>
@@ -713,17 +725,32 @@ export default function BreadcrumbBasic() {
 ### 基础用法
 
 ```tsx
-import { Collapsible } from '@xunserver/xui'
+import { Collapsible, Field, Input } from '@xunserver/xui'
 
 export default function CollapsibleBasic() {
   return (
-    <div data-testid="example-collapsible-basic">
-      <Collapsible.Root defaultOpen>
+    <div data-testid="example-collapsible-basic" style={{ width: '100%', maxWidth: 520 }}>
+      <Collapsible.Root>
         <Collapsible.Trigger>
-          Details
-          <Collapsible.Indicator>+</Collapsible.Indicator>
+          <span>Advanced options</span>
+          <Collapsible.Indicator />
         </Collapsible.Trigger>
-        <Collapsible.Content>Position details and fees.</Collapsible.Content>
+        <Collapsible.Content>
+          <div style={{ display: 'grid', gap: 12 }}>
+            <Field.Root>
+              <Field.Label>Timeout</Field.Label>
+              <Input defaultValue="30" inputMode="numeric" />
+            </Field.Root>
+            <Field.Root>
+              <Field.Label>Retry limit</Field.Label>
+              <Input defaultValue="3" inputMode="numeric" />
+            </Field.Root>
+            <Field.Root>
+              <Field.Label>Notes</Field.Label>
+              <Input placeholder="Optional execution notes" />
+            </Field.Root>
+          </div>
+        </Collapsible.Content>
       </Collapsible.Root>
     </div>
   )
@@ -739,10 +766,12 @@ import { useState } from 'react'
 import { Pagination } from '@xunserver/xui'
 
 export default function PaginationBasic() {
-  const [page, setPage] = useState(3)
+  const [page, setPage] = useState(7)
   return (
-    <div data-testid="example-pagination-basic">
-      <Pagination page={page} pageCount={10} onPageChange={setPage} />
+    <div data-testid="example-pagination-basic" style={{ display: 'grid', gap: 8 }}>
+      <Pagination page={page} pageCount={20} siblingCount={1} onPageChange={setPage} />
+      <p>Showing 121–140 of 398 records</p>
+      <p>Current page: {page}</p>
     </div>
   )
 }
@@ -759,12 +788,14 @@ export default function TabsBasic() {
   return (
     <div data-testid="example-tabs-basic">
       <Tabs.Root defaultValue="overview">
-        <Tabs.List>
+        <Tabs.List aria-label="Strategy views">
           <Tabs.Trigger value="overview">Overview</Tabs.Trigger>
-          <Tabs.Trigger value="activity">Activity</Tabs.Trigger>
+          <Tabs.Trigger value="orders">Orders</Tabs.Trigger>
+          <Tabs.Trigger value="settings">Settings</Tabs.Trigger>
         </Tabs.List>
         <Tabs.Content value="overview">Positions and exposure.</Tabs.Content>
-        <Tabs.Content value="activity">Recent fills.</Tabs.Content>
+        <Tabs.Content value="orders">Working and filled orders.</Tabs.Content>
+        <Tabs.Content value="settings">Execution preferences.</Tabs.Content>
       </Tabs.Root>
     </div>
   )
@@ -1020,14 +1051,31 @@ export default function SeparatorBasic() {
 ### 基础用法
 
 ```tsx
-import { Panel } from '@xunserver/xui'
+import { Badge, Button, IconButton, Panel } from '@xunserver/xui'
 
 export default function PanelBasic() {
   return (
-    <div data-testid="example-panel-basic" style={{ height: 180 }}>
-      <Panel.Root>
-        <Panel.Header>Positions</Panel.Header>
-        <Panel.Body>AAPL 10 · NVDA 4</Panel.Body>
+    <div data-testid="example-panel-basic" style={{ width: 480, maxWidth: '100%', height: 360 }}>
+      <Panel.Root style={{ height: '100%' }}>
+        <Panel.Header>
+          <span>Strategies</span>
+          <Badge tone="neutral">12</Badge>
+          <span style={{ marginInlineStart: 'auto', display: 'inline-flex', gap: 4 }}>
+            <IconButton label="Refresh" size="sm" variant="ghost">
+              <span aria-hidden="true">↻</span>
+            </IconButton>
+            <Button size="sm" variant="outline">
+              New
+            </Button>
+          </span>
+        </Panel.Header>
+        <Panel.Body>
+          <ul style={{ display: 'grid', gap: 8, margin: 0, padding: 0, listStyle: 'none' }}>
+            {['Mean reversion', 'Momentum', 'Spread monitor', 'Pairs'].map((name) => (
+              <li key={name}>{name}</li>
+            ))}
+          </ul>
+        </Panel.Body>
       </Panel.Root>
     </div>
   )

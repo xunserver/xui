@@ -28,6 +28,9 @@ export function DensityToggle({ lang }: { lang: Lang }) {
     const stored = readStoredDensity()
     setDensity(stored)
     document.documentElement.dataset.xDensity = stored
+    const sync = () => setDensity(readStoredDensity())
+    window.addEventListener('x-docs-preferences', sync)
+    return () => window.removeEventListener('x-docs-preferences', sync)
   }, [])
 
   const cycle = () => {
@@ -36,6 +39,7 @@ export function DensityToggle({ lang }: { lang: Lang }) {
     setDensity(next)
     document.documentElement.dataset.xDensity = next
     window.localStorage.setItem('x-docs-density', next)
+    window.dispatchEvent(new Event('x-docs-preferences'))
   }
 
   const label = `${strings.densityLabel}${strings.labelSeparator}${labelFor(density, lang)}`

@@ -100,7 +100,7 @@ test.describe('design system showcase', () => {
       ),
     ).toBe('#08090a')
 
-    await page.getByRole('button', { name: /切换主题/ }).click()
+    await page.getByTestId('docs-theme-toggle').click()
     await expect(page.locator('html')).toHaveAttribute('data-x-theme', 'trading-light')
     expect(
       await page.evaluate(() =>

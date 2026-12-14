@@ -29,7 +29,10 @@ parts:
 examples:
   - id: basic
     title: Basic usage
-    description: Show the path from the root to the current page, with the current page not linked.
+    description: A three-level Workspace / Strategies / Mean reversion path with low-noise arrow separators.
+  - id: long-path
+    title: Long path in a narrow container
+    description: Six levels and an 80-character ID wrap naturally in a 240px container while keeping the current page and nearest parent.
 propDefaults: {}
 a11y:
   keyboard:
@@ -74,7 +77,11 @@ keywords:
 
 Breadcrumb shows the path to the current page. Intermediate items are links; the final item is a page marker.
 
+The trail uses 12px secondary text and 4px gaps, with 28px control height for links and the current page. The current page is distinguished by 600 weight, foreground color, and `aria-current`, not color alone. Separators stay `aria-hidden` and out of the tab order.
+
 ## Usage
+
+`Breadcrumb.Separator` defaults to `/`. Pass a legal glyph such as `›` through `children` for a lighter arrow; no icon runtime or new prop is added.
 
 ```tsx
 import { Breadcrumb } from '@xunserver/xui'

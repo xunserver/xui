@@ -15,6 +15,9 @@ examples:
   - id: basic
     title: Basic usage
     description: Show status badges in different tones next to text.
+  - id: long
+    title: Long text and counts
+    description: Long Chinese, long English, and counts keep a stable height.
 propDefaults:
   tone: neutral
 a11y:
@@ -43,9 +46,11 @@ whenToUse:
   - Use for counts or categories that add no interaction.
 notes:
   - Badge is static text, not a control; use a button or link when interaction is needed.
+  - The height stays at 20px with 11px text, a fine radius, and 6px inline padding; long text does not force it taller.
   - Keep badge copy short; move longer explanations to Alert or body text.
   - Pair color with text so tone is not the only signal.
   - Explain what a count badge counts; do not leave screen readers with a bare number.
+  - The #80 `info` tone maps to the existing public `primary` union value; no `info` prop value is added.
 keywords:
   - badge
   - status
@@ -55,7 +60,7 @@ keywords:
 
 ## Overview
 
-Badge labels a short status or category. Tones are neutral, primary, success, warning, and danger.
+Badge labels a short status or category with the neutral, primary, success, warning, and danger tones. It uses a 20px height, 11px text, low-saturation semantic surfaces, and never becomes taller for longer copy.
 
 ## Usage
 

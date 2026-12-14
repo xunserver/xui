@@ -451,7 +451,7 @@ test('captures the Phase 6 state matrix', async ({ page }, testInfo) => {
     const style = getComputedStyle(element)
     return { opacity: style.opacity, cursor: style.cursor }
   })
-  expect(disabledStyle).toEqual({ opacity: '0.7', cursor: 'not-allowed' })
+  expect(disabledStyle).toEqual({ opacity: '0.75', cursor: 'not-allowed' })
   await capture(page, testInfo, 'toolbar--trading-dark--compact--disabled', disabledItem)
 
   await openProbe(page, 'toolbar', 'trading-dark', 'compact', 'default')
@@ -684,4 +684,16 @@ test('captures the Phase 7 grid and state sweep', async ({ page }, testInfo) => 
   await keyboardFocus(page, toastClose)
   expect(await toastClose.evaluate((element) => element.matches(':focus-visible'))).toBe(true)
   await capture(page, testInfo, 'toast--trading-dark--compact--close-focus-visible', toast)
+})
+
+test('D10 no-reset consumers keep border-box P3 row metrics', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'company-theme', 'company fixture has no global reset')
+  await openProbe(page, 'panel', 'company', 'compact', 'default')
+  const header = page.locator('.x-panel-header')
+  expect(await header.evaluate((element) => getComputedStyle(element).boxSizing)).toBe('border-box')
+  expect((await header.boundingBox())?.height).toBe(36)
+  await openProbe(page, 'tabs', 'company', 'compact', 'default')
+  const list = page.locator('.x-tabs-list')
+  expect(await list.evaluate((element) => getComputedStyle(element).boxSizing)).toBe('border-box')
+  expect((await list.boundingBox())?.height).toBe(32)
 })

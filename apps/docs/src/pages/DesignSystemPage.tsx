@@ -11,8 +11,14 @@ import {
 } from '@xunserver/xui'
 import { DataGrid, type DataGridState } from '@xunserver/xui/data-grid'
 import { demoColumns, demoRows } from '../showcase/showcase-data'
+import { siteHref } from '../base'
 import { P1FormsShowcase } from '../showcase/P1FormsShowcase'
 import { P2OverlaysShowcase } from '../showcase/P2OverlaysShowcase'
+import { P3DataShowcase } from '../showcase/P3DataShowcase'
+import { P3DesktopShowcase } from '../showcase/P3DesktopShowcase'
+import { P3DisplayShowcase } from '../showcase/P3DisplayShowcase'
+import { P3NavigationShowcase } from '../showcase/P3NavigationShowcase'
+import { P3WorkbenchShowcase } from '../showcase/P3WorkbenchShowcase'
 import type { Lang } from '../router'
 import '../showcase/showcase.css'
 
@@ -72,6 +78,22 @@ const copy = {
     densityCompact: '紧凑',
     densityDefault: '默认',
     densityComfortable: '舒适',
+    sectionNav: 'P3 分类入口',
+    navNavigation: '导航',
+    navDesktop: '桌面布局',
+    navData: '数据',
+    navDisplay: '展示',
+    navWorkbench: '工作台',
+    tools: '工具组件兼容',
+    toolsLede:
+      'LocaleProvider 与 VisuallyHidden 只做兼容性验证，不增加可见样式或新功能；示例说明与组件文档保持一致。',
+    localeLabel: 'LocaleProvider',
+    localeText:
+      '默认 en，嵌套时读取最近的 locale；不生成 DOM、不修改 document.lang 或 dir，也不改变焦点顺序。Calendar 与 DatePicker 在 zh-CN / en / de-DE 下保持原有行为。',
+    vhLabel: 'VisuallyHidden',
+    vhText:
+      '视觉隐藏但保留辅助技术文本；内部可聚焦元素仍保持键盘顺序，且不会占布局空间。装饰头像与相邻姓名组合时只播报一次姓名。',
+    toolsDocs: '查看工具组件文档',
   },
   en: {
     eyebrow: 'XUI 2.0 · P0',
@@ -128,6 +150,22 @@ const copy = {
     densityCompact: 'Compact',
     densityDefault: 'Default',
     densityComfortable: 'Comfortable',
+    sectionNav: 'P3 section entries',
+    navNavigation: 'Navigation',
+    navDesktop: 'Desktop layout',
+    navData: 'Data',
+    navDisplay: 'Display',
+    navWorkbench: 'Workbench',
+    tools: 'Tool component compatibility',
+    toolsLede:
+      'LocaleProvider and VisuallyHidden are compatibility-only: no visible styling or new behavior. These notes match the component documentation.',
+    localeLabel: 'LocaleProvider',
+    localeText:
+      'Defaults to en and reads the nearest nested locale. It renders no DOM, does not change document.lang or dir, and does not alter focus order. Calendar and DatePicker keep their existing behavior under zh-CN, en, and de-DE.',
+    vhLabel: 'VisuallyHidden',
+    vhText:
+      'Hides content visually while keeping it available to assistive technology. Internal focusable elements keep their keyboard order and take no layout space. Decorative avatars next to a visible name announce that name once.',
+    toolsDocs: 'Open the tool component docs',
   },
 } as const
 
@@ -214,6 +252,15 @@ export function DesignSystemPage({ lang }: { lang: Lang }) {
         </div>
         <span className="ds-showcase-demo-tag">{t.demo}</span>
       </header>
+
+      <nav className="ds-showcase-jump" aria-label={t.sectionNav} data-testid="p3-section-nav">
+        <span>{t.sectionNav}</span>
+        <a href="#navigation">{t.navNavigation}</a>
+        <a href="#desktop">{t.navDesktop}</a>
+        <a href="#data">{t.navData}</a>
+        <a href="#display">{t.navDisplay}</a>
+        <a href="#workbench">{t.navWorkbench}</a>
+      </nav>
 
       <Section id="foundations" title={t.foundations} lede={t.foundationsLede}>
         <div className="ds-showcase-foundations">
@@ -357,7 +404,39 @@ export function DesignSystemPage({ lang }: { lang: Lang }) {
 
       <P2OverlaysShowcase lang={lang} />
 
+      <P3NavigationShowcase lang={lang} />
+
+      <P3DesktopShowcase lang={lang} />
+
+      <P3DataShowcase lang={lang} />
+
+      <P3DisplayShowcase lang={lang} />
+
+      <Section id="tools" title={t.tools} lede={t.toolsLede}>
+        <div className="ds-tools-compat" data-testid="p3-tools-compat">
+          <div>
+            <h3>{t.localeLabel}</h3>
+            <p>{t.localeText}</p>
+            <a href={siteHref(lang === 'zh' ? '/components/locale/' : '/en/components/locale/')}>
+              {t.toolsDocs}
+            </a>
+          </div>
+          <div>
+            <h3>{t.vhLabel}</h3>
+            <p>{t.vhText}</p>
+            <a
+              href={siteHref(
+                lang === 'zh' ? '/components/visually-hidden/' : '/en/components/visually-hidden/',
+              )}
+            >
+              {t.toolsDocs}
+            </a>
+          </div>
+        </div>
+      </Section>
+
       <Section id="workbench" title={t.workbench} lede={t.workbenchLede}>
+        <P3WorkbenchShowcase lang={lang} />
         <div className="ds-workbench" data-testid="workbench">
           <div className="ds-workbench-toolbar">
             <strong>{t.positions}</strong>

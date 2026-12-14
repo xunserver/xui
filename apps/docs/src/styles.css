@@ -58,77 +58,87 @@ body {
   line-height: var(--x-line-height-normal);
 }
 
-a {
-  color: var(--x-info);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 2px;
-}
+/*
+ * Docs typography and focus rules live in a layer below `x.components`, so
+ * published component CSS always wins inside a component subtree. This keeps
+ * Card/Accordion/Alert/EmptyState margins and Tabs focus rings intact.
+ */
+@layer x.docs {
+  /* Published component links own their color; the docs page link ink must
+     not override them. `:where()` keeps this rule at zero specificity so docs
+     link classes still win. */
+  :where(a:not(.x-breadcrumb-link):not(.x-toolbar-link)) {
+    color: var(--x-info);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+  }
 
-a:hover {
-  color: var(--x-primary);
-}
+  :where(a:not(.x-breadcrumb-link):not(.x-toolbar-link):hover) {
+    color: var(--x-primary);
+  }
 
-a:focus-visible,
-button:not(.x-button):focus-visible,
-summary:focus-visible,
-[tabindex]:focus-visible {
-  outline: 2px solid var(--x-focus-ring);
-  outline-offset: 2px;
-  border-radius: var(--x-radius-xs);
-}
+  a:focus-visible,
+  button:not(.x-button):focus-visible,
+  summary:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid var(--x-focus-ring);
+    outline-offset: 2px;
+    border-radius: var(--x-radius-xs);
+  }
 
-code,
-pre {
-  font-family: var(--docs-font-mono);
-  font-size: 0.9em;
-}
+  code,
+  pre {
+    font-family: var(--docs-font-mono);
+    font-size: 0.9em;
+  }
 
-pre {
-  background: var(--x-surface-sunken);
-  border: 1px solid var(--x-border);
-  border-radius: var(--docs-radius);
-  padding: var(--x-space-4);
-  overflow: auto;
-}
+  pre {
+    background: var(--x-surface-sunken);
+    border: 1px solid var(--x-border);
+    border-radius: var(--docs-radius);
+    padding: var(--x-space-4);
+    overflow: auto;
+  }
 
-code {
-  background: var(--x-surface-sunken);
-  border-radius: var(--x-radius-xs);
-  padding: 0.08em 0.3em;
-}
+  code {
+    background: var(--x-surface-sunken);
+    border-radius: var(--x-radius-xs);
+    padding: 0.08em 0.3em;
+  }
 
-pre code {
-  font-size: inherit;
-  background: none;
-  padding: 0;
-}
+  pre code {
+    font-size: inherit;
+    background: none;
+    padding: 0;
+  }
 
-h1,
-h2,
-h3 {
-  line-height: var(--x-line-height-tight);
-  margin: 0 0 var(--x-space-3);
-}
+  h1,
+  h2,
+  h3 {
+    line-height: var(--x-line-height-tight);
+    margin: 0 0 var(--x-space-3);
+  }
 
-h1 {
-  font-size: clamp(2rem, 4vw, 3rem);
-  letter-spacing: -0.035em;
-}
+  h1 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    letter-spacing: -0.035em;
+  }
 
-h2 {
-  font-size: 1.3rem;
-  margin-top: var(--x-space-6);
-}
+  h2 {
+    font-size: 1.3rem;
+    margin-top: var(--x-space-6);
+  }
 
-h3 {
-  font-size: 1rem;
-  margin-top: var(--x-space-4);
-}
+  h3 {
+    font-size: 1rem;
+    margin-top: var(--x-space-4);
+  }
 
-p,
-ul,
-ol {
-  margin: 0 0 var(--x-space-3);
+  p,
+  ul,
+  ol {
+    margin: 0 0 var(--x-space-3);
+  }
 }
 
 .docs-shell {
@@ -452,21 +462,21 @@ ol {
   font-weight: 400;
 }
 
-table {
+table:not(.x-table) {
   width: 100%;
   border-collapse: collapse;
   font-size: 0.9rem;
 }
 
-th,
-td {
+table:not(.x-table) th,
+table:not(.x-table) td {
   border-bottom: 1px solid var(--x-border);
   padding: 6px 10px;
   text-align: left;
   vertical-align: top;
 }
 
-thead th {
+table:not(.x-table) thead th {
   background: var(--x-surface-sunken);
   color: var(--x-muted-foreground);
   font-size: 0.76rem;

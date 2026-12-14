@@ -1,0 +1,187 @@
+/* Docs-only layout for the P3 data showcase.
+ * Component appearance comes from the published @xunserver/xui CSS. */
+
+.p3-data-showcase {
+  display: grid;
+  gap: var(--x-space-8);
+  margin-block-start: var(--x-space-8);
+  padding-block-start: var(--x-space-8);
+  border-top: 1px solid var(--x-divider, var(--x-border));
+  min-width: 0;
+}
+
+.p3-data-showcase-intro {
+  display: grid;
+  gap: var(--x-space-1);
+  max-width: 78ch;
+}
+
+.p3-data-showcase-intro h2 {
+  margin: 0;
+  font-size: var(--x-font-size-xl);
+  font-weight: 600;
+  line-height: var(--x-line-height-tight);
+}
+
+.p3-data-showcase-intro .docs-lede {
+  margin: 0;
+}
+
+.p3-data-panel {
+  min-width: 0;
+}
+
+.p3-data-heading {
+  display: flex;
+  align-items: center;
+  gap: var(--x-space-2);
+  min-width: 0;
+}
+
+.p3-data-toolbar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--x-space-3);
+  flex-wrap: wrap;
+  min-width: 0;
+  padding-block-end: var(--x-space-2);
+}
+
+.p3-data-search {
+  flex: 0 1 260px;
+  min-width: 180px;
+}
+
+.p3-data-states {
+  display: flex;
+  align-items: center;
+  gap: var(--x-space-1);
+  flex-wrap: wrap;
+  padding-block: var(--x-space-2);
+  border-top: 1px solid var(--x-divider, var(--x-border));
+}
+
+.p3-data-view {
+  display: grid;
+  gap: var(--x-space-3);
+  min-width: 0;
+}
+
+.p3-data-scroll {
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.p3-data-table {
+  min-width: 860px;
+}
+
+.p3-data-table .p3-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.p3-data-table .p3-negative {
+  color: var(--x-danger);
+}
+
+.p3-data-table .p3-mono {
+  font-family: var(--x-font-mono);
+  font-size: var(--x-font-size-sm);
+  overflow-wrap: anywhere;
+}
+
+.p3-data-name {
+  color: var(--x-foreground);
+  text-decoration: none;
+}
+
+.p3-data-name-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--x-space-2);
+  min-width: 0;
+}
+
+.p3-data-name:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.p3-data-name:focus-visible {
+  outline: 2px solid var(--x-focus-ring);
+  outline-offset: 2px;
+}
+
+.p3-data-updated {
+  white-space: nowrap;
+}
+
+.p3-data-state-note {
+  margin: 0;
+  color: var(--x-muted-foreground);
+  font-size: var(--x-font-size-sm);
+}
+
+.p3-data-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--x-space-3);
+  flex-wrap: wrap;
+  min-width: 0;
+  padding-block-start: var(--x-space-3);
+  border-top: 1px solid var(--x-divider, var(--x-border));
+}
+
+.p3-data-summary {
+  color: var(--x-muted-foreground);
+  font-size: var(--x-font-size-sm);
+}
+
+@media (max-width: 480px) {
+  .p3-data-showcase {
+    gap: var(--x-space-6);
+  }
+
+  .p3-data-toolbar-row {
+    align-items: stretch;
+  }
+
+  .p3-data-search {
+    flex-basis: 100%;
+  }
+}
+
+.p3-sort-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+
+.p3-sort-button:focus-visible {
+  outline: 2px solid var(--x-focus-ring);
+  outline-offset: -2px;
+  border-radius: var(--x-radius-xs);
+}
+
+.p3-sort-marker {
+  min-width: 0.7em;
+  color: var(--x-muted-foreground);
+  font-variant-numeric: tabular-nums;
+}
+
+.p3-data-pagination-disabled {
+  color: var(--x-muted-foreground);
+  font-size: 12px;
+}

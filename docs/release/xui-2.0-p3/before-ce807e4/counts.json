@@ -1,0 +1,32 @@
+{
+  "total": 166,
+  "byScene": {
+    "accordion-basic": 10,
+    "avatar-basic": 10,
+    "badge-basic": 10,
+    "breadcrumb-basic": 10,
+    "card-basic": 10,
+    "collapsible-basic": 10,
+    "description-list-basic": 10,
+    "design-system-page": 12,
+    "kbd-basic": 10,
+    "pagination-basic": 10,
+    "panel-basic": 10,
+    "resizable-basic": 10,
+    "separator-basic": 10,
+    "table-basic": 10,
+    "tabs-basic": 10,
+    "toolbar-basic": 10,
+    "workbench-section": 4
+  },
+  "byTheme": {
+    "trading-dark": 83,
+    "trading-light": 83
+  },
+  "byDensity": {
+    "compact": 34,
+    "default": 98,
+    "comfortable": 34
+  },
+  "overflows": []
+}

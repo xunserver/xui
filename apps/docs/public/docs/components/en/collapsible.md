@@ -23,7 +23,13 @@ parts:
 examples:
   - id: basic
     title: Basic usage
-    description: Use one trigger to expand or collapse a region.
+    description: A collapsed "Advanced options" region that reveals three fields.
+  - id: keep-mounted
+    title: Keep mounted
+    description: keepMounted preserves the input value after the region closes.
+  - id: independent
+    title: Several independent regions in one panel
+    description: Three Collapsible regions in one Panel expand independently.
 propDefaults: {}
 a11y:
   keyboard:
@@ -37,7 +43,9 @@ theming:
     - .x-collapsible-content
     - .x-collapsible-indicator
     - .x-collapsible-trigger
-  dataAttributes: []
+  dataAttributes:
+    - data-state
+    - data-disabled
   cssVariables:
     - --collapsible-trigger-hover-bg
 related:
@@ -63,6 +71,8 @@ keywords:
 ## Overview
 
 Collapsible is one expandable region. Use Accordion when several sections share one selection model.
+
+The trigger is a full-row hit target with the same `--x-nav-row-height`, 13px medium text, and trailing indicator as Accordion. Standalone use adds no group border or card; `aria-expanded` and the `hidden` attribute describe the actual content state.
 
 ## Usage
 
@@ -152,7 +162,8 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 
 **Data attributes**
 
-_None._
+- `data-disabled`
+- `data-state`
 
 **CSS variables**
 
@@ -162,23 +173,117 @@ _None._
 
 ### Basic usage
 
-Use one trigger to expand or collapse a region.
+A collapsed "Advanced options" region that reveals three fields.
 
 Published source: [`docs/examples/collapsible/basic.tsx`](../examples/collapsible/basic.tsx).
 
 ```tsx
-import { Collapsible } from '@xunserver/xui'
+import { Collapsible, Field, Input } from '@xunserver/xui'
 
 export default function CollapsibleBasic() {
   return (
-    <div data-testid="example-collapsible-basic">
-      <Collapsible.Root defaultOpen>
+    <div data-testid="example-collapsible-basic" style={{ width: '100%', maxWidth: 520 }}>
+      <Collapsible.Root>
         <Collapsible.Trigger>
-          Details
-          <Collapsible.Indicator>+</Collapsible.Indicator>
+          <span>Advanced options</span>
+          <Collapsible.Indicator />
         </Collapsible.Trigger>
-        <Collapsible.Content>Position details and fees.</Collapsible.Content>
+        <Collapsible.Content>
+          <div style={{ display: 'grid', gap: 12 }}>
+            <Field.Root>
+              <Field.Label>Timeout</Field.Label>
+              <Input defaultValue="30" inputMode="numeric" />
+            </Field.Root>
+            <Field.Root>
+              <Field.Label>Retry limit</Field.Label>
+              <Input defaultValue="3" inputMode="numeric" />
+            </Field.Root>
+            <Field.Root>
+              <Field.Label>Notes</Field.Label>
+              <Input placeholder="Optional execution notes" />
+            </Field.Root>
+          </div>
+        </Collapsible.Content>
       </Collapsible.Root>
+    </div>
+  )
+}
+```
+
+### Keep mounted
+
+keepMounted preserves the input value after the region closes.
+
+Published source: [`docs/examples/collapsible/keep-mounted.tsx`](../examples/collapsible/keep-mounted.tsx).
+
+```tsx
+import { useState } from 'react'
+import { Button, Collapsible, Field, Input } from '@xunserver/xui'
+
+export default function CollapsibleKeepMounted() {
+  const [open, setOpen] = useState(false)
+  return (
+    <div data-testid="example-collapsible-keep-mounted" style={{ width: '100%', maxWidth: 520 }}>
+      <Collapsible.Root open={open} onOpenChange={setOpen}>
+        <Collapsible.Trigger>
+          <span>Advanced options</span>
+          <Collapsible.Indicator />
+        </Collapsible.Trigger>
+        <Collapsible.Content keepMounted>
+          <Field.Root>
+            <Field.Label>Reference</Field.Label>
+            <Input data-testid="example-collapsible-input" defaultValue="example" />
+            <Field.Description>
+              The value stays mounted while the region is closed.
+            </Field.Description>
+          </Field.Root>
+        </Collapsible.Content>
+      </Collapsible.Root>
+      <Button
+        size="sm"
+        variant="outline"
+        data-testid="example-collapsible-external"
+        onClick={() => setOpen((current) => !current)}
+      >
+        Toggle externally
+      </Button>
+    </div>
+  )
+}
+```
+
+### Several independent regions in one panel
+
+Three Collapsible regions in one Panel expand independently.
+
+Published source: [`docs/examples/collapsible/independent.tsx`](../examples/collapsible/independent.tsx).
+
+```tsx
+import { Collapsible, Panel } from '@xunserver/xui'
+
+const regions = ['Venue routing', 'Rate limits', 'Audit trail']
+
+export default function CollapsibleIndependent() {
+  return (
+    <div data-testid="example-collapsible-independent" style={{ maxWidth: 360 }}>
+      <Panel.Root>
+        <Panel.Header>Advanced details</Panel.Header>
+        <Panel.Body>
+          <div style={{ display: 'grid', gap: 8 }}>
+            {regions.map((region) => (
+              <Collapsible.Root key={region}>
+                <Collapsible.Trigger>
+                  <span>{region}</span>
+                  <Collapsible.Indicator />
+                </Collapsible.Trigger>
+                <Collapsible.Content>
+                  {region} settings are independent of the other regions.
+                </Collapsible.Content>
+              </Collapsible.Root>
+            ))}
+          </div>
+        </Panel.Body>
+      </Panel.Root>
     </div>
   )
 }

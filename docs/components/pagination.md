@@ -15,7 +15,13 @@ parts:
 examples:
   - id: basic
     title: 基础用法
-    description: 受控分页，展示当前页、上一页、下一页与省略号。
+    description: pageCount=20、当前页 7、siblingCount=1 的受控分页。
+  - id: boundaries
+    title: 页数边界
+    description: 1/2/7/10000 页与 siblingCount=0/1/2 的首页、中间页和末页。
+  - id: table
+    title: 表格分页
+    description: 53 条记录每页 10 条，翻页时表格与分页栏保持稳定。
 propDefaults: {}
 a11y:
   keyboard:
@@ -66,6 +72,8 @@ propsZh:
 ## Overview
 
 Pagination 提供页码、上一页、下一页和省略号，当前页明确标记。它只通过 `onPageChange` 通知应用，不负责数据请求。
+
+每个控件使用 28px 的标准控制高度（随密度为 28/32/36px）和等宽数字。当前页使用中性填充、较强边界和 600 字重，并通过 `aria-current="page"` 标记，不使用大面积品牌色。上一页/下一页保留既有文本字形，不新增图标运行时。
 
 ## Usage
 

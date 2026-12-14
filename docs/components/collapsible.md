@@ -24,7 +24,13 @@ parts:
 examples:
   - id: basic
     title: 基础用法
-    description: 用一个触发器展开或收起一段内容。
+    description: 默认收起的「高级选项」，展开后显示 3 个 Field。
+  - id: keep-mounted
+    title: 保留挂载
+    description: keepMounted 让输入值在关闭后仍然保留。
+  - id: independent
+    title: 面板内多个独立区域
+    description: 同一个 Panel 中的三个 Collapsible 各自展开，互不互斥。
 propDefaults: {}
 a11y:
   keyboard:
@@ -38,7 +44,9 @@ theming:
     - .x-collapsible-content
     - .x-collapsible-indicator
     - .x-collapsible-trigger
-  dataAttributes: []
+  dataAttributes:
+    - data-state
+    - data-disabled
   cssVariables:
     - --collapsible-trigger-hover-bg
 related:
@@ -70,6 +78,8 @@ propsZh:
 ## Overview
 
 Collapsible 管理一个触发器与一块内容之间的单项展开/收起关系。关闭时可以用 `keepMounted` 保留内容及其内部状态。
+
+触发器是整行点击目标，使用与 Accordion 相同的 `--x-nav-row-height`、13px medium 文字和右侧指示器。单独使用时不会强制添加分组边框或卡片；内容区域的显隐由 `aria-expanded` 与 `hidden` 属性决定。
 
 ## Usage
 

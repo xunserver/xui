@@ -1,0 +1,222 @@
+/* Docs-only layout for the P3 desktop showcase.
+ * Component appearance comes from the published @xunserver/xui CSS. */
+
+.p3-showcase {
+  display: grid;
+  gap: var(--x-space-8);
+  margin-block-start: var(--x-space-8);
+  padding-block-start: var(--x-space-8);
+  border-top: 1px solid var(--x-divider, var(--x-border));
+  min-width: 0;
+}
+
+.p3-showcase-intro {
+  display: grid;
+  gap: var(--x-space-1);
+  max-width: 78ch;
+}
+
+.p3-showcase-intro h2 {
+  margin: 0;
+  font-size: var(--x-font-size-xl);
+  font-weight: 600;
+  line-height: var(--x-line-height-tight);
+}
+
+.p3-showcase-intro .docs-lede {
+  margin: 0;
+}
+
+.p3-panel-block {
+  display: grid;
+  gap: var(--x-space-4);
+  min-width: 0;
+  padding-block-start: var(--x-space-4);
+  border-top: 1px solid var(--x-divider, var(--x-border));
+}
+
+.p3-block-heading {
+  display: grid;
+  gap: var(--x-space-1);
+}
+
+.p3-block-heading h3 {
+  margin: 0;
+  font-size: var(--x-font-size-lg);
+  font-weight: 600;
+}
+
+.p3-block-heading p,
+.p3-block-note {
+  max-width: 78ch;
+  margin: 0;
+  color: var(--x-muted-foreground);
+  font-size: var(--x-font-size-md);
+}
+
+.p3-toolbar-row,
+.p3-toolbar-states,
+.p3-toolbar-vertical-row {
+  display: flex;
+  align-items: center;
+  gap: var(--x-space-3);
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.p3-toolbar-states {
+  padding-block-start: var(--x-space-3);
+  border-top: 1px solid var(--x-divider, var(--x-border));
+}
+
+.p3-toolbar-spacer {
+  flex: 1 1 auto;
+}
+
+.p3-inline-label {
+  color: var(--x-muted-foreground);
+  font-size: var(--x-font-size-sm);
+  font-weight: 500;
+}
+
+.p3-inline-hint {
+  color: var(--x-muted-foreground);
+  font-size: var(--x-font-size-xs);
+}
+
+.p3-toolbar-vertical-row {
+  align-items: flex-start;
+}
+
+.p3-resizable-scroll {
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.p3-resizable-frame {
+  height: 260px;
+  min-width: 0;
+}
+
+.p3-resizable-wide {
+  min-width: 640px;
+}
+
+.p3-resizable-short {
+  height: 150px;
+}
+
+.p3-pane {
+  height: 100%;
+  border-radius: 0;
+}
+
+.p3-pane-surface {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: 100%;
+  min-height: 0;
+  padding: var(--x-space-2);
+  color: var(--x-muted-foreground);
+  font-size: var(--x-font-size-sm);
+}
+
+.p3-pane-copy {
+  margin: 0;
+  color: var(--x-muted-foreground);
+  font-size: var(--x-font-size-sm);
+}
+
+.p3-resizable-readout {
+  display: flex;
+  align-items: center;
+  gap: var(--x-space-4);
+  flex-wrap: wrap;
+  color: var(--x-muted-foreground);
+  font-family: var(--x-font-mono);
+  font-size: var(--x-font-size-xs);
+}
+
+.p3-resizable-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--x-space-4);
+  min-width: 0;
+}
+
+.p3-resizable-card {
+  display: grid;
+  gap: var(--x-space-2);
+  min-width: 0;
+  padding: var(--x-space-3);
+  border: 1px solid var(--x-divider, var(--x-border));
+  border-radius: var(--x-radius-surface);
+  background-color: var(--x-surface);
+}
+
+.p3-card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--x-space-4);
+  min-width: 0;
+}
+
+.p3-stat-value {
+  margin-block-end: var(--x-space-1);
+  font-size: 1.75rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: var(--x-line-height-tight);
+}
+
+.p3-stat-help {
+  margin: 0;
+  color: var(--x-muted-foreground);
+  font-size: var(--x-font-size-sm);
+}
+
+.p3-link {
+  color: var(--x-foreground);
+  font-size: var(--x-font-size-sm);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.p3-owner {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--x-space-2);
+  min-width: 0;
+}
+
+.p3-link:hover {
+  color: var(--x-focus-ring);
+}
+
+.p3-description-list {
+  max-width: 720px;
+}
+
+.p3-mono {
+  font-family: var(--x-font-mono);
+  font-size: var(--x-font-size-sm);
+}
+
+@media (max-width: 900px) {
+  .p3-card-grid,
+  .p3-resizable-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .p3-showcase {
+    gap: var(--x-space-6);
+  }
+
+  .p3-resizable-wide {
+    min-width: 560px;
+  }
+}

@@ -191,14 +191,14 @@ describe('Phase 6 public contract', () => {
       '.x-table-cell',
       '.x-table-caption',
       "[data-orientation='vertical']",
-      '--toolbar-bg: var(--x-surface)',
-      '--toolbar-border: var(--x-border)',
+      '--toolbar-bg: transparent',
+      '--toolbar-border: transparent',
       '--panel-bg: var(--x-surface)',
-      '--panel-border: var(--x-border)',
-      '--panel-header-bg: var(--x-surface-raised)',
-      '--resizable-handle-bg: var(--x-border)',
+      '--panel-border: var(--x-divider, var(--x-border))',
+      '--panel-header-bg: var(--x-surface)',
+      '--resizable-handle-bg: var(--x-divider, var(--x-border))',
       '--resizable-handle-active-bg: var(--x-focus-ring)',
-      '--table-header-bg: var(--x-surface-raised)',
+      '--table-header-bg: transparent',
       '--table-row-hover-bg: var(--x-muted)',
     ]) {
       expect(css, marker).toContain(marker)
@@ -215,7 +215,8 @@ describe('Phase 6 public contract', () => {
     ]) {
       expect(css, forbidden).not.toContain(forbidden)
     }
-    expect(cssBlock(css, '.x-panel-body')).not.toContain('overflow')
+    expect(cssBlock(css, '.x-panel-body')).toContain('overflow: auto')
+    expect(cssBlock(css, '.x-panel-body')).toContain('min-height: 0')
     expect(cssBlock(css, '.x-table')).not.toContain('overflow')
   })
 

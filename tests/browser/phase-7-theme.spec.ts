@@ -110,22 +110,25 @@ test.describe('Phase 7 computed theme and density', () => {
           '--x-muted',
           '--x-border',
           '--x-control-height-xs',
+          'borderTopColor',
+          'height',
         )
         expect(badge.background).toBe(badge.expectedBackground)
         expect(badge.border).toBe(badge.expectedBorder)
-        expect(badge.minHeight).toBe(badge.expectedMinHeight)
+        // Badge size is fixed at 20px and independent of density.
+        expect(badge.minHeight).toBe('20px')
 
         await open(page, 'pagination', theme, density)
         const link = await readColor(
           page.locator('.x-pagination-link').nth(1),
-          '--x-surface-raised',
+          '--x-surface',
           '--x-border',
-          '--x-control-height-sm',
+          '--x-control-height-md',
           'borderTopColor',
           'height',
         )
-        expect(link.background).toBe(link.expectedBackground)
-        expect(link.border).toBe(link.expectedBorder)
+        expect(link.background).toBe('rgba(0, 0, 0, 0)')
+        expect(link.border).toBe('rgba(0, 0, 0, 0)')
         expect(link.minHeight).toBe(link.expectedMinHeight)
       }
     }
@@ -176,7 +179,7 @@ test.describe('Phase 7 computed theme and density', () => {
         const card = await readColor(
           page.locator('.x-card'),
           '--x-surface',
-          '--x-border',
+          '--x-divider',
           '--x-control-height-sm',
         )
         expect(card.background).toBe(card.expectedBackground)
@@ -274,7 +277,7 @@ test.describe('Phase 7 computed theme and density', () => {
         page.locator('.x-avatar').first(),
         '',
         'background-color',
-        '--x-surface-raised',
+        '--x-muted',
       )
       expect(avatar.actual).toBe(avatar.expected)
 
@@ -283,7 +286,7 @@ test.describe('Phase 7 computed theme and density', () => {
         page.locator('.x-kbd').first(),
         '',
         'background-color',
-        '--x-surface-raised',
+        '--x-muted',
       )
       expect(kbd.actual).toBe(kbd.expected)
       const kbdBorder = await readStyle(
@@ -299,7 +302,7 @@ test.describe('Phase 7 computed theme and density', () => {
         page.locator('hr.x-separator'),
         '',
         'background-color',
-        '--x-border',
+        '--x-divider',
       )
       expect(separator.actual).toBe(separator.expected)
 

@@ -15,6 +15,9 @@ examples:
   - id: basic
     title: Basic usage
     description: Use horizontal and vertical rules to divide content.
+  - id: toolbar
+    title: Toolbar dividers
+    description: Use 1px vertical dividers between toolbar groups and compare decorative and semantic roles.
 propDefaults:
   orientation: horizontal
   decorative: "false"
@@ -44,6 +47,8 @@ whenToUse:
   - Use when two groups of content need a semantic separation, not decoration.
 notes:
   - Set decorative on purely visual rules so screen readers do not announce a meaningless separator.
+  - The line is a 1px low-noise decorative color; it does not use the default hr double line, shadow, or extra margins.
+  - Inside a toolbar a vertical divider stays 16–20px tall and optically centered without touching the edges.
   - Separator does not own spacing; keep spacing in the layout.
   - Do not simulate table borders with multiple separators; use Table.
   - A vertical separator needs a parent with a defined height.
@@ -55,7 +60,7 @@ keywords:
 
 ## Overview
 
-Separator divides content. Non-decorative separators expose a separator role.
+Separator divides content with a 1px low-noise rule. Vertical dividers stay 16–20px and centered inside toolbars; non-decorative separators expose a separator role.
 
 ## Usage
 
@@ -126,6 +131,33 @@ export default function SeparatorBasic() {
       <Separator orientation="vertical" />
       <span>Right</span>
       <Separator />
+    </div>
+  )
+}
+```
+
+### Toolbar dividers
+
+Use 1px vertical dividers between toolbar groups and compare decorative and semantic roles.
+
+Published source: [`docs/examples/separator/toolbar.tsx`](../examples/separator/toolbar.tsx).
+
+```tsx
+import { Separator, Toolbar } from '@xunserver/xui'
+
+export default function SeparatorToolbar() {
+  return (
+    <div data-testid="example-separator-toolbar">
+      <Toolbar.Root aria-label="Records toolbar">
+        <Toolbar.Item>Refresh</Toolbar.Item>
+        <Toolbar.Item>Filter</Toolbar.Item>
+        <Separator orientation="vertical" />
+        <Toolbar.Item>View</Toolbar.Item>
+        <Separator orientation="vertical" decorative />
+        <Toolbar.Item>Export</Toolbar.Item>
+      </Toolbar.Root>
+      <Separator />
+      <p>Content below the horizontal divider.</p>
     </div>
   )
 }

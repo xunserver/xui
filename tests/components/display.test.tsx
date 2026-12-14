@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { act, createElement, type ReactElement } from 'react'
 import { createRoot } from 'react-dom/client'
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Avatar } from '../../packages/xui/src/avatar/index.ts'
 import { Badge } from '../../packages/xui/src/badge/index.ts'
 import {
@@ -48,6 +48,31 @@ describe('Badge', () => {
     expect(badge.getAttribute('data-tone')).toBe('success')
     expect(badge.textContent).toBe('Open')
   })
+
+  it('keeps every public tone and long copy as static text', () => {
+    const container = render(
+      createElement(
+        'div',
+        null,
+        ...(['neutral', 'primary', 'success', 'warning', 'danger'] as const).map((tone) =>
+          createElement(Badge, { tone, key: tone }, tone),
+        ),
+        createElement(Badge, { tone: 'warning' }, 'Awaiting exchange confirmation'),
+      ),
+    )
+    const badges = container.querySelectorAll('.x-badge')
+    expect(badges).toHaveLength(6)
+    expect(Array.from(badges).map((badge) => badge.getAttribute('data-tone'))).toEqual([
+      'neutral',
+      'primary',
+      'success',
+      'warning',
+      'danger',
+      'warning',
+    ])
+    expect(badges[5]?.textContent).toBe('Awaiting exchange confirmation')
+    expect(badges[5]?.hasAttribute('tabindex')).toBe(false)
+  })
 })
 
 describe('Avatar', () => {
@@ -56,6 +81,36 @@ describe('Avatar', () => {
     const avatar = container.querySelector('.x-avatar')!
     expect(avatar.getAttribute('data-size')).toBe('lg')
     expect(container.querySelector('.x-avatar-fallback')?.textContent).toBe('AL')
+  })
+
+  it('renders every size and shape without changing the DOM contract', () => {
+    const container = render(
+      createElement(
+        'div',
+        null,
+        ...(['sm', 'md', 'lg'] as const).flatMap((size) =>
+          (['circle', 'square'] as const).map((shape) =>
+            createElement(Avatar, { key: `${size}-${shape}`, size, shape, name: 'A' }),
+          ),
+        ),
+      ),
+    )
+    const avatars = container.querySelectorAll('.x-avatar')
+    expect(avatars).toHaveLength(6)
+    expect(
+      Array.from(avatars).map((avatar) => [
+        avatar.getAttribute('data-size'),
+        avatar.getAttribute('data-shape'),
+      ]),
+    ).toEqual([
+      ['sm', 'circle'],
+      ['sm', 'square'],
+      ['md', 'circle'],
+      ['md', 'square'],
+      ['lg', 'circle'],
+      ['lg', 'square'],
+    ])
+    expect(container.querySelector('.x-avatar-fallback')?.textContent).toBe('A')
   })
 
   it('renders an image and falls back after an error', () => {
@@ -70,6 +125,47 @@ describe('Avatar', () => {
     expect(container.querySelector('img')).toBeNull()
     expect(container.querySelector('.x-avatar-fallback')?.getAttribute('role')).toBe('img')
     expect(container.querySelector('.x-avatar-fallback')?.getAttribute('aria-label')).toBe('Ada')
+  })
+
+  it('keeps the existing failed-source fallback when src changes (#135 limitation)', () => {
+    const container = document.createElement('div')
+    document.body.append(container)
+    const root = createRoot(container)
+    const onError = vi.fn()
+    act(() =>
+      root.render(
+        createElement(Avatar, {
+          src: 'https://example.com/broken.png',
+          alt: 'Ada',
+          name: 'Ada',
+          onError,
+        }),
+      ),
+    )
+    const initial = container.querySelector('.x-avatar')!
+    const initialSize = [initial.getAttribute('data-size'), initial.getAttribute('data-shape')]
+    act(() => {
+      container.querySelector('img')!.dispatchEvent(new Event('error', { bubbles: true }))
+    })
+    expect(onError).toHaveBeenCalledTimes(1)
+    act(() =>
+      root.render(
+        createElement(Avatar, {
+          src: 'https://example.com/valid.png',
+          alt: 'Ada',
+          name: 'Ada',
+          onError,
+        }),
+      ),
+    )
+    // ce807e4 behaves the same: a failed source is not retried when src changes.
+    expect(container.querySelector('img')).toBeNull()
+    expect(container.querySelector('.x-avatar-fallback')).not.toBeNull()
+    expect(onError).toHaveBeenCalledTimes(1)
+    const after = container.querySelector('.x-avatar')!
+    expect([after.getAttribute('data-size'), after.getAttribute('data-shape')]).toEqual(initialSize)
+    act(() => root.unmount())
+    container.remove()
   })
 })
 
@@ -100,6 +196,22 @@ describe('Kbd and Separator', () => {
   it('renders a kbd element', () => {
     const container = render(createElement(Kbd, null, 'Ctrl'))
     expect(container.querySelector('.x-kbd')?.tagName).toBe('KBD')
+  })
+
+  it('keeps long key labels inside the same static kbd element', () => {
+    const container = render(
+      createElement(
+        'div',
+        null,
+        createElement(Kbd, null, 'PageDown'),
+        createElement(Kbd, null, 'Backspace'),
+      ),
+    )
+    const keys = container.querySelectorAll('kbd.x-kbd')
+    expect(keys).toHaveLength(2)
+    expect(keys[0]?.textContent).toBe('PageDown')
+    expect(keys[1]?.textContent).toBe('Backspace')
+    expect(Array.from(keys).every((key) => !key.hasAttribute('tabindex'))).toBe(true)
   })
 
   it('drops hr-only legacy attributes from the vertical branch', () => {

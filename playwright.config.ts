@@ -5,11 +5,12 @@ const offset = parsePortOffset(process.env.X_PW_PORT_OFFSET)
 const ports = portsForOffset(offset)
 const reuseExistingServer = process.env.X_REUSE_SERVERS === '1'
 
+const docsSpecPattern =
+  /docs(?:-visual|-a11y|-forms|-p2-overlays|-p3-[a-z-]+|-overlays|-showcase)?\.spec\.ts/
+
 const docsOnly =
   process.argv.includes('--project=docs') ||
-  process.argv.some((argument) =>
-    /docs(?:-visual|-a11y|-forms|-p2-overlays|-overlays|-showcase)?\.spec\.ts/.test(argument),
-  )
+  process.argv.some((argument) => docsSpecPattern.test(argument))
 
 function server(name: string, command: string, url: string) {
   return {
@@ -67,7 +68,7 @@ const docsServer = server(
 )
 
 const webServer = docsOnly ? [docsServer] : [...fixtureServers, docsServer]
-const docsTestIgnore = /docs(?:-visual|-a11y|-forms|-p2-overlays|-overlays|-showcase)?\.spec\.ts/
+const docsTestIgnore = docsSpecPattern
 
 export default defineConfig({
   testDir: 'tests/browser',
