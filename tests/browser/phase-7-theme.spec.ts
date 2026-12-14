@@ -179,7 +179,7 @@ test.describe('Phase 7 computed theme and density', () => {
         const card = await readColor(
           page.locator('.x-card'),
           '--x-surface',
-          '--x-border',
+          '--x-divider',
           '--x-control-height-sm',
         )
         expect(card.background).toBe(card.expectedBackground)

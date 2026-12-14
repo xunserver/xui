@@ -2448,7 +2448,8 @@
     min-height: var(--x-nav-row-height);
     padding: 0;
     border: 0;
-    border-bottom: 1px solid var(--x-divider, var(--x-border));
+    border-bottom: 0;
+    box-shadow: inset 0 -1px 0 var(--x-divider, var(--x-border));
     border-radius: 0;
     background-color: var(--tabs-list-bg);
     overflow-x: auto;
@@ -2464,6 +2465,7 @@
     min-width: 0;
     max-width: 100%;
     border-bottom: 0;
+    box-shadow: none;
     border-inline-start: 1px solid var(--x-divider, var(--x-border));
     overflow: visible;
   }

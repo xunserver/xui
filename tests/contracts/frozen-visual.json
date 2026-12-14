@@ -192,13 +192,13 @@
       "project": "company-theme",
       "key": "tabs--company--compact",
       "state": "active",
-      "sha256": "9072967c628141b0c00a592e865f0a81d58e8cc80d38b0969e5dcc3ad5e102bb"
+      "sha256": "44821979dfee057331e645cf4803bc14a507f98cd49b6d36bc5f6f00ce9c267e"
     },
     {
       "project": "company-theme",
       "key": "tabs--company--compact",
       "state": "open",
-      "sha256": "57b8b9ba4b99f76d6bb81997584c8ce2e78f6b03d34bc18bb306389401fd06d0"
+      "sha256": "fb275aa7c2c06c0b7e7fd6f894c4086c702070d13dc4f3e14c5d5a430dfad2ee"
     },
     {
       "project": "company-theme",
@@ -414,13 +414,13 @@
       "project": "next-rsc",
       "key": "tabs--trading-dark--compact",
       "state": "active",
-      "sha256": "28bfccd2180cc4215775ad5b7963541771949ca9e5711f07aabe13219897d58b"
+      "sha256": "00974b980712d36e0a66ac59c729e422c5b851e628860a64095ac574872506d0"
     },
     {
       "project": "next-rsc",
       "key": "tabs--trading-dark--compact",
       "state": "open",
-      "sha256": "554264f7a6cf49638bd33c97106a786547b310431cd0c3b45ff29553a04068e8"
+      "sha256": "2ef058c3598f4752b38ddd2ccd72b57cd1e6c01eb5c3776e3998ec6548acd0e6"
     },
     {
       "project": "next-rsc",
@@ -636,13 +636,13 @@
       "project": "no-tailwind",
       "key": "tabs--trading-dark--compact",
       "state": "active",
-      "sha256": "7ccf8d693d8d43c17007cc9dda2325cdba61baf053b70e60a0cd178bf06b7c92"
+      "sha256": "b919d93a50fb441ce218e8c9bb5c472a4ba746bb6fbf48d0ac37f26d76c4eaad"
     },
     {
       "project": "no-tailwind",
       "key": "tabs--trading-dark--compact",
       "state": "open",
-      "sha256": "554264f7a6cf49638bd33c97106a786547b310431cd0c3b45ff29553a04068e8"
+      "sha256": "2ef058c3598f4752b38ddd2ccd72b57cd1e6c01eb5c3776e3998ec6548acd0e6"
     },
     {
       "project": "no-tailwind",
@@ -1836,73 +1836,73 @@
       "project": "visual-theme",
       "key": "tabs--company--comfortable",
       "state": "active",
-      "sha256": "f3d90e2fec125c6e5874dfe4ae39c96abeb6a40b83847ca3b31bca29f96a169f"
+      "sha256": "830f7b89a39674b1c06969810c766bc8ee3fa28528c00201c2cab9d7c6dceb62"
     },
     {
       "project": "visual-theme",
       "key": "tabs--company--comfortable",
       "state": "open",
-      "sha256": "18bed0cf7fe8917e8befc1d4228b7dc14eb3e90ba7b7f1fd4a26e2ada221e015"
+      "sha256": "8c63c71a7ac53e9c48a1386bc987c2b9fa2e212761c037b29833f2c70315c661"
     },
     {
       "project": "visual-theme",
       "key": "tabs--company--compact",
       "state": "active",
-      "sha256": "099fb117b7e17c0f573d3da80774a6156a2894fb46d2cb70d85828a20418c007"
+      "sha256": "20acba0b4cc9e9e53b73d4732020965d8b11990e089ae5b6d2a80fdd019403e1"
     },
     {
       "project": "visual-theme",
       "key": "tabs--company--default",
       "state": "active",
-      "sha256": "0e2fa1471b32f8f1bad40667bf9908699e8b1fd4d73101eb609208b194ceee23"
+      "sha256": "b9a0e920898ba468516aeefb7b14e5b4631e31fcbf4c2f40506263bffac099eb"
     },
     {
       "project": "visual-theme",
       "key": "tabs--trading-dark--comfortable",
       "state": "active",
-      "sha256": "a0fd85f8d7d6df721bb9f13f2e7e3f9966e943430a522a10bdced6eeb18ed659"
+      "sha256": "c558984882dd3d95f7948924443a7a4a44eece8ea49b3f292ae70fd1be10f5ad"
     },
     {
       "project": "visual-theme",
       "key": "tabs--trading-dark--compact",
       "state": "active",
-      "sha256": "df8c8776a72aa9d07c634a811b1afb95162b526c228175ecbd8e2f6d241b4938"
+      "sha256": "7aae88fe84185d16074ee3d01b16ceb6bdd74d3a65468fa5fa30894784b89af1"
     },
     {
       "project": "visual-theme",
       "key": "tabs--trading-dark--compact",
       "state": "open",
-      "sha256": "9ef827090892d999c580638ef5506597e84a9b735a940122498ba0cd514d8c01"
+      "sha256": "da12b7f2e12fb9ad8b6dc3dcd1230df63ad65253743c6ad99d618840880a980d"
     },
     {
       "project": "visual-theme",
       "key": "tabs--trading-dark--default",
       "state": "active",
-      "sha256": "5401e3ecada3894fad29a6ac7ac33925efc217bbef562090a282226a7e241ad9"
+      "sha256": "41e428cc45c4247c5caa473678b69c44bd781ed4421ff9aee93ff45422949555"
     },
     {
       "project": "visual-theme",
       "key": "tabs--trading-light--comfortable",
       "state": "active",
-      "sha256": "304e129de92930680c2255cf3024bdfa9664e38bc1ee5f27094f6ae1640bf420"
+      "sha256": "918e43a021ee09fe2b87ec1801e252efbfd0356552fadb6e104551f79d496736"
     },
     {
       "project": "visual-theme",
       "key": "tabs--trading-light--compact",
       "state": "active",
-      "sha256": "8763ed3632935a3bbd7567f7674475f84e58e0857d79d31053759fea579b822f"
+      "sha256": "da93de8522570a1fb9841b04664d6cf09761bb9e9436adc8cf4b437948511a5e"
     },
     {
       "project": "visual-theme",
       "key": "tabs--trading-light--default",
       "state": "active",
-      "sha256": "4b284ca04c5573598e2f4310b788cab510221067f4c6292f9eb385555cf4cbad"
+      "sha256": "aa2c8486f8934111f21128bed20268e163dfbf2b9d06d1cf71c82741f586ed26"
     },
     {
       "project": "visual-theme",
       "key": "tabs--trading-light--default",
       "state": "open",
-      "sha256": "02a4dc09e87563bb1f3645ff8bb8524b7c3802f09f33a9fb23fcbb26d928931f"
+      "sha256": "b99901829c88957db12c90788e160f08d108c8577ee6be79576eca169c7c012e"
     },
     {
       "project": "visual-theme",
@@ -2274,7 +2274,7 @@
       "project": "vite-react",
       "key": "tabs--trading-dark--compact",
       "state": "active",
-      "sha256": "936357ce3292e60cfe83dd84ffb00ed48a03c7557aa2afd6b2148a461142a735"
+      "sha256": "9d66f58eecce8d8e264cc570f1fdf8134f54bd96d67b67a3c9b2dbf4d89fc9d6"
     },
     {
       "project": "vite-react",

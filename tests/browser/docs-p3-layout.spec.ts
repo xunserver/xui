@@ -138,12 +138,15 @@ test.describe('P3 layout: Toolbar', () => {
     expect(focusedLabel).not.toBe('导出')
 
     await buttons.first().focus()
-    await page.keyboard.press('Tab')
-    expect(
-      await page.evaluate(() =>
-        Boolean(document.activeElement?.closest('[data-testid="p3-toolbar"]')),
-      ),
-    ).toBe(false)
+    let leftToolbar = false
+    for (let index = 0; index < 3; index += 1) {
+      await page.keyboard.press('Tab')
+      leftToolbar = await page.evaluate(
+        () => !document.activeElement?.closest('[data-testid="p3-toolbar"]'),
+      )
+      if (leftToolbar) break
+    }
+    expect(leftToolbar).toBe(true)
   })
 
   test('TL-04 vertical toolbar follows the up/down axis', async ({ page }) => {

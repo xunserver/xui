@@ -148,6 +148,7 @@ test.describe('P3 Tabs', () => {
         listBackground: style.backgroundColor,
         listBorderTop: style.borderTopWidth,
         listBorderBottom: style.borderBottomWidth,
+        listBoxShadow: style.boxShadow,
         listMinHeight: style.minHeight,
         triggerBorder: activeStyle.borderTopWidth,
         markerHeight: marker.height,
@@ -160,7 +161,8 @@ test.describe('P3 Tabs', () => {
 
     expect(metrics.listBackground).toBe('rgba(0, 0, 0, 0)')
     expect(metrics.listBorderTop).toBe('0px')
-    expect(metrics.listBorderBottom).toBe('1px')
+    expect(metrics.listBorderBottom).toBe('0px')
+    expect(metrics.listBoxShadow).not.toBe('none')
     expect(metrics.listMinHeight).toBe('32px')
     expect(metrics.triggerBorder).toBe('0px')
     expect(metrics.markerHeight).toBe('2px')
