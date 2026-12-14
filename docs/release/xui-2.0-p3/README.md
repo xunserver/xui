@@ -9,11 +9,15 @@ This directory holds the P3 before/after browser evidence and the reproducible c
 
 | Path | Purpose |
 | --- | --- |
-| `capture.mjs` | Reproducible Playwright capture matrix. `before` covers scenes that exist at the baseline; `after` adds the P3 showcase sections when they exist. |
+| `capture.mjs` | Reproducible Playwright capture matrix. `before` covers scenes that exist at the baseline; `after` adds the P3 showcase sections, scene A–C states, narrow viewports, and 200% zoom. |
+| `pair-diff.mjs` | Matches before/after manifests by scene, theme, density, viewport, state, and language. |
+| `contrast-report.mjs` | Samples resolved text/outline and composited background colors in both themes. |
 | `before-ce807e4/` | 166 baseline images plus `manifest.json`, `SHA256SUMS`, and `counts.json`. |
+| `after-f635402/` | 252 integrated images (166 comparable + 82 after-only sections/scenes) plus `manifest.json`, `SHA256SUMS`, and `counts.json`. |
 | `T16-COMPATIBILITY.md` | LocaleProvider / VisuallyHidden compatibility verification (UT-01..03). |
-| `after-<sha>/` | Added at T20 after integration, using the same script and comparable keys. |
-| `acceptance.md` | Added at T20: all 88 P3 criteria with pass/fail/N-A and evidence. |
+| `pair-diff.json` | 166 comparable pairs, all changed; 82 after-only captures; 0 removed. |
+| `contrast-report.json` | 22 painted-color pairs, 0 below threshold in both themes. |
+| `acceptance.md` | All 88 P3 criteria with pass result and evidence. |
 
 ## Baseline provenance
 
@@ -46,6 +50,22 @@ Recorded in `before-ce807e4/manifest.json` and repeated here:
 | Existing `#workbench` section, 2 languages × 2 themes | 4 | `1440x900`, section |
 
 Every image entry records `scene`, `component`, `criterion`, `route`, `theme`, `density`, `viewport`, `state`, `lang`, pixel size, bytes, SHA-256, page overflow, and probes. `counts.json` summarizes the matrix; `SHA256SUMS` lists every file.
+
+## Capture matrix (after)
+
+`after-f635402/` contains 252 images for integration SHA `f6354026dae672fe7076efc8eabf0792611c64b2`:
+
+| Scene | Count | Keys |
+| --- | --- | --- |
+| Before-comparable component, design-system, and workbench scenes | 166 | Same keys as the before manifest |
+| P3 `#navigation`, `#desktop`, `#data`, `#display`, `#workbench` sections | 60 | 2 languages × 2 themes × 3 densities at 1440×900 |
+| Scene A states | 10 | Default, filtered tab, page 2, selected detail, resized column × 2 themes |
+| Scene B expanded | 2 | Advanced settings open, both themes |
+| Scene C four states | 8 | ready/loading/empty/error × 2 themes |
+| Scene A narrow and 200% | 6 | 390/320 wide and 720×450 DPR 2, both themes |
+| **Total** | **252** | 0 page-level overflow samples |
+
+`pair-diff.json` pairs 166 images by scene + theme + density + viewport + state + language: all 166 changed, 82 after-only captures, 0 removed. `contrast-report.json` samples 22 badge/text/panel/focus pairs in both themes with 0 below threshold.
 
 ## Comparable range at the baseline
 

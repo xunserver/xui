@@ -1,0 +1,253 @@
+{
+  "issue": 80,
+  "method": "Resolved computed text/outline and nearest opaque background colors from the preview build; ratios use WCAG 2.x relative luminance.",
+  "thresholds": {
+    "text": 4.5,
+    "nonText": 3
+  },
+  "failures": [],
+  "results": [
+    {
+      "theme": "trading-dark",
+      "name": "badge-neutral",
+      "route": "/design-system/#display",
+      "selector": "#display .x-badge[data-tone=\"neutral\"]",
+      "threshold": 4.5,
+      "ratio": 14.77,
+      "pass": true,
+      "foreground": "rgb(247, 248, 248)",
+      "background": "rgb(34, 35, 38)"
+    },
+    {
+      "theme": "trading-dark",
+      "name": "badge-primary",
+      "route": "/design-system/#display",
+      "selector": "#display .x-badge[data-tone=\"primary\"]",
+      "threshold": 4.5,
+      "ratio": 16.72,
+      "pass": true,
+      "foreground": "rgb(247, 248, 248)",
+      "background": "color(srgb 0.368627 0.415686 0.823529 / 0.14)"
+    },
+    {
+      "theme": "trading-dark",
+      "name": "badge-success",
+      "route": "/design-system/#display",
+      "selector": "#display .x-badge[data-tone=\"success\"]",
+      "threshold": 4.5,
+      "ratio": 15.47,
+      "pass": true,
+      "foreground": "rgb(247, 248, 248)",
+      "background": "color(srgb 0.290196 0.870588 0.501961 / 0.12)"
+    },
+    {
+      "theme": "trading-dark",
+      "name": "badge-warning",
+      "route": "/design-system/#display",
+      "selector": "#display .x-badge[data-tone=\"warning\"]",
+      "threshold": 4.5,
+      "ratio": 15.41,
+      "pass": true,
+      "foreground": "rgb(247, 248, 248)",
+      "background": "color(srgb 0.984314 0.74902 0.141176 / 0.12)"
+    },
+    {
+      "theme": "trading-dark",
+      "name": "badge-danger",
+      "route": "/design-system/#display",
+      "selector": "#display .x-badge[data-tone=\"danger\"]",
+      "threshold": 4.5,
+      "ratio": 16.48,
+      "pass": true,
+      "foreground": "rgb(247, 248, 248)",
+      "background": "color(srgb 0.972549 0.443137 0.443137 / 0.12)"
+    },
+    {
+      "theme": "trading-dark",
+      "name": "table-text",
+      "route": "/design-system/#data",
+      "selector": "#data .x-table-body .x-table-cell",
+      "threshold": 4.5,
+      "ratio": 17.18,
+      "pass": true,
+      "foreground": "rgb(247, 248, 248)",
+      "background": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "theme": "trading-dark",
+      "name": "table-header",
+      "route": "/design-system/#data",
+      "selector": "#data .x-table-header .x-table-head",
+      "threshold": 4.5,
+      "ratio": 7.26,
+      "pass": true,
+      "foreground": "rgb(161, 163, 171)",
+      "background": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "theme": "trading-dark",
+      "name": "pagination-current",
+      "route": "/design-system/#data",
+      "selector": "#data .x-pagination-link[data-state=\"active\"]",
+      "threshold": 4.5,
+      "ratio": 14.77,
+      "pass": true,
+      "foreground": "rgb(247, 248, 248)",
+      "background": "rgb(34, 35, 38)"
+    },
+    {
+      "theme": "trading-dark",
+      "name": "panel-header",
+      "route": "/design-system/#workbench",
+      "selector": "#workbench .p3w-panel .x-panel-header",
+      "threshold": 4.5,
+      "ratio": 17.18,
+      "pass": true,
+      "foreground": "rgb(247, 248, 248)",
+      "background": "rgb(20, 21, 22)"
+    },
+    {
+      "theme": "trading-dark",
+      "name": "breadcrumb-link",
+      "route": "/design-system/#workbench",
+      "selector": "#workbench .x-breadcrumb-link",
+      "threshold": 4.5,
+      "ratio": 7.92,
+      "pass": true,
+      "foreground": "rgb(161, 163, 171)",
+      "background": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "theme": "trading-dark",
+      "name": "nav-focus-ring",
+      "route": "/design-system/#workbench",
+      "selector": "#workbench .p3w-nav-item",
+      "threshold": 3,
+      "ratio": 5.7,
+      "pass": true,
+      "foreground": "rgb(137, 148, 245)",
+      "background": "rgb(34, 35, 38)"
+    },
+    {
+      "theme": "trading-light",
+      "name": "badge-neutral",
+      "route": "/design-system/#display",
+      "selector": "#display .x-badge[data-tone=\"neutral\"]",
+      "threshold": 4.5,
+      "ratio": 13.88,
+      "pass": true,
+      "foreground": "rgb(32, 33, 36)",
+      "background": "rgb(237, 238, 241)"
+    },
+    {
+      "theme": "trading-light",
+      "name": "badge-primary",
+      "route": "/design-system/#display",
+      "selector": "#display .x-badge[data-tone=\"primary\"]",
+      "threshold": 4.5,
+      "ratio": 12.75,
+      "pass": true,
+      "foreground": "rgb(32, 33, 36)",
+      "background": "color(srgb 0.368627 0.415686 0.823529 / 0.14)"
+    },
+    {
+      "theme": "trading-light",
+      "name": "badge-success",
+      "route": "/design-system/#display",
+      "selector": "#display .x-badge[data-tone=\"success\"]",
+      "threshold": 4.5,
+      "ratio": 12.62,
+      "pass": true,
+      "foreground": "rgb(32, 33, 36)",
+      "background": "color(srgb 0.0862745 0.396078 0.203922 / 0.12)"
+    },
+    {
+      "theme": "trading-light",
+      "name": "badge-warning",
+      "route": "/design-system/#display",
+      "selector": "#display .x-badge[data-tone=\"warning\"]",
+      "threshold": 4.5,
+      "ratio": 12.65,
+      "pass": true,
+      "foreground": "rgb(32, 33, 36)",
+      "background": "color(srgb 0.521569 0.301961 0.054902 / 0.12)"
+    },
+    {
+      "theme": "trading-light",
+      "name": "badge-danger",
+      "route": "/design-system/#display",
+      "selector": "#display .x-badge[data-tone=\"danger\"]",
+      "threshold": 4.5,
+      "ratio": 12.43,
+      "pass": true,
+      "foreground": "rgb(32, 33, 36)",
+      "background": "color(srgb 0.72549 0.109804 0.109804 / 0.12)"
+    },
+    {
+      "theme": "trading-light",
+      "name": "table-text",
+      "route": "/design-system/#data",
+      "selector": "#data .x-table-body .x-table-cell",
+      "threshold": 4.5,
+      "ratio": 16.1,
+      "pass": true,
+      "foreground": "rgb(32, 33, 36)",
+      "background": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "theme": "trading-light",
+      "name": "table-header",
+      "route": "/design-system/#data",
+      "selector": "#data .x-table-header .x-table-head",
+      "threshold": 4.5,
+      "ratio": 5.81,
+      "pass": true,
+      "foreground": "rgb(98, 101, 112)",
+      "background": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "theme": "trading-light",
+      "name": "pagination-current",
+      "route": "/design-system/#data",
+      "selector": "#data .x-pagination-link[data-state=\"active\"]",
+      "threshold": 4.5,
+      "ratio": 13.88,
+      "pass": true,
+      "foreground": "rgb(32, 33, 36)",
+      "background": "rgb(237, 238, 241)"
+    },
+    {
+      "theme": "trading-light",
+      "name": "panel-header",
+      "route": "/design-system/#workbench",
+      "selector": "#workbench .p3w-panel .x-panel-header",
+      "threshold": 4.5,
+      "ratio": 16.1,
+      "pass": true,
+      "foreground": "rgb(32, 33, 36)",
+      "background": "rgb(255, 255, 255)"
+    },
+    {
+      "theme": "trading-light",
+      "name": "breadcrumb-link",
+      "route": "/design-system/#workbench",
+      "selector": "#workbench .x-breadcrumb-link",
+      "threshold": 4.5,
+      "ratio": 5.47,
+      "pass": true,
+      "foreground": "rgb(98, 101, 112)",
+      "background": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "theme": "trading-light",
+      "name": "nav-focus-ring",
+      "route": "/design-system/#workbench",
+      "selector": "#workbench .p3w-nav-item",
+      "threshold": 3,
+      "ratio": 4.93,
+      "pass": true,
+      "foreground": "rgb(80, 92, 196)",
+      "background": "rgb(237, 238, 241)"
+    }
+  ]
+}
