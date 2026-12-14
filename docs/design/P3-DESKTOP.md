@@ -3,7 +3,7 @@
 **Issue:** [#80](https://github.com/xunserver/xui/issues/80) · **Umbrella:** [#53](https://github.com/xunserver/xui/issues/53)
 **Design basis:** [#77](https://github.com/xunserver/xui/issues/77), [#78](https://github.com/xunserver/xui/issues/78), [#79](https://github.com/xunserver/xui/issues/79), [`DESIGN.md`](./DESIGN.md), [`TOKENS.md`](./TOKENS.md), [`COMPONENTS.md`](./COMPONENTS.md), [`MOTION.md`](./MOTION.md), and [ADR DS-007](../adr/DS-007-desktop-layout-refresh.md).
 **Baseline:** `ce807e4d67a9ace69dc80c94ce00943b10340ad7` (`xunserver/xui-2-p3-desktop`, after the P2 overlay merge).
-**Status:** Integration complete for review. T0–T22 landed; the independent review issues #125–#146 are addressed in the follow-up commits. Final integration code SHA: `520fbbc76ff22756b1d05d7b5416fd1bac182140`; before evidence comes from an isolated `ce807e4` snapshot; after evidence is `docs/release/xui-2.0-p3/after-520fbbc/` (264 images, 264 unique keys).
+**Status:** Integration complete for review. T0–T22 landed; the independent review issues #125–#146 are addressed in the follow-up commits. Final integration code SHA: `936ccf82d8a3832f6ba96a103209607f5a7ec7ca`; before evidence comes from an isolated `ce807e4` snapshot; after evidence is `docs/release/xui-2.0-p3/after-936ccf8/` (264 images, 264 unique keys).
 
 P3 does not add a palette, radius, density, or motion system. It applies the P0/P1/P2 surface and density contract to 15 published navigation, layout, and data-display components, and proves the result with the public package CSS, bilingual examples, browser assertions, and same-scene evidence. LocaleProvider and VisuallyHidden are compatibility-only.
 
