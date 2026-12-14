@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceHash": "sha256:19acf858555a1e226c062fec5ede6f821b2ff9dd3c8d0da0f5b03d623500ca09",
+  "sourceHash": "sha256:f0d92ed804c60cd021a28db321d1fbccc9c1cf787889d4040ca358b497caf0f0",
   "generatedBy": "scripts/docs/build.mjs",
   "releaseStage": "pre-1.0",
   "defaultLocale": "zh-CN",
@@ -11632,7 +11632,10 @@
         ".x-accordion-item",
         ".x-accordion-trigger"
       ],
-      "dataAttributes": [],
+      "dataAttributes": [
+        "data-disabled",
+        "data-state"
+      ],
       "cssVariables": [
         "--accordion-bg",
         "--accordion-trigger-hover-bg"
@@ -11662,11 +11665,11 @@
           "id": "basic",
           "title": "Basic usage",
           "titleZh": "基础用法",
-          "description": "Single-open accordion: one panel at a time for settings or grouped guidance.",
-          "descriptionZh": "单开手风琴：一次只展开一个面板，适合设置项或分组说明。",
+          "description": "Single-open accordion with three settings sections and thin dividers instead of separate cards.",
+          "descriptionZh": "单开手风琴：三个同级设置区，使用薄分隔线而非独立卡片。",
           "path": "docs/components/examples/accordion/basic.tsx",
           "publishedPath": "docs/examples/accordion/basic.tsx",
-          "source": "import { Accordion } from '@xunserver/xui'\n\nexport default function AccordionBasic() {\n  return (\n    <div data-testid=\"example-accordion-basic\">\n      <Accordion.Root selectionMode=\"single\" defaultValue=\"shipping\">\n        <Accordion.Item value=\"shipping\">\n          <Accordion.Header>\n            <Accordion.Trigger>\n              Shipping\n              <Accordion.Indicator>+</Accordion.Indicator>\n            </Accordion.Trigger>\n          </Accordion.Header>\n          <Accordion.Content>Ships today.</Accordion.Content>\n        </Accordion.Item>\n        <Accordion.Item value=\"returns\">\n          <Accordion.Header>\n            <Accordion.Trigger>Returns</Accordion.Trigger>\n          </Accordion.Header>\n          <Accordion.Content>Thirty-day returns.</Accordion.Content>\n        </Accordion.Item>\n      </Accordion.Root>\n    </div>\n  )\n}\n"
+          "source": "import { Accordion } from '@xunserver/xui'\n\nexport default function AccordionBasic() {\n  return (\n    <div data-testid=\"example-accordion-basic\" style={{ width: '100%', maxWidth: 520 }}>\n      <Accordion.Root selectionMode=\"single\" defaultValue=\"general\">\n        <Accordion.Item value=\"general\">\n          <Accordion.Header>\n            <Accordion.Trigger>\n              <span>General</span>\n              <Accordion.Indicator />\n            </Accordion.Trigger>\n          </Accordion.Header>\n          <Accordion.Content>Strategy name, owner, and description.</Accordion.Content>\n        </Accordion.Item>\n        <Accordion.Item value=\"execution\">\n          <Accordion.Header>\n            <Accordion.Trigger>\n              <span>Execution</span>\n              <Accordion.Indicator />\n            </Accordion.Trigger>\n          </Accordion.Header>\n          <Accordion.Content>Order type, venue, and size.</Accordion.Content>\n        </Accordion.Item>\n        <Accordion.Item value=\"risk\">\n          <Accordion.Header>\n            <Accordion.Trigger>\n              <span>Risk limits</span>\n              <Accordion.Indicator />\n            </Accordion.Trigger>\n          </Accordion.Header>\n          <Accordion.Content>Daily loss and exposure limits.</Accordion.Content>\n        </Accordion.Item>\n      </Accordion.Root>\n    </div>\n  )\n}\n"
         },
         {
           "id": "multiple",
@@ -11676,7 +11679,37 @@
           "descriptionZh": "多开模式：允许同时展开多个面板，便于对照阅读。",
           "path": "docs/components/examples/accordion/multiple.tsx",
           "publishedPath": "docs/examples/accordion/multiple.tsx",
-          "source": "import { Accordion } from '@xunserver/xui'\n\nexport default function AccordionMultiple() {\n  return (\n    <div data-testid=\"example-accordion-multiple\">\n      <Accordion.Root selectionMode=\"multiple\" defaultValue={['shipping', 'returns']}>\n        <Accordion.Item value=\"shipping\">\n          <Accordion.Header>\n            <Accordion.Trigger>\n              Shipping\n              <Accordion.Indicator>+</Accordion.Indicator>\n            </Accordion.Trigger>\n          </Accordion.Header>\n          <Accordion.Content>Ships today.</Accordion.Content>\n        </Accordion.Item>\n        <Accordion.Item value=\"returns\">\n          <Accordion.Header>\n            <Accordion.Trigger>Returns</Accordion.Trigger>\n          </Accordion.Header>\n          <Accordion.Content>Thirty-day returns.</Accordion.Content>\n        </Accordion.Item>\n        <Accordion.Item value=\"fees\">\n          <Accordion.Header>\n            <Accordion.Trigger>Fees</Accordion.Trigger>\n          </Accordion.Header>\n          <Accordion.Content>No account fees.</Accordion.Content>\n        </Accordion.Item>\n      </Accordion.Root>\n    </div>\n  )\n}\n"
+          "source": "import { Accordion } from '@xunserver/xui'\n\nexport default function AccordionMultiple() {\n  return (\n    <div data-testid=\"example-accordion-multiple\" style={{ width: '100%', maxWidth: 520 }}>\n      <Accordion.Root selectionMode=\"multiple\" defaultValue={['shipping', 'returns']}>\n        <Accordion.Item value=\"shipping\">\n          <Accordion.Header>\n            <Accordion.Trigger>\n              Shipping\n              <Accordion.Indicator>+</Accordion.Indicator>\n            </Accordion.Trigger>\n          </Accordion.Header>\n          <Accordion.Content>Ships today.</Accordion.Content>\n        </Accordion.Item>\n        <Accordion.Item value=\"returns\">\n          <Accordion.Header>\n            <Accordion.Trigger>Returns</Accordion.Trigger>\n          </Accordion.Header>\n          <Accordion.Content>Thirty-day returns.</Accordion.Content>\n        </Accordion.Item>\n        <Accordion.Item value=\"fees\">\n          <Accordion.Header>\n            <Accordion.Trigger>Fees</Accordion.Trigger>\n          </Accordion.Header>\n          <Accordion.Content>No account fees.</Accordion.Content>\n        </Accordion.Item>\n      </Accordion.Root>\n    </div>\n  )\n}\n"
+        },
+        {
+          "id": "states",
+          "title": "State comparison",
+          "titleZh": "状态对照",
+          "description": "Open, closed, disabled, and allowCollapse behavior.",
+          "descriptionZh": "打开、关闭、禁用与 allowCollapse 收起行为。",
+          "path": "docs/components/examples/accordion/states.tsx",
+          "publishedPath": "docs/examples/accordion/states.tsx",
+          "source": "import { Accordion } from '@xunserver/xui'\n\nexport default function AccordionStates() {\n  return (\n    <div data-testid=\"example-accordion-states\" style={{ width: '100%', maxWidth: 520 }}>\n      <Accordion.Root selectionMode=\"single\" defaultValue=\"open\" allowCollapse>\n        <Accordion.Item value=\"open\">\n          <Accordion.Header>\n            <Accordion.Trigger>\n              <span>Open section</span>\n              <Accordion.Indicator />\n            </Accordion.Trigger>\n          </Accordion.Header>\n          <Accordion.Content>\n            This section starts open. The indicator rotates but the title stays on the same axis.\n          </Accordion.Content>\n        </Accordion.Item>\n        <Accordion.Item value=\"closed\">\n          <Accordion.Header>\n            <Accordion.Trigger>\n              <span>Closed section</span>\n              <Accordion.Indicator />\n            </Accordion.Trigger>\n          </Accordion.Header>\n          <Accordion.Content>Closed content.</Accordion.Content>\n        </Accordion.Item>\n        <Accordion.Item value=\"disabled\" disabled>\n          <Accordion.Header>\n            <Accordion.Trigger>\n              <span>Disabled section</span>\n              <Accordion.Indicator />\n            </Accordion.Trigger>\n          </Accordion.Header>\n          <Accordion.Content>Disabled content.</Accordion.Content>\n        </Accordion.Item>\n      </Accordion.Root>\n    </div>\n  )\n}\n"
+        },
+        {
+          "id": "settings",
+          "title": "Settings content",
+          "titleZh": "设置内容",
+          "description": "Field, Input, Textarea, and Switch compose inside panels with stable titles and indicators.",
+          "descriptionZh": "面板内组合 Field、Input、Textarea 与 Switch，标题与指示器保持稳定。",
+          "path": "docs/components/examples/accordion/settings.tsx",
+          "publishedPath": "docs/examples/accordion/settings.tsx",
+          "source": "import { Accordion, Field, Input, Switch, Textarea } from '@xunserver/xui'\n\nexport default function AccordionSettings() {\n  return (\n    <div data-testid=\"example-accordion-settings\" style={{ width: '100%', maxWidth: 520 }}>\n      <Accordion.Root selectionMode=\"single\" defaultValue=\"general\" allowCollapse>\n        <Accordion.Item value=\"general\">\n          <Accordion.Header>\n            <Accordion.Trigger>\n              <span>General settings</span>\n              <Accordion.Indicator />\n            </Accordion.Trigger>\n          </Accordion.Header>\n          <Accordion.Content>\n            <div style={{ display: 'grid', gap: 12 }}>\n              <Field.Root>\n                <Field.Label>Display name</Field.Label>\n                <Input defaultValue=\"Mean reversion\" />\n                <Field.Description>Shown in the strategy list.</Field.Description>\n              </Field.Root>\n              <Field.Root>\n                <Field.Label>Description</Field.Label>\n                <Textarea rows={3} defaultValue=\"Daily reversion strategy.\" />\n              </Field.Root>\n            </div>\n          </Accordion.Content>\n        </Accordion.Item>\n        <Accordion.Item value=\"execution\">\n          <Accordion.Header>\n            <Accordion.Trigger>\n              <span>Execution parameters</span>\n              <Accordion.Indicator />\n            </Accordion.Trigger>\n          </Accordion.Header>\n          <Accordion.Content>\n            <div style={{ display: 'grid', gap: 12 }}>\n              <Field.Root>\n                <Field.Label>Quantity</Field.Label>\n                <Input defaultValue=\"120\" inputMode=\"decimal\" />\n              </Field.Root>\n              <label style={{ display: 'flex', alignItems: 'center', gap: 8 }}>\n                <Switch defaultChecked />\n                <span>Auto refresh</span>\n              </label>\n            </div>\n          </Accordion.Content>\n        </Accordion.Item>\n        <Accordion.Item value=\"risk\">\n          <Accordion.Header>\n            <Accordion.Trigger>\n              <span>Risk limits</span>\n              <Accordion.Indicator />\n            </Accordion.Trigger>\n          </Accordion.Header>\n          <Accordion.Content>\n            <Field.Root>\n              <Field.Label>Daily loss limit</Field.Label>\n              <Input defaultValue=\"2,500.00\" inputMode=\"decimal\" />\n              <Field.Description>Orders pause when the limit is reached.</Field.Description>\n            </Field.Root>\n          </Accordion.Content>\n        </Accordion.Item>\n      </Accordion.Root>\n    </div>\n  )\n}\n"
+        },
+        {
+          "id": "dense",
+          "title": "Narrow container with long content",
+          "titleZh": "窄容器与长内容",
+          "description": "Ten groups with long titles and bodies scroll inside a 320px Panel.",
+          "descriptionZh": "10 个分组、长标题和长正文在 320px 的 Panel 内独立滚动。",
+          "path": "docs/components/examples/accordion/dense.tsx",
+          "publishedPath": "docs/examples/accordion/dense.tsx",
+          "source": "import { Accordion, Panel } from '@xunserver/xui'\n\nconst groups = Array.from({ length: 10 }, (_, index) => ({\n  value: `group-${index + 1}`,\n  title: `Group ${index + 1}: advanced execution parameters and risk controls`,\n  body: `Long section content for group ${index + 1}. `.repeat(12),\n}))\n\nexport default function AccordionDense() {\n  return (\n    <div data-testid=\"example-accordion-dense\" style={{ maxWidth: 320, height: 260 }}>\n      <Panel.Root style={{ height: '100%' }}>\n        <Panel.Header>Dense sections</Panel.Header>\n        <Panel.Body>\n          <Accordion.Root selectionMode=\"single\" defaultValue=\"group-1\" allowCollapse>\n            {groups.map((group) => (\n              <Accordion.Item key={group.value} value={group.value}>\n                <Accordion.Header>\n                  <Accordion.Trigger>\n                    <span>{group.title}</span>\n                    <Accordion.Indicator />\n                  </Accordion.Trigger>\n                </Accordion.Header>\n                <Accordion.Content>{group.body}</Accordion.Content>\n              </Accordion.Item>\n            ))}\n          </Accordion.Root>\n        </Panel.Body>\n      </Panel.Root>\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -11976,11 +12009,21 @@
           "id": "basic",
           "title": "Basic usage",
           "titleZh": "基础用法",
-          "description": "Show the path from the root to the current page, with the current page not linked.",
-          "descriptionZh": "展示从根节点到当前页面的路径，当前页不作为链接。",
+          "description": "A three-level Workspace / Strategies / Mean reversion path with low-noise arrow separators.",
+          "descriptionZh": "Workspace / Strategies / Mean reversion 三级路径，使用低噪声箭头分隔。",
           "path": "docs/components/examples/breadcrumb/basic.tsx",
           "publishedPath": "docs/examples/breadcrumb/basic.tsx",
-          "source": "import { Breadcrumb } from '@xunserver/xui'\n\nexport default function BreadcrumbBasic() {\n  return (\n    <div data-testid=\"example-breadcrumb-basic\">\n      <Breadcrumb.Root>\n        <Breadcrumb.List>\n          <Breadcrumb.Item>\n            <Breadcrumb.Link href=\"#components\">Components</Breadcrumb.Link>\n          </Breadcrumb.Item>\n          <Breadcrumb.Separator />\n          <Breadcrumb.Item>\n            <Breadcrumb.Link href=\"#installation\">Guides</Breadcrumb.Link>\n          </Breadcrumb.Item>\n          <Breadcrumb.Separator />\n          <Breadcrumb.Item>\n            <Breadcrumb.Page>Button</Breadcrumb.Page>\n          </Breadcrumb.Item>\n        </Breadcrumb.List>\n      </Breadcrumb.Root>\n    </div>\n  )\n}\n"
+          "source": "import { Breadcrumb } from '@xunserver/xui'\n\nexport default function BreadcrumbBasic() {\n  return (\n    <div data-testid=\"example-breadcrumb-basic\">\n      <Breadcrumb.Root>\n        <Breadcrumb.List>\n          <Breadcrumb.Item>\n            <Breadcrumb.Link href=\"#workspace\">Workspace</Breadcrumb.Link>\n          </Breadcrumb.Item>\n          <Breadcrumb.Separator>{'›'}</Breadcrumb.Separator>\n          <Breadcrumb.Item>\n            <Breadcrumb.Link href=\"#strategies\">Strategies</Breadcrumb.Link>\n          </Breadcrumb.Item>\n          <Breadcrumb.Separator>{'›'}</Breadcrumb.Separator>\n          <Breadcrumb.Item>\n            <Breadcrumb.Page>Mean reversion</Breadcrumb.Page>\n          </Breadcrumb.Item>\n        </Breadcrumb.List>\n      </Breadcrumb.Root>\n    </div>\n  )\n}\n"
+        },
+        {
+          "id": "long-path",
+          "title": "Long path in a narrow container",
+          "titleZh": "长路径与窄容器",
+          "description": "Six levels and an 80-character ID wrap naturally in a 240px container while keeping the current page and nearest parent.",
+          "descriptionZh": "6 级路径和 80 字符 ID 在 240px 容器内自然换行，保留当前页与最近父级。",
+          "path": "docs/components/examples/breadcrumb/long-path.tsx",
+          "publishedPath": "docs/examples/breadcrumb/long-path.tsx",
+          "source": "import { Fragment } from 'react'\nimport { Breadcrumb } from '@xunserver/xui'\n\nconst path = [\n  { label: 'Workspace', href: '#workspace' },\n  { label: 'Strategies', href: '#strategies' },\n  { label: 'Execution and risk controls', href: '#execution' },\n  { label: 'Reconciliation history', href: '#history' },\n  { label: 'STR-8F3A9C1E7B2D4F6A8C0E2B4D6F8A0C2E', href: '#strategy' },\n]\n\nexport default function BreadcrumbLongPath() {\n  return (\n    <div data-testid=\"example-breadcrumb-long-path\" style={{ maxWidth: 240 }}>\n      <Breadcrumb.Root>\n        <Breadcrumb.List>\n          {path.map((item) => (\n            <Fragment key={item.href}>\n              <Breadcrumb.Item>\n                <Breadcrumb.Link href={item.href}>{item.label}</Breadcrumb.Link>\n              </Breadcrumb.Item>\n              <Breadcrumb.Separator>{'›'}</Breadcrumb.Separator>\n            </Fragment>\n          ))}\n          <Breadcrumb.Item>\n            <Breadcrumb.Page>Overview</Breadcrumb.Page>\n          </Breadcrumb.Item>\n        </Breadcrumb.List>\n      </Breadcrumb.Root>\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -12302,7 +12345,10 @@
         ".x-collapsible-indicator",
         ".x-collapsible-trigger"
       ],
-      "dataAttributes": [],
+      "dataAttributes": [
+        "data-disabled",
+        "data-state"
+      ],
       "cssVariables": [
         "--collapsible-trigger-hover-bg"
       ],
@@ -12326,11 +12372,31 @@
           "id": "basic",
           "title": "Basic usage",
           "titleZh": "基础用法",
-          "description": "Use one trigger to expand or collapse a region.",
-          "descriptionZh": "用一个触发器展开或收起一段内容。",
+          "description": "A collapsed \"Advanced options\" region that reveals three fields.",
+          "descriptionZh": "默认收起的「高级选项」，展开后显示 3 个 Field。",
           "path": "docs/components/examples/collapsible/basic.tsx",
           "publishedPath": "docs/examples/collapsible/basic.tsx",
-          "source": "import { Collapsible } from '@xunserver/xui'\n\nexport default function CollapsibleBasic() {\n  return (\n    <div data-testid=\"example-collapsible-basic\">\n      <Collapsible.Root defaultOpen>\n        <Collapsible.Trigger>\n          Details\n          <Collapsible.Indicator>+</Collapsible.Indicator>\n        </Collapsible.Trigger>\n        <Collapsible.Content>Position details and fees.</Collapsible.Content>\n      </Collapsible.Root>\n    </div>\n  )\n}\n"
+          "source": "import { Collapsible, Field, Input } from '@xunserver/xui'\n\nexport default function CollapsibleBasic() {\n  return (\n    <div data-testid=\"example-collapsible-basic\" style={{ width: '100%', maxWidth: 520 }}>\n      <Collapsible.Root>\n        <Collapsible.Trigger>\n          <span>Advanced options</span>\n          <Collapsible.Indicator />\n        </Collapsible.Trigger>\n        <Collapsible.Content>\n          <div style={{ display: 'grid', gap: 12 }}>\n            <Field.Root>\n              <Field.Label>Timeout</Field.Label>\n              <Input defaultValue=\"30\" inputMode=\"numeric\" />\n            </Field.Root>\n            <Field.Root>\n              <Field.Label>Retry limit</Field.Label>\n              <Input defaultValue=\"3\" inputMode=\"numeric\" />\n            </Field.Root>\n            <Field.Root>\n              <Field.Label>Notes</Field.Label>\n              <Input placeholder=\"Optional execution notes\" />\n            </Field.Root>\n          </div>\n        </Collapsible.Content>\n      </Collapsible.Root>\n    </div>\n  )\n}\n"
+        },
+        {
+          "id": "keep-mounted",
+          "title": "Keep mounted",
+          "titleZh": "保留挂载",
+          "description": "keepMounted preserves the input value after the region closes.",
+          "descriptionZh": "keepMounted 让输入值在关闭后仍然保留。",
+          "path": "docs/components/examples/collapsible/keep-mounted.tsx",
+          "publishedPath": "docs/examples/collapsible/keep-mounted.tsx",
+          "source": "import { Collapsible, Field, Input } from '@xunserver/xui'\n\nexport default function CollapsibleKeepMounted() {\n  return (\n    <div data-testid=\"example-collapsible-keep-mounted\" style={{ width: '100%', maxWidth: 520 }}>\n      <Collapsible.Root>\n        <Collapsible.Trigger>\n          <span>Advanced options</span>\n          <Collapsible.Indicator />\n        </Collapsible.Trigger>\n        <Collapsible.Content keepMounted>\n          <Field.Root>\n            <Field.Label>Reference</Field.Label>\n            <Input data-testid=\"example-collapsible-input\" defaultValue=\"example\" />\n            <Field.Description>\n              The value stays mounted while the region is closed.\n            </Field.Description>\n          </Field.Root>\n        </Collapsible.Content>\n      </Collapsible.Root>\n    </div>\n  )\n}\n"
+        },
+        {
+          "id": "independent",
+          "title": "Several independent regions in one panel",
+          "titleZh": "面板内多个独立区域",
+          "description": "Three Collapsible regions in one Panel expand independently.",
+          "descriptionZh": "同一个 Panel 中的三个 Collapsible 各自展开，互不互斥。",
+          "path": "docs/components/examples/collapsible/independent.tsx",
+          "publishedPath": "docs/examples/collapsible/independent.tsx",
+          "source": "import { Collapsible, Panel } from '@xunserver/xui'\n\nconst regions = ['Venue routing', 'Rate limits', 'Audit trail']\n\nexport default function CollapsibleIndependent() {\n  return (\n    <div data-testid=\"example-collapsible-independent\" style={{ maxWidth: 360 }}>\n      <Panel.Root>\n        <Panel.Header>Advanced details</Panel.Header>\n        <Panel.Body>\n          <div style={{ display: 'grid', gap: 8 }}>\n            {regions.map((region) => (\n              <Collapsible.Root key={region}>\n                <Collapsible.Trigger>\n                  <span>{region}</span>\n                  <Collapsible.Indicator />\n                </Collapsible.Trigger>\n                <Collapsible.Content>\n                  {region} settings are independent of the other regions.\n                </Collapsible.Content>\n              </Collapsible.Root>\n            ))}\n          </div>\n        </Panel.Body>\n      </Panel.Root>\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -12555,11 +12621,31 @@
           "id": "basic",
           "title": "Basic usage",
           "titleZh": "基础用法",
-          "description": "Controlled pagination with the current page, previous, next, and ellipsis.",
-          "descriptionZh": "受控分页，展示当前页、上一页、下一页与省略号。",
+          "description": "Controlled pagination with pageCount=20, current page 7, and siblingCount=1.",
+          "descriptionZh": "pageCount=20、当前页 7、siblingCount=1 的受控分页。",
           "path": "docs/components/examples/pagination/basic.tsx",
           "publishedPath": "docs/examples/pagination/basic.tsx",
-          "source": "import { useState } from 'react'\nimport { Pagination } from '@xunserver/xui'\n\nexport default function PaginationBasic() {\n  const [page, setPage] = useState(3)\n  return (\n    <div data-testid=\"example-pagination-basic\">\n      <Pagination page={page} pageCount={10} onPageChange={setPage} />\n    </div>\n  )\n}\n"
+          "source": "import { useState } from 'react'\nimport { Pagination } from '@xunserver/xui'\n\nexport default function PaginationBasic() {\n  const [page, setPage] = useState(7)\n  return (\n    <div data-testid=\"example-pagination-basic\" style={{ display: 'grid', gap: 8 }}>\n      <Pagination page={page} pageCount={20} siblingCount={1} onPageChange={setPage} />\n      <p>Showing 121–140 of 398 records</p>\n      <p>Current page: {page}</p>\n    </div>\n  )\n}\n"
+        },
+        {
+          "id": "boundaries",
+          "title": "Page boundaries",
+          "titleZh": "页数边界",
+          "description": "One, two, seven, and ten-thousand pages with siblingCount 0/1/2 at first, middle, and last pages.",
+          "descriptionZh": "1/2/7/10000 页与 siblingCount=0/1/2 的首页、中间页和末页。",
+          "path": "docs/components/examples/pagination/boundaries.tsx",
+          "publishedPath": "docs/examples/pagination/boundaries.tsx",
+          "source": "import { useState } from 'react'\nimport { Pagination } from '@xunserver/xui'\n\nfunction Boundary({ pageCount, siblingCount, start }: { pageCount: number; siblingCount: number; start: number }) {\n  const [page, setPage] = useState(start)\n  return (\n    <div style={{ display: 'grid', gap: 4 }}>\n      <small>\n        pageCount={pageCount} siblingCount={siblingCount} page={page}\n      </small>\n      <Pagination page={page} pageCount={pageCount} siblingCount={siblingCount} onPageChange={setPage} />\n    </div>\n  )\n}\n\nexport default function PaginationBoundaries() {\n  return (\n    <div data-testid=\"example-pagination-boundaries\" style={{ display: 'grid', gap: 16 }}>\n      <Boundary pageCount={1} siblingCount={1} start={1} />\n      <Boundary pageCount={2} siblingCount={1} start={1} />\n      <Boundary pageCount={7} siblingCount={0} start={4} />\n      <Boundary pageCount={7} siblingCount={2} start={4} />\n      <Boundary pageCount={10000} siblingCount={1} start={500} />\n      <Boundary pageCount={0} siblingCount={1} start={1} />\n    </div>\n  )\n}\n"
+        },
+        {
+          "id": "table",
+          "title": "Table pagination",
+          "titleZh": "表格分页",
+          "description": "Fifty-three records at ten per page keep the table and pagination bar stable while paging.",
+          "descriptionZh": "53 条记录每页 10 条，翻页时表格与分页栏保持稳定。",
+          "path": "docs/components/examples/pagination/table.tsx",
+          "publishedPath": "docs/examples/pagination/table.tsx",
+          "source": "import { useState } from 'react'\nimport { Pagination, Table } from '@xunserver/xui'\n\nconst records = Array.from({ length: 53 }, (_, index) => ({\n  id: `REC-${String(index + 1).padStart(3, '0')}`,\n  name: `Record ${index + 1}`,\n  quantity: (index + 1) * 10,\n}))\n\nconst PAGE_SIZE = 10\n\nexport default function PaginationTable() {\n  const [page, setPage] = useState(1)\n  const start = (page - 1) * PAGE_SIZE\n  const visible = records.slice(start, start + PAGE_SIZE)\n  return (\n    <div data-testid=\"example-pagination-table\" style={{ display: 'grid', gap: 12 }}>\n      <Table.Root>\n        <Table.Caption>Records</Table.Caption>\n        <Table.Header>\n          <Table.Row>\n            <Table.Head scope=\"col\">ID</Table.Head>\n            <Table.Head scope=\"col\">Name</Table.Head>\n            <Table.Head scope=\"col\" style={{ textAlign: 'right' }}>\n              Quantity\n            </Table.Head>\n          </Table.Row>\n        </Table.Header>\n        <Table.Body>\n          {visible.map((record) => (\n            <Table.Row key={record.id} data-testid=\"example-pagination-row\">\n              <Table.Cell>{record.id}</Table.Cell>\n              <Table.Cell>{record.name}</Table.Cell>\n              <Table.Cell style={{ textAlign: 'right', fontVariantNumeric: 'tabular-nums' }}>\n                {record.quantity}\n              </Table.Cell>\n            </Table.Row>\n          ))}\n        </Table.Body>\n      </Table.Root>\n      <p data-testid=\"example-pagination-range\">\n        Showing {start + 1}–{Math.min(start + PAGE_SIZE, records.length)} of {records.length}\n      </p>\n      <Pagination\n        page={page}\n        pageCount={Math.ceil(records.length / PAGE_SIZE)}\n        onPageChange={setPage}\n      />\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -12906,7 +12992,11 @@
         ".x-tabs-list",
         ".x-tabs-trigger"
       ],
-      "dataAttributes": [],
+      "dataAttributes": [
+        "data-disabled",
+        "data-orientation",
+        "data-state"
+      ],
       "cssVariables": [
         "--tabs-list-bg",
         "--tabs-trigger-active-bg",
@@ -12942,11 +13032,11 @@
           "id": "basic",
           "title": "Basic usage",
           "titleZh": "基础用法",
-          "description": "Three tabs with matching panels identified by string values.",
-          "descriptionZh": "三个标签与对应面板，使用字符串值标识。",
+          "description": "Overview, Orders, and Settings tabs with a thin underline for the selected tab.",
+          "descriptionZh": "Overview、Orders、Settings 三个标签，选中态使用细下划线标记。",
           "path": "docs/components/examples/tabs/basic.tsx",
           "publishedPath": "docs/examples/tabs/basic.tsx",
-          "source": "import { Tabs } from '@xunserver/xui'\n\nexport default function TabsBasic() {\n  return (\n    <div data-testid=\"example-tabs-basic\">\n      <Tabs.Root defaultValue=\"overview\">\n        <Tabs.List>\n          <Tabs.Trigger value=\"overview\">Overview</Tabs.Trigger>\n          <Tabs.Trigger value=\"activity\">Activity</Tabs.Trigger>\n        </Tabs.List>\n        <Tabs.Content value=\"overview\">Positions and exposure.</Tabs.Content>\n        <Tabs.Content value=\"activity\">Recent fills.</Tabs.Content>\n      </Tabs.Root>\n    </div>\n  )\n}\n"
+          "source": "import { Tabs } from '@xunserver/xui'\n\nexport default function TabsBasic() {\n  return (\n    <div data-testid=\"example-tabs-basic\">\n      <Tabs.Root defaultValue=\"overview\">\n        <Tabs.List aria-label=\"Strategy views\">\n          <Tabs.Trigger value=\"overview\">Overview</Tabs.Trigger>\n          <Tabs.Trigger value=\"orders\">Orders</Tabs.Trigger>\n          <Tabs.Trigger value=\"settings\">Settings</Tabs.Trigger>\n        </Tabs.List>\n        <Tabs.Content value=\"overview\">Positions and exposure.</Tabs.Content>\n        <Tabs.Content value=\"orders\">Working and filled orders.</Tabs.Content>\n        <Tabs.Content value=\"settings\">Execution preferences.</Tabs.Content>\n      </Tabs.Root>\n    </div>\n  )\n}\n"
         },
         {
           "id": "manual",
@@ -12957,6 +13047,46 @@
           "path": "docs/components/examples/tabs/manual.tsx",
           "publishedPath": "docs/examples/tabs/manual.tsx",
           "source": "import { Tabs } from '@xunserver/xui'\n\nexport default function TabsManual() {\n  return (\n    <div data-testid=\"example-tabs-manual\">\n      <Tabs.Root defaultValue=\"overview\" activationMode=\"manual\">\n        <Tabs.List aria-label=\"Position views\">\n          <Tabs.Trigger value=\"overview\">Overview</Tabs.Trigger>\n          <Tabs.Trigger value=\"activity\">Activity</Tabs.Trigger>\n          <Tabs.Trigger value=\"orders\">Orders</Tabs.Trigger>\n        </Tabs.List>\n        <Tabs.Content value=\"overview\">Positions and exposure.</Tabs.Content>\n        <Tabs.Content value=\"activity\">Recent fills.</Tabs.Content>\n        <Tabs.Content value=\"orders\">Working orders.</Tabs.Content>\n      </Tabs.Root>\n    </div>\n  )\n}\n"
+        },
+        {
+          "id": "states",
+          "title": "State comparison",
+          "titleZh": "状态对照",
+          "description": "Selected, unselected, disabled, and no-default-selection behavior.",
+          "descriptionZh": "选中、未选中、禁用与无默认选中值的行为。",
+          "path": "docs/components/examples/tabs/states.tsx",
+          "publishedPath": "docs/examples/tabs/states.tsx",
+          "source": "import { Tabs } from '@xunserver/xui'\n\nexport default function TabsStates() {\n  return (\n    <div data-testid=\"example-tabs-states\" style={{ display: 'grid', gap: 20 }}>\n      <Tabs.Root defaultValue=\"overview\">\n        <Tabs.List aria-label=\"Tab states\">\n          <Tabs.Trigger value=\"overview\">Overview</Tabs.Trigger>\n          <Tabs.Trigger value=\"activity\">Activity</Tabs.Trigger>\n          <Tabs.Trigger value=\"disabled\" disabled>\n            Disabled\n          </Tabs.Trigger>\n          <Tabs.Trigger value=\"settings\">Settings</Tabs.Trigger>\n        </Tabs.List>\n        <Tabs.Content value=\"overview\">Overview panel.</Tabs.Content>\n        <Tabs.Content value=\"activity\">Activity panel.</Tabs.Content>\n        <Tabs.Content value=\"disabled\">Disabled panel.</Tabs.Content>\n        <Tabs.Content value=\"settings\">Settings panel.</Tabs.Content>\n      </Tabs.Root>\n\n      <Tabs.Root>\n        <Tabs.List aria-label=\"Tabs without a default value\">\n          <Tabs.Trigger value=\"one\">One</Tabs.Trigger>\n          <Tabs.Trigger value=\"two\">Two</Tabs.Trigger>\n        </Tabs.List>\n        <Tabs.Content value=\"one\">First panel.</Tabs.Content>\n        <Tabs.Content value=\"two\">Second panel.</Tabs.Content>\n      </Tabs.Root>\n    </div>\n  )\n}\n"
+        },
+        {
+          "id": "controlled",
+          "title": "Controlled switching",
+          "titleZh": "受控切换",
+          "description": "External state drives the current tab and repeated clicks stay stable.",
+          "descriptionZh": "由外部状态驱动当前标签，并在重复点击当前项时保持稳定。",
+          "path": "docs/components/examples/tabs/controlled.tsx",
+          "publishedPath": "docs/examples/tabs/controlled.tsx",
+          "source": "import { useState } from 'react'\nimport { Button, Tabs } from '@xunserver/xui'\n\nexport default function TabsControlled() {\n  const [value, setValue] = useState('overview')\n  return (\n    <div data-testid=\"example-tabs-controlled\" style={{ display: 'grid', gap: 12 }}>\n      <Tabs.Root value={value} onValueChange={setValue}>\n        <Tabs.List aria-label=\"Controlled tabs\">\n          <Tabs.Trigger value=\"overview\">Overview</Tabs.Trigger>\n          <Tabs.Trigger value=\"orders\">Orders</Tabs.Trigger>\n          <Tabs.Trigger value=\"settings\">Settings</Tabs.Trigger>\n        </Tabs.List>\n        <Tabs.Content value=\"overview\">Overview panel.</Tabs.Content>\n        <Tabs.Content value=\"orders\">Orders panel.</Tabs.Content>\n        <Tabs.Content value=\"settings\">Settings panel.</Tabs.Content>\n      </Tabs.Root>\n      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>\n        <Button size=\"sm\" variant=\"outline\" onClick={() => setValue('orders')}>\n          Select orders\n        </Button>\n        <Button size=\"sm\" variant=\"outline\" onClick={() => setValue('overview')}>\n          Select overview\n        </Button>\n      </div>\n      <p data-testid=\"example-tabs-controlled-value\">Selected: {value}</p>\n    </div>\n  )\n}\n"
+        },
+        {
+          "id": "vertical",
+          "title": "Vertical tabs",
+          "titleZh": "纵向标签",
+          "description": "A vertical tab list in a 200px detail column with a direction-aware marker.",
+          "descriptionZh": "在 200px 详情列中使用纵向标签，选中标记随方向适配。",
+          "path": "docs/components/examples/tabs/vertical.tsx",
+          "publishedPath": "docs/examples/tabs/vertical.tsx",
+          "source": "import { Tabs } from '@xunserver/xui'\n\nexport default function TabsVertical() {\n  return (\n    <div data-testid=\"example-tabs-vertical\" style={{ maxWidth: 360 }}>\n      <Tabs.Root defaultValue=\"summary\" orientation=\"vertical\">\n        <Tabs.List aria-label=\"Detail sections\" style={{ width: 200 }}>\n          <Tabs.Trigger value=\"summary\">Summary</Tabs.Trigger>\n          <Tabs.Trigger value=\"execution\">Execution</Tabs.Trigger>\n          <Tabs.Trigger value=\"permissions\">Permissions</Tabs.Trigger>\n        </Tabs.List>\n        <Tabs.Content value=\"summary\">Strategy summary and exposure.</Tabs.Content>\n        <Tabs.Content value=\"execution\">Execution parameters.</Tabs.Content>\n        <Tabs.Content value=\"permissions\">Access and permissions.</Tabs.Content>\n      </Tabs.Root>\n    </div>\n  )\n}\n"
+        },
+        {
+          "id": "many",
+          "title": "Many tabs in a narrow container",
+          "titleZh": "多标签与窄容器",
+          "description": "Ten tabs, including a long English label, scroll inside the strip without squeezing content.",
+          "descriptionZh": "10 个标签和长英文标签在窄容器内滚动，不挤压正文。",
+          "path": "docs/components/examples/tabs/many.tsx",
+          "publishedPath": "docs/examples/tabs/many.tsx",
+          "source": "import { Tabs } from '@xunserver/xui'\n\nconst labels = [\n  'Overview',\n  'Orders',\n  'Settings',\n  'Advanced execution parameters and risk controls',\n  'Audit log',\n  'Allocations',\n  'Fills',\n  'Positions',\n  'Reconciliation',\n  'Reports',\n]\n\nexport default function TabsMany() {\n  return (\n    <div data-testid=\"example-tabs-many\" style={{ maxWidth: 360, minWidth: 0 }}>\n      <Tabs.Root defaultValue=\"overview\">\n        <Tabs.List aria-label=\"Many tabs\">\n          {labels.map((label, index) => (\n            <Tabs.Trigger key={label} value={index === 0 ? 'overview' : `tab-${index}`}>\n              {label}\n            </Tabs.Trigger>\n          ))}\n        </Tabs.List>\n        {labels.map((label, index) => (\n          <Tabs.Content key={label} value={index === 0 ? 'overview' : `tab-${index}`}>\n            {label} panel.\n          </Tabs.Content>\n        ))}\n      </Tabs.Root>\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -15698,11 +15828,41 @@
           "id": "basic",
           "title": "Basic usage",
           "titleZh": "基础用法",
-          "description": "A dense panel with a header and a scrolling body.",
-          "descriptionZh": "带页眉和可滚动主体的高密度面板。",
+          "description": "A 480×360 panel with a title, Badge, and trailing actions in the header and a list body.",
+          "descriptionZh": "480×360 面板，Header 含标题、Badge 与右侧操作，Body 为列表。",
           "path": "docs/components/examples/panel/basic.tsx",
           "publishedPath": "docs/examples/panel/basic.tsx",
-          "source": "import { Panel } from '@xunserver/xui'\n\nexport default function PanelBasic() {\n  return (\n    <div data-testid=\"example-panel-basic\" style={{ height: 180 }}>\n      <Panel.Root>\n        <Panel.Header>Positions</Panel.Header>\n        <Panel.Body>AAPL 10 · NVDA 4</Panel.Body>\n      </Panel.Root>\n    </div>\n  )\n}\n"
+          "source": "import { Badge, Button, IconButton, Panel } from '@xunserver/xui'\n\nexport default function PanelBasic() {\n  return (\n    <div data-testid=\"example-panel-basic\" style={{ width: 480, maxWidth: '100%', height: 360 }}>\n      <Panel.Root style={{ height: '100%' }}>\n        <Panel.Header>\n          <span>Strategies</span>\n          <Badge tone=\"neutral\">12</Badge>\n          <span style={{ marginInlineStart: 'auto', display: 'inline-flex', gap: 4 }}>\n            <IconButton label=\"Refresh\" size=\"sm\" variant=\"ghost\">\n              <span aria-hidden=\"true\">↻</span>\n            </IconButton>\n            <Button size=\"sm\" variant=\"outline\">\n              New\n            </Button>\n          </span>\n        </Panel.Header>\n        <Panel.Body>\n          <ul style={{ display: 'grid', gap: 8, margin: 0, padding: 0, listStyle: 'none' }}>\n            {['Mean reversion', 'Momentum', 'Spread monitor', 'Pairs'].map((name) => (\n              <li key={name}>{name}</li>\n            ))}\n          </ul>\n        </Panel.Body>\n      </Panel.Root>\n    </div>\n  )\n}\n"
+        },
+        {
+          "id": "scrolling",
+          "title": "Body owns scrolling",
+          "titleZh": "Body 独立滚动",
+          "description": "Fifty rows scroll inside the body while the header stays visible.",
+          "descriptionZh": "50 行内容在 Body 内滚动，Header 保持可见。",
+          "path": "docs/components/examples/panel/scrolling.tsx",
+          "publishedPath": "docs/examples/panel/scrolling.tsx",
+          "source": "import { Panel } from '@xunserver/xui'\n\nconst rows = Array.from({ length: 50 }, (_, index) => `Row ${index + 1}`)\n\nexport default function PanelScrolling() {\n  return (\n    <div data-testid=\"example-panel-scrolling\" style={{ width: 480, maxWidth: '100%', height: 260 }}>\n      <Panel.Root style={{ height: '100%' }}>\n        <Panel.Header>Scrolling body</Panel.Header>\n        <Panel.Body>\n          <ol style={{ margin: 0, paddingInlineStart: 20 }}>\n            {rows.map((row) => (\n              <li key={row}>{row}</li>\n            ))}\n          </ol>\n        </Panel.Body>\n      </Panel.Root>\n    </div>\n  )\n}\n"
+        },
+        {
+          "id": "no-header",
+          "title": "Body only",
+          "titleZh": "仅正文",
+          "description": "No header means no phantom height or double padding.",
+          "descriptionZh": "没有 Header 时不产生多余高度或双层内边距。",
+          "path": "docs/components/examples/panel/no-header.tsx",
+          "publishedPath": "docs/examples/panel/no-header.tsx",
+          "source": "import { Panel } from '@xunserver/xui'\n\nexport default function PanelNoHeader() {\n  return (\n    <div data-testid=\"example-panel-no-header\" style={{ width: 320 }}>\n      <Panel.Root>\n        <Panel.Body>A body-only panel has no phantom header or double padding.</Panel.Body>\n      </Panel.Root>\n    </div>\n  )\n}\n"
+        },
+        {
+          "id": "header-actions",
+          "title": "Header actions",
+          "titleZh": "Header 操作",
+          "description": "Five header actions stay reachable in a narrow container on the same baseline as the title.",
+          "descriptionZh": "5 个 Header 操作在窄容器内保持可达，并与标题共享基线。",
+          "path": "docs/components/examples/panel/header-actions.tsx",
+          "publishedPath": "docs/examples/panel/header-actions.tsx",
+          "source": "import { IconButton, Panel, Separator } from '@xunserver/xui'\n\nconst actions = [\n  { label: 'Refresh', glyph: '↻' },\n  { label: 'Filter', glyph: '≡' },\n  { label: 'Columns', glyph: '▤' },\n  { label: 'Copy', glyph: '⧉' },\n  { label: 'Export', glyph: '↥' },\n]\n\nexport default function PanelHeaderActions() {\n  return (\n    <div data-testid=\"example-panel-header-actions\" style={{ width: 480, maxWidth: '100%' }}>\n      <Panel.Root>\n        <Panel.Header>\n          <span>Orders</span>\n          <span style={{ marginInlineStart: 'auto', display: 'inline-flex', alignItems: 'center', gap: 2 }}>\n            {actions.slice(0, 3).map((action) => (\n              <IconButton key={action.label} label={action.label} size=\"sm\" variant=\"ghost\">\n                <span aria-hidden=\"true\">{action.glyph}</span>\n              </IconButton>\n            ))}\n            <Separator orientation=\"vertical\" decorative />\n            {actions.slice(3).map((action) => (\n              <IconButton key={action.label} label={action.label} size=\"sm\" variant=\"ghost\">\n                <span aria-hidden=\"true\">{action.glyph}</span>\n              </IconButton>\n            ))}\n          </span>\n        </Panel.Header>\n        <Panel.Body>Five header actions stay reachable at narrow widths.</Panel.Body>\n      </Panel.Root>\n    </div>\n  )\n}\n"
         }
       ],
       "related": [

@@ -89,10 +89,10 @@ const images = []
 const browser = await chromium.launch()
 const browserVersion = `Playwright Chromium ${browser.version()}`
 
-async function open(theme, density, width = 1440, height = 900, lang = 'zh') {
+async function open(theme, density, width = 1440, height = 900, lang = 'zh', options = {}) {
   const context = await browser.newContext({
     viewport: { width, height },
-    deviceScaleFactor: 1,
+    deviceScaleFactor: options.deviceScaleFactor ?? 1,
     reducedMotion: 'reduce',
   })
   await context.addInitScript(
@@ -355,11 +355,246 @@ async function captureAfterSections() {
   }
 }
 
+async function captureAfterScenes() {
+  for (const theme of themes) {
+    {
+      const { context, page } = await open(theme, 'default', 1440, 900, 'zh')
+      await page.goto(base + '/design-system/#workbench')
+      await settle(page)
+      const sceneA = page.getByTestId('p3-workbench')
+      await sceneA.scrollIntoViewIfNeeded()
+      await shot(
+        page,
+        meta(
+          `p3-scene-a__zh__${theme}__default__1440x900__default`,
+          'p3-scene-a',
+          '/design-system/',
+          theme,
+          'default',
+          '1440x900',
+          'default',
+          'zh',
+          { criterion: 'TB-07', probes: ['three columns', '10 rows', '53 records'] },
+        ),
+        false,
+        sceneA,
+      )
+
+      await page.getByRole('tab', { name: '运行中' }).click()
+      await shot(
+        page,
+        meta(
+          `p3-scene-a-tabs__zh__${theme}__default__1440x900__filtered`,
+          'p3-scene-a-tabs',
+          '/design-system/',
+          theme,
+          'default',
+          '1440x900',
+          'filtered',
+          'zh',
+          { criterion: 'TB-07', probes: ['Running tab filters the table'] },
+        ),
+        false,
+        sceneA,
+      )
+
+      await page.getByRole('tab', { name: '全部' }).click()
+      await page
+        .getByTestId('p3w-pagination')
+        .getByRole('button', { name: '2', exact: true })
+        .click()
+      await shot(
+        page,
+        meta(
+          `p3-scene-a-pagination__zh__${theme}__default__1440x900__page-2`,
+          'p3-scene-a-pagination',
+          '/design-system/',
+          theme,
+          'default',
+          '1440x900',
+          'page-2',
+          'zh',
+          { criterion: 'TB-07', probes: ['pagination moves to the second page'] },
+        ),
+        false,
+        sceneA,
+      )
+
+      await page
+        .getByTestId('p3w-pagination')
+        .getByRole('button', { name: '1', exact: true })
+        .click()
+      await page.getByTestId('p3w-view-STR-003').click()
+      await shot(
+        page,
+        meta(
+          `p3-scene-a-detail__zh__${theme}__default__1440x900__selected`,
+          'p3-scene-a-detail',
+          '/design-system/',
+          theme,
+          'default',
+          '1440x900',
+          'selected',
+          'zh',
+          { criterion: 'PL-04', probes: ['details follow the selected row'] },
+        ),
+        false,
+        sceneA,
+      )
+
+      const handle = await page.getByTestId('p3w-handle-nav').boundingBox()
+      if (handle !== null) {
+        await page.mouse.move(handle.x + handle.width / 2, handle.y + handle.height / 2)
+        await page.mouse.down()
+        await page.mouse.move(handle.x + handle.width / 2 + 60, handle.y + handle.height / 2, {
+          steps: 8,
+        })
+        await page.mouse.up()
+      }
+      await shot(
+        page,
+        meta(
+          `p3-scene-a-resize__zh__${theme}__default__1440x900__resized`,
+          'p3-scene-a-resize',
+          '/design-system/',
+          theme,
+          'default',
+          '1440x900',
+          'resized',
+          'zh',
+          { criterion: 'RS-06', probes: ['real handle drag keeps the three panes usable'] },
+        ),
+        false,
+        sceneA,
+      )
+      await context.close()
+    }
+
+    {
+      const { context, page } = await open(theme, 'default', 1440, 900, 'zh')
+      await page.goto(base + '/design-system/#navigation')
+      await settle(page)
+      const sceneB = page.getByTestId('p3-scene-b')
+      await sceneB.scrollIntoViewIfNeeded()
+      await sceneB.locator('.x-collapsible-trigger').first().click()
+      await shot(
+        page,
+        meta(
+          `p3-scene-b__zh__${theme}__default__1440x900__expanded`,
+          'p3-scene-b',
+          '/design-system/',
+          theme,
+          'default',
+          '1440x900',
+          'expanded',
+          'zh',
+          { criterion: 'CO-05', probes: ['advanced options keep their values'] },
+        ),
+        false,
+        sceneB,
+      )
+      await context.close()
+    }
+
+    {
+      const { context, page } = await open(theme, 'default', 1440, 900, 'zh')
+      await page.goto(base + '/design-system/#data')
+      await settle(page)
+      const data = page.getByTestId('p3-data-showcase')
+      await data.scrollIntoViewIfNeeded()
+      for (const state of ['ready', 'loading', 'empty', 'error']) {
+        await page.getByTestId(`p3-state-${state}`).click()
+        await page.waitForTimeout(80)
+        await shot(
+          page,
+          meta(
+            `p3-scene-c-${state}__zh__${theme}__default__1440x900__${state}`,
+            'p3-scene-c',
+            '/design-system/',
+            theme,
+            'default',
+            '1440x900',
+            state,
+            'zh',
+            {
+              criterion: 'TA-07',
+              probes: [`scene C ${state} state`],
+            },
+          ),
+          false,
+          data,
+        )
+      }
+      await context.close()
+    }
+  }
+
+  for (const viewport of [
+    { width: 390, height: 844, label: '390x844' },
+    { width: 320, height: 844, label: '320x844' },
+  ]) {
+    for (const theme of themes) {
+      const { context, page } = await open(theme, 'default', viewport.width, viewport.height)
+      await page.goto(base + '/design-system/#workbench')
+      await settle(page)
+      const sceneA = page.getByTestId('p3-workbench')
+      await sceneA.scrollIntoViewIfNeeded()
+      await shot(
+        page,
+        meta(
+          `p3-scene-a-narrow__zh__${theme}__default__${viewport.label}__default`,
+          'p3-scene-a-narrow',
+          '/design-system/',
+          theme,
+          'default',
+          viewport.label,
+          'default',
+          'zh',
+          { criterion: 'RS-07', probes: ['scene A scrolls locally without page overflow'] },
+        ),
+        false,
+        sceneA,
+      )
+      await context.close()
+    }
+  }
+
+  for (const theme of themes) {
+    const { context, page } = await open(theme, 'default', 720, 450, 'zh', {
+      deviceScaleFactor: 2,
+    })
+    await page.goto(base + '/design-system/#workbench')
+    await settle(page)
+    const sceneA = page.getByTestId('p3-workbench')
+    await sceneA.scrollIntoViewIfNeeded()
+    await shot(
+      page,
+      meta(
+        `p3-scene-a-zoom__zh__${theme}__default__720x450-dpr2__default`,
+        'p3-scene-a-zoom',
+        '/design-system/',
+        theme,
+        'default',
+        '720x450@2x',
+        'default',
+        'zh',
+        { criterion: 'RS-07', probes: ['200% zoom equivalent keeps scene A scrollable'] },
+      ),
+      false,
+      sceneA,
+    )
+    await context.close()
+  }
+}
+
 await captureComponentDensityMatrix()
 await captureComponentNarrow()
 await captureDesignSystemPages()
 await captureWorkbenchSection()
-if (mode === 'after') await captureAfterSections()
+if (mode === 'after') {
+  await captureAfterSections()
+  await captureAfterScenes()
+}
 
 const manifest = {
   issue: 80,

@@ -536,7 +536,7 @@ test.describe('P3 Collapsible', () => {
     const indicator = await trigger.locator('.x-collapsible-indicator').evaluate((element) => ({
       hidden: element.getAttribute('aria-hidden'),
       transform: getComputedStyle(element).transform,
-      width: element.getBoundingClientRect().width,
+      width: element.offsetWidth,
     }))
     expect(indicator.hidden).toBe('true')
     expect(indicator.width).toBe(16)

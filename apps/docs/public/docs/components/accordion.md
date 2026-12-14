@@ -33,10 +33,19 @@ parts:
 examples:
   - id: basic
     title: 基础用法
-    description: 单开手风琴：一次只展开一个面板，适合设置项或分组说明。
+    description: 单开手风琴：三个同级设置区，使用薄分隔线而非独立卡片。
   - id: multiple
     title: 多项展开
     description: 多开模式：允许同时展开多个面板，便于对照阅读。
+  - id: states
+    title: 状态对照
+    description: 打开、关闭、禁用与 allowCollapse 收起行为。
+  - id: settings
+    title: 设置内容
+    description: 面板内组合 Field、Input、Textarea 与 Switch，标题与指示器保持稳定。
+  - id: dense
+    title: 窄容器与长内容
+    description: 10 个分组、长标题和长正文在 320px 的 Panel 内独立滚动。
 propDefaults: {}
 a11y:
   keyboard:
@@ -54,7 +63,9 @@ theming:
     - .x-accordion-indicator
     - .x-accordion-item
     - .x-accordion-trigger
-  dataAttributes: []
+  dataAttributes:
+    - data-state
+    - data-disabled
   cssVariables:
     - --accordion-bg
     - --accordion-trigger-hover-bg
@@ -88,6 +99,8 @@ propsZh:
 ## 概述
 Accordion 把一组同级内容收进可展开的面板。单开模式一次只展开一个面板，多开模式允许同时展开多个；`selectionMode` 决定模式，单开模式下 `allowCollapse` 决定是否允许全部收起。
 
+分组本身是一组共享表面的行：标题行使用 `--x-nav-row-height`、13px medium 文字，行之间用 1px 装饰分隔线，不再把整组画成带边框和圆角的卡片。指示器随展开旋转，但 `aria-expanded` 才是语义来源。
+
 ## 用法
 需要把设置项、说明或分组内容收纳起来时，用标题承载摘要，让用户按需展开。
 
@@ -101,6 +114,8 @@ import { Accordion } from '@xunserver/xui'
   </Accordion.Item>
 </Accordion.Root>
 ```
+
+内容较重时可以把 Accordion 放进 Panel.Body，由 Panel 提供唯一的滚动区域。
 
 服务端安全（Server-safe）： 可以从 `@xunserver/xui` 导入命名空间，或从 `@xunserver/xui/accordion` 导入具名部件。只有自身持有浏览器状态的组件才需要 client boundary。
 
@@ -229,7 +244,8 @@ import { Accordion } from '@xunserver/xui'
 
 **数据属性**
 
-_None._
+- `data-disabled`
+- `data-state`
 
 **CSS 变量**
 
@@ -239,7 +255,7 @@ _None._
 ## 示例
 ### 基础用法
 
-单开手风琴：一次只展开一个面板，适合设置项或分组说明。
+单开手风琴：三个同级设置区，使用薄分隔线而非独立卡片。
 
 已发布源码：[`docs/examples/accordion/basic.tsx`](../examples/accordion/basic.tsx)。
 
@@ -248,22 +264,34 @@ import { Accordion } from '@xunserver/xui'
 
 export default function AccordionBasic() {
   return (
-    <div data-testid="example-accordion-basic">
-      <Accordion.Root selectionMode="single" defaultValue="shipping">
-        <Accordion.Item value="shipping">
+    <div data-testid="example-accordion-basic" style={{ width: '100%', maxWidth: 520 }}>
+      <Accordion.Root selectionMode="single" defaultValue="general">
+        <Accordion.Item value="general">
           <Accordion.Header>
             <Accordion.Trigger>
-              Shipping
-              <Accordion.Indicator>+</Accordion.Indicator>
+              <span>General</span>
+              <Accordion.Indicator />
             </Accordion.Trigger>
           </Accordion.Header>
-          <Accordion.Content>Ships today.</Accordion.Content>
+          <Accordion.Content>Strategy name, owner, and description.</Accordion.Content>
         </Accordion.Item>
-        <Accordion.Item value="returns">
+        <Accordion.Item value="execution">
           <Accordion.Header>
-            <Accordion.Trigger>Returns</Accordion.Trigger>
+            <Accordion.Trigger>
+              <span>Execution</span>
+              <Accordion.Indicator />
+            </Accordion.Trigger>
           </Accordion.Header>
-          <Accordion.Content>Thirty-day returns.</Accordion.Content>
+          <Accordion.Content>Order type, venue, and size.</Accordion.Content>
+        </Accordion.Item>
+        <Accordion.Item value="risk">
+          <Accordion.Header>
+            <Accordion.Trigger>
+              <span>Risk limits</span>
+              <Accordion.Indicator />
+            </Accordion.Trigger>
+          </Accordion.Header>
+          <Accordion.Content>Daily loss and exposure limits.</Accordion.Content>
         </Accordion.Item>
       </Accordion.Root>
     </div>
@@ -282,7 +310,7 @@ import { Accordion } from '@xunserver/xui'
 
 export default function AccordionMultiple() {
   return (
-    <div data-testid="example-accordion-multiple">
+    <div data-testid="example-accordion-multiple" style={{ width: '100%', maxWidth: 520 }}>
       <Accordion.Root selectionMode="multiple" defaultValue={['shipping', 'returns']}>
         <Accordion.Item value="shipping">
           <Accordion.Header>
@@ -306,6 +334,170 @@ export default function AccordionMultiple() {
           <Accordion.Content>No account fees.</Accordion.Content>
         </Accordion.Item>
       </Accordion.Root>
+    </div>
+  )
+}
+```
+
+### 状态对照
+
+打开、关闭、禁用与 allowCollapse 收起行为。
+
+已发布源码：[`docs/examples/accordion/states.tsx`](../examples/accordion/states.tsx)。
+
+```tsx
+import { Accordion } from '@xunserver/xui'
+
+export default function AccordionStates() {
+  return (
+    <div data-testid="example-accordion-states" style={{ width: '100%', maxWidth: 520 }}>
+      <Accordion.Root selectionMode="single" defaultValue="open" allowCollapse>
+        <Accordion.Item value="open">
+          <Accordion.Header>
+            <Accordion.Trigger>
+              <span>Open section</span>
+              <Accordion.Indicator />
+            </Accordion.Trigger>
+          </Accordion.Header>
+          <Accordion.Content>
+            This section starts open. The indicator rotates but the title stays on the same axis.
+          </Accordion.Content>
+        </Accordion.Item>
+        <Accordion.Item value="closed">
+          <Accordion.Header>
+            <Accordion.Trigger>
+              <span>Closed section</span>
+              <Accordion.Indicator />
+            </Accordion.Trigger>
+          </Accordion.Header>
+          <Accordion.Content>Closed content.</Accordion.Content>
+        </Accordion.Item>
+        <Accordion.Item value="disabled" disabled>
+          <Accordion.Header>
+            <Accordion.Trigger>
+              <span>Disabled section</span>
+              <Accordion.Indicator />
+            </Accordion.Trigger>
+          </Accordion.Header>
+          <Accordion.Content>Disabled content.</Accordion.Content>
+        </Accordion.Item>
+      </Accordion.Root>
+    </div>
+  )
+}
+```
+
+### 设置内容
+
+面板内组合 Field、Input、Textarea 与 Switch，标题与指示器保持稳定。
+
+已发布源码：[`docs/examples/accordion/settings.tsx`](../examples/accordion/settings.tsx)。
+
+```tsx
+import { Accordion, Field, Input, Switch, Textarea } from '@xunserver/xui'
+
+export default function AccordionSettings() {
+  return (
+    <div data-testid="example-accordion-settings" style={{ width: '100%', maxWidth: 520 }}>
+      <Accordion.Root selectionMode="single" defaultValue="general" allowCollapse>
+        <Accordion.Item value="general">
+          <Accordion.Header>
+            <Accordion.Trigger>
+              <span>General settings</span>
+              <Accordion.Indicator />
+            </Accordion.Trigger>
+          </Accordion.Header>
+          <Accordion.Content>
+            <div style={{ display: 'grid', gap: 12 }}>
+              <Field.Root>
+                <Field.Label>Display name</Field.Label>
+                <Input defaultValue="Mean reversion" />
+                <Field.Description>Shown in the strategy list.</Field.Description>
+              </Field.Root>
+              <Field.Root>
+                <Field.Label>Description</Field.Label>
+                <Textarea rows={3} defaultValue="Daily reversion strategy." />
+              </Field.Root>
+            </div>
+          </Accordion.Content>
+        </Accordion.Item>
+        <Accordion.Item value="execution">
+          <Accordion.Header>
+            <Accordion.Trigger>
+              <span>Execution parameters</span>
+              <Accordion.Indicator />
+            </Accordion.Trigger>
+          </Accordion.Header>
+          <Accordion.Content>
+            <div style={{ display: 'grid', gap: 12 }}>
+              <Field.Root>
+                <Field.Label>Quantity</Field.Label>
+                <Input defaultValue="120" inputMode="decimal" />
+              </Field.Root>
+              <label style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                <Switch defaultChecked />
+                <span>Auto refresh</span>
+              </label>
+            </div>
+          </Accordion.Content>
+        </Accordion.Item>
+        <Accordion.Item value="risk">
+          <Accordion.Header>
+            <Accordion.Trigger>
+              <span>Risk limits</span>
+              <Accordion.Indicator />
+            </Accordion.Trigger>
+          </Accordion.Header>
+          <Accordion.Content>
+            <Field.Root>
+              <Field.Label>Daily loss limit</Field.Label>
+              <Input defaultValue="2,500.00" inputMode="decimal" />
+              <Field.Description>Orders pause when the limit is reached.</Field.Description>
+            </Field.Root>
+          </Accordion.Content>
+        </Accordion.Item>
+      </Accordion.Root>
+    </div>
+  )
+}
+```
+
+### 窄容器与长内容
+
+10 个分组、长标题和长正文在 320px 的 Panel 内独立滚动。
+
+已发布源码：[`docs/examples/accordion/dense.tsx`](../examples/accordion/dense.tsx)。
+
+```tsx
+import { Accordion, Panel } from '@xunserver/xui'
+
+const groups = Array.from({ length: 10 }, (_, index) => ({
+  value: `group-${index + 1}`,
+  title: `Group ${index + 1}: advanced execution parameters and risk controls`,
+  body: `Long section content for group ${index + 1}. `.repeat(12),
+}))
+
+export default function AccordionDense() {
+  return (
+    <div data-testid="example-accordion-dense" style={{ maxWidth: 320, height: 260 }}>
+      <Panel.Root style={{ height: '100%' }}>
+        <Panel.Header>Dense sections</Panel.Header>
+        <Panel.Body>
+          <Accordion.Root selectionMode="single" defaultValue="group-1" allowCollapse>
+            {groups.map((group) => (
+              <Accordion.Item key={group.value} value={group.value}>
+                <Accordion.Header>
+                  <Accordion.Trigger>
+                    <span>{group.title}</span>
+                    <Accordion.Indicator />
+                  </Accordion.Trigger>
+                </Accordion.Header>
+                <Accordion.Content>{group.body}</Accordion.Content>
+              </Accordion.Item>
+            ))}
+          </Accordion.Root>
+        </Panel.Body>
+      </Panel.Root>
     </div>
   )
 }

@@ -685,7 +685,7 @@ function SceneB({ t, onSave, onCancel }: { t: (typeof copy)[Lang]; onSave: () =>
             </Tabs.Content>
           </div>
 
-          <aside className="p3-scene-b-aside" aria-label={t.details}>
+          <aside className="p3-scene-b-aside" aria-label={t.sceneB}>
             <Panel.Root data-testid="p3-scene-b-details">
               <Panel.Header>
                 <span>{t.details}</span>

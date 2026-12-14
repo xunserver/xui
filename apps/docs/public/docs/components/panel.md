@@ -21,7 +21,16 @@ parts:
 examples:
   - id: basic
     title: 基础用法
-    description: 带页眉和可滚动主体的高密度面板。
+    description: 480×360 面板，Header 含标题、Badge 与右侧操作，Body 为列表。
+  - id: scrolling
+    title: Body 独立滚动
+    description: 50 行内容在 Body 内滚动，Header 保持可见。
+  - id: no-header
+    title: 仅正文
+    description: 没有 Header 时不产生多余高度或双层内边距。
+  - id: header-actions
+    title: Header 操作
+    description: 5 个 Header 操作在窄容器内保持可达，并与标题共享基线。
 propDefaults: {}
 a11y:
   keyboard:
@@ -60,6 +69,8 @@ keywords:
 
 ## 概述
 Panel 是桌面布局中的高密度表面，可带页眉，主体区域独立滚动。它是常驻容器，不是模态。
+
+Panel、Header 与 Body 使用连续的 `--x-surface`，不叠加 Card 式外边框和重阴影。Header 使用 `--x-chrome-row-height`（36/40/44px）和 `--x-panel-header-padding-inline`；Body 与 Header 共享左对齐轴，并在 CSS 中拥有 `overflow: auto; min-height: 0` 的滚动区域，不写内联 overflow。
 
 ## 用法
 需要把复杂内容分块并让主体滚动时使用；需要滑入面板时用 Drawer。
@@ -160,19 +171,129 @@ _None._
 ## 示例
 ### 基础用法
 
-带页眉和可滚动主体的高密度面板。
+480×360 面板，Header 含标题、Badge 与右侧操作，Body 为列表。
 
 已发布源码：[`docs/examples/panel/basic.tsx`](../examples/panel/basic.tsx)。
 
 ```tsx
-import { Panel } from '@xunserver/xui'
+import { Badge, Button, IconButton, Panel } from '@xunserver/xui'
 
 export default function PanelBasic() {
   return (
-    <div data-testid="example-panel-basic" style={{ height: 180 }}>
+    <div data-testid="example-panel-basic" style={{ width: 480, maxWidth: '100%', height: 360 }}>
+      <Panel.Root style={{ height: '100%' }}>
+        <Panel.Header>
+          <span>Strategies</span>
+          <Badge tone="neutral">12</Badge>
+          <span style={{ marginInlineStart: 'auto', display: 'inline-flex', gap: 4 }}>
+            <IconButton label="Refresh" size="sm" variant="ghost">
+              <span aria-hidden="true">↻</span>
+            </IconButton>
+            <Button size="sm" variant="outline">
+              New
+            </Button>
+          </span>
+        </Panel.Header>
+        <Panel.Body>
+          <ul style={{ display: 'grid', gap: 8, margin: 0, padding: 0, listStyle: 'none' }}>
+            {['Mean reversion', 'Momentum', 'Spread monitor', 'Pairs'].map((name) => (
+              <li key={name}>{name}</li>
+            ))}
+          </ul>
+        </Panel.Body>
+      </Panel.Root>
+    </div>
+  )
+}
+```
+
+### Body 独立滚动
+
+50 行内容在 Body 内滚动，Header 保持可见。
+
+已发布源码：[`docs/examples/panel/scrolling.tsx`](../examples/panel/scrolling.tsx)。
+
+```tsx
+import { Panel } from '@xunserver/xui'
+
+const rows = Array.from({ length: 50 }, (_, index) => `Row ${index + 1}`)
+
+export default function PanelScrolling() {
+  return (
+    <div data-testid="example-panel-scrolling" style={{ width: 480, maxWidth: '100%', height: 260 }}>
+      <Panel.Root style={{ height: '100%' }}>
+        <Panel.Header>Scrolling body</Panel.Header>
+        <Panel.Body>
+          <ol style={{ margin: 0, paddingInlineStart: 20 }}>
+            {rows.map((row) => (
+              <li key={row}>{row}</li>
+            ))}
+          </ol>
+        </Panel.Body>
+      </Panel.Root>
+    </div>
+  )
+}
+```
+
+### 仅正文
+
+没有 Header 时不产生多余高度或双层内边距。
+
+已发布源码：[`docs/examples/panel/no-header.tsx`](../examples/panel/no-header.tsx)。
+
+```tsx
+import { Panel } from '@xunserver/xui'
+
+export default function PanelNoHeader() {
+  return (
+    <div data-testid="example-panel-no-header" style={{ width: 320 }}>
       <Panel.Root>
-        <Panel.Header>Positions</Panel.Header>
-        <Panel.Body>AAPL 10 · NVDA 4</Panel.Body>
+        <Panel.Body>A body-only panel has no phantom header or double padding.</Panel.Body>
+      </Panel.Root>
+    </div>
+  )
+}
+```
+
+### Header 操作
+
+5 个 Header 操作在窄容器内保持可达，并与标题共享基线。
+
+已发布源码：[`docs/examples/panel/header-actions.tsx`](../examples/panel/header-actions.tsx)。
+
+```tsx
+import { IconButton, Panel, Separator } from '@xunserver/xui'
+
+const actions = [
+  { label: 'Refresh', glyph: '↻' },
+  { label: 'Filter', glyph: '≡' },
+  { label: 'Columns', glyph: '▤' },
+  { label: 'Copy', glyph: '⧉' },
+  { label: 'Export', glyph: '↥' },
+]
+
+export default function PanelHeaderActions() {
+  return (
+    <div data-testid="example-panel-header-actions" style={{ width: 480, maxWidth: '100%' }}>
+      <Panel.Root>
+        <Panel.Header>
+          <span>Orders</span>
+          <span style={{ marginInlineStart: 'auto', display: 'inline-flex', alignItems: 'center', gap: 2 }}>
+            {actions.slice(0, 3).map((action) => (
+              <IconButton key={action.label} label={action.label} size="sm" variant="ghost">
+                <span aria-hidden="true">{action.glyph}</span>
+              </IconButton>
+            ))}
+            <Separator orientation="vertical" decorative />
+            {actions.slice(3).map((action) => (
+              <IconButton key={action.label} label={action.label} size="sm" variant="ghost">
+                <span aria-hidden="true">{action.glyph}</span>
+              </IconButton>
+            ))}
+          </span>
+        </Panel.Header>
+        <Panel.Body>Five header actions stay reachable at narrow widths.</Panel.Body>
       </Panel.Root>
     </div>
   )

@@ -24,7 +24,13 @@ parts:
 examples:
   - id: basic
     title: 基础用法
-    description: 用一个触发器展开或收起一段内容。
+    description: 默认收起的「高级选项」，展开后显示 3 个 Field。
+  - id: keep-mounted
+    title: 保留挂载
+    description: keepMounted 让输入值在关闭后仍然保留。
+  - id: independent
+    title: 面板内多个独立区域
+    description: 同一个 Panel 中的三个 Collapsible 各自展开，互不互斥。
 propDefaults: {}
 a11y:
   keyboard:
@@ -38,7 +44,9 @@ theming:
     - .x-collapsible-content
     - .x-collapsible-indicator
     - .x-collapsible-trigger
-  dataAttributes: []
+  dataAttributes:
+    - data-state
+    - data-disabled
   cssVariables:
     - --collapsible-trigger-hover-bg
 related:
@@ -69,6 +77,8 @@ propsZh:
 
 ## 概述
 Collapsible 管理一个触发器与一块内容之间的单项展开/收起关系。关闭时可以用 `keepMounted` 保留内容及其内部状态。
+
+触发器是整行点击目标，使用与 Accordion 相同的 `--x-nav-row-height`、13px medium 文字和右侧指示器。单独使用时不会强制添加分组边框或卡片；内容区域的显隐由 `aria-expanded` 与 `hidden` 属性决定。
 
 ## 用法
 内容默认收起、但用户需要时能原地展开时使用；多个面板成组时用 Accordion。
@@ -156,7 +166,8 @@ import { Collapsible } from '@xunserver/xui'
 
 **数据属性**
 
-_None._
+- `data-disabled`
+- `data-state`
 
 **CSS 变量**
 
@@ -165,23 +176,107 @@ _None._
 ## 示例
 ### 基础用法
 
-用一个触发器展开或收起一段内容。
+默认收起的「高级选项」，展开后显示 3 个 Field。
 
 已发布源码：[`docs/examples/collapsible/basic.tsx`](../examples/collapsible/basic.tsx)。
 
 ```tsx
-import { Collapsible } from '@xunserver/xui'
+import { Collapsible, Field, Input } from '@xunserver/xui'
 
 export default function CollapsibleBasic() {
   return (
-    <div data-testid="example-collapsible-basic">
-      <Collapsible.Root defaultOpen>
+    <div data-testid="example-collapsible-basic" style={{ width: '100%', maxWidth: 520 }}>
+      <Collapsible.Root>
         <Collapsible.Trigger>
-          Details
-          <Collapsible.Indicator>+</Collapsible.Indicator>
+          <span>Advanced options</span>
+          <Collapsible.Indicator />
         </Collapsible.Trigger>
-        <Collapsible.Content>Position details and fees.</Collapsible.Content>
+        <Collapsible.Content>
+          <div style={{ display: 'grid', gap: 12 }}>
+            <Field.Root>
+              <Field.Label>Timeout</Field.Label>
+              <Input defaultValue="30" inputMode="numeric" />
+            </Field.Root>
+            <Field.Root>
+              <Field.Label>Retry limit</Field.Label>
+              <Input defaultValue="3" inputMode="numeric" />
+            </Field.Root>
+            <Field.Root>
+              <Field.Label>Notes</Field.Label>
+              <Input placeholder="Optional execution notes" />
+            </Field.Root>
+          </div>
+        </Collapsible.Content>
       </Collapsible.Root>
+    </div>
+  )
+}
+```
+
+### 保留挂载
+
+keepMounted 让输入值在关闭后仍然保留。
+
+已发布源码：[`docs/examples/collapsible/keep-mounted.tsx`](../examples/collapsible/keep-mounted.tsx)。
+
+```tsx
+import { Collapsible, Field, Input } from '@xunserver/xui'
+
+export default function CollapsibleKeepMounted() {
+  return (
+    <div data-testid="example-collapsible-keep-mounted" style={{ width: '100%', maxWidth: 520 }}>
+      <Collapsible.Root>
+        <Collapsible.Trigger>
+          <span>Advanced options</span>
+          <Collapsible.Indicator />
+        </Collapsible.Trigger>
+        <Collapsible.Content keepMounted>
+          <Field.Root>
+            <Field.Label>Reference</Field.Label>
+            <Input data-testid="example-collapsible-input" defaultValue="example" />
+            <Field.Description>
+              The value stays mounted while the region is closed.
+            </Field.Description>
+          </Field.Root>
+        </Collapsible.Content>
+      </Collapsible.Root>
+    </div>
+  )
+}
+```
+
+### 面板内多个独立区域
+
+同一个 Panel 中的三个 Collapsible 各自展开，互不互斥。
+
+已发布源码：[`docs/examples/collapsible/independent.tsx`](../examples/collapsible/independent.tsx)。
+
+```tsx
+import { Collapsible, Panel } from '@xunserver/xui'
+
+const regions = ['Venue routing', 'Rate limits', 'Audit trail']
+
+export default function CollapsibleIndependent() {
+  return (
+    <div data-testid="example-collapsible-independent" style={{ maxWidth: 360 }}>
+      <Panel.Root>
+        <Panel.Header>Advanced details</Panel.Header>
+        <Panel.Body>
+          <div style={{ display: 'grid', gap: 8 }}>
+            {regions.map((region) => (
+              <Collapsible.Root key={region}>
+                <Collapsible.Trigger>
+                  <span>{region}</span>
+                  <Collapsible.Indicator />
+                </Collapsible.Trigger>
+                <Collapsible.Content>
+                  {region} settings are independent of the other regions.
+                </Collapsible.Content>
+              </Collapsible.Root>
+            ))}
+          </div>
+        </Panel.Body>
+      </Panel.Root>
     </div>
   )
 }
