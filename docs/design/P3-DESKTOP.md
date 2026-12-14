@@ -3,7 +3,7 @@
 **Issue:** [#80](https://github.com/xunserver/xui/issues/80) · **Umbrella:** [#53](https://github.com/xunserver/xui/issues/53)
 **Design basis:** [#77](https://github.com/xunserver/xui/issues/77), [#78](https://github.com/xunserver/xui/issues/78), [#79](https://github.com/xunserver/xui/issues/79), [`DESIGN.md`](./DESIGN.md), [`TOKENS.md`](./TOKENS.md), [`COMPONENTS.md`](./COMPONENTS.md), [`MOTION.md`](./MOTION.md), and [ADR DS-007](../adr/DS-007-desktop-layout-refresh.md).
 **Baseline:** `ce807e4d67a9ace69dc80c94ce00943b10340ad7` (`xunserver/xui-2-p3-desktop`, after the P2 overlay merge).
-**Status:** T0 baseline landed. Component work T1–T22 is assigned below and is not part of this commit.
+**Status:** T0 baseline landed; T16 LocaleProvider/VisuallyHidden compatibility verified; the T20 before-evidence matrix is captured from an isolated `ce807e4` snapshot. Component work T1–T15 and showcase integration T17–T19 continue on the D1/D2 branches.
 
 P3 does not add a palette, radius, density, or motion system. It applies the P0/P1/P2 surface and density contract to 15 published navigation, layout, and data-display components, and proves the result with the public package CSS, bilingual examples, browser assertions, and same-scene evidence. LocaleProvider and VisuallyHidden are compatibility-only.
 
@@ -131,6 +131,7 @@ These are intentional resolutions of differences between #80, the existing publi
 ## 7. Test entry points
 
 - Shared recipe lock: `tests/architecture/p3-shared-recipe.test.ts`.
+- LocaleProvider / VisuallyHidden compatibility: `tests/components/p3-locale-visually-hidden.test.tsx` (T16).
 - Browser specs and owners:
   - `tests/browser/docs-p3-navigation.spec.ts` — D1 (TB/AC/CO/BC/PN/PL).
   - `tests/browser/docs-p3-layout.spec.ts` — D2 (TL/RS).
@@ -144,6 +145,8 @@ These are intentional resolutions of differences between #80, the existing publi
 ## 8. Evidence plan (T20)
 
 - Directory: `docs/release/xui-2.0-p3/` with `capture.mjs`, `before-ce807e4/`, `after-<sha>/`, `README.md`, `manifest.json`, `SHA256SUMS`, `pair-diff.json`, `counts.json`, `contrast-report.json`, and `acceptance.md`.
+- Baseline captured: 166 images from the isolated `ce807e4` snapshot (15 components × 2 themes × 3 densities, 15 components × 2 themes × 320/390, bilingual design-system pages, and the existing `#workbench`). `manifest.json` records the source SHA/version, scene, criterion, route, theme, density, viewport, state, language, pixels, bytes, overflow, and SHA-256; `README.md` documents the comparable range because scenes A–D and the P3 showcase sections do not exist at that SHA.
+- T16 evidence: [`T16-COMPATIBILITY.md`](../release/xui-2.0-p3/T16-COMPATIBILITY.md) records the UT-01..03 results and the focused test command.
 - Capture settings match P1/P2: Playwright Chromium, DPR 1 (200% recorded separately), `reducedMotion: 'reduce'`, animations disabled, bundled Noto Sans SC, same route/theme/density/language/state.
 - Before is the frozen baseline `ce807e4`; after is the integrated P3 SHA. Pair by manifest key, not filename order.
 - `acceptance.md` lists all 88 criteria with pass/fail/N-A, observed result, and a screenshot or re-check entry.
