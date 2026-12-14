@@ -82,7 +82,7 @@ whenToUse:
 notes:
   - 单开模式默认允许再次点击已展开项收起全部面板；不希望收起时设置 allowCollapse。
   - 手风琴适合内容分组，不适合页面级导航；导航请用 Tabs 或侧边导航。
-  - 面板内容较重时考虑 keepMounted，避免每次展开都重新挂载。
+  - Accordion 没有 keepMounted API；关闭会卸载内容。需要保留输入状态时，由应用提升并控制字段状态。
   - 与 Collapsible 的区别：Collapsible 是单个折叠区域，Accordion 管理一组互斥或独立的面板。
 keywords:
   - 手风琴

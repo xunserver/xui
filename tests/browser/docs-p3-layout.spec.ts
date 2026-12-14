@@ -92,6 +92,15 @@ test.describe('P3 layout: Toolbar', () => {
     await expect
       .poll(async () => (await styleOf(normal, ['box-shadow']))['box-shadow'])
       .toBe('none')
+
+    const persistent = page.getByTestId('p3-toolbar-pressed')
+    await expect(persistent).toHaveAttribute('aria-pressed', 'false')
+    await persistent.click()
+    await expect(persistent).toHaveAttribute('aria-pressed', 'true')
+    expect((await styleOf(persistent, ['box-shadow']))['box-shadow']).not.toBe('none')
+    await persistent.click()
+    await expect(persistent).toHaveAttribute('aria-pressed', 'false')
+    expect((await styleOf(persistent, ['box-shadow']))['box-shadow']).toBe('none')
   })
 
   test('TL-01b Toolbar.Item keeps the sm default while P3 samples choose md', async ({ page }) => {

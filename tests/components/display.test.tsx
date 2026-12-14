@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { act, createElement, type ReactElement } from 'react'
 import { createRoot } from 'react-dom/client'
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { Avatar } from '../../packages/xui/src/avatar/index.ts'
 import { Badge } from '../../packages/xui/src/badge/index.ts'
 import {
@@ -131,22 +131,39 @@ describe('Avatar', () => {
     const container = document.createElement('div')
     document.body.append(container)
     const root = createRoot(container)
+    const onError = vi.fn()
     act(() =>
       root.render(
-        createElement(Avatar, { src: 'https://example.com/broken.png', alt: 'Ada', name: 'Ada' }),
+        createElement(Avatar, {
+          src: 'https://example.com/broken.png',
+          alt: 'Ada',
+          name: 'Ada',
+          onError,
+        }),
       ),
     )
+    const initial = container.querySelector('.x-avatar')!
+    const initialSize = [initial.getAttribute('data-size'), initial.getAttribute('data-shape')]
     act(() => {
       container.querySelector('img')!.dispatchEvent(new Event('error', { bubbles: true }))
     })
+    expect(onError).toHaveBeenCalledTimes(1)
     act(() =>
       root.render(
-        createElement(Avatar, { src: 'https://example.com/valid.png', alt: 'Ada', name: 'Ada' }),
+        createElement(Avatar, {
+          src: 'https://example.com/valid.png',
+          alt: 'Ada',
+          name: 'Ada',
+          onError,
+        }),
       ),
     )
     // ce807e4 behaves the same: a failed source is not retried when src changes.
     expect(container.querySelector('img')).toBeNull()
     expect(container.querySelector('.x-avatar-fallback')).not.toBeNull()
+    expect(onError).toHaveBeenCalledTimes(1)
+    const after = container.querySelector('.x-avatar')!
+    expect([after.getAttribute('data-size'), after.getAttribute('data-shape')]).toEqual(initialSize)
     act(() => root.unmount())
     container.remove()
   })

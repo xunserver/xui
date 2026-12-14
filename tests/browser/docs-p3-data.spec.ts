@@ -304,7 +304,11 @@ test.describe('P3 data: Table', () => {
     await expect(page.getByTestId('p3-data-loading-label')).toBeVisible()
     await expect(page.getByTestId('p3-data-count')).toHaveText('—')
     await expect(page.getByTestId('p3-data-summary')).toContainText('正在加载')
-    await expect(page.getByTestId('p3-data-pagination').getByRole('button', { name: '2', exact: true })).toHaveCount(0)
+    await expect(page.getByTestId('p3-data-pagination-disabled')).toBeVisible()
+    await expect(page.getByTestId('p3-data-pagination-disabled')).toHaveAttribute(
+      'aria-disabled',
+      'true',
+    )
     expect(await documentTop(page.getByTestId('p3-data-toolbar'))).toBeCloseTo(toolbarTop, 1)
 
     await page.getByTestId('p3-state-error').click()
@@ -312,12 +316,14 @@ test.describe('P3 data: Table', () => {
     await expect(page.getByTestId('p3-data-error')).toContainText('数据加载失败')
     await expect(page.getByTestId('p3-data-count')).toHaveText('—')
     await expect(page.getByTestId('p3-data-summary')).toContainText('加载失败')
-    await expect(page.getByTestId('p3-data-pagination').getByRole('button', { name: '2', exact: true })).toHaveCount(0)
+    await expect(page.getByTestId('p3-data-pagination-disabled')).toBeVisible()
     await page.getByTestId('p3-data-error').getByRole('button', { name: '重试' }).click()
     await expect(showcase.locator('.x-table-body .x-table-row')).toHaveCount(10)
 
     await page.getByTestId('p3-state-empty').click()
     await expect(page.getByTestId('p3-data-empty')).toBeVisible()
+    await expect(page.getByTestId('p3-data-count')).toHaveText('0')
+    await expect(page.getByTestId('p3-data-summary')).toContainText('显示 0 / 53')
     await page.getByTestId('p3-state-ready').click()
     await expect(showcase.locator('.x-table-body .x-table-row')).toHaveCount(10)
     expect(await headerTop(page)).toBeCloseTo(headerBefore, 1)
@@ -350,6 +356,29 @@ test.describe('P3 data: Table', () => {
     const search = page.getByTestId('p3-data-search')
     await search.fill('STR-0')
     await expect(nameHeader).toHaveAttribute('aria-sort', 'descending')
+  })
+
+  test('TA-07 clear filters resets all five statuses and search', async ({ page }) => {
+    await openData(page)
+    const showcase = page.getByTestId('p3-data-showcase')
+    await page.getByTestId('p3-data-filter-trigger').click()
+    for (const status of ['running', 'draft', 'done', 'pending', 'failed']) {
+      await page.getByTestId(`p3-data-filter-${status}`).click()
+    }
+    await page.keyboard.press('Escape')
+    await expect(page.getByTestId('p3-data-count')).toHaveText('0')
+    await page.getByTestId('p3-data-empty').getByRole('button', { name: '清除筛选' }).click()
+    await expect(page.getByTestId('p3-data-count')).toHaveText('53')
+    await expect(showcase.locator('.x-table-body .x-table-row')).toHaveCount(10)
+
+    await page.getByTestId('p3-data-filter-trigger').click()
+    for (const status of ['running', 'draft', 'done', 'pending', 'failed']) {
+      await expect(page.getByTestId(`p3-data-filter-${status}`)).toHaveAttribute(
+        'aria-checked',
+        'true',
+      )
+    }
+    await page.keyboard.press('Escape')
   })
 
   test('TA-08 the sample stays a native table and not a DataGrid', async ({ page }) => {

@@ -28,6 +28,7 @@ const copy = {
     docs: '文档',
     newStrategy: '新建策略',
     statesTitle: '工具栏状态',
+    statesHint: '点击“按下”切换持久按压态；按住普通项可查看临时按压。',
     normal: '普通',
     pressed: '按下',
     disabled: '禁用',
@@ -95,6 +96,7 @@ const copy = {
     docs: 'Docs',
     newStrategy: 'New strategy',
     statesTitle: 'Toolbar states',
+    statesHint: 'Click “Pressed” to toggle a persistent pressed state; hold Default for the transient press.',
     normal: 'Default',
     pressed: 'Pressed',
     disabled: 'Disabled',
@@ -234,6 +236,7 @@ function formatLayout(layout: Readonly<Record<string, string>>): string {
 }
 
 function ToolbarSection({ t }: { t: Copy }) {
+  const [pressed, setPressed] = useState(false)
   return (
     <div className="p3-panel-block" data-testid="p3-toolbar-block">
       <div className="p3-block-heading">
@@ -274,7 +277,14 @@ function ToolbarSection({ t }: { t: Copy }) {
         <span className="p3-inline-label">{t.statesTitle}</span>
         <Toolbar.Root aria-label={t.statesTitle} data-testid="p3-toolbar-states">
           <Toolbar.Item size="md" data-testid="p3-toolbar-normal">{t.normal}</Toolbar.Item>
-          <Toolbar.Item size="md" data-testid="p3-toolbar-pressed">{t.pressed}</Toolbar.Item>
+          <Toolbar.Item
+            size="md"
+            data-testid="p3-toolbar-pressed"
+            aria-pressed={pressed}
+            onClick={() => setPressed((current) => !current)}
+          >
+            {t.pressed}
+          </Toolbar.Item>
           <Toolbar.Item size="md" disabled data-testid="p3-toolbar-disabled">
             {t.disabled}
           </Toolbar.Item>
@@ -282,6 +292,7 @@ function ToolbarSection({ t }: { t: Copy }) {
             {t.saving}
           </Toolbar.Item>
         </Toolbar.Root>
+        <p className="p3-block-note">{t.statesHint}</p>
       </div>
 
       <div className="p3-toolbar-vertical-row">

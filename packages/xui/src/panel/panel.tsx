@@ -42,8 +42,8 @@ export const PanelBody = forwardRef<HTMLDivElement, PanelBodyProps>(function Pan
         element.scrollHeight > element.clientHeight + 1 ||
         element.scrollWidth > element.clientWidth + 1
       if (scrollable) {
-        element.tabIndex = 0
-      } else {
+        if (element.tabIndex !== 0) element.tabIndex = 0
+      } else if (element.hasAttribute('tabindex')) {
         element.removeAttribute('tabindex')
       }
     }
@@ -53,7 +53,12 @@ export const PanelBody = forwardRef<HTMLDivElement, PanelBodyProps>(function Pan
     resizeObserver?.observe(element)
     const mutationObserver =
       typeof MutationObserver === 'undefined' ? null : new MutationObserver(sync)
-    mutationObserver?.observe(element, { childList: true, subtree: true, characterData: true })
+    mutationObserver?.observe(element, {
+      childList: true,
+      subtree: true,
+      characterData: true,
+      attributes: true,
+    })
     return () => {
       resizeObserver?.disconnect()
       mutationObserver?.disconnect()

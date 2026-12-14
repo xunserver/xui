@@ -80,7 +80,7 @@ whenToUse:
 notes:
   - Single mode allows the open panel to collapse by default; set allowCollapse when at least one panel must stay open.
   - Accordion groups content; it is not page navigation. Use Tabs or side navigation for routing.
-  - Consider keepMounted for heavy panels so expanding does not remount content.
+  - Accordion has no keepMounted API; closing unmounts the content. Lift field state into the application when a value must survive a collapse.
   - Accordion manages a set of panels; Collapsible is a single disclosure region.
 keywords:
   - accordion

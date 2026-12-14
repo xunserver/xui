@@ -10,10 +10,14 @@
 
 @media (min-width: 1100px) {
   /* Scene A is the desktop workbench for #125: use the full area beside the
-     docs sidebar instead of the 960px prose column. */
+     docs sidebar, capped by the 1500px docs shell so it never covers it. */
+  :root {
+    --p3-docs-main-width: calc(min(100vw, 1500px) - var(--docs-sidebar));
+  }
+
   .p3w-showcase {
-    width: calc(100vw - var(--docs-sidebar));
-    margin-inline: calc((100% - (100vw - var(--docs-sidebar))) / 2);
+    width: var(--p3-docs-main-width);
+    margin-inline: calc((100% - var(--p3-docs-main-width)) / 2);
   }
 }
 

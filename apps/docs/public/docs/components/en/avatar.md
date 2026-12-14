@@ -53,6 +53,7 @@ notes:
   - Avatar itself is not focusable or clickable; place it inside a button or link when it opens an account menu.
   - Hide purely decorative avatars from assistive technology to avoid repeating the name.
   - "Images use object-fit: cover; the fallback uses a neutral low-saturation surface with readable foreground."
+  - "Known limitation: changing src after an image failure does not retry; the initials fallback remains (same as ce807e4) and the box stays stable."
   - Do not carry critical state in an Avatar; use Badge or separate text.
 keywords:
   - avatar

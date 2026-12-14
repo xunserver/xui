@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceHash": "sha256:4150a77f2057f5f157cb4ff2c4301dc84cdb45fec79f128e6cd6dd2b5f29ba14",
+  "sourceHash": "sha256:8799d47679061efd42282b442f27009e17f84310658b6930e6f77d75e6e7ffcf",
   "generatedBy": "scripts/docs/build.mjs",
   "releaseStage": "pre-1.0",
   "defaultLocale": "zh-CN",
@@ -11178,13 +11178,13 @@
       "notes": [
         "Single mode allows the open panel to collapse by default; set allowCollapse when at least one panel must stay open.",
         "Accordion groups content; it is not page navigation. Use Tabs or side navigation for routing.",
-        "Consider keepMounted for heavy panels so expanding does not remount content.",
+        "Accordion has no keepMounted API; closing unmounts the content. Lift field state into the application when a value must survive a collapse.",
         "Accordion manages a set of panels; Collapsible is a single disclosure region."
       ],
       "notesZh": [
         "单开模式默认允许再次点击已展开项收起全部面板；不希望收起时设置 allowCollapse。",
         "手风琴适合内容分组，不适合页面级导航；导航请用 Tabs 或侧边导航。",
-        "面板内容较重时考虑 keepMounted，避免每次展开都重新挂载。",
+        "Accordion 没有 keepMounted API；关闭会卸载内容。需要保留输入状态时，由应用提升并控制字段状态。",
         "与 Collapsible 的区别：Collapsible 是单个折叠区域，Accordion 管理一组互斥或独立的面板。"
       ],
       "keywords": [
@@ -14474,6 +14474,7 @@
         "Avatar itself is not focusable or clickable; place it inside a button or link when it opens an account menu.",
         "Hide purely decorative avatars from assistive technology to avoid repeating the name.",
         "Images use object-fit: cover; the fallback uses a neutral low-saturation surface with readable foreground.",
+        "Known limitation: changing src after an image failure does not retry; the initials fallback remains (same as ce807e4) and the box stays stable.",
         "Do not carry critical state in an Avatar; use Badge or separate text."
       ],
       "notesZh": [
@@ -14482,6 +14483,7 @@
         "Avatar 本身不可聚焦、不可点击；需要打开账户菜单时把 Avatar 放进按钮或链接。",
         "纯装饰头像应设置空 alt 或从辅助技术隐藏，避免重复朗读姓名。",
         "图片使用 object-fit: cover 填满容器；回退使用中性低饱和背景和可读前景。",
+        "已知限制：图片失败后更换 src 不会重试，仍停留在首字母回退（与 ce807e4 一致）；尺寸保持稳定。",
         "不要在 Avatar 中承载关键状态；状态标签用 Badge 或独立文本。"
       ],
       "keywords": [

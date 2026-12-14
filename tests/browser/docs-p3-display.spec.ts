@@ -146,6 +146,19 @@ test.describe('P3 display: Avatar', () => {
     const secondBox = await boxOf(sample.locator('.x-avatar'))
     expect(firstBox.width).toBe(secondBox.width)
     expect(firstBox.height).toBe(secondBox.height)
+
+    const recovery = page.getByTestId('p3-avatar-recovery')
+    const recoveryAvatar = recovery.locator('.x-avatar')
+    await expect(recovery.getByTestId('p3-avatar-recovery-errors')).toHaveText(/onError.*1/)
+    const recoveryBox = await boxOf(recoveryAvatar)
+    await recovery.getByRole('button', { name: '更换图片源' }).click()
+    await page.waitForTimeout(150)
+    await expect(recoveryAvatar.locator('img')).toHaveCount(0)
+    await expect(recoveryAvatar.locator('.x-avatar-fallback')).toHaveCount(1)
+    await expect(recovery.getByTestId('p3-avatar-recovery-errors')).toHaveText(/onError.*1/)
+    const recoveredBox = await boxOf(recoveryAvatar)
+    expect(recoveredBox.width).toBe(recoveryBox.width)
+    expect(recoveredBox.height).toBe(recoveryBox.height)
   })
 
   test('AV-04 avatars compose with table rows, detail lists, and static text', async ({ page }) => {

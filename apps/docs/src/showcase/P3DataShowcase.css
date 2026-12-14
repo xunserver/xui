@@ -180,3 +180,8 @@
   color: var(--x-muted-foreground);
   font-variant-numeric: tabular-nums;
 }
+
+.p3-data-pagination-disabled {
+  color: var(--x-muted-foreground);
+  font-size: 12px;
+}

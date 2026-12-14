@@ -346,6 +346,13 @@ export function P3DataShowcase({ lang }: { lang: Lang }) {
     setQuery('')
     setPage(1)
     setView('ready')
+    setStatusFilter({
+      running: true,
+      draft: true,
+      done: true,
+      pending: true,
+      failed: true,
+    })
   }
 
   return (
@@ -366,7 +373,11 @@ export function P3DataShowcase({ lang }: { lang: Lang }) {
           <div className="p3-data-heading">
             <strong>{t.records}</strong>
             <Badge tone="primary" data-testid="p3-data-count" aria-label={t.countLabel}>
-              {showsLoading || view === 'error' ? '—' : filteredRows.length}
+              {showsLoading || view === 'error'
+                ? '—'
+                : view === 'empty'
+                  ? 0
+                  : filteredRows.length}
             </Badge>
           </div>
         </Panel.Header>
@@ -652,16 +663,26 @@ export function P3DataShowcase({ lang }: { lang: Lang }) {
                     ? t.loadingSummary
                     : t.summary(0, rows.length)}
             </span>
-            <Pagination
-              page={showsTable ? currentPage : 1}
-              pageCount={showsTable ? pageCount : 1}
-              onPageChange={showsTable ? setPage : undefined}
-              siblingCount={1}
-              label={t.pageLabel}
-              previousLabel={t.previousLabel}
-              nextLabel={t.nextLabel}
-              data-testid="p3-data-pagination"
-            />
+            {showsLoading || view === 'error' ? (
+              <span
+                className="p3-data-pagination-disabled"
+                data-testid="p3-data-pagination-disabled"
+                aria-disabled="true"
+              >
+                —
+              </span>
+            ) : (
+              <Pagination
+                page={currentPage}
+                pageCount={pageCount}
+                onPageChange={setPage}
+                siblingCount={1}
+                label={t.pageLabel}
+                previousLabel={t.previousLabel}
+                nextLabel={t.nextLabel}
+                data-testid="p3-data-pagination"
+              />
+            )}
           </div>
         </Panel.Body>
       </Panel.Root>

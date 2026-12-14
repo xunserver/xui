@@ -17,7 +17,7 @@ This directory holds the P3 before/after browser evidence and the reproducible c
 | `T16-COMPATIBILITY.md` | LocaleProvider / VisuallyHidden compatibility verification (UT-01..03). |
 | `pair-diff.json` | 166 comparable pairs, all changed; 86 after-only captures; 0 removed. |
 | `contrast-report.json` | 24 painted-color pairs, 0 below threshold in both themes. |
-| `acceptance.md` | All 88 P3 criteria with pass result and evidence. |
+| `acceptance.md` | All 88 P3 criteria with per-criterion status (including limitations) and evidence. |
 
 ## Baseline provenance
 

@@ -12,7 +12,7 @@ All 88 criteria from #80 are listed with an explicit status. `PASS` means the be
 - Playwright Chromium `140.0.7339.16`, `@playwright/test` `1.55.0`, Node `v24.21.0`, Linux `6.8.0-151-generic`.
 - DPR 1 (200% runs at 720×450 with DPR 2), `reducedMotion: 'reduce'`, animations disabled, bundled Noto Sans SC.
 - Both themes: `trading-dark`, `trading-light`; densities: `compact`, `default`, `comfortable`.
-- Browser specs: `docs-p3-navigation` (36), `docs-p3-layout` (15), `docs-p3-data` (21), `docs-p3-display` (13), `docs-p3-workbench` (8). Counts include grouped criteria.
+- Browser specs: `docs-p3-navigation` (36), `docs-p3-layout` (15), `docs-p3-data` (20), `docs-p3-display` (17), `docs-p3-workbench` (13); 101 tests total in 5 files on the final run. Counts include grouped criteria.
 
 ## Navigation
 
@@ -134,9 +134,9 @@ All 88 criteria from #80 are listed with an explicit status. `PASS` means the be
 
 | Issue | Result | Evidence |
 | --- | --- | --- |
-| #125 Scene A desktop layout and data | Fixed: full area beside the docs sidebar, 220/auto/320 panes, 40px top row, price and long-ID columns, no table scroll at 1440. | `docs-p3-workbench.spec.ts` scene A layout assertions; final after scene A |
+| #125 Scene A desktop layout and data | Fixed: full area beside the docs sidebar across 1440–2560, 220/auto/320 panes, 40px top row, theme/density controls, price and long-ID data, and no table scroll at 1440 in all densities. | `docs-p3-workbench.spec.ts` layout + wide-screen + control tests; final after scene A |
 | #126 Scene A/B menus and operations | Fixed: A has filter/view/more menus with keyboard focus return; B has a real More menu; C filter filters rows. | `docs-p3-workbench.spec.ts` menu test; `docs-p3-data.spec.ts` TA-07 sorting/filter |
-| #127 Panel scroll keyboard access | Fixed: scrollable bodies get `tabIndex=0` only when overflowing; 2px `--x-focus-ring`; keyboard End reaches the end. | `docs-p3-navigation.spec.ts` PL-03 |
+| #127 Panel scroll keyboard access | Fixed: scrollable bodies get `tabIndex=0` only when overflowing; hidden and style-only height changes add/remove it in both directions; 2px `--x-focus-ring`; keyboard End reaches the end. | `docs-p3-navigation.spec.ts` PL-03 |
 | #128 Toolbar size compatibility/pressed | Fixed: `sm` default restored; P3 samples use explicit `md`; real press/release is distinct from hover. | `tests/components/toolbar.test.tsx`; `docs-p3-layout.spec.ts` TL-01/01b |
 | #129 Accordion mount behavior | Recorded limitation: no `keepMounted` API at baseline; app-level state verified. | AC-05 test; P3-D11 |
 | #130 Docs CSS cascade, list isolation, Tabs marker | Fixed: docs element rules in the `x.docs` layer; showcase CSS no longer restyles component internals; Tabs marker is fully visible at 2px. | `docs-p3-workbench.spec.ts` style isolation; TB-01 marker geometry |
@@ -144,14 +144,15 @@ All 88 criteria from #80 are listed with an explicit status. `PASS` means the be
 | #132 Scene C sorting | Fixed: app-level name/quantity/amount/updated sorting composes with filter, search, and pagination. | `docs-p3-data.spec.ts` TA-07 sorting test |
 | #133 Decorative avatar announcements | Fixed: adjacent-name avatars are `aria-hidden`; meaningful images keep their alt. | Workbench scene A/B and display fallback gallery; AV-04 |
 | #134 Evidence index consistency | Fixed: unique capture keys, 252 total = 166 comparable + 86 after-only, per-item recapture, no blanket PASS. | `capture.mjs` duplicate-key guard; manifest `uniqueKeys`; `pair-diff.json` |
-| #135 Avatar src recovery | Baseline limitation documented: failed source stays on fallback when `src` changes; no public behavior change. | `tests/components/display.test.tsx` #135 test |
-| #136 Scene C loading/error | Fixed: count/summary/footer/pagination reflect loading, empty, and error instead of “no records” with 53. | TA-07 four-state assertions |
+| #135 Avatar src recovery | Baseline limitation documented and tested: failed source stays on fallback when `src` changes, `onError` fires once, and the box size is stable; no public behavior change. | `tests/components/display.test.tsx`; AV-03 recovery demo |
+| #136 Scene C loading/error | Fixed: count/summary/footer match each state; explicit empty shows 0/53; loading and error replace pagination with a disabled marker; clear filters resets all five statuses and search. | TA-07 four-state and clear-filter assertions |
 | #137 Scene D tool documentation | Fixed: bilingual LocaleProvider/VisuallyHidden compatibility notes and section entries. | `docs-p3-workbench.spec.ts` scene D test |
 | #138 Bilingual gallery copy and units | Fixed: zh gallery copy localized; mixed-unit panes show the set value and the measured adaptive width. | Scene D test; RS-05 unit-label test |
 | #139 Tabs disabled contrast/shared button regression | Fixed: Tabs/Accordion/Collapsible/Resizable disabled opacity is 0.75; shared Button/IconButton stay at 0.7; Toolbar/Pagination scope their own 0.75. | Disabled contrast probes; TL/PN/RS/TB tests |
 | #140 Changeset/design status | Fixed: changeset and P3-DESKTOP describe the final visual/default/compatibility state. | `.changeset/xui-2-p3-desktop.md`; P3-DESKTOP |
 | #141 Table last-row/footer seam | Fixed: last-row th and td share the same border rule; footer top uses the divider token. | TA-04 seam assertions |
 | #142 Card decorative border | Fixed: Card outer frame uses `--x-divider` with a `--x-border` fallback. | CA-01 border-token assertion |
+| #143 Tabs hover hairline | Fixed: hover paint is an inset pseudo-element that stops above the 1px divider; the 2px selected marker and focus ring remain visible. | TB-02 hover background/pseudo assertions; Tabs visual baselines |
 
 ## Limitations and uncovered areas
 

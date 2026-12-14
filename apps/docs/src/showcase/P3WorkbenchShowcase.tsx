@@ -1,4 +1,4 @@
-import { useMemo, useState, type ReactNode } from 'react'
+import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import {
   Accordion,
   Avatar,
@@ -46,6 +46,13 @@ const copy = {
     allStrategies: '全部策略',
     refresh: '刷新',
     create: '新建策略',
+    themeToggle: '主题',
+    themeDark: '深色',
+    themeLight: '浅色',
+    densityToggle: '密度',
+    densityCompact: '紧凑',
+    densityDefault: '默认',
+    densityComfortable: '舒适',
     sidebar: '工作区导航',
     views: '视图',
     team: '团队',
@@ -113,6 +120,8 @@ const copy = {
     copyAction: '复制 ID',
     logs: '查看日志',
     copied: '已复制 {{id}}',
+    archived: '已归档 {{id}}',
+    duplicated: '已复制策略 {{id}}',
     refreshed: '列表已刷新',
     created: '已创建草稿',
     logOpened: '已打开 {{id}} 的日志',
@@ -131,6 +140,13 @@ const copy = {
     allStrategies: 'All strategies',
     refresh: 'Refresh',
     create: 'New strategy',
+    themeToggle: 'Theme',
+    themeDark: 'Dark',
+    themeLight: 'Light',
+    densityToggle: 'Density',
+    densityCompact: 'Compact',
+    densityDefault: 'Default',
+    densityComfortable: 'Comfortable',
     sidebar: 'Workspace navigation',
     views: 'Views',
     team: 'Team',
@@ -198,6 +214,8 @@ const copy = {
     copyAction: 'Copy ID',
     logs: 'View log',
     copied: 'Copied {{id}}',
+    archived: 'Archived {{id}}',
+    duplicated: 'Duplicated strategy {{id}}',
     refreshed: 'List refreshed',
     created: 'Draft created',
     logOpened: 'Opened the log for {{id}}',
@@ -322,13 +340,46 @@ function Chrome({ children, className }: { children: ReactNode; className?: stri
 
 export function P3WorkbenchShowcase({ lang }: { lang: Lang }) {
   const t = copy[lang]
-  const rows = useMemo(() => rowsFor(lang), [lang])
+  const sourceRows = useMemo(() => rowsFor(lang), [lang])
+  const [rows, setRows] = useState<StrategyRow[]>(sourceRows)
+  useEffect(() => setRows(sourceRows), [sourceRows])
   const [tab, setTab] = useState<'all' | 'running' | 'archived'>('all')
   const [page, setPage] = useState(1)
   const [selectedId, setSelectedId] = useState('STR-001')
   const [status, setStatus] = useState('')
   const [activeOnly, setActiveOnly] = useState(false)
   const [showPrice, setShowPrice] = useState(true)
+  const [sceneTheme, setSceneTheme] = useState<'trading-dark' | 'trading-light'>('trading-dark')
+  const [sceneDensity, setSceneDensity] = useState<'compact' | 'default' | 'comfortable'>(
+    'default',
+  )
+  useEffect(() => {
+    const storedTheme = window.localStorage.getItem('x-docs-theme')
+    const storedDensity = window.localStorage.getItem('x-docs-density')
+    const nextTheme = storedTheme === 'trading-light' ? 'trading-light' : 'trading-dark'
+    const nextDensity =
+      storedDensity === 'compact' || storedDensity === 'comfortable'
+        ? storedDensity
+        : 'default'
+    setSceneTheme(nextTheme)
+    setSceneDensity(nextDensity)
+    document.documentElement.dataset.xTheme = nextTheme
+    document.documentElement.dataset.xDensity = nextDensity
+  }, [])
+  const cycleTheme = () => {
+    const next = sceneTheme === 'trading-dark' ? 'trading-light' : 'trading-dark'
+    setSceneTheme(next)
+    document.documentElement.dataset.xTheme = next
+    window.localStorage.setItem('x-docs-theme', next)
+  }
+  const cycleDensity = () => {
+    const order = ['compact', 'default', 'comfortable'] as const
+    const index = order.indexOf(sceneDensity)
+    const next = order[(index + 1) % order.length]!
+    setSceneDensity(next)
+    document.documentElement.dataset.xDensity = next
+    window.localStorage.setItem('x-docs-density', next)
+  }
   const [statusFilter, setStatusFilter] = useState<Record<StrategyStatus, boolean>>({
     running: true,
     draft: true,
@@ -350,10 +401,42 @@ export function P3WorkbenchShowcase({ lang }: { lang: Lang }) {
   const selected = rows.find((row) => row.id === selectedId) ?? rows[0]!
   const firstIndex = filteredRows.length === 0 ? 0 : (currentPage - 1) * PAGE_SIZE + 1
   const lastIndex = Math.min(currentPage * PAGE_SIZE, filteredRows.length)
+  const totalQuantity = filteredRows.reduce((sum, row) => sum + row.quantity, 0)
+  const totalAmount = filteredRows.reduce((sum, row) => sum + (row.amount ?? 0), 0)
 
   const changeTab = (value: string) => {
     setTab(value as 'all' | 'running' | 'archived')
     setPage(1)
+  }
+
+  const copySelected = async () => {
+    const value = selected.longId ?? selected.id
+    try {
+      await navigator.clipboard?.writeText(value)
+    } catch {
+      // Clipboard permission can be denied in an embedded preview.
+    }
+    setStatus(t.copied.replace('{{id}}', selected.id))
+  }
+
+  const duplicateSelected = () => {
+    const copy: StrategyRow = {
+      ...selected,
+      id: `STR-${String(rows.length + 1).padStart(3, '0')}`,
+      longId: undefined,
+      name: `${selected.name} (copy)`,
+      status: 'draft',
+      updated: '10:00',
+    }
+    setRows((current) => [...current, copy])
+    setStatus(t.duplicated.replace('{{id}}', selected.id))
+  }
+
+  const archiveSelected = () => {
+    setRows((current) =>
+      current.map((row) => (row.id === selected.id ? { ...row, status: 'archived' } : row)),
+    )
+    setStatus(t.archived.replace('{{id}}', selected.id))
   }
 
   const selectRole = (value: 'all' | 'running' | 'archived') => {
@@ -380,6 +463,35 @@ export function P3WorkbenchShowcase({ lang }: { lang: Lang }) {
           </Breadcrumb.List>
         </Breadcrumb.Root>
         <div className="p3w-top-actions">
+          <Button
+            size="sm"
+            variant="outline"
+            data-testid="p3w-theme-toggle"
+            aria-label={`${t.themeToggle}: ${sceneTheme === 'trading-dark' ? t.themeDark : t.themeLight}`}
+            onClick={cycleTheme}
+          >
+            {t.themeToggle}: {sceneTheme === 'trading-dark' ? t.themeDark : t.themeLight}
+          </Button>
+          <Button
+            size="sm"
+            variant="outline"
+            data-testid="p3w-density-toggle"
+            aria-label={`${t.densityToggle}: ${
+              sceneDensity === 'compact'
+                ? t.densityCompact
+                : sceneDensity === 'comfortable'
+                  ? t.densityComfortable
+                  : t.densityDefault
+            }`}
+            onClick={cycleDensity}
+          >
+            {t.densityToggle}:{' '}
+            {sceneDensity === 'compact'
+              ? t.densityCompact
+              : sceneDensity === 'comfortable'
+                ? t.densityComfortable
+                : t.densityDefault}
+          </Button>
           <IconButton
             size="sm"
             variant="ghost"
@@ -565,7 +677,7 @@ export function P3WorkbenchShowcase({ lang }: { lang: Lang }) {
                         <Toolbar.Separator />
                         <Toolbar.Item size="md"
                           data-testid="p3w-toolbar-copy"
-                          onClick={() => setStatus(t.copied.replace('{{id}}', selected.id))}
+                          onClick={copySelected}
                         >
                           {t.copyId}
                         </Toolbar.Item>
@@ -589,7 +701,7 @@ export function P3WorkbenchShowcase({ lang }: { lang: Lang }) {
                             <DropdownMenu.Item
                               typeaheadText={t.duplicate}
                               data-testid="p3w-more-duplicate"
-                              onActivate={() => setStatus(t.created)}
+                              onActivate={duplicateSelected}
                             >
                               {t.duplicate}
                             </DropdownMenu.Item>
@@ -597,7 +709,7 @@ export function P3WorkbenchShowcase({ lang }: { lang: Lang }) {
                             <DropdownMenu.Item
                               typeaheadText={t.archive}
                               data-testid="p3w-more-archive"
-                              onActivate={() => setStatus(t.created)}
+                              onActivate={archiveSelected}
                             >
                               {t.archive}
                             </DropdownMenu.Item>
@@ -630,7 +742,6 @@ export function P3WorkbenchShowcase({ lang }: { lang: Lang }) {
                               {t.columns.amount}
                             </Table.Head>
                             <Table.Head scope="col">{t.columns.updated}</Table.Head>
-                            <Table.Head scope="col">{t.columns.actions}</Table.Head>
                           </Table.Row>
                         </Table.Header>
                         <Table.Body>
@@ -662,30 +773,21 @@ export function P3WorkbenchShowcase({ lang }: { lang: Lang }) {
                               ) : null}
                               <Table.Cell className="p3w-num">{formatAmount(row.amount)}</Table.Cell>
                               <Table.Cell className="p3w-updated">{row.updated}</Table.Cell>
-                              <Table.Cell>
-                                <IconButton
-                                  size="sm"
-                                  variant="ghost"
-                                  label={`${t.viewAction}: ${row.name}`}
-                                  data-testid={`p3w-view-${row.id}`}
-                                  onClick={() => setSelectedId(row.id)}
-                                >
-                                  <ViewIcon />
-                                </IconButton>
-                              </Table.Cell>
                             </Table.Row>
                           ))}
                         </Table.Body>
                         <Table.Footer>
                           <Table.Row>
-                            <Table.Cell colSpan={showPrice ? 5 : 4}>
-                              {filteredRows.length === 0
-                                ? t.empty
-                                : t.footerSummary(firstIndex, lastIndex, filteredRows.length)}
-                            </Table.Cell>
-                            <Table.Cell colSpan={3} className="p3w-footer-range">
-                              {filteredRows.length === 0 ? '—' : `${firstIndex}–${lastIndex} / ${filteredRows.length}`}
-                            </Table.Cell>
+                            <Table.Cell colSpan={showPrice ? 4 : 3}>
+                      {filteredRows.length === 0
+                        ? t.empty
+                        : t.footerSummary(firstIndex, lastIndex, filteredRows.length)}
+                    </Table.Cell>
+                    <Table.Cell className="p3w-num">{formatQuantity(totalQuantity)}</Table.Cell>
+                    <Table.Cell className="p3w-num">{formatAmount(totalAmount)}</Table.Cell>
+                    <Table.Cell>
+                      {filteredRows.length === 0 ? '—' : `${firstIndex}–${lastIndex} / ${filteredRows.length}`}
+                    </Table.Cell>
                           </Table.Row>
                         </Table.Footer>
                       </Table.Root>
@@ -783,7 +885,7 @@ export function P3WorkbenchShowcase({ lang }: { lang: Lang }) {
                     size="sm"
                     variant="outline"
                     data-testid="p3w-copy"
-                    onClick={() => setStatus(t.copied.replace('{{id}}', selected.id))}
+                    onClick={copySelected}
                   >
                     {t.copyAction}
                   </Button>

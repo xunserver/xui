@@ -164,7 +164,7 @@ These are intentional resolutions of differences between #80, the existing publi
 - Single package `@xunserver/xui`; `x-` / `.x-*` / `data-x-*` naming; no new public props, exports, variants, sizes, density names, or behavior defaults.
 - Table stays a native semantic table: no virtualization, row selection, sorting, filtering, or editing API. DataGrid remains P4.
 - Toolbar keeps roving focus and is not refactored into ButtonGroup; Input/Combobox stay outside its action focus group.
-- Tabs keep manual/auto, orientation, wrapFocus, and the no-default-selection behavior. Accordion/Collapsible keep controlled and `keepMounted` behavior.
+- Tabs keep manual/auto, orientation, wrapFocus, and the no-default-selection behavior. Collapsible keeps controlled open and `keepMounted`; Accordion keeps controlled single/multiple behavior but has no `keepMounted` API at `ce807e4`, so applications own any state that must survive a collapse.
 - Resizable keeps its units, min/max, keyboard contract, and no persistence engine. The hit area grows through CSS, not new props.
 - No side navigation, router, Dock, window manager, draggable tabs, global shortcuts, command palette, or notification center.
 - No npm publish; no release; no deployment permission change; #53 stays open.

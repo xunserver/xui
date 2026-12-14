@@ -188,7 +188,10 @@ test.describe('P3 Tabs', () => {
     const hoverBackground = await activity.evaluate(
       (element) => getComputedStyle(element).backgroundColor,
     )
-    expect(hoverBackground).not.toBe('rgba(0, 0, 0, 0)')
+    expect(hoverBackground).toBe('rgba(0, 0, 0, 0)')
+    expect(
+      await activity.evaluate((element) => getComputedStyle(element, '::before').backgroundColor),
+    ).not.toBe('rgba(0, 0, 0, 0)')
 
     const beforeSelection = await boxOf(activity)
     await activity.click()
@@ -927,6 +930,38 @@ test.describe('P3 Panel', () => {
     await page.keyboard.press('End')
     expect(await body.evaluate((element) => element.scrollTop)).toBeGreaterThan(0)
     await expect(header).toBeVisible()
+
+    await body.evaluate((element) => {
+      for (const child of element.children) child.setAttribute('hidden', '')
+    })
+    await expect
+      .poll(() => body.getAttribute('tabindex'))
+      .toBeNull()
+    await body.evaluate((element) => {
+      for (const child of element.children) child.removeAttribute('hidden')
+    })
+    await expect
+      .poll(() => body.getAttribute('tabindex'))
+      .toBe('0')
+
+    await body.evaluate((element) => {
+      for (const child of element.children) child.setAttribute('hidden', '')
+      const first = element.firstElementChild as HTMLElement | null
+      if (first !== null) {
+        first.removeAttribute('hidden')
+        first.style.height = '700px'
+      }
+    })
+    await expect
+      .poll(() => body.getAttribute('tabindex'))
+      .toBe('0')
+    await body.evaluate((element) => {
+      const first = element.firstElementChild as HTMLElement | null
+      if (first !== null) first.style.display = 'none'
+    })
+    await expect
+      .poll(() => body.getAttribute('tabindex'))
+      .toBeNull()
   })
 
   test('PL-04 adjacent Panels share a single hairline seam', async ({ page }) => {

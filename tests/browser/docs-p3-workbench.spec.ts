@@ -88,7 +88,7 @@ test.describe('P3 workbench: scene A', () => {
     await expect(scene.getByTestId('p3w-row-STR-001')).toContainText('STR-001-8F3A9C1E7B2D4F6A8C0E2B4D6F8A0C2E')
     await expect(scene.locator('th').filter({ hasText: '价格' })).toBeVisible()
 
-    await scene.getByTestId('p3w-view-STR-003').click()
+    await scene.getByTestId('p3w-row-STR-003').getByRole('button').click()
     await expect(scene.getByTestId('p3w-detail-name')).toHaveText('Spread Monitor')
     await expect(scene.getByTestId('p3w-detail-status')).toHaveText('失败')
 
@@ -122,6 +122,59 @@ test.describe('P3 workbench: scene A', () => {
     )
   })
 
+  test('scene A stays inside the docs main area across wide screens and densities', async ({
+    page,
+  }) => {
+    for (const width of [1440, 1500, 1600, 1920, 2560] as const) {
+      for (const density of ['compact', 'default', 'comfortable'] as const) {
+        await test.step(`${width} ${density}`, async () => {
+          await page.setViewportSize({ width, height: 900 })
+          await openDocs(page, { density })
+          const scene = page.getByTestId('p3-workbench')
+          await scene.scrollIntoViewIfNeeded()
+          const sceneBox = await scene.boundingBox()
+          const sidebarBox = await page.locator('.docs-sidebar').boundingBox()
+          if (sceneBox === null || sidebarBox === null) throw new Error('missing scene/sidebar box')
+          expect(sceneBox.x).toBeGreaterThanOrEqual(sidebarBox.x + sidebarBox.width - 1)
+          expect(sceneBox.x + sceneBox.width).toBeLessThanOrEqual(width)
+          await expectNoPageOverflow(page)
+          if (width === 1440) {
+            const tableScroll = await scene
+              .getByTestId('p3w-table-scroll')
+              .evaluate((element) => ({
+                scrollWidth: element.scrollWidth,
+                clientWidth: element.clientWidth,
+              }))
+            expect(
+              tableScroll.scrollWidth,
+              `${density} table fits the desktop column`,
+            ).toBeLessThanOrEqual(tableScroll.clientWidth + 1)
+          }
+        })
+      }
+    }
+  })
+
+  test('scene A theme and density controls change the real preferences', async ({ page }) => {
+    await openDocs(page)
+    const scene = page.getByTestId('p3-workbench')
+    await scene.scrollIntoViewIfNeeded()
+    const themeToggle = scene.getByTestId('p3w-theme-toggle')
+    const densityToggle = scene.getByTestId('p3w-density-toggle')
+    const beforeTheme = await page.locator('html').getAttribute('data-x-theme')
+    await themeToggle.click()
+    await expect(page.locator('html')).not.toHaveAttribute('data-x-theme', beforeTheme ?? '')
+    const beforeDensity = await page.locator('html').getAttribute('data-x-density')
+    await densityToggle.click()
+    await expect(page.locator('html')).not.toHaveAttribute(
+      'data-x-density',
+      beforeDensity ?? '',
+    )
+    await expect(page.evaluate(() => window.localStorage.getItem('x-docs-density'))).not.toBe(
+      beforeDensity,
+    )
+  })
+
   test('scene A and B menus operate with keyboard focus return', async ({ page }) => {
     await openDocs(page)
     const scene = page.getByTestId('p3-workbench')
@@ -146,6 +199,18 @@ test.describe('P3 workbench: scene A', () => {
     await page.getByTestId('p3w-more-refresh').click()
     await expect(page.getByTestId('p3w-more-menu')).toHaveCount(0)
     await expect(scene.getByTestId('p3w-status')).toHaveText('列表已刷新')
+
+    await scene.getByTestId('p3w-more-trigger').click()
+    const countBeforeDuplicate = Number(await scene.getByTestId('p3w-result-count').textContent())
+    await page.getByTestId('p3w-more-duplicate').click()
+    await expect(scene.getByTestId('p3w-result-count')).toHaveText(
+      String(countBeforeDuplicate + 1),
+    )
+    await expect(scene.getByTestId('p3w-status')).toContainText('已复制策略')
+    await scene.getByTestId('p3w-more-trigger').click()
+    await page.getByTestId('p3w-more-archive').click()
+    await expect(scene.getByTestId('p3w-detail-status')).toHaveText('已归档')
+    await expect(scene.getByTestId('p3w-status')).toContainText('已归档')
 
     const sceneB = page.getByTestId('p3-scene-b')
     await sceneB.scrollIntoViewIfNeeded()

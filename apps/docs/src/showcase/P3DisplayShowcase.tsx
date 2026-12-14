@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Avatar, Badge, Kbd, Separator, Toolbar } from '@xunserver/xui'
+import { Avatar, Badge, Button, Kbd, Separator, Toolbar } from '@xunserver/xui'
 import type { Lang } from '../router'
 import './P3DisplayShowcase.css'
 
@@ -43,6 +43,10 @@ const copy = {
     separatorView: '视图',
     separatorDecorative: '装饰分隔线',
     separatorSemantic: '语义分隔线',
+    recoveryTitle: '失败后更换图片源',
+    changeSource: '更换图片源',
+    errorCount: (count: number) => `onError ${count} 次`,
+    recoveryNote: '与 ce807e4 一致：失败后更换 src 仍保留回退；尺寸不变，onError 不重复。',
   },
   en: {
     eyebrow: 'XUI 2.0 · P3',
@@ -83,6 +87,10 @@ const copy = {
     separatorView: 'View',
     separatorDecorative: 'Decorative divider',
     separatorSemantic: 'Semantic divider',
+    recoveryTitle: 'Source change after a failure',
+    changeSource: 'Change image source',
+    errorCount: (count: number) => `onError × ${count}`,
+    recoveryNote: 'Same as ce807e4: a failed source keeps the fallback after src changes; the box stays stable and onError does not repeat.',
   },
 } as const
 
@@ -103,10 +111,18 @@ const avatarImages = {
 } as const
 
 const brokenImage = 'data:image/png;base64,AAAA'
+const recoveredImage =
+  'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22%3E%3Crect width=%2232%22 height=%2232%22 fill=%22%235e6ad2%22/%3E%3C/svg%3E'
 
 function AvatarMatrix({ t }: { t: Copy }) {
   const [showBroken, setShowBroken] = useState(false)
-  useEffect(() => setShowBroken(true), [])
+  const [recovered, setRecovered] = useState(false)
+  const [ready, setReady] = useState(false)
+  const [errorCount, setErrorCount] = useState(0)
+  useEffect(() => {
+    setShowBroken(true)
+    setReady(true)
+  }, [])
 
   return (
     <div className="p3-display-block" data-testid="p3-avatar-block">
@@ -173,6 +189,23 @@ function AvatarMatrix({ t }: { t: Copy }) {
             <small>{t.fallbackLede}</small>
           </span>
         </div>
+      </div>
+      <div className="p3-avatar-recovery" data-testid="p3-avatar-recovery">
+        <span className="p3-display-label">{t.recoveryTitle}</span>
+        <div className="p3-avatar-row">
+          <Avatar
+            name="Alex Chen"
+            aria-hidden="true"
+            src={ready ? (recovered ? recoveredImage : brokenImage) : undefined}
+            onError={() => setErrorCount((count) => count + 1)}
+            data-testid="p3-avatar-recovery-avatar"
+          />
+          <Button size="sm" variant="outline" onClick={() => setRecovered(true)}>
+            {t.changeSource}
+          </Button>
+          <span data-testid="p3-avatar-recovery-errors">{t.errorCount(errorCount)}</span>
+        </div>
+        <p className="p3-display-note">{t.recoveryNote}</p>
       </div>
     </div>
   )
