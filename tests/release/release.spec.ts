@@ -244,6 +244,11 @@ test('packed Dropdown long menus keep their border box and keyboard reach', asyn
       await page.keyboard.press('ArrowRight')
       const sub = page.getByTestId('release-menu-dropdown-sub')
       await expect(sub).toBeVisible()
+      await expect
+        .poll(async () => (await sub.boundingBox())?.width ?? 0, {
+          message: 'Dropdown submenu settles at a readable width',
+        })
+        .toBeGreaterThanOrEqual(95.5)
       const subMetrics = await menuMetrics(sub)
       expect(subMetrics.boxSizing).toBe('border-box')
       expect(subMetrics.width, 'Dropdown submenu keeps a readable width').toBeGreaterThanOrEqual(96)
@@ -321,6 +326,11 @@ test('packed Context long menus keep their border box and keyboard reach', async
       await page.keyboard.press('ArrowRight')
       const sub = page.getByTestId('release-menu-context-sub')
       await expect(sub).toBeVisible()
+      await expect
+        .poll(async () => (await sub.boundingBox())?.width ?? 0, {
+          message: 'Context submenu settles at a readable width',
+        })
+        .toBeGreaterThanOrEqual(95.5)
       const subMetrics = await menuMetrics(sub)
       expect(subMetrics.boxSizing).toBe('border-box')
       expect(subMetrics.width, 'Context submenu keeps a readable width').toBeGreaterThanOrEqual(96)
