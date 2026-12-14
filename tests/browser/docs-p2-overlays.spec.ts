@@ -1,4 +1,5 @@
 import { expect, test, type Locator, type Page } from '@playwright/test'
+import { expectTextFullyVisible } from '../helpers/menu-text'
 
 type Rgba = [number, number, number, number]
 
@@ -1540,6 +1541,77 @@ test.describe('P2 review follow-ups', () => {
     await expect(anatomy).toBeHidden()
     await expect(page.getByTestId('p2-menu-anatomy-trigger')).toBeFocused()
     await context.close()
+  })
+
+  test('narrow right-edge submenus stay readable for mouse and keyboard', async ({ browser }) => {
+    for (const width of [320, 390]) {
+      for (const lang of ['zh', 'en'] as const) {
+        for (const theme of ['trading-dark', 'trading-light'] as const) {
+          const context = await browser.newContext({
+            viewport: { width, height: 844 },
+            reducedMotion: 'reduce',
+          })
+          await context.addInitScript(
+            ({ lang, theme }) => {
+              localStorage.setItem('x-docs-theme', theme)
+              localStorage.setItem('x-docs-density', 'default')
+              localStorage.setItem('x-docs-lang', lang)
+            },
+            { lang, theme },
+          )
+          const page = await context.newPage()
+          await page.goto(
+            lang === 'zh' ? '/design-system/#overlays' : '/en/design-system/#overlays',
+          )
+          await page.waitForLoadState('load')
+          await page.getByTestId('p2-overlays-showcase').scrollIntoViewIfNeeded()
+
+          const trigger = page.getByTestId('p2-menu-long-top-trigger')
+          await trigger.click()
+          const root = page.getByTestId('p2-menu-long-top')
+          await root.waitFor()
+          const subTrigger = page.getByTestId('p2-menu-long-top-sub-trigger')
+          await subTrigger.focus()
+          await page.keyboard.press('ArrowRight')
+          const submenu = page.locator('.x-menu-sub-content')
+          await submenu.waitFor()
+          await page.waitForTimeout(150)
+
+          const box = await submenu.boundingBox()
+          expect(box, `${lang}/${theme}/${width} submenu has a box`).not.toBeNull()
+          expect(box!.width, `${lang}/${theme}/${width} submenu keeps a readable width`).toBeGreaterThanOrEqual(96)
+          await expectInsideViewport(page, submenu, 0)
+          const items = submenu.locator('[role^="menuitem"]:not([data-disabled])')
+          await expect(items).toHaveCount(2)
+          await expectTextFullyVisible(items.first(), submenu, `${lang}/${theme}/${width} first`)
+          await page.keyboard.press('End')
+          await expect(items.last(), `${lang}/${theme}/${width} End reaches the last item`).toBeFocused()
+          await expectTextFullyVisible(items.last(), submenu, `${lang}/${theme}/${width} last`)
+
+          await page.keyboard.press('Escape')
+          await expect(submenu).toHaveCount(0)
+          await expect(root).toBeVisible()
+          await expect(subTrigger, 'closing the submenu restores its parent').toBeFocused()
+          await page.keyboard.press('Escape')
+          await expect(root).toBeHidden()
+          await expect(trigger, 'closing the root restores its launcher').toBeFocused()
+
+          await trigger.click()
+          await root.waitFor()
+          await subTrigger.focus()
+          await page.keyboard.press('ArrowRight')
+          await submenu.waitFor()
+          await page.waitForTimeout(150)
+          const mouseItem = submenu.locator('[role^="menuitem"]:not([data-disabled])').first()
+          await expectTextFullyVisible(mouseItem, submenu, `${lang}/${theme}/${width} mouse item`)
+          await mouseItem.click()
+          await expect(page.locator('.x-menu-sub-content')).toHaveCount(0)
+          await expect(root).toBeHidden()
+          await expect(trigger, 'selecting an item restores its launcher').toBeFocused()
+          await context.close()
+        }
+      }
+    }
   })
 
 })

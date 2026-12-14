@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
+import { expectTextFullyVisible } from '../helpers/menu-text'
 
 test('packed consumer renders, themes, and exposes no engine metadata', async ({ page }) => {
   await page.goto('/?theme=trading-dark')
@@ -135,6 +136,7 @@ test('non-modal Combobox options stay in the viewport with real clicks', async (
 
 type MenuMetrics = {
   height: number
+  width: number
   clientHeight: number
   scrollHeight: number
   scrollTop: number
@@ -148,6 +150,7 @@ async function menuMetrics(locator: import('@playwright/test').Locator): Promise
     const style = getComputedStyle(element)
     return {
       height: element.getBoundingClientRect().height,
+      width: element.getBoundingClientRect().width,
       clientHeight: element.clientHeight,
       scrollHeight: element.scrollHeight,
       scrollTop: element.scrollTop,
@@ -243,18 +246,26 @@ test('packed Dropdown long menus keep their border box and keyboard reach', asyn
       await expect(sub).toBeVisible()
       const subMetrics = await menuMetrics(sub)
       expect(subMetrics.boxSizing).toBe('border-box')
+      expect(subMetrics.width, 'Dropdown submenu keeps a readable width').toBeGreaterThanOrEqual(96)
       expect(subMetrics.availableHeight).not.toBe('')
       expect(parseFloat(subMetrics.availableHeight)).toBeLessThanOrEqual(
         viewport.height - 200 + 0.5,
       )
       expect(subMetrics.height).toBeLessThanOrEqual(parseFloat(subMetrics.maxHeight) + 0.5)
       expect(subMetrics.scrollHeight).toBeGreaterThan(subMetrics.clientHeight)
+      await expect
+        .poll(async () => (await sub.boundingBox())?.x ?? -1_000, {
+          message: 'Dropdown submenu settles inside the viewport',
+        })
+        .toBeGreaterThanOrEqual(7.5)
       await expectMenuInset(page, sub, { top: 100, bottom: 100, left: 8, right: 8 })
       const subItems = sub.locator('[role^="menuitem"]:not([data-disabled])')
+      await expectTextFullyVisible(subItems.first(), sub, 'Dropdown submenu first item')
       await page.keyboard.press('End')
       await expect(subItems.last(), 'Dropdown submenu reaches its last item').toBeFocused()
       expect(await sub.evaluate((element) => element.scrollTop)).toBeGreaterThan(0)
       await expectItemReachable(sub, subItems.last())
+      await expectTextFullyVisible(subItems.last(), sub, 'Dropdown submenu last item')
 
       await page.keyboard.press('Escape')
       await expect(sub).toHaveCount(0)
@@ -263,6 +274,19 @@ test('packed Dropdown long menus keep their border box and keyboard reach', asyn
       await page.keyboard.press('Escape')
       await expect(root).toHaveCount(0)
       await expect(trigger, 'closing the root restores its launcher').toBeFocused()
+
+      await trigger.press('Enter')
+      await expect(root).toBeVisible()
+      await subTrigger.focus()
+      await page.keyboard.press('ArrowRight')
+      await expect(sub).toBeVisible()
+      await page.waitForTimeout(120)
+      const mouseItem = sub.locator('[role^="menuitem"]:not([data-disabled])').first()
+      await expectTextFullyVisible(mouseItem, sub, 'Dropdown submenu mouse item')
+      await mouseItem.click()
+      await expect(sub).toHaveCount(0)
+      await expect(root).toHaveCount(0)
+      await expect(trigger, 'selecting a submenu item restores its launcher').toBeFocused()
     }
   }
 })
@@ -299,18 +323,26 @@ test('packed Context long menus keep their border box and keyboard reach', async
       await expect(sub).toBeVisible()
       const subMetrics = await menuMetrics(sub)
       expect(subMetrics.boxSizing).toBe('border-box')
+      expect(subMetrics.width, 'Context submenu keeps a readable width').toBeGreaterThanOrEqual(96)
       expect(subMetrics.availableHeight, 'Context submenu maps the available height').not.toBe('')
       expect(parseFloat(subMetrics.availableHeight)).toBeLessThanOrEqual(
         viewport.height - 200 + 0.5,
       )
       expect(subMetrics.height).toBeLessThanOrEqual(parseFloat(subMetrics.maxHeight) + 0.5)
       expect(subMetrics.scrollHeight).toBeGreaterThan(subMetrics.clientHeight)
+      await expect
+        .poll(async () => (await sub.boundingBox())?.x ?? -1_000, {
+          message: 'Context submenu settles inside the viewport',
+        })
+        .toBeGreaterThanOrEqual(7.5)
       await expectMenuInset(page, sub, { top: 100, bottom: 100, left: 8, right: 8 })
       const subItems = sub.locator('[role^="menuitem"]:not([data-disabled])')
+      await expectTextFullyVisible(subItems.first(), sub, 'Context submenu first item')
       await page.keyboard.press('End')
       await expect(subItems.last(), 'Context submenu reaches its last item').toBeFocused()
       expect(await sub.evaluate((element) => element.scrollTop)).toBeGreaterThan(0)
       await expectItemReachable(sub, subItems.last())
+      await expectTextFullyVisible(subItems.last(), sub, 'Context submenu last item')
 
       await page.keyboard.press('Escape')
       await expect(sub).toHaveCount(0)
@@ -319,6 +351,19 @@ test('packed Context long menus keep their border box and keyboard reach', async
       await page.keyboard.press('Escape')
       await expect(root).toHaveCount(0)
       await expect(trigger, 'closing the root restores its launcher').toBeFocused()
+
+      await trigger.click({ button: 'right' })
+      await expect(root).toBeVisible()
+      await subTrigger.focus()
+      await page.keyboard.press('ArrowRight')
+      await expect(sub).toBeVisible()
+      await page.waitForTimeout(120)
+      const mouseItem = sub.locator('[role^="menuitem"]:not([data-disabled])').first()
+      await expectTextFullyVisible(mouseItem, sub, 'Context submenu mouse item')
+      await mouseItem.click()
+      await expect(sub).toHaveCount(0)
+      await expect(root).toHaveCount(0)
+      await expect(trigger, 'selecting a submenu item restores its launcher').toBeFocused()
     }
   }
 })

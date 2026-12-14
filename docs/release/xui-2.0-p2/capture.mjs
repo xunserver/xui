@@ -953,6 +953,53 @@ async function focusInfo(page) {
   })
 }
 
+async function submenuTextVisibility(page, panelSelector) {
+  return page.evaluate((panelSelector) => {
+    const panel = document.querySelector(panelSelector)
+    const bounds = panel.getBoundingClientRect()
+    const style = getComputedStyle(panel)
+    const left = bounds.left + Number.parseFloat(style.borderLeftWidth)
+    const right = bounds.right - Number.parseFloat(style.borderRightWidth)
+    const top = bounds.top + Number.parseFloat(style.borderTopWidth)
+    const bottom = bounds.bottom - Number.parseFloat(style.borderBottomWidth)
+    const inspect = (element) => {
+      let total = 0
+      let visible = 0
+      const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT)
+      let node = walker.nextNode()
+      while (node !== null) {
+        const text = node.data
+        for (let index = 0; index < text.length; index += 1) {
+          if (text[index].trim() === '') continue
+          total += 1
+          const range = document.createRange()
+          range.setStart(node, index)
+          range.setEnd(node, index + 1)
+          const rect = [...range.getClientRects()].find(
+            (candidate) => candidate.width > 0 && candidate.height > 0,
+          )
+          if (rect === undefined) continue
+          const inside =
+            rect.left >= left - 0.5 &&
+            rect.right <= right + 0.5 &&
+            rect.top >= top - 0.5 &&
+            rect.bottom <= bottom + 0.5
+          if (!inside) continue
+          const hit = document.elementFromPoint(
+            rect.left + rect.width / 2,
+            rect.top + rect.height / 2,
+          )
+          if (hit !== null && element.contains(hit)) visible += 1
+        }
+        node = walker.nextNode()
+      }
+      return { text: element.textContent.trim().slice(0, 20), total, visible }
+    }
+    const items = [...panel.querySelectorAll('[role^="menuitem"]:not([data-disabled])')]
+    return { first: inspect(items[0]), last: inspect(items.at(-1)) }
+  }, panelSelector)
+}
+
 async function captureReviewFollowUps() {
   // #122: the overlay section's own delete launcher keeps its close focus;
   // the workspace entry keeps the row focus covered by #117.
@@ -1228,6 +1275,87 @@ async function captureReviewFollowUps() {
     )
     entry.tooltipText = await tooltip.innerText()
     await context.close()
+  }
+
+  // #112: narrow right-edge submenu keeps readable labels.
+  for (const lang of ['zh', 'en']) {
+    for (const theme of themes) {
+      const route = lang === 'zh' ? '/design-system/#overlays' : '/en/design-system/#overlays'
+      const { context, page } = await open(theme, 'default', 320, 844, lang)
+      await page.goto(base + route)
+      await settle(page)
+      await page.getByTestId('p2-overlays-showcase').scrollIntoViewIfNeeded()
+      await page.getByTestId('p2-menu-long-top-trigger').click()
+      const root = page.getByTestId('p2-menu-long-top')
+      await root.waitFor()
+      await page.getByTestId('p2-menu-long-top-sub-trigger').focus()
+      await page.keyboard.press('ArrowRight')
+      const submenu = page.locator('.x-menu-sub-content')
+      await submenu.waitFor()
+      await page.waitForTimeout(180)
+      const geometry = await submenu.evaluate((element) => {
+        const rect = element.getBoundingClientRect()
+        return {
+          x: rect.x,
+          right: rect.right,
+          width: rect.width,
+          top: rect.top,
+          bottom: rect.bottom,
+          clientHeight: element.clientHeight,
+          scrollHeight: element.scrollHeight,
+        }
+      })
+      const openEntry = await shot(
+        page,
+        meta(
+          `review-menu-narrow-submenu-open__${lang}__${theme}__default__320x844__open`,
+          'p2-review-menu-narrow-submenu',
+          route,
+          theme,
+          'default',
+          '320x844',
+          'open',
+          lang,
+          ['submenu keeps a readable width', 'first and last glyphs are fully visible'],
+        ),
+      )
+      openEntry.submenu = geometry
+      openEntry.textVisible = await submenuTextVisibility(page, '.x-menu-sub-content')
+      await page.keyboard.press('End')
+      await page.waitForTimeout(120)
+      const endEntry = await shot(
+        page,
+        meta(
+          `review-menu-narrow-submenu-end__${lang}__${theme}__default__320x844__end`,
+          'p2-review-menu-narrow-submenu',
+          route,
+          theme,
+          'default',
+          '320x844',
+          'end',
+          lang,
+          ['End reaches the last item', 'first and last glyphs are fully visible'],
+        ),
+      )
+      endEntry.submenu = await submenu.evaluate((element) => {
+        const rect = element.getBoundingClientRect()
+        return {
+          x: rect.x,
+          right: rect.right,
+          width: rect.width,
+          top: rect.top,
+          bottom: rect.bottom,
+          clientHeight: element.clientHeight,
+          scrollHeight: element.scrollHeight,
+        }
+      })
+      endEntry.textVisible = await submenuTextVisibility(page, '.x-menu-sub-content')
+      await page.keyboard.press('Escape')
+      await submenu.waitFor({ state: 'hidden' })
+      await page.keyboard.press('Escape')
+      await root.waitFor({ state: 'hidden' })
+      await context.close()
+    }
   }
 }
 

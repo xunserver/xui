@@ -153,6 +153,53 @@ async function geometry(page, panelId) {
   return geometryOf(page, `[data-testid="${panelId}"]`)
 }
 
+async function textVisibility(page, selector) {
+  return page.evaluate((selector) => {
+    const panel = document.querySelector(selector)
+    const bounds = panel.getBoundingClientRect()
+    const style = getComputedStyle(panel)
+    const left = bounds.left + Number.parseFloat(style.borderLeftWidth)
+    const right = bounds.right - Number.parseFloat(style.borderRightWidth)
+    const top = bounds.top + Number.parseFloat(style.borderTopWidth)
+    const bottom = bounds.bottom - Number.parseFloat(style.borderBottomWidth)
+    const inspect = (element) => {
+      let total = 0
+      let visible = 0
+      const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT)
+      let node = walker.nextNode()
+      while (node !== null) {
+        const text = node.data
+        for (let index = 0; index < text.length; index += 1) {
+          if (text[index].trim() === '') continue
+          total += 1
+          const range = document.createRange()
+          range.setStart(node, index)
+          range.setEnd(node, index + 1)
+          const rect = [...range.getClientRects()].find(
+            (candidate) => candidate.width > 0 && candidate.height > 0,
+          )
+          if (rect === undefined) continue
+          const inside =
+            rect.left >= left - 0.5 &&
+            rect.right <= right + 0.5 &&
+            rect.top >= top - 0.5 &&
+            rect.bottom <= bottom + 0.5
+          if (!inside) continue
+          const hit = document.elementFromPoint(
+            rect.left + rect.width / 2,
+            rect.top + rect.height / 2,
+          )
+          if (hit !== null && element.contains(hit)) visible += 1
+        }
+        node = walker.nextNode()
+      }
+      return { text: element.textContent.trim().slice(0, 20), total, visible }
+    }
+    const items = [...panel.querySelectorAll('[role^="menuitem"]:not([data-disabled])')]
+    return { first: inspect(items[0]), last: inspect(items.at(-1)) }
+  }, selector)
+}
+
 function assertInside(menu, label) {
   const { rect, innerWidth, innerHeight } = menu
   if (
@@ -287,19 +334,21 @@ try {
       await page.waitForTimeout(150)
       const submenuGeometry = await geometryOf(page, '.x-menu-sub-content')
       assertInside(submenuGeometry, `${lang}/${theme} right-edge submenu`)
+      const submenuText = await textVisibility(page, '.x-menu-sub-content')
       await shot(page, 'native-200-menu-long-sub', {
         lang,
         theme,
-        extra: { submenu: submenuGeometry },
+        extra: { submenu: submenuGeometry, textVisible: submenuText },
       })
       await page.keyboard.press('End')
       await page.waitForTimeout(120)
       const submenuEndGeometry = await geometryOf(page, '.x-menu-sub-content')
       assertInside(submenuEndGeometry, `${lang}/${theme} right-edge submenu end`)
+      const submenuEndText = await textVisibility(page, '.x-menu-sub-content')
       const submenuEndEntry = await shot(page, 'native-200-menu-long-sub-last', {
         lang,
         theme,
-        extra: { submenu: submenuEndGeometry },
+        extra: { submenu: submenuEndGeometry, textVisible: submenuEndText },
       })
       await page.keyboard.press('Escape')
       await longSubmenu.waitFor({ state: 'hidden' })
