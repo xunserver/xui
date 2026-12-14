@@ -106,6 +106,12 @@
     --x-control-height-sm: 1.5rem;
     --x-control-height-md: 1.75rem;
     --x-control-height-lg: 2rem;
+    --x-overlay-padding: 1.25rem;
+    --x-menu-container-padding: 0.25rem;
+    --x-menu-item-padding-inline: 0.5rem;
+    --x-popover-padding: 0.75rem;
+    --x-alert-padding: 0.75rem;
+    --x-toast-padding: 0.75rem;
   }
 
   [data-x-density='default'] {
@@ -113,6 +119,12 @@
     --x-control-height-sm: 1.75rem;
     --x-control-height-md: 2rem;
     --x-control-height-lg: 2.25rem;
+    --x-overlay-padding: 1.25rem;
+    --x-menu-container-padding: 0.25rem;
+    --x-menu-item-padding-inline: 0.5rem;
+    --x-popover-padding: 0.75rem;
+    --x-alert-padding: 0.75rem;
+    --x-toast-padding: 0.75rem;
   }
 
   [data-x-density='comfortable'] {
@@ -120,6 +132,12 @@
     --x-control-height-sm: 2rem;
     --x-control-height-md: 2.25rem;
     --x-control-height-lg: 2.5rem;
+    --x-overlay-padding: 1.5rem;
+    --x-menu-container-padding: 0.375rem;
+    --x-menu-item-padding-inline: 0.75rem;
+    --x-popover-padding: 1rem;
+    --x-alert-padding: 1rem;
+    --x-toast-padding: 1rem;
   }
 
   /*

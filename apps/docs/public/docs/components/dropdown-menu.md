@@ -55,6 +55,12 @@ examples:
   - id: placement
     title: 定位与对齐
     description: 用 side 与 align 把菜单放到触发器的上方并右对齐。
+  - id: states
+    title: 完整菜单状态
+    description: 展示分组、快捷键、单选、复选、子菜单、禁用与危险项。
+  - id: alignment
+    title: 对齐样板
+    description: 展示带图标、无图标、复选与子菜单项的文字轴对齐。
 propDefaults:
   side: bottom
   distance: "4"
@@ -81,10 +87,12 @@ theming:
     - .x-menu-label
     - .x-menu-radio-item
     - .x-menu-separator
+    - .x-menu-shortcut
     - .x-menu-sub-content
     - .x-menu-sub-trigger
     - .x-menu-trigger
-  dataAttributes: []
+  dataAttributes:
+    - data-tone
   cssVariables:
     - --menu-bg
     - --menu-border
@@ -335,13 +343,14 @@ import { DropdownMenu } from '@xunserver/xui'
 - `.x-menu-label`
 - `.x-menu-radio-item`
 - `.x-menu-separator`
+- `.x-menu-shortcut`
 - `.x-menu-sub-content`
 - `.x-menu-sub-trigger`
 - `.x-menu-trigger`
 
 **数据属性**
 
-_None._
+- `data-tone`
 
 **CSS 变量**
 
@@ -411,6 +420,221 @@ export default function DropdownMenuPlacement() {
           <DropdownMenu.Item typeaheadText="Cancel order" disabled>
             Cancel order
           </DropdownMenu.Item>
+        </DropdownMenu.Content>
+      </DropdownMenu.Root>
+    </div>
+  )
+}
+```
+
+### 完整菜单状态
+
+展示分组、快捷键、单选、复选、子菜单、禁用与危险项。
+
+已发布源码：[`docs/examples/dropdown-menu/states.tsx`](../examples/dropdown-menu/states.tsx)。
+
+```tsx
+import { DropdownMenu } from '@xunserver/xui'
+
+import { useLocale } from '@xunserver/xui'
+
+// Shared docs examples keep Chinese copy as escapes so English artifacts
+// never embed CJK while both locales render the same components.
+const p2Copy = {
+  zh: {
+      trigger: '\u64cd\u4f5c',
+      actions: '\u64cd\u4f5c',
+      openDetails: '\u6253\u5f00\u8be6\u60c5',
+      copy: '\u590d\u5236 ID',
+      rename: '\u91cd\u547d\u540d',
+      display: '\u663e\u793a',
+      showCompleted: '\u663e\u793a\u5df2\u5b8c\u6210',
+      compact: '\u7d27\u51d1',
+      default: '\u9ed8\u8ba4',
+      comfortable: '\u8212\u9002',
+      sortBy: '\u6392\u5e8f\u65b9\u5f0f',
+      created: '\u521b\u5efa\u65f6\u95f4',
+      name: '\u540d\u79f0',
+      exportDisabled: '\u5bfc\u51fa\uff08\u4e0d\u53ef\u7528\uff09',
+      deleteRecord: '\u5220\u9664\u8bb0\u5f55',
+    },
+  en: {
+      trigger: 'Actions',
+      actions: 'Actions',
+      openDetails: 'Open details',
+      copy: 'Copy ID',
+      rename: 'Rename',
+      display: 'Display',
+      showCompleted: 'Show completed',
+      compact: 'Compact',
+      default: 'Default',
+      comfortable: 'Comfortable',
+      sortBy: 'Sort by',
+      created: 'Created',
+      name: 'Name',
+      exportDisabled: 'Export (unavailable)',
+      deleteRecord: 'Delete record',
+    },
+} as const
+
+function useP2Copy() {
+  return useLocale().startsWith('zh') ? p2Copy.zh : p2Copy.en
+}
+
+export default function DropdownMenuStates() {
+  const t = useP2Copy()
+  return (
+    <div data-testid="example-dropdown-menu-states">
+      <DropdownMenu.Root>
+        <DropdownMenu.Trigger>{t.trigger}</DropdownMenu.Trigger>
+        <DropdownMenu.Content style={{ minWidth: 232 }}>
+          <DropdownMenu.Label>{t.actions}</DropdownMenu.Label>
+          <DropdownMenu.Item typeaheadText={t.openDetails}>
+            {t.openDetails}
+            <span className="x-menu-shortcut">↵</span>
+          </DropdownMenu.Item>
+          <DropdownMenu.Item typeaheadText={t.copy}>
+            {t.copy}
+            <span className="x-menu-shortcut">Ctrl C</span>
+          </DropdownMenu.Item>
+          <DropdownMenu.Item typeaheadText={t.rename}>{t.rename}</DropdownMenu.Item>
+          <DropdownMenu.Separator />
+          <DropdownMenu.Label>{t.display}</DropdownMenu.Label>
+          <DropdownMenu.CheckboxItem defaultChecked typeaheadText={t.showCompleted}>
+            {t.showCompleted}
+          </DropdownMenu.CheckboxItem>
+          <DropdownMenu.RadioGroup defaultValue="default">
+            <DropdownMenu.RadioItem value="compact" typeaheadText={t.compact}>
+              {t.compact}
+            </DropdownMenu.RadioItem>
+            <DropdownMenu.RadioItem value="default" typeaheadText={t.default}>
+              {t.default}
+            </DropdownMenu.RadioItem>
+            <DropdownMenu.RadioItem value="comfortable" typeaheadText={t.comfortable}>
+              {t.comfortable}
+            </DropdownMenu.RadioItem>
+          </DropdownMenu.RadioGroup>
+          <DropdownMenu.Sub>
+            <DropdownMenu.SubTrigger typeaheadText={t.sortBy}>{t.sortBy}</DropdownMenu.SubTrigger>
+            <DropdownMenu.SubContent>
+              <DropdownMenu.RadioGroup defaultValue="created">
+                <DropdownMenu.RadioItem value="created" typeaheadText={t.created}>
+                  {t.created}
+                </DropdownMenu.RadioItem>
+                <DropdownMenu.RadioItem value="name" typeaheadText={t.name}>
+                  {t.name}
+                </DropdownMenu.RadioItem>
+              </DropdownMenu.RadioGroup>
+            </DropdownMenu.SubContent>
+          </DropdownMenu.Sub>
+          <DropdownMenu.Separator />
+          <DropdownMenu.Item disabled typeaheadText={t.exportDisabled}>
+            {t.exportDisabled}
+          </DropdownMenu.Item>
+          <DropdownMenu.Item
+            typeaheadText={t.deleteRecord}
+            {...({ 'data-tone': 'danger' } as Record<string, unknown>)}
+          >
+            {t.deleteRecord}
+          </DropdownMenu.Item>
+        </DropdownMenu.Content>
+      </DropdownMenu.Root>
+    </div>
+  )
+}
+```
+
+### 对齐样板
+
+展示带图标、无图标、复选与子菜单项的文字轴对齐。
+
+已发布源码：[`docs/examples/dropdown-menu/alignment.tsx`](../examples/dropdown-menu/alignment.tsx)。
+
+```tsx
+import { DropdownMenu } from '@xunserver/xui'
+
+import { useLocale } from '@xunserver/xui'
+
+// Shared docs examples keep Chinese copy as escapes so English artifacts
+// never embed CJK while both locales render the same components.
+const p2Copy = {
+  zh: {
+      trigger: '\u64cd\u4f5c',
+      icon: '\u5e26\u56fe\u6807\u9879',
+      plain: '\u666e\u901a\u9879',
+      unchecked: '\u672a\u9009\u4e2d',
+      checked: '\u5df2\u9009\u4e2d',
+      submenu: '\u5b50\u83dc\u5355',
+      iconSubmenu: '\u56fe\u6807\u5b50\u83dc\u5355',
+      iconSub: '\u5b50\u83dc\u5355\u56fe\u6807\u9879',
+      plainSub: '\u5b50\u83dc\u5355\u666e\u901a\u9879',
+    },
+  en: {
+      trigger: 'Actions',
+      icon: 'Icon item',
+      plain: 'Plain item',
+      unchecked: 'Unchecked',
+      checked: 'Checked',
+      submenu: 'Submenu',
+      iconSubmenu: 'Icon submenu',
+      iconSub: 'Icon sub item',
+      plainSub: 'Plain sub item',
+    },
+} as const
+
+function useP2Copy() {
+  return useLocale().startsWith('zh') ? p2Copy.zh : p2Copy.en
+}
+
+function BulletIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+      <circle cx="8" cy="8" r="4" fill="currentColor" />
+    </svg>
+  )
+}
+
+export default function DropdownMenuAlignment() {
+  const t = useP2Copy()
+  return (
+    <div data-testid="example-dropdown-menu-alignment">
+      <DropdownMenu.Root>
+        <DropdownMenu.Trigger>{t.trigger}</DropdownMenu.Trigger>
+        <DropdownMenu.Content style={{ minWidth: 220 }}>
+          <DropdownMenu.Item typeaheadText={t.icon}>
+            <BulletIcon />
+            {t.icon}
+          </DropdownMenu.Item>
+          <DropdownMenu.Item typeaheadText={t.plain}>{t.plain}</DropdownMenu.Item>
+          <DropdownMenu.CheckboxItem checked={false} typeaheadText={t.unchecked}>
+            {t.unchecked}
+          </DropdownMenu.CheckboxItem>
+          <DropdownMenu.CheckboxItem checked typeaheadText={t.checked}>
+            {t.checked}
+          </DropdownMenu.CheckboxItem>
+          <DropdownMenu.Sub>
+            <DropdownMenu.SubTrigger typeaheadText={t.submenu}>{t.submenu}</DropdownMenu.SubTrigger>
+            <DropdownMenu.SubContent>
+              <DropdownMenu.Item typeaheadText={t.iconSub}>
+                <BulletIcon />
+                {t.iconSub}
+              </DropdownMenu.Item>
+              <DropdownMenu.Item typeaheadText={t.plainSub}>{t.plainSub}</DropdownMenu.Item>
+            </DropdownMenu.SubContent>
+          </DropdownMenu.Sub>
+          <DropdownMenu.Sub>
+            <DropdownMenu.SubTrigger typeaheadText={t.iconSubmenu}>
+              <BulletIcon />
+              {t.iconSubmenu}
+            </DropdownMenu.SubTrigger>
+            <DropdownMenu.SubContent>
+              <DropdownMenu.Item typeaheadText={t.iconSub}>
+                <BulletIcon />
+                {t.iconSub}
+              </DropdownMenu.Item>
+              <DropdownMenu.Item typeaheadText={t.plainSub}>{t.plainSub}</DropdownMenu.Item>
+            </DropdownMenu.SubContent>
+          </DropdownMenu.Sub>
         </DropdownMenu.Content>
       </DropdownMenu.Root>
     </div>

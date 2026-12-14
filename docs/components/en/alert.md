@@ -30,6 +30,9 @@ examples:
   - id: error
     title: Error with an action
     description: Explain the cause in a danger alert and offer one clear next action.
+  - id: long
+    title: Long copy and narrow containers
+    description: Let long descriptions wrap in a narrow container without actions covering the text.
 propDefaults:
   tone: neutral
 a11y:

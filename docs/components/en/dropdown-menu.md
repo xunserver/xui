@@ -54,6 +54,12 @@ examples:
   - id: placement
     title: Placement and alignment
     description: Place the menu above the trigger and align it to the end with side and align.
+  - id: states
+    title: Full menu state set
+    description: Show groups, shortcuts, radios, checkboxes, submenus, disabled items, and a danger item.
+  - id: alignment
+    title: Alignment sample
+    description: Show one text axis across icon, plain, checkbox, and submenu items.
 propDefaults:
   side: bottom
   distance: "4"
@@ -80,10 +86,12 @@ theming:
     - .x-menu-label
     - .x-menu-radio-item
     - .x-menu-separator
+    - .x-menu-shortcut
     - .x-menu-sub-content
     - .x-menu-sub-trigger
     - .x-menu-trigger
-  dataAttributes: []
+  dataAttributes:
+    - data-tone
   cssVariables:
     - --menu-bg
     - --menu-border

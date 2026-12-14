@@ -1,0 +1,5364 @@
+{
+  "issue": 79,
+  "sha": "2a9bec2ada6adcf6e9f3079fef978a8b03ba2c84",
+  "mode": "after",
+  "base": "http://127.0.0.1:43210",
+  "browser": "Playwright Chromium 140.0.7339.16",
+  "deviceScaleFactor": 1,
+  "reducedMotion": "reduce",
+  "images": [
+    {
+      "order": 1,
+      "file": "after-2a9bec2__alert-dialog-example__zh__trading-dark__default__1440x900__state.png",
+      "scene": "alert-dialog-example",
+      "route": "/components/alert-dialog/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example basic visible"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 202,
+      "bytes": 14473,
+      "sha256": "774391ac67e30cfd3173edbf95a75b21ad09c6febadb456c8b7650f4cf966186"
+    },
+    {
+      "order": 2,
+      "file": "after-2a9bec2__context-menu-example__zh__trading-dark__default__1440x900__state.png",
+      "scene": "context-menu-example",
+      "route": "/components/context-menu/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example basic visible"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 222,
+      "bytes": 16480,
+      "sha256": "d231f29d31f383213eb43fa3bdc7dfb45b6ac9520631a7629a2c5d0ba1753738"
+    },
+    {
+      "order": 3,
+      "file": "after-2a9bec2__dialog-example__zh__trading-dark__default__1440x900__state.png",
+      "scene": "dialog-example",
+      "route": "/components/dialog/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example basic visible"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 202,
+      "bytes": 14958,
+      "sha256": "8463f94fb003dd95d7cfb33fadefa1d124bba1282b826cdf58b4cf320e78a15f"
+    },
+    {
+      "order": 4,
+      "file": "after-2a9bec2__drawer-example__zh__trading-dark__default__1440x900__state.png",
+      "scene": "drawer-example",
+      "route": "/components/drawer/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example basic visible"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 202,
+      "bytes": 13623,
+      "sha256": "17027b41c1f27f4ae440eb103b19b12a045daf217b298130f0449db26e6a6787"
+    },
+    {
+      "order": 5,
+      "file": "after-2a9bec2__dropdown-menu-example__zh__trading-dark__default__1440x900__state.png",
+      "scene": "dropdown-menu-example",
+      "route": "/components/dropdown-menu/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example basic visible"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 202,
+      "bytes": 12918,
+      "sha256": "7741157d57c3059c25a8ddf2cd67e444fb65c1b7f74b43204b3a074f256902f6"
+    },
+    {
+      "order": 6,
+      "file": "after-2a9bec2__popover-example__zh__trading-dark__default__1440x900__state.png",
+      "scene": "popover-example",
+      "route": "/components/popover/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example basic visible"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 202,
+      "bytes": 15071,
+      "sha256": "69ee9d9f2ba08cd8a163fa82f05e05c39bcd56a18fdfc6929b2c75e4923d1f9a"
+    },
+    {
+      "order": 7,
+      "file": "after-2a9bec2__tooltip-example__zh__trading-dark__default__1440x900__state.png",
+      "scene": "tooltip-example",
+      "route": "/components/tooltip/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example basic visible"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 202,
+      "bytes": 14645,
+      "sha256": "5094a752b227560d09290de49a2b857f4450b881c6b759b2343e4eaef63a49d5"
+    },
+    {
+      "order": 8,
+      "file": "after-2a9bec2__alert-example__zh__trading-dark__default__1440x900__state.png",
+      "scene": "alert-example",
+      "route": "/components/alert/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example tones visible"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 637,
+      "bytes": 29327,
+      "sha256": "b9a3585932228a8f4475b5a28f1e0ce1a6c5e248b365fd9ba2f5d651e0ce6edc"
+    },
+    {
+      "order": 9,
+      "file": "after-2a9bec2__empty-state-example__zh__trading-dark__default__1440x900__state.png",
+      "scene": "empty-state-example",
+      "route": "/components/empty-state/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example basic visible"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 356,
+      "bytes": 20903,
+      "sha256": "aa517e6714db20e3ac198e78749eea0a707f235f0cb36bc4a43e5fae7199a0b9"
+    },
+    {
+      "order": 10,
+      "file": "after-2a9bec2__progress-example__zh__trading-dark__default__1440x900__state.png",
+      "scene": "progress-example",
+      "route": "/components/progress/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example values visible"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 334,
+      "bytes": 28411,
+      "sha256": "7d4565d3ac6525e84ca55563a06f064ed4ae244d91933a7493d54cded98372ed"
+    },
+    {
+      "order": 11,
+      "file": "after-2a9bec2__skeleton-example__zh__trading-dark__default__1440x900__state.png",
+      "scene": "skeleton-example",
+      "route": "/components/skeleton/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example basic visible"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 305,
+      "bytes": 15635,
+      "sha256": "fcc674eea16277d301af88cc8553a712f8ee9057bca200d8982c999240e9959e"
+    },
+    {
+      "order": 12,
+      "file": "after-2a9bec2__spinner-example__zh__trading-dark__default__1440x900__state.png",
+      "scene": "spinner-example",
+      "route": "/components/spinner/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example sizes visible"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 190,
+      "bytes": 15084,
+      "sha256": "a9ab1adeba22b25353f5164f13cc6d50f8b5d5c51020e60e7548301262254aac"
+    },
+    {
+      "order": 13,
+      "file": "after-2a9bec2__toast-example__zh__trading-dark__default__1440x900__state.png",
+      "scene": "toast-example",
+      "route": "/components/toast/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example tones visible"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 198,
+      "bytes": 17960,
+      "sha256": "04dc94d8d7958b163a8390b686ab535035d759db85237b6a0b58f4975f784d9a"
+    },
+    {
+      "order": 14,
+      "file": "after-2a9bec2__alert-dialog-example__zh__trading-light__default__1440x900__state.png",
+      "scene": "alert-dialog-example",
+      "route": "/components/alert-dialog/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example basic visible"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 202,
+      "bytes": 14419,
+      "sha256": "d9d9388deab62062b1733a63cbebf68edbadb537eb3324dd63c6ad1f67a652bd"
+    },
+    {
+      "order": 15,
+      "file": "after-2a9bec2__context-menu-example__zh__trading-light__default__1440x900__state.png",
+      "scene": "context-menu-example",
+      "route": "/components/context-menu/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example basic visible"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 222,
+      "bytes": 16537,
+      "sha256": "728462fd4759f5260c60c51295c6f1c8bb65607b8aa205a9783bbf07547fd776"
+    },
+    {
+      "order": 16,
+      "file": "after-2a9bec2__dialog-example__zh__trading-light__default__1440x900__state.png",
+      "scene": "dialog-example",
+      "route": "/components/dialog/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example basic visible"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 202,
+      "bytes": 14997,
+      "sha256": "8e72e5b4a0281272717bee0cf377f8a0b606f7e47d6a0e1427b04d6c56c70b14"
+    },
+    {
+      "order": 17,
+      "file": "after-2a9bec2__drawer-example__zh__trading-light__default__1440x900__state.png",
+      "scene": "drawer-example",
+      "route": "/components/drawer/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example basic visible"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 202,
+      "bytes": 13620,
+      "sha256": "917365103c191cd0de89f32b3851cdd575c4cbcfae458711f440a2bbfc7d6440"
+    },
+    {
+      "order": 18,
+      "file": "after-2a9bec2__dropdown-menu-example__zh__trading-light__default__1440x900__state.png",
+      "scene": "dropdown-menu-example",
+      "route": "/components/dropdown-menu/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example basic visible"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 202,
+      "bytes": 12889,
+      "sha256": "0ccd997ef96449dde7653fdcd0fad5fcb6d0a8446169e6a37da6c83aaac12182"
+    },
+    {
+      "order": 19,
+      "file": "after-2a9bec2__popover-example__zh__trading-light__default__1440x900__state.png",
+      "scene": "popover-example",
+      "route": "/components/popover/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example basic visible"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 202,
+      "bytes": 15038,
+      "sha256": "cd121f9ed81446b2c6a0de97a82b44888459ff5923f82e9045009433e8c159c2"
+    },
+    {
+      "order": 20,
+      "file": "after-2a9bec2__tooltip-example__zh__trading-light__default__1440x900__state.png",
+      "scene": "tooltip-example",
+      "route": "/components/tooltip/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example basic visible"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 202,
+      "bytes": 14618,
+      "sha256": "93e753464fc1341f51ef65efa5495e0262395c4f5ffa3149f1dd39bd193e2969"
+    },
+    {
+      "order": 21,
+      "file": "after-2a9bec2__alert-example__zh__trading-light__default__1440x900__state.png",
+      "scene": "alert-example",
+      "route": "/components/alert/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example tones visible"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 637,
+      "bytes": 29298,
+      "sha256": "4e7b99c1054e1ffa2247958e8c0d189eeffa5b3f142251a304ff8780406e2125"
+    },
+    {
+      "order": 22,
+      "file": "after-2a9bec2__empty-state-example__zh__trading-light__default__1440x900__state.png",
+      "scene": "empty-state-example",
+      "route": "/components/empty-state/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example basic visible"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 356,
+      "bytes": 20840,
+      "sha256": "9821a7f2fcd8132461ae6bc861e8a11ec6ec18e688efa357f79fae9f40996555"
+    },
+    {
+      "order": 23,
+      "file": "after-2a9bec2__progress-example__zh__trading-light__default__1440x900__state.png",
+      "scene": "progress-example",
+      "route": "/components/progress/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example values visible"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 334,
+      "bytes": 28219,
+      "sha256": "3e3c1b7be4aa9fd29abc3270f9234f8392cc85f0634cfa11d55d038f24de7572"
+    },
+    {
+      "order": 24,
+      "file": "after-2a9bec2__skeleton-example__zh__trading-light__default__1440x900__state.png",
+      "scene": "skeleton-example",
+      "route": "/components/skeleton/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example basic visible"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 305,
+      "bytes": 15613,
+      "sha256": "8ceca40a6f8deb80e220794cfdde03dc4007dc753be7b187eb4451d68513d42d"
+    },
+    {
+      "order": 25,
+      "file": "after-2a9bec2__spinner-example__zh__trading-light__default__1440x900__state.png",
+      "scene": "spinner-example",
+      "route": "/components/spinner/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example sizes visible"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 190,
+      "bytes": 15172,
+      "sha256": "046fcde5734c8e02f119db6686b296911eeafc19dda3caf6d50971bbf59085a7"
+    },
+    {
+      "order": 26,
+      "file": "after-2a9bec2__toast-example__zh__trading-light__default__1440x900__state.png",
+      "scene": "toast-example",
+      "route": "/components/toast/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example tones visible"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 198,
+      "bytes": 17898,
+      "sha256": "1fc05407dbcf608d02c88e642046c30c83a3c650d4ca6f4e8a08b245ce16b30d"
+    },
+    {
+      "order": 27,
+      "file": "after-2a9bec2__dialog-open__zh__trading-dark__default__1440x900__open.png",
+      "scene": "dialog-open",
+      "route": "/components/dialog/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "open",
+      "checks": [
+        "dialog-open open"
+      ],
+      "lang": "zh",
+      "width": 512,
+      "height": 242,
+      "bytes": 8772,
+      "sha256": "4208626e4240c5182b3d5b8f10eb2ae6b8653b576e8fe7f7d415606515e75fb8"
+    },
+    {
+      "order": 28,
+      "file": "after-2a9bec2__alert-dialog-open__zh__trading-dark__default__1440x900__open.png",
+      "scene": "alert-dialog-open",
+      "route": "/components/alert-dialog/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "open",
+      "checks": [
+        "alert-dialog-open open"
+      ],
+      "lang": "zh",
+      "width": 448,
+      "height": 250,
+      "bytes": 10849,
+      "sha256": "f3ae7a5daa09339ec046c0e461a47415a075ac6d67d20096ce9f899d5a1616e2"
+    },
+    {
+      "order": 29,
+      "file": "after-2a9bec2__drawer-open__zh__trading-dark__default__1440x900__open.png",
+      "scene": "drawer-open",
+      "route": "/components/drawer/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "open",
+      "checks": [
+        "drawer-open open"
+      ],
+      "lang": "zh",
+      "width": 448,
+      "height": 900,
+      "bytes": 9288,
+      "sha256": "a903e589e104effaf49a80f5e239c2587997f72666fabd2a110e5cff3497c43f"
+    },
+    {
+      "order": 30,
+      "file": "after-2a9bec2__dropdown-menu-open__zh__trading-dark__default__1440x900__open.png",
+      "scene": "dropdown-menu-open",
+      "route": "/components/dropdown-menu/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "open",
+      "checks": [
+        "dropdown-menu-open open"
+      ],
+      "lang": "zh",
+      "width": 160,
+      "height": 235,
+      "bytes": 5396,
+      "sha256": "bebe1368b18329b9b39fe4efc5b96f1f281e644a91fcce06c62699d2b075b725"
+    },
+    {
+      "order": 31,
+      "file": "after-2a9bec2__context-menu-open__zh__trading-dark__default__1440x900__open.png",
+      "scene": "context-menu-open",
+      "route": "/components/context-menu/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "open",
+      "checks": [
+        "context-menu-open open"
+      ],
+      "lang": "zh",
+      "width": 160,
+      "height": 115,
+      "bytes": 3095,
+      "sha256": "43708bef61bea7760ff6178138c74f6ade0795b2ab0e2f6a615b078bbaa20e59"
+    },
+    {
+      "order": 32,
+      "file": "after-2a9bec2__popover-open__zh__trading-dark__default__1440x900__open.png",
+      "scene": "popover-open",
+      "route": "/components/popover/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "open",
+      "checks": [
+        "popover-open open"
+      ],
+      "lang": "zh",
+      "width": 160,
+      "height": 85,
+      "bytes": 3429,
+      "sha256": "2833629359d3a5e8b8671365715f1cc5606e16db11f2b22f70536542345d6ab0"
+    },
+    {
+      "order": 33,
+      "file": "after-2a9bec2__tooltip-open__zh__trading-dark__default__1440x900__open.png",
+      "scene": "tooltip-open",
+      "route": "/components/tooltip/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "open",
+      "checks": [
+        "tooltip-open open"
+      ],
+      "lang": "zh",
+      "width": 245,
+      "height": 29,
+      "bytes": 2774,
+      "sha256": "cca3145d36ab94fd983092479d1c6f07c956faa04eb88cee8fffeb95e99dc5c5"
+    },
+    {
+      "order": 34,
+      "file": "after-2a9bec2__dialog-open__zh__trading-light__default__1440x900__open.png",
+      "scene": "dialog-open",
+      "route": "/components/dialog/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "open",
+      "checks": [
+        "dialog-open open"
+      ],
+      "lang": "zh",
+      "width": 512,
+      "height": 242,
+      "bytes": 8806,
+      "sha256": "d431092781d2201d8b9a9de478ced94591bc22d40e3bd540403d274db32b0684"
+    },
+    {
+      "order": 35,
+      "file": "after-2a9bec2__alert-dialog-open__zh__trading-light__default__1440x900__open.png",
+      "scene": "alert-dialog-open",
+      "route": "/components/alert-dialog/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "open",
+      "checks": [
+        "alert-dialog-open open"
+      ],
+      "lang": "zh",
+      "width": 448,
+      "height": 250,
+      "bytes": 10789,
+      "sha256": "9a62280170489a5cc469120677c3ead085b4a63f80c46232e9b2088f078882d7"
+    },
+    {
+      "order": 36,
+      "file": "after-2a9bec2__drawer-open__zh__trading-light__default__1440x900__open.png",
+      "scene": "drawer-open",
+      "route": "/components/drawer/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "open",
+      "checks": [
+        "drawer-open open"
+      ],
+      "lang": "zh",
+      "width": 448,
+      "height": 900,
+      "bytes": 9211,
+      "sha256": "5a9b234ae9c7559833191f597d389c7168881ea1f7924556742afffba02c1cec"
+    },
+    {
+      "order": 37,
+      "file": "after-2a9bec2__dropdown-menu-open__zh__trading-light__default__1440x900__open.png",
+      "scene": "dropdown-menu-open",
+      "route": "/components/dropdown-menu/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "open",
+      "checks": [
+        "dropdown-menu-open open"
+      ],
+      "lang": "zh",
+      "width": 160,
+      "height": 235,
+      "bytes": 5336,
+      "sha256": "6b464929f3ede63dd2c17368d372b48e8bdc9cc645cd42e10bed01ae1e17e81f"
+    },
+    {
+      "order": 38,
+      "file": "after-2a9bec2__context-menu-open__zh__trading-light__default__1440x900__open.png",
+      "scene": "context-menu-open",
+      "route": "/components/context-menu/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "open",
+      "checks": [
+        "context-menu-open open"
+      ],
+      "lang": "zh",
+      "width": 160,
+      "height": 115,
+      "bytes": 3063,
+      "sha256": "6a6e65b616eb59188a0a1da7470d5c2e94d1ade2b9ecf356296a6118e9419477"
+    },
+    {
+      "order": 39,
+      "file": "after-2a9bec2__popover-open__zh__trading-light__default__1440x900__open.png",
+      "scene": "popover-open",
+      "route": "/components/popover/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "open",
+      "checks": [
+        "popover-open open"
+      ],
+      "lang": "zh",
+      "width": 160,
+      "height": 85,
+      "bytes": 3409,
+      "sha256": "8ff408fc74894e2e8385c7bb2216ff4c2e89278052100cc220c96afb647e5314"
+    },
+    {
+      "order": 40,
+      "file": "after-2a9bec2__tooltip-open__zh__trading-light__default__1440x900__open.png",
+      "scene": "tooltip-open",
+      "route": "/components/tooltip/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "open",
+      "checks": [
+        "tooltip-open open"
+      ],
+      "lang": "zh",
+      "width": 245,
+      "height": 29,
+      "bytes": 2957,
+      "sha256": "efa164d050472126d441afeba467404e8cd3353acda80339687d92d0848e608a"
+    },
+    {
+      "order": 41,
+      "file": "after-2a9bec2__dropdown-menu-narrow__zh__trading-dark__default__390x844__open.png",
+      "scene": "dropdown-menu-narrow",
+      "route": "/components/dropdown-menu/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "open",
+      "checks": [
+        "dropdown-menu-narrow inside 390x844"
+      ],
+      "lang": "zh",
+      "width": 160,
+      "height": 235,
+      "bytes": 5396,
+      "sha256": "bebe1368b18329b9b39fe4efc5b96f1f281e644a91fcce06c62699d2b075b725"
+    },
+    {
+      "order": 42,
+      "file": "after-2a9bec2__context-menu-narrow__zh__trading-dark__default__390x844__open.png",
+      "scene": "context-menu-narrow",
+      "route": "/components/context-menu/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "open",
+      "checks": [
+        "context-menu-narrow inside 390x844"
+      ],
+      "lang": "zh",
+      "width": 160,
+      "height": 115,
+      "bytes": 3093,
+      "sha256": "4b2f5d604b321d90c1a49516f466fa037c9d8c40ce94acb80e46454ad26301fc"
+    },
+    {
+      "order": 43,
+      "file": "after-2a9bec2__tooltip-narrow__zh__trading-dark__default__390x844__open.png",
+      "scene": "tooltip-narrow",
+      "route": "/components/tooltip/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "open",
+      "checks": [
+        "tooltip-narrow inside 390x844"
+      ],
+      "lang": "zh",
+      "width": 245,
+      "height": 29,
+      "bytes": 2813,
+      "sha256": "39d1909d01aee4db69714e9b20fd39f9d5701fa52e5bae81194e439f50284cb5"
+    },
+    {
+      "order": 44,
+      "file": "after-2a9bec2__dialog-narrow__zh__trading-dark__default__390x844__open.png",
+      "scene": "dialog-narrow",
+      "route": "/components/dialog/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "open",
+      "checks": [
+        "dialog-narrow inside 390x844"
+      ],
+      "lang": "zh",
+      "width": 358,
+      "height": 242,
+      "bytes": 9157,
+      "sha256": "4814e1e46d361fdbc6a19df227e269c8861ed9b6ec5f91bd24fc808a8ad6ab1b"
+    },
+    {
+      "order": 45,
+      "file": "after-2a9bec2__alert-dialog-narrow__zh__trading-dark__default__390x844__open.png",
+      "scene": "alert-dialog-narrow",
+      "route": "/components/alert-dialog/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "open",
+      "checks": [
+        "alert-dialog-narrow inside 390x844"
+      ],
+      "lang": "zh",
+      "width": 358,
+      "height": 250,
+      "bytes": 11487,
+      "sha256": "a68db845a6c915d00bf12fdde8fd842b86e48f9987719d1733a72a9461ed7fca"
+    },
+    {
+      "order": 46,
+      "file": "after-2a9bec2__drawer-narrow__zh__trading-dark__default__390x844__open.png",
+      "scene": "drawer-narrow",
+      "route": "/components/drawer/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "open",
+      "checks": [
+        "drawer-narrow inside 390x844"
+      ],
+      "lang": "zh",
+      "width": 390,
+      "height": 844,
+      "bytes": 9067,
+      "sha256": "19eff7f67d364de787160191a91e3c01a9d3009322562c7a1546cdc073fc0376"
+    },
+    {
+      "order": 47,
+      "file": "after-2a9bec2__dropdown-menu-narrow__zh__trading-light__default__390x844__open.png",
+      "scene": "dropdown-menu-narrow",
+      "route": "/components/dropdown-menu/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "open",
+      "checks": [
+        "dropdown-menu-narrow inside 390x844"
+      ],
+      "lang": "zh",
+      "width": 160,
+      "height": 235,
+      "bytes": 5336,
+      "sha256": "6b464929f3ede63dd2c17368d372b48e8bdc9cc645cd42e10bed01ae1e17e81f"
+    },
+    {
+      "order": 48,
+      "file": "after-2a9bec2__context-menu-narrow__zh__trading-light__default__390x844__open.png",
+      "scene": "context-menu-narrow",
+      "route": "/components/context-menu/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "open",
+      "checks": [
+        "context-menu-narrow inside 390x844"
+      ],
+      "lang": "zh",
+      "width": 160,
+      "height": 115,
+      "bytes": 3059,
+      "sha256": "38d93e81cc3d127708f49baf34720f669f84c829160ceb62b2cff976d171c864"
+    },
+    {
+      "order": 49,
+      "file": "after-2a9bec2__tooltip-narrow__zh__trading-light__default__390x844__open.png",
+      "scene": "tooltip-narrow",
+      "route": "/components/tooltip/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "open",
+      "checks": [
+        "tooltip-narrow inside 390x844"
+      ],
+      "lang": "zh",
+      "width": 245,
+      "height": 29,
+      "bytes": 2998,
+      "sha256": "384cc9912c95475ab4b9a2ab0f151d89f02f8624172f9e4091e91851f75bf657"
+    },
+    {
+      "order": 50,
+      "file": "after-2a9bec2__dialog-narrow__zh__trading-light__default__390x844__open.png",
+      "scene": "dialog-narrow",
+      "route": "/components/dialog/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "open",
+      "checks": [
+        "dialog-narrow inside 390x844"
+      ],
+      "lang": "zh",
+      "width": 358,
+      "height": 242,
+      "bytes": 9169,
+      "sha256": "84e1b345ec038b317aee415b97d6f123026aaf54fde0c2189b32cf3151c7883d"
+    },
+    {
+      "order": 51,
+      "file": "after-2a9bec2__alert-dialog-narrow__zh__trading-light__default__390x844__open.png",
+      "scene": "alert-dialog-narrow",
+      "route": "/components/alert-dialog/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "open",
+      "checks": [
+        "alert-dialog-narrow inside 390x844"
+      ],
+      "lang": "zh",
+      "width": 358,
+      "height": 250,
+      "bytes": 11379,
+      "sha256": "6f1302391455e991e6d8563bf4027968de32b0c7b0d37ad895ccc97123bf6ace"
+    },
+    {
+      "order": 52,
+      "file": "after-2a9bec2__drawer-narrow__zh__trading-light__default__390x844__open.png",
+      "scene": "drawer-narrow",
+      "route": "/components/drawer/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "open",
+      "checks": [
+        "drawer-narrow inside 390x844"
+      ],
+      "lang": "zh",
+      "width": 390,
+      "height": 844,
+      "bytes": 8996,
+      "sha256": "ce2a1ef33914c5a78d4a2d71c1ee4643f67c3d466c0ea3ec7052c4c9e3f57809"
+    },
+    {
+      "order": 53,
+      "file": "after-2a9bec2__dropdown-menu-narrow__zh__trading-dark__default__320x844__open.png",
+      "scene": "dropdown-menu-narrow",
+      "route": "/components/dropdown-menu/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "320x844",
+      "state": "open",
+      "checks": [
+        "dropdown-menu-narrow inside 320x844"
+      ],
+      "lang": "zh",
+      "width": 160,
+      "height": 235,
+      "bytes": 5396,
+      "sha256": "bebe1368b18329b9b39fe4efc5b96f1f281e644a91fcce06c62699d2b075b725"
+    },
+    {
+      "order": 54,
+      "file": "after-2a9bec2__context-menu-narrow__zh__trading-dark__default__320x844__open.png",
+      "scene": "context-menu-narrow",
+      "route": "/components/context-menu/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "320x844",
+      "state": "open",
+      "checks": [
+        "context-menu-narrow inside 320x844"
+      ],
+      "lang": "zh",
+      "width": 160,
+      "height": 115,
+      "bytes": 3096,
+      "sha256": "1b2d0b51fe3f58bf6031ab5b41f003bfe8b899e8e5b1f01cc2ac06aca6bee0f1"
+    },
+    {
+      "order": 55,
+      "file": "after-2a9bec2__tooltip-narrow__zh__trading-dark__default__320x844__open.png",
+      "scene": "tooltip-narrow",
+      "route": "/components/tooltip/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "320x844",
+      "state": "open",
+      "checks": [
+        "tooltip-narrow inside 320x844"
+      ],
+      "lang": "zh",
+      "width": 245,
+      "height": 29,
+      "bytes": 2781,
+      "sha256": "10480ad152ebdf03ba093189339d1590d5a591550c4526a4314b88c702ff63bd"
+    },
+    {
+      "order": 56,
+      "file": "after-2a9bec2__dialog-narrow__zh__trading-dark__default__320x844__open.png",
+      "scene": "dialog-narrow",
+      "route": "/components/dialog/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "320x844",
+      "state": "open",
+      "checks": [
+        "dialog-narrow inside 320x844"
+      ],
+      "lang": "zh",
+      "width": 288,
+      "height": 242,
+      "bytes": 8864,
+      "sha256": "0dd5f84a60463bb098c0dd6c202766e962a44c0578fcd66e7c3763a1095d5d80"
+    },
+    {
+      "order": 57,
+      "file": "after-2a9bec2__alert-dialog-narrow__zh__trading-dark__default__320x844__open.png",
+      "scene": "alert-dialog-narrow",
+      "route": "/components/alert-dialog/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "320x844",
+      "state": "open",
+      "checks": [
+        "alert-dialog-narrow inside 320x844"
+      ],
+      "lang": "zh",
+      "width": 288,
+      "height": 268,
+      "bytes": 10570,
+      "sha256": "d8d9d7b1890a7137666a708aa7b6377bbc0fdc93ba2d51de7d536f154b3080c0"
+    },
+    {
+      "order": 58,
+      "file": "after-2a9bec2__drawer-narrow__zh__trading-dark__default__320x844__open.png",
+      "scene": "drawer-narrow",
+      "route": "/components/drawer/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "320x844",
+      "state": "open",
+      "checks": [
+        "drawer-narrow inside 320x844"
+      ],
+      "lang": "zh",
+      "width": 320,
+      "height": 844,
+      "bytes": 8675,
+      "sha256": "42855ac942b9a9fd8551b5e334edb17760049aacdcf9e9f6fffdcd801bf1b1e7"
+    },
+    {
+      "order": 59,
+      "file": "after-2a9bec2__dropdown-menu-narrow__zh__trading-light__default__320x844__open.png",
+      "scene": "dropdown-menu-narrow",
+      "route": "/components/dropdown-menu/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "320x844",
+      "state": "open",
+      "checks": [
+        "dropdown-menu-narrow inside 320x844"
+      ],
+      "lang": "zh",
+      "width": 160,
+      "height": 235,
+      "bytes": 5336,
+      "sha256": "6b464929f3ede63dd2c17368d372b48e8bdc9cc645cd42e10bed01ae1e17e81f"
+    },
+    {
+      "order": 60,
+      "file": "after-2a9bec2__context-menu-narrow__zh__trading-light__default__320x844__open.png",
+      "scene": "context-menu-narrow",
+      "route": "/components/context-menu/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "320x844",
+      "state": "open",
+      "checks": [
+        "context-menu-narrow inside 320x844"
+      ],
+      "lang": "zh",
+      "width": 160,
+      "height": 115,
+      "bytes": 3068,
+      "sha256": "9aa5ac1d2a5e5c447a7be5215af76aea1f1cff7aad4a9986dd1cd1a39081677a"
+    },
+    {
+      "order": 61,
+      "file": "after-2a9bec2__tooltip-narrow__zh__trading-light__default__320x844__open.png",
+      "scene": "tooltip-narrow",
+      "route": "/components/tooltip/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "320x844",
+      "state": "open",
+      "checks": [
+        "tooltip-narrow inside 320x844"
+      ],
+      "lang": "zh",
+      "width": 245,
+      "height": 29,
+      "bytes": 2958,
+      "sha256": "446f7d653dab65165635b468668f7b8032ca5e456a21a51e022a3939449869d7"
+    },
+    {
+      "order": 62,
+      "file": "after-2a9bec2__dialog-narrow__zh__trading-light__default__320x844__open.png",
+      "scene": "dialog-narrow",
+      "route": "/components/dialog/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "320x844",
+      "state": "open",
+      "checks": [
+        "dialog-narrow inside 320x844"
+      ],
+      "lang": "zh",
+      "width": 288,
+      "height": 242,
+      "bytes": 8857,
+      "sha256": "139c0e297dad98fcba273c0abf98b3c96025e2eeb2909517289fc3af4665cc55"
+    },
+    {
+      "order": 63,
+      "file": "after-2a9bec2__alert-dialog-narrow__zh__trading-light__default__320x844__open.png",
+      "scene": "alert-dialog-narrow",
+      "route": "/components/alert-dialog/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "320x844",
+      "state": "open",
+      "checks": [
+        "alert-dialog-narrow inside 320x844"
+      ],
+      "lang": "zh",
+      "width": 288,
+      "height": 268,
+      "bytes": 10547,
+      "sha256": "1781c74023d704b9c28a0b598cadba4bf1d9a695d5ef141cefd00d6965da9595"
+    },
+    {
+      "order": 64,
+      "file": "after-2a9bec2__drawer-narrow__zh__trading-light__default__320x844__open.png",
+      "scene": "drawer-narrow",
+      "route": "/components/drawer/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "320x844",
+      "state": "open",
+      "checks": [
+        "drawer-narrow inside 320x844"
+      ],
+      "lang": "zh",
+      "width": 320,
+      "height": 844,
+      "bytes": 8618,
+      "sha256": "b955bebad7d0b9d763bca68f53dcbbf99b1aa736d8c6c939e7f7968a9e23f753"
+    },
+    {
+      "order": 65,
+      "file": "after-2a9bec2__design-system__zh__trading-dark__compact__1280x800__full.png",
+      "scene": "design-system",
+      "route": "/design-system/",
+      "theme": "trading-dark",
+      "density": "compact",
+      "viewport": "1280x800",
+      "state": "full",
+      "checks": [],
+      "lang": "zh",
+      "width": 1280,
+      "height": 8281,
+      "bytes": 1026133,
+      "sha256": "827c796225aeb0af7095557caa0751f7f8b9b2418a53058f736996cb71fabc95"
+    },
+    {
+      "order": 66,
+      "file": "after-2a9bec2__design-system__zh__trading-dark__default__1280x800__full.png",
+      "scene": "design-system",
+      "route": "/design-system/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1280x800",
+      "state": "full",
+      "checks": [],
+      "lang": "zh",
+      "width": 1280,
+      "height": 8583,
+      "bytes": 1030410,
+      "sha256": "689c02814e442a01ff467c474c2045f3c44b2257055628e2867b044c25ee7ab3"
+    },
+    {
+      "order": 67,
+      "file": "after-2a9bec2__design-system__zh__trading-dark__comfortable__1280x800__full.png",
+      "scene": "design-system",
+      "route": "/design-system/",
+      "theme": "trading-dark",
+      "density": "comfortable",
+      "viewport": "1280x800",
+      "state": "full",
+      "checks": [],
+      "lang": "zh",
+      "width": 1280,
+      "height": 8927,
+      "bytes": 1038486,
+      "sha256": "b93f3a94452ba963ace3b997566e627a92990461428e7a4115163dda5d0169f9"
+    },
+    {
+      "order": 68,
+      "file": "after-2a9bec2__design-system__zh__trading-light__compact__1280x800__full.png",
+      "scene": "design-system",
+      "route": "/design-system/",
+      "theme": "trading-light",
+      "density": "compact",
+      "viewport": "1280x800",
+      "state": "full",
+      "checks": [],
+      "lang": "zh",
+      "width": 1280,
+      "height": 8281,
+      "bytes": 1016895,
+      "sha256": "71f6303464d22b15f80c5ad4aa97c6e8242edf6f49812c237da68b963fa78266"
+    },
+    {
+      "order": 69,
+      "file": "after-2a9bec2__design-system__zh__trading-light__default__1280x800__full.png",
+      "scene": "design-system",
+      "route": "/design-system/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1280x800",
+      "state": "full",
+      "checks": [],
+      "lang": "zh",
+      "width": 1280,
+      "height": 8583,
+      "bytes": 1019922,
+      "sha256": "858a286efeeabaf60be1b47c77ef39080041fc61755fa1aacbc6a8039f788e33"
+    },
+    {
+      "order": 70,
+      "file": "after-2a9bec2__design-system__zh__trading-light__comfortable__1280x800__full.png",
+      "scene": "design-system",
+      "route": "/design-system/",
+      "theme": "trading-light",
+      "density": "comfortable",
+      "viewport": "1280x800",
+      "state": "full",
+      "checks": [],
+      "lang": "zh",
+      "width": 1280,
+      "height": 8927,
+      "bytes": 1029535,
+      "sha256": "cd752b94241fbaa97c4d60807f5afee374cb9070fea9f8e67ea58e2e35e801ac"
+    },
+    {
+      "order": 71,
+      "file": "after-2a9bec2__design-system__en__trading-dark__compact__1280x800__full.png",
+      "scene": "design-system",
+      "route": "/en/design-system/",
+      "theme": "trading-dark",
+      "density": "compact",
+      "viewport": "1280x800",
+      "state": "full",
+      "checks": [],
+      "lang": "en",
+      "width": 1280,
+      "height": 8509,
+      "bytes": 1004111,
+      "sha256": "a696e0013cb6fc1744e2acbb97b998e3f0d6c2823d27d30a96d5f50356685a22"
+    },
+    {
+      "order": 72,
+      "file": "after-2a9bec2__design-system__en__trading-dark__default__1280x800__full.png",
+      "scene": "design-system",
+      "route": "/en/design-system/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1280x800",
+      "state": "full",
+      "checks": [],
+      "lang": "en",
+      "width": 1280,
+      "height": 8804,
+      "bytes": 1007001,
+      "sha256": "e0ef0ed365ab4cb65f65b5e16cefc886153f85789fbabb9cc8b17c4b75441f15"
+    },
+    {
+      "order": 73,
+      "file": "after-2a9bec2__design-system__en__trading-dark__comfortable__1280x800__full.png",
+      "scene": "design-system",
+      "route": "/en/design-system/",
+      "theme": "trading-dark",
+      "density": "comfortable",
+      "viewport": "1280x800",
+      "state": "full",
+      "checks": [],
+      "lang": "en",
+      "width": 1280,
+      "height": 9140,
+      "bytes": 1019311,
+      "sha256": "8173044220dcb1acfa8a53d5ef83b04d2e2f2d12e576d6d564ddc4cab588fe2d"
+    },
+    {
+      "order": 74,
+      "file": "after-2a9bec2__design-system__en__trading-light__compact__1280x800__full.png",
+      "scene": "design-system",
+      "route": "/en/design-system/",
+      "theme": "trading-light",
+      "density": "compact",
+      "viewport": "1280x800",
+      "state": "full",
+      "checks": [],
+      "lang": "en",
+      "width": 1280,
+      "height": 8509,
+      "bytes": 996008,
+      "sha256": "c5eadcd6898c3e0d38a3b76a41edaa93ce4ea3bbc8fb87f0a474089f34ef59cc"
+    },
+    {
+      "order": 75,
+      "file": "after-2a9bec2__design-system__en__trading-light__default__1280x800__full.png",
+      "scene": "design-system",
+      "route": "/en/design-system/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1280x800",
+      "state": "full",
+      "checks": [],
+      "lang": "en",
+      "width": 1280,
+      "height": 8804,
+      "bytes": 998483,
+      "sha256": "7e75fafde68322a23dca2f2d374f87ddaf45608b7140c5efba0bd660985a3795"
+    },
+    {
+      "order": 76,
+      "file": "after-2a9bec2__design-system__en__trading-light__comfortable__1280x800__full.png",
+      "scene": "design-system",
+      "route": "/en/design-system/",
+      "theme": "trading-light",
+      "density": "comfortable",
+      "viewport": "1280x800",
+      "state": "full",
+      "checks": [],
+      "lang": "en",
+      "width": 1280,
+      "height": 9140,
+      "bytes": 1010901,
+      "sha256": "4afbc59ffca485f745190de8a343f5fca3a49344ac6856f6c53b450ff69c2c4c"
+    },
+    {
+      "order": 77,
+      "file": "after-2a9bec2__p2-density-alert-dialog-example__zh__trading-dark__compact__1440x900__state.png",
+      "scene": "alert-dialog-density-example",
+      "route": "/components/alert-dialog/",
+      "theme": "trading-dark",
+      "density": "compact",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example basic at compact"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 198,
+      "bytes": 14423,
+      "sha256": "9812a830341d49a034aa26e46b79031798ed931fe590eae30601ca8ec36be33b"
+    },
+    {
+      "order": 78,
+      "file": "after-2a9bec2__p2-density-context-menu-example__zh__trading-dark__compact__1440x900__state.png",
+      "scene": "context-menu-density-example",
+      "route": "/components/context-menu/",
+      "theme": "trading-dark",
+      "density": "compact",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example basic at compact"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 218,
+      "bytes": 16376,
+      "sha256": "bf54fc6519ea9d005d4690c7ee73d45155be5f9d673b270e2be46b4583bfd07e"
+    },
+    {
+      "order": 79,
+      "file": "after-2a9bec2__p2-density-dialog-example__zh__trading-dark__compact__1440x900__state.png",
+      "scene": "dialog-density-example",
+      "route": "/components/dialog/",
+      "theme": "trading-dark",
+      "density": "compact",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example basic at compact"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 198,
+      "bytes": 14914,
+      "sha256": "68b8b8f88c52fd12f750fdd64caca149764f081058a401b1d0e1cccd5b9e3b0d"
+    },
+    {
+      "order": 80,
+      "file": "after-2a9bec2__p2-density-drawer-example__zh__trading-dark__compact__1440x900__state.png",
+      "scene": "drawer-density-example",
+      "route": "/components/drawer/",
+      "theme": "trading-dark",
+      "density": "compact",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example basic at compact"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 198,
+      "bytes": 13641,
+      "sha256": "64ff3defa27f2a2e4d934741b47e09ad4e7e97e3c75ae1ce3af3fe4bd56b6f5c"
+    },
+    {
+      "order": 81,
+      "file": "after-2a9bec2__p2-density-dropdown-menu-example__zh__trading-dark__compact__1440x900__state.png",
+      "scene": "dropdown-menu-density-example",
+      "route": "/components/dropdown-menu/",
+      "theme": "trading-dark",
+      "density": "compact",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example basic at compact"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 198,
+      "bytes": 12907,
+      "sha256": "1c4d92cb3467464f88178acc6f0640d3a8b3dd73638d3bab552dea90e32ac72f"
+    },
+    {
+      "order": 82,
+      "file": "after-2a9bec2__p2-density-popover-example__zh__trading-dark__compact__1440x900__state.png",
+      "scene": "popover-density-example",
+      "route": "/components/popover/",
+      "theme": "trading-dark",
+      "density": "compact",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example basic at compact"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 198,
+      "bytes": 15074,
+      "sha256": "87f381594b76875fc66992bcbbd488d2a6687a4693e0dee6905a5a859a34e901"
+    },
+    {
+      "order": 83,
+      "file": "after-2a9bec2__p2-density-tooltip-example__zh__trading-dark__compact__1440x900__state.png",
+      "scene": "tooltip-density-example",
+      "route": "/components/tooltip/",
+      "theme": "trading-dark",
+      "density": "compact",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example basic at compact"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 198,
+      "bytes": 14701,
+      "sha256": "c3cf4e71062f1603e11435e09d4462bc0ac38ce35eb1186ee209aba040b2b64b"
+    },
+    {
+      "order": 84,
+      "file": "after-2a9bec2__p2-density-alert-example__zh__trading-dark__compact__1440x900__state.png",
+      "scene": "alert-density-example",
+      "route": "/components/alert/",
+      "theme": "trading-dark",
+      "density": "compact",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example tones at compact"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 637,
+      "bytes": 29327,
+      "sha256": "b9a3585932228a8f4475b5a28f1e0ce1a6c5e248b365fd9ba2f5d651e0ce6edc"
+    },
+    {
+      "order": 85,
+      "file": "after-2a9bec2__p2-density-empty-state-example__zh__trading-dark__compact__1440x900__state.png",
+      "scene": "empty-state-density-example",
+      "route": "/components/empty-state/",
+      "theme": "trading-dark",
+      "density": "compact",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example basic at compact"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 352,
+      "bytes": 20854,
+      "sha256": "29941fa6761eb21112f2d88c6913f0461379660ff4ef7c91fc35e20a96af698a"
+    },
+    {
+      "order": 86,
+      "file": "after-2a9bec2__p2-density-progress-example__zh__trading-dark__compact__1440x900__state.png",
+      "scene": "progress-density-example",
+      "route": "/components/progress/",
+      "theme": "trading-dark",
+      "density": "compact",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example values at compact"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 334,
+      "bytes": 28411,
+      "sha256": "7d4565d3ac6525e84ca55563a06f064ed4ae244d91933a7493d54cded98372ed"
+    },
+    {
+      "order": 87,
+      "file": "after-2a9bec2__p2-density-skeleton-example__zh__trading-dark__compact__1440x900__state.png",
+      "scene": "skeleton-density-example",
+      "route": "/components/skeleton/",
+      "theme": "trading-dark",
+      "density": "compact",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example basic at compact"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 305,
+      "bytes": 15635,
+      "sha256": "fcc674eea16277d301af88cc8553a712f8ee9057bca200d8982c999240e9959e"
+    },
+    {
+      "order": 88,
+      "file": "after-2a9bec2__p2-density-spinner-example__zh__trading-dark__compact__1440x900__state.png",
+      "scene": "spinner-density-example",
+      "route": "/components/spinner/",
+      "theme": "trading-dark",
+      "density": "compact",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example sizes at compact"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 190,
+      "bytes": 15084,
+      "sha256": "a9ab1adeba22b25353f5164f13cc6d50f8b5d5c51020e60e7548301262254aac"
+    },
+    {
+      "order": 89,
+      "file": "after-2a9bec2__p2-density-toast-example__zh__trading-dark__compact__1440x900__state.png",
+      "scene": "toast-density-example",
+      "route": "/components/toast/",
+      "theme": "trading-dark",
+      "density": "compact",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example tones at compact"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 194,
+      "bytes": 17902,
+      "sha256": "f9f9298d8cc03914631f29a27827c0677b87dd6ec79491a65aca8b371686cc2b"
+    },
+    {
+      "order": 90,
+      "file": "after-2a9bec2__p2-density-alert-dialog-example__zh__trading-dark__default__1440x900__state.png",
+      "scene": "alert-dialog-density-example",
+      "route": "/components/alert-dialog/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example basic at default"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 202,
+      "bytes": 14473,
+      "sha256": "774391ac67e30cfd3173edbf95a75b21ad09c6febadb456c8b7650f4cf966186"
+    },
+    {
+      "order": 91,
+      "file": "after-2a9bec2__p2-density-context-menu-example__zh__trading-dark__default__1440x900__state.png",
+      "scene": "context-menu-density-example",
+      "route": "/components/context-menu/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example basic at default"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 222,
+      "bytes": 16480,
+      "sha256": "d231f29d31f383213eb43fa3bdc7dfb45b6ac9520631a7629a2c5d0ba1753738"
+    },
+    {
+      "order": 92,
+      "file": "after-2a9bec2__p2-density-dialog-example__zh__trading-dark__default__1440x900__state.png",
+      "scene": "dialog-density-example",
+      "route": "/components/dialog/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example basic at default"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 202,
+      "bytes": 14958,
+      "sha256": "8463f94fb003dd95d7cfb33fadefa1d124bba1282b826cdf58b4cf320e78a15f"
+    },
+    {
+      "order": 93,
+      "file": "after-2a9bec2__p2-density-drawer-example__zh__trading-dark__default__1440x900__state.png",
+      "scene": "drawer-density-example",
+      "route": "/components/drawer/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example basic at default"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 202,
+      "bytes": 13623,
+      "sha256": "17027b41c1f27f4ae440eb103b19b12a045daf217b298130f0449db26e6a6787"
+    },
+    {
+      "order": 94,
+      "file": "after-2a9bec2__p2-density-dropdown-menu-example__zh__trading-dark__default__1440x900__state.png",
+      "scene": "dropdown-menu-density-example",
+      "route": "/components/dropdown-menu/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example basic at default"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 202,
+      "bytes": 12918,
+      "sha256": "7741157d57c3059c25a8ddf2cd67e444fb65c1b7f74b43204b3a074f256902f6"
+    },
+    {
+      "order": 95,
+      "file": "after-2a9bec2__p2-density-popover-example__zh__trading-dark__default__1440x900__state.png",
+      "scene": "popover-density-example",
+      "route": "/components/popover/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example basic at default"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 202,
+      "bytes": 15071,
+      "sha256": "69ee9d9f2ba08cd8a163fa82f05e05c39bcd56a18fdfc6929b2c75e4923d1f9a"
+    },
+    {
+      "order": 96,
+      "file": "after-2a9bec2__p2-density-tooltip-example__zh__trading-dark__default__1440x900__state.png",
+      "scene": "tooltip-density-example",
+      "route": "/components/tooltip/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example basic at default"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 202,
+      "bytes": 14645,
+      "sha256": "5094a752b227560d09290de49a2b857f4450b881c6b759b2343e4eaef63a49d5"
+    },
+    {
+      "order": 97,
+      "file": "after-2a9bec2__p2-density-alert-example__zh__trading-dark__default__1440x900__state.png",
+      "scene": "alert-density-example",
+      "route": "/components/alert/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example tones at default"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 637,
+      "bytes": 29327,
+      "sha256": "b9a3585932228a8f4475b5a28f1e0ce1a6c5e248b365fd9ba2f5d651e0ce6edc"
+    },
+    {
+      "order": 98,
+      "file": "after-2a9bec2__p2-density-empty-state-example__zh__trading-dark__default__1440x900__state.png",
+      "scene": "empty-state-density-example",
+      "route": "/components/empty-state/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example basic at default"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 356,
+      "bytes": 20903,
+      "sha256": "aa517e6714db20e3ac198e78749eea0a707f235f0cb36bc4a43e5fae7199a0b9"
+    },
+    {
+      "order": 99,
+      "file": "after-2a9bec2__p2-density-progress-example__zh__trading-dark__default__1440x900__state.png",
+      "scene": "progress-density-example",
+      "route": "/components/progress/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example values at default"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 334,
+      "bytes": 28411,
+      "sha256": "7d4565d3ac6525e84ca55563a06f064ed4ae244d91933a7493d54cded98372ed"
+    },
+    {
+      "order": 100,
+      "file": "after-2a9bec2__p2-density-skeleton-example__zh__trading-dark__default__1440x900__state.png",
+      "scene": "skeleton-density-example",
+      "route": "/components/skeleton/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example basic at default"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 305,
+      "bytes": 15635,
+      "sha256": "fcc674eea16277d301af88cc8553a712f8ee9057bca200d8982c999240e9959e"
+    },
+    {
+      "order": 101,
+      "file": "after-2a9bec2__p2-density-spinner-example__zh__trading-dark__default__1440x900__state.png",
+      "scene": "spinner-density-example",
+      "route": "/components/spinner/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example sizes at default"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 190,
+      "bytes": 15084,
+      "sha256": "a9ab1adeba22b25353f5164f13cc6d50f8b5d5c51020e60e7548301262254aac"
+    },
+    {
+      "order": 102,
+      "file": "after-2a9bec2__p2-density-toast-example__zh__trading-dark__default__1440x900__state.png",
+      "scene": "toast-density-example",
+      "route": "/components/toast/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example tones at default"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 198,
+      "bytes": 17960,
+      "sha256": "04dc94d8d7958b163a8390b686ab535035d759db85237b6a0b58f4975f784d9a"
+    },
+    {
+      "order": 103,
+      "file": "after-2a9bec2__p2-density-alert-dialog-example__zh__trading-dark__comfortable__1440x900__state.png",
+      "scene": "alert-dialog-density-example",
+      "route": "/components/alert-dialog/",
+      "theme": "trading-dark",
+      "density": "comfortable",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example basic at comfortable"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 206,
+      "bytes": 14547,
+      "sha256": "c887206871a99db1baecb5257ffcbfbc8b82e12095f8acf6231536d3cceb4def"
+    },
+    {
+      "order": 104,
+      "file": "after-2a9bec2__p2-density-context-menu-example__zh__trading-dark__comfortable__1440x900__state.png",
+      "scene": "context-menu-density-example",
+      "route": "/components/context-menu/",
+      "theme": "trading-dark",
+      "density": "comfortable",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example basic at comfortable"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 226,
+      "bytes": 15727,
+      "sha256": "64d0f1731f745933da58af8af11023a643ce6e5a0b6a0c38948391fe5f6e655f"
+    },
+    {
+      "order": 105,
+      "file": "after-2a9bec2__p2-density-dialog-example__zh__trading-dark__comfortable__1440x900__state.png",
+      "scene": "dialog-density-example",
+      "route": "/components/dialog/",
+      "theme": "trading-dark",
+      "density": "comfortable",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example basic at comfortable"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 206,
+      "bytes": 15042,
+      "sha256": "3a03e025975439341db8ae093aa401cc7c18aa61e65fce38733393020ae146e9"
+    },
+    {
+      "order": 106,
+      "file": "after-2a9bec2__p2-density-drawer-example__zh__trading-dark__comfortable__1440x900__state.png",
+      "scene": "drawer-density-example",
+      "route": "/components/drawer/",
+      "theme": "trading-dark",
+      "density": "comfortable",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example basic at comfortable"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 206,
+      "bytes": 13784,
+      "sha256": "685516ae0da0823d01826f2d1a737a2a65d8b56b3c8df6b8f732fcf82cf0f1bc"
+    },
+    {
+      "order": 107,
+      "file": "after-2a9bec2__p2-density-dropdown-menu-example__zh__trading-dark__comfortable__1440x900__state.png",
+      "scene": "dropdown-menu-density-example",
+      "route": "/components/dropdown-menu/",
+      "theme": "trading-dark",
+      "density": "comfortable",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example basic at comfortable"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 206,
+      "bytes": 13043,
+      "sha256": "9fc2d3f917d9bf34ed454937db425cc87011f406bbe96a6da86690edd9e6ec4b"
+    },
+    {
+      "order": 108,
+      "file": "after-2a9bec2__p2-density-popover-example__zh__trading-dark__comfortable__1440x900__state.png",
+      "scene": "popover-density-example",
+      "route": "/components/popover/",
+      "theme": "trading-dark",
+      "density": "comfortable",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example basic at comfortable"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 206,
+      "bytes": 15179,
+      "sha256": "b57ffa4302efbfc71910c4638ab777351651782fe8b2f7a8c76a1be8486b25db"
+    },
+    {
+      "order": 109,
+      "file": "after-2a9bec2__p2-density-tooltip-example__zh__trading-dark__comfortable__1440x900__state.png",
+      "scene": "tooltip-density-example",
+      "route": "/components/tooltip/",
+      "theme": "trading-dark",
+      "density": "comfortable",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example basic at comfortable"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 206,
+      "bytes": 14773,
+      "sha256": "108e3263620549ea9e8ee14c31273cd8cb8eadeadc32ef46d3c2275b7af49156"
+    },
+    {
+      "order": 110,
+      "file": "after-2a9bec2__p2-density-alert-example__zh__trading-dark__comfortable__1440x900__state.png",
+      "scene": "alert-density-example",
+      "route": "/components/alert/",
+      "theme": "trading-dark",
+      "density": "comfortable",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example tones at comfortable"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 677,
+      "bytes": 29470,
+      "sha256": "fe6a596c331e0102aff58cd49754cda8bccb17bc93d42755960fb2edc2d0277a"
+    },
+    {
+      "order": 111,
+      "file": "after-2a9bec2__p2-density-empty-state-example__zh__trading-dark__comfortable__1440x900__state.png",
+      "scene": "empty-state-density-example",
+      "route": "/components/empty-state/",
+      "theme": "trading-dark",
+      "density": "comfortable",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example basic at comfortable"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 360,
+      "bytes": 21036,
+      "sha256": "5cac41cb1b7f39abf25aec68c745143f02ee3da936119fb877e48b51c13d7f7b"
+    },
+    {
+      "order": 112,
+      "file": "after-2a9bec2__p2-density-progress-example__zh__trading-dark__comfortable__1440x900__state.png",
+      "scene": "progress-density-example",
+      "route": "/components/progress/",
+      "theme": "trading-dark",
+      "density": "comfortable",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example values at comfortable"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 334,
+      "bytes": 28411,
+      "sha256": "7d4565d3ac6525e84ca55563a06f064ed4ae244d91933a7493d54cded98372ed"
+    },
+    {
+      "order": 113,
+      "file": "after-2a9bec2__p2-density-skeleton-example__zh__trading-dark__comfortable__1440x900__state.png",
+      "scene": "skeleton-density-example",
+      "route": "/components/skeleton/",
+      "theme": "trading-dark",
+      "density": "comfortable",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example basic at comfortable"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 305,
+      "bytes": 15635,
+      "sha256": "fcc674eea16277d301af88cc8553a712f8ee9057bca200d8982c999240e9959e"
+    },
+    {
+      "order": 114,
+      "file": "after-2a9bec2__p2-density-spinner-example__zh__trading-dark__comfortable__1440x900__state.png",
+      "scene": "spinner-density-example",
+      "route": "/components/spinner/",
+      "theme": "trading-dark",
+      "density": "comfortable",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example sizes at comfortable"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 190,
+      "bytes": 15084,
+      "sha256": "a9ab1adeba22b25353f5164f13cc6d50f8b5d5c51020e60e7548301262254aac"
+    },
+    {
+      "order": 115,
+      "file": "after-2a9bec2__p2-density-toast-example__zh__trading-dark__comfortable__1440x900__state.png",
+      "scene": "toast-density-example",
+      "route": "/components/toast/",
+      "theme": "trading-dark",
+      "density": "comfortable",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example tones at comfortable"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 202,
+      "bytes": 17857,
+      "sha256": "53e9c17f6230ac7543ac40e5e6922222282f6a8f35cbe41ee91dcabb650913c1"
+    },
+    {
+      "order": 116,
+      "file": "after-2a9bec2__p2-density-alert-dialog-example__zh__trading-light__compact__1440x900__state.png",
+      "scene": "alert-dialog-density-example",
+      "route": "/components/alert-dialog/",
+      "theme": "trading-light",
+      "density": "compact",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example basic at compact"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 198,
+      "bytes": 14386,
+      "sha256": "7b20f7fe0ed205bd15c2c48d3cade1ba3453c380ea82c5cebeafed8b724bf74a"
+    },
+    {
+      "order": 117,
+      "file": "after-2a9bec2__p2-density-context-menu-example__zh__trading-light__compact__1440x900__state.png",
+      "scene": "context-menu-density-example",
+      "route": "/components/context-menu/",
+      "theme": "trading-light",
+      "density": "compact",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example basic at compact"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 218,
+      "bytes": 16427,
+      "sha256": "a0c597a684ea80fee45404f7edb8dc76895f603c3330dd677ae4dcf54d58324e"
+    },
+    {
+      "order": 118,
+      "file": "after-2a9bec2__p2-density-dialog-example__zh__trading-light__compact__1440x900__state.png",
+      "scene": "dialog-density-example",
+      "route": "/components/dialog/",
+      "theme": "trading-light",
+      "density": "compact",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example basic at compact"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 198,
+      "bytes": 14950,
+      "sha256": "f662f3d1e427fbc084518b31b8794d316e44f3517fcc73db14bcf1b731e4ea49"
+    },
+    {
+      "order": 119,
+      "file": "after-2a9bec2__p2-density-drawer-example__zh__trading-light__compact__1440x900__state.png",
+      "scene": "drawer-density-example",
+      "route": "/components/drawer/",
+      "theme": "trading-light",
+      "density": "compact",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example basic at compact"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 198,
+      "bytes": 13631,
+      "sha256": "ca91bef9512ada52d0f40b3d22e6e5183d67b31fe48735487f3474d6987e5be9"
+    },
+    {
+      "order": 120,
+      "file": "after-2a9bec2__p2-density-dropdown-menu-example__zh__trading-light__compact__1440x900__state.png",
+      "scene": "dropdown-menu-density-example",
+      "route": "/components/dropdown-menu/",
+      "theme": "trading-light",
+      "density": "compact",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example basic at compact"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 198,
+      "bytes": 12866,
+      "sha256": "a0c3f3b358de7363643b62483b50aa6dd656ebde7eb87e0dd223344099c8e750"
+    },
+    {
+      "order": 121,
+      "file": "after-2a9bec2__p2-density-popover-example__zh__trading-light__compact__1440x900__state.png",
+      "scene": "popover-density-example",
+      "route": "/components/popover/",
+      "theme": "trading-light",
+      "density": "compact",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example basic at compact"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 198,
+      "bytes": 15021,
+      "sha256": "e2d1ee0f4e1a9df505ddb7cfd6de0910da1e87ed0bfc9f7fa7fd488c098e20d2"
+    },
+    {
+      "order": 122,
+      "file": "after-2a9bec2__p2-density-tooltip-example__zh__trading-light__compact__1440x900__state.png",
+      "scene": "tooltip-density-example",
+      "route": "/components/tooltip/",
+      "theme": "trading-light",
+      "density": "compact",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example basic at compact"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 198,
+      "bytes": 14644,
+      "sha256": "45795b7bf6d4f67c86c44c449d607477bcff95300d4087e86283352c9acb78e1"
+    },
+    {
+      "order": 123,
+      "file": "after-2a9bec2__p2-density-alert-example__zh__trading-light__compact__1440x900__state.png",
+      "scene": "alert-density-example",
+      "route": "/components/alert/",
+      "theme": "trading-light",
+      "density": "compact",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example tones at compact"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 637,
+      "bytes": 29298,
+      "sha256": "4e7b99c1054e1ffa2247958e8c0d189eeffa5b3f142251a304ff8780406e2125"
+    },
+    {
+      "order": 124,
+      "file": "after-2a9bec2__p2-density-empty-state-example__zh__trading-light__compact__1440x900__state.png",
+      "scene": "empty-state-density-example",
+      "route": "/components/empty-state/",
+      "theme": "trading-light",
+      "density": "compact",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example basic at compact"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 352,
+      "bytes": 20805,
+      "sha256": "4801d2bd84582714d83637cba475987870165d87c2a887f9b4e61f9f839ba78a"
+    },
+    {
+      "order": 125,
+      "file": "after-2a9bec2__p2-density-progress-example__zh__trading-light__compact__1440x900__state.png",
+      "scene": "progress-density-example",
+      "route": "/components/progress/",
+      "theme": "trading-light",
+      "density": "compact",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example values at compact"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 334,
+      "bytes": 28219,
+      "sha256": "3e3c1b7be4aa9fd29abc3270f9234f8392cc85f0634cfa11d55d038f24de7572"
+    },
+    {
+      "order": 126,
+      "file": "after-2a9bec2__p2-density-skeleton-example__zh__trading-light__compact__1440x900__state.png",
+      "scene": "skeleton-density-example",
+      "route": "/components/skeleton/",
+      "theme": "trading-light",
+      "density": "compact",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example basic at compact"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 305,
+      "bytes": 15613,
+      "sha256": "8ceca40a6f8deb80e220794cfdde03dc4007dc753be7b187eb4451d68513d42d"
+    },
+    {
+      "order": 127,
+      "file": "after-2a9bec2__p2-density-spinner-example__zh__trading-light__compact__1440x900__state.png",
+      "scene": "spinner-density-example",
+      "route": "/components/spinner/",
+      "theme": "trading-light",
+      "density": "compact",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example sizes at compact"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 190,
+      "bytes": 15172,
+      "sha256": "046fcde5734c8e02f119db6686b296911eeafc19dda3caf6d50971bbf59085a7"
+    },
+    {
+      "order": 128,
+      "file": "after-2a9bec2__p2-density-toast-example__zh__trading-light__compact__1440x900__state.png",
+      "scene": "toast-density-example",
+      "route": "/components/toast/",
+      "theme": "trading-light",
+      "density": "compact",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example tones at compact"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 194,
+      "bytes": 17826,
+      "sha256": "e6f196635810d50b5c190af1b17975cd252c7da17c9eae9db4e11bb9262dd1ad"
+    },
+    {
+      "order": 129,
+      "file": "after-2a9bec2__p2-density-alert-dialog-example__zh__trading-light__default__1440x900__state.png",
+      "scene": "alert-dialog-density-example",
+      "route": "/components/alert-dialog/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example basic at default"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 202,
+      "bytes": 14419,
+      "sha256": "d9d9388deab62062b1733a63cbebf68edbadb537eb3324dd63c6ad1f67a652bd"
+    },
+    {
+      "order": 130,
+      "file": "after-2a9bec2__p2-density-context-menu-example__zh__trading-light__default__1440x900__state.png",
+      "scene": "context-menu-density-example",
+      "route": "/components/context-menu/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example basic at default"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 222,
+      "bytes": 16537,
+      "sha256": "728462fd4759f5260c60c51295c6f1c8bb65607b8aa205a9783bbf07547fd776"
+    },
+    {
+      "order": 131,
+      "file": "after-2a9bec2__p2-density-dialog-example__zh__trading-light__default__1440x900__state.png",
+      "scene": "dialog-density-example",
+      "route": "/components/dialog/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example basic at default"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 202,
+      "bytes": 14997,
+      "sha256": "8e72e5b4a0281272717bee0cf377f8a0b606f7e47d6a0e1427b04d6c56c70b14"
+    },
+    {
+      "order": 132,
+      "file": "after-2a9bec2__p2-density-drawer-example__zh__trading-light__default__1440x900__state.png",
+      "scene": "drawer-density-example",
+      "route": "/components/drawer/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example basic at default"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 202,
+      "bytes": 13620,
+      "sha256": "917365103c191cd0de89f32b3851cdd575c4cbcfae458711f440a2bbfc7d6440"
+    },
+    {
+      "order": 133,
+      "file": "after-2a9bec2__p2-density-dropdown-menu-example__zh__trading-light__default__1440x900__state.png",
+      "scene": "dropdown-menu-density-example",
+      "route": "/components/dropdown-menu/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example basic at default"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 202,
+      "bytes": 12889,
+      "sha256": "0ccd997ef96449dde7653fdcd0fad5fcb6d0a8446169e6a37da6c83aaac12182"
+    },
+    {
+      "order": 134,
+      "file": "after-2a9bec2__p2-density-popover-example__zh__trading-light__default__1440x900__state.png",
+      "scene": "popover-density-example",
+      "route": "/components/popover/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example basic at default"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 202,
+      "bytes": 15038,
+      "sha256": "cd121f9ed81446b2c6a0de97a82b44888459ff5923f82e9045009433e8c159c2"
+    },
+    {
+      "order": 135,
+      "file": "after-2a9bec2__p2-density-tooltip-example__zh__trading-light__default__1440x900__state.png",
+      "scene": "tooltip-density-example",
+      "route": "/components/tooltip/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example basic at default"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 202,
+      "bytes": 14618,
+      "sha256": "93e753464fc1341f51ef65efa5495e0262395c4f5ffa3149f1dd39bd193e2969"
+    },
+    {
+      "order": 136,
+      "file": "after-2a9bec2__p2-density-alert-example__zh__trading-light__default__1440x900__state.png",
+      "scene": "alert-density-example",
+      "route": "/components/alert/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example tones at default"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 637,
+      "bytes": 29298,
+      "sha256": "4e7b99c1054e1ffa2247958e8c0d189eeffa5b3f142251a304ff8780406e2125"
+    },
+    {
+      "order": 137,
+      "file": "after-2a9bec2__p2-density-empty-state-example__zh__trading-light__default__1440x900__state.png",
+      "scene": "empty-state-density-example",
+      "route": "/components/empty-state/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example basic at default"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 356,
+      "bytes": 20840,
+      "sha256": "9821a7f2fcd8132461ae6bc861e8a11ec6ec18e688efa357f79fae9f40996555"
+    },
+    {
+      "order": 138,
+      "file": "after-2a9bec2__p2-density-progress-example__zh__trading-light__default__1440x900__state.png",
+      "scene": "progress-density-example",
+      "route": "/components/progress/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example values at default"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 334,
+      "bytes": 28219,
+      "sha256": "3e3c1b7be4aa9fd29abc3270f9234f8392cc85f0634cfa11d55d038f24de7572"
+    },
+    {
+      "order": 139,
+      "file": "after-2a9bec2__p2-density-skeleton-example__zh__trading-light__default__1440x900__state.png",
+      "scene": "skeleton-density-example",
+      "route": "/components/skeleton/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example basic at default"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 305,
+      "bytes": 15613,
+      "sha256": "8ceca40a6f8deb80e220794cfdde03dc4007dc753be7b187eb4451d68513d42d"
+    },
+    {
+      "order": 140,
+      "file": "after-2a9bec2__p2-density-spinner-example__zh__trading-light__default__1440x900__state.png",
+      "scene": "spinner-density-example",
+      "route": "/components/spinner/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example sizes at default"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 190,
+      "bytes": 15172,
+      "sha256": "046fcde5734c8e02f119db6686b296911eeafc19dda3caf6d50971bbf59085a7"
+    },
+    {
+      "order": 141,
+      "file": "after-2a9bec2__p2-density-toast-example__zh__trading-light__default__1440x900__state.png",
+      "scene": "toast-density-example",
+      "route": "/components/toast/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example tones at default"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 198,
+      "bytes": 17898,
+      "sha256": "1fc05407dbcf608d02c88e642046c30c83a3c650d4ca6f4e8a08b245ce16b30d"
+    },
+    {
+      "order": 142,
+      "file": "after-2a9bec2__p2-density-alert-dialog-example__zh__trading-light__comfortable__1440x900__state.png",
+      "scene": "alert-dialog-density-example",
+      "route": "/components/alert-dialog/",
+      "theme": "trading-light",
+      "density": "comfortable",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example basic at comfortable"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 206,
+      "bytes": 14469,
+      "sha256": "ec0a2a808c1cf201149d4a9c85c9bc59ba378eb77bc70657f299269661abc19c"
+    },
+    {
+      "order": 143,
+      "file": "after-2a9bec2__p2-density-context-menu-example__zh__trading-light__comfortable__1440x900__state.png",
+      "scene": "context-menu-density-example",
+      "route": "/components/context-menu/",
+      "theme": "trading-light",
+      "density": "comfortable",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example basic at comfortable"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 226,
+      "bytes": 15777,
+      "sha256": "406bbae476ce71000977a7cccf68921dddf91580f94379256a616280c2cc4464"
+    },
+    {
+      "order": 144,
+      "file": "after-2a9bec2__p2-density-dialog-example__zh__trading-light__comfortable__1440x900__state.png",
+      "scene": "dialog-density-example",
+      "route": "/components/dialog/",
+      "theme": "trading-light",
+      "density": "comfortable",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example basic at comfortable"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 206,
+      "bytes": 15069,
+      "sha256": "bf7a62d8a2fbcb15128c0017ffb1b624f5a5c1597556440fc5396ca8af560e5a"
+    },
+    {
+      "order": 145,
+      "file": "after-2a9bec2__p2-density-drawer-example__zh__trading-light__comfortable__1440x900__state.png",
+      "scene": "drawer-density-example",
+      "route": "/components/drawer/",
+      "theme": "trading-light",
+      "density": "comfortable",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example basic at comfortable"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 206,
+      "bytes": 13754,
+      "sha256": "74c6e99ad2a5231bb00a30da999bbe91fc83548e7d6032d3bd815aff0bfe3a73"
+    },
+    {
+      "order": 146,
+      "file": "after-2a9bec2__p2-density-dropdown-menu-example__zh__trading-light__comfortable__1440x900__state.png",
+      "scene": "dropdown-menu-density-example",
+      "route": "/components/dropdown-menu/",
+      "theme": "trading-light",
+      "density": "comfortable",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example basic at comfortable"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 206,
+      "bytes": 12993,
+      "sha256": "55f921e2f44b97c5e66f404049f184bae9df892c0817f7538468301fca207fac"
+    },
+    {
+      "order": 147,
+      "file": "after-2a9bec2__p2-density-popover-example__zh__trading-light__comfortable__1440x900__state.png",
+      "scene": "popover-density-example",
+      "route": "/components/popover/",
+      "theme": "trading-light",
+      "density": "comfortable",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example basic at comfortable"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 206,
+      "bytes": 15135,
+      "sha256": "543c703b077f7f76a4c8a7feed8610fd7e45516dea2b17ef2dad0840c7ad5a59"
+    },
+    {
+      "order": 148,
+      "file": "after-2a9bec2__p2-density-tooltip-example__zh__trading-light__comfortable__1440x900__state.png",
+      "scene": "tooltip-density-example",
+      "route": "/components/tooltip/",
+      "theme": "trading-light",
+      "density": "comfortable",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example basic at comfortable"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 206,
+      "bytes": 14725,
+      "sha256": "b62cb9b018faea4bd66e9e8456175cba03c428678f2c956b54aa5e90e726aa85"
+    },
+    {
+      "order": 149,
+      "file": "after-2a9bec2__p2-density-alert-example__zh__trading-light__comfortable__1440x900__state.png",
+      "scene": "alert-density-example",
+      "route": "/components/alert/",
+      "theme": "trading-light",
+      "density": "comfortable",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example tones at comfortable"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 677,
+      "bytes": 29486,
+      "sha256": "4f8a8a917ea4f72adee732247cb263fad38b135d77e4a3c0ee25c5aa172d06b3"
+    },
+    {
+      "order": 150,
+      "file": "after-2a9bec2__p2-density-empty-state-example__zh__trading-light__comfortable__1440x900__state.png",
+      "scene": "empty-state-density-example",
+      "route": "/components/empty-state/",
+      "theme": "trading-light",
+      "density": "comfortable",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example basic at comfortable"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 360,
+      "bytes": 20938,
+      "sha256": "e1482ba080c86e7440d6d837beebefceb30b8faa60b8a649b40002885bb417ca"
+    },
+    {
+      "order": 151,
+      "file": "after-2a9bec2__p2-density-progress-example__zh__trading-light__comfortable__1440x900__state.png",
+      "scene": "progress-density-example",
+      "route": "/components/progress/",
+      "theme": "trading-light",
+      "density": "comfortable",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example values at comfortable"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 334,
+      "bytes": 28219,
+      "sha256": "3e3c1b7be4aa9fd29abc3270f9234f8392cc85f0634cfa11d55d038f24de7572"
+    },
+    {
+      "order": 152,
+      "file": "after-2a9bec2__p2-density-skeleton-example__zh__trading-light__comfortable__1440x900__state.png",
+      "scene": "skeleton-density-example",
+      "route": "/components/skeleton/",
+      "theme": "trading-light",
+      "density": "comfortable",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example basic at comfortable"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 305,
+      "bytes": 15613,
+      "sha256": "8ceca40a6f8deb80e220794cfdde03dc4007dc753be7b187eb4451d68513d42d"
+    },
+    {
+      "order": 153,
+      "file": "after-2a9bec2__p2-density-spinner-example__zh__trading-light__comfortable__1440x900__state.png",
+      "scene": "spinner-density-example",
+      "route": "/components/spinner/",
+      "theme": "trading-light",
+      "density": "comfortable",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example sizes at comfortable"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 190,
+      "bytes": 15172,
+      "sha256": "046fcde5734c8e02f119db6686b296911eeafc19dda3caf6d50971bbf59085a7"
+    },
+    {
+      "order": 154,
+      "file": "after-2a9bec2__p2-density-toast-example__zh__trading-light__comfortable__1440x900__state.png",
+      "scene": "toast-density-example",
+      "route": "/components/toast/",
+      "theme": "trading-light",
+      "density": "comfortable",
+      "viewport": "1440x900",
+      "state": "state",
+      "checks": [
+        "example tones at comfortable"
+      ],
+      "lang": "zh",
+      "width": 840,
+      "height": 202,
+      "bytes": 17793,
+      "sha256": "4095d583b9fb6227784bbe4d169ccf2af2fb81d495dd7d21a471706e959117de"
+    },
+    {
+      "order": 155,
+      "file": "after-2a9bec2__p2-narrow-alert-dialog-example__zh__trading-dark__default__390x844__state.png",
+      "scene": "alert-dialog-narrow-example",
+      "route": "/components/alert-dialog/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "state",
+      "checks": [
+        "example basic at 390x844"
+      ],
+      "lang": "zh",
+      "width": 358,
+      "height": 170,
+      "bytes": 13439,
+      "sha256": "0b7cdb48610ecddd38db6c3161f14395b3490f4087c63df85f0508f8eadcb9e1"
+    },
+    {
+      "order": 156,
+      "file": "after-2a9bec2__p2-narrow-context-menu-example__zh__trading-dark__default__390x844__state.png",
+      "scene": "context-menu-narrow-example",
+      "route": "/components/context-menu/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "state",
+      "checks": [
+        "example basic at 390x844"
+      ],
+      "lang": "zh",
+      "width": 358,
+      "height": 190,
+      "bytes": 15221,
+      "sha256": "da3bd3598da4be059a745cc85551b90bd99a78b12767c8b28404611998acd0d4"
+    },
+    {
+      "order": 157,
+      "file": "after-2a9bec2__p2-narrow-dialog-example__zh__trading-dark__default__390x844__state.png",
+      "scene": "dialog-narrow-example",
+      "route": "/components/dialog/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "state",
+      "checks": [
+        "example basic at 390x844"
+      ],
+      "lang": "zh",
+      "width": 358,
+      "height": 170,
+      "bytes": 13879,
+      "sha256": "a4f29785cd0154582834f052c7d2c33b3169234b59682a2775648b22483390a9"
+    },
+    {
+      "order": 158,
+      "file": "after-2a9bec2__p2-narrow-drawer-example__zh__trading-dark__default__390x844__state.png",
+      "scene": "drawer-narrow-example",
+      "route": "/components/drawer/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "state",
+      "checks": [
+        "example basic at 390x844"
+      ],
+      "lang": "zh",
+      "width": 358,
+      "height": 170,
+      "bytes": 12627,
+      "sha256": "77b68375fa515cfeb52a3ba675325c2efff87d4b20dc4daaff2f25272b0f47fe"
+    },
+    {
+      "order": 159,
+      "file": "after-2a9bec2__p2-narrow-dropdown-menu-example__zh__trading-dark__default__390x844__state.png",
+      "scene": "dropdown-menu-narrow-example",
+      "route": "/components/dropdown-menu/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "state",
+      "checks": [
+        "example basic at 390x844"
+      ],
+      "lang": "zh",
+      "width": 358,
+      "height": 170,
+      "bytes": 11928,
+      "sha256": "1147ac3aa44753d3ea1511e5fb8488c817927a4d2de70cf6ecb2cbefca56d8c4"
+    },
+    {
+      "order": 160,
+      "file": "after-2a9bec2__p2-narrow-popover-example__zh__trading-dark__default__390x844__state.png",
+      "scene": "popover-narrow-example",
+      "route": "/components/popover/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "state",
+      "checks": [
+        "example basic at 390x844"
+      ],
+      "lang": "zh",
+      "width": 358,
+      "height": 170,
+      "bytes": 13990,
+      "sha256": "20c412a4545b881b766dc516f3839bf7de1d6a80ba320747b8cc36c75e7f1039"
+    },
+    {
+      "order": 161,
+      "file": "after-2a9bec2__p2-narrow-tooltip-example__zh__trading-dark__default__390x844__state.png",
+      "scene": "tooltip-narrow-example",
+      "route": "/components/tooltip/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "state",
+      "checks": [
+        "example basic at 390x844"
+      ],
+      "lang": "zh",
+      "width": 358,
+      "height": 170,
+      "bytes": 13609,
+      "sha256": "0b3509cb00e8e624820fa04c8504be9da02f9c01b8ef4b84ee763992c367ab7d"
+    },
+    {
+      "order": 162,
+      "file": "after-2a9bec2__p2-narrow-alert-example__zh__trading-dark__default__390x844__state.png",
+      "scene": "alert-narrow-example",
+      "route": "/components/alert/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "state",
+      "checks": [
+        "example tones at 390x844"
+      ],
+      "lang": "zh",
+      "width": 358,
+      "height": 626,
+      "bytes": 27043,
+      "sha256": "46e69e2490e607a31be9291cf31dcc54589ea12d67f1be9401e13b78da436c96"
+    },
+    {
+      "order": 163,
+      "file": "after-2a9bec2__p2-narrow-empty-state-example__zh__trading-dark__default__390x844__state.png",
+      "scene": "empty-state-narrow-example",
+      "route": "/components/empty-state/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "state",
+      "checks": [
+        "example basic at 390x844"
+      ],
+      "lang": "zh",
+      "width": 358,
+      "height": 325,
+      "bytes": 19334,
+      "sha256": "606e8a612ce86acde071d218e51539f73cb0ca71aba7be9c2b8945fd4cbd9882"
+    },
+    {
+      "order": 164,
+      "file": "after-2a9bec2__p2-narrow-progress-example__zh__trading-dark__default__390x844__state.png",
+      "scene": "progress-narrow-example",
+      "route": "/components/progress/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "state",
+      "checks": [
+        "example values at 390x844"
+      ],
+      "lang": "zh",
+      "width": 358,
+      "height": 322,
+      "bytes": 23017,
+      "sha256": "e4c5a4ecde7a043fff2fa9d8c0bf34721d0dd2fa9b258bcb99b73b2dd762c28d"
+    },
+    {
+      "order": 165,
+      "file": "after-2a9bec2__p2-narrow-skeleton-example__zh__trading-dark__default__390x844__state.png",
+      "scene": "skeleton-narrow-example",
+      "route": "/components/skeleton/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "state",
+      "checks": [
+        "example basic at 390x844"
+      ],
+      "lang": "zh",
+      "width": 358,
+      "height": 273,
+      "bytes": 14326,
+      "sha256": "0895cfd8cb7fb11b801e8b1c37e503322ce5e01f588289b73e453a41c5a1a522"
+    },
+    {
+      "order": 166,
+      "file": "after-2a9bec2__p2-narrow-spinner-example__zh__trading-dark__default__390x844__state.png",
+      "scene": "spinner-narrow-example",
+      "route": "/components/spinner/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "state",
+      "checks": [
+        "example sizes at 390x844"
+      ],
+      "lang": "zh",
+      "width": 358,
+      "height": 179,
+      "bytes": 14335,
+      "sha256": "be74ecf390464b439a5a195d374f1c92202d13810bcbce2b75c4cd8e8ee40ec3"
+    },
+    {
+      "order": 167,
+      "file": "after-2a9bec2__p2-narrow-toast-example__zh__trading-dark__default__390x844__state.png",
+      "scene": "toast-narrow-example",
+      "route": "/components/toast/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "state",
+      "checks": [
+        "example tones at 390x844"
+      ],
+      "lang": "zh",
+      "width": 358,
+      "height": 187,
+      "bytes": 17034,
+      "sha256": "60b812beec72ccb2032077fdc69904117256f23ffa262448e8d2e1dd97eeaebc"
+    },
+    {
+      "order": 168,
+      "file": "after-2a9bec2__p2-narrow-alert-dialog-example__zh__trading-light__default__390x844__state.png",
+      "scene": "alert-dialog-narrow-example",
+      "route": "/components/alert-dialog/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "state",
+      "checks": [
+        "example basic at 390x844"
+      ],
+      "lang": "zh",
+      "width": 358,
+      "height": 170,
+      "bytes": 13335,
+      "sha256": "861b0a3c49e4affdf5d30d5ae8a2acae390359ca5125fd725637dae2c6c1e78f"
+    },
+    {
+      "order": 169,
+      "file": "after-2a9bec2__p2-narrow-context-menu-example__zh__trading-light__default__390x844__state.png",
+      "scene": "context-menu-narrow-example",
+      "route": "/components/context-menu/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "state",
+      "checks": [
+        "example basic at 390x844"
+      ],
+      "lang": "zh",
+      "width": 358,
+      "height": 190,
+      "bytes": 15254,
+      "sha256": "ac33b5162a8efc4c5ad791a7e375e0fd0af43395240b68ef2b4218df0bdc709b"
+    },
+    {
+      "order": 170,
+      "file": "after-2a9bec2__p2-narrow-dialog-example__zh__trading-light__default__390x844__state.png",
+      "scene": "dialog-narrow-example",
+      "route": "/components/dialog/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "state",
+      "checks": [
+        "example basic at 390x844"
+      ],
+      "lang": "zh",
+      "width": 358,
+      "height": 170,
+      "bytes": 13857,
+      "sha256": "60e57635eb8ce2fb04c9bd38ce6b1e4591b7c3fe8af9034ff71aa32b663b183f"
+    },
+    {
+      "order": 171,
+      "file": "after-2a9bec2__p2-narrow-drawer-example__zh__trading-light__default__390x844__state.png",
+      "scene": "drawer-narrow-example",
+      "route": "/components/drawer/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "state",
+      "checks": [
+        "example basic at 390x844"
+      ],
+      "lang": "zh",
+      "width": 358,
+      "height": 170,
+      "bytes": 12590,
+      "sha256": "2a8ef7f6141823f6cbe50c9d1c959f187446c8920ddf5bfc293de6a4d6697703"
+    },
+    {
+      "order": 172,
+      "file": "after-2a9bec2__p2-narrow-dropdown-menu-example__zh__trading-light__default__390x844__state.png",
+      "scene": "dropdown-menu-narrow-example",
+      "route": "/components/dropdown-menu/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "state",
+      "checks": [
+        "example basic at 390x844"
+      ],
+      "lang": "zh",
+      "width": 358,
+      "height": 170,
+      "bytes": 11870,
+      "sha256": "75ded2c5d77352b7169b42adc9eef16ae744467fb858632a417ee34aefede3f8"
+    },
+    {
+      "order": 173,
+      "file": "after-2a9bec2__p2-narrow-popover-example__zh__trading-light__default__390x844__state.png",
+      "scene": "popover-narrow-example",
+      "route": "/components/popover/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "state",
+      "checks": [
+        "example basic at 390x844"
+      ],
+      "lang": "zh",
+      "width": 358,
+      "height": 170,
+      "bytes": 13924,
+      "sha256": "fc1ea26a4314ca4a4122b08025c1244a33c5e7412d9e2aa6406a43b5618fae42"
+    },
+    {
+      "order": 174,
+      "file": "after-2a9bec2__p2-narrow-tooltip-example__zh__trading-light__default__390x844__state.png",
+      "scene": "tooltip-narrow-example",
+      "route": "/components/tooltip/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "state",
+      "checks": [
+        "example basic at 390x844"
+      ],
+      "lang": "zh",
+      "width": 358,
+      "height": 170,
+      "bytes": 13556,
+      "sha256": "e792b7d4839a6a2d9d6b4980090b91cde6f342f0d71a11c833a670bc32f28b20"
+    },
+    {
+      "order": 175,
+      "file": "after-2a9bec2__p2-narrow-alert-example__zh__trading-light__default__390x844__state.png",
+      "scene": "alert-narrow-example",
+      "route": "/components/alert/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "state",
+      "checks": [
+        "example tones at 390x844"
+      ],
+      "lang": "zh",
+      "width": 358,
+      "height": 626,
+      "bytes": 27155,
+      "sha256": "e8198fc097969193b03dc9a6566efc18cfda7fb9f50bd9b715baccd5034366fb"
+    },
+    {
+      "order": 176,
+      "file": "after-2a9bec2__p2-narrow-empty-state-example__zh__trading-light__default__390x844__state.png",
+      "scene": "empty-state-narrow-example",
+      "route": "/components/empty-state/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "state",
+      "checks": [
+        "example basic at 390x844"
+      ],
+      "lang": "zh",
+      "width": 358,
+      "height": 325,
+      "bytes": 19329,
+      "sha256": "8e5aa806ac74c29c20b1673febeca0ea8230f2ca6598255fbd13adb1aa0a82ed"
+    },
+    {
+      "order": 177,
+      "file": "after-2a9bec2__p2-narrow-progress-example__zh__trading-light__default__390x844__state.png",
+      "scene": "progress-narrow-example",
+      "route": "/components/progress/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "state",
+      "checks": [
+        "example values at 390x844"
+      ],
+      "lang": "zh",
+      "width": 358,
+      "height": 322,
+      "bytes": 22945,
+      "sha256": "c7fbe3e9f0ce805e6f271b4412a380f1b380bb2fd9a80339ddec6f12032aa8e5"
+    },
+    {
+      "order": 178,
+      "file": "after-2a9bec2__p2-narrow-skeleton-example__zh__trading-light__default__390x844__state.png",
+      "scene": "skeleton-narrow-example",
+      "route": "/components/skeleton/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "state",
+      "checks": [
+        "example basic at 390x844"
+      ],
+      "lang": "zh",
+      "width": 358,
+      "height": 273,
+      "bytes": 14274,
+      "sha256": "387928a7353c645739c28d05a507fae38a2da8b6ba4d948d607f517ed4677e48"
+    },
+    {
+      "order": 179,
+      "file": "after-2a9bec2__p2-narrow-spinner-example__zh__trading-light__default__390x844__state.png",
+      "scene": "spinner-narrow-example",
+      "route": "/components/spinner/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "state",
+      "checks": [
+        "example sizes at 390x844"
+      ],
+      "lang": "zh",
+      "width": 358,
+      "height": 179,
+      "bytes": 14428,
+      "sha256": "7d476a5711e1588221f60ec774701547e9ec838ff8ed5ede6adf492821061610"
+    },
+    {
+      "order": 180,
+      "file": "after-2a9bec2__p2-narrow-toast-example__zh__trading-light__default__390x844__state.png",
+      "scene": "toast-narrow-example",
+      "route": "/components/toast/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "state",
+      "checks": [
+        "example tones at 390x844"
+      ],
+      "lang": "zh",
+      "width": 358,
+      "height": 187,
+      "bytes": 17006,
+      "sha256": "fc9e37b27bd03006cf3d74d0dbe69c12bb94cf9f8d5411bae956ef1a256e4c33"
+    },
+    {
+      "order": 181,
+      "file": "after-2a9bec2__p2-narrow-alert-dialog-example__zh__trading-dark__default__320x844__state.png",
+      "scene": "alert-dialog-narrow-example",
+      "route": "/components/alert-dialog/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "320x844",
+      "state": "state",
+      "checks": [
+        "example basic at 320x844"
+      ],
+      "lang": "zh",
+      "width": 288,
+      "height": 170,
+      "bytes": 13275,
+      "sha256": "c6d42ec043223030da75af531f518cce757e4d255630a714d80f88d086ab53ce"
+    },
+    {
+      "order": 182,
+      "file": "after-2a9bec2__p2-narrow-context-menu-example__zh__trading-dark__default__320x844__state.png",
+      "scene": "context-menu-narrow-example",
+      "route": "/components/context-menu/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "320x844",
+      "state": "state",
+      "checks": [
+        "example basic at 320x844"
+      ],
+      "lang": "zh",
+      "width": 288,
+      "height": 210,
+      "bytes": 15245,
+      "sha256": "5ed6447787f3af44f3061b280147bfe850fbc35b6e5a4a4560e4a0805aec0160"
+    },
+    {
+      "order": 183,
+      "file": "after-2a9bec2__p2-narrow-dialog-example__zh__trading-dark__default__320x844__state.png",
+      "scene": "dialog-narrow-example",
+      "route": "/components/dialog/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "320x844",
+      "state": "state",
+      "checks": [
+        "example basic at 320x844"
+      ],
+      "lang": "zh",
+      "width": 288,
+      "height": 191,
+      "bytes": 13932,
+      "sha256": "06e5b4148a0ef0e7cd4a92095907100e8bd755160c9778915cba17b7b9785e23"
+    },
+    {
+      "order": 184,
+      "file": "after-2a9bec2__p2-narrow-drawer-example__zh__trading-dark__default__320x844__state.png",
+      "scene": "drawer-narrow-example",
+      "route": "/components/drawer/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "320x844",
+      "state": "state",
+      "checks": [
+        "example basic at 320x844"
+      ],
+      "lang": "zh",
+      "width": 288,
+      "height": 190,
+      "bytes": 12585,
+      "sha256": "1913698128b4325000f906205e892e1646c8666a45dc46666422498a32f10769"
+    },
+    {
+      "order": 185,
+      "file": "after-2a9bec2__p2-narrow-dropdown-menu-example__zh__trading-dark__default__320x844__state.png",
+      "scene": "dropdown-menu-narrow-example",
+      "route": "/components/dropdown-menu/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "320x844",
+      "state": "state",
+      "checks": [
+        "example basic at 320x844"
+      ],
+      "lang": "zh",
+      "width": 288,
+      "height": 170,
+      "bytes": 11755,
+      "sha256": "3fefc178761c05eedd13e84033c0c00e21ade6c7e48cd11e1a088f381e33ad4b"
+    },
+    {
+      "order": 186,
+      "file": "after-2a9bec2__p2-narrow-popover-example__zh__trading-dark__default__320x844__state.png",
+      "scene": "popover-narrow-example",
+      "route": "/components/popover/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "320x844",
+      "state": "state",
+      "checks": [
+        "example basic at 320x844"
+      ],
+      "lang": "zh",
+      "width": 288,
+      "height": 190,
+      "bytes": 13992,
+      "sha256": "81b3f61432d126fab6b10672d0b91e72f3bc9fb9da84b13cfc7f6c820e77aab8"
+    },
+    {
+      "order": 187,
+      "file": "after-2a9bec2__p2-narrow-tooltip-example__zh__trading-dark__default__320x844__state.png",
+      "scene": "tooltip-narrow-example",
+      "route": "/components/tooltip/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "320x844",
+      "state": "state",
+      "checks": [
+        "example basic at 320x844"
+      ],
+      "lang": "zh",
+      "width": 288,
+      "height": 170,
+      "bytes": 13442,
+      "sha256": "0a5d1122c6f637c0563a3ec978ada5152a24596f1359d68b9a392788c42feea4"
+    },
+    {
+      "order": 188,
+      "file": "after-2a9bec2__p2-narrow-alert-example__zh__trading-dark__default__320x844__state.png",
+      "scene": "alert-narrow-example",
+      "route": "/components/alert/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "320x844",
+      "state": "state",
+      "checks": [
+        "example tones at 320x844"
+      ],
+      "lang": "zh",
+      "width": 288,
+      "height": 625,
+      "bytes": 26501,
+      "sha256": "aaffc32edcb7e273447e9b3ad424fc1d407d1c887c6186dcd474ba141b7e7ef5"
+    },
+    {
+      "order": 189,
+      "file": "after-2a9bec2__p2-narrow-empty-state-example__zh__trading-dark__default__320x844__state.png",
+      "scene": "empty-state-narrow-example",
+      "route": "/components/empty-state/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "320x844",
+      "state": "state",
+      "checks": [
+        "example basic at 320x844"
+      ],
+      "lang": "zh",
+      "width": 288,
+      "height": 345,
+      "bytes": 19181,
+      "sha256": "30708a918ba32f8c3a7eeb39638471865cff3bcbbb2e349c97bdf6cab80f869d"
+    },
+    {
+      "order": 190,
+      "file": "after-2a9bec2__p2-narrow-progress-example__zh__trading-dark__default__320x844__state.png",
+      "scene": "progress-narrow-example",
+      "route": "/components/progress/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "320x844",
+      "state": "state",
+      "checks": [
+        "example values at 320x844"
+      ],
+      "lang": "zh",
+      "width": 288,
+      "height": 322,
+      "bytes": 22085,
+      "sha256": "98ae58c50fc91b6dd003a3b187da35d78063eac8a861f11645877013cbfbd305"
+    },
+    {
+      "order": 191,
+      "file": "after-2a9bec2__p2-narrow-skeleton-example__zh__trading-dark__default__320x844__state.png",
+      "scene": "skeleton-narrow-example",
+      "route": "/components/skeleton/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "320x844",
+      "state": "state",
+      "checks": [
+        "example basic at 320x844"
+      ],
+      "lang": "zh",
+      "width": 288,
+      "height": 293,
+      "bytes": 14193,
+      "sha256": "a060154dd855c74f5dba1ae205fd46d737ed76552a6d632b1b89417e74a69484"
+    },
+    {
+      "order": 192,
+      "file": "after-2a9bec2__p2-narrow-spinner-example__zh__trading-dark__default__320x844__state.png",
+      "scene": "spinner-narrow-example",
+      "route": "/components/spinner/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "320x844",
+      "state": "state",
+      "checks": [
+        "example sizes at 320x844"
+      ],
+      "lang": "zh",
+      "width": 288,
+      "height": 179,
+      "bytes": 13918,
+      "sha256": "e7c29b20d78b2adcd96209c02631e36d03c406af64d0b449c4822ad5e7a72d31"
+    },
+    {
+      "order": 193,
+      "file": "after-2a9bec2__p2-narrow-toast-example__zh__trading-dark__default__320x844__state.png",
+      "scene": "toast-narrow-example",
+      "route": "/components/toast/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "320x844",
+      "state": "state",
+      "checks": [
+        "example tones at 320x844"
+      ],
+      "lang": "zh",
+      "width": 288,
+      "height": 222,
+      "bytes": 17012,
+      "sha256": "a846158f3755407945f00ca9c7447cb51b7ffc306846f6a0bfccdeab9e252443"
+    },
+    {
+      "order": 194,
+      "file": "after-2a9bec2__p2-narrow-alert-dialog-example__zh__trading-light__default__320x844__state.png",
+      "scene": "alert-dialog-narrow-example",
+      "route": "/components/alert-dialog/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "320x844",
+      "state": "state",
+      "checks": [
+        "example basic at 320x844"
+      ],
+      "lang": "zh",
+      "width": 288,
+      "height": 170,
+      "bytes": 13162,
+      "sha256": "8eebd8cddc1f86bcacbb8033745ee3f2ad1b09b5c2c814bbc0c088b26d929ce7"
+    },
+    {
+      "order": 195,
+      "file": "after-2a9bec2__p2-narrow-context-menu-example__zh__trading-light__default__320x844__state.png",
+      "scene": "context-menu-narrow-example",
+      "route": "/components/context-menu/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "320x844",
+      "state": "state",
+      "checks": [
+        "example basic at 320x844"
+      ],
+      "lang": "zh",
+      "width": 288,
+      "height": 210,
+      "bytes": 15252,
+      "sha256": "05de93e7c4250c3ca963d198c9abb05d8c88c4d8d9c1350c2c37c92125c5a7b3"
+    },
+    {
+      "order": 196,
+      "file": "after-2a9bec2__p2-narrow-dialog-example__zh__trading-light__default__320x844__state.png",
+      "scene": "dialog-narrow-example",
+      "route": "/components/dialog/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "320x844",
+      "state": "state",
+      "checks": [
+        "example basic at 320x844"
+      ],
+      "lang": "zh",
+      "width": 288,
+      "height": 191,
+      "bytes": 13862,
+      "sha256": "615385b4e8ab7689f64dda81940ccce2d588142c09b01707e5ad12960c20fea5"
+    },
+    {
+      "order": 197,
+      "file": "after-2a9bec2__p2-narrow-drawer-example__zh__trading-light__default__320x844__state.png",
+      "scene": "drawer-narrow-example",
+      "route": "/components/drawer/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "320x844",
+      "state": "state",
+      "checks": [
+        "example basic at 320x844"
+      ],
+      "lang": "zh",
+      "width": 288,
+      "height": 190,
+      "bytes": 12557,
+      "sha256": "d79c1b11798927d4f1ff24eb40f424cdb5c2795b999f32253d73a813fe0eedc0"
+    },
+    {
+      "order": 198,
+      "file": "after-2a9bec2__p2-narrow-dropdown-menu-example__zh__trading-light__default__320x844__state.png",
+      "scene": "dropdown-menu-narrow-example",
+      "route": "/components/dropdown-menu/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "320x844",
+      "state": "state",
+      "checks": [
+        "example basic at 320x844"
+      ],
+      "lang": "zh",
+      "width": 288,
+      "height": 170,
+      "bytes": 11705,
+      "sha256": "177ab8d2faa7fa352d1bec7e11edac241bf0b0d709ec0f7a9eaa9066c4465292"
+    },
+    {
+      "order": 199,
+      "file": "after-2a9bec2__p2-narrow-popover-example__zh__trading-light__default__320x844__state.png",
+      "scene": "popover-narrow-example",
+      "route": "/components/popover/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "320x844",
+      "state": "state",
+      "checks": [
+        "example basic at 320x844"
+      ],
+      "lang": "zh",
+      "width": 288,
+      "height": 190,
+      "bytes": 13978,
+      "sha256": "c7307ec9097fb009e62362fbe1657f7061e30f70fcd881ad44b9b97b1ccd90f2"
+    },
+    {
+      "order": 200,
+      "file": "after-2a9bec2__p2-narrow-tooltip-example__zh__trading-light__default__320x844__state.png",
+      "scene": "tooltip-narrow-example",
+      "route": "/components/tooltip/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "320x844",
+      "state": "state",
+      "checks": [
+        "example basic at 320x844"
+      ],
+      "lang": "zh",
+      "width": 288,
+      "height": 170,
+      "bytes": 13376,
+      "sha256": "8014588a7351ea556b45faabe852ad71d820d8b6ba3cd20efa3acd1423666de1"
+    },
+    {
+      "order": 201,
+      "file": "after-2a9bec2__p2-narrow-alert-example__zh__trading-light__default__320x844__state.png",
+      "scene": "alert-narrow-example",
+      "route": "/components/alert/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "320x844",
+      "state": "state",
+      "checks": [
+        "example tones at 320x844"
+      ],
+      "lang": "zh",
+      "width": 288,
+      "height": 625,
+      "bytes": 26625,
+      "sha256": "785dd62b481aba1c9b3b1c920182a0ae18c265b1d85ac99f32f1924bc1605e1c"
+    },
+    {
+      "order": 202,
+      "file": "after-2a9bec2__p2-narrow-empty-state-example__zh__trading-light__default__320x844__state.png",
+      "scene": "empty-state-narrow-example",
+      "route": "/components/empty-state/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "320x844",
+      "state": "state",
+      "checks": [
+        "example basic at 320x844"
+      ],
+      "lang": "zh",
+      "width": 288,
+      "height": 345,
+      "bytes": 19156,
+      "sha256": "ce56aaec5a9a486596148a7215d5a631889b70fc127b15383013222cdbf6d4dd"
+    },
+    {
+      "order": 203,
+      "file": "after-2a9bec2__p2-narrow-progress-example__zh__trading-light__default__320x844__state.png",
+      "scene": "progress-narrow-example",
+      "route": "/components/progress/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "320x844",
+      "state": "state",
+      "checks": [
+        "example values at 320x844"
+      ],
+      "lang": "zh",
+      "width": 288,
+      "height": 322,
+      "bytes": 22026,
+      "sha256": "9c2517392994a3c236bb126f977e85150a7db6fe2e8e9171e68ebb3c2f0f4745"
+    },
+    {
+      "order": 204,
+      "file": "after-2a9bec2__p2-narrow-skeleton-example__zh__trading-light__default__320x844__state.png",
+      "scene": "skeleton-narrow-example",
+      "route": "/components/skeleton/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "320x844",
+      "state": "state",
+      "checks": [
+        "example basic at 320x844"
+      ],
+      "lang": "zh",
+      "width": 288,
+      "height": 293,
+      "bytes": 14187,
+      "sha256": "af703701c96fa261b2f9f856ffe99ce96dfb4b61e819d4d49c2dd44be4542f2f"
+    },
+    {
+      "order": 205,
+      "file": "after-2a9bec2__p2-narrow-spinner-example__zh__trading-light__default__320x844__state.png",
+      "scene": "spinner-narrow-example",
+      "route": "/components/spinner/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "320x844",
+      "state": "state",
+      "checks": [
+        "example sizes at 320x844"
+      ],
+      "lang": "zh",
+      "width": 288,
+      "height": 179,
+      "bytes": 13974,
+      "sha256": "4731f700571368e9162bc7d542dae79b6646dd9b4fe7a605e5a06787312e7b5b"
+    },
+    {
+      "order": 206,
+      "file": "after-2a9bec2__p2-narrow-toast-example__zh__trading-light__default__320x844__state.png",
+      "scene": "toast-narrow-example",
+      "route": "/components/toast/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "320x844",
+      "state": "state",
+      "checks": [
+        "example tones at 320x844"
+      ],
+      "lang": "zh",
+      "width": 288,
+      "height": 222,
+      "bytes": 16984,
+      "sha256": "7eb9e655824f34658c4a583dec7bff6401ccc8dad1ab0c73e358b2d2a4447c3b"
+    },
+    {
+      "order": 207,
+      "file": "after-2a9bec2__p2-zoom-dialog__zh__trading-dark__default__720x450-dpr2__open.png",
+      "scene": "p2-zoom-dialog",
+      "route": "/design-system/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "720x450@2x",
+      "state": "open",
+      "checks": [
+        "200% zoom equivalent: 720x450 CSS viewport, DPR 2",
+        "dialog open and reachable"
+      ],
+      "lang": "zh",
+      "width": 1440,
+      "height": 900,
+      "bytes": 118011,
+      "sha256": "c6cefde3448aaa0ecf951c130b32baedac76c3bca1511f03e977381d9b92ebbb"
+    },
+    {
+      "order": 208,
+      "file": "after-2a9bec2__p2-zoom-menu__zh__trading-dark__default__720x450-dpr2__open.png",
+      "scene": "p2-zoom-menu",
+      "route": "/design-system/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "720x450@2x",
+      "state": "open",
+      "checks": [
+        "200% zoom equivalent",
+        "menu open inside the viewport"
+      ],
+      "lang": "zh",
+      "width": 1440,
+      "height": 900,
+      "bytes": 85198,
+      "sha256": "36a8a718befb35a9344f7dae824977a8ed5cfca3dc724875823316ee8b32363e"
+    },
+    {
+      "order": 209,
+      "file": "after-2a9bec2__p2-zoom-toast__zh__trading-dark__default__720x450-dpr2__open.png",
+      "scene": "p2-zoom-toast",
+      "route": "/design-system/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "720x450@2x",
+      "state": "open",
+      "checks": [
+        "200% zoom equivalent",
+        "toast queue open"
+      ],
+      "lang": "zh",
+      "width": 704,
+      "height": 348,
+      "bytes": 22212,
+      "sha256": "5cce84161820233bfca138787b86e4f62a1bd66aa775aa3f1a79bff292e8c554"
+    },
+    {
+      "order": 210,
+      "file": "after-2a9bec2__p2-zoom-dialog__zh__trading-light__default__720x450-dpr2__open.png",
+      "scene": "p2-zoom-dialog",
+      "route": "/design-system/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "720x450@2x",
+      "state": "open",
+      "checks": [
+        "200% zoom equivalent: 720x450 CSS viewport, DPR 2",
+        "dialog open and reachable"
+      ],
+      "lang": "zh",
+      "width": 1440,
+      "height": 900,
+      "bytes": 123033,
+      "sha256": "e363afab09c9343412de7b7baaa23a43fed2bea50f791896f3c96b275bd7b1b7"
+    },
+    {
+      "order": 211,
+      "file": "after-2a9bec2__p2-zoom-menu__zh__trading-light__default__720x450-dpr2__open.png",
+      "scene": "p2-zoom-menu",
+      "route": "/design-system/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "720x450@2x",
+      "state": "open",
+      "checks": [
+        "200% zoom equivalent",
+        "menu open inside the viewport"
+      ],
+      "lang": "zh",
+      "width": 1440,
+      "height": 900,
+      "bytes": 84603,
+      "sha256": "a425438efb83f93b20f990f7526380adeb4d866d7470f171442df2c0f54dc836"
+    },
+    {
+      "order": 212,
+      "file": "after-2a9bec2__p2-zoom-toast__zh__trading-light__default__720x450-dpr2__open.png",
+      "scene": "p2-zoom-toast",
+      "route": "/design-system/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "720x450@2x",
+      "state": "open",
+      "checks": [
+        "200% zoom equivalent",
+        "toast queue open"
+      ],
+      "lang": "zh",
+      "width": 704,
+      "height": 348,
+      "bytes": 22217,
+      "sha256": "9f8640be632ee8990b2e3201792bedf4315cb14c8c9fe23b9cf923f9cf7e9144"
+    },
+    {
+      "order": 213,
+      "file": "after-2a9bec2__p2-touch-popover__zh__trading-dark__default__390x844__open.png",
+      "scene": "p2-touch-popover",
+      "route": "/design-system/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "open",
+      "checks": [
+        "touch tap opens the quick filter"
+      ],
+      "lang": "zh",
+      "width": 390,
+      "height": 844,
+      "bytes": 69125,
+      "sha256": "3b24ee20ded0e52f5fbf6daf16c4e11b7a64bf0db430672481ee7498b8c13ee1"
+    },
+    {
+      "order": 214,
+      "file": "after-2a9bec2__p2-touch-dialog__zh__trading-dark__default__390x844__open.png",
+      "scene": "p2-touch-dialog",
+      "route": "/design-system/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "open",
+      "checks": [
+        "touch tap opens the dialog"
+      ],
+      "lang": "zh",
+      "width": 390,
+      "height": 844,
+      "bytes": 55631,
+      "sha256": "328b4debd1093d6d5b78b36574770c5e6bcc0ae4d398ea276b4e6680c70edf14"
+    },
+    {
+      "order": 215,
+      "file": "after-2a9bec2__p2-touch-toast__zh__trading-dark__default__390x844__open.png",
+      "scene": "p2-touch-toast",
+      "route": "/design-system/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "open",
+      "checks": [
+        "touch tap adds a toast"
+      ],
+      "lang": "zh",
+      "width": 352,
+      "height": 83,
+      "bytes": 5424,
+      "sha256": "9174af3104bb059540f123ac6d6f01e69f919d1ceb234c827ae2610c4e0fb32a"
+    },
+    {
+      "order": 216,
+      "file": "after-2a9bec2__p2-touch-popover__zh__trading-light__default__390x844__open.png",
+      "scene": "p2-touch-popover",
+      "route": "/design-system/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "open",
+      "checks": [
+        "touch tap opens the quick filter"
+      ],
+      "lang": "zh",
+      "width": 390,
+      "height": 844,
+      "bytes": 67354,
+      "sha256": "da00f71108c7b11fb486a549b77750a00d0c4ae589f23ee8ca3db81a9db5f40e"
+    },
+    {
+      "order": 217,
+      "file": "after-2a9bec2__p2-touch-dialog__zh__trading-light__default__390x844__open.png",
+      "scene": "p2-touch-dialog",
+      "route": "/design-system/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "open",
+      "checks": [
+        "touch tap opens the dialog"
+      ],
+      "lang": "zh",
+      "width": 390,
+      "height": 844,
+      "bytes": 56452,
+      "sha256": "a7ebb36aa9fadb20800b5430be0520362523cf0ea63e954aed651b30ad991dcf"
+    },
+    {
+      "order": 218,
+      "file": "after-2a9bec2__p2-touch-toast__zh__trading-light__default__390x844__open.png",
+      "scene": "p2-touch-toast",
+      "route": "/design-system/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "open",
+      "checks": [
+        "touch tap adds a toast"
+      ],
+      "lang": "zh",
+      "width": 352,
+      "height": 83,
+      "bytes": 5343,
+      "sha256": "37c8377c50d1ff4736162a0bf8370da1e57b608c917762660a7eb47583c94127"
+    },
+    {
+      "order": 219,
+      "file": "after-2a9bec2__p2-context-submenu__zh__trading-dark__default__390x844__open.png",
+      "scene": "p2-context-submenu",
+      "route": "/components/context-menu/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "open",
+      "checks": [
+        "long context submenu inside the narrow viewport"
+      ],
+      "lang": "zh",
+      "width": 101,
+      "height": 105,
+      "bytes": 6115,
+      "sha256": "3e5f940a525221980a46bf9cfc9bed73e55d0f9323a54cf9579d636043bcb58d"
+    },
+    {
+      "order": 220,
+      "file": "after-2a9bec2__p2-toast-unbroken__zh__trading-dark__default__390x844__open.png",
+      "scene": "p2-toast-unbroken",
+      "route": "/components/toast/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "open",
+      "checks": [
+        "unbroken Toast text stays inside the content column"
+      ],
+      "lang": "zh",
+      "width": 352,
+      "height": 118,
+      "bytes": 4904,
+      "sha256": "d0909e4d32069c25977b51b71843c97a50109494ea9cfed1b22f5534e7de60d6"
+    },
+    {
+      "order": 221,
+      "file": "after-2a9bec2__p2-context-submenu__zh__trading-light__default__390x844__open.png",
+      "scene": "p2-context-submenu",
+      "route": "/components/context-menu/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "open",
+      "checks": [
+        "long context submenu inside the narrow viewport"
+      ],
+      "lang": "zh",
+      "width": 101,
+      "height": 105,
+      "bytes": 5945,
+      "sha256": "dcfb3de6a489cf725ca1623c7668343ac074d7780202b7ab0e14c126dedd0ee2"
+    },
+    {
+      "order": 222,
+      "file": "after-2a9bec2__p2-toast-unbroken__zh__trading-light__default__390x844__open.png",
+      "scene": "p2-toast-unbroken",
+      "route": "/components/toast/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "open",
+      "checks": [
+        "unbroken Toast text stays inside the content column"
+      ],
+      "lang": "zh",
+      "width": 352,
+      "height": 118,
+      "bytes": 4913,
+      "sha256": "abe180957a09478bbbb1fe2475908cf030ecb7d407207c41bd8d0b931650c5ed"
+    },
+    {
+      "order": 223,
+      "file": "after-2a9bec2__p2-context-submenu__zh__trading-dark__default__320x844__open.png",
+      "scene": "p2-context-submenu",
+      "route": "/components/context-menu/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "320x844",
+      "state": "open",
+      "checks": [
+        "long context submenu inside the narrow viewport"
+      ],
+      "lang": "zh",
+      "width": 101,
+      "height": 105,
+      "bytes": 6108,
+      "sha256": "7eadb055f04d555f14d00f0c5c4159498c54179c12389366cd5857f7430c9a9d"
+    },
+    {
+      "order": 224,
+      "file": "after-2a9bec2__p2-toast-unbroken__zh__trading-dark__default__320x844__open.png",
+      "scene": "p2-toast-unbroken",
+      "route": "/components/toast/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "320x844",
+      "state": "open",
+      "checks": [
+        "unbroken Toast text stays inside the content column"
+      ],
+      "lang": "zh",
+      "width": 288,
+      "height": 136,
+      "bytes": 4973,
+      "sha256": "6c6405139377ae089c0ffbaf3559c25fafdf1e9511de155a8a37760c42bf45e8"
+    },
+    {
+      "order": 225,
+      "file": "after-2a9bec2__p2-context-submenu__zh__trading-light__default__320x844__open.png",
+      "scene": "p2-context-submenu",
+      "route": "/components/context-menu/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "320x844",
+      "state": "open",
+      "checks": [
+        "long context submenu inside the narrow viewport"
+      ],
+      "lang": "zh",
+      "width": 101,
+      "height": 105,
+      "bytes": 5966,
+      "sha256": "ea475a0d6c3a709fd667d7cb34d5033c8d7297468b7a9c589a304379251d366a"
+    },
+    {
+      "order": 226,
+      "file": "after-2a9bec2__p2-toast-unbroken__zh__trading-light__default__320x844__open.png",
+      "scene": "p2-toast-unbroken",
+      "route": "/components/toast/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "320x844",
+      "state": "open",
+      "checks": [
+        "unbroken Toast text stays inside the content column"
+      ],
+      "lang": "zh",
+      "width": 288,
+      "height": 136,
+      "bytes": 4982,
+      "sha256": "c10fcc424b85e5af2b8b9a2043510ddcce02d8b7860609f34362ae620691bede"
+    },
+    {
+      "order": 227,
+      "file": "after-2a9bec2__p2-workbench__zh__trading-dark__default__1280x800__section.png",
+      "scene": "p2-workbench",
+      "route": "/design-system/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1280x800",
+      "state": "section",
+      "checks": [
+        "full workbench composition"
+      ],
+      "lang": "zh",
+      "width": 934,
+      "height": 566,
+      "bytes": 70193,
+      "sha256": "74cb4fc7270d0c20bf4d69310f1e26071399ad4a82717de976b033e1c8431ff0"
+    },
+    {
+      "order": 228,
+      "file": "after-2a9bec2__p2-integrated-workspace__zh__trading-dark__default__1280x800__section.png",
+      "scene": "p2-integrated-workspace",
+      "route": "/design-system/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1280x800",
+      "state": "section",
+      "checks": [
+        "integrated workspace composition"
+      ],
+      "lang": "zh",
+      "width": 934,
+      "height": 386,
+      "bytes": 47595,
+      "sha256": "d12d874084ec67db57ca873bf50a32a99e31e0cf5aa7ffa26503fa3761e6295e"
+    },
+    {
+      "order": 229,
+      "file": "after-2a9bec2__p2-workbench__zh__trading-light__default__1280x800__section.png",
+      "scene": "p2-workbench",
+      "route": "/design-system/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1280x800",
+      "state": "section",
+      "checks": [
+        "full workbench composition"
+      ],
+      "lang": "zh",
+      "width": 934,
+      "height": 566,
+      "bytes": 69470,
+      "sha256": "6148b1096bdf3d242a650d86defde6ed8be11381be77808858627e5975ea9e61"
+    },
+    {
+      "order": 230,
+      "file": "after-2a9bec2__p2-integrated-workspace__zh__trading-light__default__1280x800__section.png",
+      "scene": "p2-integrated-workspace",
+      "route": "/design-system/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1280x800",
+      "state": "section",
+      "checks": [
+        "integrated workspace composition"
+      ],
+      "lang": "zh",
+      "width": 934,
+      "height": 386,
+      "bytes": 45996,
+      "sha256": "ebb252a84a307c0890844f7e50e69880f728359710a87d79e71e16ac2cdb18b7"
+    },
+    {
+      "order": 231,
+      "file": "after-2a9bec2__p2-showcase__zh__trading-dark__compact__1440x900__section.png",
+      "scene": "p2-showcase",
+      "route": "/design-system/",
+      "theme": "trading-dark",
+      "density": "compact",
+      "viewport": "1440x900",
+      "state": "section",
+      "checks": [],
+      "lang": "zh",
+      "width": 960,
+      "height": 2844,
+      "bytes": 369593,
+      "sha256": "beea103c9a5f15260300e084f6181ed54e9c06686082c004a60ccb2969ca4456"
+    },
+    {
+      "order": 232,
+      "file": "after-2a9bec2__p2-showcase__zh__trading-dark__default__1440x900__section.png",
+      "scene": "p2-showcase",
+      "route": "/design-system/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "section",
+      "checks": [],
+      "lang": "zh",
+      "width": 960,
+      "height": 2912,
+      "bytes": 368610,
+      "sha256": "946982d8ed05a7d2ee748aabdf27c5930b01f67227cd371d0e8e90ef0aa0dfff"
+    },
+    {
+      "order": 233,
+      "file": "after-2a9bec2__p2-showcase__zh__trading-dark__comfortable__1440x900__section.png",
+      "scene": "p2-showcase",
+      "route": "/design-system/",
+      "theme": "trading-dark",
+      "density": "comfortable",
+      "viewport": "1440x900",
+      "state": "section",
+      "checks": [],
+      "lang": "zh",
+      "width": 960,
+      "height": 3020,
+      "bytes": 370675,
+      "sha256": "f42f8348342c81e01189cc83c6e8f2241efed34d654106be12b11b254702f378"
+    },
+    {
+      "order": 234,
+      "file": "after-2a9bec2__p2-showcase__zh__trading-light__compact__1440x900__section.png",
+      "scene": "p2-showcase",
+      "route": "/design-system/",
+      "theme": "trading-light",
+      "density": "compact",
+      "viewport": "1440x900",
+      "state": "section",
+      "checks": [],
+      "lang": "zh",
+      "width": 960,
+      "height": 2844,
+      "bytes": 364738,
+      "sha256": "f878c76d5f82c088fa5c4a95a060a63ed020b11e9337fe6027582084442b22b9"
+    },
+    {
+      "order": 235,
+      "file": "after-2a9bec2__p2-showcase__zh__trading-light__default__1440x900__section.png",
+      "scene": "p2-showcase",
+      "route": "/design-system/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "section",
+      "checks": [],
+      "lang": "zh",
+      "width": 960,
+      "height": 2912,
+      "bytes": 363818,
+      "sha256": "c31df835eed27f341468615fcceb25e87332ce6d9e53eaef7e85ae7869de67b1"
+    },
+    {
+      "order": 236,
+      "file": "after-2a9bec2__p2-showcase__zh__trading-light__comfortable__1440x900__section.png",
+      "scene": "p2-showcase",
+      "route": "/design-system/",
+      "theme": "trading-light",
+      "density": "comfortable",
+      "viewport": "1440x900",
+      "state": "section",
+      "checks": [],
+      "lang": "zh",
+      "width": 960,
+      "height": 3020,
+      "bytes": 366264,
+      "sha256": "7d9d6c7cf02992d0d7d9bd1f4cd1994e12bbbc8e3c58790bc6281fc269faa67c"
+    },
+    {
+      "order": 237,
+      "file": "after-2a9bec2__p2-showcase__en__trading-dark__compact__1440x900__section.png",
+      "scene": "p2-showcase",
+      "route": "/en/design-system/",
+      "theme": "trading-dark",
+      "density": "compact",
+      "viewport": "1440x900",
+      "state": "section",
+      "checks": [],
+      "lang": "en",
+      "width": 960,
+      "height": 2996,
+      "bytes": 364880,
+      "sha256": "2b02f060047b98a879c06ce6113b82cd736b776a99b289e85ff812005f2e201b"
+    },
+    {
+      "order": 238,
+      "file": "after-2a9bec2__p2-showcase__en__trading-dark__default__1440x900__section.png",
+      "scene": "p2-showcase",
+      "route": "/en/design-system/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "section",
+      "checks": [],
+      "lang": "en",
+      "width": 960,
+      "height": 3067,
+      "bytes": 363904,
+      "sha256": "253684ff004e839574eebe332dc80992acd2361ce428974a6a17a9941f67cab0"
+    },
+    {
+      "order": 239,
+      "file": "after-2a9bec2__p2-showcase__en__trading-dark__comfortable__1440x900__section.png",
+      "scene": "p2-showcase",
+      "route": "/en/design-system/",
+      "theme": "trading-dark",
+      "density": "comfortable",
+      "viewport": "1440x900",
+      "state": "section",
+      "checks": [],
+      "lang": "en",
+      "width": 960,
+      "height": 3179,
+      "bytes": 366349,
+      "sha256": "7bf336e7ff2d16b07c85766a63a575e16baba8c43f7849b869d90b1a11c25878"
+    },
+    {
+      "order": 240,
+      "file": "after-2a9bec2__p2-showcase__en__trading-light__compact__1440x900__section.png",
+      "scene": "p2-showcase",
+      "route": "/en/design-system/",
+      "theme": "trading-light",
+      "density": "compact",
+      "viewport": "1440x900",
+      "state": "section",
+      "checks": [],
+      "lang": "en",
+      "width": 960,
+      "height": 2996,
+      "bytes": 360700,
+      "sha256": "4d692556f750658cd9a0aa1007c303e4ab118a58a7e0f80e7819f89d31503160"
+    },
+    {
+      "order": 241,
+      "file": "after-2a9bec2__p2-showcase__en__trading-light__default__1440x900__section.png",
+      "scene": "p2-showcase",
+      "route": "/en/design-system/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "section",
+      "checks": [],
+      "lang": "en",
+      "width": 960,
+      "height": 3067,
+      "bytes": 359788,
+      "sha256": "fc7edc9094ccfe9da9f0055234fc19c1d7b05855fa9a992bbce6b90c9ba2beb5"
+    },
+    {
+      "order": 242,
+      "file": "after-2a9bec2__p2-showcase__en__trading-light__comfortable__1440x900__section.png",
+      "scene": "p2-showcase",
+      "route": "/en/design-system/",
+      "theme": "trading-light",
+      "density": "comfortable",
+      "viewport": "1440x900",
+      "state": "section",
+      "checks": [],
+      "lang": "en",
+      "width": 960,
+      "height": 3179,
+      "bytes": 362402,
+      "sha256": "2b32bfdab7a8b02d4e5ed15da0b411ca6432e83389b223d7b2a8e0edba7cad23"
+    },
+    {
+      "order": 243,
+      "file": "after-2a9bec2__p2-menu-open__zh__trading-dark__default__1440x900__open.png",
+      "scene": "p2-menu-open",
+      "route": "/design-system/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "open",
+      "checks": [
+        "menu anatomy open",
+        "checked and danger items visible"
+      ],
+      "lang": "zh",
+      "width": 232,
+      "height": 384,
+      "bytes": 13902,
+      "sha256": "2d0fcddc634ff2e2620bbb8a9bc46a4d439e5326f65e85be22e98d885f444313"
+    },
+    {
+      "order": 244,
+      "file": "after-2a9bec2__p2-dialog-open__zh__trading-dark__default__1440x900__open.png",
+      "scene": "p2-dialog-open",
+      "route": "/design-system/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "open",
+      "checks": [
+        "dialog open",
+        "header close aligned",
+        "nested form"
+      ],
+      "lang": "zh",
+      "width": 1440,
+      "height": 900,
+      "bytes": 153054,
+      "sha256": "257695ff876a5f71359c05ef6e4fea622f683d7fb55d0818152c39c4b9896b30"
+    },
+    {
+      "order": 245,
+      "file": "after-2a9bec2__p2-alert-dialog-open__zh__trading-dark__default__1440x900__open.png",
+      "scene": "p2-alert-dialog-open",
+      "route": "/design-system/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "open",
+      "checks": [
+        "alert dialog open",
+        "cancel and danger action"
+      ],
+      "lang": "zh",
+      "width": 1440,
+      "height": 900,
+      "bytes": 144820,
+      "sha256": "124bb745014d0df8f00a4aefe8364af99da62cff558a2427cac40de93b84e148"
+    },
+    {
+      "order": 246,
+      "file": "after-2a9bec2__p2-drawer-open__zh__trading-dark__default__1440x900__open.png",
+      "scene": "p2-drawer-open",
+      "route": "/design-system/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "open",
+      "checks": [
+        "drawer open",
+        "header/footer visible",
+        "body scrolls"
+      ],
+      "lang": "zh",
+      "width": 1440,
+      "height": 900,
+      "bytes": 179353,
+      "sha256": "9745fd5560debb3a0518eca4f061b8f881bd46e0c4cfbfa6c9f621a88611f586"
+    },
+    {
+      "order": 247,
+      "file": "after-2a9bec2__p2-popover-open__zh__trading-dark__default__1440x900__open.png",
+      "scene": "p2-popover-open",
+      "route": "/design-system/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "open",
+      "checks": [
+        "quick filter popover open"
+      ],
+      "lang": "zh",
+      "width": 1440,
+      "height": 900,
+      "bytes": 159297,
+      "sha256": "db008b10d4abb28f706f03eeb57d0c1bfbe5123227de45b1a909ced5dde68fb5"
+    },
+    {
+      "order": 248,
+      "file": "after-2a9bec2__p2-toast-queue__zh__trading-dark__default__1440x900__open.png",
+      "scene": "p2-toast-queue",
+      "route": "/design-system/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "open",
+      "checks": [
+        "two toasts after FIFO eviction"
+      ],
+      "lang": "zh",
+      "width": 352,
+      "height": 174,
+      "bytes": 10036,
+      "sha256": "0c655814a0afc16e77a5e23755a7806c8fbf05b1b4a9d782702bb3c3784235a9"
+    },
+    {
+      "order": 249,
+      "file": "after-2a9bec2__p2-workspace-sync__zh__trading-dark__default__1440x900__success.png",
+      "scene": "p2-workspace-sync",
+      "route": "/design-system/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "success",
+      "checks": [
+        "sync success alert"
+      ],
+      "lang": "zh",
+      "width": 960,
+      "height": 386,
+      "bytes": 58105,
+      "sha256": "43fe649ce3d678417ac69773d3e6fdf45c45e4588c7a49e7f520785088b174fb"
+    },
+    {
+      "order": 250,
+      "file": "after-2a9bec2__p2-workspace-empty__zh__trading-dark__default__1440x900__empty.png",
+      "scene": "p2-workspace-empty",
+      "route": "/design-system/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "empty",
+      "checks": [
+        "last deletion shows empty state"
+      ],
+      "lang": "zh",
+      "width": 960,
+      "height": 326,
+      "bytes": 34235,
+      "sha256": "eae1280e53d45e3bb581687fa55f5220accae46523ab4ad3926764db95a99e95"
+    },
+    {
+      "order": 251,
+      "file": "after-2a9bec2__p2-showcase-after-flow__zh__trading-dark__default__1440x900__section.png",
+      "scene": "p2-showcase-after-flow",
+      "route": "/design-system/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "section",
+      "checks": [],
+      "lang": "zh",
+      "width": 960,
+      "height": 2689,
+      "bytes": 317715,
+      "sha256": "3dc709e36a0744b506726e5fb07cc27e24a84f1ffda2cf11ec5396209d860b8b"
+    },
+    {
+      "order": 252,
+      "file": "after-2a9bec2__p2-menu-open__zh__trading-light__default__1440x900__open.png",
+      "scene": "p2-menu-open",
+      "route": "/design-system/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "open",
+      "checks": [
+        "menu anatomy open",
+        "checked and danger items visible"
+      ],
+      "lang": "zh",
+      "width": 232,
+      "height": 384,
+      "bytes": 13737,
+      "sha256": "d64a59bbb81098fe9b8311c33dc36e47ee8f41a2b144740d2020cdb05827b54b"
+    },
+    {
+      "order": 253,
+      "file": "after-2a9bec2__p2-dialog-open__zh__trading-light__default__1440x900__open.png",
+      "scene": "p2-dialog-open",
+      "route": "/design-system/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "open",
+      "checks": [
+        "dialog open",
+        "header close aligned",
+        "nested form"
+      ],
+      "lang": "zh",
+      "width": 1440,
+      "height": 900,
+      "bytes": 153911,
+      "sha256": "732f52a89889d24b35b1b7be2f023563e0c996c710561c581038ef6510fe7f7c"
+    },
+    {
+      "order": 254,
+      "file": "after-2a9bec2__p2-alert-dialog-open__zh__trading-light__default__1440x900__open.png",
+      "scene": "p2-alert-dialog-open",
+      "route": "/design-system/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "open",
+      "checks": [
+        "alert dialog open",
+        "cancel and danger action"
+      ],
+      "lang": "zh",
+      "width": 1440,
+      "height": 900,
+      "bytes": 145398,
+      "sha256": "dd8dff5f295307c2ad7cddccd960a3746db2a97aae4658fe748d062701e941c9"
+    },
+    {
+      "order": 255,
+      "file": "after-2a9bec2__p2-drawer-open__zh__trading-light__default__1440x900__open.png",
+      "scene": "p2-drawer-open",
+      "route": "/design-system/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "open",
+      "checks": [
+        "drawer open",
+        "header/footer visible",
+        "body scrolls"
+      ],
+      "lang": "zh",
+      "width": 1440,
+      "height": 900,
+      "bytes": 177964,
+      "sha256": "43191916425388a1bbbbbbcc0a3299717b69accab6f1abcedf71500bd3bb6995"
+    },
+    {
+      "order": 256,
+      "file": "after-2a9bec2__p2-popover-open__zh__trading-light__default__1440x900__open.png",
+      "scene": "p2-popover-open",
+      "route": "/design-system/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "open",
+      "checks": [
+        "quick filter popover open"
+      ],
+      "lang": "zh",
+      "width": 1440,
+      "height": 900,
+      "bytes": 157530,
+      "sha256": "63f4a7fdd44fc9add4a44004c57bf0da07c06a9073354a65320e3ca7d67db3ab"
+    },
+    {
+      "order": 257,
+      "file": "after-2a9bec2__p2-toast-queue__zh__trading-light__default__1440x900__open.png",
+      "scene": "p2-toast-queue",
+      "route": "/design-system/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "open",
+      "checks": [
+        "two toasts after FIFO eviction"
+      ],
+      "lang": "zh",
+      "width": 352,
+      "height": 174,
+      "bytes": 9957,
+      "sha256": "cf4fd9a646960b936609741ab5c1a836c20416f98b6e16f34b8efda8beeb6c12"
+    },
+    {
+      "order": 258,
+      "file": "after-2a9bec2__p2-workspace-sync__zh__trading-light__default__1440x900__success.png",
+      "scene": "p2-workspace-sync",
+      "route": "/design-system/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "success",
+      "checks": [
+        "sync success alert"
+      ],
+      "lang": "zh",
+      "width": 960,
+      "height": 386,
+      "bytes": 57749,
+      "sha256": "2b838f640ba9a68e84712e59360c485d083a49fd88ce90e409aca8b204745730"
+    },
+    {
+      "order": 259,
+      "file": "after-2a9bec2__p2-workspace-empty__zh__trading-light__default__1440x900__empty.png",
+      "scene": "p2-workspace-empty",
+      "route": "/design-system/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "empty",
+      "checks": [
+        "last deletion shows empty state"
+      ],
+      "lang": "zh",
+      "width": 960,
+      "height": 326,
+      "bytes": 34024,
+      "sha256": "a614f99e82a08c4fe02bb8b889a5e194eb4e36aca74eece75e6491e26a1bdeb4"
+    },
+    {
+      "order": 260,
+      "file": "after-2a9bec2__p2-showcase-after-flow__zh__trading-light__default__1440x900__section.png",
+      "scene": "p2-showcase-after-flow",
+      "route": "/design-system/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "section",
+      "checks": [],
+      "lang": "zh",
+      "width": 960,
+      "height": 2689,
+      "bytes": 312663,
+      "sha256": "5a55031d9fd5a681c6c076c43cdabb7d6d99adca67dbbdd69d35c61adc08be7c"
+    },
+    {
+      "order": 261,
+      "file": "after-2a9bec2__p2-menu-open__en__trading-dark__default__1440x900__open.png",
+      "scene": "p2-menu-open",
+      "route": "/en/design-system/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "open",
+      "checks": [
+        "menu anatomy open",
+        "checked and danger items visible"
+      ],
+      "lang": "en",
+      "width": 232,
+      "height": 384,
+      "bytes": 15354,
+      "sha256": "04dbe3ec43f025516532b644b6431c5fa5def754633bfd6b5c3bfa28fa9c0a99"
+    },
+    {
+      "order": 262,
+      "file": "after-2a9bec2__p2-dialog-open__en__trading-dark__default__1440x900__open.png",
+      "scene": "p2-dialog-open",
+      "route": "/en/design-system/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "open",
+      "checks": [
+        "dialog open",
+        "header close aligned",
+        "nested form"
+      ],
+      "lang": "en",
+      "width": 1440,
+      "height": 900,
+      "bytes": 144005,
+      "sha256": "5101c14ebf3d006790d49b9f0481e715e44ca5a89159104b57cd2fdf19bab0f2"
+    },
+    {
+      "order": 263,
+      "file": "after-2a9bec2__p2-alert-dialog-open__en__trading-dark__default__1440x900__open.png",
+      "scene": "p2-alert-dialog-open",
+      "route": "/en/design-system/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "open",
+      "checks": [
+        "alert dialog open",
+        "cancel and danger action"
+      ],
+      "lang": "en",
+      "width": 1440,
+      "height": 900,
+      "bytes": 131404,
+      "sha256": "a79be8c79e34299572760997a92bd96d95e9836c80ad679f3ef2484a2b0bdfb4"
+    },
+    {
+      "order": 264,
+      "file": "after-2a9bec2__p2-drawer-open__en__trading-dark__default__1440x900__open.png",
+      "scene": "p2-drawer-open",
+      "route": "/en/design-system/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "open",
+      "checks": [
+        "drawer open",
+        "header/footer visible",
+        "body scrolls"
+      ],
+      "lang": "en",
+      "width": 1440,
+      "height": 900,
+      "bytes": 172039,
+      "sha256": "d05402d28bfb3bbbdf90c829e108e5618381bcfe6e1d1d79b85350d31baea720"
+    },
+    {
+      "order": 265,
+      "file": "after-2a9bec2__p2-popover-open__en__trading-dark__default__1440x900__open.png",
+      "scene": "p2-popover-open",
+      "route": "/en/design-system/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "open",
+      "checks": [
+        "quick filter popover open"
+      ],
+      "lang": "en",
+      "width": 1440,
+      "height": 900,
+      "bytes": 146273,
+      "sha256": "e93ac071cc24702213f3fdf76f3c7c9db160d2ea9e2f19a053eea266c22a8914"
+    },
+    {
+      "order": 266,
+      "file": "after-2a9bec2__p2-toast-queue__en__trading-dark__default__1440x900__open.png",
+      "scene": "p2-toast-queue",
+      "route": "/en/design-system/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "open",
+      "checks": [
+        "two toasts after FIFO eviction"
+      ],
+      "lang": "en",
+      "width": 352,
+      "height": 174,
+      "bytes": 13849,
+      "sha256": "da6fcc4034ac1f0abe7afeea186edef388b58fbc635507dbf22fd130ca247c28"
+    },
+    {
+      "order": 267,
+      "file": "after-2a9bec2__p2-workspace-sync__en__trading-dark__default__1440x900__success.png",
+      "scene": "p2-workspace-sync",
+      "route": "/en/design-system/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "success",
+      "checks": [
+        "sync success alert"
+      ],
+      "lang": "en",
+      "width": 960,
+      "height": 386,
+      "bytes": 63911,
+      "sha256": "b7d327c9d6bf6cda1e71f7ce9b0402eb436e85769bc3eac9dd1136c58218c565"
+    },
+    {
+      "order": 268,
+      "file": "after-2a9bec2__p2-workspace-empty__en__trading-dark__default__1440x900__empty.png",
+      "scene": "p2-workspace-empty",
+      "route": "/en/design-system/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "empty",
+      "checks": [
+        "last deletion shows empty state"
+      ],
+      "lang": "en",
+      "width": 960,
+      "height": 327,
+      "bytes": 34767,
+      "sha256": "bd84a185fb30ed54a0e91f589151d76282b0794a1079a04d4ff483ecd9eff69a"
+    },
+    {
+      "order": 269,
+      "file": "after-2a9bec2__p2-showcase-after-flow__en__trading-dark__default__1440x900__section.png",
+      "scene": "p2-showcase-after-flow",
+      "route": "/en/design-system/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "section",
+      "checks": [],
+      "lang": "en",
+      "width": 960,
+      "height": 2844,
+      "bytes": 308783,
+      "sha256": "286d6d55aaf48984ad8c2c487174088b91c189f1a4cb373d5824385d4551441e"
+    },
+    {
+      "order": 270,
+      "file": "after-2a9bec2__p2-menu-open__en__trading-light__default__1440x900__open.png",
+      "scene": "p2-menu-open",
+      "route": "/en/design-system/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "open",
+      "checks": [
+        "menu anatomy open",
+        "checked and danger items visible"
+      ],
+      "lang": "en",
+      "width": 232,
+      "height": 384,
+      "bytes": 15068,
+      "sha256": "f329586658acc4ff79537a8f4d0375ae0878f9e6cc7cb5c80f55c3a2ac69cf5f"
+    },
+    {
+      "order": 271,
+      "file": "after-2a9bec2__p2-dialog-open__en__trading-light__default__1440x900__open.png",
+      "scene": "p2-dialog-open",
+      "route": "/en/design-system/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "open",
+      "checks": [
+        "dialog open",
+        "header close aligned",
+        "nested form"
+      ],
+      "lang": "en",
+      "width": 1440,
+      "height": 900,
+      "bytes": 144270,
+      "sha256": "85ba053a3cb5e0ff89ddee6ceed7e6fde758a5cf5bfdfc88bd155e796579ed9f"
+    },
+    {
+      "order": 272,
+      "file": "after-2a9bec2__p2-alert-dialog-open__en__trading-light__default__1440x900__open.png",
+      "scene": "p2-alert-dialog-open",
+      "route": "/en/design-system/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "open",
+      "checks": [
+        "alert dialog open",
+        "cancel and danger action"
+      ],
+      "lang": "en",
+      "width": 1440,
+      "height": 900,
+      "bytes": 132730,
+      "sha256": "00611db447f46433a7ee6269e15fc870faefc625bb0f1b18cfb74e27b8d984d5"
+    },
+    {
+      "order": 273,
+      "file": "after-2a9bec2__p2-drawer-open__en__trading-light__default__1440x900__open.png",
+      "scene": "p2-drawer-open",
+      "route": "/en/design-system/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "open",
+      "checks": [
+        "drawer open",
+        "header/footer visible",
+        "body scrolls"
+      ],
+      "lang": "en",
+      "width": 1440,
+      "height": 900,
+      "bytes": 171007,
+      "sha256": "760e4a5c974d7e099efe43d7d8f0271bd8c957026e387b9a4dbcf7116f315d59"
+    },
+    {
+      "order": 274,
+      "file": "after-2a9bec2__p2-popover-open__en__trading-light__default__1440x900__open.png",
+      "scene": "p2-popover-open",
+      "route": "/en/design-system/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "open",
+      "checks": [
+        "quick filter popover open"
+      ],
+      "lang": "en",
+      "width": 1440,
+      "height": 900,
+      "bytes": 144872,
+      "sha256": "648879a06e1b44f8d1c01588216441c1c4cad583af192fa90e44a07bee612812"
+    },
+    {
+      "order": 275,
+      "file": "after-2a9bec2__p2-toast-queue__en__trading-light__default__1440x900__open.png",
+      "scene": "p2-toast-queue",
+      "route": "/en/design-system/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "open",
+      "checks": [
+        "two toasts after FIFO eviction"
+      ],
+      "lang": "en",
+      "width": 352,
+      "height": 174,
+      "bytes": 13488,
+      "sha256": "d6777d98bf5e8c5d30ae92adce47101b8ddbb0331cf6ece75d39cbe7e09a9ace"
+    },
+    {
+      "order": 276,
+      "file": "after-2a9bec2__p2-workspace-sync__en__trading-light__default__1440x900__success.png",
+      "scene": "p2-workspace-sync",
+      "route": "/en/design-system/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "success",
+      "checks": [
+        "sync success alert"
+      ],
+      "lang": "en",
+      "width": 960,
+      "height": 386,
+      "bytes": 63690,
+      "sha256": "2d0ae0d2b69d4ca60e5319b732b85ae2507af51b2f3ad1737e29a608f7017d41"
+    },
+    {
+      "order": 277,
+      "file": "after-2a9bec2__p2-workspace-empty__en__trading-light__default__1440x900__empty.png",
+      "scene": "p2-workspace-empty",
+      "route": "/en/design-system/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "empty",
+      "checks": [
+        "last deletion shows empty state"
+      ],
+      "lang": "en",
+      "width": 960,
+      "height": 327,
+      "bytes": 33925,
+      "sha256": "39d25778555265ebdc694fbec15caa7ebbf8cb9fe8f2618815f842d33c04e052"
+    },
+    {
+      "order": 278,
+      "file": "after-2a9bec2__p2-showcase-after-flow__en__trading-light__default__1440x900__section.png",
+      "scene": "p2-showcase-after-flow",
+      "route": "/en/design-system/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "section",
+      "checks": [],
+      "lang": "en",
+      "width": 960,
+      "height": 2844,
+      "bytes": 303798,
+      "sha256": "734e2cbf148d320000b30fb39a77f18466af752e29a198b9c3089ca6f4e7df71"
+    },
+    {
+      "order": 279,
+      "file": "after-2a9bec2__p2-showcase__zh__trading-dark__default__390x844__section.png",
+      "scene": "p2-showcase",
+      "route": "/design-system/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "section",
+      "checks": [],
+      "lang": "zh",
+      "width": 358,
+      "height": 4612,
+      "bytes": 337526,
+      "sha256": "f532f843af462520aae897f6073fa4d8d98a3e7abbef773722731026d1f57157"
+    },
+    {
+      "order": 280,
+      "file": "after-2a9bec2__p2-showcase__zh__trading-light__default__390x844__section.png",
+      "scene": "p2-showcase",
+      "route": "/design-system/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "section",
+      "checks": [],
+      "lang": "zh",
+      "width": 358,
+      "height": 4612,
+      "bytes": 332592,
+      "sha256": "7ae1c822ff7260dd71991e6cb4c213d01c236b3bfc08d3ce76f33e26d7b7175e"
+    },
+    {
+      "order": 281,
+      "file": "after-2a9bec2__p2-showcase__zh__trading-dark__default__320x844__section.png",
+      "scene": "p2-showcase",
+      "route": "/design-system/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "320x844",
+      "state": "section",
+      "checks": [],
+      "lang": "zh",
+      "width": 288,
+      "height": 4902,
+      "bytes": 332603,
+      "sha256": "26c3c1c1e316e30a051c7d4932dcf0cc8fed26d22ae68e99059b2cb71096d9fd"
+    },
+    {
+      "order": 282,
+      "file": "after-2a9bec2__p2-showcase__zh__trading-light__default__320x844__section.png",
+      "scene": "p2-showcase",
+      "route": "/design-system/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "320x844",
+      "state": "section",
+      "checks": [],
+      "lang": "zh",
+      "width": 288,
+      "height": 4902,
+      "bytes": 327148,
+      "sha256": "8c4a4daa9d2ca60898609dc99fce9ee3ee0cee96be4e975540e59051b379a4c1"
+    },
+    {
+      "order": 283,
+      "file": "after-2a9bec2__review-overlay-delete-escape__zh__trading-dark__default__390x844__focus.png",
+      "scene": "p2-review-overlay-delete-escape",
+      "route": "/design-system/#overlays",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "escape-focus",
+      "checks": [
+        "overlay launcher receives focus after Escape"
+      ],
+      "lang": "zh",
+      "width": 390,
+      "height": 844,
+      "bytes": 67957,
+      "sha256": "8bdcbcbf78656676ec06ddd727cdf0367b819e15fecdca7e30e746e63196c801",
+      "focus": [
+        "BUTTON",
+        "p2-overlay-confirm-delete",
+        "x-button"
+      ],
+      "expectation": "p2-overlay-confirm-delete"
+    },
+    {
+      "order": 284,
+      "file": "after-2a9bec2__review-overlay-delete-escape__zh__trading-light__default__390x844__focus.png",
+      "scene": "p2-review-overlay-delete-escape",
+      "route": "/design-system/#overlays",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "escape-focus",
+      "checks": [
+        "overlay launcher receives focus after Escape"
+      ],
+      "lang": "zh",
+      "width": 390,
+      "height": 844,
+      "bytes": 65928,
+      "sha256": "92bdd1ef5d80c9b3bc7d4054ab737b70238227dee027d523ec5e37fd868bae04",
+      "focus": [
+        "BUTTON",
+        "p2-overlay-confirm-delete",
+        "x-button"
+      ],
+      "expectation": "p2-overlay-confirm-delete"
+    },
+    {
+      "order": 285,
+      "file": "after-2a9bec2__review-overlay-delete-escape__en__trading-dark__default__390x844__focus.png",
+      "scene": "p2-review-overlay-delete-escape",
+      "route": "/en/design-system/#overlays",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "escape-focus",
+      "checks": [
+        "overlay launcher receives focus after Escape"
+      ],
+      "lang": "en",
+      "width": 390,
+      "height": 844,
+      "bytes": 62259,
+      "sha256": "e03936e94874fdcd5cbedddf0fb92b1fb91ba4cad74c03d169024ae5cb3c2a83",
+      "focus": [
+        "BUTTON",
+        "p2-overlay-confirm-delete",
+        "x-button"
+      ],
+      "expectation": "p2-overlay-confirm-delete"
+    },
+    {
+      "order": 286,
+      "file": "after-2a9bec2__review-overlay-delete-escape__en__trading-light__default__390x844__focus.png",
+      "scene": "p2-review-overlay-delete-escape",
+      "route": "/en/design-system/#overlays",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "escape-focus",
+      "checks": [
+        "overlay launcher receives focus after Escape"
+      ],
+      "lang": "en",
+      "width": 390,
+      "height": 844,
+      "bytes": 60540,
+      "sha256": "7b85d2a8f501a5e1b2bceb60b75dd1dbd8f945a99764ddd066b3bd651ab7e303",
+      "focus": [
+        "BUTTON",
+        "p2-overlay-confirm-delete",
+        "x-button"
+      ],
+      "expectation": "p2-overlay-confirm-delete"
+    },
+    {
+      "order": 287,
+      "file": "after-2a9bec2__review-copy-success__en__trading-dark__default__1280x800__toast.png",
+      "scene": "p2-review-copy-success",
+      "route": "/en/design-system/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1280x800",
+      "state": "success-toast",
+      "checks": [
+        "clipboard write succeeded"
+      ],
+      "lang": "en",
+      "width": 1280,
+      "height": 800,
+      "bytes": 138591,
+      "sha256": "991d1a23bd683de0e3c847567bd502bc55aaa5932d48343c17ca4871bed9c320",
+      "clipboard": "4812"
+    },
+    {
+      "order": 288,
+      "file": "after-2a9bec2__review-copy-denied__en__trading-light__default__1280x800__toast.png",
+      "scene": "p2-review-copy-denied",
+      "route": "/en/design-system/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1280x800",
+      "state": "failure-toast",
+      "checks": [
+        "clipboard write denied"
+      ],
+      "lang": "en",
+      "width": 1280,
+      "height": 800,
+      "bytes": 142129,
+      "sha256": "c3f1f04c94b35f85e22b7b8da3e637b984e004ab5350f84ca7b4bd1100dca39d",
+      "clipboard": "clipboard sentinel"
+    },
+    {
+      "order": 289,
+      "file": "after-2a9bec2__review-long-close-dialog__zh__trading-light__comfortable__320x844__open.png",
+      "scene": "p2-review-long-close-dialog",
+      "route": "/components/dialog/",
+      "theme": "trading-light",
+      "density": "comfortable",
+      "viewport": "320x844",
+      "state": "open",
+      "checks": [
+        "title clientWidth 123px",
+        "title right 119.5px <= close left 171.9px"
+      ],
+      "lang": "zh",
+      "width": 288,
+      "height": 304,
+      "bytes": 22396,
+      "sha256": "4715ff52d171dbc0c86c811cff204a768d32ed8b727ffa9e4a5b91710307fd4c",
+      "titleClientWidth": 123,
+      "titleRight": 119.5,
+      "closeLeft": 171.90625,
+      "description": {
+        "clientWidth": 123,
+        "scrollWidth": 123,
+        "right": 134.5
+      }
+    },
+    {
+      "order": 290,
+      "file": "after-2a9bec2__review-long-close-drawer__zh__trading-light__comfortable__320x844__open.png",
+      "scene": "p2-review-long-close-drawer",
+      "route": "/components/drawer/",
+      "theme": "trading-light",
+      "density": "comfortable",
+      "viewport": "320x844",
+      "state": "open",
+      "checks": [
+        "title clientWidth 141px",
+        "title right 159.0px <= close left 174.1px"
+      ],
+      "lang": "zh",
+      "width": 320,
+      "height": 844,
+      "bytes": 23990,
+      "sha256": "bb246ced4eeab1f8638473bd98f32b5173f21e3e45328334a8cd7ab83eba90dd",
+      "titleClientWidth": 141,
+      "titleRight": 158.984375,
+      "closeLeft": 174.0625,
+      "description": null
+    },
+    {
+      "order": 291,
+      "file": "after-2a9bec2__review-long-close-dialog__en__trading-light__comfortable__320x844__open.png",
+      "scene": "p2-review-long-close-dialog",
+      "route": "/en/components/dialog/",
+      "theme": "trading-light",
+      "density": "comfortable",
+      "viewport": "320x844",
+      "state": "open",
+      "checks": [
+        "title clientWidth 123px",
+        "title right 119.5px <= close left 171.9px"
+      ],
+      "lang": "en",
+      "width": 288,
+      "height": 362,
+      "bytes": 20204,
+      "sha256": "bd3d65e53b22be01ea5cf31c6d826c5b38cd1c2d02781d24b7cdc348bc9e3509",
+      "titleClientWidth": 123,
+      "titleRight": 119.5,
+      "closeLeft": 171.90625,
+      "description": {
+        "clientWidth": 123,
+        "scrollWidth": 123,
+        "right": 134.5
+      }
+    },
+    {
+      "order": 292,
+      "file": "after-2a9bec2__review-long-close-drawer__en__trading-light__comfortable__320x844__open.png",
+      "scene": "p2-review-long-close-drawer",
+      "route": "/en/components/drawer/",
+      "theme": "trading-light",
+      "density": "comfortable",
+      "viewport": "320x844",
+      "state": "open",
+      "checks": [
+        "title clientWidth 141px",
+        "title right 159.0px <= close left 174.1px"
+      ],
+      "lang": "en",
+      "width": 320,
+      "height": 844,
+      "bytes": 20779,
+      "sha256": "1563715bc88b7abb36f99a2ed20e6eb3fbd6dcc3312c74568f45e3586d45f3da",
+      "titleClientWidth": 141,
+      "titleRight": 158.984375,
+      "closeLeft": 174.0625,
+      "description": null
+    },
+    {
+      "order": 293,
+      "file": "after-2a9bec2__review-tooltip-edge__zh__trading-dark__default__390x844__open.png",
+      "scene": "p2-review-tooltip-edge",
+      "route": "/components/tooltip/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "open",
+      "checks": [
+        "edge tooltip open with localized trigger and body"
+      ],
+      "lang": "zh",
+      "width": 390,
+      "height": 844,
+      "bytes": 98430,
+      "sha256": "ae07eccd6318ff3d9e758da6a998ba1ff57fe1e8bc113e28ea88af21114d06b5",
+      "tooltipText": "将指针悬停在边缘触发器上时，长提示会向视口中心方向调整，并保持完整可读。"
+    },
+    {
+      "order": 294,
+      "file": "after-2a9bec2__review-tooltip-edge__en__trading-dark__default__390x844__open.png",
+      "scene": "p2-review-tooltip-edge",
+      "route": "/en/components/tooltip/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "open",
+      "checks": [
+        "edge tooltip open with localized trigger and body"
+      ],
+      "lang": "en",
+      "width": 390,
+      "height": 844,
+      "bytes": 73862,
+      "sha256": "9c0662aa63fe670ea71e2e3d955f467a0f16aa005371fced52d6e7d98852607d",
+      "tooltipText": "A long tooltip with enough words to shift toward the viewport center at the leading edge."
+    },
+    {
+      "order": 295,
+      "file": "after-2a9bec2__review-progress-indeterminate__zh__trading-dark__default__1440x900__state.png",
+      "scene": "p2-review-progress-indeterminate",
+      "route": "/design-system/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "indeterminate",
+      "checks": [
+        "indeterminate progress uses a percentage-free label"
+      ],
+      "lang": "zh",
+      "width": 960,
+      "height": 967,
+      "bytes": 110432,
+      "sha256": "368f7f5ded066bc2eb39f1c455122de0f1e4177b6dd0653b7f4e662d812efe72",
+      "progressAriaLabel": "不确定进度",
+      "progressState": "indeterminate"
+    },
+    {
+      "order": 296,
+      "file": "after-2a9bec2__review-dialog-tooltip__zh__trading-dark__default__1440x900__open.png",
+      "scene": "p2-review-dialog-tooltip",
+      "route": "/components/dialog/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "open",
+      "checks": [
+        "Dialog-nested Help tooltip open"
+      ],
+      "lang": "zh",
+      "width": 512,
+      "height": 560,
+      "bytes": 24778,
+      "sha256": "ebcc8c25a97ade2b14f2f7ccdf3fa1cc04b69459698f8dd8b64350a3f1745f72",
+      "tooltipText": "嵌套 Tooltip 保持在模态层内。"
+    }
+  ]
+}

@@ -23,7 +23,7 @@ import {
   usePortalScopeCapture,
   usePortalScopeState,
 } from '../context/portal-scope.js'
-import { EngineContextMenu } from '../engine/adapter.js'
+import { EngineContextMenu, EngineUseReadableSubmenu } from '../engine/adapter.js'
 import {
   claimEscape,
   isEscapeLayerActive,
@@ -166,6 +166,7 @@ export const ContextMenuOverlayContent = forwardRef<HTMLDivElement, ContextMenuO
         style={
           {
             '--x-floating-available-width': 'var(--radix-popper-available-width, 100vw)',
+            '--x-menu-available-height': 'var(--radix-popper-available-height, 100vh)',
             ...style,
           } as CSSProperties
         }
@@ -215,13 +216,17 @@ export const ContextMenuOverlaySubContent = forwardRef<
 ) {
   const sub = useContext(SubLayerContext)
   const layer = useContext(ContextMenuLayerContext)
+  const contentRef = useRef<HTMLDivElement | null>(null)
+  const mergedRef = useMemo(() => mergeRefs(ref, contentRef), [ref])
+  EngineUseReadableSubmenu(contentRef, keepInView, viewportPadding, style)
   return (
     <EngineContextMenu.SubContent
       {...props}
-      ref={ref}
+      ref={mergedRef}
       style={
         {
           '--x-floating-available-width': 'var(--radix-popper-available-width, 100vw)',
+          '--x-menu-available-height': 'var(--radix-popper-available-height, 100vh)',
           ...style,
         } as CSSProperties
       }
@@ -479,5 +484,5 @@ export const ContextMenuOverlayItemIndicator = forwardRef<
   HTMLSpanElement,
   ComponentPropsWithoutRef<'span'>
 >(function ContextMenuOverlayItemIndicator(props, ref) {
-  return <EngineContextMenu.ItemIndicator {...props} ref={ref} />
+  return <EngineContextMenu.ItemIndicator forceMount {...props} ref={ref} />
 })

@@ -55,6 +55,12 @@ examples:
   - id: selection
     title: 多选与单选
     description: 在同一菜单中展示复选项和单选项的勾选状态。
+  - id: long-label
+    title: 长翻译与边缘
+    description: 在靠左和靠右的触发区展示长中英文菜单与子菜单，验证视口避让。
+  - id: alignment
+    title: 对齐样板
+    description: 展示带图标、无图标、复选与子菜单项的文字轴对齐。
 propDefaults: {}
 a11y:
   keyboard:
@@ -76,10 +82,12 @@ theming:
     - .x-menu-label
     - .x-menu-radio-item
     - .x-menu-separator
+    - .x-menu-shortcut
     - .x-menu-sub-content
     - .x-menu-sub-trigger
     - .x-menu-trigger
-  dataAttributes: []
+  dataAttributes:
+    - data-tone
   cssVariables:
     - --menu-bg
     - --menu-border

@@ -51,7 +51,14 @@ function CheckIcon() {
 
 function ChevronRightIcon() {
   return (
-    <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
+    <svg
+      className="x-menu-sub-chevron"
+      width="16"
+      height="16"
+      viewBox="0 0 12 12"
+      aria-hidden="true"
+      focusable="false"
+    >
       <path
         d="M4.5 2.5 8 6l-3.5 3.5"
         fill="none"
@@ -320,7 +327,7 @@ export const DropdownMenuSubTrigger = forwardRef<HTMLDivElement, DropdownMenuSub
   ) {
     const content = (
       <>
-        {children}
+        <span className="x-menu-sub-trigger-label">{children}</span>
         <ChevronRightIcon />
       </>
     )

@@ -45,6 +45,12 @@ examples:
   - id: scroll
     title: Long scrolling content
     description: Scroll only the body when content exceeds the viewport and keep the title and footer visible.
+  - id: form
+    title: Form and nested overlays
+    description: Compose Field, Select, Textarea, and Tooltip inside a dialog while focus stays inside the modal.
+  - id: header-close
+    title: Text close action
+    description: Use a longer text close action in the header while keeping title alignment.
 propDefaults: {}
 a11y:
   keyboard:

@@ -1,0 +1,939 @@
+{
+  "issue": 112,
+  "sourceSha": "0ce6c4ea501959ab9895c97d55443c1ecfcdec91",
+  "method": "Real Chromium browser zoom through chrome.tabs.setZoom(2); getZoom() returned 2 and devicePixelRatio stayed 2.",
+  "interaction": "Long Dialog with the long-content checkbox, Dropdown Menu anatomy, 30-item long menus below and above, and the Toast FIFO queue.",
+  "provenance": "Captured from 0ce6c4ea501959ab9895c97d55443c1ecfcdec91 with the bundled docs build at http://127.0.0.1:43210.",
+  "distinctFrom": "after-0ce6c4e p2-zoom-200 scenes are 720x450 CSS at DPR 2 with a fixed device-metrics viewport; this directory is native browser page zoom.",
+  "browser": "Playwright Chromium 140.0.7339.16",
+  "images": [
+    {
+      "file": "0ce6c4e__zh__trading-dark__default__720x450__native-200-long-dialog.png",
+      "lang": "zh",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "720x450",
+      "dpr": 2,
+      "zoom": 2,
+      "state": "native-200-long-dialog",
+      "pixels": [
+        1440,
+        900
+      ],
+      "bytes": 110447,
+      "sha256": "cdde9082de95b6c8442d5165265e8da58a2fe94a06c4cf046031d2a081cf90eb",
+      "focus": [
+        "BUTTON",
+        null,
+        "x-checkbox"
+      ],
+      "engine": "Chromium"
+    },
+    {
+      "file": "0ce6c4e__zh__trading-dark__default__720x450__native-200-menu.png",
+      "lang": "zh",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "720x450",
+      "dpr": 2,
+      "zoom": 2,
+      "state": "native-200-menu",
+      "pixels": [
+        1440,
+        900
+      ],
+      "bytes": 56405,
+      "sha256": "94682282027fe5f7a14a3c1a386c377b8b4b606b03a7808fefca33f1e8be201b",
+      "focus": [
+        "DIV",
+        "p2-menu-anatomy",
+        "x-menu-content"
+      ],
+      "engine": "Chromium",
+      "menu": {
+        "rect": {
+          "top": 8,
+          "bottom": 207.2265625,
+          "left": 29,
+          "right": 261,
+          "height": 199.2265625
+        },
+        "clientHeight": 197,
+        "scrollHeight": 394,
+        "scrollTop": 0,
+        "availableHeight": "199.2265625px",
+        "itemCount": 9,
+        "first": {
+          "top": 36.9453125,
+          "bottom": 68.9453125
+        },
+        "last": {
+          "top": 366.890625,
+          "bottom": 398.890625
+        },
+        "innerWidth": 720,
+        "innerHeight": 450,
+        "devicePixelRatio": 2
+      }
+    },
+    {
+      "file": "0ce6c4e__zh__trading-dark__default__720x450__native-200-menu-long.png",
+      "lang": "zh",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "720x450",
+      "dpr": 2,
+      "zoom": 2,
+      "state": "native-200-menu-long",
+      "pixels": [
+        1440,
+        900
+      ],
+      "bytes": 49950,
+      "sha256": "00c21d7cde467de2ab07602c366acfbaab981a1bfed3af0da7425462b7829668",
+      "focus": [
+        "DIV",
+        "p2-menu-long",
+        "x-menu-content"
+      ],
+      "engine": "Chromium",
+      "menu": {
+        "rect": {
+          "top": 8,
+          "bottom": 207.2265625,
+          "left": 29,
+          "right": 317,
+          "height": 199.2265625
+        },
+        "clientHeight": 197,
+        "scrollHeight": 1035,
+        "scrollTop": 0,
+        "availableHeight": "199.2265625px",
+        "itemCount": 30,
+        "first": {
+          "top": 36.9453125,
+          "bottom": 68.9453125
+        },
+        "last": {
+          "top": 964.9453125,
+          "bottom": 1040.3203125
+        },
+        "innerWidth": 720,
+        "innerHeight": 450,
+        "devicePixelRatio": 2
+      }
+    },
+    {
+      "file": "0ce6c4e__zh__trading-dark__default__720x450__native-200-menu-long-last.png",
+      "lang": "zh",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "720x450",
+      "dpr": 2,
+      "zoom": 2,
+      "state": "native-200-menu-long-last",
+      "pixels": [
+        1440,
+        900
+      ],
+      "bytes": 73643,
+      "sha256": "7f0ad34e1c52f6e793083322a00163d4cdc48328459cf1ac1dc5f224920ad2dd",
+      "focus": [
+        "DIV",
+        "p2-menu-long",
+        "x-menu-content"
+      ],
+      "engine": "Chromium",
+      "menu": {
+        "rect": {
+          "top": 8,
+          "bottom": 207.2265625,
+          "left": 29,
+          "right": 317,
+          "height": 199.2265625
+        },
+        "clientHeight": 197,
+        "scrollHeight": 1035,
+        "scrollTop": 838.5,
+        "availableHeight": "199.2265625px",
+        "itemCount": 30,
+        "first": {
+          "top": -801.5546875,
+          "bottom": -769.5546875
+        },
+        "last": {
+          "top": 126.4453125,
+          "bottom": 201.8203125
+        },
+        "innerWidth": 720,
+        "innerHeight": 450,
+        "devicePixelRatio": 2
+      }
+    },
+    {
+      "file": "0ce6c4e__zh__trading-dark__default__720x450__native-200-menu-long-above.png",
+      "lang": "zh",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "720x450",
+      "dpr": 2,
+      "zoom": 2,
+      "state": "native-200-menu-long-above",
+      "pixels": [
+        1440,
+        900
+      ],
+      "bytes": 76804,
+      "sha256": "de6f19cab9d238c87998fe1b3da66edb0c3e54992593e39ba929601527329aa2",
+      "focus": [
+        "DIV",
+        "p2-menu-long-top",
+        "x-menu-content"
+      ],
+      "engine": "Chromium",
+      "menu": {
+        "rect": {
+          "top": 8,
+          "bottom": 207.2265625,
+          "left": 115,
+          "right": 403,
+          "height": 199.2265625
+        },
+        "clientHeight": 197,
+        "scrollHeight": 1035,
+        "scrollTop": 0,
+        "availableHeight": "199.2265625px",
+        "itemCount": 30,
+        "first": {
+          "top": 36.9453125,
+          "bottom": 68.9453125
+        },
+        "last": {
+          "top": 964.9453125,
+          "bottom": 1040.3203125
+        },
+        "innerWidth": 720,
+        "innerHeight": 450,
+        "devicePixelRatio": 2
+      }
+    },
+    {
+      "file": "0ce6c4e__zh__trading-dark__default__720x450__native-200-toast.png",
+      "lang": "zh",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "720x450",
+      "dpr": 2,
+      "zoom": 2,
+      "state": "native-200-toast",
+      "pixels": [
+        1440,
+        900
+      ],
+      "bytes": 154406,
+      "sha256": "4ccbfdc15d19930e07ca93fe0239394d21507482112cd5d912ea173d4736a99a",
+      "focus": [
+        "BUTTON",
+        "p2-toast-three",
+        "x-button"
+      ],
+      "engine": "Chromium"
+    },
+    {
+      "file": "0ce6c4e__zh__trading-light__default__720x450__native-200-long-dialog.png",
+      "lang": "zh",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "720x450",
+      "dpr": 2,
+      "zoom": 2,
+      "state": "native-200-long-dialog",
+      "pixels": [
+        1440,
+        900
+      ],
+      "bytes": 115920,
+      "sha256": "2a0a295afc767c60399b07f078f473653c61d075f14f2ebdcd8b0e35a7390101",
+      "focus": [
+        "BUTTON",
+        null,
+        "x-checkbox"
+      ],
+      "engine": "Chromium"
+    },
+    {
+      "file": "0ce6c4e__zh__trading-light__default__720x450__native-200-menu.png",
+      "lang": "zh",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "720x450",
+      "dpr": 2,
+      "zoom": 2,
+      "state": "native-200-menu",
+      "pixels": [
+        1440,
+        900
+      ],
+      "bytes": 54735,
+      "sha256": "a117c181faa24f1453796cda9f534f4ffae27e2ebcc7f4731e1eac866166c120",
+      "focus": [
+        "DIV",
+        "p2-menu-anatomy",
+        "x-menu-content"
+      ],
+      "engine": "Chromium",
+      "menu": {
+        "rect": {
+          "top": 8,
+          "bottom": 207.2265625,
+          "left": 29,
+          "right": 261,
+          "height": 199.2265625
+        },
+        "clientHeight": 197,
+        "scrollHeight": 394,
+        "scrollTop": 0,
+        "availableHeight": "199.2265625px",
+        "itemCount": 9,
+        "first": {
+          "top": 36.9453125,
+          "bottom": 68.9453125
+        },
+        "last": {
+          "top": 366.890625,
+          "bottom": 398.890625
+        },
+        "innerWidth": 720,
+        "innerHeight": 450,
+        "devicePixelRatio": 2
+      }
+    },
+    {
+      "file": "0ce6c4e__zh__trading-light__default__720x450__native-200-menu-long.png",
+      "lang": "zh",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "720x450",
+      "dpr": 2,
+      "zoom": 2,
+      "state": "native-200-menu-long",
+      "pixels": [
+        1440,
+        900
+      ],
+      "bytes": 47864,
+      "sha256": "014f2be5499fc820cc1a6a65c6d0efc88eab0e92fde1f57560ab91dde68b0519",
+      "focus": [
+        "DIV",
+        "p2-menu-long",
+        "x-menu-content"
+      ],
+      "engine": "Chromium",
+      "menu": {
+        "rect": {
+          "top": 8,
+          "bottom": 207.2265625,
+          "left": 29,
+          "right": 317,
+          "height": 199.2265625
+        },
+        "clientHeight": 197,
+        "scrollHeight": 1035,
+        "scrollTop": 0,
+        "availableHeight": "199.2265625px",
+        "itemCount": 30,
+        "first": {
+          "top": 36.9453125,
+          "bottom": 68.9453125
+        },
+        "last": {
+          "top": 964.9453125,
+          "bottom": 1040.3203125
+        },
+        "innerWidth": 720,
+        "innerHeight": 450,
+        "devicePixelRatio": 2
+      }
+    },
+    {
+      "file": "0ce6c4e__zh__trading-light__default__720x450__native-200-menu-long-last.png",
+      "lang": "zh",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "720x450",
+      "dpr": 2,
+      "zoom": 2,
+      "state": "native-200-menu-long-last",
+      "pixels": [
+        1440,
+        900
+      ],
+      "bytes": 71331,
+      "sha256": "25743d971d1cd920266b683730874e41290c9562387582d82265a352a231ae29",
+      "focus": [
+        "DIV",
+        "p2-menu-long",
+        "x-menu-content"
+      ],
+      "engine": "Chromium",
+      "menu": {
+        "rect": {
+          "top": 8,
+          "bottom": 207.2265625,
+          "left": 29,
+          "right": 317,
+          "height": 199.2265625
+        },
+        "clientHeight": 197,
+        "scrollHeight": 1035,
+        "scrollTop": 838.5,
+        "availableHeight": "199.2265625px",
+        "itemCount": 30,
+        "first": {
+          "top": -801.5546875,
+          "bottom": -769.5546875
+        },
+        "last": {
+          "top": 126.4453125,
+          "bottom": 201.8203125
+        },
+        "innerWidth": 720,
+        "innerHeight": 450,
+        "devicePixelRatio": 2
+      }
+    },
+    {
+      "file": "0ce6c4e__zh__trading-light__default__720x450__native-200-menu-long-above.png",
+      "lang": "zh",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "720x450",
+      "dpr": 2,
+      "zoom": 2,
+      "state": "native-200-menu-long-above",
+      "pixels": [
+        1440,
+        900
+      ],
+      "bytes": 75461,
+      "sha256": "a3fdc74cdea603ef80c115dd708bb812b04363fab9439e17f8603273bc9d2080",
+      "focus": [
+        "DIV",
+        "p2-menu-long-top",
+        "x-menu-content"
+      ],
+      "engine": "Chromium",
+      "menu": {
+        "rect": {
+          "top": 8,
+          "bottom": 207.2265625,
+          "left": 115,
+          "right": 403,
+          "height": 199.2265625
+        },
+        "clientHeight": 197,
+        "scrollHeight": 1035,
+        "scrollTop": 0,
+        "availableHeight": "199.2265625px",
+        "itemCount": 30,
+        "first": {
+          "top": 36.9453125,
+          "bottom": 68.9453125
+        },
+        "last": {
+          "top": 964.9453125,
+          "bottom": 1040.3203125
+        },
+        "innerWidth": 720,
+        "innerHeight": 450,
+        "devicePixelRatio": 2
+      }
+    },
+    {
+      "file": "0ce6c4e__zh__trading-light__default__720x450__native-200-toast.png",
+      "lang": "zh",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "720x450",
+      "dpr": 2,
+      "zoom": 2,
+      "state": "native-200-toast",
+      "pixels": [
+        1440,
+        900
+      ],
+      "bytes": 152309,
+      "sha256": "cadbd0234113cdb11f7f50b1bd29b95cdf3b9f80039c8fe7ad56b6dccf50b0d4",
+      "focus": [
+        "BUTTON",
+        "p2-toast-three",
+        "x-button"
+      ],
+      "engine": "Chromium"
+    },
+    {
+      "file": "0ce6c4e__en__trading-dark__default__720x450__native-200-long-dialog.png",
+      "lang": "en",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "720x450",
+      "dpr": 2,
+      "zoom": 2,
+      "state": "native-200-long-dialog",
+      "pixels": [
+        1440,
+        900
+      ],
+      "bytes": 111634,
+      "sha256": "efe19c8ed490238e8d1ad7bc103df9f245b982512a13ac5207c017450cf3e0bc",
+      "focus": [
+        "BUTTON",
+        null,
+        "x-checkbox"
+      ],
+      "engine": "Chromium"
+    },
+    {
+      "file": "0ce6c4e__en__trading-dark__default__720x450__native-200-menu.png",
+      "lang": "en",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "720x450",
+      "dpr": 2,
+      "zoom": 2,
+      "state": "native-200-menu",
+      "pixels": [
+        1440,
+        900
+      ],
+      "bytes": 79373,
+      "sha256": "0e2699e8b3946403cf37afbe2393e988ef50b6a4b14e7b49de8de0f04fdc2112",
+      "focus": [
+        "DIV",
+        "p2-menu-anatomy",
+        "x-menu-content"
+      ],
+      "engine": "Chromium",
+      "menu": {
+        "rect": {
+          "top": 8,
+          "bottom": 207.1015625,
+          "left": 29,
+          "right": 261,
+          "height": 199.1015625
+        },
+        "clientHeight": 197,
+        "scrollHeight": 394,
+        "scrollTop": 0,
+        "availableHeight": "199.1015625px",
+        "itemCount": 9,
+        "first": {
+          "top": 36.9453125,
+          "bottom": 68.9453125
+        },
+        "last": {
+          "top": 366.890625,
+          "bottom": 398.890625
+        },
+        "innerWidth": 720,
+        "innerHeight": 450,
+        "devicePixelRatio": 2
+      }
+    },
+    {
+      "file": "0ce6c4e__en__trading-dark__default__720x450__native-200-menu-long.png",
+      "lang": "en",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "720x450",
+      "dpr": 2,
+      "zoom": 2,
+      "state": "native-200-menu-long",
+      "pixels": [
+        1440,
+        900
+      ],
+      "bytes": 74510,
+      "sha256": "26762b242d4c1c4c266c86eb8c3e48d76693e8218124f564469ea97cf0949e63",
+      "focus": [
+        "DIV",
+        "p2-menu-long",
+        "x-menu-content"
+      ],
+      "engine": "Chromium",
+      "menu": {
+        "rect": {
+          "top": 8,
+          "bottom": 207.1015625,
+          "left": 29,
+          "right": 317,
+          "height": 199.1015625
+        },
+        "clientHeight": 197,
+        "scrollHeight": 1035,
+        "scrollTop": 0,
+        "availableHeight": "199.1015625px",
+        "itemCount": 30,
+        "first": {
+          "top": 36.9453125,
+          "bottom": 68.9453125
+        },
+        "last": {
+          "top": 964.9453125,
+          "bottom": 1040.3203125
+        },
+        "innerWidth": 720,
+        "innerHeight": 450,
+        "devicePixelRatio": 2
+      }
+    },
+    {
+      "file": "0ce6c4e__en__trading-dark__default__720x450__native-200-menu-long-last.png",
+      "lang": "en",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "720x450",
+      "dpr": 2,
+      "zoom": 2,
+      "state": "native-200-menu-long-last",
+      "pixels": [
+        1440,
+        900
+      ],
+      "bytes": 96295,
+      "sha256": "4098279a73a5f79df76f77819b9104e808535cdc51577130c4c47fd306917ca8",
+      "focus": [
+        "DIV",
+        "p2-menu-long",
+        "x-menu-content"
+      ],
+      "engine": "Chromium",
+      "menu": {
+        "rect": {
+          "top": 8,
+          "bottom": 207.1015625,
+          "left": 29,
+          "right": 317,
+          "height": 199.1015625
+        },
+        "clientHeight": 197,
+        "scrollHeight": 1035,
+        "scrollTop": 838.5,
+        "availableHeight": "199.1015625px",
+        "itemCount": 30,
+        "first": {
+          "top": -801.5546875,
+          "bottom": -769.5546875
+        },
+        "last": {
+          "top": 126.4453125,
+          "bottom": 201.8203125
+        },
+        "innerWidth": 720,
+        "innerHeight": 450,
+        "devicePixelRatio": 2
+      }
+    },
+    {
+      "file": "0ce6c4e__en__trading-dark__default__720x450__native-200-menu-long-above.png",
+      "lang": "en",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "720x450",
+      "dpr": 2,
+      "zoom": 2,
+      "state": "native-200-menu-long-above",
+      "pixels": [
+        1440,
+        900
+      ],
+      "bytes": 90494,
+      "sha256": "1d39a95e90395a1479d8bfc9626c25887ba248f682c16bcd693ebee4bc72ba47",
+      "focus": [
+        "DIV",
+        "p2-menu-long-top",
+        "x-menu-content"
+      ],
+      "engine": "Chromium",
+      "menu": {
+        "rect": {
+          "top": 8,
+          "bottom": 207.1015625,
+          "left": 155,
+          "right": 443,
+          "height": 199.1015625
+        },
+        "clientHeight": 197,
+        "scrollHeight": 1035,
+        "scrollTop": 0,
+        "availableHeight": "199.1015625px",
+        "itemCount": 30,
+        "first": {
+          "top": 36.9453125,
+          "bottom": 68.9453125
+        },
+        "last": {
+          "top": 964.9453125,
+          "bottom": 1040.3203125
+        },
+        "innerWidth": 720,
+        "innerHeight": 450,
+        "devicePixelRatio": 2
+      }
+    },
+    {
+      "file": "0ce6c4e__en__trading-dark__default__720x450__native-200-toast.png",
+      "lang": "en",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "720x450",
+      "dpr": 2,
+      "zoom": 2,
+      "state": "native-200-toast",
+      "pixels": [
+        1440,
+        900
+      ],
+      "bytes": 138928,
+      "sha256": "9be14007bd09c8fe4b11949651cdbaba1d122d4a22ced9762ef5d5b6f74d3368",
+      "focus": [
+        "BUTTON",
+        "p2-toast-three",
+        "x-button"
+      ],
+      "engine": "Chromium"
+    },
+    {
+      "file": "0ce6c4e__en__trading-light__default__720x450__native-200-long-dialog.png",
+      "lang": "en",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "720x450",
+      "dpr": 2,
+      "zoom": 2,
+      "state": "native-200-long-dialog",
+      "pixels": [
+        1440,
+        900
+      ],
+      "bytes": 116673,
+      "sha256": "fce8e46aa364108f4977c554ecc5926dfa95a5311b6a59e5a8b927d9c4775b9d",
+      "focus": [
+        "BUTTON",
+        null,
+        "x-checkbox"
+      ],
+      "engine": "Chromium"
+    },
+    {
+      "file": "0ce6c4e__en__trading-light__default__720x450__native-200-menu.png",
+      "lang": "en",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "720x450",
+      "dpr": 2,
+      "zoom": 2,
+      "state": "native-200-menu",
+      "pixels": [
+        1440,
+        900
+      ],
+      "bytes": 78305,
+      "sha256": "697802dddc004039d5493946ff3c07c66558b96201eaeecc95f9428abada1306",
+      "focus": [
+        "DIV",
+        "p2-menu-anatomy",
+        "x-menu-content"
+      ],
+      "engine": "Chromium",
+      "menu": {
+        "rect": {
+          "top": 8,
+          "bottom": 207.1015625,
+          "left": 29,
+          "right": 261,
+          "height": 199.1015625
+        },
+        "clientHeight": 197,
+        "scrollHeight": 394,
+        "scrollTop": 0,
+        "availableHeight": "199.1015625px",
+        "itemCount": 9,
+        "first": {
+          "top": 36.9453125,
+          "bottom": 68.9453125
+        },
+        "last": {
+          "top": 366.890625,
+          "bottom": 398.890625
+        },
+        "innerWidth": 720,
+        "innerHeight": 450,
+        "devicePixelRatio": 2
+      }
+    },
+    {
+      "file": "0ce6c4e__en__trading-light__default__720x450__native-200-menu-long.png",
+      "lang": "en",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "720x450",
+      "dpr": 2,
+      "zoom": 2,
+      "state": "native-200-menu-long",
+      "pixels": [
+        1440,
+        900
+      ],
+      "bytes": 71616,
+      "sha256": "8dcd0b697564ae26e4f18af01a31085ae88d33275309b0a8465e8606f53ab7dd",
+      "focus": [
+        "DIV",
+        "p2-menu-long",
+        "x-menu-content"
+      ],
+      "engine": "Chromium",
+      "menu": {
+        "rect": {
+          "top": 8,
+          "bottom": 207.1015625,
+          "left": 29,
+          "right": 317,
+          "height": 199.1015625
+        },
+        "clientHeight": 197,
+        "scrollHeight": 1035,
+        "scrollTop": 0,
+        "availableHeight": "199.1015625px",
+        "itemCount": 30,
+        "first": {
+          "top": 36.9453125,
+          "bottom": 68.9453125
+        },
+        "last": {
+          "top": 964.9453125,
+          "bottom": 1040.3203125
+        },
+        "innerWidth": 720,
+        "innerHeight": 450,
+        "devicePixelRatio": 2
+      }
+    },
+    {
+      "file": "0ce6c4e__en__trading-light__default__720x450__native-200-menu-long-last.png",
+      "lang": "en",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "720x450",
+      "dpr": 2,
+      "zoom": 2,
+      "state": "native-200-menu-long-last",
+      "pixels": [
+        1440,
+        900
+      ],
+      "bytes": 93441,
+      "sha256": "6aa3bd7e6527d6446e7d82b1d27cfb376a66299620bd84db820429995bcfaaae",
+      "focus": [
+        "DIV",
+        "p2-menu-long",
+        "x-menu-content"
+      ],
+      "engine": "Chromium",
+      "menu": {
+        "rect": {
+          "top": 8,
+          "bottom": 207.1015625,
+          "left": 29,
+          "right": 317,
+          "height": 199.1015625
+        },
+        "clientHeight": 197,
+        "scrollHeight": 1035,
+        "scrollTop": 838.5,
+        "availableHeight": "199.1015625px",
+        "itemCount": 30,
+        "first": {
+          "top": -801.5546875,
+          "bottom": -769.5546875
+        },
+        "last": {
+          "top": 126.4453125,
+          "bottom": 201.8203125
+        },
+        "innerWidth": 720,
+        "innerHeight": 450,
+        "devicePixelRatio": 2
+      }
+    },
+    {
+      "file": "0ce6c4e__en__trading-light__default__720x450__native-200-menu-long-above.png",
+      "lang": "en",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "720x450",
+      "dpr": 2,
+      "zoom": 2,
+      "state": "native-200-menu-long-above",
+      "pixels": [
+        1440,
+        900
+      ],
+      "bytes": 88819,
+      "sha256": "e27ece75d8bbf611305e002531bbd81d2bfefebb8085396c7f4e2065ceac5193",
+      "focus": [
+        "DIV",
+        "p2-menu-long-top",
+        "x-menu-content"
+      ],
+      "engine": "Chromium",
+      "menu": {
+        "rect": {
+          "top": 8,
+          "bottom": 207.1015625,
+          "left": 155,
+          "right": 443,
+          "height": 199.1015625
+        },
+        "clientHeight": 197,
+        "scrollHeight": 1035,
+        "scrollTop": 0,
+        "availableHeight": "199.1015625px",
+        "itemCount": 30,
+        "first": {
+          "top": 36.9453125,
+          "bottom": 68.9453125
+        },
+        "last": {
+          "top": 964.9453125,
+          "bottom": 1040.3203125
+        },
+        "innerWidth": 720,
+        "innerHeight": 450,
+        "devicePixelRatio": 2
+      }
+    },
+    {
+      "file": "0ce6c4e__en__trading-light__default__720x450__native-200-toast.png",
+      "lang": "en",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "720x450",
+      "dpr": 2,
+      "zoom": 2,
+      "state": "native-200-toast",
+      "pixels": [
+        1440,
+        900
+      ],
+      "bytes": 137643,
+      "sha256": "971c802326ab8f50395d7bf625dc8390da44cb6edee9d9d7ee67728996bcd688",
+      "focus": [
+        "BUTTON",
+        "p2-toast-three",
+        "x-button"
+      ],
+      "engine": "Chromium"
+    }
+  ]
+}

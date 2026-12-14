@@ -1,13 +1,10 @@
 import { useMemo, useState, type ReactNode } from 'react'
 import {
-  Alert,
   Button,
   Checkbox,
-  Dialog,
   Field,
   IconButton,
   Input,
-  Progress,
   Select,
   Switch,
   Tabs,
@@ -15,6 +12,7 @@ import {
 import { DataGrid, type DataGridState } from '@xunserver/xui/data-grid'
 import { demoColumns, demoRows } from '../showcase/showcase-data'
 import { P1FormsShowcase } from '../showcase/P1FormsShowcase'
+import { P2OverlaysShowcase } from '../showcase/P2OverlaysShowcase'
 import type { Lang } from '../router'
 import '../showcase/showcase.css'
 
@@ -357,44 +355,7 @@ export function DesignSystemPage({ lang }: { lang: Lang }) {
 
       <P1FormsShowcase lang={lang} />
 
-      <Section id="overlays" title={t.overlays} lede={t.overlaysLede}>
-        <div className="ds-showcase-grid">
-          <div className="ds-showcase-panel">
-            <Dialog.Root>
-              <Dialog.Trigger>{t.openDialog}</Dialog.Trigger>
-              <Dialog.Content>
-                <Dialog.Header>
-                  <Dialog.Title>{t.dialogTitle}</Dialog.Title>
-                  <Dialog.Description>{t.dialogBody}</Dialog.Description>
-                </Dialog.Header>
-                <Dialog.Body>
-                  <Field.Root>
-                    <Field.Label>{t.symbol}</Field.Label>
-                    <Input defaultValue="AAPL" />
-                  </Field.Root>
-                  <p data-testid="dialog-long-text" style={{ marginBlock: 'var(--x-space-2) 0' }}>
-                    {t.longDialogText}
-                  </p>
-                </Dialog.Body>
-                <Dialog.Footer>
-                  <Dialog.Close>{t.dialogCancel}</Dialog.Close>
-                  <Button variant="primary">{t.dialogSave}</Button>
-                </Dialog.Footer>
-              </Dialog.Content>
-            </Dialog.Root>
-            <p className="docs-muted">{t.overlayNote}</p>
-          </div>
-          <div className="ds-showcase-panel">
-            <h3>{t.feedback}</h3>
-            <Alert.Root tone="info">
-              <Alert.Title>{lang === 'zh' ? '会话将在 5 分钟后过期' : 'Session expires in 5 minutes'}</Alert.Title>
-              <Alert.Description>{lang === 'zh' ? '保存工作或继续登录。' : 'Save your work or stay signed in.'}</Alert.Description>
-            </Alert.Root>
-            <Progress value={62} max={100} label={lang === 'zh' ? '加载进度' : 'Loading progress'} />
-            <Progress label={lang === 'zh' ? '不确定进度' : 'Indeterminate progress'} />
-          </div>
-        </div>
-      </Section>
+      <P2OverlaysShowcase lang={lang} />
 
       <Section id="workbench" title={t.workbench} lede={t.workbenchLede}>
         <div className="ds-workbench" data-testid="workbench">

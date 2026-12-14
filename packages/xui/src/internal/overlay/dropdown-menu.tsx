@@ -23,7 +23,7 @@ import {
   usePortalScopeCapture,
   usePortalScopeState,
 } from '../context/portal-scope.js'
-import { EngineDropdownMenu } from '../engine/adapter.js'
+import { EngineDropdownMenu, EngineUseReadableSubmenu } from '../engine/adapter.js'
 import {
   claimEscape,
   isEscapeLayerActive,
@@ -241,6 +241,7 @@ export const MenuOverlayContent = forwardRef<HTMLDivElement, MenuOverlayContentP
         style={
           {
             '--x-floating-available-width': 'var(--radix-popper-available-width, 100vw)',
+            '--x-menu-available-height': 'var(--radix-popper-available-height, 100vh)',
             ...style,
           } as CSSProperties
         }
@@ -290,13 +291,17 @@ export const MenuOverlaySubContent = forwardRef<HTMLDivElement, MenuOverlaySubCo
   ) {
     const sub = useContext(SubLayerContext)
     const layer = useContext(MenuLayerContext)
+    const contentRef = useRef<HTMLDivElement | null>(null)
+    const mergedRef = useMemo(() => mergeRefs(ref, contentRef), [ref])
+    EngineUseReadableSubmenu(contentRef, keepInView, viewportPadding, style)
     return (
       <EngineDropdownMenu.SubContent
         {...rest}
-        ref={ref}
+        ref={mergedRef}
         style={
           {
             '--x-floating-available-width': 'var(--radix-popper-available-width, 100vw)',
+            '--x-menu-available-height': 'var(--radix-popper-available-height, 100vh)',
             ...style,
           } as CSSProperties
         }
@@ -508,8 +513,9 @@ export const MenuOverlaySubTrigger = forwardRef<HTMLDivElement, MenuOverlaySubTr
   },
 )
 
-export const MenuOverlayItemIndicator = forwardRef<HTMLSpanElement, ComponentPropsWithoutRef<'span'>>(
-  function MenuOverlayItemIndicator(props, ref) {
-    return <EngineDropdownMenu.ItemIndicator {...props} ref={ref} />
-  },
-)
+export const MenuOverlayItemIndicator = forwardRef<
+  HTMLSpanElement,
+  ComponentPropsWithoutRef<'span'>
+>(function MenuOverlayItemIndicator(props, ref) {
+  return <EngineDropdownMenu.ItemIndicator forceMount {...props} ref={ref} />
+})

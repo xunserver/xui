@@ -30,6 +30,9 @@ examples:
   - id: placement
     title: Side placement
     description: Place the anchored panel to the right and let it avoid collisions on narrow screens.
+  - id: filter
+    title: Quick filter
+    description: Compose checkbox rows and action buttons in a compact anchored panel for lightweight filtering.
 propDefaults:
   side: bottom
   distance: "4"

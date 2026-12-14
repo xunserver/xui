@@ -1,0 +1,533 @@
+{
+  "issue": 112,
+  "sourceSha": "2f9f78d7c4367c35c5ef2737ac7e3547f87da6f8",
+  "method": "Packed release consumer without Tailwind or a global box-sizing reset; real Chromium DOM state, glyph Range bounds, and hit testing.",
+  "browser": "Playwright Chromium 140.0.7339.16",
+  "images": [
+    {
+      "file": "2f9f78d__packed-lifecycle__dropdown__same-value-wide__320x400-to-900x450.png",
+      "scene": "same-value-wide",
+      "kind": "dropdown",
+      "theme": "trading-dark",
+      "viewport": "900x450",
+      "expected": "maxWidth 160px, minWidth \"\", transform translateY(2px)",
+      "metrics": {
+        "x": 598,
+        "y": 102,
+        "width": 160,
+        "height": 250,
+        "right": 758,
+        "bottom": 352,
+        "maxWidth": "160px",
+        "minWidth": "",
+        "transform": "translateY(2px)",
+        "scrollTop": 0,
+        "clientHeight": 248,
+        "scrollHeight": 1041,
+        "active": "Sub 1"
+      },
+      "pixels": [
+        900,
+        450
+      ],
+      "bytes": 24748,
+      "sha256": "f9fb48784bb9a223942a9f1fd3510c42a18554b36590a802c6bc8b50f409489d"
+    },
+    {
+      "file": "2f9f78d__packed-lifecycle__context__same-value-wide__320x400-to-900x450.png",
+      "scene": "same-value-wide",
+      "kind": "context",
+      "theme": "trading-dark",
+      "viewport": "900x450",
+      "expected": "maxWidth 160px, minWidth \"\", transform translateY(2px)",
+      "metrics": {
+        "x": 601,
+        "y": 102,
+        "width": 160,
+        "height": 250,
+        "right": 761,
+        "bottom": 352,
+        "maxWidth": "160px",
+        "minWidth": "",
+        "transform": "translateY(2px)",
+        "scrollTop": 0,
+        "clientHeight": 248,
+        "scrollHeight": 1041,
+        "active": "Sub 1"
+      },
+      "pixels": [
+        900,
+        450
+      ],
+      "bytes": 26983,
+      "sha256": "47c256516bb088a8d7369e9edd738cf1320029c2610025d6656f72c511cc6fe2"
+    },
+    {
+      "file": "2f9f78d__packed-lifecycle__dropdown__valid-80px__320x400.png",
+      "scene": "valid-side-width",
+      "kind": "dropdown",
+      "theme": "trading-dark",
+      "viewport": "320x400",
+      "padding": 120,
+      "expected": "x 120, width 80",
+      "metrics": {
+        "x": 120,
+        "y": 100,
+        "width": 80,
+        "height": 200,
+        "right": 200,
+        "bottom": 300,
+        "maxWidth": "80px",
+        "minWidth": "80px",
+        "transform": "translateX(171px)",
+        "scrollTop": 0,
+        "clientHeight": 198,
+        "scrollHeight": 1146,
+        "active": "Sub 1"
+      },
+      "pixels": [
+        320,
+        400
+      ],
+      "bytes": 13300,
+      "sha256": "ac7c373cdbd632a05fd6d75d11c079f23ce31798e6aa3559a3ae8a6f1d85803d"
+    },
+    {
+      "file": "2f9f78d__packed-lifecycle__dropdown__valid-120px__320x400.png",
+      "scene": "valid-side-width",
+      "kind": "dropdown",
+      "theme": "trading-dark",
+      "viewport": "320x400",
+      "padding": 100,
+      "expected": "x 100, width 120",
+      "metrics": {
+        "x": 100,
+        "y": 100,
+        "width": 120,
+        "height": 200,
+        "right": 220,
+        "bottom": 300,
+        "maxWidth": "120px",
+        "minWidth": "120px",
+        "transform": "translateX(191px)",
+        "scrollTop": 0,
+        "clientHeight": 198,
+        "scrollHeight": 1056,
+        "active": "Sub 1"
+      },
+      "pixels": [
+        320,
+        400
+      ],
+      "bytes": 12636,
+      "sha256": "ae943362d989ea65f2c35cdd3febbc4d459b228be6fcd88957a24526dfa10f63"
+    },
+    {
+      "file": "2f9f78d__packed-lifecycle__context__valid-80px__320x400.png",
+      "scene": "valid-side-width",
+      "kind": "context",
+      "theme": "trading-dark",
+      "viewport": "320x400",
+      "padding": 120,
+      "expected": "x 120, width 80",
+      "metrics": {
+        "x": 120,
+        "y": 100,
+        "width": 80,
+        "height": 200,
+        "right": 200,
+        "bottom": 300,
+        "maxWidth": "80px",
+        "minWidth": "80px",
+        "transform": "translateX(-189px)",
+        "scrollTop": 0,
+        "clientHeight": 198,
+        "scrollHeight": 1146,
+        "active": "Sub 1"
+      },
+      "pixels": [
+        320,
+        400
+      ],
+      "bytes": 16378,
+      "sha256": "e490f44227b4d97cecdd33792024c20301aefe3dd02b355fe7a4a149db64827b"
+    },
+    {
+      "file": "2f9f78d__packed-lifecycle__context__valid-120px__320x400.png",
+      "scene": "valid-side-width",
+      "kind": "context",
+      "theme": "trading-dark",
+      "viewport": "320x400",
+      "padding": 100,
+      "expected": "x 100, width 120",
+      "metrics": {
+        "x": 100,
+        "y": 100,
+        "width": 120,
+        "height": 200,
+        "right": 220,
+        "bottom": 300,
+        "maxWidth": "120px",
+        "minWidth": "120px",
+        "transform": "translateX(-209px)",
+        "scrollTop": 0,
+        "clientHeight": 198,
+        "scrollHeight": 1056,
+        "active": "Sub 1"
+      },
+      "pixels": [
+        320,
+        400
+      ],
+      "bytes": 15585,
+      "sha256": "dd2d9b2a8cb6d7bb15a032c7a16b8266b59f23398c0d1c6fed352218a445dfc9"
+    },
+    {
+      "file": "2f9f78d__packed-lifecycle__dropdown__resize-opened-120px__360x400.png",
+      "scene": "resize-while-open",
+      "kind": "dropdown",
+      "theme": "trading-dark",
+      "viewport": "360x400",
+      "expected": "x 120-240, width 120",
+      "metrics": {
+        "x": 120,
+        "y": 100,
+        "width": 120,
+        "height": 200,
+        "right": 240,
+        "bottom": 300,
+        "maxWidth": "120px",
+        "minWidth": "120px",
+        "transform": "translateX(171px)",
+        "scrollTop": 0,
+        "clientHeight": 198,
+        "scrollHeight": 1056,
+        "active": "Sub 1"
+      },
+      "pixels": [
+        360,
+        400
+      ],
+      "bytes": 13587,
+      "sha256": "18cad9eeb1fce81600f96c987a66ca03a3bcdab94dc11a01ec451d22e0d38900"
+    },
+    {
+      "file": "2f9f78d__packed-lifecycle__dropdown__resize-narrow-80px__320x400.png",
+      "scene": "resize-while-open",
+      "kind": "dropdown",
+      "theme": "trading-dark",
+      "viewport": "320x400",
+      "expected": "x 120-200, width 80",
+      "metrics": {
+        "x": 120,
+        "y": 100,
+        "width": 80,
+        "height": 200,
+        "right": 200,
+        "bottom": 300,
+        "maxWidth": "80px",
+        "minWidth": "80px",
+        "transform": "translateX(171px)",
+        "scrollTop": 0,
+        "clientHeight": 198,
+        "scrollHeight": 1146,
+        "active": "Sub 1"
+      },
+      "pixels": [
+        320,
+        400
+      ],
+      "bytes": 12009,
+      "sha256": "ee26553693c8da29df1eb393395dd9a2f42ad4a5a34c52a57b119e00b09490a5"
+    },
+    {
+      "file": "2f9f78d__packed-lifecycle__dropdown__resize-recovered-120px__360x400.png",
+      "scene": "resize-while-open",
+      "kind": "dropdown",
+      "theme": "trading-dark",
+      "viewport": "360x400",
+      "expected": "x 120-240, width 120",
+      "metrics": {
+        "x": 120,
+        "y": 100,
+        "width": 120,
+        "height": 200,
+        "right": 240,
+        "bottom": 300,
+        "maxWidth": "120px",
+        "minWidth": "120px",
+        "transform": "translateX(171px)",
+        "scrollTop": 0,
+        "clientHeight": 198,
+        "scrollHeight": 1056,
+        "active": "Sub 1"
+      },
+      "pixels": [
+        360,
+        400
+      ],
+      "bytes": 13591,
+      "sha256": "a5d9c699e225530999307eae5f9f3e41f89c32b859a907bb788ccf7b9fca0233"
+    },
+    {
+      "file": "2f9f78d__packed-lifecycle__context__resize-opened-120px__360x400.png",
+      "scene": "resize-while-open",
+      "kind": "context",
+      "theme": "trading-dark",
+      "viewport": "360x400",
+      "expected": "x 120-240, width 120",
+      "metrics": {
+        "x": 120,
+        "y": 100,
+        "width": 120,
+        "height": 200,
+        "right": 240,
+        "bottom": 300,
+        "maxWidth": "120px",
+        "minWidth": "120px",
+        "transform": "translateX(-216px)",
+        "scrollTop": 0,
+        "clientHeight": 198,
+        "scrollHeight": 1056,
+        "active": "Sub 1"
+      },
+      "pixels": [
+        360,
+        400
+      ],
+      "bytes": 16260,
+      "sha256": "c42397f80f70f01ce7f7ee6ef82acfb4859275e13ac495bb46c2ddb6f8872604"
+    },
+    {
+      "file": "2f9f78d__packed-lifecycle__context__resize-narrow-80px__320x400.png",
+      "scene": "resize-while-open",
+      "kind": "context",
+      "theme": "trading-dark",
+      "viewport": "320x400",
+      "expected": "x 120-200, width 80",
+      "metrics": {
+        "x": 120,
+        "y": 100,
+        "width": 80,
+        "height": 200,
+        "right": 200,
+        "bottom": 300,
+        "maxWidth": "80px",
+        "minWidth": "80px",
+        "transform": "translateX(-216px)",
+        "scrollTop": 0,
+        "clientHeight": 198,
+        "scrollHeight": 1146,
+        "active": "Sub 1"
+      },
+      "pixels": [
+        320,
+        400
+      ],
+      "bytes": 12988,
+      "sha256": "62da10ace2b678b97dd7e6d1ade69fd1ee09f8a0cf6f0cbde650e573589d009d"
+    },
+    {
+      "file": "2f9f78d__packed-lifecycle__context__resize-recovered-120px__360x400.png",
+      "scene": "resize-while-open",
+      "kind": "context",
+      "theme": "trading-dark",
+      "viewport": "360x400",
+      "expected": "x 120-240, width 120",
+      "metrics": {
+        "x": 120,
+        "y": 100,
+        "width": 120,
+        "height": 200,
+        "right": 240,
+        "bottom": 300,
+        "maxWidth": "120px",
+        "minWidth": "120px",
+        "transform": "translateX(-216px)",
+        "scrollTop": 0,
+        "clientHeight": 198,
+        "scrollHeight": 1056,
+        "active": "Sub 1"
+      },
+      "pixels": [
+        360,
+        400
+      ],
+      "bytes": 16260,
+      "sha256": "c42397f80f70f01ce7f7ee6ef82acfb4859275e13ac495bb46c2ddb6f8872604"
+    },
+    {
+      "file": "2f9f78d__packed-lifecycle__context__home-320__trading-dark.png",
+      "scene": "context-home",
+      "kind": "context",
+      "theme": "trading-dark",
+      "viewport": "900x450",
+      "endScroll": 843,
+      "expected": "first item focused, visible, and hit-testable after Home",
+      "metrics": {
+        "x": 601,
+        "y": 100,
+        "width": 288,
+        "height": 250,
+        "right": 889,
+        "bottom": 350,
+        "maxWidth": "",
+        "minWidth": "",
+        "transform": "",
+        "scrollTop": 4,
+        "clientHeight": 248,
+        "scrollHeight": 996,
+        "active": "Sub 1"
+      },
+      "pixels": [
+        900,
+        450
+      ],
+      "bytes": 22358,
+      "sha256": "62b2aec46f7abe404858ba7dbb765dcf20d8c12021b0a42d3ad3d48403a715a9",
+      "textVisible": {
+        "first": {
+          "text": "Sub 1",
+          "total": 4,
+          "visible": 4
+        },
+        "last": {
+          "text": "REC-0123456789ABCDEF0123456789ABCDEF0123",
+          "total": 80,
+          "visible": 0
+        }
+      }
+    },
+    {
+      "file": "2f9f78d__packed-lifecycle__context__home-320__trading-light.png",
+      "scene": "context-home",
+      "kind": "context",
+      "theme": "trading-light",
+      "viewport": "900x450",
+      "endScroll": 843,
+      "expected": "first item focused, visible, and hit-testable after Home",
+      "metrics": {
+        "x": 601,
+        "y": 100,
+        "width": 288,
+        "height": 250,
+        "right": 889,
+        "bottom": 350,
+        "maxWidth": "",
+        "minWidth": "",
+        "transform": "",
+        "scrollTop": 4,
+        "clientHeight": 248,
+        "scrollHeight": 996,
+        "active": "Sub 1"
+      },
+      "pixels": [
+        900,
+        450
+      ],
+      "bytes": 20595,
+      "sha256": "6dfb06d4cba508b4dc4209774a3770a51c064233ff686c6d90107774553bc635",
+      "textVisible": {
+        "first": {
+          "text": "Sub 1",
+          "total": 4,
+          "visible": 4
+        },
+        "last": {
+          "text": "REC-0123456789ABCDEF0123456789ABCDEF0123",
+          "total": 80,
+          "visible": 0
+        }
+      }
+    },
+    {
+      "file": "2f9f78d__packed-lifecycle__context__home-390__trading-dark.png",
+      "scene": "context-home",
+      "kind": "context",
+      "theme": "trading-dark",
+      "viewport": "900x450",
+      "endScroll": 843,
+      "expected": "first item focused, visible, and hit-testable after Home",
+      "metrics": {
+        "x": 648,
+        "y": 100,
+        "width": 244,
+        "height": 250,
+        "right": 892,
+        "bottom": 350,
+        "maxWidth": "",
+        "minWidth": "",
+        "transform": "",
+        "scrollTop": 4,
+        "clientHeight": 248,
+        "scrollHeight": 996,
+        "active": "Sub 1"
+      },
+      "pixels": [
+        900,
+        450
+      ],
+      "bytes": 21448,
+      "sha256": "1a4c87fa341f0b62aec4ec815841549fd7415385cddcf2d4988a08179872b328",
+      "textVisible": {
+        "first": {
+          "text": "Sub 1",
+          "total": 4,
+          "visible": 4
+        },
+        "last": {
+          "text": "REC-0123456789ABCDEF0123456789ABCDEF0123",
+          "total": 80,
+          "visible": 0
+        }
+      }
+    },
+    {
+      "file": "2f9f78d__packed-lifecycle__context__home-390__trading-light.png",
+      "scene": "context-home",
+      "kind": "context",
+      "theme": "trading-light",
+      "viewport": "900x450",
+      "endScroll": 843,
+      "expected": "first item focused, visible, and hit-testable after Home",
+      "metrics": {
+        "x": 648,
+        "y": 100,
+        "width": 244,
+        "height": 250,
+        "right": 892,
+        "bottom": 350,
+        "maxWidth": "",
+        "minWidth": "",
+        "transform": "",
+        "scrollTop": 4,
+        "clientHeight": 248,
+        "scrollHeight": 996,
+        "active": "Sub 1"
+      },
+      "pixels": [
+        900,
+        450
+      ],
+      "bytes": 19708,
+      "sha256": "76f4c46a9eb9f86af8ec8460561cb2a391d3d624805c0f26cf3d10aa575ae5b1",
+      "textVisible": {
+        "first": {
+          "text": "Sub 1",
+          "total": 4,
+          "visible": 4
+        },
+        "last": {
+          "text": "REC-0123456789ABCDEF0123456789ABCDEF0123",
+          "total": 80,
+          "visible": 0
+        }
+      }
+    }
+  ],
+  "independentTrajectory": {
+    "file": "independent-trajectory.json",
+    "sha256": "ed10ec98dd3495a74cf5bf8630059f03bb45f8c9d51b7b3e158c324a861bda7d",
+    "bytes": 450
+  }
+}

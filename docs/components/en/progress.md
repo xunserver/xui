@@ -18,6 +18,9 @@ examples:
   - id: values
     title: Progress values
     description: Compare the filled state at 0%, 25%, 60%, and 100%.
+  - id: low
+    title: Low percentages and fractions
+    description: Show 0%, 1%, 5%, 99%, 100%, and 3 of 12 without padding low values.
 propDefaults:
   max: "100"
 a11y:

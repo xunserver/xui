@@ -1,0 +1,22 @@
+{
+  "sourceSha": "2f9f78d7c4367c35c5ef2737ac7e3547f87da6f8",
+  "base": "http://127.0.0.1:39043",
+  "kinds": [
+    {
+      "kind": "dropdown",
+      "frameCount": 55,
+      "outsideCount": 0,
+      "clippedCount": 0,
+      "outsideSamples": [],
+      "clippedSamples": []
+    },
+    {
+      "kind": "context",
+      "frameCount": 55,
+      "outsideCount": 0,
+      "clippedCount": 0,
+      "outsideSamples": [],
+      "clippedSamples": []
+    }
+  ]
+}

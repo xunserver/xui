@@ -54,6 +54,12 @@ examples:
   - id: selection
     title: Checkbox and radio items
     description: Show checked state for checkbox and radio items in one menu.
+  - id: long-label
+    title: Long labels and edges
+    description: Open long Chinese and English menus and submenus from leading and trailing triggers and keep them inside the viewport.
+  - id: alignment
+    title: Alignment sample
+    description: Show one text axis across icon, plain, checkbox, and submenu items.
 propDefaults: {}
 a11y:
   keyboard:
@@ -75,10 +81,12 @@ theming:
     - .x-menu-label
     - .x-menu-radio-item
     - .x-menu-separator
+    - .x-menu-shortcut
     - .x-menu-sub-content
     - .x-menu-sub-trigger
     - .x-menu-trigger
-  dataAttributes: []
+  dataAttributes:
+    - data-tone
   cssVariables:
     - --menu-bg
     - --menu-border
@@ -319,13 +327,14 @@ Classes, data attributes, and CSS variables are generated from the frontmatter a
 - `.x-menu-label`
 - `.x-menu-radio-item`
 - `.x-menu-separator`
+- `.x-menu-shortcut`
 - `.x-menu-sub-content`
 - `.x-menu-sub-trigger`
 - `.x-menu-trigger`
 
 **Data attributes**
 
-_None._
+- `data-tone`
 
 **CSS variables**
 
@@ -395,6 +404,173 @@ export default function ContextMenuSelection() {
               This week
             </ContextMenu.RadioItem>
           </ContextMenu.RadioGroup>
+        </ContextMenu.Content>
+      </ContextMenu.Root>
+    </div>
+  )
+}
+```
+
+### Long labels and edges
+
+Open long Chinese and English menus and submenus from leading and trailing triggers and keep them inside the viewport.
+
+Published source: [`docs/examples/context-menu/long-label.tsx`](../examples/context-menu/long-label.tsx).
+
+```tsx
+import { ContextMenu } from '@xunserver/xui'
+
+import { useLocale } from '@xunserver/xui'
+
+// Shared docs examples keep Chinese copy as escapes so English artifacts
+// never embed CJK while both locales render the same components.
+const p2Copy = {
+  zh: {
+      leading: '\u53f3\u952e\u70b9\u51fb\u5de6\u4fa7\u533a\u57df',
+      trailing: '\u53f3\u952e\u70b9\u51fb\u53f3\u4fa7\u533a\u57df',
+      label: '\u6210\u4ea4\u91cf',
+      longLabel:
+        '\u6210\u4ea4\u91cf — \u8fd9\u662f\u4e00\u6761\u7528\u4e8e\u9a8c\u8bc1\u7a84\u5c4f\u6362\u884c\u7684\u8f83\u957f\u7ffb\u8bd1\u83dc\u5355\u9879\uff0c\u5305\u542b\u8db3\u591f\u591a\u7684\u6587\u5b57\u4ee5\u6d4b\u8bd5\u89c6\u53e3\u8fb9\u7f18\u3002',
+      copy: '\u590d\u5236',
+      more: '\u66f4\u591a',
+      exportLabel: '\u5bfc\u51fa — \u4e00\u6761\u8f83\u957f\u4f46\u4ecd\u4fdd\u6301\u5728\u89c6\u53e3\u5185\u7684\u5b50\u83dc\u5355\u6807\u7b7e\u3002',
+      deleteLabel: '\u5220\u9664',
+    },
+  en: {
+      leading: 'Right-click the leading edge',
+      trailing: 'Right-click the trailing edge',
+      label: 'Volume',
+      longLabel:
+        'Volume — This is a deliberately long translated menu label with enough words to wrap at a mobile viewport edge.',
+      copy: 'Copy',
+      more: 'More',
+      exportLabel: 'Export — a deliberately long submenu label that still stays inside the viewport.',
+      deleteLabel: 'Delete',
+    },
+} as const
+
+function useP2Copy() {
+  return useLocale().startsWith('zh') ? p2Copy.zh : p2Copy.en
+}
+
+export default function ContextMenuLongLabel() {
+  const t = useP2Copy()
+  return (
+    <div
+      data-testid="example-context-menu-long-label"
+      style={{ display: 'flex', justifyContent: 'space-between', gap: 12 }}
+    >
+      <ContextMenu.Root>
+        <ContextMenu.Trigger tabIndex={0}>{t.leading}</ContextMenu.Trigger>
+        <ContextMenu.Content>
+          <ContextMenu.Label>{t.label}</ContextMenu.Label>
+          <ContextMenu.Item typeaheadText={t.longLabel}>{t.longLabel}</ContextMenu.Item>
+          <ContextMenu.Separator />
+          <ContextMenu.Item typeaheadText={t.copy}>{t.copy}</ContextMenu.Item>
+        </ContextMenu.Content>
+      </ContextMenu.Root>
+      <ContextMenu.Root>
+        <ContextMenu.Trigger tabIndex={0}>{t.trailing}</ContextMenu.Trigger>
+        <ContextMenu.Content>
+          <ContextMenu.Label>{t.label}</ContextMenu.Label>
+          <ContextMenu.Item typeaheadText={t.longLabel}>{t.longLabel}</ContextMenu.Item>
+          <ContextMenu.Sub>
+            <ContextMenu.SubTrigger typeaheadText={t.more}>{t.more}</ContextMenu.SubTrigger>
+            <ContextMenu.SubContent>
+              <ContextMenu.Item typeaheadText={t.exportLabel}>{t.exportLabel}</ContextMenu.Item>
+            </ContextMenu.SubContent>
+          </ContextMenu.Sub>
+          <ContextMenu.Item
+            typeaheadText={t.deleteLabel}
+            {...({ 'data-tone': 'danger' } as Record<string, unknown>)}
+          >
+            {t.deleteLabel}
+          </ContextMenu.Item>
+        </ContextMenu.Content>
+      </ContextMenu.Root>
+    </div>
+  )
+}
+```
+
+### Alignment sample
+
+Show one text axis across icon, plain, checkbox, and submenu items.
+
+Published source: [`docs/examples/context-menu/alignment.tsx`](../examples/context-menu/alignment.tsx).
+
+```tsx
+import { ContextMenu } from '@xunserver/xui'
+
+import { useLocale } from '@xunserver/xui'
+
+// Shared docs examples keep Chinese copy as escapes so English artifacts
+// never embed CJK while both locales render the same components.
+const p2Copy = {
+  zh: {
+      trigger: '\u64cd\u4f5c',
+      icon: '\u5e26\u56fe\u6807\u9879',
+      plain: '\u666e\u901a\u9879',
+      unchecked: '\u672a\u9009\u4e2d',
+      checked: '\u5df2\u9009\u4e2d',
+      submenu: '\u5b50\u83dc\u5355',
+      iconSubmenu: '\u56fe\u6807\u5b50\u83dc\u5355',
+      iconSub: '\u5b50\u83dc\u5355\u56fe\u6807\u9879',
+      plainSub: '\u5b50\u83dc\u5355\u666e\u901a\u9879',
+    },
+  en: {
+      trigger: 'Actions',
+      icon: 'Icon item',
+      plain: 'Plain item',
+      unchecked: 'Unchecked',
+      checked: 'Checked',
+      submenu: 'Submenu',
+      iconSubmenu: 'Icon submenu',
+      iconSub: 'Icon sub item',
+      plainSub: 'Plain sub item',
+    },
+} as const
+
+function useP2Copy() {
+  return useLocale().startsWith('zh') ? p2Copy.zh : p2Copy.en
+}
+
+function BulletIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+      <circle cx="8" cy="8" r="4" fill="currentColor" />
+    </svg>
+  )
+}
+
+export default function ContextMenuAlignment() {
+  const t = useP2Copy()
+  return (
+    <div data-testid="example-context-menu-alignment">
+      <ContextMenu.Root>
+        <ContextMenu.Trigger tabIndex={0}>{t.trigger}</ContextMenu.Trigger>
+        <ContextMenu.Content>
+          <ContextMenu.Item typeaheadText={t.icon}>
+            <BulletIcon />
+            {t.icon}
+          </ContextMenu.Item>
+          <ContextMenu.Item typeaheadText={t.plain}>{t.plain}</ContextMenu.Item>
+          <ContextMenu.CheckboxItem checked={false} typeaheadText={t.unchecked}>
+            {t.unchecked}
+          </ContextMenu.CheckboxItem>
+          <ContextMenu.CheckboxItem checked typeaheadText={t.checked}>
+            {t.checked}
+          </ContextMenu.CheckboxItem>
+          <ContextMenu.Sub>
+            <ContextMenu.SubTrigger typeaheadText={t.submenu}>{t.submenu}</ContextMenu.SubTrigger>
+            <ContextMenu.SubContent>
+              <ContextMenu.Item typeaheadText={t.iconSub}>
+                <BulletIcon />
+                {t.iconSub}
+              </ContextMenu.Item>
+              <ContextMenu.Item typeaheadText={t.plainSub}>{t.plainSub}</ContextMenu.Item>
+            </ContextMenu.SubContent>
+          </ContextMenu.Sub>
         </ContextMenu.Content>
       </ContextMenu.Root>
     </div>

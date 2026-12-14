@@ -45,6 +45,12 @@ examples:
   - id: scroll
     title: Long scrolling content
     description: Scroll only the body when content exceeds the viewport and keep the title and footer visible.
+  - id: form
+    title: Form and nested overlays
+    description: Compose Field, Select, Textarea, and Tooltip inside a dialog while focus stays inside the modal.
+  - id: header-close
+    title: Text close action
+    description: Use a longer text close action in the header while keeping title alignment.
 propDefaults: {}
 a11y:
   keyboard:
@@ -416,6 +422,199 @@ export default function DialogScroll() {
           </Dialog.Body>
           <Dialog.Footer>
             <Dialog.Close>Close</Dialog.Close>
+          </Dialog.Footer>
+        </Dialog.Content>
+      </Dialog.Root>
+    </div>
+  )
+}
+```
+
+### Form and nested overlays
+
+Compose Field, Select, Textarea, and Tooltip inside a dialog while focus stays inside the modal.
+
+Published source: [`docs/examples/dialog/form.tsx`](../examples/dialog/form.tsx).
+
+```tsx
+import { Button, Combobox, Dialog, Field, IconButton, Input, Select, Textarea, Tooltip } from '@xunserver/xui'
+
+import { useLocale } from '@xunserver/xui'
+
+// Shared docs examples keep Chinese copy as escapes so English artifacts
+// never embed CJK while both locales render the same components.
+const p2Copy = {
+  zh: {
+      trigger: '\u7f16\u8f91\u7b56\u7565',
+      title: '\u7f16\u8f91\u7b56\u7565\u540d\u79f0',
+      description: '\u4fdd\u5b58\u540e\u751f\u6548\u3002',
+      close: '\u5173\u95ed',
+      name: '\u540d\u79f0',
+      nameValue: '\u52a8\u91cf\u7b56\u7565 A',
+      symbol: '\u6807\u7684',
+      venue: '\u4ea4\u6613\u573a\u6240',
+      notes: '\u5907\u6ce8',
+      notesPlaceholder: '\u6dfb\u52a0\u6267\u884c\u5907\u6ce8',
+      help: '\u5e2e\u52a9',
+      tooltip: '\u5d4c\u5957 Tooltip \u4fdd\u6301\u5728\u6a21\u6001\u5c42\u5185\u3002',
+      cancel: '\u53d6\u6d88',
+      save: '\u4fdd\u5b58',
+    },
+  en: {
+      trigger: 'Edit strategy',
+      title: 'Edit strategy name',
+      description: 'Changes take effect after saving.',
+      close: 'Close',
+      name: 'Name',
+      nameValue: 'Momentum strategy A',
+      symbol: 'Symbol',
+      venue: 'Venue',
+      notes: 'Notes',
+      notesPlaceholder: 'Add an execution note',
+      help: 'Help',
+      tooltip: 'Nested tooltips stay inside the modal layer.',
+      cancel: 'Cancel',
+      save: 'Save',
+    },
+} as const
+
+function useP2Copy() {
+  return useLocale().startsWith('zh') ? p2Copy.zh : p2Copy.en
+}
+
+export default function DialogForm() {
+  const t = useP2Copy()
+  return (
+    <div data-testid="example-dialog-form">
+      <Dialog.Root>
+        <Dialog.Trigger>{t.trigger}</Dialog.Trigger>
+        <Dialog.Content>
+          <Dialog.Header>
+            <Dialog.Title>{t.title}</Dialog.Title>
+            <Dialog.Description>{t.description}</Dialog.Description>
+            <Dialog.Close aria-label={t.close}>×</Dialog.Close>
+          </Dialog.Header>
+          <Dialog.Body>
+            <div style={{ display: 'grid', gap: 12 }}>
+              <Field.Root>
+                <Field.Label>{t.name}</Field.Label>
+                <Input defaultValue={t.nameValue} />
+              </Field.Root>
+              <Field.Root>
+                <Field.Label>{t.venue}</Field.Label>
+                <Select.Root defaultValue="nasdaq">
+                  <Select.Trigger aria-label={t.venue}>
+                    <Select.Value placeholder={t.venue} />
+                  </Select.Trigger>
+                  <Select.Content>
+                    <Select.Item value="nasdaq">NASDAQ</Select.Item>
+                    <Select.Item value="nyse">NYSE</Select.Item>
+                    <Select.Item value="arca">ARCA</Select.Item>
+                  </Select.Content>
+                </Select.Root>
+              </Field.Root>
+              <Field.Root>
+                <Field.Label>{t.symbol}</Field.Label>
+                <Combobox.Root defaultValue="AAPL" defaultInputValue="AAPL">
+                  <Combobox.Input aria-label={t.symbol} placeholder={t.symbol} />
+                  <Combobox.Content>
+                    <Combobox.Item value="AAPL">AAPL</Combobox.Item>
+                    <Combobox.Item value="MSFT">MSFT</Combobox.Item>
+                    <Combobox.Item value="NVDA">NVDA</Combobox.Item>
+                  </Combobox.Content>
+                </Combobox.Root>
+              </Field.Root>
+              <Field.Root>
+                <Field.Label>{t.notes}</Field.Label>
+                <Textarea rows={3} placeholder={t.notesPlaceholder} />
+              </Field.Root>
+              <Tooltip.Root>
+                <Tooltip.Trigger
+                  render={
+                    <IconButton label={t.help} variant="ghost" size="sm">
+                      ?
+                    </IconButton>
+                  }
+                />
+                <Tooltip.Content>{t.tooltip}</Tooltip.Content>
+              </Tooltip.Root>
+            </div>
+          </Dialog.Body>
+          <Dialog.Footer>
+            <Dialog.Close>{t.cancel}</Dialog.Close>
+            <Button variant="primary">{t.save}</Button>
+          </Dialog.Footer>
+        </Dialog.Content>
+      </Dialog.Root>
+    </div>
+  )
+}
+```
+
+### Text close action
+
+Use a longer text close action in the header while keeping title alignment.
+
+Published source: [`docs/examples/dialog/header-close.tsx`](../examples/dialog/header-close.tsx).
+
+```tsx
+import { Button, Dialog } from '@xunserver/xui'
+
+import { useLocale } from '@xunserver/xui'
+
+// Shared docs examples keep Chinese copy as escapes so English artifacts
+// never embed CJK while both locales render the same components.
+const p2Copy = {
+  zh: {
+      trigger: '\u6253\u5f00\u5bf9\u8bdd\u6846',
+      title: '\u5bf9\u8bdd\u6846\u6807\u9898',
+      description: '\u5934\u90e8\u5173\u95ed\u6309\u94ae\u53ef\u4ee5\u627f\u8f7d\u8f83\u957f\u7684\u6587\u5b57\u6807\u7b7e\u3002',
+      close: '\u53d6\u6d88\u5e76\u8fd4\u56de\u4e0a\u4e00\u9875',
+      body: '\u5173\u95ed\u6309\u94ae\u4e0e\u6807\u9898\u9996\u884c\u5bf9\u9f50\uff0c\u957f\u6807\u7b7e\u5728\u7a84\u5c4f\u4e0a\u81ea\u7136\u6362\u884c\uff0c\u4e0d\u4f1a\u8986\u76d6\u6807\u9898\u3002',
+      footerCancel: '\u53d6\u6d88',
+      save: '\u4fdd\u5b58',
+      drawerTrigger: '\u6253\u5f00\u62bd\u5c49',
+      drawerTitle: '\u62bd\u5c49\u6807\u9898',
+      drawerClose: '\u53d6\u6d88\u5e76\u5173\u95ed\u62bd\u5c49',
+      drawerBody: '\u62bd\u5c49\u5934\u90e8\u7684\u6587\u5b57\u5173\u95ed\u6309\u94ae\u4e0e\u6807\u9898\u5171\u4eab\u7f51\u683c\u5217\uff0c\u957f\u6807\u7b7e\u4e0d\u4f1a\u8d8a\u51fa\u6309\u94ae\u3002',
+      drawerSave: '\u4fdd\u5b58\u8bbe\u7f6e',
+    },
+  en: {
+      trigger: 'Open dialog',
+      title: 'Dialog title',
+      description: 'The header close action can carry a longer text label.',
+      close: 'Cancel and go back',
+      body: 'The close action aligns to the first title line, wraps naturally on narrow screens, and never covers the title.',
+      footerCancel: 'Cancel',
+      save: 'Save',
+      drawerTrigger: 'Open drawer',
+      drawerTitle: 'Drawer title',
+      drawerClose: 'Cancel and close drawer',
+      drawerBody: 'The text close action shares the header grid with the title, so a long label stays inside the button.',
+      drawerSave: 'Save settings',
+    },
+} as const
+
+function useP2Copy() {
+  return useLocale().startsWith('zh') ? p2Copy.zh : p2Copy.en
+}
+
+export default function DialogHeaderClose() {
+  const t = useP2Copy()
+  return (
+    <div data-testid="example-dialog-header-close">
+      <Dialog.Root>
+        <Dialog.Trigger>{t.trigger}</Dialog.Trigger>
+        <Dialog.Content>
+          <Dialog.Header>
+            <Dialog.Title>{t.title}</Dialog.Title>
+            <Dialog.Description>{t.description}</Dialog.Description>
+            <Dialog.Close data-testid="dialog-header-close">{t.close}</Dialog.Close>
+          </Dialog.Header>
+          <Dialog.Body>{t.body}</Dialog.Body>
+          <Dialog.Footer>
+            <Dialog.Close>{t.footerCancel}</Dialog.Close>
+            <Button variant="primary">{t.save}</Button>
           </Dialog.Footer>
         </Dialog.Content>
       </Dialog.Root>

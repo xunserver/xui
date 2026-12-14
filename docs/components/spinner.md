@@ -19,6 +19,9 @@ examples:
   - id: sizes
     title: 三种尺寸
     description: 并排展示 sm、md、lg 尺寸，并配合同一行加载文字。
+  - id: scenes
+    title: 加载场景
+    description: 独立面板、行内文字和按钮加载三种场景，按钮尺寸保持稳定。
 propDefaults:
   size: md
 a11y:

@@ -1,0 +1,298 @@
+{
+  "issue": 79,
+  "sourceSha": "0600381686a7b0d6541906f6638844e5476b6770",
+  "method": "Chromium chrome.tabs.setZoom(2); chrome.tabs.getZoom() returned 2; devicePixelRatio 2; 720x450 CSS viewport; 1440x900 PNG pixels",
+  "interaction": "At native 200% each scene opens the long Dialog, the Dropdown menu, or the Toast FIFO queue and keeps it reachable.",
+  "provenance": "Captured by the independent browser review at the fixed commit. The PNGs are copied into the repository so the delivery link does not depend on the review host.",
+  "distinctFrom": "The after-<sha> p2-zoom-* scenes use a 720x450 CSS viewport at DPR 2 as an equivalent viewport; they are not native browser zoom.",
+  "images": [
+    {
+      "file": "0600381__en__trading-dark__default__720x450__native-200-long-dialog.png",
+      "lang": "en",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "720x450",
+      "dpr": 2,
+      "zoom": 2,
+      "state": "long-dialog",
+      "pixels": [
+        1440,
+        900
+      ],
+      "bytes": 111602,
+      "sha256": "f09754efb4741c864f3b2b430fcd0eb027193d9b127e624a56b6774c8dba5ea4",
+      "focus": [
+        "BUTTON",
+        null,
+        "x-checkbox",
+        false,
+        false
+      ],
+      "engine": "Chromium"
+    },
+    {
+      "file": "0600381__en__trading-dark__default__720x450__native-200-menu.png",
+      "lang": "en",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "720x450",
+      "dpr": 2,
+      "zoom": 2,
+      "state": "menu",
+      "pixels": [
+        1440,
+        900
+      ],
+      "bytes": 70427,
+      "sha256": "e218d3ba2bb10e483662e235738398e202f5ae714926cb27b7472129f3924817",
+      "focus": [
+        "DIV",
+        "p2-menu-anatomy",
+        "x-menu-content",
+        false,
+        false
+      ],
+      "engine": "Chromium"
+    },
+    {
+      "file": "0600381__en__trading-dark__default__720x450__native-200-toast.png",
+      "lang": "en",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "720x450",
+      "dpr": 2,
+      "zoom": 2,
+      "state": "toast",
+      "pixels": [
+        1440,
+        900
+      ],
+      "bytes": 138941,
+      "sha256": "58b7ea8d1585235c76f6dffbedef83679369b0a62b3e215d269e0371af97d831",
+      "focus": [
+        "BUTTON",
+        "p2-toast-three",
+        "x-button",
+        false,
+        false
+      ],
+      "engine": "Chromium"
+    },
+    {
+      "file": "0600381__en__trading-light__default__720x450__native-200-long-dialog.png",
+      "lang": "en",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "720x450",
+      "dpr": 2,
+      "zoom": 2,
+      "state": "long-dialog",
+      "pixels": [
+        1440,
+        900
+      ],
+      "bytes": 116684,
+      "sha256": "f0a915f7abb2cdc36366b36740d49e8ee5d059987a7476c34f64480970b96a69",
+      "focus": [
+        "BUTTON",
+        null,
+        "x-checkbox",
+        false,
+        false
+      ],
+      "engine": "Chromium"
+    },
+    {
+      "file": "0600381__en__trading-light__default__720x450__native-200-menu.png",
+      "lang": "en",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "720x450",
+      "dpr": 2,
+      "zoom": 2,
+      "state": "menu",
+      "pixels": [
+        1440,
+        900
+      ],
+      "bytes": 68938,
+      "sha256": "28fc39b4b470328580913dfc2192b3c74db419877401fe4ef5e0f751ce1ef66b",
+      "focus": [
+        "DIV",
+        "p2-menu-anatomy",
+        "x-menu-content",
+        false,
+        false
+      ],
+      "engine": "Chromium"
+    },
+    {
+      "file": "0600381__en__trading-light__default__720x450__native-200-toast.png",
+      "lang": "en",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "720x450",
+      "dpr": 2,
+      "zoom": 2,
+      "state": "toast",
+      "pixels": [
+        1440,
+        900
+      ],
+      "bytes": 137717,
+      "sha256": "f205f3756070776ff17b2a525817c6bada0820de3d4f6871b946f68ce728faba",
+      "focus": [
+        "BUTTON",
+        "p2-toast-three",
+        "x-button",
+        false,
+        false
+      ],
+      "engine": "Chromium"
+    },
+    {
+      "file": "0600381__zh__trading-dark__default__720x450__native-200-long-dialog.png",
+      "lang": "zh",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "720x450",
+      "dpr": 2,
+      "zoom": 2,
+      "state": "long-dialog",
+      "pixels": [
+        1440,
+        900
+      ],
+      "bytes": 110437,
+      "sha256": "084505701fd490aa2c64b1ea4cb6a598c687a1fb573b27e218220319ffaab44d",
+      "focus": [
+        "BUTTON",
+        null,
+        "x-checkbox",
+        false,
+        false
+      ],
+      "engine": "Chromium"
+    },
+    {
+      "file": "0600381__zh__trading-dark__default__720x450__native-200-menu.png",
+      "lang": "zh",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "720x450",
+      "dpr": 2,
+      "zoom": 2,
+      "state": "menu",
+      "pixels": [
+        1440,
+        900
+      ],
+      "bytes": 50980,
+      "sha256": "02a98d1be6d131baf349d37623fc1d1e0a108450c0ec517a853c37a255380a7c",
+      "focus": [
+        "DIV",
+        "p2-menu-anatomy",
+        "x-menu-content",
+        false,
+        false
+      ],
+      "engine": "Chromium"
+    },
+    {
+      "file": "0600381__zh__trading-dark__default__720x450__native-200-toast.png",
+      "lang": "zh",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "720x450",
+      "dpr": 2,
+      "zoom": 2,
+      "state": "toast",
+      "pixels": [
+        1440,
+        900
+      ],
+      "bytes": 154418,
+      "sha256": "fa796d9d51be6945cac934644930bf55fa5b5926ef67d900603b92907b5c2a22",
+      "focus": [
+        "BUTTON",
+        "p2-toast-three",
+        "x-button",
+        false,
+        false
+      ],
+      "engine": "Chromium"
+    },
+    {
+      "file": "0600381__zh__trading-light__default__720x450__native-200-long-dialog.png",
+      "lang": "zh",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "720x450",
+      "dpr": 2,
+      "zoom": 2,
+      "state": "long-dialog",
+      "pixels": [
+        1440,
+        900
+      ],
+      "bytes": 115936,
+      "sha256": "710ee5e45c8294145e7a65da361df6f432fe3f90e6b033dce44ea24ffde1b993",
+      "focus": [
+        "BUTTON",
+        null,
+        "x-checkbox",
+        false,
+        false
+      ],
+      "engine": "Chromium"
+    },
+    {
+      "file": "0600381__zh__trading-light__default__720x450__native-200-menu.png",
+      "lang": "zh",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "720x450",
+      "dpr": 2,
+      "zoom": 2,
+      "state": "menu",
+      "pixels": [
+        1440,
+        900
+      ],
+      "bytes": 49076,
+      "sha256": "aa5830957b2def4c38659d90948887d78b0e9b5f71aa6258e1eecf4b6e2d22c0",
+      "focus": [
+        "DIV",
+        "p2-menu-anatomy",
+        "x-menu-content",
+        false,
+        false
+      ],
+      "engine": "Chromium"
+    },
+    {
+      "file": "0600381__zh__trading-light__default__720x450__native-200-toast.png",
+      "lang": "zh",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "720x450",
+      "dpr": 2,
+      "zoom": 2,
+      "state": "toast",
+      "pixels": [
+        1440,
+        900
+      ],
+      "bytes": 152398,
+      "sha256": "bdbebe6f338e4e13b6b655eb11cf1f6219e77d073e6d595d78141e503093b773",
+      "focus": [
+        "BUTTON",
+        "p2-toast-three",
+        "x-button",
+        false,
+        false
+      ],
+      "engine": "Chromium"
+    }
+  ]
+}

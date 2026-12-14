@@ -140,22 +140,37 @@ test.describe('Phase 7 computed theme and density', () => {
         const alert = await readColor(
           page.locator('.x-alert'),
           '--x-surface',
+          '--x-border',
+          '--x-control-height-sm',
+        )
+        expect(alert.background).toBe(alert.expectedBackground)
+        expect(alert.border).toBe(alert.expectedBorder)
+        const alertAccent = await readColor(
+          page.locator('.x-alert'),
+          '--x-surface',
           '--x-danger',
           '--x-control-height-sm',
           'borderInlineStartColor',
         )
-        expect(alert.background).toBe(alert.expectedBackground)
-        expect(alert.border).toBe(alert.expectedBorder)
+        expect(alertAccent.border).toBe(alertAccent.expectedBorder)
 
         await open(page, 'toast', theme, density, 'open')
         const toast = await readColor(
           page.locator('.x-toast'),
           '--x-surface-raised',
-          '--x-success',
+          '--x-border',
           '--x-control-height-sm',
         )
         expect(toast.background).toBe(toast.expectedBackground)
         expect(toast.border).toBe(toast.expectedBorder)
+        const toastAccent = await readColor(
+          page.locator('.x-toast'),
+          '--x-surface-raised',
+          '--x-success',
+          '--x-control-height-sm',
+          'borderInlineStartColor',
+        )
+        expect(toastAccent.border).toBe(toastAccent.expectedBorder)
 
         await open(page, 'card', theme, density)
         const card = await readColor(
@@ -180,11 +195,19 @@ test.describe('Phase 7 computed theme and density', () => {
         const colors = await readColor(
           toast,
           '--x-surface-raised',
-          '--x-success',
+          '--x-border',
           '--x-control-height-sm',
         )
         expect(colors.background).toBe(colors.expectedBackground)
         expect(colors.border).toBe(colors.expectedBorder)
+        const accent = await readColor(
+          toast,
+          '--x-surface-raised',
+          '--x-success',
+          '--x-control-height-sm',
+          'borderInlineStartColor',
+        )
+        expect(accent.border).toBe(accent.expectedBorder)
         const scope = await toast.evaluate((element) => ({
           theme: element.closest('[data-x-theme]')?.getAttribute('data-x-theme'),
           density: element.closest('[data-x-density]')?.getAttribute('data-x-density'),
@@ -204,7 +227,7 @@ test.describe('Phase 7 computed theme and density', () => {
         page.locator('progress.x-progress'),
         '::-webkit-progress-bar',
         'background-color',
-        '--x-surface-sunken',
+        '--x-muted',
       )
       expect(track.actual).toBe(track.expected)
       const bar = await page.locator('progress.x-progress').evaluate((element) => {

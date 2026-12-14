@@ -27,6 +27,12 @@ examples:
   - id: with-icon
     title: Icon and multiple actions
     description: Reinforce the empty state with an icon and offer clear filters and new order actions.
+  - id: search
+    title: No search results
+    description: Explain the empty result and offer a real clear-filters action.
+  - id: no-permission
+    title: No permission
+    description: Use permission copy without inventing an authorization action.
 propDefaults: {}
 a11y:
   keyboard:
