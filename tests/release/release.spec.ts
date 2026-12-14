@@ -5,6 +5,8 @@ import { expectTextFullyVisible } from '../helpers/menu-text'
 declare global {
   interface Window {
     __rafCount: number
+    __resizeFrames: Array<{ w: number; left: number; right: number; width: number }>
+    __resizeSampling: boolean
   }
 }
 
@@ -764,5 +766,80 @@ test('packed submenus resize between 360 and 320 while open', async ({ page }) =
     await page.keyboard.press('Escape')
     await expect(root).toHaveCount(0)
     await expect(trigger, `${base} resize Escape restores its launcher`).toBeFocused()
+  }
+})
+
+test('packed submenus stay in bounds on every frame during resize', async ({ page }) => {
+  test.setTimeout(90_000)
+  for (const kind of ['dropdown', 'context'] as const) {
+    await page.setViewportSize({ width: 360, height: 400 })
+    await page.goto(`/menu-lifecycle.html?theme=trading-dark&pad=120&kind=${kind}`)
+    const base = `lifecycle-${kind}`
+    const trigger = page.getByTestId(`${base}-trigger`)
+    if (kind === 'context') await trigger.click({ button: 'right' })
+    else {
+      await trigger.focus()
+      await page.keyboard.press('Enter')
+    }
+    const root = page.getByTestId(base)
+    await expect(root).toBeVisible()
+    await page.getByTestId(`${base}-sub-trigger`).focus()
+    await page.keyboard.press('ArrowRight')
+    const sub = page.getByTestId(`${base}-sub`)
+    await expect(sub).toBeVisible()
+    await page.waitForTimeout(300)
+
+    await page.evaluate(() => {
+      window.__resizeFrames = []
+      window.__resizeSampling = true
+      const tick = () => {
+        if (!window.__resizeSampling) return
+        const element = document.querySelector('.x-menu-sub-content')
+        if (element !== null) {
+          const rect = element.getBoundingClientRect()
+          window.__resizeFrames.push({
+            w: innerWidth,
+            left: rect.left,
+            right: rect.right,
+            width: rect.width,
+          })
+        }
+        requestAnimationFrame(tick)
+      }
+      requestAnimationFrame(tick)
+    })
+
+    for (const width of [320, 360, 320, 360]) {
+      await page.setViewportSize({ width, height: 400 })
+      await page.waitForTimeout(220)
+    }
+    await page.evaluate(() => {
+      window.__resizeSampling = false
+    })
+    const frames = await page.evaluate(() => window.__resizeFrames)
+    const relevant = frames.filter((frame) => frame.w === 320 || frame.w === 360)
+    expect(relevant.length, `${base} sampled the transition`).toBeGreaterThan(10)
+    const outside = relevant.filter(
+      (frame) => frame.left < 120 - 0.5 || frame.right > frame.w - 120 + 0.5,
+    )
+    expect(
+      outside,
+      `${base} every sampled frame stays between the side paddings: ${JSON.stringify(
+        outside.slice(0, 5),
+      )}`,
+    ).toEqual([])
+
+    const final = await sub.boundingBox()
+    expect(final).not.toBeNull()
+    expect(final!.x).toBeGreaterThanOrEqual(119.5)
+    expect(final!.x + final!.width).toBeLessThanOrEqual(240.5)
+
+    await page.keyboard.press('Escape')
+    await expect(sub).toHaveCount(0)
+    await expect(root).toBeVisible()
+    await expect(page.getByTestId(`${base}-sub-trigger`)).toBeFocused()
+    await page.keyboard.press('Escape')
+    await expect(root).toHaveCount(0)
+    await expect(trigger).toBeFocused()
   }
 })

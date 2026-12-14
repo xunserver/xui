@@ -150,6 +150,20 @@ export function EngineUseReadableSubmenu(
       return true
     }
 
+    const positionNow = () => {
+      const rect = element.getBoundingClientRect()
+      const baseLeft = rect.left - shift
+      const baseRight = rect.right - shift
+      const minLeft = leftPadding
+      const maxRight = window.innerWidth - rightPadding
+      let next = 0
+      if (baseLeft < minLeft) next = minLeft - baseLeft
+      else if (baseRight > maxRight) next = maxRight - baseRight
+      if (next === shift) return
+      shift = next
+      write('transform', next === 0 ? latestRef.current.transform : `translateX(${next}px)`)
+    }
+
     const reposition = () => {
       scheduled = 0
       if (!element.isConnected) return
@@ -178,19 +192,15 @@ export function EngineUseReadableSubmenu(
         element.style.maxWidth !== written.maxWidth
       const tooNarrow = rect.width < Math.min(READABLE_SUBMENU_WIDTH, width) - 0.5
       if (tooNarrow || (!widthOwnedByConsumer && Math.abs(rect.width - width) > 0.5)) {
-        if (applyOverlayWidth()) schedule()
+        if (applyOverlayWidth()) {
+          // Correct the shift in this same animation frame so the freshly
+          // sized, still-unshifted box is never the painted frame.
+          positionNow()
+          schedule()
+        }
         return
       }
-      const baseLeft = rect.left - shift
-      const baseRight = rect.right - shift
-      const minLeft = leftPadding
-      const maxRight = window.innerWidth - rightPadding
-      let next = 0
-      if (baseLeft < minLeft) next = minLeft - baseLeft
-      else if (baseRight > maxRight) next = maxRight - baseRight
-      if (next === shift) return
-      shift = next
-      write('transform', next === 0 ? latestRef.current.transform : `translateX(${next}px)`)
+      positionNow()
     }
 
     function schedule() {
@@ -208,7 +218,7 @@ export function EngineUseReadableSubmenu(
           external = true
         }
       }
-      if (external) schedule()
+      if (external) reposition()
     })
     styleObserver.observe(element, { attributes: true, attributeFilter: ['style'] })
 
@@ -227,11 +237,15 @@ export function EngineUseReadableSubmenu(
     const wrapper =
       element.closest('[data-radix-popper-content-wrapper]') ?? element.parentElement
     const observer =
-      wrapper === null ? null : new MutationObserver(() => schedule())
+      wrapper === null ? null : new MutationObserver(() => reposition())
     if (wrapper !== null) {
       observer?.observe(wrapper, { attributes: true, attributeFilter: ['style'] })
     }
-    window.addEventListener('resize', schedule)
+    // Run the resize correction in the resize event itself, before the
+    // browser paints the resized viewport. Radix wrapper updates arrive as
+    // style mutations and are corrected in their microtask before paint too.
+    const handleResize = () => reposition()
+    window.addEventListener('resize', handleResize)
     window.addEventListener('scroll', schedule, true)
     scheduleRef.current = schedule
     // Radix's size middleware can reposition after the first frame.
@@ -243,7 +257,7 @@ export function EngineUseReadableSubmenu(
       styleObserver.disconnect()
       element.removeEventListener('focusin', handleFocusIn)
       observer?.disconnect()
-      window.removeEventListener('resize', schedule)
+      window.removeEventListener('resize', handleResize)
       window.removeEventListener('scroll', schedule, true)
       if (scheduled !== 0) cancelAnimationFrame(scheduled)
       if (retry !== undefined) clearTimeout(retry)
