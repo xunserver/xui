@@ -142,6 +142,21 @@ Rules:
 - Radii: 6 / 8 / 12px.
 - Motion: fast 120ms, normal 180ms, slow 240ms (spinners may use a multiple); overlay entry uses normal.
 
+## P3 workspace layout tokens (additive)
+
+P3 adds six density-scoped layout metrics. They are additive: no existing token changes value, and components that do not opt in are unaffected. They are not theme-scoped; a theme override does not change them.
+
+| Token | compact | default | comfortable | Consumers |
+| --- | --- | --- | --- | --- |
+| `--x-nav-row-height` | `2rem` (32px) | `2.25rem` (36px) | `2.5rem` (40px) | Tabs, Accordion, Collapsible |
+| `--x-chrome-row-height` | `2.25rem` (36px) | `2.5rem` (40px) | `2.75rem` (44px) | Panel header, Toolbar |
+| `--x-table-row-height` | `1.75rem` (28px) | `2rem` (32px) | `2.25rem` (36px) | Table header and short rows |
+| `--x-cell-padding-inline` | `0.5rem` (8px) | `0.625rem` (10px) | `0.75rem` (12px) | Table cells |
+| `--x-panel-header-padding-inline` | `0.75rem` (12px) | `0.75rem` (12px) | `1rem` (16px) | Panel header |
+| `--x-card-padding` | `0.75rem` (12px) | `1rem` (16px) | `1.25rem` (20px) | Card sections |
+
+The shared recipe is documented in [`P3-DESKTOP.md`](./P3-DESKTOP.md) and accepted in [ADR DS-007](../adr/DS-007-desktop-layout-refresh.md). Components consume the variables directly; the token layer always defines them, so no `var()` fallback is required. `tests/architecture/p3-shared-recipe.test.ts` locks the values.
+
 ## Compatibility strategy
 
 1. **Same names, new values.** Existing semantic names are preserved; applications that override them keep working.
