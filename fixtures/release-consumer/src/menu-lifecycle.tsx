@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { StrictMode, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { ContextMenu, DropdownMenu } from '@xunserver/xui'
 import './menu-lifecycle.css'
@@ -80,7 +80,7 @@ function Controls({
   )
 }
 
-function DropdownProbe() {
+function DropdownProbe({ positioned = false }: { positioned?: boolean }) {
   const { width, transform, setWidth, setTransform } = useMenuStyle()
   useEffect(() => {
     const host = window as unknown as Record<string, unknown>
@@ -88,7 +88,7 @@ function DropdownProbe() {
     host.setDropdownTransform = setTransform
   }, [setTransform, setWidth])
   return (
-    <div style={{ position: 'fixed', left: '35%', top: '28%' }}>
+    <div style={{ position: 'fixed', left: '35%', top: positioned ? '46%' : '28%' }}>
       <DropdownMenu.Root>
         <DropdownMenu.Trigger data-testid="lifecycle-dropdown-trigger">
           Launch dropdown
@@ -121,7 +121,7 @@ function DropdownProbe() {
   )
 }
 
-function ContextProbe() {
+function ContextProbe({ positioned = false }: { positioned?: boolean }) {
   const { width, transform, setWidth, setTransform } = useMenuStyle()
   useEffect(() => {
     const host = window as unknown as Record<string, unknown>
@@ -129,7 +129,7 @@ function ContextProbe() {
     host.setContextTransform = setTransform
   }, [setTransform, setWidth])
   return (
-    <div style={{ position: 'fixed', left: '35%', top: '62%' }}>
+    <div style={{ position: 'fixed', left: '35%', top: positioned ? '46%' : '62%' }}>
       <ContextMenu.Root>
         <ContextMenu.Trigger tabIndex={0} data-testid="lifecycle-context-trigger">
           Right-click launch
@@ -163,10 +163,21 @@ function ContextProbe() {
 }
 
 function App() {
+  const single = params.get('kind')
+  const content =
+    single === 'dropdown' ? (
+      <DropdownProbe positioned />
+    ) : single === 'context' ? (
+      <ContextProbe positioned />
+    ) : (
+      <>
+        <DropdownProbe />
+        <ContextProbe />
+      </>
+    )
   return (
     <div data-x-theme={theme} data-x-density="default" data-testid="lifecycle-root">
-      <DropdownProbe />
-      <ContextProbe />
+      {single === null ? content : <StrictMode>{content}</StrictMode>}
     </div>
   )
 }

@@ -695,7 +695,7 @@ test('packed submenus resize between 360 and 320 while open', async ({ page }) =
 
   for (const kind of ['dropdown', 'context'] as const) {
     await page.setViewportSize({ width: 360, height: 400 })
-    await page.goto('/menu-lifecycle.html?theme=trading-dark&pad=120')
+    await page.goto(`/menu-lifecycle.html?theme=trading-dark&pad=120&kind=${kind}`)
     const base = `lifecycle-${kind}`
     const trigger = page.getByTestId(`${base}-trigger`)
     if (kind === 'context') await trigger.click({ button: 'right' })

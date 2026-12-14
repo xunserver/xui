@@ -144,6 +144,9 @@ export function EngineUseReadableSubmenu(
       shift = 0
       write('minWidth', `${width}px`)
       write('maxWidth', `${width}px`)
+      // Reset the temporary shift from the DOM as well; otherwise the next
+      // measurement treats the shifted box as the untransformed base.
+      write('transform', latestRef.current.transform)
       return true
     }
 

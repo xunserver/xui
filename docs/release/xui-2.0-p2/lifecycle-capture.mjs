@@ -215,7 +215,7 @@ try {
       viewport: { width: 360, height: 400 },
       reducedMotion: 'reduce',
     })
-    await page.goto(`${base}/menu-lifecycle.html?theme=trading-dark&pad=120`)
+    await page.goto(`${base}/menu-lifecycle.html?theme=trading-dark&pad=120&kind=${kind}`)
     await open(page, kind)
     await page.waitForTimeout(300)
     await shot(page, `${prefix}__packed-lifecycle__${kind}__resize-opened-120px__360x400.png`, {
