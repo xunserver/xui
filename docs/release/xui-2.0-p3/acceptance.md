@@ -1,7 +1,8 @@
 # XUI 2.0 P3 acceptance — #80
 
-**Integration SHA:** `936ccf82d8a3832f6ba96a103209607f5a7ec7ca`
-**PR HEAD at verification:** `e67d4e911e07b28f3fb5f8f4e8ecdd9bff1a81a1` (adds the final test-selector fix; code identical to the integration SHA)
+**Integration code SHA:** `936ccf82d8a3832f6ba96a103209607f5a7ec7ca`
+**Fifth-round tested snapshot:** `5b0ac76563fb73a5ff9de74d5a72b0e90cededa5` (fixed historical HEAD at which the 264-image `after-936ccf8` evidence, 103 P3 browser tests, and `tabs-hover/` probe were verified; it adds the evidence/doc commit on top of the integration code, and this acceptance-text correction is committed later without changing runtime code)
+**Superseded snapshot:** `e67d4e911e07b28f3fb5f8f4e8ecdd9bff1a81a1` (prior round; differs from the integration code in Scene B showcase state/feedback source, the #143 pixel detector/tests, probe assets, and evidence, so it is not used as the version label for this acceptance)
 **Baseline SHA:** `ce807e4d67a9ace69dc80c94ce00943b10340ad7`
 **Package:** `@xunserver/xui` `1.0.0-rc.0` · **Branch:** `xunserver/xui-2-p3-desktop`
 **Evidence:** [`manifest.json`](./after-936ccf8/manifest.json), [`pair-diff.json`](./pair-diff.json), [`contrast-report.json`](./contrast-report.json), [`before-ce807e4/`](./before-ce807e4/)
