@@ -1,0 +1,354 @@
+{
+  "issue": 112,
+  "sourceSha": "54984eda1e4a1494719dfeec6767d3b0c983e4eb",
+  "method": "Packed release consumer without Tailwind or a global box-sizing reset; real Chromium DOM state, glyph Range bounds, and hit testing.",
+  "browser": "Playwright Chromium 140.0.7339.16",
+  "images": [
+    {
+      "file": "54984ed__packed-lifecycle__dropdown__same-value-wide__320x400-to-900x450.png",
+      "scene": "same-value-wide",
+      "kind": "dropdown",
+      "theme": "trading-dark",
+      "viewport": "900x450",
+      "expected": "maxWidth 160px, minWidth \"\", transform translateY(2px)",
+      "metrics": {
+        "x": 598,
+        "y": 102,
+        "width": 160,
+        "height": 250,
+        "right": 758,
+        "bottom": 352,
+        "maxWidth": "160px",
+        "minWidth": "",
+        "transform": "translateY(2px)",
+        "scrollTop": 0,
+        "clientHeight": 248,
+        "scrollHeight": 1041,
+        "active": "Sub 1"
+      },
+      "pixels": [
+        900,
+        450
+      ],
+      "bytes": 24748,
+      "sha256": "f9fb48784bb9a223942a9f1fd3510c42a18554b36590a802c6bc8b50f409489d"
+    },
+    {
+      "file": "54984ed__packed-lifecycle__context__same-value-wide__320x400-to-900x450.png",
+      "scene": "same-value-wide",
+      "kind": "context",
+      "theme": "trading-dark",
+      "viewport": "900x450",
+      "expected": "maxWidth 160px, minWidth \"\", transform translateY(2px)",
+      "metrics": {
+        "x": 601,
+        "y": 102,
+        "width": 160,
+        "height": 250,
+        "right": 761,
+        "bottom": 352,
+        "maxWidth": "160px",
+        "minWidth": "",
+        "transform": "translateY(2px)",
+        "scrollTop": 0,
+        "clientHeight": 248,
+        "scrollHeight": 1041,
+        "active": "Sub 1"
+      },
+      "pixels": [
+        900,
+        450
+      ],
+      "bytes": 26983,
+      "sha256": "47c256516bb088a8d7369e9edd738cf1320029c2610025d6656f72c511cc6fe2"
+    },
+    {
+      "file": "54984ed__packed-lifecycle__dropdown__valid-80px__320x400.png",
+      "scene": "valid-side-width",
+      "kind": "dropdown",
+      "theme": "trading-dark",
+      "viewport": "320x400",
+      "padding": 120,
+      "expected": "x 120, width 80",
+      "metrics": {
+        "x": 120,
+        "y": 100,
+        "width": 80,
+        "height": 200,
+        "right": 200,
+        "bottom": 300,
+        "maxWidth": "80px",
+        "minWidth": "80px",
+        "transform": "translateX(171px)",
+        "scrollTop": 0,
+        "clientHeight": 198,
+        "scrollHeight": 1146,
+        "active": "Sub 1"
+      },
+      "pixels": [
+        320,
+        400
+      ],
+      "bytes": 13300,
+      "sha256": "ac7c373cdbd632a05fd6d75d11c079f23ce31798e6aa3559a3ae8a6f1d85803d"
+    },
+    {
+      "file": "54984ed__packed-lifecycle__dropdown__valid-120px__320x400.png",
+      "scene": "valid-side-width",
+      "kind": "dropdown",
+      "theme": "trading-dark",
+      "viewport": "320x400",
+      "padding": 100,
+      "expected": "x 100, width 120",
+      "metrics": {
+        "x": 100,
+        "y": 100,
+        "width": 120,
+        "height": 200,
+        "right": 220,
+        "bottom": 300,
+        "maxWidth": "120px",
+        "minWidth": "120px",
+        "transform": "translateX(191px)",
+        "scrollTop": 0,
+        "clientHeight": 198,
+        "scrollHeight": 1056,
+        "active": "Sub 1"
+      },
+      "pixels": [
+        320,
+        400
+      ],
+      "bytes": 12636,
+      "sha256": "ae943362d989ea65f2c35cdd3febbc4d459b228be6fcd88957a24526dfa10f63"
+    },
+    {
+      "file": "54984ed__packed-lifecycle__context__valid-80px__320x400.png",
+      "scene": "valid-side-width",
+      "kind": "context",
+      "theme": "trading-dark",
+      "viewport": "320x400",
+      "padding": 120,
+      "expected": "x 120, width 80",
+      "metrics": {
+        "x": 120,
+        "y": 100,
+        "width": 80,
+        "height": 200,
+        "right": 200,
+        "bottom": 300,
+        "maxWidth": "80px",
+        "minWidth": "80px",
+        "transform": "translateX(-189px)",
+        "scrollTop": 0,
+        "clientHeight": 198,
+        "scrollHeight": 1146,
+        "active": "Sub 1"
+      },
+      "pixels": [
+        320,
+        400
+      ],
+      "bytes": 16378,
+      "sha256": "e490f44227b4d97cecdd33792024c20301aefe3dd02b355fe7a4a149db64827b"
+    },
+    {
+      "file": "54984ed__packed-lifecycle__context__valid-120px__320x400.png",
+      "scene": "valid-side-width",
+      "kind": "context",
+      "theme": "trading-dark",
+      "viewport": "320x400",
+      "padding": 100,
+      "expected": "x 100, width 120",
+      "metrics": {
+        "x": 100,
+        "y": 100,
+        "width": 120,
+        "height": 200,
+        "right": 220,
+        "bottom": 300,
+        "maxWidth": "120px",
+        "minWidth": "120px",
+        "transform": "translateX(-209px)",
+        "scrollTop": 0,
+        "clientHeight": 198,
+        "scrollHeight": 1056,
+        "active": "Sub 1"
+      },
+      "pixels": [
+        320,
+        400
+      ],
+      "bytes": 15585,
+      "sha256": "dd2d9b2a8cb6d7bb15a032c7a16b8266b59f23398c0d1c6fed352218a445dfc9"
+    },
+    {
+      "file": "54984ed__packed-lifecycle__context__home-320__trading-dark.png",
+      "scene": "context-home",
+      "kind": "context",
+      "theme": "trading-dark",
+      "viewport": "900x450",
+      "endScroll": 843,
+      "expected": "first item focused, visible, and hit-testable after Home",
+      "metrics": {
+        "x": 601,
+        "y": 100,
+        "width": 288,
+        "height": 250,
+        "right": 889,
+        "bottom": 350,
+        "maxWidth": "",
+        "minWidth": "",
+        "transform": "",
+        "scrollTop": 0,
+        "clientHeight": 248,
+        "scrollHeight": 996,
+        "active": "Sub 1"
+      },
+      "pixels": [
+        900,
+        450
+      ],
+      "bytes": 22816,
+      "sha256": "26f056283720b17896591d81c9f94459236e3b0a525d6172d8aa3eeef140a239",
+      "textVisible": {
+        "first": {
+          "text": "Sub 1",
+          "total": 4,
+          "visible": 4
+        },
+        "last": {
+          "text": "REC-0123456789ABCDEF0123456789ABCDEF0123",
+          "total": 80,
+          "visible": 0
+        }
+      }
+    },
+    {
+      "file": "54984ed__packed-lifecycle__context__home-320__trading-light.png",
+      "scene": "context-home",
+      "kind": "context",
+      "theme": "trading-light",
+      "viewport": "900x450",
+      "endScroll": 843,
+      "expected": "first item focused, visible, and hit-testable after Home",
+      "metrics": {
+        "x": 601,
+        "y": 100,
+        "width": 288,
+        "height": 250,
+        "right": 889,
+        "bottom": 350,
+        "maxWidth": "",
+        "minWidth": "",
+        "transform": "",
+        "scrollTop": 0,
+        "clientHeight": 248,
+        "scrollHeight": 996,
+        "active": "Sub 1"
+      },
+      "pixels": [
+        900,
+        450
+      ],
+      "bytes": 20913,
+      "sha256": "fa641e918ca68dc8626282a61e39a1fd58f514d89e7caa1ec6248d6098cf5ddb",
+      "textVisible": {
+        "first": {
+          "text": "Sub 1",
+          "total": 4,
+          "visible": 4
+        },
+        "last": {
+          "text": "REC-0123456789ABCDEF0123456789ABCDEF0123",
+          "total": 80,
+          "visible": 0
+        }
+      }
+    },
+    {
+      "file": "54984ed__packed-lifecycle__context__home-390__trading-dark.png",
+      "scene": "context-home",
+      "kind": "context",
+      "theme": "trading-dark",
+      "viewport": "900x450",
+      "endScroll": 843,
+      "expected": "first item focused, visible, and hit-testable after Home",
+      "metrics": {
+        "x": 648,
+        "y": 100,
+        "width": 244,
+        "height": 250,
+        "right": 892,
+        "bottom": 350,
+        "maxWidth": "",
+        "minWidth": "",
+        "transform": "",
+        "scrollTop": 0,
+        "clientHeight": 248,
+        "scrollHeight": 996,
+        "active": "Sub 1"
+      },
+      "pixels": [
+        900,
+        450
+      ],
+      "bytes": 21907,
+      "sha256": "447c2c4dcd8846d2e875c186cfdb283178d548d242dbc7179f73e8e7a521fbe4",
+      "textVisible": {
+        "first": {
+          "text": "Sub 1",
+          "total": 4,
+          "visible": 4
+        },
+        "last": {
+          "text": "REC-0123456789ABCDEF0123456789ABCDEF0123",
+          "total": 80,
+          "visible": 0
+        }
+      }
+    },
+    {
+      "file": "54984ed__packed-lifecycle__context__home-390__trading-light.png",
+      "scene": "context-home",
+      "kind": "context",
+      "theme": "trading-light",
+      "viewport": "900x450",
+      "endScroll": 843,
+      "expected": "first item focused, visible, and hit-testable after Home",
+      "metrics": {
+        "x": 648,
+        "y": 100,
+        "width": 244,
+        "height": 250,
+        "right": 892,
+        "bottom": 350,
+        "maxWidth": "",
+        "minWidth": "",
+        "transform": "",
+        "scrollTop": 0,
+        "clientHeight": 248,
+        "scrollHeight": 996,
+        "active": "Sub 1"
+      },
+      "pixels": [
+        900,
+        450
+      ],
+      "bytes": 20052,
+      "sha256": "43fa9fc885da2145c65c5824bd984e2711abdda3d83887420de2f45e96e6f94e",
+      "textVisible": {
+        "first": {
+          "text": "Sub 1",
+          "total": 4,
+          "visible": 4
+        },
+        "last": {
+          "text": "REC-0123456789ABCDEF0123456789ABCDEF0123",
+          "total": 80,
+          "visible": 0
+        }
+      }
+    }
+  ]
+}

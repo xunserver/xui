@@ -96,6 +96,34 @@ The host needs a Chromium channel that can load extensions and its browser depen
 
 The before design-system full-page image contains the pre-P2 P0 workbench; the after set adds the same `#workbench` section and the new integrated workspace. A true before/after of the new integrated flow is not possible because that composition did not exist at `5c4f74b`; the shared P0 workbench is the same-scene reference.
 
+## Packed-consumer lifecycle evidence (54984ed)
+
+[`lifecycle-54984ed/`](./lifecycle-54984ed/) contains 10 PNGs from the packed tarball consumer, captured by [`lifecycle-capture.mjs`](./lifecycle-capture.mjs). The consumer loads only the published CSS with no Tailwind or global reset.
+
+| Scene | Files | What it proves |
+| --- | --- | --- |
+| Same-value wide | 2 | A consumer `maxWidth: 160px` equal to the fallback survives exit: `maxWidth=160px`, `minWidth=""`, `transform=translateY(2px)` on both menu families |
+| Valid side width | 4 | With 120px side paddings the 80px box sits at x=120–200; with 100px paddings the 120px box sits at x=100–220 |
+| Context Home | 4 | 320/390 × both themes: Home after the resize/clear cycle focuses the first item, `scrollTop=0`, first-row glyphs 4/4 visible and hit-testable |
+
+Representative images:
+
+- [Dropdown · same-value wide](./lifecycle-54984ed/54984ed__packed-lifecycle__dropdown__same-value-wide__320x400-to-900x450.png)
+- [Context · 80px at x=120](./lifecycle-54984ed/54984ed__packed-lifecycle__context__valid-80px__320x400.png)
+- [Context · Home 320 dark](./lifecycle-54984ed/54984ed__packed-lifecycle__context__home-320__trading-dark.png)
+
+Each file's SHA-256 is in [`manifest.json`](./lifecycle-54984ed/manifest.json) and [`SHA256SUMS`](./lifecycle-54984ed/SHA256SUMS). Reproduce:
+
+```bash
+pnpm verify:release
+pnpm --dir artifacts/release/consumer exec vite preview \
+  --host 127.0.0.1 --port 4191 --strictPort
+node docs/release/xui-2.0-p2/lifecycle-capture.mjs \
+  --base http://127.0.0.1:4191 \
+  --out docs/release/xui-2.0-p2/lifecycle-54984ed \
+  --prefix 54984ed --sha 54984eda1e4a1494719dfeec6767d3b0c983e4eb
+```
+
 ## Visual-baseline review (69 files)
 
 `pnpm test:visual` compared 382 committed baselines. **57** changed in the P2 implementation and were reviewed by category before `frozen-visual.json` was updated. The review-fix commits were re-run against the same baselines and introduced **no new visual drift**. The menu `border-box` fix then changed **12** further open-menu baselines (Dropdown/Context in no-tailwind, company-theme, next-rsc, and visual-theme). They were reviewed: the outer width shrinks by the container padding and border (170→160 compact/default, 174→160 comfortable) while text, colors, and row heights stay unchanged; the updated baselines are committed.
@@ -153,7 +181,7 @@ All rows passed in both official themes; `N/A` items are noted.
 - **#71:** Tooltip fits both edges; the engine arrow stays inside the trigger range at 320 and 390.
 - **#106:** An open menu follows a live root theme switch; the P2 test asserts the computed background changes.
 - **#109:** The Combobox narrow-popover and focus-ring tests remain green in `docs-forms.spec.ts`.
-- **#112:** Menu height follows the Radix available height in both families (`ContextMenu.SubContent` now maps it as well) and `box-sizing: border-box` keeps the published outer box inside `max-height` without a consumer reset. At the reported native-200% anchor (720×450 CSS, DPR 2) the menu stays at `top 8 / bottom 207.2`; without a reset the Dropdown root is 199px high (was 209px), and the 30-item Context submenu with `viewportPadding={{top:100,bottom:100}}` is `y=100–350` (was 100–415). `long menus stay inside the 200% viewport and scroll to every item` adds a Chinese long label, shortcut, right-edge submenu, `End`, and parent refocus. The no-Tailwind tarball consumer page [`fixtures/release-consumer/menu.html`](../../../fixtures/release-consumer/menu.html) asserts both families' root/submenu bounds at 720×450 and 320×400, internal scroll, `End` reachability, and stepwise Escape focus; `pnpm verify:release` passes 10 tests. 304 after images were recaptured at `4624771` (76 pairs + 228 after-only, including 22 review scenes); `counts.json` and `pair-diff.json` were regenerated; native 200% evidence is 32 PNGs in `native-zoom-4624771/`. The 320×844 right-edge submenu now keeps a 160px readable width and shifts to x=8–168 when the side space is below 96px; `narrow right-edge submenus stay readable for mouse and keyboard` and the packed-consumer tests assert the first/last glyphs with Range bounds plus hit testing at 320/390. The lifecycle follow-up keeps the menu open while the consumer updates or removes inline width/transform and while the viewport resizes, restoring the newest consumer style on exit, including a consumer value equal to the fallback. A follow-up also positions an 80px valid box at its side padding without scheduling animation frames forever, and scrolls a resized Context submenu Home target into view. A final follow-up commit adds those regressions; the captured rendering is unchanged. The D table below records actual theme coverage or N/A, including DM-05 and the Drawer Combobox citation.
+- **#112:** Menu height follows the Radix available height in both families (`ContextMenu.SubContent` now maps it as well) and `box-sizing: border-box` keeps the published outer box inside `max-height` without a consumer reset. At the reported native-200% anchor (720×450 CSS, DPR 2) the menu stays at `top 8 / bottom 207.2`; without a reset the Dropdown root is 199px high (was 209px), and the 30-item Context submenu with `viewportPadding={{top:100,bottom:100}}` is `y=100–350` (was 100–415). `long menus stay inside the 200% viewport and scroll to every item` adds a Chinese long label, shortcut, right-edge submenu, `End`, and parent refocus. The no-Tailwind tarball consumer page [`fixtures/release-consumer/menu.html`](../../../fixtures/release-consumer/menu.html) asserts both families' root/submenu bounds at 720×450 and 320×400, internal scroll, `End` reachability, and stepwise Escape focus; `pnpm verify:release` passes 10 tests. 304 after images were recaptured at `4624771` (76 pairs + 228 after-only, including 22 review scenes); `counts.json` and `pair-diff.json` were regenerated; native 200% evidence is 32 PNGs in `native-zoom-4624771/`; the packed lifecycle scenes are 10 PNGs in `lifecycle-54984ed/`. The 320×844 right-edge submenu now keeps a 160px readable width and shifts to x=8–168 when the side space is below 96px; `narrow right-edge submenus stay readable for mouse and keyboard` and the packed-consumer tests assert the first/last glyphs with Range bounds plus hit testing at 320/390. The lifecycle follow-up keeps the menu open while the consumer updates or removes inline width/transform and while the viewport resizes, restoring the newest consumer style on exit, including a consumer value equal to the fallback. A follow-up also positions an 80px valid box at its side padding without scheduling animation frames forever, and scrolls a resized Context submenu Home target into view. A final follow-up commit adds those regressions; the captured rendering is unchanged. The D table below records actual theme coverage or N/A, including DM-05 and the Drawer Combobox citation.
 - **#113:** The 14 new examples, including Tooltip `edge`, follow `useLocale()`. The localization test covers 18 example entrances (17 body markers plus the new Tooltip edge entry) and the separate Skeleton aria-label; the open Tooltip body and trigger names are asserted in both languages, and the English #71 reproduction copy is unchanged.
 - **#114:** Copy ID reports the actual clipboard result. The success path writes and reads back `4812`; a denied `writeText` shows `Copy failed` and leaves the sentinel unchanged. Reset, sync, rename, delete, and right-click flows stay green.
 - **#116:** The indeterminate Progress switch uses the bilingual `不确定进度` / `Indeterminate progress` label instead of the previous percent; the Dialog form Help tooltip is opened across both themes, three densities, and 320/390.
