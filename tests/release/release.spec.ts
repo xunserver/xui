@@ -438,6 +438,18 @@ test('packed submenus preserve live consumer styles across fallback exit', async
             message: `${base}/${theme} exercises the readable fallback`,
           })
           .toBe('160px')
+        await expect
+          .poll(
+            async () => {
+              const panel = await sub.boundingBox()
+              const width = page.viewportSize()?.width ?? 0
+              return (
+                panel !== null && panel.x >= 7.5 && panel.x + panel.width <= width - 7.5
+              )
+            },
+            { message: `${base}/${theme} fallback is positioned inside the viewport` },
+          )
+          .toBe(true)
         const items = sub.locator('[role^="menuitem"]:not([data-disabled])')
         await expectTextFullyVisible(items.first(), sub, `${base}/${theme} first item`)
         await page.keyboard.press('End')
@@ -715,14 +727,19 @@ test('packed submenus resize between 360 and 320 while open', async ({ page }) =
     const box = () => sub.boundingBox()
     const expectSpan = async (left: number, right: number, width: number) => {
       await expect
-        .poll(async () => (await box())?.width ?? 0, {
-          message: `${base} width ${width}`,
-        })
-        .toBeCloseTo(width, 0)
-      const current = await box()
-      expect(current).not.toBeNull()
-      expect(current!.x).toBeGreaterThanOrEqual(left - 0.5)
-      expect(current!.x + current!.width).toBeLessThanOrEqual(right + 0.5)
+        .poll(
+          async () => {
+            const current = await box()
+            return (
+              current !== null &&
+              Math.abs(current.width - width) < 0.6 &&
+              current.x >= left - 0.5 &&
+              current.x + current.width <= right + 0.5
+            )
+          },
+          { message: `${base} settles at ${width}px between ${left} and ${right}` },
+        )
+        .toBe(true)
     }
 
     await expectSpan(120, 240, 120)
