@@ -319,7 +319,7 @@ async function captureAfterSections() {
         const { context, page } = await open(theme, density, 1440, 900, lang)
         await page.goto(base + route)
         await settle(page)
-        for (const sectionId of ['navigation', 'desktop', 'data', 'display', 'workbench']) {
+        for (const sectionId of ['navigation', 'desktop', 'data', 'display', 'tools', 'workbench']) {
           const sectionScene =
             sectionId === 'workbench' ? 'p3-workbench-section' : `${sectionId}-section`
           const section = page.locator(`#${sectionId}`)
@@ -425,7 +425,7 @@ async function captureAfterScenes() {
         .getByTestId('p3w-pagination')
         .getByRole('button', { name: '1', exact: true })
         .click()
-      await page.getByTestId('p3w-view-STR-003').click()
+      await sceneA.getByTestId('p3w-row-STR-003').getByRole('button').click()
       await shot(
         page,
         meta(

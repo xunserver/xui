@@ -13,9 +13,9 @@ This directory holds the P3 before/after browser evidence and the reproducible c
 | `pair-diff.mjs` | Matches before/after manifests by scene, theme, density, viewport, state, and language. |
 | `contrast-report.mjs` | Samples resolved text/outline and composited background colors in both themes. |
 | `before-ce807e4/` | 166 baseline images plus `manifest.json`, `SHA256SUMS`, and `counts.json`. |
-| `after-4a34c39/` | 252 integrated images (166 comparable + 86 after-only sections/scenes) plus `manifest.json`, `SHA256SUMS`, and `counts.json`. |
+| `after-be6c755/` | 264 integrated images (166 comparable + 98 after-only sections/scenes) plus `manifest.json`, `SHA256SUMS`, and `counts.json`. |
 | `T16-COMPATIBILITY.md` | LocaleProvider / VisuallyHidden compatibility verification (UT-01..03). |
-| `pair-diff.json` | 166 comparable pairs, all changed; 86 after-only captures; 0 removed. |
+| `pair-diff.json` | 166 comparable pairs, all changed; 98 after-only captures; 0 removed. |
 | `contrast-report.json` | 24 painted-color pairs, 0 below threshold in both themes. |
 | `acceptance.md` | All 88 P3 criteria with per-criterion status (including limitations) and evidence. |
 
@@ -23,7 +23,7 @@ This directory holds the P3 before/after browser evidence and the reproducible c
 
 - **Source SHA:** `ce807e4d67a9ace69dc80c94ce00943b10340ad7` (the P2 merge, before the T0 P3 baseline).
 - **Source package:** `@xunserver/xui` `1.0.0-rc.0`.
-- **Final integration code SHA:** `4a34c3922c7dab3429926ee067c2d670d1fb0c03`; the after directory is committed on top of that SHA.
+- **Final integration code SHA:** `be6c75570d663588c226aeef23f46738a6111a5f`; the after directory is committed on top of that SHA.
 - **Branch label:** `xunserver/xui-2-p3-desktop`.
 - **Isolation:** the baseline was built and captured in a detached `git worktree` at `/tmp/xui-p3-before-ce807e4`, created from `ce807e4` and removed after capture. No other worktree, branch, or generated artifact was modified. T0 (`3f4c97a`) changes no component CSS, so its rendering is visually identical to `ce807e4`, but the before evidence is deliberately taken from the original SHA.
 - **P3 development branches:** both start from `3f4c97a037a51b6b6a0921f8c1b5922455d1ddd8`.
@@ -54,19 +54,19 @@ Every image entry records `scene`, `component`, `criterion`, `route`, `theme`, `
 
 ## Capture matrix (after)
 
-`after-4a34c39/` contains 252 images for integration SHA `4a34c3922c7dab3429926ee067c2d670d1fb0c03`:
+`after-be6c755/` contains 264 images for integration SHA `be6c75570d663588c226aeef23f46738a6111a5f`:
 
 | Scene | Count | Keys |
 | --- | --- | --- |
 | Before-comparable component, design-system, and workbench scenes | 166 | Same keys as the before manifest |
-| P3 `#navigation`, `#desktop`, `#data`, `#display`, `#workbench` sections | 60 | 2 languages × 2 themes × 3 densities at 1440×900 |
+| P3 `#navigation`, `#desktop`, `#data`, `#display`, `#tools`, `#workbench` sections | 72 | 2 languages × 2 themes × 3 densities at 1440×900 |
 | Scene A states | 10 | Default, filtered tab, page 2, selected detail, resized column × 2 themes |
 | Scene B expanded | 2 | Advanced settings open, both themes |
 | Scene C four states | 8 | ready/loading/empty/error × 2 themes |
 | Scene A narrow and 200% | 6 | 390/320 wide and 720×450 DPR 2, both themes |
-| **Total** | **252** | 0 page-level overflow samples |
+| **Total** | **264** | 0 page-level overflow samples |
 
-`pair-diff.json` pairs 166 images by scene + theme + density + viewport + state + language: all 166 changed, 86 after-only captures, 0 removed. `contrast-report.json` samples 24 badge/text/panel/focus pairs in both themes with 0 below threshold.
+`pair-diff.json` pairs 166 images by scene + theme + density + viewport + state + language: all 166 changed, 98 after-only captures, 0 removed. `contrast-report.json` samples 24 badge/text/panel/focus pairs in both themes with 0 below threshold.
 
 ## Comparable range at the baseline
 

@@ -1,9 +1,9 @@
 # XUI 2.0 P3 acceptance — #80
 
-**Integration SHA:** `4a34c3922c7dab3429926ee067c2d670d1fb0c03`
+**Integration SHA:** `be6c75570d663588c226aeef23f46738a6111a5f`
 **Baseline SHA:** `ce807e4d67a9ace69dc80c94ce00943b10340ad7`
 **Package:** `@xunserver/xui` `1.0.0-rc.0` · **Branch:** `xunserver/xui-2-p3-desktop`
-**Evidence:** [`manifest.json`](./after-4a34c39/manifest.json), [`pair-diff.json`](./pair-diff.json), [`contrast-report.json`](./contrast-report.json), [`before-ce807e4/`](./before-ce807e4/)
+**Evidence:** [`manifest.json`](./after-be6c755/manifest.json), [`pair-diff.json`](./pair-diff.json), [`contrast-report.json`](./contrast-report.json), [`before-ce807e4/`](./before-ce807e4/)
 
 All 88 criteria from #80 are listed with an explicit status. `PASS` means the behavior is covered by the named browser/unit test and, where applicable, the after capture scene. `PASS (LIMITATION)` records behavior that existed at `ce807e4` and is documented rather than changed. No blanket “all PASS” claim is made; the independent review issues #125–#142 are mapped at the end.
 
@@ -18,7 +18,7 @@ All 88 criteria from #80 are listed with an explicit status. `PASS` means the be
 
 | Criterion | Result | Evidence |
 | --- | --- | --- |
-| TB-01 thin underline, shared header axis | PASS | `docs-p3-navigation` TB-01; `after-4a34c39/p3-navigation__zh__trading-dark__default__1440x900__section.png`; `tabs-basic` pair |
+| TB-01 thin underline, shared header axis | PASS | `docs-p3-navigation` TB-01; `after-be6c755/p3-navigation__zh__trading-dark__default__1440x900__section.png`; `tabs-basic` pair |
 | TB-02 six states, geometry stable | PASS | TB-02 test; visual `visual-theme/tabs--trading-dark--default--active.png` |
 | TB-03 manual/auto, Home/End, wrapFocus | PASS | TB-03 test |
 | TB-04 horizontal/vertical, 200px column, no default selection | PASS | TB-04 test; `tabs-vertical` example |
@@ -143,7 +143,7 @@ All 88 criteria from #80 are listed with an explicit status. `PASS` means the be
 | #131 DescriptionList narrow stacking | Fixed: container-width flex wrapping stacks 240/320px and keeps 480px pairing. | DS-02 test; DS-04 |
 | #132 Scene C sorting | Fixed: app-level name/quantity/amount/updated sorting composes with filter, search, and pagination. | `docs-p3-data.spec.ts` TA-07 sorting test |
 | #133 Decorative avatar announcements | Fixed: adjacent-name avatars are `aria-hidden`; meaningful images keep their alt. | Workbench scene A/B and display fallback gallery; AV-04 |
-| #134 Evidence index consistency | Fixed: unique capture keys, 252 total = 166 comparable + 86 after-only, per-item recapture, no blanket PASS. | `capture.mjs` duplicate-key guard; manifest `uniqueKeys`; `pair-diff.json` |
+| #134 Evidence index consistency | Fixed: unique capture keys, 264 total = 166 comparable + 98 after-only, per-item recapture, no blanket PASS. | `capture.mjs` duplicate-key guard; manifest `uniqueKeys`; `pair-diff.json` |
 | #135 Avatar src recovery | Baseline limitation documented and tested: failed source stays on fallback when `src` changes, `onError` fires once, and the box size is stable; no public behavior change. | `tests/components/display.test.tsx`; AV-03 recovery demo |
 | #136 Scene C loading/error | Fixed: count/summary/footer match each state; explicit empty shows 0/53; loading and error replace pagination with a disabled marker; clear filters resets all five statuses and search. | TA-07 four-state and clear-filter assertions |
 | #137 Scene D tool documentation | Fixed: bilingual LocaleProvider/VisuallyHidden compatibility notes and section entries. | `docs-p3-workbench.spec.ts` scene D test |

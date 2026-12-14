@@ -47,6 +47,7 @@ const copy = {
     refresh: '刷新',
     create: '新建策略',
     themeToggle: '主题',
+    colon: '：',
     themeDark: '深色',
     themeLight: '浅色',
     densityToggle: '密度',
@@ -120,7 +121,7 @@ const copy = {
     copyAction: '复制 ID',
     logs: '查看日志',
     copied: '已复制 {{id}}',
-    archived: '已归档 {{id}}',
+    archiveAction: '已归档 {{id}}',
     duplicated: '已复制策略 {{id}}',
     refreshed: '列表已刷新',
     created: '已创建草稿',
@@ -141,6 +142,7 @@ const copy = {
     refresh: 'Refresh',
     create: 'New strategy',
     themeToggle: 'Theme',
+    colon: ': ',
     themeDark: 'Dark',
     themeLight: 'Light',
     densityToggle: 'Density',
@@ -214,7 +216,7 @@ const copy = {
     copyAction: 'Copy ID',
     logs: 'View log',
     copied: 'Copied {{id}}',
-    archived: 'Archived {{id}}',
+    archiveAction: 'Archived {{id}}',
     duplicated: 'Duplicated strategy {{id}}',
     refreshed: 'List refreshed',
     created: 'Draft created',
@@ -421,11 +423,12 @@ export function P3WorkbenchShowcase({ lang }: { lang: Lang }) {
 
   const duplicateSelected = () => {
     const copy: StrategyRow = {
-      ...selected,
       id: `STR-${String(rows.length + 1).padStart(3, '0')}`,
-      longId: undefined,
       name: `${selected.name} (copy)`,
       status: 'draft',
+      quantity: selected.quantity,
+      price: selected.price,
+      amount: selected.amount,
       updated: '10:00',
     }
     setRows((current) => [...current, copy])
@@ -436,7 +439,7 @@ export function P3WorkbenchShowcase({ lang }: { lang: Lang }) {
     setRows((current) =>
       current.map((row) => (row.id === selected.id ? { ...row, status: 'archived' } : row)),
     )
-    setStatus(t.archived.replace('{{id}}', selected.id))
+    setStatus(t.archiveAction.replace('{{id}}', selected.id))
   }
 
   const selectRole = (value: 'all' | 'running' | 'archived') => {
@@ -467,16 +470,16 @@ export function P3WorkbenchShowcase({ lang }: { lang: Lang }) {
             size="sm"
             variant="outline"
             data-testid="p3w-theme-toggle"
-            aria-label={`${t.themeToggle}: ${sceneTheme === 'trading-dark' ? t.themeDark : t.themeLight}`}
+            aria-label={`${t.themeToggle}${t.colon}${sceneTheme === 'trading-dark' ? t.themeDark : t.themeLight}`}
             onClick={cycleTheme}
           >
-            {t.themeToggle}: {sceneTheme === 'trading-dark' ? t.themeDark : t.themeLight}
+            {t.themeToggle}{t.colon}{sceneTheme === 'trading-dark' ? t.themeDark : t.themeLight}
           </Button>
           <Button
             size="sm"
             variant="outline"
             data-testid="p3w-density-toggle"
-            aria-label={`${t.densityToggle}: ${
+            aria-label={`${t.densityToggle}${t.colon}${
               sceneDensity === 'compact'
                 ? t.densityCompact
                 : sceneDensity === 'comfortable'
@@ -485,7 +488,7 @@ export function P3WorkbenchShowcase({ lang }: { lang: Lang }) {
             }`}
             onClick={cycleDensity}
           >
-            {t.densityToggle}:{' '}
+            {t.densityToggle}{t.colon}{' '}
             {sceneDensity === 'compact'
               ? t.densityCompact
               : sceneDensity === 'comfortable'
