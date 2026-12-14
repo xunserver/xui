@@ -4,8 +4,8 @@
     "images": 76
   },
   "after": {
-    "sha": "8dd8f971785056204ff7e7b6cfd79b210d862c58",
-    "images": 296
+    "sha": "5b433839991d1b4febf2419f757597b495104e2a",
+    "images": 304
   },
   "pairs": {
     "total": 76,
@@ -17,7 +17,7 @@
     }
   },
   "afterOnly": {
-    "total": 220,
+    "total": 228,
     "groups": {
       "p2-alert-dialog-open": 4,
       "p2-context-submenu": 4,
@@ -37,7 +37,7 @@
       "p2-workspace-empty": 4,
       "p2-workspace-sync": 4,
       "p2-zoom-200": 6,
-      "p2-review-followup": 14
+      "p2-review-followup": 22
     }
   },
   "visualBaselines": {
