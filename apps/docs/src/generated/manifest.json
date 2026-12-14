@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceHash": "sha256:f0d92ed804c60cd021a28db321d1fbccc9c1cf787889d4040ca358b497caf0f0",
+  "sourceHash": "sha256:d9c3a08294a3676693623a69b57dd288c49f02dcee19dcf23c31e25e90a2a46e",
   "generatedBy": "scripts/docs/build.mjs",
   "releaseStage": "pre-1.0",
   "defaultLocale": "zh-CN",
@@ -14680,7 +14680,7 @@
           "descriptionZh": "sm、md、lg 与圆形、方形组合，尺寸固定不随密度变化。",
           "path": "docs/components/examples/avatar/matrix.tsx",
           "publishedPath": "docs/examples/avatar/matrix.tsx",
-          "source": "import { Avatar } from '@xunserver/xui'\n\nexport default function AvatarMatrix() {\n  return (\n    <div\n      data-testid=\"example-avatar-matrix\"\n      style={{ display: 'grid', gap: 12, justifyItems: 'start' }}\n    >\n      <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>\n        <Avatar size=\"sm\" name=\"Alex Chen\" />\n        <Avatar size=\"sm\" name=\"Alex Chen\" shape=\"square\" />\n      </div>\n      <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>\n        <Avatar size=\"md\" name=\"杨小明\" />\n        <Avatar size=\"md\" name=\"杨小明\" shape=\"square\" />\n      </div>\n      <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>\n        <Avatar size=\"lg\" name=\"A\" />\n        <Avatar size=\"lg\" name=\"A\" shape=\"square\" />\n      </div>\n    </div>\n  )\n}\n"
+          "source": "import { Avatar, useLocale } from '@xunserver/xui'\n\nexport default function AvatarMatrix() {\n  const chinese = useLocale().startsWith('zh')\n  const chineseName = '\\u6768\\u5c0f\\u660e'\n  return (\n    <div\n      data-testid=\"example-avatar-matrix\"\n      style={{ display: 'grid', gap: 12, justifyItems: 'start' }}\n    >\n      <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>\n        <Avatar size=\"sm\" name=\"Alex Chen\" />\n        <Avatar size=\"sm\" name=\"Alex Chen\" shape=\"square\" />\n      </div>\n      <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>\n        <Avatar size=\"md\" name={chinese ? chineseName : 'Mei Chen'} />\n        <Avatar size=\"md\" name={chinese ? chineseName : 'Mei Chen'} shape=\"square\" />\n      </div>\n      <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>\n        <Avatar size=\"lg\" name=\"A\" />\n        <Avatar size=\"lg\" name=\"A\" shape=\"square\" />\n      </div>\n    </div>\n  )\n}\n"
         }
       ],
       "related": [
@@ -14842,7 +14842,7 @@
           "descriptionZh": "长中文、长英文和计数徽标保持稳定高度。",
           "path": "docs/components/examples/badge/long.tsx",
           "publishedPath": "docs/examples/badge/long.tsx",
-          "source": "import { Badge } from '@xunserver/xui'\n\nexport default function BadgeLong() {\n  return (\n    <div\n      data-testid=\"example-badge-long\"\n      style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}\n    >\n      <Badge tone=\"neutral\">1</Badge>\n      <Badge tone=\"neutral\">9</Badge>\n      <Badge tone=\"neutral\">99</Badge>\n      <Badge tone=\"neutral\">999+</Badge>\n      <Badge tone=\"primary\">等待交易所确认</Badge>\n      <Badge tone=\"warning\">Awaiting exchange confirmation</Badge>\n    </div>\n  )\n}\n"
+          "source": "import { Badge, useLocale } from '@xunserver/xui'\n\nexport default function BadgeLong() {\n  const chinese = useLocale().startsWith('zh')\n  const longCopy = chinese ? '\\u7b49\\u5f85\\u4ea4\\u6613\\u6240\\u786e\\u8ba4' : 'Awaiting exchange confirmation'\n  return (\n    <div\n      data-testid=\"example-badge-long\"\n      style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}\n    >\n      <Badge tone=\"neutral\">1</Badge>\n      <Badge tone=\"neutral\">9</Badge>\n      <Badge tone=\"neutral\">99</Badge>\n      <Badge tone=\"neutral\">999+</Badge>\n      <Badge tone=\"primary\">{longCopy}</Badge>\n      <Badge tone=\"warning\">{longCopy}</Badge>\n    </div>\n  )\n}\n"
         }
       ],
       "related": [

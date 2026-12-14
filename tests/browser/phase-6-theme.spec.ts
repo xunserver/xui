@@ -67,7 +67,7 @@ async function readColors(
 }
 
 test.describe('Phase 6 computed theme and density', () => {
-  test('Toolbar resolves surface/border and density-scaled min-height', async ({ page }, testInfo) => {
+  test('Toolbar resolves the transparent chrome row and density-scaled min-height', async ({ page }, testInfo) => {
     const themes = PROJECT_THEMES[testInfo.project.name] ?? []
     test.skip(themes.length === 0, `no theme matrix for ${testInfo.project.name}`)
     for (const theme of themes) {
@@ -79,12 +79,14 @@ test.describe('Phase 6 computed theme and density', () => {
           toolbar,
           '--x-surface',
           '--x-border',
-          '--x-control-height-lg',
+          '--x-chrome-row-height',
         )
         expect(result.theme).toBe(theme)
         expect(result.density).toBe(density)
-        expect(result.background).toBe(result.expectedBackground)
-        expect(result.border).toBe(result.expectedBorder)
+        // The P3 toolbar sits directly on the working surface: no own fill or
+        // stroke, one chrome-height row.
+        expect(result.background).toBe('rgba(0, 0, 0, 0)')
+        expect(result.border).toBe('rgba(0, 0, 0, 0)')
         expect(result.minHeight).toBe(result.expectedMinHeight)
       }
     }
@@ -99,19 +101,23 @@ test.describe('Phase 6 computed theme and density', () => {
         const panel = await readColors(
           page.locator('.x-panel'),
           '--x-surface',
-          '--x-border',
+          '--x-divider',
           '--x-control-height-lg',
         )
         expect(panel.theme).toBe(theme)
         expect(panel.density).toBe(density)
         expect(panel.background).toBe(panel.expectedBackground)
-        expect(panel.border).toBe(panel.expectedBorder)
+        // P3 Panels are continuous working surfaces without an outer stroke.
+        const panelBorderWidth = await page
+          .locator('.x-panel')
+          .evaluate((element) => getComputedStyle(element).borderTopWidth)
+        expect(panelBorderWidth).toBe('0px')
 
         const header = await readColors(
           page.locator('.x-panel-header'),
-          '--x-surface-raised',
-          '--x-border',
-          '--x-control-height-lg',
+          '--x-surface',
+          '--x-divider',
+          '--x-chrome-row-height',
         )
         expect(header.background).toBe(header.expectedBackground)
         expect(header.minHeight).toBe(header.expectedMinHeight)
@@ -119,7 +125,7 @@ test.describe('Phase 6 computed theme and density', () => {
     }
   })
 
-  test('Table header resolves raised surface and density-scaled height', async ({ page }, testInfo) => {
+  test('Table header sits on the continuous surface at the table row height', async ({ page }, testInfo) => {
     const themes = PROJECT_THEMES[testInfo.project.name] ?? []
     test.skip(themes.length === 0, `no theme matrix for ${testInfo.project.name}`)
     for (const theme of themes) {
@@ -133,26 +139,24 @@ test.describe('Phase 6 computed theme and density', () => {
           probe.style.position = 'absolute'
           probe.style.visibility = 'hidden'
           element.appendChild(probe)
-          probe.style.backgroundColor = 'var(--x-surface-raised)'
-          const background = getComputedStyle(probe).backgroundColor
-          probe.style.backgroundColor = ''
-          probe.style.height = 'var(--x-control-height-sm)'
+          probe.style.height = 'var(--x-table-row-height)'
           const height = getComputedStyle(probe).height
           probe.remove()
           return {
             background: computed.backgroundColor,
-            expectedBackground: background,
             height: computed.height,
             expectedHeight: height,
           }
         })
-        expect(style.background).toBe(style.expectedBackground)
+        // The P3 table header shares the table surface and uses a hairline.
+        expect(style.background).toBe('rgba(0, 0, 0, 0)')
         expect(style.height).toBe(style.expectedHeight)
       }
     }
   })
 
-  test('Resizable handle uses border/focus tokens and density does not apply', async ({ page }, testInfo) => {
+  test('Resizable handle uses divider/focus tokens and density does not apply', async ({ page }, testInfo) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
     const themes = PROJECT_THEMES[testInfo.project.name] ?? []
     test.skip(themes.length === 0, `no theme matrix for ${testInfo.project.name}`)
     for (const theme of themes) {
@@ -166,7 +170,7 @@ test.describe('Phase 6 computed theme and density', () => {
           probe.style.position = 'absolute'
           probe.style.visibility = 'hidden'
           element.appendChild(probe)
-          probe.style.backgroundColor = 'var(--x-border)'
+          probe.style.backgroundColor = 'var(--x-divider)'
           const border = getComputedStyle(probe).backgroundColor
           probe.remove()
           return {

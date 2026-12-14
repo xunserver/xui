@@ -1,6 +1,8 @@
-import { Avatar } from '@xunserver/xui'
+import { Avatar, useLocale } from '@xunserver/xui'
 
 export default function AvatarMatrix() {
+  const chinese = useLocale().startsWith('zh')
+  const chineseName = '\u6768\u5c0f\u660e'
   return (
     <div
       data-testid="example-avatar-matrix"
@@ -11,8 +13,8 @@ export default function AvatarMatrix() {
         <Avatar size="sm" name="Alex Chen" shape="square" />
       </div>
       <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-        <Avatar size="md" name="杨小明" />
-        <Avatar size="md" name="杨小明" shape="square" />
+        <Avatar size="md" name={chinese ? chineseName : 'Mei Chen'} />
+        <Avatar size="md" name={chinese ? chineseName : 'Mei Chen'} shape="square" />
       </div>
       <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
         <Avatar size="lg" name="A" />

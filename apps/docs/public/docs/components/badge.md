@@ -142,9 +142,11 @@ export default function BadgeBasic() {
 已发布源码：[`docs/examples/badge/long.tsx`](../examples/badge/long.tsx)。
 
 ```tsx
-import { Badge } from '@xunserver/xui'
+import { Badge, useLocale } from '@xunserver/xui'
 
 export default function BadgeLong() {
+  const chinese = useLocale().startsWith('zh')
+  const longCopy = chinese ? '\u7b49\u5f85\u4ea4\u6613\u6240\u786e\u8ba4' : 'Awaiting exchange confirmation'
   return (
     <div
       data-testid="example-badge-long"
@@ -154,8 +156,8 @@ export default function BadgeLong() {
       <Badge tone="neutral">9</Badge>
       <Badge tone="neutral">99</Badge>
       <Badge tone="neutral">999+</Badge>
-      <Badge tone="primary">等待交易所确认</Badge>
-      <Badge tone="warning">Awaiting exchange confirmation</Badge>
+      <Badge tone="primary">{longCopy}</Badge>
+      <Badge tone="warning">{longCopy}</Badge>
     </div>
   )
 }

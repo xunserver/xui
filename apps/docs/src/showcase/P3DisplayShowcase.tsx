@@ -15,6 +15,7 @@ const copy = {
     error: '错误',
     fallbackTitle: '首字母回退',
     fallbackLede: '英文、中文、单字符和空名称；缩写来自现有契约。',
+    fallbackName: '杨小明',
     badgeTitle: '徽标',
     badgeLede: '五种语气、计数和长文本；共享 20px 高度与 11px 字号。',
     draft: '草稿',
@@ -54,6 +55,7 @@ const copy = {
     error: 'Error',
     fallbackTitle: 'Initial fallback',
     fallbackLede: 'English, Chinese, single-character, and empty names; initials follow the existing contract.',
+    fallbackName: 'Mei Chen',
     badgeTitle: 'Badges',
     badgeLede: 'Five tones, counts, and long text; a shared 20px height and 11px type size.',
     draft: 'Draft',
@@ -159,8 +161,8 @@ function AvatarMatrix({ t }: { t: Copy }) {
             <small>Alex Chen</small>
           </span>
           <span className="p3-avatar-sample">
-            <Avatar name="杨小明" />
-            <small>杨小明</small>
+            <Avatar name={t.fallbackName} />
+            <small>{t.fallbackName}</small>
           </span>
           <span className="p3-avatar-sample">
             <Avatar name="A" />
@@ -176,7 +178,7 @@ function AvatarMatrix({ t }: { t: Copy }) {
   )
 }
 
-function BadgeSection({ t }: { t: Copy }) {
+function BadgeSection({ t, lang }: { t: Copy; lang: Lang }) {
   return (
     <div className="p3-display-block" data-testid="p3-badge-block">
       <div className="p3-display-heading">
@@ -195,7 +197,7 @@ function BadgeSection({ t }: { t: Copy }) {
           <Badge tone="danger">{t.failed}</Badge>
         </div>
         <div className="p3-badge-row" data-testid="p3-badge-long">
-          <Badge tone="primary">{t.longZh}</Badge>
+          <Badge tone="primary">{lang === 'zh' ? t.longZh : t.longEn}</Badge>
           <Badge tone="warning">{t.longEn}</Badge>
         </div>
         <div className="p3-badge-row" data-testid="p3-badge-counts">
@@ -328,7 +330,7 @@ export function P3DisplayShowcase({ lang }: { lang: Lang }) {
         <p className="docs-lede">{t.lede}</p>
       </header>
       <AvatarMatrix t={t} />
-      <BadgeSection t={t} />
+      <BadgeSection t={t} lang={lang} />
       <KbdSection t={t} />
       <SeparatorSection t={t} />
     </section>

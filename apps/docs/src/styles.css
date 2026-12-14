@@ -59,14 +59,15 @@ body {
 }
 
 /* Published component links own their color; the docs page link ink must not
-   override them just because it is outside the XUI cascade layer. */
-a:not(.x-breadcrumb-link):not(.x-toolbar-link) {
+   override them just because it is outside the XUI cascade layer. `:where()`
+   keeps this rule at zero specificity so docs link classes still win. */
+:where(a:not(.x-breadcrumb-link):not(.x-toolbar-link)) {
   color: var(--x-info);
   text-decoration-thickness: 1px;
   text-underline-offset: 2px;
 }
 
-a:not(.x-breadcrumb-link):not(.x-toolbar-link):hover {
+:where(a:not(.x-breadcrumb-link):not(.x-toolbar-link):hover) {
   color: var(--x-primary);
 }
 

@@ -72,7 +72,7 @@ test.describe('P3 layout: Toolbar', () => {
     const disabled = page.getByTestId('p3-toolbar').locator('[data-disabled]')
     expect(await disabled.count()).toBeGreaterThan(0)
     const disabledStyle = await styleOf(disabled.first(), ['opacity', 'cursor'])
-    expect(disabledStyle.opacity).toBe('0.7')
+    expect(disabledStyle.opacity).toBe('0.75')
     expect(disabledStyle.cursor).toBe('not-allowed')
 
     const normal = page.getByTestId('p3-toolbar-normal')

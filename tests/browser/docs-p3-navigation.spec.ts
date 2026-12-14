@@ -743,7 +743,7 @@ test.describe('P3 Pagination', () => {
       (element) => getComputedStyle(element).backgroundColor,
     )
     expect(background).toBe('rgba(0, 0, 0, 0)')
-    expect(await disabledPrev.evaluate((element) => getComputedStyle(element).opacity)).toBe('0.7')
+    expect(await disabledPrev.evaluate((element) => getComputedStyle(element).opacity)).toBe('0.75')
 
     const basic = await openExample(page, 'pagination', 'basic')
     const basicNav = basic.locator('.x-pagination')
