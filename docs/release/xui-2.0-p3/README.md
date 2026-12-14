@@ -12,6 +12,8 @@ This directory holds the P3 before/after browser evidence and the reproducible c
 | `capture.mjs` | Reproducible Playwright capture matrix. `before` covers scenes that exist at the baseline; `after` adds the P3 showcase sections, scene A–C states, narrow viewports, and 200% zoom. |
 | `pair-diff.mjs` | Matches before/after manifests by scene, theme, density, viewport, state, and language. |
 | `contrast-report.mjs` | Samples resolved text/outline and composited background colors in both themes. |
+| `tabs-hover-probe.mjs` | Reproduces the #143 Tabs hover/focus/marker pixel detector in both themes at DPR 1/2, including the injected old occlusion control. |
+| `tabs-hover/` | Probe `log.json` and clean/active/focus/injected/restored screenshots for both themes and DPRs. |
 | `before-ce807e4/` | 166 baseline images plus `manifest.json`, `SHA256SUMS`, and `counts.json`. |
 | `after-520fbbc/` | 264 integrated images (166 comparable + 98 after-only sections/scenes) plus `manifest.json`, `SHA256SUMS`, and `counts.json`. |
 | `T16-COMPATIBILITY.md` | LocaleProvider / VisuallyHidden compatibility verification (UT-01..03). |

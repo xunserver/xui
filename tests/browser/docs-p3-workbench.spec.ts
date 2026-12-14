@@ -272,9 +272,42 @@ test.describe('P3 workbench: scene A', () => {
     await expect(sceneB.getByTestId('p3-scene-b-more')).toBeFocused()
     await expect(sceneB.getByTestId('p3-scene-b-feedback')).toContainText('设置已复制')
     await expect(sceneB.getByTestId('p3-scene-b-alert')).toHaveCount(0)
+    await expect(sceneB.getByTestId('p3-scene-b-copy-state')).toHaveText('草稿副本')
+    await expect(sceneB.getByTestId('p3-scene-b-status')).toHaveText('运行中')
     await sceneB.getByTestId('p3-scene-b-more').click()
     await page.getByTestId('p3-scene-b-menu-archive').click()
-    await expect(sceneB.getByTestId('p3-scene-b-feedback')).toContainText('已归档')
+    await expect(sceneB.getByTestId('p3-scene-b-feedback')).toContainText('策略已归档')
+    await expect(sceneB.getByTestId('p3-scene-b-feedback')).not.toContainText('归档视图')
+    await expect(sceneB.getByTestId('p3-scene-b-status')).toHaveText('已归档')
+    await expect(sceneB.getByTestId('p3-scene-b-detail-status')).toHaveText('已归档')
+    await sceneB.getByTestId('p3-scene-b-more').click()
+    await page.getByTestId('p3-scene-b-menu-duplicate').click()
+    await expect(sceneB.getByTestId('p3-scene-b-feedback')).toContainText('设置已复制')
+    await expect(sceneB.getByTestId('p3-scene-b-status')).toHaveText('已归档')
+    await sceneB.getByTestId('p3-scene-b-more').click()
+    await page.getByTestId('p3-scene-b-menu-save').click()
+    await expect(sceneB.getByTestId('p3-scene-b-feedback')).toHaveCount(0)
+    await expect(sceneB.getByTestId('p3-scene-b-alert')).toBeVisible()
+    await expect(sceneB.getByTestId('p3-scene-b-more')).toBeFocused()
+
+    await openDocs(page, { lang: 'en' })
+    const englishSceneB = page.getByTestId('p3-scene-b')
+    await englishSceneB.scrollIntoViewIfNeeded()
+    await englishSceneB.getByTestId('p3-scene-b-more').click()
+    await page.getByTestId('p3-scene-b-menu-duplicate').click()
+    await expect(englishSceneB.getByTestId('p3-scene-b-feedback')).toContainText(
+      'Settings duplicated as a draft copy.',
+    )
+    await expect(englishSceneB.getByTestId('p3-scene-b-copy-state')).toHaveText('Draft copy')
+    await englishSceneB.getByTestId('p3-scene-b-more').click()
+    await page.getByTestId('p3-scene-b-menu-archive').click()
+    await expect(englishSceneB.getByTestId('p3-scene-b-feedback')).toContainText(
+      'Strategy archived.',
+    )
+    await expect(englishSceneB.getByTestId('p3-scene-b-status')).toHaveText('Archived')
+    await englishSceneB.getByTestId('p3-scene-b-save').click()
+    await expect(englishSceneB.getByTestId('p3-scene-b-feedback')).toHaveCount(0)
+    await expect(englishSceneB.getByTestId('p3-scene-b-alert')).toBeVisible()
   })
 
   test('tabs filter the records and pagination keeps the first and last page reachable', async ({

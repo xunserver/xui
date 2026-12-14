@@ -1,4 +1,10 @@
 import { expect, test, type Locator, type Page } from '@playwright/test'
+// @ts-expect-error -- plain ESM pixel helper without declaration files
+import {
+  measureTabsTrigger,
+  runTabsPixelCase,
+  validateTabsPixelCase,
+} from './p3-tabs-pixels.mjs'
 
 type Prefs = {
   theme?: 'trading-dark' | 'trading-light'
@@ -174,7 +180,11 @@ test.describe('P3 Tabs', () => {
     expect(height).toBe(32)
   })
 
-  test('TB-02 hover and focus keep geometry while selection stays independent', async ({ page }) => {
+  test('TB-02 hover and focus keep geometry, text, hairline, marker, and focus visible', async ({
+    page,
+    browser,
+  }, testInfo) => {
+    test.setTimeout(120_000)
     const frame = await openExample(page, 'tabs', 'states')
     const tabs = frame.locator('.x-tabs').first()
     const activity = tabs.getByRole('tab', { name: 'Activity' })
@@ -182,38 +192,13 @@ test.describe('P3 Tabs', () => {
 
     const base = await boxOf(activity)
     await activity.hover()
+    await page.waitForTimeout(160)
     const hovered = await boxOf(activity)
     expect(hovered.width).toBeCloseTo(base.width, 1)
     expect(hovered.height).toBeCloseTo(base.height, 1)
-    const hoverBackground = await activity.evaluate(
-      (element) => getComputedStyle(element).backgroundColor,
-    )
-    expect(hoverBackground).toBe('rgba(0, 0, 0, 0)')
-    const hoverPaint = await activity.evaluate((element) => ({
-      image: getComputedStyle(element).backgroundImage,
-      color: getComputedStyle(element).color,
-    }))
-    expect(hoverPaint.image).not.toBe('none')
-    expect(hoverPaint.color).not.toBe('rgba(0, 0, 0, 0)')
-    const hoverShot = await activity.screenshot()
-    const distinctColors = await page.evaluate(async (base64) => {
-      const image = new Image()
-      image.src = `data:image/png;base64,${base64}`
-      await image.decode()
-      const canvas = document.createElement('canvas')
-      canvas.width = image.width
-      canvas.height = image.height
-      const context = canvas.getContext('2d')
-      if (context === null) return 0
-      context.drawImage(image, 0, 0)
-      const data = context.getImageData(0, 0, canvas.width, canvas.height).data
-      const colors = new Set<string>()
-      for (let index = 0; index < data.length; index += 4) {
-        colors.add(`${data[index]},${data[index + 1]},${data[index + 2]}`)
-      }
-      return colors.size
-    }, hoverShot.toString('base64'))
-    expect(distinctColors).toBeGreaterThan(2)
+    const hoverPixels = await measureTabsTrigger(page, activity)
+    expect(hoverPixels.checks.textVisible, JSON.stringify(hoverPixels.checks)).toBe(true)
+    expect(hoverPixels.checks.hairlineMatch, JSON.stringify(hoverPixels.checks)).toBe(true)
 
     const beforeSelection = await boxOf(activity)
     await activity.click()
@@ -229,6 +214,19 @@ test.describe('P3 Tabs', () => {
     expect(
       await activity.evaluate((element) => getComputedStyle(element).outlineOffset),
     ).toBe('-2px')
+    const activePixels = await measureTabsTrigger(page, activity)
+    expect(activePixels.checks.textVisible, JSON.stringify(activePixels.checks)).toBe(true)
+    expect(activePixels.checks.markerMatch, JSON.stringify(activePixels.checks)).toBe(true)
+    expect(activePixels.checks.focusRingVisible, JSON.stringify(activePixels.checks)).toBe(true)
+
+    const baseURL = testInfo.project.use.baseURL
+    if (typeof baseURL !== 'string') throw new Error('docs project baseURL is missing')
+    for (const theme of ['trading-dark', 'trading-light'] as const) {
+      for (const scale of [1, 2] as const) {
+        const result = await runTabsPixelCase(browser, baseURL, theme, scale)
+        validateTabsPixelCase(result)
+      }
+    }
 
     const manual = await openExample(page, 'tabs', 'manual')
     const manualTabs = manual.locator('.x-tabs').first()

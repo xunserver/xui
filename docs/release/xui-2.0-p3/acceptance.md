@@ -20,7 +20,7 @@ All 88 criteria from #80 are listed with an explicit status. `PASS` means the be
 | Criterion | Result | Evidence |
 | --- | --- | --- |
 | TB-01 thin underline, shared header axis | PASS | `docs-p3-navigation` TB-01; `after-520fbbc/p3-navigation__zh__trading-dark__default__1440x900__section.png`; `tabs-basic` pair |
-| TB-02 six states, geometry stable | PASS | TB-02 test; visual `visual-theme/tabs--trading-dark--default--active.png` |
+| TB-02 six states, geometry stable | PASS | TB-02 test; text-area foreground pixels, hairline, marker, and focus ring checked at both themes × DPR 1/2; visual `visual-theme/tabs--trading-dark--default--active.png` |
 | TB-03 manual/auto, Home/End, wrapFocus | PASS | TB-03 test |
 | TB-04 horizontal/vertical, 200px column, no default selection | PASS | TB-04 test; `tabs-vertical` example |
 | TB-05 controlled/non-controlled, content association | PASS | TB-05 test; `tabs-controlled` example |
@@ -156,7 +156,7 @@ All 88 criteria from #80 are listed with an explicit status. `PASS` means the be
 | #144 Workbench/header control sync | Fixed: scene A and the docs header share one preference state; both directions update theme/density, labels use the same localized strings, and theme/density controls stay bilingual and accessible. | `docs-p3-workbench.spec.ts` sync test |
 | #145 Loading skeleton semantics | Fixed: loading placeholder rows use data cells instead of empty row headers; the four Scene C states pass axe in both themes. | `docs-p3-data.spec.ts` four-state axe test |
 | #146 Footer total alignment | Fixed: quantity and amount totals align under their columns with price shown or hidden. | Workbench footer alignment test |
-| #143 Tabs hover hairline | Fixed: hover paint uses an inset background image (`linear-gradient` with `background-size: 100% calc(100% - 1px)`), so hovered label text, the 2px selected marker, focus ring, and 1px divider remain visible together. Repository automation: TB-02 runs the default `trading-dark` / `compact` example and asserts transparent background color, non-none background image, non-transparent text color, and screenshot color diversity. Independent verification outside the repository (two themes × DPR 1/2 pixel probes) confirmed the same result; no committed frozen hover image exists. | TB-02 (default dark); independent two-theme DPR1/2 probe; Tabs default/active visual baselines |
+| #143 Tabs hover hairline | Fixed: hover paint uses an inset background image (`linear-gradient` with `background-size: 100% calc(100% - 1px)`), so hovered label text, the 2px selected marker, focus ring, and 1px divider remain visible together. Visibility is detected from actual foreground pixels inside the text glyph box (excluding borders, padding, hairline, marker, and hover fill), plus pixel checks for the bottom hairline, 2px marker, and focus ring. TB-02 runs both themes × DPR 1/2 for clean hover, active, focus+hover, injected old occlusion, and restored states; the injected case keeps `background-image` but drops text foreground pixels to 0, so the same detector fails it and passes after removal. | TB-02; `tabs-hover-probe.mjs`; `tabs-hover/log.json` and screenshots; Tabs default/active visual baselines |
 
 ## Limitations and uncovered areas
 
@@ -166,4 +166,4 @@ All 88 criteria from #80 are listed with an explicit status. `PASS` means the be
 - **Browser coverage:** Chromium only; no real screen-reader or touch-gesture pass.
 - **Reference dimensions:** Scene A uses the full area beside the docs sidebar (1196px at 1440) with approximately 220/auto/320 panes; Scene B is taller than the 600px reference because it now includes the multiple Accordion example. These are recorded as reference deviations, not API changes.
 - **Visual evidence:** the final after capture is retaken from the final integration SHA; before images remain the isolated `ce807e4` snapshot.
-- **Hover verification boundary (#143):** the committed TB-02 automation covers the default dark/compact example; light-theme and DPR 1/2 hover pixel checks are independent verification results, not a committed per-theme baseline.
+- **Hover verification boundary (#143):** TB-02 now runs both themes at DPR 1/2 through the shared text-area pixel detector; `tabs-hover-probe.mjs` reproduces the same positive/negative results in `tabs-hover/log.json` with screenshots. Frozen visual baselines still do not include a per-theme hover image.

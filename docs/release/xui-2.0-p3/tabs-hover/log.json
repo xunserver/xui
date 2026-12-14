@@ -1,0 +1,889 @@
+{
+  "issue": 143,
+  "base": "http://127.0.0.1:43214",
+  "detector": "tests/browser/p3-tabs-pixels.mjs",
+  "notes": {
+    "foreground": "Counts pixels inside the text glyph bounding box whose max-channel distance from the dominant background is >= 60; excludes borders, padding, hairline, marker, and hover fill.",
+    "injection": "Injected CSS adds .x-tabs-trigger:hover::before over the label while leaving the trigger background-image unchanged; the same detector must report textVisible=false, then true after removal.",
+    "focus": "Keyboard focus also activates the tab in automatic mode, so the focused trigger bottom band is the 2px marker and focus ring; the 1px hairline is checked in cleanHover and restored hover instead."
+  },
+  "failed": false,
+  "cases": [
+    {
+      "theme": "trading-dark",
+      "scale": 1,
+      "cleanHover": {
+        "width": 67.71875,
+        "height": 36,
+        "scale": 1,
+        "textBox": {
+          "x": 12,
+          "y": 10.5,
+          "width": 43.71875,
+          "height": 15
+        },
+        "color": "rgb(247, 248, 248)",
+        "divider": "rgb(41, 42, 46)",
+        "primary": "rgb(94, 106, 210)",
+        "focusRing": "rgb(137, 148, 245)",
+        "backgroundImage": "linear-gradient(rgb(34, 35, 38), rgb(34, 35, 38))",
+        "outline": {
+          "width": "0px",
+          "style": "none",
+          "offset": "0px",
+          "color": "rgb(247, 248, 248)"
+        },
+        "focusVisible": false,
+        "imageWidth": 69,
+        "imageHeight": 37,
+        "textAreaPixels": 765,
+        "textDominantColor": "34,35,38",
+        "textForegroundPixels": 158,
+        "hairlineColor": "41,42,46",
+        "hairlineRows": 1,
+        "markerColors": [
+          "34,35,38",
+          "41,42,46"
+        ],
+        "focusRingPixels": 0,
+        "checks": {
+          "textVisible": true,
+          "hairlineMatch": true,
+          "markerMatch": false,
+          "focusRingVisible": false
+        },
+        "file": "cleanHover__trading-dark__dpr1.png"
+      },
+      "active": {
+        "width": 85.21875,
+        "height": 36,
+        "scale": 1,
+        "textBox": {
+          "x": 12,
+          "y": 10.5,
+          "width": 61.21875,
+          "height": 15
+        },
+        "color": "rgb(247, 248, 248)",
+        "divider": "rgb(41, 42, 46)",
+        "primary": "rgb(94, 106, 210)",
+        "focusRing": "rgb(137, 148, 245)",
+        "backgroundImage": "linear-gradient(rgb(34, 35, 38), rgb(34, 35, 38))",
+        "outline": {
+          "width": "0px",
+          "style": "none",
+          "offset": "0px",
+          "color": "rgb(247, 248, 248)"
+        },
+        "focusVisible": false,
+        "imageWidth": 86,
+        "imageHeight": 37,
+        "textAreaPixels": 1054,
+        "textDominantColor": "34,35,38",
+        "textForegroundPixels": 220,
+        "hairlineColor": "94,106,210",
+        "hairlineRows": 1,
+        "markerColors": [
+          "94,106,210",
+          "94,106,210"
+        ],
+        "focusRingPixels": 0,
+        "checks": {
+          "textVisible": true,
+          "hairlineMatch": false,
+          "markerMatch": true,
+          "focusRingVisible": false
+        },
+        "file": "active__trading-dark__dpr1.png"
+      },
+      "focusHover": {
+        "width": 67.71875,
+        "height": 36,
+        "scale": 1,
+        "textBox": {
+          "x": 12,
+          "y": 10.5,
+          "width": 43.71875,
+          "height": 15
+        },
+        "color": "rgb(247, 248, 248)",
+        "divider": "rgb(41, 42, 46)",
+        "primary": "rgb(94, 106, 210)",
+        "focusRing": "rgb(137, 148, 245)",
+        "backgroundImage": "linear-gradient(rgb(34, 35, 38), rgb(34, 35, 38))",
+        "outline": {
+          "width": "2px",
+          "style": "solid",
+          "offset": "-2px",
+          "color": "rgb(137, 148, 245)"
+        },
+        "focusVisible": true,
+        "imageWidth": 69,
+        "imageHeight": 37,
+        "textAreaPixels": 765,
+        "textDominantColor": "34,35,38",
+        "textForegroundPixels": 158,
+        "hairlineColor": "94,106,210",
+        "hairlineRows": 1,
+        "markerColors": [
+          "94,106,210",
+          "94,106,210"
+        ],
+        "focusRingPixels": 228,
+        "checks": {
+          "textVisible": true,
+          "hairlineMatch": false,
+          "markerMatch": true,
+          "focusRingVisible": true
+        },
+        "file": "focusHover__trading-dark__dpr1.png"
+      },
+      "injected": {
+        "width": 67.71875,
+        "height": 36,
+        "scale": 1,
+        "textBox": {
+          "x": 12,
+          "y": 10.5,
+          "width": 43.71875,
+          "height": 15
+        },
+        "color": "rgb(247, 248, 248)",
+        "divider": "rgb(41, 42, 46)",
+        "primary": "rgb(94, 106, 210)",
+        "focusRing": "rgb(137, 148, 245)",
+        "backgroundImage": "linear-gradient(rgb(34, 35, 38), rgb(34, 35, 38))",
+        "outline": {
+          "width": "0px",
+          "style": "none",
+          "offset": "0px",
+          "color": "rgb(247, 248, 248)"
+        },
+        "focusVisible": false,
+        "imageWidth": 69,
+        "imageHeight": 37,
+        "textAreaPixels": 765,
+        "textDominantColor": "34,35,38",
+        "textForegroundPixels": 0,
+        "hairlineColor": "34,35,38",
+        "hairlineRows": 1,
+        "markerColors": [
+          "34,35,38",
+          "34,35,38"
+        ],
+        "focusRingPixels": 0,
+        "checks": {
+          "textVisible": false,
+          "hairlineMatch": false,
+          "markerMatch": false,
+          "focusRingVisible": false
+        },
+        "file": "injected__trading-dark__dpr1.png"
+      },
+      "restored": {
+        "width": 67.71875,
+        "height": 36,
+        "scale": 1,
+        "textBox": {
+          "x": 12,
+          "y": 10.5,
+          "width": 43.71875,
+          "height": 15
+        },
+        "color": "rgb(247, 248, 248)",
+        "divider": "rgb(41, 42, 46)",
+        "primary": "rgb(94, 106, 210)",
+        "focusRing": "rgb(137, 148, 245)",
+        "backgroundImage": "linear-gradient(rgb(34, 35, 38), rgb(34, 35, 38))",
+        "outline": {
+          "width": "0px",
+          "style": "none",
+          "offset": "0px",
+          "color": "rgb(247, 248, 248)"
+        },
+        "focusVisible": false,
+        "imageWidth": 69,
+        "imageHeight": 37,
+        "textAreaPixels": 765,
+        "textDominantColor": "34,35,38",
+        "textForegroundPixels": 158,
+        "hairlineColor": "41,42,46",
+        "hairlineRows": 1,
+        "markerColors": [
+          "34,35,38",
+          "41,42,46"
+        ],
+        "focusRingPixels": 0,
+        "checks": {
+          "textVisible": true,
+          "hairlineMatch": true,
+          "markerMatch": false,
+          "focusRingVisible": false
+        },
+        "file": "restored__trading-dark__dpr1.png"
+      }
+    },
+    {
+      "theme": "trading-dark",
+      "scale": 2,
+      "cleanHover": {
+        "width": 67.71875,
+        "height": 36,
+        "scale": 2,
+        "textBox": {
+          "x": 12,
+          "y": 10.5,
+          "width": 43.71875,
+          "height": 15
+        },
+        "color": "rgb(247, 248, 248)",
+        "divider": "rgb(41, 42, 46)",
+        "primary": "rgb(94, 106, 210)",
+        "focusRing": "rgb(137, 148, 245)",
+        "backgroundImage": "linear-gradient(rgb(34, 35, 38), rgb(34, 35, 38))",
+        "outline": {
+          "width": "0px",
+          "style": "none",
+          "offset": "0px",
+          "color": "rgb(247, 248, 248)"
+        },
+        "focusVisible": false,
+        "imageWidth": 138,
+        "imageHeight": 74,
+        "textAreaPixels": 2880,
+        "textDominantColor": "34,35,38",
+        "textForegroundPixels": 607,
+        "hairlineColor": "41,42,46",
+        "hairlineRows": 2,
+        "markerColors": [
+          "34,35,38",
+          "34,35,38",
+          "41,42,46",
+          "41,42,46"
+        ],
+        "focusRingPixels": 0,
+        "checks": {
+          "textVisible": true,
+          "hairlineMatch": true,
+          "markerMatch": false,
+          "focusRingVisible": false
+        },
+        "file": "cleanHover__trading-dark__dpr2.png"
+      },
+      "active": {
+        "width": 85.21875,
+        "height": 36,
+        "scale": 2,
+        "textBox": {
+          "x": 12,
+          "y": 10.5,
+          "width": 61.21875,
+          "height": 15
+        },
+        "color": "rgb(247, 248, 248)",
+        "divider": "rgb(41, 42, 46)",
+        "primary": "rgb(94, 106, 210)",
+        "focusRing": "rgb(137, 148, 245)",
+        "backgroundImage": "linear-gradient(rgb(34, 35, 38), rgb(34, 35, 38))",
+        "outline": {
+          "width": "0px",
+          "style": "none",
+          "offset": "0px",
+          "color": "rgb(247, 248, 248)"
+        },
+        "focusVisible": false,
+        "imageWidth": 172,
+        "imageHeight": 74,
+        "textAreaPixels": 3968,
+        "textDominantColor": "34,35,38",
+        "textForegroundPixels": 813,
+        "hairlineColor": "94,106,210",
+        "hairlineRows": 2,
+        "markerColors": [
+          "94,106,210",
+          "94,106,210",
+          "94,106,210",
+          "94,106,210"
+        ],
+        "focusRingPixels": 0,
+        "checks": {
+          "textVisible": true,
+          "hairlineMatch": false,
+          "markerMatch": true,
+          "focusRingVisible": false
+        },
+        "file": "active__trading-dark__dpr2.png"
+      },
+      "focusHover": {
+        "width": 67.71875,
+        "height": 36,
+        "scale": 2,
+        "textBox": {
+          "x": 12,
+          "y": 10.5,
+          "width": 43.71875,
+          "height": 15
+        },
+        "color": "rgb(247, 248, 248)",
+        "divider": "rgb(41, 42, 46)",
+        "primary": "rgb(94, 106, 210)",
+        "focusRing": "rgb(137, 148, 245)",
+        "backgroundImage": "linear-gradient(rgb(34, 35, 38), rgb(34, 35, 38))",
+        "outline": {
+          "width": "2px",
+          "style": "solid",
+          "offset": "-2px",
+          "color": "rgb(137, 148, 245)"
+        },
+        "focusVisible": true,
+        "imageWidth": 138,
+        "imageHeight": 74,
+        "textAreaPixels": 2880,
+        "textDominantColor": "34,35,38",
+        "textForegroundPixels": 607,
+        "hairlineColor": "94,106,210",
+        "hairlineRows": 2,
+        "markerColors": [
+          "94,106,210",
+          "94,106,210",
+          "94,106,210",
+          "94,106,210"
+        ],
+        "focusRingPixels": 979,
+        "checks": {
+          "textVisible": true,
+          "hairlineMatch": false,
+          "markerMatch": true,
+          "focusRingVisible": true
+        },
+        "file": "focusHover__trading-dark__dpr2.png"
+      },
+      "injected": {
+        "width": 67.71875,
+        "height": 36,
+        "scale": 2,
+        "textBox": {
+          "x": 12,
+          "y": 10.5,
+          "width": 43.71875,
+          "height": 15
+        },
+        "color": "rgb(247, 248, 248)",
+        "divider": "rgb(41, 42, 46)",
+        "primary": "rgb(94, 106, 210)",
+        "focusRing": "rgb(137, 148, 245)",
+        "backgroundImage": "linear-gradient(rgb(34, 35, 38), rgb(34, 35, 38))",
+        "outline": {
+          "width": "0px",
+          "style": "none",
+          "offset": "0px",
+          "color": "rgb(247, 248, 248)"
+        },
+        "focusVisible": false,
+        "imageWidth": 138,
+        "imageHeight": 74,
+        "textAreaPixels": 2880,
+        "textDominantColor": "34,35,38",
+        "textForegroundPixels": 0,
+        "hairlineColor": "34,35,38",
+        "hairlineRows": 2,
+        "markerColors": [
+          "34,35,38",
+          "34,35,38",
+          "34,35,38",
+          "34,35,38"
+        ],
+        "focusRingPixels": 0,
+        "checks": {
+          "textVisible": false,
+          "hairlineMatch": false,
+          "markerMatch": false,
+          "focusRingVisible": false
+        },
+        "file": "injected__trading-dark__dpr2.png"
+      },
+      "restored": {
+        "width": 67.71875,
+        "height": 36,
+        "scale": 2,
+        "textBox": {
+          "x": 12,
+          "y": 10.5,
+          "width": 43.71875,
+          "height": 15
+        },
+        "color": "rgb(247, 248, 248)",
+        "divider": "rgb(41, 42, 46)",
+        "primary": "rgb(94, 106, 210)",
+        "focusRing": "rgb(137, 148, 245)",
+        "backgroundImage": "linear-gradient(rgb(34, 35, 38), rgb(34, 35, 38))",
+        "outline": {
+          "width": "0px",
+          "style": "none",
+          "offset": "0px",
+          "color": "rgb(247, 248, 248)"
+        },
+        "focusVisible": false,
+        "imageWidth": 138,
+        "imageHeight": 74,
+        "textAreaPixels": 2880,
+        "textDominantColor": "34,35,38",
+        "textForegroundPixels": 607,
+        "hairlineColor": "41,42,46",
+        "hairlineRows": 2,
+        "markerColors": [
+          "34,35,38",
+          "34,35,38",
+          "41,42,46",
+          "41,42,46"
+        ],
+        "focusRingPixels": 0,
+        "checks": {
+          "textVisible": true,
+          "hairlineMatch": true,
+          "markerMatch": false,
+          "focusRingVisible": false
+        },
+        "file": "restored__trading-dark__dpr2.png"
+      }
+    },
+    {
+      "theme": "trading-light",
+      "scale": 1,
+      "cleanHover": {
+        "width": 67.71875,
+        "height": 36,
+        "scale": 1,
+        "textBox": {
+          "x": 12,
+          "y": 10.5,
+          "width": 43.71875,
+          "height": 15
+        },
+        "color": "rgb(32, 33, 36)",
+        "divider": "rgb(223, 225, 229)",
+        "primary": "rgb(94, 106, 210)",
+        "focusRing": "rgb(80, 92, 196)",
+        "backgroundImage": "linear-gradient(rgb(237, 238, 241), rgb(237, 238, 241))",
+        "outline": {
+          "width": "0px",
+          "style": "none",
+          "offset": "0px",
+          "color": "rgb(32, 33, 36)"
+        },
+        "focusVisible": false,
+        "imageWidth": 69,
+        "imageHeight": 37,
+        "textAreaPixels": 765,
+        "textDominantColor": "237,238,241",
+        "textForegroundPixels": 151,
+        "hairlineColor": "223,225,229",
+        "hairlineRows": 1,
+        "markerColors": [
+          "237,238,241",
+          "223,225,229"
+        ],
+        "focusRingPixels": 0,
+        "checks": {
+          "textVisible": true,
+          "hairlineMatch": true,
+          "markerMatch": false,
+          "focusRingVisible": false
+        },
+        "file": "cleanHover__trading-light__dpr1.png"
+      },
+      "active": {
+        "width": 85.21875,
+        "height": 36,
+        "scale": 1,
+        "textBox": {
+          "x": 12,
+          "y": 10.5,
+          "width": 61.21875,
+          "height": 15
+        },
+        "color": "rgb(32, 33, 36)",
+        "divider": "rgb(223, 225, 229)",
+        "primary": "rgb(94, 106, 210)",
+        "focusRing": "rgb(80, 92, 196)",
+        "backgroundImage": "linear-gradient(rgb(237, 238, 241), rgb(237, 238, 241))",
+        "outline": {
+          "width": "0px",
+          "style": "none",
+          "offset": "0px",
+          "color": "rgb(32, 33, 36)"
+        },
+        "focusVisible": false,
+        "imageWidth": 86,
+        "imageHeight": 37,
+        "textAreaPixels": 1054,
+        "textDominantColor": "237,238,241",
+        "textForegroundPixels": 209,
+        "hairlineColor": "94,106,210",
+        "hairlineRows": 1,
+        "markerColors": [
+          "94,106,210",
+          "94,106,210"
+        ],
+        "focusRingPixels": 0,
+        "checks": {
+          "textVisible": true,
+          "hairlineMatch": false,
+          "markerMatch": true,
+          "focusRingVisible": false
+        },
+        "file": "active__trading-light__dpr1.png"
+      },
+      "focusHover": {
+        "width": 67.71875,
+        "height": 36,
+        "scale": 1,
+        "textBox": {
+          "x": 12,
+          "y": 10.5,
+          "width": 43.71875,
+          "height": 15
+        },
+        "color": "rgb(32, 33, 36)",
+        "divider": "rgb(223, 225, 229)",
+        "primary": "rgb(94, 106, 210)",
+        "focusRing": "rgb(80, 92, 196)",
+        "backgroundImage": "linear-gradient(rgb(237, 238, 241), rgb(237, 238, 241))",
+        "outline": {
+          "width": "2px",
+          "style": "solid",
+          "offset": "-2px",
+          "color": "rgb(80, 92, 196)"
+        },
+        "focusVisible": true,
+        "imageWidth": 69,
+        "imageHeight": 37,
+        "textAreaPixels": 765,
+        "textDominantColor": "237,238,241",
+        "textForegroundPixels": 151,
+        "hairlineColor": "94,106,210",
+        "hairlineRows": 1,
+        "markerColors": [
+          "94,106,210",
+          "94,106,210"
+        ],
+        "focusRingPixels": 228,
+        "checks": {
+          "textVisible": true,
+          "hairlineMatch": false,
+          "markerMatch": true,
+          "focusRingVisible": true
+        },
+        "file": "focusHover__trading-light__dpr1.png"
+      },
+      "injected": {
+        "width": 67.71875,
+        "height": 36,
+        "scale": 1,
+        "textBox": {
+          "x": 12,
+          "y": 10.5,
+          "width": 43.71875,
+          "height": 15
+        },
+        "color": "rgb(32, 33, 36)",
+        "divider": "rgb(223, 225, 229)",
+        "primary": "rgb(94, 106, 210)",
+        "focusRing": "rgb(80, 92, 196)",
+        "backgroundImage": "linear-gradient(rgb(237, 238, 241), rgb(237, 238, 241))",
+        "outline": {
+          "width": "0px",
+          "style": "none",
+          "offset": "0px",
+          "color": "rgb(32, 33, 36)"
+        },
+        "focusVisible": false,
+        "imageWidth": 69,
+        "imageHeight": 37,
+        "textAreaPixels": 765,
+        "textDominantColor": "237,238,241",
+        "textForegroundPixels": 0,
+        "hairlineColor": "237,238,241",
+        "hairlineRows": 1,
+        "markerColors": [
+          "237,238,241",
+          "237,238,241"
+        ],
+        "focusRingPixels": 0,
+        "checks": {
+          "textVisible": false,
+          "hairlineMatch": false,
+          "markerMatch": false,
+          "focusRingVisible": false
+        },
+        "file": "injected__trading-light__dpr1.png"
+      },
+      "restored": {
+        "width": 67.71875,
+        "height": 36,
+        "scale": 1,
+        "textBox": {
+          "x": 12,
+          "y": 10.5,
+          "width": 43.71875,
+          "height": 15
+        },
+        "color": "rgb(32, 33, 36)",
+        "divider": "rgb(223, 225, 229)",
+        "primary": "rgb(94, 106, 210)",
+        "focusRing": "rgb(80, 92, 196)",
+        "backgroundImage": "linear-gradient(rgb(237, 238, 241), rgb(237, 238, 241))",
+        "outline": {
+          "width": "0px",
+          "style": "none",
+          "offset": "0px",
+          "color": "rgb(32, 33, 36)"
+        },
+        "focusVisible": false,
+        "imageWidth": 69,
+        "imageHeight": 37,
+        "textAreaPixels": 765,
+        "textDominantColor": "237,238,241",
+        "textForegroundPixels": 151,
+        "hairlineColor": "223,225,229",
+        "hairlineRows": 1,
+        "markerColors": [
+          "237,238,241",
+          "223,225,229"
+        ],
+        "focusRingPixels": 0,
+        "checks": {
+          "textVisible": true,
+          "hairlineMatch": true,
+          "markerMatch": false,
+          "focusRingVisible": false
+        },
+        "file": "restored__trading-light__dpr1.png"
+      }
+    },
+    {
+      "theme": "trading-light",
+      "scale": 2,
+      "cleanHover": {
+        "width": 67.71875,
+        "height": 36,
+        "scale": 2,
+        "textBox": {
+          "x": 12,
+          "y": 10.5,
+          "width": 43.71875,
+          "height": 15
+        },
+        "color": "rgb(32, 33, 36)",
+        "divider": "rgb(223, 225, 229)",
+        "primary": "rgb(94, 106, 210)",
+        "focusRing": "rgb(80, 92, 196)",
+        "backgroundImage": "linear-gradient(rgb(237, 238, 241), rgb(237, 238, 241))",
+        "outline": {
+          "width": "0px",
+          "style": "none",
+          "offset": "0px",
+          "color": "rgb(32, 33, 36)"
+        },
+        "focusVisible": false,
+        "imageWidth": 138,
+        "imageHeight": 74,
+        "textAreaPixels": 2880,
+        "textDominantColor": "237,238,241",
+        "textForegroundPixels": 587,
+        "hairlineColor": "223,225,229",
+        "hairlineRows": 2,
+        "markerColors": [
+          "237,238,241",
+          "237,238,241",
+          "223,225,229",
+          "223,225,229"
+        ],
+        "focusRingPixels": 0,
+        "checks": {
+          "textVisible": true,
+          "hairlineMatch": true,
+          "markerMatch": false,
+          "focusRingVisible": false
+        },
+        "file": "cleanHover__trading-light__dpr2.png"
+      },
+      "active": {
+        "width": 85.21875,
+        "height": 36,
+        "scale": 2,
+        "textBox": {
+          "x": 12,
+          "y": 10.5,
+          "width": 61.21875,
+          "height": 15
+        },
+        "color": "rgb(32, 33, 36)",
+        "divider": "rgb(223, 225, 229)",
+        "primary": "rgb(94, 106, 210)",
+        "focusRing": "rgb(80, 92, 196)",
+        "backgroundImage": "linear-gradient(rgb(237, 238, 241), rgb(237, 238, 241))",
+        "outline": {
+          "width": "0px",
+          "style": "none",
+          "offset": "0px",
+          "color": "rgb(32, 33, 36)"
+        },
+        "focusVisible": false,
+        "imageWidth": 172,
+        "imageHeight": 74,
+        "textAreaPixels": 3968,
+        "textDominantColor": "237,238,241",
+        "textForegroundPixels": 752,
+        "hairlineColor": "94,106,210",
+        "hairlineRows": 2,
+        "markerColors": [
+          "94,106,210",
+          "94,106,210",
+          "94,106,210",
+          "94,106,210"
+        ],
+        "focusRingPixels": 0,
+        "checks": {
+          "textVisible": true,
+          "hairlineMatch": false,
+          "markerMatch": true,
+          "focusRingVisible": false
+        },
+        "file": "active__trading-light__dpr2.png"
+      },
+      "focusHover": {
+        "width": 67.71875,
+        "height": 36,
+        "scale": 2,
+        "textBox": {
+          "x": 12,
+          "y": 10.5,
+          "width": 43.71875,
+          "height": 15
+        },
+        "color": "rgb(32, 33, 36)",
+        "divider": "rgb(223, 225, 229)",
+        "primary": "rgb(94, 106, 210)",
+        "focusRing": "rgb(80, 92, 196)",
+        "backgroundImage": "linear-gradient(rgb(237, 238, 241), rgb(237, 238, 241))",
+        "outline": {
+          "width": "2px",
+          "style": "solid",
+          "offset": "-2px",
+          "color": "rgb(80, 92, 196)"
+        },
+        "focusVisible": true,
+        "imageWidth": 138,
+        "imageHeight": 74,
+        "textAreaPixels": 2880,
+        "textDominantColor": "237,238,241",
+        "textForegroundPixels": 587,
+        "hairlineColor": "94,106,210",
+        "hairlineRows": 2,
+        "markerColors": [
+          "94,106,210",
+          "94,106,210",
+          "94,106,210",
+          "94,106,210"
+        ],
+        "focusRingPixels": 980,
+        "checks": {
+          "textVisible": true,
+          "hairlineMatch": false,
+          "markerMatch": true,
+          "focusRingVisible": true
+        },
+        "file": "focusHover__trading-light__dpr2.png"
+      },
+      "injected": {
+        "width": 67.71875,
+        "height": 36,
+        "scale": 2,
+        "textBox": {
+          "x": 12,
+          "y": 10.5,
+          "width": 43.71875,
+          "height": 15
+        },
+        "color": "rgb(32, 33, 36)",
+        "divider": "rgb(223, 225, 229)",
+        "primary": "rgb(94, 106, 210)",
+        "focusRing": "rgb(80, 92, 196)",
+        "backgroundImage": "linear-gradient(rgb(237, 238, 241), rgb(237, 238, 241))",
+        "outline": {
+          "width": "0px",
+          "style": "none",
+          "offset": "0px",
+          "color": "rgb(32, 33, 36)"
+        },
+        "focusVisible": false,
+        "imageWidth": 138,
+        "imageHeight": 74,
+        "textAreaPixels": 2880,
+        "textDominantColor": "237,238,241",
+        "textForegroundPixels": 0,
+        "hairlineColor": "237,238,241",
+        "hairlineRows": 2,
+        "markerColors": [
+          "237,238,241",
+          "237,238,241",
+          "237,238,241",
+          "237,238,241"
+        ],
+        "focusRingPixels": 0,
+        "checks": {
+          "textVisible": false,
+          "hairlineMatch": false,
+          "markerMatch": false,
+          "focusRingVisible": false
+        },
+        "file": "injected__trading-light__dpr2.png"
+      },
+      "restored": {
+        "width": 67.71875,
+        "height": 36,
+        "scale": 2,
+        "textBox": {
+          "x": 12,
+          "y": 10.5,
+          "width": 43.71875,
+          "height": 15
+        },
+        "color": "rgb(32, 33, 36)",
+        "divider": "rgb(223, 225, 229)",
+        "primary": "rgb(94, 106, 210)",
+        "focusRing": "rgb(80, 92, 196)",
+        "backgroundImage": "linear-gradient(rgb(237, 238, 241), rgb(237, 238, 241))",
+        "outline": {
+          "width": "0px",
+          "style": "none",
+          "offset": "0px",
+          "color": "rgb(32, 33, 36)"
+        },
+        "focusVisible": false,
+        "imageWidth": 138,
+        "imageHeight": 74,
+        "textAreaPixels": 2880,
+        "textDominantColor": "237,238,241",
+        "textForegroundPixels": 587,
+        "hairlineColor": "223,225,229",
+        "hairlineRows": 2,
+        "markerColors": [
+          "237,238,241",
+          "237,238,241",
+          "223,225,229",
+          "223,225,229"
+        ],
+        "focusRingPixels": 0,
+        "checks": {
+          "textVisible": true,
+          "hairlineMatch": true,
+          "markerMatch": false,
+          "focusRingVisible": false
+        },
+        "file": "restored__trading-light__dpr2.png"
+      }
+    }
+  ]
+}

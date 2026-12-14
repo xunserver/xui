@@ -74,7 +74,9 @@ const copy = {
     duplicate: '复制设置',
     duplicateDone: '设置已复制为草稿副本。',
     archiveStrategy: '归档策略',
-    archiveDone: '策略已归档，可从归档视图恢复。',
+    archiveDone: '策略已归档。',
+    archivedStatus: '已归档',
+    copyBadge: '草稿副本',
     general: '基本信息',
     execution: '执行参数',
     risk: '风险限制',
@@ -186,7 +188,9 @@ const copy = {
     duplicate: 'Duplicate settings',
     duplicateDone: 'Settings duplicated as a draft copy.',
     archiveStrategy: 'Archive strategy',
-    archiveDone: 'Strategy archived; it can be restored from the archive view.',
+    archiveDone: 'Strategy archived.',
+    archivedStatus: 'Archived',
+    copyBadge: 'Draft copy',
     general: 'General',
     execution: 'Execution',
     risk: 'Risk limits',
@@ -595,6 +599,14 @@ function PermissionSettings({ t }: { t: (typeof copy)[Lang] }) {
 function SceneB({ t, onSave, onCancel }: { t: (typeof copy)[Lang]; onSave: () => void; onCancel: () => void }) {
   const [alertVisible, setAlertVisible] = useState(true)
   const [feedback, setFeedback] = useState('')
+  const [archived, setArchived] = useState(false)
+  const [duplicated, setDuplicated] = useState(false)
+  const handleSave = () => {
+    setFeedback('')
+    setAlertVisible(true)
+    onSave()
+  }
+  const statusText = archived ? t.archivedStatus : t.detailStatusValue
   return (
     <section className="p3-scene-b" data-testid="p3-scene-b" aria-labelledby="p3-scene-b-title">
       <div className="p3-scene-b-top">
@@ -617,7 +629,7 @@ function SceneB({ t, onSave, onCancel }: { t: (typeof copy)[Lang]; onSave: () =>
           <Button data-testid="p3-scene-b-cancel" variant="outline" onClick={onCancel}>
             {t.cancel}
           </Button>
-          <Button data-testid="p3-scene-b-save" variant="primary" onClick={onSave}>
+          <Button data-testid="p3-scene-b-save" variant="primary" onClick={handleSave}>
             {t.save}
           </Button>
         </div>
@@ -666,10 +678,7 @@ function SceneB({ t, onSave, onCancel }: { t: (typeof copy)[Lang]; onSave: () =>
                         <DropdownMenu.Item
                           typeaheadText={t.save}
                           data-testid="p3-scene-b-menu-save"
-                          onActivate={() => {
-                            setAlertVisible(true)
-                            onSave()
-                          }}
+                          onActivate={handleSave}
                         >
                           {t.save}
                         </DropdownMenu.Item>
@@ -678,6 +687,7 @@ function SceneB({ t, onSave, onCancel }: { t: (typeof copy)[Lang]; onSave: () =>
                           data-testid="p3-scene-b-menu-duplicate"
                           onActivate={() => {
                             setAlertVisible(false)
+                            setDuplicated(true)
                             setFeedback(t.duplicateDone)
                           }}
                         >
@@ -689,6 +699,7 @@ function SceneB({ t, onSave, onCancel }: { t: (typeof copy)[Lang]; onSave: () =>
                           data-testid="p3-scene-b-menu-archive"
                           onActivate={() => {
                             setAlertVisible(false)
+                            setArchived(true)
                             setFeedback(t.archiveDone)
                           }}
                         >
@@ -783,7 +794,17 @@ function SceneB({ t, onSave, onCancel }: { t: (typeof copy)[Lang]; onSave: () =>
             <Panel.Root data-testid="p3-scene-b-details">
               <Panel.Header>
                 <span>{t.details}</span>
-                <Badge tone="success">{t.detailStatusValue}</Badge>
+                <Badge
+                  tone={archived ? 'neutral' : 'success'}
+                  data-testid="p3-scene-b-status"
+                >
+                  {statusText}
+                </Badge>
+                {duplicated ? (
+                  <Badge tone="neutral" data-testid="p3-scene-b-copy-state">
+                    {t.copyBadge}
+                  </Badge>
+                ) : null}
               </Panel.Header>
               <Panel.Body>
                 <div className="p3-identity">
@@ -800,7 +821,12 @@ function SceneB({ t, onSave, onCancel }: { t: (typeof copy)[Lang]; onSave: () =>
                   <DescriptionList.Description>{t.detailIdValue}</DescriptionList.Description>
                   <DescriptionList.Term>{t.detailStatus}</DescriptionList.Term>
                   <DescriptionList.Description>
-                    <Badge tone="success">{t.detailStatusValue}</Badge>
+                    <Badge
+                      tone={archived ? 'neutral' : 'success'}
+                      data-testid="p3-scene-b-detail-status"
+                    >
+                      {statusText}
+                    </Badge>
                   </DescriptionList.Description>
                   <DescriptionList.Term>{t.detailCreated}</DescriptionList.Term>
                   <DescriptionList.Description>{t.detailCreatedValue}</DescriptionList.Description>
