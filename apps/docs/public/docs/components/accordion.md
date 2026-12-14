@@ -394,9 +394,14 @@ export default function AccordionStates() {
 已发布源码：[`docs/examples/accordion/settings.tsx`](../examples/accordion/settings.tsx)。
 
 ```tsx
+import { useState } from 'react'
 import { Accordion, Field, Input, Switch, Textarea } from '@xunserver/xui'
 
 export default function AccordionSettings() {
+  // Accordion has no keepMounted API at the ce807e4 baseline; the application
+  // owns the field state so closing and reopening a section preserves it.
+  const [displayName, setDisplayName] = useState('Mean reversion')
+  const [description, setDescription] = useState('Daily reversion strategy.')
   return (
     <div data-testid="example-accordion-settings" style={{ width: '100%', maxWidth: 520 }}>
       <Accordion.Root selectionMode="single" defaultValue="general" allowCollapse>
@@ -411,12 +416,19 @@ export default function AccordionSettings() {
             <div style={{ display: 'grid', gap: 12 }}>
               <Field.Root>
                 <Field.Label>Display name</Field.Label>
-                <Input defaultValue="Mean reversion" />
+                <Input
+                value={displayName}
+                onChange={(event) => setDisplayName(event.target.value)}
+              />
                 <Field.Description>Shown in the strategy list.</Field.Description>
               </Field.Root>
               <Field.Root>
                 <Field.Label>Description</Field.Label>
-                <Textarea rows={3} defaultValue="Daily reversion strategy." />
+                <Textarea
+                rows={3}
+                value={description}
+                onChange={(event) => setDescription(event.target.value)}
+              />
               </Field.Root>
             </div>
           </Accordion.Content>

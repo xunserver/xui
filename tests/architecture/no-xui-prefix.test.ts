@@ -98,7 +98,7 @@ describe('x prefix migration', () => {
 
   it('keeps the x-prefixed public names', () => {
     const styles = readRepoText('packages/xui/src/styles.css')
-    expect(styles).toContain('@layer theme, base, x.tokens, x.base, x.components;')
+    expect(styles).toContain('@layer theme, base, x.tokens, x.base, x.docs, x.components;')
     expect(styles).toContain('.x-button')
     expect(styles).toContain('@keyframes x-control-spin')
 

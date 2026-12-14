@@ -126,6 +126,30 @@ describe('Avatar', () => {
     expect(container.querySelector('.x-avatar-fallback')?.getAttribute('role')).toBe('img')
     expect(container.querySelector('.x-avatar-fallback')?.getAttribute('aria-label')).toBe('Ada')
   })
+
+  it('keeps the existing failed-source fallback when src changes (#135 limitation)', () => {
+    const container = document.createElement('div')
+    document.body.append(container)
+    const root = createRoot(container)
+    act(() =>
+      root.render(
+        createElement(Avatar, { src: 'https://example.com/broken.png', alt: 'Ada', name: 'Ada' }),
+      ),
+    )
+    act(() => {
+      container.querySelector('img')!.dispatchEvent(new Event('error', { bubbles: true }))
+    })
+    act(() =>
+      root.render(
+        createElement(Avatar, { src: 'https://example.com/valid.png', alt: 'Ada', name: 'Ada' }),
+      ),
+    )
+    // ce807e4 behaves the same: a failed source is not retried when src changes.
+    expect(container.querySelector('img')).toBeNull()
+    expect(container.querySelector('.x-avatar-fallback')).not.toBeNull()
+    act(() => root.unmount())
+    container.remove()
+  })
 })
 
 describe('Card', () => {

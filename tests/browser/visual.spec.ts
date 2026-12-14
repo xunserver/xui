@@ -685,3 +685,15 @@ test('captures the Phase 7 grid and state sweep', async ({ page }, testInfo) => 
   expect(await toastClose.evaluate((element) => element.matches(':focus-visible'))).toBe(true)
   await capture(page, testInfo, 'toast--trading-dark--compact--close-focus-visible', toast)
 })
+
+test('D10 no-reset consumers keep border-box P3 row metrics', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'company-theme', 'company fixture has no global reset')
+  await openProbe(page, 'panel', 'company', 'compact', 'default')
+  const header = page.locator('.x-panel-header')
+  expect(await header.evaluate((element) => getComputedStyle(element).boxSizing)).toBe('border-box')
+  expect((await header.boundingBox())?.height).toBe(36)
+  await openProbe(page, 'tabs', 'company', 'compact', 'default')
+  const list = page.locator('.x-tabs-list')
+  expect(await list.evaluate((element) => getComputedStyle(element).boxSizing)).toBe('border-box')
+  expect((await list.boundingBox())?.height).toBe(32)
+})

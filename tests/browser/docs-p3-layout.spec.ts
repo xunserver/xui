@@ -86,9 +86,27 @@ test.describe('P3 layout: Toolbar', () => {
     await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
     await page.mouse.down()
     await expect
-      .poll(async () => (await styleOf(normal, ['background-color']))['background-color'])
-      .not.toBe(resting['background-color'])
+      .poll(async () => (await styleOf(normal, ['box-shadow']))['box-shadow'])
+      .not.toBe('none')
     await page.mouse.up()
+    await expect
+      .poll(async () => (await styleOf(normal, ['box-shadow']))['box-shadow'])
+      .toBe('none')
+  })
+
+  test('TL-01b Toolbar.Item keeps the sm default while P3 samples choose md', async ({ page }) => {
+    await setPreferences(page, 'trading-dark', 'compact')
+    await page.goto('/components/toolbar/')
+    const example = page.getByTestId('example-toolbar-basic')
+    await example.waitFor()
+    const item = example.locator('.x-toolbar-item').first()
+    expect(await item.getAttribute('data-size')).toBe('sm')
+    expect((await boxOf(item)).height).toBe(24)
+
+    await openDesktop(page, 'trading-dark', 'compact')
+    const showcaseItem = page.getByTestId('p3-toolbar').locator('.x-toolbar-item').first()
+    expect(await showcaseItem.getAttribute('data-size')).toBe('md')
+    expect((await boxOf(showcaseItem)).height).toBe(28)
   })
 
   test('TL-03 toolbar keeps one roving tab stop and arrow-key movement', async ({ page }) => {
@@ -256,7 +274,7 @@ test.describe('P3 layout: Resizable', () => {
     const disabled = page.getByTestId('p3-resizable-disabled-handle')
     await expect(disabled).toHaveAttribute('data-disabled', '')
     const disabledStyle = await styleOf(disabled, ['opacity', 'cursor'])
-    expect(disabledStyle.opacity).toBe('0.55')
+    expect(disabledStyle.opacity).toBe('0.75')
     expect(disabledStyle.cursor).toBe('not-allowed')
   })
 
@@ -326,8 +344,14 @@ test.describe('P3 layout: Resizable', () => {
     const units = page.getByTestId('p3-resizable-units')
     const unitPanels = units.locator('.x-resizable-panel')
     await expect(unitPanels).toHaveCount(2)
-    expect((await boxOf(unitPanels.first())).width).toBeGreaterThan(0)
-    expect((await boxOf(unitPanels.nth(1))).width).toBeGreaterThan(0)
+    const pixelBox = await boxOf(unitPanels.first())
+    const remBox = await boxOf(unitPanels.nth(1))
+    expect(pixelBox.width).toBeGreaterThan(0)
+    expect(remBox.width).toBeGreaterThan(0)
+    const pixelText = await unitPanels.first().innerText()
+    const remText = await unitPanels.nth(1).innerText()
+    expect(pixelText).toContain(`设定 240px · 自适应 ${Math.round(pixelBox.width)}px`)
+    expect(remText).toContain(`设定 18rem · 自适应 ${Math.round(remBox.width)}px`)
 
     const readout = page.getByTestId('p3-resizable-readout')
     const commitBefore = Number(

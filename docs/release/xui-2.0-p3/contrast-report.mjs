@@ -96,9 +96,18 @@ async function sample(page, route, selector, threshold, options = {}) {
       background: composite(layers),
       rawText,
       rawBackground: layers.length > 0 ? getComputedStyle(element).backgroundColor : 'none',
+      opacity: Number(computed.opacity),
     }
   }, property)
-  const ratio = contrast(colors.text, colors.background)
+  const ratio = (() => {
+    const foreground = parseRgb(colors.text)
+    const background = parseRgb(colors.background)
+    const opacity = Number.isFinite(colors.opacity) ? colors.opacity : 1
+    const effective = foreground.map(
+      (channel, index) => channel * opacity + background[index] * (1 - opacity),
+    )
+    return contrast(`rgb(${effective[0]}, ${effective[1]}, ${effective[2]})`, colors.background)
+  })()
   return {
     route,
     selector,
@@ -167,6 +176,16 @@ for (const theme of ['trading-dark', 'trading-light']) {
       '#workbench .p3w-nav-item',
       3,
       { focus: true, property: 'outlineColor' },
+    )),
+  })
+  results.push({
+    theme,
+    name: 'tabs-disabled',
+    ...(await sample(
+      page,
+      '/components/tabs/',
+      '#examples .x-tabs-trigger[data-disabled]',
+      3,
     )),
   })
   await context.close()

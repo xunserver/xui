@@ -56,7 +56,7 @@ export function ToolbarRoot({
 export interface ToolbarItemProps extends ButtonProps {}
 
 export const ToolbarItem = forwardRef<HTMLElement, ToolbarItemProps>(function ToolbarItem(
-  { className, variant = 'ghost', size = 'md', ...props },
+  { className, variant = 'ghost', size = 'sm', ...props },
   ref,
 ) {
   return (

@@ -9,7 +9,7 @@
  * layers so preflight sorts before XUI component rules, while Tailwind's
  * `utilities` layer still sorts after them and overrides XUI defaults.
  */
-@layer theme, base, x.tokens, x.base, x.components;
+@layer theme, base, x.tokens, x.base, x.docs, x.components;
 
 @layer x.tokens {
   :root {

@@ -320,10 +320,12 @@ async function captureAfterSections() {
         await page.goto(base + route)
         await settle(page)
         for (const sectionId of ['navigation', 'desktop', 'data', 'display', 'workbench']) {
+          const sectionScene =
+            sectionId === 'workbench' ? 'p3-workbench-section' : `${sectionId}-section`
           const section = page.locator(`#${sectionId}`)
           if ((await section.count()) === 0) {
             missingScenes.push({
-              scene: `${sectionId}-section`,
+              scene: sectionScene,
               lang,
               theme,
               density,
@@ -336,7 +338,7 @@ async function captureAfterSections() {
             page,
             meta(
               `p3-${sectionId}__${lang}__${theme}__${density}__1440x900__section`,
-              `${sectionId}-section`,
+              sectionScene,
               route,
               theme,
               density,
@@ -347,8 +349,7 @@ async function captureAfterSections() {
             ),
             false,
             section,
-          )
-        }
+          )        }
         await context.close()
       }
     }
@@ -596,6 +597,20 @@ if (mode === 'after') {
   await captureAfterScenes()
 }
 
+const imageKey = (image) =>
+  [image.scene, image.theme, image.density, image.viewport, image.state, image.lang ?? 'zh'].join('|')
+const keyCounts = new Map()
+for (const image of images) {
+  const key = imageKey(image)
+  keyCounts.set(key, (keyCounts.get(key) ?? 0) + 1)
+}
+const duplicateKeys = [...keyCounts.entries()].filter(([, count]) => count > 1)
+if (duplicateKeys.length > 0) {
+  throw new Error(
+    `duplicate capture keys: ${duplicateKeys.map(([key, count]) => `${key} x${count}`).join(', ')}`,
+  )
+}
+
 const manifest = {
   issue: 80,
   umbrella: 53,
@@ -638,6 +653,7 @@ const manifest = {
     ],
   },
   missingScenes,
+  uniqueKeys: keyCounts.size,
   images,
 }
 writeFileSync(`${out}/manifest.json`, `${JSON.stringify(manifest, null, 2)}\n`)

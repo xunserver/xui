@@ -96,7 +96,7 @@
       "project": "company-theme",
       "key": "description-list--company--compact",
       "state": "default",
-      "sha256": "633aeb0c6d4d57d2c7087f23065bc76ddb95fd9f32d8454ae08bb811a6ff3502"
+      "sha256": "69084854649aedd6d0bd2463da15aa691832962a6b4f50e06d58cb0bdaae101d"
     },
     {
       "project": "company-theme",
@@ -150,7 +150,7 @@
       "project": "company-theme",
       "key": "panel--company--compact",
       "state": "default",
-      "sha256": "0bf6ca09a41e6da74aa8fbe4d1bf367857044c97d2ebeedcd145bce9809faabe"
+      "sha256": "6a691b5f0b2f090b9eafe42128a95294377f914335ef7b79dc33af8653a6b310"
     },
     {
       "project": "company-theme",
@@ -210,7 +210,7 @@
       "project": "company-theme",
       "key": "toolbar--company--compact",
       "state": "default",
-      "sha256": "938fd5f96b6714e932c2ba14da518fc2aae8e24adf8b00685de554195dc36009"
+      "sha256": "a68546f272c4f4a5334c6071e9c6cc3f094d9253f51e6b1aaff8f240bd9293f7"
     },
     {
       "project": "company-theme",
@@ -282,7 +282,7 @@
       "project": "next-rsc",
       "key": "card--trading-dark--compact",
       "state": "default",
-      "sha256": "c55edeff076db7405e574f4348d2650018cebb6b72405421b99735e8b1e6969f"
+      "sha256": "66a6f0bff139f0f4546a22d094b0653778248839200de8e9d92bbe57824ca02e"
     },
     {
       "project": "next-rsc",
@@ -318,7 +318,7 @@
       "project": "next-rsc",
       "key": "description-list--trading-dark--compact",
       "state": "default",
-      "sha256": "40e8b79eb904f9d676955487d54ad422c0a62a2095477254cc3eaefede09adeb"
+      "sha256": "1615540977b0c6df6d23429815781236ac37b32c4a40eed5d250a2961f8b96eb"
     },
     {
       "project": "next-rsc",
@@ -372,7 +372,7 @@
       "project": "next-rsc",
       "key": "panel--trading-dark--compact",
       "state": "default",
-      "sha256": "c6d450100c5429bac820a291933dc102bb3bee5e41658fcd37dab51f176dde57"
+      "sha256": "537bd450f2d0507efe38828acde837c0b6d484a4fa293851fe038be3c1214129"
     },
     {
       "project": "next-rsc",
@@ -408,7 +408,7 @@
       "project": "next-rsc",
       "key": "table--trading-dark--compact",
       "state": "default",
-      "sha256": "c8e3292d12dc55b593348acdd608247336b7d11595dc53c5abb19a425e2d7707"
+      "sha256": "8c7c8a98ec48cd0d6e5c980acf4046c25edc3a08fd8c86348aadd565c18e9311"
     },
     {
       "project": "next-rsc",
@@ -432,7 +432,7 @@
       "project": "next-rsc",
       "key": "toolbar--trading-dark--compact",
       "state": "default",
-      "sha256": "91e90a0235c9b8915d0e653584d500f143730e5feacacdf51f089cfc9fc70ff1"
+      "sha256": "bfe8d331624aa82c7fe7996df29d9cc9e3542f7f034820b4cd5f20b8d92be3df"
     },
     {
       "project": "next-rsc",
@@ -504,7 +504,7 @@
       "project": "no-tailwind",
       "key": "card--trading-dark--compact",
       "state": "default",
-      "sha256": "78be865cc92b094c177ff8304d1c00b9a8a1a38c12f2e120419b924bce81b930"
+      "sha256": "c33551fc7bce07406610fc14b185a915c6accb3d494a573d32dbc2c2d7fa8f04"
     },
     {
       "project": "no-tailwind",
@@ -540,7 +540,7 @@
       "project": "no-tailwind",
       "key": "description-list--trading-dark--compact",
       "state": "default",
-      "sha256": "c36603b805177bb158ebdb59f9a05b397246d6922325b8aed7b262656e99e337"
+      "sha256": "5ffe15e79642f5ecc3c37c17b0f3176b3cedead77e2fac52891f1217acbe591c"
     },
     {
       "project": "no-tailwind",
@@ -594,7 +594,7 @@
       "project": "no-tailwind",
       "key": "panel--trading-dark--compact",
       "state": "default",
-      "sha256": "c6d450100c5429bac820a291933dc102bb3bee5e41658fcd37dab51f176dde57"
+      "sha256": "537bd450f2d0507efe38828acde837c0b6d484a4fa293851fe038be3c1214129"
     },
     {
       "project": "no-tailwind",
@@ -630,7 +630,7 @@
       "project": "no-tailwind",
       "key": "table--trading-dark--compact",
       "state": "default",
-      "sha256": "c8e3292d12dc55b593348acdd608247336b7d11595dc53c5abb19a425e2d7707"
+      "sha256": "8c7c8a98ec48cd0d6e5c980acf4046c25edc3a08fd8c86348aadd565c18e9311"
     },
     {
       "project": "no-tailwind",
@@ -654,7 +654,7 @@
       "project": "no-tailwind",
       "key": "toolbar--trading-dark--compact",
       "state": "default",
-      "sha256": "91e90a0235c9b8915d0e653584d500f143730e5feacacdf51f089cfc9fc70ff1"
+      "sha256": "bfe8d331624aa82c7fe7996df29d9cc9e3542f7f034820b4cd5f20b8d92be3df"
     },
     {
       "project": "no-tailwind",
@@ -1026,13 +1026,13 @@
       "project": "visual-theme",
       "key": "card--trading-dark--compact",
       "state": "default",
-      "sha256": "286639a841c21b248c64747627a52b2fc251dbfdcbd1f15dafe8dd02d1e55882"
+      "sha256": "35f1f08bc03efd9676bcefec586f64c775ce9600db9142a1c41f8c6e6bdd4af7"
     },
     {
       "project": "visual-theme",
       "key": "card--trading-light--compact",
       "state": "default",
-      "sha256": "21d8f93ae7dd1b84ac874efb9bafddb3ef06818cc808e61ebd316bcb6266777d"
+      "sha256": "2e252c7cd13c75636bafac554bf305163932b9a5a0f351ac9a90d89a1ee0cab6"
     },
     {
       "project": "visual-theme",
@@ -1266,19 +1266,19 @@
       "project": "visual-theme",
       "key": "description-list--company--compact",
       "state": "default",
-      "sha256": "6c71df1dc5e2653c08ea8bb56b4dcfa862fd7e59fae1a872e2c2b320523b0931"
+      "sha256": "bc921a8e4407920cb5a1157fcd143aa096980547d58e5aac2ab287018c3a18a9"
     },
     {
       "project": "visual-theme",
       "key": "description-list--trading-dark--compact",
       "state": "default",
-      "sha256": "2ccd2864b2ac514a8178cece519deb417b6efeb4fa6501c6b7dd6a3120645efd"
+      "sha256": "4154ee53fcdccc785417d14db33f5a092ecd36fbcc8156021a1daaa77eaad4f3"
     },
     {
       "project": "visual-theme",
       "key": "description-list--trading-light--compact",
       "state": "default",
-      "sha256": "179f6f6277a60fbf586c473a3e931d9f73a8ac732a85b98a376b9c1f7b430f97"
+      "sha256": "637bde74ea25e5b8e79c55ab4bdbab46db8593bb6bad6b9ce025c1793807bed2"
     },
     {
       "project": "visual-theme",
@@ -1596,55 +1596,55 @@
       "project": "visual-theme",
       "key": "panel--company--comfortable",
       "state": "default",
-      "sha256": "349e9ae70429b41aadbd78201dcefdf94ba26a4d1d6a8cc5a40ad808319ee221"
+      "sha256": "d8655d02eb0ded1e3a5d33300ec67473ec7cdb946591bf07df79511eb9dedc34"
     },
     {
       "project": "visual-theme",
       "key": "panel--company--compact",
       "state": "default",
-      "sha256": "fad6a52ff43097e1b3a5999ab6fcf0762b3a36314e444a64e4de4c976b734e52"
+      "sha256": "7523d85d9521f20e613537f94f5bf7a7755db48d9244a5449713b4e6dfd5a902"
     },
     {
       "project": "visual-theme",
       "key": "panel--company--default",
       "state": "default",
-      "sha256": "7c31f56c51768494f76594a9b4815d23a8a139e8e9583c39f88e68704b989ea8"
+      "sha256": "f8265c850a4f1da81625593182bef06e65d7dc67e15152cf31c32bcca9de1d12"
     },
     {
       "project": "visual-theme",
       "key": "panel--trading-dark--comfortable",
       "state": "default",
-      "sha256": "d5d4a4920e63a650a3c185ca9224802512d4c98dcc2c129c8fb028fd6eb897dc"
+      "sha256": "af6a7e774c60bd4d479506104b66344e146a6e49561fac2a1ebf69d736f608a4"
     },
     {
       "project": "visual-theme",
       "key": "panel--trading-dark--compact",
       "state": "default",
-      "sha256": "35b923a57f95d340ecc6d6b1fae9f1c21ddffd46f42734178b3caf44d28658ca"
+      "sha256": "a90231df4c40254caed3b7cae74eac11d312dcab8db359102bfcaf139603f539"
     },
     {
       "project": "visual-theme",
       "key": "panel--trading-dark--default",
       "state": "default",
-      "sha256": "d2220c8ecfe99f12a22084e8d5144ffa3737caa96dab4688310b3114b1e944d1"
+      "sha256": "de8d13308461a9d667b3db71847b912b4c583ffc7103bd635d2a74a04e62fb2a"
     },
     {
       "project": "visual-theme",
       "key": "panel--trading-light--comfortable",
       "state": "default",
-      "sha256": "b6b26ef15806f78945a5fa11605312f08237dc1b05d6d2b26a9d8b8ae4d16812"
+      "sha256": "7bec1744c85cef4c7c6d978c627d63de701140c32beacf330b86df1a363e3ab6"
     },
     {
       "project": "visual-theme",
       "key": "panel--trading-light--compact",
       "state": "default",
-      "sha256": "f8366de95e46b3148cbb43f9afa5fb37331016ef6cebec6e532268accae5ca33"
+      "sha256": "89f8d96fcffd87761207b2259f7cfc25866b43ba8d970511ef45e7f259341340"
     },
     {
       "project": "visual-theme",
       "key": "panel--trading-light--default",
       "state": "default",
-      "sha256": "382bfef577ecd76c791a8795cddfcebb263079b9384cb0e610b222c15e300494"
+      "sha256": "04fe523f3b16458021a0d63baa3531a7861fb68b41a73cb0a63b434db016d3de"
     },
     {
       "project": "visual-theme",
@@ -1794,43 +1794,43 @@
       "project": "visual-theme",
       "key": "table--trading-dark--comfortable",
       "state": "default",
-      "sha256": "37dc13ec2a3f61985d8432ccf4da511fff5ecadad41a3e360dcf730659b76173"
+      "sha256": "bf0a8e1f24dee0679c540fe62a3bb9afae5d5790c859ac74b0eaca6f2a6671fc"
     },
     {
       "project": "visual-theme",
       "key": "table--trading-dark--compact",
       "state": "default",
-      "sha256": "867135332a6d82f216049f579f4cc79dba39cc389601e3a774d2e532ea052d06"
+      "sha256": "0e3998a812de096fd104d9162b9f0c918a78af429585c48a4484d7dcbac02df3"
     },
     {
       "project": "visual-theme",
       "key": "table--trading-dark--compact",
       "state": "hover",
-      "sha256": "e93effdb5f53a8119088004f60f5bcfc08f50d8a2d2a447b3bf6af0391589c14"
+      "sha256": "5e3393c3b49e8c2ef56a4de327aab869b7cabf23b3ac76e299039bfb8771335f"
     },
     {
       "project": "visual-theme",
       "key": "table--trading-dark--default",
       "state": "default",
-      "sha256": "633693a9a204430bcbed73a5e812259b1b42a8ee6956ed57d12b6064198ffe33"
+      "sha256": "036592c4958ad74f01219cb0ff3918d9f6d87bf7691784025b11b7bc26ac4ffd"
     },
     {
       "project": "visual-theme",
       "key": "table--trading-light--comfortable",
       "state": "default",
-      "sha256": "a84936b782c78605e802ee9edf4b4e30256eb42b2e1205bade3c56e8a5fff214"
+      "sha256": "b7b828be29aacfa9d7e3a0877dbd830a9091603341949b7aa6a14c8a0a2db485"
     },
     {
       "project": "visual-theme",
       "key": "table--trading-light--compact",
       "state": "default",
-      "sha256": "34e8b3b941a42ab646f86ea3b9110ec7b8f6a245260f8a48e61f2f7e6d3a859a"
+      "sha256": "6d17cf557c7411693d35336143f8710594aa13b415de6d94e9719a85ef59f420"
     },
     {
       "project": "visual-theme",
       "key": "table--trading-light--default",
       "state": "default",
-      "sha256": "761f6d3f7565890864c61592495e2f0f5b1268f4046a0e263d97ac70fc19da9d"
+      "sha256": "b0c8138116ebede58b7ae46c2b080a766b215d49b27f84d17b2e3c3ee18b138d"
     },
     {
       "project": "visual-theme",
@@ -1932,91 +1932,91 @@
       "project": "visual-theme",
       "key": "toolbar--company--comfortable",
       "state": "default",
-      "sha256": "768078389e91cb11183c2274097f2cf0600ff05f2e312a8d9c56a6fecf0f60f6"
+      "sha256": "3b197e37513215791a48c12fe46a5e18819a8120aea07591bff7eaf1b1fa0fb0"
     },
     {
       "project": "visual-theme",
       "key": "toolbar--company--compact",
       "state": "default",
-      "sha256": "5ef69c472dbb6d57a17c4342933a9edf19a6fc6f3ebb7adbe3c408f840cd24c3"
+      "sha256": "b0c7940dd651d9854db6a5b0040741a0c8cfb77d91f18cc4b9e3713b10f6b3ae"
     },
     {
       "project": "visual-theme",
       "key": "toolbar--company--default",
       "state": "default",
-      "sha256": "0aa2219d45b8cf4fc02450cc2aae28ad6064664d1b6d469765ece95c7e8f094a"
+      "sha256": "16fc6c8877aab44527dab54a7b62387b0306b1811dd0a3637890ab5e07906adb"
     },
     {
       "project": "visual-theme",
       "key": "toolbar--trading-dark--comfortable",
       "state": "default",
-      "sha256": "1ee1e9b6c82ead1983468e66d2a6ff4ffc4c4afd45d6f760aa01e7213ebeaf78"
+      "sha256": "11ef409f5ecacccbe1ab80f153f3392d59f7c3d8e6faaf5b06f803e75014b871"
     },
     {
       "project": "visual-theme",
       "key": "toolbar--trading-dark--compact",
       "state": "active",
-      "sha256": "09a763d8478c8c7399e2edcfd09d40d63c8cc0fb264cf27781cba69931898a3f"
+      "sha256": "30c20719c27fbfba12f6fa54fa626aed0781364edc266cd6b0be0b26ff8c79a1"
     },
     {
       "project": "visual-theme",
       "key": "toolbar--trading-dark--compact",
       "state": "default",
-      "sha256": "88b3ca9bf61717cdf1aea5d419b4d6144c74190f5b66522e7d4f5f5aefbd7a00"
+      "sha256": "2d0a6057c7096b2c15c9f1d660e66dc775899ff924ccec18f91dc4f1923c4d71"
     },
     {
       "project": "visual-theme",
       "key": "toolbar--trading-dark--compact",
       "state": "disabled",
-      "sha256": "412d0ebfd868f6f0795cfebd1a88ff4cb016117e20369ffe5e917bafb216df1d"
+      "sha256": "8dad94f2766440bdffda477f0cbecc229f16d05e2cee128beaec53aeeca6ed75"
     },
     {
       "project": "visual-theme",
       "key": "toolbar--trading-dark--compact",
       "state": "focus-visible",
-      "sha256": "c613e171db13f2bb48259a748464e6899327ad2db3afb41cd0c3aade726d3fd7"
+      "sha256": "35882d5589204c033ca437b3f94695bbbc129707ad9377c0929c8dfdee9acd3c"
     },
     {
       "project": "visual-theme",
       "key": "toolbar--trading-dark--compact",
       "state": "hover",
-      "sha256": "5305953dd96b3d874cfc338064895087f09b599e92abf8b77fc32d9b3d4bc94d"
+      "sha256": "d9df89fbfa5c27fe044528224263853b2c9b0358e09b5d9e9e985235f7a1fd75"
     },
     {
       "project": "visual-theme",
       "key": "toolbar--trading-dark--compact",
       "state": "loading",
-      "sha256": "ee916557da8246787c5afb41aa0bc17f864407556b40bcf4708b4ccccd2d95ca"
+      "sha256": "4d587fa2b7d4c8f3b621e2b44e367e2860a49c529c5399c91d69d31f20993acc"
     },
     {
       "project": "visual-theme",
       "key": "toolbar--trading-dark--compact",
       "state": "vertical",
-      "sha256": "1ff05fb5b705eed8c162154c4771b895399bd088f45213559886172948e3167a"
+      "sha256": "44b5ee45fa772724e7a3f002a3ba7c50af73a3dfd7fe179bd6463fbb16002b1b"
     },
     {
       "project": "visual-theme",
       "key": "toolbar--trading-dark--default",
       "state": "default",
-      "sha256": "0851bca47bec8604cf507357d9a3a99f98a1e0f5a9bf1d88f11643eddffd525f"
+      "sha256": "22c15ab7ecbd8e8c654ac8301c8698c4770d377bab25933f72aa5a774663880f"
     },
     {
       "project": "visual-theme",
       "key": "toolbar--trading-light--comfortable",
       "state": "default",
-      "sha256": "83c65cb666ac9f4ffe2b82e7e48a4c3ecc63d91e8685c5fd9a8cc8239a55aeca"
+      "sha256": "839e8bb50ba7cdb33bda0c80402f97b972303c89e0e6fc79f3364db6b85c22bf"
     },
     {
       "project": "visual-theme",
       "key": "toolbar--trading-light--compact",
       "state": "default",
-      "sha256": "323b896585229fbdda83e3018a744965f03e89b0a6ce963ee4474ca98e944863"
+      "sha256": "59684101859a999415d0f3d92e8bb7d0885297d3f5c1111b2093623cb7dabbed"
     },
     {
       "project": "visual-theme",
       "key": "toolbar--trading-light--default",
       "state": "default",
-      "sha256": "bd3f87bbfc48b1d3ec2529d4fa6f68aecab63e9e4a9418c36a66f652be7f6279"
+      "sha256": "fa7f6e33e9363ffb2cff0ad59f91bbb3926db6ea6b187788555c759446af71bf"
     },
     {
       "project": "visual-theme",
@@ -2118,7 +2118,7 @@
       "project": "vite-react",
       "key": "card--trading-dark--compact",
       "state": "default",
-      "sha256": "f605c63e9c5a794a1721aafd799dfb4ad502755edde9f3bd97fc667ecd9e627c"
+      "sha256": "35e2f2cff19114600c70a2ddb97e1fa6db417d9879207d78159e1fb35225c4e5"
     },
     {
       "project": "vite-react",
@@ -2154,7 +2154,7 @@
       "project": "vite-react",
       "key": "description-list--trading-dark--compact",
       "state": "default",
-      "sha256": "63ca3db68ad5adecdd3ac3ca76ce39d40e8f74368ed35a34911f324a49e54c0a"
+      "sha256": "4af19ebd41dbb2ea8bf500440aaad7597f7f24042c3ab2c9070117c62667220b"
     },
     {
       "project": "vite-react",
@@ -2268,7 +2268,7 @@
       "project": "vite-react",
       "key": "table--trading-dark--compact",
       "state": "default",
-      "sha256": "90ad710b1f26c79d7cdf92e73488885f8126e1947502477355cb524fb3b616db"
+      "sha256": "0fa181599187a0be65b36261b8a8cf5cee80d18336bd16a6c1e56e691770e158"
     },
     {
       "project": "vite-react",
@@ -2286,7 +2286,7 @@
       "project": "vite-react",
       "key": "toolbar--trading-dark--compact",
       "state": "default",
-      "sha256": "4d98e1e7312eadfffeb63d33e722a440e747f771590e29cc78518814e0f112bc"
+      "sha256": "fe83e650721cd1eef8a7fa441ef4ad727709d02fe5f4d6dee3a83787b157c9c0"
     },
     {
       "project": "vite-react",

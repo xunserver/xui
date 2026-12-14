@@ -51,19 +51,21 @@ describe('Toolbar public parts', () => {
     expect(toolbar.getAttribute('aria-orientation')).toBe('horizontal')
   })
 
-  it('composes Items from Button with ghost/md defaults', () => {
+  it('keeps the existing sm default and allows an explicit md action', () => {
     const container = render(
       createElement(
         ToolbarRoot,
         { 'aria-label': 'Actions' },
         createElement(ToolbarItem, null, 'Save'),
+        createElement(ToolbarItem, { size: 'md' }, 'Filter'),
       ),
     )
-    const item = container.querySelector('.x-toolbar-item')!
-    expect(item.tagName).toBe('BUTTON')
-    expect(item.classList.contains('x-button')).toBe(true)
-    expect(item.getAttribute('data-variant')).toBe('ghost')
-    expect(item.getAttribute('data-size')).toBe('md')
+    const items = container.querySelectorAll('.x-toolbar-item')
+    expect(items[0]?.tagName).toBe('BUTTON')
+    expect(items[0]?.classList.contains('x-button')).toBe(true)
+    expect(items[0]?.getAttribute('data-variant')).toBe('ghost')
+    expect(items[0]?.getAttribute('data-size')).toBe('sm')
+    expect(items[1]?.getAttribute('data-size')).toBe('md')
   })
 
   it('renders Link as an anchor with the documented class', () => {

@@ -4,6 +4,7 @@ import {
   Avatar,
   Badge,
   Button,
+  DropdownMenu,
   EmptyState,
   IconButton,
   Input,
@@ -47,6 +48,7 @@ const copy = {
     toolbarLabel: '记录工具栏',
     refresh: '刷新',
     filter: '筛选',
+    filterStatus: '按状态筛选',
     export: '导出',
     search: '搜索记录',
     searchPlaceholder: '搜索名称或 ID',
@@ -77,6 +79,10 @@ const copy = {
     retry: '重试',
     viewAction: '查看记录',
     loadingLabel: '正在加载记录',
+    loadingSummary: '正在加载记录，暂不显示统计',
+    loadingFooter: '正在加载记录',
+    errorSummary: '记录加载失败，暂无统计',
+    errorFooter: '记录加载失败',
     pageLabel: '记录分页',
     previousLabel: '上一页',
     nextLabel: '下一页',
@@ -96,6 +102,7 @@ const copy = {
     toolbarLabel: 'Records toolbar',
     refresh: 'Refresh',
     filter: 'Filter',
+    filterStatus: 'Filter by status',
     export: 'Export',
     search: 'Search records',
     searchPlaceholder: 'Search name or ID',
@@ -126,6 +133,10 @@ const copy = {
     retry: 'Retry',
     viewAction: 'View record',
     loadingLabel: 'Loading records',
+    loadingSummary: 'Loading records; statistics are unavailable',
+    loadingFooter: 'Loading records',
+    errorSummary: 'Records failed to load; statistics are unavailable',
+    errorFooter: 'Records failed to load',
     pageLabel: 'Records pagination',
     previousLabel: 'Previous page',
     nextLabel: 'Next page',
@@ -256,18 +267,61 @@ export function P3DataShowcase({ lang }: { lang: Lang }) {
   const [query, setQuery] = useState('')
   const [page, setPage] = useState(1)
   const [view, setView] = useState<ViewState>('ready')
+  const [sort, setSort] = useState<{
+    key: 'name' | 'quantity' | 'amount' | 'updated'
+    direction: 'asc' | 'desc'
+  } | null>(null)
+  const [statusFilter, setStatusFilter] = useState<Record<RowStatus, boolean>>({
+    running: true,
+    draft: true,
+    done: true,
+    pending: true,
+    failed: true,
+  })
 
   const filteredRows = useMemo(() => {
     const normalized = query.trim().toLowerCase()
-    if (normalized.length === 0) return rows
-    return rows.filter((row) =>
+    const byStatus = rows.filter((row) => statusFilter[row.status])
+    if (normalized.length === 0) return byStatus
+    return byStatus.filter((row) =>
       `${row.name} ${row.id}`.toLowerCase().includes(normalized),
     )
-  }, [query, rows])
+  }, [query, rows, statusFilter])
+
+  const sortedRows = useMemo(() => {
+    if (sort === null) return filteredRows
+    const next = [...filteredRows]
+    next.sort((left, right) => {
+      if (sort.key === 'name' || sort.key === 'updated') {
+        const comparison = left[sort.key].localeCompare(right[sort.key])
+        return sort.direction === 'asc' ? comparison : -comparison
+      }
+      const leftValue = left[sort.key]
+      const rightValue = right[sort.key]
+      if (leftValue === null && rightValue === null) return 0
+      if (leftValue === null) return 1
+      if (rightValue === null) return -1
+      const comparison = leftValue - rightValue
+      return sort.direction === 'asc' ? comparison : -comparison
+    })
+    return next
+  }, [filteredRows, sort])
+
+  const toggleSort = (key: 'name' | 'quantity' | 'amount' | 'updated') => {
+    setPage(1)
+    setSort((current) =>
+      current?.key === key
+        ? { key, direction: current.direction === 'asc' ? 'desc' : 'asc' }
+        : { key, direction: 'asc' },
+    )
+  }
+
+  const sortState = (key: 'name' | 'quantity' | 'amount' | 'updated') =>
+    sort?.key === key ? (sort.direction === 'asc' ? 'ascending' : 'descending') : 'none'
 
   const pageCount = Math.max(1, Math.ceil(filteredRows.length / PAGE_SIZE))
   const currentPage = Math.min(page, pageCount)
-  const pageRows = filteredRows.slice(
+  const pageRows = sortedRows.slice(
     (currentPage - 1) * PAGE_SIZE,
     currentPage * PAGE_SIZE,
   )
@@ -312,17 +366,46 @@ export function P3DataShowcase({ lang }: { lang: Lang }) {
           <div className="p3-data-heading">
             <strong>{t.records}</strong>
             <Badge tone="primary" data-testid="p3-data-count" aria-label={t.countLabel}>
-              {filteredRows.length}
+              {showsLoading || view === 'error' ? '—' : filteredRows.length}
             </Badge>
           </div>
         </Panel.Header>
         <Panel.Body>
           <div className="p3-data-toolbar-row">
             <Toolbar.Root aria-label={t.toolbarLabel} data-testid="p3-data-toolbar">
-              <Toolbar.Item onClick={() => setView('ready')}>{t.refresh}</Toolbar.Item>
-              <Toolbar.Item>{t.filter}</Toolbar.Item>
+              <Toolbar.Item size="md" onClick={() => setView('ready')}>{t.refresh}</Toolbar.Item>
+              <DropdownMenu.Root>
+                <DropdownMenu.Trigger
+                  render={
+                    <Toolbar.Item size="md" data-testid="p3-data-filter-trigger">
+                      {t.filter}
+                    </Toolbar.Item>
+                  }
+                />
+                <DropdownMenu.Content data-testid="p3-data-filter-menu">
+                  <DropdownMenu.Label>{t.filterStatus}</DropdownMenu.Label>
+                  {(['running', 'draft', 'done', 'pending', 'failed'] as const).map((value) => (
+                    <DropdownMenu.CheckboxItem
+                      key={value}
+                      checked={statusFilter[value]}
+                      typeaheadText={statusCopy[value][lang]}
+                      data-testid={`p3-data-filter-${value}`}
+                      onCheckedChange={(checked) => {
+                        setStatusFilter((current) => ({
+                          ...current,
+                          [value]: checked === true,
+                        }))
+                        setPage(1)
+                        setView('ready')
+                      }}
+                    >
+                      {statusCopy[value][lang]}
+                    </DropdownMenu.CheckboxItem>
+                  ))}
+                </DropdownMenu.Content>
+              </DropdownMenu.Root>
               <Toolbar.Separator />
-              <Toolbar.Item disabled>{t.export}</Toolbar.Item>
+              <Toolbar.Item size="md" disabled>{t.export}</Toolbar.Item>
             </Toolbar.Root>
             <div className="p3-data-search">
               <Input
@@ -361,19 +444,63 @@ export function P3DataShowcase({ lang }: { lang: Lang }) {
                 <Table.Caption className="x-visually-hidden">{t.caption}</Table.Caption>
                 <Table.Header>
                   <Table.Row>
-                    <Table.Head scope="col">{t.columns.name}</Table.Head>
+                    <Table.Head scope="col" aria-sort={sortState('name')}>
+                      <button
+                        type="button"
+                        className="p3-sort-button"
+                        data-testid="p3-sort-name"
+                        onClick={() => toggleSort('name')}
+                      >
+                        {t.columns.name}
+                        <span aria-hidden="true" className="p3-sort-marker">
+                          {sort?.key === 'name' ? (sort.direction === 'asc' ? '↑' : '↓') : ''}
+                        </span>
+                      </button>
+                    </Table.Head>
                     <Table.Head scope="col">{t.columns.id}</Table.Head>
                     <Table.Head scope="col">{t.columns.status}</Table.Head>
-                    <Table.Head scope="col" className="p3-num">
-                      {t.columns.quantity}
+                    <Table.Head scope="col" className="p3-num" aria-sort={sortState('quantity')}>
+                      <button
+                        type="button"
+                        className="p3-sort-button"
+                        data-testid="p3-sort-quantity"
+                        onClick={() => toggleSort('quantity')}
+                      >
+                        {t.columns.quantity}
+                        <span aria-hidden="true" className="p3-sort-marker">
+                          {sort?.key === 'quantity' ? (sort.direction === 'asc' ? '↑' : '↓') : ''}
+                        </span>
+                      </button>
                     </Table.Head>
                     <Table.Head scope="col" className="p3-num">
                       {t.columns.price}
                     </Table.Head>
-                    <Table.Head scope="col" className="p3-num">
-                      {t.columns.amount}
+                    <Table.Head scope="col" className="p3-num" aria-sort={sortState('amount')}>
+                      <button
+                        type="button"
+                        className="p3-sort-button"
+                        data-testid="p3-sort-amount"
+                        onClick={() => toggleSort('amount')}
+                      >
+                        {t.columns.amount}
+                        <span aria-hidden="true" className="p3-sort-marker">
+                          {sort?.key === 'amount' ? (sort.direction === 'asc' ? '↑' : '↓') : ''}
+                        </span>
+                      </button>
                     </Table.Head>
-                    <Table.Head scope="col">{t.columns.updated}</Table.Head>
+                    <Table.Head scope="col" aria-sort={sortState('updated')}>
+                      <button
+                        type="button"
+                        className="p3-sort-button"
+                        data-testid="p3-sort-updated"
+                        onClick={() => toggleSort('updated')}
+                      >
+                        {t.columns.updated}
+                        <span aria-hidden="true" className="p3-sort-marker">
+                          {sort?.key === 'updated' ? (sort.direction === 'asc' ? '↑' : '↓') : ''}
+                        </span>
+                      </button>
+                    </Table.Head>
                     <Table.Head scope="col">{t.columns.actions}</Table.Head>
                   </Table.Row>
                 </Table.Header>
@@ -450,7 +577,15 @@ export function P3DataShowcase({ lang }: { lang: Lang }) {
                 ) : null}
                 <Table.Footer>
                   <Table.Row>
-                    <Table.Cell colSpan={3}>{showsTable ? t.total : '—'}</Table.Cell>
+                    <Table.Cell colSpan={3}>
+                      {showsTable
+                        ? t.total
+                        : view === 'error'
+                          ? t.errorFooter
+                          : showsLoading
+                            ? t.loadingFooter
+                            : '—'}
+                    </Table.Cell>
                     <Table.Cell className="p3-num">
                       {showsTable ? formatQuantity(totalQuantity) : '—'}
                     </Table.Cell>
@@ -460,7 +595,11 @@ export function P3DataShowcase({ lang }: { lang: Lang }) {
                     <Table.Cell colSpan={3}>
                       {showsTable
                         ? t.pageRange(firstIndex, lastIndex, filteredRows.length)
-                        : t.emptyRange}
+                        : view === 'error'
+                          ? t.errorFooter
+                          : showsLoading
+                            ? t.loadingFooter
+                            : t.emptyRange}
                     </Table.Cell>
                   </Table.Row>
                 </Table.Footer>
@@ -505,12 +644,18 @@ export function P3DataShowcase({ lang }: { lang: Lang }) {
 
           <div className="p3-data-footer">
             <span className="p3-data-summary" data-testid="p3-data-summary">
-              {t.summary(filteredRows.length, rows.length)}
+              {showsTable
+                ? t.summary(filteredRows.length, rows.length)
+                : view === 'error'
+                  ? t.errorSummary
+                  : showsLoading
+                    ? t.loadingSummary
+                    : t.summary(0, rows.length)}
             </span>
             <Pagination
-              page={currentPage}
-              pageCount={pageCount}
-              onPageChange={setPage}
+              page={showsTable ? currentPage : 1}
+              pageCount={showsTable ? pageCount : 1}
+              onPageChange={showsTable ? setPage : undefined}
               siblingCount={1}
               label={t.pageLabel}
               previousLabel={t.previousLabel}

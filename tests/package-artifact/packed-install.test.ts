@@ -72,7 +72,7 @@ describe('packed artifact', () => {
       expect(aggregate).toContain('@import "./theme/trading-light.css";')
 
       const reactStyles = readInstalled('dist/styles.css')
-      expect(reactStyles).toContain('@layer theme, base, x.tokens, x.base, x.components;')
+      expect(reactStyles).toContain('@layer theme, base, x.tokens, x.base, x.docs, x.components;')
       for (const marker of [
         '.x-button',
         '.x-input',

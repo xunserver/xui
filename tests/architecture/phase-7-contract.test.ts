@@ -168,7 +168,7 @@ describe('Phase 7 public contract', () => {
       '--empty-state-fg: var(--x-muted-foreground)',
       '--badge-bg: var(--x-muted)', '--badge-fg: var(--x-foreground)', '--badge-border: var(--x-border)',
       '--avatar-bg: var(--x-muted)', '--avatar-fg: var(--x-muted-foreground)',
-      '--card-bg: var(--x-surface)', '--card-border: var(--x-border)',
+      '--card-bg: var(--x-surface)', '--card-border: var(--x-divider, var(--x-border))',
       '--kbd-bg: var(--x-muted)', '--kbd-border: var(--x-border)',
       '--separator-color: var(--x-divider, var(--x-border))',
       '--description-list-term-fg: var(--x-muted-foreground)',

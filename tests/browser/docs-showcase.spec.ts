@@ -424,7 +424,7 @@ test.describe('design system showcase', () => {
           const style = getComputedStyle(element)
           return { opacity: style.opacity, cursor: style.cursor }
         })
-        expect(disabledStyle).toEqual({ opacity: '0.75', cursor: 'not-allowed' })
+        expect(disabledStyle).toEqual({ opacity: '0.7', cursor: 'not-allowed' })
 
         const loadingButton = page.getByTestId('loading-button')
         await expect(loadingButton).toHaveAttribute('aria-busy', 'true')

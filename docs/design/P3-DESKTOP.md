@@ -3,7 +3,7 @@
 **Issue:** [#80](https://github.com/xunserver/xui/issues/80) · **Umbrella:** [#53](https://github.com/xunserver/xui/issues/53)
 **Design basis:** [#77](https://github.com/xunserver/xui/issues/77), [#78](https://github.com/xunserver/xui/issues/78), [#79](https://github.com/xunserver/xui/issues/79), [`DESIGN.md`](./DESIGN.md), [`TOKENS.md`](./TOKENS.md), [`COMPONENTS.md`](./COMPONENTS.md), [`MOTION.md`](./MOTION.md), and [ADR DS-007](../adr/DS-007-desktop-layout-refresh.md).
 **Baseline:** `ce807e4d67a9ace69dc80c94ce00943b10340ad7` (`xunserver/xui-2-p3-desktop`, after the P2 overlay merge).
-**Status:** T0 baseline landed; T16 LocaleProvider/VisuallyHidden compatibility verified; the T20 before-evidence matrix is captured from an isolated `ce807e4` snapshot. Component work T1–T15 and showcase integration T17–T19 continue on the D1/D2 branches.
+**Status:** Integration complete for review. T0–T22 landed; the independent review issues #125–#142 are addressed in the follow-up commits. The before evidence comes from an isolated `ce807e4` snapshot; the after evidence is recaptured from the final integration SHA.
 
 P3 does not add a palette, radius, density, or motion system. It applies the P0/P1/P2 surface and density contract to 15 published navigation, layout, and data-display components, and proves the result with the public package CSS, bilingual examples, browser assertions, and same-scene evidence. LocaleProvider and VisuallyHidden are compatibility-only.
 
@@ -92,6 +92,12 @@ These are intentional resolutions of differences between #80, the existing publi
 | P3-D8 | `docs/architecture.md` is absent from the tree. | Do not recreate it. Reference the ADRs, design docs, and architecture tests; record the gap in the evidence README. | fixer |
 | P3-D9 | P3 metrics must not break custom themes that only provide the old semantic set. | The new metrics live in `tokens.css`, which every consumer loads, and do not change existing token values. Components use them without a fallback. | fixer |
 | P3-D10 | #80 requires evidence of real interactions, not static mockups. | Showcase and examples use only published components and package CSS; no showcase-only CSS may mask a component defect. | all |
+| P3-D11 | #80 AC-05 describes `keepMounted` for Accordion. | Accordion has no `keepMounted` API at `ce807e4`; the P3 example owns field state in the application and the acceptance wording records the existing limitation. No API is added. | D1 / T2, T21 |
+| P3-D12 | #80 TL-01 targets 28px toolbar actions while `ce807e4` defaults `Toolbar.Item` to `sm`. | The public default stays `sm`; every P3 toolbar sample passes `size="md"` explicitly. This is a sample choice, not a default change. | D2 / T7 |
+| P3-D13 | #80 AV-03 asks for recovery when `src` changes after a failure. | `ce807e4` keeps the failed fallback for the lifetime of the Avatar; #135 records this as an existing limitation. The P3 work does not change the public behavior or claim recovery. | D2 / T12, T20 |
+| P3-D14 | Docs element styles are unlayered and can overrule published component CSS. | Docs typography and focus element rules now live in the `x.docs` cascade layer below `x.components`; showcase CSS is layout/data-only and does not restyle component internals. | fixer / T19 |
+| P3-D15 | The review found hidden interaction/accessibility defects beyond the visual baseline. | Panel bodies get a visible keyboard focus ring only when scrollable; DescriptionList wraps by container width; Table last-row seams and Card borders use the shared divider; disabled contrast is fixed inside P3 components without changing the shared Button default. | fixer / T19–T21 |
+| P3-D16 | #125–#142 are the independent review follow-ups. | Each issue maps to a focused browser/unit test and the final evidence recapture; unsupported “all PASS” claims are replaced by per-criterion results and explicit limitations. | fixer / T20–T22 |
 
 ## 5. Component map
 

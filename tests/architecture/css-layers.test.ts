@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { readCss, stripCssComments } from './css-tokens.ts'
 
-const layerOrder = '@layer theme, base, x.tokens, x.base, x.components;'
+const layerOrder = '@layer theme, base, x.tokens, x.base, x.docs, x.components;'
 
 describe('CSS layers', () => {
   it('declares Tailwind theme/base before the XUI layers and leaves utilities last', () => {

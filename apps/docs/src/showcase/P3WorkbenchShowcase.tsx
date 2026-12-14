@@ -7,6 +7,7 @@ import {
   Button,
   Collapsible,
   DescriptionList,
+  DropdownMenu,
   IconButton,
   Input,
   Kbd,
@@ -26,9 +27,11 @@ type StrategyStatus = 'running' | 'draft' | 'failed' | 'archived'
 
 interface StrategyRow {
   id: string
+  longId?: string
   name: string
   status: StrategyStatus
   quantity: number
+  price: number | null
   amount: number | null
   updated: string
 }
@@ -62,6 +65,12 @@ const copy = {
     tabRunning: '运行中',
     tabArchived: '已归档',
     toolbarLabel: '策略工具栏',
+    filterMenu: '筛选',
+    filterStatus: '按状态筛选',
+    showPrice: '显示价格',
+    more: '更多',
+    duplicate: '复制策略',
+    archive: '归档策略',
     view: '视图',
     copyId: '复制 ID',
     export: '导出',
@@ -71,6 +80,7 @@ const copy = {
       id: 'ID',
       status: '状态',
       quantity: '数量',
+      price: '价格',
       amount: '金额',
       updated: '更新时间',
       actions: '操作',
@@ -94,6 +104,7 @@ const copy = {
     detailId: '策略 ID',
     detailStatus: '状态',
     detailQuantity: '持仓数量',
+    detailPrice: '价格',
     detailAmount: '金额',
     detailUpdated: '更新时间',
     advanced: '高级信息',
@@ -139,6 +150,12 @@ const copy = {
     tabRunning: 'Running',
     tabArchived: 'Archived',
     toolbarLabel: 'Strategy toolbar',
+    filterMenu: 'Filters',
+    filterStatus: 'Filter by status',
+    showPrice: 'Show price',
+    more: 'More',
+    duplicate: 'Duplicate strategy',
+    archive: 'Archive strategy',
     view: 'View',
     copyId: 'Copy ID',
     export: 'Export',
@@ -148,6 +165,7 @@ const copy = {
       id: 'ID',
       status: 'Status',
       quantity: 'Qty',
+      price: 'Price',
       amount: 'Amount',
       updated: 'Updated',
       actions: 'Actions',
@@ -171,6 +189,7 @@ const copy = {
     detailId: 'Strategy ID',
     detailStatus: 'Status',
     detailQuantity: 'Position size',
+    detailPrice: 'Price',
     detailAmount: 'Amount',
     detailUpdated: 'Updated',
     advanced: 'Advanced information',
@@ -213,13 +232,23 @@ function formatQuantity(value: number): string {
   return value.toLocaleString('en-US')
 }
 
+function formatPrice(value: number | null): string {
+  if (value === null) return '—'
+  return value.toLocaleString('en-US', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  })
+}
+
 function rowsFor(lang: Lang): StrategyRow[] {
   const base: StrategyRow[] = [
     {
       id: 'STR-001',
+      longId: 'STR-001-8F3A9C1E7B2D4F6A8C0E2B4D6F8A0C2E',
       name: 'Mean Reversion',
       status: 'running',
       quantity: 120,
+      price: 12.34,
       amount: 1480.8,
       updated: '09:42',
     },
@@ -228,6 +257,7 @@ function rowsFor(lang: Lang): StrategyRow[] {
       name: lang === 'zh' ? '动量策略（亚太时段）' : 'Momentum (Asia session)',
       status: 'draft',
       quantity: 0,
+      price: null,
       amount: null,
       updated: '09:18',
     },
@@ -236,6 +266,7 @@ function rowsFor(lang: Lang): StrategyRow[] {
       name: 'Spread Monitor',
       status: 'failed',
       quantity: 30,
+      price: 105.2,
       amount: 3156,
       updated: '08:57',
     },
@@ -251,6 +282,7 @@ function rowsFor(lang: Lang): StrategyRow[] {
       name: `${names[index % names.length]} ${String(index + 1)}`,
       status,
       quantity: (index * 13) % 240,
+      price: index % 9 === 0 ? null : 8 + ((index * 317) % 24000) / 100,
       amount: index % 7 === 0 ? null : 800 + index * 37.25,
       updated: `${String(8 + (index % 3)).padStart(2, '0')}:${String((index * 7) % 60).padStart(2, '0')}`,
     })
@@ -296,14 +328,21 @@ export function P3WorkbenchShowcase({ lang }: { lang: Lang }) {
   const [selectedId, setSelectedId] = useState('STR-001')
   const [status, setStatus] = useState('')
   const [activeOnly, setActiveOnly] = useState(false)
+  const [showPrice, setShowPrice] = useState(true)
+  const [statusFilter, setStatusFilter] = useState<Record<StrategyStatus, boolean>>({
+    running: true,
+    draft: true,
+    failed: true,
+    archived: true,
+  })
 
   const filteredRows = useMemo(() => {
-    let next = rows
+    let next = rows.filter((row) => statusFilter[row.status])
     if (tab === 'running') next = next.filter((row) => row.status === 'running')
     if (tab === 'archived') next = next.filter((row) => row.status === 'archived')
     if (activeOnly) next = next.filter((row) => row.status === 'running')
     return next
-  }, [activeOnly, rows, tab])
+  }, [activeOnly, rows, statusFilter, tab])
 
   const pageCount = Math.max(1, Math.ceil(filteredRows.length / PAGE_SIZE))
   const currentPage = Math.min(page, pageCount)
@@ -358,12 +397,8 @@ export function P3WorkbenchShowcase({ lang }: { lang: Lang }) {
       </header>
 
       <div className="p3w-scroll">
-        <Resizable.Root
-          className="p3w-resizable"
-          initialLayout={{ nav: '18%', main: '58%', detail: '24%' }}
-          data-testid="p3w-resizable"
-        >
-          <Resizable.Panel id="nav" initialSize="18%" minimum="14%" maximum="28%">
+        <Resizable.Root className="p3w-resizable" data-testid="p3w-resizable">
+          <Resizable.Panel id="nav" initialSize="220px" minimum="180px" maximum="360px">
             <Panel.Root className="p3w-panel" data-testid="p3w-nav-panel">
               <Panel.Header>
                 <span>{t.sidebar}</span>
@@ -406,12 +441,12 @@ export function P3WorkbenchShowcase({ lang }: { lang: Lang }) {
                     <Accordion.Content>
                       <div className="p3w-team">
                         <span className="p3w-team-row">
-                          <Avatar size="sm" name={t.account} />
+                          <Avatar size="sm" name={t.account} aria-hidden="true" />
                           <span>{t.account}</span>
                           <Badge tone="success">3</Badge>
                         </span>
                         <span className="p3w-team-row">
-                          <Avatar size="sm" name="Morgan Lee" />
+                          <Avatar size="sm" name="Morgan Lee" aria-hidden="true" />
                           <span>Morgan Lee</span>
                           <Badge tone="neutral">2</Badge>
                         </span>
@@ -422,7 +457,7 @@ export function P3WorkbenchShowcase({ lang }: { lang: Lang }) {
 
                 <div className="p3w-filter">
                   <Collapsible.Root>
-                    <Collapsible.Trigger>
+                    <Collapsible.Trigger data-testid="p3w-advanced-filter">
                       <span>{t.filter}</span>
                       <Collapsible.Indicator />
                     </Collapsible.Trigger>
@@ -444,7 +479,7 @@ export function P3WorkbenchShowcase({ lang }: { lang: Lang }) {
                 </div>
 
                 <div className="p3w-account">
-                  <Avatar size="md" name={t.account} />
+                  <Avatar size="md" name={t.account} aria-hidden="true" />
                   <span>
                     <strong>{t.account}</strong>
                     <small>{t.accountRole}</small>
@@ -457,7 +492,7 @@ export function P3WorkbenchShowcase({ lang }: { lang: Lang }) {
 
           <Resizable.Handle aria-label={t.resizeNav} data-testid="p3w-handle-nav" />
 
-          <Resizable.Panel id="main" minimum="40%">
+          <Resizable.Panel id="main" minimum="360px">
             <Panel.Root className="p3w-panel" data-testid="p3w-main-panel">
               <Panel.Header>
                 <span>{t.workspaceTitle}</span>
@@ -475,19 +510,99 @@ export function P3WorkbenchShowcase({ lang }: { lang: Lang }) {
                   <Tabs.Content value={tab}>
                     <div className="p3w-toolbar-row">
                       <Toolbar.Root aria-label={t.toolbarLabel} data-testid="p3w-toolbar">
-                        <Toolbar.Item data-testid="p3w-toolbar-refresh" onClick={() => setStatus(t.refreshed)}>
+                        <Toolbar.Item size="md" data-testid="p3w-toolbar-refresh" onClick={() => setStatus(t.refreshed)}>
                           <RefreshIcon />
                           {t.refresh}
                         </Toolbar.Item>
-                        <Toolbar.Item>
-                          <ViewIcon />
-                          {t.view}
-                        </Toolbar.Item>
+                        <DropdownMenu.Root>
+                          <DropdownMenu.Trigger
+                            render={
+                              <Toolbar.Item size="md" data-testid="p3w-view-trigger">
+                                {t.view}
+                              </Toolbar.Item>
+                            }
+                          />
+                          <DropdownMenu.Content data-testid="p3w-view-menu">
+                            <DropdownMenu.CheckboxItem
+                              checked={showPrice}
+                              typeaheadText={t.showPrice}
+                              data-testid="p3w-view-price"
+                              onCheckedChange={(checked) => setShowPrice(checked === true)}
+                            >
+                              {t.showPrice}
+                            </DropdownMenu.CheckboxItem>
+                          </DropdownMenu.Content>
+                        </DropdownMenu.Root>
+                        <DropdownMenu.Root>
+                          <DropdownMenu.Trigger
+                            render={
+                              <Toolbar.Item size="md" data-testid="p3w-filter-trigger">
+                                {t.filterMenu}
+                              </Toolbar.Item>
+                            }
+                          />
+                          <DropdownMenu.Content data-testid="p3w-filter-menu">
+                            <DropdownMenu.Label>{t.filterStatus}</DropdownMenu.Label>
+                            {(['running', 'draft', 'failed', 'archived'] as const).map((value) => (
+                              <DropdownMenu.CheckboxItem
+                                key={value}
+                                checked={statusFilter[value]}
+                                typeaheadText={t.status[value]}
+                                data-testid={`p3w-filter-${value}`}
+                                onCheckedChange={(checked) => {
+                                  setStatusFilter((current) => ({
+                                    ...current,
+                                    [value]: checked === true,
+                                  }))
+                                  setPage(1)
+                                }}
+                              >
+                                {t.status[value]}
+                              </DropdownMenu.CheckboxItem>
+                            ))}
+                          </DropdownMenu.Content>
+                        </DropdownMenu.Root>
                         <Toolbar.Separator />
-                        <Toolbar.Item onClick={() => setStatus(t.copied.replace('{{id}}', selected.id))}>
+                        <Toolbar.Item size="md"
+                          data-testid="p3w-toolbar-copy"
+                          onClick={() => setStatus(t.copied.replace('{{id}}', selected.id))}
+                        >
                           {t.copyId}
                         </Toolbar.Item>
-                        <Toolbar.Item disabled>{t.export}</Toolbar.Item>
+                        <Toolbar.Item size="md" disabled>{t.export}</Toolbar.Item>
+                        <DropdownMenu.Root>
+                          <DropdownMenu.Trigger
+                            render={
+                              <Toolbar.Item size="md" data-testid="p3w-more-trigger">
+                                {t.more}
+                              </Toolbar.Item>
+                            }
+                          />
+                          <DropdownMenu.Content data-testid="p3w-more-menu">
+                            <DropdownMenu.Item
+                              typeaheadText={t.refresh}
+                              data-testid="p3w-more-refresh"
+                              onActivate={() => setStatus(t.refreshed)}
+                            >
+                              {t.refresh}
+                            </DropdownMenu.Item>
+                            <DropdownMenu.Item
+                              typeaheadText={t.duplicate}
+                              data-testid="p3w-more-duplicate"
+                              onActivate={() => setStatus(t.created)}
+                            >
+                              {t.duplicate}
+                            </DropdownMenu.Item>
+                            <DropdownMenu.Separator />
+                            <DropdownMenu.Item
+                              typeaheadText={t.archive}
+                              data-testid="p3w-more-archive"
+                              onActivate={() => setStatus(t.created)}
+                            >
+                              {t.archive}
+                            </DropdownMenu.Item>
+                          </DropdownMenu.Content>
+                        </DropdownMenu.Root>
                         <Toolbar.Link href="#data">{t.docs}</Toolbar.Link>
                       </Toolbar.Root>
                       <span className="p3w-status" role="status" data-testid="p3w-status">
@@ -506,6 +621,11 @@ export function P3WorkbenchShowcase({ lang }: { lang: Lang }) {
                             <Table.Head scope="col" className="p3w-num">
                               {t.columns.quantity}
                             </Table.Head>
+                            {showPrice ? (
+                              <Table.Head scope="col" className="p3w-num">
+                                {t.columns.price}
+                              </Table.Head>
+                            ) : null}
                             <Table.Head scope="col" className="p3w-num">
                               {t.columns.amount}
                             </Table.Head>
@@ -530,11 +650,16 @@ export function P3WorkbenchShowcase({ lang }: { lang: Lang }) {
                                   {row.name}
                                 </button>
                               </Table.Head>
-                              <Table.Cell className="p3w-mono">{row.id}</Table.Cell>
+                              <Table.Cell className="p3w-mono p3w-id" title={row.longId ?? row.id}>
+                                {row.longId ?? row.id}
+                              </Table.Cell>
                               <Table.Cell>
                                 <Badge tone={statusTone[row.status]}>{statusCopy(lang, row.status)}</Badge>
                               </Table.Cell>
                               <Table.Cell className="p3w-num">{formatQuantity(row.quantity)}</Table.Cell>
+                              {showPrice ? (
+                                <Table.Cell className="p3w-num">{formatPrice(row.price)}</Table.Cell>
+                              ) : null}
                               <Table.Cell className="p3w-num">{formatAmount(row.amount)}</Table.Cell>
                               <Table.Cell className="p3w-updated">{row.updated}</Table.Cell>
                               <Table.Cell>
@@ -553,7 +678,7 @@ export function P3WorkbenchShowcase({ lang }: { lang: Lang }) {
                         </Table.Body>
                         <Table.Footer>
                           <Table.Row>
-                            <Table.Cell colSpan={4}>
+                            <Table.Cell colSpan={showPrice ? 5 : 4}>
                               {filteredRows.length === 0
                                 ? t.empty
                                 : t.footerSummary(firstIndex, lastIndex, filteredRows.length)}
@@ -591,7 +716,7 @@ export function P3WorkbenchShowcase({ lang }: { lang: Lang }) {
 
           <Resizable.Handle aria-label={t.resizeDetail} data-testid="p3w-handle-detail" />
 
-          <Resizable.Panel id="detail" initialSize="24%" minimum="18%" maximum="36%">
+          <Resizable.Panel id="detail" initialSize="320px" minimum="260px" maximum="460px">
             <Panel.Root className="p3w-panel" data-testid="p3w-detail-panel">
               <Panel.Header>
                 <span>{t.detail}</span>
@@ -601,7 +726,7 @@ export function P3WorkbenchShowcase({ lang }: { lang: Lang }) {
               </Panel.Header>
               <Panel.Body>
                 <div className="p3w-identity">
-                  <Avatar size="md" name={selected.name} />
+                  <Avatar size="md" name={selected.name} aria-hidden="true" />
                   <span>
                     <strong data-testid="p3w-detail-name">{selected.name}</strong>
                     <small className="p3w-mono">{selected.id}</small>
@@ -618,6 +743,8 @@ export function P3WorkbenchShowcase({ lang }: { lang: Lang }) {
                   </DescriptionList.Description>
                   <DescriptionList.Term>{t.detailQuantity}</DescriptionList.Term>
                   <DescriptionList.Description>{formatQuantity(selected.quantity)}</DescriptionList.Description>
+                  <DescriptionList.Term>{t.detailPrice}</DescriptionList.Term>
+                  <DescriptionList.Description>{formatPrice(selected.price)}</DescriptionList.Description>
                   <DescriptionList.Term>{t.detailAmount}</DescriptionList.Term>
                   <DescriptionList.Description>{formatAmount(selected.amount)}</DescriptionList.Description>
                   <DescriptionList.Term>{t.detailUpdated}</DescriptionList.Term>

@@ -154,3 +154,29 @@
     flex-basis: 100%;
   }
 }
+
+.p3-sort-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+
+.p3-sort-button:focus-visible {
+  outline: 2px solid var(--x-focus-ring);
+  outline-offset: -2px;
+  border-radius: var(--x-radius-xs);
+}
+
+.p3-sort-marker {
+  min-width: 0.7em;
+  color: var(--x-muted-foreground);
+  font-variant-numeric: tabular-nums;
+}

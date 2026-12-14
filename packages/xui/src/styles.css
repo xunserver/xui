@@ -7,7 +7,7 @@
  * while Tailwind's `utilities` layer still sorts after them and overrides XUI
  * defaults. Component structural rules land with the components that own them.
  */
-@layer theme, base, x.tokens, x.base, x.components;
+@layer theme, base, x.tokens, x.base, x.docs, x.components;
 
 @keyframes x-control-spin {
   to {
@@ -230,7 +230,7 @@
     --button-fg: var(--x-muted-foreground);
     --button-border: color-mix(in srgb, var(--x-border) 60%, transparent);
     cursor: not-allowed;
-    opacity: 0.75;
+    opacity: 0.7;
   }
 
   .x-button[data-loading] {
@@ -348,7 +348,7 @@
     --icon-button-fg: var(--x-muted-foreground);
     --icon-button-border: color-mix(in srgb, var(--x-border) 60%, transparent);
     cursor: not-allowed;
-    opacity: 0.75;
+    opacity: 0.7;
   }
 
   .x-icon-button[data-loading] {
@@ -2443,6 +2443,7 @@
     flex: 0 0 auto;
     align-items: stretch;
     gap: var(--x-space-1);
+    box-sizing: border-box;
     max-width: 100%;
     min-height: var(--x-nav-row-height);
     padding: 0;
@@ -2496,7 +2497,7 @@
     content: '';
     position: absolute;
     inset-inline: var(--x-space-2);
-    bottom: -1px;
+    bottom: 0;
     height: 2px;
     border-radius: 1px;
     background-color: transparent;
@@ -2528,7 +2529,7 @@
 
   .x-tabs-trigger[data-disabled] {
     color: var(--x-muted-foreground);
-    opacity: 0.7;
+    opacity: 0.75;
     cursor: not-allowed;
   }
 
@@ -2627,7 +2628,7 @@
   }
 
   .x-accordion-trigger[data-disabled] {
-    opacity: 0.7;
+    opacity: 0.75;
     cursor: not-allowed;
   }
 
@@ -2702,7 +2703,7 @@
   }
 
   .x-collapsible-trigger[data-disabled] {
-    opacity: 0.7;
+    opacity: 0.75;
     cursor: not-allowed;
   }
 
@@ -2768,6 +2769,12 @@
 
   .x-toolbar-item {
     flex: 0 0 auto;
+  }
+
+  /* P3 Toolbar keeps its disabled actions legible at the 3:1 non-text floor
+     without changing the shared Button default. */
+  .x-toolbar-item[data-disabled] {
+    opacity: 0.75;
   }
 
   .x-toolbar-item:active:not([data-disabled]):not([data-loading]) {
@@ -2842,6 +2849,7 @@
     flex: 0 0 auto;
     align-items: center;
     gap: var(--x-space-2);
+    box-sizing: border-box;
     min-height: var(--x-chrome-row-height);
     padding-inline: var(--x-panel-header-padding-inline);
     border-bottom: 1px solid var(--panel-border);
@@ -2858,6 +2866,11 @@
     min-height: 0;
     padding: var(--x-space-3) var(--x-panel-header-padding-inline);
     overflow: auto;
+  }
+
+  .x-panel-body:focus-visible {
+    outline: 2px solid var(--x-focus-ring);
+    outline-offset: -2px;
   }
 
   .x-resizable-root {
@@ -2918,7 +2931,7 @@
 
   .x-resizable-handle[data-disabled] {
     cursor: not-allowed;
-    opacity: 0.55;
+    opacity: 0.75;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -2979,13 +2992,14 @@
     background-color: var(--table-row-hover-bg);
   }
 
-  .x-table-body .x-table-row:last-child .x-table-cell {
+  .x-table-body .x-table-row:last-child > .x-table-cell,
+  .x-table-body .x-table-row:last-child > .x-table-head {
     border-bottom: 0;
   }
 
   .x-table-footer .x-table-cell {
     border-bottom: 0;
-    border-top: 1px solid var(--x-border);
+    border-top: 1px solid var(--x-divider, var(--x-border));
     color: var(--x-foreground);
     font-weight: 500;
   }
@@ -3527,7 +3541,7 @@
 
   .x-card {
     --card-bg: var(--x-surface);
-    --card-border: var(--x-border);
+    --card-border: var(--x-divider, var(--x-border));
 
     display: flex;
     flex-direction: column;
@@ -3621,23 +3635,30 @@
   .x-description-list {
     --description-list-term-fg: var(--x-muted-foreground);
 
-    display: grid;
-    grid-template-columns: max-content minmax(0, 1fr);
+    display: flex;
+    flex-wrap: wrap;
     align-items: baseline;
     gap: var(--x-space-1) var(--x-space-3);
     margin: 0;
   }
 
   .x-description-list-term {
+    flex: 0 0 min(8rem, 45%);
+    max-width: min(8rem, 45%);
     margin: 0;
     color: var(--description-list-term-fg);
     font-family: var(--x-font-sans);
     font-size: var(--x-font-size-sm);
     font-weight: 500;
     line-height: var(--x-line-height-normal);
+    overflow-wrap: anywhere;
   }
 
   .x-description-list-description {
+    flex: 1 1 max(
+      12rem,
+      calc(100% - min(8rem, 45%) - var(--x-space-3))
+    );
     min-width: 0;
     margin: 0;
     color: var(--x-foreground);

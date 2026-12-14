@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-const xLayers = '@layer theme, base, x.tokens, x.base, x.components;'
+const xLayers = '@layer theme, base, x.tokens, x.base, x.docs, x.components;'
 const tailwindLayers = '@layer theme, base, components, utilities;'
 
 test.describe('CSS layer import order', () => {

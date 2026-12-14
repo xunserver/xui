@@ -201,6 +201,21 @@ test.describe('P3 data: Table', () => {
     expect(footerStyle['border-top-width']).toBe('1px')
     expect(footerStyle['border-top-color']).not.toBe('rgba(0, 0, 0, 0)')
     await expect(footerCell).toContainText('总计')
+
+    const lastRow = showcase.locator('.x-table-body .x-table-row').last()
+    for (const cell of await lastRow.locator('th, td').all()) {
+      expect(await cell.evaluate((element) => getComputedStyle(element).borderBottomWidth)).toBe('0px')
+    }
+    expect(footerStyle['border-top-color']).toBe(
+      await showcase.evaluate((element) => {
+        const probe = document.createElement('span')
+        probe.style.color = 'var(--x-divider)'
+        element.append(probe)
+        const color = getComputedStyle(probe).color
+        probe.remove()
+        return color
+      }),
+    )
   })
 
   test('TA-05 long names, long IDs, and missing values stay readable', async ({ page }) => {
@@ -287,11 +302,17 @@ test.describe('P3 data: Table', () => {
     await expect(page.getByTestId('p3-data-loading')).toBeVisible()
     await expect(showcase.locator('.x-table-body .x-table-row')).toHaveCount(8)
     await expect(page.getByTestId('p3-data-loading-label')).toBeVisible()
+    await expect(page.getByTestId('p3-data-count')).toHaveText('—')
+    await expect(page.getByTestId('p3-data-summary')).toContainText('正在加载')
+    await expect(page.getByTestId('p3-data-pagination').getByRole('button', { name: '2', exact: true })).toHaveCount(0)
     expect(await documentTop(page.getByTestId('p3-data-toolbar'))).toBeCloseTo(toolbarTop, 1)
 
     await page.getByTestId('p3-state-error').click()
     await expect(page.getByTestId('p3-data-error')).toBeVisible()
     await expect(page.getByTestId('p3-data-error')).toContainText('数据加载失败')
+    await expect(page.getByTestId('p3-data-count')).toHaveText('—')
+    await expect(page.getByTestId('p3-data-summary')).toContainText('加载失败')
+    await expect(page.getByTestId('p3-data-pagination').getByRole('button', { name: '2', exact: true })).toHaveCount(0)
     await page.getByTestId('p3-data-error').getByRole('button', { name: '重试' }).click()
     await expect(showcase.locator('.x-table-body .x-table-row')).toHaveCount(10)
 
@@ -302,13 +323,44 @@ test.describe('P3 data: Table', () => {
     expect(await headerTop(page)).toBeCloseTo(headerBefore, 1)
   })
 
+  test('TA-07 sorting and filtering compose without a Table API', async ({ page }) => {
+    await openData(page)
+    const showcase = page.getByTestId('p3-data-showcase')
+    const rows = showcase.locator('.x-table-body .x-table-row')
+    const nameHeader = showcase.locator('th[aria-sort]').first()
+
+    const initialFirst = await rows.first().innerText()
+    await showcase.getByTestId('p3-sort-name').click()
+    await expect(nameHeader).toHaveAttribute('aria-sort', 'ascending')
+    const ascendingFirst = await rows.first().innerText()
+    expect(ascendingFirst).not.toBe(initialFirst)
+
+    await showcase.getByTestId('p3-sort-name').click()
+    await expect(nameHeader).toHaveAttribute('aria-sort', 'descending')
+    expect(await rows.first().innerText()).not.toBe(ascendingFirst)
+
+    await page.getByTestId('p3-data-filter-trigger').click()
+    const filterMenu = page.getByTestId('p3-data-filter-menu')
+    await expect(filterMenu).toBeVisible()
+    await page.getByTestId('p3-data-filter-running').click()
+    await page.keyboard.press('Escape')
+    await expect(page.getByTestId('p3-data-count')).not.toHaveText('53')
+    await expect(rows.first()).not.toContainText('运行中')
+
+    const search = page.getByTestId('p3-data-search')
+    await search.fill('STR-0')
+    await expect(nameHeader).toHaveAttribute('aria-sort', 'descending')
+  })
+
   test('TA-08 the sample stays a native table and not a DataGrid', async ({ page }) => {
     await openData(page)
     const showcase = page.getByTestId('p3-data-showcase')
     await expect(showcase.locator('table.x-table')).toHaveCount(1)
     expect(await showcase.locator('[role="grid"]').count()).toBe(0)
     expect(await showcase.locator('[aria-selected]').count()).toBe(0)
-    expect(await showcase.locator('thead input, thead button').count()).toBe(0)
+    expect(await showcase.locator('thead input').count()).toBe(0)
+    expect(await showcase.locator('thead button').count()).toBe(4)
+    expect(await showcase.locator('[role="grid"]').count()).toBe(0)
     expect(await showcase.locator('.x-data-grid').count()).toBe(0)
     expect(await showcase.locator('table > tbody > tr > td, table > tbody > tr > th').count()).toBe(
       80,
@@ -335,6 +387,7 @@ test.describe('P3 data: Card', () => {
       'padding-left',
       'border-radius',
       'border-top-width',
+      'border-top-color',
       'box-shadow',
     ])
     expect(cardStyle['padding-top']).toBe('16px')
@@ -343,6 +396,16 @@ test.describe('P3 data: Card', () => {
     expect(cardStyle['padding-left']).toBe('16px')
     expect(cardStyle['border-radius']).toBe('8px')
     expect(cardStyle['border-top-width']).toBe('1px')
+    expect(cardStyle['border-top-color']).toBe(
+      await card.evaluate((element) => {
+        const probe = document.createElement('span')
+        probe.style.color = 'var(--x-divider)'
+        element.append(probe)
+        const color = getComputedStyle(probe).color
+        probe.remove()
+        return color
+      }),
+    )
     expect(cardStyle['box-shadow']).toBe('none')
 
     const titleBox = await boxOf(card.locator('.x-card-title'))
@@ -447,11 +510,9 @@ test.describe('P3 data: DescriptionList', () => {
     expect(await list.locator('a').count()).toBeGreaterThan(0)
   })
 
-  test('DS-02 wide areas use two columns and narrow areas stack', async ({ page }) => {
+  test('DS-02 wide areas use two columns and narrow containers stack', async ({ page }) => {
     await openData(page)
     const list = page.getByTestId('p3-description-list')
-    const wide = await styleOf(list, ['grid-template-columns'])
-    expect(wide['grid-template-columns'].split(' ').length).toBe(2)
     const term = list.locator('.x-description-list-term').first()
     const description = list.locator('.x-description-list-description').first()
     expect(await term.evaluate((element) => element.nextElementSibling?.tagName)).toBe('DD')
@@ -459,12 +520,29 @@ test.describe('P3 data: DescriptionList', () => {
     const descriptionBox = await boxOf(description)
     expect(descriptionBox.x).toBeGreaterThan(termBox.x + termBox.width - 1)
 
-    await page.setViewportSize({ width: 390, height: 844 })
-    const narrow = await styleOf(list, ['grid-template-columns'])
-    expect(narrow['grid-template-columns'].split(' ').length).toBe(1)
-    const narrowTerm = await boxOf(term)
-    const narrowDescription = await boxOf(description)
+    for (const width of [480, 320] as const) {
+      await page.setViewportSize({ width, height: 844 })
+      const stackedTerm = await boxOf(term)
+      const stackedDescription = await boxOf(description)
+      const sameRow = stackedDescription.y < stackedTerm.y + stackedTerm.height - 1
+      if (width === 480) {
+        expect(sameRow, `480px keeps the two-column pairing`).toBe(true)
+      } else {
+        expect(sameRow, `${width}px stacks the value under the term`).toBe(false)
+      }
+      expect(await pageOverflows(page), `${width}px page overflow`).toBe(false)
+    }
+
+    await page.setViewportSize({ width: 1280, height: 800 })
+    const sceneDetails = page.getByTestId('p3-scene-b-details')
+    await sceneDetails.scrollIntoViewIfNeeded()
+    const narrowList = sceneDetails.locator('.x-description-list')
+    const narrowTerm = await boxOf(narrowList.locator('.x-description-list-term').first())
+    const narrowDescription = await boxOf(
+      narrowList.locator('.x-description-list-description').first(),
+    )
     expect(narrowDescription.y).toBeGreaterThanOrEqual(narrowTerm.y + narrowTerm.height - 1)
+    expect(await pageOverflows(page)).toBe(false)
   })
 
   test('DS-03 long IDs, empty values, and long labels do not overlap', async ({ page }) => {

@@ -5,7 +5,7 @@
 **Package:** `@xunserver/xui` `1.0.0-rc.0` · **Branch:** `xunserver/xui-2-p3-desktop`
 **Evidence:** [`manifest.json`](./after-f635402/manifest.json), [`pair-diff.json`](./pair-diff.json), [`contrast-report.json`](./contrast-report.json), [`before-ce807e4/`](./before-ce807e4/)
 
-All 88 criteria from #80 are listed. `PASS` means the behavior is covered by the named browser/unit test and, where applicable, the after capture scene. No criterion is marked N/A.
+All 88 criteria from #80 are listed with an explicit status. `PASS` means the behavior is covered by the named browser/unit test and, where applicable, the after capture scene. `PASS (LIMITATION)` records behavior that existed at `ce807e4` and is documented rather than changed. No blanket “all PASS” claim is made; the independent review issues #125–#142 are mapped at the end.
 
 ## Environment
 
@@ -29,7 +29,7 @@ All 88 criteria from #80 are listed. `PASS` means the behavior is covered by the
 | AC-02 closed/open/hover/focus/disabled, aria-expanded | PASS | AC-02 test; `accordion--trading-dark--compact--open.png` |
 | AC-03 single/allowCollapse/multiple | PASS | AC-03 test; `accordion-multiple` example |
 | AC-04 keyboard moves headers and enters content | PASS | AC-04 test |
-| AC-05 Field/Switch/Textarea and keepMounted | PASS | AC-05 test; `accordion-settings` example |
+| AC-05 Field/Switch/Textarea and mount policy | PASS (LIMITATION) | AC-05 test; `accordion-settings` example. Accordion has no `keepMounted` API at `ce807e4`; the example owns field state and the reopened value is verified. |
 | AC-06 320px long content, 10 groups, reduced motion | PASS | AC-06 test; `accordion-dense` example |
 | CO-01 closed by default, full-row trigger, no group card | PASS | `docs-p3-navigation` CO-01; `collapsible-basic` pair |
 | CO-02 aria/hover/focus/indicator | PASS | CO-02 test |
@@ -54,12 +54,12 @@ All 88 criteria from #80 are listed. `PASS` means the behavior is covered by the
 | --- | --- | --- |
 | PL-01 shared surface and left axis | PASS | `docs-p3-navigation` PL-01; `panel-basic` pair |
 | PL-02 header variants and actions | PASS | PL-02 test; `panel-no-header` / `panel-header-actions` examples |
-| PL-03 body-only scroll, header visible | PASS | PL-03 test; `panel-scrolling` example |
+| PL-03 body-only scroll, header visible | PASS | PL-03 test checks `tabIndex`, keyboard End, header stability, and the 2px `--x-focus-ring` outline; `panel-scrolling` example |
 | PL-04 adjacent Panels share one seam | PASS | PL-04 test; scene A capture |
 | PL-05 240px, 480px, full width, 200%, overlays | PASS | PL-05 test; `panel` narrow crops |
 | PL-06 composes P1/P2 without size jumps | PASS | PL-06 test; scene B capture |
-| TL-01 chrome row, 28px actions, group separators | PASS | `docs-p3-layout` TL-01/02; `toolbar-basic` pair |
-| TL-02 item/link/separator states | PASS | TL-01/02 test |
+| TL-01 chrome row, 28px actions, group separators | PASS | `docs-p3-layout` TL-01/02; samples pass `size="md"`; `toolbar-basic` pair |
+| TL-02 item/link/separator states | PASS | TL-01/02 test verifies hover, real press/release, focus, and disabled; `Toolbar.Item` keeps its `sm` default (TL-01b). |
 | TL-03 one roving tab stop, arrow/Home/End | PASS | TL-03 test |
 | TL-04 vertical orientation | PASS | TL-04 test; `toolbar-vertical` example |
 | TL-05 separate from ButtonGroup and inputs | PASS | TL-05 test |
@@ -81,25 +81,25 @@ All 88 criteria from #80 are listed. `PASS` means the behavior is covered by the
 | TA-01 8 columns, 12px header, 13px body, hairline rows | PASS | `docs-p3-data` TA-01; `table-basic` pair |
 | TA-02 alignment, tabular numerals, Badge baseline | PASS | TA-02 test |
 | TA-03 hover/focus/signs/missing values | PASS | TA-03 test |
-| TA-04 native semantics, caption, footer | PASS | TA-04 test |
+| TA-04 native semantics, caption, footer | PASS | TA-04 test; last-row th/td and footer seam are asserted against the divider token (#141). |
 | TA-05 long values and missing data | PASS | TA-05 test; `table-wide` example |
 | TA-06 narrow local scroll, actions reachable | PASS | TA-06 test; narrow crops |
-| TA-07 53 records, pagination, four states | PASS | TA-07 test; `p3-scene-c-{ready,loading,empty,error}__*.png` |
+| TA-07 53 records, pagination, four states | PASS | TA-07 tests; app-level sorting and filtering reset pagination; loading/error hide statistics and page buttons (#132, #136). |
 | TA-08 native table, not DataGrid | PASS | TA-08 test |
-| CA-01 statistics card hierarchy | PASS | `docs-p3-data` CA-01; `card-basic` pair |
+| CA-01 statistics card hierarchy | PASS | `docs-p3-data` CA-01; the outer frame uses `--x-divider` (#142); `card-basic` pair |
 | CA-02 optional parts without ghost spacing | PASS | CA-02 test; `card-stats` example |
 | CA-03 sibling cards align | PASS | CA-03 test |
 | CA-04 static, not nested | PASS | CA-04 test; scene A/B captures |
 | CA-05 narrow card content | PASS | CA-05 test |
 | DS-01 8 pairs, term/value hierarchy | PASS | `docs-p3-data` DS-01; `description-list-basic` pair |
-| DS-02 wide two columns, narrow stack | PASS | DS-02 test; `description-list-detail` example |
+| DS-02 wide two columns, narrow stack | PASS | DS-02 test covers 480px pairing and 320px plus a 240px desktop panel stack; `description-list-detail` example |
 | DS-03 long labels, IDs, empty values | PASS | DS-03 test |
 | DS-04 240/320/480 without page overflow | PASS | DS-04 test |
 | DS-05 no meaningless tab stops | PASS | DS-05 test |
 | AV-01 3 sizes × 2 shapes × three sources | PASS | `docs-p3-display` AV-01; `avatar-basic` pair; matrix example |
 | AV-02 fallback initials and contrast | PASS | AV-02 test |
-| AV-03 error source stability | PASS | AV-03 test |
-| AV-04 composition and non-interactive | PASS | AV-04 test |
+| AV-03 error source stability | PASS (LIMITATION) | AV-03 test verifies fallback and size stability. Changing `src` after a failure stays on the fallback, matching `ce807e4`; recorded in #135, not changed. |
+| AV-04 composition and non-interactive | PASS | AV-04 test; decorative avatars in scenes A/B and the fallback gallery are `aria-hidden`, so screen readers announce the adjacent name once (#133). |
 | AV-05 fixed sizes across densities | PASS | AV-05 test; density matrix captures |
 | BD-01 five tones, one small low-saturation size | PASS | `docs-p3-display` BD-01; `badge-basic` pair; `contrast-report.json` |
 | BD-02 counts and long text height | PASS | BD-02 test; `badge-long` example |
@@ -129,3 +129,35 @@ All 88 criteria from #80 are listed. `PASS` means the behavior is covered by the
 - **Panel body divergence:** `.x-panel-body` owns `overflow: auto; min-height: 0` in CSS, with no inline style (P3-D3).
 - **Table alignment divergence:** numeric alignment is application-level; Table gains no alignment API (P3-D4).
 - **Axe:** the assembled P3 sections pass axe with only `landmark-unique` disabled, because the gallery intentionally repeats Breadcrumb/Pagination/Accordion examples with their default labels.
+
+## Independent review follow-ups (#125–#142)
+
+| Issue | Result | Evidence |
+| --- | --- | --- |
+| #125 Scene A desktop layout and data | Fixed: full area beside the docs sidebar, 220/auto/320 panes, 40px top row, price and long-ID columns, no table scroll at 1440. | `docs-p3-workbench.spec.ts` scene A layout assertions; final after scene A |
+| #126 Scene A/B menus and operations | Fixed: A has filter/view/more menus with keyboard focus return; B has a real More menu; C filter filters rows. | `docs-p3-workbench.spec.ts` menu test; `docs-p3-data.spec.ts` TA-07 sorting/filter |
+| #127 Panel scroll keyboard access | Fixed: scrollable bodies get `tabIndex=0` only when overflowing; 2px `--x-focus-ring`; keyboard End reaches the end. | `docs-p3-navigation.spec.ts` PL-03 |
+| #128 Toolbar size compatibility/pressed | Fixed: `sm` default restored; P3 samples use explicit `md`; real press/release is distinct from hover. | `tests/components/toolbar.test.tsx`; `docs-p3-layout.spec.ts` TL-01/01b |
+| #129 Accordion mount behavior | Recorded limitation: no `keepMounted` API at baseline; app-level state verified. | AC-05 test; P3-D11 |
+| #130 Docs CSS cascade, list isolation, Tabs marker | Fixed: docs element rules in the `x.docs` layer; showcase CSS no longer restyles component internals; Tabs marker is fully visible at 2px. | `docs-p3-workbench.spec.ts` style isolation; TB-01 marker geometry |
+| #131 DescriptionList narrow stacking | Fixed: container-width flex wrapping stacks 240/320px and keeps 480px pairing. | DS-02 test; DS-04 |
+| #132 Scene C sorting | Fixed: app-level name/quantity/amount/updated sorting composes with filter, search, and pagination. | `docs-p3-data.spec.ts` TA-07 sorting test |
+| #133 Decorative avatar announcements | Fixed: adjacent-name avatars are `aria-hidden`; meaningful images keep their alt. | Workbench scene A/B and display fallback gallery; AV-04 |
+| #134 Evidence index consistency | Fixed: unique capture keys, 252 total = 166 comparable + 86 after-only, per-item recapture, no blanket PASS. | `capture.mjs` duplicate-key guard; manifest `uniqueKeys`; `pair-diff.json` |
+| #135 Avatar src recovery | Baseline limitation documented: failed source stays on fallback when `src` changes; no public behavior change. | `tests/components/display.test.tsx` #135 test |
+| #136 Scene C loading/error | Fixed: count/summary/footer/pagination reflect loading, empty, and error instead of “no records” with 53. | TA-07 four-state assertions |
+| #137 Scene D tool documentation | Fixed: bilingual LocaleProvider/VisuallyHidden compatibility notes and section entries. | `docs-p3-workbench.spec.ts` scene D test |
+| #138 Bilingual gallery copy and units | Fixed: zh gallery copy localized; mixed-unit panes show the set value and the measured adaptive width. | Scene D test; RS-05 unit-label test |
+| #139 Tabs disabled contrast/shared button regression | Fixed: Tabs/Accordion/Collapsible/Resizable disabled opacity is 0.75; shared Button/IconButton stay at 0.7; Toolbar/Pagination scope their own 0.75. | Disabled contrast probes; TL/PN/RS/TB tests |
+| #140 Changeset/design status | Fixed: changeset and P3-DESKTOP describe the final visual/default/compatibility state. | `.changeset/xui-2-p3-desktop.md`; P3-DESKTOP |
+| #141 Table last-row/footer seam | Fixed: last-row th and td share the same border rule; footer top uses the divider token. | TA-04 seam assertions |
+| #142 Card decorative border | Fixed: Card outer frame uses `--x-divider` with a `--x-border` fallback. | CA-01 border-token assertion |
+
+## Limitations and uncovered areas
+
+- **Avatar src recovery (#135):** existing behavior, not changed; a failed source is not retried when `src` changes.
+- **Accordion keepMounted (#129):** no such public API at `ce807e4`; applications own field state.
+- **Axe:** `landmark-unique` remains disabled only for the gallery because repeated component examples intentionally share default landmark labels.
+- **Browser coverage:** Chromium only; no real screen-reader or touch-gesture pass.
+- **Reference dimensions:** Scene A uses the full area beside the docs sidebar (1196px at 1440) with approximately 220/auto/320 panes; Scene B is taller than the 600px reference because it now includes the multiple Accordion example. These are recorded as reference deviations, not API changes.
+- **Visual evidence:** the final after capture is retaken from the final integration SHA; before images remain the isolated `ce807e4` snapshot.

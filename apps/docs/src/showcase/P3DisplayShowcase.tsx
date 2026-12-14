@@ -157,19 +157,19 @@ function AvatarMatrix({ t }: { t: Copy }) {
         <span className="p3-display-label">{t.fallbackTitle}</span>
         <div className="p3-avatar-row">
           <span className="p3-avatar-sample">
-            <Avatar name="Alex Chen" />
+            <Avatar name="Alex Chen" aria-hidden="true" />
             <small>Alex Chen</small>
           </span>
           <span className="p3-avatar-sample">
-            <Avatar name={t.fallbackName} />
+            <Avatar name={t.fallbackName} aria-hidden="true" />
             <small>{t.fallbackName}</small>
           </span>
           <span className="p3-avatar-sample">
-            <Avatar name="A" />
+            <Avatar name="A" aria-hidden="true" />
             <small>A</small>
           </span>
           <span className="p3-avatar-sample">
-            <Avatar />
+            <Avatar aria-hidden="true" />
             <small>{t.fallbackLede}</small>
           </span>
         </div>

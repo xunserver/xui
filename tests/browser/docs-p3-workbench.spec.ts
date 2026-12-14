@@ -53,6 +53,7 @@ test.describe('P3 workbench: scene A', () => {
   test('renders three live columns, 53 records, and updates details from the table', async ({
     page,
   }) => {
+    await page.setViewportSize({ width: 1440, height: 900 })
     await openDocs(page)
     const scene = page.getByTestId('p3-workbench')
     await scene.scrollIntoViewIfNeeded()
@@ -63,12 +64,96 @@ test.describe('P3 workbench: scene A', () => {
     await expect(scene.getByTestId('p3w-result-count')).toHaveText('53')
     await expect(scene.locator('[data-testid^="p3w-row-"]')).toHaveCount(10)
 
+    const sceneBox = await scene.boundingBox()
+    const navBox = await scene.getByTestId('p3w-nav-panel').boundingBox()
+    const mainBox = await scene.getByTestId('p3w-main-panel').boundingBox()
+    const detailBox = await scene.getByTestId('p3w-detail-panel').boundingBox()
+    const topBox = await scene.locator('.p3w-top').boundingBox()
+    if (sceneBox === null || navBox === null || mainBox === null || detailBox === null || topBox === null) {
+      throw new Error('scene A layout boxes are missing')
+    }
+    expect(sceneBox.width).toBeGreaterThan(1150)
+    expect(navBox.width).toBeGreaterThanOrEqual(216)
+    expect(navBox.width).toBeLessThanOrEqual(224)
+    expect(mainBox.width).toBeGreaterThan(600)
+    expect(detailBox.width).toBeGreaterThanOrEqual(316)
+    expect(detailBox.width).toBeLessThanOrEqual(324)
+    expect(topBox.height).toBe(40)
+
+    const tableScroll = await scene.getByTestId('p3w-table-scroll').evaluate((element) => ({
+      scrollWidth: element.scrollWidth,
+      clientWidth: element.clientWidth,
+    }))
+    expect(tableScroll.scrollWidth).toBeLessThanOrEqual(tableScroll.clientWidth + 1)
+    await expect(scene.getByTestId('p3w-row-STR-001')).toContainText('STR-001-8F3A9C1E7B2D4F6A8C0E2B4D6F8A0C2E')
+    await expect(scene.locator('th').filter({ hasText: '价格' })).toBeVisible()
+
     await scene.getByTestId('p3w-view-STR-003').click()
     await expect(scene.getByTestId('p3w-detail-name')).toHaveText('Spread Monitor')
     await expect(scene.getByTestId('p3w-detail-status')).toHaveText('失败')
 
     await scene.getByTestId('p3w-copy').click()
     await expect(scene.getByTestId('p3w-status')).toContainText('STR-003')
+  })
+
+  test('scene D exposes the four section entries and localized tool notes', async ({ page }) => {
+    await openDocs(page)
+    const nav = page.getByTestId('p3-section-nav')
+    await expect(nav).toBeVisible()
+    for (const href of ['#navigation', '#desktop', '#data', '#display', '#workbench']) {
+      await expect(nav.locator(`a[href="${href}"]`)).toHaveCount(1)
+    }
+    const tools = page.getByTestId('p3-tools-compat')
+    await expect(tools).toBeVisible()
+    await expect(tools).toContainText('LocaleProvider')
+    await expect(tools).toContainText('VisuallyHidden')
+    const navigationText = await page.locator('#navigation').innerText()
+    expect(navigationText).not.toContain('All strategies.')
+    expect(navigationText).not.toContain('Summary')
+
+    const multiple = page.getByTestId('p3-scene-b-multiple')
+    await multiple.scrollIntoViewIfNeeded()
+    await expect(multiple.locator('.x-accordion-trigger[aria-expanded="true"]')).toHaveCount(2)
+    await multiple.getByRole('button', { name: '执行' }).click()
+    await expect(multiple.locator('.x-accordion-trigger[aria-expanded="true"]')).toHaveCount(1)
+    await expect(multiple.getByRole('button', { name: '权限' })).toHaveAttribute(
+      'aria-expanded',
+      'true',
+    )
+  })
+
+  test('scene A and B menus operate with keyboard focus return', async ({ page }) => {
+    await openDocs(page)
+    const scene = page.getByTestId('p3-workbench')
+    await scene.scrollIntoViewIfNeeded()
+
+    await scene.getByTestId('p3w-filter-trigger').click()
+    await expect(page.getByTestId('p3w-filter-menu')).toBeVisible()
+    await page.getByTestId('p3w-filter-running').click()
+    await page.keyboard.press('Escape')
+    await expect(page.getByTestId('p3w-filter-menu')).toHaveCount(0)
+    await expect(scene.getByTestId('p3w-result-count')).not.toHaveText('53')
+    await expect(scene.getByTestId('p3w-filter-trigger')).toBeFocused()
+
+    await scene.getByTestId('p3w-view-trigger').click()
+    await expect(page.getByTestId('p3w-view-menu')).toBeVisible()
+    await page.getByTestId('p3w-view-price').click()
+    await page.keyboard.press('Escape')
+    await expect(scene.locator('th').filter({ hasText: '价格' })).toHaveCount(0)
+
+    await scene.getByTestId('p3w-more-trigger').click()
+    await expect(page.getByTestId('p3w-more-menu')).toBeVisible()
+    await page.getByTestId('p3w-more-refresh').click()
+    await expect(page.getByTestId('p3w-more-menu')).toHaveCount(0)
+    await expect(scene.getByTestId('p3w-status')).toHaveText('列表已刷新')
+
+    const sceneB = page.getByTestId('p3-scene-b')
+    await sceneB.scrollIntoViewIfNeeded()
+    await sceneB.getByTestId('p3-scene-b-more').click()
+    await expect(page.getByTestId('p3-scene-b-more-menu')).toBeVisible()
+    await page.getByTestId('p3-scene-b-menu-duplicate').click()
+    await expect(page.getByTestId('p3-scene-b-more-menu')).toHaveCount(0)
+    await expect(sceneB.getByTestId('p3-scene-b-more')).toBeFocused()
   })
 
   test('tabs filter the records and pagination keeps the first and last page reachable', async ({
@@ -157,7 +242,7 @@ test.describe('P3 workbench: scene A', () => {
     await openDocs(page)
     const scene = page.getByTestId('p3-workbench')
     await scene.scrollIntoViewIfNeeded()
-    const trigger = scene.getByRole('button', { name: '筛选' })
+    const trigger = scene.getByTestId('p3w-advanced-filter')
     await trigger.click()
     await expect(trigger).toHaveAttribute('aria-expanded', 'true')
     const duration = await trigger
@@ -197,6 +282,51 @@ test.describe('P3 docs link ink', () => {  test('breadcrumb and toolbar links ke
         expect(docsInk).toBe(await tokenColor(page, '--x-info'))
       })
     }
+  })
+})
+
+test.describe('P3 docs style isolation', () => {
+  test('published component typography wins over docs element rules', async ({ page }) => {
+    await openDocs(page)
+    const card = page.getByTestId('p3-card-stats')
+    const cardStyle = await card.locator('.x-card-title').evaluate((element) => {
+      const style = getComputedStyle(element)
+      return [style.fontSize, style.marginTop, style.marginBottom]
+    })
+    expect(cardStyle).toEqual(['15px', '0px', '0px'])
+    expect(
+      await card.locator('.x-card-description').evaluate((element) => {
+        const style = getComputedStyle(element)
+        return [style.marginTop, style.marginBottom]
+      }),
+    ).toEqual(['0px', '0px'])
+
+    const scene = page.getByTestId('p3-workbench')
+    await scene.scrollIntoViewIfNeeded()
+    expect(
+      await scene.locator('.x-breadcrumb-list').evaluate((element) => getComputedStyle(element).marginBottom),
+    ).toBe('0px')
+    expect(
+      await scene.locator('.x-pagination-list').evaluate((element) => getComputedStyle(element).marginBottom),
+    ).toBe('0px')
+    const accordion = page.getByTestId('p3-nav-states').locator('.x-accordion').first()
+    await page.getByTestId('p3-nav-states').scrollIntoViewIfNeeded()
+    const accordionHeader = accordion.locator('.x-accordion-header').first()
+    expect(
+      await accordionHeader.evaluate((element) => {
+        const style = getComputedStyle(element)
+        return [style.marginTop, style.marginBottom]
+      }),
+    ).toEqual(['0px', '0px'])
+
+    await page.getByTestId('p3-state-empty').click()
+    const emptyTitle = page.getByTestId('p3-data-empty').locator('.x-empty-state-title')
+    expect(
+      await emptyTitle.evaluate((element) => {
+        const style = getComputedStyle(element)
+        return [style.fontSize, style.marginTop, style.marginBottom]
+      }),
+    ).toEqual(['15px', '0px', '0px'])
   })
 })
 

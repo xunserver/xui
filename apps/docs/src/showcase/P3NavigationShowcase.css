@@ -79,7 +79,7 @@
   border-top: 1px solid var(--x-divider, var(--x-border));
 }
 
-.p3-nav-block h3 {
+.p3-nav-block > h3 {
   margin: 0 0 var(--x-space-2);
   color: var(--x-muted-foreground);
   font-size: var(--x-font-size-xs);

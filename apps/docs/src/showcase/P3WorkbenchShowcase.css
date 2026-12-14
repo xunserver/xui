@@ -8,13 +8,22 @@
   border-top: 1px solid var(--x-divider, var(--x-border));
 }
 
+@media (min-width: 1100px) {
+  /* Scene A is the desktop workbench for #125: use the full area beside the
+     docs sidebar instead of the 960px prose column. */
+  .p3w-showcase {
+    width: calc(100vw - var(--docs-sidebar));
+    margin-inline: calc((100% - (100vw - var(--docs-sidebar))) / 2);
+  }
+}
+
 .p3w-top {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  min-height: 36px;
+  min-height: var(--x-chrome-row-height);
 }
 
 .p3w-top-actions {
@@ -59,16 +68,16 @@
 .p3w-panel > .x-panel-header {
   gap: 8px;
   justify-content: space-between;
-  font-size: 13px;
-  font-weight: 600;
+}
+
+.p3w-panel > .x-panel-header > :last-child {
+  margin-inline-start: auto;
 }
 
 .p3w-panel > .x-panel-body {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  padding: 12px;
-  overflow: auto;
 }
 
 .p3w-header-count {
@@ -213,11 +222,13 @@
 }
 
 .p3w-table {
-  min-width: 680px;
+  min-width: 620px;
 }
 
-.p3w-table .x-table-head,
-.p3w-table .x-table-cell {
+.p3w-id {
+  max-width: 96px;
+  overflow: hidden;
+  text-overflow: ellipsis;
   white-space: nowrap;
 }
 
@@ -304,18 +315,7 @@
 }
 
 .p3w-detail-list {
-  gap: 6px 12px;
-  font-size: 12px;
-}
-
-.p3w-detail-list .x-description-list-term {
-  font-size: 11px;
-}
-
-.p3w-detail-list .x-description-list-description {
   min-width: 0;
-  overflow-wrap: anywhere;
-  font-size: 12px;
 }
 
 .p3w-advanced {

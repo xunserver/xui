@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import {
   Avatar,
   Badge,
@@ -52,6 +52,8 @@ const copy = {
     commitReadout: (count: number) => `提交 ${count} 次`,
     unitsTitle: '明确单位',
     unitsLede: '240px 与 18rem 的混合单位；无单位数字不会被猜测。',
+    unitPixels: (actual: number) => `设定 240px · 自适应 ${actual}px`,
+    unitRems: (actual: number) => `设定 18rem · 自适应 ${actual}px`,
     cardsTitle: '卡片',
     cardsLede: '独立内容表面；没有 section 默认边框，也没有厚阴影。',
     executionStats: '执行统计',
@@ -117,6 +119,8 @@ const copy = {
     commitReadout: (count: number) => `${count} commits`,
     unitsTitle: 'Explicit units',
     unitsLede: 'A 240px and 18rem mix; unitless numbers are never guessed.',
+    unitPixels: (actual: number) => `Set 240px · adapts to ${actual}px`,
+    unitRems: (actual: number) => `Set 18rem · adapts to ${actual}px`,
     cardsTitle: 'Cards',
     cardsLede: 'Single content surfaces with no default section borders and no heavy shadow.',
     executionStats: 'Execution stats',
@@ -239,20 +243,20 @@ function ToolbarSection({ t }: { t: Copy }) {
 
       <div className="p3-toolbar-row">
         <Toolbar.Root aria-label={t.toolbarLabel} data-testid="p3-toolbar">
-          <Toolbar.Item aria-label={t.refresh}>
+          <Toolbar.Item size="md" aria-label={t.refresh}>
             <RefreshIcon />
           </Toolbar.Item>
-          <Toolbar.Item aria-label={t.filter}>
+          <Toolbar.Item size="md" aria-label={t.filter}>
             <FilterIcon />
           </Toolbar.Item>
-          <Toolbar.Item aria-label={t.view}>
+          <Toolbar.Item size="md" aria-label={t.view}>
             <ViewIcon />
           </Toolbar.Item>
           <Toolbar.Separator />
-          <Toolbar.Item aria-label={t.copy}>
+          <Toolbar.Item size="md" aria-label={t.copy}>
             <CopyIcon />
           </Toolbar.Item>
-          <Toolbar.Item aria-label={t.export} disabled>
+          <Toolbar.Item size="md" aria-label={t.export} disabled>
             <ExportIcon />
           </Toolbar.Item>
           <Toolbar.Link href="#desktop" data-testid="p3-toolbar-link">
@@ -260,7 +264,7 @@ function ToolbarSection({ t }: { t: Copy }) {
             {t.docs}
           </Toolbar.Link>
           <span className="p3-toolbar-spacer" />
-          <Toolbar.Item variant="primary" data-testid="p3-toolbar-primary">
+          <Toolbar.Item size="md" variant="primary" data-testid="p3-toolbar-primary">
             {t.newStrategy}
           </Toolbar.Item>
         </Toolbar.Root>
@@ -269,12 +273,12 @@ function ToolbarSection({ t }: { t: Copy }) {
       <div className="p3-toolbar-states" data-testid="p3-toolbar-states-block">
         <span className="p3-inline-label">{t.statesTitle}</span>
         <Toolbar.Root aria-label={t.statesTitle} data-testid="p3-toolbar-states">
-          <Toolbar.Item data-testid="p3-toolbar-normal">{t.normal}</Toolbar.Item>
-          <Toolbar.Item data-testid="p3-toolbar-pressed">{t.pressed}</Toolbar.Item>
-          <Toolbar.Item disabled data-testid="p3-toolbar-disabled">
+          <Toolbar.Item size="md" data-testid="p3-toolbar-normal">{t.normal}</Toolbar.Item>
+          <Toolbar.Item size="md" data-testid="p3-toolbar-pressed">{t.pressed}</Toolbar.Item>
+          <Toolbar.Item size="md" disabled data-testid="p3-toolbar-disabled">
             {t.disabled}
           </Toolbar.Item>
-          <Toolbar.Item loading data-testid="p3-toolbar-loading">
+          <Toolbar.Item size="md" loading data-testid="p3-toolbar-loading">
             {t.saving}
           </Toolbar.Item>
         </Toolbar.Root>
@@ -287,20 +291,20 @@ function ToolbarSection({ t }: { t: Copy }) {
           orientation="vertical"
           data-testid="p3-toolbar-vertical"
         >
-          <Toolbar.Item aria-label={t.refresh}>
+          <Toolbar.Item size="md" aria-label={t.refresh}>
             <RefreshIcon />
           </Toolbar.Item>
-          <Toolbar.Item aria-label={t.filter}>
+          <Toolbar.Item size="md" aria-label={t.filter}>
             <FilterIcon />
           </Toolbar.Item>
           <Toolbar.Separator />
-          <Toolbar.Item aria-label={t.view}>
+          <Toolbar.Item size="md" aria-label={t.view}>
             <ViewIcon />
           </Toolbar.Item>
-          <Toolbar.Item aria-label={t.copy}>
+          <Toolbar.Item size="md" aria-label={t.copy}>
             <CopyIcon />
           </Toolbar.Item>
-          <Toolbar.Item aria-label={t.export} disabled>
+          <Toolbar.Item size="md" aria-label={t.export} disabled>
             <ExportIcon />
           </Toolbar.Item>
         </Toolbar.Root>
@@ -316,6 +320,23 @@ function ResizableSection({ t }: { t: Copy }) {
     detail: '70%',
   })
   const [commits, setCommits] = useState(0)
+  const pixelPane = useRef<HTMLDivElement | null>(null)
+  const remPane = useRef<HTMLDivElement | null>(null)
+  const [unitWidths, setUnitWidths] = useState({ pixels: 0, rems: 0 })
+
+  useEffect(() => {
+    const measure = () =>
+      setUnitWidths({
+        pixels: Math.round(pixelPane.current?.getBoundingClientRect().width ?? 0),
+        rems: Math.round(remPane.current?.getBoundingClientRect().width ?? 0),
+      })
+    measure()
+    if (typeof ResizeObserver === 'undefined') return
+    const observer = new ResizeObserver(measure)
+    if (pixelPane.current !== null) observer.observe(pixelPane.current)
+    if (remPane.current !== null) observer.observe(remPane.current)
+    return () => observer.disconnect()
+  }, [])
 
   return (
     <div className="p3-panel-block" data-testid="p3-resizable-block">
@@ -449,14 +470,18 @@ function ResizableSection({ t }: { t: Copy }) {
           <div className="p3-resizable-frame p3-resizable-short">
             <Resizable.Root style={{ height: '100%' }}>
               <Resizable.Panel id="pixels" initialSize="240px" minimum="120px" maximum="360px">
-                <div className="p3-pane-surface">240px</div>
+                <div className="p3-pane-surface" ref={pixelPane}>
+                  {t.unitPixels(unitWidths.pixels)}
+                </div>
               </Resizable.Panel>
               <Resizable.Handle
                 aria-label={t.resizeUnits}
                 data-testid="p3-resizable-units-handle"
               />
               <Resizable.Panel id="rems" initialSize="18rem">
-                <div className="p3-pane-surface">18rem</div>
+                <div className="p3-pane-surface" ref={remPane}>
+                  {t.unitRems(unitWidths.rems)}
+                </div>
               </Resizable.Panel>
             </Resizable.Root>
           </div>

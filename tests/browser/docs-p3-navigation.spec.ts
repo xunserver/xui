@@ -151,6 +151,7 @@ test.describe('P3 Tabs', () => {
         listMinHeight: style.minHeight,
         triggerBorder: activeStyle.borderTopWidth,
         markerHeight: marker.height,
+        markerBottom: marker.bottom,
         markerColor: marker.backgroundColor,
         activeColor: activeStyle.color,
       }
@@ -163,6 +164,7 @@ test.describe('P3 Tabs', () => {
     expect(metrics.listMinHeight).toBe('32px')
     expect(metrics.triggerBorder).toBe('0px')
     expect(metrics.markerHeight).toBe('2px')
+    expect(metrics.markerBottom).toBe('0px')
     expect(metrics.markerColor).not.toBe('rgba(0, 0, 0, 0)')
     expect(metrics.activeColor).not.toBe(inactiveColor)
 
@@ -195,7 +197,11 @@ test.describe('P3 Tabs', () => {
     expect(afterSelection.y).toBeCloseTo(beforeSelection.y, 1)
 
     await expect(disabled).toBeDisabled()
-    expect(await disabled.evaluate((element) => getComputedStyle(element).opacity)).toBe('0.7')
+    expect(await disabled.evaluate((element) => getComputedStyle(element).opacity)).toBe('0.75')
+    await keyboardFocus(page, activity)
+    expect(
+      await activity.evaluate((element) => getComputedStyle(element).outlineOffset),
+    ).toBe('-2px')
 
     const manual = await openExample(page, 'tabs', 'manual')
     const manualTabs = manual.locator('.x-tabs').first()
@@ -380,7 +386,7 @@ test.describe('P3 Accordion', () => {
     await expect(open).toHaveAttribute('aria-expanded', 'true')
     await expect(closed).toHaveAttribute('aria-expanded', 'false')
     await expect(disabled).toBeDisabled()
-    expect(await disabled.evaluate((element) => getComputedStyle(element).opacity)).toBe('0.7')
+    expect(await disabled.evaluate((element) => getComputedStyle(element).opacity)).toBe('0.75')
 
     const indicator = await open.locator('.x-accordion-indicator').evaluate((element) => ({
       hidden: element.getAttribute('aria-hidden'),
@@ -450,7 +456,7 @@ test.describe('P3 Accordion', () => {
     await expect(execution).toBeFocused()
   })
 
-  test('AC-05 disclosure content composes fields and keeps the mount policy', async ({ page }) => {
+  test('AC-05 disclosure composes fields and application state survives close/open', async ({ page }) => {
     const frame = await openExample(page, 'accordion', 'settings')
     await expect(frame.locator('.x-accordion-content .x-field').first()).toBeVisible()
     await expect(frame.locator('.x-accordion-content .x-input').first()).toBeVisible()
@@ -463,11 +469,13 @@ test.describe('P3 Accordion', () => {
     const general = frame.getByRole('button', { name: 'General settings' })
     await general.click()
     await expect(general).toHaveAttribute('aria-expanded', 'true')
+    const displayName = frame.getByLabel('Display name')
+    await displayName.fill('Kept by the application')
     await general.click()
     await expect(general).toHaveAttribute('aria-expanded', 'false')
     await expect(frame.locator('.x-accordion-content:not([hidden])')).toHaveCount(0)
     await general.click()
-    await expect(frame.getByLabel('Display name')).toHaveValue('Mean reversion')
+    expect(await frame.getByLabel('Display name').inputValue()).toBe('Kept by the application')
   })
 
   test('AC-06 dense accordion and reduced motion keep long content readable', async ({ page }) => {
@@ -893,6 +901,28 @@ test.describe('P3 Panel', () => {
     })
     const headerAfter = await boxOf(header)
     expect(headerAfter.y).toBeCloseTo(headerBefore.y, 1)
+    expect(await body.evaluate((element) => element.scrollTop)).toBeGreaterThan(0)
+    await expect(header).toBeVisible()
+
+    expect(await body.getAttribute('tabindex')).toBe('0')
+    await body.focus()
+    await expect(body).toBeFocused()
+    const focusStyle = await body.evaluate((element) => {
+      const style = getComputedStyle(element)
+      return {
+        width: style.outlineWidth,
+        style: style.outlineStyle,
+        offset: style.outlineOffset,
+        color: style.outlineColor,
+      }
+    })
+    expect(focusStyle).toEqual({
+      width: '2px',
+      style: 'solid',
+      offset: '-2px',
+      color: 'rgb(137, 148, 245)',
+    })
+    await page.keyboard.press('End')
     expect(await body.evaluate((element) => element.scrollTop)).toBeGreaterThan(0)
     await expect(header).toBeVisible()
   })

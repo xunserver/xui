@@ -9,6 +9,7 @@ import {
   Card,
   Collapsible,
   DescriptionList,
+  DropdownMenu,
   EmptyState,
   Field,
   IconButton,
@@ -58,11 +59,20 @@ const copy = {
     tabGeneral: '常规',
     tabExecution: '执行',
     tabPermissions: '权限',
+    galleryAll: '全部策略。',
+    galleryRunning: '运行中策略。',
+    galleryArchived: '已归档策略。',
+    tabAll: '全部',
+    tabRunning: '运行中',
+    tabArchived: '已归档',
+    summary: '摘要',
     generalPanel: '常规设置',
     executionPanel: '执行参数',
     permissionsPanel: '权限范围',
     version: 'v3',
     more: '更多操作',
+    duplicate: '复制设置',
+    archiveStrategy: '归档策略',
     general: '基本信息',
     execution: '执行参数',
     risk: '风险限制',
@@ -159,11 +169,20 @@ const copy = {
     tabGeneral: 'General',
     tabExecution: 'Execution',
     tabPermissions: 'Permissions',
+    galleryAll: 'All strategies.',
+    galleryRunning: 'Running strategies.',
+    galleryArchived: 'Archived strategies.',
+    tabAll: 'All',
+    tabRunning: 'Running',
+    tabArchived: 'Archived',
+    summary: 'Summary',
     generalPanel: 'General settings',
     executionPanel: 'Execution parameters',
     permissionsPanel: 'Permissions',
     version: 'v3',
     more: 'More actions',
+    duplicate: 'Duplicate settings',
+    archiveStrategy: 'Archive strategy',
     general: 'General',
     execution: 'Execution',
     risk: 'Risk limits',
@@ -254,22 +273,22 @@ function StateGallery({ t }: { t: (typeof copy)[Lang] }) {
       <GalleryBlock title={t.statesTabsAuto}>
         <Tabs.Root defaultValue="all">
           <Tabs.List aria-label={t.statesTabsAuto}>
-            <Tabs.Trigger value="all">All</Tabs.Trigger>
-            <Tabs.Trigger value="running">Running</Tabs.Trigger>
-            <Tabs.Trigger value="archived">Archived</Tabs.Trigger>
+            <Tabs.Trigger value="all">{t.tabAll}</Tabs.Trigger>
+            <Tabs.Trigger value="running">{t.tabRunning}</Tabs.Trigger>
+            <Tabs.Trigger value="archived">{t.tabArchived}</Tabs.Trigger>
           </Tabs.List>
-          <Tabs.Content value="all">{t.pageInfo(1)} · All strategies.</Tabs.Content>
-          <Tabs.Content value="running">{t.pageInfo(1)} · Running strategies.</Tabs.Content>
-          <Tabs.Content value="archived">{t.pageInfo(1)} · Archived strategies.</Tabs.Content>
+          <Tabs.Content value="all">{t.pageInfo(1)} · {t.galleryAll}</Tabs.Content>
+          <Tabs.Content value="running">{t.pageInfo(1)} · {t.galleryRunning}</Tabs.Content>
+          <Tabs.Content value="archived">{t.pageInfo(1)} · {t.galleryArchived}</Tabs.Content>
         </Tabs.Root>
       </GalleryBlock>
 
       <GalleryBlock title={t.statesTabsVertical}>
         <Tabs.Root defaultValue="summary" orientation="vertical">
           <Tabs.List aria-label={t.statesTabsVertical} style={{ width: 200 }}>
-            <Tabs.Trigger value="summary">Summary</Tabs.Trigger>
-            <Tabs.Trigger value="execution">Execution</Tabs.Trigger>
-            <Tabs.Trigger value="permissions">Permissions</Tabs.Trigger>
+            <Tabs.Trigger value="summary">{t.summary}</Tabs.Trigger>
+            <Tabs.Trigger value="execution">{t.execution}</Tabs.Trigger>
+            <Tabs.Trigger value="permissions">{t.tabPermissions}</Tabs.Trigger>
           </Tabs.List>
           <Tabs.Content value="summary">{t.detailNameValue}</Tabs.Content>
           <Tabs.Content value="execution">{t.executionPanel}</Tabs.Content>
@@ -624,9 +643,48 @@ function SceneB({ t, onSave, onCancel }: { t: (typeof copy)[Lang]; onSave: () =>
                   <span>{t.generalPanel}</span>
                   <Badge tone="primary">{t.version}</Badge>
                   <span className="p3-panel-actions">
-                    <IconButton label={t.more} size="sm" variant="ghost">
-                      <span aria-hidden="true">⋯</span>
-                    </IconButton>
+                    <DropdownMenu.Root>
+                      <DropdownMenu.Trigger
+                        render={
+                          <IconButton
+                            label={t.more}
+                            size="sm"
+                            variant="ghost"
+                            data-testid="p3-scene-b-more"
+                          >
+                            <span aria-hidden="true">⋯</span>
+                          </IconButton>
+                        }
+                      />
+                      <DropdownMenu.Content data-testid="p3-scene-b-more-menu">
+                        <DropdownMenu.Label>{t.more}</DropdownMenu.Label>
+                        <DropdownMenu.Item
+                          typeaheadText={t.save}
+                          data-testid="p3-scene-b-menu-save"
+                          onActivate={() => {
+                            setAlertVisible(true)
+                            onSave()
+                          }}
+                        >
+                          {t.save}
+                        </DropdownMenu.Item>
+                        <DropdownMenu.Item
+                          typeaheadText={t.duplicate}
+                          data-testid="p3-scene-b-menu-duplicate"
+                          onActivate={() => setAlertVisible(true)}
+                        >
+                          {t.duplicate}
+                        </DropdownMenu.Item>
+                        <DropdownMenu.Separator />
+                        <DropdownMenu.Item
+                          typeaheadText={t.archiveStrategy}
+                          data-testid="p3-scene-b-menu-archive"
+                          onActivate={() => setAlertVisible(true)}
+                        >
+                          {t.archiveStrategy}
+                        </DropdownMenu.Item>
+                      </DropdownMenu.Content>
+                    </DropdownMenu.Root>
                   </span>
                 </Panel.Header>
                 <Panel.Body>
@@ -657,6 +715,31 @@ function SceneB({ t, onSave, onCancel }: { t: (typeof copy)[Lang]; onSave: () =>
                         </div>
                       </Collapsible.Content>
                     </Collapsible.Root>
+                  </div>
+                  <div data-testid="p3-scene-b-multiple">
+                  <Accordion.Root
+                    selectionMode="multiple"
+                    defaultValue={['execution', 'permissions']}
+                  >
+                    <Accordion.Item value="execution">
+                      <Accordion.Header>
+                        <Accordion.Trigger>
+                          <span>{t.tabExecution}</span>
+                          <Accordion.Indicator />
+                        </Accordion.Trigger>
+                      </Accordion.Header>
+                      <Accordion.Content>{t.descriptionValue}</Accordion.Content>
+                    </Accordion.Item>
+                    <Accordion.Item value="permissions">
+                      <Accordion.Header>
+                        <Accordion.Trigger>
+                          <span>{t.tabPermissions}</span>
+                          <Accordion.Indicator />
+                        </Accordion.Trigger>
+                      </Accordion.Header>
+                      <Accordion.Content>{t.notesValue}</Accordion.Content>
+                    </Accordion.Item>
+                  </Accordion.Root>
                   </div>
                 </Panel.Body>
               </Panel.Root>
@@ -693,7 +776,7 @@ function SceneB({ t, onSave, onCancel }: { t: (typeof copy)[Lang]; onSave: () =>
               </Panel.Header>
               <Panel.Body>
                 <div className="p3-identity">
-                  <Avatar size="md" name={t.avatarName} />
+                  <Avatar size="md" name={t.avatarName} aria-hidden="true" />
                   <div>
                     <strong>{t.avatarName}</strong>
                     <span>{t.detailIdValue}</span>
