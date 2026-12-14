@@ -1,0 +1,6685 @@
+{
+  "issue": 80,
+  "umbrella": 53,
+  "mode": "after",
+  "source": {
+    "sha": "1244241b1c6fa67b44363c916c13783050c7d7c9",
+    "package": "@xunserver/xui",
+    "version": "1.0.0-rc.0",
+    "branch": "xunserver/xui-2-p3-desktop"
+  },
+  "capture": {
+    "base": "http://127.0.0.1:43214",
+    "browser": "Playwright Chromium 140.0.7339.16",
+    "node": "v24.21.0",
+    "playwright": "1.55.0",
+    "platform": "linux 6.8.0-151-generic",
+    "deviceScaleFactor": 1,
+    "reducedMotion": "reduce",
+    "animations": "disabled",
+    "fonts": "bundled Noto Sans SC",
+    "themes": [
+      "trading-dark",
+      "trading-light"
+    ],
+    "densities": [
+      "compact",
+      "default",
+      "comfortable"
+    ],
+    "components": [
+      "tabs",
+      "accordion",
+      "collapsible",
+      "breadcrumb",
+      "pagination",
+      "panel",
+      "toolbar",
+      "resizable",
+      "table",
+      "card",
+      "description-list",
+      "avatar",
+      "badge",
+      "kbd",
+      "separator"
+    ]
+  },
+  "coverage": {
+    "beforeComparable": [
+      "15 component basic examples: 2 themes x 3 densities at 1440x900",
+      "15 component basic examples: 2 themes x 320/390 narrow crops",
+      "bilingual design-system pages: 2 languages x 2 themes x 3 densities at 1280x800",
+      "existing #workbench section: 2 languages x 2 themes at 1440x900"
+    ],
+    "afterOnly": [
+      "P3 #navigation, #desktop, #data, #display showcase sections",
+      "scene A–D integrated workbench states",
+      "open/selected/dragged/focused state matrices added by T17–T20"
+    ],
+    "missingAtBaseline": [
+      "The P3 showcase sections and scenes A–D do not exist at ce807e4; only the comparable component, design-system, and workbench captures above can be paired.",
+      "P3-specific states (manual tabs, keepMounted inputs, drag/focus probes) are covered by after-only captures and browser assertions, not by the before baseline."
+    ]
+  },
+  "missingScenes": [],
+  "uniqueKeys": 264,
+  "images": [
+    {
+      "order": 1,
+      "file": "after-1244241__tabs-basic__zh__trading-dark__compact__1440x900__state.png",
+      "scene": "tabs-basic",
+      "component": "tabs",
+      "criterion": "TB-01",
+      "route": "/components/tabs/",
+      "theme": "trading-dark",
+      "density": "compact",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 236,
+      "bytes": 20996,
+      "sha256": "bcecc8041cd69a85fc9850cb8737f21552a7b5ab43eb3d0ba25c6309044c1b31",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-tabs-basic visible"
+      ]
+    },
+    {
+      "order": 2,
+      "file": "after-1244241__accordion-basic__zh__trading-dark__compact__1440x900__state.png",
+      "scene": "accordion-basic",
+      "component": "accordion",
+      "criterion": "AC-01",
+      "route": "/components/accordion/",
+      "theme": "trading-dark",
+      "density": "compact",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 299,
+      "bytes": 21947,
+      "sha256": "1d6f06374a6298018631aacfbbe39affb737326e426775849ee59dda7665906d",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-accordion-basic visible"
+      ]
+    },
+    {
+      "order": 3,
+      "file": "after-1244241__collapsible-basic__zh__trading-dark__compact__1440x900__state.png",
+      "scene": "collapsible-basic",
+      "component": "collapsible",
+      "criterion": "CO-01",
+      "route": "/components/collapsible/",
+      "theme": "trading-dark",
+      "density": "compact",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 202,
+      "bytes": 15131,
+      "sha256": "7f9555a1eaf5e9740ec65d845f2a9c3684d821bcb3ba5462ffb0a316bd7c15a5",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-collapsible-basic visible"
+      ]
+    },
+    {
+      "order": 4,
+      "file": "after-1244241__breadcrumb-basic__zh__trading-dark__compact__1440x900__state.png",
+      "scene": "breadcrumb-basic",
+      "component": "breadcrumb",
+      "criterion": "BC-01",
+      "route": "/components/breadcrumb/",
+      "theme": "trading-dark",
+      "density": "compact",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 198,
+      "bytes": 19923,
+      "sha256": "d8b95bbca4fd09d8c19872eb7c7834eb339e21b96702def3bd3a7d947b44fbc9",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-breadcrumb-basic visible"
+      ]
+    },
+    {
+      "order": 5,
+      "file": "after-1244241__pagination-basic__zh__trading-dark__compact__1440x900__state.png",
+      "scene": "pagination-basic",
+      "component": "pagination",
+      "criterion": "PN-01",
+      "route": "/components/pagination/",
+      "theme": "trading-dark",
+      "density": "compact",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 282,
+      "bytes": 21742,
+      "sha256": "77715ee0f8cd9d7bff95cde6ef3c8567e8714c20767b88a19cf06c972587b9e7",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-pagination-basic visible"
+      ]
+    },
+    {
+      "order": 6,
+      "file": "after-1244241__panel-basic__zh__trading-dark__compact__1440x900__state.png",
+      "scene": "panel-basic",
+      "component": "panel",
+      "criterion": "PL-01",
+      "route": "/components/panel/",
+      "theme": "trading-dark",
+      "density": "compact",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 530,
+      "bytes": 27495,
+      "sha256": "dd91c743c131314afd40a4ac384bbf2a96fe81e0427292ad592470563862764a",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-panel-basic visible"
+      ]
+    },
+    {
+      "order": 7,
+      "file": "after-1244241__toolbar-basic__zh__trading-dark__compact__1440x900__state.png",
+      "scene": "toolbar-basic",
+      "component": "toolbar",
+      "criterion": "TL-01",
+      "route": "/components/toolbar/",
+      "theme": "trading-dark",
+      "density": "compact",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 206,
+      "bytes": 15495,
+      "sha256": "9053b927b047b718510e2ab0b9c40c885ec60fd8184351ec67d13848b827b10e",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-toolbar-basic visible"
+      ]
+    },
+    {
+      "order": 8,
+      "file": "after-1244241__resizable-basic__zh__trading-dark__compact__1440x900__state.png",
+      "scene": "resizable-basic",
+      "component": "resizable",
+      "criterion": "RS-01",
+      "route": "/components/resizable/",
+      "theme": "trading-dark",
+      "density": "compact",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 390,
+      "bytes": 16980,
+      "sha256": "1c0a547016a39a8d81c55e0947978237807f9c27688231308cae38fe59c7d541",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-resizable-basic visible"
+      ]
+    },
+    {
+      "order": 9,
+      "file": "after-1244241__table-basic__zh__trading-dark__compact__1440x900__state.png",
+      "scene": "table-basic",
+      "component": "table",
+      "criterion": "TA-01",
+      "route": "/components/table/",
+      "theme": "trading-dark",
+      "density": "compact",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 307,
+      "bytes": 17908,
+      "sha256": "a6c469591145798ec1c1a581a190f57a2e1dd0607e2c5a429558d5e29b1f0af4",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-table-basic visible"
+      ]
+    },
+    {
+      "order": 10,
+      "file": "after-1244241__card-basic__zh__trading-dark__compact__1440x900__state.png",
+      "scene": "card-basic",
+      "component": "card",
+      "criterion": "CA-01",
+      "route": "/components/card/",
+      "theme": "trading-dark",
+      "density": "compact",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 298,
+      "bytes": 18983,
+      "sha256": "5a057d15d63eb1b1da296667e36c8be2f771667feeb7ebd232d75477fbfb0015",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-card-basic visible"
+      ]
+    },
+    {
+      "order": 11,
+      "file": "after-1244241__description-list-basic__zh__trading-dark__compact__1440x900__state.png",
+      "scene": "description-list-basic",
+      "component": "description-list",
+      "criterion": "DS-01",
+      "route": "/components/description-list/",
+      "theme": "trading-dark",
+      "density": "compact",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 254,
+      "bytes": 15559,
+      "sha256": "ea00601be9b4b2540d3e8e4993b48ec9b2fdfd5e2812c942fe73d04685348fc5",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-description-list-basic visible"
+      ]
+    },
+    {
+      "order": 12,
+      "file": "after-1244241__avatar-basic__zh__trading-dark__compact__1440x900__state.png",
+      "scene": "avatar-basic",
+      "component": "avatar",
+      "criterion": "AV-01",
+      "route": "/components/avatar/",
+      "theme": "trading-dark",
+      "density": "compact",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 206,
+      "bytes": 15160,
+      "sha256": "d7c5a32bbee16b9c28f16f2963d9bfcb7dcacc851e8061702e807ddcf30e48c9",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-avatar-basic visible"
+      ]
+    },
+    {
+      "order": 13,
+      "file": "after-1244241__badge-basic__zh__trading-dark__compact__1440x900__state.png",
+      "scene": "badge-basic",
+      "component": "badge",
+      "criterion": "BD-01",
+      "route": "/components/badge/",
+      "theme": "trading-dark",
+      "density": "compact",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 190,
+      "bytes": 16448,
+      "sha256": "b25004640e17e25fe8555993466180d895ccfddad87a9ad469d9873ab1dae223",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-badge-basic visible"
+      ]
+    },
+    {
+      "order": 14,
+      "file": "after-1244241__kbd-basic__zh__trading-dark__compact__1440x900__state.png",
+      "scene": "kbd-basic",
+      "component": "kbd",
+      "criterion": "KB-01",
+      "route": "/components/kbd/",
+      "theme": "trading-dark",
+      "density": "compact",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 192,
+      "bytes": 13003,
+      "sha256": "645bd9d39a77f80e3cfb768346c963ebcca599e4457a6ed6da1cd608ec6cac72",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-kbd-basic visible"
+      ]
+    },
+    {
+      "order": 15,
+      "file": "after-1244241__separator-basic__zh__trading-dark__compact__1440x900__state.png",
+      "scene": "separator-basic",
+      "component": "separator",
+      "criterion": "SE-01",
+      "route": "/components/separator/",
+      "theme": "trading-dark",
+      "density": "compact",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 205,
+      "bytes": 13564,
+      "sha256": "e79fbe5b163cf83761cc523f9581828ac27ccb1be048663e5f9366da5d491a0f",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-separator-basic visible"
+      ]
+    },
+    {
+      "order": 16,
+      "file": "after-1244241__tabs-basic__zh__trading-dark__default__1440x900__state.png",
+      "scene": "tabs-basic",
+      "component": "tabs",
+      "criterion": "TB-01",
+      "route": "/components/tabs/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 240,
+      "bytes": 21327,
+      "sha256": "96b12565e78797b3878f8368cced1702d705bac0ed81b226bb4844b4d4b2d27a",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-tabs-basic visible"
+      ]
+    },
+    {
+      "order": 17,
+      "file": "after-1244241__accordion-basic__zh__trading-dark__default__1440x900__state.png",
+      "scene": "accordion-basic",
+      "component": "accordion",
+      "criterion": "AC-01",
+      "route": "/components/accordion/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 311,
+      "bytes": 22193,
+      "sha256": "110b5a6b52a8f6c02a8c14e8fe4851d34753ecb3e633b1f273cd5f2c2e54bf11",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-accordion-basic visible"
+      ]
+    },
+    {
+      "order": 18,
+      "file": "after-1244241__collapsible-basic__zh__trading-dark__default__1440x900__state.png",
+      "scene": "collapsible-basic",
+      "component": "collapsible",
+      "criterion": "CO-01",
+      "route": "/components/collapsible/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 206,
+      "bytes": 15341,
+      "sha256": "8f243fde65a9624be621999a6de841aae69682cdf2e9117e3773f2349a25601c",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-collapsible-basic visible"
+      ]
+    },
+    {
+      "order": 19,
+      "file": "after-1244241__breadcrumb-basic__zh__trading-dark__default__1440x900__state.png",
+      "scene": "breadcrumb-basic",
+      "component": "breadcrumb",
+      "criterion": "BC-01",
+      "route": "/components/breadcrumb/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 202,
+      "bytes": 19845,
+      "sha256": "22019b77e2044e9564763f46fbb58662fea3fb42319958dcf83ff34797da351d",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-breadcrumb-basic visible"
+      ]
+    },
+    {
+      "order": 20,
+      "file": "after-1244241__pagination-basic__zh__trading-dark__default__1440x900__state.png",
+      "scene": "pagination-basic",
+      "component": "pagination",
+      "criterion": "PN-01",
+      "route": "/components/pagination/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 286,
+      "bytes": 21829,
+      "sha256": "273c3902060ca1dadbdde8ecd8a35d0987eefac1dfaa1ad9bc2a50272b6db16c",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-pagination-basic visible"
+      ]
+    },
+    {
+      "order": 21,
+      "file": "after-1244241__panel-basic__zh__trading-dark__default__1440x900__state.png",
+      "scene": "panel-basic",
+      "component": "panel",
+      "criterion": "PL-01",
+      "route": "/components/panel/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 530,
+      "bytes": 27494,
+      "sha256": "1a16f6805a24fc7168e20bcd8611c7ef7a2365c44045fc703672562aa1d512b4",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-panel-basic visible"
+      ]
+    },
+    {
+      "order": 22,
+      "file": "after-1244241__toolbar-basic__zh__trading-dark__default__1440x900__state.png",
+      "scene": "toolbar-basic",
+      "component": "toolbar",
+      "criterion": "TL-01",
+      "route": "/components/toolbar/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 210,
+      "bytes": 15364,
+      "sha256": "a178f85b28a981511354ef2c722ad956b3af3c6b284d3d2567fef0afbb04af87",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-toolbar-basic visible"
+      ]
+    },
+    {
+      "order": 23,
+      "file": "after-1244241__resizable-basic__zh__trading-dark__default__1440x900__state.png",
+      "scene": "resizable-basic",
+      "component": "resizable",
+      "criterion": "RS-01",
+      "route": "/components/resizable/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 390,
+      "bytes": 16980,
+      "sha256": "1c0a547016a39a8d81c55e0947978237807f9c27688231308cae38fe59c7d541",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-resizable-basic visible"
+      ]
+    },
+    {
+      "order": 24,
+      "file": "after-1244241__table-basic__zh__trading-dark__default__1440x900__state.png",
+      "scene": "table-basic",
+      "component": "table",
+      "criterion": "TA-01",
+      "route": "/components/table/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 323,
+      "bytes": 17979,
+      "sha256": "ec2b9bd131bd627446d8db24d54b4bcc6c5fea2325b34e1b7518038115918da2",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-table-basic visible"
+      ]
+    },
+    {
+      "order": 25,
+      "file": "after-1244241__card-basic__zh__trading-dark__default__1440x900__state.png",
+      "scene": "card-basic",
+      "component": "card",
+      "criterion": "CA-01",
+      "route": "/components/card/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 306,
+      "bytes": 18960,
+      "sha256": "303b231303d5ae490f484879c71648f52693f7f6e60032a2bdb7e1148497c6f7",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-card-basic visible"
+      ]
+    },
+    {
+      "order": 26,
+      "file": "after-1244241__description-list-basic__zh__trading-dark__default__1440x900__state.png",
+      "scene": "description-list-basic",
+      "component": "description-list",
+      "criterion": "DS-01",
+      "route": "/components/description-list/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 254,
+      "bytes": 15559,
+      "sha256": "ea00601be9b4b2540d3e8e4993b48ec9b2fdfd5e2812c942fe73d04685348fc5",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-description-list-basic visible"
+      ]
+    },
+    {
+      "order": 27,
+      "file": "after-1244241__avatar-basic__zh__trading-dark__default__1440x900__state.png",
+      "scene": "avatar-basic",
+      "component": "avatar",
+      "criterion": "AV-01",
+      "route": "/components/avatar/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 206,
+      "bytes": 15160,
+      "sha256": "d7c5a32bbee16b9c28f16f2963d9bfcb7dcacc851e8061702e807ddcf30e48c9",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-avatar-basic visible"
+      ]
+    },
+    {
+      "order": 28,
+      "file": "after-1244241__badge-basic__zh__trading-dark__default__1440x900__state.png",
+      "scene": "badge-basic",
+      "component": "badge",
+      "criterion": "BD-01",
+      "route": "/components/badge/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 190,
+      "bytes": 16448,
+      "sha256": "b25004640e17e25fe8555993466180d895ccfddad87a9ad469d9873ab1dae223",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-badge-basic visible"
+      ]
+    },
+    {
+      "order": 29,
+      "file": "after-1244241__kbd-basic__zh__trading-dark__default__1440x900__state.png",
+      "scene": "kbd-basic",
+      "component": "kbd",
+      "criterion": "KB-01",
+      "route": "/components/kbd/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 192,
+      "bytes": 13003,
+      "sha256": "645bd9d39a77f80e3cfb768346c963ebcca599e4457a6ed6da1cd608ec6cac72",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-kbd-basic visible"
+      ]
+    },
+    {
+      "order": 30,
+      "file": "after-1244241__separator-basic__zh__trading-dark__default__1440x900__state.png",
+      "scene": "separator-basic",
+      "component": "separator",
+      "criterion": "SE-01",
+      "route": "/components/separator/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 205,
+      "bytes": 13564,
+      "sha256": "e79fbe5b163cf83761cc523f9581828ac27ccb1be048663e5f9366da5d491a0f",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-separator-basic visible"
+      ]
+    },
+    {
+      "order": 31,
+      "file": "after-1244241__tabs-basic__zh__trading-dark__comfortable__1440x900__state.png",
+      "scene": "tabs-basic",
+      "component": "tabs",
+      "criterion": "TB-01",
+      "route": "/components/tabs/",
+      "theme": "trading-dark",
+      "density": "comfortable",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 244,
+      "bytes": 21210,
+      "sha256": "f8650621abebfa6122b5de566421be892272629e6df36effe1dbfd5b99c7bce9",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-tabs-basic visible"
+      ]
+    },
+    {
+      "order": 32,
+      "file": "after-1244241__accordion-basic__zh__trading-dark__comfortable__1440x900__state.png",
+      "scene": "accordion-basic",
+      "component": "accordion",
+      "criterion": "AC-01",
+      "route": "/components/accordion/",
+      "theme": "trading-dark",
+      "density": "comfortable",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 323,
+      "bytes": 22218,
+      "sha256": "dbb41377c19f11978632be9a822c6697e4be5d1e7a07ccc024953f698d3d5f0a",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-accordion-basic visible"
+      ]
+    },
+    {
+      "order": 33,
+      "file": "after-1244241__collapsible-basic__zh__trading-dark__comfortable__1440x900__state.png",
+      "scene": "collapsible-basic",
+      "component": "collapsible",
+      "criterion": "CO-01",
+      "route": "/components/collapsible/",
+      "theme": "trading-dark",
+      "density": "comfortable",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 210,
+      "bytes": 15284,
+      "sha256": "aff65964bced25be0db8e5560a16629239942edf27ac0bea60b833373064da2a",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-collapsible-basic visible"
+      ]
+    },
+    {
+      "order": 34,
+      "file": "after-1244241__breadcrumb-basic__zh__trading-dark__comfortable__1440x900__state.png",
+      "scene": "breadcrumb-basic",
+      "component": "breadcrumb",
+      "criterion": "BC-01",
+      "route": "/components/breadcrumb/",
+      "theme": "trading-dark",
+      "density": "comfortable",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 206,
+      "bytes": 19825,
+      "sha256": "0849f1006acce1c14743d2f1e8ad861add982c2204654a5ab9269999b3ffa41d",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-breadcrumb-basic visible"
+      ]
+    },
+    {
+      "order": 35,
+      "file": "after-1244241__pagination-basic__zh__trading-dark__comfortable__1440x900__state.png",
+      "scene": "pagination-basic",
+      "component": "pagination",
+      "criterion": "PN-01",
+      "route": "/components/pagination/",
+      "theme": "trading-dark",
+      "density": "comfortable",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 290,
+      "bytes": 21995,
+      "sha256": "9d0725a93bf2c1fb5d36be591657eb851d431e8b0f13a316c65641db303f8955",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-pagination-basic visible"
+      ]
+    },
+    {
+      "order": 36,
+      "file": "after-1244241__panel-basic__zh__trading-dark__comfortable__1440x900__state.png",
+      "scene": "panel-basic",
+      "component": "panel",
+      "criterion": "PL-01",
+      "route": "/components/panel/",
+      "theme": "trading-dark",
+      "density": "comfortable",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 530,
+      "bytes": 27582,
+      "sha256": "05b552e6a0ff91a25117222cedbe254fe1b3c68cafe86530ba723d258ea7c794",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-panel-basic visible"
+      ]
+    },
+    {
+      "order": 37,
+      "file": "after-1244241__toolbar-basic__zh__trading-dark__comfortable__1440x900__state.png",
+      "scene": "toolbar-basic",
+      "component": "toolbar",
+      "criterion": "TL-01",
+      "route": "/components/toolbar/",
+      "theme": "trading-dark",
+      "density": "comfortable",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 214,
+      "bytes": 15487,
+      "sha256": "0f63dee2ff3b8c33c0b41c7f2b151365c1e1b31f7a57d5fd6812715f988d4cea",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-toolbar-basic visible"
+      ]
+    },
+    {
+      "order": 38,
+      "file": "after-1244241__resizable-basic__zh__trading-dark__comfortable__1440x900__state.png",
+      "scene": "resizable-basic",
+      "component": "resizable",
+      "criterion": "RS-01",
+      "route": "/components/resizable/",
+      "theme": "trading-dark",
+      "density": "comfortable",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 390,
+      "bytes": 16980,
+      "sha256": "1c0a547016a39a8d81c55e0947978237807f9c27688231308cae38fe59c7d541",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-resizable-basic visible"
+      ]
+    },
+    {
+      "order": 39,
+      "file": "after-1244241__table-basic__zh__trading-dark__comfortable__1440x900__state.png",
+      "scene": "table-basic",
+      "component": "table",
+      "criterion": "TA-01",
+      "route": "/components/table/",
+      "theme": "trading-dark",
+      "density": "comfortable",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 339,
+      "bytes": 18231,
+      "sha256": "32471228b72550c29480b74b59d688bdd561c0ecd30468cea4bdddb0e5a3287e",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-table-basic visible"
+      ]
+    },
+    {
+      "order": 40,
+      "file": "after-1244241__card-basic__zh__trading-dark__comfortable__1440x900__state.png",
+      "scene": "card-basic",
+      "component": "card",
+      "criterion": "CA-01",
+      "route": "/components/card/",
+      "theme": "trading-dark",
+      "density": "comfortable",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 314,
+      "bytes": 19078,
+      "sha256": "e328d2bae5babb31f2af2ae811d306c33742be1a92cd9d2cffaccdb033a841b9",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-card-basic visible"
+      ]
+    },
+    {
+      "order": 41,
+      "file": "after-1244241__description-list-basic__zh__trading-dark__comfortable__1440x900__state.png",
+      "scene": "description-list-basic",
+      "component": "description-list",
+      "criterion": "DS-01",
+      "route": "/components/description-list/",
+      "theme": "trading-dark",
+      "density": "comfortable",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 254,
+      "bytes": 15559,
+      "sha256": "ea00601be9b4b2540d3e8e4993b48ec9b2fdfd5e2812c942fe73d04685348fc5",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-description-list-basic visible"
+      ]
+    },
+    {
+      "order": 42,
+      "file": "after-1244241__avatar-basic__zh__trading-dark__comfortable__1440x900__state.png",
+      "scene": "avatar-basic",
+      "component": "avatar",
+      "criterion": "AV-01",
+      "route": "/components/avatar/",
+      "theme": "trading-dark",
+      "density": "comfortable",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 206,
+      "bytes": 15160,
+      "sha256": "d7c5a32bbee16b9c28f16f2963d9bfcb7dcacc851e8061702e807ddcf30e48c9",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-avatar-basic visible"
+      ]
+    },
+    {
+      "order": 43,
+      "file": "after-1244241__badge-basic__zh__trading-dark__comfortable__1440x900__state.png",
+      "scene": "badge-basic",
+      "component": "badge",
+      "criterion": "BD-01",
+      "route": "/components/badge/",
+      "theme": "trading-dark",
+      "density": "comfortable",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 190,
+      "bytes": 16448,
+      "sha256": "b25004640e17e25fe8555993466180d895ccfddad87a9ad469d9873ab1dae223",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-badge-basic visible"
+      ]
+    },
+    {
+      "order": 44,
+      "file": "after-1244241__kbd-basic__zh__trading-dark__comfortable__1440x900__state.png",
+      "scene": "kbd-basic",
+      "component": "kbd",
+      "criterion": "KB-01",
+      "route": "/components/kbd/",
+      "theme": "trading-dark",
+      "density": "comfortable",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 192,
+      "bytes": 13003,
+      "sha256": "645bd9d39a77f80e3cfb768346c963ebcca599e4457a6ed6da1cd608ec6cac72",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-kbd-basic visible"
+      ]
+    },
+    {
+      "order": 45,
+      "file": "after-1244241__separator-basic__zh__trading-dark__comfortable__1440x900__state.png",
+      "scene": "separator-basic",
+      "component": "separator",
+      "criterion": "SE-01",
+      "route": "/components/separator/",
+      "theme": "trading-dark",
+      "density": "comfortable",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 205,
+      "bytes": 13564,
+      "sha256": "e79fbe5b163cf83761cc523f9581828ac27ccb1be048663e5f9366da5d491a0f",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-separator-basic visible"
+      ]
+    },
+    {
+      "order": 46,
+      "file": "after-1244241__tabs-basic__zh__trading-light__compact__1440x900__state.png",
+      "scene": "tabs-basic",
+      "component": "tabs",
+      "criterion": "TB-01",
+      "route": "/components/tabs/",
+      "theme": "trading-light",
+      "density": "compact",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 236,
+      "bytes": 20955,
+      "sha256": "7d39dbd64a369e5240b18e6e344304c042ff95cf80d1e31212263274941cf2a9",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-tabs-basic visible"
+      ]
+    },
+    {
+      "order": 47,
+      "file": "after-1244241__accordion-basic__zh__trading-light__compact__1440x900__state.png",
+      "scene": "accordion-basic",
+      "component": "accordion",
+      "criterion": "AC-01",
+      "route": "/components/accordion/",
+      "theme": "trading-light",
+      "density": "compact",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 299,
+      "bytes": 21950,
+      "sha256": "ad2f3e66345b9a750ae581b9afefb253f41598f1ad1d547130fe0bbd7a17d740",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-accordion-basic visible"
+      ]
+    },
+    {
+      "order": 48,
+      "file": "after-1244241__collapsible-basic__zh__trading-light__compact__1440x900__state.png",
+      "scene": "collapsible-basic",
+      "component": "collapsible",
+      "criterion": "CO-01",
+      "route": "/components/collapsible/",
+      "theme": "trading-light",
+      "density": "compact",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 202,
+      "bytes": 15178,
+      "sha256": "bfb1cd250eece282aae005f91f57ab9658525bb86608ceb6aaf34ee1bbb79700",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-collapsible-basic visible"
+      ]
+    },
+    {
+      "order": 49,
+      "file": "after-1244241__breadcrumb-basic__zh__trading-light__compact__1440x900__state.png",
+      "scene": "breadcrumb-basic",
+      "component": "breadcrumb",
+      "criterion": "BC-01",
+      "route": "/components/breadcrumb/",
+      "theme": "trading-light",
+      "density": "compact",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 198,
+      "bytes": 19971,
+      "sha256": "a8cd43925d8a95412d46e995e5ca23cc00f0c72e7740c3e83672c17bc594cd49",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-breadcrumb-basic visible"
+      ]
+    },
+    {
+      "order": 50,
+      "file": "after-1244241__pagination-basic__zh__trading-light__compact__1440x900__state.png",
+      "scene": "pagination-basic",
+      "component": "pagination",
+      "criterion": "PN-01",
+      "route": "/components/pagination/",
+      "theme": "trading-light",
+      "density": "compact",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 282,
+      "bytes": 21618,
+      "sha256": "6773bd028b61a6fef2e4b76af012d4bc42ffb6ccba8e162165618e93d4de0f98",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-pagination-basic visible"
+      ]
+    },
+    {
+      "order": 51,
+      "file": "after-1244241__panel-basic__zh__trading-light__compact__1440x900__state.png",
+      "scene": "panel-basic",
+      "component": "panel",
+      "criterion": "PL-01",
+      "route": "/components/panel/",
+      "theme": "trading-light",
+      "density": "compact",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 530,
+      "bytes": 27377,
+      "sha256": "d3e856b3fd1a438782cb6f84925cdf26d1ea31a11af59b56ec7c685eb0ba5ff1",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-panel-basic visible"
+      ]
+    },
+    {
+      "order": 52,
+      "file": "after-1244241__toolbar-basic__zh__trading-light__compact__1440x900__state.png",
+      "scene": "toolbar-basic",
+      "component": "toolbar",
+      "criterion": "TL-01",
+      "route": "/components/toolbar/",
+      "theme": "trading-light",
+      "density": "compact",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 206,
+      "bytes": 15479,
+      "sha256": "1d320ec657207af76ca31a88dd105cf74ee115c1515876f9452e7a3c19e34285",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-toolbar-basic visible"
+      ]
+    },
+    {
+      "order": 53,
+      "file": "after-1244241__resizable-basic__zh__trading-light__compact__1440x900__state.png",
+      "scene": "resizable-basic",
+      "component": "resizable",
+      "criterion": "RS-01",
+      "route": "/components/resizable/",
+      "theme": "trading-light",
+      "density": "compact",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 390,
+      "bytes": 17109,
+      "sha256": "19f78de93ae33acc9c692913c7c2a617d26894bd140735aa044e2fabbc3e8428",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-resizable-basic visible"
+      ]
+    },
+    {
+      "order": 54,
+      "file": "after-1244241__table-basic__zh__trading-light__compact__1440x900__state.png",
+      "scene": "table-basic",
+      "component": "table",
+      "criterion": "TA-01",
+      "route": "/components/table/",
+      "theme": "trading-light",
+      "density": "compact",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 307,
+      "bytes": 17779,
+      "sha256": "d4d456a7ef2d3c7b5930e99b0400d0e385f744a0c2ec42cbf2e4649ccc5affe3",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-table-basic visible"
+      ]
+    },
+    {
+      "order": 55,
+      "file": "after-1244241__card-basic__zh__trading-light__compact__1440x900__state.png",
+      "scene": "card-basic",
+      "component": "card",
+      "criterion": "CA-01",
+      "route": "/components/card/",
+      "theme": "trading-light",
+      "density": "compact",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 298,
+      "bytes": 18998,
+      "sha256": "db31b182f5274d5bb713534e5aa9f51a6849256829301d7dcc1a029285bb20d1",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-card-basic visible"
+      ]
+    },
+    {
+      "order": 56,
+      "file": "after-1244241__description-list-basic__zh__trading-light__compact__1440x900__state.png",
+      "scene": "description-list-basic",
+      "component": "description-list",
+      "criterion": "DS-01",
+      "route": "/components/description-list/",
+      "theme": "trading-light",
+      "density": "compact",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 254,
+      "bytes": 15515,
+      "sha256": "a250eba38588b02691231fa3b5705bb6da0980e92f4ed3c64ae97d0e0c923f3c",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-description-list-basic visible"
+      ]
+    },
+    {
+      "order": 57,
+      "file": "after-1244241__avatar-basic__zh__trading-light__compact__1440x900__state.png",
+      "scene": "avatar-basic",
+      "component": "avatar",
+      "criterion": "AV-01",
+      "route": "/components/avatar/",
+      "theme": "trading-light",
+      "density": "compact",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 206,
+      "bytes": 15200,
+      "sha256": "eba2ba7e0948d18837937237792feae28e99d66fdeca2faefcf95f249783e006",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-avatar-basic visible"
+      ]
+    },
+    {
+      "order": 58,
+      "file": "after-1244241__badge-basic__zh__trading-light__compact__1440x900__state.png",
+      "scene": "badge-basic",
+      "component": "badge",
+      "criterion": "BD-01",
+      "route": "/components/badge/",
+      "theme": "trading-light",
+      "density": "compact",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 190,
+      "bytes": 16521,
+      "sha256": "28d6e68dac685e70ac92ff37ad0bcc7ffbde6f0291949d32050ccd8bc4da7572",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-badge-basic visible"
+      ]
+    },
+    {
+      "order": 59,
+      "file": "after-1244241__kbd-basic__zh__trading-light__compact__1440x900__state.png",
+      "scene": "kbd-basic",
+      "component": "kbd",
+      "criterion": "KB-01",
+      "route": "/components/kbd/",
+      "theme": "trading-light",
+      "density": "compact",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 192,
+      "bytes": 13056,
+      "sha256": "25490213bb8553a55d30a1e1df46849a4792e4db5e9cf1e34a1bc8f83e1e83cf",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-kbd-basic visible"
+      ]
+    },
+    {
+      "order": 60,
+      "file": "after-1244241__separator-basic__zh__trading-light__compact__1440x900__state.png",
+      "scene": "separator-basic",
+      "component": "separator",
+      "criterion": "SE-01",
+      "route": "/components/separator/",
+      "theme": "trading-light",
+      "density": "compact",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 205,
+      "bytes": 13494,
+      "sha256": "89d1059a7f06c242e936273219d20f9fde070c74f3280ad7f3e4864957f81d04",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-separator-basic visible"
+      ]
+    },
+    {
+      "order": 61,
+      "file": "after-1244241__tabs-basic__zh__trading-light__default__1440x900__state.png",
+      "scene": "tabs-basic",
+      "component": "tabs",
+      "criterion": "TB-01",
+      "route": "/components/tabs/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 240,
+      "bytes": 21267,
+      "sha256": "2842bc0a35edaa53da00df07e075b8cf6b7e7fc395f5f8a5eba255a747790887",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-tabs-basic visible"
+      ]
+    },
+    {
+      "order": 62,
+      "file": "after-1244241__accordion-basic__zh__trading-light__default__1440x900__state.png",
+      "scene": "accordion-basic",
+      "component": "accordion",
+      "criterion": "AC-01",
+      "route": "/components/accordion/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 311,
+      "bytes": 22125,
+      "sha256": "d48b2f20a8fc31302b555fab72380e81a67168efa80806e0d2823bbe0789449f",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-accordion-basic visible"
+      ]
+    },
+    {
+      "order": 63,
+      "file": "after-1244241__collapsible-basic__zh__trading-light__default__1440x900__state.png",
+      "scene": "collapsible-basic",
+      "component": "collapsible",
+      "criterion": "CO-01",
+      "route": "/components/collapsible/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 206,
+      "bytes": 15385,
+      "sha256": "4f732ffdc800e70fc2d3b267b63f5d37633c0feacd2ca6ee8178f2154aa0b3e5",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-collapsible-basic visible"
+      ]
+    },
+    {
+      "order": 64,
+      "file": "after-1244241__breadcrumb-basic__zh__trading-light__default__1440x900__state.png",
+      "scene": "breadcrumb-basic",
+      "component": "breadcrumb",
+      "criterion": "BC-01",
+      "route": "/components/breadcrumb/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 202,
+      "bytes": 19903,
+      "sha256": "f13e3bd770576301f77ce8a1251622e32faf685d3b18f43eba3af08b161207d5",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-breadcrumb-basic visible"
+      ]
+    },
+    {
+      "order": 65,
+      "file": "after-1244241__pagination-basic__zh__trading-light__default__1440x900__state.png",
+      "scene": "pagination-basic",
+      "component": "pagination",
+      "criterion": "PN-01",
+      "route": "/components/pagination/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 286,
+      "bytes": 21619,
+      "sha256": "31700da2948497608abbdaf11e57890681483274970e4d4b23785ca9a3487582",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-pagination-basic visible"
+      ]
+    },
+    {
+      "order": 66,
+      "file": "after-1244241__panel-basic__zh__trading-light__default__1440x900__state.png",
+      "scene": "panel-basic",
+      "component": "panel",
+      "criterion": "PL-01",
+      "route": "/components/panel/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 530,
+      "bytes": 27356,
+      "sha256": "345bc8df19d7ed20cf59b5316918e22fdf01dbc79a45685faa6bb45e5ab65832",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-panel-basic visible"
+      ]
+    },
+    {
+      "order": 67,
+      "file": "after-1244241__toolbar-basic__zh__trading-light__default__1440x900__state.png",
+      "scene": "toolbar-basic",
+      "component": "toolbar",
+      "criterion": "TL-01",
+      "route": "/components/toolbar/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 210,
+      "bytes": 15385,
+      "sha256": "00c78dbbc57543c4a0dbe7ad7117fcce94f4799bd0f1c3d72b142148ac299d76",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-toolbar-basic visible"
+      ]
+    },
+    {
+      "order": 68,
+      "file": "after-1244241__resizable-basic__zh__trading-light__default__1440x900__state.png",
+      "scene": "resizable-basic",
+      "component": "resizable",
+      "criterion": "RS-01",
+      "route": "/components/resizable/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 390,
+      "bytes": 17109,
+      "sha256": "19f78de93ae33acc9c692913c7c2a617d26894bd140735aa044e2fabbc3e8428",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-resizable-basic visible"
+      ]
+    },
+    {
+      "order": 69,
+      "file": "after-1244241__table-basic__zh__trading-light__default__1440x900__state.png",
+      "scene": "table-basic",
+      "component": "table",
+      "criterion": "TA-01",
+      "route": "/components/table/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 323,
+      "bytes": 17923,
+      "sha256": "0cc4773682a2f6e359a7492bf7e132db424a597f1bce7f27095c808cb457f821",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-table-basic visible"
+      ]
+    },
+    {
+      "order": 70,
+      "file": "after-1244241__card-basic__zh__trading-light__default__1440x900__state.png",
+      "scene": "card-basic",
+      "component": "card",
+      "criterion": "CA-01",
+      "route": "/components/card/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 306,
+      "bytes": 19032,
+      "sha256": "358314c99a4b1cc1f13f29304956fb419933c1418b0755101bd133e879736fbe",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-card-basic visible"
+      ]
+    },
+    {
+      "order": 71,
+      "file": "after-1244241__description-list-basic__zh__trading-light__default__1440x900__state.png",
+      "scene": "description-list-basic",
+      "component": "description-list",
+      "criterion": "DS-01",
+      "route": "/components/description-list/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 254,
+      "bytes": 15515,
+      "sha256": "a250eba38588b02691231fa3b5705bb6da0980e92f4ed3c64ae97d0e0c923f3c",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-description-list-basic visible"
+      ]
+    },
+    {
+      "order": 72,
+      "file": "after-1244241__avatar-basic__zh__trading-light__default__1440x900__state.png",
+      "scene": "avatar-basic",
+      "component": "avatar",
+      "criterion": "AV-01",
+      "route": "/components/avatar/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 206,
+      "bytes": 15200,
+      "sha256": "eba2ba7e0948d18837937237792feae28e99d66fdeca2faefcf95f249783e006",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-avatar-basic visible"
+      ]
+    },
+    {
+      "order": 73,
+      "file": "after-1244241__badge-basic__zh__trading-light__default__1440x900__state.png",
+      "scene": "badge-basic",
+      "component": "badge",
+      "criterion": "BD-01",
+      "route": "/components/badge/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 190,
+      "bytes": 16521,
+      "sha256": "28d6e68dac685e70ac92ff37ad0bcc7ffbde6f0291949d32050ccd8bc4da7572",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-badge-basic visible"
+      ]
+    },
+    {
+      "order": 74,
+      "file": "after-1244241__kbd-basic__zh__trading-light__default__1440x900__state.png",
+      "scene": "kbd-basic",
+      "component": "kbd",
+      "criterion": "KB-01",
+      "route": "/components/kbd/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 192,
+      "bytes": 13056,
+      "sha256": "25490213bb8553a55d30a1e1df46849a4792e4db5e9cf1e34a1bc8f83e1e83cf",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-kbd-basic visible"
+      ]
+    },
+    {
+      "order": 75,
+      "file": "after-1244241__separator-basic__zh__trading-light__default__1440x900__state.png",
+      "scene": "separator-basic",
+      "component": "separator",
+      "criterion": "SE-01",
+      "route": "/components/separator/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 205,
+      "bytes": 13494,
+      "sha256": "89d1059a7f06c242e936273219d20f9fde070c74f3280ad7f3e4864957f81d04",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-separator-basic visible"
+      ]
+    },
+    {
+      "order": 76,
+      "file": "after-1244241__tabs-basic__zh__trading-light__comfortable__1440x900__state.png",
+      "scene": "tabs-basic",
+      "component": "tabs",
+      "criterion": "TB-01",
+      "route": "/components/tabs/",
+      "theme": "trading-light",
+      "density": "comfortable",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 244,
+      "bytes": 21180,
+      "sha256": "d1d326441e9ded5b23add10aa3d42484d3ec0f063bc8033333facdfbf5dfd177",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-tabs-basic visible"
+      ]
+    },
+    {
+      "order": 77,
+      "file": "after-1244241__accordion-basic__zh__trading-light__comfortable__1440x900__state.png",
+      "scene": "accordion-basic",
+      "component": "accordion",
+      "criterion": "AC-01",
+      "route": "/components/accordion/",
+      "theme": "trading-light",
+      "density": "comfortable",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 323,
+      "bytes": 22224,
+      "sha256": "55b348e909525d0127aded02feb4efbde62cf2145507c8431b11a5a77c564eb0",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-accordion-basic visible"
+      ]
+    },
+    {
+      "order": 78,
+      "file": "after-1244241__collapsible-basic__zh__trading-light__comfortable__1440x900__state.png",
+      "scene": "collapsible-basic",
+      "component": "collapsible",
+      "criterion": "CO-01",
+      "route": "/components/collapsible/",
+      "theme": "trading-light",
+      "density": "comfortable",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 210,
+      "bytes": 15322,
+      "sha256": "9057509edb6b3bae8f1b85d45823bf49e7e8327b748dd680f7c9e71acfbfa646",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-collapsible-basic visible"
+      ]
+    },
+    {
+      "order": 79,
+      "file": "after-1244241__breadcrumb-basic__zh__trading-light__comfortable__1440x900__state.png",
+      "scene": "breadcrumb-basic",
+      "component": "breadcrumb",
+      "criterion": "BC-01",
+      "route": "/components/breadcrumb/",
+      "theme": "trading-light",
+      "density": "comfortable",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 206,
+      "bytes": 19892,
+      "sha256": "a7b0599491d54fd3f87a50ecff294e30b0a78d4e0f96db962e15ba24ff4377c1",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-breadcrumb-basic visible"
+      ]
+    },
+    {
+      "order": 80,
+      "file": "after-1244241__pagination-basic__zh__trading-light__comfortable__1440x900__state.png",
+      "scene": "pagination-basic",
+      "component": "pagination",
+      "criterion": "PN-01",
+      "route": "/components/pagination/",
+      "theme": "trading-light",
+      "density": "comfortable",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 290,
+      "bytes": 21820,
+      "sha256": "c3c641e5d671a7db135ce49fe21a58379f0d9131dfff1ec04755a5286c556087",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-pagination-basic visible"
+      ]
+    },
+    {
+      "order": 81,
+      "file": "after-1244241__panel-basic__zh__trading-light__comfortable__1440x900__state.png",
+      "scene": "panel-basic",
+      "component": "panel",
+      "criterion": "PL-01",
+      "route": "/components/panel/",
+      "theme": "trading-light",
+      "density": "comfortable",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 530,
+      "bytes": 27466,
+      "sha256": "bfc563b12266a00d427ee296bfa401e0abdf9c8fbeb89af58b0d46ebb5abe26a",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-panel-basic visible"
+      ]
+    },
+    {
+      "order": 82,
+      "file": "after-1244241__toolbar-basic__zh__trading-light__comfortable__1440x900__state.png",
+      "scene": "toolbar-basic",
+      "component": "toolbar",
+      "criterion": "TL-01",
+      "route": "/components/toolbar/",
+      "theme": "trading-light",
+      "density": "comfortable",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 214,
+      "bytes": 15505,
+      "sha256": "b369bad78b1da8683620e509c4b6c531514d863a925c5dbb70c9f62d84729d8e",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-toolbar-basic visible"
+      ]
+    },
+    {
+      "order": 83,
+      "file": "after-1244241__resizable-basic__zh__trading-light__comfortable__1440x900__state.png",
+      "scene": "resizable-basic",
+      "component": "resizable",
+      "criterion": "RS-01",
+      "route": "/components/resizable/",
+      "theme": "trading-light",
+      "density": "comfortable",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 390,
+      "bytes": 17109,
+      "sha256": "19f78de93ae33acc9c692913c7c2a617d26894bd140735aa044e2fabbc3e8428",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-resizable-basic visible"
+      ]
+    },
+    {
+      "order": 84,
+      "file": "after-1244241__table-basic__zh__trading-light__comfortable__1440x900__state.png",
+      "scene": "table-basic",
+      "component": "table",
+      "criterion": "TA-01",
+      "route": "/components/table/",
+      "theme": "trading-light",
+      "density": "comfortable",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 339,
+      "bytes": 18069,
+      "sha256": "db5664d21ba26ca98af3adff52f844a6d0ed51323dc1a149485cdf40208ce315",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-table-basic visible"
+      ]
+    },
+    {
+      "order": 85,
+      "file": "after-1244241__card-basic__zh__trading-light__comfortable__1440x900__state.png",
+      "scene": "card-basic",
+      "component": "card",
+      "criterion": "CA-01",
+      "route": "/components/card/",
+      "theme": "trading-light",
+      "density": "comfortable",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 314,
+      "bytes": 19077,
+      "sha256": "a908e7362230e4f99c354bb3936804390f9676a24729033d5352bf4806189507",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-card-basic visible"
+      ]
+    },
+    {
+      "order": 86,
+      "file": "after-1244241__description-list-basic__zh__trading-light__comfortable__1440x900__state.png",
+      "scene": "description-list-basic",
+      "component": "description-list",
+      "criterion": "DS-01",
+      "route": "/components/description-list/",
+      "theme": "trading-light",
+      "density": "comfortable",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 254,
+      "bytes": 15515,
+      "sha256": "a250eba38588b02691231fa3b5705bb6da0980e92f4ed3c64ae97d0e0c923f3c",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-description-list-basic visible"
+      ]
+    },
+    {
+      "order": 87,
+      "file": "after-1244241__avatar-basic__zh__trading-light__comfortable__1440x900__state.png",
+      "scene": "avatar-basic",
+      "component": "avatar",
+      "criterion": "AV-01",
+      "route": "/components/avatar/",
+      "theme": "trading-light",
+      "density": "comfortable",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 206,
+      "bytes": 15200,
+      "sha256": "eba2ba7e0948d18837937237792feae28e99d66fdeca2faefcf95f249783e006",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-avatar-basic visible"
+      ]
+    },
+    {
+      "order": 88,
+      "file": "after-1244241__badge-basic__zh__trading-light__comfortable__1440x900__state.png",
+      "scene": "badge-basic",
+      "component": "badge",
+      "criterion": "BD-01",
+      "route": "/components/badge/",
+      "theme": "trading-light",
+      "density": "comfortable",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 190,
+      "bytes": 16521,
+      "sha256": "28d6e68dac685e70ac92ff37ad0bcc7ffbde6f0291949d32050ccd8bc4da7572",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-badge-basic visible"
+      ]
+    },
+    {
+      "order": 89,
+      "file": "after-1244241__kbd-basic__zh__trading-light__comfortable__1440x900__state.png",
+      "scene": "kbd-basic",
+      "component": "kbd",
+      "criterion": "KB-01",
+      "route": "/components/kbd/",
+      "theme": "trading-light",
+      "density": "comfortable",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 192,
+      "bytes": 13056,
+      "sha256": "25490213bb8553a55d30a1e1df46849a4792e4db5e9cf1e34a1bc8f83e1e83cf",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-kbd-basic visible"
+      ]
+    },
+    {
+      "order": 90,
+      "file": "after-1244241__separator-basic__zh__trading-light__comfortable__1440x900__state.png",
+      "scene": "separator-basic",
+      "component": "separator",
+      "criterion": "SE-01",
+      "route": "/components/separator/",
+      "theme": "trading-light",
+      "density": "comfortable",
+      "viewport": "1440x900",
+      "state": "state",
+      "lang": "zh",
+      "width": 840,
+      "height": 205,
+      "bytes": 13494,
+      "sha256": "89d1059a7f06c242e936273219d20f9fde070c74f3280ad7f3e4864957f81d04",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-separator-basic visible"
+      ]
+    },
+    {
+      "order": 91,
+      "file": "after-1244241__tabs-basic__zh__trading-dark__default__390x844__state.png",
+      "scene": "tabs-basic",
+      "component": "tabs",
+      "criterion": "TB-01",
+      "route": "/components/tabs/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "state",
+      "lang": "zh",
+      "width": 358,
+      "height": 229,
+      "bytes": 20183,
+      "sha256": "fc81ecb8f6757f1e6c6c84bd2d556d4003f1f0ad5df1176c50ace961e2907f2e",
+      "overflow": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-tabs-basic inside 390x844"
+      ]
+    },
+    {
+      "order": 92,
+      "file": "after-1244241__accordion-basic__zh__trading-dark__default__390x844__state.png",
+      "scene": "accordion-basic",
+      "component": "accordion",
+      "criterion": "AC-01",
+      "route": "/components/accordion/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "state",
+      "lang": "zh",
+      "width": 358,
+      "height": 299,
+      "bytes": 20313,
+      "sha256": "0c809776f9372b87709761959eca2704abe20142b95b9826d592a102507e8a39",
+      "overflow": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-accordion-basic inside 390x844"
+      ]
+    },
+    {
+      "order": 93,
+      "file": "after-1244241__collapsible-basic__zh__trading-dark__default__390x844__state.png",
+      "scene": "collapsible-basic",
+      "component": "collapsible",
+      "criterion": "CO-01",
+      "route": "/components/collapsible/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "state",
+      "lang": "zh",
+      "width": 358,
+      "height": 174,
+      "bytes": 14114,
+      "sha256": "ae38d48236938eebd587fa6c444a69cd155ae8a22b395e75d0646db1506fe749",
+      "overflow": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-collapsible-basic inside 390x844"
+      ]
+    },
+    {
+      "order": 94,
+      "file": "after-1244241__breadcrumb-basic__zh__trading-dark__default__390x844__state.png",
+      "scene": "breadcrumb-basic",
+      "component": "breadcrumb",
+      "criterion": "BC-01",
+      "route": "/components/breadcrumb/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "state",
+      "lang": "zh",
+      "width": 358,
+      "height": 191,
+      "bytes": 18881,
+      "sha256": "0b8a18fc3b950753ab2b55fd7836e7bde96b15b95d10560176ea814392f0bd2f",
+      "overflow": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-breadcrumb-basic inside 390x844"
+      ]
+    },
+    {
+      "order": 95,
+      "file": "after-1244241__pagination-basic__zh__trading-dark__default__390x844__state.png",
+      "scene": "pagination-basic",
+      "component": "pagination",
+      "criterion": "PN-01",
+      "route": "/components/pagination/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "state",
+      "lang": "zh",
+      "width": 358,
+      "height": 274,
+      "bytes": 20536,
+      "sha256": "8d4445837485f6bab76295abf1bbedc609de918634f749e6d8e582948b55f70c",
+      "overflow": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-pagination-basic inside 390x844"
+      ]
+    },
+    {
+      "order": 96,
+      "file": "after-1244241__panel-basic__zh__trading-dark__default__390x844__state.png",
+      "scene": "panel-basic",
+      "component": "panel",
+      "criterion": "PL-01",
+      "route": "/components/panel/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "state",
+      "lang": "zh",
+      "width": 358,
+      "height": 519,
+      "bytes": 24884,
+      "sha256": "a90b415cdeb03540c5a60d0fad7fe5002f9651ea812db5bdc3f3016d6fdbb784",
+      "overflow": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-panel-basic inside 390x844"
+      ]
+    },
+    {
+      "order": 97,
+      "file": "after-1244241__toolbar-basic__zh__trading-dark__default__390x844__state.png",
+      "scene": "toolbar-basic",
+      "component": "toolbar",
+      "criterion": "TL-01",
+      "route": "/components/toolbar/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "state",
+      "lang": "zh",
+      "width": 358,
+      "height": 178,
+      "bytes": 14190,
+      "sha256": "38a15d89631855b182ee7d022ad3683681aa96091829f4ad9cd504eddc9c24e9",
+      "overflow": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-toolbar-basic inside 390x844"
+      ]
+    },
+    {
+      "order": 98,
+      "file": "after-1244241__resizable-basic__zh__trading-dark__default__390x844__state.png",
+      "scene": "resizable-basic",
+      "component": "resizable",
+      "criterion": "RS-01",
+      "route": "/components/resizable/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "state",
+      "lang": "zh",
+      "width": 358,
+      "height": 358,
+      "bytes": 15222,
+      "sha256": "6b9b719711862ad589758b4533b7764723fbcf7b15ff29b3701dc0df0b987ded",
+      "overflow": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-resizable-basic inside 390x844"
+      ]
+    },
+    {
+      "order": 99,
+      "file": "after-1244241__table-basic__zh__trading-dark__default__390x844__state.png",
+      "scene": "table-basic",
+      "component": "table",
+      "criterion": "TA-01",
+      "route": "/components/table/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "state",
+      "lang": "zh",
+      "width": 358,
+      "height": 292,
+      "bytes": 16538,
+      "sha256": "7c06d8f17094d1e5e677ef0aa5ac70a1b0ba3c145c939eccd7287291f86f679d",
+      "overflow": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-table-basic inside 390x844"
+      ]
+    },
+    {
+      "order": 100,
+      "file": "after-1244241__card-basic__zh__trading-dark__default__390x844__state.png",
+      "scene": "card-basic",
+      "component": "card",
+      "criterion": "CA-01",
+      "route": "/components/card/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "state",
+      "lang": "zh",
+      "width": 358,
+      "height": 275,
+      "bytes": 17457,
+      "sha256": "c3fe35b1f4cfdf8ce1a30221282a7887880c8eea812ef8830691192f65dc5c4b",
+      "overflow": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-card-basic inside 390x844"
+      ]
+    },
+    {
+      "order": 101,
+      "file": "after-1244241__description-list-basic__zh__trading-dark__default__390x844__state.png",
+      "scene": "description-list-basic",
+      "component": "description-list",
+      "criterion": "DS-01",
+      "route": "/components/description-list/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "state",
+      "lang": "zh",
+      "width": 358,
+      "height": 223,
+      "bytes": 14390,
+      "sha256": "60f4af9bcde76a593208c76c5be5227098d288fff31849c834e85682524e5ce8",
+      "overflow": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-description-list-basic inside 390x844"
+      ]
+    },
+    {
+      "order": 102,
+      "file": "after-1244241__avatar-basic__zh__trading-dark__default__390x844__state.png",
+      "scene": "avatar-basic",
+      "component": "avatar",
+      "criterion": "AV-01",
+      "route": "/components/avatar/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "state",
+      "lang": "zh",
+      "width": 358,
+      "height": 175,
+      "bytes": 14039,
+      "sha256": "25bd8fef4aa2c3988ec83a9eae646841a8062d73cfbc873fcab9b480727a6f9a",
+      "overflow": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-avatar-basic inside 390x844"
+      ]
+    },
+    {
+      "order": 103,
+      "file": "after-1244241__badge-basic__zh__trading-dark__default__390x844__state.png",
+      "scene": "badge-basic",
+      "component": "badge",
+      "criterion": "BD-01",
+      "route": "/components/badge/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "state",
+      "lang": "zh",
+      "width": 358,
+      "height": 158,
+      "bytes": 15259,
+      "sha256": "ec47c8409250e0e7ae4e1ca576db56eee1748b48e8a65b98dd7978cb89e1476b",
+      "overflow": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-badge-basic inside 390x844"
+      ]
+    },
+    {
+      "order": 104,
+      "file": "after-1244241__kbd-basic__zh__trading-dark__default__390x844__state.png",
+      "scene": "kbd-basic",
+      "component": "kbd",
+      "criterion": "KB-01",
+      "route": "/components/kbd/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "state",
+      "lang": "zh",
+      "width": 358,
+      "height": 160,
+      "bytes": 12089,
+      "sha256": "d69be0ae57354668550f306ac08cae0a24a2bbb0f5d83fe6dd2616497afd9123",
+      "overflow": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-kbd-basic inside 390x844"
+      ]
+    },
+    {
+      "order": 105,
+      "file": "after-1244241__separator-basic__zh__trading-dark__default__390x844__state.png",
+      "scene": "separator-basic",
+      "component": "separator",
+      "criterion": "SE-01",
+      "route": "/components/separator/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "state",
+      "lang": "zh",
+      "width": 358,
+      "height": 173,
+      "bytes": 12531,
+      "sha256": "0b57c7038e977d5e455e8c87070aa01afd8a2bccd49c611a35d5300c48e4c339",
+      "overflow": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-separator-basic inside 390x844"
+      ]
+    },
+    {
+      "order": 106,
+      "file": "after-1244241__tabs-basic__zh__trading-light__default__390x844__state.png",
+      "scene": "tabs-basic",
+      "component": "tabs",
+      "criterion": "TB-01",
+      "route": "/components/tabs/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "state",
+      "lang": "zh",
+      "width": 358,
+      "height": 229,
+      "bytes": 20087,
+      "sha256": "e485a98b51cb29a193cd328d5f5813dba920b4a8726848912777356d37e4c41f",
+      "overflow": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-tabs-basic inside 390x844"
+      ]
+    },
+    {
+      "order": 107,
+      "file": "after-1244241__accordion-basic__zh__trading-light__default__390x844__state.png",
+      "scene": "accordion-basic",
+      "component": "accordion",
+      "criterion": "AC-01",
+      "route": "/components/accordion/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "state",
+      "lang": "zh",
+      "width": 358,
+      "height": 299,
+      "bytes": 20259,
+      "sha256": "b5f592902f46eb8c2f7ca5afdb8049e9df976cd7e28acec3acaa648d2a9e181b",
+      "overflow": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-accordion-basic inside 390x844"
+      ]
+    },
+    {
+      "order": 108,
+      "file": "after-1244241__collapsible-basic__zh__trading-light__default__390x844__state.png",
+      "scene": "collapsible-basic",
+      "component": "collapsible",
+      "criterion": "CO-01",
+      "route": "/components/collapsible/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "state",
+      "lang": "zh",
+      "width": 358,
+      "height": 174,
+      "bytes": 14177,
+      "sha256": "26fb9d6329c1c5927eef143cc4f7211fda1ef4113b3c0c37b8f97e7c4422ef31",
+      "overflow": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-collapsible-basic inside 390x844"
+      ]
+    },
+    {
+      "order": 109,
+      "file": "after-1244241__breadcrumb-basic__zh__trading-light__default__390x844__state.png",
+      "scene": "breadcrumb-basic",
+      "component": "breadcrumb",
+      "criterion": "BC-01",
+      "route": "/components/breadcrumb/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "state",
+      "lang": "zh",
+      "width": 358,
+      "height": 191,
+      "bytes": 18982,
+      "sha256": "2a3760aa5f25dd4f02609d9eeaf92cecf9e2fc208e8d651850604bc83fe60084",
+      "overflow": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-breadcrumb-basic inside 390x844"
+      ]
+    },
+    {
+      "order": 110,
+      "file": "after-1244241__pagination-basic__zh__trading-light__default__390x844__state.png",
+      "scene": "pagination-basic",
+      "component": "pagination",
+      "criterion": "PN-01",
+      "route": "/components/pagination/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "state",
+      "lang": "zh",
+      "width": 358,
+      "height": 274,
+      "bytes": 20499,
+      "sha256": "ec731c91a41a69d1a36c5b0f8d25b86b9b35fe22d9140fe5492090bb1bc8e677",
+      "overflow": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-pagination-basic inside 390x844"
+      ]
+    },
+    {
+      "order": 111,
+      "file": "after-1244241__panel-basic__zh__trading-light__default__390x844__state.png",
+      "scene": "panel-basic",
+      "component": "panel",
+      "criterion": "PL-01",
+      "route": "/components/panel/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "state",
+      "lang": "zh",
+      "width": 358,
+      "height": 519,
+      "bytes": 24821,
+      "sha256": "415e3db576c092817ddc16dc27aabde3b2413597d9bfbe69863840b86c62927e",
+      "overflow": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-panel-basic inside 390x844"
+      ]
+    },
+    {
+      "order": 112,
+      "file": "after-1244241__toolbar-basic__zh__trading-light__default__390x844__state.png",
+      "scene": "toolbar-basic",
+      "component": "toolbar",
+      "criterion": "TL-01",
+      "route": "/components/toolbar/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "state",
+      "lang": "zh",
+      "width": 358,
+      "height": 178,
+      "bytes": 14203,
+      "sha256": "44dcf48fcdb3c0635b1abbd66a44370266291220113f8e93a2214395e6472495",
+      "overflow": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-toolbar-basic inside 390x844"
+      ]
+    },
+    {
+      "order": 113,
+      "file": "after-1244241__resizable-basic__zh__trading-light__default__390x844__state.png",
+      "scene": "resizable-basic",
+      "component": "resizable",
+      "criterion": "RS-01",
+      "route": "/components/resizable/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "state",
+      "lang": "zh",
+      "width": 358,
+      "height": 358,
+      "bytes": 15324,
+      "sha256": "f5eb7f69cc5e612bfe961abf6252524aa5edafb49b2dc76f663bcc1c054d9dd9",
+      "overflow": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-resizable-basic inside 390x844"
+      ]
+    },
+    {
+      "order": 114,
+      "file": "after-1244241__table-basic__zh__trading-light__default__390x844__state.png",
+      "scene": "table-basic",
+      "component": "table",
+      "criterion": "TA-01",
+      "route": "/components/table/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "state",
+      "lang": "zh",
+      "width": 358,
+      "height": 292,
+      "bytes": 16514,
+      "sha256": "2a6df90ec5d2108def66e251eda88143c96135671375c02384a6dbb6af49c97c",
+      "overflow": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-table-basic inside 390x844"
+      ]
+    },
+    {
+      "order": 115,
+      "file": "after-1244241__card-basic__zh__trading-light__default__390x844__state.png",
+      "scene": "card-basic",
+      "component": "card",
+      "criterion": "CA-01",
+      "route": "/components/card/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "state",
+      "lang": "zh",
+      "width": 358,
+      "height": 275,
+      "bytes": 17519,
+      "sha256": "b929fc16d9147db282673feca5799b3676d543f9cc944f458d235e0c9928f8b0",
+      "overflow": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-card-basic inside 390x844"
+      ]
+    },
+    {
+      "order": 116,
+      "file": "after-1244241__description-list-basic__zh__trading-light__default__390x844__state.png",
+      "scene": "description-list-basic",
+      "component": "description-list",
+      "criterion": "DS-01",
+      "route": "/components/description-list/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "state",
+      "lang": "zh",
+      "width": 358,
+      "height": 223,
+      "bytes": 14368,
+      "sha256": "1d5832cd30c821db5591f74f6b6c0de0b6ebdaeb79c68c697be277e71a41124c",
+      "overflow": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-description-list-basic inside 390x844"
+      ]
+    },
+    {
+      "order": 117,
+      "file": "after-1244241__avatar-basic__zh__trading-light__default__390x844__state.png",
+      "scene": "avatar-basic",
+      "component": "avatar",
+      "criterion": "AV-01",
+      "route": "/components/avatar/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "state",
+      "lang": "zh",
+      "width": 358,
+      "height": 175,
+      "bytes": 13995,
+      "sha256": "854e38a49405c268dceb23bdfcc406366d6e300fd80c4f8d571cde88835469cf",
+      "overflow": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-avatar-basic inside 390x844"
+      ]
+    },
+    {
+      "order": 118,
+      "file": "after-1244241__badge-basic__zh__trading-light__default__390x844__state.png",
+      "scene": "badge-basic",
+      "component": "badge",
+      "criterion": "BD-01",
+      "route": "/components/badge/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "state",
+      "lang": "zh",
+      "width": 358,
+      "height": 158,
+      "bytes": 15255,
+      "sha256": "c4e27680b82af6282ac2b4d9bd547527884915ab1404e78f2436cfc721feac3d",
+      "overflow": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-badge-basic inside 390x844"
+      ]
+    },
+    {
+      "order": 119,
+      "file": "after-1244241__kbd-basic__zh__trading-light__default__390x844__state.png",
+      "scene": "kbd-basic",
+      "component": "kbd",
+      "criterion": "KB-01",
+      "route": "/components/kbd/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "state",
+      "lang": "zh",
+      "width": 358,
+      "height": 160,
+      "bytes": 12194,
+      "sha256": "a7c9f4e9072dcef2e87de4ff05b5351414ea76d55af8c81ec544bd298528011f",
+      "overflow": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-kbd-basic inside 390x844"
+      ]
+    },
+    {
+      "order": 120,
+      "file": "after-1244241__separator-basic__zh__trading-light__default__390x844__state.png",
+      "scene": "separator-basic",
+      "component": "separator",
+      "criterion": "SE-01",
+      "route": "/components/separator/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "state",
+      "lang": "zh",
+      "width": 358,
+      "height": 173,
+      "bytes": 12518,
+      "sha256": "306ee30856ce3e7799ea30e502ed317312356f83cdf7a376a427ec36587b973c",
+      "overflow": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-separator-basic inside 390x844"
+      ]
+    },
+    {
+      "order": 121,
+      "file": "after-1244241__tabs-basic__zh__trading-dark__default__320x844__state.png",
+      "scene": "tabs-basic",
+      "component": "tabs",
+      "criterion": "TB-01",
+      "route": "/components/tabs/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "320x844",
+      "state": "state",
+      "lang": "zh",
+      "width": 288,
+      "height": 228,
+      "bytes": 19977,
+      "sha256": "27ca50604b4c748861b31a5ce7ffa0be4805e62506f3d8776a611f495bdfcb1d",
+      "overflow": {
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-tabs-basic inside 320x844"
+      ]
+    },
+    {
+      "order": 122,
+      "file": "after-1244241__accordion-basic__zh__trading-dark__default__320x844__state.png",
+      "scene": "accordion-basic",
+      "component": "accordion",
+      "criterion": "AC-01",
+      "route": "/components/accordion/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "320x844",
+      "state": "state",
+      "lang": "zh",
+      "width": 288,
+      "height": 318,
+      "bytes": 20278,
+      "sha256": "ea1f7ef4b9c0d0a0af20413f3c14280ed6601daa82abcc6db36fbc3196ff3654",
+      "overflow": {
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-accordion-basic inside 320x844"
+      ]
+    },
+    {
+      "order": 123,
+      "file": "after-1244241__collapsible-basic__zh__trading-dark__default__320x844__state.png",
+      "scene": "collapsible-basic",
+      "component": "collapsible",
+      "criterion": "CO-01",
+      "route": "/components/collapsible/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "320x844",
+      "state": "state",
+      "lang": "zh",
+      "width": 288,
+      "height": 195,
+      "bytes": 14032,
+      "sha256": "6072796c19c61adf1e8a97416bc2aaf1a74080b2632f8e758eadca5cc8531d4e",
+      "overflow": {
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-collapsible-basic inside 320x844"
+      ]
+    },
+    {
+      "order": 124,
+      "file": "after-1244241__breadcrumb-basic__zh__trading-dark__default__320x844__state.png",
+      "scene": "breadcrumb-basic",
+      "component": "breadcrumb",
+      "criterion": "BC-01",
+      "route": "/components/breadcrumb/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "320x844",
+      "state": "state",
+      "lang": "zh",
+      "width": 288,
+      "height": 247,
+      "bytes": 19126,
+      "sha256": "b956e07f77561e90699afd1c09a4897fbb6c00af7f998a023736f14db6ce4c91",
+      "overflow": {
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-breadcrumb-basic inside 320x844"
+      ]
+    },
+    {
+      "order": 125,
+      "file": "after-1244241__pagination-basic__zh__trading-dark__default__320x844__state.png",
+      "scene": "pagination-basic",
+      "component": "pagination",
+      "criterion": "PN-01",
+      "route": "/components/pagination/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "320x844",
+      "state": "state",
+      "lang": "zh",
+      "width": 288,
+      "height": 310,
+      "bytes": 20586,
+      "sha256": "a5791224a770de81fb5ccfeb4ad221c30bfe9ad7b20b89ab84426f737110c87d",
+      "overflow": {
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-pagination-basic inside 320x844"
+      ]
+    },
+    {
+      "order": 126,
+      "file": "after-1244241__panel-basic__zh__trading-dark__default__320x844__state.png",
+      "scene": "panel-basic",
+      "component": "panel",
+      "criterion": "PL-01",
+      "route": "/components/panel/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "320x844",
+      "state": "state",
+      "lang": "zh",
+      "width": 288,
+      "height": 519,
+      "bytes": 24248,
+      "sha256": "2bfaff70fb7a71740c0c225260f94d1ee77aa8e24eef64944b10bbab61de2ed6",
+      "overflow": {
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-panel-basic inside 320x844"
+      ]
+    },
+    {
+      "order": 127,
+      "file": "after-1244241__toolbar-basic__zh__trading-dark__default__320x844__state.png",
+      "scene": "toolbar-basic",
+      "component": "toolbar",
+      "criterion": "TL-01",
+      "route": "/components/toolbar/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "320x844",
+      "state": "state",
+      "lang": "zh",
+      "width": 288,
+      "height": 198,
+      "bytes": 14181,
+      "sha256": "a900b7387cc2a425e0f245b66f01679bf5dab9b0617ca07f924cbba942c1ed94",
+      "overflow": {
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-toolbar-basic inside 320x844"
+      ]
+    },
+    {
+      "order": 128,
+      "file": "after-1244241__resizable-basic__zh__trading-dark__default__320x844__state.png",
+      "scene": "resizable-basic",
+      "component": "resizable",
+      "criterion": "RS-01",
+      "route": "/components/resizable/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "320x844",
+      "state": "state",
+      "lang": "zh",
+      "width": 288,
+      "height": 378,
+      "bytes": 15128,
+      "sha256": "b0ebc3bd4b1027b566a1e70819eb4f63c14c9df3a643fa257b88ce6811592243",
+      "overflow": {
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-resizable-basic inside 320x844"
+      ]
+    },
+    {
+      "order": 129,
+      "file": "after-1244241__table-basic__zh__trading-dark__default__320x844__state.png",
+      "scene": "table-basic",
+      "component": "table",
+      "criterion": "TA-01",
+      "route": "/components/table/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "320x844",
+      "state": "state",
+      "lang": "zh",
+      "width": 288,
+      "height": 292,
+      "bytes": 16342,
+      "sha256": "ca305c7f299a46b7e56f9a5feddcc1f7d8d7bcf1c5a17f6d595a5841c52404ef",
+      "overflow": {
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-table-basic inside 320x844"
+      ]
+    },
+    {
+      "order": 130,
+      "file": "after-1244241__card-basic__zh__trading-dark__default__320x844__state.png",
+      "scene": "card-basic",
+      "component": "card",
+      "criterion": "CA-01",
+      "route": "/components/card/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "320x844",
+      "state": "state",
+      "lang": "zh",
+      "width": 288,
+      "height": 274,
+      "bytes": 17124,
+      "sha256": "26feeeda2b060ab65b79fb4807ddde2588b14e823e206de88feea76d505b42f5",
+      "overflow": {
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-card-basic inside 320x844"
+      ]
+    },
+    {
+      "order": 131,
+      "file": "after-1244241__description-list-basic__zh__trading-dark__default__320x844__state.png",
+      "scene": "description-list-basic",
+      "component": "description-list",
+      "criterion": "DS-01",
+      "route": "/components/description-list/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "320x844",
+      "state": "state",
+      "lang": "zh",
+      "width": 288,
+      "height": 222,
+      "bytes": 14149,
+      "sha256": "8dc74b91460c72a68aa4bd682d46a0280e29678e2dc7cf2dd99d1102e5d8cc48",
+      "overflow": {
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-description-list-basic inside 320x844"
+      ]
+    },
+    {
+      "order": 132,
+      "file": "after-1244241__avatar-basic__zh__trading-dark__default__320x844__state.png",
+      "scene": "avatar-basic",
+      "component": "avatar",
+      "criterion": "AV-01",
+      "route": "/components/avatar/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "320x844",
+      "state": "state",
+      "lang": "zh",
+      "width": 288,
+      "height": 195,
+      "bytes": 14048,
+      "sha256": "95388da4cbf2fde1c8a41e43608fcddf7920664a9bce0af10a322ec6f952fc67",
+      "overflow": {
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-avatar-basic inside 320x844"
+      ]
+    },
+    {
+      "order": 133,
+      "file": "after-1244241__badge-basic__zh__trading-dark__default__320x844__state.png",
+      "scene": "badge-basic",
+      "component": "badge",
+      "criterion": "BD-01",
+      "route": "/components/badge/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "320x844",
+      "state": "state",
+      "lang": "zh",
+      "width": 288,
+      "height": 186,
+      "bytes": 15394,
+      "sha256": "446df0cb2b1f166b5785946b34030c0244a10b8d63fa560b31f9dd20e42f7ad3",
+      "overflow": {
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-badge-basic inside 320x844"
+      ]
+    },
+    {
+      "order": 134,
+      "file": "after-1244241__kbd-basic__zh__trading-dark__default__320x844__state.png",
+      "scene": "kbd-basic",
+      "component": "kbd",
+      "criterion": "KB-01",
+      "route": "/components/kbd/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "320x844",
+      "state": "state",
+      "lang": "zh",
+      "width": 288,
+      "height": 160,
+      "bytes": 11897,
+      "sha256": "fe0605a48f5df91681f40b721b25e09ddffba865572c213efa7866584e7d4e3f",
+      "overflow": {
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-kbd-basic inside 320x844"
+      ]
+    },
+    {
+      "order": 135,
+      "file": "after-1244241__separator-basic__zh__trading-dark__default__320x844__state.png",
+      "scene": "separator-basic",
+      "component": "separator",
+      "criterion": "SE-01",
+      "route": "/components/separator/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "320x844",
+      "state": "state",
+      "lang": "zh",
+      "width": 288,
+      "height": 173,
+      "bytes": 12353,
+      "sha256": "ccfe9e3f1d808e1cea5c24cb9b92591b392f866937bb2cdcff5f72c346942ca2",
+      "overflow": {
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-separator-basic inside 320x844"
+      ]
+    },
+    {
+      "order": 136,
+      "file": "after-1244241__tabs-basic__zh__trading-light__default__320x844__state.png",
+      "scene": "tabs-basic",
+      "component": "tabs",
+      "criterion": "TB-01",
+      "route": "/components/tabs/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "320x844",
+      "state": "state",
+      "lang": "zh",
+      "width": 288,
+      "height": 228,
+      "bytes": 19949,
+      "sha256": "66a5dcaefa113b38abc1a7c2065e6d7b174f47a0f58ea95b7165bf0ccd49e4d1",
+      "overflow": {
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-tabs-basic inside 320x844"
+      ]
+    },
+    {
+      "order": 137,
+      "file": "after-1244241__accordion-basic__zh__trading-light__default__320x844__state.png",
+      "scene": "accordion-basic",
+      "component": "accordion",
+      "criterion": "AC-01",
+      "route": "/components/accordion/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "320x844",
+      "state": "state",
+      "lang": "zh",
+      "width": 288,
+      "height": 318,
+      "bytes": 20246,
+      "sha256": "5747b9ca75f5e79c2634755ab1adb76a60dda302a5a0e25f9b9e42191c448ef6",
+      "overflow": {
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-accordion-basic inside 320x844"
+      ]
+    },
+    {
+      "order": 138,
+      "file": "after-1244241__collapsible-basic__zh__trading-light__default__320x844__state.png",
+      "scene": "collapsible-basic",
+      "component": "collapsible",
+      "criterion": "CO-01",
+      "route": "/components/collapsible/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "320x844",
+      "state": "state",
+      "lang": "zh",
+      "width": 288,
+      "height": 195,
+      "bytes": 14138,
+      "sha256": "d165f0e41e8f7c68f54a47958b1d312f0ed6e22bd89eedd9cc8dd1d13031ff47",
+      "overflow": {
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-collapsible-basic inside 320x844"
+      ]
+    },
+    {
+      "order": 139,
+      "file": "after-1244241__breadcrumb-basic__zh__trading-light__default__320x844__state.png",
+      "scene": "breadcrumb-basic",
+      "component": "breadcrumb",
+      "criterion": "BC-01",
+      "route": "/components/breadcrumb/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "320x844",
+      "state": "state",
+      "lang": "zh",
+      "width": 288,
+      "height": 247,
+      "bytes": 19194,
+      "sha256": "e8b0e007e25b3664a696f8037d004b56932c6b738b2ef75bd0eefcf9e9bf4c93",
+      "overflow": {
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-breadcrumb-basic inside 320x844"
+      ]
+    },
+    {
+      "order": 140,
+      "file": "after-1244241__pagination-basic__zh__trading-light__default__320x844__state.png",
+      "scene": "pagination-basic",
+      "component": "pagination",
+      "criterion": "PN-01",
+      "route": "/components/pagination/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "320x844",
+      "state": "state",
+      "lang": "zh",
+      "width": 288,
+      "height": 310,
+      "bytes": 20431,
+      "sha256": "a3a7380580be7752c580dce4ebbf43d6b28e41f8c66cc87baf1e9a0b6d41b331",
+      "overflow": {
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-pagination-basic inside 320x844"
+      ]
+    },
+    {
+      "order": 141,
+      "file": "after-1244241__panel-basic__zh__trading-light__default__320x844__state.png",
+      "scene": "panel-basic",
+      "component": "panel",
+      "criterion": "PL-01",
+      "route": "/components/panel/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "320x844",
+      "state": "state",
+      "lang": "zh",
+      "width": 288,
+      "height": 519,
+      "bytes": 24110,
+      "sha256": "039fa98a3800c6c84a17e85266658c3cc2f6702ba9459150a89bcf1041e12050",
+      "overflow": {
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-panel-basic inside 320x844"
+      ]
+    },
+    {
+      "order": 142,
+      "file": "after-1244241__toolbar-basic__zh__trading-light__default__320x844__state.png",
+      "scene": "toolbar-basic",
+      "component": "toolbar",
+      "criterion": "TL-01",
+      "route": "/components/toolbar/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "320x844",
+      "state": "state",
+      "lang": "zh",
+      "width": 288,
+      "height": 198,
+      "bytes": 14178,
+      "sha256": "2854f0d6bbe888dbd119b79508b7f7ffcfd1910d71601f81836339ecf8653687",
+      "overflow": {
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-toolbar-basic inside 320x844"
+      ]
+    },
+    {
+      "order": 143,
+      "file": "after-1244241__resizable-basic__zh__trading-light__default__320x844__state.png",
+      "scene": "resizable-basic",
+      "component": "resizable",
+      "criterion": "RS-01",
+      "route": "/components/resizable/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "320x844",
+      "state": "state",
+      "lang": "zh",
+      "width": 288,
+      "height": 378,
+      "bytes": 15145,
+      "sha256": "314805d4313396813641913a5e7d8265a44a60eb1de2a4438b62caf453489aa5",
+      "overflow": {
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-resizable-basic inside 320x844"
+      ]
+    },
+    {
+      "order": 144,
+      "file": "after-1244241__table-basic__zh__trading-light__default__320x844__state.png",
+      "scene": "table-basic",
+      "component": "table",
+      "criterion": "TA-01",
+      "route": "/components/table/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "320x844",
+      "state": "state",
+      "lang": "zh",
+      "width": 288,
+      "height": 292,
+      "bytes": 16280,
+      "sha256": "284a7db3b7555235d7e12556ef8edda6e260edd27a527f788a4cd4378415b513",
+      "overflow": {
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-table-basic inside 320x844"
+      ]
+    },
+    {
+      "order": 145,
+      "file": "after-1244241__card-basic__zh__trading-light__default__320x844__state.png",
+      "scene": "card-basic",
+      "component": "card",
+      "criterion": "CA-01",
+      "route": "/components/card/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "320x844",
+      "state": "state",
+      "lang": "zh",
+      "width": 288,
+      "height": 274,
+      "bytes": 17210,
+      "sha256": "e8c08494a75a02f754fe786852a19dd7cd16899024c5884a781660d36901ec5b",
+      "overflow": {
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-card-basic inside 320x844"
+      ]
+    },
+    {
+      "order": 146,
+      "file": "after-1244241__description-list-basic__zh__trading-light__default__320x844__state.png",
+      "scene": "description-list-basic",
+      "component": "description-list",
+      "criterion": "DS-01",
+      "route": "/components/description-list/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "320x844",
+      "state": "state",
+      "lang": "zh",
+      "width": 288,
+      "height": 222,
+      "bytes": 14114,
+      "sha256": "2614417cad5e3fbb93224cfa1f867b491a6b5bb4282c15c17d9f5e3052cead8f",
+      "overflow": {
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-description-list-basic inside 320x844"
+      ]
+    },
+    {
+      "order": 147,
+      "file": "after-1244241__avatar-basic__zh__trading-light__default__320x844__state.png",
+      "scene": "avatar-basic",
+      "component": "avatar",
+      "criterion": "AV-01",
+      "route": "/components/avatar/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "320x844",
+      "state": "state",
+      "lang": "zh",
+      "width": 288,
+      "height": 195,
+      "bytes": 13979,
+      "sha256": "3c37f284a85993cd17dfa09a45acb9bec054b9dc47cafc1e5f380ddf4127ff16",
+      "overflow": {
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-avatar-basic inside 320x844"
+      ]
+    },
+    {
+      "order": 148,
+      "file": "after-1244241__badge-basic__zh__trading-light__default__320x844__state.png",
+      "scene": "badge-basic",
+      "component": "badge",
+      "criterion": "BD-01",
+      "route": "/components/badge/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "320x844",
+      "state": "state",
+      "lang": "zh",
+      "width": 288,
+      "height": 186,
+      "bytes": 15439,
+      "sha256": "7a4818af6258611bd30732b7ad915ec5fd09af85dc4e891e8e067449c64eb1a3",
+      "overflow": {
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-badge-basic inside 320x844"
+      ]
+    },
+    {
+      "order": 149,
+      "file": "after-1244241__kbd-basic__zh__trading-light__default__320x844__state.png",
+      "scene": "kbd-basic",
+      "component": "kbd",
+      "criterion": "KB-01",
+      "route": "/components/kbd/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "320x844",
+      "state": "state",
+      "lang": "zh",
+      "width": 288,
+      "height": 160,
+      "bytes": 11955,
+      "sha256": "3c9832424b5bf930247d85a1be19e5b07f2adc1ac272cf7067e9e2f77772b930",
+      "overflow": {
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-kbd-basic inside 320x844"
+      ]
+    },
+    {
+      "order": 150,
+      "file": "after-1244241__separator-basic__zh__trading-light__default__320x844__state.png",
+      "scene": "separator-basic",
+      "component": "separator",
+      "criterion": "SE-01",
+      "route": "/components/separator/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "320x844",
+      "state": "state",
+      "lang": "zh",
+      "width": 288,
+      "height": 173,
+      "bytes": 12338,
+      "sha256": "b587ad4e0a49da0b39c94551d67823992b552816620be0546f888b40659aeb5b",
+      "overflow": {
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "overflows": false
+      },
+      "probes": [
+        "docs-example-separator-basic inside 320x844"
+      ]
+    },
+    {
+      "order": 151,
+      "file": "after-1244241__design-system__zh__trading-dark__compact__1280x800__full.png",
+      "scene": "design-system-page",
+      "component": null,
+      "criterion": null,
+      "route": "/design-system/",
+      "theme": "trading-dark",
+      "density": "compact",
+      "viewport": "1280x800",
+      "state": "full",
+      "lang": "zh",
+      "width": 1280,
+      "height": 15582,
+      "bytes": 1859880,
+      "sha256": "89304dcc2b15371839b2ea26457c8b7eb0ab72ff122c9a044458cb64ed91ead5",
+      "overflow": {
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "overflows": false
+      },
+      "probes": [
+        "full page",
+        "no page-level horizontal overflow"
+      ]
+    },
+    {
+      "order": 152,
+      "file": "after-1244241__design-system__zh__trading-dark__default__1280x800__full.png",
+      "scene": "design-system-page",
+      "component": null,
+      "criterion": null,
+      "route": "/design-system/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1280x800",
+      "state": "full",
+      "lang": "zh",
+      "width": 1280,
+      "height": 16082,
+      "bytes": 1865070,
+      "sha256": "2a6192ab223fde34c674a9cda2989f702ee8c6dfa7d8c1f844cfd99ab8cf4543",
+      "overflow": {
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "overflows": false
+      },
+      "probes": [
+        "full page",
+        "no page-level horizontal overflow"
+      ]
+    },
+    {
+      "order": 153,
+      "file": "after-1244241__design-system__zh__trading-dark__comfortable__1280x800__full.png",
+      "scene": "design-system-page",
+      "component": null,
+      "criterion": null,
+      "route": "/design-system/",
+      "theme": "trading-dark",
+      "density": "comfortable",
+      "viewport": "1280x800",
+      "state": "full",
+      "lang": "zh",
+      "width": 1280,
+      "height": 16704,
+      "bytes": 1875563,
+      "sha256": "07e4a35509b49ea44f45ae9df5a67f83139fb60270cf276f31460fed2e18f10d",
+      "overflow": {
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "overflows": false
+      },
+      "probes": [
+        "full page",
+        "no page-level horizontal overflow"
+      ]
+    },
+    {
+      "order": 154,
+      "file": "after-1244241__design-system__zh__trading-light__compact__1280x800__full.png",
+      "scene": "design-system-page",
+      "component": null,
+      "criterion": null,
+      "route": "/design-system/",
+      "theme": "trading-light",
+      "density": "compact",
+      "viewport": "1280x800",
+      "state": "full",
+      "lang": "zh",
+      "width": 1280,
+      "height": 15582,
+      "bytes": 1844511,
+      "sha256": "5d8c5798be12eb64b782ebfeae4af20c714e6ca59ac902db093545c0c7e1484a",
+      "overflow": {
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "overflows": false
+      },
+      "probes": [
+        "full page",
+        "no page-level horizontal overflow"
+      ]
+    },
+    {
+      "order": 155,
+      "file": "after-1244241__design-system__zh__trading-light__default__1280x800__full.png",
+      "scene": "design-system-page",
+      "component": null,
+      "criterion": null,
+      "route": "/design-system/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1280x800",
+      "state": "full",
+      "lang": "zh",
+      "width": 1280,
+      "height": 16082,
+      "bytes": 1849645,
+      "sha256": "1583b794fe74a82e3007a4c00510bd1b060f276d42c71ecbf0c33d2a6a253a1d",
+      "overflow": {
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "overflows": false
+      },
+      "probes": [
+        "full page",
+        "no page-level horizontal overflow"
+      ]
+    },
+    {
+      "order": 156,
+      "file": "after-1244241__design-system__zh__trading-light__comfortable__1280x800__full.png",
+      "scene": "design-system-page",
+      "component": null,
+      "criterion": null,
+      "route": "/design-system/",
+      "theme": "trading-light",
+      "density": "comfortable",
+      "viewport": "1280x800",
+      "state": "full",
+      "lang": "zh",
+      "width": 1280,
+      "height": 16704,
+      "bytes": 1859176,
+      "sha256": "278eb673cb222345038e858b438943e6df93389b786510249fc26e393ef8c8ca",
+      "overflow": {
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "overflows": false
+      },
+      "probes": [
+        "full page",
+        "no page-level horizontal overflow"
+      ]
+    },
+    {
+      "order": 157,
+      "file": "after-1244241__design-system__en__trading-dark__compact__1280x800__full.png",
+      "scene": "design-system-page",
+      "component": null,
+      "criterion": null,
+      "route": "/en/design-system/",
+      "theme": "trading-dark",
+      "density": "compact",
+      "viewport": "1280x800",
+      "state": "full",
+      "lang": "en",
+      "width": 1280,
+      "height": 16088,
+      "bytes": 1817389,
+      "sha256": "7717cfbceb51dde665109ba66c8f1a359f8c170bde08d4f699b611ce6380b6c2",
+      "overflow": {
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "overflows": false
+      },
+      "probes": [
+        "full page",
+        "no page-level horizontal overflow"
+      ]
+    },
+    {
+      "order": 158,
+      "file": "after-1244241__design-system__en__trading-dark__default__1280x800__full.png",
+      "scene": "design-system-page",
+      "component": null,
+      "criterion": null,
+      "route": "/en/design-system/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1280x800",
+      "state": "full",
+      "lang": "en",
+      "width": 1280,
+      "height": 16640,
+      "bytes": 1822985,
+      "sha256": "6302ded9c780f3bcc80761c35bfe2886e6b368c9aa76db35eb6ca54b83cd5761",
+      "overflow": {
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "overflows": false
+      },
+      "probes": [
+        "full page",
+        "no page-level horizontal overflow"
+      ]
+    },
+    {
+      "order": 159,
+      "file": "after-1244241__design-system__en__trading-dark__comfortable__1280x800__full.png",
+      "scene": "design-system-page",
+      "component": null,
+      "criterion": null,
+      "route": "/en/design-system/",
+      "theme": "trading-dark",
+      "density": "comfortable",
+      "viewport": "1280x800",
+      "state": "full",
+      "lang": "en",
+      "width": 1280,
+      "height": 17255,
+      "bytes": 1833417,
+      "sha256": "be9d0e5d0a6039b626b25162e6d8b91a0f1de0e41f5b7ddc228efe4024aad9a1",
+      "overflow": {
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "overflows": false
+      },
+      "probes": [
+        "full page",
+        "no page-level horizontal overflow"
+      ]
+    },
+    {
+      "order": 160,
+      "file": "after-1244241__design-system__en__trading-light__compact__1280x800__full.png",
+      "scene": "design-system-page",
+      "component": null,
+      "criterion": null,
+      "route": "/en/design-system/",
+      "theme": "trading-light",
+      "density": "compact",
+      "viewport": "1280x800",
+      "state": "full",
+      "lang": "en",
+      "width": 1280,
+      "height": 16088,
+      "bytes": 1802929,
+      "sha256": "474bdd20ea89bb0d838a82df24b2505f83de273db3ebcb29735ee0b5c83af055",
+      "overflow": {
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "overflows": false
+      },
+      "probes": [
+        "full page",
+        "no page-level horizontal overflow"
+      ]
+    },
+    {
+      "order": 161,
+      "file": "after-1244241__design-system__en__trading-light__default__1280x800__full.png",
+      "scene": "design-system-page",
+      "component": null,
+      "criterion": null,
+      "route": "/en/design-system/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1280x800",
+      "state": "full",
+      "lang": "en",
+      "width": 1280,
+      "height": 16640,
+      "bytes": 1807284,
+      "sha256": "60dbefe74e90a2658c6b35d5416887e0ddcb446d5449071408c294b977f7f21b",
+      "overflow": {
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "overflows": false
+      },
+      "probes": [
+        "full page",
+        "no page-level horizontal overflow"
+      ]
+    },
+    {
+      "order": 162,
+      "file": "after-1244241__design-system__en__trading-light__comfortable__1280x800__full.png",
+      "scene": "design-system-page",
+      "component": null,
+      "criterion": null,
+      "route": "/en/design-system/",
+      "theme": "trading-light",
+      "density": "comfortable",
+      "viewport": "1280x800",
+      "state": "full",
+      "lang": "en",
+      "width": 1280,
+      "height": 17255,
+      "bytes": 1818613,
+      "sha256": "2162c2b1da2a72a449d274789a52a103275145949cb2bb074d40a31729b9cd1c",
+      "overflow": {
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "overflows": false
+      },
+      "probes": [
+        "full page",
+        "no page-level horizontal overflow"
+      ]
+    },
+    {
+      "order": 163,
+      "file": "after-1244241__workbench__zh__trading-dark__default__1440x900__section.png",
+      "scene": "workbench-section",
+      "component": null,
+      "criterion": null,
+      "route": "/design-system/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "section",
+      "lang": "zh",
+      "width": 960,
+      "height": 1301,
+      "bytes": 186174,
+      "sha256": "ffb01cb31a282adf17b1b69a24206f342a125c61f412d8334728f9f4d66c421f",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "existing workbench composition"
+      ]
+    },
+    {
+      "order": 164,
+      "file": "after-1244241__workbench__zh__trading-light__default__1440x900__section.png",
+      "scene": "workbench-section",
+      "component": null,
+      "criterion": null,
+      "route": "/design-system/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "section",
+      "lang": "zh",
+      "width": 960,
+      "height": 1301,
+      "bytes": 183065,
+      "sha256": "4f29d8570b82bb6f8c594ba9f6d2aae6741a8c3491188cff484a5a54670cfb92",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "existing workbench composition"
+      ]
+    },
+    {
+      "order": 165,
+      "file": "after-1244241__workbench__en__trading-dark__default__1440x900__section.png",
+      "scene": "workbench-section",
+      "component": null,
+      "criterion": null,
+      "route": "/en/design-system/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "section",
+      "lang": "en",
+      "width": 960,
+      "height": 1301,
+      "bytes": 178843,
+      "sha256": "dd799aa4a6eb5a5b6a556e5ee6c7652f1bfb5881b251154fcba3407eedf67b28",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "existing workbench composition"
+      ]
+    },
+    {
+      "order": 166,
+      "file": "after-1244241__workbench__en__trading-light__default__1440x900__section.png",
+      "scene": "workbench-section",
+      "component": null,
+      "criterion": null,
+      "route": "/en/design-system/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "section",
+      "lang": "en",
+      "width": 960,
+      "height": 1301,
+      "bytes": 175168,
+      "sha256": "c6a0d11a3e7aa4f3f90737e016a0074176c3c279040a67cd1b954ea36dfae82a",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "existing workbench composition"
+      ]
+    },
+    {
+      "order": 167,
+      "file": "after-1244241__p3-navigation__zh__trading-dark__compact__1440x900__section.png",
+      "scene": "navigation-section",
+      "component": null,
+      "criterion": null,
+      "route": "/design-system/",
+      "theme": "trading-dark",
+      "density": "compact",
+      "viewport": "1440x900",
+      "state": "section",
+      "lang": "zh",
+      "width": 960,
+      "height": 2089,
+      "bytes": 223907,
+      "sha256": "f39ac976f23702920452cee9e15b1fa246ba799e120093c311e22af92d892548",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "P3 #navigation section"
+      ]
+    },
+    {
+      "order": 168,
+      "file": "after-1244241__p3-desktop__zh__trading-dark__compact__1440x900__section.png",
+      "scene": "desktop-section",
+      "component": null,
+      "criterion": null,
+      "route": "/design-system/",
+      "theme": "trading-dark",
+      "density": "compact",
+      "viewport": "1440x900",
+      "state": "section",
+      "lang": "zh",
+      "width": 960,
+      "height": 1969,
+      "bytes": 158137,
+      "sha256": "045779f9fbd376d5a73b6f052f223dbcb8d1aab8a9eaaffdd8bb91d08344232c",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "P3 #desktop section"
+      ]
+    },
+    {
+      "order": 169,
+      "file": "after-1244241__p3-data__zh__trading-dark__compact__1440x900__section.png",
+      "scene": "data-section",
+      "component": null,
+      "criterion": null,
+      "route": "/design-system/",
+      "theme": "trading-dark",
+      "density": "compact",
+      "viewport": "1440x900",
+      "state": "section",
+      "lang": "zh",
+      "width": 960,
+      "height": 713,
+      "bytes": 124078,
+      "sha256": "95893c073795f7b992aa20abe05c1e5e61e8053200a1abab68ef3f014362f733",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "P3 #data section"
+      ]
+    },
+    {
+      "order": 170,
+      "file": "after-1244241__p3-display__zh__trading-dark__compact__1440x900__section.png",
+      "scene": "display-section",
+      "component": null,
+      "criterion": null,
+      "route": "/design-system/",
+      "theme": "trading-dark",
+      "density": "compact",
+      "viewport": "1440x900",
+      "state": "section",
+      "lang": "zh",
+      "width": 960,
+      "height": 1431,
+      "bytes": 132315,
+      "sha256": "c9eed770229d5c5102b08c3e7213696b0852f0da9ef1bd8ce1659f426fc447b4",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "P3 #display section"
+      ]
+    },
+    {
+      "order": 171,
+      "file": "after-1244241__p3-tools__zh__trading-dark__compact__1440x900__section.png",
+      "scene": "tools-section",
+      "component": null,
+      "criterion": null,
+      "route": "/design-system/",
+      "theme": "trading-dark",
+      "density": "compact",
+      "viewport": "1440x900",
+      "state": "section",
+      "lang": "zh",
+      "width": 960,
+      "height": 188,
+      "bytes": 53673,
+      "sha256": "f3cb30817d18bb3823a7c5d56d59c8acbe96ebfd538de176d2375cb0756be8e0",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "P3 #tools section"
+      ]
+    },
+    {
+      "order": 172,
+      "file": "after-1244241__p3-workbench__zh__trading-dark__compact__1440x900__section.png",
+      "scene": "p3-workbench-section",
+      "component": null,
+      "criterion": null,
+      "route": "/design-system/",
+      "theme": "trading-dark",
+      "density": "compact",
+      "viewport": "1440x900",
+      "state": "section",
+      "lang": "zh",
+      "width": 960,
+      "height": 1259,
+      "bytes": 182577,
+      "sha256": "4516a74332e1ed914ef892afef098e85324ba420e713054914dd2eacbf6bfec0",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "P3 #workbench section"
+      ]
+    },
+    {
+      "order": 173,
+      "file": "after-1244241__p3-navigation__zh__trading-dark__default__1440x900__section.png",
+      "scene": "navigation-section",
+      "component": null,
+      "criterion": null,
+      "route": "/design-system/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "section",
+      "lang": "zh",
+      "width": 960,
+      "height": 2158,
+      "bytes": 223499,
+      "sha256": "bd516580240986bc2b72aecf0ec2bff949d78d00d6bc1dff2a30d0af5eb6569e",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "P3 #navigation section"
+      ]
+    },
+    {
+      "order": 174,
+      "file": "after-1244241__p3-desktop__zh__trading-dark__default__1440x900__section.png",
+      "scene": "desktop-section",
+      "component": null,
+      "criterion": null,
+      "route": "/design-system/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "section",
+      "lang": "zh",
+      "width": 960,
+      "height": 2004,
+      "bytes": 158377,
+      "sha256": "2748e42ec3fc57e373ea01b818e875025a594f969b362eab03c619b3901cc7f9",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "P3 #desktop section"
+      ]
+    },
+    {
+      "order": 175,
+      "file": "after-1244241__p3-data__zh__trading-dark__default__1440x900__section.png",
+      "scene": "data-section",
+      "component": null,
+      "criterion": null,
+      "route": "/design-system/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "section",
+      "lang": "zh",
+      "width": 960,
+      "height": 770,
+      "bytes": 124507,
+      "sha256": "1d2203e0eacba40a565910d84c5bebfa328bbe1195b7f91c7d1a74e43c352e94",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "P3 #data section"
+      ]
+    },
+    {
+      "order": 176,
+      "file": "after-1244241__p3-display__zh__trading-dark__default__1440x900__section.png",
+      "scene": "display-section",
+      "component": null,
+      "criterion": null,
+      "route": "/design-system/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "section",
+      "lang": "zh",
+      "width": 960,
+      "height": 1434,
+      "bytes": 132407,
+      "sha256": "adf7fcaf53564725b62691e3d3823b467491258e96b10461a343f033aa37eb3d",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "P3 #display section"
+      ]
+    },
+    {
+      "order": 177,
+      "file": "after-1244241__p3-tools__zh__trading-dark__default__1440x900__section.png",
+      "scene": "tools-section",
+      "component": null,
+      "criterion": null,
+      "route": "/design-system/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "section",
+      "lang": "zh",
+      "width": 960,
+      "height": 188,
+      "bytes": 53679,
+      "sha256": "9c4af1b230083221fd50c763219cc97ccf3043afdd441bf4c4d0c86872d20bba",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "P3 #tools section"
+      ]
+    },
+    {
+      "order": 178,
+      "file": "after-1244241__p3-workbench__zh__trading-dark__default__1440x900__section.png",
+      "scene": "p3-workbench-section",
+      "component": null,
+      "criterion": null,
+      "route": "/design-system/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "section",
+      "lang": "zh",
+      "width": 960,
+      "height": 1301,
+      "bytes": 183815,
+      "sha256": "e57c49ca2c0e285a0c4a56012795fa2560fe6c66de2237e7da26a649b88d91c2",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "P3 #workbench section"
+      ]
+    },
+    {
+      "order": 179,
+      "file": "after-1244241__p3-navigation__zh__trading-dark__comfortable__1440x900__section.png",
+      "scene": "navigation-section",
+      "component": null,
+      "criterion": null,
+      "route": "/design-system/",
+      "theme": "trading-dark",
+      "density": "comfortable",
+      "viewport": "1440x900",
+      "state": "section",
+      "lang": "zh",
+      "width": 960,
+      "height": 2242,
+      "bytes": 225142,
+      "sha256": "4df9836596309139d267a3117d334eee4b5f10037227710bcce67cef732178e7",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "P3 #navigation section"
+      ]
+    },
+    {
+      "order": 180,
+      "file": "after-1244241__p3-desktop__zh__trading-dark__comfortable__1440x900__section.png",
+      "scene": "desktop-section",
+      "component": null,
+      "criterion": null,
+      "route": "/design-system/",
+      "theme": "trading-dark",
+      "density": "comfortable",
+      "viewport": "1440x900",
+      "state": "section",
+      "lang": "zh",
+      "width": 960,
+      "height": 2040,
+      "bytes": 158706,
+      "sha256": "d95c487519c5d19263eba8511f7f57533bf42d5937e7a82f463ea846a86c77a6",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "P3 #desktop section"
+      ]
+    },
+    {
+      "order": 181,
+      "file": "after-1244241__p3-data__zh__trading-dark__comfortable__1440x900__section.png",
+      "scene": "data-section",
+      "component": null,
+      "criterion": null,
+      "route": "/design-system/",
+      "theme": "trading-dark",
+      "density": "comfortable",
+      "viewport": "1440x900",
+      "state": "section",
+      "lang": "zh",
+      "width": 960,
+      "height": 841,
+      "bytes": 125263,
+      "sha256": "c0c8ba7a1001c282e25452ed3f2e41e8da5e0c3761dbdf00a232b79084da7d7a",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "P3 #data section"
+      ]
+    },
+    {
+      "order": 182,
+      "file": "after-1244241__p3-display__zh__trading-dark__comfortable__1440x900__section.png",
+      "scene": "display-section",
+      "component": null,
+      "criterion": null,
+      "route": "/design-system/",
+      "theme": "trading-dark",
+      "density": "comfortable",
+      "viewport": "1440x900",
+      "state": "section",
+      "lang": "zh",
+      "width": 960,
+      "height": 1443,
+      "bytes": 132456,
+      "sha256": "01fa7a50bace4c4ac1f1735a50ce622ad158b345f1acd170ec739ef137e81673",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "P3 #display section"
+      ]
+    },
+    {
+      "order": 183,
+      "file": "after-1244241__p3-tools__zh__trading-dark__comfortable__1440x900__section.png",
+      "scene": "tools-section",
+      "component": null,
+      "criterion": null,
+      "route": "/design-system/",
+      "theme": "trading-dark",
+      "density": "comfortable",
+      "viewport": "1440x900",
+      "state": "section",
+      "lang": "zh",
+      "width": 960,
+      "height": 188,
+      "bytes": 53673,
+      "sha256": "f3cb30817d18bb3823a7c5d56d59c8acbe96ebfd538de176d2375cb0756be8e0",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "P3 #tools section"
+      ]
+    },
+    {
+      "order": 184,
+      "file": "after-1244241__p3-workbench__zh__trading-dark__comfortable__1440x900__section.png",
+      "scene": "p3-workbench-section",
+      "component": null,
+      "criterion": null,
+      "route": "/design-system/",
+      "theme": "trading-dark",
+      "density": "comfortable",
+      "viewport": "1440x900",
+      "state": "section",
+      "lang": "zh",
+      "width": 960,
+      "height": 1373,
+      "bytes": 183261,
+      "sha256": "97efd699232899be3f0c0cf883bf83c812ce5626d12b59466187c604b8c605b3",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "P3 #workbench section"
+      ]
+    },
+    {
+      "order": 185,
+      "file": "after-1244241__p3-navigation__zh__trading-light__compact__1440x900__section.png",
+      "scene": "navigation-section",
+      "component": null,
+      "criterion": null,
+      "route": "/design-system/",
+      "theme": "trading-light",
+      "density": "compact",
+      "viewport": "1440x900",
+      "state": "section",
+      "lang": "zh",
+      "width": 960,
+      "height": 2089,
+      "bytes": 222991,
+      "sha256": "39d7c06350677e2eea751309f9ff517870192b3f4c9eb811130ad29b8faafc51",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "P3 #navigation section"
+      ]
+    },
+    {
+      "order": 186,
+      "file": "after-1244241__p3-desktop__zh__trading-light__compact__1440x900__section.png",
+      "scene": "desktop-section",
+      "component": null,
+      "criterion": null,
+      "route": "/design-system/",
+      "theme": "trading-light",
+      "density": "compact",
+      "viewport": "1440x900",
+      "state": "section",
+      "lang": "zh",
+      "width": 960,
+      "height": 1969,
+      "bytes": 157328,
+      "sha256": "7fe70bbde6c578b1908380bfa94230466a9d99b155484bcff78ee4109fda5703",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "P3 #desktop section"
+      ]
+    },
+    {
+      "order": 187,
+      "file": "after-1244241__p3-data__zh__trading-light__compact__1440x900__section.png",
+      "scene": "data-section",
+      "component": null,
+      "criterion": null,
+      "route": "/design-system/",
+      "theme": "trading-light",
+      "density": "compact",
+      "viewport": "1440x900",
+      "state": "section",
+      "lang": "zh",
+      "width": 960,
+      "height": 713,
+      "bytes": 122756,
+      "sha256": "ae24965abbf539a3473a478880dbaebcb34fb9cfda7c5e41613d30e59648eec6",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "P3 #data section"
+      ]
+    },
+    {
+      "order": 188,
+      "file": "after-1244241__p3-display__zh__trading-light__compact__1440x900__section.png",
+      "scene": "display-section",
+      "component": null,
+      "criterion": null,
+      "route": "/design-system/",
+      "theme": "trading-light",
+      "density": "compact",
+      "viewport": "1440x900",
+      "state": "section",
+      "lang": "zh",
+      "width": 960,
+      "height": 1431,
+      "bytes": 130547,
+      "sha256": "d81860ee2b66bf26d88ac321def3b0d2398773bd64a80d3e1d1bc78fc646bd31",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "P3 #display section"
+      ]
+    },
+    {
+      "order": 189,
+      "file": "after-1244241__p3-tools__zh__trading-light__compact__1440x900__section.png",
+      "scene": "tools-section",
+      "component": null,
+      "criterion": null,
+      "route": "/design-system/",
+      "theme": "trading-light",
+      "density": "compact",
+      "viewport": "1440x900",
+      "state": "section",
+      "lang": "zh",
+      "width": 960,
+      "height": 188,
+      "bytes": 54037,
+      "sha256": "f3e3647190956439b86419462b2dab28dfce2d9dddc036db213f7e0320a88a97",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "P3 #tools section"
+      ]
+    },
+    {
+      "order": 190,
+      "file": "after-1244241__p3-workbench__zh__trading-light__compact__1440x900__section.png",
+      "scene": "p3-workbench-section",
+      "component": null,
+      "criterion": null,
+      "route": "/design-system/",
+      "theme": "trading-light",
+      "density": "compact",
+      "viewport": "1440x900",
+      "state": "section",
+      "lang": "zh",
+      "width": 960,
+      "height": 1259,
+      "bytes": 181241,
+      "sha256": "56675baca8dd088fc230b7af8f20560072f9f514e0cd37c4c36d86ada6e08cdf",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "P3 #workbench section"
+      ]
+    },
+    {
+      "order": 191,
+      "file": "after-1244241__p3-navigation__zh__trading-light__default__1440x900__section.png",
+      "scene": "navigation-section",
+      "component": null,
+      "criterion": null,
+      "route": "/design-system/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "section",
+      "lang": "zh",
+      "width": 960,
+      "height": 2158,
+      "bytes": 222425,
+      "sha256": "6e0a6bd803578282e0a6eca605050bbb0cd414d4b35a23c845770cd6a69e9364",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "P3 #navigation section"
+      ]
+    },
+    {
+      "order": 192,
+      "file": "after-1244241__p3-desktop__zh__trading-light__default__1440x900__section.png",
+      "scene": "desktop-section",
+      "component": null,
+      "criterion": null,
+      "route": "/design-system/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "section",
+      "lang": "zh",
+      "width": 960,
+      "height": 2004,
+      "bytes": 157539,
+      "sha256": "e7f288448f52227d4c182535b4439de5de87a4f023fe88e687dfa5bd6e9a39e5",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "P3 #desktop section"
+      ]
+    },
+    {
+      "order": 193,
+      "file": "after-1244241__p3-data__zh__trading-light__default__1440x900__section.png",
+      "scene": "data-section",
+      "component": null,
+      "criterion": null,
+      "route": "/design-system/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "section",
+      "lang": "zh",
+      "width": 960,
+      "height": 770,
+      "bytes": 122985,
+      "sha256": "a8915848033b40badfea9cb4e06bdc4fad1bd097d1d67915ce7bffa5246a8989",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "P3 #data section"
+      ]
+    },
+    {
+      "order": 194,
+      "file": "after-1244241__p3-display__zh__trading-light__default__1440x900__section.png",
+      "scene": "display-section",
+      "component": null,
+      "criterion": null,
+      "route": "/design-system/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "section",
+      "lang": "zh",
+      "width": 960,
+      "height": 1434,
+      "bytes": 130610,
+      "sha256": "c8140706432e5435eeb9baaac1d06d2e64ab86e93e9cc3c78efc8e3c970022cc",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "P3 #display section"
+      ]
+    },
+    {
+      "order": 195,
+      "file": "after-1244241__p3-tools__zh__trading-light__default__1440x900__section.png",
+      "scene": "tools-section",
+      "component": null,
+      "criterion": null,
+      "route": "/design-system/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "section",
+      "lang": "zh",
+      "width": 960,
+      "height": 188,
+      "bytes": 54047,
+      "sha256": "09aac8bbb151d118c3288362d382e44631ad47499c159c4d86909a0fc2ff8ad1",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "P3 #tools section"
+      ]
+    },
+    {
+      "order": 196,
+      "file": "after-1244241__p3-workbench__zh__trading-light__default__1440x900__section.png",
+      "scene": "p3-workbench-section",
+      "component": null,
+      "criterion": null,
+      "route": "/design-system/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "section",
+      "lang": "zh",
+      "width": 960,
+      "height": 1301,
+      "bytes": 182382,
+      "sha256": "a08ecdc34c1b0e2d29fbf940b5388702d669bb6a01953e901d2777d3067a93d2",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "P3 #workbench section"
+      ]
+    },
+    {
+      "order": 197,
+      "file": "after-1244241__p3-navigation__zh__trading-light__comfortable__1440x900__section.png",
+      "scene": "navigation-section",
+      "component": null,
+      "criterion": null,
+      "route": "/design-system/",
+      "theme": "trading-light",
+      "density": "comfortable",
+      "viewport": "1440x900",
+      "state": "section",
+      "lang": "zh",
+      "width": 960,
+      "height": 2242,
+      "bytes": 224178,
+      "sha256": "51ec6aa97b85fe1fa5ee1dbba38ab70952dad6ceb6c75a32f699ca1241831b49",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "P3 #navigation section"
+      ]
+    },
+    {
+      "order": 198,
+      "file": "after-1244241__p3-desktop__zh__trading-light__comfortable__1440x900__section.png",
+      "scene": "desktop-section",
+      "component": null,
+      "criterion": null,
+      "route": "/design-system/",
+      "theme": "trading-light",
+      "density": "comfortable",
+      "viewport": "1440x900",
+      "state": "section",
+      "lang": "zh",
+      "width": 960,
+      "height": 2040,
+      "bytes": 157899,
+      "sha256": "f53a4fd4f4e994b8a0331d89139fec6645123fef389bcdd3e324d831f4783deb",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "P3 #desktop section"
+      ]
+    },
+    {
+      "order": 199,
+      "file": "after-1244241__p3-data__zh__trading-light__comfortable__1440x900__section.png",
+      "scene": "data-section",
+      "component": null,
+      "criterion": null,
+      "route": "/design-system/",
+      "theme": "trading-light",
+      "density": "comfortable",
+      "viewport": "1440x900",
+      "state": "section",
+      "lang": "zh",
+      "width": 960,
+      "height": 841,
+      "bytes": 123776,
+      "sha256": "fe5cbe3eea423c1ca416d527d0f14daef3fb7336ce8f75d7e9f02ad0574b4e15",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "P3 #data section"
+      ]
+    },
+    {
+      "order": 200,
+      "file": "after-1244241__p3-display__zh__trading-light__comfortable__1440x900__section.png",
+      "scene": "display-section",
+      "component": null,
+      "criterion": null,
+      "route": "/design-system/",
+      "theme": "trading-light",
+      "density": "comfortable",
+      "viewport": "1440x900",
+      "state": "section",
+      "lang": "zh",
+      "width": 960,
+      "height": 1443,
+      "bytes": 130677,
+      "sha256": "c365ad214e2608b63591b41a2ba7c3b4e8d3b1839d8d3dc285a3a08165797052",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "P3 #display section"
+      ]
+    },
+    {
+      "order": 201,
+      "file": "after-1244241__p3-tools__zh__trading-light__comfortable__1440x900__section.png",
+      "scene": "tools-section",
+      "component": null,
+      "criterion": null,
+      "route": "/design-system/",
+      "theme": "trading-light",
+      "density": "comfortable",
+      "viewport": "1440x900",
+      "state": "section",
+      "lang": "zh",
+      "width": 960,
+      "height": 188,
+      "bytes": 54037,
+      "sha256": "f3e3647190956439b86419462b2dab28dfce2d9dddc036db213f7e0320a88a97",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "P3 #tools section"
+      ]
+    },
+    {
+      "order": 202,
+      "file": "after-1244241__p3-workbench__zh__trading-light__comfortable__1440x900__section.png",
+      "scene": "p3-workbench-section",
+      "component": null,
+      "criterion": null,
+      "route": "/design-system/",
+      "theme": "trading-light",
+      "density": "comfortable",
+      "viewport": "1440x900",
+      "state": "section",
+      "lang": "zh",
+      "width": 960,
+      "height": 1373,
+      "bytes": 181646,
+      "sha256": "da9636ed9f908b387eba6f6827e2f6c4c927309c189a4c4b2d589a13d9d92312",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "P3 #workbench section"
+      ]
+    },
+    {
+      "order": 203,
+      "file": "after-1244241__p3-navigation__en__trading-dark__compact__1440x900__section.png",
+      "scene": "navigation-section",
+      "component": null,
+      "criterion": null,
+      "route": "/en/design-system/",
+      "theme": "trading-dark",
+      "density": "compact",
+      "viewport": "1440x900",
+      "state": "section",
+      "lang": "en",
+      "width": 960,
+      "height": 2161,
+      "bytes": 222827,
+      "sha256": "0de75349b2c48eefbc474b1b42866bb248f61b2840feafb837a6f5eca70414ad",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "P3 #navigation section"
+      ]
+    },
+    {
+      "order": 204,
+      "file": "after-1244241__p3-desktop__en__trading-dark__compact__1440x900__section.png",
+      "scene": "desktop-section",
+      "component": null,
+      "criterion": null,
+      "route": "/en/design-system/",
+      "theme": "trading-dark",
+      "density": "compact",
+      "viewport": "1440x900",
+      "state": "section",
+      "lang": "en",
+      "width": 960,
+      "height": 2017,
+      "bytes": 156535,
+      "sha256": "7c08943bd9c32961a494a9c211ca93a1a86455a1dde509445b64028e325156c9",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "P3 #desktop section"
+      ]
+    },
+    {
+      "order": 205,
+      "file": "after-1244241__p3-data__en__trading-dark__compact__1440x900__section.png",
+      "scene": "data-section",
+      "component": null,
+      "criterion": null,
+      "route": "/en/design-system/",
+      "theme": "trading-dark",
+      "density": "compact",
+      "viewport": "1440x900",
+      "state": "section",
+      "lang": "en",
+      "width": 960,
+      "height": 743,
+      "bytes": 118607,
+      "sha256": "b0394f3c04722bfe90750eb61632f0a30149ace83c7551c9e22e469853ac64c9",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "P3 #data section"
+      ]
+    },
+    {
+      "order": 206,
+      "file": "after-1244241__p3-display__en__trading-dark__compact__1440x900__section.png",
+      "scene": "display-section",
+      "component": null,
+      "criterion": null,
+      "route": "/en/design-system/",
+      "theme": "trading-dark",
+      "density": "compact",
+      "viewport": "1440x900",
+      "state": "section",
+      "lang": "en",
+      "width": 960,
+      "height": 1474,
+      "bytes": 135484,
+      "sha256": "e67d51653b11529a64a55f6046b44dbc152489f10762cb3abb537c01a00ff089",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "P3 #display section"
+      ]
+    },
+    {
+      "order": 207,
+      "file": "after-1244241__p3-tools__en__trading-dark__compact__1440x900__section.png",
+      "scene": "tools-section",
+      "component": null,
+      "criterion": null,
+      "route": "/en/design-system/",
+      "theme": "trading-dark",
+      "density": "compact",
+      "viewport": "1440x900",
+      "state": "section",
+      "lang": "en",
+      "width": 960,
+      "height": 207,
+      "bytes": 44386,
+      "sha256": "f1def7e03b40ef5ecf1add7cd218c947e5b2b9c883fce9d21cf2213d84dce034",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "P3 #tools section"
+      ]
+    },
+    {
+      "order": 208,
+      "file": "after-1244241__p3-workbench__en__trading-dark__compact__1440x900__section.png",
+      "scene": "p3-workbench-section",
+      "component": null,
+      "criterion": null,
+      "route": "/en/design-system/",
+      "theme": "trading-dark",
+      "density": "compact",
+      "viewport": "1440x900",
+      "state": "section",
+      "lang": "en",
+      "width": 960,
+      "height": 1275,
+      "bytes": 174466,
+      "sha256": "2b6d485e208968dccf4d42a80ce9d83e8e3a9253f0b4658a588fc19018944960",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "P3 #workbench section"
+      ]
+    },
+    {
+      "order": 209,
+      "file": "after-1244241__p3-navigation__en__trading-dark__default__1440x900__section.png",
+      "scene": "navigation-section",
+      "component": null,
+      "criterion": null,
+      "route": "/en/design-system/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "section",
+      "lang": "en",
+      "width": 960,
+      "height": 2229,
+      "bytes": 221570,
+      "sha256": "4cf38dfd55030f066bf8d482e02920b7bd0b309eed8ad938a119aa4dd3eeacae",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "P3 #navigation section"
+      ]
+    },
+    {
+      "order": 210,
+      "file": "after-1244241__p3-desktop__en__trading-dark__default__1440x900__section.png",
+      "scene": "desktop-section",
+      "component": null,
+      "criterion": null,
+      "route": "/en/design-system/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "section",
+      "lang": "en",
+      "width": 960,
+      "height": 2054,
+      "bytes": 156859,
+      "sha256": "53e48010af7b3a15520082cee53f0d49818b0f1c6e41bfb98be77e0e70a25423",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "P3 #desktop section"
+      ]
+    },
+    {
+      "order": 211,
+      "file": "after-1244241__p3-data__en__trading-dark__default__1440x900__section.png",
+      "scene": "data-section",
+      "component": null,
+      "criterion": null,
+      "route": "/en/design-system/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "section",
+      "lang": "en",
+      "width": 960,
+      "height": 800,
+      "bytes": 118337,
+      "sha256": "d4d47ba287e55d8a7575dc8227c90f6133f443f70f11d6818dee352005f20bfe",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "P3 #data section"
+      ]
+    },
+    {
+      "order": 212,
+      "file": "after-1244241__p3-display__en__trading-dark__default__1440x900__section.png",
+      "scene": "display-section",
+      "component": null,
+      "criterion": null,
+      "route": "/en/design-system/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "section",
+      "lang": "en",
+      "width": 960,
+      "height": 1477,
+      "bytes": 135276,
+      "sha256": "c6f1f086bef8ff76233e4dd32db290d08e133bc062386686c844cacdf35ff08d",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "P3 #display section"
+      ]
+    },
+    {
+      "order": 213,
+      "file": "after-1244241__p3-tools__en__trading-dark__default__1440x900__section.png",
+      "scene": "tools-section",
+      "component": null,
+      "criterion": null,
+      "route": "/en/design-system/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "section",
+      "lang": "en",
+      "width": 960,
+      "height": 207,
+      "bytes": 44386,
+      "sha256": "0c17847a6e244aa171c5a923668e9031ed8f0c870abe1d484db19515e565a88e",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "P3 #tools section"
+      ]
+    },
+    {
+      "order": 214,
+      "file": "after-1244241__p3-workbench__en__trading-dark__default__1440x900__section.png",
+      "scene": "p3-workbench-section",
+      "component": null,
+      "criterion": null,
+      "route": "/en/design-system/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "section",
+      "lang": "en",
+      "width": 960,
+      "height": 1301,
+      "bytes": 175680,
+      "sha256": "882a8271620b815d9cfe713a27a249229faa48708ba0e14f31cbefd829490123",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "P3 #workbench section"
+      ]
+    },
+    {
+      "order": 215,
+      "file": "after-1244241__p3-navigation__en__trading-dark__comfortable__1440x900__section.png",
+      "scene": "navigation-section",
+      "component": null,
+      "criterion": null,
+      "route": "/en/design-system/",
+      "theme": "trading-dark",
+      "density": "comfortable",
+      "viewport": "1440x900",
+      "state": "section",
+      "lang": "en",
+      "width": 960,
+      "height": 2313,
+      "bytes": 223369,
+      "sha256": "8bc5bf495595f7b1720e5b08664b71fe1d3ad02d82f4d66e96305a91560a4c15",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "P3 #navigation section"
+      ]
+    },
+    {
+      "order": 216,
+      "file": "after-1244241__p3-desktop__en__trading-dark__comfortable__1440x900__section.png",
+      "scene": "desktop-section",
+      "component": null,
+      "criterion": null,
+      "route": "/en/design-system/",
+      "theme": "trading-dark",
+      "density": "comfortable",
+      "viewport": "1440x900",
+      "state": "section",
+      "lang": "en",
+      "width": 960,
+      "height": 2090,
+      "bytes": 157193,
+      "sha256": "fac79bc87d2402d7b078d79fd278cb7e88eea564362bcc9b9253c9799771698a",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "P3 #desktop section"
+      ]
+    },
+    {
+      "order": 217,
+      "file": "after-1244241__p3-data__en__trading-dark__comfortable__1440x900__section.png",
+      "scene": "data-section",
+      "component": null,
+      "criterion": null,
+      "route": "/en/design-system/",
+      "theme": "trading-dark",
+      "density": "comfortable",
+      "viewport": "1440x900",
+      "state": "section",
+      "lang": "en",
+      "width": 960,
+      "height": 870,
+      "bytes": 120254,
+      "sha256": "02e392fab6ddf4571d6f3c3cb2905e79d739dac558df3fed72e3deb46bc1a388",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "P3 #data section"
+      ]
+    },
+    {
+      "order": 218,
+      "file": "after-1244241__p3-display__en__trading-dark__comfortable__1440x900__section.png",
+      "scene": "display-section",
+      "component": null,
+      "criterion": null,
+      "route": "/en/design-system/",
+      "theme": "trading-dark",
+      "density": "comfortable",
+      "viewport": "1440x900",
+      "state": "section",
+      "lang": "en",
+      "width": 960,
+      "height": 1485,
+      "bytes": 135304,
+      "sha256": "793be8641fc1b1373eccd7c52939c17dcc08f56d76792a0085498e557d019000",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "P3 #display section"
+      ]
+    },
+    {
+      "order": 219,
+      "file": "after-1244241__p3-tools__en__trading-dark__comfortable__1440x900__section.png",
+      "scene": "tools-section",
+      "component": null,
+      "criterion": null,
+      "route": "/en/design-system/",
+      "theme": "trading-dark",
+      "density": "comfortable",
+      "viewport": "1440x900",
+      "state": "section",
+      "lang": "en",
+      "width": 960,
+      "height": 207,
+      "bytes": 44384,
+      "sha256": "05302e8ca68d211d421be486c493cef6949c6db3f07c4c296ed78a3bd6df4638",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "P3 #tools section"
+      ]
+    },
+    {
+      "order": 220,
+      "file": "after-1244241__p3-workbench__en__trading-dark__comfortable__1440x900__section.png",
+      "scene": "p3-workbench-section",
+      "component": null,
+      "criterion": null,
+      "route": "/en/design-system/",
+      "theme": "trading-dark",
+      "density": "comfortable",
+      "viewport": "1440x900",
+      "state": "section",
+      "lang": "en",
+      "width": 960,
+      "height": 1373,
+      "bytes": 174273,
+      "sha256": "d8d6ece10b846040b5b384e4e2662f5a5a18c14bc9d9571455b6d27877a9e437",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "P3 #workbench section"
+      ]
+    },
+    {
+      "order": 221,
+      "file": "after-1244241__p3-navigation__en__trading-light__compact__1440x900__section.png",
+      "scene": "navigation-section",
+      "component": null,
+      "criterion": null,
+      "route": "/en/design-system/",
+      "theme": "trading-light",
+      "density": "compact",
+      "viewport": "1440x900",
+      "state": "section",
+      "lang": "en",
+      "width": 960,
+      "height": 2161,
+      "bytes": 222013,
+      "sha256": "7f99dd63d9016f649e9f45b25dec25d172c83806cde323ea4abafa756952b2de",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "P3 #navigation section"
+      ]
+    },
+    {
+      "order": 222,
+      "file": "after-1244241__p3-desktop__en__trading-light__compact__1440x900__section.png",
+      "scene": "desktop-section",
+      "component": null,
+      "criterion": null,
+      "route": "/en/design-system/",
+      "theme": "trading-light",
+      "density": "compact",
+      "viewport": "1440x900",
+      "state": "section",
+      "lang": "en",
+      "width": 960,
+      "height": 2017,
+      "bytes": 155537,
+      "sha256": "bf76caaa29557dccbfa7830391ee2fd8cc5973bc67c6a7ca23e63915e33a9493",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "P3 #desktop section"
+      ]
+    },
+    {
+      "order": 223,
+      "file": "after-1244241__p3-data__en__trading-light__compact__1440x900__section.png",
+      "scene": "data-section",
+      "component": null,
+      "criterion": null,
+      "route": "/en/design-system/",
+      "theme": "trading-light",
+      "density": "compact",
+      "viewport": "1440x900",
+      "state": "section",
+      "lang": "en",
+      "width": 960,
+      "height": 743,
+      "bytes": 117121,
+      "sha256": "dd3532536aa178021f973d47d02aadf9a101a44ce782f2982b3b7455d54ef005",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "P3 #data section"
+      ]
+    },
+    {
+      "order": 224,
+      "file": "after-1244241__p3-display__en__trading-light__compact__1440x900__section.png",
+      "scene": "display-section",
+      "component": null,
+      "criterion": null,
+      "route": "/en/design-system/",
+      "theme": "trading-light",
+      "density": "compact",
+      "viewport": "1440x900",
+      "state": "section",
+      "lang": "en",
+      "width": 960,
+      "height": 1474,
+      "bytes": 133729,
+      "sha256": "d0f254108869f86de1f9fde83f6c9b1532526f9287def3929d5c0425c19beca4",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "P3 #display section"
+      ]
+    },
+    {
+      "order": 225,
+      "file": "after-1244241__p3-tools__en__trading-light__compact__1440x900__section.png",
+      "scene": "tools-section",
+      "component": null,
+      "criterion": null,
+      "route": "/en/design-system/",
+      "theme": "trading-light",
+      "density": "compact",
+      "viewport": "1440x900",
+      "state": "section",
+      "lang": "en",
+      "width": 960,
+      "height": 207,
+      "bytes": 44579,
+      "sha256": "a026cd58bfb36c9b63593dc8f44fc962c85c6df5f0d0ef6d90216312d4aebba9",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "P3 #tools section"
+      ]
+    },
+    {
+      "order": 226,
+      "file": "after-1244241__p3-workbench__en__trading-light__compact__1440x900__section.png",
+      "scene": "p3-workbench-section",
+      "component": null,
+      "criterion": null,
+      "route": "/en/design-system/",
+      "theme": "trading-light",
+      "density": "compact",
+      "viewport": "1440x900",
+      "state": "section",
+      "lang": "en",
+      "width": 960,
+      "height": 1275,
+      "bytes": 172852,
+      "sha256": "011e3abe0eb734ebba5eb8381cdf3796577bcb02c3cbf89cb29cdb1ec3fb6ea9",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "P3 #workbench section"
+      ]
+    },
+    {
+      "order": 227,
+      "file": "after-1244241__p3-navigation__en__trading-light__default__1440x900__section.png",
+      "scene": "navigation-section",
+      "component": null,
+      "criterion": null,
+      "route": "/en/design-system/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "section",
+      "lang": "en",
+      "width": 960,
+      "height": 2229,
+      "bytes": 220631,
+      "sha256": "ed3c6d378779d7ddda12ec6bc3fb8ab30b5b392dc09a02ba18f1b2dad0f97c25",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "P3 #navigation section"
+      ]
+    },
+    {
+      "order": 228,
+      "file": "after-1244241__p3-desktop__en__trading-light__default__1440x900__section.png",
+      "scene": "desktop-section",
+      "component": null,
+      "criterion": null,
+      "route": "/en/design-system/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "section",
+      "lang": "en",
+      "width": 960,
+      "height": 2054,
+      "bytes": 155851,
+      "sha256": "756db175d56eacefa5a4b8884973541c8b13d14be0048df3bc058b42c95916b0",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "P3 #desktop section"
+      ]
+    },
+    {
+      "order": 229,
+      "file": "after-1244241__p3-data__en__trading-light__default__1440x900__section.png",
+      "scene": "data-section",
+      "component": null,
+      "criterion": null,
+      "route": "/en/design-system/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "section",
+      "lang": "en",
+      "width": 960,
+      "height": 800,
+      "bytes": 116820,
+      "sha256": "739f15357c6458852df05b2610fcee411b78cf0ecf9217f2fe112e18c36a2b63",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "P3 #data section"
+      ]
+    },
+    {
+      "order": 230,
+      "file": "after-1244241__p3-display__en__trading-light__default__1440x900__section.png",
+      "scene": "display-section",
+      "component": null,
+      "criterion": null,
+      "route": "/en/design-system/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "section",
+      "lang": "en",
+      "width": 960,
+      "height": 1477,
+      "bytes": 133422,
+      "sha256": "cf7a26f746fa049f71fdb8e9ed0cdd4e20e2ebeb2af8f45e86e0e2ff07a36603",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "P3 #display section"
+      ]
+    },
+    {
+      "order": 231,
+      "file": "after-1244241__p3-tools__en__trading-light__default__1440x900__section.png",
+      "scene": "tools-section",
+      "component": null,
+      "criterion": null,
+      "route": "/en/design-system/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "section",
+      "lang": "en",
+      "width": 960,
+      "height": 207,
+      "bytes": 44579,
+      "sha256": "6e4b601f1d717f76dd06c0509b0428062e131c761f01d86c7ee9d258d8afe5b3",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "P3 #tools section"
+      ]
+    },
+    {
+      "order": 232,
+      "file": "after-1244241__p3-workbench__en__trading-light__default__1440x900__section.png",
+      "scene": "p3-workbench-section",
+      "component": null,
+      "criterion": null,
+      "route": "/en/design-system/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "section",
+      "lang": "en",
+      "width": 960,
+      "height": 1301,
+      "bytes": 174017,
+      "sha256": "bc8a2c709821d5162ea70170aa0a4097508cf59e74b10b576eef970390a6dfab",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "P3 #workbench section"
+      ]
+    },
+    {
+      "order": 233,
+      "file": "after-1244241__p3-navigation__en__trading-light__comfortable__1440x900__section.png",
+      "scene": "navigation-section",
+      "component": null,
+      "criterion": null,
+      "route": "/en/design-system/",
+      "theme": "trading-light",
+      "density": "comfortable",
+      "viewport": "1440x900",
+      "state": "section",
+      "lang": "en",
+      "width": 960,
+      "height": 2313,
+      "bytes": 222729,
+      "sha256": "4ae6ad6843caca72308eb966a2e7cee8c61870fbecb3aa204dfbf1b36661d860",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "P3 #navigation section"
+      ]
+    },
+    {
+      "order": 234,
+      "file": "after-1244241__p3-desktop__en__trading-light__comfortable__1440x900__section.png",
+      "scene": "desktop-section",
+      "component": null,
+      "criterion": null,
+      "route": "/en/design-system/",
+      "theme": "trading-light",
+      "density": "comfortable",
+      "viewport": "1440x900",
+      "state": "section",
+      "lang": "en",
+      "width": 960,
+      "height": 2090,
+      "bytes": 156214,
+      "sha256": "df4962d2f21cb2aa3457ec77512ec74aaaba28a35b81f0f2f2c7304334e68d74",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "P3 #desktop section"
+      ]
+    },
+    {
+      "order": 235,
+      "file": "after-1244241__p3-data__en__trading-light__comfortable__1440x900__section.png",
+      "scene": "data-section",
+      "component": null,
+      "criterion": null,
+      "route": "/en/design-system/",
+      "theme": "trading-light",
+      "density": "comfortable",
+      "viewport": "1440x900",
+      "state": "section",
+      "lang": "en",
+      "width": 960,
+      "height": 870,
+      "bytes": 118835,
+      "sha256": "f74be09c6d381d96d3ddf97767b74a4f9618b66830e406b42ab596f4a57d01b8",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "P3 #data section"
+      ]
+    },
+    {
+      "order": 236,
+      "file": "after-1244241__p3-display__en__trading-light__comfortable__1440x900__section.png",
+      "scene": "display-section",
+      "component": null,
+      "criterion": null,
+      "route": "/en/design-system/",
+      "theme": "trading-light",
+      "density": "comfortable",
+      "viewport": "1440x900",
+      "state": "section",
+      "lang": "en",
+      "width": 960,
+      "height": 1485,
+      "bytes": 133588,
+      "sha256": "51fd6f83e2d4f04b2d544379cf2a1642f33b01bf1de86ce41c888d0f34eaa110",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "P3 #display section"
+      ]
+    },
+    {
+      "order": 237,
+      "file": "after-1244241__p3-tools__en__trading-light__comfortable__1440x900__section.png",
+      "scene": "tools-section",
+      "component": null,
+      "criterion": null,
+      "route": "/en/design-system/",
+      "theme": "trading-light",
+      "density": "comfortable",
+      "viewport": "1440x900",
+      "state": "section",
+      "lang": "en",
+      "width": 960,
+      "height": 207,
+      "bytes": 44576,
+      "sha256": "e4ef49de82eb17e106944688cf49e39c11b82aa521011ec0b6d51b4cf66d8b01",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "P3 #tools section"
+      ]
+    },
+    {
+      "order": 238,
+      "file": "after-1244241__p3-workbench__en__trading-light__comfortable__1440x900__section.png",
+      "scene": "p3-workbench-section",
+      "component": null,
+      "criterion": null,
+      "route": "/en/design-system/",
+      "theme": "trading-light",
+      "density": "comfortable",
+      "viewport": "1440x900",
+      "state": "section",
+      "lang": "en",
+      "width": 960,
+      "height": 1373,
+      "bytes": 172785,
+      "sha256": "93867c83adbe18d759396137d988892f231d68bd84e4843d9f54a99ea894eeb7",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "P3 #workbench section"
+      ]
+    },
+    {
+      "order": 239,
+      "file": "after-1244241__p3-scene-a__zh__trading-dark__default__1440x900__default.png",
+      "scene": "p3-scene-a",
+      "component": null,
+      "criterion": "TB-07",
+      "route": "/design-system/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "default",
+      "lang": "zh",
+      "width": 1196,
+      "height": 680,
+      "bytes": 132996,
+      "sha256": "69b6f47e19a5b1e80e3df31b76c1349b2e6ca390ed2cfe2d3a25fb6ff6701a41",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "three columns",
+        "10 rows",
+        "53 records"
+      ]
+    },
+    {
+      "order": 240,
+      "file": "after-1244241__p3-scene-a-tabs__zh__trading-dark__default__1440x900__filtered.png",
+      "scene": "p3-scene-a-tabs",
+      "component": null,
+      "criterion": "TB-07",
+      "route": "/design-system/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "filtered",
+      "lang": "zh",
+      "width": 1196,
+      "height": 680,
+      "bytes": 132925,
+      "sha256": "9916bd23cf09baddb1f16877a40605032750c5c2f8981a8fca2ecb3cb12ed86d",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "Running tab filters the table"
+      ]
+    },
+    {
+      "order": 241,
+      "file": "after-1244241__p3-scene-a-pagination__zh__trading-dark__default__1440x900__page-2.png",
+      "scene": "p3-scene-a-pagination",
+      "component": null,
+      "criterion": "TB-07",
+      "route": "/design-system/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "page-2",
+      "lang": "zh",
+      "width": 1196,
+      "height": 680,
+      "bytes": 133058,
+      "sha256": "f0d8755b3a83855dbb061308f3cdb03c659be788aac20e9bfda24a64b6aae0e9",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "pagination moves to the second page"
+      ]
+    },
+    {
+      "order": 242,
+      "file": "after-1244241__p3-scene-a-detail__zh__trading-dark__default__1440x900__selected.png",
+      "scene": "p3-scene-a-detail",
+      "component": null,
+      "criterion": "PL-04",
+      "route": "/design-system/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "selected",
+      "lang": "zh",
+      "width": 1196,
+      "height": 680,
+      "bytes": 133107,
+      "sha256": "84236196b4a70661099d4c946c9d9f30206a22a3b5978fffc63a5003926d3fe2",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "details follow the selected row"
+      ]
+    },
+    {
+      "order": 243,
+      "file": "after-1244241__p3-scene-a-resize__zh__trading-dark__default__1440x900__resized.png",
+      "scene": "p3-scene-a-resize",
+      "component": null,
+      "criterion": "RS-06",
+      "route": "/design-system/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "resized",
+      "lang": "zh",
+      "width": 1196,
+      "height": 680,
+      "bytes": 130399,
+      "sha256": "6c8e572507019c7b24e7a3d23a3608689da5dd1df07b844305ccd08360f08a66",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "real handle drag keeps the three panes usable"
+      ]
+    },
+    {
+      "order": 244,
+      "file": "after-1244241__p3-scene-b__zh__trading-dark__default__1440x900__expanded.png",
+      "scene": "p3-scene-b",
+      "component": null,
+      "criterion": "CO-05",
+      "route": "/design-system/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "expanded",
+      "lang": "zh",
+      "width": 960,
+      "height": 956,
+      "bytes": 87032,
+      "sha256": "fe3605ec45cc490b53431aecfadf85a3a613570199d4c972d4cdefffc5b16157",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "advanced options keep their values"
+      ]
+    },
+    {
+      "order": 245,
+      "file": "after-1244241__p3-scene-c-ready__zh__trading-dark__default__1440x900__ready.png",
+      "scene": "p3-scene-c",
+      "component": null,
+      "criterion": "TA-07",
+      "route": "/design-system/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "ready",
+      "lang": "zh",
+      "width": 960,
+      "height": 770,
+      "bytes": 127400,
+      "sha256": "c24cd9054ccfbeb818b1daa70f438de92191f2b0aa0c47029dad24f652af57b3",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "scene C ready state"
+      ]
+    },
+    {
+      "order": 246,
+      "file": "after-1244241__p3-scene-c-loading__zh__trading-dark__default__1440x900__loading.png",
+      "scene": "p3-scene-c",
+      "component": null,
+      "criterion": "TA-07",
+      "route": "/design-system/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "loading",
+      "lang": "zh",
+      "width": 960,
+      "height": 708,
+      "bytes": 52034,
+      "sha256": "c4fa6b029af73626f3df964d2bb9c6b43479ff57ca1dda9fb340cf4f2ea77e82",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "scene C loading state"
+      ]
+    },
+    {
+      "order": 247,
+      "file": "after-1244241__p3-scene-c-empty__zh__trading-dark__default__1440x900__empty.png",
+      "scene": "p3-scene-c",
+      "component": null,
+      "criterion": "TA-07",
+      "route": "/design-system/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "empty",
+      "lang": "zh",
+      "width": 960,
+      "height": 581,
+      "bytes": 55336,
+      "sha256": "dc3a95c6a18d136ed10ee10217c3febeff8da371b5adfba69eb3008e1f663082",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "scene C empty state"
+      ]
+    },
+    {
+      "order": 248,
+      "file": "after-1244241__p3-scene-c-error__zh__trading-dark__default__1440x900__error.png",
+      "scene": "p3-scene-c",
+      "component": null,
+      "criterion": "TA-07",
+      "route": "/design-system/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "error",
+      "lang": "zh",
+      "width": 960,
+      "height": 534,
+      "bytes": 56267,
+      "sha256": "e0aff66454ecff361f649ee9d130cabd3ba73e479c8f012791bb0d8ece140985",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "scene C error state"
+      ]
+    },
+    {
+      "order": 249,
+      "file": "after-1244241__p3-scene-a__zh__trading-light__default__1440x900__default.png",
+      "scene": "p3-scene-a",
+      "component": null,
+      "criterion": "TB-07",
+      "route": "/design-system/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "default",
+      "lang": "zh",
+      "width": 1196,
+      "height": 680,
+      "bytes": 131887,
+      "sha256": "b56935dca03aae88cc70e7015bc861f58c1afe94e06f045877e53faf69aeb3a0",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "three columns",
+        "10 rows",
+        "53 records"
+      ]
+    },
+    {
+      "order": 250,
+      "file": "after-1244241__p3-scene-a-tabs__zh__trading-light__default__1440x900__filtered.png",
+      "scene": "p3-scene-a-tabs",
+      "component": null,
+      "criterion": "TB-07",
+      "route": "/design-system/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "filtered",
+      "lang": "zh",
+      "width": 1196,
+      "height": 680,
+      "bytes": 131876,
+      "sha256": "616a94b46ae9adaab3f827ac693853658c5bbac9538be3152ad20b711cbd192a",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "Running tab filters the table"
+      ]
+    },
+    {
+      "order": 251,
+      "file": "after-1244241__p3-scene-a-pagination__zh__trading-light__default__1440x900__page-2.png",
+      "scene": "p3-scene-a-pagination",
+      "component": null,
+      "criterion": "TB-07",
+      "route": "/design-system/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "page-2",
+      "lang": "zh",
+      "width": 1196,
+      "height": 680,
+      "bytes": 132406,
+      "sha256": "21d28598a31f038298dcc97cfef7f9789db6b72f35b8f903e1767b2959a2674b",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "pagination moves to the second page"
+      ]
+    },
+    {
+      "order": 252,
+      "file": "after-1244241__p3-scene-a-detail__zh__trading-light__default__1440x900__selected.png",
+      "scene": "p3-scene-a-detail",
+      "component": null,
+      "criterion": "PL-04",
+      "route": "/design-system/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "selected",
+      "lang": "zh",
+      "width": 1196,
+      "height": 680,
+      "bytes": 132037,
+      "sha256": "53791f5aa48846e8ca36aacecd25dfc0818764179a2782daeca4b48555ced736",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "details follow the selected row"
+      ]
+    },
+    {
+      "order": 253,
+      "file": "after-1244241__p3-scene-a-resize__zh__trading-light__default__1440x900__resized.png",
+      "scene": "p3-scene-a-resize",
+      "component": null,
+      "criterion": "RS-06",
+      "route": "/design-system/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "resized",
+      "lang": "zh",
+      "width": 1196,
+      "height": 680,
+      "bytes": 129594,
+      "sha256": "b52c5685a75b0808956510c95060ec9152dadc764f6bb764a89526eca1b5260a",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "real handle drag keeps the three panes usable"
+      ]
+    },
+    {
+      "order": 254,
+      "file": "after-1244241__p3-scene-b__zh__trading-light__default__1440x900__expanded.png",
+      "scene": "p3-scene-b",
+      "component": null,
+      "criterion": "CO-05",
+      "route": "/design-system/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "expanded",
+      "lang": "zh",
+      "width": 960,
+      "height": 956,
+      "bytes": 86289,
+      "sha256": "5f5c09097becb69a69c7b42be0cd62e5d3cc2c24464f7f6bd06c6f114db91559",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "advanced options keep their values"
+      ]
+    },
+    {
+      "order": 255,
+      "file": "after-1244241__p3-scene-c-ready__zh__trading-light__default__1440x900__ready.png",
+      "scene": "p3-scene-c",
+      "component": null,
+      "criterion": "TA-07",
+      "route": "/design-system/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "ready",
+      "lang": "zh",
+      "width": 960,
+      "height": 770,
+      "bytes": 126020,
+      "sha256": "e7564cb275915e61a5bf8e05d26702e9a7f3ffa766df7df13eca467d8aec7c68",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "scene C ready state"
+      ]
+    },
+    {
+      "order": 256,
+      "file": "after-1244241__p3-scene-c-loading__zh__trading-light__default__1440x900__loading.png",
+      "scene": "p3-scene-c",
+      "component": null,
+      "criterion": "TA-07",
+      "route": "/design-system/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "loading",
+      "lang": "zh",
+      "width": 960,
+      "height": 708,
+      "bytes": 51350,
+      "sha256": "2be6a02305511bd2df29b871283fd1b9cca8f29254ad4c3c194934259ae7d9d6",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "scene C loading state"
+      ]
+    },
+    {
+      "order": 257,
+      "file": "after-1244241__p3-scene-c-empty__zh__trading-light__default__1440x900__empty.png",
+      "scene": "p3-scene-c",
+      "component": null,
+      "criterion": "TA-07",
+      "route": "/design-system/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "empty",
+      "lang": "zh",
+      "width": 960,
+      "height": 581,
+      "bytes": 54806,
+      "sha256": "d3df6c333e860928fa7867f98543b6c632a73fe31b461499728ba7f2596c366e",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "scene C empty state"
+      ]
+    },
+    {
+      "order": 258,
+      "file": "after-1244241__p3-scene-c-error__zh__trading-light__default__1440x900__error.png",
+      "scene": "p3-scene-c",
+      "component": null,
+      "criterion": "TA-07",
+      "route": "/design-system/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "1440x900",
+      "state": "error",
+      "lang": "zh",
+      "width": 960,
+      "height": 534,
+      "bytes": 55856,
+      "sha256": "0183d51c6a3f0799cb556a0b8784007657977bd6d898b9f884bb2a4c66410deb",
+      "overflow": {
+        "scrollWidth": 1440,
+        "clientWidth": 1440,
+        "overflows": false
+      },
+      "probes": [
+        "scene C error state"
+      ]
+    },
+    {
+      "order": 259,
+      "file": "after-1244241__p3-scene-a-narrow__zh__trading-dark__default__390x844__default.png",
+      "scene": "p3-scene-a-narrow",
+      "component": null,
+      "criterion": "RS-07",
+      "route": "/design-system/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "default",
+      "lang": "zh",
+      "width": 358,
+      "height": 769,
+      "bytes": 52579,
+      "sha256": "67d8b63f5319b08d60b616dda3b71b47dfc051568b50340088c3f49c9288791f",
+      "overflow": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflows": false
+      },
+      "probes": [
+        "scene A scrolls locally without page overflow"
+      ]
+    },
+    {
+      "order": 260,
+      "file": "after-1244241__p3-scene-a-narrow__zh__trading-light__default__390x844__default.png",
+      "scene": "p3-scene-a-narrow",
+      "component": null,
+      "criterion": "RS-07",
+      "route": "/design-system/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "390x844",
+      "state": "default",
+      "lang": "zh",
+      "width": 358,
+      "height": 769,
+      "bytes": 51679,
+      "sha256": "f1965904ef4b2f6b4e5d7a2a98e89251926f433a25c097a40fa6d02f047675c1",
+      "overflow": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflows": false
+      },
+      "probes": [
+        "scene A scrolls locally without page overflow"
+      ]
+    },
+    {
+      "order": 261,
+      "file": "after-1244241__p3-scene-a-narrow__zh__trading-dark__default__320x844__default.png",
+      "scene": "p3-scene-a-narrow",
+      "component": null,
+      "criterion": "RS-07",
+      "route": "/design-system/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "320x844",
+      "state": "default",
+      "lang": "zh",
+      "width": 288,
+      "height": 804,
+      "bytes": 43313,
+      "sha256": "d1182c40a686eaf7be209da955e976ec17bae3a97f340c7e32734396f1ca6d4a",
+      "overflow": {
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "overflows": false
+      },
+      "probes": [
+        "scene A scrolls locally without page overflow"
+      ]
+    },
+    {
+      "order": 262,
+      "file": "after-1244241__p3-scene-a-narrow__zh__trading-light__default__320x844__default.png",
+      "scene": "p3-scene-a-narrow",
+      "component": null,
+      "criterion": "RS-07",
+      "route": "/design-system/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "320x844",
+      "state": "default",
+      "lang": "zh",
+      "width": 288,
+      "height": 804,
+      "bytes": 42494,
+      "sha256": "4a7dab95784709f98b1e037fbf363462628014240356ed3c818b7accbd5dfbe4",
+      "overflow": {
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "overflows": false
+      },
+      "probes": [
+        "scene A scrolls locally without page overflow"
+      ]
+    },
+    {
+      "order": 263,
+      "file": "after-1244241__p3-scene-a-zoom__zh__trading-dark__default__720x450-dpr2__default.png",
+      "scene": "p3-scene-a-zoom",
+      "component": null,
+      "criterion": "RS-07",
+      "route": "/design-system/",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewport": "720x450@2x",
+      "state": "default",
+      "lang": "zh",
+      "width": 1376,
+      "height": 1472,
+      "bytes": 237672,
+      "sha256": "9fc49dc379e032b71e8c158db87cbf6e4f7293972643357e5db0b25ee845018e",
+      "overflow": {
+        "scrollWidth": 720,
+        "clientWidth": 720,
+        "overflows": false
+      },
+      "probes": [
+        "200% zoom equivalent keeps scene A scrollable"
+      ]
+    },
+    {
+      "order": 264,
+      "file": "after-1244241__p3-scene-a-zoom__zh__trading-light__default__720x450-dpr2__default.png",
+      "scene": "p3-scene-a-zoom",
+      "component": null,
+      "criterion": "RS-07",
+      "route": "/design-system/",
+      "theme": "trading-light",
+      "density": "default",
+      "viewport": "720x450@2x",
+      "state": "default",
+      "lang": "zh",
+      "width": 1376,
+      "height": 1472,
+      "bytes": 235162,
+      "sha256": "866031561ff7af83263b878db3b33c758bef5e0e691b0f252d148eb725b286b9",
+      "overflow": {
+        "scrollWidth": 720,
+        "clientWidth": 720,
+        "overflows": false
+      },
+      "probes": [
+        "200% zoom equivalent keeps scene A scrollable"
+      ]
+    }
+  ]
+}
