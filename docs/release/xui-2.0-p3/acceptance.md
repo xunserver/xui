@@ -155,7 +155,7 @@ All 88 criteria from #80 are listed with an explicit status. `PASS` means the be
 | #144 Workbench/header control sync | Fixed: scene A and the docs header share one preference state; both directions update theme/density, labels use the same localized strings, and theme/density controls stay bilingual and accessible. | `docs-p3-workbench.spec.ts` sync test |
 | #145 Loading skeleton semantics | Fixed: loading placeholder rows use data cells instead of empty row headers; the four Scene C states pass axe in both themes. | `docs-p3-data.spec.ts` four-state axe test |
 | #146 Footer total alignment | Fixed: quantity and amount totals align under their columns with price shown or hidden. | Workbench footer alignment test |
-| #143 Tabs hover hairline | Fixed: hover paint is an inset pseudo-element that stops above the 1px divider; the 2px selected marker and focus ring remain visible. No separate frozen hover image exists; TB-02 asserts the real computed hover paint and marker geometry in both themes. | TB-02; Tabs default/active visual baselines |
+| #143 Tabs hover hairline | Fixed: hover paint uses an inset background image (`linear-gradient` with `background-size: 100% calc(100% - 1px)`), so hovered label text, the 2px selected marker, focus ring, and 1px divider remain visible together. Repository automation: TB-02 runs the default `trading-dark` / `compact` example and asserts transparent background color, non-none background image, non-transparent text color, and screenshot color diversity. Independent verification outside the repository (two themes × DPR 1/2 pixel probes) confirmed the same result; no committed frozen hover image exists. | TB-02 (default dark); independent two-theme DPR1/2 probe; Tabs default/active visual baselines |
 
 ## Limitations and uncovered areas
 
@@ -165,3 +165,4 @@ All 88 criteria from #80 are listed with an explicit status. `PASS` means the be
 - **Browser coverage:** Chromium only; no real screen-reader or touch-gesture pass.
 - **Reference dimensions:** Scene A uses the full area beside the docs sidebar (1196px at 1440) with approximately 220/auto/320 panes; Scene B is taller than the 600px reference because it now includes the multiple Accordion example. These are recorded as reference deviations, not API changes.
 - **Visual evidence:** the final after capture is retaken from the final integration SHA; before images remain the isolated `ce807e4` snapshot.
+- **Hover verification boundary (#143):** the committed TB-02 automation covers the default dark/compact example; light-theme and DPR 1/2 hover pixel checks are independent verification results, not a committed per-theme baseline.
