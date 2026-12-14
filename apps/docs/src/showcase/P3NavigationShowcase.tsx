@@ -72,7 +72,9 @@ const copy = {
     version: 'v3',
     more: '更多操作',
     duplicate: '复制设置',
+    duplicateDone: '设置已复制为草稿副本。',
     archiveStrategy: '归档策略',
+    archiveDone: '策略已归档，可从归档视图恢复。',
     general: '基本信息',
     execution: '执行参数',
     risk: '风险限制',
@@ -182,7 +184,9 @@ const copy = {
     version: 'v3',
     more: 'More actions',
     duplicate: 'Duplicate settings',
+    duplicateDone: 'Settings duplicated as a draft copy.',
     archiveStrategy: 'Archive strategy',
+    archiveDone: 'Strategy archived; it can be restored from the archive view.',
     general: 'General',
     execution: 'Execution',
     risk: 'Risk limits',
@@ -590,6 +594,7 @@ function PermissionSettings({ t }: { t: (typeof copy)[Lang] }) {
 
 function SceneB({ t, onSave, onCancel }: { t: (typeof copy)[Lang]; onSave: () => void; onCancel: () => void }) {
   const [alertVisible, setAlertVisible] = useState(true)
+  const [feedback, setFeedback] = useState('')
   return (
     <section className="p3-scene-b" data-testid="p3-scene-b" aria-labelledby="p3-scene-b-title">
       <div className="p3-scene-b-top">
@@ -671,7 +676,10 @@ function SceneB({ t, onSave, onCancel }: { t: (typeof copy)[Lang]; onSave: () =>
                         <DropdownMenu.Item
                           typeaheadText={t.duplicate}
                           data-testid="p3-scene-b-menu-duplicate"
-                          onActivate={() => setAlertVisible(true)}
+                          onActivate={() => {
+                            setAlertVisible(false)
+                            setFeedback(t.duplicateDone)
+                          }}
                         >
                           {t.duplicate}
                         </DropdownMenu.Item>
@@ -679,7 +687,10 @@ function SceneB({ t, onSave, onCancel }: { t: (typeof copy)[Lang]; onSave: () =>
                         <DropdownMenu.Item
                           typeaheadText={t.archiveStrategy}
                           data-testid="p3-scene-b-menu-archive"
-                          onActivate={() => setAlertVisible(true)}
+                          onActivate={() => {
+                            setAlertVisible(false)
+                            setFeedback(t.archiveDone)
+                          }}
                         >
                           {t.archiveStrategy}
                         </DropdownMenu.Item>
@@ -834,6 +845,17 @@ function SceneB({ t, onSave, onCancel }: { t: (typeof copy)[Lang]; onSave: () =>
           </aside>
         </div>
       </Tabs.Root>
+
+      {feedback !== '' ? (
+        <Alert.Root tone="info" data-testid="p3-scene-b-feedback">
+          <Alert.Title>{feedback}</Alert.Title>
+          <Alert.Action>
+            <Button size="sm" variant="outline" onClick={() => setFeedback('')}>
+              {t.dismiss}
+            </Button>
+          </Alert.Action>
+        </Alert.Root>
+      ) : null}
 
       {alertVisible ? (
         <Alert.Root tone="success" data-testid="p3-scene-b-alert">

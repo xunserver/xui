@@ -370,17 +370,27 @@ test.describe('P3 display: Separator', () => {
     expect(verticalBox.height).toBe(18)
   })
 
-  test('SE-02 a vertical rule centers inside the 40px toolbar', async ({ page }) => {
-    await openDisplay(page)
-    const toolbar = page.getByTestId('p3-separator-toolbar')
-    const vertical = page.getByTestId('p3-separator-vertical')
-    const toolbarBox = await boxOf(toolbar)
-    const verticalBox = await boxOf(vertical)
-    expect(toolbarBox.height).toBe(40)
-    expect(verticalBox.height).toBe(18)
-    const topGap = verticalBox.y - toolbarBox.y
-    const bottomGap = toolbarBox.y + toolbarBox.height - (verticalBox.y + verticalBox.height)
-    expect(Math.abs(topGap - bottomGap)).toBeLessThanOrEqual(1)
+  test('SE-02 a vertical rule centers inside the toolbar at every density', async ({ page }) => {
+    for (const [density, height] of [
+      ['compact', 36],
+      ['default', 40],
+      ['comfortable', 44],
+    ] as const) {
+      await openDisplay(page, 'trading-dark', density)
+      const toolbar = page.getByTestId('p3-separator-toolbar')
+      const vertical = page.getByTestId('p3-separator-vertical')
+      const toolbarBox = await boxOf(toolbar)
+      const verticalBox = await boxOf(vertical)
+      expect(toolbarBox.height).toBe(height)
+      expect(verticalBox.height).toBe(18)
+      const topGap = verticalBox.y - toolbarBox.y
+      const bottomGap = toolbarBox.y + toolbarBox.height - (verticalBox.y + verticalBox.height)
+      expect(Math.abs(topGap - bottomGap)).toBeLessThanOrEqual(1)
+      const items = toolbar.locator('.x-toolbar-item')
+      for (let index = 0; index < (await items.count()); index += 1) {
+        expect(await items.nth(index).getAttribute('data-size')).toBe('md')
+      }
+    }
   })
 
   test('SE-03 decorative and semantic rules share pixels but not semantics', async ({ page }) => {

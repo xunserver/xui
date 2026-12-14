@@ -19,6 +19,9 @@ export function ThemeToggle({ lang }: { lang: Lang }) {
     const stored = readStoredTheme()
     setTheme(stored)
     document.documentElement.dataset.xTheme = stored
+    const sync = () => setTheme(readStoredTheme())
+    window.addEventListener('x-docs-preferences', sync)
+    return () => window.removeEventListener('x-docs-preferences', sync)
   }, [])
 
   const toggle = () => {
@@ -26,6 +29,7 @@ export function ThemeToggle({ lang }: { lang: Lang }) {
     setTheme(next)
     document.documentElement.dataset.xTheme = next
     window.localStorage.setItem('x-docs-theme', next)
+    window.dispatchEvent(new Event('x-docs-preferences'))
   }
 
   const label = theme === 'trading-dark' ? strings.themeLight : strings.themeDark

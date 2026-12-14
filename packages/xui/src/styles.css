@@ -2506,21 +2506,12 @@
     transition: background-color var(--x-duration-fast) var(--x-ease-standard);
   }
 
-  .x-tabs-trigger::before {
-    content: '';
-    position: absolute;
-    inset: 0 0 1px;
-    border-radius: inherit;
-    background-color: transparent;
-    pointer-events: none;
-    transition: background-color var(--x-duration-fast) var(--x-ease-standard);
-  }
-
-  .x-tabs-trigger:hover:not([data-disabled])::before {
-    background-color: var(--x-muted);
-  }
-
   .x-tabs-trigger:hover:not([data-disabled]) {
+    background-color: transparent;
+    background-image: linear-gradient(var(--x-muted), var(--x-muted));
+    background-repeat: no-repeat;
+    background-position: top left;
+    background-size: 100% calc(100% - 1px);
     color: var(--x-foreground);
   }
 

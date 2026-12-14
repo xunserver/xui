@@ -643,7 +643,7 @@ const manifest = {
       'existing #workbench section: 2 languages x 2 themes at 1440x900',
     ],
     afterOnly: [
-      'P3 #navigation, #desktop, #data, #display showcase sections',
+      'P3 #navigation, #desktop, #data, #display, #tools showcase sections',
       'scene A–D integrated workbench states',
       'open/selected/dragged/focused state matrices added by T17–T20',
     ],

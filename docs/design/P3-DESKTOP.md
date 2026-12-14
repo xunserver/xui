@@ -3,7 +3,7 @@
 **Issue:** [#80](https://github.com/xunserver/xui/issues/80) · **Umbrella:** [#53](https://github.com/xunserver/xui/issues/53)
 **Design basis:** [#77](https://github.com/xunserver/xui/issues/77), [#78](https://github.com/xunserver/xui/issues/78), [#79](https://github.com/xunserver/xui/issues/79), [`DESIGN.md`](./DESIGN.md), [`TOKENS.md`](./TOKENS.md), [`COMPONENTS.md`](./COMPONENTS.md), [`MOTION.md`](./MOTION.md), and [ADR DS-007](../adr/DS-007-desktop-layout-refresh.md).
 **Baseline:** `ce807e4d67a9ace69dc80c94ce00943b10340ad7` (`xunserver/xui-2-p3-desktop`, after the P2 overlay merge).
-**Status:** Integration complete for review. T0–T22 landed; the independent review issues #125–#142 are addressed in the follow-up commits. The before evidence comes from an isolated `ce807e4` snapshot; the after evidence is recaptured from the final integration SHA.
+**Status:** Integration complete for review. T0–T22 landed; the independent review issues #125–#146 are addressed in the follow-up commits. The before evidence comes from an isolated `ce807e4` snapshot; the after evidence is recaptured from the final integration SHA.
 
 P3 does not add a palette, radius, density, or motion system. It applies the P0/P1/P2 surface and density contract to 15 published navigation, layout, and data-display components, and proves the result with the public package CSS, bilingual examples, browser assertions, and same-scene evidence. LocaleProvider and VisuallyHidden are compatibility-only.
 
@@ -97,7 +97,7 @@ These are intentional resolutions of differences between #80, the existing publi
 | P3-D13 | #80 AV-03 asks for recovery when `src` changes after a failure. | `ce807e4` keeps the failed fallback for the lifetime of the Avatar; #135 records this as an existing limitation. The P3 work does not change the public behavior or claim recovery. | D2 / T12, T20 |
 | P3-D14 | Docs element styles are unlayered and can overrule published component CSS. | Docs typography and focus element rules now live in the `x.docs` cascade layer below `x.components`; showcase CSS is layout/data-only and does not restyle component internals. | fixer / T19 |
 | P3-D15 | The review found hidden interaction/accessibility defects beyond the visual baseline. | Panel bodies get a visible keyboard focus ring only when scrollable; DescriptionList wraps by container width; Table last-row seams and Card borders use the shared divider; disabled contrast is fixed inside P3 components without changing the shared Button default. | fixer / T19–T21 |
-| P3-D16 | #125–#142 are the independent review follow-ups. | Each issue maps to a focused browser/unit test and the final evidence recapture; unsupported “all PASS” claims are replaced by per-criterion results and explicit limitations. | fixer / T20–T22 |
+| P3-D16 | #125–#146 are the independent review follow-ups. | Each issue maps to a focused browser/unit test and the final evidence recapture; unsupported “all PASS” claims are replaced by per-criterion results and explicit limitations. | fixer / T20–T22 |
 
 ## 5. Component map
 
@@ -152,7 +152,7 @@ These are intentional resolutions of differences between #80, the existing publi
 
 - Directory: `docs/release/xui-2.0-p3/` with `capture.mjs`, `before-ce807e4/`, `after-<sha>/`, `README.md`, `manifest.json`, `SHA256SUMS`, `pair-diff.json`, `counts.json`, `contrast-report.json`, and `acceptance.md`.
 - Baseline captured: 166 images from the isolated `ce807e4` snapshot (15 components × 2 themes × 3 densities, 15 components × 2 themes × 320/390, bilingual design-system pages, and the existing `#workbench`). `manifest.json` records the source SHA/version, scene, criterion, route, theme, density, viewport, state, language, pixels, bytes, overflow, and SHA-256; `README.md` documents the comparable range because scenes A–D and the P3 showcase sections do not exist at that SHA.
-- Final after capture: 264 images with 264 unique keys at the final integration SHA (166 comparable + 98 after-only). The capture script rejects duplicate keys, and `pair-diff.json` records all 166 pairs plus the 86 new scenes; `contrast-report.json` samples 24 text/non-text pairs across both themes.
+- Final after capture: 264 images with 264 unique keys at the final integration SHA (166 comparable + 98 after-only). The capture script rejects duplicate keys, and `pair-diff.json` records all 166 pairs plus the 98 new scenes; `contrast-report.json` samples 24 text/non-text pairs across both themes.
 - T16 evidence: [`T16-COMPATIBILITY.md`](../release/xui-2.0-p3/T16-COMPATIBILITY.md) records the UT-01..03 results and the focused test command.
 - Capture settings match P1/P2: Playwright Chromium, DPR 1 (200% recorded separately), `reducedMotion: 'reduce'`, animations disabled, bundled Noto Sans SC, same route/theme/density/language/state.
 - Before is the frozen baseline `ce807e4`; after is the integrated P3 SHA. Pair by manifest key, not filename order.

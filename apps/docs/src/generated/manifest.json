@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceHash": "sha256:8799d47679061efd42282b442f27009e17f84310658b6930e6f77d75e6e7ffcf",
+  "sourceHash": "sha256:7ce604d1c125c3e3f8b7c664be010d64985e04b3facff65016bf112837dcae73",
   "generatedBy": "scripts/docs/build.mjs",
   "releaseStage": "pre-1.0",
   "defaultLocale": "zh-CN",
@@ -12386,7 +12386,7 @@
           "descriptionZh": "keepMounted 让输入值在关闭后仍然保留。",
           "path": "docs/components/examples/collapsible/keep-mounted.tsx",
           "publishedPath": "docs/examples/collapsible/keep-mounted.tsx",
-          "source": "import { Collapsible, Field, Input } from '@xunserver/xui'\n\nexport default function CollapsibleKeepMounted() {\n  return (\n    <div data-testid=\"example-collapsible-keep-mounted\" style={{ width: '100%', maxWidth: 520 }}>\n      <Collapsible.Root>\n        <Collapsible.Trigger>\n          <span>Advanced options</span>\n          <Collapsible.Indicator />\n        </Collapsible.Trigger>\n        <Collapsible.Content keepMounted>\n          <Field.Root>\n            <Field.Label>Reference</Field.Label>\n            <Input data-testid=\"example-collapsible-input\" defaultValue=\"example\" />\n            <Field.Description>\n              The value stays mounted while the region is closed.\n            </Field.Description>\n          </Field.Root>\n        </Collapsible.Content>\n      </Collapsible.Root>\n    </div>\n  )\n}\n"
+          "source": "import { useState } from 'react'\nimport { Button, Collapsible, Field, Input } from '@xunserver/xui'\n\nexport default function CollapsibleKeepMounted() {\n  const [open, setOpen] = useState(false)\n  return (\n    <div data-testid=\"example-collapsible-keep-mounted\" style={{ width: '100%', maxWidth: 520 }}>\n      <Collapsible.Root open={open} onOpenChange={setOpen}>\n        <Collapsible.Trigger>\n          <span>Advanced options</span>\n          <Collapsible.Indicator />\n        </Collapsible.Trigger>\n        <Collapsible.Content keepMounted>\n          <Field.Root>\n            <Field.Label>Reference</Field.Label>\n            <Input data-testid=\"example-collapsible-input\" defaultValue=\"example\" />\n            <Field.Description>\n              The value stays mounted while the region is closed.\n            </Field.Description>\n          </Field.Root>\n        </Collapsible.Content>\n      </Collapsible.Root>\n      <Button\n        size=\"sm\"\n        variant=\"outline\"\n        data-testid=\"example-collapsible-external\"\n        onClick={() => setOpen((current) => !current)}\n      >\n        Toggle externally\n      </Button>\n    </div>\n  )\n}\n"
         },
         {
           "id": "independent",
@@ -16636,7 +16636,7 @@
           "descriptionZh": "展示禁用与按下状态在工具栏中的表现。",
           "path": "docs/components/examples/toolbar/states.tsx",
           "publishedPath": "docs/examples/toolbar/states.tsx",
-          "source": "import { Toolbar } from '@xunserver/xui'\n\nexport default function ToolbarStates() {\n  return (\n    <div data-testid=\"example-toolbar-states\">\n      <Toolbar.Root aria-label=\"Formatting toolbar\">\n        <Toolbar.Item>Bold</Toolbar.Item>\n        <Toolbar.Item loading>Saving</Toolbar.Item>\n        <Toolbar.Separator />\n        <Toolbar.Item disabled>Disabled</Toolbar.Item>\n        <Toolbar.Link href=\"#components\">Components</Toolbar.Link>\n      </Toolbar.Root>\n    </div>\n  )\n}\n"
+          "source": "import { useState } from 'react'\nimport { Toolbar } from '@xunserver/xui'\n\nexport default function ToolbarStates() {\n  const [pressed, setPressed] = useState(false)\n  return (\n    <div data-testid=\"example-toolbar-states\">\n      <Toolbar.Root aria-label=\"Formatting toolbar\">\n        <Toolbar.Item>Bold</Toolbar.Item>\n        <Toolbar.Item aria-pressed={pressed} onClick={() => setPressed((value) => !value)}>\n          Italic\n        </Toolbar.Item>\n        <Toolbar.Item loading>Saving</Toolbar.Item>\n        <Toolbar.Separator />\n        <Toolbar.Item disabled>Disabled</Toolbar.Item>\n        <Toolbar.Link href=\"#components\">Components</Toolbar.Link>\n      </Toolbar.Root>\n    </div>\n  )\n}\n"
         },
         {
           "id": "vertical",

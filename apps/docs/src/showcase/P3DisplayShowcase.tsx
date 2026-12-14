@@ -34,7 +34,7 @@ const copy = {
     windows: 'Windows / Linux',
     longKeys: '长键名',
     separatorTitle: '分割线',
-    separatorLede: '水平与垂直、装饰与非装饰；线条为 1px 低噪声分隔。',
+    separatorLede: '水平与垂直、装饰与非装饰；18px 垂直分隔线在 36/40/44px 工具栏内光学居中。',
     above: '上方内容块',
     below: '下方内容块',
     toolbarLabel: '带分隔线的工具栏',
@@ -78,7 +78,7 @@ const copy = {
     windows: 'Windows / Linux',
     longKeys: 'Long key names',
     separatorTitle: 'Separators',
-    separatorLede: 'Horizontal and vertical, decorative and semantic; a low-noise 1px divider.',
+    separatorLede: 'Horizontal and vertical, decorative and semantic; an 18px vertical rule is optically centered in the 36/40/44px toolbar.',
     above: 'Content block above',
     below: 'Content block below',
     toolbarLabel: 'Toolbar with separators',
@@ -324,10 +324,10 @@ function SeparatorSection({ t }: { t: Copy }) {
         </div>
         <div className="p3-separator-toolbar">
           <Toolbar.Root aria-label={t.toolbarLabel} data-testid="p3-separator-toolbar">
-            <Toolbar.Item>{t.separatorRefresh}</Toolbar.Item>
-            <Toolbar.Item>{t.separatorFilter}</Toolbar.Item>
+            <Toolbar.Item size="md">{t.separatorRefresh}</Toolbar.Item>
+            <Toolbar.Item size="md">{t.separatorFilter}</Toolbar.Item>
             <Separator orientation="vertical" data-testid="p3-separator-vertical" />
-            <Toolbar.Item>{t.separatorView}</Toolbar.Item>
+            <Toolbar.Item size="md">{t.separatorView}</Toolbar.Item>
             <Separator
               orientation="vertical"
               decorative

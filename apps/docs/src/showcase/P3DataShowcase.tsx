@@ -558,9 +558,9 @@ export function P3DataShowcase({ lang }: { lang: Lang }) {
                   <Table.Body data-testid="p3-data-loading">
                     {Array.from({ length: 8 }, (_, index) => (
                       <Table.Row key={`loading-${index}`}>
-                        <Table.Head scope="row">
+                        <Table.Cell>
                           <Skeleton shape="text" />
-                        </Table.Head>
+                        </Table.Cell>
                         <Table.Cell>
                           <Skeleton shape="text" />
                         </Table.Cell>
@@ -663,7 +663,7 @@ export function P3DataShowcase({ lang }: { lang: Lang }) {
                     ? t.loadingSummary
                     : t.summary(0, rows.length)}
             </span>
-            {showsLoading || view === 'error' ? (
+            {showsLoading || view === 'error' || showsEmpty ? (
               <span
                 className="p3-data-pagination-disabled"
                 data-testid="p3-data-pagination-disabled"

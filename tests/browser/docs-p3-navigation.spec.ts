@@ -189,9 +189,31 @@ test.describe('P3 Tabs', () => {
       (element) => getComputedStyle(element).backgroundColor,
     )
     expect(hoverBackground).toBe('rgba(0, 0, 0, 0)')
-    expect(
-      await activity.evaluate((element) => getComputedStyle(element, '::before').backgroundColor),
-    ).not.toBe('rgba(0, 0, 0, 0)')
+    const hoverPaint = await activity.evaluate((element) => ({
+      image: getComputedStyle(element).backgroundImage,
+      color: getComputedStyle(element).color,
+    }))
+    expect(hoverPaint.image).not.toBe('none')
+    expect(hoverPaint.color).not.toBe('rgba(0, 0, 0, 0)')
+    const hoverShot = await activity.screenshot()
+    const distinctColors = await page.evaluate(async (base64) => {
+      const image = new Image()
+      image.src = `data:image/png;base64,${base64}`
+      await image.decode()
+      const canvas = document.createElement('canvas')
+      canvas.width = image.width
+      canvas.height = image.height
+      const context = canvas.getContext('2d')
+      if (context === null) return 0
+      context.drawImage(image, 0, 0)
+      const data = context.getImageData(0, 0, canvas.width, canvas.height).data
+      const colors = new Set<string>()
+      for (let index = 0; index < data.length; index += 4) {
+        colors.add(`${data[index]},${data[index + 1]},${data[index + 2]}`)
+      }
+      return colors.size
+    }, hoverShot.toString('base64'))
+    expect(distinctColors).toBeGreaterThan(2)
 
     const beforeSelection = await boxOf(activity)
     await activity.click()
@@ -556,18 +578,23 @@ test.describe('P3 Collapsible', () => {
     expect(indicator.transform).not.toBe('none')
   })
 
-  test('CO-03 keepMounted preserves an input value across close and open', async ({ page }) => {
+  test('CO-03 keepMounted preserves an input value across controlled close and open', async ({ page }) => {
     const frame = await openExample(page, 'collapsible', 'keep-mounted')
     const trigger = frame.getByRole('button', { name: 'Advanced options' })
-    await trigger.click()
+    const external = frame.getByTestId('example-collapsible-external')
+    await external.click()
+    await expect(trigger).toHaveAttribute('aria-expanded', 'true')
     const input = frame.getByTestId('example-collapsible-input')
     await input.fill('example-2')
-    await trigger.click()
+    await external.click()
     await expect(trigger).toHaveAttribute('aria-expanded', 'false')
     await expect(frame.locator('.x-collapsible-content')).toHaveAttribute('hidden', '')
     await expect(input).toBeHidden()
-    await trigger.click()
+    await external.click()
     await expect(input).toHaveValue('example-2')
+    await trigger.click()
+    await expect(trigger).toHaveAttribute('aria-expanded', 'false')
+    await expect(trigger).toBeFocused()
   })
 
   test('CO-04 independent regions and narrow containers do not clip', async ({ page }) => {

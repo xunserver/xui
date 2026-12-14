@@ -220,12 +220,14 @@ keepMounted 让输入值在关闭后仍然保留。
 已发布源码：[`docs/examples/collapsible/keep-mounted.tsx`](../examples/collapsible/keep-mounted.tsx)。
 
 ```tsx
-import { Collapsible, Field, Input } from '@xunserver/xui'
+import { useState } from 'react'
+import { Button, Collapsible, Field, Input } from '@xunserver/xui'
 
 export default function CollapsibleKeepMounted() {
+  const [open, setOpen] = useState(false)
   return (
     <div data-testid="example-collapsible-keep-mounted" style={{ width: '100%', maxWidth: 520 }}>
-      <Collapsible.Root>
+      <Collapsible.Root open={open} onOpenChange={setOpen}>
         <Collapsible.Trigger>
           <span>Advanced options</span>
           <Collapsible.Indicator />
@@ -240,6 +242,14 @@ export default function CollapsibleKeepMounted() {
           </Field.Root>
         </Collapsible.Content>
       </Collapsible.Root>
+      <Button
+        size="sm"
+        variant="outline"
+        data-testid="example-collapsible-external"
+        onClick={() => setOpen((current) => !current)}
+      >
+        Toggle externally
+      </Button>
     </div>
   )
 }

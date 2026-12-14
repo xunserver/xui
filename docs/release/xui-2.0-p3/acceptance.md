@@ -5,14 +5,14 @@
 **Package:** `@xunserver/xui` `1.0.0-rc.0` · **Branch:** `xunserver/xui-2-p3-desktop`
 **Evidence:** [`manifest.json`](./after-1244241/manifest.json), [`pair-diff.json`](./pair-diff.json), [`contrast-report.json`](./contrast-report.json), [`before-ce807e4/`](./before-ce807e4/)
 
-All 88 criteria from #80 are listed with an explicit status. `PASS` means the behavior is covered by the named browser/unit test and, where applicable, the after capture scene. `PASS (LIMITATION)` records behavior that existed at `ce807e4` and is documented rather than changed. No blanket “all PASS” claim is made; the independent review issues #125–#142 are mapped at the end.
+All 88 criteria from #80 are listed with an explicit status. `PASS` means the behavior is covered by the named browser/unit test and, where applicable, the after capture scene. `PASS (LIMITATION)` records behavior that existed at `ce807e4` and is documented rather than changed. No blanket “all PASS” claim is made; the independent review issues #125–#146 are mapped at the end.
 
 ## Environment
 
 - Playwright Chromium `140.0.7339.16`, `@playwright/test` `1.55.0`, Node `v24.21.0`, Linux `6.8.0-151-generic`.
 - DPR 1 (200% runs at 720×450 with DPR 2), `reducedMotion: 'reduce'`, animations disabled, bundled Noto Sans SC.
 - Both themes: `trading-dark`, `trading-light`; densities: `compact`, `default`, `comfortable`.
-- Browser specs: `docs-p3-navigation` (36), `docs-p3-layout` (15), `docs-p3-data` (20), `docs-p3-display` (17), `docs-p3-workbench` (13); 101 tests total in 5 files on the final run. Counts include grouped criteria.
+- Browser specs: `docs-p3-navigation` (36), `docs-p3-layout` (15), `docs-p3-data` (21), `docs-p3-display` (17), `docs-p3-workbench` (14); 103 tests total in 5 files on the final run. Counts include grouped criteria.
 
 ## Navigation
 
@@ -130,7 +130,7 @@ All 88 criteria from #80 are listed with an explicit status. `PASS` means the be
 - **Table alignment divergence:** numeric alignment is application-level; Table gains no alignment API (P3-D4).
 - **Axe:** the assembled P3 sections pass axe with only `landmark-unique` disabled, because the gallery intentionally repeats Breadcrumb/Pagination/Accordion examples with their default labels.
 
-## Independent review follow-ups (#125–#142)
+## Independent review follow-ups (#125–#146)
 
 | Issue | Result | Evidence |
 | --- | --- | --- |
@@ -152,7 +152,10 @@ All 88 criteria from #80 are listed with an explicit status. `PASS` means the be
 | #140 Changeset/design status | Fixed: changeset and P3-DESKTOP describe the final visual/default/compatibility state. | `.changeset/xui-2-p3-desktop.md`; P3-DESKTOP |
 | #141 Table last-row/footer seam | Fixed: last-row th and td share the same border rule; footer top uses the divider token. | TA-04 seam assertions |
 | #142 Card decorative border | Fixed: Card outer frame uses `--x-divider` with a `--x-border` fallback. | CA-01 border-token assertion |
-| #143 Tabs hover hairline | Fixed: hover paint is an inset pseudo-element that stops above the 1px divider; the 2px selected marker and focus ring remain visible. | TB-02 hover background/pseudo assertions; Tabs visual baselines |
+| #144 Workbench/header control sync | Fixed: scene A and the docs header share one preference state; both directions update theme/density, labels use the same localized strings, and theme/density controls stay bilingual and accessible. | `docs-p3-workbench.spec.ts` sync test |
+| #145 Loading skeleton semantics | Fixed: loading placeholder rows use data cells instead of empty row headers; the four Scene C states pass axe in both themes. | `docs-p3-data.spec.ts` four-state axe test |
+| #146 Footer total alignment | Fixed: quantity and amount totals align under their columns with price shown or hidden. | Workbench footer alignment test |
+| #143 Tabs hover hairline | Fixed: hover paint is an inset pseudo-element that stops above the 1px divider; the 2px selected marker and focus ring remain visible. No separate frozen hover image exists; TB-02 asserts the real computed hover paint and marker geometry in both themes. | TB-02; Tabs default/active visual baselines |
 
 ## Limitations and uncovered areas
 

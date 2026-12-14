@@ -155,24 +155,75 @@ test.describe('P3 workbench: scene A', () => {
     }
   })
 
-  test('scene A theme and density controls change the real preferences', async ({ page }) => {
+  test('scene A theme and density controls stay in sync with the docs header', async ({ page }) => {
     await openDocs(page)
     const scene = page.getByTestId('p3-workbench')
     await scene.scrollIntoViewIfNeeded()
     const themeToggle = scene.getByTestId('p3w-theme-toggle')
     const densityToggle = scene.getByTestId('p3w-density-toggle')
-    const beforeTheme = await page.locator('html').getAttribute('data-x-theme')
+    const headerTheme = page.getByTestId('docs-theme-toggle')
+    const headerDensity = page.getByTestId('docs-density-toggle')
+
     await themeToggle.click()
-    await expect(page.locator('html')).not.toHaveAttribute('data-x-theme', beforeTheme ?? '')
-    const beforeDensity = await page.locator('html').getAttribute('data-x-density')
+    await expect(page.locator('html')).toHaveAttribute('data-x-theme', 'trading-light')
+    await expect(themeToggle).toHaveAttribute('aria-pressed', 'true')
+    await expect(headerTheme).toHaveAttribute('aria-pressed', 'true')
+    await expect(themeToggle).toHaveText('深色主题')
+    await expect(headerTheme).toContainText('深色主题')
+
+    await headerTheme.click()
+    await expect(page.locator('html')).toHaveAttribute('data-x-theme', 'trading-dark')
+    await expect(themeToggle).toHaveAttribute('aria-pressed', 'false')
+    await expect(headerTheme).toHaveAttribute('aria-pressed', 'false')
+
+    await headerDensity.click()
+    await expect(page.locator('html')).toHaveAttribute('data-x-density', 'comfortable')
+    await expect(densityToggle).toHaveText('密度：宽松')
+    await expect(headerDensity).toContainText('密度：宽松')
+
     await densityToggle.click()
-    await expect(page.locator('html')).not.toHaveAttribute(
-      'data-x-density',
-      beforeDensity ?? '',
+    await expect(page.locator('html')).toHaveAttribute('data-x-density', 'compact')
+    await expect(headerDensity).toContainText('密度：紧凑')
+    await expect(densityToggle).toHaveText('密度：紧凑')
+
+    await openDocs(page, { lang: 'en' })
+    const englishScene = page.getByTestId('p3-workbench')
+    await englishScene.scrollIntoViewIfNeeded()
+    await expect(englishScene.getByTestId('p3w-theme-toggle')).toHaveText('Light theme')
+    await expect(englishScene.getByTestId('p3w-density-toggle')).toHaveText(
+      'Density: Default',
     )
-    await expect(page.evaluate(() => window.localStorage.getItem('x-docs-density'))).not.toBe(
-      beforeDensity,
-    )
+  })
+
+  test('scene A footer totals align with quantity and amount in both view states', async ({
+    page,
+  }) => {
+    await openDocs(page)
+    const scene = page.getByTestId('p3-workbench')
+    await scene.scrollIntoViewIfNeeded()
+    const headers = scene.locator('.p3w-table thead th')
+    const footerCells = scene.locator('.p3w-table tfoot td')
+    const centerInside = async (headerIndex: number, cellIndex: number) => {
+      const header = await headers.nth(headerIndex).boundingBox()
+      const cell = await footerCells.nth(cellIndex).boundingBox()
+      if (header === null || cell === null) throw new Error('missing footer boxes')
+      const center = cell.x + cell.width / 2
+      expect(center).toBeGreaterThanOrEqual(header.x - 1)
+      expect(center).toBeLessThanOrEqual(header.x + header.width + 1)
+    }
+    await expect(headers).toHaveCount(7)
+    await centerInside(3, 1)
+    await centerInside(5, 3)
+    await centerInside(6, 4)
+
+    await scene.getByTestId('p3w-view-trigger').click()
+    await page.getByTestId('p3w-view-price').click()
+    await page.keyboard.press('Escape')
+    await expect(headers).toHaveCount(6)
+    await expect(footerCells).toHaveCount(4)
+    await centerInside(3, 1)
+    await centerInside(4, 2)
+    await centerInside(5, 3)
   })
 
   test('scene A and B menus operate with keyboard focus return', async ({ page }) => {
@@ -219,6 +270,11 @@ test.describe('P3 workbench: scene A', () => {
     await page.getByTestId('p3-scene-b-menu-duplicate').click()
     await expect(page.getByTestId('p3-scene-b-more-menu')).toHaveCount(0)
     await expect(sceneB.getByTestId('p3-scene-b-more')).toBeFocused()
+    await expect(sceneB.getByTestId('p3-scene-b-feedback')).toContainText('设置已复制')
+    await expect(sceneB.getByTestId('p3-scene-b-alert')).toHaveCount(0)
+    await sceneB.getByTestId('p3-scene-b-more').click()
+    await page.getByTestId('p3-scene-b-menu-archive').click()
+    await expect(sceneB.getByTestId('p3-scene-b-feedback')).toContainText('已归档')
   })
 
   test('tabs filter the records and pagination keeps the first and last page reachable', async ({

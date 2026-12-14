@@ -1,3 +1,4 @@
+import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Locator, type Page } from '@playwright/test'
 
 async function setPreferences(page: Page, theme: string, density: string) {
@@ -324,6 +325,8 @@ test.describe('P3 data: Table', () => {
     await expect(page.getByTestId('p3-data-empty')).toBeVisible()
     await expect(page.getByTestId('p3-data-count')).toHaveText('0')
     await expect(page.getByTestId('p3-data-summary')).toContainText('显示 0 / 53')
+    await expect(page.getByTestId('p3-data-pagination-disabled')).toBeVisible()
+    await expect(page.getByTestId('p3-data-pagination')).toHaveCount(0)
     await page.getByTestId('p3-state-ready').click()
     await expect(showcase.locator('.x-table-body .x-table-row')).toHaveCount(10)
     expect(await headerTop(page)).toBeCloseTo(headerBefore, 1)
@@ -622,5 +625,24 @@ test.describe('P3 data: DescriptionList', () => {
     const link = list.locator('a').first()
     await link.focus()
     await expect(link).toBeFocused()
+  })
+})
+
+
+test.describe('P3 data accessibility', () => {
+  test('TA-07 four data states have no axe violations in both themes', async ({ page }) => {
+    for (const theme of ['trading-dark', 'trading-light'] as const) {
+      for (const state of ['ready', 'loading', 'empty', 'error'] as const) {
+        await test.step(`${theme} ${state}`, async () => {
+          await openData(page, theme)
+          await page.getByTestId(`p3-state-${state}`).click()
+          const results = await new AxeBuilder({ page })
+            .include('#data')
+            .disableRules(['landmark-unique'])
+            .analyze()
+          expect(results.violations).toEqual([])
+        })
+      }
+    }
   })
 })
