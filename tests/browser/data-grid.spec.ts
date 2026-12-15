@@ -726,3 +726,108 @@ test.describe('Phase 9 DataGrid P4 visual contracts', () => {
     }
   })
 })
+
+test('restores native AX names, roles, and row indices for large-overscan offscreen rows after scroll and keyboard focus', async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name !== 'vite-react', 'DataGrid probe is mounted in vite-react')
+  test.setTimeout(60_000)
+  await page.goto('/?overscan=100')
+  const grid = page.getByTestId('data-grid')
+  await expect(grid).toBeVisible()
+  const viewport = grid.locator('.x-data-grid-viewport')
+  const targetRow = grid.locator('[role="row"][data-row-id="trade-0100"]')
+  await expect(targetRow).toHaveCount(1)
+  await expect(targetRow).toHaveAttribute('aria-rowindex', '102')
+  expect(
+    await targetRow.evaluate((element) => getComputedStyle(element).contentVisibility),
+  ).toBe('auto')
+
+  const cdp = await page.context().newCDPSession(page)
+  await cdp.send('DOM.enable')
+  const axNodes = async () => (await cdp.send('Accessibility.getFullAXTree')).nodes
+  const rowNodes = (nodes: Awaited<ReturnType<typeof axNodes>>) =>
+    nodes.filter(
+      (node) =>
+        node.role?.value === 'row' &&
+        typeof node.name?.value === 'string' &&
+        node.name.value.endsWith('trade-0100'),
+    )
+
+  await expect
+    .poll(async () => rowNodes(await axNodes()).length, { timeout: 2000 })
+    .toBe(0)
+  expect(
+    await targetRow.evaluate((element) => {
+      const rect = element.getBoundingClientRect()
+      return rect.top > window.innerHeight || rect.bottom < 0
+    }),
+  ).toBe(true)
+
+  await viewport.evaluate((element) => {
+    element.scrollTop = 98 * 32
+  })
+  await expect
+    .poll(
+      async () => {
+        const nodes = await axNodes()
+        return rowNodes(nodes).some((node) => node.role?.value === 'row' && node.name?.value?.includes('SYM000'))
+      },
+      { timeout: 4000 },
+    )
+    .toBe(true)
+  const restoredNodes = await axNodes()
+  const restoredRow = rowNodes(restoredNodes)[0]
+  expect(restoredRow?.role?.value).toBe('row')
+  expect(restoredRow?.name?.value).toContain('SYM000')
+  const described = await cdp.send('DOM.describeNode', {
+    backendNodeId: restoredRow!.backendDOMNodeId!,
+  })
+  const attrs = described.node.attributes ?? []
+  const attr = (name: string) => {
+    const index = attrs.indexOf(name)
+    return index >= 0 ? attrs[index + 1] : undefined
+  }
+  expect(attr('data-row-id')).toBe('trade-0100')
+  expect(attr('aria-rowindex')).toBe('102')
+  const nodeById = new Map(restoredNodes.map((node) => [node.nodeId, node]))
+  const cellRoles = (restoredRow?.childIds ?? []).map((id) => nodeById.get(id)?.role?.value)
+  expect(cellRoles.length).toBe(12)
+  expect(cellRoles.every((role) => role === 'gridcell')).toBe(true)
+  expect(nodeById.get(restoredRow!.childIds![0]!)?.name?.value).toBe('SYM000')
+
+  await grid.locator('[data-row-id="trade-0099"][data-column-id="symbol"]').focus()
+  await page.keyboard.press('ArrowDown')
+  await expect(
+    page.locator('[role="gridcell"][data-row-id="trade-0100"][data-column-id="symbol"]'),
+  ).toBeFocused()
+  await expect
+    .poll(async () => {
+      const nodes = await axNodes()
+      const focused = nodes.find(
+        (node) =>
+          node.role?.value === 'gridcell' &&
+          node.name?.value === 'SYM000' &&
+          node.properties?.some((property) => property.name === 'focused' && property.value?.value === true),
+      )
+      return focused !== undefined && rowNodes(nodes).length > 0
+    }, { timeout: 4000 })
+    .toBe(true)
+  const focusedNodes = await axNodes()
+  const focusedCell = focusedNodes.find(
+    (node) =>
+      node.role?.value === 'gridcell' &&
+      node.properties?.some((property) => property.name === 'focused' && property.value?.value === true),
+  )
+  expect(focusedCell?.role?.value).toBe('gridcell')
+  expect(focusedCell?.name?.value).toBe('SYM000')
+  const focusedRow = rowNodes(focusedNodes)[0]
+  expect(focusedRow?.role?.value).toBe('row')
+  const focusedRowDescribed = await cdp.send('DOM.describeNode', {
+    backendNodeId: focusedRow!.backendDOMNodeId!,
+  })
+  const focusedAttrs = focusedRowDescribed.node.attributes ?? []
+  const focusedIndex = focusedAttrs.indexOf('aria-rowindex')
+  expect(focusedIndex).toBeGreaterThanOrEqual(0)
+  expect(focusedAttrs[focusedIndex + 1]).toBe('102')
+})

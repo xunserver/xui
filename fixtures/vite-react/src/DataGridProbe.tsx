@@ -110,7 +110,10 @@ function createMarketStore() {
 }
 
 export function DataGridProbe() {
-  const empty = new URLSearchParams(window.location.search).has('empty')
+  const params = new URLSearchParams(window.location.search)
+  const empty = params.has('empty')
+  const overscanParam = Number(params.get('overscan') ?? 8)
+  const overscan = Number.isFinite(overscanParam) && overscanParam >= 0 ? Math.floor(overscanParam) : 8
   const [state, setState] = useState<DataGridState>(INITIAL_STATE)
   const [activated, setActivated] = useState('none')
   const [actionCount, setActionCount] = useState(0)
@@ -207,6 +210,7 @@ export function DataGridProbe() {
           columns={columns}
           getRowId={(row) => row.id}
           rowHeight={32}
+          overscan={overscan}
           selectionMode="multiple"
           state={state}
           onStateChange={setState}
