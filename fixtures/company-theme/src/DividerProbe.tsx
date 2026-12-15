@@ -32,10 +32,8 @@ export function DividerProbe() {
           </table>
           <div className="x-data-grid" style={{ height: 80 }}>
             <div className="x-data-grid-viewport">
-              <div className="x-data-grid-header">
-                <div className="x-data-grid-header-cell" data-testid="divider-grid-header">
-                  Header
-                </div>
+              <div className="x-data-grid-header" data-testid="divider-grid-header">
+                <div className="x-data-grid-header-cell">Header</div>
               </div>
             </div>
           </div>

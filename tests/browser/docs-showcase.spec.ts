@@ -135,6 +135,8 @@ test.describe('design system showcase', () => {
     await setPreferences(page, 'trading-dark', 'default')
     await page.goto('/design-system/')
     await page.locator('#workbench').scrollIntoViewIfNeeded()
+    const workbench = page.getByTestId('workbench')
+    const workbenchRows = workbench.locator('.x-data-grid-row')
 
     const filter = page.getByTestId('workbench-filter')
     const venue = page.getByTestId('workbench-venue')
@@ -145,11 +147,11 @@ test.describe('design system showcase', () => {
     await filter.fill('ZZZZ_DOES_NOT_EXIST')
     await expect(rowCount).toHaveText('显示 0 / 24 条持仓')
     await expect(page.getByTestId('workbench-empty')).toBeVisible()
-    expect(await page.locator('.x-data-grid-row').count()).toBe(0)
+    expect(await workbenchRows.count()).toBe(0)
 
     await filter.fill('AAPL')
     await expect(rowCount).toContainText('显示 3 / 24 条持仓')
-    expect(await page.locator('.x-data-grid-row').count()).toBe(3)
+    expect(await workbenchRows.count()).toBe(3)
 
     await reset.click()
     await expect(rowCount).toHaveText('显示 24 / 24 条持仓')
@@ -157,12 +159,12 @@ test.describe('design system showcase', () => {
     await venue.click()
     await page.getByRole('option', { name: 'NASDAQ' }).click()
     await expect(rowCount).toHaveText('显示 8 / 24 条持仓')
-    expect(await page.locator('.x-data-grid-row').count()).toBe(8)
+    expect(await workbenchRows.count()).toBe(8)
 
     await reset.click()
     await page.getByRole('checkbox', { name: '空头' }).click()
     await expect(rowCount).not.toHaveText('显示 24 / 24 条持仓')
-    expect(await page.locator('.x-data-grid-row').count()).toBeLessThan(24)
+    expect(await workbenchRows.count()).toBeLessThan(24)
 
     await reset.click()
     await expect(rowCount).toHaveText('显示 24 / 24 条持仓')
@@ -180,7 +182,8 @@ test.describe('design system showcase', () => {
       await page.goto('/design-system/')
       await page.locator('#workbench').scrollIntoViewIfNeeded()
 
-      const rows = page.locator('.x-data-grid-row')
+      const workbench = page.getByTestId('workbench')
+      const rows = workbench.locator('.x-data-grid-row')
       const first = rows.first()
       const second = rows.nth(1)
       await first.click()
@@ -193,7 +196,7 @@ test.describe('design system showcase', () => {
 
       for (const row of [first, second]) {
         const rowId = await row.getAttribute('data-row-id')
-        const marker = page.locator(
+        const marker = workbench.locator(
           `.x-data-grid-selected-marker-track[data-selected-row-id="${rowId}"] .x-data-grid-selected-marker`,
         )
         await expect(marker).toBeVisible()
@@ -222,7 +225,7 @@ test.describe('design system showcase', () => {
       for (const width of [320, 390]) {
         await page.setViewportSize({ width, height: 844 })
         await page.locator('#workbench').scrollIntoViewIfNeeded()
-        const viewport = page.locator('.x-data-grid-viewport')
+        const viewport = workbench.locator('.x-data-grid-viewport')
         await viewport.evaluate((element) => {
           element.scrollLeft = 200
         })

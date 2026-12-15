@@ -2246,11 +2246,41 @@ function StressScene({ t }: { t: Copy }) {
   )
 }
 
+function useLazySection(id: string) {
+  const ref = useRef<HTMLElement>(null)
+  const [mounted, setMounted] = useState(false)
+  useEffect(() => {
+    if (mounted || typeof window === 'undefined') return
+    const section = ref.current
+    if (section === null) return
+    if (window.location.hash === `#${id}`) {
+      setMounted(true)
+      return
+    }
+    if (typeof IntersectionObserver === 'undefined') {
+      setMounted(true)
+      return
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) setMounted(true)
+      },
+      { rootMargin: '600px 0px' },
+    )
+    observer.observe(section)
+    return () => observer.disconnect()
+  }, [id, mounted])
+  return { ref, mounted }
+}
+
 export function P4GridShowcase({ lang }: { lang: Lang }) {
   const t = copy[lang]
+  const grid = useLazySection('grid')
+  const stress = useLazySection('grid-stress')
   return (
     <>
       <section
+        ref={grid.ref}
         className="p4-grid-section"
         id="grid"
         data-testid="p4-grid-showcase"
@@ -2264,21 +2294,26 @@ export function P4GridShowcase({ lang }: { lang: Lang }) {
             {t.jumpStress}
           </a>
         </header>
-        <BasicDemo t={t} />
-        <PanelCompareDemo t={t} />
-        <RowHeightDemo t={t} />
-        <WidthDemo t={t} />
-        <DatasetDemo t={t} />
-        <AriaDemo t={t} />
-        <ColumnsDemo t={t} />
-        <LongHeaderDemo t={t} />
-        <SelectionDemo t={t} />
-        <SortDemo t={t} />
-        <ControlledDemo t={t} />
-        <ThemeDemo t={t} />
-        <RealtimeDemoA t={t} />
+        {grid.mounted ? (
+          <>
+            <BasicDemo t={t} />
+            <PanelCompareDemo t={t} />
+            <RowHeightDemo t={t} />
+            <WidthDemo t={t} />
+            <DatasetDemo t={t} />
+            <AriaDemo t={t} />
+            <ColumnsDemo t={t} />
+            <LongHeaderDemo t={t} />
+            <SelectionDemo t={t} />
+            <SortDemo t={t} />
+            <ControlledDemo t={t} />
+            <ThemeDemo t={t} />
+            <RealtimeDemoA t={t} />
+          </>
+        ) : null}
       </section>
       <section
+        ref={stress.ref}
         className="p4-grid-section"
         id="grid-stress"
         data-testid="p4-grid-stress-showcase"
@@ -2292,7 +2327,7 @@ export function P4GridShowcase({ lang }: { lang: Lang }) {
             {t.navBack}
           </a>
         </header>
-        <StressScene t={t} />
+        {stress.mounted ? <StressScene t={t} /> : null}
       </section>
     </>
   )

@@ -160,7 +160,7 @@ for (const theme of themes) {
     for (const [label, testId] of showcaseBlocks) {
       await capture({
         name: `p4-scene-a-${label}__zh__${theme}__${density}__1440x900`,
-        url: `${DOCS}/design-system/`,
+        url: `${DOCS}/design-system/#grid`,
         contextOptions: { locale: 'zh-CN' },
         init: docsInit(theme, density),
         target: `[data-testid="${testId}"]`,
@@ -172,7 +172,7 @@ for (const theme of themes) {
 for (const [label, testId] of extraBlocks) {
   await capture({
     name: `p4-scene-a-${label}__zh__trading-dark__default__1440x900`,
-    url: `${DOCS}/design-system/`,
+    url: `${DOCS}/design-system/#grid`,
     init: docsInit('trading-dark', 'default'),
     target: `[data-testid="${testId}"]`,
     meta: { surface: 'docs-showcase-a', scene: `scene-a-${label}`, lang: 'zh', theme: 'trading-dark', density: 'default', viewportLabel: '1440x900', dpr: 1 },
@@ -181,7 +181,7 @@ for (const [label, testId] of extraBlocks) {
 for (const theme of themes) {
   await capture({
     name: `p4-scene-a-basic__en__${theme}__default__1440x900`,
-    url: `${DOCS}/en/design-system/`,
+    url: `${DOCS}/en/design-system/#grid`,
     contextOptions: { locale: 'en-US' },
     init: docsInit(theme, 'default', 'en'),
     target: '[data-testid="p4-grid-basic-block"]',
@@ -192,7 +192,7 @@ for (const theme of themes) {
 // Scene A narrow container proof (docs page must not overflow).
 await capture({
   name: 'p4-scene-a-basic__zh__trading-light__default__390x844',
-  url: `${DOCS}/design-system/`,
+  url: `${DOCS}/design-system/#grid`,
   contextOptions: { viewport: { width: 390, height: 844 }, locale: 'zh-CN' },
   init: docsInit('trading-light', 'default'),
   target: '[data-testid="p4-grid-basic-block"]',
@@ -210,7 +210,7 @@ for (const theme of themes) {
   for (const density of densities) {
     await capture({
       name: `p4-scene-b-stress__zh__${theme}__${density}__1440x900`,
-      url: `${DOCS}/design-system/`,
+      url: `${DOCS}/design-system/#grid-stress`,
       init: docsInit(theme, density),
       before: stressSetup(theme, density),
       target: '[data-testid="p4-grid-stress-showcase"]',
@@ -234,7 +234,7 @@ for (const [viewName, view] of [
 ]) {
   await capture({
     name: `p4-scene-b-stress-${viewName}__zh__trading-dark__default__1440x900`,
-    url: `${DOCS}/design-system/`,
+    url: `${DOCS}/design-system/#grid-stress`,
     init: docsInit('trading-dark', 'default'),
     before: async (page) => {
       await stressSetup('trading-dark', 'default')(page)
@@ -249,7 +249,7 @@ for (const [viewName, view] of [
 for (const theme of themes) {
   await capture({
     name: `p4-scene-b-stress-zoom200__zh__${theme}__default__720x450-dpr2`,
-    url: `${DOCS}/design-system/`,
+    url: `${DOCS}/design-system/#grid-stress`,
     contextOptions: { viewport: { width: 720, height: 450 }, deviceScaleFactor: 2, locale: 'zh-CN' },
     init: docsInit(theme, 'default'),
     before: async (page) => {

@@ -16,7 +16,7 @@ async function openStress(
     },
     { theme, density, lang },
   )
-  await page.goto(lang === 'en' ? '/en/design-system/' : '/design-system/')
+  await page.goto(lang === 'en' ? '/en/design-system/#grid-stress' : '/design-system/#grid-stress')
   await expect(page.getByTestId('p4-grid-stress-showcase')).toBeVisible()
   await expect(page.getByTestId('p4-stress-grid')).toBeVisible()
 }
@@ -546,7 +546,7 @@ test.describe('P4 DataGrid stress scene B', () => {
       localStorage.setItem('x-docs-density', 'default')
       localStorage.setItem('x-docs-lang', 'zh')
     })
-    await zoomPage.goto(`${origin}/design-system/`)
+    await zoomPage.goto(`${origin}/design-system/#grid-stress`)
     await expect(zoomPage.getByTestId('p4-grid-stress-showcase')).toBeVisible()
     const zoomGrid = zoomPage.getByTestId('p4-stress-grid')
     await zoomGrid.scrollIntoViewIfNeeded()

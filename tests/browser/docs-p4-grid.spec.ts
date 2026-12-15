@@ -23,7 +23,7 @@ async function openGrid(
   options: { theme?: Theme; density?: Density; lang?: 'zh' | 'en' } = {},
 ): Promise<void> {
   await setPreferences(page, options)
-  await page.goto(options.lang === 'en' ? '/en/design-system/' : '/design-system/')
+  await page.goto(options.lang === 'en' ? '/en/design-system/#grid' : '/design-system/#grid')
   await expect(page.getByTestId('design-system-page')).toBeVisible()
   await expect(page.getByTestId('p4-grid-showcase')).toBeVisible()
 }
@@ -33,7 +33,7 @@ async function openStress(
   options: { theme?: Theme; density?: Density; lang?: 'zh' | 'en' } = {},
 ): Promise<void> {
   await setPreferences(page, options)
-  await page.goto(options.lang === 'en' ? '/en/design-system/' : '/design-system/')
+  await page.goto(options.lang === 'en' ? '/en/design-system/#grid' : '/design-system/#grid')
   await expect(page.getByTestId('p4-grid-stress-showcase')).toBeVisible()
   await expect(page.getByTestId('p4-stress-grid')).toBeVisible()
 }
@@ -1563,7 +1563,7 @@ test.describe('P4 DataGrid scene A', () => {
         },
         { nextTheme: theme },
       )
-      await targetPage.goto('/design-system/')
+      await targetPage.goto('/design-system/#grid')
       await expect(targetPage.getByTestId('p4-grid-states')).toBeVisible()
       const grid = targetPage.getByTestId('p4-grid-states')
       await grid.scrollIntoViewIfNeeded()
@@ -1606,7 +1606,7 @@ test.describe('P4 DataGrid scene A', () => {
         },
         { nextTheme: theme },
       )
-      await dprPage.goto(`${origin}/design-system/`)
+      await dprPage.goto(`${origin}/design-system/#grid`)
       await expect(dprPage.getByTestId('p4-grid-states')).toBeVisible()
       const grid = dprPage.getByTestId('p4-grid-states')
       await grid.scrollIntoViewIfNeeded()

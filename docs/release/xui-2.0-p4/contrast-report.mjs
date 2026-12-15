@@ -120,7 +120,7 @@ for (const theme of ['trading-dark', 'trading-light']) {
     localStorage.setItem('x-docs-density', 'default')
     localStorage.setItem('x-docs-lang', 'zh')
   }, theme)
-  await docsPage.goto(`${DOCS}/design-system/`, { waitUntil: 'load' })
+  await docsPage.goto(`${DOCS}/design-system/#grid`, { waitUntil: 'load' })
   await docsPage.getByTestId('p4-grid-basic').waitFor({ state: 'visible' })
   await docsPage.evaluate(() => document.fonts.ready)
   await sample(docsPage, {

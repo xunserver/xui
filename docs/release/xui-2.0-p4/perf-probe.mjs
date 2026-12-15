@@ -72,7 +72,7 @@ async function measureRound(browser, roundName) {
   page.on('console', (message) => {
     if (message.type() === 'error') consoleErrors.push(message.text())
   })
-  const url = `${DOCS}/design-system/`
+  const url = `${DOCS}/design-system/#grid-stress`
   try {
     await page.goto(url, { waitUntil: 'load' })
     await page.getByTestId('p4-stress-grid').waitFor({ state: 'visible', timeout: 20000 })

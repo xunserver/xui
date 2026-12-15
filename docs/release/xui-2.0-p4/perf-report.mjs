@@ -139,9 +139,9 @@ const report = {
     environment: stressProbe.environment,
     sampleStatus: stressProbe.measured.map((round) => round.status),
     interpretation: [
-      'Scene B is a different fixture from the external baseline fixture: it lives in the full docs design-system page (scene A plus shell), pins an interactive action column, and keeps a 250ms simulation active during scroll.',
+      'Scene B is a different fixture from the external baseline fixture: it lives in the docs design-system shell (lazy-mounted on the #grid-stress entry, so scene A is not mounted for a direct click/scroll), pins an interactive action column, and keeps a 250ms simulation active during scroll.',
       'The external fixture before/after scroll p50/p95 are unchanged at 16.7/16.8 ms, so there is no same-condition regression.',
-      'Scene B multi-round scroll p50 is 16.7 ms and p95 is 33.4 ms (all five measured rounds p95 33.4 ms; dropped-frame estimate median 62/210); horizontal scroll stays 16.7–16.8 ms while vertical scroll is ~33.3 ms in the docs shell. A trace comparison shows higher Layout/Paint/Layerize/FunctionCall time in the docs page context, with 0 mounted-row/length mismatches, 40 rows/480 cells max, 62 subscriptions, 0 long tasks and 0 page errors. The 33.4 ms p95 matches D1’s single-sample measurement and is stable across 5 rounds; it is recorded as a scene-context characteristic, not hidden or compared against the simpler fixture as a regression.',
+      'Scene B multi-round scroll p50 is 16.7 ms and p95 is 33.4 ms (all five measured rounds p95 33.4 ms; dropped-frame estimate median 62/210); horizontal scroll stays 16.7–16.8 ms while vertical scroll is ~33.3 ms in the docs shell/scene B DOM. A trace comparison shows higher Layout/Paint/Layerize/FunctionCall time in the docs page context, with 0 mounted-row/length mismatches, 40 rows/480 cells max, 62 subscriptions, 0 long tasks and 0 page errors. The 33.4 ms p95 matches D1’s single-sample measurement and is stable across 5 rounds; it is recorded as a scene-context characteristic, not hidden or compared against the simpler fixture as a regression.',
     ],
   },
 }
