@@ -778,6 +778,11 @@ test.describe('T07 blotter and order detail', () => {
       element.scrollTop = element.scrollHeight
     })
     await expect(page.getByTestId('blotter-grid').getByRole('row').last()).toBeVisible()
+    await gridViewport.evaluate((element) => {
+      element.scrollTop = 0
+    })
+    await expect(rows.nth(1)).toHaveAttribute('aria-selected', 'true')
+    await expect(rows.nth(2)).toHaveAttribute('aria-selected', 'true')
     const pageErrors: string[] = []
     page.on('pageerror', (error) => pageErrors.push(error.message))
     for (let cycle = 0; cycle < 10; cycle += 1) {
