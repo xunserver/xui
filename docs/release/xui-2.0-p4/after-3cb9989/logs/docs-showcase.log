@@ -1,21 +1,21 @@
 [WARN] The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
-[WebServer] [playwright] docs pid=1792662 http://127.0.0.1:7190
+[WebServer] [playwright] docs pid=1877795 http://127.0.0.1:7190
 [WebServer] [43m[33m[[39m[49m[43m[30mWARN[39m[49m[43m[33m][39m[49m The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
 [WebServer]   [32m➜[39m  [1mLocal[22m:   [36mhttp://127.0.0.1:[1m7190[22m/[39m
 
 Running 12 tests using 4 workers
 
-  ✓   2 [docs] › tests/browser/docs-showcase.spec.ts:80:3 › design system showcase › renders the Chinese and English routes and navigation entry (2.0s)
-  ✓   1 [docs] › tests/browser/docs-showcase.spec.ts:102:3 › design system showcase › theme and density controls change real tokens and exact workbench control heights (2.3s)
-  ✓   4 [docs] › tests/browser/docs-showcase.spec.ts:140:3 › design system showcase › workbench filters text and venue, shows an empty state, and resets (3.4s)
-  ✓   6 [docs] › tests/browser/docs-showcase.spec.ts:319:3 › design system showcase › English narrow route handles long labels and closed/open Select states (1.6s)
-  ✓   3 [docs] › tests/browser/docs-showcase.spec.ts:182:3 › design system showcase › selected rows keep a non-color marker when focus leaves the row (4.6s)
-  ✓   9 [docs] › tests/browser/docs-showcase.spec.ts:490:3 › design system showcase › reduced motion removes the dialog entry animation but keeps the open state (1.9s)
-  ✓   8 [docs] › tests/browser/docs-showcase.spec.ts:473:3 › design system showcase › English route workbench follows both themes and all three densities (4.2s)
-  ✓  10 [docs] › tests/browser/docs-showcase.spec.ts:507:3 › design system showcase › AlertDialog confirm action stays at 4.5:1 in default, hover, and pressed (2.7s)
-  ✓   5 [docs] › tests/browser/docs-showcase.spec.ts:254:3 › design system showcase › opens Dialog and Select at 320/390px, keeps them in bounds, and restores focus (8.0s)
-  ✓  11 [docs] › tests/browser/docs-showcase.spec.ts:531:3 › design system showcase › official themes keep the new divider token (2.4s)
-  ✓   7 [docs] › tests/browser/docs-showcase.spec.ts:367:3 › design system showcase › covers both themes and all three densities with applicable control states (11.8s)
-  ✓  12 [docs] › tests/browser/docs-showcase.spec.ts:543:3 › design system showcase › has no axe violations in closed, Dialog-open, and Select-open states (20.9s)
+  ✓   4 [docs] › tests/browser/docs-showcase.spec.ts:80:3 › design system showcase › renders the Chinese and English routes and navigation entry (2.1s)
+  ✓   1 [docs] › tests/browser/docs-showcase.spec.ts:102:3 › design system showcase › theme and density controls change real tokens and exact workbench control heights (2.2s)
+  ✓   2 [docs] › tests/browser/docs-showcase.spec.ts:140:3 › design system showcase › workbench filters text and venue, shows an empty state, and resets (3.3s)
+  ✓   6 [docs] › tests/browser/docs-showcase.spec.ts:319:3 › design system showcase › English narrow route handles long labels and closed/open Select states (1.5s)
+  ✓   3 [docs] › tests/browser/docs-showcase.spec.ts:182:3 › design system showcase › selected rows keep a non-color marker when focus leaves the row (4.3s)
+  ✓   9 [docs] › tests/browser/docs-showcase.spec.ts:490:3 › design system showcase › reduced motion removes the dialog entry animation but keeps the open state (1.7s)
+  ✓   8 [docs] › tests/browser/docs-showcase.spec.ts:473:3 › design system showcase › English route workbench follows both themes and all three densities (3.4s)
+  ✓  10 [docs] › tests/browser/docs-showcase.spec.ts:507:3 › design system showcase › AlertDialog confirm action stays at 4.5:1 in default, hover, and pressed (2.4s)
+  ✓   5 [docs] › tests/browser/docs-showcase.spec.ts:254:3 › design system showcase › opens Dialog and Select at 320/390px, keeps them in bounds, and restores focus (7.4s)
+  ✓  11 [docs] › tests/browser/docs-showcase.spec.ts:531:3 › design system showcase › official themes keep the new divider token (2.3s)
+  ✓   7 [docs] › tests/browser/docs-showcase.spec.ts:367:3 › design system showcase › covers both themes and all three densities with applicable control states (10.4s)
+  ✓  12 [docs] › tests/browser/docs-showcase.spec.ts:543:3 › design system showcase › has no axe violations in closed, Dialog-open, and Select-open states (18.2s)
 
-  12 passed (32.0s)
+  12 passed (28.6s)

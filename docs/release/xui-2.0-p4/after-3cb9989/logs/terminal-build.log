@@ -17,4 +17,4 @@ dist/assets/index-PFuVP9YW.js                         662.05 kB │ gzip: 204.74
 - Using dynamic import() to code-split the application
 - Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
 - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
-✓ built in 2.52s
+✓ built in 2.62s

@@ -3,7 +3,7 @@
   "issue": 81,
   "umbrellaIssue": 53,
   "branch": "feat/p4-grid-terminal",
-  "generatedAt": "2026-12-15T09:54:57Z",
+  "generatedAt": "2026-12-15T10:32:56Z",
   "provenance": {
     "baselineCodeSha": "5d2ce999990d53d77396937b6df602fb64682de9",
     "d1CommitSha": "7100c86979bb221b6185cfabf78ba047fe5c55c2",
@@ -21,7 +21,15 @@
     "evidenceCommitNote": "Follow-up commit updating docs/release/xui-2.0-p4 on top of 3cb9989; evidence/docs/scripts only, no runtime changes.",
     "beforePackage": "@xunserver/xui 1.0.0-rc.0",
     "testAddendumSha": "ab1e55256d9a538e648ea16aaf8703b1977d964a",
-    "testAddendumNote": "Adds the instrumented A→B timer-stop regression assertion in tests/browser/docs-p4-stress.spec.ts only; no product/UI/evidence source changes. Docs P4 suite log rerun at ab1e552."
+    "testAddendumNote": "Adds the instrumented A→B timer-stop regression assertion in tests/browser/docs-p4-stress.spec.ts only; no product/UI/evidence source changes. Docs P4 suite log rerun at ab1e552.",
+    "testFixShas": [
+      "ab1e55256d9a538e648ea16aaf8703b1977d964a",
+      "ac4f0b02f0ed7f3008fa9eeee2346f866a3c16c2"
+    ],
+    "testFixNote": "ab1e552 adds the A→B timer-stop regression assertion in docs-p4-stress.spec.ts; ac4f0b0 returns the T07 tab-cycle test to the selected rows after its virtualized last-row reachability check. Test-only; logs rerun on the merged tree.",
+    "mainMergeSha": "2f62b4d794ce6306d8a287e838f05c6bb4bb9417",
+    "mainMergeNote": "Merges origin/main 490679b (version packages 1.0.0-rc.1); generated docs conflicts resolved with scripts/docs/build.mjs; runtime/UI source delta from 3cb9989 is package version/changelog/generated docs metadata only.",
+    "finalPackage": "@xunserver/xui 1.0.0-rc.1"
   },
   "environment": {
     "machine": "AMD Ryzen 7 5700G (8 vCPU), Ubuntu 24.04.5 LTS, Linux 6.8.0-151-generic x86_64, headless Chromium software rendering",
@@ -147,11 +155,11 @@
     },
     "acceptance": {
       "path": "acceptance.md",
-      "sha256": "5932e1a5e59ebba0265517541afdbad7ccd36c2c235caa7b5beee9ffd6a14576"
+      "sha256": "3de9bc9f0b7f826801a2cbfd07472abb12f9c30f57c14e387e6cdd5db27a1970"
     },
     "readme": {
       "path": "README.md",
-      "sha256": "fd295c514b88c418ea89f4eae2d7e8c65e9077468aace32a29fce17c96e55746"
+      "sha256": "2a7c1609c31729adc9e11c7c60d6c933617c637eddd0132baa95b2846aa0ca12"
     }
   },
   "testSummary": {
@@ -222,8 +230,9 @@
     "benchCheck": {
       "exitCode": 0,
       "tolerancePct": 50,
-      "calibrationMs": 14.9,
-      "mountedRows": 41
+      "calibrationMs": 14.7,
+      "mountedRows": 41,
+      "sevenRoundCalibrationMs": 14.9
     },
     "contrast": {
       "samples": 20,

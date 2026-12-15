@@ -16,33 +16,33 @@ dist/index.html                                           2.50 kB │ gzip:   1.
 dist/assets/NotoSansSC-Regular-subset-DrZE6t0X.woff2    592.56 kB
 dist/assets/NotoSansSC-Bold-subset-BbhM58F7.woff2       603.84 kB
 dist/assets/index-DHFzJXNN.css                          173.50 kB │ gzip:  23.83 kB
-dist/assets/index-BFHxMQmk.js                         2,522.69 kB │ gzip: 630.80 kB
+dist/assets/index-2XKPHZnH.js                         2,522.69 kB │ gzip: 630.80 kB
 
 (!) Some chunks are larger than 500 kB after minification. Consider:
 - Using dynamic import() to code-split the application
 - Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
 - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
-✓ built in 3.63s
+✓ built in 4.25s
 vite v7.1.12 building SSR bundle for production...
 transforming...
 ✓ 1053 modules transformed.
 rendering chunks...
 dist-ssr/entry-server.js  3,369.99 kB
-✓ built in 2.92s
+✓ built in 3.35s
 prerendered 114 routes to apps/docs/dist
 
  RUN  v3.2.4 /home/xun/orca/workspaces/xui/xui-p4-grid-terminal
 
- ✓ tests/docs/links.test.ts (5 tests) 30ms
- ✓ tests/docs/artifact.test.ts (7 tests) 99ms
- ✓ tests/docs/font-coverage.test.ts (3 tests) 147ms
- ✓ tests/docs/frontmatter.test.ts (13 tests) 62ms
- ✓ tests/docs/manifest.test.ts (18 tests) 1294ms
-   ✓ docs manifest > is generated, hashed, and byte-identical to a fresh run  1195ms
- ✓ tests/docs/examples.test.tsx (135 tests) 1044ms
+ ✓ tests/docs/links.test.ts (5 tests) 41ms
+ ✓ tests/docs/artifact.test.ts (7 tests) 131ms
+ ✓ tests/docs/font-coverage.test.ts (3 tests) 209ms
+ ✓ tests/docs/frontmatter.test.ts (13 tests) 82ms
+ ✓ tests/docs/manifest.test.ts (18 tests) 1544ms
+   ✓ docs manifest > is generated, hashed, and byte-identical to a fresh run  1429ms
+ ✓ tests/docs/examples.test.tsx (135 tests) 1259ms
 
  Test Files  6 passed (6)
       Tests  181 passed (181)
-   Start at  09:29:36
-   Duration  3.65s (transform 1.17s, setup 0ms, collect 2.95s, tests 2.68s, environment 472ms, prepare 428ms)
+   Start at  10:03:17
+   Duration  4.49s (transform 1.50s, setup 0ms, collect 3.76s, tests 3.27s, environment 663ms, prepare 482ms)
 

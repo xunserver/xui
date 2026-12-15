@@ -14,79 +14,80 @@ $ vitest run
 stdout | tests/architecture/root-import-isolation.test.ts > root import isolation before date components > keeps a Button-only root consumer at the subpath bundle size
 root engine inputs=274, button engine inputs=0; output raw=1805/1805, gzip=889/883
 
+ ✓ tests/architecture/internal-contract.test.ts (7 tests) 1369ms
+   ✓ internal engine boundary > imports every built internal module without browser globals at module top level  1341ms
 stdout | tests/architecture/root-import-isolation.test.ts > root import isolation before date components > keeps Calendar and DatePicker subpath gzip increments within the D2 budgets
 D2 gzip deltas: Calendar=22.8 KB, DatePicker=83.4 KB
 
- ✓ tests/architecture/root-import-isolation.test.ts (5 tests) 1536ms
-   ✓ root import isolation before date components > keeps a Button-only root consumer at the subpath bundle size  391ms
-   ✓ root import isolation before date components > detects a calendar subpath bundle with calendar code and a larger size  355ms
-   ✓ root import isolation before date components > keeps Calendar and DatePicker subpath gzip increments within the D2 budgets  783ms
- ✓ tests/architecture/internal-contract.test.ts (7 tests) 1929ms
-   ✓ internal engine boundary > imports every built internal module without browser globals at module top level  1871ms
- ✓ tests/release/changesets-flow.test.ts (3 tests) 2653ms
-   ✓ changesets RC flow from the committed state > fails pre enter in pre mode, then advances RC and exits to 1.0.0  1842ms
-   ✓ changesets RC flow from the committed state > starts a new pre release from a non-pre state  808ms
- ✓ tests/architecture/no-xui-prefix.test.ts (3 tests) 334ms
-   ✓ x prefix migration > has no xui code prefix left in current sources, docs, or tests  330ms
- ✓ tests/package-artifact/data-grid-workspace.test.ts (1 test) 2908ms
-   ✓ packed manifest > contains exactly one manifest with no internal dependencies  2906ms
- ✓ tests/architecture/rsc-boundary.test.ts (2 tests) 500ms
-   ✓ RSC / SSR module top-level > does not touch browser globals at module top level in published TS/JS  489ms
- ✓ tests/architecture/phase-10-contract.test.ts (5 tests) 225ms
- ✓ tests/architecture/phase-12-contract.test.ts (7 tests) 195ms
- ✓ tests/architecture/api-consistency.test.ts (5 tests) 134ms
- ✓ tests/docs/font-coverage.test.ts (3 tests) 306ms
- ✓ tests/docs/artifact.test.ts (7 tests) 177ms
- ✓ tests/docs/manifest.test.ts (18 tests) 3339ms
-   ✓ docs manifest > is generated, hashed, and byte-identical to a fresh run  3170ms
- ✓ tests/architecture/phase-11-contract.test.ts (6 tests) 81ms
- ✓ tests/architecture/pages-workflow.test.ts (9 tests) 67ms
- ✓ tests/architecture/visual-baselines.test.ts (2 tests) 70ms
- ✓ tests/architecture/phase-5-contract.test.ts (12 tests) 69ms
- ✓ tests/architecture/phase-7-contract.test.ts (10 tests) 69ms
- ✓ tests/architecture/phase-9-contract.test.ts (12 tests) 106ms
- ✓ tests/docs/frontmatter.test.ts (13 tests) 201ms
- ✓ tests/docs/links.test.ts (5 tests) 128ms
- ✓ tests/architecture/phase-4-contract.test.ts (12 tests) 33ms
- ✓ tests/architecture/phase-6-contract.test.ts (9 tests) 29ms
- ✓ tests/architecture/p4-grid-terminal.test.ts (6 tests) 31ms
- ✓ tests/release/release-preflight.test.ts (17 tests) 5358ms
-   ✓ release preflight and dry-run guards > skips npm publish for the actual packed tarball when the version is already published  3503ms
- ✓ tests/data-grid/state.test.ts (6 tests) 9ms
- ✓ tests/architecture/release-workflow.test.ts (28 tests) 19ms
- ✓ tests/data-grid/frame-scheduler.test.ts (8 tests) 17ms
- ✓ tests/architecture/playwright-ports.test.ts (7 tests) 32ms
- ✓ tests/architecture/domain-token-isolation.test.ts (2 tests) 19ms
- ✓ tests/architecture/phase-3-contract.test.ts (7 tests) 18ms
- ✓ tests/data-grid/columns.test.ts (12 tests) 16ms
- ✓ tests/architecture/palette-contrast.test.ts (81 tests) 19ms
- ✓ tests/architecture/public-props.test.ts (7 tests) 15ms
- ✓ tests/architecture/css-layers.test.ts (4 tests) 10ms
- ✓ tests/architecture/design-system-docs.test.ts (6 tests) 15ms
- ✓ tests/architecture/tailwind-bridge.test.ts (5 tests) 9ms
- ✓ tests/architecture/react-package.test.ts (3 tests) 12ms
- ✓ tests/architecture/public-surface.test.ts (4 tests) 26ms
- ✓ tests/data-grid/interaction.test.ts (11 tests) 10ms
- ✓ tests/architecture/workspace.test.ts (5 tests) 4ms
- ✓ tests/architecture/p3-shared-recipe.test.ts (4 tests) 13ms
- ✓ tests/architecture/package-graph.test.ts (5 tests) 14ms
- ✓ tests/components/locale.test.tsx (2 tests) 18ms
- ✓ tests/architecture/fixtures-company-theme.test.ts (1 test) 9ms
- ✓ tests/architecture/fixtures-vite.test.ts (2 tests) 4ms
- ✓ tests/data-grid/sorting.test.ts (17 tests) 11ms
- ✓ tests/architecture/changesets.test.ts (1 test) 6ms
- ✓ tests/internal/composition.test.ts (6 tests) 11ms
- ✓ tests/architecture/theme-semantics.test.ts (9 tests) 8ms
- ✓ tests/architecture/ci-workflow.test.ts (1 test) 3ms
- ✓ tests/architecture/theme-exports.test.ts (2 tests) 8ms
- ✓ tests/architecture/reference-tokens.test.ts (5 tests) 9ms
- ✓ tests/internal/merge-refs.test.ts (3 tests) 12ms
- ✓ tests/architecture/fixtures-next-rsc.test.ts (1 test) 6ms
- ✓ tests/internal/escape-stack.test.ts (3 tests) 10ms
- ✓ tests/architecture/publish-metadata.test.ts (2 tests) 8ms
+ ✓ tests/architecture/root-import-isolation.test.ts (5 tests) 1328ms
+   ✓ root import isolation before date components > keeps a Button-only root consumer at the subpath bundle size  427ms
+   ✓ root import isolation before date components > detects a calendar subpath bundle with calendar code and a larger size  308ms
+   ✓ root import isolation before date components > keeps Calendar and DatePicker subpath gzip increments within the D2 budgets  589ms
+ ✓ tests/release/changesets-flow.test.ts (3 tests) 1623ms
+   ✓ changesets RC flow from the committed state > fails pre enter in pre mode, then advances RC and exits to 1.0.0  1178ms
+   ✓ changesets RC flow from the committed state > starts a new pre release from a non-pre state  442ms
+ ✓ tests/architecture/phase-12-contract.test.ts (7 tests) 157ms
+ ✓ tests/package-artifact/data-grid-workspace.test.ts (1 test) 2115ms
+   ✓ packed manifest > contains exactly one manifest with no internal dependencies  2113ms
+ ✓ tests/architecture/no-xui-prefix.test.ts (3 tests) 425ms
+   ✓ x prefix migration > has no xui code prefix left in current sources, docs, or tests  417ms
+ ✓ tests/architecture/rsc-boundary.test.ts (2 tests) 369ms
+   ✓ RSC / SSR module top-level > does not touch browser globals at module top level in published TS/JS  366ms
+ ✓ tests/docs/artifact.test.ts (7 tests) 124ms
+ ✓ tests/architecture/phase-10-contract.test.ts (5 tests) 203ms
+ ✓ tests/architecture/api-consistency.test.ts (5 tests) 135ms
+ ✓ tests/docs/font-coverage.test.ts (3 tests) 326ms
+ ✓ tests/docs/manifest.test.ts (18 tests) 2414ms
+   ✓ docs manifest > is generated, hashed, and byte-identical to a fresh run  2263ms
+ ✓ tests/architecture/phase-11-contract.test.ts (6 tests) 43ms
+ ✓ tests/architecture/visual-baselines.test.ts (2 tests) 55ms
+ ✓ tests/architecture/phase-9-contract.test.ts (12 tests) 35ms
+ ✓ tests/architecture/pages-workflow.test.ts (9 tests) 50ms
+ ✓ tests/docs/links.test.ts (5 tests) 34ms
+ ✓ tests/architecture/phase-7-contract.test.ts (10 tests) 30ms
+ ✓ tests/architecture/phase-5-contract.test.ts (12 tests) 42ms
+ ✓ tests/architecture/release-workflow.test.ts (28 tests) 15ms
+ ✓ tests/docs/frontmatter.test.ts (13 tests) 63ms
+ ✓ tests/architecture/phase-4-contract.test.ts (12 tests) 20ms
+ ✓ tests/architecture/phase-3-contract.test.ts (7 tests) 21ms
+ ✓ tests/release/release-preflight.test.ts (17 tests) 3907ms
+   ✓ release preflight and dry-run guards > skips npm publish for the actual packed tarball when the version is already published  2471ms
+ ✓ tests/architecture/phase-6-contract.test.ts (9 tests) 32ms
+ ✓ tests/architecture/p4-grid-terminal.test.ts (6 tests) 29ms
+ ✓ tests/architecture/palette-contrast.test.ts (81 tests) 15ms
+ ✓ tests/architecture/playwright-ports.test.ts (7 tests) 18ms
+ ✓ tests/data-grid/frame-scheduler.test.ts (8 tests) 10ms
+ ✓ tests/components/locale.test.tsx (2 tests) 12ms
+ ✓ tests/data-grid/columns.test.ts (12 tests) 13ms
+ ✓ tests/architecture/domain-token-isolation.test.ts (2 tests) 10ms
+ ✓ tests/architecture/public-surface.test.ts (4 tests) 8ms
+ ✓ tests/architecture/design-system-docs.test.ts (6 tests) 9ms
+ ✓ tests/architecture/package-graph.test.ts (5 tests) 7ms
+ ✓ tests/internal/merge-refs.test.ts (3 tests) 4ms
+ ✓ tests/architecture/public-props.test.ts (7 tests) 11ms
+ ✓ tests/internal/composition.test.ts (6 tests) 7ms
+ ✓ tests/architecture/react-package.test.ts (3 tests) 6ms
+ ✓ tests/data-grid/sorting.test.ts (17 tests) 8ms
+ ✓ tests/internal/escape-stack.test.ts (3 tests) 5ms
+ ✓ tests/data-grid/interaction.test.ts (11 tests) 9ms
+ ✓ tests/data-grid/state.test.ts (6 tests) 18ms
+ ✓ tests/architecture/tailwind-bridge.test.ts (5 tests) 5ms
+ ✓ tests/architecture/fixtures-company-theme.test.ts (1 test) 7ms
+ ✓ tests/architecture/css-layers.test.ts (4 tests) 8ms
+ ✓ tests/architecture/changesets.test.ts (1 test) 5ms
+ ✓ tests/architecture/reference-tokens.test.ts (5 tests) 7ms
+ ✓ tests/architecture/p3-shared-recipe.test.ts (4 tests) 7ms
+ ✓ tests/architecture/theme-exports.test.ts (2 tests) 9ms
+ ✓ tests/architecture/theme-semantics.test.ts (9 tests) 4ms
+ ✓ tests/architecture/publish-metadata.test.ts (2 tests) 4ms
+ ✓ tests/architecture/workspace.test.ts (5 tests) 5ms
+ ✓ tests/architecture/fixtures-vite.test.ts (2 tests) 7ms
  ✓ tests/internal/dev.test.ts (2 tests) 4ms
- ✓ tests/architecture/verify-scripts.test.ts (1 test) 6ms
- ✓ tests/components/dialog.test.tsx (1 test) 3ms
+ ✓ tests/architecture/fixtures-next-rsc.test.ts (1 test) 7ms
+ ✓ tests/architecture/ci-workflow.test.ts (1 test) 3ms
+ ✓ tests/architecture/verify-scripts.test.ts (1 test) 3ms
+ ✓ tests/components/dialog.test.tsx (1 test) 2ms
+ ✓ tests/components/p3-locale-visually-hidden.test.tsx (7 tests) 313ms
 stderr | tests/components/menu.test.tsx > DropdownMenu public parts > renders a checkbox item with an indicator and toggles aria-checked
 An update to ForwardRef(PopperContent) inside a test was not wrapped in act(...).
 
@@ -117,17 +118,12 @@ act(() => {
 
 This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
 
- ✓ tests/components/menu.test.tsx (11 tests) 777ms
-   ✓ DropdownMenu public parts > renders an open menu with menuitems  333ms
- ✓ tests/components/calendar.test.tsx (13 tests) 1326ms
- ✓ tests/components/drawer.test.tsx (4 tests) 429ms
- ✓ tests/components/data-grid.test.tsx (38 tests) 3177ms
-   ✓ DataGrid review regressions > does not re-sort or rebuild row ids on selection or resize at 100k rows  543ms
- ✓ tests/components/p3-locale-visually-hidden.test.tsx (7 tests) 517ms
-   ✓ P3 T16 LocaleProvider compatibility > keeps Calendar structure stable across provider locales  380ms
- ✓ tests/components/alert-dialog.test.tsx (5 tests) 290ms
- ✓ tests/components/disclosure.test.tsx (11 tests) 294ms
- ✓ tests/components/combobox.test.tsx (4 tests) 186ms
+ ✓ tests/components/menu.test.tsx (11 tests) 531ms
+ ✓ tests/components/calendar.test.tsx (13 tests) 841ms
+ ✓ tests/components/data-grid.test.tsx (38 tests) 2060ms
+   ✓ DataGrid review regressions > does not re-sort or rebuild row ids on selection or resize at 100k rows  395ms
+ ✓ tests/components/toast.test.tsx (10 tests) 157ms
+ ✓ tests/components/drawer.test.tsx (4 tests) 248ms
 stderr | tests/components/tooltip.test.tsx > Tooltip public parts > warns once in development when content contains focusable controls
 An update to ForwardRef(PopperContent) inside a test was not wrapped in act(...).
 
@@ -152,53 +148,55 @@ act(() => {
 
 This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
 
- ✓ tests/components/tooltip.test.tsx (6 tests) 316ms
- ✓ tests/components/radio-group.test.tsx (5 tests) 269ms
- ✓ tests/components/tabs.test.tsx (9 tests) 299ms
- ✓ tests/components/checkbox.test.tsx (6 tests) 268ms
- ✓ tests/docs/examples.test.tsx (135 tests) 2701ms
- ✓ tests/components/toast.test.tsx (10 tests) 319ms
- ✓ tests/components/switch.test.tsx (4 tests) 183ms
- ✓ tests/components/field.test.tsx (11 tests) 171ms
- ✓ tests/components/resizable.test.tsx (5 tests) 205ms
- ✓ tests/components/toolbar.test.tsx (6 tests) 161ms
- ✓ tests/components/data-grid-sort-calls.test.tsx (1 test) 158ms
- ✓ tests/components/display.test.tsx (12 tests) 133ms
- ✓ tests/components/select.test.tsx (4 tests) 247ms
- ✓ tests/components/date-picker.test.tsx (137 tests) 10921ms
- ✓ tests/components/date-picker-content.test.tsx (1 test) 160ms
- ✓ tests/components/navigation-support.test.tsx (5 tests) 109ms
- ✓ tests/components/button-group.test.tsx (3 tests) 55ms
- ✓ tests/components/toggle-group.test.tsx (3 tests) 193ms
+ ✓ tests/components/tooltip.test.tsx (6 tests) 208ms
+ ✓ tests/components/tabs.test.tsx (9 tests) 205ms
+ ✓ tests/components/disclosure.test.tsx (11 tests) 193ms
+ ✓ tests/components/alert-dialog.test.tsx (5 tests) 207ms
+ ✓ tests/components/radio-group.test.tsx (5 tests) 183ms
+ ✓ tests/docs/examples.test.tsx (135 tests) 1532ms
+ ✓ tests/components/checkbox.test.tsx (6 tests) 148ms
+ ✓ tests/components/select.test.tsx (4 tests) 98ms
+ ✓ tests/components/resizable.test.tsx (5 tests) 151ms
+ ✓ tests/components/toggle-group.test.tsx (3 tests) 78ms
+ ✓ tests/components/combobox.test.tsx (4 tests) 134ms
+ ✓ tests/components/field.test.tsx (11 tests) 123ms
+ ✓ tests/components/date-picker.test.tsx (137 tests) 5871ms
+ ✓ tests/components/switch.test.tsx (4 tests) 104ms
+ ✓ tests/components/toolbar.test.tsx (6 tests) 88ms
 stderr | tests/components/button.test.tsx
 Not implemented: navigation to another Document
 
- ✓ tests/components/button.test.tsx (7 tests) 159ms
- ✓ tests/components/table.test.tsx (2 tests) 45ms
- ✓ tests/components/feedback.test.tsx (6 tests) 84ms
- ✓ tests/components/popover.test.tsx (1 test) 56ms
- ✓ tests/internal/controllable-state.test.tsx (5 tests) 113ms
- ✓ tests/components/textarea.test.tsx (3 tests) 136ms
- ✓ tests/components/input-group.test.tsx (2 tests) 73ms
- ✓ tests/components/number-field.test.tsx (3 tests) 85ms
- ✓ tests/components/toggle.test.tsx (3 tests) 65ms
- ✓ tests/components/native-select.test.tsx (3 tests) 75ms
- ✓ tests/components/panel.test.tsx (4 tests) 67ms
- ✓ tests/components/icon-button.test.tsx (5 tests) 58ms
- ✓ tests/components/trading-terminal-store.test.tsx (11 tests) 33ms
- ✓ tests/components/trading-terminal-preferences.test.ts (5 tests) 7ms
- ✓ tests/components/input.test.tsx (2 tests) 31ms
- ✓ tests/components/trading-terminal-layout.test.ts (3 tests) 6ms
- ✓ tests/internal/context.test.tsx (2 tests) 30ms
+ ✓ tests/components/button.test.tsx (7 tests) 52ms
+ ✓ tests/components/data-grid-sort-calls.test.tsx (1 test) 92ms
+ ✓ tests/components/date-picker-content.test.tsx (1 test) 83ms
+ ✓ tests/components/textarea.test.tsx (3 tests) 55ms
+ ✓ tests/components/display.test.tsx (12 tests) 74ms
+ ✓ tests/internal/controllable-state.test.tsx (5 tests) 50ms
+ ✓ tests/components/navigation-support.test.tsx (5 tests) 62ms
+ ✓ tests/components/number-field.test.tsx (3 tests) 32ms
+ ✓ tests/components/feedback.test.tsx (6 tests) 48ms
+ ✓ tests/components/native-select.test.tsx (3 tests) 42ms
+ ✓ tests/components/input-group.test.tsx (2 tests) 35ms
+ ✓ tests/components/icon-button.test.tsx (5 tests) 43ms
+ ✓ tests/components/panel.test.tsx (4 tests) 31ms
+ ✓ tests/components/button-group.test.tsx (3 tests) 36ms
+ ✓ tests/components/toggle.test.tsx (3 tests) 47ms
+ ✓ tests/components/table.test.tsx (2 tests) 35ms
+ ✓ tests/components/popover.test.tsx (1 test) 98ms
+ ✓ tests/components/trading-terminal-store.test.tsx (11 tests) 46ms
+ ✓ tests/components/input.test.tsx (2 tests) 45ms
+ ✓ tests/components/trading-terminal-preferences.test.ts (5 tests) 5ms
+ ✓ tests/components/trading-terminal-layout.test.ts (3 tests) 5ms
+ ✓ tests/internal/context.test.tsx (2 tests) 25ms
 
-added 84 packages in 24s
- ✓ tests/package-artifact/packed-install.test.ts (1 test) 30740ms
-   ✓ packed artifact > installs one tarball and exposes core, theme, tailwind, and data-grid contracts  30738ms
+added 84 packages in 18s
+ ✓ tests/package-artifact/packed-install.test.ts (1 test) 23288ms
+   ✓ packed artifact > installs one tarball and exposes core, theme, tailwind, and data-grid contracts  23286ms
 
  Test Files  103 passed (103)
       Tests  967 passed (967)
-   Start at  09:22:32
-   Duration  31.32s (transform 7.38s, setup 0ms, collect 36.59s, tests 76.62s, environment 38.01s, prepare 11.55s)
+   Start at  10:01:57
+   Duration  23.67s (transform 4.88s, setup 0ms, collect 23.28s, tests 53.02s, environment 27.06s, prepare 8.11s)
 
 [WARN] The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
 $ tsc -p tests/consumer/tsconfig.json --pretty false
@@ -208,7 +206,7 @@ $ pnpm build && pnpm --filter "./packages/**" exec npm pack --dry-run
 $ tsc -b --pretty false && node scripts/copy-css.mjs
 [WARN] The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
 npm notice
-npm notice 📦  @xunserver/xui@1.0.0-rc.0
+npm notice 📦  @xunserver/xui@1.0.0-rc.1
 npm notice Tarball Contents
 npm notice 1.1kB LICENSE
 npm notice 42.5kB README.md
@@ -1071,15 +1069,15 @@ npm notice 80B src/visually-hidden/index.ts
 npm notice 462B src/visually-hidden/visually-hidden.tsx
 npm notice Tarball Details
 npm notice name: @xunserver/xui
-npm notice version: 1.0.0-rc.0
-npm notice filename: xunserver-xui-1.0.0-rc.0.tgz
+npm notice version: 1.0.0-rc.1
+npm notice filename: xunserver-xui-1.0.0-rc.1.tgz
 npm notice package size: 287.8 kB
 npm notice unpacked size: 1.6 MB
-npm notice shasum: 805a2e97c8a20d8371a216df1c778371a6418716
-npm notice integrity: sha512-rRjtIPr59H37x[...]X3qwWwFgZtbNA==
+npm notice shasum: 89b963321f1d83054c26d144448377582e688f07
+npm notice integrity: sha512-yBLHsgwPjWDfb[...]99QwOdHt2l/Zg==
 npm notice total files: 859
 npm notice
-xunserver-xui-1.0.0-rc.0.tgz
+xunserver-xui-1.0.0-rc.1.tgz
 [WARN] The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
 $ pnpm build && node scripts/contracts/snapshot.mjs --check
 [WARN] The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
@@ -1092,50 +1090,50 @@ TZ=UTC
 
  RUN  v3.2.4 /home/xun/orca/workspaces/xui/xui-p4-grid-terminal
 
- ✓ tests/components/calendar.test.tsx (13 tests) 790ms
- ✓ tests/components/date-picker.test.tsx (137 tests) 4398ms
+ ✓ tests/components/calendar.test.tsx (13 tests) 718ms
+ ✓ tests/components/date-picker.test.tsx (137 tests) 4935ms
 
  Test Files  2 passed (2)
       Tests  150 passed (150)
-   Start at  09:23:15
-   Duration  6.35s (transform 301ms, setup 0ms, collect 1.59s, tests 5.19s, environment 1.42s, prepare 172ms)
+   Start at  10:02:31
+   Duration  6.51s (transform 363ms, setup 0ms, collect 1.50s, tests 5.65s, environment 952ms, prepare 130ms)
 
 TZ=Asia/Shanghai
 [WARN] The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
 
  RUN  v3.2.4 /home/xun/orca/workspaces/xui/xui-p4-grid-terminal
 
- ✓ tests/components/calendar.test.tsx (13 tests) 798ms
- ✓ tests/components/date-picker.test.tsx (137 tests) 5852ms
+ ✓ tests/components/calendar.test.tsx (13 tests) 879ms
+ ✓ tests/components/date-picker.test.tsx (137 tests) 5523ms
 
  Test Files  2 passed (2)
       Tests  150 passed (150)
-   Start at  17:23:23
-   Duration  7.49s (transform 386ms, setup 0ms, collect 1.55s, tests 6.65s, environment 992ms, prepare 143ms)
+   Start at  18:02:38
+   Duration  7.26s (transform 319ms, setup 0ms, collect 1.57s, tests 6.40s, environment 1.10s, prepare 206ms)
 
 TZ=Europe/Berlin
 [WARN] The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
 
  RUN  v3.2.4 /home/xun/orca/workspaces/xui/xui-p4-grid-terminal
 
- ✓ tests/components/calendar.test.tsx (13 tests) 757ms
- ✓ tests/components/date-picker.test.tsx (137 tests) 5186ms
+ ✓ tests/components/calendar.test.tsx (13 tests) 664ms
+ ✓ tests/components/date-picker.test.tsx (137 tests) 4211ms
 
  Test Files  2 passed (2)
       Tests  150 passed (150)
-   Start at  10:23:32
-   Duration  6.90s (transform 290ms, setup 0ms, collect 1.50s, tests 5.94s, environment 1.04s, prepare 172ms)
+   Start at  11:02:47
+   Duration  5.65s (transform 264ms, setup 0ms, collect 1.25s, tests 4.87s, environment 932ms, prepare 138ms)
 
 TZ=America/New_York
 [WARN] The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
 
  RUN  v3.2.4 /home/xun/orca/workspaces/xui/xui-p4-grid-terminal
 
- ✓ tests/components/calendar.test.tsx (13 tests) 750ms
- ✓ tests/components/date-picker.test.tsx (137 tests) 5260ms
+ ✓ tests/components/calendar.test.tsx (13 tests) 689ms
+ ✓ tests/components/date-picker.test.tsx (137 tests) 4356ms
 
  Test Files  2 passed (2)
       Tests  150 passed (150)
-   Start at  04:23:40
-   Duration  7.11s (transform 318ms, setup 0ms, collect 1.44s, tests 6.01s, environment 1.36s, prepare 204ms)
+   Start at  05:02:53
+   Duration  5.96s (transform 273ms, setup 0ms, collect 1.42s, tests 5.05s, environment 995ms, prepare 190ms)
 
