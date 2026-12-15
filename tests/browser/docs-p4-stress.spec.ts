@@ -659,6 +659,76 @@ test.describe('P4 DataGrid stress scene B', () => {
     expect(await outputNumber(page, 'p4-stress-ticks')).toBeGreaterThanOrEqual(stressTicks)
 
     const origin = new URL(page.url()).origin
+    const timerContext = await browser.newContext({
+      viewport: { width: 1440, height: 900 },
+      reducedMotion: 'reduce',
+      locale: 'zh-CN',
+      timezoneId: 'UTC',
+    })
+    await timerContext.addInitScript(() => {
+      localStorage.setItem('x-docs-theme', 'trading-dark')
+      localStorage.setItem('x-docs-density', 'default')
+      localStorage.setItem('x-docs-lang', 'zh')
+      const originalSetInterval = window.setInterval.bind(window)
+      const originalClearInterval = window.clearInterval.bind(window)
+      const active = new Map<number, { timeout: number; ticks: number }>()
+      ;(window as unknown as { __p4TimerProbe: Map<number, { timeout: number; ticks: number }> }).__p4TimerProbe =
+        active
+      window.setInterval = ((handler: TimerHandler, timeout?: number, ...args: unknown[]) => {
+        let id = 0
+        id = Number(
+          originalSetInterval(() => {
+            const entry = active.get(id)
+            if (entry !== undefined) entry.ticks += 1
+            if (typeof handler === 'function') handler(...args)
+            else new Function(String(handler))()
+          }, timeout),
+        )
+        active.set(id, { timeout: Number(timeout ?? 0), ticks: 0 })
+        return id
+      }) as typeof window.setInterval
+      window.clearInterval = ((id?: number) => {
+        if (typeof id === 'number') active.delete(id)
+        return originalClearInterval(id)
+      }) as typeof window.clearInterval
+    })
+    const timerPage = await timerContext.newPage()
+    await timerPage.goto(`${origin}/design-system/#grid`)
+    await expect(timerPage.getByTestId('p4-grid-rt-status')).toBeVisible()
+    await expect
+      .poll(async () =>
+        timerPage.evaluate(() => {
+          const active = (window as unknown as {
+            __p4TimerProbe: Map<number, { timeout: number; ticks: number }>
+          }).__p4TimerProbe
+          return [...active.values()].some((entry) => entry.timeout === 250 && entry.ticks > 0)
+        }),
+      )
+      .toBe(true)
+    const intervalsBeforeJump = await timerPage.evaluate(() => {
+      const active = (window as unknown as {
+        __p4TimerProbe: Map<number, { timeout: number; ticks: number }>
+      }).__p4TimerProbe
+      return [...active.entries()].map(([id, entry]) => ({ id, ...entry }))
+    })
+    expect(intervalsBeforeJump.some((entry) => entry.timeout === 250 && entry.ticks > 0)).toBe(true)
+    await timerPage.locator('a.p4-grid-jump[href="#grid-stress"]').click()
+    await expect(timerPage.getByTestId('p4-stress-grid')).toBeVisible()
+    await expect(timerPage.getByTestId('p4-grid-realtime')).toHaveCount(0)
+    await timerPage.waitForTimeout(700)
+    const survivingSceneATimers = await timerPage.evaluate((before) => {
+      const active = (window as unknown as {
+        __p4TimerProbe: Map<number, { timeout: number; ticks: number }>
+      }).__p4TimerProbe
+      return before.flatMap((entry) => {
+        const current = active.get(entry.id)
+        return current === undefined
+          ? []
+          : [{ id: entry.id, timeout: entry.timeout, ticksBefore: entry.ticks, ticksAfter: current.ticks }]
+      })
+    }, intervalsBeforeJump)
+    expect(survivingSceneATimers).toEqual([])
+    await timerContext.close()
     const context = await browser.newContext({
       viewport: { width: 720, height: 450 },
       deviceScaleFactor: 2,
