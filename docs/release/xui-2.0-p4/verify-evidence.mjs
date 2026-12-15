@@ -1430,6 +1430,7 @@ check(readme.includes('5a3b3ac72c4c8ad0150c1f2a0d4449d0e5f99f35') && acceptance.
 check(readme.includes('5dcdc2a8f514875253bfc9f649be3582b6c9b70b') && acceptance.includes('5dcdc2a8f514875253bfc9f649be3582b6c9b70b') && manifest.provenance.roundFiveEvidenceCommitSha === '5dcdc2a8f514875253bfc9f649be3582b6c9b70b', 'README/acceptance/manifest record round-five evidence commit SHA')
 check(readme.includes('201d4d61ff62760d5207703643caf889e8c4814f') && acceptance.includes('201d4d61ff62760d5207703643caf889e8c4814f') && manifest.provenance.roundFiveOptimizedProductSha === '201d4d61ff62760d5207703643caf889e8c4814f', 'README/acceptance/manifest record round-five optimized product SHA 201d4d6')
 check(readme.includes('48b41337e20c3676979a49cc5ad8281fac9299c7') && acceptance.includes('48b41337e20c3676979a49cc5ad8281fac9299c7') && manifest.provenance.optimizedProductSha === '48b41337e20c3676979a49cc5ad8281fac9299c7', 'README/acceptance/manifest record round-six optimized product SHA 48b4133')
+check(readme.includes('b2fd04eb9da8d937be88e5df65a4dbf9222bb8c3') && acceptance.includes('b2fd04eb9da8d937be88e5df65a4dbf9222bb8c3') && manifest.provenance.roundSixEvidenceCommitSha === 'b2fd04eb9da8d937be88e5df65a4dbf9222bb8c3', 'README/acceptance/manifest record round-six evidence commit SHA')
 const allFiles = []
 const walk = (relative = '') => {
   for (const entry of readdirSync(path.join(root, relative), { withFileTypes: true })) {

@@ -3,7 +3,7 @@
   "issue": 81,
   "umbrellaIssue": 53,
   "branch": "feat/p4-grid-terminal",
-  "generatedAt": "2026-12-15T21:13:25Z",
+  "generatedAt": "2026-12-15T21:14:14Z",
   "provenance": {
     "baselineCodeSha": "5d2ce999990d53d77396937b6df602fb64682de9",
     "d1CommitSha": "7100c86979bb221b6185cfabf78ba047fe5c55c2",
@@ -48,7 +48,8 @@
     "roundSixOptimizedProductSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
     "roundSixProductCommitSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
     "historicalCurrentProductCodeSha": "48d05edcd0c555a7f1faae5fdec7cc28db447580",
-    "roundSixEvidenceCommitNote": "Round-six evidence commit records final product 48b4133, 10-pair main and 4x12 control raw traces, official paired browser perf with pair5 contamination disclosure and aborted clean attempt, screenshots, 10 logs and updated verifier; immediately following documentation-only commit records exact SHA and refreshes checksums."
+    "roundSixEvidenceCommitNote": "Round-six evidence commit b2fd04eb9da8d937be88e5df65a4dbf9222bb8c3; final product runtime 48b41337e20c3676979a49cc5ad8281fac9299c7; immediately following documentation-only commit records this SHA and refreshes checksums.",
+    "roundSixEvidenceCommitSha": "b2fd04eb9da8d937be88e5df65a4dbf9222bb8c3"
   },
   "environment": {
     "machine": "AMD Ryzen 7 5700G (8 vCPU), Ubuntu 24.04.5 LTS, Linux 6.8.0-151-generic x86_64, headless Chromium software rendering",
@@ -311,11 +312,11 @@
     },
     "acceptance": {
       "path": "acceptance.md",
-      "sha256": "0a7e199dc6bb6aef2043b2c9ce4cb44c54d0298dbfa2f9d38a74f1d6f682b976"
+      "sha256": "e089c5a6f2d64fe1b30268ca80e3bfd4818380e0fa0e7358411e27ef17e7084d"
     },
     "readme": {
       "path": "README.md",
-      "sha256": "b0c1affb529f216cb4607cfe9fc6db998c7257403a11193e2106253f9c5b74e6"
+      "sha256": "c82bf4806cbbf3bd7a7759642192b2d632d87ca67d8682e3e2c6f502fd7ac1fe"
     },
     "dragTimingAnalysis": {
       "path": "drag-timing-analysis.json",
