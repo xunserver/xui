@@ -1096,6 +1096,207 @@ for (const entry of dragTraceAnalysisR6.officialPaired?.riskRegister?.metrics ??
 check(dragTraceAnalysisR6.riskRegister.metrics.every((entry) => !['captureToPresentationMs', 'updateLayoutTreeMs'].includes(entry.metric) || entry.medianDeltaPct > 0 || entry.absoluteDeltaMeanMs > 0), 'round-six trace risk register contains only positive regressions (not faster-only metrics)')
 
 
+// 2f. Round-seven archived independent balanced-phase evidence and official 6-pair reproduction.
+const r7IndRel = 'after-48b4133/independent-perf-48b4133-20261215'
+const r7IndChecksumLines = readText(`${r7IndRel}/checksums.sha256`).trim().split('\n').filter(Boolean)
+check(r7IndChecksumLines.length === 148, 'r7 independent archive checksums.sha256 has 148 entries')
+for (const line of r7IndChecksumLines) {
+  const match = /^([0-9a-f]{64})  \.\/(.+)$/.exec(line)
+  if (!match) { fail(`r7 malformed independent checksum line: ${line}`); continue }
+  const [, expectedHash, rel] = match
+  const full = path.join(root, r7IndRel, rel)
+  check(existsSync(full) && fileSha(path.relative(root, full)) === expectedHash, `r7 independent archive checksum ${rel}`)
+}
+const r7IndFiles = globSync(path.join(root, r7IndRel, '**/*')).filter((file) => statSync(file).isFile())
+check(r7IndFiles.length === 149, 'r7 independent archive has 149 files')
+const r7IndCovered = new Set(r7IndChecksumLines.map((line) => /\.\/(.+)$/.exec(line)?.[1]).filter(Boolean))
+check(r7IndFiles.every((file) => {
+  const rel = path.relative(path.join(root, r7IndRel), file).split(path.sep).join('/')
+  return rel === 'checksums.sha256' || r7IndCovered.has(rel)
+}), 'r7 independent archive every file is covered by checksums')
+const r7IndProvenance = readJson(`${r7IndRel}/provenance/build-provenance.json`)
+check(r7IndProvenance.workspaceHead === 'c50053da8a073662b9c8edc4acdc36d29234fda1' && r7IndProvenance.productCodeSha === '48b41337e20c3676979a49cc5ad8281fac9299c7' && r7IndProvenance.baselineSha === '5d2ce999990d53d77396937b6df602fb64682de9' && r7IndProvenance.runtimeDiff48b4133ToHead === '0 files', 'r7 independent provenance binds workspace c50053d, product 48b4133, baseline 5d2ce99 and zero runtime diff')
+check(r7IndProvenance.fixtureSourceSha256 === 'bcdde037e77ddb9583903535396ad9d012eb12876504b9249668b3b97915cb6e' && r7IndProvenance.independentRebuild?.baseline?.normalizedEqualsOfficial === true && r7IndProvenance.independentRebuild?.after?.normalizedEqualsOfficial === true, 'r7 independent normalized fixture rebuild equals official baseline/after fixture')
+check(r7IndProvenance.officialScripts?.collector?.sha256 === fileSha('scripts/collect-browser-perf.mjs') && r7IndProvenance.officialScripts?.pairedWrapper?.sha256 === fileSha('browser-perf-paired.mjs') && r7IndProvenance.officialScripts?.serveStatic?.sha256 === fileSha('scripts/serve-static.mjs'), 'r7 independent provenance script hashes match current official scripts')
+check(existsSync(path.join(root, r7IndRel, 'REPORT.md')) && existsSync(path.join(root, r7IndRel, 'phase-control/phase-controlled-perf.mjs')) && existsSync(path.join(root, r7IndRel, 'analysis/analyze-phase.mjs')), 'r7 archived independent report/method/analysis scripts exist')
+
+// Recompute independent official 6-pair metrics from archived raw measured JSON.
+const r7IndDerive = (raw) => {
+  const qv = (values, q) => quantile(values.filter((value) => typeof value === 'number' && Number.isFinite(value)), q)
+  const dom250 = (raw.realtime250?.probe?.domMutations ?? []).map((entry) => entry.paintAt - entry.at)
+  const dom20 = (raw.realtime20?.probe?.domMutations ?? []).map((entry) => entry.paintAt - entry.at)
+  const deltas = (raw.scroll?.frames ?? []).filter((frame) => (frame.label === 'vertical' || frame.label === 'horizontal') && frame.delta > 0).map((frame) => frame.delta)
+  const dropped = deltas.reduce((sum, delta) => sum + Math.max(0, Math.round(delta / (1000 / 60)) - 1), 0)
+  const pub250 = (raw.realtime250?.ticks ?? []).map((tick) => tick.publishToRafMs)
+  const pub20 = (raw.realtime20?.ticks ?? []).map((tick) => tick.publishToRafMs)
+  const dragMove = (raw.drag?.moves ?? []).map((move) => move.delay)
+  const dragMut = (raw.drag?.mutations ?? []).map((entry) => entry.delay)
+  return {
+    rt250DomMutationP50Ms: qv(dom250, 0.5),
+    rt250DomMutationP95Ms: qv(dom250, 0.95),
+    rt250PublishP50Ms: qv(pub250, 0.5),
+    rt250PublishP95Ms: qv(pub250, 0.95),
+    droppedFramesEstimate: dropped,
+    scrollFrameP50Ms: qv(deltas, 0.5),
+    scrollFrameP95Ms: qv(deltas, 0.95),
+    rt20DomMutationP50Ms: qv(dom20, 0.5),
+    rt20DomMutationP95Ms: qv(dom20, 0.95),
+    rt20PublishP50Ms: qv(pub20, 0.5),
+    rt20PublishP95Ms: qv(pub20, 0.95),
+    dragMoveP50Ms: qv(dragMove, 0.5),
+    dragMoveP95Ms: qv(dragMove, 0.95),
+    dragMutationP50Ms: qv(dragMut, 0.5),
+    dragMutationP95Ms: qv(dragMut, 0.95),
+    mountToVisibleMs: raw.timing?.mountToVisibleMs ?? null,
+  }
+}
+const r7IndRuns = []
+for (const [folder, pairOffset] of [['official-paired/batch-1', 0], ['official-paired/supplement-pair-6', 5]]) {
+  const manifest = readJson(`${r7IndRel}/${folder}/paired-manifest.json`)
+  check(manifest.kind === 'browser-perf-paired-v1' && Array.isArray(manifest.order), `r7 independent ${folder} paired manifest valid`)
+  for (const entry of manifest.order) {
+    if (entry.kind !== 'measured') continue
+    const measuredRel = `${r7IndRel}/${folder}/${entry.measured}`
+    check(existsSync(path.join(root, measuredRel)) && fileSha(measuredRel) === entry.measuredSha256, `r7 independent ${entry.runId} measured hash matches manifest`)
+    const raw = readJson(measuredRel)
+    check((raw.pageErrors?.length ?? 0) === 0 && (raw.consoleErrors?.length ?? 0) === 0 && !raw.error, `r7 independent ${entry.runId} no errors`)
+    r7IndRuns.push({ pair: pairOffset + Number(entry.pair), variant: entry.variant, runId: entry.runId, metrics: r7IndDerive(raw) })
+  }
+}
+check(r7IndRuns.length === 12 && new Set(r7IndRuns.map((entry) => `${entry.pair}:${entry.variant}`)).size === 12, 'r7 independent official batches provide 6 pairs x 2 variants measured runs')
+const r7IndOfficialAnalysis = readJson(`${r7IndRel}/official-paired/official-paired-analysis.json`)
+check(Array.isArray(r7IndOfficialAnalysis.disturbedRuns) && r7IndOfficialAnalysis.disturbedRuns.includes('independent-official-batch-1-measured-pair-02-after') && r7IndOfficialAnalysis.monitor?.maxL1 > 2, 'r7 independent official batch records disturbed pair2-after and monitor max L1 >2')
+const r7IndCombined = readJson(`${r7IndRel}/analysis/combined-pairs-summary.json`)
+const r7IndComputed = {}
+for (const [metric, field] of Object.entries({
+  rt250DomMutationP50Ms: 'rt250DomMutationP50Ms',
+  rt250DomMutationP95Ms: 'rt250DomMutationP95Ms',
+  rt250PublishP50Ms: 'rt250PublishP50Ms',
+  rt250PublishP95Ms: 'rt250PublishP95Ms',
+  droppedFramesEstimate: 'droppedFramesEstimate',
+  scrollFrameP50Ms: 'scrollFrameP50Ms',
+  scrollFrameP95Ms: 'scrollFrameP95Ms',
+  rt20DomMutationP50Ms: 'rt20DomMutationP50Ms',
+  rt20DomMutationP95Ms: 'rt20DomMutationP95Ms',
+  rt20PublishP50Ms: 'rt20PublishP50Ms',
+  rt20PublishP95Ms: 'rt20PublishP95Ms',
+  dragMoveP50Ms: 'dragMoveP50Ms',
+  dragMoveP95Ms: 'dragMoveP95Ms',
+  dragMutationP50Ms: 'dragMutationP50Ms',
+  dragMutationP95Ms: 'dragMutationP95Ms',
+  mountToVisibleMs: 'mountToVisibleMs',
+})) {
+  const rows = []
+  for (let pair = 1; pair <= 6; pair += 1) {
+    const b = r7IndRuns.find((entry) => entry.pair === pair && entry.variant === 'baseline')
+    const a = r7IndRuns.find((entry) => entry.pair === pair && entry.variant === 'after')
+    check(b !== undefined && a !== undefined, `r7 independent ${metric} pair ${pair} has both variants`)
+    if (b && a) rows.push({ pair, baseline: b.metrics[field], after: a.metrics[field], disturbed: pair === 2 })
+  }
+  const summarizeGroup = (subset) => {
+    const baselineMedian = r6Round4(quantile(subset.map((row) => row.baseline), 0.5))
+    const afterMedian = r6Round4(quantile(subset.map((row) => row.after), 0.5))
+    const deltas = subset.map((row) => row.after - row.baseline)
+    const deltaPcts = subset.map((row) => r6DeltaPct4(row.baseline, row.after))
+    return {
+      n: subset.length,
+      baselineMedian,
+      afterMedian,
+      medianDeltaPct: r6DeltaPct4(baselineMedian, afterMedian),
+      over10: deltaPcts.filter((value) => value !== null && value > 10).length,
+      absDeltaMean: r6Round4(r6Mean(deltas)),
+      absDeltaMedian: r6Round4(quantile(deltas, 0.5)),
+    }
+  }
+  r7IndComputed[metric] = {
+    all6: summarizeGroup(rows),
+    clean5_excludingDisturbedPair2: summarizeGroup(rows.filter((row) => !row.disturbed)),
+    strictClean4_pairs3to6: summarizeGroup(rows.filter((row) => row.pair >= 3)),
+  }
+  for (const groupName of ['all6', 'clean5_excludingDisturbedPair2', 'strictClean4_pairs3to6']) {
+    const archived = r7IndCombined[metric]?.[groupName]
+    const computed = r7IndComputed[metric][groupName]
+    check(archived !== undefined && computed.n === archived.n && same(computed.baselineMedian, archived.baselineMedian, 0.01) && same(computed.afterMedian, archived.afterMedian, 0.01) && same(computed.medianDeltaPct, archived.medianDeltaPct, 0.01) && computed.over10 === archived.over10 && same(computed.absDeltaMean, archived.absDeltaMean, 0.01) && same(computed.absDeltaMedian, archived.absDeltaMedian, 0.01), `r7 independent official ${metric} ${groupName} matches raw recomputation`)
+  }
+}
+
+// Recompute archived 8-phase balanced-phase controls from raw run.json timestamps.
+const r7RecomputePhase = (relDir) => {
+  const manifest = readJson(`${r7IndRel}/${relDir}/phase-control-manifest.json`)
+  check(manifest.kind === 'phase-controlled-browser-perf' && manifest.pairs === 5 && manifest.order.length === 10 && manifest.phasesMs.length === 8, `r7 independent ${relDir} manifest shape`)
+  const lastAtOrBefore = (arr, t) => {
+    let lo = 0, hi = arr.length - 1, ans = -1
+    while (lo <= hi) { const mid = (lo + hi) >> 1; if (arr[mid] <= t) { ans = mid; lo = mid + 1 } else hi = mid - 1 }
+    return ans < 0 ? null : arr[ans]
+  }
+  const firstAfter = (arr, t) => {
+    let lo = 0, hi = arr.length - 1, ans = -1
+    while (lo <= hi) { const mid = (lo + hi) >> 1; if (arr[mid] > t) { ans = mid; hi = mid - 1 } else lo = mid + 1 }
+    return ans < 0 ? null : arr[ans]
+  }
+  const samples = { baseline: [], after: [] }
+  for (const entry of manifest.order) {
+    const data = readJson(`${r7IndRel}/${relDir}/runs/${entry.runId}/run.json`)
+    check(data.kind === 'measured' && data.variant === entry.variant && data.pageErrors.length === 0 && data.consoleErrors.length === 0 && !data.error, `r7 independent ${entry.runId} raw run valid/no errors`)
+    const raw = data.raw
+    const frames = raw.frameTimes
+    const calls = raw.measuredCalls
+    const ticks = raw.tickLog
+    const muts = raw.domMutations
+    const tickByNumber = new Map(ticks.map((tick) => [tick.tick, tick]))
+    calls.forEach((call, index) => {
+      const next = calls[index + 1]
+      const limit = next ? next.calledAt : call.calledAt + 300
+      const mut = muts.find((candidate) => candidate.at >= call.calledAt && candidate.at < limit)
+      if (!mut) return
+      const frameBefore = lastAtOrBefore(frames, call.calledAt)
+      const nextFrame = firstAfter(frames, call.calledAt)
+      const mutationFrame = lastAtOrBefore(frames, mut.at)
+      const tick = tickByNumber.get(call.tick)
+      samples[data.variant].push({
+        officialProxyMs: mut.paintAt - mut.at,
+        schedulerWaitMs: nextFrame === null ? null : nextFrame - call.calledAt,
+        inFrameWorkMs: mutationFrame === null ? null : mut.at - mutationFrame,
+        mutationFromCallMs: mut.at - call.calledAt,
+        fixturePublishToRafMs: tick?.publishToRafMs ?? null,
+        frameBefore,
+      })
+    })
+  }
+  check(samples.baseline.length === 245 && samples.after.length === 245, `r7 independent ${relDir} has 245 balanced-phase samples per variant`)
+  const analysis = readJson(`${r7IndRel}/${relDir}/phase-control-analysis.json`)
+  const computed = {}
+  for (const metric of ['officialProxyMs', 'schedulerWaitMs', 'inFrameWorkMs', 'mutationFromCallMs', 'fixturePublishToRafMs']) {
+    const stats = {}
+    for (const variant of ['baseline', 'after']) {
+      const values = samples[variant].map((sample) => sample[metric]).filter((value) => typeof value === 'number' && Number.isFinite(value))
+      stats[variant] = { mean: r6Mean(values), p50: quantile(values, 0.5), p95: quantile(values, 0.95) }
+    }
+    const computedDiff = {
+      baselineP50: r6Round4(stats.baseline.p50),
+      afterP50: r6Round4(stats.after.p50),
+      baselineP95: r6Round4(stats.baseline.p95),
+      afterP95: r6Round4(stats.after.p95),
+      baselineMean: r6Round4(stats.baseline.mean),
+      afterMean: r6Round4(stats.after.mean),
+      meanDelta: r6Round4(stats.after.mean - stats.baseline.mean),
+      meanDeltaPct: r6DeltaPct4(stats.baseline.mean, stats.after.mean),
+    }
+    const archived = analysis.balancedDiff[metric]
+    check(archived !== undefined && same(computedDiff.baselineMean, archived.baselineMean, 0.001) && same(computedDiff.afterMean, archived.afterMean, 0.001) && same(computedDiff.meanDelta, archived.meanDelta, 0.001) && same(computedDiff.meanDeltaPct, archived.meanDeltaPct, 0.01) && same(computedDiff.baselineP50, archived.baselineP50, 0.02) && same(computedDiff.afterP50, archived.afterP50, 0.02) && same(computedDiff.baselineP95, archived.baselineP95, 0.02) && same(computedDiff.afterP95, archived.afterP95, 0.02), `r7 independent ${relDir} ${metric} matches raw timestamp recomputation`)
+    computed[metric] = computedDiff
+  }
+  return computed
+}
+const r7Phase250 = r7RecomputePhase('phase-control/batch-1')
+const r7Phase20 = r7RecomputePhase('phase-control/batch-1-20hz')
+check(r7Phase250.officialProxyMs.meanDeltaPct < 0 && r7Phase250.inFrameWorkMs.meanDelta > 0.09 && r7Phase250.inFrameWorkMs.meanDelta < 0.12, 'r7 independent 250ms balanced phase: proxy flat, inFrameWork ~+0.1ms')
+check(r7Phase20.officialProxyMs.meanDeltaPct < 0 && r7Phase20.inFrameWorkMs.meanDelta > 0.09 && r7Phase20.inFrameWorkMs.meanDelta < 0.12, 'r7 independent 20Hz balanced phase: proxy flat, inFrameWork ~+0.1ms')
+check(r7IndComputed.rt250DomMutationP50Ms.all6.baselineMedian === 4.05 && r7IndComputed.rt250DomMutationP50Ms.all6.afterMedian === 9.35 && r7IndComputed.droppedFramesEstimate.all6.baselineMedian === 1 && r7IndComputed.droppedFramesEstimate.all6.afterMedian === 1 && r7IndComputed.scrollFrameP50Ms.all6.medianDeltaPct === 0, 'r7 independent official 6 pairs reproduce proxy shift, dropped 1->1 and stable scroll')
+check(dragTraceAnalysisR6.independentPerf?.archiveDir === r7IndRel && dragTraceAnalysisR6.independentPerf.checksumEntries === 148 && dragTraceAnalysisR6.independentPerf.fileCount === 149 && same(dragTraceAnalysisR6.independentPerf.phaseControl250ms.balancedDiff.inFrameWorkMs.meanDelta, r7Phase250.inFrameWorkMs.meanDelta, 0.001) && same(dragTraceAnalysisR6.independentPerf.phaseControl20hz.balancedDiff.inFrameWorkMs.meanDelta, r7Phase20.inFrameWorkMs.meanDelta, 0.001), 'r7 analysis independentPerf matches archived raw recomputation')
+check(dragTraceAnalysisR6.independentPerf.provenance.workspaceHead === 'c50053da8a073662b9c8edc4acdc36d29234fda1' && dragTraceAnalysisR6.independentPerf.provenance.runtimeDiff48b4133ToHead === '0 files' && dragTraceAnalysisR6.independentPerf.batches.disturbedRuns.includes('independent-official-batch-1-measured-pair-02-after'), 'r7 analysis independentPerf records provenance, zero runtime diff and disturbed pair')
+
+
 // 3. Benchmark and stress raw summaries vs perf-report.
 const benchSummary = readJson('after-48d05ed/bench/bench-summary.json')
 const primaryBench = perf.nodeBenchmark.primary
@@ -1337,8 +1538,8 @@ check(r6VersionValid(manifest, readme), 'r6 version validator accepts final prod
 check(!r6VersionValid({ ...manifest, provenance: { ...manifest.provenance, evidenceCommitNote: 'No runtime/product changes after 48d05ed.' } }, readme), 'counterexample stale manifest product note is rejected')
 check(!r6VersionValid(manifest, readme.replaceAll('48b41337e20c3676979a49cc5ad8281fac9299c7', '201d4d61ff62760d5207703643caf889e8c4814f')), 'counterexample wrong product version in README is rejected')
 const forbidden = [
-  ['README.md', readme, [/after-48d05ed\/browser-metrics/, /\+15\.1%/, /\b33\.4(?: ms)?\b/, /two controlled 5-round after/, /All 12 >10%/, /16\.3\/16\.2/, /two-batch p50/, /25 logs/, /round-three drag timing\/control batches are preserved with per-round loadavg/, /real header mutation-to-rAF paint/, /0\.027→0\.035/, /0\.153→0\.253ms/, /3\.310→3\.355/, /0\.90→5\.52/, /32\.9→31\.5/, /186\/200|190\/200/]],
-  ['acceptance.md', acceptance, [/after-48d05ed\/browser-metrics/, /\+15\.1%/, /\b33\.4(?: ms)?\b/, /two controlled 5-round after/, /All 12 >10%/, /16\.3\/16\.2/, /two-batch p50/, /16\.8→33\.3/, /25 logs/, /real header mutation-to-rAF paint/, /0\.027→0\.035/, /0\.153→0\.253ms/, /3\.310→3\.355/, /0\.90→5\.52/, /32\.9→31\.5/, /186\/200|190\/200/]],
+  ['README.md', readme, [/\[object Object\]/, /820\)ly PNGs/, /806 PNGs total/, /0\.489–0\.658ms/, /after-48d05ed\/browser-metrics/, /\+15\.1%/, /\b33\.4(?: ms)?\b/, /two controlled 5-round after/, /All 12 >10%/, /16\.3\/16\.2/, /two-batch p50/, /25 logs/, /round-three drag timing\/control batches are preserved with per-round loadavg/, /real header mutation-to-rAF paint/, /0\.027→0\.035/, /0\.153→0\.253ms/, /3\.310→3\.355/, /0\.90→5\.52/, /32\.9→31\.5/, /186\/200|190\/200/]],
+  ['acceptance.md', acceptance, [/\[object Object\]/, /820\)ly PNGs/, /806 PNGs total/, /0\.489–0\.658ms/, /after-48d05ed\/browser-metrics/, /\+15\.1%/, /\b33\.4(?: ms)?\b/, /two controlled 5-round after/, /All 12 >10%/, /16\.3\/16\.2/, /two-batch p50/, /16\.8→33\.3/, /25 logs/, /real header mutation-to-rAF paint/, /0\.027→0\.035/, /0\.153→0\.253ms/, /3\.310→3\.355/, /0\.90→5\.52/, /32\.9→31\.5/, /186\/200|190\/200/]],
 ]
 for (const [name, text, patterns] of forbidden) {
   for (const pattern of patterns) check(!pattern.test(text), `${name} has no stale/retracted literal matching ${pattern}`)
@@ -1360,9 +1561,104 @@ const counterLog = existsSync(path.join(root, 'after-201d4d6/logs/verify-evidenc
 check(counterLog.includes('0.027→0.035ms') || counterLog.includes('FAIL:'), 'external counterexample verification log preserved')
 const counterLogR6 = readText('after-48b4133/logs/verify-evidence-counterexample.log')
 for (const label of ['classification', 'denominator', 'first-frame', 'version']) check(counterLogR6.includes(`[${label}] exit=1 rejected=True`) && counterLogR6.includes('FAIL:'), `round-six external counterexample ${label} rejected with FAIL and exit=1`)
-check(counterLogR6.includes('restored afterwards') && !counterLogR6.includes('Traceback'), 'round-six counterexample log records clean restored validation runs')
+check(counterLogR6.includes('restored afterwards') && !counterLogR6.includes('Traceback') && ['png-total', 'warmup-template', 'phase-risk'].every((label) => counterLogR6.includes(`[${label}] exit=1 rejected=True`)), 'counterexample log records clean restored validation runs including png-total/warmup-template/phase-risk')
 
 
+// 4b. Round-seven PNG summary, warmup template, historical scope and independent phase-risk alignment.
+const r7BeforePng = globSync(path.join(root, 'before-5d2ce99', '**', '*.png')).length
+const r7AfterHistPng = globSync(path.join(root, 'after-48d05ed', '**', '*.png')).length
+const r7RoundFivePng = globSync(path.join(root, 'after-201d4d6', '**', '*.png')).length
+const r7RoundSixPng = globSync(path.join(root, 'after-48b4133', '**', '*.png')).length
+const r7TotalPng = globSync(path.join(root, '**', '*.png')).length
+const r7Counts = manifest.counts
+check(r7BeforePng === 276 && r7AfterHistPng === 530 && r7RoundFivePng === 7 && r7RoundSixPng === 7 && r7TotalPng === 820 && r7BeforePng + r7AfterHistPng === 806, 'r7 actual PNG files: 276 historical before + 530 historical after (276 paired + 254 after-only) + 7 round-five + 7 round-six = 820; historical 806')
+check(r7BeforePng === r7Counts.beforePairedImages && r7AfterHistPng === r7Counts.afterSnapshotPng && r7AfterHistPng === r7Counts.afterPairedImages + r7Counts.afterOnlyImages && r7RoundFivePng === r7Counts.roundFivePng && r7RoundSixPng === r7Counts.roundSixPng && r7TotalPng === r7Counts.totalPng && r7Counts.afterPairedImages === 276 && r7Counts.afterOnlyImages === 254, 'r7 manifest counts match actual PNG files and historical split 276+254+276=806, total 820')
+const r7PngAcceptanceTokens = [
+  'historical PNG total: 276 before + 276 after paired + 254 after-only = **806**',
+  'round-five `after-201d4d6/screenshots` **7 PNG**',
+  'round-six `after-48b4133/screenshots` **7 PNG**',
+  'manifest `counts.totalPng` **820**',
+  'actual PNG files 820',
+  'historical logs **26**',
+  '4 D-flow WebM',
+]
+const r7PngAcceptanceLine = acceptance.split('\n').find((line) => line.startsWith('- Evidence pairing:')) ?? ''
+const r7ValidatePngSummary = (text) => r7PngAcceptanceTokens.every((token) => text.includes(token)) && !/820\)ly PNGs/.test(text) && !/806 PNGs total/.test(text) && !/historical PNG total:[^\n]*= \*\*820\*\*/.test(text)
+check(r7ValidatePngSummary(r7PngAcceptanceLine), `acceptance evidence pairing line has corrected 806+7+7=820 summary (${r7PngAcceptanceTokens.filter((token) => !r7PngAcceptanceLine.includes(token)).slice(0, 3).join(', ')})`)
+check(readme.includes('**806 PNGs**') && readme.includes('manifest `counts.totalPng` = 820') && readme.includes('round-five 7 PNGs') && readme.includes('round-six 7 PNGs'), 'README PNG summary states historical 806 + round-five 7 + round-six 7 = manifest 820')
+const r7WrongPng813 = r7PngAcceptanceLine.replace('manifest `counts.totalPng` **820**', 'manifest `counts.totalPng` **813**')
+const r7WrongPngConflict = r7PngAcceptanceLine.replace('= **806**', '= **820**')
+check(!r7ValidatePngSummary(r7WrongPng813) && !r7ValidatePngSummary(r7WrongPngConflict), 'counterexample wrong/conflicting PNG totals are rejected')
+// Warmup template fix.
+const r7AnalysisJsonText = readText('drag-trace-analysis-r6.json')
+const r7PerfJsonText = readText('perf-report.json')
+const r7NoObjectTemplate = (text) => !text.includes('[object Object]')
+check(r7NoObjectTemplate(r7AnalysisJsonText) && r7NoObjectTemplate(r7PerfJsonText) && r7NoObjectTemplate(readme) && r7NoObjectTemplate(acceptance), 'r7 analysis/perf/docs contain no [object Object] warmup template artifact')
+check(dragTraceAnalysisR6.conclusions.officialPaired.includes('2 warmup runs'), 'r7 officialPaired conclusion renders 2 warmup runs')
+const r7BadWarmupTemplate = r7AnalysisJsonText.replace('2 warmup runs', '[object Object],[object Object] warmups each')
+check(!r7NoObjectTemplate(r7BadWarmupTemplate), 'counterexample warmup template [object Object] is rejected')
+// Historical README scope clarification.
+const r7HistoricalTokens = [
+  'Historical 48d05ed tested snapshot',
+  'main 0.479–0.619ms',
+  'controls natural 0.486–0.658ms, all 3 same-page drags 0.439–0.658ms',
+  'blank-warmup 0.504–0.686ms, all 3 drags 0.457–0.686ms',
+  'old 201d4d6 natural drag0 37.73–55.76ms',
+  '(historical 201d4d6 only; fixed in round-six 48b4133 — not a current residual)',
+  'round-seven change is documentation/evidence/verifier-only with product runtime unchanged at `48b41337e20c3676979a49cc5ad8281fac9299c7`',
+]
+const r7MissingHist = r7HistoricalTokens.filter((token) => !readme.includes(token))
+check(r7MissingHist.length === 0 && !readme.includes('0.489–0.658ms'), `README historical wait ranges/version scope clarified (${r7MissingHist.slice(0, 3).join(', ')})`)
+// Independent phase-control documentation facts derived from raw recomputation/archive.
+const r7IndSharedTokens = [
+  'after-48b4133/independent-perf-48b4133-20261215/',
+  'checksums.sha256', '148 entries', 'phase-control/phase-controlled-perf.mjs',
+  '4.05→9.35ms', '+130.9%', '4.85→9.99ms', '+106.0%', '5/6 >10%', '6/6 >10%', '1→1', '16.7→16.75ms', '11.55→14.9ms', '+29.0%', '4/6',
+  '245 samples/variant',
+  '15.8171→15.7592ms', '−0.37%', '15.8→15.8', '16.1→16.0', '0/5 >10%',
+  '9.6498→9.5976ms', '9.547→9.495', '−0.0522ms',
+  '0.9878→1.0931ms', '+0.1053ms', '+0.106ms', '8/8 phases positive', '6.56%', '13.12%',
+  '15.8188→15.7502ms', '−0.43%', '9.5955→9.5914ms', '1.0192→1.1196ms', '+0.1004ms', '11.2→11.1ms', '17.5→17.5ms',
+  'pair2-after', 'pair1-after',
+]
+const r7MissingIndReadme = r7IndSharedTokens.filter((token) => !readme.includes(token))
+const r7MissingIndAcceptance = r7IndSharedTokens.filter((token) => !acceptance.includes(token))
+check(r7MissingIndReadme.length === 0, `README contains archived independent balanced-phase facts (${r7MissingIndReadme.slice(0, 4).join(', ')})`)
+check(r7MissingIndAcceptance.length === 0, `acceptance contains archived independent balanced-phase facts (${r7MissingIndAcceptance.slice(0, 4).join(', ')})`)
+check(dragTraceAnalysisR6.independentPerf?.notes?.schedulerWaitCorrection.includes('9.6498->9.5976ms') && dragTraceAnalysisR6.independentPerf?.notes?.phaseProxyConclusion.includes('sparse-rAF') && dragTraceAnalysisR6.independentPerf?.notes?.phaseProxyConclusion.includes('scheduling'), 'r7 analysis independent notes record schedulerWait correction and phase-proxy conclusion')
+// Risk register alignment with independent balanced-phase evidence.
+const r7ExpectedDispositions = {
+  droppedFramesEstimate: 'explained-pair5-load-contamination-independent-no-regression',
+  rt20PublishP95Ms: 'explained-20hz-beat-phase-proxy',
+  rt250DomMutationP50Ms: 'explained-sparse-raf-scheduling-phase-proxy',
+  rt250DomMutationP95Ms: 'explained-sparse-raf-scheduling-phase-proxy',
+  dragMoveP50Ms: 'explained-sub-millisecond-quantization',
+  dragMutationP50Ms: 'explained-scheduling-proxy-below-threshold-independent',
+}
+const r7OfficialRiskEntries = Object.fromEntries((dragTraceAnalysisR6.officialPaired?.riskRegister?.metrics ?? []).map((entry) => [entry.metric, entry]))
+for (const [metric, expectedDisposition] of Object.entries(r7ExpectedDispositions)) {
+  const entry = r7OfficialRiskEntries[metric]
+  check(entry !== undefined && entry.disposition === expectedDisposition && /independent|balanced|phase|inFrameWork|quantization/i.test(entry.rationale) && typeof entry.retestCondition === 'string' && entry.retestCondition.length > 20, `r7 official risk ${metric} disposition/rationale aligned to independent phase evidence (${expectedDisposition})`)
+}
+const r7IndRiskEntries = dragTraceAnalysisR6.riskRegister?.independentBalancedPhase?.metrics ?? []
+check(r7IndRiskEntries.length === 2 && r7IndRiskEntries.some((entry) => entry.metric === 'inFrameWorkMs250ms') && r7IndRiskEntries.some((entry) => entry.metric === 'inFrameWorkMs20hz'), 'r7 riskRegister registers balanced-phase inFrameWork observations (250ms and 20Hz)')
+for (const entry of r7IndRiskEntries) {
+  const expected = entry.metric === 'inFrameWorkMs250ms' ? r7Phase250.inFrameWorkMs : r7Phase20.inFrameWorkMs
+  check(same(entry.absoluteDeltaMeanMs, expected.meanDelta, 0.001) && entry.disposition === 'retained-observation-sub-tick-in-frame-work' && entry.frameBudget?.budget120HzMs === 8.3333 && typeof entry.retestCondition === 'string' && entry.retestCondition.includes('balanced-phase'), `r7 independent risk ${entry.metric} matches raw recomputation with frame budget/retest condition`)
+}
+const r7TraceRiskNames = dragTraceAnalysisR6.riskRegister.metrics.map((entry) => entry.metric)
+check(!r7TraceRiskNames.includes('paintEventSumMs') && !r7TraceRiskNames.includes('paintMaxMs') && !r7TraceRiskNames.includes('prePaintTotalMs'), 'r7 trace risk register has no duplicate diagnostic nested Paint/PrePaint totals')
+check(dragTraceAnalysisR6.riskRegister.metrics.find((entry) => entry.metric === 'captureToRafMs')?.basis === 'first-move-paired-p50' && dragTraceAnalysisR6.riskRegister.metrics.find((entry) => entry.metric === 'commitDurationMs')?.rationale.includes('First-move'), 'r7 first-move proxy/commitDuration risk basis and rationale are consistent')
+const r7PhaseRiskValid = (analysis) => {
+  const entry = (analysis.officialPaired?.riskRegister?.metrics ?? []).find((item) => item.metric === 'rt250DomMutationP50Ms')
+  return entry?.disposition === 'explained-sparse-raf-scheduling-phase-proxy' && Array.isArray(analysis.riskRegister?.independentBalancedPhase?.metrics) && analysis.riskRegister.independentBalancedPhase.metrics.length === 2
+}
+check(r7PhaseRiskValid(dragTraceAnalysisR6), 'r7 phase-risk validator accepts independent phase alignment')
+const r7BadPhaseRisk = JSON.parse(r7AnalysisJsonText)
+r7BadPhaseRisk.officialPaired.riskRegister.metrics.find((entry) => entry.metric === 'rt250DomMutationP50Ms').disposition = 'retained-paired-risk-retest-required'
+check(!r7PhaseRiskValid(r7BadPhaseRisk), 'counterexample unaligned phase-risk disposition is rejected')
+check(perf.dragTraceAnalysisR6?.independentPerf?.archiveDir === r7IndRel && perf.dragTraceAnalysisR6?.independentPerf?.checksumEntries === 148 && same(perf.dragTraceAnalysisR6?.independentPerf?.phaseControl250ms?.balancedDiff?.inFrameWorkMs?.meanDelta, r7Phase250.inFrameWorkMs.meanDelta, 0.001) && same(perf.dragTraceAnalysisR6?.independentPerf?.phaseControl20hz?.balancedDiff?.inFrameWorkMs?.meanDelta, r7Phase20.inFrameWorkMs.meanDelta, 0.001), 'r7 perf-report embeds independent archive summary matching raw recomputation')
+check(perf.dragTraceAnalysisR6?.riskRegister?.independentBalancedPhase?.metrics?.length === 2 && perf.dragTraceAnalysisR6?.riskRegister?.metrics?.length === dragTraceAnalysisR6.riskRegister.metrics.length, 'r7 perf-report embeds independent balanced-phase risk observations')
 // 5. Evidence path references in README/acceptance must exist (expand brace/wildcard patterns).
 const expandBraces = (token) => {
   const match = /\{([^{}]+)\}/.exec(token)

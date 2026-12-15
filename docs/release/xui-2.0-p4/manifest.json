@@ -3,7 +3,7 @@
   "issue": 81,
   "umbrellaIssue": 53,
   "branch": "feat/p4-grid-terminal",
-  "generatedAt": "2026-12-15T21:14:14Z",
+  "generatedAt": "2026-12-15T22:52:46Z",
   "provenance": {
     "baselineCodeSha": "5d2ce999990d53d77396937b6df602fb64682de9",
     "d1CommitSha": "7100c86979bb221b6185cfabf78ba047fe5c55c2",
@@ -49,7 +49,11 @@
     "roundSixProductCommitSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
     "historicalCurrentProductCodeSha": "48d05edcd0c555a7f1faae5fdec7cc28db447580",
     "roundSixEvidenceCommitNote": "Round-six evidence commit b2fd04eb9da8d937be88e5df65a4dbf9222bb8c3; final product runtime 48b41337e20c3676979a49cc5ad8281fac9299c7; immediately following documentation-only commit records this SHA and refreshes checksums.",
-    "roundSixEvidenceCommitSha": "b2fd04eb9da8d937be88e5df65a4dbf9222bb8c3"
+    "roundSixEvidenceCommitSha": "b2fd04eb9da8d937be88e5df65a4dbf9222bb8c3",
+    "roundSevenProductSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+    "roundSevenProductUnchanged": true,
+    "roundSevenDocumentationNote": "Round-seven changes are release documentation, archived independent performance evidence and verification generator only; product runtime SHA remains 48b41337e20c3676979a49cc5ad8281fac9299c7 (no changes to packages/apps/examples/fixtures/tests/scripts/lockfile after 48b4133).",
+    "roundSevenEvidenceCommitNote": "Round-seven evidence commit records independent perf archive, docs/risk alignment and verifier updates; immediately following documentation-only commit records exact SHA/checksums."
   },
   "environment": {
     "machine": "AMD Ryzen 7 5700G (8 vCPU), Ubuntu 24.04.5 LTS, Linux 6.8.0-151-generic x86_64, headless Chromium software rendering",
@@ -114,7 +118,9 @@
     "roundFivePng": 7,
     "roundFiveLogs": 10,
     "roundSixPng": 7,
-    "roundSixLogs": 10
+    "roundSixLogs": 10,
+    "independentArchiveFiles": 149,
+    "independentArchiveChecksumEntries": 148
   },
   "pairDiff": {
     "comparable": 276,
@@ -130,7 +136,7 @@
   },
   "perfReport": {
     "file": "perf-report.json",
-    "sha256": "6073ca641b3eaa9db297686a5e75b6311434f1a7bb876318596205c1f9d38da7",
+    "sha256": "0408d6da0af3052bc422e1a6b3aa2ad5587bf8a1437b361bdc6cc79ec333cb33",
     "finalCodeSha": "48d05edcd0c555a7f1faae5fdec7cc28db447580",
     "method": "Single-round alternating baseline (5d2ce99) and after build with one warmup each + five measured pairs (even pairs reversed order), isolated fixture servers, taskset 0-3, unchanged collect-browser-perf.mjs with unchanged 30s 250ms and 30s 20Hz loads, 210-frame scroll trajectory, drag, keyboard and 10x tab lifecycle. Raw warmup/measured JSON, Chromium trace of measured-1 and per-round loadavg are preserved.",
     "p95Methods": {
@@ -256,7 +262,7 @@
       "optimizedProductSha": "201d4d61ff62760d5207703643caf889e8c4814f",
       "roundSix": {
         "file": "drag-trace-analysis-r6.json",
-        "sha256": "36c0549543c34cc27af5bac68362bef5a9b671c3af678c72cbdbde8f37b1924f",
+        "sha256": "8a50a8688d6a79b33585b1a681d23f08c86056cdfb26227ff8c04978b1f447a6",
         "mainRounds": 20,
         "controlRounds": 48,
         "mainTraceOn": 20,
@@ -264,6 +270,17 @@
         "controlsTraceOff": 8,
         "officialPairedManifest": "after-48b4133/official-paired/paired-manifest.json",
         "officialPairedManifestSha256": "71c154c924d7c73cc9826ca81908492e9210487419c23f78fd77d044914e3509"
+      },
+      "independentArchive": {
+        "dir": "after-48b4133/independent-perf-48b4133-20261215",
+        "checksums": "after-48b4133/independent-perf-48b4133-20261215/checksums.sha256",
+        "checksumEntries": 148,
+        "report": "after-48b4133/independent-perf-48b4133-20261215/REPORT.md",
+        "phaseControl250": "after-48b4133/independent-perf-48b4133-20261215/phase-control/batch-1/phase-control-analysis.json",
+        "phaseControl20hz": "after-48b4133/independent-perf-48b4133-20261215/phase-control/batch-1-20hz/phase-control-analysis.json",
+        "officialSixPairSummary": "after-48b4133/independent-perf-48b4133-20261215/analysis/combined-pairs-summary.json",
+        "productCodeSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+        "runtimeDiff48b4133ToHead": "0 files"
       }
     },
     "roundFiveNote": "Controlled fixture/benchmark/stress sections in perf-report.json remain historical 48d05ed snapshots; round-five optimized product 201d4d6 validation is in drag-trace-analysis.json, after-201d4d6/drag-trace/, official-single/, screenshots and logs.",
@@ -308,15 +325,15 @@
     },
     "perfReport": {
       "path": "perf-report.json",
-      "sha256": "6073ca641b3eaa9db297686a5e75b6311434f1a7bb876318596205c1f9d38da7"
+      "sha256": "0408d6da0af3052bc422e1a6b3aa2ad5587bf8a1437b361bdc6cc79ec333cb33"
     },
     "acceptance": {
       "path": "acceptance.md",
-      "sha256": "e089c5a6f2d64fe1b30268ca80e3bfd4818380e0fa0e7358411e27ef17e7084d"
+      "sha256": "ea2a6e9224cbfa9b3d1f0274a4a62a81b55314afefa775e8099ec8dcb9468936"
     },
     "readme": {
       "path": "README.md",
-      "sha256": "c82bf4806cbbf3bd7a7759642192b2d632d87ca67d8682e3e2c6f502fd7ac1fe"
+      "sha256": "bac1898096d6fd924ed98665ecfff2f2720828d08660462cdea72d60e907c554"
     },
     "dragTimingAnalysis": {
       "path": "drag-timing-analysis.json",
@@ -364,7 +381,7 @@
     },
     "dragTraceAnalysisR6": {
       "path": "drag-trace-analysis-r6.json",
-      "sha256": "36c0549543c34cc27af5bac68362bef5a9b671c3af678c72cbdbde8f37b1924f"
+      "sha256": "8a50a8688d6a79b33585b1a681d23f08c86056cdfb26227ff8c04978b1f447a6"
     },
     "roundSixMainManifest": {
       "path": "after-48b4133/drag-trace/main/batch-manifest.json",
@@ -389,6 +406,54 @@
     "officialSingleManifest": {
       "path": "after-201d4d6/official-single/manifest.json",
       "sha256": "863e416135fc22f1cfd93bc70c0dd57b678cb59d19fbe933cfdf46f13df64350"
+    },
+    "independentPerfReport": {
+      "path": "after-48b4133/independent-perf-48b4133-20261215/REPORT.md",
+      "sha256": "ba83829c3b32a57d11a382d8de9f8853750145051d3fe6f43d6d1f20f4ae1f1e"
+    },
+    "independentPerfChecksums": {
+      "path": "after-48b4133/independent-perf-48b4133-20261215/checksums.sha256",
+      "sha256": "bb4c3c297993bcbeeb3f9c2b0641ee7877ac38edf1d178c15a5978d1ea152afb"
+    },
+    "independentPerfProvenance": {
+      "path": "after-48b4133/independent-perf-48b4133-20261215/provenance/build-provenance.json",
+      "sha256": "c0514de2dc1b4b484e1ecac9866f28e5af6b18b64e660d92d712bac20415f008"
+    },
+    "independentPhaseControlScript": {
+      "path": "after-48b4133/independent-perf-48b4133-20261215/phase-control/phase-controlled-perf.mjs",
+      "sha256": "7c7c79c9637bcb94d68d2a80784b06d96a9220a46adb6e29e4b3ce53095ef393"
+    },
+    "independentPhase250Analysis": {
+      "path": "after-48b4133/independent-perf-48b4133-20261215/phase-control/batch-1/phase-control-analysis.json",
+      "sha256": "41bdd325d2e3ba93f31f46e5b453ba94ddc944f22f520661867a48d24be88606"
+    },
+    "independentPhase20Analysis": {
+      "path": "after-48b4133/independent-perf-48b4133-20261215/phase-control/batch-1-20hz/phase-control-analysis.json",
+      "sha256": "8498187feb35fc08284ac08a1f91d55e936db4a15cee0f48e0e4ea392d1a1eb0"
+    },
+    "independentPhase250Manifest": {
+      "path": "after-48b4133/independent-perf-48b4133-20261215/phase-control/batch-1/phase-control-manifest.json",
+      "sha256": "c11d46dde366705efefecf814aeb542a2f89970419d51707e1a3f5683e05c1e0"
+    },
+    "independentPhase20Manifest": {
+      "path": "after-48b4133/independent-perf-48b4133-20261215/phase-control/batch-1-20hz/phase-control-manifest.json",
+      "sha256": "621c3aff3cd6003795a08667d2eac9cce0fe8b765aca9107f7d792de761f2ee6"
+    },
+    "independentOfficialAnalysis": {
+      "path": "after-48b4133/independent-perf-48b4133-20261215/official-paired/official-paired-analysis.json",
+      "sha256": "df81a3ce6abfee08974a03977830d229c86111d68c0d9fb38b53c2f2a688e375"
+    },
+    "independentCombinedSummary": {
+      "path": "after-48b4133/independent-perf-48b4133-20261215/analysis/combined-pairs-summary.json",
+      "sha256": "7fc8c9e88f3a968ee0a7ef815941d261796d9bffeb0696402c54bb1514cbd1af"
+    },
+    "independentBatch1Manifest": {
+      "path": "after-48b4133/independent-perf-48b4133-20261215/official-paired/batch-1/paired-manifest.json",
+      "sha256": "a9d01e8d6e1375fcbb2ae69b4afe1e6deb03bbcf2769b28ad03375519f1373f5"
+    },
+    "independentSupplementManifest": {
+      "path": "after-48b4133/independent-perf-48b4133-20261215/official-paired/supplement-pair-6/paired-manifest.json",
+      "sha256": "7dabd630968ea1e33c42b7e4e6c1faa49ead89ce9bf7133e85b906141e52d914"
     }
   },
   "testSummary": {
@@ -594,10 +659,25 @@
         "warmups": 1,
         "preservedPair5ExternalLoadSpike": true,
         "abortedCleanAttempt": "after-48b4133/official-paired-clean-attempt/attempt-note.json",
-        "requiresQuietHostRetest": true
+        "requiresQuietHostRetest": true,
+        "independentArchive": "after-48b4133/independent-perf-48b4133-20261215/REPORT.md"
       },
       "riskRegister": {
-        "traceMetricCount": 15,
+        "traceMetricCount": 12,
+        "traceMetricNames": [
+          "captureToRafMs",
+          "eventDispatchMs",
+          "bmfDurationMs",
+          "paintWallMs",
+          "layoutMs",
+          "prePaintExclusiveMs",
+          "waitForCommitMs",
+          "layerizeMs",
+          "paintArtifactCompositorMs",
+          "stageWorkExcludingWaitMs",
+          "phaseWorkWithRafExcludingWaitMs",
+          "commitDurationMs"
+        ],
         "pairedMetricNames": [
           "droppedFramesEstimate",
           "rt20PublishP95Ms",
@@ -605,6 +685,10 @@
           "rt250DomMutationP95Ms",
           "dragMoveP50Ms",
           "dragMutationP50Ms"
+        ],
+        "independentBalancedPhase": [
+          "inFrameWorkMs250ms",
+          "inFrameWorkMs20hz"
         ]
       }
     }
@@ -631,7 +715,8 @@
       "content-visibility:auto skips offscreen overscan rows from Chromium native AX until near viewport/focus; native CDP AX test at ?overscan=100 verifies row role/name and aria-rowindex=102 restoration after scroll-in and ArrowDown focus. contain-intrinsic-size:auto 28px is an inert fallback for explicit 24/28/32/40 heights and a low maintenance risk if consumers override row height to auto.",
       "Round-four drag-trace raw rounds include per-round order/timestamps/loadavg/source SHA/build hash; historical round-three drag-timing 58 JSON had no per-round metadata and were not backfilled.",
       "Round-five optimized product 201d4d6 (overscan-only inline content-visibility) selected over Scheme B resize-off; CV bilateral proves all-row CV cost (baseline natural 0.8998->cv-all 3.8395ms; optimized natural 1.1835->cv-off 1.1367ms); original raw traces archived brotli-compressed; old 58 JSON not backfilled.",
-      "Round-six product 48b4133 removes body user-select drag-start repaint and fixes first-drag WaitForCommitCompletion 38-55ms/first presentation +32ms (main first wait 0.501->0.559ms median, first presentation 62.1095->63.7545ms, 0/10 >10%; controls old 52.0ms vs fixed 0.54ms; trace-off old 56.75ms gap/56ms longtask vs fixed 0.0ms longtask); residual steady >10% stages and first-move proxies are structured in riskRegister with absolute/frame-budget/disposition/retest; official paired 5-pair browser perf preserves pair5 external-load spike and registers 250ms DOM mutation p50/p95 (+5.39ms/+72.2%, 5/5; +3.346ms/4/5), dropped median 1->2, publish p95 +20% phase-sensitive, drag-move sub-ms quantization and drag-mutation +1.73ms; aborted supplemental clean pair attempt preserved; quiet-host retest required."
+      "Round-six product 48b4133 removes body user-select drag-start repaint and fixes first-drag WaitForCommitCompletion 38-55ms/first presentation +32ms (main first wait 0.501->0.559ms median, first presentation 62.1095->63.7545ms, 0/10 >10%; controls old 52.0ms vs fixed 0.54ms; trace-off old 56.75ms gap/56ms longtask vs fixed 0.0ms longtask); residual steady >10% stages and first-move proxies are structured in riskRegister with absolute/frame-budget/disposition/retest; official paired 5-pair browser perf preserves pair5 external-load spike and registers 250ms DOM mutation p50/p95 (+5.39ms/+72.2%, 5/5; +3.346ms/4/5), dropped median 1->2, publish p95 +20% phase-sensitive, drag-move sub-ms quantization and drag-mutation +1.73ms; aborted supplemental clean pair attempt preserved; quiet-host retest required.",
+      "Round-seven independent phase-control archive (after-48b4133/independent-perf-48b4133-20261215/, 149 files, 148 checksum entries): official 250ms DOM p50/p95 and 20Hz publish p95 proxy >10% shifts are sparse-rAF/20Hz timer phase scheduling artifacts (250ms officialProxy 15.8171->15.7592ms, -0.37%, 0/5 >10%; schedulerWait 9.6498->9.5976ms; 20Hz publish p95 17.5->17.5ms, 0/5 >10%); actual inFrameWork increment 0.9878->1.0931ms (+0.1053ms ~0.106ms, 8/8 phases positive) for 250ms and 1.0192->1.1196ms (+0.1004ms) for 20Hz is retained as a sub-tick observation/risk with retest condition (about one 0.1ms tick, below 16.67/8.33ms frame budgets); official results not overwritten; independent official 6-pair batch-1 + supplement pair6 includes disturbed pair2-after and preserved raw; no product fix required for proxy metrics."
     ]
   },
   "sourceScripts": [

@@ -1,0 +1,30 @@
+[WARN] The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
+Scope: all 9 workspace projects
+✓ Lockfile passes supply-chain policies (verified 4d ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +292
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Packages are hard linked from the content-addressable store to the virtual store.
+  Content-addressable store is at: /home/xun/.local/share/pnpm/store/v11
+  Virtual store is at:             node_modules/.pnpm
+Progress: resolved 292, reused 292, downloaded 0, added 292, done
+
+devDependencies:
++ @axe-core/playwright 4.14.1
++ @changesets/cli 3.0.3
++ @playwright/test 1.55.0
++ @types/node 22.20.3
++ @types/react 19.2.18
++ @types/react-dom 19.2.7
++ @xunserver/xui 1.0.0-rc.1 <- packages/xui
++ esbuild 0.25.12
++ fontkit 3.0.0
++ jsdom 31.0.1
++ react 19.2.0
++ react-dom 19.2.0
++ typescript 5.9.2
++ vitest 3.2.4
++ yaml 2.9.1
+
+Done in 1s using pnpm v11.25.0

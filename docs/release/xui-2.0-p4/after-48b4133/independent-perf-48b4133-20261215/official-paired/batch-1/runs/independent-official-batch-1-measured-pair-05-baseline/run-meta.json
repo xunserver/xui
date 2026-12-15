@@ -1,0 +1,110 @@
+{
+  "runId": "independent-official-batch-1-measured-pair-05-baseline",
+  "kind": "measured",
+  "pair": 5,
+  "variant": "baseline",
+  "orderPosition": "baseline-first",
+  "productSourceSha": "5d2ce999990d53d77396937b6df602fb64682de9",
+  "fixture": {
+    "path": "/var/tmp/xui-p4-81-baseline-5d2ce99-20261214/fixture-dist",
+    "files": {
+      "index.html": {
+        "bytes": 363,
+        "sha256": "8557e6bbf5038f4629e1e6506ed3e94cd04dee40cb2e38ccd60ba1f5e8c1c607"
+      },
+      "main.js": {
+        "bytes": 764492,
+        "sha256": "1009d7e5b9170b20bdd1935c9e8dc4982e7ffd86d725d4c9355dc78a5f116462"
+      },
+      "main.css": {
+        "bytes": 122763,
+        "sha256": "43e83964fc8da35fc7931b093fc5d24d1d90a09c7690e74cf4f3bc33c5eb3195"
+      },
+      "build-manifest.json": {
+        "bytes": 932,
+        "sha256": "74817ed0a00843333d34708ba783865e0429d4e2dd2a1e8d399c1b86647510d5"
+      }
+    },
+    "mainJsSha256": "1009d7e5b9170b20bdd1935c9e8dc4982e7ffd86d725d4c9355dc78a5f116462",
+    "buildManifestSha256": "74817ed0a00843333d34708ba783865e0429d4e2dd2a1e8d399c1b86647510d5"
+  },
+  "fixtureSource": {
+    "path": "/var/tmp/xui-p4-independent-perf-48b4133-20261215/fixture-source",
+    "files": 7,
+    "sha256": "bcdde037e77ddb9583903535396ad9d012eb12876504b9249668b3b97915cb6e"
+  },
+  "url": "http://127.0.0.1:15110",
+  "command": [
+    "taskset",
+    "-c",
+    "0-3",
+    "/home/xun/.local/share/pnpm/store/v11/links/@/node/24.21.0/e35729bb729d6b655db974b9fbe0b33af952a1a7a99bc7e573e84ff299f98a7e/node_modules/node/bin/node",
+    "/home/xun/orca/workspaces/xui/xui-p4-grid-terminal/docs/release/xui-2.0-p4/scripts/collect-browser-perf.mjs",
+    "single",
+    "5d2ce999990d53d77396937b6df602fb64682de9",
+    "measured-1",
+    "1"
+  ],
+  "env": {
+    "X_FIXTURE_BASE": "http://127.0.0.1:15110",
+    "X_EVIDENCE_DIR": "/var/tmp/xui-p4-independent-perf-48b4133-20261215/official-paired/batch-1/runs/independent-official-batch-1-measured-pair-05-baseline"
+  },
+  "collector": {
+    "file": "scripts/collect-browser-perf.mjs",
+    "sha256": "13a09f107a9bbb8aa046c48412442f455602823f28b6d2356192af7468f3e35b"
+  },
+  "startedAt": "2026-12-15T21:56:24.115Z",
+  "endedAt": "2026-12-15T21:57:32.981Z",
+  "rawStartedAt": "2026-12-15T21:56:24.494Z",
+  "rawEndedAt": "2026-12-15T21:57:32.933Z",
+  "loadavgBefore": [
+    0.43,
+    0.86,
+    1.13
+  ],
+  "loadavgAfter": [
+    0.77,
+    0.88,
+    1.11
+  ],
+  "rawEnvironmentLoadavg": [
+    0.56,
+    0.88,
+    1.13
+  ],
+  "browser": "Playwright Chromium 140.0.7339.16",
+  "exitCode": 0,
+  "log": "runs/independent-official-batch-1-measured-pair-05-baseline/run.log",
+  "logSha256": "4b40596c73cd43ffbf9bc0faf166c4f70a63525e19e1043f83943000a5287241",
+  "measured": "runs/independent-official-batch-1-measured-pair-05-baseline/browser-metrics/measured-1.json",
+  "measuredSha256": "2e35e74a1bc4a276482ef6cf1bba8a934ff7043b0ef616c69eb8e48d0a897d89",
+  "summary": {
+    "mountToVisibleMs": 10.599999994039536,
+    "scrollFrameCount": 210,
+    "scrollFrameP50Ms": 16.699999999999818,
+    "scrollFrameP95Ms": 16.700000000000273,
+    "scrollFrameMaxMs": 33.29999999999973,
+    "droppedFramesEstimate": 1,
+    "scrollMountedRows": 31,
+    "scrollUniqueIds": 31,
+    "scrollContiguous": true,
+    "rt20Ticks": 600,
+    "rt20PublishP50Ms": 5.649999991059303,
+    "rt20PublishP95Ms": 11.099999994039536,
+    "rt20DomMutationP50Ms": 14.700000017881393,
+    "rt20DomMutationP95Ms": 16.240000015497206,
+    "rt20MountedRows": 39,
+    "rt20SubscriptionPeak": 78,
+    "rt250Ticks": 120,
+    "rt250PublishP50Ms": 1.2000000029802322,
+    "rt250PublishP95Ms": 1.5999999940395355,
+    "rt250DomMutationP50Ms": 4.300000011920929,
+    "rt250DomMutationP95Ms": 4.800000011920929,
+    "dragMoves": 20,
+    "dragMoveP50Ms": 0.09999999403953552,
+    "dragMutationP50Ms": 14,
+    "pageErrors": 0,
+    "consoleErrors": 0,
+    "error": null
+  }
+}

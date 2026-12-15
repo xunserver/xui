@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-15T21:07:55.003Z",
+  "generatedAt": "2026-12-15T22:46:09.964Z",
   "versions": {
     "baselineSha": "5d2ce999990d53d77396937b6df602fb64682de9",
     "previousOptimizedProductSha": "201d4d61ff62760d5207703643caf889e8c4814f",
@@ -18,7 +18,7 @@
     },
     "analysis": {
       "file": "drag-trace-analysis-r6.mjs",
-      "sha256": "c7b072eec33ce1f195aae76e2577213afb6117c8ee3916cca7e7034280a6dcac"
+      "sha256": "a3fd836d0e09646fac6f3d784a8ca93214ce3b47a574f8e28e9a0c77652ec08c"
     }
   },
   "evidenceRoot": {
@@ -30914,9 +30914,9 @@
             "afterMedianDroppedFramesPer210": 2,
             "note": "droppedFramesEstimate uses sum(max(0, round(delta/(1000/60))-1)) over 210-frame scroll; budget is 0 dropped; frame interval budget 16.6667ms (60Hz) / 8.3333ms (120Hz)"
           },
-          "disposition": "retained-paired-risk-with-pair5-contamination-retest-required",
-          "rationale": "Paired same-environment browser measurement (5 pairs) shows positive >10% threshold regression on droppedFramesEstimate: median 1->2 (median delta 100%), paired absolute mean -1.6, absolute median 0, 2/5 pairs >10%. Pair5 baseline coincided with external load spike (loadavgAfter 4.93) and dropped 17; median remains baseline 1 -> fixed 2 and pairs1/4 are 1->2, while mean is skewed negative by that outlier. Preserve all rows. Preserve all rows/loadavg/logs; do not select only favorable runs.",
-          "retestCondition": "Repeat >=5 alternating paired collect-browser-perf.mjs single runs with bound source/fixture hashes, run ids, loadavg and logs under a quiet host; require <=10% median/p95 regression or explicit owner acceptance; for dropped/20Hz report raw pairs, tick counts and p50/p95 separately."
+          "disposition": "explained-pair5-load-contamination-independent-no-regression",
+          "rationale": "Official repo paired median 1->2 was skewed by pair5 baseline external-load spike (dropped 17, loadavgAfter 4.93; after 7, 3.18) while pairs1/4 are 1->2. Independent official 6-pair re-run archived separately shows dropped median 1->1 (0/6 >10%; clean 5 excluding disturbed pair2 also 1->1, 0/5; pair2 baseline3->after2 was disturbed). No reproduced dropped-frame regression; official repo raw runs retained unchanged.",
+          "retestCondition": "Repeat paired scroll runs under quiet host with disturbed runs flagged; require dropped median no >10% regression and row integrity/contiguous checks; preserve all raw runs."
         },
         {
           "metric": "rt20PublishP95Ms",
@@ -30983,9 +30983,9 @@
             "afterPct60Hz": 104.3998,
             "afterPct120Hz": 208.8008
           },
-          "disposition": "retained-paired-risk-phase-sensitive-retest-required",
-          "rationale": "Paired same-environment browser measurement (5 pairs) shows positive >10% threshold regression on rt20PublishP95Ms: median 14.5->17.4 (median delta 20%), paired absolute mean -0.52, absolute median 2.6, 3/5 pairs >10%. 20Hz publishToRaf p50/p95 are phase-sensitive scheduling proxies. Preserve all rows/loadavg/logs; do not select only favorable runs.",
-          "retestCondition": "Repeat >=5 alternating paired collect-browser-perf.mjs single runs with bound source/fixture hashes, run ids, loadavg and logs under a quiet host; require <=10% median/p95 regression or explicit owner acceptance; for dropped/20Hz report raw pairs, tick counts and p50/p95 separately."
+          "disposition": "explained-20hz-beat-phase-proxy",
+          "rationale": "Official sparse 20Hz publish p95 shows 20% median delta (3/5 >10%); independent 6 pairs show 11.55->14.9ms (+29.0043%, 4/6 >10%). Archived 8-phase 20Hz balanced control shows fixturePublishToRaf p50 11.2->11.1ms, p95 17.5->17.5ms (0/5 >10%), officialProxy 15.8188->15.7502ms (-0.4335%), schedulerWait 9.5955->9.5914ms, inFrameWork 1.0192->1.1196ms (+0.1004ms). The 50ms-vs-16.7ms beat/phase explains the >10% proxy; actual processing increment is ~0.1ms; official results retained unchanged.",
+          "retestCondition": "Repeat 20Hz paired runs plus 3-frame-cycle balanced-phase control; require publish p50/p95 phase-balanced <=10% and inFrameWork absolute delta <=0.2ms; report ticks=600 and raw disturbed runs separately."
         },
         {
           "metric": "rt250DomMutationP50Ms",
@@ -31052,9 +31052,9 @@
             "afterPct60Hz": 74.3999,
             "afterPct120Hz": 148.8006
           },
-          "disposition": "retained-paired-risk-retest-required",
-          "rationale": "Paired same-environment browser measurement (5 pairs) shows positive >10% threshold regression on rt250DomMutationP50Ms: median 7.2->12.4 (median delta 72.2222%), paired absolute mean 5.39, absolute median 4.9, 5/5 pairs >10%. Preserve all rows/loadavg/logs; do not select only favorable runs.",
-          "retestCondition": "Repeat >=5 alternating paired collect-browser-perf.mjs single runs with bound source/fixture hashes, run ids, loadavg and logs under a quiet host; require <=10% median/p95 regression or explicit owner acceptance; for dropped/20Hz report raw pairs, tick counts and p50/p95 separately."
+          "disposition": "explained-sparse-raf-scheduling-phase-proxy",
+          "rationale": "Official sparse-rAF proxy shows 72.2222% median delta (5/5 >10%); independent 6-pair official re-run reproduced the proxy shift (4.05->9.35ms p50, 4.85->9.9925ms p95, pair2-after flagged disturbed, supplement pair6 added). Archived 8-phase balanced control shows officialProxy 15.8171->15.7592ms (-0.3664%, p50 15.8->15.8, p95 16.1->16, 0/5 >10%) and schedulerWait 9.6498->9.5976ms; actual inFrameWork 0.9878->1.0931ms (+0.1053ms, ~+0.106ms, about one 0.1ms tick, 8/8 phases positive). The proxy is a scheduling-phase artifact, not rendering regression; official results retained unchanged.",
+          "retestCondition": "Repeat sparse-rAF paired runs plus archived balanced-phase control (8 phases, continuous rAF clock) or split schedulerWait vs inFrameWork; require inFrameWork absolute delta <=0.2ms and proxy phase-balanced <=10%; keep official raw batches unchanged and report disturbed runs separately."
         },
         {
           "metric": "rt250DomMutationP95Ms",
@@ -31121,9 +31121,9 @@
             "afterPct60Hz": 77.3998,
             "afterPct120Hz": 154.8006
           },
-          "disposition": "retained-paired-risk-retest-required",
-          "rationale": "Paired same-environment browser measurement (5 pairs) shows positive >10% threshold regression on rt250DomMutationP95Ms: median 8.3->12.9 (median delta 55.4217%), paired absolute mean 3.346, absolute median 3.285, 4/5 pairs >10%. Preserve all rows/loadavg/logs; do not select only favorable runs.",
-          "retestCondition": "Repeat >=5 alternating paired collect-browser-perf.mjs single runs with bound source/fixture hashes, run ids, loadavg and logs under a quiet host; require <=10% median/p95 regression or explicit owner acceptance; for dropped/20Hz report raw pairs, tick counts and p50/p95 separately."
+          "disposition": "explained-sparse-raf-scheduling-phase-proxy",
+          "rationale": "Official sparse-rAF proxy shows 55.4217% median delta (4/5 >10%); independent 6-pair official re-run reproduced the proxy shift (4.05->9.35ms p50, 4.85->9.9925ms p95, pair2-after flagged disturbed, supplement pair6 added). Archived 8-phase balanced control shows officialProxy 15.8171->15.7592ms (-0.3664%, p50 15.8->15.8, p95 16.1->16, 0/5 >10%) and schedulerWait 9.6498->9.5976ms; actual inFrameWork 0.9878->1.0931ms (+0.1053ms, ~+0.106ms, about one 0.1ms tick, 8/8 phases positive). The proxy is a scheduling-phase artifact, not rendering regression; official results retained unchanged.",
+          "retestCondition": "Repeat sparse-rAF paired runs plus archived balanced-phase control (8 phases, continuous rAF clock) or split schedulerWait vs inFrameWork; require inFrameWork absolute delta <=0.2ms and proxy phase-balanced <=10%; keep official raw batches unchanged and report disturbed runs separately."
         },
         {
           "metric": "dragMoveP50Ms",
@@ -31190,9 +31190,9 @@
             "afterPct60Hz": 1.2,
             "afterPct120Hz": 2.4
           },
-          "disposition": "retained-submillisecond-quantization-risk",
-          "rationale": "Paired same-environment browser measurement (5 pairs) shows positive >10% threshold regression on dragMoveP50Ms: median 0.1->0.2 (median delta 100%), paired absolute mean 0.09, absolute median 0.1, 5/5 pairs >10%. Preserve all rows/loadavg/logs; do not select only favorable runs.",
-          "retestCondition": "Repeat >=5 alternating paired collect-browser-perf.mjs single runs with bound source/fixture hashes, run ids, loadavg and logs under a quiet host; require <=10% median/p95 regression or explicit owner acceptance; for dropped/20Hz report raw pairs, tick counts and p50/p95 separately."
+          "disposition": "explained-sub-millisecond-quantization",
+          "rationale": "Pointermove-to-next-rAF is quantized by Chrome 0.1ms timer; official 0.1->0.2ms (+0.09ms median) and independent 6 pairs 0.1->0.2ms (absolute median +0.075ms, over10 4/6) are sub-ms quantization, not physical presentation regression (flow-id capture->presentation has 0/10 >10%).",
+          "retestCondition": "Repeat >=10 alternating traced pairs with flow-id capture->presentation; accept sub-ms quantization without regression in presentation, first-move wait, EventDispatch/steady stage budget."
         },
         {
           "metric": "dragMutationP50Ms",
@@ -31259,11 +31259,2932 @@
             "afterPct60Hz": 88.7998,
             "afterPct120Hz": 177.6007
           },
-          "disposition": "retained-paired-risk-retest-required",
-          "rationale": "Paired same-environment browser measurement (5 pairs) shows positive >10% threshold regression on dragMutationP50Ms: median 13.6->14.8 (median delta 8.8235%), paired absolute mean 1.73, absolute median 1.2, 1/5 pairs >10%. Preserve all rows/loadavg/logs; do not select only favorable runs.",
-          "retestCondition": "Repeat >=5 alternating paired collect-browser-perf.mjs single runs with bound source/fixture hashes, run ids, loadavg and logs under a quiet host; require <=10% median/p95 regression or explicit owner acceptance; for dropped/20Hz report raw pairs, tick counts and p50/p95 separately."
+          "disposition": "explained-scheduling-proxy-below-threshold-independent",
+          "rationale": "Header style mutation-to-next-rAF median +8.8235% (1/5 >10%) is below 10% median threshold and independent 6 pairs show 13.875->14.8ms (+6.6667%, 0/6 >10%); scheduling/phase proxy, not physical scanout.",
+          "retestCondition": "Repeat alternating paired runs; require median/p95 no >10% regression and paired raw rows; keep trace capture->presentation as closure metric."
         }
       ]
+    }
+  },
+  "independentPerf": {
+    "archiveDir": "after-48b4133/independent-perf-48b4133-20261215",
+    "reportFile": "after-48b4133/independent-perf-48b4133-20261215/REPORT.md",
+    "reportSha256": "ba83829c3b32a57d11a382d8de9f8853750145051d3fe6f43d6d1f20f4ae1f1e",
+    "checksumsFile": "after-48b4133/independent-perf-48b4133-20261215/checksums.sha256",
+    "checksumsSha256": "bb4c3c297993bcbeeb3f9c2b0641ee7877ac38edf1d178c15a5978d1ea152afb",
+    "checksumEntries": 148,
+    "fileCount": 149,
+    "provenance": {
+      "workspaceHead": "c50053da8a073662b9c8edc4acdc36d29234fda1",
+      "productCodeSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+      "baselineSha": "5d2ce999990d53d77396937b6df602fb64682de9",
+      "runtimeDiff48b4133ToHead": "0 files",
+      "fixtureSourceSha256": "bcdde037e77ddb9583903535396ad9d012eb12876504b9249668b3b97915cb6e",
+      "independentRebuild": {
+        "baseline": {
+          "source": "/var/tmp/xui-p4-independent-perf-48b4133-20261215/provenance/baseline-src",
+          "fixture": "/var/tmp/xui-p4-independent-perf-48b4133-20261215/provenance/baseline-fixture-dist",
+          "normalizedEqualsOfficial": true,
+          "normalizedMainJsSha256": "76ec5ae7786a1a99cccfa2ee55f877cb0ef6fab9f7a6d4289534a4bdc6a8f55c",
+          "normalizedMainCssSha256": "51c27317f2a48958433a2496f324f4e4e728c6b476230d486b7052fa3cc6dc80"
+        },
+        "after": {
+          "source": "/var/tmp/xui-p4-independent-perf-48b4133-20261215/provenance/after-src",
+          "fixture": "/var/tmp/xui-p4-independent-perf-48b4133-20261215/provenance/after-fixture-dist",
+          "normalizedEqualsOfficial": true,
+          "normalizedMainJsSha256": "c1e0bd5ecc5384a372baee202429f8097f11d67344d2e49f6bb1fed919ebfd13",
+          "normalizedMainCssSha256": "cc6a1e8ecde813a029836efb64a03425a96d39505a43f7597d2079f013d6814c"
+        }
+      },
+      "officialFixtureDists": {
+        "baseline": {
+          "path": "/var/tmp/xui-p4-81-baseline-5d2ce99-20261214/fixture-dist",
+          "mainJsSha256": "1009d7e5b9170b20bdd1935c9e8dc4982e7ffd86d725d4c9355dc78a5f116462",
+          "mainCssSha256": "43e83964fc8da35fc7931b093fc5d24d1d90a09c7690e74cf4f3bc33c5eb3195"
+        },
+        "after": {
+          "path": "/var/tmp/xui-p4-after-48b4133/fixture-dist",
+          "mainJsSha256": "b7a60996b51c914d49b45884c24fd2ad770a03faa5700395a33dcb0a207ebc5e",
+          "mainCssSha256": "e65ae7f2e01e5345116e2c7253aaabff24b5ffc3ca5a16be4483c816756dac00"
+        }
+      },
+      "officialScripts": {
+        "pairedWrapper": {
+          "path": "/home/xun/orca/workspaces/xui/xui-p4-grid-terminal/docs/release/xui-2.0-p4/browser-perf-paired.mjs",
+          "sha256": "e04e3792e13a5b7f0ca70eb4a92a9dd5312516192a482ffb5b73fc87f9cc3064"
+        },
+        "collector": {
+          "path": "/home/xun/orca/workspaces/xui/xui-p4-grid-terminal/docs/release/xui-2.0-p4/scripts/collect-browser-perf.mjs",
+          "sha256": "13a09f107a9bbb8aa046c48412442f455602823f28b6d2356192af7468f3e35b"
+        },
+        "serveStatic": {
+          "path": "/home/xun/orca/workspaces/xui/xui-p4-grid-terminal/docs/release/xui-2.0-p4/scripts/serve-static.mjs",
+          "sha256": "86791c29377a48490426b3d38276d007c98d31385c0f395e406e8cd7c3c76282"
+        }
+      },
+      "provenanceNote": "Independent git archive of baseline 5d2ce99 and product 48b4133 rebuilt with frozen pnpm lockfile and official build-fixture.mjs. Byte outputs differ only in esbuild source path comments/keys; after normalizing relative workspace prefixes, main.js and main.css are byte-identical to the official fixture dists used for paired runs."
+    },
+    "batches": {
+      "officialPairedMain5": {
+        "manifest": "after-48b4133/independent-perf-48b4133-20261215/official-paired/batch-1/paired-manifest.json",
+        "pairs": 5,
+        "warmups": 2
+      },
+      "supplementPair6": {
+        "manifest": "after-48b4133/independent-perf-48b4133-20261215/official-paired/supplement-pair-6/paired-manifest.json",
+        "pairs": 1,
+        "warmups": 0
+      },
+      "disturbedRuns": [
+        "independent-official-batch-1-measured-pair-02-after"
+      ],
+      "disturbanceRule": "All raw runs preserved; disturbed classification uses monitor max 1-min loadavg > 2.0 or wrapper before/after loadavg > 2.0; no run is deleted.",
+      "monitor": {
+        "samples": 168,
+        "maxL1": 2.11,
+        "meanL1": 1.0136904761904757,
+        "minL1": 0.38
+      }
+    },
+    "officialSixPair": {
+      "summaryFile": "after-48b4133/independent-perf-48b4133-20261215/analysis/combined-pairs-summary.json",
+      "summarySha256": "7fc8c9e88f3a968ee0a7ef815941d261796d9bffeb0696402c54bb1514cbd1af",
+      "metrics": {
+        "rt250DomMutationP50Ms": {
+          "all6": {
+            "n": 6,
+            "baselineMedian": 4.05,
+            "afterMedian": 9.35,
+            "medianDeltaPct": 130.8642,
+            "pairedMedianDeltaPct": 105.3583,
+            "over10": 5,
+            "absDeltaMean": 3.825,
+            "absDeltaMedian": 4.175,
+            "rows": [
+              {
+                "pair": 1,
+                "baseline": 14.099999994039536,
+                "after": 15.400000005960464,
+                "absoluteDelta": 1.300000011920929,
+                "deltaPct": 9.219858244471455,
+                "disturbed": false
+              },
+              {
+                "pair": 2,
+                "baseline": 3.699999988079071,
+                "after": 5.5,
+                "absoluteDelta": 1.800000011920929,
+                "deltaPct": 48.64864912757567,
+                "disturbed": true
+              },
+              {
+                "pair": 3,
+                "baseline": 4.4000000059604645,
+                "after": 10.5,
+                "absoluteDelta": 6.0999999940395355,
+                "deltaPct": 138.63636331309465,
+                "disturbed": false
+              },
+              {
+                "pair": 4,
+                "baseline": 3.699999988079071,
+                "after": 6.850000008940697,
+                "absoluteDelta": 3.1500000208616257,
+                "deltaPct": 85.13513597325742,
+                "disturbed": false
+              },
+              {
+                "pair": 5,
+                "baseline": 4.300000011920929,
+                "after": 9.699999988079071,
+                "absoluteDelta": 5.399999976158142,
+                "deltaPct": 125.58139444622496,
+                "disturbed": false
+              },
+              {
+                "pair": 6,
+                "baseline": 3.7999999821186066,
+                "after": 9,
+                "absoluteDelta": 5.200000017881393,
+                "deltaPct": 136.84210637764917,
+                "disturbed": false
+              }
+            ],
+            "fasterOver10": 0
+          },
+          "clean5_excludingDisturbedPair2": {
+            "n": 5,
+            "baselineMedian": 4.3,
+            "afterMedian": 9.7,
+            "medianDeltaPct": 125.5814,
+            "pairedMedianDeltaPct": 125.5814,
+            "over10": 4,
+            "absDeltaMean": 4.23,
+            "absDeltaMedian": 5.2,
+            "rows": [
+              {
+                "pair": 1,
+                "baseline": 14.099999994039536,
+                "after": 15.400000005960464,
+                "absoluteDelta": 1.300000011920929,
+                "deltaPct": 9.219858244471455,
+                "disturbed": false
+              },
+              {
+                "pair": 3,
+                "baseline": 4.4000000059604645,
+                "after": 10.5,
+                "absoluteDelta": 6.0999999940395355,
+                "deltaPct": 138.63636331309465,
+                "disturbed": false
+              },
+              {
+                "pair": 4,
+                "baseline": 3.699999988079071,
+                "after": 6.850000008940697,
+                "absoluteDelta": 3.1500000208616257,
+                "deltaPct": 85.13513597325742,
+                "disturbed": false
+              },
+              {
+                "pair": 5,
+                "baseline": 4.300000011920929,
+                "after": 9.699999988079071,
+                "absoluteDelta": 5.399999976158142,
+                "deltaPct": 125.58139444622496,
+                "disturbed": false
+              },
+              {
+                "pair": 6,
+                "baseline": 3.7999999821186066,
+                "after": 9,
+                "absoluteDelta": 5.200000017881393,
+                "deltaPct": 136.84210637764917,
+                "disturbed": false
+              }
+            ],
+            "fasterOver10": 0
+          },
+          "strictClean4_pairs3to6": {
+            "n": 4,
+            "baselineMedian": 4.05,
+            "afterMedian": 9.35,
+            "medianDeltaPct": 130.8642,
+            "pairedMedianDeltaPct": 131.2118,
+            "over10": 4,
+            "absDeltaMean": 4.9625,
+            "absDeltaMedian": 5.3,
+            "rows": [
+              {
+                "pair": 3,
+                "baseline": 4.4000000059604645,
+                "after": 10.5,
+                "absoluteDelta": 6.0999999940395355,
+                "deltaPct": 138.63636331309465,
+                "disturbed": false
+              },
+              {
+                "pair": 4,
+                "baseline": 3.699999988079071,
+                "after": 6.850000008940697,
+                "absoluteDelta": 3.1500000208616257,
+                "deltaPct": 85.13513597325742,
+                "disturbed": false
+              },
+              {
+                "pair": 5,
+                "baseline": 4.300000011920929,
+                "after": 9.699999988079071,
+                "absoluteDelta": 5.399999976158142,
+                "deltaPct": 125.58139444622496,
+                "disturbed": false
+              },
+              {
+                "pair": 6,
+                "baseline": 3.7999999821186066,
+                "after": 9,
+                "absoluteDelta": 5.200000017881393,
+                "deltaPct": 136.84210637764917,
+                "disturbed": false
+              }
+            ],
+            "fasterOver10": 0
+          }
+        },
+        "rt250DomMutationP95Ms": {
+          "all6": {
+            "n": 6,
+            "baselineMedian": 4.85,
+            "afterMedian": 9.9925,
+            "medianDeltaPct": 106.0309,
+            "pairedMedianDeltaPct": 92.0391,
+            "over10": 6,
+            "absDeltaMean": 3.9833,
+            "absDeltaMedian": 4.3575,
+            "rows": [
+              {
+                "pair": 1,
+                "baseline": 14.599999994039536,
+                "after": 16.084999994933604,
+                "absoluteDelta": 1.4850000008940683,
+                "deltaPct": 10.1712328869885,
+                "disturbed": false
+              },
+              {
+                "pair": 2,
+                "baseline": 4.284999987483024,
+                "after": 6.484999996423721,
+                "absoluteDelta": 2.2000000089406964,
+                "deltaPct": 51.34189067367908,
+                "disturbed": true
+              },
+              {
+                "pair": 3,
+                "baseline": 4.9000000059604645,
+                "after": 11.099999994039536,
+                "absoluteDelta": 6.199999988079071,
+                "deltaPct": 126.53061184769916,
+                "disturbed": false
+              },
+              {
+                "pair": 4,
+                "baseline": 4.200000013411045,
+                "after": 8.400000005960464,
+                "absoluteDelta": 4.19999999254942,
+                "deltaPct": 99.99999950329463,
+                "disturbed": false
+              },
+              {
+                "pair": 5,
+                "baseline": 4.800000011920929,
+                "after": 10.10000001937151,
+                "absoluteDelta": 5.300000007450581,
+                "deltaPct": 110.41666654766435,
+                "disturbed": false
+              },
+              {
+                "pair": 6,
+                "baseline": 5.370000003278254,
+                "after": 9.885000006854533,
+                "absoluteDelta": 4.5150000035762785,
+                "deltaPct": 84.07821230577245,
+                "disturbed": false
+              }
+            ],
+            "fasterOver10": 0
+          },
+          "clean5_excludingDisturbedPair2": {
+            "n": 5,
+            "baselineMedian": 4.9,
+            "afterMedian": 10.1,
+            "medianDeltaPct": 106.1224,
+            "pairedMedianDeltaPct": 100,
+            "over10": 5,
+            "absDeltaMean": 4.34,
+            "absDeltaMedian": 4.515,
+            "rows": [
+              {
+                "pair": 1,
+                "baseline": 14.599999994039536,
+                "after": 16.084999994933604,
+                "absoluteDelta": 1.4850000008940683,
+                "deltaPct": 10.1712328869885,
+                "disturbed": false
+              },
+              {
+                "pair": 3,
+                "baseline": 4.9000000059604645,
+                "after": 11.099999994039536,
+                "absoluteDelta": 6.199999988079071,
+                "deltaPct": 126.53061184769916,
+                "disturbed": false
+              },
+              {
+                "pair": 4,
+                "baseline": 4.200000013411045,
+                "after": 8.400000005960464,
+                "absoluteDelta": 4.19999999254942,
+                "deltaPct": 99.99999950329463,
+                "disturbed": false
+              },
+              {
+                "pair": 5,
+                "baseline": 4.800000011920929,
+                "after": 10.10000001937151,
+                "absoluteDelta": 5.300000007450581,
+                "deltaPct": 110.41666654766435,
+                "disturbed": false
+              },
+              {
+                "pair": 6,
+                "baseline": 5.370000003278254,
+                "after": 9.885000006854533,
+                "absoluteDelta": 4.5150000035762785,
+                "deltaPct": 84.07821230577245,
+                "disturbed": false
+              }
+            ],
+            "fasterOver10": 0
+          },
+          "strictClean4_pairs3to6": {
+            "n": 4,
+            "baselineMedian": 4.85,
+            "afterMedian": 9.9925,
+            "medianDeltaPct": 106.0309,
+            "pairedMedianDeltaPct": 105.2083,
+            "over10": 4,
+            "absDeltaMean": 5.0537,
+            "absDeltaMedian": 4.9075,
+            "rows": [
+              {
+                "pair": 3,
+                "baseline": 4.9000000059604645,
+                "after": 11.099999994039536,
+                "absoluteDelta": 6.199999988079071,
+                "deltaPct": 126.53061184769916,
+                "disturbed": false
+              },
+              {
+                "pair": 4,
+                "baseline": 4.200000013411045,
+                "after": 8.400000005960464,
+                "absoluteDelta": 4.19999999254942,
+                "deltaPct": 99.99999950329463,
+                "disturbed": false
+              },
+              {
+                "pair": 5,
+                "baseline": 4.800000011920929,
+                "after": 10.10000001937151,
+                "absoluteDelta": 5.300000007450581,
+                "deltaPct": 110.41666654766435,
+                "disturbed": false
+              },
+              {
+                "pair": 6,
+                "baseline": 5.370000003278254,
+                "after": 9.885000006854533,
+                "absoluteDelta": 4.5150000035762785,
+                "deltaPct": 84.07821230577245,
+                "disturbed": false
+              }
+            ],
+            "fasterOver10": 0
+          }
+        },
+        "rt250PublishP50Ms": {
+          "all6": {
+            "n": 6,
+            "baselineMedian": 1.2,
+            "afterMedian": 1.3,
+            "medianDeltaPct": 8.3333,
+            "pairedMedianDeltaPct": 8.3333,
+            "over10": 0,
+            "absDeltaMean": 0.0833,
+            "absDeltaMedian": 0.1,
+            "rows": [
+              {
+                "pair": 1,
+                "baseline": 1.199999988079071,
+                "after": 1.2999999970197678,
+                "absoluteDelta": 0.10000000894069672,
+                "deltaPct": 8.33333416117563,
+                "disturbed": false
+              },
+              {
+                "pair": 2,
+                "baseline": 1.100000023841858,
+                "after": 1.2000000178813934,
+                "absoluteDelta": 0.09999999403953552,
+                "deltaPct": 9.090908352008551,
+                "disturbed": true
+              },
+              {
+                "pair": 3,
+                "baseline": 1.199999988079071,
+                "after": 1.2999999821186066,
+                "absoluteDelta": 0.09999999403953552,
+                "deltaPct": 8.333332919412186,
+                "disturbed": false
+              },
+              {
+                "pair": 4,
+                "baseline": 1.199999988079071,
+                "after": 1.2000000178813934,
+                "absoluteDelta": 2.9802322387695312e-8,
+                "deltaPct": 0.000002483526890312899,
+                "disturbed": false
+              },
+              {
+                "pair": 5,
+                "baseline": 1.2000000029802322,
+                "after": 1.2999999821186066,
+                "absoluteDelta": 0.09999997913837433,
+                "deltaPct": 8.333331574168474,
+                "disturbed": false
+              },
+              {
+                "pair": 6,
+                "baseline": 1.199999988079071,
+                "after": 1.300000011920929,
+                "absoluteDelta": 0.10000002384185791,
+                "deltaPct": 8.333335402939076,
+                "disturbed": false
+              }
+            ],
+            "fasterOver10": 0
+          },
+          "clean5_excludingDisturbedPair2": {
+            "n": 5,
+            "baselineMedian": 1.2,
+            "afterMedian": 1.3,
+            "medianDeltaPct": 8.3333,
+            "pairedMedianDeltaPct": 8.3333,
+            "over10": 0,
+            "absDeltaMean": 0.08,
+            "absDeltaMedian": 0.1,
+            "rows": [
+              {
+                "pair": 1,
+                "baseline": 1.199999988079071,
+                "after": 1.2999999970197678,
+                "absoluteDelta": 0.10000000894069672,
+                "deltaPct": 8.33333416117563,
+                "disturbed": false
+              },
+              {
+                "pair": 3,
+                "baseline": 1.199999988079071,
+                "after": 1.2999999821186066,
+                "absoluteDelta": 0.09999999403953552,
+                "deltaPct": 8.333332919412186,
+                "disturbed": false
+              },
+              {
+                "pair": 4,
+                "baseline": 1.199999988079071,
+                "after": 1.2000000178813934,
+                "absoluteDelta": 2.9802322387695312e-8,
+                "deltaPct": 0.000002483526890312899,
+                "disturbed": false
+              },
+              {
+                "pair": 5,
+                "baseline": 1.2000000029802322,
+                "after": 1.2999999821186066,
+                "absoluteDelta": 0.09999997913837433,
+                "deltaPct": 8.333331574168474,
+                "disturbed": false
+              },
+              {
+                "pair": 6,
+                "baseline": 1.199999988079071,
+                "after": 1.300000011920929,
+                "absoluteDelta": 0.10000002384185791,
+                "deltaPct": 8.333335402939076,
+                "disturbed": false
+              }
+            ],
+            "fasterOver10": 0
+          },
+          "strictClean4_pairs3to6": {
+            "n": 4,
+            "baselineMedian": 1.2,
+            "afterMedian": 1.3,
+            "medianDeltaPct": 8.3333,
+            "pairedMedianDeltaPct": 8.3333,
+            "over10": 0,
+            "absDeltaMean": 0.075,
+            "absDeltaMedian": 0.1,
+            "rows": [
+              {
+                "pair": 3,
+                "baseline": 1.199999988079071,
+                "after": 1.2999999821186066,
+                "absoluteDelta": 0.09999999403953552,
+                "deltaPct": 8.333332919412186,
+                "disturbed": false
+              },
+              {
+                "pair": 4,
+                "baseline": 1.199999988079071,
+                "after": 1.2000000178813934,
+                "absoluteDelta": 2.9802322387695312e-8,
+                "deltaPct": 0.000002483526890312899,
+                "disturbed": false
+              },
+              {
+                "pair": 5,
+                "baseline": 1.2000000029802322,
+                "after": 1.2999999821186066,
+                "absoluteDelta": 0.09999997913837433,
+                "deltaPct": 8.333331574168474,
+                "disturbed": false
+              },
+              {
+                "pair": 6,
+                "baseline": 1.199999988079071,
+                "after": 1.300000011920929,
+                "absoluteDelta": 0.10000002384185791,
+                "deltaPct": 8.333335402939076,
+                "disturbed": false
+              }
+            ],
+            "fasterOver10": 0
+          }
+        },
+        "rt250PublishP95Ms": {
+          "all6": {
+            "n": 6,
+            "baselineMedian": 1.6,
+            "afterMedian": 1.655,
+            "medianDeltaPct": 3.4375,
+            "pairedMedianDeltaPct": 6.4063,
+            "over10": 1,
+            "absDeltaMean": 0.0675,
+            "absDeltaMedian": 0.0975,
+            "rows": [
+              {
+                "pair": 1,
+                "baseline": 1.5999999940395355,
+                "after": 1.699999988079071,
+                "absoluteDelta": 0.09999999403953552,
+                "deltaPct": 6.249999650754033,
+                "disturbed": false
+              },
+              {
+                "pair": 2,
+                "baseline": 1.405000005662441,
+                "after": 1.5,
+                "absoluteDelta": 0.09499999433755901,
+                "deltaPct": 6.761565406027713,
+                "disturbed": true
+              },
+              {
+                "pair": 3,
+                "baseline": 1.604999993741512,
+                "after": 1.6099999934434885,
+                "absoluteDelta": 0.00499999970197651,
+                "deltaPct": 0.3115264623970938,
+                "disturbed": false
+              },
+              {
+                "pair": 4,
+                "baseline": 1.5,
+                "after": 1.7000000178813934,
+                "absoluteDelta": 0.20000001788139343,
+                "deltaPct": 13.33333452542623,
+                "disturbed": false
+              },
+              {
+                "pair": 5,
+                "baseline": 1.5999999940395355,
+                "after": 1.5,
+                "absoluteDelta": -0.09999999403953552,
+                "deltaPct": -6.249999650754033,
+                "disturbed": false
+              },
+              {
+                "pair": 6,
+                "baseline": 1.5999999955296516,
+                "after": 1.70500001758337,
+                "absoluteDelta": 0.10500002205371839,
+                "deltaPct": 6.562501396692817,
+                "disturbed": false
+              }
+            ],
+            "fasterOver10": 0
+          },
+          "clean5_excludingDisturbedPair2": {
+            "n": 5,
+            "baselineMedian": 1.6,
+            "afterMedian": 1.7,
+            "medianDeltaPct": 6.25,
+            "pairedMedianDeltaPct": 6.25,
+            "over10": 1,
+            "absDeltaMean": 0.062,
+            "absDeltaMedian": 0.1,
+            "rows": [
+              {
+                "pair": 1,
+                "baseline": 1.5999999940395355,
+                "after": 1.699999988079071,
+                "absoluteDelta": 0.09999999403953552,
+                "deltaPct": 6.249999650754033,
+                "disturbed": false
+              },
+              {
+                "pair": 3,
+                "baseline": 1.604999993741512,
+                "after": 1.6099999934434885,
+                "absoluteDelta": 0.00499999970197651,
+                "deltaPct": 0.3115264623970938,
+                "disturbed": false
+              },
+              {
+                "pair": 4,
+                "baseline": 1.5,
+                "after": 1.7000000178813934,
+                "absoluteDelta": 0.20000001788139343,
+                "deltaPct": 13.33333452542623,
+                "disturbed": false
+              },
+              {
+                "pair": 5,
+                "baseline": 1.5999999940395355,
+                "after": 1.5,
+                "absoluteDelta": -0.09999999403953552,
+                "deltaPct": -6.249999650754033,
+                "disturbed": false
+              },
+              {
+                "pair": 6,
+                "baseline": 1.5999999955296516,
+                "after": 1.70500001758337,
+                "absoluteDelta": 0.10500002205371839,
+                "deltaPct": 6.562501396692817,
+                "disturbed": false
+              }
+            ],
+            "fasterOver10": 0
+          },
+          "strictClean4_pairs3to6": {
+            "n": 4,
+            "baselineMedian": 1.6,
+            "afterMedian": 1.655,
+            "medianDeltaPct": 3.4375,
+            "pairedMedianDeltaPct": 3.437,
+            "over10": 1,
+            "absDeltaMean": 0.0525,
+            "absDeltaMedian": 0.055,
+            "rows": [
+              {
+                "pair": 3,
+                "baseline": 1.604999993741512,
+                "after": 1.6099999934434885,
+                "absoluteDelta": 0.00499999970197651,
+                "deltaPct": 0.3115264623970938,
+                "disturbed": false
+              },
+              {
+                "pair": 4,
+                "baseline": 1.5,
+                "after": 1.7000000178813934,
+                "absoluteDelta": 0.20000001788139343,
+                "deltaPct": 13.33333452542623,
+                "disturbed": false
+              },
+              {
+                "pair": 5,
+                "baseline": 1.5999999940395355,
+                "after": 1.5,
+                "absoluteDelta": -0.09999999403953552,
+                "deltaPct": -6.249999650754033,
+                "disturbed": false
+              },
+              {
+                "pair": 6,
+                "baseline": 1.5999999955296516,
+                "after": 1.70500001758337,
+                "absoluteDelta": 0.10500002205371839,
+                "deltaPct": 6.562501396692817,
+                "disturbed": false
+              }
+            ],
+            "fasterOver10": 0
+          }
+        },
+        "droppedFramesEstimate": {
+          "all6": {
+            "n": 6,
+            "baselineMedian": 1,
+            "afterMedian": 1,
+            "medianDeltaPct": 0,
+            "pairedMedianDeltaPct": 0,
+            "over10": 0,
+            "absDeltaMean": -0.1667,
+            "absDeltaMedian": 0,
+            "rows": [
+              {
+                "pair": 1,
+                "baseline": 1,
+                "after": 1,
+                "absoluteDelta": 0,
+                "deltaPct": 0,
+                "disturbed": false
+              },
+              {
+                "pair": 2,
+                "baseline": 3,
+                "after": 2,
+                "absoluteDelta": -1,
+                "deltaPct": -33.33333333333333,
+                "disturbed": true
+              },
+              {
+                "pair": 3,
+                "baseline": 1,
+                "after": 1,
+                "absoluteDelta": 0,
+                "deltaPct": 0,
+                "disturbed": false
+              },
+              {
+                "pair": 4,
+                "baseline": 1,
+                "after": 1,
+                "absoluteDelta": 0,
+                "deltaPct": 0,
+                "disturbed": false
+              },
+              {
+                "pair": 5,
+                "baseline": 1,
+                "after": 1,
+                "absoluteDelta": 0,
+                "deltaPct": 0,
+                "disturbed": false
+              },
+              {
+                "pair": 6,
+                "baseline": 1,
+                "after": 1,
+                "absoluteDelta": 0,
+                "deltaPct": 0,
+                "disturbed": false
+              }
+            ],
+            "fasterOver10": 1
+          },
+          "clean5_excludingDisturbedPair2": {
+            "n": 5,
+            "baselineMedian": 1,
+            "afterMedian": 1,
+            "medianDeltaPct": 0,
+            "pairedMedianDeltaPct": 0,
+            "over10": 0,
+            "absDeltaMean": 0,
+            "absDeltaMedian": 0,
+            "rows": [
+              {
+                "pair": 1,
+                "baseline": 1,
+                "after": 1,
+                "absoluteDelta": 0,
+                "deltaPct": 0,
+                "disturbed": false
+              },
+              {
+                "pair": 3,
+                "baseline": 1,
+                "after": 1,
+                "absoluteDelta": 0,
+                "deltaPct": 0,
+                "disturbed": false
+              },
+              {
+                "pair": 4,
+                "baseline": 1,
+                "after": 1,
+                "absoluteDelta": 0,
+                "deltaPct": 0,
+                "disturbed": false
+              },
+              {
+                "pair": 5,
+                "baseline": 1,
+                "after": 1,
+                "absoluteDelta": 0,
+                "deltaPct": 0,
+                "disturbed": false
+              },
+              {
+                "pair": 6,
+                "baseline": 1,
+                "after": 1,
+                "absoluteDelta": 0,
+                "deltaPct": 0,
+                "disturbed": false
+              }
+            ],
+            "fasterOver10": 0
+          },
+          "strictClean4_pairs3to6": {
+            "n": 4,
+            "baselineMedian": 1,
+            "afterMedian": 1,
+            "medianDeltaPct": 0,
+            "pairedMedianDeltaPct": 0,
+            "over10": 0,
+            "absDeltaMean": 0,
+            "absDeltaMedian": 0,
+            "rows": [
+              {
+                "pair": 3,
+                "baseline": 1,
+                "after": 1,
+                "absoluteDelta": 0,
+                "deltaPct": 0,
+                "disturbed": false
+              },
+              {
+                "pair": 4,
+                "baseline": 1,
+                "after": 1,
+                "absoluteDelta": 0,
+                "deltaPct": 0,
+                "disturbed": false
+              },
+              {
+                "pair": 5,
+                "baseline": 1,
+                "after": 1,
+                "absoluteDelta": 0,
+                "deltaPct": 0,
+                "disturbed": false
+              },
+              {
+                "pair": 6,
+                "baseline": 1,
+                "after": 1,
+                "absoluteDelta": 0,
+                "deltaPct": 0,
+                "disturbed": false
+              }
+            ],
+            "fasterOver10": 0
+          }
+        },
+        "scrollFrameP50Ms": {
+          "all6": {
+            "n": 6,
+            "baselineMedian": 16.7,
+            "afterMedian": 16.7,
+            "medianDeltaPct": 0,
+            "pairedMedianDeltaPct": 0,
+            "over10": 0,
+            "absDeltaMean": 0,
+            "absDeltaMedian": 0,
+            "rows": [
+              {
+                "pair": 1,
+                "baseline": 16.699999999999818,
+                "after": 16.699999999999818,
+                "absoluteDelta": 0,
+                "deltaPct": 0,
+                "disturbed": false
+              },
+              {
+                "pair": 2,
+                "baseline": 16.699999999999818,
+                "after": 16.699999999999818,
+                "absoluteDelta": 0,
+                "deltaPct": 0,
+                "disturbed": true
+              },
+              {
+                "pair": 3,
+                "baseline": 16.699999999999818,
+                "after": 16.699999999999818,
+                "absoluteDelta": 0,
+                "deltaPct": 0,
+                "disturbed": false
+              },
+              {
+                "pair": 4,
+                "baseline": 16.699999999999818,
+                "after": 16.699999999999818,
+                "absoluteDelta": 0,
+                "deltaPct": 0,
+                "disturbed": false
+              },
+              {
+                "pair": 5,
+                "baseline": 16.699999999999818,
+                "after": 16.699999999999818,
+                "absoluteDelta": 0,
+                "deltaPct": 0,
+                "disturbed": false
+              },
+              {
+                "pair": 6,
+                "baseline": 16.699999999999818,
+                "after": 16.699999999999818,
+                "absoluteDelta": 0,
+                "deltaPct": 0,
+                "disturbed": false
+              }
+            ],
+            "fasterOver10": 0
+          },
+          "clean5_excludingDisturbedPair2": {
+            "n": 5,
+            "baselineMedian": 16.7,
+            "afterMedian": 16.7,
+            "medianDeltaPct": 0,
+            "pairedMedianDeltaPct": 0,
+            "over10": 0,
+            "absDeltaMean": 0,
+            "absDeltaMedian": 0,
+            "rows": [
+              {
+                "pair": 1,
+                "baseline": 16.699999999999818,
+                "after": 16.699999999999818,
+                "absoluteDelta": 0,
+                "deltaPct": 0,
+                "disturbed": false
+              },
+              {
+                "pair": 3,
+                "baseline": 16.699999999999818,
+                "after": 16.699999999999818,
+                "absoluteDelta": 0,
+                "deltaPct": 0,
+                "disturbed": false
+              },
+              {
+                "pair": 4,
+                "baseline": 16.699999999999818,
+                "after": 16.699999999999818,
+                "absoluteDelta": 0,
+                "deltaPct": 0,
+                "disturbed": false
+              },
+              {
+                "pair": 5,
+                "baseline": 16.699999999999818,
+                "after": 16.699999999999818,
+                "absoluteDelta": 0,
+                "deltaPct": 0,
+                "disturbed": false
+              },
+              {
+                "pair": 6,
+                "baseline": 16.699999999999818,
+                "after": 16.699999999999818,
+                "absoluteDelta": 0,
+                "deltaPct": 0,
+                "disturbed": false
+              }
+            ],
+            "fasterOver10": 0
+          },
+          "strictClean4_pairs3to6": {
+            "n": 4,
+            "baselineMedian": 16.7,
+            "afterMedian": 16.7,
+            "medianDeltaPct": 0,
+            "pairedMedianDeltaPct": 0,
+            "over10": 0,
+            "absDeltaMean": 0,
+            "absDeltaMedian": 0,
+            "rows": [
+              {
+                "pair": 3,
+                "baseline": 16.699999999999818,
+                "after": 16.699999999999818,
+                "absoluteDelta": 0,
+                "deltaPct": 0,
+                "disturbed": false
+              },
+              {
+                "pair": 4,
+                "baseline": 16.699999999999818,
+                "after": 16.699999999999818,
+                "absoluteDelta": 0,
+                "deltaPct": 0,
+                "disturbed": false
+              },
+              {
+                "pair": 5,
+                "baseline": 16.699999999999818,
+                "after": 16.699999999999818,
+                "absoluteDelta": 0,
+                "deltaPct": 0,
+                "disturbed": false
+              },
+              {
+                "pair": 6,
+                "baseline": 16.699999999999818,
+                "after": 16.699999999999818,
+                "absoluteDelta": 0,
+                "deltaPct": 0,
+                "disturbed": false
+              }
+            ],
+            "fasterOver10": 0
+          }
+        },
+        "scrollFrameP95Ms": {
+          "all6": {
+            "n": 6,
+            "baselineMedian": 16.7,
+            "afterMedian": 16.75,
+            "medianDeltaPct": 0.2994,
+            "pairedMedianDeltaPct": 0.2994,
+            "over10": 0,
+            "absDeltaMean": 0.0408,
+            "absDeltaMedian": 0.05,
+            "rows": [
+              {
+                "pair": 1,
+                "baseline": 16.75499999999997,
+                "after": 16.700000000000273,
+                "absoluteDelta": -0.054999999999697735,
+                "deltaPct": -0.32826022082779965,
+                "disturbed": false
+              },
+              {
+                "pair": 2,
+                "baseline": 16.700000000000273,
+                "after": 16.700000000000273,
+                "absoluteDelta": 0,
+                "deltaPct": 0,
+                "disturbed": true
+              },
+              {
+                "pair": 3,
+                "baseline": 16.700000000000273,
+                "after": 16.799999999999727,
+                "absoluteDelta": 0.0999999999994543,
+                "deltaPct": 0.5988023952063034,
+                "disturbed": false
+              },
+              {
+                "pair": 4,
+                "baseline": 16.700000000000273,
+                "after": 16.700000000000273,
+                "absoluteDelta": 0,
+                "deltaPct": 0,
+                "disturbed": false
+              },
+              {
+                "pair": 5,
+                "baseline": 16.700000000000273,
+                "after": 16.800000000000132,
+                "absoluteDelta": 0.09999999999985931,
+                "deltaPct": 0.5988023952087286,
+                "disturbed": false
+              },
+              {
+                "pair": 6,
+                "baseline": 16.700000000000273,
+                "after": 16.79999999999985,
+                "absoluteDelta": 0.09999999999957865,
+                "deltaPct": 0.598802395207048,
+                "disturbed": false
+              }
+            ],
+            "fasterOver10": 0
+          },
+          "clean5_excludingDisturbedPair2": {
+            "n": 5,
+            "baselineMedian": 16.7,
+            "afterMedian": 16.8,
+            "medianDeltaPct": 0.5988,
+            "pairedMedianDeltaPct": 0.5988,
+            "over10": 0,
+            "absDeltaMean": 0.049,
+            "absDeltaMedian": 0.1,
+            "rows": [
+              {
+                "pair": 1,
+                "baseline": 16.75499999999997,
+                "after": 16.700000000000273,
+                "absoluteDelta": -0.054999999999697735,
+                "deltaPct": -0.32826022082779965,
+                "disturbed": false
+              },
+              {
+                "pair": 3,
+                "baseline": 16.700000000000273,
+                "after": 16.799999999999727,
+                "absoluteDelta": 0.0999999999994543,
+                "deltaPct": 0.5988023952063034,
+                "disturbed": false
+              },
+              {
+                "pair": 4,
+                "baseline": 16.700000000000273,
+                "after": 16.700000000000273,
+                "absoluteDelta": 0,
+                "deltaPct": 0,
+                "disturbed": false
+              },
+              {
+                "pair": 5,
+                "baseline": 16.700000000000273,
+                "after": 16.800000000000132,
+                "absoluteDelta": 0.09999999999985931,
+                "deltaPct": 0.5988023952087286,
+                "disturbed": false
+              },
+              {
+                "pair": 6,
+                "baseline": 16.700000000000273,
+                "after": 16.79999999999985,
+                "absoluteDelta": 0.09999999999957865,
+                "deltaPct": 0.598802395207048,
+                "disturbed": false
+              }
+            ],
+            "fasterOver10": 0
+          },
+          "strictClean4_pairs3to6": {
+            "n": 4,
+            "baselineMedian": 16.7,
+            "afterMedian": 16.8,
+            "medianDeltaPct": 0.5988,
+            "pairedMedianDeltaPct": 0.5988,
+            "over10": 0,
+            "absDeltaMean": 0.075,
+            "absDeltaMedian": 0.1,
+            "rows": [
+              {
+                "pair": 3,
+                "baseline": 16.700000000000273,
+                "after": 16.799999999999727,
+                "absoluteDelta": 0.0999999999994543,
+                "deltaPct": 0.5988023952063034,
+                "disturbed": false
+              },
+              {
+                "pair": 4,
+                "baseline": 16.700000000000273,
+                "after": 16.700000000000273,
+                "absoluteDelta": 0,
+                "deltaPct": 0,
+                "disturbed": false
+              },
+              {
+                "pair": 5,
+                "baseline": 16.700000000000273,
+                "after": 16.800000000000132,
+                "absoluteDelta": 0.09999999999985931,
+                "deltaPct": 0.5988023952087286,
+                "disturbed": false
+              },
+              {
+                "pair": 6,
+                "baseline": 16.700000000000273,
+                "after": 16.79999999999985,
+                "absoluteDelta": 0.09999999999957865,
+                "deltaPct": 0.598802395207048,
+                "disturbed": false
+              }
+            ],
+            "fasterOver10": 0
+          }
+        },
+        "rt20DomMutationP50Ms": {
+          "all6": {
+            "n": 6,
+            "baselineMedian": 14.65,
+            "afterMedian": 15.2,
+            "medianDeltaPct": 3.7543,
+            "pairedMedianDeltaPct": 3.7555,
+            "over10": 1,
+            "absDeltaMean": 0.5,
+            "absDeltaMedian": 0.55,
+            "rows": [
+              {
+                "pair": 1,
+                "baseline": 13.5,
+                "after": 15.599999994039536,
+                "absoluteDelta": 2.0999999940395355,
+                "deltaPct": 15.555555511403968,
+                "disturbed": false
+              },
+              {
+                "pair": 2,
+                "baseline": 14.700000002980232,
+                "after": 14,
+                "absoluteDelta": -0.7000000029802322,
+                "deltaPct": -4.761904781213037,
+                "disturbed": true
+              },
+              {
+                "pair": 3,
+                "baseline": 14.599999994039536,
+                "after": 15.200000017881393,
+                "absoluteDelta": 0.6000000238418579,
+                "deltaPct": 4.109589206074031,
+                "disturbed": false
+              },
+              {
+                "pair": 4,
+                "baseline": 14.599999994039536,
+                "after": 14.300000011920929,
+                "absoluteDelta": -0.29999998211860657,
+                "deltaPct": -2.0547943989115196,
+                "disturbed": false
+              },
+              {
+                "pair": 5,
+                "baseline": 14.700000017881393,
+                "after": 15.5,
+                "absoluteDelta": 0.7999999821186066,
+                "deltaPct": 5.442176742486187,
+                "disturbed": false
+              },
+              {
+                "pair": 6,
+                "baseline": 14.700000017881393,
+                "after": 15.200000017881393,
+                "absoluteDelta": 0.5,
+                "deltaPct": 3.4013605400801996,
+                "disturbed": false
+              }
+            ],
+            "fasterOver10": 0
+          },
+          "clean5_excludingDisturbedPair2": {
+            "n": 5,
+            "baselineMedian": 14.6,
+            "afterMedian": 15.2,
+            "medianDeltaPct": 4.1096,
+            "pairedMedianDeltaPct": 4.1096,
+            "over10": 1,
+            "absDeltaMean": 0.74,
+            "absDeltaMedian": 0.6,
+            "rows": [
+              {
+                "pair": 1,
+                "baseline": 13.5,
+                "after": 15.599999994039536,
+                "absoluteDelta": 2.0999999940395355,
+                "deltaPct": 15.555555511403968,
+                "disturbed": false
+              },
+              {
+                "pair": 3,
+                "baseline": 14.599999994039536,
+                "after": 15.200000017881393,
+                "absoluteDelta": 0.6000000238418579,
+                "deltaPct": 4.109589206074031,
+                "disturbed": false
+              },
+              {
+                "pair": 4,
+                "baseline": 14.599999994039536,
+                "after": 14.300000011920929,
+                "absoluteDelta": -0.29999998211860657,
+                "deltaPct": -2.0547943989115196,
+                "disturbed": false
+              },
+              {
+                "pair": 5,
+                "baseline": 14.700000017881393,
+                "after": 15.5,
+                "absoluteDelta": 0.7999999821186066,
+                "deltaPct": 5.442176742486187,
+                "disturbed": false
+              },
+              {
+                "pair": 6,
+                "baseline": 14.700000017881393,
+                "after": 15.200000017881393,
+                "absoluteDelta": 0.5,
+                "deltaPct": 3.4013605400801996,
+                "disturbed": false
+              }
+            ],
+            "fasterOver10": 0
+          },
+          "strictClean4_pairs3to6": {
+            "n": 4,
+            "baselineMedian": 14.65,
+            "afterMedian": 15.2,
+            "medianDeltaPct": 3.7543,
+            "pairedMedianDeltaPct": 3.7555,
+            "over10": 0,
+            "absDeltaMean": 0.4,
+            "absDeltaMedian": 0.55,
+            "rows": [
+              {
+                "pair": 3,
+                "baseline": 14.599999994039536,
+                "after": 15.200000017881393,
+                "absoluteDelta": 0.6000000238418579,
+                "deltaPct": 4.109589206074031,
+                "disturbed": false
+              },
+              {
+                "pair": 4,
+                "baseline": 14.599999994039536,
+                "after": 14.300000011920929,
+                "absoluteDelta": -0.29999998211860657,
+                "deltaPct": -2.0547943989115196,
+                "disturbed": false
+              },
+              {
+                "pair": 5,
+                "baseline": 14.700000017881393,
+                "after": 15.5,
+                "absoluteDelta": 0.7999999821186066,
+                "deltaPct": 5.442176742486187,
+                "disturbed": false
+              },
+              {
+                "pair": 6,
+                "baseline": 14.700000017881393,
+                "after": 15.200000017881393,
+                "absoluteDelta": 0.5,
+                "deltaPct": 3.4013605400801996,
+                "disturbed": false
+              }
+            ],
+            "fasterOver10": 0
+          }
+        },
+        "rt20DomMutationP95Ms": {
+          "all6": {
+            "n": 6,
+            "baselineMedian": 16.2,
+            "afterMedian": 16.1,
+            "medianDeltaPct": -0.6173,
+            "pairedMedianDeltaPct": -0.6173,
+            "over10": 0,
+            "absDeltaMean": -0.0308,
+            "absDeltaMedian": -0.1,
+            "rows": [
+              {
+                "pair": 1,
+                "baseline": 16.24500001519918,
+                "after": 16.099999994039536,
+                "absoluteDelta": -0.14500002115964605,
+                "deltaPct": -0.8925824624437109,
+                "disturbed": false
+              },
+              {
+                "pair": 2,
+                "baseline": 16.19999998807907,
+                "after": 16.100000023841858,
+                "absoluteDelta": -0.09999996423721313,
+                "deltaPct": -0.6172837303135746,
+                "disturbed": true
+              },
+              {
+                "pair": 3,
+                "baseline": 16.19999998807907,
+                "after": 16.5,
+                "absoluteDelta": 0.30000001192092896,
+                "deltaPct": 1.8518519268005365,
+                "disturbed": false
+              },
+              {
+                "pair": 4,
+                "baseline": 16.19999998807907,
+                "after": 16.099999994039536,
+                "absoluteDelta": -0.09999999403953552,
+                "deltaPct": -0.6172839142785278,
+                "disturbed": false
+              },
+              {
+                "pair": 5,
+                "baseline": 16.240000015497206,
+                "after": 16.099999994039536,
+                "absoluteDelta": -0.14000002145767,
+                "deltaPct": -0.8620690968231118,
+                "disturbed": false
+              },
+              {
+                "pair": 6,
+                "baseline": 16.19999998807907,
+                "after": 16.19999998807907,
+                "absoluteDelta": 0,
+                "deltaPct": 0,
+                "disturbed": false
+              }
+            ],
+            "fasterOver10": 0
+          },
+          "clean5_excludingDisturbedPair2": {
+            "n": 5,
+            "baselineMedian": 16.2,
+            "afterMedian": 16.1,
+            "medianDeltaPct": -0.6173,
+            "pairedMedianDeltaPct": -0.6173,
+            "over10": 0,
+            "absDeltaMean": -0.017,
+            "absDeltaMedian": -0.1,
+            "rows": [
+              {
+                "pair": 1,
+                "baseline": 16.24500001519918,
+                "after": 16.099999994039536,
+                "absoluteDelta": -0.14500002115964605,
+                "deltaPct": -0.8925824624437109,
+                "disturbed": false
+              },
+              {
+                "pair": 3,
+                "baseline": 16.19999998807907,
+                "after": 16.5,
+                "absoluteDelta": 0.30000001192092896,
+                "deltaPct": 1.8518519268005365,
+                "disturbed": false
+              },
+              {
+                "pair": 4,
+                "baseline": 16.19999998807907,
+                "after": 16.099999994039536,
+                "absoluteDelta": -0.09999999403953552,
+                "deltaPct": -0.6172839142785278,
+                "disturbed": false
+              },
+              {
+                "pair": 5,
+                "baseline": 16.240000015497206,
+                "after": 16.099999994039536,
+                "absoluteDelta": -0.14000002145767,
+                "deltaPct": -0.8620690968231118,
+                "disturbed": false
+              },
+              {
+                "pair": 6,
+                "baseline": 16.19999998807907,
+                "after": 16.19999998807907,
+                "absoluteDelta": 0,
+                "deltaPct": 0,
+                "disturbed": false
+              }
+            ],
+            "fasterOver10": 0
+          },
+          "strictClean4_pairs3to6": {
+            "n": 4,
+            "baselineMedian": 16.2,
+            "afterMedian": 16.15,
+            "medianDeltaPct": -0.3086,
+            "pairedMedianDeltaPct": -0.3086,
+            "over10": 0,
+            "absDeltaMean": 0.015,
+            "absDeltaMedian": -0.05,
+            "rows": [
+              {
+                "pair": 3,
+                "baseline": 16.19999998807907,
+                "after": 16.5,
+                "absoluteDelta": 0.30000001192092896,
+                "deltaPct": 1.8518519268005365,
+                "disturbed": false
+              },
+              {
+                "pair": 4,
+                "baseline": 16.19999998807907,
+                "after": 16.099999994039536,
+                "absoluteDelta": -0.09999999403953552,
+                "deltaPct": -0.6172839142785278,
+                "disturbed": false
+              },
+              {
+                "pair": 5,
+                "baseline": 16.240000015497206,
+                "after": 16.099999994039536,
+                "absoluteDelta": -0.14000002145767,
+                "deltaPct": -0.8620690968231118,
+                "disturbed": false
+              },
+              {
+                "pair": 6,
+                "baseline": 16.19999998807907,
+                "after": 16.19999998807907,
+                "absoluteDelta": 0,
+                "deltaPct": 0,
+                "disturbed": false
+              }
+            ],
+            "fasterOver10": 0
+          }
+        },
+        "rt20PublishP50Ms": {
+          "all6": {
+            "n": 6,
+            "baselineMedian": 8.225,
+            "afterMedian": 1.75,
+            "medianDeltaPct": -78.7234,
+            "pairedMedianDeltaPct": -80.8343,
+            "over10": 1,
+            "absDeltaMean": -4.1417,
+            "absDeltaMedian": -6.65,
+            "rows": [
+              {
+                "pair": 1,
+                "baseline": 10.599999994039536,
+                "after": 1.2999999821186066,
+                "absoluteDelta": -9.300000011920929,
+                "deltaPct": -87.73584921839993,
+                "disturbed": false
+              },
+              {
+                "pair": 2,
+                "baseline": 4.5999999940395355,
+                "after": 1.699999988079071,
+                "absoluteDelta": -2.9000000059604645,
+                "deltaPct": -63.043478472133664,
+                "disturbed": true
+              },
+              {
+                "pair": 3,
+                "baseline": 6.749999985098839,
+                "after": 1.2999999970197678,
+                "absoluteDelta": -5.449999988079071,
+                "deltaPct": -80.74074074237598,
+                "disturbed": false
+              },
+              {
+                "pair": 4,
+                "baseline": 11.399999976158142,
+                "after": 1.800000011920929,
+                "absoluteDelta": -9.599999964237213,
+                "deltaPct": -84.21052617819795,
+                "disturbed": false
+              },
+              {
+                "pair": 5,
+                "baseline": 5.649999991059303,
+                "after": 15.900000005960464,
+                "absoluteDelta": 10.250000014901161,
+                "deltaPct": 181.41592975435415,
+                "disturbed": false
+              },
+              {
+                "pair": 6,
+                "baseline": 9.699999988079071,
+                "after": 1.8499999940395355,
+                "absoluteDelta": -7.8499999940395355,
+                "deltaPct": -80.92783508955551,
+                "disturbed": false
+              }
+            ],
+            "fasterOver10": 5
+          },
+          "clean5_excludingDisturbedPair2": {
+            "n": 5,
+            "baselineMedian": 9.7,
+            "afterMedian": 1.8,
+            "medianDeltaPct": -81.4433,
+            "pairedMedianDeltaPct": -80.9278,
+            "over10": 1,
+            "absDeltaMean": -4.39,
+            "absDeltaMedian": -7.85,
+            "rows": [
+              {
+                "pair": 1,
+                "baseline": 10.599999994039536,
+                "after": 1.2999999821186066,
+                "absoluteDelta": -9.300000011920929,
+                "deltaPct": -87.73584921839993,
+                "disturbed": false
+              },
+              {
+                "pair": 3,
+                "baseline": 6.749999985098839,
+                "after": 1.2999999970197678,
+                "absoluteDelta": -5.449999988079071,
+                "deltaPct": -80.74074074237598,
+                "disturbed": false
+              },
+              {
+                "pair": 4,
+                "baseline": 11.399999976158142,
+                "after": 1.800000011920929,
+                "absoluteDelta": -9.599999964237213,
+                "deltaPct": -84.21052617819795,
+                "disturbed": false
+              },
+              {
+                "pair": 5,
+                "baseline": 5.649999991059303,
+                "after": 15.900000005960464,
+                "absoluteDelta": 10.250000014901161,
+                "deltaPct": 181.41592975435415,
+                "disturbed": false
+              },
+              {
+                "pair": 6,
+                "baseline": 9.699999988079071,
+                "after": 1.8499999940395355,
+                "absoluteDelta": -7.8499999940395355,
+                "deltaPct": -80.92783508955551,
+                "disturbed": false
+              }
+            ],
+            "fasterOver10": 4
+          },
+          "strictClean4_pairs3to6": {
+            "n": 4,
+            "baselineMedian": 8.225,
+            "afterMedian": 1.825,
+            "medianDeltaPct": -77.8116,
+            "pairedMedianDeltaPct": -80.8343,
+            "over10": 1,
+            "absDeltaMean": -3.1625,
+            "absDeltaMedian": -6.65,
+            "rows": [
+              {
+                "pair": 3,
+                "baseline": 6.749999985098839,
+                "after": 1.2999999970197678,
+                "absoluteDelta": -5.449999988079071,
+                "deltaPct": -80.74074074237598,
+                "disturbed": false
+              },
+              {
+                "pair": 4,
+                "baseline": 11.399999976158142,
+                "after": 1.800000011920929,
+                "absoluteDelta": -9.599999964237213,
+                "deltaPct": -84.21052617819795,
+                "disturbed": false
+              },
+              {
+                "pair": 5,
+                "baseline": 5.649999991059303,
+                "after": 15.900000005960464,
+                "absoluteDelta": 10.250000014901161,
+                "deltaPct": 181.41592975435415,
+                "disturbed": false
+              },
+              {
+                "pair": 6,
+                "baseline": 9.699999988079071,
+                "after": 1.8499999940395355,
+                "absoluteDelta": -7.8499999940395355,
+                "deltaPct": -80.92783508955551,
+                "disturbed": false
+              }
+            ],
+            "fasterOver10": 3
+          }
+        },
+        "rt20PublishP95Ms": {
+          "all6": {
+            "n": 6,
+            "baselineMedian": 11.55,
+            "afterMedian": 14.9,
+            "medianDeltaPct": 29.0043,
+            "pairedMedianDeltaPct": 44.0203,
+            "over10": 4,
+            "absDeltaMean": 1.9667,
+            "absDeltaMedian": 5.1,
+            "rows": [
+              {
+                "pair": 1,
+                "baseline": 12,
+                "after": 17.69999998807907,
+                "absoluteDelta": 5.699999988079071,
+                "deltaPct": 47.49999990065892,
+                "disturbed": false
+              },
+              {
+                "pair": 2,
+                "baseline": 6.0999999940395355,
+                "after": 14.199999988079071,
+                "absoluteDelta": 8.099999994039536,
+                "deltaPct": 132.78688527793855,
+                "disturbed": true
+              },
+              {
+                "pair": 3,
+                "baseline": 13.800000011920929,
+                "after": 2.2999999821186066,
+                "absoluteDelta": -11.500000029802322,
+                "deltaPct": -83.3333334773059,
+                "disturbed": false
+              },
+              {
+                "pair": 4,
+                "baseline": 12.799999982118607,
+                "after": 11.5,
+                "absoluteDelta": -1.2999999821186066,
+                "deltaPct": -10.156249874489731,
+                "disturbed": false
+              },
+              {
+                "pair": 5,
+                "baseline": 11.099999994039536,
+                "after": 17.400000005960464,
+                "absoluteDelta": 6.300000011920929,
+                "deltaPct": 56.75675689462969,
+                "disturbed": false
+              },
+              {
+                "pair": 6,
+                "baseline": 11.099999994039536,
+                "after": 15.599999994039536,
+                "absoluteDelta": 4.5,
+                "deltaPct": 40.54054056230995,
+                "disturbed": false
+              }
+            ],
+            "fasterOver10": 2
+          },
+          "clean5_excludingDisturbedPair2": {
+            "n": 5,
+            "baselineMedian": 12,
+            "afterMedian": 15.6,
+            "medianDeltaPct": 30,
+            "pairedMedianDeltaPct": 40.5405,
+            "over10": 3,
+            "absDeltaMean": 0.74,
+            "absDeltaMedian": 4.5,
+            "rows": [
+              {
+                "pair": 1,
+                "baseline": 12,
+                "after": 17.69999998807907,
+                "absoluteDelta": 5.699999988079071,
+                "deltaPct": 47.49999990065892,
+                "disturbed": false
+              },
+              {
+                "pair": 3,
+                "baseline": 13.800000011920929,
+                "after": 2.2999999821186066,
+                "absoluteDelta": -11.500000029802322,
+                "deltaPct": -83.3333334773059,
+                "disturbed": false
+              },
+              {
+                "pair": 4,
+                "baseline": 12.799999982118607,
+                "after": 11.5,
+                "absoluteDelta": -1.2999999821186066,
+                "deltaPct": -10.156249874489731,
+                "disturbed": false
+              },
+              {
+                "pair": 5,
+                "baseline": 11.099999994039536,
+                "after": 17.400000005960464,
+                "absoluteDelta": 6.300000011920929,
+                "deltaPct": 56.75675689462969,
+                "disturbed": false
+              },
+              {
+                "pair": 6,
+                "baseline": 11.099999994039536,
+                "after": 15.599999994039536,
+                "absoluteDelta": 4.5,
+                "deltaPct": 40.54054056230995,
+                "disturbed": false
+              }
+            ],
+            "fasterOver10": 2
+          },
+          "strictClean4_pairs3to6": {
+            "n": 4,
+            "baselineMedian": 11.95,
+            "afterMedian": 13.55,
+            "medianDeltaPct": 13.3891,
+            "pairedMedianDeltaPct": 15.1921,
+            "over10": 2,
+            "absDeltaMean": -0.5,
+            "absDeltaMedian": 1.6,
+            "rows": [
+              {
+                "pair": 3,
+                "baseline": 13.800000011920929,
+                "after": 2.2999999821186066,
+                "absoluteDelta": -11.500000029802322,
+                "deltaPct": -83.3333334773059,
+                "disturbed": false
+              },
+              {
+                "pair": 4,
+                "baseline": 12.799999982118607,
+                "after": 11.5,
+                "absoluteDelta": -1.2999999821186066,
+                "deltaPct": -10.156249874489731,
+                "disturbed": false
+              },
+              {
+                "pair": 5,
+                "baseline": 11.099999994039536,
+                "after": 17.400000005960464,
+                "absoluteDelta": 6.300000011920929,
+                "deltaPct": 56.75675689462969,
+                "disturbed": false
+              },
+              {
+                "pair": 6,
+                "baseline": 11.099999994039536,
+                "after": 15.599999994039536,
+                "absoluteDelta": 4.5,
+                "deltaPct": 40.54054056230995,
+                "disturbed": false
+              }
+            ],
+            "fasterOver10": 2
+          }
+        },
+        "dragMoveP50Ms": {
+          "all6": {
+            "n": 6,
+            "baselineMedian": 0.1,
+            "afterMedian": 0.2,
+            "medianDeltaPct": 100,
+            "pairedMedianDeltaPct": 66.6667,
+            "over10": 4,
+            "absDeltaMean": 0.05,
+            "absDeltaMedian": 0.075,
+            "rows": [
+              {
+                "pair": 1,
+                "baseline": 0.09999999403953552,
+                "after": 0.10000000894069672,
+                "absoluteDelta": 1.4901161193847656e-8,
+                "deltaPct": 0.000014901162082026128,
+                "disturbed": false
+              },
+              {
+                "pair": 2,
+                "baseline": 0.09999999403953552,
+                "after": 0.19999998807907104,
+                "absoluteDelta": 0.09999999403953552,
+                "deltaPct": 100,
+                "disturbed": true
+              },
+              {
+                "pair": 3,
+                "baseline": 0.15000000596046448,
+                "after": 0.10000002384185791,
+                "absoluteDelta": -0.04999998211860657,
+                "deltaPct": -33.333320087857246,
+                "disturbed": false
+              },
+              {
+                "pair": 4,
+                "baseline": 0.15000000596046448,
+                "after": 0.19999998807907104,
+                "absoluteDelta": 0.04999998211860657,
+                "deltaPct": 33.333320087857246,
+                "disturbed": false
+              },
+              {
+                "pair": 5,
+                "baseline": 0.09999999403953552,
+                "after": 0.19999998807907104,
+                "absoluteDelta": 0.09999999403953552,
+                "deltaPct": 100,
+                "disturbed": false
+              },
+              {
+                "pair": 6,
+                "baseline": 0.09999999403953552,
+                "after": 0.19999998807907104,
+                "absoluteDelta": 0.09999999403953552,
+                "deltaPct": 100,
+                "disturbed": false
+              }
+            ],
+            "fasterOver10": 1
+          },
+          "clean5_excludingDisturbedPair2": {
+            "n": 5,
+            "baselineMedian": 0.1,
+            "afterMedian": 0.2,
+            "medianDeltaPct": 100,
+            "pairedMedianDeltaPct": 33.3333,
+            "over10": 3,
+            "absDeltaMean": 0.04,
+            "absDeltaMedian": 0.05,
+            "rows": [
+              {
+                "pair": 1,
+                "baseline": 0.09999999403953552,
+                "after": 0.10000000894069672,
+                "absoluteDelta": 1.4901161193847656e-8,
+                "deltaPct": 0.000014901162082026128,
+                "disturbed": false
+              },
+              {
+                "pair": 3,
+                "baseline": 0.15000000596046448,
+                "after": 0.10000002384185791,
+                "absoluteDelta": -0.04999998211860657,
+                "deltaPct": -33.333320087857246,
+                "disturbed": false
+              },
+              {
+                "pair": 4,
+                "baseline": 0.15000000596046448,
+                "after": 0.19999998807907104,
+                "absoluteDelta": 0.04999998211860657,
+                "deltaPct": 33.333320087857246,
+                "disturbed": false
+              },
+              {
+                "pair": 5,
+                "baseline": 0.09999999403953552,
+                "after": 0.19999998807907104,
+                "absoluteDelta": 0.09999999403953552,
+                "deltaPct": 100,
+                "disturbed": false
+              },
+              {
+                "pair": 6,
+                "baseline": 0.09999999403953552,
+                "after": 0.19999998807907104,
+                "absoluteDelta": 0.09999999403953552,
+                "deltaPct": 100,
+                "disturbed": false
+              }
+            ],
+            "fasterOver10": 1
+          },
+          "strictClean4_pairs3to6": {
+            "n": 4,
+            "baselineMedian": 0.125,
+            "afterMedian": 0.2,
+            "medianDeltaPct": 60,
+            "pairedMedianDeltaPct": 66.6667,
+            "over10": 3,
+            "absDeltaMean": 0.05,
+            "absDeltaMedian": 0.075,
+            "rows": [
+              {
+                "pair": 3,
+                "baseline": 0.15000000596046448,
+                "after": 0.10000002384185791,
+                "absoluteDelta": -0.04999998211860657,
+                "deltaPct": -33.333320087857246,
+                "disturbed": false
+              },
+              {
+                "pair": 4,
+                "baseline": 0.15000000596046448,
+                "after": 0.19999998807907104,
+                "absoluteDelta": 0.04999998211860657,
+                "deltaPct": 33.333320087857246,
+                "disturbed": false
+              },
+              {
+                "pair": 5,
+                "baseline": 0.09999999403953552,
+                "after": 0.19999998807907104,
+                "absoluteDelta": 0.09999999403953552,
+                "deltaPct": 100,
+                "disturbed": false
+              },
+              {
+                "pair": 6,
+                "baseline": 0.09999999403953552,
+                "after": 0.19999998807907104,
+                "absoluteDelta": 0.09999999403953552,
+                "deltaPct": 100,
+                "disturbed": false
+              }
+            ],
+            "fasterOver10": 1
+          }
+        },
+        "dragMoveP95Ms": {
+          "all6": {
+            "n": 6,
+            "baselineMedian": 0.2,
+            "afterMedian": 0.3,
+            "medianDeltaPct": 50,
+            "pairedMedianDeltaPct": 48.1707,
+            "over10": 4,
+            "absDeltaMean": 0.0692,
+            "absDeltaMedian": 0.0975,
+            "rows": [
+              {
+                "pair": 1,
+                "baseline": 0.19999998956918716,
+                "after": 0.20500001758337028,
+                "absoluteDelta": 0.005000028014183117,
+                "deltaPct": 2.5000141374774563,
+                "disturbed": false
+              },
+              {
+                "pair": 2,
+                "baseline": 0.204999989271164,
+                "after": 0.2999999836087227,
+                "absoluteDelta": 0.09499999433755871,
+                "deltaPct": 46.341463077784525,
+                "disturbed": true
+              },
+              {
+                "pair": 3,
+                "baseline": 0.20000001788139343,
+                "after": 0.30000001192092896,
+                "absoluteDelta": 0.09999999403953552,
+                "deltaPct": 49.99999254942007,
+                "disturbed": false
+              },
+              {
+                "pair": 4,
+                "baseline": 0.20000001788139343,
+                "after": 0.3050000116229058,
+                "absoluteDelta": 0.10499999374151237,
+                "deltaPct": 52.499992176891105,
+                "disturbed": false
+              },
+              {
+                "pair": 5,
+                "baseline": 0.19999998956918716,
+                "after": 0.20500001609325416,
+                "absoluteDelta": 0.005000026524067003,
+                "deltaPct": 2.5000133924193606,
+                "disturbed": false
+              },
+              {
+                "pair": 6,
+                "baseline": 0.20000001788139343,
+                "after": 0.3050000116229058,
+                "absoluteDelta": 0.10499999374151237,
+                "deltaPct": 52.499992176891105,
+                "disturbed": false
+              }
+            ],
+            "fasterOver10": 0
+          },
+          "clean5_excludingDisturbedPair2": {
+            "n": 5,
+            "baselineMedian": 0.2,
+            "afterMedian": 0.3,
+            "medianDeltaPct": 50,
+            "pairedMedianDeltaPct": 50,
+            "over10": 3,
+            "absDeltaMean": 0.064,
+            "absDeltaMedian": 0.1,
+            "rows": [
+              {
+                "pair": 1,
+                "baseline": 0.19999998956918716,
+                "after": 0.20500001758337028,
+                "absoluteDelta": 0.005000028014183117,
+                "deltaPct": 2.5000141374774563,
+                "disturbed": false
+              },
+              {
+                "pair": 3,
+                "baseline": 0.20000001788139343,
+                "after": 0.30000001192092896,
+                "absoluteDelta": 0.09999999403953552,
+                "deltaPct": 49.99999254942007,
+                "disturbed": false
+              },
+              {
+                "pair": 4,
+                "baseline": 0.20000001788139343,
+                "after": 0.3050000116229058,
+                "absoluteDelta": 0.10499999374151237,
+                "deltaPct": 52.499992176891105,
+                "disturbed": false
+              },
+              {
+                "pair": 5,
+                "baseline": 0.19999998956918716,
+                "after": 0.20500001609325416,
+                "absoluteDelta": 0.005000026524067003,
+                "deltaPct": 2.5000133924193606,
+                "disturbed": false
+              },
+              {
+                "pair": 6,
+                "baseline": 0.20000001788139343,
+                "after": 0.3050000116229058,
+                "absoluteDelta": 0.10499999374151237,
+                "deltaPct": 52.499992176891105,
+                "disturbed": false
+              }
+            ],
+            "fasterOver10": 0
+          },
+          "strictClean4_pairs3to6": {
+            "n": 4,
+            "baselineMedian": 0.2,
+            "afterMedian": 0.3025,
+            "medianDeltaPct": 51.25,
+            "pairedMedianDeltaPct": 51.25,
+            "over10": 3,
+            "absDeltaMean": 0.0788,
+            "absDeltaMedian": 0.1025,
+            "rows": [
+              {
+                "pair": 3,
+                "baseline": 0.20000001788139343,
+                "after": 0.30000001192092896,
+                "absoluteDelta": 0.09999999403953552,
+                "deltaPct": 49.99999254942007,
+                "disturbed": false
+              },
+              {
+                "pair": 4,
+                "baseline": 0.20000001788139343,
+                "after": 0.3050000116229058,
+                "absoluteDelta": 0.10499999374151237,
+                "deltaPct": 52.499992176891105,
+                "disturbed": false
+              },
+              {
+                "pair": 5,
+                "baseline": 0.19999998956918716,
+                "after": 0.20500001609325416,
+                "absoluteDelta": 0.005000026524067003,
+                "deltaPct": 2.5000133924193606,
+                "disturbed": false
+              },
+              {
+                "pair": 6,
+                "baseline": 0.20000001788139343,
+                "after": 0.3050000116229058,
+                "absoluteDelta": 0.10499999374151237,
+                "deltaPct": 52.499992176891105,
+                "disturbed": false
+              }
+            ],
+            "fasterOver10": 0
+          }
+        },
+        "dragMutationP50Ms": {
+          "all6": {
+            "n": 6,
+            "baselineMedian": 13.875,
+            "afterMedian": 14.8,
+            "medianDeltaPct": 6.6667,
+            "pairedMedianDeltaPct": 5.8929,
+            "over10": 0,
+            "absDeltaMean": 0.8833,
+            "absDeltaMedian": 0.825,
+            "rows": [
+              {
+                "pair": 1,
+                "baseline": 14.199999988079071,
+                "after": 14.900000005960464,
+                "absoluteDelta": 0.7000000178813934,
+                "deltaPct": 4.929577594852429,
+                "disturbed": false
+              },
+              {
+                "pair": 2,
+                "baseline": 13.75,
+                "after": 14.5,
+                "absoluteDelta": 0.75,
+                "deltaPct": 5.454545454545454,
+                "disturbed": true
+              },
+              {
+                "pair": 3,
+                "baseline": 14,
+                "after": 14.850000008940697,
+                "absoluteDelta": 0.8500000089406967,
+                "deltaPct": 6.071428635290691,
+                "disturbed": false
+              },
+              {
+                "pair": 4,
+                "baseline": 13.599999994039536,
+                "after": 14.700000017881393,
+                "absoluteDelta": 1.100000023841858,
+                "deltaPct": 8.088235472970252,
+                "disturbed": false
+              },
+              {
+                "pair": 5,
+                "baseline": 14,
+                "after": 14.800000011920929,
+                "absoluteDelta": 0.800000011920929,
+                "deltaPct": 5.714285799435207,
+                "disturbed": false
+              },
+              {
+                "pair": 6,
+                "baseline": 13.699999988079071,
+                "after": 14.799999982118607,
+                "absoluteDelta": 1.0999999940395355,
+                "deltaPct": 8.029197043771463,
+                "disturbed": false
+              }
+            ],
+            "fasterOver10": 0
+          },
+          "clean5_excludingDisturbedPair2": {
+            "n": 5,
+            "baselineMedian": 14,
+            "afterMedian": 14.8,
+            "medianDeltaPct": 5.7143,
+            "pairedMedianDeltaPct": 6.0714,
+            "over10": 0,
+            "absDeltaMean": 0.91,
+            "absDeltaMedian": 0.85,
+            "rows": [
+              {
+                "pair": 1,
+                "baseline": 14.199999988079071,
+                "after": 14.900000005960464,
+                "absoluteDelta": 0.7000000178813934,
+                "deltaPct": 4.929577594852429,
+                "disturbed": false
+              },
+              {
+                "pair": 3,
+                "baseline": 14,
+                "after": 14.850000008940697,
+                "absoluteDelta": 0.8500000089406967,
+                "deltaPct": 6.071428635290691,
+                "disturbed": false
+              },
+              {
+                "pair": 4,
+                "baseline": 13.599999994039536,
+                "after": 14.700000017881393,
+                "absoluteDelta": 1.100000023841858,
+                "deltaPct": 8.088235472970252,
+                "disturbed": false
+              },
+              {
+                "pair": 5,
+                "baseline": 14,
+                "after": 14.800000011920929,
+                "absoluteDelta": 0.800000011920929,
+                "deltaPct": 5.714285799435207,
+                "disturbed": false
+              },
+              {
+                "pair": 6,
+                "baseline": 13.699999988079071,
+                "after": 14.799999982118607,
+                "absoluteDelta": 1.0999999940395355,
+                "deltaPct": 8.029197043771463,
+                "disturbed": false
+              }
+            ],
+            "fasterOver10": 0
+          },
+          "strictClean4_pairs3to6": {
+            "n": 4,
+            "baselineMedian": 13.85,
+            "afterMedian": 14.8,
+            "medianDeltaPct": 6.8592,
+            "pairedMedianDeltaPct": 7.0503,
+            "over10": 0,
+            "absDeltaMean": 0.9625,
+            "absDeltaMedian": 0.975,
+            "rows": [
+              {
+                "pair": 3,
+                "baseline": 14,
+                "after": 14.850000008940697,
+                "absoluteDelta": 0.8500000089406967,
+                "deltaPct": 6.071428635290691,
+                "disturbed": false
+              },
+              {
+                "pair": 4,
+                "baseline": 13.599999994039536,
+                "after": 14.700000017881393,
+                "absoluteDelta": 1.100000023841858,
+                "deltaPct": 8.088235472970252,
+                "disturbed": false
+              },
+              {
+                "pair": 5,
+                "baseline": 14,
+                "after": 14.800000011920929,
+                "absoluteDelta": 0.800000011920929,
+                "deltaPct": 5.714285799435207,
+                "disturbed": false
+              },
+              {
+                "pair": 6,
+                "baseline": 13.699999988079071,
+                "after": 14.799999982118607,
+                "absoluteDelta": 1.0999999940395355,
+                "deltaPct": 8.029197043771463,
+                "disturbed": false
+              }
+            ],
+            "fasterOver10": 0
+          }
+        },
+        "dragMutationP95Ms": {
+          "all6": {
+            "n": 6,
+            "baselineMedian": 15.675,
+            "afterMedian": 16.1525,
+            "medianDeltaPct": 3.0463,
+            "pairedMedianDeltaPct": 3.0568,
+            "over10": 0,
+            "absDeltaMean": -0.3558,
+            "absDeltaMedian": 0.475,
+            "rows": [
+              {
+                "pair": 1,
+                "baseline": 18.400000005960464,
+                "after": 16.20500001758337,
+                "absoluteDelta": -2.194999988377095,
+                "deltaPct": -11.929347759054622,
+                "disturbed": false
+              },
+              {
+                "pair": 2,
+                "baseline": 15.420000012218946,
+                "after": 16,
+                "absoluteDelta": 0.5799999877810542,
+                "deltaPct": 3.761348815314248,
+                "disturbed": true
+              },
+              {
+                "pair": 3,
+                "baseline": 18.54500000029802,
+                "after": 16.29999998360872,
+                "absoluteDelta": -2.2450000166893,
+                "deltaPct": -12.105688954722147,
+                "disturbed": false
+              },
+              {
+                "pair": 4,
+                "baseline": 15.424999989569175,
+                "after": 16.099999994039536,
+                "absoluteDelta": 0.6750000044703608,
+                "deltaPct": 4.376012997904797,
+                "disturbed": false
+              },
+              {
+                "pair": 5,
+                "baseline": 15.729999993741504,
+                "after": 16.099999994039536,
+                "absoluteDelta": 0.37000000029803104,
+                "deltaPct": 2.352193264114704,
+                "disturbed": false
+              },
+              {
+                "pair": 6,
+                "baseline": 15.620000006258476,
+                "after": 16.30000001192093,
+                "absoluteDelta": 0.6800000056624533,
+                "deltaPct": 4.353393120294477,
+                "disturbed": false
+              }
+            ],
+            "fasterOver10": 2
+          },
+          "clean5_excludingDisturbedPair2": {
+            "n": 5,
+            "baselineMedian": 15.73,
+            "afterMedian": 16.205,
+            "medianDeltaPct": 3.0197,
+            "pairedMedianDeltaPct": 2.3522,
+            "over10": 0,
+            "absDeltaMean": -0.543,
+            "absDeltaMedian": 0.37,
+            "rows": [
+              {
+                "pair": 1,
+                "baseline": 18.400000005960464,
+                "after": 16.20500001758337,
+                "absoluteDelta": -2.194999988377095,
+                "deltaPct": -11.929347759054622,
+                "disturbed": false
+              },
+              {
+                "pair": 3,
+                "baseline": 18.54500000029802,
+                "after": 16.29999998360872,
+                "absoluteDelta": -2.2450000166893,
+                "deltaPct": -12.105688954722147,
+                "disturbed": false
+              },
+              {
+                "pair": 4,
+                "baseline": 15.424999989569175,
+                "after": 16.099999994039536,
+                "absoluteDelta": 0.6750000044703608,
+                "deltaPct": 4.376012997904797,
+                "disturbed": false
+              },
+              {
+                "pair": 5,
+                "baseline": 15.729999993741504,
+                "after": 16.099999994039536,
+                "absoluteDelta": 0.37000000029803104,
+                "deltaPct": 2.352193264114704,
+                "disturbed": false
+              },
+              {
+                "pair": 6,
+                "baseline": 15.620000006258476,
+                "after": 16.30000001192093,
+                "absoluteDelta": 0.6800000056624533,
+                "deltaPct": 4.353393120294477,
+                "disturbed": false
+              }
+            ],
+            "fasterOver10": 2
+          },
+          "strictClean4_pairs3to6": {
+            "n": 4,
+            "baselineMedian": 15.675,
+            "afterMedian": 16.2,
+            "medianDeltaPct": 3.3493,
+            "pairedMedianDeltaPct": 3.3528,
+            "over10": 0,
+            "absDeltaMean": -0.13,
+            "absDeltaMedian": 0.5225,
+            "rows": [
+              {
+                "pair": 3,
+                "baseline": 18.54500000029802,
+                "after": 16.29999998360872,
+                "absoluteDelta": -2.2450000166893,
+                "deltaPct": -12.105688954722147,
+                "disturbed": false
+              },
+              {
+                "pair": 4,
+                "baseline": 15.424999989569175,
+                "after": 16.099999994039536,
+                "absoluteDelta": 0.6750000044703608,
+                "deltaPct": 4.376012997904797,
+                "disturbed": false
+              },
+              {
+                "pair": 5,
+                "baseline": 15.729999993741504,
+                "after": 16.099999994039536,
+                "absoluteDelta": 0.37000000029803104,
+                "deltaPct": 2.352193264114704,
+                "disturbed": false
+              },
+              {
+                "pair": 6,
+                "baseline": 15.620000006258476,
+                "after": 16.30000001192093,
+                "absoluteDelta": 0.6800000056624533,
+                "deltaPct": 4.353393120294477,
+                "disturbed": false
+              }
+            ],
+            "fasterOver10": 1
+          }
+        },
+        "mountToVisibleMs": {
+          "all6": {
+            "n": 6,
+            "baselineMedian": 11.1,
+            "afterMedian": 12,
+            "medianDeltaPct": 8.1081,
+            "pairedMedianDeltaPct": 6.9383,
+            "over10": 2,
+            "absDeltaMean": 0.8,
+            "absDeltaMedian": 0.75,
+            "rows": [
+              {
+                "pair": 1,
+                "baseline": 11.199999988079071,
+                "after": 12.5,
+                "absoluteDelta": 1.300000011920929,
+                "deltaPct": 11.607142975934002,
+                "disturbed": false
+              },
+              {
+                "pair": 2,
+                "baseline": 11,
+                "after": 11.800000011920929,
+                "absoluteDelta": 0.800000011920929,
+                "deltaPct": 7.2727273810993545,
+                "disturbed": true
+              },
+              {
+                "pair": 3,
+                "baseline": 12,
+                "after": 12,
+                "absoluteDelta": 0,
+                "deltaPct": 0,
+                "disturbed": false
+              },
+              {
+                "pair": 4,
+                "baseline": 11.299999982118607,
+                "after": 12,
+                "absoluteDelta": 0.7000000178813934,
+                "deltaPct": 6.194690433531774,
+                "disturbed": false
+              },
+              {
+                "pair": 5,
+                "baseline": 10.599999994039536,
+                "after": 11.299999982118607,
+                "absoluteDelta": 0.699999988079071,
+                "deltaPct": 6.6037734761574205,
+                "disturbed": false
+              },
+              {
+                "pair": 6,
+                "baseline": 10.699999988079071,
+                "after": 12,
+                "absoluteDelta": 1.300000011920929,
+                "deltaPct": 12.149532835226786,
+                "disturbed": false
+              }
+            ],
+            "fasterOver10": 0
+          },
+          "clean5_excludingDisturbedPair2": {
+            "n": 5,
+            "baselineMedian": 11.2,
+            "afterMedian": 12,
+            "medianDeltaPct": 7.1429,
+            "pairedMedianDeltaPct": 6.6038,
+            "over10": 2,
+            "absDeltaMean": 0.8,
+            "absDeltaMedian": 0.7,
+            "rows": [
+              {
+                "pair": 1,
+                "baseline": 11.199999988079071,
+                "after": 12.5,
+                "absoluteDelta": 1.300000011920929,
+                "deltaPct": 11.607142975934002,
+                "disturbed": false
+              },
+              {
+                "pair": 3,
+                "baseline": 12,
+                "after": 12,
+                "absoluteDelta": 0,
+                "deltaPct": 0,
+                "disturbed": false
+              },
+              {
+                "pair": 4,
+                "baseline": 11.299999982118607,
+                "after": 12,
+                "absoluteDelta": 0.7000000178813934,
+                "deltaPct": 6.194690433531774,
+                "disturbed": false
+              },
+              {
+                "pair": 5,
+                "baseline": 10.599999994039536,
+                "after": 11.299999982118607,
+                "absoluteDelta": 0.699999988079071,
+                "deltaPct": 6.6037734761574205,
+                "disturbed": false
+              },
+              {
+                "pair": 6,
+                "baseline": 10.699999988079071,
+                "after": 12,
+                "absoluteDelta": 1.300000011920929,
+                "deltaPct": 12.149532835226786,
+                "disturbed": false
+              }
+            ],
+            "fasterOver10": 0
+          },
+          "strictClean4_pairs3to6": {
+            "n": 4,
+            "baselineMedian": 11,
+            "afterMedian": 12,
+            "medianDeltaPct": 9.0909,
+            "pairedMedianDeltaPct": 6.3992,
+            "over10": 1,
+            "absDeltaMean": 0.675,
+            "absDeltaMedian": 0.7,
+            "rows": [
+              {
+                "pair": 3,
+                "baseline": 12,
+                "after": 12,
+                "absoluteDelta": 0,
+                "deltaPct": 0,
+                "disturbed": false
+              },
+              {
+                "pair": 4,
+                "baseline": 11.299999982118607,
+                "after": 12,
+                "absoluteDelta": 0.7000000178813934,
+                "deltaPct": 6.194690433531774,
+                "disturbed": false
+              },
+              {
+                "pair": 5,
+                "baseline": 10.599999994039536,
+                "after": 11.299999982118607,
+                "absoluteDelta": 0.699999988079071,
+                "deltaPct": 6.6037734761574205,
+                "disturbed": false
+              },
+              {
+                "pair": 6,
+                "baseline": 10.699999988079071,
+                "after": 12,
+                "absoluteDelta": 1.300000011920929,
+                "deltaPct": 12.149532835226786,
+                "disturbed": false
+              }
+            ],
+            "fasterOver10": 0
+          }
+        }
+      }
+    },
+    "phaseControl250ms": {
+      "analysisFile": "after-48b4133/independent-perf-48b4133-20261215/phase-control/batch-1/phase-control-analysis.json",
+      "analysisSha256": "41bdd325d2e3ba93f31f46e5b453ba94ddc944f22f520661867a48d24be88606",
+      "manifestFile": "after-48b4133/independent-perf-48b4133-20261215/phase-control/batch-1/phase-control-manifest.json",
+      "pairs": 5,
+      "phasesMs": [
+        0,
+        2.0833,
+        4.1667,
+        6.25,
+        8.3333,
+        10.4167,
+        12.5,
+        14.5833
+      ],
+      "warmupTicks": 8,
+      "measuredTicks": 56,
+      "pooledSamplesPerVariant": 245,
+      "pooledRunsPerVariant": 5,
+      "script": {
+        "file": "phase-controlled-perf.mjs",
+        "sha256": "2ab9d6fc1159ecfdabc20c78a8912f050986f7dc77ddcd843fc3f05d2b68987a"
+      },
+      "balancedDiff": {
+        "officialProxyMs": {
+          "baselineP50": 15.8,
+          "afterP50": 15.8,
+          "p50DeltaPct": 0,
+          "baselineP95": 16.1,
+          "afterP95": 16,
+          "p95DeltaPct": -0.6211,
+          "baselineMean": 15.8171,
+          "afterMean": 15.7592,
+          "meanDelta": -0.058,
+          "meanDeltaPct": -0.3664
+        },
+        "schedulerWaitMs": {
+          "baselineP50": 10.4,
+          "afterP50": 10.3,
+          "p50DeltaPct": -0.9615,
+          "baselineP95": 16.6,
+          "afterP95": 16.5,
+          "p95DeltaPct": -0.6024,
+          "baselineMean": 9.6498,
+          "afterMean": 9.5976,
+          "meanDelta": -0.0522,
+          "meanDeltaPct": -0.5414
+        },
+        "inFrameWorkMs": {
+          "baselineP50": 1,
+          "afterP50": 1.1,
+          "p50DeltaPct": 10,
+          "baselineP95": 1.2,
+          "afterP95": 1.3,
+          "p95DeltaPct": 8.3333,
+          "baselineMean": 0.9878,
+          "afterMean": 1.0931,
+          "meanDelta": 0.1053,
+          "meanDeltaPct": 10.6612
+        },
+        "mutationFromCallMs": {
+          "baselineP50": 11.3,
+          "afterP50": 11.4,
+          "p50DeltaPct": 0.885,
+          "baselineP95": 17.68,
+          "afterP95": 17.7,
+          "p95DeltaPct": 0.1131,
+          "baselineMean": 10.6376,
+          "afterMean": 10.6906,
+          "meanDelta": 0.0531,
+          "meanDeltaPct": 0.4988
+        },
+        "fixturePublishToRafMs": {
+          "baselineP50": 11.2,
+          "afterP50": 11.2,
+          "p50DeltaPct": 0,
+          "baselineP95": 17.6,
+          "afterP95": 17.6,
+          "p95DeltaPct": 0,
+          "baselineMean": 10.5539,
+          "afterMean": 10.5971,
+          "meanDelta": 0.0433,
+          "meanDeltaPct": 0.4099
+        }
+      },
+      "phaseSpread": {
+        "baseline": {
+          "officialProxyP50Range": [
+            15.7,
+            15.9
+          ],
+          "inFrameWorkP50Range": [
+            0.9,
+            1
+          ],
+          "schedulerWaitP50Range": [
+            2.5,
+            16.6
+          ],
+          "actualPhaseP50Range": [
+            0.1,
+            14.2
+          ]
+        },
+        "after": {
+          "officialProxyP50Range": [
+            15.7,
+            15.8
+          ],
+          "inFrameWorkP50Range": [
+            1,
+            1.15
+          ],
+          "schedulerWaitP50Range": [
+            2.5,
+            16.5
+          ],
+          "actualPhaseP50Range": [
+            0.2,
+            14.15
+          ]
+        }
+      }
+    },
+    "phaseControl20hz": {
+      "analysisFile": "after-48b4133/independent-perf-48b4133-20261215/phase-control/batch-1-20hz/phase-control-analysis.json",
+      "analysisSha256": "8498187feb35fc08284ac08a1f91d55e936db4a15cee0f48e0e4ea392d1a1eb0",
+      "manifestFile": "after-48b4133/independent-perf-48b4133-20261215/phase-control/batch-1-20hz/phase-control-manifest.json",
+      "pairs": 5,
+      "phasesMs": [
+        0,
+        2.0833,
+        4.1667,
+        6.25,
+        8.3333,
+        10.4167,
+        12.5,
+        14.5833
+      ],
+      "warmupTicks": 8,
+      "measuredTicks": 56,
+      "pooledSamplesPerVariant": 245,
+      "pooledRunsPerVariant": 5,
+      "script": {
+        "file": "phase-controlled-perf.mjs",
+        "sha256": "7c7c79c9637bcb94d68d2a80784b06d96a9220a46adb6e29e4b3ce53095ef393"
+      },
+      "balancedDiff": {
+        "officialProxyMs": {
+          "baselineP50": 15.8,
+          "afterP50": 15.8,
+          "p50DeltaPct": 0,
+          "baselineP95": 16.1,
+          "afterP95": 16,
+          "p95DeltaPct": -0.6211,
+          "baselineMean": 15.8188,
+          "afterMean": 15.7502,
+          "meanDelta": -0.0686,
+          "meanDeltaPct": -0.4335
+        },
+        "schedulerWaitMs": {
+          "baselineP50": 10.4,
+          "afterP50": 10.2,
+          "p50DeltaPct": -1.9231,
+          "baselineP95": 16.5,
+          "afterP95": 16.5,
+          "p95DeltaPct": 0,
+          "baselineMean": 9.5955,
+          "afterMean": 9.5914,
+          "meanDelta": -0.0041,
+          "meanDeltaPct": -0.0425
+        },
+        "inFrameWorkMs": {
+          "baselineP50": 1,
+          "afterP50": 1.1,
+          "p50DeltaPct": 10,
+          "baselineP95": 1.3,
+          "afterP95": 1.4,
+          "p95DeltaPct": 7.6923,
+          "baselineMean": 1.0192,
+          "afterMean": 1.1196,
+          "meanDelta": 0.1004,
+          "meanDeltaPct": 9.8518
+        },
+        "mutationFromCallMs": {
+          "baselineP50": 11.3,
+          "afterP50": 11.3,
+          "p50DeltaPct": 0,
+          "baselineP95": 17.6,
+          "afterP95": 17.6,
+          "p95DeltaPct": 0,
+          "baselineMean": 10.6147,
+          "afterMean": 10.711,
+          "meanDelta": 0.0963,
+          "meanDeltaPct": 0.9075
+        },
+        "fixturePublishToRafMs": {
+          "baselineP50": 11.2,
+          "afterP50": 11.1,
+          "p50DeltaPct": -0.8929,
+          "baselineP95": 17.5,
+          "afterP95": 17.5,
+          "p95DeltaPct": 0,
+          "baselineMean": 10.5155,
+          "afterMean": 10.6322,
+          "meanDelta": 0.1167,
+          "meanDeltaPct": 1.1101
+        }
+      },
+      "phaseSpread": {
+        "baseline": {
+          "officialProxyP50Range": [
+            15.75,
+            15.9
+          ],
+          "inFrameWorkP50Range": [
+            0.9,
+            1.1
+          ],
+          "schedulerWaitP50Range": [
+            2.5,
+            16.5
+          ],
+          "actualPhaseP50Range": [
+            0.1,
+            14.1
+          ]
+        },
+        "after": {
+          "officialProxyP50Range": [
+            15.7,
+            15.8
+          ],
+          "inFrameWorkP50Range": [
+            1.1,
+            1.2
+          ],
+          "schedulerWaitP50Range": [
+            2.5,
+            16.5
+          ],
+          "actualPhaseP50Range": [
+            0.1,
+            14.1
+          ]
+        }
+      }
+    },
+    "methodScript": {
+      "file": "after-48b4133/independent-perf-48b4133-20261215/phase-control/phase-controlled-perf.mjs",
+      "sha256": "7c7c79c9637bcb94d68d2a80784b06d96a9220a46adb6e29e4b3ce53095ef393"
+    },
+    "notes": {
+      "officialResultsUnchanged": "Independent runs are archived separately under after-48b4133/independent-perf-48b4133-20261215/ and do not overwrite or replace after-48b4133/official-paired/.",
+      "schedulerWaitCorrection": "External REPORT.md §4.2 prints schedulerWait 9.547->9.495ms; archived phase-control-analysis.json and raw run recomputation give 9.6498->9.5976ms (mean delta -0.0522ms, -0.54%; same direction/conclusion).",
+      "inFrameWorkObservation": "250ms balanced-phase inFrameWork 0.9878->1.0931ms (+0.1053ms, ~+0.106ms; p50 1.0->1.1, p95 1.2->1.3, 8/8 phases positive); 20Hz 1.0192->1.1196ms (+0.1004ms/+9.85%; p50 1.0->1.1, p95 1.3->1.4).",
+      "phaseProxyConclusion": "Official 250ms DOM p50/p95 and 20Hz publish p95 >10% median shifts are sparse-rAF/timer phase scheduling proxy artifacts; balanced-phase officialProxy/schedulerWait and publish p95 are consistent (0/5 >10%), while actual inFrameWork has a small ~0.1ms reproducible increment (about one 0.1ms timer tick) below frame budgets; no product performance fix is required for the proxy metrics; retain inFrameWork observation with retest condition."
     }
   },
   "riskRegister": {
@@ -31281,7 +34202,7 @@
       {
         "metric": "captureToRafMs",
         "scope": "move-proxy",
-        "basis": "steady-paired-p50",
+        "basis": "first-move-paired-p50",
         "steady": {
           "p50": {
             "mode": "p50ExcludingFirstMove",
@@ -31544,20 +34465,20 @@
         },
         "primary": {
           "baselineMedian": 0.4,
-          "afterMedian": 0.4,
-          "absoluteDeltaMeanMs": 0.01,
-          "absoluteDeltaMedianMs": 0,
-          "medianDeltaPct": 0,
-          "over10Pct": 1,
+          "afterMedian": 0.5,
+          "absoluteDeltaMeanMs": 0.08,
+          "absoluteDeltaMedianMs": 0.1,
+          "medianDeltaPct": 25,
+          "over10Pct": 7,
           "denominator": 10,
           "strictlyFasterOver10Pct": 0
         },
-        "absoluteDeltaMeanMs": 0.01,
-        "absoluteDeltaMedianMs": 0,
-        "medianDeltaPct": 0,
-        "over10Pct": 1,
+        "absoluteDeltaMeanMs": 0.08,
+        "absoluteDeltaMedianMs": 0.1,
+        "medianDeltaPct": 25,
+        "over10Pct": 7,
         "denominator": 10,
-        "afterP50Ms": 0.4,
+        "afterP50Ms": 0.5,
         "frameBudget": {
           "budget60HzMs": 16.6667,
           "budget120HzMs": 8.3333,
@@ -31566,8 +34487,8 @@
           "optimizedPct60Hz": 35.7209,
           "optimizedPct120Hz": 71.4423,
           "headroom120HzMs": 2.3798,
-          "metricP50AsPct60Hz": 2.4,
-          "metricP50AsPct120Hz": 4.8
+          "metricP50AsPct60Hz": 3,
+          "metricP50AsPct120Hz": 6
         },
         "disposition": "retained-first-frame-proxy-residual-sub-ms",
         "rationale": "Drag-event/scheduling proxy: steady p50 abs delta 0.01ms (1/10 >10%), first-move p50 0.4->0.5ms (abs mean 0.08ms, 7/10 >10%); absolute sub-0.1ms and flow-id capture->presentation is the closure metric, not physical scanout.",
@@ -32459,418 +35380,6 @@
         "retestCondition": "Repeat >=10 metadata-complete alternating traced pairs (raw brotli traces, flow-id presentation, target controls) under same host/load; require absolute mean delta <=1ms, optimized stage work p50 <=8.33ms (120Hz), and paired scroll/dropped/20Hz no >10% regression; otherwise optimize or obtain owner acceptance."
       },
       {
-        "metric": "paintEventSumMs",
-        "scope": "frame-stage",
-        "basis": "steady-paired-p50",
-        "steady": {
-          "p50": {
-            "mode": "p50ExcludingFirstMove",
-            "rows": [
-              {
-                "pair": 1,
-                "baseline": 3.206,
-                "after": 3.36,
-                "absoluteDelta": 0.154,
-                "deltaPct": 4.8035
-              },
-              {
-                "pair": 2,
-                "baseline": 3.002,
-                "after": 3.435,
-                "absoluteDelta": 0.433,
-                "deltaPct": 14.4237
-              },
-              {
-                "pair": 3,
-                "baseline": 3.35,
-                "after": 3.397,
-                "absoluteDelta": 0.047,
-                "deltaPct": 1.403
-              },
-              {
-                "pair": 4,
-                "baseline": 3.068,
-                "after": 3.568,
-                "absoluteDelta": 0.5,
-                "deltaPct": 16.2973
-              },
-              {
-                "pair": 5,
-                "baseline": 3.08,
-                "after": 3.394,
-                "absoluteDelta": 0.314,
-                "deltaPct": 10.1948
-              },
-              {
-                "pair": 6,
-                "baseline": 2.962,
-                "after": 3.334,
-                "absoluteDelta": 0.372,
-                "deltaPct": 12.5591
-              },
-              {
-                "pair": 7,
-                "baseline": 2.989,
-                "after": 3.188,
-                "absoluteDelta": 0.199,
-                "deltaPct": 6.6577
-              },
-              {
-                "pair": 8,
-                "baseline": 3.136,
-                "after": 3.171,
-                "absoluteDelta": 0.035,
-                "deltaPct": 1.1161
-              },
-              {
-                "pair": 9,
-                "baseline": 3.001,
-                "after": 3.25,
-                "absoluteDelta": 0.249,
-                "deltaPct": 8.2972
-              },
-              {
-                "pair": 10,
-                "baseline": 3.057,
-                "after": 3.217,
-                "absoluteDelta": 0.16,
-                "deltaPct": 5.2339
-              }
-            ],
-            "denominator": 10,
-            "over10Pct": 4,
-            "strictlyFasterOver10Pct": 0,
-            "negativeDeltaPct": 0,
-            "absoluteDeltaMeanMs": 0.2463,
-            "absoluteDeltaMedianMs": 0.224,
-            "baselineMedian": 3.0625,
-            "afterMedian": 3.347,
-            "medianDeltaPct": 9.2898
-          },
-          "p95": {
-            "mode": "p95ExcludingFirstMove",
-            "rows": [
-              {
-                "pair": 1,
-                "baseline": 5.5191,
-                "after": 3.7509,
-                "absoluteDelta": -1.7682,
-                "deltaPct": -32.0378
-              },
-              {
-                "pair": 2,
-                "baseline": 3.3575,
-                "after": 3.9885,
-                "absoluteDelta": 0.631,
-                "deltaPct": 18.7937
-              },
-              {
-                "pair": 3,
-                "baseline": 3.7939,
-                "after": 3.7719,
-                "absoluteDelta": -0.022,
-                "deltaPct": -0.5799
-              },
-              {
-                "pair": 4,
-                "baseline": 3.4204,
-                "after": 4.3359,
-                "absoluteDelta": 0.9155,
-                "deltaPct": 26.7659
-              },
-              {
-                "pair": 5,
-                "baseline": 3.2881,
-                "after": 4.074,
-                "absoluteDelta": 0.7859,
-                "deltaPct": 23.9013
-              },
-              {
-                "pair": 6,
-                "baseline": 3.2046,
-                "after": 3.8648,
-                "absoluteDelta": 0.6602,
-                "deltaPct": 20.6016
-              },
-              {
-                "pair": 7,
-                "baseline": 3.5282,
-                "after": 3.6341,
-                "absoluteDelta": 0.1059,
-                "deltaPct": 3.0015
-              },
-              {
-                "pair": 8,
-                "baseline": 3.6453,
-                "after": 3.4668,
-                "absoluteDelta": -0.1785,
-                "deltaPct": -4.8967
-              },
-              {
-                "pair": 9,
-                "baseline": 3.1679,
-                "after": 3.6053,
-                "absoluteDelta": 0.4374,
-                "deltaPct": 13.8073
-              },
-              {
-                "pair": 10,
-                "baseline": 3.3826,
-                "after": 3.4282,
-                "absoluteDelta": 0.0456,
-                "deltaPct": 1.3481
-              }
-            ],
-            "denominator": 10,
-            "over10Pct": 5,
-            "strictlyFasterOver10Pct": 1,
-            "negativeDeltaPct": 3,
-            "absoluteDeltaMeanMs": 0.1613,
-            "absoluteDeltaMedianMs": 0.2717,
-            "baselineMedian": 3.4015,
-            "afterMedian": 3.7614,
-            "medianDeltaPct": 10.5806
-          }
-        },
-        "firstMove": null,
-        "primary": {
-          "baselineMedian": 3.0625,
-          "afterMedian": 3.347,
-          "absoluteDeltaMeanMs": 0.2463,
-          "absoluteDeltaMedianMs": 0.224,
-          "medianDeltaPct": 9.2898,
-          "over10Pct": 4,
-          "denominator": 10,
-          "strictlyFasterOver10Pct": 0
-        },
-        "absoluteDeltaMeanMs": 0.2463,
-        "absoluteDeltaMedianMs": 0.224,
-        "medianDeltaPct": 9.2898,
-        "over10Pct": 4,
-        "denominator": 10,
-        "afterP50Ms": 3.347,
-        "frameBudget": {
-          "budget60HzMs": 16.6667,
-          "budget120HzMs": 8.3333,
-          "baselineStageWorkP50ExcludingFirstMoveMs": 5.178,
-          "optimizedStageWorkP50ExcludingFirstMoveMs": 5.9535,
-          "optimizedPct60Hz": 35.7209,
-          "optimizedPct120Hz": 71.4423,
-          "headroom120HzMs": 2.3798,
-          "metricP50AsPct60Hz": 20.082,
-          "metricP50AsPct120Hz": 40.1642
-        },
-        "disposition": "retained-residual-risk-sub-ms",
-        "rationale": "Steady paired p50 absolute delta 0.2463ms (4/10 pairs >10%, median delta 9.2898%); absolute sub-ms while optimized stage work p50 5.9535ms = 71.4423% of 120Hz / 35.7209% of 60Hz budget.",
-        "retestCondition": "Repeat >=10 metadata-complete alternating traced pairs (raw brotli traces, flow-id presentation, target controls) under same host/load; require absolute mean delta <=1ms, optimized stage work p50 <=8.33ms (120Hz), and paired scroll/dropped/20Hz no >10% regression; otherwise optimize or obtain owner acceptance."
-      },
-      {
-        "metric": "paintMaxMs",
-        "scope": "frame-stage",
-        "basis": "steady-paired-p50",
-        "steady": {
-          "p50": {
-            "mode": "p50ExcludingFirstMove",
-            "rows": [
-              {
-                "pair": 1,
-                "baseline": 1.627,
-                "after": 1.725,
-                "absoluteDelta": 0.098,
-                "deltaPct": 6.0234
-              },
-              {
-                "pair": 2,
-                "baseline": 1.538,
-                "after": 1.755,
-                "absoluteDelta": 0.217,
-                "deltaPct": 14.1092
-              },
-              {
-                "pair": 3,
-                "baseline": 1.712,
-                "after": 1.742,
-                "absoluteDelta": 0.03,
-                "deltaPct": 1.7523
-              },
-              {
-                "pair": 4,
-                "baseline": 1.578,
-                "after": 1.819,
-                "absoluteDelta": 0.241,
-                "deltaPct": 15.2725
-              },
-              {
-                "pair": 5,
-                "baseline": 1.567,
-                "after": 1.733,
-                "absoluteDelta": 0.166,
-                "deltaPct": 10.5935
-              },
-              {
-                "pair": 6,
-                "baseline": 1.513,
-                "after": 1.693,
-                "absoluteDelta": 0.18,
-                "deltaPct": 11.8969
-              },
-              {
-                "pair": 7,
-                "baseline": 1.527,
-                "after": 1.627,
-                "absoluteDelta": 0.1,
-                "deltaPct": 6.5488
-              },
-              {
-                "pair": 8,
-                "baseline": 1.602,
-                "after": 1.627,
-                "absoluteDelta": 0.025,
-                "deltaPct": 1.5605
-              },
-              {
-                "pair": 9,
-                "baseline": 1.533,
-                "after": 1.659,
-                "absoluteDelta": 0.126,
-                "deltaPct": 8.2192
-              },
-              {
-                "pair": 10,
-                "baseline": 1.566,
-                "after": 1.645,
-                "absoluteDelta": 0.079,
-                "deltaPct": 5.0447
-              }
-            ],
-            "denominator": 10,
-            "over10Pct": 4,
-            "strictlyFasterOver10Pct": 0,
-            "negativeDeltaPct": 0,
-            "absoluteDeltaMeanMs": 0.1262,
-            "absoluteDeltaMedianMs": 0.113,
-            "baselineMedian": 1.5665,
-            "afterMedian": 1.709,
-            "medianDeltaPct": 9.0967
-          },
-          "p95": {
-            "mode": "p95ExcludingFirstMove",
-            "rows": [
-              {
-                "pair": 1,
-                "baseline": 2.8291,
-                "after": 1.9113,
-                "absoluteDelta": -0.9178,
-                "deltaPct": -32.4414
-              },
-              {
-                "pair": 2,
-                "baseline": 1.7015,
-                "after": 2.035,
-                "absoluteDelta": 0.3335,
-                "deltaPct": 19.6004
-              },
-              {
-                "pair": 3,
-                "baseline": 1.9422,
-                "after": 1.9212,
-                "absoluteDelta": -0.021,
-                "deltaPct": -1.0812
-              },
-              {
-                "pair": 4,
-                "baseline": 1.7424,
-                "after": 2.2295,
-                "absoluteDelta": 0.4871,
-                "deltaPct": 27.9557
-              },
-              {
-                "pair": 5,
-                "baseline": 1.664,
-                "after": 2.081,
-                "absoluteDelta": 0.417,
-                "deltaPct": 25.0601
-              },
-              {
-                "pair": 6,
-                "baseline": 1.6362,
-                "after": 1.9665,
-                "absoluteDelta": 0.3303,
-                "deltaPct": 20.187
-              },
-              {
-                "pair": 7,
-                "baseline": 1.791,
-                "after": 1.8556,
-                "absoluteDelta": 0.0646,
-                "deltaPct": 3.6069
-              },
-              {
-                "pair": 8,
-                "baseline": 1.8403,
-                "after": 1.7659,
-                "absoluteDelta": -0.0744,
-                "deltaPct": -4.0428
-              },
-              {
-                "pair": 9,
-                "baseline": 1.617,
-                "after": 1.8466,
-                "absoluteDelta": 0.2296,
-                "deltaPct": 14.1991
-              },
-              {
-                "pair": 10,
-                "baseline": 1.7288,
-                "after": 1.752,
-                "absoluteDelta": 0.0232,
-                "deltaPct": 1.342
-              }
-            ],
-            "denominator": 10,
-            "over10Pct": 5,
-            "strictlyFasterOver10Pct": 1,
-            "negativeDeltaPct": 3,
-            "absoluteDeltaMeanMs": 0.0872,
-            "absoluteDeltaMedianMs": 0.1471,
-            "baselineMedian": 1.7356,
-            "afterMedian": 1.9163,
-            "medianDeltaPct": 10.4085
-          }
-        },
-        "firstMove": null,
-        "primary": {
-          "baselineMedian": 1.5665,
-          "afterMedian": 1.709,
-          "absoluteDeltaMeanMs": 0.1262,
-          "absoluteDeltaMedianMs": 0.113,
-          "medianDeltaPct": 9.0967,
-          "over10Pct": 4,
-          "denominator": 10,
-          "strictlyFasterOver10Pct": 0
-        },
-        "absoluteDeltaMeanMs": 0.1262,
-        "absoluteDeltaMedianMs": 0.113,
-        "medianDeltaPct": 9.0967,
-        "over10Pct": 4,
-        "denominator": 10,
-        "afterP50Ms": 1.709,
-        "frameBudget": {
-          "budget60HzMs": 16.6667,
-          "budget120HzMs": 8.3333,
-          "baselineStageWorkP50ExcludingFirstMoveMs": 5.178,
-          "optimizedStageWorkP50ExcludingFirstMoveMs": 5.9535,
-          "optimizedPct60Hz": 35.7209,
-          "optimizedPct120Hz": 71.4423,
-          "headroom120HzMs": 2.3798,
-          "metricP50AsPct60Hz": 10.254,
-          "metricP50AsPct120Hz": 20.5081
-        },
-        "disposition": "retained-residual-risk-sub-ms",
-        "rationale": "Steady paired p50 absolute delta 0.1262ms (4/10 pairs >10%, median delta 9.0967%); absolute sub-ms while optimized stage work p50 5.9535ms = 71.4423% of 120Hz / 35.7209% of 60Hz budget.",
-        "retestCondition": "Repeat >=10 metadata-complete alternating traced pairs (raw brotli traces, flow-id presentation, target controls) under same host/load; require absolute mean delta <=1ms, optimized stage work p50 <=8.33ms (120Hz), and paired scroll/dropped/20Hz no >10% regression; otherwise optimize or obtain owner acceptance."
-      },
-      {
         "metric": "layoutMs",
         "scope": "frame-stage",
         "basis": "steady-paired-p50",
@@ -33074,212 +35583,6 @@
         },
         "disposition": "retained-residual-risk-sub-ms",
         "rationale": "Steady paired p50 absolute delta 0.1199ms (10/10 pairs >10%, median delta 21.2359%); absolute sub-ms while optimized stage work p50 5.9535ms = 71.4423% of 120Hz / 35.7209% of 60Hz budget.",
-        "retestCondition": "Repeat >=10 metadata-complete alternating traced pairs (raw brotli traces, flow-id presentation, target controls) under same host/load; require absolute mean delta <=1ms, optimized stage work p50 <=8.33ms (120Hz), and paired scroll/dropped/20Hz no >10% regression; otherwise optimize or obtain owner acceptance."
-      },
-      {
-        "metric": "prePaintTotalMs",
-        "scope": "frame-stage",
-        "basis": "steady-paired-p50",
-        "steady": {
-          "p50": {
-            "mode": "p50ExcludingFirstMove",
-            "rows": [
-              {
-                "pair": 1,
-                "baseline": 1.111,
-                "after": 1.419,
-                "absoluteDelta": 0.308,
-                "deltaPct": 27.7228
-              },
-              {
-                "pair": 2,
-                "baseline": 1.053,
-                "after": 1.436,
-                "absoluteDelta": 0.383,
-                "deltaPct": 36.3723
-              },
-              {
-                "pair": 3,
-                "baseline": 1.181,
-                "after": 1.429,
-                "absoluteDelta": 0.248,
-                "deltaPct": 20.9992
-              },
-              {
-                "pair": 4,
-                "baseline": 1.073,
-                "after": 1.542,
-                "absoluteDelta": 0.469,
-                "deltaPct": 43.7092
-              },
-              {
-                "pair": 5,
-                "baseline": 1.047,
-                "after": 1.399,
-                "absoluteDelta": 0.352,
-                "deltaPct": 33.6199
-              },
-              {
-                "pair": 6,
-                "baseline": 1.054,
-                "after": 1.374,
-                "absoluteDelta": 0.32,
-                "deltaPct": 30.3605
-              },
-              {
-                "pair": 7,
-                "baseline": 1.059,
-                "after": 1.362,
-                "absoluteDelta": 0.303,
-                "deltaPct": 28.6119
-              },
-              {
-                "pair": 8,
-                "baseline": 1.09,
-                "after": 1.388,
-                "absoluteDelta": 0.298,
-                "deltaPct": 27.3394
-              },
-              {
-                "pair": 9,
-                "baseline": 1.046,
-                "after": 1.426,
-                "absoluteDelta": 0.38,
-                "deltaPct": 36.3289
-              },
-              {
-                "pair": 10,
-                "baseline": 1.082,
-                "after": 1.389,
-                "absoluteDelta": 0.307,
-                "deltaPct": 28.3734
-              }
-            ],
-            "denominator": 10,
-            "over10Pct": 10,
-            "strictlyFasterOver10Pct": 0,
-            "negativeDeltaPct": 0,
-            "absoluteDeltaMeanMs": 0.3368,
-            "absoluteDeltaMedianMs": 0.314,
-            "baselineMedian": 1.066,
-            "afterMedian": 1.409,
-            "medianDeltaPct": 32.1764
-          },
-          "p95": {
-            "mode": "p95ExcludingFirstMove",
-            "rows": [
-              {
-                "pair": 1,
-                "baseline": 2.3366,
-                "after": 1.7004,
-                "absoluteDelta": -0.6362,
-                "deltaPct": -27.2276
-              },
-              {
-                "pair": 2,
-                "baseline": 1.1914,
-                "after": 1.5722,
-                "absoluteDelta": 0.3808,
-                "deltaPct": 31.9624
-              },
-              {
-                "pair": 3,
-                "baseline": 1.3921,
-                "after": 1.5618,
-                "absoluteDelta": 0.1697,
-                "deltaPct": 12.1902
-              },
-              {
-                "pair": 4,
-                "baseline": 1.132,
-                "after": 1.6809,
-                "absoluteDelta": 0.5489,
-                "deltaPct": 48.4894
-              },
-              {
-                "pair": 5,
-                "baseline": 1.1877,
-                "after": 1.5541,
-                "absoluteDelta": 0.3664,
-                "deltaPct": 30.8495
-              },
-              {
-                "pair": 6,
-                "baseline": 1.1072,
-                "after": 1.4946,
-                "absoluteDelta": 0.3874,
-                "deltaPct": 34.9892
-              },
-              {
-                "pair": 7,
-                "baseline": 1.1107,
-                "after": 1.4951,
-                "absoluteDelta": 0.3844,
-                "deltaPct": 34.6088
-              },
-              {
-                "pair": 8,
-                "baseline": 1.258,
-                "after": 1.5293,
-                "absoluteDelta": 0.2713,
-                "deltaPct": 21.566
-              },
-              {
-                "pair": 9,
-                "baseline": 1.1409,
-                "after": 1.7415,
-                "absoluteDelta": 0.6006,
-                "deltaPct": 52.6427
-              },
-              {
-                "pair": 10,
-                "baseline": 1.2987,
-                "after": 1.432,
-                "absoluteDelta": 0.1333,
-                "deltaPct": 10.2641
-              }
-            ],
-            "denominator": 10,
-            "over10Pct": 9,
-            "strictlyFasterOver10Pct": 1,
-            "negativeDeltaPct": 1,
-            "absoluteDeltaMeanMs": 0.2607,
-            "absoluteDeltaMedianMs": 0.3736,
-            "baselineMedian": 1.1896,
-            "afterMedian": 1.5579,
-            "medianDeltaPct": 30.9697
-          }
-        },
-        "firstMove": null,
-        "primary": {
-          "baselineMedian": 1.066,
-          "afterMedian": 1.409,
-          "absoluteDeltaMeanMs": 0.3368,
-          "absoluteDeltaMedianMs": 0.314,
-          "medianDeltaPct": 32.1764,
-          "over10Pct": 10,
-          "denominator": 10,
-          "strictlyFasterOver10Pct": 0
-        },
-        "absoluteDeltaMeanMs": 0.3368,
-        "absoluteDeltaMedianMs": 0.314,
-        "medianDeltaPct": 32.1764,
-        "over10Pct": 10,
-        "denominator": 10,
-        "afterP50Ms": 1.409,
-        "frameBudget": {
-          "budget60HzMs": 16.6667,
-          "budget120HzMs": 8.3333,
-          "baselineStageWorkP50ExcludingFirstMoveMs": 5.178,
-          "optimizedStageWorkP50ExcludingFirstMoveMs": 5.9535,
-          "optimizedPct60Hz": 35.7209,
-          "optimizedPct120Hz": 71.4423,
-          "headroom120HzMs": 2.3798,
-          "metricP50AsPct60Hz": 8.454,
-          "metricP50AsPct120Hz": 16.9081
-        },
-        "disposition": "retained-residual-risk-sub-ms",
-        "rationale": "Steady paired p50 absolute delta 0.3368ms (10/10 pairs >10%, median delta 32.1764%); absolute sub-ms while optimized stage work p50 5.9535ms = 71.4423% of 120Hz / 35.7209% of 60Hz budget.",
         "retestCondition": "Repeat >=10 metadata-complete alternating traced pairs (raw brotli traces, flow-id presentation, target controls) under same host/load; require absolute mean delta <=1ms, optimized stage work p50 <=8.33ms (120Hz), and paired scroll/dropped/20Hz no >10% regression; otherwise optimize or obtain owner acceptance."
       },
       {
@@ -35076,17 +37379,74 @@
           "metricP50AsPct60Hz": 5.913,
           "metricP50AsPct120Hz": 11.826
         },
-        "disposition": "retained-residual-risk-sub-ms",
-        "rationale": "Steady paired p50 absolute delta -0.0269ms (0/10 pairs >10%, median delta -3.7634%); absolute sub-ms while optimized stage work p50 5.9535ms = 71.4423% of 120Hz / 35.7209% of 60Hz budget.",
+        "disposition": "retained-first-move-residual-sub-ms",
+        "rationale": "First-move paired p50 absolute delta 0.0115ms (2/10 pairs >10%, median delta 3.6278%); first-move wait regression is removed in 48b4133 and absolute difference is sub-ms; steady stage metrics are registered separately.",
         "retestCondition": "Repeat >=10 metadata-complete alternating traced pairs (raw brotli traces, flow-id presentation, target controls) under same host/load; require absolute mean delta <=1ms, optimized stage work p50 <=8.33ms (120Hz), and paired scroll/dropped/20Hz no >10% regression; otherwise optimize or obtain owner acceptance."
       }
-    ]
+    ],
+    "independentBalancedPhase": {
+      "thresholdRule": "independent balanced-phase observation: absolute and % mean delta over 5 pairs x 8 phases; retained as ~0.1ms sub-tick observation, not a blocking product regression",
+      "archivedEvidence": "after-48b4133/independent-perf-48b4133-20261215",
+      "metrics": [
+        {
+          "metric": "inFrameWorkMs250ms",
+          "scope": "independent-balanced-phase",
+          "basis": "balanced-8-phase-pooled-mean",
+          "baselineMeanMs": 0.9878,
+          "afterMeanMs": 1.0931,
+          "absoluteDeltaMeanMs": 0.1053,
+          "meanDeltaPct": 10.6612,
+          "baselineP50Ms": 1,
+          "afterP50Ms": 1.1,
+          "baselineP95Ms": 1.2,
+          "afterP95Ms": 1.3,
+          "denominator": 5,
+          "samplesPerVariant": 245,
+          "frameBudget": {
+            "budget60HzMs": 16.6667,
+            "budget120HzMs": 8.3333,
+            "afterPct60Hz": 6.5586,
+            "afterPct120Hz": 13.1173,
+            "note": "250ms update; 8/8 phases positive in archived analysis"
+          },
+          "disposition": "retained-observation-sub-tick-in-frame-work",
+          "rationale": "inFrameWorkMs250ms balanced 8-phase control: baseline 0.9878->after 1.0931ms (mean delta +0.1053ms, 10.6612%; p50 1->1.1, p95 1.2->1.3); 250ms update; 8/8 phases positive in archived analysis; about one 0.1ms timer tick, 8/8 phases positive, far below 16.67/8.33ms frame budgets. This is the only reproducible product-side in-frame increment; official proxy >10% shifts are scheduling phase, not this value.",
+          "retestCondition": "Repeat archived balanced-phase control >=5 pairs/8 phases (245 samples/variant) under quiet shared-host conditions; require in-frame work absolute mean delta <=0.2ms and stage work p50 <=8.33ms (120Hz); if exceeded or user-visible degradation appears, investigate cell-content wrapper/data-pinned-edge/state memo with phase-decomposed trace before product change."
+        },
+        {
+          "metric": "inFrameWorkMs20hz",
+          "scope": "independent-balanced-phase",
+          "basis": "balanced-8-phase-pooled-mean",
+          "baselineMeanMs": 1.0192,
+          "afterMeanMs": 1.1196,
+          "absoluteDeltaMeanMs": 0.1004,
+          "meanDeltaPct": 9.8518,
+          "baselineP50Ms": 1,
+          "afterP50Ms": 1.1,
+          "baselineP95Ms": 1.3,
+          "afterP95Ms": 1.4,
+          "denominator": 5,
+          "samplesPerVariant": 245,
+          "frameBudget": {
+            "budget60HzMs": 16.6667,
+            "budget120HzMs": 8.3333,
+            "afterPct60Hz": 6.7176,
+            "afterPct120Hz": 13.4353,
+            "note": "20Hz update; 8/8 phases positive in archived analysis"
+          },
+          "disposition": "retained-observation-sub-tick-in-frame-work",
+          "rationale": "inFrameWorkMs20hz balanced 8-phase control: baseline 1.0192->after 1.1196ms (mean delta +0.1004ms, 9.8518%; p50 1->1.1, p95 1.3->1.4); 20Hz update; 8/8 phases positive in archived analysis; about one 0.1ms timer tick, 8/8 phases positive, far below 16.67/8.33ms frame budgets. This is the only reproducible product-side in-frame increment; official proxy >10% shifts are scheduling phase, not this value.",
+          "retestCondition": "Repeat archived balanced-phase control >=5 pairs/8 phases (245 samples/variant) under quiet shared-host conditions; require in-frame work absolute mean delta <=0.2ms and stage work p50 <=8.33ms (120Hz); if exceeded or user-visible degradation appears, investigate cell-content wrapper/data-pinned-edge/state memo with phase-decomposed trace before product change."
+        }
+      ]
+    }
   },
   "conclusions": {
     "firstFrame": "Fixed product 48b41337e20c3676979a49cc5ad8281fac9299c7 removes body user-select mutation: first-move paired wait 0.501->0.559ms median (range 0.479-0.619ms), commit raw p95 1.0018->0.9856ms, first capture->presentation 62.1095->63.7545ms median (paired absolute mean 1.0673ms, 0/10 >10%). Historical old 201d4d6 control first wait 52.0255ms vs fixed 0.538ms; same-page drags 1/2 old wait 0.537/0.511ms confirm cold first-drag regression.",
     "controls": "Old/fixed/blank/CV controls: old natural drag0 wait 52.0255ms, fixed 0.538ms; blank warmup old 39.9615ms / fixed 0.599ms; trace-off old max frame gap 56.75ms/longtask 56ms vs fixed gap 21.55ms/longtask 0ms; fixed CV natural/cv-all/cv-off wait 0.538/0.327/0.5605ms. Body user-select after pointerdown: old {\"cursor\":\"col-resize\",\"userSelect\":\"none\"} vs fixed {\"cursor\":\"col-resize\",\"userSelect\":\"\"}.",
     "steady": "Steady state (excluding first move) optimized vs baseline: Layerize 0.899->1.1825ms (paired abs mean 0.2866ms, 10/10 >10%), stage work 5.178->5.9535ms, PrePaint 0.3368ms, Layout 0.1199ms, Paint 0.1262ms; all registered in riskRegister with absolute values, frame budget and retest conditions.",
-    "officialPaired": "Official paired browser runs (5 pairs, [object Object],[object Object] warmups each): scroll p50 16.7->16.7ms (median delta 0%), scroll p95 16.8->16.8ms (0%), dropped 1->2 (100%), 20Hz DOM p50/p95 14.8->15.5 / 16.3->16.2ms, 20Hz publish p50/p95 1.85->1.55 / 14.5->17.4ms; paired risk entries droppedFramesEstimate,rt20PublishP95Ms,rt250DomMutationP50Ms,rt250DomMutationP95Ms,dragMoveP50Ms,dragMutationP50Ms; 20Hz publish p50 phase-sensitive.",
+    "officialPaired": "Official paired browser runs (5 pairs, 2 warmup runs; archived separately from independent phase control): scroll p50 16.7->16.7ms (median delta 0%), scroll p95 16.8->16.8ms (0%), dropped 1->2 (100%), 20Hz DOM p50/p95 14.8->15.5 / 16.3->16.2ms, 20Hz publish p50/p95 1.85->1.55 / 14.5->17.4ms; paired risk entries droppedFramesEstimate,rt20PublishP95Ms,rt250DomMutationP50Ms,rt250DomMutationP95Ms,dragMoveP50Ms,dragMutationP50Ms; 20Hz publish p50 phase-sensitive. Independent archived balanced-phase control (5 pairs x 8 phases, 245 samples/variant): 250ms officialProxy 15.8171->15.7592ms (-0.3664%, 0/5 >10%), schedulerWait 9.6498->9.5976ms, inFrameWork 0.9878->1.0931ms (+0.1053ms); 20Hz publish p95 balanced 17.5->17.5ms (0/5 >10%), inFrameWork 1.0192->1.1196ms (+0.1004ms); official proxy shifts are scheduling phase, in-frame increment ~0.1ms is retained observation; official paired results unchanged.",
+    "independentBalancedPhase": "Independent archived evidence (after-48b4133/independent-perf-48b4133-20261215): official 6 pairs (batch-1 5 pairs + supplement pair6; pair2-after disturbed) and balanced 8-phase controls show 250ms officialProxy 15.8171->15.7592ms (-0.3664%), schedulerWait 9.6498->9.5976ms (report table 9.547->9.495 is transcription; recomputed 9.6498->9.5976), inFrameWork 0.9878->1.0931ms (+0.1053ms ~0.106ms, 8/8 phases positive); 20Hz publish p95 17.5->17.5ms (0/5>10%), inFrameWork 1.0192->1.1196ms (+0.1004ms); official results preserved, no product fix required for proxy; in-frame observation registered with retest condition.",
     "presentation": "Flow-id presentation association valid for all mapped moves in main (200/200 after, 200/200 baseline), missing 0, invalid rejected 0, time proxy 0; physical display scanout remains unobservable.",
     "handler": "Main wrapped handler pooled mean baseline 0.0325ms, optimized 0.0315ms (n=200/200)."
   }

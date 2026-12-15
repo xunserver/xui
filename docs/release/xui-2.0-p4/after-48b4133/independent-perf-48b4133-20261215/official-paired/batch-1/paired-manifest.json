@@ -1,0 +1,2833 @@
+{
+  "schemaVersion": 1,
+  "kind": "browser-perf-paired-v1",
+  "label": "independent-official-batch-1",
+  "generatedAt": "2026-12-15T21:58:42.080Z",
+  "pairs": 5,
+  "warmups": [
+    {
+      "runId": "independent-official-batch-1-warmup-warmup-1-baseline",
+      "kind": "warmup",
+      "pair": 1,
+      "variant": "baseline",
+      "orderPosition": "baseline-warmup",
+      "productSourceSha": "5d2ce999990d53d77396937b6df602fb64682de9",
+      "fixture": {
+        "path": "/var/tmp/xui-p4-81-baseline-5d2ce99-20261214/fixture-dist",
+        "files": {
+          "index.html": {
+            "bytes": 363,
+            "sha256": "8557e6bbf5038f4629e1e6506ed3e94cd04dee40cb2e38ccd60ba1f5e8c1c607"
+          },
+          "main.js": {
+            "bytes": 764492,
+            "sha256": "1009d7e5b9170b20bdd1935c9e8dc4982e7ffd86d725d4c9355dc78a5f116462"
+          },
+          "main.css": {
+            "bytes": 122763,
+            "sha256": "43e83964fc8da35fc7931b093fc5d24d1d90a09c7690e74cf4f3bc33c5eb3195"
+          },
+          "build-manifest.json": {
+            "bytes": 932,
+            "sha256": "74817ed0a00843333d34708ba783865e0429d4e2dd2a1e8d399c1b86647510d5"
+          }
+        },
+        "mainJsSha256": "1009d7e5b9170b20bdd1935c9e8dc4982e7ffd86d725d4c9355dc78a5f116462",
+        "buildManifestSha256": "74817ed0a00843333d34708ba783865e0429d4e2dd2a1e8d399c1b86647510d5"
+      },
+      "fixtureSource": {
+        "path": "/var/tmp/xui-p4-independent-perf-48b4133-20261215/fixture-source",
+        "files": 7,
+        "sha256": "bcdde037e77ddb9583903535396ad9d012eb12876504b9249668b3b97915cb6e"
+      },
+      "url": "http://127.0.0.1:15110",
+      "command": [
+        "taskset",
+        "-c",
+        "0-3",
+        "/home/xun/.local/share/pnpm/store/v11/links/@/node/24.21.0/e35729bb729d6b655db974b9fbe0b33af952a1a7a99bc7e573e84ff299f98a7e/node_modules/node/bin/node",
+        "/home/xun/orca/workspaces/xui/xui-p4-grid-terminal/docs/release/xui-2.0-p4/scripts/collect-browser-perf.mjs",
+        "single",
+        "5d2ce999990d53d77396937b6df602fb64682de9",
+        "measured-1",
+        "1"
+      ],
+      "env": {
+        "X_FIXTURE_BASE": "http://127.0.0.1:15110",
+        "X_EVIDENCE_DIR": "/var/tmp/xui-p4-independent-perf-48b4133-20261215/official-paired/batch-1/runs/independent-official-batch-1-warmup-warmup-1-baseline"
+      },
+      "collector": {
+        "file": "scripts/collect-browser-perf.mjs",
+        "sha256": "13a09f107a9bbb8aa046c48412442f455602823f28b6d2356192af7468f3e35b"
+      },
+      "startedAt": "2026-12-15T21:44:53.093Z",
+      "endedAt": "2026-12-15T21:46:02.171Z",
+      "rawStartedAt": "2026-12-15T21:44:53.628Z",
+      "rawEndedAt": "2026-12-15T21:46:02.123Z",
+      "loadavgBefore": [
+        0.87,
+        0.81,
+        1.29
+      ],
+      "loadavgAfter": [
+        0.87,
+        0.84,
+        1.27
+      ],
+      "rawEnvironmentLoadavg": [
+        0.87,
+        0.81,
+        1.29
+      ],
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "exitCode": 0,
+      "log": "runs/independent-official-batch-1-warmup-warmup-1-baseline/run.log",
+      "logSha256": "071291d63caa73a2cf07b9e684f9e9ecbcd88af82ecd93d84563ddad86a534c5",
+      "measured": "runs/independent-official-batch-1-warmup-warmup-1-baseline/browser-metrics/measured-1.json",
+      "measuredSha256": "3cde84a07d9067610ecfc7ac27d8ae49bbf2b186b73625b4f889fa0fb2def680",
+      "summary": {
+        "mountToVisibleMs": 11.700000017881393,
+        "scrollFrameCount": 210,
+        "scrollFrameP50Ms": 16.699999999999818,
+        "scrollFrameP95Ms": 16.800000000000043,
+        "scrollFrameMaxMs": 33.40000000000009,
+        "droppedFramesEstimate": 3,
+        "scrollMountedRows": 31,
+        "scrollUniqueIds": 31,
+        "scrollContiguous": true,
+        "rt20Ticks": 600,
+        "rt20PublishP50Ms": 4.100000008940697,
+        "rt20PublishP95Ms": 9.199999989569188,
+        "rt20DomMutationP50Ms": 14.650000005960464,
+        "rt20DomMutationP95Ms": 16.200000017881393,
+        "rt20MountedRows": 39,
+        "rt20SubscriptionPeak": 78,
+        "rt250Ticks": 120,
+        "rt250PublishP50Ms": 1.0999999940395355,
+        "rt250PublishP95Ms": 1.405000005662441,
+        "rt250DomMutationP50Ms": 15.400000005960464,
+        "rt250DomMutationP95Ms": 15.900000005960464,
+        "dragMoves": 20,
+        "dragMoveP50Ms": 0.09999999403953552,
+        "dragMutationP50Ms": 13.599999994039536,
+        "pageErrors": 0,
+        "consoleErrors": 0,
+        "error": null
+      }
+    },
+    {
+      "runId": "independent-official-batch-1-warmup-warmup-1-after",
+      "kind": "warmup",
+      "pair": 1,
+      "variant": "after",
+      "orderPosition": "after-warmup",
+      "productSourceSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+      "fixture": {
+        "path": "/var/tmp/xui-p4-after-48b4133/fixture-dist",
+        "files": {
+          "index.html": {
+            "bytes": 363,
+            "sha256": "8557e6bbf5038f4629e1e6506ed3e94cd04dee40cb2e38ccd60ba1f5e8c1c607"
+          },
+          "main.js": {
+            "bytes": 770221,
+            "sha256": "b7a60996b51c914d49b45884c24fd2ad770a03faa5700395a33dcb0a207ebc5e"
+          },
+          "main.css": {
+            "bytes": 126572,
+            "sha256": "e65ae7f2e01e5345116e2c7253aaabff24b5ffc3ca5a16be4483c816756dac00"
+          },
+          "build-manifest.json": {
+            "bytes": 902,
+            "sha256": "f5bc3b151d2c883e81864491cbb29b63e22ceeaf817b258561d3a47626ee6db5"
+          }
+        },
+        "mainJsSha256": "b7a60996b51c914d49b45884c24fd2ad770a03faa5700395a33dcb0a207ebc5e",
+        "buildManifestSha256": "f5bc3b151d2c883e81864491cbb29b63e22ceeaf817b258561d3a47626ee6db5"
+      },
+      "fixtureSource": {
+        "path": "/var/tmp/xui-p4-independent-perf-48b4133-20261215/fixture-source",
+        "files": 7,
+        "sha256": "bcdde037e77ddb9583903535396ad9d012eb12876504b9249668b3b97915cb6e"
+      },
+      "url": "http://127.0.0.1:15117",
+      "command": [
+        "taskset",
+        "-c",
+        "0-3",
+        "/home/xun/.local/share/pnpm/store/v11/links/@/node/24.21.0/e35729bb729d6b655db974b9fbe0b33af952a1a7a99bc7e573e84ff299f98a7e/node_modules/node/bin/node",
+        "/home/xun/orca/workspaces/xui/xui-p4-grid-terminal/docs/release/xui-2.0-p4/scripts/collect-browser-perf.mjs",
+        "single",
+        "48b41337e20c3676979a49cc5ad8281fac9299c7",
+        "measured-1",
+        "1"
+      ],
+      "env": {
+        "X_FIXTURE_BASE": "http://127.0.0.1:15117",
+        "X_EVIDENCE_DIR": "/var/tmp/xui-p4-independent-perf-48b4133-20261215/official-paired/batch-1/runs/independent-official-batch-1-warmup-warmup-1-after"
+      },
+      "collector": {
+        "file": "scripts/collect-browser-perf.mjs",
+        "sha256": "13a09f107a9bbb8aa046c48412442f455602823f28b6d2356192af7468f3e35b"
+      },
+      "startedAt": "2026-12-15T21:46:02.184Z",
+      "endedAt": "2026-12-15T21:47:11.311Z",
+      "rawStartedAt": "2026-12-15T21:46:02.557Z",
+      "rawEndedAt": "2026-12-15T21:47:11.252Z",
+      "loadavgBefore": [
+        0.87,
+        0.84,
+        1.27
+      ],
+      "loadavgAfter": [
+        0.76,
+        0.8,
+        1.22
+      ],
+      "rawEnvironmentLoadavg": [
+        0.87,
+        0.84,
+        1.27
+      ],
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "exitCode": 0,
+      "log": "runs/independent-official-batch-1-warmup-warmup-1-after/run.log",
+      "logSha256": "3678319332fea8beaa5575b6759c25cd0e8250d215156a9add59f6f22631056d",
+      "measured": "runs/independent-official-batch-1-warmup-warmup-1-after/browser-metrics/measured-1.json",
+      "measuredSha256": "a72499ca3524a8c6a5061c738d25d6b1f3bfdfb714a0b167f728be90c3450a39",
+      "summary": {
+        "mountToVisibleMs": 12.300000011920929,
+        "scrollFrameCount": 210,
+        "scrollFrameP50Ms": 16.699999999999818,
+        "scrollFrameP95Ms": 16.799999999999727,
+        "scrollFrameMaxMs": 33.30000000000018,
+        "droppedFramesEstimate": 1,
+        "scrollMountedRows": 31,
+        "scrollUniqueIds": 31,
+        "scrollContiguous": true,
+        "rt20Ticks": 600,
+        "rt20PublishP50Ms": 1.5,
+        "rt20PublishP95Ms": 17.799999982118607,
+        "rt20DomMutationP50Ms": 15.5,
+        "rt20DomMutationP95Ms": 16.099999994039536,
+        "rt20MountedRows": 40,
+        "rt20SubscriptionPeak": 80,
+        "rt250Ticks": 120,
+        "rt250PublishP50Ms": 1.2000000178813934,
+        "rt250PublishP95Ms": 1.5999999940395355,
+        "rt250DomMutationP50Ms": 10.400000005960464,
+        "rt250DomMutationP95Ms": 10.800000011920929,
+        "dragMoves": 20,
+        "dragMoveP50Ms": 0.19999998807907104,
+        "dragMutationP50Ms": 14.699999988079071,
+        "pageErrors": 0,
+        "consoleErrors": 0,
+        "error": null
+      }
+    }
+  ],
+  "protocol": "Fresh Chromium per run via unchanged scripts/collect-browser-perf.mjs single <sha> measured-1 1; alternating baseline/after pairs (even pairs reversed); taskset 0-3; unchanged 30s 250ms and 30s 20Hz loads, 210-frame scroll trajectory, drag, keyboard, 10x tab lifecycle; per-run source SHA, fixture build/source hashes, run id, timestamps, loadavg before/after, raw measured JSON and log hashes recorded.",
+  "collector": {
+    "file": "scripts/collect-browser-perf.mjs",
+    "sha256": "13a09f107a9bbb8aa046c48412442f455602823f28b6d2356192af7468f3e35b"
+  },
+  "wrapper": {
+    "file": "browser-perf-paired.mjs",
+    "sha256": "e04e3792e13a5b7f0ca70eb4a92a9dd5312516192a482ffb5b73fc87f9cc3064"
+  },
+  "fixtureSource": {
+    "path": "/var/tmp/xui-p4-independent-perf-48b4133-20261215/fixture-source",
+    "files": 7,
+    "sha256": "bcdde037e77ddb9583903535396ad9d012eb12876504b9249668b3b97915cb6e"
+  },
+  "targets": {
+    "baseline": {
+      "sha": "5d2ce999990d53d77396937b6df602fb64682de9",
+      "fixture": {
+        "path": "/var/tmp/xui-p4-81-baseline-5d2ce99-20261214/fixture-dist",
+        "files": {
+          "index.html": {
+            "bytes": 363,
+            "sha256": "8557e6bbf5038f4629e1e6506ed3e94cd04dee40cb2e38ccd60ba1f5e8c1c607"
+          },
+          "main.js": {
+            "bytes": 764492,
+            "sha256": "1009d7e5b9170b20bdd1935c9e8dc4982e7ffd86d725d4c9355dc78a5f116462"
+          },
+          "main.css": {
+            "bytes": 122763,
+            "sha256": "43e83964fc8da35fc7931b093fc5d24d1d90a09c7690e74cf4f3bc33c5eb3195"
+          },
+          "build-manifest.json": {
+            "bytes": 932,
+            "sha256": "74817ed0a00843333d34708ba783865e0429d4e2dd2a1e8d399c1b86647510d5"
+          }
+        },
+        "mainJsSha256": "1009d7e5b9170b20bdd1935c9e8dc4982e7ffd86d725d4c9355dc78a5f116462",
+        "buildManifestSha256": "74817ed0a00843333d34708ba783865e0429d4e2dd2a1e8d399c1b86647510d5"
+      },
+      "url": "http://127.0.0.1:15110"
+    },
+    "after": {
+      "sha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+      "fixture": {
+        "path": "/var/tmp/xui-p4-after-48b4133/fixture-dist",
+        "files": {
+          "index.html": {
+            "bytes": 363,
+            "sha256": "8557e6bbf5038f4629e1e6506ed3e94cd04dee40cb2e38ccd60ba1f5e8c1c607"
+          },
+          "main.js": {
+            "bytes": 770221,
+            "sha256": "b7a60996b51c914d49b45884c24fd2ad770a03faa5700395a33dcb0a207ebc5e"
+          },
+          "main.css": {
+            "bytes": 126572,
+            "sha256": "e65ae7f2e01e5345116e2c7253aaabff24b5ffc3ca5a16be4483c816756dac00"
+          },
+          "build-manifest.json": {
+            "bytes": 902,
+            "sha256": "f5bc3b151d2c883e81864491cbb29b63e22ceeaf817b258561d3a47626ee6db5"
+          }
+        },
+        "mainJsSha256": "b7a60996b51c914d49b45884c24fd2ad770a03faa5700395a33dcb0a207ebc5e",
+        "buildManifestSha256": "f5bc3b151d2c883e81864491cbb29b63e22ceeaf817b258561d3a47626ee6db5"
+      },
+      "url": "http://127.0.0.1:15117"
+    }
+  },
+  "fixtureHashes": {
+    "baselineMainJsSha256": "1009d7e5b9170b20bdd1935c9e8dc4982e7ffd86d725d4c9355dc78a5f116462",
+    "afterMainJsSha256": "b7a60996b51c914d49b45884c24fd2ad770a03faa5700395a33dcb0a207ebc5e"
+  },
+  "order": [
+    {
+      "runId": "independent-official-batch-1-measured-pair-01-baseline",
+      "kind": "measured",
+      "pair": 1,
+      "variant": "baseline",
+      "orderPosition": "baseline-first",
+      "productSourceSha": "5d2ce999990d53d77396937b6df602fb64682de9",
+      "fixture": {
+        "path": "/var/tmp/xui-p4-81-baseline-5d2ce99-20261214/fixture-dist",
+        "files": {
+          "index.html": {
+            "bytes": 363,
+            "sha256": "8557e6bbf5038f4629e1e6506ed3e94cd04dee40cb2e38ccd60ba1f5e8c1c607"
+          },
+          "main.js": {
+            "bytes": 764492,
+            "sha256": "1009d7e5b9170b20bdd1935c9e8dc4982e7ffd86d725d4c9355dc78a5f116462"
+          },
+          "main.css": {
+            "bytes": 122763,
+            "sha256": "43e83964fc8da35fc7931b093fc5d24d1d90a09c7690e74cf4f3bc33c5eb3195"
+          },
+          "build-manifest.json": {
+            "bytes": 932,
+            "sha256": "74817ed0a00843333d34708ba783865e0429d4e2dd2a1e8d399c1b86647510d5"
+          }
+        },
+        "mainJsSha256": "1009d7e5b9170b20bdd1935c9e8dc4982e7ffd86d725d4c9355dc78a5f116462",
+        "buildManifestSha256": "74817ed0a00843333d34708ba783865e0429d4e2dd2a1e8d399c1b86647510d5"
+      },
+      "fixtureSource": {
+        "path": "/var/tmp/xui-p4-independent-perf-48b4133-20261215/fixture-source",
+        "files": 7,
+        "sha256": "bcdde037e77ddb9583903535396ad9d012eb12876504b9249668b3b97915cb6e"
+      },
+      "url": "http://127.0.0.1:15110",
+      "command": [
+        "taskset",
+        "-c",
+        "0-3",
+        "/home/xun/.local/share/pnpm/store/v11/links/@/node/24.21.0/e35729bb729d6b655db974b9fbe0b33af952a1a7a99bc7e573e84ff299f98a7e/node_modules/node/bin/node",
+        "/home/xun/orca/workspaces/xui/xui-p4-grid-terminal/docs/release/xui-2.0-p4/scripts/collect-browser-perf.mjs",
+        "single",
+        "5d2ce999990d53d77396937b6df602fb64682de9",
+        "measured-1",
+        "1"
+      ],
+      "env": {
+        "X_FIXTURE_BASE": "http://127.0.0.1:15110",
+        "X_EVIDENCE_DIR": "/var/tmp/xui-p4-independent-perf-48b4133-20261215/official-paired/batch-1/runs/independent-official-batch-1-measured-pair-01-baseline"
+      },
+      "collector": {
+        "file": "scripts/collect-browser-perf.mjs",
+        "sha256": "13a09f107a9bbb8aa046c48412442f455602823f28b6d2356192af7468f3e35b"
+      },
+      "startedAt": "2026-12-15T21:47:11.317Z",
+      "endedAt": "2026-12-15T21:48:20.306Z",
+      "rawStartedAt": "2026-12-15T21:47:11.688Z",
+      "rawEndedAt": "2026-12-15T21:48:20.248Z",
+      "loadavgBefore": [
+        0.76,
+        0.8,
+        1.22
+      ],
+      "loadavgAfter": [
+        1.62,
+        0.98,
+        1.25
+      ],
+      "rawEnvironmentLoadavg": [
+        0.76,
+        0.8,
+        1.22
+      ],
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "exitCode": 0,
+      "log": "runs/independent-official-batch-1-measured-pair-01-baseline/run.log",
+      "logSha256": "bc594828e5ed89410d060c3cde71ce305b6f2415407659a1160fb01409e3c600",
+      "measured": "runs/independent-official-batch-1-measured-pair-01-baseline/browser-metrics/measured-1.json",
+      "measuredSha256": "49234cb1ef9a4c3f64ff8d24da5547d537e8b40ab3e0f52358e345369e4a9a9f",
+      "summary": {
+        "mountToVisibleMs": 11.199999988079071,
+        "scrollFrameCount": 210,
+        "scrollFrameP50Ms": 16.699999999999818,
+        "scrollFrameP95Ms": 16.75499999999997,
+        "scrollFrameMaxMs": 33.30000000000018,
+        "droppedFramesEstimate": 1,
+        "scrollMountedRows": 31,
+        "scrollUniqueIds": 31,
+        "scrollContiguous": true,
+        "rt20Ticks": 600,
+        "rt20PublishP50Ms": 10.599999994039536,
+        "rt20PublishP95Ms": 12,
+        "rt20DomMutationP50Ms": 13.5,
+        "rt20DomMutationP95Ms": 16.24500001519918,
+        "rt20MountedRows": 40,
+        "rt20SubscriptionPeak": 80,
+        "rt250Ticks": 120,
+        "rt250PublishP50Ms": 1.199999988079071,
+        "rt250PublishP95Ms": 1.5999999940395355,
+        "rt250DomMutationP50Ms": 14.099999994039536,
+        "rt250DomMutationP95Ms": 14.599999994039536,
+        "dragMoves": 20,
+        "dragMoveP50Ms": 0.09999999403953552,
+        "dragMutationP50Ms": 14.199999988079071,
+        "pageErrors": 0,
+        "consoleErrors": 0,
+        "error": null
+      }
+    },
+    {
+      "runId": "independent-official-batch-1-measured-pair-01-after",
+      "kind": "measured",
+      "pair": 1,
+      "variant": "after",
+      "orderPosition": "baseline-first",
+      "productSourceSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+      "fixture": {
+        "path": "/var/tmp/xui-p4-after-48b4133/fixture-dist",
+        "files": {
+          "index.html": {
+            "bytes": 363,
+            "sha256": "8557e6bbf5038f4629e1e6506ed3e94cd04dee40cb2e38ccd60ba1f5e8c1c607"
+          },
+          "main.js": {
+            "bytes": 770221,
+            "sha256": "b7a60996b51c914d49b45884c24fd2ad770a03faa5700395a33dcb0a207ebc5e"
+          },
+          "main.css": {
+            "bytes": 126572,
+            "sha256": "e65ae7f2e01e5345116e2c7253aaabff24b5ffc3ca5a16be4483c816756dac00"
+          },
+          "build-manifest.json": {
+            "bytes": 902,
+            "sha256": "f5bc3b151d2c883e81864491cbb29b63e22ceeaf817b258561d3a47626ee6db5"
+          }
+        },
+        "mainJsSha256": "b7a60996b51c914d49b45884c24fd2ad770a03faa5700395a33dcb0a207ebc5e",
+        "buildManifestSha256": "f5bc3b151d2c883e81864491cbb29b63e22ceeaf817b258561d3a47626ee6db5"
+      },
+      "fixtureSource": {
+        "path": "/var/tmp/xui-p4-independent-perf-48b4133-20261215/fixture-source",
+        "files": 7,
+        "sha256": "bcdde037e77ddb9583903535396ad9d012eb12876504b9249668b3b97915cb6e"
+      },
+      "url": "http://127.0.0.1:15117",
+      "command": [
+        "taskset",
+        "-c",
+        "0-3",
+        "/home/xun/.local/share/pnpm/store/v11/links/@/node/24.21.0/e35729bb729d6b655db974b9fbe0b33af952a1a7a99bc7e573e84ff299f98a7e/node_modules/node/bin/node",
+        "/home/xun/orca/workspaces/xui/xui-p4-grid-terminal/docs/release/xui-2.0-p4/scripts/collect-browser-perf.mjs",
+        "single",
+        "48b41337e20c3676979a49cc5ad8281fac9299c7",
+        "measured-1",
+        "1"
+      ],
+      "env": {
+        "X_FIXTURE_BASE": "http://127.0.0.1:15117",
+        "X_EVIDENCE_DIR": "/var/tmp/xui-p4-independent-perf-48b4133-20261215/official-paired/batch-1/runs/independent-official-batch-1-measured-pair-01-after"
+      },
+      "collector": {
+        "file": "scripts/collect-browser-perf.mjs",
+        "sha256": "13a09f107a9bbb8aa046c48412442f455602823f28b6d2356192af7468f3e35b"
+      },
+      "startedAt": "2026-12-15T21:48:20.311Z",
+      "endedAt": "2026-12-15T21:49:29.451Z",
+      "rawStartedAt": "2026-12-15T21:48:20.698Z",
+      "rawEndedAt": "2026-12-15T21:49:29.386Z",
+      "loadavgBefore": [
+        1.62,
+        0.98,
+        1.25
+      ],
+      "loadavgAfter": [
+        1.95,
+        1.21,
+        1.31
+      ],
+      "rawEnvironmentLoadavg": [
+        1.62,
+        0.98,
+        1.25
+      ],
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "exitCode": 0,
+      "log": "runs/independent-official-batch-1-measured-pair-01-after/run.log",
+      "logSha256": "710e7415f58a2579c4d600a0398592f62fd43b5e23c99e1dd6b3b2607fcab9ad",
+      "measured": "runs/independent-official-batch-1-measured-pair-01-after/browser-metrics/measured-1.json",
+      "measuredSha256": "3603179b908c2babbacb5afe5ada0c7f8e2603f49a45a466049749c3a569e4e3",
+      "summary": {
+        "mountToVisibleMs": 12.5,
+        "scrollFrameCount": 210,
+        "scrollFrameP50Ms": 16.699999999999818,
+        "scrollFrameP95Ms": 16.700000000000273,
+        "scrollFrameMaxMs": 33.30000000000018,
+        "droppedFramesEstimate": 1,
+        "scrollMountedRows": 31,
+        "scrollUniqueIds": 31,
+        "scrollContiguous": true,
+        "rt20Ticks": 600,
+        "rt20PublishP50Ms": 1.2999999821186066,
+        "rt20PublishP95Ms": 17.69999998807907,
+        "rt20DomMutationP50Ms": 15.599999994039536,
+        "rt20DomMutationP95Ms": 16.099999994039536,
+        "rt20MountedRows": 40,
+        "rt20SubscriptionPeak": 80,
+        "rt250Ticks": 120,
+        "rt250PublishP50Ms": 1.2999999970197678,
+        "rt250PublishP95Ms": 1.699999988079071,
+        "rt250DomMutationP50Ms": 15.400000005960464,
+        "rt250DomMutationP95Ms": 16.084999994933604,
+        "dragMoves": 20,
+        "dragMoveP50Ms": 0.10000000894069672,
+        "dragMutationP50Ms": 14.900000005960464,
+        "pageErrors": 0,
+        "consoleErrors": 0,
+        "error": null
+      }
+    },
+    {
+      "runId": "independent-official-batch-1-measured-pair-02-after",
+      "kind": "measured",
+      "pair": 2,
+      "variant": "after",
+      "orderPosition": "after-first",
+      "productSourceSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+      "fixture": {
+        "path": "/var/tmp/xui-p4-after-48b4133/fixture-dist",
+        "files": {
+          "index.html": {
+            "bytes": 363,
+            "sha256": "8557e6bbf5038f4629e1e6506ed3e94cd04dee40cb2e38ccd60ba1f5e8c1c607"
+          },
+          "main.js": {
+            "bytes": 770221,
+            "sha256": "b7a60996b51c914d49b45884c24fd2ad770a03faa5700395a33dcb0a207ebc5e"
+          },
+          "main.css": {
+            "bytes": 126572,
+            "sha256": "e65ae7f2e01e5345116e2c7253aaabff24b5ffc3ca5a16be4483c816756dac00"
+          },
+          "build-manifest.json": {
+            "bytes": 902,
+            "sha256": "f5bc3b151d2c883e81864491cbb29b63e22ceeaf817b258561d3a47626ee6db5"
+          }
+        },
+        "mainJsSha256": "b7a60996b51c914d49b45884c24fd2ad770a03faa5700395a33dcb0a207ebc5e",
+        "buildManifestSha256": "f5bc3b151d2c883e81864491cbb29b63e22ceeaf817b258561d3a47626ee6db5"
+      },
+      "fixtureSource": {
+        "path": "/var/tmp/xui-p4-independent-perf-48b4133-20261215/fixture-source",
+        "files": 7,
+        "sha256": "bcdde037e77ddb9583903535396ad9d012eb12876504b9249668b3b97915cb6e"
+      },
+      "url": "http://127.0.0.1:15117",
+      "command": [
+        "taskset",
+        "-c",
+        "0-3",
+        "/home/xun/.local/share/pnpm/store/v11/links/@/node/24.21.0/e35729bb729d6b655db974b9fbe0b33af952a1a7a99bc7e573e84ff299f98a7e/node_modules/node/bin/node",
+        "/home/xun/orca/workspaces/xui/xui-p4-grid-terminal/docs/release/xui-2.0-p4/scripts/collect-browser-perf.mjs",
+        "single",
+        "48b41337e20c3676979a49cc5ad8281fac9299c7",
+        "measured-1",
+        "1"
+      ],
+      "env": {
+        "X_FIXTURE_BASE": "http://127.0.0.1:15117",
+        "X_EVIDENCE_DIR": "/var/tmp/xui-p4-independent-perf-48b4133-20261215/official-paired/batch-1/runs/independent-official-batch-1-measured-pair-02-after"
+      },
+      "collector": {
+        "file": "scripts/collect-browser-perf.mjs",
+        "sha256": "13a09f107a9bbb8aa046c48412442f455602823f28b6d2356192af7468f3e35b"
+      },
+      "startedAt": "2026-12-15T21:49:29.456Z",
+      "endedAt": "2026-12-15T21:50:38.663Z",
+      "rawStartedAt": "2026-12-15T21:49:29.823Z",
+      "rawEndedAt": "2026-12-15T21:50:38.593Z",
+      "loadavgBefore": [
+        1.95,
+        1.21,
+        1.31
+      ],
+      "loadavgAfter": [
+        1.58,
+        1.26,
+        1.32
+      ],
+      "rawEnvironmentLoadavg": [
+        1.95,
+        1.21,
+        1.31
+      ],
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "exitCode": 0,
+      "log": "runs/independent-official-batch-1-measured-pair-02-after/run.log",
+      "logSha256": "b7225593756b4a6dbb0bc7753cc48d9a1a0272dacf9316634eb219cd291c727a",
+      "measured": "runs/independent-official-batch-1-measured-pair-02-after/browser-metrics/measured-1.json",
+      "measuredSha256": "cd6df08421a1c9afec633db1ecf2191c1557e6be0b20f9e6862934f12b779abd",
+      "summary": {
+        "mountToVisibleMs": 11.800000011920929,
+        "scrollFrameCount": 210,
+        "scrollFrameP50Ms": 16.699999999999818,
+        "scrollFrameP95Ms": 16.700000000000273,
+        "scrollFrameMaxMs": 33.299999999999955,
+        "droppedFramesEstimate": 2,
+        "scrollMountedRows": 31,
+        "scrollUniqueIds": 31,
+        "scrollContiguous": true,
+        "rt20Ticks": 600,
+        "rt20PublishP50Ms": 1.699999988079071,
+        "rt20PublishP95Ms": 14.199999988079071,
+        "rt20DomMutationP50Ms": 14,
+        "rt20DomMutationP95Ms": 16.100000023841858,
+        "rt20MountedRows": 40,
+        "rt20SubscriptionPeak": 80,
+        "rt250Ticks": 120,
+        "rt250PublishP50Ms": 1.2000000178813934,
+        "rt250PublishP95Ms": 1.5,
+        "rt250DomMutationP50Ms": 5.5,
+        "rt250DomMutationP95Ms": 6.484999996423721,
+        "dragMoves": 20,
+        "dragMoveP50Ms": 0.19999998807907104,
+        "dragMutationP50Ms": 14.5,
+        "pageErrors": 0,
+        "consoleErrors": 0,
+        "error": null
+      }
+    },
+    {
+      "runId": "independent-official-batch-1-measured-pair-02-baseline",
+      "kind": "measured",
+      "pair": 2,
+      "variant": "baseline",
+      "orderPosition": "after-first",
+      "productSourceSha": "5d2ce999990d53d77396937b6df602fb64682de9",
+      "fixture": {
+        "path": "/var/tmp/xui-p4-81-baseline-5d2ce99-20261214/fixture-dist",
+        "files": {
+          "index.html": {
+            "bytes": 363,
+            "sha256": "8557e6bbf5038f4629e1e6506ed3e94cd04dee40cb2e38ccd60ba1f5e8c1c607"
+          },
+          "main.js": {
+            "bytes": 764492,
+            "sha256": "1009d7e5b9170b20bdd1935c9e8dc4982e7ffd86d725d4c9355dc78a5f116462"
+          },
+          "main.css": {
+            "bytes": 122763,
+            "sha256": "43e83964fc8da35fc7931b093fc5d24d1d90a09c7690e74cf4f3bc33c5eb3195"
+          },
+          "build-manifest.json": {
+            "bytes": 932,
+            "sha256": "74817ed0a00843333d34708ba783865e0429d4e2dd2a1e8d399c1b86647510d5"
+          }
+        },
+        "mainJsSha256": "1009d7e5b9170b20bdd1935c9e8dc4982e7ffd86d725d4c9355dc78a5f116462",
+        "buildManifestSha256": "74817ed0a00843333d34708ba783865e0429d4e2dd2a1e8d399c1b86647510d5"
+      },
+      "fixtureSource": {
+        "path": "/var/tmp/xui-p4-independent-perf-48b4133-20261215/fixture-source",
+        "files": 7,
+        "sha256": "bcdde037e77ddb9583903535396ad9d012eb12876504b9249668b3b97915cb6e"
+      },
+      "url": "http://127.0.0.1:15110",
+      "command": [
+        "taskset",
+        "-c",
+        "0-3",
+        "/home/xun/.local/share/pnpm/store/v11/links/@/node/24.21.0/e35729bb729d6b655db974b9fbe0b33af952a1a7a99bc7e573e84ff299f98a7e/node_modules/node/bin/node",
+        "/home/xun/orca/workspaces/xui/xui-p4-grid-terminal/docs/release/xui-2.0-p4/scripts/collect-browser-perf.mjs",
+        "single",
+        "5d2ce999990d53d77396937b6df602fb64682de9",
+        "measured-1",
+        "1"
+      ],
+      "env": {
+        "X_FIXTURE_BASE": "http://127.0.0.1:15110",
+        "X_EVIDENCE_DIR": "/var/tmp/xui-p4-independent-perf-48b4133-20261215/official-paired/batch-1/runs/independent-official-batch-1-measured-pair-02-baseline"
+      },
+      "collector": {
+        "file": "scripts/collect-browser-perf.mjs",
+        "sha256": "13a09f107a9bbb8aa046c48412442f455602823f28b6d2356192af7468f3e35b"
+      },
+      "startedAt": "2026-12-15T21:50:38.669Z",
+      "endedAt": "2026-12-15T21:51:47.640Z",
+      "rawStartedAt": "2026-12-15T21:50:39.061Z",
+      "rawEndedAt": "2026-12-15T21:51:47.593Z",
+      "loadavgBefore": [
+        1.58,
+        1.26,
+        1.32
+      ],
+      "loadavgAfter": [
+        1.08,
+        1.17,
+        1.28
+      ],
+      "rawEnvironmentLoadavg": [
+        1.58,
+        1.26,
+        1.32
+      ],
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "exitCode": 0,
+      "log": "runs/independent-official-batch-1-measured-pair-02-baseline/run.log",
+      "logSha256": "c7be7b57f02ebdfd279cd0faf393401dde537e3c4aa4ca0c0442753683687311",
+      "measured": "runs/independent-official-batch-1-measured-pair-02-baseline/browser-metrics/measured-1.json",
+      "measuredSha256": "7c3e5fa678828adb3823ef4c1dbfa217465648577cc42663daecb64c85d7ac22",
+      "summary": {
+        "mountToVisibleMs": 11,
+        "scrollFrameCount": 210,
+        "scrollFrameP50Ms": 16.699999999999818,
+        "scrollFrameP95Ms": 16.700000000000273,
+        "scrollFrameMaxMs": 33.5,
+        "droppedFramesEstimate": 3,
+        "scrollMountedRows": 31,
+        "scrollUniqueIds": 31,
+        "scrollContiguous": true,
+        "rt20Ticks": 600,
+        "rt20PublishP50Ms": 4.5999999940395355,
+        "rt20PublishP95Ms": 6.0999999940395355,
+        "rt20DomMutationP50Ms": 14.700000002980232,
+        "rt20DomMutationP95Ms": 16.19999998807907,
+        "rt20MountedRows": 39,
+        "rt20SubscriptionPeak": 78,
+        "rt250Ticks": 120,
+        "rt250PublishP50Ms": 1.100000023841858,
+        "rt250PublishP95Ms": 1.405000005662441,
+        "rt250DomMutationP50Ms": 3.699999988079071,
+        "rt250DomMutationP95Ms": 4.284999987483024,
+        "dragMoves": 20,
+        "dragMoveP50Ms": 0.09999999403953552,
+        "dragMutationP50Ms": 13.75,
+        "pageErrors": 0,
+        "consoleErrors": 0,
+        "error": null
+      }
+    },
+    {
+      "runId": "independent-official-batch-1-measured-pair-03-baseline",
+      "kind": "measured",
+      "pair": 3,
+      "variant": "baseline",
+      "orderPosition": "baseline-first",
+      "productSourceSha": "5d2ce999990d53d77396937b6df602fb64682de9",
+      "fixture": {
+        "path": "/var/tmp/xui-p4-81-baseline-5d2ce99-20261214/fixture-dist",
+        "files": {
+          "index.html": {
+            "bytes": 363,
+            "sha256": "8557e6bbf5038f4629e1e6506ed3e94cd04dee40cb2e38ccd60ba1f5e8c1c607"
+          },
+          "main.js": {
+            "bytes": 764492,
+            "sha256": "1009d7e5b9170b20bdd1935c9e8dc4982e7ffd86d725d4c9355dc78a5f116462"
+          },
+          "main.css": {
+            "bytes": 122763,
+            "sha256": "43e83964fc8da35fc7931b093fc5d24d1d90a09c7690e74cf4f3bc33c5eb3195"
+          },
+          "build-manifest.json": {
+            "bytes": 932,
+            "sha256": "74817ed0a00843333d34708ba783865e0429d4e2dd2a1e8d399c1b86647510d5"
+          }
+        },
+        "mainJsSha256": "1009d7e5b9170b20bdd1935c9e8dc4982e7ffd86d725d4c9355dc78a5f116462",
+        "buildManifestSha256": "74817ed0a00843333d34708ba783865e0429d4e2dd2a1e8d399c1b86647510d5"
+      },
+      "fixtureSource": {
+        "path": "/var/tmp/xui-p4-independent-perf-48b4133-20261215/fixture-source",
+        "files": 7,
+        "sha256": "bcdde037e77ddb9583903535396ad9d012eb12876504b9249668b3b97915cb6e"
+      },
+      "url": "http://127.0.0.1:15110",
+      "command": [
+        "taskset",
+        "-c",
+        "0-3",
+        "/home/xun/.local/share/pnpm/store/v11/links/@/node/24.21.0/e35729bb729d6b655db974b9fbe0b33af952a1a7a99bc7e573e84ff299f98a7e/node_modules/node/bin/node",
+        "/home/xun/orca/workspaces/xui/xui-p4-grid-terminal/docs/release/xui-2.0-p4/scripts/collect-browser-perf.mjs",
+        "single",
+        "5d2ce999990d53d77396937b6df602fb64682de9",
+        "measured-1",
+        "1"
+      ],
+      "env": {
+        "X_FIXTURE_BASE": "http://127.0.0.1:15110",
+        "X_EVIDENCE_DIR": "/var/tmp/xui-p4-independent-perf-48b4133-20261215/official-paired/batch-1/runs/independent-official-batch-1-measured-pair-03-baseline"
+      },
+      "collector": {
+        "file": "scripts/collect-browser-perf.mjs",
+        "sha256": "13a09f107a9bbb8aa046c48412442f455602823f28b6d2356192af7468f3e35b"
+      },
+      "startedAt": "2026-12-15T21:51:47.644Z",
+      "endedAt": "2026-12-15T21:52:56.663Z",
+      "rawStartedAt": "2026-12-15T21:51:48.021Z",
+      "rawEndedAt": "2026-12-15T21:52:56.614Z",
+      "loadavgBefore": [
+        1.08,
+        1.17,
+        1.28
+      ],
+      "loadavgAfter": [
+        1.03,
+        1.15,
+        1.26
+      ],
+      "rawEnvironmentLoadavg": [
+        1.08,
+        1.17,
+        1.28
+      ],
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "exitCode": 0,
+      "log": "runs/independent-official-batch-1-measured-pair-03-baseline/run.log",
+      "logSha256": "3dac4bf772d92a8e8507a8def02c0809b19c68681d5bb2ac74583b0f4008f55d",
+      "measured": "runs/independent-official-batch-1-measured-pair-03-baseline/browser-metrics/measured-1.json",
+      "measuredSha256": "6c7bd6106a586ffa398fe83e3d56be585e9caa8dd0b05871a7ce88c4ac3c5575",
+      "summary": {
+        "mountToVisibleMs": 12,
+        "scrollFrameCount": 210,
+        "scrollFrameP50Ms": 16.699999999999818,
+        "scrollFrameP95Ms": 16.700000000000273,
+        "scrollFrameMaxMs": 33.29999999999973,
+        "droppedFramesEstimate": 1,
+        "scrollMountedRows": 31,
+        "scrollUniqueIds": 31,
+        "scrollContiguous": true,
+        "rt20Ticks": 600,
+        "rt20PublishP50Ms": 6.749999985098839,
+        "rt20PublishP95Ms": 13.800000011920929,
+        "rt20DomMutationP50Ms": 14.599999994039536,
+        "rt20DomMutationP95Ms": 16.19999998807907,
+        "rt20MountedRows": 39,
+        "rt20SubscriptionPeak": 78,
+        "rt250Ticks": 120,
+        "rt250PublishP50Ms": 1.199999988079071,
+        "rt250PublishP95Ms": 1.604999993741512,
+        "rt250DomMutationP50Ms": 4.4000000059604645,
+        "rt250DomMutationP95Ms": 4.9000000059604645,
+        "dragMoves": 20,
+        "dragMoveP50Ms": 0.15000000596046448,
+        "dragMutationP50Ms": 14,
+        "pageErrors": 0,
+        "consoleErrors": 0,
+        "error": null
+      }
+    },
+    {
+      "runId": "independent-official-batch-1-measured-pair-03-after",
+      "kind": "measured",
+      "pair": 3,
+      "variant": "after",
+      "orderPosition": "baseline-first",
+      "productSourceSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+      "fixture": {
+        "path": "/var/tmp/xui-p4-after-48b4133/fixture-dist",
+        "files": {
+          "index.html": {
+            "bytes": 363,
+            "sha256": "8557e6bbf5038f4629e1e6506ed3e94cd04dee40cb2e38ccd60ba1f5e8c1c607"
+          },
+          "main.js": {
+            "bytes": 770221,
+            "sha256": "b7a60996b51c914d49b45884c24fd2ad770a03faa5700395a33dcb0a207ebc5e"
+          },
+          "main.css": {
+            "bytes": 126572,
+            "sha256": "e65ae7f2e01e5345116e2c7253aaabff24b5ffc3ca5a16be4483c816756dac00"
+          },
+          "build-manifest.json": {
+            "bytes": 902,
+            "sha256": "f5bc3b151d2c883e81864491cbb29b63e22ceeaf817b258561d3a47626ee6db5"
+          }
+        },
+        "mainJsSha256": "b7a60996b51c914d49b45884c24fd2ad770a03faa5700395a33dcb0a207ebc5e",
+        "buildManifestSha256": "f5bc3b151d2c883e81864491cbb29b63e22ceeaf817b258561d3a47626ee6db5"
+      },
+      "fixtureSource": {
+        "path": "/var/tmp/xui-p4-independent-perf-48b4133-20261215/fixture-source",
+        "files": 7,
+        "sha256": "bcdde037e77ddb9583903535396ad9d012eb12876504b9249668b3b97915cb6e"
+      },
+      "url": "http://127.0.0.1:15117",
+      "command": [
+        "taskset",
+        "-c",
+        "0-3",
+        "/home/xun/.local/share/pnpm/store/v11/links/@/node/24.21.0/e35729bb729d6b655db974b9fbe0b33af952a1a7a99bc7e573e84ff299f98a7e/node_modules/node/bin/node",
+        "/home/xun/orca/workspaces/xui/xui-p4-grid-terminal/docs/release/xui-2.0-p4/scripts/collect-browser-perf.mjs",
+        "single",
+        "48b41337e20c3676979a49cc5ad8281fac9299c7",
+        "measured-1",
+        "1"
+      ],
+      "env": {
+        "X_FIXTURE_BASE": "http://127.0.0.1:15117",
+        "X_EVIDENCE_DIR": "/var/tmp/xui-p4-independent-perf-48b4133-20261215/official-paired/batch-1/runs/independent-official-batch-1-measured-pair-03-after"
+      },
+      "collector": {
+        "file": "scripts/collect-browser-perf.mjs",
+        "sha256": "13a09f107a9bbb8aa046c48412442f455602823f28b6d2356192af7468f3e35b"
+      },
+      "startedAt": "2026-12-15T21:52:56.667Z",
+      "endedAt": "2026-12-15T21:54:05.926Z",
+      "rawStartedAt": "2026-12-15T21:52:57.058Z",
+      "rawEndedAt": "2026-12-15T21:54:05.868Z",
+      "loadavgBefore": [
+        1.03,
+        1.15,
+        1.26
+      ],
+      "loadavgAfter": [
+        1.04,
+        1.1,
+        1.24
+      ],
+      "rawEnvironmentLoadavg": [
+        1.03,
+        1.15,
+        1.26
+      ],
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "exitCode": 0,
+      "log": "runs/independent-official-batch-1-measured-pair-03-after/run.log",
+      "logSha256": "1402e5d3c924b69bbb5caec79a26a96e7addd0612f657c6e66c2182c102098db",
+      "measured": "runs/independent-official-batch-1-measured-pair-03-after/browser-metrics/measured-1.json",
+      "measuredSha256": "2856e9b1bea04191a2d6262c57633f4cff8aa7daae7e9f83549f7c6b73233462",
+      "summary": {
+        "mountToVisibleMs": 12,
+        "scrollFrameCount": 210,
+        "scrollFrameP50Ms": 16.699999999999818,
+        "scrollFrameP95Ms": 16.799999999999727,
+        "scrollFrameMaxMs": 33.29999999999973,
+        "droppedFramesEstimate": 1,
+        "scrollMountedRows": 31,
+        "scrollUniqueIds": 31,
+        "scrollContiguous": true,
+        "rt20Ticks": 600,
+        "rt20PublishP50Ms": 1.2999999970197678,
+        "rt20PublishP95Ms": 2.2999999821186066,
+        "rt20DomMutationP50Ms": 15.200000017881393,
+        "rt20DomMutationP95Ms": 16.5,
+        "rt20MountedRows": 40,
+        "rt20SubscriptionPeak": 80,
+        "rt250Ticks": 120,
+        "rt250PublishP50Ms": 1.2999999821186066,
+        "rt250PublishP95Ms": 1.6099999934434885,
+        "rt250DomMutationP50Ms": 10.5,
+        "rt250DomMutationP95Ms": 11.099999994039536,
+        "dragMoves": 20,
+        "dragMoveP50Ms": 0.10000002384185791,
+        "dragMutationP50Ms": 14.850000008940697,
+        "pageErrors": 0,
+        "consoleErrors": 0,
+        "error": null
+      }
+    },
+    {
+      "runId": "independent-official-batch-1-measured-pair-04-after",
+      "kind": "measured",
+      "pair": 4,
+      "variant": "after",
+      "orderPosition": "after-first",
+      "productSourceSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+      "fixture": {
+        "path": "/var/tmp/xui-p4-after-48b4133/fixture-dist",
+        "files": {
+          "index.html": {
+            "bytes": 363,
+            "sha256": "8557e6bbf5038f4629e1e6506ed3e94cd04dee40cb2e38ccd60ba1f5e8c1c607"
+          },
+          "main.js": {
+            "bytes": 770221,
+            "sha256": "b7a60996b51c914d49b45884c24fd2ad770a03faa5700395a33dcb0a207ebc5e"
+          },
+          "main.css": {
+            "bytes": 126572,
+            "sha256": "e65ae7f2e01e5345116e2c7253aaabff24b5ffc3ca5a16be4483c816756dac00"
+          },
+          "build-manifest.json": {
+            "bytes": 902,
+            "sha256": "f5bc3b151d2c883e81864491cbb29b63e22ceeaf817b258561d3a47626ee6db5"
+          }
+        },
+        "mainJsSha256": "b7a60996b51c914d49b45884c24fd2ad770a03faa5700395a33dcb0a207ebc5e",
+        "buildManifestSha256": "f5bc3b151d2c883e81864491cbb29b63e22ceeaf817b258561d3a47626ee6db5"
+      },
+      "fixtureSource": {
+        "path": "/var/tmp/xui-p4-independent-perf-48b4133-20261215/fixture-source",
+        "files": 7,
+        "sha256": "bcdde037e77ddb9583903535396ad9d012eb12876504b9249668b3b97915cb6e"
+      },
+      "url": "http://127.0.0.1:15117",
+      "command": [
+        "taskset",
+        "-c",
+        "0-3",
+        "/home/xun/.local/share/pnpm/store/v11/links/@/node/24.21.0/e35729bb729d6b655db974b9fbe0b33af952a1a7a99bc7e573e84ff299f98a7e/node_modules/node/bin/node",
+        "/home/xun/orca/workspaces/xui/xui-p4-grid-terminal/docs/release/xui-2.0-p4/scripts/collect-browser-perf.mjs",
+        "single",
+        "48b41337e20c3676979a49cc5ad8281fac9299c7",
+        "measured-1",
+        "1"
+      ],
+      "env": {
+        "X_FIXTURE_BASE": "http://127.0.0.1:15117",
+        "X_EVIDENCE_DIR": "/var/tmp/xui-p4-independent-perf-48b4133-20261215/official-paired/batch-1/runs/independent-official-batch-1-measured-pair-04-after"
+      },
+      "collector": {
+        "file": "scripts/collect-browser-perf.mjs",
+        "sha256": "13a09f107a9bbb8aa046c48412442f455602823f28b6d2356192af7468f3e35b"
+      },
+      "startedAt": "2026-12-15T21:54:05.931Z",
+      "endedAt": "2026-12-15T21:55:15.147Z",
+      "rawStartedAt": "2026-12-15T21:54:06.307Z",
+      "rawEndedAt": "2026-12-15T21:55:15.099Z",
+      "loadavgBefore": [
+        1.04,
+        1.1,
+        1.24
+      ],
+      "loadavgAfter": [
+        0.92,
+        1.04,
+        1.2
+      ],
+      "rawEnvironmentLoadavg": [
+        1.04,
+        1.1,
+        1.24
+      ],
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "exitCode": 0,
+      "log": "runs/independent-official-batch-1-measured-pair-04-after/run.log",
+      "logSha256": "018e1ab0b19067e0edf13f07d310feeaa2476a2d7c8bc915b49a6dfe900236b2",
+      "measured": "runs/independent-official-batch-1-measured-pair-04-after/browser-metrics/measured-1.json",
+      "measuredSha256": "eb536d5adf609605db3afbd3878e1f070e3aeca83848570f1a10a85961bd306d",
+      "summary": {
+        "mountToVisibleMs": 12,
+        "scrollFrameCount": 210,
+        "scrollFrameP50Ms": 16.699999999999818,
+        "scrollFrameP95Ms": 16.700000000000273,
+        "scrollFrameMaxMs": 33.40000000000009,
+        "droppedFramesEstimate": 1,
+        "scrollMountedRows": 31,
+        "scrollUniqueIds": 31,
+        "scrollContiguous": true,
+        "rt20Ticks": 600,
+        "rt20PublishP50Ms": 1.800000011920929,
+        "rt20PublishP95Ms": 11.5,
+        "rt20DomMutationP50Ms": 14.300000011920929,
+        "rt20DomMutationP95Ms": 16.099999994039536,
+        "rt20MountedRows": 40,
+        "rt20SubscriptionPeak": 80,
+        "rt250Ticks": 120,
+        "rt250PublishP50Ms": 1.2000000178813934,
+        "rt250PublishP95Ms": 1.7000000178813934,
+        "rt250DomMutationP50Ms": 6.850000008940697,
+        "rt250DomMutationP95Ms": 8.400000005960464,
+        "dragMoves": 20,
+        "dragMoveP50Ms": 0.19999998807907104,
+        "dragMutationP50Ms": 14.700000017881393,
+        "pageErrors": 0,
+        "consoleErrors": 0,
+        "error": null
+      }
+    },
+    {
+      "runId": "independent-official-batch-1-measured-pair-04-baseline",
+      "kind": "measured",
+      "pair": 4,
+      "variant": "baseline",
+      "orderPosition": "after-first",
+      "productSourceSha": "5d2ce999990d53d77396937b6df602fb64682de9",
+      "fixture": {
+        "path": "/var/tmp/xui-p4-81-baseline-5d2ce99-20261214/fixture-dist",
+        "files": {
+          "index.html": {
+            "bytes": 363,
+            "sha256": "8557e6bbf5038f4629e1e6506ed3e94cd04dee40cb2e38ccd60ba1f5e8c1c607"
+          },
+          "main.js": {
+            "bytes": 764492,
+            "sha256": "1009d7e5b9170b20bdd1935c9e8dc4982e7ffd86d725d4c9355dc78a5f116462"
+          },
+          "main.css": {
+            "bytes": 122763,
+            "sha256": "43e83964fc8da35fc7931b093fc5d24d1d90a09c7690e74cf4f3bc33c5eb3195"
+          },
+          "build-manifest.json": {
+            "bytes": 932,
+            "sha256": "74817ed0a00843333d34708ba783865e0429d4e2dd2a1e8d399c1b86647510d5"
+          }
+        },
+        "mainJsSha256": "1009d7e5b9170b20bdd1935c9e8dc4982e7ffd86d725d4c9355dc78a5f116462",
+        "buildManifestSha256": "74817ed0a00843333d34708ba783865e0429d4e2dd2a1e8d399c1b86647510d5"
+      },
+      "fixtureSource": {
+        "path": "/var/tmp/xui-p4-independent-perf-48b4133-20261215/fixture-source",
+        "files": 7,
+        "sha256": "bcdde037e77ddb9583903535396ad9d012eb12876504b9249668b3b97915cb6e"
+      },
+      "url": "http://127.0.0.1:15110",
+      "command": [
+        "taskset",
+        "-c",
+        "0-3",
+        "/home/xun/.local/share/pnpm/store/v11/links/@/node/24.21.0/e35729bb729d6b655db974b9fbe0b33af952a1a7a99bc7e573e84ff299f98a7e/node_modules/node/bin/node",
+        "/home/xun/orca/workspaces/xui/xui-p4-grid-terminal/docs/release/xui-2.0-p4/scripts/collect-browser-perf.mjs",
+        "single",
+        "5d2ce999990d53d77396937b6df602fb64682de9",
+        "measured-1",
+        "1"
+      ],
+      "env": {
+        "X_FIXTURE_BASE": "http://127.0.0.1:15110",
+        "X_EVIDENCE_DIR": "/var/tmp/xui-p4-independent-perf-48b4133-20261215/official-paired/batch-1/runs/independent-official-batch-1-measured-pair-04-baseline"
+      },
+      "collector": {
+        "file": "scripts/collect-browser-perf.mjs",
+        "sha256": "13a09f107a9bbb8aa046c48412442f455602823f28b6d2356192af7468f3e35b"
+      },
+      "startedAt": "2026-12-15T21:55:15.152Z",
+      "endedAt": "2026-12-15T21:56:24.110Z",
+      "rawStartedAt": "2026-12-15T21:55:15.537Z",
+      "rawEndedAt": "2026-12-15T21:56:24.063Z",
+      "loadavgBefore": [
+        0.92,
+        1.04,
+        1.2
+      ],
+      "loadavgAfter": [
+        0.43,
+        0.86,
+        1.13
+      ],
+      "rawEnvironmentLoadavg": [
+        0.92,
+        1.04,
+        1.2
+      ],
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "exitCode": 0,
+      "log": "runs/independent-official-batch-1-measured-pair-04-baseline/run.log",
+      "logSha256": "46d6b91c1bd4f0fc35ec3805b5698b20ed099a4581a5e5971affcc0de1db74d5",
+      "measured": "runs/independent-official-batch-1-measured-pair-04-baseline/browser-metrics/measured-1.json",
+      "measuredSha256": "955773aa75398319ad2f36db1c3a289a970d41ed06fe2dbd37856ae1ae97dcd5",
+      "summary": {
+        "mountToVisibleMs": 11.299999982118607,
+        "scrollFrameCount": 210,
+        "scrollFrameP50Ms": 16.699999999999818,
+        "scrollFrameP95Ms": 16.700000000000273,
+        "scrollFrameMaxMs": 33.40000000000009,
+        "droppedFramesEstimate": 1,
+        "scrollMountedRows": 31,
+        "scrollUniqueIds": 31,
+        "scrollContiguous": true,
+        "rt20Ticks": 600,
+        "rt20PublishP50Ms": 11.399999976158142,
+        "rt20PublishP95Ms": 12.799999982118607,
+        "rt20DomMutationP50Ms": 14.599999994039536,
+        "rt20DomMutationP95Ms": 16.19999998807907,
+        "rt20MountedRows": 39,
+        "rt20SubscriptionPeak": 78,
+        "rt250Ticks": 120,
+        "rt250PublishP50Ms": 1.199999988079071,
+        "rt250PublishP95Ms": 1.5,
+        "rt250DomMutationP50Ms": 3.699999988079071,
+        "rt250DomMutationP95Ms": 4.200000013411045,
+        "dragMoves": 20,
+        "dragMoveP50Ms": 0.15000000596046448,
+        "dragMutationP50Ms": 13.599999994039536,
+        "pageErrors": 0,
+        "consoleErrors": 0,
+        "error": null
+      }
+    },
+    {
+      "runId": "independent-official-batch-1-measured-pair-05-baseline",
+      "kind": "measured",
+      "pair": 5,
+      "variant": "baseline",
+      "orderPosition": "baseline-first",
+      "productSourceSha": "5d2ce999990d53d77396937b6df602fb64682de9",
+      "fixture": {
+        "path": "/var/tmp/xui-p4-81-baseline-5d2ce99-20261214/fixture-dist",
+        "files": {
+          "index.html": {
+            "bytes": 363,
+            "sha256": "8557e6bbf5038f4629e1e6506ed3e94cd04dee40cb2e38ccd60ba1f5e8c1c607"
+          },
+          "main.js": {
+            "bytes": 764492,
+            "sha256": "1009d7e5b9170b20bdd1935c9e8dc4982e7ffd86d725d4c9355dc78a5f116462"
+          },
+          "main.css": {
+            "bytes": 122763,
+            "sha256": "43e83964fc8da35fc7931b093fc5d24d1d90a09c7690e74cf4f3bc33c5eb3195"
+          },
+          "build-manifest.json": {
+            "bytes": 932,
+            "sha256": "74817ed0a00843333d34708ba783865e0429d4e2dd2a1e8d399c1b86647510d5"
+          }
+        },
+        "mainJsSha256": "1009d7e5b9170b20bdd1935c9e8dc4982e7ffd86d725d4c9355dc78a5f116462",
+        "buildManifestSha256": "74817ed0a00843333d34708ba783865e0429d4e2dd2a1e8d399c1b86647510d5"
+      },
+      "fixtureSource": {
+        "path": "/var/tmp/xui-p4-independent-perf-48b4133-20261215/fixture-source",
+        "files": 7,
+        "sha256": "bcdde037e77ddb9583903535396ad9d012eb12876504b9249668b3b97915cb6e"
+      },
+      "url": "http://127.0.0.1:15110",
+      "command": [
+        "taskset",
+        "-c",
+        "0-3",
+        "/home/xun/.local/share/pnpm/store/v11/links/@/node/24.21.0/e35729bb729d6b655db974b9fbe0b33af952a1a7a99bc7e573e84ff299f98a7e/node_modules/node/bin/node",
+        "/home/xun/orca/workspaces/xui/xui-p4-grid-terminal/docs/release/xui-2.0-p4/scripts/collect-browser-perf.mjs",
+        "single",
+        "5d2ce999990d53d77396937b6df602fb64682de9",
+        "measured-1",
+        "1"
+      ],
+      "env": {
+        "X_FIXTURE_BASE": "http://127.0.0.1:15110",
+        "X_EVIDENCE_DIR": "/var/tmp/xui-p4-independent-perf-48b4133-20261215/official-paired/batch-1/runs/independent-official-batch-1-measured-pair-05-baseline"
+      },
+      "collector": {
+        "file": "scripts/collect-browser-perf.mjs",
+        "sha256": "13a09f107a9bbb8aa046c48412442f455602823f28b6d2356192af7468f3e35b"
+      },
+      "startedAt": "2026-12-15T21:56:24.115Z",
+      "endedAt": "2026-12-15T21:57:32.981Z",
+      "rawStartedAt": "2026-12-15T21:56:24.494Z",
+      "rawEndedAt": "2026-12-15T21:57:32.933Z",
+      "loadavgBefore": [
+        0.43,
+        0.86,
+        1.13
+      ],
+      "loadavgAfter": [
+        0.77,
+        0.88,
+        1.11
+      ],
+      "rawEnvironmentLoadavg": [
+        0.56,
+        0.88,
+        1.13
+      ],
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "exitCode": 0,
+      "log": "runs/independent-official-batch-1-measured-pair-05-baseline/run.log",
+      "logSha256": "4b40596c73cd43ffbf9bc0faf166c4f70a63525e19e1043f83943000a5287241",
+      "measured": "runs/independent-official-batch-1-measured-pair-05-baseline/browser-metrics/measured-1.json",
+      "measuredSha256": "2e35e74a1bc4a276482ef6cf1bba8a934ff7043b0ef616c69eb8e48d0a897d89",
+      "summary": {
+        "mountToVisibleMs": 10.599999994039536,
+        "scrollFrameCount": 210,
+        "scrollFrameP50Ms": 16.699999999999818,
+        "scrollFrameP95Ms": 16.700000000000273,
+        "scrollFrameMaxMs": 33.29999999999973,
+        "droppedFramesEstimate": 1,
+        "scrollMountedRows": 31,
+        "scrollUniqueIds": 31,
+        "scrollContiguous": true,
+        "rt20Ticks": 600,
+        "rt20PublishP50Ms": 5.649999991059303,
+        "rt20PublishP95Ms": 11.099999994039536,
+        "rt20DomMutationP50Ms": 14.700000017881393,
+        "rt20DomMutationP95Ms": 16.240000015497206,
+        "rt20MountedRows": 39,
+        "rt20SubscriptionPeak": 78,
+        "rt250Ticks": 120,
+        "rt250PublishP50Ms": 1.2000000029802322,
+        "rt250PublishP95Ms": 1.5999999940395355,
+        "rt250DomMutationP50Ms": 4.300000011920929,
+        "rt250DomMutationP95Ms": 4.800000011920929,
+        "dragMoves": 20,
+        "dragMoveP50Ms": 0.09999999403953552,
+        "dragMutationP50Ms": 14,
+        "pageErrors": 0,
+        "consoleErrors": 0,
+        "error": null
+      }
+    },
+    {
+      "runId": "independent-official-batch-1-measured-pair-05-after",
+      "kind": "measured",
+      "pair": 5,
+      "variant": "after",
+      "orderPosition": "baseline-first",
+      "productSourceSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+      "fixture": {
+        "path": "/var/tmp/xui-p4-after-48b4133/fixture-dist",
+        "files": {
+          "index.html": {
+            "bytes": 363,
+            "sha256": "8557e6bbf5038f4629e1e6506ed3e94cd04dee40cb2e38ccd60ba1f5e8c1c607"
+          },
+          "main.js": {
+            "bytes": 770221,
+            "sha256": "b7a60996b51c914d49b45884c24fd2ad770a03faa5700395a33dcb0a207ebc5e"
+          },
+          "main.css": {
+            "bytes": 126572,
+            "sha256": "e65ae7f2e01e5345116e2c7253aaabff24b5ffc3ca5a16be4483c816756dac00"
+          },
+          "build-manifest.json": {
+            "bytes": 902,
+            "sha256": "f5bc3b151d2c883e81864491cbb29b63e22ceeaf817b258561d3a47626ee6db5"
+          }
+        },
+        "mainJsSha256": "b7a60996b51c914d49b45884c24fd2ad770a03faa5700395a33dcb0a207ebc5e",
+        "buildManifestSha256": "f5bc3b151d2c883e81864491cbb29b63e22ceeaf817b258561d3a47626ee6db5"
+      },
+      "fixtureSource": {
+        "path": "/var/tmp/xui-p4-independent-perf-48b4133-20261215/fixture-source",
+        "files": 7,
+        "sha256": "bcdde037e77ddb9583903535396ad9d012eb12876504b9249668b3b97915cb6e"
+      },
+      "url": "http://127.0.0.1:15117",
+      "command": [
+        "taskset",
+        "-c",
+        "0-3",
+        "/home/xun/.local/share/pnpm/store/v11/links/@/node/24.21.0/e35729bb729d6b655db974b9fbe0b33af952a1a7a99bc7e573e84ff299f98a7e/node_modules/node/bin/node",
+        "/home/xun/orca/workspaces/xui/xui-p4-grid-terminal/docs/release/xui-2.0-p4/scripts/collect-browser-perf.mjs",
+        "single",
+        "48b41337e20c3676979a49cc5ad8281fac9299c7",
+        "measured-1",
+        "1"
+      ],
+      "env": {
+        "X_FIXTURE_BASE": "http://127.0.0.1:15117",
+        "X_EVIDENCE_DIR": "/var/tmp/xui-p4-independent-perf-48b4133-20261215/official-paired/batch-1/runs/independent-official-batch-1-measured-pair-05-after"
+      },
+      "collector": {
+        "file": "scripts/collect-browser-perf.mjs",
+        "sha256": "13a09f107a9bbb8aa046c48412442f455602823f28b6d2356192af7468f3e35b"
+      },
+      "startedAt": "2026-12-15T21:57:32.985Z",
+      "endedAt": "2026-12-15T21:58:42.075Z",
+      "rawStartedAt": "2026-12-15T21:57:33.356Z",
+      "rawEndedAt": "2026-12-15T21:58:42.011Z",
+      "loadavgBefore": [
+        0.77,
+        0.88,
+        1.11
+      ],
+      "loadavgAfter": [
+        0.48,
+        0.79,
+        1.06
+      ],
+      "rawEnvironmentLoadavg": [
+        0.77,
+        0.88,
+        1.11
+      ],
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "exitCode": 0,
+      "log": "runs/independent-official-batch-1-measured-pair-05-after/run.log",
+      "logSha256": "59db0213d2efd52d1992ba035cf6b02aaf15b6908b245de9b4fca31e80953e0a",
+      "measured": "runs/independent-official-batch-1-measured-pair-05-after/browser-metrics/measured-1.json",
+      "measuredSha256": "70f195bc53fc5cbcaad2c8f02aa6a9caefa81e9c0c975741a4d6d25af7a582bd",
+      "summary": {
+        "mountToVisibleMs": 11.299999982118607,
+        "scrollFrameCount": 210,
+        "scrollFrameP50Ms": 16.699999999999818,
+        "scrollFrameP95Ms": 16.800000000000132,
+        "scrollFrameMaxMs": 33.40000000000009,
+        "droppedFramesEstimate": 1,
+        "scrollMountedRows": 31,
+        "scrollUniqueIds": 31,
+        "scrollContiguous": true,
+        "rt20Ticks": 600,
+        "rt20PublishP50Ms": 15.900000005960464,
+        "rt20PublishP95Ms": 17.400000005960464,
+        "rt20DomMutationP50Ms": 15.5,
+        "rt20DomMutationP95Ms": 16.099999994039536,
+        "rt20MountedRows": 40,
+        "rt20SubscriptionPeak": 80,
+        "rt250Ticks": 120,
+        "rt250PublishP50Ms": 1.2999999821186066,
+        "rt250PublishP95Ms": 1.5,
+        "rt250DomMutationP50Ms": 9.699999988079071,
+        "rt250DomMutationP95Ms": 10.10000001937151,
+        "dragMoves": 20,
+        "dragMoveP50Ms": 0.19999998807907104,
+        "dragMutationP50Ms": 14.800000011920929,
+        "pageErrors": 0,
+        "consoleErrors": 0,
+        "error": null
+      }
+    }
+  ],
+  "variantAggregate": {
+    "baseline": {
+      "rounds": 5,
+      "metrics": {
+        "mountToVisibleMs": {
+          "n": 5,
+          "mean": 11.22,
+          "median": 11.2,
+          "p95": 11.86,
+          "min": 10.6,
+          "max": 12
+        },
+        "scrollFrameP50Ms": {
+          "n": 5,
+          "mean": 16.7,
+          "median": 16.7,
+          "p95": 16.7,
+          "min": 16.7,
+          "max": 16.7
+        },
+        "scrollFrameP95Ms": {
+          "n": 5,
+          "mean": 16.711,
+          "median": 16.7,
+          "p95": 16.744,
+          "min": 16.7,
+          "max": 16.755
+        },
+        "scrollFrameMaxMs": {
+          "n": 5,
+          "mean": 33.36,
+          "median": 33.3,
+          "p95": 33.48,
+          "min": 33.3,
+          "max": 33.5
+        },
+        "droppedFramesEstimate": {
+          "n": 5,
+          "mean": 1.4,
+          "median": 1,
+          "p95": 2.6,
+          "min": 1,
+          "max": 3
+        },
+        "rt20Ticks": {
+          "n": 5,
+          "mean": 600,
+          "median": 600,
+          "p95": 600,
+          "min": 600,
+          "max": 600
+        },
+        "rt20PublishP50Ms": {
+          "n": 5,
+          "mean": 7.8,
+          "median": 6.75,
+          "p95": 11.24,
+          "min": 4.6,
+          "max": 11.4
+        },
+        "rt20PublishP95Ms": {
+          "n": 5,
+          "mean": 11.16,
+          "median": 12,
+          "p95": 13.6,
+          "min": 6.1,
+          "max": 13.8
+        },
+        "rt20DomMutationP50Ms": {
+          "n": 5,
+          "mean": 14.42,
+          "median": 14.6,
+          "p95": 14.7,
+          "min": 13.5,
+          "max": 14.7
+        },
+        "rt20DomMutationP95Ms": {
+          "n": 5,
+          "mean": 16.217,
+          "median": 16.2,
+          "p95": 16.244,
+          "min": 16.2,
+          "max": 16.245
+        },
+        "rt20MountedRows": {
+          "n": 5,
+          "mean": 39.2,
+          "median": 39,
+          "p95": 39.8,
+          "min": 39,
+          "max": 40
+        },
+        "rt20SubscriptionPeak": {
+          "n": 5,
+          "mean": 78.4,
+          "median": 78,
+          "p95": 79.6,
+          "min": 78,
+          "max": 80
+        },
+        "rt250Ticks": {
+          "n": 5,
+          "mean": 120,
+          "median": 120,
+          "p95": 120,
+          "min": 120,
+          "max": 120
+        },
+        "rt250PublishP50Ms": {
+          "n": 5,
+          "mean": 1.18,
+          "median": 1.2,
+          "p95": 1.2,
+          "min": 1.1,
+          "max": 1.2
+        },
+        "rt250PublishP95Ms": {
+          "n": 5,
+          "mean": 1.542,
+          "median": 1.6,
+          "p95": 1.604,
+          "min": 1.405,
+          "max": 1.605
+        },
+        "rt250DomMutationP50Ms": {
+          "n": 5,
+          "mean": 6.04,
+          "median": 4.3,
+          "p95": 12.16,
+          "min": 3.7,
+          "max": 14.1
+        },
+        "rt250DomMutationP95Ms": {
+          "n": 5,
+          "mean": 6.557,
+          "median": 4.8,
+          "p95": 12.66,
+          "min": 4.2,
+          "max": 14.6
+        },
+        "dragMoves": {
+          "n": 5,
+          "mean": 20,
+          "median": 20,
+          "p95": 20,
+          "min": 20,
+          "max": 20
+        },
+        "dragMoveP50Ms": {
+          "n": 5,
+          "mean": 0.12,
+          "median": 0.1,
+          "p95": 0.15,
+          "min": 0.1,
+          "max": 0.15
+        },
+        "dragMutationP50Ms": {
+          "n": 5,
+          "mean": 13.91,
+          "median": 14,
+          "p95": 14.16,
+          "min": 13.6,
+          "max": 14.2
+        },
+        "pageErrors": {
+          "n": 5,
+          "mean": 0,
+          "median": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0
+        },
+        "consoleErrors": {
+          "n": 5,
+          "mean": 0,
+          "median": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0
+        }
+      },
+      "rawTraceBytes": 0
+    },
+    "after": {
+      "rounds": 5,
+      "metrics": {
+        "mountToVisibleMs": {
+          "n": 5,
+          "mean": 11.92,
+          "median": 12,
+          "p95": 12.4,
+          "min": 11.3,
+          "max": 12.5
+        },
+        "scrollFrameP50Ms": {
+          "n": 5,
+          "mean": 16.7,
+          "median": 16.7,
+          "p95": 16.7,
+          "min": 16.7,
+          "max": 16.7
+        },
+        "scrollFrameP95Ms": {
+          "n": 5,
+          "mean": 16.74,
+          "median": 16.7,
+          "p95": 16.8,
+          "min": 16.7,
+          "max": 16.8
+        },
+        "scrollFrameMaxMs": {
+          "n": 5,
+          "mean": 33.34,
+          "median": 33.3,
+          "p95": 33.4,
+          "min": 33.3,
+          "max": 33.4
+        },
+        "droppedFramesEstimate": {
+          "n": 5,
+          "mean": 1.2,
+          "median": 1,
+          "p95": 1.8,
+          "min": 1,
+          "max": 2
+        },
+        "rt20Ticks": {
+          "n": 5,
+          "mean": 600,
+          "median": 600,
+          "p95": 600,
+          "min": 600,
+          "max": 600
+        },
+        "rt20PublishP50Ms": {
+          "n": 5,
+          "mean": 4.4,
+          "median": 1.7,
+          "p95": 13.08,
+          "min": 1.3,
+          "max": 15.9
+        },
+        "rt20PublishP95Ms": {
+          "n": 5,
+          "mean": 12.62,
+          "median": 14.2,
+          "p95": 17.64,
+          "min": 2.3,
+          "max": 17.7
+        },
+        "rt20DomMutationP50Ms": {
+          "n": 5,
+          "mean": 14.92,
+          "median": 15.2,
+          "p95": 15.58,
+          "min": 14,
+          "max": 15.6
+        },
+        "rt20DomMutationP95Ms": {
+          "n": 5,
+          "mean": 16.18,
+          "median": 16.1,
+          "p95": 16.42,
+          "min": 16.1,
+          "max": 16.5
+        },
+        "rt20MountedRows": {
+          "n": 5,
+          "mean": 40,
+          "median": 40,
+          "p95": 40,
+          "min": 40,
+          "max": 40
+        },
+        "rt20SubscriptionPeak": {
+          "n": 5,
+          "mean": 80,
+          "median": 80,
+          "p95": 80,
+          "min": 80,
+          "max": 80
+        },
+        "rt250Ticks": {
+          "n": 5,
+          "mean": 120,
+          "median": 120,
+          "p95": 120,
+          "min": 120,
+          "max": 120
+        },
+        "rt250PublishP50Ms": {
+          "n": 5,
+          "mean": 1.26,
+          "median": 1.3,
+          "p95": 1.3,
+          "min": 1.2,
+          "max": 1.3
+        },
+        "rt250PublishP95Ms": {
+          "n": 5,
+          "mean": 1.602,
+          "median": 1.61,
+          "p95": 1.7,
+          "min": 1.5,
+          "max": 1.7
+        },
+        "rt250DomMutationP50Ms": {
+          "n": 5,
+          "mean": 9.59,
+          "median": 9.7,
+          "p95": 14.42,
+          "min": 5.5,
+          "max": 15.4
+        },
+        "rt250DomMutationP95Ms": {
+          "n": 5,
+          "mean": 10.434,
+          "median": 10.1,
+          "p95": 15.088,
+          "min": 6.485,
+          "max": 16.085
+        },
+        "dragMoves": {
+          "n": 5,
+          "mean": 20,
+          "median": 20,
+          "p95": 20,
+          "min": 20,
+          "max": 20
+        },
+        "dragMoveP50Ms": {
+          "n": 5,
+          "mean": 0.16,
+          "median": 0.2,
+          "p95": 0.2,
+          "min": 0.1,
+          "max": 0.2
+        },
+        "dragMutationP50Ms": {
+          "n": 5,
+          "mean": 14.75,
+          "median": 14.8,
+          "p95": 14.89,
+          "min": 14.5,
+          "max": 14.9
+        },
+        "pageErrors": {
+          "n": 5,
+          "mean": 0,
+          "median": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0
+        },
+        "consoleErrors": {
+          "n": 5,
+          "mean": 0,
+          "median": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0
+        }
+      },
+      "rawTraceBytes": 0
+    }
+  },
+  "paired": {
+    "mountToVisibleMs": {
+      "rows": [
+        {
+          "pair": 1,
+          "baseline": 11.2,
+          "after": 12.5,
+          "absoluteDelta": 1.3,
+          "deltaPct": 11.6071
+        },
+        {
+          "pair": 2,
+          "baseline": 11,
+          "after": 11.8,
+          "absoluteDelta": 0.8,
+          "deltaPct": 7.2727
+        },
+        {
+          "pair": 3,
+          "baseline": 12,
+          "after": 12,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        },
+        {
+          "pair": 4,
+          "baseline": 11.3,
+          "after": 12,
+          "absoluteDelta": 0.7,
+          "deltaPct": 6.1947
+        },
+        {
+          "pair": 5,
+          "baseline": 10.6,
+          "after": 11.3,
+          "absoluteDelta": 0.7,
+          "deltaPct": 6.6038
+        }
+      ],
+      "denominator": 5,
+      "over10Pct": 1,
+      "strictlyFasterOver10Pct": 0,
+      "negativeDeltaPct": 0,
+      "absoluteDeltaMean": 0.7,
+      "absoluteDeltaMedian": 0.7,
+      "baselineMedian": 11.2,
+      "afterMedian": 12,
+      "medianDeltaPct": 7.1429
+    },
+    "scrollFrameP50Ms": {
+      "rows": [
+        {
+          "pair": 1,
+          "baseline": 16.7,
+          "after": 16.7,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        },
+        {
+          "pair": 2,
+          "baseline": 16.7,
+          "after": 16.7,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        },
+        {
+          "pair": 3,
+          "baseline": 16.7,
+          "after": 16.7,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        },
+        {
+          "pair": 4,
+          "baseline": 16.7,
+          "after": 16.7,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        },
+        {
+          "pair": 5,
+          "baseline": 16.7,
+          "after": 16.7,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        }
+      ],
+      "denominator": 5,
+      "over10Pct": 0,
+      "strictlyFasterOver10Pct": 0,
+      "negativeDeltaPct": 0,
+      "absoluteDeltaMean": 0,
+      "absoluteDeltaMedian": 0,
+      "baselineMedian": 16.7,
+      "afterMedian": 16.7,
+      "medianDeltaPct": 0
+    },
+    "scrollFrameP95Ms": {
+      "rows": [
+        {
+          "pair": 1,
+          "baseline": 16.755,
+          "after": 16.7,
+          "absoluteDelta": -0.055,
+          "deltaPct": -0.3283
+        },
+        {
+          "pair": 2,
+          "baseline": 16.7,
+          "after": 16.7,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        },
+        {
+          "pair": 3,
+          "baseline": 16.7,
+          "after": 16.8,
+          "absoluteDelta": 0.1,
+          "deltaPct": 0.5988
+        },
+        {
+          "pair": 4,
+          "baseline": 16.7,
+          "after": 16.7,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        },
+        {
+          "pair": 5,
+          "baseline": 16.7,
+          "after": 16.8,
+          "absoluteDelta": 0.1,
+          "deltaPct": 0.5988
+        }
+      ],
+      "denominator": 5,
+      "over10Pct": 0,
+      "strictlyFasterOver10Pct": 0,
+      "negativeDeltaPct": 1,
+      "absoluteDeltaMean": 0.029,
+      "absoluteDeltaMedian": 0,
+      "baselineMedian": 16.7,
+      "afterMedian": 16.7,
+      "medianDeltaPct": 0
+    },
+    "scrollFrameMaxMs": {
+      "rows": [
+        {
+          "pair": 1,
+          "baseline": 33.3,
+          "after": 33.3,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        },
+        {
+          "pair": 2,
+          "baseline": 33.5,
+          "after": 33.3,
+          "absoluteDelta": -0.2,
+          "deltaPct": -0.597
+        },
+        {
+          "pair": 3,
+          "baseline": 33.3,
+          "after": 33.3,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        },
+        {
+          "pair": 4,
+          "baseline": 33.4,
+          "after": 33.4,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        },
+        {
+          "pair": 5,
+          "baseline": 33.3,
+          "after": 33.4,
+          "absoluteDelta": 0.1,
+          "deltaPct": 0.3003
+        }
+      ],
+      "denominator": 5,
+      "over10Pct": 0,
+      "strictlyFasterOver10Pct": 0,
+      "negativeDeltaPct": 1,
+      "absoluteDeltaMean": -0.02,
+      "absoluteDeltaMedian": 0,
+      "baselineMedian": 33.3,
+      "afterMedian": 33.3,
+      "medianDeltaPct": 0
+    },
+    "droppedFramesEstimate": {
+      "rows": [
+        {
+          "pair": 1,
+          "baseline": 1,
+          "after": 1,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        },
+        {
+          "pair": 2,
+          "baseline": 3,
+          "after": 2,
+          "absoluteDelta": -1,
+          "deltaPct": -33.3333
+        },
+        {
+          "pair": 3,
+          "baseline": 1,
+          "after": 1,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        },
+        {
+          "pair": 4,
+          "baseline": 1,
+          "after": 1,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        },
+        {
+          "pair": 5,
+          "baseline": 1,
+          "after": 1,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        }
+      ],
+      "denominator": 5,
+      "over10Pct": 0,
+      "strictlyFasterOver10Pct": 1,
+      "negativeDeltaPct": 1,
+      "absoluteDeltaMean": -0.2,
+      "absoluteDeltaMedian": 0,
+      "baselineMedian": 1,
+      "afterMedian": 1,
+      "medianDeltaPct": 0
+    },
+    "rt20Ticks": {
+      "rows": [
+        {
+          "pair": 1,
+          "baseline": 600,
+          "after": 600,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        },
+        {
+          "pair": 2,
+          "baseline": 600,
+          "after": 600,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        },
+        {
+          "pair": 3,
+          "baseline": 600,
+          "after": 600,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        },
+        {
+          "pair": 4,
+          "baseline": 600,
+          "after": 600,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        },
+        {
+          "pair": 5,
+          "baseline": 600,
+          "after": 600,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        }
+      ],
+      "denominator": 5,
+      "over10Pct": 0,
+      "strictlyFasterOver10Pct": 0,
+      "negativeDeltaPct": 0,
+      "absoluteDeltaMean": 0,
+      "absoluteDeltaMedian": 0,
+      "baselineMedian": 600,
+      "afterMedian": 600,
+      "medianDeltaPct": 0
+    },
+    "rt20PublishP50Ms": {
+      "rows": [
+        {
+          "pair": 1,
+          "baseline": 10.6,
+          "after": 1.3,
+          "absoluteDelta": -9.3,
+          "deltaPct": -87.7358
+        },
+        {
+          "pair": 2,
+          "baseline": 4.6,
+          "after": 1.7,
+          "absoluteDelta": -2.9,
+          "deltaPct": -63.0435
+        },
+        {
+          "pair": 3,
+          "baseline": 6.75,
+          "after": 1.3,
+          "absoluteDelta": -5.45,
+          "deltaPct": -80.7407
+        },
+        {
+          "pair": 4,
+          "baseline": 11.4,
+          "after": 1.8,
+          "absoluteDelta": -9.6,
+          "deltaPct": -84.2105
+        },
+        {
+          "pair": 5,
+          "baseline": 5.65,
+          "after": 15.9,
+          "absoluteDelta": 10.25,
+          "deltaPct": 181.4159
+        }
+      ],
+      "denominator": 5,
+      "over10Pct": 1,
+      "strictlyFasterOver10Pct": 4,
+      "negativeDeltaPct": 4,
+      "absoluteDeltaMean": -3.4,
+      "absoluteDeltaMedian": -5.45,
+      "baselineMedian": 6.75,
+      "afterMedian": 1.7,
+      "medianDeltaPct": -74.8148
+    },
+    "rt20PublishP95Ms": {
+      "rows": [
+        {
+          "pair": 1,
+          "baseline": 12,
+          "after": 17.7,
+          "absoluteDelta": 5.7,
+          "deltaPct": 47.5
+        },
+        {
+          "pair": 2,
+          "baseline": 6.1,
+          "after": 14.2,
+          "absoluteDelta": 8.1,
+          "deltaPct": 132.7869
+        },
+        {
+          "pair": 3,
+          "baseline": 13.8,
+          "after": 2.3,
+          "absoluteDelta": -11.5,
+          "deltaPct": -83.3333
+        },
+        {
+          "pair": 4,
+          "baseline": 12.8,
+          "after": 11.5,
+          "absoluteDelta": -1.3,
+          "deltaPct": -10.1562
+        },
+        {
+          "pair": 5,
+          "baseline": 11.1,
+          "after": 17.4,
+          "absoluteDelta": 6.3,
+          "deltaPct": 56.7568
+        }
+      ],
+      "denominator": 5,
+      "over10Pct": 3,
+      "strictlyFasterOver10Pct": 2,
+      "negativeDeltaPct": 2,
+      "absoluteDeltaMean": 1.46,
+      "absoluteDeltaMedian": 5.7,
+      "baselineMedian": 12,
+      "afterMedian": 14.2,
+      "medianDeltaPct": 18.3333
+    },
+    "rt20DomMutationP50Ms": {
+      "rows": [
+        {
+          "pair": 1,
+          "baseline": 13.5,
+          "after": 15.6,
+          "absoluteDelta": 2.1,
+          "deltaPct": 15.5556
+        },
+        {
+          "pair": 2,
+          "baseline": 14.7,
+          "after": 14,
+          "absoluteDelta": -0.7,
+          "deltaPct": -4.7619
+        },
+        {
+          "pair": 3,
+          "baseline": 14.6,
+          "after": 15.2,
+          "absoluteDelta": 0.6,
+          "deltaPct": 4.1096
+        },
+        {
+          "pair": 4,
+          "baseline": 14.6,
+          "after": 14.3,
+          "absoluteDelta": -0.3,
+          "deltaPct": -2.0548
+        },
+        {
+          "pair": 5,
+          "baseline": 14.7,
+          "after": 15.5,
+          "absoluteDelta": 0.8,
+          "deltaPct": 5.4422
+        }
+      ],
+      "denominator": 5,
+      "over10Pct": 1,
+      "strictlyFasterOver10Pct": 0,
+      "negativeDeltaPct": 2,
+      "absoluteDeltaMean": 0.5,
+      "absoluteDeltaMedian": 0.6,
+      "baselineMedian": 14.6,
+      "afterMedian": 15.2,
+      "medianDeltaPct": 4.1096
+    },
+    "rt20DomMutationP95Ms": {
+      "rows": [
+        {
+          "pair": 1,
+          "baseline": 16.245,
+          "after": 16.1,
+          "absoluteDelta": -0.145,
+          "deltaPct": -0.8926
+        },
+        {
+          "pair": 2,
+          "baseline": 16.2,
+          "after": 16.1,
+          "absoluteDelta": -0.1,
+          "deltaPct": -0.6173
+        },
+        {
+          "pair": 3,
+          "baseline": 16.2,
+          "after": 16.5,
+          "absoluteDelta": 0.3,
+          "deltaPct": 1.8519
+        },
+        {
+          "pair": 4,
+          "baseline": 16.2,
+          "after": 16.1,
+          "absoluteDelta": -0.1,
+          "deltaPct": -0.6173
+        },
+        {
+          "pair": 5,
+          "baseline": 16.24,
+          "after": 16.1,
+          "absoluteDelta": -0.14,
+          "deltaPct": -0.8621
+        }
+      ],
+      "denominator": 5,
+      "over10Pct": 0,
+      "strictlyFasterOver10Pct": 0,
+      "negativeDeltaPct": 4,
+      "absoluteDeltaMean": -0.037,
+      "absoluteDeltaMedian": -0.1,
+      "baselineMedian": 16.2,
+      "afterMedian": 16.1,
+      "medianDeltaPct": -0.6173
+    },
+    "rt20MountedRows": {
+      "rows": [
+        {
+          "pair": 1,
+          "baseline": 40,
+          "after": 40,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        },
+        {
+          "pair": 2,
+          "baseline": 39,
+          "after": 40,
+          "absoluteDelta": 1,
+          "deltaPct": 2.5641
+        },
+        {
+          "pair": 3,
+          "baseline": 39,
+          "after": 40,
+          "absoluteDelta": 1,
+          "deltaPct": 2.5641
+        },
+        {
+          "pair": 4,
+          "baseline": 39,
+          "after": 40,
+          "absoluteDelta": 1,
+          "deltaPct": 2.5641
+        },
+        {
+          "pair": 5,
+          "baseline": 39,
+          "after": 40,
+          "absoluteDelta": 1,
+          "deltaPct": 2.5641
+        }
+      ],
+      "denominator": 5,
+      "over10Pct": 0,
+      "strictlyFasterOver10Pct": 0,
+      "negativeDeltaPct": 0,
+      "absoluteDeltaMean": 0.8,
+      "absoluteDeltaMedian": 1,
+      "baselineMedian": 39,
+      "afterMedian": 40,
+      "medianDeltaPct": 2.5641
+    },
+    "rt20SubscriptionPeak": {
+      "rows": [
+        {
+          "pair": 1,
+          "baseline": 80,
+          "after": 80,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        },
+        {
+          "pair": 2,
+          "baseline": 78,
+          "after": 80,
+          "absoluteDelta": 2,
+          "deltaPct": 2.5641
+        },
+        {
+          "pair": 3,
+          "baseline": 78,
+          "after": 80,
+          "absoluteDelta": 2,
+          "deltaPct": 2.5641
+        },
+        {
+          "pair": 4,
+          "baseline": 78,
+          "after": 80,
+          "absoluteDelta": 2,
+          "deltaPct": 2.5641
+        },
+        {
+          "pair": 5,
+          "baseline": 78,
+          "after": 80,
+          "absoluteDelta": 2,
+          "deltaPct": 2.5641
+        }
+      ],
+      "denominator": 5,
+      "over10Pct": 0,
+      "strictlyFasterOver10Pct": 0,
+      "negativeDeltaPct": 0,
+      "absoluteDeltaMean": 1.6,
+      "absoluteDeltaMedian": 2,
+      "baselineMedian": 78,
+      "afterMedian": 80,
+      "medianDeltaPct": 2.5641
+    },
+    "rt250Ticks": {
+      "rows": [
+        {
+          "pair": 1,
+          "baseline": 120,
+          "after": 120,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        },
+        {
+          "pair": 2,
+          "baseline": 120,
+          "after": 120,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        },
+        {
+          "pair": 3,
+          "baseline": 120,
+          "after": 120,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        },
+        {
+          "pair": 4,
+          "baseline": 120,
+          "after": 120,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        },
+        {
+          "pair": 5,
+          "baseline": 120,
+          "after": 120,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        }
+      ],
+      "denominator": 5,
+      "over10Pct": 0,
+      "strictlyFasterOver10Pct": 0,
+      "negativeDeltaPct": 0,
+      "absoluteDeltaMean": 0,
+      "absoluteDeltaMedian": 0,
+      "baselineMedian": 120,
+      "afterMedian": 120,
+      "medianDeltaPct": 0
+    },
+    "rt250PublishP50Ms": {
+      "rows": [
+        {
+          "pair": 1,
+          "baseline": 1.2,
+          "after": 1.3,
+          "absoluteDelta": 0.1,
+          "deltaPct": 8.3333
+        },
+        {
+          "pair": 2,
+          "baseline": 1.1,
+          "after": 1.2,
+          "absoluteDelta": 0.1,
+          "deltaPct": 9.0909
+        },
+        {
+          "pair": 3,
+          "baseline": 1.2,
+          "after": 1.3,
+          "absoluteDelta": 0.1,
+          "deltaPct": 8.3333
+        },
+        {
+          "pair": 4,
+          "baseline": 1.2,
+          "after": 1.2,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        },
+        {
+          "pair": 5,
+          "baseline": 1.2,
+          "after": 1.3,
+          "absoluteDelta": 0.1,
+          "deltaPct": 8.3333
+        }
+      ],
+      "denominator": 5,
+      "over10Pct": 0,
+      "strictlyFasterOver10Pct": 0,
+      "negativeDeltaPct": 0,
+      "absoluteDeltaMean": 0.08,
+      "absoluteDeltaMedian": 0.1,
+      "baselineMedian": 1.2,
+      "afterMedian": 1.3,
+      "medianDeltaPct": 8.3333
+    },
+    "rt250PublishP95Ms": {
+      "rows": [
+        {
+          "pair": 1,
+          "baseline": 1.6,
+          "after": 1.7,
+          "absoluteDelta": 0.1,
+          "deltaPct": 6.25
+        },
+        {
+          "pair": 2,
+          "baseline": 1.405,
+          "after": 1.5,
+          "absoluteDelta": 0.095,
+          "deltaPct": 6.7616
+        },
+        {
+          "pair": 3,
+          "baseline": 1.605,
+          "after": 1.61,
+          "absoluteDelta": 0.005,
+          "deltaPct": 0.3115
+        },
+        {
+          "pair": 4,
+          "baseline": 1.5,
+          "after": 1.7,
+          "absoluteDelta": 0.2,
+          "deltaPct": 13.3333
+        },
+        {
+          "pair": 5,
+          "baseline": 1.6,
+          "after": 1.5,
+          "absoluteDelta": -0.1,
+          "deltaPct": -6.25
+        }
+      ],
+      "denominator": 5,
+      "over10Pct": 1,
+      "strictlyFasterOver10Pct": 0,
+      "negativeDeltaPct": 1,
+      "absoluteDeltaMean": 0.06,
+      "absoluteDeltaMedian": 0.095,
+      "baselineMedian": 1.6,
+      "afterMedian": 1.61,
+      "medianDeltaPct": 0.625
+    },
+    "rt250DomMutationP50Ms": {
+      "rows": [
+        {
+          "pair": 1,
+          "baseline": 14.1,
+          "after": 15.4,
+          "absoluteDelta": 1.3,
+          "deltaPct": 9.2199
+        },
+        {
+          "pair": 2,
+          "baseline": 3.7,
+          "after": 5.5,
+          "absoluteDelta": 1.8,
+          "deltaPct": 48.6486
+        },
+        {
+          "pair": 3,
+          "baseline": 4.4,
+          "after": 10.5,
+          "absoluteDelta": 6.1,
+          "deltaPct": 138.6364
+        },
+        {
+          "pair": 4,
+          "baseline": 3.7,
+          "after": 6.85,
+          "absoluteDelta": 3.15,
+          "deltaPct": 85.1351
+        },
+        {
+          "pair": 5,
+          "baseline": 4.3,
+          "after": 9.7,
+          "absoluteDelta": 5.4,
+          "deltaPct": 125.5814
+        }
+      ],
+      "denominator": 5,
+      "over10Pct": 4,
+      "strictlyFasterOver10Pct": 0,
+      "negativeDeltaPct": 0,
+      "absoluteDeltaMean": 3.55,
+      "absoluteDeltaMedian": 3.15,
+      "baselineMedian": 4.3,
+      "afterMedian": 9.7,
+      "medianDeltaPct": 125.5814
+    },
+    "rt250DomMutationP95Ms": {
+      "rows": [
+        {
+          "pair": 1,
+          "baseline": 14.6,
+          "after": 16.085,
+          "absoluteDelta": 1.485,
+          "deltaPct": 10.1712
+        },
+        {
+          "pair": 2,
+          "baseline": 4.285,
+          "after": 6.485,
+          "absoluteDelta": 2.2,
+          "deltaPct": 51.3419
+        },
+        {
+          "pair": 3,
+          "baseline": 4.9,
+          "after": 11.1,
+          "absoluteDelta": 6.2,
+          "deltaPct": 126.5306
+        },
+        {
+          "pair": 4,
+          "baseline": 4.2,
+          "after": 8.4,
+          "absoluteDelta": 4.2,
+          "deltaPct": 100
+        },
+        {
+          "pair": 5,
+          "baseline": 4.8,
+          "after": 10.1,
+          "absoluteDelta": 5.3,
+          "deltaPct": 110.4167
+        }
+      ],
+      "denominator": 5,
+      "over10Pct": 5,
+      "strictlyFasterOver10Pct": 0,
+      "negativeDeltaPct": 0,
+      "absoluteDeltaMean": 3.877,
+      "absoluteDeltaMedian": 4.2,
+      "baselineMedian": 4.8,
+      "afterMedian": 10.1,
+      "medianDeltaPct": 110.4167
+    },
+    "dragMoves": {
+      "rows": [
+        {
+          "pair": 1,
+          "baseline": 20,
+          "after": 20,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        },
+        {
+          "pair": 2,
+          "baseline": 20,
+          "after": 20,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        },
+        {
+          "pair": 3,
+          "baseline": 20,
+          "after": 20,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        },
+        {
+          "pair": 4,
+          "baseline": 20,
+          "after": 20,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        },
+        {
+          "pair": 5,
+          "baseline": 20,
+          "after": 20,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        }
+      ],
+      "denominator": 5,
+      "over10Pct": 0,
+      "strictlyFasterOver10Pct": 0,
+      "negativeDeltaPct": 0,
+      "absoluteDeltaMean": 0,
+      "absoluteDeltaMedian": 0,
+      "baselineMedian": 20,
+      "afterMedian": 20,
+      "medianDeltaPct": 0
+    },
+    "dragMoveP50Ms": {
+      "rows": [
+        {
+          "pair": 1,
+          "baseline": 0.1,
+          "after": 0.1,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        },
+        {
+          "pair": 2,
+          "baseline": 0.1,
+          "after": 0.2,
+          "absoluteDelta": 0.1,
+          "deltaPct": 100
+        },
+        {
+          "pair": 3,
+          "baseline": 0.15,
+          "after": 0.1,
+          "absoluteDelta": -0.05,
+          "deltaPct": -33.3333
+        },
+        {
+          "pair": 4,
+          "baseline": 0.15,
+          "after": 0.2,
+          "absoluteDelta": 0.05,
+          "deltaPct": 33.3333
+        },
+        {
+          "pair": 5,
+          "baseline": 0.1,
+          "after": 0.2,
+          "absoluteDelta": 0.1,
+          "deltaPct": 100
+        }
+      ],
+      "denominator": 5,
+      "over10Pct": 3,
+      "strictlyFasterOver10Pct": 1,
+      "negativeDeltaPct": 1,
+      "absoluteDeltaMean": 0.04,
+      "absoluteDeltaMedian": 0.05,
+      "baselineMedian": 0.1,
+      "afterMedian": 0.2,
+      "medianDeltaPct": 100
+    },
+    "dragMutationP50Ms": {
+      "rows": [
+        {
+          "pair": 1,
+          "baseline": 14.2,
+          "after": 14.9,
+          "absoluteDelta": 0.7,
+          "deltaPct": 4.9296
+        },
+        {
+          "pair": 2,
+          "baseline": 13.75,
+          "after": 14.5,
+          "absoluteDelta": 0.75,
+          "deltaPct": 5.4545
+        },
+        {
+          "pair": 3,
+          "baseline": 14,
+          "after": 14.85,
+          "absoluteDelta": 0.85,
+          "deltaPct": 6.0714
+        },
+        {
+          "pair": 4,
+          "baseline": 13.6,
+          "after": 14.7,
+          "absoluteDelta": 1.1,
+          "deltaPct": 8.0882
+        },
+        {
+          "pair": 5,
+          "baseline": 14,
+          "after": 14.8,
+          "absoluteDelta": 0.8,
+          "deltaPct": 5.7143
+        }
+      ],
+      "denominator": 5,
+      "over10Pct": 0,
+      "strictlyFasterOver10Pct": 0,
+      "negativeDeltaPct": 0,
+      "absoluteDeltaMean": 0.84,
+      "absoluteDeltaMedian": 0.8,
+      "baselineMedian": 14,
+      "afterMedian": 14.8,
+      "medianDeltaPct": 5.7143
+    },
+    "pageErrors": {
+      "rows": [
+        {
+          "pair": 1,
+          "baseline": 0,
+          "after": 0,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        },
+        {
+          "pair": 2,
+          "baseline": 0,
+          "after": 0,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        },
+        {
+          "pair": 3,
+          "baseline": 0,
+          "after": 0,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        },
+        {
+          "pair": 4,
+          "baseline": 0,
+          "after": 0,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        },
+        {
+          "pair": 5,
+          "baseline": 0,
+          "after": 0,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        }
+      ],
+      "denominator": 5,
+      "over10Pct": 0,
+      "strictlyFasterOver10Pct": 0,
+      "negativeDeltaPct": 0,
+      "absoluteDeltaMean": 0,
+      "absoluteDeltaMedian": 0,
+      "baselineMedian": 0,
+      "afterMedian": 0,
+      "medianDeltaPct": 0
+    },
+    "consoleErrors": {
+      "rows": [
+        {
+          "pair": 1,
+          "baseline": 0,
+          "after": 0,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        },
+        {
+          "pair": 2,
+          "baseline": 0,
+          "after": 0,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        },
+        {
+          "pair": 3,
+          "baseline": 0,
+          "after": 0,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        },
+        {
+          "pair": 4,
+          "baseline": 0,
+          "after": 0,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        },
+        {
+          "pair": 5,
+          "baseline": 0,
+          "after": 0,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        }
+      ],
+      "denominator": 5,
+      "over10Pct": 0,
+      "strictlyFasterOver10Pct": 0,
+      "negativeDeltaPct": 0,
+      "absoluteDeltaMean": 0,
+      "absoluteDeltaMedian": 0,
+      "baselineMedian": 0,
+      "afterMedian": 0,
+      "medianDeltaPct": 0
+    }
+  },
+  "notes": {
+    "screening": "Paired same-environment evidence; carry loadavg per round. 20Hz publish p50 remains phase-sensitive; dropped frame definition matches collector sum(max(0, round(delta/(1000/60))-1)).",
+    "sourceBinding": "Each run has run-meta.json and run.log beside raw browser-metrics/measured-1.json with matching SHA-256 hashes recorded in this manifest; raw collector JSON is preserved unchanged."
+  }
+}

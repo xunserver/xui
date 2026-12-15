@@ -1,0 +1,17 @@
+{"runId":"independent-phase-control-20hz-batch-1-warmup-pair-00-baseline","variant":"baseline","pair":0,"kind":"warmup","error":"no","measuredTicks":56,"mutations":49,"loadavgBefore":[0.7,0.75,0.92],"loadavgAfter":[1.05,0.82,0.94]}
+{"runId":"independent-phase-control-20hz-batch-1-warmup-pair-00-after","variant":"after","pair":0,"kind":"warmup","error":"no","measuredTicks":56,"mutations":49,"loadavgBefore":[1.05,0.82,0.94],"loadavgAfter":[0.96,0.81,0.93]}
+{"runId":"independent-phase-control-20hz-batch-1-measured-pair-01-baseline","variant":"baseline","pair":1,"kind":"measured","error":"no","measuredTicks":56,"mutations":49,"loadavgBefore":[0.96,0.81,0.93],"loadavgAfter":[0.97,0.81,0.93]}
+{"runId":"independent-phase-control-20hz-batch-1-measured-pair-01-after","variant":"after","pair":1,"kind":"measured","error":"no","measuredTicks":56,"mutations":49,"loadavgBefore":[0.97,0.81,0.93],"loadavgAfter":[0.89,0.8,0.93]}
+{"runId":"independent-phase-control-20hz-batch-1-measured-pair-02-after","variant":"after","pair":2,"kind":"measured","error":"no","measuredTicks":56,"mutations":49,"loadavgBefore":[0.89,0.8,0.93],"loadavgAfter":[0.82,0.79,0.92]}
+{"runId":"independent-phase-control-20hz-batch-1-measured-pair-02-baseline","variant":"baseline","pair":2,"kind":"measured","error":"no","measuredTicks":56,"mutations":49,"loadavgBefore":[0.82,0.79,0.92],"loadavgAfter":[0.75,0.77,0.92]}
+{"runId":"independent-phase-control-20hz-batch-1-measured-pair-03-baseline","variant":"baseline","pair":3,"kind":"measured","error":"no","measuredTicks":56,"mutations":49,"loadavgBefore":[0.75,0.77,0.92],"loadavgAfter":[0.69,0.76,0.91]}
+{"runId":"independent-phase-control-20hz-batch-1-measured-pair-03-after","variant":"after","pair":3,"kind":"measured","error":"no","measuredTicks":56,"mutations":49,"loadavgBefore":[0.69,0.76,0.91],"loadavgAfter":[0.64,0.75,0.91]}
+{"runId":"independent-phase-control-20hz-batch-1-measured-pair-04-after","variant":"after","pair":4,"kind":"measured","error":"no","measuredTicks":56,"mutations":49,"loadavgBefore":[0.64,0.75,0.91],"loadavgAfter":[0.58,0.73,0.9]}
+{"runId":"independent-phase-control-20hz-batch-1-measured-pair-04-baseline","variant":"baseline","pair":4,"kind":"measured","error":"no","measuredTicks":56,"mutations":49,"loadavgBefore":[0.58,0.73,0.9],"loadavgAfter":[0.54,0.72,0.9]}
+{"runId":"independent-phase-control-20hz-batch-1-measured-pair-05-baseline","variant":"baseline","pair":5,"kind":"measured","error":"no","measuredTicks":56,"mutations":49,"loadavgBefore":[0.54,0.72,0.9],"loadavgAfter":[0.66,0.74,0.9]}
+{"runId":"independent-phase-control-20hz-batch-1-measured-pair-05-after","variant":"after","pair":5,"kind":"measured","error":"no","measuredTicks":56,"mutations":49,"loadavgBefore":[0.66,0.74,0.9],"loadavgAfter":[0.66,0.74,0.9]}
+{
+  "manifest": "/var/tmp/xui-p4-independent-perf-48b4133-20261215/phase-control/batch-1-20hz/phase-control-manifest.json",
+  "pairs": 5,
+  "runs": 10
+}

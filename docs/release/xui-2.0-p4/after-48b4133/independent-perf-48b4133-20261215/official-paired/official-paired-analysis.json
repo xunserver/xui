@@ -1,0 +1,3651 @@
+{
+  "generatedAt": "2026-12-15T21:58:51.955Z",
+  "batchDir": "/var/tmp/xui-p4-independent-perf-48b4133-20261215/official-paired/batch-1",
+  "label": "independent-official-batch-1",
+  "pairs": 5,
+  "warmups": [
+    {
+      "runId": "independent-official-batch-1-warmup-warmup-1-baseline",
+      "kind": "warmup",
+      "pair": 1,
+      "variant": "baseline",
+      "orderPosition": "baseline-warmup",
+      "productSourceSha": "5d2ce999990d53d77396937b6df602fb64682de9",
+      "fixture": {
+        "path": "/var/tmp/xui-p4-81-baseline-5d2ce99-20261214/fixture-dist",
+        "files": {
+          "index.html": {
+            "bytes": 363,
+            "sha256": "8557e6bbf5038f4629e1e6506ed3e94cd04dee40cb2e38ccd60ba1f5e8c1c607"
+          },
+          "main.js": {
+            "bytes": 764492,
+            "sha256": "1009d7e5b9170b20bdd1935c9e8dc4982e7ffd86d725d4c9355dc78a5f116462"
+          },
+          "main.css": {
+            "bytes": 122763,
+            "sha256": "43e83964fc8da35fc7931b093fc5d24d1d90a09c7690e74cf4f3bc33c5eb3195"
+          },
+          "build-manifest.json": {
+            "bytes": 932,
+            "sha256": "74817ed0a00843333d34708ba783865e0429d4e2dd2a1e8d399c1b86647510d5"
+          }
+        },
+        "mainJsSha256": "1009d7e5b9170b20bdd1935c9e8dc4982e7ffd86d725d4c9355dc78a5f116462",
+        "buildManifestSha256": "74817ed0a00843333d34708ba783865e0429d4e2dd2a1e8d399c1b86647510d5"
+      },
+      "fixtureSource": {
+        "path": "/var/tmp/xui-p4-independent-perf-48b4133-20261215/fixture-source",
+        "files": 7,
+        "sha256": "bcdde037e77ddb9583903535396ad9d012eb12876504b9249668b3b97915cb6e"
+      },
+      "url": "http://127.0.0.1:15110",
+      "command": [
+        "taskset",
+        "-c",
+        "0-3",
+        "/home/xun/.local/share/pnpm/store/v11/links/@/node/24.21.0/e35729bb729d6b655db974b9fbe0b33af952a1a7a99bc7e573e84ff299f98a7e/node_modules/node/bin/node",
+        "/home/xun/orca/workspaces/xui/xui-p4-grid-terminal/docs/release/xui-2.0-p4/scripts/collect-browser-perf.mjs",
+        "single",
+        "5d2ce999990d53d77396937b6df602fb64682de9",
+        "measured-1",
+        "1"
+      ],
+      "env": {
+        "X_FIXTURE_BASE": "http://127.0.0.1:15110",
+        "X_EVIDENCE_DIR": "/var/tmp/xui-p4-independent-perf-48b4133-20261215/official-paired/batch-1/runs/independent-official-batch-1-warmup-warmup-1-baseline"
+      },
+      "collector": {
+        "file": "scripts/collect-browser-perf.mjs",
+        "sha256": "13a09f107a9bbb8aa046c48412442f455602823f28b6d2356192af7468f3e35b"
+      },
+      "startedAt": "2026-12-15T21:44:53.093Z",
+      "endedAt": "2026-12-15T21:46:02.171Z",
+      "rawStartedAt": "2026-12-15T21:44:53.628Z",
+      "rawEndedAt": "2026-12-15T21:46:02.123Z",
+      "loadavgBefore": [
+        0.87,
+        0.81,
+        1.29
+      ],
+      "loadavgAfter": [
+        0.87,
+        0.84,
+        1.27
+      ],
+      "rawEnvironmentLoadavg": [
+        0.87,
+        0.81,
+        1.29
+      ],
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "exitCode": 0,
+      "log": "runs/independent-official-batch-1-warmup-warmup-1-baseline/run.log",
+      "logSha256": "071291d63caa73a2cf07b9e684f9e9ecbcd88af82ecd93d84563ddad86a534c5",
+      "measured": "runs/independent-official-batch-1-warmup-warmup-1-baseline/browser-metrics/measured-1.json",
+      "measuredSha256": "3cde84a07d9067610ecfc7ac27d8ae49bbf2b186b73625b4f889fa0fb2def680",
+      "summary": {
+        "mountToVisibleMs": 11.700000017881393,
+        "scrollFrameCount": 210,
+        "scrollFrameP50Ms": 16.699999999999818,
+        "scrollFrameP95Ms": 16.800000000000043,
+        "scrollFrameMaxMs": 33.40000000000009,
+        "droppedFramesEstimate": 3,
+        "scrollMountedRows": 31,
+        "scrollUniqueIds": 31,
+        "scrollContiguous": true,
+        "rt20Ticks": 600,
+        "rt20PublishP50Ms": 4.100000008940697,
+        "rt20PublishP95Ms": 9.199999989569188,
+        "rt20DomMutationP50Ms": 14.650000005960464,
+        "rt20DomMutationP95Ms": 16.200000017881393,
+        "rt20MountedRows": 39,
+        "rt20SubscriptionPeak": 78,
+        "rt250Ticks": 120,
+        "rt250PublishP50Ms": 1.0999999940395355,
+        "rt250PublishP95Ms": 1.405000005662441,
+        "rt250DomMutationP50Ms": 15.400000005960464,
+        "rt250DomMutationP95Ms": 15.900000005960464,
+        "dragMoves": 20,
+        "dragMoveP50Ms": 0.09999999403953552,
+        "dragMutationP50Ms": 13.599999994039536,
+        "pageErrors": 0,
+        "consoleErrors": 0,
+        "error": null
+      }
+    },
+    {
+      "runId": "independent-official-batch-1-warmup-warmup-1-after",
+      "kind": "warmup",
+      "pair": 1,
+      "variant": "after",
+      "orderPosition": "after-warmup",
+      "productSourceSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+      "fixture": {
+        "path": "/var/tmp/xui-p4-after-48b4133/fixture-dist",
+        "files": {
+          "index.html": {
+            "bytes": 363,
+            "sha256": "8557e6bbf5038f4629e1e6506ed3e94cd04dee40cb2e38ccd60ba1f5e8c1c607"
+          },
+          "main.js": {
+            "bytes": 770221,
+            "sha256": "b7a60996b51c914d49b45884c24fd2ad770a03faa5700395a33dcb0a207ebc5e"
+          },
+          "main.css": {
+            "bytes": 126572,
+            "sha256": "e65ae7f2e01e5345116e2c7253aaabff24b5ffc3ca5a16be4483c816756dac00"
+          },
+          "build-manifest.json": {
+            "bytes": 902,
+            "sha256": "f5bc3b151d2c883e81864491cbb29b63e22ceeaf817b258561d3a47626ee6db5"
+          }
+        },
+        "mainJsSha256": "b7a60996b51c914d49b45884c24fd2ad770a03faa5700395a33dcb0a207ebc5e",
+        "buildManifestSha256": "f5bc3b151d2c883e81864491cbb29b63e22ceeaf817b258561d3a47626ee6db5"
+      },
+      "fixtureSource": {
+        "path": "/var/tmp/xui-p4-independent-perf-48b4133-20261215/fixture-source",
+        "files": 7,
+        "sha256": "bcdde037e77ddb9583903535396ad9d012eb12876504b9249668b3b97915cb6e"
+      },
+      "url": "http://127.0.0.1:15117",
+      "command": [
+        "taskset",
+        "-c",
+        "0-3",
+        "/home/xun/.local/share/pnpm/store/v11/links/@/node/24.21.0/e35729bb729d6b655db974b9fbe0b33af952a1a7a99bc7e573e84ff299f98a7e/node_modules/node/bin/node",
+        "/home/xun/orca/workspaces/xui/xui-p4-grid-terminal/docs/release/xui-2.0-p4/scripts/collect-browser-perf.mjs",
+        "single",
+        "48b41337e20c3676979a49cc5ad8281fac9299c7",
+        "measured-1",
+        "1"
+      ],
+      "env": {
+        "X_FIXTURE_BASE": "http://127.0.0.1:15117",
+        "X_EVIDENCE_DIR": "/var/tmp/xui-p4-independent-perf-48b4133-20261215/official-paired/batch-1/runs/independent-official-batch-1-warmup-warmup-1-after"
+      },
+      "collector": {
+        "file": "scripts/collect-browser-perf.mjs",
+        "sha256": "13a09f107a9bbb8aa046c48412442f455602823f28b6d2356192af7468f3e35b"
+      },
+      "startedAt": "2026-12-15T21:46:02.184Z",
+      "endedAt": "2026-12-15T21:47:11.311Z",
+      "rawStartedAt": "2026-12-15T21:46:02.557Z",
+      "rawEndedAt": "2026-12-15T21:47:11.252Z",
+      "loadavgBefore": [
+        0.87,
+        0.84,
+        1.27
+      ],
+      "loadavgAfter": [
+        0.76,
+        0.8,
+        1.22
+      ],
+      "rawEnvironmentLoadavg": [
+        0.87,
+        0.84,
+        1.27
+      ],
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "exitCode": 0,
+      "log": "runs/independent-official-batch-1-warmup-warmup-1-after/run.log",
+      "logSha256": "3678319332fea8beaa5575b6759c25cd0e8250d215156a9add59f6f22631056d",
+      "measured": "runs/independent-official-batch-1-warmup-warmup-1-after/browser-metrics/measured-1.json",
+      "measuredSha256": "a72499ca3524a8c6a5061c738d25d6b1f3bfdfb714a0b167f728be90c3450a39",
+      "summary": {
+        "mountToVisibleMs": 12.300000011920929,
+        "scrollFrameCount": 210,
+        "scrollFrameP50Ms": 16.699999999999818,
+        "scrollFrameP95Ms": 16.799999999999727,
+        "scrollFrameMaxMs": 33.30000000000018,
+        "droppedFramesEstimate": 1,
+        "scrollMountedRows": 31,
+        "scrollUniqueIds": 31,
+        "scrollContiguous": true,
+        "rt20Ticks": 600,
+        "rt20PublishP50Ms": 1.5,
+        "rt20PublishP95Ms": 17.799999982118607,
+        "rt20DomMutationP50Ms": 15.5,
+        "rt20DomMutationP95Ms": 16.099999994039536,
+        "rt20MountedRows": 40,
+        "rt20SubscriptionPeak": 80,
+        "rt250Ticks": 120,
+        "rt250PublishP50Ms": 1.2000000178813934,
+        "rt250PublishP95Ms": 1.5999999940395355,
+        "rt250DomMutationP50Ms": 10.400000005960464,
+        "rt250DomMutationP95Ms": 10.800000011920929,
+        "dragMoves": 20,
+        "dragMoveP50Ms": 0.19999998807907104,
+        "dragMutationP50Ms": 14.699999988079071,
+        "pageErrors": 0,
+        "consoleErrors": 0,
+        "error": null
+      }
+    }
+  ],
+  "protocol": "Fresh Chromium per run via unchanged scripts/collect-browser-perf.mjs single <sha> measured-1 1; alternating baseline/after pairs (even pairs reversed); taskset 0-3; unchanged 30s 250ms and 30s 20Hz loads, 210-frame scroll trajectory, drag, keyboard, 10x tab lifecycle; per-run source SHA, fixture build/source hashes, run id, timestamps, loadavg before/after, raw measured JSON and log hashes recorded.",
+  "collector": {
+    "file": "scripts/collect-browser-perf.mjs",
+    "sha256": "13a09f107a9bbb8aa046c48412442f455602823f28b6d2356192af7468f3e35b"
+  },
+  "wrapper": {
+    "file": "browser-perf-paired.mjs",
+    "sha256": "e04e3792e13a5b7f0ca70eb4a92a9dd5312516192a482ffb5b73fc87f9cc3064"
+  },
+  "fixtureHashes": {
+    "baselineMainJsSha256": "1009d7e5b9170b20bdd1935c9e8dc4982e7ffd86d725d4c9355dc78a5f116462",
+    "afterMainJsSha256": "b7a60996b51c914d49b45884c24fd2ad770a03faa5700395a33dcb0a207ebc5e"
+  },
+  "runChecks": [
+    {
+      "runId": "independent-official-batch-1-warmup-warmup-1-baseline",
+      "kind": "warmup",
+      "pair": 1,
+      "variant": "baseline",
+      "sequencePosition": "baseline-warmup",
+      "productSourceSha": "5d2ce999990d53d77396937b6df602fb64682de9",
+      "startedAt": "2026-12-15T21:44:53.093Z",
+      "endedAt": "2026-12-15T21:46:02.171Z",
+      "loadavgBefore": [
+        0.87,
+        0.81,
+        1.29
+      ],
+      "loadavgAfter": [
+        0.87,
+        0.84,
+        1.27
+      ],
+      "rawLoadavg": [
+        0.87,
+        0.81,
+        1.29
+      ],
+      "measuredShaMatches": true,
+      "logShaMatches": true,
+      "summaryMismatches": [],
+      "derived": {
+        "mountToVisibleMs": 11.700000017881393,
+        "scrollFrameCount": 210,
+        "scrollFrameP50Ms": 16.699999999999818,
+        "scrollFrameP95Ms": 16.800000000000043,
+        "scrollFrameMaxMs": 33.40000000000009,
+        "droppedFramesEstimate": 3,
+        "scrollMountedRows": 31,
+        "scrollUniqueIds": 31,
+        "scrollContiguous": true,
+        "rt20Ticks": 600,
+        "rt20PublishP50Ms": 4.100000008940697,
+        "rt20PublishP95Ms": 9.199999989569188,
+        "rt20DomMutationP50Ms": 14.650000005960464,
+        "rt20DomMutationP95Ms": 16.200000017881393,
+        "rt20MountedRows": 39,
+        "rt20SubscriptionPeak": 78,
+        "rt250Ticks": 120,
+        "rt250PublishP50Ms": 1.0999999940395355,
+        "rt250PublishP95Ms": 1.405000005662441,
+        "rt250DomMutationP50Ms": 15.400000005960464,
+        "rt250DomMutationP95Ms": 15.900000005960464,
+        "rt250DomMutationN": 104,
+        "rt250SubscriptionPeak": 62,
+        "dragMoves": 20,
+        "dragMoveP50Ms": 0.09999999403953552,
+        "dragMoveP95Ms": 0.21000001728534712,
+        "dragMutationP50Ms": 13.599999994039536,
+        "dragMutationP95Ms": 15.220000000298011,
+        "pageErrors": 0,
+        "consoleErrors": 0,
+        "error": null
+      },
+      "phase": {
+        "mutationDelay": {
+          "n": 104,
+          "min": 14.099999994039536,
+          "p50": 15.400000005960464,
+          "p95": 15.900000005960464,
+          "max": 16.099999994039536,
+          "mean": 15.381730771981752
+        },
+        "mutationDelayIqr": 0.5000000298023224,
+        "publishToRaf": {
+          "n": 120,
+          "min": 0.30000001192092896,
+          "p50": 1.0999999940395355,
+          "p95": 1.405000005662441,
+          "max": 2,
+          "mean": 1.0900000023345153
+        },
+        "startedToDomRead": {
+          "n": 120,
+          "min": 0.5,
+          "p50": 1.2999999821186066,
+          "p95": 1.699999988079071,
+          "max": 2.300000011920929,
+          "mean": 1.2924999915063382
+        },
+        "storeDuration": {
+          "n": 120,
+          "min": 0.09999999403953552,
+          "p50": 0.19999998807907104,
+          "p95": 0.29999998211860657,
+          "max": 0.4000000059604645,
+          "mean": 0.19833332275350887
+        },
+        "tickStartMod60Hz": 2.2666666607057984,
+        "paintAtModMean60Hz": 2.227884608964202,
+        "firstTickStartedAt": 5685.5999999940395,
+        "lastTickStartedAt": 35435.40000000596,
+        "mutationCount": 104,
+        "cellsPerMutation": {
+          "n": 104,
+          "min": 62,
+          "p50": 62,
+          "p95": 62,
+          "max": 62,
+          "mean": 62
+        }
+      },
+      "monitor": {
+        "samples": 15,
+        "maxL1": 1.28,
+        "meanL1": 0.9853333333333332,
+        "minL1": 0.82
+      },
+      "disturbed": false
+    },
+    {
+      "runId": "independent-official-batch-1-warmup-warmup-1-after",
+      "kind": "warmup",
+      "pair": 1,
+      "variant": "after",
+      "sequencePosition": "after-warmup",
+      "productSourceSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+      "startedAt": "2026-12-15T21:46:02.184Z",
+      "endedAt": "2026-12-15T21:47:11.311Z",
+      "loadavgBefore": [
+        0.87,
+        0.84,
+        1.27
+      ],
+      "loadavgAfter": [
+        0.76,
+        0.8,
+        1.22
+      ],
+      "rawLoadavg": [
+        0.87,
+        0.84,
+        1.27
+      ],
+      "measuredShaMatches": true,
+      "logShaMatches": true,
+      "summaryMismatches": [],
+      "derived": {
+        "mountToVisibleMs": 12.300000011920929,
+        "scrollFrameCount": 210,
+        "scrollFrameP50Ms": 16.699999999999818,
+        "scrollFrameP95Ms": 16.799999999999727,
+        "scrollFrameMaxMs": 33.30000000000018,
+        "droppedFramesEstimate": 1,
+        "scrollMountedRows": 31,
+        "scrollUniqueIds": 31,
+        "scrollContiguous": true,
+        "rt20Ticks": 600,
+        "rt20PublishP50Ms": 1.5,
+        "rt20PublishP95Ms": 17.799999982118607,
+        "rt20DomMutationP50Ms": 15.5,
+        "rt20DomMutationP95Ms": 16.099999994039536,
+        "rt20MountedRows": 40,
+        "rt20SubscriptionPeak": 80,
+        "rt250Ticks": 120,
+        "rt250PublishP50Ms": 1.2000000178813934,
+        "rt250PublishP95Ms": 1.5999999940395355,
+        "rt250DomMutationP50Ms": 10.400000005960464,
+        "rt250DomMutationP95Ms": 10.800000011920929,
+        "rt250DomMutationN": 104,
+        "rt250SubscriptionPeak": 62,
+        "dragMoves": 20,
+        "dragMoveP50Ms": 0.19999998807907104,
+        "dragMoveP95Ms": 0.2999999836087227,
+        "dragMutationP50Ms": 14.699999988079071,
+        "dragMutationP95Ms": 16.004999999701976,
+        "pageErrors": 0,
+        "consoleErrors": 0,
+        "error": null
+      },
+      "phase": {
+        "mutationDelay": {
+          "n": 104,
+          "min": 9.400000005960464,
+          "p50": 10.400000005960464,
+          "p95": 10.800000011920929,
+          "max": 25.69999998807907,
+          "mean": 10.568269231858162
+        },
+        "mutationDelayIqr": 0.4999999850988388,
+        "publishToRaf": {
+          "n": 120,
+          "min": 0.30000001192092896,
+          "p50": 1.2000000178813934,
+          "p95": 1.5999999940395355,
+          "max": 1.800000011920929,
+          "mean": 1.1716666700939338
+        },
+        "startedToDomRead": {
+          "n": 120,
+          "min": 0.4000000059604645,
+          "p50": 1.4000000059604645,
+          "p95": 1.7999999821186066,
+          "max": 2.199999988079071,
+          "mean": 1.35749999259909
+        },
+        "storeDuration": {
+          "n": 120,
+          "min": 0,
+          "p50": 0.19999998807907104,
+          "p95": 0.29999998211860657,
+          "max": 0.4000000059604645,
+          "mean": 0.18249998937050502
+        },
+        "tickStartMod60Hz": 9.36666668454766,
+        "paintAtModMean60Hz": 4.488782063316156,
+        "firstTickStartedAt": 5642.700000017881,
+        "lastTickStartedAt": 35392.70000001788,
+        "mutationCount": 104,
+        "cellsPerMutation": {
+          "n": 104,
+          "min": 62,
+          "p50": 62,
+          "p95": 62,
+          "max": 62,
+          "mean": 62
+        }
+      },
+      "monitor": {
+        "samples": 16,
+        "maxL1": 0.88,
+        "meanL1": 0.7525,
+        "minL1": 0.58
+      },
+      "disturbed": false
+    },
+    {
+      "runId": "independent-official-batch-1-measured-pair-01-baseline",
+      "kind": "measured",
+      "pair": 1,
+      "variant": "baseline",
+      "sequencePosition": "baseline-first",
+      "productSourceSha": "5d2ce999990d53d77396937b6df602fb64682de9",
+      "startedAt": "2026-12-15T21:47:11.317Z",
+      "endedAt": "2026-12-15T21:48:20.306Z",
+      "loadavgBefore": [
+        0.76,
+        0.8,
+        1.22
+      ],
+      "loadavgAfter": [
+        1.62,
+        0.98,
+        1.25
+      ],
+      "rawLoadavg": [
+        0.76,
+        0.8,
+        1.22
+      ],
+      "measuredShaMatches": true,
+      "logShaMatches": true,
+      "summaryMismatches": [],
+      "derived": {
+        "mountToVisibleMs": 11.199999988079071,
+        "scrollFrameCount": 210,
+        "scrollFrameP50Ms": 16.699999999999818,
+        "scrollFrameP95Ms": 16.75499999999997,
+        "scrollFrameMaxMs": 33.30000000000018,
+        "droppedFramesEstimate": 1,
+        "scrollMountedRows": 31,
+        "scrollUniqueIds": 31,
+        "scrollContiguous": true,
+        "rt20Ticks": 600,
+        "rt20PublishP50Ms": 10.599999994039536,
+        "rt20PublishP95Ms": 12,
+        "rt20DomMutationP50Ms": 13.5,
+        "rt20DomMutationP95Ms": 16.24500001519918,
+        "rt20MountedRows": 40,
+        "rt20SubscriptionPeak": 80,
+        "rt250Ticks": 120,
+        "rt250PublishP50Ms": 1.199999988079071,
+        "rt250PublishP95Ms": 1.5999999940395355,
+        "rt250DomMutationP50Ms": 14.099999994039536,
+        "rt250DomMutationP95Ms": 14.599999994039536,
+        "rt250DomMutationN": 104,
+        "rt250SubscriptionPeak": 62,
+        "dragMoves": 20,
+        "dragMoveP50Ms": 0.09999999403953552,
+        "dragMoveP95Ms": 0.19999998956918716,
+        "dragMutationP50Ms": 14.199999988079071,
+        "dragMutationP95Ms": 18.400000005960464,
+        "pageErrors": 0,
+        "consoleErrors": 0,
+        "error": null
+      },
+      "phase": {
+        "mutationDelay": {
+          "n": 104,
+          "min": 3.2000000178813934,
+          "p50": 14.099999994039536,
+          "p95": 14.599999994039536,
+          "max": 16.299999982118607,
+          "mean": 14.00192307594877
+        },
+        "mutationDelayIqr": 0.6000000014901161,
+        "publishToRaf": {
+          "n": 120,
+          "min": 0.29999998211860657,
+          "p50": 1.199999988079071,
+          "p95": 1.5999999940395355,
+          "max": 12,
+          "mean": 1.2458333238959312
+        },
+        "startedToDomRead": {
+          "n": 120,
+          "min": 0.5,
+          "p50": 1.4000000059604645,
+          "p95": 1.70500001758337,
+          "max": 12.099999994039536,
+          "mean": 1.4183333414296309
+        },
+        "storeDuration": {
+          "n": 120,
+          "min": 0,
+          "p50": 0.20000001788139343,
+          "p95": 0.30000001192092896,
+          "max": 0.5,
+          "mean": 0.1691666841506958
+        },
+        "tickStartMod60Hz": 4.833333333332934,
+        "paintAtModMean60Hz": 3.623717960637431,
+        "firstTickStartedAt": 5621.5,
+        "lastTickStartedAt": 35374.60000002384,
+        "mutationCount": 104,
+        "cellsPerMutation": {
+          "n": 104,
+          "min": 62,
+          "p50": 62,
+          "p95": 62,
+          "max": 62,
+          "mean": 62
+        }
+      },
+      "monitor": {
+        "samples": 16,
+        "maxL1": 1.62,
+        "meanL1": 0.8475000000000001,
+        "minL1": 0.42
+      },
+      "disturbed": false
+    },
+    {
+      "runId": "independent-official-batch-1-measured-pair-01-after",
+      "kind": "measured",
+      "pair": 1,
+      "variant": "after",
+      "sequencePosition": "baseline-first",
+      "productSourceSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+      "startedAt": "2026-12-15T21:48:20.311Z",
+      "endedAt": "2026-12-15T21:49:29.451Z",
+      "loadavgBefore": [
+        1.62,
+        0.98,
+        1.25
+      ],
+      "loadavgAfter": [
+        1.95,
+        1.21,
+        1.31
+      ],
+      "rawLoadavg": [
+        1.62,
+        0.98,
+        1.25
+      ],
+      "measuredShaMatches": true,
+      "logShaMatches": true,
+      "summaryMismatches": [],
+      "derived": {
+        "mountToVisibleMs": 12.5,
+        "scrollFrameCount": 210,
+        "scrollFrameP50Ms": 16.699999999999818,
+        "scrollFrameP95Ms": 16.700000000000273,
+        "scrollFrameMaxMs": 33.30000000000018,
+        "droppedFramesEstimate": 1,
+        "scrollMountedRows": 31,
+        "scrollUniqueIds": 31,
+        "scrollContiguous": true,
+        "rt20Ticks": 600,
+        "rt20PublishP50Ms": 1.2999999821186066,
+        "rt20PublishP95Ms": 17.69999998807907,
+        "rt20DomMutationP50Ms": 15.599999994039536,
+        "rt20DomMutationP95Ms": 16.099999994039536,
+        "rt20MountedRows": 40,
+        "rt20SubscriptionPeak": 80,
+        "rt250Ticks": 120,
+        "rt250PublishP50Ms": 1.2999999970197678,
+        "rt250PublishP95Ms": 1.699999988079071,
+        "rt250DomMutationP50Ms": 15.400000005960464,
+        "rt250DomMutationP95Ms": 16.084999994933604,
+        "rt250DomMutationN": 104,
+        "rt250SubscriptionPeak": 62,
+        "dragMoves": 20,
+        "dragMoveP50Ms": 0.10000000894069672,
+        "dragMoveP95Ms": 0.20500001758337028,
+        "dragMutationP50Ms": 14.900000005960464,
+        "dragMutationP95Ms": 16.20500001758337,
+        "pageErrors": 0,
+        "consoleErrors": 0,
+        "error": null
+      },
+      "phase": {
+        "mutationDelay": {
+          "n": 104,
+          "min": 14.799999982118607,
+          "p50": 15.400000005960464,
+          "p95": 16.084999994933604,
+          "max": 17.80000001192093,
+          "mean": 15.468269230081486
+        },
+        "mutationDelayIqr": 0.6999999657273293,
+        "publishToRaf": {
+          "n": 120,
+          "min": 0.30000001192092896,
+          "p50": 1.2999999970197678,
+          "p95": 1.699999988079071,
+          "max": 3.2000000178813934,
+          "mean": 1.224166674911976
+        },
+        "startedToDomRead": {
+          "n": 120,
+          "min": 0.5,
+          "p50": 1.4000000059604645,
+          "p95": 1.8050000116229055,
+          "max": 3.5,
+          "mean": 1.3883333335320154
+        },
+        "storeDuration": {
+          "n": 120,
+          "min": 0,
+          "p50": 0.09999999403953552,
+          "p95": 0.2999999836087227,
+          "max": 0.4000000059604645,
+          "mean": 0.15583332578341166
+        },
+        "tickStartMod60Hz": 7.69999998807867,
+        "paintAtModMean60Hz": 7.935256398735219,
+        "firstTickStartedAt": 5657.699999988079,
+        "lastTickStartedAt": 35407.69999998808,
+        "mutationCount": 104,
+        "cellsPerMutation": {
+          "n": 104,
+          "min": 62,
+          "p50": 62,
+          "p95": 62,
+          "max": 62,
+          "mean": 62
+        }
+      },
+      "monitor": {
+        "samples": 16,
+        "maxL1": 2,
+        "meanL1": 1.7687499999999998,
+        "minL1": 1.49
+      },
+      "disturbed": false
+    },
+    {
+      "runId": "independent-official-batch-1-measured-pair-02-after",
+      "kind": "measured",
+      "pair": 2,
+      "variant": "after",
+      "sequencePosition": "after-first",
+      "productSourceSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+      "startedAt": "2026-12-15T21:49:29.456Z",
+      "endedAt": "2026-12-15T21:50:38.663Z",
+      "loadavgBefore": [
+        1.95,
+        1.21,
+        1.31
+      ],
+      "loadavgAfter": [
+        1.58,
+        1.26,
+        1.32
+      ],
+      "rawLoadavg": [
+        1.95,
+        1.21,
+        1.31
+      ],
+      "measuredShaMatches": true,
+      "logShaMatches": true,
+      "summaryMismatches": [],
+      "derived": {
+        "mountToVisibleMs": 11.800000011920929,
+        "scrollFrameCount": 210,
+        "scrollFrameP50Ms": 16.699999999999818,
+        "scrollFrameP95Ms": 16.700000000000273,
+        "scrollFrameMaxMs": 33.299999999999955,
+        "droppedFramesEstimate": 2,
+        "scrollMountedRows": 31,
+        "scrollUniqueIds": 31,
+        "scrollContiguous": true,
+        "rt20Ticks": 600,
+        "rt20PublishP50Ms": 1.699999988079071,
+        "rt20PublishP95Ms": 14.199999988079071,
+        "rt20DomMutationP50Ms": 14,
+        "rt20DomMutationP95Ms": 16.100000023841858,
+        "rt20MountedRows": 40,
+        "rt20SubscriptionPeak": 80,
+        "rt250Ticks": 120,
+        "rt250PublishP50Ms": 1.2000000178813934,
+        "rt250PublishP95Ms": 1.5,
+        "rt250DomMutationP50Ms": 5.5,
+        "rt250DomMutationP95Ms": 6.484999996423721,
+        "rt250DomMutationN": 104,
+        "rt250SubscriptionPeak": 62,
+        "dragMoves": 20,
+        "dragMoveP50Ms": 0.19999998807907104,
+        "dragMoveP95Ms": 0.2999999836087227,
+        "dragMutationP50Ms": 14.5,
+        "dragMutationP95Ms": 16,
+        "pageErrors": 0,
+        "consoleErrors": 0,
+        "error": null
+      },
+      "phase": {
+        "mutationDelay": {
+          "n": 104,
+          "min": 4.300000011920929,
+          "p50": 5.5,
+          "p95": 6.484999996423721,
+          "max": 8.599999994039536,
+          "mean": 5.475000001490116
+        },
+        "mutationDelayIqr": 0.800000011920929,
+        "publishToRaf": {
+          "n": 120,
+          "min": 0.30000001192092896,
+          "p50": 1.2000000178813934,
+          "p95": 1.5,
+          "max": 2.2000000178813934,
+          "mean": 1.1391666740179063
+        },
+        "startedToDomRead": {
+          "n": 120,
+          "min": 0.5,
+          "p50": 1.4000000059604645,
+          "p95": 1.699999988079071,
+          "max": 2.4000000059604645,
+          "mean": 1.3333333306014539
+        },
+        "storeDuration": {
+          "n": 120,
+          "min": 0.09999999403953552,
+          "p50": 0.19999998807907104,
+          "p95": 0.29999998211860657,
+          "max": 0.30000001192092896,
+          "mean": 0.18833332359790803
+        },
+        "tickStartMod60Hz": 6.566666672626727,
+        "paintAtModMean60Hz": 13.283012833062735,
+        "firstTickStartedAt": 5689.9000000059605,
+        "lastTickStartedAt": 35439.70000001788,
+        "mutationCount": 104,
+        "cellsPerMutation": {
+          "n": 104,
+          "min": 62,
+          "p50": 62,
+          "p95": 62,
+          "max": 62,
+          "mean": 62
+        }
+      },
+      "monitor": {
+        "samples": 15,
+        "maxL1": 2.11,
+        "meanL1": 1.7799999999999996,
+        "minL1": 1.45
+      },
+      "disturbed": true
+    },
+    {
+      "runId": "independent-official-batch-1-measured-pair-02-baseline",
+      "kind": "measured",
+      "pair": 2,
+      "variant": "baseline",
+      "sequencePosition": "after-first",
+      "productSourceSha": "5d2ce999990d53d77396937b6df602fb64682de9",
+      "startedAt": "2026-12-15T21:50:38.669Z",
+      "endedAt": "2026-12-15T21:51:47.640Z",
+      "loadavgBefore": [
+        1.58,
+        1.26,
+        1.32
+      ],
+      "loadavgAfter": [
+        1.08,
+        1.17,
+        1.28
+      ],
+      "rawLoadavg": [
+        1.58,
+        1.26,
+        1.32
+      ],
+      "measuredShaMatches": true,
+      "logShaMatches": true,
+      "summaryMismatches": [],
+      "derived": {
+        "mountToVisibleMs": 11,
+        "scrollFrameCount": 210,
+        "scrollFrameP50Ms": 16.699999999999818,
+        "scrollFrameP95Ms": 16.700000000000273,
+        "scrollFrameMaxMs": 33.5,
+        "droppedFramesEstimate": 3,
+        "scrollMountedRows": 31,
+        "scrollUniqueIds": 31,
+        "scrollContiguous": true,
+        "rt20Ticks": 600,
+        "rt20PublishP50Ms": 4.5999999940395355,
+        "rt20PublishP95Ms": 6.0999999940395355,
+        "rt20DomMutationP50Ms": 14.700000002980232,
+        "rt20DomMutationP95Ms": 16.19999998807907,
+        "rt20MountedRows": 39,
+        "rt20SubscriptionPeak": 78,
+        "rt250Ticks": 120,
+        "rt250PublishP50Ms": 1.100000023841858,
+        "rt250PublishP95Ms": 1.405000005662441,
+        "rt250DomMutationP50Ms": 3.699999988079071,
+        "rt250DomMutationP95Ms": 4.284999987483024,
+        "rt250DomMutationN": 104,
+        "rt250SubscriptionPeak": 62,
+        "dragMoves": 20,
+        "dragMoveP50Ms": 0.09999999403953552,
+        "dragMoveP95Ms": 0.204999989271164,
+        "dragMutationP50Ms": 13.75,
+        "dragMutationP95Ms": 15.420000012218946,
+        "pageErrors": 0,
+        "consoleErrors": 0,
+        "error": null
+      },
+      "phase": {
+        "mutationDelay": {
+          "n": 104,
+          "min": 3,
+          "p50": 3.699999988079071,
+          "p95": 4.284999987483024,
+          "max": 16.5,
+          "mean": 4.150961537773792
+        },
+        "mutationDelayIqr": 0.42499997466802597,
+        "publishToRaf": {
+          "n": 120,
+          "min": 0.29999998211860657,
+          "p50": 1.100000023841858,
+          "p95": 1.405000005662441,
+          "max": 2,
+          "mean": 1.0991666719317437
+        },
+        "startedToDomRead": {
+          "n": 120,
+          "min": 0.4000000059604645,
+          "p50": 1.300000011920929,
+          "p95": 1.699999989569187,
+          "max": 2.5,
+          "mean": 1.2808333384493986
+        },
+        "storeDuration": {
+          "n": 120,
+          "min": 0,
+          "p50": 0.19999998807907104,
+          "p95": 0.30000001192092896,
+          "max": 0.5,
+          "mean": 0.1758333332836628
+        },
+        "tickStartMod60Hz": 3.9666666487848694,
+        "paintAtModMean60Hz": 8.655448712789173,
+        "firstTickStartedAt": 5687.299999982119,
+        "lastTickStartedAt": 35437.09999999404,
+        "mutationCount": 104,
+        "cellsPerMutation": {
+          "n": 104,
+          "min": 62,
+          "p50": 62,
+          "p95": 62,
+          "max": 62,
+          "mean": 62
+        }
+      },
+      "monitor": {
+        "samples": 16,
+        "maxL1": 1.64,
+        "meanL1": 1.2712499999999998,
+        "minL1": 1.02
+      },
+      "disturbed": false
+    },
+    {
+      "runId": "independent-official-batch-1-measured-pair-03-baseline",
+      "kind": "measured",
+      "pair": 3,
+      "variant": "baseline",
+      "sequencePosition": "baseline-first",
+      "productSourceSha": "5d2ce999990d53d77396937b6df602fb64682de9",
+      "startedAt": "2026-12-15T21:51:47.644Z",
+      "endedAt": "2026-12-15T21:52:56.663Z",
+      "loadavgBefore": [
+        1.08,
+        1.17,
+        1.28
+      ],
+      "loadavgAfter": [
+        1.03,
+        1.15,
+        1.26
+      ],
+      "rawLoadavg": [
+        1.08,
+        1.17,
+        1.28
+      ],
+      "measuredShaMatches": true,
+      "logShaMatches": true,
+      "summaryMismatches": [],
+      "derived": {
+        "mountToVisibleMs": 12,
+        "scrollFrameCount": 210,
+        "scrollFrameP50Ms": 16.699999999999818,
+        "scrollFrameP95Ms": 16.700000000000273,
+        "scrollFrameMaxMs": 33.29999999999973,
+        "droppedFramesEstimate": 1,
+        "scrollMountedRows": 31,
+        "scrollUniqueIds": 31,
+        "scrollContiguous": true,
+        "rt20Ticks": 600,
+        "rt20PublishP50Ms": 6.749999985098839,
+        "rt20PublishP95Ms": 13.800000011920929,
+        "rt20DomMutationP50Ms": 14.599999994039536,
+        "rt20DomMutationP95Ms": 16.19999998807907,
+        "rt20MountedRows": 39,
+        "rt20SubscriptionPeak": 78,
+        "rt250Ticks": 120,
+        "rt250PublishP50Ms": 1.199999988079071,
+        "rt250PublishP95Ms": 1.604999993741512,
+        "rt250DomMutationP50Ms": 4.4000000059604645,
+        "rt250DomMutationP95Ms": 4.9000000059604645,
+        "rt250DomMutationN": 104,
+        "rt250SubscriptionPeak": 62,
+        "dragMoves": 20,
+        "dragMoveP50Ms": 0.15000000596046448,
+        "dragMoveP95Ms": 0.20000001788139343,
+        "dragMutationP50Ms": 14,
+        "dragMutationP95Ms": 18.54500000029802,
+        "pageErrors": 0,
+        "consoleErrors": 0,
+        "error": null
+      },
+      "phase": {
+        "mutationDelay": {
+          "n": 104,
+          "min": 3.399999976158142,
+          "p50": 4.4000000059604645,
+          "p95": 4.9000000059604645,
+          "max": 9.099999994039536,
+          "mean": 4.426923077840072
+        },
+        "mutationDelayIqr": 0.4999999776482582,
+        "publishToRaf": {
+          "n": 120,
+          "min": 0.29999998211860657,
+          "p50": 1.199999988079071,
+          "p95": 1.604999993741512,
+          "max": 4.9000000059604645,
+          "mean": 1.1766666633387406
+        },
+        "startedToDomRead": {
+          "n": 120,
+          "min": 0.5,
+          "p50": 1.2999999821186066,
+          "p95": 1.7999999821186066,
+          "max": 5.199999988079071,
+          "mean": 1.3399999884267648
+        },
+        "storeDuration": {
+          "n": 120,
+          "min": 0,
+          "p50": 0.19999998807907104,
+          "p95": 0.29999998211860657,
+          "max": 0.3999999761581421,
+          "mean": 0.15833332513769469
+        },
+        "tickStartMod60Hz": 4.7000000178809955,
+        "paintAtModMean60Hz": 10.391666672453747,
+        "firstTickStartedAt": 5604.700000017881,
+        "lastTickStartedAt": 35354.70000001788,
+        "mutationCount": 104,
+        "cellsPerMutation": {
+          "n": 104,
+          "min": 62,
+          "p50": 62,
+          "p95": 62,
+          "max": 62,
+          "mean": 62
+        }
+      },
+      "monitor": {
+        "samples": 16,
+        "maxL1": 1.31,
+        "meanL1": 1.1,
+        "minL1": 0.91
+      },
+      "disturbed": false
+    },
+    {
+      "runId": "independent-official-batch-1-measured-pair-03-after",
+      "kind": "measured",
+      "pair": 3,
+      "variant": "after",
+      "sequencePosition": "baseline-first",
+      "productSourceSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+      "startedAt": "2026-12-15T21:52:56.667Z",
+      "endedAt": "2026-12-15T21:54:05.926Z",
+      "loadavgBefore": [
+        1.03,
+        1.15,
+        1.26
+      ],
+      "loadavgAfter": [
+        1.04,
+        1.1,
+        1.24
+      ],
+      "rawLoadavg": [
+        1.03,
+        1.15,
+        1.26
+      ],
+      "measuredShaMatches": true,
+      "logShaMatches": true,
+      "summaryMismatches": [],
+      "derived": {
+        "mountToVisibleMs": 12,
+        "scrollFrameCount": 210,
+        "scrollFrameP50Ms": 16.699999999999818,
+        "scrollFrameP95Ms": 16.799999999999727,
+        "scrollFrameMaxMs": 33.29999999999973,
+        "droppedFramesEstimate": 1,
+        "scrollMountedRows": 31,
+        "scrollUniqueIds": 31,
+        "scrollContiguous": true,
+        "rt20Ticks": 600,
+        "rt20PublishP50Ms": 1.2999999970197678,
+        "rt20PublishP95Ms": 2.2999999821186066,
+        "rt20DomMutationP50Ms": 15.200000017881393,
+        "rt20DomMutationP95Ms": 16.5,
+        "rt20MountedRows": 40,
+        "rt20SubscriptionPeak": 80,
+        "rt250Ticks": 120,
+        "rt250PublishP50Ms": 1.2999999821186066,
+        "rt250PublishP95Ms": 1.6099999934434885,
+        "rt250DomMutationP50Ms": 10.5,
+        "rt250DomMutationP95Ms": 11.099999994039536,
+        "rt250DomMutationN": 104,
+        "rt250SubscriptionPeak": 62,
+        "dragMoves": 20,
+        "dragMoveP50Ms": 0.10000002384185791,
+        "dragMoveP95Ms": 0.30000001192092896,
+        "dragMutationP50Ms": 14.850000008940697,
+        "dragMutationP95Ms": 16.29999998360872,
+        "pageErrors": 0,
+        "consoleErrors": 0,
+        "error": null
+      },
+      "phase": {
+        "mutationDelay": {
+          "n": 104,
+          "min": 4.700000017881393,
+          "p50": 10.5,
+          "p95": 11.099999994039536,
+          "max": 11.399999976158142,
+          "mean": 10.379807693167376
+        },
+        "mutationDelayIqr": 0.6999999955296516,
+        "publishToRaf": {
+          "n": 120,
+          "min": 0.3999999761581421,
+          "p50": 1.2999999821186066,
+          "p95": 1.6099999934434885,
+          "max": 4.5999999940395355,
+          "mean": 1.26749999076128
+        },
+        "startedToDomRead": {
+          "n": 120,
+          "min": 0.5,
+          "p50": 1.5,
+          "p95": 2,
+          "max": 4.800000011920929,
+          "mean": 1.4483333411316077
+        },
+        "storeDuration": {
+          "n": 120,
+          "min": 0.09999999403953552,
+          "p50": 0.20000001788139343,
+          "p95": 0.30000001192092896,
+          "max": 0.4000000059604645,
+          "mean": 0.17250001728534697
+        },
+        "tickStartMod60Hz": 7.433333357174789,
+        "paintAtModMean60Hz": 2.623397447358418,
+        "firstTickStartedAt": 5674.100000023842,
+        "lastTickStartedAt": 35423.90000000596,
+        "mutationCount": 104,
+        "cellsPerMutation": {
+          "n": 104,
+          "min": 62,
+          "p50": 62,
+          "p95": 62,
+          "max": 62,
+          "mean": 62
+        }
+      },
+      "monitor": {
+        "samples": 16,
+        "maxL1": 1.11,
+        "meanL1": 0.92625,
+        "minL1": 0.67
+      },
+      "disturbed": false
+    },
+    {
+      "runId": "independent-official-batch-1-measured-pair-04-after",
+      "kind": "measured",
+      "pair": 4,
+      "variant": "after",
+      "sequencePosition": "after-first",
+      "productSourceSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+      "startedAt": "2026-12-15T21:54:05.931Z",
+      "endedAt": "2026-12-15T21:55:15.147Z",
+      "loadavgBefore": [
+        1.04,
+        1.1,
+        1.24
+      ],
+      "loadavgAfter": [
+        0.92,
+        1.04,
+        1.2
+      ],
+      "rawLoadavg": [
+        1.04,
+        1.1,
+        1.24
+      ],
+      "measuredShaMatches": true,
+      "logShaMatches": true,
+      "summaryMismatches": [],
+      "derived": {
+        "mountToVisibleMs": 12,
+        "scrollFrameCount": 210,
+        "scrollFrameP50Ms": 16.699999999999818,
+        "scrollFrameP95Ms": 16.700000000000273,
+        "scrollFrameMaxMs": 33.40000000000009,
+        "droppedFramesEstimate": 1,
+        "scrollMountedRows": 31,
+        "scrollUniqueIds": 31,
+        "scrollContiguous": true,
+        "rt20Ticks": 600,
+        "rt20PublishP50Ms": 1.800000011920929,
+        "rt20PublishP95Ms": 11.5,
+        "rt20DomMutationP50Ms": 14.300000011920929,
+        "rt20DomMutationP95Ms": 16.099999994039536,
+        "rt20MountedRows": 40,
+        "rt20SubscriptionPeak": 80,
+        "rt250Ticks": 120,
+        "rt250PublishP50Ms": 1.2000000178813934,
+        "rt250PublishP95Ms": 1.7000000178813934,
+        "rt250DomMutationP50Ms": 6.850000008940697,
+        "rt250DomMutationP95Ms": 8.400000005960464,
+        "rt250DomMutationN": 104,
+        "rt250SubscriptionPeak": 62,
+        "dragMoves": 20,
+        "dragMoveP50Ms": 0.19999998807907104,
+        "dragMoveP95Ms": 0.3050000116229058,
+        "dragMutationP50Ms": 14.700000017881393,
+        "dragMutationP95Ms": 16.099999994039536,
+        "pageErrors": 0,
+        "consoleErrors": 0,
+        "error": null
+      },
+      "phase": {
+        "mutationDelay": {
+          "n": 104,
+          "min": 5.299999982118607,
+          "p50": 6.850000008940697,
+          "p95": 8.400000005960464,
+          "max": 8.799999982118607,
+          "mean": 6.905769233520214
+        },
+        "mutationDelayIqr": 1.2999999821186066,
+        "publishToRaf": {
+          "n": 120,
+          "min": 0.30000001192092896,
+          "p50": 1.2000000178813934,
+          "p95": 1.7000000178813934,
+          "max": 2.5999999940395355,
+          "mean": 1.2116666677097478
+        },
+        "startedToDomRead": {
+          "n": 120,
+          "min": 0.4000000059604645,
+          "p50": 1.4000000059604645,
+          "p95": 2,
+          "max": 2.899999976158142,
+          "mean": 1.3991666567822298
+        },
+        "storeDuration": {
+          "n": 120,
+          "min": 0,
+          "p50": 0.19999998807907104,
+          "p95": 0.29999998211860657,
+          "max": 0.30000001192092896,
+          "mean": 0.18249998937050502
+        },
+        "tickStartMod60Hz": 10.499999999999599,
+        "paintAtModMean60Hz": 2.066346154188578,
+        "firstTickStartedAt": 5660.5,
+        "lastTickStartedAt": 35410.30000001192,
+        "mutationCount": 104,
+        "cellsPerMutation": {
+          "n": 104,
+          "min": 62,
+          "p50": 62,
+          "p95": 62,
+          "max": 62,
+          "mean": 62
+        }
+      },
+      "monitor": {
+        "samples": 16,
+        "maxL1": 1.04,
+        "meanL1": 0.89625,
+        "minL1": 0.71
+      },
+      "disturbed": false
+    },
+    {
+      "runId": "independent-official-batch-1-measured-pair-04-baseline",
+      "kind": "measured",
+      "pair": 4,
+      "variant": "baseline",
+      "sequencePosition": "after-first",
+      "productSourceSha": "5d2ce999990d53d77396937b6df602fb64682de9",
+      "startedAt": "2026-12-15T21:55:15.152Z",
+      "endedAt": "2026-12-15T21:56:24.110Z",
+      "loadavgBefore": [
+        0.92,
+        1.04,
+        1.2
+      ],
+      "loadavgAfter": [
+        0.43,
+        0.86,
+        1.13
+      ],
+      "rawLoadavg": [
+        0.92,
+        1.04,
+        1.2
+      ],
+      "measuredShaMatches": true,
+      "logShaMatches": true,
+      "summaryMismatches": [],
+      "derived": {
+        "mountToVisibleMs": 11.299999982118607,
+        "scrollFrameCount": 210,
+        "scrollFrameP50Ms": 16.699999999999818,
+        "scrollFrameP95Ms": 16.700000000000273,
+        "scrollFrameMaxMs": 33.40000000000009,
+        "droppedFramesEstimate": 1,
+        "scrollMountedRows": 31,
+        "scrollUniqueIds": 31,
+        "scrollContiguous": true,
+        "rt20Ticks": 600,
+        "rt20PublishP50Ms": 11.399999976158142,
+        "rt20PublishP95Ms": 12.799999982118607,
+        "rt20DomMutationP50Ms": 14.599999994039536,
+        "rt20DomMutationP95Ms": 16.19999998807907,
+        "rt20MountedRows": 39,
+        "rt20SubscriptionPeak": 78,
+        "rt250Ticks": 120,
+        "rt250PublishP50Ms": 1.199999988079071,
+        "rt250PublishP95Ms": 1.5,
+        "rt250DomMutationP50Ms": 3.699999988079071,
+        "rt250DomMutationP95Ms": 4.200000013411045,
+        "rt250DomMutationN": 104,
+        "rt250SubscriptionPeak": 62,
+        "dragMoves": 20,
+        "dragMoveP50Ms": 0.15000000596046448,
+        "dragMoveP95Ms": 0.20000001788139343,
+        "dragMutationP50Ms": 13.599999994039536,
+        "dragMutationP95Ms": 15.424999989569175,
+        "pageErrors": 0,
+        "consoleErrors": 0,
+        "error": null
+      },
+      "phase": {
+        "mutationDelay": {
+          "n": 104,
+          "min": 3,
+          "p50": 3.699999988079071,
+          "p95": 4.200000013411045,
+          "max": 6.800000011920929,
+          "mean": 3.7355769207844367
+        },
+        "mutationDelayIqr": 0.5,
+        "publishToRaf": {
+          "n": 120,
+          "min": 0.3999999761581421,
+          "p50": 1.199999988079071,
+          "p95": 1.5,
+          "max": 1.7999999821186066,
+          "mean": 1.1258333250880241
+        },
+        "startedToDomRead": {
+          "n": 120,
+          "min": 0.5,
+          "p50": 1.300000011920929,
+          "p95": 1.7000000178813934,
+          "max": 2.199999988079071,
+          "mean": 1.300000009437402
+        },
+        "storeDuration": {
+          "n": 120,
+          "min": 0,
+          "p50": 0.20000001788139343,
+          "p95": 0.30000001192092896,
+          "max": 0.4000000059604645,
+          "mean": 0.16750001808007559
+        },
+        "tickStartMod60Hz": 13.800000011920527,
+        "paintAtModMean60Hz": 2.1044871787979846,
+        "firstTickStartedAt": 5663.800000011921,
+        "lastTickStartedAt": 35413.69999998808,
+        "mutationCount": 104,
+        "cellsPerMutation": {
+          "n": 104,
+          "min": 62,
+          "p50": 62,
+          "p95": 62,
+          "max": 62,
+          "mean": 62
+        }
+      },
+      "monitor": {
+        "samples": 15,
+        "maxL1": 0.92,
+        "meanL1": 0.6033333333333334,
+        "minL1": 0.38
+      },
+      "disturbed": false
+    },
+    {
+      "runId": "independent-official-batch-1-measured-pair-05-baseline",
+      "kind": "measured",
+      "pair": 5,
+      "variant": "baseline",
+      "sequencePosition": "baseline-first",
+      "productSourceSha": "5d2ce999990d53d77396937b6df602fb64682de9",
+      "startedAt": "2026-12-15T21:56:24.115Z",
+      "endedAt": "2026-12-15T21:57:32.981Z",
+      "loadavgBefore": [
+        0.43,
+        0.86,
+        1.13
+      ],
+      "loadavgAfter": [
+        0.77,
+        0.88,
+        1.11
+      ],
+      "rawLoadavg": [
+        0.56,
+        0.88,
+        1.13
+      ],
+      "measuredShaMatches": true,
+      "logShaMatches": true,
+      "summaryMismatches": [],
+      "derived": {
+        "mountToVisibleMs": 10.599999994039536,
+        "scrollFrameCount": 210,
+        "scrollFrameP50Ms": 16.699999999999818,
+        "scrollFrameP95Ms": 16.700000000000273,
+        "scrollFrameMaxMs": 33.29999999999973,
+        "droppedFramesEstimate": 1,
+        "scrollMountedRows": 31,
+        "scrollUniqueIds": 31,
+        "scrollContiguous": true,
+        "rt20Ticks": 600,
+        "rt20PublishP50Ms": 5.649999991059303,
+        "rt20PublishP95Ms": 11.099999994039536,
+        "rt20DomMutationP50Ms": 14.700000017881393,
+        "rt20DomMutationP95Ms": 16.240000015497206,
+        "rt20MountedRows": 39,
+        "rt20SubscriptionPeak": 78,
+        "rt250Ticks": 120,
+        "rt250PublishP50Ms": 1.2000000029802322,
+        "rt250PublishP95Ms": 1.5999999940395355,
+        "rt250DomMutationP50Ms": 4.300000011920929,
+        "rt250DomMutationP95Ms": 4.800000011920929,
+        "rt250DomMutationN": 104,
+        "rt250SubscriptionPeak": 62,
+        "dragMoves": 20,
+        "dragMoveP50Ms": 0.09999999403953552,
+        "dragMoveP95Ms": 0.19999998956918716,
+        "dragMutationP50Ms": 14,
+        "dragMutationP95Ms": 15.729999993741504,
+        "pageErrors": 0,
+        "consoleErrors": 0,
+        "error": null
+      },
+      "phase": {
+        "mutationDelay": {
+          "n": 104,
+          "min": 3.5,
+          "p50": 4.300000011920929,
+          "p95": 4.800000011920929,
+          "max": 6.700000017881393,
+          "mean": 4.321153845351476
+        },
+        "mutationDelayIqr": 0.5,
+        "publishToRaf": {
+          "n": 120,
+          "min": 0.30000001192092896,
+          "p50": 1.2000000029802322,
+          "p95": 1.5999999940395355,
+          "max": 1.800000011920929,
+          "mean": 1.1408333371082942
+        },
+        "startedToDomRead": {
+          "n": 120,
+          "min": 0.4000000059604645,
+          "p50": 1.4000000059604645,
+          "p95": 1.8050000116229055,
+          "max": 2,
+          "mean": 1.3316666709880034
+        },
+        "storeDuration": {
+          "n": 120,
+          "min": 0.09999999403953552,
+          "p50": 0.19999998807907104,
+          "p95": 0.30000001192092896,
+          "max": 0.4000000059604645,
+          "mean": 0.1816666675110658
+        },
+        "tickStartMod60Hz": 3.2999999821182087,
+        "paintAtModMean60Hz": 8.949999989510431,
+        "firstTickStartedAt": 5603.299999982119,
+        "lastTickStartedAt": 35353.19999998808,
+        "mutationCount": 104,
+        "cellsPerMutation": {
+          "n": 104,
+          "min": 62,
+          "p50": 62,
+          "p95": 62,
+          "max": 62,
+          "mean": 62
+        }
+      },
+      "monitor": {
+        "samples": 16,
+        "maxL1": 0.99,
+        "meanL1": 0.6412499999999999,
+        "minL1": 0.42
+      },
+      "disturbed": false
+    },
+    {
+      "runId": "independent-official-batch-1-measured-pair-05-after",
+      "kind": "measured",
+      "pair": 5,
+      "variant": "after",
+      "sequencePosition": "baseline-first",
+      "productSourceSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+      "startedAt": "2026-12-15T21:57:32.985Z",
+      "endedAt": "2026-12-15T21:58:42.075Z",
+      "loadavgBefore": [
+        0.77,
+        0.88,
+        1.11
+      ],
+      "loadavgAfter": [
+        0.48,
+        0.79,
+        1.06
+      ],
+      "rawLoadavg": [
+        0.77,
+        0.88,
+        1.11
+      ],
+      "measuredShaMatches": true,
+      "logShaMatches": true,
+      "summaryMismatches": [],
+      "derived": {
+        "mountToVisibleMs": 11.299999982118607,
+        "scrollFrameCount": 210,
+        "scrollFrameP50Ms": 16.699999999999818,
+        "scrollFrameP95Ms": 16.800000000000132,
+        "scrollFrameMaxMs": 33.40000000000009,
+        "droppedFramesEstimate": 1,
+        "scrollMountedRows": 31,
+        "scrollUniqueIds": 31,
+        "scrollContiguous": true,
+        "rt20Ticks": 600,
+        "rt20PublishP50Ms": 15.900000005960464,
+        "rt20PublishP95Ms": 17.400000005960464,
+        "rt20DomMutationP50Ms": 15.5,
+        "rt20DomMutationP95Ms": 16.099999994039536,
+        "rt20MountedRows": 40,
+        "rt20SubscriptionPeak": 80,
+        "rt250Ticks": 120,
+        "rt250PublishP50Ms": 1.2999999821186066,
+        "rt250PublishP95Ms": 1.5,
+        "rt250DomMutationP50Ms": 9.699999988079071,
+        "rt250DomMutationP95Ms": 10.10000001937151,
+        "rt250DomMutationN": 104,
+        "rt250SubscriptionPeak": 62,
+        "dragMoves": 20,
+        "dragMoveP50Ms": 0.19999998807907104,
+        "dragMoveP95Ms": 0.20500001609325416,
+        "dragMutationP50Ms": 14.800000011920929,
+        "dragMutationP95Ms": 16.099999994039536,
+        "pageErrors": 0,
+        "consoleErrors": 0,
+        "error": null
+      },
+      "phase": {
+        "mutationDelay": {
+          "n": 104,
+          "min": 8.799999982118607,
+          "p50": 9.699999988079071,
+          "p95": 10.10000001937151,
+          "max": 26.19999998807907,
+          "mean": 9.777884615155367
+        },
+        "mutationDelayIqr": 0.42499999701976776,
+        "publishToRaf": {
+          "n": 120,
+          "min": 0.3999999761581421,
+          "p50": 1.2999999821186066,
+          "p95": 1.5,
+          "max": 1.699999988079071,
+          "mean": 1.214166658371687
+        },
+        "startedToDomRead": {
+          "n": 120,
+          "min": 0.5,
+          "p50": 1.5,
+          "p95": 1.800000011920929,
+          "max": 1.9000000059604645,
+          "mean": 1.3883333417276542
+        },
+        "storeDuration": {
+          "n": 120,
+          "min": 0,
+          "p50": 0.20000001788139343,
+          "p95": 0.30000001192092896,
+          "max": 0.30000001192092896,
+          "mean": 0.17000001644094784
+        },
+        "tickStartMod60Hz": 0.2666666607058019,
+        "paintAtModMean60Hz": 11.291025646411537,
+        "firstTickStartedAt": 5633.5999999940395,
+        "lastTickStartedAt": 35383.59999999404,
+        "mutationCount": 104,
+        "cellsPerMutation": {
+          "n": 104,
+          "min": 62,
+          "p50": 62,
+          "p95": 62,
+          "max": 62,
+          "mean": 62
+        }
+      },
+      "monitor": {
+        "samples": 17,
+        "maxL1": 0.94,
+        "meanL1": 0.7076470588235294,
+        "minL1": 0.44
+      },
+      "disturbed": false
+    }
+  ],
+  "paired": {
+    "mountToVisibleMs": {
+      "rows": [
+        {
+          "pair": 1,
+          "baseline": 11.2,
+          "after": 12.5,
+          "absoluteDelta": 1.3,
+          "deltaPct": 11.6071,
+          "order": "baseline-first"
+        },
+        {
+          "pair": 2,
+          "baseline": 11,
+          "after": 11.8,
+          "absoluteDelta": 0.8,
+          "deltaPct": 7.2727,
+          "order": "after-first"
+        },
+        {
+          "pair": 3,
+          "baseline": 12,
+          "after": 12,
+          "absoluteDelta": 0,
+          "deltaPct": 0,
+          "order": "baseline-first"
+        },
+        {
+          "pair": 4,
+          "baseline": 11.3,
+          "after": 12,
+          "absoluteDelta": 0.7,
+          "deltaPct": 6.1947,
+          "order": "after-first"
+        },
+        {
+          "pair": 5,
+          "baseline": 10.6,
+          "after": 11.3,
+          "absoluteDelta": 0.7,
+          "deltaPct": 6.6038,
+          "order": "baseline-first"
+        }
+      ],
+      "medianDeltaPct": 7.1429,
+      "p95DeltaPct": 4.5531,
+      "pairedMedianDeltaPct": 6.6038,
+      "over10Count": 1,
+      "fasterOver10Count": 0,
+      "absoluteDeltaMean": 0.7,
+      "absoluteDeltaMedian": 0.7,
+      "baselineMedian": 11.2,
+      "afterMedian": 12,
+      "baselineP95AcrossRounds": 11.86,
+      "afterP95AcrossRounds": 12.4
+    },
+    "scrollFrameP50Ms": {
+      "rows": [
+        {
+          "pair": 1,
+          "baseline": 16.7,
+          "after": 16.7,
+          "absoluteDelta": 0,
+          "deltaPct": 0,
+          "order": "baseline-first"
+        },
+        {
+          "pair": 2,
+          "baseline": 16.7,
+          "after": 16.7,
+          "absoluteDelta": 0,
+          "deltaPct": 0,
+          "order": "after-first"
+        },
+        {
+          "pair": 3,
+          "baseline": 16.7,
+          "after": 16.7,
+          "absoluteDelta": 0,
+          "deltaPct": 0,
+          "order": "baseline-first"
+        },
+        {
+          "pair": 4,
+          "baseline": 16.7,
+          "after": 16.7,
+          "absoluteDelta": 0,
+          "deltaPct": 0,
+          "order": "after-first"
+        },
+        {
+          "pair": 5,
+          "baseline": 16.7,
+          "after": 16.7,
+          "absoluteDelta": 0,
+          "deltaPct": 0,
+          "order": "baseline-first"
+        }
+      ],
+      "medianDeltaPct": 0,
+      "p95DeltaPct": 0,
+      "pairedMedianDeltaPct": 0,
+      "over10Count": 0,
+      "fasterOver10Count": 0,
+      "absoluteDeltaMean": 0,
+      "absoluteDeltaMedian": 0,
+      "baselineMedian": 16.7,
+      "afterMedian": 16.7,
+      "baselineP95AcrossRounds": 16.7,
+      "afterP95AcrossRounds": 16.7
+    },
+    "scrollFrameP95Ms": {
+      "rows": [
+        {
+          "pair": 1,
+          "baseline": 16.755,
+          "after": 16.7,
+          "absoluteDelta": -0.055,
+          "deltaPct": -0.3283,
+          "order": "baseline-first"
+        },
+        {
+          "pair": 2,
+          "baseline": 16.7,
+          "after": 16.7,
+          "absoluteDelta": 0,
+          "deltaPct": 0,
+          "order": "after-first"
+        },
+        {
+          "pair": 3,
+          "baseline": 16.7,
+          "after": 16.8,
+          "absoluteDelta": 0.1,
+          "deltaPct": 0.5988,
+          "order": "baseline-first"
+        },
+        {
+          "pair": 4,
+          "baseline": 16.7,
+          "after": 16.7,
+          "absoluteDelta": 0,
+          "deltaPct": 0,
+          "order": "after-first"
+        },
+        {
+          "pair": 5,
+          "baseline": 16.7,
+          "after": 16.8,
+          "absoluteDelta": 0.1,
+          "deltaPct": 0.5988,
+          "order": "baseline-first"
+        }
+      ],
+      "medianDeltaPct": 0,
+      "p95DeltaPct": 0.3344,
+      "pairedMedianDeltaPct": 0,
+      "over10Count": 0,
+      "fasterOver10Count": 0,
+      "absoluteDeltaMean": 0.029,
+      "absoluteDeltaMedian": 0,
+      "baselineMedian": 16.7,
+      "afterMedian": 16.7,
+      "baselineP95AcrossRounds": 16.744,
+      "afterP95AcrossRounds": 16.8
+    },
+    "scrollFrameMaxMs": {
+      "rows": [
+        {
+          "pair": 1,
+          "baseline": 33.3,
+          "after": 33.3,
+          "absoluteDelta": 0,
+          "deltaPct": 0,
+          "order": "baseline-first"
+        },
+        {
+          "pair": 2,
+          "baseline": 33.5,
+          "after": 33.3,
+          "absoluteDelta": -0.2,
+          "deltaPct": -0.597,
+          "order": "after-first"
+        },
+        {
+          "pair": 3,
+          "baseline": 33.3,
+          "after": 33.3,
+          "absoluteDelta": 0,
+          "deltaPct": 0,
+          "order": "baseline-first"
+        },
+        {
+          "pair": 4,
+          "baseline": 33.4,
+          "after": 33.4,
+          "absoluteDelta": 0,
+          "deltaPct": 0,
+          "order": "after-first"
+        },
+        {
+          "pair": 5,
+          "baseline": 33.3,
+          "after": 33.4,
+          "absoluteDelta": 0.1,
+          "deltaPct": 0.3003,
+          "order": "baseline-first"
+        }
+      ],
+      "medianDeltaPct": 0,
+      "p95DeltaPct": -0.2389,
+      "pairedMedianDeltaPct": 0,
+      "over10Count": 0,
+      "fasterOver10Count": 0,
+      "absoluteDeltaMean": -0.02,
+      "absoluteDeltaMedian": 0,
+      "baselineMedian": 33.3,
+      "afterMedian": 33.3,
+      "baselineP95AcrossRounds": 33.48,
+      "afterP95AcrossRounds": 33.4
+    },
+    "droppedFramesEstimate": {
+      "rows": [
+        {
+          "pair": 1,
+          "baseline": 1,
+          "after": 1,
+          "absoluteDelta": 0,
+          "deltaPct": 0,
+          "order": "baseline-first"
+        },
+        {
+          "pair": 2,
+          "baseline": 3,
+          "after": 2,
+          "absoluteDelta": -1,
+          "deltaPct": -33.3333,
+          "order": "after-first"
+        },
+        {
+          "pair": 3,
+          "baseline": 1,
+          "after": 1,
+          "absoluteDelta": 0,
+          "deltaPct": 0,
+          "order": "baseline-first"
+        },
+        {
+          "pair": 4,
+          "baseline": 1,
+          "after": 1,
+          "absoluteDelta": 0,
+          "deltaPct": 0,
+          "order": "after-first"
+        },
+        {
+          "pair": 5,
+          "baseline": 1,
+          "after": 1,
+          "absoluteDelta": 0,
+          "deltaPct": 0,
+          "order": "baseline-first"
+        }
+      ],
+      "medianDeltaPct": 0,
+      "p95DeltaPct": -30.7692,
+      "pairedMedianDeltaPct": 0,
+      "over10Count": 0,
+      "fasterOver10Count": 1,
+      "absoluteDeltaMean": -0.2,
+      "absoluteDeltaMedian": 0,
+      "baselineMedian": 1,
+      "afterMedian": 1,
+      "baselineP95AcrossRounds": 2.6,
+      "afterP95AcrossRounds": 1.8
+    },
+    "rt20Ticks": {
+      "rows": [
+        {
+          "pair": 1,
+          "baseline": 600,
+          "after": 600,
+          "absoluteDelta": 0,
+          "deltaPct": 0,
+          "order": "baseline-first"
+        },
+        {
+          "pair": 2,
+          "baseline": 600,
+          "after": 600,
+          "absoluteDelta": 0,
+          "deltaPct": 0,
+          "order": "after-first"
+        },
+        {
+          "pair": 3,
+          "baseline": 600,
+          "after": 600,
+          "absoluteDelta": 0,
+          "deltaPct": 0,
+          "order": "baseline-first"
+        },
+        {
+          "pair": 4,
+          "baseline": 600,
+          "after": 600,
+          "absoluteDelta": 0,
+          "deltaPct": 0,
+          "order": "after-first"
+        },
+        {
+          "pair": 5,
+          "baseline": 600,
+          "after": 600,
+          "absoluteDelta": 0,
+          "deltaPct": 0,
+          "order": "baseline-first"
+        }
+      ],
+      "medianDeltaPct": 0,
+      "p95DeltaPct": 0,
+      "pairedMedianDeltaPct": 0,
+      "over10Count": 0,
+      "fasterOver10Count": 0,
+      "absoluteDeltaMean": 0,
+      "absoluteDeltaMedian": 0,
+      "baselineMedian": 600,
+      "afterMedian": 600,
+      "baselineP95AcrossRounds": 600,
+      "afterP95AcrossRounds": 600
+    },
+    "rt20PublishP50Ms": {
+      "rows": [
+        {
+          "pair": 1,
+          "baseline": 10.6,
+          "after": 1.3,
+          "absoluteDelta": -9.3,
+          "deltaPct": -87.7358,
+          "order": "baseline-first"
+        },
+        {
+          "pair": 2,
+          "baseline": 4.6,
+          "after": 1.7,
+          "absoluteDelta": -2.9,
+          "deltaPct": -63.0435,
+          "order": "after-first"
+        },
+        {
+          "pair": 3,
+          "baseline": 6.75,
+          "after": 1.3,
+          "absoluteDelta": -5.45,
+          "deltaPct": -80.7407,
+          "order": "baseline-first"
+        },
+        {
+          "pair": 4,
+          "baseline": 11.4,
+          "after": 1.8,
+          "absoluteDelta": -9.6,
+          "deltaPct": -84.2105,
+          "order": "after-first"
+        },
+        {
+          "pair": 5,
+          "baseline": 5.65,
+          "after": 15.9,
+          "absoluteDelta": 10.25,
+          "deltaPct": 181.4159,
+          "order": "baseline-first"
+        }
+      ],
+      "medianDeltaPct": -74.8148,
+      "p95DeltaPct": 16.3701,
+      "pairedMedianDeltaPct": -80.7407,
+      "over10Count": 1,
+      "fasterOver10Count": 4,
+      "absoluteDeltaMean": -3.4,
+      "absoluteDeltaMedian": -5.45,
+      "baselineMedian": 6.75,
+      "afterMedian": 1.7,
+      "baselineP95AcrossRounds": 11.24,
+      "afterP95AcrossRounds": 13.08
+    },
+    "rt20PublishP95Ms": {
+      "rows": [
+        {
+          "pair": 1,
+          "baseline": 12,
+          "after": 17.7,
+          "absoluteDelta": 5.7,
+          "deltaPct": 47.5,
+          "order": "baseline-first"
+        },
+        {
+          "pair": 2,
+          "baseline": 6.1,
+          "after": 14.2,
+          "absoluteDelta": 8.1,
+          "deltaPct": 132.7869,
+          "order": "after-first"
+        },
+        {
+          "pair": 3,
+          "baseline": 13.8,
+          "after": 2.3,
+          "absoluteDelta": -11.5,
+          "deltaPct": -83.3333,
+          "order": "baseline-first"
+        },
+        {
+          "pair": 4,
+          "baseline": 12.8,
+          "after": 11.5,
+          "absoluteDelta": -1.3,
+          "deltaPct": -10.1562,
+          "order": "after-first"
+        },
+        {
+          "pair": 5,
+          "baseline": 11.1,
+          "after": 17.4,
+          "absoluteDelta": 6.3,
+          "deltaPct": 56.7568,
+          "order": "baseline-first"
+        }
+      ],
+      "medianDeltaPct": 18.3333,
+      "p95DeltaPct": 29.7059,
+      "pairedMedianDeltaPct": 47.5,
+      "over10Count": 3,
+      "fasterOver10Count": 2,
+      "absoluteDeltaMean": 1.46,
+      "absoluteDeltaMedian": 5.7,
+      "baselineMedian": 12,
+      "afterMedian": 14.2,
+      "baselineP95AcrossRounds": 13.6,
+      "afterP95AcrossRounds": 17.64
+    },
+    "rt20DomMutationP50Ms": {
+      "rows": [
+        {
+          "pair": 1,
+          "baseline": 13.5,
+          "after": 15.6,
+          "absoluteDelta": 2.1,
+          "deltaPct": 15.5556,
+          "order": "baseline-first"
+        },
+        {
+          "pair": 2,
+          "baseline": 14.7,
+          "after": 14,
+          "absoluteDelta": -0.7,
+          "deltaPct": -4.7619,
+          "order": "after-first"
+        },
+        {
+          "pair": 3,
+          "baseline": 14.6,
+          "after": 15.2,
+          "absoluteDelta": 0.6,
+          "deltaPct": 4.1096,
+          "order": "baseline-first"
+        },
+        {
+          "pair": 4,
+          "baseline": 14.6,
+          "after": 14.3,
+          "absoluteDelta": -0.3,
+          "deltaPct": -2.0548,
+          "order": "after-first"
+        },
+        {
+          "pair": 5,
+          "baseline": 14.7,
+          "after": 15.5,
+          "absoluteDelta": 0.8,
+          "deltaPct": 5.4422,
+          "order": "baseline-first"
+        }
+      ],
+      "medianDeltaPct": 4.1096,
+      "p95DeltaPct": 5.9864,
+      "pairedMedianDeltaPct": 4.1096,
+      "over10Count": 1,
+      "fasterOver10Count": 0,
+      "absoluteDeltaMean": 0.5,
+      "absoluteDeltaMedian": 0.6,
+      "baselineMedian": 14.6,
+      "afterMedian": 15.2,
+      "baselineP95AcrossRounds": 14.7,
+      "afterP95AcrossRounds": 15.58
+    },
+    "rt20DomMutationP95Ms": {
+      "rows": [
+        {
+          "pair": 1,
+          "baseline": 16.245,
+          "after": 16.1,
+          "absoluteDelta": -0.145,
+          "deltaPct": -0.8926,
+          "order": "baseline-first"
+        },
+        {
+          "pair": 2,
+          "baseline": 16.2,
+          "after": 16.1,
+          "absoluteDelta": -0.1,
+          "deltaPct": -0.6173,
+          "order": "after-first"
+        },
+        {
+          "pair": 3,
+          "baseline": 16.2,
+          "after": 16.5,
+          "absoluteDelta": 0.3,
+          "deltaPct": 1.8519,
+          "order": "baseline-first"
+        },
+        {
+          "pair": 4,
+          "baseline": 16.2,
+          "after": 16.1,
+          "absoluteDelta": -0.1,
+          "deltaPct": -0.6173,
+          "order": "after-first"
+        },
+        {
+          "pair": 5,
+          "baseline": 16.24,
+          "after": 16.1,
+          "absoluteDelta": -0.14,
+          "deltaPct": -0.8621,
+          "order": "baseline-first"
+        }
+      ],
+      "medianDeltaPct": -0.6173,
+      "p95DeltaPct": 1.0835,
+      "pairedMedianDeltaPct": -0.6173,
+      "over10Count": 0,
+      "fasterOver10Count": 0,
+      "absoluteDeltaMean": -0.037,
+      "absoluteDeltaMedian": -0.1,
+      "baselineMedian": 16.2,
+      "afterMedian": 16.1,
+      "baselineP95AcrossRounds": 16.244,
+      "afterP95AcrossRounds": 16.42
+    },
+    "rt20MountedRows": {
+      "rows": [
+        {
+          "pair": 1,
+          "baseline": 40,
+          "after": 40,
+          "absoluteDelta": 0,
+          "deltaPct": 0,
+          "order": "baseline-first"
+        },
+        {
+          "pair": 2,
+          "baseline": 39,
+          "after": 40,
+          "absoluteDelta": 1,
+          "deltaPct": 2.5641,
+          "order": "after-first"
+        },
+        {
+          "pair": 3,
+          "baseline": 39,
+          "after": 40,
+          "absoluteDelta": 1,
+          "deltaPct": 2.5641,
+          "order": "baseline-first"
+        },
+        {
+          "pair": 4,
+          "baseline": 39,
+          "after": 40,
+          "absoluteDelta": 1,
+          "deltaPct": 2.5641,
+          "order": "after-first"
+        },
+        {
+          "pair": 5,
+          "baseline": 39,
+          "after": 40,
+          "absoluteDelta": 1,
+          "deltaPct": 2.5641,
+          "order": "baseline-first"
+        }
+      ],
+      "medianDeltaPct": 2.5641,
+      "p95DeltaPct": 0.5025,
+      "pairedMedianDeltaPct": 2.5641,
+      "over10Count": 0,
+      "fasterOver10Count": 0,
+      "absoluteDeltaMean": 0.8,
+      "absoluteDeltaMedian": 1,
+      "baselineMedian": 39,
+      "afterMedian": 40,
+      "baselineP95AcrossRounds": 39.8,
+      "afterP95AcrossRounds": 40
+    },
+    "rt20SubscriptionPeak": {
+      "rows": [
+        {
+          "pair": 1,
+          "baseline": 80,
+          "after": 80,
+          "absoluteDelta": 0,
+          "deltaPct": 0,
+          "order": "baseline-first"
+        },
+        {
+          "pair": 2,
+          "baseline": 78,
+          "after": 80,
+          "absoluteDelta": 2,
+          "deltaPct": 2.5641,
+          "order": "after-first"
+        },
+        {
+          "pair": 3,
+          "baseline": 78,
+          "after": 80,
+          "absoluteDelta": 2,
+          "deltaPct": 2.5641,
+          "order": "baseline-first"
+        },
+        {
+          "pair": 4,
+          "baseline": 78,
+          "after": 80,
+          "absoluteDelta": 2,
+          "deltaPct": 2.5641,
+          "order": "after-first"
+        },
+        {
+          "pair": 5,
+          "baseline": 78,
+          "after": 80,
+          "absoluteDelta": 2,
+          "deltaPct": 2.5641,
+          "order": "baseline-first"
+        }
+      ],
+      "medianDeltaPct": 2.5641,
+      "p95DeltaPct": 0.5025,
+      "pairedMedianDeltaPct": 2.5641,
+      "over10Count": 0,
+      "fasterOver10Count": 0,
+      "absoluteDeltaMean": 1.6,
+      "absoluteDeltaMedian": 2,
+      "baselineMedian": 78,
+      "afterMedian": 80,
+      "baselineP95AcrossRounds": 79.6,
+      "afterP95AcrossRounds": 80
+    },
+    "rt250Ticks": {
+      "rows": [
+        {
+          "pair": 1,
+          "baseline": 120,
+          "after": 120,
+          "absoluteDelta": 0,
+          "deltaPct": 0,
+          "order": "baseline-first"
+        },
+        {
+          "pair": 2,
+          "baseline": 120,
+          "after": 120,
+          "absoluteDelta": 0,
+          "deltaPct": 0,
+          "order": "after-first"
+        },
+        {
+          "pair": 3,
+          "baseline": 120,
+          "after": 120,
+          "absoluteDelta": 0,
+          "deltaPct": 0,
+          "order": "baseline-first"
+        },
+        {
+          "pair": 4,
+          "baseline": 120,
+          "after": 120,
+          "absoluteDelta": 0,
+          "deltaPct": 0,
+          "order": "after-first"
+        },
+        {
+          "pair": 5,
+          "baseline": 120,
+          "after": 120,
+          "absoluteDelta": 0,
+          "deltaPct": 0,
+          "order": "baseline-first"
+        }
+      ],
+      "medianDeltaPct": 0,
+      "p95DeltaPct": 0,
+      "pairedMedianDeltaPct": 0,
+      "over10Count": 0,
+      "fasterOver10Count": 0,
+      "absoluteDeltaMean": 0,
+      "absoluteDeltaMedian": 0,
+      "baselineMedian": 120,
+      "afterMedian": 120,
+      "baselineP95AcrossRounds": 120,
+      "afterP95AcrossRounds": 120
+    },
+    "rt250PublishP50Ms": {
+      "rows": [
+        {
+          "pair": 1,
+          "baseline": 1.2,
+          "after": 1.3,
+          "absoluteDelta": 0.1,
+          "deltaPct": 8.3333,
+          "order": "baseline-first"
+        },
+        {
+          "pair": 2,
+          "baseline": 1.1,
+          "after": 1.2,
+          "absoluteDelta": 0.1,
+          "deltaPct": 9.0909,
+          "order": "after-first"
+        },
+        {
+          "pair": 3,
+          "baseline": 1.2,
+          "after": 1.3,
+          "absoluteDelta": 0.1,
+          "deltaPct": 8.3333,
+          "order": "baseline-first"
+        },
+        {
+          "pair": 4,
+          "baseline": 1.2,
+          "after": 1.2,
+          "absoluteDelta": 0,
+          "deltaPct": 0,
+          "order": "after-first"
+        },
+        {
+          "pair": 5,
+          "baseline": 1.2,
+          "after": 1.3,
+          "absoluteDelta": 0.1,
+          "deltaPct": 8.3333,
+          "order": "baseline-first"
+        }
+      ],
+      "medianDeltaPct": 8.3333,
+      "p95DeltaPct": 8.3333,
+      "pairedMedianDeltaPct": 8.3333,
+      "over10Count": 0,
+      "fasterOver10Count": 0,
+      "absoluteDeltaMean": 0.08,
+      "absoluteDeltaMedian": 0.1,
+      "baselineMedian": 1.2,
+      "afterMedian": 1.3,
+      "baselineP95AcrossRounds": 1.2,
+      "afterP95AcrossRounds": 1.3
+    },
+    "rt250PublishP95Ms": {
+      "rows": [
+        {
+          "pair": 1,
+          "baseline": 1.6,
+          "after": 1.7,
+          "absoluteDelta": 0.1,
+          "deltaPct": 6.25,
+          "order": "baseline-first"
+        },
+        {
+          "pair": 2,
+          "baseline": 1.405,
+          "after": 1.5,
+          "absoluteDelta": 0.095,
+          "deltaPct": 6.7616,
+          "order": "after-first"
+        },
+        {
+          "pair": 3,
+          "baseline": 1.605,
+          "after": 1.61,
+          "absoluteDelta": 0.005,
+          "deltaPct": 0.3115,
+          "order": "baseline-first"
+        },
+        {
+          "pair": 4,
+          "baseline": 1.5,
+          "after": 1.7,
+          "absoluteDelta": 0.2,
+          "deltaPct": 13.3333,
+          "order": "after-first"
+        },
+        {
+          "pair": 5,
+          "baseline": 1.6,
+          "after": 1.5,
+          "absoluteDelta": -0.1,
+          "deltaPct": -6.25,
+          "order": "baseline-first"
+        }
+      ],
+      "medianDeltaPct": 0.625,
+      "p95DeltaPct": 5.985,
+      "pairedMedianDeltaPct": 6.25,
+      "over10Count": 1,
+      "fasterOver10Count": 0,
+      "absoluteDeltaMean": 0.06,
+      "absoluteDeltaMedian": 0.095,
+      "baselineMedian": 1.6,
+      "afterMedian": 1.61,
+      "baselineP95AcrossRounds": 1.604,
+      "afterP95AcrossRounds": 1.7
+    },
+    "rt250DomMutationP50Ms": {
+      "rows": [
+        {
+          "pair": 1,
+          "baseline": 14.1,
+          "after": 15.4,
+          "absoluteDelta": 1.3,
+          "deltaPct": 9.2199,
+          "order": "baseline-first"
+        },
+        {
+          "pair": 2,
+          "baseline": 3.7,
+          "after": 5.5,
+          "absoluteDelta": 1.8,
+          "deltaPct": 48.6486,
+          "order": "after-first"
+        },
+        {
+          "pair": 3,
+          "baseline": 4.4,
+          "after": 10.5,
+          "absoluteDelta": 6.1,
+          "deltaPct": 138.6364,
+          "order": "baseline-first"
+        },
+        {
+          "pair": 4,
+          "baseline": 3.7,
+          "after": 6.85,
+          "absoluteDelta": 3.15,
+          "deltaPct": 85.1351,
+          "order": "after-first"
+        },
+        {
+          "pair": 5,
+          "baseline": 4.3,
+          "after": 9.7,
+          "absoluteDelta": 5.4,
+          "deltaPct": 125.5814,
+          "order": "baseline-first"
+        }
+      ],
+      "medianDeltaPct": 125.5814,
+      "p95DeltaPct": 18.5855,
+      "pairedMedianDeltaPct": 85.1351,
+      "over10Count": 4,
+      "fasterOver10Count": 0,
+      "absoluteDeltaMean": 3.55,
+      "absoluteDeltaMedian": 3.15,
+      "baselineMedian": 4.3,
+      "afterMedian": 9.7,
+      "baselineP95AcrossRounds": 12.16,
+      "afterP95AcrossRounds": 14.42
+    },
+    "rt250DomMutationP95Ms": {
+      "rows": [
+        {
+          "pair": 1,
+          "baseline": 14.6,
+          "after": 16.085,
+          "absoluteDelta": 1.485,
+          "deltaPct": 10.1712,
+          "order": "baseline-first"
+        },
+        {
+          "pair": 2,
+          "baseline": 4.285,
+          "after": 6.485,
+          "absoluteDelta": 2.2,
+          "deltaPct": 51.3419,
+          "order": "after-first"
+        },
+        {
+          "pair": 3,
+          "baseline": 4.9,
+          "after": 11.1,
+          "absoluteDelta": 6.2,
+          "deltaPct": 126.5306,
+          "order": "baseline-first"
+        },
+        {
+          "pair": 4,
+          "baseline": 4.2,
+          "after": 8.4,
+          "absoluteDelta": 4.2,
+          "deltaPct": 100,
+          "order": "after-first"
+        },
+        {
+          "pair": 5,
+          "baseline": 4.8,
+          "after": 10.1,
+          "absoluteDelta": 5.3,
+          "deltaPct": 110.4167,
+          "order": "baseline-first"
+        }
+      ],
+      "medianDeltaPct": 110.4167,
+      "p95DeltaPct": 19.1785,
+      "pairedMedianDeltaPct": 100,
+      "over10Count": 5,
+      "fasterOver10Count": 0,
+      "absoluteDeltaMean": 3.877,
+      "absoluteDeltaMedian": 4.2,
+      "baselineMedian": 4.8,
+      "afterMedian": 10.1,
+      "baselineP95AcrossRounds": 12.66,
+      "afterP95AcrossRounds": 15.088
+    },
+    "rt250SubscriptionPeak": {
+      "rows": [
+        {
+          "pair": 1,
+          "baseline": 62,
+          "after": 62,
+          "absoluteDelta": 0,
+          "deltaPct": 0,
+          "order": "baseline-first"
+        },
+        {
+          "pair": 2,
+          "baseline": 62,
+          "after": 62,
+          "absoluteDelta": 0,
+          "deltaPct": 0,
+          "order": "after-first"
+        },
+        {
+          "pair": 3,
+          "baseline": 62,
+          "after": 62,
+          "absoluteDelta": 0,
+          "deltaPct": 0,
+          "order": "baseline-first"
+        },
+        {
+          "pair": 4,
+          "baseline": 62,
+          "after": 62,
+          "absoluteDelta": 0,
+          "deltaPct": 0,
+          "order": "after-first"
+        },
+        {
+          "pair": 5,
+          "baseline": 62,
+          "after": 62,
+          "absoluteDelta": 0,
+          "deltaPct": 0,
+          "order": "baseline-first"
+        }
+      ],
+      "medianDeltaPct": 0,
+      "p95DeltaPct": 0,
+      "pairedMedianDeltaPct": 0,
+      "over10Count": 0,
+      "fasterOver10Count": 0,
+      "absoluteDeltaMean": 0,
+      "absoluteDeltaMedian": 0,
+      "baselineMedian": 62,
+      "afterMedian": 62,
+      "baselineP95AcrossRounds": 62,
+      "afterP95AcrossRounds": 62
+    },
+    "dragMoves": {
+      "rows": [
+        {
+          "pair": 1,
+          "baseline": 20,
+          "after": 20,
+          "absoluteDelta": 0,
+          "deltaPct": 0,
+          "order": "baseline-first"
+        },
+        {
+          "pair": 2,
+          "baseline": 20,
+          "after": 20,
+          "absoluteDelta": 0,
+          "deltaPct": 0,
+          "order": "after-first"
+        },
+        {
+          "pair": 3,
+          "baseline": 20,
+          "after": 20,
+          "absoluteDelta": 0,
+          "deltaPct": 0,
+          "order": "baseline-first"
+        },
+        {
+          "pair": 4,
+          "baseline": 20,
+          "after": 20,
+          "absoluteDelta": 0,
+          "deltaPct": 0,
+          "order": "after-first"
+        },
+        {
+          "pair": 5,
+          "baseline": 20,
+          "after": 20,
+          "absoluteDelta": 0,
+          "deltaPct": 0,
+          "order": "baseline-first"
+        }
+      ],
+      "medianDeltaPct": 0,
+      "p95DeltaPct": 0,
+      "pairedMedianDeltaPct": 0,
+      "over10Count": 0,
+      "fasterOver10Count": 0,
+      "absoluteDeltaMean": 0,
+      "absoluteDeltaMedian": 0,
+      "baselineMedian": 20,
+      "afterMedian": 20,
+      "baselineP95AcrossRounds": 20,
+      "afterP95AcrossRounds": 20
+    },
+    "dragMoveP50Ms": {
+      "rows": [
+        {
+          "pair": 1,
+          "baseline": 0.1,
+          "after": 0.1,
+          "absoluteDelta": 0,
+          "deltaPct": 0,
+          "order": "baseline-first"
+        },
+        {
+          "pair": 2,
+          "baseline": 0.1,
+          "after": 0.2,
+          "absoluteDelta": 0.1,
+          "deltaPct": 100,
+          "order": "after-first"
+        },
+        {
+          "pair": 3,
+          "baseline": 0.15,
+          "after": 0.1,
+          "absoluteDelta": -0.05,
+          "deltaPct": -33.3333,
+          "order": "baseline-first"
+        },
+        {
+          "pair": 4,
+          "baseline": 0.15,
+          "after": 0.2,
+          "absoluteDelta": 0.05,
+          "deltaPct": 33.3333,
+          "order": "after-first"
+        },
+        {
+          "pair": 5,
+          "baseline": 0.1,
+          "after": 0.2,
+          "absoluteDelta": 0.1,
+          "deltaPct": 100,
+          "order": "baseline-first"
+        }
+      ],
+      "medianDeltaPct": 100,
+      "p95DeltaPct": 33.3333,
+      "pairedMedianDeltaPct": 33.3333,
+      "over10Count": 3,
+      "fasterOver10Count": 1,
+      "absoluteDeltaMean": 0.04,
+      "absoluteDeltaMedian": 0.05,
+      "baselineMedian": 0.1,
+      "afterMedian": 0.2,
+      "baselineP95AcrossRounds": 0.15,
+      "afterP95AcrossRounds": 0.2
+    },
+    "dragMoveP95Ms": {
+      "rows": [
+        {
+          "pair": 1,
+          "baseline": 0.2,
+          "after": 0.205,
+          "absoluteDelta": 0.005,
+          "deltaPct": 2.5,
+          "order": "baseline-first"
+        },
+        {
+          "pair": 2,
+          "baseline": 0.205,
+          "after": 0.3,
+          "absoluteDelta": 0.095,
+          "deltaPct": 46.3415,
+          "order": "after-first"
+        },
+        {
+          "pair": 3,
+          "baseline": 0.2,
+          "after": 0.3,
+          "absoluteDelta": 0.1,
+          "deltaPct": 50,
+          "order": "baseline-first"
+        },
+        {
+          "pair": 4,
+          "baseline": 0.2,
+          "after": 0.305,
+          "absoluteDelta": 0.105,
+          "deltaPct": 52.5,
+          "order": "after-first"
+        },
+        {
+          "pair": 5,
+          "baseline": 0.2,
+          "after": 0.205,
+          "absoluteDelta": 0.005,
+          "deltaPct": 2.5,
+          "order": "baseline-first"
+        }
+      ],
+      "medianDeltaPct": 50,
+      "p95DeltaPct": 49.0196,
+      "pairedMedianDeltaPct": 46.3415,
+      "over10Count": 3,
+      "fasterOver10Count": 0,
+      "absoluteDeltaMean": 0.062,
+      "absoluteDeltaMedian": 0.095,
+      "baselineMedian": 0.2,
+      "afterMedian": 0.3,
+      "baselineP95AcrossRounds": 0.204,
+      "afterP95AcrossRounds": 0.304
+    },
+    "dragMutationP50Ms": {
+      "rows": [
+        {
+          "pair": 1,
+          "baseline": 14.2,
+          "after": 14.9,
+          "absoluteDelta": 0.7,
+          "deltaPct": 4.9296,
+          "order": "baseline-first"
+        },
+        {
+          "pair": 2,
+          "baseline": 13.75,
+          "after": 14.5,
+          "absoluteDelta": 0.75,
+          "deltaPct": 5.4545,
+          "order": "after-first"
+        },
+        {
+          "pair": 3,
+          "baseline": 14,
+          "after": 14.85,
+          "absoluteDelta": 0.85,
+          "deltaPct": 6.0714,
+          "order": "baseline-first"
+        },
+        {
+          "pair": 4,
+          "baseline": 13.6,
+          "after": 14.7,
+          "absoluteDelta": 1.1,
+          "deltaPct": 8.0882,
+          "order": "after-first"
+        },
+        {
+          "pair": 5,
+          "baseline": 14,
+          "after": 14.8,
+          "absoluteDelta": 0.8,
+          "deltaPct": 5.7143,
+          "order": "baseline-first"
+        }
+      ],
+      "medianDeltaPct": 5.7143,
+      "p95DeltaPct": 5.1554,
+      "pairedMedianDeltaPct": 5.7143,
+      "over10Count": 0,
+      "fasterOver10Count": 0,
+      "absoluteDeltaMean": 0.84,
+      "absoluteDeltaMedian": 0.8,
+      "baselineMedian": 14,
+      "afterMedian": 14.8,
+      "baselineP95AcrossRounds": 14.16,
+      "afterP95AcrossRounds": 14.89
+    },
+    "dragMutationP95Ms": {
+      "rows": [
+        {
+          "pair": 1,
+          "baseline": 18.4,
+          "after": 16.205,
+          "absoluteDelta": -2.195,
+          "deltaPct": -11.9293,
+          "order": "baseline-first"
+        },
+        {
+          "pair": 2,
+          "baseline": 15.42,
+          "after": 16,
+          "absoluteDelta": 0.58,
+          "deltaPct": 3.7613,
+          "order": "after-first"
+        },
+        {
+          "pair": 3,
+          "baseline": 18.545,
+          "after": 16.3,
+          "absoluteDelta": -2.245,
+          "deltaPct": -12.1057,
+          "order": "baseline-first"
+        },
+        {
+          "pair": 4,
+          "baseline": 15.425,
+          "after": 16.1,
+          "absoluteDelta": 0.675,
+          "deltaPct": 4.376,
+          "order": "after-first"
+        },
+        {
+          "pair": 5,
+          "baseline": 15.73,
+          "after": 16.1,
+          "absoluteDelta": 0.37,
+          "deltaPct": 2.3522,
+          "order": "baseline-first"
+        }
+      ],
+      "medianDeltaPct": 2.3522,
+      "p95DeltaPct": -12.0706,
+      "pairedMedianDeltaPct": 2.3522,
+      "over10Count": 0,
+      "fasterOver10Count": 2,
+      "absoluteDeltaMean": -0.563,
+      "absoluteDeltaMedian": 0.37,
+      "baselineMedian": 15.73,
+      "afterMedian": 16.1,
+      "baselineP95AcrossRounds": 18.516,
+      "afterP95AcrossRounds": 16.281
+    },
+    "pageErrors": {
+      "rows": [
+        {
+          "pair": 1,
+          "baseline": 0,
+          "after": 0,
+          "absoluteDelta": 0,
+          "deltaPct": 0,
+          "order": "baseline-first"
+        },
+        {
+          "pair": 2,
+          "baseline": 0,
+          "after": 0,
+          "absoluteDelta": 0,
+          "deltaPct": 0,
+          "order": "after-first"
+        },
+        {
+          "pair": 3,
+          "baseline": 0,
+          "after": 0,
+          "absoluteDelta": 0,
+          "deltaPct": 0,
+          "order": "baseline-first"
+        },
+        {
+          "pair": 4,
+          "baseline": 0,
+          "after": 0,
+          "absoluteDelta": 0,
+          "deltaPct": 0,
+          "order": "after-first"
+        },
+        {
+          "pair": 5,
+          "baseline": 0,
+          "after": 0,
+          "absoluteDelta": 0,
+          "deltaPct": 0,
+          "order": "baseline-first"
+        }
+      ],
+      "medianDeltaPct": 0,
+      "p95DeltaPct": 0,
+      "pairedMedianDeltaPct": 0,
+      "over10Count": 0,
+      "fasterOver10Count": 0,
+      "absoluteDeltaMean": 0,
+      "absoluteDeltaMedian": 0,
+      "baselineMedian": 0,
+      "afterMedian": 0,
+      "baselineP95AcrossRounds": 0,
+      "afterP95AcrossRounds": 0
+    },
+    "consoleErrors": {
+      "rows": [
+        {
+          "pair": 1,
+          "baseline": 0,
+          "after": 0,
+          "absoluteDelta": 0,
+          "deltaPct": 0,
+          "order": "baseline-first"
+        },
+        {
+          "pair": 2,
+          "baseline": 0,
+          "after": 0,
+          "absoluteDelta": 0,
+          "deltaPct": 0,
+          "order": "after-first"
+        },
+        {
+          "pair": 3,
+          "baseline": 0,
+          "after": 0,
+          "absoluteDelta": 0,
+          "deltaPct": 0,
+          "order": "baseline-first"
+        },
+        {
+          "pair": 4,
+          "baseline": 0,
+          "after": 0,
+          "absoluteDelta": 0,
+          "deltaPct": 0,
+          "order": "after-first"
+        },
+        {
+          "pair": 5,
+          "baseline": 0,
+          "after": 0,
+          "absoluteDelta": 0,
+          "deltaPct": 0,
+          "order": "baseline-first"
+        }
+      ],
+      "medianDeltaPct": 0,
+      "p95DeltaPct": 0,
+      "pairedMedianDeltaPct": 0,
+      "over10Count": 0,
+      "fasterOver10Count": 0,
+      "absoluteDeltaMean": 0,
+      "absoluteDeltaMedian": 0,
+      "baselineMedian": 0,
+      "afterMedian": 0,
+      "baselineP95AcrossRounds": 0,
+      "afterP95AcrossRounds": 0
+    }
+  },
+  "aggregate": {
+    "baseline": {
+      "mountToVisibleMs": {
+        "n": 5,
+        "min": 10.599999994039536,
+        "p50": 11.199999988079071,
+        "p95": 11.85999999642372,
+        "max": 12,
+        "mean": 11.219999992847443
+      },
+      "scrollFrameP50Ms": {
+        "n": 5,
+        "min": 16.699999999999818,
+        "p50": 16.699999999999818,
+        "p95": 16.699999999999818,
+        "max": 16.699999999999818,
+        "mean": 16.699999999999818
+      },
+      "scrollFrameP95Ms": {
+        "n": 5,
+        "min": 16.700000000000273,
+        "p50": 16.700000000000273,
+        "p95": 16.74400000000003,
+        "max": 16.75499999999997,
+        "mean": 16.71100000000021
+      },
+      "scrollFrameMaxMs": {
+        "n": 5,
+        "min": 33.29999999999973,
+        "p50": 33.30000000000018,
+        "p95": 33.48000000000002,
+        "max": 33.5,
+        "mean": 33.35999999999994
+      },
+      "droppedFramesEstimate": {
+        "n": 5,
+        "min": 1,
+        "p50": 1,
+        "p95": 2.5999999999999996,
+        "max": 3,
+        "mean": 1.4
+      },
+      "rt20Ticks": {
+        "n": 5,
+        "min": 600,
+        "p50": 600,
+        "p95": 600,
+        "max": 600,
+        "mean": 600
+      },
+      "rt20PublishP50Ms": {
+        "n": 5,
+        "min": 4.5999999940395355,
+        "p50": 6.749999985098839,
+        "p95": 11.23999997973442,
+        "max": 11.399999976158142,
+        "mean": 7.799999988079071
+      },
+      "rt20PublishP95Ms": {
+        "n": 5,
+        "min": 6.0999999940395355,
+        "p50": 12,
+        "p95": 13.600000005960464,
+        "max": 13.800000011920929,
+        "mean": 11.159999996423721
+      },
+      "rt20DomMutationP50Ms": {
+        "n": 5,
+        "min": 13.5,
+        "p50": 14.599999994039536,
+        "p95": 14.70000001490116,
+        "max": 14.700000017881393,
+        "mean": 14.42000000178814
+      },
+      "rt20DomMutationP95Ms": {
+        "n": 5,
+        "min": 16.19999998807907,
+        "p50": 16.19999998807907,
+        "p95": 16.244000015258788,
+        "max": 16.24500001519918,
+        "mean": 16.21699999898672
+      },
+      "rt20MountedRows": {
+        "n": 5,
+        "min": 39,
+        "p50": 39,
+        "p95": 39.8,
+        "max": 40,
+        "mean": 39.2
+      },
+      "rt20SubscriptionPeak": {
+        "n": 5,
+        "min": 78,
+        "p50": 78,
+        "p95": 79.6,
+        "max": 80,
+        "mean": 78.4
+      },
+      "rt250Ticks": {
+        "n": 5,
+        "min": 120,
+        "p50": 120,
+        "p95": 120,
+        "max": 120,
+        "mean": 120
+      },
+      "rt250PublishP50Ms": {
+        "n": 5,
+        "min": 1.100000023841858,
+        "p50": 1.199999988079071,
+        "p95": 1.2,
+        "max": 1.2000000029802322,
+        "mean": 1.1799999982118607
+      },
+      "rt250PublishP95Ms": {
+        "n": 5,
+        "min": 1.405000005662441,
+        "p50": 1.5999999940395355,
+        "p95": 1.6039999938011167,
+        "max": 1.604999993741512,
+        "mean": 1.5419999974966048
+      },
+      "rt250DomMutationP50Ms": {
+        "n": 5,
+        "min": 3.699999988079071,
+        "p50": 4.300000011920929,
+        "p95": 12.15999999642372,
+        "max": 14.099999994039536,
+        "mean": 6.039999997615814
+      },
+      "rt250DomMutationP95Ms": {
+        "n": 5,
+        "min": 4.200000013411045,
+        "p50": 4.800000011920929,
+        "p95": 12.65999999642372,
+        "max": 14.599999994039536,
+        "mean": 6.557000002563001
+      },
+      "rt250SubscriptionPeak": {
+        "n": 5,
+        "min": 62,
+        "p50": 62,
+        "p95": 62,
+        "max": 62,
+        "mean": 62
+      },
+      "dragMoves": {
+        "n": 5,
+        "min": 20,
+        "p50": 20,
+        "p95": 20,
+        "max": 20,
+        "mean": 20
+      },
+      "dragMoveP50Ms": {
+        "n": 5,
+        "min": 0.09999999403953552,
+        "p50": 0.09999999403953552,
+        "p95": 0.15000000596046448,
+        "max": 0.15000000596046448,
+        "mean": 0.1199999988079071
+      },
+      "dragMoveP95Ms": {
+        "n": 5,
+        "min": 0.19999998956918716,
+        "p50": 0.20000001788139343,
+        "p95": 0.2039999949932099,
+        "max": 0.204999989271164,
+        "mean": 0.201000000834465
+      },
+      "dragMutationP50Ms": {
+        "n": 5,
+        "min": 13.599999994039536,
+        "p50": 14,
+        "p95": 14.159999990463257,
+        "max": 14.199999988079071,
+        "mean": 13.909999996423721
+      },
+      "dragMutationP95Ms": {
+        "n": 5,
+        "min": 15.420000012218946,
+        "p50": 15.729999993741504,
+        "p95": 18.51600000143051,
+        "max": 18.54500000029802,
+        "mean": 16.70400000035762
+      },
+      "pageErrors": {
+        "n": 5,
+        "min": 0,
+        "p50": 0,
+        "p95": 0,
+        "max": 0,
+        "mean": 0
+      },
+      "consoleErrors": {
+        "n": 5,
+        "min": 0,
+        "p50": 0,
+        "p95": 0,
+        "max": 0,
+        "mean": 0
+      }
+    },
+    "after": {
+      "mountToVisibleMs": {
+        "n": 5,
+        "min": 11.299999982118607,
+        "p50": 12,
+        "p95": 12.4,
+        "max": 12.5,
+        "mean": 11.919999998807906
+      },
+      "scrollFrameP50Ms": {
+        "n": 5,
+        "min": 16.699999999999818,
+        "p50": 16.699999999999818,
+        "p95": 16.699999999999818,
+        "max": 16.699999999999818,
+        "mean": 16.699999999999818
+      },
+      "scrollFrameP95Ms": {
+        "n": 5,
+        "min": 16.700000000000273,
+        "p50": 16.700000000000273,
+        "p95": 16.80000000000005,
+        "max": 16.800000000000132,
+        "mean": 16.740000000000133
+      },
+      "scrollFrameMaxMs": {
+        "n": 5,
+        "min": 33.29999999999973,
+        "p50": 33.30000000000018,
+        "p95": 33.40000000000009,
+        "max": 33.40000000000009,
+        "mean": 33.34000000000001
+      },
+      "droppedFramesEstimate": {
+        "n": 5,
+        "min": 1,
+        "p50": 1,
+        "p95": 1.7999999999999998,
+        "max": 2,
+        "mean": 1.2
+      },
+      "rt20Ticks": {
+        "n": 5,
+        "min": 600,
+        "p50": 600,
+        "p95": 600,
+        "max": 600,
+        "mean": 600
+      },
+      "rt20PublishP50Ms": {
+        "n": 5,
+        "min": 1.2999999821186066,
+        "p50": 1.699999988079071,
+        "p95": 13.080000007152554,
+        "max": 15.900000005960464,
+        "mean": 4.399999997019767
+      },
+      "rt20PublishP95Ms": {
+        "n": 5,
+        "min": 2.2999999821186066,
+        "p50": 14.199999988079071,
+        "p95": 17.63999999165535,
+        "max": 17.69999998807907,
+        "mean": 12.619999992847443
+      },
+      "rt20DomMutationP50Ms": {
+        "n": 5,
+        "min": 14,
+        "p50": 15.200000017881393,
+        "p95": 15.579999995231628,
+        "max": 15.599999994039536,
+        "mean": 14.920000004768372
+      },
+      "rt20DomMutationP95Ms": {
+        "n": 5,
+        "min": 16.099999994039536,
+        "p50": 16.099999994039536,
+        "p95": 16.420000004768372,
+        "max": 16.5,
+        "mean": 16.18000000119209
+      },
+      "rt20MountedRows": {
+        "n": 5,
+        "min": 40,
+        "p50": 40,
+        "p95": 40,
+        "max": 40,
+        "mean": 40
+      },
+      "rt20SubscriptionPeak": {
+        "n": 5,
+        "min": 80,
+        "p50": 80,
+        "p95": 80,
+        "max": 80,
+        "mean": 80
+      },
+      "rt250Ticks": {
+        "n": 5,
+        "min": 120,
+        "p50": 120,
+        "p95": 120,
+        "max": 120,
+        "mean": 120
+      },
+      "rt250PublishP50Ms": {
+        "n": 5,
+        "min": 1.2000000178813934,
+        "p50": 1.2999999821186066,
+        "p95": 1.2999999940395355,
+        "max": 1.2999999970197678,
+        "mean": 1.2599999994039535
+      },
+      "rt250PublishP95Ms": {
+        "n": 5,
+        "min": 1.5,
+        "p50": 1.6099999934434885,
+        "p95": 1.7000000119209289,
+        "max": 1.7000000178813934,
+        "mean": 1.6019999998807903
+      },
+      "rt250DomMutationP50Ms": {
+        "n": 5,
+        "min": 5.5,
+        "p50": 9.699999988079071,
+        "p95": 14.42000000476837,
+        "max": 15.400000005960464,
+        "mean": 9.590000000596046
+      },
+      "rt250DomMutationP95Ms": {
+        "n": 5,
+        "min": 6.484999996423721,
+        "p50": 10.10000001937151,
+        "p95": 15.087999994754789,
+        "max": 16.084999994933604,
+        "mean": 10.434000002145766
+      },
+      "rt250SubscriptionPeak": {
+        "n": 5,
+        "min": 62,
+        "p50": 62,
+        "p95": 62,
+        "max": 62,
+        "mean": 62
+      },
+      "dragMoves": {
+        "n": 5,
+        "min": 20,
+        "p50": 20,
+        "p95": 20,
+        "max": 20,
+        "mean": 20
+      },
+      "dragMoveP50Ms": {
+        "n": 5,
+        "min": 0.10000000894069672,
+        "p50": 0.19999998807907104,
+        "p95": 0.19999998807907104,
+        "max": 0.19999998807907104,
+        "mean": 0.15999999940395354
+      },
+      "dragMoveP95Ms": {
+        "n": 5,
+        "min": 0.20500001609325416,
+        "p50": 0.2999999836087227,
+        "p95": 0.30400001168251045,
+        "max": 0.3050000116229058,
+        "mean": 0.2630000081658364
+      },
+      "dragMutationP50Ms": {
+        "n": 5,
+        "min": 14.5,
+        "p50": 14.800000011920929,
+        "p95": 14.89000000655651,
+        "max": 14.900000005960464,
+        "mean": 14.750000008940697
+      },
+      "dragMutationP95Ms": {
+        "n": 5,
+        "min": 16,
+        "p50": 16.099999994039536,
+        "p95": 16.28099999040365,
+        "max": 16.29999998360872,
+        "mean": 16.14099999785423
+      },
+      "pageErrors": {
+        "n": 5,
+        "min": 0,
+        "p50": 0,
+        "p95": 0,
+        "max": 0,
+        "mean": 0
+      },
+      "consoleErrors": {
+        "n": 5,
+        "min": 0,
+        "p50": 0,
+        "p95": 0,
+        "max": 0,
+        "mean": 0
+      }
+    }
+  },
+  "repoCompare": {
+    "rt250DomMutationP50Ms": {
+      "officialPaired": {
+        "baselineMedian": 7.2,
+        "afterMedian": 12.4,
+        "medianDeltaPct": 72.2222,
+        "over10": 5,
+        "absoluteDeltaMedian": 4.9
+      },
+      "independent": {
+        "baselineMedian": 4.3,
+        "afterMedian": 9.7,
+        "medianDeltaPct": 125.5814,
+        "pairedMedianDeltaPct": 85.1351,
+        "over10": 4,
+        "absoluteDeltaMedian": 3.15
+      }
+    },
+    "rt250DomMutationP95Ms": {
+      "officialPaired": {
+        "baselineMedian": 8.3,
+        "afterMedian": 12.9,
+        "medianDeltaPct": 55.4217,
+        "over10": 4,
+        "absoluteDeltaMedian": 3.285
+      },
+      "independent": {
+        "baselineMedian": 4.8,
+        "afterMedian": 10.1,
+        "medianDeltaPct": 110.4167,
+        "pairedMedianDeltaPct": 100,
+        "over10": 5,
+        "absoluteDeltaMedian": 4.2
+      }
+    },
+    "rt250PublishP50Ms": {
+      "officialPaired": {
+        "baselineMedian": 1.2,
+        "afterMedian": 1.3,
+        "medianDeltaPct": 8.3333,
+        "over10": 0,
+        "absoluteDeltaMedian": 0.1
+      },
+      "independent": {
+        "baselineMedian": 1.2,
+        "afterMedian": 1.3,
+        "medianDeltaPct": 8.3333,
+        "pairedMedianDeltaPct": 8.3333,
+        "over10": 0,
+        "absoluteDeltaMedian": 0.1
+      }
+    },
+    "rt250PublishP95Ms": {
+      "officialPaired": {
+        "baselineMedian": 1.6,
+        "afterMedian": 1.605,
+        "medianDeltaPct": 0.3125,
+        "over10": 1,
+        "absoluteDeltaMedian": 0
+      },
+      "independent": {
+        "baselineMedian": 1.6,
+        "afterMedian": 1.61,
+        "medianDeltaPct": 0.625,
+        "pairedMedianDeltaPct": 6.25,
+        "over10": 1,
+        "absoluteDeltaMedian": 0.095
+      }
+    },
+    "droppedFramesEstimate": {
+      "officialPaired": {
+        "baselineMedian": 1,
+        "afterMedian": 2,
+        "medianDeltaPct": 100,
+        "over10": 2,
+        "absoluteDeltaMedian": 0
+      },
+      "independent": {
+        "baselineMedian": 1,
+        "afterMedian": 1,
+        "medianDeltaPct": 0,
+        "pairedMedianDeltaPct": 0,
+        "over10": 0,
+        "absoluteDeltaMedian": 0
+      }
+    },
+    "scrollFrameP50Ms": {
+      "officialPaired": {
+        "baselineMedian": 16.7,
+        "afterMedian": 16.7,
+        "medianDeltaPct": 0,
+        "over10": 0,
+        "absoluteDeltaMedian": 0
+      },
+      "independent": {
+        "baselineMedian": 16.7,
+        "afterMedian": 16.7,
+        "medianDeltaPct": 0,
+        "pairedMedianDeltaPct": 0,
+        "over10": 0,
+        "absoluteDeltaMedian": 0
+      }
+    },
+    "scrollFrameP95Ms": {
+      "officialPaired": {
+        "baselineMedian": 16.8,
+        "afterMedian": 16.8,
+        "medianDeltaPct": 0,
+        "over10": 0,
+        "absoluteDeltaMedian": 0
+      },
+      "independent": {
+        "baselineMedian": 16.7,
+        "afterMedian": 16.7,
+        "medianDeltaPct": 0,
+        "pairedMedianDeltaPct": 0,
+        "over10": 0,
+        "absoluteDeltaMedian": 0
+      }
+    },
+    "rt20DomMutationP50Ms": {
+      "officialPaired": {
+        "baselineMedian": 14.8,
+        "afterMedian": 15.5,
+        "medianDeltaPct": 4.7297,
+        "over10": 0,
+        "absoluteDeltaMedian": -0.1
+      },
+      "independent": {
+        "baselineMedian": 14.6,
+        "afterMedian": 15.2,
+        "medianDeltaPct": 4.1096,
+        "pairedMedianDeltaPct": 4.1096,
+        "over10": 1,
+        "absoluteDeltaMedian": 0.6
+      }
+    },
+    "rt20DomMutationP95Ms": {
+      "officialPaired": {
+        "baselineMedian": 16.3,
+        "afterMedian": 16.2,
+        "medianDeltaPct": -0.6135,
+        "over10": 0,
+        "absoluteDeltaMedian": -0.16
+      },
+      "independent": {
+        "baselineMedian": 16.2,
+        "afterMedian": 16.1,
+        "medianDeltaPct": -0.6173,
+        "pairedMedianDeltaPct": -0.6173,
+        "over10": 0,
+        "absoluteDeltaMedian": -0.1
+      }
+    },
+    "rt20PublishP50Ms": {
+      "officialPaired": {
+        "baselineMedian": 1.85,
+        "afterMedian": 1.55,
+        "medianDeltaPct": -16.2162,
+        "over10": 1,
+        "absoluteDeltaMedian": -0.35
+      },
+      "independent": {
+        "baselineMedian": 6.75,
+        "afterMedian": 1.7,
+        "medianDeltaPct": -74.8148,
+        "pairedMedianDeltaPct": -80.7407,
+        "over10": 1,
+        "absoluteDeltaMedian": -5.45
+      }
+    },
+    "rt20PublishP95Ms": {
+      "officialPaired": {
+        "baselineMedian": 14.5,
+        "afterMedian": 17.4,
+        "medianDeltaPct": 20,
+        "over10": 3,
+        "absoluteDeltaMedian": 2.6
+      },
+      "independent": {
+        "baselineMedian": 12,
+        "afterMedian": 14.2,
+        "medianDeltaPct": 18.3333,
+        "pairedMedianDeltaPct": 47.5,
+        "over10": 3,
+        "absoluteDeltaMedian": 5.7
+      }
+    },
+    "dragMoveP50Ms": {
+      "officialPaired": {
+        "baselineMedian": 0.1,
+        "afterMedian": 0.2,
+        "medianDeltaPct": 100,
+        "over10": 5,
+        "absoluteDeltaMedian": 0.1
+      },
+      "independent": {
+        "baselineMedian": 0.1,
+        "afterMedian": 0.2,
+        "medianDeltaPct": 100,
+        "pairedMedianDeltaPct": 33.3333,
+        "over10": 3,
+        "absoluteDeltaMedian": 0.05
+      }
+    },
+    "dragMutationP50Ms": {
+      "officialPaired": {
+        "baselineMedian": 13.6,
+        "afterMedian": 14.8,
+        "medianDeltaPct": 8.8235,
+        "over10": 1,
+        "absoluteDeltaMedian": 1.2
+      },
+      "independent": {
+        "baselineMedian": 14,
+        "afterMedian": 14.8,
+        "medianDeltaPct": 5.7143,
+        "pairedMedianDeltaPct": 5.7143,
+        "over10": 0,
+        "absoluteDeltaMedian": 0.8
+      }
+    }
+  },
+  "monitor": {
+    "samples": 168,
+    "maxL1": 2.11,
+    "meanL1": 1.0136904761904757,
+    "minL1": 0.38
+  },
+  "disturbedRuns": [
+    "independent-official-batch-1-measured-pair-02-after"
+  ],
+  "note": "All raw runs preserved; disturbed classification uses monitor max 1-min loadavg > 2.0 or wrapper before/after loadavg > 2.0; no run is deleted."
+}

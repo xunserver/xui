@@ -1,0 +1,74 @@
+@import "@xunserver/xui/theme/tokens.css";
+@import "@xunserver/xui/theme/trading-dark.css";
+@import "@xunserver/xui/theme/trading-light.css";
+@import "@xunserver/xui/styles.css";
+@import "@xunserver/xui/data-grid/styles.css";
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: #808080;
+  font-family: var(--x-font-sans);
+}
+
+#root {
+  min-height: 100%;
+}
+
+@layer x.tokens {
+  [data-x-theme='custom-probe'] {
+    color-scheme: light;
+    --x-background: #f7f3eb;
+    --x-foreground: #1f2a24;
+    --x-surface: #fffdf8;
+    --x-surface-raised: #ffffff;
+    --x-surface-sunken: #ece5d8;
+    --x-muted: #e7dfd0;
+    --x-muted-foreground: #4c5b52;
+    --x-border: #b8ad99;
+    --x-border-strong: #6f6555;
+    --x-primary: #7a3e9d;
+    --x-primary-foreground: #ffffff;
+    --x-danger: #9f1d1d;
+    --x-success: #1f6b3a;
+    --x-warning: #8a5a00;
+    --x-info: #24538f;
+    --x-focus-ring: #b45309;
+    --x-shadow-floating: 0 8px 24px rgb(31 42 36 / 0.14);
+    --x-shadow-modal: 0 24px 64px rgb(31 42 36 / 0.22);
+    --x-radius-control: var(--x-radius-xs);
+    --x-radius-surface: var(--x-radius-md);
+    --x-radius-overlay: var(--x-radius-lg);
+  }
+}
+
+[data-testid='fixture-root'] {
+  background-color: var(--x-background);
+  color: var(--x-foreground);
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.fixture-action {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.fixture-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 6px;
+  font-size: 12px;
+  color: var(--x-muted-foreground);
+}
+
+.fixture-number {
+  font-variant-numeric: tabular-nums;
+}

@@ -1,0 +1,28 @@
+{
+  "builtAt": "2026-12-15T21:42:52.278Z",
+  "workspace": "/var/tmp/xui-p4-independent-perf-48b4133-20261215/provenance/baseline-src",
+  "fixtureSource": "/var/tmp/xui-p4-independent-perf-48b4133-20261215/fixture-source",
+  "outDir": "/var/tmp/xui-p4-independent-perf-48b4133-20261215/provenance/baseline-fixture-dist",
+  "imports": [
+    "@xunserver/xui/theme/tokens.css",
+    "@xunserver/xui/theme/trading-dark.css",
+    "@xunserver/xui/theme/trading-light.css",
+    "@xunserver/xui/styles.css",
+    "@xunserver/xui/data-grid/styles.css",
+    "@xunserver/xui/data-grid"
+  ],
+  "files": {
+    "index.html": {
+      "bytes": 363,
+      "sha256": "8557e6bbf5038f4629e1e6506ed3e94cd04dee40cb2e38ccd60ba1f5e8c1c607"
+    },
+    "main.js": {
+      "bytes": 769259,
+      "sha256": "35a67027856d600b1e6eaa7fbfbaf256c831450946f0abf3e1d1d5b1bc8c4347"
+    },
+    "main.css": {
+      "bytes": 123223,
+      "sha256": "cfdd3f97d148efdfd00302364b239421e88d3e334f3bcd974c0b04e0fc47f2e3"
+    }
+  }
+}

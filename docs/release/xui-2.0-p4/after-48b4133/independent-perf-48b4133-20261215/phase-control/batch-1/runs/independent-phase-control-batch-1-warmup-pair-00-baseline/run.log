@@ -1,0 +1,9 @@
+# runId=independent-phase-control-batch-1-warmup-pair-00-baseline
+# sourceSha=5d2ce999990d53d77396937b6df602fb64682de9
+# fixture=/var/tmp/xui-p4-81-baseline-5d2ce99-20261214/fixture-dist
+# startedAt=2026-12-15T21:59:35.595Z
+# endedAt=2026-12-15T21:59:52.844Z
+# loadavgBefore=1.04 0.85 1.07
+# loadavgAfter=1.24 0.91 1.08
+# browser=Playwright Chromium 140.0.7339.16
+# error=

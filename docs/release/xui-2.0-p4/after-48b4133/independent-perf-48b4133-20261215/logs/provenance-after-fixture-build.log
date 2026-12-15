@@ -1,0 +1,33 @@
+
+  ...dent-perf-48b4133-20261215/provenance/after-fixture-dist/main.js  756.8kb
+  ...ent-perf-48b4133-20261215/provenance/after-fixture-dist/main.css  124.1kb
+
+⚡ Done in 37ms
+{
+  "builtAt": "2026-12-15T21:42:57.854Z",
+  "workspace": "/var/tmp/xui-p4-independent-perf-48b4133-20261215/provenance/after-src",
+  "fixtureSource": "/var/tmp/xui-p4-independent-perf-48b4133-20261215/fixture-source",
+  "outDir": "/var/tmp/xui-p4-independent-perf-48b4133-20261215/provenance/after-fixture-dist",
+  "imports": [
+    "@xunserver/xui/theme/tokens.css",
+    "@xunserver/xui/theme/trading-dark.css",
+    "@xunserver/xui/theme/trading-light.css",
+    "@xunserver/xui/styles.css",
+    "@xunserver/xui/data-grid/styles.css",
+    "@xunserver/xui/data-grid"
+  ],
+  "files": {
+    "index.html": {
+      "bytes": 363,
+      "sha256": "8557e6bbf5038f4629e1e6506ed3e94cd04dee40cb2e38ccd60ba1f5e8c1c607"
+    },
+    "main.js": {
+      "bytes": 774937,
+      "sha256": "92927876acebf5e11b06e62a2761c0c67c43d43e30dfc9505db0b2da9a948af3"
+    },
+    "main.css": {
+      "bytes": 127032,
+      "sha256": "b8d94a4817f51f7dd691ea2e684e6f9231b35af72e8b0daf337315aa81a18150"
+    }
+  }
+}
