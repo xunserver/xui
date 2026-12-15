@@ -3,16 +3,17 @@
   "issue": 81,
   "umbrellaIssue": 53,
   "branch": "feat/p4-grid-terminal",
-  "generatedAt": "2026-12-15T04:05:00Z",
+  "generatedAt": "2026-12-15T04:50:00Z",
   "provenance": {
     "baselineCodeSha": "5d2ce999990d53d77396937b6df602fb64682de9",
     "d1CommitSha": "7100c86979bb221b6185cfabf78ba047fe5c55c2",
     "d2CommitSha": "db3a92869c7c4265ec89cb92fc6e62024b17b2f5",
     "planningDocsCommitSha": "95a9e68",
-    "integrationCodeSha": "c4dec182e1647a5d858bcbc2e74e12fbb944d3aa",
-    "testedSnapshotSha": "c4dec182e1647a5d858bcbc2e74e12fbb944d3aa",
-    "testedSnapshotNote": "Clean working tree at c4dec18; after artifacts captured after fresh build/docs/terminal/fixture builds.",
-    "evidenceCommitNote": "The commit adding docs/release/xui-2.0-p4 on top of c4dec18; evidence/docs/scripts only, no runtime changes.",
+    "priorIntegrationCodeSha": "c4dec182e1647a5d858bcbc2e74e12fbb944d3aa",
+    "integrationCodeSha": "adfb9d03a69194e990ea74bec7f96b5226a424f2",
+    "testedSnapshotSha": "adfb9d03a69194e990ea74bec7f96b5226a424f2",
+    "testedSnapshotNote": "Clean working tree at adfb9d0; UI/docs/terminal/bench/stress/contrast re-captured after rebuilds. Browser perf probe summary measured at c4dec18 with byte-identical public package and external fixture artifacts (adfb9d0 changes docs/tests only).",
+    "evidenceCommitNote": "Follow-up commit updating docs/release/xui-2.0-p4 on top of adfb9d0; evidence/docs/scripts only, no runtime changes.",
     "beforePackage": "@xunserver/xui 1.0.0-rc.0"
   },
   "environment": {
@@ -51,7 +52,7 @@
     "totalPng": 721,
     "videosBefore": 2,
     "videosAfter": 2,
-    "logs": 9,
+    "logs": 11,
     "gridBefore": 118,
     "gridAfter": 118,
     "terminalBefore": 130,
@@ -73,12 +74,13 @@
   },
   "perfReport": {
     "file": "perf-report.json",
-    "sha256": "d38f9e7a955e1ac4214c5cc8f5deaaa6fda1fb48d23fdbdd70fd664b9fa34c5f",
+    "sha256": "8e7ad9471c9e1551cc7ca34c0e2805a32e4caa0e5633add19e784b39ab05801e",
     "sameConditionScrollP95Before": 16.8,
     "sameConditionScrollP95After": 16.8,
     "nodeBenchCheckExit": 0,
     "stressSceneP50Median": 16.699999999999818,
-    "stressSceneP95Median": 33.40000000000009
+    "stressSceneP95Median": 33.40000000000009,
+    "browserPerfMeasuredAtSha": "c4dec182e1647a5d858bcbc2e74e12fbb944d3aa"
   },
   "manifests": {
     "beforeGrid": {
@@ -86,48 +88,48 @@
       "sha256": "298d0de03e8a2ee5c536b82f419bba9be1c59223b757fccc6f0cb8524f0dd08f"
     },
     "afterGrid": {
-      "path": "after-c4dec18/grid/grid-manifest.json",
-      "sha256": "799fd169982db9ed0dcfc6ec5a0272cb4db6dd9e0d7cdcf9086ed5880cf6844d"
+      "path": "after-adfb9d0/grid/grid-manifest.json",
+      "sha256": "f3c56226084453fc2e685a3c1f8f2ae621b4888ef5e1aa38ea3a13c2430f6d37"
     },
     "beforeTerminal": {
       "path": "before-5d2ce99/terminal/terminal-manifest.json",
       "sha256": "f13ebf50cbb6fa5dde81796a066d6b108394db7397dce450429ac9d9eb3cf2c5"
     },
     "afterTerminal": {
-      "path": "after-c4dec18/terminal/terminal-manifest.json",
-      "sha256": "dc991146d3e9564fea5fc572a10364ae8415b1f1553554dc758ef803febd88ea"
+      "path": "after-adfb9d0/terminal/terminal-manifest.json",
+      "sha256": "13223700aa0f479875d910d28590599b5c615930e4c2787f90fb80528148ca47"
     },
     "beforeTerminalD": {
       "path": "before-5d2ce99/terminal/terminal-d-manifest.json",
       "sha256": "fc2eff8b8e02b303f1586b55a6ad0b2ef505eb95f73a1f858dffc84ac9c6aece"
     },
     "afterTerminalD": {
-      "path": "after-c4dec18/terminal/terminal-d-manifest.json",
-      "sha256": "2ca646f61fd7813e3f632a7d5dbc29600b28177189cafcaf14a9ee5035d20b90"
+      "path": "after-adfb9d0/terminal/terminal-d-manifest.json",
+      "sha256": "a65a63d5657bc56c5f8d61f00bfd549cf2b46f50412e69d149701b6560391b25"
     },
     "afterP4": {
-      "path": "after-c4dec18/p4/p4-manifest.json",
-      "sha256": "4bf7a9acfb46fd55e466b9a6d4a998937d821bcf59c15331defa6e5dbb14ce5a"
+      "path": "after-adfb9d0/p4/p4-manifest.json",
+      "sha256": "76e4707fff1ac23639ee740d6141f598f7e3b100ca270673c3ebd2183ae9fcc1"
     },
     "pairDiff": {
       "path": "pair-diff.json",
-      "sha256": "81fad013f7640725dbf53bb4f33335b49c75753d0c21d1503f6e718289873b67"
+      "sha256": "b5d3f37b8289ae69455a08df267e88c96af6f7b0180cf26a85a8495608dd86b4"
     },
     "contrastReport": {
       "path": "contrast-report.json",
-      "sha256": "393c928aa4e6b044ad41a6ddd1836a7dff1305f6194438ab59d011b6ef367eff"
+      "sha256": "d024d02a4b50fda0780c7721ac35c7ea141d913667e8425518353bbe512e5d45"
     },
     "perfReport": {
       "path": "perf-report.json",
-      "sha256": "d38f9e7a955e1ac4214c5cc8f5deaaa6fda1fb48d23fdbdd70fd664b9fa34c5f"
+      "sha256": "8e7ad9471c9e1551cc7ca34c0e2805a32e4caa0e5633add19e784b39ab05801e"
     },
     "acceptance": {
       "path": "acceptance.md",
-      "sha256": "dca9a1659d5d8c698dc3baf5bead0c967d1598169609dcfdee632b9d0b9cd2d0"
+      "sha256": "4a94a40705088078d1a6b171c595773d9a9d5d83eb26648c65182d2bc376be81"
     },
     "readme": {
       "path": "README.md",
-      "sha256": "869d7ec802e0ddcce427a5cc722eb9f334e8648c196060a1984d8bd45b9db204"
+      "sha256": "47ea05bfb3d7dd6674709958c3b0bc09c7bcd68a37b4a8bf198f4305c9c93ef3"
     }
   },
   "testSummary": {
@@ -146,6 +148,15 @@
     },
     "docsCheck": {
       "exitCode": 0
+    },
+    "docsTests": {
+      "exitCode": 0,
+      "files": 6,
+      "tests": 181
+    },
+    "siteCheck": {
+      "exitCode": 0,
+      "tests": 13
     },
     "docsP4Browser": {
       "exitCode": 0,
@@ -190,13 +201,14 @@
     "npmPublished": false,
     "merged": false,
     "umbrella53Open": true,
-    "siteCheckNotRun": true,
+    "siteCheckPassed": true,
     "knownLimitations": [
       "T06 order rejection/loading-failure branch does not exist in the simulated app/store (N/A).",
       "T10 strategy business validation error branch does not exist (N/A).",
       "Scene B stress showcase p95 33.4ms is a different docs-page fixture; same-condition fixture p95 16.8ms unchanged; explanation and recheck in perf-report.json.",
       "trading-light, scene A/B, real 200% zoom and P4 states exist only after; no fabricated before images.",
-      "Shared host load recorded; final evidence captured at c4dec18; evidence commit adds docs/release/xui-2.0-p4 only."
+      "Browser perf-probe summaries measured at c4dec18; adfb9d0 changes docs/tests only and rebuilt public package/fixture artifacts are byte-identical.",
+      "Shared host load recorded; UI evidence captured at adfb9d0; evidence commit updates docs/release/xui-2.0-p4 only."
     ]
   },
   "sourceScripts": [

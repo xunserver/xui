@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-15T03:37:21.157Z",
-  "sourceSha": "c4dec182e1647a5d858bcbc2e74e12fbb944d3aa",
+  "generatedAt": "2026-12-15T04:40:17.806Z",
+  "sourceSha": "adfb9d03a69194e990ea74bec7f96b5226a424f2",
   "method": "Computed foreground/background colors with alpha compositing on live docs scene A and terminal render; DPR 1. Runtime tests docs-p4-grid and trading-terminal-p4 also check glyph-region pixels, occlusion injection, and axe.",
   "totals": {
     "samples": 20,

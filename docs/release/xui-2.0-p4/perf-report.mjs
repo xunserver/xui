@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url'
 const scriptDirectory = path.dirname(fileURLToPath(import.meta.url))
 const root = scriptDirectory
 const before = path.join(root, 'before-5d2ce99')
-const after = path.join(root, 'after-c4dec18')
+const after = path.join(root, 'after-adfb9d0')
 const recheck = path.join(after, 'browser-metrics', 'recheck')
 
 const readJson = (file) => JSON.parse(readFileSync(file, 'utf8'))
@@ -89,8 +89,11 @@ const report = {
   issue: 81,
   versions: {
     baselineCodeSha: '5d2ce999990d53d77396937b6df602fb64682de9',
-    integrationCodeSha: 'c4dec182e1647a5d858bcbc2e74e12fbb944d3aa',
-    snapshot: 'after-c4dec18',
+    priorIntegrationCodeSha: 'c4dec182e1647a5d858bcbc2e74e12fbb944d3aa',
+    integrationCodeSha: 'adfb9d03a69194e990ea74bec7f96b5226a424f2',
+    snapshot: 'after-adfb9d0',
+    browserPerfMeasuredAtSha: 'c4dec182e1647a5d858bcbc2e74e12fbb944d3aa',
+    browserPerfValidity: 'adfb9d0 only changes docs examples/showcase/tests; public @xunserver/xui dist and external fixture artifacts are byte-identical (verified after rebuild: main.js sha256 cb134a3c..., main.css sha256 bd5f160f...). Node benchmark and stress/contrast/UI captures were re-run at adfb9d0.',
   },
   environment: {
     machine: beforePerf.environment,
@@ -126,7 +129,7 @@ const report = {
     structuralMatchesBaseline: Object.keys(beforeBench.structural).every(
       (key) => beforeBench.structural[key].value === afterBench.structural[key].value,
     ),
-    note: 'All normalized resource metrics are within the 50% check threshold; largest normalized median change is sortMs +7.3%, under the 10% risk threshold. Raw sort timing is noisy on the shared host (individual rounds at both SHAs reach ~39 ms).',
+    note: 'All normalized resource metrics are within the 50% check threshold; largest normalized median change is columnModelMs +2.6% (sortMs -1.4%, sortedInteractionMs -1.6%, virtualizerMs -3.1%, framePublishMs -0.8%), all under the 10% risk threshold.',
   },
   stressShowcaseSceneB: {
     sourceSha: stressProbe.sourceSha,
@@ -138,7 +141,7 @@ const report = {
     interpretation: [
       'Scene B is a different fixture from the external baseline fixture: it lives in the full docs design-system page (scene A plus shell), pins an interactive action column, and keeps a 250ms simulation active during scroll.',
       'The external fixture before/after scroll p50/p95 are unchanged at 16.7/16.8 ms, so there is no same-condition regression.',
-      'Scene B multi-round scroll p50 is 16.7 ms and p95 is 33.4 ms (0.5–3% frames at one extra 60Hz interval); horizontal scroll stays 16.7 ms while vertical scroll is ~33.3 ms in the docs shell. A trace comparison shows higher Layout/Paint/Layerize/FunctionCall time in the docs page context, with 0 mounted-row/length mismatches, 40 rows/480 cells max, 62 subscriptions, 0 long tasks and 0 page errors. The 33.4 ms p95 matches D1’s single-sample measurement and is stable across 5 rounds; it is recorded as a scene-context characteristic, not hidden or compared against the simpler fixture as a regression.',
+      'Scene B multi-round scroll p50 is 16.7 ms and p95 is 33.4 ms (all five measured rounds p95 33.4 ms; dropped-frame estimate median 62/210); horizontal scroll stays 16.7–16.8 ms while vertical scroll is ~33.3 ms in the docs shell. A trace comparison shows higher Layout/Paint/Layerize/FunctionCall time in the docs page context, with 0 mounted-row/length mismatches, 40 rows/480 cells max, 62 subscriptions, 0 long tasks and 0 page errors. The 33.4 ms p95 matches D1’s single-sample measurement and is stable across 5 rounds; it is recorded as a scene-context characteristic, not hidden or compared against the simpler fixture as a regression.',
     ],
   },
 }

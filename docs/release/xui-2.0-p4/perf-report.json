@@ -1,10 +1,13 @@
 {
-  "generatedAt": "2026-12-15T03:57:16.623Z",
+  "generatedAt": "2026-12-15T04:45:35.196Z",
   "issue": 81,
   "versions": {
     "baselineCodeSha": "5d2ce999990d53d77396937b6df602fb64682de9",
-    "integrationCodeSha": "c4dec182e1647a5d858bcbc2e74e12fbb944d3aa",
-    "snapshot": "after-c4dec18"
+    "priorIntegrationCodeSha": "c4dec182e1647a5d858bcbc2e74e12fbb944d3aa",
+    "integrationCodeSha": "adfb9d03a69194e990ea74bec7f96b5226a424f2",
+    "snapshot": "after-adfb9d0",
+    "browserPerfMeasuredAtSha": "c4dec182e1647a5d858bcbc2e74e12fbb944d3aa",
+    "browserPerfValidity": "adfb9d0 only changes docs examples/showcase/tests; public @xunserver/xui dist and external fixture artifacts are byte-identical (verified after rebuild: main.js sha256 cb134a3c..., main.css sha256 bd5f160f...). Node benchmark and stress/contrast/UI captures were re-run at adfb9d0."
   },
   "environment": {
     "machine": {
@@ -1245,61 +1248,61 @@
       "sortMs": {
         "raw": {
           "beforeMedian": 27.860529999999983,
-          "afterMedian": 31.93204400000002,
-          "deltaPct": 14.6
+          "afterMedian": 28.270932999999957,
+          "deltaPct": 1.5
         },
         "normalized": {
           "beforeMedian": 1.8368582376063618,
-          "afterMedian": 1.970693431911884,
-          "deltaPct": 7.3
+          "afterMedian": 1.8106775753609852,
+          "deltaPct": -1.4
         }
       },
       "sortedInteractionMs": {
         "raw": {
           "beforeMedian": 1.3816829999999527,
-          "afterMedian": 1.3770419999999604,
-          "deltaPct": -0.3
+          "afterMedian": 1.3696919999999864,
+          "deltaPct": -0.9
         },
         "normalized": {
           "beforeMedian": 0.09237013165732656,
-          "afterMedian": 0.0905871925367705,
-          "deltaPct": -1.9
+          "afterMedian": 0.09092289643364185,
+          "deltaPct": -1.6
         }
       },
       "columnModelMs": {
         "raw": {
           "beforeMedian": 27.86167899999998,
-          "afterMedian": 28.57022500000005,
-          "deltaPct": 2.5
+          "afterMedian": 28.796137000000044,
+          "deltaPct": 3.4
         },
         "normalized": {
           "beforeMedian": 1.8555473501431081,
-          "afterMedian": 1.9053378243789987,
-          "deltaPct": 2.7
+          "afterMedian": 1.9032356977593414,
+          "deltaPct": 2.6
         }
       },
       "virtualizerMs": {
         "raw": {
           "beforeMedian": 158.53663499999993,
-          "afterMedian": 152.64485799999989,
-          "deltaPct": -3.7
+          "afterMedian": 154.978797,
+          "deltaPct": -2.2
         },
         "normalized": {
           "beforeMedian": 9.511123893103614,
-          "afterMedian": 8.797763438422702,
-          "deltaPct": -7.5
+          "afterMedian": 9.21421943091886,
+          "deltaPct": -3.1
         }
       },
       "framePublishMs": {
         "raw": {
           "beforeMedian": 0.3418530000003557,
-          "afterMedian": 0.3555130000004283,
-          "deltaPct": 4
+          "afterMedian": 0.33598299999994197,
+          "deltaPct": -1.7
         },
         "normalized": {
           "beforeMedian": 0.022387814205459766,
-          "afterMedian": 0.02296643191697768,
-          "deltaPct": 2.6
+          "afterMedian": 0.022213381340972928,
+          "deltaPct": -0.8
         }
       }
     },
@@ -1371,10 +1374,10 @@
       }
     },
     "structuralMatchesBaseline": true,
-    "note": "All normalized resource metrics are within the 50% check threshold; largest normalized median change is sortMs +7.3%, under the 10% risk threshold. Raw sort timing is noisy on the shared host (individual rounds at both SHAs reach ~39 ms)."
+    "note": "All normalized resource metrics are within the 50% check threshold; largest normalized median change is columnModelMs +2.6% (sortMs -1.4%, sortedInteractionMs -1.6%, virtualizerMs -3.1%, framePublishMs -0.8%), all under the 10% risk threshold."
   },
   "stressShowcaseSceneB": {
-    "sourceSha": "c4dec182e1647a5d858bcbc2e74e12fbb944d3aa",
+    "sourceSha": "adfb9d03a69194e990ea74bec7f96b5226a424f2",
     "fixture": {
       "surface": "docs /design-system/#grid-stress (scene B)",
       "rows": 100000,
@@ -1394,72 +1397,72 @@
       "frameIntervalP50Ms": {
         "values": [
           16.699999999999818,
-          16.700000000000273,
           16.699999999999818,
           16.699999999999818,
-          16.699999999999932
+          16.699999999999818,
+          16.699999999999818
         ],
         "median": 16.699999999999818,
         "min": 16.699999999999818,
-        "max": 16.700000000000273,
-        "p95": 16.700000000000205,
-        "spreadPct": 2.7230380292602937e-12
+        "max": 16.699999999999818,
+        "p95": 16.699999999999818,
+        "spreadPct": 0
       },
       "frameIntervalP95Ms": {
         "values": [
           33.40000000000009,
-          33.400000000000546,
           33.40000000000009,
-          33.400000000000546,
+          33.40000000000009,
+          33.40000000000009,
           33.40000000000009
         ],
         "median": 33.40000000000009,
         "min": 33.40000000000009,
-        "max": 33.400000000000546,
-        "p95": 33.400000000000546,
-        "spreadPct": 1.3615190146301283e-12
+        "max": 33.40000000000009,
+        "p95": 33.40000000000009,
+        "spreadPct": 0
       },
       "verticalP95Ms": {
         "values": [
           33.40000000000011,
-          33.400000000000546,
-          33.400000000000546,
-          34.23000000000047,
+          34.31999999999994,
+          33.40000000000009,
+          33.40000000000011,
           33.40000000000009
         ],
-        "median": 33.400000000000546,
+        "median": 33.40000000000011,
         "min": 33.40000000000009,
-        "max": 34.23000000000047,
-        "p95": 34.06400000000049,
-        "spreadPct": 2.4850299401208633
+        "max": 34.31999999999994,
+        "p95": 34.135999999999974,
+        "spreadPct": 2.754491017963621
       },
       "horizontalP95Ms": {
         "values": [
+          16.799999999999773,
           16.700000000000728,
-          16.800000000000182,
           16.700000000000728,
           16.700000000000728,
-          16.700000000000728
+          16.800000000000182
         ],
         "median": 16.700000000000728,
         "min": 16.700000000000728,
         "max": 16.800000000000182,
-        "p95": 16.780000000000292,
+        "p95": 16.8000000000001,
         "spreadPct": 0.5988023952062871
       },
       "droppedFrames": {
         "values": [
-          73,
-          90,
-          79,
-          82,
-          71
+          63,
+          77,
+          62,
+          60,
+          61
         ],
-        "median": 79,
-        "min": 71,
-        "max": 90,
-        "p95": 88.4,
-        "spreadPct": 24.050632911392405
+        "median": 62,
+        "min": 60,
+        "max": 77,
+        "p95": 74.2,
+        "spreadPct": 27.419354838709676
       },
       "maxMountedRows": {
         "values": [
@@ -1525,9 +1528,9 @@
       "cpuCount": 8,
       "browser": "Playwright Chromium 140.0.7339.16",
       "loadavg": [
-        1.62,
-        1.27,
-        1.54
+        1.03,
+        0.96,
+        1
       ]
     },
     "sampleStatus": [
@@ -1538,17 +1541,7 @@
         "firstRow": "row-00000",
         "lastRow": "row-00030",
         "subscriptions": "62",
-        "ticks": "20",
-        "mode": "运行中 · 250ms 模拟更新"
-      },
-      {
-        "total": "逻辑总量 100,000 行 × 12 列",
-        "range": "0–22",
-        "mounted": "31",
-        "firstRow": "row-00000",
-        "lastRow": "row-00030",
-        "subscriptions": "62",
-        "ticks": "21",
+        "ticks": "19",
         "mode": "运行中 · 250ms 模拟更新"
       },
       {
@@ -1568,7 +1561,7 @@
         "firstRow": "row-00000",
         "lastRow": "row-00030",
         "subscriptions": "62",
-        "ticks": "21",
+        "ticks": "19",
         "mode": "运行中 · 250ms 模拟更新"
       },
       {
@@ -1578,14 +1571,24 @@
         "firstRow": "row-00000",
         "lastRow": "row-00030",
         "subscriptions": "62",
-        "ticks": "20",
+        "ticks": "19",
+        "mode": "运行中 · 250ms 模拟更新"
+      },
+      {
+        "total": "逻辑总量 100,000 行 × 12 列",
+        "range": "0–22",
+        "mounted": "31",
+        "firstRow": "row-00000",
+        "lastRow": "row-00030",
+        "subscriptions": "62",
+        "ticks": "19",
         "mode": "运行中 · 250ms 模拟更新"
       }
     ],
     "interpretation": [
       "Scene B is a different fixture from the external baseline fixture: it lives in the full docs design-system page (scene A plus shell), pins an interactive action column, and keeps a 250ms simulation active during scroll.",
       "The external fixture before/after scroll p50/p95 are unchanged at 16.7/16.8 ms, so there is no same-condition regression.",
-      "Scene B multi-round scroll p50 is 16.7 ms and p95 is 33.4 ms (0.5–3% frames at one extra 60Hz interval); horizontal scroll stays 16.7 ms while vertical scroll is ~33.3 ms in the docs shell. A trace comparison shows higher Layout/Paint/Layerize/FunctionCall time in the docs page context, with 0 mounted-row/length mismatches, 40 rows/480 cells max, 62 subscriptions, 0 long tasks and 0 page errors. The 33.4 ms p95 matches D1’s single-sample measurement and is stable across 5 rounds; it is recorded as a scene-context characteristic, not hidden or compared against the simpler fixture as a regression."
+      "Scene B multi-round scroll p50 is 16.7 ms and p95 is 33.4 ms (all five measured rounds p95 33.4 ms; dropped-frame estimate median 62/210); horizontal scroll stays 16.7–16.8 ms while vertical scroll is ~33.3 ms in the docs shell. A trace comparison shows higher Layout/Paint/Layerize/FunctionCall time in the docs page context, with 0 mounted-row/length mismatches, 40 rows/480 cells max, 62 subscriptions, 0 long tasks and 0 page errors. The 33.4 ms p95 matches D1’s single-sample measurement and is stable across 5 rounds; it is recorded as a scene-context characteristic, not hidden or compared against the simpler fixture as a regression."
     ]
   }
 }

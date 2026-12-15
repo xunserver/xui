@@ -1,0 +1,2212 @@
+{
+  "generatedAt": "2026-12-15T04:39:28.433Z",
+  "sourceSha": "adfb9d03a69194e990ea74bec7f96b5226a424f2",
+  "surface": "p4-after-only",
+  "environment": {
+    "platform": "linux v24.21.0",
+    "browser": "Playwright Chromium 140.0.7339.16"
+  },
+  "evidenceRoot": "/var/tmp/xui-p4-after-adfb9d0",
+  "counts": {
+    "images": 56,
+    "failures": 0
+  },
+  "images": [
+    {
+      "order": 1,
+      "file": "p4-scene-a-basic__zh__trading-dark__compact__1440x900.png",
+      "name": "p4-scene-a-basic__zh__trading-dark__compact__1440x900",
+      "sha256": "7e3b65aa012337d99ef9ebfd65e81ffe23d69d008a1846f973d3125ef825127a",
+      "bytes": 86886,
+      "url": "http://127.0.0.1:4290/design-system/",
+      "startedAt": "2026-12-15T04:37:56.410Z",
+      "endedAt": "2026-12-15T04:37:58.072Z",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "sourceSha": "adfb9d03a69194e990ea74bec7f96b5226a424f2",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "surface": "docs-showcase-a",
+      "scene": "scene-a-basic",
+      "lang": "zh",
+      "theme": "trading-dark",
+      "density": "compact",
+      "viewportLabel": "1440x900",
+      "dpr": 1,
+      "metrics": {
+        "pageOverflow": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "overflows": false
+        },
+        "devicePixelRatio": 1,
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "cssZoom": "",
+        "rootTheme": "trading-dark",
+        "rootDensity": "compact"
+      }
+    },
+    {
+      "order": 2,
+      "file": "p4-scene-a-long-header__zh__trading-dark__compact__1440x900.png",
+      "name": "p4-scene-a-long-header__zh__trading-dark__compact__1440x900",
+      "sha256": "0bfdb3762d556741070ae8bfada06664dbd4338c5769020939f61bb18e759a34",
+      "bytes": 48104,
+      "url": "http://127.0.0.1:4290/design-system/",
+      "startedAt": "2026-12-15T04:37:58.099Z",
+      "endedAt": "2026-12-15T04:37:59.740Z",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "sourceSha": "adfb9d03a69194e990ea74bec7f96b5226a424f2",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "surface": "docs-showcase-a",
+      "scene": "scene-a-long-header",
+      "lang": "zh",
+      "theme": "trading-dark",
+      "density": "compact",
+      "viewportLabel": "1440x900",
+      "dpr": 1,
+      "metrics": {
+        "pageOverflow": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "overflows": false
+        },
+        "devicePixelRatio": 1,
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "cssZoom": "",
+        "rootTheme": "trading-dark",
+        "rootDensity": "compact"
+      }
+    },
+    {
+      "order": 3,
+      "file": "p4-scene-a-selection__zh__trading-dark__compact__1440x900.png",
+      "name": "p4-scene-a-selection__zh__trading-dark__compact__1440x900",
+      "sha256": "975b5c47246f287e91dc49356804a3e4fef3f8903d5a2a2dafb4734a0c223fbb",
+      "bytes": 112002,
+      "url": "http://127.0.0.1:4290/design-system/",
+      "startedAt": "2026-12-15T04:37:59.766Z",
+      "endedAt": "2026-12-15T04:38:01.428Z",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "sourceSha": "adfb9d03a69194e990ea74bec7f96b5226a424f2",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "surface": "docs-showcase-a",
+      "scene": "scene-a-selection",
+      "lang": "zh",
+      "theme": "trading-dark",
+      "density": "compact",
+      "viewportLabel": "1440x900",
+      "dpr": 1,
+      "metrics": {
+        "pageOverflow": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "overflows": false
+        },
+        "devicePixelRatio": 1,
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "cssZoom": "",
+        "rootTheme": "trading-dark",
+        "rootDensity": "compact"
+      }
+    },
+    {
+      "order": 4,
+      "file": "p4-scene-a-theme__zh__trading-dark__compact__1440x900.png",
+      "name": "p4-scene-a-theme__zh__trading-dark__compact__1440x900",
+      "sha256": "ab01892bf4a43e7df9f257c25672ca6dff7107e6e2518c7ef8d51780f1106367",
+      "bytes": 73917,
+      "url": "http://127.0.0.1:4290/design-system/",
+      "startedAt": "2026-12-15T04:38:01.452Z",
+      "endedAt": "2026-12-15T04:38:03.239Z",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "sourceSha": "adfb9d03a69194e990ea74bec7f96b5226a424f2",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "surface": "docs-showcase-a",
+      "scene": "scene-a-theme",
+      "lang": "zh",
+      "theme": "trading-dark",
+      "density": "compact",
+      "viewportLabel": "1440x900",
+      "dpr": 1,
+      "metrics": {
+        "pageOverflow": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "overflows": false
+        },
+        "devicePixelRatio": 1,
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "cssZoom": "",
+        "rootTheme": "trading-dark",
+        "rootDensity": "compact"
+      }
+    },
+    {
+      "order": 5,
+      "file": "p4-scene-a-basic__zh__trading-dark__default__1440x900.png",
+      "name": "p4-scene-a-basic__zh__trading-dark__default__1440x900",
+      "sha256": "3267ff9779b83884979617ee1e1cbd059a4c514ff6551303e7253add1c7c5781",
+      "bytes": 86821,
+      "url": "http://127.0.0.1:4290/design-system/",
+      "startedAt": "2026-12-15T04:38:03.265Z",
+      "endedAt": "2026-12-15T04:38:04.887Z",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "sourceSha": "adfb9d03a69194e990ea74bec7f96b5226a424f2",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "surface": "docs-showcase-a",
+      "scene": "scene-a-basic",
+      "lang": "zh",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewportLabel": "1440x900",
+      "dpr": 1,
+      "metrics": {
+        "pageOverflow": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "overflows": false
+        },
+        "devicePixelRatio": 1,
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "cssZoom": "",
+        "rootTheme": "trading-dark",
+        "rootDensity": "default"
+      }
+    },
+    {
+      "order": 6,
+      "file": "p4-scene-a-long-header__zh__trading-dark__default__1440x900.png",
+      "name": "p4-scene-a-long-header__zh__trading-dark__default__1440x900",
+      "sha256": "2d5b1c3c32f7a30218b855c762ec39f32b261c3b79ee52192eba695252024a08",
+      "bytes": 46852,
+      "url": "http://127.0.0.1:4290/design-system/",
+      "startedAt": "2026-12-15T04:38:04.913Z",
+      "endedAt": "2026-12-15T04:38:06.573Z",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "sourceSha": "adfb9d03a69194e990ea74bec7f96b5226a424f2",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "surface": "docs-showcase-a",
+      "scene": "scene-a-long-header",
+      "lang": "zh",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewportLabel": "1440x900",
+      "dpr": 1,
+      "metrics": {
+        "pageOverflow": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "overflows": false
+        },
+        "devicePixelRatio": 1,
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "cssZoom": "",
+        "rootTheme": "trading-dark",
+        "rootDensity": "default"
+      }
+    },
+    {
+      "order": 7,
+      "file": "p4-scene-a-selection__zh__trading-dark__default__1440x900.png",
+      "name": "p4-scene-a-selection__zh__trading-dark__default__1440x900",
+      "sha256": "985e1a5487a605dfa8b1b00414475c3a8f829ed44d3ff6f00f76771ca0020fd4",
+      "bytes": 111762,
+      "url": "http://127.0.0.1:4290/design-system/",
+      "startedAt": "2026-12-15T04:38:06.598Z",
+      "endedAt": "2026-12-15T04:38:08.244Z",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "sourceSha": "adfb9d03a69194e990ea74bec7f96b5226a424f2",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "surface": "docs-showcase-a",
+      "scene": "scene-a-selection",
+      "lang": "zh",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewportLabel": "1440x900",
+      "dpr": 1,
+      "metrics": {
+        "pageOverflow": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "overflows": false
+        },
+        "devicePixelRatio": 1,
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "cssZoom": "",
+        "rootTheme": "trading-dark",
+        "rootDensity": "default"
+      }
+    },
+    {
+      "order": 8,
+      "file": "p4-scene-a-theme__zh__trading-dark__default__1440x900.png",
+      "name": "p4-scene-a-theme__zh__trading-dark__default__1440x900",
+      "sha256": "896b2f24c84f272d1ed9e0ba70d70fa17491cbc9284e95ca4dfd3acb49b5153c",
+      "bytes": 73891,
+      "url": "http://127.0.0.1:4290/design-system/",
+      "startedAt": "2026-12-15T04:38:08.272Z",
+      "endedAt": "2026-12-15T04:38:10.038Z",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "sourceSha": "adfb9d03a69194e990ea74bec7f96b5226a424f2",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "surface": "docs-showcase-a",
+      "scene": "scene-a-theme",
+      "lang": "zh",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewportLabel": "1440x900",
+      "dpr": 1,
+      "metrics": {
+        "pageOverflow": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "overflows": false
+        },
+        "devicePixelRatio": 1,
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "cssZoom": "",
+        "rootTheme": "trading-dark",
+        "rootDensity": "default"
+      }
+    },
+    {
+      "order": 9,
+      "file": "p4-scene-a-basic__zh__trading-dark__comfortable__1440x900.png",
+      "name": "p4-scene-a-basic__zh__trading-dark__comfortable__1440x900",
+      "sha256": "1190681701229af33e97d5505f2f848080c4da047c6f341866f10d49d465de4d",
+      "bytes": 86847,
+      "url": "http://127.0.0.1:4290/design-system/",
+      "startedAt": "2026-12-15T04:38:10.066Z",
+      "endedAt": "2026-12-15T04:38:11.715Z",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "sourceSha": "adfb9d03a69194e990ea74bec7f96b5226a424f2",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "surface": "docs-showcase-a",
+      "scene": "scene-a-basic",
+      "lang": "zh",
+      "theme": "trading-dark",
+      "density": "comfortable",
+      "viewportLabel": "1440x900",
+      "dpr": 1,
+      "metrics": {
+        "pageOverflow": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "overflows": false
+        },
+        "devicePixelRatio": 1,
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "cssZoom": "",
+        "rootTheme": "trading-dark",
+        "rootDensity": "comfortable"
+      }
+    },
+    {
+      "order": 10,
+      "file": "p4-scene-a-long-header__zh__trading-dark__comfortable__1440x900.png",
+      "name": "p4-scene-a-long-header__zh__trading-dark__comfortable__1440x900",
+      "sha256": "ab837ce5f1728891995c16cf34a509c5369571cb826a6ceb34f72183fddd5d1e",
+      "bytes": 45831,
+      "url": "http://127.0.0.1:4290/design-system/",
+      "startedAt": "2026-12-15T04:38:11.741Z",
+      "endedAt": "2026-12-15T04:38:13.406Z",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "sourceSha": "adfb9d03a69194e990ea74bec7f96b5226a424f2",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "surface": "docs-showcase-a",
+      "scene": "scene-a-long-header",
+      "lang": "zh",
+      "theme": "trading-dark",
+      "density": "comfortable",
+      "viewportLabel": "1440x900",
+      "dpr": 1,
+      "metrics": {
+        "pageOverflow": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "overflows": false
+        },
+        "devicePixelRatio": 1,
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "cssZoom": "",
+        "rootTheme": "trading-dark",
+        "rootDensity": "comfortable"
+      }
+    },
+    {
+      "order": 11,
+      "file": "p4-scene-a-selection__zh__trading-dark__comfortable__1440x900.png",
+      "name": "p4-scene-a-selection__zh__trading-dark__comfortable__1440x900",
+      "sha256": "ebe5b1796a0b7744f3dafc648856ae44789f2c4a17d9cae343415aa7e97aadf3",
+      "bytes": 111801,
+      "url": "http://127.0.0.1:4290/design-system/",
+      "startedAt": "2026-12-15T04:38:13.432Z",
+      "endedAt": "2026-12-15T04:38:15.102Z",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "sourceSha": "adfb9d03a69194e990ea74bec7f96b5226a424f2",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "surface": "docs-showcase-a",
+      "scene": "scene-a-selection",
+      "lang": "zh",
+      "theme": "trading-dark",
+      "density": "comfortable",
+      "viewportLabel": "1440x900",
+      "dpr": 1,
+      "metrics": {
+        "pageOverflow": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "overflows": false
+        },
+        "devicePixelRatio": 1,
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "cssZoom": "",
+        "rootTheme": "trading-dark",
+        "rootDensity": "comfortable"
+      }
+    },
+    {
+      "order": 12,
+      "file": "p4-scene-a-theme__zh__trading-dark__comfortable__1440x900.png",
+      "name": "p4-scene-a-theme__zh__trading-dark__comfortable__1440x900",
+      "sha256": "d3a43fe31a244c02060778fc638f579fab59d8c681e74a96c1c2a917e1ce7cd3",
+      "bytes": 73952,
+      "url": "http://127.0.0.1:4290/design-system/",
+      "startedAt": "2026-12-15T04:38:15.127Z",
+      "endedAt": "2026-12-15T04:38:16.888Z",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "sourceSha": "adfb9d03a69194e990ea74bec7f96b5226a424f2",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "surface": "docs-showcase-a",
+      "scene": "scene-a-theme",
+      "lang": "zh",
+      "theme": "trading-dark",
+      "density": "comfortable",
+      "viewportLabel": "1440x900",
+      "dpr": 1,
+      "metrics": {
+        "pageOverflow": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "overflows": false
+        },
+        "devicePixelRatio": 1,
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "cssZoom": "",
+        "rootTheme": "trading-dark",
+        "rootDensity": "comfortable"
+      }
+    },
+    {
+      "order": 13,
+      "file": "p4-scene-a-basic__zh__trading-light__compact__1440x900.png",
+      "name": "p4-scene-a-basic__zh__trading-light__compact__1440x900",
+      "sha256": "e456eedab69566c71c14cde6a10654ddb79f3fc194c5a940d49c4bf2a1e07827",
+      "bytes": 84809,
+      "url": "http://127.0.0.1:4290/design-system/",
+      "startedAt": "2026-12-15T04:38:16.914Z",
+      "endedAt": "2026-12-15T04:38:18.731Z",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "sourceSha": "adfb9d03a69194e990ea74bec7f96b5226a424f2",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "surface": "docs-showcase-a",
+      "scene": "scene-a-basic",
+      "lang": "zh",
+      "theme": "trading-light",
+      "density": "compact",
+      "viewportLabel": "1440x900",
+      "dpr": 1,
+      "metrics": {
+        "pageOverflow": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "overflows": false
+        },
+        "devicePixelRatio": 1,
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "cssZoom": "",
+        "rootTheme": "trading-light",
+        "rootDensity": "compact"
+      }
+    },
+    {
+      "order": 14,
+      "file": "p4-scene-a-long-header__zh__trading-light__compact__1440x900.png",
+      "name": "p4-scene-a-long-header__zh__trading-light__compact__1440x900",
+      "sha256": "9d3a895f0357fed2f1031f03b9ad898823d650d94b36ea6e30d5614fce9dc8e1",
+      "bytes": 47458,
+      "url": "http://127.0.0.1:4290/design-system/",
+      "startedAt": "2026-12-15T04:38:18.756Z",
+      "endedAt": "2026-12-15T04:38:20.538Z",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "sourceSha": "adfb9d03a69194e990ea74bec7f96b5226a424f2",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "surface": "docs-showcase-a",
+      "scene": "scene-a-long-header",
+      "lang": "zh",
+      "theme": "trading-light",
+      "density": "compact",
+      "viewportLabel": "1440x900",
+      "dpr": 1,
+      "metrics": {
+        "pageOverflow": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "overflows": false
+        },
+        "devicePixelRatio": 1,
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "cssZoom": "",
+        "rootTheme": "trading-light",
+        "rootDensity": "compact"
+      }
+    },
+    {
+      "order": 15,
+      "file": "p4-scene-a-selection__zh__trading-light__compact__1440x900.png",
+      "name": "p4-scene-a-selection__zh__trading-light__compact__1440x900",
+      "sha256": "a6b683d703f3ef56741d46b18541ad97f88879b414699b984c58e741c1c46008",
+      "bytes": 110172,
+      "url": "http://127.0.0.1:4290/design-system/",
+      "startedAt": "2026-12-15T04:38:20.564Z",
+      "endedAt": "2026-12-15T04:38:22.210Z",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "sourceSha": "adfb9d03a69194e990ea74bec7f96b5226a424f2",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "surface": "docs-showcase-a",
+      "scene": "scene-a-selection",
+      "lang": "zh",
+      "theme": "trading-light",
+      "density": "compact",
+      "viewportLabel": "1440x900",
+      "dpr": 1,
+      "metrics": {
+        "pageOverflow": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "overflows": false
+        },
+        "devicePixelRatio": 1,
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "cssZoom": "",
+        "rootTheme": "trading-light",
+        "rootDensity": "compact"
+      }
+    },
+    {
+      "order": 16,
+      "file": "p4-scene-a-theme__zh__trading-light__compact__1440x900.png",
+      "name": "p4-scene-a-theme__zh__trading-light__compact__1440x900",
+      "sha256": "7b30e912de567fea55442b2507939c88e07bba9bc6de64c2281eea7337e10d15",
+      "bytes": 74225,
+      "url": "http://127.0.0.1:4290/design-system/",
+      "startedAt": "2026-12-15T04:38:22.234Z",
+      "endedAt": "2026-12-15T04:38:23.849Z",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "sourceSha": "adfb9d03a69194e990ea74bec7f96b5226a424f2",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "surface": "docs-showcase-a",
+      "scene": "scene-a-theme",
+      "lang": "zh",
+      "theme": "trading-light",
+      "density": "compact",
+      "viewportLabel": "1440x900",
+      "dpr": 1,
+      "metrics": {
+        "pageOverflow": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "overflows": false
+        },
+        "devicePixelRatio": 1,
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "cssZoom": "",
+        "rootTheme": "trading-light",
+        "rootDensity": "compact"
+      }
+    },
+    {
+      "order": 17,
+      "file": "p4-scene-a-basic__zh__trading-light__default__1440x900.png",
+      "name": "p4-scene-a-basic__zh__trading-light__default__1440x900",
+      "sha256": "6745e0ba31696f3d96ca6bd99b6350a040291f61d85ef44bf17960ae8942fd42",
+      "bytes": 85064,
+      "url": "http://127.0.0.1:4290/design-system/",
+      "startedAt": "2026-12-15T04:38:23.874Z",
+      "endedAt": "2026-12-15T04:38:25.619Z",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "sourceSha": "adfb9d03a69194e990ea74bec7f96b5226a424f2",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "surface": "docs-showcase-a",
+      "scene": "scene-a-basic",
+      "lang": "zh",
+      "theme": "trading-light",
+      "density": "default",
+      "viewportLabel": "1440x900",
+      "dpr": 1,
+      "metrics": {
+        "pageOverflow": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "overflows": false
+        },
+        "devicePixelRatio": 1,
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "cssZoom": "",
+        "rootTheme": "trading-light",
+        "rootDensity": "default"
+      }
+    },
+    {
+      "order": 18,
+      "file": "p4-scene-a-long-header__zh__trading-light__default__1440x900.png",
+      "name": "p4-scene-a-long-header__zh__trading-light__default__1440x900",
+      "sha256": "e9de85d2d6a234f9f037061a08babdfea87326cb6c0dfa83da1d7ba366cd41e9",
+      "bytes": 46233,
+      "url": "http://127.0.0.1:4290/design-system/",
+      "startedAt": "2026-12-15T04:38:25.645Z",
+      "endedAt": "2026-12-15T04:38:27.405Z",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "sourceSha": "adfb9d03a69194e990ea74bec7f96b5226a424f2",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "surface": "docs-showcase-a",
+      "scene": "scene-a-long-header",
+      "lang": "zh",
+      "theme": "trading-light",
+      "density": "default",
+      "viewportLabel": "1440x900",
+      "dpr": 1,
+      "metrics": {
+        "pageOverflow": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "overflows": false
+        },
+        "devicePixelRatio": 1,
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "cssZoom": "",
+        "rootTheme": "trading-light",
+        "rootDensity": "default"
+      }
+    },
+    {
+      "order": 19,
+      "file": "p4-scene-a-selection__zh__trading-light__default__1440x900.png",
+      "name": "p4-scene-a-selection__zh__trading-light__default__1440x900",
+      "sha256": "a88de56c8a1152f49a51fb89931d3f63225979fd234deacd275954b3fb7c48bf",
+      "bytes": 109974,
+      "url": "http://127.0.0.1:4290/design-system/",
+      "startedAt": "2026-12-15T04:38:27.430Z",
+      "endedAt": "2026-12-15T04:38:29.076Z",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "sourceSha": "adfb9d03a69194e990ea74bec7f96b5226a424f2",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "surface": "docs-showcase-a",
+      "scene": "scene-a-selection",
+      "lang": "zh",
+      "theme": "trading-light",
+      "density": "default",
+      "viewportLabel": "1440x900",
+      "dpr": 1,
+      "metrics": {
+        "pageOverflow": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "overflows": false
+        },
+        "devicePixelRatio": 1,
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "cssZoom": "",
+        "rootTheme": "trading-light",
+        "rootDensity": "default"
+      }
+    },
+    {
+      "order": 20,
+      "file": "p4-scene-a-theme__zh__trading-light__default__1440x900.png",
+      "name": "p4-scene-a-theme__zh__trading-light__default__1440x900",
+      "sha256": "5cd624f93d492dda4ebc33a7c68caf0fe57dccc64cc6f0cfac10c1046bdb0033",
+      "bytes": 74264,
+      "url": "http://127.0.0.1:4290/design-system/",
+      "startedAt": "2026-12-15T04:38:29.101Z",
+      "endedAt": "2026-12-15T04:38:30.737Z",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "sourceSha": "adfb9d03a69194e990ea74bec7f96b5226a424f2",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "surface": "docs-showcase-a",
+      "scene": "scene-a-theme",
+      "lang": "zh",
+      "theme": "trading-light",
+      "density": "default",
+      "viewportLabel": "1440x900",
+      "dpr": 1,
+      "metrics": {
+        "pageOverflow": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "overflows": false
+        },
+        "devicePixelRatio": 1,
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "cssZoom": "",
+        "rootTheme": "trading-light",
+        "rootDensity": "default"
+      }
+    },
+    {
+      "order": 21,
+      "file": "p4-scene-a-basic__zh__trading-light__comfortable__1440x900.png",
+      "name": "p4-scene-a-basic__zh__trading-light__comfortable__1440x900",
+      "sha256": "96446152268cfaaa6a15cc296771491fbad858590da18a3718446b86ae21b1ff",
+      "bytes": 84752,
+      "url": "http://127.0.0.1:4290/design-system/",
+      "startedAt": "2026-12-15T04:38:30.762Z",
+      "endedAt": "2026-12-15T04:38:32.398Z",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "sourceSha": "adfb9d03a69194e990ea74bec7f96b5226a424f2",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "surface": "docs-showcase-a",
+      "scene": "scene-a-basic",
+      "lang": "zh",
+      "theme": "trading-light",
+      "density": "comfortable",
+      "viewportLabel": "1440x900",
+      "dpr": 1,
+      "metrics": {
+        "pageOverflow": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "overflows": false
+        },
+        "devicePixelRatio": 1,
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "cssZoom": "",
+        "rootTheme": "trading-light",
+        "rootDensity": "comfortable"
+      }
+    },
+    {
+      "order": 22,
+      "file": "p4-scene-a-long-header__zh__trading-light__comfortable__1440x900.png",
+      "name": "p4-scene-a-long-header__zh__trading-light__comfortable__1440x900",
+      "sha256": "3c3236787cff69a48a725816a1ea67537d5a7b516bc45a38e6085f00bd9da5c7",
+      "bytes": 45246,
+      "url": "http://127.0.0.1:4290/design-system/",
+      "startedAt": "2026-12-15T04:38:32.423Z",
+      "endedAt": "2026-12-15T04:38:34.177Z",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "sourceSha": "adfb9d03a69194e990ea74bec7f96b5226a424f2",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "surface": "docs-showcase-a",
+      "scene": "scene-a-long-header",
+      "lang": "zh",
+      "theme": "trading-light",
+      "density": "comfortable",
+      "viewportLabel": "1440x900",
+      "dpr": 1,
+      "metrics": {
+        "pageOverflow": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "overflows": false
+        },
+        "devicePixelRatio": 1,
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "cssZoom": "",
+        "rootTheme": "trading-light",
+        "rootDensity": "comfortable"
+      }
+    },
+    {
+      "order": 23,
+      "file": "p4-scene-a-selection__zh__trading-light__comfortable__1440x900.png",
+      "name": "p4-scene-a-selection__zh__trading-light__comfortable__1440x900",
+      "sha256": "ebcf9d9e1eae2f341640aad317873aa8f1ca725e3b598a688f87de35517ed5d8",
+      "bytes": 110036,
+      "url": "http://127.0.0.1:4290/design-system/",
+      "startedAt": "2026-12-15T04:38:34.202Z",
+      "endedAt": "2026-12-15T04:38:36.011Z",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "sourceSha": "adfb9d03a69194e990ea74bec7f96b5226a424f2",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "surface": "docs-showcase-a",
+      "scene": "scene-a-selection",
+      "lang": "zh",
+      "theme": "trading-light",
+      "density": "comfortable",
+      "viewportLabel": "1440x900",
+      "dpr": 1,
+      "metrics": {
+        "pageOverflow": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "overflows": false
+        },
+        "devicePixelRatio": 1,
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "cssZoom": "",
+        "rootTheme": "trading-light",
+        "rootDensity": "comfortable"
+      }
+    },
+    {
+      "order": 24,
+      "file": "p4-scene-a-theme__zh__trading-light__comfortable__1440x900.png",
+      "name": "p4-scene-a-theme__zh__trading-light__comfortable__1440x900",
+      "sha256": "32148c233dadfb740e6d7de6925698421ab1f59ed7e0b0b2de5733f0d15d58ca",
+      "bytes": 74387,
+      "url": "http://127.0.0.1:4290/design-system/",
+      "startedAt": "2026-12-15T04:38:36.040Z",
+      "endedAt": "2026-12-15T04:38:37.815Z",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "sourceSha": "adfb9d03a69194e990ea74bec7f96b5226a424f2",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "surface": "docs-showcase-a",
+      "scene": "scene-a-theme",
+      "lang": "zh",
+      "theme": "trading-light",
+      "density": "comfortable",
+      "viewportLabel": "1440x900",
+      "dpr": 1,
+      "metrics": {
+        "pageOverflow": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "overflows": false
+        },
+        "devicePixelRatio": 1,
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "cssZoom": "",
+        "rootTheme": "trading-light",
+        "rootDensity": "comfortable"
+      }
+    },
+    {
+      "order": 25,
+      "file": "p4-scene-a-panel__zh__trading-dark__default__1440x900.png",
+      "name": "p4-scene-a-panel__zh__trading-dark__default__1440x900",
+      "sha256": "913393881bda2f93143e5a7d371b5c958e11f43d5b257c832cafa2893881d99c",
+      "bytes": 62255,
+      "url": "http://127.0.0.1:4290/design-system/",
+      "startedAt": "2026-12-15T04:38:37.840Z",
+      "endedAt": "2026-12-15T04:38:39.588Z",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "sourceSha": "adfb9d03a69194e990ea74bec7f96b5226a424f2",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "surface": "docs-showcase-a",
+      "scene": "scene-a-panel",
+      "lang": "zh",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewportLabel": "1440x900",
+      "dpr": 1,
+      "metrics": {
+        "pageOverflow": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "overflows": false
+        },
+        "devicePixelRatio": 1,
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "cssZoom": "",
+        "rootTheme": "trading-dark",
+        "rootDensity": "default"
+      }
+    },
+    {
+      "order": 26,
+      "file": "p4-scene-a-rowheight__zh__trading-dark__default__1440x900.png",
+      "name": "p4-scene-a-rowheight__zh__trading-dark__default__1440x900",
+      "sha256": "b67b719849fbf212287d782931883a236e207db3a94b3222884434c5f95088b5",
+      "bytes": 67273,
+      "url": "http://127.0.0.1:4290/design-system/",
+      "startedAt": "2026-12-15T04:38:39.612Z",
+      "endedAt": "2026-12-15T04:38:41.288Z",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "sourceSha": "adfb9d03a69194e990ea74bec7f96b5226a424f2",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "surface": "docs-showcase-a",
+      "scene": "scene-a-rowheight",
+      "lang": "zh",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewportLabel": "1440x900",
+      "dpr": 1,
+      "metrics": {
+        "pageOverflow": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "overflows": false
+        },
+        "devicePixelRatio": 1,
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "cssZoom": "",
+        "rootTheme": "trading-dark",
+        "rootDensity": "default"
+      }
+    },
+    {
+      "order": 27,
+      "file": "p4-scene-a-width__zh__trading-dark__default__1440x900.png",
+      "name": "p4-scene-a-width__zh__trading-dark__default__1440x900",
+      "sha256": "e61edcc7762177e83289c1afab73af82514644f32b04adfd3aeaca0ff37f73cc",
+      "bytes": 47012,
+      "url": "http://127.0.0.1:4290/design-system/",
+      "startedAt": "2026-12-15T04:38:41.313Z",
+      "endedAt": "2026-12-15T04:38:42.969Z",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "sourceSha": "adfb9d03a69194e990ea74bec7f96b5226a424f2",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "surface": "docs-showcase-a",
+      "scene": "scene-a-width",
+      "lang": "zh",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewportLabel": "1440x900",
+      "dpr": 1,
+      "metrics": {
+        "pageOverflow": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "overflows": false
+        },
+        "devicePixelRatio": 1,
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "cssZoom": "",
+        "rootTheme": "trading-dark",
+        "rootDensity": "default"
+      }
+    },
+    {
+      "order": 28,
+      "file": "p4-scene-a-dataset__zh__trading-dark__default__1440x900.png",
+      "name": "p4-scene-a-dataset__zh__trading-dark__default__1440x900",
+      "sha256": "be3f265613cd7e7c03e5c5049b5ddaf953a9ac7f0d80dd6344af7acd7d4eeb95",
+      "bytes": 95778,
+      "url": "http://127.0.0.1:4290/design-system/",
+      "startedAt": "2026-12-15T04:38:42.994Z",
+      "endedAt": "2026-12-15T04:38:44.782Z",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "sourceSha": "adfb9d03a69194e990ea74bec7f96b5226a424f2",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "surface": "docs-showcase-a",
+      "scene": "scene-a-dataset",
+      "lang": "zh",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewportLabel": "1440x900",
+      "dpr": 1,
+      "metrics": {
+        "pageOverflow": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "overflows": false
+        },
+        "devicePixelRatio": 1,
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "cssZoom": "",
+        "rootTheme": "trading-dark",
+        "rootDensity": "default"
+      }
+    },
+    {
+      "order": 29,
+      "file": "p4-scene-a-aria__zh__trading-dark__default__1440x900.png",
+      "name": "p4-scene-a-aria__zh__trading-dark__default__1440x900",
+      "sha256": "cec6bde7ce92bd4afd8e48cffa9f0d2356cbe60b20775f1fc0881a249105dc00",
+      "bytes": 40119,
+      "url": "http://127.0.0.1:4290/design-system/",
+      "startedAt": "2026-12-15T04:38:44.807Z",
+      "endedAt": "2026-12-15T04:38:46.578Z",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "sourceSha": "adfb9d03a69194e990ea74bec7f96b5226a424f2",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "surface": "docs-showcase-a",
+      "scene": "scene-a-aria",
+      "lang": "zh",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewportLabel": "1440x900",
+      "dpr": 1,
+      "metrics": {
+        "pageOverflow": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "overflows": false
+        },
+        "devicePixelRatio": 1,
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "cssZoom": "",
+        "rootTheme": "trading-dark",
+        "rootDensity": "default"
+      }
+    },
+    {
+      "order": 30,
+      "file": "p4-scene-a-columns__zh__trading-dark__default__1440x900.png",
+      "name": "p4-scene-a-columns__zh__trading-dark__default__1440x900",
+      "sha256": "307fb76ac4db3e1d68aad7e852ae8681fe898f4372b88846e3326e97eb58a9da",
+      "bytes": 104688,
+      "url": "http://127.0.0.1:4290/design-system/",
+      "startedAt": "2026-12-15T04:38:46.602Z",
+      "endedAt": "2026-12-15T04:38:48.390Z",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "sourceSha": "adfb9d03a69194e990ea74bec7f96b5226a424f2",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "surface": "docs-showcase-a",
+      "scene": "scene-a-columns",
+      "lang": "zh",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewportLabel": "1440x900",
+      "dpr": 1,
+      "metrics": {
+        "pageOverflow": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "overflows": false
+        },
+        "devicePixelRatio": 1,
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "cssZoom": "",
+        "rootTheme": "trading-dark",
+        "rootDensity": "default"
+      }
+    },
+    {
+      "order": 31,
+      "file": "p4-scene-a-sort__zh__trading-dark__default__1440x900.png",
+      "name": "p4-scene-a-sort__zh__trading-dark__default__1440x900",
+      "sha256": "300bfd7428be1b909ca836a9def30aa59e97da3a32c7cf464cb96e6d01dec7df",
+      "bytes": 105006,
+      "url": "http://127.0.0.1:4290/design-system/",
+      "startedAt": "2026-12-15T04:38:48.415Z",
+      "endedAt": "2026-12-15T04:38:50.113Z",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "sourceSha": "adfb9d03a69194e990ea74bec7f96b5226a424f2",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "surface": "docs-showcase-a",
+      "scene": "scene-a-sort",
+      "lang": "zh",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewportLabel": "1440x900",
+      "dpr": 1,
+      "metrics": {
+        "pageOverflow": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "overflows": false
+        },
+        "devicePixelRatio": 1,
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "cssZoom": "",
+        "rootTheme": "trading-dark",
+        "rootDensity": "default"
+      }
+    },
+    {
+      "order": 32,
+      "file": "p4-scene-a-controlled__zh__trading-dark__default__1440x900.png",
+      "name": "p4-scene-a-controlled__zh__trading-dark__default__1440x900",
+      "sha256": "b0dec652e3b3ec73ce38b18d40915104353cf8ee1290fe3df4a5a64ebaaf364a",
+      "bytes": 91685,
+      "url": "http://127.0.0.1:4290/design-system/",
+      "startedAt": "2026-12-15T04:38:50.145Z",
+      "endedAt": "2026-12-15T04:38:51.971Z",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "sourceSha": "adfb9d03a69194e990ea74bec7f96b5226a424f2",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "surface": "docs-showcase-a",
+      "scene": "scene-a-controlled",
+      "lang": "zh",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewportLabel": "1440x900",
+      "dpr": 1,
+      "metrics": {
+        "pageOverflow": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "overflows": false
+        },
+        "devicePixelRatio": 1,
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "cssZoom": "",
+        "rootTheme": "trading-dark",
+        "rootDensity": "default"
+      }
+    },
+    {
+      "order": 33,
+      "file": "p4-scene-a-realtime__zh__trading-dark__default__1440x900.png",
+      "name": "p4-scene-a-realtime__zh__trading-dark__default__1440x900",
+      "sha256": "0ae50128c89f7b0a05c145d38281390f6cfac842fb72cdc512707a9c842571f9",
+      "bytes": 81287,
+      "url": "http://127.0.0.1:4290/design-system/",
+      "startedAt": "2026-12-15T04:38:51.996Z",
+      "endedAt": "2026-12-15T04:38:53.670Z",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "sourceSha": "adfb9d03a69194e990ea74bec7f96b5226a424f2",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "surface": "docs-showcase-a",
+      "scene": "scene-a-realtime",
+      "lang": "zh",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewportLabel": "1440x900",
+      "dpr": 1,
+      "metrics": {
+        "pageOverflow": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "overflows": false
+        },
+        "devicePixelRatio": 1,
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "cssZoom": "",
+        "rootTheme": "trading-dark",
+        "rootDensity": "default"
+      }
+    },
+    {
+      "order": 34,
+      "file": "p4-scene-a-basic__en__trading-dark__default__1440x900.png",
+      "name": "p4-scene-a-basic__en__trading-dark__default__1440x900",
+      "sha256": "6f0b0f68ce69262a71f1d87eb534eccb8e6f9a3ee08ba1972098ccb957c1590a",
+      "bytes": 82250,
+      "url": "http://127.0.0.1:4290/en/design-system/",
+      "startedAt": "2026-12-15T04:38:53.694Z",
+      "endedAt": "2026-12-15T04:38:54.682Z",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "sourceSha": "adfb9d03a69194e990ea74bec7f96b5226a424f2",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "surface": "docs-showcase-a",
+      "scene": "scene-a-basic",
+      "lang": "en",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewportLabel": "1440x900",
+      "dpr": 1,
+      "metrics": {
+        "pageOverflow": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "overflows": false
+        },
+        "devicePixelRatio": 1,
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "cssZoom": "",
+        "rootTheme": "trading-dark",
+        "rootDensity": "default"
+      }
+    },
+    {
+      "order": 35,
+      "file": "p4-scene-a-basic__en__trading-light__default__1440x900.png",
+      "name": "p4-scene-a-basic__en__trading-light__default__1440x900",
+      "sha256": "f95d519797778ed34f3f63fc86b31943e0d16c7ed836c6bc229a0993f9145aed",
+      "bytes": 79635,
+      "url": "http://127.0.0.1:4290/en/design-system/",
+      "startedAt": "2026-12-15T04:38:54.707Z",
+      "endedAt": "2026-12-15T04:38:55.685Z",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "sourceSha": "adfb9d03a69194e990ea74bec7f96b5226a424f2",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "surface": "docs-showcase-a",
+      "scene": "scene-a-basic",
+      "lang": "en",
+      "theme": "trading-light",
+      "density": "default",
+      "viewportLabel": "1440x900",
+      "dpr": 1,
+      "metrics": {
+        "pageOverflow": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "overflows": false
+        },
+        "devicePixelRatio": 1,
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "cssZoom": "",
+        "rootTheme": "trading-light",
+        "rootDensity": "default"
+      }
+    },
+    {
+      "order": 36,
+      "file": "p4-scene-a-basic__zh__trading-light__default__390x844.png",
+      "name": "p4-scene-a-basic__zh__trading-light__default__390x844",
+      "sha256": "1cecd4399121ab8ea46af1867c39948775363a3478330a00f5b5b5284d3c36ff",
+      "bytes": 54286,
+      "url": "http://127.0.0.1:4290/design-system/",
+      "startedAt": "2026-12-15T04:38:55.710Z",
+      "endedAt": "2026-12-15T04:38:57.426Z",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "sourceSha": "adfb9d03a69194e990ea74bec7f96b5226a424f2",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "surface": "docs-showcase-a",
+      "scene": "scene-a-basic",
+      "lang": "zh",
+      "theme": "trading-light",
+      "density": "default",
+      "viewportLabel": "390x844",
+      "dpr": 1,
+      "metrics": {
+        "pageOverflow": {
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "overflows": false
+        },
+        "devicePixelRatio": 1,
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "cssZoom": "",
+        "rootTheme": "trading-light",
+        "rootDensity": "default"
+      }
+    },
+    {
+      "order": 37,
+      "file": "p4-scene-b-stress__zh__trading-dark__compact__1440x900.png",
+      "name": "p4-scene-b-stress__zh__trading-dark__compact__1440x900",
+      "sha256": "48d3040314dd18186442b5aae3daaf3fb12351abfd2371910f03d9e24b6a22f4",
+      "bytes": 228512,
+      "url": "http://127.0.0.1:4290/design-system/",
+      "startedAt": "2026-12-15T04:38:57.451Z",
+      "endedAt": "2026-12-15T04:38:59.954Z",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "sourceSha": "adfb9d03a69194e990ea74bec7f96b5226a424f2",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "surface": "docs-showcase-b",
+      "scene": "scene-b-stress",
+      "lang": "zh",
+      "theme": "trading-dark",
+      "density": "compact",
+      "viewportLabel": "1440x900",
+      "dpr": 1,
+      "metrics": {
+        "pageOverflow": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "overflows": false
+        },
+        "devicePixelRatio": 1,
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "cssZoom": "",
+        "rootTheme": "trading-dark",
+        "rootDensity": "compact"
+      }
+    },
+    {
+      "order": 38,
+      "file": "p4-scene-b-stress__zh__trading-dark__default__1440x900.png",
+      "name": "p4-scene-b-stress__zh__trading-dark__default__1440x900",
+      "sha256": "69c9c9711ca80e02629d7706d414b9b302b5b59dfad0fbcaf950adf048d2fe90",
+      "bytes": 228639,
+      "url": "http://127.0.0.1:4290/design-system/",
+      "startedAt": "2026-12-15T04:38:59.979Z",
+      "endedAt": "2026-12-15T04:39:02.468Z",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "sourceSha": "adfb9d03a69194e990ea74bec7f96b5226a424f2",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "surface": "docs-showcase-b",
+      "scene": "scene-b-stress",
+      "lang": "zh",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewportLabel": "1440x900",
+      "dpr": 1,
+      "metrics": {
+        "pageOverflow": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "overflows": false
+        },
+        "devicePixelRatio": 1,
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "cssZoom": "",
+        "rootTheme": "trading-dark",
+        "rootDensity": "default"
+      }
+    },
+    {
+      "order": 39,
+      "file": "p4-scene-b-stress__zh__trading-dark__comfortable__1440x900.png",
+      "name": "p4-scene-b-stress__zh__trading-dark__comfortable__1440x900",
+      "sha256": "3058fc5c1e329d6863f4d74d14051485afc6f9fdbd854dfc0cbdb1258a7431f2",
+      "bytes": 225376,
+      "url": "http://127.0.0.1:4290/design-system/",
+      "startedAt": "2026-12-15T04:39:02.493Z",
+      "endedAt": "2026-12-15T04:39:05.033Z",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "sourceSha": "adfb9d03a69194e990ea74bec7f96b5226a424f2",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "surface": "docs-showcase-b",
+      "scene": "scene-b-stress",
+      "lang": "zh",
+      "theme": "trading-dark",
+      "density": "comfortable",
+      "viewportLabel": "1440x900",
+      "dpr": 1,
+      "metrics": {
+        "pageOverflow": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "overflows": false
+        },
+        "devicePixelRatio": 1,
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "cssZoom": "",
+        "rootTheme": "trading-dark",
+        "rootDensity": "comfortable"
+      }
+    },
+    {
+      "order": 40,
+      "file": "p4-scene-b-stress__zh__trading-light__compact__1440x900.png",
+      "name": "p4-scene-b-stress__zh__trading-light__compact__1440x900",
+      "sha256": "207a10571ff00c3ae75d87aeae6b61aea2ba6a7d9e2269a2fa53749247c0130a",
+      "bytes": 229027,
+      "url": "http://127.0.0.1:4290/design-system/",
+      "startedAt": "2026-12-15T04:39:05.058Z",
+      "endedAt": "2026-12-15T04:39:07.636Z",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "sourceSha": "adfb9d03a69194e990ea74bec7f96b5226a424f2",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "surface": "docs-showcase-b",
+      "scene": "scene-b-stress",
+      "lang": "zh",
+      "theme": "trading-light",
+      "density": "compact",
+      "viewportLabel": "1440x900",
+      "dpr": 1,
+      "metrics": {
+        "pageOverflow": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "overflows": false
+        },
+        "devicePixelRatio": 1,
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "cssZoom": "",
+        "rootTheme": "trading-light",
+        "rootDensity": "compact"
+      }
+    },
+    {
+      "order": 41,
+      "file": "p4-scene-b-stress__zh__trading-light__default__1440x900.png",
+      "name": "p4-scene-b-stress__zh__trading-light__default__1440x900",
+      "sha256": "33ff0c6587b569dbd8ecdef2a7a0154bc15768572ea2425129de41986acb95b9",
+      "bytes": 228829,
+      "url": "http://127.0.0.1:4290/design-system/",
+      "startedAt": "2026-12-15T04:39:07.660Z",
+      "endedAt": "2026-12-15T04:39:10.244Z",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "sourceSha": "adfb9d03a69194e990ea74bec7f96b5226a424f2",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "surface": "docs-showcase-b",
+      "scene": "scene-b-stress",
+      "lang": "zh",
+      "theme": "trading-light",
+      "density": "default",
+      "viewportLabel": "1440x900",
+      "dpr": 1,
+      "metrics": {
+        "pageOverflow": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "overflows": false
+        },
+        "devicePixelRatio": 1,
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "cssZoom": "",
+        "rootTheme": "trading-light",
+        "rootDensity": "default"
+      }
+    },
+    {
+      "order": 42,
+      "file": "p4-scene-b-stress__zh__trading-light__comfortable__1440x900.png",
+      "name": "p4-scene-b-stress__zh__trading-light__comfortable__1440x900",
+      "sha256": "10033ef8cb11a42baf4b25b5d6a5a532bce061506f45d97eacdedf5ee263b128",
+      "bytes": 226221,
+      "url": "http://127.0.0.1:4290/design-system/",
+      "startedAt": "2026-12-15T04:39:10.269Z",
+      "endedAt": "2026-12-15T04:39:12.785Z",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "sourceSha": "adfb9d03a69194e990ea74bec7f96b5226a424f2",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "surface": "docs-showcase-b",
+      "scene": "scene-b-stress",
+      "lang": "zh",
+      "theme": "trading-light",
+      "density": "comfortable",
+      "viewportLabel": "1440x900",
+      "dpr": 1,
+      "metrics": {
+        "pageOverflow": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "overflows": false
+        },
+        "devicePixelRatio": 1,
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "cssZoom": "",
+        "rootTheme": "trading-light",
+        "rootDensity": "comfortable"
+      }
+    },
+    {
+      "order": 43,
+      "file": "p4-scene-b-stress-middle__zh__trading-dark__default__1440x900.png",
+      "name": "p4-scene-b-stress-middle__zh__trading-dark__default__1440x900",
+      "sha256": "a06ef3951fd42206238faaea89bd73a80a69f490fd700dff1bf066e776741ea8",
+      "bytes": 230984,
+      "url": "http://127.0.0.1:4290/design-system/",
+      "startedAt": "2026-12-15T04:39:12.810Z",
+      "endedAt": "2026-12-15T04:39:15.468Z",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "sourceSha": "adfb9d03a69194e990ea74bec7f96b5226a424f2",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "surface": "docs-showcase-b",
+      "scene": "scene-b-stress-middle",
+      "lang": "zh",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewportLabel": "1440x900",
+      "dpr": 1,
+      "metrics": {
+        "pageOverflow": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "overflows": false
+        },
+        "devicePixelRatio": 1,
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "cssZoom": "",
+        "rootTheme": "trading-dark",
+        "rootDensity": "default"
+      }
+    },
+    {
+      "order": 44,
+      "file": "p4-scene-b-stress-last__zh__trading-dark__default__1440x900.png",
+      "name": "p4-scene-b-stress-last__zh__trading-dark__default__1440x900",
+      "sha256": "16b25f34daa03bd947129a23a52fb6faa56f957a81ff0ae381cec5c480981f55",
+      "bytes": 232521,
+      "url": "http://127.0.0.1:4290/design-system/",
+      "startedAt": "2026-12-15T04:39:15.493Z",
+      "endedAt": "2026-12-15T04:39:18.371Z",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "sourceSha": "adfb9d03a69194e990ea74bec7f96b5226a424f2",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "surface": "docs-showcase-b",
+      "scene": "scene-b-stress-last",
+      "lang": "zh",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewportLabel": "1440x900",
+      "dpr": 1,
+      "metrics": {
+        "pageOverflow": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "overflows": false
+        },
+        "devicePixelRatio": 1,
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "cssZoom": "",
+        "rootTheme": "trading-dark",
+        "rootDensity": "default"
+      }
+    },
+    {
+      "order": 45,
+      "file": "p4-scene-b-stress-hidden-column__zh__trading-dark__default__1440x900.png",
+      "name": "p4-scene-b-stress-hidden-column__zh__trading-dark__default__1440x900",
+      "sha256": "bcd814a40fa65c34c8caf7be8218a3dd200e2e70c21a59e75a50752d944723fa",
+      "bytes": 232884,
+      "url": "http://127.0.0.1:4290/design-system/",
+      "startedAt": "2026-12-15T04:39:18.397Z",
+      "endedAt": "2026-12-15T04:39:21.202Z",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "sourceSha": "adfb9d03a69194e990ea74bec7f96b5226a424f2",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "surface": "docs-showcase-b",
+      "scene": "scene-b-stress-hidden-column",
+      "lang": "zh",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewportLabel": "1440x900",
+      "dpr": 1,
+      "metrics": {
+        "pageOverflow": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "overflows": false
+        },
+        "devicePixelRatio": 1,
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "cssZoom": "",
+        "rootTheme": "trading-dark",
+        "rootDensity": "default"
+      }
+    },
+    {
+      "order": 46,
+      "file": "p4-scene-b-stress-zoom200__zh__trading-dark__default__720x450-dpr2.png",
+      "name": "p4-scene-b-stress-zoom200__zh__trading-dark__default__720x450-dpr2",
+      "sha256": "7dd62d7debbf4455f9cbf53eb65476af90ff4cb618aa865dab629af4e1cc793b",
+      "bytes": 186746,
+      "url": "http://127.0.0.1:4290/design-system/",
+      "startedAt": "2026-12-15T04:39:21.227Z",
+      "endedAt": "2026-12-15T04:39:23.034Z",
+      "viewport": {
+        "width": 720,
+        "height": 450
+      },
+      "deviceScaleFactor": 2,
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "sourceSha": "adfb9d03a69194e990ea74bec7f96b5226a424f2",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "surface": "docs-showcase-b",
+      "scene": "scene-b-zoom200",
+      "lang": "zh",
+      "theme": "trading-dark",
+      "density": "default",
+      "viewportLabel": "720x450",
+      "dpr": 2,
+      "zoom": "real-200-percent-equivalent",
+      "metrics": {
+        "pageOverflow": {
+          "scrollWidth": 720,
+          "clientWidth": 720,
+          "overflows": false
+        },
+        "devicePixelRatio": 2,
+        "innerWidth": 720,
+        "innerHeight": 450,
+        "cssZoom": "",
+        "rootTheme": "trading-dark",
+        "rootDensity": "default"
+      }
+    },
+    {
+      "order": 47,
+      "file": "p4-scene-b-stress-zoom200__zh__trading-light__default__720x450-dpr2.png",
+      "name": "p4-scene-b-stress-zoom200__zh__trading-light__default__720x450-dpr2",
+      "sha256": "2cb9a5e72cab324d13f161554256b716cfb9e766244df8dc8efe1bd0a1030c71",
+      "bytes": 186210,
+      "url": "http://127.0.0.1:4290/design-system/",
+      "startedAt": "2026-12-15T04:39:23.060Z",
+      "endedAt": "2026-12-15T04:39:24.899Z",
+      "viewport": {
+        "width": 720,
+        "height": 450
+      },
+      "deviceScaleFactor": 2,
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "sourceSha": "adfb9d03a69194e990ea74bec7f96b5226a424f2",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "surface": "docs-showcase-b",
+      "scene": "scene-b-zoom200",
+      "lang": "zh",
+      "theme": "trading-light",
+      "density": "default",
+      "viewportLabel": "720x450",
+      "dpr": 2,
+      "zoom": "real-200-percent-equivalent",
+      "metrics": {
+        "pageOverflow": {
+          "scrollWidth": 720,
+          "clientWidth": 720,
+          "overflows": false
+        },
+        "devicePixelRatio": 2,
+        "innerWidth": 720,
+        "innerHeight": 450,
+        "cssZoom": "",
+        "rootTheme": "trading-light",
+        "rootDensity": "default"
+      }
+    },
+    {
+      "order": 48,
+      "file": "p4-terminal-light__trading-light__compact__1440x900.png",
+      "name": "p4-terminal-light__trading-light__compact__1440x900",
+      "sha256": "3a2462aadf6612640206caf2a65504fb900ebfa1b7d4835329ddd396554c937b",
+      "bytes": 139346,
+      "url": "http://127.0.0.1:4280/?static=1&skin=trading-light&density=compact",
+      "startedAt": "2026-12-15T04:39:24.923Z",
+      "endedAt": "2026-12-15T04:39:25.220Z",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "sourceSha": "adfb9d03a69194e990ea74bec7f96b5226a424f2",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "surface": "terminal",
+      "scene": "skins-density",
+      "skin": "trading-light",
+      "density": "compact",
+      "viewportLabel": "1440x900",
+      "dpr": 1,
+      "state": "static-default",
+      "newInP4": true,
+      "metrics": {
+        "pageOverflow": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "overflows": false
+        },
+        "devicePixelRatio": 1,
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "cssZoom": "",
+        "rootTheme": null,
+        "rootDensity": null
+      }
+    },
+    {
+      "order": 49,
+      "file": "p4-terminal-light__trading-light__default__1440x900.png",
+      "name": "p4-terminal-light__trading-light__default__1440x900",
+      "sha256": "bd99a705c94c7018722d534563c76e476e86dccdbb2cf03ff2dbe243da4c0590",
+      "bytes": 135559,
+      "url": "http://127.0.0.1:4280/?static=1&skin=trading-light&density=default",
+      "startedAt": "2026-12-15T04:39:25.243Z",
+      "endedAt": "2026-12-15T04:39:25.538Z",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "sourceSha": "adfb9d03a69194e990ea74bec7f96b5226a424f2",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "surface": "terminal",
+      "scene": "skins-density",
+      "skin": "trading-light",
+      "density": "default",
+      "viewportLabel": "1440x900",
+      "dpr": 1,
+      "state": "static-default",
+      "newInP4": true,
+      "metrics": {
+        "pageOverflow": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "overflows": false
+        },
+        "devicePixelRatio": 1,
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "cssZoom": "",
+        "rootTheme": null,
+        "rootDensity": null
+      }
+    },
+    {
+      "order": 50,
+      "file": "p4-terminal-light__trading-light__comfortable__1440x900.png",
+      "name": "p4-terminal-light__trading-light__comfortable__1440x900",
+      "sha256": "5bc628c63f974070350196d50b00dc104f755b513afe2b388610dc99c7e2fe8f",
+      "bytes": 133464,
+      "url": "http://127.0.0.1:4280/?static=1&skin=trading-light&density=comfortable",
+      "startedAt": "2026-12-15T04:39:25.562Z",
+      "endedAt": "2026-12-15T04:39:25.870Z",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "sourceSha": "adfb9d03a69194e990ea74bec7f96b5226a424f2",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "surface": "terminal",
+      "scene": "skins-density",
+      "skin": "trading-light",
+      "density": "comfortable",
+      "viewportLabel": "1440x900",
+      "dpr": 1,
+      "state": "static-default",
+      "newInP4": true,
+      "metrics": {
+        "pageOverflow": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "overflows": false
+        },
+        "devicePixelRatio": 1,
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "cssZoom": "",
+        "rootTheme": null,
+        "rootDensity": null
+      }
+    },
+    {
+      "order": 51,
+      "file": "p4-terminal-light__trading-light__default__1280x800.png",
+      "name": "p4-terminal-light__trading-light__default__1280x800",
+      "sha256": "a53e62f70aa7c5822c3676959714d71985ad6f3872d0273dfde8f3960fecca90",
+      "bytes": 125023,
+      "url": "http://127.0.0.1:4280/?static=1&skin=trading-light&density=default",
+      "startedAt": "2026-12-15T04:39:25.894Z",
+      "endedAt": "2026-12-15T04:39:26.196Z",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "sourceSha": "adfb9d03a69194e990ea74bec7f96b5226a424f2",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "surface": "terminal",
+      "scene": "layout",
+      "skin": "trading-light",
+      "density": "default",
+      "viewportLabel": "1280x800",
+      "dpr": 1,
+      "state": "static-default",
+      "newInP4": true,
+      "metrics": {
+        "pageOverflow": {
+          "scrollWidth": 1280,
+          "clientWidth": 1280,
+          "overflows": false
+        },
+        "devicePixelRatio": 1,
+        "innerWidth": 1280,
+        "innerHeight": 800,
+        "cssZoom": "",
+        "rootTheme": null,
+        "rootDensity": null
+      }
+    },
+    {
+      "order": 52,
+      "file": "p4-terminal-light__trading-light__default__1920x1080.png",
+      "name": "p4-terminal-light__trading-light__default__1920x1080",
+      "sha256": "077228becabe5cab4c9c5ec46e7b68e77934978df7e3cfb99581c57e7c8a36b8",
+      "bytes": 153561,
+      "url": "http://127.0.0.1:4280/?static=1&skin=trading-light&density=default",
+      "startedAt": "2026-12-15T04:39:26.221Z",
+      "endedAt": "2026-12-15T04:39:26.536Z",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "sourceSha": "adfb9d03a69194e990ea74bec7f96b5226a424f2",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "surface": "terminal",
+      "scene": "layout",
+      "skin": "trading-light",
+      "density": "default",
+      "viewportLabel": "1920x1080",
+      "dpr": 1,
+      "state": "static-default",
+      "newInP4": true,
+      "metrics": {
+        "pageOverflow": {
+          "scrollWidth": 1920,
+          "clientWidth": 1920,
+          "overflows": false
+        },
+        "devicePixelRatio": 1,
+        "innerWidth": 1920,
+        "innerHeight": 1080,
+        "cssZoom": "",
+        "rootTheme": null,
+        "rootDensity": null
+      }
+    },
+    {
+      "order": 53,
+      "file": "p4-terminal-light-empty-positions__trading-light__default__1440x900.png",
+      "name": "p4-terminal-light-empty-positions__trading-light__default__1440x900",
+      "sha256": "5b1c7c7238c24ccd6473c3b1164e7f6a321fdf461ad7b7d5abbd5b6399308bfc",
+      "bytes": 123294,
+      "url": "http://127.0.0.1:4280/?static=1&skin=trading-light&density=default&empty=1",
+      "startedAt": "2026-12-15T04:39:26.561Z",
+      "endedAt": "2026-12-15T04:39:26.887Z",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "sourceSha": "adfb9d03a69194e990ea74bec7f96b5226a424f2",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "surface": "terminal",
+      "scene": "state-empty-positions",
+      "skin": "trading-light",
+      "density": "default",
+      "viewportLabel": "1440x900",
+      "dpr": 1,
+      "state": "empty-positions",
+      "newInP4": true,
+      "metrics": {
+        "pageOverflow": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "overflows": false
+        },
+        "devicePixelRatio": 1,
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "cssZoom": "",
+        "rootTheme": null,
+        "rootDensity": null
+      }
+    },
+    {
+      "order": 54,
+      "file": "p4-terminal-light-empty-orders__trading-light__default__1440x900.png",
+      "name": "p4-terminal-light-empty-orders__trading-light__default__1440x900",
+      "sha256": "ccba287f609d3504683c4f12642cf3f4610e7d9978687fe27a81c48800274f92",
+      "bytes": 117663,
+      "url": "http://127.0.0.1:4280/?static=1&skin=trading-light&density=default&fixture=empty-orders",
+      "startedAt": "2026-12-15T04:39:26.911Z",
+      "endedAt": "2026-12-15T04:39:27.286Z",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "sourceSha": "adfb9d03a69194e990ea74bec7f96b5226a424f2",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "surface": "terminal",
+      "scene": "state-empty-orders",
+      "skin": "trading-light",
+      "density": "default",
+      "viewportLabel": "1440x900",
+      "dpr": 1,
+      "state": "empty-orders",
+      "newInP4": true,
+      "metrics": {
+        "pageOverflow": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "overflows": false
+        },
+        "devicePixelRatio": 1,
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "cssZoom": "",
+        "rootTheme": null,
+        "rootDensity": null
+      }
+    },
+    {
+      "order": 55,
+      "file": "p4-terminal-light-invalid-form__trading-light__default__1440x900.png",
+      "name": "p4-terminal-light-invalid-form__trading-light__default__1440x900",
+      "sha256": "31059f01f43ab938bfd1063e3c62bf881b9e79c9147951b98f5097f449fa237b",
+      "bytes": 138862,
+      "url": "http://127.0.0.1:4280/?static=1&skin=trading-light&density=default",
+      "startedAt": "2026-12-15T04:39:27.310Z",
+      "endedAt": "2026-12-15T04:39:27.871Z",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "sourceSha": "adfb9d03a69194e990ea74bec7f96b5226a424f2",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "surface": "terminal",
+      "scene": "state-invalid-form",
+      "skin": "trading-light",
+      "density": "default",
+      "viewportLabel": "1440x900",
+      "dpr": 1,
+      "state": "invalid-form",
+      "newInP4": true,
+      "metrics": {
+        "pageOverflow": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "overflows": false
+        },
+        "devicePixelRatio": 1,
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "cssZoom": "",
+        "rootTheme": null,
+        "rootDensity": null
+      }
+    },
+    {
+      "order": 56,
+      "file": "p4-terminal-real-zoom200__trading-light__default__640x400-dpr2.png",
+      "name": "p4-terminal-real-zoom200__trading-light__default__640x400-dpr2",
+      "sha256": "74942e22199dcb26fc2234244592b2965ae9a302ce0ecd42c81a8f9e744ed3a7",
+      "bytes": 131535,
+      "url": "http://127.0.0.1:4280/?static=1&skin=trading-light&density=default",
+      "startedAt": "2026-12-15T04:39:27.895Z",
+      "endedAt": "2026-12-15T04:39:28.401Z",
+      "viewport": {
+        "width": 640,
+        "height": 400
+      },
+      "deviceScaleFactor": 2,
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "sourceSha": "adfb9d03a69194e990ea74bec7f96b5226a424f2",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "surface": "terminal",
+      "scene": "zoom200",
+      "skin": "trading-light",
+      "density": "default",
+      "viewportLabel": "640x400",
+      "dpr": 2,
+      "zoom": "real-200-percent-equivalent",
+      "newInP4": true,
+      "metrics": {
+        "pageOverflow": {
+          "scrollWidth": 640,
+          "clientWidth": 640,
+          "overflows": false
+        },
+        "devicePixelRatio": 2,
+        "innerWidth": 640,
+        "innerHeight": 400,
+        "cssZoom": "",
+        "rootTheme": null,
+        "rootDensity": null
+      }
+    }
+  ],
+  "failures": []
+}
