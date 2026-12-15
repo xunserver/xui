@@ -48,16 +48,22 @@ export function OrderEntry({ symbol }: { symbol: string }) {
       : !Number.isInteger(quantityValue)
         ? 'Quantity must be a whole number'
         : null
+  const priceCents = Number.isFinite(priceValue) ? priceValue * 100 : Number.NaN
+  const roundedPriceCents = Number.isFinite(priceCents) ? Math.round(priceCents) : Number.NaN
   const priceHasValidPrecision =
-    Number.isFinite(priceValue) && Math.abs(priceValue * 100 - Math.round(priceValue * 100)) < 1e-6
+    Number.isFinite(priceValue) &&
+    Number.isFinite(priceCents) &&
+    Math.abs(priceCents - roundedPriceCents) < 1e-9
   const priceError =
     type !== 'limit'
       ? null
       : !Number.isFinite(priceValue) || priceValue <= 0
         ? 'Price must be greater than zero'
-        : !priceHasValidPrecision
-          ? 'Price must be in 0.01 increments'
-          : null
+        : roundedPriceCents < 1
+          ? 'Price must be at least 0.01'
+          : !priceHasValidPrecision
+            ? 'Price must be in 0.01 increments'
+            : null
   const quantityInvalid = quantityError !== null
   const priceInvalid = priceError !== null
   const invalid = quantityInvalid || priceInvalid

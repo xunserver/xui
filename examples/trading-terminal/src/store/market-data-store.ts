@@ -159,6 +159,26 @@ export class MarketDataStore {
     return () => this.orderListeners.delete(listener)
   }
 
+  getSubscriptionCounts(): {
+    cells: number
+    symbols: number
+    orders: number
+    positions: number
+    activity: number
+  } {
+    let cells = 0
+    for (const listeners of this.cellListeners.values()) cells += listeners.size
+    let symbols = 0
+    for (const listeners of this.symbolListeners.values()) symbols += listeners.size
+    return {
+      cells,
+      symbols,
+      orders: this.orderListeners.size,
+      positions: this.positionListeners.size,
+      activity: this.activityListeners.size,
+    }
+  }
+
   getOrders(): readonly Order[] {
     return this.orders
   }

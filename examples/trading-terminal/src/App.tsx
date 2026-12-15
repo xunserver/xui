@@ -53,6 +53,21 @@ export function App() {
     return stop
   }, [staticMode, running])
 
+  useEffect(() => {
+    if (!staticMode) return
+    const host = window as unknown as {
+      __terminalDebug?: {
+        getSubscriptionCounts: () => ReturnType<typeof marketData.getSubscriptionCounts>
+      }
+    }
+    host.__terminalDebug = {
+      getSubscriptionCounts: () => marketData.getSubscriptionCounts(),
+    }
+    return () => {
+      delete host.__terminalDebug
+    }
+  }, [staticMode])
+
   function changeSkin(next: Skin) {
     setSkin(next)
     writeStoredPreference(SKIN_STORAGE_KEY, next)

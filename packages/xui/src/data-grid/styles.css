@@ -261,6 +261,9 @@
     display: flex;
     box-sizing: border-box;
     border-bottom: 1px solid var(--data-grid-divider);
+    /* Overscan rows stay mounted; skip painting them until they approach the viewport. */
+    content-visibility: auto;
+    contain-intrinsic-size: auto 28px;
   }
 
   .x-data-grid-row[data-row-parity='odd'] {

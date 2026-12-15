@@ -566,28 +566,51 @@ test.describe('T06 order entry', () => {
     await expect(quantity).toHaveValue('11')
     await quantity.press('ArrowDown')
     await expect(quantity).toHaveValue('10')
-    for (const value of ['', '0', '-2', '0']) {
+    for (const value of ['', '0', '-2', '-1e-9']) {
       await price.fill(value)
       await page.getByTestId('order-buy').click()
       await expect(page.getByText('Price must be greater than zero')).toBeVisible()
       await expect(page.getByTestId('order-confirm-dialog')).toHaveCount(0)
     }
-    for (const value of ['190.505', '0.005']) {
+    for (const value of ['190.505', '0.005', '0.009', '9e-3', '0.0100000001']) {
       await price.fill(value)
       await page.getByTestId('order-buy').click()
       await expect(page.getByText('Price must be in 0.01 increments')).toBeVisible()
       await expect(page.getByTestId('order-confirm-dialog')).toHaveCount(0)
     }
+    for (const value of ['0.000000009', '1e-9', '9e-9', '0.004']) {
+      await price.fill(value)
+      await page.getByTestId('order-buy').click()
+      await expect(page.getByText('Price must be at least 0.01')).toBeVisible()
+      await expect(page.getByTestId('order-confirm-dialog')).toHaveCount(0)
+    }
     await price.fill('190.50')
     await price.press('ArrowUp')
     await expect(price).toHaveValue('190.51')
-    await price.fill('0.01')
+    await price.fill('1e2')
+    await page.getByTestId('order-buy').click()
+    await expect(page.getByTestId('order-confirm-dialog')).toBeVisible()
+    await expect(page.getByTestId('order-summary')).toContainText('Buy 10 AAPL at 100.00 · DAY')
+    await page.keyboard.press('Escape')
+    await expect(page.getByTestId('order-confirm-dialog')).toHaveCount(0)
+    await price.fill('1e-2')
     await page.getByTestId('order-buy').click()
     await expect(page.getByTestId('order-confirm-dialog')).toBeVisible()
     await expect(page.getByTestId('order-summary')).toContainText('Buy 10 AAPL at 0.01 · DAY')
+    const countBefore = Number(await page.getByTestId('order-count').textContent())
+    await page.getByTestId('order-confirm').click()
+    await expect(page.locator('.x-toast')).toContainText('Buy order submitted')
+    await expect(page.getByTestId('order-count')).toHaveText(String(countBefore + 1))
+    await page.getByRole('tab', { name: 'Orders' }).click()
+    const zeroCentRow = page.getByTestId('blotter-grid').getByRole('row').nth(1)
+    await expect(zeroCentRow).toContainText('ord-0201')
+    await expect(zeroCentRow.getByRole('gridcell').nth(4)).toHaveText('0.01')
+    await zeroCentRow.getByRole('gridcell').first().click()
+    await page.keyboard.press('Enter')
+    await expect(page.getByTestId('order-detail-price')).toHaveText('0.01')
     await page.keyboard.press('Escape')
-    await expect(page.getByTestId('order-confirm-dialog')).toHaveCount(0)
-    await price.fill('190.50')
+    await page.getByRole('tab', { name: 'Log' }).click()
+    await expect(page.getByTestId('log-row').first()).toContainText('Bought 10 AAPL @ 0.01')
   })
 
   test('T06 cancels, confirms once, and keeps toast, orders, and log in sync', async ({
@@ -783,6 +806,25 @@ test.describe('T07 blotter and order detail', () => {
     })
     await expect(rows.nth(1)).toHaveAttribute('aria-selected', 'true')
     await expect(rows.nth(2)).toHaveAttribute('aria-selected', 'true')
+    const readSubscriptions = () =>
+      page.evaluate(() => {
+        const host = window as unknown as {
+          __terminalDebug?: {
+            getSubscriptionCounts: () => {
+              cells: number
+              symbols: number
+              orders: number
+              positions: number
+              activity: number
+            }
+          }
+        }
+        return host.__terminalDebug?.getSubscriptionCounts() ?? null
+      })
+    const baselineSubscriptions = await readSubscriptions()
+    expect(baselineSubscriptions).not.toBeNull()
+    expect(baselineSubscriptions!.cells).toBeGreaterThan(0)
+    expect(baselineSubscriptions!.orders).toBeGreaterThan(0)
     const pageErrors: string[] = []
     page.on('pageerror', (error) => pageErrors.push(error.message))
     for (let cycle = 0; cycle < 10; cycle += 1) {
@@ -796,6 +838,12 @@ test.describe('T07 blotter and order detail', () => {
       const activeRows = page.getByTestId('blotter-grid').getByRole('row')
       await expect(activeRows.nth(1)).toHaveAttribute('aria-selected', 'true')
       await expect(activeRows.nth(2)).toHaveAttribute('aria-selected', 'true')
+      const subscriptions = await readSubscriptions()
+      expect(subscriptions).not.toBeNull()
+      expect(subscriptions!.cells).toBe(baselineSubscriptions!.cells)
+      expect(subscriptions!.orders).toBe(baselineSubscriptions!.orders)
+      expect(subscriptions!.positions).toBe(baselineSubscriptions!.positions)
+      expect(subscriptions!.activity).toBe(baselineSubscriptions!.activity)
     }
     const markAfterTabs = await rows.nth(1).getByRole('gridcell').nth(5).textContent()
     await page.getByTestId('tick-quotes').click()

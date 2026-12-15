@@ -452,11 +452,21 @@ test.describe('P4 DataGrid stress scene B', () => {
     await page.getByTestId('p4-stress-rate-20').click()
     await expect(page.getByTestId('p4-stress-mode')).toContainText('20 Hz')
     const ticksBefore = await outputNumber(page, 'p4-stress-ticks')
+    const observedPrices = new Set<string>([pausedPrice])
     await expect
-      .poll(async () => outputNumber(page, 'p4-stress-ticks'), { timeout: 4000 })
-      .toBeGreaterThanOrEqual(ticksBefore + 5)
+      .poll(
+        async () => {
+          const [ticks, priceText] = await Promise.all([
+            outputNumber(page, 'p4-stress-ticks'),
+            priceCell.textContent(),
+          ])
+          if (priceText !== null) observedPrices.add(priceText)
+          return ticks >= ticksBefore + 5 && observedPrices.size > 1
+        },
+        { timeout: 4000 },
+      )
+      .toBe(true)
     expect(await nameCell.textContent()).toBe(nameBefore)
-    expect(await priceCell.textContent()).not.toBe(pausedPrice)
 
     const pageErrors: string[] = []
     page.on('pageerror', (error) => pageErrors.push(error.message))
@@ -540,6 +550,66 @@ test.describe('P4 DataGrid stress scene B', () => {
       .poll(async () => outputNumber(page, 'p4-stress-subs'), { timeout: 5000 })
       .toBeGreaterThan(10)
     expect(await page.evaluate(() => document.querySelectorAll('[data-focused]').length)).toBe(0)
+  })
+
+  test('DG-D07/DG-C05 core wide column keeps pinned groups and leading focus edge clear at 390', async ({
+    page,
+  }) => {
+    test.setTimeout(60_000)
+    await page.setViewportSize({ width: 390, height: 844 })
+    await openStress(page)
+    const grid = page.getByTestId('p4-stress-grid')
+    await grid.scrollIntoViewIfNeeded()
+    await waitMounted(page)
+    await expectNoPageOverflow(page)
+    await page.getByTestId('p4-stress-focus-cell').click()
+    const focused = grid.locator('[data-focused]')
+    await expect(focused).toHaveAttribute('data-row-id', 'row-50000')
+    await expect(focused).toHaveAttribute('data-column-id', 'price')
+    await focused.scrollIntoViewIfNeeded()
+    const geometry = await grid.evaluate((element) => {
+      const rect = (selector: string) => {
+        const node = element.querySelector(selector)
+        return node === null ? null : node.getBoundingClientRect()
+      }
+      const leftPinned = rect('[role="columnheader"][data-column-id="name"]')
+      const rightPinned = rect('[role="columnheader"][data-column-id="action"]')
+      const viewport = rect('.x-data-grid-viewport')
+      const focusedNode = element.querySelector('[data-focused]')
+      const focusedRect = focusedNode === null ? null : focusedNode.getBoundingClientRect()
+      if (leftPinned === null || rightPinned === null || viewport === null || focusedRect === null) {
+        return null
+      }
+      const leftPinnedRight = leftPinned.x + leftPinned.width
+      const rightPinnedLeft = rightPinned.x
+      const usableWidth = rightPinnedLeft - leftPinnedRight
+      const y = focusedRect.y + focusedRect.height / 2
+      const hitInUsable = document.elementFromPoint(
+        leftPinnedRight + Math.max(1, Math.min(8, usableWidth / 2)),
+        y,
+      )
+      return {
+        leftPinnedRight,
+        rightPinnedLeft,
+        viewportLeft: viewport.x,
+        viewportRight: viewport.x + viewport.width,
+        cellLeft: focusedRect.x,
+        cellRight: focusedRect.x + focusedRect.width,
+        cellWidth: focusedRect.width,
+        usableWidth,
+        rightClippedPx: Math.max(0, focusedRect.x + focusedRect.width - rightPinnedLeft),
+        hitColumn: hitInUsable?.closest('[role="gridcell"]')?.getAttribute('data-column-id') ?? null,
+        hitFocused: hitInUsable !== null && hitInUsable.closest('[data-focused]') !== null,
+      }
+    })
+    expect(geometry).not.toBeNull()
+    const result = geometry!
+    expect(result.cellLeft).toBeGreaterThanOrEqual(result.leftPinnedRight - 1)
+    expect(result.cellLeft).toBeGreaterThanOrEqual(result.viewportLeft - 1)
+    expect(result.cellWidth).toBeGreaterThan(result.usableWidth)
+    expect(result.rightClippedPx).toBeGreaterThan(0)
+    expect(result.hitColumn).toBe('price')
+    expect(result.hitFocused).toBe(true)
   })
 
   test('DG-E04/E05 resize viewports, scrollbar discoverability, and 200% emulation', async ({
