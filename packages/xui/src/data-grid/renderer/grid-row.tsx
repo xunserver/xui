@@ -63,9 +63,13 @@ export function GridRow<T>(props: GridRowProps<T>): ReactNode {
       data-row-id={rowId}
       data-row-index={rowIndex}
       data-row-parity={rowIndex % 2 === 0 ? 'even' : 'odd'}
-      data-overscan={overscan ? '' : undefined}
       data-selected={selectionEnabled && selected ? '' : undefined}
-      style={gridRowStyle(columns.visible, rowHeight, start)}
+      style={{
+        ...gridRowStyle(columns.visible, rowHeight, start),
+        ...(overscan
+          ? { contentVisibility: 'auto', containIntrinsicSize: 'auto 28px' }
+          : {}),
+      }}
       onClick={(event) => {
         if (!selectionEnabled || isInteractiveTarget(event.target)) return
         onSelectRow(rowId)
