@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url'
 const scriptDirectory = path.dirname(fileURLToPath(import.meta.url))
 const evidenceRoot = path.resolve(scriptDirectory)
 const beforeDir = process.argv[2] ?? path.join(evidenceRoot, 'before-5d2ce99')
-const afterDir = process.argv[3] ?? path.join(evidenceRoot, 'after-adfb9d0')
+const afterDir = process.argv[3] ?? path.join(evidenceRoot, 'after-e93b08a')
 const outputFile = process.argv[4] ?? path.join(evidenceRoot, 'pair-diff.json')
 
 const categories = [
@@ -100,7 +100,7 @@ const report = {
     source: 'external-consumer fixture and existing docs/terminal surfaces',
   },
   after: {
-    label: 'after-adfb9d0',
+    label: 'after-e93b08a',
     sha: readManifest(afterDir, 'grid/grid-manifest.json')?.sourceSha ?? 'unknown',
     source: 'same capture scripts and fixture source rebuilt against integrated package',
   },

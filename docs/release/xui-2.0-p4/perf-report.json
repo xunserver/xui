@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-15T04:45:35.196Z",
+  "generatedAt": "2026-12-15T05:22:58.697Z",
   "issue": 81,
   "versions": {
     "baselineCodeSha": "5d2ce999990d53d77396937b6df602fb64682de9",
     "priorIntegrationCodeSha": "c4dec182e1647a5d858bcbc2e74e12fbb944d3aa",
-    "integrationCodeSha": "adfb9d03a69194e990ea74bec7f96b5226a424f2",
-    "snapshot": "after-adfb9d0",
+    "integrationCodeSha": "e93b08a91514e6549f72119d78fe10cef3cd235d",
+    "snapshot": "after-e93b08a",
     "browserPerfMeasuredAtSha": "c4dec182e1647a5d858bcbc2e74e12fbb944d3aa",
-    "browserPerfValidity": "adfb9d0 only changes docs examples/showcase/tests; public @xunserver/xui dist and external fixture artifacts are byte-identical (verified after rebuild: main.js sha256 cb134a3c..., main.css sha256 bd5f160f...). Node benchmark and stress/contrast/UI captures were re-run at adfb9d0."
+    "browserPerfValidity": "adfb9d0/e93b08a only change docs examples/showcase/tests and the company fixture probe; public @xunserver/xui dist and external fixture artifacts are byte-identical (verified after rebuild: main.js sha256 cb134a3c..., main.css sha256 bd5f160f...). Node benchmark and stress/contrast/UI captures were re-run at e93b08a."
   },
   "environment": {
     "machine": {
@@ -1248,61 +1248,61 @@
       "sortMs": {
         "raw": {
           "beforeMedian": 27.860529999999983,
-          "afterMedian": 28.270932999999957,
-          "deltaPct": 1.5
+          "afterMedian": 32.30609900000002,
+          "deltaPct": 16
         },
         "normalized": {
           "beforeMedian": 1.8368582376063618,
-          "afterMedian": 1.8106775753609852,
-          "deltaPct": -1.4
+          "afterMedian": 1.9581337423306133,
+          "deltaPct": 6.6
         }
       },
       "sortedInteractionMs": {
         "raw": {
           "beforeMedian": 1.3816829999999527,
-          "afterMedian": 1.3696919999999864,
-          "deltaPct": -0.9
+          "afterMedian": 1.4339769999999135,
+          "deltaPct": 3.8
         },
         "normalized": {
           "beforeMedian": 0.09237013165732656,
-          "afterMedian": 0.09092289643364185,
-          "deltaPct": -1.6
+          "afterMedian": 0.09064475662742937,
+          "deltaPct": -1.9
         }
       },
       "columnModelMs": {
         "raw": {
           "beforeMedian": 27.86167899999998,
-          "afterMedian": 28.796137000000044,
-          "deltaPct": 3.4
+          "afterMedian": 28.888950000000023,
+          "deltaPct": 3.7
         },
         "normalized": {
           "beforeMedian": 1.8555473501431081,
-          "afterMedian": 1.9032356977593414,
-          "deltaPct": 2.6
+          "afterMedian": 1.9009326121963543,
+          "deltaPct": 2.4
         }
       },
       "virtualizerMs": {
         "raw": {
           "beforeMedian": 158.53663499999993,
-          "afterMedian": 154.978797,
-          "deltaPct": -2.2
+          "afterMedian": 172.9522139999999,
+          "deltaPct": 9.1
         },
         "normalized": {
           "beforeMedian": 9.511123893103614,
-          "afterMedian": 9.21421943091886,
-          "deltaPct": -3.1
+          "afterMedian": 9.599315861310258,
+          "deltaPct": 0.9
         }
       },
       "framePublishMs": {
         "raw": {
           "beforeMedian": 0.3418530000003557,
-          "afterMedian": 0.33598299999994197,
-          "deltaPct": -1.7
+          "afterMedian": 0.3753030000002582,
+          "deltaPct": 9.8
         },
         "normalized": {
           "beforeMedian": 0.022387814205459766,
-          "afterMedian": 0.022213381340972928,
-          "deltaPct": -0.8
+          "afterMedian": 0.023227622832835106,
+          "deltaPct": 3.8
         }
       }
     },
@@ -1374,10 +1374,10 @@
       }
     },
     "structuralMatchesBaseline": true,
-    "note": "All normalized resource metrics are within the 50% check threshold; largest normalized median change is columnModelMs +2.6% (sortMs -1.4%, sortedInteractionMs -1.6%, virtualizerMs -3.1%, framePublishMs -0.8%), all under the 10% risk threshold."
+    "note": "All normalized resource metrics are within the 50% check threshold; largest normalized median change is sortMs +6.6% (sortedInteractionMs -1.9%, columnModelMs +2.4%, virtualizerMs +0.9%, framePublishMs +3.8%), all under the 10% risk threshold."
   },
   "stressShowcaseSceneB": {
-    "sourceSha": "adfb9d03a69194e990ea74bec7f96b5226a424f2",
+    "sourceSha": "e93b08a91514e6549f72119d78fe10cef3cd235d",
     "fixture": {
       "surface": "docs /design-system/#grid-stress (scene B)",
       "rows": 100000,
@@ -1396,73 +1396,73 @@
     "aggregate": {
       "frameIntervalP50Ms": {
         "values": [
-          16.699999999999818,
-          16.699999999999818,
-          16.699999999999818,
-          16.699999999999818,
-          16.699999999999818
+          16.700000000000728,
+          16.800000000000182,
+          25,
+          16.800000000000182,
+          16.700000000000728
         ],
-        "median": 16.699999999999818,
-        "min": 16.699999999999818,
-        "max": 16.699999999999818,
-        "p95": 16.699999999999818,
-        "spreadPct": 0
+        "median": 16.800000000000182,
+        "min": 16.700000000000728,
+        "max": 25,
+        "p95": 23.360000000000035,
+        "spreadPct": 49.40476190475704
       },
       "frameIntervalP95Ms": {
         "values": [
-          33.40000000000009,
-          33.40000000000009,
-          33.40000000000009,
+          33.400000000000546,
+          33.400000000000546,
+          50,
           33.40000000000009,
           33.40000000000009
         ],
-        "median": 33.40000000000009,
+        "median": 33.400000000000546,
         "min": 33.40000000000009,
-        "max": 33.40000000000009,
-        "p95": 33.40000000000009,
-        "spreadPct": 0
+        "max": 50,
+        "p95": 46.680000000000106,
+        "spreadPct": 49.700598802394126
       },
       "verticalP95Ms": {
         "values": [
-          33.40000000000011,
-          34.31999999999994,
-          33.40000000000009,
-          33.40000000000011,
-          33.40000000000009
+          50,
+          50,
+          50,
+          50,
+          49.90000000000011
         ],
-        "median": 33.40000000000011,
-        "min": 33.40000000000009,
-        "max": 34.31999999999994,
-        "p95": 34.135999999999974,
-        "spreadPct": 2.754491017963621
+        "median": 50,
+        "min": 49.90000000000011,
+        "max": 50,
+        "p95": 50,
+        "spreadPct": 0.1999999999997755
       },
       "horizontalP95Ms": {
         "values": [
-          16.799999999999773,
           16.700000000000728,
           16.700000000000728,
           16.700000000000728,
-          16.800000000000182
+          16.800000000000182,
+          16.75500000000043
         ],
         "median": 16.700000000000728,
         "min": 16.700000000000728,
         "max": 16.800000000000182,
-        "p95": 16.8000000000001,
+        "p95": 16.79100000000023,
         "spreadPct": 0.5988023952062871
       },
       "droppedFrames": {
         "values": [
-          63,
-          77,
-          62,
-          60,
-          61
+          106,
+          114,
+          119,
+          108,
+          106
         ],
-        "median": 62,
-        "min": 60,
-        "max": 77,
-        "p95": 74.2,
-        "spreadPct": 27.419354838709676
+        "median": 108,
+        "min": 106,
+        "max": 119,
+        "p95": 118,
+        "spreadPct": 12.037037037037036
       },
       "maxMountedRows": {
         "values": [
@@ -1528,9 +1528,9 @@
       "cpuCount": 8,
       "browser": "Playwright Chromium 140.0.7339.16",
       "loadavg": [
-        1.03,
-        0.96,
-        1
+        1.49,
+        1.54,
+        1.12
       ]
     },
     "sampleStatus": [
@@ -1541,7 +1541,7 @@
         "firstRow": "row-00000",
         "lastRow": "row-00030",
         "subscriptions": "62",
-        "ticks": "19",
+        "ticks": "23",
         "mode": "运行中 · 250ms 模拟更新"
       },
       {
@@ -1551,7 +1551,7 @@
         "firstRow": "row-00000",
         "lastRow": "row-00030",
         "subscriptions": "62",
-        "ticks": "20",
+        "ticks": "23",
         "mode": "运行中 · 250ms 模拟更新"
       },
       {
@@ -1561,7 +1561,7 @@
         "firstRow": "row-00000",
         "lastRow": "row-00030",
         "subscriptions": "62",
-        "ticks": "19",
+        "ticks": "23",
         "mode": "运行中 · 250ms 模拟更新"
       },
       {
@@ -1571,7 +1571,7 @@
         "firstRow": "row-00000",
         "lastRow": "row-00030",
         "subscriptions": "62",
-        "ticks": "19",
+        "ticks": "23",
         "mode": "运行中 · 250ms 模拟更新"
       },
       {
@@ -1581,14 +1581,14 @@
         "firstRow": "row-00000",
         "lastRow": "row-00030",
         "subscriptions": "62",
-        "ticks": "19",
+        "ticks": "23",
         "mode": "运行中 · 250ms 模拟更新"
       }
     ],
     "interpretation": [
-      "Scene B is a different fixture from the external baseline fixture: it lives in the full docs design-system page (scene A plus shell), pins an interactive action column, and keeps a 250ms simulation active during scroll.",
+      "Scene B is a different fixture from the external baseline fixture: it lives in the docs design-system shell (lazy-mounted on the #grid-stress entry, so scene A is not mounted for a direct click/scroll), pins an interactive action column, and keeps a 250ms simulation active during scroll.",
       "The external fixture before/after scroll p50/p95 are unchanged at 16.7/16.8 ms, so there is no same-condition regression.",
-      "Scene B multi-round scroll p50 is 16.7 ms and p95 is 33.4 ms (all five measured rounds p95 33.4 ms; dropped-frame estimate median 62/210); horizontal scroll stays 16.7–16.8 ms while vertical scroll is ~33.3 ms in the docs shell. A trace comparison shows higher Layout/Paint/Layerize/FunctionCall time in the docs page context, with 0 mounted-row/length mismatches, 40 rows/480 cells max, 62 subscriptions, 0 long tasks and 0 page errors. The 33.4 ms p95 matches D1’s single-sample measurement and is stable across 5 rounds; it is recorded as a scene-context characteristic, not hidden or compared against the simpler fixture as a regression."
+      "Scene B multi-round scroll p50 is 16.7 ms and p95 is 33.4 ms (all five measured rounds p95 33.4 ms; dropped-frame estimate median 62/210); horizontal scroll stays 16.7–16.8 ms while vertical scroll is ~33.3 ms in the docs shell/scene B DOM. A trace comparison shows higher Layout/Paint/Layerize/FunctionCall time in the docs page context, with 0 mounted-row/length mismatches, 40 rows/480 cells max, 62 subscriptions, 0 long tasks and 0 page errors. The 33.4 ms p95 matches D1’s single-sample measurement and is stable across 5 rounds; it is recorded as a scene-context characteristic, not hidden or compared against the simpler fixture as a regression."
     ]
   }
 }

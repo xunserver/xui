@@ -1,0 +1,61 @@
+{
+  "roundName": "measured-5",
+  "url": "http://127.0.0.1:4290/design-system/#grid-stress",
+  "frames": 210,
+  "frameIntervalMs": {
+    "count": 210,
+    "min": 9.70000001192102,
+    "p50": 16.700000000000728,
+    "p95": 33.40000000000009,
+    "max": 50,
+    "mean": 25.04523809529486
+  },
+  "verticalFrameIntervalMs": {
+    "count": 120,
+    "min": 9.70000001192102,
+    "p50": 33.30000000000018,
+    "p95": 49.90000000000011,
+    "max": 50,
+    "mean": 31.05250000009934
+  },
+  "horizontalFrameIntervalMs": {
+    "count": 90,
+    "min": 16.5,
+    "p50": 16.699999999999818,
+    "p95": 16.75500000000043,
+    "max": 49.899999999999636,
+    "mean": 17.035555555555554
+  },
+  "droppedFramesEstimate": 106,
+  "maxMountedRows": 40,
+  "maxMountedCells": 480,
+  "rangeMismatchFrames": 0,
+  "firstRowMismatchFrames": 0,
+  "rowIntegrity": {
+    "mountedRowCount": 31,
+    "uniqueIds": 31,
+    "contiguous": true,
+    "firstId": "row-00000",
+    "lastId": "row-00030"
+  },
+  "status": {
+    "total": "逻辑总量 100,000 行 × 12 列",
+    "range": "0–22",
+    "mounted": "31",
+    "firstRow": "row-00000",
+    "lastRow": "row-00030",
+    "subscriptions": "62",
+    "ticks": "23",
+    "mode": "运行中 · 250ms 模拟更新"
+  },
+  "durationMs": 5276.700000017881,
+  "maxV": 2799394,
+  "maxH": 152,
+  "pageErrors": [],
+  "consoleErrors": [],
+  "loadavg": [
+    1.49,
+    1.54,
+    1.12
+  ]
+}

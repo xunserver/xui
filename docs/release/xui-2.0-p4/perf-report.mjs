@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url'
 const scriptDirectory = path.dirname(fileURLToPath(import.meta.url))
 const root = scriptDirectory
 const before = path.join(root, 'before-5d2ce99')
-const after = path.join(root, 'after-adfb9d0')
+const after = path.join(root, 'after-e93b08a')
 const recheck = path.join(after, 'browser-metrics', 'recheck')
 
 const readJson = (file) => JSON.parse(readFileSync(file, 'utf8'))
@@ -90,10 +90,10 @@ const report = {
   versions: {
     baselineCodeSha: '5d2ce999990d53d77396937b6df602fb64682de9',
     priorIntegrationCodeSha: 'c4dec182e1647a5d858bcbc2e74e12fbb944d3aa',
-    integrationCodeSha: 'adfb9d03a69194e990ea74bec7f96b5226a424f2',
-    snapshot: 'after-adfb9d0',
+    integrationCodeSha: 'e93b08a91514e6549f72119d78fe10cef3cd235d',
+    snapshot: 'after-e93b08a',
     browserPerfMeasuredAtSha: 'c4dec182e1647a5d858bcbc2e74e12fbb944d3aa',
-    browserPerfValidity: 'adfb9d0 only changes docs examples/showcase/tests; public @xunserver/xui dist and external fixture artifacts are byte-identical (verified after rebuild: main.js sha256 cb134a3c..., main.css sha256 bd5f160f...). Node benchmark and stress/contrast/UI captures were re-run at adfb9d0.',
+    browserPerfValidity: 'adfb9d0/e93b08a only change docs examples/showcase/tests and the company fixture probe; public @xunserver/xui dist and external fixture artifacts are byte-identical (verified after rebuild: main.js sha256 cb134a3c..., main.css sha256 bd5f160f...). Node benchmark and stress/contrast/UI captures were re-run at e93b08a.',
   },
   environment: {
     machine: beforePerf.environment,
@@ -129,7 +129,7 @@ const report = {
     structuralMatchesBaseline: Object.keys(beforeBench.structural).every(
       (key) => beforeBench.structural[key].value === afterBench.structural[key].value,
     ),
-    note: 'All normalized resource metrics are within the 50% check threshold; largest normalized median change is columnModelMs +2.6% (sortMs -1.4%, sortedInteractionMs -1.6%, virtualizerMs -3.1%, framePublishMs -0.8%), all under the 10% risk threshold.',
+    note: 'All normalized resource metrics are within the 50% check threshold; largest normalized median change is sortMs +6.6% (sortedInteractionMs -1.9%, columnModelMs +2.4%, virtualizerMs +0.9%, framePublishMs +3.8%), all under the 10% risk threshold.',
   },
   stressShowcaseSceneB: {
     sourceSha: stressProbe.sourceSha,
