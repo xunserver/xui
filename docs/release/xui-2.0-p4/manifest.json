@@ -1,0 +1,218 @@
+{
+  "schemaVersion": 1,
+  "issue": 81,
+  "umbrellaIssue": 53,
+  "branch": "feat/p4-grid-terminal",
+  "generatedAt": "2026-12-15T04:05:00Z",
+  "provenance": {
+    "baselineCodeSha": "5d2ce999990d53d77396937b6df602fb64682de9",
+    "d1CommitSha": "7100c86979bb221b6185cfabf78ba047fe5c55c2",
+    "d2CommitSha": "db3a92869c7c4265ec89cb92fc6e62024b17b2f5",
+    "planningDocsCommitSha": "95a9e68",
+    "integrationCodeSha": "c4dec182e1647a5d858bcbc2e74e12fbb944d3aa",
+    "testedSnapshotSha": "c4dec182e1647a5d858bcbc2e74e12fbb944d3aa",
+    "testedSnapshotNote": "Clean working tree at c4dec18; after artifacts captured after fresh build/docs/terminal/fixture builds.",
+    "evidenceCommitNote": "The commit adding docs/release/xui-2.0-p4 on top of c4dec18; evidence/docs/scripts only, no runtime changes.",
+    "beforePackage": "@xunserver/xui 1.0.0-rc.0"
+  },
+  "environment": {
+    "machine": "AMD Ryzen 7 5700G (8 vCPU), Ubuntu 24.04.5 LTS, Linux 6.8.0-151-generic x86_64, headless Chromium software rendering",
+    "node": "v24.21.0",
+    "pnpm": "11.25.0",
+    "lockfileSha256": "78472d35617353efd318aa35816fa713121441d5c578d5050f841634fe13aa75",
+    "playwright": "1.55.0",
+    "chromium": "140.0.7339.16",
+    "gridFixture": {
+      "seed": 81,
+      "streamSeed": 424242,
+      "rows": 100000,
+      "columns": 12,
+      "rowHeight": 28,
+      "overscan": 8,
+      "viewport": "1440x900",
+      "gridHeight": 640
+    },
+    "terminalSeeds": {
+      "quotes": 20261207,
+      "stream": 424242,
+      "intervalMs": 250
+    },
+    "sharedHostNote": "Other worktrees ran tests on the same host during parts of the capture window; per-round loadavg is preserved in raw /var/tmp captures and perf summaries."
+  },
+  "counts": {
+    "beforePairedImages": 276,
+    "afterPairedImages": 276,
+    "afterOnlyImages": 169,
+    "afterOnlyBreakdown": {
+      "p4Capture": 56,
+      "terminalVisualPlaywright": 61,
+      "terminalP4Playwright": 52
+    },
+    "totalPng": 721,
+    "videosBefore": 2,
+    "videosAfter": 2,
+    "logs": 9,
+    "gridBefore": 118,
+    "gridAfter": 118,
+    "terminalBefore": 130,
+    "terminalAfter": 130,
+    "terminalDBefore": 28,
+    "terminalDAfter": 28
+  },
+  "pairDiff": {
+    "comparable": 276,
+    "changed": 240,
+    "unchanged": 36,
+    "added": 0,
+    "removed": 0
+  },
+  "contrastReport": {
+    "samples": 20,
+    "passed": 20,
+    "failed": 0
+  },
+  "perfReport": {
+    "file": "perf-report.json",
+    "sha256": "d38f9e7a955e1ac4214c5cc8f5deaaa6fda1fb48d23fdbdd70fd664b9fa34c5f",
+    "sameConditionScrollP95Before": 16.8,
+    "sameConditionScrollP95After": 16.8,
+    "nodeBenchCheckExit": 0,
+    "stressSceneP50Median": 16.699999999999818,
+    "stressSceneP95Median": 33.40000000000009
+  },
+  "manifests": {
+    "beforeGrid": {
+      "path": "before-5d2ce99/grid/grid-manifest.json",
+      "sha256": "298d0de03e8a2ee5c536b82f419bba9be1c59223b757fccc6f0cb8524f0dd08f"
+    },
+    "afterGrid": {
+      "path": "after-c4dec18/grid/grid-manifest.json",
+      "sha256": "799fd169982db9ed0dcfc6ec5a0272cb4db6dd9e0d7cdcf9086ed5880cf6844d"
+    },
+    "beforeTerminal": {
+      "path": "before-5d2ce99/terminal/terminal-manifest.json",
+      "sha256": "f13ebf50cbb6fa5dde81796a066d6b108394db7397dce450429ac9d9eb3cf2c5"
+    },
+    "afterTerminal": {
+      "path": "after-c4dec18/terminal/terminal-manifest.json",
+      "sha256": "dc991146d3e9564fea5fc572a10364ae8415b1f1553554dc758ef803febd88ea"
+    },
+    "beforeTerminalD": {
+      "path": "before-5d2ce99/terminal/terminal-d-manifest.json",
+      "sha256": "fc2eff8b8e02b303f1586b55a6ad0b2ef505eb95f73a1f858dffc84ac9c6aece"
+    },
+    "afterTerminalD": {
+      "path": "after-c4dec18/terminal/terminal-d-manifest.json",
+      "sha256": "2ca646f61fd7813e3f632a7d5dbc29600b28177189cafcaf14a9ee5035d20b90"
+    },
+    "afterP4": {
+      "path": "after-c4dec18/p4/p4-manifest.json",
+      "sha256": "4bf7a9acfb46fd55e466b9a6d4a998937d821bcf59c15331defa6e5dbb14ce5a"
+    },
+    "pairDiff": {
+      "path": "pair-diff.json",
+      "sha256": "81fad013f7640725dbf53bb4f33335b49c75753d0c21d1503f6e718289873b67"
+    },
+    "contrastReport": {
+      "path": "contrast-report.json",
+      "sha256": "393c928aa4e6b044ad41a6ddd1836a7dff1305f6194438ab59d011b6ef367eff"
+    },
+    "perfReport": {
+      "path": "perf-report.json",
+      "sha256": "d38f9e7a955e1ac4214c5cc8f5deaaa6fda1fb48d23fdbdd70fd664b9fa34c5f"
+    },
+    "acceptance": {
+      "path": "acceptance.md",
+      "sha256": "dca9a1659d5d8c698dc3baf5bead0c967d1598169609dcfdee632b9d0b9cd2d0"
+    },
+    "readme": {
+      "path": "README.md",
+      "sha256": "869d7ec802e0ddcce427a5cc722eb9f334e8648c196060a1984d8bd45b9db204"
+    }
+  },
+  "testSummary": {
+    "verify": {
+      "exitCode": 0,
+      "vitestFiles": 103,
+      "vitestTests": 966,
+      "timezoneRunsTestsEach": 150,
+      "contracts": "up to date",
+      "packCheck": "dry-run passed"
+    },
+    "architecture": {
+      "exitCode": 0,
+      "files": 40,
+      "tests": 305
+    },
+    "docsCheck": {
+      "exitCode": 0
+    },
+    "docsP4Browser": {
+      "exitCode": 0,
+      "tests": 23
+    },
+    "terminalP4Browser": {
+      "exitCode": 0,
+      "tests": 27
+    },
+    "terminalExistingBrowser": {
+      "exitCode": 0,
+      "tests": 16
+    },
+    "terminalAxe": {
+      "exitCode": 0,
+      "tests": 4
+    },
+    "terminalVisual": {
+      "exitCode": 0,
+      "tests": 4,
+      "screenshots": 61
+    },
+    "visualBaselines": {
+      "passed": 19,
+      "skipped": 16,
+      "committedBaselines": 382,
+      "changedBaselines": 0
+    },
+    "contrast": {
+      "samples": 20,
+      "passed": 20,
+      "failed": 0
+    }
+  },
+  "boundaries": {
+    "architectureDoc": "docs/architecture.md remains absent and is not recreated.",
+    "publicApi": "Single package @xunserver/xui; 49 JS subpaths; no new props/exports/engine types; DataGrid beta unchanged.",
+    "frozenCssAdded": [
+      ".x-data-grid-cell-content",
+      "data-pinned-edge"
+    ],
+    "npmPublished": false,
+    "merged": false,
+    "umbrella53Open": true,
+    "siteCheckNotRun": true,
+    "knownLimitations": [
+      "T06 order rejection/loading-failure branch does not exist in the simulated app/store (N/A).",
+      "T10 strategy business validation error branch does not exist (N/A).",
+      "Scene B stress showcase p95 33.4ms is a different docs-page fixture; same-condition fixture p95 16.8ms unchanged; explanation and recheck in perf-report.json.",
+      "trading-light, scene A/B, real 200% zoom and P4 states exist only after; no fabricated before images.",
+      "Shared host load recorded; final evidence captured at c4dec18; evidence commit adds docs/release/xui-2.0-p4 only."
+    ]
+  },
+  "sourceScripts": [
+    "capture.mjs",
+    "contrast-report.mjs",
+    "pair-diff.mjs",
+    "perf-probe.mjs",
+    "perf-report.mjs",
+    "scripts/build-fixture.mjs",
+    "scripts/capture-grid.mjs",
+    "scripts/capture-terminal-d.mjs",
+    "scripts/capture-terminal.mjs",
+    "scripts/collect-browser-perf.mjs",
+    "scripts/run-dg-bench.mjs",
+    "scripts/serve-dummies.mjs",
+    "scripts/serve-static.mjs",
+    "scripts/smoke-fixture.mjs"
+  ]
+}
