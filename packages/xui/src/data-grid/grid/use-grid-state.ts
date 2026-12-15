@@ -13,12 +13,18 @@ export interface UseGridStateOptions {
   readonly state?: Partial<DataGridState> | undefined
   readonly defaultState?: Partial<DataGridState> | undefined
   readonly onStateChange?: ((state: DataGridState) => void) | undefined
+  readonly transform?: ((state: DataGridState) => DataGridState) | undefined
 }
 
 export function useGridState(
   options: UseGridStateOptions,
 ): readonly [DataGridState, (updater: DataGridStateUpdater) => void] {
-  const [internal, setInternal] = useState(() => normalizeState(options.defaultState))
+  const transformRef = useRef(options.transform)
+  transformRef.current = options.transform
+  const [internal, setInternal] = useState(() => {
+    const normalized = normalizeState(options.defaultState)
+    return options.transform === undefined ? normalized : options.transform(normalized)
+  })
   const controlled = options.state
   const previousRef = useRef<DataGridState | null>(null)
 
@@ -31,13 +37,15 @@ export function useGridState(
       columnSizing: controlled?.columnSizing ?? internal.columnSizing,
       columnPinning: controlled?.columnPinning ?? internal.columnPinning,
     })
+    const transformed =
+      options.transform === undefined ? normalized : options.transform(normalized)
     const stabilized =
       previousRef.current === null
-        ? normalized
-        : reuseStateSlices(normalized, previousRef.current)
+        ? transformed
+        : reuseStateSlices(transformed, previousRef.current)
     previousRef.current = stabilized
     return stabilized
-  }, [controlled, internal])
+  }, [controlled, internal, options.transform])
 
   const currentRef = useRef(current)
   currentRef.current = current
@@ -46,7 +54,9 @@ export function useGridState(
 
   const setState = useCallback((updater: DataGridStateUpdater) => {
     const previous = currentRef.current
-    const next = resolveStateUpdate(updater, previous)
+    const resolved = resolveStateUpdate(updater, previous)
+    const next =
+      transformRef.current === undefined ? resolved : transformRef.current(resolved)
     if (dataGridStatesEqual(previous, next)) return
     // Batched handle calls in one event compose against the newest snapshot.
     currentRef.current = next

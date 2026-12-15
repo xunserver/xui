@@ -19,6 +19,7 @@ async function openStress(
   await page.goto(lang === 'en' ? '/en/design-system/#grid-stress' : '/design-system/#grid-stress')
   await expect(page.getByTestId('p4-grid-stress-showcase')).toBeVisible()
   await expect(page.getByTestId('p4-stress-grid')).toBeVisible()
+  await expect(page.getByTestId('p4-grid-basic')).toHaveCount(0)
 }
 
 async function boxOf(locator: Locator) {
@@ -457,6 +458,50 @@ test.describe('P4 DataGrid stress scene B', () => {
     expect(await nameCell.textContent()).toBe(nameBefore)
     expect(await priceCell.textContent()).not.toBe(pausedPrice)
 
+    const pageErrors: string[] = []
+    page.on('pageerror', (error) => pageErrors.push(error.message))
+    const interactionTicksStart = await outputNumber(page, 'p4-stress-ticks')
+    const viewport20 = grid.locator('.x-data-grid-viewport')
+    await viewport20.evaluate((element) => {
+      element.scrollTop = 50_000 * 28
+    })
+    await expect
+      .poll(async () => (await page.getByTestId('p4-stress-first-row').textContent()) ?? '', {
+        timeout: 4000,
+      })
+      .toContain('row-49')
+    const rowMid = grid.locator('[role="row"][data-row-id="row-50000"]')
+    await expect(rowMid).toBeVisible()
+    await rowMid.locator('[data-column-id="price"]').focus()
+    await page.keyboard.press('ArrowDown')
+    await page.keyboard.press('ArrowRight')
+    await page.keyboard.press('ArrowLeft')
+    const priceHandle = grid.locator(
+      '[role="columnheader"][data-column-id="price"] .x-data-grid-resize-handle',
+    )
+    const priceHandleBox = await boxOf(priceHandle)
+    await page.mouse.move(priceHandleBox.x + priceHandleBox.width / 2, priceHandleBox.y + priceHandleBox.height / 2)
+    await page.mouse.down()
+    await page.mouse.move(priceHandleBox.x + priceHandleBox.width / 2 + 30, priceHandleBox.y + priceHandleBox.height / 2, {
+      steps: 3,
+    })
+    await page.mouse.up()
+    await rowMid.locator('[data-column-id="id"]').click()
+    await expect(rowMid).toHaveAttribute('aria-selected', 'true')
+    await expect
+      .poll(async () => outputNumber(page, 'p4-stress-ticks'), { timeout: 4000 })
+      .toBeGreaterThan(interactionTicksStart + 2)
+    expect(await grid.locator('[role="row"][data-row-id="row-50000"] [data-column-id="name"]').textContent()).not.toBe('')
+    expect(pageErrors).toEqual([])
+    await viewport20.evaluate((element) => {
+      element.scrollTop = 0
+    })
+    await expect
+      .poll(async () => (await page.getByTestId('p4-stress-first-row').textContent()) ?? '', {
+        timeout: 4000,
+      })
+      .toBe('row-00000')
+
     const subsBeforeHide = await outputNumber(page, 'p4-stress-subs')
     await page.getByTestId('p4-stress-toggle-mark').click()
     await expect(grid.locator('[role="columnheader"][data-column-id="mark"]')).toHaveCount(0)
@@ -548,6 +593,7 @@ test.describe('P4 DataGrid stress scene B', () => {
     })
     await zoomPage.goto(`${origin}/design-system/#grid-stress`)
     await expect(zoomPage.getByTestId('p4-grid-stress-showcase')).toBeVisible()
+    await expect(zoomPage.getByTestId('p4-grid-basic')).toHaveCount(0)
     const zoomGrid = zoomPage.getByTestId('p4-stress-grid')
     await zoomGrid.scrollIntoViewIfNeeded()
     await expect(zoomGrid.locator('[role="grid"]')).toBeVisible()
@@ -564,6 +610,70 @@ test.describe('P4 DataGrid stress scene B', () => {
       return { outlineWidth: style.outlineWidth, outlineStyle: style.outlineStyle }
     })
     expect(focusStyle).toEqual({ outlineWidth: '2px', outlineStyle: 'solid' })
+    await expect
+      .poll(async () => {
+        const box = await focused.boundingBox()
+        return box !== null && box.y >= -1 && box.y + box.height <= 451
+      }, { timeout: 4000 })
+      .toBe(true)
+    await zoomPage.getByTestId('p4-stress-goto-99999').click()
+    const lastRow = zoomGrid.locator('[role="row"][data-row-id="row-99999"]')
+    await expect(lastRow).toBeVisible()
+    await expect
+      .poll(async () => {
+        const box = await lastRow.boundingBox()
+        return box !== null && box.y >= -1 && box.y + box.height <= 451
+      }, { timeout: 4000 })
+      .toBe(true)
+    await context.close()
+  })
+
+  test('DG-E04/F09 direct stress entry and A→B jump keep scene A unmounted and stopped', async ({
+    page,
+    browser,
+  }) => {
+    test.setTimeout(90_000)
+    await openStress(page)
+    await expect(page.getByTestId('p4-grid-basic')).toHaveCount(0)
+    await expect(page.getByTestId('p4-grid-realtime')).toHaveCount(0)
+    await expect(page.getByTestId('p4-grid-rt-status')).toHaveCount(0)
+    const directTicks = await outputNumber(page, 'p4-stress-ticks')
+    await page.waitForTimeout(700)
+    expect(await outputNumber(page, 'p4-stress-ticks')).toBeGreaterThanOrEqual(directTicks)
+
+    await page.goto('/design-system/#grid')
+    await expect(page.getByTestId('p4-grid-basic')).toBeVisible()
+    await expect(page.getByTestId('p4-grid-rt-status')).toBeVisible()
+    const versionBefore = Number(await page.getByTestId('p4-grid-rt-status').getAttribute('data-version'))
+    await expect
+      .poll(async () => Number(await page.getByTestId('p4-grid-rt-status').getAttribute('data-version')), {
+        timeout: 3000,
+      })
+      .toBeGreaterThan(versionBefore)
+    await page.locator('a.p4-grid-jump[href="#grid-stress"]').click()
+    await expect(page.getByTestId('p4-stress-grid')).toBeVisible()
+    await expect(page.getByTestId('p4-grid-basic')).toHaveCount(0)
+    await expect(page.getByTestId('p4-grid-rt-status')).toHaveCount(0)
+    const stressTicks = await outputNumber(page, 'p4-stress-ticks')
+    await page.waitForTimeout(700)
+    expect(await outputNumber(page, 'p4-stress-ticks')).toBeGreaterThanOrEqual(stressTicks)
+
+    const origin = new URL(page.url()).origin
+    const context = await browser.newContext({
+      viewport: { width: 720, height: 450 },
+      deviceScaleFactor: 2,
+      reducedMotion: 'reduce',
+      locale: 'zh-CN',
+      timezoneId: 'UTC',
+    })
+    const zoomPage = await context.newPage()
+    await zoomPage.goto(`${origin}/design-system/#grid-stress`)
+    await expect(zoomPage.getByTestId('p4-stress-grid')).toBeVisible()
+    await expect(zoomPage.getByTestId('p4-grid-basic')).toHaveCount(0)
+    await expect(zoomPage.getByTestId('p4-grid-realtime')).toHaveCount(0)
+    await zoomPage.waitForTimeout(500)
+    await expect(zoomPage.getByTestId('p4-grid-basic')).toHaveCount(0)
+    await expect(zoomPage.getByTestId('p4-grid-rt-status')).toHaveCount(0)
     await context.close()
   })
 

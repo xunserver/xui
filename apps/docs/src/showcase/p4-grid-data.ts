@@ -362,7 +362,7 @@ export interface P4RealtimeStore extends DataGridRealtimeStore<number | undefine
   peek(rowId: string, columnId: string): number
 }
 
-const P4_PHASE = [0, 0.01, -0.01, -100, 900, 0.5, -0.02, 0]
+const P4_PHASE = [0, 0.01, -0.01, -100, 900, 0.5, -0.02, 0.03]
 
 export function createP4RealtimeStore(seed = 81, streamSeed = 424242): P4RealtimeStore {
   const values = new Map<string, number | undefined>()

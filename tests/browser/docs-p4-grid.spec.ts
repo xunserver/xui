@@ -481,8 +481,15 @@ test.describe('P4 DataGrid scene A', () => {
       await page.waitForTimeout(60)
       const stageBox = await boxOf(stage)
       const mainBox = await boxOf(page.locator('main'))
-      expect(stageBox.width).toBeLessThanOrEqual(mainBox.width + 1)
-      expect(stageBox.width).toBeLessThanOrEqual(width + 1)
+      const outer = page.locator('.p4-grid-width-stage-outer')
+      const outerBox = await boxOf(outer)
+      expect(stageBox.width).toBeCloseTo(width, 0)
+      expect(outerBox.width).toBeLessThanOrEqual(mainBox.width + 1)
+      if (width > outerBox.width + 1) {
+        expect(
+          await outer.evaluate((element) => element.scrollWidth > element.clientWidth),
+        ).toBe(true)
+      }
       expect(await stage.evaluate((element) => element.scrollWidth <= element.clientWidth + 1)).toBe(
         true,
       )
@@ -493,7 +500,11 @@ test.describe('P4 DataGrid scene A', () => {
         scrollHeight: element.scrollHeight,
         clientHeight: element.clientHeight,
       }))
-      expect(viewportMetrics.scrollWidth).toBeGreaterThan(viewportMetrics.clientWidth)
+      if (width < 1060) {
+        expect(viewportMetrics.scrollWidth).toBeGreaterThan(viewportMetrics.clientWidth)
+      } else {
+        expect(viewportMetrics.clientWidth).toBeGreaterThanOrEqual(1060)
+      }
       expect(await widthGrid.locator('.x-data-grid-row').first().evaluate((element) => element.getBoundingClientRect().height)).toBe(
         32,
       )
@@ -513,7 +524,9 @@ test.describe('P4 DataGrid scene A', () => {
       await page.getByTestId('p4-grid-width-320').click()
       await page.waitForTimeout(60)
       const stageBox = await boxOf(stage)
-      expect(stageBox.width).toBeLessThanOrEqual(viewportWidth)
+      expect(stageBox.width).toBeCloseTo(320, 0)
+      const outerBox = await boxOf(page.locator('.p4-grid-width-stage-outer'))
+      expect(outerBox.width).toBeLessThanOrEqual(viewportWidth)
       await expectNoPageOverflow(page)
       const firstRow = widthGrid.locator('.x-data-grid-row').first()
       expect((await boxOf(firstRow)).height).toBe(32)
@@ -1415,16 +1428,60 @@ test.describe('P4 DataGrid scene A', () => {
     expect(
       Math.abs(positions.left!.cellAction.x - positions.right!.cellAction.x),
     ).toBeLessThanOrEqual(1)
+
+    await viewport.evaluate((element) => {
+      element.scrollLeft = 0
+    })
+    await grid.locator('[role="row"][data-row-id="row-00007"]').hover()
+    const hoverUpdated = await grid
+      .locator('[data-row-id="row-00007"][data-column-id="updated"]')
+      .evaluate((element) => getComputedStyle(element).backgroundColor)
+    const hoverPinned = await grid
+      .locator('[data-row-id="row-00007"][data-column-id="name"]')
+      .evaluate((element) => getComputedStyle(element).backgroundColor)
+    const normalRow = await grid
+      .locator('[data-row-id="row-00008"][data-column-id="updated"]')
+      .evaluate((element) => getComputedStyle(element).backgroundColor)
+    expect(hoverPinned).toBe(hoverUpdated)
+    expect(hoverUpdated).not.toBe(normalRow)
+
+    await grid.locator('[role="row"][data-row-id="row-00002"]').hover()
+    const hoverSelectedPinned = await grid
+      .locator('[data-row-id="row-00002"][data-column-id="name"]')
+      .evaluate((element) => getComputedStyle(element).backgroundColor)
+    const hoverSelectedUnpinned = await grid
+      .locator('[data-row-id="row-00002"][data-column-id="updated"]')
+      .evaluate((element) => getComputedStyle(element).backgroundColor)
+    expect(hoverSelectedPinned).toBe(hoverSelectedUnpinned)
+
+    const focusTarget = grid.locator('[data-row-id="row-00001"][data-column-id="price"]')
+    await focusTarget.focus()
+    await expect(grid.locator('[data-focused]')).toHaveCount(1)
+    await expect(grid.locator('[data-focused]')).toHaveAttribute('data-row-id', 'row-00001')
+    await expect(focusTarget).toHaveAttribute('data-focused', '')
+    expect(
+      await focusTarget.evaluate((element) => getComputedStyle(element).outlineWidth),
+    ).toBe('2px')
+    expect(
+      await focusTarget.evaluate((element) => getComputedStyle(element).outlineStyle),
+    ).toBe('solid')
+    const focusPinnedBg = await grid
+      .locator('[data-row-id="row-00001"][data-column-id="name"]')
+      .evaluate((element) => getComputedStyle(element).backgroundColor)
+    expect(
+      await focusTarget.evaluate((element) => getComputedStyle(element).backgroundColor),
+    ).toBe(focusPinnedBg)
   })
 
   test('DG-D07 pinned layout remains finite and reachable at 320/390 narrow widths', async ({ page }) => {
     await openGrid(page)
     const block = page.getByTestId('p4-grid-columns-block')
     await block.scrollIntoViewIfNeeded()
-    for (const [width, rowId] of [[390, 'row-00000'], [320, 'row-00001']] as const) {
+    for (const [width, rowId] of [[390, 'row-00000'], [390, 'row-00001'], [320, 'row-00003']] as const) {
       await page.setViewportSize({ width, height: 844 })
       await block.scrollIntoViewIfNeeded()
       await expectNoPageOverflow(page)
+      await expect(block).toHaveAttribute('data-narrow-pinning-limited', 'true')
       const grid = page.getByTestId('p4-grid-columns')
       const headerBoxes = await grid
         .locator('[role="columnheader"]')
@@ -1452,6 +1509,17 @@ test.describe('P4 DataGrid scene A', () => {
         'aria-selected',
         'true',
       )
+      const nameCell = grid.locator(`[data-row-id="${rowId}"][data-column-id="name"]`)
+      await nameCell.focus()
+      await page.keyboard.press('ArrowRight')
+      const focused = grid.locator('[data-focused]')
+      await expect(focused).toHaveAttribute('data-column-id', 'status')
+      const viewportBox = await boxOf(grid.locator('.x-data-grid-viewport'))
+      const focusedBox = await boxOf(focused)
+      expect(focusedBox.x).toBeGreaterThanOrEqual(viewportBox.x - 1)
+      expect(focusedBox.x + focusedBox.width).toBeLessThanOrEqual(
+        viewportBox.x + viewportBox.width + 1,
+      )
     }
   })
 
@@ -1477,6 +1545,14 @@ test.describe('P4 DataGrid scene A', () => {
     await expect(priceCell).toHaveText('100.00')
     await expect(markCell).toHaveText('100.50')
     await page.waitForTimeout(400)
+    await expect(priceCell).toHaveText('100.00')
+    await expect(page.getByTestId('p4-grid-rt-step')).toBeEnabled()
+    await page.getByTestId('p4-grid-rt-step').click()
+    await expect(priceCell).toHaveText('100.01')
+    await page.waitForTimeout(350)
+    await expect(priceCell).toHaveText('100.01')
+    await expect(page.getByTestId('p4-grid-rt-status')).toContainText('静态快照')
+    await page.getByTestId('p4-grid-rt-static').click()
     await expect(priceCell).toHaveText('100.00')
 
     await page.getByTestId('p4-grid-rt-live').click()
@@ -1515,29 +1591,40 @@ test.describe('P4 DataGrid scene A', () => {
     expect(statusText).toMatch(/[1-9]\d* 订阅/)
     expect(Number(statusText?.match(/(\d+) tick/)?.[1] ?? '0')).toBeGreaterThan(0)
 
+    await expect.poll(async () => priceCell.locator('.p4-grid-live-value').evaluate((element) => {
+      const style = getComputedStyle(element)
+      return `${style.animationName}|${style.animationDuration}`
+    }), { timeout: 3000 }).toBe('p4-grid-live-flash|0.16s')
+    expect((await boxOf(priceCell)).width).toBeCloseTo(widthBefore, 0)
+
+    await priceCell.click()
+    await expect(grid.locator('[role="row"][data-row-id="row-00000"]')).toHaveAttribute(
+      'aria-selected',
+      'true',
+    )
+    await expect(priceCell).toHaveAttribute('data-focused', '')
     await page.getByTestId('p4-grid-rt-paused').click()
     await expect(page.getByTestId('p4-grid-rt-status')).toContainText('已暂停')
     const frozen = await priceCell.textContent()
     await page.waitForTimeout(600)
     expect(await priceCell.textContent()).toBe(frozen)
     await page.getByTestId('p4-grid-rt-step').click()
-    await page.waitForTimeout(100)
-    expect(await priceCell.textContent()).toBe(frozen)
-    await page.getByTestId('p4-grid-rt-live').click()
     await expect.poll(async () => priceCell.textContent(), { timeout: 3000 }).not.toBe(frozen)
+    const stepped = await priceCell.textContent()
+    await page.waitForTimeout(450)
+    expect(await priceCell.textContent()).toBe(stepped)
+    await expect(page.getByTestId('p4-grid-rt-status')).toContainText('已暂停')
+    await page.getByTestId('p4-grid-rt-live').click()
+    await expect.poll(async () => priceCell.textContent(), { timeout: 3000 }).not.toBe(stepped)
 
-    expect((await boxOf(priceCell)).width).toBeCloseTo(widthBefore, 0)
-    const flashStyle = await priceCell
-      .locator('.p4-grid-live-value')
-      .evaluate((element) => {
-        const style = getComputedStyle(element)
-        return { animationName: style.animationName, animationDuration: style.animationDuration }
-      })
-    expect(flashStyle.animationName).toBe('p4-grid-live-flash')
-    expect(flashStyle.animationDuration).toBe('0.16s')
-
+    await page.getByTestId('p4-grid-rt-live').click()
+    await priceCell.focus()
+    await expect(priceCell).toHaveAttribute('data-focused', '')
     await page.emulateMedia({ reducedMotion: 'reduce' })
-    await page.getByTestId('p4-grid-rt-step').click()
+    const beforeReducedUpdate = await priceCell.textContent()
+    await expect
+      .poll(async () => priceCell.textContent(), { timeout: 4000 })
+      .not.toBe(beforeReducedUpdate)
     await expect
       .poll(async () =>
         priceCell
@@ -1546,7 +1633,11 @@ test.describe('P4 DataGrid scene A', () => {
       )
       .toBe('none')
     await expect(grid.locator('[aria-live]')).toHaveCount(0)
-    await expect(grid.locator('[data-selected]')).toHaveCount(0)
+    await expect(grid.locator('[role="row"][data-row-id="row-00000"]')).toHaveAttribute(
+      'aria-selected',
+      'true',
+    )
+    await expect(priceCell).toHaveAttribute('data-focused', '')
   })
 
   test('DG-C02/DG-A07 glyph visibility, contrast, and injected-occlusion counterexample in both themes and DPR', async ({
@@ -1554,78 +1645,150 @@ test.describe('P4 DataGrid scene A', () => {
     browser,
   }) => {
     test.setTimeout(120_000)
-    const verify = async (targetPage: Page, theme: Theme) => {
-      await targetPage.addInitScript(
-        ({ nextTheme }) => {
-          localStorage.setItem('x-docs-theme', nextTheme)
-          localStorage.setItem('x-docs-density', 'default')
-          localStorage.setItem('x-docs-lang', 'zh')
-        },
-        { nextTheme: theme },
-      )
-      await targetPage.goto('/design-system/#grid')
-      await expect(targetPage.getByTestId('p4-grid-states')).toBeVisible()
-      const grid = targetPage.getByTestId('p4-grid-states')
-      await grid.scrollIntoViewIfNeeded()
-      await targetPage.getByTestId('p4-grid-state-focus').click()
-      const targets = [
-        grid.locator('[role="columnheader"][data-column-id="name"] .x-data-grid-sort-label'),
-        grid.locator('[role="row"][data-row-id="row-00002"] [data-column-id="price"]'),
-        grid.locator('[data-focused]'),
-      ]
-      for (const target of targets) {
-        const baseline = await measureGlyph(targetPage, target, false)
-        expect(baseline.visible, `${theme} glyph visible`).toBe(true)
-        expect(baseline.contrast, `${theme} glyph contrast`).toBeGreaterThanOrEqual(4.5)
-        const occluded = await measureGlyph(targetPage, target, true)
-        expect(occluded.visible, `${theme} occlusion must hide glyphs`).toBe(false)
-        const recovered = await measureGlyph(targetPage, target, false)
-        expect(recovered.visible, `${theme} glyphs restore after occlusion`).toBe(true)
-        expect(recovered.contrast).toBeGreaterThanOrEqual(4.5)
+    await page.goto('/')
+    const origin = new URL(page.url()).origin
+    for (const dpr of [1, 2] as const) {
+      for (const theme of ['trading-dark', 'trading-light'] as const) {
+        const context = await browser.newContext({
+          viewport: { width: 1440, height: 900 },
+          deviceScaleFactor: dpr,
+          reducedMotion: 'reduce',
+          locale: 'zh-CN',
+          timezoneId: 'UTC',
+        })
+        const targetPage = await context.newPage()
+        await targetPage.addInitScript(
+          ({ nextTheme }) => {
+            localStorage.setItem('x-docs-theme', nextTheme)
+            localStorage.setItem('x-docs-density', 'default')
+            localStorage.setItem('x-docs-lang', 'zh')
+          },
+          { nextTheme: theme },
+        )
+        await targetPage.goto(`${origin}/design-system/#grid`)
+        await expect(targetPage.getByTestId('p4-grid-states')).toBeVisible()
+        expect(
+          await targetPage.evaluate(() => document.documentElement.dataset.xTheme),
+          `${theme} DPR${dpr} root theme`,
+        ).toBe(theme)
+        const grid = targetPage.getByTestId('p4-grid-states')
+        await grid.scrollIntoViewIfNeeded()
+        await targetPage.getByTestId('p4-grid-state-focus').click()
+        const targets = [
+          grid.locator('[role="columnheader"][data-column-id="name"] .x-data-grid-sort-label'),
+          grid.locator('[role="row"][data-row-id="row-00002"] [data-column-id="price"]'),
+          grid.locator('[data-focused]'),
+        ]
+        for (const target of targets) {
+          const baseline = await measureGlyph(targetPage, target, false)
+          expect(baseline.visible, `${theme} DPR${dpr} glyph visible`).toBe(true)
+          expect(baseline.contrast, `${theme} DPR${dpr} glyph contrast`).toBeGreaterThanOrEqual(4.5)
+          const occluded = await measureGlyph(targetPage, target, true)
+          expect(occluded.visible, `${theme} DPR${dpr} occlusion must hide glyphs`).toBe(false)
+          const recovered = await measureGlyph(targetPage, target, false)
+          expect(recovered.visible, `${theme} DPR${dpr} glyphs restore after occlusion`).toBe(true)
+          expect(recovered.contrast).toBeGreaterThanOrEqual(4.5)
+        }
+        await context.close()
+      }
+    }
+  })
+
+  test('DG-B05/A07 non-sortable action headers stay complete while sortable headers keep ellipsis and targets', async ({
+    page,
+    browser,
+  }) => {
+    await page.goto('/')
+    const origin = new URL(page.url()).origin
+    for (const dpr of [1, 2] as const) {
+      for (const theme of ['trading-dark', 'trading-light'] as const) {
+        for (const density of ['compact', 'default', 'comfortable'] as const) {
+          const context = await browser.newContext({
+            viewport: { width: 1440, height: 900 },
+            deviceScaleFactor: dpr,
+            reducedMotion: 'reduce',
+            locale: 'zh-CN',
+            timezoneId: 'UTC',
+          })
+          const target = await context.newPage()
+          await target.addInitScript(
+            ({ nextTheme, nextDensity }) => {
+              localStorage.setItem('x-docs-theme', nextTheme)
+              localStorage.setItem('x-docs-density', nextDensity)
+              localStorage.setItem('x-docs-lang', 'zh')
+            },
+            { nextTheme: theme, nextDensity: density },
+          )
+          await target.goto(`${origin}/design-system/#grid`)
+          await expect(target.getByTestId('p4-grid-columns')).toBeVisible()
+          expect(await target.evaluate(() => document.documentElement.dataset.xTheme)).toBe(theme)
+          const columnsGrid = target.getByTestId('p4-grid-columns')
+          const actionHeader = columnsGrid.locator('[role="columnheader"][data-column-id="action"]')
+          await actionHeader.scrollIntoViewIfNeeded()
+          const actionLabel = actionHeader.locator('.x-data-grid-sort-label')
+          expect(await actionLabel.textContent()).toBe('操作')
+          expect(
+            await actionLabel.evaluate((element) => element.scrollWidth <= element.clientWidth + 1),
+          ).toBe(true)
+          expect(
+            await actionLabel.evaluate((element) => getComputedStyle(element).paddingInlineStart),
+          ).toBe('0px')
+          expect(
+            await actionLabel.evaluate((element) => getComputedStyle(element).paddingInlineEnd),
+          ).toBe('0px')
+
+          const longGrid = target.getByTestId('p4-grid-long-header')
+          await longGrid.scrollIntoViewIfNeeded()
+          const longHeader = longGrid.locator('[role="columnheader"][data-column-id="longPrice"]')
+          const longLabel = longHeader.locator('.x-data-grid-sort-label')
+          expect(
+            await longLabel.evaluate((element) => element.scrollWidth > element.clientWidth),
+          ).toBe(true)
+          expect(await longLabel.textContent()).toBe('执行成交加权平均价格（模拟）')
+          const indicatorBox = await boxOf(longHeader.locator('.x-data-grid-sort-indicator'))
+          const headerBox = await boxOf(longHeader)
+          expect(indicatorBox.x).toBeGreaterThanOrEqual(headerBox.x)
+          expect(indicatorBox.x + indicatorBox.width).toBeLessThanOrEqual(
+            headerBox.x + headerBox.width + 1,
+          )
+          const narrowHeader = longGrid.locator('[role="columnheader"][data-column-id="price"]')
+          expect((await boxOf(narrowHeader)).width).toBe(60)
+          expect(await narrowHeader.locator('.x-data-grid-sort-label').textContent()).toBe('价格')
+          expect(await narrowHeader.locator('.x-data-grid-resize-handle').count()).toBe(1)
+          await context.close()
+        }
       }
     }
 
-    for (const theme of ['trading-dark', 'trading-light'] as const) {
-      await verify(page, theme)
-    }
-    const origin = new URL(page.url()).origin
-    for (const theme of ['trading-dark', 'trading-light'] as const) {
-      const context = await browser.newContext({
-        viewport: { width: 1440, height: 900 },
-        deviceScaleFactor: 2,
-        reducedMotion: 'reduce',
-        locale: 'zh-CN',
-        timezoneId: 'UTC',
-      })
-      const dprPage = await context.newPage()
-      await dprPage.addInitScript(
-        ({ nextTheme }) => {
-          localStorage.setItem('x-docs-theme', nextTheme)
-          localStorage.setItem('x-docs-density', 'default')
-          localStorage.setItem('x-docs-lang', 'zh')
-        },
-        { nextTheme: theme },
-      )
-      await dprPage.goto(`${origin}/design-system/#grid`)
-      await expect(dprPage.getByTestId('p4-grid-states')).toBeVisible()
-      const grid = dprPage.getByTestId('p4-grid-states')
-      await grid.scrollIntoViewIfNeeded()
-      await dprPage.getByTestId('p4-grid-state-focus').click()
-      for (const target of [
-        grid.locator('[role="columnheader"][data-column-id="name"] .x-data-grid-sort-label'),
-        grid.locator('[role="row"][data-row-id="row-00002"] [data-column-id="price"]'),
-        grid.locator('[data-focused]'),
-      ]) {
-        const baseline = await measureGlyph(dprPage, target, false)
-        expect(baseline.visible, `${theme} DPR2 glyph visible`).toBe(true)
-        expect(baseline.contrast, `${theme} DPR2 glyph contrast`).toBeGreaterThanOrEqual(4.5)
-        const occluded = await measureGlyph(dprPage, target, true)
-        expect(occluded.visible, `${theme} DPR2 occlusion hides glyphs`).toBe(false)
-        const recovered = await measureGlyph(dprPage, target, false)
-        expect(recovered.visible, `${theme} DPR2 glyphs restore`).toBe(true)
-      }
-      await context.close()
-    }
+    const enContext = await browser.newContext({
+      viewport: { width: 1440, height: 900 },
+      reducedMotion: 'reduce',
+      locale: 'en-US',
+      timezoneId: 'UTC',
+    })
+    const enPage = await enContext.newPage()
+    await enPage.goto(`${origin}/en/design-system/#grid`)
+    await expect(enPage.getByTestId('p4-grid-columns')).toBeVisible()
+    const enAction = enPage
+      .getByTestId('p4-grid-columns')
+      .locator('[role="columnheader"][data-column-id="action"]')
+    await enAction.scrollIntoViewIfNeeded()
+    const enLabel = enAction.locator('.x-data-grid-sort-label')
+    expect(await enLabel.textContent()).toBe('Action')
+    expect(await enLabel.evaluate((element) => element.scrollWidth <= element.clientWidth + 1)).toBe(
+      true,
+    )
+    await enPage.goto(`${origin}/en/components/data-grid/`)
+    const exampleBasic = enPage.getByTestId('example-data-grid-basic')
+    await exampleBasic.scrollIntoViewIfNeeded()
+    const enExampleAction = exampleBasic.locator(
+      '[role="columnheader"][data-column-id="action"] .x-data-grid-sort-label',
+    )
+    expect(await enExampleAction.textContent()).toBe('Action')
+    expect(
+      await enExampleAction.evaluate((element) => element.scrollWidth <= element.clientWidth + 1),
+    ).toBe(true)
+    await enContext.close()
   })
 
   test('DG-B06/A07 axe scan has no violations in the scene A showcase', async ({ page }) => {
@@ -1686,6 +1849,13 @@ test.describe('P4 DataGrid scene A', () => {
     const rtPrice = realtime.locator('[data-row-id="rt-0000"][data-column-id="price"]')
     await realtime.getByRole('button', { name: '静态快照' }).click()
     await expect(rtPrice).toHaveText('100.00')
+    await expect(realtime.getByRole('button', { name: '单步' })).toBeEnabled()
+    await realtime.getByRole('button', { name: '单步' }).click()
+    await expect(rtPrice).toHaveText('100.01')
+    await page.waitForTimeout(300)
+    await expect(rtPrice).toHaveText('100.01')
+    await realtime.getByRole('button', { name: '静态快照' }).click()
+    await expect(rtPrice).toHaveText('100.00')
     await realtime.getByRole('button', { name: '实时 250ms' }).click()
     await expect.poll(async () => rtPrice.textContent(), { timeout: 4000 }).not.toBe('100.00')
     await realtime.getByRole('button', { name: '暂停' }).click()
@@ -1693,6 +1863,11 @@ test.describe('P4 DataGrid scene A', () => {
     const pausedValue = await rtPrice.textContent()
     await page.waitForTimeout(500)
     expect(await rtPrice.textContent()).toBe(pausedValue)
+    await realtime.getByRole('button', { name: '单步' }).click()
+    await expect.poll(async () => rtPrice.textContent(), { timeout: 3000 }).not.toBe(pausedValue)
+    const steppedValue = await rtPrice.textContent()
+    await page.waitForTimeout(400)
+    expect(await rtPrice.textContent()).toBe(steppedValue)
     await realtime.getByRole('button', { name: '静态快照' }).click()
     await expect(rtPrice).toHaveText('100.00')
 

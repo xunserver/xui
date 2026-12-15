@@ -174,10 +174,10 @@
 .p4-grid-width-stage-outer {
   min-width: 0;
   max-width: 100%;
+  overflow-x: auto;
 }
 
 .p4-grid-width-stage {
-  max-width: 100%;
   min-width: 0;
 }
 
@@ -319,4 +319,19 @@
   .p4-grid-controlled-grid {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+.p4-grid-action-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  max-width: 100%;
+  padding: 1px 6px;
+  border: 1px solid var(--x-border);
+  border-radius: var(--x-radius-xs);
+  color: var(--x-foreground);
+  font-size: 11px;
+  line-height: 16px;
+  white-space: nowrap;
 }

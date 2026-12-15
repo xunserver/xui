@@ -767,6 +767,89 @@ describe('DataGrid P4 contract coverage', () => {
     view.unmount()
   })
 
+  it('normalizes single selection snapshots, handles, missing ids, and controlled inputs', () => {
+    const ref: { current: DataGridHandle | null } = { current: null }
+    const onChange = vi.fn()
+    const view = renderGrid(
+      { selectionMode: 'single', defaultState: { rowSelection: ['row-0', 'row-1'] }, onStateChange: onChange },
+      ref,
+    )
+    const selectedIds = () =>
+      [...view.container.querySelectorAll('[role="row"][aria-selected="true"]')].map((node) =>
+        node.getAttribute('data-row-id'),
+      )
+    expect(selectedIds()).toEqual(['row-0'])
+    expect(ref.current?.getState().rowSelection).toEqual(['row-0'])
+
+    act(() => ref.current?.setRowSelection(['row-1', 'row-0']))
+    expect(selectedIds()).toEqual(['row-1'])
+    expect(ref.current?.getState().rowSelection).toEqual(['row-1'])
+    expect(onChange).toHaveBeenLastCalledWith(expect.objectContaining({ rowSelection: ['row-1'] }))
+    act(() => ref.current?.setRowSelection(['row-0', 'row-1']))
+    expect(selectedIds()).toEqual(['row-0'])
+    expect(ref.current?.getState().rowSelection).toEqual(['row-0'])
+    expect(onChange).toHaveBeenLastCalledWith(expect.objectContaining({ rowSelection: ['row-0'] }))
+    view.unmount()
+
+    const refMissing: { current: DataGridHandle | null } = { current: null }
+    const onChangeMissing = vi.fn()
+    const missing = renderGrid(
+      {
+        selectionMode: 'single',
+        defaultState: { rowSelection: ['missing-id', 'row-1'] },
+        onStateChange: onChangeMissing,
+      },
+      refMissing,
+    )
+    expect(
+      [...missing.container.querySelectorAll('[role="row"][aria-selected="true"]')].map((node) =>
+        node.getAttribute('data-row-id'),
+      ),
+    ).toEqual(['row-1'])
+    expect(refMissing.current?.getState().rowSelection).toEqual(['row-1'])
+    act(() => (cell(missing.container, 'row-1', 'symbol') as HTMLElement).click())
+    expect(missing.container.querySelector('[data-selected]')).toBeNull()
+    expect(refMissing.current?.getState().rowSelection).toEqual([])
+    expect(onChangeMissing).toHaveBeenLastCalledWith(
+      expect.objectContaining({ rowSelection: [] }),
+    )
+    missing.unmount()
+
+    const state: DataGridState = {
+      sorting: [],
+      rowSelection: ['row-0', 'row-1'],
+      columnOrder: [],
+      columnVisibility: {},
+      columnSizing: {},
+      columnPinning: { left: [], right: [] },
+    }
+    const refControlled: { current: DataGridHandle | null } = { current: null }
+    const onChangeControlled = vi.fn()
+    const controlled = renderGrid(
+      { selectionMode: 'single', state, onStateChange: onChangeControlled },
+      refControlled,
+    )
+    expect(
+      [...controlled.container.querySelectorAll('[role="row"][aria-selected="true"]')].map((node) =>
+        node.getAttribute('data-row-id'),
+      ),
+    ).toEqual(['row-0'])
+    expect(refControlled.current?.getState().rowSelection).toEqual(['row-0'])
+    act(() => (cell(controlled.container, 'row-1', 'symbol') as HTMLElement).click())
+    expect(onChangeControlled).toHaveBeenLastCalledWith(
+      expect.objectContaining({ rowSelection: ['row-1'] }),
+    )
+    controlled.rerender({ selectionMode: 'single', state, onStateChange: onChangeControlled })
+    expect(
+      controlled.container.querySelector('[role="row"][data-row-id="row-0"]')?.getAttribute('aria-selected'),
+    ).toBe('true')
+    expect(
+      controlled.container.querySelector('[role="row"][data-row-id="row-1"]')?.getAttribute('aria-selected'),
+    ).toBe('false')
+    expect(refControlled.current?.getState().rowSelection).toEqual(['row-0'])
+    controlled.unmount()
+  })
+
   it('keeps inline controls and data-no-row-select targets out of row selection and activation', () => {
     const clicks: string[] = []
     const onRowActivate = vi.fn()

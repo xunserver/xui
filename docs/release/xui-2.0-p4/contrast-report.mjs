@@ -107,22 +107,29 @@ async function sample(page, { surface, theme, selector, label, threshold = 4.5, 
   }
 }
 
-const docsContext = await browser.newContext({
-  viewport: { width: 1440, height: 900 },
-  reducedMotion: 'reduce',
-  locale: 'zh-CN',
-  timezoneId: 'UTC',
-})
-const docsPage = await docsContext.newPage()
 for (const theme of ['trading-dark', 'trading-light']) {
-  await docsPage.addInitScript((nextTheme) => {
-    localStorage.setItem('x-docs-theme', nextTheme)
-    localStorage.setItem('x-docs-density', 'default')
-    localStorage.setItem('x-docs-lang', 'zh')
-  }, theme)
+  const docsContext = await browser.newContext({
+    viewport: { width: 1440, height: 900 },
+    reducedMotion: 'reduce',
+    locale: 'zh-CN',
+    timezoneId: 'UTC',
+  })
+  await docsContext.addInitScript(
+    ({ nextTheme }) => {
+      localStorage.setItem('x-docs-theme', nextTheme)
+      localStorage.setItem('x-docs-density', 'default')
+      localStorage.setItem('x-docs-lang', 'zh')
+    },
+    { nextTheme: theme },
+  )
+  const docsPage = await docsContext.newPage()
   await docsPage.goto(`${DOCS}/design-system/#grid`, { waitUntil: 'load' })
   await docsPage.getByTestId('p4-grid-basic').waitFor({ state: 'visible' })
   await docsPage.evaluate(() => document.fonts.ready)
+  const appliedTheme = await docsPage.evaluate(() => document.documentElement.dataset.xTheme)
+  if (appliedTheme !== theme) {
+    failures.push({ surface: 'docs-scene-a', theme, label: 'root theme mismatch', appliedTheme })
+  }
   await sample(docsPage, {
     surface: 'docs-scene-a',
     theme,
@@ -200,8 +207,8 @@ for (const theme of ['trading-dark', 'trading-light']) {
     results.push(entry)
     if (!entry.passed) failures.push(entry)
   }
+  await docsContext.close()
 }
-await docsContext.close()
 
 const terminalContext = await browser.newContext({
   viewport: { width: 1440, height: 900 },
@@ -214,6 +221,12 @@ for (const skin of ['trading-dark', 'trading-light', 'company']) {
   await terminalPage.goto(`${TERMINAL}/?static=1&skin=${skin}&density=default`, { waitUntil: 'load' })
   await terminalPage.getByTestId('terminal-root').waitFor()
   await terminalPage.evaluate(() => document.fonts.ready)
+  const appliedSkin = await terminalPage
+    .getByTestId('terminal-root')
+    .evaluate((element) => element.getAttribute('data-x-theme'))
+  if (appliedSkin !== skin) {
+    failures.push({ surface: 'terminal', theme: skin, label: 'root theme mismatch', appliedTheme: appliedSkin })
+  }
   for (const [label, selector] of [
     ['Watchlist change', '[data-testid="watchlist-row-AAPL"] td:nth-child(3)'],
     ['Buy button', '[data-testid="order-buy"]'],

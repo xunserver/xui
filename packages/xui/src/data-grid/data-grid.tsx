@@ -91,13 +91,42 @@ function DataGridInner<T>(
     'data-testid': testId,
   } = props
 
+  const getRowIdRef = useRef(getRowId)
+  getRowIdRef.current = getRowId
+  const validRowIdSet = useMemo(
+    () => new Set(rows.map((row) => getRowIdRef.current(row))),
+    [rows],
+  )
+  const canonicalizeSelection = useCallback(
+    (selection: readonly DataGridRowId[]): readonly DataGridRowId[] => {
+      if (selectionMode === 'none') return []
+      if (selectionMode === 'single') {
+        return selection.filter((rowId) => validRowIdSet.has(rowId)).slice(0, 1)
+      }
+      return selection
+    },
+    [selectionMode, validRowIdSet],
+  )
+  const canonicalizeState = useCallback(
+    (state: DataGridState): DataGridState => {
+      const rowSelection = canonicalizeSelection(state.rowSelection)
+      return rowSelection === state.rowSelection ? state : { ...state, rowSelection }
+    },
+    [canonicalizeSelection],
+  )
+  const handleStateChange = useMemo(
+    () =>
+      onStateChange === undefined
+        ? undefined
+        : (next: DataGridState) => onStateChange(canonicalizeState(next)),
+    [canonicalizeState, onStateChange],
+  )
   const [gridState, setState] = useGridState({
     state: controlledState,
     defaultState,
-    onStateChange,
+    onStateChange: handleStateChange,
+    transform: canonicalizeState,
   })
-  const stateRef = useRef(gridState)
-  stateRef.current = gridState
 
   const resolved = useMemo(() => resolveColumns(columns, gridState), [columns, gridState])
   const sortColumns = useMemo(() => {
@@ -112,8 +141,6 @@ function DataGridInner<T>(
     [rows, sortColumns, deferredSorting, manualSorting],
   )
 
-  const getRowIdRef = useRef(getRowId)
-  getRowIdRef.current = getRowId
   const rowIds = useMemo(() => {
     // getRowId is read through a ref so selection/resize does not rebuild row ids.
     const ids = sortedRows.map((row) => getRowIdRef.current(row))
@@ -132,11 +159,16 @@ function DataGridInner<T>(
     [rowIds],
   )
   const selectionEnabled = selectionMode !== 'none'
-  const effectiveSelection = useMemo(() => {
-    if (selectionMode === 'none') return []
-    if (selectionMode === 'single') return gridState.rowSelection.slice(0, 1)
-    return gridState.rowSelection
-  }, [gridState.rowSelection, selectionMode])
+  const effectiveSelection = useMemo(
+    () => canonicalizeSelection(gridState.rowSelection),
+    [canonicalizeSelection, gridState.rowSelection],
+  )
+  const stateSnapshot = useMemo(
+    () => canonicalizeState({ ...gridState, rowSelection: effectiveSelection }),
+    [canonicalizeState, effectiveSelection, gridState],
+  )
+  const stateRef = useRef(stateSnapshot)
+  stateRef.current = stateSnapshot
   const selectionSet = useMemo(
     () => new Set<DataGridRowId>(effectiveSelection),
     [effectiveSelection],
@@ -274,16 +306,23 @@ function DataGridInner<T>(
       const contentEnd = contentStart + column.size
       const leftInset = resolved.left.reduce((sum, entry) => sum + entry.size, 0)
       const rightInset = resolved.right.reduce((sum, entry) => sum + entry.size, 0)
+      const usableWidth = viewportWidth - leftInset - rightInset
       const visibleStart = viewport.scrollLeft + leftInset
       const visibleEnd = viewport.scrollLeft + viewportWidth - rightInset
       if (contentStart < visibleStart) {
         viewport.scrollLeft = Math.max(0, contentStart - leftInset)
       } else if (contentEnd > visibleEnd) {
         const maxScroll = Math.max(0, viewport.scrollWidth - viewport.clientWidth)
-        viewport.scrollLeft = Math.min(
-          maxScroll,
-          Math.max(0, contentEnd - (viewportWidth - rightInset)),
-        )
+        if (column.size > usableWidth) {
+          // No fully visible position exists between pinned groups; keep the
+          // leading edge (and focus ring) clear of the left pinned columns.
+          viewport.scrollLeft = Math.min(maxScroll, Math.max(0, contentStart - leftInset))
+        } else {
+          viewport.scrollLeft = Math.min(
+            maxScroll,
+            Math.max(0, contentEnd - (viewportWidth - rightInset)),
+          )
+        }
       }
     },
     [resolved],
@@ -324,12 +363,12 @@ function DataGridInner<T>(
         ...previous,
         rowSelection: toggleRowSelection(
           selectionMode,
-          selectionMode === 'single' ? previous.rowSelection.slice(0, 1) : previous.rowSelection,
+          canonicalizeSelection(previous.rowSelection),
           rowId,
         ),
       }))
     },
-    [selectionMode, setState],
+    [canonicalizeSelection, selectionMode, setState],
   )
 
   const handleCellFocus = useCallback((rowId: string, columnId: string) => {

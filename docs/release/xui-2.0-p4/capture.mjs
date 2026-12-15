@@ -317,6 +317,48 @@ await capture({
   meta: { surface: 'terminal', scene: 'zoom200', skin: 'trading-light', density: 'default', viewportLabel: '640x400', dpr: 2, zoom: 'real-200-percent-equivalent', newInP4: true },
 })
 
+// Company skin DataGrid evidence (terminal Orders grid uses the independent company theme).
+await capture({
+  name: 'p4-company-orders-grid__company__default__1440x900',
+  url: `${TERMINAL}/?static=1&skin=company&density=default`,
+  contextOptions: { locale: 'en-US' },
+  before: async (page) => {
+    await page.getByRole('tab', { name: 'Orders' }).click()
+    await page.getByTestId('blotter-grid').waitFor({ state: 'visible' })
+  },
+  target: '[data-testid="blotter-grid"]',
+  meta: { surface: 'terminal', scene: 'company-datagrid', skin: 'company', density: 'default', viewportLabel: '1440x900', dpr: 1, state: 'orders', newInP4: true },
+})
+
+// Domain widget probes: all nine widgets × three skins × three densities.
+const widgetNames = [
+  'buy-button',
+  'sell-button',
+  'price-input',
+  'pnl-cell',
+  'symbol-picker',
+  'order-book',
+  'order-entry',
+  'position-panel',
+  'strategy-editor',
+]
+for (const widget of widgetNames) {
+  for (const skin of ['trading-dark', 'trading-light', 'company']) {
+    for (const density of densities) {
+      await capture({
+        name: `p4-terminal-widget-${widget}__${skin}__${density}__1440x900`,
+        url: `${TERMINAL}/?static=1&widget=${widget}&skin=${skin}&density=${density}`,
+        contextOptions: { locale: 'en-US' },
+        before: async (page) => {
+          await page.getByTestId(`widget-${widget}-probe`).waitFor({ state: 'visible' })
+        },
+        target: `[data-testid="widget-${widget}-probe"]`,
+        meta: { surface: 'terminal', scene: `widget-${widget}`, skin, density, viewportLabel: '1440x900', dpr: 1, state: 'default', newInP4: true },
+      })
+    }
+  }
+}
+
 await browser.close()
 
 const manifest = {

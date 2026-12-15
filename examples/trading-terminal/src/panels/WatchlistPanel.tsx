@@ -10,11 +10,13 @@ function WatchlistRow({
   selected,
   onSelect,
   onMove,
+  rowRef,
 }: {
   symbol: string
   selected: boolean
   onSelect: (symbol: string) => void
   onMove: (symbol: string, direction: 1 | -1 | 'first' | 'last') => void
+  rowRef: (node: HTMLTableRowElement | null) => void
 }) {
   const quote = useQuote(symbol)
   const tone = quote.change > 0 ? 'positive' : quote.change < 0 ? 'negative' : 'zero'
@@ -43,6 +45,7 @@ function WatchlistRow({
 
   return (
     <Table.Row
+      ref={rowRef}
       data-testid={`watchlist-row-${symbol}`}
       data-selected={selected ? 'true' : 'false'}
       aria-current={selected ? 'true' : undefined}
@@ -161,6 +164,10 @@ export function WatchlistPanel({
                 selected={symbol === selectedSymbol}
                 onSelect={onSelectSymbol}
                 onMove={move}
+                rowRef={(node) => {
+                  if (node === null) rowRefs.current.delete(symbol)
+                  else rowRefs.current.set(symbol, node)
+                }}
               />
             ))}
           </Table.Body>

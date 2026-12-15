@@ -42,10 +42,26 @@ export function OrderEntry({ symbol }: { symbol: string }) {
 
   const quantityValue = Number(quantity)
   const priceValue = Number(price)
-  const quantityInvalid = !Number.isFinite(quantityValue) || quantityValue <= 0
-  const priceInvalid =
-    type === 'limit' && (!Number.isFinite(priceValue) || priceValue <= 0)
+  const quantityError =
+    !Number.isFinite(quantityValue) || quantityValue <= 0
+      ? 'Quantity must be greater than zero'
+      : !Number.isInteger(quantityValue)
+        ? 'Quantity must be a whole number'
+        : null
+  const priceHasValidPrecision =
+    Number.isFinite(priceValue) && Math.abs(priceValue * 100 - Math.round(priceValue * 100)) < 1e-6
+  const priceError =
+    type !== 'limit'
+      ? null
+      : !Number.isFinite(priceValue) || priceValue <= 0
+        ? 'Price must be greater than zero'
+        : !priceHasValidPrecision
+          ? 'Price must be in 0.01 increments'
+          : null
+  const quantityInvalid = quantityError !== null
+  const priceInvalid = priceError !== null
   const invalid = quantityInvalid || priceInvalid
+  const normalizedPriceValue = type === 'market' ? quote.last : Number(priceValue.toFixed(2))
 
   function request(sideToSubmit: OrderSide, trigger: HTMLButtonElement) {
     lastTrigger.current = trigger
@@ -63,7 +79,7 @@ export function OrderEntry({ symbol }: { symbol: string }) {
       symbol,
       side,
       quantity: quantityValue,
-      price: type === 'market' ? quote.last : priceValue,
+      price: normalizedPriceValue,
       type,
       tif,
     })
@@ -99,7 +115,7 @@ export function OrderEntry({ symbol }: { symbol: string }) {
           onChange={(event) => setQuantity(event.currentTarget.value)}
           aria-invalid={quantityInvalid || undefined}
         />
-        {quantityInvalid ? <Field.Error>Quantity must be greater than zero</Field.Error> : null}
+        {quantityError === null ? null : <Field.Error>{quantityError}</Field.Error>}
       </Field.Root>
       <Field.Root invalid={priceInvalid} hasError={priceInvalid}>
         <Field.Label>Limit price</Field.Label>
@@ -112,7 +128,7 @@ export function OrderEntry({ symbol }: { symbol: string }) {
           onChange={(event) => setPrice(event.currentTarget.value)}
           aria-invalid={priceInvalid || undefined}
         />
-        {priceInvalid ? <Field.Error>Price must be greater than zero</Field.Error> : null}
+        {priceError === null ? null : <Field.Error>{priceError}</Field.Error>}
       </Field.Root>
       <Field.Root>
         <Field.Label>Order type</Field.Label>
@@ -169,7 +185,7 @@ export function OrderEntry({ symbol }: { symbol: string }) {
           <AlertDialog.Body>
             <span data-testid="order-summary">
               {side === 'buy' ? 'Buy' : 'Sell'} {quantityValue} {symbol} at{' '}
-              {type === 'market' ? 'market' : priceValue.toFixed(2)} · {tif.toUpperCase()}
+              {type === 'market' ? 'market' : normalizedPriceValue.toFixed(2)} · {tif.toUpperCase()}
             </span>
             <span className="block text-x-muted-foreground">
               This is a simulated order. Nothing is sent to a broker.

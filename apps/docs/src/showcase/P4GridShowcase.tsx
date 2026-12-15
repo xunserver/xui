@@ -37,6 +37,10 @@ import {
 import './P4GridShowcase.css'
 
 const numberFormat = new Intl.NumberFormat('en-US')
+const amountFormat = new Intl.NumberFormat('en-US', {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
+})
 
 function formatQuantity(value: unknown): string {
   return numberFormat.format(Number(value))
@@ -50,10 +54,7 @@ function formatAmount(value: unknown): string {
   if (value === null || value === undefined) return ''
   const amount = Number(value)
   if (amount === 0) return '0.00'
-  const formatted = Math.abs(amount).toLocaleString('en-US', {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  })
+  const formatted = amountFormat.format(Math.abs(amount))
   return amount > 0 ? `+${formatted}` : `-${formatted}`
 }
 
@@ -841,7 +842,7 @@ function WidthDemo({ t }: { t: Copy }) {
           data-testid="p4-grid-width-stage"
           data-requested-width={requested}
           data-height-mode={heightMode}
-          style={{ width: `min(${requested}px, 100%)`, height: 200 }}
+          style={{ width: `${requested}px`, height: 200 }}
         >
           <DataGrid
             data-testid="p4-grid-width"
@@ -1056,6 +1057,23 @@ function ColumnsDemo({ t }: { t: Copy }) {
   const rows = useMemo(() => makeGridRows(80, 81, t.names), [t])
   const columns = useMemo(() => columnsWide(t), [t])
   const ref = useRef<DataGridHandle>(null)
+  const blockRef = useRef<HTMLDivElement>(null)
+  const [narrowPinningLimited, setNarrowPinningLimited] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia('(max-width: 520px)').matches,
+  )
+  useEffect(() => {
+    const block = blockRef.current
+    if (block === null) return
+    const update = () => setNarrowPinningLimited(block.getBoundingClientRect().width < 520)
+    update()
+    if (typeof ResizeObserver === 'undefined') {
+      window.addEventListener('resize', update)
+      return () => window.removeEventListener('resize', update)
+    }
+    const observer = new ResizeObserver(update)
+    observer.observe(block)
+    return () => observer.disconnect()
+  }, [])
   const [state, setState] = useState<DataGridState>({
     sorting: [],
     rowSelection: ['row-00002', 'row-00005'],
@@ -1073,8 +1091,20 @@ function ColumnsDemo({ t }: { t: Copy }) {
     }))
   }
   const priceWidth = state.columnSizing.price ?? 100
+  const effectiveState = useMemo(
+    () =>
+      narrowPinningLimited
+        ? { ...state, columnPinning: { left: [], right: [] } }
+        : state,
+    [narrowPinningLimited, state],
+  )
   return (
-    <div className="p4-grid-block" data-testid="p4-grid-columns-block">
+    <div
+      ref={blockRef}
+      className="p4-grid-block"
+      data-testid="p4-grid-columns-block"
+      data-narrow-pinning-limited={narrowPinningLimited ? 'true' : 'false'}
+    >
       {blockHeader('p4-grid-columns', t.columnsBlock.title, t.columnsBlock.lede)}
       <div className="p4-grid-controls">
         <DropdownMenu.Root>
@@ -1191,8 +1221,14 @@ function ColumnsDemo({ t }: { t: Copy }) {
           getRowId={(row) => row.id}
           height={320}
           selectionMode="multiple"
-          state={state}
-          onStateChange={setState}
+          state={effectiveState}
+          onStateChange={(next) =>
+            setState(
+              narrowPinningLimited
+                ? { ...next, columnPinning: state.columnPinning }
+                : next,
+            )
+          }
         />
       </div>
       <output className="p4-grid-status" data-testid="p4-grid-columns-status">
@@ -1825,7 +1861,6 @@ function RealtimeDemoA({ t }: { t: Copy }) {
         <Button
           size="xs"
           variant="outline"
-          disabled={mode === 'static'}
           data-testid="p4-grid-rt-step"
           onClick={() => {
             store.tick()
@@ -1863,7 +1898,7 @@ function RealtimeDemoA({ t }: { t: Copy }) {
           realtime={{
             store,
             columnIds: ['price', 'mark'],
-            active: mode !== 'paused',
+            active: true,
           }}
         />
       </div>
@@ -1950,8 +1985,9 @@ function StressStatusStrip({
     if (!gridVisible) return
     const viewport = gridRef.current?.element ?? null
     if (viewport === null) return
-    viewport.addEventListener('scroll', update, { passive: true })
-    return () => viewport.removeEventListener('scroll', update)
+    const onScroll = () => update()
+    viewport.addEventListener('scroll', onScroll, { passive: true })
+    return () => viewport.removeEventListener('scroll', onScroll)
   }, [gridRef, gridVisible, update])
   const stats = snapshot
   const mode = !gridVisible
@@ -2069,14 +2105,9 @@ function StressScene({ t }: { t: Copy }) {
         sortable: false,
         resizable: false,
         cell: ({ row }) => (
-          <Button
-            size="xs"
-            variant="outline"
-            data-no-row-select
-            data-testid={`p4-grid-stress-action-${row.id}`}
-          >
+          <span className="p4-grid-action-chip" data-no-row-select>
             {actionLabel(t, row.action)}
-          </Button>
+          </span>
         ),
       },
     ],
@@ -2096,11 +2127,30 @@ function StressScene({ t }: { t: Copy }) {
     return () => window.clearInterval(timer)
   }, [gridVisible, rate, running, store])
 
+  const revealInWindow = useCallback((find: (grid: HTMLElement) => Element | null) => {
+    let attempts = 0
+    const tick = () => {
+      const grid = ref.current?.element ?? null
+      const target = grid === null ? null : find(grid)
+      if (target !== null) {
+        target.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+        return
+      }
+      attempts += 1
+      if (attempts < 20) requestAnimationFrame(tick)
+    }
+    requestAnimationFrame(tick)
+  }, [])
+  const revealRow = (rowId: string) => {
+    revealInWindow((grid) => grid.querySelector(`[data-row-id="${rowId}"]`))
+  }
   const scrollTo = (index: number) => {
     ref.current?.scrollToIndex(index, { align })
+    revealRow(`row-${String(index).padStart(5, '0')}`)
   }
   const focusCell = () => {
     ref.current?.focusCell('row-50000', 'price')
+    revealInWindow((grid) => grid.querySelector('[data-focused]'))
   }
 
   return (
@@ -2180,7 +2230,10 @@ function StressScene({ t }: { t: Copy }) {
           size="xs"
           variant="outline"
           data-testid="p4-stress-goto-row"
-          onClick={() => ref.current?.scrollToRow('row-50000', { align })}
+          onClick={() => {
+            ref.current?.scrollToRow('row-50000', { align })
+            revealRow('row-50000')
+          }}
         >
           {t.stress.gotoRow}
         </Button>
@@ -2246,41 +2299,71 @@ function StressScene({ t }: { t: Copy }) {
   )
 }
 
-function useLazySection(id: string) {
-  const ref = useRef<HTMLElement>(null)
-  const [mounted, setMounted] = useState(false)
+type ShowcaseSection = 'none' | 'grid' | 'grid-stress'
+
+function sectionFromHash(): ShowcaseSection {
+  if (typeof window === 'undefined') return 'none'
+  if (window.location.hash === '#grid-stress') return 'grid-stress'
+  if (window.location.hash === '#grid') return 'grid'
+  return 'none'
+}
+
+function useShowcaseSection() {
+  const gridRef = useRef<HTMLElement>(null)
+  const stressRef = useRef<HTMLElement>(null)
+  const [active, setActive] = useState<ShowcaseSection>('none')
+
   useEffect(() => {
-    if (mounted || typeof window === 'undefined') return
-    const section = ref.current
-    if (section === null) return
-    if (window.location.hash === `#${id}`) {
-      setMounted(true)
-      return
+    const fromHash = () => {
+      const hash = window.location.hash
+      if (hash === '#grid-stress') return 'grid-stress' as const
+      if (hash === '#grid') return 'grid' as const
+      return null
+    }
+    const onHashChange = () => {
+      const next = fromHash()
+      if (next === null) setActive('none')
+      else setActive(next)
+    }
+    window.addEventListener('hashchange', onHashChange)
+    const initial = fromHash()
+    if (initial !== null) {
+      setActive(initial)
+      return () => window.removeEventListener('hashchange', onHashChange)
     }
     if (typeof IntersectionObserver === 'undefined') {
-      setMounted(true)
-      return
+      setActive('grid')
+      return () => window.removeEventListener('hashchange', onHashChange)
     }
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) setMounted(true)
+        if (fromHash() !== null) return
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((left, right) => right.intersectionRatio - left.intersectionRatio)[0]
+        if (visible === undefined) return
+        setActive(visible.target.id === 'grid-stress' ? 'grid-stress' : 'grid')
       },
-      { rootMargin: '600px 0px' },
+      { threshold: 0.05 },
     )
-    observer.observe(section)
-    return () => observer.disconnect()
-  }, [id, mounted])
-  return { ref, mounted }
+    if (gridRef.current !== null) observer.observe(gridRef.current)
+    if (stressRef.current !== null) observer.observe(stressRef.current)
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('hashchange', onHashChange)
+    }
+  }, [])
+
+  return { active, gridRef, stressRef }
 }
 
 export function P4GridShowcase({ lang }: { lang: Lang }) {
   const t = copy[lang]
-  const grid = useLazySection('grid')
-  const stress = useLazySection('grid-stress')
+  const { active, gridRef, stressRef } = useShowcaseSection()
   return (
     <>
       <section
-        ref={grid.ref}
+        ref={gridRef}
         className="p4-grid-section"
         id="grid"
         data-testid="p4-grid-showcase"
@@ -2294,7 +2377,7 @@ export function P4GridShowcase({ lang }: { lang: Lang }) {
             {t.jumpStress}
           </a>
         </header>
-        {grid.mounted ? (
+        {active === 'grid' ? (
           <>
             <BasicDemo t={t} />
             <PanelCompareDemo t={t} />
@@ -2313,7 +2396,7 @@ export function P4GridShowcase({ lang }: { lang: Lang }) {
         ) : null}
       </section>
       <section
-        ref={stress.ref}
+        ref={stressRef}
         className="p4-grid-section"
         id="grid-stress"
         data-testid="p4-grid-stress-showcase"
@@ -2327,7 +2410,7 @@ export function P4GridShowcase({ lang }: { lang: Lang }) {
             {t.navBack}
           </a>
         </header>
-        {stress.mounted ? <StressScene t={t} /> : null}
+        {active === 'grid-stress' ? <StressScene t={t} /> : null}
       </section>
     </>
   )

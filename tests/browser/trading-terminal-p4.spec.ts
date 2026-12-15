@@ -179,15 +179,26 @@ test.describe('T01 toolbar, symbol picker, and view menu', () => {
     await page.keyboard.press('ArrowRight')
     await expect.poll(() => activeTestId(page)).toBe('tick-quotes')
 
+    const allSymbols = ['AAPL', 'MSFT', 'NVDA', 'AMZN', 'GOOGL', 'TSLA', 'META', 'AMD'] as const
+    for (const symbol of allSymbols) {
+      await page.getByTestId('symbol-picker-input').click()
+      await page.getByTestId('symbol-picker-input').fill(symbol.toLowerCase())
+      await expect(page.getByTestId(`symbol-option-${symbol}`)).toBeVisible()
+      await page.getByTestId(`symbol-option-${symbol}`).click()
+      await expect(page.getByTestId('status-symbol')).toHaveText(symbol)
+      await expect(page.getByTestId('chart-panel')).toContainText(symbol)
+      await expect(page.getByTestId('order-entry-panel')).toContainText(symbol)
+      await expect(page.getByTestId(`watchlist-row-${symbol}`)).toHaveAttribute(
+        'data-selected',
+        'true',
+      )
+    }
     await page.getByTestId('symbol-picker-input').click()
-    await page.getByTestId('symbol-picker-input').fill('nv')
-    await expect(page.getByTestId('symbol-option-NVDA')).toBeVisible()
-    await page.getByTestId('symbol-option-NVDA').click()
-    await expect(page.getByTestId('status-symbol')).toHaveText('NVDA')
-    await expect(page.getByTestId('chart-panel')).toContainText('NVDA')
-    await expect(page.getByTestId('order-entry-panel')).toContainText('NVDA')
-    await expect(page.getByTestId('watchlist-row-NVDA')).toHaveAttribute('data-selected', 'true')
-
+    await page.getByTestId('symbol-picker-input').fill('Microsoft')
+    await expect(page.getByTestId('symbol-option-MSFT')).toBeVisible()
+    await expect(page.getByTestId('symbol-option-MSFT')).toContainText('Microsoft Corporation')
+    await page.getByTestId('symbol-option-MSFT').click()
+    await expect(page.getByTestId('status-symbol')).toHaveText('MSFT')
     await page.getByTestId('symbol-picker-input').fill('zzz')
     await expect(page.getByTestId('symbol-picker-empty')).toBeVisible()
     await page.keyboard.press('Escape')
@@ -335,14 +346,39 @@ test.describe('T03 watchlist', () => {
     page,
   }, testInfo) => {
     await boot(page, '/?static=1')
-    const aapl = page.getByTestId('watchlist-row-AAPL')
+    const symbols = ['AAPL', 'MSFT', 'NVDA', 'AMZN', 'GOOGL', 'TSLA', 'META', 'AMD'] as const
+    const row = (symbol: string) => page.getByTestId(`watchlist-row-${symbol}`)
+    const focusedSymbol = () =>
+      page.evaluate(() => document.activeElement?.getAttribute('data-testid') ?? '')
+    const aapl = row('AAPL')
     await aapl.focus()
+    expect(await focusedSymbol()).toBe('watchlist-row-AAPL')
     await page.keyboard.press('ArrowDown')
-    await expect(page.getByTestId('watchlist-row-MSFT')).toHaveAttribute('data-selected', 'true')
-    await page.keyboard.press('End')
-    await expect(page.getByTestId('watchlist-row-AMD')).toHaveAttribute('data-selected', 'true')
+    await expect(row('MSFT')).toHaveAttribute('data-selected', 'true')
+    expect(await focusedSymbol()).toBe('watchlist-row-MSFT')
+    await page.keyboard.press('ArrowDown')
+    await expect(row('NVDA')).toHaveAttribute('data-selected', 'true')
+    await expect(row('MSFT')).toHaveAttribute('data-selected', 'false')
+    expect(await focusedSymbol()).toBe('watchlist-row-NVDA')
+    await page.keyboard.press('ArrowUp')
+    await expect(row('MSFT')).toHaveAttribute('data-selected', 'true')
+    expect(await focusedSymbol()).toBe('watchlist-row-MSFT')
     await page.keyboard.press('Home')
     await expect(aapl).toHaveAttribute('data-selected', 'true')
+    expect(await focusedSymbol()).toBe('watchlist-row-AAPL')
+    for (let index = 0; index < symbols.length; index += 1) {
+      const symbol = symbols[index]!
+      await expect(row(symbol)).toHaveAttribute('data-selected', 'true')
+      expect(await focusedSymbol()).toBe(`watchlist-row-${symbol}`)
+      await expect(page.getByTestId('status-symbol')).toHaveText(symbol)
+      if (index < symbols.length - 1) await page.keyboard.press('ArrowDown')
+    }
+    await page.keyboard.press('End')
+    await expect(row('AMD')).toHaveAttribute('data-selected', 'true')
+    expect(await focusedSymbol()).toBe('watchlist-row-AMD')
+    await page.keyboard.press('Home')
+    await expect(aapl).toHaveAttribute('data-selected', 'true')
+    expect(await focusedSymbol()).toBe('watchlist-row-AAPL')
     await page.keyboard.press('Enter')
     await expect(page.getByTestId('status-symbol')).toHaveText('AAPL')
     await page.getByTestId('watchlist-row-NVDA').click()
@@ -515,24 +551,43 @@ test.describe('T06 order entry', () => {
     await expect(price).toHaveAttribute('step', '0.01')
     await expect(price).toHaveAttribute('min', '0.01')
 
-    for (const value of ['0', '-5', '1e999']) {
+    for (const value of ['', '0', '-5', '1e999']) {
       await quantity.fill(value)
       await page.getByTestId('order-buy').click()
       await expect(page.getByText('Quantity must be greater than zero')).toBeVisible()
       await expect(page.getByTestId('order-confirm-dialog')).toHaveCount(0)
     }
+    await quantity.fill('0.5')
+    await page.getByTestId('order-buy').click()
+    await expect(page.getByText('Quantity must be a whole number')).toBeVisible()
+    await expect(page.getByTestId('order-confirm-dialog')).toHaveCount(0)
     await quantity.fill('10')
     await quantity.press('ArrowUp')
     await expect(quantity).toHaveValue('11')
     await quantity.press('ArrowDown')
     await expect(quantity).toHaveValue('10')
+    for (const value of ['', '0', '-2', '0']) {
+      await price.fill(value)
+      await page.getByTestId('order-buy').click()
+      await expect(page.getByText('Price must be greater than zero')).toBeVisible()
+      await expect(page.getByTestId('order-confirm-dialog')).toHaveCount(0)
+    }
+    for (const value of ['190.505', '0.005']) {
+      await price.fill(value)
+      await page.getByTestId('order-buy').click()
+      await expect(page.getByText('Price must be in 0.01 increments')).toBeVisible()
+      await expect(page.getByTestId('order-confirm-dialog')).toHaveCount(0)
+    }
     await price.fill('190.50')
     await price.press('ArrowUp')
     await expect(price).toHaveValue('190.51')
-    await price.fill('0')
+    await price.fill('0.01')
     await page.getByTestId('order-buy').click()
-    await expect(page.getByText('Price must be greater than zero')).toBeVisible()
+    await expect(page.getByTestId('order-confirm-dialog')).toBeVisible()
+    await expect(page.getByTestId('order-summary')).toContainText('Buy 10 AAPL at 0.01 · DAY')
+    await page.keyboard.press('Escape')
     await expect(page.getByTestId('order-confirm-dialog')).toHaveCount(0)
+    await price.fill('190.50')
   })
 
   test('T06 cancels, confirms once, and keeps toast, orders, and log in sync', async ({
@@ -573,8 +628,17 @@ test.describe('T06 order entry', () => {
     await expect(firstRow).toContainText('ord-0201')
     await expect(firstRow).toContainText('25')
     await expect(firstRow).toContainText('190.50')
+    await firstRow.getByRole('gridcell').first().click()
+    await page.keyboard.press('Enter')
+    await expect(page.getByTestId('order-detail-drawer')).toBeVisible()
+    await expect(page.getByTestId('order-detail-id')).toHaveText('ord-0201')
+    await expect(page.getByTestId('order-detail-quantity')).toHaveText('25')
+    await expect(page.getByTestId('order-detail-price')).toHaveText('190.50')
+    await page.keyboard.press('Escape')
+    await expect(page.getByTestId('order-detail-drawer')).toHaveCount(0)
     await page.getByRole('tab', { name: 'Log' }).click()
     await expect(page.getByTestId('log-row').first()).toContainText('Bought 25 AAPL')
+    await expect(page.getByTestId('log-row').first()).toContainText('@ 190.5')
     await shot(page, testInfo, 'T06-order-confirmed')
   })
 
@@ -714,11 +778,26 @@ test.describe('T07 blotter and order detail', () => {
       element.scrollTop = element.scrollHeight
     })
     await expect(page.getByTestId('blotter-grid').getByRole('row').last()).toBeVisible()
-    await page.getByRole('tab', { name: 'Log' }).click()
-    await expect(page.getByTestId('log-panel')).toBeVisible()
-    await page.getByRole('tab', { name: 'Positions' }).click()
-    await expect(page.getByTestId('positions-grid')).toBeVisible()
-    await page.getByRole('tab', { name: 'Orders' }).click()
+    const pageErrors: string[] = []
+    page.on('pageerror', (error) => pageErrors.push(error.message))
+    for (let cycle = 0; cycle < 10; cycle += 1) {
+      await page.getByRole('tab', { name: 'Log' }).click()
+      await expect(page.getByTestId('log-panel')).toBeVisible()
+      await page.getByRole('tab', { name: 'Positions' }).click()
+      await expect(page.getByTestId('positions-grid')).toBeVisible()
+      await page.getByRole('tab', { name: 'Orders' }).click()
+      await expect(page.getByTestId('blotter-grid')).toBeVisible()
+      await expect(page.getByTestId('order-count')).toHaveText('200')
+      const activeRows = page.getByTestId('blotter-grid').getByRole('row')
+      await expect(activeRows.nth(1)).toHaveAttribute('aria-selected', 'true')
+      await expect(activeRows.nth(2)).toHaveAttribute('aria-selected', 'true')
+    }
+    const markAfterTabs = await rows.nth(1).getByRole('gridcell').nth(5).textContent()
+    await page.getByTestId('tick-quotes').click()
+    await expect
+      .poll(() => rows.nth(1).getByRole('gridcell').nth(5).textContent())
+      .not.toBe(markAfterTabs)
+    expect(pageErrors).toEqual([])
     await shot(page, testInfo, 'T07-orders-multiple-selected')
   })
 
@@ -767,12 +846,13 @@ test.describe('T07 blotter and order detail', () => {
       .evaluate((element) => element.getBoundingClientRect().height)
     expect(rowHeight).toBeGreaterThan(0)
 
+    await shot(page, testInfo, 'T07-empty-orders-fixture')
     await page.getByTestId('order-quantity').fill('1')
     await page.getByTestId('order-buy').click()
     await page.getByTestId('order-confirm').click()
     await expect(page.getByTestId('order-count')).toHaveText('1')
     await expect(page.getByTestId('blotter-grid').getByRole('row').nth(1)).toContainText('ord-0001')
-    await shot(page, testInfo, 'T07-empty-orders-fixture')
+    await shot(page, testInfo, 'T07-empty-orders-after-submit')
 
     await boot(page, '/?static=1&fixture=empty-orders&empty=1')
     await expect(page.getByTestId('positions-empty')).toBeVisible()
@@ -917,6 +997,10 @@ test.describe('T10 strategy settings', () => {
     await expect(page.getByTestId('strategy-title')).toContainText('Strategy settings')
     await page.getByTestId('strategy-name').fill('Momentum v2')
     await page.getByTestId('strategy-threshold').fill('2.5')
+    const enabledSwitch = page.getByRole('switch', { name: 'Enabled' })
+    await expect(enabledSwitch).toHaveAttribute('aria-checked', 'true')
+    await enabledSwitch.click()
+    await expect(enabledSwitch).toHaveAttribute('aria-checked', 'false')
     await page.getByTestId('strategy-notes').fill(
       'Long notes for scrolling. '.repeat(20),
     )
@@ -944,6 +1028,7 @@ test.describe('T10 strategy settings', () => {
     await expect(page.getByTestId('log-row')).toHaveCount(before + 1)
     await expect(page.getByTestId('log-row').first()).toContainText('Momentum v2')
     await expect(page.getByTestId('log-row').first()).toContainText('threshold 2.5')
+    await expect(page.getByTestId('log-row').first()).toContainText('disabled')
     await expect(page.getByTestId('strategy-drawer')).toHaveCount(0)
     await expect.poll(() => activeTestId(page)).toBe('strategy-trigger')
     await shot(page, testInfo, 'T10-strategy-saved-log')
@@ -1031,25 +1116,55 @@ test.describe('T12 skins, densities, and widget probes', () => {
   test('T12 renders all nine widget probes with the same skin and density contract', async ({
     page,
   }, testInfo) => {
+    test.setTimeout(120_000)
+    const readTokens = (locator: ReturnType<Page['locator']>) =>
+      locator.evaluate((element) => {
+        const style = getComputedStyle(element)
+        const names = [
+          '--x-background',
+          '--x-surface',
+          '--x-foreground',
+          '--x-border',
+          '--x-primary',
+          '--x-control-height-sm',
+          '--x-control-height-md',
+          '--x-font-sans',
+        ]
+        return {
+          backgroundColor: style.backgroundColor,
+          color: style.color,
+          fontFamily: style.fontFamily,
+          tokens: Object.fromEntries(
+            names.map((name) => [name, style.getPropertyValue(name).trim()]),
+          ),
+        }
+      })
+    const wholeTokens = new Map<string, Awaited<ReturnType<typeof readTokens>>>()
+    for (const skin of SKINS) {
+      for (const density of DENSITIES) {
+        await page.goto(`/?static=1&skin=${skin}&density=${density}`)
+        const root = page.getByTestId('terminal-root')
+        await root.waitFor()
+        wholeTokens.set(`${skin}/${density}`, await readTokens(root))
+      }
+    }
     for (const widget of WIDGETS) {
+      for (const skin of SKINS) {
+        for (const density of DENSITIES) {
+          await page.goto(`/?static=1&widget=${widget}&skin=${skin}&density=${density}`)
+          const probe = page.getByTestId(`widget-${widget}-probe`)
+          await expect(probe).toBeVisible()
+          await expect(probe).toHaveAttribute('data-x-theme', skin)
+          await expect(probe).toHaveAttribute('data-x-density', density)
+          const probeTokens = await readTokens(probe)
+          expect(probeTokens.backgroundColor).not.toBe('rgba(0, 0, 0, 0)')
+          expect(probeTokens, `${widget} ${skin}/${density}`).toEqual(
+            wholeTokens.get(`${skin}/${density}`),
+          )
+          await expect(probe).not.toContainText('Unknown widget')
+        }
+      }
       await page.goto(`/?static=1&widget=${widget}&skin=trading-light&density=default`)
-      const probe = page.getByTestId(`widget-${widget}-probe`)
-      await expect(probe).toBeVisible()
-      await expect(probe).toHaveAttribute('data-x-theme', 'trading-light')
-      await expect(probe).toHaveAttribute('data-x-density', 'default')
-      const background = await probe.evaluate(
-        (element) => getComputedStyle(element).backgroundColor,
-      )
-      expect(background).not.toBe('rgba(0, 0, 0, 0)')
-
-      await page.goto(`/`)
-      await page.getByTestId('terminal-root').waitFor()
-      await page.getByTestId('skin-select').selectOption('trading-light')
-      await page.getByTestId('density-select').selectOption('default')
-      const wholeBackground = await page
-        .getByTestId('terminal-root')
-        .evaluate((element) => getComputedStyle(element).backgroundColor)
-      expect(background).toBe(wholeBackground)
       await shot(page, testInfo, `T12-widget-${widget}`)
     }
   })

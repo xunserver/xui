@@ -12,7 +12,7 @@ interface Quote {
 }
 
 const ROW_COUNT = 1_000
-const PHASE = [0, 0.01, -0.01, -100, 900, 0.5, -0.02, 0]
+const PHASE = [0, 0.01, -0.01, -100, 900, 0.5, -0.02, 0.03]
 
 function keyId(key: DataGridCellKey): string {
   return `${key.rowId}:${key.columnId}`
@@ -186,7 +186,6 @@ export default function DataGridRealtime() {
         <Button
           size="xs"
           variant="outline"
-          disabled={mode === 'static'}
           onClick={() => {
             quotes.tick()
             setVersion((value) => value + 1)
@@ -221,7 +220,7 @@ export default function DataGridRealtime() {
           realtime={{
             store: quotes.store,
             columnIds: ['price', 'mark'],
-            active: mode !== 'paused',
+            active: true,
           }}
         />
       </div>

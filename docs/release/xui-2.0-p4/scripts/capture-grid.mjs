@@ -55,7 +55,9 @@ async function capture({ name, url, contextOptions = {}, init = null, target = n
     timezoneId: 'UTC',
     ...contextOptions,
   })
-  if (init !== null) await context.addInitScript(init)
+  if (init !== null) {
+    await context.addInitScript(init, { theme: meta.theme, density: meta.density, lang: meta.lang })
+  }
   const page = await context.newPage()
   const pageErrors = []
   page.on('pageerror', (error) => pageErrors.push(error.message))

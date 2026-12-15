@@ -78,6 +78,12 @@ async function measureRound(browser, roundName) {
     await page.getByTestId('p4-stress-grid').waitFor({ state: 'visible', timeout: 20000 })
     await page.evaluate(() => document.fonts.ready)
     await page.waitForTimeout(250)
+    const isolation = await page.evaluate(() => ({
+      sceneABasic: document.querySelectorAll('[data-testid="p4-grid-basic"]').length,
+      sceneARealtime: document.querySelectorAll('[data-testid="p4-grid-rt-status"]').length,
+      sceneABlocks: document.querySelectorAll('[data-testid^="p4-grid-"]').length,
+      stressGrid: document.querySelectorAll('[data-testid="p4-stress-grid"]').length,
+    }))
     const data = await page.evaluate(async () => {
       const grid = document.querySelector('[data-testid="p4-stress-grid"]')
       const viewport = grid?.querySelector('.x-data-grid-viewport')
@@ -201,6 +207,7 @@ async function measureRound(browser, roundName) {
       firstRowMismatchFrames,
       rowIntegrity: data.rowIntegrity,
       status: data.status,
+      isolation,
       durationMs: data.durationMs,
       maxV: data.maxV,
       maxH: data.maxH,
