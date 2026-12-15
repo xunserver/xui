@@ -13,9 +13,9 @@
       "c4dec182e1647a5d858bcbc2e74e12fbb944d3aa",
       "adfb9d03a69194e990ea74bec7f96b5226a424f2"
     ],
-    "integrationCodeSha": "e93b08a91514e6549f72119d78fe10cef3cd235d",
+    "integrationCodeSha": "937c3aba04737299fa351af23e503afb8c6743b0",
     "testedSnapshotSha": "e93b08a91514e6549f72119d78fe10cef3cd235d",
-    "testedSnapshotNote": "Clean working tree at e93b08a; UI/docs/terminal/bench/stress/contrast re-captured after rebuilds. Browser perf probe summary measured at c4dec18 with byte-identical public package and external fixture artifacts.",
+    "testedSnapshotNote": "Clean working tree at e93b08a; UI/docs/terminal/bench/stress/contrast captured there. Final integration code SHA 937c3ab differs only in playwright.config.ts docs project timeout (90s); public package, UI, and fixture artifacts are unchanged. Browser perf probe summary measured at c4dec18 with byte-identical artifacts.",
     "evidenceCommitNote": "Follow-up commit updating docs/release/xui-2.0-p4 on top of e93b08a; evidence/docs/scripts only, no runtime changes.",
     "beforePackage": "@xunserver/xui 1.0.0-rc.0"
   },
@@ -124,15 +124,15 @@
     },
     "perfReport": {
       "path": "perf-report.json",
-      "sha256": "556eac71ab6c43a1c740a389628201a46bc27a37ae37330470ce6e6e20a67785"
+      "sha256": "55c82e3c2114f92ddecb5adf42e1fe877320ad55477575a18a8f956bff9ef08e"
     },
     "acceptance": {
       "path": "acceptance.md",
-      "sha256": "240b43d665fd3fe73c304de75768f96373791e8ff09d171b29c6710dc795860e"
+      "sha256": "9f3566385ee38dbe3a471cbd917d191fdbaa0aa52d2a97442ade292d15e34da3"
     },
     "readme": {
       "path": "README.md",
-      "sha256": "332337039cc8e20c390aa3c516726995e5ce46f0183954264e2659f6039b16ea"
+      "sha256": "8f6beca00c1aac249c8738cdc8586e8d34bc4a4a77de054ff3d8f1980f0da020"
     }
   },
   "testSummary": {

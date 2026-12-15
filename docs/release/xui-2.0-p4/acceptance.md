@@ -1,6 +1,6 @@
 # XUI 2.0 P4 acceptance — #81
 
-**Integration code SHA:** `e93b08a91514e6549f72119d78fe10cef3cd235d`
+**Integration code SHA:** `937c3aba04737299fa351af23e503afb8c6743b0` (delta from evidence snapshot `e93b08a` is only `playwright.config.ts` docs-project timeout 90s; no assertion/coverage/UI change)
 **Prior integration commits:** `c4dec182e1647a5d858bcbc2e74e12fbb944d3aa` (initial) and `adfb9d03a69194e990ea74bec7f96b5226a424f2` (site-localization fix), both superseded by `e93b08a`; earlier snapshots are not used
 **Tested snapshot:** clean working tree at `e93b08a91514e6549f72119d78fe10cef3cd235d`; all UI/docs/terminal/bench/stress/contrast `after-e93b08a/` artifacts were re-captured there. Browser perf-probe summaries were measured at `c4dec18` with byte-identical public package and fixture artifacts (`adfb9d0`/`e93b08a` change docs/showcase/tests and the company fixture probe). A later evidence commit adds docs/release/xui-2.0-p4 only.
 **Baseline code SHA:** `5d2ce999990d53d77396937b6df602fb64682de9` (`before-5d2ce99/`)

@@ -90,7 +90,8 @@ const report = {
   versions: {
     baselineCodeSha: '5d2ce999990d53d77396937b6df602fb64682de9',
     priorIntegrationCodeSha: 'c4dec182e1647a5d858bcbc2e74e12fbb944d3aa',
-    integrationCodeSha: 'e93b08a91514e6549f72119d78fe10cef3cd235d',
+    integrationCodeSha: '937c3aba04737299fa351af23e503afb8c6743b0',
+    testedSnapshotSha: 'e93b08a91514e6549f72119d78fe10cef3cd235d',
     snapshot: 'after-e93b08a',
     browserPerfMeasuredAtSha: 'c4dec182e1647a5d858bcbc2e74e12fbb944d3aa',
     browserPerfValidity: 'adfb9d0/e93b08a only change docs examples/showcase/tests and the company fixture probe; public @xunserver/xui dist and external fixture artifacts are byte-identical (verified after rebuild: main.js sha256 cb134a3c..., main.css sha256 bd5f160f...). Node benchmark and stress/contrast/UI captures were re-run at e93b08a.',
