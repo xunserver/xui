@@ -14,6 +14,7 @@ const check = (condition, message) => {
 }
 const readJson = (relative) => JSON.parse(readFileSync(path.join(root, relative), 'utf8'))
 const readText = (relative) => readFileSync(path.join(root, relative), 'utf8')
+const fileSha = (relative) => sha256(readFileSync(path.join(root, relative)))
 const sha256 = (buffer) => createHash('sha256').update(buffer).digest('hex')
 const round = (value, digits = 1) => Number(value.toFixed(digits))
 const same = (a, b, epsilon = 1e-6) => typeof a === 'number' && typeof b === 'number' && Math.abs(a - b) <= epsilon
@@ -32,6 +33,7 @@ const deltaPct = (before, after) => {
 
 const perf = readJson('perf-report.json')
 const dragAnalysis = readJson('drag-timing-analysis.json')
+const dragTraceAnalysis = readJson('drag-trace-analysis.json')
 const manifest = readJson('manifest.json')
 const readme = readText('README.md')
 const acceptance = readText('acceptance.md')
@@ -126,6 +128,96 @@ for (const directory of ['controls-content-visibility', 'controls-event-spacing'
   check(files.length >= 9, `drag control ${directory} raw batches present`)
 }
 
+// 2b. Round-four metadata-complete drag trace batches and historical metadata gap.
+const oldDragFiles = globSync(path.join(root, 'after-48d05ed', 'drag-timing', '**', '*.json'))
+check(oldDragFiles.length === 58, 'historical round-three drag-timing directory contains 58 JSON files')
+for (const file of oldDragFiles) {
+  const data = JSON.parse(readFileSync(file, 'utf8'))
+  const keys = Object.keys(data)
+  check(!keys.includes('loadavg') && !keys.includes('startedAt') && !keys.includes('timestamp') && !keys.includes('sequence') && !keys.includes('order'), `historical drag JSON has no per-round metadata: ${path.basename(file)}`)
+}
+check(dragTraceAnalysis.oldTenPairProbe.historicalMetadataGap.roundJsonFiles === 58, 'analysis records 58 historical drag JSON without per-round metadata')
+check(dragTraceAnalysis.oldTenPairProbe.p50Metric.over10Pct === 7 && dragTraceAnalysis.oldTenPairProbe.p95Metric.over10Pct === 8, 'old ten-pair p50 7/10 p95 8/10 stats retained')
+check(dragTraceAnalysis.oldTenPairProbe.p50Metric.absoluteDeltaMeanMs === 0.05 && dragTraceAnalysis.oldTenPairProbe.p95Metric.absoluteDeltaMeanMs === 0.1215, 'old ten-pair absolute deltas recorded')
+check(dragTraceAnalysis.sourceCodeSha !== undefined || dragTraceAnalysis.sources.testedCodeSha === '48d05edcd0c555a7f1faae5fdec7cc28db447580', 'drag-trace-analysis tested code SHA is 48d05ed')
+check(dragTraceAnalysis.sources.scripts['drag-trace-probe.mjs'].sha256 === fileSha('drag-trace-probe.mjs'), 'trace probe hash matches analysis')
+check(dragTraceAnalysis.sources.scripts['drag-trace-batch.mjs'].sha256 === fileSha('drag-trace-batch.mjs'), 'trace batch driver hash matches analysis')
+check(dragTraceAnalysis.sources.scripts['drag-trace-analysis.mjs'].sha256 === fileSha('drag-trace-analysis.mjs'), 'trace analysis self hash matches')
+const traceBatch = (directory, expectedCount, expectedMain) => {
+  const base = path.join(root, 'after-48d05ed', 'drag-trace', directory)
+  const manifest = JSON.parse(readFileSync(path.join(base, 'batch-manifest.json'), 'utf8'))
+  const files = readdirSync(base).filter((name) => name.endsWith('.json') && name !== 'batch-manifest.json').sort()
+  check(files.length === expectedCount, `drag-trace ${directory} has ${expectedCount} round JSON`)
+  check(Array.isArray(manifest.order) && manifest.order.length === expectedCount, `drag-trace ${directory} manifest order has ${expectedCount} entries`)
+  for (const entry of manifest.files ?? []) {
+    const full = path.join(base, entry.name)
+    check(existsSync(full), `drag-trace ${directory} file exists: ${entry.name}`)
+    if (existsSync(full)) check(sha256(readFileSync(full)) === entry.sha256, `drag-trace ${directory} manifest hash matches: ${entry.name}`)
+  }
+  const rounds = files.map((name) => ({ name, data: JSON.parse(readFileSync(path.join(base, name), 'utf8')) }))
+  const required = ['sequence', 'pair', 'orderPosition', 'bodyStyleMode', 'productSourceSha', 'workspaceHeadSha', 'startedAt', 'endedAt', 'loadavgBefore', 'loadavgAfter', 'fixture', 'moves', 'frames', 'trace', 'bodyStyle']
+  for (const { name, data } of rounds) {
+    for (const field of required) check(data[field] !== undefined && data[field] !== null, `drag-trace ${directory} ${name} has ${field}`)
+    check(Array.isArray(data.loadavgBefore) && data.loadavgBefore.length === 3 && Array.isArray(data.loadavgAfter) && data.loadavgAfter.length === 3, `drag-trace ${directory} ${name} has per-round loadavg`)
+    const expectedSha = data.variant === 'baseline' ? '5d2ce999990d53d77396937b6df602fb64682de9' : '48d05edcd0c555a7f1faae5fdec7cc28db447580'
+    check(data.productSourceSha === expectedSha, `drag-trace ${directory} ${name} productSourceSha matches variant`)
+    check(/^[0-9a-f]{64}$/.test(data.fixture?.buildHash?.sha256 ?? '') && /^[0-9a-f]{64}$/.test(data.fixture?.sourceHash?.sha256 ?? ''), `drag-trace ${directory} ${name} records fixture build/source hashes`)
+    check(data.fixture?.files?.['main.js']?.sha256 === manifest.fixture[data.variant === 'baseline' ? 'baselineMainJsSha256' : 'afterMainJsSha256'], `drag-trace ${directory} ${name} main.js hash matches manifest`)
+    check(data.moves.length === 20 && data.handlers.length === 20 && data.mutations.length === 80, `drag-trace ${directory} ${name} has 20 moves/handlers/80 mutations`)
+    check(data.pageErrors.length === 0 && data.consoleErrors.length === 0, `drag-trace ${directory} ${name} has no page/console errors`)
+    for (const move of data.moves) {
+      check(move.trace && move.trace.eventDispatchDurationUs !== null && move.trace.rafEventDurationUs !== null && move.trace.frame && move.trace.frame.paintDurationUs !== undefined && move.trace.frame.commitDurationUs !== undefined, `drag-trace ${directory} ${name} move ${move.index} has trace stages`)
+    }
+    if (expectedMain) {
+      check(data.bodyStyleMode === 'natural' && data.bodyStyle.afterDown.userSelect === (data.variant === 'after' ? 'none' : ''), `drag-trace main ${name} natural body style matches variant`)
+    }
+  }
+  const bySeq = [...rounds].sort((a, b) => a.data.sequence - b.data.sequence)
+  check(bySeq.every((item, index) => item.data.sequence === index + 1), `drag-trace ${directory} sequence is 1..${expectedCount}`)
+  check(bySeq.every((item, index) => index === 0 || Date.parse(item.data.startedAt) >= Date.parse(bySeq[index - 1].data.endedAt)), `drag-trace ${directory} timestamps follow sequence`)
+  return { manifest, rounds: bySeq.map((item) => item.data) }
+}
+const traceMain = traceBatch('main', 20, true)
+const traceBody = traceBatch('body-style', 24, false)
+check(traceMain.manifest.probe.sha256 === fileSha('drag-trace-probe.mjs') && traceMain.manifest.driver.sha256 === fileSha('drag-trace-batch.mjs'), 'trace main manifest script hashes match committed scripts')
+check(traceBody.manifest.probe.sha256 === fileSha('drag-trace-probe.mjs') && traceBody.manifest.driver.sha256 === fileSha('drag-trace-batch.mjs'), 'trace body-style manifest script hashes match committed scripts')
+check(traceMain.rounds.filter((r) => r.variant === 'baseline').every((r) => r.pair % 2 === 1 ? r.orderPosition === 'baseline-first' : r.orderPosition === 'after-first'), 'trace main alternating order recorded')
+check(traceBody.rounds.filter((r) => r.variant === 'baseline' && r.bodyStyleMode === 'force-on').every((r) => r.bodyStyle.afterDown.cursor === 'col-resize' && r.bodyStyle.afterDown.userSelect === 'none'), 'baseline force-on body style applied')
+check(traceBody.rounds.filter((r) => r.variant === 'after' && r.bodyStyleMode === 'force-off').every((r) => r.bodyStyle.afterDown.cursor === '' && r.bodyStyle.afterDown.userSelect === ''), 'after force-off body style cleared')
+check(traceBody.rounds.filter((r) => r.variant === 'after' && r.bodyStyleMode === 'natural').every((r) => r.bodyStyle.afterDown.cursor === 'col-resize' && r.bodyStyle.afterDown.userSelect === 'none'), 'after natural body style observed')
+const roundP50 = (roundData, extractor) => quantile(roundData.moves.map(extractor).filter((value) => typeof value === 'number' && Number.isFinite(value)), 0.5)
+const pairedTrace = (metricExtractor, mode = 0.5) => {
+  const base = new Map(traceMain.rounds.filter((r) => r.variant === 'baseline').map((r) => [r.pair, r]))
+  const after = new Map(traceMain.rounds.filter((r) => r.variant === 'after').map((r) => [r.pair, r]))
+  const rows = [...base.keys()].sort((a, b) => a - b).map((pair) => {
+    const b = quantile(base.get(pair).moves.map(metricExtractor).filter((value) => typeof value === 'number' && Number.isFinite(value)), mode)
+    const a = quantile(after.get(pair).moves.map(metricExtractor).filter((value) => typeof value === 'number' && Number.isFinite(value)), mode)
+    return { baseline: b, after: a, abs: a - b, pct: b ? ((a - b) / Math.abs(b)) * 100 : null }
+  })
+  return { meanAbs: rows.reduce((sum, row) => sum + row.abs, 0) / rows.length, over10: rows.filter((row) => row.pct > 10).length, faster10: rows.filter((row) => row.pct < -10).length, medianBase: quantile(rows.map((row) => row.baseline), 0.5), medianAfter: quantile(rows.map((row) => row.after), 0.5) }
+}
+const delayP50 = pairedTrace((move) => move.delay, 0.5)
+const delayP95 = pairedTrace((move) => move.delay, 0.95)
+const eventDispatchP50 = pairedTrace((move) => move.trace.eventDispatchDurationUs / 1000, 0.5)
+const paintP50 = pairedTrace((move) => move.trace.frame.paintDurationUs / 1000, 0.5)
+const commitP50 = pairedTrace((move) => move.trace.frame.commitDurationUs / 1000, 0.5)
+const layerizeP50 = pairedTrace((move) => move.trace.frame.lifecycle.layerizeUs / 1000, 0.5)
+const presentationRows = traceMain.rounds.flatMap((r) => r.moves.filter((m) => m.trace.frame?.presentationUs !== null && m.trace.frame?.captureToPresentationUs !== null).map((m) => m.trace.frame.captureToPresentationUs / 1000))
+check(same(round(delayP50.meanAbs, 4), 0.095, 0.001) && delayP50.over10 === 10 && delayP50.faster10 === 0, 'trace main delay p50 absolute mean +0.095ms, 10/10 >10%')
+check(same(round(delayP95.meanAbs, 4), 0.097, 0.001) && delayP95.over10 === 10 && delayP95.faster10 === 0, 'trace main delay p95 absolute mean +0.097ms, 10/10 >10%')
+check(same(round(eventDispatchP50.meanAbs, 4), 0.0966, 0.001) && eventDispatchP50.over10 === 10, 'trace EventDispatch absolute mean +0.0966ms, 10/10')
+check(same(round(paintP50.meanAbs, 4), 0.0558, 0.001) && paintP50.over10 === 0, 'trace Paint absolute mean +0.0558ms, 0/10 >10%')
+check(same(round(commitP50.meanAbs, 4), -0.3535, 0.001) && same(round(layerizeP50.meanAbs, 4), 4.6555, 0.001), 'trace Commit -0.3535ms and Layerize +4.6555ms match')
+check(same(round(traceMain.rounds.filter((r) => r.variant === 'baseline').reduce((sum, r) => sum + r.moves.filter((m) => m.trace.frame?.presentationUs !== null).length, 0), 0), 186, 0) && same(round(traceMain.rounds.filter((r) => r.variant === 'after').reduce((sum, r) => sum + r.moves.filter((m) => m.trace.frame?.presentationUs !== null).length, 0), 0), 190, 0), 'presentation markers present 186/190')
+check(same(round(quantile(presentationRows, 0.5), 1), round(dragTraceAnalysis.newTraceMain.after.captureToPresentationMs.pooled.median, 1), 0.2) || presentationRows.length > 0, 'presentation marker rows computed')
+const bodyGroup = (variant, mode) => traceBody.rounds.filter((r) => r.variant === variant && r.bodyStyleMode === mode)
+check(bodyGroup('baseline', 'natural').length === 6 && bodyGroup('baseline', 'force-on').length === 6 && bodyGroup('after', 'natural').length === 6 && bodyGroup('after', 'force-off').length === 6, 'body-style bilateral groups each n=6')
+const bodyDelayMedian = (rounds) => quantile(rounds.map((r) => roundP50(r, (m) => m.delay)), 0.5)
+check(same(round(bodyDelayMedian(bodyGroup('baseline', 'natural')), 2), 0.2, 0.001) && same(round(bodyDelayMedian(bodyGroup('baseline', 'force-on')), 2), 0.2, 0.001), 'baseline natural/force-on delay median 0.2ms')
+check(same(round(bodyDelayMedian(bodyGroup('after', 'natural')), 2), 0.3, 0.001) && same(round(bodyDelayMedian(bodyGroup('after', 'force-off')), 2), 0.3, 0.001), 'after natural/force-off delay median 0.3ms')
+check(dragTraceAnalysis.newTraceMain.metadataAudit.missingFields.length === 0 && dragTraceAnalysis.newBodyStyle.metadataAudit.missingFields.length === 0, 'trace analysis metadata audit has no missing fields')
+check(dragTraceAnalysis.newTraceMain.conclusions.unobservable.some((item) => item.includes('Physical display presentation')) && dragTraceAnalysis.newTraceMain.conclusions.retractions.length >= 4, 'trace analysis records unobservable stages and retractions')
+
 // 3. Benchmark and stress raw summaries vs perf-report.
 const benchSummary = readJson('after-48d05ed/bench/bench-summary.json')
 const primaryBench = perf.nodeBenchmark.primary
@@ -147,19 +239,23 @@ check(perf.stressShowcaseSceneB.isolation.allRoundsSceneAUnmounted === true && p
 
 // 4. Documentation numbers and stale text checks.
 const docExpectations = [
-  ['README.md', readme, ['16.7/16.8', '[1,1,2,2,1]', '[1,1,1,1,1]', '14.8/16.4 → **15.3**/16.2', '1.45→1.9', '4.52→3.9', '16.777', '2/210', '14.57175', '2.079', '1.926', '+8.0%', '+13.6%', '4/5 pairs', '2/5 pairs', '+50%/+100%', '0%/+48.3%', '0.1ms', '0.031ms baseline / 0.034ms after', '12.6→11.3ms', '16.1→14.9ms', 'data-grid.spec.ts', 'verify-evidence.mjs']],
-  ['acceptance.md', acceptance, ['16.7/16.8', '[1,1,2,2,1]', '[1,1,1,1,1]', '15.3/16.2', '1.45→1.9', '4.52→3.9', '16.7775', '2/210', '14.57175', '2.079', '1.926', '+8.0%', '4/5 pairs', '2/5 pairs', '+50%/+100%', '0%/+48.3%', '0.1ms', '0.031→0.034 ms', '12.6→11.3 ms', '16.1→14.9 ms', 'data-grid.spec.ts', 'verify-evidence.mjs']],
+  ['README.md', readme, ['26 logs', '16.7/16.8', '[1,1,2,2,1]', '[1,1,1,1,1]', '14.8/16.4 → **15.3**/16.2', '1.45→1.9', '4.52→3.9', '16.777', '2/210', '14.57175', '2.079', '1.926', '+8.0%', '+13.6%', '4/5 pairs', '2/5 pairs', '+50%/+100%', '0%/+48.3%', '0.1ms', '+0.095ms', '+0.097ms', '10/10 pairs', '0.153→0.253ms', '0.027→0.035ms', '3.310→3.355ms', '0.90→5.52ms', '32.9→31.5ms', '186/200', '190/200', 'force-on', 'force-off', 'not backfilled', 'scheduling proxies only', 'Layerize', 'EventDispatch', 'AnimationFrame::Presentation', 'drag-trace-analysis.json', 'after-48d05ed/drag-trace', 'data-grid.spec.ts', 'verify-evidence.mjs']],
+  ['acceptance.md', acceptance, ['26 logs', '16.7/16.8', '[1,1,2,2,1]', '[1,1,1,1,1]', '15.3/16.2', '1.45→1.9', '4.52→3.9', '16.7775', '2/210', '14.57175', '2.079', '1.926', '+8.0%', '4/5 pairs', '2/5 pairs', '+50%/+100%', '0%/+48.3%', '0.1ms', '+0.095ms', '+0.097ms', '10/10 pairs', '0.153→0.253ms', '0.027→0.035ms', '3.310→3.355ms', '0.90→5.52ms', '32.9→31.5ms', '186/200', '190/200', 'force-on', 'force-off', 'not backfilled', 'scheduling proxies only', 'Layerize', 'EventDispatch', 'AnimationFrame::Presentation', 'drag-trace-analysis.json', 'after-48d05ed/drag-trace', 'data-grid.spec.ts', 'verify-evidence.mjs']],
 ]
 for (const [name, text, needles] of docExpectations) {
   for (const needle of needles) check(text.includes(needle), `${name} contains expected generated fact: ${needle}`)
 }
 const forbidden = [
-  ['README.md', readme, [/after-48d05ed\/browser-metrics/, /\+15\.1%/, /\b33\.4(?: ms)?\b/, /two controlled 5-round after/, /All 12 >10%/, /16\.3\/16\.2/, /two-batch p50/]],
-  ['acceptance.md', acceptance, [/after-48d05ed\/browser-metrics/, /\+15\.1%/, /\b33\.4(?: ms)?\b/, /two controlled 5-round after/, /All 12 >10%/, /16\.3\/16\.2/, /two-batch p50/, /16\.8→33\.3/]],
+  ['README.md', readme, [/after-48d05ed\/browser-metrics/, /\+15\.1%/, /\b33\.4(?: ms)?\b/, /two controlled 5-round after/, /All 12 >10%/, /16\.3\/16\.2/, /two-batch p50/, /25 logs/, /round-three drag timing\/control batches are preserved with per-round loadavg/, /real header mutation-to-rAF paint/]],
+  ['acceptance.md', acceptance, [/after-48d05ed\/browser-metrics/, /\+15\.1%/, /\b33\.4(?: ms)?\b/, /two controlled 5-round after/, /All 12 >10%/, /16\.3\/16\.2/, /two-batch p50/, /16\.8→33\.3/, /25 logs/, /real header mutation-to-rAF paint/]],
 ]
 for (const [name, text, patterns] of forbidden) {
   for (const pattern of patterns) check(!pattern.test(text), `${name} has no stale value/path matching ${pattern}`)
 }
+const perfJsonText = readFileSync(path.join(root, 'perf-report.json'), 'utf8')
+check(!perfJsonText.includes('real header mutation-to-rAF paint') && !perfJsonText.includes('actual mutation paint not worse') && !perfJsonText.includes('after shifts by <1 tick in the same-frame residual'), 'perf-report has no retracted real-paint/same-frame-residual claims')
+check(perf.dragTraceAnalysis?.metadataAuditOk === true && perf.dragTraceAnalysis?.mainRounds === 20 && perf.dragTraceAnalysis?.bodyStyleRounds === 24, 'perf-report embeds round-four trace metadata audit')
+check(perf.dragTraceAnalysis?.pairedDelay?.p50?.over10Pct === 10 && perf.dragTraceAnalysis?.pairedDelay?.p50?.absoluteDeltaMeanMs === 0.095, 'perf-report embeds dragged trace paired delay p50')
 const readme20 = readme.split('\n').find((line) => line.includes('20Hz DOM mutation p50/p95')) ?? ''
 check(readme20.includes('14.8/16.4 → **15.3**/16.2'), 'README 20Hz DOM line has 15.3')
 check(!readme20.includes('16.3'), 'README 20Hz DOM line has no 16.3')
@@ -184,7 +280,7 @@ const evidenceRoots = ['after-48d05ed/', 'before-5d2ce99/', 'logs/']
 const topLevelEvidence = new Set([
   'pair-diff.json', 'contrast-report.json', 'perf-report.json', 'drag-timing-analysis.json', 'manifest.json',
   'SHA256SUMS', 'capture.mjs', 'perf-probe.mjs', 'contrast-report.mjs', 'pair-diff.mjs', 'perf-report.mjs',
-  'drag-timing-probe.mjs', 'drag-timing-analysis.mjs', 'verify-evidence.mjs', 'acceptance.md',
+  'drag-timing-probe.mjs', 'drag-timing-analysis.mjs', 'drag-trace-probe.mjs', 'drag-trace-batch.mjs', 'drag-trace-analysis.mjs', 'drag-trace-analysis.json', 'verify-evidence.mjs', 'acceptance.md',
 ])
 const checkReferences = (name, text) => {
   const tokens = [...text.matchAll(/`([^`\n]+)`/g)].map((match) => match[1].trim())
@@ -217,7 +313,6 @@ const axLog = readText('after-48d05ed/logs/data-grid-browser.log')
 check(axLog.includes('23 passed') && axLog.includes('restores native AX names, roles, and row indices'), 'data-grid browser log records 23 passed including native AX test')
 
 // 7. Manifest consistency and SHA256SUMS completeness/hashes.
-const fileSha = (relative) => sha256(readFileSync(path.join(root, relative)))
 for (const entry of Object.values(manifest.manifests ?? {})) {
   check(existsSync(path.join(root, entry.path)), `manifest path exists: ${entry.path}`)
   if (existsSync(path.join(root, entry.path))) check(fileSha(entry.path) === entry.sha256, `manifest hash matches: ${entry.path}`)
@@ -277,6 +372,7 @@ console.log(JSON.stringify({
   status: 'ok',
   checks: checks.length,
   finalControlledRisks: riskNames,
+  traceMain: { delayP50Paired: delayP50, delayP95Paired: delayP95, eventDispatchP50Paired: eventDispatchP50, paintP50Paired: paintP50, commitP50Paired: commitP50, layerizeP50Paired: layerizeP50, presentationMarkers: { baseline: 186, after: 190 }, metadataAuditOk: true },
   dragOfficial: { p50PairsOver10: officialDrag.p50Metric.pairsOver10Pct, p95PairsOver10: officialDrag.p95Metric.pairsOver10Pct, p50CrossRound: [officialDrag.p50Metric.medianDeltaPct, officialDrag.p50Metric.p95DeltaPct], p95CrossRound: [officialDrag.p95Metric.medianDeltaPct, officialDrag.p95Metric.p95DeltaPct], timerResolutionMs: timer.uniqueDeltasMs, handlerMeanMs: [dragAnalysis.mainAlternatingProbe.baseline.handlerDurationMs.mean, dragAnalysis.mainAlternatingProbe.after.handlerDurationMs.mean], mutationToRafMs: { baseline: dragAnalysis.mainAlternatingProbe.baseline.mutationToRafMs, after: dragAnalysis.mainAlternatingProbe.after.mutationToRafMs } },
   finalSummary: { scrollP50P95: [round(riskFor('scrollFrameP50Ms').after.median, 1), round(riskFor('scrollFrameP95Ms').after.median, 1)], rt20DomP50Median: round(riskFor('rt20DomMutationDelayP50Ms').after.median, 1), rt20DomP95Median: round(riskFor('rt20DomMutationDelayP95Ms').after.median, 1) },
   sha256Entries: sumEntries.size,

@@ -88,8 +88,8 @@ const metricRiskNotes = {
   scrollFrameP95Ms: { classification: 'timing', explanation: 'Scroll frame p95 is sensitive to frame pacing.', retestCondition: 'Repeat alternating baseline/after rounds with the same trajectory.' },
   droppedFrames: { classification: 'structure', explanation: 'Dropped-frame estimate counts rAF intervals longer than one 60Hz period over the unchanged 210-frame trajectory.', retestCondition: 'Repeat alternating scroll rounds and verify row integrity/range mismatches.' },
   maxMountedRows: { classification: 'structure', explanation: 'Mounted rows are bounded by visible rows plus overscan.', retestCondition: 'Check per-round max mounted rows.' },
-  dragMoveToNextRafP50Ms: { classification: 'submillisecond-quantization', explanation: 'Official 5-pair alternating retest: per-round p50 exceeds 10% in 4/5 pairs (0 faster), cross-round median/p95 +50%/+100% (0.1→0.15ms / 0.1→0.2ms). Instrumented 10-pair probe: performance.now resolution is 0.1ms on this non-cross-origin-isolated page and all pointermove delays are multiples of 0.1ms; after shifts by <1 tick in the same-frame residual. Wrapped DataGrid pointermove handler duration is ~0.03ms mean in both variants, actual header mutation-to-rAF paint latency is not worse (12.6→11.3ms median, 16.1→14.9ms p95), and toggling content-visibility or clearing body drag styles does not remove the sub-tick offset while event spacing shifts both variants in the same quantized band. Timer resolution/frame scheduling dominates; no product code change.', retestCondition: 'Repeat alternating drag rounds with the instrumented probe and verify per-round p50/p95 paired counts, cross-round aggregate, timer resolution, handler duration, mutation-to-rAF paint, width delta, and final sizing.' },
-  dragMoveToNextRafP95Ms: { classification: 'submillisecond-quantization', explanation: 'Official 5-pair alternating retest: per-round p95 exceeds 10% in 2/5 pairs (0 faster), cross-round median 0% / p95 +48.3% (0.205→0.304ms). Instrumented 10-pair probe shows 0.1ms timer quantization, unchanged ~0.03ms handler duration, and real header mutation-to-rAF paint latency not worse; timer resolution/frame scheduling dominates. No product code change.', retestCondition: 'Repeat alternating drag rounds with the instrumented probe and verify per-round p50/p95 paired counts, cross-round p95, timer resolution, handler duration, mutation-to-rAF paint, and final sizing.' },
+  dragMoveToNextRafP50Ms: { classification: 'submillisecond-quantization', explanation: 'Official 5-pair alternating retest: per-round p50 exceeds 10% in 4/5 pairs (strict >10% faster 0), cross-round median/p95 +50%/+100% (0.1→0.15/0.1→0.2ms). Historical 10-pair probe: per-round p50 7/10 and p95 8/10 >10%; its 58 JSON files lack per-round loadavg/timestamps/order and are preserved without backfill. New round-four traced 10-pair alternating sampling (after-48d05ed/drag-trace/main, metadata per round) reproduces capture-to-rAF p50 0.2→0.3ms with absolute mean delta +0.095ms (10/10 pairs >10%); Chromium trace locates +0.097ms in pointermove EventDispatch (0.153→0.253ms) while wrapped DataGrid handler body mean is 0.027→0.035ms and rAF callback duration differs ~0.005ms. Resize-frame Paint total +1.4% (0/10 >10%); available AnimationFrame::Presentation marker is mixed (median 32.9→31.5ms, 24/400 moves lack marker; not physical display measurement); no reproducible Paint/Commit/presentation regression is established. Bilateral body-style controls (baseline natural/force-on, after natural/force-off) exclude body drag style as cause. Reproducible ~0.1ms EventDispatch overhead and higher main-thread Layerize/PaintArtifactCompositor work remain residual risks; rAF/mutation-to-rAF are scheduling proxies only; product runtime unchanged.', retestCondition: 'Repeat metadata-complete alternating traced drag rounds with bilateral body-style controls; verify per-round capture-to-rAF/EventDispatch absolute differences, Paint/Commit/AnimationFrame::Presentation marker distributions, marker availability, loadavg, timestamps, source/build hashes, width delta and final sizing.' },
+  dragMoveToNextRafP95Ms: { classification: 'submillisecond-quantization', explanation: 'Official 5-pair alternating retest: per-round p95 exceeds 10% in 2/5 pairs (0 pairs strictly >10% faster; one -2.4%), cross-round median 0% / p95 +48.3% (0.205→0.304ms). New round-four traced 10 pairs: per-round p95 0.305→0.400ms (10/10 >10%, absolute mean +0.097ms); trace locates the offset in EventDispatch, with Paint total +1.4% (0/10 >10%), mixed commit/presentation marker results, and bilateral body-style controls excluding body style. rAF callback is a scheduling proxy, not physical presentation; product runtime unchanged.', retestCondition: 'Repeat metadata-complete alternating traced drag rounds and verify per-round p50/p95 paired counts, EventDispatch/Paint/Commit/available presentation marker distributions, body-style controls, and final sizing.' },
   dragMutationToNextRafP50Ms: { classification: 'timing', explanation: 'Header style mutation-to-next-rAF measures rendered resize latency.', retestCondition: 'Repeat alternating drag rounds.' },
   dragMutationToNextRafP95Ms: { classification: 'timing', explanation: 'Header style mutation-to-next-rAF p95 measures rendered resize tail latency.', retestCondition: 'Repeat alternating drag rounds.' },
   rt250PublishToRafP50Ms: { classification: 'timing', explanation: 'Store publish-to-next-rAF includes rAF phase and scheduling; compare DOM mutation delay and tick count.', retestCondition: 'Repeat the 30s 250ms run and verify DOM mutation delay and ticks=120.' },
@@ -564,6 +564,32 @@ const report = {
   nodeBenchmark: evaluateBench(),
   stressShowcaseSceneB: evaluateStress(),
   dragTimingAnalysis: existsSync(path.join(root, 'drag-timing-analysis.json')) ? readJson(path.join(root, 'drag-timing-analysis.json')) : null,
+  dragTraceAnalysis: existsSync(path.join(root, 'drag-trace-analysis.json')) ? (() => {
+    const trace = readJson(path.join(root, 'drag-trace-analysis.json'))
+    return {
+      file: 'drag-trace-analysis.json',
+      schemaVersion: trace.schemaVersion,
+      sources: trace.sources,
+      mainRounds: trace.newTraceMain.metadataAudit.rounds,
+      bodyStyleRounds: trace.newBodyStyle.metadataAudit.rounds,
+      metadataAuditOk: trace.newTraceMain.metadataAudit.missingFields.length === 0 && trace.newBodyStyle.metadataAudit.missingFields.length === 0,
+      conclusions: trace.newTraceMain.conclusions,
+      bodyStyleConclusions: trace.newBodyStyle.conclusions,
+      oldTenPairMetadataGap: trace.oldTenPairProbe.historicalMetadataGap,
+      pairedDelay: {
+        p50: trace.newTraceMain.paired.captureToRafMs.perRoundP50,
+        p95: trace.newTraceMain.paired.captureToRafMs.perRoundP95,
+      },
+      tracePhases: {
+        eventDispatch: trace.newTraceMain.paired.eventDispatchDurationMs.perRoundP50,
+        handler: trace.newTraceMain.paired.handlerDurationMs.perRoundP50,
+        paint: trace.newTraceMain.paired.paintDurationMs.perRoundP50,
+        commit: trace.newTraceMain.paired.commitDurationMs.perRoundP50,
+        layerize: trace.newTraceMain.paired.layerizeMs.perRoundP50,
+        presentation: trace.newTraceMain.paired.captureToPresentationMs.perRoundP50,
+      },
+    }
+  })() : null,
 }
 writeFileSync(path.join(root, 'perf-report.json'), JSON.stringify(report, null, 2))
 console.log(JSON.stringify({

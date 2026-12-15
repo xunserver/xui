@@ -152,6 +152,14 @@ for (const name of ['keep', 'clear']) {
 const report = {
   generatedAt: new Date().toISOString(),
   sourceCodeSha: '48d05edcd0c555a7f1faae5fdec7cc28db447580',
+  historicalProbe: true,
+  supersededBy: 'drag-trace-analysis.json',
+  historicalMetadataGap: {
+    roundJsonFiles: 58,
+    missingPerRoundFields: ['loadavg', 'startedAt/timestamp', 'sequence/order', 'productSourceSha', 'fixtureBuildHash'],
+    bodyStyleControl: 'Round-three bodyDragStyleKeepVsClear contained after-side files only (port 14711); new drag-trace-analysis.json body-style batch has baseline and after conditions.',
+    action: 'Preserved as historical raw data; not backfilled with loadavg/timestamps/order.',
+  },
   fixture: '100000 × 12, rowHeight 28, viewport 1440×900, grid height 640, overscan 8, seed 81, stream 424242, public @xunserver/xui dist',
   protocol: 'Fresh Chromium per round; exact fixture drag sequence (price resize handle, 20 pointermove steps of +3px with 16ms spacing unless noted, pointerup); alternating baseline 5d2ce99 / after 48d05ed; isolated fixture servers 14710/14711; taskset 0-3. Same pointermove capture-to-rAF delay formula as collect-browser-perf.mjs, plus wrapped DataGrid pointermove handler duration, event-to-handler latency and MutationObserver header-style-to-rAF delay.',
   timerResolution: {
@@ -165,7 +173,7 @@ const report = {
     fiveAlternatingPairs: true,
     p50Metric: officialMetric('dragMoveToNextRafP50Ms'),
     p95Metric: officialMetric('dragMoveToNextRafP95Ms'),
-    note: 'Official 5-pair alternating round: per-round p50 exceeds 10% in 4/5 pairs (all worse) and per-round p95 exceeds 10% in 2/5 pairs; cross-round median/p95 aggregate deltas are +50%/+100% (p50 metric) and 0%/+48.3% (p95 metric). All absolute values are 0.05–0.305ms.',
+    note: 'Official 5-pair alternating round: per-round p50 exceeds 10% in 4/5 pairs (all worse) and per-round p95 exceeds 10% in 2/5 pairs (0 pairs strictly >10% faster; pair 2 is -2.4%); cross-round median/p95 aggregate deltas are +50%/+100% (p50 metric) and 0%/+48.3% (p95 metric). All absolute values are 0.05–0.305ms.',
   },
   mainAlternatingProbe: {
     pairs: pairedRows.length,
@@ -184,7 +192,7 @@ const report = {
       eventSpacingMs: spacingSummary,
       bodyDragStyleKeepVsClear: bodySummary,
     },
-    conclusion: 'Official 5-pair alternating controlled retest: per-round p50 exceeds 10% in 4/5 pairs (0 faster) and per-round p95 in 2/5 pairs (0 faster); cross-round median/p95 delta is +50%/+100% (p50 metric) and 0%/+48.3% (p95 metric). Instrumented 10-pair probe: the pointermove-to-next-rAF metric is quantized at 0.1ms on a non-cross-origin-isolated page; after moves by roughly one timer tick (0.05–0.1ms) in the same-frame residual, while wrapped DataGrid pointermove handler duration (mean ~0.03ms) and real header mutation-to-rAF paint latency are not worse (mutation median 12.6→11.3ms, p95 16.1→14.9ms). Toggling content-visibility or clearing the body drag style does not remove the sub-tick offset, and changing event spacing shifts both variants in the same quantized band. This is a timer-resolution/frame-scheduling effect rather than a reproducible product CPU/paint regression; no product code change was warranted.',
+    conclusion: 'Historical round-three probe only; superseded by drag-trace-analysis.json. rAF callbacks and mutation-to-rAF are scheduling proxies, not paint/commit/presentation measurements. The earlier real-paint, same-frame-residual, and bilateral-body-style claims are withdrawn; the 58 historical JSON files lack per-round loadavg/timestamps/order and are preserved without backfill. The old ten-pair probe shows systematic after offsets (p50 7/10 >10%, p95 8/10 >10%, absolute mean +0.05/+0.1215ms); round-four traced sampling (drag-trace-analysis.json) locates the persistent ~0.1ms offset in pointermove EventDispatch with bilateral metadata-complete body-style controls and measured Paint/Commit/available Presentation markers.',
   },
 }
 writeFileSync(path.join(root, 'drag-timing-analysis.json'), JSON.stringify(report, null, 2))

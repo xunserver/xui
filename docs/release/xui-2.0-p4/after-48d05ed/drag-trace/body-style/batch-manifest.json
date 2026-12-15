@@ -1,0 +1,738 @@
+{
+  "schemaVersion": 1,
+  "kind": "drag-trace-batch",
+  "label": "round4-body-style-bilateral-6-blocks",
+  "startedAt": "2026-12-15T16:52:09.209Z",
+  "endedAt": "2026-12-15T16:54:52.637Z",
+  "gitHeadAtStart": "454bc7261c32fe89e3dd2e3aff8aa74441d2eeaf",
+  "gitHeadAtEnd": "454bc7261c32fe89e3dd2e3aff8aa74441d2eeaf",
+  "driver": {
+    "file": "drag-trace-batch.mjs",
+    "sha256": "ab86d4550bffded430a3df1946867fbb82ffa79993a3901cb686769999c02251"
+  },
+  "probe": {
+    "file": "drag-trace-probe.mjs",
+    "sha256": "d4fa6d1268a8094663f39eefdf3fd1bef3d16f839e78d62f61b73e90f6d3dd6d"
+  },
+  "command": {
+    "argv": [
+      "--label",
+      "round4-body-style-bilateral-6-blocks",
+      "--outDir",
+      "docs/release/xui-2.0-p4/after-48d05ed/drag-trace/body-style",
+      "--mode",
+      "body-style",
+      "--controlBlocks",
+      "6",
+      "--baselineUrl",
+      "http://127.0.0.1:14710/?mode=perf&rows=100000&seed=81&rowHeight=28&height=640&overscan=8&streamSeed=424242",
+      "--afterUrl",
+      "http://127.0.0.1:14711/?mode=perf&rows=100000&seed=81&rowHeight=28&height=640&overscan=8&streamSeed=424242",
+      "--baselineFixture",
+      "/var/tmp/xui-p4-81-baseline-5d2ce99-20261214/fixture-dist",
+      "--afterFixture",
+      "/var/tmp/xui-p4-after-48d05ed/fixture-dist",
+      "--fixtureSource",
+      "/var/tmp/xui-p4-after-48d05ed/fixture-source",
+      "--baselineSha",
+      "5d2ce999990d53d77396937b6df602fb64682de9",
+      "--afterSha",
+      "48d05edcd0c555a7f1faae5fdec7cc28db447580"
+    ],
+    "taskset": "0-3"
+  },
+  "sourceShas": {
+    "baseline": "5d2ce999990d53d77396937b6df602fb64682de9",
+    "after": "48d05edcd0c555a7f1faae5fdec7cc28db447580"
+  },
+  "fixture": {
+    "baselineDist": "/var/tmp/xui-p4-81-baseline-5d2ce99-20261214/fixture-dist",
+    "afterDist": "/var/tmp/xui-p4-after-48d05ed/fixture-dist",
+    "source": "/var/tmp/xui-p4-after-48d05ed/fixture-source",
+    "baselineMainJsSha256": "1009d7e5b9170b20bdd1935c9e8dc4982e7ffd86d725d4c9355dc78a5f116462",
+    "afterMainJsSha256": "ccd6677e42701308382ba0d19350448a64892c42b5507054ee92e8510df42f9d"
+  },
+  "baselineUrl": "http://127.0.0.1:14710/?mode=perf&rows=100000&seed=81&rowHeight=28&height=640&overscan=8&streamSeed=424242",
+  "afterUrl": "http://127.0.0.1:14711/?mode=perf&rows=100000&seed=81&rowHeight=28&height=640&overscan=8&streamSeed=424242",
+  "order": [
+    {
+      "sequence": 1,
+      "fileName": "body-style-block-01-1-baseline-natural.json",
+      "fileSha256": "b3aeb1e34ae5e5b3c0c128c0fd1936e66e1378c0a7198387d88b55404ae2e543",
+      "variant": "baseline",
+      "bodyStyle": "natural",
+      "pair": 1,
+      "orderPosition": "block-1-position-1-of-4-baseline-natural-first",
+      "startedAt": "2026-12-15T16:52:09.486Z",
+      "endedAt": "2026-12-15T16:52:11.614Z",
+      "elapsedMs": 6747,
+      "loadavgBefore": [
+        1.22,
+        0.67,
+        0.78
+      ],
+      "loadavgAfter": [
+        1.29,
+        0.69,
+        0.79
+      ],
+      "productSourceSha": "5d2ce999990d53d77396937b6df602fb64682de9",
+      "fixtureBuildHash": "2d134ad58204d12ddd08ae8a9e76cfffbcd43f7808e264aa02f1268d53cd578c"
+    },
+    {
+      "sequence": 2,
+      "fileName": "body-style-block-01-2-baseline-force-on.json",
+      "fileSha256": "14e0694df523b06819a8fbd6f83c5657e45976e1b11c4d0b40dd890ad59a231f",
+      "variant": "baseline",
+      "bodyStyle": "force-on",
+      "pair": 1,
+      "orderPosition": "block-1-position-2-of-4-baseline-natural-first",
+      "startedAt": "2026-12-15T16:52:16.231Z",
+      "endedAt": "2026-12-15T16:52:18.484Z",
+      "elapsedMs": 6817,
+      "loadavgBefore": [
+        1.18,
+        0.68,
+        0.78
+      ],
+      "loadavgAfter": [
+        1.18,
+        0.68,
+        0.78
+      ],
+      "productSourceSha": "5d2ce999990d53d77396937b6df602fb64682de9",
+      "fixtureBuildHash": "2d134ad58204d12ddd08ae8a9e76cfffbcd43f7808e264aa02f1268d53cd578c"
+    },
+    {
+      "sequence": 3,
+      "fileName": "body-style-block-01-3-after-natural.json",
+      "fileSha256": "3373bcee56f7ce5e18d0a5aa4ff79b378edce16d4c21970af187b0494a2bebcd",
+      "variant": "after",
+      "bodyStyle": "natural",
+      "pair": 1,
+      "orderPosition": "block-1-position-3-of-4-baseline-natural-first",
+      "startedAt": "2026-12-15T16:52:23.050Z",
+      "endedAt": "2026-12-15T16:52:24.921Z",
+      "elapsedMs": 6788,
+      "loadavgBefore": [
+        1.33,
+        0.72,
+        0.79
+      ],
+      "loadavgAfter": [
+        1.33,
+        0.72,
+        0.79
+      ],
+      "productSourceSha": "48d05edcd0c555a7f1faae5fdec7cc28db447580",
+      "fixtureBuildHash": "b78c1e13ee03fcf110fb9794faf575818ffc8247d600cc16c86a4b33760495e2"
+    },
+    {
+      "sequence": 4,
+      "fileName": "body-style-block-01-4-after-force-off.json",
+      "fileSha256": "9e5536b791c0485753fe5ebd5f14431f7e4a0355deff724bf86a6830e0010658",
+      "variant": "after",
+      "bodyStyle": "force-off",
+      "pair": 1,
+      "orderPosition": "block-1-position-4-of-4-baseline-natural-first",
+      "startedAt": "2026-12-15T16:52:29.844Z",
+      "endedAt": "2026-12-15T16:52:31.759Z",
+      "elapsedMs": 6825,
+      "loadavgBefore": [
+        1.22,
+        0.71,
+        0.79
+      ],
+      "loadavgAfter": [
+        1.12,
+        0.69,
+        0.79
+      ],
+      "productSourceSha": "48d05edcd0c555a7f1faae5fdec7cc28db447580",
+      "fixtureBuildHash": "b78c1e13ee03fcf110fb9794faf575818ffc8247d600cc16c86a4b33760495e2"
+    },
+    {
+      "sequence": 5,
+      "fileName": "body-style-block-02-1-after-force-off.json",
+      "fileSha256": "1c1c7427c307cb4c506ebc1ed84e13eb3ec30844170a25cd4cf41f89e5305be6",
+      "variant": "after",
+      "bodyStyle": "force-off",
+      "pair": 2,
+      "orderPosition": "block-2-position-1-of-4-after-force-off-first",
+      "startedAt": "2026-12-15T16:52:36.683Z",
+      "endedAt": "2026-12-15T16:52:38.661Z",
+      "elapsedMs": 6868,
+      "loadavgBefore": [
+        1.03,
+        0.68,
+        0.78
+      ],
+      "loadavgAfter": [
+        1.03,
+        0.68,
+        0.78
+      ],
+      "productSourceSha": "48d05edcd0c555a7f1faae5fdec7cc28db447580",
+      "fixtureBuildHash": "b78c1e13ee03fcf110fb9794faf575818ffc8247d600cc16c86a4b33760495e2"
+    },
+    {
+      "sequence": 6,
+      "fileName": "body-style-block-02-2-after-natural.json",
+      "fileSha256": "6fdc2795429f5cccb003d86a0c184a592938c9ac9d386f17ae70f14248634d0b",
+      "variant": "after",
+      "bodyStyle": "natural",
+      "pair": 2,
+      "orderPosition": "block-2-position-2-of-4-after-force-off-first",
+      "startedAt": "2026-12-15T16:52:43.536Z",
+      "endedAt": "2026-12-15T16:52:45.423Z",
+      "elapsedMs": 6802,
+      "loadavgBefore": [
+        0.95,
+        0.67,
+        0.78
+      ],
+      "loadavgAfter": [
+        0.95,
+        0.67,
+        0.78
+      ],
+      "productSourceSha": "48d05edcd0c555a7f1faae5fdec7cc28db447580",
+      "fixtureBuildHash": "b78c1e13ee03fcf110fb9794faf575818ffc8247d600cc16c86a4b33760495e2"
+    },
+    {
+      "sequence": 7,
+      "fileName": "body-style-block-02-3-baseline-force-on.json",
+      "fileSha256": "84535fd945996f8864b68f84e97f24b696ce194ff1090251e2002b192863eb09",
+      "variant": "baseline",
+      "bodyStyle": "force-on",
+      "pair": 2,
+      "orderPosition": "block-2-position-3-of-4-after-force-off-first",
+      "startedAt": "2026-12-15T16:52:50.342Z",
+      "endedAt": "2026-12-15T16:52:52.678Z",
+      "elapsedMs": 6895,
+      "loadavgBefore": [
+        0.87,
+        0.66,
+        0.77
+      ],
+      "loadavgAfter": [
+        1.45,
+        0.78,
+        0.81
+      ],
+      "productSourceSha": "5d2ce999990d53d77396937b6df602fb64682de9",
+      "fixtureBuildHash": "2d134ad58204d12ddd08ae8a9e76cfffbcd43f7808e264aa02f1268d53cd578c"
+    },
+    {
+      "sequence": 8,
+      "fileName": "body-style-block-02-4-baseline-natural.json",
+      "fileSha256": "3e4dbf9cd5a2fdad35dfb299e3f3dd1847229e42113cd90bf418f9011be21a55",
+      "variant": "baseline",
+      "bodyStyle": "natural",
+      "pair": 2,
+      "orderPosition": "block-2-position-4-of-4-after-force-off-first",
+      "startedAt": "2026-12-15T16:52:57.239Z",
+      "endedAt": "2026-12-15T16:52:59.370Z",
+      "elapsedMs": 6747,
+      "loadavgBefore": [
+        1.33,
+        0.77,
+        0.81
+      ],
+      "loadavgAfter": [
+        1.33,
+        0.77,
+        0.81
+      ],
+      "productSourceSha": "5d2ce999990d53d77396937b6df602fb64682de9",
+      "fixtureBuildHash": "2d134ad58204d12ddd08ae8a9e76cfffbcd43f7808e264aa02f1268d53cd578c"
+    },
+    {
+      "sequence": 9,
+      "fileName": "body-style-block-03-1-baseline-natural.json",
+      "fileSha256": "b36d6c745df65a8ae3f2d0133497510d89865d1eae0f2faf6b1560874fde1542",
+      "variant": "baseline",
+      "bodyStyle": "natural",
+      "pair": 3,
+      "orderPosition": "block-3-position-1-of-4-baseline-natural-first",
+      "startedAt": "2026-12-15T16:53:03.996Z",
+      "endedAt": "2026-12-15T16:53:06.126Z",
+      "elapsedMs": 6762,
+      "loadavgBefore": [
+        1.22,
+        0.76,
+        0.8
+      ],
+      "loadavgAfter": [
+        1.69,
+        0.86,
+        0.84
+      ],
+      "productSourceSha": "5d2ce999990d53d77396937b6df602fb64682de9",
+      "fixtureBuildHash": "2d134ad58204d12ddd08ae8a9e76cfffbcd43f7808e264aa02f1268d53cd578c"
+    },
+    {
+      "sequence": 10,
+      "fileName": "body-style-block-03-2-baseline-force-on.json",
+      "fileSha256": "73bd2d9ef61b6914ad4ae1a5a266d706b8d9a5c894779c722bfb34baea8b25c2",
+      "variant": "baseline",
+      "bodyStyle": "force-on",
+      "pair": 3,
+      "orderPosition": "block-3-position-2-of-4-baseline-natural-first",
+      "startedAt": "2026-12-15T16:53:10.756Z",
+      "endedAt": "2026-12-15T16:53:13.016Z",
+      "elapsedMs": 6823,
+      "loadavgBefore": [
+        1.69,
+        0.86,
+        0.84
+      ],
+      "loadavgAfter": [
+        1.63,
+        0.86,
+        0.84
+      ],
+      "productSourceSha": "5d2ce999990d53d77396937b6df602fb64682de9",
+      "fixtureBuildHash": "2d134ad58204d12ddd08ae8a9e76cfffbcd43f7808e264aa02f1268d53cd578c"
+    },
+    {
+      "sequence": 11,
+      "fileName": "body-style-block-03-3-after-natural.json",
+      "fileSha256": "82208bd41a40d9e04ed942fbac604c1c512c9e17079650338e36e6e6faa797a1",
+      "variant": "after",
+      "bodyStyle": "natural",
+      "pair": 3,
+      "orderPosition": "block-3-position-3-of-4-baseline-natural-first",
+      "startedAt": "2026-12-15T16:53:17.579Z",
+      "endedAt": "2026-12-15T16:53:19.475Z",
+      "elapsedMs": 6815,
+      "loadavgBefore": [
+        1.58,
+        0.86,
+        0.84
+      ],
+      "loadavgAfter": [
+        1.58,
+        0.86,
+        0.84
+      ],
+      "productSourceSha": "48d05edcd0c555a7f1faae5fdec7cc28db447580",
+      "fixtureBuildHash": "b78c1e13ee03fcf110fb9794faf575818ffc8247d600cc16c86a4b33760495e2"
+    },
+    {
+      "sequence": 12,
+      "fileName": "body-style-block-03-4-after-force-off.json",
+      "fileSha256": "e880a11855cf1fd551c2992520dba224a19a7ddf016a3065f84eac14d7cb050d",
+      "variant": "after",
+      "bodyStyle": "force-off",
+      "pair": 3,
+      "orderPosition": "block-3-position-4-of-4-baseline-natural-first",
+      "startedAt": "2026-12-15T16:53:24.391Z",
+      "endedAt": "2026-12-15T16:53:26.328Z",
+      "elapsedMs": 6846,
+      "loadavgBefore": [
+        1.45,
+        0.85,
+        0.83
+      ],
+      "loadavgAfter": [
+        1.34,
+        0.84,
+        0.83
+      ],
+      "productSourceSha": "48d05edcd0c555a7f1faae5fdec7cc28db447580",
+      "fixtureBuildHash": "b78c1e13ee03fcf110fb9794faf575818ffc8247d600cc16c86a4b33760495e2"
+    },
+    {
+      "sequence": 13,
+      "fileName": "body-style-block-04-1-after-force-off.json",
+      "fileSha256": "879b14ede8c613679b12b39aeac8f02af2c7f385dc2391712a12455c84a93832",
+      "variant": "after",
+      "bodyStyle": "force-off",
+      "pair": 4,
+      "orderPosition": "block-4-position-1-of-4-after-force-off-first",
+      "startedAt": "2026-12-15T16:53:31.238Z",
+      "endedAt": "2026-12-15T16:53:33.186Z",
+      "elapsedMs": 6847,
+      "loadavgBefore": [
+        1.23,
+        0.82,
+        0.82
+      ],
+      "loadavgAfter": [
+        1.23,
+        0.82,
+        0.82
+      ],
+      "productSourceSha": "48d05edcd0c555a7f1faae5fdec7cc28db447580",
+      "fixtureBuildHash": "b78c1e13ee03fcf110fb9794faf575818ffc8247d600cc16c86a4b33760495e2"
+    },
+    {
+      "sequence": 14,
+      "fileName": "body-style-block-04-2-after-natural.json",
+      "fileSha256": "8082fa1982f025a8851dbcca8143cc2bda65a73ad32ce3167bc2626f6235e7b4",
+      "variant": "after",
+      "bodyStyle": "natural",
+      "pair": 4,
+      "orderPosition": "block-4-position-2-of-4-after-force-off-first",
+      "startedAt": "2026-12-15T16:53:38.087Z",
+      "endedAt": "2026-12-15T16:53:39.990Z",
+      "elapsedMs": 6819,
+      "loadavgBefore": [
+        1.21,
+        0.83,
+        0.83
+      ],
+      "loadavgAfter": [
+        1.21,
+        0.83,
+        0.83
+      ],
+      "productSourceSha": "48d05edcd0c555a7f1faae5fdec7cc28db447580",
+      "fixtureBuildHash": "b78c1e13ee03fcf110fb9794faf575818ffc8247d600cc16c86a4b33760495e2"
+    },
+    {
+      "sequence": 15,
+      "fileName": "body-style-block-04-3-baseline-force-on.json",
+      "fileSha256": "024219704b5ec97017a660e800c8be9932c533fe961be9d7c94b0858e7a82b62",
+      "variant": "baseline",
+      "bodyStyle": "force-on",
+      "pair": 4,
+      "orderPosition": "block-4-position-3-of-4-after-force-off-first",
+      "startedAt": "2026-12-15T16:53:44.909Z",
+      "endedAt": "2026-12-15T16:53:47.163Z",
+      "elapsedMs": 6828,
+      "loadavgBefore": [
+        1.11,
+        0.81,
+        0.82
+      ],
+      "loadavgAfter": [
+        1.26,
+        0.85,
+        0.83
+      ],
+      "productSourceSha": "5d2ce999990d53d77396937b6df602fb64682de9",
+      "fixtureBuildHash": "2d134ad58204d12ddd08ae8a9e76cfffbcd43f7808e264aa02f1268d53cd578c"
+    },
+    {
+      "sequence": 16,
+      "fileName": "body-style-block-04-4-baseline-natural.json",
+      "fileSha256": "df77ccbd557465bf94f8b3f83514db9da60e549641ef08507871fedb889920a5",
+      "variant": "baseline",
+      "bodyStyle": "natural",
+      "pair": 4,
+      "orderPosition": "block-4-position-4-of-4-after-force-off-first",
+      "startedAt": "2026-12-15T16:53:51.732Z",
+      "endedAt": "2026-12-15T16:53:53.908Z",
+      "elapsedMs": 6783,
+      "loadavgBefore": [
+        1.16,
+        0.83,
+        0.83
+      ],
+      "loadavgAfter": [
+        1.16,
+        0.83,
+        0.83
+      ],
+      "productSourceSha": "5d2ce999990d53d77396937b6df602fb64682de9",
+      "fixtureBuildHash": "2d134ad58204d12ddd08ae8a9e76cfffbcd43f7808e264aa02f1268d53cd578c"
+    },
+    {
+      "sequence": 17,
+      "fileName": "body-style-block-05-1-baseline-natural.json",
+      "fileSha256": "abad91103210e9a88c745c9c52df3cb56bf2cdbbf459dd309cdfcc54c299dbde",
+      "variant": "baseline",
+      "bodyStyle": "natural",
+      "pair": 5,
+      "orderPosition": "block-5-position-1-of-4-baseline-natural-first",
+      "startedAt": "2026-12-15T16:53:58.518Z",
+      "endedAt": "2026-12-15T16:54:00.648Z",
+      "elapsedMs": 6750,
+      "loadavgBefore": [
+        1.15,
+        0.84,
+        0.83
+      ],
+      "loadavgAfter": [
+        1.15,
+        0.84,
+        0.83
+      ],
+      "productSourceSha": "5d2ce999990d53d77396937b6df602fb64682de9",
+      "fixtureBuildHash": "2d134ad58204d12ddd08ae8a9e76cfffbcd43f7808e264aa02f1268d53cd578c"
+    },
+    {
+      "sequence": 18,
+      "fileName": "body-style-block-05-2-baseline-force-on.json",
+      "fileSha256": "e53b97b754564666e2a7f17b4be798f7902868f56181d4d1d579e8ee6bc27c9b",
+      "variant": "baseline",
+      "bodyStyle": "force-on",
+      "pair": 5,
+      "orderPosition": "block-5-position-2-of-4-baseline-natural-first",
+      "startedAt": "2026-12-15T16:54:05.270Z",
+      "endedAt": "2026-12-15T16:54:07.492Z",
+      "elapsedMs": 6798,
+      "loadavgBefore": [
+        1.06,
+        0.82,
+        0.82
+      ],
+      "loadavgAfter": [
+        1.13,
+        0.84,
+        0.83
+      ],
+      "productSourceSha": "5d2ce999990d53d77396937b6df602fb64682de9",
+      "fixtureBuildHash": "2d134ad58204d12ddd08ae8a9e76cfffbcd43f7808e264aa02f1268d53cd578c"
+    },
+    {
+      "sequence": 19,
+      "fileName": "body-style-block-05-3-after-natural.json",
+      "fileSha256": "5422a4226ae0b46e455dac237f1ab741c213ad36c138d6c653e102d8f409d98d",
+      "variant": "after",
+      "bodyStyle": "natural",
+      "pair": 5,
+      "orderPosition": "block-5-position-3-of-4-baseline-natural-first",
+      "startedAt": "2026-12-15T16:54:12.060Z",
+      "endedAt": "2026-12-15T16:54:13.969Z",
+      "elapsedMs": 6824,
+      "loadavgBefore": [
+        1.04,
+        0.83,
+        0.82
+      ],
+      "loadavgAfter": [
+        1.04,
+        0.83,
+        0.82
+      ],
+      "productSourceSha": "48d05edcd0c555a7f1faae5fdec7cc28db447580",
+      "fixtureBuildHash": "b78c1e13ee03fcf110fb9794faf575818ffc8247d600cc16c86a4b33760495e2"
+    },
+    {
+      "sequence": 20,
+      "fileName": "body-style-block-05-4-after-force-off.json",
+      "fileSha256": "8cf4155a737838252c79edea2ffe425c0b20233f194a9441225a0abf84e1da72",
+      "variant": "after",
+      "bodyStyle": "force-off",
+      "pair": 5,
+      "orderPosition": "block-5-position-4-of-4-baseline-natural-first",
+      "startedAt": "2026-12-15T16:54:18.888Z",
+      "endedAt": "2026-12-15T16:54:20.811Z",
+      "elapsedMs": 6827,
+      "loadavgBefore": [
+        0.96,
+        0.81,
+        0.82
+      ],
+      "loadavgAfter": [
+        0.96,
+        0.81,
+        0.82
+      ],
+      "productSourceSha": "48d05edcd0c555a7f1faae5fdec7cc28db447580",
+      "fixtureBuildHash": "b78c1e13ee03fcf110fb9794faf575818ffc8247d600cc16c86a4b33760495e2"
+    },
+    {
+      "sequence": 21,
+      "fileName": "body-style-block-06-1-after-force-off.json",
+      "fileSha256": "b90c9777dac0f5793df137d7499a9f13a34802d53027554ba4aa9c8cea6d5a67",
+      "variant": "after",
+      "bodyStyle": "force-off",
+      "pair": 6,
+      "orderPosition": "block-6-position-1-of-4-after-force-off-first",
+      "startedAt": "2026-12-15T16:54:25.715Z",
+      "endedAt": "2026-12-15T16:54:27.649Z",
+      "elapsedMs": 6833,
+      "loadavgBefore": [
+        1.52,
+        0.93,
+        0.86
+      ],
+      "loadavgAfter": [
+        1.48,
+        0.93,
+        0.86
+      ],
+      "productSourceSha": "48d05edcd0c555a7f1faae5fdec7cc28db447580",
+      "fixtureBuildHash": "b78c1e13ee03fcf110fb9794faf575818ffc8247d600cc16c86a4b33760495e2"
+    },
+    {
+      "sequence": 22,
+      "fileName": "body-style-block-06-2-after-natural.json",
+      "fileSha256": "008fd152f793ab85df9821151aab3f13b27ea2e09afba9d182a2033e1de5c2c8",
+      "variant": "after",
+      "bodyStyle": "natural",
+      "pair": 6,
+      "orderPosition": "block-6-position-2-of-4-after-force-off-first",
+      "startedAt": "2026-12-15T16:54:32.544Z",
+      "endedAt": "2026-12-15T16:54:34.411Z",
+      "elapsedMs": 6783,
+      "loadavgBefore": [
+        1.36,
+        0.92,
+        0.85
+      ],
+      "loadavgAfter": [
+        1.36,
+        0.92,
+        0.85
+      ],
+      "productSourceSha": "48d05edcd0c555a7f1faae5fdec7cc28db447580",
+      "fixtureBuildHash": "b78c1e13ee03fcf110fb9794faf575818ffc8247d600cc16c86a4b33760495e2"
+    },
+    {
+      "sequence": 23,
+      "fileName": "body-style-block-06-3-baseline-force-on.json",
+      "fileSha256": "631179d61eb4ef3284ee88c8241956012034dc3ac5f3f2dad0245e54b0b77a9e",
+      "variant": "baseline",
+      "bodyStyle": "force-on",
+      "pair": 6,
+      "orderPosition": "block-6-position-3-of-4-after-force-off-first",
+      "startedAt": "2026-12-15T16:54:39.334Z",
+      "endedAt": "2026-12-15T16:54:41.574Z",
+      "elapsedMs": 6815,
+      "loadavgBefore": [
+        1.25,
+        0.9,
+        0.85
+      ],
+      "loadavgAfter": [
+        1.23,
+        0.91,
+        0.85
+      ],
+      "productSourceSha": "5d2ce999990d53d77396937b6df602fb64682de9",
+      "fixtureBuildHash": "2d134ad58204d12ddd08ae8a9e76cfffbcd43f7808e264aa02f1268d53cd578c"
+    },
+    {
+      "sequence": 24,
+      "fileName": "body-style-block-06-4-baseline-natural.json",
+      "fileSha256": "d2b0558795c1a3c0c3063f740db52407819ad6311b528331a0660f1d80ae10c8",
+      "variant": "baseline",
+      "bodyStyle": "natural",
+      "pair": 6,
+      "orderPosition": "block-6-position-4-of-4-after-force-off-first",
+      "startedAt": "2026-12-15T16:54:46.144Z",
+      "endedAt": "2026-12-15T16:54:48.297Z",
+      "elapsedMs": 6763,
+      "loadavgBefore": [
+        1.21,
+        0.91,
+        0.85
+      ],
+      "loadavgAfter": [
+        1.21,
+        0.91,
+        0.85
+      ],
+      "productSourceSha": "5d2ce999990d53d77396937b6df602fb64682de9",
+      "fixtureBuildHash": "2d134ad58204d12ddd08ae8a9e76cfffbcd43f7808e264aa02f1268d53cd578c"
+    }
+  ],
+  "files": [
+    {
+      "name": "body-style-block-01-1-baseline-natural.json",
+      "sha256": "b3aeb1e34ae5e5b3c0c128c0fd1936e66e1378c0a7198387d88b55404ae2e543"
+    },
+    {
+      "name": "body-style-block-01-2-baseline-force-on.json",
+      "sha256": "14e0694df523b06819a8fbd6f83c5657e45976e1b11c4d0b40dd890ad59a231f"
+    },
+    {
+      "name": "body-style-block-01-3-after-natural.json",
+      "sha256": "3373bcee56f7ce5e18d0a5aa4ff79b378edce16d4c21970af187b0494a2bebcd"
+    },
+    {
+      "name": "body-style-block-01-4-after-force-off.json",
+      "sha256": "9e5536b791c0485753fe5ebd5f14431f7e4a0355deff724bf86a6830e0010658"
+    },
+    {
+      "name": "body-style-block-02-1-after-force-off.json",
+      "sha256": "1c1c7427c307cb4c506ebc1ed84e13eb3ec30844170a25cd4cf41f89e5305be6"
+    },
+    {
+      "name": "body-style-block-02-2-after-natural.json",
+      "sha256": "6fdc2795429f5cccb003d86a0c184a592938c9ac9d386f17ae70f14248634d0b"
+    },
+    {
+      "name": "body-style-block-02-3-baseline-force-on.json",
+      "sha256": "84535fd945996f8864b68f84e97f24b696ce194ff1090251e2002b192863eb09"
+    },
+    {
+      "name": "body-style-block-02-4-baseline-natural.json",
+      "sha256": "3e4dbf9cd5a2fdad35dfb299e3f3dd1847229e42113cd90bf418f9011be21a55"
+    },
+    {
+      "name": "body-style-block-03-1-baseline-natural.json",
+      "sha256": "b36d6c745df65a8ae3f2d0133497510d89865d1eae0f2faf6b1560874fde1542"
+    },
+    {
+      "name": "body-style-block-03-2-baseline-force-on.json",
+      "sha256": "73bd2d9ef61b6914ad4ae1a5a266d706b8d9a5c894779c722bfb34baea8b25c2"
+    },
+    {
+      "name": "body-style-block-03-3-after-natural.json",
+      "sha256": "82208bd41a40d9e04ed942fbac604c1c512c9e17079650338e36e6e6faa797a1"
+    },
+    {
+      "name": "body-style-block-03-4-after-force-off.json",
+      "sha256": "e880a11855cf1fd551c2992520dba224a19a7ddf016a3065f84eac14d7cb050d"
+    },
+    {
+      "name": "body-style-block-04-1-after-force-off.json",
+      "sha256": "879b14ede8c613679b12b39aeac8f02af2c7f385dc2391712a12455c84a93832"
+    },
+    {
+      "name": "body-style-block-04-2-after-natural.json",
+      "sha256": "8082fa1982f025a8851dbcca8143cc2bda65a73ad32ce3167bc2626f6235e7b4"
+    },
+    {
+      "name": "body-style-block-04-3-baseline-force-on.json",
+      "sha256": "024219704b5ec97017a660e800c8be9932c533fe961be9d7c94b0858e7a82b62"
+    },
+    {
+      "name": "body-style-block-04-4-baseline-natural.json",
+      "sha256": "df77ccbd557465bf94f8b3f83514db9da60e549641ef08507871fedb889920a5"
+    },
+    {
+      "name": "body-style-block-05-1-baseline-natural.json",
+      "sha256": "abad91103210e9a88c745c9c52df3cb56bf2cdbbf459dd309cdfcc54c299dbde"
+    },
+    {
+      "name": "body-style-block-05-2-baseline-force-on.json",
+      "sha256": "e53b97b754564666e2a7f17b4be798f7902868f56181d4d1d579e8ee6bc27c9b"
+    },
+    {
+      "name": "body-style-block-05-3-after-natural.json",
+      "sha256": "5422a4226ae0b46e455dac237f1ab741c213ad36c138d6c653e102d8f409d98d"
+    },
+    {
+      "name": "body-style-block-05-4-after-force-off.json",
+      "sha256": "8cf4155a737838252c79edea2ffe425c0b20233f194a9441225a0abf84e1da72"
+    },
+    {
+      "name": "body-style-block-06-1-after-force-off.json",
+      "sha256": "b90c9777dac0f5793df137d7499a9f13a34802d53027554ba4aa9c8cea6d5a67"
+    },
+    {
+      "name": "body-style-block-06-2-after-natural.json",
+      "sha256": "008fd152f793ab85df9821151aab3f13b27ea2e09afba9d182a2033e1de5c2c8"
+    },
+    {
+      "name": "body-style-block-06-3-baseline-force-on.json",
+      "sha256": "631179d61eb4ef3284ee88c8241956012034dc3ac5f3f2dad0245e54b0b77a9e"
+    },
+    {
+      "name": "body-style-block-06-4-baseline-natural.json",
+      "sha256": "d2b0558795c1a3c0c3063f740db52407819ad6311b528331a0660f1d80ae10c8"
+    }
+  ],
+  "endedLoadavg": [
+    1.12,
+    0.89,
+    0.85
+  ]
+}

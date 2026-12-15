@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T15:55:49.075Z",
+  "generatedAt": "2026-12-15T17:02:52.242Z",
   "issue": 81,
   "versions": {
     "baselineCodeSha": "5d2ce999990d53d77396937b6df602fb64682de9",
@@ -2241,8 +2241,8 @@
           "pairedAfterWorseCount": 4,
           "pairedAfterFasterCount": 0,
           "pairedSummary": "pair1: 0.05→0.2 (300%); pair2: 0.1→0.2 (100%); pair3: 0.1→0.15 (50%); pair4: 0.1→0.15 (50%); pair5: 0.1→0.1 (0%)",
-          "explanation": "Official 5-pair alternating retest: per-round p50 exceeds 10% in 4/5 pairs (0 faster), cross-round median/p95 +50%/+100% (0.1→0.15ms / 0.1→0.2ms). Instrumented 10-pair probe: performance.now resolution is 0.1ms on this non-cross-origin-isolated page and all pointermove delays are multiples of 0.1ms; after shifts by <1 tick in the same-frame residual. Wrapped DataGrid pointermove handler duration is ~0.03ms mean in both variants, actual header mutation-to-rAF paint latency is not worse (12.6→11.3ms median, 16.1→14.9ms p95), and toggling content-visibility or clearing body drag styles does not remove the sub-tick offset while event spacing shifts both variants in the same quantized band. Timer resolution/frame scheduling dominates; no product code change.",
-          "retestCondition": "Repeat alternating drag rounds with the instrumented probe and verify per-round p50/p95 paired counts, cross-round aggregate, timer resolution, handler duration, mutation-to-rAF paint, width delta, and final sizing.",
+          "explanation": "Official 5-pair alternating retest: per-round p50 exceeds 10% in 4/5 pairs (strict >10% faster 0), cross-round median/p95 +50%/+100% (0.1→0.15/0.1→0.2ms). Historical 10-pair probe: per-round p50 7/10 and p95 8/10 >10%; its 58 JSON files lack per-round loadavg/timestamps/order and are preserved without backfill. New round-four traced 10-pair alternating sampling (after-48d05ed/drag-trace/main, metadata per round) reproduces capture-to-rAF p50 0.2→0.3ms with absolute mean delta +0.095ms (10/10 pairs >10%); Chromium trace locates +0.097ms in pointermove EventDispatch (0.153→0.253ms) while wrapped DataGrid handler body mean is 0.027→0.035ms and rAF callback duration differs ~0.005ms. Resize-frame Paint total +1.4% (0/10 >10%); available AnimationFrame::Presentation marker is mixed (median 32.9→31.5ms, 24/400 moves lack marker; not physical display measurement); no reproducible Paint/Commit/presentation regression is established. Bilateral body-style controls (baseline natural/force-on, after natural/force-off) exclude body drag style as cause. Reproducible ~0.1ms EventDispatch overhead and higher main-thread Layerize/PaintArtifactCompositor work remain residual risks; rAF/mutation-to-rAF are scheduling proxies only; product runtime unchanged.",
+          "retestCondition": "Repeat metadata-complete alternating traced drag rounds with bilateral body-style controls; verify per-round capture-to-rAF/EventDispatch absolute differences, Paint/Commit/AnimationFrame::Presentation marker distributions, marker availability, loadavg, timestamps, source/build hashes, width delta and final sizing.",
           "disposition": "explained-submillisecond-quantization"
         },
         {
@@ -2280,8 +2280,8 @@
           "pairedAfterWorseCount": 2,
           "pairedAfterFasterCount": 0,
           "pairedSummary": "pair1: 0.2→0.3 (50%); pair2: 0.205→0.2 (-2.4%); pair3: 0.2→0.205 (2.5%); pair4: 0.205→0.205 (0%); pair5: 0.205→0.305 (48.8%)",
-          "explanation": "Official 5-pair alternating retest: per-round p95 exceeds 10% in 2/5 pairs (0 faster), cross-round median 0% / p95 +48.3% (0.205→0.304ms). Instrumented 10-pair probe shows 0.1ms timer quantization, unchanged ~0.03ms handler duration, and real header mutation-to-rAF paint latency not worse; timer resolution/frame scheduling dominates. No product code change.",
-          "retestCondition": "Repeat alternating drag rounds with the instrumented probe and verify per-round p50/p95 paired counts, cross-round p95, timer resolution, handler duration, mutation-to-rAF paint, and final sizing.",
+          "explanation": "Official 5-pair alternating retest: per-round p95 exceeds 10% in 2/5 pairs (0 pairs strictly >10% faster; one -2.4%), cross-round median 0% / p95 +48.3% (0.205→0.304ms). New round-four traced 10 pairs: per-round p95 0.305→0.400ms (10/10 >10%, absolute mean +0.097ms); trace locates the offset in EventDispatch, with Paint total +1.4% (0/10 >10%), mixed commit/presentation marker results, and bilateral body-style controls excluding body style. rAF callback is a scheduling proxy, not physical presentation; product runtime unchanged.",
+          "retestCondition": "Repeat metadata-complete alternating traced drag rounds and verify per-round p50/p95 paired counts, EventDispatch/Paint/Commit/available presentation marker distributions, body-style controls, and final sizing.",
           "disposition": "explained-submillisecond-quantization"
         },
         {
@@ -4373,8 +4373,8 @@
           "pairedAfterWorseCount": 4,
           "pairedAfterFasterCount": 0,
           "pairedSummary": "pair1: 0.1→0.2 (100%); pair2: 0.1→0.2 (100%); pair3: 0.1→0.15 (50%); pair4: 0.1→0.1 (0%); pair5: 0.1→0.2 (100%)",
-          "explanation": "Official 5-pair alternating retest: per-round p50 exceeds 10% in 4/5 pairs (0 faster), cross-round median/p95 +50%/+100% (0.1→0.15ms / 0.1→0.2ms). Instrumented 10-pair probe: performance.now resolution is 0.1ms on this non-cross-origin-isolated page and all pointermove delays are multiples of 0.1ms; after shifts by <1 tick in the same-frame residual. Wrapped DataGrid pointermove handler duration is ~0.03ms mean in both variants, actual header mutation-to-rAF paint latency is not worse (12.6→11.3ms median, 16.1→14.9ms p95), and toggling content-visibility or clearing body drag styles does not remove the sub-tick offset while event spacing shifts both variants in the same quantized band. Timer resolution/frame scheduling dominates; no product code change.",
-          "retestCondition": "Repeat alternating drag rounds with the instrumented probe and verify per-round p50/p95 paired counts, cross-round aggregate, timer resolution, handler duration, mutation-to-rAF paint, width delta, and final sizing.",
+          "explanation": "Official 5-pair alternating retest: per-round p50 exceeds 10% in 4/5 pairs (strict >10% faster 0), cross-round median/p95 +50%/+100% (0.1→0.15/0.1→0.2ms). Historical 10-pair probe: per-round p50 7/10 and p95 8/10 >10%; its 58 JSON files lack per-round loadavg/timestamps/order and are preserved without backfill. New round-four traced 10-pair alternating sampling (after-48d05ed/drag-trace/main, metadata per round) reproduces capture-to-rAF p50 0.2→0.3ms with absolute mean delta +0.095ms (10/10 pairs >10%); Chromium trace locates +0.097ms in pointermove EventDispatch (0.153→0.253ms) while wrapped DataGrid handler body mean is 0.027→0.035ms and rAF callback duration differs ~0.005ms. Resize-frame Paint total +1.4% (0/10 >10%); available AnimationFrame::Presentation marker is mixed (median 32.9→31.5ms, 24/400 moves lack marker; not physical display measurement); no reproducible Paint/Commit/presentation regression is established. Bilateral body-style controls (baseline natural/force-on, after natural/force-off) exclude body drag style as cause. Reproducible ~0.1ms EventDispatch overhead and higher main-thread Layerize/PaintArtifactCompositor work remain residual risks; rAF/mutation-to-rAF are scheduling proxies only; product runtime unchanged.",
+          "retestCondition": "Repeat metadata-complete alternating traced drag rounds with bilateral body-style controls; verify per-round capture-to-rAF/EventDispatch absolute differences, Paint/Commit/AnimationFrame::Presentation marker distributions, marker availability, loadavg, timestamps, source/build hashes, width delta and final sizing.",
           "disposition": "explained-submillisecond-quantization"
         },
         {
@@ -4412,8 +4412,8 @@
           "pairedAfterWorseCount": 3,
           "pairedAfterFasterCount": 0,
           "pairedSummary": "pair1: 0.205→0.2 (-2.4%); pair2: 0.2→0.21 (5%); pair3: 0.205→0.3 (46.3%); pair4: 0.2→0.305 (52.5%); pair5: 0.21→0.3 (42.9%)",
-          "explanation": "Official 5-pair alternating retest: per-round p95 exceeds 10% in 2/5 pairs (0 faster), cross-round median 0% / p95 +48.3% (0.205→0.304ms). Instrumented 10-pair probe shows 0.1ms timer quantization, unchanged ~0.03ms handler duration, and real header mutation-to-rAF paint latency not worse; timer resolution/frame scheduling dominates. No product code change.",
-          "retestCondition": "Repeat alternating drag rounds with the instrumented probe and verify per-round p50/p95 paired counts, cross-round p95, timer resolution, handler duration, mutation-to-rAF paint, and final sizing.",
+          "explanation": "Official 5-pair alternating retest: per-round p95 exceeds 10% in 2/5 pairs (0 pairs strictly >10% faster; one -2.4%), cross-round median 0% / p95 +48.3% (0.205→0.304ms). New round-four traced 10 pairs: per-round p95 0.305→0.400ms (10/10 >10%, absolute mean +0.097ms); trace locates the offset in EventDispatch, with Paint total +1.4% (0/10 >10%), mixed commit/presentation marker results, and bilateral body-style controls excluding body style. rAF callback is a scheduling proxy, not physical presentation; product runtime unchanged.",
+          "retestCondition": "Repeat metadata-complete alternating traced drag rounds and verify per-round p50/p95 paired counts, EventDispatch/Paint/Commit/available presentation marker distributions, body-style controls, and final sizing.",
           "disposition": "explained-submillisecond-quantization"
         },
         {
@@ -5177,8 +5177,8 @@
         "pairedAfterWorseCount": 4,
         "pairedAfterFasterCount": 0,
         "pairedSummary": "pair1: 0.05→0.2 (300%); pair2: 0.1→0.2 (100%); pair3: 0.1→0.15 (50%); pair4: 0.1→0.15 (50%); pair5: 0.1→0.1 (0%)",
-        "explanation": "Official 5-pair alternating retest: per-round p50 exceeds 10% in 4/5 pairs (0 faster), cross-round median/p95 +50%/+100% (0.1→0.15ms / 0.1→0.2ms). Instrumented 10-pair probe: performance.now resolution is 0.1ms on this non-cross-origin-isolated page and all pointermove delays are multiples of 0.1ms; after shifts by <1 tick in the same-frame residual. Wrapped DataGrid pointermove handler duration is ~0.03ms mean in both variants, actual header mutation-to-rAF paint latency is not worse (12.6→11.3ms median, 16.1→14.9ms p95), and toggling content-visibility or clearing body drag styles does not remove the sub-tick offset while event spacing shifts both variants in the same quantized band. Timer resolution/frame scheduling dominates; no product code change.",
-        "retestCondition": "Repeat alternating drag rounds with the instrumented probe and verify per-round p50/p95 paired counts, cross-round aggregate, timer resolution, handler duration, mutation-to-rAF paint, width delta, and final sizing.",
+        "explanation": "Official 5-pair alternating retest: per-round p50 exceeds 10% in 4/5 pairs (strict >10% faster 0), cross-round median/p95 +50%/+100% (0.1→0.15/0.1→0.2ms). Historical 10-pair probe: per-round p50 7/10 and p95 8/10 >10%; its 58 JSON files lack per-round loadavg/timestamps/order and are preserved without backfill. New round-four traced 10-pair alternating sampling (after-48d05ed/drag-trace/main, metadata per round) reproduces capture-to-rAF p50 0.2→0.3ms with absolute mean delta +0.095ms (10/10 pairs >10%); Chromium trace locates +0.097ms in pointermove EventDispatch (0.153→0.253ms) while wrapped DataGrid handler body mean is 0.027→0.035ms and rAF callback duration differs ~0.005ms. Resize-frame Paint total +1.4% (0/10 >10%); available AnimationFrame::Presentation marker is mixed (median 32.9→31.5ms, 24/400 moves lack marker; not physical display measurement); no reproducible Paint/Commit/presentation regression is established. Bilateral body-style controls (baseline natural/force-on, after natural/force-off) exclude body drag style as cause. Reproducible ~0.1ms EventDispatch overhead and higher main-thread Layerize/PaintArtifactCompositor work remain residual risks; rAF/mutation-to-rAF are scheduling proxies only; product runtime unchanged.",
+        "retestCondition": "Repeat metadata-complete alternating traced drag rounds with bilateral body-style controls; verify per-round capture-to-rAF/EventDispatch absolute differences, Paint/Commit/AnimationFrame::Presentation marker distributions, marker availability, loadavg, timestamps, source/build hashes, width delta and final sizing.",
         "disposition": "explained-submillisecond-quantization"
       },
       {
@@ -5216,8 +5216,8 @@
         "pairedAfterWorseCount": 2,
         "pairedAfterFasterCount": 0,
         "pairedSummary": "pair1: 0.2→0.3 (50%); pair2: 0.205→0.2 (-2.4%); pair3: 0.2→0.205 (2.5%); pair4: 0.205→0.205 (0%); pair5: 0.205→0.305 (48.8%)",
-        "explanation": "Official 5-pair alternating retest: per-round p95 exceeds 10% in 2/5 pairs (0 faster), cross-round median 0% / p95 +48.3% (0.205→0.304ms). Instrumented 10-pair probe shows 0.1ms timer quantization, unchanged ~0.03ms handler duration, and real header mutation-to-rAF paint latency not worse; timer resolution/frame scheduling dominates. No product code change.",
-        "retestCondition": "Repeat alternating drag rounds with the instrumented probe and verify per-round p50/p95 paired counts, cross-round p95, timer resolution, handler duration, mutation-to-rAF paint, and final sizing.",
+        "explanation": "Official 5-pair alternating retest: per-round p95 exceeds 10% in 2/5 pairs (0 pairs strictly >10% faster; one -2.4%), cross-round median 0% / p95 +48.3% (0.205→0.304ms). New round-four traced 10 pairs: per-round p95 0.305→0.400ms (10/10 >10%, absolute mean +0.097ms); trace locates the offset in EventDispatch, with Paint total +1.4% (0/10 >10%), mixed commit/presentation marker results, and bilateral body-style controls excluding body style. rAF callback is a scheduling proxy, not physical presentation; product runtime unchanged.",
+        "retestCondition": "Repeat metadata-complete alternating traced drag rounds and verify per-round p50/p95 paired counts, EventDispatch/Paint/Commit/available presentation marker distributions, body-style controls, and final sizing.",
         "disposition": "explained-submillisecond-quantization"
       },
       {
@@ -9097,8 +9097,22 @@
     ]
   },
   "dragTimingAnalysis": {
-    "generatedAt": "2026-12-15T15:55:31.067Z",
+    "generatedAt": "2026-12-15T17:02:32.171Z",
     "sourceCodeSha": "48d05edcd0c555a7f1faae5fdec7cc28db447580",
+    "historicalProbe": true,
+    "supersededBy": "drag-trace-analysis.json",
+    "historicalMetadataGap": {
+      "roundJsonFiles": 58,
+      "missingPerRoundFields": [
+        "loadavg",
+        "startedAt/timestamp",
+        "sequence/order",
+        "productSourceSha",
+        "fixtureBuildHash"
+      ],
+      "bodyStyleControl": "Round-three bodyDragStyleKeepVsClear contained after-side files only (port 14711); new drag-trace-analysis.json body-style batch has baseline and after conditions.",
+      "action": "Preserved as historical raw data; not backfilled with loadavg/timestamps/order."
+    },
     "fixture": "100000 × 12, rowHeight 28, viewport 1440×900, grid height 640, overscan 8, seed 81, stream 424242, public @xunserver/xui dist",
     "protocol": "Fresh Chromium per round; exact fixture drag sequence (price resize handle, 20 pointermove steps of +3px with 16ms spacing unless noted, pointerup); alternating baseline 5d2ce99 / after 48d05ed; isolated fixture servers 14710/14711; taskset 0-3. Same pointermove capture-to-rAF delay formula as collect-browser-perf.mjs, plus wrapped DataGrid pointermove handler duration, event-to-handler latency and MutationObserver header-style-to-rAF delay.",
     "timerResolution": {
@@ -9224,7 +9238,7 @@
         "pairsOver10Pct": 2,
         "pairsWorse": 3
       },
-      "note": "Official 5-pair alternating round: per-round p50 exceeds 10% in 4/5 pairs (all worse) and per-round p95 exceeds 10% in 2/5 pairs; cross-round median/p95 aggregate deltas are +50%/+100% (p50 metric) and 0%/+48.3% (p95 metric). All absolute values are 0.05–0.305ms."
+      "note": "Official 5-pair alternating round: per-round p50 exceeds 10% in 4/5 pairs (all worse) and per-round p95 exceeds 10% in 2/5 pairs (0 pairs strictly >10% faster; pair 2 is -2.4%); cross-round median/p95 aggregate deltas are +50%/+100% (p50 metric) and 0%/+48.3% (p95 metric). All absolute values are 0.05–0.305ms."
     },
     "mainAlternatingProbe": {
       "pairs": 10,
@@ -10104,7 +10118,742 @@
           }
         }
       },
-      "conclusion": "Official 5-pair alternating controlled retest: per-round p50 exceeds 10% in 4/5 pairs (0 faster) and per-round p95 in 2/5 pairs (0 faster); cross-round median/p95 delta is +50%/+100% (p50 metric) and 0%/+48.3% (p95 metric). Instrumented 10-pair probe: the pointermove-to-next-rAF metric is quantized at 0.1ms on a non-cross-origin-isolated page; after moves by roughly one timer tick (0.05–0.1ms) in the same-frame residual, while wrapped DataGrid pointermove handler duration (mean ~0.03ms) and real header mutation-to-rAF paint latency are not worse (mutation median 12.6→11.3ms, p95 16.1→14.9ms). Toggling content-visibility or clearing the body drag style does not remove the sub-tick offset, and changing event spacing shifts both variants in the same quantized band. This is a timer-resolution/frame-scheduling effect rather than a reproducible product CPU/paint regression; no product code change was warranted."
+      "conclusion": "Historical round-three probe only; superseded by drag-trace-analysis.json. rAF callbacks and mutation-to-rAF are scheduling proxies, not paint/commit/presentation measurements. The earlier real-paint, same-frame-residual, and bilateral-body-style claims are withdrawn; the 58 historical JSON files lack per-round loadavg/timestamps/order and are preserved without backfill. The old ten-pair probe shows systematic after offsets (p50 7/10 >10%, p95 8/10 >10%, absolute mean +0.05/+0.1215ms); round-four traced sampling (drag-trace-analysis.json) locates the persistent ~0.1ms offset in pointermove EventDispatch with bilateral metadata-complete body-style controls and measured Paint/Commit/available Presentation markers."
+    }
+  },
+  "dragTraceAnalysis": {
+    "file": "drag-trace-analysis.json",
+    "schemaVersion": 1,
+    "sources": {
+      "baselineCodeSha": "5d2ce999990d53d77396937b6df602fb64682de9",
+      "testedCodeSha": "48d05edcd0c555a7f1faae5fdec7cc28db447580",
+      "fixtureSource": "/var/tmp/xui-p4-after-48d05ed/fixture-source",
+      "fixtureFiles": {
+        "baselineDist": "/var/tmp/xui-p4-81-baseline-5d2ce99-20261214/fixture-dist",
+        "afterDist": "/var/tmp/xui-p4-after-48d05ed/fixture-dist",
+        "source": "/var/tmp/xui-p4-after-48d05ed/fixture-source",
+        "baselineMainJsSha256": "1009d7e5b9170b20bdd1935c9e8dc4982e7ffd86d725d4c9355dc78a5f116462",
+        "afterMainJsSha256": "ccd6677e42701308382ba0d19350448a64892c42b5507054ee92e8510df42f9d"
+      },
+      "scripts": {
+        "drag-trace-probe.mjs": {
+          "sha256": "d4fa6d1268a8094663f39eefdf3fd1bef3d16f839e78d62f61b73e90f6d3dd6d"
+        },
+        "drag-trace-batch.mjs": {
+          "sha256": "ab86d4550bffded430a3df1946867fbb82ffa79993a3901cb686769999c02251"
+        },
+        "drag-trace-analysis.mjs": {
+          "sha256": "0f859e355ec248705b46e80dd1d8fd5519a132f605274817352e007c9cfdc7ec"
+        }
+      }
+    },
+    "mainRounds": 20,
+    "bodyStyleRounds": 24,
+    "metadataAuditOk": true,
+    "conclusions": {
+      "offset": "New traced alternating sampling reproduces a systematic ~0.1ms after-baseline offset in capture-to-rAF and in pointermove EventDispatch duration (absolute difference ~0.095-0.097ms, about one 0.1ms performance.now tick; 10/10 paired rounds >10% relative).",
+      "traceAttribution": "Trace decomposition places the offset in pointermove EventDispatch (p50 0.153->0.253ms); wrapped DataGrid handler body differs by only ~0.003ms with mixed paired directions; JS rAF callback duration differs by ~0.005ms; resize-frame Paint total differs by +1.4% (0/10 pairs >10%); presented-frame Commit median is lower after (p50 0.929->0.576ms) with noisy p95; main-thread Layerize is higher after (~0.9->5.5ms) while available capture-to-presentation marker median is not worse (~32.9->31.5ms, phase/marker availability mixed).",
+      "noRenderingRegression": "No reproducible regression is established in Paint, Commit or the available presentation marker; rAF callbacks and mutation-to-rAF are scheduling proxies only. The reproducible ~0.1ms EventDispatch overhead remains a documented residual; product runtime was not changed.",
+      "bodyStyle": "Bilateral body-style control (baseline natural/force-on; after natural/force-off; 6 blocks each condition, same metadata): forcing body drag styles on baseline does not reproduce the after delay/EventDispatch offset and clearing them on after does not remove it; body drag style is not the cause of the offset.",
+      "unobservable": [
+        "Physical display presentation / scanout and per-pixel latency are not observable in headless software Chromium tracing.",
+        "Trace-available AnimationFrame::Presentation markers are missing for some resize frames (e.g., trace end/frame cadence); those moves are excluded from presentation-marker summaries.",
+        "The sub-0.1ms internal breakdown of EventDispatch (JS capture listener, React continuous-event dispatch, browser task overhead) was sampled on one raw trace each; it is not a proven causal attribution for every round."
+      ],
+      "retractions": [
+        "mutationToNextRaf / captureToNextRaf were not real paint or presentation measurements; rAF callback is a scheduling proxy.",
+        "The earlier \"same-frame residual <1 tick\" statement was not computed by drag-timing-analysis.mjs and is withdrawn (recomputed residual = delay - rafDelta has p50 0.94->2.735ms on old raw, p95 1.689->7.365ms).",
+        "The earlier bilateral body-style claim was based on after-only files (5 pairs all port 14711); new round-four body-style control includes both baseline and after.",
+        "The 58 historical drag-timing JSON files do not contain per-round loadavg, timestamps or order and are not claimed to have them."
+      ]
+    },
+    "bodyStyleConclusions": {
+      "bodyStyleNotCause": "Body-style forced on baseline stays at baseline median delay/EventDispatch; clearing body style on after stays at after median delay/EventDispatch. Bilateral control excludes body drag style as the cause of the after offset."
+    },
+    "oldTenPairMetadataGap": {
+      "roundJsonFiles": 58,
+      "presentKeys": [
+        "url",
+        "timer",
+        "result",
+        "pageErrors"
+      ],
+      "missingPerRoundFields": [
+        "loadavg",
+        "startedAt/timestamp",
+        "sequence/order",
+        "productSourceSha",
+        "fixtureBuildHash"
+      ],
+      "consequence": "Round-three probe sequence, host load and commit/build binding cannot be independently verified from the 58 historical JSON files; they are preserved unchanged and were not backfilled. New round-four drag-trace rounds supply this metadata."
+    },
+    "pairedDelay": {
+      "p50": {
+        "mode": "p50",
+        "rows": [
+          {
+            "pair": 1,
+            "baseline": 0.2,
+            "after": 0.3,
+            "absoluteDelta": 0.1,
+            "deltaPct": 50
+          },
+          {
+            "pair": 2,
+            "baseline": 0.2,
+            "after": 0.3,
+            "absoluteDelta": 0.1,
+            "deltaPct": 50
+          },
+          {
+            "pair": 3,
+            "baseline": 0.2,
+            "after": 0.3,
+            "absoluteDelta": 0.1,
+            "deltaPct": 50
+          },
+          {
+            "pair": 4,
+            "baseline": 0.2,
+            "after": 0.3,
+            "absoluteDelta": 0.1,
+            "deltaPct": 50
+          },
+          {
+            "pair": 5,
+            "baseline": 0.2,
+            "after": 0.3,
+            "absoluteDelta": 0.1,
+            "deltaPct": 50
+          },
+          {
+            "pair": 6,
+            "baseline": 0.2,
+            "after": 0.3,
+            "absoluteDelta": 0.1,
+            "deltaPct": 50
+          },
+          {
+            "pair": 7,
+            "baseline": 0.2,
+            "after": 0.25,
+            "absoluteDelta": 0.05,
+            "deltaPct": 25
+          },
+          {
+            "pair": 8,
+            "baseline": 0.2,
+            "after": 0.3,
+            "absoluteDelta": 0.1,
+            "deltaPct": 50
+          },
+          {
+            "pair": 9,
+            "baseline": 0.2,
+            "after": 0.3,
+            "absoluteDelta": 0.1,
+            "deltaPct": 50
+          },
+          {
+            "pair": 10,
+            "baseline": 0.2,
+            "after": 0.3,
+            "absoluteDelta": 0.1,
+            "deltaPct": 50
+          }
+        ],
+        "over10Pct": 10,
+        "strictlyFasterOver10Pct": 0,
+        "negativeDeltaPct": 0,
+        "absoluteDeltaMeanMs": 0.095,
+        "absoluteDeltaMedianMs": 0.1,
+        "baselineMedian": 0.2,
+        "afterMedian": 0.3,
+        "medianDeltaPct": 50
+      },
+      "p95": {
+        "mode": "p95",
+        "rows": [
+          {
+            "pair": 1,
+            "baseline": 0.31,
+            "after": 0.4,
+            "absoluteDelta": 0.09,
+            "deltaPct": 29
+          },
+          {
+            "pair": 2,
+            "baseline": 0.3,
+            "after": 0.4,
+            "absoluteDelta": 0.1,
+            "deltaPct": 33.3
+          },
+          {
+            "pair": 3,
+            "baseline": 0.305,
+            "after": 0.4,
+            "absoluteDelta": 0.095,
+            "deltaPct": 31.1
+          },
+          {
+            "pair": 4,
+            "baseline": 0.4,
+            "after": 0.5,
+            "absoluteDelta": 0.1,
+            "deltaPct": 25
+          },
+          {
+            "pair": 5,
+            "baseline": 0.305,
+            "after": 0.4,
+            "absoluteDelta": 0.095,
+            "deltaPct": 31.1
+          },
+          {
+            "pair": 6,
+            "baseline": 0.305,
+            "after": 0.4,
+            "absoluteDelta": 0.095,
+            "deltaPct": 31.1
+          },
+          {
+            "pair": 7,
+            "baseline": 0.205,
+            "after": 0.31,
+            "absoluteDelta": 0.105,
+            "deltaPct": 51.2
+          },
+          {
+            "pair": 8,
+            "baseline": 0.305,
+            "after": 0.405,
+            "absoluteDelta": 0.1,
+            "deltaPct": 32.8
+          },
+          {
+            "pair": 9,
+            "baseline": 0.305,
+            "after": 0.4,
+            "absoluteDelta": 0.095,
+            "deltaPct": 31.1
+          },
+          {
+            "pair": 10,
+            "baseline": 0.305,
+            "after": 0.4,
+            "absoluteDelta": 0.095,
+            "deltaPct": 31.1
+          }
+        ],
+        "over10Pct": 10,
+        "strictlyFasterOver10Pct": 0,
+        "negativeDeltaPct": 0,
+        "absoluteDeltaMeanMs": 0.097,
+        "absoluteDeltaMedianMs": 0.095,
+        "baselineMedian": 0.305,
+        "afterMedian": 0.4,
+        "medianDeltaPct": 31.1
+      }
+    },
+    "tracePhases": {
+      "eventDispatch": {
+        "mode": "p50",
+        "rows": [
+          {
+            "pair": 1,
+            "baseline": 0.183,
+            "after": 0.2535,
+            "absoluteDelta": 0.0705,
+            "deltaPct": 38.5
+          },
+          {
+            "pair": 2,
+            "baseline": 0.1535,
+            "after": 0.2645,
+            "absoluteDelta": 0.111,
+            "deltaPct": 72.3
+          },
+          {
+            "pair": 3,
+            "baseline": 0.142,
+            "after": 0.2525,
+            "absoluteDelta": 0.1105,
+            "deltaPct": 77.8
+          },
+          {
+            "pair": 4,
+            "baseline": 0.16,
+            "after": 0.252,
+            "absoluteDelta": 0.092,
+            "deltaPct": 57.5
+          },
+          {
+            "pair": 5,
+            "baseline": 0.156,
+            "after": 0.264,
+            "absoluteDelta": 0.108,
+            "deltaPct": 69.2
+          },
+          {
+            "pair": 6,
+            "baseline": 0.1795,
+            "after": 0.2495,
+            "absoluteDelta": 0.07,
+            "deltaPct": 39
+          },
+          {
+            "pair": 7,
+            "baseline": 0.143,
+            "after": 0.241,
+            "absoluteDelta": 0.098,
+            "deltaPct": 68.5
+          },
+          {
+            "pair": 8,
+            "baseline": 0.1435,
+            "after": 0.255,
+            "absoluteDelta": 0.1115,
+            "deltaPct": 77.7
+          },
+          {
+            "pair": 9,
+            "baseline": 0.1515,
+            "after": 0.2585,
+            "absoluteDelta": 0.107,
+            "deltaPct": 70.6
+          },
+          {
+            "pair": 10,
+            "baseline": 0.1525,
+            "after": 0.24,
+            "absoluteDelta": 0.0875,
+            "deltaPct": 57.4
+          }
+        ],
+        "over10Pct": 10,
+        "strictlyFasterOver10Pct": 0,
+        "negativeDeltaPct": 0,
+        "absoluteDeltaMeanMs": 0.0966,
+        "absoluteDeltaMedianMs": 0.1025,
+        "baselineMedian": 0.153,
+        "afterMedian": 0.253,
+        "medianDeltaPct": 65.4
+      },
+      "handler": {
+        "mode": "p50",
+        "rows": [
+          {
+            "pair": 1,
+            "baseline": 0,
+            "after": 0,
+            "absoluteDelta": 0,
+            "deltaPct": 0
+          },
+          {
+            "pair": 2,
+            "baseline": 0,
+            "after": 0,
+            "absoluteDelta": 0,
+            "deltaPct": 0
+          },
+          {
+            "pair": 3,
+            "baseline": 0,
+            "after": 0,
+            "absoluteDelta": 0,
+            "deltaPct": 0
+          },
+          {
+            "pair": 4,
+            "baseline": 0,
+            "after": 0,
+            "absoluteDelta": 0,
+            "deltaPct": 0
+          },
+          {
+            "pair": 5,
+            "baseline": 0,
+            "after": 0,
+            "absoluteDelta": 0,
+            "deltaPct": 0
+          },
+          {
+            "pair": 6,
+            "baseline": 0,
+            "after": 0,
+            "absoluteDelta": 0,
+            "deltaPct": 0
+          },
+          {
+            "pair": 7,
+            "baseline": 0,
+            "after": 0,
+            "absoluteDelta": 0,
+            "deltaPct": 0
+          },
+          {
+            "pair": 8,
+            "baseline": 0,
+            "after": 0,
+            "absoluteDelta": 0,
+            "deltaPct": 0
+          },
+          {
+            "pair": 9,
+            "baseline": 0,
+            "after": 0,
+            "absoluteDelta": 0,
+            "deltaPct": 0
+          },
+          {
+            "pair": 10,
+            "baseline": 0,
+            "after": 0,
+            "absoluteDelta": 0,
+            "deltaPct": 0
+          }
+        ],
+        "over10Pct": 0,
+        "strictlyFasterOver10Pct": 0,
+        "negativeDeltaPct": 0,
+        "absoluteDeltaMeanMs": 0,
+        "absoluteDeltaMedianMs": 0,
+        "baselineMedian": 0,
+        "afterMedian": 0,
+        "medianDeltaPct": 0
+      },
+      "paint": {
+        "mode": "p50",
+        "rows": [
+          {
+            "pair": 1,
+            "baseline": 3.3205,
+            "after": 3.2895,
+            "absoluteDelta": -0.031,
+            "deltaPct": -0.9
+          },
+          {
+            "pair": 2,
+            "baseline": 3.295,
+            "after": 3.317,
+            "absoluteDelta": 0.022,
+            "deltaPct": 0.7
+          },
+          {
+            "pair": 3,
+            "baseline": 3.3135,
+            "after": 3.3615,
+            "absoluteDelta": 0.048,
+            "deltaPct": 1.4
+          },
+          {
+            "pair": 4,
+            "baseline": 3.3065,
+            "after": 3.292,
+            "absoluteDelta": -0.0145,
+            "deltaPct": -0.4
+          },
+          {
+            "pair": 5,
+            "baseline": 3.347,
+            "after": 3.387,
+            "absoluteDelta": 0.04,
+            "deltaPct": 1.2
+          },
+          {
+            "pair": 6,
+            "baseline": 3.336,
+            "after": 3.5815,
+            "absoluteDelta": 0.2455,
+            "deltaPct": 7.4
+          },
+          {
+            "pair": 7,
+            "baseline": 3.2785,
+            "after": 3.363,
+            "absoluteDelta": 0.0845,
+            "deltaPct": 2.6
+          },
+          {
+            "pair": 8,
+            "baseline": 3.283,
+            "after": 3.3695,
+            "absoluteDelta": 0.0865,
+            "deltaPct": 2.6
+          },
+          {
+            "pair": 9,
+            "baseline": 3.3225,
+            "after": 3.348,
+            "absoluteDelta": 0.0255,
+            "deltaPct": 0.8
+          },
+          {
+            "pair": 10,
+            "baseline": 3.2815,
+            "after": 3.333,
+            "absoluteDelta": 0.0515,
+            "deltaPct": 1.6
+          }
+        ],
+        "over10Pct": 0,
+        "strictlyFasterOver10Pct": 0,
+        "negativeDeltaPct": 2,
+        "absoluteDeltaMeanMs": 0.0558,
+        "absoluteDeltaMedianMs": 0.044,
+        "baselineMedian": 3.31,
+        "afterMedian": 3.3548,
+        "medianDeltaPct": 1.4
+      },
+      "commit": {
+        "mode": "p50",
+        "rows": [
+          {
+            "pair": 1,
+            "baseline": 0.937,
+            "after": 0.564,
+            "absoluteDelta": -0.373,
+            "deltaPct": -39.8
+          },
+          {
+            "pair": 2,
+            "baseline": 0.921,
+            "after": 0.5645,
+            "absoluteDelta": -0.3565,
+            "deltaPct": -38.7
+          },
+          {
+            "pair": 3,
+            "baseline": 0.936,
+            "after": 0.5735,
+            "absoluteDelta": -0.3625,
+            "deltaPct": -38.7
+          },
+          {
+            "pair": 4,
+            "baseline": 0.936,
+            "after": 0.5795,
+            "absoluteDelta": -0.3565,
+            "deltaPct": -38.1
+          },
+          {
+            "pair": 5,
+            "baseline": 0.9525,
+            "after": 0.582,
+            "absoluteDelta": -0.3705,
+            "deltaPct": -38.9
+          },
+          {
+            "pair": 6,
+            "baseline": 0.933,
+            "after": 0.5845,
+            "absoluteDelta": -0.3485,
+            "deltaPct": -37.4
+          },
+          {
+            "pair": 7,
+            "baseline": 0.9185,
+            "after": 0.585,
+            "absoluteDelta": -0.3335,
+            "deltaPct": -36.3
+          },
+          {
+            "pair": 8,
+            "baseline": 0.9005,
+            "after": 0.5925,
+            "absoluteDelta": -0.308,
+            "deltaPct": -34.2
+          },
+          {
+            "pair": 9,
+            "baseline": 0.925,
+            "after": 0.5635,
+            "absoluteDelta": -0.3615,
+            "deltaPct": -39.1
+          },
+          {
+            "pair": 10,
+            "baseline": 0.9255,
+            "after": 0.561,
+            "absoluteDelta": -0.3645,
+            "deltaPct": -39.4
+          }
+        ],
+        "over10Pct": 0,
+        "strictlyFasterOver10Pct": 10,
+        "negativeDeltaPct": 10,
+        "absoluteDeltaMeanMs": -0.3535,
+        "absoluteDeltaMedianMs": -0.359,
+        "baselineMedian": 0.9293,
+        "afterMedian": 0.5765,
+        "medianDeltaPct": -38
+      },
+      "layerize": {
+        "mode": "p50",
+        "rows": [
+          {
+            "pair": 1,
+            "baseline": 0.893,
+            "after": 5.4965,
+            "absoluteDelta": 4.6035,
+            "deltaPct": 515.5
+          },
+          {
+            "pair": 2,
+            "baseline": 0.8715,
+            "after": 5.516,
+            "absoluteDelta": 4.6445,
+            "deltaPct": 532.9
+          },
+          {
+            "pair": 3,
+            "baseline": 0.897,
+            "after": 5.518,
+            "absoluteDelta": 4.621,
+            "deltaPct": 515.2
+          },
+          {
+            "pair": 4,
+            "baseline": 0.907,
+            "after": 5.7665,
+            "absoluteDelta": 4.8595,
+            "deltaPct": 535.8
+          },
+          {
+            "pair": 5,
+            "baseline": 0.9135,
+            "after": 5.493,
+            "absoluteDelta": 4.5795,
+            "deltaPct": 501.3
+          },
+          {
+            "pair": 6,
+            "baseline": 0.901,
+            "after": 5.744,
+            "absoluteDelta": 4.843,
+            "deltaPct": 537.5
+          },
+          {
+            "pair": 7,
+            "baseline": 0.8985,
+            "after": 5.4745,
+            "absoluteDelta": 4.576,
+            "deltaPct": 509.3
+          },
+          {
+            "pair": 8,
+            "baseline": 0.911,
+            "after": 5.5305,
+            "absoluteDelta": 4.6195,
+            "deltaPct": 507.1
+          },
+          {
+            "pair": 9,
+            "baseline": 0.881,
+            "after": 5.5175,
+            "absoluteDelta": 4.6365,
+            "deltaPct": 526.3
+          },
+          {
+            "pair": 10,
+            "baseline": 0.914,
+            "after": 5.4855,
+            "absoluteDelta": 4.5715,
+            "deltaPct": 500.2
+          }
+        ],
+        "over10Pct": 10,
+        "strictlyFasterOver10Pct": 0,
+        "negativeDeltaPct": 0,
+        "absoluteDeltaMeanMs": 4.6555,
+        "absoluteDeltaMedianMs": 4.6203,
+        "baselineMedian": 0.8998,
+        "afterMedian": 5.5168,
+        "medianDeltaPct": 513.1
+      },
+      "presentation": {
+        "mode": "p50",
+        "rows": [
+          {
+            "pair": 1,
+            "baseline": 32.956,
+            "after": 31.391,
+            "absoluteDelta": -1.565,
+            "deltaPct": -4.7
+          },
+          {
+            "pair": 2,
+            "baseline": 32.944,
+            "after": 31.131,
+            "absoluteDelta": -1.813,
+            "deltaPct": -5.5
+          },
+          {
+            "pair": 3,
+            "baseline": 20.1125,
+            "after": 31.513,
+            "absoluteDelta": 11.4005,
+            "deltaPct": 56.7
+          },
+          {
+            "pair": 4,
+            "baseline": 32.979,
+            "after": 31.575,
+            "absoluteDelta": -1.404,
+            "deltaPct": -4.3
+          },
+          {
+            "pair": 5,
+            "baseline": 32.902,
+            "after": 31.457,
+            "absoluteDelta": -1.445,
+            "deltaPct": -4.4
+          },
+          {
+            "pair": 6,
+            "baseline": 32.893,
+            "after": 31.837,
+            "absoluteDelta": -1.056,
+            "deltaPct": -3.2
+          },
+          {
+            "pair": 7,
+            "baseline": 20.1705,
+            "after": 31.593,
+            "absoluteDelta": 11.4225,
+            "deltaPct": 56.6
+          },
+          {
+            "pair": 8,
+            "baseline": 20.297,
+            "after": 31.454,
+            "absoluteDelta": 11.157,
+            "deltaPct": 55
+          },
+          {
+            "pair": 9,
+            "baseline": 20.1685,
+            "after": 31.402,
+            "absoluteDelta": 11.2335,
+            "deltaPct": 55.7
+          },
+          {
+            "pair": 10,
+            "baseline": 32.986,
+            "after": 31.457,
+            "absoluteDelta": -1.529,
+            "deltaPct": -4.6
+          }
+        ],
+        "over10Pct": 4,
+        "strictlyFasterOver10Pct": 0,
+        "negativeDeltaPct": 6,
+        "absoluteDeltaMeanMs": 3.6401,
+        "absoluteDeltaMedianMs": -1.23,
+        "baselineMedian": 32.8975,
+        "afterMedian": 31.457,
+        "medianDeltaPct": -4.4
+      }
     }
   }
 }

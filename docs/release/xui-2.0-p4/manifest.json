@@ -3,7 +3,7 @@
   "issue": 81,
   "umbrellaIssue": 53,
   "branch": "feat/p4-grid-terminal",
-  "generatedAt": "2026-12-15T16:08:00Z",
+  "generatedAt": "2026-12-15T17:05:00Z",
   "provenance": {
     "baselineCodeSha": "5d2ce999990d53d77396937b6df602fb64682de9",
     "d1CommitSha": "7100c86979bb221b6185cfabf78ba047fe5c55c2",
@@ -24,14 +24,17 @@
     "finalCodeSha": "48d05edcd0c555a7f1faae5fdec7cc28db447580",
     "integrationCodeSha": "48d05edcd0c555a7f1faae5fdec7cc28db447580",
     "testedSnapshotSha": "48d05edcd0c555a7f1faae5fdec7cc28db447580",
-    "testedSnapshotNote": "Clean tree at 48d05ed; grid/terminal/terminal-d/P4/contrast captures and manifests, perf probes, final benchmark, controlled alternating retests and final logs generated there. Historical and rejected benchmark batches are retained in bench-history/.",
+    "testedSnapshotNote": "Clean tree at 48d05ed; grid/terminal/terminal-d/P4/contrast captures and manifests, perf probes, final benchmark, controlled alternating retests and round-four drag-trace batches under after-48d05ed/drag-trace/ (sampled on base HEAD 454bc72 with product runtime 48d05ed) generated from product snapshot 48d05ed. Historical and rejected benchmark batches are retained in bench-history/.",
     "evidenceCommitNote": "Round-three evidence commit 4eaf59354b91d6c8d8bd2bfb08af9fe6d4f29ed2 records the round-three snapshot on top of test-only commit 801706a1392d41dbdab3269a453e085c1aeae3f7; its immediately following documentation-only commit records this exact SHA and refreshes checksums. Round-two evidence commit 9a24b016e552a99268988a184a55b2f1c07ac9e5 remains recorded. No runtime/product changes after 48d05ed.",
     "beforePackage": "@xunserver/xui 1.0.0-rc.0",
     "finalPackage": "@xunserver/xui 1.0.0-rc.1",
     "evidenceCommitSha": "9a24b016e552a99268988a184a55b2f1c07ac9e5",
     "roundThreeTestCommitSha": "801706a1392d41dbdab3269a453e085c1aeae3f7",
     "roundThreeTestCommitNote": "Test-only change: fixtures/vite-react DataGridProbe overscan query param (default 8 unchanged) and tests/browser/data-grid.spec.ts native Chromium CDP AX restoration test; no runtime/public package changes after 48d05ed.",
-    "roundThreeEvidenceCommitSha": "4eaf59354b91d6c8d8bd2bfb08af9fe6d4f29ed2"
+    "roundThreeEvidenceCommitSha": "4eaf59354b91d6c8d8bd2bfb08af9fe6d4f29ed2",
+    "roundFourSamplingBaseHead": "454bc7261c32fe89e3dd2e3aff8aa74441d2eeaf",
+    "roundFourProductRuntimeSha": "48d05edcd0c555a7f1faae5fdec7cc28db447580",
+    "roundFourEvidenceCommitNote": "Round-four evidence commit recorded by the immediately following documentation-only commit; product runtime remains 48d05ed and sampling base HEAD is 454bc7261c32fe89e3dd2e3aff8aa74441d2eeaf."
   },
   "environment": {
     "machine": "AMD Ryzen 7 5700G (8 vCPU), Ubuntu 24.04.5 LTS, Linux 6.8.0-151-generic x86_64, headless Chromium software rendering",
@@ -107,7 +110,7 @@
   },
   "perfReport": {
     "file": "perf-report.json",
-    "sha256": "746d18b04ad169d2cb6e057d9409e03e70db46d20f1e93f5799f366b9175c35f",
+    "sha256": "a017ac4ab530a68bdb75eba9c7d4df0825654b8d1107715e21a05e0642a093fc",
     "finalCodeSha": "48d05edcd0c555a7f1faae5fdec7cc28db447580",
     "method": "Single-round alternating baseline (5d2ce99) and after build with one warmup each + five measured pairs (even pairs reversed order), isolated fixture servers, taskset 0-3, unchanged collect-browser-perf.mjs with unchanged 30s 250ms and 30s 20Hz loads, 210-frame scroll trajectory, drag, keyboard and 10x tab lifecycle. Raw warmup/measured JSON, Chromium trace of measured-1 and per-round loadavg are preserved.",
     "p95Methods": {
@@ -220,7 +223,13 @@
     "stressSceneP95Median": 16.777499999999954,
     "stressSceneDroppedMedian": 2,
     "stressIsolationAllSceneAUnmounted": true,
-    "stressPageErrors": 0
+    "stressPageErrors": 0,
+    "traceReport": {
+      "file": "drag-trace-analysis.json",
+      "sha256": "23743cdf2ac8720e5a144dc2a85343fe7267f2f3941a8c0fa00b0061cdbcdc2a",
+      "mainRounds": 20,
+      "bodyStyleRounds": 24
+    }
   },
   "manifests": {
     "beforeGrid": {
@@ -261,19 +270,31 @@
     },
     "perfReport": {
       "path": "perf-report.json",
-      "sha256": "746d18b04ad169d2cb6e057d9409e03e70db46d20f1e93f5799f366b9175c35f"
+      "sha256": "a017ac4ab530a68bdb75eba9c7d4df0825654b8d1107715e21a05e0642a093fc"
     },
     "acceptance": {
       "path": "acceptance.md",
-      "sha256": "a9f1948324e8a5bf2cda9f35d57558fa5a5f6194865d79747711c8da2b5c6507"
+      "sha256": "a868826f12db5ee0d1e6db3cb1b22af62a91e139c5e7c096d0d88b9c71d551b2"
     },
     "readme": {
       "path": "README.md",
-      "sha256": "99de5875e2f27593ab77667bfc681a7fd435e7912e5b8ed9e7ce16ce00fbae96"
+      "sha256": "a981ec2ecbc87cf0ca404cc659d5e5c4633bcb0a59da2a89429345f3dce242dd"
     },
     "dragTimingAnalysis": {
       "path": "drag-timing-analysis.json",
-      "sha256": "50dec64ab2047fc471dc0c699e099fd576816cacaa2958fde6b53d9899c8c5b0"
+      "sha256": "0c5c402784b51a5d07945c85a1d3693ffc2a6a208189cefa1b60b6a4f7c02781"
+    },
+    "dragTraceAnalysis": {
+      "path": "drag-trace-analysis.json",
+      "sha256": "23743cdf2ac8720e5a144dc2a85343fe7267f2f3941a8c0fa00b0061cdbcdc2a"
+    },
+    "dragTraceMainManifest": {
+      "path": "after-48d05ed/drag-trace/main/batch-manifest.json",
+      "sha256": "fc256500ba39b6f19c04f5084b9613348ed621bfff8953e856bfbad0e56d81fd"
+    },
+    "dragTraceBodyStyleManifest": {
+      "path": "after-48d05ed/drag-trace/body-style/batch-manifest.json",
+      "sha256": "9dde97adb10cc655b850121cd2efaab1b1b83a38223e53858ffd5a2c1d80aa89"
     }
   },
   "testSummary": {
@@ -375,12 +396,13 @@
     "knownLimitations": [
       "T06 order rejection/loading-failure branch does not exist in the simulated app/store (N/A).",
       "T10 strategy business validation error branch does not exist (N/A).",
-      "Residual fixture risks: drag move-to-next-rAF official 5-pair per-round p50 4/5 and p95 2/5 >10% with cross-round +50%/+100% and 0%/+48.3%; instrumented 10-pair probe/controls show 0.1ms performance.now resolution, unchanged ~0.03ms handler duration and non-worse mutation-to-rAF paint, so timer resolution/frame scheduling dominates (no product runtime change); rAF-phase 250ms DOM p50/p95 with mixed paired results; phase-sensitive 20Hz publish p50; one 20Hz DOM p95 pair outlier; all enumerated in perf-report.json with dispositions/retest conditions.",
+      "Residual fixture risks: drag move-to-next-rAF official per-round p50 4/5 and p95 2/5 >10% with cross-round +50%/+100% and 0%/+48.3%; historical 10-pair probe p50 7/10 and p95 8/10 >10% but its 58 JSON lack per-round loadavg/timestamps/order (preserved, not backfilled). Round-four metadata-complete traced 10-pair sampling confirms +0.095ms absolute mean p50 / +0.097ms p95 capture-to-rAF offset, trace-localized to EventDispatch (+0.097ms, 10/10 pairs) with handler body +0.003ms, Paint +1.4% (0/10 >10%), mixed available AnimationFrame::Presentation markers and Layerize +4.6ms (10/10); bilateral body-style control excludes body styles. rAF callbacks/mutation-to-rAF are scheduling proxies only; no reproducible Paint/Commit/available-presentation regression established; ~0.1ms EventDispatch and Layerize increase remain residual risks. 250ms DOM mutation p50/p95 rAF-phase locked (mixed paired outcomes; p95 improved), phase-sensitive 20Hz publish p50, one 20Hz DOM p95 pair outlier; all risk dispositions/retest conditions remain in perf-report.json.",
       "Benchmark history includes one failed host-loaded batch (loadavg 2.44-3.45), one host-contended final 7-round batch, and one alternating batch with a single sort-tail outlier; all raw results/loadavg/failure output preserved and explained; no load/threshold reduced.",
       "Automated 200% tests/captures use layout-emulated Playwright contexts (viewport half + DPR 2, no CSS zoom); independent full-Chromium native HostZoomMap 200% verification is recorded in /tmp/p4-reverify/REPORT.md.",
       "trading-light, scene A/B, layout-emulated 200% captures and P4 states exist only after; no fabricated before images.",
       "Baseline grid images were re-captured at 5d2ce99 with corrected theme/density/language init-script arguments; other before images copied byte-for-byte.",
-      "content-visibility:auto skips offscreen overscan rows from Chromium native AX until near viewport/focus; native CDP AX test at ?overscan=100 verifies row role/name and aria-rowindex=102 restoration after scroll-in and ArrowDown focus. contain-intrinsic-size:auto 28px is an inert fallback for explicit 24/28/32/40 heights and a low maintenance risk if consumers override row height to auto."
+      "content-visibility:auto skips offscreen overscan rows from Chromium native AX until near viewport/focus; native CDP AX test at ?overscan=100 verifies row role/name and aria-rowindex=102 restoration after scroll-in and ArrowDown focus. contain-intrinsic-size:auto 28px is an inert fallback for explicit 24/28/32/40 heights and a low maintenance risk if consumers override row height to auto.",
+      "Round-four drag-trace raw rounds include per-round order/timestamps/loadavg/source SHA/build hash; historical round-three drag-timing 58 JSON had no per-round metadata and were not backfilled."
     ]
   },
   "sourceScripts": [
@@ -388,6 +410,9 @@
     "contrast-report.mjs",
     "drag-timing-analysis.mjs",
     "drag-timing-probe.mjs",
+    "drag-trace-analysis.mjs",
+    "drag-trace-batch.mjs",
+    "drag-trace-probe.mjs",
     "pair-diff.mjs",
     "perf-probe.mjs",
     "perf-report.mjs",
