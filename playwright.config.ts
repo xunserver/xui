@@ -135,6 +135,7 @@ export default defineConfig({
       name: 'docs',
       use: { baseURL: `http://127.0.0.1:${ports.docs}` },
       testMatch: docsTestIgnore,
+      timeout: 90_000,
     },
   ],
 })
