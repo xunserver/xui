@@ -3,7 +3,7 @@
   "issue": 81,
   "umbrellaIssue": 53,
   "branch": "feat/p4-grid-terminal",
-  "generatedAt": "2026-12-15T14:00:27Z",
+  "generatedAt": "2026-12-15T14:01:39Z",
   "provenance": {
     "baselineCodeSha": "5d2ce999990d53d77396937b6df602fb64682de9",
     "d1CommitSha": "7100c86979bb221b6185cfabf78ba047fe5c55c2",
@@ -25,9 +25,10 @@
     "integrationCodeSha": "48d05edcd0c555a7f1faae5fdec7cc28db447580",
     "testedSnapshotSha": "48d05edcd0c555a7f1faae5fdec7cc28db447580",
     "testedSnapshotNote": "Clean tree at 48d05ed; grid/terminal/terminal-d/P4/contrast captures and manifests, perf probes, final benchmark, controlled alternating retests and final logs generated there. Historical and rejected benchmark batches are retained in bench-history/.",
-    "evidenceCommitNote": "The evidence commit records this snapshot on top of 48d05ed; its exact SHA is recorded in the immediately following documentation commit and PR #147.",
+    "evidenceCommitNote": "Evidence commit 9a24b016e552a99268988a184a55b2f1c07ac9e5 records the snapshot on top of 48d05ed; the following documentation-only commit records this exact SHA and refreshes checksums. No runtime/product changes after 48d05ed.",
     "beforePackage": "@xunserver/xui 1.0.0-rc.0",
-    "finalPackage": "@xunserver/xui 1.0.0-rc.1"
+    "finalPackage": "@xunserver/xui 1.0.0-rc.1",
+    "evidenceCommitSha": "9a24b016e552a99268988a184a55b2f1c07ac9e5"
   },
   "environment": {
     "machine": "AMD Ryzen 7 5700G (8 vCPU), Ubuntu 24.04.5 LTS, Linux 6.8.0-151-generic x86_64, headless Chromium software rendering",
@@ -261,11 +262,11 @@
     },
     "acceptance": {
       "path": "acceptance.md",
-      "sha256": "7031b64194c8fb9fcd747c08a9f4507c59e14dab741dc6e1e2f92b63288e9209"
+      "sha256": "866b08ff4900b0ff6cd342690bbf118bfef325ab8258426417850ae9798e93bc"
     },
     "readme": {
       "path": "README.md",
-      "sha256": "f30f94efcc2e083061a9e7f180e09d7c0b39cbd075380d387f31f17e3405655e"
+      "sha256": "bc0d4c3e75cb14e2c7b41f1cfc7fd9738ee83847ca468443954df9a784082425"
     }
   },
   "testSummary": {
