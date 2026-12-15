@@ -578,7 +578,7 @@ test.describe('T06 order entry', () => {
     await shot(page, testInfo, 'T06-order-confirmed')
   })
 
-  test('T06 remains reachable at the minimum panel size and 200 percent zoom', async ({
+  test('T06 CSS zoom stress keeps the minimum panel reachable', async ({
     page,
   }, testInfo) => {
     await boot(page, '/?static=1', { width: 1280, height: 800 })
@@ -607,6 +607,66 @@ test.describe('T06 order entry', () => {
     await page.evaluate(() => {
       document.documentElement.style.zoom = '1'
     })
+  })
+
+  test('T06 stays operable at real browser 200% page zoom (640×400 CSS px, DPR 2)', async ({
+    page,
+    browser,
+  }, testInfo) => {
+    await page.goto('/')
+    const origin = new URL(page.url()).origin
+    const context = await browser.newContext({
+      viewport: { width: 640, height: 400 },
+      deviceScaleFactor: 2,
+      reducedMotion: 'reduce',
+      locale: 'en-US',
+      timezoneId: 'UTC',
+      baseURL: origin,
+    })
+    const zoom = await context.newPage()
+    await zoom.goto('/?static=1')
+    await zoom.getByTestId('terminal-root').waitFor()
+    expect(
+      await zoom.evaluate(() => ({
+        dpr: window.devicePixelRatio,
+        width: window.innerWidth,
+        height: window.innerHeight,
+        cssZoom: document.documentElement.style.zoom,
+      })),
+    ).toEqual({ dpr: 2, width: 640, height: 400, cssZoom: '' })
+
+    const quantity = zoom.getByTestId('order-quantity')
+    await quantity.scrollIntoViewIfNeeded()
+    await expect(quantity).toBeVisible()
+    await quantity.fill('3')
+    const price = zoom.getByTestId('order-price')
+    await price.scrollIntoViewIfNeeded()
+    await expect(price).toBeVisible()
+    await price.fill('190.50')
+
+    const buy = zoom.getByTestId('order-buy')
+    await buy.scrollIntoViewIfNeeded()
+    await expect(buy).toBeVisible()
+    await buy.click()
+    const dialog = zoom.getByTestId('order-confirm-dialog')
+    await expect(dialog).toBeVisible()
+    const confirm = zoom.getByTestId('order-confirm')
+    await confirm.scrollIntoViewIfNeeded()
+    await expect(confirm).toBeVisible()
+    await expect(dialog.getByText('Cancel')).toBeVisible()
+    await zoom.keyboard.press('Escape')
+    await expect(dialog).toHaveCount(0)
+    await expect.poll(() => activeTestId(zoom)).toBe('order-buy')
+
+    const start = Number(await zoom.getByTestId('order-count').textContent())
+    await buy.click()
+    await expect(dialog).toBeVisible()
+    await confirm.click()
+    await expect.poll(async () => Number(await zoom.getByTestId('order-count').textContent())).toBe(
+      start + 1,
+    )
+    await shot(zoom, testInfo, 'T06-real-browser-200-percent-zoom')
+    await context.close()
   })
 })
 

@@ -66,6 +66,15 @@ skin or density does not reload the app and does not reset the layout.
 theme (`src/styles/company.css`) and is never implemented as an alias of the
 official themes. `company.css` is not modified by the terminal demo.
 
+### Bundled font license
+
+The terminal loads the repository's Noto Sans SC Regular/Bold WOFF2 subsets
+(`src/assets/fonts/`), copied byte-for-byte from the docs font assets
+documented in `scripts/fonts/README.md`. They are distributed under the SIL
+Open Font License 1.1; the license text ships with the app at
+`public/fonts/OFL.txt` (served as `/fonts/OFL.txt`). Core theme tokens are not
+modified and no new font family is added to `@xunserver/xui`.
+
 ## What it proves
 
 - **Public packages only.** The app imports `@xunserver/xui`, `@xunserver/xui/theme.css`,
