@@ -59,7 +59,7 @@ describe('package graph', () => {
   it('exposes core, data-grid, theme, and tailwind from one package', () => {
     const pkg = readRepoJson<Pkg>('packages/xui/package.json')
     expect(pkg.name).toBe('@xunserver/xui')
-    expect(pkg.version).toBe('1.0.0-rc.0')
+    expect(pkg.version).toBe('1.0.0-rc.1')
     expect(pkg.exports['.']).toEqual({
       types: './dist/index.d.ts',
       import: './dist/index.js',

@@ -81,16 +81,20 @@ describe('changesets RC flow from the committed state', () => {
   it('fails pre enter in pre mode, then advances RC and exits to 1.0.0', () => {
     const directory = copyWorkspaceFixture()
     try {
-      expect(version(directory)).toBe('1.0.0-rc.0')
+      expect(version(directory)).toBe('1.0.0-rc.1')
       expect(existsSync(path.join(directory, '.changeset/pre.json'))).toBe(true)
 
       const enter = runChangeset(directory, ['pre', 'enter', 'rc'])
       expect(enter.status).toBe(1)
       expect(enter.output).toContain('cannot be run when in pre mode')
 
+      writeFileSync(
+        path.join(directory, '.changeset/next-rc.md'),
+        '---\n"@xunserver/xui": patch\n---\n\nPrepare the next release.\n',
+      )
       const nextRc = runChangeset(directory, ['version'])
       expect(nextRc.status).toBe(0)
-      expect(version(directory)).toBe('1.0.0-rc.1')
+      expect(version(directory)).toBe('1.0.0-rc.2')
 
       const exit = runChangeset(directory, ['pre', 'exit'])
       expect(exit.status).toBe(0)
