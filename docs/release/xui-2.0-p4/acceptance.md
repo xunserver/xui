@@ -8,6 +8,7 @@
 **Evidence commit (round two):** `9a24b016e552a99268988a184a55b2f1c07ac9e5` (snapshot commit on top of `48d05ed`; the immediately following documentation-only commit records this SHA and refreshes checksums)
 **Evidence commit (round three):** `4eaf59354b91d6c8d8bd2bfb08af9fe6d4f29ed2` (snapshot on top of test-only commit `801706a1392d41dbdab3269a453e085c1aeae3f7`; the immediately following documentation-only commit records this exact SHA and refreshes checksums; product code remains `48d05ed`)
 **Round-four traced sampling:** `after-48d05ed/drag-trace/` main/body-style rounds sampled on base HEAD `454bc7261c32fe89e3dd2e3aff8aa74441d2eeaf`, product runtime still `48d05ed`; every round records order/timestamps/loadavg/source SHA/fixture hashes, with per-batch manifests
+**Round-four evidence commit:** `5a3b3ac72c4c8ad0150c1f2a0d4449d0e5f99f35` (snapshot on top of round-three HEAD `454bc72`; product runtime remains `48d05ed`; immediately following documentation-only commit records this SHA and refreshes checksums)
 **Baseline code SHA:** `5d2ce999990d53d77396937b6df602fb64682de9` (`before-5d2ce99/`; grid re-captured with corrected theme/density/language init-script arguments)
 **D1 / D2 commits:** `7100c86979bb221b6185cfabf78ba047fe5c55c2` / `db3a92869c7c4265ec89cb92fc6e62024b17b2f5`
 **Branch:** `feat/p4-grid-terminal` · **Umbrella:** [#53](https://github.com/xunserver/xui/issues/53) kept open · **npm:** not published, not merged

@@ -3,7 +3,7 @@
   "issue": 81,
   "umbrellaIssue": 53,
   "branch": "feat/p4-grid-terminal",
-  "generatedAt": "2026-12-15T17:05:00Z",
+  "generatedAt": "2026-12-15T17:06:30Z",
   "provenance": {
     "baselineCodeSha": "5d2ce999990d53d77396937b6df602fb64682de9",
     "d1CommitSha": "7100c86979bb221b6185cfabf78ba047fe5c55c2",
@@ -34,7 +34,8 @@
     "roundThreeEvidenceCommitSha": "4eaf59354b91d6c8d8bd2bfb08af9fe6d4f29ed2",
     "roundFourSamplingBaseHead": "454bc7261c32fe89e3dd2e3aff8aa74441d2eeaf",
     "roundFourProductRuntimeSha": "48d05edcd0c555a7f1faae5fdec7cc28db447580",
-    "roundFourEvidenceCommitNote": "Round-four evidence commit recorded by the immediately following documentation-only commit; product runtime remains 48d05ed and sampling base HEAD is 454bc7261c32fe89e3dd2e3aff8aa74441d2eeaf."
+    "roundFourEvidenceCommitNote": "Round-four evidence commit 5a3b3ac72c4c8ad0150c1f2a0d4449d0e5f99f35 records metadata-complete drag-trace raw batches, trace analysis, report/documentation/verification updates on top of sampling base HEAD 454bc7261c32fe89e3dd2e3aff8aa74441d2eeaf; immediately following documentation-only commit records this exact SHA and refreshes checksums. Product runtime remains 48d05ed.",
+    "roundFourEvidenceCommitSha": "5a3b3ac72c4c8ad0150c1f2a0d4449d0e5f99f35"
   },
   "environment": {
     "machine": "AMD Ryzen 7 5700G (8 vCPU), Ubuntu 24.04.5 LTS, Linux 6.8.0-151-generic x86_64, headless Chromium software rendering",
@@ -274,11 +275,11 @@
     },
     "acceptance": {
       "path": "acceptance.md",
-      "sha256": "a868826f12db5ee0d1e6db3cb1b22af62a91e139c5e7c096d0d88b9c71d551b2"
+      "sha256": "60a2fd33f9436db882ebae6b3c8bdd120df3ca57d47c089f020a2d78801d5da1"
     },
     "readme": {
       "path": "README.md",
-      "sha256": "a981ec2ecbc87cf0ca404cc659d5e5c4633bcb0a59da2a89429345f3dce242dd"
+      "sha256": "c1e03ed2843ded1c1abb79dd849213e899c7bfa7c837b8ad05f10df13444e731"
     },
     "dragTimingAnalysis": {
       "path": "drag-timing-analysis.json",
