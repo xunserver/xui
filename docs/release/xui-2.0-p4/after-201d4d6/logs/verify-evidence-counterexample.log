@@ -1,0 +1,4 @@
+Counterexample check: mutated README.md replacing the correct handler pooled mean 0.0280→0.0350ms with the wrong literal 0.027→0.035ms.
+Command: node docs/release/xui-2.0-p4/verify-evidence.mjs (against mutated README; original restored afterwards)
+Exit code: 1 (rejected)
+FAIL: README.md contains all generated round-five facts (0.0280→0.0350ms)

@@ -1,0 +1,52 @@
+diff --git a/packages/xui/src/data-grid/data-grid.tsx b/packages/xui/src/data-grid/data-grid.tsx
+index 57086d2..a9241ed 100644
+--- a/packages/xui/src/data-grid/data-grid.tsx
++++ b/packages/xui/src/data-grid/data-grid.tsx
+@@ -192,6 +192,7 @@ function DataGridInner<T>(
+     [realtime],
+   )
+ 
++  const rootRef = useRef<HTMLDivElement>(null)
+   const scrollRef = useRef<HTMLDivElement>(null)
+   const getItemKey = useCallback(
+     (index: number) => rowIds[index] ?? String(index),
+@@ -501,6 +502,7 @@ function DataGridInner<T>(
+       const previousUserSelect = document.body.style.userSelect
+       document.body.style.cursor = 'col-resize'
+       document.body.style.userSelect = 'none'
++      rootRef.current?.setAttribute('data-resizing', '')
+ 
+       const move = (moveEvent: PointerEvent) => {
+         const resize = resizeRef.current
+@@ -519,6 +521,7 @@ function DataGridInner<T>(
+         cleaned = true
+         document.body.style.cursor = previousCursor
+         document.body.style.userSelect = previousUserSelect
++        rootRef.current?.removeAttribute('data-resizing')
+         window.removeEventListener('pointermove', move)
+         window.removeEventListener('pointerup', finish)
+         window.removeEventListener('pointercancel', finish)
+@@ -694,6 +697,7 @@ function DataGridInner<T>(
+ 
+   return (
+     <div
++      ref={rootRef}
+       id={id}
+       className={joinClassNames('x-data-grid', className)}
+       style={rootStyle}
+diff --git a/packages/xui/src/data-grid/styles.css b/packages/xui/src/data-grid/styles.css
+index ffa96b5..02055ff 100644
+--- a/packages/xui/src/data-grid/styles.css
++++ b/packages/xui/src/data-grid/styles.css
+@@ -266,6 +266,11 @@
+     contain-intrinsic-size: auto 28px;
+   }
+ 
++  .x-data-grid[data-resizing] .x-data-grid-row {
++    content-visibility: visible;
++    contain-intrinsic-size: auto none;
++  }
++
+   .x-data-grid-row[data-row-parity='odd'] {
+     --data-grid-current-row-bg: var(--data-grid-row-alt-bg);
+   }

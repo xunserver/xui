@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T17:02:52.242Z",
+  "generatedAt": "2026-12-15T19:09:26.718Z",
   "issue": 81,
   "versions": {
     "baselineCodeSha": "5d2ce999990d53d77396937b6df602fb64682de9",
@@ -11,6 +11,9 @@
       "2f62b4d794ce6306d8a287e838f05c6bb4bb9417"
     ],
     "testedCodeSha": "48d05edcd0c555a7f1faae5fdec7cc28db447580",
+    "historicalControlledPerfSnapshotSha": "48d05edcd0c555a7f1faae5fdec7cc28db447580",
+    "optimizedProductCodeSha": "201d4d61ff62760d5207703643caf889e8c4814f",
+    "versionNote": "sameConditionExternalFixture controlled 5-pair retest, benchmark and stress probes were captured at product snapshot 48d05ed; round-five optimization product 201d4d6 is validated by metadata-complete trace batches, official single-round screening, tests/visual/AX logs in after-201d4d6/.",
     "afterDirectory": "after-48d05ed",
     "package": "@xunserver/xui 1.0.0-rc.1"
   },
@@ -2241,8 +2244,8 @@
           "pairedAfterWorseCount": 4,
           "pairedAfterFasterCount": 0,
           "pairedSummary": "pair1: 0.05→0.2 (300%); pair2: 0.1→0.2 (100%); pair3: 0.1→0.15 (50%); pair4: 0.1→0.15 (50%); pair5: 0.1→0.1 (0%)",
-          "explanation": "Official 5-pair alternating retest: per-round p50 exceeds 10% in 4/5 pairs (strict >10% faster 0), cross-round median/p95 +50%/+100% (0.1→0.15/0.1→0.2ms). Historical 10-pair probe: per-round p50 7/10 and p95 8/10 >10%; its 58 JSON files lack per-round loadavg/timestamps/order and are preserved without backfill. New round-four traced 10-pair alternating sampling (after-48d05ed/drag-trace/main, metadata per round) reproduces capture-to-rAF p50 0.2→0.3ms with absolute mean delta +0.095ms (10/10 pairs >10%); Chromium trace locates +0.097ms in pointermove EventDispatch (0.153→0.253ms) while wrapped DataGrid handler body mean is 0.027→0.035ms and rAF callback duration differs ~0.005ms. Resize-frame Paint total +1.4% (0/10 >10%); available AnimationFrame::Presentation marker is mixed (median 32.9→31.5ms, 24/400 moves lack marker; not physical display measurement); no reproducible Paint/Commit/presentation regression is established. Bilateral body-style controls (baseline natural/force-on, after natural/force-off) exclude body drag style as cause. Reproducible ~0.1ms EventDispatch overhead and higher main-thread Layerize/PaintArtifactCompositor work remain residual risks; rAF/mutation-to-rAF are scheduling proxies only; product runtime unchanged.",
-          "retestCondition": "Repeat metadata-complete alternating traced drag rounds with bilateral body-style controls; verify per-round capture-to-rAF/EventDispatch absolute differences, Paint/Commit/AnimationFrame::Presentation marker distributions, marker availability, loadavg, timestamps, source/build hashes, width delta and final sizing.",
+          "explanation": "Historical controlled 5-pair retest (48d05ed) per-round p50 >10% in 4/5 pairs (0 pairs strictly >10% faster), cross-round +50%/+100%. Round-four sequence-keyed presentation results are retracted. Round-five corrected trace sampling at optimized product 201d4d6 (10 pairs, raw brotli traces archived) recomputes handler pooled mean 0.0280->0.0350ms and capture-to-rAF p50 paired absolute mean +0.025ms (4/10 >10%, 2/10 >10% faster, 0.375->0.400ms median); EventDispatch paired -0.0045ms (0/10 >10%); target control switches header-cell depth9 <-> resize-handle depth10. The major 48d05ed issue was Layerize from all-row content-visibility (current-vs-optimized 5.5648->1.206ms, 4/4 faster; CV bilateral baseline natural 0.8998 vs cv-all 3.8395ms; optimized natural 1.1835 vs cv-off 1.1367ms), optimized by overscan-only inline content-visibility in 201d4d6. Residual vs baseline in optimized trace: Layerize +0.3145ms, PrePaint exclusive +0.3238ms, Layout +0.1024ms, Paint top-level +0.1916ms, stage work +0.8522ms (all absolute sub-ms or <1ms); first-move raw Commit span 38-55ms is dominated by WaitForCommitCompletion (commit exclusive ~0.4ms) and reported separately. rAF/mutation-to-rAF are scheduling proxies only; physical display scanout is unobservable.",
+          "retestCondition": "Repeat metadata-complete alternating traced rounds with raw brotli trace archive, BMF-window non-overlapping stages, wait excluded, flow-id presentation association, target controls, and official scroll/dropped/20Hz/AX/visual checks.",
           "disposition": "explained-submillisecond-quantization"
         },
         {
@@ -2280,8 +2283,8 @@
           "pairedAfterWorseCount": 2,
           "pairedAfterFasterCount": 0,
           "pairedSummary": "pair1: 0.2→0.3 (50%); pair2: 0.205→0.2 (-2.4%); pair3: 0.2→0.205 (2.5%); pair4: 0.205→0.205 (0%); pair5: 0.205→0.305 (48.8%)",
-          "explanation": "Official 5-pair alternating retest: per-round p95 exceeds 10% in 2/5 pairs (0 pairs strictly >10% faster; one -2.4%), cross-round median 0% / p95 +48.3% (0.205→0.304ms). New round-four traced 10 pairs: per-round p95 0.305→0.400ms (10/10 >10%, absolute mean +0.097ms); trace locates the offset in EventDispatch, with Paint total +1.4% (0/10 >10%), mixed commit/presentation marker results, and bilateral body-style controls excluding body style. rAF callback is a scheduling proxy, not physical presentation; product runtime unchanged.",
-          "retestCondition": "Repeat metadata-complete alternating traced drag rounds and verify per-round p50/p95 paired counts, EventDispatch/Paint/Commit/available presentation marker distributions, body-style controls, and final sizing.",
+          "explanation": "Historical 48d05ed controlled 5-pair retest per-round p95 >10% in 2/5 pairs; round-five optimized-product trace p95 paired absolute mean +0.0305ms (3/10 >10%); Commit raw p95 is inflated by first-move WaitForCommitCompletion while commit-exclusive p95 is not slower (0/10 >10%). Presentation markers are associated only by AnimationFrame flow id and rejected if earlier than Commit end (main: 200/200 valid flow, 0 missing/invalid/proxy; physical scanout unobservable); old sequence-keyed presentation conclusions are retracted.",
+          "retestCondition": "Repeat metadata-complete alternating traced rounds and verify p50/p95 paired distributions including/excluding first move, flow-id presentation validity, and commit wait separation.",
           "disposition": "explained-submillisecond-quantization"
         },
         {
@@ -4373,8 +4376,8 @@
           "pairedAfterWorseCount": 4,
           "pairedAfterFasterCount": 0,
           "pairedSummary": "pair1: 0.1→0.2 (100%); pair2: 0.1→0.2 (100%); pair3: 0.1→0.15 (50%); pair4: 0.1→0.1 (0%); pair5: 0.1→0.2 (100%)",
-          "explanation": "Official 5-pair alternating retest: per-round p50 exceeds 10% in 4/5 pairs (strict >10% faster 0), cross-round median/p95 +50%/+100% (0.1→0.15/0.1→0.2ms). Historical 10-pair probe: per-round p50 7/10 and p95 8/10 >10%; its 58 JSON files lack per-round loadavg/timestamps/order and are preserved without backfill. New round-four traced 10-pair alternating sampling (after-48d05ed/drag-trace/main, metadata per round) reproduces capture-to-rAF p50 0.2→0.3ms with absolute mean delta +0.095ms (10/10 pairs >10%); Chromium trace locates +0.097ms in pointermove EventDispatch (0.153→0.253ms) while wrapped DataGrid handler body mean is 0.027→0.035ms and rAF callback duration differs ~0.005ms. Resize-frame Paint total +1.4% (0/10 >10%); available AnimationFrame::Presentation marker is mixed (median 32.9→31.5ms, 24/400 moves lack marker; not physical display measurement); no reproducible Paint/Commit/presentation regression is established. Bilateral body-style controls (baseline natural/force-on, after natural/force-off) exclude body drag style as cause. Reproducible ~0.1ms EventDispatch overhead and higher main-thread Layerize/PaintArtifactCompositor work remain residual risks; rAF/mutation-to-rAF are scheduling proxies only; product runtime unchanged.",
-          "retestCondition": "Repeat metadata-complete alternating traced drag rounds with bilateral body-style controls; verify per-round capture-to-rAF/EventDispatch absolute differences, Paint/Commit/AnimationFrame::Presentation marker distributions, marker availability, loadavg, timestamps, source/build hashes, width delta and final sizing.",
+          "explanation": "Historical controlled 5-pair retest (48d05ed) per-round p50 >10% in 4/5 pairs (0 pairs strictly >10% faster), cross-round +50%/+100%. Round-four sequence-keyed presentation results are retracted. Round-five corrected trace sampling at optimized product 201d4d6 (10 pairs, raw brotli traces archived) recomputes handler pooled mean 0.0280->0.0350ms and capture-to-rAF p50 paired absolute mean +0.025ms (4/10 >10%, 2/10 >10% faster, 0.375->0.400ms median); EventDispatch paired -0.0045ms (0/10 >10%); target control switches header-cell depth9 <-> resize-handle depth10. The major 48d05ed issue was Layerize from all-row content-visibility (current-vs-optimized 5.5648->1.206ms, 4/4 faster; CV bilateral baseline natural 0.8998 vs cv-all 3.8395ms; optimized natural 1.1835 vs cv-off 1.1367ms), optimized by overscan-only inline content-visibility in 201d4d6. Residual vs baseline in optimized trace: Layerize +0.3145ms, PrePaint exclusive +0.3238ms, Layout +0.1024ms, Paint top-level +0.1916ms, stage work +0.8522ms (all absolute sub-ms or <1ms); first-move raw Commit span 38-55ms is dominated by WaitForCommitCompletion (commit exclusive ~0.4ms) and reported separately. rAF/mutation-to-rAF are scheduling proxies only; physical display scanout is unobservable.",
+          "retestCondition": "Repeat metadata-complete alternating traced rounds with raw brotli trace archive, BMF-window non-overlapping stages, wait excluded, flow-id presentation association, target controls, and official scroll/dropped/20Hz/AX/visual checks.",
           "disposition": "explained-submillisecond-quantization"
         },
         {
@@ -4412,8 +4415,8 @@
           "pairedAfterWorseCount": 3,
           "pairedAfterFasterCount": 0,
           "pairedSummary": "pair1: 0.205→0.2 (-2.4%); pair2: 0.2→0.21 (5%); pair3: 0.205→0.3 (46.3%); pair4: 0.2→0.305 (52.5%); pair5: 0.21→0.3 (42.9%)",
-          "explanation": "Official 5-pair alternating retest: per-round p95 exceeds 10% in 2/5 pairs (0 pairs strictly >10% faster; one -2.4%), cross-round median 0% / p95 +48.3% (0.205→0.304ms). New round-four traced 10 pairs: per-round p95 0.305→0.400ms (10/10 >10%, absolute mean +0.097ms); trace locates the offset in EventDispatch, with Paint total +1.4% (0/10 >10%), mixed commit/presentation marker results, and bilateral body-style controls excluding body style. rAF callback is a scheduling proxy, not physical presentation; product runtime unchanged.",
-          "retestCondition": "Repeat metadata-complete alternating traced drag rounds and verify per-round p50/p95 paired counts, EventDispatch/Paint/Commit/available presentation marker distributions, body-style controls, and final sizing.",
+          "explanation": "Historical 48d05ed controlled 5-pair retest per-round p95 >10% in 2/5 pairs; round-five optimized-product trace p95 paired absolute mean +0.0305ms (3/10 >10%); Commit raw p95 is inflated by first-move WaitForCommitCompletion while commit-exclusive p95 is not slower (0/10 >10%). Presentation markers are associated only by AnimationFrame flow id and rejected if earlier than Commit end (main: 200/200 valid flow, 0 missing/invalid/proxy; physical scanout unobservable); old sequence-keyed presentation conclusions are retracted.",
+          "retestCondition": "Repeat metadata-complete alternating traced rounds and verify p50/p95 paired distributions including/excluding first move, flow-id presentation validity, and commit wait separation.",
           "disposition": "explained-submillisecond-quantization"
         },
         {
@@ -5177,8 +5180,8 @@
         "pairedAfterWorseCount": 4,
         "pairedAfterFasterCount": 0,
         "pairedSummary": "pair1: 0.05→0.2 (300%); pair2: 0.1→0.2 (100%); pair3: 0.1→0.15 (50%); pair4: 0.1→0.15 (50%); pair5: 0.1→0.1 (0%)",
-        "explanation": "Official 5-pair alternating retest: per-round p50 exceeds 10% in 4/5 pairs (strict >10% faster 0), cross-round median/p95 +50%/+100% (0.1→0.15/0.1→0.2ms). Historical 10-pair probe: per-round p50 7/10 and p95 8/10 >10%; its 58 JSON files lack per-round loadavg/timestamps/order and are preserved without backfill. New round-four traced 10-pair alternating sampling (after-48d05ed/drag-trace/main, metadata per round) reproduces capture-to-rAF p50 0.2→0.3ms with absolute mean delta +0.095ms (10/10 pairs >10%); Chromium trace locates +0.097ms in pointermove EventDispatch (0.153→0.253ms) while wrapped DataGrid handler body mean is 0.027→0.035ms and rAF callback duration differs ~0.005ms. Resize-frame Paint total +1.4% (0/10 >10%); available AnimationFrame::Presentation marker is mixed (median 32.9→31.5ms, 24/400 moves lack marker; not physical display measurement); no reproducible Paint/Commit/presentation regression is established. Bilateral body-style controls (baseline natural/force-on, after natural/force-off) exclude body drag style as cause. Reproducible ~0.1ms EventDispatch overhead and higher main-thread Layerize/PaintArtifactCompositor work remain residual risks; rAF/mutation-to-rAF are scheduling proxies only; product runtime unchanged.",
-        "retestCondition": "Repeat metadata-complete alternating traced drag rounds with bilateral body-style controls; verify per-round capture-to-rAF/EventDispatch absolute differences, Paint/Commit/AnimationFrame::Presentation marker distributions, marker availability, loadavg, timestamps, source/build hashes, width delta and final sizing.",
+        "explanation": "Historical controlled 5-pair retest (48d05ed) per-round p50 >10% in 4/5 pairs (0 pairs strictly >10% faster), cross-round +50%/+100%. Round-four sequence-keyed presentation results are retracted. Round-five corrected trace sampling at optimized product 201d4d6 (10 pairs, raw brotli traces archived) recomputes handler pooled mean 0.0280->0.0350ms and capture-to-rAF p50 paired absolute mean +0.025ms (4/10 >10%, 2/10 >10% faster, 0.375->0.400ms median); EventDispatch paired -0.0045ms (0/10 >10%); target control switches header-cell depth9 <-> resize-handle depth10. The major 48d05ed issue was Layerize from all-row content-visibility (current-vs-optimized 5.5648->1.206ms, 4/4 faster; CV bilateral baseline natural 0.8998 vs cv-all 3.8395ms; optimized natural 1.1835 vs cv-off 1.1367ms), optimized by overscan-only inline content-visibility in 201d4d6. Residual vs baseline in optimized trace: Layerize +0.3145ms, PrePaint exclusive +0.3238ms, Layout +0.1024ms, Paint top-level +0.1916ms, stage work +0.8522ms (all absolute sub-ms or <1ms); first-move raw Commit span 38-55ms is dominated by WaitForCommitCompletion (commit exclusive ~0.4ms) and reported separately. rAF/mutation-to-rAF are scheduling proxies only; physical display scanout is unobservable.",
+        "retestCondition": "Repeat metadata-complete alternating traced rounds with raw brotli trace archive, BMF-window non-overlapping stages, wait excluded, flow-id presentation association, target controls, and official scroll/dropped/20Hz/AX/visual checks.",
         "disposition": "explained-submillisecond-quantization"
       },
       {
@@ -5216,8 +5219,8 @@
         "pairedAfterWorseCount": 2,
         "pairedAfterFasterCount": 0,
         "pairedSummary": "pair1: 0.2→0.3 (50%); pair2: 0.205→0.2 (-2.4%); pair3: 0.2→0.205 (2.5%); pair4: 0.205→0.205 (0%); pair5: 0.205→0.305 (48.8%)",
-        "explanation": "Official 5-pair alternating retest: per-round p95 exceeds 10% in 2/5 pairs (0 pairs strictly >10% faster; one -2.4%), cross-round median 0% / p95 +48.3% (0.205→0.304ms). New round-four traced 10 pairs: per-round p95 0.305→0.400ms (10/10 >10%, absolute mean +0.097ms); trace locates the offset in EventDispatch, with Paint total +1.4% (0/10 >10%), mixed commit/presentation marker results, and bilateral body-style controls excluding body style. rAF callback is a scheduling proxy, not physical presentation; product runtime unchanged.",
-        "retestCondition": "Repeat metadata-complete alternating traced drag rounds and verify per-round p50/p95 paired counts, EventDispatch/Paint/Commit/available presentation marker distributions, body-style controls, and final sizing.",
+        "explanation": "Historical 48d05ed controlled 5-pair retest per-round p95 >10% in 2/5 pairs; round-five optimized-product trace p95 paired absolute mean +0.0305ms (3/10 >10%); Commit raw p95 is inflated by first-move WaitForCommitCompletion while commit-exclusive p95 is not slower (0/10 >10%). Presentation markers are associated only by AnimationFrame flow id and rejected if earlier than Commit end (main: 200/200 valid flow, 0 missing/invalid/proxy; physical scanout unobservable); old sequence-keyed presentation conclusions are retracted.",
+        "retestCondition": "Repeat metadata-complete alternating traced rounds and verify p50/p95 paired distributions including/excluding first move, flow-id presentation validity, and commit wait separation.",
         "disposition": "explained-submillisecond-quantization"
       },
       {
@@ -10123,736 +10126,1666 @@
   },
   "dragTraceAnalysis": {
     "file": "drag-trace-analysis.json",
-    "schemaVersion": 1,
-    "sources": {
+    "schemaVersion": 2,
+    "versions": {
       "baselineCodeSha": "5d2ce999990d53d77396937b6df602fb64682de9",
-      "testedCodeSha": "48d05edcd0c555a7f1faae5fdec7cc28db447580",
-      "fixtureSource": "/var/tmp/xui-p4-after-48d05ed/fixture-source",
-      "fixtureFiles": {
-        "baselineDist": "/var/tmp/xui-p4-81-baseline-5d2ce99-20261214/fixture-dist",
-        "afterDist": "/var/tmp/xui-p4-after-48d05ed/fixture-dist",
-        "source": "/var/tmp/xui-p4-after-48d05ed/fixture-source",
-        "baselineMainJsSha256": "1009d7e5b9170b20bdd1935c9e8dc4982e7ffd86d725d4c9355dc78a5f116462",
-        "afterMainJsSha256": "ccd6677e42701308382ba0d19350448a64892c42b5507054ee92e8510df42f9d"
-      },
-      "scripts": {
-        "drag-trace-probe.mjs": {
-          "sha256": "d4fa6d1268a8094663f39eefdf3fd1bef3d16f839e78d62f61b73e90f6d3dd6d"
-        },
-        "drag-trace-batch.mjs": {
-          "sha256": "ab86d4550bffded430a3df1946867fbb82ffa79993a3901cb686769999c02251"
-        },
-        "drag-trace-analysis.mjs": {
-          "sha256": "0f859e355ec248705b46e80dd1d8fd5519a132f605274817352e007c9cfdc7ec"
-        }
+      "historicalProductCodeSha": "48d05edcd0c555a7f1faae5fdec7cc28db447580",
+      "optimizedProductCodeSha": "201d4d61ff62760d5207703643caf889e8c4814f",
+      "roundFiveTestedSnapshotDate": "2026-12-15"
+    },
+    "scripts": {
+      "drag-trace-probe.mjs": "cfa0f8586e0f62f4931bf3aac61603457218a490f5528c48067d60937c98f636",
+      "drag-trace-batch.mjs": "5149a59e8b7be2c30f9649025e6b2c0a24069fbe3d20933e7f469f9784902a7b",
+      "drag-trace-analysis.mjs": "0a50627560dd722cc6e4fe546520f51aeae1556a368528299b03c5ff02e67d2a"
+    },
+    "fullAnalysisFile": "drag-trace-analysis.json",
+    "historicalRound4File": "drag-trace-analysis-r4.json",
+    "metadataAuditOk": true,
+    "rounds": {
+      "main": 20,
+      "cvBilateral": 40,
+      "currentVsOptimized": 8,
+      "schemeComparison": 8,
+      "handleTargetControl": 24
+    },
+    "conclusions": {
+      "handler": "Round-five main handlerDurationMs pooled mean baseline 0.028 -> optimized 0.035 (delta 0.007); historical round-four corrected pooled mean 0.0285 -> 0.032 (delta +0.0035).",
+      "optimization": "Optimized product 201d4d61ff62760d5207703643caf889e8c4814f (overscan-only content-visibility via inline row style) vs historical 48d05ed in current-vs-optimized: layerize p50 5.5648 -> 1.206 ms; stage work 10.3575 -> 6.0303 ms; BMF duration 11.5493 -> 7.2 ms.",
+      "cvCause": "CV bilateral controls: baseline natural/cv-all layerize p50 0.8998 -> 3.8395 ms; optimized natural/cv-off 1.1835 -> 1.1367 ms.",
+      "presentation": "Flow-id presentation association valid for all mapped moves in main (200/200 baseline, 200/200 after); missing 0/0; invalid rejected 0/0; time-proxy 0/0. No pre-commit-end marker is used; physical scanout remains unobservable.",
+      "residual": "Residual against baseline in main: layerize 0.3145 ms (34.5672%), prePaintExclusive 0.3238 ms, layout 0.1024 ms, paintWall 0.1916 ms, eventDispatch -0.0045 ms; first-move commit outlier remains and is reported separately."
+    },
+    "mainHandlerPooledMeanMs": {
+      "baseline": 0.028,
+      "after": 0.035,
+      "historicalRound4": {
+        "baseline": 0.0285,
+        "after": 0.032,
+        "delta": 0.0035,
+        "baselineSamples": 200,
+        "afterSamples": 200
       }
     },
-    "mainRounds": 20,
-    "bodyStyleRounds": 24,
-    "metadataAuditOk": true,
-    "conclusions": {
-      "offset": "New traced alternating sampling reproduces a systematic ~0.1ms after-baseline offset in capture-to-rAF and in pointermove EventDispatch duration (absolute difference ~0.095-0.097ms, about one 0.1ms performance.now tick; 10/10 paired rounds >10% relative).",
-      "traceAttribution": "Trace decomposition places the offset in pointermove EventDispatch (p50 0.153->0.253ms); wrapped DataGrid handler body differs by only ~0.003ms with mixed paired directions; JS rAF callback duration differs by ~0.005ms; resize-frame Paint total differs by +1.4% (0/10 pairs >10%); presented-frame Commit median is lower after (p50 0.929->0.576ms) with noisy p95; main-thread Layerize is higher after (~0.9->5.5ms) while available capture-to-presentation marker median is not worse (~32.9->31.5ms, phase/marker availability mixed).",
-      "noRenderingRegression": "No reproducible regression is established in Paint, Commit or the available presentation marker; rAF callbacks and mutation-to-rAF are scheduling proxies only. The reproducible ~0.1ms EventDispatch overhead remains a documented residual; product runtime was not changed.",
-      "bodyStyle": "Bilateral body-style control (baseline natural/force-on; after natural/force-off; 6 blocks each condition, same metadata): forcing body drag styles on baseline does not reproduce the after delay/EventDispatch offset and clearing them on after does not remove it; body drag style is not the cause of the offset.",
-      "unobservable": [
-        "Physical display presentation / scanout and per-pixel latency are not observable in headless software Chromium tracing.",
-        "Trace-available AnimationFrame::Presentation markers are missing for some resize frames (e.g., trace end/frame cadence); those moves are excluded from presentation-marker summaries.",
-        "The sub-0.1ms internal breakdown of EventDispatch (JS capture listener, React continuous-event dispatch, browser task overhead) was sampled on one raw trace each; it is not a proven causal attribution for every round."
-      ],
-      "retractions": [
-        "mutationToNextRaf / captureToNextRaf were not real paint or presentation measurements; rAF callback is a scheduling proxy.",
-        "The earlier \"same-frame residual <1 tick\" statement was not computed by drag-timing-analysis.mjs and is withdrawn (recomputed residual = delay - rafDelta has p50 0.94->2.735ms on old raw, p95 1.689->7.365ms).",
-        "The earlier bilateral body-style claim was based on after-only files (5 pairs all port 14711); new round-four body-style control includes both baseline and after.",
-        "The 58 historical drag-timing JSON files do not contain per-round loadavg, timestamps or order and are not claimed to have them."
-      ]
+    "mainPresentation": {
+      "baseline": {
+        "mappedFrames": 200,
+        "validFlow": 200,
+        "timeProxy": 0,
+        "invalidRejected": 0,
+        "missing": 0,
+        "invalidBeforeCommitEndMarkers": 0,
+        "invalidInCommitMarkers": 0,
+        "validMarkersAfterCommitEnd": 200
+      },
+      "after": {
+        "mappedFrames": 200,
+        "validFlow": 200,
+        "timeProxy": 0,
+        "invalidRejected": 0,
+        "missing": 0,
+        "invalidBeforeCommitEndMarkers": 0,
+        "invalidInCommitMarkers": 0,
+        "validMarkersAfterCommitEnd": 200
+      }
     },
-    "bodyStyleConclusions": {
-      "bodyStyleNotCause": "Body-style forced on baseline stays at baseline median delay/EventDispatch; clearing body style on after stays at after median delay/EventDispatch. Bilateral control excludes body drag style as the cause of the after offset."
-    },
-    "oldTenPairMetadataGap": {
-      "roundJsonFiles": 58,
-      "presentKeys": [
-        "url",
-        "timer",
-        "result",
-        "pageErrors"
-      ],
-      "missingPerRoundFields": [
-        "loadavg",
-        "startedAt/timestamp",
-        "sequence/order",
-        "productSourceSha",
-        "fixtureBuildHash"
-      ],
-      "consequence": "Round-three probe sequence, host load and commit/build binding cannot be independently verified from the 58 historical JSON files; they are preserved unchanged and were not backfilled. New round-four drag-trace rounds supply this metadata."
-    },
-    "pairedDelay": {
-      "p50": {
+    "mainKeyPaired": {
+      "captureToRafP50": {
         "mode": "p50",
         "rows": [
           {
             "pair": 1,
-            "baseline": 0.2,
-            "after": 0.3,
-            "absoluteDelta": 0.1,
-            "deltaPct": 50
+            "baseline": 0.4,
+            "after": 0.35,
+            "absoluteDelta": -0.05,
+            "deltaPct": -12.5
           },
           {
             "pair": 2,
-            "baseline": 0.2,
+            "baseline": 0.35,
             "after": 0.3,
-            "absoluteDelta": 0.1,
-            "deltaPct": 50
+            "absoluteDelta": -0.05,
+            "deltaPct": -14.2857
           },
           {
             "pair": 3,
-            "baseline": 0.2,
-            "after": 0.3,
+            "baseline": 0.3,
+            "after": 0.4,
             "absoluteDelta": 0.1,
-            "deltaPct": 50
+            "deltaPct": 33.3333
           },
           {
             "pair": 4,
-            "baseline": 0.2,
-            "after": 0.3,
-            "absoluteDelta": 0.1,
-            "deltaPct": 50
+            "baseline": 0.4,
+            "after": 0.4,
+            "absoluteDelta": 0,
+            "deltaPct": 0
           },
           {
             "pair": 5,
-            "baseline": 0.2,
-            "after": 0.3,
-            "absoluteDelta": 0.1,
-            "deltaPct": 50
+            "baseline": 0.4,
+            "after": 0.4,
+            "absoluteDelta": 0,
+            "deltaPct": 0
           },
           {
             "pair": 6,
-            "baseline": 0.2,
-            "after": 0.3,
-            "absoluteDelta": 0.1,
-            "deltaPct": 50
+            "baseline": 0.35,
+            "after": 0.4,
+            "absoluteDelta": 0.05,
+            "deltaPct": 14.2857
           },
           {
             "pair": 7,
-            "baseline": 0.2,
-            "after": 0.25,
-            "absoluteDelta": 0.05,
-            "deltaPct": 25
+            "baseline": 0.3,
+            "after": 0.4,
+            "absoluteDelta": 0.1,
+            "deltaPct": 33.3333
           },
           {
             "pair": 8,
-            "baseline": 0.2,
-            "after": 0.3,
-            "absoluteDelta": 0.1,
-            "deltaPct": 50
+            "baseline": 0.4,
+            "after": 0.4,
+            "absoluteDelta": 0,
+            "deltaPct": 0
           },
           {
             "pair": 9,
-            "baseline": 0.2,
-            "after": 0.3,
-            "absoluteDelta": 0.1,
-            "deltaPct": 50
+            "baseline": 0.4,
+            "after": 0.4,
+            "absoluteDelta": 0,
+            "deltaPct": 0
           },
           {
             "pair": 10,
-            "baseline": 0.2,
-            "after": 0.3,
+            "baseline": 0.3,
+            "after": 0.4,
             "absoluteDelta": 0.1,
-            "deltaPct": 50
+            "deltaPct": 33.3333
           }
         ],
-        "over10Pct": 10,
-        "strictlyFasterOver10Pct": 0,
-        "negativeDeltaPct": 0,
-        "absoluteDeltaMeanMs": 0.095,
-        "absoluteDeltaMedianMs": 0.1,
-        "baselineMedian": 0.2,
-        "afterMedian": 0.3,
-        "medianDeltaPct": 50
+        "over10Pct": 4,
+        "strictlyFasterOver10Pct": 2,
+        "negativeDeltaPct": 2,
+        "absoluteDeltaMeanMs": 0.025,
+        "absoluteDeltaMedianMs": 0,
+        "baselineMedian": 0.375,
+        "afterMedian": 0.4,
+        "medianDeltaPct": 6.6667
       },
-      "p95": {
+      "captureToRafP95": {
         "mode": "p95",
         "rows": [
           {
             "pair": 1,
-            "baseline": 0.31,
-            "after": 0.4,
-            "absoluteDelta": 0.09,
-            "deltaPct": 29
+            "baseline": 0.5,
+            "after": 0.5,
+            "absoluteDelta": 0,
+            "deltaPct": 0
           },
           {
             "pair": 2,
-            "baseline": 0.3,
-            "after": 0.4,
-            "absoluteDelta": 0.1,
-            "deltaPct": 33.3
+            "baseline": 0.405,
+            "after": 0.5,
+            "absoluteDelta": 0.095,
+            "deltaPct": 23.4568
           },
           {
             "pair": 3,
-            "baseline": 0.305,
-            "after": 0.4,
-            "absoluteDelta": 0.095,
-            "deltaPct": 31.1
-          },
-          {
-            "pair": 4,
             "baseline": 0.4,
             "after": 0.5,
             "absoluteDelta": 0.1,
             "deltaPct": 25
           },
           {
+            "pair": 4,
+            "baseline": 0.405,
+            "after": 0.505,
+            "absoluteDelta": 0.1,
+            "deltaPct": 24.6914
+          },
+          {
             "pair": 5,
-            "baseline": 0.305,
-            "after": 0.4,
-            "absoluteDelta": 0.095,
-            "deltaPct": 31.1
+            "baseline": 0.4,
+            "after": 0.405,
+            "absoluteDelta": 0.005,
+            "deltaPct": 1.25
           },
           {
             "pair": 6,
-            "baseline": 0.305,
-            "after": 0.4,
-            "absoluteDelta": 0.095,
-            "deltaPct": 31.1
+            "baseline": 0.5,
+            "after": 0.505,
+            "absoluteDelta": 0.005,
+            "deltaPct": 1
           },
           {
             "pair": 7,
-            "baseline": 0.205,
-            "after": 0.31,
-            "absoluteDelta": 0.105,
-            "deltaPct": 51.2
+            "baseline": 0.405,
+            "after": 0.405,
+            "absoluteDelta": 0,
+            "deltaPct": 0
           },
           {
             "pair": 8,
-            "baseline": 0.305,
-            "after": 0.405,
-            "absoluteDelta": 0.1,
-            "deltaPct": 32.8
+            "baseline": 0.505,
+            "after": 0.5,
+            "absoluteDelta": -0.005,
+            "deltaPct": -0.9901
           },
           {
             "pair": 9,
-            "baseline": 0.305,
-            "after": 0.4,
-            "absoluteDelta": 0.095,
-            "deltaPct": 31.1
+            "baseline": 0.5,
+            "after": 0.505,
+            "absoluteDelta": 0.005,
+            "deltaPct": 1
           },
           {
             "pair": 10,
-            "baseline": 0.305,
-            "after": 0.4,
-            "absoluteDelta": 0.095,
-            "deltaPct": 31.1
+            "baseline": 0.5,
+            "after": 0.5,
+            "absoluteDelta": 0,
+            "deltaPct": 0
+          }
+        ],
+        "over10Pct": 3,
+        "strictlyFasterOver10Pct": 0,
+        "negativeDeltaPct": 1,
+        "absoluteDeltaMeanMs": 0.0305,
+        "absoluteDeltaMedianMs": 0.005,
+        "baselineMedian": 0.4525,
+        "afterMedian": 0.5,
+        "medianDeltaPct": 10.4972
+      },
+      "eventDispatchP50": {
+        "mode": "p50",
+        "rows": [
+          {
+            "pair": 1,
+            "baseline": 0.259,
+            "after": 0.2395,
+            "absoluteDelta": -0.0195,
+            "deltaPct": -7.529
+          },
+          {
+            "pair": 2,
+            "baseline": 0.2425,
+            "after": 0.2245,
+            "absoluteDelta": -0.018,
+            "deltaPct": -7.4227
+          },
+          {
+            "pair": 3,
+            "baseline": 0.243,
+            "after": 0.242,
+            "absoluteDelta": -0.001,
+            "deltaPct": -0.4115
+          },
+          {
+            "pair": 4,
+            "baseline": 0.2555,
+            "after": 0.239,
+            "absoluteDelta": -0.0165,
+            "deltaPct": -6.4579
+          },
+          {
+            "pair": 5,
+            "baseline": 0.232,
+            "after": 0.2445,
+            "absoluteDelta": 0.0125,
+            "deltaPct": 5.3879
+          },
+          {
+            "pair": 6,
+            "baseline": 0.2715,
+            "after": 0.254,
+            "absoluteDelta": -0.0175,
+            "deltaPct": -6.4457
+          },
+          {
+            "pair": 7,
+            "baseline": 0.221,
+            "after": 0.2315,
+            "absoluteDelta": 0.0105,
+            "deltaPct": 4.7511
+          },
+          {
+            "pair": 8,
+            "baseline": 0.2625,
+            "after": 0.2505,
+            "absoluteDelta": -0.012,
+            "deltaPct": -4.5714
+          },
+          {
+            "pair": 9,
+            "baseline": 0.242,
+            "after": 0.2375,
+            "absoluteDelta": -0.0045,
+            "deltaPct": -1.8595
+          },
+          {
+            "pair": 10,
+            "baseline": 0.2315,
+            "after": 0.253,
+            "absoluteDelta": 0.0215,
+            "deltaPct": 9.2873
+          }
+        ],
+        "over10Pct": 0,
+        "strictlyFasterOver10Pct": 0,
+        "negativeDeltaPct": 7,
+        "absoluteDeltaMeanMs": -0.0045,
+        "absoluteDeltaMedianMs": -0.0083,
+        "baselineMedian": 0.2427,
+        "afterMedian": 0.2407,
+        "medianDeltaPct": -0.8239
+      },
+      "paintWallP50": {
+        "mode": "p50",
+        "rows": [
+          {
+            "pair": 1,
+            "baseline": 1.545,
+            "after": 1.737,
+            "absoluteDelta": 0.192,
+            "deltaPct": 12.4272
+          },
+          {
+            "pair": 2,
+            "baseline": 1.6,
+            "after": 1.803,
+            "absoluteDelta": 0.203,
+            "deltaPct": 12.6875
+          },
+          {
+            "pair": 3,
+            "baseline": 1.5405,
+            "after": 1.679,
+            "absoluteDelta": 0.1385,
+            "deltaPct": 8.9906
+          },
+          {
+            "pair": 4,
+            "baseline": 1.5335,
+            "after": 1.7315,
+            "absoluteDelta": 0.198,
+            "deltaPct": 12.9116
+          },
+          {
+            "pair": 5,
+            "baseline": 1.634,
+            "after": 1.83,
+            "absoluteDelta": 0.196,
+            "deltaPct": 11.9951
+          },
+          {
+            "pair": 6,
+            "baseline": 1.484,
+            "after": 1.8465,
+            "absoluteDelta": 0.3625,
+            "deltaPct": 24.4272
+          },
+          {
+            "pair": 7,
+            "baseline": 1.525,
+            "after": 1.7075,
+            "absoluteDelta": 0.1825,
+            "deltaPct": 11.9672
+          },
+          {
+            "pair": 8,
+            "baseline": 1.588,
+            "after": 1.678,
+            "absoluteDelta": 0.09,
+            "deltaPct": 5.6675
+          },
+          {
+            "pair": 9,
+            "baseline": 1.5645,
+            "after": 1.7155,
+            "absoluteDelta": 0.151,
+            "deltaPct": 9.6516
+          },
+          {
+            "pair": 10,
+            "baseline": 1.505,
+            "after": 1.707,
+            "absoluteDelta": 0.202,
+            "deltaPct": 13.4219
+          }
+        ],
+        "over10Pct": 7,
+        "strictlyFasterOver10Pct": 0,
+        "negativeDeltaPct": 0,
+        "absoluteDeltaMeanMs": 0.1916,
+        "absoluteDeltaMedianMs": 0.194,
+        "baselineMedian": 1.5427,
+        "afterMedian": 1.7235,
+        "medianDeltaPct": 11.7161
+      },
+      "layerizeP50": {
+        "mode": "p50",
+        "rows": [
+          {
+            "pair": 1,
+            "baseline": 0.904,
+            "after": 1.2135,
+            "absoluteDelta": 0.3095,
+            "deltaPct": 34.2367
+          },
+          {
+            "pair": 2,
+            "baseline": 0.898,
+            "after": 1.2625,
+            "absoluteDelta": 0.3645,
+            "deltaPct": 40.5902
+          },
+          {
+            "pair": 3,
+            "baseline": 0.8985,
+            "after": 1.2105,
+            "absoluteDelta": 0.312,
+            "deltaPct": 34.7245
+          },
+          {
+            "pair": 4,
+            "baseline": 0.9065,
+            "after": 1.197,
+            "absoluteDelta": 0.2905,
+            "deltaPct": 32.0463
+          },
+          {
+            "pair": 5,
+            "baseline": 0.9465,
+            "after": 1.2725,
+            "absoluteDelta": 0.326,
+            "deltaPct": 34.4427
+          },
+          {
+            "pair": 6,
+            "baseline": 0.8725,
+            "after": 1.2405,
+            "absoluteDelta": 0.368,
+            "deltaPct": 42.1777
+          },
+          {
+            "pair": 7,
+            "baseline": 0.8905,
+            "after": 1.193,
+            "absoluteDelta": 0.3025,
+            "deltaPct": 33.9697
+          },
+          {
+            "pair": 8,
+            "baseline": 0.92,
+            "after": 1.1885,
+            "absoluteDelta": 0.2685,
+            "deltaPct": 29.1848
+          },
+          {
+            "pair": 9,
+            "baseline": 0.898,
+            "after": 1.207,
+            "absoluteDelta": 0.309,
+            "deltaPct": 34.4098
+          },
+          {
+            "pair": 10,
+            "baseline": 0.8855,
+            "after": 1.18,
+            "absoluteDelta": 0.2945,
+            "deltaPct": 33.258
           }
         ],
         "over10Pct": 10,
         "strictlyFasterOver10Pct": 0,
         "negativeDeltaPct": 0,
-        "absoluteDeltaMeanMs": 0.097,
-        "absoluteDeltaMedianMs": 0.095,
-        "baselineMedian": 0.305,
-        "afterMedian": 0.4,
-        "medianDeltaPct": 31.1
+        "absoluteDeltaMeanMs": 0.3145,
+        "absoluteDeltaMedianMs": 0.3093,
+        "baselineMedian": 0.8982,
+        "afterMedian": 1.2087,
+        "medianDeltaPct": 34.5672
+      },
+      "prePaintExclusiveP50": {
+        "mode": "p50",
+        "rows": [
+          {
+            "pair": 1,
+            "baseline": 1.0695,
+            "after": 1.3745,
+            "absoluteDelta": 0.305,
+            "deltaPct": 28.518
+          },
+          {
+            "pair": 2,
+            "baseline": 1.085,
+            "after": 1.449,
+            "absoluteDelta": 0.364,
+            "deltaPct": 33.5484
+          },
+          {
+            "pair": 3,
+            "baseline": 1.062,
+            "after": 1.3635,
+            "absoluteDelta": 0.3015,
+            "deltaPct": 28.3898
+          },
+          {
+            "pair": 4,
+            "baseline": 1.061,
+            "after": 1.37,
+            "absoluteDelta": 0.309,
+            "deltaPct": 29.1235
+          },
+          {
+            "pair": 5,
+            "baseline": 1.1195,
+            "after": 1.508,
+            "absoluteDelta": 0.3885,
+            "deltaPct": 34.703
+          },
+          {
+            "pair": 6,
+            "baseline": 1.047,
+            "after": 1.4505,
+            "absoluteDelta": 0.4035,
+            "deltaPct": 38.5387
+          },
+          {
+            "pair": 7,
+            "baseline": 1.059,
+            "after": 1.3845,
+            "absoluteDelta": 0.3255,
+            "deltaPct": 30.7365
+          },
+          {
+            "pair": 8,
+            "baseline": 1.119,
+            "after": 1.36,
+            "absoluteDelta": 0.241,
+            "deltaPct": 21.5371
+          },
+          {
+            "pair": 9,
+            "baseline": 1.086,
+            "after": 1.401,
+            "absoluteDelta": 0.315,
+            "deltaPct": 29.0055
+          },
+          {
+            "pair": 10,
+            "baseline": 1.08,
+            "after": 1.365,
+            "absoluteDelta": 0.285,
+            "deltaPct": 26.3889
+          }
+        ],
+        "over10Pct": 10,
+        "strictlyFasterOver10Pct": 0,
+        "negativeDeltaPct": 0,
+        "absoluteDeltaMeanMs": 0.3238,
+        "absoluteDeltaMedianMs": 0.312,
+        "baselineMedian": 1.0747,
+        "afterMedian": 1.3795,
+        "medianDeltaPct": 28.3554
+      },
+      "layoutP50": {
+        "mode": "p50",
+        "rows": [
+          {
+            "pair": 1,
+            "baseline": 0.6085,
+            "after": 0.695,
+            "absoluteDelta": 0.0865,
+            "deltaPct": 14.2153
+          },
+          {
+            "pair": 2,
+            "baseline": 0.587,
+            "after": 0.7035,
+            "absoluteDelta": 0.1165,
+            "deltaPct": 19.8467
+          },
+          {
+            "pair": 3,
+            "baseline": 0.5855,
+            "after": 0.675,
+            "absoluteDelta": 0.0895,
+            "deltaPct": 15.2861
+          },
+          {
+            "pair": 4,
+            "baseline": 0.5755,
+            "after": 0.6915,
+            "absoluteDelta": 0.116,
+            "deltaPct": 20.1564
+          },
+          {
+            "pair": 5,
+            "baseline": 0.6155,
+            "after": 0.707,
+            "absoluteDelta": 0.0915,
+            "deltaPct": 14.866
+          },
+          {
+            "pair": 6,
+            "baseline": 0.5715,
+            "after": 0.691,
+            "absoluteDelta": 0.1195,
+            "deltaPct": 20.9099
+          },
+          {
+            "pair": 7,
+            "baseline": 0.58,
+            "after": 0.691,
+            "absoluteDelta": 0.111,
+            "deltaPct": 19.1379
+          },
+          {
+            "pair": 8,
+            "baseline": 0.597,
+            "after": 0.693,
+            "absoluteDelta": 0.096,
+            "deltaPct": 16.0804
+          },
+          {
+            "pair": 9,
+            "baseline": 0.596,
+            "after": 0.675,
+            "absoluteDelta": 0.079,
+            "deltaPct": 13.255
+          },
+          {
+            "pair": 10,
+            "baseline": 0.5815,
+            "after": 0.7005,
+            "absoluteDelta": 0.119,
+            "deltaPct": 20.4643
+          }
+        ],
+        "over10Pct": 10,
+        "strictlyFasterOver10Pct": 0,
+        "negativeDeltaPct": 0,
+        "absoluteDeltaMeanMs": 0.1024,
+        "absoluteDeltaMedianMs": 0.1035,
+        "baselineMedian": 0.5862,
+        "afterMedian": 0.6923,
+        "medianDeltaPct": 18.081
+      },
+      "stageWorkP50": {
+        "mode": "p50",
+        "rows": [
+          {
+            "pair": 1,
+            "baseline": 5.2265,
+            "after": 6.019,
+            "absoluteDelta": 0.7925,
+            "deltaPct": 15.1631
+          },
+          {
+            "pair": 2,
+            "baseline": 5.3135,
+            "after": 6.271,
+            "absoluteDelta": 0.9575,
+            "deltaPct": 18.0201
+          },
+          {
+            "pair": 3,
+            "baseline": 5.208,
+            "after": 5.9275,
+            "absoluteDelta": 0.7195,
+            "deltaPct": 13.8153
+          },
+          {
+            "pair": 4,
+            "baseline": 5.179,
+            "after": 5.9885,
+            "absoluteDelta": 0.8095,
+            "deltaPct": 15.6304
+          },
+          {
+            "pair": 5,
+            "baseline": 5.356,
+            "after": 6.359,
+            "absoluteDelta": 1.003,
+            "deltaPct": 18.7267
+          },
+          {
+            "pair": 6,
+            "baseline": 5.0815,
+            "after": 6.1805,
+            "absoluteDelta": 1.099,
+            "deltaPct": 21.6275
+          },
+          {
+            "pair": 7,
+            "baseline": 5.1295,
+            "after": 5.929,
+            "absoluteDelta": 0.7995,
+            "deltaPct": 15.5863
+          },
+          {
+            "pair": 8,
+            "baseline": 5.2895,
+            "after": 5.9625,
+            "absoluteDelta": 0.673,
+            "deltaPct": 12.7233
+          },
+          {
+            "pair": 9,
+            "baseline": 5.17,
+            "after": 5.9945,
+            "absoluteDelta": 0.8245,
+            "deltaPct": 15.9478
+          },
+          {
+            "pair": 10,
+            "baseline": 5.1555,
+            "after": 5.9995,
+            "absoluteDelta": 0.844,
+            "deltaPct": 16.3709
+          }
+        ],
+        "over10Pct": 10,
+        "strictlyFasterOver10Pct": 0,
+        "negativeDeltaPct": 0,
+        "absoluteDeltaMeanMs": 0.8522,
+        "absoluteDeltaMedianMs": 0.817,
+        "baselineMedian": 5.1935,
+        "afterMedian": 5.997,
+        "medianDeltaPct": 15.4713
+      },
+      "commitRawP95": {
+        "mode": "p95",
+        "rows": [
+          {
+            "pair": 1,
+            "baseline": 1.0603,
+            "after": 3.0134,
+            "absoluteDelta": 1.9531,
+            "deltaPct": 184.2113
+          },
+          {
+            "pair": 2,
+            "baseline": 1.2738,
+            "after": 4.1831,
+            "absoluteDelta": 2.9093,
+            "deltaPct": 228.3825
+          },
+          {
+            "pair": 3,
+            "baseline": 1.0388,
+            "after": 3.3595,
+            "absoluteDelta": 2.3207,
+            "deltaPct": 223.402
+          },
+          {
+            "pair": 4,
+            "baseline": 1.0153,
+            "after": 2.8902,
+            "absoluteDelta": 1.8749,
+            "deltaPct": 184.6646
+          },
+          {
+            "pair": 5,
+            "baseline": 1.0827,
+            "after": 4.1056,
+            "absoluteDelta": 3.0229,
+            "deltaPct": 279.1955
+          },
+          {
+            "pair": 6,
+            "baseline": 0.9651,
+            "after": 3.6093,
+            "absoluteDelta": 2.6442,
+            "deltaPct": 273.9768
+          },
+          {
+            "pair": 7,
+            "baseline": 0.9921,
+            "after": 3.3574,
+            "absoluteDelta": 2.3653,
+            "deltaPct": 238.4135
+          },
+          {
+            "pair": 8,
+            "baseline": 1.0855,
+            "after": 3.3843,
+            "absoluteDelta": 2.2988,
+            "deltaPct": 211.7831
+          },
+          {
+            "pair": 9,
+            "baseline": 1.0549,
+            "after": 3.4306,
+            "absoluteDelta": 2.3757,
+            "deltaPct": 225.2169
+          },
+          {
+            "pair": 10,
+            "baseline": 1.0291,
+            "after": 2.8759,
+            "absoluteDelta": 1.8469,
+            "deltaPct": 179.4714
+          }
+        ],
+        "over10Pct": 10,
+        "strictlyFasterOver10Pct": 0,
+        "negativeDeltaPct": 0,
+        "absoluteDeltaMeanMs": 2.3612,
+        "absoluteDeltaMedianMs": 2.343,
+        "baselineMedian": 1.0469,
+        "afterMedian": 3.3719,
+        "medianDeltaPct": 222.0996
+      },
+      "commitExclusiveP50": {
+        "mode": "p50",
+        "rows": [
+          {
+            "pair": 1,
+            "baseline": 0.445,
+            "after": 0.4165,
+            "absoluteDelta": -0.0285,
+            "deltaPct": -6.4045
+          },
+          {
+            "pair": 2,
+            "baseline": 0.461,
+            "after": 0.448,
+            "absoluteDelta": -0.013,
+            "deltaPct": -2.82
+          },
+          {
+            "pair": 3,
+            "baseline": 0.4435,
+            "after": 0.417,
+            "absoluteDelta": -0.0265,
+            "deltaPct": -5.9752
+          },
+          {
+            "pair": 4,
+            "baseline": 0.4475,
+            "after": 0.419,
+            "absoluteDelta": -0.0285,
+            "deltaPct": -6.3687
+          },
+          {
+            "pair": 5,
+            "baseline": 0.4655,
+            "after": 0.452,
+            "absoluteDelta": -0.0135,
+            "deltaPct": -2.9001
+          },
+          {
+            "pair": 6,
+            "baseline": 0.4425,
+            "after": 0.4335,
+            "absoluteDelta": -0.009,
+            "deltaPct": -2.0339
+          },
+          {
+            "pair": 7,
+            "baseline": 0.444,
+            "after": 0.4085,
+            "absoluteDelta": -0.0355,
+            "deltaPct": -7.9955
+          },
+          {
+            "pair": 8,
+            "baseline": 0.4625,
+            "after": 0.4075,
+            "absoluteDelta": -0.055,
+            "deltaPct": -11.8919
+          },
+          {
+            "pair": 9,
+            "baseline": 0.4495,
+            "after": 0.42,
+            "absoluteDelta": -0.0295,
+            "deltaPct": -6.5628
+          },
+          {
+            "pair": 10,
+            "baseline": 0.445,
+            "after": 0.4125,
+            "absoluteDelta": -0.0325,
+            "deltaPct": -7.3034
+          }
+        ],
+        "over10Pct": 0,
+        "strictlyFasterOver10Pct": 1,
+        "negativeDeltaPct": 10,
+        "absoluteDeltaMeanMs": -0.0271,
+        "absoluteDeltaMedianMs": -0.0285,
+        "baselineMedian": 0.4463,
+        "afterMedian": 0.418,
+        "medianDeltaPct": -6.3305
+      },
+      "commitExclusiveP95": {
+        "mode": "p95",
+        "rows": [
+          {
+            "pair": 1,
+            "baseline": 0.4784,
+            "after": 0.4971,
+            "absoluteDelta": 0.0187,
+            "deltaPct": 3.9085
+          },
+          {
+            "pair": 2,
+            "baseline": 0.5499,
+            "after": 0.4981,
+            "absoluteDelta": -0.0517,
+            "deltaPct": -9.4026
+          },
+          {
+            "pair": 3,
+            "baseline": 0.4893,
+            "after": 0.4556,
+            "absoluteDelta": -0.0337,
+            "deltaPct": -6.8881
+          },
+          {
+            "pair": 4,
+            "baseline": 0.5017,
+            "after": 0.464,
+            "absoluteDelta": -0.0377,
+            "deltaPct": -7.5052
+          },
+          {
+            "pair": 5,
+            "baseline": 0.5218,
+            "after": 0.5646,
+            "absoluteDelta": 0.0428,
+            "deltaPct": 8.2024
+          },
+          {
+            "pair": 6,
+            "baseline": 0.4591,
+            "after": 0.4662,
+            "absoluteDelta": 0.0072,
+            "deltaPct": 1.5576
+          },
+          {
+            "pair": 7,
+            "baseline": 0.4949,
+            "after": 0.4463,
+            "absoluteDelta": -0.0485,
+            "deltaPct": -9.8111
+          },
+          {
+            "pair": 8,
+            "baseline": 0.6265,
+            "after": 0.4259,
+            "absoluteDelta": -0.2006,
+            "deltaPct": -32.0112
+          },
+          {
+            "pair": 9,
+            "baseline": 0.5535,
+            "after": 0.4754,
+            "absoluteDelta": -0.0781,
+            "deltaPct": -14.1012
+          },
+          {
+            "pair": 10,
+            "baseline": 0.5016,
+            "after": 0.4456,
+            "absoluteDelta": -0.056,
+            "deltaPct": -11.1742
+          }
+        ],
+        "over10Pct": 0,
+        "strictlyFasterOver10Pct": 3,
+        "negativeDeltaPct": 7,
+        "absoluteDeltaMeanMs": -0.0438,
+        "absoluteDeltaMedianMs": -0.0431,
+        "baselineMedian": 0.5017,
+        "afterMedian": 0.4651,
+        "medianDeltaPct": -7.286
+      },
+      "captureToPresentationP50": {
+        "mode": "p50",
+        "rows": [
+          {
+            "pair": 1,
+            "baseline": 30.5255,
+            "after": 31.7375,
+            "absoluteDelta": 1.212,
+            "deltaPct": 3.9705
+          },
+          {
+            "pair": 2,
+            "baseline": 31.1055,
+            "after": 32.136,
+            "absoluteDelta": 1.0305,
+            "deltaPct": 3.3129
+          },
+          {
+            "pair": 3,
+            "baseline": 30.458,
+            "after": 31.226,
+            "absoluteDelta": 0.768,
+            "deltaPct": 2.5215
+          },
+          {
+            "pair": 4,
+            "baseline": 30.489,
+            "after": 31.7735,
+            "absoluteDelta": 1.2845,
+            "deltaPct": 4.213
+          },
+          {
+            "pair": 5,
+            "baseline": 31.5605,
+            "after": 32.404,
+            "absoluteDelta": 0.8435,
+            "deltaPct": 2.6726
+          },
+          {
+            "pair": 6,
+            "baseline": 29.9315,
+            "after": 32.422,
+            "absoluteDelta": 2.4905,
+            "deltaPct": 8.3207
+          },
+          {
+            "pair": 7,
+            "baseline": 30.272,
+            "after": 31.7545,
+            "absoluteDelta": 1.4825,
+            "deltaPct": 4.8973
+          },
+          {
+            "pair": 8,
+            "baseline": 30.5705,
+            "after": 31.512,
+            "absoluteDelta": 0.9415,
+            "deltaPct": 3.0798
+          },
+          {
+            "pair": 9,
+            "baseline": 30.4265,
+            "after": 31.736,
+            "absoluteDelta": 1.3095,
+            "deltaPct": 4.3038
+          },
+          {
+            "pair": 10,
+            "baseline": 30.344,
+            "after": 31.6655,
+            "absoluteDelta": 1.3215,
+            "deltaPct": 4.3551
+          }
+        ],
+        "over10Pct": 0,
+        "strictlyFasterOver10Pct": 0,
+        "negativeDeltaPct": 0,
+        "absoluteDeltaMeanMs": 1.2684,
+        "absoluteDeltaMedianMs": 1.2483,
+        "baselineMedian": 30.4735,
+        "afterMedian": 31.746,
+        "medianDeltaPct": 4.1758
       }
     },
-    "tracePhases": {
-      "eventDispatch": {
+    "cvBilateralKey": {
+      "baselineCvAllVsNatural": {
+        "metric": "layerizeMs",
         "mode": "p50",
+        "left": "baseline#natural",
+        "right": "baseline#cv-all",
         "rows": [
           {
             "pair": 1,
-            "baseline": 0.183,
-            "after": 0.2535,
-            "absoluteDelta": 0.0705,
-            "deltaPct": 38.5
+            "left": 0.8895,
+            "right": 3.812,
+            "absoluteDelta": 2.9225,
+            "deltaPct": 328.5554
           },
           {
             "pair": 2,
-            "baseline": 0.1535,
-            "after": 0.2645,
-            "absoluteDelta": 0.111,
-            "deltaPct": 72.3
+            "left": 0.897,
+            "right": 3.989,
+            "absoluteDelta": 3.092,
+            "deltaPct": 344.7046
           },
           {
             "pair": 3,
-            "baseline": 0.142,
-            "after": 0.2525,
-            "absoluteDelta": 0.1105,
-            "deltaPct": 77.8
+            "left": 0.918,
+            "right": 3.7715,
+            "absoluteDelta": 2.8535,
+            "deltaPct": 310.8388
           },
           {
             "pair": 4,
-            "baseline": 0.16,
-            "after": 0.252,
-            "absoluteDelta": 0.092,
-            "deltaPct": 57.5
+            "left": 0.971,
+            "right": 3.791,
+            "absoluteDelta": 2.82,
+            "deltaPct": 290.4222
           },
           {
             "pair": 5,
-            "baseline": 0.156,
-            "after": 0.264,
-            "absoluteDelta": 0.108,
-            "deltaPct": 69.2
+            "left": 0.9045,
+            "right": 3.8675,
+            "absoluteDelta": 2.963,
+            "deltaPct": 327.5843
           },
           {
             "pair": 6,
-            "baseline": 0.1795,
-            "after": 0.2495,
-            "absoluteDelta": 0.07,
-            "deltaPct": 39
+            "left": 0.9025,
+            "right": 3.85,
+            "absoluteDelta": 2.9475,
+            "deltaPct": 326.5928
           },
           {
             "pair": 7,
-            "baseline": 0.143,
-            "after": 0.241,
-            "absoluteDelta": 0.098,
-            "deltaPct": 68.5
+            "left": 0.895,
+            "right": 3.8325,
+            "absoluteDelta": 2.9375,
+            "deltaPct": 328.2123
           },
           {
             "pair": 8,
-            "baseline": 0.1435,
-            "after": 0.255,
-            "absoluteDelta": 0.1115,
-            "deltaPct": 77.7
+            "left": 0.92,
+            "right": 4.156,
+            "absoluteDelta": 3.236,
+            "deltaPct": 351.7391
           },
           {
             "pair": 9,
-            "baseline": 0.1515,
-            "after": 0.2585,
-            "absoluteDelta": 0.107,
-            "deltaPct": 70.6
+            "left": 0.8845,
+            "right": 3.8465,
+            "absoluteDelta": 2.962,
+            "deltaPct": 334.8785
           },
           {
             "pair": 10,
-            "baseline": 0.1525,
-            "after": 0.24,
-            "absoluteDelta": 0.0875,
-            "deltaPct": 57.4
+            "left": 0.8835,
+            "right": 3.81,
+            "absoluteDelta": 2.9265,
+            "deltaPct": 331.2394
           }
         ],
         "over10Pct": 10,
         "strictlyFasterOver10Pct": 0,
-        "negativeDeltaPct": 0,
-        "absoluteDeltaMeanMs": 0.0966,
-        "absoluteDeltaMedianMs": 0.1025,
-        "baselineMedian": 0.153,
-        "afterMedian": 0.253,
-        "medianDeltaPct": 65.4
+        "absoluteDeltaMeanMs": 2.9661,
+        "absoluteDeltaMedianMs": 2.9425,
+        "leftMedian": 0.8998,
+        "rightMedian": 3.8395,
+        "medianDeltaPct": 326.7296
       },
-      "handler": {
+      "afterCvOffVsNatural": {
+        "metric": "layerizeMs",
         "mode": "p50",
+        "left": "after#natural",
+        "right": "after#cv-off",
         "rows": [
           {
             "pair": 1,
-            "baseline": 0,
-            "after": 0,
-            "absoluteDelta": 0,
-            "deltaPct": 0
+            "left": 1.1745,
+            "right": 1.154,
+            "absoluteDelta": -0.0205,
+            "deltaPct": -1.7454
           },
           {
             "pair": 2,
-            "baseline": 0,
-            "after": 0,
-            "absoluteDelta": 0,
-            "deltaPct": 0
+            "left": 1.2,
+            "right": 1.116,
+            "absoluteDelta": -0.084,
+            "deltaPct": -7
           },
           {
             "pair": 3,
-            "baseline": 0,
-            "after": 0,
-            "absoluteDelta": 0,
-            "deltaPct": 0
+            "left": 1.192,
+            "right": 1.1455,
+            "absoluteDelta": -0.0465,
+            "deltaPct": -3.901
           },
           {
             "pair": 4,
-            "baseline": 0,
-            "after": 0,
-            "absoluteDelta": 0,
-            "deltaPct": 0
+            "left": 1.2045,
+            "right": 1.1455,
+            "absoluteDelta": -0.059,
+            "deltaPct": -4.8983
           },
           {
             "pair": 5,
-            "baseline": 0,
-            "after": 0,
-            "absoluteDelta": 0,
-            "deltaPct": 0
+            "left": 1.175,
+            "right": 1.132,
+            "absoluteDelta": -0.043,
+            "deltaPct": -3.6596
           },
           {
             "pair": 6,
-            "baseline": 0,
-            "after": 0,
-            "absoluteDelta": 0,
-            "deltaPct": 0
+            "left": 1.171,
+            "right": 1.16,
+            "absoluteDelta": -0.011,
+            "deltaPct": -0.9394
           },
           {
             "pair": 7,
-            "baseline": 0,
-            "after": 0,
-            "absoluteDelta": 0,
-            "deltaPct": 0
+            "left": 1.1635,
+            "right": 1.113,
+            "absoluteDelta": -0.0505,
+            "deltaPct": -4.3404
           },
           {
             "pair": 8,
-            "baseline": 0,
-            "after": 0,
-            "absoluteDelta": 0,
-            "deltaPct": 0
+            "left": 1.212,
+            "right": 1.139,
+            "absoluteDelta": -0.073,
+            "deltaPct": -6.0231
           },
           {
             "pair": 9,
-            "baseline": 0,
-            "after": 0,
-            "absoluteDelta": 0,
-            "deltaPct": 0
+            "left": 1.251,
+            "right": 1.104,
+            "absoluteDelta": -0.147,
+            "deltaPct": -11.7506
           },
           {
             "pair": 10,
-            "baseline": 0,
-            "after": 0,
-            "absoluteDelta": 0,
-            "deltaPct": 0
+            "left": 1.174,
+            "right": 1.1345,
+            "absoluteDelta": -0.0395,
+            "deltaPct": -3.3646
           }
         ],
         "over10Pct": 0,
-        "strictlyFasterOver10Pct": 0,
-        "negativeDeltaPct": 0,
-        "absoluteDeltaMeanMs": 0,
-        "absoluteDeltaMedianMs": 0,
-        "baselineMedian": 0,
-        "afterMedian": 0,
-        "medianDeltaPct": 0
+        "strictlyFasterOver10Pct": 1,
+        "absoluteDeltaMeanMs": -0.0574,
+        "absoluteDeltaMedianMs": -0.0485,
+        "leftMedian": 1.1835,
+        "rightMedian": 1.1368,
+        "medianDeltaPct": -3.9501
       },
-      "paint": {
+      "afterNaturalVsBaselineNatural": {
+        "metric": "layerizeMs",
         "mode": "p50",
+        "left": "baseline#natural",
+        "right": "after#natural",
         "rows": [
           {
             "pair": 1,
-            "baseline": 3.3205,
-            "after": 3.2895,
-            "absoluteDelta": -0.031,
-            "deltaPct": -0.9
+            "left": 0.8895,
+            "right": 1.1745,
+            "absoluteDelta": 0.285,
+            "deltaPct": 32.0405
           },
           {
             "pair": 2,
-            "baseline": 3.295,
-            "after": 3.317,
-            "absoluteDelta": 0.022,
-            "deltaPct": 0.7
+            "left": 0.897,
+            "right": 1.2,
+            "absoluteDelta": 0.303,
+            "deltaPct": 33.7793
           },
           {
             "pair": 3,
-            "baseline": 3.3135,
-            "after": 3.3615,
-            "absoluteDelta": 0.048,
-            "deltaPct": 1.4
+            "left": 0.918,
+            "right": 1.192,
+            "absoluteDelta": 0.274,
+            "deltaPct": 29.8475
           },
           {
             "pair": 4,
-            "baseline": 3.3065,
-            "after": 3.292,
-            "absoluteDelta": -0.0145,
-            "deltaPct": -0.4
+            "left": 0.971,
+            "right": 1.2045,
+            "absoluteDelta": 0.2335,
+            "deltaPct": 24.0474
           },
           {
             "pair": 5,
-            "baseline": 3.347,
-            "after": 3.387,
-            "absoluteDelta": 0.04,
-            "deltaPct": 1.2
+            "left": 0.9045,
+            "right": 1.175,
+            "absoluteDelta": 0.2705,
+            "deltaPct": 29.906
           },
           {
             "pair": 6,
-            "baseline": 3.336,
-            "after": 3.5815,
-            "absoluteDelta": 0.2455,
-            "deltaPct": 7.4
+            "left": 0.9025,
+            "right": 1.171,
+            "absoluteDelta": 0.2685,
+            "deltaPct": 29.7507
           },
           {
             "pair": 7,
-            "baseline": 3.2785,
-            "after": 3.363,
-            "absoluteDelta": 0.0845,
-            "deltaPct": 2.6
+            "left": 0.895,
+            "right": 1.1635,
+            "absoluteDelta": 0.2685,
+            "deltaPct": 30
           },
           {
             "pair": 8,
-            "baseline": 3.283,
-            "after": 3.3695,
-            "absoluteDelta": 0.0865,
-            "deltaPct": 2.6
+            "left": 0.92,
+            "right": 1.212,
+            "absoluteDelta": 0.292,
+            "deltaPct": 31.7391
           },
           {
             "pair": 9,
-            "baseline": 3.3225,
-            "after": 3.348,
-            "absoluteDelta": 0.0255,
-            "deltaPct": 0.8
+            "left": 0.8845,
+            "right": 1.251,
+            "absoluteDelta": 0.3665,
+            "deltaPct": 41.4358
           },
           {
             "pair": 10,
-            "baseline": 3.2815,
-            "after": 3.333,
-            "absoluteDelta": 0.0515,
-            "deltaPct": 1.6
-          }
-        ],
-        "over10Pct": 0,
-        "strictlyFasterOver10Pct": 0,
-        "negativeDeltaPct": 2,
-        "absoluteDeltaMeanMs": 0.0558,
-        "absoluteDeltaMedianMs": 0.044,
-        "baselineMedian": 3.31,
-        "afterMedian": 3.3548,
-        "medianDeltaPct": 1.4
-      },
-      "commit": {
-        "mode": "p50",
-        "rows": [
-          {
-            "pair": 1,
-            "baseline": 0.937,
-            "after": 0.564,
-            "absoluteDelta": -0.373,
-            "deltaPct": -39.8
-          },
-          {
-            "pair": 2,
-            "baseline": 0.921,
-            "after": 0.5645,
-            "absoluteDelta": -0.3565,
-            "deltaPct": -38.7
-          },
-          {
-            "pair": 3,
-            "baseline": 0.936,
-            "after": 0.5735,
-            "absoluteDelta": -0.3625,
-            "deltaPct": -38.7
-          },
-          {
-            "pair": 4,
-            "baseline": 0.936,
-            "after": 0.5795,
-            "absoluteDelta": -0.3565,
-            "deltaPct": -38.1
-          },
-          {
-            "pair": 5,
-            "baseline": 0.9525,
-            "after": 0.582,
-            "absoluteDelta": -0.3705,
-            "deltaPct": -38.9
-          },
-          {
-            "pair": 6,
-            "baseline": 0.933,
-            "after": 0.5845,
-            "absoluteDelta": -0.3485,
-            "deltaPct": -37.4
-          },
-          {
-            "pair": 7,
-            "baseline": 0.9185,
-            "after": 0.585,
-            "absoluteDelta": -0.3335,
-            "deltaPct": -36.3
-          },
-          {
-            "pair": 8,
-            "baseline": 0.9005,
-            "after": 0.5925,
-            "absoluteDelta": -0.308,
-            "deltaPct": -34.2
-          },
-          {
-            "pair": 9,
-            "baseline": 0.925,
-            "after": 0.5635,
-            "absoluteDelta": -0.3615,
-            "deltaPct": -39.1
-          },
-          {
-            "pair": 10,
-            "baseline": 0.9255,
-            "after": 0.561,
-            "absoluteDelta": -0.3645,
-            "deltaPct": -39.4
-          }
-        ],
-        "over10Pct": 0,
-        "strictlyFasterOver10Pct": 10,
-        "negativeDeltaPct": 10,
-        "absoluteDeltaMeanMs": -0.3535,
-        "absoluteDeltaMedianMs": -0.359,
-        "baselineMedian": 0.9293,
-        "afterMedian": 0.5765,
-        "medianDeltaPct": -38
-      },
-      "layerize": {
-        "mode": "p50",
-        "rows": [
-          {
-            "pair": 1,
-            "baseline": 0.893,
-            "after": 5.4965,
-            "absoluteDelta": 4.6035,
-            "deltaPct": 515.5
-          },
-          {
-            "pair": 2,
-            "baseline": 0.8715,
-            "after": 5.516,
-            "absoluteDelta": 4.6445,
-            "deltaPct": 532.9
-          },
-          {
-            "pair": 3,
-            "baseline": 0.897,
-            "after": 5.518,
-            "absoluteDelta": 4.621,
-            "deltaPct": 515.2
-          },
-          {
-            "pair": 4,
-            "baseline": 0.907,
-            "after": 5.7665,
-            "absoluteDelta": 4.8595,
-            "deltaPct": 535.8
-          },
-          {
-            "pair": 5,
-            "baseline": 0.9135,
-            "after": 5.493,
-            "absoluteDelta": 4.5795,
-            "deltaPct": 501.3
-          },
-          {
-            "pair": 6,
-            "baseline": 0.901,
-            "after": 5.744,
-            "absoluteDelta": 4.843,
-            "deltaPct": 537.5
-          },
-          {
-            "pair": 7,
-            "baseline": 0.8985,
-            "after": 5.4745,
-            "absoluteDelta": 4.576,
-            "deltaPct": 509.3
-          },
-          {
-            "pair": 8,
-            "baseline": 0.911,
-            "after": 5.5305,
-            "absoluteDelta": 4.6195,
-            "deltaPct": 507.1
-          },
-          {
-            "pair": 9,
-            "baseline": 0.881,
-            "after": 5.5175,
-            "absoluteDelta": 4.6365,
-            "deltaPct": 526.3
-          },
-          {
-            "pair": 10,
-            "baseline": 0.914,
-            "after": 5.4855,
-            "absoluteDelta": 4.5715,
-            "deltaPct": 500.2
+            "left": 0.8835,
+            "right": 1.174,
+            "absoluteDelta": 0.2905,
+            "deltaPct": 32.8806
           }
         ],
         "over10Pct": 10,
         "strictlyFasterOver10Pct": 0,
-        "negativeDeltaPct": 0,
-        "absoluteDeltaMeanMs": 4.6555,
-        "absoluteDeltaMedianMs": 4.6203,
-        "baselineMedian": 0.8998,
-        "afterMedian": 5.5168,
-        "medianDeltaPct": 513.1
+        "absoluteDeltaMeanMs": 0.2852,
+        "absoluteDeltaMedianMs": 0.2795,
+        "leftMedian": 0.8998,
+        "rightMedian": 1.1835,
+        "medianDeltaPct": 31.5365
+      }
+    },
+    "currentVsOptimizedLayerize": {
+      "mode": "p50",
+      "rows": [
+        {
+          "pair": 1,
+          "baseline": 5.5545,
+          "after": 1.193,
+          "absoluteDelta": -4.3615,
+          "deltaPct": -78.5219
+        },
+        {
+          "pair": 2,
+          "baseline": 5.537,
+          "after": 1.252,
+          "absoluteDelta": -4.285,
+          "deltaPct": -77.3885
+        },
+        {
+          "pair": 3,
+          "baseline": 5.575,
+          "after": 1.219,
+          "absoluteDelta": -4.356,
+          "deltaPct": -78.1345
+        },
+        {
+          "pair": 4,
+          "baseline": 5.69,
+          "after": 1.179,
+          "absoluteDelta": -4.511,
+          "deltaPct": -79.2794
+        }
+      ],
+      "over10Pct": 0,
+      "strictlyFasterOver10Pct": 4,
+      "negativeDeltaPct": 4,
+      "absoluteDeltaMeanMs": -4.3784,
+      "absoluteDeltaMedianMs": -4.3588,
+      "baselineMedian": 5.5648,
+      "afterMedian": 1.206,
+      "medianDeltaPct": -78.3279
+    },
+    "schemeComparisonLayerize": {
+      "mode": "p50",
+      "rows": [
+        {
+          "pair": 1,
+          "baseline": 1.179,
+          "after": 1.2435,
+          "absoluteDelta": 0.0645,
+          "deltaPct": 5.4707
+        },
+        {
+          "pair": 2,
+          "baseline": 1.146,
+          "after": 1.265,
+          "absoluteDelta": 0.119,
+          "deltaPct": 10.3839
+        },
+        {
+          "pair": 3,
+          "baseline": 1.202,
+          "after": 1.391,
+          "absoluteDelta": 0.189,
+          "deltaPct": 15.7238
+        },
+        {
+          "pair": 4,
+          "baseline": 1.1695,
+          "after": 1.2165,
+          "absoluteDelta": 0.047,
+          "deltaPct": 4.0188
+        }
+      ],
+      "over10Pct": 2,
+      "strictlyFasterOver10Pct": 0,
+      "negativeDeltaPct": 0,
+      "absoluteDeltaMeanMs": 0.1049,
+      "absoluteDeltaMedianMs": 0.0917,
+      "baselineMedian": 1.1743,
+      "afterMedian": 1.2542,
+      "medianDeltaPct": 6.8129
+    },
+    "oldRound4Corrected": {
+      "source": "after-48d05ed/drag-trace/main/main-pair-01..10-{baseline,after}.json",
+      "status": "historical raw data preserved; historical sequence-keyed presentation conclusions retracted",
+      "handlerPooledMeanMs": {
+        "baseline": 0.0285,
+        "after": 0.032,
+        "delta": 0.0035,
+        "baselineSamples": 200,
+        "afterSamples": 200
       },
-      "presentation": {
-        "mode": "p50",
-        "rows": [
-          {
-            "pair": 1,
-            "baseline": 32.956,
-            "after": 31.391,
-            "absoluteDelta": -1.565,
-            "deltaPct": -4.7
-          },
-          {
-            "pair": 2,
-            "baseline": 32.944,
-            "after": 31.131,
-            "absoluteDelta": -1.813,
-            "deltaPct": -5.5
-          },
-          {
-            "pair": 3,
-            "baseline": 20.1125,
-            "after": 31.513,
-            "absoluteDelta": 11.4005,
-            "deltaPct": 56.7
-          },
-          {
-            "pair": 4,
-            "baseline": 32.979,
-            "after": 31.575,
-            "absoluteDelta": -1.404,
-            "deltaPct": -4.3
-          },
-          {
-            "pair": 5,
-            "baseline": 32.902,
-            "after": 31.457,
-            "absoluteDelta": -1.445,
-            "deltaPct": -4.4
-          },
-          {
-            "pair": 6,
-            "baseline": 32.893,
-            "after": 31.837,
-            "absoluteDelta": -1.056,
-            "deltaPct": -3.2
-          },
-          {
-            "pair": 7,
-            "baseline": 20.1705,
-            "after": 31.593,
-            "absoluteDelta": 11.4225,
-            "deltaPct": 56.6
-          },
-          {
-            "pair": 8,
-            "baseline": 20.297,
-            "after": 31.454,
-            "absoluteDelta": 11.157,
-            "deltaPct": 55
-          },
-          {
-            "pair": 9,
-            "baseline": 20.1685,
-            "after": 31.402,
-            "absoluteDelta": 11.2335,
-            "deltaPct": 55.7
-          },
-          {
-            "pair": 10,
-            "baseline": 32.986,
-            "after": 31.457,
-            "absoluteDelta": -1.529,
-            "deltaPct": -4.6
-          }
+      "delayPooled": {
+        "baseline": {
+          "n": 200,
+          "mean": 0.214,
+          "median": 0.2,
+          "p95": 0.3,
+          "min": 0.1,
+          "max": 0.5
+        },
+        "after": {
+          "n": 200,
+          "mean": 0.297,
+          "median": 0.3,
+          "p95": 0.4,
+          "min": 0.1,
+          "max": 0.5
+        }
+      },
+      "presentationStatus": "retracted-invalid-sequence-keying",
+      "presentationNote": "Round-four presentation values were matched by frameSeqId == begin_frame_id.sequence_number; 72/186 baseline markers occurred before Commit start and 4 inside Commit interval. Those paired presentation conclusions (32.9->31.5ms, 4/10 slower/6/10 faster, 186/200+190/200 availability) are withdrawn. Round-four raw trace streams were not archived for all rounds, so flow-level reassociation is not possible from that snapshot; round-five metadata-complete raw traces supply valid flow-id association.",
+      "historicalMetadataGap": {
+        "files": 58,
+        "missing": [
+          "loadavg",
+          "startedAt/timestamp",
+          "sequence/order",
+          "productSourceSha",
+          "fixtureBuildHash"
         ],
-        "over10Pct": 4,
-        "strictlyFasterOver10Pct": 0,
-        "negativeDeltaPct": 6,
-        "absoluteDeltaMeanMs": 3.6401,
-        "absoluteDeltaMedianMs": -1.23,
-        "baselineMedian": 32.8975,
-        "afterMedian": 31.457,
-        "medianDeltaPct": -4.4
+        "backfilled": false
+      },
+      "retractedClaims": [
+        "real paint / mutation-to-Raf paint claims (rAF and mutation-to-rAF are scheduling proxies only)",
+        "same-frame residual <1 tick claim (not computed/exported and inconsistent with raw residual)",
+        "old after-only body-style bilateral control claim",
+        "historical sequence-keyed presentation results and paired faster/slower conclusions"
+      ]
+    },
+    "officialScreening": {
+      "note": "Single measured round per variant from unchanged collect-browser-perf.mjs; loadavg/order recorded per round but n=1 per variant is screening evidence only, not a multi-pair inference; 20Hz publishToRaf p50 is phase-sensitive. Trace batches are the controlled alternating evidence.",
+      "baseline": {
+        "rounds": 1,
+        "environment": {
+          "loadavg": [
+            0.44,
+            0.82,
+            0.86
+          ],
+          "cpuCount": 8
+        },
+        "timing": {
+          "mountToVisibleMs": 11.700000017881393,
+          "navToVisibleMs": 208.7000000178814
+        },
+        "scroll": {
+          "frames": 210,
+          "frameP50Ms": 16.7,
+          "frameP95Ms": 16.8,
+          "frameMaxMs": 33.4,
+          "droppedFramesEstimate": 1,
+          "rowIntegrity": {
+            "mountedRowCount": 31,
+            "uniqueIds": 31,
+            "contiguous": true,
+            "firstId": "row-00000",
+            "lastId": "row-00030"
+          },
+          "finalRange": {
+            "startIndex": 0,
+            "endIndex": 22
+          }
+        },
+        "rt20": {
+          "ticks": 600,
+          "publishToRafP50Ms": 3.4000000059604645,
+          "publishToRafP95Ms": 11.5,
+          "domMutationCount": 532,
+          "domMutationP50Ms": 14.800000011920929,
+          "domMutationP95Ms": 16.200000017881393,
+          "longTasks": 0,
+          "subscriptionPeakListeners": 78,
+          "mountedRows": 39,
+          "mountedCells": 468
+        },
+        "drag": {
+          "moves": 20,
+          "moveDelayP50Ms": 0.09999999403953552,
+          "moveDelayP95Ms": 0.21000001728534712,
+          "mutationDelayP50Ms": 13.449999988079071
+        },
+        "pageErrors": 0,
+        "consoleErrors": 0
+      },
+      "current48d05ed": {
+        "rounds": 1,
+        "environment": {
+          "loadavg": [
+            0.71,
+            0.98,
+            0.91
+          ],
+          "cpuCount": 8
+        },
+        "timing": {
+          "mountToVisibleMs": 10,
+          "navToVisibleMs": 201.09999999403954
+        },
+        "scroll": {
+          "frames": 210,
+          "frameP50Ms": 16.7,
+          "frameP95Ms": 16.8,
+          "frameMaxMs": 33.4,
+          "droppedFramesEstimate": 1,
+          "rowIntegrity": {
+            "mountedRowCount": 31,
+            "uniqueIds": 31,
+            "contiguous": true,
+            "firstId": "row-00000",
+            "lastId": "row-00030"
+          },
+          "finalRange": {
+            "startIndex": 0,
+            "endIndex": 22
+          }
+        },
+        "rt20": {
+          "ticks": 600,
+          "publishToRafP50Ms": 1.9000000059604645,
+          "publishToRafP95Ms": 3.5999999940395355,
+          "domMutationCount": 533,
+          "domMutationP50Ms": 15.5,
+          "domMutationP95Ms": 16.099999994039536,
+          "longTasks": 0,
+          "subscriptionPeakListeners": 80,
+          "mountedRows": 40,
+          "mountedCells": 480
+        },
+        "drag": {
+          "moves": 20,
+          "moveDelayP50Ms": 0.20000000298023224,
+          "moveDelayP95Ms": 0.30000001192092896,
+          "mutationDelayP50Ms": 14.800000011920929
+        },
+        "pageErrors": 0,
+        "consoleErrors": 0
+      },
+      "optimized201d4d6": {
+        "rounds": 1,
+        "environment": {
+          "loadavg": [
+            1.46,
+            1.21,
+            1.19
+          ],
+          "cpuCount": 8
+        },
+        "timing": {
+          "mountToVisibleMs": 11.900000005960464,
+          "navToVisibleMs": 215.90000000596046
+        },
+        "scroll": {
+          "frames": 210,
+          "frameP50Ms": 16.7,
+          "frameP95Ms": 16.8,
+          "frameMaxMs": 33.2,
+          "droppedFramesEstimate": 1,
+          "rowIntegrity": {
+            "mountedRowCount": 31,
+            "uniqueIds": 31,
+            "contiguous": true,
+            "firstId": "row-00000",
+            "lastId": "row-00030"
+          },
+          "finalRange": {
+            "startIndex": 0,
+            "endIndex": 22
+          }
+        },
+        "rt20": {
+          "ticks": 600,
+          "publishToRafP50Ms": 2.9000000059604645,
+          "publishToRafP95Ms": 14.100000023841858,
+          "domMutationCount": 535,
+          "domMutationP50Ms": 14,
+          "domMutationP95Ms": 16,
+          "longTasks": 0,
+          "subscriptionPeakListeners": 80,
+          "mountedRows": 40,
+          "mountedCells": 480
+        },
+        "drag": {
+          "moves": 20,
+          "moveDelayP50Ms": 0.20000001788139343,
+          "moveDelayP95Ms": 0.30499998331069955,
+          "mutationDelayP50Ms": 14.75
+        },
+        "pageErrors": 0,
+        "consoleErrors": 0
+      },
+      "schemeBResizeOff": {
+        "rounds": 1,
+        "environment": {
+          "loadavg": [
+            0.36,
+            0.62,
+            0.78
+          ],
+          "cpuCount": 8
+        },
+        "timing": {
+          "mountToVisibleMs": 10.200000017881393,
+          "navToVisibleMs": 210.40000000596046
+        },
+        "scroll": {
+          "frames": 210,
+          "frameP50Ms": 16.7,
+          "frameP95Ms": 16.7,
+          "frameMaxMs": 33.4,
+          "droppedFramesEstimate": 1,
+          "rowIntegrity": {
+            "mountedRowCount": 31,
+            "uniqueIds": 31,
+            "contiguous": true,
+            "firstId": "row-00000",
+            "lastId": "row-00030"
+          },
+          "finalRange": {
+            "startIndex": 0,
+            "endIndex": 22
+          }
+        },
+        "rt20": {
+          "ticks": 600,
+          "publishToRafP50Ms": 12.350000008940697,
+          "publishToRafP95Ms": 14.099999994039536,
+          "domMutationCount": 535,
+          "domMutationP50Ms": 15.099999994039536,
+          "domMutationP95Ms": 16.199999997019766,
+          "longTasks": 0,
+          "subscriptionPeakListeners": 80,
+          "mountedRows": 40,
+          "mountedCells": 480
+        },
+        "drag": {
+          "moves": 20,
+          "moveDelayP50Ms": 0.20000000298023224,
+          "moveDelayP95Ms": 0.30499998331069955,
+          "mutationDelayP50Ms": 14.950000002980232
+        },
+        "pageErrors": 0,
+        "consoleErrors": 0
       }
     }
   }

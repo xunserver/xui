@@ -1,20 +1,21 @@
 #!/usr/bin/env node
-// One traced drag round. Usage:
+// Round-five traced drag probe. Usage:
 // node drag-trace-probe.mjs --url <url> --out <json> --variant baseline|after --productSha <sha>
 //   --fixture <fixture-dist> --fixtureSource <fixture-source> --bodyStyle natural|force-on|force-off
-//   --sequence <n> --pair <n> --orderPosition <baseline-first|after-first|...> [--rawTrace <json>]
+//   --cssMode natural|cv-all|cv-off|handle-baseline|handle-after --scheme <label>
+//   --sequence <n> --pair <n> --orderPosition <text> [--rawTrace <json.br>]
 import { createHash } from 'node:crypto'
+import { createRequire } from 'node:module'
+import { spawnSync } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { createRequire } from 'node:module'
-import { spawnSync } from 'node:child_process'
+import { brotliCompressSync, constants as zlibConstants } from 'node:zlib'
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url))
 const workspace = path.resolve(scriptDir, '..', '..', '..')
 const require = createRequire(path.join(workspace, 'package.json'))
 const { chromium } = require('@playwright/test')
-
 const args = {}
 for (let index = 2; index < process.argv.length; index += 1) {
   const token = process.argv[index]
@@ -31,13 +32,20 @@ const required = ['url', 'out', 'variant', 'productSha', 'fixture', 'fixtureSour
 for (const key of required) if (args[key] === undefined) throw new Error(`missing --${key}`)
 const bodyStyle = args.bodyStyle
 if (!['natural', 'force-on', 'force-off'].includes(bodyStyle)) throw new Error(`unsupported --bodyStyle ${bodyStyle}`)
+const cssMode = args.cssMode ?? 'natural'
+const cssOverrides = {
+  natural: '',
+  'cv-all': '.x-data-grid-row { content-visibility: auto !important; contain-intrinsic-size: auto 28px !important; }',
+  'cv-off': '.x-data-grid-row { content-visibility: visible !important; contain-intrinsic-size: auto none !important; }',
+  'handle-baseline': '.x-data-grid-resize-handle { width: 6px !important; right: -3px !important; inset-inline-end: -3px !important; z-index: 5 !important; }',
+  'handle-after': '.x-data-grid-resize-handle { width: 8px !important; right: -4px !important; inset-inline-end: -4px !important; z-index: 3 !important; }',
+}
+if (cssOverrides[cssMode] === undefined) throw new Error(`unsupported --cssMode ${cssMode}`)
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 const sha256 = (buffer) => createHash('sha256').update(buffer).digest('hex')
-const readLoadavg = () => {
-  const [one, five, fifteen] = readFileSync('/proc/loadavg', 'utf8').trim().split(/\s+/).slice(0, 3).map(Number)
-  return [one, five, fifteen]
-}
+const readLoadavg = () => readFileSync('/proc/loadavg', 'utf8').trim().split(/\s+/).slice(0, 3).map(Number)
 const directoryHash = (directory, filter = null) => {
+  if (!existsSync(directory)) return null
   const entries = []
   const walk = (relative = '') => {
     for (const name of readdirSync(path.join(directory, relative)).sort()) {
@@ -64,7 +72,7 @@ for (const name of ['index.html', 'main.js', 'main.css']) {
   }
 }
 const fixtureBuildHash = directoryHash(args.fixture, (rel) => ['index.html', 'main.js', 'main.css'].includes(rel))
-const fixtureSourceHash = existsSync(args.fixtureSource) ? directoryHash(args.fixtureSource) : null
+const fixtureSourceHash = directoryHash(args.fixtureSource)
 const startedAt = new Date().toISOString()
 const loadavgBefore = readLoadavg()
 const browser = await chromium.launch()
@@ -88,6 +96,7 @@ await page.goto(args.url, { waitUntil: 'load' })
 await page.getByTestId('perf-grid').waitFor({ state: 'visible', timeout: 15000 })
 await page.waitForFunction(() => window.__fixtureTiming?.firstDataVisibleAt !== undefined, null, { timeout: 15000 })
 await page.evaluate(() => document.fonts.ready)
+if (cssOverrides[cssMode]) await page.addStyleTag({ content: cssOverrides[cssMode] })
 await sleep(200)
 const timer = await page.evaluate(() => {
   const deltas = []
@@ -106,7 +115,25 @@ const timer = await page.evaluate(() => {
     minNonZeroDeltaMs: unique.length ? unique[0] : null,
   }
 })
-const prepared = await page.evaluate(() => {
+const initial = await page.evaluate(() => {
+  const grid = document.querySelector('[data-testid="perf-grid"]')
+  if (grid === null) throw new Error('missing perf grid')
+  const header = grid.querySelector('[role="columnheader"][data-column-id="price"]')
+  const rows = [...grid.querySelectorAll('[role="row"][data-row-id]')]
+  const cv = rows.map((row) => getComputedStyle(row).contentVisibility)
+  return {
+    startWidth: header?.getBoundingClientRect().width ?? null,
+    mountedRows: rows.length,
+    mountedRowsCvAuto: cv.filter((value) => value === 'auto').length,
+    mountedRowsCvVisible: cv.filter((value) => value === 'visible').length,
+    overscanAttrRows: rows.filter((row) => row.hasAttribute('data-overscan')).length,
+    resizingAttr: grid.getAttribute('data-resizing'),
+    bodyStyle: { cursor: document.body.style.cursor, userSelect: document.body.style.userSelect },
+    viewport: { width: innerWidth, height: innerHeight, devicePixelRatio },
+    userAgent: navigator.userAgent,
+  }
+})
+await page.evaluate(() => {
   const state = {
     active: false,
     moveIndex: 0,
@@ -115,13 +142,9 @@ const prepared = await page.evaluate(() => {
     handlers: [],
     bodyStyleInitial: { cursor: document.body.style.cursor, userSelect: document.body.style.userSelect },
     bodyStyleAfterDown: null,
-    startWidth: null,
   }
   window.__dragTrace = state
   const grid = document.querySelector('[data-testid="perf-grid"]')
-  if (grid === null) throw new Error('missing perf grid')
-  state.startWidth = grid.querySelector('[role="columnheader"][data-column-id="price"]')?.getBoundingClientRect().width ?? null
-  const getHeader = () => grid.querySelector('[role="columnheader"][data-column-id="price"]')
   const origAdd = window.addEventListener.bind(window)
   window.addEventListener = function patchedAddEventListener(type, listener, options) {
     if (type === 'pointermove' && typeof listener === 'function' && !listener.__dragTraceWrapped) {
@@ -163,13 +186,13 @@ const prepared = await page.evaluate(() => {
       eventTs: event.timeStamp,
       captureAt,
       clientX: event.clientX,
+      targetElement: event.target instanceof Element ? event.target : null,
       rafNow: null,
       rafTs: null,
       delay: null,
       trace: {},
     }
     state.moves.push(entry)
-    performance.mark(`probe:move:${index}:capture`)
     requestAnimationFrame((rafTs) => {
       entry.rafNow = performance.now()
       entry.rafTs = rafTs
@@ -193,22 +216,20 @@ const prepared = await page.evaluate(() => {
       if (target instanceof HTMLElement && target.matches('[role="columnheader"][data-column-id="price"]')) {
         state.mutations.push({
           at: performance.now(),
-          width: target.getBoundingClientRect().width,
+          inlineWidth: target.style.width || null,
           moveCount: state.moves.length,
         })
       }
     }
   })
   observer.observe(grid, { subtree: true, attributes: true, attributeFilter: ['style'] })
-  return true
 })
-
 const handle = page.locator('[data-testid="perf-grid"] [role="columnheader"][data-column-id="price"] .x-data-grid-resize-handle')
 const box = await handle.boundingBox()
 if (box === null) throw new Error('missing resize handle')
 const cx = box.x + box.width / 2
 const cy = box.y + box.height / 2
-const traceCategories = 'devtools.timeline,disabled-by-default-devtools.timeline,disabled-by-default-devtools.timeline.frame,blink.user_timing,cc,gpu,viz,toplevel,blink,benchmark'
+const traceCategories = 'devtools.timeline,disabled-by-default-devtools.timeline,blink.user_timing,cc,blink,benchmark'
 const traceChunks = []
 cdp.on('Tracing.dataCollected', (event) => traceChunks.push(...event.value))
 let resolveTrace
@@ -220,7 +241,14 @@ await page.mouse.move(cx, cy)
 await page.evaluate(() => performance.mark('probe:align:start'))
 await cdp.send('Tracing.start', { categories: traceCategories, transferMode: 'ReportEvents' })
 await page.mouse.down()
-if (bodyStyle !== 'natural') {
+if (bodyStyle === 'natural') {
+  await page.evaluate(() => {
+    window.__dragTrace.bodyStyleAfterDown = {
+      cursor: document.body.style.cursor,
+      userSelect: document.body.style.userSelect,
+    }
+  })
+} else {
   await page.evaluate((mode) => {
     if (mode === 'force-on') {
       document.body.style.cursor = 'col-resize'
@@ -235,14 +263,6 @@ if (bodyStyle !== 'natural') {
     }
   }, bodyStyle)
 }
-if (bodyStyle === 'natural') {
-  await page.evaluate(() => {
-    window.__dragTrace.bodyStyleAfterDown = {
-      cursor: document.body.style.cursor,
-      userSelect: document.body.style.userSelect,
-    }
-  })
-}
 for (let step = 1; step <= 20; step += 1) {
   await page.mouse.move(cx + step * 3, cy)
   await sleep(16)
@@ -251,26 +271,109 @@ await page.mouse.up()
 await sleep(150)
 const endSnapshot = await page.evaluate(() => {
   performance.mark('probe:align:end')
+  const state = window.__dragTrace
+  const targetOf = (element) => {
+    const target = element instanceof Element ? element : null
+    let depth = 0
+    let node = target
+    while (node !== null) {
+      depth += 1
+      node = node.parentElement
+    }
+    return {
+      tag: target?.tagName ?? null,
+      className: typeof target?.className === 'string' ? target.className : null,
+      role: target?.getAttribute?.('role') ?? null,
+      dataColumnId: target?.getAttribute?.('data-column-id') ?? null,
+      dataRowId: target?.getAttribute?.('data-row-id') ?? null,
+      depth,
+      isResizeHandle: target?.classList?.contains('x-data-grid-resize-handle') ?? false,
+      isHeaderCell: target?.classList?.contains('x-data-grid-header-cell') ?? false,
+    }
+  }
+  for (const move of state.moves) {
+    move.target = targetOf(move.targetElement)
+    delete move.targetElement
+  }
   return {
     now: performance.now(),
-    userAgent: navigator.userAgent,
-    innerWidth: innerWidth,
-    innerHeight: innerHeight,
-    devicePixelRatio: devicePixelRatio,
-    state: window.__dragTrace,
-    headerWidth: document.querySelector('[data-testid="perf-grid"] [role="columnheader"][data-column-id="price"]')?.getBoundingClientRect().width ?? null,
+    state,
   }
 })
 await sleep(50)
 await cdp.send('Tracing.end')
 await Promise.race([traceDone, sleep(5000)])
 const traceEvents = traceChunks
-if (args.rawTrace) writeFileSync(args.rawTrace, JSON.stringify({ traceEvents }))
+const finalWidth = await page.evaluate(() => {
+  const header = document.querySelector('[data-testid="perf-grid"] [role="columnheader"][data-column-id="price"]')
+  return header?.getBoundingClientRect().width ?? null
+})
 const loadavgAfter = readLoadavg()
 await context.close()
 await browser.close()
 
-// Trace extraction.
+let rawTraceMeta = null
+if (args.rawTrace) {
+  const json = Buffer.from(JSON.stringify({ traceEvents }))
+  const compressed = brotliCompressSync(json, { params: { [zlibConstants.BROTLI_PARAM_QUALITY]: 6 } })
+  const target = path.resolve(args.rawTrace)
+  if (!existsSync(path.dirname(target))) mkdirSync(path.dirname(target), { recursive: true })
+  writeFileSync(target, compressed)
+  rawTraceMeta = {
+    file: path.basename(target),
+    sha256: sha256(compressed),
+    compressedBytes: compressed.length,
+    uncompressedBytes: json.length,
+    eventCount: traceEvents.length,
+    format: 'brotli(JSON.stringify({traceEvents}))',
+  }
+}
+
+// Trace extraction helpers.
+const unionIntervals = (events) => {
+  const intervals = events
+    .filter((event) => typeof event.ts === 'number' && typeof event.dur === 'number' && event.dur > 0)
+    .map((event) => ({ start: event.ts, end: event.ts + event.dur }))
+    .sort((a, b) => a.start - b.start)
+  const merged = []
+  for (const interval of intervals) {
+    const last = merged[merged.length - 1]
+    if (last === undefined || interval.start > last.end) merged.push({ ...interval })
+    else last.end = Math.max(last.end, interval.end)
+  }
+  return merged
+}
+const intervalsOf = (events) => unionIntervals(events)
+const durationOf = (intervals) => intervals.reduce((sum, interval) => sum + (interval.end - interval.start), 0)
+const overlapDuration = (left, right) => {
+  let total = 0
+  let i = 0
+  let j = 0
+  while (i < left.length && j < right.length) {
+    const start = Math.max(left[i].start, right[j].start)
+    const end = Math.min(left[i].end, right[j].end)
+    if (end > start) total += end - start
+    if (left[i].end < right[j].end) i += 1
+    else j += 1
+  }
+  return total
+}
+const subtractIntervals = (base, cut) => {
+  const result = []
+  for (const interval of base) {
+    let cursor = interval.start
+    for (const hole of cut) {
+      if (hole.end <= cursor) continue
+      if (hole.start >= interval.end) break
+      if (hole.start > cursor) result.push({ start: cursor, end: Math.min(hole.start, interval.end) })
+      cursor = Math.max(cursor, hole.end)
+      if (cursor >= interval.end) break
+    }
+    if (cursor < interval.end) result.push({ start: cursor, end: interval.end })
+  }
+  return result
+}
+
 const userTiming = new Map()
 for (const event of traceEvents) {
   if (event.cat === 'blink.user_timing' && typeof event.name === 'string') {
@@ -286,27 +389,164 @@ const perfToTraceUs = (perfMs) => (perfMs + offsetMs) * 1000
 const eventDispatchPointermoves = traceEvents
   .filter((event) => event.name === 'EventDispatch' && event.args?.data?.type === 'pointermove')
   .sort((a, b) => a.ts - b.ts)
-const fireAnimationFrames = traceEvents
-  .filter((event) => event.name === 'FireAnimationFrame')
-  .sort((a, b) => a.ts - b.ts)
+const fireAnimationFrames = traceEvents.filter((event) => event.name === 'FireAnimationFrame').sort((a, b) => a.ts - b.ts)
 const commitEvents = traceEvents
   .filter((event) => event.name === 'Commit' && event.dur !== undefined && event.args?.frameSeqId !== undefined)
   .sort((a, b) => a.ts - b.ts)
-const presentationBySequence = new Map()
+const bmfEvents = traceEvents
+  .filter((event) => event.name === 'ProxyMain::BeginMainFrame' && event.ph === 'X' && event.dur !== undefined && typeof event.args?.begin_frame_id === 'number')
+  .sort((a, b) => a.ts - b.ts)
+const animationFrameBegins = traceEvents.filter((event) => {
+  if (event.name !== 'AnimationFrame' || event.ph !== 'b') return false
+  const info = event.args?.animation_frame_timing_info
+  return info?.begin_frame_id?.sequence_number !== undefined && typeof event.args?.id === 'string'
+})
+const animationFrameBeginBySeq = new Map()
+for (const event of animationFrameBegins) {
+  const seq = event.args.animation_frame_timing_info.begin_frame_id.sequence_number
+  const list = animationFrameBeginBySeq.get(seq) ?? []
+  list.push(event)
+  animationFrameBeginBySeq.set(seq, list)
+}
+const presentationByFlowId = new Map()
+const allPresentations = []
 for (const event of traceEvents) {
   if (event.name !== 'AnimationFrame::Presentation') continue
-  const sequence = event.args?.begin_frame_id?.sequence_number
-  if (sequence === undefined) continue
-  if (!presentationBySequence.has(sequence)) presentationBySequence.set(sequence, [])
-  presentationBySequence.get(sequence).push(event.ts)
+  allPresentations.push(event)
+  const id = event.args?.id
+  if (typeof id !== 'string') continue
+  const list = presentationByFlowId.get(id) ?? []
+  list.push(event)
+  presentationByFlowId.set(id, list)
 }
-for (const [sequence, values] of presentationBySequence) {
-  values.sort((a, b) => a - b)
-  presentationBySequence.set(sequence, values)
+allPresentations.sort((a, b) => a.ts - b.ts)
+for (const list of presentationByFlowId.values()) list.sort((a, b) => a.ts - b.ts)
+
+const stageNameSet = new Set(['UpdateLayoutTree', 'Layout', 'PrePaint', 'Paint', 'Layerize', 'PaintArtifactCompositor::Update', 'LayerTreeHost::WaitForCommitCompletion', 'FireAnimationFrame'])
+const stageEvents = traceEvents.filter((event) => stageNameSet.has(event.name)).sort((a, b) => a.ts - b.ts)
+const eventsWithin = (startUs, endUs) => stageEvents.filter((event) => {
+  const dur = event.dur ?? 0
+  return event.ts >= startUs - 1 && event.ts + dur <= endUs + 1
+})
+
+const frames = []
+for (const commit of commitEvents) {
+  const sequence = commit.args.frameSeqId
+  const commitStartUs = commit.ts
+  const commitEndUs = commit.ts + (commit.dur ?? 0)
+  const bmfCandidates = bmfEvents.filter((event) => event.args.begin_frame_id === sequence && event.ts <= commitStartUs && event.ts + event.dur >= commitEndUs - 1)
+  const bmf = bmfCandidates.sort((a, b) => a.dur - b.dur)[0] ?? null
+  const bmfStartUs = bmf?.ts ?? null
+  const bmfEndUs = bmf ? bmf.ts + bmf.dur : null
+  const stages = bmf === null ? [] : eventsWithin(bmfStartUs, bmfEndUs)
+  const byName = (name) => stages.filter((event) => event.name === name)
+  const paintEvents = byName('Paint')
+  const paintIntervals = intervalsOf(paintEvents)
+  const layerizeIntervals = intervalsOf(byName('Layerize'))
+  const pacIntervals = intervalsOf(byName('PaintArtifactCompositor::Update'))
+  const prePaintIntervals = intervalsOf(byName('PrePaint'))
+  const waitIntervals = intervalsOf(byName('LayerTreeHost::WaitForCommitCompletion'))
+  const updateLayoutTreeIntervals = intervalsOf(byName('UpdateLayoutTree'))
+  const layoutIntervals = intervalsOf(byName('Layout'))
+  const fireAnimationIntervals = intervalsOf(byName('FireAnimationFrame'))
+  const stageIntervals = intervalsOf([
+    ...byName('UpdateLayoutTree'),
+    ...byName('Layout'),
+    ...byName('PrePaint'),
+    ...paintEvents,
+    ...byName('Layerize'),
+    commit,
+  ])
+  const waitInPrePaintUs = overlapDuration(prePaintIntervals, waitIntervals)
+  const stageUnionIncludingWaitUs = durationOf(stageIntervals)
+  const stageWorkExcludingWaitUs = stageUnionIncludingWaitUs - overlapDuration(stageIntervals, waitIntervals)
+  const phaseWithRafRaw = intervalsOf([
+    ...byName('UpdateLayoutTree'),
+    ...byName('Layout'),
+    ...byName('PrePaint'),
+    ...paintEvents,
+    ...byName('Layerize'),
+    commit,
+    ...byName('FireAnimationFrame'),
+  ])
+  const phaseWorkWithRafExcludingWaitUs = durationOf(phaseWithRafRaw) - overlapDuration(phaseWithRafRaw, waitIntervals)
+  const afBegins = animationFrameBeginBySeq.get(sequence) ?? []
+  const afCandidates = afBegins.filter((event) => event.ts <= commitStartUs)
+  const afBegin = afCandidates.length ? afCandidates.sort((a, b) => b.ts - a.ts)[0] : afBegins[0] ?? null
+  const flowBeginCandidateCount = afBegins.length
+  const flowId = afBegin?.args?.id ?? null
+  const flowMarkers = flowId === null ? [] : presentationByFlowId.get(flowId) ?? []
+  const flowInvalid = flowMarkers.filter((event) => event.ts < commitEndUs)
+  const flowInvalidInCommit = flowInvalid.filter((event) => event.ts >= commitStartUs)
+  const flowValid = flowMarkers.filter((event) => event.ts >= commitEndUs)
+  let presentationEvent = null
+  let presentationAssociation = 'missing'
+  if (flowValid.length > 0) {
+    presentationEvent = flowValid[0]
+    presentationAssociation = 'flow-animationframe-id'
+  } else {
+    const timeCandidates = allPresentations.filter((event) => event.ts >= commitEndUs && event.ts <= commitEndUs + 200000)
+    if (timeCandidates.length > 0) {
+      presentationEvent = timeCandidates[0]
+      presentationAssociation = 'time-after-commit-proxy'
+    } else if (flowInvalid.length > 0) {
+      presentationAssociation = 'invalid-flow-rejected'
+    }
+  }
+  const presentationUs = presentationEvent?.ts ?? null
+  frames.push({
+    frameSeqId: sequence,
+    bmfAssociation: bmf === null ? 'missing' : 'begin_frame_id',
+    bmfStartUs,
+    bmfEndUs,
+    bmfDurationUs: bmf?.dur ?? null,
+    commitStartUs,
+    commitEndUs,
+    commitDurationUs: commit.dur ?? 0,
+    paintEventCount: paintEvents.length,
+    paintTopLevelCount: paintIntervals.length,
+    paintEventSumUs: paintEvents.reduce((sum, event) => sum + (event.dur ?? 0), 0),
+    paintWallUs: durationOf(paintIntervals),
+    paintMaxUs: paintEvents.reduce((max, event) => Math.max(max, event.dur ?? 0), 0),
+    paintStartUs: paintEvents.length ? Math.min(...paintEvents.map((event) => event.ts)) : null,
+    paintEndUs: paintEvents.length ? Math.max(...paintEvents.map((event) => event.ts + (event.dur ?? 0))) : null,
+    updateLayoutTreeUs: durationOf(updateLayoutTreeIntervals),
+    layoutUs: durationOf(layoutIntervals),
+    prePaintTotalUs: durationOf(prePaintIntervals),
+    prePaintWaitUs: waitInPrePaintUs,
+    prePaintExclusiveUs: durationOf(prePaintIntervals) - waitInPrePaintUs,
+    waitForCommitUs: durationOf(waitIntervals),
+    waitEventCount: byName('LayerTreeHost::WaitForCommitCompletion').length,
+    layerizeUs: durationOf(layerizeIntervals),
+    paintArtifactCompositorUs: durationOf(pacIntervals),
+    paintArtifactCompositorOverlapLayerizeUs: overlapDuration(pacIntervals, layerizeIntervals),
+    paintArtifactCompositorNestedInLayerize: pacIntervals.length > 0 && overlapDuration(pacIntervals, layerizeIntervals) > 0,
+    stageUnionIncludingWaitUs,
+    stageWorkExcludingWaitUs,
+    rafCallbacksInBmfUs: durationOf(fireAnimationIntervals),
+    phaseWorkWithRafExcludingWaitUs,
+    stageEventCounts: {
+      updateLayoutTree: byName('UpdateLayoutTree').length,
+      layout: byName('Layout').length,
+      prePaint: byName('PrePaint').length,
+      paint: paintEvents.length,
+      layerize: byName('Layerize').length,
+      paintArtifactCompositor: byName('PaintArtifactCompositor::Update').length,
+      waitForCommit: byName('LayerTreeHost::WaitForCommitCompletion').length,
+      fireAnimationFrame: byName('FireAnimationFrame').length,
+    },
+    presentationUs,
+    presentationAssociation,
+    presentationProxy: presentationAssociation === 'time-after-commit-proxy',
+    presentationFlowId: flowId,
+    presentationMarkerBeginFrameSeq: presentationEvent?.args?.begin_frame_id?.sequence_number ?? null,
+    flowBeginCandidateCount,
+    flowMarkerCount: flowMarkers.length,
+    flowInvalidBeforeCommitEndCount: flowInvalid.length,
+    flowInvalidInCommitCount: flowInvalidInCommit.length,
+    flowValidAfterCommitEndCount: flowValid.length,
+  })
 }
-const paintEvents = traceEvents.filter((event) => event.name === 'Paint').sort((a, b) => a.ts - b.ts)
-const lifecycleNames = new Set(['UpdateLayoutTree', 'Layout', 'PrePaint', 'Layerize', 'UpdateLayer'])
-const lifecycleEvents = traceEvents.filter((event) => lifecycleNames.has(event.name)).sort((a, b) => a.ts - b.ts)
 
 const findContainingOrNearest = (events, tsUs, toleranceUs = 2000) => {
   let best = null
@@ -321,69 +561,17 @@ const findContainingOrNearest = (events, tsUs, toleranceUs = 2000) => {
   }
   return best
 }
-const frames = []
-for (let index = 0; index < commitEvents.length; index += 1) {
-  const commit = commitEvents[index]
-  const sequence = commit.args.frameSeqId
-  const commitStartUs = commit.ts
-  const commitEndUs = commit.ts + (commit.dur ?? 0)
-  const previousCommit = index > 0 ? commitEvents[index - 1] : null
-  const previousEndUs = previousCommit ? previousCommit.ts + (previousCommit.dur ?? 0) : -Infinity
-  const paints = paintEvents.filter((event) => event.ts >= previousEndUs - 1 && event.ts <= commitStartUs + 1)
-  const lifecycles = lifecycleEvents.filter((event) => event.ts >= previousEndUs - 1 && event.ts <= commitStartUs + 1)
-  const presentationValues = presentationBySequence.get(sequence) ?? []
-  const presentationUs = presentationValues.length > 0 ? presentationValues[0] : null
-  const lifecycleDur = (name) => lifecycles.filter((event) => event.name === name).reduce((sum, event) => sum + (event.dur ?? 0), 0)
-  frames.push({
-    frameSeqId: sequence,
-    commitStartUs,
-    commitEndUs,
-    commitDurationUs: commit.dur ?? 0,
-    paintCount: paints.length,
-    paintDurationUs: paints.reduce((sum, event) => sum + (event.dur ?? 0), 0),
-    paintMaxUs: paints.reduce((max, event) => Math.max(max, event.dur ?? 0), 0),
-    paintStartUs: paints.length ? Math.min(...paints.map((event) => event.ts)) : null,
-    paintEndUs: paints.length ? Math.max(...paints.map((event) => event.ts + (event.dur ?? 0))) : null,
-    lifecycle: {
-      updateLayoutTreeUs: lifecycleDur('UpdateLayoutTree'),
-      layoutUs: lifecycleDur('Layout'),
-      prepaintUs: lifecycleDur('PrePaint'),
-      layerizeUs: lifecycleDur('Layerize'),
-      updateLayerUs: lifecycleDur('UpdateLayer'),
-    },
-    presentationUs,
-    presentationCount: presentationValues.length,
-  })
-}
-
 const moves = endSnapshot.state.moves
-const paintFrames = frames.filter((frame) => frame.paintCount > 0)
-const frameSummary = (frame) => ({
-  frameSeqId: frame.frameSeqId,
-  commitStartUs: frame.commitStartUs,
-  commitEndUs: frame.commitEndUs,
-  commitDurationUs: frame.commitDurationUs,
-  paintCount: frame.paintCount,
-  paintDurationUs: frame.paintDurationUs,
-  paintMaxUs: frame.paintMaxUs,
-  paintStartUs: frame.paintStartUs,
-  paintEndUs: frame.paintEndUs,
-  lifecycle: frame.lifecycle,
-  presentationUs: frame.presentationUs,
-  presentationCount: frame.presentationCount,
-})
-const moveTrace = moves.map((move, movePosition) => {
-  const nextMove = moves[movePosition + 1]
+const paintFrames = frames.filter((frame) => frame.paintEventCount >= 5 && frame.paintWallUs > 0)
+const moveTrace = moves.map((move, position) => {
+  const nextMove = moves[position + 1]
   const moveMutations = endSnapshot.state.mutations.filter((mutation) => mutation.at >= move.captureAt - 0.5 && (nextMove ? mutation.at < nextMove.captureAt : true))
   const firstMutationAt = moveMutations.length ? Math.min(...moveMutations.map((mutation) => mutation.at)) : null
   const firstMutationTraceUs = firstMutationAt === null ? null : perfToTraceUs(firstMutationAt)
-  const captureMark = (userTiming.get(`probe:move:${move.index}:capture`) ?? [])[0]
+  const captureTraceUs = perfToTraceUs(move.captureAt)
   const rafMark = (userTiming.get(`probe:move:${move.index}:raf`) ?? [])[0]
-  const captureTraceUs = captureMark?.ts ?? perfToTraceUs(move.captureAt)
   const rafTraceUs = rafMark?.ts ?? (move.rafNow === null ? null : perfToTraceUs(move.rafNow))
-  const dispatch = eventDispatchPointermoves.length
-    ? findContainingOrNearest(eventDispatchPointermoves, captureTraceUs, 2000)
-    : null
+  const dispatch = eventDispatchPointermoves.length ? findContainingOrNearest(eventDispatchPointermoves, captureTraceUs, 2000) : null
   const dispatchContaining = dispatch !== null && dispatch.ts <= captureTraceUs && dispatch.ts + (dispatch.dur ?? 0) >= captureTraceUs ? dispatch : null
   const eventDispatch = dispatchContaining ?? dispatch
   const rafEvent = rafTraceUs === null ? null : findContainingOrNearest(fireAnimationFrames, rafTraceUs, 1500)
@@ -399,33 +587,22 @@ const moveTrace = moves.map((move, movePosition) => {
     delay: move.delay,
     handlerDuration: handler?.duration ?? null,
     clientX: move.clientX,
+    target: move.target,
     mutationCount: moveMutations.length,
     firstMutationAt,
     lastMutationAt: moveMutations.length ? Math.max(...moveMutations.map((mutation) => mutation.at)) : null,
     trace: {
-      captureMarkUs: captureMark?.ts ?? null,
+      captureTraceUs,
+      rafTraceUs,
       rafMarkUs: rafMark?.ts ?? null,
-      captureToRafMarkUs: captureMark && rafMark ? rafMark.ts - captureMark.ts : null,
       eventDispatchStartUs: eventDispatch?.ts ?? null,
       eventDispatchDurationUs: eventDispatch?.dur ?? null,
       eventDispatchEndUs: eventDispatch && eventDispatch.dur !== undefined ? eventDispatch.ts + eventDispatch.dur : null,
       eventDispatchType: eventDispatch?.args?.data?.type ?? null,
       rafEventStartUs: rafEvent?.ts ?? null,
       rafEventDurationUs: rafEvent?.dur ?? null,
-      rafEventEndUs: rafEvent && rafEvent.dur !== undefined ? rafEvent.ts + rafEvent.dur : null,
       frame: frame === null ? null : {
-        frameSeqId: frame.frameSeqId,
-        commitStartUs: frame.commitStartUs,
-        commitEndUs: frame.commitEndUs,
-        commitDurationUs: frame.commitDurationUs,
-        paintCount: frame.paintCount,
-        paintDurationUs: frame.paintDurationUs,
-        paintMaxUs: frame.paintMaxUs,
-        paintStartUs: frame.paintStartUs,
-        paintEndUs: frame.paintEndUs,
-        lifecycle: frame.lifecycle,
-        presentationUs: frame.presentationUs,
-        presentationCount: frame.presentationCount,
+        ...frame,
         captureToCommitStartUs: frame.commitStartUs - captureTraceUs,
         commitStartToPresentationUs: frame.presentationUs === null ? null : frame.presentationUs - frame.commitStartUs,
         captureToPresentationUs: frame.presentationUs === null ? null : frame.presentationUs - captureTraceUs,
@@ -435,9 +612,11 @@ const moveTrace = moves.map((move, movePosition) => {
     },
   }
 })
+const uniqueFrames = new Set(moveTrace.map((move) => move.trace.frame?.frameSeqId).filter((value) => value !== undefined))
 const round = {
-  schemaVersion: 1,
-  runKind: 'drag-trace',
+  schemaVersion: 2,
+  runKind: 'drag-trace-v5',
+  scheme: args.scheme ?? 'unspecified',
   variant: args.variant,
   productSourceSha: args.productSha,
   workspaceHeadSha: (() => {
@@ -451,14 +630,25 @@ const round = {
     buildHash: fixtureBuildHash,
     sourceHash: fixtureSourceHash,
   },
-  protocol: 'fresh Chromium per round; same fixture drag (price resize handle, 20 x +3px pointermove with 16ms sleep, pointerup); trace categories ' + traceCategories + '; no product code changes',
+  protocol: 'fresh Chromium per round; same fixture drag (price resize handle, 20 x +3px pointermove with 16ms sleep, pointerup); trace categories ' + traceCategories + '; no forced layout in MutationObserver; BMF-window stage extraction; flow-id presentation association; raw trace brotli optional.',
   sequence: Number(args.sequence),
   pair: Number(args.pair),
   orderPosition: args.orderPosition,
   bodyStyleMode: bodyStyle,
+  cssMode,
+  injectedCss: cssOverrides[cssMode] || null,
   url: args.url,
-  viewport: { width: 1440, height: 900, deviceScaleFactor: 1 },
-  browser: { version: browserVersion, userAgent: endSnapshot.userAgent ?? null, innerWidth: endSnapshot.innerWidth, innerHeight: endSnapshot.innerHeight, devicePixelRatio: endSnapshot.devicePixelRatio },
+  browser: { version: browserVersion, userAgent: initial.userAgent },
+  initial: {
+    mountedRows: initial.mountedRows,
+    mountedRowsCvAuto: initial.mountedRowsCvAuto,
+    mountedRowsCvVisible: initial.mountedRowsCvVisible,
+    overscanAttrRows: initial.overscanAttrRows,
+    resizingAttr: initial.resizingAttr,
+    bodyStyle: initial.bodyStyle,
+    startWidth: initial.startWidth,
+  },
+  viewport: initial.viewport,
   timerResolution: timer,
   startedAt,
   endedAt: new Date().toISOString(),
@@ -475,35 +665,74 @@ const round = {
     eventCount: traceEvents.length,
     pointermoveDispatchCount: eventDispatchPointermoves.length,
     fireAnimationFrameCount: fireAnimationFrames.length,
-    paintEventCount: paintEvents.length,
+    paintEventCount: traceEvents.filter((event) => event.name === 'Paint').length,
     commitCount: commitEvents.length,
-    paintFrameCount: paintFrames.length,
-    presentationMarkers: frames.filter((frame) => frame.presentationUs !== null).length,
+    bmfCount: bmfEvents.length,
+    animationFrameBeginCount: animationFrameBegins.length,
+    presentationMarkerCount: allPresentations.length,
+    mappedUniqueFrames: uniqueFrames.size,
   },
-  frames: frames.map(frameSummary),
+  rawTrace: rawTraceMeta,
+  frames: frames.map((frame) => ({
+    frameSeqId: frame.frameSeqId,
+    bmfAssociation: frame.bmfAssociation,
+    bmfStartUs: frame.bmfStartUs,
+    bmfEndUs: frame.bmfEndUs,
+    bmfDurationUs: frame.bmfDurationUs,
+    commitStartUs: frame.commitStartUs,
+    commitEndUs: frame.commitEndUs,
+    commitDurationUs: frame.commitDurationUs,
+    paintEventCount: frame.paintEventCount,
+    paintTopLevelCount: frame.paintTopLevelCount,
+    paintEventSumUs: frame.paintEventSumUs,
+    paintWallUs: frame.paintWallUs,
+    paintMaxUs: frame.paintMaxUs,
+    updateLayoutTreeUs: frame.updateLayoutTreeUs,
+    layoutUs: frame.layoutUs,
+    prePaintTotalUs: frame.prePaintTotalUs,
+    prePaintWaitUs: frame.prePaintWaitUs,
+    prePaintExclusiveUs: frame.prePaintExclusiveUs,
+    waitForCommitUs: frame.waitForCommitUs,
+    layerizeUs: frame.layerizeUs,
+    paintArtifactCompositorUs: frame.paintArtifactCompositorUs,
+    paintArtifactCompositorOverlapLayerizeUs: frame.paintArtifactCompositorOverlapLayerizeUs,
+    paintArtifactCompositorNestedInLayerize: frame.paintArtifactCompositorNestedInLayerize,
+    stageUnionIncludingWaitUs: frame.stageUnionIncludingWaitUs,
+    stageWorkExcludingWaitUs: frame.stageWorkExcludingWaitUs,
+    rafCallbacksInBmfUs: frame.rafCallbacksInBmfUs,
+    phaseWorkWithRafExcludingWaitUs: frame.phaseWorkWithRafExcludingWaitUs,
+    stageEventCounts: frame.stageEventCounts,
+    presentationUs: frame.presentationUs,
+    presentationAssociation: frame.presentationAssociation,
+    presentationProxy: frame.presentationProxy,
+    presentationFlowId: frame.presentationFlowId,
+    flowMarkerCount: frame.flowMarkerCount,
+    flowInvalidBeforeCommitEndCount: frame.flowInvalidBeforeCommitEndCount,
+    flowInvalidInCommitCount: frame.flowInvalidInCommitCount,
+    flowValidAfterCommitEndCount: frame.flowValidAfterCommitEndCount,
+  })),
   moves: moveTrace,
   mutations: endSnapshot.state.mutations,
   handlers: endSnapshot.state.handlers,
-  startWidth: endSnapshot.state.startWidth ?? null,
-  endWidth: endSnapshot.headerWidth,
+  startWidth: initial.startWidth,
+  endWidth: finalWidth,
   pageErrors,
   consoleErrors,
 }
-if (args.rawTrace) round.rawTraceFile = path.basename(args.rawTrace)
 if (!existsSync(path.dirname(args.out))) mkdirSync(path.dirname(args.out), { recursive: true })
 writeFileSync(args.out, JSON.stringify(round, null, 2))
 console.log(JSON.stringify({
   out: args.out,
   variant: args.variant,
+  scheme: round.scheme,
+  cssMode,
   sequence: round.sequence,
   pair: round.pair,
   orderPosition: round.orderPosition,
-  bodyStyleMode: round.bodyStyleMode,
   moves: round.moves.length,
-  frames: round.trace.paintFrameCount,
-  traceEvents: round.trace.eventCount,
+  uniqueFrames: round.trace.mappedUniqueFrames,
+  bmfCount: round.trace.bmfCount,
+  rawTrace: round.rawTrace,
   loadavgBefore: round.loadavgBefore,
   loadavgAfter: round.loadavgAfter,
-  startedAt: round.startedAt,
-  endedAt: round.endedAt,
 }))

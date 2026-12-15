@@ -1,10 +1,13 @@
 #!/usr/bin/env node
-// Low-interference alternating batch driver for drag-trace-probe.mjs.
-// Records complete execution order, per-round timestamps/loadavg, source SHAs and fixture hashes in batch-manifest.json.
+// Round-five low-interference traced drag batch driver.
+// Modes:
+//   main           alternating baseline/after natural pairs (default 10)
+//   cv-bilateral   blocks x 4 conditions: baseline natural, baseline cv-all, after natural, after cv-off
+//                  (after fixture is the optimized product; use --blocks for number of blocks, default 10)
+//   handle-bilateral blocks x 4 conditions: baseline natural, baseline handle-after, after natural, after handle-baseline
 import { createHash } from 'node:crypto'
 import { spawnSync } from 'node:child_process'
-
-import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -23,13 +26,15 @@ for (let index = 2; index < process.argv.length; index += 1) {
     index += 1
   }
 }
-const required = ['label', 'outDir', 'baselineUrl', 'afterUrl', 'baselineFixture', 'afterFixture', 'fixtureSource', 'baselineSha', 'afterSha']
+const required = ['label', 'outDir', 'mode', 'baselineUrl', 'afterUrl', 'baselineFixture', 'afterFixture', 'fixtureSource', 'baselineSha', 'afterSha']
 for (const key of required) if (args[key] === undefined) throw new Error(`missing --${key}`)
-const mainPairs = Number(args.mainPairs ?? 10)
-const controlBlocks = Number(args.controlBlocks ?? 6)
-const mode = args.mode ?? 'both'
+const mode = args.mode
+if (!['main', 'cv-bilateral', 'handle-bilateral'].includes(mode)) throw new Error(`unsupported --mode ${mode}`)
+const mainPairs = Number(args.pairs ?? 10)
+const controlBlocks = Number(args.blocks ?? (mode === 'handle-bilateral' ? 6 : 10))
 const outDir = path.resolve(args.outDir)
-mkdirSync(outDir, { recursive: true })
+const traceDir = path.join(outDir, 'traces')
+mkdirSync(traceDir, { recursive: true })
 const sha256 = (buffer) => createHash('sha256').update(buffer).digest('hex')
 const fileHash = (file) => sha256(readFileSync(file))
 const readLoadavg = () => readFileSync('/proc/loadavg', 'utf8').trim().split(/\s+/).slice(0, 3).map(Number)
@@ -44,95 +49,135 @@ const startedAt = new Date().toISOString()
 const order = []
 let sequence = 0
 
-const runRound = (round) => {
+const runRound = (spec) => {
   sequence += 1
-  const fileName = round.fileName ?? `round-${String(sequence).padStart(2, '0')}-${round.variant}-${round.bodyStyle}.json`
+  const fileName = `${spec.fileStem}.json`
   const outFile = path.join(outDir, fileName)
-  const productSha = round.variant === 'baseline' ? args.baselineSha : args.afterSha
-  const fixture = round.variant === 'baseline' ? args.baselineFixture : args.afterFixture
-  const url = round.variant === 'baseline' ? args.baselineUrl : args.afterUrl
+  const traceRel = `traces/${spec.fileStem}.json.br`
+  const traceFile = path.join(outDir, traceRel)
+  const productSha = spec.variant === 'baseline' ? args.baselineSha : args.afterSha
+  const fixture = spec.variant === 'baseline' ? args.baselineFixture : args.afterFixture
+  const url = spec.variant === 'baseline' ? args.baselineUrl : args.afterUrl
   const probeArgs = [
     probe,
     '--url', url,
     '--out', outFile,
-    '--variant', round.variant,
+    '--variant', spec.variant,
     '--productSha', productSha,
     '--fixture', fixture,
     '--fixtureSource', args.fixtureSource,
-    '--bodyStyle', round.bodyStyle,
+    '--bodyStyle', spec.bodyStyle ?? 'natural',
+    '--cssMode', spec.cssMode ?? 'natural',
+    '--scheme', spec.scheme ?? args.label,
     '--sequence', String(sequence),
-    '--pair', String(round.pair),
-    '--orderPosition', round.orderPosition,
+    '--pair', String(spec.pair),
+    '--orderPosition', spec.orderPosition,
+    '--rawTrace', traceFile,
   ]
   const started = Date.now()
-  const result = spawnSync('taskset', ['-c', '0-3', process.execPath, ...probeArgs], { encoding: 'utf8', timeout: 120000 })
+  const result = spawnSync('taskset', ['-c', '0-3', process.execPath, ...probeArgs], { encoding: 'utf8', timeout: 180000 })
   const elapsedMs = Date.now() - started
-  if (result.status !== 0) {
-    throw new Error(`probe failed for ${fileName}: ${result.stderr || result.stdout}`)
-  }
+  if (result.status !== 0) throw new Error(`probe failed for ${fileName}: ${result.stderr || result.stdout}`)
   const roundData = JSON.parse(readFileSync(outFile, 'utf8'))
   const entry = {
     sequence,
-    fileName,
+    file: fileName,
     fileSha256: fileHash(outFile),
-    variant: round.variant,
-    bodyStyle: round.bodyStyle,
-    pair: round.pair,
-    orderPosition: round.orderPosition,
+    traceFile: traceRel,
+    traceFileSha256: existsSync(traceFile) ? fileHash(traceFile) : null,
+    rawTrace: roundData.rawTrace,
+    variant: spec.variant,
+    condition: `${spec.variant}-${spec.cssMode ?? 'natural'}`,
+    cssMode: spec.cssMode ?? 'natural',
+    scheme: spec.scheme ?? args.label,
+    pair: spec.pair,
+    orderPosition: spec.orderPosition,
     startedAt: roundData.startedAt,
     endedAt: roundData.endedAt,
     elapsedMs,
     loadavgBefore: roundData.loadavgBefore,
     loadavgAfter: roundData.loadavgAfter,
     productSourceSha: roundData.productSourceSha,
+    workspaceHeadSha: roundData.workspaceHeadSha,
     fixtureBuildHash: roundData.fixture.buildHash.sha256,
+    targetSummary: (() => {
+      const counts = {}
+      for (const move of roundData.moves) {
+        const key = `${move.target?.tag ?? 'null'}|${move.target?.className ?? ''}|${move.target?.depth ?? ''}`
+        counts[key] = (counts[key] ?? 0) + 1
+      }
+      return counts
+    })(),
   }
   order.push(entry)
-  console.log(JSON.stringify({ sequence, fileName, variant: round.variant, bodyStyle: round.bodyStyle, elapsedMs, loadavgBefore: entry.loadavgBefore, loadavgAfter: entry.loadavgAfter }))
+  console.log(JSON.stringify({ sequence, file: fileName, variant: spec.variant, cssMode: entry.cssMode, elapsedMs, loadavgBefore: entry.loadavgBefore, rawTraceBytes: roundData.rawTrace?.compressedBytes ?? null }))
 }
 
-if (mode === 'main' || mode === 'both') {
+if (mode === 'main') {
   for (let pair = 1; pair <= mainPairs; pair += 1) {
-    const orderNames = pair % 2 === 0 ? ['after', 'baseline'] : ['baseline', 'after']
-    const orderPosition = orderNames[0] === 'baseline' ? 'baseline-first' : 'after-first'
-    for (const variant of orderNames) {
-      runRound({ variant, bodyStyle: 'natural', pair, orderPosition, fileName: `main-pair-${String(pair).padStart(2, '0')}-${variant}.json` })
+    const sequenceOrder = pair % 2 === 0 ? ['after', 'baseline'] : ['baseline', 'after']
+    const orderPosition = sequenceOrder[0] === 'baseline' ? 'baseline-first' : 'after-first'
+    for (const variant of sequenceOrder) {
+      runRound({
+        variant,
+        cssMode: 'natural',
+        bodyStyle: 'natural',
+        pair,
+        orderPosition,
+        fileStem: `main-pair-${String(pair).padStart(2, '0')}-${variant}`,
+      })
     }
   }
-}
-if (mode === 'body-style' || mode === 'both') {
-  const conditions = [
-    { variant: 'baseline', bodyStyle: 'natural' },
-    { variant: 'baseline', bodyStyle: 'force-on' },
-    { variant: 'after', bodyStyle: 'natural' },
-    { variant: 'after', bodyStyle: 'force-off' },
-  ]
+} else {
+  const isHandle = mode === 'handle-bilateral'
+  const conditions = isHandle
+    ? [
+        { variant: 'baseline', cssMode: 'natural' },
+        { variant: 'baseline', cssMode: 'handle-after' },
+        { variant: 'after', cssMode: 'natural' },
+        { variant: 'after', cssMode: 'handle-baseline' },
+      ]
+    : [
+        { variant: 'baseline', cssMode: 'natural' },
+        { variant: 'baseline', cssMode: 'cv-all' },
+        { variant: 'after', cssMode: 'natural' },
+        { variant: 'after', cssMode: 'cv-off' },
+      ]
   for (let block = 1; block <= controlBlocks; block += 1) {
     const rotated = block % 2 === 1 ? conditions : [...conditions].reverse()
     rotated.forEach((condition, index) => {
-      const orderPosition = `block-${block}-position-${index + 1}-of-4-${rotated[0].variant}-${rotated[0].bodyStyle}-first`
       runRound({
         variant: condition.variant,
-        bodyStyle: condition.bodyStyle,
+        cssMode: condition.cssMode,
+        bodyStyle: 'natural',
         pair: block,
-        orderPosition,
-        fileName: `body-style-block-${String(block).padStart(2, '0')}-${String(index + 1)}-${condition.variant}-${condition.bodyStyle}.json`,
+        orderPosition: `block-${block}-position-${index + 1}-of-4-${rotated[0].variant}-${rotated[0].cssMode}-first`,
+        fileStem: `${isHandle ? 'handle' : 'cv'}-block-${String(block).padStart(2, '0')}-${String(index + 1)}-${condition.variant}-${condition.cssMode}`,
       })
     })
   }
 }
 const endedAt = new Date().toISOString()
+const files = readdirSync(outDir)
+  .filter((name) => name.endsWith('.json') && name !== 'batch-manifest.json')
+  .sort()
+  .map((name) => ({ name, sha256: fileHash(path.join(outDir, name)) }))
+const traceFiles = readdirSync(traceDir)
+  .filter((name) => name.endsWith('.json.br'))
+  .sort()
+  .map((name) => ({ name: `traces/${name}`, sha256: fileHash(path.join(traceDir, name)), bytes: readFileSync(path.join(traceDir, name)).length }))
 const manifest = {
-  schemaVersion: 1,
-  kind: 'drag-trace-batch',
+  schemaVersion: 2,
+  kind: 'drag-trace-v5-batch',
   label: args.label,
+  mode,
   startedAt,
   endedAt,
   gitHeadAtStart: gitHead,
   gitHeadAtEnd: readGitHead(),
   driver: { file: 'drag-trace-batch.mjs', sha256: fileHash(fileURLToPath(import.meta.url)) },
   probe: { file: 'drag-trace-probe.mjs', sha256: fileHash(probe) },
-  command: { argv: process.argv.slice(2), taskset: '0-3' },
+  command: { argv: process.argv.slice(2), taskset: '0-3', rawTrace: 'brotli(JSON.stringify({traceEvents})) per round' },
   sourceShas: { baseline: args.baselineSha, after: args.afterSha },
   fixture: {
     baselineDist: path.resolve(args.baselineFixture),
@@ -143,9 +188,11 @@ const manifest = {
   },
   baselineUrl: args.baselineUrl,
   afterUrl: args.afterUrl,
+  expectedRounds: mode === 'main' ? mainPairs * 2 : controlBlocks * 4,
   order,
-  files: readdirSync(outDir).filter((name) => name.endsWith('.json') && name !== 'batch-manifest.json').sort().map((name) => ({ name, sha256: fileHash(path.join(outDir, name)) })),
+  files,
+  traceFiles,
   endedLoadavg: readLoadavg(),
 }
 writeFileSync(path.join(outDir, 'batch-manifest.json'), JSON.stringify(manifest, null, 2))
-console.log(JSON.stringify({ manifest: path.join(outDir, 'batch-manifest.json'), rounds: order.length, label: args.label }))
+console.log(JSON.stringify({ manifest: path.join(outDir, 'batch-manifest.json'), rounds: order.length, traceFiles: traceFiles.length, label: args.label, mode }))
