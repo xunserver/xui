@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceHash": "sha256:7ce604d1c125c3e3f8b7c664be010d64985e04b3facff65016bf112837dcae73",
+  "sourceHash": "sha256:05a32719686b18ccbf5620e50e1f915adcde10bfb9a733c102f3d68c54d1294b",
   "generatedBy": "scripts/docs/build.mjs",
   "releaseStage": "pre-1.0",
   "defaultLocale": "zh-CN",
@@ -10,7 +10,7 @@
   ],
   "core": {
     "package": "@xunserver/xui",
-    "version": "1.0.0-rc.0",
+    "version": "1.0.0-rc.1",
     "subpaths": [
       "accordion",
       "alert",
@@ -64,7 +64,7 @@
   },
   "dataGrid": {
     "package": "@xunserver/xui/data-grid",
-    "version": "1.0.0-rc.0",
+    "version": "1.0.0-rc.1",
     "stability": "beta"
   },
   "themes": [

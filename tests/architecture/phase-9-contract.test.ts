@@ -43,7 +43,7 @@ describe('Phase 9 package contract', () => {
     }>('packages/xui/package.json')
 
     expect(pkg.name).toBe('@xunserver/xui')
-    expect(pkg.version).toBe('1.0.0-rc.0')
+    expect(pkg.version).toBe('1.0.0-rc.1')
     expect(pkg.type).toBe('module')
     expect(pkg.exports['./data-grid']).toEqual({
       types: './dist/data-grid/index.d.ts',
