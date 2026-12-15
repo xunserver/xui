@@ -3,7 +3,7 @@
   "issue": 81,
   "umbrellaIssue": 53,
   "branch": "feat/p4-grid-terminal",
-  "generatedAt": "2026-12-15T19:05:00Z",
+  "generatedAt": "2026-12-15T21:13:25Z",
   "provenance": {
     "baselineCodeSha": "5d2ce999990d53d77396937b6df602fb64682de9",
     "d1CommitSha": "7100c86979bb221b6185cfabf78ba047fe5c55c2",
@@ -21,11 +21,11 @@
       "ac4f0b02f0ed7f3008fa9eeee2346f866a3c16c2"
     ],
     "mainMergeSha": "2f62b4d794ce6306d8a287e838f05c6bb4bb9417",
-    "finalCodeSha": "201d4d61ff62760d5207703643caf889e8c4814f",
-    "integrationCodeSha": "201d4d61ff62760d5207703643caf889e8c4814f",
-    "testedSnapshotSha": "201d4d61ff62760d5207703643caf889e8c4814f",
-    "testedSnapshotNote": "Historical controlled perf/benchmark/stress/captures and round-four evidence remain at product snapshot 48d05ed in after-48d05ed/; round-five optimized product 201d4d6 scope is overscan-only inline content-visibility, validated by metadata-complete trace batches, official single-round screening, tests, AX/visual logs and screenshots under after-201d4d6/.",
-    "evidenceCommitNote": "Round-three evidence commit 4eaf59354b91d6c8d8bd2bfb08af9fe6d4f29ed2 records the round-three snapshot on top of test-only commit 801706a1392d41dbdab3269a453e085c1aeae3f7; its immediately following documentation-only commit records this exact SHA and refreshes checksums. Round-two evidence commit 9a24b016e552a99268988a184a55b2f1c07ac9e5 remains recorded. No runtime/product changes after 48d05ed.",
+    "finalCodeSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+    "integrationCodeSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+    "testedSnapshotSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+    "testedSnapshotNote": "Historical controlled perf/benchmark/stress/captures and rounds two-four remain at 48d05ed in after-48d05ed/; round-five optimized product 201d4d6 (overscan-only inline content-visibility) is preserved in after-201d4d6/; round-six final product 48b4133 removes the body user-select mutation on drag start (keeps cursor-only body style) fixing first-drag WaitForCommitCompletion 38-55ms/first presentation +32ms, validated by after-48b4133/ main 10 pairs, 48 control rounds, official 5-pair browser perf, tests, AX/visual logs and screenshots.",
+    "evidenceCommitNote": "Round-three evidence commit 4eaf59354b91d6c8d8bd2bfb08af9fe6d4f29ed2 records the round-three snapshot on top of test-only commit 801706a1392d41dbdab3269a453e085c1aeae3f7; its immediately following documentation-only commit records this exact SHA and refreshes checksums. Round-two evidence commit 9a24b016e552a99268988a184a55b2f1c07ac9e5 remains recorded. Runtime/product changes after 48d05ed: 201d4d6 applies overscan-only inline content-visibility in DataGrid (e00196f intermediate); 48b4133 removes the DataGrid body user-select mutation during resize while keeping body cursor, fixing first-drag repaint/commit wait; no public API/CSS contract changes.",
     "beforePackage": "@xunserver/xui 1.0.0-rc.0",
     "finalPackage": "@xunserver/xui 1.0.0-rc.1",
     "evidenceCommitSha": "9a24b016e552a99268988a184a55b2f1c07ac9e5",
@@ -37,14 +37,18 @@
     "roundFourEvidenceCommitNote": "Round-four evidence commit 5a3b3ac72c4c8ad0150c1f2a0d4449d0e5f99f35 records metadata-complete drag-trace raw batches, trace analysis, report/documentation/verification updates on top of sampling base HEAD 454bc7261c32fe89e3dd2e3aff8aa74441d2eeaf; immediately following documentation-only commit records this exact SHA and refreshes checksums. Product runtime remains 48d05ed.",
     "roundFourEvidenceCommitSha": "5a3b3ac72c4c8ad0150c1f2a0d4449d0e5f99f35",
     "historicalProductCodeSha": "48d05edcd0c555a7f1faae5fdec7cc28db447580",
-    "optimizedProductSha": "201d4d61ff62760d5207703643caf889e8c4814f",
+    "optimizedProductSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
     "roundFiveOptimizedProductSha": "201d4d61ff62760d5207703643caf889e8c4814f",
     "roundFiveProductCommits": [
       "e00196f0e4c5bff3b654634ed0fcd939e699b53c",
       "201d4d61ff62760d5207703643caf889e8c4814f"
     ],
     "roundFiveEvidenceCommitNote": "Evidence commit 5dcdc2a8f514875253bfc9f649be3582b6c9b70b; follows product runtime commit 201d4d61ff62760d5207703643caf889e8c4814f; documentation-only follow-up commit records this SHA and refreshes checksums.",
-    "roundFiveEvidenceCommitSha": "5dcdc2a8f514875253bfc9f649be3582b6c9b70b"
+    "roundFiveEvidenceCommitSha": "5dcdc2a8f514875253bfc9f649be3582b6c9b70b",
+    "roundSixOptimizedProductSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+    "roundSixProductCommitSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+    "historicalCurrentProductCodeSha": "48d05edcd0c555a7f1faae5fdec7cc28db447580",
+    "roundSixEvidenceCommitNote": "Round-six evidence commit records final product 48b4133, 10-pair main and 4x12 control raw traces, official paired browser perf with pair5 contamination disclosure and aborted clean attempt, screenshots, 10 logs and updated verifier; immediately following documentation-only commit records exact SHA and refreshes checksums."
   },
   "environment": {
     "machine": "AMD Ryzen 7 5700G (8 vCPU), Ubuntu 24.04.5 LTS, Linux 6.8.0-151-generic x86_64, headless Chromium software rendering",
@@ -95,7 +99,7 @@
       "terminalVisualPlaywright": 61,
       "terminalP4Playwright": 53
     },
-    "totalPng": 813,
+    "totalPng": 820,
     "videosBefore": 2,
     "videosAfter": 2,
     "logs": 26,
@@ -107,7 +111,9 @@
     "terminalDAfter": 28,
     "afterSnapshotPng": 530,
     "roundFivePng": 7,
-    "roundFiveLogs": 10
+    "roundFiveLogs": 10,
+    "roundSixPng": 7,
+    "roundSixLogs": 10
   },
   "pairDiff": {
     "comparable": 276,
@@ -123,7 +129,7 @@
   },
   "perfReport": {
     "file": "perf-report.json",
-    "sha256": "fa3cdc4472f258a8cbb52d15bf1f0007c7d5082952a93bb5a1318240dd5a06d6",
+    "sha256": "6073ca641b3eaa9db297686a5e75b6311434f1a7bb876318596205c1f9d38da7",
     "finalCodeSha": "48d05edcd0c555a7f1faae5fdec7cc28db447580",
     "method": "Single-round alternating baseline (5d2ce99) and after build with one warmup each + five measured pairs (even pairs reversed order), isolated fixture servers, taskset 0-3, unchanged collect-browser-perf.mjs with unchanged 30s 250ms and 30s 20Hz loads, 210-frame scroll trajectory, drag, keyboard and 10x tab lifecycle. Raw warmup/measured JSON, Chromium trace of measured-1 and per-round loadavg are preserved.",
     "p95Methods": {
@@ -246,9 +252,21 @@
       "currentVsOptimizedRounds": 8,
       "schemeComparisonRounds": 8,
       "handleTargetControlRounds": 24,
-      "optimizedProductSha": "201d4d61ff62760d5207703643caf889e8c4814f"
+      "optimizedProductSha": "201d4d61ff62760d5207703643caf889e8c4814f",
+      "roundSix": {
+        "file": "drag-trace-analysis-r6.json",
+        "sha256": "36c0549543c34cc27af5bac68362bef5a9b671c3af678c72cbdbde8f37b1924f",
+        "mainRounds": 20,
+        "controlRounds": 48,
+        "mainTraceOn": 20,
+        "controlsTraceOn": 40,
+        "controlsTraceOff": 8,
+        "officialPairedManifest": "after-48b4133/official-paired/paired-manifest.json",
+        "officialPairedManifestSha256": "71c154c924d7c73cc9826ca81908492e9210487419c23f78fd77d044914e3509"
+      }
     },
-    "roundFiveNote": "Controlled fixture/benchmark/stress sections in perf-report.json remain historical 48d05ed snapshots; round-five optimized product 201d4d6 validation is in drag-trace-analysis.json, after-201d4d6/drag-trace/, official-single/, screenshots and logs."
+    "roundFiveNote": "Controlled fixture/benchmark/stress sections in perf-report.json remain historical 48d05ed snapshots; round-five optimized product 201d4d6 validation is in drag-trace-analysis.json, after-201d4d6/drag-trace/, official-single/, screenshots and logs.",
+    "roundSixNote": "Round-six 48b4133 validation is in drag-trace-analysis-r6.json and after-48b4133/ (main 10 alternating pairs, controls, official-paired, logs, screenshots); historical controlled fixture/benchmark/stress sections in perf-report.json remain 48d05ed snapshots and round-five screening remains 201d4d6."
   },
   "manifests": {
     "beforeGrid": {
@@ -289,15 +307,15 @@
     },
     "perfReport": {
       "path": "perf-report.json",
-      "sha256": "fa3cdc4472f258a8cbb52d15bf1f0007c7d5082952a93bb5a1318240dd5a06d6"
+      "sha256": "6073ca641b3eaa9db297686a5e75b6311434f1a7bb876318596205c1f9d38da7"
     },
     "acceptance": {
       "path": "acceptance.md",
-      "sha256": "83dcb9e96160d3024f5c7da16d5362c2d7b77c6731985b1b31602cac51223961"
+      "sha256": "0a7e199dc6bb6aef2043b2c9ce4cb44c54d0298dbfa2f9d38a74f1d6f682b976"
     },
     "readme": {
       "path": "README.md",
-      "sha256": "f4e418c5ea8748158c743435451d480018e636c93deea3add10536a363e3b4cc"
+      "sha256": "b0c1affb529f216cb4607cfe9fc6db998c7257403a11193e2106253f9c5b74e6"
     },
     "dragTimingAnalysis": {
       "path": "drag-timing-analysis.json",
@@ -342,6 +360,34 @@
     "roundFiveHandleManifest": {
       "path": "after-201d4d6/drag-trace/handle-bilateral/batch-manifest.json",
       "sha256": "e135289de8a444976e5cbd680b6c6c5efb7c1928fd33208cfc2b3668bd5123d6"
+    },
+    "dragTraceAnalysisR6": {
+      "path": "drag-trace-analysis-r6.json",
+      "sha256": "36c0549543c34cc27af5bac68362bef5a9b671c3af678c72cbdbde8f37b1924f"
+    },
+    "roundSixMainManifest": {
+      "path": "after-48b4133/drag-trace/main/batch-manifest.json",
+      "sha256": "0f3186f94a47e7554f7c7c7e25e4fffb1f8849cad6f29dee077e5710ffad6610"
+    },
+    "roundSixControlsManifest": {
+      "path": "after-48b4133/drag-trace/controls/batch-manifest.json",
+      "sha256": "602aeb3116aaa3737b510425b029a2a077ba4dbacc6ac29bd4ea94234e9a6d60"
+    },
+    "roundSixOfficialPairedManifest": {
+      "path": "after-48b4133/official-paired/paired-manifest.json",
+      "sha256": "71c154c924d7c73cc9826ca81908492e9210487419c23f78fd77d044914e3509"
+    },
+    "roundSixCleanAttemptNote": {
+      "path": "after-48b4133/official-paired-clean-attempt/attempt-note.json",
+      "sha256": "59e76b11c74a8f1f226cc0874a7573d5fa839b35e5ccf7d4f4f1fbacc9be7b41"
+    },
+    "roundSixScreenshotManifest": {
+      "path": "after-48b4133/screenshots/screenshot-manifest.json",
+      "sha256": "9dd464fd7805b636c83fcf924fb66ddc5feae82f5d03f2ed61307ae617614eec"
+    },
+    "officialSingleManifest": {
+      "path": "after-201d4d6/official-single/manifest.json",
+      "sha256": "863e416135fc22f1cfd93bc70c0dd57b678cb59d19fbe933cfdf46f13df64350"
     }
   },
   "testSummary": {
@@ -482,6 +528,84 @@
         "handleTargetControl": 24,
         "metadataMissing": 0
       }
+    },
+    "roundSixOptimizedProduct": {
+      "productSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+      "verify": {
+        "exitCode": 0,
+        "vitestFiles": 103,
+        "vitestTests": 967
+      },
+      "docsP4Browser": {
+        "exitCode": 0,
+        "tests": 26
+      },
+      "dataGridBrowser": {
+        "exitCode": 0,
+        "tests": 23,
+        "dragStyleAssertions": true,
+        "visibleCvAssertions": true
+      },
+      "terminalP4Browser": {
+        "exitCode": 0,
+        "tests": 27
+      },
+      "terminalAxe": {
+        "exitCode": 0,
+        "tests": 4
+      },
+      "terminalVisual": {
+        "exitCode": 0,
+        "tests": 4
+      },
+      "visualBaselines": {
+        "passed": 19,
+        "skipped": 16,
+        "committedBaselines": 382,
+        "changedBaselines": 0
+      },
+      "benchCheck": {
+        "exitCode": 0,
+        "calibrationMs": 14.6,
+        "mountedRows": 41
+      },
+      "surfaceCapture": {
+        "shots": 7,
+        "pageErrors": 0,
+        "consoleErrors": 0,
+        "docsStressCvAuto": 8,
+        "docsStressCvVisible": 23,
+        "script": "capture-r6-surfaces.mjs",
+        "manifest": "after-48b4133/screenshots/screenshot-manifest.json"
+      },
+      "traceRounds": {
+        "main": 20,
+        "controls": 48,
+        "traceOn": 60,
+        "traceOff": 8,
+        "metadataMissing": 0,
+        "orderMismatches": 0,
+        "rawTraceAuditIssues": 0
+      },
+      "officialPaired": {
+        "manifest": "after-48b4133/official-paired/paired-manifest.json",
+        "pairs": 5,
+        "warmups": 1,
+        "preservedPair5ExternalLoadSpike": true,
+        "abortedCleanAttempt": "after-48b4133/official-paired-clean-attempt/attempt-note.json",
+        "requiresQuietHostRetest": true
+      },
+      "riskRegister": {
+        "traceMetricCount": 15,
+        "pairedMetricNames": [
+          "droppedFramesEstimate",
+          "rt20PublishP95Ms",
+          "rt250DomMutationP50Ms",
+          "rt250DomMutationP95Ms",
+          "dragMoveP50Ms",
+          "dragMutationP50Ms"
+        ]
+      }
     }
   },
   "boundaries": {
@@ -505,20 +629,26 @@
       "Baseline grid images were re-captured at 5d2ce99 with corrected theme/density/language init-script arguments; other before images copied byte-for-byte.",
       "content-visibility:auto skips offscreen overscan rows from Chromium native AX until near viewport/focus; native CDP AX test at ?overscan=100 verifies row role/name and aria-rowindex=102 restoration after scroll-in and ArrowDown focus. contain-intrinsic-size:auto 28px is an inert fallback for explicit 24/28/32/40 heights and a low maintenance risk if consumers override row height to auto.",
       "Round-four drag-trace raw rounds include per-round order/timestamps/loadavg/source SHA/build hash; historical round-three drag-timing 58 JSON had no per-round metadata and were not backfilled.",
-      "Round-five optimized product 201d4d6 (overscan-only inline content-visibility) selected over Scheme B resize-off; CV bilateral proves all-row CV cost (baseline natural 0.8998->cv-all 3.8395ms; optimized natural 1.1835->cv-off 1.1367ms); original raw traces archived brotli-compressed; old 58 JSON not backfilled."
+      "Round-five optimized product 201d4d6 (overscan-only inline content-visibility) selected over Scheme B resize-off; CV bilateral proves all-row CV cost (baseline natural 0.8998->cv-all 3.8395ms; optimized natural 1.1835->cv-off 1.1367ms); original raw traces archived brotli-compressed; old 58 JSON not backfilled.",
+      "Round-six product 48b4133 removes body user-select drag-start repaint and fixes first-drag WaitForCommitCompletion 38-55ms/first presentation +32ms (main first wait 0.501->0.559ms median, first presentation 62.1095->63.7545ms, 0/10 >10%; controls old 52.0ms vs fixed 0.54ms; trace-off old 56.75ms gap/56ms longtask vs fixed 0.0ms longtask); residual steady >10% stages and first-move proxies are structured in riskRegister with absolute/frame-budget/disposition/retest; official paired 5-pair browser perf preserves pair5 external-load spike and registers 250ms DOM mutation p50/p95 (+5.39ms/+72.2%, 5/5; +3.346ms/4/5), dropped median 1->2, publish p95 +20% phase-sensitive, drag-move sub-ms quantization and drag-mutation +1.73ms; aborted supplemental clean pair attempt preserved; quiet-host retest required."
     ]
   },
   "sourceScripts": [
+    "browser-perf-paired.mjs",
     "capture-r5-surfaces.mjs",
+    "capture-r6-surfaces.mjs",
     "capture.mjs",
     "contrast-report.mjs",
     "drag-timing-analysis.mjs",
     "drag-timing-probe.mjs",
     "drag-trace-analysis-r4.mjs",
+    "drag-trace-analysis-r6.mjs",
     "drag-trace-analysis.mjs",
     "drag-trace-batch-r4.mjs",
+    "drag-trace-batch-r6.mjs",
     "drag-trace-batch.mjs",
     "drag-trace-probe-r4.mjs",
+    "drag-trace-probe-r6.mjs",
     "drag-trace-probe.mjs",
     "pair-diff.mjs",
     "perf-probe.mjs",

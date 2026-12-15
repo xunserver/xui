@@ -1,0 +1,74 @@
+[WARN] The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
+$ X_VISUAL_BASELINES=1 playwright test tests/browser/visual.spec.ts
+[WebServer] [playwright] vite-react pid=2762183 http://127.0.0.1:16173
+[WebServer] [43m[33m[[39m[49m[43m[30mWARN[39m[49m[43m[33m][39m[49m The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
+[WebServer]   [32m➜[39m  [1mLocal[22m:   [36mhttp://127.0.0.1:[1m16173[22m/[39m
+[WebServer] [playwright] no-tailwind pid=2762594 http://127.0.0.1:16174
+[WebServer] [43m[33m[[39m[49m[43m[30mWARN[39m[49m[43m[33m][39m[49m The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
+[WebServer]   [32m➜[39m  [1mLocal[22m:   [36mhttp://127.0.0.1:[1m16174[22m/[39m
+[WebServer] [playwright] company-theme pid=2762838 http://127.0.0.1:16175
+[WebServer] [43m[33m[[39m[49m[43m[30mWARN[39m[49m[43m[33m][39m[49m The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
+[WebServer]   [32m➜[39m  [1mLocal[22m:   [36mhttp://127.0.0.1:[1m16175[22m/[39m
+[WebServer] [playwright] visual-theme pid=2763140 http://127.0.0.1:16176
+[WebServer] [43m[33m[[39m[49m[43m[30mWARN[39m[49m[43m[33m][39m[49m The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
+[WebServer]   [32m➜[39m  [1mLocal[22m:   [36mhttp://127.0.0.1:[1m16176[22m/[39m
+[WebServer] [playwright] visual-theme-dev pid=2763437 http://127.0.0.1:17176
+[WebServer] [43m[33m[[39m[49m[43m[30mWARN[39m[49m[43m[33m][39m[49m The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
+[WebServer] 
+[WebServer]   [32m[1mVITE[22m v7.1.12[39m  [2mready in [0m[1m223[22m[2m[0m ms[22m
+[WebServer] 
+[WebServer]   [32m➜[39m  [1mLocal[22m:   [36mhttp://127.0.0.1:[1m17176[22m/[39m
+[WebServer] [playwright] trading-terminal pid=2763928 http://127.0.0.1:16180
+[WebServer] [43m[33m[[39m[49m[43m[30mWARN[39m[49m[43m[33m][39m[49m The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
+[WebServer]   [32m➜[39m  [1mLocal[22m:   [36mhttp://127.0.0.1:[1m16180[22m/[39m
+[WebServer] [playwright] next-rsc pid=2764169 http://127.0.0.1:15100
+[WebServer] [43m[33m[[39m[49m[43m[30mWARN[39m[49m[43m[33m][39m[49m The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
+[WebServer] [1m[38;2;173;127;168m▲ Next.js 16.5.0[39m[22m
+[WebServer] - Local:         http://127.0.0.1:15100
+[WebServer] - Network:       http://127.0.0.1:15100
+[WebServer] [32m[1m✓[22m[39m Ready in 217ms
+[WebServer] [32m[1m✓[22m[39m Running next.config.ts took 45ms
+[WebServer] [playwright] docs pid=2764618 http://127.0.0.1:16190
+[WebServer] [43m[33m[[39m[49m[43m[30mWARN[39m[49m[43m[33m][39m[49m The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
+[WebServer]   [32m➜[39m  [1mLocal[22m:   [36mhttp://127.0.0.1:[1m16190[22m/[39m
+
+Running 35 tests using 4 workers
+
+  -   1 [vite-react] › tests/browser/visual.spec.ts:231:1 › captures the tier C contrast pairs
+  -   5 [vite-react] › tests/browser/visual.spec.ts:390:1 › captures the Phase 6 state matrix
+  ✓   4 [vite-react] › tests/browser/visual.spec.ts:261:1 › captures the Phase 6 grid and state sweep (4.9s)
+  -   7 [vite-react] › tests/browser/visual.spec.ts:680:1 › D10 no-reset consumers keep border-box P3 row metrics
+  ✓   3 [vite-react] › tests/browser/visual.spec.ts:346:1 › captures control states (5.9s)
+  -   9 [no-tailwind] › tests/browser/visual.spec.ts:231:1 › captures the tier C contrast pairs
+  ✓   2 [vite-react] › tests/browser/visual.spec.ts:194:1 › captures the theme × density grid for every component (8.0s)
+  -  11 [no-tailwind] › tests/browser/visual.spec.ts:346:1 › captures control states
+  -  12 [no-tailwind] › tests/browser/visual.spec.ts:390:1 › captures the Phase 6 state matrix
+  ✓  10 [no-tailwind] › tests/browser/visual.spec.ts:261:1 › captures the Phase 6 grid and state sweep (2.8s)
+  -  14 [no-tailwind] › tests/browser/visual.spec.ts:680:1 › D10 no-reset consumers keep border-box P3 row metrics
+  ✓   6 [vite-react] › tests/browser/visual.spec.ts:545:1 › captures the Phase 7 grid and state sweep (13.2s)
+  -  16 [company-theme] › tests/browser/visual.spec.ts:231:1 › captures the tier C contrast pairs
+  ✓   8 [no-tailwind] › tests/browser/visual.spec.ts:194:1 › captures the theme × density grid for every component (8.6s)
+  -  18 [company-theme] › tests/browser/visual.spec.ts:346:1 › captures control states
+  -  19 [company-theme] › tests/browser/visual.spec.ts:390:1 › captures the Phase 6 state matrix
+  ✓  17 [company-theme] › tests/browser/visual.spec.ts:261:1 › captures the Phase 6 grid and state sweep (2.2s)
+  ✓  13 [no-tailwind] › tests/browser/visual.spec.ts:545:1 › captures the Phase 7 grid and state sweep (8.4s)
+  ✓  21 [company-theme] › tests/browser/visual.spec.ts:680:1 › D10 no-reset consumers keep border-box P3 row metrics (941ms)
+  ✓  15 [company-theme] › tests/browser/visual.spec.ts:194:1 › captures the theme × density grid for every component (7.8s)
+  ✓  20 [company-theme] › tests/browser/visual.spec.ts:545:1 › captures the Phase 7 grid and state sweep (8.2s)
+  -  25 [visual-theme] › tests/browser/visual.spec.ts:346:1 › captures control states
+  ✓  23 [visual-theme] › tests/browser/visual.spec.ts:231:1 › captures the tier C contrast pairs (7.0s)
+  ✓  26 [visual-theme] › tests/browser/visual.spec.ts:390:1 › captures the Phase 6 state matrix (4.6s)
+  -  28 [visual-theme] › tests/browser/visual.spec.ts:680:1 › D10 no-reset consumers keep border-box P3 row metrics
+  ✓  24 [visual-theme] › tests/browser/visual.spec.ts:261:1 › captures the Phase 6 grid and state sweep (13.7s)
+  -  30 [next-rsc] › tests/browser/visual.spec.ts:231:1 › captures the tier C contrast pairs
+  ✓  31 [next-rsc] › tests/browser/visual.spec.ts:261:1 › captures the Phase 6 grid and state sweep (2.2s)
+  -  32 [next-rsc] › tests/browser/visual.spec.ts:346:1 › captures control states
+  -  33 [next-rsc] › tests/browser/visual.spec.ts:390:1 › captures the Phase 6 state matrix
+  ✓  29 [next-rsc] › tests/browser/visual.spec.ts:194:1 › captures the theme × density grid for every component (7.3s)
+  -  35 [next-rsc] › tests/browser/visual.spec.ts:680:1 › D10 no-reset consumers keep border-box P3 row metrics
+  ✓  34 [next-rsc] › tests/browser/visual.spec.ts:545:1 › captures the Phase 7 grid and state sweep (7.3s)
+  ✓  22 [visual-theme] › tests/browser/visual.spec.ts:194:1 › captures the theme × density grid for every component (28.3s)
+  ✓  27 [visual-theme] › tests/browser/visual.spec.ts:545:1 › captures the Phase 7 grid and state sweep (35.9s)
+
+  16 skipped
+  19 passed (1.3m)

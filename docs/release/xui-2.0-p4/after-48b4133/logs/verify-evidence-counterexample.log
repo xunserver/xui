@@ -1,0 +1,16 @@
+Round-six external counterexample validation (actual verify-evidence.mjs runs against temporary single-file mutations, restored afterwards)
+[classification] exit=1 rejected=True
+FAIL: r6 main r6-main-pair-01-baseline.json raw trace audit clean: d0m0 presentation association missing vs flow-animationframe-id
+FAIL: r6 main r6-main-pair-01-baseline.json all 20 frames valid flow-id presentation after commitEnd
+FAIL: r6 raw trace audit covered 20 main + 40 control trace-on rounds with 0 issues
+[denominator] exit=1 rejected=True
+FAIL: README scheme comparison counts match dynamic 2/4 >10% for A and 0/4 >10%
+FAIL: README has no wrong 2/10 scheme denominator
+FAIL: counterexample wrong scheme denominator 2/10 is rejected
+[first-frame] exit=1 rejected=True
+FAIL: r6 main r6-main-pair-01-baseline.json raw trace audit clean: d0m0 waitForCommitUs raw mismatch 40000000 vs 503
+FAIL: r6 raw trace audit covered 20 main + 40 control trace-on rounds with 0 issues
+FAIL: r6 main first-move paired waitForCommitMs matches raw recomputation
+[version] exit=1 rejected=True
+FAIL: r6 version validator accepts final product and corrected manifest note
+FAIL: manifest finalCodeSha records optimized product 48b4133
