@@ -695,6 +695,7 @@ check(manifest.provenance.historicalProductCodeSha === '48d05edcd0c555a7f1faae5f
 check(readme.includes('801706a1392d41dbdab3269a453e085c1aeae3f7') && acceptance.includes('801706a1392d41dbdab3269a453e085c1aeae3f7'), 'README/acceptance record round-three test commit SHA')
 check(readme.includes('4eaf59354b91d6c8d8bd2bfb08af9fe6d4f29ed2') && acceptance.includes('4eaf59354b91d6c8d8bd2bfb08af9fe6d4f29ed2') && manifest.provenance.roundThreeEvidenceCommitSha === '4eaf59354b91d6c8d8bd2bfb08af9fe6d4f29ed2', 'README/acceptance/manifest record round-three evidence commit SHA')
 check(readme.includes('5a3b3ac72c4c8ad0150c1f2a0d4449d0e5f99f35') && acceptance.includes('5a3b3ac72c4c8ad0150c1f2a0d4449d0e5f99f35') && manifest.provenance.roundFourEvidenceCommitSha === '5a3b3ac72c4c8ad0150c1f2a0d4449d0e5f99f35', 'README/acceptance/manifest record round-four evidence commit SHA')
+check(readme.includes('5dcdc2a8f514875253bfc9f649be3582b6c9b70b') && acceptance.includes('5dcdc2a8f514875253bfc9f649be3582b6c9b70b') && manifest.provenance.roundFiveEvidenceCommitSha === '5dcdc2a8f514875253bfc9f649be3582b6c9b70b', 'README/acceptance/manifest record round-five evidence commit SHA')
 check(readme.includes('201d4d61ff62760d5207703643caf889e8c4814f') && acceptance.includes('201d4d61ff62760d5207703643caf889e8c4814f') && manifest.provenance.optimizedProductSha === '201d4d61ff62760d5207703643caf889e8c4814f', 'README/acceptance/manifest record optimized product SHA')
 const allFiles = []
 const walk = (relative = '') => {

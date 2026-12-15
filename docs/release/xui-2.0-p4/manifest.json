@@ -43,7 +43,8 @@
       "e00196f0e4c5bff3b654634ed0fcd939e699b53c",
       "201d4d61ff62760d5207703643caf889e8c4814f"
     ],
-    "roundFiveEvidenceCommitNote": "Round-five evidence commit recorded by the immediate documentation-only follow-up commit; product runtime optimized SHA is 201d4d61ff62760d5207703643caf889e8c4814f; historical 48d05ed and round-three/round-four evidence commits remain recorded below."
+    "roundFiveEvidenceCommitNote": "Evidence commit 5dcdc2a8f514875253bfc9f649be3582b6c9b70b; follows product runtime commit 201d4d61ff62760d5207703643caf889e8c4814f; documentation-only follow-up commit records this SHA and refreshes checksums.",
+    "roundFiveEvidenceCommitSha": "5dcdc2a8f514875253bfc9f649be3582b6c9b70b"
   },
   "environment": {
     "machine": "AMD Ryzen 7 5700G (8 vCPU), Ubuntu 24.04.5 LTS, Linux 6.8.0-151-generic x86_64, headless Chromium software rendering",
@@ -292,11 +293,11 @@
     },
     "acceptance": {
       "path": "acceptance.md",
-      "sha256": "bb090a45345dec4d552b597b3c92cc551324129227759fed8e641d2dd06cd803"
+      "sha256": "83dcb9e96160d3024f5c7da16d5362c2d7b77c6731985b1b31602cac51223961"
     },
     "readme": {
       "path": "README.md",
-      "sha256": "3731f315a2578e8a3a758969f86b0c62365489d27625800cf924fad34777ed3b"
+      "sha256": "f4e418c5ea8748158c743435451d480018e636c93deea3add10536a363e3b4cc"
     },
     "dragTimingAnalysis": {
       "path": "drag-timing-analysis.json",
