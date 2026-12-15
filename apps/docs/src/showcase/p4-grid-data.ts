@@ -60,7 +60,7 @@ export function p4BaseValue(rowIndex: number, columnId: string): number {
   return Number((base + (columnId === 'mark' ? 0.5 : 0)).toFixed(2))
 }
 
-export const P4_NAMES = [
+const P4_COMMON_NAMES = [
   'Apple Inc.',
   'Microsoft Corporation',
   'NVIDIA Corporation',
@@ -68,10 +68,23 @@ export const P4_NAMES = [
   'Alphabet Inc.',
   'Tesla, Inc.',
   'Meta Platforms, Inc.',
+] as const
+
+export const P4_NAMES_ZH: readonly string[] = [
+  ...P4_COMMON_NAMES,
+  '超威半导体公司',
+  '高级执行参数与风险控制长名称策略',
+  '超长执行参数与风险控制策略名称',
+]
+
+export const P4_NAMES_EN: readonly string[] = [
+  ...P4_COMMON_NAMES,
   'Advanced Micro Devices, Inc.',
   'Advanced Execution and Risk Control Strategy',
-  '高级执行参数与风险控制长名称策略',
-] as const
+  'Volume-weighted Execution and Risk Control Strategy',
+]
+
+export const P4_NAMES = P4_NAMES_EN
 
 export const P4_STATUSES: readonly P4StatusKey[] = ['working', 'filled', 'pending', 'partial', '']
 export const P4_VENUES = ['NASDAQ', 'NYSE', 'ARCA', 'IEX', 'BATS'] as const
@@ -100,7 +113,11 @@ function actionFor(index: number): P4ActionKey {
   return index % 3 === 0 ? 'open' : 'view'
 }
 
-export function makeGridRows(count: number, seed = 81): P4GridRow[] {
+export function makeGridRows(
+  count: number,
+  seed = 81,
+  names: readonly string[] = P4_NAMES,
+): P4GridRow[] {
   const random = lcg(seed)
   const rows: P4GridRow[] = []
   for (let index = 0; index < count; index += 1) {
@@ -109,7 +126,7 @@ export function makeGridRows(count: number, seed = 81): P4GridRow[] {
     const mark = p4BaseValue(index, 'mark')
     rows.push({
       id: `row-${String(index).padStart(5, '0')}`,
-      name: P4_NAMES[index % P4_NAMES.length] ?? P4_NAMES[0],
+      name: names[index % names.length] ?? names[0] ?? '',
       status: statusFor(index),
       quantity: quantityFor(index),
       price,
@@ -139,12 +156,16 @@ export function makeGridRows(count: number, seed = 81): P4GridRow[] {
   return rows
 }
 
-export function makeStressRows(count: number, seed = 81): P4StressRow[] {
+export function makeStressRows(
+  count: number,
+  seed = 81,
+  names: readonly string[] = P4_NAMES,
+): P4StressRow[] {
   const rows: P4StressRow[] = new Array(count)
   for (let index = 0; index < count; index += 1) {
     rows[index] = {
       id: `row-${String(index).padStart(5, '0')}`,
-      name: P4_NAMES[index % P4_NAMES.length] ?? P4_NAMES[0],
+      name: names[index % names.length] ?? names[0] ?? '',
       status: statusFor(index),
       quantity: quantityFor(index),
       price: p4BaseValue(index, 'price'),

@@ -336,7 +336,7 @@ test.describe('P4 DataGrid scene A', () => {
     expect(await longNameContent.evaluate((element) => element.scrollWidth > element.clientWidth)).toBe(
       true,
     )
-    expect(await longNameContent.textContent()).toContain('Advanced Execution and Risk Control Strategy')
+    expect(await longNameContent.textContent()).toContain('高级执行参数与风险控制长名称策略')
     expect(
       await longNameContent.evaluate((element) => getComputedStyle(element).textOverflow),
     ).toBe('ellipsis')

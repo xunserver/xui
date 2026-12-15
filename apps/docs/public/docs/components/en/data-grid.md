@@ -419,11 +419,11 @@ interface Trade {
   action: 'open' | 'view'
 }
 
-const rows: Trade[] = [
+const baseRows: Trade[] = [
   { id: 'ORD-1001', name: 'Apple Inc.', status: 'filled', quantity: 120, price: 101.25, amount: 1250.5, updated: '09:31:02', action: 'open' },
   { id: 'ORD-1002', name: 'Microsoft Corporation', status: 'working', quantity: 2_450, price: 402.1, amount: 987_654.32, updated: '09:31:07', action: 'view' },
   { id: 'ORD-1003', name: 'Advanced Execution and Risk Control Strategy', status: 'pending', quantity: 0, price: 0, amount: 0, updated: '09:31:12', action: 'open' },
-  { id: 'ORD-1004', name: '高级执行参数与风险控制长名称策略', status: 'filled', quantity: -35, price: 98.5, amount: -890.25, updated: '09:31:18', action: 'view' },
+  { id: 'ORD-1004', name: '\u9ad8\u7ea7\u6267\u884c\u53c2\u6570\u4e0e\u98ce\u9669\u63a7\u5236\u957f\u540d\u79f0\u7b56\u7565', status: 'filled', quantity: -35, price: 98.5, amount: -890.25, updated: '09:31:18', action: 'view' },
   { id: 'ORD-1005', name: 'NVIDIA Corporation', status: 'working', quantity: 9, price: 121.4, amount: null, updated: '09:31:23', action: 'open' },
   { id: 'ORD-1006', name: 'Amazon.com, Inc.', status: 'empty', quantity: 100_000, price: 1_234.56, amount: 123_456_000.5, updated: '09:31:29', action: 'view' },
   { id: 'ORD-1007', name: 'Tesla, Inc.', status: 'pending', quantity: 42, price: 0.01, amount: -12, updated: '09:31:34', action: 'open' },
@@ -432,21 +432,29 @@ const rows: Trade[] = [
   { id: 'ORD-1010', name: 'Broadcom Inc.', status: 'working', quantity: 3, price: 1_250.5, amount: 3_751.5, updated: '09:31:52', action: 'view' },
 ]
 
+const longNameEn = 'Volume-weighted Execution and Risk Control Strategy'
+
+function rowsFor(isZh: boolean): Trade[] {
+  return baseRows.map((row) =>
+    row.id === 'ORD-1004' ? { ...row, name: isZh ? row.name : longNameEn } : row,
+  )
+}
+
 const copy = {
   zh: {
-    label: '基础交易网格',
+    label: '\u57fa\u7840\u4ea4\u6613\u7f51\u683c',
     columns: {
-      id: '编号',
-      name: '名称',
-      status: '状态',
-      quantity: '数量',
-      price: '价格',
-      amount: '金额',
-      updated: '更新时间',
-      action: '操作',
+      id: '\u7f16\u53f7',
+      name: '\u540d\u79f0',
+      status: '\u72b6\u6001',
+      quantity: '\u6570\u91cf',
+      price: '\u4ef7\u683c',
+      amount: '\u91d1\u989d',
+      updated: '\u66f4\u65b0\u65f6\u95f4',
+      action: '\u64cd\u4f5c',
     },
-    status: { filled: '已成交', working: '处理中', pending: '待处理', empty: '' },
-    action: { open: '打开', view: '查看' },
+    status: { filled: '\u5df2\u6210\u4ea4', working: '\u5904\u7406\u4e2d', pending: '\u5f85\u5904\u7406', empty: '' },
+    action: { open: '\u6253\u5f00', view: '\u67e5\u770b' },
   },
   en: {
     label: 'Basic trade grid',
@@ -468,7 +476,9 @@ const copy = {
 const numberFormat = new Intl.NumberFormat('en-US')
 
 export default function DataGridBasic() {
-  const t = copy[useLocale().startsWith('zh') ? 'zh' : 'en']
+  const isZh = useLocale().startsWith('zh')
+  const t = copy[isZh ? 'zh' : 'en']
+  const rows = rowsFor(isZh)
   const columns: DataGridColumn<Trade>[] = [
     { id: 'id', header: t.columns.id, width: 100, align: 'start', sortable: true },
     { id: 'name', header: t.columns.name, width: 160, align: 'start', sortable: true },
@@ -581,14 +591,14 @@ const rows: Trade[] = [
 
 const copy = {
   zh: {
-    label: '列定义',
-    symbol: '标的',
-    venue: '交易场所',
-    price: '价格',
-    change: '涨跌',
-    amount: '成交额',
-    note: '备注',
-    customHeader: '自定义表头',
+    label: '\u5217\u5b9a\u4e49',
+    symbol: '\u6807\u7684',
+    venue: '\u4ea4\u6613\u573a\u6240',
+    price: '\u4ef7\u683c',
+    change: '\u6da8\u8dcc',
+    amount: '\u6210\u4ea4\u989d',
+    note: '\u5907\u6ce8',
+    customHeader: '\u81ea\u5b9a\u4e49\u8868\u5934',
   },
   en: {
     label: 'Column definitions',
@@ -719,19 +729,19 @@ const initialState: DataGridState = {
 
 const copy = {
   zh: {
-    label: '受控状态网格',
-    symbol: '标的',
-    price: '价格',
-    venue: '交易场所',
-    updated: '更新时间',
-    sort: '按价格排序',
-    select: '选择前两行',
-    hide: '切换交易场所列',
-    pin: '固定/取消固定编号',
-    resize: '切换价格列宽',
-    move: '移动交易场所列',
-    reset: '重置状态',
-    state: '当前状态',
+    label: '\u53d7\u63a7\u72b6\u6001\u7f51\u683c',
+    symbol: '\u6807\u7684',
+    price: '\u4ef7\u683c',
+    venue: '\u4ea4\u6613\u573a\u6240',
+    updated: '\u66f4\u65b0\u65f6\u95f4',
+    sort: '\u6309\u4ef7\u683c\u6392\u5e8f',
+    select: '\u9009\u62e9\u524d\u4e24\u884c',
+    hide: '\u5207\u6362\u4ea4\u6613\u573a\u6240\u5217',
+    pin: '\u56fa\u5b9a/\u53d6\u6d88\u56fa\u5b9a\u7f16\u53f7',
+    resize: '\u5207\u6362\u4ef7\u683c\u5217\u5bbd',
+    move: '\u79fb\u52a8\u4ea4\u6613\u573a\u6240\u5217',
+    reset: '\u91cd\u7f6e\u72b6\u6001',
+    state: '\u5f53\u524d\u72b6\u6001',
   },
   en: {
     label: 'Controlled state grid',
@@ -927,21 +937,21 @@ function createQuoteStore() {
 
 const copy = {
   zh: {
-    label: '实时行情网格',
-    id: '编号',
-    symbol: '标的',
-    price: '价格',
-    mark: '标记价',
-    venue: '交易场所',
-    status: '状态',
-    live: '实时 250ms',
-    pause: '暂停',
-    step: '单步',
-    snapshot: '静态快照',
-    running: '运行中',
-    paused: '已暂停',
-    staticMode: '静态快照',
-    subscriptions: '订阅',
+    label: '\u5b9e\u65f6\u884c\u60c5\u7f51\u683c',
+    id: '\u7f16\u53f7',
+    symbol: '\u6807\u7684',
+    price: '\u4ef7\u683c',
+    mark: '\u6807\u8bb0\u4ef7',
+    venue: '\u4ea4\u6613\u573a\u6240',
+    status: '\u72b6\u6001',
+    live: '\u5b9e\u65f6 250ms',
+    pause: '\u6682\u505c',
+    step: '\u5355\u6b65',
+    snapshot: '\u9759\u6001\u5feb\u7167',
+    running: '\u8fd0\u884c\u4e2d',
+    paused: '\u5df2\u6682\u505c',
+    staticMode: '\u9759\u6001\u5feb\u7167',
+    subscriptions: '\u8ba2\u9605',
   },
   en: {
     label: 'Realtime quote grid',
@@ -1098,12 +1108,12 @@ const rows: Trade[] = [
 
 const copy = {
   zh: {
-    label: '手动排序网格',
-    symbol: '标的',
-    price: '价格',
-    venue: '交易场所',
-    apply: '启用应用层排序',
-    order: '显示顺序',
+    label: '\u624b\u52a8\u6392\u5e8f\u7f51\u683c',
+    symbol: '\u6807\u7684',
+    price: '\u4ef7\u683c',
+    venue: '\u4ea4\u6613\u573a\u6240',
+    apply: '\u542f\u7528\u5e94\u7528\u5c42\u6392\u5e8f',
+    order: '\u663e\u793a\u987a\u5e8f',
   },
   en: {
     label: 'Manual sorting grid',

@@ -23,14 +23,14 @@ const rows: Trade[] = [
 
 const copy = {
   zh: {
-    label: '列定义',
-    symbol: '标的',
-    venue: '交易场所',
-    price: '价格',
-    change: '涨跌',
-    amount: '成交额',
-    note: '备注',
-    customHeader: '自定义表头',
+    label: '\u5217\u5b9a\u4e49',
+    symbol: '\u6807\u7684',
+    venue: '\u4ea4\u6613\u573a\u6240',
+    price: '\u4ef7\u683c',
+    change: '\u6da8\u8dcc',
+    amount: '\u6210\u4ea4\u989d',
+    note: '\u5907\u6ce8',
+    customHeader: '\u81ea\u5b9a\u4e49\u8868\u5934',
   },
   en: {
     label: 'Column definitions',

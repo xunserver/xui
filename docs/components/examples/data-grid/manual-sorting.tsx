@@ -20,12 +20,12 @@ const rows: Trade[] = [
 
 const copy = {
   zh: {
-    label: '手动排序网格',
-    symbol: '标的',
-    price: '价格',
-    venue: '交易场所',
-    apply: '启用应用层排序',
-    order: '显示顺序',
+    label: '\u624b\u52a8\u6392\u5e8f\u7f51\u683c',
+    symbol: '\u6807\u7684',
+    price: '\u4ef7\u683c',
+    venue: '\u4ea4\u6613\u573a\u6240',
+    apply: '\u542f\u7528\u5e94\u7528\u5c42\u6392\u5e8f',
+    order: '\u663e\u793a\u987a\u5e8f',
   },
   en: {
     label: 'Manual sorting grid',

@@ -24,6 +24,8 @@ import {
 import type { Lang } from '../router'
 import {
   P4_BASIC_ROWS,
+  P4_NAMES_EN,
+  P4_NAMES_ZH,
   createP4RealtimeStore,
   makeGridRows,
   makeStressRows,
@@ -71,6 +73,7 @@ const copy = {
     navBack: '返回演示 A',
     status: { '': '', working: '处理中', filled: '已成交', pending: '待处理', partial: '部分成交' },
     actions: { open: '打开', view: '查看' },
+    names: P4_NAMES_ZH,
     columns: {
       id: '编号',
       name: '名称',
@@ -260,15 +263,15 @@ const copy = {
       showMark: '显示标记价列',
       hideGrid: '卸载网格',
       showGrid: '重新挂载网格',
-      logicTotal: '逻辑总量',
-      visibleRange: '可见范围',
-      mountedRows: '挂载行',
-      firstRow: '首个挂载行',
-      lastRow: '末个挂载行',
-      subscriptions: '订阅',
-      ticks: 'tick',
-      selected: '已选',
-      mode: '模式',
+      logicTotal: '逻辑总量：',
+      visibleRange: '可见范围：',
+      mountedRows: '挂载行：',
+      firstRow: '首个挂载行：',
+      lastRow: '末个挂载行：',
+      subscriptions: '订阅：',
+      ticks: 'tick：',
+      selected: '已选：',
+      mode: '模式：',
       mode250: '运行中 · 250ms 模拟更新',
       mode20: '运行中 · 20 Hz 模拟更新',
       paused: '已暂停 · 值保持稳定',
@@ -284,6 +287,7 @@ const copy = {
     navBack: 'Back to scene A',
     status: { '': '', working: 'Working', filled: 'Filled', pending: 'Pending', partial: 'Partial' },
     actions: { open: 'Open', view: 'View' },
+    names: P4_NAMES_EN,
     columns: {
       id: 'ID',
       name: 'Name',
@@ -473,15 +477,15 @@ const copy = {
       showMark: 'Show Mark column',
       hideGrid: 'Unmount grid',
       showGrid: 'Remount grid',
-      logicTotal: 'Logical total',
-      visibleRange: 'Visible range',
-      mountedRows: 'Mounted rows',
-      firstRow: 'First mounted row',
-      lastRow: 'Last mounted row',
-      subscriptions: 'Subscriptions',
-      ticks: 'tick',
-      selected: 'Selected',
-      mode: 'Mode',
+      logicTotal: 'Logical total:',
+      visibleRange: 'Visible range:',
+      mountedRows: 'Mounted rows:',
+      firstRow: 'First mounted row:',
+      lastRow: 'Last mounted row:',
+      subscriptions: 'Subscriptions:',
+      ticks: 'tick:',
+      selected: 'Selected:',
+      mode: 'Mode:',
       mode250: 'Running · 250ms simulated updates',
       mode20: 'Running · 20 Hz simulated updates',
       paused: 'Paused · values stable',
@@ -601,7 +605,17 @@ function useBasicColumns(t: Copy, actionPrefix = 'p4-grid-basic'): DataGridColum
 function BasicDemo({ t }: { t: Copy }) {
   const columns = useBasicColumns(t)
   const [selectedCount, setSelectedCount] = useState(0)
-  const rows = P4_BASIC_ROWS
+  const rows = useMemo(
+    () =>
+      P4_BASIC_ROWS.map((row) =>
+        row.id === 'ORD-1003'
+          ? { ...row, name: t.names[8] ?? row.name }
+          : row.id === 'ORD-1004'
+            ? { ...row, name: t.names[9] ?? row.name }
+            : row,
+      ),
+    [t],
+  )
   return (
     <div className="p4-grid-block" data-testid="p4-grid-basic-block">
       {blockHeader('p4-grid-basic', t.basic.title, t.basic.lede)}
@@ -626,7 +640,7 @@ function BasicDemo({ t }: { t: Copy }) {
 }
 
 function PanelCompareDemo({ t }: { t: Copy }) {
-  const rows = useMemo(() => makeGridRows(60), [])
+  const rows = useMemo(() => makeGridRows(60, 81, t.names), [t])
   const columns = useMemo<DataGridColumn<P4GridRow>[]>(
     () => [
       { id: 'id', header: t.columns.id, width: 100, sortable: true },
@@ -698,7 +712,7 @@ function PanelCompareDemo({ t }: { t: Copy }) {
 }
 
 function RowHeightDemo({ t }: { t: Copy }) {
-  const rows = useMemo(() => makeGridRows(8), [])
+  const rows = useMemo(() => makeGridRows(8, 81, t.names), [t])
   const columns = useMemo<DataGridColumn<P4GridRow>[]>(
     () => [
       { id: 'id', header: t.columns.id, width: 90 },
@@ -741,7 +755,7 @@ function WidthDemo({ t }: { t: Copy }) {
   const [requested, setRequested] = useState(640)
   const [heightMode, setHeightMode] = useState<'180' | 'percent'>('180')
   const [metrics, setMetrics] = useState({ actual: 0, scroll: 0, client: 0 })
-  const rows = useMemo(() => makeGridRows(14), [])
+  const rows = useMemo(() => makeGridRows(14, 81, t.names), [t])
   const columns = useMemo<DataGridColumn<P4GridRow>[]>(
     () => [
       { id: 'id', header: t.columns.id, width: 110, sortable: true },
@@ -851,7 +865,7 @@ function DatasetDemo({ t }: { t: Copy }) {
   const counts = [0, 1, 10, 10_000, 100_000]
   const [count, setCount] = useState(10)
   const [customEmpty, setCustomEmpty] = useState(false)
-  const rows = useMemo(() => (count === 0 ? [] : makeStressRows(count)), [count])
+  const rows = useMemo(() => (count === 0 ? [] : makeStressRows(count, 81, t.names)), [count, t])
   const columns = useMemo<DataGridColumn<P4StressRow>[]>(
     () => [
       { id: 'id', header: t.columns.id, width: 110, sortable: true },
@@ -948,7 +962,7 @@ function DatasetDemo({ t }: { t: Copy }) {
 }
 
 function AriaDemo({ t }: { t: Copy }) {
-  const baseRows = useMemo(() => makeGridRows(5), [])
+  const baseRows = useMemo(() => makeGridRows(5, 81, t.names), [t])
   const [rows, setRows] = useState<P4GridRow[]>(() => [...baseRows])
   const columns = useMemo<DataGridColumn<P4GridRow>[]>(
     () => [
@@ -1039,7 +1053,7 @@ function columnsWide(t: Copy): DataGridColumn<P4GridRow>[] {
 }
 
 function ColumnsDemo({ t }: { t: Copy }) {
-  const rows = useMemo(() => makeGridRows(80), [])
+  const rows = useMemo(() => makeGridRows(80, 81, t.names), [t])
   const columns = useMemo(() => columnsWide(t), [t])
   const ref = useRef<DataGridHandle>(null)
   const [state, setState] = useState<DataGridState>({
@@ -1189,7 +1203,7 @@ function ColumnsDemo({ t }: { t: Copy }) {
 }
 
 function LongHeaderDemo({ t }: { t: Copy }) {
-  const rows = useMemo(() => makeGridRows(12), [])
+  const rows = useMemo(() => makeGridRows(12, 81, t.names), [t])
   const columns = useMemo<DataGridColumn<P4GridRow>[]>(
     () => [
       { id: 'id', header: t.columns.id, width: 100, sortable: true },
@@ -1248,7 +1262,7 @@ function LongHeaderDemo({ t }: { t: Copy }) {
 }
 
 function SelectionDemo({ t }: { t: Copy }) {
-  const rows = useMemo(() => makeGridRows(12), [])
+  const rows = useMemo(() => makeGridRows(12, 81, t.names), [t])
   const [matrixRows, setMatrixRows] = useState<P4GridRow[]>(() => [...rows])
   const [matrixSelected, setMatrixSelected] = useState(2)
   const ref = useRef<DataGridHandle>(null)
@@ -1379,7 +1393,7 @@ function SelectionDemo({ t }: { t: Copy }) {
 }
 
 function ManualSortDemo({ t }: { t: Copy }) {
-  const baseRows = useMemo(() => makeGridRows(8), [])
+  const baseRows = useMemo(() => makeGridRows(8, 81, t.names), [t])
   const [sorting, setSorting] = useState<readonly DataGridSort[]>([])
   const [applySorting, setApplySorting] = useState(false)
   const columns = useMemo<DataGridColumn<P4GridRow>[]>(
@@ -1449,7 +1463,7 @@ function ManualSortDemo({ t }: { t: Copy }) {
 }
 
 function SortDemo({ t }: { t: Copy }) {
-  const rows = useMemo(() => makeGridRows(40), [])
+  const rows = useMemo(() => makeGridRows(40, 81, t.names), [t])
   const columns = useMemo<DataGridColumn<P4GridRow>[]>(
     () => [
       { id: 'id', header: t.columns.id, width: 100, sortable: true },
@@ -1511,7 +1525,7 @@ function SortDemo({ t }: { t: Copy }) {
 }
 
 function ControlledDemo({ t }: { t: Copy }) {
-  const rows = useMemo(() => makeGridRows(12), [])
+  const rows = useMemo(() => makeGridRows(12, 81, t.names), [t])
   const columns = useMemo<DataGridColumn<P4GridRow>[]>(
     () => [
       { id: 'id', header: t.columns.id, width: 110, sortable: true },
@@ -1688,7 +1702,7 @@ function ControlledDemo({ t }: { t: Copy }) {
 }
 
 function ThemeDemo({ t }: { t: Copy }) {
-  const rows = useMemo(() => makeGridRows(10), [])
+  const rows = useMemo(() => makeGridRows(10, 81, t.names), [t])
   const columns = useBasicColumns(t, 'p4-grid-theme')
   const hooksStyle = useMemo(
     () =>
@@ -1734,7 +1748,7 @@ function ThemeDemo({ t }: { t: Copy }) {
 }
 
 function RealtimeDemoA({ t }: { t: Copy }) {
-  const rows = useMemo(() => makeGridRows(1000), [])
+  const rows = useMemo(() => makeGridRows(1000, 81, t.names), [t])
   const store = useMemo(() => createP4RealtimeStore(81, 424242), [])
   const [mode, setMode] = useState<'live' | 'paused' | 'static'>('live')
   const [version, setVersion] = useState(0)
@@ -1950,11 +1964,11 @@ function StressStatusStrip({
   return (
     <div className="p4-grid-status-strip" aria-label={t.stress.controlsLabel}>
       <span>
-        {t.stress.logicTotal}:{' '}
+        {t.stress.logicTotal}{' '}
         <output data-testid="p4-stress-total">{t.stress.total(rowsCount, columnCount)}</output>
       </span>
       <span>
-        {t.stress.visibleRange}:{' '}
+        {t.stress.visibleRange}{' '}
         <output data-testid="p4-stress-range">
           {stats.range === null
             ? t.stress.none
@@ -1962,35 +1976,35 @@ function StressStatusStrip({
         </output>
       </span>
       <span>
-        {t.stress.mountedRows}: <output data-testid="p4-stress-mounted">{stats.mounted}</output>
+        {t.stress.mountedRows} <output data-testid="p4-stress-mounted">{stats.mounted}</output>
       </span>
       <span>
-        {t.stress.firstRow}:{' '}
+        {t.stress.firstRow}{' '}
         <output data-testid="p4-stress-first-row">{stats.firstRow ?? t.stress.none}</output>
       </span>
       <span>
-        {t.stress.lastRow}:{' '}
+        {t.stress.lastRow}{' '}
         <output data-testid="p4-stress-last-row">{stats.lastRow ?? t.stress.none}</output>
       </span>
       <span>
-        {t.stress.subscriptions}:{' '}
+        {t.stress.subscriptions}{' '}
         <output data-testid="p4-stress-subs">{stats.subscriptions}</output>
       </span>
       <span>
-        {t.stress.ticks}: <output data-testid="p4-stress-ticks">{stats.ticks}</output>
+        {t.stress.ticks} <output data-testid="p4-stress-ticks">{stats.ticks}</output>
       </span>
       <span>
-        {t.stress.selected}: <output data-testid="p4-stress-selected">{stats.selected}</output>
+        {t.stress.selected} <output data-testid="p4-stress-selected">{stats.selected}</output>
       </span>
       <span>
-        {t.stress.mode}: <output data-testid="p4-stress-mode">{mode}</output>
+        {t.stress.mode} <output data-testid="p4-stress-mode">{mode}</output>
       </span>
     </div>
   )
 }
 
 function StressScene({ t }: { t: Copy }) {
-  const rows = useMemo(() => makeStressRows(100_000, 81), [])
+  const rows = useMemo(() => makeStressRows(100_000, 81, t.names), [t])
   const store = useMemo(() => createP4RealtimeStore(81, 424242), [])
   const ref = useRef<DataGridHandle>(null)
   const [running, setRunning] = useState(true)
