@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto'
 import { readFileSync, readdirSync } from 'node:fs'
 import { expect, test, type Locator, type Page, type TestInfo } from '@playwright/test'
 
-type Skin = 'trading-dark' | 'company'
+type Skin = 'trading-dark' | 'company' | 'trading-light'
 type Density = 'compact' | 'default' | 'comfortable'
 
 async function boot(page: Page, skin: Skin, density: Density, suffix = ''): Promise<void> {
@@ -130,7 +130,7 @@ async function keyboardFocus(page: Page, target: Locator): Promise<void> {
   throw new Error('keyboardFocus: target was not reached')
 }
 
-const SKINS: Skin[] = ['trading-dark', 'company']
+const SKINS: Skin[] = ['trading-dark', 'company', 'trading-light']
 const DENSITIES: Density[] = ['compact', 'default', 'comfortable']
 
 test.describe('trading terminal visual evidence', () => {
@@ -294,9 +294,20 @@ test.describe('trading terminal visual evidence', () => {
       const cell = page.getByTestId('widget-pnl-cell')
       if (state === 'muted') {
         await expect(cell.locator('.terminal-pnl')).toHaveAttribute('data-state', 'muted')
-        expect(
-          await cell.locator('.terminal-pnl').evaluate((element) => getComputedStyle(element).opacity),
-        ).toBe('0.55')
+        const mutedColor = await cell
+          .locator('.terminal-pnl')
+          .evaluate((element) => getComputedStyle(element).color)
+        const expected = await page.evaluate(() => {
+          const root = document.querySelector('[data-x-theme]')
+          if (root === null) return ''
+          const probe = document.createElement('span')
+          probe.style.color = 'var(--x-muted-foreground)'
+          root.append(probe)
+          const value = getComputedStyle(probe).color
+          probe.remove()
+          return value
+        })
+        expect(mutedColor).toBe(expected)
       }
       await shot(`widget-pnl-cell--${state}`, cell)
     }

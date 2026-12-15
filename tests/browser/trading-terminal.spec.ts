@@ -47,6 +47,14 @@ test('switches skins by attribute without reloading', async ({ page }) => {
   expect(scriptRequests).toBe(0)
   await page.getByTestId('skin-select').selectOption('trading-dark')
   await expect(root).toHaveAttribute('data-x-theme', 'trading-dark')
+  await page.getByTestId('skin-select').selectOption('trading-light')
+  await expect(root).toHaveAttribute('data-x-theme', 'trading-light')
+  const light = await root.evaluate((element) =>
+    getComputedStyle(element).getPropertyValue('--x-background'),
+  )
+  expect(light).not.toBe(before)
+  await page.getByTestId('skin-select').selectOption('trading-dark')
+  await expect(root).toHaveAttribute('data-x-theme', 'trading-dark')
 })
 
 test('switches density and changes control height', async ({ page }) => {
@@ -264,12 +272,15 @@ test('pauses and resumes market updates from the toolbar', async ({ page }) => {
   await expect.poll(async () => last.textContent()).toBeTruthy()
   await page.getByTestId('stream-toggle').click()
   await expect(page.getByTestId('stream-toggle')).toHaveText('Resume')
+  await expect(page.getByTestId('stream-state')).toHaveText('Paused')
+  await expect(page.getByTestId('stream-state')).not.toContainText('Live')
   await expect(page.locator('.terminal-pnl').first()).toHaveAttribute('data-state', 'muted')
   const paused = await last.textContent()
   await page.waitForTimeout(700)
   expect(await last.textContent()).toBe(paused)
   await page.getByTestId('stream-toggle').click()
   await expect(page.getByTestId('stream-toggle')).toHaveText('Pause')
+  await expect(page.getByTestId('stream-state')).toContainText('Live · 250 ms')
   await expect(page.locator('.terminal-pnl').first()).toHaveAttribute('data-state', 'live')
   await expect.poll(async () => last.textContent()).not.toBe(paused)
 })
@@ -283,10 +294,21 @@ test('opens the watchlist Popover', async ({ page }) => {
   await expect(popover).toHaveCount(0)
 })
 
-test('domain colors meet text contrast in both skins', async ({ page }) => {
+test('domain colors meet text contrast in all three skins', async ({ page }) => {
   async function ratio(locator: import('@playwright/test').Locator): Promise<number> {
     return locator.evaluate((element) => {
       const parse = (value: string) => {
+        const srgb = /^color\(srgb\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)(?:\s*\/\s*([\d.]+))?\)$/.exec(
+          value.trim(),
+        )
+        if (srgb !== null) {
+          return [
+            Number(srgb[1]) * 255,
+            Number(srgb[2]) * 255,
+            Number(srgb[3]) * 255,
+            srgb[4] === undefined ? 1 : Number(srgb[4]),
+          ] as const
+        }
         const match = /rgba?\(([^)]+)\)/.exec(value)
         if (match === null) return [0, 0, 0, 0] as const
         const parts = (match[1] ?? '').split(',').map((part) => Number(part.trim()))
@@ -320,7 +342,7 @@ test('domain colors meet text contrast in both skins', async ({ page }) => {
     })
   }
 
-  for (const skin of ['trading-dark', 'company'] as const) {
+  for (const skin of ['trading-dark', 'company', 'trading-light'] as const) {
     await page.goto(`/?static=1&skin=${skin}`)
     await expect(page.getByTestId('terminal-root')).toBeVisible()
     expect(await ratio(page.getByTestId('watchlist-row-AAPL').locator('td').nth(2))).toBeGreaterThanOrEqual(4.5)

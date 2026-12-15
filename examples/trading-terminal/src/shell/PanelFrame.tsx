@@ -11,12 +11,18 @@ export interface PanelFrameProps {
 
 export function PanelFrame({ title, actions, children, testId, bodyClassName }: PanelFrameProps) {
   return (
-    <Panel.Root data-testid={testId} className="h-full min-h-0">
-      <Panel.Header className="flex items-center justify-between gap-2">
-        <span className="truncate">{title}</span>
-        {actions}
+    <Panel.Root data-testid={testId} className="terminal-panel h-full min-h-0">
+      <Panel.Header className="terminal-panel-header flex items-center justify-between gap-2">
+        <span className="terminal-panel-title truncate">{title}</span>
+        {actions === undefined ? null : (
+          <div className="terminal-panel-actions">{actions}</div>
+        )}
       </Panel.Header>
-      <Panel.Body className={['min-h-0', bodyClassName].filter(Boolean).join(' ')}>
+      <Panel.Body
+        className={['terminal-panel-body min-h-0 overflow-hidden', bodyClassName]
+          .filter(Boolean)
+          .join(' ')}
+      >
         {children}
       </Panel.Body>
     </Panel.Root>

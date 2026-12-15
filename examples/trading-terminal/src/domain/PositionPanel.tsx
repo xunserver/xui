@@ -1,3 +1,4 @@
+import { EmptyState } from '@xunserver/xui'
 import { DataGrid, type DataGridColumn, type DataGridRealtimeStore } from '@xunserver/xui/data-grid'
 import { marketData } from '../store/market-data-store.js'
 import type { Position } from '../store/types.js'
@@ -10,7 +11,14 @@ const realtime: DataGridRealtimeStore<number | string | undefined> = {
 
 const columns: readonly DataGridColumn<Position>[] = [
   { id: 'symbol', header: 'Symbol', accessor: (row) => row.symbol, sortable: true, width: 100 },
-  { id: 'quantity', header: 'Qty', accessor: (row) => row.quantity, sortable: true, align: 'end', width: 90 },
+  {
+    id: 'quantity',
+    header: 'Qty',
+    accessor: (row) => row.quantity,
+    sortable: true,
+    align: 'end',
+    width: 90,
+  },
   {
     id: 'averagePrice',
     header: 'Avg',
@@ -40,7 +48,22 @@ const columns: readonly DataGridColumn<Position>[] = [
   },
 ]
 
-export function PositionPanel({ rows, empty = false }: { rows: readonly Position[]; empty?: boolean }) {
+const emptyState = (
+  <EmptyState.Root data-testid="positions-empty">
+    <EmptyState.Title>No open positions</EmptyState.Title>
+    <EmptyState.Description>
+      This simulated portfolio has no holdings. Place a simulated order to see it here.
+    </EmptyState.Description>
+  </EmptyState.Root>
+)
+
+export function PositionPanel({
+  rows,
+  empty = false,
+}: {
+  rows: readonly Position[]
+  empty?: boolean
+}) {
   return (
     <DataGrid
       data-testid="positions-grid"
@@ -52,7 +75,7 @@ export function PositionPanel({ rows, empty = false }: { rows: readonly Position
       height="100%"
       selectionMode="single"
       realtime={{ store: realtime, columnIds: ['market', 'pnl'] }}
-      emptyMessage="No open positions"
+      emptyMessage={emptyState}
     />
   )
 }

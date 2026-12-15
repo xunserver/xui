@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
   AlertDialog,
   Button,
@@ -24,21 +24,39 @@ export function OrderEntry({ symbol }: { symbol: string }) {
   const [side, setSide] = useState<OrderSide | null>(null)
   const [confirmOpen, setConfirmOpen] = useState(false)
   const [submitting, setSubmitting] = useState(false)
+  const submittingRef = useRef(false)
+  const lastTrigger = useRef<HTMLButtonElement | null>(null)
+
+  function restoreTrigger() {
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => lastTrigger.current?.focus())
+    })
+  }
+
+  useEffect(() => {
+    setPrice(quote.last.toFixed(2))
+    // Only the selected symbol should reset the price field; live ticks must
+    // never overwrite a price the user is editing.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [symbol])
 
   const quantityValue = Number(quantity)
   const priceValue = Number(price)
   const quantityInvalid = !Number.isFinite(quantityValue) || quantityValue <= 0
-  const priceInvalid = type === 'limit' && (!Number.isFinite(priceValue) || priceValue <= 0)
+  const priceInvalid =
+    type === 'limit' && (!Number.isFinite(priceValue) || priceValue <= 0)
   const invalid = quantityInvalid || priceInvalid
 
-  function request(sideToSubmit: OrderSide) {
+  function request(sideToSubmit: OrderSide, trigger: HTMLButtonElement) {
+    lastTrigger.current = trigger
     setSide(sideToSubmit)
     if (invalid) return
     setConfirmOpen(true)
   }
 
   async function confirm() {
-    if (side === null) return
+    if (side === null || submittingRef.current) return
+    submittingRef.current = true
     setSubmitting(true)
     await new Promise((resolve) => setTimeout(resolve, 400))
     marketData.placeOrder({
@@ -54,8 +72,10 @@ export function OrderEntry({ symbol }: { symbol: string }) {
       description: `${quantityValue} ${symbol} · ${type} · ${tif}`,
       tone: 'success',
     })
+    submittingRef.current = false
     setSubmitting(false)
     setConfirmOpen(false)
+    restoreTrigger()
   }
 
   return (
@@ -68,11 +88,12 @@ export function OrderEntry({ symbol }: { symbol: string }) {
       onSubmit={(event) => event.preventDefault()}
       data-testid="order-entry"
     >
+      <p className="terminal-sim-note">Simulated order · no broker connection</p>
       <Field.Root invalid={quantityInvalid} hasError={quantityInvalid}>
         <Field.Label>Quantity</Field.Label>
         <NumberField
           data-testid="order-quantity"
-          min="0"
+          min="1"
           step="1"
           value={quantity}
           onChange={(event) => setQuantity(event.currentTarget.value)}
@@ -84,7 +105,7 @@ export function OrderEntry({ symbol }: { symbol: string }) {
         <Field.Label>Limit price</Field.Label>
         <NumberField
           data-testid="order-price"
-          min="0"
+          min="0.01"
           step="0.01"
           value={price}
           disabled={type === 'market'}
@@ -93,41 +114,66 @@ export function OrderEntry({ symbol }: { symbol: string }) {
         />
         {priceInvalid ? <Field.Error>Price must be greater than zero</Field.Error> : null}
       </Field.Root>
-      <Select.Root value={type} onValueChange={(value) => setType(value as OrderType)}>
-        <Select.Trigger data-testid="order-type" aria-label="Order type">
-          <Select.Value />
-        </Select.Trigger>
-        <Select.Content>
-          <Select.Item value="limit">Limit</Select.Item>
-          <Select.Item value="market">Market</Select.Item>
-        </Select.Content>
-      </Select.Root>
-      <NativeSelect
-        data-testid="order-tif"
-        aria-label="Time in force"
-        value={tif}
-        onChange={(event) => setTif(event.currentTarget.value as TimeInForce)}
-      >
-        <option value="day">Day</option>
-        <option value="gtc">GTC</option>
-        <option value="ioc">IOC</option>
-      </NativeSelect>
+      <Field.Root>
+        <Field.Label>Order type</Field.Label>
+        <Select.Root value={type} onValueChange={(value) => setType(value as OrderType)}>
+          <Select.Trigger data-testid="order-type" aria-label="Order type">
+            <Select.Value />
+          </Select.Trigger>
+          <Select.Content>
+            <Select.Item value="limit">Limit</Select.Item>
+            <Select.Item value="market">Market</Select.Item>
+          </Select.Content>
+        </Select.Root>
+      </Field.Root>
+      <Field.Root>
+        <Field.Label>Time in force</Field.Label>
+        <NativeSelect
+          data-testid="order-tif"
+          aria-label="Time in force"
+          value={tif}
+          onChange={(event) => setTif(event.currentTarget.value as TimeInForce)}
+        >
+          <option value="day">Day</option>
+          <option value="gtc">GTC</option>
+          <option value="ioc">IOC</option>
+        </NativeSelect>
+      </Field.Root>
       <div className="mt-auto flex gap-2">
-        <BuyButton data-testid="order-buy" type="button" onClick={() => request('buy')}>
+        <BuyButton
+          data-testid="order-buy"
+          type="button"
+          onClick={(event) => request('buy', event.currentTarget)}
+        >
           Buy
         </BuyButton>
-        <SellButton data-testid="order-sell" type="button" onClick={() => request('sell')}>
+        <SellButton
+          data-testid="order-sell"
+          type="button"
+          onClick={(event) => request('sell', event.currentTarget)}
+        >
           Sell
         </SellButton>
       </div>
-      <AlertDialog.Root open={confirmOpen} onOpenChange={setConfirmOpen}>
+      <AlertDialog.Root
+        open={confirmOpen}
+        onOpenChange={(open) => {
+          setConfirmOpen(open)
+          if (!open) restoreTrigger()
+        }}
+      >
         <AlertDialog.Content data-testid="order-confirm-dialog">
           <AlertDialog.Header>
             <AlertDialog.Title>Confirm {side ?? ''} order</AlertDialog.Title>
           </AlertDialog.Header>
           <AlertDialog.Body>
-            {quantityValue} {symbol} at {type === 'market' ? 'market' : priceValue.toFixed(2)} ·{' '}
-            {tif.toUpperCase()}
+            <span data-testid="order-summary">
+              {side === 'buy' ? 'Buy' : 'Sell'} {quantityValue} {symbol} at{' '}
+              {type === 'market' ? 'market' : priceValue.toFixed(2)} · {tif.toUpperCase()}
+            </span>
+            <span className="block text-x-muted-foreground">
+              This is a simulated order. Nothing is sent to a broker.
+            </span>
             {invalid ? ' · Fix the highlighted fields first.' : ''}
           </AlertDialog.Body>
           <AlertDialog.Footer>
@@ -135,7 +181,7 @@ export function OrderEntry({ symbol }: { symbol: string }) {
             <Button
               data-testid="order-confirm"
               variant={side === 'buy' ? 'danger' : 'primary'}
-              disabled={invalid}
+              disabled={invalid || submitting}
               loading={submitting}
               onClick={confirm}
             >
