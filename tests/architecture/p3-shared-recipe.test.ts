@@ -103,7 +103,7 @@ describe('P3 shared workspace recipe', () => {
   })
 
   it('ships a patch changeset for the single published package', () => {
-    const changeset = readRepoText('.changeset/xui-2-p3-desktop.md')
+    const changeset = readRepoText('.changeset/pre/xui-2-p3-desktop.md')
     expect(changeset).toContain('"@xunserver/xui": patch')
     expect(changeset).toContain('--x-nav-row-height')
   })

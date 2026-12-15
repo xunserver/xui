@@ -17,7 +17,7 @@ describe('@xunserver/xui theme subpaths', () => {
   it('exposes explicit theme CSS subpaths from the single package', () => {
     const pkg = readRepoJson<ThemePackage>('packages/xui/package.json')
     expect(pkg.name).toBe('@xunserver/xui')
-    expect(pkg.version).toBe('1.0.0-rc.0')
+    expect(pkg.version).toBe('1.0.0-rc.1')
     expect(pkg.private).not.toBe(true)
     expect(pkg.type).toBe('module')
     expect(pkg.sideEffects).toEqual(['**/*.css'])

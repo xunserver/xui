@@ -52,7 +52,7 @@ describe('XUI 2.0 P0 design contract', () => {
   })
 
   it('adds a changeset for the single published package', () => {
-    const changeset = read('.changeset/xui-2-design-system-p0.md')
+    const changeset = read('.changeset/pre/xui-2-design-system-p0.md')
     expect(changeset).toContain('"@xunserver/xui": patch')
   })
 
