@@ -1,0 +1,71 @@
+[WARN] The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
+$ pnpm site:build && playwright test --config playwright.site.config.ts
+[WARN] The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
+$ rm -rf site-dist && X_SITE_BASE=/xui/ X_DEMO_BASE=/xui/demo/ pnpm docs:build && X_DEMO_BASE=/xui/demo/ pnpm --filter @xunserver/xui-example-trading-terminal build && X_SITE_BASE=/xui/ node scripts/site/assemble.mjs
+[WARN] The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
+$ pnpm build && pnpm --filter @xunserver/xui-docs build
+[WARN] The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
+$ tsc -b --pretty false && node scripts/copy-css.mjs
+[WARN] The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
+$ node ../../scripts/docs/build.mjs && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr --emptyOutDir && node ../../scripts/docs/prerender.mjs
+wrote 105 docs artifacts
+vite v7.1.12 building for production...
+transforming...
+✓ 1082 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                           2.50 kB │ gzip:   1.09 kB
+dist/assets/NotoSansSC-Regular-subset-DrZE6t0X.woff2    592.56 kB
+dist/assets/NotoSansSC-Bold-subset-BbhM58F7.woff2       603.84 kB
+dist/assets/index-2JoNMIvL.css                          173.57 kB │ gzip:  23.86 kB
+dist/assets/index-DcQUCgsj.js                         2,522.70 kB │ gzip: 630.81 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 3.48s
+vite v7.1.12 building SSR bundle for production...
+transforming...
+✓ 1053 modules transformed.
+rendering chunks...
+dist-ssr/entry-server.js  3,370.00 kB
+✓ built in 2.73s
+prerendered 114 routes to apps/docs/dist
+[WARN] The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
+$ tsc -b --pretty false && vite build
+vite v7.1.12 building for production...
+transforming...
+✓ 694 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                         0.45 kB │ gzip:   0.30 kB
+dist/assets/NotoSansSC-Regular-subset-DrZE6t0X.woff2  592.56 kB
+dist/assets/NotoSansSC-Bold-subset-BbhM58F7.woff2     603.84 kB
+dist/assets/index-DPytSfuU.css                        135.82 kB │ gzip:  18.84 kB
+dist/assets/index-dRnjCfZe.js                         662.61 kB │ gzip: 204.91 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 2.40s
+assembled site-dist (docs + demo + 404.html)
+
+Running 13 tests using 2 workers
+
+  ✓   2 tests/site/language.spec.ts:74:3 › Site routes and English surfaces › prerenders exactly the routes in the site route table (23ms)
+  ✓   3 tests/site/language.spec.ts:80:3 › Site routes and English surfaces › English routes and published artifacts contain no Chinese text (14ms)
+  ✓   4 tests/site/language.spec.ts:92:3 › Site routes and English surfaces › English prose uses ASCII punctuation only (15ms)
+  ✓   5 tests/site/language.spec.ts:106:3 › Chinese surfaces are fully localized › Chinese published artifacts and pages contain no untranslated English prose (1.6s)
+  ✓   6 tests/site/language.spec.ts:129:3 › Chinese surfaces are fully localized › Chinese prose avoids ASCII sentence punctuation (1.2s)
+  ✓   7 tests/site/language.spec.ts:147:3 › Chinese surfaces are fully localized › punctuation rules exempt code, versions, abbreviations, files, and domains (3ms)
+  ✓   8 tests/site/language.spec.ts:154:3 › Chinese surfaces are fully localized › flags undeclared English inside a Chinese paragraph (fixture) (4ms)
+  ✓   1 tests/site/site.spec.ts:34:1 › serves prerendered routes, assets, and AI artifacts under /xui/ (22.4s)
+  ✓   9 tests/site/site.spec.ts:94:1 › serves the bundled Chinese font and OFL license under /xui/ (304ms)
+  ✓  10 tests/site/site.spec.ts:127:1 › the live demo loads in the site iframe and remains interactive (1.9s)
+  ✓  11 tests/site/site.spec.ts:149:1 › unknown routes fall back to the prerendered home document (294ms)
+  ✓  12 tests/site/site.spec.ts:158:1 › the site chrome has no axe violations in dark and light (1.5s)
+  ✓  13 tests/site/site.spec.ts:173:1 › every prerendered HTML anchor stays under the site base (15ms)
+
+  13 passed (27.7s)

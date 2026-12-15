@@ -1,0 +1,415 @@
+### bench:data-grid (2026-12-15T13:21:59.359Z -> 2026-12-15T13:22:03.690Z) exit=0
+pnpm bench:data-grid
+--- stdout ---
+{
+  "scenarioVersion": 1,
+  "generatedAt": "2026-12-15T13:22:03.605Z",
+  "node": "v24.21.0",
+  "platform": "linux-x64",
+  "scenario": {
+    "logicalRows": 100000,
+    "columns": 12,
+    "rowHeight": 28,
+    "cellComplexity": "text + number, no nested widgets",
+    "visibleViewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "overscan": 8,
+    "updateRatePerSecond": 30,
+    "updatedCellRatio": 0.2,
+    "sortingMode": "local single-column numeric",
+    "filteringMode": "none",
+    "hardwareBaseline": "GitHub Actions ubuntu-24.04, Node 22, 2 vCPU; local reference recorded in baseline.json",
+    "timingTolerance": 0.5,
+    "runs": 5,
+    "warmupRuns": 2,
+    "realtimeKeys": 1000,
+    "realtimeColumns": 2
+  },
+  "calibrationMs": 14.634779000000009,
+  "sortMs": 31.16026899999997,
+  "sortedInteractionMs": 1.3734630000000152,
+  "columnModelMs": 29.81834600000002,
+  "virtualizerMs": 150.48560099999986,
+  "framePublishMs": 0.3540729999999712,
+  "mountedRows": 41,
+  "visibleCells": 492,
+  "realtimeSubscriptions": 82,
+  "frameSubscriptions": 1000,
+  "updatesPerKeyPerFrame": 1,
+  "normalized": {
+    "sortMs": 1.810046638530591,
+    "sortedInteractionMs": 0.08656823773937343,
+    "columnModelMs": 1.8767794673480716,
+    "virtualizerMs": 7.579597711204189,
+    "framePublishMs": 0.022475685816775087
+  }
+}
+
+--- stderr ---
+
+### bench:data-grid:check (2026-12-15T13:22:03.691Z -> 2026-12-15T13:22:08.016Z) exit=0
+pnpm bench:data-grid:check
+--- stdout ---
+DataGrid benchmark check passed (tolerance 50%, calibration 14.6ms, mounted rows 41)
+
+--- stderr ---
+
+### round-1 (2026-12-15T13:22:08.016Z -> 2026-12-15T13:22:11.030Z) exit=0
+pnpm --filter @xunserver/xui exec node bench/bench.mjs
+--- stdout ---
+{
+  "scenarioVersion": 1,
+  "generatedAt": "2026-12-15T13:22:10.966Z",
+  "node": "v24.21.0",
+  "platform": "linux-x64",
+  "scenario": {
+    "logicalRows": 100000,
+    "columns": 12,
+    "rowHeight": 28,
+    "cellComplexity": "text + number, no nested widgets",
+    "visibleViewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "overscan": 8,
+    "updateRatePerSecond": 30,
+    "updatedCellRatio": 0.2,
+    "sortingMode": "local single-column numeric",
+    "filteringMode": "none",
+    "hardwareBaseline": "GitHub Actions ubuntu-24.04, Node 22, 2 vCPU; local reference recorded in baseline.json",
+    "timingTolerance": 0.5,
+    "runs": 5,
+    "warmupRuns": 2,
+    "realtimeKeys": 1000,
+    "realtimeColumns": 2
+  },
+  "calibrationMs": 14.59021899999999,
+  "sortMs": 30.838295999999957,
+  "sortedInteractionMs": 1.2969909999999345,
+  "columnModelMs": 28.715126000000055,
+  "virtualizerMs": 152.22569299999986,
+  "framePublishMs": 0.3743829999998525,
+  "mountedRows": 41,
+  "visibleCells": 492,
+  "realtimeSubscriptions": 82,
+  "frameSubscriptions": 1000,
+  "updatesPerKeyPerFrame": 1,
+  "normalized": {
+    "sortMs": 1.866252415192664,
+    "sortedInteractionMs": 0.08560095991256252,
+    "columnModelMs": 1.913705462229163,
+    "virtualizerMs": 9.418338911754923,
+    "framePublishMs": 0.02381018861746591
+  }
+}
+
+--- stderr ---
+
+### round-2 (2026-12-15T13:22:11.030Z -> 2026-12-15T13:22:14.085Z) exit=0
+pnpm --filter @xunserver/xui exec node bench/bench.mjs
+--- stdout ---
+{
+  "scenarioVersion": 1,
+  "generatedAt": "2026-12-15T13:22:14.022Z",
+  "node": "v24.21.0",
+  "platform": "linux-x64",
+  "scenario": {
+    "logicalRows": 100000,
+    "columns": 12,
+    "rowHeight": 28,
+    "cellComplexity": "text + number, no nested widgets",
+    "visibleViewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "overscan": 8,
+    "updateRatePerSecond": 30,
+    "updatedCellRatio": 0.2,
+    "sortingMode": "local single-column numeric",
+    "filteringMode": "none",
+    "hardwareBaseline": "GitHub Actions ubuntu-24.04, Node 22, 2 vCPU; local reference recorded in baseline.json",
+    "timingTolerance": 0.5,
+    "runs": 5,
+    "warmupRuns": 2,
+    "realtimeKeys": 1000,
+    "realtimeColumns": 2
+  },
+  "calibrationMs": 14.548120000000011,
+  "sortMs": 29.65430600000002,
+  "sortedInteractionMs": 1.346742000000063,
+  "columnModelMs": 29.10387000000003,
+  "virtualizerMs": 160.4467920000002,
+  "framePublishMs": 0.359143000000131,
+  "mountedRows": 41,
+  "visibleCells": 492,
+  "realtimeSubscriptions": 82,
+  "frameSubscriptions": 1000,
+  "updatesPerKeyPerFrame": 1,
+  "normalized": {
+    "sortMs": 1.92658313644327,
+    "sortedInteractionMs": 0.08762686408966656,
+    "columnModelMs": 1.9155679860911647,
+    "virtualizerMs": 9.353614410615698,
+    "framePublishMs": 0.023461045126226536
+  }
+}
+
+--- stderr ---
+
+### round-3 (2026-12-15T13:22:14.085Z -> 2026-12-15T13:22:17.172Z) exit=0
+pnpm --filter @xunserver/xui exec node bench/bench.mjs
+--- stdout ---
+{
+  "scenarioVersion": 1,
+  "generatedAt": "2026-12-15T13:22:17.097Z",
+  "node": "v24.21.0",
+  "platform": "linux-x64",
+  "scenario": {
+    "logicalRows": 100000,
+    "columns": 12,
+    "rowHeight": 28,
+    "cellComplexity": "text + number, no nested widgets",
+    "visibleViewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "overscan": 8,
+    "updateRatePerSecond": 30,
+    "updatedCellRatio": 0.2,
+    "sortingMode": "local single-column numeric",
+    "filteringMode": "none",
+    "hardwareBaseline": "GitHub Actions ubuntu-24.04, Node 22, 2 vCPU; local reference recorded in baseline.json",
+    "timingTolerance": 0.5,
+    "runs": 5,
+    "warmupRuns": 2,
+    "realtimeKeys": 1000,
+    "realtimeColumns": 2
+  },
+  "calibrationMs": 14.569020999999992,
+  "sortMs": 31.31072999999992,
+  "sortedInteractionMs": 1.415832000000023,
+  "columnModelMs": 31.747384000000125,
+  "virtualizerMs": 148.56711999999993,
+  "framePublishMs": 0.35810300000002826,
+  "mountedRows": 41,
+  "visibleCells": 492,
+  "realtimeSubscriptions": 82,
+  "frameSubscriptions": 1000,
+  "updatesPerKeyPerFrame": 1,
+  "normalized": {
+    "sortMs": 1.9722940892210514,
+    "sortedInteractionMs": 0.08839463721921584,
+    "columnModelMs": 1.955202167849567,
+    "virtualizerMs": 9.2655967886904,
+    "framePublishMs": 0.024222331989476324
+  }
+}
+
+--- stderr ---
+
+### round-4 (2026-12-15T13:22:17.173Z -> 2026-12-15T13:22:20.212Z) exit=0
+pnpm --filter @xunserver/xui exec node bench/bench.mjs
+--- stdout ---
+{
+  "scenarioVersion": 1,
+  "generatedAt": "2026-12-15T13:22:20.147Z",
+  "node": "v24.21.0",
+  "platform": "linux-x64",
+  "scenario": {
+    "logicalRows": 100000,
+    "columns": 12,
+    "rowHeight": 28,
+    "cellComplexity": "text + number, no nested widgets",
+    "visibleViewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "overscan": 8,
+    "updateRatePerSecond": 30,
+    "updatedCellRatio": 0.2,
+    "sortingMode": "local single-column numeric",
+    "filteringMode": "none",
+    "hardwareBaseline": "GitHub Actions ubuntu-24.04, Node 22, 2 vCPU; local reference recorded in baseline.json",
+    "timingTolerance": 0.5,
+    "runs": 5,
+    "warmupRuns": 2,
+    "realtimeKeys": 1000,
+    "realtimeColumns": 2
+  },
+  "calibrationMs": 14.636630999999994,
+  "sortMs": 29.900357999999983,
+  "sortedInteractionMs": 1.3665019999999686,
+  "columnModelMs": 28.848532999999975,
+  "virtualizerMs": 154.74339499999974,
+  "framePublishMs": 0.3728329999999005,
+  "mountedRows": 41,
+  "visibleCells": 492,
+  "realtimeSubscriptions": 82,
+  "frameSubscriptions": 1000,
+  "updatesPerKeyPerFrame": 1,
+  "normalized": {
+    "sortMs": 1.860192787987865,
+    "sortedInteractionMs": 0.08796868684731304,
+    "columnModelMs": 1.8885811286893914,
+    "virtualizerMs": 9.462088214183286,
+    "framePublishMs": 0.024242542745683212
+  }
+}
+
+--- stderr ---
+
+### round-5 (2026-12-15T13:22:20.212Z -> 2026-12-15T13:22:23.330Z) exit=0
+pnpm --filter @xunserver/xui exec node bench/bench.mjs
+--- stdout ---
+{
+  "scenarioVersion": 1,
+  "generatedAt": "2026-12-15T13:22:23.258Z",
+  "node": "v24.21.0",
+  "platform": "linux-x64",
+  "scenario": {
+    "logicalRows": 100000,
+    "columns": 12,
+    "rowHeight": 28,
+    "cellComplexity": "text + number, no nested widgets",
+    "visibleViewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "overscan": 8,
+    "updateRatePerSecond": 30,
+    "updatedCellRatio": 0.2,
+    "sortingMode": "local single-column numeric",
+    "filteringMode": "none",
+    "hardwareBaseline": "GitHub Actions ubuntu-24.04, Node 22, 2 vCPU; local reference recorded in baseline.json",
+    "timingTolerance": 0.5,
+    "runs": 5,
+    "warmupRuns": 2,
+    "realtimeKeys": 1000,
+    "realtimeColumns": 2
+  },
+  "calibrationMs": 14.72491199999999,
+  "sortMs": 34.16003599999999,
+  "sortedInteractionMs": 1.3119719999999688,
+  "columnModelMs": 29.998158999999987,
+  "virtualizerMs": 154.8420050000002,
+  "framePublishMs": 0.3900739999999132,
+  "mountedRows": 41,
+  "visibleCells": 492,
+  "realtimeSubscriptions": 82,
+  "frameSubscriptions": 1000,
+  "updatesPerKeyPerFrame": 1,
+  "normalized": {
+    "sortMs": 1.9672212239846627,
+    "sortedInteractionMs": 0.0877260310370879,
+    "columnModelMs": 1.9551970439973034,
+    "virtualizerMs": 9.096479496020494,
+    "framePublishMs": 0.023120523444760385
+  }
+}
+
+--- stderr ---
+
+### round-6 (2026-12-15T13:22:23.331Z -> 2026-12-15T13:22:26.369Z) exit=0
+pnpm --filter @xunserver/xui exec node bench/bench.mjs
+--- stdout ---
+{
+  "scenarioVersion": 1,
+  "generatedAt": "2026-12-15T13:22:26.293Z",
+  "node": "v24.21.0",
+  "platform": "linux-x64",
+  "scenario": {
+    "logicalRows": 100000,
+    "columns": 12,
+    "rowHeight": 28,
+    "cellComplexity": "text + number, no nested widgets",
+    "visibleViewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "overscan": 8,
+    "updateRatePerSecond": 30,
+    "updatedCellRatio": 0.2,
+    "sortingMode": "local single-column numeric",
+    "filteringMode": "none",
+    "hardwareBaseline": "GitHub Actions ubuntu-24.04, Node 22, 2 vCPU; local reference recorded in baseline.json",
+    "timingTolerance": 0.5,
+    "runs": 5,
+    "warmupRuns": 2,
+    "realtimeKeys": 1000,
+    "realtimeColumns": 2
+  },
+  "calibrationMs": 14.499439999999993,
+  "sortMs": 29.570914999999957,
+  "sortedInteractionMs": 1.3598119999999199,
+  "columnModelMs": 29.788725999999997,
+  "virtualizerMs": 159.85263099999997,
+  "framePublishMs": 0.3659429999997883,
+  "mountedRows": 41,
+  "visibleCells": 492,
+  "realtimeSubscriptions": 82,
+  "frameSubscriptions": 1000,
+  "updatesPerKeyPerFrame": 1,
+  "normalized": {
+    "sortMs": 1.8824625517653184,
+    "sortedInteractionMs": 0.08832506717317003,
+    "columnModelMs": 1.9525520521120059,
+    "virtualizerMs": 10.138505348340411,
+    "framePublishMs": 0.024090237670405856
+  }
+}
+
+--- stderr ---
+
+### round-7 (2026-12-15T13:22:26.370Z -> 2026-12-15T13:22:29.398Z) exit=0
+pnpm --filter @xunserver/xui exec node bench/bench.mjs
+--- stdout ---
+{
+  "scenarioVersion": 1,
+  "generatedAt": "2026-12-15T13:22:29.329Z",
+  "node": "v24.21.0",
+  "platform": "linux-x64",
+  "scenario": {
+    "logicalRows": 100000,
+    "columns": 12,
+    "rowHeight": 28,
+    "cellComplexity": "text + number, no nested widgets",
+    "visibleViewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "overscan": 8,
+    "updateRatePerSecond": 30,
+    "updatedCellRatio": 0.2,
+    "sortingMode": "local single-column numeric",
+    "filteringMode": "none",
+    "hardwareBaseline": "GitHub Actions ubuntu-24.04, Node 22, 2 vCPU; local reference recorded in baseline.json",
+    "timingTolerance": 0.5,
+    "runs": 5,
+    "warmupRuns": 2,
+    "realtimeKeys": 1000,
+    "realtimeColumns": 2
+  },
+  "calibrationMs": 14.811752000000013,
+  "sortMs": 32.37324000000001,
+  "sortedInteractionMs": 1.4037029999999504,
+  "columnModelMs": 28.420033999999987,
+  "virtualizerMs": 153.14490899999987,
+  "framePublishMs": 0.3701740000001337,
+  "mountedRows": 41,
+  "visibleCells": 492,
+  "realtimeSubscriptions": 82,
+  "frameSubscriptions": 1000,
+  "updatesPerKeyPerFrame": 1,
+  "normalized": {
+    "sortMs": 2.117127572864249,
+    "sortedInteractionMs": 0.08850024128512576,
+    "columnModelMs": 1.859177401218458,
+    "virtualizerMs": 9.32368741821125,
+    "framePublishMs": 0.024214868251304065
+  }
+}
+
+--- stderr ---
+

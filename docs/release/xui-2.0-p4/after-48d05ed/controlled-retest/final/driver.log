@@ -1,0 +1,13 @@
+2026-12-15T13:04:15.195170+00:00 baseline warmup-1 exit=0 elapsed=68.8s [warmup-1] error=no mount=10.10ms scrollFrames=210 ticks250=120 dragMoveP50=20
+2026-12-15T13:05:24.033211+00:00 after warmup-1 exit=0 elapsed=69.1s [warmup-1] error=no mount=9.80ms scrollFrames=210 ticks250=120 dragMoveP50=20
+2026-12-15T13:06:33.148213+00:00 baseline measured-1 exit=0 elapsed=68.9s [measured-1] error=no mount=10.60ms scrollFrames=210 ticks250=120 dragMoveP50=20
+2026-12-15T13:07:42.023819+00:00 after measured-1 exit=0 elapsed=69.2s [measured-1] error=no mount=9.30ms scrollFrames=210 ticks250=120 dragMoveP50=20
+2026-12-15T13:08:51.241223+00:00 after measured-2 exit=0 elapsed=69.1s [measured-2] error=no mount=9.50ms scrollFrames=210 ticks250=120 dragMoveP50=20
+2026-12-15T13:10:00.342839+00:00 baseline measured-2 exit=0 elapsed=69.1s [measured-2] error=no mount=11.30ms scrollFrames=210 ticks250=120 dragMoveP50=20
+2026-12-15T13:11:09.437893+00:00 baseline measured-3 exit=0 elapsed=69.0s [measured-3] error=no mount=11.30ms scrollFrames=210 ticks250=120 dragMoveP50=20
+2026-12-15T13:12:18.478363+00:00 after measured-3 exit=0 elapsed=69.3s [measured-3] error=no mount=10.50ms scrollFrames=210 ticks250=120 dragMoveP50=20
+2026-12-15T13:13:27.750967+00:00 after measured-4 exit=0 elapsed=69.3s [measured-4] error=no mount=9.70ms scrollFrames=210 ticks250=120 dragMoveP50=20
+2026-12-15T13:14:37.007121+00:00 baseline measured-4 exit=0 elapsed=69.0s [measured-4] error=no mount=12.40ms scrollFrames=210 ticks250=120 dragMoveP50=20
+2026-12-15T13:15:46.045234+00:00 baseline measured-5 exit=0 elapsed=68.9s [measured-5] error=no mount=10.40ms scrollFrames=210 ticks250=120 dragMoveP50=20
+2026-12-15T13:16:54.992986+00:00 after measured-5 exit=0 elapsed=69.2s [measured-5] error=no mount=9.70ms scrollFrames=210 ticks250=120 dragMoveP50=20
+ALL_ROUNDS_DONE

@@ -245,7 +245,8 @@ for (const [viewName, view] of [
   })
 }
 
-// Real browser 200% zoom equivalent: half CSS viewport with DPR 2, no CSS zoom style.
+// Layout-equivalent 200% emulation: half CSS viewport with DPR 2, no CSS zoom;
+// native Chromium HostZoomMap 200% verification is documented separately in README.
 for (const theme of themes) {
   await capture({
     name: `p4-scene-b-stress-zoom200__zh__${theme}__default__720x450-dpr2`,
@@ -260,7 +261,7 @@ for (const theme of themes) {
       await page.getByTestId('p4-stress-focus-cell').click()
       await page.waitForTimeout(250)
     },
-    meta: { surface: 'docs-showcase-b', scene: 'scene-b-zoom200', lang: 'zh', theme, density: 'default', viewportLabel: '720x450', dpr: 2, zoom: 'real-200-percent-equivalent' },
+    meta: { surface: 'docs-showcase-b', scene: 'scene-b-zoom200', lang: 'zh', theme, density: 'default', viewportLabel: '720x450', dpr: 2, zoom: 'layout-emulated-200-percent' },
   })
   await capture({
     name: `p4-scene-b-stress-zoom200-last__zh__${theme}__default__720x450-dpr2`,
@@ -275,11 +276,11 @@ for (const theme of themes) {
       await page.getByTestId('p4-stress-goto-99999').click()
       await page.waitForTimeout(250)
     },
-    meta: { surface: 'docs-showcase-b', scene: 'scene-b-zoom200-last', lang: 'zh', theme, density: 'default', viewportLabel: '720x450', dpr: 2, zoom: 'real-200-percent-equivalent' },
+    meta: { surface: 'docs-showcase-b', scene: 'scene-b-zoom200-last', lang: 'zh', theme, density: 'default', viewportLabel: '720x450', dpr: 2, zoom: 'layout-emulated-200-percent' },
   })
 }
 
-// Terminal: new application-level trading-light matrix, layouts and real 200% zoom.
+// Terminal: new application-level trading-light matrix, layouts and layout-emulated 200% zoom.
 for (const density of densities) {
   await capture({
     name: `p4-terminal-light__trading-light__${density}__1440x900`,
@@ -331,7 +332,7 @@ await capture({
     await page.getByTestId('order-confirm').scrollIntoViewIfNeeded()
     await page.getByTestId('order-confirm-dialog').waitFor()
   },
-  meta: { surface: 'terminal', scene: 'zoom200', skin: 'trading-light', density: 'default', viewportLabel: '640x400', dpr: 2, zoom: 'real-200-percent-equivalent', newInP4: true },
+  meta: { surface: 'terminal', scene: 'zoom200', skin: 'trading-light', density: 'default', viewportLabel: '640x400', dpr: 2, zoom: 'layout-emulated-200-percent', newInP4: true },
 })
 
 // Company skin DataGrid evidence (terminal Orders grid uses the independent company theme).

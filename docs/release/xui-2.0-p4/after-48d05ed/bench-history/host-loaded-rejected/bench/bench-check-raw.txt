@@ -1,0 +1,13 @@
+/home/xun/orca/workspaces/xui/xui-p4-grid-terminal/packages/xui:
+[ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL] @xunserver/xui@1.0.0-rc.0 bench:check: `node bench/bench.mjs --check`
+Exit status 1
+[ELIFECYCLE] Command failed with exit code 1.
+[WARN] The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
+$ pnpm build && pnpm --filter @xunserver/xui bench:check
+[WARN] The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
+$ tsc -b --pretty false && node scripts/copy-css.mjs
+[WARN] The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
+$ node bench/bench.mjs --check
+DataGrid benchmark check failed:
+  - sortMs: 3.6661 > 2.0237 × 1.5 (tolerance 50%)
+  - framePublishMs: 0.0462 > 0.0252 × 1.5 (tolerance 50%)

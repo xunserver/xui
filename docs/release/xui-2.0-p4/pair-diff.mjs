@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url'
 const scriptDirectory = path.dirname(fileURLToPath(import.meta.url))
 const evidenceRoot = path.resolve(scriptDirectory)
 const beforeDir = process.argv[2] ?? path.join(evidenceRoot, 'before-5d2ce99')
-const afterDir = process.argv[3] ?? path.join(evidenceRoot, 'after-3cb9989')
+const afterDir = process.argv[3] ?? path.join(evidenceRoot, 'after-48d05ed')
 const outputFile = process.argv[4] ?? path.join(evidenceRoot, 'pair-diff.json')
 
 const categories = [
@@ -124,7 +124,7 @@ report.afterOnly = {
   sha: afterOnly?.sourceSha ?? null,
   category: 'p4-after-only',
   images: afterOnly?.images?.length ?? 0,
-  note: 'Scene A/B showcase, trading-light matrix, and real-browser 200% zoom do not exist at the baseline and are not paired with fabricated before images.',
+  note: 'Scene A/B showcase, trading-light matrix, and layout-emulated 200% zoom do not exist at the baseline and are not paired with fabricated before images.',
 }
 writeFileSync(outputFile, JSON.stringify(report, null, 2))
 console.log(JSON.stringify({ totals: report.totals, afterOnly: report.afterOnly }, null, 2))

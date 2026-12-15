@@ -3,7 +3,7 @@
   "issue": 81,
   "umbrellaIssue": 53,
   "branch": "feat/p4-grid-terminal",
-  "generatedAt": "2026-12-15T10:32:56Z",
+  "generatedAt": "2026-12-15T14:00:27Z",
   "provenance": {
     "baselineCodeSha": "5d2ce999990d53d77396937b6df602fb64682de9",
     "d1CommitSha": "7100c86979bb221b6185cfabf78ba047fe5c55c2",
@@ -13,22 +13,20 @@
       "c4dec182e1647a5d858bcbc2e74e12fbb944d3aa",
       "adfb9d03a69194e990ea74bec7f96b5226a424f2",
       "e93b08a91514e6549f72119d78fe10cef3cd235d",
-      "937c3aba04737299fa351af23e503afb8c6743b0"
+      "937c3aba04737299fa351af23e503afb8c6743b0",
+      "3cb9989e1110352fc1912672da104616d9bc128b"
     ],
-    "integrationCodeSha": "3cb9989e1110352fc1912672da104616d9bc128b",
-    "testedSnapshotSha": "3cb9989e1110352fc1912672da104616d9bc128b",
-    "testedSnapshotNote": "Clean working tree at 3cb9989; all UI/docs/terminal/bench/stress/contrast artifacts and logs were re-captured/re-run there. External fixture rebuilt byte-identically (main.js b2a13c00..., main.css c68f3b91...). Performance raw warmup/measured JSON and per-round loadavg preserved under after-3cb9989/.",
-    "evidenceCommitNote": "Follow-up commit updating docs/release/xui-2.0-p4 on top of 3cb9989; evidence/docs/scripts only, no runtime changes.",
-    "beforePackage": "@xunserver/xui 1.0.0-rc.0",
-    "testAddendumSha": "ab1e55256d9a538e648ea16aaf8703b1977d964a",
-    "testAddendumNote": "Adds the instrumented A→B timer-stop regression assertion in tests/browser/docs-p4-stress.spec.ts only; no product/UI/evidence source changes. Docs P4 suite log rerun at ab1e552.",
     "testFixShas": [
       "ab1e55256d9a538e648ea16aaf8703b1977d964a",
       "ac4f0b02f0ed7f3008fa9eeee2346f866a3c16c2"
     ],
-    "testFixNote": "ab1e552 adds the A→B timer-stop regression assertion in docs-p4-stress.spec.ts; ac4f0b0 returns the T07 tab-cycle test to the selected rows after its virtualized last-row reachability check. Test-only; logs rerun on the merged tree.",
     "mainMergeSha": "2f62b4d794ce6306d8a287e838f05c6bb4bb9417",
-    "mainMergeNote": "Merges origin/main 490679b (version packages 1.0.0-rc.1); generated docs conflicts resolved with scripts/docs/build.mjs; runtime/UI source delta from 3cb9989 is package version/changelog/generated docs metadata only.",
+    "finalCodeSha": "48d05edcd0c555a7f1faae5fdec7cc28db447580",
+    "integrationCodeSha": "48d05edcd0c555a7f1faae5fdec7cc28db447580",
+    "testedSnapshotSha": "48d05edcd0c555a7f1faae5fdec7cc28db447580",
+    "testedSnapshotNote": "Clean tree at 48d05ed; grid/terminal/terminal-d/P4/contrast captures and manifests, perf probes, final benchmark, controlled alternating retests and final logs generated there. Historical and rejected benchmark batches are retained in bench-history/.",
+    "evidenceCommitNote": "The evidence commit records this snapshot on top of 48d05ed; its exact SHA is recorded in the immediately following documentation commit and PR #147.",
+    "beforePackage": "@xunserver/xui 1.0.0-rc.0",
     "finalPackage": "@xunserver/xui 1.0.0-rc.1"
   },
   "environment": {
@@ -53,7 +51,23 @@
       "stream": 424242,
       "intervalMs": 250
     },
-    "sharedHostNote": "Other worktrees ran tests on the same host during parts of the capture window; per-round loadavg is preserved in committed raw JSON under after-3cb9989/browser-metrics/run-*, baseline-recheck/, and perf-probe/run-*."
+    "fixtureSource": "/var/tmp/xui-p4-after-48d05ed/fixture-source",
+    "fixtureDist": "/var/tmp/xui-p4-after-48d05ed/fixture-dist",
+    "fixtureHashes": {
+      "index.html": {
+        "bytes": 363,
+        "sha256": "8557e6bbf5038f4629e1e6506ed3e94cd04dee40cb2e38ccd60ba1f5e8c1c607"
+      },
+      "main.js": {
+        "bytes": 770150,
+        "sha256": "ccd6677e42701308382ba0d19350448a64892c42b5507054ee92e8510df42f9d"
+      },
+      "main.css": {
+        "bytes": 126641,
+        "sha256": "c34d17130efc8cf6593a618cd5d524499ba3d01064a79ec993bec3f778127658"
+      }
+    },
+    "sharedHostNote": "Shared host; every controlled alternating, stress probe and benchmark batch preserves raw JSON and per-round/initial loadavg; historical and rejected batches are retained and explained."
   },
   "counts": {
     "beforePairedImages": 276,
@@ -89,28 +103,120 @@
   },
   "perfReport": {
     "file": "perf-report.json",
-    "sha256": "5534594a69f4a9c6d45c2d13868d20777de6effe6c7bc084310b2126a7896802",
-    "sameConditionScrollP50Before": 16.7,
-    "sameConditionScrollP50After": 16.7,
-    "sameConditionScrollP95Before": 16.8,
-    "sameConditionScrollP95After": 33.3,
-    "sameConditionScrollP95BaselineRecheck": 33.3,
-    "fixtureRiskCount": 12,
-    "unexplainedFixtureRiskCount": 0,
-    "benchmarkRiskCount": 1,
-    "nodeBenchCheckExit": 0,
-    "nodeBenchStructural": {
-      "mountedRows": 41,
-      "visibleCells": 492,
-      "realtimeSubscriptions": 82,
-      "frameSubscriptions": 1000,
-      "updatesPerKeyPerFrame": 1
+    "sha256": "8ee2b3c1a55bbd35bd53864f5f2f3a6f84f9651056ae78990b94855658bb4fde",
+    "finalCodeSha": "48d05edcd0c555a7f1faae5fdec7cc28db447580",
+    "method": "Single-round alternating baseline (5d2ce99) and after build with one warmup each + five measured pairs (even pairs reversed order), isolated fixture servers, taskset 0-3, unchanged collect-browser-perf.mjs with unchanged 30s 250ms and 30s 20Hz loads, 210-frame scroll trajectory, drag, keyboard and 10x tab lifecycle. Raw warmup/measured JSON, Chromium trace of measured-1 and per-round loadavg are preserved.",
+    "p95Methods": {
+      "riskRule": "Same-condition per-round or aggregate median/p95 regression >10% is a risk requiring explanation, retest condition, and optimization when reproducible; improvements are reported separately.",
+      "fixtureP95": "linear interpolation index=(n-1)*0.95 (browser fixture summary/aggregate method)",
+      "benchmarkP95": "nearest-rank ceil(0.95*n)-1 (Node benchmark summary method; n=7 equals maximum)",
+      "stressProbeP95": "linear interpolation index=(n-1)*0.95 (perf-probe method)",
+      "benchmarkNormalization": "bench.mjs normalized value per round = minimum of 5 elapsed/calibration ratios; summary median/p95 are across the 7 round values; raw is median of 5 internal runs."
     },
-    "stressSceneP50Median": 16.725000000000364,
-    "stressSceneP95Median": 33.400000000000546,
+    "finalFixtureRiskCount": 6,
+    "finalFixtureUnexplainedRiskCount": 0,
+    "finalFixtureImprovements": [
+      {
+        "metric": "mountToVisibleMs",
+        "medianDeltaPct": -14.2,
+        "p95DeltaPct": -15.1
+      },
+      {
+        "metric": "droppedFrames",
+        "medianDeltaPct": 0,
+        "p95DeltaPct": -50
+      },
+      {
+        "metric": "rt250PublishToRafP95Ms",
+        "medianDeltaPct": -0.3,
+        "p95DeltaPct": -23.1
+      },
+      {
+        "metric": "rt20LongTasks",
+        "medianDeltaPct": 0,
+        "p95DeltaPct": -100
+      }
+    ],
+    "finalFixtureScrollP50": 16.699999999999818,
+    "finalFixtureScrollP95": 16.79999999999985,
+    "finalFixtureDroppedFrames": 1,
+    "benchmarkPrimaryCheckExit": 0,
+    "benchmarkCheckCalibrationMs": 14.6,
+    "benchmarkSummaryCalibrationMedianMs": 14.571750000000009,
+    "benchmarkStructural": {
+      "mountedRows": {
+        "values": [
+          41,
+          41,
+          41,
+          41,
+          41,
+          41,
+          41
+        ],
+        "allEqual": true,
+        "value": 41
+      },
+      "visibleCells": {
+        "values": [
+          492,
+          492,
+          492,
+          492,
+          492,
+          492,
+          492
+        ],
+        "allEqual": true,
+        "value": 492
+      },
+      "realtimeSubscriptions": {
+        "values": [
+          82,
+          82,
+          82,
+          82,
+          82,
+          82,
+          82
+        ],
+        "allEqual": true,
+        "value": 82
+      },
+      "frameSubscriptions": {
+        "values": [
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000
+        ],
+        "allEqual": true,
+        "value": 1000
+      },
+      "updatesPerKeyPerFrame": {
+        "values": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "allEqual": true,
+        "value": 1
+      }
+    },
+    "benchmarkRiskCount": 1,
+    "stressSceneSourceSha": "48d05edcd0c555a7f1faae5fdec7cc28db447580",
+    "stressSceneP50Median": 16.699999999999818,
+    "stressSceneP95Median": 16.777499999999954,
+    "stressSceneDroppedMedian": 2,
     "stressIsolationAllSceneAUnmounted": true,
-    "stressPageErrors": 0,
-    "browserPerfMeasuredAtSha": "3cb9989e1110352fc1912672da104616d9bc128b"
+    "stressPageErrors": 0
   },
   "manifests": {
     "beforeGrid": {
@@ -118,48 +224,48 @@
       "sha256": "f1f96c9ed2b430506e74e7a678bd445a86b476c4f20c15f62cc5ae1df8e5a4d9"
     },
     "afterGrid": {
-      "path": "after-3cb9989/grid/grid-manifest.json",
-      "sha256": "5453b4a2dcb9b2e1ee7a46e466d37f3ba0ccebd1a48fc942bf4374c2892abb63"
+      "path": "after-48d05ed/grid/grid-manifest.json",
+      "sha256": "e387b2a5663eb8ac6417da0600485ca778536824dc3ed9a8e01d2ad760c0789c"
     },
     "beforeTerminal": {
       "path": "before-5d2ce99/terminal/terminal-manifest.json",
       "sha256": "f13ebf50cbb6fa5dde81796a066d6b108394db7397dce450429ac9d9eb3cf2c5"
     },
     "afterTerminal": {
-      "path": "after-3cb9989/terminal/terminal-manifest.json",
-      "sha256": "1e7718b91c38bee3bf655131fd347f767182c974f3e2d78e2e5c2686f7131f58"
+      "path": "after-48d05ed/terminal/terminal-manifest.json",
+      "sha256": "5b947d093ef12fe25b80060075a9db1ab48173e0a0384be80731318b005c4930"
     },
     "beforeTerminalD": {
       "path": "before-5d2ce99/terminal/terminal-d-manifest.json",
       "sha256": "fc2eff8b8e02b303f1586b55a6ad0b2ef505eb95f73a1f858dffc84ac9c6aece"
     },
     "afterTerminalD": {
-      "path": "after-3cb9989/terminal/terminal-d-manifest.json",
-      "sha256": "58d6484ee5f44f6ce1f85c157bfb17bc7b1af890de836bfa205bb2e8a3484362"
+      "path": "after-48d05ed/terminal/terminal-d-manifest.json",
+      "sha256": "4ad91c2565090983d77643ca98f9097c370d03827d12934e423cb87ee1a00bca"
     },
     "afterP4": {
-      "path": "after-3cb9989/p4/p4-manifest.json",
-      "sha256": "a101f1042be6feb8634ba3639437e401a6221358cf7e39504c6dc127debcc24c"
+      "path": "after-48d05ed/p4/p4-manifest.json",
+      "sha256": "8ed8b08ca4ae38d8a1e20a0b0aa1d378534dd89f3613da506f2e3d6e6ce1376f"
     },
     "pairDiff": {
       "path": "pair-diff.json",
-      "sha256": "51232e258e087e36c074ec34c1551a3ea2cf997d450c3d61f3822c1f01900715"
+      "sha256": "4389674adb6ec443e7372aacd2203efd582ec6d4e1fddcfa96c4f3e0a31ef317"
     },
     "contrastReport": {
       "path": "contrast-report.json",
-      "sha256": "71ee8148f91c684b815da3248b393bb5152b998d265f199da62a928f73ceeec9"
+      "sha256": "c3c6a5e82f8c2e9ecfc91364553f686a8b79ed484b01c916c2f1815eac9955c1"
     },
     "perfReport": {
       "path": "perf-report.json",
-      "sha256": "5534594a69f4a9c6d45c2d13868d20777de6effe6c7bc084310b2126a7896802"
+      "sha256": "8ee2b3c1a55bbd35bd53864f5f2f3a6f84f9651056ae78990b94855658bb4fde"
     },
     "acceptance": {
       "path": "acceptance.md",
-      "sha256": "3de9bc9f0b7f826801a2cbfd07472abb12f9c30f57c14e387e6cdd5db27a1970"
+      "sha256": "7031b64194c8fb9fcd747c08a9f4507c59e14dab741dc6e1e2f92b63288e9209"
     },
     "readme": {
       "path": "README.md",
-      "sha256": "2a7c1609c31729adc9e11c7c60d6c933617c637eddd0132baa95b2846aa0ca12"
+      "sha256": "f30f94efcc2e083061a9e7f180e09d7c0b39cbd075380d387f31f17e3405655e"
     }
   },
   "testSummary": {
@@ -190,7 +296,7 @@
     },
     "docsP4Browser": {
       "exitCode": 0,
-      "tests": 25
+      "tests": 26
     },
     "docsShowcaseBrowser": {
       "exitCode": 0,
@@ -230,9 +336,10 @@
     "benchCheck": {
       "exitCode": 0,
       "tolerancePct": 50,
-      "calibrationMs": 14.7,
-      "mountedRows": 41,
-      "sevenRoundCalibrationMs": 14.9
+      "summaryCalibrationMedianMs": 14.57175,
+      "checkLogCalibrationMs": 14.8,
+      "benchRawCheckCalibrationMs": 14.6,
+      "mountedRows": 41
     },
     "contrast": {
       "samples": 20,
@@ -254,10 +361,11 @@
     "knownLimitations": [
       "T06 order rejection/loading-failure branch does not exist in the simulated app/store (N/A).",
       "T10 strategy business validation error branch does not exist (N/A).",
-      "Shared host frame pacing shifted both baseline recheck and after: scroll p50 16.7 ms unchanged, p95 33.3-33.4 ms; 12 fixture metrics >10% and one benchmark normalized p95 are enumerated with disposition/explanation/retest in perf-report.json; no benchmark load/threshold reduced.",
-      "trading-light, scene A/B, real 200% zoom and P4 states exist only after; no fabricated before images.",
-      "Baseline grid images were re-captured at 5d2ce99 with corrected theme/density/language init-script arguments; other before images copied byte-for-byte.",
-      "UI evidence captured at 3cb9989; evidence commit updates docs/release/xui-2.0-p4 only."
+      "Residual fixture risks: sub-ms drag pointermove quantization, rAF-phase 250ms DOM p50/p95 with mixed paired results, phase-sensitive 20Hz publish p50, one 20Hz DOM p95 pair outlier; all with dispositions/retest conditions in perf-report.json.",
+      "Benchmark history includes one failed host-loaded batch (loadavg 2.44-3.45), one host-contended final 7-round batch, and one alternating batch with a single sort-tail outlier; all raw results/loadavg/failure output preserved and explained; no load/threshold reduced.",
+      "Automated 200% tests/captures use layout-emulated Playwright contexts (viewport half + DPR 2, no CSS zoom); independent full-Chromium native HostZoomMap 200% verification is recorded in /tmp/p4-reverify/REPORT.md.",
+      "trading-light, scene A/B, layout-emulated 200% captures and P4 states exist only after; no fabricated before images.",
+      "Baseline grid images were re-captured at 5d2ce99 with corrected theme/density/language init-script arguments; other before images copied byte-for-byte."
     ]
   },
   "sourceScripts": [

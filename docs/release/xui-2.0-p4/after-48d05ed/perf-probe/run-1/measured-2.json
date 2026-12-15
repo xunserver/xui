@@ -1,0 +1,67 @@
+{
+  "roundName": "measured-2",
+  "url": "http://127.0.0.1:4290/design-system/#grid-stress",
+  "frames": 210,
+  "frameIntervalMs": {
+    "count": 210,
+    "min": 14.199999994039445,
+    "p50": 16.699999999999818,
+    "p95": 16.755000000000177,
+    "max": 50,
+    "mean": 16.81238095235257
+  },
+  "verticalFrameIntervalMs": {
+    "count": 120,
+    "min": 14.199999994039445,
+    "p50": 16.699999999999818,
+    "p95": 16.705000000000247,
+    "max": 16.800000000000182,
+    "mean": 16.644166666616993
+  },
+  "horizontalFrameIntervalMs": {
+    "count": 90,
+    "min": 16.5,
+    "p50": 16.699999999999818,
+    "p95": 16.755000000000177,
+    "max": 50,
+    "mean": 17.03666666666667
+  },
+  "droppedFramesEstimate": 2,
+  "maxMountedRows": 40,
+  "maxMountedCells": 480,
+  "rangeMismatchFrames": 0,
+  "firstRowMismatchFrames": 0,
+  "rowIntegrity": {
+    "mountedRowCount": 31,
+    "uniqueIds": 31,
+    "contiguous": true,
+    "firstId": "row-00000",
+    "lastId": "row-00030"
+  },
+  "status": {
+    "total": "逻辑总量 100,000 行 × 12 列",
+    "range": "0–22",
+    "mounted": "31",
+    "firstRow": "row-00000",
+    "lastRow": "row-00030",
+    "subscriptions": "62",
+    "ticks": "15",
+    "mode": "运行中 · 250ms 模拟更新"
+  },
+  "isolation": {
+    "sceneABasic": 0,
+    "sceneARealtime": 0,
+    "sceneABlocks": 3,
+    "stressGrid": 1
+  },
+  "durationMs": 3548,
+  "maxV": 2799394,
+  "maxH": 152,
+  "pageErrors": [],
+  "consoleErrors": [],
+  "loadavg": [
+    1.1,
+    1.98,
+    1.96
+  ]
+}

@@ -1,0 +1,53 @@
+[WARN] The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
+[WebServer] [playwright] vite-react pid=2049086 http://127.0.0.1:7173
+[WebServer] [43m[33m[[39m[49m[43m[30mWARN[39m[49m[43m[33m][39m[49m The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
+[WebServer]   [32m➜[39m  [1mLocal[22m:   [36mhttp://127.0.0.1:[1m7173[22m/[39m
+[WebServer] [playwright] no-tailwind pid=2049141 http://127.0.0.1:7174
+[WebServer] [43m[33m[[39m[49m[43m[30mWARN[39m[49m[43m[33m][39m[49m The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
+[WebServer]   [32m➜[39m  [1mLocal[22m:   [36mhttp://127.0.0.1:[1m7174[22m/[39m
+[WebServer] [playwright] company-theme pid=2049197 http://127.0.0.1:7175
+[WebServer] [43m[33m[[39m[49m[43m[30mWARN[39m[49m[43m[33m][39m[49m The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
+[WebServer]   [32m➜[39m  [1mLocal[22m:   [36mhttp://127.0.0.1:[1m7175[22m/[39m
+[WebServer] [playwright] visual-theme pid=2049252 http://127.0.0.1:7176
+[WebServer] [43m[33m[[39m[49m[43m[30mWARN[39m[49m[43m[33m][39m[49m The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
+[WebServer]   [32m➜[39m  [1mLocal[22m:   [36mhttp://127.0.0.1:[1m7176[22m/[39m
+[WebServer] [playwright] visual-theme-dev pid=2049307 http://127.0.0.1:8176
+[WebServer] [43m[33m[[39m[49m[43m[30mWARN[39m[49m[43m[33m][39m[49m The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
+[WebServer] 
+[WebServer]   [32m[1mVITE[22m v7.1.12[39m  [2mready in [0m[1m117[22m[2m[0m ms[22m
+[WebServer] 
+[WebServer]   [32m➜[39m  [1mLocal[22m:   [36mhttp://127.0.0.1:[1m8176[22m/[39m
+[WebServer] [playwright] trading-terminal pid=2049362 http://127.0.0.1:7180
+[WebServer] [43m[33m[[39m[49m[43m[30mWARN[39m[49m[43m[33m][39m[49m The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
+[WebServer]   [32m➜[39m  [1mLocal[22m:   [36mhttp://127.0.0.1:[1m7180[22m/[39m
+[WebServer] [playwright] next-rsc pid=2049424 http://127.0.0.1:6100
+[WebServer] [43m[33m[[39m[49m[43m[30mWARN[39m[49m[43m[33m][39m[49m The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
+[WebServer] [1m[38;2;173;127;168m▲ Next.js 16.5.0[39m[22m
+[WebServer] - Local:         http://127.0.0.1:6100
+[WebServer] - Network:       http://127.0.0.1:6100
+[WebServer] [32m[1m✓[22m[39m Ready in 110ms
+[WebServer] [32m[1m✓[22m[39m Running next.config.ts took 30ms
+[WebServer] [playwright] docs pid=2049481 http://127.0.0.1:7190
+[WebServer] [43m[33m[[39m[49m[43m[30mWARN[39m[49m[43m[33m][39m[49m The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
+[WebServer]   [32m➜[39m  [1mLocal[22m:   [36mhttp://127.0.0.1:[1m7190[22m/[39m
+
+Running 16 tests using 4 workers
+
+  ✓   3 [trading-terminal] › tests/browser/trading-terminal.spec.ts:50:1 › switches density and changes control height (595ms)
+  ✓   2 [trading-terminal] › tests/browser/trading-terminal.spec.ts:13:1 › boots with the complete shell and no page errors (685ms)
+  ✓   1 [trading-terminal] › tests/browser/trading-terminal.spec.ts:25:1 › switches skins by attribute without reloading (800ms)
+  ✓   4 [trading-terminal] › tests/browser/trading-terminal.spec.ts:63:1 › resizes, persists across reload, resets, and supports the keyboard (1.1s)
+  ✓   5 [trading-terminal] › tests/browser/trading-terminal.spec.ts:96:1 › opens the confirm dialog and the strategy drawer with keyboard dismissal (849ms)
+  ✓   8 [trading-terminal] › tests/browser/trading-terminal.spec.ts:157:1 › keeps one scroll owner per region and no shell scrollbar (439ms)
+  ✓   7 [trading-terminal] › tests/browser/trading-terminal.spec.ts:136:1 › sorts and selects grid rows and updates live values from the app store (779ms)
+  ✓   9 [trading-terminal] › tests/browser/trading-terminal.spec.ts:171:1 › supports keyboard navigation in toolbar, tabs, and the grid (712ms)
+  ✓  10 [trading-terminal] › tests/browser/trading-terminal.spec.ts:216:1 › opens order details, traps focus, and closes on outside press (646ms)
+  ✓  11 [trading-terminal] › tests/browser/trading-terminal.spec.ts:237:1 › closes a nested menu before the drawer on Escape (847ms)
+  ✓   6 [trading-terminal] › tests/browser/trading-terminal.spec.ts:115:1 › validates the order form and submits into the blotter (1.9s)
+  ✓  12 [trading-terminal] › tests/browser/trading-terminal.spec.ts:251:1 › shows positions and PnL rows with live order book updates (533ms)
+  ✓  14 [trading-terminal] › tests/browser/trading-terminal.spec.ts:294:1 › opens the watchlist Popover (520ms)
+  ✓  16 [trading-terminal] › tests/browser/trading-terminal.spec.ts:355:1 › company Confirm dialog inherits company tokens (603ms)
+  ✓  15 [trading-terminal] › tests/browser/trading-terminal.spec.ts:304:1 › domain colors meet text contrast in all three skins (848ms)
+  ✓  13 [trading-terminal] › tests/browser/trading-terminal.spec.ts:273:1 › pauses and resumes market updates from the toolbar (1.8s)
+
+  16 passed (11.8s)
