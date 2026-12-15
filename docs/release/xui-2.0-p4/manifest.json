@@ -3,7 +3,7 @@
   "issue": 81,
   "umbrellaIssue": 53,
   "branch": "feat/p4-grid-terminal",
-  "generatedAt": "2026-12-15T16:05:00Z",
+  "generatedAt": "2026-12-15T16:08:00Z",
   "provenance": {
     "baselineCodeSha": "5d2ce999990d53d77396937b6df602fb64682de9",
     "d1CommitSha": "7100c86979bb221b6185cfabf78ba047fe5c55c2",
@@ -25,12 +25,13 @@
     "integrationCodeSha": "48d05edcd0c555a7f1faae5fdec7cc28db447580",
     "testedSnapshotSha": "48d05edcd0c555a7f1faae5fdec7cc28db447580",
     "testedSnapshotNote": "Clean tree at 48d05ed; grid/terminal/terminal-d/P4/contrast captures and manifests, perf probes, final benchmark, controlled alternating retests and final logs generated there. Historical and rejected benchmark batches are retained in bench-history/.",
-    "evidenceCommitNote": "Round-two evidence commit 9a24b016e552a99268988a184a55b2f1c07ac9e5 records the round-two snapshot; round-three evidence commit is recorded by its immediate documentation-only follow-up commit. No runtime/product changes after 48d05ed.",
+    "evidenceCommitNote": "Round-three evidence commit 4eaf59354b91d6c8d8bd2bfb08af9fe6d4f29ed2 records the round-three snapshot on top of test-only commit 801706a1392d41dbdab3269a453e085c1aeae3f7; its immediately following documentation-only commit records this exact SHA and refreshes checksums. Round-two evidence commit 9a24b016e552a99268988a184a55b2f1c07ac9e5 remains recorded. No runtime/product changes after 48d05ed.",
     "beforePackage": "@xunserver/xui 1.0.0-rc.0",
     "finalPackage": "@xunserver/xui 1.0.0-rc.1",
     "evidenceCommitSha": "9a24b016e552a99268988a184a55b2f1c07ac9e5",
     "roundThreeTestCommitSha": "801706a1392d41dbdab3269a453e085c1aeae3f7",
-    "roundThreeTestCommitNote": "Test-only change: fixtures/vite-react DataGridProbe overscan query param (default 8 unchanged) and tests/browser/data-grid.spec.ts native Chromium CDP AX restoration test; no runtime/public package changes after 48d05ed."
+    "roundThreeTestCommitNote": "Test-only change: fixtures/vite-react DataGridProbe overscan query param (default 8 unchanged) and tests/browser/data-grid.spec.ts native Chromium CDP AX restoration test; no runtime/public package changes after 48d05ed.",
+    "roundThreeEvidenceCommitSha": "4eaf59354b91d6c8d8bd2bfb08af9fe6d4f29ed2"
   },
   "environment": {
     "machine": "AMD Ryzen 7 5700G (8 vCPU), Ubuntu 24.04.5 LTS, Linux 6.8.0-151-generic x86_64, headless Chromium software rendering",
@@ -264,11 +265,11 @@
     },
     "acceptance": {
       "path": "acceptance.md",
-      "sha256": "d18926daffcb263c45b3e70e28d4565d1d956e00e807c332b0359c4d9f24bf49"
+      "sha256": "a9f1948324e8a5bf2cda9f35d57558fa5a5f6194865d79747711c8da2b5c6507"
     },
     "readme": {
       "path": "README.md",
-      "sha256": "0476caec7869cbee3b7fa095712368277e2647a5f41ba1f05534415880d193ec"
+      "sha256": "99de5875e2f27593ab77667bfc681a7fd435e7912e5b8ed9e7ce16ce00fbae96"
     },
     "dragTimingAnalysis": {
       "path": "drag-timing-analysis.json",

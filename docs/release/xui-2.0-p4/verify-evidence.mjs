@@ -225,6 +225,7 @@ for (const entry of Object.values(manifest.manifests ?? {})) {
 check(manifest.perfReport?.sha256 === fileSha('perf-report.json'), 'manifest perfReport hash matches perf-report.json')
 check(manifest.provenance.finalCodeSha === '48d05edcd0c555a7f1faae5fdec7cc28db447580', 'manifest finalCodeSha remains product snapshot 48d05ed')
 check(readme.includes('801706a1392d41dbdab3269a453e085c1aeae3f7') && acceptance.includes('801706a1392d41dbdab3269a453e085c1aeae3f7'), 'README/acceptance record round-three test commit SHA')
+check(readme.includes('4eaf59354b91d6c8d8bd2bfb08af9fe6d4f29ed2') && acceptance.includes('4eaf59354b91d6c8d8bd2bfb08af9fe6d4f29ed2') && manifest.provenance.roundThreeEvidenceCommitSha === '4eaf59354b91d6c8d8bd2bfb08af9fe6d4f29ed2', 'README/acceptance/manifest record round-three evidence commit SHA')
 const allFiles = []
 const walk = (relative = '') => {
   for (const entry of readdirSync(path.join(root, relative), { withFileTypes: true })) {
