@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T00:36:05.084Z",
+  "generatedAt": "2026-12-15T08:22:00.875Z",
   "sourceSha": "5d2ce999990d53d77396937b6df602fb64682de9",
   "fixtureVersion": {
     "builtAt": "2026-12-15T00:24:44.508Z",
@@ -45,9 +45,9 @@
         "width": 960,
         "height": 420
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=basic&lang=zh&theme=trading-dark&density=compact&width=960&height=420",
-      "startedAt": "2026-12-15T00:35:14.164Z",
-      "endedAt": "2026-12-15T00:35:14.431Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=basic&lang=zh&theme=trading-dark&density=compact&width=960&height=420",
+      "startedAt": "2026-12-15T08:21:06.112Z",
+      "endedAt": "2026-12-15T08:21:06.398Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -141,9 +141,9 @@
         "width": 960,
         "height": 420
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=basic&lang=en&theme=trading-dark&density=compact&width=960&height=420",
-      "startedAt": "2026-12-15T00:35:14.457Z",
-      "endedAt": "2026-12-15T00:35:14.730Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=basic&lang=en&theme=trading-dark&density=compact&width=960&height=420",
+      "startedAt": "2026-12-15T08:21:06.427Z",
+      "endedAt": "2026-12-15T08:21:06.695Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -237,9 +237,9 @@
         "width": 960,
         "height": 420
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=basic&lang=zh&theme=trading-dark&density=default&width=960&height=420",
-      "startedAt": "2026-12-15T00:35:14.755Z",
-      "endedAt": "2026-12-15T00:35:15.029Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=basic&lang=zh&theme=trading-dark&density=default&width=960&height=420",
+      "startedAt": "2026-12-15T08:21:06.724Z",
+      "endedAt": "2026-12-15T08:21:06.995Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -333,9 +333,9 @@
         "width": 960,
         "height": 420
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=basic&lang=en&theme=trading-dark&density=default&width=960&height=420",
-      "startedAt": "2026-12-15T00:35:15.054Z",
-      "endedAt": "2026-12-15T00:35:15.313Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=basic&lang=en&theme=trading-dark&density=default&width=960&height=420",
+      "startedAt": "2026-12-15T08:21:07.023Z",
+      "endedAt": "2026-12-15T08:21:07.295Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -429,9 +429,9 @@
         "width": 960,
         "height": 420
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=basic&lang=zh&theme=trading-dark&density=comfortable&width=960&height=420",
-      "startedAt": "2026-12-15T00:35:15.337Z",
-      "endedAt": "2026-12-15T00:35:15.596Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=basic&lang=zh&theme=trading-dark&density=comfortable&width=960&height=420",
+      "startedAt": "2026-12-15T08:21:07.325Z",
+      "endedAt": "2026-12-15T08:21:07.595Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -525,9 +525,9 @@
         "width": 960,
         "height": 420
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=basic&lang=en&theme=trading-dark&density=comfortable&width=960&height=420",
-      "startedAt": "2026-12-15T00:35:15.620Z",
-      "endedAt": "2026-12-15T00:35:15.879Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=basic&lang=en&theme=trading-dark&density=comfortable&width=960&height=420",
+      "startedAt": "2026-12-15T08:21:07.624Z",
+      "endedAt": "2026-12-15T08:21:07.897Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -621,9 +621,9 @@
         "width": 960,
         "height": 420
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=basic&lang=zh&theme=trading-light&density=compact&width=960&height=420",
-      "startedAt": "2026-12-15T00:35:15.904Z",
-      "endedAt": "2026-12-15T00:35:16.163Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=basic&lang=zh&theme=trading-light&density=compact&width=960&height=420",
+      "startedAt": "2026-12-15T08:21:07.927Z",
+      "endedAt": "2026-12-15T08:21:08.195Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -717,9 +717,9 @@
         "width": 960,
         "height": 420
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=basic&lang=en&theme=trading-light&density=compact&width=960&height=420",
-      "startedAt": "2026-12-15T00:35:16.188Z",
-      "endedAt": "2026-12-15T00:35:16.462Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=basic&lang=en&theme=trading-light&density=compact&width=960&height=420",
+      "startedAt": "2026-12-15T08:21:08.223Z",
+      "endedAt": "2026-12-15T08:21:08.496Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -813,9 +813,9 @@
         "width": 960,
         "height": 420
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=basic&lang=zh&theme=trading-light&density=default&width=960&height=420",
-      "startedAt": "2026-12-15T00:35:16.486Z",
-      "endedAt": "2026-12-15T00:35:16.746Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=basic&lang=zh&theme=trading-light&density=default&width=960&height=420",
+      "startedAt": "2026-12-15T08:21:08.523Z",
+      "endedAt": "2026-12-15T08:21:08.795Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -909,9 +909,9 @@
         "width": 960,
         "height": 420
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=basic&lang=en&theme=trading-light&density=default&width=960&height=420",
-      "startedAt": "2026-12-15T00:35:16.770Z",
-      "endedAt": "2026-12-15T00:35:17.029Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=basic&lang=en&theme=trading-light&density=default&width=960&height=420",
+      "startedAt": "2026-12-15T08:21:08.824Z",
+      "endedAt": "2026-12-15T08:21:09.095Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -1005,9 +1005,9 @@
         "width": 960,
         "height": 420
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=basic&lang=zh&theme=trading-light&density=comfortable&width=960&height=420",
-      "startedAt": "2026-12-15T00:35:17.053Z",
-      "endedAt": "2026-12-15T00:35:17.312Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=basic&lang=zh&theme=trading-light&density=comfortable&width=960&height=420",
+      "startedAt": "2026-12-15T08:21:09.122Z",
+      "endedAt": "2026-12-15T08:21:09.396Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -1101,9 +1101,9 @@
         "width": 960,
         "height": 420
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=basic&lang=en&theme=trading-light&density=comfortable&width=960&height=420",
-      "startedAt": "2026-12-15T00:35:17.336Z",
-      "endedAt": "2026-12-15T00:35:17.595Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=basic&lang=en&theme=trading-light&density=comfortable&width=960&height=420",
+      "startedAt": "2026-12-15T08:21:09.425Z",
+      "endedAt": "2026-12-15T08:21:09.695Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -1197,9 +1197,9 @@
         "width": 960,
         "height": 420
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=basic&lang=zh&theme=custom-probe&density=default&width=960&height=420",
-      "startedAt": "2026-12-15T00:35:17.619Z",
-      "endedAt": "2026-12-15T00:35:17.879Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=basic&lang=zh&theme=custom-probe&density=default&width=960&height=420",
+      "startedAt": "2026-12-15T08:21:09.723Z",
+      "endedAt": "2026-12-15T08:21:09.995Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -1293,9 +1293,9 @@
         "width": 960,
         "height": 420
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=long&lang=zh&theme=custom-probe&density=default&width=960&height=420",
-      "startedAt": "2026-12-15T00:35:17.903Z",
-      "endedAt": "2026-12-15T00:35:18.162Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=long&lang=zh&theme=custom-probe&density=default&width=960&height=420",
+      "startedAt": "2026-12-15T08:21:10.022Z",
+      "endedAt": "2026-12-15T08:21:10.295Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -1389,9 +1389,9 @@
         "width": 1280,
         "height": 560
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=states&lang=zh&theme=custom-probe&density=default&width=1280&height=560",
-      "startedAt": "2026-12-15T00:35:18.186Z",
-      "endedAt": "2026-12-15T00:35:18.471Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=states&lang=zh&theme=custom-probe&density=default&width=1280&height=560",
+      "startedAt": "2026-12-15T08:21:10.322Z",
+      "endedAt": "2026-12-15T08:21:10.620Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -1488,9 +1488,9 @@
         "width": 960,
         "height": 420
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=long&lang=zh&theme=trading-dark&density=default&width=960&height=420",
-      "startedAt": "2026-12-15T00:35:18.494Z",
-      "endedAt": "2026-12-15T00:35:18.762Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=long&lang=zh&theme=trading-dark&density=default&width=960&height=420",
+      "startedAt": "2026-12-15T08:21:10.648Z",
+      "endedAt": "2026-12-15T08:21:10.928Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -1584,9 +1584,9 @@
         "width": 960,
         "height": 420
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=long&lang=en&theme=trading-dark&density=default&width=960&height=420",
-      "startedAt": "2026-12-15T00:35:18.786Z",
-      "endedAt": "2026-12-15T00:35:19.045Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=long&lang=en&theme=trading-dark&density=default&width=960&height=420",
+      "startedAt": "2026-12-15T08:21:10.955Z",
+      "endedAt": "2026-12-15T08:21:11.229Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -1680,9 +1680,9 @@
         "width": 960,
         "height": 420
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=long&lang=zh&theme=trading-light&density=default&width=960&height=420",
-      "startedAt": "2026-12-15T00:35:19.069Z",
-      "endedAt": "2026-12-15T00:35:19.328Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=long&lang=zh&theme=trading-light&density=default&width=960&height=420",
+      "startedAt": "2026-12-15T08:21:11.257Z",
+      "endedAt": "2026-12-15T08:21:11.528Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -1776,9 +1776,9 @@
         "width": 960,
         "height": 420
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=long&lang=en&theme=trading-light&density=default&width=960&height=420",
-      "startedAt": "2026-12-15T00:35:19.352Z",
-      "endedAt": "2026-12-15T00:35:19.612Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=long&lang=en&theme=trading-light&density=default&width=960&height=420",
+      "startedAt": "2026-12-15T08:21:11.555Z",
+      "endedAt": "2026-12-15T08:21:11.828Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -1872,9 +1872,9 @@
         "width": 1280,
         "height": 560
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=states&lang=zh&theme=trading-dark&density=default&width=1280&height=560",
-      "startedAt": "2026-12-15T00:35:19.635Z",
-      "endedAt": "2026-12-15T00:35:19.920Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=states&lang=zh&theme=trading-dark&density=default&width=1280&height=560",
+      "startedAt": "2026-12-15T08:21:11.854Z",
+      "endedAt": "2026-12-15T08:21:12.153Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -2025,9 +2025,9 @@
         "width": 1280,
         "height": 560
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=states&lang=zh&theme=trading-dark&density=default&width=1280&height=560",
-      "startedAt": "2026-12-15T00:35:19.946Z",
-      "endedAt": "2026-12-15T00:35:20.287Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=states&lang=zh&theme=trading-dark&density=default&width=1280&height=560",
+      "startedAt": "2026-12-15T08:21:12.180Z",
+      "endedAt": "2026-12-15T08:21:12.537Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -2178,9 +2178,9 @@
         "width": 2560,
         "height": 1120
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=states&lang=zh&theme=trading-dark&density=default&width=1280&height=560",
-      "startedAt": "2026-12-15T00:35:20.311Z",
-      "endedAt": "2026-12-15T00:35:20.676Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=states&lang=zh&theme=trading-dark&density=default&width=1280&height=560",
+      "startedAt": "2026-12-15T08:21:12.564Z",
+      "endedAt": "2026-12-15T08:21:12.947Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -2331,9 +2331,9 @@
         "width": 1280,
         "height": 560
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=states&lang=zh&theme=trading-light&density=default&width=1280&height=560",
-      "startedAt": "2026-12-15T00:35:20.699Z",
-      "endedAt": "2026-12-15T00:35:20.986Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=states&lang=zh&theme=trading-light&density=default&width=1280&height=560",
+      "startedAt": "2026-12-15T08:21:12.974Z",
+      "endedAt": "2026-12-15T08:21:13.269Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -2484,9 +2484,9 @@
         "width": 1280,
         "height": 560
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=states&lang=zh&theme=trading-light&density=default&width=1280&height=560",
-      "startedAt": "2026-12-15T00:35:21.011Z",
-      "endedAt": "2026-12-15T00:35:21.353Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=states&lang=zh&theme=trading-light&density=default&width=1280&height=560",
+      "startedAt": "2026-12-15T08:21:13.295Z",
+      "endedAt": "2026-12-15T08:21:13.636Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -2637,9 +2637,9 @@
         "width": 2560,
         "height": 1120
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=states&lang=zh&theme=trading-light&density=default&width=1280&height=560",
-      "startedAt": "2026-12-15T00:35:21.378Z",
-      "endedAt": "2026-12-15T00:35:21.743Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=states&lang=zh&theme=trading-light&density=default&width=1280&height=560",
+      "startedAt": "2026-12-15T08:21:13.664Z",
+      "endedAt": "2026-12-15T08:21:14.051Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -2790,9 +2790,9 @@
         "width": 960,
         "height": 420
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=sorted&lang=zh&theme=trading-dark&density=default&width=960&height=420",
-      "startedAt": "2026-12-15T00:35:21.766Z",
-      "endedAt": "2026-12-15T00:35:22.028Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=sorted&lang=zh&theme=trading-dark&density=default&width=960&height=420",
+      "startedAt": "2026-12-15T08:21:14.080Z",
+      "endedAt": "2026-12-15T08:21:14.345Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -2926,9 +2926,9 @@
         "width": 960,
         "height": 420
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=sorted&lang=zh&theme=trading-light&density=default&width=960&height=420",
-      "startedAt": "2026-12-15T00:35:22.052Z",
-      "endedAt": "2026-12-15T00:35:22.312Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=sorted&lang=zh&theme=trading-light&density=default&width=960&height=420",
+      "startedAt": "2026-12-15T08:21:14.372Z",
+      "endedAt": "2026-12-15T08:21:14.646Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -3062,9 +3062,9 @@
         "width": 1280,
         "height": 560
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=pinned&lang=zh&theme=trading-dark&density=default&width=1280&height=560&scroll=left",
-      "startedAt": "2026-12-15T00:35:22.336Z",
-      "endedAt": "2026-12-15T00:35:22.659Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=pinned&lang=zh&theme=trading-dark&density=default&width=1280&height=560&scroll=left",
+      "startedAt": "2026-12-15T08:21:14.680Z",
+      "endedAt": "2026-12-15T08:21:15.026Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -3163,9 +3163,9 @@
         "width": 1280,
         "height": 560
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=pinned&lang=zh&theme=trading-dark&density=default&width=1280&height=560&scroll=middle",
-      "startedAt": "2026-12-15T00:35:22.684Z",
-      "endedAt": "2026-12-15T00:35:23.042Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=pinned&lang=zh&theme=trading-dark&density=default&width=1280&height=560&scroll=middle",
+      "startedAt": "2026-12-15T08:21:15.055Z",
+      "endedAt": "2026-12-15T08:21:15.425Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -3264,9 +3264,9 @@
         "width": 1280,
         "height": 560
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=pinned&lang=zh&theme=trading-dark&density=default&width=1280&height=560&scroll=right",
-      "startedAt": "2026-12-15T00:35:23.065Z",
-      "endedAt": "2026-12-15T00:35:23.424Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=pinned&lang=zh&theme=trading-dark&density=default&width=1280&height=560&scroll=right",
+      "startedAt": "2026-12-15T08:21:15.452Z",
+      "endedAt": "2026-12-15T08:21:15.841Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -3365,9 +3365,9 @@
         "width": 1280,
         "height": 560
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=pinned&lang=zh&theme=trading-light&density=default&width=1280&height=560&scroll=left",
-      "startedAt": "2026-12-15T00:35:23.448Z",
-      "endedAt": "2026-12-15T00:35:23.792Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=pinned&lang=zh&theme=trading-light&density=default&width=1280&height=560&scroll=left",
+      "startedAt": "2026-12-15T08:21:15.869Z",
+      "endedAt": "2026-12-15T08:21:16.232Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -3466,9 +3466,9 @@
         "width": 1280,
         "height": 560
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=pinned&lang=zh&theme=trading-light&density=default&width=1280&height=560&scroll=middle",
-      "startedAt": "2026-12-15T00:35:23.816Z",
-      "endedAt": "2026-12-15T00:35:24.158Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=pinned&lang=zh&theme=trading-light&density=default&width=1280&height=560&scroll=middle",
+      "startedAt": "2026-12-15T08:21:16.258Z",
+      "endedAt": "2026-12-15T08:21:16.643Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -3567,9 +3567,9 @@
         "width": 1280,
         "height": 560
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=pinned&lang=zh&theme=trading-light&density=default&width=1280&height=560&scroll=right",
-      "startedAt": "2026-12-15T00:35:24.182Z",
-      "endedAt": "2026-12-15T00:35:24.541Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=pinned&lang=zh&theme=trading-light&density=default&width=1280&height=560&scroll=right",
+      "startedAt": "2026-12-15T08:21:16.671Z",
+      "endedAt": "2026-12-15T08:21:17.060Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -3668,9 +3668,9 @@
         "width": 1280,
         "height": 560
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=resized&lang=zh&theme=trading-dark&density=default&width=1280&height=560",
-      "startedAt": "2026-12-15T00:35:24.564Z",
-      "endedAt": "2026-12-15T00:35:25.153Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=resized&lang=zh&theme=trading-dark&density=default&width=1280&height=560",
+      "startedAt": "2026-12-15T08:21:17.089Z",
+      "endedAt": "2026-12-15T08:21:17.687Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -3830,9 +3830,9 @@
         "width": 1280,
         "height": 560
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=resized&lang=zh&theme=trading-light&density=default&width=1280&height=560",
-      "startedAt": "2026-12-15T00:35:25.176Z",
-      "endedAt": "2026-12-15T00:35:25.769Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=resized&lang=zh&theme=trading-light&density=default&width=1280&height=560",
+      "startedAt": "2026-12-15T08:21:17.715Z",
+      "endedAt": "2026-12-15T08:21:18.320Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -3992,9 +3992,9 @@
         "width": 960,
         "height": 420
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=empty&lang=zh&theme=trading-dark&density=default&width=960&height=420",
-      "startedAt": "2026-12-15T00:35:25.793Z",
-      "endedAt": "2026-12-15T00:35:26.058Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=empty&lang=zh&theme=trading-dark&density=default&width=960&height=420",
+      "startedAt": "2026-12-15T08:21:18.347Z",
+      "endedAt": "2026-12-15T08:21:18.626Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -4085,9 +4085,9 @@
         "width": 960,
         "height": 420
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=empty&lang=zh&theme=trading-dark&density=default&width=960&height=420&emptyNode=1",
-      "startedAt": "2026-12-15T00:35:26.081Z",
-      "endedAt": "2026-12-15T00:35:26.341Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=empty&lang=zh&theme=trading-dark&density=default&width=960&height=420&emptyNode=1",
+      "startedAt": "2026-12-15T08:21:18.653Z",
+      "endedAt": "2026-12-15T08:21:18.925Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -4178,9 +4178,9 @@
         "width": 960,
         "height": 420
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=empty&lang=zh&theme=trading-light&density=default&width=960&height=420",
-      "startedAt": "2026-12-15T00:35:26.365Z",
-      "endedAt": "2026-12-15T00:35:26.625Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=empty&lang=zh&theme=trading-light&density=default&width=960&height=420",
+      "startedAt": "2026-12-15T08:21:18.953Z",
+      "endedAt": "2026-12-15T08:21:19.226Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -4271,9 +4271,9 @@
         "width": 960,
         "height": 420
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=empty&lang=zh&theme=trading-light&density=default&width=960&height=420&emptyNode=1",
-      "startedAt": "2026-12-15T00:35:26.648Z",
-      "endedAt": "2026-12-15T00:35:26.908Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=empty&lang=zh&theme=trading-light&density=default&width=960&height=420&emptyNode=1",
+      "startedAt": "2026-12-15T08:21:19.255Z",
+      "endedAt": "2026-12-15T08:21:19.525Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -4364,9 +4364,9 @@
         "width": 960,
         "height": 420
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=realtime&lang=zh&theme=trading-dark&density=default&width=960&height=420&rows=1000",
-      "startedAt": "2026-12-15T00:35:26.931Z",
-      "endedAt": "2026-12-15T00:35:27.696Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=realtime&lang=zh&theme=trading-dark&density=default&width=960&height=420&rows=1000",
+      "startedAt": "2026-12-15T08:21:19.552Z",
+      "endedAt": "2026-12-15T08:21:20.330Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -4452,7 +4452,7 @@
           "peakListeners": 56,
           "peakKeys": 56,
           "ticks": 2,
-          "lastTickMs": 0.20000001788139343,
+          "lastTickMs": 0.19999998807907104,
           "updatesPublished": 88
         },
         "realtimeTicks": 0,
@@ -4515,9 +4515,9 @@
         "width": 960,
         "height": 420
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=realtime&lang=zh&theme=trading-dark&density=default&width=960&height=420&rows=1000&rt=off",
-      "startedAt": "2026-12-15T00:35:27.719Z",
-      "endedAt": "2026-12-15T00:35:28.029Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=realtime&lang=zh&theme=trading-dark&density=default&width=960&height=420&rows=1000&rt=off",
+      "startedAt": "2026-12-15T08:21:20.358Z",
+      "endedAt": "2026-12-15T08:21:20.697Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -4666,9 +4666,9 @@
         "width": 960,
         "height": 420
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=realtime&lang=zh&theme=trading-light&density=default&width=960&height=420&rows=1000",
-      "startedAt": "2026-12-15T00:35:28.053Z",
-      "endedAt": "2026-12-15T00:35:28.813Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=realtime&lang=zh&theme=trading-light&density=default&width=960&height=420&rows=1000",
+      "startedAt": "2026-12-15T08:21:20.727Z",
+      "endedAt": "2026-12-15T08:21:21.513Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -4754,7 +4754,7 @@
           "peakListeners": 56,
           "peakKeys": 56,
           "ticks": 2,
-          "lastTickMs": 0.20000001788139343,
+          "lastTickMs": 0.09999999403953552,
           "updatesPublished": 88
         },
         "realtimeTicks": 0,
@@ -4817,9 +4817,9 @@
         "width": 960,
         "height": 420
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=realtime&lang=zh&theme=trading-light&density=default&width=960&height=420&rows=1000&rt=off",
-      "startedAt": "2026-12-15T00:35:28.837Z",
-      "endedAt": "2026-12-15T00:35:29.167Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=realtime&lang=zh&theme=trading-light&density=default&width=960&height=420&rows=1000&rt=off",
+      "startedAt": "2026-12-15T08:21:21.542Z",
+      "endedAt": "2026-12-15T08:21:21.880Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -4968,9 +4968,9 @@
         "width": 960,
         "height": 420
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=basic&lang=zh&theme=trading-dark&density=compact&width=960&height=420",
-      "startedAt": "2026-12-15T00:35:29.190Z",
-      "endedAt": "2026-12-15T00:35:29.462Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=basic&lang=zh&theme=trading-dark&density=compact&width=960&height=420",
+      "startedAt": "2026-12-15T08:21:21.908Z",
+      "endedAt": "2026-12-15T08:21:22.179Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -5065,9 +5065,9 @@
         "width": 960,
         "height": 420
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=basic&lang=zh&theme=trading-dark&density=compact&width=960&height=420&rowHeight=24",
-      "startedAt": "2026-12-15T00:35:29.485Z",
-      "endedAt": "2026-12-15T00:35:29.748Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=basic&lang=zh&theme=trading-dark&density=compact&width=960&height=420&rowHeight=24",
+      "startedAt": "2026-12-15T08:21:22.207Z",
+      "endedAt": "2026-12-15T08:21:22.481Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -5162,9 +5162,9 @@
         "width": 960,
         "height": 420
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=basic&lang=zh&theme=trading-dark&density=compact&width=960&height=420&rowHeight=28",
-      "startedAt": "2026-12-15T00:35:29.771Z",
-      "endedAt": "2026-12-15T00:35:30.048Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=basic&lang=zh&theme=trading-dark&density=compact&width=960&height=420&rowHeight=28",
+      "startedAt": "2026-12-15T08:21:22.508Z",
+      "endedAt": "2026-12-15T08:21:22.781Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -5259,9 +5259,9 @@
         "width": 960,
         "height": 420
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=basic&lang=zh&theme=trading-dark&density=compact&width=960&height=420&rowHeight=32",
-      "startedAt": "2026-12-15T00:35:30.073Z",
-      "endedAt": "2026-12-15T00:35:30.345Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=basic&lang=zh&theme=trading-dark&density=compact&width=960&height=420&rowHeight=32",
+      "startedAt": "2026-12-15T08:21:22.809Z",
+      "endedAt": "2026-12-15T08:21:23.079Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -5356,9 +5356,9 @@
         "width": 960,
         "height": 420
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=basic&lang=zh&theme=trading-dark&density=compact&width=960&height=420&rowHeight=40",
-      "startedAt": "2026-12-15T00:35:30.369Z",
-      "endedAt": "2026-12-15T00:35:30.629Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=basic&lang=zh&theme=trading-dark&density=compact&width=960&height=420&rowHeight=40",
+      "startedAt": "2026-12-15T08:21:23.105Z",
+      "endedAt": "2026-12-15T08:21:23.380Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -5453,9 +5453,9 @@
         "width": 960,
         "height": 420
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=basic&lang=zh&theme=trading-dark&density=default&width=960&height=420",
-      "startedAt": "2026-12-15T00:35:30.653Z",
-      "endedAt": "2026-12-15T00:35:30.912Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=basic&lang=zh&theme=trading-dark&density=default&width=960&height=420",
+      "startedAt": "2026-12-15T08:21:23.407Z",
+      "endedAt": "2026-12-15T08:21:23.678Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -5550,9 +5550,9 @@
         "width": 960,
         "height": 420
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=basic&lang=zh&theme=trading-dark&density=default&width=960&height=420&rowHeight=24",
-      "startedAt": "2026-12-15T00:35:30.935Z",
-      "endedAt": "2026-12-15T00:35:31.198Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=basic&lang=zh&theme=trading-dark&density=default&width=960&height=420&rowHeight=24",
+      "startedAt": "2026-12-15T08:21:23.705Z",
+      "endedAt": "2026-12-15T08:21:23.980Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -5647,9 +5647,9 @@
         "width": 960,
         "height": 420
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=basic&lang=zh&theme=trading-dark&density=default&width=960&height=420&rowHeight=28",
-      "startedAt": "2026-12-15T00:35:31.223Z",
-      "endedAt": "2026-12-15T00:35:31.501Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=basic&lang=zh&theme=trading-dark&density=default&width=960&height=420&rowHeight=28",
+      "startedAt": "2026-12-15T08:21:24.009Z",
+      "endedAt": "2026-12-15T08:21:24.281Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -5744,9 +5744,9 @@
         "width": 960,
         "height": 420
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=basic&lang=zh&theme=trading-dark&density=default&width=960&height=420&rowHeight=32",
-      "startedAt": "2026-12-15T00:35:31.529Z",
-      "endedAt": "2026-12-15T00:35:31.796Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=basic&lang=zh&theme=trading-dark&density=default&width=960&height=420&rowHeight=32",
+      "startedAt": "2026-12-15T08:21:24.309Z",
+      "endedAt": "2026-12-15T08:21:24.578Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -5841,9 +5841,9 @@
         "width": 960,
         "height": 420
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=basic&lang=zh&theme=trading-dark&density=default&width=960&height=420&rowHeight=40",
-      "startedAt": "2026-12-15T00:35:31.821Z",
-      "endedAt": "2026-12-15T00:35:32.098Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=basic&lang=zh&theme=trading-dark&density=default&width=960&height=420&rowHeight=40",
+      "startedAt": "2026-12-15T08:21:24.606Z",
+      "endedAt": "2026-12-15T08:21:24.879Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -5938,9 +5938,9 @@
         "width": 960,
         "height": 420
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=basic&lang=zh&theme=trading-dark&density=comfortable&width=960&height=420",
-      "startedAt": "2026-12-15T00:35:32.123Z",
-      "endedAt": "2026-12-15T00:35:32.395Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=basic&lang=zh&theme=trading-dark&density=comfortable&width=960&height=420",
+      "startedAt": "2026-12-15T08:21:24.907Z",
+      "endedAt": "2026-12-15T08:21:25.178Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -6035,9 +6035,9 @@
         "width": 960,
         "height": 420
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=basic&lang=zh&theme=trading-dark&density=comfortable&width=960&height=420&rowHeight=24",
-      "startedAt": "2026-12-15T00:35:32.420Z",
-      "endedAt": "2026-12-15T00:35:32.697Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=basic&lang=zh&theme=trading-dark&density=comfortable&width=960&height=420&rowHeight=24",
+      "startedAt": "2026-12-15T08:21:25.205Z",
+      "endedAt": "2026-12-15T08:21:25.481Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -6132,9 +6132,9 @@
         "width": 960,
         "height": 420
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=basic&lang=zh&theme=trading-dark&density=comfortable&width=960&height=420&rowHeight=28",
-      "startedAt": "2026-12-15T00:35:32.720Z",
-      "endedAt": "2026-12-15T00:35:32.982Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=basic&lang=zh&theme=trading-dark&density=comfortable&width=960&height=420&rowHeight=28",
+      "startedAt": "2026-12-15T08:21:25.508Z",
+      "endedAt": "2026-12-15T08:21:25.782Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -6229,9 +6229,9 @@
         "width": 960,
         "height": 420
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=basic&lang=zh&theme=trading-dark&density=comfortable&width=960&height=420&rowHeight=32",
-      "startedAt": "2026-12-15T00:35:33.005Z",
-      "endedAt": "2026-12-15T00:35:33.278Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=basic&lang=zh&theme=trading-dark&density=comfortable&width=960&height=420&rowHeight=32",
+      "startedAt": "2026-12-15T08:21:25.812Z",
+      "endedAt": "2026-12-15T08:21:26.095Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -6326,9 +6326,9 @@
         "width": 960,
         "height": 420
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=basic&lang=zh&theme=trading-dark&density=comfortable&width=960&height=420&rowHeight=40",
-      "startedAt": "2026-12-15T00:35:33.302Z",
-      "endedAt": "2026-12-15T00:35:33.562Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=basic&lang=zh&theme=trading-dark&density=comfortable&width=960&height=420&rowHeight=40",
+      "startedAt": "2026-12-15T08:21:26.122Z",
+      "endedAt": "2026-12-15T08:21:26.395Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -6423,9 +6423,9 @@
         "width": 960,
         "height": 420
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=basic&lang=zh&theme=trading-light&density=compact&width=960&height=420",
-      "startedAt": "2026-12-15T00:35:33.587Z",
-      "endedAt": "2026-12-15T00:35:33.845Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=basic&lang=zh&theme=trading-light&density=compact&width=960&height=420",
+      "startedAt": "2026-12-15T08:21:26.422Z",
+      "endedAt": "2026-12-15T08:21:26.695Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -6520,9 +6520,9 @@
         "width": 960,
         "height": 420
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=basic&lang=zh&theme=trading-light&density=compact&width=960&height=420&rowHeight=24",
-      "startedAt": "2026-12-15T00:35:33.869Z",
-      "endedAt": "2026-12-15T00:35:34.131Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=basic&lang=zh&theme=trading-light&density=compact&width=960&height=420&rowHeight=24",
+      "startedAt": "2026-12-15T08:21:26.722Z",
+      "endedAt": "2026-12-15T08:21:26.997Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -6617,9 +6617,9 @@
         "width": 960,
         "height": 420
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=basic&lang=zh&theme=trading-light&density=compact&width=960&height=420&rowHeight=28",
-      "startedAt": "2026-12-15T00:35:34.155Z",
-      "endedAt": "2026-12-15T00:35:34.433Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=basic&lang=zh&theme=trading-light&density=compact&width=960&height=420&rowHeight=28",
+      "startedAt": "2026-12-15T08:21:27.024Z",
+      "endedAt": "2026-12-15T08:21:27.297Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -6714,9 +6714,9 @@
         "width": 960,
         "height": 420
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=basic&lang=zh&theme=trading-light&density=compact&width=960&height=420&rowHeight=32",
-      "startedAt": "2026-12-15T00:35:34.466Z",
-      "endedAt": "2026-12-15T00:35:34.728Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=basic&lang=zh&theme=trading-light&density=compact&width=960&height=420&rowHeight=32",
+      "startedAt": "2026-12-15T08:21:27.325Z",
+      "endedAt": "2026-12-15T08:21:27.594Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -6811,9 +6811,9 @@
         "width": 960,
         "height": 420
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=basic&lang=zh&theme=trading-light&density=compact&width=960&height=420&rowHeight=40",
-      "startedAt": "2026-12-15T00:35:34.752Z",
-      "endedAt": "2026-12-15T00:35:35.012Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=basic&lang=zh&theme=trading-light&density=compact&width=960&height=420&rowHeight=40",
+      "startedAt": "2026-12-15T08:21:27.621Z",
+      "endedAt": "2026-12-15T08:21:27.896Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -6908,9 +6908,9 @@
         "width": 960,
         "height": 420
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=basic&lang=zh&theme=trading-light&density=default&width=960&height=420",
-      "startedAt": "2026-12-15T00:35:35.037Z",
-      "endedAt": "2026-12-15T00:35:35.295Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=basic&lang=zh&theme=trading-light&density=default&width=960&height=420",
+      "startedAt": "2026-12-15T08:21:27.923Z",
+      "endedAt": "2026-12-15T08:21:28.194Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -7005,9 +7005,9 @@
         "width": 960,
         "height": 420
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=basic&lang=zh&theme=trading-light&density=default&width=960&height=420&rowHeight=24",
-      "startedAt": "2026-12-15T00:35:35.319Z",
-      "endedAt": "2026-12-15T00:35:35.581Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=basic&lang=zh&theme=trading-light&density=default&width=960&height=420&rowHeight=24",
+      "startedAt": "2026-12-15T08:21:28.223Z",
+      "endedAt": "2026-12-15T08:21:28.502Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -7102,9 +7102,9 @@
         "width": 960,
         "height": 420
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=basic&lang=zh&theme=trading-light&density=default&width=960&height=420&rowHeight=28",
-      "startedAt": "2026-12-15T00:35:35.604Z",
-      "endedAt": "2026-12-15T00:35:35.882Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=basic&lang=zh&theme=trading-light&density=default&width=960&height=420&rowHeight=28",
+      "startedAt": "2026-12-15T08:21:28.530Z",
+      "endedAt": "2026-12-15T08:21:28.814Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -7199,9 +7199,9 @@
         "width": 960,
         "height": 420
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=basic&lang=zh&theme=trading-light&density=default&width=960&height=420&rowHeight=32",
-      "startedAt": "2026-12-15T00:35:35.906Z",
-      "endedAt": "2026-12-15T00:35:36.178Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=basic&lang=zh&theme=trading-light&density=default&width=960&height=420&rowHeight=32",
+      "startedAt": "2026-12-15T08:21:28.842Z",
+      "endedAt": "2026-12-15T08:21:29.111Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -7296,9 +7296,9 @@
         "width": 960,
         "height": 420
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=basic&lang=zh&theme=trading-light&density=default&width=960&height=420&rowHeight=40",
-      "startedAt": "2026-12-15T00:35:36.202Z",
-      "endedAt": "2026-12-15T00:35:36.463Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=basic&lang=zh&theme=trading-light&density=default&width=960&height=420&rowHeight=40",
+      "startedAt": "2026-12-15T08:21:29.138Z",
+      "endedAt": "2026-12-15T08:21:29.412Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -7393,9 +7393,9 @@
         "width": 960,
         "height": 420
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=basic&lang=zh&theme=trading-light&density=comfortable&width=960&height=420",
-      "startedAt": "2026-12-15T00:35:36.489Z",
-      "endedAt": "2026-12-15T00:35:36.761Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=basic&lang=zh&theme=trading-light&density=comfortable&width=960&height=420",
+      "startedAt": "2026-12-15T08:21:29.440Z",
+      "endedAt": "2026-12-15T08:21:29.711Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -7490,9 +7490,9 @@
         "width": 960,
         "height": 420
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=basic&lang=zh&theme=trading-light&density=comfortable&width=960&height=420&rowHeight=24",
-      "startedAt": "2026-12-15T00:35:36.785Z",
-      "endedAt": "2026-12-15T00:35:37.048Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=basic&lang=zh&theme=trading-light&density=comfortable&width=960&height=420&rowHeight=24",
+      "startedAt": "2026-12-15T08:21:29.739Z",
+      "endedAt": "2026-12-15T08:21:30.013Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -7587,9 +7587,9 @@
         "width": 960,
         "height": 420
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=basic&lang=zh&theme=trading-light&density=comfortable&width=960&height=420&rowHeight=28",
-      "startedAt": "2026-12-15T00:35:37.071Z",
-      "endedAt": "2026-12-15T00:35:37.348Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=basic&lang=zh&theme=trading-light&density=comfortable&width=960&height=420&rowHeight=28",
+      "startedAt": "2026-12-15T08:21:30.042Z",
+      "endedAt": "2026-12-15T08:21:30.314Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -7684,9 +7684,9 @@
         "width": 960,
         "height": 420
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=basic&lang=zh&theme=trading-light&density=comfortable&width=960&height=420&rowHeight=32",
-      "startedAt": "2026-12-15T00:35:37.375Z",
-      "endedAt": "2026-12-15T00:35:37.645Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=basic&lang=zh&theme=trading-light&density=comfortable&width=960&height=420&rowHeight=32",
+      "startedAt": "2026-12-15T08:21:30.343Z",
+      "endedAt": "2026-12-15T08:21:30.611Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -7781,9 +7781,9 @@
         "width": 960,
         "height": 420
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=basic&lang=zh&theme=trading-light&density=comfortable&width=960&height=420&rowHeight=40",
-      "startedAt": "2026-12-15T00:35:37.669Z",
-      "endedAt": "2026-12-15T00:35:37.929Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=basic&lang=zh&theme=trading-light&density=comfortable&width=960&height=420&rowHeight=40",
+      "startedAt": "2026-12-15T08:21:30.640Z",
+      "endedAt": "2026-12-15T08:21:30.913Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -7878,9 +7878,9 @@
         "width": 320,
         "height": 420
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=basic&lang=zh&theme=trading-dark&density=default&width=320&height=420",
-      "startedAt": "2026-12-15T00:35:37.953Z",
-      "endedAt": "2026-12-15T00:35:38.221Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=basic&lang=zh&theme=trading-dark&density=default&width=320&height=420",
+      "startedAt": "2026-12-15T08:21:30.941Z",
+      "endedAt": "2026-12-15T08:21:31.202Z",
       "viewport": {
         "width": 320,
         "height": 800
@@ -7974,9 +7974,9 @@
         "width": 320,
         "height": 420
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=basic&lang=zh&theme=trading-light&density=default&width=320&height=420",
-      "startedAt": "2026-12-15T00:35:38.244Z",
-      "endedAt": "2026-12-15T00:35:38.503Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=basic&lang=zh&theme=trading-light&density=default&width=320&height=420",
+      "startedAt": "2026-12-15T08:21:31.229Z",
+      "endedAt": "2026-12-15T08:21:31.503Z",
       "viewport": {
         "width": 320,
         "height": 800
@@ -8070,9 +8070,9 @@
         "width": 390,
         "height": 420
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=basic&lang=zh&theme=trading-dark&density=default&width=390&height=420",
-      "startedAt": "2026-12-15T00:35:38.527Z",
-      "endedAt": "2026-12-15T00:35:38.790Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=basic&lang=zh&theme=trading-dark&density=default&width=390&height=420",
+      "startedAt": "2026-12-15T08:21:31.529Z",
+      "endedAt": "2026-12-15T08:21:31.789Z",
       "viewport": {
         "width": 390,
         "height": 800
@@ -8166,9 +8166,9 @@
         "width": 390,
         "height": 420
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=basic&lang=zh&theme=trading-light&density=default&width=390&height=420",
-      "startedAt": "2026-12-15T00:35:38.813Z",
-      "endedAt": "2026-12-15T00:35:39.073Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=basic&lang=zh&theme=trading-light&density=default&width=390&height=420",
+      "startedAt": "2026-12-15T08:21:31.816Z",
+      "endedAt": "2026-12-15T08:21:32.089Z",
       "viewport": {
         "width": 390,
         "height": 800
@@ -8262,9 +8262,9 @@
         "width": 640,
         "height": 420
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=basic&lang=zh&theme=trading-dark&density=default&width=640&height=420",
-      "startedAt": "2026-12-15T00:35:39.097Z",
-      "endedAt": "2026-12-15T00:35:39.357Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=basic&lang=zh&theme=trading-dark&density=default&width=640&height=420",
+      "startedAt": "2026-12-15T08:21:32.117Z",
+      "endedAt": "2026-12-15T08:21:32.390Z",
       "viewport": {
         "width": 640,
         "height": 800
@@ -8358,9 +8358,9 @@
         "width": 640,
         "height": 420
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=basic&lang=zh&theme=trading-light&density=default&width=640&height=420",
-      "startedAt": "2026-12-15T00:35:39.381Z",
-      "endedAt": "2026-12-15T00:35:39.640Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=basic&lang=zh&theme=trading-light&density=default&width=640&height=420",
+      "startedAt": "2026-12-15T08:21:32.417Z",
+      "endedAt": "2026-12-15T08:21:32.689Z",
       "viewport": {
         "width": 640,
         "height": 800
@@ -8454,9 +8454,9 @@
         "width": 960,
         "height": 420
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=basic&lang=zh&theme=trading-dark&density=default&width=960&height=420",
-      "startedAt": "2026-12-15T00:35:39.664Z",
-      "endedAt": "2026-12-15T00:35:39.928Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=basic&lang=zh&theme=trading-dark&density=default&width=960&height=420",
+      "startedAt": "2026-12-15T08:21:32.717Z",
+      "endedAt": "2026-12-15T08:21:32.995Z",
       "viewport": {
         "width": 960,
         "height": 800
@@ -8550,9 +8550,9 @@
         "width": 960,
         "height": 420
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=basic&lang=zh&theme=trading-light&density=default&width=960&height=420",
-      "startedAt": "2026-12-15T00:35:39.952Z",
-      "endedAt": "2026-12-15T00:35:40.212Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=basic&lang=zh&theme=trading-light&density=default&width=960&height=420",
+      "startedAt": "2026-12-15T08:21:33.023Z",
+      "endedAt": "2026-12-15T08:21:33.313Z",
       "viewport": {
         "width": 960,
         "height": 800
@@ -8646,9 +8646,9 @@
         "width": 1440,
         "height": 420
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=basic&lang=zh&theme=trading-dark&density=default&width=1440&height=420",
-      "startedAt": "2026-12-15T00:35:40.235Z",
-      "endedAt": "2026-12-15T00:35:40.502Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=basic&lang=zh&theme=trading-dark&density=default&width=1440&height=420",
+      "startedAt": "2026-12-15T08:21:33.339Z",
+      "endedAt": "2026-12-15T08:21:33.624Z",
       "viewport": {
         "width": 1440,
         "height": 800
@@ -8742,9 +8742,9 @@
         "width": 1440,
         "height": 420
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=basic&lang=zh&theme=trading-light&density=default&width=1440&height=420",
-      "startedAt": "2026-12-15T00:35:40.526Z",
-      "endedAt": "2026-12-15T00:35:40.802Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=basic&lang=zh&theme=trading-light&density=default&width=1440&height=420",
+      "startedAt": "2026-12-15T08:21:33.651Z",
+      "endedAt": "2026-12-15T08:21:33.935Z",
       "viewport": {
         "width": 1440,
         "height": 800
@@ -8838,9 +8838,9 @@
         "width": 1280,
         "height": 520
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=sizes&lang=zh&theme=trading-dark&density=default&width=1280&height=520&rows=0",
-      "startedAt": "2026-12-15T00:35:40.826Z",
-      "endedAt": "2026-12-15T00:35:41.097Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=sizes&lang=zh&theme=trading-dark&density=default&width=1280&height=520&rows=0",
+      "startedAt": "2026-12-15T08:21:33.962Z",
+      "endedAt": "2026-12-15T08:21:34.232Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -8937,9 +8937,9 @@
         "width": 1280,
         "height": 520
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=sizes&lang=zh&theme=trading-light&density=default&width=1280&height=520&rows=0",
-      "startedAt": "2026-12-15T00:35:41.121Z",
-      "endedAt": "2026-12-15T00:35:41.380Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=sizes&lang=zh&theme=trading-light&density=default&width=1280&height=520&rows=0",
+      "startedAt": "2026-12-15T08:21:34.258Z",
+      "endedAt": "2026-12-15T08:21:34.530Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -9036,9 +9036,9 @@
         "width": 1280,
         "height": 520
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=sizes&lang=zh&theme=trading-dark&density=default&width=1280&height=520&rows=1",
-      "startedAt": "2026-12-15T00:35:41.404Z",
-      "endedAt": "2026-12-15T00:35:41.665Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=sizes&lang=zh&theme=trading-dark&density=default&width=1280&height=520&rows=1",
+      "startedAt": "2026-12-15T08:21:34.558Z",
+      "endedAt": "2026-12-15T08:21:34.831Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -9138,9 +9138,9 @@
         "width": 1280,
         "height": 520
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=sizes&lang=zh&theme=trading-light&density=default&width=1280&height=520&rows=1",
-      "startedAt": "2026-12-15T00:35:41.689Z",
-      "endedAt": "2026-12-15T00:35:41.964Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=sizes&lang=zh&theme=trading-light&density=default&width=1280&height=520&rows=1",
+      "startedAt": "2026-12-15T08:21:34.858Z",
+      "endedAt": "2026-12-15T08:21:35.131Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -9240,9 +9240,9 @@
         "width": 1280,
         "height": 520
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=sizes&lang=zh&theme=trading-dark&density=default&width=1280&height=520&rows=10",
-      "startedAt": "2026-12-15T00:35:41.988Z",
-      "endedAt": "2026-12-15T00:35:42.268Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=sizes&lang=zh&theme=trading-dark&density=default&width=1280&height=520&rows=10",
+      "startedAt": "2026-12-15T08:21:35.158Z",
+      "endedAt": "2026-12-15T08:21:35.436Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -9342,9 +9342,9 @@
         "width": 1280,
         "height": 520
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=sizes&lang=zh&theme=trading-light&density=default&width=1280&height=520&rows=10",
-      "startedAt": "2026-12-15T00:35:42.292Z",
-      "endedAt": "2026-12-15T00:35:42.568Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=sizes&lang=zh&theme=trading-light&density=default&width=1280&height=520&rows=10",
+      "startedAt": "2026-12-15T08:21:35.463Z",
+      "endedAt": "2026-12-15T08:21:35.752Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -9444,9 +9444,9 @@
         "width": 1280,
         "height": 520
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=sizes&lang=zh&theme=trading-dark&density=default&width=1280&height=520&rows=10000&rowHeight=28",
-      "startedAt": "2026-12-15T00:35:42.592Z",
-      "endedAt": "2026-12-15T00:35:42.912Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=sizes&lang=zh&theme=trading-dark&density=default&width=1280&height=520&rows=10000&rowHeight=28",
+      "startedAt": "2026-12-15T08:21:35.780Z",
+      "endedAt": "2026-12-15T08:21:36.131Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -9546,9 +9546,9 @@
         "width": 1280,
         "height": 520
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=sizes&lang=zh&theme=trading-light&density=default&width=1280&height=520&rows=10000&rowHeight=28",
-      "startedAt": "2026-12-15T00:35:42.936Z",
-      "endedAt": "2026-12-15T00:35:43.262Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=sizes&lang=zh&theme=trading-light&density=default&width=1280&height=520&rows=10000&rowHeight=28",
+      "startedAt": "2026-12-15T08:21:36.159Z",
+      "endedAt": "2026-12-15T08:21:36.513Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -9648,9 +9648,9 @@
         "width": 1280,
         "height": 520
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=sizes&lang=zh&theme=trading-dark&density=default&width=1280&height=520&rows=100000&rowHeight=28",
-      "startedAt": "2026-12-15T00:35:43.287Z",
-      "endedAt": "2026-12-15T00:35:43.716Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=sizes&lang=zh&theme=trading-dark&density=default&width=1280&height=520&rows=100000&rowHeight=28",
+      "startedAt": "2026-12-15T08:21:36.542Z",
+      "endedAt": "2026-12-15T08:21:37.014Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -9750,9 +9750,9 @@
         "width": 1280,
         "height": 520
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=sizes&lang=zh&theme=trading-light&density=default&width=1280&height=520&rows=100000&rowHeight=28",
-      "startedAt": "2026-12-15T00:35:43.741Z",
-      "endedAt": "2026-12-15T00:35:44.179Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=sizes&lang=zh&theme=trading-light&density=default&width=1280&height=520&rows=100000&rowHeight=28",
+      "startedAt": "2026-12-15T08:21:37.042Z",
+      "endedAt": "2026-12-15T08:21:37.513Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -9852,9 +9852,9 @@
         "width": 1280,
         "height": 520
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=sizes&lang=zh&theme=trading-dark&density=default&width=1280&height=520&rows=100000&rowHeight=28",
-      "startedAt": "2026-12-15T00:35:44.204Z",
-      "endedAt": "2026-12-15T00:35:44.797Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=sizes&lang=zh&theme=trading-dark&density=default&width=1280&height=520&rows=100000&rowHeight=28",
+      "startedAt": "2026-12-15T08:21:37.541Z",
+      "endedAt": "2026-12-15T08:21:38.165Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -9954,9 +9954,9 @@
         "width": 1280,
         "height": 520
       },
-      "url": "http://127.0.0.1:4310/?mode=showcase&scene=sizes&lang=zh&theme=trading-light&density=default&width=1280&height=520&rows=100000&rowHeight=28",
-      "startedAt": "2026-12-15T00:35:44.823Z",
-      "endedAt": "2026-12-15T00:35:45.431Z",
+      "url": "http://127.0.0.1:14710/?mode=showcase&scene=sizes&lang=zh&theme=trading-light&density=default&width=1280&height=520&rows=100000&rowHeight=28",
+      "startedAt": "2026-12-15T08:21:38.192Z",
+      "endedAt": "2026-12-15T08:21:38.814Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -10050,15 +10050,15 @@
       "order": 96,
       "file": "docs-data-grid-page__zh__trading-dark__compact__1440x900__full.png",
       "name": "docs-data-grid-page__zh__trading-dark__compact__1440x900__full",
-      "sha256": "7ec06662cae34d6919d16e188ad4bbf68016dbf8e658b17c7cb337887ba662e0",
-      "bytes": 964957,
+      "sha256": "cf10e555380914da3b87189ce5b5addd1e94f908fbc4f5bad28d88c03473ba71",
+      "bytes": 965050,
       "pixels": {
         "width": 1440,
         "height": 7414
       },
-      "url": "http://127.0.0.1:4190/components/data-grid/",
-      "startedAt": "2026-12-15T00:35:45.459Z",
-      "endedAt": "2026-12-15T00:35:46.359Z",
+      "url": "http://127.0.0.1:14290/components/data-grid/",
+      "startedAt": "2026-12-15T08:21:38.844Z",
+      "endedAt": "2026-12-15T08:21:39.829Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -10066,9 +10066,7 @@
       "deviceScaleFactor": 1,
       "browser": "Playwright Chromium 140.0.7339.16",
       "sourceSha": "5d2ce999990d53d77396937b6df602fb64682de9",
-      "pageErrors": [
-        "Cannot destructure property 'theme' of 'undefined' as it is undefined."
-      ],
+      "pageErrors": [],
       "consoleErrors": [],
       "surface": "docs-site",
       "scene": "docs-data-grid-page",
@@ -10108,9 +10106,9 @@
         "width": 1440,
         "height": 7414
       },
-      "url": "http://127.0.0.1:4190/components/data-grid/",
-      "startedAt": "2026-12-15T00:35:46.384Z",
-      "endedAt": "2026-12-15T00:35:47.276Z",
+      "url": "http://127.0.0.1:14290/components/data-grid/",
+      "startedAt": "2026-12-15T08:21:39.861Z",
+      "endedAt": "2026-12-15T08:21:40.827Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -10118,9 +10116,7 @@
       "deviceScaleFactor": 1,
       "browser": "Playwright Chromium 140.0.7339.16",
       "sourceSha": "5d2ce999990d53d77396937b6df602fb64682de9",
-      "pageErrors": [
-        "Cannot destructure property 'theme' of 'undefined' as it is undefined."
-      ],
+      "pageErrors": [],
       "consoleErrors": [],
       "surface": "docs-site",
       "scene": "docs-data-grid-page",
@@ -10154,15 +10150,15 @@
       "order": 98,
       "file": "docs-data-grid-page__zh__trading-dark__comfortable__1440x900__full.png",
       "name": "docs-data-grid-page__zh__trading-dark__comfortable__1440x900__full",
-      "sha256": "7ec06662cae34d6919d16e188ad4bbf68016dbf8e658b17c7cb337887ba662e0",
-      "bytes": 964957,
+      "sha256": "1da60f90d050cac660c9225e0d81ada3e2ab6308e4aa25df10e320fc216f1f07",
+      "bytes": 964985,
       "pixels": {
         "width": 1440,
         "height": 7414
       },
-      "url": "http://127.0.0.1:4190/components/data-grid/",
-      "startedAt": "2026-12-15T00:35:47.302Z",
-      "endedAt": "2026-12-15T00:35:48.194Z",
+      "url": "http://127.0.0.1:14290/components/data-grid/",
+      "startedAt": "2026-12-15T08:21:40.858Z",
+      "endedAt": "2026-12-15T08:21:41.810Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -10170,9 +10166,7 @@
       "deviceScaleFactor": 1,
       "browser": "Playwright Chromium 140.0.7339.16",
       "sourceSha": "5d2ce999990d53d77396937b6df602fb64682de9",
-      "pageErrors": [
-        "Cannot destructure property 'theme' of 'undefined' as it is undefined."
-      ],
+      "pageErrors": [],
       "consoleErrors": [],
       "surface": "docs-site",
       "scene": "docs-data-grid-page",
@@ -10206,15 +10200,15 @@
       "order": 99,
       "file": "docs-data-grid-page__zh__trading-light__compact__1440x900__full.png",
       "name": "docs-data-grid-page__zh__trading-light__compact__1440x900__full",
-      "sha256": "7ec06662cae34d6919d16e188ad4bbf68016dbf8e658b17c7cb337887ba662e0",
-      "bytes": 964957,
+      "sha256": "ff686a931086ef573cc9371e5dcf361a8f28d83cde0a203920ed9c1e5e4f0263",
+      "bytes": 931513,
       "pixels": {
         "width": 1440,
         "height": 7414
       },
-      "url": "http://127.0.0.1:4190/components/data-grid/",
-      "startedAt": "2026-12-15T00:35:48.220Z",
-      "endedAt": "2026-12-15T00:35:49.093Z",
+      "url": "http://127.0.0.1:14290/components/data-grid/",
+      "startedAt": "2026-12-15T08:21:41.840Z",
+      "endedAt": "2026-12-15T08:21:42.792Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -10222,9 +10216,7 @@
       "deviceScaleFactor": 1,
       "browser": "Playwright Chromium 140.0.7339.16",
       "sourceSha": "5d2ce999990d53d77396937b6df602fb64682de9",
-      "pageErrors": [
-        "Cannot destructure property 'theme' of 'undefined' as it is undefined."
-      ],
+      "pageErrors": [],
       "consoleErrors": [],
       "surface": "docs-site",
       "scene": "docs-data-grid-page",
@@ -10244,7 +10236,7 @@
         },
         "targetRect": null,
         "title": "数据网格 · XUI",
-        "dataTheme": "trading-dark",
+        "dataTheme": "trading-light",
         "examples": [
           "docs-example-data-grid-basic",
           "docs-example-data-grid-columns",
@@ -10258,15 +10250,15 @@
       "order": 100,
       "file": "docs-data-grid-page__zh__trading-light__default__1440x900__full.png",
       "name": "docs-data-grid-page__zh__trading-light__default__1440x900__full",
-      "sha256": "7ec06662cae34d6919d16e188ad4bbf68016dbf8e658b17c7cb337887ba662e0",
-      "bytes": 964957,
+      "sha256": "b0a1a3bc7a7aa28bba8ed76b6880626d00222d14b9a75b37eda27678de1a80b9",
+      "bytes": 931423,
       "pixels": {
         "width": 1440,
         "height": 7414
       },
-      "url": "http://127.0.0.1:4190/components/data-grid/",
-      "startedAt": "2026-12-15T00:35:49.118Z",
-      "endedAt": "2026-12-15T00:35:49.994Z",
+      "url": "http://127.0.0.1:14290/components/data-grid/",
+      "startedAt": "2026-12-15T08:21:42.822Z",
+      "endedAt": "2026-12-15T08:21:43.778Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -10274,9 +10266,7 @@
       "deviceScaleFactor": 1,
       "browser": "Playwright Chromium 140.0.7339.16",
       "sourceSha": "5d2ce999990d53d77396937b6df602fb64682de9",
-      "pageErrors": [
-        "Cannot destructure property 'theme' of 'undefined' as it is undefined."
-      ],
+      "pageErrors": [],
       "consoleErrors": [],
       "surface": "docs-site",
       "scene": "docs-data-grid-page",
@@ -10296,7 +10286,7 @@
         },
         "targetRect": null,
         "title": "数据网格 · XUI",
-        "dataTheme": "trading-dark",
+        "dataTheme": "trading-light",
         "examples": [
           "docs-example-data-grid-basic",
           "docs-example-data-grid-columns",
@@ -10310,15 +10300,15 @@
       "order": 101,
       "file": "docs-data-grid-page__zh__trading-light__comfortable__1440x900__full.png",
       "name": "docs-data-grid-page__zh__trading-light__comfortable__1440x900__full",
-      "sha256": "7ec06662cae34d6919d16e188ad4bbf68016dbf8e658b17c7cb337887ba662e0",
-      "bytes": 964957,
+      "sha256": "af726cba0a0cb6bbd9e56a3032264a2fd47d4dcfd6f8dda8be4d8358a0da8ae5",
+      "bytes": 931454,
       "pixels": {
         "width": 1440,
         "height": 7414
       },
-      "url": "http://127.0.0.1:4190/components/data-grid/",
-      "startedAt": "2026-12-15T00:35:50.020Z",
-      "endedAt": "2026-12-15T00:35:50.909Z",
+      "url": "http://127.0.0.1:14290/components/data-grid/",
+      "startedAt": "2026-12-15T08:21:43.808Z",
+      "endedAt": "2026-12-15T08:21:44.782Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -10326,9 +10316,7 @@
       "deviceScaleFactor": 1,
       "browser": "Playwright Chromium 140.0.7339.16",
       "sourceSha": "5d2ce999990d53d77396937b6df602fb64682de9",
-      "pageErrors": [
-        "Cannot destructure property 'theme' of 'undefined' as it is undefined."
-      ],
+      "pageErrors": [],
       "consoleErrors": [],
       "surface": "docs-site",
       "scene": "docs-data-grid-page",
@@ -10348,7 +10336,7 @@
         },
         "targetRect": null,
         "title": "数据网格 · XUI",
-        "dataTheme": "trading-dark",
+        "dataTheme": "trading-light",
         "examples": [
           "docs-example-data-grid-basic",
           "docs-example-data-grid-columns",
@@ -10362,15 +10350,15 @@
       "order": 102,
       "file": "docs-data-grid-page__en__trading-dark__compact__1440x900__full.png",
       "name": "docs-data-grid-page__en__trading-dark__compact__1440x900__full",
-      "sha256": "d5657932d981a92860581f18118b9664949757aa32e9a4e0c51c86a4ee182d2e",
-      "bytes": 902384,
+      "sha256": "9da756bf61d6d5877f4ab5cd90299fe5b5bacca10c35d51bc58ceff5a6f14a41",
+      "bytes": 902432,
       "pixels": {
         "width": 1440,
         "height": 7626
       },
-      "url": "http://127.0.0.1:4190/en/components/data-grid/",
-      "startedAt": "2026-12-15T00:35:50.935Z",
-      "endedAt": "2026-12-15T00:35:51.671Z",
+      "url": "http://127.0.0.1:14290/en/components/data-grid/",
+      "startedAt": "2026-12-15T08:21:44.813Z",
+      "endedAt": "2026-12-15T08:21:45.615Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -10378,9 +10366,7 @@
       "deviceScaleFactor": 1,
       "browser": "Playwright Chromium 140.0.7339.16",
       "sourceSha": "5d2ce999990d53d77396937b6df602fb64682de9",
-      "pageErrors": [
-        "Cannot destructure property 'theme' of 'undefined' as it is undefined."
-      ],
+      "pageErrors": [],
       "consoleErrors": [],
       "surface": "docs-site",
       "scene": "docs-data-grid-page",
@@ -10420,9 +10406,9 @@
         "width": 1440,
         "height": 7626
       },
-      "url": "http://127.0.0.1:4190/en/components/data-grid/",
-      "startedAt": "2026-12-15T00:35:51.697Z",
-      "endedAt": "2026-12-15T00:35:52.406Z",
+      "url": "http://127.0.0.1:14290/en/components/data-grid/",
+      "startedAt": "2026-12-15T08:21:45.653Z",
+      "endedAt": "2026-12-15T08:21:46.475Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -10430,9 +10416,7 @@
       "deviceScaleFactor": 1,
       "browser": "Playwright Chromium 140.0.7339.16",
       "sourceSha": "5d2ce999990d53d77396937b6df602fb64682de9",
-      "pageErrors": [
-        "Cannot destructure property 'theme' of 'undefined' as it is undefined."
-      ],
+      "pageErrors": [],
       "consoleErrors": [],
       "surface": "docs-site",
       "scene": "docs-data-grid-page",
@@ -10466,15 +10450,15 @@
       "order": 104,
       "file": "docs-data-grid-page__en__trading-dark__comfortable__1440x900__full.png",
       "name": "docs-data-grid-page__en__trading-dark__comfortable__1440x900__full",
-      "sha256": "d5657932d981a92860581f18118b9664949757aa32e9a4e0c51c86a4ee182d2e",
-      "bytes": 902384,
+      "sha256": "78ebe2d040352d3a3330fd72fcb0fe042a162fcaeadda59be0f331ee43700d10",
+      "bytes": 902616,
       "pixels": {
         "width": 1440,
         "height": 7626
       },
-      "url": "http://127.0.0.1:4190/en/components/data-grid/",
-      "startedAt": "2026-12-15T00:35:52.435Z",
-      "endedAt": "2026-12-15T00:35:53.141Z",
+      "url": "http://127.0.0.1:14290/en/components/data-grid/",
+      "startedAt": "2026-12-15T08:21:46.503Z",
+      "endedAt": "2026-12-15T08:21:47.304Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -10482,9 +10466,7 @@
       "deviceScaleFactor": 1,
       "browser": "Playwright Chromium 140.0.7339.16",
       "sourceSha": "5d2ce999990d53d77396937b6df602fb64682de9",
-      "pageErrors": [
-        "Cannot destructure property 'theme' of 'undefined' as it is undefined."
-      ],
+      "pageErrors": [],
       "consoleErrors": [],
       "surface": "docs-site",
       "scene": "docs-data-grid-page",
@@ -10518,15 +10500,15 @@
       "order": 105,
       "file": "docs-data-grid-page__en__trading-light__compact__1440x900__full.png",
       "name": "docs-data-grid-page__en__trading-light__compact__1440x900__full",
-      "sha256": "d5657932d981a92860581f18118b9664949757aa32e9a4e0c51c86a4ee182d2e",
-      "bytes": 902384,
+      "sha256": "262e36dc9507eec7e0e43d8ce5950f53e69d1b2362968acd7a0fd06bfc2c5848",
+      "bytes": 870350,
       "pixels": {
         "width": 1440,
         "height": 7626
       },
-      "url": "http://127.0.0.1:4190/en/components/data-grid/",
-      "startedAt": "2026-12-15T00:35:53.166Z",
-      "endedAt": "2026-12-15T00:35:53.908Z",
+      "url": "http://127.0.0.1:14290/en/components/data-grid/",
+      "startedAt": "2026-12-15T08:21:47.341Z",
+      "endedAt": "2026-12-15T08:21:48.151Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -10534,9 +10516,7 @@
       "deviceScaleFactor": 1,
       "browser": "Playwright Chromium 140.0.7339.16",
       "sourceSha": "5d2ce999990d53d77396937b6df602fb64682de9",
-      "pageErrors": [
-        "Cannot destructure property 'theme' of 'undefined' as it is undefined."
-      ],
+      "pageErrors": [],
       "consoleErrors": [],
       "surface": "docs-site",
       "scene": "docs-data-grid-page",
@@ -10556,7 +10536,7 @@
         },
         "targetRect": null,
         "title": "DataGrid · XUI",
-        "dataTheme": "trading-dark",
+        "dataTheme": "trading-light",
         "examples": [
           "docs-example-data-grid-basic",
           "docs-example-data-grid-columns",
@@ -10570,15 +10550,15 @@
       "order": 106,
       "file": "docs-data-grid-page__en__trading-light__default__1440x900__full.png",
       "name": "docs-data-grid-page__en__trading-light__default__1440x900__full",
-      "sha256": "d5657932d981a92860581f18118b9664949757aa32e9a4e0c51c86a4ee182d2e",
-      "bytes": 902384,
+      "sha256": "5f8e30fe9ff0a1d5041c1609a13ff36cc5d617f193f3fbcdbb36fa800f778edd",
+      "bytes": 870144,
       "pixels": {
         "width": 1440,
         "height": 7626
       },
-      "url": "http://127.0.0.1:4190/en/components/data-grid/",
-      "startedAt": "2026-12-15T00:35:53.933Z",
-      "endedAt": "2026-12-15T00:35:54.658Z",
+      "url": "http://127.0.0.1:14290/en/components/data-grid/",
+      "startedAt": "2026-12-15T08:21:48.181Z",
+      "endedAt": "2026-12-15T08:21:48.980Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -10586,9 +10566,7 @@
       "deviceScaleFactor": 1,
       "browser": "Playwright Chromium 140.0.7339.16",
       "sourceSha": "5d2ce999990d53d77396937b6df602fb64682de9",
-      "pageErrors": [
-        "Cannot destructure property 'theme' of 'undefined' as it is undefined."
-      ],
+      "pageErrors": [],
       "consoleErrors": [],
       "surface": "docs-site",
       "scene": "docs-data-grid-page",
@@ -10608,7 +10586,7 @@
         },
         "targetRect": null,
         "title": "DataGrid · XUI",
-        "dataTheme": "trading-dark",
+        "dataTheme": "trading-light",
         "examples": [
           "docs-example-data-grid-basic",
           "docs-example-data-grid-columns",
@@ -10622,15 +10600,15 @@
       "order": 107,
       "file": "docs-data-grid-page__en__trading-light__comfortable__1440x900__full.png",
       "name": "docs-data-grid-page__en__trading-light__comfortable__1440x900__full",
-      "sha256": "d5657932d981a92860581f18118b9664949757aa32e9a4e0c51c86a4ee182d2e",
-      "bytes": 902384,
+      "sha256": "b653d74fdca633e0c6d41be01c8933a5dae4930ddf99df69b40749a327c7dc05",
+      "bytes": 870524,
       "pixels": {
         "width": 1440,
         "height": 7626
       },
-      "url": "http://127.0.0.1:4190/en/components/data-grid/",
-      "startedAt": "2026-12-15T00:35:54.684Z",
-      "endedAt": "2026-12-15T00:35:55.406Z",
+      "url": "http://127.0.0.1:14290/en/components/data-grid/",
+      "startedAt": "2026-12-15T08:21:49.012Z",
+      "endedAt": "2026-12-15T08:21:49.806Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -10638,9 +10616,7 @@
       "deviceScaleFactor": 1,
       "browser": "Playwright Chromium 140.0.7339.16",
       "sourceSha": "5d2ce999990d53d77396937b6df602fb64682de9",
-      "pageErrors": [
-        "Cannot destructure property 'theme' of 'undefined' as it is undefined."
-      ],
+      "pageErrors": [],
       "consoleErrors": [],
       "surface": "docs-site",
       "scene": "docs-data-grid-page",
@@ -10660,7 +10636,7 @@
         },
         "targetRect": null,
         "title": "DataGrid · XUI",
-        "dataTheme": "trading-dark",
+        "dataTheme": "trading-light",
         "examples": [
           "docs-example-data-grid-basic",
           "docs-example-data-grid-columns",
@@ -10680,9 +10656,9 @@
         "width": 390,
         "height": 9075
       },
-      "url": "http://127.0.0.1:4190/components/data-grid/",
-      "startedAt": "2026-12-15T00:35:55.431Z",
-      "endedAt": "2026-12-15T00:35:56.054Z",
+      "url": "http://127.0.0.1:14290/components/data-grid/",
+      "startedAt": "2026-12-15T08:21:49.835Z",
+      "endedAt": "2026-12-15T08:21:50.534Z",
       "viewport": {
         "width": 390,
         "height": 844
@@ -10690,9 +10666,7 @@
       "deviceScaleFactor": 1,
       "browser": "Playwright Chromium 140.0.7339.16",
       "sourceSha": "5d2ce999990d53d77396937b6df602fb64682de9",
-      "pageErrors": [
-        "Cannot destructure property 'theme' of 'undefined' as it is undefined."
-      ],
+      "pageErrors": [],
       "consoleErrors": [],
       "surface": "docs-site",
       "scene": "docs-data-grid-page-narrow",
@@ -10725,9 +10699,9 @@
         "width": 390,
         "height": 9601
       },
-      "url": "http://127.0.0.1:4190/en/components/data-grid/",
-      "startedAt": "2026-12-15T00:35:56.079Z",
-      "endedAt": "2026-12-15T00:35:56.587Z",
+      "url": "http://127.0.0.1:14290/en/components/data-grid/",
+      "startedAt": "2026-12-15T08:21:50.562Z",
+      "endedAt": "2026-12-15T08:21:51.135Z",
       "viewport": {
         "width": 390,
         "height": 844
@@ -10735,9 +10709,7 @@
       "deviceScaleFactor": 1,
       "browser": "Playwright Chromium 140.0.7339.16",
       "sourceSha": "5d2ce999990d53d77396937b6df602fb64682de9",
-      "pageErrors": [
-        "Cannot destructure property 'theme' of 'undefined' as it is undefined."
-      ],
+      "pageErrors": [],
       "consoleErrors": [],
       "surface": "docs-site",
       "scene": "docs-data-grid-page-narrow",
@@ -10764,15 +10736,15 @@
       "order": 110,
       "file": "docs-workbench-grid__zh__trading-dark__compact__1440x900__state.png",
       "name": "docs-workbench-grid__zh__trading-dark__compact__1440x900__state",
-      "sha256": "9d5beb582669545c8c1e6524a830de28b53b47ab8b1d3cc0b0bd9facf24bd752",
-      "bytes": 60506,
+      "sha256": "931d9c4c9f4dc979f3e8c93b542845fe46fa6ee44b487c97a6e474e864318c3e",
+      "bytes": 60654,
       "pixels": {
         "width": 960,
-        "height": 505
+        "height": 501
       },
-      "url": "http://127.0.0.1:4190/design-system/",
-      "startedAt": "2026-12-15T00:35:56.612Z",
-      "endedAt": "2026-12-15T00:35:57.787Z",
+      "url": "http://127.0.0.1:14290/design-system/",
+      "startedAt": "2026-12-15T08:21:51.166Z",
+      "endedAt": "2026-12-15T08:21:52.516Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -10780,9 +10752,7 @@
       "deviceScaleFactor": 1,
       "browser": "Playwright Chromium 140.0.7339.16",
       "sourceSha": "5d2ce999990d53d77396937b6df602fb64682de9",
-      "pageErrors": [
-        "Cannot destructure property 'theme' of 'undefined' as it is undefined."
-      ],
+      "pageErrors": [],
       "consoleErrors": [],
       "surface": "docs-site",
       "scene": "design-system-workbench",
@@ -10815,9 +10785,9 @@
         "width": 960,
         "height": 505
       },
-      "url": "http://127.0.0.1:4190/design-system/",
-      "startedAt": "2026-12-15T00:35:57.812Z",
-      "endedAt": "2026-12-15T00:35:58.983Z",
+      "url": "http://127.0.0.1:14290/design-system/",
+      "startedAt": "2026-12-15T08:21:52.546Z",
+      "endedAt": "2026-12-15T08:21:53.902Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -10825,9 +10795,7 @@
       "deviceScaleFactor": 1,
       "browser": "Playwright Chromium 140.0.7339.16",
       "sourceSha": "5d2ce999990d53d77396937b6df602fb64682de9",
-      "pageErrors": [
-        "Cannot destructure property 'theme' of 'undefined' as it is undefined."
-      ],
+      "pageErrors": [],
       "consoleErrors": [],
       "surface": "docs-site",
       "scene": "design-system-workbench",
@@ -10854,15 +10822,15 @@
       "order": 112,
       "file": "docs-workbench-grid__zh__trading-dark__comfortable__1440x900__state.png",
       "name": "docs-workbench-grid__zh__trading-dark__comfortable__1440x900__state",
-      "sha256": "9d5beb582669545c8c1e6524a830de28b53b47ab8b1d3cc0b0bd9facf24bd752",
-      "bytes": 60506,
+      "sha256": "91063247a8858527049af27ff54124bd0cc9f0715fb89eeda423dc7653f407aa",
+      "bytes": 60272,
       "pixels": {
         "width": 960,
-        "height": 505
+        "height": 509
       },
-      "url": "http://127.0.0.1:4190/design-system/",
-      "startedAt": "2026-12-15T00:35:59.008Z",
-      "endedAt": "2026-12-15T00:36:00.149Z",
+      "url": "http://127.0.0.1:14290/design-system/",
+      "startedAt": "2026-12-15T08:21:53.933Z",
+      "endedAt": "2026-12-15T08:21:55.267Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -10870,9 +10838,7 @@
       "deviceScaleFactor": 1,
       "browser": "Playwright Chromium 140.0.7339.16",
       "sourceSha": "5d2ce999990d53d77396937b6df602fb64682de9",
-      "pageErrors": [
-        "Cannot destructure property 'theme' of 'undefined' as it is undefined."
-      ],
+      "pageErrors": [],
       "consoleErrors": [],
       "surface": "docs-site",
       "scene": "design-system-workbench",
@@ -10899,15 +10865,15 @@
       "order": 113,
       "file": "docs-workbench-grid__zh__trading-light__compact__1440x900__state.png",
       "name": "docs-workbench-grid__zh__trading-light__compact__1440x900__state",
-      "sha256": "9d5beb582669545c8c1e6524a830de28b53b47ab8b1d3cc0b0bd9facf24bd752",
-      "bytes": 60506,
+      "sha256": "e00cbf765aad2a644408d5414aa1525cd8eb074c165077ba65d5e6ac7d8a90e0",
+      "bytes": 60091,
       "pixels": {
         "width": 960,
-        "height": 505
+        "height": 501
       },
-      "url": "http://127.0.0.1:4190/design-system/",
-      "startedAt": "2026-12-15T00:36:00.173Z",
-      "endedAt": "2026-12-15T00:36:01.353Z",
+      "url": "http://127.0.0.1:14290/design-system/",
+      "startedAt": "2026-12-15T08:21:55.297Z",
+      "endedAt": "2026-12-15T08:21:56.619Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -10915,9 +10881,7 @@
       "deviceScaleFactor": 1,
       "browser": "Playwright Chromium 140.0.7339.16",
       "sourceSha": "5d2ce999990d53d77396937b6df602fb64682de9",
-      "pageErrors": [
-        "Cannot destructure property 'theme' of 'undefined' as it is undefined."
-      ],
+      "pageErrors": [],
       "consoleErrors": [],
       "surface": "docs-site",
       "scene": "design-system-workbench",
@@ -10937,22 +10901,22 @@
         },
         "targetRect": null,
         "title": "设计系统 · XUI",
-        "dataTheme": "trading-dark"
+        "dataTheme": "trading-light"
       }
     },
     {
       "order": 114,
       "file": "docs-workbench-grid__zh__trading-light__default__1440x900__state.png",
       "name": "docs-workbench-grid__zh__trading-light__default__1440x900__state",
-      "sha256": "9d5beb582669545c8c1e6524a830de28b53b47ab8b1d3cc0b0bd9facf24bd752",
-      "bytes": 60506,
+      "sha256": "0cb5db9cc9d313c40b34937eef059ac14524f8f8061ebc93023fe4c224ae1e14",
+      "bytes": 59800,
       "pixels": {
         "width": 960,
         "height": 505
       },
-      "url": "http://127.0.0.1:4190/design-system/",
-      "startedAt": "2026-12-15T00:36:01.377Z",
-      "endedAt": "2026-12-15T00:36:02.516Z",
+      "url": "http://127.0.0.1:14290/design-system/",
+      "startedAt": "2026-12-15T08:21:56.650Z",
+      "endedAt": "2026-12-15T08:21:57.988Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -10960,9 +10924,7 @@
       "deviceScaleFactor": 1,
       "browser": "Playwright Chromium 140.0.7339.16",
       "sourceSha": "5d2ce999990d53d77396937b6df602fb64682de9",
-      "pageErrors": [
-        "Cannot destructure property 'theme' of 'undefined' as it is undefined."
-      ],
+      "pageErrors": [],
       "consoleErrors": [],
       "surface": "docs-site",
       "scene": "design-system-workbench",
@@ -10982,22 +10944,22 @@
         },
         "targetRect": null,
         "title": "设计系统 · XUI",
-        "dataTheme": "trading-dark"
+        "dataTheme": "trading-light"
       }
     },
     {
       "order": 115,
       "file": "docs-workbench-grid__zh__trading-light__comfortable__1440x900__state.png",
       "name": "docs-workbench-grid__zh__trading-light__comfortable__1440x900__state",
-      "sha256": "9d5beb582669545c8c1e6524a830de28b53b47ab8b1d3cc0b0bd9facf24bd752",
-      "bytes": 60506,
+      "sha256": "142b361ec9df3980d75a040463679987fa907151876eef53cd3d2f970a6cd278",
+      "bytes": 59728,
       "pixels": {
         "width": 960,
-        "height": 505
+        "height": 509
       },
-      "url": "http://127.0.0.1:4190/design-system/",
-      "startedAt": "2026-12-15T00:36:02.541Z",
-      "endedAt": "2026-12-15T00:36:03.716Z",
+      "url": "http://127.0.0.1:14290/design-system/",
+      "startedAt": "2026-12-15T08:21:58.018Z",
+      "endedAt": "2026-12-15T08:21:59.337Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -11005,9 +10967,7 @@
       "deviceScaleFactor": 1,
       "browser": "Playwright Chromium 140.0.7339.16",
       "sourceSha": "5d2ce999990d53d77396937b6df602fb64682de9",
-      "pageErrors": [
-        "Cannot destructure property 'theme' of 'undefined' as it is undefined."
-      ],
+      "pageErrors": [],
       "consoleErrors": [],
       "surface": "docs-site",
       "scene": "design-system-workbench",
@@ -11027,7 +10987,7 @@
         },
         "targetRect": null,
         "title": "设计系统 · XUI",
-        "dataTheme": "trading-dark"
+        "dataTheme": "trading-light"
       }
     },
     {
@@ -11040,9 +11000,9 @@
         "width": 1440,
         "height": 669
       },
-      "url": "http://127.0.0.1:4173/?theme=trading-dark",
-      "startedAt": "2026-12-15T00:36:03.740Z",
-      "endedAt": "2026-12-15T00:36:04.176Z",
+      "url": "http://127.0.0.1:14273/?theme=trading-dark",
+      "startedAt": "2026-12-15T08:21:59.366Z",
+      "endedAt": "2026-12-15T08:21:59.845Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -11085,9 +11045,9 @@
         "width": 1440,
         "height": 669
       },
-      "url": "http://127.0.0.1:4173/?theme=trading-light",
-      "startedAt": "2026-12-15T00:36:04.200Z",
-      "endedAt": "2026-12-15T00:36:04.626Z",
+      "url": "http://127.0.0.1:14273/?theme=trading-light",
+      "startedAt": "2026-12-15T08:21:59.875Z",
+      "endedAt": "2026-12-15T08:22:00.362Z",
       "viewport": {
         "width": 1440,
         "height": 900
@@ -11130,9 +11090,9 @@
         "width": 1440,
         "height": 669
       },
-      "url": "http://127.0.0.1:4173/?theme=trading-dark&empty=1",
-      "startedAt": "2026-12-15T00:36:04.651Z",
-      "endedAt": "2026-12-15T00:36:05.056Z",
+      "url": "http://127.0.0.1:14273/?theme=trading-dark&empty=1",
+      "startedAt": "2026-12-15T08:22:00.391Z",
+      "endedAt": "2026-12-15T08:22:00.841Z",
       "viewport": {
         "width": 1440,
         "height": 900

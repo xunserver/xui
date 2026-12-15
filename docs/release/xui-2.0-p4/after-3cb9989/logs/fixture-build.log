@@ -1,0 +1,33 @@
+
+  ../../../../../../var/tmp/xui-p4-after-3cb9989/fixture-dist/main.js  752.1kb
+  ..../../../../../var/tmp/xui-p4-after-3cb9989/fixture-dist/main.css  123.6kb
+
+⚡ Done in 38ms
+{
+  "builtAt": "2026-12-15T09:10:51.740Z",
+  "workspace": "/home/xun/orca/workspaces/xui/xui-p4-grid-terminal",
+  "fixtureSource": "/var/tmp/xui-p4-after-e93b08a/fixture-source",
+  "outDir": "/var/tmp/xui-p4-after-3cb9989/fixture-dist",
+  "imports": [
+    "@xunserver/xui/theme/tokens.css",
+    "@xunserver/xui/theme/trading-dark.css",
+    "@xunserver/xui/theme/trading-light.css",
+    "@xunserver/xui/styles.css",
+    "@xunserver/xui/data-grid/styles.css",
+    "@xunserver/xui/data-grid"
+  ],
+  "files": {
+    "index.html": {
+      "bytes": 363,
+      "sha256": "8557e6bbf5038f4629e1e6506ed3e94cd04dee40cb2e38ccd60ba1f5e8c1c607"
+    },
+    "main.js": {
+      "bytes": 770150,
+      "sha256": "b2a13c00a716c291b77a5a790b4753314cc02b54c19a50389210dbe8bf9a648c"
+    },
+    "main.css": {
+      "bytes": 126572,
+      "sha256": "c68f3b91ad6b45f8793571f87894e1fda985460bd6a1d613b6e0bead36fa475b"
+    }
+  }
+}

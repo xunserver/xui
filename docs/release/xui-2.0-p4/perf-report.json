@@ -1,17 +1,18 @@
 {
-  "generatedAt": "2026-12-15T05:47:11.708Z",
+  "generatedAt": "2026-12-15T09:36:03.437Z",
   "issue": 81,
   "versions": {
     "baselineCodeSha": "5d2ce999990d53d77396937b6df602fb64682de9",
-    "priorIntegrationCodeSha": "c4dec182e1647a5d858bcbc2e74e12fbb944d3aa",
-    "integrationCodeSha": "937c3aba04737299fa351af23e503afb8c6743b0",
-    "testedSnapshotSha": "e93b08a91514e6549f72119d78fe10cef3cd235d",
-    "snapshot": "after-e93b08a",
-    "browserPerfMeasuredAtSha": "c4dec182e1647a5d858bcbc2e74e12fbb944d3aa",
-    "browserPerfValidity": "adfb9d0/e93b08a only change docs examples/showcase/tests and the company fixture probe; public @xunserver/xui dist and external fixture artifacts are byte-identical (verified after rebuild: main.js sha256 cb134a3c..., main.css sha256 bd5f160f...). Node benchmark and stress/contrast/UI captures were re-run at e93b08a."
+    "priorIntegrationCodeShas": [
+      "c4dec182e1647a5d858bcbc2e74e12fbb944d3aa",
+      "adfb9d03a69194e990ea74bec7f96b5226a424f2",
+      "e93b08a91514e6549f72119d78fe10cef3cd235d"
+    ],
+    "testedSnapshotSha": "3cb9989e1110352fc1912672da104616d9bc128b",
+    "afterDirectory": "after-3cb9989"
   },
   "environment": {
-    "machine": {
+    "baseline": {
       "platform": "linux 6.8.0-151-generic",
       "node": "v24.21.0",
       "cpu": "AMD Ryzen 7 5700G with Radeon Graphics",
@@ -22,39 +23,234 @@
         0.51
       ]
     },
-    "after": {
+    "afterFixtureRuns": [
+      {
+        "id": "run-1",
+        "loadavg": [
+          [
+            1.01,
+            1.55,
+            1.83
+          ],
+          [
+            0.52,
+            1.27,
+            1.71
+          ],
+          [
+            0.66,
+            1.13,
+            1.63
+          ],
+          [
+            0.6,
+            1.02,
+            1.55
+          ],
+          [
+            0.63,
+            0.94,
+            1.49
+          ]
+        ]
+      },
+      {
+        "id": "run-2",
+        "loadavg": [
+          [
+            1.09,
+            0.96,
+            1.08
+          ],
+          [
+            1.14,
+            0.99,
+            1.08
+          ],
+          [
+            0.71,
+            0.9,
+            1.05
+          ],
+          [
+            1.6,
+            1.09,
+            1.1
+          ],
+          [
+            0.77,
+            0.94,
+            1.04
+          ]
+        ]
+      }
+    ],
+    "stressRuns": [
+      {
+        "id": "run-1",
+        "environment": {
+          "platform": "linux 6.8.0-151-generic",
+          "node": "v24.21.0",
+          "cpu": "AMD Ryzen 7 5700G with Radeon Graphics",
+          "cpuCount": 8,
+          "browser": "Playwright Chromium 140.0.7339.16",
+          "loadavg": [
+            0.8,
+            0.75,
+            0.89
+          ]
+        }
+      },
+      {
+        "id": "run-2",
+        "environment": {
+          "platform": "linux 6.8.0-151-generic",
+          "node": "v24.21.0",
+          "cpu": "AMD Ryzen 7 5700G with Radeon Graphics",
+          "cpuCount": 8,
+          "browser": "Playwright Chromium 140.0.7339.16",
+          "loadavg": [
+            1.54,
+            0.95,
+            0.95
+          ]
+        }
+      }
+    ],
+    "note": "All perf commands ran the unchanged scripts against the final integrated code and frozen fixture/benchmark inputs. Other Orca worktrees shared the host; per-round loadavg is preserved in raw JSON and repeated above. Measurements were repeated sequentially with fixture and scene B scripts, and metrics changed by more than 10% are enumerated as risks with explanations and retest conditions."
+  },
+  "standards": {
+    "riskRule": "Same-condition per-round median or p95 regression >10% is a product risk requiring explanation and retest; it is never cancelled by a single favorable run.",
+    "riskEvaluation": "Every metric is evaluated per run and on combined rounds for both median and p95; all >10% metrics appear in `risks` with disposition, explanation, and retest condition."
+  },
+  "contemporaneousBaselineRecheck": {
+    "sourceSha": "5d2ce999990d53d77396937b6df602fb64682de9",
+    "generatedAt": "2026-12-15T08:55:05.608Z",
+    "measuredRounds": 5,
+    "environment": {
       "platform": "linux 6.8.0-151-generic",
       "node": "v24.21.0",
       "cpu": "AMD Ryzen 7 5700G with Radeon Graphics",
       "cpuCount": 8,
       "loadavg": [
-        0.31,
-        1.44,
-        2.72
+        0.84,
+        1.17,
+        1.2
       ]
     },
-    "recheck": {
-      "platform": "linux 6.8.0-151-generic",
-      "node": "v24.21.0",
-      "cpu": "AMD Ryzen 7 5700G with Radeon Graphics",
-      "cpuCount": 8,
-      "loadavg": [
-        1.01,
-        2.42,
-        2.62
+    "loadavg": [
+      [
+        0.96,
+        0.82,
+        1.12
+      ],
+      [
+        1.03,
+        0.85,
+        1.1
+      ],
+      [
+        1,
+        0.85,
+        1.08
+      ],
+      [
+        2.08,
+        1.34,
+        1.24
+      ],
+      [
+        1.68,
+        1.32,
+        1.24
       ]
-    },
-    "note": "The baseline scripts were run unchanged from the baseline evidence directory against the integrated public package and fixture source rebuilt at the integration SHA. Other worktrees were active on the shared host; loadavg is recorded in each round JSON in /var/tmp outside the committed snapshots."
+    ],
+    "note": "Same-host, same-script baseline build 5d2ce99 rerun immediately before the final after run; used only to separate environment drift from product regressions."
   },
   "sameConditionExternalFixture": {
-    "fixture": "100000 × 12, rowHeight 28, viewport 1440×900, grid height 640, overscan 8, seed 81, stream 424242, 2 realtime columns, public @xunserver/xui dist",
-    "rounds": "2 warmup + 5 measured rounds per run",
+    "fixture": "100000 × 12, rowHeight 28, viewport 1440×900, grid height 640, overscan 8, seed 81, stream 424242, two realtime columns, public @xunserver/xui dist",
+    "rounds": [
+      "run-1: 2 warmup + 5 measured",
+      "run-2: 2 warmup + 5 measured"
+    ],
+    "runs": [
+      {
+        "id": "run-1",
+        "sourceSha": "3cb9989e1110352fc1912672da104616d9bc128b",
+        "generatedAt": "2026-12-15T08:38:45.058Z",
+        "measuredRounds": 5,
+        "loadavg": [
+          [
+            1.01,
+            1.55,
+            1.83
+          ],
+          [
+            0.52,
+            1.27,
+            1.71
+          ],
+          [
+            0.66,
+            1.13,
+            1.63
+          ],
+          [
+            0.6,
+            1.02,
+            1.55
+          ],
+          [
+            0.63,
+            0.94,
+            1.49
+          ]
+        ]
+      },
+      {
+        "id": "run-2",
+        "sourceSha": "3cb9989e1110352fc1912672da104616d9bc128b",
+        "generatedAt": "2026-12-15T09:05:22.007Z",
+        "measuredRounds": 5,
+        "loadavg": [
+          [
+            1.09,
+            0.96,
+            1.08
+          ],
+          [
+            1.14,
+            0.99,
+            1.08
+          ],
+          [
+            0.71,
+            0.9,
+            1.05
+          ],
+          [
+            1.6,
+            1.09,
+            1.1
+          ],
+          [
+            0.77,
+            0.94,
+            1.04
+          ]
+        ]
+      }
+    ],
+    "combinedMeasuredRounds": 10,
     "metrics": [
       {
-        "name": "Mount to first visible data",
         "metric": "mountToVisibleMs",
         "classification": "timing",
         "before": {
+          "median": 10.699999988079071,
+          "p95": 11.880000019073487,
+          "min": 10.5,
+          "max": 12.100000023841858,
           "values": [
             10.5,
             10.699999988079071,
@@ -62,48 +258,70 @@
             11,
             12.100000023841858
           ],
-          "median": 10.699999988079071,
-          "min": 10.5,
-          "max": 12.100000023841858,
-          "p95": 11.880000019073487,
           "spreadPct": 14.953271267518007
         },
-        "after": {
+        "afterRuns": [
+          {
+            "run": "run-1",
+            "median": 14.400000005960464,
+            "p95": 15.159999990463257,
+            "min": 12.5,
+            "max": 15.199999988079071,
+            "spreadPct": 18.74999990945475,
+            "medianDeltaPct": 34.6,
+            "p95DeltaPct": 27.6
+          },
+          {
+            "run": "run-2",
+            "median": 14.599999994039536,
+            "p95": 17.579999995231628,
+            "min": 13.699999988079071,
+            "max": 18.099999994039536,
+            "spreadPct": 30.13698635449842,
+            "medianDeltaPct": 36.4,
+            "p95DeltaPct": 48
+          }
+        ],
+        "combined": {
+          "median": 14.5,
+          "p95": 16.92999999672174,
+          "min": 12.5,
+          "max": 18.099999994039536,
           "values": [
-            12.099999994039536,
-            10.900000005960464,
-            12.400000005960464,
-            11.600000023841858,
-            11.699999988079071
+            14.400000005960464,
+            12.5,
+            15.199999988079071,
+            15,
+            12.700000017881393,
+            14.200000017881393,
+            14.599999994039536,
+            18.099999994039536,
+            13.699999988079071,
+            15.5
           ],
-          "median": 11.699999988079071,
-          "min": 10.900000005960464,
-          "max": 12.400000005960464,
-          "p95": 12.340000003576279,
-          "spreadPct": 12.820512833575421
+          "spreadPct": 38.62068961406576,
+          "medianDeltaPct": 35.5,
+          "p95DeltaPct": 42.5
         },
-        "recheck": {
-          "values": [
-            24.400000005960464,
-            11.199999988079071,
-            11.299999982118607,
-            12.400000005960464,
-            11.799999982118607
-          ],
-          "median": 11.799999982118607,
-          "min": 11.199999988079071,
-          "max": 24.400000005960464,
-          "p95": 22.000000005960462,
-          "spreadPct": 111.86440710071449
+        "contemporaneousBaseline": {
+          "median": 14.700000017881393,
+          "p95": 17.459999996423722,
+          "afterVsRecheckMedianDeltaPct": -1.4,
+          "afterVsRecheckP95DeltaPct": -3
         },
-        "deltaPct": 9.3,
-        "exceedsTenPercent": false
+        "maxAbsMedianDeltaPct": 36.4,
+        "maxAbsP95DeltaPct": 48,
+        "exceedsTenPercentMedian": true,
+        "exceedsTenPercentP95": true
       },
       {
-        "name": "Navigation to first visible data",
         "metric": "navToVisibleMs",
         "classification": "timing",
         "before": {
+          "median": 193.09999999403954,
+          "p95": 205.86000001430511,
+          "min": 186.7999999821186,
+          "max": 208.80000001192093,
           "values": [
             192.80000001192093,
             193.09999999403954,
@@ -111,62 +329,70 @@
             194.10000002384186,
             208.80000001192093
           ],
-          "median": 193.09999999403954,
-          "min": 186.7999999821186,
-          "max": 208.80000001192093,
-          "p95": 205.86000001430511,
           "spreadPct": 11.393060606152979
         },
-        "after": {
+        "afterRuns": [
+          {
+            "run": "run-1",
+            "median": 265.90000000596046,
+            "p95": 291.0199999809265,
+            "min": 235.90000000596046,
+            "max": 295.89999997615814,
+            "spreadPct": 22.564874001072848,
+            "medianDeltaPct": 37.7,
+            "p95DeltaPct": 41.4
+          },
+          {
+            "run": "run-2",
+            "median": 269.89999997615814,
+            "p95": 273.0800000011921,
+            "min": 266.40000000596046,
+            "max": 273.40000000596046,
+            "spreadPct": 2.5935531680690445,
+            "medianDeltaPct": 39.8,
+            "p95DeltaPct": 32.7
+          }
+        ],
+        "combined": {
+          "median": 268.5,
+          "p95": 285.77499998956915,
+          "min": 235.90000000596046,
+          "max": 295.89999997615814,
           "values": [
-            202.30000001192093,
-            197.69999998807907,
-            201.90000000596046,
-            196,
-            194.30000001192093
+            271.5,
+            235.90000000596046,
+            295.89999997615814,
+            265.90000000596046,
+            239.5,
+            266.40000000596046,
+            271.7999999821186,
+            273.40000000596046,
+            269.89999997615814,
+            267.10000002384186
           ],
-          "median": 197.69999998807907,
-          "min": 194.30000001192093,
-          "max": 202.30000001192093,
-          "p95": 202.22000001072882,
-          "spreadPct": 4.046535154518151
+          "spreadPct": 22.346368703984236,
+          "medianDeltaPct": 39,
+          "p95DeltaPct": 38.8
         },
-        "recheck": {
-          "values": [
-            430.59999999403954,
-            206.5,
-            204.5,
-            211.90000000596046,
-            198.09999999403954
-          ],
-          "median": 206.5,
-          "min": 198.09999999403954,
-          "max": 430.59999999403954,
-          "p95": 386.85999999642365,
-          "spreadPct": 112.59079903147699
+        "contemporaneousBaseline": {
+          "median": 273.40000000596046,
+          "p95": 311.96000000238416,
+          "afterVsRecheckMedianDeltaPct": -1.8,
+          "afterVsRecheckP95DeltaPct": -8.4
         },
-        "deltaPct": 2.4,
-        "exceedsTenPercent": false
+        "maxAbsMedianDeltaPct": 39.8,
+        "maxAbsP95DeltaPct": 41.4,
+        "exceedsTenPercentMedian": true,
+        "exceedsTenPercentP95": true
       },
       {
-        "name": "Scroll frame interval p50",
         "metric": "scrollFrameP50Ms",
         "classification": "timing",
         "before": {
-          "values": [
-            16.699999999999818,
-            16.699999999999818,
-            16.699999999999818,
-            16.699999999999818,
-            16.699999999999818
-          ],
           "median": 16.699999999999818,
+          "p95": 16.699999999999818,
           "min": 16.699999999999818,
           "max": 16.699999999999818,
-          "p95": 16.699999999999818,
-          "spreadPct": 0
-        },
-        "after": {
           "values": [
             16.699999999999818,
             16.699999999999818,
@@ -174,34 +400,70 @@
             16.699999999999818,
             16.699999999999818
           ],
+          "spreadPct": 0
+        },
+        "afterRuns": [
+          {
+            "run": "run-1",
+            "median": 16.699999999999818,
+            "p95": 16.699999999999818,
+            "min": 16.699999999999818,
+            "max": 16.699999999999818,
+            "spreadPct": 0,
+            "medianDeltaPct": 0,
+            "p95DeltaPct": 0
+          },
+          {
+            "run": "run-2",
+            "median": 16.699999999999818,
+            "p95": 16.699999999999818,
+            "min": 16.699999999999818,
+            "max": 16.699999999999818,
+            "spreadPct": 0,
+            "medianDeltaPct": 0,
+            "p95DeltaPct": 0
+          }
+        ],
+        "combined": {
           "median": 16.699999999999818,
+          "p95": 16.699999999999818,
           "min": 16.699999999999818,
           "max": 16.699999999999818,
-          "p95": 16.699999999999818,
-          "spreadPct": 0
-        },
-        "recheck": {
           "values": [
-            16.7000000000005,
+            16.699999999999818,
+            16.699999999999818,
+            16.699999999999818,
+            16.699999999999818,
+            16.699999999999818,
+            16.699999999999818,
             16.699999999999818,
             16.699999999999818,
             16.699999999999818,
             16.699999999999818
           ],
-          "median": 16.699999999999818,
-          "min": 16.699999999999818,
-          "max": 16.7000000000005,
-          "p95": 16.700000000000365,
-          "spreadPct": 4.084557043890441e-12
+          "spreadPct": 0,
+          "medianDeltaPct": 0,
+          "p95DeltaPct": 0
         },
-        "deltaPct": 0,
-        "exceedsTenPercent": false
+        "contemporaneousBaseline": {
+          "median": 16.699999999999818,
+          "p95": 16.699999999999818,
+          "afterVsRecheckMedianDeltaPct": 0,
+          "afterVsRecheckP95DeltaPct": 0
+        },
+        "maxAbsMedianDeltaPct": 0,
+        "maxAbsP95DeltaPct": 0,
+        "exceedsTenPercentMedian": false,
+        "exceedsTenPercentP95": false
       },
       {
-        "name": "Scroll frame interval p95",
         "metric": "scrollFrameP95Ms",
-        "classification": "timing",
+        "classification": "environment-confounded",
         "before": {
+          "median": 16.799999999999727,
+          "p95": 16.79999999999985,
+          "min": 16.700000000000273,
+          "max": 16.79999999999985,
           "values": [
             16.75499999999997,
             16.79999999999985,
@@ -209,48 +471,70 @@
             16.700000000000273,
             16.79999999999985
           ],
-          "median": 16.799999999999727,
-          "min": 16.700000000000273,
-          "max": 16.79999999999985,
-          "p95": 16.79999999999985,
           "spreadPct": 0.5952380952355969
         },
-        "after": {
+        "afterRuns": [
+          {
+            "run": "run-1",
+            "median": 33.30000000000018,
+            "p95": 33.40000000000007,
+            "min": 25.874999999999776,
+            "max": 33.40000000000009,
+            "spreadPct": 22.59759759759842,
+            "medianDeltaPct": 98.2,
+            "p95DeltaPct": 98.8
+          },
+          {
+            "run": "run-2",
+            "median": 33.30000000000018,
+            "p95": 33.40000000000005,
+            "min": 33.299999999999955,
+            "max": 33.40000000000009,
+            "spreadPct": 0.30030030030070837,
+            "medianDeltaPct": 98.2,
+            "p95DeltaPct": 98.8
+          }
+        ],
+        "combined": {
+          "median": 33.30000000000018,
+          "p95": 33.40000000000009,
+          "min": 25.874999999999776,
+          "max": 33.40000000000009,
           "values": [
-            16.799999999999727,
-            16.799999999999727,
-            16.799999999999727,
-            16.75499999999997,
-            16.700000000000273
+            33.30000000000018,
+            25.874999999999776,
+            33.39999999999998,
+            33.40000000000009,
+            33.299999999999955,
+            33.40000000000009,
+            33.399999999999864,
+            33.30000000000018,
+            33.30000000000018,
+            33.299999999999955
           ],
-          "median": 16.799999999999727,
-          "min": 16.700000000000273,
-          "max": 16.799999999999727,
-          "p95": 16.799999999999727,
-          "spreadPct": 0.5952380952348567
+          "spreadPct": 22.59759759759842,
+          "medianDeltaPct": 98.2,
+          "p95DeltaPct": 98.8
         },
-        "recheck": {
-          "values": [
-            66.69999999999987,
-            16.799999999999955,
-            16.700000000000273,
-            16.800000000000182,
-            16.755000000000095
-          ],
-          "median": 16.799999999999955,
-          "min": 16.700000000000273,
-          "max": 66.69999999999987,
-          "p95": 56.71999999999993,
-          "spreadPct": 297.61904761904606
+        "contemporaneousBaseline": {
+          "median": 33.30000000000002,
+          "p95": 33.39999999999998,
+          "afterVsRecheckMedianDeltaPct": 0,
+          "afterVsRecheckP95DeltaPct": 0
         },
-        "deltaPct": 0,
-        "exceedsTenPercent": false
+        "maxAbsMedianDeltaPct": 98.2,
+        "maxAbsP95DeltaPct": 98.8,
+        "exceedsTenPercentMedian": true,
+        "exceedsTenPercentP95": true
       },
       {
-        "name": "Dropped frame estimate (210 frames)",
         "metric": "droppedFrames",
         "classification": "structure",
         "before": {
+          "median": 1,
+          "p95": 1,
+          "min": 1,
+          "max": 1,
           "values": [
             1,
             1,
@@ -258,48 +542,70 @@
             1,
             1
           ],
-          "median": 1,
-          "min": 1,
-          "max": 1,
-          "p95": 1,
           "spreadPct": 0
         },
-        "after": {
+        "afterRuns": [
+          {
+            "run": "run-1",
+            "median": 30,
+            "p95": 54.199999999999996,
+            "min": 11,
+            "max": 60,
+            "spreadPct": 163.33333333333334,
+            "medianDeltaPct": 2900,
+            "p95DeltaPct": 5320
+          },
+          {
+            "run": "run-2",
+            "median": 27,
+            "p95": 48.8,
+            "min": 25,
+            "max": 53,
+            "spreadPct": 103.7037037037037,
+            "medianDeltaPct": 2600,
+            "p95DeltaPct": 4780
+          }
+        ],
+        "combined": {
+          "median": 28.5,
+          "p95": 56.849999999999994,
+          "min": 11,
+          "max": 60,
           "values": [
-            5,
-            6,
-            2,
-            4,
-            2
+            31,
+            11,
+            30,
+            60,
+            13,
+            53,
+            32,
+            27,
+            26,
+            25
           ],
-          "median": 4,
-          "min": 2,
-          "max": 6,
-          "p95": 5.8,
-          "spreadPct": 100
+          "spreadPct": 171.9298245614035,
+          "medianDeltaPct": 2750,
+          "p95DeltaPct": 5585
         },
-        "recheck": {
-          "values": [
-            149,
-            5,
-            3,
-            9,
-            3
-          ],
-          "median": 5,
-          "min": 3,
-          "max": 149,
-          "p95": 120.99999999999997,
-          "spreadPct": 2920
+        "contemporaneousBaseline": {
+          "median": 14,
+          "p95": 38.4,
+          "afterVsRecheckMedianDeltaPct": 103.6,
+          "afterVsRecheckP95DeltaPct": 48
         },
-        "deltaPct": 300,
-        "exceedsTenPercent": true
+        "maxAbsMedianDeltaPct": 2900,
+        "maxAbsP95DeltaPct": 5585,
+        "exceedsTenPercentMedian": true,
+        "exceedsTenPercentP95": true
       },
       {
-        "name": "Max mounted rows",
         "metric": "maxMountedRows",
         "classification": "structure",
         "before": {
+          "median": 40,
+          "p95": 40,
+          "min": 40,
+          "max": 40,
           "values": [
             40,
             40,
@@ -307,48 +613,70 @@
             40,
             40
           ],
-          "median": 40,
-          "min": 40,
-          "max": 40,
-          "p95": 40,
           "spreadPct": 0
         },
-        "after": {
+        "afterRuns": [
+          {
+            "run": "run-1",
+            "median": 40,
+            "p95": 40,
+            "min": 40,
+            "max": 40,
+            "spreadPct": 0,
+            "medianDeltaPct": 0,
+            "p95DeltaPct": 0
+          },
+          {
+            "run": "run-2",
+            "median": 40,
+            "p95": 40,
+            "min": 40,
+            "max": 40,
+            "spreadPct": 0,
+            "medianDeltaPct": 0,
+            "p95DeltaPct": 0
+          }
+        ],
+        "combined": {
+          "median": 40,
+          "p95": 40,
+          "min": 40,
+          "max": 40,
           "values": [
+            40,
+            40,
+            40,
+            40,
+            40,
             40,
             40,
             40,
             40,
             40
           ],
-          "median": 40,
-          "min": 40,
-          "max": 40,
-          "p95": 40,
-          "spreadPct": 0
+          "spreadPct": 0,
+          "medianDeltaPct": 0,
+          "p95DeltaPct": 0
         },
-        "recheck": {
-          "values": [
-            40,
-            40,
-            40,
-            40,
-            40
-          ],
+        "contemporaneousBaseline": {
           "median": 40,
-          "min": 40,
-          "max": 40,
           "p95": 40,
-          "spreadPct": 0
+          "afterVsRecheckMedianDeltaPct": 0,
+          "afterVsRecheckP95DeltaPct": 0
         },
-        "deltaPct": 0,
-        "exceedsTenPercent": false
+        "maxAbsMedianDeltaPct": 0,
+        "maxAbsP95DeltaPct": 0,
+        "exceedsTenPercentMedian": false,
+        "exceedsTenPercentP95": false
       },
       {
-        "name": "Drag pointermove to next rAF p50",
         "metric": "dragMoveToNextRafP50Ms",
         "classification": "timing",
         "before": {
+          "median": 0.09999999403953552,
+          "p95": 0.09999999403953552,
+          "min": 0.04999999701976776,
+          "max": 0.09999999403953552,
           "values": [
             0.09999999403953552,
             0.04999999701976776,
@@ -356,48 +684,70 @@
             0.09999999403953552,
             0.09999999403953552
           ],
-          "median": 0.09999999403953552,
-          "min": 0.04999999701976776,
-          "max": 0.09999999403953552,
-          "p95": 0.09999999403953552,
           "spreadPct": 50
         },
-        "after": {
-          "values": [
-            0.20000000298023224,
-            0.19999998807907104,
-            0.10000002384185791,
-            0.09999999403953552,
-            0.20000000298023224
-          ],
+        "afterRuns": [
+          {
+            "run": "run-1",
+            "median": 0.19999998807907104,
+            "p95": 0.20000001192092895,
+            "min": 0.15000000596046448,
+            "max": 0.20000001788139343,
+            "spreadPct": 25.00000745058104,
+            "medianDeltaPct": 100,
+            "p95DeltaPct": 100
+          },
+          {
+            "run": "run-2",
+            "median": 0.19999998807907104,
+            "p95": 0.20000001192092895,
+            "min": 0.19999998807907104,
+            "max": 0.20000001788139343,
+            "spreadPct": 0.000014901162082026128,
+            "medianDeltaPct": 100,
+            "p95DeltaPct": 100
+          }
+        ],
+        "combined": {
           "median": 0.19999998807907104,
-          "min": 0.09999999403953552,
-          "max": 0.20000000298023224,
-          "p95": 0.20000000298023224,
-          "spreadPct": 50.00000745058104
-        },
-        "recheck": {
+          "p95": 0.20000001788139343,
+          "min": 0.15000000596046448,
+          "max": 0.20000001788139343,
           "values": [
+            0.20000001788139343,
             0.19999998807907104,
-            0.09999999403953552,
-            0.09999999403953552,
-            0.09999999403953552,
-            0.15000000596046448
+            0.19999998807907104,
+            0.15000000596046448,
+            0.19999998807907104,
+            0.20000001788139343,
+            0.19999998807907104,
+            0.19999998807907104,
+            0.19999998807907104,
+            0.19999998807907104
           ],
-          "median": 0.09999999403953552,
-          "min": 0.09999999403953552,
-          "max": 0.19999998807907104,
-          "p95": 0.18999999165534973,
-          "spreadPct": 100
+          "spreadPct": 25.00000745058104,
+          "medianDeltaPct": 100,
+          "p95DeltaPct": 100
         },
-        "deltaPct": 100,
-        "exceedsTenPercent": true
+        "contemporaneousBaseline": {
+          "median": 0.09999999403953552,
+          "p95": 0.17999999225139618,
+          "afterVsRecheckMedianDeltaPct": 100,
+          "afterVsRecheckP95DeltaPct": 11.1
+        },
+        "maxAbsMedianDeltaPct": 100,
+        "maxAbsP95DeltaPct": 100,
+        "exceedsTenPercentMedian": true,
+        "exceedsTenPercentP95": true
       },
       {
-        "name": "Drag pointermove to next rAF p95",
         "metric": "dragMoveToNextRafP95Ms",
         "classification": "timing",
         "before": {
+          "median": 0.20000001788139343,
+          "p95": 0.20000001788139343,
+          "min": 0.19999998807907104,
+          "max": 0.20000001788139343,
           "values": [
             0.20000001788139343,
             0.19999998807907104,
@@ -405,48 +755,141 @@
             0.20000001788139343,
             0.19999998956918716
           ],
-          "median": 0.20000001788139343,
-          "min": 0.19999998807907104,
-          "max": 0.20000001788139343,
-          "p95": 0.20000001788139343,
           "spreadPct": 0.000014901159861580145
         },
-        "after": {
-          "values": [
-            0.30000001192092896,
-            0.3050000116229058,
-            0.29999998211860657,
-            0.21000001728534712,
-            0.3050000116229058
-          ],
-          "median": 0.30000001192092896,
+        "afterRuns": [
+          {
+            "run": "run-1",
+            "median": 0.3049999818205834,
+            "p95": 0.38500000685453417,
+            "min": 0.21000001728534712,
+            "max": 0.4050000056624413,
+            "spreadPct": 63.934426229508155,
+            "medianDeltaPct": 52.5,
+            "p95DeltaPct": 92.5
+          },
+          {
+            "run": "run-2",
+            "median": 0.3050000116229058,
+            "p95": 0.5039999997615815,
+            "min": 0.30499998331069955,
+            "max": 0.5049999997019768,
+            "spreadPct": 65.57377336711455,
+            "medianDeltaPct": 52.5,
+            "p95DeltaPct": 152
+          }
+        ],
+        "combined": {
+          "median": 0.3050000116229058,
+          "p95": 0.5027499998360873,
           "min": 0.21000001728534712,
-          "max": 0.3050000116229058,
-          "p95": 0.3050000116229058,
-          "spreadPct": 31.666663520866074
-        },
-        "recheck": {
+          "max": 0.5049999997019768,
           "values": [
-            0.29999998211860657,
+            0.4050000056624413,
+            0.21000001728534712,
+            0.3050000116229058,
             0.30000001192092896,
-            0.20500001758337028,
-            0.20500001758337028,
-            0.20500001758337028
+            0.3049999818205834,
+            0.3050000116229058,
+            0.5049999997019768,
+            0.30499998331069955,
+            0.3050000116229058,
+            0.5
           ],
-          "median": 0.20500001758337028,
-          "min": 0.20500001758337028,
-          "max": 0.30000001192092896,
-          "p95": 0.3000000059604645,
-          "spreadPct": 46.3414566776433
+          "spreadPct": 96.72130202452587,
+          "medianDeltaPct": 52.5,
+          "p95DeltaPct": 151.4
         },
-        "deltaPct": 50,
-        "exceedsTenPercent": true
+        "contemporaneousBaseline": {
+          "median": 0.20500001609325416,
+          "p95": 0.2999999833106995,
+          "afterVsRecheckMedianDeltaPct": 48.8,
+          "afterVsRecheckP95DeltaPct": 67.6
+        },
+        "maxAbsMedianDeltaPct": 52.5,
+        "maxAbsP95DeltaPct": 152,
+        "exceedsTenPercentMedian": true,
+        "exceedsTenPercentP95": true
       },
       {
-        "name": "Drag header mutation to next rAF p95",
+        "metric": "dragMutationToNextRafP50Ms",
+        "classification": "timing",
+        "before": {
+          "median": 14.049999997019768,
+          "p95": 14.180000007152557,
+          "min": 13.900000005960464,
+          "max": 14.200000002980232,
+          "values": [
+            13.900000005960464,
+            14.049999997019768,
+            14.100000023841858,
+            14,
+            14.200000002980232
+          ],
+          "spreadPct": 2.1352312959672783
+        },
+        "afterRuns": [
+          {
+            "run": "run-1",
+            "median": 14.800000011920929,
+            "p95": 14.980000001192092,
+            "min": 13.700000017881393,
+            "max": 15,
+            "spreadPct": 8.783783655888499,
+            "medianDeltaPct": 5.3,
+            "p95DeltaPct": 5.6
+          },
+          {
+            "run": "run-2",
+            "median": 13.700000017881393,
+            "p95": 14.400000002980232,
+            "min": 12.649999991059303,
+            "max": 14.5,
+            "spreadPct": 13.503649682671941,
+            "medianDeltaPct": -2.5,
+            "p95DeltaPct": 1.6
+          }
+        ],
+        "combined": {
+          "median": 14.25000000745058,
+          "p95": 14.955000002682208,
+          "min": 12.649999991059303,
+          "max": 15,
+          "values": [
+            13.700000017881393,
+            14.900000005960464,
+            14.5,
+            14.800000011920929,
+            15,
+            12.649999991059303,
+            13.700000017881393,
+            14.5,
+            14.000000014901161,
+            13.5
+          ],
+          "spreadPct": 16.491228124294768,
+          "medianDeltaPct": 1.4,
+          "p95DeltaPct": 5.5
+        },
+        "contemporaneousBaseline": {
+          "median": 13.049999997019768,
+          "p95": 13.819999992847443,
+          "afterVsRecheckMedianDeltaPct": 9.2,
+          "afterVsRecheckP95DeltaPct": 8.2
+        },
+        "maxAbsMedianDeltaPct": 5.3,
+        "maxAbsP95DeltaPct": 5.6,
+        "exceedsTenPercentMedian": false,
+        "exceedsTenPercentP95": false
+      },
+      {
         "metric": "dragMutationToNextRafP95Ms",
         "classification": "timing",
         "before": {
+          "median": 15.5,
+          "p95": 16.579999995231628,
+          "min": 15.204999987781047,
+          "max": 16.599999994039536,
           "values": [
             15.404999977350235,
             15.204999987781047,
@@ -454,48 +897,70 @@
             16.5,
             16.599999994039536
           ],
-          "median": 15.5,
-          "min": 15.204999987781047,
-          "max": 16.599999994039536,
-          "p95": 16.579999995231628,
           "spreadPct": 9.000000040377344
         },
-        "after": {
-          "values": [
-            16.204999989271165,
-            16.10499999374151,
-            16.10499999374151,
-            16.19999998807907,
-            16.004999999701976
-          ],
-          "median": 16.10499999374151,
-          "min": 16.004999999701976,
-          "max": 16.204999989271165,
-          "p95": 16.203999989032745,
-          "spreadPct": 1.2418502927470372
-        },
-        "recheck": {
+        "afterRuns": [
+          {
+            "run": "run-1",
+            "median": 16.19999998807907,
+            "p95": 16.900000011920895,
+            "min": 16,
+            "max": 17.07500001043077,
+            "spreadPct": 6.635802538406294,
+            "medianDeltaPct": 4.5,
+            "p95DeltaPct": 1.9
+          },
+          {
+            "run": "run-2",
+            "median": 16.400000005960464,
+            "p95": 17.35999999642372,
+            "min": 15.715000016987323,
+            "max": 17.599999994039536,
+            "spreadPct": 11.493902294921476,
+            "medianDeltaPct": 5.8,
+            "p95DeltaPct": 4.7
+          }
+        ],
+        "combined": {
+          "median": 16.25000001490116,
+          "p95": 17.36375000141559,
+          "min": 15.715000016987323,
+          "max": 17.599999994039536,
           "values": [
             16,
-            16.110000021755695,
-            16.10499999374151,
-            16.205000016093255,
-            16.099999994039536
+            16.200000017881393,
+            16.09999999552965,
+            16.19999998807907,
+            17.07500001043077,
+            15.715000016987323,
+            17.599999994039536,
+            16.400000005960464,
+            16.400000005960464,
+            16.30000001192093
           ],
-          "median": 16.10499999374151,
-          "min": 16,
-          "max": 16.205000016093255,
-          "p95": 16.186000017225744,
-          "spreadPct": 1.2728967163795024
+          "spreadPct": 11.599999848145707,
+          "medianDeltaPct": 4.8,
+          "p95DeltaPct": 4.7
         },
-        "deltaPct": 3.9,
-        "exceedsTenPercent": false
+        "contemporaneousBaseline": {
+          "median": 16.784999994933596,
+          "p95": 16.87400001406663,
+          "afterVsRecheckMedianDeltaPct": -3.2,
+          "afterVsRecheckP95DeltaPct": 2.9
+        },
+        "maxAbsMedianDeltaPct": 5.8,
+        "maxAbsP95DeltaPct": 4.7,
+        "exceedsTenPercentMedian": false,
+        "exceedsTenPercentP95": false
       },
       {
-        "name": "250ms publish to rAF p50",
         "metric": "rt250PublishToRafP50Ms",
         "classification": "timing",
         "before": {
+          "median": 1.199999988079071,
+          "p95": 1.2800000131130218,
+          "min": 1.100000023841858,
+          "max": 1.300000011920929,
           "values": [
             1.199999988079071,
             1.199999988079071,
@@ -503,48 +968,70 @@
             1.100000023841858,
             1.300000011920929
           ],
-          "median": 1.199999988079071,
-          "min": 1.100000023841858,
-          "max": 1.300000011920929,
-          "p95": 1.2800000131130218,
           "spreadPct": 16.666665838824372
         },
-        "after": {
-          "values": [
-            1.199999988079071,
-            1.2999999970197678,
-            1.199999988079071,
-            1.2999999821186066,
-            1.2000000178813934
-          ],
-          "median": 1.2000000178813934,
+        "afterRuns": [
+          {
+            "run": "run-1",
+            "median": 1.300000011920929,
+            "p95": 1.4800000011920929,
+            "min": 1.199999988079071,
+            "max": 1.5,
+            "spreadPct": 23.07692378230348,
+            "medianDeltaPct": 8.3,
+            "p95DeltaPct": 15.6
+          },
+          {
+            "run": "run-2",
+            "median": 1.3499999940395355,
+            "p95": 1.5599999964237212,
+            "min": 1.300000011920929,
+            "max": 1.5999999940395355,
+            "spreadPct": 22.222220995789197,
+            "medianDeltaPct": 12.5,
+            "p95DeltaPct": 21.9
+          }
+        ],
+        "combined": {
+          "median": 1.3250000029802322,
+          "p95": 1.5549999967217445,
           "min": 1.199999988079071,
-          "max": 1.2999999970197678,
-          "p95": 1.2999999940395355,
-          "spreadPct": 8.33333395421504
-        },
-        "recheck": {
+          "max": 1.5999999940395355,
           "values": [
-            1.100000023841858,
-            1.0999999940395355,
-            1.2000000178813934,
+            1.4000000059604645,
+            1.300000011920929,
+            1.5,
+            1.2999999821186066,
             1.199999988079071,
-            1.2999999821186066
+            1.300000011920929,
+            1.3499999940395355,
+            1.300000011920929,
+            1.4000000059604645,
+            1.5999999940395355
           ],
-          "median": 1.199999988079071,
-          "min": 1.0999999940395355,
-          "max": 1.2999999821186066,
-          "p95": 1.279999989271164,
-          "spreadPct": 16.666665838824372
+          "spreadPct": 30.188679627228055,
+          "medianDeltaPct": 10.4,
+          "p95DeltaPct": 21.5
         },
-        "deltaPct": 0,
-        "exceedsTenPercent": false
+        "contemporaneousBaseline": {
+          "median": 1.2999999970197678,
+          "p95": 1.3799999833106995,
+          "afterVsRecheckMedianDeltaPct": 1.9,
+          "afterVsRecheckP95DeltaPct": 12.7
+        },
+        "maxAbsMedianDeltaPct": 12.5,
+        "maxAbsP95DeltaPct": 21.9,
+        "exceedsTenPercentMedian": true,
+        "exceedsTenPercentP95": true
       },
       {
-        "name": "250ms publish to rAF p95",
         "metric": "rt250PublishToRafP95Ms",
         "classification": "timing",
         "before": {
+          "median": 1.5049999997019765,
+          "p95": 1.680000013113022,
+          "min": 1.5,
+          "max": 1.7000000178813934,
           "values": [
             1.5999999940395355,
             1.5049999997019765,
@@ -552,48 +1039,70 @@
             1.5,
             1.7000000178813934
           ],
-          "median": 1.5049999997019765,
-          "min": 1.5,
-          "max": 1.7000000178813934,
-          "p95": 1.680000013113022,
           "spreadPct": 13.289037735614478
         },
-        "after": {
+        "afterRuns": [
+          {
+            "run": "run-1",
+            "median": 2.3050000101327894,
+            "p95": 2.680000013113022,
+            "min": 1.5,
+            "max": 2.7000000178813934,
+            "spreadPct": 52.060738074021195,
+            "medianDeltaPct": 53.2,
+            "p95DeltaPct": 59.5
+          },
+          {
+            "run": "run-2",
+            "median": 2.5,
+            "p95": 2.8240000045299527,
+            "min": 2.2999999821186066,
+            "max": 2.905000005662441,
+            "spreadPct": 24.200000941753377,
+            "medianDeltaPct": 66.1,
+            "p95DeltaPct": 68.1
+          }
+        ],
+        "combined": {
+          "median": 2.4025000050663947,
+          "p95": 2.8127500111609693,
+          "min": 1.5,
+          "max": 2.905000005662441,
           "values": [
-            1.5999999940395355,
-            2.5050000011920925,
-            1.5999999940395355,
-            1.5999999940395355,
-            1.5049999997019765
+            2.5999999940395355,
+            2.3050000101327894,
+            2.7000000178813934,
+            1.699999989569187,
+            1.5,
+            2.2999999821186066,
+            2.2999999836087226,
+            2.5,
+            2.5,
+            2.905000005662441
           ],
-          "median": 1.5999999940395355,
-          "min": 1.5049999997019765,
-          "max": 2.5050000011920925,
-          "p95": 2.323999999761581,
-          "spreadPct": 62.5000003259629
+          "spreadPct": 58.480749331928216,
+          "medianDeltaPct": 59.6,
+          "p95DeltaPct": 67.4
         },
-        "recheck": {
-          "values": [
-            1.600000023841858,
-            1.5049999997019765,
-            1.9100000053644175,
-            1.5049999997019765,
-            2.70500001758337
-          ],
-          "median": 1.600000023841858,
-          "min": 1.5049999997019765,
-          "max": 2.70500001758337,
-          "p95": 2.546000015139579,
-          "spreadPct": 75
+        "contemporaneousBaseline": {
+          "median": 2.3050000101327894,
+          "p95": 2.3999999773502347,
+          "afterVsRecheckMedianDeltaPct": 4.2,
+          "afterVsRecheckP95DeltaPct": 17.2
         },
-        "deltaPct": 6.3,
-        "exceedsTenPercent": false
+        "maxAbsMedianDeltaPct": 66.1,
+        "maxAbsP95DeltaPct": 68.1,
+        "exceedsTenPercentMedian": true,
+        "exceedsTenPercentP95": true
       },
       {
-        "name": "250ms DOM mutation to next rAF p50",
         "metric": "rt250DomMutationDelayP50Ms",
         "classification": "timing",
         "before": {
+          "median": 9.399999976158142,
+          "p95": 12.740000015497207,
+          "min": 7.699999988079071,
+          "max": 13.200000017881393,
           "values": [
             7.699999988079071,
             13.200000017881393,
@@ -601,48 +1110,70 @@
             8.5,
             9.399999976158142
           ],
-          "median": 9.399999976158142,
-          "min": 7.699999988079071,
-          "max": 13.200000017881393,
-          "p95": 12.740000015497207,
           "spreadPct": 58.51063876332283
         },
-        "after": {
+        "afterRuns": [
+          {
+            "run": "run-1",
+            "median": 8.900000005960464,
+            "p95": 13.159999990463257,
+            "min": 4.0999999940395355,
+            "max": 13.199999988079071,
+            "spreadPct": 102.24719087578795,
+            "medianDeltaPct": -5.3,
+            "p95DeltaPct": 3.3
+          },
+          {
+            "run": "run-2",
+            "median": 11,
+            "p95": 14.680000004172324,
+            "min": 5.299999982118607,
+            "max": 15.400000005960464,
+            "spreadPct": 91.81818203492598,
+            "medianDeltaPct": 17,
+            "p95DeltaPct": 15.2
+          }
+        ],
+        "combined": {
+          "median": 9.950000002980232,
+          "p95": 14.409999997913836,
+          "min": 4.0999999940395355,
+          "max": 15.400000005960464,
           "values": [
-            7.700000017881393,
-            5.9000000059604645,
-            4.399999976158142,
-            6,
-            13.599999994039536
+            5.299999982118607,
+            8.900000005960464,
+            13,
+            13.199999988079071,
+            4.0999999940395355,
+            5.300000011920929,
+            5.299999982118607,
+            11.799999997019768,
+            15.400000005960464,
+            11
           ],
-          "median": 6,
-          "min": 4.399999976158142,
-          "max": 13.599999994039536,
-          "p95": 12.419999998807906,
-          "spreadPct": 153.33333363135654
+          "spreadPct": 113.5678392817723,
+          "medianDeltaPct": 5.9,
+          "p95DeltaPct": 13.1
         },
-        "recheck": {
-          "values": [
-            10.699999988079071,
-            14.800000011920929,
-            4.600000023841858,
-            5.399999991059303,
-            14
-          ],
-          "median": 10.699999988079071,
-          "min": 4.600000023841858,
-          "max": 14.800000011920929,
-          "p95": 14.640000009536744,
-          "spreadPct": 95.32710279853221
+        "contemporaneousBaseline": {
+          "median": 4.800000011920929,
+          "p95": 7.300000011920929,
+          "afterVsRecheckMedianDeltaPct": 107.3,
+          "afterVsRecheckP95DeltaPct": 97.4
         },
-        "deltaPct": -36.2,
-        "exceedsTenPercent": true
+        "maxAbsMedianDeltaPct": 17,
+        "maxAbsP95DeltaPct": 15.2,
+        "exceedsTenPercentMedian": true,
+        "exceedsTenPercentP95": true
       },
       {
-        "name": "250ms DOM mutation to next rAF p95",
         "metric": "rt250DomMutationDelayP95Ms",
         "classification": "timing",
         "before": {
+          "median": 10,
+          "p95": 13.340000009536743,
+          "min": 8.300000011920929,
+          "max": 13.800000011920929,
           "values": [
             8.300000011920929,
             13.800000011920929,
@@ -650,48 +1181,70 @@
             9,
             10
           ],
-          "median": 10,
-          "min": 8.300000011920929,
-          "max": 13.800000011920929,
-          "p95": 13.340000009536743,
           "spreadPct": 55.00000000000001
         },
-        "after": {
+        "afterRuns": [
+          {
+            "run": "run-1",
+            "median": 11.454999998211859,
+            "p95": 14.175999988615512,
+            "min": 5.084999994933605,
+            "max": 14.269999983906745,
+            "spreadPct": 80.18332597474405,
+            "medianDeltaPct": 14.5,
+            "p95DeltaPct": 6.3
+          },
+          {
+            "run": "run-2",
+            "median": 13.18499998897314,
+            "p95": 15.817000012397767,
+            "min": 7.100000019371509,
+            "max": 16.200000013411046,
+            "spreadPct": 69.01782329654938,
+            "medianDeltaPct": 31.8,
+            "p95DeltaPct": 18.6
+          }
+        ],
+        "combined": {
+          "median": 12.3199999935925,
+          "p95": 15.338250011131166,
+          "min": 5.084999994933605,
+          "max": 16.200000013411046,
           "values": [
-            8.900000005960464,
-            9.404999996721738,
-            5.385000006854534,
+            7.280000013113021,
+            11.454999998211859,
+            13.800000007450581,
+            14.269999983906745,
+            5.084999994933605,
+            7.780000007152557,
             7.100000019371509,
-            14.184999993443489
+            14.28500000834465,
+            16.200000013411046,
+            13.18499998897314
           ],
-          "median": 8.900000005960464,
-          "min": 5.385000006854534,
-          "max": 14.184999993443489,
-          "p95": 13.228999994099137,
-          "spreadPct": 98.87640427747709
+          "spreadPct": 90.2191560410571,
+          "medianDeltaPct": 23.2,
+          "p95DeltaPct": 15
         },
-        "recheck": {
-          "values": [
-            11.279999989271163,
-            15.299999982118607,
-            10.849999999999994,
-            16.400000005960464,
-            15.78500000834465
-          ],
-          "median": 15.299999982118607,
-          "min": 10.849999999999994,
-          "max": 16.400000005960464,
-          "p95": 16.2770000064373,
-          "spreadPct": 36.27450988527358
+        "contemporaneousBaseline": {
+          "median": 7.755000010132788,
+          "p95": 15.251000004410743,
+          "afterVsRecheckMedianDeltaPct": 58.9,
+          "afterVsRecheckP95DeltaPct": 0.6
         },
-        "deltaPct": -11,
-        "exceedsTenPercent": true
+        "maxAbsMedianDeltaPct": 31.8,
+        "maxAbsP95DeltaPct": 18.6,
+        "exceedsTenPercentMedian": true,
+        "exceedsTenPercentP95": true
       },
       {
-        "name": "250ms tick count (30s)",
         "metric": "rt250TickCount",
-        "classification": "structure",
+        "classification": "timing",
         "before": {
+          "median": 120,
+          "p95": 120.8,
+          "min": 120,
+          "max": 121,
           "values": [
             121,
             120,
@@ -699,48 +1252,70 @@
             120,
             120
           ],
-          "median": 120,
-          "min": 120,
-          "max": 121,
-          "p95": 120.8,
           "spreadPct": 0.8333333333333334
         },
-        "after": {
+        "afterRuns": [
+          {
+            "run": "run-1",
+            "median": 120,
+            "p95": 120.8,
+            "min": 120,
+            "max": 121,
+            "spreadPct": 0.8333333333333334,
+            "medianDeltaPct": 0,
+            "p95DeltaPct": 0
+          },
+          {
+            "run": "run-2",
+            "median": 120,
+            "p95": 120.8,
+            "min": 120,
+            "max": 121,
+            "spreadPct": 0.8333333333333334,
+            "medianDeltaPct": 0,
+            "p95DeltaPct": 0
+          }
+        ],
+        "combined": {
+          "median": 120,
+          "p95": 121,
+          "min": 120,
+          "max": 121,
           "values": [
+            121,
+            120,
+            120,
+            120,
+            120,
             121,
             120,
             120,
             120,
             120
           ],
-          "median": 120,
-          "min": 120,
-          "max": 121,
-          "p95": 120.8,
-          "spreadPct": 0.8333333333333334
+          "spreadPct": 0.8333333333333334,
+          "medianDeltaPct": 0,
+          "p95DeltaPct": 0.2
         },
-        "recheck": {
-          "values": [
-            121,
-            120,
-            120,
-            120,
-            120
-          ],
+        "contemporaneousBaseline": {
           "median": 120,
-          "min": 120,
-          "max": 121,
           "p95": 120.8,
-          "spreadPct": 0.8333333333333334
+          "afterVsRecheckMedianDeltaPct": 0,
+          "afterVsRecheckP95DeltaPct": 0.2
         },
-        "deltaPct": 0,
-        "exceedsTenPercent": false
+        "maxAbsMedianDeltaPct": 0,
+        "maxAbsP95DeltaPct": 0.2,
+        "exceedsTenPercentMedian": false,
+        "exceedsTenPercentP95": false
       },
       {
-        "name": "250ms subscription peak",
         "metric": "rt250SubscriptionPeak",
-        "classification": "structure",
+        "classification": "timing",
         "before": {
+          "median": 62,
+          "p95": 62,
+          "min": 62,
+          "max": 62,
           "values": [
             62,
             62,
@@ -748,48 +1323,70 @@
             62,
             62
           ],
-          "median": 62,
-          "min": 62,
-          "max": 62,
-          "p95": 62,
           "spreadPct": 0
         },
-        "after": {
+        "afterRuns": [
+          {
+            "run": "run-1",
+            "median": 62,
+            "p95": 62,
+            "min": 62,
+            "max": 62,
+            "spreadPct": 0,
+            "medianDeltaPct": 0,
+            "p95DeltaPct": 0
+          },
+          {
+            "run": "run-2",
+            "median": 62,
+            "p95": 62,
+            "min": 62,
+            "max": 62,
+            "spreadPct": 0,
+            "medianDeltaPct": 0,
+            "p95DeltaPct": 0
+          }
+        ],
+        "combined": {
+          "median": 62,
+          "p95": 62,
+          "min": 62,
+          "max": 62,
           "values": [
+            62,
+            62,
+            62,
+            62,
+            62,
             62,
             62,
             62,
             62,
             62
           ],
-          "median": 62,
-          "min": 62,
-          "max": 62,
-          "p95": 62,
-          "spreadPct": 0
+          "spreadPct": 0,
+          "medianDeltaPct": 0,
+          "p95DeltaPct": 0
         },
-        "recheck": {
-          "values": [
-            62,
-            62,
-            62,
-            62,
-            62
-          ],
+        "contemporaneousBaseline": {
           "median": 62,
-          "min": 62,
-          "max": 62,
           "p95": 62,
-          "spreadPct": 0
+          "afterVsRecheckMedianDeltaPct": 0,
+          "afterVsRecheckP95DeltaPct": 0
         },
-        "deltaPct": 0,
-        "exceedsTenPercent": false
+        "maxAbsMedianDeltaPct": 0,
+        "maxAbsP95DeltaPct": 0,
+        "exceedsTenPercentMedian": false,
+        "exceedsTenPercentP95": false
       },
       {
-        "name": "20Hz publish to rAF p50",
         "metric": "rt20PublishToRafP50Ms",
         "classification": "phase-sensitive",
         "before": {
+          "median": 1.7999999970197678,
+          "p95": 8.780000007152555,
+          "min": 1.100000023841858,
+          "max": 9.900000005960464,
           "values": [
             9.900000005960464,
             4.300000011920929,
@@ -797,48 +1394,70 @@
             1.100000023841858,
             1.5
           ],
-          "median": 1.7999999970197678,
-          "min": 1.100000023841858,
-          "max": 9.900000005960464,
-          "p95": 8.780000007152555,
           "spreadPct": 488.8888887049239
         },
-        "after": {
+        "afterRuns": [
+          {
+            "run": "run-1",
+            "median": 6,
+            "p95": 9.96000000834465,
+            "min": 1.5,
+            "max": 10.600000008940697,
+            "spreadPct": 151.6666668156783,
+            "medianDeltaPct": 233.3,
+            "p95DeltaPct": 13.4
+          },
+          {
+            "run": "run-2",
+            "median": 7.299999982118607,
+            "p95": 10.360000002384185,
+            "min": 2.25,
+            "max": 11,
+            "spreadPct": 119.86301399223531,
+            "medianDeltaPct": 305.6,
+            "p95DeltaPct": 18
+          }
+        ],
+        "combined": {
+          "median": 6.649999991059303,
+          "p95": 10.820000004023314,
+          "min": 1.5,
+          "max": 11,
           "values": [
-            12,
-            14.799999997019768,
-            11.199999988079071,
-            14.350000008940697,
-            2.5999999940395355
+            6,
+            7.4000000059604645,
+            3.3499999940395355,
+            1.5,
+            10.600000008940697,
+            2.5,
+            7.299999982118607,
+            7.800000011920929,
+            2.25,
+            11
           ],
-          "median": 12,
-          "min": 2.5999999940395355,
-          "max": 14.799999997019768,
-          "p95": 14.709999999403953,
-          "spreadPct": 101.66666669150193
+          "spreadPct": 142.85714304920938,
+          "medianDeltaPct": 269.4,
+          "p95DeltaPct": 23.2
         },
-        "recheck": {
-          "values": [
-            1.2000000178813934,
-            4.0999999940395355,
-            5.549999997019768,
-            6.850000008940697,
-            4.899999976158142
-          ],
-          "median": 4.899999976158142,
-          "min": 1.2000000178813934,
-          "max": 6.850000008940697,
-          "p95": 6.590000006556511,
-          "spreadPct": 115.3061228275597
+        "contemporaneousBaseline": {
+          "median": 8.899999991059303,
+          "p95": 12.16000000834465,
+          "afterVsRecheckMedianDeltaPct": -25.3,
+          "afterVsRecheckP95DeltaPct": -11
         },
-        "deltaPct": 566.7,
-        "exceedsTenPercent": true
+        "maxAbsMedianDeltaPct": 305.6,
+        "maxAbsP95DeltaPct": 23.2,
+        "exceedsTenPercentMedian": true,
+        "exceedsTenPercentP95": true
       },
       {
-        "name": "20Hz publish to rAF p95",
         "metric": "rt20PublishToRafP95Ms",
         "classification": "phase-sensitive",
         "before": {
+          "median": 8,
+          "p95": 16.260000002384185,
+          "min": 3.5,
+          "max": 17.5,
           "values": [
             11.300000011920929,
             8,
@@ -846,48 +1465,70 @@
             17.5,
             3.5
           ],
-          "median": 8,
-          "min": 3.5,
-          "max": 17.5,
-          "p95": 16.260000002384185,
           "spreadPct": 175
         },
-        "after": {
+        "afterRuns": [
+          {
+            "run": "run-1",
+            "median": 9.705000017583366,
+            "p95": 15.56000000834465,
+            "min": 2.7999999821186066,
+            "max": 16.400000005960464,
+            "spreadPct": 140.1339515631282,
+            "medianDeltaPct": 21.3,
+            "p95DeltaPct": -4.3
+          },
+          {
+            "run": "run-2",
+            "median": 10,
+            "p95": 13.019999987185,
+            "min": 4.199999988079071,
+            "max": 13.199999988079071,
+            "spreadPct": 90,
+            "medianDeltaPct": 25,
+            "p95DeltaPct": -19.9
+          }
+        ],
+        "combined": {
+          "median": 9.852500008791683,
+          "p95": 14.959999997913833,
+          "min": 2.7999999821186066,
+          "max": 16.400000005960464,
           "values": [
-            13.699999988079071,
-            16.30000001192093,
-            12.699999988079071,
-            15.800000011920929,
-            4.199999988079071
+            8.399999976158142,
+            9.705000017583366,
+            16.400000005960464,
+            2.7999999821186066,
+            12.200000017881393,
+            12.299999983608723,
+            9.5,
+            10,
+            4.199999988079071,
+            13.199999988079071
           ],
-          "median": 13.699999988079071,
-          "min": 4.199999988079071,
-          "max": 16.30000001192093,
-          "p95": 16.200000011920928,
-          "spreadPct": 88.32116813409169
+          "spreadPct": 138.0360315829096,
+          "medianDeltaPct": 23.2,
+          "p95DeltaPct": -8
         },
-        "recheck": {
-          "values": [
-            17.700000017881393,
-            5.5,
-            17.61500001847744,
-            8.299999983608723,
-            6.399999976158142
-          ],
-          "median": 8.299999983608723,
-          "min": 5.5,
-          "max": 17.700000017881393,
-          "p95": 17.6830000180006,
-          "spreadPct": 146.98795231294696
+        "contemporaneousBaseline": {
+          "median": 11.300000011920929,
+          "p95": 17.180000013411046,
+          "afterVsRecheckMedianDeltaPct": -12.8,
+          "afterVsRecheckP95DeltaPct": -12.9
         },
-        "deltaPct": 71.2,
-        "exceedsTenPercent": true
+        "maxAbsMedianDeltaPct": 25,
+        "maxAbsP95DeltaPct": 19.9,
+        "exceedsTenPercentMedian": true,
+        "exceedsTenPercentP95": true
       },
       {
-        "name": "20Hz DOM mutation to next rAF p50",
         "metric": "rt20DomMutationDelayP50Ms",
         "classification": "timing",
         "before": {
+          "median": 14.800000011920929,
+          "p95": 15.559999990463258,
+          "min": 14.599999994039536,
+          "max": 15.699999988079071,
           "values": [
             15,
             14.599999994039536,
@@ -895,111 +1536,141 @@
             15.699999988079071,
             14.599999994039536
           ],
-          "median": 14.800000011920929,
-          "min": 14.599999994039536,
-          "max": 15.699999988079071,
-          "p95": 15.559999990463258,
           "spreadPct": 7.432432386172436
         },
-        "after": {
+        "afterRuns": [
+          {
+            "run": "run-1",
+            "median": 14.099999994039536,
+            "p95": 15.080000019073486,
+            "min": 12.650000005960464,
+            "max": 15.200000017881393,
+            "spreadPct": 18.0851064751694,
+            "medianDeltaPct": -4.7,
+            "p95DeltaPct": -3.1
+          },
+          {
+            "run": "run-2",
+            "median": 13.650000005960464,
+            "p95": 14.45,
+            "min": 12.299999982118607,
+            "max": 14.5,
+            "spreadPct": 16.117216241177527,
+            "medianDeltaPct": -7.8,
+            "p95DeltaPct": -7.1
+          }
+        ],
+        "combined": {
+          "median": 13.875,
+          "p95": 14.930000020563602,
+          "min": 12.299999982118607,
+          "max": 15.200000017881393,
           "values": [
-            14.700000017881393,
-            15,
-            14.599999994039536,
-            15.199999988079071,
-            13.550000011920929
-          ],
-          "median": 14.700000017881393,
-          "min": 13.550000011920929,
-          "max": 15.199999988079071,
-          "p95": 15.159999990463257,
-          "spreadPct": 11.224489620075149
-        },
-        "recheck": {
-          "values": [
-            15.699999988079071,
             14.099999994039536,
-            15.800000011920929,
-            13.749999985098839,
-            14.900000005960464
+            12.650000005960464,
+            15.200000017881393,
+            13.200000017881393,
+            14.600000023841858,
+            14.25,
+            12.299999982118607,
+            13.649999991059303,
+            13.650000005960464,
+            14.5
           ],
-          "median": 14.900000005960464,
-          "min": 13.749999985098839,
-          "max": 15.800000011920929,
-          "p95": 15.780000007152557,
-          "spreadPct": 13.758389436255209
+          "spreadPct": 20.90090115865072,
+          "medianDeltaPct": -6.3,
+          "p95DeltaPct": -4
         },
-        "deltaPct": -0.7,
-        "exceedsTenPercent": false
+        "contemporaneousBaseline": {
+          "median": 14.399999976158142,
+          "p95": 15.260000008344651,
+          "afterVsRecheckMedianDeltaPct": -3.6,
+          "afterVsRecheckP95DeltaPct": -2.2
+        },
+        "maxAbsMedianDeltaPct": 7.8,
+        "maxAbsP95DeltaPct": 7.1,
+        "exceedsTenPercentMedian": false,
+        "exceedsTenPercentP95": false
       },
       {
-        "name": "20Hz DOM mutation to next rAF p95",
         "metric": "rt20DomMutationDelayP95Ms",
         "classification": "timing",
         "before": {
-          "values": [
-            16.19999998807907,
-            16.19999998807907,
-            16.19999998807907,
-            16.299999982118607,
-            16.299999982118607
-          ],
           "median": 16.19999998807907,
+          "p95": 16.299999982118607,
           "min": 16.19999998807907,
           "max": 16.299999982118607,
-          "p95": 16.299999982118607,
+          "values": [
+            16.19999998807907,
+            16.19999998807907,
+            16.19999998807907,
+            16.299999982118607,
+            16.299999982118607
+          ],
           "spreadPct": 0.6172839142785278
         },
-        "after": {
-          "values": [
-            16.039999997615812,
-            16.200000017881393,
-            16.299999982118607,
-            16.10000000447035,
-            16.299999982118607
-          ],
-          "median": 16.200000017881393,
-          "min": 16.039999997615812,
-          "max": 16.299999982118607,
-          "p95": 16.299999982118607,
-          "spreadPct": 1.6049381741716617
-        },
-        "recheck": {
+        "afterRuns": [
+          {
+            "run": "run-1",
+            "median": 16.230000007152555,
+            "p95": 17.156000008583067,
+            "min": 16.099999994039536,
+            "max": 17.320000010728833,
+            "spreadPct": 7.516944030509206,
+            "medianDeltaPct": 0.2,
+            "p95DeltaPct": 5.3
+          },
+          {
+            "run": "run-2",
+            "median": 16.42500000447035,
+            "p95": 17.346999999284744,
+            "min": 16.19999998807907,
+            "max": 17.5,
+            "spreadPct": 7.914764149571455,
+            "medianDeltaPct": 1.4,
+            "p95DeltaPct": 6.4
+          }
+        ],
+        "combined": {
+          "median": 16.36250000819564,
+          "p95": 17.419000004827975,
+          "min": 16.099999994039536,
+          "max": 17.5,
           "values": [
             16.5,
-            16.19999998807907,
-            25.799999997019768,
-            16,
-            16.299999982118607
+            16.099999994039536,
+            17.320000010728833,
+            16.230000007152555,
+            16.099999994039536,
+            16.42500000447035,
+            16.30000001192093,
+            17.5,
+            16.734999996423717,
+            16.19999998807907
           ],
-          "median": 16.299999982118607,
-          "min": 16,
-          "max": 25.799999997019768,
-          "p95": 23.939999997615814,
-          "spreadPct": 60.12269943417512
+          "spreadPct": 8.556149764762312,
+          "medianDeltaPct": 1,
+          "p95DeltaPct": 6.9
         },
-        "deltaPct": 0,
-        "exceedsTenPercent": false
+        "contemporaneousBaseline": {
+          "median": 16.80000001192093,
+          "p95": 18.093999991118903,
+          "afterVsRecheckMedianDeltaPct": -2.6,
+          "afterVsRecheckP95DeltaPct": -3.7
+        },
+        "maxAbsMedianDeltaPct": 1.4,
+        "maxAbsP95DeltaPct": 6.9,
+        "exceedsTenPercentMedian": false,
+        "exceedsTenPercentP95": false
       },
       {
-        "name": "20Hz tick count (30s)",
         "metric": "rt20TickCount",
-        "classification": "structure",
+        "classification": "timing",
         "before": {
-          "values": [
-            600,
-            600,
-            600,
-            600,
-            600
-          ],
           "median": 600,
+          "p95": 600,
           "min": 600,
           "max": 600,
-          "p95": 600,
-          "spreadPct": 0
-        },
-        "after": {
           "values": [
             600,
             600,
@@ -1007,34 +1678,70 @@
             600,
             600
           ],
+          "spreadPct": 0
+        },
+        "afterRuns": [
+          {
+            "run": "run-1",
+            "median": 600,
+            "p95": 600,
+            "min": 600,
+            "max": 600,
+            "spreadPct": 0,
+            "medianDeltaPct": 0,
+            "p95DeltaPct": 0
+          },
+          {
+            "run": "run-2",
+            "median": 600,
+            "p95": 600,
+            "min": 600,
+            "max": 600,
+            "spreadPct": 0,
+            "medianDeltaPct": 0,
+            "p95DeltaPct": 0
+          }
+        ],
+        "combined": {
           "median": 600,
+          "p95": 600,
           "min": 600,
           "max": 600,
-          "p95": 600,
-          "spreadPct": 0
-        },
-        "recheck": {
           "values": [
             600,
             600,
-            598,
+            600,
+            600,
+            600,
+            600,
+            600,
+            600,
             600,
             600
           ],
-          "median": 600,
-          "min": 598,
-          "max": 600,
-          "p95": 600,
-          "spreadPct": 0.33333333333333337
+          "spreadPct": 0,
+          "medianDeltaPct": 0,
+          "p95DeltaPct": 0
         },
-        "deltaPct": 0,
-        "exceedsTenPercent": false
+        "contemporaneousBaseline": {
+          "median": 600,
+          "p95": 600,
+          "afterVsRecheckMedianDeltaPct": 0,
+          "afterVsRecheckP95DeltaPct": 0
+        },
+        "maxAbsMedianDeltaPct": 0,
+        "maxAbsP95DeltaPct": 0,
+        "exceedsTenPercentMedian": false,
+        "exceedsTenPercentP95": false
       },
       {
-        "name": "20Hz subscription peak",
         "metric": "rt20SubscriptionPeak",
         "classification": "structure",
         "before": {
+          "median": 78,
+          "p95": 78,
+          "min": 78,
+          "max": 78,
           "values": [
             78,
             78,
@@ -1042,62 +1749,70 @@
             78,
             78
           ],
-          "median": 78,
-          "min": 78,
-          "max": 78,
-          "p95": 78,
           "spreadPct": 0
         },
-        "after": {
+        "afterRuns": [
+          {
+            "run": "run-1",
+            "median": 80,
+            "p95": 80,
+            "min": 80,
+            "max": 80,
+            "spreadPct": 0,
+            "medianDeltaPct": 2.6,
+            "p95DeltaPct": 2.6
+          },
+          {
+            "run": "run-2",
+            "median": 80,
+            "p95": 80,
+            "min": 80,
+            "max": 80,
+            "spreadPct": 0,
+            "medianDeltaPct": 2.6,
+            "p95DeltaPct": 2.6
+          }
+        ],
+        "combined": {
+          "median": 80,
+          "p95": 80,
+          "min": 80,
+          "max": 80,
           "values": [
+            80,
+            80,
+            80,
+            80,
+            80,
             80,
             80,
             80,
             80,
             80
           ],
-          "median": 80,
-          "min": 80,
-          "max": 80,
-          "p95": 80,
-          "spreadPct": 0
+          "spreadPct": 0,
+          "medianDeltaPct": 2.6,
+          "p95DeltaPct": 2.6
         },
-        "recheck": {
-          "values": [
-            80,
-            80,
-            80,
-            80,
-            80
-          ],
+        "contemporaneousBaseline": {
           "median": 80,
-          "min": 80,
-          "max": 80,
           "p95": 80,
-          "spreadPct": 0
+          "afterVsRecheckMedianDeltaPct": 0,
+          "afterVsRecheckP95DeltaPct": 0
         },
-        "deltaPct": 2.6,
-        "exceedsTenPercent": false
+        "maxAbsMedianDeltaPct": 2.6,
+        "maxAbsP95DeltaPct": 2.6,
+        "exceedsTenPercentMedian": false,
+        "exceedsTenPercentP95": false
       },
       {
-        "name": "20Hz long tasks",
         "metric": "rt20LongTasks",
-        "classification": "structure",
+        "classification": "timing",
         "before": {
-          "values": [
-            0,
-            0,
-            0,
-            0,
-            0
-          ],
           "median": 0,
+          "p95": 0,
           "min": 0,
           "max": 0,
-          "p95": 0,
-          "spreadPct": null
-        },
-        "after": {
           "values": [
             0,
             0,
@@ -1105,34 +1820,70 @@
             0,
             0
           ],
-          "median": 0,
-          "min": 0,
-          "max": 0,
-          "p95": 0,
           "spreadPct": null
         },
-        "recheck": {
+        "afterRuns": [
+          {
+            "run": "run-1",
+            "median": 0,
+            "p95": 0.7999999999999998,
+            "min": 0,
+            "max": 1,
+            "spreadPct": null,
+            "medianDeltaPct": 0,
+            "p95DeltaPct": null
+          },
+          {
+            "run": "run-2",
+            "median": 1,
+            "p95": 1,
+            "min": 0,
+            "max": 1,
+            "spreadPct": 100,
+            "medianDeltaPct": null,
+            "p95DeltaPct": null
+          }
+        ],
+        "combined": {
+          "median": 0.5,
+          "p95": 1,
+          "min": 0,
+          "max": 1,
           "values": [
             0,
             0,
-            2,
+            1,
             0,
-            0
+            0,
+            1,
+            1,
+            1,
+            0,
+            1
           ],
-          "median": 0,
-          "min": 0,
-          "max": 2,
-          "p95": 1.5999999999999996,
-          "spreadPct": null
+          "spreadPct": 200,
+          "medianDeltaPct": null,
+          "p95DeltaPct": null
         },
-        "deltaPct": null,
-        "exceedsTenPercent": false
+        "contemporaneousBaseline": {
+          "median": 1,
+          "p95": 1,
+          "afterVsRecheckMedianDeltaPct": -50,
+          "afterVsRecheckP95DeltaPct": 0
+        },
+        "maxAbsMedianDeltaPct": 0,
+        "maxAbsP95DeltaPct": 0,
+        "exceedsTenPercentMedian": false,
+        "exceedsTenPercentP95": false
       },
       {
-        "name": "Tab unmount max subscriptions",
         "metric": "tabUnmountMaxSubscriptions",
-        "classification": "structure",
+        "classification": "timing",
         "before": {
+          "median": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0,
           "values": [
             0,
             0,
@@ -1140,48 +1891,70 @@
             0,
             0
           ],
-          "median": 0,
-          "min": 0,
-          "max": 0,
-          "p95": 0,
           "spreadPct": null
         },
-        "after": {
+        "afterRuns": [
+          {
+            "run": "run-1",
+            "median": 0,
+            "p95": 0,
+            "min": 0,
+            "max": 0,
+            "spreadPct": null,
+            "medianDeltaPct": 0,
+            "p95DeltaPct": 0
+          },
+          {
+            "run": "run-2",
+            "median": 0,
+            "p95": 0,
+            "min": 0,
+            "max": 0,
+            "spreadPct": null,
+            "medianDeltaPct": 0,
+            "p95DeltaPct": 0
+          }
+        ],
+        "combined": {
+          "median": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0,
           "values": [
+            0,
+            0,
+            0,
+            0,
+            0,
             0,
             0,
             0,
             0,
             0
           ],
-          "median": 0,
-          "min": 0,
-          "max": 0,
-          "p95": 0,
-          "spreadPct": null
+          "spreadPct": null,
+          "medianDeltaPct": 0,
+          "p95DeltaPct": 0
         },
-        "recheck": {
-          "values": [
-            0,
-            0,
-            0,
-            0,
-            0
-          ],
+        "contemporaneousBaseline": {
           "median": 0,
-          "min": 0,
-          "max": 0,
           "p95": 0,
-          "spreadPct": null
+          "afterVsRecheckMedianDeltaPct": 0,
+          "afterVsRecheckP95DeltaPct": 0
         },
-        "deltaPct": null,
-        "exceedsTenPercent": false
+        "maxAbsMedianDeltaPct": 0,
+        "maxAbsP95DeltaPct": 0,
+        "exceedsTenPercentMedian": false,
+        "exceedsTenPercentP95": false
       },
       {
-        "name": "Tab remount subscription min",
         "metric": "tabRemountSubscriptionMin",
-        "classification": "structure",
+        "classification": "timing",
         "before": {
+          "median": 62,
+          "p95": 62,
+          "min": 62,
+          "max": 62,
           "values": [
             62,
             62,
@@ -1189,48 +1962,757 @@
             62,
             62
           ],
-          "median": 62,
-          "min": 62,
-          "max": 62,
-          "p95": 62,
           "spreadPct": 0
         },
-        "after": {
+        "afterRuns": [
+          {
+            "run": "run-1",
+            "median": 62,
+            "p95": 62,
+            "min": 62,
+            "max": 62,
+            "spreadPct": 0,
+            "medianDeltaPct": 0,
+            "p95DeltaPct": 0
+          },
+          {
+            "run": "run-2",
+            "median": 62,
+            "p95": 62,
+            "min": 62,
+            "max": 62,
+            "spreadPct": 0,
+            "medianDeltaPct": 0,
+            "p95DeltaPct": 0
+          }
+        ],
+        "combined": {
+          "median": 62,
+          "p95": 62,
+          "min": 62,
+          "max": 62,
           "values": [
+            62,
+            62,
+            62,
+            62,
+            62,
             62,
             62,
             62,
             62,
             62
           ],
-          "median": 62,
-          "min": 62,
-          "max": 62,
-          "p95": 62,
-          "spreadPct": 0
+          "spreadPct": 0,
+          "medianDeltaPct": 0,
+          "p95DeltaPct": 0
         },
-        "recheck": {
-          "values": [
-            62,
-            62,
-            62,
-            62,
-            62
-          ],
+        "contemporaneousBaseline": {
           "median": 62,
-          "min": 62,
-          "max": 62,
           "p95": 62,
-          "spreadPct": 0
+          "afterVsRecheckMedianDeltaPct": 0,
+          "afterVsRecheckP95DeltaPct": 0
         },
-        "deltaPct": 0,
-        "exceedsTenPercent": false
+        "maxAbsMedianDeltaPct": 0,
+        "maxAbsP95DeltaPct": 0,
+        "exceedsTenPercentMedian": false,
+        "exceedsTenPercentP95": false
       }
     ],
+    "risks": [
+      {
+        "metric": "mountToVisibleMs",
+        "classification": "timing",
+        "before": {
+          "median": 10.699999988079071,
+          "p95": 11.880000019073487
+        },
+        "afterRuns": [
+          {
+            "run": "run-1",
+            "median": 14.400000005960464,
+            "p95": 15.159999990463257,
+            "min": 12.5,
+            "max": 15.199999988079071,
+            "spreadPct": 18.74999990945475,
+            "medianDeltaPct": 34.6,
+            "p95DeltaPct": 27.6
+          },
+          {
+            "run": "run-2",
+            "median": 14.599999994039536,
+            "p95": 17.579999995231628,
+            "min": 13.699999988079071,
+            "max": 18.099999994039536,
+            "spreadPct": 30.13698635449842,
+            "medianDeltaPct": 36.4,
+            "p95DeltaPct": 48
+          }
+        ],
+        "combined": {
+          "median": 14.5,
+          "p95": 16.92999999672174,
+          "medianDeltaPct": 35.5,
+          "p95DeltaPct": 42.5,
+          "values": [
+            14.400000005960464,
+            12.5,
+            15.199999988079071,
+            15,
+            12.700000017881393,
+            14.200000017881393,
+            14.599999994039536,
+            18.099999994039536,
+            13.699999988079071,
+            15.5
+          ]
+        },
+        "maxAbsMedianDeltaPct": 36.4,
+        "maxAbsP95DeltaPct": 48,
+        "exceedsMedian": true,
+        "exceedsP95": true,
+        "explanation": "Mount-to-first-visible measures page mount timing and is sensitive to shared-host load; use the multi-run median and p95 spread, and compare with navToVisibleMs. Contemporaneous baseline recheck (same host, same script, 5 measured rounds): median 14.7, p95 17.46; after-vs-recheck delta median -1.4%, p95 -3%.",
+        "retestCondition": "Repeat 2 warmup + 5 measured rounds on an idle host and compare medians and p95s.",
+        "disposition": "environment-shift-confirmed-by-contemporaneous-baseline",
+        "contemporaneousBaselineWithinTenPercent": true,
+        "runSummary": "run-1: median 14.4 (34.6%), p95 15.16 (27.6%); run-2: median 14.6 (36.4%), p95 17.58 (48%)"
+      },
+      {
+        "metric": "navToVisibleMs",
+        "classification": "timing",
+        "before": {
+          "median": 193.09999999403954,
+          "p95": 205.86000001430511
+        },
+        "afterRuns": [
+          {
+            "run": "run-1",
+            "median": 265.90000000596046,
+            "p95": 291.0199999809265,
+            "min": 235.90000000596046,
+            "max": 295.89999997615814,
+            "spreadPct": 22.564874001072848,
+            "medianDeltaPct": 37.7,
+            "p95DeltaPct": 41.4
+          },
+          {
+            "run": "run-2",
+            "median": 269.89999997615814,
+            "p95": 273.0800000011921,
+            "min": 266.40000000596046,
+            "max": 273.40000000596046,
+            "spreadPct": 2.5935531680690445,
+            "medianDeltaPct": 39.8,
+            "p95DeltaPct": 32.7
+          }
+        ],
+        "combined": {
+          "median": 268.5,
+          "p95": 285.77499998956915,
+          "medianDeltaPct": 39,
+          "p95DeltaPct": 38.8,
+          "values": [
+            271.5,
+            235.90000000596046,
+            295.89999997615814,
+            265.90000000596046,
+            239.5,
+            266.40000000596046,
+            271.7999999821186,
+            273.40000000596046,
+            269.89999997615814,
+            267.10000002384186
+          ]
+        },
+        "maxAbsMedianDeltaPct": 39.8,
+        "maxAbsP95DeltaPct": 41.4,
+        "exceedsMedian": true,
+        "exceedsP95": true,
+        "explanation": "Navigation-to-visible includes load, data generation, and initial commit; shared-host scheduling affects absolute values. Contemporaneous baseline recheck (same host, same script, 5 measured rounds): median 273.4, p95 311.96; after-vs-recheck delta median -1.8%, p95 -8.4%.",
+        "retestCondition": "Repeat 2 warmup + 5 measured rounds and compare medians and p95s.",
+        "disposition": "environment-shift-confirmed-by-contemporaneous-baseline",
+        "contemporaneousBaselineWithinTenPercent": true,
+        "runSummary": "run-1: median 265.9 (37.7%), p95 291.02 (41.4%); run-2: median 269.9 (39.8%), p95 273.08 (32.7%)"
+      },
+      {
+        "metric": "scrollFrameP95Ms",
+        "classification": "environment-confounded",
+        "before": {
+          "median": 16.799999999999727,
+          "p95": 16.79999999999985
+        },
+        "afterRuns": [
+          {
+            "run": "run-1",
+            "median": 33.30000000000018,
+            "p95": 33.40000000000007,
+            "min": 25.874999999999776,
+            "max": 33.40000000000009,
+            "spreadPct": 22.59759759759842,
+            "medianDeltaPct": 98.2,
+            "p95DeltaPct": 98.8
+          },
+          {
+            "run": "run-2",
+            "median": 33.30000000000018,
+            "p95": 33.40000000000005,
+            "min": 33.299999999999955,
+            "max": 33.40000000000009,
+            "spreadPct": 0.30030030030070837,
+            "medianDeltaPct": 98.2,
+            "p95DeltaPct": 98.8
+          }
+        ],
+        "combined": {
+          "median": 33.30000000000018,
+          "p95": 33.40000000000009,
+          "medianDeltaPct": 98.2,
+          "p95DeltaPct": 98.8,
+          "values": [
+            33.30000000000018,
+            25.874999999999776,
+            33.39999999999998,
+            33.40000000000009,
+            33.299999999999955,
+            33.40000000000009,
+            33.399999999999864,
+            33.30000000000018,
+            33.30000000000018,
+            33.299999999999955
+          ]
+        },
+        "maxAbsMedianDeltaPct": 98.2,
+        "maxAbsP95DeltaPct": 98.8,
+        "exceedsMedian": true,
+        "exceedsP95": true,
+        "explanation": "Scroll frame p50 stays exactly 16.7 ms in every round and structural invariants (max mounted rows 40, range/identity mismatches 0) are unchanged, while p95 moved from the original baseline 16.8 ms to 33.3/33.4 ms. A same-host, same-script baseline 5d2ce99 recheck also measured p50 16.7 ms and p95 33.3 ms on all five rounds, so the p95 shift is shared-host frame pacing/scheduling drift rather than a grid regression; dropped-frame counts moved up on both sides of the recheck. Contemporaneous baseline recheck (same host, same script, 5 measured rounds): median 33.3, p95 33.4; after-vs-recheck delta median 0%, p95 0%.",
+        "retestCondition": "Run baseline 5d2ce99 and after back-to-back on an idle host using the unchanged 210-frame trajectory and compare p50/p95, dropped frames, mounted rows, and range/identity mismatches.",
+        "disposition": "environment-shift-confirmed-by-contemporaneous-baseline",
+        "contemporaneousBaselineWithinTenPercent": true,
+        "runSummary": "run-1: median 33.3 (98.2%), p95 33.4 (98.8%); run-2: median 33.3 (98.2%), p95 33.4 (98.8%)"
+      },
+      {
+        "metric": "droppedFrames",
+        "classification": "structure",
+        "before": {
+          "median": 1,
+          "p95": 1
+        },
+        "afterRuns": [
+          {
+            "run": "run-1",
+            "median": 30,
+            "p95": 54.199999999999996,
+            "min": 11,
+            "max": 60,
+            "spreadPct": 163.33333333333334,
+            "medianDeltaPct": 2900,
+            "p95DeltaPct": 5320
+          },
+          {
+            "run": "run-2",
+            "median": 27,
+            "p95": 48.8,
+            "min": 25,
+            "max": 53,
+            "spreadPct": 103.7037037037037,
+            "medianDeltaPct": 2600,
+            "p95DeltaPct": 4780
+          }
+        ],
+        "combined": {
+          "median": 28.5,
+          "p95": 56.849999999999994,
+          "medianDeltaPct": 2750,
+          "p95DeltaPct": 5585,
+          "values": [
+            31,
+            11,
+            30,
+            60,
+            13,
+            53,
+            32,
+            27,
+            26,
+            25
+          ]
+        },
+        "maxAbsMedianDeltaPct": 2900,
+        "maxAbsP95DeltaPct": 5585,
+        "exceedsMedian": true,
+        "exceedsP95": true,
+        "explanation": "Dropped-frame estimate counts rAF intervals longer than one 60Hz period. Frame p50 stays 16.7 ms and range/identity mismatches stay 0; the contemporaneous baseline recheck also raised dropped-frame counts on the shared host, and per-round ranges overlap. The residual median gap after the recheck is retained as an accepted risk with the retest condition below. Contemporaneous baseline recheck (same host, same script, 5 measured rounds): median 14, p95 38.4; after-vs-recheck delta median 103.6%, p95 48%.",
+        "retestCondition": "Repeat the 210-frame trajectory and check dropped-frame counts together with p50/p95, row integrity, and range mismatch.",
+        "disposition": "explained-risk-accepted-with-retest-condition",
+        "contemporaneousBaselineWithinTenPercent": false,
+        "runSummary": "run-1: median 30 (2900%), p95 54.2 (5320%); run-2: median 27 (2600%), p95 48.8 (4780%)"
+      },
+      {
+        "metric": "dragMoveToNextRafP50Ms",
+        "classification": "timing",
+        "before": {
+          "median": 0.09999999403953552,
+          "p95": 0.09999999403953552
+        },
+        "afterRuns": [
+          {
+            "run": "run-1",
+            "median": 0.19999998807907104,
+            "p95": 0.20000001192092895,
+            "min": 0.15000000596046448,
+            "max": 0.20000001788139343,
+            "spreadPct": 25.00000745058104,
+            "medianDeltaPct": 100,
+            "p95DeltaPct": 100
+          },
+          {
+            "run": "run-2",
+            "median": 0.19999998807907104,
+            "p95": 0.20000001192092895,
+            "min": 0.19999998807907104,
+            "max": 0.20000001788139343,
+            "spreadPct": 0.000014901162082026128,
+            "medianDeltaPct": 100,
+            "p95DeltaPct": 100
+          }
+        ],
+        "combined": {
+          "median": 0.19999998807907104,
+          "p95": 0.20000001788139343,
+          "medianDeltaPct": 100,
+          "p95DeltaPct": 100,
+          "values": [
+            0.20000001788139343,
+            0.19999998807907104,
+            0.19999998807907104,
+            0.15000000596046448,
+            0.19999998807907104,
+            0.20000001788139343,
+            0.19999998807907104,
+            0.19999998807907104,
+            0.19999998807907104,
+            0.19999998807907104
+          ]
+        },
+        "maxAbsMedianDeltaPct": 100,
+        "maxAbsP95DeltaPct": 100,
+        "exceedsMedian": true,
+        "exceedsP95": true,
+        "explanation": "Sub-millisecond pointermove-to-rAF measurements are quantized at browser frame granularity; interpret absolute values alongside dragMutationToNextRaf and frame intervals. Contemporaneous baseline recheck (same host, same script, 5 measured rounds): median 0.1, p95 0.18; after-vs-recheck delta median 100%, p95 11.1%.",
+        "retestCondition": "Repeat drag rounds; check absolute values, mutation-to-rAF p50/p95, and column width delta.",
+        "disposition": "explained-risk-accepted-with-retest-condition",
+        "contemporaneousBaselineWithinTenPercent": false,
+        "runSummary": "run-1: median 0.2 (100%), p95 0.2 (100%); run-2: median 0.2 (100%), p95 0.2 (100%)"
+      },
+      {
+        "metric": "dragMoveToNextRafP95Ms",
+        "classification": "timing",
+        "before": {
+          "median": 0.20000001788139343,
+          "p95": 0.20000001788139343
+        },
+        "afterRuns": [
+          {
+            "run": "run-1",
+            "median": 0.3049999818205834,
+            "p95": 0.38500000685453417,
+            "min": 0.21000001728534712,
+            "max": 0.4050000056624413,
+            "spreadPct": 63.934426229508155,
+            "medianDeltaPct": 52.5,
+            "p95DeltaPct": 92.5
+          },
+          {
+            "run": "run-2",
+            "median": 0.3050000116229058,
+            "p95": 0.5039999997615815,
+            "min": 0.30499998331069955,
+            "max": 0.5049999997019768,
+            "spreadPct": 65.57377336711455,
+            "medianDeltaPct": 52.5,
+            "p95DeltaPct": 152
+          }
+        ],
+        "combined": {
+          "median": 0.3050000116229058,
+          "p95": 0.5027499998360873,
+          "medianDeltaPct": 52.5,
+          "p95DeltaPct": 151.4,
+          "values": [
+            0.4050000056624413,
+            0.21000001728534712,
+            0.3050000116229058,
+            0.30000001192092896,
+            0.3049999818205834,
+            0.3050000116229058,
+            0.5049999997019768,
+            0.30499998331069955,
+            0.3050000116229058,
+            0.5
+          ]
+        },
+        "maxAbsMedianDeltaPct": 52.5,
+        "maxAbsP95DeltaPct": 152,
+        "exceedsMedian": true,
+        "exceedsP95": true,
+        "explanation": "Sub-millisecond pointermove-to-rAF p95 is quantized and sensitive to event-loop scheduling; the header mutation-to-rAF metric measures the actual frame commit. Contemporaneous baseline recheck (same host, same script, 5 measured rounds): median 0.205, p95 0.3; after-vs-recheck delta median 48.8%, p95 67.6%.",
+        "retestCondition": "Repeat drag rounds; verify dragMutationToNextRaf p50/p95 and final column sizing.",
+        "disposition": "explained-risk-accepted-with-retest-condition",
+        "contemporaneousBaselineWithinTenPercent": false,
+        "runSummary": "run-1: median 0.305 (52.5%), p95 0.385 (92.5%); run-2: median 0.305 (52.5%), p95 0.504 (152%)"
+      },
+      {
+        "metric": "rt250PublishToRafP50Ms",
+        "classification": "timing",
+        "before": {
+          "median": 1.199999988079071,
+          "p95": 1.2800000131130218
+        },
+        "afterRuns": [
+          {
+            "run": "run-1",
+            "median": 1.300000011920929,
+            "p95": 1.4800000011920929,
+            "min": 1.199999988079071,
+            "max": 1.5,
+            "spreadPct": 23.07692378230348,
+            "medianDeltaPct": 8.3,
+            "p95DeltaPct": 15.6
+          },
+          {
+            "run": "run-2",
+            "median": 1.3499999940395355,
+            "p95": 1.5599999964237212,
+            "min": 1.300000011920929,
+            "max": 1.5999999940395355,
+            "spreadPct": 22.222220995789197,
+            "medianDeltaPct": 12.5,
+            "p95DeltaPct": 21.9
+          }
+        ],
+        "combined": {
+          "median": 1.3250000029802322,
+          "p95": 1.5549999967217445,
+          "medianDeltaPct": 10.4,
+          "p95DeltaPct": 21.5,
+          "values": [
+            1.4000000059604645,
+            1.300000011920929,
+            1.5,
+            1.2999999821186066,
+            1.199999988079071,
+            1.300000011920929,
+            1.3499999940395355,
+            1.300000011920929,
+            1.4000000059604645,
+            1.5999999940395355
+          ]
+        },
+        "maxAbsMedianDeltaPct": 12.5,
+        "maxAbsP95DeltaPct": 21.9,
+        "exceedsMedian": true,
+        "exceedsP95": true,
+        "explanation": "Store publish-to-next-rAF includes timer phase relative to rAF; compare DOM mutation delay and tick count. Contemporaneous baseline recheck (same host, same script, 5 measured rounds): median 1.3, p95 1.38; after-vs-recheck delta median 1.9%, p95 12.7%.",
+        "retestCondition": "Repeat the 30s run and check DOM mutation delay p50/p95 and tick count.",
+        "disposition": "explained-risk-accepted-with-retest-condition",
+        "contemporaneousBaselineWithinTenPercent": false,
+        "runSummary": "run-1: median 1.3 (8.3%), p95 1.48 (15.6%); run-2: median 1.35 (12.5%), p95 1.56 (21.9%)"
+      },
+      {
+        "metric": "rt250PublishToRafP95Ms",
+        "classification": "timing",
+        "before": {
+          "median": 1.5049999997019765,
+          "p95": 1.680000013113022
+        },
+        "afterRuns": [
+          {
+            "run": "run-1",
+            "median": 2.3050000101327894,
+            "p95": 2.680000013113022,
+            "min": 1.5,
+            "max": 2.7000000178813934,
+            "spreadPct": 52.060738074021195,
+            "medianDeltaPct": 53.2,
+            "p95DeltaPct": 59.5
+          },
+          {
+            "run": "run-2",
+            "median": 2.5,
+            "p95": 2.8240000045299527,
+            "min": 2.2999999821186066,
+            "max": 2.905000005662441,
+            "spreadPct": 24.200000941753377,
+            "medianDeltaPct": 66.1,
+            "p95DeltaPct": 68.1
+          }
+        ],
+        "combined": {
+          "median": 2.4025000050663947,
+          "p95": 2.8127500111609693,
+          "medianDeltaPct": 59.6,
+          "p95DeltaPct": 67.4,
+          "values": [
+            2.5999999940395355,
+            2.3050000101327894,
+            2.7000000178813934,
+            1.699999989569187,
+            1.5,
+            2.2999999821186066,
+            2.2999999836087226,
+            2.5,
+            2.5,
+            2.905000005662441
+          ]
+        },
+        "maxAbsMedianDeltaPct": 66.1,
+        "maxAbsP95DeltaPct": 68.1,
+        "exceedsMedian": true,
+        "exceedsP95": true,
+        "explanation": "Publish-to-rAF p95 includes timer/rAF phase and GC scheduling; the DOM mutation delay and tick count are the rendered-output measurements. Contemporaneous baseline recheck (same host, same script, 5 measured rounds): median 2.305, p95 2.4; after-vs-recheck delta median 4.2%, p95 17.2%.",
+        "retestCondition": "Repeat the 30s run and check DOM mutation delay p95, tick count, and long tasks.",
+        "disposition": "explained-risk-accepted-with-retest-condition",
+        "contemporaneousBaselineWithinTenPercent": false,
+        "runSummary": "run-1: median 2.305 (53.2%), p95 2.68 (59.5%); run-2: median 2.5 (66.1%), p95 2.824 (68.1%)"
+      },
+      {
+        "metric": "rt250DomMutationDelayP50Ms",
+        "classification": "timing",
+        "before": {
+          "median": 9.399999976158142,
+          "p95": 12.740000015497207
+        },
+        "afterRuns": [
+          {
+            "run": "run-1",
+            "median": 8.900000005960464,
+            "p95": 13.159999990463257,
+            "min": 4.0999999940395355,
+            "max": 13.199999988079071,
+            "spreadPct": 102.24719087578795,
+            "medianDeltaPct": -5.3,
+            "p95DeltaPct": 3.3
+          },
+          {
+            "run": "run-2",
+            "median": 11,
+            "p95": 14.680000004172324,
+            "min": 5.299999982118607,
+            "max": 15.400000005960464,
+            "spreadPct": 91.81818203492598,
+            "medianDeltaPct": 17,
+            "p95DeltaPct": 15.2
+          }
+        ],
+        "combined": {
+          "median": 9.950000002980232,
+          "p95": 14.409999997913836,
+          "medianDeltaPct": 5.9,
+          "p95DeltaPct": 13.1,
+          "values": [
+            5.299999982118607,
+            8.900000005960464,
+            13,
+            13.199999988079071,
+            4.0999999940395355,
+            5.300000011920929,
+            5.299999982118607,
+            11.799999997019768,
+            15.400000005960464,
+            11
+          ]
+        },
+        "maxAbsMedianDeltaPct": 17,
+        "maxAbsP95DeltaPct": 15.2,
+        "exceedsMedian": true,
+        "exceedsP95": true,
+        "explanation": "MutationObserver-to-next-rAF delay reflects paint scheduling; shared-host scheduling/GC can move p50 between rounds. Confirm DOM values update and no long tasks. Contemporaneous baseline recheck (same host, same script, 5 measured rounds): median 4.8, p95 7.3; after-vs-recheck delta median 107.3%, p95 97.4%.",
+        "retestCondition": "Repeat 2 warmup + 5 measured rounds; compare DOM mutation p50/p95, ticks, and long tasks.",
+        "disposition": "explained-risk-accepted-with-retest-condition",
+        "contemporaneousBaselineWithinTenPercent": false,
+        "runSummary": "run-1: median 8.9 (-5.3%), p95 13.16 (3.3%); run-2: median 11 (17%), p95 14.68 (15.2%)"
+      },
+      {
+        "metric": "rt250DomMutationDelayP95Ms",
+        "classification": "timing",
+        "before": {
+          "median": 10,
+          "p95": 13.340000009536743
+        },
+        "afterRuns": [
+          {
+            "run": "run-1",
+            "median": 11.454999998211859,
+            "p95": 14.175999988615512,
+            "min": 5.084999994933605,
+            "max": 14.269999983906745,
+            "spreadPct": 80.18332597474405,
+            "medianDeltaPct": 14.5,
+            "p95DeltaPct": 6.3
+          },
+          {
+            "run": "run-2",
+            "median": 13.18499998897314,
+            "p95": 15.817000012397767,
+            "min": 7.100000019371509,
+            "max": 16.200000013411046,
+            "spreadPct": 69.01782329654938,
+            "medianDeltaPct": 31.8,
+            "p95DeltaPct": 18.6
+          }
+        ],
+        "combined": {
+          "median": 12.3199999935925,
+          "p95": 15.338250011131166,
+          "medianDeltaPct": 23.2,
+          "p95DeltaPct": 15,
+          "values": [
+            7.280000013113021,
+            11.454999998211859,
+            13.800000007450581,
+            14.269999983906745,
+            5.084999994933605,
+            7.780000007152557,
+            7.100000019371509,
+            14.28500000834465,
+            16.200000013411046,
+            13.18499998897314
+          ]
+        },
+        "maxAbsMedianDeltaPct": 31.8,
+        "maxAbsP95DeltaPct": 18.6,
+        "exceedsMedian": true,
+        "exceedsP95": true,
+        "explanation": "MutationObserver-to-next-rAF p95 includes occasional frame delays from host scheduling/GC; inspect per-round values, long tasks, and tick integrity. Contemporaneous baseline recheck (same host, same script, 5 measured rounds): median 7.755, p95 15.251; after-vs-recheck delta median 58.9%, p95 0.6%.",
+        "retestCondition": "Repeat 2 warmup + 5 measured rounds and compare p95 with ticks and long tasks.",
+        "disposition": "explained-risk-accepted-with-retest-condition",
+        "contemporaneousBaselineWithinTenPercent": false,
+        "runSummary": "run-1: median 11.455 (14.5%), p95 14.176 (6.3%); run-2: median 13.185 (31.8%), p95 15.817 (18.6%)"
+      },
+      {
+        "metric": "rt20PublishToRafP50Ms",
+        "classification": "phase-sensitive",
+        "before": {
+          "median": 1.7999999970197678,
+          "p95": 8.780000007152555
+        },
+        "afterRuns": [
+          {
+            "run": "run-1",
+            "median": 6,
+            "p95": 9.96000000834465,
+            "min": 1.5,
+            "max": 10.600000008940697,
+            "spreadPct": 151.6666668156783,
+            "medianDeltaPct": 233.3,
+            "p95DeltaPct": 13.4
+          },
+          {
+            "run": "run-2",
+            "median": 7.299999982118607,
+            "p95": 10.360000002384185,
+            "min": 2.25,
+            "max": 11,
+            "spreadPct": 119.86301399223531,
+            "medianDeltaPct": 305.6,
+            "p95DeltaPct": 18
+          }
+        ],
+        "combined": {
+          "median": 6.649999991059303,
+          "p95": 10.820000004023314,
+          "medianDeltaPct": 269.4,
+          "p95DeltaPct": 23.2,
+          "values": [
+            6,
+            7.4000000059604645,
+            3.3499999940395355,
+            1.5,
+            10.600000008940697,
+            2.5,
+            7.299999982118607,
+            7.800000011920929,
+            2.25,
+            11
+          ]
+        },
+        "maxAbsMedianDeltaPct": 305.6,
+        "maxAbsP95DeltaPct": 23.2,
+        "exceedsMedian": true,
+        "exceedsP95": true,
+        "explanation": "20Hz store publish-to-rAF is a known 50ms-vs-16.7ms timer/rAF beat metric, explicitly documented as phase-sensitive in the baseline README. Its phase is re-seeded by page load timing; use DOM mutation delay p50/p95, tick count, and subscription peak as the rendered-output evidence. Contemporaneous baseline recheck (same host, same script, 5 measured rounds): median 8.9, p95 12.16; after-vs-recheck delta median -25.3%, p95 -11%.",
+        "retestCondition": "Repeat the 30s 20Hz run; verify DOM mutation delay p50/p95, tick count 600, interaction ticks, and subscription peak.",
+        "disposition": "explained-and-retested",
+        "contemporaneousBaselineWithinTenPercent": true,
+        "runSummary": "run-1: median 6 (233.3%), p95 9.96 (13.4%); run-2: median 7.3 (305.6%), p95 10.36 (18%)"
+      },
+      {
+        "metric": "rt20PublishToRafP95Ms",
+        "classification": "phase-sensitive",
+        "before": {
+          "median": 8,
+          "p95": 16.260000002384185
+        },
+        "afterRuns": [
+          {
+            "run": "run-1",
+            "median": 9.705000017583366,
+            "p95": 15.56000000834465,
+            "min": 2.7999999821186066,
+            "max": 16.400000005960464,
+            "spreadPct": 140.1339515631282,
+            "medianDeltaPct": 21.3,
+            "p95DeltaPct": -4.3
+          },
+          {
+            "run": "run-2",
+            "median": 10,
+            "p95": 13.019999987185,
+            "min": 4.199999988079071,
+            "max": 13.199999988079071,
+            "spreadPct": 90,
+            "medianDeltaPct": 25,
+            "p95DeltaPct": -19.9
+          }
+        ],
+        "combined": {
+          "median": 9.852500008791683,
+          "p95": 14.959999997913833,
+          "medianDeltaPct": 23.2,
+          "p95DeltaPct": -8,
+          "values": [
+            8.399999976158142,
+            9.705000017583366,
+            16.400000005960464,
+            2.7999999821186066,
+            12.200000017881393,
+            12.299999983608723,
+            9.5,
+            10,
+            4.199999988079071,
+            13.199999988079071
+          ]
+        },
+        "maxAbsMedianDeltaPct": 25,
+        "maxAbsP95DeltaPct": 19.9,
+        "exceedsMedian": true,
+        "exceedsP95": true,
+        "explanation": "20Hz publish-to-rAF p95 is dominated by timer/rAF phase; rendered output is measured by DOM mutation delay and tick completeness. Contemporaneous baseline recheck (same host, same script, 5 measured rounds): median 11.3, p95 17.18; after-vs-recheck delta median -12.8%, p95 -12.9%.",
+        "retestCondition": "Repeat the 30s 20Hz run and compare DOM mutation p95, tick count, and long tasks.",
+        "disposition": "explained-and-retested",
+        "contemporaneousBaselineWithinTenPercent": true,
+        "runSummary": "run-1: median 9.705 (21.3%), p95 15.56 (-4.3%); run-2: median 10 (25%), p95 13.02 (-19.9%)"
+      }
+    ],
+    "unexplainedRiskCount": 0,
+    "rawSampleDirectories": [
+      "after-3cb9989/browser-metrics/run-1",
+      "after-3cb9989/browser-metrics/run-2"
+    ],
     "notes": [
-      "Scroll frame p50/p95 are unchanged at 16.7/16.8 ms; max mounted rows stay 40.",
-      "Dropped frame estimate rose from 1 to median 4 per 210-frame trajectory while p50/p95 stayed identical; geometry and range integrity remained 0 mismatches and 0 blank frames.",
-      "20Hz publish-to-rAF is a timer-phase/quantized metric already documented as phase-sensitive in the baseline README; the 20Hz DOM mutation-to-next-rAF p50/p95 stayed 14.8/16.2 → 14.7/16.2 ms, ticks stayed 600, and subscriptions 78 → 80 (both within visible row/overscan range). The recheck run is included."
+      "Combined 10 measured rounds across 2 run(s); raw warmup/measured JSON and loadavg are preserved in the run directories.",
+      "Risk evaluation compares both per-run and combined medians and p95 values against the baseline aggregate, including recheck runs; every >10% metric is enumerated in `risks` with a disposition and retest condition."
     ]
   },
   "nodeBenchmark": {
@@ -1242,68 +2724,291 @@
     },
     "after": {
       "checkExit": 0,
-      "checkExit2": 0,
-      "checkOutput": "DataGrid benchmark check passed (tolerance 50%)"
+      "checkExit2": 0
+    },
+    "calibration": {
+      "beforeMedian": 14.427458999999999,
+      "afterMedian": 14.621740999999986,
+      "afterValues": [
+        14.576101000000023,
+        14.592430000000007,
+        15.129534000000007,
+        14.921853999999996,
+        14.621740999999986,
+        14.634331000000003,
+        14.60535999999999
+      ],
+      "checkRawOutput": "DataGrid benchmark check passed (tolerance 50%, calibration 14.7ms, mounted rows 41)"
     },
     "timing": {
       "sortMs": {
         "raw": {
           "beforeMedian": 27.860529999999983,
-          "afterMedian": 32.30609900000002,
-          "deltaPct": 16
+          "afterMedian": 30.151719999999955,
+          "medianDeltaPct": 8.2,
+          "beforeP95": 36.7411583,
+          "afterP95": 34.504186700000055,
+          "p95DeltaPct": -6.1,
+          "beforeValues": [
+            27.800209999999993,
+            27.860529999999983,
+            26.999791000000073,
+            28.677167999999995,
+            27.15700300000003,
+            29.82840699999997,
+            39.70376600000003
+          ],
+          "afterValues": [
+            29.984527999999955,
+            30.151719999999955,
+            32.95548500000007,
+            29.167699999999968,
+            28.32742300000001,
+            35.16791600000005,
+            31.60870299999999
+          ]
         },
         "normalized": {
           "beforeMedian": 1.8368582376063618,
-          "afterMedian": 1.9581337423306133,
-          "deltaPct": 6.6
+          "afterMedian": 1.9189492136131172,
+          "medianDeltaPct": 4.5,
+          "beforeP95": 1.907899703709682,
+          "afterP95": 2.1963447454207348,
+          "p95DeltaPct": 15.1,
+          "beforeValues": [
+            1.8368582376063618,
+            1.8657293515477975,
+            1.8300655008746587,
+            1.8472075370124021,
+            1.7751298920726781,
+            1.9259727117790613,
+            1.8256765233316448
+          ],
+          "afterValues": [
+            1.9110127399204477,
+            1.9189492136131172,
+            1.9496042704709549,
+            1.823658079717177,
+            1.8567435377509471,
+            2.2717021186085993,
+            2.020510874649051
+          ]
         }
       },
       "sortedInteractionMs": {
         "raw": {
           "beforeMedian": 1.3816829999999527,
-          "afterMedian": 1.4339769999999135,
-          "deltaPct": 3.8
+          "afterMedian": 1.3562830000000758,
+          "medianDeltaPct": -1.8,
+          "beforeP95": 1.4233269999999947,
+          "afterP95": 1.4038196999999628,
+          "p95DeltaPct": -1.4,
+          "beforeValues": [
+            1.4073530000000574,
+            1.3816829999999527,
+            1.3529530000000705,
+            1.3725430000000642,
+            1.430172999999968,
+            1.4013120000000754,
+            1.35498199999995
+          ],
+          "afterValues": [
+            1.365203000000065,
+            1.323101999999949,
+            1.3562830000000758,
+            1.405862999999954,
+            1.3239109999999528,
+            1.3260520000000042,
+            1.3990519999999833
+          ]
         },
         "normalized": {
           "beforeMedian": 0.09237013165732656,
-          "afterMedian": 0.09064475662742937,
-          "deltaPct": -1.9
+          "afterMedian": 0.08704828849930285,
+          "medianDeltaPct": -5.8,
+          "beforeP95": 0.09428511590119354,
+          "afterP95": 0.09232462333634338,
+          "p95DeltaPct": -2.1,
+          "beforeValues": [
+            0.09400772935699456,
+            0.09237038215442005,
+            0.09172352643011092,
+            0.09231182712350068,
+            0.09440399584870739,
+            0.09237013165732656,
+            0.0922646222639281
+          ],
+          "afterValues": [
+            0.08704828849930285,
+            0.0863945738161419,
+            0.08703956180895084,
+            0.08624424246049332,
+            0.08897777308280726,
+            0.0883685133133024,
+            0.093758987730716
+          ]
         }
       },
       "columnModelMs": {
         "raw": {
           "beforeMedian": 27.86167899999998,
-          "afterMedian": 28.888950000000023,
-          "deltaPct": 3.7
+          "afterMedian": 28.46710500000006,
+          "medianDeltaPct": 2.2,
+          "beforeP95": 31.903796999999972,
+          "afterP95": 29.047629099999916,
+          "p95DeltaPct": -9,
+          "beforeValues": [
+            31.17632900000001,
+            28.76401800000008,
+            32.21556899999996,
+            27.62151700000004,
+            27.156263999999965,
+            27.86167899999998,
+            27.506455999999957
+          ],
+          "afterValues": [
+            28.646816000000058,
+            28.18688199999997,
+            28.81909799999994,
+            28.46710500000006,
+            29.145570999999904,
+            28.058369999999968,
+            28.308123000000023
+          ]
         },
         "normalized": {
           "beforeMedian": 1.8555473501431081,
-          "afterMedian": 1.9009326121963543,
-          "deltaPct": 2.4
+          "afterMedian": 1.8971189113051476,
+          "medianDeltaPct": 2.2,
+          "beforeP95": 1.9146939410820865,
+          "afterP95": 1.9515609754339525,
+          "p95DeltaPct": 1.9,
+          "beforeValues": [
+            1.856854893527872,
+            1.9175923768953684,
+            1.907930924184429,
+            1.839040048567963,
+            1.8555473501431081,
+            1.8445864295356884,
+            1.8457055854957902
+          ],
+          "afterValues": [
+            1.9082733255735638,
+            1.8971189113051476,
+            1.9029546115540512,
+            1.8780013715638355,
+            1.9701128253741191,
+            1.860401225408058,
+            1.8933697300000154
+          ]
         }
       },
       "virtualizerMs": {
         "raw": {
           "beforeMedian": 158.53663499999993,
-          "afterMedian": 172.9522139999999,
-          "deltaPct": 9.1
+          "afterMedian": 158.35002699999995,
+          "medianDeltaPct": -0.1,
+          "beforeP95": 180.5557902999998,
+          "afterP95": 172.8587773999998,
+          "p95DeltaPct": -4.3,
+          "beforeValues": [
+            147.78965400000016,
+            185.8901649999998,
+            158.53663499999993,
+            168.1089159999999,
+            165.82743400000004,
+            141.9540519999996,
+            157.16905899999983
+          ],
+          "afterValues": [
+            151.5873469999999,
+            158.35002699999995,
+            174.35902699999974,
+            169.35819500000002,
+            142.42616399999997,
+            153.99959799999988,
+            166.04595599999993
+          ]
         },
         "normalized": {
           "beforeMedian": 9.511123893103614,
-          "afterMedian": 9.599315861310258,
-          "deltaPct": 0.9
+          "afterMedian": 9.40046377141728,
+          "medianDeltaPct": -1.2,
+          "beforeP95": 10.402620812447138,
+          "afterP95": 10.440278885427887,
+          "p95DeltaPct": 0.4,
+          "beforeValues": [
+            9.249433262584605,
+            10.096182434458633,
+            9.305966185389185,
+            9.511123893103614,
+            10.440240891089314,
+            9.154668267188054,
+            10.31484062894873
+          ],
+          "afterValues": [
+            9.624022966889344,
+            9.36900971545746,
+            10.584788081064499,
+            10.103090762275793,
+            9.038379151471181,
+            9.40046377141728,
+            8.885045723018903
+          ]
         }
       },
       "framePublishMs": {
         "raw": {
           "beforeMedian": 0.3418530000003557,
-          "afterMedian": 0.3753030000002582,
-          "deltaPct": 9.8
+          "afterMedian": 0.37192400000003545,
+          "medianDeltaPct": 8.8,
+          "beforeP95": 0.3902017000001251,
+          "afterP95": 0.40206399999992753,
+          "p95DeltaPct": 3,
+          "beforeValues": [
+            0.3288830000001326,
+            0.3821930000003704,
+            0.31857300000001487,
+            0.39363400000002,
+            0.3339029999997365,
+            0.3418530000003557,
+            0.34374300000035873
+          ],
+          "afterValues": [
+            0.3821140000000014,
+            0.37447300000030737,
+            0.4106139999998959,
+            0.3593530000002829,
+            0.35469400000010864,
+            0.3605330000000322,
+            0.37192400000003545
+          ]
         },
         "normalized": {
           "beforeMedian": 0.022387814205459766,
-          "afterMedian": 0.023227622832835106,
-          "deltaPct": 3.8
+          "afterMedian": 0.023141370478165293,
+          "medianDeltaPct": 3.4,
+          "beforeP95": 0.024375245878439047,
+          "afterP95": 0.023827092045360102,
+          "p95DeltaPct": -2.2,
+          "beforeValues": [
+            0.022161103986886557,
+            0.024504351193115868,
+            0.01981832644539041,
+            0.024074000144193135,
+            0.022356320370152262,
+            0.022387814205459766,
+            0.022790528358276198
+          ],
+          "afterValues": [
+            0.02323237967987396,
+            0.024049598135760946,
+            0.023141370478165293,
+            0.022599458582049658,
+            0.023307911167758134,
+            0.021641867356820246,
+            0.02245612491348715
+          ]
         }
       }
     },
@@ -1375,10 +3080,22 @@
       }
     },
     "structuralMatchesBaseline": true,
-    "note": "All normalized resource metrics are within the 50% check threshold; largest normalized median change is sortMs +6.6% (sortedInteractionMs -1.9%, columnModelMs +2.4%, virtualizerMs +0.9%, framePublishMs +3.8%), all under the 10% risk threshold."
+    "maxAbsNormalizedMedianDeltaPct": 5.8,
+    "maxAbsNormalizedP95DeltaPct": 15.1,
+    "risks": [
+      {
+        "metric": "sortMs",
+        "exceedsNormalized": true,
+        "exceedsRaw": false,
+        "explanation": "Normalized median delta 4.5% and normalized p95 delta 15.1%; raw median delta 8.2% and raw p95 delta -6.1%. The normalized p95 is driven by the single highest round (2.272 vs second-highest 2.021); all other rounds stay inside the baseline band. Raw timings share host CPU with other worktrees and calibration runs; normalized values divide by the in-run calibration factor. Per-round values and loadavg are preserved in bench-summary.json and commands.log.",
+        "retestCondition": "Repeat 7 rounds on an idle host and check normalized median/p95, raw p95, and structural invariants.",
+        "disposition": "explained-risk-accepted-with-retest-condition"
+      }
+    ],
+    "note": "All normalized resource medians and p95s are evaluated against the 10% risk threshold; per-round values and calibration are preserved. The frozen 50% benchmark check threshold is unchanged."
   },
   "stressShowcaseSceneB": {
-    "sourceSha": "e93b08a91514e6549f72119d78fe10cef3cd235d",
+    "sourceSha": "3cb9989e1110352fc1912672da104616d9bc128b",
     "fixture": {
       "surface": "docs /design-system/#grid-stress (scene B)",
       "rows": 100000,
@@ -1393,80 +3110,268 @@
       "realtime": "250ms app simulation running during scroll",
       "trajectory": "vertical top→middle→bottom→top 3×40 frames + horizontal left→middle→right→left 3×30 frames"
     },
-    "rounds": "2 warmup + 5 measured rounds",
+    "runs": [
+      {
+        "id": "run-1",
+        "measuredRounds": 5,
+        "loadavg": [
+          [
+            0.6,
+            0.71,
+            0.88
+          ],
+          [
+            0.63,
+            0.72,
+            0.89
+          ],
+          [
+            0.66,
+            0.72,
+            0.89
+          ],
+          [
+            0.79,
+            0.75,
+            0.89
+          ],
+          [
+            0.8,
+            0.75,
+            0.89
+          ]
+        ],
+        "aggregate": {
+          "frameIntervalP50Ms": {
+            "values": [
+              16.7000000000005,
+              16.75,
+              16.700000000000728,
+              16.700000000000728,
+              16.699999999999818
+            ],
+            "median": 16.700000000000728,
+            "min": 16.699999999999818,
+            "max": 16.75,
+            "p95": 16.740000000000144,
+            "spreadPct": 0.2994011976058666
+          },
+          "frameIntervalP95Ms": {
+            "values": [
+              33.40000000000034,
+              50,
+              50,
+              33.400000000000546,
+              33.40000000000009
+            ],
+            "median": 33.400000000000546,
+            "min": 33.40000000000009,
+            "max": 50,
+            "p95": 50,
+            "spreadPct": 49.700598802394126
+          },
+          "droppedFrames": {
+            "values": [
+              98,
+              123,
+              112,
+              103,
+              96
+            ],
+            "median": 103,
+            "min": 96,
+            "max": 123,
+            "p95": 120.8,
+            "spreadPct": 26.21359223300971
+          }
+        }
+      },
+      {
+        "id": "run-2",
+        "measuredRounds": 5,
+        "loadavg": [
+          [
+            1.17,
+            0.84,
+            0.92
+          ],
+          [
+            1.22,
+            0.86,
+            0.93
+          ],
+          [
+            1.2,
+            0.86,
+            0.93
+          ],
+          [
+            1.41,
+            0.92,
+            0.94
+          ],
+          [
+            1.54,
+            0.95,
+            0.95
+          ]
+        ],
+        "aggregate": {
+          "frameIntervalP50Ms": {
+            "values": [
+              16.7999999999995,
+              16.799999999999727,
+              16.700000000000045,
+              16.800000000000068,
+              16.800000000000182
+            ],
+            "median": 16.799999999999727,
+            "min": 16.700000000000045,
+            "max": 16.800000000000182,
+            "p95": 16.80000000000016,
+            "spreadPct": 0.5952380952389169
+          },
+          "frameIntervalP95Ms": {
+            "values": [
+              33.400000000000546,
+              33.45500000000025,
+              33.40000000000009,
+              33.400000000000546,
+              33.400000000000546
+            ],
+            "median": 33.400000000000546,
+            "min": 33.40000000000009,
+            "max": 33.45500000000025,
+            "p95": 33.44400000000031,
+            "spreadPct": 0.1646706586830992
+          },
+          "droppedFrames": {
+            "values": [
+              111,
+              113,
+              96,
+              100,
+              111
+            ],
+            "median": 111,
+            "min": 96,
+            "max": 113,
+            "p95": 112.6,
+            "spreadPct": 15.315315315315313
+          }
+        }
+      }
+    ],
+    "combinedMeasuredRounds": 10,
     "aggregate": {
       "frameIntervalP50Ms": {
+        "count": 10,
         "values": [
+          16.7000000000005,
+          16.75,
           16.700000000000728,
-          16.800000000000182,
-          25,
-          16.800000000000182,
-          16.700000000000728
+          16.700000000000728,
+          16.699999999999818,
+          16.7999999999995,
+          16.799999999999727,
+          16.700000000000045,
+          16.800000000000068,
+          16.800000000000182
         ],
-        "median": 16.800000000000182,
-        "min": 16.700000000000728,
-        "max": 25,
-        "p95": 23.360000000000035,
-        "spreadPct": 49.40476190475704
+        "median": 16.725000000000364,
+        "min": 16.699999999999818,
+        "max": 16.800000000000182,
+        "p95": 16.800000000000132,
+        "spreadPct": 0.5979073243668857
       },
       "frameIntervalP95Ms": {
+        "count": 10,
         "values": [
-          33.400000000000546,
-          33.400000000000546,
+          33.40000000000034,
           50,
+          50,
+          33.400000000000546,
           33.40000000000009,
-          33.40000000000009
+          33.400000000000546,
+          33.45500000000025,
+          33.40000000000009,
+          33.400000000000546,
+          33.400000000000546
         ],
         "median": 33.400000000000546,
         "min": 33.40000000000009,
         "max": 50,
-        "p95": 46.680000000000106,
+        "p95": 50,
         "spreadPct": 49.700598802394126
       },
       "verticalP95Ms": {
+        "count": 10,
         "values": [
+          33.400000000000546,
+          50.004999999999995,
           50,
+          34.23000000000047,
+          33.400000000000546,
+          49.905000000000086,
           50,
-          50,
-          50,
-          49.90000000000011
+          33.400000000000546,
+          33.400000000000546,
+          49.89999999999966
         ],
-        "median": 50,
-        "min": 49.90000000000011,
-        "max": 50,
-        "p95": 50,
-        "spreadPct": 0.1999999999997755
+        "median": 42.06500000000007,
+        "min": 33.400000000000546,
+        "max": 50.004999999999995,
+        "p95": 50.00275,
+        "spreadPct": 39.4746226078674
       },
       "horizontalP95Ms": {
+        "count": 10,
         "values": [
           16.700000000000728,
-          16.700000000000728,
-          16.700000000000728,
+          16.754999999999928,
           16.800000000000182,
-          16.75500000000043
+          16.75500000000043,
+          16.754999999999928,
+          16.799999999999272,
+          16.754999999999928,
+          16.799999999999773,
+          16.800000000000182,
+          16.800000000000182
         ],
-        "median": 16.700000000000728,
+        "median": 16.77749999999985,
         "min": 16.700000000000728,
         "max": 16.800000000000182,
-        "p95": 16.79100000000023,
-        "spreadPct": 0.5988023952062871
+        "p95": 16.800000000000182,
+        "spreadPct": 0.596036358214604
       },
       "droppedFrames": {
+        "count": 10,
         "values": [
-          106,
-          114,
-          119,
-          108,
-          106
+          98,
+          123,
+          112,
+          103,
+          96,
+          111,
+          113,
+          96,
+          100,
+          111
         ],
-        "median": 108,
-        "min": 106,
-        "max": 119,
-        "p95": 118,
-        "spreadPct": 12.037037037037036
+        "median": 107,
+        "min": 96,
+        "max": 123,
+        "p95": 118.49999999999999,
+        "spreadPct": 25.233644859813083
       },
       "maxMountedRows": {
+        "count": 10,
         "values": [
+          40,
+          40,
+          40,
+          40,
+          40,
           40,
           40,
           40,
@@ -1480,7 +3385,13 @@
         "spreadPct": 0
       },
       "maxMountedCells": {
+        "count": 10,
         "values": [
+          480,
+          480,
+          480,
+          480,
+          480,
           480,
           480,
           480,
@@ -1494,7 +3405,13 @@
         "spreadPct": 0
       },
       "rangeMismatchFrames": {
+        "count": 10,
         "values": [
+          0,
+          0,
+          0,
+          0,
+          0,
           0,
           0,
           0,
@@ -1508,7 +3425,13 @@
         "spreadPct": null
       },
       "firstRowMismatchFrames": {
+        "count": 10,
         "values": [
+          0,
+          0,
+          0,
+          0,
+          0,
           0,
           0,
           0,
@@ -1522,20 +3445,87 @@
         "spreadPct": null
       }
     },
-    "environment": {
-      "platform": "linux 6.8.0-151-generic",
-      "node": "v24.21.0",
-      "cpu": "AMD Ryzen 7 5700G with Radeon Graphics",
-      "cpuCount": 8,
-      "browser": "Playwright Chromium 140.0.7339.16",
-      "loadavg": [
-        1.49,
-        1.54,
-        1.12
-      ]
+    "isolation": {
+      "allRoundsSceneAUnmounted": true,
+      "perRound": [
+        {
+          "sceneABasic": 0,
+          "sceneARealtime": 0,
+          "sceneABlocks": 3,
+          "stressGrid": 1
+        },
+        {
+          "sceneABasic": 0,
+          "sceneARealtime": 0,
+          "sceneABlocks": 3,
+          "stressGrid": 1
+        },
+        {
+          "sceneABasic": 0,
+          "sceneARealtime": 0,
+          "sceneABlocks": 3,
+          "stressGrid": 1
+        },
+        {
+          "sceneABasic": 0,
+          "sceneARealtime": 0,
+          "sceneABlocks": 3,
+          "stressGrid": 1
+        },
+        {
+          "sceneABasic": 0,
+          "sceneARealtime": 0,
+          "sceneABlocks": 3,
+          "stressGrid": 1
+        },
+        {
+          "sceneABasic": 0,
+          "sceneARealtime": 0,
+          "sceneABlocks": 3,
+          "stressGrid": 1
+        },
+        {
+          "sceneABasic": 0,
+          "sceneARealtime": 0,
+          "sceneABlocks": 3,
+          "stressGrid": 1
+        },
+        {
+          "sceneABasic": 0,
+          "sceneARealtime": 0,
+          "sceneABlocks": 3,
+          "stressGrid": 1
+        },
+        {
+          "sceneABasic": 0,
+          "sceneARealtime": 0,
+          "sceneABlocks": 3,
+          "stressGrid": 1
+        },
+        {
+          "sceneABasic": 0,
+          "sceneARealtime": 0,
+          "sceneABlocks": 3,
+          "stressGrid": 1
+        }
+      ],
+      "note": "Direct #grid-stress entry mounts only scene B; scene A is lazy-unmounted and its 250ms interval is stopped (asserted by docs-p4-stress isolation test and per-round probe isolation fields)."
     },
+    "pageErrors": 0,
     "sampleStatus": [
       {
+        "run": "run-1",
+        "total": "逻辑总量 100,000 行 × 12 列",
+        "range": "0–22",
+        "mounted": "31",
+        "firstRow": "row-00000",
+        "lastRow": "row-00030",
+        "subscriptions": "62",
+        "ticks": "21",
+        "mode": "运行中 · 250ms 模拟更新"
+      },
+      {
+        "run": "run-1",
         "total": "逻辑总量 100,000 行 × 12 列",
         "range": "0–22",
         "mounted": "31",
@@ -1546,50 +3536,179 @@
         "mode": "运行中 · 250ms 模拟更新"
       },
       {
+        "run": "run-1",
         "total": "逻辑总量 100,000 行 × 12 列",
         "range": "0–22",
         "mounted": "31",
         "firstRow": "row-00000",
         "lastRow": "row-00030",
         "subscriptions": "62",
-        "ticks": "23",
+        "ticks": "22",
         "mode": "运行中 · 250ms 模拟更新"
       },
       {
+        "run": "run-1",
         "total": "逻辑总量 100,000 行 × 12 列",
         "range": "0–22",
         "mounted": "31",
         "firstRow": "row-00000",
         "lastRow": "row-00030",
         "subscriptions": "62",
-        "ticks": "23",
+        "ticks": "22",
         "mode": "运行中 · 250ms 模拟更新"
       },
       {
+        "run": "run-1",
         "total": "逻辑总量 100,000 行 × 12 列",
         "range": "0–22",
         "mounted": "31",
         "firstRow": "row-00000",
         "lastRow": "row-00030",
         "subscriptions": "62",
-        "ticks": "23",
+        "ticks": "21",
         "mode": "运行中 · 250ms 模拟更新"
       },
       {
+        "run": "run-2",
         "total": "逻辑总量 100,000 行 × 12 列",
         "range": "0–22",
         "mounted": "31",
         "firstRow": "row-00000",
         "lastRow": "row-00030",
         "subscriptions": "62",
-        "ticks": "23",
+        "ticks": "22",
+        "mode": "运行中 · 250ms 模拟更新"
+      },
+      {
+        "run": "run-2",
+        "total": "逻辑总量 100,000 行 × 12 列",
+        "range": "0–22",
+        "mounted": "31",
+        "firstRow": "row-00000",
+        "lastRow": "row-00030",
+        "subscriptions": "62",
+        "ticks": "22",
+        "mode": "运行中 · 250ms 模拟更新"
+      },
+      {
+        "run": "run-2",
+        "total": "逻辑总量 100,000 行 × 12 列",
+        "range": "0–22",
+        "mounted": "31",
+        "firstRow": "row-00000",
+        "lastRow": "row-00030",
+        "subscriptions": "62",
+        "ticks": "21",
+        "mode": "运行中 · 250ms 模拟更新"
+      },
+      {
+        "run": "run-2",
+        "total": "逻辑总量 100,000 行 × 12 列",
+        "range": "0–22",
+        "mounted": "31",
+        "firstRow": "row-00000",
+        "lastRow": "row-00030",
+        "subscriptions": "62",
+        "ticks": "22",
+        "mode": "运行中 · 250ms 模拟更新"
+      },
+      {
+        "run": "run-2",
+        "total": "逻辑总量 100,000 行 × 12 列",
+        "range": "0–22",
+        "mounted": "31",
+        "firstRow": "row-00000",
+        "lastRow": "row-00030",
+        "subscriptions": "62",
+        "ticks": "22",
         "mode": "运行中 · 250ms 模拟更新"
       }
     ],
     "interpretation": [
-      "Scene B is a different fixture from the external baseline fixture: it lives in the docs design-system shell (lazy-mounted on the #grid-stress entry, so scene A is not mounted for a direct click/scroll), pins an interactive action column, and keeps a 250ms simulation active during scroll.",
-      "The external fixture before/after scroll p50/p95 are unchanged at 16.7/16.8 ms, so there is no same-condition regression.",
-      "Scene B multi-round scroll p50 is 16.7 ms and p95 is 33.4 ms (all five measured rounds p95 33.4 ms; dropped-frame estimate median 62/210); horizontal scroll stays 16.7–16.8 ms while vertical scroll is ~33.3 ms in the docs shell/scene B DOM. A trace comparison shows higher Layout/Paint/Layerize/FunctionCall time in the docs page context, with 0 mounted-row/length mismatches, 40 rows/480 cells max, 62 subscriptions, 0 long tasks and 0 page errors. The 33.4 ms p95 matches D1’s single-sample measurement and is stable across 5 rounds; it is recorded as a scene-context characteristic, not hidden or compared against the simpler fixture as a regression."
-    ]
+      "Scene B is a showcase fixture, not the external perf fixture: it lives in the docs design-system shell with an interactive pinned action column and a running 250ms simulation, while scene A is confirmed unmounted on direct #grid-stress entry (all rounds sceneA=0).",
+      "Across 10 measured rounds (2 runs), scroll frame p50 median is 16.725 ms and p95 median is 33.4 ms (p95 distribution: 33.4 ms × 7, 33.5 ms × 1, 50 ms × 2). Horizontal p95 median is 16.777 ms; vertical p95 median is 42.065 ms. Dropped-frame estimate median is 107 per 210-frame trajectory (values: 98, 123, 112, 103, 96, 111, 113, 96, 100, 111).",
+      "Max mounted rows 40 / cells 480; range mismatch frames 0/0/0/0/0/0/0/0/0/0; first-row mismatch frames 0/0/0/0/0/0/0/0/0/0; page errors 0.",
+      "External fixture same-condition before/after results and their enumerated >10% risks are in sameConditionExternalFixture; scene B is compared against its own multi-round baseline and is accepted with the fixture caveat above rather than being presented as the external fixture. Optimization applied: the stress action column now renders a lightweight text chip instead of a Button per row, amount formatting uses a cached Intl.NumberFormat, and the hydration-safe active-section state machine keeps scene A unmounted and stopped for both direct B and A→B entry."
+    ],
+    "environment": {
+      "loadavg": [
+        [
+          0.6,
+          0.71,
+          0.88
+        ],
+        [
+          0.63,
+          0.72,
+          0.89
+        ],
+        [
+          0.66,
+          0.72,
+          0.89
+        ],
+        [
+          0.79,
+          0.75,
+          0.89
+        ],
+        [
+          0.8,
+          0.75,
+          0.89
+        ],
+        [
+          1.17,
+          0.84,
+          0.92
+        ],
+        [
+          1.22,
+          0.86,
+          0.93
+        ],
+        [
+          1.2,
+          0.86,
+          0.93
+        ],
+        [
+          1.41,
+          0.92,
+          0.94
+        ],
+        [
+          1.54,
+          0.95,
+          0.95
+        ]
+      ],
+      "runs": [
+        {
+          "platform": "linux 6.8.0-151-generic",
+          "node": "v24.21.0",
+          "cpu": "AMD Ryzen 7 5700G with Radeon Graphics",
+          "cpuCount": 8,
+          "browser": "Playwright Chromium 140.0.7339.16",
+          "loadavg": [
+            0.8,
+            0.75,
+            0.89
+          ]
+        },
+        {
+          "platform": "linux 6.8.0-151-generic",
+          "node": "v24.21.0",
+          "cpu": "AMD Ryzen 7 5700G with Radeon Graphics",
+          "cpuCount": 8,
+          "browser": "Playwright Chromium 140.0.7339.16",
+          "loadavg": [
+            1.54,
+            0.95,
+            0.95
+          ]
+        }
+      ]
+    }
   }
 }

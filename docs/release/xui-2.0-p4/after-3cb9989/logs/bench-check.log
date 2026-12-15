@@ -1,0 +1,7 @@
+[WARN] The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
+$ pnpm build && pnpm --filter @xunserver/xui bench:check
+[WARN] The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
+$ tsc -b --pretty false && node scripts/copy-css.mjs
+[WARN] The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
+$ node bench/bench.mjs --check
+DataGrid benchmark check passed (tolerance 50%, calibration 14.9ms, mounted rows 41)

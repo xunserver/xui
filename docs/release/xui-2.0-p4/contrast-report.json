@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-15T05:15:07.645Z",
-  "sourceSha": "e93b08a91514e6549f72119d78fe10cef3cd235d",
+  "generatedAt": "2026-12-15T09:21:32.218Z",
+  "sourceSha": "3cb9989e1110352fc1912672da104616d9bc128b",
   "method": "Computed foreground/background colors with alpha compositing on live docs scene A and terminal render; DPR 1. Runtime tests docs-p4-grid and trading-terminal-p4 also check glyph-region pixels, occlusion injection, and axe.",
   "totals": {
     "samples": 20,
@@ -64,9 +64,9 @@
       "selector": "[data-testid=\"p4-grid-basic\"] [role=\"columnheader\"]",
       "kind": "text",
       "threshold": 4.5,
-      "ratio": 7.26,
-      "color": "rgb(161, 163, 171)",
-      "effectiveBackground": "rgb(20, 21, 22)",
+      "ratio": 5.81,
+      "color": "rgb(98, 101, 112)",
+      "effectiveBackground": "rgb(255, 255, 255)",
       "passed": true
     },
     {
@@ -76,9 +76,9 @@
       "selector": "[data-testid=\"p4-grid-basic\"] .x-data-grid-row:not([data-selected]) .x-data-grid-cell",
       "kind": "text",
       "threshold": 4.5,
-      "ratio": 18.73,
-      "color": "rgb(247, 248, 248)",
-      "effectiveBackground": "rgb(8, 9, 10)",
+      "ratio": 15.15,
+      "color": "rgb(32, 33, 36)",
+      "effectiveBackground": "rgb(247, 248, 250)",
       "passed": true
     },
     {
@@ -88,9 +88,9 @@
       "selector": "[data-testid=\"p4-grid-states\"] .x-data-grid-row[data-selected] .x-data-grid-cell",
       "kind": "text",
       "threshold": 4.5,
-      "ratio": 16.06,
-      "color": "rgb(247, 248, 248)",
-      "effectiveBackground": "rgb(23, 26, 46)",
+      "ratio": 12.12,
+      "color": "rgb(32, 33, 36)",
+      "effectiveBackground": "rgb(219, 222, 243)",
       "passed": true
     },
     {
@@ -100,8 +100,8 @@
       "selector": "[data-testid=\"p4-grid-states\"] [data-focused]",
       "kind": "ui",
       "threshold": 3,
-      "ratio": 7.23,
-      "color": "rgb(137, 148, 245)",
+      "ratio": 5.39,
+      "color": "rgb(80, 92, 196)",
       "outlineStyle": "solid",
       "outlineWidth": "2px",
       "passed": true

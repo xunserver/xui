@@ -1,0 +1,20 @@
+[WARN] The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
+$ pnpm --filter @xunserver/xui-example-trading-terminal build
+[WARN] The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
+$ tsc -b --pretty false && vite build
+vite v7.1.12 building for production...
+transforming...
+✓ 694 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                         0.43 kB │ gzip:   0.29 kB
+dist/assets/NotoSansSC-Regular-subset-DrZE6t0X.woff2  592.56 kB
+dist/assets/NotoSansSC-Bold-subset-BbhM58F7.woff2     603.84 kB
+dist/assets/index-D3NhIRzj.css                        135.75 kB │ gzip:  18.81 kB
+dist/assets/index-PFuVP9YW.js                         662.05 kB │ gzip: 204.74 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 2.52s

@@ -1,0 +1,1141 @@
+[WARN] The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
+$ pnpm build && pnpm typecheck && pnpm test && pnpm typecheck:consumer && pnpm pack:check && pnpm contracts:check && pnpm test:tz
+[WARN] The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
+$ tsc -b --pretty false && node scripts/copy-css.mjs
+[WARN] The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
+$ tsc -b --pretty false && pnpm --filter @xunserver/xui-docs typecheck
+[WARN] The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
+$ tsc -p tsconfig.json --pretty false
+[WARN] The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
+$ vitest run
+
+ RUN  v3.2.4 /home/xun/orca/workspaces/xui/xui-p4-grid-terminal
+
+stdout | tests/architecture/root-import-isolation.test.ts > root import isolation before date components > keeps a Button-only root consumer at the subpath bundle size
+root engine inputs=274, button engine inputs=0; output raw=1805/1805, gzip=889/883
+
+stdout | tests/architecture/root-import-isolation.test.ts > root import isolation before date components > keeps Calendar and DatePicker subpath gzip increments within the D2 budgets
+D2 gzip deltas: Calendar=22.8 KB, DatePicker=83.4 KB
+
+ ✓ tests/architecture/root-import-isolation.test.ts (5 tests) 1536ms
+   ✓ root import isolation before date components > keeps a Button-only root consumer at the subpath bundle size  391ms
+   ✓ root import isolation before date components > detects a calendar subpath bundle with calendar code and a larger size  355ms
+   ✓ root import isolation before date components > keeps Calendar and DatePicker subpath gzip increments within the D2 budgets  783ms
+ ✓ tests/architecture/internal-contract.test.ts (7 tests) 1929ms
+   ✓ internal engine boundary > imports every built internal module without browser globals at module top level  1871ms
+ ✓ tests/release/changesets-flow.test.ts (3 tests) 2653ms
+   ✓ changesets RC flow from the committed state > fails pre enter in pre mode, then advances RC and exits to 1.0.0  1842ms
+   ✓ changesets RC flow from the committed state > starts a new pre release from a non-pre state  808ms
+ ✓ tests/architecture/no-xui-prefix.test.ts (3 tests) 334ms
+   ✓ x prefix migration > has no xui code prefix left in current sources, docs, or tests  330ms
+ ✓ tests/package-artifact/data-grid-workspace.test.ts (1 test) 2908ms
+   ✓ packed manifest > contains exactly one manifest with no internal dependencies  2906ms
+ ✓ tests/architecture/rsc-boundary.test.ts (2 tests) 500ms
+   ✓ RSC / SSR module top-level > does not touch browser globals at module top level in published TS/JS  489ms
+ ✓ tests/architecture/phase-10-contract.test.ts (5 tests) 225ms
+ ✓ tests/architecture/phase-12-contract.test.ts (7 tests) 195ms
+ ✓ tests/architecture/api-consistency.test.ts (5 tests) 134ms
+ ✓ tests/docs/font-coverage.test.ts (3 tests) 306ms
+ ✓ tests/docs/artifact.test.ts (7 tests) 177ms
+ ✓ tests/docs/manifest.test.ts (18 tests) 3339ms
+   ✓ docs manifest > is generated, hashed, and byte-identical to a fresh run  3170ms
+ ✓ tests/architecture/phase-11-contract.test.ts (6 tests) 81ms
+ ✓ tests/architecture/pages-workflow.test.ts (9 tests) 67ms
+ ✓ tests/architecture/visual-baselines.test.ts (2 tests) 70ms
+ ✓ tests/architecture/phase-5-contract.test.ts (12 tests) 69ms
+ ✓ tests/architecture/phase-7-contract.test.ts (10 tests) 69ms
+ ✓ tests/architecture/phase-9-contract.test.ts (12 tests) 106ms
+ ✓ tests/docs/frontmatter.test.ts (13 tests) 201ms
+ ✓ tests/docs/links.test.ts (5 tests) 128ms
+ ✓ tests/architecture/phase-4-contract.test.ts (12 tests) 33ms
+ ✓ tests/architecture/phase-6-contract.test.ts (9 tests) 29ms
+ ✓ tests/architecture/p4-grid-terminal.test.ts (6 tests) 31ms
+ ✓ tests/release/release-preflight.test.ts (17 tests) 5358ms
+   ✓ release preflight and dry-run guards > skips npm publish for the actual packed tarball when the version is already published  3503ms
+ ✓ tests/data-grid/state.test.ts (6 tests) 9ms
+ ✓ tests/architecture/release-workflow.test.ts (28 tests) 19ms
+ ✓ tests/data-grid/frame-scheduler.test.ts (8 tests) 17ms
+ ✓ tests/architecture/playwright-ports.test.ts (7 tests) 32ms
+ ✓ tests/architecture/domain-token-isolation.test.ts (2 tests) 19ms
+ ✓ tests/architecture/phase-3-contract.test.ts (7 tests) 18ms
+ ✓ tests/data-grid/columns.test.ts (12 tests) 16ms
+ ✓ tests/architecture/palette-contrast.test.ts (81 tests) 19ms
+ ✓ tests/architecture/public-props.test.ts (7 tests) 15ms
+ ✓ tests/architecture/css-layers.test.ts (4 tests) 10ms
+ ✓ tests/architecture/design-system-docs.test.ts (6 tests) 15ms
+ ✓ tests/architecture/tailwind-bridge.test.ts (5 tests) 9ms
+ ✓ tests/architecture/react-package.test.ts (3 tests) 12ms
+ ✓ tests/architecture/public-surface.test.ts (4 tests) 26ms
+ ✓ tests/data-grid/interaction.test.ts (11 tests) 10ms
+ ✓ tests/architecture/workspace.test.ts (5 tests) 4ms
+ ✓ tests/architecture/p3-shared-recipe.test.ts (4 tests) 13ms
+ ✓ tests/architecture/package-graph.test.ts (5 tests) 14ms
+ ✓ tests/components/locale.test.tsx (2 tests) 18ms
+ ✓ tests/architecture/fixtures-company-theme.test.ts (1 test) 9ms
+ ✓ tests/architecture/fixtures-vite.test.ts (2 tests) 4ms
+ ✓ tests/data-grid/sorting.test.ts (17 tests) 11ms
+ ✓ tests/architecture/changesets.test.ts (1 test) 6ms
+ ✓ tests/internal/composition.test.ts (6 tests) 11ms
+ ✓ tests/architecture/theme-semantics.test.ts (9 tests) 8ms
+ ✓ tests/architecture/ci-workflow.test.ts (1 test) 3ms
+ ✓ tests/architecture/theme-exports.test.ts (2 tests) 8ms
+ ✓ tests/architecture/reference-tokens.test.ts (5 tests) 9ms
+ ✓ tests/internal/merge-refs.test.ts (3 tests) 12ms
+ ✓ tests/architecture/fixtures-next-rsc.test.ts (1 test) 6ms
+ ✓ tests/internal/escape-stack.test.ts (3 tests) 10ms
+ ✓ tests/architecture/publish-metadata.test.ts (2 tests) 8ms
+ ✓ tests/internal/dev.test.ts (2 tests) 4ms
+ ✓ tests/architecture/verify-scripts.test.ts (1 test) 6ms
+ ✓ tests/components/dialog.test.tsx (1 test) 3ms
+stderr | tests/components/menu.test.tsx > DropdownMenu public parts > renders a checkbox item with an indicator and toggles aria-checked
+An update to ForwardRef(PopperContent) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | tests/components/menu.test.tsx > ContextMenu public parts > renders an open menu at the pointer with menuitems
+ContextMenu: The `open` prop has been set to `true` before the user has interacted with the trigger, so its position is indeterminate. This is likely unintended and will result in the menu being anchored to the top-left corner of the viewport.
+
+stderr | tests/components/menu.test.tsx > ContextMenu public parts > composes render into an anchor item
+ContextMenu: The `open` prop has been set to `true` before the user has interacted with the trigger, so its position is indeterminate. This is likely unintended and will result in the menu being anchored to the top-left corner of the viewport.
+
+stderr | tests/components/menu.test.tsx
+An update to ForwardRef(PopperContent) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+ ✓ tests/components/menu.test.tsx (11 tests) 777ms
+   ✓ DropdownMenu public parts > renders an open menu with menuitems  333ms
+ ✓ tests/components/calendar.test.tsx (13 tests) 1326ms
+ ✓ tests/components/drawer.test.tsx (4 tests) 429ms
+ ✓ tests/components/data-grid.test.tsx (38 tests) 3177ms
+   ✓ DataGrid review regressions > does not re-sort or rebuild row ids on selection or resize at 100k rows  543ms
+ ✓ tests/components/p3-locale-visually-hidden.test.tsx (7 tests) 517ms
+   ✓ P3 T16 LocaleProvider compatibility > keeps Calendar structure stable across provider locales  380ms
+ ✓ tests/components/alert-dialog.test.tsx (5 tests) 290ms
+ ✓ tests/components/disclosure.test.tsx (11 tests) 294ms
+ ✓ tests/components/combobox.test.tsx (4 tests) 186ms
+stderr | tests/components/tooltip.test.tsx > Tooltip public parts > warns once in development when content contains focusable controls
+An update to ForwardRef(PopperContent) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | tests/components/tooltip.test.tsx
+An update to ForwardRef(PopperContent) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+ ✓ tests/components/tooltip.test.tsx (6 tests) 316ms
+ ✓ tests/components/radio-group.test.tsx (5 tests) 269ms
+ ✓ tests/components/tabs.test.tsx (9 tests) 299ms
+ ✓ tests/components/checkbox.test.tsx (6 tests) 268ms
+ ✓ tests/docs/examples.test.tsx (135 tests) 2701ms
+ ✓ tests/components/toast.test.tsx (10 tests) 319ms
+ ✓ tests/components/switch.test.tsx (4 tests) 183ms
+ ✓ tests/components/field.test.tsx (11 tests) 171ms
+ ✓ tests/components/resizable.test.tsx (5 tests) 205ms
+ ✓ tests/components/toolbar.test.tsx (6 tests) 161ms
+ ✓ tests/components/data-grid-sort-calls.test.tsx (1 test) 158ms
+ ✓ tests/components/display.test.tsx (12 tests) 133ms
+ ✓ tests/components/select.test.tsx (4 tests) 247ms
+ ✓ tests/components/date-picker.test.tsx (137 tests) 10921ms
+ ✓ tests/components/date-picker-content.test.tsx (1 test) 160ms
+ ✓ tests/components/navigation-support.test.tsx (5 tests) 109ms
+ ✓ tests/components/button-group.test.tsx (3 tests) 55ms
+ ✓ tests/components/toggle-group.test.tsx (3 tests) 193ms
+stderr | tests/components/button.test.tsx
+Not implemented: navigation to another Document
+
+ ✓ tests/components/button.test.tsx (7 tests) 159ms
+ ✓ tests/components/table.test.tsx (2 tests) 45ms
+ ✓ tests/components/feedback.test.tsx (6 tests) 84ms
+ ✓ tests/components/popover.test.tsx (1 test) 56ms
+ ✓ tests/internal/controllable-state.test.tsx (5 tests) 113ms
+ ✓ tests/components/textarea.test.tsx (3 tests) 136ms
+ ✓ tests/components/input-group.test.tsx (2 tests) 73ms
+ ✓ tests/components/number-field.test.tsx (3 tests) 85ms
+ ✓ tests/components/toggle.test.tsx (3 tests) 65ms
+ ✓ tests/components/native-select.test.tsx (3 tests) 75ms
+ ✓ tests/components/panel.test.tsx (4 tests) 67ms
+ ✓ tests/components/icon-button.test.tsx (5 tests) 58ms
+ ✓ tests/components/trading-terminal-store.test.tsx (11 tests) 33ms
+ ✓ tests/components/trading-terminal-preferences.test.ts (5 tests) 7ms
+ ✓ tests/components/input.test.tsx (2 tests) 31ms
+ ✓ tests/components/trading-terminal-layout.test.ts (3 tests) 6ms
+ ✓ tests/internal/context.test.tsx (2 tests) 30ms
+
+added 84 packages in 24s
+ ✓ tests/package-artifact/packed-install.test.ts (1 test) 30740ms
+   ✓ packed artifact > installs one tarball and exposes core, theme, tailwind, and data-grid contracts  30738ms
+
+ Test Files  103 passed (103)
+      Tests  967 passed (967)
+   Start at  09:22:32
+   Duration  31.32s (transform 7.38s, setup 0ms, collect 36.59s, tests 76.62s, environment 38.01s, prepare 11.55s)
+
+[WARN] The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
+$ tsc -p tests/consumer/tsconfig.json --pretty false
+[WARN] The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
+$ pnpm build && pnpm --filter "./packages/**" exec npm pack --dry-run
+[WARN] The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
+$ tsc -b --pretty false && node scripts/copy-css.mjs
+[WARN] The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
+npm notice
+npm notice 📦  @xunserver/xui@1.0.0-rc.0
+npm notice Tarball Contents
+npm notice 1.1kB LICENSE
+npm notice 42.5kB README.md
+npm notice 2.4kB dist/accordion/accordion.d.ts
+npm notice 1.7kB dist/accordion/accordion.d.ts.map
+npm notice 4.2kB dist/accordion/accordion.js
+npm notice 4.2kB dist/accordion/accordion.js.map
+npm notice 1.3kB dist/accordion/index.d.ts
+npm notice 460B dist/accordion/index.d.ts.map
+npm notice 513B dist/accordion/index.js
+npm notice 491B dist/accordion/index.js.map
+npm notice 3.0kB dist/alert-dialog/alert-dialog.d.ts
+npm notice 1.7kB dist/alert-dialog/alert-dialog.d.ts.map
+npm notice 4.4kB dist/alert-dialog/alert-dialog.js
+npm notice 4.0kB dist/alert-dialog/alert-dialog.js.map
+npm notice 2.1kB dist/alert-dialog/index.d.ts
+npm notice 559B dist/alert-dialog/index.d.ts.map
+npm notice 837B dist/alert-dialog/index.js
+npm notice 698B dist/alert-dialog/index.js.map
+npm notice 1.1kB dist/alert/alert.d.ts
+npm notice 625B dist/alert/alert.d.ts.map
+npm notice 1.1kB dist/alert/alert.js
+npm notice 1.3kB dist/alert/alert.js.map
+npm notice 846B dist/alert/index.d.ts
+npm notice 304B dist/alert/index.d.ts.map
+npm notice 330B dist/alert/index.js
+npm notice 383B dist/alert/index.js.map
+npm notice 656B dist/avatar/avatar.d.ts
+npm notice 660B dist/avatar/avatar.d.ts.map
+npm notice 1.2kB dist/avatar/avatar.js
+npm notice 1.3kB dist/avatar/avatar.js.map
+npm notice 127B dist/avatar/index.d.ts
+npm notice 201B dist/avatar/index.d.ts.map
+npm notice 72B dist/avatar/index.js
+npm notice 151B dist/avatar/index.js.map
+npm notice 411B dist/badge/badge.d.ts
+npm notice 363B dist/badge/badge.d.ts.map
+npm notice 430B dist/badge/badge.js
+npm notice 467B dist/badge/badge.js.map
+npm notice 104B dist/badge/index.d.ts
+npm notice 182B dist/badge/index.d.ts.map
+npm notice 69B dist/badge/index.js
+npm notice 151B dist/badge/index.js.map
+npm notice 1.7kB dist/breadcrumb/breadcrumb.d.ts
+npm notice 884B dist/breadcrumb/breadcrumb.d.ts.map
+npm notice 2.0kB dist/breadcrumb/breadcrumb.js
+npm notice 2.0kB dist/breadcrumb/breadcrumb.js.map
+npm notice 1.3kB dist/breadcrumb/index.d.ts
+npm notice 358B dist/breadcrumb/index.d.ts.map
+npm notice 502B dist/breadcrumb/index.js
+npm notice 476B dist/breadcrumb/index.js.map
+npm notice 436B dist/button-group/button-group.d.ts
+npm notice 360B dist/button-group/button-group.d.ts.map
+npm notice 517B dist/button-group/button-group.js
+npm notice 628B dist/button-group/button-group.js.map
+npm notice 167B dist/button-group/index.d.ts
+npm notice 218B dist/button-group/index.d.ts.map
+npm notice 82B dist/button-group/index.js
+npm notice 159B dist/button-group/index.js.map
+npm notice 685B dist/button/button.d.ts
+npm notice 678B dist/button/button.d.ts.map
+npm notice 1.7kB dist/button/button.js
+npm notice 1.8kB dist/button/button.js.map
+npm notice 128B dist/button/index.d.ts
+npm notice 198B dist/button/index.d.ts.map
+npm notice 71B dist/button/index.js
+npm notice 152B dist/button/index.js.map
+npm notice 2.0kB dist/calendar/calendar.d.ts
+npm notice 1.8kB dist/calendar/calendar.d.ts.map
+npm notice 9.3kB dist/calendar/calendar.js
+npm notice 9.2kB dist/calendar/calendar.js.map
+npm notice 892B dist/calendar/index.d.ts
+npm notice 551B dist/calendar/index.d.ts.map
+npm notice 479B dist/calendar/index.js
+npm notice 467B dist/calendar/index.js.map
+npm notice 1.4kB dist/card/card.d.ts
+npm notice 674B dist/card/card.d.ts.map
+npm notice 1.4kB dist/card/card.js
+npm notice 1.5kB dist/card/card.js.map
+npm notice 1.2kB dist/card/index.d.ts
+npm notice 339B dist/card/index.d.ts.map
+npm notice 416B dist/card/index.js
+npm notice 457B dist/card/index.js.map
+npm notice 717B dist/checkbox/checkbox.d.ts
+npm notice 682B dist/checkbox/checkbox.d.ts.map
+npm notice 1.9kB dist/checkbox/checkbox.js
+npm notice 1.9kB dist/checkbox/checkbox.js.map
+npm notice 144B dist/checkbox/index.d.ts
+npm notice 206B dist/checkbox/index.d.ts.map
+npm notice 75B dist/checkbox/index.js
+npm notice 153B dist/checkbox/index.js.map
+npm notice 1.4kB dist/collapsible/collapsible.d.ts
+npm notice 1.0kB dist/collapsible/collapsible.d.ts.map
+npm notice 2.2kB dist/collapsible/collapsible.js
+npm notice 2.1kB dist/collapsible/collapsible.js.map
+npm notice 864B dist/collapsible/index.d.ts
+npm notice 351B dist/collapsible/index.d.ts.map
+npm notice 425B dist/collapsible/index.js
+npm notice 411B dist/collapsible/index.js.map
+npm notice 1.5kB dist/combobox/combobox.d.ts
+npm notice 1.3kB dist/combobox/combobox.d.ts.map
+npm notice 2.4kB dist/combobox/combobox.js
+npm notice 2.4kB dist/combobox/combobox.js.map
+npm notice 723B dist/combobox/index.d.ts
+npm notice 294B dist/combobox/index.d.ts.map
+npm notice 291B dist/combobox/index.js
+npm notice 340B dist/combobox/index.js.map
+npm notice 4.8kB dist/context-menu/context-menu.d.ts
+npm notice 3.2kB dist/context-menu/context-menu.d.ts.map
+npm notice 6.5kB dist/context-menu/context-menu.js
+npm notice 5.8kB dist/context-menu/context-menu.js.map
+npm notice 2.7kB dist/context-menu/index.d.ts
+npm notice 695B dist/context-menu/index.d.ts.map
+npm notice 1.1kB dist/context-menu/index.js
+npm notice 838B dist/context-menu/index.js.map
+npm notice 283B dist/data-grid/data-grid.d.ts
+npm notice 369B dist/data-grid/data-grid.d.ts.map
+npm notice 26.6kB dist/data-grid/data-grid.js
+npm notice 25.4kB dist/data-grid/data-grid.js.map
+npm notice 191B dist/data-grid/engine/adapter.d.ts
+npm notice 237B dist/data-grid/engine/adapter.d.ts.map
+npm notice 203B dist/data-grid/engine/adapter.js
+npm notice 250B dist/data-grid/engine/adapter.js.map
+npm notice 568B dist/data-grid/grid/use-grid-state.d.ts
+npm notice 642B dist/data-grid/grid/use-grid-state.d.ts.map
+npm notice 2.3kB dist/data-grid/grid/use-grid-state.js
+npm notice 2.3kB dist/data-grid/grid/use-grid-state.js.map
+npm notice 1.0kB dist/data-grid/grid/use-grid-virtualizer.d.ts
+npm notice 1.1kB dist/data-grid/grid/use-grid-virtualizer.d.ts.map
+npm notice 1.7kB dist/data-grid/grid/use-grid-virtualizer.js
+npm notice 1.8kB dist/data-grid/grid/use-grid-virtualizer.js.map
+npm notice 212B dist/data-grid/grid/use-raf-throttle.d.ts
+npm notice 339B dist/data-grid/grid/use-raf-throttle.d.ts.map
+npm notice 1.8kB dist/data-grid/grid/use-raf-throttle.js
+npm notice 2.0kB dist/data-grid/grid/use-raf-throttle.js.map
+npm notice 404B dist/data-grid/index.d.ts
+npm notice 363B dist/data-grid/index.d.ts.map
+npm notice 76B dist/data-grid/index.js
+npm notice 156B dist/data-grid/index.js.map
+npm notice 711B dist/data-grid/interaction/keyboard.d.ts
+npm notice 829B dist/data-grid/interaction/keyboard.d.ts.map
+npm notice 2.3kB dist/data-grid/interaction/keyboard.js
+npm notice 2.4kB dist/data-grid/interaction/keyboard.js.map
+npm notice 127B dist/data-grid/interaction/resize.d.ts
+npm notice 228B dist/data-grid/interaction/resize.d.ts.map
+npm notice 425B dist/data-grid/interaction/resize.js
+npm notice 661B dist/data-grid/interaction/resize.js.map
+npm notice 1.1kB dist/data-grid/model/columns.d.ts
+npm notice 1.2kB dist/data-grid/model/columns.d.ts.map
+npm notice 3.9kB dist/data-grid/model/columns.js
+npm notice 4.7kB dist/data-grid/model/columns.js.map
+npm notice 268B dist/data-grid/model/selection.d.ts
+npm notice 312B dist/data-grid/model/selection.d.ts.map
+npm notice 342B dist/data-grid/model/selection.js
+npm notice 540B dist/data-grid/model/selection.js.map
+npm notice 329B dist/data-grid/model/sorting.d.ts
+npm notice 448B dist/data-grid/model/sorting.d.ts.map
+npm notice 659B dist/data-grid/model/sorting.js
+npm notice 1.0kB dist/data-grid/model/sorting.js.map
+npm notice 577B dist/data-grid/model/state.d.ts
+npm notice 539B dist/data-grid/model/state.d.ts.map
+npm notice 5.3kB dist/data-grid/model/state.js
+npm notice 6.1kB dist/data-grid/model/state.js.map
+npm notice 473B dist/data-grid/model/values.d.ts
+npm notice 627B dist/data-grid/model/values.d.ts.map
+npm notice 3.8kB dist/data-grid/model/values.js
+npm notice 5.3kB dist/data-grid/model/values.js.map
+npm notice 1.2kB dist/data-grid/realtime/frame-scheduler.d.ts
+npm notice 1.3kB dist/data-grid/realtime/frame-scheduler.d.ts.map
+npm notice 4.2kB dist/data-grid/realtime/frame-scheduler.js
+npm notice 4.7kB dist/data-grid/realtime/frame-scheduler.js.map
+npm notice 250B dist/data-grid/realtime/use-cell-snapshot.d.ts
+npm notice 330B dist/data-grid/realtime/use-cell-snapshot.d.ts.map
+npm notice 965B dist/data-grid/realtime/use-cell-snapshot.js
+npm notice 1.1kB dist/data-grid/realtime/use-cell-snapshot.js.map
+npm notice 103B dist/data-grid/realtime/use-document-active.d.ts
+npm notice 192B dist/data-grid/realtime/use-document-active.d.ts.map
+npm notice 650B dist/data-grid/realtime/use-document-active.js
+npm notice 704B dist/data-grid/realtime/use-document-active.js.map
+npm notice 527B dist/data-grid/renderer/cell-style.d.ts
+npm notice 606B dist/data-grid/renderer/cell-style.d.ts.map
+npm notice 1.1kB dist/data-grid/renderer/cell-style.js
+npm notice 1.4kB dist/data-grid/renderer/cell-style.js.map
+npm notice 203B dist/data-grid/renderer/event-target.d.ts
+npm notice 272B dist/data-grid/renderer/event-target.d.ts.map
+npm notice 388B dist/data-grid/renderer/event-target.js
+npm notice 419B dist/data-grid/renderer/event-target.js.map
+npm notice 793B dist/data-grid/renderer/grid-cell.d.ts
+npm notice 911B dist/data-grid/renderer/grid-cell.d.ts.map
+npm notice 2.0kB dist/data-grid/renderer/grid-cell.js
+npm notice 1.9kB dist/data-grid/renderer/grid-cell.js.map
+npm notice 755B dist/data-grid/renderer/grid-header.d.ts
+npm notice 891B dist/data-grid/renderer/grid-header.d.ts.map
+npm notice 6.0kB dist/data-grid/renderer/grid-header.js
+npm notice 4.9kB dist/data-grid/renderer/grid-header.js.map
+npm notice 1.1kB dist/data-grid/renderer/grid-row.d.ts
+npm notice 1.2kB dist/data-grid/renderer/grid-row.d.ts.map
+npm notice 1.7kB dist/data-grid/renderer/grid-row.js
+npm notice 1.7kB dist/data-grid/renderer/grid-row.js.map
+npm notice 9.2kB dist/data-grid/styles.css
+npm notice 5.4kB dist/data-grid/types.d.ts
+npm notice 5.3kB dist/data-grid/types.d.ts.map
+npm notice 44B dist/data-grid/types.js
+npm notice 115B dist/data-grid/types.js.map
+npm notice 3.1kB dist/date-picker/date-picker.d.ts
+npm notice 2.8kB dist/date-picker/date-picker.d.ts.map
+npm notice 17.7kB dist/date-picker/date-picker.js
+npm notice 16.8kB dist/date-picker/date-picker.js.map
+npm notice 753B dist/date-picker/index.d.ts
+npm notice 499B dist/date-picker/index.d.ts.map
+npm notice 434B dist/date-picker/index.js
+npm notice 433B dist/date-picker/index.js.map
+npm notice 850B dist/description-list/description-list.d.ts
+npm notice 461B dist/description-list/description-list.d.ts.map
+npm notice 912B dist/description-list/description-list.js
+npm notice 935B dist/description-list/description-list.js.map
+npm notice 776B dist/description-list/index.d.ts
+npm notice 283B dist/description-list/index.d.ts.map
+npm notice 398B dist/description-list/index.js
+npm notice 375B dist/description-list/index.js.map
+npm notice 2.2kB dist/dialog/dialog.d.ts
+npm notice 1.2kB dist/dialog/dialog.d.ts.map
+npm notice 2.6kB dist/dialog/dialog.js
+npm notice 2.7kB dist/dialog/dialog.js.map
+npm notice 1.6kB dist/dialog/index.d.ts
+npm notice 383B dist/dialog/index.d.ts.map
+npm notice 484B dist/dialog/index.js
+npm notice 498B dist/dialog/index.js.map
+npm notice 2.6kB dist/drawer/drawer.d.ts
+npm notice 1.5kB dist/drawer/drawer.d.ts.map
+npm notice 3.0kB dist/drawer/drawer.js
+npm notice 3.0kB dist/drawer/drawer.js.map
+npm notice 1.7kB dist/drawer/index.d.ts
+npm notice 509B dist/drawer/index.d.ts.map
+npm notice 612B dist/drawer/index.js
+npm notice 591B dist/drawer/index.js.map
+npm notice 5.2kB dist/dropdown-menu/dropdown-menu.d.ts
+npm notice 3.6kB dist/dropdown-menu/dropdown-menu.d.ts.map
+npm notice 6.8kB dist/dropdown-menu/dropdown-menu.js
+npm notice 6.4kB dist/dropdown-menu/dropdown-menu.js.map
+npm notice 2.8kB dist/dropdown-menu/index.d.ts
+npm notice 708B dist/dropdown-menu/index.d.ts.map
+npm notice 1.1kB dist/dropdown-menu/index.js
+npm notice 855B dist/dropdown-menu/index.js.map
+npm notice 1.1kB dist/empty-state/empty-state.d.ts
+npm notice 531B dist/empty-state/empty-state.d.ts.map
+npm notice 1.1kB dist/empty-state/empty-state.js
+npm notice 1.1kB dist/empty-state/empty-state.js.map
+npm notice 927B dist/empty-state/index.d.ts
+npm notice 304B dist/empty-state/index.d.ts.map
+npm notice 412B dist/empty-state/index.js
+npm notice 405B dist/empty-state/index.js.map
+npm notice 540B dist/field/field-context.d.ts
+npm notice 546B dist/field/field-context.d.ts.map
+npm notice 427B dist/field/field-context.js
+npm notice 512B dist/field/field-context.js.map
+npm notice 1.2kB dist/field/field.d.ts
+npm notice 797B dist/field/field.d.ts.map
+npm notice 3.4kB dist/field/field.js
+npm notice 3.3kB dist/field/field.js.map
+npm notice 763B dist/field/index.d.ts
+npm notice 244B dist/field/index.d.ts.map
+npm notice 272B dist/field/index.js
+npm notice 340B dist/field/index.js.map
+npm notice 653B dist/icon-button/icon-button.d.ts
+npm notice 635B dist/icon-button/icon-button.d.ts.map
+npm notice 1.8kB dist/icon-button/icon-button.js
+npm notice 1.9kB dist/icon-button/icon-button.js.map
+npm notice 248B dist/icon-button/index.d.ts
+npm notice 278B dist/icon-button/index.d.ts.map
+npm notice 80B dist/icon-button/index.js
+npm notice 158B dist/icon-button/index.js.map
+npm notice 8.1kB dist/index.d.ts
+npm notice 6.1kB dist/index.d.ts.map
+npm notice 2.8kB dist/index.js
+npm notice 2.5kB dist/index.js.map
+npm notice 235B dist/input-group/index.d.ts
+npm notice 258B dist/input-group/index.d.ts.map
+npm notice 80B dist/input-group/index.js
+npm notice 158B dist/input-group/index.js.map
+npm notice 1.9kB dist/input-group/input-group.d.ts
+npm notice 656B dist/input-group/input-group.d.ts.map
+npm notice 1.5kB dist/input-group/input-group.js
+npm notice 1.6kB dist/input-group/input-group.js.map
+npm notice 88B dist/input/index.d.ts
+npm notice 167B dist/input/index.d.ts.map
+npm notice 69B dist/input/index.js
+npm notice 151B dist/input/index.js.map
+npm notice 297B dist/input/input.d.ts
+npm notice 247B dist/input/input.d.ts.map
+npm notice 1.5kB dist/input/input.js
+npm notice 1.7kB dist/input/input.js.map
+npm notice 299B dist/internal/calendar/calendar-day.d.ts
+npm notice 357B dist/internal/calendar/calendar-day.d.ts.map
+npm notice 1.5kB dist/internal/calendar/calendar-day.js
+npm notice 1.7kB dist/internal/calendar/calendar-day.js.map
+npm notice 471B dist/internal/calendar/context.d.ts
+npm notice 456B dist/internal/calendar/context.d.ts.map
+npm notice 365B dist/internal/calendar/context.js
+npm notice 421B dist/internal/calendar/context.js.map
+npm notice 248B dist/internal/composition/index.d.ts
+npm notice 314B dist/internal/composition/index.d.ts.map
+npm notice 226B dist/internal/composition/index.js
+npm notice 298B dist/internal/composition/index.js.map
+npm notice 132B dist/internal/composition/join-class-names.d.ts
+npm notice 235B dist/internal/composition/join-class-names.d.ts.map
+npm notice 153B dist/internal/composition/join-class-names.js
+npm notice 309B dist/internal/composition/join-class-names.js.map
+npm notice 240B dist/internal/composition/merge-props.d.ts
+npm notice 325B dist/internal/composition/merge-props.d.ts.map
+npm notice 1.4kB dist/internal/composition/merge-props.js
+npm notice 1.7kB dist/internal/composition/merge-props.js.map
+npm notice 177B dist/internal/composition/merge-refs.d.ts
+npm notice 320B dist/internal/composition/merge-refs.d.ts.map
+npm notice 917B dist/internal/composition/merge-refs.js
+npm notice 1.0kB dist/internal/composition/merge-refs.js.map
+npm notice 334B dist/internal/composition/render.d.ts
+npm notice 474B dist/internal/composition/render.d.ts.map
+npm notice 738B dist/internal/composition/render.js
+npm notice 855B dist/internal/composition/render.js.map
+npm notice 406B dist/internal/context/direction.d.ts
+npm notice 439B dist/internal/context/direction.d.ts.map
+npm notice 612B dist/internal/context/direction.js
+npm notice 618B dist/internal/context/direction.js.map
+npm notice 721B dist/internal/context/index.d.ts
+npm notice 615B dist/internal/context/index.d.ts.map
+npm notice 463B dist/internal/context/index.js
+npm notice 449B dist/internal/context/index.js.map
+npm notice 130B dist/internal/context/locale.d.ts
+npm notice 198B dist/internal/context/locale.d.ts.map
+npm notice 116B dist/internal/context/locale.js
+npm notice 195B dist/internal/context/locale.js.map
+npm notice 467B dist/internal/context/portal-container.d.ts
+npm notice 452B dist/internal/context/portal-container.d.ts.map
+npm notice 466B dist/internal/context/portal-container.js
+npm notice 483B dist/internal/context/portal-container.js.map
+npm notice 1.4kB dist/internal/context/portal-scope.d.ts
+npm notice 1.2kB dist/internal/context/portal-scope.d.ts.map
+npm notice 3.4kB dist/internal/context/portal-scope.js
+npm notice 3.0kB dist/internal/context/portal-scope.js.map
+npm notice 414B dist/internal/context/services.d.ts
+npm notice 442B dist/internal/context/services.d.ts.map
+npm notice 466B dist/internal/context/services.js
+npm notice 506B dist/internal/context/services.js.map
+npm notice 957B dist/internal/controls/checkbox.d.ts
+npm notice 772B dist/internal/controls/checkbox.d.ts.map
+npm notice 622B dist/internal/controls/checkbox.js
+npm notice 680B dist/internal/controls/checkbox.js.map
+npm notice 1.7kB dist/internal/controls/combobox.d.ts
+npm notice 1.4kB dist/internal/controls/combobox.d.ts.map
+npm notice 4.8kB dist/internal/controls/combobox.js
+npm notice 4.8kB dist/internal/controls/combobox.js.map
+npm notice 218B dist/internal/controls/index.d.ts
+npm notice 254B dist/internal/controls/index.d.ts.map
+npm notice 216B dist/internal/controls/index.js
+npm notice 252B dist/internal/controls/index.js.map
+npm notice 1.2kB dist/internal/controls/radio-group.d.ts
+npm notice 924B dist/internal/controls/radio-group.d.ts.map
+npm notice 748B dist/internal/controls/radio-group.js
+npm notice 853B dist/internal/controls/radio-group.js.map
+npm notice 2.2kB dist/internal/controls/select.d.ts
+npm notice 1.7kB dist/internal/controls/select.d.ts.map
+npm notice 3.3kB dist/internal/controls/select.js
+npm notice 3.2kB dist/internal/controls/select.js.map
+npm notice 858B dist/internal/controls/switch.d.ts
+npm notice 719B dist/internal/controls/switch.d.ts.map
+npm notice 594B dist/internal/controls/switch.js
+npm notice 673B dist/internal/controls/switch.js.map
+npm notice 1.7kB dist/internal/controls/toggle.d.ts
+npm notice 1.4kB dist/internal/controls/toggle.d.ts.map
+npm notice 901B dist/internal/controls/toggle.js
+npm notice 970B dist/internal/controls/toggle.js.map
+npm notice 1.9kB dist/internal/date-picker/context.d.ts
+npm notice 1.6kB dist/internal/date-picker/context.d.ts.map
+npm notice 375B dist/internal/date-picker/context.js
+npm notice 429B dist/internal/date-picker/context.js.map
+npm notice 221B dist/internal/date-picker/date-segment.d.ts
+npm notice 277B dist/internal/date-picker/date-segment.d.ts.map
+npm notice 605B dist/internal/date-picker/date-segment.js
+npm notice 640B dist/internal/date-picker/date-segment.js.map
+npm notice 566B dist/internal/date/civil.d.ts
+npm notice 639B dist/internal/date/civil.d.ts.map
+npm notice 1.4kB dist/internal/date/civil.js
+npm notice 2.1kB dist/internal/date/civil.js.map
+npm notice 83B dist/internal/dev.d.ts
+npm notice 144B dist/internal/dev.d.ts.map
+npm notice 117B dist/internal/dev.js
+npm notice 191B dist/internal/dev.js.map
+npm notice 2.7kB dist/internal/engine/adapter.d.ts
+npm notice 2.0kB dist/internal/engine/adapter.d.ts.map
+npm notice 10.4kB dist/internal/engine/adapter.js
+npm notice 8.1kB dist/internal/engine/adapter.js.map
+npm notice 475B dist/internal/escape-stack.d.ts
+npm notice 521B dist/internal/escape-stack.d.ts.map
+npm notice 2.6kB dist/internal/escape-stack.js
+npm notice 2.6kB dist/internal/escape-stack.js.map
+npm notice 253B dist/internal/index.d.ts
+npm notice 252B dist/internal/index.d.ts.map
+npm notice 251B dist/internal/index.js
+npm notice 250B dist/internal/index.js.map
+npm notice 650B dist/internal/layout/index.d.ts
+npm notice 516B dist/internal/layout/index.d.ts.map
+npm notice 318B dist/internal/layout/index.js
+npm notice 316B dist/internal/layout/index.js.map
+npm notice 2.0kB dist/internal/layout/resizable.d.ts
+npm notice 1.6kB dist/internal/layout/resizable.d.ts.map
+npm notice 2.3kB dist/internal/layout/resizable.js
+npm notice 2.3kB dist/internal/layout/resizable.js.map
+npm notice 1.2kB dist/internal/layout/toolbar.d.ts
+npm notice 809B dist/internal/layout/toolbar.d.ts.map
+npm notice 978B dist/internal/layout/toolbar.js
+npm notice 1.0kB dist/internal/layout/toolbar.js.map
+npm notice 2.9kB dist/internal/overlay/alert-dialog.d.ts
+npm notice 1.6kB dist/internal/overlay/alert-dialog.d.ts.map
+npm notice 4.0kB dist/internal/overlay/alert-dialog.js
+npm notice 3.8kB dist/internal/overlay/alert-dialog.js.map
+npm notice 5.9kB dist/internal/overlay/context-menu.d.ts
+npm notice 3.6kB dist/internal/overlay/context-menu.d.ts.map
+npm notice 10.9kB dist/internal/overlay/context-menu.js
+npm notice 10.1kB dist/internal/overlay/context-menu.js.map
+npm notice 3.2kB dist/internal/overlay/disclosure.d.ts
+npm notice 2.3kB dist/internal/overlay/disclosure.d.ts.map
+npm notice 3.2kB dist/internal/overlay/disclosure.js
+npm notice 3.3kB dist/internal/overlay/disclosure.js.map
+npm notice 2.6kB dist/internal/overlay/drawer.d.ts
+npm notice 1.4kB dist/internal/overlay/drawer.d.ts.map
+npm notice 3.5kB dist/internal/overlay/drawer.js
+npm notice 3.5kB dist/internal/overlay/drawer.js.map
+npm notice 6.0kB dist/internal/overlay/dropdown-menu.d.ts
+npm notice 4.0kB dist/internal/overlay/dropdown-menu.d.ts.map
+npm notice 11.4kB dist/internal/overlay/dropdown-menu.js
+npm notice 10.7kB dist/internal/overlay/dropdown-menu.js.map
+npm notice 2.5kB dist/internal/overlay/floating.d.ts
+npm notice 1.7kB dist/internal/overlay/floating.d.ts.map
+npm notice 3.0kB dist/internal/overlay/floating.js
+npm notice 2.9kB dist/internal/overlay/floating.js.map
+npm notice 4.3kB dist/internal/overlay/index.d.ts
+npm notice 2.6kB dist/internal/overlay/index.d.ts.map
+npm notice 2.1kB dist/internal/overlay/index.js
+npm notice 1.4kB dist/internal/overlay/index.js.map
+npm notice 2.4kB dist/internal/overlay/modal.d.ts
+npm notice 1.2kB dist/internal/overlay/modal.d.ts.map
+npm notice 3.9kB dist/internal/overlay/modal.js
+npm notice 3.7kB dist/internal/overlay/modal.js.map
+npm notice 1.5kB dist/internal/overlay/tabs.d.ts
+npm notice 1.1kB dist/internal/overlay/tabs.d.ts.map
+npm notice 1.8kB dist/internal/overlay/tabs.js
+npm notice 1.6kB dist/internal/overlay/tabs.js.map
+npm notice 2.1kB dist/internal/overlay/tooltip.d.ts
+npm notice 1.7kB dist/internal/overlay/tooltip.d.ts.map
+npm notice 3.5kB dist/internal/overlay/tooltip.js
+npm notice 3.3kB dist/internal/overlay/tooltip.js.map
+npm notice 407B dist/internal/scoped-portal.d.ts
+npm notice 277B dist/internal/scoped-portal.d.ts.map
+npm notice 597B dist/internal/scoped-portal.js
+npm notice 413B dist/internal/scoped-portal.js.map
+npm notice 447B dist/internal/state/index.d.ts
+npm notice 421B dist/internal/state/index.d.ts.map
+npm notice 323B dist/internal/state/index.js
+npm notice 343B dist/internal/state/index.js.map
+npm notice 414B dist/internal/state/use-checked-state.d.ts
+npm notice 414B dist/internal/state/use-checked-state.d.ts.map
+npm notice 357B dist/internal/state/use-checked-state.js
+npm notice 389B dist/internal/state/use-checked-state.js.map
+npm notice 339B dist/internal/state/use-controllable-state.d.ts
+npm notice 508B dist/internal/state/use-controllable-state.d.ts.map
+npm notice 984B dist/internal/state/use-controllable-state.js
+npm notice 1.2kB dist/internal/state/use-controllable-state.js.map
+npm notice 380B dist/internal/state/use-open-state.d.ts
+npm notice 401B dist/internal/state/use-open-state.d.ts.map
+npm notice 303B dist/internal/state/use-open-state.js
+npm notice 380B dist/internal/state/use-open-state.js.map
+npm notice 414B dist/internal/state/use-pressed-state.d.ts
+npm notice 414B dist/internal/state/use-pressed-state.d.ts.map
+npm notice 357B dist/internal/state/use-pressed-state.js
+npm notice 389B dist/internal/state/use-pressed-state.js.map
+npm notice 346B dist/internal/state/use-value-state.d.ts
+npm notice 526B dist/internal/state/use-value-state.d.ts.map
+npm notice 312B dist/internal/state/use-value-state.js
+npm notice 353B dist/internal/state/use-value-state.js.map
+npm notice 82B dist/kbd/index.d.ts
+npm notice 165B dist/kbd/index.d.ts.map
+npm notice 65B dist/kbd/index.js
+npm notice 149B dist/kbd/index.js.map
+npm notice 282B dist/kbd/kbd.d.ts
+npm notice 239B dist/kbd/kbd.d.ts.map
+npm notice 382B dist/kbd/kbd.js
+npm notice 420B dist/kbd/kbd.js.map
+npm notice 118B dist/locale/index.d.ts
+npm notice 180B dist/locale/index.d.ts.map
+npm notice 90B dist/locale/index.js
+npm notice 162B dist/locale/index.js.map
+npm notice 320B dist/locale/locale.d.ts
+npm notice 346B dist/locale/locale.d.ts.map
+npm notice 450B dist/locale/locale.js
+npm notice 471B dist/locale/locale.js.map
+npm notice 147B dist/native-select/index.d.ts
+npm notice 207B dist/native-select/index.d.ts.map
+npm notice 84B dist/native-select/index.js
+npm notice 160B dist/native-select/index.js.map
+npm notice 346B dist/native-select/native-select.d.ts
+npm notice 298B dist/native-select/native-select.d.ts.map
+npm notice 1.5kB dist/native-select/native-select.js
+npm notice 1.7kB dist/native-select/native-select.js.map
+npm notice 143B dist/number-field/index.d.ts
+npm notice 206B dist/number-field/index.d.ts.map
+npm notice 82B dist/number-field/index.js
+npm notice 159B dist/number-field/index.js.map
+npm notice 336B dist/number-field/number-field.d.ts
+npm notice 295B dist/number-field/number-field.d.ts.map
+npm notice 1.5kB dist/number-field/number-field.js
+npm notice 1.7kB dist/number-field/number-field.js.map
+npm notice 103B dist/pagination/index.d.ts
+npm notice 174B dist/pagination/index.d.ts.map
+npm notice 79B dist/pagination/index.js
+npm notice 158B dist/pagination/index.js.map
+npm notice 573B dist/pagination/pagination.d.ts
+npm notice 580B dist/pagination/pagination.d.ts.map
+npm notice 2.6kB dist/pagination/pagination.js
+npm notice 2.9kB dist/pagination/pagination.js.map
+npm notice 616B dist/panel/index.d.ts
+npm notice 257B dist/panel/index.d.ts.map
+npm notice 255B dist/panel/index.js
+npm notice 335B dist/panel/index.js.map
+npm notice 741B dist/panel/panel.d.ts
+npm notice 420B dist/panel/panel.d.ts.map
+npm notice 2.2kB dist/panel/panel.js
+npm notice 2.2kB dist/panel/panel.js.map
+npm notice 785B dist/popover/index.d.ts
+npm notice 345B dist/popover/index.d.ts.map
+npm notice 288B dist/popover/index.js
+npm notice 339B dist/popover/index.js.map
+npm notice 1.7kB dist/popover/popover.d.ts
+npm notice 1.3kB dist/popover/popover.d.ts.map
+npm notice 1.9kB dist/popover/popover.js
+npm notice 1.9kB dist/popover/popover.js.map
+npm notice 97B dist/progress/index.d.ts
+npm notice 170B dist/progress/index.d.ts.map
+npm notice 75B dist/progress/index.js
+npm notice 154B dist/progress/index.js.map
+npm notice 409B dist/progress/progress.d.ts
+npm notice 378B dist/progress/progress.d.ts.map
+npm notice 593B dist/progress/progress.js
+npm notice 630B dist/progress/progress.js.map
+npm notice 181B dist/radio-group/index.d.ts
+npm notice 235B dist/radio-group/index.d.ts.map
+npm notice 87B dist/radio-group/index.js
+npm notice 168B dist/radio-group/index.js.map
+npm notice 955B dist/radio-group/radio-group.d.ts
+npm notice 828B dist/radio-group/radio-group.d.ts.map
+npm notice 2.2kB dist/radio-group/radio-group.js
+npm notice 2.2kB dist/radio-group/radio-group.js.map
+npm notice 771B dist/resizable/index.d.ts
+npm notice 335B dist/resizable/index.d.ts.map
+npm notice 307B dist/resizable/index.js
+npm notice 344B dist/resizable/index.js.map
+npm notice 1.7kB dist/resizable/resizable.d.ts
+npm notice 1.4kB dist/resizable/resizable.d.ts.map
+npm notice 2.8kB dist/resizable/resizable.js
+npm notice 2.8kB dist/resizable/resizable.js.map
+npm notice 901B dist/select/index.d.ts
+npm notice 338B dist/select/index.d.ts.map
+npm notice 312B dist/select/index.js
+npm notice 369B dist/select/index.js.map
+npm notice 2.1kB dist/select/select.d.ts
+npm notice 1.7kB dist/select/select.d.ts.map
+npm notice 2.7kB dist/select/select.js
+npm notice 2.7kB dist/select/select.js.map
+npm notice 128B dist/separator/index.d.ts
+npm notice 192B dist/separator/index.d.ts.map
+npm notice 78B dist/separator/index.js
+npm notice 156B dist/separator/index.js.map
+npm notice 472B dist/separator/separator.d.ts
+npm notice 416B dist/separator/separator.d.ts.map
+npm notice 1.0kB dist/separator/separator.js
+npm notice 1.0kB dist/separator/separator.js.map
+npm notice 93B dist/shared/date-types.d.ts
+npm notice 188B dist/shared/date-types.d.ts.map
+npm notice 49B dist/shared/date-types.js
+npm notice 122B dist/shared/date-types.js.map
+npm notice 117B dist/skeleton/index.d.ts
+npm notice 185B dist/skeleton/index.d.ts.map
+npm notice 75B dist/skeleton/index.js
+npm notice 154B dist/skeleton/index.js.map
+npm notice 400B dist/skeleton/skeleton.d.ts
+npm notice 352B dist/skeleton/skeleton.d.ts.map
+npm notice 503B dist/skeleton/skeleton.js
+npm notice 520B dist/skeleton/skeleton.js.map
+npm notice 112B dist/spinner/index.d.ts
+npm notice 184B dist/spinner/index.d.ts.map
+npm notice 73B dist/spinner/index.js
+npm notice 153B dist/spinner/index.js.map
+npm notice 417B dist/spinner/spinner.d.ts
+npm notice 391B dist/spinner/spinner.d.ts.map
+npm notice 610B dist/spinner/spinner.js
+npm notice 615B dist/spinner/spinner.js.map
+npm notice 114.2kB dist/styles.css
+npm notice 121B dist/switch/index.d.ts
+npm notice 194B dist/switch/index.d.ts.map
+npm notice 71B dist/switch/index.js
+npm notice 151B dist/switch/index.js.map
+npm notice 636B dist/switch/switch.d.ts
+npm notice 630B dist/switch/switch.d.ts.map
+npm notice 1.8kB dist/switch/switch.js
+npm notice 1.9kB dist/switch/switch.js.map
+npm notice 1.5kB dist/table/index.d.ts
+npm notice 396B dist/table/index.d.ts.map
+npm notice 487B dist/table/index.js
+npm notice 536B dist/table/index.js.map
+npm notice 1.9kB dist/table/table.d.ts
+npm notice 847B dist/table/table.d.ts.map
+npm notice 1.8kB dist/table/table.js
+npm notice 2.1kB dist/table/table.js.map
+npm notice 763B dist/tabs/index.d.ts
+npm notice 361B dist/tabs/index.d.ts.map
+npm notice 299B dist/tabs/index.js
+npm notice 374B dist/tabs/index.js.map
+npm notice 1.4kB dist/tabs/tabs.d.ts
+npm notice 1.1kB dist/tabs/tabs.d.ts.map
+npm notice 2.8kB dist/tabs/tabs.js
+npm notice 3.0kB dist/tabs/tabs.js.map
+npm notice 1.5kB dist/tailwind.css
+npm notice 1.5kB dist/tailwind/index.css
+npm notice 129B dist/textarea/index.d.ts
+npm notice 196B dist/textarea/index.d.ts.map
+npm notice 75B dist/textarea/index.js
+npm notice 153B dist/textarea/index.js.map
+npm notice 315B dist/textarea/textarea.d.ts
+npm notice 256B dist/textarea/textarea.d.ts.map
+npm notice 1.5kB dist/textarea/textarea.js
+npm notice 1.7kB dist/textarea/textarea.js.map
+npm notice 299B dist/theme.css
+npm notice 5.5kB dist/theme/tokens.css
+npm notice 1.7kB dist/theme/trading-dark.css
+npm notice 1.6kB dist/theme/trading-light.css
+npm notice 464B dist/toast/index.d.ts
+npm notice 330B dist/toast/index.d.ts.map
+npm notice 246B dist/toast/index.js
+npm notice 305B dist/toast/index.js.map
+npm notice 1.1kB dist/toast/toast.d.ts
+npm notice 1.0kB dist/toast/toast.d.ts.map
+npm notice 4.7kB dist/toast/toast.js
+npm notice 4.9kB dist/toast/toast.js.map
+npm notice 491B dist/toggle-group/index.d.ts
+npm notice 319B dist/toggle-group/index.d.ts.map
+npm notice 225B dist/toggle-group/index.js
+npm notice 286B dist/toggle-group/index.js.map
+npm notice 1.5kB dist/toggle-group/toggle-group.d.ts
+npm notice 1.3kB dist/toggle-group/toggle-group.d.ts.map
+npm notice 1.0kB dist/toggle-group/toggle-group.js
+npm notice 1.0kB dist/toggle-group/toggle-group.js.map
+npm notice 148B dist/toggle/index.d.ts
+npm notice 214B dist/toggle/index.d.ts.map
+npm notice 71B dist/toggle/index.js
+npm notice 151B dist/toggle/index.js.map
+npm notice 670B dist/toggle/toggle.d.ts
+npm notice 620B dist/toggle/toggle.d.ts.map
+npm notice 719B dist/toggle/toggle.js
+npm notice 797B dist/toggle/toggle.js.map
+npm notice 791B dist/toolbar/index.d.ts
+npm notice 356B dist/toolbar/index.d.ts.map
+npm notice 340B dist/toolbar/index.js
+npm notice 386B dist/toolbar/index.js.map
+npm notice 1.4kB dist/toolbar/toolbar.d.ts
+npm notice 926B dist/toolbar/toolbar.d.ts.map
+npm notice 2.3kB dist/toolbar/toolbar.js
+npm notice 2.2kB dist/toolbar/toolbar.js.map
+npm notice 725B dist/tooltip/index.d.ts
+npm notice 377B dist/tooltip/index.d.ts.map
+npm notice 360B dist/tooltip/index.js
+npm notice 379B dist/tooltip/index.js.map
+npm notice 1.7kB dist/tooltip/tooltip.d.ts
+npm notice 1.5kB dist/tooltip/tooltip.d.ts.map
+npm notice 2.8kB dist/tooltip/tooltip.js
+npm notice 2.6kB dist/tooltip/tooltip.js.map
+npm notice 116B dist/visually-hidden/index.d.ts
+npm notice 181B dist/visually-hidden/index.d.ts.map
+npm notice 88B dist/visually-hidden/index.js
+npm notice 163B dist/visually-hidden/index.js.map
+npm notice 332B dist/visually-hidden/visually-hidden.d.ts
+npm notice 278B dist/visually-hidden/visually-hidden.d.ts.map
+npm notice 400B dist/visually-hidden/visually-hidden.js
+npm notice 467B dist/visually-hidden/visually-hidden.js.map
+npm notice 8.5kB package.json
+npm notice 6.3kB src/accordion/accordion.tsx
+npm notice 763B src/accordion/index.ts
+npm notice 6.6kB src/alert-dialog/alert-dialog.tsx
+npm notice 1.2kB src/alert-dialog/index.ts
+npm notice 1.7kB src/alert/alert.tsx
+npm notice 416B src/alert/index.ts
+npm notice 1.7kB src/avatar/avatar.tsx
+npm notice 99B src/avatar/index.ts
+npm notice 624B src/badge/badge.tsx
+npm notice 68B src/badge/index.ts
+npm notice 3.1kB src/breadcrumb/breadcrumb.tsx
+npm notice 653B src/breadcrumb/index.ts
+npm notice 773B src/button-group/button-group.tsx
+npm notice 130B src/button-group/index.ts
+npm notice 2.4kB src/button/button.tsx
+npm notice 92B src/button/index.ts
+npm notice 10.6kB src/calendar/calendar.tsx
+npm notice 799B src/calendar/index.ts
+npm notice 2.0kB src/card/card.tsx
+npm notice 541B src/card/index.ts
+npm notice 2.5kB src/checkbox/checkbox.tsx
+npm notice 107B src/checkbox/index.ts
+npm notice 3.3kB src/collapsible/collapsible.tsx
+npm notice 526B src/collapsible/index.ts
+npm notice 3.7kB src/combobox/combobox.tsx
+npm notice 366B src/combobox/index.ts
+npm notice 10.9kB src/context-menu/context-menu.tsx
+npm notice 1.6kB src/context-menu/index.ts
+npm notice 27.3kB src/data-grid/data-grid.tsx
+npm notice 166B src/data-grid/engine/adapter.ts
+npm notice 2.7kB src/data-grid/grid/use-grid-state.ts
+npm notice 2.4kB src/data-grid/grid/use-grid-virtualizer.ts
+npm notice 1.8kB src/data-grid/grid/use-raf-throttle.ts
+npm notice 397B src/data-grid/index.ts
+npm notice 2.6kB src/data-grid/interaction/keyboard.ts
+npm notice 405B src/data-grid/interaction/resize.ts
+npm notice 4.9kB src/data-grid/model/columns.ts
+npm notice 444B src/data-grid/model/selection.ts
+npm notice 727B src/data-grid/model/sorting.ts
+npm notice 5.8kB src/data-grid/model/state.ts
+npm notice 3.8kB src/data-grid/model/values.ts
+npm notice 4.5kB src/data-grid/realtime/frame-scheduler.ts
+npm notice 1.0kB src/data-grid/realtime/use-cell-snapshot.ts
+npm notice 619B src/data-grid/realtime/use-document-active.ts
+npm notice 1.3kB src/data-grid/renderer/cell-style.ts
+npm notice 401B src/data-grid/renderer/event-target.ts
+npm notice 2.6kB src/data-grid/renderer/grid-cell.tsx
+npm notice 6.7kB src/data-grid/renderer/grid-header.tsx
+npm notice 2.8kB src/data-grid/renderer/grid-row.tsx
+npm notice 9.2kB src/data-grid/styles.css
+npm notice 5.1kB src/data-grid/types.ts
+npm notice 20.3kB src/date-picker/date-picker.tsx
+npm notice 706B src/date-picker/index.ts
+npm notice 1.3kB src/description-list/description-list.tsx
+npm notice 476B src/description-list/index.ts
+npm notice 4.0kB src/dialog/dialog.tsx
+npm notice 686B src/dialog/index.ts
+npm notice 4.8kB src/drawer/drawer.tsx
+npm notice 878B src/drawer/index.ts
+npm notice 11.7kB src/dropdown-menu/dropdown-menu.tsx
+npm notice 1.7kB src/dropdown-menu/index.ts
+npm notice 1.6kB src/empty-state/empty-state.tsx
+npm notice 509B src/empty-state/index.ts
+npm notice 690B src/field/field-context.ts
+npm notice 4.4kB src/field/field.tsx
+npm notice 332B src/field/index.ts
+npm notice 2.4kB src/icon-button/icon-button.tsx
+npm notice 210B src/icon-button/index.ts
+npm notice 8.5kB src/index.ts
+npm notice 208B src/input-group/index.ts
+npm notice 2.2kB src/input-group/input-group.tsx
+npm notice 52B src/input/index.ts
+npm notice 1.7kB src/input/input.tsx
+npm notice 1.6kB src/internal/calendar/calendar-day.tsx
+npm notice 622B src/internal/calendar/context.tsx
+npm notice 209B src/internal/composition/index.ts
+npm notice 158B src/internal/composition/join-class-names.ts
+npm notice 1.5kB src/internal/composition/merge-props.ts
+npm notice 861B src/internal/composition/merge-refs.ts
+npm notice 966B src/internal/composition/render.tsx
+npm notice 769B src/internal/context/direction.tsx
+npm notice 707B src/internal/context/index.ts
+npm notice 107B src/internal/context/locale.tsx
+npm notice 664B src/internal/context/portal-container.tsx
+npm notice 4.2kB src/internal/context/portal-scope.tsx
+npm notice 630B src/internal/context/services.tsx
+npm notice 1.2kB src/internal/controls/checkbox.tsx
+npm notice 6.5kB src/internal/controls/combobox.tsx
+npm notice 177B src/internal/controls/index.ts
+npm notice 1.5kB src/internal/controls/radio-group.tsx
+npm notice 5.1kB src/internal/controls/select.tsx
+npm notice 1.1kB src/internal/controls/switch.tsx
+npm notice 2.1kB src/internal/controls/toggle.tsx
+npm notice 1.9kB src/internal/date-picker/context.tsx
+npm notice 608B src/internal/date-picker/date-segment.tsx
+npm notice 1.6kB src/internal/date/civil.ts
+npm notice 455B src/internal/dev.ts
+npm notice 10.2kB src/internal/engine/adapter.ts
+npm notice 3.5kB src/internal/escape-stack.ts
+npm notice 212B src/internal/index.ts
+npm notice 655B src/internal/layout/index.ts
+npm notice 4.0kB src/internal/layout/resizable.tsx
+npm notice 1.6kB src/internal/layout/toolbar.tsx
+npm notice 5.5kB src/internal/overlay/alert-dialog.tsx
+npm notice 15.6kB src/internal/overlay/context-menu.tsx
+npm notice 5.5kB src/internal/overlay/disclosure.tsx
+npm notice 4.9kB src/internal/overlay/drawer.tsx
+npm notice 16.6kB src/internal/overlay/dropdown-menu.tsx
+npm notice 4.5kB src/internal/overlay/floating.tsx
+npm notice 4.6kB src/internal/overlay/index.ts
+npm notice 4.9kB src/internal/overlay/modal.tsx
+npm notice 2.8kB src/internal/overlay/tabs.tsx
+npm notice 5.3kB src/internal/overlay/tooltip.tsx
+npm notice 573B src/internal/scoped-portal.tsx
+npm notice 407B src/internal/state/index.ts
+npm notice 492B src/internal/state/use-checked-state.ts
+npm notice 1.2kB src/internal/state/use-controllable-state.ts
+npm notice 431B src/internal/state/use-open-state.ts
+npm notice 492B src/internal/state/use-pressed-state.ts
+npm notice 471B src/internal/state/use-value-state.ts
+npm notice 46B src/kbd/index.ts
+npm notice 414B src/kbd/kbd.tsx
+npm notice 82B src/locale/index.ts
+npm notice 516B src/locale/locale.tsx
+npm notice 110B src/native-select/index.ts
+npm notice 1.9kB src/native-select/native-select.tsx
+npm notice 106B src/number-field/index.ts
+npm notice 1.8kB src/number-field/number-field.tsx
+npm notice 67B src/pagination/index.ts
+npm notice 3.5kB src/pagination/pagination.tsx
+npm notice 292B src/panel/index.ts
+npm notice 2.4kB src/panel/panel.tsx
+npm notice 424B src/popover/index.ts
+npm notice 3.5kB src/popover/popover.tsx
+npm notice 61B src/progress/index.ts
+npm notice 786B src/progress/progress.tsx
+npm notice 144B src/radio-group/index.ts
+npm notice 3.0kB src/radio-group/radio-group.tsx
+npm notice 460B src/resizable/index.ts
+npm notice 4.5kB src/resizable/resizable.tsx
+npm notice 445B src/select/index.ts
+npm notice 4.4kB src/select/select.tsx
+npm notice 98B src/separator/index.ts
+npm notice 1.4kB src/separator/separator.tsx
+npm notice 52B src/shared/date-types.ts
+npm notice 81B src/skeleton/index.ts
+npm notice 681B src/skeleton/skeleton.tsx
+npm notice 76B src/spinner/index.ts
+npm notice 803B src/spinner/spinner.tsx
+npm notice 114.2kB src/styles.css
+npm notice 84B src/switch/index.ts
+npm notice 2.4kB src/switch/switch.tsx
+npm notice 659B src/table/index.ts
+npm notice 2.8kB src/table/table.tsx
+npm notice 410B src/tabs/index.ts
+npm notice 4.0kB src/tabs/tabs.tsx
+npm notice 1.5kB src/tailwind.css
+npm notice 1.5kB src/tailwind/index.css
+npm notice 92B src/textarea/index.ts
+npm notice 1.7kB src/textarea/textarea.tsx
+npm notice 299B src/theme.css
+npm notice 5.5kB src/theme/tokens.css
+npm notice 1.7kB src/theme/trading-dark.css
+npm notice 1.6kB src/theme/trading-light.css
+npm notice 324B src/toast/index.ts
+npm notice 5.9kB src/toast/toast.tsx
+npm notice 337B src/toggle-group/index.ts
+npm notice 2.2kB src/toggle-group/toggle-group.tsx
+npm notice 111B src/toggle/index.ts
+npm notice 1.3kB src/toggle/toggle.tsx
+npm notice 438B src/toolbar/index.ts
+npm notice 3.3kB src/toolbar/toolbar.tsx
+npm notice 477B src/tooltip/index.ts
+npm notice 4.4kB src/tooltip/tooltip.tsx
+npm notice 80B src/visually-hidden/index.ts
+npm notice 462B src/visually-hidden/visually-hidden.tsx
+npm notice Tarball Details
+npm notice name: @xunserver/xui
+npm notice version: 1.0.0-rc.0
+npm notice filename: xunserver-xui-1.0.0-rc.0.tgz
+npm notice package size: 287.8 kB
+npm notice unpacked size: 1.6 MB
+npm notice shasum: 805a2e97c8a20d8371a216df1c778371a6418716
+npm notice integrity: sha512-rRjtIPr59H37x[...]X3qwWwFgZtbNA==
+npm notice total files: 859
+npm notice
+xunserver-xui-1.0.0-rc.0.tgz
+[WARN] The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
+$ pnpm build && node scripts/contracts/snapshot.mjs --check
+[WARN] The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
+$ tsc -b --pretty false && node scripts/copy-css.mjs
+contracts are up to date
+[WARN] The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
+$ echo 'TZ=UTC' && TZ=UTC pnpm exec vitest run tests/components/calendar.test.tsx tests/components/date-picker.test.tsx && echo 'TZ=Asia/Shanghai' && TZ=Asia/Shanghai pnpm exec vitest run tests/components/calendar.test.tsx tests/components/date-picker.test.tsx && echo 'TZ=Europe/Berlin' && TZ=Europe/Berlin pnpm exec vitest run tests/components/calendar.test.tsx tests/components/date-picker.test.tsx && echo 'TZ=America/New_York' && TZ=America/New_York pnpm exec vitest run tests/components/calendar.test.tsx tests/components/date-picker.test.tsx
+TZ=UTC
+[WARN] The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
+
+ RUN  v3.2.4 /home/xun/orca/workspaces/xui/xui-p4-grid-terminal
+
+ ✓ tests/components/calendar.test.tsx (13 tests) 790ms
+ ✓ tests/components/date-picker.test.tsx (137 tests) 4398ms
+
+ Test Files  2 passed (2)
+      Tests  150 passed (150)
+   Start at  09:23:15
+   Duration  6.35s (transform 301ms, setup 0ms, collect 1.59s, tests 5.19s, environment 1.42s, prepare 172ms)
+
+TZ=Asia/Shanghai
+[WARN] The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
+
+ RUN  v3.2.4 /home/xun/orca/workspaces/xui/xui-p4-grid-terminal
+
+ ✓ tests/components/calendar.test.tsx (13 tests) 798ms
+ ✓ tests/components/date-picker.test.tsx (137 tests) 5852ms
+
+ Test Files  2 passed (2)
+      Tests  150 passed (150)
+   Start at  17:23:23
+   Duration  7.49s (transform 386ms, setup 0ms, collect 1.55s, tests 6.65s, environment 992ms, prepare 143ms)
+
+TZ=Europe/Berlin
+[WARN] The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
+
+ RUN  v3.2.4 /home/xun/orca/workspaces/xui/xui-p4-grid-terminal
+
+ ✓ tests/components/calendar.test.tsx (13 tests) 757ms
+ ✓ tests/components/date-picker.test.tsx (137 tests) 5186ms
+
+ Test Files  2 passed (2)
+      Tests  150 passed (150)
+   Start at  10:23:32
+   Duration  6.90s (transform 290ms, setup 0ms, collect 1.50s, tests 5.94s, environment 1.04s, prepare 172ms)
+
+TZ=America/New_York
+[WARN] The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
+
+ RUN  v3.2.4 /home/xun/orca/workspaces/xui/xui-p4-grid-terminal
+
+ ✓ tests/components/calendar.test.tsx (13 tests) 750ms
+ ✓ tests/components/date-picker.test.tsx (137 tests) 5260ms
+
+ Test Files  2 passed (2)
+      Tests  150 passed (150)
+   Start at  04:23:40
+   Duration  7.11s (transform 318ms, setup 0ms, collect 1.44s, tests 6.01s, environment 1.36s, prepare 204ms)
+

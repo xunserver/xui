@@ -1,0 +1,83 @@
+[WARN] The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
+Scope: 5 of 9 workspace projects
+fixtures/company-theme build$ vite build
+fixtures/next-rsc build$ next build
+fixtures/no-tailwind build$ vite build
+fixtures/visual-theme build$ vite build
+fixtures/company-theme build: vite v7.1.12 building for production...
+fixtures/no-tailwind build: vite v7.1.12 building for production...
+fixtures/visual-theme build: vite v7.1.12 building for production...
+fixtures/company-theme build: transforming...
+fixtures/no-tailwind build: transforming...
+fixtures/visual-theme build: transforming...
+fixtures/next-rsc build: ▲ Next.js 16.5.0 (Turbopack)
+fixtures/next-rsc build: ✓ Running next.config.ts took 38ms
+fixtures/next-rsc build:   Creating an optimized production build ...
+fixtures/next-rsc build: ✓ Compiled successfully in 476ms
+fixtures/next-rsc build:   Running TypeScript ...
+fixtures/next-rsc build:   Finished TypeScript in 1631ms ...
+fixtures/next-rsc build:   Collecting page data using 6 workers ...
+fixtures/next-rsc build:   Generating static pages using 6 workers (0/5) ...
+fixtures/next-rsc build:   Generating static pages using 6 workers (1/5) 
+fixtures/next-rsc build:   Generating static pages using 6 workers (2/5) 
+fixtures/next-rsc build:   Generating static pages using 6 workers (3/5) 
+fixtures/next-rsc build: ✓ Generating static pages using 6 workers (5/5) in 355ms
+fixtures/next-rsc build:   Finalizing page optimization ...
+fixtures/next-rsc build: Route (app)
+fixtures/next-rsc build: ┌ ○ /
+fixtures/next-rsc build: ├ ○ /_not-found
+fixtures/next-rsc build: ├ ○ /calendar
+fixtures/next-rsc build: └ ○ /date-picker
+fixtures/next-rsc build: ○  (Static)  prerendered as static content
+fixtures/visual-theme build: ✓ 673 modules transformed.
+fixtures/no-tailwind build: ✓ 673 modules transformed.
+fixtures/company-theme build: ✓ 674 modules transformed.
+fixtures/next-rsc build: Done
+fixtures/vite-react build$ vite build
+fixtures/visual-theme build: rendering chunks...
+fixtures/visual-theme build: computing gzip size...
+fixtures/vite-react build: vite v7.1.12 building for production...
+fixtures/visual-theme build: dist/index.html                   0.40 kB │ gzip:   0.27 kB
+fixtures/visual-theme build: dist/assets/index-Bz-WcPyH.css  104.55 kB │ gzip:  14.25 kB
+fixtures/visual-theme build: dist/assets/index-bAMcG-3J.js   870.81 kB │ gzip: 265.70 kB
+fixtures/visual-theme build: ✓ built in 3.79s
+fixtures/visual-theme build: (!) Some chunks are larger than 500 kB after minification. Consider:
+fixtures/visual-theme build: - Using dynamic import() to code-split the application
+fixtures/visual-theme build: - Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+fixtures/visual-theme build: - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+fixtures/vite-react build: transforming...
+fixtures/visual-theme build: Done
+fixtures/no-tailwind build: rendering chunks...
+fixtures/no-tailwind build: computing gzip size...
+fixtures/company-theme build: rendering chunks...
+fixtures/no-tailwind build: dist/index.html                   0.40 kB │ gzip:   0.27 kB
+fixtures/no-tailwind build: dist/assets/index-CPZi4bDg.css  103.90 kB │ gzip:  14.02 kB
+fixtures/no-tailwind build: dist/assets/index-C96VzPA8.js   901.25 kB │ gzip: 272.86 kB
+fixtures/no-tailwind build: ✓ built in 3.90s
+fixtures/no-tailwind build: (!) Some chunks are larger than 500 kB after minification. Consider:
+fixtures/no-tailwind build: - Using dynamic import() to code-split the application
+fixtures/no-tailwind build: - Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+fixtures/no-tailwind build: - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+fixtures/company-theme build: computing gzip size...
+fixtures/company-theme build: dist/index.html                   0.40 kB │ gzip:   0.27 kB
+fixtures/company-theme build: dist/assets/index-e9oqSdlz.css  102.36 kB │ gzip:  13.89 kB
+fixtures/company-theme build: dist/assets/index-Y7dBxxuy.js   901.95 kB │ gzip: 273.12 kB
+fixtures/company-theme build: ✓ built in 3.95s
+fixtures/company-theme build: (!) Some chunks are larger than 500 kB after minification. Consider:
+fixtures/company-theme build: - Using dynamic import() to code-split the application
+fixtures/company-theme build: - Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+fixtures/company-theme build: - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+fixtures/no-tailwind build: Done
+fixtures/company-theme build: Done
+fixtures/vite-react build: ✓ 695 modules transformed.
+fixtures/vite-react build: rendering chunks...
+fixtures/vite-react build: computing gzip size...
+fixtures/vite-react build: dist/index.html                   0.40 kB │ gzip:   0.27 kB
+fixtures/vite-react build: dist/assets/index-BtTrbhJ5.css  122.66 kB │ gzip:  16.24 kB
+fixtures/vite-react build: dist/assets/index-BeEEVD15.js   913.46 kB │ gzip: 275.94 kB
+fixtures/vite-react build: (!) Some chunks are larger than 500 kB after minification. Consider:
+fixtures/vite-react build: - Using dynamic import() to code-split the application
+fixtures/vite-react build: - Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+fixtures/vite-react build: - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+fixtures/vite-react build: ✓ built in 2.95s
+fixtures/vite-react build: Done

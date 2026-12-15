@@ -1,0 +1,41 @@
+[WARN] The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
+[WebServer] [playwright] vite-react pid=1789471 http://127.0.0.1:7173
+[WebServer] [43m[33m[[39m[49m[43m[30mWARN[39m[49m[43m[33m][39m[49m The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
+[WebServer]   [32m➜[39m  [1mLocal[22m:   [36mhttp://127.0.0.1:[1m7173[22m/[39m
+[WebServer] [playwright] no-tailwind pid=1789526 http://127.0.0.1:7174
+[WebServer] [43m[33m[[39m[49m[43m[30mWARN[39m[49m[43m[33m][39m[49m The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
+[WebServer]   [32m➜[39m  [1mLocal[22m:   [36mhttp://127.0.0.1:[1m7174[22m/[39m
+[WebServer] [playwright] company-theme pid=1789581 http://127.0.0.1:7175
+[WebServer] [43m[33m[[39m[49m[43m[30mWARN[39m[49m[43m[33m][39m[49m The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
+[WebServer]   [32m➜[39m  [1mLocal[22m:   [36mhttp://127.0.0.1:[1m7175[22m/[39m
+[WebServer] [playwright] visual-theme pid=1789651 http://127.0.0.1:7176
+[WebServer] [43m[33m[[39m[49m[43m[30mWARN[39m[49m[43m[33m][39m[49m The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
+[WebServer]   [32m➜[39m  [1mLocal[22m:   [36mhttp://127.0.0.1:[1m7176[22m/[39m
+[WebServer] [playwright] visual-theme-dev pid=1789706 http://127.0.0.1:8176
+[WebServer] [43m[33m[[39m[49m[43m[30mWARN[39m[49m[43m[33m][39m[49m The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
+[WebServer] 
+[WebServer]   [32m[1mVITE[22m v7.1.12[39m  [2mready in [0m[1m155[22m[2m[0m ms[22m
+[WebServer] 
+[WebServer]   [32m➜[39m  [1mLocal[22m:   [36mhttp://127.0.0.1:[1m8176[22m/[39m
+[WebServer] [playwright] trading-terminal pid=1789766 http://127.0.0.1:7180
+[WebServer] [43m[33m[[39m[49m[43m[30mWARN[39m[49m[43m[33m][39m[49m The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
+[WebServer]   [32m➜[39m  [1mLocal[22m:   [36mhttp://127.0.0.1:[1m7180[22m/[39m
+[WebServer] [playwright] next-rsc pid=1789825 http://127.0.0.1:6100
+[WebServer] [43m[33m[[39m[49m[43m[30mWARN[39m[49m[43m[33m][39m[49m The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
+[WebServer] [1m[38;2;173;127;168m▲ Next.js 16.5.0[39m[22m
+[WebServer] - Local:         http://127.0.0.1:6100
+[WebServer] - Network:       http://127.0.0.1:6100
+[WebServer] [32m[1m✓[22m[39m Ready in 131ms
+[WebServer] [32m[1m✓[22m[39m Running next.config.ts took 38ms
+[WebServer] [playwright] docs pid=1789899 http://127.0.0.1:7190
+[WebServer] [43m[33m[[39m[49m[43m[30mWARN[39m[49m[43m[33m][39m[49m The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
+[WebServer]   [32m➜[39m  [1mLocal[22m:   [36mhttp://127.0.0.1:[1m7190[22m/[39m
+
+Running 4 tests using 4 workers
+
+  ✓  3 [trading-terminal] › tests/browser/trading-terminal-visual.spec.ts:212:3 › trading terminal visual evidence › captures the company contrast pair (1.5s)
+  ✓  2 [trading-terminal] › tests/browser/trading-terminal-visual.spec.ts:138:3 › trading terminal visual evidence › captures the skin × density default matrix (3.6s)
+  ✓  1 [trading-terminal] › tests/browser/trading-terminal-visual.spec.ts:151:3 › trading terminal visual evidence › captures the trading-dark/compact state matrix (4.7s)
+  ✓  4 [trading-terminal] › tests/browser/trading-terminal-visual.spec.ts:227:3 › trading terminal visual evidence › captures the domain widget state matrix (11.8s)
+
+  4 passed (27.9s)

@@ -257,8 +257,25 @@ for (const theme of themes) {
       await grid.waitFor({ state: 'visible', timeout: 20000 })
       await page.locator('[data-testid="p4-stress-toggle"]').click()
       await page.waitForTimeout(150)
+      await page.getByTestId('p4-stress-focus-cell').click()
+      await page.waitForTimeout(250)
     },
     meta: { surface: 'docs-showcase-b', scene: 'scene-b-zoom200', lang: 'zh', theme, density: 'default', viewportLabel: '720x450', dpr: 2, zoom: 'real-200-percent-equivalent' },
+  })
+  await capture({
+    name: `p4-scene-b-stress-zoom200-last__zh__${theme}__default__720x450-dpr2`,
+    url: `${DOCS}/design-system/#grid-stress`,
+    contextOptions: { viewport: { width: 720, height: 450 }, deviceScaleFactor: 2, locale: 'zh-CN' },
+    init: docsInit(theme, 'default'),
+    before: async (page) => {
+      const grid = page.locator('[data-testid="p4-stress-grid"]')
+      await grid.waitFor({ state: 'visible', timeout: 20000 })
+      await page.locator('[data-testid="p4-stress-toggle"]').click()
+      await page.waitForTimeout(150)
+      await page.getByTestId('p4-stress-goto-99999').click()
+      await page.waitForTimeout(250)
+    },
+    meta: { surface: 'docs-showcase-b', scene: 'scene-b-zoom200-last', lang: 'zh', theme, density: 'default', viewportLabel: '720x450', dpr: 2, zoom: 'real-200-percent-equivalent' },
   })
 }
 
