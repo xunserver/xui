@@ -176,3 +176,54 @@ describe('nextSorting', () => {
     ])
   })
 })
+
+describe('nullish and NaN ordering', () => {
+  type MaybeRow = { id: string; value: number | null | undefined }
+  const maybeColumns: DataGridColumn<MaybeRow>[] = [
+    { id: 'value', header: 'Value', accessor: (row) => row.value },
+  ]
+  const maybeRows: MaybeRow[] = [
+    { id: 'nan', value: Number.NaN },
+    { id: 'two', value: 2 },
+    { id: 'null', value: null },
+    { id: 'negative', value: -1 },
+    { id: 'undefined', value: undefined },
+    { id: 'one', value: 1 },
+    { id: 'equal', value: 1 },
+  ]
+  const maybeModel = resolveColumns(maybeColumns, normalizeState()).byId
+
+  it('places null, undefined, and NaN last in ascending order while staying stable', () => {
+    expect(
+      sortRows(maybeRows, maybeModel, [{ id: 'value', desc: false }]).map((row) => row.id),
+    ).toEqual(['negative', 'one', 'equal', 'two', 'nan', 'null', 'undefined'])
+  })
+
+  it('still places nullish values last in descending order', () => {
+    expect(
+      sortRows(maybeRows, maybeModel, [{ id: 'value', desc: true }]).map((row) => row.id),
+    ).toEqual(['two', 'one', 'equal', 'negative', 'nan', 'null', 'undefined'])
+  })
+
+  it('applies nullish placement for additive secondary sorts too', () => {
+    type MultiRow = { id: string; group: string; value: number | null }
+    const multiColumns: DataGridColumn<MultiRow>[] = [
+      { id: 'group', header: 'Group' },
+      { id: 'value', header: 'Value' },
+    ]
+    const multiRows: MultiRow[] = [
+      { id: 'b-null', group: 'b', value: null },
+      { id: 'a-2', group: 'a', value: 2 },
+      { id: 'a-null', group: 'a', value: null },
+      { id: 'b-1', group: 'b', value: 1 },
+      { id: 'a-1', group: 'a', value: 1 },
+    ]
+    const multiModel = resolveColumns(multiColumns, normalizeState()).byId
+    expect(
+      sortRows(multiRows, multiModel, [
+        { id: 'group', desc: false },
+        { id: 'value', desc: true },
+      ]).map((row) => row.id),
+    ).toEqual(['a-2', 'a-1', 'a-null', 'b-1', 'b-null'])
+  })
+})

@@ -222,6 +222,7 @@ test.describe('Phase 9 DataGrid', () => {
 
   test('pins a column and keeps it at the viewport edge while scrolling', async ({ page }) => {
     const grid = page.getByTestId('data-grid')
+    await grid.scrollIntoViewIfNeeded()
     await page.getByTestId('grid-pin-symbol').click()
 
     const header = grid.locator('[role="columnheader"][data-column-id="symbol"]')
@@ -409,4 +410,319 @@ test('keeps one grid tab stop when rows exist and reaches header controls with t
     .toBeGreaterThan(handleBefore)
   await page.keyboard.press('ArrowUp')
   await expect(headerCell.locator('.x-data-grid-sort')).toBeFocused()
+})
+
+test.describe('Phase 9 DataGrid P4 visual contracts', () => {
+  test.beforeEach(async ({ page }, testInfo) => {
+    test.skip(
+      testInfo.project.name !== 'vite-react',
+      'DataGrid probe is mounted in the vite-react fixture',
+    )
+    await page.goto('/')
+  })
+
+  test('uses compact header typography, 8px cell padding, subtle dividers, and row heights independent of density', async ({
+    page,
+  }) => {
+    const grid = page.getByTestId('data-grid')
+    await grid.scrollIntoViewIfNeeded()
+    const header = grid.locator('.x-data-grid-header')
+    const headerCell = grid.locator('[role="columnheader"][data-column-id="price"]')
+    const cell = grid.locator('[data-row-id="trade-0000"][data-column-id="price"]')
+    const styles = await headerCell.evaluate((element) => {
+      const style = getComputedStyle(element)
+      return {
+        fontSize: style.fontSize,
+        fontWeight: style.fontWeight,
+        textTransform: style.textTransform,
+        letterSpacing: style.letterSpacing,
+        borderRight: style.borderRightWidth,
+        paddingLeft: style.paddingLeft,
+        paddingRight: style.paddingRight,
+      }
+    })
+    expect(styles).toMatchObject({
+      fontSize: '12px',
+      fontWeight: '500',
+      textTransform: 'none',
+      letterSpacing: 'normal',
+      borderRight: '0px',
+      paddingLeft: '8px',
+      paddingRight: '8px',
+    })
+    const cellStyles = await cell.evaluate((element) => {
+      const style = getComputedStyle(element)
+      return {
+        fontSize: style.fontSize,
+        paddingLeft: style.paddingLeft,
+        paddingRight: style.paddingRight,
+        borderRight: style.borderRightWidth,
+        fontVariantNumeric: style.fontVariantNumeric,
+      }
+    })
+    expect(cellStyles).toMatchObject({
+      fontSize: '13px',
+      paddingLeft: '8px',
+      paddingRight: '8px',
+      borderRight: '0px',
+      fontVariantNumeric: 'tabular-nums',
+    })
+    expect(
+      await grid.locator('.x-data-grid-viewport').evaluate((element) => getComputedStyle(element).scrollbarWidth),
+    ).toBe('thin')
+    expect(
+      await header.locator('..').evaluate((element) => getComputedStyle(element).borderRightWidth),
+    ).toBe('0px')
+
+    for (const [density, headerHeight] of [
+      ['compact', 28],
+      ['default', 32],
+      ['comfortable', 36],
+    ] as const) {
+      await page.goto(`/?density=${density}`)
+      const densityGrid = page.getByTestId('data-grid')
+      const headerBox = await densityGrid.locator('.x-data-grid-header').boundingBox()
+      const rowBox = await densityGrid.locator('.x-data-grid-row').first().boundingBox()
+      expect(headerBox?.height, `${density} header`).toBeCloseTo(headerHeight, 0)
+      expect(rowBox?.height, `${density} rowHeight`).toBe(32)
+      expect(
+        await densityGrid
+          .locator('.x-data-grid-row')
+          .nth(2)
+          .evaluate((element) => (element as HTMLElement).style.transform),
+      ).toContain('translateY(64px)')
+    }
+  })
+
+  test('aligns header sort text with body cells and keeps sort, drag, and resize targets separate', async ({
+    page,
+  }) => {
+    const grid = page.getByTestId('data-grid')
+    const priceHeader = grid.locator('[role="columnheader"][data-column-id="price"]')
+    await priceHeader.scrollIntoViewIfNeeded()
+    const priceCell = grid.locator('[data-row-id="trade-0000"][data-column-id="price"]')
+    const textEdge = async (locator: import('@playwright/test').Locator, edge: 'left' | 'right' | 'center') =>
+      locator.evaluate((element, which) => {
+        const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT)
+        let union: { left: number; right: number } | null = null
+        while (walker.nextNode()) {
+          const node = walker.currentNode
+          if (node.textContent === null || node.textContent.trim() === '') continue
+          const range = document.createRange()
+          range.selectNodeContents(node)
+          for (const box of range.getClientRects()) {
+            if (box.width <= 0) continue
+            union = union === null ? { left: box.left, right: box.right } : { left: Math.min(union.left, box.left), right: Math.max(union.right, box.right) }
+          }
+        }
+        if (union === null) throw new Error('missing text')
+        if (which === 'left') return union.left
+        if (which === 'right') return union.right
+        return (union.left + union.right) / 2
+      }, edge)
+    expect(
+      Math.abs(
+        (await textEdge(priceHeader.locator('.x-data-grid-sort-label'), 'right')) -
+          (await textEdge(priceCell, 'right')),
+      ),
+    ).toBeLessThanOrEqual(1)
+    const symbolHeader = grid.locator('[role="columnheader"][data-column-id="symbol"]')
+    const symbolCell = grid.locator('[data-row-id="trade-0000"][data-column-id="symbol"]')
+    expect(
+      Math.abs(
+        (await textEdge(symbolHeader.locator('.x-data-grid-sort-label'), 'left')) -
+          (await textEdge(symbolCell, 'left')),
+      ),
+    ).toBeLessThanOrEqual(1)
+
+    const indicator = priceHeader.locator('.x-data-grid-sort-indicator')
+    expect(
+      await indicator.evaluate((element) => getComputedStyle(element, '::before').content),
+    ).toContain('↕')
+    const indicatorWidth = (await indicator.boundingBox())?.width ?? 0
+    expect(indicatorWidth).toBe(14)
+    const headerWidthBefore = (await priceHeader.boundingBox())?.width ?? 0
+    const orderBefore = await grid
+      .locator('[role="columnheader"]')
+      .evaluateAll((elements) => elements.map((element) => element.getAttribute('data-column-id')))
+
+    const handle = priceHeader.locator('.x-data-grid-resize-handle')
+    const handleBox = await handle.boundingBox()
+    expect(handleBox?.width).toBe(8)
+    const normalStyle = await handle.evaluate((element) => {
+      const style = getComputedStyle(element, '::after')
+      return { width: style.width, background: style.backgroundColor }
+    })
+    expect(normalStyle.width).toBe('1px')
+    await page.mouse.move(handleBox!.x + handleBox!.width / 2, handleBox!.y + handleBox!.height / 2)
+    const hoverBackground = await expect
+      .poll(() =>
+        handle.evaluate((element) => getComputedStyle(element, '::after').backgroundColor),
+      )
+      .not.toBe(normalStyle.background)
+      .then(() =>
+        handle.evaluate((element) => getComputedStyle(element, '::after').backgroundColor),
+      )
+    expect(hoverBackground).not.toBe(normalStyle.background)
+    await page.mouse.down()
+    await expect
+      .poll(() =>
+        handle.evaluate((element) => getComputedStyle(element, '::after').width),
+      )
+      .toBe('2px')
+    await page.mouse.move(handleBox!.x + handleBox!.width / 2 + 40, handleBox!.y + handleBox!.height / 2, {
+      steps: 4,
+    })
+    await page.mouse.up()
+    expect((await priceHeader.boundingBox())?.width ?? 0).toBeCloseTo(headerWidthBefore + 40, 0)
+    await expect(priceHeader).toHaveAttribute('aria-sort', 'none')
+    expect(
+      await grid
+        .locator('[role="columnheader"]')
+        .evaluateAll((elements) => elements.map((element) => element.getAttribute('data-column-id'))),
+    ).toEqual(orderBefore)
+
+    await priceHeader.locator('button').click()
+    await expect(priceHeader).toHaveAttribute('aria-sort', 'ascending')
+    expect((await priceHeader.boundingBox())?.width ?? 0).toBeCloseTo(headerWidthBefore + 40, 0)
+    expect(
+      await grid
+        .locator('[role="columnheader"]')
+        .evaluateAll((elements) => elements.map((element) => element.getAttribute('data-column-id'))),
+    ).toEqual(orderBefore)
+
+    const venueLabel = grid.locator(
+      '[role="columnheader"][data-column-id="venue"] .x-data-grid-header-label',
+    )
+    const symbolBox = await symbolHeader.boundingBox()
+    await venueLabel.dragTo(symbolHeader)
+    await expect(grid.locator('[role="columnheader"]').first()).toHaveAttribute(
+      'data-column-id',
+      'venue',
+    )
+    await expect(priceHeader).toHaveAttribute('aria-sort', 'ascending')
+    expect((await priceHeader.boundingBox())?.width ?? 0).toBeCloseTo(headerWidthBefore + 40, 0)
+    expect(symbolBox).not.toBeNull()
+  })
+
+  test('scrolls keyboard focus into view horizontally and below the sticky header', async ({ page }) => {
+    const grid = page.getByTestId('data-grid')
+    await grid.scrollIntoViewIfNeeded()
+    const viewport = grid.locator('.x-data-grid-viewport')
+    const first = grid.locator('[data-row-id="trade-0000"][data-column-id="symbol"]')
+    await first.focus()
+    await page.keyboard.press('End')
+    const focused = grid.locator('[data-focused]')
+    await expect(focused).toHaveAttribute('data-column-id', 'id')
+    await expect
+      .poll(async () => viewport.evaluate((element) => element.scrollLeft))
+      .toBeGreaterThan(0)
+    const focusedBox = await focused.boundingBox()
+    const viewportBox = await viewport.boundingBox()
+    expect(focusedBox!.x).toBeGreaterThanOrEqual(viewportBox!.x - 1)
+    expect(focusedBox!.x + focusedBox!.width).toBeLessThanOrEqual(
+      viewportBox!.x + viewportBox!.width + 1,
+    )
+    expect(await focused.evaluate((element) => element.matches(':focus-visible'))).toBe(true)
+    const focusStyle = await focused.evaluate((element) => {
+      const style = getComputedStyle(element)
+      return {
+        outlineStyle: style.outlineStyle,
+        outlineWidth: style.outlineWidth,
+        outlineOffset: style.outlineOffset,
+      }
+    })
+    expect(focusStyle).toEqual({
+      outlineStyle: 'solid',
+      outlineWidth: '2px',
+      outlineOffset: '-2px',
+    })
+
+    await page.keyboard.press('Control+Home')
+    await page.keyboard.press('PageDown')
+    await page.keyboard.press('PageDown')
+    await page.keyboard.press('PageDown')
+    await expect(focused).toBeVisible()
+    await expect
+      .poll(async () => {
+        const headerBox = await grid.locator('.x-data-grid-header').boundingBox()
+        const cellBox = await focused.boundingBox()
+        return cellBox !== null && headerBox !== null
+          ? cellBox.y >= headerBox.y + headerBox.height - 1
+          : false
+      })
+      .toBe(true)
+    const visibleRows = await grid.locator('.x-data-grid-body [role="row"]').count()
+    expect(visibleRows).toBeLessThan(60)
+  })
+
+  test('keeps pinned and selected surfaces continuous and places the marker below the sticky header', async ({
+    page,
+  }) => {
+    const grid = page.getByTestId('data-grid')
+    await grid.scrollIntoViewIfNeeded()
+    await page.getByTestId('grid-pin-symbol').click()
+    const row = grid.locator('[role="row"][data-row-id="trade-0002"]')
+    await grid.locator('[data-row-id="trade-0002"][data-column-id="price"]').click()
+    await expect(row).toHaveAttribute('aria-selected', 'true')
+    const pinnedHeader = grid.locator('[role="columnheader"][data-column-id="symbol"]')
+    const pinnedCell = grid.locator('[data-row-id="trade-0002"][data-column-id="symbol"]')
+    const priceCell = grid.locator('[data-row-id="trade-0002"][data-column-id="price"]')
+    const marker = grid.locator(
+      '.x-data-grid-selected-marker-track[data-selected-row-id="trade-0002"] .x-data-grid-selected-marker',
+    )
+    await expect(marker).toBeVisible()
+    expect(await pinnedHeader.getAttribute('data-pinned-edge')).toBe('left')
+    expect(await pinnedCell.getAttribute('data-pinned-edge')).toBe('left')
+    expect(await grid.locator('[role="columnheader"][data-column-id="price"]').getAttribute('data-pinned-edge')).toBeNull()
+    expect(await pinnedCell.evaluate((element) => getComputedStyle(element).boxShadow)).not.toBe('none')
+    expect(await priceCell.evaluate((element) => getComputedStyle(element).boxShadow)).toBe('none')
+    const pinnedBg = await pinnedCell.evaluate((element) => getComputedStyle(element).backgroundColor)
+    const centerBg = await priceCell.evaluate((element) => getComputedStyle(element).backgroundColor)
+    expect(pinnedBg).toBe(centerBg)
+    expect(pinnedBg).toMatch(/^color\(srgb/)
+
+    await row.hover()
+    expect(await priceCell.evaluate((element) => getComputedStyle(element).backgroundColor)).toBe(
+      pinnedBg,
+    )
+    const headerZ = Number(
+      await grid.locator('.x-data-grid-header').evaluate((element) => getComputedStyle(element).zIndex),
+    )
+    const markerZ = Number(
+      await grid
+        .locator('.x-data-grid-selected-marker-track')
+        .first()
+        .evaluate((element) => getComputedStyle(element).zIndex),
+    )
+    expect(headerZ).toBeGreaterThan(markerZ)
+
+    const viewport = grid.locator('.x-data-grid-viewport')
+    await viewport.evaluate((element) => {
+      element.scrollTop = 96
+    })
+    await page.waitForTimeout(60)
+    const markerBox = await marker.boundingBox()
+    const headerBox = await grid.locator('.x-data-grid-header').boundingBox()
+    if (
+      markerBox !== null &&
+      headerBox !== null &&
+      markerBox.y < headerBox.y + headerBox.height
+    ) {
+      const coveredByHeader = await grid.evaluate((element) => {
+        const headerElement = element.querySelector('.x-data-grid-header')
+        const markerElement = element.querySelector(
+          '.x-data-grid-selected-marker-track[data-selected-row-id="trade-0002"] .x-data-grid-selected-marker',
+        )
+        if (headerElement === null || markerElement === null) return false
+        const rect = markerElement.getBoundingClientRect()
+        const hit = document.elementFromPoint(
+          rect.x + rect.width / 2,
+          Math.max(rect.y + 2, headerElement.getBoundingClientRect().top + 2),
+        )
+        return hit !== null && headerElement.contains(hit)
+      })
+      expect(coveredByHeader).toBe(true)
+    }
+  })
 })

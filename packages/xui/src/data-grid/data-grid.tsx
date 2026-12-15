@@ -131,9 +131,15 @@ function DataGridInner<T>(
     () => new Map(rowIds.map((rowId, index) => [rowId, index])),
     [rowIds],
   )
+  const selectionEnabled = selectionMode !== 'none'
+  const effectiveSelection = useMemo(() => {
+    if (selectionMode === 'none') return []
+    if (selectionMode === 'single') return gridState.rowSelection.slice(0, 1)
+    return gridState.rowSelection
+  }, [gridState.rowSelection, selectionMode])
   const selectionSet = useMemo(
-    () => new Set<DataGridRowId>(gridState.rowSelection),
-    [gridState.rowSelection],
+    () => new Set<DataGridRowId>(effectiveSelection),
+    [effectiveSelection],
   )
 
   const realtimeStore = realtime?.store
@@ -214,7 +220,74 @@ function DataGridInner<T>(
     return false
   }, [])
 
+  const scrollToIndexAligned = useCallback(
+    (index: number, options?: { readonly align?: 'start' | 'center' | 'end' | 'auto' }) => {
+      const viewport = scrollRef.current
+      const count = sortedRows.length
+      if (viewport === null || index < 0 || index >= count) return
+      const align = options?.align ?? 'auto'
+      const headerElement = viewport.querySelector<HTMLElement>('.x-data-grid-header')
+      const headerHeight = headerElement?.getBoundingClientRect().height ?? 0
+      const viewportHeight = viewport.clientHeight
+      const rowStart = index * rowHeight
+      const rowEnd = rowStart + rowHeight
+      if (viewportHeight <= 0) {
+        viewport.scrollTop = Math.max(0, rowStart)
+        return
+      }
+      const contentHeight = Math.max(rowHeight, viewportHeight - headerHeight)
+      const maxScroll = Math.max(0, viewport.scrollHeight - viewport.clientHeight)
+      let target: number | null = null
+      if (align === 'start') {
+        target = rowStart
+      } else if (align === 'end') {
+        target = rowEnd - contentHeight
+      } else if (align === 'center') {
+        target = rowStart - (contentHeight - rowHeight) / 2
+      } else {
+        const current = viewport.scrollTop
+        if (rowStart < current) target = rowStart
+        else if (rowEnd > current + contentHeight) target = rowEnd - contentHeight
+      }
+      if (target === null) return
+      const clamped = Math.max(0, Math.min(maxScroll, target))
+      if (Math.abs(viewport.scrollTop - clamped) > 0.5) {
+        viewport.scrollTop = clamped
+      }
+    },
+    [rowHeight, sortedRows.length],
+  )
+
   const pendingFocusRef = useRef<{ rowId: string; columnId: string } | null>(null)
+
+  const scrollColumnIntoView = useCallback(
+    (column: ResolvedColumn<T>) => {
+      const viewport = scrollRef.current
+      if (viewport === null || column.group !== 'center') return
+      const viewportWidth = viewport.clientWidth
+      if (viewportWidth <= 0) return
+      let contentStart = 0
+      for (const visibleColumn of resolved.visible) {
+        if (visibleColumn.id === column.id) break
+        contentStart += visibleColumn.size
+      }
+      const contentEnd = contentStart + column.size
+      const leftInset = resolved.left.reduce((sum, entry) => sum + entry.size, 0)
+      const rightInset = resolved.right.reduce((sum, entry) => sum + entry.size, 0)
+      const visibleStart = viewport.scrollLeft + leftInset
+      const visibleEnd = viewport.scrollLeft + viewportWidth - rightInset
+      if (contentStart < visibleStart) {
+        viewport.scrollLeft = Math.max(0, contentStart - leftInset)
+      } else if (contentEnd > visibleEnd) {
+        const maxScroll = Math.max(0, viewport.scrollWidth - viewport.clientWidth)
+        viewport.scrollLeft = Math.min(
+          maxScroll,
+          Math.max(0, contentEnd - (viewportWidth - rightInset)),
+        )
+      }
+    },
+    [resolved],
+  )
 
   const moveFocus = useCallback(
     (rowId: string, columnId: string) => {
@@ -223,9 +296,10 @@ function DataGridInner<T>(
       if (rowIndex === undefined || column === undefined || !column.visible) return
       setFocused({ rowId, columnId })
       pendingFocusRef.current = { rowId, columnId }
-      virtualizer.scrollToIndex(rowIndex, { align: 'auto' })
+      scrollColumnIntoView(column)
+      scrollToIndexAligned(rowIndex, { align: 'auto' })
     },
-    [rowIndexById, resolved.byId, virtualizer],
+    [rowIndexById, resolved.byId, scrollColumnIntoView, scrollToIndexAligned],
   )
 
   useEffect(() => {
@@ -248,7 +322,11 @@ function DataGridInner<T>(
       if (selectionMode === 'none') return
       setState((previous) => ({
         ...previous,
-        rowSelection: toggleRowSelection(selectionMode, previous.rowSelection, rowId),
+        rowSelection: toggleRowSelection(
+          selectionMode,
+          selectionMode === 'single' ? previous.rowSelection.slice(0, 1) : previous.rowSelection,
+          rowId,
+        ),
       }))
     },
     [selectionMode, setState],
@@ -380,6 +458,10 @@ function DataGridInner<T>(
         min: column.column.minWidth ?? DEFAULT_MIN_COLUMN_WIDTH,
         max: column.column.maxWidth ?? DEFAULT_MAX_COLUMN_WIDTH,
       }
+      const previousCursor = document.body.style.cursor
+      const previousUserSelect = document.body.style.userSelect
+      document.body.style.cursor = 'col-resize'
+      document.body.style.userSelect = 'none'
 
       const move = (moveEvent: PointerEvent) => {
         const resize = resizeRef.current
@@ -392,20 +474,24 @@ function DataGridInner<T>(
           ),
         )
       }
+      let cleaned = false
+      const cleanup = () => {
+        if (cleaned) return
+        cleaned = true
+        document.body.style.cursor = previousCursor
+        document.body.style.userSelect = previousUserSelect
+        window.removeEventListener('pointermove', move)
+        window.removeEventListener('pointerup', finish)
+        window.removeEventListener('pointercancel', finish)
+      }
       const finish = () => {
         resizeThrottle.flush()
         resizeRef.current = null
         resizeCleanupRef.current = null
-        window.removeEventListener('pointermove', move)
-        window.removeEventListener('pointerup', finish)
-        window.removeEventListener('pointercancel', finish)
+        cleanup()
       }
 
-      resizeCleanupRef.current = () => {
-        window.removeEventListener('pointermove', move)
-        window.removeEventListener('pointerup', finish)
-        window.removeEventListener('pointercancel', finish)
-      }
+      resizeCleanupRef.current = cleanup
       window.addEventListener('pointermove', move)
       window.addEventListener('pointerup', finish)
       window.addEventListener('pointercancel', finish)
@@ -499,11 +585,11 @@ function DataGridInner<T>(
       scrollToRow(rowId, options) {
         const index = rowIndexById.get(rowId)
         if (index === undefined) return
-        virtualizer.scrollToIndex(index, options)
+        scrollToIndexAligned(index, options)
       },
       scrollToIndex(index, options) {
         if (index < 0 || index >= sortedRows.length) return
-        virtualizer.scrollToIndex(index, options)
+        scrollToIndexAligned(index, options)
       },
       getVisibleRange() {
         const range = virtualizer.range
@@ -533,6 +619,7 @@ function DataGridInner<T>(
     [
       moveFocus,
       rowIndexById,
+      scrollToIndexAligned,
       virtualizer,
       sortedRows.length,
       setState,
@@ -669,7 +756,7 @@ function DataGridInner<T>(
                   rowHeight={rowHeight}
                   columns={resolved}
                   selected={selectionSet.has(rowId)}
-                  selectionEnabled={selectionMode !== 'none'}
+                  selectionEnabled={selectionEnabled}
                   focusedRowId={activeFocused?.rowId}
                   focusedColumnId={activeFocused?.columnId}
                   tabStopRowId={tabStop?.rowId}

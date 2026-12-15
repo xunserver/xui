@@ -1,4 +1,5 @@
 import type { DataGridColumn, DataGridState } from '../types.js'
+import { clampColumnWidth } from '../interaction/resize.js'
 
 export const DEFAULT_COLUMN_WIDTH = 160
 export const DEFAULT_MIN_COLUMN_WIDTH = 60
@@ -27,10 +28,14 @@ export interface ResolvedColumns<T> {
 }
 
 function clampSize(column: DataGridColumn<unknown>, requested: number): number {
-  const min = column.minWidth ?? DEFAULT_MIN_COLUMN_WIDTH
-  const max = column.maxWidth ?? DEFAULT_MAX_COLUMN_WIDTH
+  const min = Number.isFinite(column.minWidth)
+    ? (column.minWidth as number)
+    : DEFAULT_MIN_COLUMN_WIDTH
+  const max = Number.isFinite(column.maxWidth)
+    ? (column.maxWidth as number)
+    : DEFAULT_MAX_COLUMN_WIDTH
   if (max < min) return min
-  return Math.min(max, Math.max(min, requested))
+  return clampColumnWidth(requested, min, max)
 }
 
 function orderColumns<T>(

@@ -684,3 +684,564 @@ describe('DataGrid review regressions', () => {
   })
 
 })
+
+describe('DataGrid P4 contract coverage', () => {
+  it('exposes ARIA labelling, row labels, and ReactNode empty states with the header kept', () => {
+    const view = renderGrid({
+      rows: rows.slice(0, 3),
+      'aria-labelledby': 'grid-heading',
+      'aria-describedby': 'grid-help',
+      getRowLabel: (row) => `Row ${row.id}`,
+    })
+    const grid = view.container.querySelector('[role="grid"]')!
+    expect(grid.getAttribute('aria-labelledby')).toBe('grid-heading')
+    expect(grid.getAttribute('aria-describedby')).toBe('grid-help')
+    expect(grid.getAttribute('aria-label')).toBeNull()
+    expect(
+      view.container.querySelector('[role="row"][data-row-id="row-1"]')?.getAttribute('aria-label'),
+    ).toBe('Row row-1')
+    view.unmount()
+
+    const empty = renderGrid({
+      rows: [],
+      emptyMessage: <span data-testid="custom-empty-node">Nothing to show</span>,
+    })
+    expect(empty.container.querySelectorAll('[role="columnheader"]')).toHaveLength(3)
+    expect(empty.container.querySelector('[data-testid="custom-empty-node"]')?.textContent).toBe(
+      'Nothing to show',
+    )
+    expect(empty.container.querySelector('[role="grid"]')?.getAttribute('aria-rowcount')).toBe('2')
+    empty.unmount()
+  })
+
+  it('suppresses pseudo selection in none mode for pointer, keyboard, and initial state', () => {
+    const onChange = vi.fn()
+    const onRowActivate = vi.fn()
+    const view = renderGrid({
+      selectionMode: 'none',
+      defaultState: { rowSelection: ['row-0'] },
+      onStateChange: onChange,
+      onRowActivate,
+    })
+    const row = view.container.querySelector<HTMLElement>('[role="row"][data-row-id="row-0"]')!
+    expect(row.getAttribute('aria-selected')).toBeNull()
+    expect(row.hasAttribute('data-selected')).toBe(false)
+    expect(view.container.querySelectorAll('.x-data-grid-selected-marker-track')).toHaveLength(0)
+
+    const first = cell(view.container, 'row-0', 'symbol') as HTMLElement
+    act(() => first.click())
+    act(() => first.focus())
+    act(() =>
+      first.dispatchEvent(new KeyboardEvent('keydown', { key: ' ', bubbles: true })),
+    )
+    act(() =>
+      first.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })),
+    )
+    expect(onChange).not.toHaveBeenCalled()
+    expect(onRowActivate).toHaveBeenCalledTimes(1)
+    expect(onRowActivate).toHaveBeenCalledWith(rows[0])
+    expect(row.hasAttribute('data-selected')).toBe(false)
+    view.unmount()
+  })
+
+  it('keeps a single selection in single mode even when initial state has several ids', () => {
+    const onChange = vi.fn()
+    const view = renderGrid({
+      selectionMode: 'single',
+      defaultState: { rowSelection: ['row-0', 'row-1'] },
+      onStateChange: onChange,
+    })
+    const selectedIds = () =>
+      [...view.container.querySelectorAll('[role="row"][aria-selected="true"]')].map((node) =>
+        node.getAttribute('data-row-id'),
+      )
+    expect(selectedIds()).toEqual(['row-0'])
+
+    act(() => (cell(view.container, 'row-1', 'symbol') as HTMLElement).click())
+    expect(selectedIds()).toEqual(['row-1'])
+    expect(onChange).toHaveBeenLastCalledWith(
+      expect.objectContaining({ rowSelection: ['row-1'] }),
+    )
+    act(() => (cell(view.container, 'row-1', 'symbol') as HTMLElement).click())
+    expect(selectedIds()).toEqual([])
+    view.unmount()
+  })
+
+  it('keeps inline controls and data-no-row-select targets out of row selection and activation', () => {
+    const clicks: string[] = []
+    const onRowActivate = vi.fn()
+    const interactiveColumns: DataGridColumn<Row>[] = [
+      { id: 'symbol', header: 'Symbol', width: 120 },
+      {
+        id: 'venue',
+        header: 'Action',
+        width: 160,
+        cell: ({ row }) => (
+          <span>
+            <button
+              type="button"
+              data-testid={`inline-button-${row.id}`}
+              onClick={() => clicks.push(row.id)}
+            >
+              Open
+            </button>
+            <span data-testid={`no-row-select-${row.id}`} data-no-row-select>
+              Passive
+            </span>
+          </span>
+        ),
+      },
+    ]
+    const view = renderGrid({
+      columns: interactiveColumns,
+      rows: rows.slice(0, 2),
+      selectionMode: 'multiple',
+      onRowActivate,
+    })
+    const button = view.container.querySelector<HTMLButtonElement>('[data-testid="inline-button-row-0"]')!
+    const passive = view.container.querySelector<HTMLElement>('[data-testid="no-row-select-row-0"]')!
+    const row = view.container.querySelector('[role="row"][data-row-id="row-0"]')!
+
+    act(() => button.click())
+    expect(clicks).toEqual(['row-0'])
+    expect(row.getAttribute('aria-selected')).toBe('false')
+    expect(onRowActivate).not.toHaveBeenCalled()
+
+    act(() => passive.click())
+    expect(row.getAttribute('aria-selected')).toBe('false')
+
+    act(() => button.focus())
+    act(() =>
+      button.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })),
+    )
+    act(() =>
+      button.dispatchEvent(new KeyboardEvent('keydown', { key: ' ', bubbles: true })),
+    )
+    expect(onRowActivate).not.toHaveBeenCalled()
+    expect(row.getAttribute('aria-selected')).toBe('false')
+
+    act(() => (cell(view.container, 'row-0', 'symbol') as HTMLElement).click())
+    expect(row.getAttribute('aria-selected')).toBe('true')
+    view.unmount()
+  })
+
+  it('tracks focus independently from selection and clears focus for hidden columns or removed rows', () => {
+    const ref: { current: DataGridHandle | null } = { current: null }
+    const view = renderGrid({ selectionMode: 'multiple' }, ref)
+    const first = cell(view.container, 'row-0', 'symbol') as HTMLElement
+    const second = cell(view.container, 'row-1', 'symbol') as HTMLElement
+
+    act(() => first.focus())
+    expect(view.container.querySelectorAll('[data-focused]')).toHaveLength(1)
+    expect(first.hasAttribute('data-focused')).toBe(true)
+
+    act(() => second.click())
+    expect(
+      view.container.querySelector('[role="row"][data-row-id="row-1"]')?.getAttribute('aria-selected'),
+    ).toBe('true')
+    expect(first.hasAttribute('data-focused')).toBe(true)
+
+    act(() => second.focus())
+    expect(view.container.querySelectorAll('[data-focused]')).toHaveLength(1)
+    expect(second.hasAttribute('data-focused')).toBe(true)
+
+    act(() => ref.current?.setColumnVisibility('symbol', false))
+    expect(view.container.querySelectorAll('[data-focused]')).toHaveLength(0)
+
+    act(() => ref.current?.setColumnVisibility('symbol', true))
+    const third = cell(view.container, 'row-2', 'symbol') as HTMLElement
+    act(() => third.focus())
+    expect(third.hasAttribute('data-focused')).toBe(true)
+    view.rerender({ rows: rows.filter((row) => row.id !== 'row-2'), selectionMode: 'multiple' })
+    expect(view.container.querySelectorAll('[data-focused]')).toHaveLength(0)
+    view.unmount()
+  })
+
+  it('keeps focus identity through sorting and clears stale row selection without index rebinding', () => {
+    const view = renderGrid({ selectionMode: 'multiple' })
+    const focused = cell(view.container, 'row-0', 'symbol') as HTMLElement
+    act(() => focused.focus())
+    const priceHeader = view.container.querySelector<HTMLElement>(
+      '[role="columnheader"][data-column-id="price"]',
+    )!
+    act(() => priceHeader.querySelector('button')!.click())
+    const focusedAfter = view.container.querySelector<HTMLElement>('[data-focused]')
+    expect(focusedAfter?.getAttribute('data-row-id')).toBe('row-0')
+    expect(focusedAfter?.getAttribute('data-column-id')).toBe('symbol')
+
+    const firstVisibleId = view.container
+      .querySelector('.x-data-grid-body [role="row"]')
+      ?.getAttribute('data-row-id')
+    expect(firstVisibleId).toBe('row-9')
+
+    act(() => (cell(view.container, 'row-1', 'symbol') as HTMLElement).click())
+    view.rerender({
+      rows: rows.filter((row) => row.id !== 'row-1'),
+      selectionMode: 'multiple',
+      defaultState: { rowSelection: ['row-1'] },
+    })
+    expect(view.container.querySelector('[data-selected]')).toBeNull()
+    expect(view.container.querySelectorAll('.x-data-grid-selected-marker-track')).toHaveLength(0)
+    view.unmount()
+  })
+
+  it('distinguishes sortable and non-sortable headers and supports additive sorting cycles', () => {
+    const onChange = vi.fn()
+    const view = renderGrid({ onStateChange: onChange })
+    const priceHeader = view.container.querySelector<HTMLElement>(
+      '[role="columnheader"][data-column-id="price"]',
+    )!
+    const nonSortable = renderGrid({
+      columns: [{ id: 'symbol', header: 'Symbol', width: 100, sortable: false }],
+      rows: rows.slice(0, 2),
+    })
+    expect(
+      nonSortable.container.querySelector('[role="columnheader"] button'),
+    ).toBeNull()
+    expect(
+      nonSortable.container.querySelector('.x-data-grid-sort-indicator'),
+    ).toBeNull()
+    nonSortable.unmount()
+
+    act(() => priceHeader.querySelector('button')!.click())
+    expect(priceHeader.getAttribute('aria-sort')).toBe('ascending')
+    act(() => priceHeader.querySelector('button')!.click())
+    expect(priceHeader.getAttribute('aria-sort')).toBe('descending')
+    const symbolHeader = view.container.querySelector<HTMLElement>(
+      '[role="columnheader"][data-column-id="symbol"]',
+    )!
+    act(() =>
+      symbolHeader
+        .querySelector('button')!
+        .dispatchEvent(new MouseEvent('click', { bubbles: true, shiftKey: true })),
+    )
+    expect(onChange).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        sorting: [
+          { id: 'price', desc: true },
+          { id: 'symbol', desc: false },
+        ],
+      }),
+    )
+    act(() => priceHeader.querySelector('button')!.click())
+    expect(priceHeader.getAttribute('aria-sort')).toBe('none')
+    act(() => priceHeader.querySelector('button')!.click())
+    expect(priceHeader.getAttribute('aria-sort')).toBe('ascending')
+    act(() => priceHeader.querySelector('button')!.click())
+    expect(priceHeader.getAttribute('aria-sort')).toBe('descending')
+    act(() => priceHeader.querySelector('button')!.click())
+    expect(priceHeader.getAttribute('aria-sort')).toBe('none')
+    view.unmount()
+  })
+
+  it('keeps manual sorting rows in input order until the consumer supplies them', () => {
+    const view = renderGrid({ manualSorting: true })
+    const priceHeader = view.container.querySelector<HTMLElement>(
+      '[role="columnheader"][data-column-id="price"]',
+    )!
+    act(() => priceHeader.querySelector('button')!.click())
+    expect(priceHeader.getAttribute('aria-sort')).toBe('ascending')
+    expect(
+      view.container
+        .querySelector('.x-data-grid-body [role="row"]')
+        ?.getAttribute('data-row-id'),
+    ).toBe('row-0')
+
+    const sorted = [...rows].sort((left, right) => left.price - right.price)
+    view.rerender({ manualSorting: true, rows: sorted })
+    expect(
+      view.container
+        .querySelector('.x-data-grid-body [role="row"]')
+        ?.getAttribute('data-row-id'),
+    ).toBe('row-9')
+    view.unmount()
+  })
+
+  it('never exposes unaccepted controlled state keys and reports complete snapshots', () => {
+    const initial: DataGridState = {
+      sorting: [],
+      rowSelection: [],
+      columnOrder: [],
+      columnVisibility: {},
+      columnSizing: {},
+      columnPinning: { left: [], right: [] },
+    }
+    const onChange = vi.fn()
+    const ref: { current: DataGridHandle | null } = { current: null }
+    const view = renderGrid(
+      { state: initial, onStateChange: onChange, selectionMode: 'multiple' },
+      ref,
+    )
+    const priceHeader = () =>
+      view.container.querySelector<HTMLElement>('[role="columnheader"][data-column-id="price"]')!
+
+    act(() => ref.current?.setSorting([{ id: 'price', desc: false }]))
+    expect(onChange).toHaveBeenLastCalledWith({
+      ...initial,
+      sorting: [{ id: 'price', desc: false }],
+    })
+    expect(priceHeader().getAttribute('aria-sort')).toBe('none')
+
+    act(() => ref.current?.setRowSelection(['row-1']))
+    expect(
+      view.container.querySelector('[role="row"][data-row-id="row-1"]')?.getAttribute('aria-selected'),
+    ).toBe('false')
+    act(() => ref.current?.setColumnOrder(['price', 'symbol', 'venue']))
+    expect(
+      view.container.querySelector('[role="columnheader"]')?.getAttribute('data-column-id'),
+    ).toBe('symbol')
+    act(() => ref.current?.setColumnVisibility('venue', false))
+    expect(view.container.querySelector('[role="columnheader"][data-column-id="venue"]')).not.toBeNull()
+    act(() => ref.current?.setColumnSize('symbol', 150))
+    expect(priceHeader().parentElement?.querySelector('[data-column-id="symbol"]')?.getAttribute('style')).toContain('100px')
+    act(() => ref.current?.setColumnPinned('symbol', 'left'))
+    expect(
+      view.container.querySelector('[role="columnheader"][data-column-id="symbol"]')?.getAttribute('data-pinned'),
+    ).toBeNull()
+    for (const call of onChange.mock.calls) {
+      expect(Object.keys(call[0]).sort()).toEqual([
+        'columnOrder',
+        'columnPinning',
+        'columnSizing',
+        'columnVisibility',
+        'rowSelection',
+        'sorting',
+      ])
+    }
+    expect(onChange).toHaveBeenLastCalledWith({
+      sorting: [],
+      rowSelection: [],
+      columnOrder: [],
+      columnVisibility: {},
+      columnSizing: {},
+      columnPinning: { left: ['symbol'], right: [] },
+    })
+
+    const accepted: DataGridState = {
+      ...initial,
+      sorting: [{ id: 'price', desc: false }],
+      rowSelection: ['row-1'],
+      columnOrder: ['price', 'symbol', 'venue'],
+      columnVisibility: { venue: false },
+      columnSizing: { symbol: 150 },
+      columnPinning: { left: ['symbol'], right: [] },
+    }
+    view.rerender({
+      state: accepted,
+      onStateChange: onChange,
+      selectionMode: 'multiple',
+    })
+    expect(priceHeader().getAttribute('aria-sort')).toBe('ascending')
+    expect(
+      view.container.querySelector('[role="row"][data-row-id="row-1"]')?.getAttribute('aria-selected'),
+    ).toBe('true')
+    expect(
+      [...view.container.querySelectorAll('[role="columnheader"]')].map((header) =>
+        header.getAttribute('data-column-id'),
+      ),
+    ).toEqual(['symbol', 'price'])
+    expect(view.container.querySelector('[role="columnheader"][data-column-id="venue"]')).toBeNull()
+    expect(
+      view.container.querySelector('[role="columnheader"][data-column-id="symbol"]')?.getAttribute('data-pinned'),
+    ).toBe('left')
+    view.unmount()
+  })
+
+  it('supports partial controlled state while other state keys stay uncontrolled', () => {
+    const onChange = vi.fn()
+    const view = renderGrid({
+      selectionMode: 'multiple',
+      state: { sorting: [] },
+      onStateChange: onChange,
+    })
+    act(() => (cell(view.container, 'row-0', 'symbol') as HTMLElement).click())
+    expect(
+      view.container.querySelector('[role="row"][data-row-id="row-0"]')?.getAttribute('aria-selected'),
+    ).toBe('true')
+    act(() => (cell(view.container, 'row-1', 'symbol') as HTMLElement).click())
+    expect(
+      view.container.querySelector('[role="row"][data-row-id="row-1"]')?.getAttribute('aria-selected'),
+    ).toBe('true')
+
+    const priceHeader = view.container.querySelector<HTMLElement>(
+      '[role="columnheader"][data-column-id="price"]',
+    )!
+    act(() => priceHeader.querySelector('button')!.click())
+    expect(priceHeader.getAttribute('aria-sort')).toBe('none')
+    expect(onChange).toHaveBeenLastCalledWith(
+      expect.objectContaining({ sorting: [{ id: 'price', desc: false }] }),
+    )
+    view.rerender({
+      selectionMode: 'multiple',
+      state: { sorting: [{ id: 'price', desc: false }] },
+      onStateChange: onChange,
+    })
+    expect(priceHeader.getAttribute('aria-sort')).toBe('ascending')
+    expect(
+      view.container.querySelector('[role="row"][data-row-id="row-0"]')?.getAttribute('aria-selected'),
+    ).toBe('true')
+    view.unmount()
+  })
+
+  it('marks only pinned group edges and removes all columns cleanly when hidden', () => {
+    const fourColumns: DataGridColumn<Row>[] = [
+      { id: 'symbol', header: 'Symbol', width: 80 },
+      { id: 'price', header: 'Price', width: 80 },
+      { id: 'venue', header: 'Venue', width: 80 },
+      { id: 'extra', header: 'Extra', width: 80 },
+    ]
+    const view = renderGrid({
+      columns: fourColumns,
+      defaultState: {
+        columnPinning: { left: ['symbol', 'price'], right: ['venue', 'extra'] },
+      },
+    })
+    const headers = [...view.container.querySelectorAll<HTMLElement>('[role="columnheader"]')]
+    expect(
+      headers.map((header) => [
+        header.getAttribute('data-column-id'),
+        header.getAttribute('data-pinned-edge'),
+      ]),
+    ).toEqual([
+      ['symbol', null],
+      ['price', 'left'],
+      ['venue', 'right'],
+      ['extra', null],
+    ])
+    expect(
+      cell(view.container, 'row-0', 'price')?.getAttribute('data-pinned-edge'),
+    ).toBe('left')
+    expect(
+      cell(view.container, 'row-0', 'venue')?.getAttribute('data-pinned-edge'),
+    ).toBe('right')
+    expect(
+      cell(view.container, 'row-0', 'symbol')?.hasAttribute('data-pinned-edge'),
+    ).toBe(false)
+    view.unmount()
+
+    const ref: { current: DataGridHandle | null } = { current: null }
+    const hidden = renderGrid({}, ref)
+    act(() => {
+      ref.current?.setColumnVisibility('symbol', false)
+      ref.current?.setColumnVisibility('price', false)
+      ref.current?.setColumnVisibility('venue', false)
+    })
+    expect(hidden.container.querySelectorAll('[role="columnheader"]')).toHaveLength(0)
+    expect(hidden.container.querySelectorAll('[role="gridcell"]')).toHaveLength(0)
+    expect(ref.current?.getState().columnVisibility).toEqual({
+      symbol: false,
+      price: false,
+      venue: false,
+    })
+    act(() => ref.current?.setColumnVisibility('price', true))
+    expect(
+      [...hidden.container.querySelectorAll('[role="columnheader"]')].map((header) =>
+        header.getAttribute('data-column-id'),
+      ),
+    ).toEqual(['price'])
+    hidden.unmount()
+  })
+
+  it('resizes columns through keyboard handles with min/max clamps and skips non-resizable columns', () => {
+    const view = renderGrid({
+      columns: [
+        { id: 'symbol', header: 'Symbol', width: 100, minWidth: 80, maxWidth: 130 },
+        { id: 'price', header: 'Price', width: 100 },
+        { id: 'venue', header: 'Venue', width: 80, resizable: false },
+      ],
+    })
+    expect(
+      view.container.querySelector('[role="separator"][aria-label="Resize venue"]'),
+    ).toBeNull()
+    const handle = view.container.querySelector<HTMLElement>(
+      '[role="separator"][aria-label="Resize symbol"]',
+    )!
+    expect(handle.getAttribute('aria-valuenow')).toBe('100')
+    expect(handle.getAttribute('aria-valuemin')).toBe('80')
+    expect(handle.getAttribute('aria-valuemax')).toBe('130')
+    act(() =>
+      handle.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true })),
+    )
+    expect(handle.getAttribute('aria-valuenow')).toBe('116')
+    act(() =>
+      handle.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true })),
+    )
+    expect(handle.getAttribute('aria-valuenow')).toBe('130')
+    act(() =>
+      handle.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true })),
+    )
+    act(() =>
+      handle.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true })),
+    )
+    act(() =>
+      handle.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true })),
+    )
+    act(() =>
+      handle.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true })),
+    )
+    expect(handle.getAttribute('aria-valuenow')).toBe('80')
+    view.unmount()
+  })
+
+  it('keeps realtime values keyed to row and column identity through reorder, pin, sort, and hide', async () => {
+    const source = createRealtimeStore()
+    const ref: { current: DataGridHandle | null } = { current: null }
+    const view = renderGrid(
+      {
+        rows: rows.slice(0, 3),
+        realtime: { store: source.store, columnIds: ['price'] },
+      },
+      ref,
+    )
+    await act(async () => {
+      source.set('row-0', 'price', 111)
+      source.set('row-1', 'price', 222)
+      await new Promise((resolve) => setTimeout(resolve, 20))
+    })
+    expect(cell(view.container, 'row-0', 'price')?.textContent).toBe('111')
+    expect(cell(view.container, 'row-1', 'price')?.textContent).toBe('222')
+
+    act(() => ref.current?.moveColumn('price', 0))
+    expect(cell(view.container, 'row-0', 'price')?.textContent).toBe('111')
+    act(() => ref.current?.setColumnPinned('price', 'left'))
+    expect(cell(view.container, 'row-0', 'price')?.getAttribute('data-pinned')).toBe('left')
+    expect(cell(view.container, 'row-0', 'price')?.textContent).toBe('111')
+    act(() => ref.current?.setSorting([{ id: 'price', desc: true }]))
+    expect(cell(view.container, 'row-1', 'price')?.textContent).toBe('222')
+    expect(cell(view.container, 'row-0', 'price')?.textContent).toBe('111')
+
+    act(() => ref.current?.setColumnVisibility('price', false))
+    expect(source.subscriptions()).toEqual([])
+    act(() => ref.current?.setColumnVisibility('price', true))
+    expect(source.subscriptions()).toEqual(['row-0:price', 'row-1:price', 'row-2:price'])
+    view.unmount()
+    expect(source.subscriptions()).toEqual([])
+  })
+
+  it('exposes the DataGridHandle for scroll, focus, visibility, ordering, and sizing', () => {
+    const ref: { current: DataGridHandle | null } = { current: null }
+    const view = renderGrid(
+      {
+        rows: rows.slice(0, 6),
+        selectionMode: 'multiple',
+      },
+      ref,
+    )
+    expect(ref.current?.element).not.toBeNull()
+    expect(ref.current?.getVisibleRange()).not.toBeNull()
+    act(() => ref.current?.scrollToIndex(-1))
+    act(() => ref.current?.scrollToIndex(999))
+    act(() => ref.current?.scrollToRow('missing-row'))
+    act(() => ref.current?.setColumnSize('symbol', 9999))
+    expect(ref.current?.getState().columnSizing.symbol).toBe(800)
+    act(() => ref.current?.setColumnSize('symbol', -20))
+    expect(ref.current?.getState().columnSizing.symbol).toBe(60)
+    act(() => ref.current?.setRowSelection(['row-0', 'row-2']))
+    expect(ref.current?.getState().rowSelection).toEqual(['row-0', 'row-2'])
+    act(() => ref.current?.focusCell('row-4', 'price'))
+    expect(document.activeElement?.getAttribute('data-row-id')).toBe('row-4')
+    expect(document.activeElement?.getAttribute('data-column-id')).toBe('price')
+    expect(document.activeElement?.hasAttribute('data-focused')).toBe(true)
+    view.unmount()
+  })
+})

@@ -6,7 +6,7 @@ import { getColumnValue } from '../model/values.js'
 import type { GridFrameScheduler } from '../realtime/frame-scheduler.js'
 import { useCellSnapshot } from '../realtime/use-cell-snapshot.js'
 import type { DataGridColumn } from '../types.js'
-import { gridCellStyle } from './cell-style.js'
+import { gridCellStyle, type GridPinnedEdge } from './cell-style.js'
 
 export interface GridCellProps<T> {
   readonly row: T
@@ -16,6 +16,7 @@ export interface GridCellProps<T> {
   readonly columnIndex: number
   readonly focused: boolean
   readonly tabbable: boolean
+  readonly pinnedEdge: GridPinnedEdge | undefined
   readonly scheduler: GridFrameScheduler | null
   readonly realtimeColumnIds: ReadonlySet<string> | null
   readonly onFocus: () => void
@@ -44,6 +45,7 @@ export function GridCell<T>(props: GridCellProps<T>): ReactNode {
     columnIndex,
     focused,
     tabbable,
+    pinnedEdge,
     scheduler,
     realtimeColumnIds,
     onFocus,
@@ -78,12 +80,13 @@ export function GridCell<T>(props: GridCellProps<T>): ReactNode {
       data-row-id={rowId}
       data-column-id={column.id}
       data-pinned={column.group === 'center' ? undefined : column.group}
+      data-pinned-edge={pinnedEdge}
       data-focused={focused ? '' : undefined}
       data-align={source.align}
       style={gridCellStyle(column)}
       onFocus={onFocus}
     >
-      {content}
+      <span className="x-data-grid-cell-content">{content}</span>
     </div>
   )
 }

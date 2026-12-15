@@ -15,19 +15,19 @@ parts:
 examples:
   - id: basic
     title: 基础用法
-    description: 最小虚拟化网格，使用 getRowId 提供稳定行标识。
+    description: 8 列 10 行确定性数据，覆盖 0、正负数、空值、长名称与对齐，演示选择与行内操作。
   - id: columns
     title: 列定义
-    description: 用 DataGridColumn 描述表头、访问器、单元格渲染、宽度和对齐。
+    description: 用 DataGridColumn 描述表头、自定义表头渲染、访问器、单元格渲染、宽度、约束和对齐。
   - id: controlled
     title: 受控状态
-    description: 用 state/onStateChange 控制排序、列可见性和列宽。
+    description: 用 state/onStateChange 控制排序、选择、列可见性、列宽、列顺序和固定列。
   - id: realtime
     title: 实时单元格
-    description: 从应用自管 store 订阅实时值，并由网格按需重渲染。
+    description: 1000 行确定性模拟行情，Price 与 Mark 两列按 250ms 从应用自管 store 更新，支持暂停、单步和静态快照。
   - id: manual-sorting
     title: 手动排序
-    description: 由应用完成排序，网格只负责展示和触发回调。
+    description: 由应用完成排序，网格只负责展示和触发回调；可关闭应用排序观察未重排状态。
 typeShapes:
   - DataGridColumn
   - DataGridState
@@ -49,16 +49,19 @@ a11y:
     - keys: Home / End
       descriptionZh: 移动到当前行的第一个或最后一个单元格。
     - keys: Space
-      descriptionZh: 启用行选择时切换当前行的选择状态。
-    - keys: Enter / Space
+      descriptionZh: 启用行选择时切换当前行的选择状态；selectionMode 为 none 时无动作。
+    - keys: Enter
       descriptionZh: 激活当前行并触发 onRowActivate。
   notes:
     - 行标识必须来自 getRowId；固定行高有助于保持虚拟滚动中的焦点稳定。
+    - Space 只切换选择，Enter 才激活行；selectionMode 为 none 时 Space 不选择也不激活。
+    - Density 只影响表头高度等可变视觉元素，不改变显式或默认 rowHeight。
 theming:
   classes:
     - .x-data-grid
     - .x-data-grid-body
     - .x-data-grid-cell
+    - .x-data-grid-cell-content
     - .x-data-grid-empty
     - .x-data-grid-header
     - .x-data-grid-header-cell
@@ -76,6 +79,7 @@ theming:
     - data-grid
     - data-no-row-select
     - data-pinned
+    - data-pinned-edge
     - data-row-id
     - data-row-index
     - data-row-parity

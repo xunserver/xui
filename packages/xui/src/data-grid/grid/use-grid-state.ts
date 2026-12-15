@@ -48,6 +48,8 @@ export function useGridState(
     const previous = currentRef.current
     const next = resolveStateUpdate(updater, previous)
     if (dataGridStatesEqual(previous, next)) return
+    // Batched handle calls in one event compose against the newest snapshot.
+    currentRef.current = next
     setInternal(next)
     onChangeRef.current?.(next)
   }, [])
