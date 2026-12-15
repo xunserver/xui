@@ -742,6 +742,10 @@ test('restores native AX names, roles, and row indices for large-overscan offscr
   expect(
     await targetRow.evaluate((element) => getComputedStyle(element).contentVisibility),
   ).toBe('auto')
+  const visibleRow = grid.locator('[role="row"][data-row-id="trade-0000"]')
+  expect(
+    await visibleRow.evaluate((element) => getComputedStyle(element).contentVisibility),
+  ).not.toBe('auto')
 
   const cdp = await page.context().newCDPSession(page)
   await cdp.send('DOM.enable')
@@ -790,6 +794,9 @@ test('restores native AX names, roles, and row indices for large-overscan offscr
   }
   expect(attr('data-row-id')).toBe('trade-0100')
   expect(attr('aria-rowindex')).toBe('102')
+  expect(
+    await targetRow.evaluate((element) => getComputedStyle(element).contentVisibility),
+  ).not.toBe('auto')
   const nodeById = new Map(restoredNodes.map((node) => [node.nodeId, node]))
   const cellRoles = (restoredRow?.childIds ?? []).map((id) => nodeById.get(id)?.role?.value)
   expect(cellRoles.length).toBe(12)

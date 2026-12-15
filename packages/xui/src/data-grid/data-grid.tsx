@@ -793,6 +793,11 @@ function DataGridInner<T>(
                   rowIndex={item.index}
                   start={item.start}
                   rowHeight={rowHeight}
+                  overscan={
+                    virtualizer.range === null ||
+                    item.index < virtualizer.range.startIndex ||
+                    item.index > virtualizer.range.endIndex
+                  }
                   columns={resolved}
                   selected={selectionSet.has(rowId)}
                   selectionEnabled={selectionEnabled}

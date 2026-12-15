@@ -13,6 +13,7 @@ export interface GridRowProps<T> {
   readonly rowIndex: number
   readonly start: number
   readonly rowHeight: number
+  readonly overscan: boolean
   readonly columns: ResolvedColumns<T>
   readonly selected: boolean
   readonly selectionEnabled: boolean
@@ -34,6 +35,7 @@ export function GridRow<T>(props: GridRowProps<T>): ReactNode {
     rowIndex,
     start,
     rowHeight,
+    overscan,
     columns,
     selected,
     selectionEnabled,
@@ -61,6 +63,7 @@ export function GridRow<T>(props: GridRowProps<T>): ReactNode {
       data-row-id={rowId}
       data-row-index={rowIndex}
       data-row-parity={rowIndex % 2 === 0 ? 'even' : 'odd'}
+      data-overscan={overscan ? '' : undefined}
       data-selected={selectionEnabled && selected ? '' : undefined}
       style={gridRowStyle(columns.visible, rowHeight, start)}
       onClick={(event) => {
