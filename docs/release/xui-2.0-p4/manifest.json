@@ -3,7 +3,7 @@
   "issue": 81,
   "umbrellaIssue": 53,
   "branch": "feat/p4-grid-terminal",
-  "generatedAt": "2026-12-15T22:52:46Z",
+  "generatedAt": "2026-12-15T22:53:20Z",
   "provenance": {
     "baselineCodeSha": "5d2ce999990d53d77396937b6df602fb64682de9",
     "d1CommitSha": "7100c86979bb221b6185cfabf78ba047fe5c55c2",
@@ -53,7 +53,8 @@
     "roundSevenProductSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
     "roundSevenProductUnchanged": true,
     "roundSevenDocumentationNote": "Round-seven changes are release documentation, archived independent performance evidence and verification generator only; product runtime SHA remains 48b41337e20c3676979a49cc5ad8281fac9299c7 (no changes to packages/apps/examples/fixtures/tests/scripts/lockfile after 48b4133).",
-    "roundSevenEvidenceCommitNote": "Round-seven evidence commit records independent perf archive, docs/risk alignment and verifier updates; immediately following documentation-only commit records exact SHA/checksums."
+    "roundSevenEvidenceCommitNote": "Round-seven evidence commit 95fc838ee49b9d4e0624053cb11f5acdb14d247f; follows round-six HEAD c50053da8a073662b9c8edc4acdc36d29234fda1; product runtime unchanged at 48b41337e20c3676979a49cc5ad8281fac9299c7; documentation-only follow-up commit records this SHA and refreshes checksums.",
+    "roundSevenEvidenceCommitSha": "95fc838ee49b9d4e0624053cb11f5acdb14d247f"
   },
   "environment": {
     "machine": "AMD Ryzen 7 5700G (8 vCPU), Ubuntu 24.04.5 LTS, Linux 6.8.0-151-generic x86_64, headless Chromium software rendering",
@@ -329,11 +330,11 @@
     },
     "acceptance": {
       "path": "acceptance.md",
-      "sha256": "ea2a6e9224cbfa9b3d1f0274a4a62a81b55314afefa775e8099ec8dcb9468936"
+      "sha256": "311f26152983c165d2a5ba02d31b45bfbdd0febdfcda9f5a54669d4091c80f02"
     },
     "readme": {
       "path": "README.md",
-      "sha256": "bac1898096d6fd924ed98665ecfff2f2720828d08660462cdea72d60e907c554"
+      "sha256": "d9c590fb0ecd3aaebe93c3729c1d21ae8006c3706aef42f37c08c3561aa8376c"
     },
     "dragTimingAnalysis": {
       "path": "drag-timing-analysis.json",
