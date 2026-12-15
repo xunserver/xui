@@ -498,9 +498,10 @@ function DataGridInner<T>(
         max: column.column.maxWidth ?? DEFAULT_MAX_COLUMN_WIDTH,
       }
       const previousCursor = document.body.style.cursor
-      const previousUserSelect = document.body.style.userSelect
+      // Setting inherited user-select on body repaints the whole document and
+      // stalls the first compositor commit during drag start; preventDefault on
+      // pointerdown already suppresses selection.
       document.body.style.cursor = 'col-resize'
-      document.body.style.userSelect = 'none'
 
       const move = (moveEvent: PointerEvent) => {
         const resize = resizeRef.current
@@ -518,7 +519,6 @@ function DataGridInner<T>(
         if (cleaned) return
         cleaned = true
         document.body.style.cursor = previousCursor
-        document.body.style.userSelect = previousUserSelect
         window.removeEventListener('pointermove', move)
         window.removeEventListener('pointerup', finish)
         window.removeEventListener('pointercancel', finish)

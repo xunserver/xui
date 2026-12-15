@@ -203,10 +203,17 @@ test.describe('Phase 9 DataGrid', () => {
 
     await page.mouse.move(grip!.x + grip!.width / 2, grip!.y + grip!.height / 2)
     await page.mouse.down()
+    expect(
+      await page.evaluate(() => ({
+        cursor: document.body.style.cursor,
+        userSelect: document.body.style.userSelect,
+      })),
+    ).toEqual({ cursor: 'col-resize', userSelect: '' })
     await page.mouse.move(grip!.x + grip!.width / 2 + 80, grip!.y + grip!.height / 2, {
       steps: 5,
     })
     await page.mouse.up()
+    expect(await page.evaluate(() => window.getSelection()?.toString() ?? '')).toBe('')
 
     await expect
       .poll(async () => (await header.boundingBox())?.width ?? 0)
