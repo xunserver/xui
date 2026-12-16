@@ -79,10 +79,22 @@
 
 .x-guide-copy a:focus-visible,
 .x-guide-lede a:focus-visible,
-.x-guide-list a:focus-visible {
+.x-guide-list a:focus-visible,
+.x-guide-link:focus-visible {
   border-radius: var(--x-radius-xs);
   outline: 2px solid var(--x-focus-ring);
   outline-offset: 2px;
+}
+
+.x-guide-link {
+  color: var(--x-info);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+.x-guide-link:hover {
+  color: var(--x-foreground);
 }
 
 .docs-guide-steps.x-guide-steps {
@@ -789,7 +801,373 @@
   line-height: 1.5;
 }
 
+/* R04 AI guide and DataGrid guide: shared reading surfaces, local scrolling
+   for code and tables, and a bounded generated reference panel. */
+
+.x-ai-facts,
+.x-datagrid-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  min-width: 0;
+  margin: 14px 0;
+  border: 1px solid var(--docs-divider);
+  border-radius: var(--x-radius-surface);
+  background: var(--x-surface);
+  overflow: hidden;
+}
+
+.x-ai-facts > div,
+.x-datagrid-facts > div {
+  min-width: 0;
+  padding: 9px 12px;
+  border-top: 1px solid var(--docs-divider);
+}
+
+.x-ai-facts > div:nth-child(-n + 2),
+.x-datagrid-facts > div:nth-child(-n + 2) {
+  border-top: 0;
+}
+
+.x-ai-facts > div:nth-child(even),
+.x-datagrid-facts > div:nth-child(even) {
+  border-left: 1px solid var(--docs-divider);
+}
+
+.x-ai-facts dt,
+.x-datagrid-facts dt {
+  margin: 0 0 2px;
+  color: var(--x-muted-foreground);
+  font-size: 10.5px;
+  font-weight: 650;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.x-ai-facts dd,
+.x-datagrid-facts dd {
+  margin: 0;
+  color: var(--x-foreground);
+  font-size: 12.5px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.x-guide-page .x-ai-facts code,
+.x-guide-page .x-datagrid-facts code {
+  padding: 1px 4px;
+  border: 1px solid var(--docs-divider);
+  border-radius: var(--x-radius-xs);
+  background: var(--x-surface-sunken);
+  color: var(--x-foreground);
+  font-family: var(--docs-font-mono);
+  font-size: 11.5px;
+  line-height: 1.5;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.x-ai-ready-points {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 22px;
+  margin-top: 16px;
+  border-top: 1px solid var(--docs-divider);
+}
+
+.x-ai-ready-point {
+  min-width: 0;
+  padding-top: 12px;
+}
+
+.x-ai-ready-point h3 {
+  margin: 0 0 5px;
+}
+
+.x-ai-ready-point p {
+  margin-bottom: 0;
+}
+
+.x-ai-steps {
+  display: grid;
+  gap: 0;
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--docs-divider);
+}
+
+.x-ai-step {
+  display: grid;
+  gap: 0;
+  min-width: 0;
+  margin: 0;
+  padding: 18px 0 20px;
+  border-bottom: 1px solid var(--docs-divider);
+  scroll-margin-top: calc(var(--docs-header) + var(--x-space-4));
+}
+
+.x-ai-step-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.x-ai-step-head h3 {
+  margin: 0;
+}
+
+.x-ai-step-index {
+  flex: 0 0 auto;
+}
+
+.x-ai-step .x-code-block {
+  min-width: 0;
+  margin: 10px 0 8px;
+}
+
+.x-ai-step-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.x-ai-artifact-scroll table,
+.x-datagrid-compare-scroll table {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+.x-ai-artifact-table {
+  min-width: 720px;
+}
+
+.x-datagrid-compare-table {
+  min-width: 680px;
+}
+
+.x-ai-artifact-scroll th,
+.x-ai-artifact-scroll td,
+.x-datagrid-compare-scroll th,
+.x-datagrid-compare-scroll td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--docs-divider);
+  background: transparent;
+  text-align: left;
+  vertical-align: top;
+}
+
+.x-ai-artifact-scroll thead th,
+.x-datagrid-compare-scroll thead th {
+  background: var(--x-surface-sunken);
+  color: var(--x-muted-foreground);
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.x-ai-artifact-scroll tbody th,
+.x-datagrid-compare-scroll tbody th {
+  color: var(--x-foreground);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.x-ai-artifact-scroll tbody tr:last-child th,
+.x-ai-artifact-scroll tbody tr:last-child td,
+.x-datagrid-compare-scroll tbody tr:last-child th,
+.x-datagrid-compare-scroll tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.x-ai-artifact-scroll td:nth-child(2) {
+  overflow-wrap: anywhere;
+}
+
+.x-ai-artifact-scroll code {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--x-foreground);
+  font-family: var(--docs-font-mono);
+  font-size: 11.5px;
+  line-height: 1.5;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.x-ai-generated-details {
+  margin-top: 12px;
+  border: 1px solid var(--docs-divider);
+  border-radius: var(--x-radius-surface);
+  background: var(--x-surface);
+}
+
+.x-ai-generated-summary {
+  padding: 10px 12px;
+  color: var(--x-foreground);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.x-ai-generated-summary:hover {
+  background: color-mix(in srgb, var(--x-muted) 42%, var(--x-surface));
+}
+
+.x-ai-generated-summary:focus-visible {
+  outline: 2px solid var(--x-focus-ring);
+  outline-offset: 2px;
+}
+
+.x-ai-generated-details[open] .x-ai-generated-summary {
+  border-bottom: 1px solid var(--docs-divider);
+}
+
+.x-ai-generated-content {
+  min-width: 0;
+  max-height: 38rem;
+  padding: 4px 14px 16px;
+  overflow: auto;
+  overflow-anchor: none;
+  overscroll-behavior: contain;
+  scrollbar-color: var(--docs-divider) transparent;
+  scrollbar-width: thin;
+}
+
+.x-datagrid-example-list {
+  display: grid;
+  gap: 24px;
+  min-width: 0;
+  margin-top: 16px;
+}
+
+.x-datagrid-example-list > .x-example {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.x-datagrid-example-list .x-example .docs-example-render.x-example-preview {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: visible;
+  overscroll-behavior: contain;
+}
+
+.x-datagrid-fact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 24px;
+  margin-top: 14px;
+  border-top: 1px solid var(--docs-divider);
+}
+
+.x-datagrid-fact {
+  min-width: 0;
+  padding-top: 12px;
+}
+
+.x-datagrid-fact h3 {
+  margin: 0 0 5px;
+}
+
+.x-datagrid-fact p {
+  margin-bottom: 10px;
+}
+
+.x-datagrid-fact:last-child,
+.x-datagrid-fact:nth-last-child(2) {
+  padding-bottom: 2px;
+}
+
+.x-datagrid-limit-grid {
+  border-top-color: color-mix(in srgb, var(--x-warning) 34%, var(--docs-divider));
+}
+
+.x-datagrid-limit h3 {
+  color: var(--x-foreground);
+}
+
+.x-datagrid-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin: 12px 0 8px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.x-datagrid-action {
+  font-weight: 500;
+}
+
+.x-datagrid-reference-list {
+  display: grid;
+  gap: 0;
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--docs-divider);
+}
+
+.x-datagrid-reference-list li {
+  min-width: 0;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--docs-divider);
+  font-size: 13px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.x-datagrid-reference-list li:last-child {
+  border-bottom: 0;
+}
+
 @media (max-width: 800px) {
+  .x-ai-ready-points,
+  .x-datagrid-fact-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .x-ai-ready-points {
+    border-top: 0;
+  }
+
+  .x-ai-ready-point {
+    border-top: 1px solid var(--docs-divider);
+  }
+
+  .x-ai-facts,
+  .x-datagrid-facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .x-ai-facts > div,
+  .x-datagrid-facts > div {
+    border-left: 0;
+    border-top: 1px solid var(--docs-divider);
+  }
+
+  .x-ai-facts > div:first-child,
+  .x-datagrid-facts > div:first-child {
+    border-top: 0;
+  }
+
+  .x-ai-facts > div:nth-child(even),
+  .x-datagrid-facts > div:nth-child(even) {
+    border-left: 0;
+  }
+
   .x-install-versions,
   .docs-theme-cards.x-theme-compare,
   .docs-density-grid.x-density-grid,
