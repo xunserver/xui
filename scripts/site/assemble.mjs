@@ -94,7 +94,7 @@ function normalizeAssetTag(tag) {
 
 const docsIndexHtml = readFileSync(path.join(docsDist, 'index.html'), 'utf8')
 const routeStylesScript =
-  docsIndexHtml.match(/<script>window\.__xuiRouteStyles=[\s\S]*?<\/script>/)?.[0] ?? ''
+  docsIndexHtml.match(/<script>window\.__docsRouteStyles=[\s\S]*?<\/script>/)?.[0] ?? ''
 const assetTags = [
   ...docsIndexHtml.matchAll(/<link\b[^>]*\brel="(?:stylesheet|modulepreload)"[^>]*>/g),
   ...docsIndexHtml.matchAll(/<script\b[^>]*\btype="module"[^>]*><\/script>/g),

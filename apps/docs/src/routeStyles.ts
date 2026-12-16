@@ -30,8 +30,8 @@ export function routeStyleGroup(pathname: string): RouteStyleGroup {
 export function syncRouteStyles(pathname: string): void {
   if (typeof window === 'undefined' || typeof document === 'undefined') return
   const config = (
-    window as unknown as { __xuiRouteStyles?: Partial<Record<RouteStyleGroup, string>> }
-  ).__xuiRouteStyles
+    window as unknown as { __docsRouteStyles?: Partial<Record<RouteStyleGroup, string>> }
+  ).__docsRouteStyles
   if (config === undefined) return
   const group = routeStyleGroup(pathname)
   for (const name of group === 'base' ? (['base'] as const) : (['base', group] as const)) {

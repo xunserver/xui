@@ -69,7 +69,7 @@ function inject(template, route, html, title, routeStyles) {
     .replace(/(src|href)="(?:\/|\.\/)?assets\//g, `$1="${siteBase}assets/`)
   document = document.replace(
     '</head>',
-    `${styleLinks}\n    <script>window.__xuiRouteStyles=${JSON.stringify(styleConfig)}</script>\n  </head>`,
+    `${styleLinks}\n    <script>window.__docsRouteStyles=${JSON.stringify(styleConfig)}</script>\n  </head>`,
   )
   const description =
     lang === 'zh'
