@@ -1,6 +1,134 @@
-# 性能对比（基线 `906f41f7` vs 评审修复冻结 `9199af8e`）
+# 性能对比（基线 `906f41f7` → 最终评审修复冻结 `0be0c9c2`）
 
-## 1. 评审修复后复测（2026-12-16，产品提交 `9199af8e`）
+## 1. 最终评审修复冻结复测（2026-12-16，产品提交 `0be0c9c2`）
+
+性能数据采集于产品树 `07da4f27`（与最终冻结 `0be0c9c2` 产品树相同，后者仅迁移 Toolbar 测试预期）；采集脚本与条件与基线/F06/上一轮相同，证据根 `/var/tmp/xui-p5-fix-0be0c9c2/`，使用端口 4340 的 `node scripts/site/preview.mjs`：Linux 同环境、Chromium 140.0.7339.16 headless、1440×900、DPR1、zh/`trading-dark`/`default`、无网络/CPU 节流；冷缓存 fresh context + `Network.setCacheDisabled(true)`，暖缓存 fresh context 预热一次后测第二次；9 页 × 2 缓存 × 5 轮 = 90 次导航。采集时其他复验会话已停止写入（采集前 1 分钟 load average 约 1.3–2.4，仅基础 daemon/预览进程），脚本、原始结果与逐轮数组见 `/var/tmp/xui-p5-fix-0be0c9c2/scripts/`、`/var/tmp/xui-p5-fix-0be0c9c2/performance/`（`summary.json/md`、`raw/*.json`、`comparison.json`），采集日志在 `/var/tmp/xui-p5-fix-0be0c9c2/logs/`。
+
+### 确定性指标（与基线 `906f41f7` 对比）
+- 9 个页面冷暖两缓存组的传输体积全部低于基线：首页 -5.4%、DataGrid 详情 -5.1%、目录 -6.4%、Design System -4.4%、installation -6.7%、theming -6.0%、AI 指南 -3.3%、DataGrid 指南 -1.2%、Live Demo -5.6%。
+- 请求数每页 +1（5→6，Live Demo 9→10），来自 base + route CSS 拆分；未新增图片、字体或第三方请求。
+- 主 JS `2,230,824B`（低于基线 `2,522,764B`），路由 CSS `route-base` 145,169B + 页面样式 20,052–70,354B；`#199` 更新示例源码后 `sourceHash` 重算为 `sha256:5e1d17b44d8db823f85da81d48d1c24ac47324ed1975accc8a2e7cf5235abb11`，路由/组件/示例数量与机器产物结构未变。与上一冻结 `9199af8e` 相比，传输体积仅增加 0–0.15%（首页 +1,236B、Live Demo +7,562B），仍全部低于基线。
+- CLS：全部页面 ≤0.000276（Live Demo 0.0000367，5/5 轮一致），没有 >10% 项；`#192` 的 live-demo 回退/失败提示未改变首绘稳定性，`#190` 的站内跳转样式等待不改变首屏布局。
+
+### 中位数对照（基线 `906f41f7` → 最终冻结 `0be0c9c2`；原值见 `comparison.json`）
+| 页面 | 缓存 | FCP ms | 标题可见 ms | LCP ms | CLS | 请求数 | 传输体积 B | 首次操作生效 ms | TTFB ms | load ms |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| home | cold | 144 → 212 (+47.2%) | 114.2 → 177.9 (+55.8%) | 144 → 212 (+47.2%) | 0 → 0.0000143 (—) | 5 → 6 (+20.0%) | 3909445 → 3699188 (-5.4%) | 495.7 → 554.9 (+11.9%) | 1.5 → 1.6 (+6.7%) | 218.5 → 320.8 (+46.8%) |
+| home | warm | 76 → 124 (+63.2%) | 59.2 → 107.6 (+81.8%) | 76 → 124 (+63.2%) | 0 → 0.0000143 (—) | 5 → 6 (+20.0%) | 3909445 → 3699188 (-5.4%) | 464.3 → 534.4 (+15.1%) | 1.6 → 1.6 (-0.0%) | 84.1 → 163.5 (+94.4%) |
+| component-data-grid | cold | 216 → 240 (+11.1%) | 174 → 198.4 (+14.0%) | 216 → 240 (+11.1%) | 0 → 0.0000225 (—) | 5 → 6 (+20.0%) | 4080957 → 3874092 (-5.1%) | 584.6 → 604.6 (+3.4%) | 1.4 → 2 (+42.9%) | 317.2 → 361.2 (+13.9%) |
+| component-data-grid | warm | 128 → 144 (+12.5%) | 105.6 → 123.9 (+17.3%) | 128 → 144 (+12.5%) | 0 → 0.0000225 (—) | 5 → 6 (+20.0%) | 4080957 → 3874092 (-5.1%) | 542.1 → 574.4 (+6.0%) | 1.5 → 1.7 (+13.3%) | 146.2 → 173.2 (+18.5%) |
+| components | cold | 188 → 208 (+10.6%) | 158.8 → 180 (+13.3%) | 188 → 208 (+10.6%) | 0 → 0 (—) | 5 → 6 (+20.0%) | 3930228 → 3677611 (-6.4%) | 528.2 → 547.6 (+3.7%) | 1.4 → 1.4 (+0.0%) | 272.4 → 319.1 (+17.1%) |
+| components | warm | 100 → 136 (+36.0%) | 82 → 118.3 (+44.3%) | 100 → 136 (+36.0%) | 0 → 0 (—) | 5 → 6 (+20.0%) | 3930228 → 3677611 (-6.4%) | 492.2 → 504.3 (+2.5%) | 1.5 → 1.7 (+13.3%) | 111.2 → 151.2 (+36.0%) |
+| design-system | cold | 340 → 360 (+5.9%) | 304.4 → 322.7 (+6.0%) | 340 → 360 (+5.9%) | 0 → 0.0001211 (—) | 5 → 6 (+20.0%) | 4171777 → 3987613 (-4.4%) | 1055.7 → 1185.2 (+12.3%) | 1.6 → 1.6 (+0.0%) | 486.2 → 516.6 (+6.2%) |
+| design-system | warm | 208 → 240 (+15.4%) | 182.5 → 215.8 (+18.2%) | 208 → 240 (+15.4%) | 0 → 0.0001211 (—) | 5 → 6 (+20.0%) | 4171777 → 3987613 (-4.4%) | 920.9 → 1104.7 (+20.0%) | 1.5 → 1.6 (+6.7%) | 471 → 590.4 (+25.4%) |
+| guide-installation | cold | 164 → 196 (+19.5%) | 138.5 → 163.3 (+17.9%) | 164 → 196 (+19.5%) | 0 → 0 (—) | 5 → 6 (+20.0%) | 3916525 → 3654409 (-6.7%) | 567.5 → 572.2 (+0.8%) | 1.5 → 1.5 (+0.0%) | 255.7 → 286.4 (+12.0%) |
+| guide-installation | warm | 84 → 96 (+14.3%) | 66.1 → 78.2 (+18.3%) | 84 → 96 (+14.3%) | 0 → 0 (—) | 5 → 6 (+20.0%) | 3916525 → 3654409 (-6.7%) | 517.1 → 535.8 (+3.6%) | 1.5 → 1.6 (+6.7%) | 96.9 → 110 (+13.5%) |
+| guide-theming | cold | 152 → 180 (+18.4%) | 121.4 → 149.2 (+22.9%) | 152 → 180 (+18.4%) | 0 → 0.0002635 (—) | 5 → 6 (+20.0%) | 3923101 → 3687011 (-6.0%) | 532.9 → 539 (+1.1%) | 1.4 → 1.5 (+7.1%) | 236.5 → 279.7 (+18.3%) |
+| guide-theming | warm | 84 → 108 (+28.6%) | 68.3 → 86.1 (+26.1%) | 84 → 108 (+28.6%) | 0 → 0.0002761 (—) | 5 → 6 (+20.0%) | 3923101 → 3687011 (-6.0%) | 504.4 → 494.3 (-2.0%) | 1.6 → 1.8 (+12.5%) | 98.5 → 116.9 (+18.7%) |
+| guide-ai | cold | 176 → 160 (-9.1%) | 145.6 → 128.2 (-11.9%) | 176 → 160 (-9.1%) | 0 → 0.0000468 (—) | 5 → 6 (+20.0%) | 3968853 → 3836627 (-3.3%) | 570.3 → 536.6 (-5.9%) | 1.3 → 1.5 (+15.4%) | 263.5 → 234.3 (-11.1%) |
+| guide-ai | warm | 96 → 84 (-12.5%) | 78.5 → 66.6 (-15.2%) | 96 → 84 (-12.5%) | 0 → 0.0000468 (—) | 5 → 6 (+20.0%) | 3968853 → 3836627 (-3.3%) | 534.5 → 537.9 (+0.6%) | 1.5 → 1.6 (+6.7%) | 109.1 → 106.1 (-2.8%) |
+| guide-data-grid | cold | 120 → 204 (+70.0%) | 93.1 → 168 (+80.5%) | 120 → 204 (+70.0%) | 0 → 0 (—) | 5 → 6 (+20.0%) | 3907531 → 3861936 (-1.2%) | 604.5 → 688.7 (+13.9%) | 1.5 → 1.7 (+13.3%) | 191.7 → 295.9 (+54.4%) |
+| guide-data-grid | warm | 68 → 112 (+64.7%) | 51.4 → 94 (+82.9%) | 68 → 112 (+64.7%) | 0 → 0 (—) | 5 → 6 (+20.0%) | 3907531 → 3861936 (-1.2%) | 582.3 → 612.6 (+5.2%) | 1.6 → 1.7 (+6.2%) | 79.4 → 142.3 (+79.2%) |
+| live-demo | cold | 116 → 96 (-17.2%) | 89.9 → 74.7 (-16.9%) | 116 → 96 (-17.2%) | 0 → 0.0000367 (—) | 9 → 10 (+11.1%) | 5298810 → 5000845 (-5.6%) | 778.4 → 722.8 (-7.1%) | 1.4 → 1.5 (+7.1%) | 232.6 → 197.6 (-15.1%) |
+| live-demo | warm | 72 → 56 (-22.2%) | 48.9 → 43.1 (-11.9%) | 72 → 56 (-22.2%) | 0 → 0.0000367 (—) | 9 → 10 (+11.1%) | 5298810 → 5000845 (-5.6%) | 623 → 596.6 (-4.2%) | 1.6 → 1.7 (+6.2%) | 109.9 → 101 (-8.1%) |
+
+与上一冻结 `9199af8e` 相比，时延差异在噪声范围内且无系统性回退：首页冷/暖 FCP 与 LCP 改善约 13%–21%，DataGrid 详情暖缓存改善约 16%，Live Demo 冷缓存改善约 17%；installation 冷缓存 +14%（172→196ms）、Live Demo 暖缓存标题可见 +11%（38.8→43.1ms）等小幅波动与 TTFB 绝对差 0.1–0.3ms 属本机测量抖动。`#193/#194` 的 AI 指南文案与首屏排版调整后，AI 指南 FCP 冷/暖为 160/84ms（基线 176/96ms），未出现回退。
+
+### 仍超过基线 +10% 的 81 项（按 #82 §9 逐项影响、原因与复验）
+
+按指标聚合：`fcpMs` 13、`titleVisibleMs` 13、`lcpMs` 13、`loadMs` 13、`requests` 18、`operationEffectiveMs` 5、`ttfbMs` 6、`transferBytes` 0、`cls` 0。逐项原始条目：
+
+- component-data-grid [cold] fcpMs: 216 → 240 (+11.1%)
+- component-data-grid [cold] lcpMs: 216 → 240 (+11.1%)
+- component-data-grid [cold] loadMs: 317.2 → 361.2 (+13.9%)
+- component-data-grid [cold] requests: 5 → 6 (+20.0%)
+- component-data-grid [cold] titleVisibleMs: 174 → 198.4 (+14.0%)
+- component-data-grid [cold] ttfbMs: 1.4 → 2 (+42.9%)
+- component-data-grid [warm] fcpMs: 128 → 144 (+12.5%)
+- component-data-grid [warm] lcpMs: 128 → 144 (+12.5%)
+- component-data-grid [warm] loadMs: 146.2 → 173.2 (+18.5%)
+- component-data-grid [warm] requests: 5 → 6 (+20.0%)
+- component-data-grid [warm] titleVisibleMs: 105.6 → 123.9 (+17.3%)
+- component-data-grid [warm] ttfbMs: 1.5 → 1.7 (+13.3%)
+- components [cold] fcpMs: 188 → 208 (+10.6%)
+- components [cold] lcpMs: 188 → 208 (+10.6%)
+- components [cold] loadMs: 272.4 → 319.1 (+17.1%)
+- components [cold] requests: 5 → 6 (+20.0%)
+- components [cold] titleVisibleMs: 158.8 → 180 (+13.3%)
+- components [warm] fcpMs: 100 → 136 (+36.0%)
+- components [warm] lcpMs: 100 → 136 (+36.0%)
+- components [warm] loadMs: 111.2 → 151.2 (+36.0%)
+- components [warm] requests: 5 → 6 (+20.0%)
+- components [warm] titleVisibleMs: 82 → 118.3 (+44.3%)
+- components [warm] ttfbMs: 1.5 → 1.7 (+13.3%)
+- design-system [cold] operationEffectiveMs: 1055.7 → 1185.2 (+12.3%)
+- design-system [cold] requests: 5 → 6 (+20.0%)
+- design-system [warm] fcpMs: 208 → 240 (+15.4%)
+- design-system [warm] lcpMs: 208 → 240 (+15.4%)
+- design-system [warm] loadMs: 471 → 590.4 (+25.4%)
+- design-system [warm] operationEffectiveMs: 920.9 → 1104.7 (+20.0%)
+- design-system [warm] requests: 5 → 6 (+20.0%)
+- design-system [warm] titleVisibleMs: 182.5 → 215.8 (+18.2%)
+- guide-ai [cold] requests: 5 → 6 (+20.0%)
+- guide-ai [cold] ttfbMs: 1.3 → 1.5 (+15.4%)
+- guide-ai [warm] requests: 5 → 6 (+20.0%)
+- guide-data-grid [cold] fcpMs: 120 → 204 (+70.0%)
+- guide-data-grid [cold] lcpMs: 120 → 204 (+70.0%)
+- guide-data-grid [cold] loadMs: 191.7 → 295.9 (+54.4%)
+- guide-data-grid [cold] operationEffectiveMs: 604.5 → 688.7 (+13.9%)
+- guide-data-grid [cold] requests: 5 → 6 (+20.0%)
+- guide-data-grid [cold] titleVisibleMs: 93.1 → 168 (+80.5%)
+- guide-data-grid [cold] ttfbMs: 1.5 → 1.7 (+13.3%)
+- guide-data-grid [warm] fcpMs: 68 → 112 (+64.7%)
+- guide-data-grid [warm] lcpMs: 68 → 112 (+64.7%)
+- guide-data-grid [warm] loadMs: 79.4 → 142.3 (+79.2%)
+- guide-data-grid [warm] requests: 5 → 6 (+20.0%)
+- guide-data-grid [warm] titleVisibleMs: 51.4 → 94 (+82.9%)
+- guide-installation [cold] fcpMs: 164 → 196 (+19.5%)
+- guide-installation [cold] lcpMs: 164 → 196 (+19.5%)
+- guide-installation [cold] loadMs: 255.7 → 286.4 (+12.0%)
+- guide-installation [cold] requests: 5 → 6 (+20.0%)
+- guide-installation [cold] titleVisibleMs: 138.5 → 163.3 (+17.9%)
+- guide-installation [warm] fcpMs: 84 → 96 (+14.3%)
+- guide-installation [warm] lcpMs: 84 → 96 (+14.3%)
+- guide-installation [warm] loadMs: 96.9 → 110 (+13.5%)
+- guide-installation [warm] requests: 5 → 6 (+20.0%)
+- guide-installation [warm] titleVisibleMs: 66.1 → 78.2 (+18.3%)
+- guide-theming [cold] fcpMs: 152 → 180 (+18.4%)
+- guide-theming [cold] lcpMs: 152 → 180 (+18.4%)
+- guide-theming [cold] loadMs: 236.5 → 279.7 (+18.3%)
+- guide-theming [cold] requests: 5 → 6 (+20.0%)
+- guide-theming [cold] titleVisibleMs: 121.4 → 149.2 (+22.9%)
+- guide-theming [warm] fcpMs: 84 → 108 (+28.6%)
+- guide-theming [warm] lcpMs: 84 → 108 (+28.6%)
+- guide-theming [warm] loadMs: 98.5 → 116.9 (+18.7%)
+- guide-theming [warm] requests: 5 → 6 (+20.0%)
+- guide-theming [warm] titleVisibleMs: 68.3 → 86.1 (+26.1%)
+- guide-theming [warm] ttfbMs: 1.6 → 1.8 (+12.5%)
+- home [cold] fcpMs: 144 → 212 (+47.2%)
+- home [cold] lcpMs: 144 → 212 (+47.2%)
+- home [cold] loadMs: 218.5 → 320.8 (+46.8%)
+- home [cold] operationEffectiveMs: 495.7 → 554.9 (+11.9%)
+- home [cold] requests: 5 → 6 (+20.0%)
+- home [cold] titleVisibleMs: 114.2 → 177.9 (+55.8%)
+- home [warm] fcpMs: 76 → 124 (+63.2%)
+- home [warm] lcpMs: 76 → 124 (+63.2%)
+- home [warm] loadMs: 84.1 → 163.5 (+94.4%)
+- home [warm] operationEffectiveMs: 464.3 → 534.4 (+15.1%)
+- home [warm] requests: 5 → 6 (+20.0%)
+- home [warm] titleVisibleMs: 59.2 → 107.6 (+81.8%)
+- live-demo [cold] requests: 9 → 10 (+11.1%)
+- live-demo [warm] requests: 9 → 10 (+11.1%)
+
+| 类别/页面 | 影响 | 原因 | 复验结果 |
+| --- | --- | --- | --- |
+| 请求数（9 页 × 冷/暖） | 每页多 1 个 CSS 请求（+11.1%～+20.0%），不增加传输总量 | `51373caf` 按路由拆分 base + 页面 CSS；本次 `#190` 在 SPA 跳转前等待目标 CSS 加载，不改变初始请求构成 | 全部传输体积仍低于基线（-1.2%～-6.7%）；`pnpm test:browser` 路由样式回归通过 |
+| FCP / LCP / 标题可见 / load（除 AI 指南、Live Demo 外 7 页 × 冷/暖） | 首屏内容与标题出现变晚：绝对值 FCP cold 为 180–360ms（基线 120–340ms），最大相对增幅为 DataGrid 指南（+70%/+64.7%，绝对 +84ms/+44ms）与首页暖缓存（+63.2%，绝对 +48ms） | 新增真实首页/目录/指南/Playground 内容与交互样例，SSR HTML 与 hydration 工作量增加；暖缓存基线绝对值仅 68–208ms，绝对增加 10–84ms 即表现为大百分比；与上一冻结 `9199af8e` 相比未出现新的系统性回退 | 同一脚本同条件 `XUI_PERF_ROUNDS=5 node /var/tmp/xui-p5-fix-0be0c9c2/scripts/07-performance.mjs`（先启动 `X_SITE_PORT=4340 node scripts/site/preview.mjs`）；对比 `/var/tmp/xui-p5-fix-0be0c9c2/performance/summary.json` 与基线 `/var/tmp/xui-p5-82-baseline-906f41f-20261216/performance/summary.json`；传输体积全部低于基线 |
+| 首次操作生效（首页冷/暖、Design System 冷/暖、DataGrid 指南冷） | 首次交互效果相对基线 +11.9%～+20.0%（首页 495.7→554.9 / 464.3→534.4ms；Design System 1055.7→1185.2 / 920.9→1104.7ms；DataGrid 指南 604.5→688.7ms） | 页面包含更多真实可交互预览与组件初始化；`#190` 使 DataGrid 指南点击到详情页前先等待目标路由 CSS（本机约数 ms），属于保证首帧样式完整的预期等待 | 同上脚本；`tests/browser/docs-p5-review-r2.spec.ts` 的路由样式首帧/延迟 1200ms 回归通过；操作时间仍在 0.5–1.2s 量级 |
+| TTFB（DataGrid 详情冷/暖、目录暖、theming 暖、AI 指南冷、DataGrid 指南冷） | 绝对差 +0.1～+0.3ms（1.3–1.7ms → 1.4–2.0ms） | 本地 preview 静态服务器调度抖动，非网络或代码路径变化 | 同脚本复测；绝对差 <0.5ms，不影响用户可感知时延 |
+| AI 指南与 Live Demo 其余指标 | 无 FCP/LCP/标题/load >10% 项；AI 指南仅 TTFB/请求数，Live Demo 仅请求数 | AI 指南文案/排版（`#193/#194`）未增加传输或首屏阻塞；Live Demo 回退脚本仅注入 live-demo 页面（`#192`） | 两页传输体积分别 -3.3% / -5.6%，FCP 冷缓存 160 / 96ms（均优于基线 176 / 116ms） |
+
+## 2. 第一轮评审修复后复测（2026-12-16，产品提交 `9199af8e`，历史）
 
 采集脚本与条件与基线/F06 相同，仅将 `07-performance.mjs` 与 `common.mjs` 的证据根指向 `/var/tmp/xui-p5-fix-9199af8e/`：Linux 同环境、Chromium 140.0.7339.16 headless、1440×900、DPR1、zh/`trading-dark`/`default`、本地 `node scripts/site/preview.mjs`（4192）、无网络/CPU 节流；冷缓存 fresh context + `Network.setCacheDisabled(true)`，暖缓存 fresh context 预热一次后测第二次；9 页 × 2 缓存 × 5 轮 = 90 次导航。脚本、原始结果与逐轮数组：`/var/tmp/xui-p5-fix-9199af8e/scripts/`、`/var/tmp/xui-p5-fix-9199af8e/performance/`（`summary.json/md`、`raw/*.json`、`comparison.json/md`），采集日志在 `/var/tmp/xui-p5-fix-9199af8e/logs/`。
 
@@ -40,7 +168,7 @@
 - **Live Demo** FCP/标题/load 均改善（cold `116→88 / -24.1%`，warm `72→52 / -27.8%`），CLS 大幅下降；请求数 9→10 来自 base+route CSS 拆分。
 - 复验方法：同脚本同条件运行 `XUI_PERF_ROUNDS=5 node /var/tmp/xui-p5-fix-9199af8e/scripts/07-performance.mjs`（需 4192 预览），并用 `python3 /var/tmp/xui-p5-fix-9199af8e/scripts/p179-compare.py` 与基线 `summary.json` 比较；未因达到数字而减少内容/示例或缩小页面范围，剩余瓶颈留待后续按路由/组件拆分 SSR 与水合。
 
-## 2. 逐项 >10% 清单（原始输出）
+## 3. 第一轮逐项 >10% 清单（`9199af8e`，历史）
 
 ## >10% 变化条目（共 77 项）
 

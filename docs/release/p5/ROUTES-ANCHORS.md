@@ -1,9 +1,9 @@
 # 路由、锚点、静态文件与示例差集（基线 906f41f7 → 冻结 3b878ba7）
 
-> **评审修复后资产与路由更新（产品提交 `9199af8e`）**
-> - 生成路由、预渲染页面、组件/示例/锚点清单保持不变（114 generated routes / 116 prerender / 49 组件 / 134 示例 / 30 tokens）；共享文案/导航/链接目标未删改。
+> **评审修复后资产与路由更新（最终冻结 `0be0c9c2`，上一轮 `9199af8e`）**
+> - 生成路由、预渲染页面、组件/示例/锚点清单保持不变（114 generated routes / 116 prerender / 49 组件 / 134 示例 / 30 tokens）；共享文案/导航/旧章节锚点未删改。`#199` 把示例与展厅 Breadcrumb 的占位片段链接（`#workspace` 等）改为真实 `#main` 目标，并为 P4 Grid 懒挂载场景在挂载前/无 JS 时提供静态锚点目标（`#grid-basic`…`#grid-manual`），当前静态扫描无缺失片段目标。
 > - 静态资产变化：原单文件 `assets/index-*.js` 与 `assets/index-*.css` 替换为精简后的 `assets/main-*.js`（约 2.23MB，原 2.74MB）及按路由拆分的 `assets/route-base-*.css`（约 145KB）+ `assets/route-home|catalog|detail|guides|design-system|live-demo-*.css`（4–70KB），并移除构建临时 `.vite/manifest.json`；`site-dist` 还包含字体与 `demo/` 终端构建产物。构建后 `site-dist` 文件数与字节数由本次 `site:check` 重新写入 `README.md`。
-> - 本轮示例源码变化导致 `manifest.sourceHash` 更新，但路由/示例路径、Props、类型与机器文件结构不变；`components.json`/`llms*.txt`/Markdown 仍由 `scripts/docs/build.mjs` 生成并通过 `pnpm docs:check`。
+> - 本轮示例源码变化导致 `manifest.sourceHash` 更新为 `sha256:5e1d17b44d8db823f85da81d48d1c24ac47324ed1975accc8a2e7cf5235abb11`，路由/示例路径、Props、类型与机器文件结构不变；`components.json`/`llms*.txt`/Markdown 仍由 `scripts/docs/build.mjs` 生成并通过 `pnpm docs:check`。
 
 采集方式：两版均用 `node scripts/site/preview.mjs` 在 `http://127.0.0.1:4192/xui/` 提供各自生产 `site-dist`，用同版 Playwright Chromium 140 按相同脚本（`E/scripts/01-exports.mjs`，由基线只读取证脚本适配）在 1440×900 抓取 114 generated routes + `/demo/` + 8 个缺页探针 = 123 条；原始数据在 `E/exports/` 与 `E/baseline/exports/`，差集 JSON 为 `E/exports/diff-summary.json`。
 
