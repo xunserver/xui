@@ -524,7 +524,7 @@ export function P3WorkbenchShowcase({ lang }: { lang: Lang }) {
 
       <div className="p3w-scroll">
         <Resizable.Root className="p3w-resizable" data-testid="p3w-resizable">
-          <Resizable.Panel id="nav" initialSize="220px" minimum="180px" maximum="360px">
+          <Resizable.Panel id="p3w-nav" initialSize="220px" minimum="180px" maximum="360px">
             <Panel.Root className="p3w-panel" data-testid="p3w-nav-panel">
               <Panel.Header>
                 <span>{t.sidebar}</span>
@@ -618,7 +618,7 @@ export function P3WorkbenchShowcase({ lang }: { lang: Lang }) {
 
           <Resizable.Handle aria-label={t.resizeNav} data-testid="p3w-handle-nav" />
 
-          <Resizable.Panel id="main" minimum="360px">
+          <Resizable.Panel id="p3w-main" minimum="360px">
             <Panel.Root className="p3w-panel" data-testid="p3w-main-panel">
               <Panel.Header>
                 <span>{t.workspaceTitle}</span>
@@ -833,7 +833,7 @@ export function P3WorkbenchShowcase({ lang }: { lang: Lang }) {
 
           <Resizable.Handle aria-label={t.resizeDetail} data-testid="p3w-handle-detail" />
 
-          <Resizable.Panel id="detail" initialSize="320px" minimum="260px" maximum="460px">
+          <Resizable.Panel id="p3w-detail" initialSize="320px" minimum="260px" maximum="460px">
             <Panel.Root className="p3w-panel" data-testid="p3w-detail-panel">
               <Panel.Header>
                 <span>{t.detail}</span>

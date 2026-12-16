@@ -159,4 +159,47 @@ test.describe('P5 review group 2 regressions', () => {
       ).toBe(true)
     }
   })
+
+  test('Resizable examples and design-system keep every DOM id unique and aria-controls local', async ({
+    page,
+  }) => {
+    for (const path of ['/components/resizable/', '/en/components/resizable/']) {
+      await page.goto(path)
+      await expect(page.locator('.x-resizable-handle').first()).toBeAttached()
+      const result = await page.evaluate(() => {
+        const ids = [...document.querySelectorAll('[id]')].map((element) => element.id)
+        const duplicates = ids.filter((id, index) => ids.indexOf(id) !== index)
+        const controls = [...document.querySelectorAll('.x-resizable-handle')].map(
+          (handle) => {
+            const targetId = handle.getAttribute('aria-controls')
+            const target = targetId === null ? null : document.getElementById(targetId)
+            return {
+              targetId,
+              insideExample:
+                target !== null &&
+                handle.closest('.docs-example') !== null &&
+                handle.closest('.docs-example')?.contains(target) === true,
+            }
+          },
+        )
+        return { duplicates, controls }
+      })
+      expect(result.duplicates, `${path} duplicate ids`).toEqual([])
+      expect(result.controls.length).toBeGreaterThan(3)
+      for (const control of result.controls) {
+        expect(control.targetId, `${path} aria-controls`).toBeTruthy()
+        expect(control.insideExample, `${path} aria-controls ${control.targetId}`).toBe(true)
+      }
+    }
+
+    for (const path of ['/design-system/', '/en/design-system/']) {
+      await page.goto(path)
+      await expect(page.getByTestId('p3-workbench')).toBeVisible()
+      const duplicates = await page.evaluate(() => {
+        const ids = [...document.querySelectorAll('[id]')].map((element) => element.id)
+        return ids.filter((id, index) => ids.indexOf(id) !== index)
+      })
+      expect(duplicates, `${path} duplicate ids`).toEqual([])
+    }
+  })
 })
