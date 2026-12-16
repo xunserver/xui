@@ -12,6 +12,7 @@ import {
   type DocComponent,
 } from '../docs'
 import { siteHref } from '../base'
+import { StatusBadge } from '../components/StatusBadge'
 import { ui } from '../i18n'
 import type { Lang } from '../router'
 import { catalogCopy } from './brand/catalog-copy'
@@ -270,13 +271,11 @@ export function ComponentsPage({ lang }: { lang: Lang }) {
                             {localizedName(component, lang)}
                           </span>
                           {component.stability !== 'stable' ? (
-                            <span
-                              className="x-catalog-status"
-                              data-testid="catalog-status"
-                              data-stability={component.stability}
-                            >
-                              {strings.statusLabels[component.stability]}
-                            </span>
+                            <StatusBadge
+                              stability={component.stability}
+                              lang={lang}
+                              testId="catalog-status"
+                            />
                           ) : null}
                         </div>
                         <p className="x-catalog-summary">

@@ -358,18 +358,8 @@ html[lang='zh-CN'] .x-catalog .docs-category-head h2 {
   overflow-wrap: anywhere;
 }
 
-.x-catalog-status {
+.x-catalog-title-row > [data-testid='catalog-status'] {
   flex: 0 0 auto;
-  padding: 1px 6px;
-  border: 1px solid color-mix(in srgb, var(--x-warning) 46%, var(--x-border));
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--x-warning) 10%, transparent);
-  color: var(--x-warning);
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  line-height: 1.5;
-  text-transform: uppercase;
 }
 
 .x-catalog .x-catalog-summary {

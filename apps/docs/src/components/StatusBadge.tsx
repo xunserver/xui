@@ -6,15 +6,17 @@ import '../pages/reading/component.css'
 export function StatusBadge({
   stability,
   lang,
+  testId = 'docs-status',
 }: {
   stability: DocComponent['stability']
   lang: Lang
+  testId?: string
 }) {
   const strings = ui(lang)
   return (
     <span
       className={`docs-status x-status x-status-${stability} docs-status-${stability}`}
-      data-testid="docs-status"
+      data-testid={testId}
       data-stability={stability}
     >
       {strings.statusLabels[stability]}
