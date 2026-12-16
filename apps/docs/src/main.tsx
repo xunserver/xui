@@ -2,7 +2,6 @@ import { StrictMode } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import { App } from './App'
 
-document.documentElement.dataset.xJs = '1'
 
 if (import.meta.env.DEV) {
   void Promise.all([
