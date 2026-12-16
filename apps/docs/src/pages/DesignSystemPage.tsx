@@ -468,7 +468,7 @@ export function DesignSystemPage({ lang }: { lang: Lang }) {
 
       <P3DisplayShowcase lang={lang} />
 
-      <P4GridShowcase lang={lang} />
+      <P4GridShowcase key={`p4-${resetKey}`} lang={lang} />
 
       <Section id="tools" title={t.tools} lede={t.toolsLede}>
         <div className="ds-tools-compat" data-testid="p3-tools-compat">

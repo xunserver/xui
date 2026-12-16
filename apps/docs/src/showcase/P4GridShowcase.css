@@ -335,3 +335,168 @@
   line-height: 16px;
   white-space: nowrap;
 }
+
+/* B04 scene navigation, links, terminal entry, and config code (x- prefixed). */
+.p4-grid-inline-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.x-grid-subnav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding-block: 8px;
+  border-block: 1px solid var(--x-divider, var(--x-border));
+}
+
+.x-grid-subnav-label {
+  margin-inline-end: 4px;
+  color: var(--x-muted-foreground);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.x-grid-subnav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  padding: 2px 9px;
+  border: 1px solid var(--x-divider, var(--x-border));
+  border-radius: 999px;
+  color: var(--x-foreground);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+  text-decoration: none;
+  transition:
+    border-color 140ms var(--x-ease-standard),
+    background-color 140ms var(--x-ease-standard),
+    color 140ms var(--x-ease-standard);
+}
+
+.x-grid-subnav-link:hover {
+  border-color: var(--x-border-strong);
+  background: color-mix(in srgb, var(--x-muted) 64%, transparent);
+  color: var(--x-foreground);
+}
+
+.x-grid-subnav-link:focus-visible {
+  outline: 2px solid var(--x-focus-ring);
+  outline-offset: 2px;
+}
+
+.x-grid-scene-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  min-width: 0;
+}
+
+.x-grid-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  min-width: 0;
+  font-size: 12px;
+}
+
+.x-grid-links a,
+.x-grid-header-back,
+.x-grid-terminal a {
+  color: var(--x-muted-foreground);
+  text-decoration: none;
+  transition: color 140ms var(--x-ease-standard);
+}
+
+.x-grid-links a:hover,
+.x-grid-header-back:hover,
+.x-grid-terminal a:hover {
+  color: var(--x-foreground);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.x-grid-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  min-width: 0;
+}
+
+.x-grid-header-back {
+  font-size: 11.5px;
+}
+
+.x-grid-terminal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  min-width: 0;
+  color: var(--x-muted-foreground);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.x-grid-terminal p {
+  flex: 1 1 260px;
+  min-width: 0;
+  margin: 0;
+}
+
+.x-grid-config {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.x-grid-config-label {
+  color: var(--x-muted-foreground);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.x-grid-config-code {
+  max-height: 220px;
+  margin: 0;
+  padding: 10px 12px;
+  overflow: auto;
+  border: 1px solid var(--x-divider, var(--x-border));
+  border-radius: var(--x-radius-control);
+  background: var(--x-surface-sunken);
+  color: var(--x-foreground);
+  font-family: var(--x-font-mono);
+  font-size: 11.5px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.x-grid-config-code:focus-visible {
+  outline: 2px solid var(--x-focus-ring);
+  outline-offset: -2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .x-grid-subnav-link,
+  .x-grid-links a,
+  .x-grid-header-back,
+  .x-grid-terminal a {
+    transition-duration: 0.01ms !important;
+  }
+}
