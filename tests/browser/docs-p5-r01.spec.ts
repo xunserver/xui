@@ -482,6 +482,7 @@ test.describe('R01 Markdown reading typography', () => {
     await prepare(page)
     await page.setViewportSize({ width: 1440, height: 900 })
     await page.goto('/en/guides/ai/')
+    await page.getByTestId('ai-generated-details').locator('summary').click()
 
     const markdown = page.locator('.x-markdown')
     await expect(markdown).toBeVisible()
