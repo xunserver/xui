@@ -113,6 +113,10 @@
   font-size: 13px;
 }
 
+html[data-x-js='1'] .x-demo-noscript {
+  display: none;
+}
+
 .x-demo-stage {
   position: relative;
   width: 100%;

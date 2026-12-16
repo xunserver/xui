@@ -250,11 +250,9 @@ export function DemoPage({ lang }: { lang: Lang }) {
         </p>
       </div>
 
-      <noscript>
-        <p className="x-demo-noscript" data-testid="demo-noscript">
-          {pageCopy.noscript}
-        </p>
-      </noscript>
+      <p className="x-demo-noscript" data-testid="demo-noscript">
+        {pageCopy.noscript}
+      </p>
 
       <div className="x-demo-stage" data-testid="demo-stage" data-x-status={status}>
         <iframe
