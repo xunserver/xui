@@ -113,6 +113,24 @@
   font-size: 13px;
 }
 
+.x-demo-noscript-open {
+  color: var(--x-info);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+.x-demo-noscript-open:hover {
+  color: var(--x-foreground);
+}
+
+.x-demo-noscript-open:focus-visible {
+  border-radius: var(--x-radius-xs);
+  outline: 2px solid var(--x-focus-ring);
+  outline-offset: 2px;
+}
+
 html[data-x-js='1'] .x-demo-noscript {
   display: none;
 }

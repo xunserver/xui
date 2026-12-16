@@ -54,7 +54,8 @@ const copy: Record<Lang, DemoCopy> = {
       '左侧自选列表，中部行情图与持仓、委托、日志，右侧盘口与模拟下单。',
       '可拖动分栏并保存布局，支持复位、三档密度与三档皮肤。',
     ],
-    noscript: '模拟终端需要 JavaScript 才能运行；请启用脚本，或直接打开全窗口终端。',
+    noscript:
+      '模拟终端需要 JavaScript 才能运行；请启用脚本，或通过下面的入口直接打开终端。',
   },
   en: {
     title: 'Simulated trading terminal',
@@ -77,7 +78,8 @@ const copy: Record<Lang, DemoCopy> = {
       'Watchlist on the left, chart with positions, orders, and log in the center, order book and simulated order entry on the right.',
       'Resizable panels with saved layout, reset, three densities, and three skins.',
     ],
-    noscript: 'The simulated terminal requires JavaScript. Enable scripts or open the full-window terminal.',
+    noscript:
+      'The simulated terminal requires JavaScript. Enable scripts, or use the direct terminal link below.',
   },
 }
 
@@ -210,8 +212,20 @@ export function DemoPage({ lang }: { lang: Lang }) {
     }
   }, [])
 
+  const staticCopy = JSON.stringify({
+    loading: pageCopy.loading,
+    ready: pageCopy.ready,
+    failed: pageCopy.failed,
+    failureOpen: pageCopy.failureOpen,
+    openHref: siteHref('/demo/'),
+  })
+
   return (
-    <article className="docs-page x-demo-page" data-testid="demo-page">
+    <article
+      className="docs-page x-demo-page"
+      data-testid="demo-page"
+      data-x-demo-copy={staticCopy}
+    >
       <header className="x-demo-header">
         <div className="x-demo-heading">
           <p className="docs-eyebrow">{strings.demoTitle}</p>
@@ -251,7 +265,17 @@ export function DemoPage({ lang }: { lang: Lang }) {
       </div>
 
       <p className="x-demo-noscript" data-testid="demo-noscript">
-        {pageCopy.noscript}
+        {pageCopy.noscript}{' '}
+        <a
+          className="x-demo-noscript-open"
+          data-testid="demo-noscript-open"
+          href={siteHref('/demo/')}
+          target="_blank"
+          rel="noreferrer"
+        >
+          {pageCopy.openWindow}
+          <span aria-hidden="true">↗</span>
+        </a>
       </p>
 
       <div className="x-demo-stage" data-testid="demo-stage" data-x-status={status}>

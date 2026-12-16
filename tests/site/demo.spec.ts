@@ -252,6 +252,109 @@ test.describe('F04 live demo shell', () => {
     await expect(page.locator('main')).toContainText(/simulated trading terminal/i)
   })
 
+  test('keeps the fallback explanation and terminal entry when the main bundle is blocked', async ({
+    page,
+  }) => {
+    await page.route('**/assets/main-*.js', (route) => route.abort())
+    const response = await page.goto('live-demo/')
+    expect(response?.status()).toBe(200)
+    await expect(page.locator('html')).toHaveAttribute('data-x-js', 'failed', { timeout: 5000 })
+    const note = page.getByTestId('demo-noscript')
+    await expect(note).toBeVisible()
+    await expect(note).toContainText(/脚本|JavaScript/)
+    const entry = page.getByTestId('demo-noscript-open')
+    await expect(entry).toBeVisible()
+    await expect(entry).toHaveAttribute('href', '/xui/demo/')
+    await expect(entry).toHaveAttribute('target', '_blank')
+    await expect(page.getByTestId('demo-open')).toBeVisible()
+    await expect(page.getByTestId('demo-status')).toHaveAttribute('data-x-status', 'ready', {
+      timeout: 10_000,
+    })
+  })
+
+  test('shows failure details and a direct terminal link when the main bundle and iframe are blocked, and replaces them on late success', async ({
+    page,
+  }) => {
+    await page.route('**/assets/main-*.js', (route) => route.abort())
+    await page.route(/\/xui\/demo\//, (route) => route.abort())
+    const response = await page.goto('live-demo/')
+    expect(response?.status()).toBe(200)
+    await expect(page.locator('html')).toHaveAttribute('data-x-js', 'failed', { timeout: 5000 })
+    await expect(page.getByTestId('demo-noscript')).toBeVisible()
+    await expect(page.getByTestId('demo-noscript-open')).toHaveAttribute('href', '/xui/demo/')
+    const status = page.getByTestId('demo-status')
+    await expect(status).toHaveAttribute('data-x-status', 'failed', { timeout: 8000 })
+    await expect(status).toContainText(/未能加载|did not load/)
+    await expect(page.getByTestId('demo-failure')).toBeVisible()
+    const recovery = page.getByTestId('demo-failure-open')
+    await expect(recovery).toBeVisible()
+    await expect(recovery).toHaveAttribute('href', '/xui/demo/')
+    await expect(recovery).toHaveAttribute('target', '_blank')
+    await expect(page.getByTestId('demo-open')).toBeVisible()
+
+    await page.unroute(/\/xui\/demo\//)
+    await page.evaluate(() => {
+      const iframe = document.querySelector<HTMLIFrameElement>('[data-testid="demo-frame"]')
+      if (iframe === null) throw new Error('missing demo frame')
+      iframe.src = '/xui/demo/?retry=1'
+    })
+    await expect(status).toHaveAttribute('data-x-status', 'ready', { timeout: 12_000 })
+    await expect(page.getByTestId('demo-failure')).toHaveCount(0)
+    await expect(page.getByTestId('demo-failure-open')).toHaveCount(0)
+  })
+
+  test('shows the fallback while the main bundle is delayed and hides it after the app boots', async ({
+    page,
+  }) => {
+    let release = () => {}
+    const gate = new Promise<void>((resolve) => {
+      release = resolve
+    })
+    await page.route('**/assets/main-*.js', async (route) => {
+      await gate
+      await route.continue()
+    })
+    const response = await page.goto('live-demo/', { waitUntil: 'commit' })
+    expect(response?.status()).toBe(200)
+    await expect(page.locator('html')).toHaveAttribute('data-x-js', 'slow', { timeout: 5000 })
+    const note = page.getByTestId('demo-noscript')
+    await expect(note).toBeVisible()
+    await expect(page.getByTestId('demo-noscript-open')).toBeVisible()
+    await expect(page.getByTestId('demo-noscript-open')).toHaveAttribute('href', '/xui/demo/')
+    release()
+    await expect(page.locator('html')).toHaveAttribute('data-x-booted', '1', { timeout: 15_000 })
+    await expect(note).toBeHidden()
+    await expect(page.getByTestId('demo-status')).toHaveAttribute('data-x-status', 'ready', {
+      timeout: 15_000,
+    })
+  })
+
+  test('keeps the fallback hidden before first paint and avoids layout shift on a normal live demo load', async ({
+    page,
+  }) => {
+    await page.addInitScript(() => {
+      const shifts: number[] = []
+      ;(window as unknown as { __layoutShifts: number[] }).__layoutShifts = shifts
+      new PerformanceObserver((list) => {
+        for (const entry of list.getEntries()) {
+          const layoutShift = entry as PerformanceEntry & { hadRecentInput: boolean; value: number }
+          if (!layoutShift.hadRecentInput) shifts.push(layoutShift.value)
+        }
+      }).observe({ type: 'layout-shift', buffered: true })
+    })
+    const frame = await openDemo(page)
+    await expectDemoReady(page, frame)
+    await expect(page.getByTestId('demo-noscript')).toBeHidden()
+    const cls = await page.evaluate(
+      () =>
+        (window as unknown as { __layoutShifts: number[] }).__layoutShifts.reduce(
+          (sum, value) => sum + value,
+          0,
+        ),
+    )
+    expect(cls).toBeLessThan(0.01)
+  })
+
   test('supports keyboard entry into the iframe and exit back to the page', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 })
     const frameLocator = await openDemo(page)

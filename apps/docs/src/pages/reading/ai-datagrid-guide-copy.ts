@@ -210,7 +210,7 @@ Run the project's own typecheck before delivery and state which facts came from 
   ],
   generatedTitle: '完整生成指南',
   generatedBody:
-    '以下内容与当前语言的 llms 产物来自同一生成源。为避免页面过长，完整指南在下方固定高度的面板内滚动；它仍是可直接读取的静态内容，不是第二个手写指南。',
+    '以下内容与当前语言的 llms 产物来自同一生成源。展开后会在页面正常文档流中显示完整指南，不设内部滚动面板；它仍是可直接读取的静态内容，不是第二个手写指南。',
   generatedSummary: '完整生成指南正文',
   rawLinkLabel: '直接打开原始 llms 产物',
   nextTitle: '下一步',
@@ -344,7 +344,7 @@ Run the project's own typecheck before delivery and state which facts came from 
   ],
   generatedTitle: 'Full generated guide',
   generatedBody:
-    'The content below comes from the same generation source as the current-language llms artifact. To keep the page short, the full guide scrolls inside a fixed-height panel; it is still directly readable static content, not a second hand-written guide.',
+    'The content below comes from the same generation source as the current-language llms artifact. When expanded, the full guide renders in the normal page flow without an internal scrolling panel; it is still directly readable static content, not a second hand-written guide.',
   generatedSummary: 'Full generated guide content',
   rawLinkLabel: 'Open the raw llms artifact',
   nextTitle: 'Next steps',

@@ -8,7 +8,42 @@
       content="XUI 中文文档：公开 React 组件、生成的属性表、经过测试的示例，以及机器可读的组件清单。"
     />
     <script>
-      document.documentElement.dataset.xJs = '1'
+      ;(function () {
+        var root = document.documentElement
+        root.dataset.xJs = '1'
+        window.addEventListener(
+          'error',
+          function (event) {
+            if (root.dataset.xBooted === '1') return
+            var target = event.target
+            if (target && target.tagName === 'SCRIPT') {
+              var src = target.getAttribute('src') || ''
+              if (src.indexOf('assets/main-') !== -1 || src.indexOf('/src/main') !== -1) {
+                root.dataset.xJs = 'failed'
+              }
+            }
+          },
+          true,
+        )
+        window.setTimeout(function () {
+          if (root.dataset.xBooted === '1' || root.dataset.xJs !== '1') return
+          var script = document.querySelector(
+            'script[type="module"][src*="assets/main-"], script[type="module"][src*="/src/main"]',
+          )
+          var src = script ? script.src : ''
+          var downloaded = false
+          if (src && typeof performance !== 'undefined' && performance.getEntriesByType) {
+            var entries = performance.getEntriesByType('resource')
+            for (var i = 0; i < entries.length; i += 1) {
+              if (entries[i].name === src && entries[i].responseEnd > 0) {
+                downloaded = true
+                break
+              }
+            }
+          }
+          if (!downloaded) root.dataset.xJs = 'slow'
+        }, 500)
+      })()
     </script>
     <script>
       // Redirect home before the first paint when the remembered language
@@ -94,6 +129,122 @@
         } catch (error) {
           // Keep the static defaults if the DOM cannot be updated.
         }
+      })()
+    </script>
+    <script>
+      ;(function () {
+        var root = document.documentElement
+        var page = document.querySelector('[data-testid="demo-page"]')
+        if (!page) return
+        var status = document.querySelector('[data-testid="demo-status"]')
+        var stage = document.querySelector('[data-testid="demo-stage"]')
+        var frame = document.querySelector('[data-testid="demo-frame"]')
+        if (!status || !stage || !frame) return
+        var copy
+        try {
+          copy = JSON.parse(page.getAttribute('data-x-demo-copy') || '{}')
+        } catch (error) {
+          return
+        }
+        var controls = ['terminal-root', 'top-toolbar', 'app-shell', 'status-bar', 'order-buy']
+        var overlay = null
+        var activeSince = null
+        var ready = false
+
+        function isActive() {
+          return root.dataset.xBooted !== '1' && root.dataset.xJs === 'failed'
+        }
+
+        function terminalReady() {
+          try {
+            var doc = frame.contentDocument
+            if (!doc) return false
+            for (var i = 0; i < controls.length; i += 1) {
+              if (!doc.querySelector('[data-testid="' + controls[i] + '"]')) return false
+            }
+            return true
+          } catch (error) {
+            return false
+          }
+        }
+
+        function clearOverlay() {
+          if (overlay && overlay.parentNode) overlay.parentNode.removeChild(overlay)
+          overlay = null
+        }
+
+        function setStatus(next, text) {
+          stage.dataset.xStatus = next
+          status.dataset.xStatus = next
+          if (typeof text === 'string' && status.textContent !== text) status.textContent = text
+        }
+
+        function showReady() {
+          if (!isActive() || ready) return
+          ready = true
+          activeSince = null
+          clearOverlay()
+          setStatus('ready', copy.ready)
+        }
+
+        function showFailure() {
+          if (!isActive() || ready) return
+          setStatus('failed', copy.failed)
+          if (overlay) return
+          overlay = document.createElement('div')
+          overlay.className = 'x-demo-failure'
+          overlay.setAttribute('data-testid', 'demo-failure')
+          overlay.setAttribute('role', 'alert')
+          var title = document.createElement('p')
+          title.className = 'x-demo-failure-title'
+          title.textContent = copy.failed || ''
+          var link = document.createElement('a')
+          link.className = 'x-demo-failure-link'
+          link.setAttribute('data-testid', 'demo-failure-open')
+          link.setAttribute('href', copy.openHref || '/demo/')
+          link.setAttribute('target', '_blank')
+          link.setAttribute('rel', 'noreferrer')
+          link.textContent = copy.failureOpen || ''
+          var arrow = document.createElement('span')
+          arrow.setAttribute('aria-hidden', 'true')
+          arrow.textContent = '↗'
+          link.appendChild(arrow)
+          overlay.appendChild(title)
+          overlay.appendChild(link)
+          stage.appendChild(overlay)
+        }
+
+        function poll() {
+          if (root.dataset.xBooted === '1') {
+            clearOverlay()
+            if (timer !== null) window.clearInterval(timer)
+            return
+          }
+          if (!isActive()) {
+            activeSince = null
+            return
+          }
+          if (terminalReady()) {
+            showReady()
+            return
+          }
+          if (activeSince === null) activeSince = performance.now()
+          var emptyDocument = false
+          try {
+            var doc = frame.contentDocument
+            emptyDocument =
+              doc !== null &&
+              doc.readyState === 'complete' &&
+              doc.body !== null &&
+              doc.body.childElementCount === 0
+          } catch (error) {
+            emptyDocument = false
+          }
+          if (emptyDocument || performance.now() - activeSince >= 1200) showFailure()
+        }
+
+        var timer = window.setInterval(poll, 150)
+        poll()
       })()
     </script>
     <script type="module" src="/src/main.tsx"></script>

@@ -4,7 +4,7 @@ import { getComponent, localizedName } from './docs'
 import { ui } from './i18n'
 import { hasSiteBase, siteRouteHref, stripBase } from './base'
 import { parseRoute, routePath, type Route } from './router'
-import { syncRouteStyles } from './routeStyles'
+import { ensureRouteStyles, syncRouteStyles } from './routeStyles'
 import { ComponentsPage } from './pages/ComponentsPage'
 import { ComponentPage } from './pages/ComponentPage'
 import { GuidePage } from './pages/GuidePage'
@@ -123,15 +123,23 @@ export function App({ path }: { path: string }) {
   const [location, setLocation] = useState<LocationState>(() => parseLocation(path))
   const previousLocationRef = useRef<LocationState | null>(null)
   const pendingPopScrollRef = useRef<number | null>(null)
+  const navigationTokenRef = useRef(0)
   const route = resolveRoute(location.pathname)
 
   useEffect(() => {
     const onPopState = (event: PopStateEvent) => {
       const state = event.state as { xScrollY?: unknown } | null
-      pendingPopScrollRef.current = typeof state?.xScrollY === 'number' ? state.xScrollY : null
-      setLocation(locationFromWindow())
+      const next = locationFromWindow()
+      const token = ++navigationTokenRef.current
+      void ensureRouteStyles(next.pathname).then(() => {
+        if (token !== navigationTokenRef.current) return
+        pendingPopScrollRef.current =
+          typeof state?.xScrollY === 'number' ? state.xScrollY : null
+        setLocation(next)
+      })
     }
     const onHashChange = () => {
+      navigationTokenRef.current += 1
       setLocation(locationFromWindow())
     }
     window.addEventListener('popstate', onPopState)
@@ -211,9 +219,13 @@ export function App({ path }: { path: string }) {
       recordScrollPosition()
       const target = parseLocation(href)
       const nextHref = `${target.pathname}${target.search}${target.hash}`
-      window.history.pushState({ xScrollY: 0 }, '', siteRouteHref(nextHref))
-      pendingPopScrollRef.current = null
-      setLocation(target)
+      const token = ++navigationTokenRef.current
+      void ensureRouteStyles(target.pathname).then(() => {
+        if (token !== navigationTokenRef.current) return
+        window.history.pushState({ xScrollY: 0 }, '', siteRouteHref(nextHref))
+        pendingPopScrollRef.current = null
+        setLocation(target)
+      })
     },
     [recordScrollPosition],
   )
