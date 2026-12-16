@@ -8,42 +8,7 @@
       content="XUI 中文文档：公开 React 组件、生成的属性表、经过测试的示例，以及机器可读的组件清单。"
     />
     <script>
-      ;(function () {
-        var root = document.documentElement
-        root.dataset.xJs = '1'
-        window.addEventListener(
-          'error',
-          function (event) {
-            if (root.dataset.xBooted === '1') return
-            var target = event.target
-            if (target && target.tagName === 'SCRIPT') {
-              var src = target.getAttribute('src') || ''
-              if (src.indexOf('assets/main-') !== -1 || src.indexOf('/src/main') !== -1) {
-                root.dataset.xJs = 'failed'
-              }
-            }
-          },
-          true,
-        )
-        window.setTimeout(function () {
-          if (root.dataset.xBooted === '1' || root.dataset.xJs !== '1') return
-          var script = document.querySelector(
-            'script[type="module"][src*="assets/main-"], script[type="module"][src*="/src/main"]',
-          )
-          var src = script ? script.src : ''
-          var downloaded = false
-          if (src && typeof performance !== 'undefined' && performance.getEntriesByType) {
-            var entries = performance.getEntriesByType('resource')
-            for (var i = 0; i < entries.length; i += 1) {
-              if (entries[i].name === src && entries[i].responseEnd > 0) {
-                downloaded = true
-                break
-              }
-            }
-          }
-          if (!downloaded) root.dataset.xJs = 'slow'
-        }, 500)
-      })()
+      document.documentElement.dataset.xJs = '1'
     </script>
     <script>
       // Redirect home before the first paint when the remembered language
@@ -150,6 +115,39 @@
         var overlay = null
         var activeSince = null
         var ready = false
+
+        window.addEventListener(
+          'error',
+          function (event) {
+            if (root.dataset.xBooted === '1') return
+            var target = event.target
+            if (target && target.tagName === 'SCRIPT') {
+              var src = target.getAttribute('src') || ''
+              if (src.indexOf('assets/main-') !== -1 || src.indexOf('/src/main') !== -1) {
+                root.dataset.xJs = 'failed'
+              }
+            }
+          },
+          true,
+        )
+        window.setTimeout(function () {
+          if (root.dataset.xBooted === '1' || root.dataset.xJs !== '1') return
+          var script = document.querySelector(
+            'script[type="module"][src*="assets/main-"], script[type="module"][src*="/src/main"]',
+          )
+          var src = script ? script.src : ''
+          var downloaded = false
+          if (src && typeof performance !== 'undefined' && performance.getEntriesByType) {
+            var entries = performance.getEntriesByType('resource')
+            for (var index = 0; index < entries.length; index += 1) {
+              if (entries[index].name === src && entries[index].responseEnd > 0) {
+                downloaded = true
+                break
+              }
+            }
+          }
+          if (!downloaded) root.dataset.xJs = 'slow'
+        }, 500)
 
         function isActive() {
           return root.dataset.xBooted !== '1' && root.dataset.xJs === 'failed'
