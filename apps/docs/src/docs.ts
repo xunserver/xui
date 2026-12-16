@@ -399,7 +399,7 @@ export function coreComponentCount(): number {
   return siteFacts.coreComponents
 }
 
-function searchText(component: DocComponent): string {
+export function searchText(component: DocComponent): string {
   return [
     component.name,
     component.nameZh,
@@ -410,15 +410,29 @@ function searchText(component: DocComponent): string {
     CATEGORY_LABELS.zh[component.category] ?? '',
     CATEGORY_LABELS.en[component.category] ?? '',
     ...component.keywords,
+    component.importPath,
+    ...component.imports,
   ]
     .join(' ')
     .toLowerCase()
 }
 
-export function searchComponents(query: string, lang: Lang): DocComponent[] {
+function matchesImportSpecifier(component: DocComponent, specifier: string): boolean {
+  if (component.importPath.toLowerCase() === specifier) return true
+  return component.imports.some((entry) => entry.toLowerCase() === specifier)
+}
+
+export function searchComponents(
+  query: string,
+  lang: Lang,
+  components: readonly DocComponent[] = manifest.components,
+): DocComponent[] {
   const needle = query.trim().toLowerCase()
-  if (needle.length === 0) return manifest.components
-  return manifest.components.filter((component) => searchText(component).includes(needle))
+  if (needle.length === 0) return [...components]
+  if (needle.startsWith('@')) {
+    return components.filter((component) => matchesImportSpecifier(component, needle))
+  }
+  return components.filter((component) => searchText(component).includes(needle))
 }
 
 export type { Lang }
