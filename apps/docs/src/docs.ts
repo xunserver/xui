@@ -252,71 +252,6 @@ export const CATEGORY_ORDER = Object.keys(CATEGORY_LABELS.en)
 
 export const siteFacts: SiteFacts = computeSiteFacts()
 
-interface RawFragment {
-  source: string
-  locale: Lang
-}
-
-const rawFragments: Record<string, RawFragment> = {}
-for (const [path, source] of Object.entries(
-  import.meta.glob('../../../docs/components/*.md', {
-    query: '?raw',
-    import: 'default',
-    eager: true,
-  }) as Record<string, string>,
-)) {
-  const slug = path.split('/').pop()?.replace(/\.md$/, '')
-  if (slug !== undefined) rawFragments[`zh/${slug}`] = { source, locale: 'zh' }
-}
-for (const [path, source] of Object.entries(
-  import.meta.glob('../../../docs/components/en/*.md', {
-    query: '?raw',
-    import: 'default',
-    eager: true,
-  }) as Record<string, string>,
-)) {
-  const slug = path.split('/').pop()?.replace(/\.md$/, '')
-  if (slug !== undefined) rawFragments[`en/${slug}`] = { source, locale: 'en' }
-}
-
-const rawExamples = import.meta.glob('../../../docs/components/examples/**/*.tsx', {
-  query: '?raw',
-  import: 'default',
-  eager: true,
-}) as Record<string, string>
-
-const exampleSourceByKey = new Map<string, string>()
-for (const [path, source] of Object.entries(rawExamples)) {
-  const parts = path.split('/')
-  const name = parts.pop()?.replace(/\.tsx$/, '')
-  const slug = parts.pop()
-  if (slug !== undefined && name !== undefined) exampleSourceByKey.set(`${slug}/${name}`, source)
-}
-
-export interface FragmentSections {
-  frontmatter: Record<string, unknown>
-  sections: Map<string, string>
-}
-
-export function fragmentSections(slug: string, lang: Lang): FragmentSections | null {
-  const fragment = rawFragments[`${lang}/${slug}`]
-  if (fragment === undefined) return null
-  const source = fragment.source
-  const match = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/.exec(source)
-  const sections = new Map<string, string>()
-  if (match === null) return { frontmatter: {}, sections }
-  const body = match[2] ?? ''
-  const headings = [...body.matchAll(/^##\s+(.+?)\s*$/gm)]
-  for (let index = 0; index < headings.length; index += 1) {
-    const heading = headings[index]
-    if (heading === undefined) continue
-    const start = (heading.index ?? 0) + heading[0].length
-    const end = headings[index + 1]?.index ?? body.length
-    sections.set(heading[1]?.trim() ?? '', body.slice(start, end).trim())
-  }
-  return { frontmatter: {}, sections }
-}
-
 export function getComponent(slug: string): DocComponent | undefined {
   return manifest.components.find((component) => component.slug === slug)
 }
@@ -388,7 +323,8 @@ export function exampleComponent(slug: string, id: string) {
 }
 
 export function exampleSource(slug: string, id: string): string | null {
-  return exampleSourceByKey.get(`${slug}/${id}`) ?? null
+  const component = getComponent(slug)
+  return component?.examples.find((example) => example.id === id)?.source ?? null
 }
 
 export function componentCount(): number {

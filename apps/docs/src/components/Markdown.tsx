@@ -5,7 +5,6 @@ import { detectLanguage } from '../pages/reading/code'
 import { inferLangFromSource, readingStrings } from '../pages/reading/dictionary'
 import { ui } from '../i18n'
 import type { Lang } from '../router'
-import '../pages/reading/reading.css'
 
 interface MarkdownContext {
   lang: Lang

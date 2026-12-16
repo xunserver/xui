@@ -7,7 +7,6 @@ import type { Lang } from '../../router'
 import { aiDataGridGuideCopy, type AiArtifactKind } from './ai-datagrid-guide-copy'
 import { GuideNext } from './GuideNext'
 import { TableScroll } from './TableScroll'
-import './guide.css'
 
 function artifactPath(kind: AiArtifactKind, lang: Lang): string {
   switch (kind) {

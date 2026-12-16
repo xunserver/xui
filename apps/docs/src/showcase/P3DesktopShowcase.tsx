@@ -10,7 +10,6 @@ import {
   Toolbar,
 } from '@xunserver/xui'
 import type { Lang } from '../router'
-import './P3DesktopShowcase.css'
 
 const copy = {
   zh: {

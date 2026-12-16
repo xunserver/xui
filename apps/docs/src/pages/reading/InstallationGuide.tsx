@@ -13,7 +13,6 @@ import type { Lang } from '../../router'
 import { GuideNext } from './GuideNext'
 import { guideCopy } from './guide-copy'
 import { ThemePreview } from './ThemePreview'
-import './guide.css'
 
 function styleStep(id: string) {
   return STYLE_IMPORT_STEPS.find((step) => step.id === id)

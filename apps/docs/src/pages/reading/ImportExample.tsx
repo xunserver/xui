@@ -7,7 +7,6 @@ import {
 } from './code'
 import { readingStrings } from './dictionary'
 import type { Lang } from '../../router'
-import './reading.css'
 
 export function ImportExample({
   code,

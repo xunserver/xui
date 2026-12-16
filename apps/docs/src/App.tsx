@@ -4,6 +4,7 @@ import { getComponent, localizedName } from './docs'
 import { ui } from './i18n'
 import { hasSiteBase, siteRouteHref, stripBase } from './base'
 import { parseRoute, routePath, type Route } from './router'
+import { syncRouteStyles } from './routeStyles'
 import { ComponentsPage } from './pages/ComponentsPage'
 import { ComponentPage } from './pages/ComponentPage'
 import { GuidePage } from './pages/GuidePage'
@@ -145,6 +146,7 @@ export function App({ path }: { path: string }) {
     document.title = renderRouteTitle(location.pathname)
     document.documentElement.lang = route.lang === 'zh' ? 'zh-CN' : 'en'
     document.documentElement.dataset.xLang = route.lang
+    syncRouteStyles(location.pathname)
   }, [location.pathname, route.lang])
 
   useEffect(() => {

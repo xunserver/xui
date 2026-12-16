@@ -26,7 +26,6 @@ import {
   writeDensityPreference,
   writeThemePreference,
 } from '../preferences'
-import './P3WorkbenchShowcase.css'
 
 const PAGE_SIZE = 10
 

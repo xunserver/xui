@@ -11,7 +11,6 @@ import { guideCopy } from './guide-copy'
 import { ThemeForm } from './ThemeForm'
 import { ThemePreview } from './ThemePreview'
 import { TokenTable } from './TokenTable'
-import './guide.css'
 
 const CUSTOM_THEME_TOKENS: Record<string, string> = {
   '--x-background': '#071a17',

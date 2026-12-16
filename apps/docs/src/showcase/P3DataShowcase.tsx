@@ -15,7 +15,6 @@ import {
   Toolbar,
 } from '@xunserver/xui'
 import type { Lang } from '../router'
-import './P3DataShowcase.css'
 
 type RowStatus = 'running' | 'draft' | 'done' | 'pending' | 'failed'
 type ViewState = 'ready' | 'loading' | 'empty' | 'error'

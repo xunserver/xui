@@ -28,8 +28,6 @@ import {
   type PlaygroundWidth,
 } from './brand/PlaygroundControls'
 import type { Lang } from '../router'
-import '../showcase/showcase.css'
-import './brand/playground.css'
 
 const copy = {
   zh: {

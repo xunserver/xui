@@ -557,4 +557,35 @@ test.describe('P5 review group 3 regressions', () => {
     await expect(page.locator('.docs-shell')).toHaveAttribute('data-x-mobile-open', 'true')
     await expect(page.locator('.x-site-mobile-panel')).toHaveAttribute('data-x-open', 'true')
   })
+
+  test('route style sheets load shared and page CSS and SPA navigation adds route styles', async ({
+    page,
+  }) => {
+    await page.goto('/')
+    const hashes = async () =>
+      (
+        await page
+          .locator('link[data-x-route-style]')
+          .evaluateAll((links) =>
+            links.map((link) => link.getAttribute('data-x-route-style') ?? ''),
+          )
+      ).sort()
+    expect(await hashes()).toEqual(['base', 'home'])
+    await page.goto('/guides/ai/')
+    expect(await hashes()).toEqual(['base', 'guides'])
+    await page.goto('/components/')
+    expect(await hashes()).toEqual(['base', 'catalog'])
+    await page.goto('/')
+    await page.getByTestId('header-components').click()
+    await expect(page).toHaveURL(/\/components\/$/)
+    await expect(page.locator('link[data-x-route-style="catalog"]')).toHaveCount(1)
+    await expect(page.locator('link[data-x-route-style="home"]')).toHaveCount(1)
+    await expect
+      .poll(async () =>
+        page
+          .locator('.x-catalog')
+          .evaluate((element) => getComputedStyle(element).getPropertyValue('--x-catalog-rule').trim()),
+      )
+      .not.toBe('')
+  })
 })

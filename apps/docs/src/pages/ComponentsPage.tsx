@@ -17,7 +17,6 @@ import { ui } from '../i18n'
 import type { Lang } from '../router'
 import { catalogCopy } from './brand/catalog-copy'
 import { CatalogPreview } from './brand/CatalogPreview'
-import './brand/catalog.css'
 
 interface CatalogGroup {
   category: string

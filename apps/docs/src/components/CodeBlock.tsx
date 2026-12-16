@@ -8,7 +8,6 @@ import {
 } from '../pages/reading/code'
 import { readingStrings } from '../pages/reading/dictionary'
 import type { Lang } from '../router'
-import '../pages/reading/reading.css'
 
 function resolveLang(language: string | undefined, label: string): Lang {
   if (language === 'zh' || language === 'en') return language

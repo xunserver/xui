@@ -1,7 +1,6 @@
 import type { DocComponent } from '../docs'
 import { ui } from '../i18n'
 import type { Lang } from '../router'
-import '../pages/reading/component.css'
 
 export function StatusBadge({
   stability,

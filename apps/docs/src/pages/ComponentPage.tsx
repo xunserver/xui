@@ -25,8 +25,6 @@ import { TableScroll } from './reading/TableScroll'
 import { siteHref } from '../base'
 import { ui } from '../i18n'
 import type { Lang } from '../router'
-import './reading/component.css'
-import './reading/reading.css'
 
 const KEY_TOKEN =
   /^(?:Enter|Space|Tab|Escape|Home|End|PageUp|PageDown|Arrow|ArrowUp|ArrowDown|ArrowLeft|ArrowRight|Shift|Ctrl|Alt|Meta|Context menu key|Character keys|0-9)$/

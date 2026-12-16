@@ -36,7 +36,6 @@ import {
   type P4StatusKey,
   type P4StressRow,
 } from './p4-grid-data'
-import './P4GridShowcase.css'
 
 const numberFormat = new Intl.NumberFormat('en-US')
 const amountFormat = new Intl.NumberFormat('en-US', {

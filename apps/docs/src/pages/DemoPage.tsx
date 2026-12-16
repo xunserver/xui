@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react'
 import { siteHref } from '../base'
 import { ui } from '../i18n'
 import type { Lang } from '../router'
-import './DemoPage.css'
 
 type DemoStatus = 'loading' | 'ready' | 'failed'
 
@@ -98,12 +97,7 @@ export function DemoPage({ lang }: { lang: Lang }) {
   const strings = ui(lang)
   const pageCopy = copy[lang]
   const [status, setStatus] = useState<DemoStatus>('loading')
-  const [hydrated, setHydrated] = useState(false)
   const iframeRef = useRef<HTMLIFrameElement>(null)
-
-  useEffect(() => {
-    setHydrated(true)
-  }, [])
 
   useEffect(() => {
     const frame = iframeRef.current
@@ -256,11 +250,11 @@ export function DemoPage({ lang }: { lang: Lang }) {
         </p>
       </div>
 
-      {!hydrated ? (
+      <noscript>
         <p className="x-demo-noscript" data-testid="demo-noscript">
           {pageCopy.noscript}
         </p>
-      ) : null}
+      </noscript>
 
       <div className="x-demo-stage" data-testid="demo-stage" data-x-status={status}>
         <iframe

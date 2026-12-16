@@ -33,7 +33,6 @@ import {
   type XDate,
 } from '@xunserver/xui'
 import type { Lang } from '../router'
-import './P2OverlaysShowcase.css'
 
 type RowStatus = 'open' | 'filled' | 'cancelled'
 

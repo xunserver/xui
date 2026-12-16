@@ -5,7 +5,6 @@ import { ui } from '../i18n'
 import { readingStrings } from '../pages/reading/dictionary'
 import { TableScroll } from '../pages/reading/TableScroll'
 import type { Lang } from '../router'
-import '../pages/reading/reading.css'
 
 function NativeProps({ part, lang }: { part: DocPart; lang: Lang }) {
   const strings = ui(lang)

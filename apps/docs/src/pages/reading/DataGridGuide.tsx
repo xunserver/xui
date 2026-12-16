@@ -7,7 +7,6 @@ import type { Lang } from '../../router'
 import { aiDataGridGuideCopy } from './ai-datagrid-guide-copy'
 import { GuideNext } from './GuideNext'
 import { TableScroll } from './TableScroll'
-import './guide.css'
 
 const DATA_GRID_EXAMPLES = ['basic', 'columns', 'controlled', 'realtime', 'manual-sorting'] as const
 

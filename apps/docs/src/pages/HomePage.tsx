@@ -11,7 +11,6 @@ import { HomeGridDemo } from './brand/HomeGridDemo'
 import { HomeHighlights } from './brand/HomeHighlights'
 import { HomeThemePreview } from './brand/HomeThemePreview'
 import { HomeWorkbench } from './brand/HomeWorkbench'
-import './brand/home.css'
 
 const quickStartCode: Record<Lang, string> = {
   zh: `# 应用入口：安装、样式顺序（DataGrid 与 Tailwind 可选）与最小 Button（保存更改）

@@ -6,7 +6,6 @@ import { exampleComponent, exampleSource } from '../docs'
 import { siteHref } from '../base'
 import { ui } from '../i18n'
 import type { Lang } from '../router'
-import '../pages/reading/reading.css'
 
 const WIDE_EXAMPLES = new Set(['table', 'data-grid', 'panel', 'resizable', 'toolbar'])
 

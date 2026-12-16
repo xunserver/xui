@@ -1,12 +1,19 @@
 import { StrictMode } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import { App } from './App'
+
+if (import.meta.env.DEV) {
+  void Promise.all([
+    import('./route-styles/base.css'),
+    import('./route-styles/home.css'),
+    import('./route-styles/catalog.css'),
+    import('./route-styles/detail.css'),
+    import('./route-styles/guides.css'),
+    import('./route-styles/design-system.css'),
+    import('./route-styles/live-demo.css'),
+  ])
+}
 import { stripBase } from './base'
-import '@xunserver/xui/theme/trading-dark.css'
-import '@xunserver/xui/theme/trading-light.css'
-import '@xunserver/xui/styles.css'
-import '@xunserver/xui/data-grid/styles.css'
-import './styles.css'
 
 function storageAvailable(storage: Storage): boolean {
   const probe = '__docs_storage_probe__'

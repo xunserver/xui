@@ -2,6 +2,7 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
+import { resolve } from 'node:path'
 
 const repoRoot = fileURLToPath(new URL('../..', import.meta.url))
 const examplesRoot = fileURLToPath(new URL('../../docs/components/examples', import.meta.url))
@@ -19,7 +20,7 @@ function isValidUtcIso(value: string | undefined): value is string {
   )
 }
 
-export default defineConfig(({ command }) => {
+export default defineConfig(({ command, isSsrBuild }) => {
   const isBuild = command === 'build'
   const envBuildTime = process.env.X_DOCS_BUILD_TIME?.trim()
   if (isBuild && !isValidUtcIso(envBuildTime)) {
@@ -55,6 +56,22 @@ export default defineConfig(({ command }) => {
     build: {
       outDir: 'dist',
       emptyOutDir: true,
+      manifest: isBuild && !isSsrBuild,
+      rollupOptions:
+        isBuild && !isSsrBuild
+          ? {
+              input: {
+                main: resolve(repoRoot, 'apps/docs/index.html'),
+                'route-base': resolve(repoRoot, 'apps/docs/src/route-styles/base.css'),
+                'route-home': resolve(repoRoot, 'apps/docs/src/route-styles/home.css'),
+                'route-catalog': resolve(repoRoot, 'apps/docs/src/route-styles/catalog.css'),
+                'route-detail': resolve(repoRoot, 'apps/docs/src/route-styles/detail.css'),
+                'route-guides': resolve(repoRoot, 'apps/docs/src/route-styles/guides.css'),
+                'route-design-system': resolve(repoRoot, 'apps/docs/src/route-styles/design-system.css'),
+                'route-live-demo': resolve(repoRoot, 'apps/docs/src/route-styles/live-demo.css'),
+              },
+            }
+          : undefined,
     },
     ssr: {
       noExternal: ['@xunserver/xui', '@xunserver/xui/data-grid', '@xunserver/xui/theme.css', '@xunserver/xui/tailwind'],

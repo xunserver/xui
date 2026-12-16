@@ -25,7 +25,6 @@ import {
   useToast,
 } from '@xunserver/xui'
 import type { Lang } from '../router'
-import './P3NavigationShowcase.css'
 
 const copy = {
   zh: {

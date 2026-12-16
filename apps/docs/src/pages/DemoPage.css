@@ -85,12 +85,14 @@
 }
 
 .x-demo-status {
-  flex: 0 0 auto;
+  flex: 0 0 17em;
+  width: 17em;
   margin: 0;
   color: var(--x-muted-foreground);
   font-size: 12px;
   font-variant-numeric: tabular-nums;
   line-height: 1.5;
+  text-align: end;
 }
 
 .x-demo-status[data-x-status='ready'] {
