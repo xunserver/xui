@@ -14,13 +14,13 @@ import {
   showcaseCategoryPath,
   type DocComponent,
 } from '../docs'
-import { CodeBlock } from '../components/CodeBlock'
 import { ExampleFrame } from '../components/ExampleFrame'
 import { PropsTable } from '../components/PropsTable'
 import { StatusBadge } from '../components/StatusBadge'
 import { TableOfContents, type TocItem } from '../components/TableOfContents'
 import { NotFoundPage } from './NotFoundPage'
 import { readingStrings } from './reading/dictionary'
+import { ImportExample } from './reading/ImportExample'
 import { TableScroll } from './reading/TableScroll'
 import { siteHref } from '../base'
 import { ui } from '../i18n'
@@ -72,18 +72,14 @@ function KeyboardKeys({ keys }: { keys: string }) {
   )
 }
 
-function importDetails(component: DocComponent): { symbol: string; specifier: string; statement: string } {
+function importStatement(component: DocComponent): string {
   const namespaced = component.parts.some((part) => part.name.startsWith(`${component.name}.`))
   const partName = component.parts[0]?.name
   const symbol = namespaced || partName === undefined ? component.name : partName
   const specifier = component.imports.includes('@xunserver/xui')
     ? '@xunserver/xui'
     : (component.imports[0] ?? component.importPath)
-  return {
-    symbol,
-    specifier,
-    statement: `import { ${symbol} } from '${specifier}'`,
-  }
+  return `import { ${symbol} } from '${specifier}'`
 }
 
 function ComponentBreadcrumb({ component, lang }: { component: DocComponent; lang: Lang }) {
@@ -242,7 +238,7 @@ export function ComponentPage({ slug, lang }: { slug: string; lang: Lang }) {
   const related = component.related
     .map((relatedSlug) => getComponent(relatedSlug))
     .filter((relatedComponent): relatedComponent is DocComponent => relatedComponent !== undefined)
-  const importInfo = importDetails(component)
+  const importCode = importStatement(component)
   const markdownHref = siteHref(
     lang === 'en'
       ? `/docs/components/en/${component.slug}.md`
@@ -290,15 +286,12 @@ export function ComponentPage({ slug, lang }: { slug: string; lang: Lang }) {
           </div>
           <div className="x-component-tools">
             <div className="x-component-import">
-              <CodeBlock
-                code={importInfo.statement}
+              <ImportExample
+                code={importCode}
                 label={reading.importExample}
                 copyLabel={strings.copyCode}
                 copiedLabel={strings.copied}
                 testId="docs-import"
-                language="tsx"
-                showLineNumbers={false}
-                focusablePre={false}
                 lang={lang}
               />
             </div>
