@@ -53,6 +53,30 @@
   </head>
   <body>
     <div id="root"></div>
+    <script>
+      // Keep the prerendered theme toggle consistent with the inline theme
+      // restored in <head>, whether or not the client bundle can hydrate.
+      (function () {
+        try {
+          var root = document.documentElement
+          var toggle = document.querySelector('[data-testid="docs-theme-toggle"]')
+          if (!toggle) return
+          var isLight = root.dataset.xTheme === 'trading-light'
+          var label = toggle.getAttribute(
+            isLight ? 'data-theme-next-dark' : 'data-theme-next-light',
+          )
+          var action = toggle.getAttribute('data-theme-action')
+          var text = toggle.querySelector('.x-site-toggle-label')
+          if (!label || !action || !text) return
+          text.textContent = label
+          toggle.setAttribute('aria-label', label + ' — ' + action)
+          toggle.setAttribute('title', label + ' — ' + action)
+          toggle.setAttribute('aria-pressed', isLight ? 'true' : 'false')
+        } catch (error) {
+          // Keep the static dark default if the DOM cannot be updated.
+        }
+      })()
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

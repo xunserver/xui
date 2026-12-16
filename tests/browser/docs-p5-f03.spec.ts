@@ -125,6 +125,52 @@ test.describe('F03 shell layouts and navigation', () => {
     await expect(page.getByTestId('not-found-page')).toBeVisible()
   })
 
+  test('wide layout sidebar variables frame the playground controls and DataGrid scene navigation', async ({
+    page,
+  }) => {
+    await setPreferences(page)
+    for (const width of [1280, 1440, 1920]) {
+      await page.setViewportSize({ width, height: 900 })
+      await page.goto('/design-system/')
+      await expect(page.locator('.docs-shell')).toHaveAttribute('data-layout', 'wide')
+      const metrics = await page.evaluate(() => {
+        const shell = document.querySelector<HTMLElement>('.docs-shell')
+        const main = document.querySelector<HTMLElement>('main#main')
+        const controls = document.querySelector<HTMLElement>('[data-testid="playground-controls"]')
+        const categories = document.querySelector<HTMLElement>('[data-testid="p3-section-nav"]')
+        const scenes = document.querySelector<HTMLElement>('#grid-scene-nav')
+        if (shell === null || main === null || controls === null || categories === null || scenes === null) {
+          throw new Error('missing wide layout anchors')
+        }
+        const rect = (element: Element) => {
+          const box = element.getBoundingClientRect()
+          return { left: box.left, right: box.right, width: box.width }
+        }
+        return {
+          sidebar: getComputedStyle(shell).getPropertyValue('--docs-sidebar').trim(),
+          main: rect(main),
+          controls: rect(controls),
+          categories: rect(categories),
+          scenes: rect(scenes),
+          scrollWidth: document.documentElement.scrollWidth,
+          clientWidth: document.documentElement.clientWidth,
+        }
+      })
+      expect(metrics.sidebar, `${width}px --docs-sidebar`).toBe('64px')
+      expect(metrics.main.width, `${width}px main max width`).toBeLessThanOrEqual(1500)
+      for (const [name, box] of [
+        ['controls', metrics.controls],
+        ['category nav', metrics.categories],
+        ['scene nav', metrics.scenes],
+      ] as const) {
+        expect(box.width, `${width}px ${name} width`).toBeGreaterThan(0)
+        expect(box.left, `${width}px ${name} left`).toBeGreaterThanOrEqual(metrics.main.left - 1)
+        expect(box.right, `${width}px ${name} right`).toBeLessThanOrEqual(metrics.main.right + 1)
+      }
+      expect(metrics.scrollWidth, `${width}px overflow`).toBeLessThanOrEqual(metrics.clientWidth + 1)
+    }
+  })
+
   test('updates title, lang, and aria-current on every route family', async ({ page }) => {
     await setPreferences(page)
     const routes = [
@@ -232,6 +278,40 @@ test.describe('F03 shell layouts and navigation', () => {
     }
   })
 
+  test('DataGrid detail sidebar exposes one current component link and one guide link', async ({
+    page,
+  }) => {
+    await setPreferences(page)
+    await page.goto('/components/data-grid/')
+    const sidebar = page.locator('.docs-sidebar')
+    const links = await sidebar.locator('.docs-nav a').evaluateAll((anchors) =>
+      anchors.map((anchor) => ({
+        href: anchor.getAttribute('href') ?? '',
+        text: (anchor.textContent ?? '').replace(/\s+/g, ' ').trim(),
+        current: anchor.getAttribute('aria-current'),
+        testId: anchor.getAttribute('data-testid') ?? '',
+      })),
+    )
+    const componentLinks = links.filter((link) => link.href === '/components/data-grid/')
+    expect(componentLinks).toEqual([
+      {
+        href: '/components/data-grid/',
+        text: '数据网格beta',
+        current: 'page',
+        testId: 'nav-data-grid',
+      },
+    ])
+    expect(links.filter((link) => link.href === '/guides/data-grid/')).toEqual([
+      {
+        href: '/guides/data-grid/',
+        text: 'DataGrid',
+        current: null,
+        testId: '',
+      },
+    ])
+    await expect(sidebar.locator('.docs-nav a[aria-current="page"]')).toHaveCount(1)
+  })
+
   test('search keeps groups, trims and folds case, counts results, clears, and resets on route or language changes', async ({
     page,
   }) => {
@@ -286,6 +366,50 @@ test.describe('F03 shell layouts and navigation', () => {
     await expect(page).toHaveURL(/\/en\/components\/field\/$/)
     await expect(search).toHaveValue('')
     await expect(page.getByTestId('nav-category-actions')).toBeVisible()
+  })
+
+  test('narrow menu, footer, navigation search, and page-local searches stay independent', async ({
+    page,
+  }) => {
+    await setPreferences(page)
+    await page.setViewportSize({ width: 390, height: 844 })
+
+    await page.goto('/components/')
+    const catalogSearch = page.getByTestId('catalog-search')
+    await catalogSearch.fill('Button')
+    await expect(page.getByTestId('catalog-search-status')).toHaveText('找到 5 个组件')
+    await expect(page.locator('a[data-catalog-link]')).toHaveCount(5)
+    let navSearch = page.getByTestId('docs-nav-search')
+    await expect(navSearch).toBeHidden()
+    await page.getByTestId('docs-mobile-nav').click()
+    await expect(navSearch).toBeVisible()
+    await navSearch.fill('dialog')
+    await expect(page.getByTestId('nav-dialog')).toBeVisible()
+    await expect(page.getByTestId('nav-button')).toBeHidden()
+    await expect(catalogSearch).toHaveValue('Button')
+    await expect(page.getByTestId('catalog-search-status')).toHaveText('找到 5 个组件')
+    await expect(page.locator('a[data-catalog-link]')).toHaveCount(5)
+    await expect(page.locator('.docs-footer')).toBeVisible()
+    await page.keyboard.press('Escape')
+    await expect(navSearch).toBeHidden()
+    await expect(catalogSearch).toHaveValue('Button')
+    await expect(page.locator('a[data-catalog-link]')).toHaveCount(5)
+    await expectNoHorizontalOverflow(page, 'catalog 390 after menu')
+
+    await page.goto('/design-system/')
+    const dataSearch = page.getByTestId('p3-data-search')
+    await dataSearch.fill('ORD')
+    await page.evaluate(() => window.scrollTo(0, 0))
+    navSearch = page.getByTestId('docs-nav-search')
+    await page.getByTestId('docs-mobile-nav').click()
+    await navSearch.fill('dialog')
+    await expect(page.getByTestId('nav-dialog')).toBeVisible()
+    await expect(dataSearch).toHaveValue('ORD')
+    await page.keyboard.press('Escape')
+    await expect(navSearch).toBeHidden()
+    await expect(dataSearch).toHaveValue('ORD')
+    await expect(page.locator('.docs-footer')).toBeVisible()
+    await expectNoHorizontalOverflow(page, 'design-system 390 after menu')
   })
 
   test('mobile menu opens, closes with Escape and restores focus, clears search, and closes after choosing a link', async ({
@@ -387,6 +511,23 @@ test.describe('F03 shell layouts and navigation', () => {
     expect(await page.locator('.docs-sidebar').evaluate((element) => element.scrollTop)).toBe(
       sidebarScroll,
     )
+  })
+
+  test('prerendered theme toggle label matches the inline-restored theme without hydration', async ({
+    page,
+  }) => {
+    await setPreferences(page, { theme: 'trading-light', lang: 'zh' })
+    await page.route('**/assets/*.js', (route) => route.abort())
+    await page.goto('/', { waitUntil: 'domcontentloaded' })
+    await expect(page.locator('html')).toHaveAttribute('data-x-theme', 'trading-light')
+    expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe(
+      'rgb(247, 248, 250)',
+    )
+    const toggle = page.getByTestId('docs-theme-toggle')
+    await expect(toggle).toHaveText('深色主题')
+    await expect(toggle).toHaveAttribute('aria-label', '深色主题 — 切换主题')
+    await expect(toggle).toHaveAttribute('title', '深色主题 — 切换主题')
+    await expect(toggle).toHaveAttribute('aria-pressed', 'true')
   })
 
   test('320/390 layouts avoid page-level horizontal overflow and mobile header items do not overlap', async ({

@@ -1795,6 +1795,18 @@ body {
   height: 14px;
 }
 
+.x-site-theme-icon-light {
+  display: none;
+}
+
+html[data-x-theme='trading-light'] .x-site-theme-icon-dark {
+  display: none;
+}
+
+html[data-x-theme='trading-light'] .x-site-theme-icon-light {
+  display: block;
+}
+
 .x-site-toggle-label {
   font-size: 12px;
 }
