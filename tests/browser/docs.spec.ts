@@ -40,7 +40,8 @@ test.describe('docs site', () => {
           const target = (await link.boundingBox())!
           expect(target.x + target.width + 4).toBeLessThan(card.x + card.width)
           await link.press('Enter')
-          await expect(page).toHaveURL(/#components$/)
+          await expect(page).toHaveURL(/#main$/)
+          await expect(page.locator('#main')).toHaveCount(1)
           await link.click()
           expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
         })
