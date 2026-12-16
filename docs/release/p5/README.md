@@ -1,8 +1,24 @@
-# XUI 2.0 P5 冻结版本证据索引（F06）
+# XUI 2.0 P5 冻结版本证据索引（评审修复冻结 9199af8e）
 
-本目录记录 P5 最终验收证据与复验入口。**产品版本冻结于 `3b878ba76f46a02558e7db1f101c4f7a8934b519`**；本目录及其报告提交只作为证据索引，不替换产品版本标识。
+本目录记录 P5 最终验收证据与复验入口。**当前产品版本冻结于 `9199af8e04c067e342cc641d86d85bba49ab1085`（2026-12-16 评审修复后冻结）**；上一 F06 产品冻结为 `3b878ba76f46a02558e7db1f101c4f7a8934b519`，其证据保留为历史/未重采基准。24 个评审问题单的逐单修复、测试、截图与适用性说明见 [REVIEW-FIXES.md](REVIEW-FIXES.md)。
 
-## 1. 版本与构建标识
+> **评审修复摘要（当前冻结 `9199af8e`）**：修复/关闭 `#166–#169`、`#172`、`#174–#180`、`#182`、`#184–#189` 共 19 个问题单；`#170/#171/#183` 公开组件问题转 P6（无 P5 代码改动）；`#173` 跨 iframe 地标误报不修并说明；`#181` 查明公开组件自包含问题、补消费者对照测试并转 P6 建议；`#179` 去除主 JS 重复/未用 eager 加载、按路由拆 CSS、修复 live-demo CLS，同脚本冷暖各 5 轮复测。详细提交、命令结果与新证据路径见 [REVIEW-FIXES.md](REVIEW-FIXES.md) 与本文件末尾「评审修复后复核」章节。
+
+## 0. 当前评审修复冻结（`9199af8e`）
+
+| 项目 | 值 |
+| --- | --- |
+| 产品提交 | `9199af8e04c067e342cc641d86d85bba49ab1085`（`feat/p5-site`，2026-12-16；含全部评审修复与测试收口） |
+| 上一冻结 | `3b878ba76f46a02558e7db1f101c4f7a8934b519`（F06；全量旧截图/扫描证据来源） |
+| 基线 | `906f41f75bed6276a2c315772302c5060f478bd9` |
+| PR | https://github.com/xunserver/xui/pull/165（未合并、未发布 npm） |
+| manifest `sourceHash` | `sha256:c289716f23fc1e2bd940402ef17310af806d5741f595021d45d39490dd26c5c7` |
+| 清单/路由 | 49 组件（48 Core + 1 DataGrid beta）、134 示例、30 token、双语；114 generated routes、116 prerender 页面；`site-dist` 118 HTML、369 文件、15,953,109 字节 |
+| 关键产物 | `assets/main-Bw8VEdbQ.js` 2,229,780B；`assets/route-base-BeJF410d.css` 144,977B；路由样式 `route-home-tM8PXZxB.css` 20,052B、`route-catalog-Dkl5fLIV.css` 28,192B、`route-detail-CXof97t8.css` 23,482B、`route-guides-BbrkijTc.css` 37,410B、`route-design-system-Cuvii01V.css` 70,354B、`route-live-demo-GAOF7XQs.css` 3,917B；字体 592,556B + 603,844B |
+| 关键 SHA-256 | `site-dist/index.html` `f0706ead55578019125d6aa9a84df7fc7e52747b86eae28709e62b14f6ef6ae1`（104,943B）；`404.html` `726c375853c20fabe0581409a8a029f816d1a98217150fdc2504c6acc858ab97`（3,148B）；`components.json` 与 `apps/docs/public/components.json` 一致；各资产 SHA-256 见 `/var/tmp/xui-p5-fix-9199af8e/site-stats.json` 与 `REVIEW-FIXES.md` |
+| 复验日志 | §8 各命令日志 `/var/tmp/xui-p5-fix-51373caf/logs/seq-*.log`；最终性能 5 轮数据 `/var/tmp/xui-p5-fix-9199af8e/performance/` |
+
+## 1. F06 原冻结 `3b878ba7` 版本与构建标识（历史）
 
 | 项目 | 值 |
 | --- | --- |

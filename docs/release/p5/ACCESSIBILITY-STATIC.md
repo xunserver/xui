@@ -1,5 +1,11 @@
 # 可访问性与静态读取（冻结提交 3b878ba7）
 
+> **评审修复后更新（产品提交 `9199af8e`）**
+> - 本轮修复并回归通过的 axe 项：`#185/#175/#189` Breadcrumb/Pagination 示例与文档面包屑名称唯一；`#176/#187` Toast 自管理示例单 viewport/唯一 label；`#177/#188` Skeleton 示例 `role=status` 允许 aria-label；`#172` 终端 OrderEntry form 移除不允许 `role=region`（独立与 iframe）；`#174` design-system 展厅 Accordion/Breadcrumb/Pagination/场景区地标唯一。对应测试见 `tests/browser/docs-p5-review-fixes.spec.ts`（zh/en 全规则 `AxeBuilder` 0 违规）、`tests/browser/trading-terminal-axe.spec.ts`（6 passed）。
+> - `#181` 消费者一致性：根因是公开 `.x-input` 未声明 `box-sizing:border-box`（无 reset 消费者 content-box 叠加 UA padding/border 2+2px）与 `.x-dialog-content` 未声明 `line-height`（继承宿主 body 1.45 vs normal）；站点无组件专属外观覆盖，未改公开包，新增 `phase-8-consumer-parity.spec.ts`（no-tailwind 1 passed）并把公开组件自包含建议转 P6。
+> - 不修/转 P6：`#173` 跨 iframe 同名地标（站点外壳与终端各自文档正常，axe 跨文档误报）；`#170/#171/#183` 公开 Tooltip/Select 既有问题；详情见 issue 评论。
+> - 下方 52 页 axe 表与对比度/no-JS 证据采集于 `3b878ba7`，对应修复后的逐页全规则扫描与回归由上述测试补充；路由/组件/主题契约与键盘/DOM 语义未删除，旧基线对比保留作历史。
+
 ## 1. axe 前后差集（全默认规则，52 页/构建）
 
 扫描范围：首页、目录、Button、Dialog、Tooltip、Table、DataGrid 详情、installation/theming/ai/data-grid 四指南、design-system、live-demo；语言 zh/en × 主题 trading-dark/light = 13×2×2 = 52 页面视图。基线构建在只读工作区的既有 `site-dist`（`906f41f7`）；当前为冻结提交 `3b878ba7` 的 `site-dist`；均在 1440×900、默认密度、各自 `node scripts/site/preview.mjs` 上跑 `AxeBuilder(...).analyze()`（未加 tag 过滤，包含 `landmark-unique`）。原始数据与日志：`E/logs/xui-p5-f05-axe-scan-all.log`（修复前当前）、`E/logs/xui-p5-f05-axe-scan-all-after.log`（修复后当前）、`E/logs/xui-p5-f05-axe-baseline.json`、`E/logs/xui-p5-f05-axe-current.json`。

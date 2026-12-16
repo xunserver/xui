@@ -1,5 +1,14 @@
 # P5 逐项验收记录（产品提交 3b878ba76f46a02558e7db1f101c4f7a8934b519）
 
+> **评审修复复核（2026-12-16，产品提交 `9199af8e`，上一 F06 冻结 `3b878ba7`）**
+>
+> 本文件以下的 23 行验收证据采集于 F06 冻结提交 `3b878ba7`；本轮 24 个评审问题单（#166–#189）的修复提交、逐单结论、回归命令与证据见 [REVIEW-FIXES.md](REVIEW-FIXES.md)。受影响验收项复核如下：
+> - **G05 / G03（#180/#184）**：AI 指南生成全文改为 `details` 默认折叠、展开后进入正常文档流；无嵌套滚动，全文仍静态 SSR、无 JS 原生展开可读，原始 links 保留；`docs-p5-r04.spec.ts` 8 passed + 新回归通过。
+> - **CP02（#186/#187/#176）**：Resizable 示例/展厅 DOM id 唯一且 `aria-controls` 指向本示例；Toast 每例仅 1 个 viewport、4 个唯一标签（zh/en）；回归通过。
+> - **CP05 / §9 无障碍（#185/#189/#175/#177/#188/#187/#172/#174/#181）**：Breadcrumb/Pagination/Toast/Skeleton 详情页 zh/en 全规则 axe 0 违规；终端示例 `order-entry` form 去掉不允许的 `role=region`，独立与 iframe `aria-allowed-role` 0 违规；design-system `landmark-unique` 0 违规；`phase-8-consumer-parity.spec.ts --project=no-tailwind` 1 passed（#181 最小差异结论见 issue 转 P6，未改公开包）。`#170/#171/#173/#183` 不修理由见各自 issue；`#173` 为跨 iframe 地标误报。
+> - **CP02 / F03 / R01–R04 / B01–B04 / H04（#166/#167/#168/#169/#178/#182/#179）**：主题/密度存储写入失败状态与静态首绘标签、同页 hash/query 语言切换、双前缀未知路径、站点自定义 `data-x-*`、Dialog/Drawer 滚动示例、首屏性能均在 `docs-p5-review-fixes.spec.ts`/`tests/site/p5-review-fixes.spec.ts` 与 §8 复跑中通过；性能与 live-demo CLS 复测见 `PERFORMANCE.md`。
+> - **旧证据适用性**：全量截图/静态扫描/无 JS 路由读取未全部重采，仍来自 `3b878ba7`；未改动路由、锚点、组件/示例数量与主题契约，受影响视觉页的新实图见 `/var/tmp/xui-p5-fix-<提交号>/`，旧矩阵其余页面作为回归参照；本轮修复后的 §8 命令结果见 `README.md`。
+
 证据根：`E = /var/tmp/xui-p5-f06-evidence-3b878ba7/`。测试日志为 `E/logs/xui-p5-f05-seq-08-test-browser.log`（`pnpm test:browser`：856 passed / 975 skipped，10.9m，exit 0）等；完整命令结果见 `README.md`。所有条目均在冻结提交 `3b878ba76f46a02558e7db1f101c4f7a8934b519` 的 `site-dist` 上采集。
 
 ## 覆盖口径与总览
