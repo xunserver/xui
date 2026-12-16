@@ -103,7 +103,7 @@ export function CodeBlock({
       />
       <span
         className="docs-visually-hidden x-code-status"
-        role="status"
+        role={feedback.copied ? 'status' : undefined}
         aria-live="polite"
         aria-atomic="true"
         data-testid={`${testId}-status`}

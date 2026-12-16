@@ -468,3 +468,111 @@ test.describe('R01 example frame reading experience', () => {
     await context.close()
   })
 })
+
+test.describe('R01 Markdown reading typography', () => {
+  test('Markdown uses technical typography and shares the code reading surface', async ({
+    page,
+    context,
+  }) => {
+    await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+    await prepare(page)
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto('/en/guides/ai/')
+
+    const markdown = page.locator('.x-markdown')
+    await expect(markdown).toBeVisible()
+    await expect(page.locator('h1')).toHaveCount(1)
+    await expect(markdown.locator('h1')).toHaveCount(0)
+    expect(await markdown.locator('h2').count()).toBeGreaterThan(0)
+    await expect(markdown.locator('blockquote')).toBeVisible()
+    await expect(markdown.locator('table')).toBeVisible()
+    await expect(markdown.locator('ul li').first()).toBeVisible()
+    await expect(markdown.locator('code').first()).toBeVisible()
+
+    const headingSizes = await markdown.locator('h2, h3').evaluateAll((elements) =>
+      elements.map((element) => Number.parseFloat(getComputedStyle(element).fontSize)),
+    )
+    expect(Math.max(...headingSizes)).toBeLessThanOrEqual(28)
+    expect(Math.min(...headingSizes)).toBeGreaterThanOrEqual(15)
+
+    const paragraph = markdown.locator('p').first()
+    const paragraphSize = await paragraph.evaluate((element) =>
+      Number.parseFloat(getComputedStyle(element).fontSize),
+    )
+    expect(paragraphSize).toBeGreaterThanOrEqual(14)
+    expect(paragraphSize).toBeLessThanOrEqual(16)
+
+    const link = markdown.locator('a[href^="/docs/"]').first()
+    await expect(link).toBeVisible()
+    const linkStyles = await link.evaluate((element) => {
+      const style = getComputedStyle(element)
+      const parent = element.closest('p, li, td, th') ?? element.parentElement
+      return {
+        color: style.color,
+        decoration: style.textDecorationLine,
+        textColor: parent === null ? '' : getComputedStyle(parent).color,
+      }
+    })
+    expect(linkStyles.decoration).toContain('underline')
+    expect(linkStyles.color).not.toBe(linkStyles.textColor)
+    await link.hover()
+    await expect
+      .poll(() => link.evaluate((element) => getComputedStyle(element).color))
+      .not.toBe(linkStyles.color)
+    await link.focus()
+    await page.keyboard.press('Tab')
+    await page.keyboard.press('Shift+Tab')
+    await expect(link).toBeFocused()
+    expect(await link.evaluate((element) => getComputedStyle(element).outlineStyle)).toBe('solid')
+
+    const codeBlock = markdown.locator('.docs-code-block').first()
+    await expect(codeBlock).toBeVisible()
+    await expect(codeBlock.locator('.x-code-language')).toContainText(/bash/i)
+    const pre = codeBlock.locator('pre')
+    await expect(pre).toHaveAttribute('role', 'region')
+    await expect(pre).toHaveAttribute('tabindex', '0')
+    const preStyle = await pre.evaluate((element) => {
+      const style = getComputedStyle(element)
+      const fontSize = Number.parseFloat(style.fontSize)
+      const lineHeight = Number.parseFloat(style.lineHeight)
+      return { fontSize, ratio: lineHeight / fontSize }
+    })
+    expect(preStyle.fontSize).toBeGreaterThanOrEqual(12)
+    expect(preStyle.fontSize).toBeLessThanOrEqual(13)
+    expect(preStyle.ratio).toBeGreaterThanOrEqual(1.5)
+    expect(preStyle.ratio).toBeLessThanOrEqual(1.7)
+    const code = pre.locator('code')
+    expect(await code.textContent()).toBe('pnpm add @xunserver/xui')
+    await expect(pre.locator('.x-code-gutter')).toHaveAttribute('aria-hidden', 'true')
+    const copy = codeBlock.getByRole('button')
+    await copy.click()
+    await expect(copy).toHaveText('Copied')
+    await expect(codeBlock.getByRole('status')).toContainText('Copied')
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
+      'pnpm add @xunserver/xui',
+    )
+  })
+
+  test('Markdown fenced blocks keep their language label and exact source in both languages', async ({
+    page,
+    context,
+  }) => {
+    await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+    await prepare(page)
+    await page.goto('/guides/data-grid/')
+
+    const markdown = page.locator('.x-markdown')
+    await expect(markdown).toBeVisible()
+    const codeBlock = markdown.locator('.docs-code-block').first()
+    await expect(codeBlock).toBeVisible()
+    await expect(codeBlock).toContainText(/css/i)
+    const code = codeBlock.locator('pre code')
+    const raw = await code.textContent()
+    expect(raw).toContain('@import "@xunserver/xui/theme/trading-dark.css";')
+    expect(raw).toContain('@import "@xunserver/xui/styles.css";')
+    const copy = codeBlock.getByRole('button')
+    await copy.click()
+    await expect(copy).toHaveText('已复制')
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(raw)
+  })
+})

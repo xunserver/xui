@@ -10,6 +10,7 @@ export interface ReadingStrings {
   examplePreview: string
   codeLabel: string
   copyFallbackHint: string
+  tableLabel: string
 }
 
 const strings: Record<Lang, ReadingStrings> = {
@@ -23,6 +24,7 @@ const strings: Record<Lang, ReadingStrings> = {
     examplePreview: '示例预览',
     codeLabel: '代码',
     copyFallbackHint: '已为你选中代码，可按 Ctrl+C 或 ⌘C 手动复制。',
+    tableLabel: '表格',
   },
   en: {
     viewSource: 'View source',
@@ -36,6 +38,7 @@ const strings: Record<Lang, ReadingStrings> = {
     examplePreview: 'Example preview',
     codeLabel: 'Code',
     copyFallbackHint: 'The code is selected; press Ctrl+C or ⌘C to copy it manually.',
+    tableLabel: 'Table',
   },
 }
 

@@ -434,3 +434,194 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Markdown reading typography: technical documentation scale, continuous
+   surfaces, and the same code block language as examples. */
+.x-markdown {
+  color: var(--x-foreground);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.x-markdown > :first-child {
+  margin-top: 0;
+}
+
+.x-markdown h1,
+.x-markdown h2,
+.x-markdown h3,
+.x-markdown h4 {
+  color: var(--x-foreground);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+}
+
+.x-markdown h1 {
+  margin: 0 0 12px;
+  font-size: 30px;
+}
+
+.x-markdown h2 {
+  margin: 32px 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--docs-divider);
+  font-size: 22px;
+}
+
+.x-markdown h3 {
+  margin: 24px 0 8px;
+  font-size: 17px;
+}
+
+.x-markdown h4 {
+  margin: 18px 0 6px;
+  font-size: 15px;
+}
+
+.x-markdown p {
+  max-width: 78ch;
+  margin: 0 0 12px;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.x-markdown ul,
+.x-markdown ol {
+  max-width: 78ch;
+  margin: 0 0 14px;
+  padding-left: 1.35em;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.x-markdown li {
+  margin-bottom: 4px;
+}
+
+.x-markdown li > ul,
+.x-markdown li > ol {
+  margin-top: 4px;
+  margin-bottom: 0;
+}
+
+.x-markdown li::marker {
+  color: var(--x-muted-foreground);
+}
+
+.x-markdown strong {
+  color: var(--x-foreground);
+  font-weight: 600;
+}
+
+.x-markdown a {
+  color: var(--x-info);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+  transition: color var(--x-duration-fast) var(--x-ease-standard);
+}
+
+.x-markdown a:hover {
+  color: var(--x-foreground);
+  text-decoration-thickness: 2px;
+}
+
+.x-markdown a:focus-visible {
+  border-radius: var(--x-radius-xs);
+  outline: 2px solid var(--x-focus-ring);
+  outline-offset: 2px;
+}
+
+.x-markdown blockquote {
+  max-width: 78ch;
+  margin: 16px 0;
+  padding: 10px 14px;
+  border-left: 3px solid color-mix(in srgb, var(--x-primary) 52%, var(--x-border));
+  border-radius: 0 var(--x-radius-control) var(--x-radius-control) 0;
+  background: var(--x-surface);
+  color: var(--x-muted-foreground);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.x-markdown blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.x-markdown :not(pre) > code {
+  padding: 0.1em 0.35em;
+  border: 1px solid var(--docs-divider);
+  border-radius: var(--x-radius-xs);
+  background: var(--x-surface-sunken);
+  color: var(--x-foreground);
+  font-family: var(--docs-font-mono);
+  font-size: 0.86em;
+  white-space: break-spaces;
+}
+
+.x-markdown .docs-code-block {
+  margin-block: var(--x-space-4);
+}
+
+.x-markdown-table-scroll {
+  max-width: 100%;
+  margin: 0 0 16px;
+  overflow-x: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--docs-divider);
+  border-radius: var(--x-radius-surface);
+  scrollbar-color: var(--docs-divider) transparent;
+  scrollbar-width: thin;
+}
+
+.x-markdown-table-scroll:focus-visible {
+  outline: 2px solid var(--x-focus-ring);
+  outline-offset: 2px;
+}
+
+.x-markdown .x-markdown-table-scroll table {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.x-markdown .x-markdown-table-scroll th,
+.x-markdown .x-markdown-table-scroll td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--docs-divider);
+  text-align: left;
+  vertical-align: top;
+}
+
+.x-markdown .x-markdown-table-scroll thead th {
+  background: var(--x-surface-sunken);
+  color: var(--x-muted-foreground);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.x-markdown .x-markdown-table-scroll tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.x-markdown hr {
+  margin: 24px 0;
+  border: 0;
+  border-top: 1px solid var(--docs-divider);
+}
+
+.x-markdown img {
+  max-width: 100%;
+  height: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .x-markdown a {
+    transition-duration: 0.01ms !important;
+  }
+}
