@@ -3,7 +3,7 @@ import { Breadcrumb } from '@xunserver/xui'
 export default function BreadcrumbBasic() {
   return (
     <div data-testid="example-breadcrumb-basic">
-      <Breadcrumb.Root>
+      <Breadcrumb.Root aria-label="Breadcrumb: basic path">
         <Breadcrumb.List>
           <Breadcrumb.Item>
             <Breadcrumb.Link href="#workspace">Workspace</Breadcrumb.Link>

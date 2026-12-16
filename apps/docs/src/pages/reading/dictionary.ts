@@ -12,6 +12,7 @@ export interface ReadingStrings {
   copyFallbackHint: string
   tableLabel: string
   breadcrumbLabel: string
+  pageBreadcrumbLabel: string
   quickLinksLabel: string
   sourceLinksLabel: string
   sourceMarkdown: string
@@ -37,6 +38,7 @@ const strings: Record<Lang, ReadingStrings> = {
     copyFallbackHint: '已为你选中代码，可按 Ctrl+C 或 ⌘C 手动复制。',
     tableLabel: '表格',
     breadcrumbLabel: '面包屑导航',
+    pageBreadcrumbLabel: '页面面包屑',
     quickLinksLabel: '本页快速定位',
     sourceLinksLabel: '源文件与机器产物',
     sourceMarkdown: '源 Markdown',
@@ -62,6 +64,7 @@ const strings: Record<Lang, ReadingStrings> = {
     copyFallbackHint: 'The code is selected; press Ctrl+C or ⌘C to copy it manually.',
     tableLabel: 'Table',
     breadcrumbLabel: 'Breadcrumb',
+    pageBreadcrumbLabel: 'Page breadcrumb',
     quickLinksLabel: 'Jump to section',
     sourceLinksLabel: 'Source and machine artifacts',
     sourceMarkdown: 'Source Markdown',

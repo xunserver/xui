@@ -235,4 +235,27 @@ test.describe('P5 review group 2 regressions', () => {
     await expect(page.locator('.x-toast')).toHaveCount(2)
     await page.keyboard.press('Escape')
   })
+
+  test('Breadcrumb detail uses unique landmarks and passes full axe', async ({ page }) => {
+    for (const path of ['/components/breadcrumb/', '/en/components/breadcrumb/']) {
+      await page.goto(path)
+      const crumb = page.getByTestId('docs-breadcrumb')
+      await expect(crumb).toBeVisible()
+      const labels = await page
+        .locator('nav[aria-label], nav[aria-labelledby]')
+        .evaluateAll((elements) =>
+          elements
+            .filter(
+              (element) =>
+                element.getClientRects().length > 0 &&
+                (element.getAttribute('aria-label') ?? '').length > 0,
+            )
+            .map((element) => element.getAttribute('aria-label') ?? ''),
+        )
+      expect(labels.length, `${path} breadcrumb navs`).toBeGreaterThanOrEqual(3)
+      expect(new Set(labels).size, `${path} unique breadcrumb labels`).toBe(labels.length)
+      const axe = await new AxeBuilder({ page }).analyze()
+      expect(axe.violations, `${path} axe violations`).toEqual([])
+    }
+  })
 })

@@ -12,7 +12,7 @@ const path = [
 export default function BreadcrumbLongPath() {
   return (
     <div data-testid="example-breadcrumb-long-path" style={{ maxWidth: 240 }}>
-      <Breadcrumb.Root>
+      <Breadcrumb.Root aria-label="Breadcrumb: long path">
         <Breadcrumb.List>
           {path.map((item) => (
             <Fragment key={item.href}>

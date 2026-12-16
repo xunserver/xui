@@ -91,7 +91,7 @@ function ComponentBreadcrumb({ component, lang }: { component: DocComponent; lan
   return (
     <nav
       className="x-page-breadcrumb"
-      aria-label={reading.breadcrumbLabel}
+      aria-label={reading.pageBreadcrumbLabel}
       data-testid="docs-breadcrumb"
     >
       <ol>
