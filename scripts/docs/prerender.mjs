@@ -22,6 +22,10 @@ function routeLang(route) {
   return route === '/en' || route.startsWith('/en/') ? 'en' : 'zh'
 }
 
+function isDemoRoute(route) {
+  return route === '/live-demo/' || route === '/en/live-demo/'
+}
+
 function routeStyleGroup(route) {
   let pathname = route
   if (pathname === '/en') pathname = '/'
@@ -71,6 +75,12 @@ function inject(template, route, html, title, routeStyles) {
     '</head>',
     `${styleLinks}\n    <script>window.__docsRouteStyles=${JSON.stringify(styleConfig)}</script>\n  </head>`,
   )
+  if (!isDemoRoute(route)) {
+    document = document.replace(
+      /\s*<!-- x-demo-bootstrap:start -->[\s\S]*?<!-- x-demo-bootstrap:end -->/,
+      '',
+    )
+  }
   const description =
     lang === 'zh'
       ? 'XUI 中文文档：公开 React 组件、生成的属性表、经过测试的示例，以及机器可读的组件清单。'
