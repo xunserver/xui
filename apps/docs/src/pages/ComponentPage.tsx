@@ -94,7 +94,7 @@ function ComponentBreadcrumb({ component, lang }: { component: DocComponent; lan
   const categoryPath = showcaseCategoryPath(lang, component.category) ?? `${prefix}/components/`
   return (
     <nav
-      className="x-breadcrumb"
+      className="x-page-breadcrumb"
       aria-label={reading.breadcrumbLabel}
       data-testid="docs-breadcrumb"
     >

@@ -5,14 +5,14 @@
   line-height: 1.6;
 }
 
-.x-breadcrumb {
+.x-page-breadcrumb {
   margin: 0 0 10px;
   color: var(--x-muted-foreground);
   font-size: 12.5px;
   line-height: 1.5;
 }
 
-.x-breadcrumb ol {
+.x-page-breadcrumb ol {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -22,36 +22,36 @@
   padding: 0;
 }
 
-.x-breadcrumb li {
+.x-page-breadcrumb li {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   min-width: 0;
 }
 
-.x-breadcrumb li + li::before {
+.x-page-breadcrumb li + li::before {
   content: '/';
   color: var(--x-muted-foreground);
   opacity: 0.65;
 }
 
-.x-breadcrumb a {
+.x-page-breadcrumb a {
   color: var(--x-muted-foreground);
   text-decoration: none;
   border-radius: var(--x-radius-xs);
   transition: color var(--x-duration-fast) var(--x-ease-standard);
 }
 
-.x-breadcrumb a:hover {
+.x-page-breadcrumb a:hover {
   color: var(--x-foreground);
 }
 
-.x-breadcrumb a:focus-visible {
+.x-page-breadcrumb a:focus-visible {
   outline: 2px solid var(--x-focus-ring);
   outline-offset: 2px;
 }
 
-.x-breadcrumb [aria-current='page'] {
+.x-page-breadcrumb [aria-current='page'] {
   color: var(--x-foreground);
   font-weight: 500;
   overflow-wrap: anywhere;
@@ -331,7 +331,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .x-breadcrumb a,
+  .x-page-breadcrumb a,
   .x-quick-links a {
     transition-duration: 0.01ms !important;
   }
