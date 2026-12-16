@@ -4,6 +4,18 @@ export interface UiStrings {
   skip: string
   brandSub: string
   navLabel: string
+  primaryNavLabel: string
+  navComponents: string
+  navDocs: string
+  playground: string
+  github: string
+  menuToggle: string
+  menuClose: string
+  clearSearch: string
+  searchResults: (count: number) => string
+  footerNavLabel: string
+  footerCompose: string
+  footerDocsLinks: string
   overview: string
   liveDemo: string
   designSystem: string
@@ -110,6 +122,18 @@ const zh: UiStrings = {
   skip: '跳到正文',
   brandSub: '文档',
   navLabel: '文档导航',
+  primaryNavLabel: '主导航',
+  navComponents: '组件',
+  navDocs: '文档',
+  playground: 'Playground',
+  github: 'GitHub',
+  menuToggle: '打开导航菜单',
+  menuClose: '关闭导航菜单',
+  clearSearch: '清除搜索',
+  searchResults: (count) => `找到 ${count} 个组件`,
+  footerNavLabel: '页脚导航',
+  footerCompose: '入口',
+  footerDocsLinks: '文档与指南',
   overview: '概览',
   liveDemo: '在线演示',
   designSystem: '设计系统',
@@ -223,6 +247,18 @@ const en: UiStrings = {
   skip: 'Skip to content',
   brandSub: 'docs',
   navLabel: 'Documentation',
+  primaryNavLabel: 'Primary navigation',
+  navComponents: 'Components',
+  navDocs: 'Docs',
+  playground: 'Playground',
+  github: 'GitHub',
+  menuToggle: 'Open navigation menu',
+  menuClose: 'Close navigation menu',
+  clearSearch: 'Clear search',
+  searchResults: (count) => `${count} ${count === 1 ? 'component' : 'components'} found`,
+  footerNavLabel: 'Footer navigation',
+  footerCompose: 'Explore',
+  footerDocsLinks: 'Docs and guides',
   overview: 'Overview',
   liveDemo: 'Live demo',
   designSystem: 'Design system',
