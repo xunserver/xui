@@ -277,7 +277,11 @@ export function HomeHighlights({ lang }: { lang: Lang }) {
             <p className="x-home-card-kicker">{t.groups.feedback.title}</p>
             <p className="x-home-card-note">{t.groups.feedback.note}</p>
           </header>
-          <Toast.Provider max={1} duration={4000}>
+          <Toast.Provider
+            max={1}
+            duration={4000}
+            label={lang === 'zh' ? '通知（首页反馈）' : 'Notifications (home feedback)'}
+          >
             <FeedbackPreview lang={lang} />
             <ToastViewportGate />
           </Toast.Provider>

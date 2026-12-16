@@ -154,6 +154,7 @@ export function PropsTable({
                 <CodeBlock
                   code={shape.declaration}
                   label={reading.typeDeclaration}
+                  regionLabel={`${reading.typeDeclaration} ${shape.name}`}
                   copyLabel={strings.copyCode}
                   copiedLabel={strings.copied}
                   testId={testId}

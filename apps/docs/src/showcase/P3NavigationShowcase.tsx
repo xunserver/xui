@@ -913,7 +913,11 @@ function SceneBWithToast({ lang }: { lang: Lang }) {
 export function P3NavigationShowcase({ lang }: { lang: Lang }) {
   const t = copy[lang]
   return (
-    <Toast.Provider max={2} duration={4000}>
+    <Toast.Provider
+      max={2}
+      duration={4000}
+      label={lang === 'zh' ? '通知（导航场景）' : 'Notifications (navigation scene)'}
+    >
       <section
         className="p3-nav-showcase"
         id="navigation"

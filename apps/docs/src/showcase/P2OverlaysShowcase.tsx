@@ -2213,7 +2213,11 @@ function ToastViewportGate() {
 export function P2OverlaysShowcase({ lang }: { lang: Lang }) {
   return (
     <Tooltip.Provider>
-      <Toast.Provider max={2} duration={5000}>
+      <Toast.Provider
+        max={2}
+        duration={5000}
+        label={lang === 'zh' ? '通知（浮层与反馈）' : 'Notifications (overlays and feedback)'}
+      >
         <P2ShowcaseBody lang={lang} />
         <ToastViewportGate />
       </Toast.Provider>

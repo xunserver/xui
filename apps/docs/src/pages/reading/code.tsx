@@ -304,6 +304,7 @@ export interface CodeSurfaceProps {
   focusable?: boolean | undefined
   preRef?: RefObject<HTMLPreElement | null> | undefined
   codeRef?: RefObject<HTMLElement | null> | undefined
+  regionLabel?: string | undefined
 }
 
 export function CodeSurface({
@@ -315,6 +316,7 @@ export function CodeSurface({
   focusable,
   preRef,
   codeRef,
+  regionLabel,
 }: CodeSurfaceProps) {
   const lineCount = Math.max(1, code.replace(/\n$/, '').split('\n').length)
   const gutter = Array.from({ length: lineCount }, (_, index) => String(index + 1)).join('\n')
@@ -324,7 +326,7 @@ export function CodeSurface({
       className="docs-code-pre x-code-pre"
       tabIndex={focusable === false ? -1 : 0}
       role="region"
-      aria-label={label}
+      aria-label={regionLabel ?? label}
       data-testid={preTestId}
       data-language={language}
       onKeyDown={handleCodeKeyDown}

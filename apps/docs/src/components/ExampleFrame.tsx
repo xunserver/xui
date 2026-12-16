@@ -117,7 +117,11 @@ export function ExampleFrame({
         className={`docs-example-render x-example-preview${wide ? ' x-example-preview--wide' : ''}`}
         data-testid={previewTestId}
       >
-        <ExampleProviders key={instanceKey} locale={lang === 'zh' ? 'zh-CN' : 'en-US'}>
+        <ExampleProviders
+          key={instanceKey}
+          locale={lang === 'zh' ? 'zh-CN' : 'en-US'}
+          label={`${title} — ${reading.notificationsLabel}`}
+        >
           <PreviewErrorBoundary fallback={reading.previewError}>
             <Example />
           </PreviewErrorBoundary>

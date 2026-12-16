@@ -1,7 +1,15 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { LocaleProvider, Toast, Tooltip } from '@xunserver/xui'
 
-export function ExampleProviders({ children, locale = 'en' }: { children: ReactNode; locale?: string }) {
+export function ExampleProviders({
+  children,
+  locale = 'en',
+  label,
+}: {
+  children: ReactNode
+  locale?: string
+  label?: string
+}) {
   const [mounted, setMounted] = useState(false)
   useEffect(() => {
     setMounted(true)
@@ -9,7 +17,7 @@ export function ExampleProviders({ children, locale = 'en' }: { children: ReactN
   return (
     <LocaleProvider locale={locale}>
       <Tooltip.Provider>
-        <Toast.Provider>
+        <Toast.Provider label={label}>
           {children}
           {mounted ? <Toast.Viewport /> : null}
         </Toast.Provider>

@@ -21,6 +21,7 @@ export interface ReadingStrings {
   nativePropsTable: string
   keyboardTable: string
   typeDeclaration: string
+  notificationsLabel: string
 }
 
 const strings: Record<Lang, ReadingStrings> = {
@@ -45,6 +46,7 @@ const strings: Record<Lang, ReadingStrings> = {
     nativePropsTable: '原生属性表',
     keyboardTable: '键盘操作表',
     typeDeclaration: '类型声明',
+    notificationsLabel: '通知',
   },
   en: {
     viewSource: 'View source',
@@ -69,6 +71,7 @@ const strings: Record<Lang, ReadingStrings> = {
     nativePropsTable: 'Native props table',
     keyboardTable: 'Keyboard table',
     typeDeclaration: 'Type declaration',
+    notificationsLabel: 'Notifications',
   },
 }
 

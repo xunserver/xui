@@ -723,7 +723,11 @@ function ToastSampleInner({ lang }: { lang: Lang }) {
 
 function ToastSample({ lang }: { lang: Lang }) {
   return (
-    <Toast.Provider max={5} duration={10000}>
+    <Toast.Provider
+      max={5}
+      duration={10000}
+      label={lang === 'zh' ? '通知（Playground 样例）' : 'Notifications (playground sample)'}
+    >
       <ToastSampleInner lang={lang} />
       <ToastViewportGate />
     </Toast.Provider>

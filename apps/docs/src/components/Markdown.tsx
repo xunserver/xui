@@ -12,6 +12,7 @@ interface MarkdownContext {
   idPrefix: string
   strings: ReturnType<typeof ui>
   reading: ReturnType<typeof readingStrings>
+  counts: { code: number; table: number }
 }
 
 function inlineHtml(text: string): string {
@@ -27,12 +28,13 @@ function cellStyle(align: Tokens.TableCell['align']): { textAlign: 'left' | 'cen
 }
 
 function renderTable(token: Tokens.Table, key: string, ctx: MarkdownContext): ReactNode {
+  const tableNumber = (ctx.counts.table += 1)
   return (
     <div
       key={key}
       className="x-markdown-table-scroll"
       role="region"
-      aria-label={ctx.reading.tableLabel}
+      aria-label={`${ctx.reading.tableLabel} ${tableNumber}`}
       tabIndex={0}
     >
       <table>
@@ -133,11 +135,13 @@ function renderBlock(token: Token, key: string, ctx: MarkdownContext): ReactNode
     case 'code': {
       const explicitLang = token.lang?.trim()
       const language = detectLanguage(token.text, explicitLang)
+      const codeNumber = (ctx.counts.code += 1)
       return (
         <CodeBlock
           key={key}
           code={token.text}
           label={ctx.reading.codeLabel}
+          regionLabel={`${ctx.reading.codeLabel} ${codeNumber}`}
           copyLabel={ctx.strings.copyCode}
           copiedLabel={ctx.strings.copied}
           testId={`md-code-${ctx.idPrefix}-${key.replace(/[^a-zA-Z0-9_-]/g, '')}`}
@@ -171,6 +175,7 @@ export function Markdown({ source, lang }: { source: string; lang?: Lang }) {
     idPrefix,
     strings: ui(resolvedLang),
     reading: readingStrings(resolvedLang),
+    counts: { code: 0, table: 0 },
   }
   const tokens = marked.lexer(source)
   return (

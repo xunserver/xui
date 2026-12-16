@@ -24,6 +24,7 @@ export interface CodeBlockProps {
   language?: CodeLanguage | undefined
   showLineNumbers?: boolean | undefined
   lang?: Lang | undefined
+  regionLabel?: string | undefined
 }
 
 export function CodeBlock({
@@ -35,6 +36,7 @@ export function CodeBlock({
   language,
   showLineNumbers = true,
   lang,
+  regionLabel,
 }: CodeBlockProps) {
   const copyTestId = `${testId}-copy`
   const preTestId = `${testId}-pre`
@@ -96,6 +98,7 @@ export function CodeBlock({
         code={code}
         language={resolvedLanguage}
         label={label}
+        regionLabel={regionLabel}
         preTestId={preTestId}
         showLineNumbers={showLineNumbers}
         preRef={preRef}
