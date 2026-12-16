@@ -172,7 +172,7 @@ test.describe('docs visual evidence', () => {
   test('components index in dark theme', async ({ page }, testInfo) => {
     await prepare(page)
     await page.goto('/components/')
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('全部组件')
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('组件')
     const entries = page.locator('.docs-component-grid li')
     await expect(entries).toHaveCount(49)
     await capture(page, testInfo, 'docs--dark--components-index--1440x900')
