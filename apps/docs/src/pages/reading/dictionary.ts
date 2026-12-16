@@ -47,5 +47,5 @@ export function readingStrings(lang: Lang): ReadingStrings {
 }
 
 export function inferLangFromSource(source: string): Lang {
-  return /[㐀-鿿]/.test(source) ? 'zh' : 'en'
+  return /[\u3400-\u9fff]/.test(source) ? 'zh' : 'en'
 }

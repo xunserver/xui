@@ -12,7 +12,7 @@ import '../pages/reading/reading.css'
 
 function resolveLang(language: string | undefined, label: string): Lang {
   if (language === 'zh' || language === 'en') return language
-  return /[㐀-鿿]/.test(label) ? 'zh' : 'en'
+  return /[\u3400-\u9fff]/.test(label) ? 'zh' : 'en'
 }
 
 export interface CodeBlockProps {
