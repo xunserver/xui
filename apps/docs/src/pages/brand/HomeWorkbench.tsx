@@ -399,7 +399,7 @@ export function HomeWorkbench({ lang }: { lang: Lang }) {
                                 {row.name}
                               </button>
                             </Table.Head>
-                            <Table.Cell>
+                            <Table.Cell className="x-home-status-cell">
                               <Badge tone={statusTone[row.status]}>{t.statuses[row.status]}</Badge>
                             </Table.Cell>
                             <Table.Cell className="x-home-col-amount x-home-num">

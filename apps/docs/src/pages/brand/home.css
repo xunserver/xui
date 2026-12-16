@@ -390,11 +390,18 @@ html[lang='zh-CN'] .x-home .x-home-hero h1 {
   color: var(--x-muted-foreground);
   font-family: var(--docs-font-mono);
   font-size: 11.5px;
+  white-space: nowrap;
 }
 
 .x-home-num {
   text-align: end;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.x-home-col-freq,
+.x-home-status-cell {
+  white-space: nowrap;
 }
 
 .x-home-empty {
