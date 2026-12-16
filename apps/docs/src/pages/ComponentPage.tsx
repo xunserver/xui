@@ -196,7 +196,7 @@ function AccessibilitySection({ component, lang }: { component: DocComponent; la
         <p className="docs-muted">{strings.noA11y}</p>
       ) : (
         <TableScroll label={reading.keyboardTable} className="x-table-scroll--a11y">
-          <table className="x-props-table x-a11y-table">
+          <table>
             <thead>
               <tr>
                 <th scope="col">{strings.keyboardKeys}</th>

@@ -30,7 +30,7 @@ function NativeProps({ part, lang }: { part: DocPart; lang: Lang }) {
         label={`${part.name} ${reading.nativePropsTable}`}
         className="x-table-scroll--native"
       >
-        <table className="x-props-table x-native-table">
+        <table>
           <thead>
             <tr>
               <th scope="col">{strings.propName}</th>
@@ -81,7 +81,7 @@ export function PropsTable({
             label={`${part.name} ${reading.apiPropsTable}`}
             className="x-table-scroll--props"
           >
-            <table className="x-props-table">
+            <table>
               <thead>
                 <tr>
                   <th scope="col">{strings.propName}</th>
