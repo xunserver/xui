@@ -301,4 +301,61 @@ test.describe('P5 review group 2 regressions', () => {
       expect(axe.violations, `${path} axe violations`).toEqual([])
     }
   })
+
+  test('Dialog scroll and Drawer sides examples produce body scrolling on desktop and narrow viewports', async ({
+    page,
+  }) => {
+    for (const viewport of [
+      { width: 1440, height: 900 },
+      { width: 390, height: 844 },
+    ]) {
+      await page.setViewportSize(viewport)
+      await page.goto('/components/dialog/')
+      const dialogFrame = page.getByTestId('docs-example-dialog-scroll')
+      await dialogFrame.getByRole('button', { name: 'View order history' }).click()
+      const dialog = page.getByRole('dialog', { name: 'Order history' })
+      await expect(dialog).toBeVisible()
+      const dialogBody = dialog.locator('.x-dialog-body')
+      const dialogMetrics = await dialogBody.evaluate((element) => {
+        const before = element.scrollTop
+        element.scrollTop = 120
+        return {
+          scrollHeight: element.scrollHeight,
+          clientHeight: element.clientHeight,
+          before,
+          after: element.scrollTop,
+        }
+      })
+      expect(dialogMetrics.scrollHeight, `dialog ${viewport.width}`).toBeGreaterThan(
+        dialogMetrics.clientHeight,
+      )
+      expect(dialogMetrics.after, `dialog scroll ${viewport.width}`).toBeGreaterThan(0)
+      await page.keyboard.press('Escape')
+      await expect(dialog).toBeHidden()
+
+      await page.goto('/components/drawer/')
+      const drawerFrame = page.getByTestId('docs-example-drawer-sides')
+      for (const side of ['top', 'right', 'bottom', 'left'] as const) {
+        const label = { top: '打开顶部抽屉', right: '打开右侧抽屉', bottom: '打开底部抽屉', left: '打开左侧抽屉' }[side]
+        await drawerFrame.getByRole('button', { name: label }).click()
+        const drawer = page.getByRole('dialog', { name: new RegExp('抽屉$') })
+        await expect(drawer).toBeVisible()
+        const drawerBody = drawer.locator('.x-drawer-body')
+        const metrics = await drawerBody.evaluate((element) => {
+          element.scrollTop = 120
+          return {
+            scrollHeight: element.scrollHeight,
+            clientHeight: element.clientHeight,
+            scrollTop: element.scrollTop,
+          }
+        })
+        expect(metrics.scrollHeight, `drawer ${side} ${viewport.width}`).toBeGreaterThan(
+          metrics.clientHeight,
+        )
+        expect(metrics.scrollTop, `drawer ${side} scroll ${viewport.width}`).toBeGreaterThan(0)
+        await page.keyboard.press('Escape')
+        await expect(drawer).toBeHidden()
+      }
+    }
+  })
 })
