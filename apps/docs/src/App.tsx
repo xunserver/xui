@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react
 import { DocsShell } from './components/DocsShell'
 import { getComponent, localizedName } from './docs'
 import { ui } from './i18n'
-import { hasSiteBase, siteHref, stripBase } from './base'
+import { hasSiteBase, siteRouteHref, stripBase } from './base'
 import { parseRoute, routePath, type Route } from './router'
 import { ComponentsPage } from './pages/ComponentsPage'
 import { ComponentPage } from './pages/ComponentPage'
@@ -27,9 +27,8 @@ function parseLocation(input: string): LocationState {
   } catch {
     return { pathname: '/', search: '', hash: '' }
   }
-  const pathname = stripBase(url.pathname)
   return {
-    pathname: pathname === '' ? '/' : pathname,
+    pathname: url.pathname === '' ? '/' : url.pathname,
     search: url.search,
     hash: url.hash,
   }
@@ -210,7 +209,7 @@ export function App({ path }: { path: string }) {
       recordScrollPosition()
       const target = parseLocation(href)
       const nextHref = `${target.pathname}${target.search}${target.hash}`
-      window.history.pushState({ xScrollY: 0 }, '', siteHref(nextHref))
+      window.history.pushState({ xScrollY: 0 }, '', siteRouteHref(nextHref))
       pendingPopScrollRef.current = null
       setLocation(target)
     },

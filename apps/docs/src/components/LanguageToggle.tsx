@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { siteHref } from '../base'
+import { siteRouteHref } from '../base'
 import { ui } from '../i18n'
 import { languageSwitchPath, oppositeLang, type Route } from '../router'
 
@@ -29,7 +29,7 @@ export function LanguageToggle({
   return (
     <a
       className="docs-header-link docs-language-toggle"
-      href={siteHref(`${languageSwitchPath(route, nextLang)}${suffix}`)}
+      href={siteRouteHref(`${languageSwitchPath(route, nextLang)}${suffix}`)}
       hrefLang={nextLang === 'zh' ? 'zh-CN' : 'en'}
       lang={nextLang === 'zh' ? 'zh-CN' : 'en'}
       aria-label={`${strings.languageToggle} — ${strings.languageSwitchTo}`}

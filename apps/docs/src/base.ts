@@ -15,6 +15,11 @@ export function siteHref(path: string): string {
   return `${basePrefix}${normalized}`
 }
 
+export function siteRouteHref(path: string): string {
+  const normalized = path.startsWith('/') ? path : `/${path}`
+  return basePrefix === '' ? normalized : `${basePrefix}${normalized}`
+}
+
 export function stripBase(pathname: string): string {
   const clean = pathname === '' ? '/' : pathname
   if (basePrefix === '') return clean
