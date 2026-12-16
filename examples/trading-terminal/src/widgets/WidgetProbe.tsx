@@ -9,6 +9,7 @@ import { StrategyEditor } from '../domain/StrategyEditor.js'
 import { SymbolPicker } from '../domain/SymbolPicker.js'
 import { marketData } from '../store/market-data-store.js'
 import { usePositions } from '../store/use-market-data.js'
+import { readQuery, type Density, type Skin } from '../preferences.js'
 
 type BuyButtonProps = Parameters<typeof BuyButton>[0]
 
@@ -37,8 +38,14 @@ function PositionsProbe({ state }: { state: string }) {
   )
 }
 
-export function WidgetProbe({ name }: { name: string }) {
-  const state = new URLSearchParams(window.location.search).get('state') ?? 'default'
+export interface WidgetProbeProps {
+  name: string
+  skin: Skin
+  density: Density
+}
+
+export function WidgetProbe({ name, skin, density }: WidgetProbeProps) {
+  const state = readQuery('state') ?? 'default'
   let content: React.ReactNode
   switch (name) {
     case 'buy-button':
@@ -119,7 +126,13 @@ export function WidgetProbe({ name }: { name: string }) {
       content = <p>Unknown widget: {name}</p>
   }
   return (
-    <div className="terminal-root h-dvh overflow-auto p-4" data-testid={`widget-${name}-probe`}>
+    <div
+      className="terminal-root h-dvh overflow-auto p-4"
+      data-x-theme={skin}
+      data-x-density={density}
+      data-state={state}
+      data-testid={`widget-${name}-probe`}
+    >
       {content}
     </div>
   )

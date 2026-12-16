@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "kind": "historical-round5-official-single-screening-manifest",
+  "note": "Round-five official single rounds are n=1/variant screening evidence only, not paired inference and not used for final product selection. Raw measured JSON files are preserved unchanged and do not contain sourceSha/build fields; source and fixture binding below is reconstructed from preserved server ports, directory/fixture hashes, run logs and timestamps. The final product round-six paired evidence in after-48b4133/official-paired supersedes this screening for release conclusions.",
+  "global": "391659ad64b61963c08179f9988d5ac5c29bd4e292ee452dc3a4ba9c322a6ce1",
+  "variants": {
+    "baseline": {
+      "measured": "baseline/measured-1.json",
+      "measuredSha256": "a91c53468f65620052d2c7cd1e9fb3986639bd5a9fc7b700d4fff8b449dadaab",
+      "log": "r5-perf-baseline.log",
+      "logSha256": "391659ad64b61963c08179f9988d5ac5c29bd4e292ee452dc3a4ba9c322a6ce1",
+      "productSourceSha": "5d2ce999990d53d77396937b6df602fb64682de9",
+      "fixtureDist": "/var/tmp/xui-p4-81-baseline-5d2ce99-20261214/fixture-dist",
+      "fixtureMainJsSha256": "1009d7e5b9170b20bdd1935c9e8dc4982e7ffd86d725d4c9355dc78a5f116462",
+      "sourceShaNote": null
+    },
+    "current48d05ed": {
+      "measured": "current48d05ed/measured-1.json",
+      "measuredSha256": "ec79c3c680e16d7146d1e6b736b68648c89a729121c793156fa41a1fa7e9b398",
+      "log": "r5-perf-after.log",
+      "logSha256": "a4d03b007dc3506f8a64d226c4aef06bd01eb4ddf45efa9df8a5f174d92b09a4",
+      "productSourceSha": "48d05edcd0c555a7f1faae5fdec7cc28db447580",
+      "fixtureDist": "/var/tmp/xui-p4-after-48d05ed/fixture-dist",
+      "fixtureMainJsSha256": "ccd6677e42701308382ba0d19350448a64892c42b5507054ee92e8510df42f9d",
+      "sourceShaNote": null
+    },
+    "optimized201d4d6": {
+      "measured": "optimized201d4d6/measured-1.json",
+      "measuredSha256": "83d4fcb279fa9c6936cfbfd42f14c23dce714a464898b5dda1851ee0e77f1c52",
+      "log": "optimized201d4d6/run.log",
+      "logSha256": "9653350a9a19684aa061513c2b43ef999ba9993d4a3f2e2d43aae0619b152464",
+      "productSourceSha": "201d4d61ff62760d5207703643caf889e8c4814f",
+      "fixtureDist": "/var/tmp/xui-p4-after-201d4d6/fixture-dist",
+      "fixtureMainJsSha256": "a4ed5ef66d270557a282a2c2231bb614122364bccbb6bf8ba408387ec7448c61",
+      "sourceShaNote": null
+    },
+    "schemeBResizeOff": {
+      "measured": "schemeB-resize-off/measured-1.json",
+      "measuredSha256": "b5b7a14e360ec397e71e2e619255c617074050aa79360bba85a304a300a08570",
+      "log": "r5-perf-schemeB.log",
+      "logSha256": "a8c995e3cf26e260bf61e4e212e5b345c1b4be4d728e79430c9a578869978a3e",
+      "productSourceSha": "201d4d61ff62760d5207703643caf889e8c4814f + after-201d4d6/schemes/scheme-b-resize-off.patch",
+      "fixtureDist": "/var/tmp/xui-p4-r5-schemeB/fixture-dist",
+      "fixtureMainJsSha256": "3aae09e44f00b336a02528224e7ca5f6c16f408a55018f0cccd830b2549f64f2",
+      "sourceShaNote": "Scheme B patch sha256 da4fc4d7c00f4133fc13888b1771a33a38b0c01155b8eeddfe864890fddca35d"
+    }
+  },
+  "logSampleDiscrepancy": {
+    "variant": "optimized201d4d6",
+    "preservedOldLog": "r5-perf-optimized.log",
+    "preservedOldLogMountMs": 12.2,
+    "currentMeasured": "optimized201d4d6/measured-1.json",
+    "currentMeasuredMountMs": 11.9,
+    "currentRunLog": "optimized201d4d6/run.log",
+    "status": "preserved-old-log-not-bound-to-current-sample",
+    "explanation": "r5-perf-optimized.log records mount=12.20ms from an earlier superseded optimized run whose raw measured JSON was not archived. The later raw measured-1.json (startedAt 2026-12-15T18:55:26.676Z) matches optimized201d4d6/run.log mount=11.90ms and is the sample recomputed in round-five analysis. The old log is retained unchanged for audit and is not used to derive metrics; no historical raw was fabricated."
+  },
+  "hashBaselineOldLog": "6cd425c5a853b1825f04e15250678b5b9cceea12af0462c39359fe886e93d41d"
+}

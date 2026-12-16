@@ -19,6 +19,7 @@ import { P3DesktopShowcase } from '../showcase/P3DesktopShowcase'
 import { P3DisplayShowcase } from '../showcase/P3DisplayShowcase'
 import { P3NavigationShowcase } from '../showcase/P3NavigationShowcase'
 import { P3WorkbenchShowcase } from '../showcase/P3WorkbenchShowcase'
+import { P4GridShowcase } from '../showcase/P4GridShowcase'
 import type { Lang } from '../router'
 import '../showcase/showcase.css'
 
@@ -84,6 +85,8 @@ const copy = {
     navData: '数据',
     navDisplay: '展示',
     navWorkbench: '工作台',
+    navGrid: '高密度网格',
+    navGridStress: '压力场景',
     tools: '工具组件兼容',
     toolsLede:
       'LocaleProvider 与 VisuallyHidden 只做兼容性验证，不增加可见样式或新功能；示例说明与组件文档保持一致。',
@@ -156,6 +159,8 @@ const copy = {
     navData: 'Data',
     navDisplay: 'Display',
     navWorkbench: 'Workbench',
+    navGrid: 'Dense grid',
+    navGridStress: 'Stress scene',
     tools: 'Tool component compatibility',
     toolsLede:
       'LocaleProvider and VisuallyHidden are compatibility-only: no visible styling or new behavior. These notes match the component documentation.',
@@ -260,6 +265,8 @@ export function DesignSystemPage({ lang }: { lang: Lang }) {
         <a href="#data">{t.navData}</a>
         <a href="#display">{t.navDisplay}</a>
         <a href="#workbench">{t.navWorkbench}</a>
+        <a href="#grid">{t.navGrid}</a>
+        <a href="#grid-stress">{t.navGridStress}</a>
       </nav>
 
       <Section id="foundations" title={t.foundations} lede={t.foundationsLede}>
@@ -411,6 +418,8 @@ export function DesignSystemPage({ lang }: { lang: Lang }) {
       <P3DataShowcase lang={lang} />
 
       <P3DisplayShowcase lang={lang} />
+
+      <P4GridShowcase lang={lang} />
 
       <Section id="tools" title={t.tools} lede={t.toolsLede}>
         <div className="ds-tools-compat" data-testid="p3-tools-compat">

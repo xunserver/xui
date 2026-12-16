@@ -1,0 +1,66 @@
+{
+  "verifiedAt": "2026-12-15T21:44:36Z",
+  "workspaceHead": "c50053da8a073662b9c8edc4acdc36d29234fda1",
+  "productCodeSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+  "baselineSha": "5d2ce999990d53d77396937b6df602fb64682de9",
+  "runtimeDiff48b4133ToHead": "0 files",
+  "fixtureSource": "/var/tmp/xui-p4-independent-perf-48b4133-20261215/fixture-source",
+  "fixtureSourceSha256": "bcdde037e77ddb9583903535396ad9d012eb12876504b9249668b3b97915cb6e",
+  "independentRebuild": {
+    "baseline": {
+      "source": "/var/tmp/xui-p4-independent-perf-48b4133-20261215/provenance/baseline-src",
+      "fixture": "/var/tmp/xui-p4-independent-perf-48b4133-20261215/provenance/baseline-fixture-dist",
+      "normalizedEqualsOfficial": true,
+      "normalizedMainJsSha256": "76ec5ae7786a1a99cccfa2ee55f877cb0ef6fab9f7a6d4289534a4bdc6a8f55c",
+      "normalizedMainCssSha256": "51c27317f2a48958433a2496f324f4e4e728c6b476230d486b7052fa3cc6dc80"
+    },
+    "after": {
+      "source": "/var/tmp/xui-p4-independent-perf-48b4133-20261215/provenance/after-src",
+      "fixture": "/var/tmp/xui-p4-independent-perf-48b4133-20261215/provenance/after-fixture-dist",
+      "normalizedEqualsOfficial": true,
+      "normalizedMainJsSha256": "c1e0bd5ecc5384a372baee202429f8097f11d67344d2e49f6bb1fed919ebfd13",
+      "normalizedMainCssSha256": "cc6a1e8ecde813a029836efb64a03425a96d39505a43f7597d2079f013d6814c"
+    }
+  },
+  "officialFixtureDists": {
+    "baseline": {
+      "path": "/var/tmp/xui-p4-81-baseline-5d2ce99-20261214/fixture-dist",
+      "mainJsSha256": "1009d7e5b9170b20bdd1935c9e8dc4982e7ffd86d725d4c9355dc78a5f116462",
+      "mainCssSha256": "43e83964fc8da35fc7931b093fc5d24d1d90a09c7690e74cf4f3bc33c5eb3195"
+    },
+    "after": {
+      "path": "/var/tmp/xui-p4-after-48b4133/fixture-dist",
+      "mainJsSha256": "b7a60996b51c914d49b45884c24fd2ad770a03faa5700395a33dcb0a207ebc5e",
+      "mainCssSha256": "e65ae7f2e01e5345116e2c7253aaabff24b5ffc3ca5a16be4483c816756dac00"
+    }
+  },
+  "officialScripts": {
+    "pairedWrapper": {
+      "path": "/home/xun/orca/workspaces/xui/xui-p4-grid-terminal/docs/release/xui-2.0-p4/browser-perf-paired.mjs",
+      "sha256": "e04e3792e13a5b7f0ca70eb4a92a9dd5312516192a482ffb5b73fc87f9cc3064"
+    },
+    "collector": {
+      "path": "/home/xun/orca/workspaces/xui/xui-p4-grid-terminal/docs/release/xui-2.0-p4/scripts/collect-browser-perf.mjs",
+      "sha256": "13a09f107a9bbb8aa046c48412442f455602823f28b6d2356192af7468f3e35b"
+    },
+    "serveStatic": {
+      "path": "/home/xun/orca/workspaces/xui/xui-p4-grid-terminal/docs/release/xui-2.0-p4/scripts/serve-static.mjs",
+      "sha256": "86791c29377a48490426b3d38276d007c98d31385c0f395e406e8cd7c3c76282"
+    }
+  },
+  "provenanceNote": "Independent git archive of baseline 5d2ce99 and product 48b4133 rebuilt with frozen pnpm lockfile and official build-fixture.mjs. Byte outputs differ only in esbuild source path comments/keys; after normalizing relative workspace prefixes, main.js and main.css are byte-identical to the official fixture dists used for paired runs.",
+  "sourceTrees": {
+    "baseline": {
+      "commit": "5d2ce999990d53d77396937b6df602fb64682de9",
+      "tree": "6bf62f9dc844f03638c3ac7591947f4395da97fb",
+      "archiveFiles": 5173,
+      "note": "git archive extracted externally; rebuilt package and fixture hashes recorded above; source trees removed after build to keep report compact (reproducible from frozen commit)."
+    },
+    "after": {
+      "commit": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+      "tree": "37603a219ee6d82ff510525e33f59b22aa257659",
+      "archiveFiles": 6657,
+      "note": "same as baseline"
+    }
+  }
+}

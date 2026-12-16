@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 
 test.describe('trading terminal accessibility', () => {
-  for (const skin of ['trading-dark', 'company'] as const) {
+  for (const skin of ['trading-dark', 'company', 'trading-light'] as const) {
     test(`has no axe violations (${skin})`, async ({
       page,
     }, testInfo) => {

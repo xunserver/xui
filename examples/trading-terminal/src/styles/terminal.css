@@ -1,14 +1,328 @@
+@font-face {
+  font-family: 'XUI Terminal Noto Sans SC';
+  src: url('../assets/fonts/NotoSansSC-Regular-subset.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+2E80-2FFF, U+3000-303F, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF,
+    U+FF00-FFEF;
+}
+
+@font-face {
+  font-family: 'XUI Terminal Noto Sans SC';
+  src: url('../assets/fonts/NotoSansSC-Bold-subset.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+2E80-2FFF, U+3000-303F, U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF,
+    U+FF00-FFEF;
+}
+
+.terminal-root,
+[data-x-theme] {
+  --x-font-sans: 'XUI Terminal Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB',
+    'Microsoft YaHei', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-family: var(--x-font-sans);
+}
+
 .terminal-root {
   background-color: var(--x-background);
   color: var(--x-foreground);
+  font-size: var(--x-font-size-md);
 }
 
 .terminal-shell {
   background-color: var(--x-background);
 }
 
+/* ---------------------------------------------------------------------------
+ * Toolbar
+ * ------------------------------------------------------------------------ */
+
+.terminal-toolbar {
+  min-height: 2.5rem;
+  padding-block: var(--x-space-1);
+  row-gap: var(--x-space-1);
+}
+
+.terminal-brand {
+  margin-inline-end: var(--x-space-1);
+}
+
+.terminal-brand-name {
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: var(--x-line-height-tight);
+  white-space: nowrap;
+}
+
+.terminal-brand-mode {
+  color: var(--x-muted-foreground);
+  font-size: 0.6875rem;
+  line-height: var(--x-line-height-tight);
+  white-space: nowrap;
+}
+
+.terminal-toolbar-field {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--x-space-1);
+  color: var(--x-muted-foreground);
+  font-size: 0.6875rem;
+  line-height: var(--x-line-height-tight);
+}
+
+.terminal-toolbar-field > span {
+  white-space: nowrap;
+}
+
+.terminal-symbol-picker-wrap {
+  flex: 0 1 12rem;
+  min-width: 7rem;
+}
+
+/* ---------------------------------------------------------------------------
+ * Panels
+ * ------------------------------------------------------------------------ */
+
+.terminal-panel {
+  border-radius: 0;
+}
+
+.terminal-panel-header {
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.terminal-panel-title {
+  min-width: 0;
+}
+
+.terminal-panel-actions {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: var(--x-space-1);
+  color: var(--x-muted-foreground);
+  font-size: 0.6875rem;
+}
+
 .terminal-panel-body {
-  background-color: var(--x-surface);
+  padding: 0;
+}
+
+.terminal-count {
+  display: inline-flex;
+  align-items: center;
+  min-width: 1.5rem;
+  justify-content: center;
+  padding: 0 var(--x-space-1);
+  border: 1px solid var(--x-divider, var(--x-border));
+  border-radius: 999px;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.6875rem;
+  line-height: 1.4;
+}
+
+/* ---------------------------------------------------------------------------
+ * Watchlist
+ * ------------------------------------------------------------------------ */
+
+.terminal-watchlist-table {
+  min-width: 15rem;
+  font-size: 0.75rem;
+}
+
+.terminal-watchlist-row {
+  cursor: pointer;
+}
+
+.terminal-watchlist-row:hover {
+  background-color: var(--x-muted);
+}
+
+.terminal-watchlist-row[data-selected='true'] {
+  background-color: color-mix(in srgb, var(--x-primary) 14%, var(--x-surface));
+  box-shadow: inset 2px 0 0 var(--x-primary);
+}
+
+.terminal-watchlist-row:focus-visible {
+  outline: 2px solid var(--x-focus-ring);
+  outline-offset: -2px;
+}
+
+.terminal-symbol {
+  font-family: var(--x-font-mono);
+  font-weight: 600;
+}
+
+.terminal-quote-details,
+.terminal-order-detail {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--x-space-1) var(--x-space-3);
+  margin: 0;
+  font-size: 0.75rem;
+}
+
+.terminal-quote-details dt,
+.terminal-order-detail dt {
+  color: var(--x-muted-foreground);
+}
+
+.terminal-quote-details dd,
+.terminal-order-detail dd {
+  margin: 0;
+}
+
+/* ---------------------------------------------------------------------------
+ * Chart
+ * ------------------------------------------------------------------------ */
+
+.terminal-chart {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  gap: var(--x-space-1);
+}
+
+.terminal-chart-quote {
+  display: flex;
+  align-items: baseline;
+  gap: var(--x-space-2);
+  flex-wrap: wrap;
+}
+
+.terminal-chart-last {
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: var(--x-line-height-tight);
+  letter-spacing: -0.01em;
+}
+
+.terminal-chart-change {
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.terminal-chart-caption {
+  margin-inline-start: auto;
+  color: var(--x-muted-foreground);
+  font-size: 0.6875rem;
+  white-space: nowrap;
+}
+
+.terminal-chart-plot {
+  min-height: 0;
+  flex: 1 1 auto;
+}
+
+.terminal-sparkline {
+  color: var(--x-primary);
+}
+
+/* ---------------------------------------------------------------------------
+ * Order book
+ * ------------------------------------------------------------------------ */
+
+.terminal-orderbook {
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.terminal-orderbook-last {
+  border-bottom: 1px solid var(--x-divider, var(--x-border));
+}
+
+.terminal-orderbook-columns {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr 3rem;
+  gap: var(--x-space-2);
+  padding: 2px var(--x-space-2);
+  color: var(--x-muted-foreground);
+  font-size: 0.6875rem;
+  border-bottom: 1px solid var(--x-divider, var(--x-border));
+}
+
+.terminal-orderbook-columns > span:nth-child(2),
+.terminal-orderbook-columns > span:nth-child(3) {
+  text-align: end;
+}
+
+.terminal-orderbook-side {
+  padding: 2px var(--x-space-2);
+  color: var(--x-muted-foreground);
+  font-size: 0.6875rem;
+  font-weight: 600;
+}
+
+.terminal-orderbook-side[data-side='ask'] {
+  color: var(--x-ask, var(--x-danger));
+}
+
+.terminal-orderbook-side[data-side='bid'] {
+  color: var(--x-bid, var(--x-primary));
+}
+
+.terminal-orderbook-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 4.5rem 1fr 3rem;
+  gap: var(--x-space-2);
+  align-items: center;
+  min-height: var(--x-table-row-height);
+  padding: 0 var(--x-space-2);
+}
+
+.terminal-orderbook-row::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  right: 0;
+  width: calc(var(--depth, 0) * 1%);
+  background-color: color-mix(in srgb, var(--depth-color, var(--x-border)) 16%, transparent);
+  pointer-events: none;
+}
+
+.terminal-orderbook-row > span {
+  position: relative;
+  z-index: 1;
+}
+
+.terminal-orderbook-row[data-side='bid'] {
+  --depth-color: var(--x-bid, var(--x-primary));
+  color: var(--x-bid, var(--x-primary));
+}
+
+.terminal-orderbook-row[data-side='ask'] {
+  --depth-color: var(--x-ask, var(--x-danger));
+  color: var(--x-ask, var(--x-danger));
+}
+
+.terminal-orderbook-row:hover {
+  background-color: var(--x-muted);
+}
+
+.terminal-orderbook-spread {
+  color: var(--x-muted-foreground);
+  border-block: 1px solid var(--x-divider, var(--x-border));
+}
+
+/* ---------------------------------------------------------------------------
+ * Order entry
+ * ------------------------------------------------------------------------ */
+
+.terminal-sim-note {
+  margin: 0;
+  color: var(--x-muted-foreground);
+  font-size: 0.6875rem;
+  line-height: var(--x-line-height-tight);
+}
+
+.terminal-buy-button,
+.terminal-sell-button {
+  flex: 1 1 0;
+  justify-content: center;
 }
 
 .terminal-buy-button {
@@ -23,100 +337,132 @@
   --button-fg: var(--x-background);
 }
 
+.terminal-switch-row {
+  display: flex;
+  align-items: center;
+  gap: var(--x-space-2);
+  font-size: 0.75rem;
+}
+
+/* ---------------------------------------------------------------------------
+ * PnL and direction
+ * ------------------------------------------------------------------------ */
+
 .terminal-pnl {
   font-variant-numeric: tabular-nums;
   font-weight: 600;
 }
 
 .terminal-pnl[data-tone='positive'] {
-  color: var(--x-profit, var(--x-success));
+  color: color-mix(in srgb, var(--x-profit, var(--x-success)) 82%, var(--x-foreground));
 }
 
 .terminal-pnl[data-tone='negative'] {
-  color: var(--x-loss, var(--x-danger));
+  color: color-mix(in srgb, var(--x-loss, var(--x-danger)) 82%, var(--x-foreground));
 }
 
 .terminal-pnl[data-tone='zero'] {
   color: var(--x-muted-foreground);
 }
 
-.terminal-watchlist-row[data-selected='true'] {
-  background-color: var(--x-muted);
-}
-
-.terminal-watchlist-row {
-  cursor: pointer;
-}
-
-.terminal-sparkline {
-  color: var(--x-primary);
-}
-
-.terminal-orderbook {
-  font-variant-numeric: tabular-nums;
-}
-
-.terminal-orderbook-row {
-  position: relative;
-  display: grid;
-  grid-template-columns: 4rem 1fr 4rem;
-  gap: var(--x-space-2);
-  padding: 0 var(--x-space-2);
-  min-height: var(--x-control-height-sm);
-  align-items: center;
-}
-
-.terminal-orderbook-row::before {
-  content: '';
-  position: absolute;
-  inset-block: 0;
-  right: 0;
-  width: calc(var(--depth, 0) * 1%);
-  background-color: color-mix(in srgb, var(--depth-color, var(--x-border)) 22%, transparent);
-  pointer-events: none;
-}
-
-.terminal-orderbook-row[data-side='bid'] {
-  --depth-color: var(--x-bid, var(--x-primary));
-  color: var(--x-bid, var(--x-primary));
-}
-
-.terminal-orderbook-row[data-side='ask'] {
-  --depth-color: var(--x-ask, var(--x-danger));
-  color: var(--x-ask, var(--x-danger));
-}
-
-.terminal-orderbook-spread {
+.terminal-pnl[data-state='muted'] {
   color: var(--x-muted-foreground);
-  border-block: 1px solid var(--x-border);
-}
-
-.terminal-status-bar {
-  border-top: 1px solid var(--x-border);
-  background-color: var(--x-surface-raised);
-  color: var(--x-muted-foreground);
-}
-
-.terminal-symbol {
-  font-family: var(--x-font-mono);
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .terminal-positive {
-  color: var(--x-profit, var(--x-success));
+  color: color-mix(in srgb, var(--x-profit, var(--x-success)) 82%, var(--x-foreground));
 }
 
 .terminal-negative {
-  color: var(--x-loss, var(--x-danger));
+  color: color-mix(in srgb, var(--x-loss, var(--x-danger)) 82%, var(--x-foreground));
 }
 
-.terminal-orderbook-row:hover {
+.terminal-neutral,
+.terminal-zero {
+  color: var(--x-muted-foreground);
+}
+
+/* ---------------------------------------------------------------------------
+ * Log
+ * ------------------------------------------------------------------------ */
+
+.terminal-log-table {
+  font-size: 0.75rem;
+}
+
+.terminal-log-time {
+  width: 5.5rem;
+  white-space: nowrap;
+  font-family: var(--x-font-mono);
+}
+
+.terminal-log-kind {
+  width: 5rem;
+}
+
+.terminal-log-message {
+  overflow-wrap: anywhere;
+}
+
+/* ---------------------------------------------------------------------------
+ * Symbol picker
+ * ------------------------------------------------------------------------ */
+
+.terminal-symbol-picker {
+  width: 10rem;
+}
+
+.terminal-symbol-name {
+  margin-inline-start: var(--x-space-2);
+  color: var(--x-muted-foreground);
+  font-size: 0.6875rem;
+}
+
+.terminal-symbol-empty {
+  margin: 0;
+  padding: var(--x-space-2);
+  color: var(--x-muted-foreground);
+  font-size: 0.75rem;
+}
+
+/* ---------------------------------------------------------------------------
+ * Status bar
+ * ------------------------------------------------------------------------ */
+
+.terminal-status-bar {
+  min-height: 1.625rem;
+  border-top: 1px solid var(--x-divider, var(--x-border));
   background-color: var(--x-surface-raised);
+  color: var(--x-muted-foreground);
+  font-size: 0.6875rem;
+  line-height: 1.4;
 }
 
-.terminal-pnl[data-state='muted'] {
-  opacity: 0.55;
+.terminal-stream-state {
+  padding: 0 var(--x-space-1);
+  border: 1px solid var(--x-divider, var(--x-border));
+  border-radius: 999px;
+  white-space: nowrap;
 }
+
+.terminal-stream-state[data-stream-state='live'] {
+  color: var(--x-success);
+  border-color: color-mix(in srgb, var(--x-success) 45%, var(--x-border));
+}
+
+.terminal-stream-state[data-stream-state='paused'] {
+  color: var(--x-warning);
+  border-color: color-mix(in srgb, var(--x-warning) 45%, var(--x-border));
+}
+
+.terminal-stream-state[data-stream-state='static'] {
+  color: var(--x-muted-foreground);
+}
+
+/* ---------------------------------------------------------------------------
+ * Loading and motion
+ * ------------------------------------------------------------------------ */
 
 .terminal-button-spinner {
   width: 0.75em;
@@ -131,5 +477,10 @@
 @media (prefers-reduced-motion: reduce) {
   .terminal-button-spinner {
     animation: none;
+  }
+
+  .terminal-watchlist-row,
+  .terminal-orderbook-row {
+    transition: none;
   }
 }

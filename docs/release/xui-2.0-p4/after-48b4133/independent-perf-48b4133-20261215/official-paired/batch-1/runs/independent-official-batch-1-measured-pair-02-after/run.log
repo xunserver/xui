@@ -1,0 +1,8 @@
+# runId=independent-official-batch-1-measured-pair-02-after
+# command=taskset -c 0-3 /home/xun/.local/share/pnpm/store/v11/links/@/node/24.21.0/e35729bb729d6b655db974b9fbe0b33af952a1a7a99bc7e573e84ff299f98a7e/node_modules/node/bin/node /home/xun/orca/workspaces/xui/xui-p4-grid-terminal/docs/release/xui-2.0-p4/scripts/collect-browser-perf.mjs single 48b41337e20c3676979a49cc5ad8281fac9299c7 measured-1 1
+# env X_FIXTURE_BASE=http://127.0.0.1:15117 X_EVIDENCE_DIR=/var/tmp/xui-p4-independent-perf-48b4133-20261215/official-paired/batch-1/runs/independent-official-batch-1-measured-pair-02-after
+# sourceSha=48b41337e20c3676979a49cc5ad8281fac9299c7
+# fixture=/var/tmp/xui-p4-after-48b4133/fixture-dist
+# startedAt=2026-12-15T21:49:29.456Z
+# loadavgBefore=1.95 1.21 1.31
+[measured-1] error=no mount=11.80ms scrollFrames=210 ticks250=120 dragMoveP50=20

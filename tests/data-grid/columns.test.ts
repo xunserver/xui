@@ -161,3 +161,44 @@ describe('resolveColumns', () => {
     ).toThrow(/symbol/)
   })
 })
+
+describe('resolveColumns edge cases', () => {
+  it('supports all columns hidden and restores the original order and sizes', () => {
+    const hidden = resolveColumns(
+      columns,
+      normalizeState({
+        columnVisibility: { symbol: false, price: false, venue: false },
+      }),
+    )
+    expect(hidden.visible).toHaveLength(0)
+    expect(hidden.totalWidth).toBe(0)
+    expect(hidden.all.map((column) => column.id)).toEqual(['symbol', 'price', 'venue'])
+    expect(hidden.all.every((column) => !column.visible)).toBe(true)
+
+    const restored = resolveColumns(
+      columns,
+      normalizeState({
+        columnVisibility: { symbol: false },
+        columnSizing: { price: 222 },
+        columnPinning: { left: ['symbol'], right: ['venue'] },
+      }),
+    )
+    expect(restored.visible.map((column) => column.id)).toEqual(['price', 'venue'])
+    expect(restored.byId.get('price')?.size).toBe(222)
+    expect(restored.left).toHaveLength(0)
+    expect(restored.right.map((column) => column.id)).toEqual(['venue'])
+  })
+
+  it('uses minWidth when maxWidth is smaller than minWidth and clamps non-finite requests', () => {
+    const resolved = resolveColumns(
+      [
+        { id: 'inverted', header: 'Inverted', width: 100, minWidth: 120, maxWidth: 80 },
+        { id: 'nan', header: 'NaN', width: Number.NaN },
+      ],
+      normalizeState(),
+    )
+    expect(resolved.byId.get('inverted')?.size).toBe(120)
+    expect(Number.isFinite(resolved.byId.get('nan')?.size)).toBe(true)
+    expect(resolved.totalWidth).toBeGreaterThan(0)
+  })
+})

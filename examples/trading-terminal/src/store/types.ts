@@ -49,7 +49,7 @@ export interface Position {
   realizedPnl: number
 }
 
-export type ActivityKind = 'order' | 'strategy' | 'system'
+export type ActivityKind = 'order' | 'strategy' | 'system' | 'refresh'
 
 export interface ActivityEvent {
   id: string

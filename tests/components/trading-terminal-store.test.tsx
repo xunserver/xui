@@ -2,6 +2,10 @@
 import { describe, expect, it, vi } from 'vitest'
 import { MarketDataStore } from '../../examples/trading-terminal/src/store/market-data-store.js'
 import { createSeed } from '../../examples/trading-terminal/src/store/seed.js'
+import {
+  EMPTY_ORDERS_FIXTURE,
+  resolveFixture,
+} from '../../examples/trading-terminal/src/store/fixture.js'
 
 function store(): MarketDataStore {
   return new MarketDataStore(createSeed())
@@ -89,5 +93,69 @@ describe('trading terminal market store', () => {
     expect(() => unsubscribe()).not.toThrow()
     market.tick()
     expect(listener).not.toHaveBeenCalled()
+  })
+
+  it('refresh advances quotes once and appends exactly one refresh event', () => {
+    const market = store()
+    const before = market.getSnapshot('AAPL')
+    const activityBefore = market.getActivity().length
+    const listener = vi.fn()
+    market.subscribeActivity(listener)
+
+    const event = market.refresh()
+
+    expect(event.kind).toBe('refresh')
+    expect(event.message).toBe('Quotes refreshed')
+    expect(market.getSnapshot('AAPL')).not.toBe(before)
+    expect(market.getSnapshot('AAPL').last).not.toBe(before.last)
+    expect(market.getActivity().length).toBe(activityBefore + 1)
+    expect(market.getActivity()[0]).toBe(event)
+    expect(listener).toHaveBeenCalledTimes(1)
+  })
+
+  it('tick and the automatic stream do not write refresh events', () => {
+    const market = store()
+    const activityBefore = market.getActivity().length
+    market.tick()
+    market.tick()
+    expect(market.getActivity().length).toBe(activityBefore)
+    expect(market.getActivity().some((event) => event.kind === 'refresh')).toBe(false)
+  })
+
+  it('caps activity at 100 events and keeps ids unique across rapid writes', () => {
+    const market = store()
+    for (let index = 0; index < 75; index += 1) market.refresh()
+    const activity = market.getActivity()
+    expect(activity.length).toBe(100)
+    expect(new Set(activity.map((event) => event.id)).size).toBe(100)
+    expect(activity.every((event) => event.kind === 'refresh')).toBe(false)
+    expect(activity.filter((event) => event.kind === 'refresh').length).toBe(75)
+  })
+
+  it('resolves only the empty-orders demo fixture', () => {
+    expect(resolveFixture(EMPTY_ORDERS_FIXTURE)).toBe(EMPTY_ORDERS_FIXTURE)
+    expect(resolveFixture('empty')).toBeNull()
+    expect(resolveFixture(null)).toBeNull()
+  })
+
+  it('starts the empty-orders fixture with real positions and zero orders', () => {
+    const seed = createSeed({ emptyOrders: true })
+    expect(seed.orders).toEqual([])
+    expect(seed.quotes.length).toBe(8)
+    expect(seed.positions.length).toBe(12)
+    expect(seed.activity.length).toBe(40)
+
+    const market = new MarketDataStore(seed)
+    expect(market.getOrders().length).toBe(0)
+    const order = market.placeOrder({
+      symbol: 'AAPL',
+      side: 'buy',
+      quantity: 1,
+      price: 190,
+      type: 'limit',
+      tif: 'day',
+    })
+    expect(order.id).toBe('ord-0001')
+    expect(market.getOrders().length).toBe(1)
   })
 })

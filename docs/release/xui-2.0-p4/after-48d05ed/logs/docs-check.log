@@ -1,0 +1,5 @@
+[WARN] The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
+$ pnpm build && node scripts/docs/check.mjs
+[WARN] The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
+$ tsc -b --pretty false && node scripts/copy-css.mjs
+docs artifacts are up to date

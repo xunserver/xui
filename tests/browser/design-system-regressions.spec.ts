@@ -18,7 +18,7 @@ test.describe('P0 review regressions', () => {
     expect(await color('divider-dialog-footer', 'borderTopColor')).toBe('rgb(15, 118, 110)')
     expect(await color('divider-menu', 'backgroundColor')).toBe('rgb(15, 118, 110)')
     expect(await color('divider-table', 'borderBottomColor')).toBe('rgb(15, 118, 110)')
-    expect(await color('divider-grid-header', 'borderRightColor')).toBe('rgb(15, 118, 110)')
+    expect(await color('divider-grid-header', 'borderBottomColor')).toBe('rgb(15, 118, 110)')
     expect(await color('divider-dialog-portal-footer', 'borderTopColor')).toBe(
       'rgb(15, 118, 110)',
     )

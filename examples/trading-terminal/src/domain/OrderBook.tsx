@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import { useQuote } from '../store/use-market-data.js'
 
 function depthRows(center: number, count: number, sizeBase: number) {
@@ -22,11 +23,19 @@ export function OrderBook({ symbol }: { symbol: string }) {
       aria-label={`${symbol} order book`}
     >
       <div
-        className="flex items-center justify-between px-2 py-1 font-medium"
+        className="terminal-orderbook-last flex items-center justify-between px-2 py-1 font-medium"
         data-testid="orderbook-last"
       >
         <span className="terminal-symbol">{symbol}</span>
-        <span>{quote.last.toFixed(2)}</span>
+        <span className="tabular-nums">{quote.last.toFixed(2)}</span>
+      </div>
+      <div className="terminal-orderbook-columns" aria-hidden="true">
+        <span>Price</span>
+        <span>Size</span>
+        <span>Depth</span>
+      </div>
+      <div className="terminal-orderbook-side" data-side="ask">
+        Ask
       </div>
       <ol aria-label={`${symbol} ask depth`}>
         {[...asks].reverse().map((row, index) => (
@@ -34,17 +43,26 @@ export function OrderBook({ symbol }: { symbol: string }) {
             key={`ask-${index}`}
             className="terminal-orderbook-row"
             data-side="ask"
-            style={{ '--depth': row.depth } as React.CSSProperties}
+            data-testid={index === asks.length - 1 ? 'orderbook-ask-best' : undefined}
+            style={{ '--depth': row.depth } as CSSProperties}
           >
-            <span>{(quote.ask + (4 - index) * 0.02).toFixed(2)}</span>
-            <span className="text-right">{row.size}</span>
-            <span className="text-right">{row.depth}</span>
+            <span className="terminal-orderbook-price tabular-nums">
+              {(quote.ask + (4 - index) * 0.02).toFixed(2)}
+            </span>
+            <span className="terminal-orderbook-size text-right tabular-nums">{row.size}</span>
+            <span className="terminal-orderbook-depth text-right tabular-nums">{row.depth}</span>
           </li>
         ))}
       </ol>
-      <div className="terminal-orderbook-spread flex items-center justify-between px-2 py-1 text-xs">
+      <div
+        className="terminal-orderbook-spread flex items-center justify-between px-2 py-1 text-xs"
+        data-testid="orderbook-spread"
+      >
         <span>Spread</span>
-        <span>{spread.toFixed(2)}</span>
+        <span className="tabular-nums">{spread.toFixed(2)}</span>
+      </div>
+      <div className="terminal-orderbook-side" data-side="bid">
+        Bid
       </div>
       <ol aria-label={`${symbol} bid depth`}>
         {bids.map((row, index) => (
@@ -52,11 +70,14 @@ export function OrderBook({ symbol }: { symbol: string }) {
             key={`bid-${index}`}
             className="terminal-orderbook-row"
             data-side="bid"
-            style={{ '--depth': row.depth } as React.CSSProperties}
+            data-testid={index === 0 ? 'orderbook-bid-best' : undefined}
+            style={{ '--depth': row.depth } as CSSProperties}
           >
-            <span>{(quote.bid - index * 0.02).toFixed(2)}</span>
-            <span className="text-right">{row.size}</span>
-            <span className="text-right">{row.depth}</span>
+            <span className="terminal-orderbook-price tabular-nums">
+              {(quote.bid - index * 0.02).toFixed(2)}
+            </span>
+            <span className="terminal-orderbook-size text-right tabular-nums">{row.size}</span>
+            <span className="terminal-orderbook-depth text-right tabular-nums">{row.depth}</span>
           </li>
         ))}
       </ol>

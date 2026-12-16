@@ -1,0 +1,4456 @@
+{
+  "schemaVersion": 3,
+  "runKind": "drag-trace-v6",
+  "traceEnabled": false,
+  "scheme": "r6-first-frame-controls-4-blocks",
+  "variant": "after",
+  "productSourceSha": "201d4d61ff62760d5207703643caf889e8c4814f",
+  "workspaceHeadSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+  "fixture": {
+    "distPath": "/var/tmp/xui-p4-after-201d4d6/fixture-dist",
+    "sourcePath": "/var/tmp/xui-p4-after-48d05ed/fixture-source",
+    "files": {
+      "index.html": {
+        "bytes": 363,
+        "sha256": "8557e6bbf5038f4629e1e6506ed3e94cd04dee40cb2e38ccd60ba1f5e8c1c607"
+      },
+      "main.js": {
+        "bytes": 770388,
+        "sha256": "a4ed5ef66d270557a282a2c2231bb614122364bccbb6bf8ba408387ec7448c61"
+      },
+      "main.css": {
+        "bytes": 126572,
+        "sha256": "e65ae7f2e01e5345116e2c7253aaabff24b5ffc3ca5a16be4483c816756dac00"
+      }
+    },
+    "buildHash": {
+      "files": 3,
+      "sha256": "37bcd97e5b75e5f5627c63f17064d9104ee16caf2ed1d4e48e9ff4b56b247fc6"
+    },
+    "sourceHash": {
+      "files": 7,
+      "sha256": "7b0461234eaaced6e05ee302c631f5041a93412b943e7bc3d96cb0b85e0cd817"
+    }
+  },
+  "protocol": "fresh Chromium per round; fixture drags (price resize handle, 20 x +3px pointermove with 16ms sleep, pointerup) with configurable drags/dragGapMs; trace mode off (no CDP tracing; rAF/mutation/post-rAF setTimeout proxy only); no forced layout in MutationObserver; trace stages BMF-window/flow-id when enabled; raw brotli trace optional.",
+  "drags": 3,
+  "dragGapMs": 150,
+  "warmup": {
+    "mode": "none",
+    "frames": 0,
+    "pointer": null
+  },
+  "sequence": 36,
+  "pair": 3,
+  "orderPosition": "block-3-position-12-of-12-baseline-natural-d3-on-first",
+  "bodyStyleMode": "natural",
+  "cssMode": "natural",
+  "injectedCss": null,
+  "url": "http://127.0.0.1:14915/?mode=perf",
+  "browser": {
+    "version": "140.0.7339.16",
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/140.0.7339.16 Safari/537.36"
+  },
+  "initial": {
+    "mountedRows": 31,
+    "mountedRowsCvAuto": 8,
+    "mountedRowsCvVisible": 23,
+    "overscanAttrRows": 0,
+    "resizingAttr": null,
+    "bodyStyle": {
+      "cursor": "",
+      "userSelect": ""
+    },
+    "startWidth": 160
+  },
+  "viewport": {
+    "width": 1440,
+    "height": 900,
+    "devicePixelRatio": 1
+  },
+  "timerResolution": {
+    "crossOriginIsolated": false,
+    "uniqueNonZeroDeltasMs": [
+      0.1,
+      0.2
+    ],
+    "minNonZeroDeltaMs": 0.1
+  },
+  "startedAt": "2026-12-15T20:34:34.548Z",
+  "endedAt": "2026-12-15T20:34:37.804Z",
+  "loadavgBefore": [
+    0.58,
+    1.19,
+    1.38
+  ],
+  "loadavgAfter": [
+    0.58,
+    1.19,
+    1.38
+  ],
+  "bodyStyle": {
+    "mode": "natural",
+    "initial": {
+      "cursor": "",
+      "userSelect": ""
+    },
+    "afterDown": {
+      "cursor": "col-resize",
+      "userSelect": "none"
+    },
+    "afterDownByDrag": [
+      {
+        "cursor": "col-resize",
+        "userSelect": "none"
+      },
+      {
+        "cursor": "col-resize",
+        "userSelect": "none"
+      },
+      {
+        "cursor": "col-resize",
+        "userSelect": "none"
+      }
+    ]
+  },
+  "traceCategories": null,
+  "traceAlignment": null,
+  "longTasks": [
+    {
+      "startTime": 519.5,
+      "duration": 62,
+      "name": "self"
+    }
+  ],
+  "frameTimes": [
+    473.7999999821186,
+    487.09999999403954,
+    503.5,
+    519.5999999940395,
+    582,
+    582.9000000059605,
+    594.5,
+    603,
+    619.9000000059605,
+    636.2999999821186,
+    653.4000000059605,
+    669.7999999821186,
+    686.6999999880791,
+    703.0999999940395,
+    720.0999999940395,
+    736.2999999821186,
+    753.2999999821186,
+    769.7999999821186,
+    786.5999999940395,
+    803,
+    820,
+    836.5,
+    853.4000000059605,
+    869.5999999940395,
+    886.5999999940395,
+    903.1999999880791,
+    919.7999999821186,
+    936.2999999821186,
+    953.2999999821186,
+    969.7999999821186,
+    986.5999999940395,
+    1003.0999999940395,
+    1020.0999999940395,
+    1036.7999999821186,
+    1053.199999988079,
+    1069.5999999940395,
+    1086.5999999940395,
+    1102.9000000059605,
+    1119.7999999821186,
+    1136.4000000059605,
+    1153.2999999821186,
+    1169.699999988079,
+    1186.699999988079,
+    1203,
+    1219.699999988079,
+    1236.199999988079,
+    1253,
+    1269.5,
+    1286.199999988079,
+    1302.9000000059605,
+    1319.699999988079,
+    1336.4000000059605,
+    1352.9000000059605,
+    1369.5,
+    1386.5999999940395,
+    1403.4000000059605,
+    1419.5999999940395,
+    1436.5,
+    1452.9000000059605,
+    1469.9000000059605,
+    1486.5,
+    1503.2999999821186,
+    1519.5999999940395,
+    1536.7999999821186,
+    1552.9000000059605,
+    1569.9000000059605,
+    1586.5,
+    1603.199999988079,
+    1619.699999988079,
+    1636.5999999940395,
+    1653.0999999940395,
+    1669.9000000059605,
+    1686.4000000059605,
+    1703.199999988079,
+    1719.699999988079,
+    1736.5999999940395,
+    1752.9000000059605,
+    1769.7999999821186,
+    1786.4000000059605,
+    1803.199999988079,
+    1819.5999999940395,
+    1836.5999999940395,
+    1853,
+    1869.9000000059605,
+    1886.4000000059605,
+    1903.199999988079,
+    1919.7999999821186,
+    1936.5999999940395,
+    1953,
+    1969.7999999821186,
+    1986.2999999821186,
+    2003.199999988079,
+    2019.699999988079,
+    2036.5,
+    2053,
+    2069.5999999940395,
+    2086.199999988079,
+    2102.9000000059605,
+    2119.5999999940395,
+    2136.2999999821186,
+    2153,
+    2169.5,
+    2186.2999999821186,
+    2202.9000000059605,
+    2219.5,
+    2236.699999988079,
+    2253.0999999940395,
+    2269.5,
+    2286.699999988079,
+    2303,
+    2319.7999999821186,
+    2336.5,
+    2353.0999999940395,
+    2369.7999999821186,
+    2386.5,
+    2402.9000000059605,
+    2419.9000000059605,
+    2436.2999999821186,
+    2453.199999988079,
+    2469.699999988079,
+    2486.699999988079,
+    2502.9000000059605,
+    2519.9000000059605,
+    2536.4000000059605,
+    2553.2999999821186,
+    2569.5999999940395,
+    2586.5999999940395,
+    2603,
+    2620,
+    2636.4000000059605,
+    2653.199999988079,
+    2669.699999988079,
+    2686.5,
+    2703,
+    2719.7999999821186,
+    2736.2999999821186,
+    2753,
+    2769.699999988079,
+    2786.5,
+    2803,
+    2819.9000000059605,
+    2836.4000000059605,
+    2853.4000000059605,
+    2869.5999999940395,
+    2888.699999988079,
+    2903,
+    2919.5999999940395,
+    2938.5999999940395,
+    2952.9000000059605,
+    2969.5,
+    2986.199999988079,
+    3002.699999988079,
+    3019.5,
+    3036.2999999821186,
+    3052.7999999821186
+  ],
+  "trace": {
+    "eventCount": 0,
+    "mappedUniqueFrames": 0,
+    "enabled": false
+  },
+  "rawTrace": null,
+  "frames": [],
+  "moves": [
+    {
+      "index": 0,
+      "dragIndex": 0,
+      "moveId": "d0-0",
+      "eventTs": 497.7999999821186,
+      "captureAt": 503,
+      "rafNow": 503.5,
+      "rafTs": 502.6,
+      "delay": 0.5,
+      "handlerDuration": 0,
+      "clientX": 444,
+      "target": {
+        "tag": "DIV",
+        "className": "x-data-grid-resize-handle",
+        "role": "separator",
+        "dataColumnId": null,
+        "dataRowId": null,
+        "depth": 10,
+        "isResizeHandle": true,
+        "isHeaderCell": false
+      },
+      "mutationCount": 4,
+      "firstMutationAt": 513.5,
+      "lastMutationAt": 513.5,
+      "postRafTaskAt": 508.59999999403954,
+      "postRafTaskDelay": 5.0999999940395355,
+      "postRafFromCapture": 5.5999999940395355,
+      "trace": {
+        "traceEnabled": false,
+        "frame": null
+      }
+    },
+    {
+      "index": 1,
+      "dragIndex": 0,
+      "moveId": "d0-1",
+      "eventTs": 583.5,
+      "captureAt": 594.2999999821186,
+      "rafNow": 594.5,
+      "rafTs": 585.9,
+      "delay": 0.20000001788139343,
+      "handlerDuration": 0.09999999403953552,
+      "clientX": 447,
+      "target": {
+        "tag": "DIV",
+        "className": "x-data-grid-resize-handle",
+        "role": "separator",
+        "dataColumnId": null,
+        "dataRowId": null,
+        "depth": 10,
+        "isResizeHandle": true,
+        "isHeaderCell": false
+      },
+      "mutationCount": 4,
+      "firstMutationAt": 598.5,
+      "lastMutationAt": 598.5,
+      "postRafTaskAt": null,
+      "postRafTaskDelay": null,
+      "postRafFromCapture": null,
+      "trace": {
+        "traceEnabled": false,
+        "frame": null
+      }
+    },
+    {
+      "index": 2,
+      "dragIndex": 0,
+      "moveId": "d0-2",
+      "eventTs": 617.5,
+      "captureAt": 619.6999999880791,
+      "rafNow": 619.9000000059605,
+      "rafTs": 619.2,
+      "delay": 0.20000001788139343,
+      "handlerDuration": 0,
+      "clientX": 450,
+      "target": {
+        "tag": "DIV",
+        "className": "x-data-grid-resize-handle",
+        "role": "separator",
+        "dataColumnId": null,
+        "dataRowId": null,
+        "depth": 10,
+        "isResizeHandle": true,
+        "isHeaderCell": false
+      },
+      "mutationCount": 4,
+      "firstMutationAt": 622.9000000059605,
+      "lastMutationAt": 622.9000000059605,
+      "postRafTaskAt": null,
+      "postRafTaskDelay": null,
+      "postRafFromCapture": null,
+      "trace": {
+        "traceEnabled": false,
+        "frame": null
+      }
+    },
+    {
+      "index": 3,
+      "dragIndex": 0,
+      "moveId": "d0-3",
+      "eventTs": 643.5,
+      "captureAt": 653.0999999940395,
+      "rafNow": 653.4000000059605,
+      "rafTs": 652.5,
+      "delay": 0.30000001192092896,
+      "handlerDuration": 0,
+      "clientX": 453,
+      "target": {
+        "tag": "DIV",
+        "className": "x-data-grid-resize-handle",
+        "role": "separator",
+        "dataColumnId": null,
+        "dataRowId": null,
+        "depth": 10,
+        "isResizeHandle": true,
+        "isHeaderCell": false
+      },
+      "mutationCount": 4,
+      "firstMutationAt": 656.7999999821186,
+      "lastMutationAt": 656.7999999821186,
+      "postRafTaskAt": null,
+      "postRafTaskDelay": null,
+      "postRafFromCapture": null,
+      "trace": {
+        "traceEnabled": false,
+        "frame": null
+      }
+    },
+    {
+      "index": 4,
+      "dragIndex": 0,
+      "moveId": "d0-4",
+      "eventTs": 676.7999999821186,
+      "captureAt": 686.5,
+      "rafNow": 686.6999999880791,
+      "rafTs": 685.9,
+      "delay": 0.19999998807907104,
+      "handlerDuration": 0,
+      "clientX": 456,
+      "target": {
+        "tag": "DIV",
+        "className": "x-data-grid-resize-handle",
+        "role": "separator",
+        "dataColumnId": null,
+        "dataRowId": null,
+        "depth": 10,
+        "isResizeHandle": true,
+        "isHeaderCell": false
+      },
+      "mutationCount": 4,
+      "firstMutationAt": 690.2999999821186,
+      "lastMutationAt": 690.2999999821186,
+      "postRafTaskAt": null,
+      "postRafTaskDelay": null,
+      "postRafFromCapture": null,
+      "trace": {
+        "traceEnabled": false,
+        "frame": null
+      }
+    },
+    {
+      "index": 5,
+      "dragIndex": 0,
+      "moveId": "d0-5",
+      "eventTs": 710.0999999940395,
+      "captureAt": 719.7999999821186,
+      "rafNow": 720.0999999940395,
+      "rafTs": 719.2,
+      "delay": 0.30000001192092896,
+      "handlerDuration": 0,
+      "clientX": 459,
+      "target": {
+        "tag": "DIV",
+        "className": "x-data-grid-resize-handle",
+        "role": "separator",
+        "dataColumnId": null,
+        "dataRowId": null,
+        "depth": 10,
+        "isResizeHandle": true,
+        "isHeaderCell": false
+      },
+      "mutationCount": 4,
+      "firstMutationAt": 723.0999999940395,
+      "lastMutationAt": 723.0999999940395,
+      "postRafTaskAt": null,
+      "postRafTaskDelay": null,
+      "postRafFromCapture": null,
+      "trace": {
+        "traceEnabled": false,
+        "frame": null
+      }
+    },
+    {
+      "index": 6,
+      "dragIndex": 0,
+      "moveId": "d0-6",
+      "eventTs": 743.5999999940395,
+      "captureAt": 753.0999999940395,
+      "rafNow": 753.2999999821186,
+      "rafTs": 752.5,
+      "delay": 0.19999998807907104,
+      "handlerDuration": 0,
+      "clientX": 462,
+      "target": {
+        "tag": "DIV",
+        "className": "x-data-grid-resize-handle",
+        "role": "separator",
+        "dataColumnId": null,
+        "dataRowId": null,
+        "depth": 10,
+        "isResizeHandle": true,
+        "isHeaderCell": false
+      },
+      "mutationCount": 4,
+      "firstMutationAt": 756.5999999940395,
+      "lastMutationAt": 756.5999999940395,
+      "postRafTaskAt": null,
+      "postRafTaskDelay": null,
+      "postRafFromCapture": null,
+      "trace": {
+        "traceEnabled": false,
+        "frame": null
+      }
+    },
+    {
+      "index": 7,
+      "dragIndex": 0,
+      "moveId": "d0-7",
+      "eventTs": 777.9000000059605,
+      "captureAt": 786.4000000059605,
+      "rafNow": 786.5999999940395,
+      "rafTs": 785.9,
+      "delay": 0.19999998807907104,
+      "handlerDuration": 0,
+      "clientX": 465,
+      "target": {
+        "tag": "DIV",
+        "className": "x-data-grid-resize-handle",
+        "role": "separator",
+        "dataColumnId": null,
+        "dataRowId": null,
+        "depth": 10,
+        "isResizeHandle": true,
+        "isHeaderCell": false
+      },
+      "mutationCount": 4,
+      "firstMutationAt": 789.7999999821186,
+      "lastMutationAt": 789.7999999821186,
+      "postRafTaskAt": null,
+      "postRafTaskDelay": null,
+      "postRafFromCapture": null,
+      "trace": {
+        "traceEnabled": false,
+        "frame": null
+      }
+    },
+    {
+      "index": 8,
+      "dragIndex": 0,
+      "moveId": "d0-8",
+      "eventTs": 810.1999999880791,
+      "captureAt": 819.6999999880791,
+      "rafNow": 820,
+      "rafTs": 819.2,
+      "delay": 0.30000001192092896,
+      "handlerDuration": 0,
+      "clientX": 468,
+      "target": {
+        "tag": "DIV",
+        "className": "x-data-grid-resize-handle",
+        "role": "separator",
+        "dataColumnId": null,
+        "dataRowId": null,
+        "depth": 10,
+        "isResizeHandle": true,
+        "isHeaderCell": false
+      },
+      "mutationCount": 4,
+      "firstMutationAt": 823.0999999940395,
+      "lastMutationAt": 823.0999999940395,
+      "postRafTaskAt": null,
+      "postRafTaskDelay": null,
+      "postRafFromCapture": null,
+      "trace": {
+        "traceEnabled": false,
+        "frame": null
+      }
+    },
+    {
+      "index": 9,
+      "dragIndex": 0,
+      "moveId": "d0-9",
+      "eventTs": 843.5999999940395,
+      "captureAt": 853.0999999940395,
+      "rafNow": 853.4000000059605,
+      "rafTs": 852.5,
+      "delay": 0.30000001192092896,
+      "handlerDuration": 0.09999999403953552,
+      "clientX": 471,
+      "target": {
+        "tag": "DIV",
+        "className": "x-data-grid-resize-handle",
+        "role": "separator",
+        "dataColumnId": null,
+        "dataRowId": null,
+        "depth": 10,
+        "isResizeHandle": true,
+        "isHeaderCell": false
+      },
+      "mutationCount": 4,
+      "firstMutationAt": 856.5999999940395,
+      "lastMutationAt": 856.5999999940395,
+      "postRafTaskAt": null,
+      "postRafTaskDelay": null,
+      "postRafFromCapture": null,
+      "trace": {
+        "traceEnabled": false,
+        "frame": null
+      }
+    },
+    {
+      "index": 10,
+      "dragIndex": 0,
+      "moveId": "d0-10",
+      "eventTs": 877.0999999940395,
+      "captureAt": 886.4000000059605,
+      "rafNow": 886.5999999940395,
+      "rafTs": 885.9,
+      "delay": 0.19999998807907104,
+      "handlerDuration": 0,
+      "clientX": 474,
+      "target": {
+        "tag": "DIV",
+        "className": "x-data-grid-resize-handle",
+        "role": "separator",
+        "dataColumnId": null,
+        "dataRowId": null,
+        "depth": 10,
+        "isResizeHandle": true,
+        "isHeaderCell": false
+      },
+      "mutationCount": 4,
+      "firstMutationAt": 889.6999999880791,
+      "lastMutationAt": 889.6999999880791,
+      "postRafTaskAt": null,
+      "postRafTaskDelay": null,
+      "postRafFromCapture": null,
+      "trace": {
+        "traceEnabled": false,
+        "frame": null
+      }
+    },
+    {
+      "index": 11,
+      "dragIndex": 0,
+      "moveId": "d0-11",
+      "eventTs": 911.4000000059605,
+      "captureAt": 919.5999999940395,
+      "rafNow": 919.7999999821186,
+      "rafTs": 919.2,
+      "delay": 0.19999998807907104,
+      "handlerDuration": 0,
+      "clientX": 477,
+      "target": {
+        "tag": "DIV",
+        "className": "x-data-grid-resize-handle",
+        "role": "separator",
+        "dataColumnId": null,
+        "dataRowId": null,
+        "depth": 10,
+        "isResizeHandle": true,
+        "isHeaderCell": false
+      },
+      "mutationCount": 4,
+      "firstMutationAt": 923.1999999880791,
+      "lastMutationAt": 923.1999999880791,
+      "postRafTaskAt": null,
+      "postRafTaskDelay": null,
+      "postRafFromCapture": null,
+      "trace": {
+        "traceEnabled": false,
+        "frame": null
+      }
+    },
+    {
+      "index": 12,
+      "dragIndex": 0,
+      "moveId": "d0-12",
+      "eventTs": 943.7999999821186,
+      "captureAt": 953,
+      "rafNow": 953.2999999821186,
+      "rafTs": 952.5,
+      "delay": 0.29999998211860657,
+      "handlerDuration": 0.09999999403953552,
+      "clientX": 480,
+      "target": {
+        "tag": "DIV",
+        "className": "x-data-grid-resize-handle",
+        "role": "separator",
+        "dataColumnId": null,
+        "dataRowId": null,
+        "depth": 10,
+        "isResizeHandle": true,
+        "isHeaderCell": false
+      },
+      "mutationCount": 4,
+      "firstMutationAt": 956.5,
+      "lastMutationAt": 956.5,
+      "postRafTaskAt": null,
+      "postRafTaskDelay": null,
+      "postRafFromCapture": null,
+      "trace": {
+        "traceEnabled": false,
+        "frame": null
+      }
+    },
+    {
+      "index": 13,
+      "dragIndex": 0,
+      "moveId": "d0-13",
+      "eventTs": 977.4000000059605,
+      "captureAt": 986.5,
+      "rafNow": 986.5999999940395,
+      "rafTs": 985.8,
+      "delay": 0.09999999403953552,
+      "handlerDuration": 0.09999999403953552,
+      "clientX": 483,
+      "target": {
+        "tag": "DIV",
+        "className": "x-data-grid-resize-handle",
+        "role": "separator",
+        "dataColumnId": null,
+        "dataRowId": null,
+        "depth": 10,
+        "isResizeHandle": true,
+        "isHeaderCell": false
+      },
+      "mutationCount": 4,
+      "firstMutationAt": 990.2999999821186,
+      "lastMutationAt": 990.2999999821186,
+      "postRafTaskAt": null,
+      "postRafTaskDelay": null,
+      "postRafFromCapture": null,
+      "trace": {
+        "traceEnabled": false,
+        "frame": null
+      }
+    },
+    {
+      "index": 14,
+      "dragIndex": 0,
+      "moveId": "d0-14",
+      "eventTs": 1010.6999999880791,
+      "captureAt": 1019.6999999880791,
+      "rafNow": 1020.0999999940395,
+      "rafTs": 1019.2,
+      "delay": 0.4000000059604645,
+      "handlerDuration": 0,
+      "clientX": 486,
+      "target": {
+        "tag": "DIV",
+        "className": "x-data-grid-resize-handle",
+        "role": "separator",
+        "dataColumnId": null,
+        "dataRowId": null,
+        "depth": 10,
+        "isResizeHandle": true,
+        "isHeaderCell": false
+      },
+      "mutationCount": 4,
+      "firstMutationAt": 1023.4000000059605,
+      "lastMutationAt": 1023.4000000059605,
+      "postRafTaskAt": null,
+      "postRafTaskDelay": null,
+      "postRafFromCapture": null,
+      "trace": {
+        "traceEnabled": false,
+        "frame": null
+      }
+    },
+    {
+      "index": 15,
+      "dragIndex": 0,
+      "moveId": "d0-15",
+      "eventTs": 1044.4000000059605,
+      "captureAt": 1053,
+      "rafNow": 1053.199999988079,
+      "rafTs": 1052.5,
+      "delay": 0.19999998807907104,
+      "handlerDuration": 0,
+      "clientX": 489,
+      "target": {
+        "tag": "DIV",
+        "className": "x-data-grid-resize-handle",
+        "role": "separator",
+        "dataColumnId": null,
+        "dataRowId": null,
+        "depth": 10,
+        "isResizeHandle": true,
+        "isHeaderCell": false
+      },
+      "mutationCount": 4,
+      "firstMutationAt": 1056,
+      "lastMutationAt": 1056,
+      "postRafTaskAt": null,
+      "postRafTaskDelay": null,
+      "postRafFromCapture": null,
+      "trace": {
+        "traceEnabled": false,
+        "frame": null
+      }
+    },
+    {
+      "index": 16,
+      "dragIndex": 0,
+      "moveId": "d0-16",
+      "eventTs": 1077.2999999821186,
+      "captureAt": 1086.4000000059605,
+      "rafNow": 1086.699999988079,
+      "rafTs": 1085.9,
+      "delay": 0.29999998211860657,
+      "handlerDuration": 0,
+      "clientX": 492,
+      "target": {
+        "tag": "DIV",
+        "className": "x-data-grid-resize-handle",
+        "role": "separator",
+        "dataColumnId": null,
+        "dataRowId": null,
+        "depth": 10,
+        "isResizeHandle": true,
+        "isHeaderCell": false
+      },
+      "mutationCount": 4,
+      "firstMutationAt": 1089.4000000059605,
+      "lastMutationAt": 1089.4000000059605,
+      "postRafTaskAt": null,
+      "postRafTaskDelay": null,
+      "postRafFromCapture": null,
+      "trace": {
+        "traceEnabled": false,
+        "frame": null
+      }
+    },
+    {
+      "index": 17,
+      "dragIndex": 0,
+      "moveId": "d0-17",
+      "eventTs": 1111,
+      "captureAt": 1119.5999999940395,
+      "rafNow": 1119.7999999821186,
+      "rafTs": 1119.1,
+      "delay": 0.19999998807907104,
+      "handlerDuration": 0,
+      "clientX": 495,
+      "target": {
+        "tag": "DIV",
+        "className": "x-data-grid-resize-handle",
+        "role": "separator",
+        "dataColumnId": null,
+        "dataRowId": null,
+        "depth": 10,
+        "isResizeHandle": true,
+        "isHeaderCell": false
+      },
+      "mutationCount": 4,
+      "firstMutationAt": 1122.7999999821186,
+      "lastMutationAt": 1122.7999999821186,
+      "postRafTaskAt": null,
+      "postRafTaskDelay": null,
+      "postRafFromCapture": null,
+      "trace": {
+        "traceEnabled": false,
+        "frame": null
+      }
+    },
+    {
+      "index": 18,
+      "dragIndex": 0,
+      "moveId": "d0-18",
+      "eventTs": 1143.5999999940395,
+      "captureAt": 1153,
+      "rafNow": 1153.2999999821186,
+      "rafTs": 1152.5,
+      "delay": 0.29999998211860657,
+      "handlerDuration": 0,
+      "clientX": 498,
+      "target": {
+        "tag": "DIV",
+        "className": "x-data-grid-resize-handle",
+        "role": "separator",
+        "dataColumnId": null,
+        "dataRowId": null,
+        "depth": 10,
+        "isResizeHandle": true,
+        "isHeaderCell": false
+      },
+      "mutationCount": 4,
+      "firstMutationAt": 1156.0999999940395,
+      "lastMutationAt": 1156.0999999940395,
+      "postRafTaskAt": null,
+      "postRafTaskDelay": null,
+      "postRafFromCapture": null,
+      "trace": {
+        "traceEnabled": false,
+        "frame": null
+      }
+    },
+    {
+      "index": 19,
+      "dragIndex": 0,
+      "moveId": "d0-19",
+      "eventTs": 1177.699999988079,
+      "captureAt": 1186.5,
+      "rafNow": 1186.699999988079,
+      "rafTs": 1185.8,
+      "delay": 0.19999998807907104,
+      "handlerDuration": 0,
+      "clientX": 501,
+      "target": {
+        "tag": "DIV",
+        "className": "x-data-grid-resize-handle",
+        "role": "separator",
+        "dataColumnId": null,
+        "dataRowId": null,
+        "depth": 10,
+        "isResizeHandle": true,
+        "isHeaderCell": false
+      },
+      "mutationCount": 4,
+      "firstMutationAt": 1189.7999999821186,
+      "lastMutationAt": 1189.7999999821186,
+      "postRafTaskAt": null,
+      "postRafTaskDelay": null,
+      "postRafFromCapture": null,
+      "trace": {
+        "traceEnabled": false,
+        "frame": null
+      }
+    },
+    {
+      "index": 0,
+      "dragIndex": 1,
+      "moveId": "d1-0",
+      "eventTs": 1396.0999999940395,
+      "captureAt": 1403.199999988079,
+      "rafNow": 1403.4000000059605,
+      "rafTs": 1402.5,
+      "delay": 0.20000001788139343,
+      "handlerDuration": 0,
+      "clientX": 504,
+      "target": {
+        "tag": "DIV",
+        "className": "x-data-grid-resize-handle",
+        "role": "separator",
+        "dataColumnId": null,
+        "dataRowId": null,
+        "depth": 10,
+        "isResizeHandle": true,
+        "isHeaderCell": false
+      },
+      "mutationCount": 4,
+      "firstMutationAt": 1411.199999988079,
+      "lastMutationAt": 1411.199999988079,
+      "postRafTaskAt": 1408,
+      "postRafTaskDelay": 4.5999999940395355,
+      "postRafFromCapture": 4.800000011920929,
+      "trace": {
+        "traceEnabled": false,
+        "frame": null
+      }
+    },
+    {
+      "index": 1,
+      "dragIndex": 1,
+      "moveId": "d1-1",
+      "eventTs": 1430.7999999821186,
+      "captureAt": 1436.2999999821186,
+      "rafNow": 1436.5,
+      "rafTs": 1435.8,
+      "delay": 0.20000001788139343,
+      "handlerDuration": 0,
+      "clientX": 507,
+      "target": {
+        "tag": "DIV",
+        "className": "x-data-grid-resize-handle",
+        "role": "separator",
+        "dataColumnId": null,
+        "dataRowId": null,
+        "depth": 10,
+        "isResizeHandle": true,
+        "isHeaderCell": false
+      },
+      "mutationCount": 4,
+      "firstMutationAt": 1439.2999999821186,
+      "lastMutationAt": 1439.2999999821186,
+      "postRafTaskAt": null,
+      "postRafTaskDelay": null,
+      "postRafFromCapture": null,
+      "trace": {
+        "traceEnabled": false,
+        "frame": null
+      }
+    },
+    {
+      "index": 2,
+      "dragIndex": 1,
+      "moveId": "d1-2",
+      "eventTs": 1460.9000000059605,
+      "captureAt": 1469.699999988079,
+      "rafNow": 1469.9000000059605,
+      "rafTs": 1469.2,
+      "delay": 0.20000001788139343,
+      "handlerDuration": 0,
+      "clientX": 510,
+      "target": {
+        "tag": "DIV",
+        "className": "x-data-grid-resize-handle",
+        "role": "separator",
+        "dataColumnId": null,
+        "dataRowId": null,
+        "depth": 10,
+        "isResizeHandle": true,
+        "isHeaderCell": false
+      },
+      "mutationCount": 4,
+      "firstMutationAt": 1472.9000000059605,
+      "lastMutationAt": 1473,
+      "postRafTaskAt": null,
+      "postRafTaskDelay": null,
+      "postRafFromCapture": null,
+      "trace": {
+        "traceEnabled": false,
+        "frame": null
+      }
+    },
+    {
+      "index": 3,
+      "dragIndex": 1,
+      "moveId": "d1-3",
+      "eventTs": 1493.4000000059605,
+      "captureAt": 1503.0999999940395,
+      "rafNow": 1503.2999999821186,
+      "rafTs": 1502.5,
+      "delay": 0.19999998807907104,
+      "handlerDuration": 0,
+      "clientX": 513,
+      "target": {
+        "tag": "DIV",
+        "className": "x-data-grid-resize-handle",
+        "role": "separator",
+        "dataColumnId": null,
+        "dataRowId": null,
+        "depth": 10,
+        "isResizeHandle": true,
+        "isHeaderCell": false
+      },
+      "mutationCount": 4,
+      "firstMutationAt": 1506,
+      "lastMutationAt": 1506,
+      "postRafTaskAt": null,
+      "postRafTaskDelay": null,
+      "postRafFromCapture": null,
+      "trace": {
+        "traceEnabled": false,
+        "frame": null
+      }
+    },
+    {
+      "index": 4,
+      "dragIndex": 1,
+      "moveId": "d1-4",
+      "eventTs": 1526.699999988079,
+      "captureAt": 1536.5,
+      "rafNow": 1536.7999999821186,
+      "rafTs": 1535.8,
+      "delay": 0.29999998211860657,
+      "handlerDuration": 0,
+      "clientX": 516,
+      "target": {
+        "tag": "DIV",
+        "className": "x-data-grid-resize-handle",
+        "role": "separator",
+        "dataColumnId": null,
+        "dataRowId": null,
+        "depth": 10,
+        "isResizeHandle": true,
+        "isHeaderCell": false
+      },
+      "mutationCount": 4,
+      "firstMutationAt": 1539.5,
+      "lastMutationAt": 1539.5999999940395,
+      "postRafTaskAt": null,
+      "postRafTaskDelay": null,
+      "postRafFromCapture": null,
+      "trace": {
+        "traceEnabled": false,
+        "frame": null
+      }
+    },
+    {
+      "index": 5,
+      "dragIndex": 1,
+      "moveId": "d1-5",
+      "eventTs": 1561,
+      "captureAt": 1569.699999988079,
+      "rafNow": 1569.9000000059605,
+      "rafTs": 1569.1,
+      "delay": 0.20000001788139343,
+      "handlerDuration": 0,
+      "clientX": 519,
+      "target": {
+        "tag": "DIV",
+        "className": "x-data-grid-resize-handle",
+        "role": "separator",
+        "dataColumnId": null,
+        "dataRowId": null,
+        "depth": 10,
+        "isResizeHandle": true,
+        "isHeaderCell": false
+      },
+      "mutationCount": 4,
+      "firstMutationAt": 1572.699999988079,
+      "lastMutationAt": 1572.699999988079,
+      "postRafTaskAt": null,
+      "postRafTaskDelay": null,
+      "postRafFromCapture": null,
+      "trace": {
+        "traceEnabled": false,
+        "frame": null
+      }
+    },
+    {
+      "index": 6,
+      "dragIndex": 1,
+      "moveId": "d1-6",
+      "eventTs": 1593.7999999821186,
+      "captureAt": 1603,
+      "rafNow": 1603.199999988079,
+      "rafTs": 1602.5,
+      "delay": 0.19999998807907104,
+      "handlerDuration": 0.09999999403953552,
+      "clientX": 522,
+      "target": {
+        "tag": "DIV",
+        "className": "x-data-grid-resize-handle",
+        "role": "separator",
+        "dataColumnId": null,
+        "dataRowId": null,
+        "depth": 10,
+        "isResizeHandle": true,
+        "isHeaderCell": false
+      },
+      "mutationCount": 4,
+      "firstMutationAt": 1605.7999999821186,
+      "lastMutationAt": 1605.7999999821186,
+      "postRafTaskAt": null,
+      "postRafTaskDelay": null,
+      "postRafFromCapture": null,
+      "trace": {
+        "traceEnabled": false,
+        "frame": null
+      }
+    },
+    {
+      "index": 7,
+      "dragIndex": 1,
+      "moveId": "d1-7",
+      "eventTs": 1627.0999999940395,
+      "captureAt": 1636.4000000059605,
+      "rafNow": 1636.5999999940395,
+      "rafTs": 1635.8,
+      "delay": 0.19999998807907104,
+      "handlerDuration": 0,
+      "clientX": 525,
+      "target": {
+        "tag": "DIV",
+        "className": "x-data-grid-resize-handle",
+        "role": "separator",
+        "dataColumnId": null,
+        "dataRowId": null,
+        "depth": 10,
+        "isResizeHandle": true,
+        "isHeaderCell": false
+      },
+      "mutationCount": 4,
+      "firstMutationAt": 1639.4000000059605,
+      "lastMutationAt": 1639.4000000059605,
+      "postRafTaskAt": null,
+      "postRafTaskDelay": null,
+      "postRafFromCapture": null,
+      "trace": {
+        "traceEnabled": false,
+        "frame": null
+      }
+    },
+    {
+      "index": 8,
+      "dragIndex": 1,
+      "moveId": "d1-8",
+      "eventTs": 1660.7999999821186,
+      "captureAt": 1669.7999999821186,
+      "rafNow": 1669.9000000059605,
+      "rafTs": 1669.1,
+      "delay": 0.10000002384185791,
+      "handlerDuration": 0,
+      "clientX": 528,
+      "target": {
+        "tag": "DIV",
+        "className": "x-data-grid-resize-handle",
+        "role": "separator",
+        "dataColumnId": null,
+        "dataRowId": null,
+        "depth": 10,
+        "isResizeHandle": true,
+        "isHeaderCell": false
+      },
+      "mutationCount": 4,
+      "firstMutationAt": 1672.699999988079,
+      "lastMutationAt": 1672.699999988079,
+      "postRafTaskAt": null,
+      "postRafTaskDelay": null,
+      "postRafFromCapture": null,
+      "trace": {
+        "traceEnabled": false,
+        "frame": null
+      }
+    },
+    {
+      "index": 9,
+      "dragIndex": 1,
+      "moveId": "d1-9",
+      "eventTs": 1693.9000000059605,
+      "captureAt": 1703,
+      "rafNow": 1703.199999988079,
+      "rafTs": 1702.5,
+      "delay": 0.19999998807907104,
+      "handlerDuration": 0,
+      "clientX": 531,
+      "target": {
+        "tag": "DIV",
+        "className": "x-data-grid-resize-handle",
+        "role": "separator",
+        "dataColumnId": null,
+        "dataRowId": null,
+        "depth": 10,
+        "isResizeHandle": true,
+        "isHeaderCell": false
+      },
+      "mutationCount": 4,
+      "firstMutationAt": 1706.0999999940395,
+      "lastMutationAt": 1706.0999999940395,
+      "postRafTaskAt": null,
+      "postRafTaskDelay": null,
+      "postRafFromCapture": null,
+      "trace": {
+        "traceEnabled": false,
+        "frame": null
+      }
+    },
+    {
+      "index": 10,
+      "dragIndex": 1,
+      "moveId": "d1-10",
+      "eventTs": 1727.0999999940395,
+      "captureAt": 1736.4000000059605,
+      "rafNow": 1736.5999999940395,
+      "rafTs": 1735.9,
+      "delay": 0.19999998807907104,
+      "handlerDuration": 0,
+      "clientX": 534,
+      "target": {
+        "tag": "DIV",
+        "className": "x-data-grid-resize-handle",
+        "role": "separator",
+        "dataColumnId": null,
+        "dataRowId": null,
+        "depth": 10,
+        "isResizeHandle": true,
+        "isHeaderCell": false
+      },
+      "mutationCount": 4,
+      "firstMutationAt": 1739.2999999821186,
+      "lastMutationAt": 1739.2999999821186,
+      "postRafTaskAt": null,
+      "postRafTaskDelay": null,
+      "postRafFromCapture": null,
+      "trace": {
+        "traceEnabled": false,
+        "frame": null
+      }
+    },
+    {
+      "index": 11,
+      "dragIndex": 1,
+      "moveId": "d1-11",
+      "eventTs": 1760.7999999821186,
+      "captureAt": 1769.699999988079,
+      "rafNow": 1769.7999999821186,
+      "rafTs": 1769.2,
+      "delay": 0.09999999403953552,
+      "handlerDuration": 0.09999999403953552,
+      "clientX": 537,
+      "target": {
+        "tag": "DIV",
+        "className": "x-data-grid-resize-handle",
+        "role": "separator",
+        "dataColumnId": null,
+        "dataRowId": null,
+        "depth": 10,
+        "isResizeHandle": true,
+        "isHeaderCell": false
+      },
+      "mutationCount": 4,
+      "firstMutationAt": 1772.5,
+      "lastMutationAt": 1772.5999999940395,
+      "postRafTaskAt": null,
+      "postRafTaskDelay": null,
+      "postRafFromCapture": null,
+      "trace": {
+        "traceEnabled": false,
+        "frame": null
+      }
+    },
+    {
+      "index": 12,
+      "dragIndex": 1,
+      "moveId": "d1-12",
+      "eventTs": 1793.4000000059605,
+      "captureAt": 1803,
+      "rafNow": 1803.199999988079,
+      "rafTs": 1802.5,
+      "delay": 0.19999998807907104,
+      "handlerDuration": 0,
+      "clientX": 540,
+      "target": {
+        "tag": "DIV",
+        "className": "x-data-grid-resize-handle",
+        "role": "separator",
+        "dataColumnId": null,
+        "dataRowId": null,
+        "depth": 10,
+        "isResizeHandle": true,
+        "isHeaderCell": false
+      },
+      "mutationCount": 4,
+      "firstMutationAt": 1806,
+      "lastMutationAt": 1806,
+      "postRafTaskAt": null,
+      "postRafTaskDelay": null,
+      "postRafFromCapture": null,
+      "trace": {
+        "traceEnabled": false,
+        "frame": null
+      }
+    },
+    {
+      "index": 13,
+      "dragIndex": 1,
+      "moveId": "d1-13",
+      "eventTs": 1827.4000000059605,
+      "captureAt": 1836.4000000059605,
+      "rafNow": 1836.5999999940395,
+      "rafTs": 1835.8,
+      "delay": 0.19999998807907104,
+      "handlerDuration": 0,
+      "clientX": 543,
+      "target": {
+        "tag": "DIV",
+        "className": "x-data-grid-resize-handle",
+        "role": "separator",
+        "dataColumnId": null,
+        "dataRowId": null,
+        "depth": 10,
+        "isResizeHandle": true,
+        "isHeaderCell": false
+      },
+      "mutationCount": 4,
+      "firstMutationAt": 1839.4000000059605,
+      "lastMutationAt": 1839.4000000059605,
+      "postRafTaskAt": null,
+      "postRafTaskDelay": null,
+      "postRafFromCapture": null,
+      "trace": {
+        "traceEnabled": false,
+        "frame": null
+      }
+    },
+    {
+      "index": 14,
+      "dragIndex": 1,
+      "moveId": "d1-14",
+      "eventTs": 1862,
+      "captureAt": 1869.699999988079,
+      "rafNow": 1869.9000000059605,
+      "rafTs": 1869.1,
+      "delay": 0.20000001788139343,
+      "handlerDuration": 0,
+      "clientX": 546,
+      "target": {
+        "tag": "DIV",
+        "className": "x-data-grid-resize-handle",
+        "role": "separator",
+        "dataColumnId": null,
+        "dataRowId": null,
+        "depth": 10,
+        "isResizeHandle": true,
+        "isHeaderCell": false
+      },
+      "mutationCount": 4,
+      "firstMutationAt": 1872.9000000059605,
+      "lastMutationAt": 1872.9000000059605,
+      "postRafTaskAt": null,
+      "postRafTaskDelay": null,
+      "postRafFromCapture": null,
+      "trace": {
+        "traceEnabled": false,
+        "frame": null
+      }
+    },
+    {
+      "index": 15,
+      "dragIndex": 1,
+      "moveId": "d1-15",
+      "eventTs": 1893.7999999821186,
+      "captureAt": 1903,
+      "rafNow": 1903.199999988079,
+      "rafTs": 1902.5,
+      "delay": 0.19999998807907104,
+      "handlerDuration": 0,
+      "clientX": 549,
+      "target": {
+        "tag": "DIV",
+        "className": "x-data-grid-resize-handle",
+        "role": "separator",
+        "dataColumnId": null,
+        "dataRowId": null,
+        "depth": 10,
+        "isResizeHandle": true,
+        "isHeaderCell": false
+      },
+      "mutationCount": 4,
+      "firstMutationAt": 1906,
+      "lastMutationAt": 1906,
+      "postRafTaskAt": null,
+      "postRafTaskDelay": null,
+      "postRafFromCapture": null,
+      "trace": {
+        "traceEnabled": false,
+        "frame": null
+      }
+    },
+    {
+      "index": 16,
+      "dragIndex": 1,
+      "moveId": "d1-16",
+      "eventTs": 1927.7999999821186,
+      "captureAt": 1936.4000000059605,
+      "rafNow": 1936.5999999940395,
+      "rafTs": 1935.8,
+      "delay": 0.19999998807907104,
+      "handlerDuration": 0.09999999403953552,
+      "clientX": 552,
+      "target": {
+        "tag": "DIV",
+        "className": "x-data-grid-resize-handle",
+        "role": "separator",
+        "dataColumnId": null,
+        "dataRowId": null,
+        "depth": 10,
+        "isResizeHandle": true,
+        "isHeaderCell": false
+      },
+      "mutationCount": 4,
+      "firstMutationAt": 1939.2999999821186,
+      "lastMutationAt": 1939.2999999821186,
+      "postRafTaskAt": null,
+      "postRafTaskDelay": null,
+      "postRafFromCapture": null,
+      "trace": {
+        "traceEnabled": false,
+        "frame": null
+      }
+    },
+    {
+      "index": 17,
+      "dragIndex": 1,
+      "moveId": "d1-17",
+      "eventTs": 1961.5999999940395,
+      "captureAt": 1969.5999999940395,
+      "rafNow": 1969.7999999821186,
+      "rafTs": 1969.2,
+      "delay": 0.19999998807907104,
+      "handlerDuration": 0,
+      "clientX": 555,
+      "target": {
+        "tag": "DIV",
+        "className": "x-data-grid-resize-handle",
+        "role": "separator",
+        "dataColumnId": null,
+        "dataRowId": null,
+        "depth": 10,
+        "isResizeHandle": true,
+        "isHeaderCell": false
+      },
+      "mutationCount": 4,
+      "firstMutationAt": 1972.7999999821186,
+      "lastMutationAt": 1972.7999999821186,
+      "postRafTaskAt": null,
+      "postRafTaskDelay": null,
+      "postRafFromCapture": null,
+      "trace": {
+        "traceEnabled": false,
+        "frame": null
+      }
+    },
+    {
+      "index": 18,
+      "dragIndex": 1,
+      "moveId": "d1-18",
+      "eventTs": 1993.9000000059605,
+      "captureAt": 2002.9000000059605,
+      "rafNow": 2003.199999988079,
+      "rafTs": 2002.5,
+      "delay": 0.29999998211860657,
+      "handlerDuration": 0,
+      "clientX": 558,
+      "target": {
+        "tag": "DIV",
+        "className": "x-data-grid-resize-handle",
+        "role": "separator",
+        "dataColumnId": null,
+        "dataRowId": null,
+        "depth": 10,
+        "isResizeHandle": true,
+        "isHeaderCell": false
+      },
+      "mutationCount": 4,
+      "firstMutationAt": 2005.9000000059605,
+      "lastMutationAt": 2005.9000000059605,
+      "postRafTaskAt": null,
+      "postRafTaskDelay": null,
+      "postRafFromCapture": null,
+      "trace": {
+        "traceEnabled": false,
+        "frame": null
+      }
+    },
+    {
+      "index": 19,
+      "dragIndex": 1,
+      "moveId": "d1-19",
+      "eventTs": 2027.699999988079,
+      "captureAt": 2036.2999999821186,
+      "rafNow": 2036.5,
+      "rafTs": 2035.8,
+      "delay": 0.20000001788139343,
+      "handlerDuration": 0,
+      "clientX": 561,
+      "target": {
+        "tag": "DIV",
+        "className": "x-data-grid-resize-handle",
+        "role": "separator",
+        "dataColumnId": null,
+        "dataRowId": null,
+        "depth": 10,
+        "isResizeHandle": true,
+        "isHeaderCell": false
+      },
+      "mutationCount": 4,
+      "firstMutationAt": 2039.2999999821186,
+      "lastMutationAt": 2039.2999999821186,
+      "postRafTaskAt": null,
+      "postRafTaskDelay": null,
+      "postRafFromCapture": null,
+      "trace": {
+        "traceEnabled": false,
+        "frame": null
+      }
+    },
+    {
+      "index": 0,
+      "dragIndex": 2,
+      "moveId": "d2-0",
+      "eventTs": 2246,
+      "captureAt": 2252.9000000059605,
+      "rafNow": 2253.0999999940395,
+      "rafTs": 2252.4,
+      "delay": 0.19999998807907104,
+      "handlerDuration": 0.09999999403953552,
+      "clientX": 564,
+      "target": {
+        "tag": "DIV",
+        "className": "x-data-grid-resize-handle",
+        "role": "separator",
+        "dataColumnId": null,
+        "dataRowId": null,
+        "depth": 10,
+        "isResizeHandle": true,
+        "isHeaderCell": false
+      },
+      "mutationCount": 4,
+      "firstMutationAt": 2260.699999988079,
+      "lastMutationAt": 2260.699999988079,
+      "postRafTaskAt": 2257.5,
+      "postRafTaskDelay": 4.4000000059604645,
+      "postRafFromCapture": 4.5999999940395355,
+      "trace": {
+        "traceEnabled": false,
+        "frame": null
+      }
+    },
+    {
+      "index": 1,
+      "dragIndex": 2,
+      "moveId": "d2-1",
+      "eventTs": 2279.7999999821186,
+      "captureAt": 2286.4000000059605,
+      "rafNow": 2286.699999988079,
+      "rafTs": 2285.8,
+      "delay": 0.29999998211860657,
+      "handlerDuration": 0.09999999403953552,
+      "clientX": 567,
+      "target": {
+        "tag": "DIV",
+        "className": "x-data-grid-resize-handle",
+        "role": "separator",
+        "dataColumnId": null,
+        "dataRowId": null,
+        "depth": 10,
+        "isResizeHandle": true,
+        "isHeaderCell": false
+      },
+      "mutationCount": 4,
+      "firstMutationAt": 2289.5,
+      "lastMutationAt": 2289.5999999940395,
+      "postRafTaskAt": null,
+      "postRafTaskDelay": null,
+      "postRafFromCapture": null,
+      "trace": {
+        "traceEnabled": false,
+        "frame": null
+      }
+    },
+    {
+      "index": 2,
+      "dragIndex": 2,
+      "moveId": "d2-2",
+      "eventTs": 2310.5999999940395,
+      "captureAt": 2319.699999988079,
+      "rafNow": 2319.7999999821186,
+      "rafTs": 2319.1,
+      "delay": 0.09999999403953552,
+      "handlerDuration": 0,
+      "clientX": 570,
+      "target": {
+        "tag": "DIV",
+        "className": "x-data-grid-resize-handle",
+        "role": "separator",
+        "dataColumnId": null,
+        "dataRowId": null,
+        "depth": 10,
+        "isResizeHandle": true,
+        "isHeaderCell": false
+      },
+      "mutationCount": 4,
+      "firstMutationAt": 2322.5999999940395,
+      "lastMutationAt": 2322.5999999940395,
+      "postRafTaskAt": null,
+      "postRafTaskDelay": null,
+      "postRafFromCapture": null,
+      "trace": {
+        "traceEnabled": false,
+        "frame": null
+      }
+    },
+    {
+      "index": 3,
+      "dragIndex": 2,
+      "moveId": "d2-3",
+      "eventTs": 2343.7999999821186,
+      "captureAt": 2352.9000000059605,
+      "rafNow": 2353.0999999940395,
+      "rafTs": 2352.5,
+      "delay": 0.19999998807907104,
+      "handlerDuration": 0,
+      "clientX": 573,
+      "target": {
+        "tag": "DIV",
+        "className": "x-data-grid-resize-handle",
+        "role": "separator",
+        "dataColumnId": null,
+        "dataRowId": null,
+        "depth": 10,
+        "isResizeHandle": true,
+        "isHeaderCell": false
+      },
+      "mutationCount": 4,
+      "firstMutationAt": 2355.5999999940395,
+      "lastMutationAt": 2355.5999999940395,
+      "postRafTaskAt": null,
+      "postRafTaskDelay": null,
+      "postRafFromCapture": null,
+      "trace": {
+        "traceEnabled": false,
+        "frame": null
+      }
+    },
+    {
+      "index": 4,
+      "dragIndex": 2,
+      "moveId": "d2-4",
+      "eventTs": 2377.199999988079,
+      "captureAt": 2386.2999999821186,
+      "rafNow": 2386.5,
+      "rafTs": 2385.8,
+      "delay": 0.20000001788139343,
+      "handlerDuration": 0,
+      "clientX": 576,
+      "target": {
+        "tag": "DIV",
+        "className": "x-data-grid-resize-handle",
+        "role": "separator",
+        "dataColumnId": null,
+        "dataRowId": null,
+        "depth": 10,
+        "isResizeHandle": true,
+        "isHeaderCell": false
+      },
+      "mutationCount": 4,
+      "firstMutationAt": 2389.2999999821186,
+      "lastMutationAt": 2389.2999999821186,
+      "postRafTaskAt": null,
+      "postRafTaskDelay": null,
+      "postRafFromCapture": null,
+      "trace": {
+        "traceEnabled": false,
+        "frame": null
+      }
+    },
+    {
+      "index": 5,
+      "dragIndex": 2,
+      "moveId": "d2-5",
+      "eventTs": 2410,
+      "captureAt": 2419.699999988079,
+      "rafNow": 2419.9000000059605,
+      "rafTs": 2419.2,
+      "delay": 0.20000001788139343,
+      "handlerDuration": 0,
+      "clientX": 579,
+      "target": {
+        "tag": "DIV",
+        "className": "x-data-grid-resize-handle",
+        "role": "separator",
+        "dataColumnId": null,
+        "dataRowId": null,
+        "depth": 10,
+        "isResizeHandle": true,
+        "isHeaderCell": false
+      },
+      "mutationCount": 4,
+      "firstMutationAt": 2422.699999988079,
+      "lastMutationAt": 2422.699999988079,
+      "postRafTaskAt": null,
+      "postRafTaskDelay": null,
+      "postRafFromCapture": null,
+      "trace": {
+        "traceEnabled": false,
+        "frame": null
+      }
+    },
+    {
+      "index": 6,
+      "dragIndex": 2,
+      "moveId": "d2-6",
+      "eventTs": 2443.699999988079,
+      "captureAt": 2452.9000000059605,
+      "rafNow": 2453.199999988079,
+      "rafTs": 2452.5,
+      "delay": 0.29999998211860657,
+      "handlerDuration": 0,
+      "clientX": 582,
+      "target": {
+        "tag": "DIV",
+        "className": "x-data-grid-resize-handle",
+        "role": "separator",
+        "dataColumnId": null,
+        "dataRowId": null,
+        "depth": 10,
+        "isResizeHandle": true,
+        "isHeaderCell": false
+      },
+      "mutationCount": 4,
+      "firstMutationAt": 2455.9000000059605,
+      "lastMutationAt": 2455.9000000059605,
+      "postRafTaskAt": null,
+      "postRafTaskDelay": null,
+      "postRafFromCapture": null,
+      "trace": {
+        "traceEnabled": false,
+        "frame": null
+      }
+    },
+    {
+      "index": 7,
+      "dragIndex": 2,
+      "moveId": "d2-7",
+      "eventTs": 2476.699999988079,
+      "captureAt": 2486.4000000059605,
+      "rafNow": 2486.699999988079,
+      "rafTs": 2485.8,
+      "delay": 0.29999998211860657,
+      "handlerDuration": 0,
+      "clientX": 585,
+      "target": {
+        "tag": "DIV",
+        "className": "x-data-grid-resize-handle",
+        "role": "separator",
+        "dataColumnId": null,
+        "dataRowId": null,
+        "depth": 10,
+        "isResizeHandle": true,
+        "isHeaderCell": false
+      },
+      "mutationCount": 4,
+      "firstMutationAt": 2489.5999999940395,
+      "lastMutationAt": 2489.5999999940395,
+      "postRafTaskAt": null,
+      "postRafTaskDelay": null,
+      "postRafFromCapture": null,
+      "trace": {
+        "traceEnabled": false,
+        "frame": null
+      }
+    },
+    {
+      "index": 8,
+      "dragIndex": 2,
+      "moveId": "d2-8",
+      "eventTs": 2510.4000000059605,
+      "captureAt": 2519.5999999940395,
+      "rafNow": 2519.9000000059605,
+      "rafTs": 2519.1,
+      "delay": 0.30000001192092896,
+      "handlerDuration": 0,
+      "clientX": 588,
+      "target": {
+        "tag": "DIV",
+        "className": "x-data-grid-resize-handle",
+        "role": "separator",
+        "dataColumnId": null,
+        "dataRowId": null,
+        "depth": 10,
+        "isResizeHandle": true,
+        "isHeaderCell": false
+      },
+      "mutationCount": 4,
+      "firstMutationAt": 2522.699999988079,
+      "lastMutationAt": 2522.699999988079,
+      "postRafTaskAt": null,
+      "postRafTaskDelay": null,
+      "postRafFromCapture": null,
+      "trace": {
+        "traceEnabled": false,
+        "frame": null
+      }
+    },
+    {
+      "index": 9,
+      "dragIndex": 2,
+      "moveId": "d2-9",
+      "eventTs": 2543.699999988079,
+      "captureAt": 2553,
+      "rafNow": 2553.2999999821186,
+      "rafTs": 2552.4,
+      "delay": 0.29999998211860657,
+      "handlerDuration": 0,
+      "clientX": 591,
+      "target": {
+        "tag": "DIV",
+        "className": "x-data-grid-resize-handle",
+        "role": "separator",
+        "dataColumnId": null,
+        "dataRowId": null,
+        "depth": 10,
+        "isResizeHandle": true,
+        "isHeaderCell": false
+      },
+      "mutationCount": 4,
+      "firstMutationAt": 2556.4000000059605,
+      "lastMutationAt": 2556.4000000059605,
+      "postRafTaskAt": null,
+      "postRafTaskDelay": null,
+      "postRafFromCapture": null,
+      "trace": {
+        "traceEnabled": false,
+        "frame": null
+      }
+    },
+    {
+      "index": 10,
+      "dragIndex": 2,
+      "moveId": "d2-10",
+      "eventTs": 2577,
+      "captureAt": 2586.2999999821186,
+      "rafNow": 2586.5999999940395,
+      "rafTs": 2585.8,
+      "delay": 0.30000001192092896,
+      "handlerDuration": 0,
+      "clientX": 594,
+      "target": {
+        "tag": "DIV",
+        "className": "x-data-grid-resize-handle",
+        "role": "separator",
+        "dataColumnId": null,
+        "dataRowId": null,
+        "depth": 10,
+        "isResizeHandle": true,
+        "isHeaderCell": false
+      },
+      "mutationCount": 4,
+      "firstMutationAt": 2589.199999988079,
+      "lastMutationAt": 2589.2999999821186,
+      "postRafTaskAt": null,
+      "postRafTaskDelay": null,
+      "postRafFromCapture": null,
+      "trace": {
+        "traceEnabled": false,
+        "frame": null
+      }
+    },
+    {
+      "index": 11,
+      "dragIndex": 2,
+      "moveId": "d2-11",
+      "eventTs": 2610.5,
+      "captureAt": 2619.7999999821186,
+      "rafNow": 2620,
+      "rafTs": 2619.1,
+      "delay": 0.20000001788139343,
+      "handlerDuration": 0,
+      "clientX": 597,
+      "target": {
+        "tag": "DIV",
+        "className": "x-data-grid-resize-handle",
+        "role": "separator",
+        "dataColumnId": null,
+        "dataRowId": null,
+        "depth": 10,
+        "isResizeHandle": true,
+        "isHeaderCell": false
+      },
+      "mutationCount": 4,
+      "firstMutationAt": 2622.5,
+      "lastMutationAt": 2622.5,
+      "postRafTaskAt": null,
+      "postRafTaskDelay": null,
+      "postRafFromCapture": null,
+      "trace": {
+        "traceEnabled": false,
+        "frame": null
+      }
+    },
+    {
+      "index": 12,
+      "dragIndex": 2,
+      "moveId": "d2-12",
+      "eventTs": 2644.5,
+      "captureAt": 2653,
+      "rafNow": 2653.199999988079,
+      "rafTs": 2652.4,
+      "delay": 0.19999998807907104,
+      "handlerDuration": 0,
+      "clientX": 600,
+      "target": {
+        "tag": "DIV",
+        "className": "x-data-grid-resize-handle",
+        "role": "separator",
+        "dataColumnId": null,
+        "dataRowId": null,
+        "depth": 10,
+        "isResizeHandle": true,
+        "isHeaderCell": false
+      },
+      "mutationCount": 4,
+      "firstMutationAt": 2655.699999988079,
+      "lastMutationAt": 2655.7999999821186,
+      "postRafTaskAt": null,
+      "postRafTaskDelay": null,
+      "postRafFromCapture": null,
+      "trace": {
+        "traceEnabled": false,
+        "frame": null
+      }
+    },
+    {
+      "index": 13,
+      "dragIndex": 2,
+      "moveId": "d2-13",
+      "eventTs": 2677.2999999821186,
+      "captureAt": 2686.2999999821186,
+      "rafNow": 2686.5,
+      "rafTs": 2685.8,
+      "delay": 0.20000001788139343,
+      "handlerDuration": 0,
+      "clientX": 603,
+      "target": {
+        "tag": "DIV",
+        "className": "x-data-grid-resize-handle",
+        "role": "separator",
+        "dataColumnId": null,
+        "dataRowId": null,
+        "depth": 10,
+        "isResizeHandle": true,
+        "isHeaderCell": false
+      },
+      "mutationCount": 4,
+      "firstMutationAt": 2689.2999999821186,
+      "lastMutationAt": 2689.2999999821186,
+      "postRafTaskAt": null,
+      "postRafTaskDelay": null,
+      "postRafFromCapture": null,
+      "trace": {
+        "traceEnabled": false,
+        "frame": null
+      }
+    },
+    {
+      "index": 14,
+      "dragIndex": 2,
+      "moveId": "d2-14",
+      "eventTs": 2710.7999999821186,
+      "captureAt": 2719.5999999940395,
+      "rafNow": 2719.7999999821186,
+      "rafTs": 2719.2,
+      "delay": 0.19999998807907104,
+      "handlerDuration": 0,
+      "clientX": 606,
+      "target": {
+        "tag": "DIV",
+        "className": "x-data-grid-resize-handle",
+        "role": "separator",
+        "dataColumnId": null,
+        "dataRowId": null,
+        "depth": 10,
+        "isResizeHandle": true,
+        "isHeaderCell": false
+      },
+      "mutationCount": 4,
+      "firstMutationAt": 2722.4000000059605,
+      "lastMutationAt": 2722.4000000059605,
+      "postRafTaskAt": null,
+      "postRafTaskDelay": null,
+      "postRafFromCapture": null,
+      "trace": {
+        "traceEnabled": false,
+        "frame": null
+      }
+    },
+    {
+      "index": 15,
+      "dragIndex": 2,
+      "moveId": "d2-15",
+      "eventTs": 2743.699999988079,
+      "captureAt": 2752.9000000059605,
+      "rafNow": 2753,
+      "rafTs": 2752.5,
+      "delay": 0.09999999403953552,
+      "handlerDuration": 0,
+      "clientX": 609,
+      "target": {
+        "tag": "DIV",
+        "className": "x-data-grid-resize-handle",
+        "role": "separator",
+        "dataColumnId": null,
+        "dataRowId": null,
+        "depth": 10,
+        "isResizeHandle": true,
+        "isHeaderCell": false
+      },
+      "mutationCount": 4,
+      "firstMutationAt": 2755.5,
+      "lastMutationAt": 2755.5999999940395,
+      "postRafTaskAt": null,
+      "postRafTaskDelay": null,
+      "postRafFromCapture": null,
+      "trace": {
+        "traceEnabled": false,
+        "frame": null
+      }
+    },
+    {
+      "index": 16,
+      "dragIndex": 2,
+      "moveId": "d2-16",
+      "eventTs": 2777.4000000059605,
+      "captureAt": 2786.2999999821186,
+      "rafNow": 2786.5,
+      "rafTs": 2785.8,
+      "delay": 0.20000001788139343,
+      "handlerDuration": 0,
+      "clientX": 612,
+      "target": {
+        "tag": "DIV",
+        "className": "x-data-grid-resize-handle",
+        "role": "separator",
+        "dataColumnId": null,
+        "dataRowId": null,
+        "depth": 10,
+        "isResizeHandle": true,
+        "isHeaderCell": false
+      },
+      "mutationCount": 4,
+      "firstMutationAt": 2789.199999988079,
+      "lastMutationAt": 2789.199999988079,
+      "postRafTaskAt": null,
+      "postRafTaskDelay": null,
+      "postRafFromCapture": null,
+      "trace": {
+        "traceEnabled": false,
+        "frame": null
+      }
+    },
+    {
+      "index": 17,
+      "dragIndex": 2,
+      "moveId": "d2-17",
+      "eventTs": 2810.4000000059605,
+      "captureAt": 2819.5999999940395,
+      "rafNow": 2819.9000000059605,
+      "rafTs": 2819.1,
+      "delay": 0.30000001192092896,
+      "handlerDuration": 0,
+      "clientX": 615,
+      "target": {
+        "tag": "DIV",
+        "className": "x-data-grid-resize-handle",
+        "role": "separator",
+        "dataColumnId": null,
+        "dataRowId": null,
+        "depth": 10,
+        "isResizeHandle": true,
+        "isHeaderCell": false
+      },
+      "mutationCount": 4,
+      "firstMutationAt": 2822.7999999821186,
+      "lastMutationAt": 2822.7999999821186,
+      "postRafTaskAt": null,
+      "postRafTaskDelay": null,
+      "postRafFromCapture": null,
+      "trace": {
+        "traceEnabled": false,
+        "frame": null
+      }
+    },
+    {
+      "index": 18,
+      "dragIndex": 2,
+      "moveId": "d2-18",
+      "eventTs": 2844.2999999821186,
+      "captureAt": 2853.0999999940395,
+      "rafNow": 2853.4000000059605,
+      "rafTs": 2852.4,
+      "delay": 0.30000001192092896,
+      "handlerDuration": 0,
+      "clientX": 618,
+      "target": {
+        "tag": "DIV",
+        "className": "x-data-grid-resize-handle",
+        "role": "separator",
+        "dataColumnId": null,
+        "dataRowId": null,
+        "depth": 10,
+        "isResizeHandle": true,
+        "isHeaderCell": false
+      },
+      "mutationCount": 4,
+      "firstMutationAt": 2857.5,
+      "lastMutationAt": 2857.5,
+      "postRafTaskAt": null,
+      "postRafTaskDelay": null,
+      "postRafFromCapture": null,
+      "trace": {
+        "traceEnabled": false,
+        "frame": null
+      }
+    },
+    {
+      "index": 19,
+      "dragIndex": 2,
+      "moveId": "d2-19",
+      "eventTs": 2880.2999999821186,
+      "captureAt": 2888.5,
+      "rafNow": 2888.699999988079,
+      "rafTs": 2885.7,
+      "delay": 0.19999998807907104,
+      "handlerDuration": 0,
+      "clientX": 621,
+      "target": {
+        "tag": "DIV",
+        "className": "x-data-grid-resize-handle",
+        "role": "separator",
+        "dataColumnId": null,
+        "dataRowId": null,
+        "depth": 10,
+        "isResizeHandle": true,
+        "isHeaderCell": false
+      },
+      "mutationCount": 4,
+      "firstMutationAt": 2891.0999999940395,
+      "lastMutationAt": 2891.0999999940395,
+      "postRafTaskAt": null,
+      "postRafTaskDelay": null,
+      "postRafFromCapture": null,
+      "trace": {
+        "traceEnabled": false,
+        "frame": null
+      }
+    }
+  ],
+  "dragsSummary": [
+    {
+      "dragIndex": 0,
+      "downAt": 488.90000000596046,
+      "upAt": 1209.5999999940395
+    },
+    {
+      "dragIndex": 1,
+      "downAt": 1388,
+      "upAt": 2059.199999988079
+    },
+    {
+      "dragIndex": 2,
+      "downAt": 2238,
+      "upAt": 2909.4000000059605
+    }
+  ],
+  "mutations": [
+    {
+      "at": 513.5,
+      "inlineWidth": "163px",
+      "moveCount": 1,
+      "dragIndex": 0,
+      "lastMoveIndex": 0
+    },
+    {
+      "at": 513.5,
+      "inlineWidth": "163px",
+      "moveCount": 1,
+      "dragIndex": 0,
+      "lastMoveIndex": 0
+    },
+    {
+      "at": 513.5,
+      "inlineWidth": "163px",
+      "moveCount": 1,
+      "dragIndex": 0,
+      "lastMoveIndex": 0
+    },
+    {
+      "at": 513.5,
+      "inlineWidth": "163px",
+      "moveCount": 1,
+      "dragIndex": 0,
+      "lastMoveIndex": 0
+    },
+    {
+      "at": 598.5,
+      "inlineWidth": "166px",
+      "moveCount": 2,
+      "dragIndex": 0,
+      "lastMoveIndex": 1
+    },
+    {
+      "at": 598.5,
+      "inlineWidth": "166px",
+      "moveCount": 2,
+      "dragIndex": 0,
+      "lastMoveIndex": 1
+    },
+    {
+      "at": 598.5,
+      "inlineWidth": "166px",
+      "moveCount": 2,
+      "dragIndex": 0,
+      "lastMoveIndex": 1
+    },
+    {
+      "at": 598.5,
+      "inlineWidth": "166px",
+      "moveCount": 2,
+      "dragIndex": 0,
+      "lastMoveIndex": 1
+    },
+    {
+      "at": 622.9000000059605,
+      "inlineWidth": "169px",
+      "moveCount": 3,
+      "dragIndex": 0,
+      "lastMoveIndex": 2
+    },
+    {
+      "at": 622.9000000059605,
+      "inlineWidth": "169px",
+      "moveCount": 3,
+      "dragIndex": 0,
+      "lastMoveIndex": 2
+    },
+    {
+      "at": 622.9000000059605,
+      "inlineWidth": "169px",
+      "moveCount": 3,
+      "dragIndex": 0,
+      "lastMoveIndex": 2
+    },
+    {
+      "at": 622.9000000059605,
+      "inlineWidth": "169px",
+      "moveCount": 3,
+      "dragIndex": 0,
+      "lastMoveIndex": 2
+    },
+    {
+      "at": 656.7999999821186,
+      "inlineWidth": "172px",
+      "moveCount": 4,
+      "dragIndex": 0,
+      "lastMoveIndex": 3
+    },
+    {
+      "at": 656.7999999821186,
+      "inlineWidth": "172px",
+      "moveCount": 4,
+      "dragIndex": 0,
+      "lastMoveIndex": 3
+    },
+    {
+      "at": 656.7999999821186,
+      "inlineWidth": "172px",
+      "moveCount": 4,
+      "dragIndex": 0,
+      "lastMoveIndex": 3
+    },
+    {
+      "at": 656.7999999821186,
+      "inlineWidth": "172px",
+      "moveCount": 4,
+      "dragIndex": 0,
+      "lastMoveIndex": 3
+    },
+    {
+      "at": 690.2999999821186,
+      "inlineWidth": "175px",
+      "moveCount": 5,
+      "dragIndex": 0,
+      "lastMoveIndex": 4
+    },
+    {
+      "at": 690.2999999821186,
+      "inlineWidth": "175px",
+      "moveCount": 5,
+      "dragIndex": 0,
+      "lastMoveIndex": 4
+    },
+    {
+      "at": 690.2999999821186,
+      "inlineWidth": "175px",
+      "moveCount": 5,
+      "dragIndex": 0,
+      "lastMoveIndex": 4
+    },
+    {
+      "at": 690.2999999821186,
+      "inlineWidth": "175px",
+      "moveCount": 5,
+      "dragIndex": 0,
+      "lastMoveIndex": 4
+    },
+    {
+      "at": 723.0999999940395,
+      "inlineWidth": "178px",
+      "moveCount": 6,
+      "dragIndex": 0,
+      "lastMoveIndex": 5
+    },
+    {
+      "at": 723.0999999940395,
+      "inlineWidth": "178px",
+      "moveCount": 6,
+      "dragIndex": 0,
+      "lastMoveIndex": 5
+    },
+    {
+      "at": 723.0999999940395,
+      "inlineWidth": "178px",
+      "moveCount": 6,
+      "dragIndex": 0,
+      "lastMoveIndex": 5
+    },
+    {
+      "at": 723.0999999940395,
+      "inlineWidth": "178px",
+      "moveCount": 6,
+      "dragIndex": 0,
+      "lastMoveIndex": 5
+    },
+    {
+      "at": 756.5999999940395,
+      "inlineWidth": "181px",
+      "moveCount": 7,
+      "dragIndex": 0,
+      "lastMoveIndex": 6
+    },
+    {
+      "at": 756.5999999940395,
+      "inlineWidth": "181px",
+      "moveCount": 7,
+      "dragIndex": 0,
+      "lastMoveIndex": 6
+    },
+    {
+      "at": 756.5999999940395,
+      "inlineWidth": "181px",
+      "moveCount": 7,
+      "dragIndex": 0,
+      "lastMoveIndex": 6
+    },
+    {
+      "at": 756.5999999940395,
+      "inlineWidth": "181px",
+      "moveCount": 7,
+      "dragIndex": 0,
+      "lastMoveIndex": 6
+    },
+    {
+      "at": 789.7999999821186,
+      "inlineWidth": "184px",
+      "moveCount": 8,
+      "dragIndex": 0,
+      "lastMoveIndex": 7
+    },
+    {
+      "at": 789.7999999821186,
+      "inlineWidth": "184px",
+      "moveCount": 8,
+      "dragIndex": 0,
+      "lastMoveIndex": 7
+    },
+    {
+      "at": 789.7999999821186,
+      "inlineWidth": "184px",
+      "moveCount": 8,
+      "dragIndex": 0,
+      "lastMoveIndex": 7
+    },
+    {
+      "at": 789.7999999821186,
+      "inlineWidth": "184px",
+      "moveCount": 8,
+      "dragIndex": 0,
+      "lastMoveIndex": 7
+    },
+    {
+      "at": 823.0999999940395,
+      "inlineWidth": "187px",
+      "moveCount": 9,
+      "dragIndex": 0,
+      "lastMoveIndex": 8
+    },
+    {
+      "at": 823.0999999940395,
+      "inlineWidth": "187px",
+      "moveCount": 9,
+      "dragIndex": 0,
+      "lastMoveIndex": 8
+    },
+    {
+      "at": 823.0999999940395,
+      "inlineWidth": "187px",
+      "moveCount": 9,
+      "dragIndex": 0,
+      "lastMoveIndex": 8
+    },
+    {
+      "at": 823.0999999940395,
+      "inlineWidth": "187px",
+      "moveCount": 9,
+      "dragIndex": 0,
+      "lastMoveIndex": 8
+    },
+    {
+      "at": 856.5999999940395,
+      "inlineWidth": "190px",
+      "moveCount": 10,
+      "dragIndex": 0,
+      "lastMoveIndex": 9
+    },
+    {
+      "at": 856.5999999940395,
+      "inlineWidth": "190px",
+      "moveCount": 10,
+      "dragIndex": 0,
+      "lastMoveIndex": 9
+    },
+    {
+      "at": 856.5999999940395,
+      "inlineWidth": "190px",
+      "moveCount": 10,
+      "dragIndex": 0,
+      "lastMoveIndex": 9
+    },
+    {
+      "at": 856.5999999940395,
+      "inlineWidth": "190px",
+      "moveCount": 10,
+      "dragIndex": 0,
+      "lastMoveIndex": 9
+    },
+    {
+      "at": 889.6999999880791,
+      "inlineWidth": "193px",
+      "moveCount": 11,
+      "dragIndex": 0,
+      "lastMoveIndex": 10
+    },
+    {
+      "at": 889.6999999880791,
+      "inlineWidth": "193px",
+      "moveCount": 11,
+      "dragIndex": 0,
+      "lastMoveIndex": 10
+    },
+    {
+      "at": 889.6999999880791,
+      "inlineWidth": "193px",
+      "moveCount": 11,
+      "dragIndex": 0,
+      "lastMoveIndex": 10
+    },
+    {
+      "at": 889.6999999880791,
+      "inlineWidth": "193px",
+      "moveCount": 11,
+      "dragIndex": 0,
+      "lastMoveIndex": 10
+    },
+    {
+      "at": 923.1999999880791,
+      "inlineWidth": "196px",
+      "moveCount": 12,
+      "dragIndex": 0,
+      "lastMoveIndex": 11
+    },
+    {
+      "at": 923.1999999880791,
+      "inlineWidth": "196px",
+      "moveCount": 12,
+      "dragIndex": 0,
+      "lastMoveIndex": 11
+    },
+    {
+      "at": 923.1999999880791,
+      "inlineWidth": "196px",
+      "moveCount": 12,
+      "dragIndex": 0,
+      "lastMoveIndex": 11
+    },
+    {
+      "at": 923.1999999880791,
+      "inlineWidth": "196px",
+      "moveCount": 12,
+      "dragIndex": 0,
+      "lastMoveIndex": 11
+    },
+    {
+      "at": 956.5,
+      "inlineWidth": "199px",
+      "moveCount": 13,
+      "dragIndex": 0,
+      "lastMoveIndex": 12
+    },
+    {
+      "at": 956.5,
+      "inlineWidth": "199px",
+      "moveCount": 13,
+      "dragIndex": 0,
+      "lastMoveIndex": 12
+    },
+    {
+      "at": 956.5,
+      "inlineWidth": "199px",
+      "moveCount": 13,
+      "dragIndex": 0,
+      "lastMoveIndex": 12
+    },
+    {
+      "at": 956.5,
+      "inlineWidth": "199px",
+      "moveCount": 13,
+      "dragIndex": 0,
+      "lastMoveIndex": 12
+    },
+    {
+      "at": 990.2999999821186,
+      "inlineWidth": "202px",
+      "moveCount": 14,
+      "dragIndex": 0,
+      "lastMoveIndex": 13
+    },
+    {
+      "at": 990.2999999821186,
+      "inlineWidth": "202px",
+      "moveCount": 14,
+      "dragIndex": 0,
+      "lastMoveIndex": 13
+    },
+    {
+      "at": 990.2999999821186,
+      "inlineWidth": "202px",
+      "moveCount": 14,
+      "dragIndex": 0,
+      "lastMoveIndex": 13
+    },
+    {
+      "at": 990.2999999821186,
+      "inlineWidth": "202px",
+      "moveCount": 14,
+      "dragIndex": 0,
+      "lastMoveIndex": 13
+    },
+    {
+      "at": 1023.4000000059605,
+      "inlineWidth": "205px",
+      "moveCount": 15,
+      "dragIndex": 0,
+      "lastMoveIndex": 14
+    },
+    {
+      "at": 1023.4000000059605,
+      "inlineWidth": "205px",
+      "moveCount": 15,
+      "dragIndex": 0,
+      "lastMoveIndex": 14
+    },
+    {
+      "at": 1023.4000000059605,
+      "inlineWidth": "205px",
+      "moveCount": 15,
+      "dragIndex": 0,
+      "lastMoveIndex": 14
+    },
+    {
+      "at": 1023.4000000059605,
+      "inlineWidth": "205px",
+      "moveCount": 15,
+      "dragIndex": 0,
+      "lastMoveIndex": 14
+    },
+    {
+      "at": 1056,
+      "inlineWidth": "208px",
+      "moveCount": 16,
+      "dragIndex": 0,
+      "lastMoveIndex": 15
+    },
+    {
+      "at": 1056,
+      "inlineWidth": "208px",
+      "moveCount": 16,
+      "dragIndex": 0,
+      "lastMoveIndex": 15
+    },
+    {
+      "at": 1056,
+      "inlineWidth": "208px",
+      "moveCount": 16,
+      "dragIndex": 0,
+      "lastMoveIndex": 15
+    },
+    {
+      "at": 1056,
+      "inlineWidth": "208px",
+      "moveCount": 16,
+      "dragIndex": 0,
+      "lastMoveIndex": 15
+    },
+    {
+      "at": 1089.4000000059605,
+      "inlineWidth": "211px",
+      "moveCount": 17,
+      "dragIndex": 0,
+      "lastMoveIndex": 16
+    },
+    {
+      "at": 1089.4000000059605,
+      "inlineWidth": "211px",
+      "moveCount": 17,
+      "dragIndex": 0,
+      "lastMoveIndex": 16
+    },
+    {
+      "at": 1089.4000000059605,
+      "inlineWidth": "211px",
+      "moveCount": 17,
+      "dragIndex": 0,
+      "lastMoveIndex": 16
+    },
+    {
+      "at": 1089.4000000059605,
+      "inlineWidth": "211px",
+      "moveCount": 17,
+      "dragIndex": 0,
+      "lastMoveIndex": 16
+    },
+    {
+      "at": 1122.7999999821186,
+      "inlineWidth": "214px",
+      "moveCount": 18,
+      "dragIndex": 0,
+      "lastMoveIndex": 17
+    },
+    {
+      "at": 1122.7999999821186,
+      "inlineWidth": "214px",
+      "moveCount": 18,
+      "dragIndex": 0,
+      "lastMoveIndex": 17
+    },
+    {
+      "at": 1122.7999999821186,
+      "inlineWidth": "214px",
+      "moveCount": 18,
+      "dragIndex": 0,
+      "lastMoveIndex": 17
+    },
+    {
+      "at": 1122.7999999821186,
+      "inlineWidth": "214px",
+      "moveCount": 18,
+      "dragIndex": 0,
+      "lastMoveIndex": 17
+    },
+    {
+      "at": 1156.0999999940395,
+      "inlineWidth": "217px",
+      "moveCount": 19,
+      "dragIndex": 0,
+      "lastMoveIndex": 18
+    },
+    {
+      "at": 1156.0999999940395,
+      "inlineWidth": "217px",
+      "moveCount": 19,
+      "dragIndex": 0,
+      "lastMoveIndex": 18
+    },
+    {
+      "at": 1156.0999999940395,
+      "inlineWidth": "217px",
+      "moveCount": 19,
+      "dragIndex": 0,
+      "lastMoveIndex": 18
+    },
+    {
+      "at": 1156.0999999940395,
+      "inlineWidth": "217px",
+      "moveCount": 19,
+      "dragIndex": 0,
+      "lastMoveIndex": 18
+    },
+    {
+      "at": 1189.7999999821186,
+      "inlineWidth": "220px",
+      "moveCount": 20,
+      "dragIndex": 0,
+      "lastMoveIndex": 19
+    },
+    {
+      "at": 1189.7999999821186,
+      "inlineWidth": "220px",
+      "moveCount": 20,
+      "dragIndex": 0,
+      "lastMoveIndex": 19
+    },
+    {
+      "at": 1189.7999999821186,
+      "inlineWidth": "220px",
+      "moveCount": 20,
+      "dragIndex": 0,
+      "lastMoveIndex": 19
+    },
+    {
+      "at": 1189.7999999821186,
+      "inlineWidth": "220px",
+      "moveCount": 20,
+      "dragIndex": 0,
+      "lastMoveIndex": 19
+    },
+    {
+      "at": 1411.199999988079,
+      "inlineWidth": "223px",
+      "moveCount": 21,
+      "dragIndex": 1,
+      "lastMoveIndex": 0
+    },
+    {
+      "at": 1411.199999988079,
+      "inlineWidth": "223px",
+      "moveCount": 21,
+      "dragIndex": 1,
+      "lastMoveIndex": 0
+    },
+    {
+      "at": 1411.199999988079,
+      "inlineWidth": "223px",
+      "moveCount": 21,
+      "dragIndex": 1,
+      "lastMoveIndex": 0
+    },
+    {
+      "at": 1411.199999988079,
+      "inlineWidth": "223px",
+      "moveCount": 21,
+      "dragIndex": 1,
+      "lastMoveIndex": 0
+    },
+    {
+      "at": 1439.2999999821186,
+      "inlineWidth": "226px",
+      "moveCount": 22,
+      "dragIndex": 1,
+      "lastMoveIndex": 1
+    },
+    {
+      "at": 1439.2999999821186,
+      "inlineWidth": "226px",
+      "moveCount": 22,
+      "dragIndex": 1,
+      "lastMoveIndex": 1
+    },
+    {
+      "at": 1439.2999999821186,
+      "inlineWidth": "226px",
+      "moveCount": 22,
+      "dragIndex": 1,
+      "lastMoveIndex": 1
+    },
+    {
+      "at": 1439.2999999821186,
+      "inlineWidth": "226px",
+      "moveCount": 22,
+      "dragIndex": 1,
+      "lastMoveIndex": 1
+    },
+    {
+      "at": 1472.9000000059605,
+      "inlineWidth": "229px",
+      "moveCount": 23,
+      "dragIndex": 1,
+      "lastMoveIndex": 2
+    },
+    {
+      "at": 1472.9000000059605,
+      "inlineWidth": "229px",
+      "moveCount": 23,
+      "dragIndex": 1,
+      "lastMoveIndex": 2
+    },
+    {
+      "at": 1472.9000000059605,
+      "inlineWidth": "229px",
+      "moveCount": 23,
+      "dragIndex": 1,
+      "lastMoveIndex": 2
+    },
+    {
+      "at": 1473,
+      "inlineWidth": "229px",
+      "moveCount": 23,
+      "dragIndex": 1,
+      "lastMoveIndex": 2
+    },
+    {
+      "at": 1506,
+      "inlineWidth": "232px",
+      "moveCount": 24,
+      "dragIndex": 1,
+      "lastMoveIndex": 3
+    },
+    {
+      "at": 1506,
+      "inlineWidth": "232px",
+      "moveCount": 24,
+      "dragIndex": 1,
+      "lastMoveIndex": 3
+    },
+    {
+      "at": 1506,
+      "inlineWidth": "232px",
+      "moveCount": 24,
+      "dragIndex": 1,
+      "lastMoveIndex": 3
+    },
+    {
+      "at": 1506,
+      "inlineWidth": "232px",
+      "moveCount": 24,
+      "dragIndex": 1,
+      "lastMoveIndex": 3
+    },
+    {
+      "at": 1539.5,
+      "inlineWidth": "235px",
+      "moveCount": 25,
+      "dragIndex": 1,
+      "lastMoveIndex": 4
+    },
+    {
+      "at": 1539.5999999940395,
+      "inlineWidth": "235px",
+      "moveCount": 25,
+      "dragIndex": 1,
+      "lastMoveIndex": 4
+    },
+    {
+      "at": 1539.5999999940395,
+      "inlineWidth": "235px",
+      "moveCount": 25,
+      "dragIndex": 1,
+      "lastMoveIndex": 4
+    },
+    {
+      "at": 1539.5999999940395,
+      "inlineWidth": "235px",
+      "moveCount": 25,
+      "dragIndex": 1,
+      "lastMoveIndex": 4
+    },
+    {
+      "at": 1572.699999988079,
+      "inlineWidth": "238px",
+      "moveCount": 26,
+      "dragIndex": 1,
+      "lastMoveIndex": 5
+    },
+    {
+      "at": 1572.699999988079,
+      "inlineWidth": "238px",
+      "moveCount": 26,
+      "dragIndex": 1,
+      "lastMoveIndex": 5
+    },
+    {
+      "at": 1572.699999988079,
+      "inlineWidth": "238px",
+      "moveCount": 26,
+      "dragIndex": 1,
+      "lastMoveIndex": 5
+    },
+    {
+      "at": 1572.699999988079,
+      "inlineWidth": "238px",
+      "moveCount": 26,
+      "dragIndex": 1,
+      "lastMoveIndex": 5
+    },
+    {
+      "at": 1605.7999999821186,
+      "inlineWidth": "241px",
+      "moveCount": 27,
+      "dragIndex": 1,
+      "lastMoveIndex": 6
+    },
+    {
+      "at": 1605.7999999821186,
+      "inlineWidth": "241px",
+      "moveCount": 27,
+      "dragIndex": 1,
+      "lastMoveIndex": 6
+    },
+    {
+      "at": 1605.7999999821186,
+      "inlineWidth": "241px",
+      "moveCount": 27,
+      "dragIndex": 1,
+      "lastMoveIndex": 6
+    },
+    {
+      "at": 1605.7999999821186,
+      "inlineWidth": "241px",
+      "moveCount": 27,
+      "dragIndex": 1,
+      "lastMoveIndex": 6
+    },
+    {
+      "at": 1639.4000000059605,
+      "inlineWidth": "244px",
+      "moveCount": 28,
+      "dragIndex": 1,
+      "lastMoveIndex": 7
+    },
+    {
+      "at": 1639.4000000059605,
+      "inlineWidth": "244px",
+      "moveCount": 28,
+      "dragIndex": 1,
+      "lastMoveIndex": 7
+    },
+    {
+      "at": 1639.4000000059605,
+      "inlineWidth": "244px",
+      "moveCount": 28,
+      "dragIndex": 1,
+      "lastMoveIndex": 7
+    },
+    {
+      "at": 1639.4000000059605,
+      "inlineWidth": "244px",
+      "moveCount": 28,
+      "dragIndex": 1,
+      "lastMoveIndex": 7
+    },
+    {
+      "at": 1672.699999988079,
+      "inlineWidth": "247px",
+      "moveCount": 29,
+      "dragIndex": 1,
+      "lastMoveIndex": 8
+    },
+    {
+      "at": 1672.699999988079,
+      "inlineWidth": "247px",
+      "moveCount": 29,
+      "dragIndex": 1,
+      "lastMoveIndex": 8
+    },
+    {
+      "at": 1672.699999988079,
+      "inlineWidth": "247px",
+      "moveCount": 29,
+      "dragIndex": 1,
+      "lastMoveIndex": 8
+    },
+    {
+      "at": 1672.699999988079,
+      "inlineWidth": "247px",
+      "moveCount": 29,
+      "dragIndex": 1,
+      "lastMoveIndex": 8
+    },
+    {
+      "at": 1706.0999999940395,
+      "inlineWidth": "250px",
+      "moveCount": 30,
+      "dragIndex": 1,
+      "lastMoveIndex": 9
+    },
+    {
+      "at": 1706.0999999940395,
+      "inlineWidth": "250px",
+      "moveCount": 30,
+      "dragIndex": 1,
+      "lastMoveIndex": 9
+    },
+    {
+      "at": 1706.0999999940395,
+      "inlineWidth": "250px",
+      "moveCount": 30,
+      "dragIndex": 1,
+      "lastMoveIndex": 9
+    },
+    {
+      "at": 1706.0999999940395,
+      "inlineWidth": "250px",
+      "moveCount": 30,
+      "dragIndex": 1,
+      "lastMoveIndex": 9
+    },
+    {
+      "at": 1739.2999999821186,
+      "inlineWidth": "253px",
+      "moveCount": 31,
+      "dragIndex": 1,
+      "lastMoveIndex": 10
+    },
+    {
+      "at": 1739.2999999821186,
+      "inlineWidth": "253px",
+      "moveCount": 31,
+      "dragIndex": 1,
+      "lastMoveIndex": 10
+    },
+    {
+      "at": 1739.2999999821186,
+      "inlineWidth": "253px",
+      "moveCount": 31,
+      "dragIndex": 1,
+      "lastMoveIndex": 10
+    },
+    {
+      "at": 1739.2999999821186,
+      "inlineWidth": "253px",
+      "moveCount": 31,
+      "dragIndex": 1,
+      "lastMoveIndex": 10
+    },
+    {
+      "at": 1772.5,
+      "inlineWidth": "256px",
+      "moveCount": 32,
+      "dragIndex": 1,
+      "lastMoveIndex": 11
+    },
+    {
+      "at": 1772.5999999940395,
+      "inlineWidth": "256px",
+      "moveCount": 32,
+      "dragIndex": 1,
+      "lastMoveIndex": 11
+    },
+    {
+      "at": 1772.5999999940395,
+      "inlineWidth": "256px",
+      "moveCount": 32,
+      "dragIndex": 1,
+      "lastMoveIndex": 11
+    },
+    {
+      "at": 1772.5999999940395,
+      "inlineWidth": "256px",
+      "moveCount": 32,
+      "dragIndex": 1,
+      "lastMoveIndex": 11
+    },
+    {
+      "at": 1806,
+      "inlineWidth": "259px",
+      "moveCount": 33,
+      "dragIndex": 1,
+      "lastMoveIndex": 12
+    },
+    {
+      "at": 1806,
+      "inlineWidth": "259px",
+      "moveCount": 33,
+      "dragIndex": 1,
+      "lastMoveIndex": 12
+    },
+    {
+      "at": 1806,
+      "inlineWidth": "259px",
+      "moveCount": 33,
+      "dragIndex": 1,
+      "lastMoveIndex": 12
+    },
+    {
+      "at": 1806,
+      "inlineWidth": "259px",
+      "moveCount": 33,
+      "dragIndex": 1,
+      "lastMoveIndex": 12
+    },
+    {
+      "at": 1839.4000000059605,
+      "inlineWidth": "262px",
+      "moveCount": 34,
+      "dragIndex": 1,
+      "lastMoveIndex": 13
+    },
+    {
+      "at": 1839.4000000059605,
+      "inlineWidth": "262px",
+      "moveCount": 34,
+      "dragIndex": 1,
+      "lastMoveIndex": 13
+    },
+    {
+      "at": 1839.4000000059605,
+      "inlineWidth": "262px",
+      "moveCount": 34,
+      "dragIndex": 1,
+      "lastMoveIndex": 13
+    },
+    {
+      "at": 1839.4000000059605,
+      "inlineWidth": "262px",
+      "moveCount": 34,
+      "dragIndex": 1,
+      "lastMoveIndex": 13
+    },
+    {
+      "at": 1872.9000000059605,
+      "inlineWidth": "265px",
+      "moveCount": 35,
+      "dragIndex": 1,
+      "lastMoveIndex": 14
+    },
+    {
+      "at": 1872.9000000059605,
+      "inlineWidth": "265px",
+      "moveCount": 35,
+      "dragIndex": 1,
+      "lastMoveIndex": 14
+    },
+    {
+      "at": 1872.9000000059605,
+      "inlineWidth": "265px",
+      "moveCount": 35,
+      "dragIndex": 1,
+      "lastMoveIndex": 14
+    },
+    {
+      "at": 1872.9000000059605,
+      "inlineWidth": "265px",
+      "moveCount": 35,
+      "dragIndex": 1,
+      "lastMoveIndex": 14
+    },
+    {
+      "at": 1906,
+      "inlineWidth": "268px",
+      "moveCount": 36,
+      "dragIndex": 1,
+      "lastMoveIndex": 15
+    },
+    {
+      "at": 1906,
+      "inlineWidth": "268px",
+      "moveCount": 36,
+      "dragIndex": 1,
+      "lastMoveIndex": 15
+    },
+    {
+      "at": 1906,
+      "inlineWidth": "268px",
+      "moveCount": 36,
+      "dragIndex": 1,
+      "lastMoveIndex": 15
+    },
+    {
+      "at": 1906,
+      "inlineWidth": "268px",
+      "moveCount": 36,
+      "dragIndex": 1,
+      "lastMoveIndex": 15
+    },
+    {
+      "at": 1939.2999999821186,
+      "inlineWidth": "271px",
+      "moveCount": 37,
+      "dragIndex": 1,
+      "lastMoveIndex": 16
+    },
+    {
+      "at": 1939.2999999821186,
+      "inlineWidth": "271px",
+      "moveCount": 37,
+      "dragIndex": 1,
+      "lastMoveIndex": 16
+    },
+    {
+      "at": 1939.2999999821186,
+      "inlineWidth": "271px",
+      "moveCount": 37,
+      "dragIndex": 1,
+      "lastMoveIndex": 16
+    },
+    {
+      "at": 1939.2999999821186,
+      "inlineWidth": "271px",
+      "moveCount": 37,
+      "dragIndex": 1,
+      "lastMoveIndex": 16
+    },
+    {
+      "at": 1972.7999999821186,
+      "inlineWidth": "274px",
+      "moveCount": 38,
+      "dragIndex": 1,
+      "lastMoveIndex": 17
+    },
+    {
+      "at": 1972.7999999821186,
+      "inlineWidth": "274px",
+      "moveCount": 38,
+      "dragIndex": 1,
+      "lastMoveIndex": 17
+    },
+    {
+      "at": 1972.7999999821186,
+      "inlineWidth": "274px",
+      "moveCount": 38,
+      "dragIndex": 1,
+      "lastMoveIndex": 17
+    },
+    {
+      "at": 1972.7999999821186,
+      "inlineWidth": "274px",
+      "moveCount": 38,
+      "dragIndex": 1,
+      "lastMoveIndex": 17
+    },
+    {
+      "at": 2005.9000000059605,
+      "inlineWidth": "277px",
+      "moveCount": 39,
+      "dragIndex": 1,
+      "lastMoveIndex": 18
+    },
+    {
+      "at": 2005.9000000059605,
+      "inlineWidth": "277px",
+      "moveCount": 39,
+      "dragIndex": 1,
+      "lastMoveIndex": 18
+    },
+    {
+      "at": 2005.9000000059605,
+      "inlineWidth": "277px",
+      "moveCount": 39,
+      "dragIndex": 1,
+      "lastMoveIndex": 18
+    },
+    {
+      "at": 2005.9000000059605,
+      "inlineWidth": "277px",
+      "moveCount": 39,
+      "dragIndex": 1,
+      "lastMoveIndex": 18
+    },
+    {
+      "at": 2039.2999999821186,
+      "inlineWidth": "280px",
+      "moveCount": 40,
+      "dragIndex": 1,
+      "lastMoveIndex": 19
+    },
+    {
+      "at": 2039.2999999821186,
+      "inlineWidth": "280px",
+      "moveCount": 40,
+      "dragIndex": 1,
+      "lastMoveIndex": 19
+    },
+    {
+      "at": 2039.2999999821186,
+      "inlineWidth": "280px",
+      "moveCount": 40,
+      "dragIndex": 1,
+      "lastMoveIndex": 19
+    },
+    {
+      "at": 2039.2999999821186,
+      "inlineWidth": "280px",
+      "moveCount": 40,
+      "dragIndex": 1,
+      "lastMoveIndex": 19
+    },
+    {
+      "at": 2260.699999988079,
+      "inlineWidth": "283px",
+      "moveCount": 41,
+      "dragIndex": 2,
+      "lastMoveIndex": 0
+    },
+    {
+      "at": 2260.699999988079,
+      "inlineWidth": "283px",
+      "moveCount": 41,
+      "dragIndex": 2,
+      "lastMoveIndex": 0
+    },
+    {
+      "at": 2260.699999988079,
+      "inlineWidth": "283px",
+      "moveCount": 41,
+      "dragIndex": 2,
+      "lastMoveIndex": 0
+    },
+    {
+      "at": 2260.699999988079,
+      "inlineWidth": "283px",
+      "moveCount": 41,
+      "dragIndex": 2,
+      "lastMoveIndex": 0
+    },
+    {
+      "at": 2289.5,
+      "inlineWidth": "286px",
+      "moveCount": 42,
+      "dragIndex": 2,
+      "lastMoveIndex": 1
+    },
+    {
+      "at": 2289.5999999940395,
+      "inlineWidth": "286px",
+      "moveCount": 42,
+      "dragIndex": 2,
+      "lastMoveIndex": 1
+    },
+    {
+      "at": 2289.5999999940395,
+      "inlineWidth": "286px",
+      "moveCount": 42,
+      "dragIndex": 2,
+      "lastMoveIndex": 1
+    },
+    {
+      "at": 2289.5999999940395,
+      "inlineWidth": "286px",
+      "moveCount": 42,
+      "dragIndex": 2,
+      "lastMoveIndex": 1
+    },
+    {
+      "at": 2322.5999999940395,
+      "inlineWidth": "289px",
+      "moveCount": 43,
+      "dragIndex": 2,
+      "lastMoveIndex": 2
+    },
+    {
+      "at": 2322.5999999940395,
+      "inlineWidth": "289px",
+      "moveCount": 43,
+      "dragIndex": 2,
+      "lastMoveIndex": 2
+    },
+    {
+      "at": 2322.5999999940395,
+      "inlineWidth": "289px",
+      "moveCount": 43,
+      "dragIndex": 2,
+      "lastMoveIndex": 2
+    },
+    {
+      "at": 2322.5999999940395,
+      "inlineWidth": "289px",
+      "moveCount": 43,
+      "dragIndex": 2,
+      "lastMoveIndex": 2
+    },
+    {
+      "at": 2355.5999999940395,
+      "inlineWidth": "292px",
+      "moveCount": 44,
+      "dragIndex": 2,
+      "lastMoveIndex": 3
+    },
+    {
+      "at": 2355.5999999940395,
+      "inlineWidth": "292px",
+      "moveCount": 44,
+      "dragIndex": 2,
+      "lastMoveIndex": 3
+    },
+    {
+      "at": 2355.5999999940395,
+      "inlineWidth": "292px",
+      "moveCount": 44,
+      "dragIndex": 2,
+      "lastMoveIndex": 3
+    },
+    {
+      "at": 2355.5999999940395,
+      "inlineWidth": "292px",
+      "moveCount": 44,
+      "dragIndex": 2,
+      "lastMoveIndex": 3
+    },
+    {
+      "at": 2389.2999999821186,
+      "inlineWidth": "295px",
+      "moveCount": 45,
+      "dragIndex": 2,
+      "lastMoveIndex": 4
+    },
+    {
+      "at": 2389.2999999821186,
+      "inlineWidth": "295px",
+      "moveCount": 45,
+      "dragIndex": 2,
+      "lastMoveIndex": 4
+    },
+    {
+      "at": 2389.2999999821186,
+      "inlineWidth": "295px",
+      "moveCount": 45,
+      "dragIndex": 2,
+      "lastMoveIndex": 4
+    },
+    {
+      "at": 2389.2999999821186,
+      "inlineWidth": "295px",
+      "moveCount": 45,
+      "dragIndex": 2,
+      "lastMoveIndex": 4
+    },
+    {
+      "at": 2422.699999988079,
+      "inlineWidth": "298px",
+      "moveCount": 46,
+      "dragIndex": 2,
+      "lastMoveIndex": 5
+    },
+    {
+      "at": 2422.699999988079,
+      "inlineWidth": "298px",
+      "moveCount": 46,
+      "dragIndex": 2,
+      "lastMoveIndex": 5
+    },
+    {
+      "at": 2422.699999988079,
+      "inlineWidth": "298px",
+      "moveCount": 46,
+      "dragIndex": 2,
+      "lastMoveIndex": 5
+    },
+    {
+      "at": 2422.699999988079,
+      "inlineWidth": "298px",
+      "moveCount": 46,
+      "dragIndex": 2,
+      "lastMoveIndex": 5
+    },
+    {
+      "at": 2455.9000000059605,
+      "inlineWidth": "301px",
+      "moveCount": 47,
+      "dragIndex": 2,
+      "lastMoveIndex": 6
+    },
+    {
+      "at": 2455.9000000059605,
+      "inlineWidth": "301px",
+      "moveCount": 47,
+      "dragIndex": 2,
+      "lastMoveIndex": 6
+    },
+    {
+      "at": 2455.9000000059605,
+      "inlineWidth": "301px",
+      "moveCount": 47,
+      "dragIndex": 2,
+      "lastMoveIndex": 6
+    },
+    {
+      "at": 2455.9000000059605,
+      "inlineWidth": "301px",
+      "moveCount": 47,
+      "dragIndex": 2,
+      "lastMoveIndex": 6
+    },
+    {
+      "at": 2489.5999999940395,
+      "inlineWidth": "304px",
+      "moveCount": 48,
+      "dragIndex": 2,
+      "lastMoveIndex": 7
+    },
+    {
+      "at": 2489.5999999940395,
+      "inlineWidth": "304px",
+      "moveCount": 48,
+      "dragIndex": 2,
+      "lastMoveIndex": 7
+    },
+    {
+      "at": 2489.5999999940395,
+      "inlineWidth": "304px",
+      "moveCount": 48,
+      "dragIndex": 2,
+      "lastMoveIndex": 7
+    },
+    {
+      "at": 2489.5999999940395,
+      "inlineWidth": "304px",
+      "moveCount": 48,
+      "dragIndex": 2,
+      "lastMoveIndex": 7
+    },
+    {
+      "at": 2522.699999988079,
+      "inlineWidth": "307px",
+      "moveCount": 49,
+      "dragIndex": 2,
+      "lastMoveIndex": 8
+    },
+    {
+      "at": 2522.699999988079,
+      "inlineWidth": "307px",
+      "moveCount": 49,
+      "dragIndex": 2,
+      "lastMoveIndex": 8
+    },
+    {
+      "at": 2522.699999988079,
+      "inlineWidth": "307px",
+      "moveCount": 49,
+      "dragIndex": 2,
+      "lastMoveIndex": 8
+    },
+    {
+      "at": 2522.699999988079,
+      "inlineWidth": "307px",
+      "moveCount": 49,
+      "dragIndex": 2,
+      "lastMoveIndex": 8
+    },
+    {
+      "at": 2556.4000000059605,
+      "inlineWidth": "310px",
+      "moveCount": 50,
+      "dragIndex": 2,
+      "lastMoveIndex": 9
+    },
+    {
+      "at": 2556.4000000059605,
+      "inlineWidth": "310px",
+      "moveCount": 50,
+      "dragIndex": 2,
+      "lastMoveIndex": 9
+    },
+    {
+      "at": 2556.4000000059605,
+      "inlineWidth": "310px",
+      "moveCount": 50,
+      "dragIndex": 2,
+      "lastMoveIndex": 9
+    },
+    {
+      "at": 2556.4000000059605,
+      "inlineWidth": "310px",
+      "moveCount": 50,
+      "dragIndex": 2,
+      "lastMoveIndex": 9
+    },
+    {
+      "at": 2589.199999988079,
+      "inlineWidth": "313px",
+      "moveCount": 51,
+      "dragIndex": 2,
+      "lastMoveIndex": 10
+    },
+    {
+      "at": 2589.2999999821186,
+      "inlineWidth": "313px",
+      "moveCount": 51,
+      "dragIndex": 2,
+      "lastMoveIndex": 10
+    },
+    {
+      "at": 2589.2999999821186,
+      "inlineWidth": "313px",
+      "moveCount": 51,
+      "dragIndex": 2,
+      "lastMoveIndex": 10
+    },
+    {
+      "at": 2589.2999999821186,
+      "inlineWidth": "313px",
+      "moveCount": 51,
+      "dragIndex": 2,
+      "lastMoveIndex": 10
+    },
+    {
+      "at": 2622.5,
+      "inlineWidth": "316px",
+      "moveCount": 52,
+      "dragIndex": 2,
+      "lastMoveIndex": 11
+    },
+    {
+      "at": 2622.5,
+      "inlineWidth": "316px",
+      "moveCount": 52,
+      "dragIndex": 2,
+      "lastMoveIndex": 11
+    },
+    {
+      "at": 2622.5,
+      "inlineWidth": "316px",
+      "moveCount": 52,
+      "dragIndex": 2,
+      "lastMoveIndex": 11
+    },
+    {
+      "at": 2622.5,
+      "inlineWidth": "316px",
+      "moveCount": 52,
+      "dragIndex": 2,
+      "lastMoveIndex": 11
+    },
+    {
+      "at": 2655.699999988079,
+      "inlineWidth": "319px",
+      "moveCount": 53,
+      "dragIndex": 2,
+      "lastMoveIndex": 12
+    },
+    {
+      "at": 2655.7999999821186,
+      "inlineWidth": "319px",
+      "moveCount": 53,
+      "dragIndex": 2,
+      "lastMoveIndex": 12
+    },
+    {
+      "at": 2655.7999999821186,
+      "inlineWidth": "319px",
+      "moveCount": 53,
+      "dragIndex": 2,
+      "lastMoveIndex": 12
+    },
+    {
+      "at": 2655.7999999821186,
+      "inlineWidth": "319px",
+      "moveCount": 53,
+      "dragIndex": 2,
+      "lastMoveIndex": 12
+    },
+    {
+      "at": 2689.2999999821186,
+      "inlineWidth": "322px",
+      "moveCount": 54,
+      "dragIndex": 2,
+      "lastMoveIndex": 13
+    },
+    {
+      "at": 2689.2999999821186,
+      "inlineWidth": "322px",
+      "moveCount": 54,
+      "dragIndex": 2,
+      "lastMoveIndex": 13
+    },
+    {
+      "at": 2689.2999999821186,
+      "inlineWidth": "322px",
+      "moveCount": 54,
+      "dragIndex": 2,
+      "lastMoveIndex": 13
+    },
+    {
+      "at": 2689.2999999821186,
+      "inlineWidth": "322px",
+      "moveCount": 54,
+      "dragIndex": 2,
+      "lastMoveIndex": 13
+    },
+    {
+      "at": 2722.4000000059605,
+      "inlineWidth": "325px",
+      "moveCount": 55,
+      "dragIndex": 2,
+      "lastMoveIndex": 14
+    },
+    {
+      "at": 2722.4000000059605,
+      "inlineWidth": "325px",
+      "moveCount": 55,
+      "dragIndex": 2,
+      "lastMoveIndex": 14
+    },
+    {
+      "at": 2722.4000000059605,
+      "inlineWidth": "325px",
+      "moveCount": 55,
+      "dragIndex": 2,
+      "lastMoveIndex": 14
+    },
+    {
+      "at": 2722.4000000059605,
+      "inlineWidth": "325px",
+      "moveCount": 55,
+      "dragIndex": 2,
+      "lastMoveIndex": 14
+    },
+    {
+      "at": 2755.5,
+      "inlineWidth": "328px",
+      "moveCount": 56,
+      "dragIndex": 2,
+      "lastMoveIndex": 15
+    },
+    {
+      "at": 2755.5999999940395,
+      "inlineWidth": "328px",
+      "moveCount": 56,
+      "dragIndex": 2,
+      "lastMoveIndex": 15
+    },
+    {
+      "at": 2755.5999999940395,
+      "inlineWidth": "328px",
+      "moveCount": 56,
+      "dragIndex": 2,
+      "lastMoveIndex": 15
+    },
+    {
+      "at": 2755.5999999940395,
+      "inlineWidth": "328px",
+      "moveCount": 56,
+      "dragIndex": 2,
+      "lastMoveIndex": 15
+    },
+    {
+      "at": 2789.199999988079,
+      "inlineWidth": "331px",
+      "moveCount": 57,
+      "dragIndex": 2,
+      "lastMoveIndex": 16
+    },
+    {
+      "at": 2789.199999988079,
+      "inlineWidth": "331px",
+      "moveCount": 57,
+      "dragIndex": 2,
+      "lastMoveIndex": 16
+    },
+    {
+      "at": 2789.199999988079,
+      "inlineWidth": "331px",
+      "moveCount": 57,
+      "dragIndex": 2,
+      "lastMoveIndex": 16
+    },
+    {
+      "at": 2789.199999988079,
+      "inlineWidth": "331px",
+      "moveCount": 57,
+      "dragIndex": 2,
+      "lastMoveIndex": 16
+    },
+    {
+      "at": 2822.7999999821186,
+      "inlineWidth": "334px",
+      "moveCount": 58,
+      "dragIndex": 2,
+      "lastMoveIndex": 17
+    },
+    {
+      "at": 2822.7999999821186,
+      "inlineWidth": "334px",
+      "moveCount": 58,
+      "dragIndex": 2,
+      "lastMoveIndex": 17
+    },
+    {
+      "at": 2822.7999999821186,
+      "inlineWidth": "334px",
+      "moveCount": 58,
+      "dragIndex": 2,
+      "lastMoveIndex": 17
+    },
+    {
+      "at": 2822.7999999821186,
+      "inlineWidth": "334px",
+      "moveCount": 58,
+      "dragIndex": 2,
+      "lastMoveIndex": 17
+    },
+    {
+      "at": 2857.5,
+      "inlineWidth": "337px",
+      "moveCount": 59,
+      "dragIndex": 2,
+      "lastMoveIndex": 18
+    },
+    {
+      "at": 2857.5,
+      "inlineWidth": "337px",
+      "moveCount": 59,
+      "dragIndex": 2,
+      "lastMoveIndex": 18
+    },
+    {
+      "at": 2857.5,
+      "inlineWidth": "337px",
+      "moveCount": 59,
+      "dragIndex": 2,
+      "lastMoveIndex": 18
+    },
+    {
+      "at": 2857.5,
+      "inlineWidth": "337px",
+      "moveCount": 59,
+      "dragIndex": 2,
+      "lastMoveIndex": 18
+    },
+    {
+      "at": 2891.0999999940395,
+      "inlineWidth": "340px",
+      "moveCount": 60,
+      "dragIndex": 2,
+      "lastMoveIndex": 19
+    },
+    {
+      "at": 2891.0999999940395,
+      "inlineWidth": "340px",
+      "moveCount": 60,
+      "dragIndex": 2,
+      "lastMoveIndex": 19
+    },
+    {
+      "at": 2891.0999999940395,
+      "inlineWidth": "340px",
+      "moveCount": 60,
+      "dragIndex": 2,
+      "lastMoveIndex": 19
+    },
+    {
+      "at": 2891.0999999940395,
+      "inlineWidth": "340px",
+      "moveCount": 60,
+      "dragIndex": 2,
+      "lastMoveIndex": 19
+    }
+  ],
+  "handlers": [
+    {
+      "eventTs": 497.7999999821186,
+      "start": 503.2999999821186,
+      "end": 503.2999999821186,
+      "duration": 0,
+      "clientX": 444,
+      "dragIndex": 0,
+      "order": 0
+    },
+    {
+      "eventTs": 583.5,
+      "start": 594.4000000059605,
+      "end": 594.5,
+      "duration": 0.09999999403953552,
+      "clientX": 447,
+      "dragIndex": 0,
+      "order": 1
+    },
+    {
+      "eventTs": 617.5,
+      "start": 619.7999999821186,
+      "end": 619.7999999821186,
+      "duration": 0,
+      "clientX": 450,
+      "dragIndex": 0,
+      "order": 2
+    },
+    {
+      "eventTs": 643.5,
+      "start": 653.2999999821186,
+      "end": 653.2999999821186,
+      "duration": 0,
+      "clientX": 453,
+      "dragIndex": 0,
+      "order": 3
+    },
+    {
+      "eventTs": 676.7999999821186,
+      "start": 686.5999999940395,
+      "end": 686.5999999940395,
+      "duration": 0,
+      "clientX": 456,
+      "dragIndex": 0,
+      "order": 4
+    },
+    {
+      "eventTs": 710.0999999940395,
+      "start": 720,
+      "end": 720,
+      "duration": 0,
+      "clientX": 459,
+      "dragIndex": 0,
+      "order": 5
+    },
+    {
+      "eventTs": 743.5999999940395,
+      "start": 753.1999999880791,
+      "end": 753.1999999880791,
+      "duration": 0,
+      "clientX": 462,
+      "dragIndex": 0,
+      "order": 6
+    },
+    {
+      "eventTs": 777.9000000059605,
+      "start": 786.5,
+      "end": 786.5,
+      "duration": 0,
+      "clientX": 465,
+      "dragIndex": 0,
+      "order": 7
+    },
+    {
+      "eventTs": 810.1999999880791,
+      "start": 819.7999999821186,
+      "end": 819.7999999821186,
+      "duration": 0,
+      "clientX": 468,
+      "dragIndex": 0,
+      "order": 8
+    },
+    {
+      "eventTs": 843.5999999940395,
+      "start": 853.1999999880791,
+      "end": 853.2999999821186,
+      "duration": 0.09999999403953552,
+      "clientX": 471,
+      "dragIndex": 0,
+      "order": 9
+    },
+    {
+      "eventTs": 877.0999999940395,
+      "start": 886.5,
+      "end": 886.5,
+      "duration": 0,
+      "clientX": 474,
+      "dragIndex": 0,
+      "order": 10
+    },
+    {
+      "eventTs": 911.4000000059605,
+      "start": 919.7999999821186,
+      "end": 919.7999999821186,
+      "duration": 0,
+      "clientX": 477,
+      "dragIndex": 0,
+      "order": 11
+    },
+    {
+      "eventTs": 943.7999999821186,
+      "start": 953.0999999940395,
+      "end": 953.1999999880791,
+      "duration": 0.09999999403953552,
+      "clientX": 480,
+      "dragIndex": 0,
+      "order": 12
+    },
+    {
+      "eventTs": 977.4000000059605,
+      "start": 986.5,
+      "end": 986.5999999940395,
+      "duration": 0.09999999403953552,
+      "clientX": 483,
+      "dragIndex": 0,
+      "order": 13
+    },
+    {
+      "eventTs": 1010.6999999880791,
+      "start": 1019.7999999821186,
+      "end": 1019.7999999821186,
+      "duration": 0,
+      "clientX": 486,
+      "dragIndex": 0,
+      "order": 14
+    },
+    {
+      "eventTs": 1044.4000000059605,
+      "start": 1053.0999999940395,
+      "end": 1053.0999999940395,
+      "duration": 0,
+      "clientX": 489,
+      "dragIndex": 0,
+      "order": 15
+    },
+    {
+      "eventTs": 1077.2999999821186,
+      "start": 1086.5,
+      "end": 1086.5,
+      "duration": 0,
+      "clientX": 492,
+      "dragIndex": 0,
+      "order": 16
+    },
+    {
+      "eventTs": 1111,
+      "start": 1119.699999988079,
+      "end": 1119.699999988079,
+      "duration": 0,
+      "clientX": 495,
+      "dragIndex": 0,
+      "order": 17
+    },
+    {
+      "eventTs": 1143.5999999940395,
+      "start": 1153.0999999940395,
+      "end": 1153.0999999940395,
+      "duration": 0,
+      "clientX": 498,
+      "dragIndex": 0,
+      "order": 18
+    },
+    {
+      "eventTs": 1177.699999988079,
+      "start": 1186.5999999940395,
+      "end": 1186.5999999940395,
+      "duration": 0,
+      "clientX": 501,
+      "dragIndex": 0,
+      "order": 19
+    },
+    {
+      "eventTs": 1396.0999999940395,
+      "start": 1403.2999999821186,
+      "end": 1403.2999999821186,
+      "duration": 0,
+      "clientX": 504,
+      "dragIndex": 1,
+      "order": 20
+    },
+    {
+      "eventTs": 1430.7999999821186,
+      "start": 1436.4000000059605,
+      "end": 1436.4000000059605,
+      "duration": 0,
+      "clientX": 507,
+      "dragIndex": 1,
+      "order": 21
+    },
+    {
+      "eventTs": 1460.9000000059605,
+      "start": 1469.7999999821186,
+      "end": 1469.7999999821186,
+      "duration": 0,
+      "clientX": 510,
+      "dragIndex": 1,
+      "order": 22
+    },
+    {
+      "eventTs": 1493.4000000059605,
+      "start": 1503.2999999821186,
+      "end": 1503.2999999821186,
+      "duration": 0,
+      "clientX": 513,
+      "dragIndex": 1,
+      "order": 23
+    },
+    {
+      "eventTs": 1526.699999988079,
+      "start": 1536.5999999940395,
+      "end": 1536.5999999940395,
+      "duration": 0,
+      "clientX": 516,
+      "dragIndex": 1,
+      "order": 24
+    },
+    {
+      "eventTs": 1561,
+      "start": 1569.7999999821186,
+      "end": 1569.7999999821186,
+      "duration": 0,
+      "clientX": 519,
+      "dragIndex": 1,
+      "order": 25
+    },
+    {
+      "eventTs": 1593.7999999821186,
+      "start": 1603,
+      "end": 1603.0999999940395,
+      "duration": 0.09999999403953552,
+      "clientX": 522,
+      "dragIndex": 1,
+      "order": 26
+    },
+    {
+      "eventTs": 1627.0999999940395,
+      "start": 1636.5,
+      "end": 1636.5,
+      "duration": 0,
+      "clientX": 525,
+      "dragIndex": 1,
+      "order": 27
+    },
+    {
+      "eventTs": 1660.7999999821186,
+      "start": 1669.9000000059605,
+      "end": 1669.9000000059605,
+      "duration": 0,
+      "clientX": 528,
+      "dragIndex": 1,
+      "order": 28
+    },
+    {
+      "eventTs": 1693.9000000059605,
+      "start": 1703.0999999940395,
+      "end": 1703.0999999940395,
+      "duration": 0,
+      "clientX": 531,
+      "dragIndex": 1,
+      "order": 29
+    },
+    {
+      "eventTs": 1727.0999999940395,
+      "start": 1736.5,
+      "end": 1736.5,
+      "duration": 0,
+      "clientX": 534,
+      "dragIndex": 1,
+      "order": 30
+    },
+    {
+      "eventTs": 1760.7999999821186,
+      "start": 1769.699999988079,
+      "end": 1769.7999999821186,
+      "duration": 0.09999999403953552,
+      "clientX": 537,
+      "dragIndex": 1,
+      "order": 31
+    },
+    {
+      "eventTs": 1793.4000000059605,
+      "start": 1803.0999999940395,
+      "end": 1803.0999999940395,
+      "duration": 0,
+      "clientX": 540,
+      "dragIndex": 1,
+      "order": 32
+    },
+    {
+      "eventTs": 1827.4000000059605,
+      "start": 1836.5,
+      "end": 1836.5,
+      "duration": 0,
+      "clientX": 543,
+      "dragIndex": 1,
+      "order": 33
+    },
+    {
+      "eventTs": 1862,
+      "start": 1869.9000000059605,
+      "end": 1869.9000000059605,
+      "duration": 0,
+      "clientX": 546,
+      "dragIndex": 1,
+      "order": 34
+    },
+    {
+      "eventTs": 1893.7999999821186,
+      "start": 1903.0999999940395,
+      "end": 1903.0999999940395,
+      "duration": 0,
+      "clientX": 549,
+      "dragIndex": 1,
+      "order": 35
+    },
+    {
+      "eventTs": 1927.7999999821186,
+      "start": 1936.4000000059605,
+      "end": 1936.5,
+      "duration": 0.09999999403953552,
+      "clientX": 552,
+      "dragIndex": 1,
+      "order": 36
+    },
+    {
+      "eventTs": 1961.5999999940395,
+      "start": 1969.7999999821186,
+      "end": 1969.7999999821186,
+      "duration": 0,
+      "clientX": 555,
+      "dragIndex": 1,
+      "order": 37
+    },
+    {
+      "eventTs": 1993.9000000059605,
+      "start": 2003.0999999940395,
+      "end": 2003.0999999940395,
+      "duration": 0,
+      "clientX": 558,
+      "dragIndex": 1,
+      "order": 38
+    },
+    {
+      "eventTs": 2027.699999988079,
+      "start": 2036.4000000059605,
+      "end": 2036.4000000059605,
+      "duration": 0,
+      "clientX": 561,
+      "dragIndex": 1,
+      "order": 39
+    },
+    {
+      "eventTs": 2246,
+      "start": 2252.9000000059605,
+      "end": 2253,
+      "duration": 0.09999999403953552,
+      "clientX": 564,
+      "dragIndex": 2,
+      "order": 40
+    },
+    {
+      "eventTs": 2279.7999999821186,
+      "start": 2286.5,
+      "end": 2286.5999999940395,
+      "duration": 0.09999999403953552,
+      "clientX": 567,
+      "dragIndex": 2,
+      "order": 41
+    },
+    {
+      "eventTs": 2310.5999999940395,
+      "start": 2319.699999988079,
+      "end": 2319.699999988079,
+      "duration": 0,
+      "clientX": 570,
+      "dragIndex": 2,
+      "order": 42
+    },
+    {
+      "eventTs": 2343.7999999821186,
+      "start": 2353.0999999940395,
+      "end": 2353.0999999940395,
+      "duration": 0,
+      "clientX": 573,
+      "dragIndex": 2,
+      "order": 43
+    },
+    {
+      "eventTs": 2377.199999988079,
+      "start": 2386.4000000059605,
+      "end": 2386.4000000059605,
+      "duration": 0,
+      "clientX": 576,
+      "dragIndex": 2,
+      "order": 44
+    },
+    {
+      "eventTs": 2410,
+      "start": 2419.7999999821186,
+      "end": 2419.7999999821186,
+      "duration": 0,
+      "clientX": 579,
+      "dragIndex": 2,
+      "order": 45
+    },
+    {
+      "eventTs": 2443.699999988079,
+      "start": 2453.0999999940395,
+      "end": 2453.0999999940395,
+      "duration": 0,
+      "clientX": 582,
+      "dragIndex": 2,
+      "order": 46
+    },
+    {
+      "eventTs": 2476.699999988079,
+      "start": 2486.5,
+      "end": 2486.5,
+      "duration": 0,
+      "clientX": 585,
+      "dragIndex": 2,
+      "order": 47
+    },
+    {
+      "eventTs": 2510.4000000059605,
+      "start": 2519.7999999821186,
+      "end": 2519.7999999821186,
+      "duration": 0,
+      "clientX": 588,
+      "dragIndex": 2,
+      "order": 48
+    },
+    {
+      "eventTs": 2543.699999988079,
+      "start": 2553.0999999940395,
+      "end": 2553.0999999940395,
+      "duration": 0,
+      "clientX": 591,
+      "dragIndex": 2,
+      "order": 49
+    },
+    {
+      "eventTs": 2577,
+      "start": 2586.4000000059605,
+      "end": 2586.4000000059605,
+      "duration": 0,
+      "clientX": 594,
+      "dragIndex": 2,
+      "order": 50
+    },
+    {
+      "eventTs": 2610.5,
+      "start": 2619.7999999821186,
+      "end": 2619.7999999821186,
+      "duration": 0,
+      "clientX": 597,
+      "dragIndex": 2,
+      "order": 51
+    },
+    {
+      "eventTs": 2644.5,
+      "start": 2653.0999999940395,
+      "end": 2653.0999999940395,
+      "duration": 0,
+      "clientX": 600,
+      "dragIndex": 2,
+      "order": 52
+    },
+    {
+      "eventTs": 2677.2999999821186,
+      "start": 2686.4000000059605,
+      "end": 2686.4000000059605,
+      "duration": 0,
+      "clientX": 603,
+      "dragIndex": 2,
+      "order": 53
+    },
+    {
+      "eventTs": 2710.7999999821186,
+      "start": 2719.699999988079,
+      "end": 2719.699999988079,
+      "duration": 0,
+      "clientX": 606,
+      "dragIndex": 2,
+      "order": 54
+    },
+    {
+      "eventTs": 2743.699999988079,
+      "start": 2753,
+      "end": 2753,
+      "duration": 0,
+      "clientX": 609,
+      "dragIndex": 2,
+      "order": 55
+    },
+    {
+      "eventTs": 2777.4000000059605,
+      "start": 2786.4000000059605,
+      "end": 2786.4000000059605,
+      "duration": 0,
+      "clientX": 612,
+      "dragIndex": 2,
+      "order": 56
+    },
+    {
+      "eventTs": 2810.4000000059605,
+      "start": 2819.7999999821186,
+      "end": 2819.7999999821186,
+      "duration": 0,
+      "clientX": 615,
+      "dragIndex": 2,
+      "order": 57
+    },
+    {
+      "eventTs": 2844.2999999821186,
+      "start": 2853.2999999821186,
+      "end": 2853.2999999821186,
+      "duration": 0,
+      "clientX": 618,
+      "dragIndex": 2,
+      "order": 58
+    },
+    {
+      "eventTs": 2880.2999999821186,
+      "start": 2888.5999999940395,
+      "end": 2888.5999999940395,
+      "duration": 0,
+      "clientX": 621,
+      "dragIndex": 2,
+      "order": 59
+    }
+  ],
+  "startWidth": 160,
+  "endWidth": 340,
+  "pageErrors": [],
+  "consoleErrors": []
+}

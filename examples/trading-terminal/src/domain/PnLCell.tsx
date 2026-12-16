@@ -5,7 +5,7 @@ import { StreamContext } from '../store/stream-context.js'
 const formatter = new Intl.NumberFormat('en-US', {
   style: 'currency',
   currency: 'USD',
-  signDisplay: 'always',
+  signDisplay: 'exceptZero',
   minimumFractionDigits: 2,
 })
 

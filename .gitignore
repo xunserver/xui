@@ -17,3 +17,6 @@ apps/docs/dist-ssr
 
 artifacts/
 site-dist/
+
+# P4 release evidence logs are tracked with their SHA256SUMS.
+!docs/release/xui-2.0-p4/after-*/**/*.log

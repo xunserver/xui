@@ -3,7 +3,7 @@ import { PanelFrame } from '../shell/PanelFrame.js'
 
 export function OrderEntryPanel({ symbol }: { symbol: string }) {
   return (
-    <PanelFrame title="Order entry" testId="order-entry-panel">
+    <PanelFrame title={`Order entry · ${symbol}`} testId="order-entry-panel">
       <OrderEntry symbol={symbol} />
     </PanelFrame>
   )

@@ -1,0 +1,24 @@
+Round-six and round-seven external counterexample validation (actual verify-evidence.mjs runs against temporary single-file mutations, restored afterwards)
+[classification] exit=1 rejected=True
+FAIL: r6 main r6-main-pair-01-baseline.json raw trace audit clean: d0m0 presentation association missing vs flow-animationframe-id
+FAIL: r6 main r6-main-pair-01-baseline.json all 20 frames valid flow-id presentation after commitEnd
+FAIL: r6 raw trace audit covered 20 main + 40 control trace-on rounds with 0 issues
+[denominator] exit=1 rejected=True
+FAIL: README scheme comparison counts match dynamic 2/4 >10% for A and 0/4 >10%
+FAIL: README has no wrong 2/10 scheme denominator
+FAIL: counterexample wrong scheme denominator 2/10 is rejected
+[first-frame] exit=1 rejected=True
+FAIL: r6 main r6-main-pair-01-baseline.json raw trace audit clean: d0m0 waitForCommitUs raw mismatch 40000000 vs 503
+FAIL: r6 raw trace audit covered 20 main + 40 control trace-on rounds with 0 issues
+FAIL: r6 main first-move paired waitForCommitMs matches raw recomputation
+[version] exit=1 rejected=True
+FAIL: r6 version validator accepts final product and corrected manifest note
+FAIL: manifest finalCodeSha records optimized product 48b4133
+[png-total] exit=1 rejected=True
+FAIL: acceptance evidence pairing line has corrected 806+7+7=820 summary (manifest `counts.totalPng` **820**)
+[warmup-template] exit=1 rejected=True
+FAIL: r7 analysis/perf/docs contain no [object Object] warmup template artifact
+FAIL: r7 officialPaired conclusion renders 2 warmup runs
+[phase-risk] exit=1 rejected=True
+FAIL: r7 official risk rt250DomMutationP50Ms disposition/rationale aligned to independent phase evidence (explained-sparse-raf-scheduling-phase-proxy)
+FAIL: r7 phase-risk validator accepts independent phase alignment

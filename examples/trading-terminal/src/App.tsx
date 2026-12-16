@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { Toast, Tooltip } from '@xunserver/xui'
 import { marketData } from './store/market-data-store.js'
 import { AppShell } from './shell/AppShell.js'
@@ -6,6 +6,17 @@ import { TopToolbar } from './shell/TopToolbar.js'
 import { StatusBar } from './shell/StatusBar.js'
 import { WidgetProbe } from './widgets/WidgetProbe.js'
 import { StreamContext } from './store/stream-context.js'
+import {
+  DENSITY_STORAGE_KEY,
+  SKIN_STORAGE_KEY,
+  readQuery,
+  readStoredPreference,
+  resolveDensity,
+  resolveSkin,
+  writeStoredPreference,
+  type Density,
+  type Skin,
+} from './preferences.js'
 import {
   DEFAULT_LAYOUT,
   clearLayout,
@@ -15,40 +26,23 @@ import {
   type PersistedLayout,
 } from './shell/layout.js'
 
-type Skin = 'trading-dark' | 'company'
-type Density = 'compact' | 'default' | 'comfortable'
-
-const SKIN_KEY = 'xui.trading-terminal.skin'
-const DENSITY_KEY = 'xui.trading-terminal.density'
-
-function query(name: string): string | null {
-  return new URLSearchParams(window.location.search).get(name)
-}
-
-function readSkin(): Skin {
-  return query('skin') === 'company' || localStorage.getItem(SKIN_KEY) === 'company'
-    ? 'company'
-    : 'trading-dark'
-}
-
-function readDensity(): Density {
-  const requested = query('density')
-  if (requested === 'default' || requested === 'comfortable' || requested === 'compact') {
-    return requested
-  }
-  const value = localStorage.getItem(DENSITY_KEY)
-  return value === 'default' || value === 'comfortable' ? value : 'compact'
-}
-
 export function App() {
-  const [skin, setSkin] = useState<Skin>(readSkin)
-  const [density, setDensity] = useState<Density>(readDensity)
+  const [skin, setSkin] = useState<Skin>(() =>
+    resolveSkin(readQuery('skin'), readStoredPreference(SKIN_STORAGE_KEY)),
+  )
+  const [density, setDensity] = useState<Density>(() =>
+    resolveDensity(readQuery('density'), readStoredPreference(DENSITY_STORAGE_KEY)),
+  )
   const [selectedSymbol, setSelectedSymbol] = useState('AAPL')
   const [layout, setLayout] = useState<PersistedLayout>(loadLayout)
   const [layoutKey, setLayoutKey] = useState(0)
-  const staticMode = new URLSearchParams(window.location.search).has('static')
-  const widget = new URLSearchParams(window.location.search).get('widget')
+  const staticMode = readQuery('static') !== null
+  const widget = readQuery('widget')
   const [running, setRunning] = useState(true)
+
+  const refreshQuotes = useCallback(() => {
+    marketData.refresh()
+  }, [])
 
   useEffect(() => {
     if (staticMode || !running) {
@@ -60,12 +54,29 @@ export function App() {
   }, [staticMode, running])
 
   useEffect(() => {
-    localStorage.setItem(SKIN_KEY, skin)
-  }, [skin])
+    if (!staticMode) return
+    const host = window as unknown as {
+      __terminalDebug?: {
+        getSubscriptionCounts: () => ReturnType<typeof marketData.getSubscriptionCounts>
+      }
+    }
+    host.__terminalDebug = {
+      getSubscriptionCounts: () => marketData.getSubscriptionCounts(),
+    }
+    return () => {
+      delete host.__terminalDebug
+    }
+  }, [staticMode])
 
-  useEffect(() => {
-    localStorage.setItem(DENSITY_KEY, density)
-  }, [density])
+  function changeSkin(next: Skin) {
+    setSkin(next)
+    writeStoredPreference(SKIN_STORAGE_KEY, next)
+  }
+
+  function changeDensity(next: Density) {
+    setDensity(next)
+    writeStoredPreference(DENSITY_STORAGE_KEY, next)
+  }
 
   function commitLayout(group: LayoutGroup, next: Record<string, `${number}%`>) {
     persistGroup(group, next)
@@ -86,39 +97,46 @@ export function App() {
       className="terminal-root flex h-dvh flex-col overflow-hidden"
       data-x-theme={skin}
       data-x-density={density}
+      data-static={staticMode ? 'true' : 'false'}
+      data-running={running ? 'true' : 'false'}
       data-testid="terminal-root"
     >
       <StreamContext.Provider value={{ paused: !running }}>
-      <Toast.Provider>
-        <Tooltip.Provider>
-          {widget !== null ? (
-            <WidgetProbe name={widget} />
-          ) : (
-            <>
-          <TopToolbar
-            skin={skin}
-            density={density}
-            selectedSymbol={selectedSymbol}
-            onSkinChange={setSkin}
-            onDensityChange={setDensity}
-            onResetLayout={resetLayout}
-            onSelectSymbol={setSelectedSymbol}
-            running={running}
-            onToggleRunning={() => setRunning((value) => !value)}
-          />
-          <AppShell
-            key={layoutKey}
-            layout={layout}
-            selectedSymbol={selectedSymbol}
-            onSelectSymbol={setSelectedSymbol}
-            onCommit={commitLayout}
-          />
-          <StatusBar symbol={selectedSymbol} />
-            </>
-          )}
-          <Toast.Viewport />
-        </Tooltip.Provider>
-      </Toast.Provider>
+        <Toast.Provider>
+          <Tooltip.Provider>
+            {widget !== null ? (
+              <WidgetProbe name={widget} skin={skin} density={density} />
+            ) : (
+              <>
+                <TopToolbar
+                  skin={skin}
+                  density={density}
+                  selectedSymbol={selectedSymbol}
+                  onSkinChange={changeSkin}
+                  onDensityChange={changeDensity}
+                  onRefreshQuotes={refreshQuotes}
+                  onResetLayout={resetLayout}
+                  onSelectSymbol={setSelectedSymbol}
+                  running={running}
+                  onToggleRunning={() => setRunning((value) => !value)}
+                />
+                <AppShell
+                  key={layoutKey}
+                  layout={layout}
+                  selectedSymbol={selectedSymbol}
+                  onSelectSymbol={setSelectedSymbol}
+                  onCommit={commitLayout}
+                />
+                <StatusBar
+                  symbol={selectedSymbol}
+                  running={running}
+                  staticMode={staticMode}
+                />
+              </>
+            )}
+            <Toast.Viewport />
+          </Tooltip.Provider>
+        </Toast.Provider>
       </StreamContext.Provider>
     </div>
   )

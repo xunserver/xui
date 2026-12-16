@@ -8,7 +8,7 @@ import {
   type ResolvedColumns,
 } from '../model/columns.js'
 import type { DataGridSort } from '../types.js'
-import { gridCellStyle } from './cell-style.js'
+import { gridCellStyle, pinnedEdgeFor } from './cell-style.js'
 
 export interface GridHeaderProps<T> {
   readonly columns: ResolvedColumns<T>
@@ -89,6 +89,7 @@ export function GridHeader<T>(props: GridHeaderProps<T>): ReactNode {
               }
             }}
             data-pinned={column.group === 'center' ? undefined : column.group}
+            data-pinned-edge={pinnedEdgeFor(columns.visible, columnIndex)}
             data-align={column.column.align}
             style={gridCellStyle(column)}
             onDragOver={(event) => {

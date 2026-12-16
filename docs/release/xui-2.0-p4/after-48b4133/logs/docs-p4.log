@@ -1,0 +1,37 @@
+[WARN] The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
+[1A[2K[WebServer] [playwright] docs pid=2751953 http://127.0.0.1:7190
+
+[1A[2K[WebServer] [43m[33m[[39m[49m[43m[30mWARN[39m[49m[43m[33m][39m[49m The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
+
+[1A[2K[WebServer]   [32m➜[39m  [1mLocal[22m:   [36mhttp://127.0.0.1:[1m7190[22m/[39m
+
+
+Running 26 tests using 4 workers
+
+[1A[2K[1/26] [docs] › tests/browser/docs-p4-grid.spec.ts:276:3 › P4 DataGrid scene A › DG-A01/DG-A03 8-column basics, alignment, typography, and fixed row heights across densities
+[1A[2K[2/26] [docs] › tests/browser/docs-p4-grid.spec.ts:442:3 › P4 DataGrid scene A › DG-A05 datasets 0/1/10/10000/100000, empty states, and app-owned loading/error
+[1A[2K[3/26] [docs] › tests/browser/docs-p4-grid.spec.ts:346:3 › P4 DataGrid scene A › DG-A02/DG-A04 standalone vs Panel scroll ownership, container widths, heights, and narrow layouts
+[1A[2K[4/26] [docs] › tests/browser/docs-p4-grid.spec.ts:482:3 › P4 DataGrid scene A › DG-A06 stable business ids, getRowLabel, and ARIA labelling
+[1A[2K[5/26] [docs] › tests/browser/docs-p4-grid.spec.ts:505:3 › P4 DataGrid scene A › DG-A07 official themes, independent custom theme, and public CSS hooks
+[1A[2K[6/26] [docs] › tests/browser/docs-p4-grid.spec.ts:557:3 › P4 DataGrid scene A › DG-B01/B02/B03 ordering, sort markers, nullish placement, and state preservation
+[1A[2K[7/26] [docs] › tests/browser/docs-p4-grid.spec.ts:618:3 › P4 DataGrid scene A › DG-B03/B04/B05 long header, 60px narrow column, manual sorting, and header interaction targets
+[1A[2K[8/26] [docs] › tests/browser/docs-p4-grid.spec.ts:719:3 › P4 DataGrid scene A › DG-C01/C02/C03/C04 selection modes, state matrix, keyboard, and inline controls
+[1A[2K[9/26] [docs] › tests/browser/docs-p4-grid.spec.ts:855:3 › P4 DataGrid scene A › DG-C05 focus moves into view horizontally/vertically without pinned or sticky overlap
+[1A[2K[10/26] [docs] › tests/browser/docs-p4-grid.spec.ts:895:3 › P4 DataGrid scene A › DG-C06/C07/D08 controlled, partial, and removal state consistency
+[1A[2K[11/26] [docs] › tests/browser/docs-p4-grid.spec.ts:942:3 › P4 DataGrid scene A › DG-D01/D02/D03/D04 columns menu, hide/restore, resize, order, and pinned handles
+[1A[2K[12/26] [docs] › tests/browser/docs-p4-grid.spec.ts:1010:3 › P4 DataGrid scene A › DG-D05/D06 pinned columns stay aligned, opaque, and edge-only while scrolling
+[1A[2K[13/26] [docs] › tests/browser/docs-p4-grid.spec.ts:1101:3 › P4 DataGrid scene A › DG-D07 pinned layout remains finite and reachable at 320/390 narrow widths
+[1A[2K[14/26] [docs] › tests/browser/docs-p4-grid.spec.ts:1145:3 › P4 DataGrid scene A › DG-F01/F02/F03 realtime 250ms updates, static snapshot, pause, local flash, and reduced motion
+[1A[2K[15/26] [docs] › tests/browser/docs-p4-grid.spec.ts:1254:3 › P4 DataGrid scene A › DG-C02/DG-A07 glyph visibility, contrast, and injected-occlusion counterexample in both themes and DPR
+[1A[2K[16/26] [docs] › tests/browser/docs-p4-grid.spec.ts:1304:3 › P4 DataGrid scene A › DG-B05/A07 non-sortable action headers stay complete while sortable headers keep ellipsis and targets
+[1A[2K[17/26] [docs] › tests/browser/docs-p4-grid.spec.ts:1389:3 › P4 DataGrid scene A › DG-B06/A07 axe scan has no violations in the scene A showcase
+[1A[2K[18/26] [docs] › tests/browser/docs-p4-grid.spec.ts:1402:3 › P4 DataGrid scene A › A docs examples render and support basic, columns, controlled, realtime, manual sorting flows
+[1A[2K[19/26] [docs] › tests/browser/docs-p4-stress.spec.ts:84:3 › P4 DataGrid stress scene B › DG-E01/DG-E02 logical total, bounded DOM, overscan 0/8/24, scroll path, and header sync
+[1A[2K[20/26] [docs] › tests/browser/docs-p4-stress.spec.ts:171:3 › P4 DataGrid stress scene B › DG-E03 handle scrollToIndex/scrollToRow, align modes, getVisibleRange, and focusCell
+[1A[2K[21/26] [docs] › tests/browser/docs-p4-stress.spec.ts:245:3 › P4 DataGrid stress scene B › DG-D01/D02/D05/D06/D08 resize, pinned geometry, sort, selection, and state preservation
+[1A[2K[22/26] [docs] › tests/browser/docs-p4-stress.spec.ts:351:3 › P4 DataGrid stress scene B › DG-F01/F03/F04/F05 simulation pause/resume/step at 250ms and 20Hz, subscriptions, hide/unmount lifecycle
+[1A[2K[23/26] [docs] › tests/browser/docs-p4-stress.spec.ts:482:3 › P4 DataGrid stress scene B › DG-D07/DG-C05 core wide column keeps pinned groups and leading focus edge clear at 390
+[1A[2K[24/26] [docs] › tests/browser/docs-p4-stress.spec.ts:542:3 › P4 DataGrid stress scene B › DG-E04/E05 resize viewports, scrollbar discoverability, and 200% emulation
+[1A[2K[25/26] [docs] › tests/browser/docs-p4-stress.spec.ts:634:3 › P4 DataGrid stress scene B › DG-E04/F09 direct stress entry and A→B jump keep scene A unmounted and stopped
+[1A[2K[26/26] [docs] › tests/browser/docs-p4-stress.spec.ts:749:3 › P4 DataGrid stress scene B › DG-G01/DG-E02 axe scan has no violations in the stress scene while paused
+[1A[2K  26 passed (42.9s)

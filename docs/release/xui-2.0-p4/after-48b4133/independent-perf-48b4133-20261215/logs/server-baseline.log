@@ -1,0 +1,1 @@
+fixture server http://127.0.0.1:15110/ root=/var/tmp/xui-p4-81-baseline-5d2ce99-20261214/fixture-dist

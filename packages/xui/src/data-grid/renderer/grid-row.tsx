@@ -3,7 +3,7 @@
 import type { ReactNode } from 'react'
 import type { ResolvedColumns } from '../model/columns.js'
 import type { GridFrameScheduler } from '../realtime/frame-scheduler.js'
-import { gridRowStyle } from './cell-style.js'
+import { gridRowStyle, pinnedEdgeFor } from './cell-style.js'
 import { isInteractiveTarget } from './event-target.js'
 import { GridCell } from './grid-cell.js'
 
@@ -13,6 +13,7 @@ export interface GridRowProps<T> {
   readonly rowIndex: number
   readonly start: number
   readonly rowHeight: number
+  readonly overscan: boolean
   readonly columns: ResolvedColumns<T>
   readonly selected: boolean
   readonly selectionEnabled: boolean
@@ -34,6 +35,7 @@ export function GridRow<T>(props: GridRowProps<T>): ReactNode {
     rowIndex,
     start,
     rowHeight,
+    overscan,
     columns,
     selected,
     selectionEnabled,
@@ -61,8 +63,13 @@ export function GridRow<T>(props: GridRowProps<T>): ReactNode {
       data-row-id={rowId}
       data-row-index={rowIndex}
       data-row-parity={rowIndex % 2 === 0 ? 'even' : 'odd'}
-      data-selected={selected ? '' : undefined}
-      style={gridRowStyle(columns.visible, rowHeight, start)}
+      data-selected={selectionEnabled && selected ? '' : undefined}
+      style={{
+        ...gridRowStyle(columns.visible, rowHeight, start),
+        ...(overscan
+          ? { contentVisibility: 'auto', containIntrinsicSize: 'auto 28px' }
+          : {}),
+      }}
       onClick={(event) => {
         if (!selectionEnabled || isInteractiveTarget(event.target)) return
         onSelectRow(rowId)
@@ -80,6 +87,7 @@ export function GridRow<T>(props: GridRowProps<T>): ReactNode {
             columnIndex={columnIndex}
             focused={rowIsFocused && columnIsFocused}
             tabbable={rowIsTabStop && tabStopColumnId === column.id}
+            pinnedEdge={pinnedEdgeFor(columns.visible, columnIndex)}
             scheduler={scheduler}
             realtimeColumnIds={realtimeColumnIds}
             onFocus={() => onFocusCell(rowId, column.id)}

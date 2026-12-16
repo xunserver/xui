@@ -1,0 +1,3406 @@
+{
+  "runId": "independent-phase-control-20hz-batch-1-measured-pair-02-after",
+  "pair": 2,
+  "variant": "after",
+  "kind": "measured",
+  "sequencePosition": "after-first",
+  "productSourceSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+  "url": "http://127.0.0.1:15117/?mode=perf&rows=100000&seed=81&rowHeight=28&height=640&overscan=8&streamSeed=424242",
+  "fixture": {
+    "path": "/var/tmp/xui-p4-after-48b4133/fixture-dist",
+    "files": {
+      "index.html": {
+        "bytes": 363,
+        "sha256": "8557e6bbf5038f4629e1e6506ed3e94cd04dee40cb2e38ccd60ba1f5e8c1c607"
+      },
+      "main.js": {
+        "bytes": 770221,
+        "sha256": "b7a60996b51c914d49b45884c24fd2ad770a03faa5700395a33dcb0a207ebc5e"
+      },
+      "main.css": {
+        "bytes": 126572,
+        "sha256": "e65ae7f2e01e5345116e2c7253aaabff24b5ffc3ca5a16be4483c816756dac00"
+      },
+      "build-manifest.json": {
+        "bytes": 902,
+        "sha256": "f5bc3b151d2c883e81864491cbb29b63e22ceeaf817b258561d3a47626ee6db5"
+      }
+    },
+    "mainJsSha256": "b7a60996b51c914d49b45884c24fd2ad770a03faa5700395a33dcb0a207ebc5e",
+    "buildManifestSha256": "f5bc3b151d2c883e81864491cbb29b63e22ceeaf817b258561d3a47626ee6db5"
+  },
+  "command": [
+    "taskset",
+    "-c",
+    "0-3",
+    "/home/xun/.local/share/pnpm/store/v11/links/@/node/24.21.0/e35729bb729d6b655db974b9fbe0b33af952a1a7a99bc7e573e84ff299f98a7e/node_modules/node/bin/node",
+    "/var/tmp/xui-p4-independent-perf-48b4133-20261215/phase-control/phase-controlled-perf.mjs"
+  ],
+  "script": {
+    "file": "phase-controlled-perf.mjs",
+    "sha256": "7c7c79c9637bcb94d68d2a80784b06d96a9220a46adb6e29e4b3ce53095ef393",
+    "phasesMs": [
+      0,
+      2.0833,
+      4.1667,
+      6.25,
+      8.3333,
+      10.4167,
+      12.5,
+      14.5833
+    ],
+    "warmupTicks": 8,
+    "measuredTicks": 56
+  },
+  "browser": "Playwright Chromium 140.0.7339.16",
+  "startedAt": "2026-12-15T22:09:52.964Z",
+  "endedAt": "2026-12-15T22:09:57.547Z",
+  "loadavgBefore": [
+    0.89,
+    0.8,
+    0.93
+  ],
+  "loadavgAfter": [
+    0.82,
+    0.79,
+    0.92
+  ],
+  "pageErrors": [],
+  "consoleErrors": [],
+  "error": null,
+  "raw": {
+    "frameTimes": [
+      455.5,
+      458.80000001192093,
+      475.59999999403954,
+      492.30000001192093,
+      508.90000000596046,
+      525.4000000059605,
+      542.1999999880791,
+      558.9000000059605,
+      575.5999999940395,
+      592.3000000119209,
+      608.9000000059605,
+      625.5,
+      642.0999999940395,
+      659,
+      675.5999999940395,
+      692.0999999940395,
+      708.9000000059605,
+      725.5999999940395,
+      742.1999999880791,
+      758.9000000059605,
+      775.5,
+      792.3000000119209,
+      808.9000000059605,
+      825.4000000059605,
+      842.1999999880791,
+      858.8000000119209,
+      875.5999999940395,
+      892.1999999880791,
+      909,
+      925.5999999940395,
+      942.1999999880791,
+      958.8000000119209,
+      975.6999999880791,
+      993.3000000119209,
+      1008.8000000119209,
+      1025.699999988079,
+      1042.199999988079,
+      1058.800000011921,
+      1075.699999988079,
+      1092.300000011921,
+      1108.9000000059605,
+      1125.800000011921,
+      1142.199999988079,
+      1158.800000011921,
+      1175.699999988079,
+      1192.199999988079,
+      1208.9000000059605,
+      1225.699999988079,
+      1242.5999999940395,
+      1258.9000000059605,
+      1275.699999988079,
+      1292.199999988079,
+      1308.9000000059605,
+      1325.800000011921,
+      1342.199999988079,
+      1358.9000000059605,
+      1375.800000011921,
+      1392.199999988079,
+      1409,
+      1425.699999988079,
+      1442.300000011921,
+      1458.9000000059605,
+      1475.5999999940395,
+      1492.300000011921,
+      1508.800000011921,
+      1525.699999988079,
+      1542.300000011921,
+      1558.9000000059605,
+      1575.699999988079,
+      1592.300000011921,
+      1608.9000000059605,
+      1625.5,
+      1642.0999999940395,
+      1658.800000011921,
+      1675.800000011921,
+      1692.300000011921,
+      1708.800000011921,
+      1725.800000011921,
+      1742.300000011921,
+      1758.800000011921,
+      1775.699999988079,
+      1792.0999999940395,
+      1808.9000000059605,
+      1825.800000011921,
+      1842.300000011921,
+      1858.800000011921,
+      1875.699999988079,
+      1892.199999988079,
+      1908.800000011921,
+      1925.699999988079,
+      1942.0999999940395,
+      1958.9000000059605,
+      1975.5,
+      1992.0999999940395,
+      2008.800000011921,
+      2025.699999988079,
+      2042,
+      2058.800000011921,
+      2075.699999988079,
+      2092.300000011921,
+      2108.800000011921,
+      2125.800000011921,
+      2142.0999999940395,
+      2158.699999988079,
+      2175.699999988079,
+      2192.199999988079,
+      2208.9000000059605,
+      2225.5999999940395,
+      2242.300000011921,
+      2258.800000011921,
+      2275.699999988079,
+      2292.0999999940395,
+      2308.800000011921,
+      2325.4000000059605,
+      2342.0999999940395,
+      2358.800000011921,
+      2375.699999988079,
+      2392.199999988079,
+      2408.9000000059605,
+      2425.5999999940395,
+      2442.0999999940395,
+      2458.699999988079,
+      2475.800000011921,
+      2492.199999988079,
+      2508.800000011921,
+      2525.800000011921,
+      2542.300000011921,
+      2558.699999988079,
+      2575.5999999940395,
+      2592.0999999940395,
+      2608.699999988079,
+      2625.5999999940395,
+      2642.199999988079,
+      2658.800000011921,
+      2676,
+      2692.0999999940395,
+      2708.699999988079,
+      2725.699999988079,
+      2742.199999988079,
+      2758.9000000059605,
+      2775.5999999940395,
+      2792.199999988079,
+      2808.800000011921,
+      2825.699999988079,
+      2842.300000011921,
+      2858.800000011921,
+      2875.699999988079,
+      2892.199999988079,
+      2908.800000011921,
+      2925.5999999940395,
+      2942.0999999940395,
+      2958.699999988079,
+      2975.699999988079,
+      2992.0999999940395,
+      3008.800000011921,
+      3025.5,
+      3042.199999988079,
+      3058.5999999940395,
+      3075.699999988079,
+      3092.0999999940395,
+      3108.699999988079,
+      3125.5999999940395,
+      3142.199999988079,
+      3158.800000011921,
+      3175.5999999940395,
+      3192.0999999940395,
+      3208.800000011921,
+      3225.699999988079,
+      3242.199999988079,
+      3258.800000011921,
+      3275.5999999940395,
+      3292.199999988079,
+      3308.699999988079,
+      3325.5999999940395,
+      3342.0999999940395,
+      3358.699999988079,
+      3375.4000000059605,
+      3392.0999999940395,
+      3408.9000000059605,
+      3425.5999999940395,
+      3442.0999999940395,
+      3458.699999988079,
+      3475.5,
+      3492.300000011921,
+      3508.800000011921,
+      3525.5,
+      3542.0999999940395,
+      3558.699999988079,
+      3575.5999999940395,
+      3592.0999999940395,
+      3608.800000011921,
+      3625.5999999940395,
+      3642.0999999940395,
+      3658.699999988079,
+      3675.5999999940395,
+      3692,
+      3708.699999988079,
+      3725.5,
+      3742.0999999940395,
+      3758.699999988079,
+      3775.5999999940395,
+      3792.199999988079,
+      3808.699999988079,
+      3825.699999988079,
+      3842.199999988079,
+      3858.699999988079,
+      3875.5999999940395,
+      3892.199999988079,
+      3908.800000011921,
+      3925.5999999940395,
+      3942.199999988079,
+      3958.800000011921,
+      3975.5999999940395,
+      3992,
+      4008.699999988079,
+      4025.5999999940395,
+      4042.0999999940395,
+      4058.699999988079,
+      4075.4000000059605,
+      4092.0999999940395,
+      4108.699999988079,
+      4125.5999999940395,
+      4142,
+      4158.699999988079,
+      4175.4000000059605,
+      4192.199999988079,
+      4208.699999988079,
+      4225.5,
+      4242.0999999940395,
+      4258.9000000059605,
+      4275.300000011921,
+      4292,
+      4308.800000011921,
+      4325.300000011921,
+      4342.0999999940395,
+      4358.800000011921,
+      4375.4000000059605,
+      4392.0999999940395,
+      4408.699999988079,
+      4425.300000011921,
+      4442.300000011921,
+      4458.699999988079
+    ],
+    "tickCalls": [
+      {
+        "tickIndex": 0,
+        "phaseTarget": 0,
+        "frameAtSchedule": 942.1999999880791,
+        "calledAt": 942.4000000059605,
+        "actualPhaseMs": 0.20000001788139343,
+        "tick": 1,
+        "storeTickDurationMs": 0.30000001192092896,
+        "storePublishedAt": 942.9000000059605
+      },
+      {
+        "tickIndex": 1,
+        "phaseTarget": 2.0833,
+        "frameAtSchedule": 993.3000000119209,
+        "calledAt": 995.5,
+        "actualPhaseMs": 2.199999988079071,
+        "tick": 2,
+        "storeTickDurationMs": 0.19999998807907104,
+        "storePublishedAt": 995.6999999880791
+      },
+      {
+        "tickIndex": 2,
+        "phaseTarget": 4.1667,
+        "frameAtSchedule": 1042.199999988079,
+        "calledAt": 1046.300000011921,
+        "actualPhaseMs": 4.100000023841858,
+        "tick": 3,
+        "storeTickDurationMs": 0.19999998807907104,
+        "storePublishedAt": 1046.5
+      },
+      {
+        "tickIndex": 3,
+        "phaseTarget": 6.25,
+        "frameAtSchedule": 1092.300000011921,
+        "calledAt": 1098.4000000059605,
+        "actualPhaseMs": 6.0999999940395355,
+        "tick": 4,
+        "storeTickDurationMs": 0.09999999403953552,
+        "storePublishedAt": 1098.5
+      },
+      {
+        "tickIndex": 4,
+        "phaseTarget": 8.3333,
+        "frameAtSchedule": 1142.199999988079,
+        "calledAt": 1150.800000011921,
+        "actualPhaseMs": 8.600000023841858,
+        "tick": 5,
+        "storeTickDurationMs": 0.19999998807907104,
+        "storePublishedAt": 1151
+      },
+      {
+        "tickIndex": 5,
+        "phaseTarget": 10.4167,
+        "frameAtSchedule": 1192.199999988079,
+        "calledAt": 1202.300000011921,
+        "actualPhaseMs": 10.100000023841858,
+        "tick": 6,
+        "storeTickDurationMs": 0,
+        "storePublishedAt": 1202.4000000059605
+      },
+      {
+        "tickIndex": 6,
+        "phaseTarget": 12.5,
+        "frameAtSchedule": 1242.5999999940395,
+        "calledAt": 1254.5999999940395,
+        "actualPhaseMs": 12,
+        "tick": 7,
+        "storeTickDurationMs": 0.20000001788139343,
+        "storePublishedAt": 1254.800000011921
+      },
+      {
+        "tickIndex": 7,
+        "phaseTarget": 14.5833,
+        "frameAtSchedule": 1292.199999988079,
+        "calledAt": 1306.300000011921,
+        "actualPhaseMs": 14.100000023841858,
+        "tick": 8,
+        "storeTickDurationMs": 0.29999998211860657,
+        "storePublishedAt": 1306.5999999940395
+      },
+      {
+        "tickIndex": 8,
+        "phaseTarget": 0,
+        "frameAtSchedule": 1342.199999988079,
+        "calledAt": 1342.4000000059605,
+        "actualPhaseMs": 0.20000001788139343,
+        "tick": 9,
+        "storeTickDurationMs": 0.29999998211860657,
+        "storePublishedAt": 1342.699999988079
+      },
+      {
+        "tickIndex": 9,
+        "phaseTarget": 2.0833,
+        "frameAtSchedule": 1392.199999988079,
+        "calledAt": 1394.300000011921,
+        "actualPhaseMs": 2.100000023841858,
+        "tick": 10,
+        "storeTickDurationMs": 0.19999998807907104,
+        "storePublishedAt": 1394.5
+      },
+      {
+        "tickIndex": 10,
+        "phaseTarget": 4.1667,
+        "frameAtSchedule": 1442.300000011921,
+        "calledAt": 1446.4000000059605,
+        "actualPhaseMs": 4.0999999940395355,
+        "tick": 11,
+        "storeTickDurationMs": 0.19999998807907104,
+        "storePublishedAt": 1446.5999999940395
+      },
+      {
+        "tickIndex": 11,
+        "phaseTarget": 6.25,
+        "frameAtSchedule": 1492.300000011921,
+        "calledAt": 1498.4000000059605,
+        "actualPhaseMs": 6.0999999940395355,
+        "tick": 12,
+        "storeTickDurationMs": 0.09999999403953552,
+        "storePublishedAt": 1498.5
+      },
+      {
+        "tickIndex": 12,
+        "phaseTarget": 8.3333,
+        "frameAtSchedule": 1542.300000011921,
+        "calledAt": 1550.4000000059605,
+        "actualPhaseMs": 8.099999994039536,
+        "tick": 13,
+        "storeTickDurationMs": 0.19999998807907104,
+        "storePublishedAt": 1550.5999999940395
+      },
+      {
+        "tickIndex": 13,
+        "phaseTarget": 10.4167,
+        "frameAtSchedule": 1592.300000011921,
+        "calledAt": 1602.300000011921,
+        "actualPhaseMs": 10,
+        "tick": 14,
+        "storeTickDurationMs": 0.09999999403953552,
+        "storePublishedAt": 1602.4000000059605
+      },
+      {
+        "tickIndex": 14,
+        "phaseTarget": 12.5,
+        "frameAtSchedule": 1642.0999999940395,
+        "calledAt": 1654.300000011921,
+        "actualPhaseMs": 12.200000017881393,
+        "tick": 15,
+        "storeTickDurationMs": 0.09999999403953552,
+        "storePublishedAt": 1654.4000000059605
+      },
+      {
+        "tickIndex": 15,
+        "phaseTarget": 14.5833,
+        "frameAtSchedule": 1692.300000011921,
+        "calledAt": 1706.4000000059605,
+        "actualPhaseMs": 14.099999994039536,
+        "tick": 16,
+        "storeTickDurationMs": 0.09999999403953552,
+        "storePublishedAt": 1706.5999999940395
+      },
+      {
+        "tickIndex": 16,
+        "phaseTarget": 0,
+        "frameAtSchedule": 1742.300000011921,
+        "calledAt": 1742.4000000059605,
+        "actualPhaseMs": 0.09999999403953552,
+        "tick": 17,
+        "storeTickDurationMs": 0.09999999403953552,
+        "storePublishedAt": 1742.5
+      },
+      {
+        "tickIndex": 17,
+        "phaseTarget": 2.0833,
+        "frameAtSchedule": 1792.0999999940395,
+        "calledAt": 1794.199999988079,
+        "actualPhaseMs": 2.0999999940395355,
+        "tick": 18,
+        "storeTickDurationMs": 0.20000001788139343,
+        "storePublishedAt": 1794.4000000059605
+      },
+      {
+        "tickIndex": 18,
+        "phaseTarget": 4.1667,
+        "frameAtSchedule": 1842.300000011921,
+        "calledAt": 1846.300000011921,
+        "actualPhaseMs": 4,
+        "tick": 19,
+        "storeTickDurationMs": 0.09999999403953552,
+        "storePublishedAt": 1846.4000000059605
+      },
+      {
+        "tickIndex": 19,
+        "phaseTarget": 6.25,
+        "frameAtSchedule": 1892.199999988079,
+        "calledAt": 1898.300000011921,
+        "actualPhaseMs": 6.100000023841858,
+        "tick": 20,
+        "storeTickDurationMs": 0,
+        "storePublishedAt": 1898.300000011921
+      },
+      {
+        "tickIndex": 20,
+        "phaseTarget": 8.3333,
+        "frameAtSchedule": 1942.0999999940395,
+        "calledAt": 1950.199999988079,
+        "actualPhaseMs": 8.099999994039536,
+        "tick": 21,
+        "storeTickDurationMs": 0.20000001788139343,
+        "storePublishedAt": 1950.4000000059605
+      },
+      {
+        "tickIndex": 21,
+        "phaseTarget": 10.4167,
+        "frameAtSchedule": 1992.0999999940395,
+        "calledAt": 2002.199999988079,
+        "actualPhaseMs": 10.099999994039536,
+        "tick": 22,
+        "storeTickDurationMs": 0.10000002384185791,
+        "storePublishedAt": 2002.300000011921
+      },
+      {
+        "tickIndex": 22,
+        "phaseTarget": 12.5,
+        "frameAtSchedule": 2042,
+        "calledAt": 2054.199999988079,
+        "actualPhaseMs": 12.199999988079071,
+        "tick": 23,
+        "storeTickDurationMs": 0.10000002384185791,
+        "storePublishedAt": 2054.300000011921
+      },
+      {
+        "tickIndex": 23,
+        "phaseTarget": 14.5833,
+        "frameAtSchedule": 2092.300000011921,
+        "calledAt": 2106.300000011921,
+        "actualPhaseMs": 14,
+        "tick": 24,
+        "storeTickDurationMs": 0.09999999403953552,
+        "storePublishedAt": 2106.4000000059605
+      },
+      {
+        "tickIndex": 24,
+        "phaseTarget": 0,
+        "frameAtSchedule": 2142.0999999940395,
+        "calledAt": 2142.199999988079,
+        "actualPhaseMs": 0.09999999403953552,
+        "tick": 25,
+        "storeTickDurationMs": 0.10000002384185791,
+        "storePublishedAt": 2142.300000011921
+      },
+      {
+        "tickIndex": 25,
+        "phaseTarget": 2.0833,
+        "frameAtSchedule": 2192.199999988079,
+        "calledAt": 2194.199999988079,
+        "actualPhaseMs": 2,
+        "tick": 26,
+        "storeTickDurationMs": 0.10000002384185791,
+        "storePublishedAt": 2194.300000011921
+      },
+      {
+        "tickIndex": 26,
+        "phaseTarget": 4.1667,
+        "frameAtSchedule": 2242.300000011921,
+        "calledAt": 2246.300000011921,
+        "actualPhaseMs": 4,
+        "tick": 27,
+        "storeTickDurationMs": 0.09999999403953552,
+        "storePublishedAt": 2246.4000000059605
+      },
+      {
+        "tickIndex": 27,
+        "phaseTarget": 6.25,
+        "frameAtSchedule": 2292.0999999940395,
+        "calledAt": 2298.300000011921,
+        "actualPhaseMs": 6.200000017881393,
+        "tick": 28,
+        "storeTickDurationMs": 0.09999999403953552,
+        "storePublishedAt": 2298.4000000059605
+      },
+      {
+        "tickIndex": 28,
+        "phaseTarget": 8.3333,
+        "frameAtSchedule": 2342.0999999940395,
+        "calledAt": 2350.0999999940395,
+        "actualPhaseMs": 8,
+        "tick": 29,
+        "storeTickDurationMs": 0,
+        "storePublishedAt": 2350.199999988079
+      },
+      {
+        "tickIndex": 29,
+        "phaseTarget": 10.4167,
+        "frameAtSchedule": 2392.199999988079,
+        "calledAt": 2402.300000011921,
+        "actualPhaseMs": 10.100000023841858,
+        "tick": 30,
+        "storeTickDurationMs": 0.09999999403953552,
+        "storePublishedAt": 2402.4000000059605
+      },
+      {
+        "tickIndex": 30,
+        "phaseTarget": 12.5,
+        "frameAtSchedule": 2442.0999999940395,
+        "calledAt": 2454.199999988079,
+        "actualPhaseMs": 12.099999994039536,
+        "tick": 31,
+        "storeTickDurationMs": 0.10000002384185791,
+        "storePublishedAt": 2454.300000011921
+      },
+      {
+        "tickIndex": 31,
+        "phaseTarget": 14.5833,
+        "frameAtSchedule": 2492.199999988079,
+        "calledAt": 2506.300000011921,
+        "actualPhaseMs": 14.100000023841858,
+        "tick": 32,
+        "storeTickDurationMs": 0.09999999403953552,
+        "storePublishedAt": 2506.4000000059605
+      },
+      {
+        "tickIndex": 32,
+        "phaseTarget": 0,
+        "frameAtSchedule": 2542.300000011921,
+        "calledAt": 2542.5999999940395,
+        "actualPhaseMs": 0.29999998211860657,
+        "tick": 33,
+        "storeTickDurationMs": 0.30000001192092896,
+        "storePublishedAt": 2542.9000000059605
+      },
+      {
+        "tickIndex": 33,
+        "phaseTarget": 2.0833,
+        "frameAtSchedule": 2592.0999999940395,
+        "calledAt": 2594.300000011921,
+        "actualPhaseMs": 2.2000000178813934,
+        "tick": 34,
+        "storeTickDurationMs": 0,
+        "storePublishedAt": 2594.300000011921
+      },
+      {
+        "tickIndex": 34,
+        "phaseTarget": 4.1667,
+        "frameAtSchedule": 2642.199999988079,
+        "calledAt": 2646.4000000059605,
+        "actualPhaseMs": 4.200000017881393,
+        "tick": 35,
+        "storeTickDurationMs": 0,
+        "storePublishedAt": 2646.4000000059605
+      },
+      {
+        "tickIndex": 35,
+        "phaseTarget": 6.25,
+        "frameAtSchedule": 2692.0999999940395,
+        "calledAt": 2698.199999988079,
+        "actualPhaseMs": 6.0999999940395355,
+        "tick": 36,
+        "storeTickDurationMs": 0.10000002384185791,
+        "storePublishedAt": 2698.300000011921
+      },
+      {
+        "tickIndex": 36,
+        "phaseTarget": 8.3333,
+        "frameAtSchedule": 2742.199999988079,
+        "calledAt": 2750.199999988079,
+        "actualPhaseMs": 8,
+        "tick": 37,
+        "storeTickDurationMs": 0.20000001788139343,
+        "storePublishedAt": 2750.4000000059605
+      },
+      {
+        "tickIndex": 37,
+        "phaseTarget": 10.4167,
+        "frameAtSchedule": 2792.199999988079,
+        "calledAt": 2802.4000000059605,
+        "actualPhaseMs": 10.200000017881393,
+        "tick": 38,
+        "storeTickDurationMs": 0.09999999403953552,
+        "storePublishedAt": 2802.5
+      },
+      {
+        "tickIndex": 38,
+        "phaseTarget": 12.5,
+        "frameAtSchedule": 2842.300000011921,
+        "calledAt": 2854.300000011921,
+        "actualPhaseMs": 12,
+        "tick": 39,
+        "storeTickDurationMs": 0.09999999403953552,
+        "storePublishedAt": 2854.4000000059605
+      },
+      {
+        "tickIndex": 39,
+        "phaseTarget": 14.5833,
+        "frameAtSchedule": 2892.199999988079,
+        "calledAt": 2906.300000011921,
+        "actualPhaseMs": 14.100000023841858,
+        "tick": 40,
+        "storeTickDurationMs": 0.19999998807907104,
+        "storePublishedAt": 2906.5
+      },
+      {
+        "tickIndex": 40,
+        "phaseTarget": 0,
+        "frameAtSchedule": 2942.0999999940395,
+        "calledAt": 2942.199999988079,
+        "actualPhaseMs": 0.09999999403953552,
+        "tick": 41,
+        "storeTickDurationMs": 0.10000002384185791,
+        "storePublishedAt": 2942.300000011921
+      },
+      {
+        "tickIndex": 41,
+        "phaseTarget": 2.0833,
+        "frameAtSchedule": 2992.0999999940395,
+        "calledAt": 2994.199999988079,
+        "actualPhaseMs": 2.0999999940395355,
+        "tick": 42,
+        "storeTickDurationMs": 0.10000002384185791,
+        "storePublishedAt": 2994.300000011921
+      },
+      {
+        "tickIndex": 42,
+        "phaseTarget": 4.1667,
+        "frameAtSchedule": 3042.199999988079,
+        "calledAt": 3046.199999988079,
+        "actualPhaseMs": 4,
+        "tick": 43,
+        "storeTickDurationMs": 0.09999999403953552,
+        "storePublishedAt": 3046.4000000059605
+      },
+      {
+        "tickIndex": 43,
+        "phaseTarget": 6.25,
+        "frameAtSchedule": 3092.0999999940395,
+        "calledAt": 3098.300000011921,
+        "actualPhaseMs": 6.200000017881393,
+        "tick": 44,
+        "storeTickDurationMs": 0.09999999403953552,
+        "storePublishedAt": 3098.4000000059605
+      },
+      {
+        "tickIndex": 44,
+        "phaseTarget": 8.3333,
+        "frameAtSchedule": 3142.199999988079,
+        "calledAt": 3150.4000000059605,
+        "actualPhaseMs": 8.200000017881393,
+        "tick": 45,
+        "storeTickDurationMs": 0.19999998807907104,
+        "storePublishedAt": 3150.5999999940395
+      },
+      {
+        "tickIndex": 45,
+        "phaseTarget": 10.4167,
+        "frameAtSchedule": 3192.0999999940395,
+        "calledAt": 3202.199999988079,
+        "actualPhaseMs": 10.099999994039536,
+        "tick": 46,
+        "storeTickDurationMs": 0.10000002384185791,
+        "storePublishedAt": 3202.300000011921
+      },
+      {
+        "tickIndex": 46,
+        "phaseTarget": 12.5,
+        "frameAtSchedule": 3242.199999988079,
+        "calledAt": 3254.300000011921,
+        "actualPhaseMs": 12.100000023841858,
+        "tick": 47,
+        "storeTickDurationMs": 0.19999998807907104,
+        "storePublishedAt": 3254.5
+      },
+      {
+        "tickIndex": 47,
+        "phaseTarget": 14.5833,
+        "frameAtSchedule": 3292.199999988079,
+        "calledAt": 3306.300000011921,
+        "actualPhaseMs": 14.100000023841858,
+        "tick": 48,
+        "storeTickDurationMs": 0.09999999403953552,
+        "storePublishedAt": 3306.4000000059605
+      },
+      {
+        "tickIndex": 48,
+        "phaseTarget": 0,
+        "frameAtSchedule": 3342.0999999940395,
+        "calledAt": 3342.199999988079,
+        "actualPhaseMs": 0.09999999403953552,
+        "tick": 49,
+        "storeTickDurationMs": 0,
+        "storePublishedAt": 3342.199999988079
+      },
+      {
+        "tickIndex": 49,
+        "phaseTarget": 2.0833,
+        "frameAtSchedule": 3392.0999999940395,
+        "calledAt": 3394.199999988079,
+        "actualPhaseMs": 2.0999999940395355,
+        "tick": 50,
+        "storeTickDurationMs": 0.10000002384185791,
+        "storePublishedAt": 3394.300000011921
+      },
+      {
+        "tickIndex": 50,
+        "phaseTarget": 4.1667,
+        "frameAtSchedule": 3442.0999999940395,
+        "calledAt": 3446.300000011921,
+        "actualPhaseMs": 4.200000017881393,
+        "tick": 51,
+        "storeTickDurationMs": 0,
+        "storePublishedAt": 3446.300000011921
+      },
+      {
+        "tickIndex": 51,
+        "phaseTarget": 6.25,
+        "frameAtSchedule": 3492.300000011921,
+        "calledAt": 3498.4000000059605,
+        "actualPhaseMs": 6.0999999940395355,
+        "tick": 52,
+        "storeTickDurationMs": 0.19999998807907104,
+        "storePublishedAt": 3498.5999999940395
+      },
+      {
+        "tickIndex": 52,
+        "phaseTarget": 8.3333,
+        "frameAtSchedule": 3542.0999999940395,
+        "calledAt": 3550.199999988079,
+        "actualPhaseMs": 8.099999994039536,
+        "tick": 53,
+        "storeTickDurationMs": 0.10000002384185791,
+        "storePublishedAt": 3550.300000011921
+      },
+      {
+        "tickIndex": 53,
+        "phaseTarget": 10.4167,
+        "frameAtSchedule": 3592.0999999940395,
+        "calledAt": 3602.199999988079,
+        "actualPhaseMs": 10.099999994039536,
+        "tick": 54,
+        "storeTickDurationMs": 0.10000002384185791,
+        "storePublishedAt": 3602.300000011921
+      },
+      {
+        "tickIndex": 54,
+        "phaseTarget": 12.5,
+        "frameAtSchedule": 3642.0999999940395,
+        "calledAt": 3654.300000011921,
+        "actualPhaseMs": 12.200000017881393,
+        "tick": 55,
+        "storeTickDurationMs": 0.09999999403953552,
+        "storePublishedAt": 3654.4000000059605
+      },
+      {
+        "tickIndex": 55,
+        "phaseTarget": 14.5833,
+        "frameAtSchedule": 3692,
+        "calledAt": 3706.199999988079,
+        "actualPhaseMs": 14.199999988079071,
+        "tick": 56,
+        "storeTickDurationMs": 0.10000002384185791,
+        "storePublishedAt": 3706.300000011921
+      },
+      {
+        "tickIndex": 56,
+        "phaseTarget": 0,
+        "frameAtSchedule": 3742.0999999940395,
+        "calledAt": 3742.199999988079,
+        "actualPhaseMs": 0.09999999403953552,
+        "tick": 57,
+        "storeTickDurationMs": 0.10000002384185791,
+        "storePublishedAt": 3742.300000011921
+      },
+      {
+        "tickIndex": 57,
+        "phaseTarget": 2.0833,
+        "frameAtSchedule": 3792.199999988079,
+        "calledAt": 3794.300000011921,
+        "actualPhaseMs": 2.100000023841858,
+        "tick": 58,
+        "storeTickDurationMs": 0.09999999403953552,
+        "storePublishedAt": 3794.4000000059605
+      },
+      {
+        "tickIndex": 58,
+        "phaseTarget": 4.1667,
+        "frameAtSchedule": 3842.199999988079,
+        "calledAt": 3846.4000000059605,
+        "actualPhaseMs": 4.200000017881393,
+        "tick": 59,
+        "storeTickDurationMs": 0.09999999403953552,
+        "storePublishedAt": 3846.5
+      },
+      {
+        "tickIndex": 59,
+        "phaseTarget": 6.25,
+        "frameAtSchedule": 3892.199999988079,
+        "calledAt": 3898.199999988079,
+        "actualPhaseMs": 6,
+        "tick": 60,
+        "storeTickDurationMs": 0.10000002384185791,
+        "storePublishedAt": 3898.300000011921
+      },
+      {
+        "tickIndex": 60,
+        "phaseTarget": 8.3333,
+        "frameAtSchedule": 3942.199999988079,
+        "calledAt": 3950.300000011921,
+        "actualPhaseMs": 8.100000023841858,
+        "tick": 61,
+        "storeTickDurationMs": 0,
+        "storePublishedAt": 3950.300000011921
+      },
+      {
+        "tickIndex": 61,
+        "phaseTarget": 10.4167,
+        "frameAtSchedule": 3992,
+        "calledAt": 4002.199999988079,
+        "actualPhaseMs": 10.199999988079071,
+        "tick": 62,
+        "storeTickDurationMs": 0.10000002384185791,
+        "storePublishedAt": 4002.300000011921
+      },
+      {
+        "tickIndex": 62,
+        "phaseTarget": 12.5,
+        "frameAtSchedule": 4042.0999999940395,
+        "calledAt": 4054.199999988079,
+        "actualPhaseMs": 12.099999994039536,
+        "tick": 63,
+        "storeTickDurationMs": 0.10000002384185791,
+        "storePublishedAt": 4054.300000011921
+      },
+      {
+        "tickIndex": 63,
+        "phaseTarget": 14.5833,
+        "frameAtSchedule": 4092.0999999940395,
+        "calledAt": 4106.199999988079,
+        "actualPhaseMs": 14.099999994039536,
+        "tick": 64,
+        "storeTickDurationMs": 0.10000002384185791,
+        "storePublishedAt": 4106.300000011921
+      }
+    ],
+    "measuredCalls": [
+      {
+        "tickIndex": 8,
+        "phaseTarget": 0,
+        "frameAtSchedule": 1342.199999988079,
+        "calledAt": 1342.4000000059605,
+        "actualPhaseMs": 0.20000001788139343,
+        "tick": 9,
+        "storeTickDurationMs": 0.29999998211860657,
+        "storePublishedAt": 1342.699999988079
+      },
+      {
+        "tickIndex": 9,
+        "phaseTarget": 2.0833,
+        "frameAtSchedule": 1392.199999988079,
+        "calledAt": 1394.300000011921,
+        "actualPhaseMs": 2.100000023841858,
+        "tick": 10,
+        "storeTickDurationMs": 0.19999998807907104,
+        "storePublishedAt": 1394.5
+      },
+      {
+        "tickIndex": 10,
+        "phaseTarget": 4.1667,
+        "frameAtSchedule": 1442.300000011921,
+        "calledAt": 1446.4000000059605,
+        "actualPhaseMs": 4.0999999940395355,
+        "tick": 11,
+        "storeTickDurationMs": 0.19999998807907104,
+        "storePublishedAt": 1446.5999999940395
+      },
+      {
+        "tickIndex": 11,
+        "phaseTarget": 6.25,
+        "frameAtSchedule": 1492.300000011921,
+        "calledAt": 1498.4000000059605,
+        "actualPhaseMs": 6.0999999940395355,
+        "tick": 12,
+        "storeTickDurationMs": 0.09999999403953552,
+        "storePublishedAt": 1498.5
+      },
+      {
+        "tickIndex": 12,
+        "phaseTarget": 8.3333,
+        "frameAtSchedule": 1542.300000011921,
+        "calledAt": 1550.4000000059605,
+        "actualPhaseMs": 8.099999994039536,
+        "tick": 13,
+        "storeTickDurationMs": 0.19999998807907104,
+        "storePublishedAt": 1550.5999999940395
+      },
+      {
+        "tickIndex": 13,
+        "phaseTarget": 10.4167,
+        "frameAtSchedule": 1592.300000011921,
+        "calledAt": 1602.300000011921,
+        "actualPhaseMs": 10,
+        "tick": 14,
+        "storeTickDurationMs": 0.09999999403953552,
+        "storePublishedAt": 1602.4000000059605
+      },
+      {
+        "tickIndex": 14,
+        "phaseTarget": 12.5,
+        "frameAtSchedule": 1642.0999999940395,
+        "calledAt": 1654.300000011921,
+        "actualPhaseMs": 12.200000017881393,
+        "tick": 15,
+        "storeTickDurationMs": 0.09999999403953552,
+        "storePublishedAt": 1654.4000000059605
+      },
+      {
+        "tickIndex": 15,
+        "phaseTarget": 14.5833,
+        "frameAtSchedule": 1692.300000011921,
+        "calledAt": 1706.4000000059605,
+        "actualPhaseMs": 14.099999994039536,
+        "tick": 16,
+        "storeTickDurationMs": 0.09999999403953552,
+        "storePublishedAt": 1706.5999999940395
+      },
+      {
+        "tickIndex": 16,
+        "phaseTarget": 0,
+        "frameAtSchedule": 1742.300000011921,
+        "calledAt": 1742.4000000059605,
+        "actualPhaseMs": 0.09999999403953552,
+        "tick": 17,
+        "storeTickDurationMs": 0.09999999403953552,
+        "storePublishedAt": 1742.5
+      },
+      {
+        "tickIndex": 17,
+        "phaseTarget": 2.0833,
+        "frameAtSchedule": 1792.0999999940395,
+        "calledAt": 1794.199999988079,
+        "actualPhaseMs": 2.0999999940395355,
+        "tick": 18,
+        "storeTickDurationMs": 0.20000001788139343,
+        "storePublishedAt": 1794.4000000059605
+      },
+      {
+        "tickIndex": 18,
+        "phaseTarget": 4.1667,
+        "frameAtSchedule": 1842.300000011921,
+        "calledAt": 1846.300000011921,
+        "actualPhaseMs": 4,
+        "tick": 19,
+        "storeTickDurationMs": 0.09999999403953552,
+        "storePublishedAt": 1846.4000000059605
+      },
+      {
+        "tickIndex": 19,
+        "phaseTarget": 6.25,
+        "frameAtSchedule": 1892.199999988079,
+        "calledAt": 1898.300000011921,
+        "actualPhaseMs": 6.100000023841858,
+        "tick": 20,
+        "storeTickDurationMs": 0,
+        "storePublishedAt": 1898.300000011921
+      },
+      {
+        "tickIndex": 20,
+        "phaseTarget": 8.3333,
+        "frameAtSchedule": 1942.0999999940395,
+        "calledAt": 1950.199999988079,
+        "actualPhaseMs": 8.099999994039536,
+        "tick": 21,
+        "storeTickDurationMs": 0.20000001788139343,
+        "storePublishedAt": 1950.4000000059605
+      },
+      {
+        "tickIndex": 21,
+        "phaseTarget": 10.4167,
+        "frameAtSchedule": 1992.0999999940395,
+        "calledAt": 2002.199999988079,
+        "actualPhaseMs": 10.099999994039536,
+        "tick": 22,
+        "storeTickDurationMs": 0.10000002384185791,
+        "storePublishedAt": 2002.300000011921
+      },
+      {
+        "tickIndex": 22,
+        "phaseTarget": 12.5,
+        "frameAtSchedule": 2042,
+        "calledAt": 2054.199999988079,
+        "actualPhaseMs": 12.199999988079071,
+        "tick": 23,
+        "storeTickDurationMs": 0.10000002384185791,
+        "storePublishedAt": 2054.300000011921
+      },
+      {
+        "tickIndex": 23,
+        "phaseTarget": 14.5833,
+        "frameAtSchedule": 2092.300000011921,
+        "calledAt": 2106.300000011921,
+        "actualPhaseMs": 14,
+        "tick": 24,
+        "storeTickDurationMs": 0.09999999403953552,
+        "storePublishedAt": 2106.4000000059605
+      },
+      {
+        "tickIndex": 24,
+        "phaseTarget": 0,
+        "frameAtSchedule": 2142.0999999940395,
+        "calledAt": 2142.199999988079,
+        "actualPhaseMs": 0.09999999403953552,
+        "tick": 25,
+        "storeTickDurationMs": 0.10000002384185791,
+        "storePublishedAt": 2142.300000011921
+      },
+      {
+        "tickIndex": 25,
+        "phaseTarget": 2.0833,
+        "frameAtSchedule": 2192.199999988079,
+        "calledAt": 2194.199999988079,
+        "actualPhaseMs": 2,
+        "tick": 26,
+        "storeTickDurationMs": 0.10000002384185791,
+        "storePublishedAt": 2194.300000011921
+      },
+      {
+        "tickIndex": 26,
+        "phaseTarget": 4.1667,
+        "frameAtSchedule": 2242.300000011921,
+        "calledAt": 2246.300000011921,
+        "actualPhaseMs": 4,
+        "tick": 27,
+        "storeTickDurationMs": 0.09999999403953552,
+        "storePublishedAt": 2246.4000000059605
+      },
+      {
+        "tickIndex": 27,
+        "phaseTarget": 6.25,
+        "frameAtSchedule": 2292.0999999940395,
+        "calledAt": 2298.300000011921,
+        "actualPhaseMs": 6.200000017881393,
+        "tick": 28,
+        "storeTickDurationMs": 0.09999999403953552,
+        "storePublishedAt": 2298.4000000059605
+      },
+      {
+        "tickIndex": 28,
+        "phaseTarget": 8.3333,
+        "frameAtSchedule": 2342.0999999940395,
+        "calledAt": 2350.0999999940395,
+        "actualPhaseMs": 8,
+        "tick": 29,
+        "storeTickDurationMs": 0,
+        "storePublishedAt": 2350.199999988079
+      },
+      {
+        "tickIndex": 29,
+        "phaseTarget": 10.4167,
+        "frameAtSchedule": 2392.199999988079,
+        "calledAt": 2402.300000011921,
+        "actualPhaseMs": 10.100000023841858,
+        "tick": 30,
+        "storeTickDurationMs": 0.09999999403953552,
+        "storePublishedAt": 2402.4000000059605
+      },
+      {
+        "tickIndex": 30,
+        "phaseTarget": 12.5,
+        "frameAtSchedule": 2442.0999999940395,
+        "calledAt": 2454.199999988079,
+        "actualPhaseMs": 12.099999994039536,
+        "tick": 31,
+        "storeTickDurationMs": 0.10000002384185791,
+        "storePublishedAt": 2454.300000011921
+      },
+      {
+        "tickIndex": 31,
+        "phaseTarget": 14.5833,
+        "frameAtSchedule": 2492.199999988079,
+        "calledAt": 2506.300000011921,
+        "actualPhaseMs": 14.100000023841858,
+        "tick": 32,
+        "storeTickDurationMs": 0.09999999403953552,
+        "storePublishedAt": 2506.4000000059605
+      },
+      {
+        "tickIndex": 32,
+        "phaseTarget": 0,
+        "frameAtSchedule": 2542.300000011921,
+        "calledAt": 2542.5999999940395,
+        "actualPhaseMs": 0.29999998211860657,
+        "tick": 33,
+        "storeTickDurationMs": 0.30000001192092896,
+        "storePublishedAt": 2542.9000000059605
+      },
+      {
+        "tickIndex": 33,
+        "phaseTarget": 2.0833,
+        "frameAtSchedule": 2592.0999999940395,
+        "calledAt": 2594.300000011921,
+        "actualPhaseMs": 2.2000000178813934,
+        "tick": 34,
+        "storeTickDurationMs": 0,
+        "storePublishedAt": 2594.300000011921
+      },
+      {
+        "tickIndex": 34,
+        "phaseTarget": 4.1667,
+        "frameAtSchedule": 2642.199999988079,
+        "calledAt": 2646.4000000059605,
+        "actualPhaseMs": 4.200000017881393,
+        "tick": 35,
+        "storeTickDurationMs": 0,
+        "storePublishedAt": 2646.4000000059605
+      },
+      {
+        "tickIndex": 35,
+        "phaseTarget": 6.25,
+        "frameAtSchedule": 2692.0999999940395,
+        "calledAt": 2698.199999988079,
+        "actualPhaseMs": 6.0999999940395355,
+        "tick": 36,
+        "storeTickDurationMs": 0.10000002384185791,
+        "storePublishedAt": 2698.300000011921
+      },
+      {
+        "tickIndex": 36,
+        "phaseTarget": 8.3333,
+        "frameAtSchedule": 2742.199999988079,
+        "calledAt": 2750.199999988079,
+        "actualPhaseMs": 8,
+        "tick": 37,
+        "storeTickDurationMs": 0.20000001788139343,
+        "storePublishedAt": 2750.4000000059605
+      },
+      {
+        "tickIndex": 37,
+        "phaseTarget": 10.4167,
+        "frameAtSchedule": 2792.199999988079,
+        "calledAt": 2802.4000000059605,
+        "actualPhaseMs": 10.200000017881393,
+        "tick": 38,
+        "storeTickDurationMs": 0.09999999403953552,
+        "storePublishedAt": 2802.5
+      },
+      {
+        "tickIndex": 38,
+        "phaseTarget": 12.5,
+        "frameAtSchedule": 2842.300000011921,
+        "calledAt": 2854.300000011921,
+        "actualPhaseMs": 12,
+        "tick": 39,
+        "storeTickDurationMs": 0.09999999403953552,
+        "storePublishedAt": 2854.4000000059605
+      },
+      {
+        "tickIndex": 39,
+        "phaseTarget": 14.5833,
+        "frameAtSchedule": 2892.199999988079,
+        "calledAt": 2906.300000011921,
+        "actualPhaseMs": 14.100000023841858,
+        "tick": 40,
+        "storeTickDurationMs": 0.19999998807907104,
+        "storePublishedAt": 2906.5
+      },
+      {
+        "tickIndex": 40,
+        "phaseTarget": 0,
+        "frameAtSchedule": 2942.0999999940395,
+        "calledAt": 2942.199999988079,
+        "actualPhaseMs": 0.09999999403953552,
+        "tick": 41,
+        "storeTickDurationMs": 0.10000002384185791,
+        "storePublishedAt": 2942.300000011921
+      },
+      {
+        "tickIndex": 41,
+        "phaseTarget": 2.0833,
+        "frameAtSchedule": 2992.0999999940395,
+        "calledAt": 2994.199999988079,
+        "actualPhaseMs": 2.0999999940395355,
+        "tick": 42,
+        "storeTickDurationMs": 0.10000002384185791,
+        "storePublishedAt": 2994.300000011921
+      },
+      {
+        "tickIndex": 42,
+        "phaseTarget": 4.1667,
+        "frameAtSchedule": 3042.199999988079,
+        "calledAt": 3046.199999988079,
+        "actualPhaseMs": 4,
+        "tick": 43,
+        "storeTickDurationMs": 0.09999999403953552,
+        "storePublishedAt": 3046.4000000059605
+      },
+      {
+        "tickIndex": 43,
+        "phaseTarget": 6.25,
+        "frameAtSchedule": 3092.0999999940395,
+        "calledAt": 3098.300000011921,
+        "actualPhaseMs": 6.200000017881393,
+        "tick": 44,
+        "storeTickDurationMs": 0.09999999403953552,
+        "storePublishedAt": 3098.4000000059605
+      },
+      {
+        "tickIndex": 44,
+        "phaseTarget": 8.3333,
+        "frameAtSchedule": 3142.199999988079,
+        "calledAt": 3150.4000000059605,
+        "actualPhaseMs": 8.200000017881393,
+        "tick": 45,
+        "storeTickDurationMs": 0.19999998807907104,
+        "storePublishedAt": 3150.5999999940395
+      },
+      {
+        "tickIndex": 45,
+        "phaseTarget": 10.4167,
+        "frameAtSchedule": 3192.0999999940395,
+        "calledAt": 3202.199999988079,
+        "actualPhaseMs": 10.099999994039536,
+        "tick": 46,
+        "storeTickDurationMs": 0.10000002384185791,
+        "storePublishedAt": 3202.300000011921
+      },
+      {
+        "tickIndex": 46,
+        "phaseTarget": 12.5,
+        "frameAtSchedule": 3242.199999988079,
+        "calledAt": 3254.300000011921,
+        "actualPhaseMs": 12.100000023841858,
+        "tick": 47,
+        "storeTickDurationMs": 0.19999998807907104,
+        "storePublishedAt": 3254.5
+      },
+      {
+        "tickIndex": 47,
+        "phaseTarget": 14.5833,
+        "frameAtSchedule": 3292.199999988079,
+        "calledAt": 3306.300000011921,
+        "actualPhaseMs": 14.100000023841858,
+        "tick": 48,
+        "storeTickDurationMs": 0.09999999403953552,
+        "storePublishedAt": 3306.4000000059605
+      },
+      {
+        "tickIndex": 48,
+        "phaseTarget": 0,
+        "frameAtSchedule": 3342.0999999940395,
+        "calledAt": 3342.199999988079,
+        "actualPhaseMs": 0.09999999403953552,
+        "tick": 49,
+        "storeTickDurationMs": 0,
+        "storePublishedAt": 3342.199999988079
+      },
+      {
+        "tickIndex": 49,
+        "phaseTarget": 2.0833,
+        "frameAtSchedule": 3392.0999999940395,
+        "calledAt": 3394.199999988079,
+        "actualPhaseMs": 2.0999999940395355,
+        "tick": 50,
+        "storeTickDurationMs": 0.10000002384185791,
+        "storePublishedAt": 3394.300000011921
+      },
+      {
+        "tickIndex": 50,
+        "phaseTarget": 4.1667,
+        "frameAtSchedule": 3442.0999999940395,
+        "calledAt": 3446.300000011921,
+        "actualPhaseMs": 4.200000017881393,
+        "tick": 51,
+        "storeTickDurationMs": 0,
+        "storePublishedAt": 3446.300000011921
+      },
+      {
+        "tickIndex": 51,
+        "phaseTarget": 6.25,
+        "frameAtSchedule": 3492.300000011921,
+        "calledAt": 3498.4000000059605,
+        "actualPhaseMs": 6.0999999940395355,
+        "tick": 52,
+        "storeTickDurationMs": 0.19999998807907104,
+        "storePublishedAt": 3498.5999999940395
+      },
+      {
+        "tickIndex": 52,
+        "phaseTarget": 8.3333,
+        "frameAtSchedule": 3542.0999999940395,
+        "calledAt": 3550.199999988079,
+        "actualPhaseMs": 8.099999994039536,
+        "tick": 53,
+        "storeTickDurationMs": 0.10000002384185791,
+        "storePublishedAt": 3550.300000011921
+      },
+      {
+        "tickIndex": 53,
+        "phaseTarget": 10.4167,
+        "frameAtSchedule": 3592.0999999940395,
+        "calledAt": 3602.199999988079,
+        "actualPhaseMs": 10.099999994039536,
+        "tick": 54,
+        "storeTickDurationMs": 0.10000002384185791,
+        "storePublishedAt": 3602.300000011921
+      },
+      {
+        "tickIndex": 54,
+        "phaseTarget": 12.5,
+        "frameAtSchedule": 3642.0999999940395,
+        "calledAt": 3654.300000011921,
+        "actualPhaseMs": 12.200000017881393,
+        "tick": 55,
+        "storeTickDurationMs": 0.09999999403953552,
+        "storePublishedAt": 3654.4000000059605
+      },
+      {
+        "tickIndex": 55,
+        "phaseTarget": 14.5833,
+        "frameAtSchedule": 3692,
+        "calledAt": 3706.199999988079,
+        "actualPhaseMs": 14.199999988079071,
+        "tick": 56,
+        "storeTickDurationMs": 0.10000002384185791,
+        "storePublishedAt": 3706.300000011921
+      },
+      {
+        "tickIndex": 56,
+        "phaseTarget": 0,
+        "frameAtSchedule": 3742.0999999940395,
+        "calledAt": 3742.199999988079,
+        "actualPhaseMs": 0.09999999403953552,
+        "tick": 57,
+        "storeTickDurationMs": 0.10000002384185791,
+        "storePublishedAt": 3742.300000011921
+      },
+      {
+        "tickIndex": 57,
+        "phaseTarget": 2.0833,
+        "frameAtSchedule": 3792.199999988079,
+        "calledAt": 3794.300000011921,
+        "actualPhaseMs": 2.100000023841858,
+        "tick": 58,
+        "storeTickDurationMs": 0.09999999403953552,
+        "storePublishedAt": 3794.4000000059605
+      },
+      {
+        "tickIndex": 58,
+        "phaseTarget": 4.1667,
+        "frameAtSchedule": 3842.199999988079,
+        "calledAt": 3846.4000000059605,
+        "actualPhaseMs": 4.200000017881393,
+        "tick": 59,
+        "storeTickDurationMs": 0.09999999403953552,
+        "storePublishedAt": 3846.5
+      },
+      {
+        "tickIndex": 59,
+        "phaseTarget": 6.25,
+        "frameAtSchedule": 3892.199999988079,
+        "calledAt": 3898.199999988079,
+        "actualPhaseMs": 6,
+        "tick": 60,
+        "storeTickDurationMs": 0.10000002384185791,
+        "storePublishedAt": 3898.300000011921
+      },
+      {
+        "tickIndex": 60,
+        "phaseTarget": 8.3333,
+        "frameAtSchedule": 3942.199999988079,
+        "calledAt": 3950.300000011921,
+        "actualPhaseMs": 8.100000023841858,
+        "tick": 61,
+        "storeTickDurationMs": 0,
+        "storePublishedAt": 3950.300000011921
+      },
+      {
+        "tickIndex": 61,
+        "phaseTarget": 10.4167,
+        "frameAtSchedule": 3992,
+        "calledAt": 4002.199999988079,
+        "actualPhaseMs": 10.199999988079071,
+        "tick": 62,
+        "storeTickDurationMs": 0.10000002384185791,
+        "storePublishedAt": 4002.300000011921
+      },
+      {
+        "tickIndex": 62,
+        "phaseTarget": 12.5,
+        "frameAtSchedule": 4042.0999999940395,
+        "calledAt": 4054.199999988079,
+        "actualPhaseMs": 12.099999994039536,
+        "tick": 63,
+        "storeTickDurationMs": 0.10000002384185791,
+        "storePublishedAt": 4054.300000011921
+      },
+      {
+        "tickIndex": 63,
+        "phaseTarget": 14.5833,
+        "frameAtSchedule": 4092.0999999940395,
+        "calledAt": 4106.199999988079,
+        "actualPhaseMs": 14.099999994039536,
+        "tick": 64,
+        "storeTickDurationMs": 0.10000002384185791,
+        "storePublishedAt": 4106.300000011921
+      }
+    ],
+    "tickLog": [
+      {
+        "source": "timer",
+        "tick": 9,
+        "startedAt": 1342.4000000059605,
+        "storeDurationMs": 0.29999998211860657,
+        "storePublishedAt": 1342.699999988079,
+        "domValue": "101.73",
+        "domReadAt": 1360.199999988079,
+        "publishToRafMs": 17.5
+      },
+      {
+        "source": "timer",
+        "tick": 10,
+        "startedAt": 1394.300000011921,
+        "storeDurationMs": 0.19999998807907104,
+        "storePublishedAt": 1394.5,
+        "domValue": "101.76",
+        "domReadAt": 1410.4000000059605,
+        "publishToRafMs": 15.900000005960464
+      },
+      {
+        "source": "timer",
+        "tick": 11,
+        "startedAt": 1446.4000000059605,
+        "storeDurationMs": 0.19999998807907104,
+        "storePublishedAt": 1446.5999999940395,
+        "domValue": "102.25",
+        "domReadAt": 1459.800000011921,
+        "publishToRafMs": 13.200000017881393
+      },
+      {
+        "source": "timer",
+        "tick": 12,
+        "startedAt": 1498.4000000059605,
+        "storeDurationMs": 0.09999999403953552,
+        "storePublishedAt": 1498.5,
+        "domValue": "51.25",
+        "domReadAt": 1510,
+        "publishToRafMs": 11.5
+      },
+      {
+        "source": "timer",
+        "tick": 13,
+        "startedAt": 1550.4000000059605,
+        "storeDurationMs": 0.19999998807907104,
+        "storePublishedAt": 1550.5999999940395,
+        "domValue": "101.75",
+        "domReadAt": 1560.0999999940395,
+        "publishToRafMs": 9.5
+      },
+      {
+        "source": "timer",
+        "tick": 14,
+        "startedAt": 1602.300000011921,
+        "storeDurationMs": 0.09999999403953552,
+        "storePublishedAt": 1602.4000000059605,
+        "domValue": "101.75",
+        "domReadAt": 1609.0999999940395,
+        "publishToRafMs": 6.699999988079071
+      },
+      {
+        "source": "timer",
+        "tick": 15,
+        "startedAt": 1654.300000011921,
+        "storeDurationMs": 0.09999999403953552,
+        "storePublishedAt": 1654.4000000059605,
+        "domValue": "101.76",
+        "domReadAt": 1659.9000000059605,
+        "publishToRafMs": 5.5
+      },
+      {
+        "source": "timer",
+        "tick": 16,
+        "startedAt": 1706.4000000059605,
+        "storeDurationMs": 0.09999999403953552,
+        "storePublishedAt": 1706.5999999940395,
+        "domValue": "101.73",
+        "domReadAt": 1709.800000011921,
+        "publishToRafMs": 3.2000000178813934
+      },
+      {
+        "source": "timer",
+        "tick": 17,
+        "startedAt": 1742.4000000059605,
+        "storeDurationMs": 0.09999999403953552,
+        "storePublishedAt": 1742.5,
+        "domValue": "101.76",
+        "domReadAt": 1760.199999988079,
+        "publishToRafMs": 17.69999998807907
+      },
+      {
+        "source": "timer",
+        "tick": 18,
+        "startedAt": 1794.199999988079,
+        "storeDurationMs": 0.20000001788139343,
+        "storePublishedAt": 1794.4000000059605,
+        "domValue": "102.25",
+        "domReadAt": 1809.9000000059605,
+        "publishToRafMs": 15.5
+      },
+      {
+        "source": "timer",
+        "tick": 19,
+        "startedAt": 1846.300000011921,
+        "storeDurationMs": 0.09999999403953552,
+        "storePublishedAt": 1846.4000000059605,
+        "domValue": "51.25",
+        "domReadAt": 1859.699999988079,
+        "publishToRafMs": 13.299999982118607
+      },
+      {
+        "source": "timer",
+        "tick": 20,
+        "startedAt": 1898.300000011921,
+        "storeDurationMs": 0,
+        "storePublishedAt": 1898.300000011921,
+        "domValue": "101.75",
+        "domReadAt": 1909.800000011921,
+        "publishToRafMs": 11.5
+      },
+      {
+        "source": "timer",
+        "tick": 21,
+        "startedAt": 1950.199999988079,
+        "storeDurationMs": 0.20000001788139343,
+        "storePublishedAt": 1950.4000000059605,
+        "domValue": "101.75",
+        "domReadAt": 1959,
+        "publishToRafMs": 8.599999994039536
+      },
+      {
+        "source": "timer",
+        "tick": 22,
+        "startedAt": 2002.199999988079,
+        "storeDurationMs": 0.10000002384185791,
+        "storePublishedAt": 2002.300000011921,
+        "domValue": "101.76",
+        "domReadAt": 2009.800000011921,
+        "publishToRafMs": 7.5
+      },
+      {
+        "source": "timer",
+        "tick": 23,
+        "startedAt": 2054.199999988079,
+        "storeDurationMs": 0.10000002384185791,
+        "storePublishedAt": 2054.300000011921,
+        "domValue": "101.73",
+        "domReadAt": 2059.9000000059605,
+        "publishToRafMs": 5.5999999940395355
+      },
+      {
+        "source": "timer",
+        "tick": 24,
+        "startedAt": 2106.300000011921,
+        "storeDurationMs": 0.09999999403953552,
+        "storePublishedAt": 2106.4000000059605,
+        "domValue": "101.76",
+        "domReadAt": 2109.9000000059605,
+        "publishToRafMs": 3.5
+      },
+      {
+        "source": "timer",
+        "tick": 25,
+        "startedAt": 2142.199999988079,
+        "storeDurationMs": 0.10000002384185791,
+        "storePublishedAt": 2142.300000011921,
+        "domValue": "102.25",
+        "domReadAt": 2160,
+        "publishToRafMs": 17.69999998807907
+      },
+      {
+        "source": "timer",
+        "tick": 26,
+        "startedAt": 2194.199999988079,
+        "storeDurationMs": 0.10000002384185791,
+        "storePublishedAt": 2194.300000011921,
+        "domValue": "51.25",
+        "domReadAt": 2210.0999999940395,
+        "publishToRafMs": 15.799999982118607
+      },
+      {
+        "source": "timer",
+        "tick": 27,
+        "startedAt": 2246.300000011921,
+        "storeDurationMs": 0.09999999403953552,
+        "storePublishedAt": 2246.4000000059605,
+        "domValue": "101.75",
+        "domReadAt": 2259.800000011921,
+        "publishToRafMs": 13.400000005960464
+      },
+      {
+        "source": "timer",
+        "tick": 28,
+        "startedAt": 2298.300000011921,
+        "storeDurationMs": 0.09999999403953552,
+        "storePublishedAt": 2298.4000000059605,
+        "domValue": "101.75",
+        "domReadAt": 2309,
+        "publishToRafMs": 10.599999994039536
+      },
+      {
+        "source": "timer",
+        "tick": 29,
+        "startedAt": 2350.199999988079,
+        "storeDurationMs": 0,
+        "storePublishedAt": 2350.199999988079,
+        "domValue": "101.76",
+        "domReadAt": 2360,
+        "publishToRafMs": 9.800000011920929
+      },
+      {
+        "source": "timer",
+        "tick": 30,
+        "startedAt": 2402.300000011921,
+        "storeDurationMs": 0.09999999403953552,
+        "storePublishedAt": 2402.4000000059605,
+        "domValue": "101.73",
+        "domReadAt": 2410.0999999940395,
+        "publishToRafMs": 7.699999988079071
+      },
+      {
+        "source": "timer",
+        "tick": 31,
+        "startedAt": 2454.199999988079,
+        "storeDurationMs": 0.10000002384185791,
+        "storePublishedAt": 2454.300000011921,
+        "domValue": "101.76",
+        "domReadAt": 2459.9000000059605,
+        "publishToRafMs": 5.5999999940395355
+      },
+      {
+        "source": "timer",
+        "tick": 32,
+        "startedAt": 2506.300000011921,
+        "storeDurationMs": 0.09999999403953552,
+        "storePublishedAt": 2506.4000000059605,
+        "domValue": "102.25",
+        "domReadAt": 2509.9000000059605,
+        "publishToRafMs": 3.5
+      },
+      {
+        "source": "timer",
+        "tick": 33,
+        "startedAt": 2542.5999999940395,
+        "storeDurationMs": 0.30000001192092896,
+        "storePublishedAt": 2542.9000000059605,
+        "domValue": "51.25",
+        "domReadAt": 2560,
+        "publishToRafMs": 17.099999994039536
+      },
+      {
+        "source": "timer",
+        "tick": 34,
+        "startedAt": 2594.300000011921,
+        "storeDurationMs": 0,
+        "storePublishedAt": 2594.300000011921,
+        "domValue": "101.75",
+        "domReadAt": 2609.699999988079,
+        "publishToRafMs": 15.399999976158142
+      },
+      {
+        "source": "timer",
+        "tick": 35,
+        "startedAt": 2646.4000000059605,
+        "storeDurationMs": 0,
+        "storePublishedAt": 2646.4000000059605,
+        "domValue": "101.75",
+        "domReadAt": 2658.800000011921,
+        "publishToRafMs": 12.400000005960464
+      },
+      {
+        "source": "timer",
+        "tick": 36,
+        "startedAt": 2698.199999988079,
+        "storeDurationMs": 0.10000002384185791,
+        "storePublishedAt": 2698.300000011921,
+        "domValue": "101.76",
+        "domReadAt": 2709.800000011921,
+        "publishToRafMs": 11.5
+      },
+      {
+        "source": "timer",
+        "tick": 37,
+        "startedAt": 2750.199999988079,
+        "storeDurationMs": 0.20000001788139343,
+        "storePublishedAt": 2750.4000000059605,
+        "domValue": "101.73",
+        "domReadAt": 2760,
+        "publishToRafMs": 9.599999994039536
+      },
+      {
+        "source": "timer",
+        "tick": 38,
+        "startedAt": 2802.4000000059605,
+        "storeDurationMs": 0.09999999403953552,
+        "storePublishedAt": 2802.5,
+        "domValue": "101.76",
+        "domReadAt": 2809.9000000059605,
+        "publishToRafMs": 7.4000000059604645
+      },
+      {
+        "source": "timer",
+        "tick": 39,
+        "startedAt": 2854.300000011921,
+        "storeDurationMs": 0.09999999403953552,
+        "storePublishedAt": 2854.4000000059605,
+        "domValue": "102.25",
+        "domReadAt": 2860.0999999940395,
+        "publishToRafMs": 5.699999988079071
+      },
+      {
+        "source": "timer",
+        "tick": 40,
+        "startedAt": 2906.300000011921,
+        "storeDurationMs": 0.19999998807907104,
+        "storePublishedAt": 2906.5,
+        "domValue": "51.25",
+        "domReadAt": 2910,
+        "publishToRafMs": 3.5
+      },
+      {
+        "source": "timer",
+        "tick": 41,
+        "startedAt": 2942.199999988079,
+        "storeDurationMs": 0.10000002384185791,
+        "storePublishedAt": 2942.300000011921,
+        "domValue": "2252.06",
+        "domReadAt": 2959.9000000059605,
+        "publishToRafMs": 17.599999994039536
+      },
+      {
+        "source": "timer",
+        "tick": 42,
+        "startedAt": 2994.199999988079,
+        "storeDurationMs": 0.10000002384185791,
+        "storePublishedAt": 2994.300000011921,
+        "domValue": "101.75",
+        "domReadAt": 3009.9000000059605,
+        "publishToRafMs": 15.599999994039536
+      },
+      {
+        "source": "timer",
+        "tick": 43,
+        "startedAt": 3046.300000011921,
+        "storeDurationMs": 0.09999999403953552,
+        "storePublishedAt": 3046.4000000059605,
+        "domValue": "101.76",
+        "domReadAt": 3059.800000011921,
+        "publishToRafMs": 13.400000005960464
+      },
+      {
+        "source": "timer",
+        "tick": 44,
+        "startedAt": 3098.300000011921,
+        "storeDurationMs": 0.09999999403953552,
+        "storePublishedAt": 3098.4000000059605,
+        "domValue": "101.73",
+        "domReadAt": 3110,
+        "publishToRafMs": 11.599999994039536
+      },
+      {
+        "source": "timer",
+        "tick": 45,
+        "startedAt": 3150.4000000059605,
+        "storeDurationMs": 0.19999998807907104,
+        "storePublishedAt": 3150.5999999940395,
+        "domValue": "101.76",
+        "domReadAt": 3160,
+        "publishToRafMs": 9.400000005960464
+      },
+      {
+        "source": "timer",
+        "tick": 46,
+        "startedAt": 3202.199999988079,
+        "storeDurationMs": 0.10000002384185791,
+        "storePublishedAt": 3202.300000011921,
+        "domValue": "102.25",
+        "domReadAt": 3209.800000011921,
+        "publishToRafMs": 7.5
+      },
+      {
+        "source": "timer",
+        "tick": 47,
+        "startedAt": 3254.300000011921,
+        "storeDurationMs": 0.19999998807907104,
+        "storePublishedAt": 3254.5,
+        "domValue": "51.25",
+        "domReadAt": 3260,
+        "publishToRafMs": 5.5
+      },
+      {
+        "source": "timer",
+        "tick": 48,
+        "startedAt": 3306.300000011921,
+        "storeDurationMs": 0.09999999403953552,
+        "storePublishedAt": 3306.4000000059605,
+        "domValue": "101.75",
+        "domReadAt": 3309.800000011921,
+        "publishToRafMs": 3.4000000059604645
+      },
+      {
+        "source": "timer",
+        "tick": 49,
+        "startedAt": 3342.199999988079,
+        "storeDurationMs": 0,
+        "storePublishedAt": 3342.199999988079,
+        "domValue": "101.75",
+        "domReadAt": 3358.9000000059605,
+        "publishToRafMs": 16.700000017881393
+      },
+      {
+        "source": "timer",
+        "tick": 50,
+        "startedAt": 3394.199999988079,
+        "storeDurationMs": 0.10000002384185791,
+        "storePublishedAt": 3394.300000011921,
+        "domValue": "101.76",
+        "domReadAt": 3410.0999999940395,
+        "publishToRafMs": 15.799999982118607
+      },
+      {
+        "source": "timer",
+        "tick": 51,
+        "startedAt": 3446.300000011921,
+        "storeDurationMs": 0,
+        "storePublishedAt": 3446.300000011921,
+        "domValue": "101.73",
+        "domReadAt": 3459.699999988079,
+        "publishToRafMs": 13.399999976158142
+      },
+      {
+        "source": "timer",
+        "tick": 52,
+        "startedAt": 3498.4000000059605,
+        "storeDurationMs": 0.19999998807907104,
+        "storePublishedAt": 3498.5999999940395,
+        "domValue": "101.76",
+        "domReadAt": 3509.699999988079,
+        "publishToRafMs": 11.099999994039536
+      },
+      {
+        "source": "timer",
+        "tick": 53,
+        "startedAt": 3550.199999988079,
+        "storeDurationMs": 0.10000002384185791,
+        "storePublishedAt": 3550.300000011921,
+        "domValue": "0.00",
+        "domReadAt": 3559.5999999940395,
+        "publishToRafMs": 9.299999982118607
+      },
+      {
+        "source": "timer",
+        "tick": 54,
+        "startedAt": 3602.199999988079,
+        "storeDurationMs": 0.10000002384185791,
+        "storePublishedAt": 3602.300000011921,
+        "domValue": "51.25",
+        "domReadAt": 3609.699999988079,
+        "publishToRafMs": 7.399999976158142
+      },
+      {
+        "source": "timer",
+        "tick": 55,
+        "startedAt": 3654.300000011921,
+        "storeDurationMs": 0.09999999403953552,
+        "storePublishedAt": 3654.4000000059605,
+        "domValue": "101.75",
+        "domReadAt": 3659.800000011921,
+        "publishToRafMs": 5.4000000059604645
+      },
+      {
+        "source": "timer",
+        "tick": 56,
+        "startedAt": 3706.199999988079,
+        "storeDurationMs": 0.10000002384185791,
+        "storePublishedAt": 3706.300000011921,
+        "domValue": "101.75",
+        "domReadAt": 3708.9000000059605,
+        "publishToRafMs": 2.5999999940395355
+      },
+      {
+        "source": "timer",
+        "tick": 57,
+        "startedAt": 3742.199999988079,
+        "storeDurationMs": 0.10000002384185791,
+        "storePublishedAt": 3742.300000011921,
+        "domValue": "101.76",
+        "domReadAt": 3759.800000011921,
+        "publishToRafMs": 17.5
+      },
+      {
+        "source": "timer",
+        "tick": 58,
+        "startedAt": 3794.300000011921,
+        "storeDurationMs": 0.09999999403953552,
+        "storePublishedAt": 3794.4000000059605,
+        "domValue": "101.73",
+        "domReadAt": 3809.699999988079,
+        "publishToRafMs": 15.299999982118607
+      },
+      {
+        "source": "timer",
+        "tick": 59,
+        "startedAt": 3846.4000000059605,
+        "storeDurationMs": 0.09999999403953552,
+        "storePublishedAt": 3846.5,
+        "domValue": "101.76",
+        "domReadAt": 3859.9000000059605,
+        "publishToRafMs": 13.400000005960464
+      },
+      {
+        "source": "timer",
+        "tick": 60,
+        "startedAt": 3898.199999988079,
+        "storeDurationMs": 0.10000002384185791,
+        "storePublishedAt": 3898.300000011921,
+        "domValue": "102.25",
+        "domReadAt": 3909.9000000059605,
+        "publishToRafMs": 11.599999994039536
+      },
+      {
+        "source": "timer",
+        "tick": 61,
+        "startedAt": 3950.300000011921,
+        "storeDurationMs": 0,
+        "storePublishedAt": 3950.300000011921,
+        "domValue": "51.25",
+        "domReadAt": 3960.0999999940395,
+        "publishToRafMs": 9.799999982118607
+      },
+      {
+        "source": "timer",
+        "tick": 62,
+        "startedAt": 4002.199999988079,
+        "storeDurationMs": 0.10000002384185791,
+        "storePublishedAt": 4002.300000011921,
+        "domValue": "101.75",
+        "domReadAt": 4009.699999988079,
+        "publishToRafMs": 7.399999976158142
+      },
+      {
+        "source": "timer",
+        "tick": 63,
+        "startedAt": 4054.199999988079,
+        "storeDurationMs": 0.10000002384185791,
+        "storePublishedAt": 4054.300000011921,
+        "domValue": "101.75",
+        "domReadAt": 4058.9000000059605,
+        "publishToRafMs": 4.5999999940395355
+      },
+      {
+        "source": "timer",
+        "tick": 64,
+        "startedAt": 4106.199999988079,
+        "storeDurationMs": 0.10000002384185791,
+        "storePublishedAt": 4106.300000011921,
+        "domValue": "101.76",
+        "domReadAt": 4109.9000000059605,
+        "publishToRafMs": 3.5999999940395355
+      }
+    ],
+    "domMutations": [
+      {
+        "at": 1360.199999988079,
+        "paintAt": 1375.800000011921,
+        "cells": 62
+      },
+      {
+        "at": 1410.4000000059605,
+        "paintAt": 1425.800000011921,
+        "cells": 62
+      },
+      {
+        "at": 1459.800000011921,
+        "paintAt": 1475.5999999940395,
+        "cells": 62
+      },
+      {
+        "at": 1509.9000000059605,
+        "paintAt": 1525.699999988079,
+        "cells": 62
+      },
+      {
+        "at": 1560.0999999940395,
+        "paintAt": 1575.800000011921,
+        "cells": 62
+      },
+      {
+        "at": 1659.9000000059605,
+        "paintAt": 1675.800000011921,
+        "cells": 62
+      },
+      {
+        "at": 1709.800000011921,
+        "paintAt": 1725.800000011921,
+        "cells": 62
+      },
+      {
+        "at": 1760.0999999940395,
+        "paintAt": 1775.800000011921,
+        "cells": 62
+      },
+      {
+        "at": 1809.9000000059605,
+        "paintAt": 1825.800000011921,
+        "cells": 62
+      },
+      {
+        "at": 1859.699999988079,
+        "paintAt": 1875.800000011921,
+        "cells": 62
+      },
+      {
+        "at": 1909.800000011921,
+        "paintAt": 1925.699999988079,
+        "cells": 62
+      },
+      {
+        "at": 2009.800000011921,
+        "paintAt": 2025.699999988079,
+        "cells": 62
+      },
+      {
+        "at": 2059.9000000059605,
+        "paintAt": 2075.699999988079,
+        "cells": 62
+      },
+      {
+        "at": 2109.9000000059605,
+        "paintAt": 2125.800000011921,
+        "cells": 62
+      },
+      {
+        "at": 2160,
+        "paintAt": 2175.699999988079,
+        "cells": 62
+      },
+      {
+        "at": 2210,
+        "paintAt": 2225.699999988079,
+        "cells": 62
+      },
+      {
+        "at": 2259.800000011921,
+        "paintAt": 2275.800000011921,
+        "cells": 62
+      },
+      {
+        "at": 2360,
+        "paintAt": 2375.699999988079,
+        "cells": 62
+      },
+      {
+        "at": 2410,
+        "paintAt": 2425.699999988079,
+        "cells": 62
+      },
+      {
+        "at": 2459.800000011921,
+        "paintAt": 2475.800000011921,
+        "cells": 62
+      },
+      {
+        "at": 2509.9000000059605,
+        "paintAt": 2525.800000011921,
+        "cells": 62
+      },
+      {
+        "at": 2560,
+        "paintAt": 2575.699999988079,
+        "cells": 62
+      },
+      {
+        "at": 2609.699999988079,
+        "paintAt": 2625.699999988079,
+        "cells": 62
+      },
+      {
+        "at": 2709.800000011921,
+        "paintAt": 2725.699999988079,
+        "cells": 62
+      },
+      {
+        "at": 2760,
+        "paintAt": 2775.699999988079,
+        "cells": 62
+      },
+      {
+        "at": 2809.9000000059605,
+        "paintAt": 2825.699999988079,
+        "cells": 62
+      },
+      {
+        "at": 2860.0999999940395,
+        "paintAt": 2875.699999988079,
+        "cells": 62
+      },
+      {
+        "at": 2910,
+        "paintAt": 2925.5999999940395,
+        "cells": 62
+      },
+      {
+        "at": 2959.800000011921,
+        "paintAt": 2975.699999988079,
+        "cells": 62
+      },
+      {
+        "at": 3009.9000000059605,
+        "paintAt": 3025.5999999940395,
+        "cells": 62
+      },
+      {
+        "at": 3059.800000011921,
+        "paintAt": 3075.699999988079,
+        "cells": 62
+      },
+      {
+        "at": 3110,
+        "paintAt": 3125.699999988079,
+        "cells": 62
+      },
+      {
+        "at": 3160,
+        "paintAt": 3175.5999999940395,
+        "cells": 62
+      },
+      {
+        "at": 3209.699999988079,
+        "paintAt": 3225.699999988079,
+        "cells": 62
+      },
+      {
+        "at": 3260,
+        "paintAt": 3275.5999999940395,
+        "cells": 62
+      },
+      {
+        "at": 3309.800000011921,
+        "paintAt": 3325.699999988079,
+        "cells": 62
+      },
+      {
+        "at": 3410.0999999940395,
+        "paintAt": 3425.5999999940395,
+        "cells": 62
+      },
+      {
+        "at": 3459.699999988079,
+        "paintAt": 3475.5999999940395,
+        "cells": 62
+      },
+      {
+        "at": 3509.699999988079,
+        "paintAt": 3525.5999999940395,
+        "cells": 62
+      },
+      {
+        "at": 3559.5,
+        "paintAt": 3575.699999988079,
+        "cells": 62
+      },
+      {
+        "at": 3609.699999988079,
+        "paintAt": 3625.5999999940395,
+        "cells": 62
+      },
+      {
+        "at": 3659.699999988079,
+        "paintAt": 3675.699999988079,
+        "cells": 62
+      },
+      {
+        "at": 3759.800000011921,
+        "paintAt": 3775.699999988079,
+        "cells": 62
+      },
+      {
+        "at": 3809.5999999940395,
+        "paintAt": 3825.800000011921,
+        "cells": 62
+      },
+      {
+        "at": 3859.9000000059605,
+        "paintAt": 3875.699999988079,
+        "cells": 62
+      },
+      {
+        "at": 3909.9000000059605,
+        "paintAt": 3925.5999999940395,
+        "cells": 62
+      },
+      {
+        "at": 3960.0999999940395,
+        "paintAt": 3975.699999988079,
+        "cells": 62
+      },
+      {
+        "at": 4009.699999988079,
+        "paintAt": 4025.5999999940395,
+        "cells": 62
+      },
+      {
+        "at": 4109.9000000059605,
+        "paintAt": 4125.5999999940395,
+        "cells": 62
+      }
+    ],
+    "allTickLog": [
+      {
+        "source": "timer",
+        "tick": 1,
+        "startedAt": 942.5,
+        "storeDurationMs": 0.30000001192092896,
+        "storePublishedAt": 942.9000000059605,
+        "domValue": "101.76",
+        "domReadAt": 961.4000000059605,
+        "publishToRafMs": 18.5
+      },
+      {
+        "source": "timer",
+        "tick": 2,
+        "startedAt": 995.5,
+        "storeDurationMs": 0.19999998807907104,
+        "storePublishedAt": 995.6999999880791,
+        "domValue": "101.73",
+        "domReadAt": 1010.8000000119209,
+        "publishToRafMs": 15.100000023841858
+      },
+      {
+        "source": "timer",
+        "tick": 3,
+        "startedAt": 1046.300000011921,
+        "storeDurationMs": 0.19999998807907104,
+        "storePublishedAt": 1046.5,
+        "domValue": "101.76",
+        "domReadAt": 1060.5,
+        "publishToRafMs": 14
+      },
+      {
+        "source": "timer",
+        "tick": 4,
+        "startedAt": 1098.4000000059605,
+        "storeDurationMs": 0.09999999403953552,
+        "storePublishedAt": 1098.5,
+        "domValue": "102.25",
+        "domReadAt": 1110.199999988079,
+        "publishToRafMs": 11.699999988079071
+      },
+      {
+        "source": "timer",
+        "tick": 5,
+        "startedAt": 1150.800000011921,
+        "storeDurationMs": 0.19999998807907104,
+        "storePublishedAt": 1151,
+        "domValue": "51.25",
+        "domReadAt": 1159.9000000059605,
+        "publishToRafMs": 8.900000005960464
+      },
+      {
+        "source": "timer",
+        "tick": 6,
+        "startedAt": 1202.300000011921,
+        "storeDurationMs": 0,
+        "storePublishedAt": 1202.4000000059605,
+        "domValue": "101.75",
+        "domReadAt": 1210.199999988079,
+        "publishToRafMs": 7.799999982118607
+      },
+      {
+        "source": "timer",
+        "tick": 7,
+        "startedAt": 1254.5999999940395,
+        "storeDurationMs": 0.20000001788139343,
+        "storePublishedAt": 1254.800000011921,
+        "domValue": "101.75",
+        "domReadAt": 1259,
+        "publishToRafMs": 4.199999988079071
+      },
+      {
+        "source": "timer",
+        "tick": 8,
+        "startedAt": 1306.300000011921,
+        "storeDurationMs": 0.29999998211860657,
+        "storePublishedAt": 1306.5999999940395,
+        "domValue": "101.76",
+        "domReadAt": 1310.199999988079,
+        "publishToRafMs": 3.5999999940395355
+      },
+      {
+        "source": "timer",
+        "tick": 9,
+        "startedAt": 1342.4000000059605,
+        "storeDurationMs": 0.29999998211860657,
+        "storePublishedAt": 1342.699999988079,
+        "domValue": "101.73",
+        "domReadAt": 1360.199999988079,
+        "publishToRafMs": 17.5
+      },
+      {
+        "source": "timer",
+        "tick": 10,
+        "startedAt": 1394.300000011921,
+        "storeDurationMs": 0.19999998807907104,
+        "storePublishedAt": 1394.5,
+        "domValue": "101.76",
+        "domReadAt": 1410.4000000059605,
+        "publishToRafMs": 15.900000005960464
+      },
+      {
+        "source": "timer",
+        "tick": 11,
+        "startedAt": 1446.4000000059605,
+        "storeDurationMs": 0.19999998807907104,
+        "storePublishedAt": 1446.5999999940395,
+        "domValue": "102.25",
+        "domReadAt": 1459.800000011921,
+        "publishToRafMs": 13.200000017881393
+      },
+      {
+        "source": "timer",
+        "tick": 12,
+        "startedAt": 1498.4000000059605,
+        "storeDurationMs": 0.09999999403953552,
+        "storePublishedAt": 1498.5,
+        "domValue": "51.25",
+        "domReadAt": 1510,
+        "publishToRafMs": 11.5
+      },
+      {
+        "source": "timer",
+        "tick": 13,
+        "startedAt": 1550.4000000059605,
+        "storeDurationMs": 0.19999998807907104,
+        "storePublishedAt": 1550.5999999940395,
+        "domValue": "101.75",
+        "domReadAt": 1560.0999999940395,
+        "publishToRafMs": 9.5
+      },
+      {
+        "source": "timer",
+        "tick": 14,
+        "startedAt": 1602.300000011921,
+        "storeDurationMs": 0.09999999403953552,
+        "storePublishedAt": 1602.4000000059605,
+        "domValue": "101.75",
+        "domReadAt": 1609.0999999940395,
+        "publishToRafMs": 6.699999988079071
+      },
+      {
+        "source": "timer",
+        "tick": 15,
+        "startedAt": 1654.300000011921,
+        "storeDurationMs": 0.09999999403953552,
+        "storePublishedAt": 1654.4000000059605,
+        "domValue": "101.76",
+        "domReadAt": 1659.9000000059605,
+        "publishToRafMs": 5.5
+      },
+      {
+        "source": "timer",
+        "tick": 16,
+        "startedAt": 1706.4000000059605,
+        "storeDurationMs": 0.09999999403953552,
+        "storePublishedAt": 1706.5999999940395,
+        "domValue": "101.73",
+        "domReadAt": 1709.800000011921,
+        "publishToRafMs": 3.2000000178813934
+      },
+      {
+        "source": "timer",
+        "tick": 17,
+        "startedAt": 1742.4000000059605,
+        "storeDurationMs": 0.09999999403953552,
+        "storePublishedAt": 1742.5,
+        "domValue": "101.76",
+        "domReadAt": 1760.199999988079,
+        "publishToRafMs": 17.69999998807907
+      },
+      {
+        "source": "timer",
+        "tick": 18,
+        "startedAt": 1794.199999988079,
+        "storeDurationMs": 0.20000001788139343,
+        "storePublishedAt": 1794.4000000059605,
+        "domValue": "102.25",
+        "domReadAt": 1809.9000000059605,
+        "publishToRafMs": 15.5
+      },
+      {
+        "source": "timer",
+        "tick": 19,
+        "startedAt": 1846.300000011921,
+        "storeDurationMs": 0.09999999403953552,
+        "storePublishedAt": 1846.4000000059605,
+        "domValue": "51.25",
+        "domReadAt": 1859.699999988079,
+        "publishToRafMs": 13.299999982118607
+      },
+      {
+        "source": "timer",
+        "tick": 20,
+        "startedAt": 1898.300000011921,
+        "storeDurationMs": 0,
+        "storePublishedAt": 1898.300000011921,
+        "domValue": "101.75",
+        "domReadAt": 1909.800000011921,
+        "publishToRafMs": 11.5
+      },
+      {
+        "source": "timer",
+        "tick": 21,
+        "startedAt": 1950.199999988079,
+        "storeDurationMs": 0.20000001788139343,
+        "storePublishedAt": 1950.4000000059605,
+        "domValue": "101.75",
+        "domReadAt": 1959,
+        "publishToRafMs": 8.599999994039536
+      },
+      {
+        "source": "timer",
+        "tick": 22,
+        "startedAt": 2002.199999988079,
+        "storeDurationMs": 0.10000002384185791,
+        "storePublishedAt": 2002.300000011921,
+        "domValue": "101.76",
+        "domReadAt": 2009.800000011921,
+        "publishToRafMs": 7.5
+      },
+      {
+        "source": "timer",
+        "tick": 23,
+        "startedAt": 2054.199999988079,
+        "storeDurationMs": 0.10000002384185791,
+        "storePublishedAt": 2054.300000011921,
+        "domValue": "101.73",
+        "domReadAt": 2059.9000000059605,
+        "publishToRafMs": 5.5999999940395355
+      },
+      {
+        "source": "timer",
+        "tick": 24,
+        "startedAt": 2106.300000011921,
+        "storeDurationMs": 0.09999999403953552,
+        "storePublishedAt": 2106.4000000059605,
+        "domValue": "101.76",
+        "domReadAt": 2109.9000000059605,
+        "publishToRafMs": 3.5
+      },
+      {
+        "source": "timer",
+        "tick": 25,
+        "startedAt": 2142.199999988079,
+        "storeDurationMs": 0.10000002384185791,
+        "storePublishedAt": 2142.300000011921,
+        "domValue": "102.25",
+        "domReadAt": 2160,
+        "publishToRafMs": 17.69999998807907
+      },
+      {
+        "source": "timer",
+        "tick": 26,
+        "startedAt": 2194.199999988079,
+        "storeDurationMs": 0.10000002384185791,
+        "storePublishedAt": 2194.300000011921,
+        "domValue": "51.25",
+        "domReadAt": 2210.0999999940395,
+        "publishToRafMs": 15.799999982118607
+      },
+      {
+        "source": "timer",
+        "tick": 27,
+        "startedAt": 2246.300000011921,
+        "storeDurationMs": 0.09999999403953552,
+        "storePublishedAt": 2246.4000000059605,
+        "domValue": "101.75",
+        "domReadAt": 2259.800000011921,
+        "publishToRafMs": 13.400000005960464
+      },
+      {
+        "source": "timer",
+        "tick": 28,
+        "startedAt": 2298.300000011921,
+        "storeDurationMs": 0.09999999403953552,
+        "storePublishedAt": 2298.4000000059605,
+        "domValue": "101.75",
+        "domReadAt": 2309,
+        "publishToRafMs": 10.599999994039536
+      },
+      {
+        "source": "timer",
+        "tick": 29,
+        "startedAt": 2350.199999988079,
+        "storeDurationMs": 0,
+        "storePublishedAt": 2350.199999988079,
+        "domValue": "101.76",
+        "domReadAt": 2360,
+        "publishToRafMs": 9.800000011920929
+      },
+      {
+        "source": "timer",
+        "tick": 30,
+        "startedAt": 2402.300000011921,
+        "storeDurationMs": 0.09999999403953552,
+        "storePublishedAt": 2402.4000000059605,
+        "domValue": "101.73",
+        "domReadAt": 2410.0999999940395,
+        "publishToRafMs": 7.699999988079071
+      },
+      {
+        "source": "timer",
+        "tick": 31,
+        "startedAt": 2454.199999988079,
+        "storeDurationMs": 0.10000002384185791,
+        "storePublishedAt": 2454.300000011921,
+        "domValue": "101.76",
+        "domReadAt": 2459.9000000059605,
+        "publishToRafMs": 5.5999999940395355
+      },
+      {
+        "source": "timer",
+        "tick": 32,
+        "startedAt": 2506.300000011921,
+        "storeDurationMs": 0.09999999403953552,
+        "storePublishedAt": 2506.4000000059605,
+        "domValue": "102.25",
+        "domReadAt": 2509.9000000059605,
+        "publishToRafMs": 3.5
+      },
+      {
+        "source": "timer",
+        "tick": 33,
+        "startedAt": 2542.5999999940395,
+        "storeDurationMs": 0.30000001192092896,
+        "storePublishedAt": 2542.9000000059605,
+        "domValue": "51.25",
+        "domReadAt": 2560,
+        "publishToRafMs": 17.099999994039536
+      },
+      {
+        "source": "timer",
+        "tick": 34,
+        "startedAt": 2594.300000011921,
+        "storeDurationMs": 0,
+        "storePublishedAt": 2594.300000011921,
+        "domValue": "101.75",
+        "domReadAt": 2609.699999988079,
+        "publishToRafMs": 15.399999976158142
+      },
+      {
+        "source": "timer",
+        "tick": 35,
+        "startedAt": 2646.4000000059605,
+        "storeDurationMs": 0,
+        "storePublishedAt": 2646.4000000059605,
+        "domValue": "101.75",
+        "domReadAt": 2658.800000011921,
+        "publishToRafMs": 12.400000005960464
+      },
+      {
+        "source": "timer",
+        "tick": 36,
+        "startedAt": 2698.199999988079,
+        "storeDurationMs": 0.10000002384185791,
+        "storePublishedAt": 2698.300000011921,
+        "domValue": "101.76",
+        "domReadAt": 2709.800000011921,
+        "publishToRafMs": 11.5
+      },
+      {
+        "source": "timer",
+        "tick": 37,
+        "startedAt": 2750.199999988079,
+        "storeDurationMs": 0.20000001788139343,
+        "storePublishedAt": 2750.4000000059605,
+        "domValue": "101.73",
+        "domReadAt": 2760,
+        "publishToRafMs": 9.599999994039536
+      },
+      {
+        "source": "timer",
+        "tick": 38,
+        "startedAt": 2802.4000000059605,
+        "storeDurationMs": 0.09999999403953552,
+        "storePublishedAt": 2802.5,
+        "domValue": "101.76",
+        "domReadAt": 2809.9000000059605,
+        "publishToRafMs": 7.4000000059604645
+      },
+      {
+        "source": "timer",
+        "tick": 39,
+        "startedAt": 2854.300000011921,
+        "storeDurationMs": 0.09999999403953552,
+        "storePublishedAt": 2854.4000000059605,
+        "domValue": "102.25",
+        "domReadAt": 2860.0999999940395,
+        "publishToRafMs": 5.699999988079071
+      },
+      {
+        "source": "timer",
+        "tick": 40,
+        "startedAt": 2906.300000011921,
+        "storeDurationMs": 0.19999998807907104,
+        "storePublishedAt": 2906.5,
+        "domValue": "51.25",
+        "domReadAt": 2910,
+        "publishToRafMs": 3.5
+      },
+      {
+        "source": "timer",
+        "tick": 41,
+        "startedAt": 2942.199999988079,
+        "storeDurationMs": 0.10000002384185791,
+        "storePublishedAt": 2942.300000011921,
+        "domValue": "2252.06",
+        "domReadAt": 2959.9000000059605,
+        "publishToRafMs": 17.599999994039536
+      },
+      {
+        "source": "timer",
+        "tick": 42,
+        "startedAt": 2994.199999988079,
+        "storeDurationMs": 0.10000002384185791,
+        "storePublishedAt": 2994.300000011921,
+        "domValue": "101.75",
+        "domReadAt": 3009.9000000059605,
+        "publishToRafMs": 15.599999994039536
+      },
+      {
+        "source": "timer",
+        "tick": 43,
+        "startedAt": 3046.300000011921,
+        "storeDurationMs": 0.09999999403953552,
+        "storePublishedAt": 3046.4000000059605,
+        "domValue": "101.76",
+        "domReadAt": 3059.800000011921,
+        "publishToRafMs": 13.400000005960464
+      },
+      {
+        "source": "timer",
+        "tick": 44,
+        "startedAt": 3098.300000011921,
+        "storeDurationMs": 0.09999999403953552,
+        "storePublishedAt": 3098.4000000059605,
+        "domValue": "101.73",
+        "domReadAt": 3110,
+        "publishToRafMs": 11.599999994039536
+      },
+      {
+        "source": "timer",
+        "tick": 45,
+        "startedAt": 3150.4000000059605,
+        "storeDurationMs": 0.19999998807907104,
+        "storePublishedAt": 3150.5999999940395,
+        "domValue": "101.76",
+        "domReadAt": 3160,
+        "publishToRafMs": 9.400000005960464
+      },
+      {
+        "source": "timer",
+        "tick": 46,
+        "startedAt": 3202.199999988079,
+        "storeDurationMs": 0.10000002384185791,
+        "storePublishedAt": 3202.300000011921,
+        "domValue": "102.25",
+        "domReadAt": 3209.800000011921,
+        "publishToRafMs": 7.5
+      },
+      {
+        "source": "timer",
+        "tick": 47,
+        "startedAt": 3254.300000011921,
+        "storeDurationMs": 0.19999998807907104,
+        "storePublishedAt": 3254.5,
+        "domValue": "51.25",
+        "domReadAt": 3260,
+        "publishToRafMs": 5.5
+      },
+      {
+        "source": "timer",
+        "tick": 48,
+        "startedAt": 3306.300000011921,
+        "storeDurationMs": 0.09999999403953552,
+        "storePublishedAt": 3306.4000000059605,
+        "domValue": "101.75",
+        "domReadAt": 3309.800000011921,
+        "publishToRafMs": 3.4000000059604645
+      },
+      {
+        "source": "timer",
+        "tick": 49,
+        "startedAt": 3342.199999988079,
+        "storeDurationMs": 0,
+        "storePublishedAt": 3342.199999988079,
+        "domValue": "101.75",
+        "domReadAt": 3358.9000000059605,
+        "publishToRafMs": 16.700000017881393
+      },
+      {
+        "source": "timer",
+        "tick": 50,
+        "startedAt": 3394.199999988079,
+        "storeDurationMs": 0.10000002384185791,
+        "storePublishedAt": 3394.300000011921,
+        "domValue": "101.76",
+        "domReadAt": 3410.0999999940395,
+        "publishToRafMs": 15.799999982118607
+      },
+      {
+        "source": "timer",
+        "tick": 51,
+        "startedAt": 3446.300000011921,
+        "storeDurationMs": 0,
+        "storePublishedAt": 3446.300000011921,
+        "domValue": "101.73",
+        "domReadAt": 3459.699999988079,
+        "publishToRafMs": 13.399999976158142
+      },
+      {
+        "source": "timer",
+        "tick": 52,
+        "startedAt": 3498.4000000059605,
+        "storeDurationMs": 0.19999998807907104,
+        "storePublishedAt": 3498.5999999940395,
+        "domValue": "101.76",
+        "domReadAt": 3509.699999988079,
+        "publishToRafMs": 11.099999994039536
+      },
+      {
+        "source": "timer",
+        "tick": 53,
+        "startedAt": 3550.199999988079,
+        "storeDurationMs": 0.10000002384185791,
+        "storePublishedAt": 3550.300000011921,
+        "domValue": "0.00",
+        "domReadAt": 3559.5999999940395,
+        "publishToRafMs": 9.299999982118607
+      },
+      {
+        "source": "timer",
+        "tick": 54,
+        "startedAt": 3602.199999988079,
+        "storeDurationMs": 0.10000002384185791,
+        "storePublishedAt": 3602.300000011921,
+        "domValue": "51.25",
+        "domReadAt": 3609.699999988079,
+        "publishToRafMs": 7.399999976158142
+      },
+      {
+        "source": "timer",
+        "tick": 55,
+        "startedAt": 3654.300000011921,
+        "storeDurationMs": 0.09999999403953552,
+        "storePublishedAt": 3654.4000000059605,
+        "domValue": "101.75",
+        "domReadAt": 3659.800000011921,
+        "publishToRafMs": 5.4000000059604645
+      },
+      {
+        "source": "timer",
+        "tick": 56,
+        "startedAt": 3706.199999988079,
+        "storeDurationMs": 0.10000002384185791,
+        "storePublishedAt": 3706.300000011921,
+        "domValue": "101.75",
+        "domReadAt": 3708.9000000059605,
+        "publishToRafMs": 2.5999999940395355
+      },
+      {
+        "source": "timer",
+        "tick": 57,
+        "startedAt": 3742.199999988079,
+        "storeDurationMs": 0.10000002384185791,
+        "storePublishedAt": 3742.300000011921,
+        "domValue": "101.76",
+        "domReadAt": 3759.800000011921,
+        "publishToRafMs": 17.5
+      },
+      {
+        "source": "timer",
+        "tick": 58,
+        "startedAt": 3794.300000011921,
+        "storeDurationMs": 0.09999999403953552,
+        "storePublishedAt": 3794.4000000059605,
+        "domValue": "101.73",
+        "domReadAt": 3809.699999988079,
+        "publishToRafMs": 15.299999982118607
+      },
+      {
+        "source": "timer",
+        "tick": 59,
+        "startedAt": 3846.4000000059605,
+        "storeDurationMs": 0.09999999403953552,
+        "storePublishedAt": 3846.5,
+        "domValue": "101.76",
+        "domReadAt": 3859.9000000059605,
+        "publishToRafMs": 13.400000005960464
+      },
+      {
+        "source": "timer",
+        "tick": 60,
+        "startedAt": 3898.199999988079,
+        "storeDurationMs": 0.10000002384185791,
+        "storePublishedAt": 3898.300000011921,
+        "domValue": "102.25",
+        "domReadAt": 3909.9000000059605,
+        "publishToRafMs": 11.599999994039536
+      },
+      {
+        "source": "timer",
+        "tick": 61,
+        "startedAt": 3950.300000011921,
+        "storeDurationMs": 0,
+        "storePublishedAt": 3950.300000011921,
+        "domValue": "51.25",
+        "domReadAt": 3960.0999999940395,
+        "publishToRafMs": 9.799999982118607
+      },
+      {
+        "source": "timer",
+        "tick": 62,
+        "startedAt": 4002.199999988079,
+        "storeDurationMs": 0.10000002384185791,
+        "storePublishedAt": 4002.300000011921,
+        "domValue": "101.75",
+        "domReadAt": 4009.699999988079,
+        "publishToRafMs": 7.399999976158142
+      },
+      {
+        "source": "timer",
+        "tick": 63,
+        "startedAt": 4054.199999988079,
+        "storeDurationMs": 0.10000002384185791,
+        "storePublishedAt": 4054.300000011921,
+        "domValue": "101.75",
+        "domReadAt": 4058.9000000059605,
+        "publishToRafMs": 4.5999999940395355
+      },
+      {
+        "source": "timer",
+        "tick": 64,
+        "startedAt": 4106.199999988079,
+        "storeDurationMs": 0.10000002384185791,
+        "storePublishedAt": 4106.300000011921,
+        "domValue": "101.76",
+        "domReadAt": 4109.9000000059605,
+        "publishToRafMs": 3.5999999940395355
+      }
+    ],
+    "allDomMutations": [
+      {
+        "at": 961.3000000119209,
+        "paintAt": 975.6999999880791,
+        "cells": 62
+      },
+      {
+        "at": 1010.6999999880791,
+        "paintAt": 1025.9000000059605,
+        "cells": 62
+      },
+      {
+        "at": 1060.4000000059605,
+        "paintAt": 1075.699999988079,
+        "cells": 62
+      },
+      {
+        "at": 1110.0999999940395,
+        "paintAt": 1125.800000011921,
+        "cells": 62
+      },
+      {
+        "at": 1159.9000000059605,
+        "paintAt": 1175.800000011921,
+        "cells": 62
+      },
+      {
+        "at": 1210.0999999940395,
+        "paintAt": 1225.9000000059605,
+        "cells": 62
+      },
+      {
+        "at": 1310.199999988079,
+        "paintAt": 1325.800000011921,
+        "cells": 62
+      },
+      {
+        "at": 1360.199999988079,
+        "paintAt": 1375.800000011921,
+        "cells": 62
+      },
+      {
+        "at": 1410.4000000059605,
+        "paintAt": 1425.800000011921,
+        "cells": 62
+      },
+      {
+        "at": 1459.800000011921,
+        "paintAt": 1475.5999999940395,
+        "cells": 62
+      },
+      {
+        "at": 1509.9000000059605,
+        "paintAt": 1525.699999988079,
+        "cells": 62
+      },
+      {
+        "at": 1560.0999999940395,
+        "paintAt": 1575.800000011921,
+        "cells": 62
+      },
+      {
+        "at": 1659.9000000059605,
+        "paintAt": 1675.800000011921,
+        "cells": 62
+      },
+      {
+        "at": 1709.800000011921,
+        "paintAt": 1725.800000011921,
+        "cells": 62
+      },
+      {
+        "at": 1760.0999999940395,
+        "paintAt": 1775.800000011921,
+        "cells": 62
+      },
+      {
+        "at": 1809.9000000059605,
+        "paintAt": 1825.800000011921,
+        "cells": 62
+      },
+      {
+        "at": 1859.699999988079,
+        "paintAt": 1875.800000011921,
+        "cells": 62
+      },
+      {
+        "at": 1909.800000011921,
+        "paintAt": 1925.699999988079,
+        "cells": 62
+      },
+      {
+        "at": 2009.800000011921,
+        "paintAt": 2025.699999988079,
+        "cells": 62
+      },
+      {
+        "at": 2059.9000000059605,
+        "paintAt": 2075.699999988079,
+        "cells": 62
+      },
+      {
+        "at": 2109.9000000059605,
+        "paintAt": 2125.800000011921,
+        "cells": 62
+      },
+      {
+        "at": 2160,
+        "paintAt": 2175.699999988079,
+        "cells": 62
+      },
+      {
+        "at": 2210,
+        "paintAt": 2225.699999988079,
+        "cells": 62
+      },
+      {
+        "at": 2259.800000011921,
+        "paintAt": 2275.800000011921,
+        "cells": 62
+      },
+      {
+        "at": 2360,
+        "paintAt": 2375.699999988079,
+        "cells": 62
+      },
+      {
+        "at": 2410,
+        "paintAt": 2425.699999988079,
+        "cells": 62
+      },
+      {
+        "at": 2459.800000011921,
+        "paintAt": 2475.800000011921,
+        "cells": 62
+      },
+      {
+        "at": 2509.9000000059605,
+        "paintAt": 2525.800000011921,
+        "cells": 62
+      },
+      {
+        "at": 2560,
+        "paintAt": 2575.699999988079,
+        "cells": 62
+      },
+      {
+        "at": 2609.699999988079,
+        "paintAt": 2625.699999988079,
+        "cells": 62
+      },
+      {
+        "at": 2709.800000011921,
+        "paintAt": 2725.699999988079,
+        "cells": 62
+      },
+      {
+        "at": 2760,
+        "paintAt": 2775.699999988079,
+        "cells": 62
+      },
+      {
+        "at": 2809.9000000059605,
+        "paintAt": 2825.699999988079,
+        "cells": 62
+      },
+      {
+        "at": 2860.0999999940395,
+        "paintAt": 2875.699999988079,
+        "cells": 62
+      },
+      {
+        "at": 2910,
+        "paintAt": 2925.5999999940395,
+        "cells": 62
+      },
+      {
+        "at": 2959.800000011921,
+        "paintAt": 2975.699999988079,
+        "cells": 62
+      },
+      {
+        "at": 3009.9000000059605,
+        "paintAt": 3025.5999999940395,
+        "cells": 62
+      },
+      {
+        "at": 3059.800000011921,
+        "paintAt": 3075.699999988079,
+        "cells": 62
+      },
+      {
+        "at": 3110,
+        "paintAt": 3125.699999988079,
+        "cells": 62
+      },
+      {
+        "at": 3160,
+        "paintAt": 3175.5999999940395,
+        "cells": 62
+      },
+      {
+        "at": 3209.699999988079,
+        "paintAt": 3225.699999988079,
+        "cells": 62
+      },
+      {
+        "at": 3260,
+        "paintAt": 3275.5999999940395,
+        "cells": 62
+      },
+      {
+        "at": 3309.800000011921,
+        "paintAt": 3325.699999988079,
+        "cells": 62
+      },
+      {
+        "at": 3410.0999999940395,
+        "paintAt": 3425.5999999940395,
+        "cells": 62
+      },
+      {
+        "at": 3459.699999988079,
+        "paintAt": 3475.5999999940395,
+        "cells": 62
+      },
+      {
+        "at": 3509.699999988079,
+        "paintAt": 3525.5999999940395,
+        "cells": 62
+      },
+      {
+        "at": 3559.5,
+        "paintAt": 3575.699999988079,
+        "cells": 62
+      },
+      {
+        "at": 3609.699999988079,
+        "paintAt": 3625.5999999940395,
+        "cells": 62
+      },
+      {
+        "at": 3659.699999988079,
+        "paintAt": 3675.699999988079,
+        "cells": 62
+      },
+      {
+        "at": 3759.800000011921,
+        "paintAt": 3775.699999988079,
+        "cells": 62
+      },
+      {
+        "at": 3809.5999999940395,
+        "paintAt": 3825.800000011921,
+        "cells": 62
+      },
+      {
+        "at": 3859.9000000059605,
+        "paintAt": 3875.699999988079,
+        "cells": 62
+      },
+      {
+        "at": 3909.9000000059605,
+        "paintAt": 3925.5999999940395,
+        "cells": 62
+      },
+      {
+        "at": 3960.0999999940395,
+        "paintAt": 3975.699999988079,
+        "cells": 62
+      },
+      {
+        "at": 4009.699999988079,
+        "paintAt": 4025.5999999940395,
+        "cells": 62
+      },
+      {
+        "at": 4109.9000000059605,
+        "paintAt": 4125.5999999940395,
+        "cells": 62
+      }
+    ],
+    "longTasks": [],
+    "layoutShifts": [
+      {
+        "value": 0.00015641547309027778,
+        "startTime": 963.1999999880791
+      },
+      {
+        "value": 0.0001305926287615741,
+        "startTime": 1161.699999988079
+      },
+      {
+        "value": 0.0001305926287615741,
+        "startTime": 1212
+      },
+      {
+        "value": 0.0001305926287615741,
+        "startTime": 1512
+      },
+      {
+        "value": 0.0001305926287615741,
+        "startTime": 1562.0999999940395
+      },
+      {
+        "value": 0.0001305926287615741,
+        "startTime": 1861.4000000059605
+      },
+      {
+        "value": 0.0001305926287615741,
+        "startTime": 1911.699999988079
+      },
+      {
+        "value": 0.0001305926287615741,
+        "startTime": 2211.9000000059605
+      },
+      {
+        "value": 0.0001305926287615741,
+        "startTime": 2262
+      },
+      {
+        "value": 0.0001305926287615741,
+        "startTime": 2562.0999999940395
+      },
+      {
+        "value": 0.0001305926287615741,
+        "startTime": 2611.699999988079
+      },
+      {
+        "value": 0.0001305926287615741,
+        "startTime": 2911.800000011921
+      },
+      {
+        "value": 0.0003131266276041667,
+        "startTime": 2961.9000000059605
+      },
+      {
+        "value": 0.00015641547309027778,
+        "startTime": 3012.0999999940395
+      },
+      {
+        "value": 0.0001305926287615741,
+        "startTime": 3261.800000011921
+      },
+      {
+        "value": 0.0001305926287615741,
+        "startTime": 3311.699999988079
+      },
+      {
+        "value": 0.00026093885633680556,
+        "startTime": 3561.5
+      },
+      {
+        "value": 0.00010717356489519034,
+        "startTime": 3611.5999999940395
+      },
+      {
+        "value": 0.0001305926287615741,
+        "startTime": 3661.5
+      },
+      {
+        "value": 0.0001305926287615741,
+        "startTime": 3962.0999999940395
+      },
+      {
+        "value": 0.0001305926287615741,
+        "startTime": 4011.4000000059605
+      }
+    ],
+    "finalMetrics": {
+      "gridPresent": true,
+      "rows": 31,
+      "cells": 372,
+      "visibleRange": {
+        "startIndex": 0,
+        "endIndex": 22
+      },
+      "state": {
+        "sorting": [],
+        "rowSelection": [],
+        "columnOrder": [],
+        "columnVisibility": {},
+        "columnSizing": {},
+        "columnPinning": {
+          "left": [
+            "id",
+            "symbol"
+          ],
+          "right": [
+            "updated"
+          ]
+        }
+      },
+      "scrollTop": 0,
+      "scrollLeft": 0,
+      "scrollHeight": 2800032,
+      "clientHeight": 638,
+      "scrollWidth": 1694,
+      "clientWidth": 1438,
+      "focusedCells": 0,
+      "selectedRows": 0,
+      "store": {
+        "activeKeys": 62,
+        "listenerCount": 62,
+        "peakListeners": 62,
+        "peakKeys": 62,
+        "ticks": 64,
+        "lastTickMs": 0.10000002384185791,
+        "updatesPublished": 3968
+      },
+      "tickCount": 0,
+      "tab": "grid",
+      "running": false,
+      "rateHz": 4
+    },
+    "timing": {
+      "moduleStart": 42.099999994039536,
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/140.0.7339.16 Safari/537.36",
+      "devicePixelRatio": 1,
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "dataGenerateStart": 45.599999994039536,
+      "dataGenerateEnd": 120.30000001192093,
+      "dataGenerateMs": 74.7000000178814,
+      "rootRenderStart": 45.5,
+      "gridMountedAt": 199.90000000596046,
+      "firstDataVisibleAt": 211.59999999403954,
+      "mountToVisibleMs": 11.699999988079071,
+      "navToVisibleMs": 211.59999999403954,
+      "firstCellText": "row-00000",
+      "firstRowId": "row-00000"
+    }
+  }
+}

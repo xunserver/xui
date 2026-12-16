@@ -1,0 +1,1025 @@
+{
+  "generatedAt": "2026-12-15T17:02:32.171Z",
+  "sourceCodeSha": "48d05edcd0c555a7f1faae5fdec7cc28db447580",
+  "historicalProbe": true,
+  "supersededBy": "drag-trace-analysis.json",
+  "historicalMetadataGap": {
+    "roundJsonFiles": 58,
+    "missingPerRoundFields": [
+      "loadavg",
+      "startedAt/timestamp",
+      "sequence/order",
+      "productSourceSha",
+      "fixtureBuildHash"
+    ],
+    "bodyStyleControl": "Round-three bodyDragStyleKeepVsClear contained after-side files only (port 14711); new drag-trace-analysis.json body-style batch has baseline and after conditions.",
+    "action": "Preserved as historical raw data; not backfilled with loadavg/timestamps/order."
+  },
+  "fixture": "100000 × 12, rowHeight 28, viewport 1440×900, grid height 640, overscan 8, seed 81, stream 424242, public @xunserver/xui dist",
+  "protocol": "Fresh Chromium per round; exact fixture drag sequence (price resize handle, 20 pointermove steps of +3px with 16ms spacing unless noted, pointerup); alternating baseline 5d2ce99 / after 48d05ed; isolated fixture servers 14710/14711; taskset 0-3. Same pointermove capture-to-rAF delay formula as collect-browser-perf.mjs, plus wrapped DataGrid pointermove handler duration, event-to-handler latency and MutationObserver header-style-to-rAF delay.",
+  "timerResolution": {
+    "source": "main probe page measurement: tight performance.now loop, 20000 iterations, unique non-zero deltas",
+    "crossOriginIsolated": false,
+    "uniqueDeltasMs": [
+      0.1
+    ],
+    "note": "performance.now is coarsened to 0.1ms ticks; all recorded move delays are multiples of 0.1ms."
+  },
+  "officialControlledRetest": {
+    "source": "after-48d05ed/controlled-retest/final/{baseline,after}/browser-metrics/browser-perf-summary.json",
+    "fiveAlternatingPairs": true,
+    "p50Metric": {
+      "baselineValues": [
+        0.05,
+        0.1,
+        0.1,
+        0.1,
+        0.1
+      ],
+      "afterValues": [
+        0.2,
+        0.2,
+        0.15,
+        0.15,
+        0.1
+      ],
+      "baselineMedian": 0.1,
+      "afterMedian": 0.15,
+      "baselineP95": 0.1,
+      "afterP95": 0.2,
+      "medianDeltaPct": 50,
+      "p95DeltaPct": 100,
+      "paired": [
+        {
+          "pair": 1,
+          "baseline": 0.05,
+          "after": 0.2,
+          "deltaPct": 300
+        },
+        {
+          "pair": 2,
+          "baseline": 0.1,
+          "after": 0.2,
+          "deltaPct": 100
+        },
+        {
+          "pair": 3,
+          "baseline": 0.1,
+          "after": 0.15,
+          "deltaPct": 50
+        },
+        {
+          "pair": 4,
+          "baseline": 0.1,
+          "after": 0.15,
+          "deltaPct": 50
+        },
+        {
+          "pair": 5,
+          "baseline": 0.1,
+          "after": 0.1,
+          "deltaPct": 0
+        }
+      ],
+      "pairsOver10Pct": 4,
+      "pairsWorse": 4
+    },
+    "p95Metric": {
+      "baselineValues": [
+        0.2,
+        0.205,
+        0.2,
+        0.205,
+        0.205
+      ],
+      "afterValues": [
+        0.3,
+        0.2,
+        0.205,
+        0.205,
+        0.305
+      ],
+      "baselineMedian": 0.205,
+      "afterMedian": 0.205,
+      "baselineP95": 0.205,
+      "afterP95": 0.304,
+      "medianDeltaPct": 0,
+      "p95DeltaPct": 48.3,
+      "paired": [
+        {
+          "pair": 1,
+          "baseline": 0.2,
+          "after": 0.3,
+          "deltaPct": 50
+        },
+        {
+          "pair": 2,
+          "baseline": 0.205,
+          "after": 0.2,
+          "deltaPct": -2.4
+        },
+        {
+          "pair": 3,
+          "baseline": 0.2,
+          "after": 0.205,
+          "deltaPct": 2.5
+        },
+        {
+          "pair": 4,
+          "baseline": 0.205,
+          "after": 0.205,
+          "deltaPct": 0
+        },
+        {
+          "pair": 5,
+          "baseline": 0.205,
+          "after": 0.305,
+          "deltaPct": 48.8
+        }
+      ],
+      "pairsOver10Pct": 2,
+      "pairsWorse": 3
+    },
+    "note": "Official 5-pair alternating round: per-round p50 exceeds 10% in 4/5 pairs (all worse) and per-round p95 exceeds 10% in 2/5 pairs (0 pairs strictly >10% faster; pair 2 is -2.4%); cross-round median/p95 aggregate deltas are +50%/+100% (p50 metric) and 0%/+48.3% (p95 metric). All absolute values are 0.05–0.305ms."
+  },
+  "mainAlternatingProbe": {
+    "pairs": 10,
+    "baseline": {
+      "rounds": 10,
+      "timer": {
+        "crossOriginIsolated": false,
+        "uniqueDeltas": [
+          0.1
+        ],
+        "samples": 32
+      },
+      "roundP50Ms": [
+        0.15,
+        0.2,
+        0.1,
+        0.1,
+        0.15,
+        0.2,
+        0.15,
+        0.2,
+        0.15,
+        0.1
+      ],
+      "roundP95Ms": [
+        0.21,
+        0.31,
+        0.305,
+        0.305,
+        0.3,
+        0.31,
+        0.31,
+        0.31,
+        0.31,
+        0.205
+      ],
+      "moveDelayMs": {
+        "mean": 0.167,
+        "median": 0.2,
+        "p95": 0.3,
+        "histogram": {
+          "0.4": 3,
+          "0.2": 75,
+          "0.1": 84,
+          "0.5": 5,
+          "0.3": 21,
+          "0.0": 12
+        }
+      },
+      "handlerDurationMs": {
+        "mean": 0.031,
+        "median": 0,
+        "p95": 0.1,
+        "values": [
+          0,
+          0.1,
+          0.2,
+          0.3
+        ]
+      },
+      "mutationToRafMs": {
+        "median": 12.6,
+        "p95": 16.1
+      },
+      "eventToCaptureMs": {
+        "mean": 5.904,
+        "median": 5.6,
+        "p95": 9
+      }
+    },
+    "after": {
+      "rounds": 10,
+      "timer": {
+        "crossOriginIsolated": false,
+        "uniqueDeltas": [
+          0.1
+        ],
+        "samples": 32
+      },
+      "roundP50Ms": [
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2
+      ],
+      "roundP95Ms": [
+        0.325,
+        0.5,
+        0.315,
+        0.5,
+        0.4,
+        0.51,
+        0.405,
+        0.305,
+        0.405,
+        0.425
+      ],
+      "moveDelayMs": {
+        "mean": 0.228,
+        "median": 0.2,
+        "p95": 0.5,
+        "histogram": {
+          "0.8": 1,
+          "0.1": 45,
+          "0.2": 90,
+          "0.3": 43,
+          "0.5": 7,
+          "0.0": 2,
+          "0.6": 1,
+          "0.4": 9,
+          "0.7": 1,
+          "0.9": 1
+        }
+      },
+      "handlerDurationMs": {
+        "mean": 0.034,
+        "median": 0,
+        "p95": 0.1,
+        "values": [
+          0,
+          0.1,
+          0.2
+        ]
+      },
+      "mutationToRafMs": {
+        "median": 11.3,
+        "p95": 14.9
+      },
+      "eventToCaptureMs": {
+        "mean": 5.093,
+        "median": 4.45,
+        "p95": 11.85
+      }
+    },
+    "paired": {
+      "rows": [
+        {
+          "pair": 1,
+          "baselineP50Ms": 0.15,
+          "afterP50Ms": 0.2,
+          "p50DeltaPct": 33.3,
+          "baselineP95Ms": 0.21,
+          "afterP95Ms": 0.325,
+          "p95DeltaPct": 54.8
+        },
+        {
+          "pair": 2,
+          "baselineP50Ms": 0.2,
+          "afterP50Ms": 0.2,
+          "p50DeltaPct": 0,
+          "baselineP95Ms": 0.31,
+          "afterP95Ms": 0.5,
+          "p95DeltaPct": 61.3
+        },
+        {
+          "pair": 3,
+          "baselineP50Ms": 0.1,
+          "afterP50Ms": 0.2,
+          "p50DeltaPct": 100,
+          "baselineP95Ms": 0.305,
+          "afterP95Ms": 0.315,
+          "p95DeltaPct": 3.3
+        },
+        {
+          "pair": 4,
+          "baselineP50Ms": 0.1,
+          "afterP50Ms": 0.2,
+          "p50DeltaPct": 100,
+          "baselineP95Ms": 0.305,
+          "afterP95Ms": 0.5,
+          "p95DeltaPct": 63.9
+        },
+        {
+          "pair": 5,
+          "baselineP50Ms": 0.15,
+          "afterP50Ms": 0.2,
+          "p50DeltaPct": 33.3,
+          "baselineP95Ms": 0.3,
+          "afterP95Ms": 0.4,
+          "p95DeltaPct": 33.3
+        },
+        {
+          "pair": 6,
+          "baselineP50Ms": 0.2,
+          "afterP50Ms": 0.2,
+          "p50DeltaPct": 0,
+          "baselineP95Ms": 0.31,
+          "afterP95Ms": 0.51,
+          "p95DeltaPct": 64.5
+        },
+        {
+          "pair": 7,
+          "baselineP50Ms": 0.15,
+          "afterP50Ms": 0.2,
+          "p50DeltaPct": 33.3,
+          "baselineP95Ms": 0.31,
+          "afterP95Ms": 0.405,
+          "p95DeltaPct": 30.6
+        },
+        {
+          "pair": 8,
+          "baselineP50Ms": 0.2,
+          "afterP50Ms": 0.2,
+          "p50DeltaPct": 0,
+          "baselineP95Ms": 0.31,
+          "afterP95Ms": 0.305,
+          "p95DeltaPct": -1.6
+        },
+        {
+          "pair": 9,
+          "baselineP50Ms": 0.15,
+          "afterP50Ms": 0.2,
+          "p50DeltaPct": 33.3,
+          "baselineP95Ms": 0.31,
+          "afterP95Ms": 0.405,
+          "p95DeltaPct": 30.6
+        },
+        {
+          "pair": 10,
+          "baselineP50Ms": 0.1,
+          "afterP50Ms": 0.2,
+          "p50DeltaPct": 100,
+          "baselineP95Ms": 0.205,
+          "afterP95Ms": 0.425,
+          "p95DeltaPct": 107.3
+        }
+      ],
+      "p50PairsOver10Pct": 7,
+      "p50PairsWorseOrEqual": 7,
+      "p95PairsOver10Pct": 8,
+      "p50CrossRoundDeltaPct": 0,
+      "p95CrossRoundDeltaPct": 66.7
+    },
+    "controlSummary": {
+      "contentVisibilityToggle": {
+        "baseline": {
+          "rounds": 4,
+          "timer": {
+            "crossOriginIsolated": false,
+            "uniqueDeltas": [
+              0.1
+            ],
+            "samples": 32
+          },
+          "roundP50Ms": [
+            0.1,
+            0.2,
+            0.2,
+            0.2
+          ],
+          "roundP95Ms": [
+            0.3,
+            0.405,
+            0.31,
+            0.8
+          ],
+          "moveDelayMs": {
+            "mean": 0.204,
+            "median": 0.2,
+            "p95": 0.5,
+            "histogram": {
+              "0.3": 12,
+              "0.1": 32,
+              "0.2": 26,
+              "0.0": 2,
+              "0.5": 3,
+              "0.4": 3,
+              "0.8": 2
+            }
+          },
+          "handlerDurationMs": {
+            "mean": 0.036,
+            "median": 0,
+            "p95": 0.105,
+            "values": [
+              0,
+              0.1,
+              0.2
+            ]
+          },
+          "mutationToRafMs": {
+            "median": 9.4,
+            "p95": 15.91
+          },
+          "eventToCaptureMs": {
+            "mean": 5.678,
+            "median": 5.1,
+            "p95": 15.13
+          }
+        },
+        "baseline-cv": {
+          "rounds": 4,
+          "timer": {
+            "crossOriginIsolated": false,
+            "uniqueDeltas": [
+              0.1
+            ],
+            "samples": 35
+          },
+          "roundP50Ms": [
+            0.2,
+            0.15,
+            0.2,
+            0.2
+          ],
+          "roundP95Ms": [
+            0.31,
+            0.32,
+            0.305,
+            0.305
+          ],
+          "moveDelayMs": {
+            "mean": 0.19,
+            "median": 0.2,
+            "p95": 0.305,
+            "histogram": {
+              "0.3": 15,
+              "0.2": 33,
+              "0.1": 21,
+              "0.5": 1,
+              "0.0": 7,
+              "0.7": 1,
+              "0.4": 2
+            }
+          },
+          "handlerDurationMs": {
+            "mean": 0.03,
+            "median": 0,
+            "p95": 0.1,
+            "values": [
+              0,
+              0.1,
+              0.2
+            ]
+          },
+          "mutationToRafMs": {
+            "median": 4.5,
+            "p95": 10.905
+          },
+          "eventToCaptureMs": {
+            "mean": 4.063,
+            "median": 1.25,
+            "p95": 16.205
+          }
+        },
+        "after": {
+          "rounds": 4,
+          "timer": {
+            "crossOriginIsolated": false,
+            "uniqueDeltas": [
+              0.1
+            ],
+            "samples": 33
+          },
+          "roundP50Ms": [
+            0.2,
+            0.25,
+            0.3,
+            0.2
+          ],
+          "roundP95Ms": [
+            0.415,
+            0.4,
+            0.605,
+            0.425
+          ],
+          "moveDelayMs": {
+            "mean": 0.267,
+            "median": 0.2,
+            "p95": 0.41,
+            "histogram": {
+              "0.7": 2,
+              "0.4": 14,
+              "0.1": 11,
+              "0.2": 32,
+              "0.3": 18,
+              "0.0": 1,
+              "0.6": 1,
+              "0.9": 1
+            }
+          },
+          "handlerDurationMs": {
+            "mean": 0.035,
+            "median": 0,
+            "p95": 0.1,
+            "values": [
+              0,
+              0.1,
+              0.2
+            ]
+          },
+          "mutationToRafMs": {
+            "median": 11.4,
+            "p95": 15.405
+          },
+          "eventToCaptureMs": {
+            "mean": 7.709,
+            "median": 6.85,
+            "p95": 15.9
+          }
+        },
+        "after-nocv": {
+          "rounds": 4,
+          "timer": {
+            "crossOriginIsolated": false,
+            "uniqueDeltas": [
+              0.1
+            ],
+            "samples": 33
+          },
+          "roundP50Ms": [
+            0.25,
+            0.2,
+            0.2,
+            0.2
+          ],
+          "roundP95Ms": [
+            0.405,
+            0.305,
+            0.42,
+            0.4
+          ],
+          "moveDelayMs": {
+            "mean": 0.237,
+            "median": 0.2,
+            "p95": 0.4,
+            "histogram": {
+              "0.5": 1,
+              "0.2": 39,
+              "0.3": 20,
+              "0.1": 11,
+              "0.4": 7,
+              "0.0": 1,
+              "0.8": 1
+            }
+          },
+          "handlerDurationMs": {
+            "mean": 0.029,
+            "median": 0,
+            "p95": 0.1,
+            "values": [
+              0,
+              0.1,
+              0.2
+            ]
+          },
+          "mutationToRafMs": {
+            "median": 10.25,
+            "p95": 13.905
+          },
+          "eventToCaptureMs": {
+            "mean": 6.541,
+            "median": 5.7,
+            "p95": 14.43
+          }
+        }
+      },
+      "eventSpacingMs": {
+        "s15-baseline": {
+          "rounds": 2,
+          "timer": {
+            "crossOriginIsolated": false,
+            "uniqueDeltas": [
+              0.1,
+              0.2
+            ],
+            "samples": 33
+          },
+          "roundP50Ms": [
+            0.2,
+            0.2
+          ],
+          "roundP95Ms": [
+            0.305,
+            0.41
+          ],
+          "moveDelayMs": {
+            "mean": 0.202,
+            "median": 0.2,
+            "p95": 0.4,
+            "histogram": {
+              "0.4": 2,
+              "0.3": 9,
+              "0.1": 14,
+              "0.2": 13,
+              "0.0": 1,
+              "0.6": 1
+            }
+          },
+          "handlerDurationMs": {
+            "mean": 0.025,
+            "median": 0,
+            "p95": 0.1,
+            "values": [
+              0,
+              0.1
+            ]
+          },
+          "mutationToRafMs": {
+            "median": 8.85,
+            "p95": 14.88
+          },
+          "eventToCaptureMs": {
+            "mean": 5.017,
+            "median": 3.5,
+            "p95": 14.715
+          }
+        },
+        "s15-after": {
+          "rounds": 2,
+          "timer": {
+            "crossOriginIsolated": false,
+            "uniqueDeltas": [
+              0.1
+            ],
+            "samples": 34
+          },
+          "roundP50Ms": [
+            0.3,
+            0.3
+          ],
+          "roundP95Ms": [
+            0.5,
+            0.41
+          ],
+          "moveDelayMs": {
+            "mean": 0.287,
+            "median": 0.3,
+            "p95": 0.5,
+            "histogram": {
+              "0.5": 2,
+              "0.2": 14,
+              "0.3": 15,
+              "0.4": 6,
+              "0.1": 2,
+              "0.6": 1
+            }
+          },
+          "handlerDurationMs": {
+            "mean": 0.03,
+            "median": 0,
+            "p95": 0.1,
+            "values": [
+              0,
+              0.1,
+              0.2
+            ]
+          },
+          "mutationToRafMs": {
+            "median": 9.5,
+            "p95": 14.2
+          },
+          "eventToCaptureMs": {
+            "mean": 6.55,
+            "median": 5.7,
+            "p95": 15.57
+          }
+        },
+        "s16-baseline": {
+          "rounds": 2,
+          "timer": {
+            "crossOriginIsolated": false,
+            "uniqueDeltas": [
+              0.1
+            ],
+            "samples": 35
+          },
+          "roundP50Ms": [
+            0.2,
+            0.2
+          ],
+          "roundP95Ms": [
+            0.305,
+            0.51
+          ],
+          "moveDelayMs": {
+            "mean": 0.212,
+            "median": 0.2,
+            "p95": 0.405,
+            "histogram": {
+              "0.4": 1,
+              "0.2": 22,
+              "0.3": 5,
+              "0.1": 10,
+              "0.7": 1,
+              "0.5": 1
+            }
+          },
+          "handlerDurationMs": {
+            "mean": 0.053,
+            "median": 0,
+            "p95": 0.105,
+            "values": [
+              0,
+              0.1,
+              0.2
+            ]
+          },
+          "mutationToRafMs": {
+            "median": 8.9,
+            "p95": 15.425
+          },
+          "eventToCaptureMs": {
+            "mean": 4.635,
+            "median": 3.15,
+            "p95": 13.415
+          }
+        },
+        "s16-after": {
+          "rounds": 2,
+          "timer": {
+            "crossOriginIsolated": false,
+            "uniqueDeltas": [
+              0.1
+            ],
+            "samples": 34
+          },
+          "roundP50Ms": [
+            0.2,
+            0.2
+          ],
+          "roundP95Ms": [
+            0.415,
+            0.305
+          ],
+          "moveDelayMs": {
+            "mean": 0.242,
+            "median": 0.2,
+            "p95": 0.4,
+            "histogram": {
+              "0.7": 1,
+              "0.4": 4,
+              "0.3": 8,
+              "0.2": 23,
+              "0.1": 4
+            }
+          },
+          "handlerDurationMs": {
+            "mean": 0.017,
+            "median": 0,
+            "p95": 0.1,
+            "values": [
+              0,
+              0.1,
+              0.2
+            ]
+          },
+          "mutationToRafMs": {
+            "median": 11.8,
+            "p95": 15.105
+          },
+          "eventToCaptureMs": {
+            "mean": 7.61,
+            "median": 4.8,
+            "p95": 16.635
+          }
+        },
+        "s17-baseline": {
+          "rounds": 2,
+          "timer": {
+            "crossOriginIsolated": false,
+            "uniqueDeltas": [
+              0.1
+            ],
+            "samples": 33
+          },
+          "roundP50Ms": [
+            0.1,
+            0.1
+          ],
+          "roundP95Ms": [
+            0.215,
+            0.2
+          ],
+          "moveDelayMs": {
+            "mean": 0.107,
+            "median": 0.1,
+            "p95": 0.2,
+            "histogram": {
+              "0.5": 1,
+              "0.2": 9,
+              "0.0": 10,
+              "0.1": 20
+            }
+          },
+          "handlerDurationMs": {
+            "mean": 0.022,
+            "median": 0,
+            "p95": 0.1,
+            "values": [
+              0,
+              0.1,
+              0.2
+            ]
+          },
+          "mutationToRafMs": {
+            "median": 13.3,
+            "p95": 17.255
+          },
+          "eventToCaptureMs": {
+            "mean": 7.425,
+            "median": 7.8,
+            "p95": 10.915
+          }
+        },
+        "s17-after": {
+          "rounds": 2,
+          "timer": {
+            "crossOriginIsolated": false,
+            "uniqueDeltas": [
+              0.1
+            ],
+            "samples": 31
+          },
+          "roundP50Ms": [
+            0.2,
+            0.2
+          ],
+          "roundP95Ms": [
+            0.3,
+            0.305
+          ],
+          "moveDelayMs": {
+            "mean": 0.192,
+            "median": 0.2,
+            "p95": 0.3,
+            "histogram": {
+              "0.2": 26,
+              "0.3": 5,
+              "0.1": 6,
+              "0.0": 2,
+              "0.4": 1
+            }
+          },
+          "handlerDurationMs": {
+            "mean": 0.022,
+            "median": 0,
+            "p95": 0.1,
+            "values": [
+              0,
+              0.1
+            ]
+          },
+          "mutationToRafMs": {
+            "median": 13.3,
+            "p95": 15.505
+          },
+          "eventToCaptureMs": {
+            "mean": 5.62,
+            "median": 4.7,
+            "p95": 13.06
+          }
+        }
+      },
+      "bodyDragStyleKeepVsClear": {
+        "keep": {
+          "rounds": 5,
+          "timer": {
+            "crossOriginIsolated": false,
+            "uniqueDeltas": [
+              0.1,
+              0.2
+            ],
+            "samples": 33
+          },
+          "roundP50Ms": [
+            0.2,
+            0.2,
+            0.3,
+            0.2,
+            0.2
+          ],
+          "roundP95Ms": [
+            0.405,
+            0.4,
+            0.635,
+            0.4,
+            0.305
+          ],
+          "moveDelayMs": {
+            "mean": 0.253,
+            "median": 0.2,
+            "p95": 0.5,
+            "histogram": {
+              "0.4": 8,
+              "0.2": 38,
+              "0.3": 29,
+              "0.5": 4,
+              "0.1": 19,
+              "0.6": 1,
+              "1.3": 1
+            }
+          },
+          "handlerDurationMs": {
+            "mean": 0.028,
+            "median": 0,
+            "p95": 0.1,
+            "values": [
+              0,
+              0.1,
+              0.2
+            ]
+          },
+          "mutationToRafMs": {
+            "median": 10.7,
+            "p95": 14.5
+          },
+          "eventToCaptureMs": {
+            "mean": 5.809,
+            "median": 4.75,
+            "p95": 16.105
+          }
+        },
+        "clear": {
+          "rounds": 5,
+          "timer": {
+            "crossOriginIsolated": false,
+            "uniqueDeltas": [
+              0.1
+            ],
+            "samples": 31
+          },
+          "roundP50Ms": [
+            0.2,
+            0.2,
+            0.2,
+            0.3,
+            0.2
+          ],
+          "roundP95Ms": [
+            0.41,
+            0.405,
+            0.515,
+            0.61,
+            0.4
+          ],
+          "moveDelayMs": {
+            "mean": 0.241,
+            "median": 0.2,
+            "p95": 0.5,
+            "histogram": {
+              "0.6": 2,
+              "0.1": 19,
+              "0.2": 46,
+              "0.4": 9,
+              "0.0": 2,
+              "0.3": 17,
+              "0.5": 3,
+              "0.8": 2
+            }
+          },
+          "handlerDurationMs": {
+            "mean": 0.025,
+            "median": 0,
+            "p95": 0.1,
+            "values": [
+              0,
+              0.1,
+              0.2
+            ]
+          },
+          "mutationToRafMs": {
+            "median": 11.5,
+            "p95": 15.5
+          },
+          "eventToCaptureMs": {
+            "mean": 5.649,
+            "median": 4.6,
+            "p95": 16.205
+          }
+        }
+      }
+    },
+    "conclusion": "Historical round-three probe only; superseded by drag-trace-analysis.json. rAF callbacks and mutation-to-rAF are scheduling proxies, not paint/commit/presentation measurements. The earlier real-paint, same-frame-residual, and bilateral-body-style claims are withdrawn; the 58 historical JSON files lack per-round loadavg/timestamps/order and are preserved without backfill. The old ten-pair probe shows systematic after offsets (p50 7/10 >10%, p95 8/10 >10%, absolute mean +0.05/+0.1215ms); round-four traced sampling (drag-trace-analysis.json) locates the persistent ~0.1ms offset in pointermove EventDispatch with bilateral metadata-complete body-style controls and measured Paint/Commit/available Presentation markers."
+  }
+}

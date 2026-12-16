@@ -1,0 +1,1571 @@
+{
+  "generatedAt": "2026-12-15T13:38:10.612Z",
+  "sourceSha": "48d05edcd0c555a7f1faae5fdec7cc28db447580",
+  "environment": {
+    "platform": "linux 6.8.0-151-generic",
+    "node": "v24.21.0",
+    "browser": "Playwright Chromium 140.0.7339.16"
+  },
+  "seed": 20261207,
+  "streamSeed": 424242,
+  "flows": [
+    {
+      "skin": "trading-dark",
+      "url": "http://127.0.0.1:4280/?skin=trading-dark",
+      "startedAt": "2026-12-15T13:37:54.097Z",
+      "endedAt": "2026-12-15T13:38:02.326Z",
+      "video": "/home/xun/orca/workspaces/xui/xui-p4-grid-terminal/docs/release/xui-2.0-p4/after-48d05ed/terminal/videos/terminal-d-flow__trading-dark__1440x900.webm",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "events": [
+        {
+          "step": "start-live",
+          "quotedInitialBefore": "190.43",
+          "quotedInitialAfter": "190.97",
+          "liveChanged": true,
+          "snapshot": {
+            "at": "2026-12-15T13:37:55.688Z",
+            "theme": "trading-dark",
+            "density": "compact",
+            "statusBar": "AAPL190.97+0.77 (+0.40%)Bid 190.95Ask 190.99Live · 250 ms",
+            "streamButton": "Pause",
+            "orderCount": "200",
+            "toast": null,
+            "dialog": null,
+            "drawer": null,
+            "selectedWatchlist": [
+              "watchlist-row-AAPL"
+            ],
+            "watchlistText": "AAPL190.97+0.77 (+0.40%)",
+            "watchlistNVDA": "NVDA126.09+1.29 (+1.03%)",
+            "orderbookLast": "AAPL190.97",
+            "firstPositionRow": "AAPL115188.27190.97+$310.50"
+          }
+        },
+        {
+          "step": "switch-symbol-NVDA",
+          "input": "nv -> option NVDA",
+          "beforeSymbol": "AAPL",
+          "expectedSymbol": "NVDA",
+          "snapshot": {
+            "at": "2026-12-15T13:37:56.233Z",
+            "theme": "trading-dark",
+            "density": "compact",
+            "statusBar": "NVDA126.01+1.21 (+0.97%)Bid 125.99Ask 126.03Live · 250 ms",
+            "streamButton": "Pause",
+            "orderCount": "200",
+            "toast": null,
+            "dialog": null,
+            "drawer": null,
+            "selectedWatchlist": [
+              "watchlist-row-NVDA"
+            ],
+            "watchlistText": "AAPL191.01+0.81 (+0.43%)",
+            "watchlistNVDA": "NVDA126.01+1.21 (+0.97%)",
+            "orderbookLast": "NVDA126.01",
+            "firstPositionRow": "AAPL115188.27191.01+$315.10"
+          }
+        },
+        {
+          "step": "pause",
+          "pausedBefore": "126.08",
+          "pausedAfter": "126.08",
+          "quoteStable": true,
+          "bookPausedBefore": "NVDA126.08",
+          "bookPausedAfter": "NVDA126.08",
+          "bookStable": true,
+          "snapshot": {
+            "at": "2026-12-15T13:37:57.313Z",
+            "theme": "trading-dark",
+            "density": "compact",
+            "statusBar": "NVDA126.08+1.28 (+1.03%)Bid 126.06Ask 126.10Paused",
+            "streamButton": "Resume",
+            "orderCount": "200",
+            "toast": null,
+            "dialog": null,
+            "drawer": null,
+            "selectedWatchlist": [
+              "watchlist-row-NVDA"
+            ],
+            "watchlistText": "AAPL191.04+0.84 (+0.44%)",
+            "watchlistNVDA": "NVDA126.08+1.28 (+1.03%)",
+            "orderbookLast": "NVDA126.08",
+            "firstPositionRow": "AAPL115188.27191.04+$318.55"
+          }
+        },
+        {
+          "step": "tick-single-step",
+          "tickBefore": "126.08",
+          "tickAfter": "126.16",
+          "changed": true,
+          "tickBook": "NVDA126.16",
+          "snapshot": {
+            "at": "2026-12-15T13:37:57.464Z",
+            "theme": "trading-dark",
+            "density": "compact",
+            "statusBar": "NVDA126.16+1.36 (+1.09%)Bid 126.14Ask 126.18Paused",
+            "streamButton": "Resume",
+            "orderCount": "200",
+            "toast": null,
+            "dialog": null,
+            "drawer": null,
+            "selectedWatchlist": [
+              "watchlist-row-NVDA"
+            ],
+            "watchlistText": "AAPL190.84+0.64 (+0.34%)",
+            "watchlistNVDA": "NVDA126.16+1.36 (+1.09%)",
+            "orderbookLast": "NVDA126.16",
+            "firstPositionRow": "AAPL115188.27190.84+$295.55"
+          }
+        },
+        {
+          "step": "resume",
+          "resumeBefore": "126.16",
+          "resumeAfter": "126.14",
+          "liveChanged": true,
+          "snapshot": {
+            "at": "2026-12-15T13:37:57.843Z",
+            "theme": "trading-dark",
+            "density": "compact",
+            "statusBar": "NVDA126.14+1.34 (+1.07%)Bid 126.12Ask 126.16Live · 250 ms",
+            "streamButton": "Pause",
+            "orderCount": "200",
+            "toast": null,
+            "dialog": null,
+            "drawer": null,
+            "selectedWatchlist": [
+              "watchlist-row-NVDA"
+            ],
+            "watchlistText": "AAPL190.74+0.54 (+0.28%)",
+            "watchlistNVDA": "NVDA126.14+1.34 (+1.07%)",
+            "orderbookLast": "NVDA126.14",
+            "firstPositionRow": "AAPL115188.27190.74+$284.05"
+          }
+        },
+        {
+          "step": "cancel-order",
+          "dialogText": "Confirm buy orderBuy 25 NVDA at 190.50 · DAYThis is a simulated order. Nothing is sent to a broker.CancelConfirm",
+          "countBeforeCancel": 200,
+          "countAfterCancel": 200,
+          "unchanged": true,
+          "snapshot": {
+            "at": "2026-12-15T13:37:58.746Z",
+            "theme": "trading-dark",
+            "density": "compact",
+            "statusBar": "NVDA126.12+1.32 (+1.06%)Bid 126.10Ask 126.14Live · 250 ms",
+            "streamButton": "Pause",
+            "orderCount": "200",
+            "toast": null,
+            "dialog": null,
+            "drawer": null,
+            "selectedWatchlist": [
+              "watchlist-row-NVDA"
+            ],
+            "watchlistText": "AAPL190.81+0.61 (+0.32%)",
+            "watchlistNVDA": "NVDA126.12+1.32 (+1.06%)",
+            "orderbookLast": "NVDA126.12",
+            "firstPositionRow": "AAPL115188.27190.81+$292.10"
+          }
+        },
+        {
+          "step": "confirm-order-once",
+          "countAfterCancel": 200,
+          "countAfterConfirm": 201,
+          "delta": 1,
+          "toastText": "Buy order submitted25 NVDA · limit · day×",
+          "quantity": 25,
+          "price": "190.50",
+          "symbol": "NVDA",
+          "snapshot": {
+            "at": "2026-12-15T13:37:59.713Z",
+            "theme": "trading-dark",
+            "density": "compact",
+            "statusBar": "NVDA126.19+1.39 (+1.11%)Bid 126.17Ask 126.21Live · 250 ms",
+            "streamButton": "Pause",
+            "orderCount": "201",
+            "toast": "Buy order submitted25 NVDA · limit · day×",
+            "dialog": null,
+            "drawer": null,
+            "selectedWatchlist": [
+              "watchlist-row-NVDA"
+            ],
+            "watchlistText": "AAPL190.70+0.50 (+0.26%)",
+            "watchlistNVDA": "NVDA126.19+1.39 (+1.11%)",
+            "orderbookLast": "NVDA126.19",
+            "firstPositionRow": "AAPL115188.27190.70+$279.45"
+          }
+        },
+        {
+          "step": "orders-tab-new-row",
+          "firstOrderRow": "ord-0201\nNVDA\nbuy\n25\n190.50\n126.14\nworking",
+          "orderRows": 16,
+          "snapshot": {
+            "at": "2026-12-15T13:38:00.041Z",
+            "theme": "trading-dark",
+            "density": "compact",
+            "statusBar": "NVDA126.14+1.34 (+1.07%)Bid 126.12Ask 126.16Live · 250 ms",
+            "streamButton": "Pause",
+            "orderCount": "201",
+            "toast": "Buy order submitted25 NVDA · limit · day×",
+            "dialog": null,
+            "drawer": null,
+            "selectedWatchlist": [
+              "watchlist-row-NVDA"
+            ],
+            "watchlistText": "AAPL190.64+0.44 (+0.23%)",
+            "watchlistNVDA": "NVDA126.14+1.34 (+1.07%)",
+            "orderbookLast": "NVDA126.14",
+            "firstPositionRow": null
+          }
+        },
+        {
+          "step": "order-detail-drawer",
+          "detailText": "Order ord-0201buy 25 NVDAOrderord-0201SymbolNVDASidebuyQuantity25TypelimitTime in forcedayPrice190.50StatusworkingClose",
+          "snapshot": {
+            "at": "2026-12-15T13:38:00.190Z",
+            "theme": "trading-dark",
+            "density": "compact",
+            "statusBar": "NVDA126.18+1.38 (+1.11%)Bid 126.16Ask 126.20Live · 250 ms",
+            "streamButton": "Pause",
+            "orderCount": "201",
+            "toast": "Buy order submitted25 NVDA · limit · day×",
+            "dialog": null,
+            "drawer": "Order ord-0201buy 25 NVDAOrderord-0201SymbolNVDASidebuyQuantity25TypelimitTime in forcedayPrice190.50StatusworkingClose",
+            "selectedWatchlist": [
+              "watchlist-row-NVDA"
+            ],
+            "watchlistText": "AAPL190.61+0.41 (+0.22%)",
+            "watchlistNVDA": "NVDA126.18+1.38 (+1.11%)",
+            "orderbookLast": "NVDA126.18",
+            "firstPositionRow": null
+          }
+        },
+        {
+          "step": "activity-log",
+          "firstLogRow": "13:37:59\torder\tBought 25 NVDA @ 190.5",
+          "snapshot": {
+            "at": "2026-12-15T13:38:00.506Z",
+            "theme": "trading-dark",
+            "density": "compact",
+            "statusBar": "NVDA126.22+1.42 (+1.14%)Bid 126.20Ask 126.24Live · 250 ms",
+            "streamButton": "Pause",
+            "orderCount": "201",
+            "toast": "Buy order submitted25 NVDA · limit · day×",
+            "dialog": null,
+            "drawer": null,
+            "selectedWatchlist": [
+              "watchlist-row-NVDA"
+            ],
+            "watchlistText": "AAPL190.81+0.61 (+0.32%)",
+            "watchlistNVDA": "NVDA126.22+1.42 (+1.14%)",
+            "orderbookLast": "NVDA126.22",
+            "firstPositionRow": null
+          }
+        },
+        {
+          "step": "resize-layout",
+          "widthBefore": 316.359375,
+          "widthAfter": 396.359375,
+          "delta": 80,
+          "layoutAfterResize": "{\"version\":1,\"groups\":{\"main\":{\"watchlist\":\"27.563%\",\"center\":\"47.437%\",\"right\":\"25%\"},\"center\":{\"chart\":\"62%\",\"blotter\":\"38%\"},\"right\":{\"orderbook\":\"52%\",\"orderentry\":\"48%\"}}}",
+          "snapshot": {
+            "at": "2026-12-15T13:38:01.053Z",
+            "theme": "trading-dark",
+            "density": "compact",
+            "statusBar": "NVDA126.06+1.26 (+1.01%)Bid 126.04Ask 126.08Live · 250 ms",
+            "streamButton": "Pause",
+            "orderCount": "201",
+            "toast": "Buy order submitted25 NVDA · limit · day×",
+            "dialog": null,
+            "drawer": null,
+            "selectedWatchlist": [
+              "watchlist-row-NVDA"
+            ],
+            "watchlistText": "AAPL190.92+0.72 (+0.38%)",
+            "watchlistNVDA": "NVDA126.06+1.26 (+1.01%)",
+            "orderbookLast": "NVDA126.06",
+            "firstPositionRow": null
+          }
+        },
+        {
+          "step": "reload-restore-layout",
+          "widthAfterResize": 396.359375,
+          "widthReloaded": 396.359375,
+          "restored": true,
+          "layoutAfterReload": "{\"version\":1,\"groups\":{\"main\":{\"watchlist\":\"27.563%\",\"center\":\"47.437%\",\"right\":\"25%\"},\"center\":{\"chart\":\"62%\",\"blotter\":\"38%\"},\"right\":{\"orderbook\":\"52%\",\"orderentry\":\"48%\"}}}",
+          "snapshot": {
+            "at": "2026-12-15T13:38:01.714Z",
+            "theme": "trading-dark",
+            "density": "compact",
+            "statusBar": "AAPL190.22+0.02 (+0.01%)Bid 190.20Ask 190.24Live · 250 ms",
+            "streamButton": "Pause",
+            "orderCount": "200",
+            "toast": null,
+            "dialog": null,
+            "drawer": null,
+            "selectedWatchlist": [
+              "watchlist-row-AAPL"
+            ],
+            "watchlistText": "AAPL190.22+0.02 (+0.01%)",
+            "watchlistNVDA": "NVDA125.77+0.97 (+0.78%)",
+            "orderbookLast": "AAPL190.22",
+            "firstPositionRow": "AAPL115188.27190.22+$224.25"
+          }
+        },
+        {
+          "step": "reset-layout",
+          "widthReloaded": 396.359375,
+          "widthReset": 316.359375,
+          "resetDelta": -80,
+          "layoutAfterReset": "{\"version\":1,\"groups\":{\"main\":{\"watchlist\":\"22%\",\"center\":\"53%\",\"right\":\"25%\"},\"center\":{\"chart\":\"62%\",\"blotter\":\"38%\"},\"right\":{\"orderbook\":\"52%\",\"orderentry\":\"48%\"}}}",
+          "snapshot": {
+            "at": "2026-12-15T13:38:02.200Z",
+            "theme": "trading-dark",
+            "density": "compact",
+            "statusBar": "AAPL190.55+0.35 (+0.18%)Bid 190.53Ask 190.57Live · 250 ms",
+            "streamButton": "Pause",
+            "orderCount": "200",
+            "toast": null,
+            "dialog": null,
+            "drawer": null,
+            "selectedWatchlist": [
+              "watchlist-row-AAPL"
+            ],
+            "watchlistText": "AAPL190.55+0.35 (+0.18%)",
+            "watchlistNVDA": "NVDA125.86+1.06 (+0.85%)",
+            "orderbookLast": "AAPL190.55",
+            "firstPositionRow": "AAPL115188.27190.55+$262.20"
+          }
+        }
+      ]
+    },
+    {
+      "skin": "company",
+      "url": "http://127.0.0.1:4280/?skin=company",
+      "startedAt": "2026-12-15T13:38:02.356Z",
+      "endedAt": "2026-12-15T13:38:10.592Z",
+      "video": "/home/xun/orca/workspaces/xui/xui-p4-grid-terminal/docs/release/xui-2.0-p4/after-48d05ed/terminal/videos/terminal-d-flow__company__1440x900.webm",
+      "pageErrors": [],
+      "consoleErrors": [],
+      "events": [
+        {
+          "step": "start-live",
+          "quotedInitialBefore": "190.43",
+          "quotedInitialAfter": "190.97",
+          "liveChanged": true,
+          "snapshot": {
+            "at": "2026-12-15T13:38:03.921Z",
+            "theme": "company",
+            "density": "compact",
+            "statusBar": "AAPL190.97+0.77 (+0.40%)Bid 190.95Ask 190.99Live · 250 ms",
+            "streamButton": "Pause",
+            "orderCount": "200",
+            "toast": null,
+            "dialog": null,
+            "drawer": null,
+            "selectedWatchlist": [
+              "watchlist-row-AAPL"
+            ],
+            "watchlistText": "AAPL190.97+0.77 (+0.40%)",
+            "watchlistNVDA": "NVDA126.09+1.29 (+1.03%)",
+            "orderbookLast": "AAPL190.97",
+            "firstPositionRow": "AAPL115188.27190.97+$310.50"
+          }
+        },
+        {
+          "step": "switch-symbol-NVDA",
+          "input": "nv -> option NVDA",
+          "beforeSymbol": "AAPL",
+          "expectedSymbol": "NVDA",
+          "snapshot": {
+            "at": "2026-12-15T13:38:04.487Z",
+            "theme": "company",
+            "density": "compact",
+            "statusBar": "NVDA126.01+1.21 (+0.97%)Bid 125.99Ask 126.03Live · 250 ms",
+            "streamButton": "Pause",
+            "orderCount": "200",
+            "toast": null,
+            "dialog": null,
+            "drawer": null,
+            "selectedWatchlist": [
+              "watchlist-row-NVDA"
+            ],
+            "watchlistText": "AAPL191.01+0.81 (+0.43%)",
+            "watchlistNVDA": "NVDA126.01+1.21 (+0.97%)",
+            "orderbookLast": "NVDA126.01",
+            "firstPositionRow": "AAPL115188.27191.01+$315.10"
+          }
+        },
+        {
+          "step": "pause",
+          "pausedBefore": "126.08",
+          "pausedAfter": "126.08",
+          "quoteStable": true,
+          "bookPausedBefore": "NVDA126.08",
+          "bookPausedAfter": "NVDA126.08",
+          "bookStable": true,
+          "snapshot": {
+            "at": "2026-12-15T13:38:05.556Z",
+            "theme": "company",
+            "density": "compact",
+            "statusBar": "NVDA126.08+1.28 (+1.03%)Bid 126.06Ask 126.10Paused",
+            "streamButton": "Resume",
+            "orderCount": "200",
+            "toast": null,
+            "dialog": null,
+            "drawer": null,
+            "selectedWatchlist": [
+              "watchlist-row-NVDA"
+            ],
+            "watchlistText": "AAPL191.04+0.84 (+0.44%)",
+            "watchlistNVDA": "NVDA126.08+1.28 (+1.03%)",
+            "orderbookLast": "NVDA126.08",
+            "firstPositionRow": "AAPL115188.27191.04+$318.55"
+          }
+        },
+        {
+          "step": "tick-single-step",
+          "tickBefore": "126.08",
+          "tickAfter": "126.16",
+          "changed": true,
+          "tickBook": "NVDA126.16",
+          "snapshot": {
+            "at": "2026-12-15T13:38:05.703Z",
+            "theme": "company",
+            "density": "compact",
+            "statusBar": "NVDA126.16+1.36 (+1.09%)Bid 126.14Ask 126.18Paused",
+            "streamButton": "Resume",
+            "orderCount": "200",
+            "toast": null,
+            "dialog": null,
+            "drawer": null,
+            "selectedWatchlist": [
+              "watchlist-row-NVDA"
+            ],
+            "watchlistText": "AAPL190.84+0.64 (+0.34%)",
+            "watchlistNVDA": "NVDA126.16+1.36 (+1.09%)",
+            "orderbookLast": "NVDA126.16",
+            "firstPositionRow": "AAPL115188.27190.84+$295.55"
+          }
+        },
+        {
+          "step": "resume",
+          "resumeBefore": "126.16",
+          "resumeAfter": "126.14",
+          "liveChanged": true,
+          "snapshot": {
+            "at": "2026-12-15T13:38:06.106Z",
+            "theme": "company",
+            "density": "compact",
+            "statusBar": "NVDA126.14+1.34 (+1.07%)Bid 126.12Ask 126.16Live · 250 ms",
+            "streamButton": "Pause",
+            "orderCount": "200",
+            "toast": null,
+            "dialog": null,
+            "drawer": null,
+            "selectedWatchlist": [
+              "watchlist-row-NVDA"
+            ],
+            "watchlistText": "AAPL190.74+0.54 (+0.28%)",
+            "watchlistNVDA": "NVDA126.14+1.34 (+1.07%)",
+            "orderbookLast": "NVDA126.14",
+            "firstPositionRow": "AAPL115188.27190.74+$284.05"
+          }
+        },
+        {
+          "step": "cancel-order",
+          "dialogText": "Confirm buy orderBuy 25 NVDA at 190.50 · DAYThis is a simulated order. Nothing is sent to a broker.CancelConfirm",
+          "countBeforeCancel": 200,
+          "countAfterCancel": 200,
+          "unchanged": true,
+          "snapshot": {
+            "at": "2026-12-15T13:38:06.980Z",
+            "theme": "company",
+            "density": "compact",
+            "statusBar": "NVDA126.12+1.32 (+1.06%)Bid 126.10Ask 126.14Live · 250 ms",
+            "streamButton": "Pause",
+            "orderCount": "200",
+            "toast": null,
+            "dialog": null,
+            "drawer": null,
+            "selectedWatchlist": [
+              "watchlist-row-NVDA"
+            ],
+            "watchlistText": "AAPL190.81+0.61 (+0.32%)",
+            "watchlistNVDA": "NVDA126.12+1.32 (+1.06%)",
+            "orderbookLast": "NVDA126.12",
+            "firstPositionRow": "AAPL115188.27190.81+$292.10"
+          }
+        },
+        {
+          "step": "confirm-order-once",
+          "countAfterCancel": 200,
+          "countAfterConfirm": 201,
+          "delta": 1,
+          "toastText": "Buy order submitted25 NVDA · limit · day×",
+          "quantity": 25,
+          "price": "190.50",
+          "symbol": "NVDA",
+          "snapshot": {
+            "at": "2026-12-15T13:38:07.966Z",
+            "theme": "company",
+            "density": "compact",
+            "statusBar": "NVDA126.19+1.39 (+1.11%)Bid 126.17Ask 126.21Live · 250 ms",
+            "streamButton": "Pause",
+            "orderCount": "201",
+            "toast": "Buy order submitted25 NVDA · limit · day×",
+            "dialog": null,
+            "drawer": null,
+            "selectedWatchlist": [
+              "watchlist-row-NVDA"
+            ],
+            "watchlistText": "AAPL190.70+0.50 (+0.26%)",
+            "watchlistNVDA": "NVDA126.19+1.39 (+1.11%)",
+            "orderbookLast": "NVDA126.19",
+            "firstPositionRow": "AAPL115188.27190.70+$279.45"
+          }
+        },
+        {
+          "step": "orders-tab-new-row",
+          "firstOrderRow": "ord-0201\nNVDA\nbuy\n25\n190.50\n126.14\nworking",
+          "orderRows": 16,
+          "snapshot": {
+            "at": "2026-12-15T13:38:08.304Z",
+            "theme": "company",
+            "density": "compact",
+            "statusBar": "NVDA126.14+1.34 (+1.07%)Bid 126.12Ask 126.16Live · 250 ms",
+            "streamButton": "Pause",
+            "orderCount": "201",
+            "toast": "Buy order submitted25 NVDA · limit · day×",
+            "dialog": null,
+            "drawer": null,
+            "selectedWatchlist": [
+              "watchlist-row-NVDA"
+            ],
+            "watchlistText": "AAPL190.64+0.44 (+0.23%)",
+            "watchlistNVDA": "NVDA126.14+1.34 (+1.07%)",
+            "orderbookLast": "NVDA126.14",
+            "firstPositionRow": null
+          }
+        },
+        {
+          "step": "order-detail-drawer",
+          "detailText": "Order ord-0201buy 25 NVDAOrderord-0201SymbolNVDASidebuyQuantity25TypelimitTime in forcedayPrice190.50StatusworkingClose",
+          "snapshot": {
+            "at": "2026-12-15T13:38:08.458Z",
+            "theme": "company",
+            "density": "compact",
+            "statusBar": "NVDA126.18+1.38 (+1.11%)Bid 126.16Ask 126.20Live · 250 ms",
+            "streamButton": "Pause",
+            "orderCount": "201",
+            "toast": "Buy order submitted25 NVDA · limit · day×",
+            "dialog": null,
+            "drawer": "Order ord-0201buy 25 NVDAOrderord-0201SymbolNVDASidebuyQuantity25TypelimitTime in forcedayPrice190.50StatusworkingClose",
+            "selectedWatchlist": [
+              "watchlist-row-NVDA"
+            ],
+            "watchlistText": "AAPL190.61+0.41 (+0.22%)",
+            "watchlistNVDA": "NVDA126.18+1.38 (+1.11%)",
+            "orderbookLast": "NVDA126.18",
+            "firstPositionRow": null
+          }
+        },
+        {
+          "step": "activity-log",
+          "firstLogRow": "13:38:07\torder\tBought 25 NVDA @ 190.5",
+          "snapshot": {
+            "at": "2026-12-15T13:38:08.773Z",
+            "theme": "company",
+            "density": "compact",
+            "statusBar": "NVDA126.22+1.42 (+1.14%)Bid 126.20Ask 126.24Live · 250 ms",
+            "streamButton": "Pause",
+            "orderCount": "201",
+            "toast": "Buy order submitted25 NVDA · limit · day×",
+            "dialog": null,
+            "drawer": null,
+            "selectedWatchlist": [
+              "watchlist-row-NVDA"
+            ],
+            "watchlistText": "AAPL190.81+0.61 (+0.32%)",
+            "watchlistNVDA": "NVDA126.22+1.42 (+1.14%)",
+            "orderbookLast": "NVDA126.22",
+            "firstPositionRow": null
+          }
+        },
+        {
+          "step": "resize-layout",
+          "widthBefore": 316.359375,
+          "widthAfter": 396.359375,
+          "delta": 80,
+          "layoutAfterResize": "{\"version\":1,\"groups\":{\"main\":{\"watchlist\":\"27.563%\",\"center\":\"47.437%\",\"right\":\"25%\"},\"center\":{\"chart\":\"62%\",\"blotter\":\"38%\"},\"right\":{\"orderbook\":\"52%\",\"orderentry\":\"48%\"}}}",
+          "snapshot": {
+            "at": "2026-12-15T13:38:09.337Z",
+            "theme": "company",
+            "density": "compact",
+            "statusBar": "NVDA126.06+1.26 (+1.01%)Bid 126.04Ask 126.08Live · 250 ms",
+            "streamButton": "Pause",
+            "orderCount": "201",
+            "toast": "Buy order submitted25 NVDA · limit · day×",
+            "dialog": null,
+            "drawer": null,
+            "selectedWatchlist": [
+              "watchlist-row-NVDA"
+            ],
+            "watchlistText": "AAPL190.92+0.72 (+0.38%)",
+            "watchlistNVDA": "NVDA126.06+1.26 (+1.01%)",
+            "orderbookLast": "NVDA126.06",
+            "firstPositionRow": null
+          }
+        },
+        {
+          "step": "reload-restore-layout",
+          "widthAfterResize": 396.359375,
+          "widthReloaded": 396.359375,
+          "restored": true,
+          "layoutAfterReload": "{\"version\":1,\"groups\":{\"main\":{\"watchlist\":\"27.563%\",\"center\":\"47.437%\",\"right\":\"25%\"},\"center\":{\"chart\":\"62%\",\"blotter\":\"38%\"},\"right\":{\"orderbook\":\"52%\",\"orderentry\":\"48%\"}}}",
+          "snapshot": {
+            "at": "2026-12-15T13:38:09.978Z",
+            "theme": "company",
+            "density": "compact",
+            "statusBar": "AAPL190.22+0.02 (+0.01%)Bid 190.20Ask 190.24Live · 250 ms",
+            "streamButton": "Pause",
+            "orderCount": "200",
+            "toast": null,
+            "dialog": null,
+            "drawer": null,
+            "selectedWatchlist": [
+              "watchlist-row-AAPL"
+            ],
+            "watchlistText": "AAPL190.22+0.02 (+0.01%)",
+            "watchlistNVDA": "NVDA125.77+0.97 (+0.78%)",
+            "orderbookLast": "AAPL190.22",
+            "firstPositionRow": "AAPL115188.27190.22+$224.25"
+          }
+        },
+        {
+          "step": "reset-layout",
+          "widthReloaded": 396.359375,
+          "widthReset": 316.359375,
+          "resetDelta": -80,
+          "layoutAfterReset": "{\"version\":1,\"groups\":{\"main\":{\"watchlist\":\"22%\",\"center\":\"53%\",\"right\":\"25%\"},\"center\":{\"chart\":\"62%\",\"blotter\":\"38%\"},\"right\":{\"orderbook\":\"52%\",\"orderentry\":\"48%\"}}}",
+          "snapshot": {
+            "at": "2026-12-15T13:38:10.450Z",
+            "theme": "company",
+            "density": "compact",
+            "statusBar": "AAPL190.55+0.35 (+0.18%)Bid 190.53Ask 190.57Live · 250 ms",
+            "streamButton": "Pause",
+            "orderCount": "200",
+            "toast": null,
+            "dialog": null,
+            "drawer": null,
+            "selectedWatchlist": [
+              "watchlist-row-AAPL"
+            ],
+            "watchlistText": "AAPL190.55+0.35 (+0.18%)",
+            "watchlistNVDA": "NVDA125.86+1.06 (+0.85%)",
+            "orderbookLast": "AAPL190.55",
+            "firstPositionRow": "AAPL115188.27190.55+$262.20"
+          }
+        }
+      ]
+    }
+  ],
+  "images": [
+    {
+      "order": 1,
+      "file": "terminal-d-01-live-start__trading-dark__live__1440x900.png",
+      "name": "terminal-d-01-live-start__trading-dark__live__1440x900",
+      "sha256": "8d7e5b12a2d5e97951e2c4c4dd24a655f0d8e07834957189d9c57399f1a794b4",
+      "bytes": 138336,
+      "pixels": {
+        "width": 1440,
+        "height": 900
+      },
+      "url": "http://127.0.0.1:4280/?skin=trading-dark",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "sourceSha": "48d05edcd0c555a7f1faae5fdec7cc28db447580",
+      "meta": {
+        "surface": "terminal-d",
+        "scene": "dynamic-D-flow",
+        "category": "T01-T11",
+        "skin": "trading-dark",
+        "density": "compact",
+        "viewportLabel": "1440x900",
+        "dpr": 1,
+        "lang": "en",
+        "seed": 20261207,
+        "streamSeed": 424242,
+        "state": "01-live-start"
+      }
+    },
+    {
+      "order": 2,
+      "file": "terminal-d-02-switched-NVDA__trading-dark__live__1440x900.png",
+      "name": "terminal-d-02-switched-NVDA__trading-dark__live__1440x900",
+      "sha256": "70b0fc2650ae018909083eec9bfed219c3e70398eba87816b2c05b992383c9bb",
+      "bytes": 140329,
+      "pixels": {
+        "width": 1440,
+        "height": 900
+      },
+      "url": "http://127.0.0.1:4280/?skin=trading-dark",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "sourceSha": "48d05edcd0c555a7f1faae5fdec7cc28db447580",
+      "meta": {
+        "surface": "terminal-d",
+        "scene": "dynamic-D-flow",
+        "category": "T01-T11",
+        "skin": "trading-dark",
+        "density": "compact",
+        "viewportLabel": "1440x900",
+        "dpr": 1,
+        "lang": "en",
+        "seed": 20261207,
+        "streamSeed": 424242,
+        "state": "02-switched-NVDA"
+      }
+    },
+    {
+      "order": 3,
+      "file": "terminal-d-03-paused__trading-dark__live__1440x900.png",
+      "name": "terminal-d-03-paused__trading-dark__live__1440x900",
+      "sha256": "5fd13292bf2cae0fa347fff20c9f5aa21aac8f9fd195f33445e3301a7c2319e3",
+      "bytes": 138591,
+      "pixels": {
+        "width": 1440,
+        "height": 900
+      },
+      "url": "http://127.0.0.1:4280/?skin=trading-dark",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "sourceSha": "48d05edcd0c555a7f1faae5fdec7cc28db447580",
+      "meta": {
+        "surface": "terminal-d",
+        "scene": "dynamic-D-flow",
+        "category": "T01-T11",
+        "skin": "trading-dark",
+        "density": "compact",
+        "viewportLabel": "1440x900",
+        "dpr": 1,
+        "lang": "en",
+        "seed": 20261207,
+        "streamSeed": 424242,
+        "state": "03-paused"
+      }
+    },
+    {
+      "order": 4,
+      "file": "terminal-d-04-tick-once__trading-dark__live__1440x900.png",
+      "name": "terminal-d-04-tick-once__trading-dark__live__1440x900",
+      "sha256": "6dfed9f50fb4060b0c3c6e55474dc92c17c2eba757524a7f7ac8acea8d1f79ef",
+      "bytes": 137955,
+      "pixels": {
+        "width": 1440,
+        "height": 900
+      },
+      "url": "http://127.0.0.1:4280/?skin=trading-dark",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "sourceSha": "48d05edcd0c555a7f1faae5fdec7cc28db447580",
+      "meta": {
+        "surface": "terminal-d",
+        "scene": "dynamic-D-flow",
+        "category": "T01-T11",
+        "skin": "trading-dark",
+        "density": "compact",
+        "viewportLabel": "1440x900",
+        "dpr": 1,
+        "lang": "en",
+        "seed": 20261207,
+        "streamSeed": 424242,
+        "state": "04-tick-once"
+      }
+    },
+    {
+      "order": 5,
+      "file": "terminal-d-05-resumed__trading-dark__live__1440x900.png",
+      "name": "terminal-d-05-resumed__trading-dark__live__1440x900",
+      "sha256": "674b8d8e135aad32bbd4ac235cd956238cc82aaade7975db2e42a0d7e44b3016",
+      "bytes": 139394,
+      "pixels": {
+        "width": 1440,
+        "height": 900
+      },
+      "url": "http://127.0.0.1:4280/?skin=trading-dark",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "sourceSha": "48d05edcd0c555a7f1faae5fdec7cc28db447580",
+      "meta": {
+        "surface": "terminal-d",
+        "scene": "dynamic-D-flow",
+        "category": "T01-T11",
+        "skin": "trading-dark",
+        "density": "compact",
+        "viewportLabel": "1440x900",
+        "dpr": 1,
+        "lang": "en",
+        "seed": 20261207,
+        "streamSeed": 424242,
+        "state": "05-resumed"
+      }
+    },
+    {
+      "order": 6,
+      "file": "terminal-d-06-confirm-dialog__trading-dark__live__1440x900.png",
+      "name": "terminal-d-06-confirm-dialog__trading-dark__live__1440x900",
+      "sha256": "6c9b1a8f37085579ee49923c2aba898056a2b199737ab55cae080100ac37e039",
+      "bytes": 143170,
+      "pixels": {
+        "width": 1440,
+        "height": 900
+      },
+      "url": "http://127.0.0.1:4280/?skin=trading-dark",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "sourceSha": "48d05edcd0c555a7f1faae5fdec7cc28db447580",
+      "meta": {
+        "surface": "terminal-d",
+        "scene": "dynamic-D-flow",
+        "category": "T01-T11",
+        "skin": "trading-dark",
+        "density": "compact",
+        "viewportLabel": "1440x900",
+        "dpr": 1,
+        "lang": "en",
+        "seed": 20261207,
+        "streamSeed": 424242,
+        "state": "06-confirm-dialog"
+      }
+    },
+    {
+      "order": 7,
+      "file": "terminal-d-07-after-cancel__trading-dark__live__1440x900.png",
+      "name": "terminal-d-07-after-cancel__trading-dark__live__1440x900",
+      "sha256": "07d59eea5c8db9963d836d3e9b51b85e2e5ee6fc0f2ff5d99ed789f49ce72de7",
+      "bytes": 137955,
+      "pixels": {
+        "width": 1440,
+        "height": 900
+      },
+      "url": "http://127.0.0.1:4280/?skin=trading-dark",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "sourceSha": "48d05edcd0c555a7f1faae5fdec7cc28db447580",
+      "meta": {
+        "surface": "terminal-d",
+        "scene": "dynamic-D-flow",
+        "category": "T01-T11",
+        "skin": "trading-dark",
+        "density": "compact",
+        "viewportLabel": "1440x900",
+        "dpr": 1,
+        "lang": "en",
+        "seed": 20261207,
+        "streamSeed": 424242,
+        "state": "07-after-cancel"
+      }
+    },
+    {
+      "order": 8,
+      "file": "terminal-d-08-order-submitted-toast__trading-dark__live__1440x900.png",
+      "name": "terminal-d-08-order-submitted-toast__trading-dark__live__1440x900",
+      "sha256": "2596795cd97979c73adfabc96c3b9eba645018086e95be93f8d330518835690f",
+      "bytes": 142230,
+      "pixels": {
+        "width": 1440,
+        "height": 900
+      },
+      "url": "http://127.0.0.1:4280/?skin=trading-dark",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "sourceSha": "48d05edcd0c555a7f1faae5fdec7cc28db447580",
+      "meta": {
+        "surface": "terminal-d",
+        "scene": "dynamic-D-flow",
+        "category": "T01-T11",
+        "skin": "trading-dark",
+        "density": "compact",
+        "viewportLabel": "1440x900",
+        "dpr": 1,
+        "lang": "en",
+        "seed": 20261207,
+        "streamSeed": 424242,
+        "state": "08-order-submitted-toast"
+      }
+    },
+    {
+      "order": 9,
+      "file": "terminal-d-09-orders-tab__trading-dark__live__1440x900.png",
+      "name": "terminal-d-09-orders-tab__trading-dark__live__1440x900",
+      "sha256": "c67d80d64d5dcbc8bdc3ce0d0bf7de18798fce69ad3e2fa00ee2c232366e611f",
+      "bytes": 147974,
+      "pixels": {
+        "width": 1440,
+        "height": 900
+      },
+      "url": "http://127.0.0.1:4280/?skin=trading-dark",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "sourceSha": "48d05edcd0c555a7f1faae5fdec7cc28db447580",
+      "meta": {
+        "surface": "terminal-d",
+        "scene": "dynamic-D-flow",
+        "category": "T01-T11",
+        "skin": "trading-dark",
+        "density": "compact",
+        "viewportLabel": "1440x900",
+        "dpr": 1,
+        "lang": "en",
+        "seed": 20261207,
+        "streamSeed": 424242,
+        "state": "09-orders-tab"
+      }
+    },
+    {
+      "order": 10,
+      "file": "terminal-d-10-order-detail__trading-dark__live__1440x900.png",
+      "name": "terminal-d-10-order-detail__trading-dark__live__1440x900",
+      "sha256": "0a10e35f93b2902cb728e8c0053b65826d89fb8f871719ec6327596fa6aed15e",
+      "bytes": 115332,
+      "pixels": {
+        "width": 1440,
+        "height": 900
+      },
+      "url": "http://127.0.0.1:4280/?skin=trading-dark",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "sourceSha": "48d05edcd0c555a7f1faae5fdec7cc28db447580",
+      "meta": {
+        "surface": "terminal-d",
+        "scene": "dynamic-D-flow",
+        "category": "T01-T11",
+        "skin": "trading-dark",
+        "density": "compact",
+        "viewportLabel": "1440x900",
+        "dpr": 1,
+        "lang": "en",
+        "seed": 20261207,
+        "streamSeed": 424242,
+        "state": "10-order-detail"
+      }
+    },
+    {
+      "order": 11,
+      "file": "terminal-d-11-log-tab__trading-dark__live__1440x900.png",
+      "name": "terminal-d-11-log-tab__trading-dark__live__1440x900",
+      "sha256": "48ed4fea9ff4d7bd3909ba5e3a335f7b8281c1e42615485eedc82223b07824a4",
+      "bytes": 148315,
+      "pixels": {
+        "width": 1440,
+        "height": 900
+      },
+      "url": "http://127.0.0.1:4280/?skin=trading-dark",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "sourceSha": "48d05edcd0c555a7f1faae5fdec7cc28db447580",
+      "meta": {
+        "surface": "terminal-d",
+        "scene": "dynamic-D-flow",
+        "category": "T01-T11",
+        "skin": "trading-dark",
+        "density": "compact",
+        "viewportLabel": "1440x900",
+        "dpr": 1,
+        "lang": "en",
+        "seed": 20261207,
+        "streamSeed": 424242,
+        "state": "11-log-tab"
+      }
+    },
+    {
+      "order": 12,
+      "file": "terminal-d-12-layout-resized__trading-dark__live__1440x900.png",
+      "name": "terminal-d-12-layout-resized__trading-dark__live__1440x900",
+      "sha256": "2812ba2a0c63f56229937840b17c758065bb26c6c9251462f881167ce4667e8c",
+      "bytes": 147891,
+      "pixels": {
+        "width": 1440,
+        "height": 900
+      },
+      "url": "http://127.0.0.1:4280/?skin=trading-dark",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "sourceSha": "48d05edcd0c555a7f1faae5fdec7cc28db447580",
+      "meta": {
+        "surface": "terminal-d",
+        "scene": "dynamic-D-flow",
+        "category": "T01-T11",
+        "skin": "trading-dark",
+        "density": "compact",
+        "viewportLabel": "1440x900",
+        "dpr": 1,
+        "lang": "en",
+        "seed": 20261207,
+        "streamSeed": 424242,
+        "state": "12-layout-resized"
+      }
+    },
+    {
+      "order": 13,
+      "file": "terminal-d-13-reloaded-restored__trading-dark__live__1440x900.png",
+      "name": "terminal-d-13-reloaded-restored__trading-dark__live__1440x900",
+      "sha256": "497f086ec8ac211cf56d14a061709a13fd549e19755e2353d47f073f78f956ef",
+      "bytes": 140070,
+      "pixels": {
+        "width": 1440,
+        "height": 900
+      },
+      "url": "http://127.0.0.1:4280/?skin=trading-dark",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "sourceSha": "48d05edcd0c555a7f1faae5fdec7cc28db447580",
+      "meta": {
+        "surface": "terminal-d",
+        "scene": "dynamic-D-flow",
+        "category": "T01-T11",
+        "skin": "trading-dark",
+        "density": "compact",
+        "viewportLabel": "1440x900",
+        "dpr": 1,
+        "lang": "en",
+        "seed": 20261207,
+        "streamSeed": 424242,
+        "state": "13-reloaded-restored"
+      }
+    },
+    {
+      "order": 14,
+      "file": "terminal-d-14-layout-reset__trading-dark__live__1440x900.png",
+      "name": "terminal-d-14-layout-reset__trading-dark__live__1440x900",
+      "sha256": "4bd90a2bc171358b7e9ef1e1ba00506c062715a4f9bb7e8c4ba08a9a1468c464",
+      "bytes": 141640,
+      "pixels": {
+        "width": 1440,
+        "height": 900
+      },
+      "url": "http://127.0.0.1:4280/?skin=trading-dark",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "sourceSha": "48d05edcd0c555a7f1faae5fdec7cc28db447580",
+      "meta": {
+        "surface": "terminal-d",
+        "scene": "dynamic-D-flow",
+        "category": "T01-T11",
+        "skin": "trading-dark",
+        "density": "compact",
+        "viewportLabel": "1440x900",
+        "dpr": 1,
+        "lang": "en",
+        "seed": 20261207,
+        "streamSeed": 424242,
+        "state": "14-layout-reset"
+      }
+    },
+    {
+      "order": 15,
+      "file": "terminal-d-01-live-start__company__live__1440x900.png",
+      "name": "terminal-d-01-live-start__company__live__1440x900",
+      "sha256": "9e9f558371c60d2a30ffd1c0ab16be5ad56fc27f1b8495d2a50ef688b10f4fa6",
+      "bytes": 136022,
+      "pixels": {
+        "width": 1440,
+        "height": 900
+      },
+      "url": "http://127.0.0.1:4280/?skin=company",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "sourceSha": "48d05edcd0c555a7f1faae5fdec7cc28db447580",
+      "meta": {
+        "surface": "terminal-d",
+        "scene": "dynamic-D-flow",
+        "category": "T01-T11",
+        "skin": "company",
+        "density": "compact",
+        "viewportLabel": "1440x900",
+        "dpr": 1,
+        "lang": "en",
+        "seed": 20261207,
+        "streamSeed": 424242,
+        "state": "01-live-start"
+      }
+    },
+    {
+      "order": 16,
+      "file": "terminal-d-02-switched-NVDA__company__live__1440x900.png",
+      "name": "terminal-d-02-switched-NVDA__company__live__1440x900",
+      "sha256": "cbdef12acaf8ac20c1dd62459804649a085fdc811926276dbab89951ff4afeba",
+      "bytes": 137884,
+      "pixels": {
+        "width": 1440,
+        "height": 900
+      },
+      "url": "http://127.0.0.1:4280/?skin=company",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "sourceSha": "48d05edcd0c555a7f1faae5fdec7cc28db447580",
+      "meta": {
+        "surface": "terminal-d",
+        "scene": "dynamic-D-flow",
+        "category": "T01-T11",
+        "skin": "company",
+        "density": "compact",
+        "viewportLabel": "1440x900",
+        "dpr": 1,
+        "lang": "en",
+        "seed": 20261207,
+        "streamSeed": 424242,
+        "state": "02-switched-NVDA"
+      }
+    },
+    {
+      "order": 17,
+      "file": "terminal-d-03-paused__company__live__1440x900.png",
+      "name": "terminal-d-03-paused__company__live__1440x900",
+      "sha256": "9efcd7ec84b6e55b9f82cc0c3861e093631130f0f9d2ed386c6adc8896eb00ac",
+      "bytes": 136023,
+      "pixels": {
+        "width": 1440,
+        "height": 900
+      },
+      "url": "http://127.0.0.1:4280/?skin=company",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "sourceSha": "48d05edcd0c555a7f1faae5fdec7cc28db447580",
+      "meta": {
+        "surface": "terminal-d",
+        "scene": "dynamic-D-flow",
+        "category": "T01-T11",
+        "skin": "company",
+        "density": "compact",
+        "viewportLabel": "1440x900",
+        "dpr": 1,
+        "lang": "en",
+        "seed": 20261207,
+        "streamSeed": 424242,
+        "state": "03-paused"
+      }
+    },
+    {
+      "order": 18,
+      "file": "terminal-d-04-tick-once__company__live__1440x900.png",
+      "name": "terminal-d-04-tick-once__company__live__1440x900",
+      "sha256": "91bc6cc1cc1eb792713822ea8f905ad67bede3914ee14115bda05d312e26a0b5",
+      "bytes": 135254,
+      "pixels": {
+        "width": 1440,
+        "height": 900
+      },
+      "url": "http://127.0.0.1:4280/?skin=company",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "sourceSha": "48d05edcd0c555a7f1faae5fdec7cc28db447580",
+      "meta": {
+        "surface": "terminal-d",
+        "scene": "dynamic-D-flow",
+        "category": "T01-T11",
+        "skin": "company",
+        "density": "compact",
+        "viewportLabel": "1440x900",
+        "dpr": 1,
+        "lang": "en",
+        "seed": 20261207,
+        "streamSeed": 424242,
+        "state": "04-tick-once"
+      }
+    },
+    {
+      "order": 19,
+      "file": "terminal-d-05-resumed__company__live__1440x900.png",
+      "name": "terminal-d-05-resumed__company__live__1440x900",
+      "sha256": "68a305ee5b31e629ce3d042e5f927d82321d50f0926029f4112dca378d6a1dce",
+      "bytes": 137355,
+      "pixels": {
+        "width": 1440,
+        "height": 900
+      },
+      "url": "http://127.0.0.1:4280/?skin=company",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "sourceSha": "48d05edcd0c555a7f1faae5fdec7cc28db447580",
+      "meta": {
+        "surface": "terminal-d",
+        "scene": "dynamic-D-flow",
+        "category": "T01-T11",
+        "skin": "company",
+        "density": "compact",
+        "viewportLabel": "1440x900",
+        "dpr": 1,
+        "lang": "en",
+        "seed": 20261207,
+        "streamSeed": 424242,
+        "state": "05-resumed"
+      }
+    },
+    {
+      "order": 20,
+      "file": "terminal-d-06-confirm-dialog__company__live__1440x900.png",
+      "name": "terminal-d-06-confirm-dialog__company__live__1440x900",
+      "sha256": "ba69f987aa178685caea10d130104df3b07d278cec2df3f9974bcf6e91e5203a",
+      "bytes": 146458,
+      "pixels": {
+        "width": 1440,
+        "height": 900
+      },
+      "url": "http://127.0.0.1:4280/?skin=company",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "sourceSha": "48d05edcd0c555a7f1faae5fdec7cc28db447580",
+      "meta": {
+        "surface": "terminal-d",
+        "scene": "dynamic-D-flow",
+        "category": "T01-T11",
+        "skin": "company",
+        "density": "compact",
+        "viewportLabel": "1440x900",
+        "dpr": 1,
+        "lang": "en",
+        "seed": 20261207,
+        "streamSeed": 424242,
+        "state": "06-confirm-dialog"
+      }
+    },
+    {
+      "order": 21,
+      "file": "terminal-d-07-after-cancel__company__live__1440x900.png",
+      "name": "terminal-d-07-after-cancel__company__live__1440x900",
+      "sha256": "27d5aef330e2bbd3e6492aff9275eef9b551758c9ba53b258813567cc189aa64",
+      "bytes": 135603,
+      "pixels": {
+        "width": 1440,
+        "height": 900
+      },
+      "url": "http://127.0.0.1:4280/?skin=company",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "sourceSha": "48d05edcd0c555a7f1faae5fdec7cc28db447580",
+      "meta": {
+        "surface": "terminal-d",
+        "scene": "dynamic-D-flow",
+        "category": "T01-T11",
+        "skin": "company",
+        "density": "compact",
+        "viewportLabel": "1440x900",
+        "dpr": 1,
+        "lang": "en",
+        "seed": 20261207,
+        "streamSeed": 424242,
+        "state": "07-after-cancel"
+      }
+    },
+    {
+      "order": 22,
+      "file": "terminal-d-08-order-submitted-toast__company__live__1440x900.png",
+      "name": "terminal-d-08-order-submitted-toast__company__live__1440x900",
+      "sha256": "add00777cb53e76b9f33cf6de6e657b1912efee7d3dd6dc0164e9d7b74859d5c",
+      "bytes": 140259,
+      "pixels": {
+        "width": 1440,
+        "height": 900
+      },
+      "url": "http://127.0.0.1:4280/?skin=company",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "sourceSha": "48d05edcd0c555a7f1faae5fdec7cc28db447580",
+      "meta": {
+        "surface": "terminal-d",
+        "scene": "dynamic-D-flow",
+        "category": "T01-T11",
+        "skin": "company",
+        "density": "compact",
+        "viewportLabel": "1440x900",
+        "dpr": 1,
+        "lang": "en",
+        "seed": 20261207,
+        "streamSeed": 424242,
+        "state": "08-order-submitted-toast"
+      }
+    },
+    {
+      "order": 23,
+      "file": "terminal-d-09-orders-tab__company__live__1440x900.png",
+      "name": "terminal-d-09-orders-tab__company__live__1440x900",
+      "sha256": "6b52fb75b21d9483ace654d722bd35d3d0748c9b133e1f5e18f11250ce320d0d",
+      "bytes": 145785,
+      "pixels": {
+        "width": 1440,
+        "height": 900
+      },
+      "url": "http://127.0.0.1:4280/?skin=company",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "sourceSha": "48d05edcd0c555a7f1faae5fdec7cc28db447580",
+      "meta": {
+        "surface": "terminal-d",
+        "scene": "dynamic-D-flow",
+        "category": "T01-T11",
+        "skin": "company",
+        "density": "compact",
+        "viewportLabel": "1440x900",
+        "dpr": 1,
+        "lang": "en",
+        "seed": 20261207,
+        "streamSeed": 424242,
+        "state": "09-orders-tab"
+      }
+    },
+    {
+      "order": 24,
+      "file": "terminal-d-10-order-detail__company__live__1440x900.png",
+      "name": "terminal-d-10-order-detail__company__live__1440x900",
+      "sha256": "242573a48e9d15ab3edc45ff3da8fe5e27a606d46f98b0abfbb4da8e4fecdfa7",
+      "bytes": 117301,
+      "pixels": {
+        "width": 1440,
+        "height": 900
+      },
+      "url": "http://127.0.0.1:4280/?skin=company",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "sourceSha": "48d05edcd0c555a7f1faae5fdec7cc28db447580",
+      "meta": {
+        "surface": "terminal-d",
+        "scene": "dynamic-D-flow",
+        "category": "T01-T11",
+        "skin": "company",
+        "density": "compact",
+        "viewportLabel": "1440x900",
+        "dpr": 1,
+        "lang": "en",
+        "seed": 20261207,
+        "streamSeed": 424242,
+        "state": "10-order-detail"
+      }
+    },
+    {
+      "order": 25,
+      "file": "terminal-d-11-log-tab__company__live__1440x900.png",
+      "name": "terminal-d-11-log-tab__company__live__1440x900",
+      "sha256": "6fe7e20c2d942dbbc19b2e427dec3512703a6971e41803c27081eb84f5367d2e",
+      "bytes": 147036,
+      "pixels": {
+        "width": 1440,
+        "height": 900
+      },
+      "url": "http://127.0.0.1:4280/?skin=company",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "sourceSha": "48d05edcd0c555a7f1faae5fdec7cc28db447580",
+      "meta": {
+        "surface": "terminal-d",
+        "scene": "dynamic-D-flow",
+        "category": "T01-T11",
+        "skin": "company",
+        "density": "compact",
+        "viewportLabel": "1440x900",
+        "dpr": 1,
+        "lang": "en",
+        "seed": 20261207,
+        "streamSeed": 424242,
+        "state": "11-log-tab"
+      }
+    },
+    {
+      "order": 26,
+      "file": "terminal-d-12-layout-resized__company__live__1440x900.png",
+      "name": "terminal-d-12-layout-resized__company__live__1440x900",
+      "sha256": "230b669d2fcc8a77a2c5ed60c3fd18208720fcf9ea79c9608661eb4823ec05ff",
+      "bytes": 147836,
+      "pixels": {
+        "width": 1440,
+        "height": 900
+      },
+      "url": "http://127.0.0.1:4280/?skin=company",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "sourceSha": "48d05edcd0c555a7f1faae5fdec7cc28db447580",
+      "meta": {
+        "surface": "terminal-d",
+        "scene": "dynamic-D-flow",
+        "category": "T01-T11",
+        "skin": "company",
+        "density": "compact",
+        "viewportLabel": "1440x900",
+        "dpr": 1,
+        "lang": "en",
+        "seed": 20261207,
+        "streamSeed": 424242,
+        "state": "12-layout-resized"
+      }
+    },
+    {
+      "order": 27,
+      "file": "terminal-d-13-reloaded-restored__company__live__1440x900.png",
+      "name": "terminal-d-13-reloaded-restored__company__live__1440x900",
+      "sha256": "2799a86060c9ce65bdb14876b2d5eae034e572ba3372e505fc075238c387af53",
+      "bytes": 137214,
+      "pixels": {
+        "width": 1440,
+        "height": 900
+      },
+      "url": "http://127.0.0.1:4280/?skin=company",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "sourceSha": "48d05edcd0c555a7f1faae5fdec7cc28db447580",
+      "meta": {
+        "surface": "terminal-d",
+        "scene": "dynamic-D-flow",
+        "category": "T01-T11",
+        "skin": "company",
+        "density": "compact",
+        "viewportLabel": "1440x900",
+        "dpr": 1,
+        "lang": "en",
+        "seed": 20261207,
+        "streamSeed": 424242,
+        "state": "13-reloaded-restored"
+      }
+    },
+    {
+      "order": 28,
+      "file": "terminal-d-14-layout-reset__company__live__1440x900.png",
+      "name": "terminal-d-14-layout-reset__company__live__1440x900",
+      "sha256": "c9fc94ae72d53006303dcc5b37001d2833b27ee8bcd650e705903c2281e8a060",
+      "bytes": 139489,
+      "pixels": {
+        "width": 1440,
+        "height": 900
+      },
+      "url": "http://127.0.0.1:4280/?skin=company",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 1,
+      "browser": "Playwright Chromium 140.0.7339.16",
+      "sourceSha": "48d05edcd0c555a7f1faae5fdec7cc28db447580",
+      "meta": {
+        "surface": "terminal-d",
+        "scene": "dynamic-D-flow",
+        "category": "T01-T11",
+        "skin": "company",
+        "density": "compact",
+        "viewportLabel": "1440x900",
+        "dpr": 1,
+        "lang": "en",
+        "seed": 20261207,
+        "streamSeed": 424242,
+        "state": "14-layout-reset"
+      }
+    }
+  ]
+}

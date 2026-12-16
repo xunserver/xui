@@ -1,0 +1,64 @@
+[WARN] The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
+[WebServer] [playwright] vite-react pid=2046492 http://127.0.0.1:7173
+[WebServer] [43m[33m[[39m[49m[43m[30mWARN[39m[49m[43m[33m][39m[49m The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
+[WebServer]   [32m➜[39m  [1mLocal[22m:   [36mhttp://127.0.0.1:[1m7173[22m/[39m
+[WebServer] [playwright] no-tailwind pid=2046553 http://127.0.0.1:7174
+[WebServer] [43m[33m[[39m[49m[43m[30mWARN[39m[49m[43m[33m][39m[49m The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
+[WebServer]   [32m➜[39m  [1mLocal[22m:   [36mhttp://127.0.0.1:[1m7174[22m/[39m
+[WebServer] [playwright] company-theme pid=2046608 http://127.0.0.1:7175
+[WebServer] [43m[33m[[39m[49m[43m[30mWARN[39m[49m[43m[33m][39m[49m The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
+[WebServer]   [32m➜[39m  [1mLocal[22m:   [36mhttp://127.0.0.1:[1m7175[22m/[39m
+[WebServer] [playwright] visual-theme pid=2046663 http://127.0.0.1:7176
+[WebServer] [43m[33m[[39m[49m[43m[30mWARN[39m[49m[43m[33m][39m[49m The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
+[WebServer]   [32m➜[39m  [1mLocal[22m:   [36mhttp://127.0.0.1:[1m7176[22m/[39m
+[WebServer] [playwright] visual-theme-dev pid=2046719 http://127.0.0.1:8176
+[WebServer] [43m[33m[[39m[49m[43m[30mWARN[39m[49m[43m[33m][39m[49m The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
+[WebServer] 
+[WebServer]   [32m[1mVITE[22m v7.1.12[39m  [2mready in [0m[1m111[22m[2m[0m ms[22m
+[WebServer] 
+[WebServer]   [32m➜[39m  [1mLocal[22m:   [36mhttp://127.0.0.1:[1m8176[22m/[39m
+[WebServer] [playwright] trading-terminal pid=2046829 http://127.0.0.1:7180
+[WebServer] [43m[33m[[39m[49m[43m[30mWARN[39m[49m[43m[33m][39m[49m The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
+[WebServer]   [32m➜[39m  [1mLocal[22m:   [36mhttp://127.0.0.1:[1m7180[22m/[39m
+[WebServer] [playwright] next-rsc pid=2046889 http://127.0.0.1:6100
+[WebServer] [43m[33m[[39m[49m[43m[30mWARN[39m[49m[43m[33m][39m[49m The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
+[WebServer] [1m[38;2;173;127;168m▲ Next.js 16.5.0[39m[22m
+[WebServer] - Local:         http://127.0.0.1:6100
+[WebServer] - Network:       http://127.0.0.1:6100
+[WebServer] [32m[1m✓[22m[39m Ready in 118ms
+[WebServer] [32m[1m✓[22m[39m Running next.config.ts took 28ms
+[WebServer] [playwright] docs pid=2046946 http://127.0.0.1:7190
+[WebServer] [43m[33m[[39m[49m[43m[30mWARN[39m[49m[43m[33m][39m[49m The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
+[WebServer]   [32m➜[39m  [1mLocal[22m:   [36mhttp://127.0.0.1:[1m7190[22m/[39m
+
+Running 27 tests using 4 workers
+
+  ✓   2 [trading-terminal] › tests/browser/trading-terminal-p4.spec.ts:214:3 › T02 layout, panel frames, and persistence › T02 keeps one scroll owner and default proportions at three viewports (1.5s)
+  ✓   3 [trading-terminal] › tests/browser/trading-terminal-p4.spec.ts:242:3 › T02 layout, panel frames, and persistence › T02 clamps every split to its documented minimum (2.2s)
+  ✓   1 [trading-terminal] › tests/browser/trading-terminal-p4.spec.ts:191:3 › T01 toolbar, symbol picker, and view menu › T01 pause stops the automatic stream and resume restarts it (2.4s)
+  ✓   4 [trading-terminal] › tests/browser/trading-terminal-p4.spec.ts:132:3 › T01 toolbar, symbol picker, and view menu › T01 exposes brand, actions, keyboard traversal, search, refresh, and pause (2.5s)
+  ✓   5 [trading-terminal] › tests/browser/trading-terminal-p4.spec.ts:265:3 › T02 layout, panel frames, and persistence › T02 persists a valid layout and falls back for corrupted or old versions (1.7s)
+  ✓   6 [trading-terminal] › tests/browser/trading-terminal-p4.spec.ts:319:3 › T03 watchlist › T03 selects with pointer and keyboard and keeps the change tone independent (1.3s)
+  ✓   7 [trading-terminal] › tests/browser/trading-terminal-p4.spec.ts:390:3 › T03 watchlist › T03 stays stable under 250 ms updates and at 200 px width (1.9s)
+  ✓   8 [trading-terminal] › tests/browser/trading-terminal-p4.spec.ts:417:3 › T04 chart › T04 syncs text and accessible name and survives the minimum height (1.9s)
+  ✓   9 [trading-terminal] › tests/browser/trading-terminal-p4.spec.ts:449:3 › T05 order book › T05 keeps side labels, precision, spread, and the last level reachable (1.3s)
+  ✓  12 [trading-terminal] › tests/browser/trading-terminal-p4.spec.ts:619:3 › T06 order entry › T06 CSS zoom stress keeps the minimum panel reachable (1.5s)
+  ✓  13 [trading-terminal] › tests/browser/trading-terminal-p4.spec.ts:651:3 › T06 order entry › T06 stays operable at real browser 200% page zoom (640×400 CSS px, DPR 2) (2.0s)
+  ✓  11 [trading-terminal] › tests/browser/trading-terminal-p4.spec.ts:566:3 › T06 order entry › T06 cancels, confirms once, and keeps toast, orders, and log in sync (2.4s)
+  ✓  10 [trading-terminal] › tests/browser/trading-terminal-p4.spec.ts:491:3 › T06 order entry › T06 validates bounds and steps without opening a confirmation (3.5s)
+  ✓  15 [trading-terminal] › tests/browser/trading-terminal-p4.spec.ts:798:3 › T07 blotter and order detail › T07 opens the detail drawer with row data and restores focus (768ms)
+  ✓  14 [trading-terminal] › tests/browser/trading-terminal-p4.spec.ts:713:3 › T07 blotter and order detail › T07 defaults to Positions and swaps tabs with a 32 px seven-column grid (2.8s)
+  ✓  16 [trading-terminal] › tests/browser/trading-terminal-p4.spec.ts:829:3 › T07 blotter and order detail › T07 renders a real empty Orders grid with the empty-orders fixture (2.1s)
+  ✓  17 [trading-terminal] › tests/browser/trading-terminal-p4.spec.ts:858:3 › T08 positions and PnL › T08 keeps money formatting, tones, live marks, and the empty state (2.8s)
+  ✓  19 [trading-terminal] › tests/browser/trading-terminal-p4.spec.ts:945:3 › T09 activity log › T09 wraps long bilingual messages without disturbing another region (1.1s)
+  ✓  20 [trading-terminal] › tests/browser/trading-terminal-p4.spec.ts:966:3 › T10 strategy settings › T10 edits fields, opens Advanced, cancels without events, then saves (1.6s)
+  ✓  18 [trading-terminal] › tests/browser/trading-terminal-p4.spec.ts:914:3 › T09 activity log › T09 logs one refresh per entry point, none for Tick, and caps at 100 (3.9s)
+  ✓  21 [trading-terminal] › tests/browser/trading-terminal-p4.spec.ts:1013:3 › T11 status bar › T11 distinguishes live, paused, and static at 1280 and 1440 (2.1s)
+  ✓  22 [trading-terminal] › tests/browser/trading-terminal-p4.spec.ts:1047:3 › T12 skins, densities, and widget probes › T12 applies query precedence, persists only explicit switches, and keeps company (2.1s)
+  ✓  25 [trading-terminal] › tests/browser/trading-terminal-p4.spec.ts:1151:3 › T12 skins, densities, and widget probes › T12 combines static, empty, and fixture parameters without losing the skin (553ms)
+  ✓  24 [trading-terminal] › tests/browser/trading-terminal-p4.spec.ts:1131:3 › T12 skins, densities, and widget probes › T12 keeps buy/sell hover and focus and the company override intact (1.2s)
+  ✓  26 [trading-terminal] › tests/browser/trading-terminal-p4.spec.ts:1167:3 › C demo flow › C captures the complete static state set (2.6s)
+  ✓  23 [trading-terminal] › tests/browser/trading-terminal-p4.spec.ts:1090:3 › T12 skins, densities, and widget probes › T12 renders all nine widget probes with the same skin and density contract (6.5s)
+  ✓  27 [trading-terminal] › tests/browser/trading-terminal-p4.spec.ts:1238:3 › D demo flow › D switches symbol, pauses, ticks, resumes, cancels, confirms, and resets layout (8.8s)
+
+  27 passed (29.5s)

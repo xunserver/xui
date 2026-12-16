@@ -19,7 +19,15 @@ function lcg(seed: number): () => number {
   }
 }
 
-export function createSeed(): SeedData {
+export interface SeedOptions {
+  /**
+   * Demo-only fixture: start the blotter with zero simulated orders while
+   * keeping the deterministic quotes, positions, and activity untouched.
+   */
+  emptyOrders?: boolean
+}
+
+export function createSeed(options: SeedOptions = {}): SeedData {
   const random = lcg(20261207)
   const quotes: Quote[] = INSTRUMENTS.map((instrument, index) => {
     const change = Number(((random() - 0.5) * instrument.price * 0.02).toFixed(2))
@@ -54,7 +62,7 @@ export function createSeed(): SeedData {
     },
   )
 
-  const orders: Order[] = Array.from({ length: 200 }, (_, index) => {
+  const orders: Order[] = (options.emptyOrders === true ? [] : Array.from({ length: 200 }, (_, index) => {
     const quote = quotes[index % quotes.length]!
     const side = index % 3 === 0 ? 'sell' : 'buy'
     const quantity = 10 + (index % 9) * 10
@@ -70,7 +78,7 @@ export function createSeed(): SeedData {
       filled: index % 11 === 0 ? quantity : index % 7 === 0 ? Math.floor(quantity / 2) : 0,
       createdAt: 1_700_000_000_000 + index * 60_000,
     }
-  })
+  }))
 
   const activity: ActivityEvent[] = Array.from({ length: 40 }, (_, index) => {
     const quote = quotes[index % quotes.length]!

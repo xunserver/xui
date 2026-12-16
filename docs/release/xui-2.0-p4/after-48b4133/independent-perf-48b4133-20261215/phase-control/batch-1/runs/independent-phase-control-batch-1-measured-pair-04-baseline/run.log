@@ -1,0 +1,9 @@
+# runId=independent-phase-control-batch-1-measured-pair-04-baseline
+# sourceSha=5d2ce999990d53d77396937b6df602fb64682de9
+# fixture=/var/tmp/xui-p4-81-baseline-5d2ce99-20261214/fixture-dist
+# startedAt=2026-12-15T22:02:10.476Z
+# endedAt=2026-12-15T22:02:27.664Z
+# loadavgBefore=0.79 0.99 1.1
+# loadavgAfter=0.62 0.94 1.08
+# browser=Playwright Chromium 140.0.7339.16
+# error=

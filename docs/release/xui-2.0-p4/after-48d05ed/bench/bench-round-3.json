@@ -1,0 +1,45 @@
+{
+  "scenarioVersion": 1,
+  "generatedAt": "2026-12-15T13:50:00.596Z",
+  "node": "v24.21.0",
+  "platform": "linux-x64",
+  "scenario": {
+    "logicalRows": 100000,
+    "columns": 12,
+    "rowHeight": 28,
+    "cellComplexity": "text + number, no nested widgets",
+    "visibleViewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "overscan": 8,
+    "updateRatePerSecond": 30,
+    "updatedCellRatio": 0.2,
+    "sortingMode": "local single-column numeric",
+    "filteringMode": "none",
+    "hardwareBaseline": "GitHub Actions ubuntu-24.04, Node 22, 2 vCPU; local reference recorded in baseline.json",
+    "timingTolerance": 0.5,
+    "runs": 5,
+    "warmupRuns": 2,
+    "realtimeKeys": 1000,
+    "realtimeColumns": 2
+  },
+  "calibrationMs": 14.56380999999999,
+  "sortMs": 32.68501100000003,
+  "sortedInteractionMs": 1.4977740000000495,
+  "columnModelMs": 29.640874999999937,
+  "virtualizerMs": 142.9970699999999,
+  "framePublishMs": 0.34739300000001094,
+  "mountedRows": 41,
+  "visibleCells": 492,
+  "realtimeSubscriptions": 82,
+  "frameSubscriptions": 1000,
+  "updatesPerKeyPerFrame": 1,
+  "normalized": {
+    "sortMs": 1.9886245185952898,
+    "sortedInteractionMs": 0.10102071489071765,
+    "columnModelMs": 1.9030690378804629,
+    "virtualizerMs": 9.148069454309104,
+    "framePublishMs": 0.02209029273918186
+  }
+}

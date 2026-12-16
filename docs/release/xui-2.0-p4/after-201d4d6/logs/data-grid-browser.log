@@ -1,0 +1,87 @@
+[WARN] The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
+[1A[2K[WebServer] [playwright] vite-react pid=2441960 http://127.0.0.1:7173
+
+[1A[2K[WebServer] [43m[33m[[39m[49m[43m[30mWARN[39m[49m[43m[33m][39m[49m The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
+
+[1A[2K[WebServer]   [32m➜[39m  [1mLocal[22m:   [36mhttp://127.0.0.1:[1m7173[22m/[39m
+
+[1A[2K[WebServer] [playwright] no-tailwind pid=2442057 http://127.0.0.1:7174
+
+[1A[2K[WebServer] [43m[33m[[39m[49m[43m[30mWARN[39m[49m[43m[33m][39m[49m The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
+
+[1A[2K[WebServer]   [32m➜[39m  [1mLocal[22m:   [36mhttp://127.0.0.1:[1m7174[22m/[39m
+
+[1A[2K[WebServer] [playwright] company-theme pid=2442320 http://127.0.0.1:7175
+
+[1A[2K[WebServer] [43m[33m[[39m[49m[43m[30mWARN[39m[49m[43m[33m][39m[49m The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
+
+[1A[2K[WebServer]   [32m➜[39m  [1mLocal[22m:   [36mhttp://127.0.0.1:[1m7175[22m/[39m
+
+[1A[2K[WebServer] [playwright] visual-theme pid=2442463 http://127.0.0.1:7176
+
+[1A[2K[WebServer] [43m[33m[[39m[49m[43m[30mWARN[39m[49m[43m[33m][39m[49m The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
+
+[1A[2K[WebServer]   [32m➜[39m  [1mLocal[22m:   [36mhttp://127.0.0.1:[1m7176[22m/[39m
+
+[1A[2K[WebServer] [playwright] visual-theme-dev pid=2442538 http://127.0.0.1:8176
+
+[1A[2K[WebServer] [43m[33m[[39m[49m[43m[30mWARN[39m[49m[43m[33m][39m[49m The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
+
+[1A[2K[WebServer] 
+[WebServer]   [32m[1mVITE[22m v7.1.12[39m  [2mready in [0m[1m118[22m[2m[0m ms[22m
+[WebServer] 
+
+[1A[2K[WebServer]   [32m➜[39m  [1mLocal[22m:   [36mhttp://127.0.0.1:[1m8176[22m/[39m
+
+[1A[2K[WebServer] [playwright] trading-terminal pid=2442763 http://127.0.0.1:7180
+
+[1A[2K[WebServer] [43m[33m[[39m[49m[43m[30mWARN[39m[49m[43m[33m][39m[49m The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
+
+[1A[2K[WebServer]   [32m➜[39m  [1mLocal[22m:   [36mhttp://127.0.0.1:[1m7180[22m/[39m
+
+[1A[2K[WebServer] [playwright] next-rsc pid=2442914 http://127.0.0.1:6100
+
+[1A[2K[WebServer] [43m[33m[[39m[49m[43m[30mWARN[39m[49m[43m[33m][39m[49m The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
+
+[1A[2K[WebServer] [1m[38;2;173;127;168m▲ Next.js 16.5.0[39m[22m
+
+[1A[2K[WebServer] - Local:         http://127.0.0.1:6100
+[WebServer] - Network:       http://127.0.0.1:6100
+
+[1A[2K[WebServer] [32m[1m✓[22m[39m Ready in 126ms
+
+[1A[2K[WebServer] [32m[1m✓[22m[39m Running next.config.ts took 30ms
+
+[1A[2K[WebServer] [playwright] docs pid=2442973 http://127.0.0.1:7190
+
+[1A[2K[WebServer] [43m[33m[[39m[49m[43m[30mWARN[39m[49m[43m[33m][39m[49m The following settings in the global config file ("/home/xun/.config/pnpm/config.yaml") are not recognized by this version of pnpm and were ignored: "globalPackagesConfig" (did you mean "packageConfigs"?), "globalShims" (a pnpm v12 setting).
+
+[1A[2K[WebServer]   [32m➜[39m  [1mLocal[22m:   [36mhttp://127.0.0.1:[1m7190[22m/[39m
+
+
+Running 23 tests using 4 workers
+
+[1A[2K[1/23] [vite-react] › tests/browser/data-grid.spec.ts:9:3 › Phase 9 DataGrid › virtualizes rows and exposes the full logical row count
+[1A[2K[2/23] [vite-react] › tests/browser/data-grid.spec.ts:57:3 › Phase 9 DataGrid › navigates cells with the keyboard and activates rows
+[1A[2K[3/23] [vite-react] › tests/browser/data-grid.spec.ts:25:3 › Phase 9 DataGrid › sorts ascending, descending, and back to input order
+[1A[2K[4/23] [vite-react] › tests/browser/data-grid.spec.ts:43:3 › Phase 9 DataGrid › selects rows by click and Space and reports state
+[1A[2K[5/23] [vite-react] › tests/browser/data-grid.spec.ts:77:3 › Phase 9 DataGrid › keeps native activation for header sort buttons
+[1A[2K[6/23] [vite-react] › tests/browser/data-grid.spec.ts:91:3 › Phase 9 DataGrid › keeps native activation for controls inside cells without selecting the row
+[1A[2K[7/23] [vite-react] › tests/browser/data-grid.spec.ts:106:3 › Phase 9 DataGrid › does not paint a focus ring before a cell receives focus
+[1A[2K[8/23] [vite-react] › tests/browser/data-grid.spec.ts:115:3 › Phase 9 DataGrid › applies a hover background from semantic tokens
+[1A[2K[9/23] [vite-react] › tests/browser/data-grid.spec.ts:125:3 › Phase 9 DataGrid › keeps a cell tab stop after scrolling far down
+[1A[2K[10/23] [vite-react] › tests/browser/data-grid.spec.ts:157:3 › Phase 9 DataGrid › resizes a column from the header handle
+[1A[2K[11/23] [vite-react] › tests/browser/data-grid.spec.ts:183:3 › Phase 9 DataGrid › pins a column and keeps it at the viewport edge while scrolling
+[1A[2K[12/23] [vite-react] › tests/browser/data-grid.spec.ts:203:3 › Phase 9 DataGrid › reorders columns by dragging a header
+[1A[2K[13/23] [vite-react] › tests/browser/data-grid.spec.ts:212:3 › Phase 9 DataGrid › hides and reorders columns through the state contract
+[1A[2K[14/23] [vite-react] › tests/browser/data-grid.spec.ts:223:3 › Phase 9 DataGrid › drives cells from an app-owned store with per-cell subscriptions
+[1A[2K[15/23] [vite-react] › tests/browser/data-grid.spec.ts:248:1 › resize handles expose ARIA values and resize with the keyboard
+[1A[2K[16/23] [vite-react] › tests/browser/data-grid.spec.ts:268:1 › does not leave a focused ghost after a row is virtualized away
+[1A[2K[17/23] [vite-react] › tests/browser/data-grid.spec.ts:288:1 › keeps one body tab stop and leaves header handles separate in an empty grid
+[1A[2K[18/23] [vite-react] › tests/browser/data-grid.spec.ts:314:1 › keeps one grid tab stop when rows exist and reaches header controls with the keyboard
+[1A[2K[19/23] [vite-react] › tests/browser/data-grid.spec.ts:356:3 › Phase 9 DataGrid P4 visual contracts › uses compact header typography, 8px cell padding, subtle dividers, and row heights independent of density
+[1A[2K[20/23] [vite-react] › tests/browser/data-grid.spec.ts:414:3 › Phase 9 DataGrid P4 visual contracts › aligns header sort text with body cells and keeps sort, drag, and resize targets separate
+[1A[2K[21/23] [vite-react] › tests/browser/data-grid.spec.ts:491:3 › Phase 9 DataGrid P4 visual contracts › scrolls keyboard focus into view horizontally and below the sticky header
+[1A[2K[22/23] [vite-react] › tests/browser/data-grid.spec.ts:534:3 › Phase 9 DataGrid P4 visual contracts › keeps pinned and selected surfaces continuous and places the marker below the sticky header
+[1A[2K[23/23] [vite-react] › tests/browser/data-grid.spec.ts:582:1 › restores native AX names, roles, and row indices for large-overscan offscreen rows after scroll and keyboard focus
+[1A[2K  23 passed (14.9s)

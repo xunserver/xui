@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "kind": "round5-surface-captures",
+  "productSha": "201d4d61ff62760d5207703643caf889e8c4814f",
+  "capturedAt": "2026-12-15T18:57:56.774Z",
+  "browserVersion": "140.0.7339.16",
+  "docsBase": "http://127.0.0.1:14820",
+  "terminalBase": "http://127.0.0.1:14821",
+  "viewport": {
+    "width": 1440,
+    "height": 900,
+    "deviceScaleFactor": 1
+  },
+  "shots": [
+    {
+      "file": "r5-docs-stress-top-1440x900.png",
+      "bytes": 225695,
+      "sha256": "660675881487b0863245e382e93afaba7764678bb3c7d187a13e632d7370a895"
+    },
+    {
+      "file": "r5-docs-stress-middle-1440x900.png",
+      "bytes": 220225,
+      "sha256": "f694aa2f8730937fe78bcc183c8305e4e7821354fd7dece9eb28e716e832e18a"
+    },
+    {
+      "file": "r5-docs-stress-last-1440x900.png",
+      "bytes": 221716,
+      "sha256": "bffed6ec14c1522236e560a4553ce0fbd03945c4a81e15d95d1206dde15853af"
+    },
+    {
+      "file": "r5-docs-stress-focus-1440x900.png",
+      "bytes": 221473,
+      "sha256": "baaaeb737069ccd1a99c33805b238758a7d817d844e6b1b960b0c6e54f8e59cf"
+    },
+    {
+      "file": "r5-docs-scene-a-top-1440x900.png",
+      "bytes": 86821,
+      "sha256": "3267ff9779b83884979617ee1e1cbd059a4c514ff6551303e7253add1c7c5781"
+    },
+    {
+      "file": "r5-terminal-orders-trading-dark-1440x900.png",
+      "bytes": 138022,
+      "sha256": "8906deabce05c5f9b916db09b55e63fba47bf54f93edf1ad9359f5ebee09be8c"
+    },
+    {
+      "file": "r5-terminal-orders-company-1440x900.png",
+      "bytes": 136427,
+      "sha256": "bd1808643eba475341752839441e2522c9bd6fac043e09a13c2927ee88abeaea"
+    }
+  ],
+  "checks": [
+    {
+      "name": "docs-stress-visible-cv",
+      "mountedRows": 31,
+      "cvAutoRows": 8,
+      "cvVisibleRows": 23
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": []
+}

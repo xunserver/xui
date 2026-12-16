@@ -1,0 +1,2557 @@
+{
+  "schemaVersion": 3,
+  "kind": "drag-trace-v6-batch",
+  "label": "r6-first-frame-controls-4-blocks",
+  "mode": "controls",
+  "startedAt": "2026-12-15T20:29:56.300Z",
+  "endedAt": "2026-12-15T20:36:11.836Z",
+  "gitHeadAtStart": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+  "gitHeadAtEnd": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+  "driver": {
+    "file": "drag-trace-batch-r6.mjs",
+    "sha256": "275564ccf68ff9fff743bc3e839296307459c399530bf29b723e8a688e43b86f"
+  },
+  "probe": {
+    "file": "drag-trace-probe-r6.mjs",
+    "sha256": "1dab45a8b0121a0538fa99f405e97cbdc631897aaf21cb8359ef53cc69986ae8"
+  },
+  "command": {
+    "argv": [
+      "--label",
+      "r6-first-frame-controls-4-blocks",
+      "--outDir",
+      "docs/release/xui-2.0-p4/after-48b4133/drag-trace/controls",
+      "--mode",
+      "controls",
+      "--baselineUrl",
+      "http://127.0.0.1:14910/?mode=perf",
+      "--afterUrl",
+      "http://127.0.0.1:14917/?mode=perf",
+      "--baselineFixture",
+      "/var/tmp/xui-p4-81-baseline-5d2ce99-20261214/fixture-dist",
+      "--afterFixture",
+      "/var/tmp/xui-p4-after-48b4133/fixture-dist",
+      "--oldUrl",
+      "http://127.0.0.1:14915/?mode=perf",
+      "--oldFixture",
+      "/var/tmp/xui-p4-after-201d4d6/fixture-dist",
+      "--oldSha",
+      "201d4d61ff62760d5207703643caf889e8c4814f",
+      "--currentUrl",
+      "http://127.0.0.1:14918/?mode=perf",
+      "--currentFixture",
+      "/var/tmp/xui-p4-after-48d05ed/fixture-dist",
+      "--currentSha",
+      "48d05edcd0c555a7f1faae5fdec7cc28db447580",
+      "--fixtureSource",
+      "/var/tmp/xui-p4-after-48d05ed/fixture-source",
+      "--baselineSha",
+      "5d2ce999990d53d77396937b6df602fb64682de9",
+      "--afterSha",
+      "48b41337e20c3676979a49cc5ad8281fac9299c7",
+      "--blocks",
+      "4"
+    ],
+    "taskset": "0-3",
+    "rawTrace": "brotli(JSON.stringify({traceEvents})) per trace-on round; trace-off rounds record liveness/frame/longtask proxies only"
+  },
+  "sourceShas": {
+    "baseline": "5d2ce999990d53d77396937b6df602fb64682de9",
+    "after": "48b41337e20c3676979a49cc5ad8281fac9299c7"
+  },
+  "fixture": {
+    "baselineDist": "/var/tmp/xui-p4-81-baseline-5d2ce99-20261214/fixture-dist",
+    "afterDist": "/var/tmp/xui-p4-after-48b4133/fixture-dist",
+    "source": "/var/tmp/xui-p4-after-48d05ed/fixture-source",
+    "baseline": {
+      "url": "http://127.0.0.1:14910/?mode=perf",
+      "fixture": "/var/tmp/xui-p4-81-baseline-5d2ce99-20261214/fixture-dist",
+      "mainJsSha256": "1009d7e5b9170b20bdd1935c9e8dc4982e7ffd86d725d4c9355dc78a5f116462",
+      "mainCssSha256": "43e83964fc8da35fc7931b093fc5d24d1d90a09c7690e74cf4f3bc33c5eb3195",
+      "sourceSha": "5d2ce999990d53d77396937b6df602fb64682de9"
+    },
+    "fixed": {
+      "url": "http://127.0.0.1:14917/?mode=perf",
+      "fixture": "/var/tmp/xui-p4-after-48b4133/fixture-dist",
+      "mainJsSha256": "b7a60996b51c914d49b45884c24fd2ad770a03faa5700395a33dcb0a207ebc5e",
+      "mainCssSha256": "e65ae7f2e01e5345116e2c7253aaabff24b5ffc3ca5a16be4483c816756dac00",
+      "sourceSha": "48b41337e20c3676979a49cc5ad8281fac9299c7"
+    },
+    "old": {
+      "url": "http://127.0.0.1:14915/?mode=perf",
+      "fixture": "/var/tmp/xui-p4-after-201d4d6/fixture-dist",
+      "mainJsSha256": "a4ed5ef66d270557a282a2c2231bb614122364bccbb6bf8ba408387ec7448c61",
+      "mainCssSha256": "e65ae7f2e01e5345116e2c7253aaabff24b5ffc3ca5a16be4483c816756dac00",
+      "sourceSha": "201d4d61ff62760d5207703643caf889e8c4814f"
+    },
+    "current": {
+      "url": "http://127.0.0.1:14918/?mode=perf",
+      "fixture": "/var/tmp/xui-p4-after-48d05ed/fixture-dist",
+      "mainJsSha256": "ccd6677e42701308382ba0d19350448a64892c42b5507054ee92e8510df42f9d",
+      "mainCssSha256": "c34d17130efc8cf6593a618cd5d524499ba3d01064a79ec993bec3f778127658",
+      "sourceSha": "48d05edcd0c555a7f1faae5fdec7cc28db447580"
+    }
+  },
+  "baselineUrl": "http://127.0.0.1:14910/?mode=perf",
+  "afterUrl": "http://127.0.0.1:14917/?mode=perf",
+  "expectedRounds": 48,
+  "order": [
+    {
+      "sequence": 1,
+      "file": "r6-control-block-01-1-baseline-natural-d3-on.json",
+      "fileSha256": "98f644b5b3313c3fdf436930ee8d64f6c288e2236688d83ae14aa1e71292834c",
+      "traceFile": "traces/r6-control-block-01-1-baseline-natural-d3-on.json.br",
+      "traceFileSha256": "18928faf42dd218ec81f3d8e0ff096cdc70e07dff9b43d5e69a43e78e4baba2e",
+      "rawTrace": {
+        "file": "r6-control-block-01-1-baseline-natural-d3-on.json.br",
+        "sha256": "18928faf42dd218ec81f3d8e0ff096cdc70e07dff9b43d5e69a43e78e4baba2e",
+        "compressedBytes": 1294501,
+        "uncompressedBytes": 25282526,
+        "eventCount": 125978,
+        "format": "brotli(JSON.stringify({traceEvents}))"
+      },
+      "fixtureKey": "baseline",
+      "variant": "baseline",
+      "condition": "baseline-natural-d3-on",
+      "cssMode": "natural",
+      "scheme": "r6-first-frame-controls-4-blocks",
+      "drags": 3,
+      "traceEnabled": true,
+      "warmup": "none",
+      "pair": 1,
+      "orderPosition": "block-1-position-1-of-12-baseline-natural-d3-on-first",
+      "startedAt": "2026-12-15T20:29:56.587Z",
+      "endedAt": "2026-12-15T20:30:01.317Z",
+      "elapsedMs": 8484,
+      "loadavgBefore": [
+        1.03,
+        1.36,
+        1.43
+      ],
+      "loadavgAfter": [
+        0.95,
+        1.34,
+        1.42
+      ],
+      "productSourceSha": "5d2ce999990d53d77396937b6df602fb64682de9",
+      "workspaceHeadSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+      "fixtureBuildHash": "2d134ad58204d12ddd08ae8a9e76cfffbcd43f7808e264aa02f1268d53cd578c",
+      "targetSummary": {
+        "DIV|x-data-grid-header-cell|9": 60
+      }
+    },
+    {
+      "sequence": 2,
+      "file": "r6-control-block-01-2-baseline-cv-all-d3-on.json",
+      "fileSha256": "5f0f7f83a45c62653f2e1781f24722b5d716b467342deb4605f110fa9d65640d",
+      "traceFile": "traces/r6-control-block-01-2-baseline-cv-all-d3-on.json.br",
+      "traceFileSha256": "d50af3a85632ee9f7c827b6183e314c5dbb265ce3f0c91c68e9debe46aa812fa",
+      "rawTrace": {
+        "file": "r6-control-block-01-2-baseline-cv-all-d3-on.json.br",
+        "sha256": "d50af3a85632ee9f7c827b6183e314c5dbb265ce3f0c91c68e9debe46aa812fa",
+        "compressedBytes": 734849,
+        "uncompressedBytes": 13049489,
+        "eventCount": 63729,
+        "format": "brotli(JSON.stringify({traceEvents}))"
+      },
+      "fixtureKey": "baseline",
+      "variant": "baseline",
+      "condition": "baseline-cv-all-d3-on",
+      "cssMode": "cv-all",
+      "scheme": "r6-first-frame-controls-4-blocks",
+      "drags": 3,
+      "traceEnabled": true,
+      "warmup": "none",
+      "pair": 1,
+      "orderPosition": "block-1-position-2-of-12-baseline-natural-d3-on-first",
+      "startedAt": "2026-12-15T20:30:05.071Z",
+      "endedAt": "2026-12-15T20:30:09.191Z",
+      "elapsedMs": 8534,
+      "loadavgBefore": [
+        0.87,
+        1.31,
+        1.42
+      ],
+      "loadavgAfter": [
+        0.88,
+        1.31,
+        1.41
+      ],
+      "productSourceSha": "5d2ce999990d53d77396937b6df602fb64682de9",
+      "workspaceHeadSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+      "fixtureBuildHash": "2d134ad58204d12ddd08ae8a9e76cfffbcd43f7808e264aa02f1268d53cd578c",
+      "targetSummary": {
+        "DIV|x-data-grid-header-cell|9": 60
+      }
+    },
+    {
+      "sequence": 3,
+      "file": "r6-control-block-01-3-current-natural-d3-on.json",
+      "fileSha256": "6dea6363053bc0890cb80c84d462f88a24c3c7c4adf71cbd61d74a81a950ff07",
+      "traceFile": "traces/r6-control-block-01-3-current-natural-d3-on.json.br",
+      "traceFileSha256": "f6efe73ea5b174437114916e02228c53575406271a9af1a27e68758795f921fd",
+      "rawTrace": {
+        "file": "r6-control-block-01-3-current-natural-d3-on.json.br",
+        "sha256": "f6efe73ea5b174437114916e02228c53575406271a9af1a27e68758795f921fd",
+        "compressedBytes": 842370,
+        "uncompressedBytes": 14962596,
+        "eventCount": 73397,
+        "format": "brotli(JSON.stringify({traceEvents}))"
+      },
+      "fixtureKey": "current",
+      "variant": "baseline",
+      "condition": "current-natural-d3-on",
+      "cssMode": "natural",
+      "scheme": "r6-first-frame-controls-4-blocks",
+      "drags": 3,
+      "traceEnabled": true,
+      "warmup": "none",
+      "pair": 1,
+      "orderPosition": "block-1-position-3-of-12-baseline-natural-d3-on-first",
+      "startedAt": "2026-12-15T20:30:13.671Z",
+      "endedAt": "2026-12-15T20:30:18.474Z",
+      "elapsedMs": 9079,
+      "loadavgBefore": [
+        1.05,
+        1.34,
+        1.42
+      ],
+      "loadavgAfter": [
+        1.05,
+        1.34,
+        1.42
+      ],
+      "productSourceSha": "48d05edcd0c555a7f1faae5fdec7cc28db447580",
+      "workspaceHeadSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+      "fixtureBuildHash": "b78c1e13ee03fcf110fb9794faf575818ffc8247d600cc16c86a4b33760495e2",
+      "targetSummary": {
+        "DIV|x-data-grid-resize-handle|10": 60
+      }
+    },
+    {
+      "sequence": 4,
+      "file": "r6-control-block-01-4-current-cv-off-d3-on.json",
+      "fileSha256": "a56964b51b0746951c69287dddec8e9fa4fa55f655283c50461af2b78b9cfda6",
+      "traceFile": "traces/r6-control-block-01-4-current-cv-off-d3-on.json.br",
+      "traceFileSha256": "4e66c187766e64f8e6744152801d946d5f0d5f57b43d9c2955d87189114ab0c0",
+      "rawTrace": {
+        "file": "r6-control-block-01-4-current-cv-off-d3-on.json.br",
+        "sha256": "4e66c187766e64f8e6744152801d946d5f0d5f57b43d9c2955d87189114ab0c0",
+        "compressedBytes": 1460113,
+        "uncompressedBytes": 28509010,
+        "eventCount": 142505,
+        "format": "brotli(JSON.stringify({traceEvents}))"
+      },
+      "fixtureKey": "current",
+      "variant": "baseline",
+      "condition": "current-cv-off-d3-on",
+      "cssMode": "cv-off",
+      "scheme": "r6-first-frame-controls-4-blocks",
+      "drags": 3,
+      "traceEnabled": true,
+      "warmup": "none",
+      "pair": 1,
+      "orderPosition": "block-1-position-4-of-12-baseline-natural-d3-on-first",
+      "startedAt": "2026-12-15T20:30:22.691Z",
+      "endedAt": "2026-12-15T20:30:27.836Z",
+      "elapsedMs": 8577,
+      "loadavgBefore": [
+        1.53,
+        1.43,
+        1.45
+      ],
+      "loadavgAfter": [
+        1.48,
+        1.42,
+        1.45
+      ],
+      "productSourceSha": "48d05edcd0c555a7f1faae5fdec7cc28db447580",
+      "workspaceHeadSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+      "fixtureBuildHash": "b78c1e13ee03fcf110fb9794faf575818ffc8247d600cc16c86a4b33760495e2",
+      "targetSummary": {
+        "DIV|x-data-grid-resize-handle|10": 60
+      }
+    },
+    {
+      "sequence": 5,
+      "file": "r6-control-block-01-5-old-natural-d3-on.json",
+      "fileSha256": "eced560940c378b24f686da239986ec504659d3ad5cc3e265b4f7401e607cf2f",
+      "traceFile": "traces/r6-control-block-01-5-old-natural-d3-on.json.br",
+      "traceFileSha256": "4a155a0bf1ea1e74e93cd27741dbb013f3c495e777876ef4c71f6e2ee0283540",
+      "rawTrace": {
+        "file": "r6-control-block-01-5-old-natural-d3-on.json.br",
+        "sha256": "4a155a0bf1ea1e74e93cd27741dbb013f3c495e777876ef4c71f6e2ee0283540",
+        "compressedBytes": 1457458,
+        "uncompressedBytes": 27791128,
+        "eventCount": 138554,
+        "format": "brotli(JSON.stringify({traceEvents}))"
+      },
+      "fixtureKey": "old",
+      "variant": "after",
+      "condition": "old-natural-d3-on",
+      "cssMode": "natural",
+      "scheme": "r6-first-frame-controls-4-blocks",
+      "drags": 3,
+      "traceEnabled": true,
+      "warmup": "none",
+      "pair": 1,
+      "orderPosition": "block-1-position-5-of-12-baseline-natural-d3-on-first",
+      "startedAt": "2026-12-15T20:30:31.344Z",
+      "endedAt": "2026-12-15T20:30:36.644Z",
+      "elapsedMs": 8930,
+      "loadavgBefore": [
+        1.93,
+        1.52,
+        1.48
+      ],
+      "loadavgAfter": [
+        3.05,
+        1.76,
+        1.56
+      ],
+      "productSourceSha": "201d4d61ff62760d5207703643caf889e8c4814f",
+      "workspaceHeadSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+      "fixtureBuildHash": "37bcd97e5b75e5f5627c63f17064d9104ee16caf2ed1d4e48e9ff4b56b247fc6",
+      "targetSummary": {
+        "DIV|x-data-grid-resize-handle|10": 60
+      }
+    },
+    {
+      "sequence": 6,
+      "file": "r6-control-block-01-6-old-natural-blank-d3-on.json",
+      "fileSha256": "a7c8e48ce15eee283326de02d2e0e6b0fa2e35a6bfd200b263c4b567f87adb72",
+      "traceFile": "traces/r6-control-block-01-6-old-natural-blank-d3-on.json.br",
+      "traceFileSha256": "4f80b2f0a9933df4ce8df74a8f5d21b1d5450765b0bccd8cf3844c6de662da98",
+      "rawTrace": {
+        "file": "r6-control-block-01-6-old-natural-blank-d3-on.json.br",
+        "sha256": "4f80b2f0a9933df4ce8df74a8f5d21b1d5450765b0bccd8cf3844c6de662da98",
+        "compressedBytes": 1413976,
+        "uncompressedBytes": 27501955,
+        "eventCount": 137451,
+        "format": "brotli(JSON.stringify({traceEvents}))"
+      },
+      "fixtureKey": "old",
+      "variant": "after",
+      "condition": "old-natural-blank-d3-on",
+      "cssMode": "natural",
+      "scheme": "r6-first-frame-controls-4-blocks",
+      "drags": 3,
+      "traceEnabled": true,
+      "warmup": "blank",
+      "pair": 1,
+      "orderPosition": "block-1-position-6-of-12-baseline-natural-d3-on-first",
+      "startedAt": "2026-12-15T20:30:40.211Z",
+      "endedAt": "2026-12-15T20:30:45.581Z",
+      "elapsedMs": 8984,
+      "loadavgBefore": [
+        2.81,
+        1.73,
+        1.55
+      ],
+      "loadavgAfter": [
+        2.82,
+        1.75,
+        1.56
+      ],
+      "productSourceSha": "201d4d61ff62760d5207703643caf889e8c4814f",
+      "workspaceHeadSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+      "fixtureBuildHash": "37bcd97e5b75e5f5627c63f17064d9104ee16caf2ed1d4e48e9ff4b56b247fc6",
+      "targetSummary": {
+        "DIV|x-data-grid-resize-handle|10": 60
+      }
+    },
+    {
+      "sequence": 7,
+      "file": "r6-control-block-01-7-fixed-natural-d3-on.json",
+      "fileSha256": "f4b792b7a026e268f42d9c2edfcb825a63ba1b78ad541aa3c274481c5d4c4e42",
+      "traceFile": "traces/r6-control-block-01-7-fixed-natural-d3-on.json.br",
+      "traceFileSha256": "68ade39987536a47bdbecd306cb74a0bc88084cbadfed3f0b5335db9b7f2c790",
+      "rawTrace": {
+        "file": "r6-control-block-01-7-fixed-natural-d3-on.json.br",
+        "sha256": "68ade39987536a47bdbecd306cb74a0bc88084cbadfed3f0b5335db9b7f2c790",
+        "compressedBytes": 1270393,
+        "uncompressedBytes": 24473185,
+        "eventCount": 122101,
+        "format": "brotli(JSON.stringify({traceEvents}))"
+      },
+      "fixtureKey": "fixed",
+      "variant": "after",
+      "condition": "fixed-natural-d3-on",
+      "cssMode": "natural",
+      "scheme": "r6-first-frame-controls-4-blocks",
+      "drags": 3,
+      "traceEnabled": true,
+      "warmup": "none",
+      "pair": 1,
+      "orderPosition": "block-1-position-7-of-12-baseline-natural-d3-on-first",
+      "startedAt": "2026-12-15T20:30:49.204Z",
+      "endedAt": "2026-12-15T20:30:54.014Z",
+      "elapsedMs": 8564,
+      "loadavgBefore": [
+        2.6,
+        1.72,
+        1.55
+      ],
+      "loadavgAfter": [
+        2.71,
+        1.76,
+        1.56
+      ],
+      "productSourceSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+      "workspaceHeadSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+      "fixtureBuildHash": "a3d441cf922f444b5e20c18a43fd1da2546eea2d75f7fd4a5612b4b97c982bfe",
+      "targetSummary": {
+        "DIV|x-data-grid-resize-handle|10": 60
+      }
+    },
+    {
+      "sequence": 8,
+      "file": "r6-control-block-01-8-fixed-natural-blank-d3-on.json",
+      "fileSha256": "916ca43307b5667d6edeb8502aaf00985268a7c6303420911bb4930b5e305f07",
+      "traceFile": "traces/r6-control-block-01-8-fixed-natural-blank-d3-on.json.br",
+      "traceFileSha256": "81d936902d2d2754062ced4588013def8feeaedaa926fd9f85ff281b830a99d9",
+      "rawTrace": {
+        "file": "r6-control-block-01-8-fixed-natural-blank-d3-on.json.br",
+        "sha256": "81d936902d2d2754062ced4588013def8feeaedaa926fd9f85ff281b830a99d9",
+        "compressedBytes": 1269972,
+        "uncompressedBytes": 24481816,
+        "eventCount": 122109,
+        "format": "brotli(JSON.stringify({traceEvents}))"
+      },
+      "fixtureKey": "fixed",
+      "variant": "after",
+      "condition": "fixed-natural-blank-d3-on",
+      "cssMode": "natural",
+      "scheme": "r6-first-frame-controls-4-blocks",
+      "drags": 3,
+      "traceEnabled": true,
+      "warmup": "blank",
+      "pair": 1,
+      "orderPosition": "block-1-position-8-of-12-baseline-natural-d3-on-first",
+      "startedAt": "2026-12-15T20:30:57.769Z",
+      "endedAt": "2026-12-15T20:31:02.941Z",
+      "elapsedMs": 8932,
+      "loadavgBefore": [
+        2.71,
+        1.76,
+        1.56
+      ],
+      "loadavgAfter": [
+        2.49,
+        1.73,
+        1.55
+      ],
+      "productSourceSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+      "workspaceHeadSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+      "fixtureBuildHash": "a3d441cf922f444b5e20c18a43fd1da2546eea2d75f7fd4a5612b4b97c982bfe",
+      "targetSummary": {
+        "DIV|x-data-grid-resize-handle|10": 60
+      }
+    },
+    {
+      "sequence": 9,
+      "file": "r6-control-block-01-9-fixed-cv-all-d3-on.json",
+      "fileSha256": "358f0104495eff202b9ce8c348ad99447f0eb7e804997dc4a40afa426e59da2b",
+      "traceFile": "traces/r6-control-block-01-9-fixed-cv-all-d3-on.json.br",
+      "traceFileSha256": "81e59c7d06957b6e6e32a5a6f2f213abeff655b5bb1f3d18815dd299c07728c4",
+      "rawTrace": {
+        "file": "r6-control-block-01-9-fixed-cv-all-d3-on.json.br",
+        "sha256": "81e59c7d06957b6e6e32a5a6f2f213abeff655b5bb1f3d18815dd299c07728c4",
+        "compressedBytes": 718983,
+        "uncompressedBytes": 12874544,
+        "eventCount": 62965,
+        "format": "brotli(JSON.stringify({traceEvents}))"
+      },
+      "fixtureKey": "fixed",
+      "variant": "after",
+      "condition": "fixed-cv-all-d3-on",
+      "cssMode": "cv-all",
+      "scheme": "r6-first-frame-controls-4-blocks",
+      "drags": 3,
+      "traceEnabled": true,
+      "warmup": "none",
+      "pair": 1,
+      "orderPosition": "block-1-position-9-of-12-baseline-natural-d3-on-first",
+      "startedAt": "2026-12-15T20:31:06.703Z",
+      "endedAt": "2026-12-15T20:31:10.918Z",
+      "elapsedMs": 8596,
+      "loadavgBefore": [
+        2.29,
+        1.7,
+        1.54
+      ],
+      "loadavgAfter": [
+        2.19,
+        1.69,
+        1.54
+      ],
+      "productSourceSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+      "workspaceHeadSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+      "fixtureBuildHash": "a3d441cf922f444b5e20c18a43fd1da2546eea2d75f7fd4a5612b4b97c982bfe",
+      "targetSummary": {
+        "DIV|x-data-grid-resize-handle|10": 60
+      }
+    },
+    {
+      "sequence": 10,
+      "file": "r6-control-block-01-10-fixed-cv-off-d3-on.json",
+      "fileSha256": "5a2b299f194fe2aea30f456685947d1cdb428eddb3ac30ad6b230b3a84961621",
+      "traceFile": "traces/r6-control-block-01-10-fixed-cv-off-d3-on.json.br",
+      "traceFileSha256": "07aff17412e8b52e0ad6a653f05786cc036c4e1a2f57d5ef4b5dbca09bcbd259",
+      "rawTrace": {
+        "file": "r6-control-block-01-10-fixed-cv-off-d3-on.json.br",
+        "sha256": "07aff17412e8b52e0ad6a653f05786cc036c4e1a2f57d5ef4b5dbca09bcbd259",
+        "compressedBytes": 1316508,
+        "uncompressedBytes": 25499518,
+        "eventCount": 127181,
+        "format": "brotli(JSON.stringify({traceEvents}))"
+      },
+      "fixtureKey": "fixed",
+      "variant": "after",
+      "condition": "fixed-cv-off-d3-on",
+      "cssMode": "cv-off",
+      "scheme": "r6-first-frame-controls-4-blocks",
+      "drags": 3,
+      "traceEnabled": true,
+      "warmup": "none",
+      "pair": 1,
+      "orderPosition": "block-1-position-10-of-12-baseline-natural-d3-on-first",
+      "startedAt": "2026-12-15T20:31:15.318Z",
+      "endedAt": "2026-12-15T20:31:20.220Z",
+      "elapsedMs": 8615,
+      "loadavgBefore": [
+        2.01,
+        1.66,
+        1.53
+      ],
+      "loadavgAfter": [
+        1.85,
+        1.63,
+        1.53
+      ],
+      "productSourceSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+      "workspaceHeadSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+      "fixtureBuildHash": "a3d441cf922f444b5e20c18a43fd1da2546eea2d75f7fd4a5612b4b97c982bfe",
+      "targetSummary": {
+        "DIV|x-data-grid-resize-handle|10": 60
+      }
+    },
+    {
+      "sequence": 11,
+      "file": "r6-control-block-01-11-fixed-natural-d3-off.json",
+      "fileSha256": "da8a50547b8c75cd0ec8de2d537966fd44a435607a2a0562546ec69003435d74",
+      "traceFile": null,
+      "traceFileSha256": null,
+      "rawTrace": null,
+      "fixtureKey": "fixed",
+      "variant": "after",
+      "condition": "fixed-natural-d3-off",
+      "cssMode": "natural",
+      "scheme": "r6-first-frame-controls-4-blocks",
+      "drags": 3,
+      "traceEnabled": false,
+      "warmup": "none",
+      "pair": 1,
+      "orderPosition": "block-1-position-11-of-12-baseline-natural-d3-on-first",
+      "startedAt": "2026-12-15T20:31:23.913Z",
+      "endedAt": "2026-12-15T20:31:27.125Z",
+      "elapsedMs": 3506,
+      "loadavgBefore": [
+        1.7,
+        1.61,
+        1.52
+      ],
+      "loadavgAfter": [
+        1.7,
+        1.61,
+        1.52
+      ],
+      "productSourceSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+      "workspaceHeadSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+      "fixtureBuildHash": "a3d441cf922f444b5e20c18a43fd1da2546eea2d75f7fd4a5612b4b97c982bfe",
+      "targetSummary": {
+        "DIV|x-data-grid-resize-handle|10": 60
+      }
+    },
+    {
+      "sequence": 12,
+      "file": "r6-control-block-01-12-old-natural-d3-off.json",
+      "fileSha256": "b79d50d812a3dfe025eee4a5f70605a04f8f7f33d26225e680683e453cd11277",
+      "traceFile": null,
+      "traceFileSha256": null,
+      "rawTrace": null,
+      "fixtureKey": "old",
+      "variant": "after",
+      "condition": "old-natural-d3-off",
+      "cssMode": "natural",
+      "scheme": "r6-first-frame-controls-4-blocks",
+      "drags": 3,
+      "traceEnabled": false,
+      "warmup": "none",
+      "pair": 1,
+      "orderPosition": "block-1-position-12-of-12-baseline-natural-d3-on-first",
+      "startedAt": "2026-12-15T20:31:27.436Z",
+      "endedAt": "2026-12-15T20:31:30.692Z",
+      "elapsedMs": 3566,
+      "loadavgBefore": [
+        1.7,
+        1.61,
+        1.52
+      ],
+      "loadavgAfter": [
+        1.89,
+        1.65,
+        1.53
+      ],
+      "productSourceSha": "201d4d61ff62760d5207703643caf889e8c4814f",
+      "workspaceHeadSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+      "fixtureBuildHash": "37bcd97e5b75e5f5627c63f17064d9104ee16caf2ed1d4e48e9ff4b56b247fc6",
+      "targetSummary": {
+        "DIV|x-data-grid-resize-handle|10": 60
+      }
+    },
+    {
+      "sequence": 13,
+      "file": "r6-control-block-02-1-old-natural-d3-off.json",
+      "fileSha256": "cfa0e80d3276f88d609c0fb73191bb2b5f5ec85f1af5172e3a04979fe86cb503",
+      "traceFile": null,
+      "traceFileSha256": null,
+      "rawTrace": null,
+      "fixtureKey": "old",
+      "variant": "after",
+      "condition": "old-natural-d3-off",
+      "cssMode": "natural",
+      "scheme": "r6-first-frame-controls-4-blocks",
+      "drags": 3,
+      "traceEnabled": false,
+      "warmup": "none",
+      "pair": 2,
+      "orderPosition": "block-2-position-1-of-12-old-natural-d3-off-first",
+      "startedAt": "2026-12-15T20:31:30.988Z",
+      "endedAt": "2026-12-15T20:31:34.245Z",
+      "elapsedMs": 3552,
+      "loadavgBefore": [
+        1.89,
+        1.65,
+        1.53
+      ],
+      "loadavgAfter": [
+        1.82,
+        1.63,
+        1.53
+      ],
+      "productSourceSha": "201d4d61ff62760d5207703643caf889e8c4814f",
+      "workspaceHeadSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+      "fixtureBuildHash": "37bcd97e5b75e5f5627c63f17064d9104ee16caf2ed1d4e48e9ff4b56b247fc6",
+      "targetSummary": {
+        "DIV|x-data-grid-resize-handle|10": 60
+      }
+    },
+    {
+      "sequence": 14,
+      "file": "r6-control-block-02-2-fixed-natural-d3-off.json",
+      "fileSha256": "20cb40da41ffd4911e4b736e0bf79446ef3fbb81b7d6bdf255f439b3eec0c086",
+      "traceFile": null,
+      "traceFileSha256": null,
+      "rawTrace": null,
+      "fixtureKey": "fixed",
+      "variant": "after",
+      "condition": "fixed-natural-d3-off",
+      "cssMode": "natural",
+      "scheme": "r6-first-frame-controls-4-blocks",
+      "drags": 3,
+      "traceEnabled": false,
+      "warmup": "none",
+      "pair": 2,
+      "orderPosition": "block-2-position-2-of-12-old-natural-d3-off-first",
+      "startedAt": "2026-12-15T20:31:34.545Z",
+      "endedAt": "2026-12-15T20:31:37.762Z",
+      "elapsedMs": 3515,
+      "loadavgBefore": [
+        1.82,
+        1.63,
+        1.53
+      ],
+      "loadavgAfter": [
+        1.82,
+        1.63,
+        1.53
+      ],
+      "productSourceSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+      "workspaceHeadSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+      "fixtureBuildHash": "a3d441cf922f444b5e20c18a43fd1da2546eea2d75f7fd4a5612b4b97c982bfe",
+      "targetSummary": {
+        "DIV|x-data-grid-resize-handle|10": 60
+      }
+    },
+    {
+      "sequence": 15,
+      "file": "r6-control-block-02-3-fixed-cv-off-d3-on.json",
+      "fileSha256": "1393f13320d669b82787c0a69dc893bd9f6409bb74999efde927132c6dd9bbc8",
+      "traceFile": "traces/r6-control-block-02-3-fixed-cv-off-d3-on.json.br",
+      "traceFileSha256": "b345cdb8e0e46f569ced9e363753f5eeb5f08d4ddec053acf2bce6a7342bc30a",
+      "rawTrace": {
+        "file": "r6-control-block-02-3-fixed-cv-off-d3-on.json.br",
+        "sha256": "b345cdb8e0e46f569ced9e363753f5eeb5f08d4ddec053acf2bce6a7342bc30a",
+        "compressedBytes": 1306364,
+        "uncompressedBytes": 25458834,
+        "eventCount": 127073,
+        "format": "brotli(JSON.stringify({traceEvents}))"
+      },
+      "fixtureKey": "fixed",
+      "variant": "after",
+      "condition": "fixed-cv-off-d3-on",
+      "cssMode": "cv-off",
+      "scheme": "r6-first-frame-controls-4-blocks",
+      "drags": 3,
+      "traceEnabled": true,
+      "warmup": "none",
+      "pair": 2,
+      "orderPosition": "block-2-position-3-of-12-old-natural-d3-off-first",
+      "startedAt": "2026-12-15T20:31:38.060Z",
+      "endedAt": "2026-12-15T20:31:42.945Z",
+      "elapsedMs": 8603,
+      "loadavgBefore": [
+        1.82,
+        1.63,
+        1.53
+      ],
+      "loadavgAfter": [
+        2.07,
+        1.69,
+        1.55
+      ],
+      "productSourceSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+      "workspaceHeadSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+      "fixtureBuildHash": "a3d441cf922f444b5e20c18a43fd1da2546eea2d75f7fd4a5612b4b97c982bfe",
+      "targetSummary": {
+        "DIV|x-data-grid-resize-handle|10": 60
+      }
+    },
+    {
+      "sequence": 16,
+      "file": "r6-control-block-02-4-fixed-cv-all-d3-on.json",
+      "fileSha256": "75cba4462d7049d231df16c6f5da0cc9394b99644a57b22d983aa8c4e0735129",
+      "traceFile": "traces/r6-control-block-02-4-fixed-cv-all-d3-on.json.br",
+      "traceFileSha256": "71525c44d235d790cb57f5a664169e48096626ea17838e01c4aaa423bf50b668",
+      "rawTrace": {
+        "file": "r6-control-block-02-4-fixed-cv-all-d3-on.json.br",
+        "sha256": "71525c44d235d790cb57f5a664169e48096626ea17838e01c4aaa423bf50b668",
+        "compressedBytes": 717304,
+        "uncompressedBytes": 12867689,
+        "eventCount": 62952,
+        "format": "brotli(JSON.stringify({traceEvents}))"
+      },
+      "fixtureKey": "fixed",
+      "variant": "after",
+      "condition": "fixed-cv-all-d3-on",
+      "cssMode": "cv-all",
+      "scheme": "r6-first-frame-controls-4-blocks",
+      "drags": 3,
+      "traceEnabled": true,
+      "warmup": "none",
+      "pair": 2,
+      "orderPosition": "block-2-position-4-of-12-old-natural-d3-off-first",
+      "startedAt": "2026-12-15T20:31:46.665Z",
+      "endedAt": "2026-12-15T20:31:50.835Z",
+      "elapsedMs": 8591,
+      "loadavgBefore": [
+        1.91,
+        1.66,
+        1.54
+      ],
+      "loadavgAfter": [
+        1.75,
+        1.63,
+        1.53
+      ],
+      "productSourceSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+      "workspaceHeadSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+      "fixtureBuildHash": "a3d441cf922f444b5e20c18a43fd1da2546eea2d75f7fd4a5612b4b97c982bfe",
+      "targetSummary": {
+        "DIV|x-data-grid-resize-handle|10": 60
+      }
+    },
+    {
+      "sequence": 17,
+      "file": "r6-control-block-02-5-fixed-natural-blank-d3-on.json",
+      "fileSha256": "70a6705bda5b266f8e3534e540776a2832db458d6a763b53a4092c861812d2b0",
+      "traceFile": "traces/r6-control-block-02-5-fixed-natural-blank-d3-on.json.br",
+      "traceFileSha256": "f1806716f1c76e9729068aab657e9d6ae473b706c22493145f16671211046a95",
+      "rawTrace": {
+        "file": "r6-control-block-02-5-fixed-natural-blank-d3-on.json.br",
+        "sha256": "f1806716f1c76e9729068aab657e9d6ae473b706c22493145f16671211046a95",
+        "compressedBytes": 1265039,
+        "uncompressedBytes": 24482438,
+        "eventCount": 122105,
+        "format": "brotli(JSON.stringify({traceEvents}))"
+      },
+      "fixtureKey": "fixed",
+      "variant": "after",
+      "condition": "fixed-natural-blank-d3-on",
+      "cssMode": "natural",
+      "scheme": "r6-first-frame-controls-4-blocks",
+      "drags": 3,
+      "traceEnabled": true,
+      "warmup": "blank",
+      "pair": 2,
+      "orderPosition": "block-2-position-5-of-12-old-natural-d3-off-first",
+      "startedAt": "2026-12-15T20:31:55.261Z",
+      "endedAt": "2026-12-15T20:32:00.442Z",
+      "elapsedMs": 8931,
+      "loadavgBefore": [
+        1.61,
+        1.61,
+        1.52
+      ],
+      "loadavgAfter": [
+        1.72,
+        1.63,
+        1.53
+      ],
+      "productSourceSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+      "workspaceHeadSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+      "fixtureBuildHash": "a3d441cf922f444b5e20c18a43fd1da2546eea2d75f7fd4a5612b4b97c982bfe",
+      "targetSummary": {
+        "DIV|x-data-grid-resize-handle|10": 60
+      }
+    },
+    {
+      "sequence": 18,
+      "file": "r6-control-block-02-6-fixed-natural-d3-on.json",
+      "fileSha256": "8b4b869e0e9af005dcff900e607c847f92f433c2a4156d27a876423a2c2db960",
+      "traceFile": "traces/r6-control-block-02-6-fixed-natural-d3-on.json.br",
+      "traceFileSha256": "0e14488c5b417c46d0ae4949e82d96cc98b7eba6ca62e7a39ecfa02630505bf1",
+      "rawTrace": {
+        "file": "r6-control-block-02-6-fixed-natural-d3-on.json.br",
+        "sha256": "0e14488c5b417c46d0ae4949e82d96cc98b7eba6ca62e7a39ecfa02630505bf1",
+        "compressedBytes": 1264937,
+        "uncompressedBytes": 24464044,
+        "eventCount": 122078,
+        "format": "brotli(JSON.stringify({traceEvents}))"
+      },
+      "fixtureKey": "fixed",
+      "variant": "after",
+      "condition": "fixed-natural-d3-on",
+      "cssMode": "natural",
+      "scheme": "r6-first-frame-controls-4-blocks",
+      "drags": 3,
+      "traceEnabled": true,
+      "warmup": "none",
+      "pair": 2,
+      "orderPosition": "block-2-position-6-of-12-old-natural-d3-off-first",
+      "startedAt": "2026-12-15T20:32:04.194Z",
+      "endedAt": "2026-12-15T20:32:08.963Z",
+      "elapsedMs": 8529,
+      "loadavgBefore": [
+        1.67,
+        1.62,
+        1.53
+      ],
+      "loadavgAfter": [
+        1.61,
+        1.61,
+        1.52
+      ],
+      "productSourceSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+      "workspaceHeadSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+      "fixtureBuildHash": "a3d441cf922f444b5e20c18a43fd1da2546eea2d75f7fd4a5612b4b97c982bfe",
+      "targetSummary": {
+        "DIV|x-data-grid-resize-handle|10": 60
+      }
+    },
+    {
+      "sequence": 19,
+      "file": "r6-control-block-02-7-old-natural-blank-d3-on.json",
+      "fileSha256": "0b178c42ce45c615f12f6ebdc9c5787b53d3967d9c287168b72d5e05341dbfb8",
+      "traceFile": "traces/r6-control-block-02-7-old-natural-blank-d3-on.json.br",
+      "traceFileSha256": "bfa6dc0c3b482b6a7ed62202093dd898832aef310119d27fb8dacaeee9b8e1ea",
+      "rawTrace": {
+        "file": "r6-control-block-02-7-old-natural-blank-d3-on.json.br",
+        "sha256": "bfa6dc0c3b482b6a7ed62202093dd898832aef310119d27fb8dacaeee9b8e1ea",
+        "compressedBytes": 1418037,
+        "uncompressedBytes": 27523422,
+        "eventCount": 137541,
+        "format": "brotli(JSON.stringify({traceEvents}))"
+      },
+      "fixtureKey": "old",
+      "variant": "after",
+      "condition": "old-natural-blank-d3-on",
+      "cssMode": "natural",
+      "scheme": "r6-first-frame-controls-4-blocks",
+      "drags": 3,
+      "traceEnabled": true,
+      "warmup": "blank",
+      "pair": 2,
+      "orderPosition": "block-2-position-7-of-12-old-natural-d3-off-first",
+      "startedAt": "2026-12-15T20:32:12.742Z",
+      "endedAt": "2026-12-15T20:32:18.140Z",
+      "elapsedMs": 8986,
+      "loadavgBefore": [
+        1.61,
+        1.61,
+        1.52
+      ],
+      "loadavgAfter": [
+        1.48,
+        1.58,
+        1.52
+      ],
+      "productSourceSha": "201d4d61ff62760d5207703643caf889e8c4814f",
+      "workspaceHeadSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+      "fixtureBuildHash": "37bcd97e5b75e5f5627c63f17064d9104ee16caf2ed1d4e48e9ff4b56b247fc6",
+      "targetSummary": {
+        "DIV|x-data-grid-resize-handle|10": 60
+      }
+    },
+    {
+      "sequence": 20,
+      "file": "r6-control-block-02-8-old-natural-d3-on.json",
+      "fileSha256": "eeae1984edc0391ccf7570ee0677aab690dd03253b4e015b8327b34b34dcbd63",
+      "traceFile": "traces/r6-control-block-02-8-old-natural-d3-on.json.br",
+      "traceFileSha256": "96f10a84d8f7b5df7a77178a43c622f7eabd3058c002a9f98fdb943538354ac2",
+      "rawTrace": {
+        "file": "r6-control-block-02-8-old-natural-d3-on.json.br",
+        "sha256": "96f10a84d8f7b5df7a77178a43c622f7eabd3058c002a9f98fdb943538354ac2",
+        "compressedBytes": 1445196,
+        "uncompressedBytes": 27566996,
+        "eventCount": 137684,
+        "format": "brotli(JSON.stringify({traceEvents}))"
+      },
+      "fixtureKey": "old",
+      "variant": "after",
+      "condition": "old-natural-d3-on",
+      "cssMode": "natural",
+      "scheme": "r6-first-frame-controls-4-blocks",
+      "drags": 3,
+      "traceEnabled": true,
+      "warmup": "none",
+      "pair": 2,
+      "orderPosition": "block-2-position-8-of-12-old-natural-d3-off-first",
+      "startedAt": "2026-12-15T20:32:21.736Z",
+      "endedAt": "2026-12-15T20:32:26.807Z",
+      "elapsedMs": 8636,
+      "loadavgBefore": [
+        1.36,
+        1.56,
+        1.51
+      ],
+      "loadavgAfter": [
+        1.49,
+        1.58,
+        1.52
+      ],
+      "productSourceSha": "201d4d61ff62760d5207703643caf889e8c4814f",
+      "workspaceHeadSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+      "fixtureBuildHash": "37bcd97e5b75e5f5627c63f17064d9104ee16caf2ed1d4e48e9ff4b56b247fc6",
+      "targetSummary": {
+        "DIV|x-data-grid-resize-handle|10": 60
+      }
+    },
+    {
+      "sequence": 21,
+      "file": "r6-control-block-02-9-current-cv-off-d3-on.json",
+      "fileSha256": "7636cc29909e692522c3d0f3120a52ee6b53924edd0d12a0a9dfd28a7208ef24",
+      "traceFile": "traces/r6-control-block-02-9-current-cv-off-d3-on.json.br",
+      "traceFileSha256": "be1462e4695410412df03b1bc0f1586fd75a85959622510d3a154c5bcdab0a36",
+      "rawTrace": {
+        "file": "r6-control-block-02-9-current-cv-off-d3-on.json.br",
+        "sha256": "be1462e4695410412df03b1bc0f1586fd75a85959622510d3a154c5bcdab0a36",
+        "compressedBytes": 1453879,
+        "uncompressedBytes": 28502488,
+        "eventCount": 142481,
+        "format": "brotli(JSON.stringify({traceEvents}))"
+      },
+      "fixtureKey": "current",
+      "variant": "baseline",
+      "condition": "current-cv-off-d3-on",
+      "cssMode": "cv-off",
+      "scheme": "r6-first-frame-controls-4-blocks",
+      "drags": 3,
+      "traceEnabled": true,
+      "warmup": "none",
+      "pair": 2,
+      "orderPosition": "block-2-position-9-of-12-old-natural-d3-off-first",
+      "startedAt": "2026-12-15T20:32:30.370Z",
+      "endedAt": "2026-12-15T20:32:35.444Z",
+      "elapsedMs": 8602,
+      "loadavgBefore": [
+        1.37,
+        1.55,
+        1.51
+      ],
+      "loadavgAfter": [
+        1.26,
+        1.53,
+        1.5
+      ],
+      "productSourceSha": "48d05edcd0c555a7f1faae5fdec7cc28db447580",
+      "workspaceHeadSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+      "fixtureBuildHash": "b78c1e13ee03fcf110fb9794faf575818ffc8247d600cc16c86a4b33760495e2",
+      "targetSummary": {
+        "DIV|x-data-grid-resize-handle|10": 60
+      }
+    },
+    {
+      "sequence": 22,
+      "file": "r6-control-block-02-10-current-natural-d3-on.json",
+      "fileSha256": "8cb1a56a99c698547285c6ddaad62e0d7009df6cae057eb7c7968be77013bf59",
+      "traceFile": "traces/r6-control-block-02-10-current-natural-d3-on.json.br",
+      "traceFileSha256": "b9b08dfafa961603c575315687cadd7122925e82867529b1a4509df96cb30262",
+      "rawTrace": {
+        "file": "r6-control-block-02-10-current-natural-d3-on.json.br",
+        "sha256": "b9b08dfafa961603c575315687cadd7122925e82867529b1a4509df96cb30262",
+        "compressedBytes": 809248,
+        "uncompressedBytes": 14628278,
+        "eventCount": 71890,
+        "format": "brotli(JSON.stringify({traceEvents}))"
+      },
+      "fixtureKey": "current",
+      "variant": "baseline",
+      "condition": "current-natural-d3-on",
+      "cssMode": "natural",
+      "scheme": "r6-first-frame-controls-4-blocks",
+      "drags": 3,
+      "traceEnabled": true,
+      "warmup": "none",
+      "pair": 2,
+      "orderPosition": "block-2-position-10-of-12-old-natural-d3-off-first",
+      "startedAt": "2026-12-15T20:32:38.964Z",
+      "endedAt": "2026-12-15T20:32:43.237Z",
+      "elapsedMs": 8560,
+      "loadavgBefore": [
+        1.16,
+        1.5,
+        1.49
+      ],
+      "loadavgAfter": [
+        1.16,
+        1.5,
+        1.49
+      ],
+      "productSourceSha": "48d05edcd0c555a7f1faae5fdec7cc28db447580",
+      "workspaceHeadSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+      "fixtureBuildHash": "b78c1e13ee03fcf110fb9794faf575818ffc8247d600cc16c86a4b33760495e2",
+      "targetSummary": {
+        "DIV|x-data-grid-resize-handle|10": 60
+      }
+    },
+    {
+      "sequence": 23,
+      "file": "r6-control-block-02-11-baseline-cv-all-d3-on.json",
+      "fileSha256": "705257615a1347443d9e9c02361acef234750d18c766f73a9c9eb1bafecf2f4a",
+      "traceFile": "traces/r6-control-block-02-11-baseline-cv-all-d3-on.json.br",
+      "traceFileSha256": "08b9d16167d89561afe5218505f81cefe6a92465c8c1f2848684264ee8088df7",
+      "rawTrace": {
+        "file": "r6-control-block-02-11-baseline-cv-all-d3-on.json.br",
+        "sha256": "08b9d16167d89561afe5218505f81cefe6a92465c8c1f2848684264ee8088df7",
+        "compressedBytes": 722124,
+        "uncompressedBytes": 12891823,
+        "eventCount": 62977,
+        "format": "brotli(JSON.stringify({traceEvents}))"
+      },
+      "fixtureKey": "baseline",
+      "variant": "baseline",
+      "condition": "baseline-cv-all-d3-on",
+      "cssMode": "cv-all",
+      "scheme": "r6-first-frame-controls-4-blocks",
+      "drags": 3,
+      "traceEnabled": true,
+      "warmup": "none",
+      "pair": 2,
+      "orderPosition": "block-2-position-11-of-12-old-natural-d3-off-first",
+      "startedAt": "2026-12-15T20:32:47.537Z",
+      "endedAt": "2026-12-15T20:32:51.678Z",
+      "elapsedMs": 8545,
+      "loadavgBefore": [
+        1.15,
+        1.49,
+        1.49
+      ],
+      "loadavgAfter": [
+        1.06,
+        1.47,
+        1.48
+      ],
+      "productSourceSha": "5d2ce999990d53d77396937b6df602fb64682de9",
+      "workspaceHeadSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+      "fixtureBuildHash": "2d134ad58204d12ddd08ae8a9e76cfffbcd43f7808e264aa02f1268d53cd578c",
+      "targetSummary": {
+        "DIV|x-data-grid-header-cell|9": 60
+      }
+    },
+    {
+      "sequence": 24,
+      "file": "r6-control-block-02-12-baseline-natural-d3-on.json",
+      "fileSha256": "0eb5b6220d91097e71f73509571231f52fdbc8e78d6091d73155d40eaefe51b3",
+      "traceFile": "traces/r6-control-block-02-12-baseline-natural-d3-on.json.br",
+      "traceFileSha256": "8030519a874556778a8cfc6ec9c22f32874b91d72e60545d73faf9b932639b01",
+      "rawTrace": {
+        "file": "r6-control-block-02-12-baseline-natural-d3-on.json.br",
+        "sha256": "8030519a874556778a8cfc6ec9c22f32874b91d72e60545d73faf9b932639b01",
+        "compressedBytes": 1295258,
+        "uncompressedBytes": 25276169,
+        "eventCount": 125976,
+        "format": "brotli(JSON.stringify({traceEvents}))"
+      },
+      "fixtureKey": "baseline",
+      "variant": "baseline",
+      "condition": "baseline-natural-d3-on",
+      "cssMode": "natural",
+      "scheme": "r6-first-frame-controls-4-blocks",
+      "drags": 3,
+      "traceEnabled": true,
+      "warmup": "none",
+      "pair": 2,
+      "orderPosition": "block-2-position-12-of-12-old-natural-d3-off-first",
+      "startedAt": "2026-12-15T20:32:56.077Z",
+      "endedAt": "2026-12-15T20:33:00.873Z",
+      "elapsedMs": 8496,
+      "loadavgBefore": [
+        0.97,
+        1.44,
+        1.47
+      ],
+      "loadavgAfter": [
+        1.05,
+        1.45,
+        1.47
+      ],
+      "productSourceSha": "5d2ce999990d53d77396937b6df602fb64682de9",
+      "workspaceHeadSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+      "fixtureBuildHash": "2d134ad58204d12ddd08ae8a9e76cfffbcd43f7808e264aa02f1268d53cd578c",
+      "targetSummary": {
+        "DIV|x-data-grid-header-cell|9": 60
+      }
+    },
+    {
+      "sequence": 25,
+      "file": "r6-control-block-03-1-baseline-natural-d3-on.json",
+      "fileSha256": "82371af73179a9f757566e240476272da4ffaa14736924aef0b5a78a095ca7ac",
+      "traceFile": "traces/r6-control-block-03-1-baseline-natural-d3-on.json.br",
+      "traceFileSha256": "427fa94c027d9036fb79ad706161a959cd1a65a7f6fa01a0cdcc66cfdd0809ed",
+      "rawTrace": {
+        "file": "r6-control-block-03-1-baseline-natural-d3-on.json.br",
+        "sha256": "427fa94c027d9036fb79ad706161a959cd1a65a7f6fa01a0cdcc66cfdd0809ed",
+        "compressedBytes": 1296391,
+        "uncompressedBytes": 25284071,
+        "eventCount": 125967,
+        "format": "brotli(JSON.stringify({traceEvents}))"
+      },
+      "fixtureKey": "baseline",
+      "variant": "baseline",
+      "condition": "baseline-natural-d3-on",
+      "cssMode": "natural",
+      "scheme": "r6-first-frame-controls-4-blocks",
+      "drags": 3,
+      "traceEnabled": true,
+      "warmup": "none",
+      "pair": 3,
+      "orderPosition": "block-3-position-1-of-12-baseline-natural-d3-on-first",
+      "startedAt": "2026-12-15T20:33:04.573Z",
+      "endedAt": "2026-12-15T20:33:09.403Z",
+      "elapsedMs": 8478,
+      "loadavgBefore": [
+        1.05,
+        1.45,
+        1.47
+      ],
+      "loadavgAfter": [
+        1.13,
+        1.46,
+        1.47
+      ],
+      "productSourceSha": "5d2ce999990d53d77396937b6df602fb64682de9",
+      "workspaceHeadSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+      "fixtureBuildHash": "2d134ad58204d12ddd08ae8a9e76cfffbcd43f7808e264aa02f1268d53cd578c",
+      "targetSummary": {
+        "DIV|x-data-grid-header-cell|9": 60
+      }
+    },
+    {
+      "sequence": 26,
+      "file": "r6-control-block-03-2-baseline-cv-all-d3-on.json",
+      "fileSha256": "1d59b41bf92623fb5aec430044e713e2b5b788592fa28ff928147c5106b02f23",
+      "traceFile": "traces/r6-control-block-03-2-baseline-cv-all-d3-on.json.br",
+      "traceFileSha256": "bc5dd823c5f80eb6a42c4d7f790c58b7a936f4a6a085dde41a5d4d8272320610",
+      "rawTrace": {
+        "file": "r6-control-block-03-2-baseline-cv-all-d3-on.json.br",
+        "sha256": "bc5dd823c5f80eb6a42c4d7f790c58b7a936f4a6a085dde41a5d4d8272320610",
+        "compressedBytes": 725654,
+        "uncompressedBytes": 12893058,
+        "eventCount": 62961,
+        "format": "brotli(JSON.stringify({traceEvents}))"
+      },
+      "fixtureKey": "baseline",
+      "variant": "baseline",
+      "condition": "baseline-cv-all-d3-on",
+      "cssMode": "cv-all",
+      "scheme": "r6-first-frame-controls-4-blocks",
+      "drags": 3,
+      "traceEnabled": true,
+      "warmup": "none",
+      "pair": 3,
+      "orderPosition": "block-3-position-2-of-12-baseline-natural-d3-on-first",
+      "startedAt": "2026-12-15T20:33:13.069Z",
+      "endedAt": "2026-12-15T20:33:17.247Z",
+      "elapsedMs": 8541,
+      "loadavgBefore": [
+        1.13,
+        1.46,
+        1.47
+      ],
+      "loadavgAfter": [
+        1.04,
+        1.43,
+        1.47
+      ],
+      "productSourceSha": "5d2ce999990d53d77396937b6df602fb64682de9",
+      "workspaceHeadSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+      "fixtureBuildHash": "2d134ad58204d12ddd08ae8a9e76cfffbcd43f7808e264aa02f1268d53cd578c",
+      "targetSummary": {
+        "DIV|x-data-grid-header-cell|9": 60
+      }
+    },
+    {
+      "sequence": 27,
+      "file": "r6-control-block-03-3-current-natural-d3-on.json",
+      "fileSha256": "45326ec93e9084be1d58b3d058b7020ceaa2e42b49bcfa5534b1faf2c953db67",
+      "traceFile": "traces/r6-control-block-03-3-current-natural-d3-on.json.br",
+      "traceFileSha256": "c3291d45330e1389841990e35ab01645ce291da89c23ed1f3a3757d284aa3758",
+      "rawTrace": {
+        "file": "r6-control-block-03-3-current-natural-d3-on.json.br",
+        "sha256": "c3291d45330e1389841990e35ab01645ce291da89c23ed1f3a3757d284aa3758",
+        "compressedBytes": 820754,
+        "uncompressedBytes": 14687034,
+        "eventCount": 72149,
+        "format": "brotli(JSON.stringify({traceEvents}))"
+      },
+      "fixtureKey": "current",
+      "variant": "baseline",
+      "condition": "current-natural-d3-on",
+      "cssMode": "natural",
+      "scheme": "r6-first-frame-controls-4-blocks",
+      "drags": 3,
+      "traceEnabled": true,
+      "warmup": "none",
+      "pair": 3,
+      "orderPosition": "block-3-position-3-of-12-baseline-natural-d3-on-first",
+      "startedAt": "2026-12-15T20:33:21.610Z",
+      "endedAt": "2026-12-15T20:33:25.965Z",
+      "elapsedMs": 8620,
+      "loadavgBefore": [
+        0.95,
+        1.41,
+        1.46
+      ],
+      "loadavgAfter": [
+        0.88,
+        1.38,
+        1.45
+      ],
+      "productSourceSha": "48d05edcd0c555a7f1faae5fdec7cc28db447580",
+      "workspaceHeadSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+      "fixtureBuildHash": "b78c1e13ee03fcf110fb9794faf575818ffc8247d600cc16c86a4b33760495e2",
+      "targetSummary": {
+        "DIV|x-data-grid-resize-handle|10": 60
+      }
+    },
+    {
+      "sequence": 28,
+      "file": "r6-control-block-03-4-current-cv-off-d3-on.json",
+      "fileSha256": "199fda6917f27fcee34d9f7832ceae21ce9e5020238be193adb0e2e3eca0c818",
+      "traceFile": "traces/r6-control-block-03-4-current-cv-off-d3-on.json.br",
+      "traceFileSha256": "7b437e0362b75ccbd31c2252e179cd5f60b33359e2a42126c128eca5aefd0768",
+      "rawTrace": {
+        "file": "r6-control-block-03-4-current-cv-off-d3-on.json.br",
+        "sha256": "7b437e0362b75ccbd31c2252e179cd5f60b33359e2a42126c128eca5aefd0768",
+        "compressedBytes": 1459409,
+        "uncompressedBytes": 28516094,
+        "eventCount": 142498,
+        "format": "brotli(JSON.stringify({traceEvents}))"
+      },
+      "fixtureKey": "current",
+      "variant": "baseline",
+      "condition": "current-cv-off-d3-on",
+      "cssMode": "cv-off",
+      "scheme": "r6-first-frame-controls-4-blocks",
+      "drags": 3,
+      "traceEnabled": true,
+      "warmup": "none",
+      "pair": 3,
+      "orderPosition": "block-3-position-4-of-12-baseline-natural-d3-on-first",
+      "startedAt": "2026-12-15T20:33:30.239Z",
+      "endedAt": "2026-12-15T20:33:35.271Z",
+      "elapsedMs": 8582,
+      "loadavgBefore": [
+        0.81,
+        1.36,
+        1.44
+      ],
+      "loadavgAfter": [
+        0.74,
+        1.34,
+        1.43
+      ],
+      "productSourceSha": "48d05edcd0c555a7f1faae5fdec7cc28db447580",
+      "workspaceHeadSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+      "fixtureBuildHash": "b78c1e13ee03fcf110fb9794faf575818ffc8247d600cc16c86a4b33760495e2",
+      "targetSummary": {
+        "DIV|x-data-grid-resize-handle|10": 60
+      }
+    },
+    {
+      "sequence": 29,
+      "file": "r6-control-block-03-5-old-natural-d3-on.json",
+      "fileSha256": "80c3cdaac487e10e99db409b7b25db7a9d478bb72a620456ccd50cc614ecaa6a",
+      "traceFile": "traces/r6-control-block-03-5-old-natural-d3-on.json.br",
+      "traceFileSha256": "c9918c3ef2cfbe260dbda160f2a57635c070ca30599b98b7d73abda59c38db82",
+      "rawTrace": {
+        "file": "r6-control-block-03-5-old-natural-d3-on.json.br",
+        "sha256": "c9918c3ef2cfbe260dbda160f2a57635c070ca30599b98b7d73abda59c38db82",
+        "compressedBytes": 1419293,
+        "uncompressedBytes": 27533445,
+        "eventCount": 137634,
+        "format": "brotli(JSON.stringify({traceEvents}))"
+      },
+      "fixtureKey": "old",
+      "variant": "after",
+      "condition": "old-natural-d3-on",
+      "cssMode": "natural",
+      "scheme": "r6-first-frame-controls-4-blocks",
+      "drags": 3,
+      "traceEnabled": true,
+      "warmup": "none",
+      "pair": 3,
+      "orderPosition": "block-3-position-5-of-12-baseline-natural-d3-on-first",
+      "startedAt": "2026-12-15T20:33:38.812Z",
+      "endedAt": "2026-12-15T20:33:43.847Z",
+      "elapsedMs": 8597,
+      "loadavgBefore": [
+        0.68,
+        1.31,
+        1.43
+      ],
+      "loadavgAfter": [
+        0.68,
+        1.31,
+        1.43
+      ],
+      "productSourceSha": "201d4d61ff62760d5207703643caf889e8c4814f",
+      "workspaceHeadSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+      "fixtureBuildHash": "37bcd97e5b75e5f5627c63f17064d9104ee16caf2ed1d4e48e9ff4b56b247fc6",
+      "targetSummary": {
+        "DIV|x-data-grid-resize-handle|10": 60
+      }
+    },
+    {
+      "sequence": 30,
+      "file": "r6-control-block-03-6-old-natural-blank-d3-on.json",
+      "fileSha256": "458b092e81346affbc5b57d759e89d556a4c3d8c7cbab528364fd0cc9d129ab8",
+      "traceFile": "traces/r6-control-block-03-6-old-natural-blank-d3-on.json.br",
+      "traceFileSha256": "d35386995245964cadf893053eaf17b3e765a905e06da7d5caa17ec652c91e20",
+      "rawTrace": {
+        "file": "r6-control-block-03-6-old-natural-blank-d3-on.json.br",
+        "sha256": "d35386995245964cadf893053eaf17b3e765a905e06da7d5caa17ec652c91e20",
+        "compressedBytes": 1419664,
+        "uncompressedBytes": 27520257,
+        "eventCount": 137599,
+        "format": "brotli(JSON.stringify({traceEvents}))"
+      },
+      "fixtureKey": "old",
+      "variant": "after",
+      "condition": "old-natural-blank-d3-on",
+      "cssMode": "natural",
+      "scheme": "r6-first-frame-controls-4-blocks",
+      "drags": 3,
+      "traceEnabled": true,
+      "warmup": "blank",
+      "pair": 3,
+      "orderPosition": "block-3-position-6-of-12-baseline-natural-d3-on-first",
+      "startedAt": "2026-12-15T20:33:47.417Z",
+      "endedAt": "2026-12-15T20:33:52.839Z",
+      "elapsedMs": 8978,
+      "loadavgBefore": [
+        0.71,
+        1.31,
+        1.42
+      ],
+      "loadavgAfter": [
+        0.73,
+        1.3,
+        1.42
+      ],
+      "productSourceSha": "201d4d61ff62760d5207703643caf889e8c4814f",
+      "workspaceHeadSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+      "fixtureBuildHash": "37bcd97e5b75e5f5627c63f17064d9104ee16caf2ed1d4e48e9ff4b56b247fc6",
+      "targetSummary": {
+        "DIV|x-data-grid-resize-handle|10": 60
+      }
+    },
+    {
+      "sequence": 31,
+      "file": "r6-control-block-03-7-fixed-natural-d3-on.json",
+      "fileSha256": "a415711e94cbfa193f972f93cbfa8a1bf3e02309b7335ceaf779d56b4aae293e",
+      "traceFile": "traces/r6-control-block-03-7-fixed-natural-d3-on.json.br",
+      "traceFileSha256": "460ef68408d07c1e78cb2533e635b8061606606195e087f50e80117a017d1ff8",
+      "rawTrace": {
+        "file": "r6-control-block-03-7-fixed-natural-d3-on.json.br",
+        "sha256": "460ef68408d07c1e78cb2533e635b8061606606195e087f50e80117a017d1ff8",
+        "compressedBytes": 1274536,
+        "uncompressedBytes": 24490664,
+        "eventCount": 122136,
+        "format": "brotli(JSON.stringify({traceEvents}))"
+      },
+      "fixtureKey": "fixed",
+      "variant": "after",
+      "condition": "fixed-natural-d3-on",
+      "cssMode": "natural",
+      "scheme": "r6-first-frame-controls-4-blocks",
+      "drags": 3,
+      "traceEnabled": true,
+      "warmup": "none",
+      "pair": 3,
+      "orderPosition": "block-3-position-7-of-12-baseline-natural-d3-on-first",
+      "startedAt": "2026-12-15T20:33:56.408Z",
+      "endedAt": "2026-12-15T20:34:01.239Z",
+      "elapsedMs": 8573,
+      "loadavgBefore": [
+        0.67,
+        1.28,
+        1.41
+      ],
+      "loadavgAfter": [
+        0.78,
+        1.29,
+        1.42
+      ],
+      "productSourceSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+      "workspaceHeadSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+      "fixtureBuildHash": "a3d441cf922f444b5e20c18a43fd1da2546eea2d75f7fd4a5612b4b97c982bfe",
+      "targetSummary": {
+        "DIV|x-data-grid-resize-handle|10": 60
+      }
+    },
+    {
+      "sequence": 32,
+      "file": "r6-control-block-03-8-fixed-natural-blank-d3-on.json",
+      "fileSha256": "ecbd7a754e1bc8bbca7d32aaf386a296090c919ca4fa97b36634aba65dd54ac6",
+      "traceFile": "traces/r6-control-block-03-8-fixed-natural-blank-d3-on.json.br",
+      "traceFileSha256": "5c491f8d640f290e3c04294b223b2e6e95cf0f48131e3e910dad6bd63b8291b2",
+      "rawTrace": {
+        "file": "r6-control-block-03-8-fixed-natural-blank-d3-on.json.br",
+        "sha256": "5c491f8d640f290e3c04294b223b2e6e95cf0f48131e3e910dad6bd63b8291b2",
+        "compressedBytes": 1265996,
+        "uncompressedBytes": 24478608,
+        "eventCount": 122107,
+        "format": "brotli(JSON.stringify({traceEvents}))"
+      },
+      "fixtureKey": "fixed",
+      "variant": "after",
+      "condition": "fixed-natural-blank-d3-on",
+      "cssMode": "natural",
+      "scheme": "r6-first-frame-controls-4-blocks",
+      "drags": 3,
+      "traceEnabled": true,
+      "warmup": "blank",
+      "pair": 3,
+      "orderPosition": "block-3-position-8-of-12-baseline-natural-d3-on-first",
+      "startedAt": "2026-12-15T20:34:04.972Z",
+      "endedAt": "2026-12-15T20:34:10.173Z",
+      "elapsedMs": 8929,
+      "loadavgBefore": [
+        0.96,
+        1.32,
+        1.43
+      ],
+      "loadavgAfter": [
+        0.88,
+        1.3,
+        1.42
+      ],
+      "productSourceSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+      "workspaceHeadSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+      "fixtureBuildHash": "a3d441cf922f444b5e20c18a43fd1da2546eea2d75f7fd4a5612b4b97c982bfe",
+      "targetSummary": {
+        "DIV|x-data-grid-resize-handle|10": 60
+      }
+    },
+    {
+      "sequence": 33,
+      "file": "r6-control-block-03-9-fixed-cv-all-d3-on.json",
+      "fileSha256": "4a377d79a5dc0cf4bc23bf8e9503297449cbd765d31993ca50a9dfdfaf6ffad1",
+      "traceFile": "traces/r6-control-block-03-9-fixed-cv-all-d3-on.json.br",
+      "traceFileSha256": "af1b50e973e00c75ee280d1d993f321e61cca5baa027da31417a7b37482af6a3",
+      "rawTrace": {
+        "file": "r6-control-block-03-9-fixed-cv-all-d3-on.json.br",
+        "sha256": "af1b50e973e00c75ee280d1d993f321e61cca5baa027da31417a7b37482af6a3",
+        "compressedBytes": 721086,
+        "uncompressedBytes": 12870089,
+        "eventCount": 62950,
+        "format": "brotli(JSON.stringify({traceEvents}))"
+      },
+      "fixtureKey": "fixed",
+      "variant": "after",
+      "condition": "fixed-cv-all-d3-on",
+      "cssMode": "cv-all",
+      "scheme": "r6-first-frame-controls-4-blocks",
+      "drags": 3,
+      "traceEnabled": true,
+      "warmup": "none",
+      "pair": 3,
+      "orderPosition": "block-3-position-9-of-12-baseline-natural-d3-on-first",
+      "startedAt": "2026-12-15T20:34:13.898Z",
+      "endedAt": "2026-12-15T20:34:18.083Z",
+      "elapsedMs": 8578,
+      "loadavgBefore": [
+        0.81,
+        1.28,
+        1.41
+      ],
+      "loadavgAfter": [
+        0.81,
+        1.28,
+        1.41
+      ],
+      "productSourceSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+      "workspaceHeadSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+      "fixtureBuildHash": "a3d441cf922f444b5e20c18a43fd1da2546eea2d75f7fd4a5612b4b97c982bfe",
+      "targetSummary": {
+        "DIV|x-data-grid-resize-handle|10": 60
+      }
+    },
+    {
+      "sequence": 34,
+      "file": "r6-control-block-03-10-fixed-cv-off-d3-on.json",
+      "fileSha256": "c2a7525aca3dee4f01cdd23676131335052154436a6c7c01a1475a3c6d266346",
+      "traceFile": "traces/r6-control-block-03-10-fixed-cv-off-d3-on.json.br",
+      "traceFileSha256": "b98842434ab2a23b589b369a2f10e2d2d66d4c2e40e24470436222dab63aa6d3",
+      "rawTrace": {
+        "file": "r6-control-block-03-10-fixed-cv-off-d3-on.json.br",
+        "sha256": "b98842434ab2a23b589b369a2f10e2d2d66d4c2e40e24470436222dab63aa6d3",
+        "compressedBytes": 1306259,
+        "uncompressedBytes": 25458594,
+        "eventCount": 127068,
+        "format": "brotli(JSON.stringify({traceEvents}))"
+      },
+      "fixtureKey": "fixed",
+      "variant": "after",
+      "condition": "fixed-cv-off-d3-on",
+      "cssMode": "cv-off",
+      "scheme": "r6-first-frame-controls-4-blocks",
+      "drags": 3,
+      "traceEnabled": true,
+      "warmup": "none",
+      "pair": 3,
+      "orderPosition": "block-3-position-10-of-12-baseline-natural-d3-on-first",
+      "startedAt": "2026-12-15T20:34:22.489Z",
+      "endedAt": "2026-12-15T20:34:27.319Z",
+      "elapsedMs": 8551,
+      "loadavgBefore": [
+        0.74,
+        1.26,
+        1.4
+      ],
+      "loadavgAfter": [
+        0.68,
+        1.24,
+        1.39
+      ],
+      "productSourceSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+      "workspaceHeadSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+      "fixtureBuildHash": "a3d441cf922f444b5e20c18a43fd1da2546eea2d75f7fd4a5612b4b97c982bfe",
+      "targetSummary": {
+        "DIV|x-data-grid-resize-handle|10": 60
+      }
+    },
+    {
+      "sequence": 35,
+      "file": "r6-control-block-03-11-fixed-natural-d3-off.json",
+      "fileSha256": "90e4a7f3d534a56f91db54a5aaf271a528ce59fe6bb450b6d1da9c0a9351b30f",
+      "traceFile": null,
+      "traceFileSha256": null,
+      "rawTrace": null,
+      "fixtureKey": "fixed",
+      "variant": "after",
+      "condition": "fixed-natural-d3-off",
+      "cssMode": "natural",
+      "scheme": "r6-first-frame-controls-4-blocks",
+      "drags": 3,
+      "traceEnabled": false,
+      "warmup": "none",
+      "pair": 3,
+      "orderPosition": "block-3-position-11-of-12-baseline-natural-d3-on-first",
+      "startedAt": "2026-12-15T20:34:31.041Z",
+      "endedAt": "2026-12-15T20:34:34.251Z",
+      "elapsedMs": 3505,
+      "loadavgBefore": [
+        0.63,
+        1.22,
+        1.39
+      ],
+      "loadavgAfter": [
+        0.58,
+        1.19,
+        1.38
+      ],
+      "productSourceSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+      "workspaceHeadSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+      "fixtureBuildHash": "a3d441cf922f444b5e20c18a43fd1da2546eea2d75f7fd4a5612b4b97c982bfe",
+      "targetSummary": {
+        "DIV|x-data-grid-resize-handle|10": 60
+      }
+    },
+    {
+      "sequence": 36,
+      "file": "r6-control-block-03-12-old-natural-d3-off.json",
+      "fileSha256": "e11918dbf5ec5361c8e005123f55858d78798c74c09edd3b6791a489c1520cd0",
+      "traceFile": null,
+      "traceFileSha256": null,
+      "rawTrace": null,
+      "fixtureKey": "old",
+      "variant": "after",
+      "condition": "old-natural-d3-off",
+      "cssMode": "natural",
+      "scheme": "r6-first-frame-controls-4-blocks",
+      "drags": 3,
+      "traceEnabled": false,
+      "warmup": "none",
+      "pair": 3,
+      "orderPosition": "block-3-position-12-of-12-baseline-natural-d3-on-first",
+      "startedAt": "2026-12-15T20:34:34.548Z",
+      "endedAt": "2026-12-15T20:34:37.804Z",
+      "elapsedMs": 3553,
+      "loadavgBefore": [
+        0.58,
+        1.19,
+        1.38
+      ],
+      "loadavgAfter": [
+        0.58,
+        1.19,
+        1.38
+      ],
+      "productSourceSha": "201d4d61ff62760d5207703643caf889e8c4814f",
+      "workspaceHeadSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+      "fixtureBuildHash": "37bcd97e5b75e5f5627c63f17064d9104ee16caf2ed1d4e48e9ff4b56b247fc6",
+      "targetSummary": {
+        "DIV|x-data-grid-resize-handle|10": 60
+      }
+    },
+    {
+      "sequence": 37,
+      "file": "r6-control-block-04-1-old-natural-d3-off.json",
+      "fileSha256": "18c41caa46f1f018bec42aa67ec5232714f5ddfaa80beffb132bc22eb1904c1a",
+      "traceFile": null,
+      "traceFileSha256": null,
+      "rawTrace": null,
+      "fixtureKey": "old",
+      "variant": "after",
+      "condition": "old-natural-d3-off",
+      "cssMode": "natural",
+      "scheme": "r6-first-frame-controls-4-blocks",
+      "drags": 3,
+      "traceEnabled": false,
+      "warmup": "none",
+      "pair": 4,
+      "orderPosition": "block-4-position-1-of-12-old-natural-d3-off-first",
+      "startedAt": "2026-12-15T20:34:38.107Z",
+      "endedAt": "2026-12-15T20:34:41.420Z",
+      "elapsedMs": 3615,
+      "loadavgBefore": [
+        0.58,
+        1.19,
+        1.38
+      ],
+      "loadavgAfter": [
+        0.93,
+        1.26,
+        1.4
+      ],
+      "productSourceSha": "201d4d61ff62760d5207703643caf889e8c4814f",
+      "workspaceHeadSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+      "fixtureBuildHash": "37bcd97e5b75e5f5627c63f17064d9104ee16caf2ed1d4e48e9ff4b56b247fc6",
+      "targetSummary": {
+        "DIV|x-data-grid-resize-handle|10": 60
+      }
+    },
+    {
+      "sequence": 38,
+      "file": "r6-control-block-04-2-fixed-natural-d3-off.json",
+      "fileSha256": "7d255ae8c3500389149ecee7b96f52ad3b0c00f15c6d9ac66b1665563fac2ed1",
+      "traceFile": null,
+      "traceFileSha256": null,
+      "rawTrace": null,
+      "fixtureKey": "fixed",
+      "variant": "after",
+      "condition": "fixed-natural-d3-off",
+      "cssMode": "natural",
+      "scheme": "r6-first-frame-controls-4-blocks",
+      "drags": 3,
+      "traceEnabled": false,
+      "warmup": "none",
+      "pair": 4,
+      "orderPosition": "block-4-position-2-of-12-old-natural-d3-off-first",
+      "startedAt": "2026-12-15T20:34:41.717Z",
+      "endedAt": "2026-12-15T20:34:44.972Z",
+      "elapsedMs": 3549,
+      "loadavgBefore": [
+        0.93,
+        1.26,
+        1.4
+      ],
+      "loadavgAfter": [
+        0.86,
+        1.24,
+        1.39
+      ],
+      "productSourceSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+      "workspaceHeadSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+      "fixtureBuildHash": "a3d441cf922f444b5e20c18a43fd1da2546eea2d75f7fd4a5612b4b97c982bfe",
+      "targetSummary": {
+        "DIV|x-data-grid-resize-handle|10": 60
+      }
+    },
+    {
+      "sequence": 39,
+      "file": "r6-control-block-04-3-fixed-cv-off-d3-on.json",
+      "fileSha256": "f5f9e8c20ec217c9fce29f7308bcddaf5070696d1e712483a456d0246ebe8fe7",
+      "traceFile": "traces/r6-control-block-04-3-fixed-cv-off-d3-on.json.br",
+      "traceFileSha256": "d21106b907338d5377593b5afbf7db27eb41a14df13fa16eb5e52b666be39f28",
+      "rawTrace": {
+        "file": "r6-control-block-04-3-fixed-cv-off-d3-on.json.br",
+        "sha256": "d21106b907338d5377593b5afbf7db27eb41a14df13fa16eb5e52b666be39f28",
+        "compressedBytes": 1313719,
+        "uncompressedBytes": 25455695,
+        "eventCount": 127084,
+        "format": "brotli(JSON.stringify({traceEvents}))"
+      },
+      "fixtureKey": "fixed",
+      "variant": "after",
+      "condition": "fixed-cv-off-d3-on",
+      "cssMode": "cv-off",
+      "scheme": "r6-first-frame-controls-4-blocks",
+      "drags": 3,
+      "traceEnabled": true,
+      "warmup": "none",
+      "pair": 4,
+      "orderPosition": "block-4-position-3-of-12-old-natural-d3-off-first",
+      "startedAt": "2026-12-15T20:34:45.283Z",
+      "endedAt": "2026-12-15T20:34:50.176Z",
+      "elapsedMs": 8586,
+      "loadavgBefore": [
+        0.86,
+        1.24,
+        1.39
+      ],
+      "loadavgAfter": [
+        0.79,
+        1.22,
+        1.38
+      ],
+      "productSourceSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+      "workspaceHeadSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+      "fixtureBuildHash": "a3d441cf922f444b5e20c18a43fd1da2546eea2d75f7fd4a5612b4b97c982bfe",
+      "targetSummary": {
+        "DIV|x-data-grid-resize-handle|10": 60
+      }
+    },
+    {
+      "sequence": 40,
+      "file": "r6-control-block-04-4-fixed-cv-all-d3-on.json",
+      "fileSha256": "222c50b37bd9ffc4c0039040aad946ed4a932c833994ed9a45f6b6a15c3656ad",
+      "traceFile": "traces/r6-control-block-04-4-fixed-cv-all-d3-on.json.br",
+      "traceFileSha256": "140ff4e88243e42f2a01b5f8363cfb0a830cf9f339fbf5d47093be7b9d3c097e",
+      "rawTrace": {
+        "file": "r6-control-block-04-4-fixed-cv-all-d3-on.json.br",
+        "sha256": "140ff4e88243e42f2a01b5f8363cfb0a830cf9f339fbf5d47093be7b9d3c097e",
+        "compressedBytes": 725964,
+        "uncompressedBytes": 12919744,
+        "eventCount": 63170,
+        "format": "brotli(JSON.stringify({traceEvents}))"
+      },
+      "fixtureKey": "fixed",
+      "variant": "after",
+      "condition": "fixed-cv-all-d3-on",
+      "cssMode": "cv-all",
+      "scheme": "r6-first-frame-controls-4-blocks",
+      "drags": 3,
+      "traceEnabled": true,
+      "warmup": "none",
+      "pair": 4,
+      "orderPosition": "block-4-position-4-of-12-old-natural-d3-off-first",
+      "startedAt": "2026-12-15T20:34:53.855Z",
+      "endedAt": "2026-12-15T20:34:58.078Z",
+      "elapsedMs": 8573,
+      "loadavgBefore": [
+        0.73,
+        1.2,
+        1.37
+      ],
+      "loadavgAfter": [
+        0.73,
+        1.2,
+        1.37
+      ],
+      "productSourceSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+      "workspaceHeadSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+      "fixtureBuildHash": "a3d441cf922f444b5e20c18a43fd1da2546eea2d75f7fd4a5612b4b97c982bfe",
+      "targetSummary": {
+        "DIV|x-data-grid-resize-handle|10": 60
+      }
+    },
+    {
+      "sequence": 41,
+      "file": "r6-control-block-04-5-fixed-natural-blank-d3-on.json",
+      "fileSha256": "c540c27923e35ee43247bbca6abd81cbde1e3271c61bdd373b9786b5c10bfdd5",
+      "traceFile": "traces/r6-control-block-04-5-fixed-natural-blank-d3-on.json.br",
+      "traceFileSha256": "ffcdd82dcf6efe719d66b0de1feb4346f4188d78e33dd499e4b6f7fb599f9f0d",
+      "rawTrace": {
+        "file": "r6-control-block-04-5-fixed-natural-blank-d3-on.json.br",
+        "sha256": "ffcdd82dcf6efe719d66b0de1feb4346f4188d78e33dd499e4b6f7fb599f9f0d",
+        "compressedBytes": 1282440,
+        "uncompressedBytes": 24481928,
+        "eventCount": 121996,
+        "format": "brotli(JSON.stringify({traceEvents}))"
+      },
+      "fixtureKey": "fixed",
+      "variant": "after",
+      "condition": "fixed-natural-blank-d3-on",
+      "cssMode": "natural",
+      "scheme": "r6-first-frame-controls-4-blocks",
+      "drags": 3,
+      "traceEnabled": true,
+      "warmup": "blank",
+      "pair": 4,
+      "orderPosition": "block-4-position-5-of-12-old-natural-d3-off-first",
+      "startedAt": "2026-12-15T20:35:02.473Z",
+      "endedAt": "2026-12-15T20:35:07.874Z",
+      "elapsedMs": 9014,
+      "loadavgBefore": [
+        0.75,
+        1.19,
+        1.37
+      ],
+      "loadavgAfter": [
+        1.17,
+        1.27,
+        1.4
+      ],
+      "productSourceSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+      "workspaceHeadSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+      "fixtureBuildHash": "a3d441cf922f444b5e20c18a43fd1da2546eea2d75f7fd4a5612b4b97c982bfe",
+      "targetSummary": {
+        "DIV|x-data-grid-resize-handle|10": 60
+      }
+    },
+    {
+      "sequence": 42,
+      "file": "r6-control-block-04-6-fixed-natural-d3-on.json",
+      "fileSha256": "945590d0d9d3d7176c130a4577afc7437129b7ffc9f690f8e11875706341ffa6",
+      "traceFile": "traces/r6-control-block-04-6-fixed-natural-d3-on.json.br",
+      "traceFileSha256": "38ae1d940a637200fbdce20314c7be62a903df3e3179a5c714a94eee2b2127fe",
+      "rawTrace": {
+        "file": "r6-control-block-04-6-fixed-natural-d3-on.json.br",
+        "sha256": "38ae1d940a637200fbdce20314c7be62a903df3e3179a5c714a94eee2b2127fe",
+        "compressedBytes": 1280806,
+        "uncompressedBytes": 24488528,
+        "eventCount": 122137,
+        "format": "brotli(JSON.stringify({traceEvents}))"
+      },
+      "fixtureKey": "fixed",
+      "variant": "after",
+      "condition": "fixed-natural-d3-on",
+      "cssMode": "natural",
+      "scheme": "r6-first-frame-controls-4-blocks",
+      "drags": 3,
+      "traceEnabled": true,
+      "warmup": "none",
+      "pair": 4,
+      "orderPosition": "block-4-position-6-of-12-old-natural-d3-off-first",
+      "startedAt": "2026-12-15T20:35:11.458Z",
+      "endedAt": "2026-12-15T20:35:16.403Z",
+      "elapsedMs": 8569,
+      "loadavgBefore": [
+        1.64,
+        1.37,
+        1.43
+      ],
+      "loadavgAfter": [
+        1.67,
+        1.38,
+        1.43
+      ],
+      "productSourceSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+      "workspaceHeadSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+      "fixtureBuildHash": "a3d441cf922f444b5e20c18a43fd1da2546eea2d75f7fd4a5612b4b97c982bfe",
+      "targetSummary": {
+        "DIV|x-data-grid-resize-handle|10": 60
+      }
+    },
+    {
+      "sequence": 43,
+      "file": "r6-control-block-04-7-old-natural-blank-d3-on.json",
+      "fileSha256": "09cc986332e18f4c75a51b0e7e322bf08c36dbe0c2c9cfd69608800985f4e0c7",
+      "traceFile": "traces/r6-control-block-04-7-old-natural-blank-d3-on.json.br",
+      "traceFileSha256": "7b843711b3e018ca77ef4b7548521191b14941fb5591c2dbe11a75c31f025827",
+      "rawTrace": {
+        "file": "r6-control-block-04-7-old-natural-blank-d3-on.json.br",
+        "sha256": "7b843711b3e018ca77ef4b7548521191b14941fb5591c2dbe11a75c31f025827",
+        "compressedBytes": 1424144,
+        "uncompressedBytes": 27571738,
+        "eventCount": 137723,
+        "format": "brotli(JSON.stringify({traceEvents}))"
+      },
+      "fixtureKey": "old",
+      "variant": "after",
+      "condition": "old-natural-blank-d3-on",
+      "cssMode": "natural",
+      "scheme": "r6-first-frame-controls-4-blocks",
+      "drags": 3,
+      "traceEnabled": true,
+      "warmup": "blank",
+      "pair": 4,
+      "orderPosition": "block-4-position-7-of-12-old-natural-d3-off-first",
+      "startedAt": "2026-12-15T20:35:20.036Z",
+      "endedAt": "2026-12-15T20:35:25.566Z",
+      "elapsedMs": 9048,
+      "loadavgBefore": [
+        1.77,
+        1.41,
+        1.44
+      ],
+      "loadavgAfter": [
+        1.95,
+        1.45,
+        1.45
+      ],
+      "productSourceSha": "201d4d61ff62760d5207703643caf889e8c4814f",
+      "workspaceHeadSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+      "fixtureBuildHash": "37bcd97e5b75e5f5627c63f17064d9104ee16caf2ed1d4e48e9ff4b56b247fc6",
+      "targetSummary": {
+        "DIV|x-data-grid-resize-handle|10": 60
+      }
+    },
+    {
+      "sequence": 44,
+      "file": "r6-control-block-04-8-old-natural-d3-on.json",
+      "fileSha256": "d6d40cbbd1edc88150df832ef3943d0c5525448f0849c54aa26e5c043b1592b8",
+      "traceFile": "traces/r6-control-block-04-8-old-natural-d3-on.json.br",
+      "traceFileSha256": "605bf1398f07b83beb5d5e1b4f1b4532744190b0c04f92c433404e9bfad69316",
+      "rawTrace": {
+        "file": "r6-control-block-04-8-old-natural-d3-on.json.br",
+        "sha256": "605bf1398f07b83beb5d5e1b4f1b4532744190b0c04f92c433404e9bfad69316",
+        "compressedBytes": 1435976,
+        "uncompressedBytes": 27527577,
+        "eventCount": 137579,
+        "format": "brotli(JSON.stringify({traceEvents}))"
+      },
+      "fixtureKey": "old",
+      "variant": "after",
+      "condition": "old-natural-d3-on",
+      "cssMode": "natural",
+      "scheme": "r6-first-frame-controls-4-blocks",
+      "drags": 3,
+      "traceEnabled": true,
+      "warmup": "none",
+      "pair": 4,
+      "orderPosition": "block-4-position-8-of-12-old-natural-d3-off-first",
+      "startedAt": "2026-12-15T20:35:29.141Z",
+      "endedAt": "2026-12-15T20:35:34.464Z",
+      "elapsedMs": 8729,
+      "loadavgBefore": [
+        1.87,
+        1.44,
+        1.45
+      ],
+      "loadavgAfter": [
+        2.13,
+        1.5,
+        1.47
+      ],
+      "productSourceSha": "201d4d61ff62760d5207703643caf889e8c4814f",
+      "workspaceHeadSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+      "fixtureBuildHash": "37bcd97e5b75e5f5627c63f17064d9104ee16caf2ed1d4e48e9ff4b56b247fc6",
+      "targetSummary": {
+        "DIV|x-data-grid-resize-handle|10": 60
+      }
+    },
+    {
+      "sequence": 45,
+      "file": "r6-control-block-04-9-current-cv-off-d3-on.json",
+      "fileSha256": "aea9a87a32beb2f6457c246b6e017a78abb38a9874033cf63fef8d7d7dddfd4b",
+      "traceFile": "traces/r6-control-block-04-9-current-cv-off-d3-on.json.br",
+      "traceFileSha256": "c7527c7238da2e74c94946a32a88dd83333101882a7dbfaac76fce4ad4bf0387",
+      "rawTrace": {
+        "file": "r6-control-block-04-9-current-cv-off-d3-on.json.br",
+        "sha256": "c7527c7238da2e74c94946a32a88dd83333101882a7dbfaac76fce4ad4bf0387",
+        "compressedBytes": 1472115,
+        "uncompressedBytes": 28515522,
+        "eventCount": 142420,
+        "format": "brotli(JSON.stringify({traceEvents}))"
+      },
+      "fixtureKey": "current",
+      "variant": "baseline",
+      "condition": "current-cv-off-d3-on",
+      "cssMode": "cv-off",
+      "scheme": "r6-first-frame-controls-4-blocks",
+      "drags": 3,
+      "traceEnabled": true,
+      "warmup": "none",
+      "pair": 4,
+      "orderPosition": "block-4-position-9-of-12-old-natural-d3-off-first",
+      "startedAt": "2026-12-15T20:35:37.815Z",
+      "endedAt": "2026-12-15T20:35:43.113Z",
+      "elapsedMs": 8614,
+      "loadavgBefore": [
+        2.13,
+        1.5,
+        1.47
+      ],
+      "loadavgAfter": [
+        2.52,
+        1.59,
+        1.5
+      ],
+      "productSourceSha": "48d05edcd0c555a7f1faae5fdec7cc28db447580",
+      "workspaceHeadSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+      "fixtureBuildHash": "b78c1e13ee03fcf110fb9794faf575818ffc8247d600cc16c86a4b33760495e2",
+      "targetSummary": {
+        "DIV|x-data-grid-resize-handle|10": 60
+      }
+    },
+    {
+      "sequence": 46,
+      "file": "r6-control-block-04-10-current-natural-d3-on.json",
+      "fileSha256": "eb35e9157230cea0a61f2e0f3675f8e701fd3c719c87fdb2ea9a6ce0a8e38c41",
+      "traceFile": "traces/r6-control-block-04-10-current-natural-d3-on.json.br",
+      "traceFileSha256": "5a1efec654bd9dd1e388a4cc526c0b2365e1d55310e8433611b24540ff35ec67",
+      "rawTrace": {
+        "file": "r6-control-block-04-10-current-natural-d3-on.json.br",
+        "sha256": "5a1efec654bd9dd1e388a4cc526c0b2365e1d55310e8433611b24540ff35ec67",
+        "compressedBytes": 817762,
+        "uncompressedBytes": 14711353,
+        "eventCount": 72303,
+        "format": "brotli(JSON.stringify({traceEvents}))"
+      },
+      "fixtureKey": "current",
+      "variant": "baseline",
+      "condition": "current-natural-d3-on",
+      "cssMode": "natural",
+      "scheme": "r6-first-frame-controls-4-blocks",
+      "drags": 3,
+      "traceEnabled": true,
+      "warmup": "none",
+      "pair": 4,
+      "orderPosition": "block-4-position-10-of-12-old-natural-d3-off-first",
+      "startedAt": "2026-12-15T20:35:46.442Z",
+      "endedAt": "2026-12-15T20:35:50.817Z",
+      "elapsedMs": 8638,
+      "loadavgBefore": [
+        2.39,
+        1.58,
+        1.5
+      ],
+      "loadavgAfter": [
+        2.52,
+        1.62,
+        1.51
+      ],
+      "productSourceSha": "48d05edcd0c555a7f1faae5fdec7cc28db447580",
+      "workspaceHeadSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+      "fixtureBuildHash": "b78c1e13ee03fcf110fb9794faf575818ffc8247d600cc16c86a4b33760495e2",
+      "targetSummary": {
+        "DIV|x-data-grid-resize-handle|10": 60
+      }
+    },
+    {
+      "sequence": 47,
+      "file": "r6-control-block-04-11-baseline-cv-all-d3-on.json",
+      "fileSha256": "ff785ba1db98044af62e15a506a64c7084758ee21f18a2cdb7d45163fc981be8",
+      "traceFile": "traces/r6-control-block-04-11-baseline-cv-all-d3-on.json.br",
+      "traceFileSha256": "04c16fd1bb7dcd20870e4b09d2221b244be8c55f80adb9ae556ddd0547a32f38",
+      "rawTrace": {
+        "file": "r6-control-block-04-11-baseline-cv-all-d3-on.json.br",
+        "sha256": "04c16fd1bb7dcd20870e4b09d2221b244be8c55f80adb9ae556ddd0547a32f38",
+        "compressedBytes": 717197,
+        "uncompressedBytes": 12855193,
+        "eventCount": 62809,
+        "format": "brotli(JSON.stringify({traceEvents}))"
+      },
+      "fixtureKey": "baseline",
+      "variant": "baseline",
+      "condition": "baseline-cv-all-d3-on",
+      "cssMode": "cv-all",
+      "scheme": "r6-first-frame-controls-4-blocks",
+      "drags": 3,
+      "traceEnabled": true,
+      "warmup": "none",
+      "pair": 4,
+      "orderPosition": "block-4-position-11-of-12-old-natural-d3-off-first",
+      "startedAt": "2026-12-15T20:35:55.090Z",
+      "endedAt": "2026-12-15T20:35:59.218Z",
+      "elapsedMs": 8521,
+      "loadavgBefore": [
+        2.64,
+        1.66,
+        1.52
+      ],
+      "loadavgAfter": [
+        2.99,
+        1.75,
+        1.55
+      ],
+      "productSourceSha": "5d2ce999990d53d77396937b6df602fb64682de9",
+      "workspaceHeadSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+      "fixtureBuildHash": "2d134ad58204d12ddd08ae8a9e76cfffbcd43f7808e264aa02f1268d53cd578c",
+      "targetSummary": {
+        "DIV|x-data-grid-header-cell|9": 60
+      }
+    },
+    {
+      "sequence": 48,
+      "file": "r6-control-block-04-12-baseline-natural-d3-on.json",
+      "fileSha256": "237c2430242e711b29f36a22fce8d4dd6402ec3f55b6369211cb4455e17a8cea",
+      "traceFile": "traces/r6-control-block-04-12-baseline-natural-d3-on.json.br",
+      "traceFileSha256": "6accffea3b0761167ffd54cc7a1ba7857b503db0d2fd5c55f83b03616d82d60d",
+      "rawTrace": {
+        "file": "r6-control-block-04-12-baseline-natural-d3-on.json.br",
+        "sha256": "6accffea3b0761167ffd54cc7a1ba7857b503db0d2fd5c55f83b03616d82d60d",
+        "compressedBytes": 1301537,
+        "uncompressedBytes": 25467193,
+        "eventCount": 126854,
+        "format": "brotli(JSON.stringify({traceEvents}))"
+      },
+      "fixtureKey": "baseline",
+      "variant": "baseline",
+      "condition": "baseline-natural-d3-on",
+      "cssMode": "natural",
+      "scheme": "r6-first-frame-controls-4-blocks",
+      "drags": 3,
+      "traceEnabled": true,
+      "warmup": "none",
+      "pair": 4,
+      "orderPosition": "block-4-position-12-of-12-old-natural-d3-off-first",
+      "startedAt": "2026-12-15T20:36:03.593Z",
+      "endedAt": "2026-12-15T20:36:08.433Z",
+      "elapsedMs": 8519,
+      "loadavgBefore": [
+        3.07,
+        1.79,
+        1.57
+      ],
+      "loadavgAfter": [
+        3.07,
+        1.79,
+        1.57
+      ],
+      "productSourceSha": "5d2ce999990d53d77396937b6df602fb64682de9",
+      "workspaceHeadSha": "48b41337e20c3676979a49cc5ad8281fac9299c7",
+      "fixtureBuildHash": "2d134ad58204d12ddd08ae8a9e76cfffbcd43f7808e264aa02f1268d53cd578c",
+      "targetSummary": {
+        "DIV|x-data-grid-header-cell|9": 60
+      }
+    }
+  ],
+  "files": [
+    {
+      "name": "r6-control-block-01-1-baseline-natural-d3-on.json",
+      "sha256": "98f644b5b3313c3fdf436930ee8d64f6c288e2236688d83ae14aa1e71292834c"
+    },
+    {
+      "name": "r6-control-block-01-10-fixed-cv-off-d3-on.json",
+      "sha256": "5a2b299f194fe2aea30f456685947d1cdb428eddb3ac30ad6b230b3a84961621"
+    },
+    {
+      "name": "r6-control-block-01-11-fixed-natural-d3-off.json",
+      "sha256": "da8a50547b8c75cd0ec8de2d537966fd44a435607a2a0562546ec69003435d74"
+    },
+    {
+      "name": "r6-control-block-01-12-old-natural-d3-off.json",
+      "sha256": "b79d50d812a3dfe025eee4a5f70605a04f8f7f33d26225e680683e453cd11277"
+    },
+    {
+      "name": "r6-control-block-01-2-baseline-cv-all-d3-on.json",
+      "sha256": "5f0f7f83a45c62653f2e1781f24722b5d716b467342deb4605f110fa9d65640d"
+    },
+    {
+      "name": "r6-control-block-01-3-current-natural-d3-on.json",
+      "sha256": "6dea6363053bc0890cb80c84d462f88a24c3c7c4adf71cbd61d74a81a950ff07"
+    },
+    {
+      "name": "r6-control-block-01-4-current-cv-off-d3-on.json",
+      "sha256": "a56964b51b0746951c69287dddec8e9fa4fa55f655283c50461af2b78b9cfda6"
+    },
+    {
+      "name": "r6-control-block-01-5-old-natural-d3-on.json",
+      "sha256": "eced560940c378b24f686da239986ec504659d3ad5cc3e265b4f7401e607cf2f"
+    },
+    {
+      "name": "r6-control-block-01-6-old-natural-blank-d3-on.json",
+      "sha256": "a7c8e48ce15eee283326de02d2e0e6b0fa2e35a6bfd200b263c4b567f87adb72"
+    },
+    {
+      "name": "r6-control-block-01-7-fixed-natural-d3-on.json",
+      "sha256": "f4b792b7a026e268f42d9c2edfcb825a63ba1b78ad541aa3c274481c5d4c4e42"
+    },
+    {
+      "name": "r6-control-block-01-8-fixed-natural-blank-d3-on.json",
+      "sha256": "916ca43307b5667d6edeb8502aaf00985268a7c6303420911bb4930b5e305f07"
+    },
+    {
+      "name": "r6-control-block-01-9-fixed-cv-all-d3-on.json",
+      "sha256": "358f0104495eff202b9ce8c348ad99447f0eb7e804997dc4a40afa426e59da2b"
+    },
+    {
+      "name": "r6-control-block-02-1-old-natural-d3-off.json",
+      "sha256": "cfa0e80d3276f88d609c0fb73191bb2b5f5ec85f1af5172e3a04979fe86cb503"
+    },
+    {
+      "name": "r6-control-block-02-10-current-natural-d3-on.json",
+      "sha256": "8cb1a56a99c698547285c6ddaad62e0d7009df6cae057eb7c7968be77013bf59"
+    },
+    {
+      "name": "r6-control-block-02-11-baseline-cv-all-d3-on.json",
+      "sha256": "705257615a1347443d9e9c02361acef234750d18c766f73a9c9eb1bafecf2f4a"
+    },
+    {
+      "name": "r6-control-block-02-12-baseline-natural-d3-on.json",
+      "sha256": "0eb5b6220d91097e71f73509571231f52fdbc8e78d6091d73155d40eaefe51b3"
+    },
+    {
+      "name": "r6-control-block-02-2-fixed-natural-d3-off.json",
+      "sha256": "20cb40da41ffd4911e4b736e0bf79446ef3fbb81b7d6bdf255f439b3eec0c086"
+    },
+    {
+      "name": "r6-control-block-02-3-fixed-cv-off-d3-on.json",
+      "sha256": "1393f13320d669b82787c0a69dc893bd9f6409bb74999efde927132c6dd9bbc8"
+    },
+    {
+      "name": "r6-control-block-02-4-fixed-cv-all-d3-on.json",
+      "sha256": "75cba4462d7049d231df16c6f5da0cc9394b99644a57b22d983aa8c4e0735129"
+    },
+    {
+      "name": "r6-control-block-02-5-fixed-natural-blank-d3-on.json",
+      "sha256": "70a6705bda5b266f8e3534e540776a2832db458d6a763b53a4092c861812d2b0"
+    },
+    {
+      "name": "r6-control-block-02-6-fixed-natural-d3-on.json",
+      "sha256": "8b4b869e0e9af005dcff900e607c847f92f433c2a4156d27a876423a2c2db960"
+    },
+    {
+      "name": "r6-control-block-02-7-old-natural-blank-d3-on.json",
+      "sha256": "0b178c42ce45c615f12f6ebdc9c5787b53d3967d9c287168b72d5e05341dbfb8"
+    },
+    {
+      "name": "r6-control-block-02-8-old-natural-d3-on.json",
+      "sha256": "eeae1984edc0391ccf7570ee0677aab690dd03253b4e015b8327b34b34dcbd63"
+    },
+    {
+      "name": "r6-control-block-02-9-current-cv-off-d3-on.json",
+      "sha256": "7636cc29909e692522c3d0f3120a52ee6b53924edd0d12a0a9dfd28a7208ef24"
+    },
+    {
+      "name": "r6-control-block-03-1-baseline-natural-d3-on.json",
+      "sha256": "82371af73179a9f757566e240476272da4ffaa14736924aef0b5a78a095ca7ac"
+    },
+    {
+      "name": "r6-control-block-03-10-fixed-cv-off-d3-on.json",
+      "sha256": "c2a7525aca3dee4f01cdd23676131335052154436a6c7c01a1475a3c6d266346"
+    },
+    {
+      "name": "r6-control-block-03-11-fixed-natural-d3-off.json",
+      "sha256": "90e4a7f3d534a56f91db54a5aaf271a528ce59fe6bb450b6d1da9c0a9351b30f"
+    },
+    {
+      "name": "r6-control-block-03-12-old-natural-d3-off.json",
+      "sha256": "e11918dbf5ec5361c8e005123f55858d78798c74c09edd3b6791a489c1520cd0"
+    },
+    {
+      "name": "r6-control-block-03-2-baseline-cv-all-d3-on.json",
+      "sha256": "1d59b41bf92623fb5aec430044e713e2b5b788592fa28ff928147c5106b02f23"
+    },
+    {
+      "name": "r6-control-block-03-3-current-natural-d3-on.json",
+      "sha256": "45326ec93e9084be1d58b3d058b7020ceaa2e42b49bcfa5534b1faf2c953db67"
+    },
+    {
+      "name": "r6-control-block-03-4-current-cv-off-d3-on.json",
+      "sha256": "199fda6917f27fcee34d9f7832ceae21ce9e5020238be193adb0e2e3eca0c818"
+    },
+    {
+      "name": "r6-control-block-03-5-old-natural-d3-on.json",
+      "sha256": "80c3cdaac487e10e99db409b7b25db7a9d478bb72a620456ccd50cc614ecaa6a"
+    },
+    {
+      "name": "r6-control-block-03-6-old-natural-blank-d3-on.json",
+      "sha256": "458b092e81346affbc5b57d759e89d556a4c3d8c7cbab528364fd0cc9d129ab8"
+    },
+    {
+      "name": "r6-control-block-03-7-fixed-natural-d3-on.json",
+      "sha256": "a415711e94cbfa193f972f93cbfa8a1bf3e02309b7335ceaf779d56b4aae293e"
+    },
+    {
+      "name": "r6-control-block-03-8-fixed-natural-blank-d3-on.json",
+      "sha256": "ecbd7a754e1bc8bbca7d32aaf386a296090c919ca4fa97b36634aba65dd54ac6"
+    },
+    {
+      "name": "r6-control-block-03-9-fixed-cv-all-d3-on.json",
+      "sha256": "4a377d79a5dc0cf4bc23bf8e9503297449cbd765d31993ca50a9dfdfaf6ffad1"
+    },
+    {
+      "name": "r6-control-block-04-1-old-natural-d3-off.json",
+      "sha256": "18c41caa46f1f018bec42aa67ec5232714f5ddfaa80beffb132bc22eb1904c1a"
+    },
+    {
+      "name": "r6-control-block-04-10-current-natural-d3-on.json",
+      "sha256": "eb35e9157230cea0a61f2e0f3675f8e701fd3c719c87fdb2ea9a6ce0a8e38c41"
+    },
+    {
+      "name": "r6-control-block-04-11-baseline-cv-all-d3-on.json",
+      "sha256": "ff785ba1db98044af62e15a506a64c7084758ee21f18a2cdb7d45163fc981be8"
+    },
+    {
+      "name": "r6-control-block-04-12-baseline-natural-d3-on.json",
+      "sha256": "237c2430242e711b29f36a22fce8d4dd6402ec3f55b6369211cb4455e17a8cea"
+    },
+    {
+      "name": "r6-control-block-04-2-fixed-natural-d3-off.json",
+      "sha256": "7d255ae8c3500389149ecee7b96f52ad3b0c00f15c6d9ac66b1665563fac2ed1"
+    },
+    {
+      "name": "r6-control-block-04-3-fixed-cv-off-d3-on.json",
+      "sha256": "f5f9e8c20ec217c9fce29f7308bcddaf5070696d1e712483a456d0246ebe8fe7"
+    },
+    {
+      "name": "r6-control-block-04-4-fixed-cv-all-d3-on.json",
+      "sha256": "222c50b37bd9ffc4c0039040aad946ed4a932c833994ed9a45f6b6a15c3656ad"
+    },
+    {
+      "name": "r6-control-block-04-5-fixed-natural-blank-d3-on.json",
+      "sha256": "c540c27923e35ee43247bbca6abd81cbde1e3271c61bdd373b9786b5c10bfdd5"
+    },
+    {
+      "name": "r6-control-block-04-6-fixed-natural-d3-on.json",
+      "sha256": "945590d0d9d3d7176c130a4577afc7437129b7ffc9f690f8e11875706341ffa6"
+    },
+    {
+      "name": "r6-control-block-04-7-old-natural-blank-d3-on.json",
+      "sha256": "09cc986332e18f4c75a51b0e7e322bf08c36dbe0c2c9cfd69608800985f4e0c7"
+    },
+    {
+      "name": "r6-control-block-04-8-old-natural-d3-on.json",
+      "sha256": "d6d40cbbd1edc88150df832ef3943d0c5525448f0849c54aa26e5c043b1592b8"
+    },
+    {
+      "name": "r6-control-block-04-9-current-cv-off-d3-on.json",
+      "sha256": "aea9a87a32beb2f6457c246b6e017a78abb38a9874033cf63fef8d7d7dddfd4b"
+    }
+  ],
+  "traceFiles": [
+    {
+      "name": "traces/r6-control-block-01-1-baseline-natural-d3-on.json.br",
+      "sha256": "18928faf42dd218ec81f3d8e0ff096cdc70e07dff9b43d5e69a43e78e4baba2e",
+      "bytes": 1294501
+    },
+    {
+      "name": "traces/r6-control-block-01-10-fixed-cv-off-d3-on.json.br",
+      "sha256": "07aff17412e8b52e0ad6a653f05786cc036c4e1a2f57d5ef4b5dbca09bcbd259",
+      "bytes": 1316508
+    },
+    {
+      "name": "traces/r6-control-block-01-2-baseline-cv-all-d3-on.json.br",
+      "sha256": "d50af3a85632ee9f7c827b6183e314c5dbb265ce3f0c91c68e9debe46aa812fa",
+      "bytes": 734849
+    },
+    {
+      "name": "traces/r6-control-block-01-3-current-natural-d3-on.json.br",
+      "sha256": "f6efe73ea5b174437114916e02228c53575406271a9af1a27e68758795f921fd",
+      "bytes": 842370
+    },
+    {
+      "name": "traces/r6-control-block-01-4-current-cv-off-d3-on.json.br",
+      "sha256": "4e66c187766e64f8e6744152801d946d5f0d5f57b43d9c2955d87189114ab0c0",
+      "bytes": 1460113
+    },
+    {
+      "name": "traces/r6-control-block-01-5-old-natural-d3-on.json.br",
+      "sha256": "4a155a0bf1ea1e74e93cd27741dbb013f3c495e777876ef4c71f6e2ee0283540",
+      "bytes": 1457458
+    },
+    {
+      "name": "traces/r6-control-block-01-6-old-natural-blank-d3-on.json.br",
+      "sha256": "4f80b2f0a9933df4ce8df74a8f5d21b1d5450765b0bccd8cf3844c6de662da98",
+      "bytes": 1413976
+    },
+    {
+      "name": "traces/r6-control-block-01-7-fixed-natural-d3-on.json.br",
+      "sha256": "68ade39987536a47bdbecd306cb74a0bc88084cbadfed3f0b5335db9b7f2c790",
+      "bytes": 1270393
+    },
+    {
+      "name": "traces/r6-control-block-01-8-fixed-natural-blank-d3-on.json.br",
+      "sha256": "81d936902d2d2754062ced4588013def8feeaedaa926fd9f85ff281b830a99d9",
+      "bytes": 1269972
+    },
+    {
+      "name": "traces/r6-control-block-01-9-fixed-cv-all-d3-on.json.br",
+      "sha256": "81e59c7d06957b6e6e32a5a6f2f213abeff655b5bb1f3d18815dd299c07728c4",
+      "bytes": 718983
+    },
+    {
+      "name": "traces/r6-control-block-02-10-current-natural-d3-on.json.br",
+      "sha256": "b9b08dfafa961603c575315687cadd7122925e82867529b1a4509df96cb30262",
+      "bytes": 809248
+    },
+    {
+      "name": "traces/r6-control-block-02-11-baseline-cv-all-d3-on.json.br",
+      "sha256": "08b9d16167d89561afe5218505f81cefe6a92465c8c1f2848684264ee8088df7",
+      "bytes": 722124
+    },
+    {
+      "name": "traces/r6-control-block-02-12-baseline-natural-d3-on.json.br",
+      "sha256": "8030519a874556778a8cfc6ec9c22f32874b91d72e60545d73faf9b932639b01",
+      "bytes": 1295258
+    },
+    {
+      "name": "traces/r6-control-block-02-3-fixed-cv-off-d3-on.json.br",
+      "sha256": "b345cdb8e0e46f569ced9e363753f5eeb5f08d4ddec053acf2bce6a7342bc30a",
+      "bytes": 1306364
+    },
+    {
+      "name": "traces/r6-control-block-02-4-fixed-cv-all-d3-on.json.br",
+      "sha256": "71525c44d235d790cb57f5a664169e48096626ea17838e01c4aaa423bf50b668",
+      "bytes": 717304
+    },
+    {
+      "name": "traces/r6-control-block-02-5-fixed-natural-blank-d3-on.json.br",
+      "sha256": "f1806716f1c76e9729068aab657e9d6ae473b706c22493145f16671211046a95",
+      "bytes": 1265039
+    },
+    {
+      "name": "traces/r6-control-block-02-6-fixed-natural-d3-on.json.br",
+      "sha256": "0e14488c5b417c46d0ae4949e82d96cc98b7eba6ca62e7a39ecfa02630505bf1",
+      "bytes": 1264937
+    },
+    {
+      "name": "traces/r6-control-block-02-7-old-natural-blank-d3-on.json.br",
+      "sha256": "bfa6dc0c3b482b6a7ed62202093dd898832aef310119d27fb8dacaeee9b8e1ea",
+      "bytes": 1418037
+    },
+    {
+      "name": "traces/r6-control-block-02-8-old-natural-d3-on.json.br",
+      "sha256": "96f10a84d8f7b5df7a77178a43c622f7eabd3058c002a9f98fdb943538354ac2",
+      "bytes": 1445196
+    },
+    {
+      "name": "traces/r6-control-block-02-9-current-cv-off-d3-on.json.br",
+      "sha256": "be1462e4695410412df03b1bc0f1586fd75a85959622510d3a154c5bcdab0a36",
+      "bytes": 1453879
+    },
+    {
+      "name": "traces/r6-control-block-03-1-baseline-natural-d3-on.json.br",
+      "sha256": "427fa94c027d9036fb79ad706161a959cd1a65a7f6fa01a0cdcc66cfdd0809ed",
+      "bytes": 1296391
+    },
+    {
+      "name": "traces/r6-control-block-03-10-fixed-cv-off-d3-on.json.br",
+      "sha256": "b98842434ab2a23b589b369a2f10e2d2d66d4c2e40e24470436222dab63aa6d3",
+      "bytes": 1306259
+    },
+    {
+      "name": "traces/r6-control-block-03-2-baseline-cv-all-d3-on.json.br",
+      "sha256": "bc5dd823c5f80eb6a42c4d7f790c58b7a936f4a6a085dde41a5d4d8272320610",
+      "bytes": 725654
+    },
+    {
+      "name": "traces/r6-control-block-03-3-current-natural-d3-on.json.br",
+      "sha256": "c3291d45330e1389841990e35ab01645ce291da89c23ed1f3a3757d284aa3758",
+      "bytes": 820754
+    },
+    {
+      "name": "traces/r6-control-block-03-4-current-cv-off-d3-on.json.br",
+      "sha256": "7b437e0362b75ccbd31c2252e179cd5f60b33359e2a42126c128eca5aefd0768",
+      "bytes": 1459409
+    },
+    {
+      "name": "traces/r6-control-block-03-5-old-natural-d3-on.json.br",
+      "sha256": "c9918c3ef2cfbe260dbda160f2a57635c070ca30599b98b7d73abda59c38db82",
+      "bytes": 1419293
+    },
+    {
+      "name": "traces/r6-control-block-03-6-old-natural-blank-d3-on.json.br",
+      "sha256": "d35386995245964cadf893053eaf17b3e765a905e06da7d5caa17ec652c91e20",
+      "bytes": 1419664
+    },
+    {
+      "name": "traces/r6-control-block-03-7-fixed-natural-d3-on.json.br",
+      "sha256": "460ef68408d07c1e78cb2533e635b8061606606195e087f50e80117a017d1ff8",
+      "bytes": 1274536
+    },
+    {
+      "name": "traces/r6-control-block-03-8-fixed-natural-blank-d3-on.json.br",
+      "sha256": "5c491f8d640f290e3c04294b223b2e6e95cf0f48131e3e910dad6bd63b8291b2",
+      "bytes": 1265996
+    },
+    {
+      "name": "traces/r6-control-block-03-9-fixed-cv-all-d3-on.json.br",
+      "sha256": "af1b50e973e00c75ee280d1d993f321e61cca5baa027da31417a7b37482af6a3",
+      "bytes": 721086
+    },
+    {
+      "name": "traces/r6-control-block-04-10-current-natural-d3-on.json.br",
+      "sha256": "5a1efec654bd9dd1e388a4cc526c0b2365e1d55310e8433611b24540ff35ec67",
+      "bytes": 817762
+    },
+    {
+      "name": "traces/r6-control-block-04-11-baseline-cv-all-d3-on.json.br",
+      "sha256": "04c16fd1bb7dcd20870e4b09d2221b244be8c55f80adb9ae556ddd0547a32f38",
+      "bytes": 717197
+    },
+    {
+      "name": "traces/r6-control-block-04-12-baseline-natural-d3-on.json.br",
+      "sha256": "6accffea3b0761167ffd54cc7a1ba7857b503db0d2fd5c55f83b03616d82d60d",
+      "bytes": 1301537
+    },
+    {
+      "name": "traces/r6-control-block-04-3-fixed-cv-off-d3-on.json.br",
+      "sha256": "d21106b907338d5377593b5afbf7db27eb41a14df13fa16eb5e52b666be39f28",
+      "bytes": 1313719
+    },
+    {
+      "name": "traces/r6-control-block-04-4-fixed-cv-all-d3-on.json.br",
+      "sha256": "140ff4e88243e42f2a01b5f8363cfb0a830cf9f339fbf5d47093be7b9d3c097e",
+      "bytes": 725964
+    },
+    {
+      "name": "traces/r6-control-block-04-5-fixed-natural-blank-d3-on.json.br",
+      "sha256": "ffcdd82dcf6efe719d66b0de1feb4346f4188d78e33dd499e4b6f7fb599f9f0d",
+      "bytes": 1282440
+    },
+    {
+      "name": "traces/r6-control-block-04-6-fixed-natural-d3-on.json.br",
+      "sha256": "38ae1d940a637200fbdce20314c7be62a903df3e3179a5c714a94eee2b2127fe",
+      "bytes": 1280806
+    },
+    {
+      "name": "traces/r6-control-block-04-7-old-natural-blank-d3-on.json.br",
+      "sha256": "7b843711b3e018ca77ef4b7548521191b14941fb5591c2dbe11a75c31f025827",
+      "bytes": 1424144
+    },
+    {
+      "name": "traces/r6-control-block-04-8-old-natural-d3-on.json.br",
+      "sha256": "605bf1398f07b83beb5d5e1b4f1b4532744190b0c04f92c433404e9bfad69316",
+      "bytes": 1435976
+    },
+    {
+      "name": "traces/r6-control-block-04-9-current-cv-off-d3-on.json.br",
+      "sha256": "c7527c7238da2e74c94946a32a88dd83333101882a7dbfaac76fce4ad4bf0387",
+      "bytes": 1472115
+    }
+  ],
+  "endedLoadavg": [
+    2.91,
+    1.77,
+    1.56
+  ]
+}

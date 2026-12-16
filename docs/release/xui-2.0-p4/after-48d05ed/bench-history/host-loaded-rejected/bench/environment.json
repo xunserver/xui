@@ -1,0 +1,25 @@
+{
+  "generatedAt": "2026-12-15T09:32:25.600Z",
+  "platform": "linux 6.8.0-151-generic x64",
+  "cpu": [
+    "AMD Ryzen 7 5700G with Radeon Graphics",
+    "AMD Ryzen 7 5700G with Radeon Graphics",
+    "AMD Ryzen 7 5700G with Radeon Graphics",
+    "AMD Ryzen 7 5700G with Radeon Graphics",
+    "AMD Ryzen 7 5700G with Radeon Graphics",
+    "AMD Ryzen 7 5700G with Radeon Graphics",
+    "AMD Ryzen 7 5700G with Radeon Graphics",
+    "AMD Ryzen 7 5700G with Radeon Graphics"
+  ],
+  "cpuCount": 8,
+  "totalMem": 37902893056,
+  "freeMem": 32118988800,
+  "loadavg": [
+    2.44,
+    3.45,
+    2.78
+  ],
+  "node": "v24.21.0",
+  "pnpm": "11.25.0",
+  "gitHead": "3cb9989e1110352fc1912672da104616d9bc128b"
+}

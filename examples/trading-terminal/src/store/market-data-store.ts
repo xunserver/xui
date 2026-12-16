@@ -1,5 +1,6 @@
 import type { DataGridCellKey } from '@xunserver/xui/data-grid'
 import { createSeed } from './seed.js'
+import { readFixture } from './fixture.js'
 import type {
   ActivityEvent,
   NewOrder,
@@ -34,6 +35,7 @@ export class MarketDataStore {
   private readonly random = lcg(424242)
   private interval: ReturnType<typeof setInterval> | null = null
   private controlledClock = 0
+  private activitySequence = 0
 
   constructor(seed: SeedData = createSeed()) {
     for (const quote of seed.quotes) this.quotes.set(quote.symbol, quote)
@@ -157,6 +159,26 @@ export class MarketDataStore {
     return () => this.orderListeners.delete(listener)
   }
 
+  getSubscriptionCounts(): {
+    cells: number
+    symbols: number
+    orders: number
+    positions: number
+    activity: number
+  } {
+    let cells = 0
+    for (const listeners of this.cellListeners.values()) cells += listeners.size
+    let symbols = 0
+    for (const listeners of this.symbolListeners.values()) symbols += listeners.size
+    return {
+      cells,
+      symbols,
+      orders: this.orderListeners.size,
+      positions: this.positionListeners.size,
+      activity: this.activityListeners.size,
+    }
+  }
+
   getOrders(): readonly Order[] {
     return this.orders
   }
@@ -193,6 +215,20 @@ export class MarketDataStore {
   }
 
   tick(): void {
+    this.advanceQuotes()
+  }
+
+  /**
+   * Shared manual-refresh entry point. Advances the simulated quotes exactly
+   * once and appends exactly one refresh activity event. Automatic ticks and
+   * the explicit Tick action deliberately do not log.
+   */
+  refresh(): ActivityEvent {
+    this.advanceQuotes()
+    return this.addActivity('Quotes refreshed', 'refresh')
+  }
+
+  private advanceQuotes(): void {
     this.controlledClock += 1
     for (const quote of this.quotes.values()) {
       const delta = (this.random() - 0.5) * quote.last * 0.0025
@@ -270,16 +306,20 @@ export class MarketDataStore {
     return order
   }
 
-  addActivity(message: string, kind: ActivityEvent['kind'] = 'system'): void {
+  addActivity(message: string, kind: ActivityEvent['kind'] = 'system'): ActivityEvent {
+    this.activitySequence += 1
     const event: ActivityEvent = {
-      id: `evt-ui-${Date.now()}`,
+      id: `evt-ui-${Date.now()}-${this.activitySequence}`,
       at: Date.now(),
       kind,
       message,
     }
     this.activity = [event, ...this.activity].slice(0, 100)
     for (const listener of this.activityListeners) listener()
+    return event
   }
 }
 
-export const marketData = new MarketDataStore()
+export const marketData = new MarketDataStore(
+  createSeed({ emptyOrders: readFixture() !== null }),
+)

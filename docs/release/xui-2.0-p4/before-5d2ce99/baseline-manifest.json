@@ -1,0 +1,331 @@
+{
+  "generatedAt": "2026-12-15T00:40:27.319Z",
+  "verifiedHead": "5d2ce999990d53d77396937b6df602fb64682de9",
+  "branch": "feat/p4-grid-terminal",
+  "evidenceRoot": "/var/tmp/xui-p4-81-baseline-5d2ce99-20261214",
+  "controlledFilesModified": false,
+  "environment": "env/environment.json",
+  "seeds": {
+    "gridFixture": 81,
+    "gridStream": 424242,
+    "terminal": 20261207,
+    "terminalStream": 424242,
+    "browserPerf": {
+      "rows": 100000,
+      "columns": 12,
+      "rowHeight": 28,
+      "seed": 81,
+      "streamSeed": 424242
+    }
+  },
+  "artifacts": {
+    "grid": {
+      "manifest": "grid/grid-manifest.json",
+      "images": 118,
+      "failures": 0,
+      "gaps": 0,
+      "bySurface": {
+        "external-fixture": 95,
+        "docs-site": 20,
+        "vite-react-fixture": 3
+      }
+    },
+    "terminal": {
+      "manifest": "terminal/terminal-manifest.json",
+      "images": 130,
+      "failures": 0,
+      "skippedScenes": [
+        {
+          "item": "trading-light terminal skin",
+          "reason": "Pre-change App.tsx only supports trading-dark and company; trading-light terminal demo is a P4 after-only deliverable."
+        }
+      ],
+      "byScene": {
+        "skin-density-matrix": 6,
+        "desktop-layout": 8,
+        "static-C-set": 34,
+        "widget-buy-button": 12,
+        "widget-sell-button": 12,
+        "widget-price-input": 8,
+        "widget-pnl-cell": 8,
+        "widget-order-book": 8,
+        "widget-order-entry": 8,
+        "widget-position-panel": 8,
+        "widget-strategy-editor": 8,
+        "widget-symbol-picker": 10
+      }
+    },
+    "terminalD": {
+      "manifest": "terminal/terminal-d-manifest.json",
+      "images": 28,
+      "flows": 2,
+      "videos": [
+        "/var/tmp/xui-p4-81-baseline-5d2ce99-20261214/terminal/videos/terminal-d-flow__trading-dark__1440x900.webm",
+        "/var/tmp/xui-p4-81-baseline-5d2ce99-20261214/terminal/videos/terminal-d-flow__company__1440x900.webm"
+      ],
+      "errors": [
+        {
+          "skin": "trading-dark",
+          "pageErrors": [],
+          "consoleErrors": []
+        },
+        {
+          "skin": "company",
+          "pageErrors": [],
+          "consoleErrors": []
+        }
+      ]
+    },
+    "officialTerminalTests": {
+      "pngCount": 58,
+      "terminalTest": "logs/terminal-test.log",
+      "visualEvidence": "logs/terminal-visual-evidence.log",
+      "axe": "logs/terminal-axe.log"
+    },
+    "bench": {
+      "summary": "bench/rounds/bench-summary.json",
+      "rounds": 7,
+      "commandExit": 0,
+      "checkExit": 0,
+      "timingMedians": {
+        "sortMs": 27.860529999999983,
+        "sortedInteractionMs": 1.3816829999999527,
+        "columnModelMs": 27.86167899999998,
+        "virtualizerMs": 158.53663499999993,
+        "framePublishMs": 0.3418530000003557
+      },
+      "normalizedMedians": {
+        "sortMs": 1.8368582376063618,
+        "sortedInteractionMs": 0.09237013165732656,
+        "columnModelMs": 1.8555473501431081,
+        "virtualizerMs": 9.511123893103614,
+        "framePublishMs": 0.022387814205459766
+      },
+      "structural": {
+        "mountedRows": 41,
+        "visibleCells": 492,
+        "realtimeSubscriptions": 82,
+        "frameSubscriptions": 1000,
+        "updatesPerKeyPerFrame": 1
+      }
+    },
+    "browserPerf": {
+      "summary": "browser-metrics/browser-perf-summary.json",
+      "markdown": "browser-metrics/browser-perf-summary.md",
+      "warmups": 2,
+      "measured": 5,
+      "trace": "browser-metrics/measured-1-chromium-trace.json.gz",
+      "aggregates": {
+        "mountToVisibleMs": {
+          "median": 10.699999988079071,
+          "min": 10.5,
+          "max": 12.100000023841858,
+          "spreadPct": 14.953271267518007
+        },
+        "navToVisibleMs": {
+          "median": 193.09999999403954,
+          "min": 186.7999999821186,
+          "max": 208.80000001192093,
+          "spreadPct": 11.393060606152979
+        },
+        "scrollFrameP50Ms": {
+          "median": 16.699999999999818,
+          "min": 16.699999999999818,
+          "max": 16.699999999999818,
+          "spreadPct": 0
+        },
+        "scrollFrameP95Ms": {
+          "median": 16.799999999999727,
+          "min": 16.700000000000273,
+          "max": 16.79999999999985,
+          "spreadPct": 0.5952380952355969
+        },
+        "droppedFrames": {
+          "median": 1,
+          "min": 1,
+          "max": 1,
+          "spreadPct": 0
+        },
+        "maxMountedRows": {
+          "median": 40,
+          "min": 40,
+          "max": 40,
+          "spreadPct": 0
+        },
+        "dragMoveToNextRafP50Ms": {
+          "median": 0.09999999403953552,
+          "min": 0.04999999701976776,
+          "max": 0.09999999403953552,
+          "spreadPct": 50
+        },
+        "dragMoveToNextRafP95Ms": {
+          "median": 0.20000001788139343,
+          "min": 0.19999998807907104,
+          "max": 0.20000001788139343,
+          "spreadPct": 0.000014901159861580145
+        },
+        "dragMutationToNextRafP50Ms": {
+          "median": 14.049999997019768,
+          "min": 13.900000005960464,
+          "max": 14.200000002980232,
+          "spreadPct": 2.1352312959672783
+        },
+        "dragMutationToNextRafP95Ms": {
+          "median": 15.5,
+          "min": 15.204999987781047,
+          "max": 16.599999994039536,
+          "spreadPct": 9.000000040377344
+        },
+        "rt250PublishToRafP50Ms": {
+          "median": 1.199999988079071,
+          "min": 1.100000023841858,
+          "max": 1.300000011920929,
+          "spreadPct": 16.666665838824372
+        },
+        "rt250PublishToRafP95Ms": {
+          "median": 1.5049999997019765,
+          "min": 1.5,
+          "max": 1.7000000178813934,
+          "spreadPct": 13.289037735614478
+        },
+        "rt250DomMutationDelayP50Ms": {
+          "median": 9.399999976158142,
+          "min": 7.699999988079071,
+          "max": 13.200000017881393,
+          "spreadPct": 58.51063876332283
+        },
+        "rt250DomMutationDelayP95Ms": {
+          "median": 10,
+          "min": 8.300000011920929,
+          "max": 13.800000011920929,
+          "spreadPct": 55.00000000000001
+        },
+        "rt250TickCount": {
+          "median": 120,
+          "min": 120,
+          "max": 121,
+          "spreadPct": 0.8333333333333334
+        },
+        "rt250SubscriptionPeak": {
+          "median": 62,
+          "min": 62,
+          "max": 62,
+          "spreadPct": 0
+        },
+        "rt20PublishToRafP50Ms": {
+          "median": 1.7999999970197678,
+          "min": 1.100000023841858,
+          "max": 9.900000005960464,
+          "spreadPct": 488.8888887049239
+        },
+        "rt20PublishToRafP95Ms": {
+          "median": 8,
+          "min": 3.5,
+          "max": 17.5,
+          "spreadPct": 175
+        },
+        "rt20DomMutationDelayP50Ms": {
+          "median": 14.800000011920929,
+          "min": 14.599999994039536,
+          "max": 15.699999988079071,
+          "spreadPct": 7.432432386172436
+        },
+        "rt20DomMutationDelayP95Ms": {
+          "median": 16.19999998807907,
+          "min": 16.19999998807907,
+          "max": 16.299999982118607,
+          "spreadPct": 0.6172839142785278
+        },
+        "rt20TickCount": {
+          "median": 600,
+          "min": 600,
+          "max": 600,
+          "spreadPct": 0
+        },
+        "rt20SubscriptionPeak": {
+          "median": 78,
+          "min": 78,
+          "max": 78,
+          "spreadPct": 0
+        },
+        "rt20LongTasks": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "spreadPct": null
+        },
+        "tabUnmountMaxSubscriptions": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "spreadPct": null
+        },
+        "tabRemountSubscriptionMin": {
+          "median": 62,
+          "min": 62,
+          "max": 62,
+          "spreadPct": 0
+        }
+      }
+    },
+    "fixture": {
+      "source": "fixture-source",
+      "dist": "fixture-dist",
+      "manifest": "fixture-dist/build-manifest.json"
+    },
+    "scripts": [
+      {
+        "name": "build-fixture.mjs",
+        "sha256": "f9e4d3d380dfe13717cc002b49e1639ae6a19672cf3053c54ec3cfb97a060131"
+      },
+      {
+        "name": "capture-grid.mjs",
+        "sha256": "a4ec432986c015af65ffc85454212edb67a87e4d582ba7a93c364c4a46622f72"
+      },
+      {
+        "name": "capture-terminal-d.mjs",
+        "sha256": "596d7970ee8e0a598ba5f16e9974fa9204fa5386bbc68540302a87c77927379a"
+      },
+      {
+        "name": "capture-terminal.mjs",
+        "sha256": "d10997f0ab0e58805058d617552bf679626a69d84240f6370dbfd2c8187fc767"
+      },
+      {
+        "name": "collect-browser-perf.mjs",
+        "sha256": "13a09f107a9bbb8aa046c48412442f455602823f28b6d2356192af7468f3e35b"
+      },
+      {
+        "name": "probe-scroll.mjs",
+        "sha256": "8c92938c3fd9250e24afe0c535fdb8ca5771cdbc2161f695242ce21f9fe1a7e7"
+      },
+      {
+        "name": "run-dg-bench.mjs",
+        "sha256": "50c2de0c4ea844d6e315f2ac0e85b6cfcb751d463d66eba951aa87ac003e5127"
+      },
+      {
+        "name": "serve-dummies.mjs",
+        "sha256": "4035d7c531eb652c463f2f459f02557492faca774328bda6f4a89109e7ed8344"
+      },
+      {
+        "name": "serve-static.mjs",
+        "sha256": "86791c29377a48490426b3d38276d007c98d31385c0f395e406e8cd7c3c76282"
+      },
+      {
+        "name": "smoke-fixture.mjs",
+        "sha256": "0523e0c44c85acc7de8173448ce87c972af4aa6d612f909a230c421a702ddf7e"
+      }
+    ]
+  },
+  "gaps": [
+    "New P4 official A/B showcase and pressure pages absent at baseline; captured through the external consumer fixture loading public dist. After capture must also cover new official entries.",
+    "Trading terminal trading-light skin absent at baseline (after-only).",
+    "No company-theme DataGrid entry at baseline; independent custom-probe theme and existing docs/vite consumers captured instead.",
+    "Grid states/rowHeight/real-time/pinning/resize extra matrices captured in zh; terminal UI is en; bilingual pairs needed where P4 requires.",
+    "P4 #5 glyph-region contrast with injected obstruction, 200% browser zoom, screen-reader semantics, density 1px hit tests and full keyboard traversal are not part of this phase-1 baseline package.",
+    "Terminal remaining edge fixtures (zero orders, corrupted storage/old layout, 200-320px watchlist stress, >100 logs long messages, 200% zoom) are left for post-integration T01-T12 criteria.",
+    "Observed pre-change behavior kept as baseline: paused live stream still shows StatusBar Live · 250 ms; Refresh has no handler/log; static pause label relationship.",
+    "Browser perf 20Hz store-publish-to-rAF includes timer/rAF phase; compare with DOM-mutation-to-rAF, tick counts and subscriptions in before/after."
+  ],
+  "retestMethod": "README.md §8",
+  "readme": "README.md"
+}

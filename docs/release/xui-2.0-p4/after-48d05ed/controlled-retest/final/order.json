@@ -1,0 +1,62 @@
+[
+  {
+    "variant": "baseline",
+    "name": "warmup-1",
+    "index": 1
+  },
+  {
+    "variant": "after",
+    "name": "warmup-1",
+    "index": 1
+  },
+  {
+    "variant": "baseline",
+    "name": "measured-1",
+    "index": 1
+  },
+  {
+    "variant": "after",
+    "name": "measured-1",
+    "index": 1
+  },
+  {
+    "variant": "after",
+    "name": "measured-2",
+    "index": 2
+  },
+  {
+    "variant": "baseline",
+    "name": "measured-2",
+    "index": 2
+  },
+  {
+    "variant": "baseline",
+    "name": "measured-3",
+    "index": 3
+  },
+  {
+    "variant": "after",
+    "name": "measured-3",
+    "index": 3
+  },
+  {
+    "variant": "after",
+    "name": "measured-4",
+    "index": 4
+  },
+  {
+    "variant": "baseline",
+    "name": "measured-4",
+    "index": 4
+  },
+  {
+    "variant": "baseline",
+    "name": "measured-5",
+    "index": 5
+  },
+  {
+    "variant": "after",
+    "name": "measured-5",
+    "index": 5
+  }
+]

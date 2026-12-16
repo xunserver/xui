@@ -1,0 +1,11 @@
+# runId=independent-phase-control-batch-1-warmup-pair-00-baseline
+# sourceSha=5d2ce999990d53d77396937b6df602fb64682de9
+# fixture=/var/tmp/xui-p4-81-baseline-5d2ce99-20261214/fixture-dist
+# startedAt=2026-12-15T21:59:21.366Z
+# endedAt=2026-12-15T21:59:21.973Z
+# loadavgBefore=0.48 0.74 1.03
+# loadavgAfter=0.48 0.74 1.03
+# browser=Playwright Chromium 140.0.7339.16
+# error=ReferenceError: Cannot access 'measuredTicks' before initialization
+    at runOne (file:///var/tmp/xui-p4-independent-perf-48b4133-20261215/phase-control/phase-controlled-perf.mjs:138:33)
+    at async file:///var/tmp/xui-p4-independent-perf-48b4133-20261215/phase-control/phase-controlled-perf.mjs:186:3

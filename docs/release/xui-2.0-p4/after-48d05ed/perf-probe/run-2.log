@@ -1,0 +1,23 @@
+[measured-1] error=no p50=16.7 p95=16.8 rows=40 sub=62
+[measured-2] error=no p50=16.7 p95=16.7 rows=40 sub=62
+[measured-3] error=no p50=16.7 p95=16.7 rows=40 sub=62
+[measured-4] error=no p50=16.7 p95=16.8 rows=40 sub=62
+[measured-5] error=no p50=16.7 p95=16.8 rows=40 sub=62
+{
+  "p50Median": 16.699999999999818,
+  "p95Median": 16.799999999999727,
+  "p95Values": [
+    16.799999999999955,
+    16.700000000000273,
+    16.700000000000728,
+    16.800000000000182,
+    16.799999999999727
+  ],
+  "rows": [
+    40,
+    40,
+    40,
+    40,
+    40
+  ]
+}

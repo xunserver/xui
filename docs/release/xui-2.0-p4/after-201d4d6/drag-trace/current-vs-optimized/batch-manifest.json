@@ -1,0 +1,463 @@
+{
+  "schemaVersion": 2,
+  "kind": "drag-trace-v5-batch",
+  "label": "round5-current48d05ed-vs-optimized-4-pairs",
+  "mode": "main",
+  "startedAt": "2026-12-15T18:48:45.868Z",
+  "endedAt": "2026-12-15T18:49:40.541Z",
+  "gitHeadAtStart": "201d4d61ff62760d5207703643caf889e8c4814f",
+  "gitHeadAtEnd": "201d4d61ff62760d5207703643caf889e8c4814f",
+  "driver": {
+    "file": "drag-trace-batch.mjs",
+    "sha256": "5149a59e8b7be2c30f9649025e6b2c0a24069fbe3d20933e7f469f9784902a7b"
+  },
+  "probe": {
+    "file": "drag-trace-probe.mjs",
+    "sha256": "cfa0f8586e0f62f4931bf3aac61603457218a490f5528c48067d60937c98f636"
+  },
+  "command": {
+    "argv": [
+      "--label",
+      "round5-current48d05ed-vs-optimized-4-pairs",
+      "--mode",
+      "main",
+      "--pairs",
+      "4",
+      "--outDir",
+      "docs/release/xui-2.0-p4/after-201d4d6/drag-trace/current-vs-optimized",
+      "--baselineUrl",
+      "http://127.0.0.1:14711/?mode=perf&rows=100000&seed=81&rowHeight=28&height=640&overscan=8&streamSeed=424242",
+      "--afterUrl",
+      "http://127.0.0.1:14715/?mode=perf&rows=100000&seed=81&rowHeight=28&height=640&overscan=8&streamSeed=424242",
+      "--baselineFixture",
+      "/var/tmp/xui-p4-after-48d05ed/fixture-dist",
+      "--afterFixture",
+      "/var/tmp/xui-p4-after-201d4d6/fixture-dist",
+      "--fixtureSource",
+      "/var/tmp/xui-p4-after-48d05ed/fixture-source",
+      "--baselineSha",
+      "48d05edcd0c555a7f1faae5fdec7cc28db447580",
+      "--afterSha",
+      "201d4d61ff62760d5207703643caf889e8c4814f"
+    ],
+    "taskset": "0-3",
+    "rawTrace": "brotli(JSON.stringify({traceEvents})) per round"
+  },
+  "sourceShas": {
+    "baseline": "48d05edcd0c555a7f1faae5fdec7cc28db447580",
+    "after": "201d4d61ff62760d5207703643caf889e8c4814f"
+  },
+  "fixture": {
+    "baselineDist": "/var/tmp/xui-p4-after-48d05ed/fixture-dist",
+    "afterDist": "/var/tmp/xui-p4-after-201d4d6/fixture-dist",
+    "source": "/var/tmp/xui-p4-after-48d05ed/fixture-source",
+    "baselineMainJsSha256": "ccd6677e42701308382ba0d19350448a64892c42b5507054ee92e8510df42f9d",
+    "afterMainJsSha256": "a4ed5ef66d270557a282a2c2231bb614122364bccbb6bf8ba408387ec7448c61"
+  },
+  "baselineUrl": "http://127.0.0.1:14711/?mode=perf&rows=100000&seed=81&rowHeight=28&height=640&overscan=8&streamSeed=424242",
+  "afterUrl": "http://127.0.0.1:14715/?mode=perf&rows=100000&seed=81&rowHeight=28&height=640&overscan=8&streamSeed=424242",
+  "expectedRounds": 8,
+  "order": [
+    {
+      "sequence": 1,
+      "file": "main-pair-01-baseline.json",
+      "fileSha256": "6a49827295b87ca79636d71b426706a30608eaaab27341d8bc60e040d8c512eb",
+      "traceFile": "traces/main-pair-01-baseline.json.br",
+      "traceFileSha256": "d13b9a068b2d081b6444867407a80b95775833af415360e5757580166c5cb428",
+      "rawTrace": {
+        "file": "main-pair-01-baseline.json.br",
+        "sha256": "d13b9a068b2d081b6444867407a80b95775833af415360e5757580166c5cb428",
+        "compressedBytes": 260101,
+        "uncompressedBytes": 4585019,
+        "eventCount": 22744,
+        "format": "brotli(JSON.stringify({traceEvents}))"
+      },
+      "variant": "baseline",
+      "condition": "baseline-natural",
+      "cssMode": "natural",
+      "scheme": "round5-current48d05ed-vs-optimized-4-pairs",
+      "pair": 1,
+      "orderPosition": "baseline-first",
+      "startedAt": "2026-12-15T18:48:46.143Z",
+      "endedAt": "2026-12-15T18:48:48.008Z",
+      "elapsedMs": 6804,
+      "loadavgBefore": [
+        1.34,
+        0.94,
+        1.08
+      ],
+      "loadavgAfter": [
+        1.32,
+        0.94,
+        1.08
+      ],
+      "productSourceSha": "48d05edcd0c555a7f1faae5fdec7cc28db447580",
+      "workspaceHeadSha": "201d4d61ff62760d5207703643caf889e8c4814f",
+      "fixtureBuildHash": "b78c1e13ee03fcf110fb9794faf575818ffc8247d600cc16c86a4b33760495e2",
+      "targetSummary": {
+        "DIV|x-data-grid-resize-handle|10": 20
+      }
+    },
+    {
+      "sequence": 2,
+      "file": "main-pair-01-after.json",
+      "fileSha256": "a923537a673b333a57549fa2e3facf81a508cc016899dc1a6c6c5354e25e5154",
+      "traceFile": "traces/main-pair-01-after.json.br",
+      "traceFileSha256": "66f3394e20257981bb6dc11e5a0b0d4f7ce5930407fc55c2214e223226921e41",
+      "rawTrace": {
+        "file": "main-pair-01-after.json.br",
+        "sha256": "66f3394e20257981bb6dc11e5a0b0d4f7ce5930407fc55c2214e223226921e41",
+        "compressedBytes": 470867,
+        "uncompressedBytes": 8932758,
+        "eventCount": 44940,
+        "format": "brotli(JSON.stringify({traceEvents}))"
+      },
+      "variant": "after",
+      "condition": "after-natural",
+      "cssMode": "natural",
+      "scheme": "round5-current48d05ed-vs-optimized-4-pairs",
+      "pair": 1,
+      "orderPosition": "baseline-first",
+      "startedAt": "2026-12-15T18:48:52.957Z",
+      "endedAt": "2026-12-15T18:48:55.093Z",
+      "elapsedMs": 6831,
+      "loadavgBefore": [
+        1.21,
+        0.93,
+        1.08
+      ],
+      "loadavgAfter": [
+        1.21,
+        0.93,
+        1.08
+      ],
+      "productSourceSha": "201d4d61ff62760d5207703643caf889e8c4814f",
+      "workspaceHeadSha": "201d4d61ff62760d5207703643caf889e8c4814f",
+      "fixtureBuildHash": "37bcd97e5b75e5f5627c63f17064d9104ee16caf2ed1d4e48e9ff4b56b247fc6",
+      "targetSummary": {
+        "DIV|x-data-grid-resize-handle|10": 20
+      }
+    },
+    {
+      "sequence": 3,
+      "file": "main-pair-02-after.json",
+      "fileSha256": "808884120fc92ed892e41105514aba81c64d57f60c66bfbc687ae242f2838467",
+      "traceFile": "traces/main-pair-02-after.json.br",
+      "traceFileSha256": "4760216157879edf49a90a5a58743400eed70577dd175966b89bd866b6aae5b1",
+      "rawTrace": {
+        "file": "main-pair-02-after.json.br",
+        "sha256": "4760216157879edf49a90a5a58743400eed70577dd175966b89bd866b6aae5b1",
+        "compressedBytes": 477247,
+        "uncompressedBytes": 8946383,
+        "eventCount": 44947,
+        "format": "brotli(JSON.stringify({traceEvents}))"
+      },
+      "variant": "after",
+      "condition": "after-natural",
+      "cssMode": "natural",
+      "scheme": "round5-current48d05ed-vs-optimized-4-pairs",
+      "pair": 2,
+      "orderPosition": "after-first",
+      "startedAt": "2026-12-15T18:48:59.785Z",
+      "endedAt": "2026-12-15T18:49:01.973Z",
+      "elapsedMs": 6848,
+      "loadavgBefore": [
+        1.11,
+        0.91,
+        1.07
+      ],
+      "loadavgAfter": [
+        1.11,
+        0.91,
+        1.07
+      ],
+      "productSourceSha": "201d4d61ff62760d5207703643caf889e8c4814f",
+      "workspaceHeadSha": "201d4d61ff62760d5207703643caf889e8c4814f",
+      "fixtureBuildHash": "37bcd97e5b75e5f5627c63f17064d9104ee16caf2ed1d4e48e9ff4b56b247fc6",
+      "targetSummary": {
+        "DIV|x-data-grid-resize-handle|10": 20
+      }
+    },
+    {
+      "sequence": 4,
+      "file": "main-pair-02-baseline.json",
+      "fileSha256": "051706ad6a434326d106c93d6fc12598d684e4551378c77a6ec423a4e6fec450",
+      "traceFile": "traces/main-pair-02-baseline.json.br",
+      "traceFileSha256": "f8ec5d512c825849f528eb1757e594f72c03a6141ceb8d98fd31c2f90c649809",
+      "rawTrace": {
+        "file": "main-pair-02-baseline.json.br",
+        "sha256": "f8ec5d512c825849f528eb1757e594f72c03a6141ceb8d98fd31c2f90c649809",
+        "compressedBytes": 260746,
+        "uncompressedBytes": 4609070,
+        "eventCount": 22846,
+        "format": "brotli(JSON.stringify({traceEvents}))"
+      },
+      "variant": "baseline",
+      "condition": "baseline-natural",
+      "cssMode": "natural",
+      "scheme": "round5-current48d05ed-vs-optimized-4-pairs",
+      "pair": 2,
+      "orderPosition": "after-first",
+      "startedAt": "2026-12-15T18:49:06.637Z",
+      "endedAt": "2026-12-15T18:49:08.514Z",
+      "elapsedMs": 6817,
+      "loadavgBefore": [
+        1.02,
+        0.9,
+        1.07
+      ],
+      "loadavgAfter": [
+        1.02,
+        0.9,
+        1.07
+      ],
+      "productSourceSha": "48d05edcd0c555a7f1faae5fdec7cc28db447580",
+      "workspaceHeadSha": "201d4d61ff62760d5207703643caf889e8c4814f",
+      "fixtureBuildHash": "b78c1e13ee03fcf110fb9794faf575818ffc8247d600cc16c86a4b33760495e2",
+      "targetSummary": {
+        "DIV|x-data-grid-resize-handle|10": 20
+      }
+    },
+    {
+      "sequence": 5,
+      "file": "main-pair-03-baseline.json",
+      "fileSha256": "e18cc4d461d369f02cda674d3b353e37bd9926dd60ad795d38a2cbb540d1107a",
+      "traceFile": "traces/main-pair-03-baseline.json.br",
+      "traceFileSha256": "cb6eb910e746e760dca3e60862a8a8eb8f58febe5a26b1bb5e083bbf3300d0c9",
+      "rawTrace": {
+        "file": "main-pair-03-baseline.json.br",
+        "sha256": "cb6eb910e746e760dca3e60862a8a8eb8f58febe5a26b1bb5e083bbf3300d0c9",
+        "compressedBytes": 264246,
+        "uncompressedBytes": 4620345,
+        "eventCount": 22893,
+        "format": "brotli(JSON.stringify({traceEvents}))"
+      },
+      "variant": "baseline",
+      "condition": "baseline-natural",
+      "cssMode": "natural",
+      "scheme": "round5-current48d05ed-vs-optimized-4-pairs",
+      "pair": 3,
+      "orderPosition": "baseline-first",
+      "startedAt": "2026-12-15T18:49:13.454Z",
+      "endedAt": "2026-12-15T18:49:15.342Z",
+      "elapsedMs": 6816,
+      "loadavgBefore": [
+        1.02,
+        0.9,
+        1.07
+      ],
+      "loadavgAfter": [
+        1.02,
+        0.9,
+        1.07
+      ],
+      "productSourceSha": "48d05edcd0c555a7f1faae5fdec7cc28db447580",
+      "workspaceHeadSha": "201d4d61ff62760d5207703643caf889e8c4814f",
+      "fixtureBuildHash": "b78c1e13ee03fcf110fb9794faf575818ffc8247d600cc16c86a4b33760495e2",
+      "targetSummary": {
+        "DIV|x-data-grid-resize-handle|10": 20
+      }
+    },
+    {
+      "sequence": 6,
+      "file": "main-pair-03-after.json",
+      "fileSha256": "8aa03ed869682e43bf7bedd6b5fd6282bc6bfdfbf8caac061fadfddc33be8ab8",
+      "traceFile": "traces/main-pair-03-after.json.br",
+      "traceFileSha256": "fec584e9fbd24e26c8178714a7e48b01fcde96e27702d9a7dfd167c0266ffaba",
+      "rawTrace": {
+        "file": "main-pair-03-after.json.br",
+        "sha256": "fec584e9fbd24e26c8178714a7e48b01fcde96e27702d9a7dfd167c0266ffaba",
+        "compressedBytes": 472276,
+        "uncompressedBytes": 8934100,
+        "eventCount": 44894,
+        "format": "brotli(JSON.stringify({traceEvents}))"
+      },
+      "variant": "after",
+      "condition": "after-natural",
+      "cssMode": "natural",
+      "scheme": "round5-current48d05ed-vs-optimized-4-pairs",
+      "pair": 3,
+      "orderPosition": "baseline-first",
+      "startedAt": "2026-12-15T18:49:20.276Z",
+      "endedAt": "2026-12-15T18:49:22.443Z",
+      "elapsedMs": 6841,
+      "loadavgBefore": [
+        0.94,
+        0.88,
+        1.06
+      ],
+      "loadavgAfter": [
+        0.94,
+        0.88,
+        1.06
+      ],
+      "productSourceSha": "201d4d61ff62760d5207703643caf889e8c4814f",
+      "workspaceHeadSha": "201d4d61ff62760d5207703643caf889e8c4814f",
+      "fixtureBuildHash": "37bcd97e5b75e5f5627c63f17064d9104ee16caf2ed1d4e48e9ff4b56b247fc6",
+      "targetSummary": {
+        "DIV|x-data-grid-resize-handle|10": 20
+      }
+    },
+    {
+      "sequence": 7,
+      "file": "main-pair-04-after.json",
+      "fileSha256": "64e0959b0b45b04d15bc5ca9b016f7c5c6d161abb642ea397d65e1e99eb3a8c1",
+      "traceFile": "traces/main-pair-04-after.json.br",
+      "traceFileSha256": "053a2a880220a06b39a3352a199b4a1074da5a618711631ef89f5474e5fe63d2",
+      "rawTrace": {
+        "file": "main-pair-04-after.json.br",
+        "sha256": "053a2a880220a06b39a3352a199b4a1074da5a618711631ef89f5474e5fe63d2",
+        "compressedBytes": 469121,
+        "uncompressedBytes": 8924074,
+        "eventCount": 44845,
+        "format": "brotli(JSON.stringify({traceEvents}))"
+      },
+      "variant": "after",
+      "condition": "after-natural",
+      "cssMode": "natural",
+      "scheme": "round5-current48d05ed-vs-optimized-4-pairs",
+      "pair": 4,
+      "orderPosition": "after-first",
+      "startedAt": "2026-12-15T18:49:27.122Z",
+      "endedAt": "2026-12-15T18:49:29.303Z",
+      "elapsedMs": 6840,
+      "loadavgBefore": [
+        1.34,
+        0.97,
+        1.09
+      ],
+      "loadavgAfter": [
+        1.32,
+        0.97,
+        1.09
+      ],
+      "productSourceSha": "201d4d61ff62760d5207703643caf889e8c4814f",
+      "workspaceHeadSha": "201d4d61ff62760d5207703643caf889e8c4814f",
+      "fixtureBuildHash": "37bcd97e5b75e5f5627c63f17064d9104ee16caf2ed1d4e48e9ff4b56b247fc6",
+      "targetSummary": {
+        "DIV|x-data-grid-resize-handle|10": 20
+      }
+    },
+    {
+      "sequence": 8,
+      "file": "main-pair-04-baseline.json",
+      "fileSha256": "743e05106f123d96cd37b4b97cf0264f2852380e26a62d5166ed1ef22f61914b",
+      "traceFile": "traces/main-pair-04-baseline.json.br",
+      "traceFileSha256": "a44e98fdb618f808a750536e34edfd55c47495d40aedf542099d4fde86a9ff95",
+      "rawTrace": {
+        "file": "main-pair-04-baseline.json.br",
+        "sha256": "a44e98fdb618f808a750536e34edfd55c47495d40aedf542099d4fde86a9ff95",
+        "compressedBytes": 265786,
+        "uncompressedBytes": 4633450,
+        "eventCount": 22935,
+        "format": "brotli(JSON.stringify({traceEvents}))"
+      },
+      "variant": "baseline",
+      "condition": "baseline-natural",
+      "cssMode": "natural",
+      "scheme": "round5-current48d05ed-vs-optimized-4-pairs",
+      "pair": 4,
+      "orderPosition": "after-first",
+      "startedAt": "2026-12-15T18:49:33.974Z",
+      "endedAt": "2026-12-15T18:49:35.889Z",
+      "elapsedMs": 6863,
+      "loadavgBefore": [
+        1.21,
+        0.95,
+        1.08
+      ],
+      "loadavgAfter": [
+        1.21,
+        0.95,
+        1.08
+      ],
+      "productSourceSha": "48d05edcd0c555a7f1faae5fdec7cc28db447580",
+      "workspaceHeadSha": "201d4d61ff62760d5207703643caf889e8c4814f",
+      "fixtureBuildHash": "b78c1e13ee03fcf110fb9794faf575818ffc8247d600cc16c86a4b33760495e2",
+      "targetSummary": {
+        "DIV|x-data-grid-resize-handle|10": 20
+      }
+    }
+  ],
+  "files": [
+    {
+      "name": "main-pair-01-after.json",
+      "sha256": "a923537a673b333a57549fa2e3facf81a508cc016899dc1a6c6c5354e25e5154"
+    },
+    {
+      "name": "main-pair-01-baseline.json",
+      "sha256": "6a49827295b87ca79636d71b426706a30608eaaab27341d8bc60e040d8c512eb"
+    },
+    {
+      "name": "main-pair-02-after.json",
+      "sha256": "808884120fc92ed892e41105514aba81c64d57f60c66bfbc687ae242f2838467"
+    },
+    {
+      "name": "main-pair-02-baseline.json",
+      "sha256": "051706ad6a434326d106c93d6fc12598d684e4551378c77a6ec423a4e6fec450"
+    },
+    {
+      "name": "main-pair-03-after.json",
+      "sha256": "8aa03ed869682e43bf7bedd6b5fd6282bc6bfdfbf8caac061fadfddc33be8ab8"
+    },
+    {
+      "name": "main-pair-03-baseline.json",
+      "sha256": "e18cc4d461d369f02cda674d3b353e37bd9926dd60ad795d38a2cbb540d1107a"
+    },
+    {
+      "name": "main-pair-04-after.json",
+      "sha256": "64e0959b0b45b04d15bc5ca9b016f7c5c6d161abb642ea397d65e1e99eb3a8c1"
+    },
+    {
+      "name": "main-pair-04-baseline.json",
+      "sha256": "743e05106f123d96cd37b4b97cf0264f2852380e26a62d5166ed1ef22f61914b"
+    }
+  ],
+  "traceFiles": [
+    {
+      "name": "traces/main-pair-01-after.json.br",
+      "sha256": "66f3394e20257981bb6dc11e5a0b0d4f7ce5930407fc55c2214e223226921e41",
+      "bytes": 470867
+    },
+    {
+      "name": "traces/main-pair-01-baseline.json.br",
+      "sha256": "d13b9a068b2d081b6444867407a80b95775833af415360e5757580166c5cb428",
+      "bytes": 260101
+    },
+    {
+      "name": "traces/main-pair-02-after.json.br",
+      "sha256": "4760216157879edf49a90a5a58743400eed70577dd175966b89bd866b6aae5b1",
+      "bytes": 477247
+    },
+    {
+      "name": "traces/main-pair-02-baseline.json.br",
+      "sha256": "f8ec5d512c825849f528eb1757e594f72c03a6141ceb8d98fd31c2f90c649809",
+      "bytes": 260746
+    },
+    {
+      "name": "traces/main-pair-03-after.json.br",
+      "sha256": "fec584e9fbd24e26c8178714a7e48b01fcde96e27702d9a7dfd167c0266ffaba",
+      "bytes": 472276
+    },
+    {
+      "name": "traces/main-pair-03-baseline.json.br",
+      "sha256": "cb6eb910e746e760dca3e60862a8a8eb8f58febe5a26b1bb5e083bbf3300d0c9",
+      "bytes": 264246
+    },
+    {
+      "name": "traces/main-pair-04-after.json.br",
+      "sha256": "053a2a880220a06b39a3352a199b4a1074da5a618711631ef89f5474e5fe63d2",
+      "bytes": 469121
+    },
+    {
+      "name": "traces/main-pair-04-baseline.json.br",
+      "sha256": "a44e98fdb618f808a750536e34edfd55c47495d40aedf542099d4fde86a9ff95",
+      "bytes": 265786
+    }
+  ],
+  "endedLoadavg": [
+    1.75,
+    1.07,
+    1.12
+  ]
+}

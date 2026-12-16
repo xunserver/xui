@@ -1,0 +1,2507 @@
+{
+  "schemaVersion": 1,
+  "runKind": "drag-trace",
+  "variant": "after",
+  "productSourceSha": "48d05edcd0c555a7f1faae5fdec7cc28db447580",
+  "workspaceHeadSha": "454bc7261c32fe89e3dd2e3aff8aa74441d2eeaf",
+  "fixture": {
+    "distPath": "/var/tmp/xui-p4-after-48d05ed/fixture-dist",
+    "sourcePath": "/var/tmp/xui-p4-after-48d05ed/fixture-source",
+    "files": {
+      "index.html": {
+        "bytes": 363,
+        "sha256": "8557e6bbf5038f4629e1e6506ed3e94cd04dee40cb2e38ccd60ba1f5e8c1c607"
+      },
+      "main.js": {
+        "bytes": 770150,
+        "sha256": "ccd6677e42701308382ba0d19350448a64892c42b5507054ee92e8510df42f9d"
+      },
+      "main.css": {
+        "bytes": 126641,
+        "sha256": "c34d17130efc8cf6593a618cd5d524499ba3d01064a79ec993bec3f778127658"
+      }
+    },
+    "buildHash": {
+      "files": 3,
+      "sha256": "b78c1e13ee03fcf110fb9794faf575818ffc8247d600cc16c86a4b33760495e2"
+    },
+    "sourceHash": {
+      "files": 7,
+      "sha256": "7b0461234eaaced6e05ee302c631f5041a93412b943e7bc3d96cb0b85e0cd817"
+    }
+  },
+  "protocol": "fresh Chromium per round; same fixture drag (price resize handle, 20 x +3px pointermove with 16ms sleep, pointerup); trace categories devtools.timeline,disabled-by-default-devtools.timeline,disabled-by-default-devtools.timeline.frame,blink.user_timing,cc,gpu,viz,toplevel,blink,benchmark; no product code changes",
+  "sequence": 2,
+  "pair": 1,
+  "orderPosition": "baseline-first",
+  "bodyStyleMode": "natural",
+  "url": "http://127.0.0.1:14711/?mode=perf&rows=100000&seed=81&rowHeight=28&height=640&overscan=8&streamSeed=424242",
+  "viewport": {
+    "width": 1440,
+    "height": 900,
+    "deviceScaleFactor": 1
+  },
+  "browser": {
+    "version": "140.0.7339.16",
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/140.0.7339.16 Safari/537.36",
+    "innerWidth": 1440,
+    "innerHeight": 900,
+    "devicePixelRatio": 1
+  },
+  "timerResolution": {
+    "crossOriginIsolated": false,
+    "uniqueNonZeroDeltasMs": [
+      0.1
+    ],
+    "minNonZeroDeltaMs": 0.1
+  },
+  "startedAt": "2026-12-15T16:49:50.291Z",
+  "endedAt": "2026-12-15T16:49:52.176Z",
+  "loadavgBefore": [
+    0.18,
+    0.45,
+    0.75
+  ],
+  "loadavgAfter": [
+    0.16,
+    0.45,
+    0.74
+  ],
+  "bodyStyle": {
+    "mode": "natural",
+    "initial": {
+      "cursor": "",
+      "userSelect": ""
+    },
+    "afterDown": {
+      "cursor": "col-resize",
+      "userSelect": "none"
+    }
+  },
+  "traceCategories": "devtools.timeline,disabled-by-default-devtools.timeline,disabled-by-default-devtools.timeline.frame,blink.user_timing,cc,gpu,viz,toplevel,blink,benchmark",
+  "traceAlignment": {
+    "offsetMs": 196518942.14499998,
+    "marker": "probe:align:end"
+  },
+  "trace": {
+    "eventCount": 35545,
+    "pointermoveDispatchCount": 20,
+    "fireAnimationFrameCount": 60,
+    "paintEventCount": 938,
+    "commitCount": 42,
+    "paintFrameCount": 22,
+    "presentationMarkers": 21
+  },
+  "frames": [
+    {
+      "frameSeqId": 34,
+      "commitStartUs": 196519448447,
+      "commitEndUs": 196519449445,
+      "commitDurationUs": 998,
+      "paintCount": 99,
+      "paintDurationUs": 3333,
+      "paintMaxUs": 2519,
+      "paintStartUs": 196519440054,
+      "paintEndUs": 196519442573,
+      "lifecycle": {
+        "updateLayoutTreeUs": 3899,
+        "layoutUs": 144,
+        "prepaintUs": 554,
+        "layerizeUs": 5731,
+        "updateLayerUs": 0
+      },
+      "presentationUs": null,
+      "presentationCount": 0
+    },
+    {
+      "frameSeqId": 35,
+      "commitStartUs": 196519460183,
+      "commitEndUs": 196519460230,
+      "commitDurationUs": 47,
+      "paintCount": 0,
+      "paintDurationUs": 0,
+      "paintMaxUs": 0,
+      "paintStartUs": null,
+      "paintEndUs": null,
+      "lifecycle": {
+        "updateLayoutTreeUs": 0,
+        "layoutUs": 0,
+        "prepaintUs": 33,
+        "layerizeUs": 2,
+        "updateLayerUs": 0
+      },
+      "presentationUs": null,
+      "presentationCount": 0
+    },
+    {
+      "frameSeqId": 36,
+      "commitStartUs": 196519482224,
+      "commitEndUs": 196519492034,
+      "commitDurationUs": 9810,
+      "paintCount": 37,
+      "paintDurationUs": 3222,
+      "paintMaxUs": 1647,
+      "paintStartUs": 196519474879,
+      "paintEndUs": 196519476526,
+      "lifecycle": {
+        "updateLayoutTreeUs": 539,
+        "layoutUs": 689,
+        "prepaintUs": 1676,
+        "layerizeUs": 5541,
+        "updateLayerUs": 0
+      },
+      "presentationUs": null,
+      "presentationCount": 0
+    },
+    {
+      "frameSeqId": 38,
+      "commitStartUs": 196519506946,
+      "commitEndUs": 196519506999,
+      "commitDurationUs": 53,
+      "paintCount": 0,
+      "paintDurationUs": 0,
+      "paintMaxUs": 0,
+      "paintStartUs": null,
+      "paintEndUs": null,
+      "lifecycle": {
+        "updateLayoutTreeUs": 0,
+        "layoutUs": 0,
+        "prepaintUs": 42,
+        "layerizeUs": 3,
+        "updateLayerUs": 0
+      },
+      "presentationUs": 196519509145,
+      "presentationCount": 1
+    },
+    {
+      "frameSeqId": 39,
+      "commitStartUs": 196519532027,
+      "commitEndUs": 196519532609,
+      "commitDurationUs": 582,
+      "paintCount": 37,
+      "paintDurationUs": 3302,
+      "paintMaxUs": 1698,
+      "paintStartUs": 196519524703,
+      "paintEndUs": 196519526401,
+      "lifecycle": {
+        "updateLayoutTreeUs": 447,
+        "layoutUs": 658,
+        "prepaintUs": 1563,
+        "layerizeUs": 5469,
+        "updateLayerUs": 0
+      },
+      "presentationUs": 196519536952,
+      "presentationCount": 1
+    },
+    {
+      "frameSeqId": 40,
+      "commitStartUs": 196519539911,
+      "commitEndUs": 196519539962,
+      "commitDurationUs": 51,
+      "paintCount": 0,
+      "paintDurationUs": 0,
+      "paintMaxUs": 0,
+      "paintStartUs": null,
+      "paintEndUs": null,
+      "lifecycle": {
+        "updateLayoutTreeUs": 0,
+        "layoutUs": 0,
+        "prepaintUs": 25,
+        "layerizeUs": 2,
+        "updateLayerUs": 0
+      },
+      "presentationUs": null,
+      "presentationCount": 0
+    },
+    {
+      "frameSeqId": 41,
+      "commitStartUs": 196519565740,
+      "commitEndUs": 196519566337,
+      "commitDurationUs": 597,
+      "paintCount": 37,
+      "paintDurationUs": 3218,
+      "paintMaxUs": 1649,
+      "paintStartUs": 196519558215,
+      "paintEndUs": 196519559864,
+      "lifecycle": {
+        "updateLayoutTreeUs": 414,
+        "layoutUs": 639,
+        "prepaintUs": 1548,
+        "layerizeUs": 5743,
+        "updateLayerUs": 0
+      },
+      "presentationUs": 196519570812,
+      "presentationCount": 1
+    },
+    {
+      "frameSeqId": 42,
+      "commitStartUs": 196519573328,
+      "commitEndUs": 196519573396,
+      "commitDurationUs": 68,
+      "paintCount": 0,
+      "paintDurationUs": 0,
+      "paintMaxUs": 0,
+      "paintStartUs": null,
+      "paintEndUs": null,
+      "lifecycle": {
+        "updateLayoutTreeUs": 0,
+        "layoutUs": 0,
+        "prepaintUs": 26,
+        "layerizeUs": 1,
+        "updateLayerUs": 0
+      },
+      "presentationUs": null,
+      "presentationCount": 0
+    },
+    {
+      "frameSeqId": 43,
+      "commitStartUs": 196519599068,
+      "commitEndUs": 196519599594,
+      "commitDurationUs": 526,
+      "paintCount": 37,
+      "paintDurationUs": 3204,
+      "paintMaxUs": 1650,
+      "paintStartUs": 196519591942,
+      "paintEndUs": 196519593592,
+      "lifecycle": {
+        "updateLayoutTreeUs": 415,
+        "layoutUs": 868,
+        "prepaintUs": 1875,
+        "layerizeUs": 5355,
+        "updateLayerUs": 0
+      },
+      "presentationUs": 196519603816,
+      "presentationCount": 1
+    },
+    {
+      "frameSeqId": 44,
+      "commitStartUs": 196519606761,
+      "commitEndUs": 196519606816,
+      "commitDurationUs": 55,
+      "paintCount": 0,
+      "paintDurationUs": 0,
+      "paintMaxUs": 0,
+      "paintStartUs": null,
+      "paintEndUs": null,
+      "lifecycle": {
+        "updateLayoutTreeUs": 0,
+        "layoutUs": 0,
+        "prepaintUs": 28,
+        "layerizeUs": 1,
+        "updateLayerUs": 0
+      },
+      "presentationUs": null,
+      "presentationCount": 0
+    },
+    {
+      "frameSeqId": 45,
+      "commitStartUs": 196519632421,
+      "commitEndUs": 196519632939,
+      "commitDurationUs": 518,
+      "paintCount": 37,
+      "paintDurationUs": 3280,
+      "paintMaxUs": 1680,
+      "paintStartUs": 196519625151,
+      "paintEndUs": 196519626831,
+      "lifecycle": {
+        "updateLayoutTreeUs": 451,
+        "layoutUs": 653,
+        "prepaintUs": 1710,
+        "layerizeUs": 5480,
+        "updateLayerUs": 0
+      },
+      "presentationUs": 196519637252,
+      "presentationCount": 1
+    },
+    {
+      "frameSeqId": 46,
+      "commitStartUs": 196519639825,
+      "commitEndUs": 196519639889,
+      "commitDurationUs": 64,
+      "paintCount": 0,
+      "paintDurationUs": 0,
+      "paintMaxUs": 0,
+      "paintStartUs": null,
+      "paintEndUs": null,
+      "lifecycle": {
+        "updateLayoutTreeUs": 0,
+        "layoutUs": 0,
+        "prepaintUs": 35,
+        "layerizeUs": 1,
+        "updateLayerUs": 0
+      },
+      "presentationUs": null,
+      "presentationCount": 0
+    },
+    {
+      "frameSeqId": 47,
+      "commitStartUs": 196519665726,
+      "commitEndUs": 196519666305,
+      "commitDurationUs": 579,
+      "paintCount": 37,
+      "paintDurationUs": 3392,
+      "paintMaxUs": 1744,
+      "paintStartUs": 196519658406,
+      "paintEndUs": 196519660150,
+      "lifecycle": {
+        "updateLayoutTreeUs": 429,
+        "layoutUs": 627,
+        "prepaintUs": 1645,
+        "layerizeUs": 5469,
+        "updateLayerUs": 0
+      },
+      "presentationUs": 196519670751,
+      "presentationCount": 1
+    },
+    {
+      "frameSeqId": 48,
+      "commitStartUs": 196519673237,
+      "commitEndUs": 196519673293,
+      "commitDurationUs": 56,
+      "paintCount": 0,
+      "paintDurationUs": 0,
+      "paintMaxUs": 0,
+      "paintStartUs": null,
+      "paintEndUs": null,
+      "lifecycle": {
+        "updateLayoutTreeUs": 0,
+        "layoutUs": 0,
+        "prepaintUs": 36,
+        "layerizeUs": 2,
+        "updateLayerUs": 0
+      },
+      "presentationUs": null,
+      "presentationCount": 0
+    },
+    {
+      "frameSeqId": 49,
+      "commitStartUs": 196519699150,
+      "commitEndUs": 196519699708,
+      "commitDurationUs": 558,
+      "paintCount": 37,
+      "paintDurationUs": 3231,
+      "paintMaxUs": 1672,
+      "paintStartUs": 196519691865,
+      "paintEndUs": 196519693537,
+      "lifecycle": {
+        "updateLayoutTreeUs": 523,
+        "layoutUs": 685,
+        "prepaintUs": 1935,
+        "layerizeUs": 5488,
+        "updateLayerUs": 0
+      },
+      "presentationUs": 196519703979,
+      "presentationCount": 1
+    },
+    {
+      "frameSeqId": 50,
+      "commitStartUs": 196519706770,
+      "commitEndUs": 196519706823,
+      "commitDurationUs": 53,
+      "paintCount": 0,
+      "paintDurationUs": 0,
+      "paintMaxUs": 0,
+      "paintStartUs": null,
+      "paintEndUs": null,
+      "lifecycle": {
+        "updateLayoutTreeUs": 0,
+        "layoutUs": 0,
+        "prepaintUs": 28,
+        "layerizeUs": 2,
+        "updateLayerUs": 0
+      },
+      "presentationUs": null,
+      "presentationCount": 0
+    },
+    {
+      "frameSeqId": 51,
+      "commitStartUs": 196519732276,
+      "commitEndUs": 196519732823,
+      "commitDurationUs": 547,
+      "paintCount": 37,
+      "paintDurationUs": 3287,
+      "paintMaxUs": 1692,
+      "paintStartUs": 196519724922,
+      "paintEndUs": 196519726614,
+      "lifecycle": {
+        "updateLayoutTreeUs": 442,
+        "layoutUs": 632,
+        "prepaintUs": 1631,
+        "layerizeUs": 5496,
+        "updateLayerUs": 0
+      },
+      "presentationUs": 196519737285,
+      "presentationCount": 1
+    },
+    {
+      "frameSeqId": 52,
+      "commitStartUs": 196519740052,
+      "commitEndUs": 196519740147,
+      "commitDurationUs": 95,
+      "paintCount": 0,
+      "paintDurationUs": 0,
+      "paintMaxUs": 0,
+      "paintStartUs": null,
+      "paintEndUs": null,
+      "lifecycle": {
+        "updateLayoutTreeUs": 0,
+        "layoutUs": 0,
+        "prepaintUs": 29,
+        "layerizeUs": 2,
+        "updateLayerUs": 0
+      },
+      "presentationUs": null,
+      "presentationCount": 0
+    },
+    {
+      "frameSeqId": 53,
+      "commitStartUs": 196519766225,
+      "commitEndUs": 196519766823,
+      "commitDurationUs": 598,
+      "paintCount": 37,
+      "paintDurationUs": 3262,
+      "paintMaxUs": 1671,
+      "paintStartUs": 196519758938,
+      "paintEndUs": 196519760609,
+      "lifecycle": {
+        "updateLayoutTreeUs": 476,
+        "layoutUs": 674,
+        "prepaintUs": 1916,
+        "layerizeUs": 5503,
+        "updateLayerUs": 0
+      },
+      "presentationUs": 196519771643,
+      "presentationCount": 1
+    },
+    {
+      "frameSeqId": 54,
+      "commitStartUs": 196519773298,
+      "commitEndUs": 196519773354,
+      "commitDurationUs": 56,
+      "paintCount": 0,
+      "paintDurationUs": 0,
+      "paintMaxUs": 0,
+      "paintStartUs": null,
+      "paintEndUs": null,
+      "lifecycle": {
+        "updateLayoutTreeUs": 0,
+        "layoutUs": 0,
+        "prepaintUs": 27,
+        "layerizeUs": 1,
+        "updateLayerUs": 0
+      },
+      "presentationUs": null,
+      "presentationCount": 0
+    },
+    {
+      "frameSeqId": 55,
+      "commitStartUs": 196519799461,
+      "commitEndUs": 196519800053,
+      "commitDurationUs": 592,
+      "paintCount": 37,
+      "paintDurationUs": 3217,
+      "paintMaxUs": 1658,
+      "paintStartUs": 196519792023,
+      "paintEndUs": 196519793681,
+      "lifecycle": {
+        "updateLayoutTreeUs": 435,
+        "layoutUs": 667,
+        "prepaintUs": 1599,
+        "layerizeUs": 5653,
+        "updateLayerUs": 0
+      },
+      "presentationUs": 196519804352,
+      "presentationCount": 1
+    },
+    {
+      "frameSeqId": 56,
+      "commitStartUs": 196519806519,
+      "commitEndUs": 196519806580,
+      "commitDurationUs": 61,
+      "paintCount": 0,
+      "paintDurationUs": 0,
+      "paintMaxUs": 0,
+      "paintStartUs": null,
+      "paintEndUs": null,
+      "lifecycle": {
+        "updateLayoutTreeUs": 0,
+        "layoutUs": 0,
+        "prepaintUs": 33,
+        "layerizeUs": 1,
+        "updateLayerUs": 0
+      },
+      "presentationUs": null,
+      "presentationCount": 0
+    },
+    {
+      "frameSeqId": 57,
+      "commitStartUs": 196519832130,
+      "commitEndUs": 196519832669,
+      "commitDurationUs": 539,
+      "paintCount": 37,
+      "paintDurationUs": 3325,
+      "paintMaxUs": 1699,
+      "paintStartUs": 196519824833,
+      "paintEndUs": 196519826532,
+      "lifecycle": {
+        "updateLayoutTreeUs": 453,
+        "layoutUs": 676,
+        "prepaintUs": 1570,
+        "layerizeUs": 5487,
+        "updateLayerUs": 0
+      },
+      "presentationUs": 196519836864,
+      "presentationCount": 1
+    },
+    {
+      "frameSeqId": 58,
+      "commitStartUs": 196519839965,
+      "commitEndUs": 196519840066,
+      "commitDurationUs": 101,
+      "paintCount": 0,
+      "paintDurationUs": 0,
+      "paintMaxUs": 0,
+      "paintStartUs": null,
+      "paintEndUs": null,
+      "lifecycle": {
+        "updateLayoutTreeUs": 0,
+        "layoutUs": 0,
+        "prepaintUs": 30,
+        "layerizeUs": 13,
+        "updateLayerUs": 0
+      },
+      "presentationUs": null,
+      "presentationCount": 0
+    },
+    {
+      "frameSeqId": 59,
+      "commitStartUs": 196519865514,
+      "commitEndUs": 196519866075,
+      "commitDurationUs": 561,
+      "paintCount": 37,
+      "paintDurationUs": 3209,
+      "paintMaxUs": 1642,
+      "paintStartUs": 196519858254,
+      "paintEndUs": 196519859896,
+      "lifecycle": {
+        "updateLayoutTreeUs": 442,
+        "layoutUs": 758,
+        "prepaintUs": 1572,
+        "layerizeUs": 5495,
+        "updateLayerUs": 0
+      },
+      "presentationUs": 196519870402,
+      "presentationCount": 1
+    },
+    {
+      "frameSeqId": 60,
+      "commitStartUs": 196519873448,
+      "commitEndUs": 196519873526,
+      "commitDurationUs": 78,
+      "paintCount": 0,
+      "paintDurationUs": 0,
+      "paintMaxUs": 0,
+      "paintStartUs": null,
+      "paintEndUs": null,
+      "lifecycle": {
+        "updateLayoutTreeUs": 0,
+        "layoutUs": 0,
+        "prepaintUs": 31,
+        "layerizeUs": 2,
+        "updateLayerUs": 0
+      },
+      "presentationUs": null,
+      "presentationCount": 0
+    },
+    {
+      "frameSeqId": 61,
+      "commitStartUs": 196519898973,
+      "commitEndUs": 196519899521,
+      "commitDurationUs": 548,
+      "paintCount": 37,
+      "paintDurationUs": 3336,
+      "paintMaxUs": 1714,
+      "paintStartUs": 196519891671,
+      "paintEndUs": 196519893385,
+      "lifecycle": {
+        "updateLayoutTreeUs": 437,
+        "layoutUs": 691,
+        "prepaintUs": 1588,
+        "layerizeUs": 5481,
+        "updateLayerUs": 0
+      },
+      "presentationUs": 196519904020,
+      "presentationCount": 1
+    },
+    {
+      "frameSeqId": 62,
+      "commitStartUs": 196519906560,
+      "commitEndUs": 196519906623,
+      "commitDurationUs": 63,
+      "paintCount": 0,
+      "paintDurationUs": 0,
+      "paintMaxUs": 0,
+      "paintStartUs": null,
+      "paintEndUs": null,
+      "lifecycle": {
+        "updateLayoutTreeUs": 0,
+        "layoutUs": 0,
+        "prepaintUs": 24,
+        "layerizeUs": 1,
+        "updateLayerUs": 0
+      },
+      "presentationUs": null,
+      "presentationCount": 0
+    },
+    {
+      "frameSeqId": 63,
+      "commitStartUs": 196519932364,
+      "commitEndUs": 196519932961,
+      "commitDurationUs": 597,
+      "paintCount": 37,
+      "paintDurationUs": 3297,
+      "paintMaxUs": 1701,
+      "paintStartUs": 196519925031,
+      "paintEndUs": 196519926732,
+      "lifecycle": {
+        "updateLayoutTreeUs": 472,
+        "layoutUs": 657,
+        "prepaintUs": 1617,
+        "layerizeUs": 5521,
+        "updateLayerUs": 0
+      },
+      "presentationUs": 196519937554,
+      "presentationCount": 1
+    },
+    {
+      "frameSeqId": 64,
+      "commitStartUs": 196519939887,
+      "commitEndUs": 196519939946,
+      "commitDurationUs": 59,
+      "paintCount": 0,
+      "paintDurationUs": 0,
+      "paintMaxUs": 0,
+      "paintStartUs": null,
+      "paintEndUs": null,
+      "lifecycle": {
+        "updateLayoutTreeUs": 0,
+        "layoutUs": 0,
+        "prepaintUs": 28,
+        "layerizeUs": 2,
+        "updateLayerUs": 0
+      },
+      "presentationUs": null,
+      "presentationCount": 0
+    },
+    {
+      "frameSeqId": 65,
+      "commitStartUs": 196519965937,
+      "commitEndUs": 196519966508,
+      "commitDurationUs": 571,
+      "paintCount": 37,
+      "paintDurationUs": 3403,
+      "paintMaxUs": 1742,
+      "paintStartUs": 196519958497,
+      "paintEndUs": 196519960239,
+      "lifecycle": {
+        "updateLayoutTreeUs": 476,
+        "layoutUs": 659,
+        "prepaintUs": 1670,
+        "layerizeUs": 5585,
+        "updateLayerUs": 0
+      },
+      "presentationUs": 196519970922,
+      "presentationCount": 1
+    },
+    {
+      "frameSeqId": 66,
+      "commitStartUs": 196519973234,
+      "commitEndUs": 196519973310,
+      "commitDurationUs": 76,
+      "paintCount": 0,
+      "paintDurationUs": 0,
+      "paintMaxUs": 0,
+      "paintStartUs": null,
+      "paintEndUs": null,
+      "lifecycle": {
+        "updateLayoutTreeUs": 0,
+        "layoutUs": 0,
+        "prepaintUs": 29,
+        "layerizeUs": 2,
+        "updateLayerUs": 0
+      },
+      "presentationUs": null,
+      "presentationCount": 0
+    },
+    {
+      "frameSeqId": 67,
+      "commitStartUs": 196519999239,
+      "commitEndUs": 196519999874,
+      "commitDurationUs": 635,
+      "paintCount": 37,
+      "paintDurationUs": 3356,
+      "paintMaxUs": 1718,
+      "paintStartUs": 196519991799,
+      "paintEndUs": 196519993517,
+      "lifecycle": {
+        "updateLayoutTreeUs": 459,
+        "layoutUs": 631,
+        "prepaintUs": 1771,
+        "layerizeUs": 5590,
+        "updateLayerUs": 0
+      },
+      "presentationUs": 196520004580,
+      "presentationCount": 1
+    },
+    {
+      "frameSeqId": 68,
+      "commitStartUs": 196520006514,
+      "commitEndUs": 196520006574,
+      "commitDurationUs": 60,
+      "paintCount": 0,
+      "paintDurationUs": 0,
+      "paintMaxUs": 0,
+      "paintStartUs": null,
+      "paintEndUs": null,
+      "lifecycle": {
+        "updateLayoutTreeUs": 0,
+        "layoutUs": 0,
+        "prepaintUs": 25,
+        "layerizeUs": 2,
+        "updateLayerUs": 0
+      },
+      "presentationUs": null,
+      "presentationCount": 0
+    },
+    {
+      "frameSeqId": 69,
+      "commitStartUs": 196520032353,
+      "commitEndUs": 196520032905,
+      "commitDurationUs": 552,
+      "paintCount": 37,
+      "paintDurationUs": 3175,
+      "paintMaxUs": 1633,
+      "paintStartUs": 196520025109,
+      "paintEndUs": 196520026742,
+      "lifecycle": {
+        "updateLayoutTreeUs": 446,
+        "layoutUs": 677,
+        "prepaintUs": 1619,
+        "layerizeUs": 5497,
+        "updateLayerUs": 0
+      },
+      "presentationUs": 196520037572,
+      "presentationCount": 1
+    },
+    {
+      "frameSeqId": 70,
+      "commitStartUs": 196520039980,
+      "commitEndUs": 196520040097,
+      "commitDurationUs": 117,
+      "paintCount": 0,
+      "paintDurationUs": 0,
+      "paintMaxUs": 0,
+      "paintStartUs": null,
+      "paintEndUs": null,
+      "lifecycle": {
+        "updateLayoutTreeUs": 0,
+        "layoutUs": 0,
+        "prepaintUs": 40,
+        "layerizeUs": 3,
+        "updateLayerUs": 0
+      },
+      "presentationUs": null,
+      "presentationCount": 0
+    },
+    {
+      "frameSeqId": 71,
+      "commitStartUs": 196520066371,
+      "commitEndUs": 196520066908,
+      "commitDurationUs": 537,
+      "paintCount": 37,
+      "paintDurationUs": 3624,
+      "paintMaxUs": 1852,
+      "paintStartUs": 196520058796,
+      "paintEndUs": 196520060648,
+      "lifecycle": {
+        "updateLayoutTreeUs": 474,
+        "layoutUs": 647,
+        "prepaintUs": 1721,
+        "layerizeUs": 5584,
+        "updateLayerUs": 0
+      },
+      "presentationUs": 196520071146,
+      "presentationCount": 1
+    },
+    {
+      "frameSeqId": 72,
+      "commitStartUs": 196520073102,
+      "commitEndUs": 196520073163,
+      "commitDurationUs": 61,
+      "paintCount": 0,
+      "paintDurationUs": 0,
+      "paintMaxUs": 0,
+      "paintStartUs": null,
+      "paintEndUs": null,
+      "lifecycle": {
+        "updateLayoutTreeUs": 0,
+        "layoutUs": 0,
+        "prepaintUs": 25,
+        "layerizeUs": 2,
+        "updateLayerUs": 0
+      },
+      "presentationUs": null,
+      "presentationCount": 0
+    },
+    {
+      "frameSeqId": 73,
+      "commitStartUs": 196520099199,
+      "commitEndUs": 196520099738,
+      "commitDurationUs": 539,
+      "paintCount": 37,
+      "paintDurationUs": 3292,
+      "paintMaxUs": 1691,
+      "paintStartUs": 196520091961,
+      "paintEndUs": 196520093652,
+      "lifecycle": {
+        "updateLayoutTreeUs": 483,
+        "layoutUs": 627,
+        "prepaintUs": 1801,
+        "layerizeUs": 5432,
+        "updateLayerUs": 0
+      },
+      "presentationUs": 196520104207,
+      "presentationCount": 1
+    },
+    {
+      "frameSeqId": 74,
+      "commitStartUs": 196520106507,
+      "commitEndUs": 196520106561,
+      "commitDurationUs": 54,
+      "paintCount": 0,
+      "paintDurationUs": 0,
+      "paintMaxUs": 0,
+      "paintStartUs": null,
+      "paintEndUs": null,
+      "lifecycle": {
+        "updateLayoutTreeUs": 0,
+        "layoutUs": 0,
+        "prepaintUs": 25,
+        "layerizeUs": 2,
+        "updateLayerUs": 0
+      },
+      "presentationUs": null,
+      "presentationCount": 0
+    },
+    {
+      "frameSeqId": 75,
+      "commitStartUs": 196520133041,
+      "commitEndUs": 196520133608,
+      "commitDurationUs": 567,
+      "paintCount": 37,
+      "paintDurationUs": 3687,
+      "paintMaxUs": 1890,
+      "paintStartUs": 196520125349,
+      "paintEndUs": 196520127239,
+      "lifecycle": {
+        "updateLayoutTreeUs": 467,
+        "layoutUs": 741,
+        "prepaintUs": 1864,
+        "layerizeUs": 5650,
+        "updateLayerUs": 0
+      },
+      "presentationUs": 196520138112,
+      "presentationCount": 1
+    },
+    {
+      "frameSeqId": 76,
+      "commitStartUs": 196520148622,
+      "commitEndUs": 196520149604,
+      "commitDurationUs": 982,
+      "paintCount": 99,
+      "paintDurationUs": 3521,
+      "paintMaxUs": 2586,
+      "paintStartUs": 196520140230,
+      "paintEndUs": 196520142816,
+      "lifecycle": {
+        "updateLayoutTreeUs": 4424,
+        "layoutUs": 139,
+        "prepaintUs": 614,
+        "layerizeUs": 5666,
+        "updateLayerUs": 0
+      },
+      "presentationUs": 196520159274,
+      "presentationCount": 1
+    }
+  ],
+  "moves": [
+    {
+      "index": 0,
+      "eventTs": 510.2000000178814,
+      "captureAt": 517.2000000178814,
+      "rafNow": 517.5999999940395,
+      "rafTs": 513.514,
+      "delay": 0.3999999761581421,
+      "handlerDuration": 0.09999999403953552,
+      "clientX": 444,
+      "mutationCount": 4,
+      "firstMutationAt": 523.0999999940395,
+      "lastMutationAt": 524.4000000059605,
+      "trace": {
+        "captureMarkUs": 196519459326,
+        "rafMarkUs": 196519459737,
+        "captureToRafMarkUs": 411,
+        "eventDispatchStartUs": 196519459257,
+        "eventDispatchDurationUs": 386,
+        "eventDispatchEndUs": 196519459643,
+        "eventDispatchType": "pointermove",
+        "rafEventStartUs": 196519459701,
+        "rafEventDurationUs": 48,
+        "rafEventEndUs": 196519459749,
+        "frame": {
+          "frameSeqId": 36,
+          "commitStartUs": 196519482224,
+          "commitEndUs": 196519492034,
+          "commitDurationUs": 9810,
+          "paintCount": 37,
+          "paintDurationUs": 3222,
+          "paintMaxUs": 1647,
+          "paintStartUs": 196519474879,
+          "paintEndUs": 196519476526,
+          "lifecycle": {
+            "updateLayoutTreeUs": 539,
+            "layoutUs": 689,
+            "prepaintUs": 1676,
+            "layerizeUs": 5541,
+            "updateLayerUs": 0
+          },
+          "presentationUs": null,
+          "presentationCount": 0,
+          "captureToCommitStartUs": 22898,
+          "commitStartToPresentationUs": null,
+          "captureToPresentationUs": null,
+          "eventDispatchStartToPresentationUs": null,
+          "commitEndToPresentationUs": null
+        }
+      }
+    },
+    {
+      "index": 1,
+      "eventTs": 551.0999999940395,
+      "captureAt": 564.2000000178814,
+      "rafNow": 564.5,
+      "rafTs": 563.512,
+      "delay": 0.29999998211860657,
+      "handlerDuration": 0,
+      "clientX": 447,
+      "mutationCount": 4,
+      "firstMutationAt": 568.3000000119209,
+      "lastMutationAt": 569.7000000178814,
+      "trace": {
+        "captureMarkUs": 196519506257,
+        "rafMarkUs": 196519506599,
+        "captureToRafMarkUs": 342,
+        "eventDispatchStartUs": 196519506176,
+        "eventDispatchDurationUs": 360,
+        "eventDispatchEndUs": 196519506536,
+        "eventDispatchType": "pointermove",
+        "rafEventStartUs": 196519506583,
+        "rafEventDurationUs": 29,
+        "rafEventEndUs": 196519506612,
+        "frame": {
+          "frameSeqId": 39,
+          "commitStartUs": 196519532027,
+          "commitEndUs": 196519532609,
+          "commitDurationUs": 582,
+          "paintCount": 37,
+          "paintDurationUs": 3302,
+          "paintMaxUs": 1698,
+          "paintStartUs": 196519524703,
+          "paintEndUs": 196519526401,
+          "lifecycle": {
+            "updateLayoutTreeUs": 447,
+            "layoutUs": 658,
+            "prepaintUs": 1563,
+            "layerizeUs": 5469,
+            "updateLayerUs": 0
+          },
+          "presentationUs": 196519536952,
+          "presentationCount": 1,
+          "captureToCommitStartUs": 25770,
+          "commitStartToPresentationUs": 4925,
+          "captureToPresentationUs": 30695,
+          "eventDispatchStartToPresentationUs": 30776,
+          "commitEndToPresentationUs": 4343
+        }
+      }
+    },
+    {
+      "index": 2,
+      "eventTs": 591.5999999940395,
+      "captureAt": 597.3000000119209,
+      "rafNow": 597.5999999940395,
+      "rafTs": 596.844,
+      "delay": 0.29999998211860657,
+      "handlerDuration": 0,
+      "clientX": 450,
+      "mutationCount": 4,
+      "firstMutationAt": 601,
+      "lastMutationAt": 602.2000000178814,
+      "trace": {
+        "captureMarkUs": 196519539421,
+        "rafMarkUs": 196519539649,
+        "captureToRafMarkUs": 228,
+        "eventDispatchStartUs": 196519539355,
+        "eventDispatchDurationUs": 227,
+        "eventDispatchEndUs": 196519539582,
+        "eventDispatchType": "pointermove",
+        "rafEventStartUs": 196519539637,
+        "rafEventDurationUs": 36,
+        "rafEventEndUs": 196519539673,
+        "frame": {
+          "frameSeqId": 41,
+          "commitStartUs": 196519565740,
+          "commitEndUs": 196519566337,
+          "commitDurationUs": 597,
+          "paintCount": 37,
+          "paintDurationUs": 3218,
+          "paintMaxUs": 1649,
+          "paintStartUs": 196519558215,
+          "paintEndUs": 196519559864,
+          "lifecycle": {
+            "updateLayoutTreeUs": 414,
+            "layoutUs": 639,
+            "prepaintUs": 1548,
+            "layerizeUs": 5743,
+            "updateLayerUs": 0
+          },
+          "presentationUs": 196519570812,
+          "presentationCount": 1,
+          "captureToCommitStartUs": 26319,
+          "commitStartToPresentationUs": 5072,
+          "captureToPresentationUs": 31391,
+          "eventDispatchStartToPresentationUs": 31457,
+          "commitEndToPresentationUs": 4475
+        }
+      }
+    },
+    {
+      "index": 3,
+      "eventTs": 625.4000000059605,
+      "captureAt": 630.5999999940395,
+      "rafNow": 631,
+      "rafTs": 630.176,
+      "delay": 0.4000000059604645,
+      "handlerDuration": 0,
+      "clientX": 453,
+      "mutationCount": 4,
+      "firstMutationAt": 634.4000000059605,
+      "lastMutationAt": 635.8000000119209,
+      "trace": {
+        "captureMarkUs": 196519572795,
+        "rafMarkUs": 196519573068,
+        "captureToRafMarkUs": 273,
+        "eventDispatchStartUs": 196519572725,
+        "eventDispatchDurationUs": 243,
+        "eventDispatchEndUs": 196519572968,
+        "eventDispatchType": "pointermove",
+        "rafEventStartUs": 196519573054,
+        "rafEventDurationUs": 25,
+        "rafEventEndUs": 196519573079,
+        "frame": {
+          "frameSeqId": 43,
+          "commitStartUs": 196519599068,
+          "commitEndUs": 196519599594,
+          "commitDurationUs": 526,
+          "paintCount": 37,
+          "paintDurationUs": 3204,
+          "paintMaxUs": 1650,
+          "paintStartUs": 196519591942,
+          "paintEndUs": 196519593592,
+          "lifecycle": {
+            "updateLayoutTreeUs": 415,
+            "layoutUs": 868,
+            "prepaintUs": 1875,
+            "layerizeUs": 5355,
+            "updateLayerUs": 0
+          },
+          "presentationUs": 196519603816,
+          "presentationCount": 1,
+          "captureToCommitStartUs": 26273,
+          "commitStartToPresentationUs": 4748,
+          "captureToPresentationUs": 31021,
+          "eventDispatchStartToPresentationUs": 31091,
+          "commitEndToPresentationUs": 4222
+        }
+      }
+    },
+    {
+      "index": 4,
+      "eventTs": 658.5999999940395,
+      "captureAt": 664.0999999940395,
+      "rafNow": 664.4000000059605,
+      "rafTs": 663.508,
+      "delay": 0.30000001192092896,
+      "handlerDuration": 0,
+      "clientX": 456,
+      "mutationCount": 4,
+      "firstMutationAt": 667.8000000119209,
+      "lastMutationAt": 669,
+      "trace": {
+        "captureMarkUs": 196519606269,
+        "rafMarkUs": 196519606547,
+        "captureToRafMarkUs": 278,
+        "eventDispatchStartUs": 196519606171,
+        "eventDispatchDurationUs": 293,
+        "eventDispatchEndUs": 196519606464,
+        "eventDispatchType": "pointermove",
+        "rafEventStartUs": 196519606535,
+        "rafEventDurationUs": 21,
+        "rafEventEndUs": 196519606556,
+        "frame": {
+          "frameSeqId": 45,
+          "commitStartUs": 196519632421,
+          "commitEndUs": 196519632939,
+          "commitDurationUs": 518,
+          "paintCount": 37,
+          "paintDurationUs": 3280,
+          "paintMaxUs": 1680,
+          "paintStartUs": 196519625151,
+          "paintEndUs": 196519626831,
+          "lifecycle": {
+            "updateLayoutTreeUs": 451,
+            "layoutUs": 653,
+            "prepaintUs": 1710,
+            "layerizeUs": 5480,
+            "updateLayerUs": 0
+          },
+          "presentationUs": 196519637252,
+          "presentationCount": 1,
+          "captureToCommitStartUs": 26152,
+          "commitStartToPresentationUs": 4831,
+          "captureToPresentationUs": 30983,
+          "eventDispatchStartToPresentationUs": 31081,
+          "commitEndToPresentationUs": 4313
+        }
+      }
+    },
+    {
+      "index": 5,
+      "eventTs": 691.9000000059605,
+      "captureAt": 697.2000000178814,
+      "rafNow": 697.5999999940395,
+      "rafTs": 696.84,
+      "delay": 0.3999999761581421,
+      "handlerDuration": 0,
+      "clientX": 459,
+      "mutationCount": 4,
+      "firstMutationAt": 700.7000000178814,
+      "lastMutationAt": 701.8000000119209,
+      "trace": {
+        "captureMarkUs": 196519639400,
+        "rafMarkUs": 196519639626,
+        "captureToRafMarkUs": 226,
+        "eventDispatchStartUs": 196519639344,
+        "eventDispatchDurationUs": 215,
+        "eventDispatchEndUs": 196519639559,
+        "eventDispatchType": "pointermove",
+        "rafEventStartUs": 196519639614,
+        "rafEventDurationUs": 21,
+        "rafEventEndUs": 196519639635,
+        "frame": {
+          "frameSeqId": 47,
+          "commitStartUs": 196519665726,
+          "commitEndUs": 196519666305,
+          "commitDurationUs": 579,
+          "paintCount": 37,
+          "paintDurationUs": 3392,
+          "paintMaxUs": 1744,
+          "paintStartUs": 196519658406,
+          "paintEndUs": 196519660150,
+          "lifecycle": {
+            "updateLayoutTreeUs": 429,
+            "layoutUs": 627,
+            "prepaintUs": 1645,
+            "layerizeUs": 5469,
+            "updateLayerUs": 0
+          },
+          "presentationUs": 196519670751,
+          "presentationCount": 1,
+          "captureToCommitStartUs": 26326,
+          "commitStartToPresentationUs": 5025,
+          "captureToPresentationUs": 31351,
+          "eventDispatchStartToPresentationUs": 31407,
+          "commitEndToPresentationUs": 4446
+        }
+      }
+    },
+    {
+      "index": 6,
+      "eventTs": 725.4000000059605,
+      "captureAt": 730.5999999940395,
+      "rafNow": 730.9000000059605,
+      "rafTs": 730.172,
+      "delay": 0.30000001192092896,
+      "handlerDuration": 0,
+      "clientX": 462,
+      "mutationCount": 4,
+      "firstMutationAt": 734.0999999940395,
+      "lastMutationAt": 735.5,
+      "trace": {
+        "captureMarkUs": 196519672750,
+        "rafMarkUs": 196519672989,
+        "captureToRafMarkUs": 239,
+        "eventDispatchStartUs": 196519672682,
+        "eventDispatchDurationUs": 240,
+        "eventDispatchEndUs": 196519672922,
+        "eventDispatchType": "pointermove",
+        "rafEventStartUs": 196519672977,
+        "rafEventDurationUs": 54,
+        "rafEventEndUs": 196519673031,
+        "frame": {
+          "frameSeqId": 49,
+          "commitStartUs": 196519699150,
+          "commitEndUs": 196519699708,
+          "commitDurationUs": 558,
+          "paintCount": 37,
+          "paintDurationUs": 3231,
+          "paintMaxUs": 1672,
+          "paintStartUs": 196519691865,
+          "paintEndUs": 196519693537,
+          "lifecycle": {
+            "updateLayoutTreeUs": 523,
+            "layoutUs": 685,
+            "prepaintUs": 1935,
+            "layerizeUs": 5488,
+            "updateLayerUs": 0
+          },
+          "presentationUs": 196519703979,
+          "presentationCount": 1,
+          "captureToCommitStartUs": 26400,
+          "commitStartToPresentationUs": 4829,
+          "captureToPresentationUs": 31229,
+          "eventDispatchStartToPresentationUs": 31297,
+          "commitEndToPresentationUs": 4271
+        }
+      }
+    },
+    {
+      "index": 7,
+      "eventTs": 758.9000000059605,
+      "captureAt": 764,
+      "rafNow": 764.4000000059605,
+      "rafTs": 763.504,
+      "delay": 0.4000000059604645,
+      "handlerDuration": 0,
+      "clientX": 465,
+      "mutationCount": 4,
+      "firstMutationAt": 767.5,
+      "lastMutationAt": 768.7000000178814,
+      "trace": {
+        "captureMarkUs": 196519706182,
+        "rafMarkUs": 196519706494,
+        "captureToRafMarkUs": 312,
+        "eventDispatchStartUs": 196519706102,
+        "eventDispatchDurationUs": 313,
+        "eventDispatchEndUs": 196519706415,
+        "eventDispatchType": "pointermove",
+        "rafEventStartUs": 196519706481,
+        "rafEventDurationUs": 37,
+        "rafEventEndUs": 196519706518,
+        "frame": {
+          "frameSeqId": 51,
+          "commitStartUs": 196519732276,
+          "commitEndUs": 196519732823,
+          "commitDurationUs": 547,
+          "paintCount": 37,
+          "paintDurationUs": 3287,
+          "paintMaxUs": 1692,
+          "paintStartUs": 196519724922,
+          "paintEndUs": 196519726614,
+          "lifecycle": {
+            "updateLayoutTreeUs": 442,
+            "layoutUs": 632,
+            "prepaintUs": 1631,
+            "layerizeUs": 5496,
+            "updateLayerUs": 0
+          },
+          "presentationUs": 196519737285,
+          "presentationCount": 1,
+          "captureToCommitStartUs": 26094,
+          "commitStartToPresentationUs": 5009,
+          "captureToPresentationUs": 31103,
+          "eventDispatchStartToPresentationUs": 31183,
+          "commitEndToPresentationUs": 4462
+        }
+      }
+    },
+    {
+      "index": 8,
+      "eventTs": 792.0999999940395,
+      "captureAt": 797.3000000119209,
+      "rafNow": 797.5999999940395,
+      "rafTs": 796.836,
+      "delay": 0.29999998211860657,
+      "handlerDuration": 0,
+      "clientX": 468,
+      "mutationCount": 4,
+      "firstMutationAt": 801,
+      "lastMutationAt": 802.3000000119209,
+      "trace": {
+        "captureMarkUs": 196519739389,
+        "rafMarkUs": 196519739713,
+        "captureToRafMarkUs": 324,
+        "eventDispatchStartUs": 196519739305,
+        "eventDispatchDurationUs": 316,
+        "eventDispatchEndUs": 196519739621,
+        "eventDispatchType": "pointermove",
+        "rafEventStartUs": 196519739696,
+        "rafEventDurationUs": 39,
+        "rafEventEndUs": 196519739735,
+        "frame": {
+          "frameSeqId": 53,
+          "commitStartUs": 196519766225,
+          "commitEndUs": 196519766823,
+          "commitDurationUs": 598,
+          "paintCount": 37,
+          "paintDurationUs": 3262,
+          "paintMaxUs": 1671,
+          "paintStartUs": 196519758938,
+          "paintEndUs": 196519760609,
+          "lifecycle": {
+            "updateLayoutTreeUs": 476,
+            "layoutUs": 674,
+            "prepaintUs": 1916,
+            "layerizeUs": 5503,
+            "updateLayerUs": 0
+          },
+          "presentationUs": 196519771643,
+          "presentationCount": 1,
+          "captureToCommitStartUs": 26836,
+          "commitStartToPresentationUs": 5418,
+          "captureToPresentationUs": 32254,
+          "eventDispatchStartToPresentationUs": 32338,
+          "commitEndToPresentationUs": 4820
+        }
+      }
+    },
+    {
+      "index": 9,
+      "eventTs": 825.9000000059605,
+      "captureAt": 830.5999999940395,
+      "rafNow": 831,
+      "rafTs": 830.168,
+      "delay": 0.4000000059604645,
+      "handlerDuration": 0.09999999403953552,
+      "clientX": 471,
+      "mutationCount": 4,
+      "firstMutationAt": 833.9000000059605,
+      "lastMutationAt": 835.0999999940395,
+      "trace": {
+        "captureMarkUs": 196519772766,
+        "rafMarkUs": 196519773078,
+        "captureToRafMarkUs": 312,
+        "eventDispatchStartUs": 196519772705,
+        "eventDispatchDurationUs": 280,
+        "eventDispatchEndUs": 196519772985,
+        "eventDispatchType": "pointermove",
+        "rafEventStartUs": 196519773061,
+        "rafEventDurationUs": 28,
+        "rafEventEndUs": 196519773089,
+        "frame": {
+          "frameSeqId": 55,
+          "commitStartUs": 196519799461,
+          "commitEndUs": 196519800053,
+          "commitDurationUs": 592,
+          "paintCount": 37,
+          "paintDurationUs": 3217,
+          "paintMaxUs": 1658,
+          "paintStartUs": 196519792023,
+          "paintEndUs": 196519793681,
+          "lifecycle": {
+            "updateLayoutTreeUs": 435,
+            "layoutUs": 667,
+            "prepaintUs": 1599,
+            "layerizeUs": 5653,
+            "updateLayerUs": 0
+          },
+          "presentationUs": 196519804352,
+          "presentationCount": 1,
+          "captureToCommitStartUs": 26695,
+          "commitStartToPresentationUs": 4891,
+          "captureToPresentationUs": 31586,
+          "eventDispatchStartToPresentationUs": 31647,
+          "commitEndToPresentationUs": 4299
+        }
+      }
+    },
+    {
+      "index": 10,
+      "eventTs": 859.2000000178814,
+      "captureAt": 864,
+      "rafNow": 864.2000000178814,
+      "rafTs": 863.5,
+      "delay": 0.20000001788139343,
+      "handlerDuration": 0,
+      "clientX": 474,
+      "mutationCount": 4,
+      "firstMutationAt": 867.3000000119209,
+      "lastMutationAt": 868.5,
+      "trace": {
+        "captureMarkUs": 196519806057,
+        "rafMarkUs": 196519806299,
+        "captureToRafMarkUs": 242,
+        "eventDispatchStartUs": 196519805971,
+        "eventDispatchDurationUs": 250,
+        "eventDispatchEndUs": 196519806221,
+        "eventDispatchType": "pointermove",
+        "rafEventStartUs": 196519806287,
+        "rafEventDurationUs": 28,
+        "rafEventEndUs": 196519806315,
+        "frame": {
+          "frameSeqId": 57,
+          "commitStartUs": 196519832130,
+          "commitEndUs": 196519832669,
+          "commitDurationUs": 539,
+          "paintCount": 37,
+          "paintDurationUs": 3325,
+          "paintMaxUs": 1699,
+          "paintStartUs": 196519824833,
+          "paintEndUs": 196519826532,
+          "lifecycle": {
+            "updateLayoutTreeUs": 453,
+            "layoutUs": 676,
+            "prepaintUs": 1570,
+            "layerizeUs": 5487,
+            "updateLayerUs": 0
+          },
+          "presentationUs": 196519836864,
+          "presentationCount": 1,
+          "captureToCommitStartUs": 26073,
+          "commitStartToPresentationUs": 4734,
+          "captureToPresentationUs": 30807,
+          "eventDispatchStartToPresentationUs": 30893,
+          "commitEndToPresentationUs": 4195
+        }
+      }
+    },
+    {
+      "index": 11,
+      "eventTs": 891.5999999940395,
+      "captureAt": 897.3000000119209,
+      "rafNow": 897.5999999940395,
+      "rafTs": 896.832,
+      "delay": 0.29999998211860657,
+      "handlerDuration": 0,
+      "clientX": 477,
+      "mutationCount": 4,
+      "firstMutationAt": 901.2000000178814,
+      "lastMutationAt": 902.5,
+      "trace": {
+        "captureMarkUs": 196519839425,
+        "rafMarkUs": 196519839726,
+        "captureToRafMarkUs": 301,
+        "eventDispatchStartUs": 196519839366,
+        "eventDispatchDurationUs": 272,
+        "eventDispatchEndUs": 196519839638,
+        "eventDispatchType": "pointermove",
+        "rafEventStartUs": 196519839711,
+        "rafEventDurationUs": 28,
+        "rafEventEndUs": 196519839739,
+        "frame": {
+          "frameSeqId": 59,
+          "commitStartUs": 196519865514,
+          "commitEndUs": 196519866075,
+          "commitDurationUs": 561,
+          "paintCount": 37,
+          "paintDurationUs": 3209,
+          "paintMaxUs": 1642,
+          "paintStartUs": 196519858254,
+          "paintEndUs": 196519859896,
+          "lifecycle": {
+            "updateLayoutTreeUs": 442,
+            "layoutUs": 758,
+            "prepaintUs": 1572,
+            "layerizeUs": 5495,
+            "updateLayerUs": 0
+          },
+          "presentationUs": 196519870402,
+          "presentationCount": 1,
+          "captureToCommitStartUs": 26089,
+          "commitStartToPresentationUs": 4888,
+          "captureToPresentationUs": 30977,
+          "eventDispatchStartToPresentationUs": 31036,
+          "commitEndToPresentationUs": 4327
+        }
+      }
+    },
+    {
+      "index": 12,
+      "eventTs": 925,
+      "captureAt": 930.7000000178814,
+      "rafNow": 931.0999999940395,
+      "rafTs": 930.166,
+      "delay": 0.3999999761581421,
+      "handlerDuration": 0.09999999403953552,
+      "clientX": 480,
+      "mutationCount": 4,
+      "firstMutationAt": 934.2000000178814,
+      "lastMutationAt": 935.5,
+      "trace": {
+        "captureMarkUs": 196519872838,
+        "rafMarkUs": 196519873181,
+        "captureToRafMarkUs": 343,
+        "eventDispatchStartUs": 196519872775,
+        "eventDispatchDurationUs": 318,
+        "eventDispatchEndUs": 196519873093,
+        "eventDispatchType": "pointermove",
+        "rafEventStartUs": 196519873166,
+        "rafEventDurationUs": 39,
+        "rafEventEndUs": 196519873205,
+        "frame": {
+          "frameSeqId": 61,
+          "commitStartUs": 196519898973,
+          "commitEndUs": 196519899521,
+          "commitDurationUs": 548,
+          "paintCount": 37,
+          "paintDurationUs": 3336,
+          "paintMaxUs": 1714,
+          "paintStartUs": 196519891671,
+          "paintEndUs": 196519893385,
+          "lifecycle": {
+            "updateLayoutTreeUs": 437,
+            "layoutUs": 691,
+            "prepaintUs": 1588,
+            "layerizeUs": 5481,
+            "updateLayerUs": 0
+          },
+          "presentationUs": 196519904020,
+          "presentationCount": 1,
+          "captureToCommitStartUs": 26135,
+          "commitStartToPresentationUs": 5047,
+          "captureToPresentationUs": 31182,
+          "eventDispatchStartToPresentationUs": 31245,
+          "commitEndToPresentationUs": 4499
+        }
+      }
+    },
+    {
+      "index": 13,
+      "eventTs": 958.5999999940395,
+      "captureAt": 964,
+      "rafNow": 964.3000000119209,
+      "rafTs": 963.5,
+      "delay": 0.30000001192092896,
+      "handlerDuration": 0.09999999403953552,
+      "clientX": 483,
+      "mutationCount": 4,
+      "firstMutationAt": 967.4000000059605,
+      "lastMutationAt": 968.7000000178814,
+      "trace": {
+        "captureMarkUs": 196519906144,
+        "rafMarkUs": 196519906378,
+        "captureToRafMarkUs": 234,
+        "eventDispatchStartUs": 196519906075,
+        "eventDispatchDurationUs": 235,
+        "eventDispatchEndUs": 196519906310,
+        "eventDispatchType": "pointermove",
+        "rafEventStartUs": 196519906367,
+        "rafEventDurationUs": 20,
+        "rafEventEndUs": 196519906387,
+        "frame": {
+          "frameSeqId": 63,
+          "commitStartUs": 196519932364,
+          "commitEndUs": 196519932961,
+          "commitDurationUs": 597,
+          "paintCount": 37,
+          "paintDurationUs": 3297,
+          "paintMaxUs": 1701,
+          "paintStartUs": 196519925031,
+          "paintEndUs": 196519926732,
+          "lifecycle": {
+            "updateLayoutTreeUs": 472,
+            "layoutUs": 657,
+            "prepaintUs": 1617,
+            "layerizeUs": 5521,
+            "updateLayerUs": 0
+          },
+          "presentationUs": 196519937554,
+          "presentationCount": 1,
+          "captureToCommitStartUs": 26220,
+          "commitStartToPresentationUs": 5190,
+          "captureToPresentationUs": 31410,
+          "eventDispatchStartToPresentationUs": 31479,
+          "commitEndToPresentationUs": 4593
+        }
+      }
+    },
+    {
+      "index": 14,
+      "eventTs": 992.9000000059605,
+      "captureAt": 997.3000000119209,
+      "rafNow": 997.5999999940395,
+      "rafTs": 996.832,
+      "delay": 0.29999998211860657,
+      "handlerDuration": 0,
+      "clientX": 486,
+      "mutationCount": 4,
+      "firstMutationAt": 1000.5999999940395,
+      "lastMutationAt": 1001.9000000059605,
+      "trace": {
+        "captureMarkUs": 196519939476,
+        "rafMarkUs": 196519939696,
+        "captureToRafMarkUs": 220,
+        "eventDispatchStartUs": 196519939409,
+        "eventDispatchDurationUs": 218,
+        "eventDispatchEndUs": 196519939627,
+        "eventDispatchType": "pointermove",
+        "rafEventStartUs": 196519939685,
+        "rafEventDurationUs": 27,
+        "rafEventEndUs": 196519939712,
+        "frame": {
+          "frameSeqId": 65,
+          "commitStartUs": 196519965937,
+          "commitEndUs": 196519966508,
+          "commitDurationUs": 571,
+          "paintCount": 37,
+          "paintDurationUs": 3403,
+          "paintMaxUs": 1742,
+          "paintStartUs": 196519958497,
+          "paintEndUs": 196519960239,
+          "lifecycle": {
+            "updateLayoutTreeUs": 476,
+            "layoutUs": 659,
+            "prepaintUs": 1670,
+            "layerizeUs": 5585,
+            "updateLayerUs": 0
+          },
+          "presentationUs": 196519970922,
+          "presentationCount": 1,
+          "captureToCommitStartUs": 26461,
+          "commitStartToPresentationUs": 4985,
+          "captureToPresentationUs": 31446,
+          "eventDispatchStartToPresentationUs": 31513,
+          "commitEndToPresentationUs": 4414
+        }
+      }
+    },
+    {
+      "index": 15,
+      "eventTs": 1025.4000000059605,
+      "captureAt": 1030.7000000178814,
+      "rafNow": 1030.9000000059605,
+      "rafTs": 1030.164,
+      "delay": 0.19999998807907104,
+      "handlerDuration": 0,
+      "clientX": 489,
+      "mutationCount": 4,
+      "firstMutationAt": 1033.7000000178814,
+      "lastMutationAt": 1034.9000000059605,
+      "trace": {
+        "captureMarkUs": 196519972730,
+        "rafMarkUs": 196519972990,
+        "captureToRafMarkUs": 260,
+        "eventDispatchStartUs": 196519972673,
+        "eventDispatchDurationUs": 243,
+        "eventDispatchEndUs": 196519972916,
+        "eventDispatchType": "pointermove",
+        "rafEventStartUs": 196519972978,
+        "rafEventDurationUs": 41,
+        "rafEventEndUs": 196519973019,
+        "frame": {
+          "frameSeqId": 67,
+          "commitStartUs": 196519999239,
+          "commitEndUs": 196519999874,
+          "commitDurationUs": 635,
+          "paintCount": 37,
+          "paintDurationUs": 3356,
+          "paintMaxUs": 1718,
+          "paintStartUs": 196519991799,
+          "paintEndUs": 196519993517,
+          "lifecycle": {
+            "updateLayoutTreeUs": 459,
+            "layoutUs": 631,
+            "prepaintUs": 1771,
+            "layerizeUs": 5590,
+            "updateLayerUs": 0
+          },
+          "presentationUs": 196520004580,
+          "presentationCount": 1,
+          "captureToCommitStartUs": 26509,
+          "commitStartToPresentationUs": 5341,
+          "captureToPresentationUs": 31850,
+          "eventDispatchStartToPresentationUs": 31907,
+          "commitEndToPresentationUs": 4706
+        }
+      }
+    },
+    {
+      "index": 16,
+      "eventTs": 1059.2000000178814,
+      "captureAt": 1064,
+      "rafNow": 1064.2000000178814,
+      "rafTs": 1063.496,
+      "delay": 0.20000001788139343,
+      "handlerDuration": 0,
+      "clientX": 492,
+      "mutationCount": 4,
+      "firstMutationAt": 1066.800000011921,
+      "lastMutationAt": 1068,
+      "trace": {
+        "captureMarkUs": 196520006083,
+        "rafMarkUs": 196520006327,
+        "captureToRafMarkUs": 244,
+        "eventDispatchStartUs": 196520006027,
+        "eventDispatchDurationUs": 216,
+        "eventDispatchEndUs": 196520006243,
+        "eventDispatchType": "pointermove",
+        "rafEventStartUs": 196520006317,
+        "rafEventDurationUs": 23,
+        "rafEventEndUs": 196520006340,
+        "frame": {
+          "frameSeqId": 69,
+          "commitStartUs": 196520032353,
+          "commitEndUs": 196520032905,
+          "commitDurationUs": 552,
+          "paintCount": 37,
+          "paintDurationUs": 3175,
+          "paintMaxUs": 1633,
+          "paintStartUs": 196520025109,
+          "paintEndUs": 196520026742,
+          "lifecycle": {
+            "updateLayoutTreeUs": 446,
+            "layoutUs": 677,
+            "prepaintUs": 1619,
+            "layerizeUs": 5497,
+            "updateLayerUs": 0
+          },
+          "presentationUs": 196520037572,
+          "presentationCount": 1,
+          "captureToCommitStartUs": 26270,
+          "commitStartToPresentationUs": 5219,
+          "captureToPresentationUs": 31489,
+          "eventDispatchStartToPresentationUs": 31545,
+          "commitEndToPresentationUs": 4667
+        }
+      }
+    },
+    {
+      "index": 17,
+      "eventTs": 1092,
+      "captureAt": 1097.4000000059605,
+      "rafNow": 1097.5999999940395,
+      "rafTs": 1096.828,
+      "delay": 0.19999998807907104,
+      "handlerDuration": 0,
+      "clientX": 495,
+      "mutationCount": 4,
+      "firstMutationAt": 1100.9000000059605,
+      "lastMutationAt": 1102,
+      "trace": {
+        "captureMarkUs": 196520039452,
+        "rafMarkUs": 196520039732,
+        "captureToRafMarkUs": 280,
+        "eventDispatchStartUs": 196520039388,
+        "eventDispatchDurationUs": 257,
+        "eventDispatchEndUs": 196520039645,
+        "eventDispatchType": "pointermove",
+        "rafEventStartUs": 196520039717,
+        "rafEventDurationUs": 29,
+        "rafEventEndUs": 196520039746,
+        "frame": {
+          "frameSeqId": 71,
+          "commitStartUs": 196520066371,
+          "commitEndUs": 196520066908,
+          "commitDurationUs": 537,
+          "paintCount": 37,
+          "paintDurationUs": 3624,
+          "paintMaxUs": 1852,
+          "paintStartUs": 196520058796,
+          "paintEndUs": 196520060648,
+          "lifecycle": {
+            "updateLayoutTreeUs": 474,
+            "layoutUs": 647,
+            "prepaintUs": 1721,
+            "layerizeUs": 5584,
+            "updateLayerUs": 0
+          },
+          "presentationUs": 196520071146,
+          "presentationCount": 1,
+          "captureToCommitStartUs": 26919,
+          "commitStartToPresentationUs": 4775,
+          "captureToPresentationUs": 31694,
+          "eventDispatchStartToPresentationUs": 31758,
+          "commitEndToPresentationUs": 4238
+        }
+      }
+    },
+    {
+      "index": 18,
+      "eventTs": 1125.800000011921,
+      "captureAt": 1130.5,
+      "rafNow": 1130.800000011921,
+      "rafTs": 1130.16,
+      "delay": 0.30000001192092896,
+      "handlerDuration": 0,
+      "clientX": 498,
+      "mutationCount": 4,
+      "firstMutationAt": 1133.5,
+      "lastMutationAt": 1134.800000011921,
+      "trace": {
+        "captureMarkUs": 196520072670,
+        "rafMarkUs": 196520072895,
+        "captureToRafMarkUs": 225,
+        "eventDispatchStartUs": 196520072619,
+        "eventDispatchDurationUs": 211,
+        "eventDispatchEndUs": 196520072830,
+        "eventDispatchType": "pointermove",
+        "rafEventStartUs": 196520072885,
+        "rafEventDurationUs": 26,
+        "rafEventEndUs": 196520072911,
+        "frame": {
+          "frameSeqId": 73,
+          "commitStartUs": 196520099199,
+          "commitEndUs": 196520099738,
+          "commitDurationUs": 539,
+          "paintCount": 37,
+          "paintDurationUs": 3292,
+          "paintMaxUs": 1691,
+          "paintStartUs": 196520091961,
+          "paintEndUs": 196520093652,
+          "lifecycle": {
+            "updateLayoutTreeUs": 483,
+            "layoutUs": 627,
+            "prepaintUs": 1801,
+            "layerizeUs": 5432,
+            "updateLayerUs": 0
+          },
+          "presentationUs": 196520104207,
+          "presentationCount": 1,
+          "captureToCommitStartUs": 26529,
+          "commitStartToPresentationUs": 5008,
+          "captureToPresentationUs": 31537,
+          "eventDispatchStartToPresentationUs": 31588,
+          "commitEndToPresentationUs": 4469
+        }
+      }
+    },
+    {
+      "index": 19,
+      "eventTs": 1158.800000011921,
+      "captureAt": 1163.9000000059605,
+      "rafNow": 1164.2000000178814,
+      "rafTs": 1163.492,
+      "delay": 0.30000001192092896,
+      "handlerDuration": 0,
+      "clientX": 501,
+      "mutationCount": 4,
+      "firstMutationAt": 1167.300000011921,
+      "lastMutationAt": 1168.7000000178814,
+      "trace": {
+        "captureMarkUs": 196520106037,
+        "rafMarkUs": 196520106316,
+        "captureToRafMarkUs": 279,
+        "eventDispatchStartUs": 196520105959,
+        "eventDispatchDurationUs": 293,
+        "eventDispatchEndUs": 196520106252,
+        "eventDispatchType": "pointermove",
+        "rafEventStartUs": 196520106305,
+        "rafEventDurationUs": 19,
+        "rafEventEndUs": 196520106324,
+        "frame": {
+          "frameSeqId": 75,
+          "commitStartUs": 196520133041,
+          "commitEndUs": 196520133608,
+          "commitDurationUs": 567,
+          "paintCount": 37,
+          "paintDurationUs": 3687,
+          "paintMaxUs": 1890,
+          "paintStartUs": 196520125349,
+          "paintEndUs": 196520127239,
+          "lifecycle": {
+            "updateLayoutTreeUs": 467,
+            "layoutUs": 741,
+            "prepaintUs": 1864,
+            "layerizeUs": 5650,
+            "updateLayerUs": 0
+          },
+          "presentationUs": 196520138112,
+          "presentationCount": 1,
+          "captureToCommitStartUs": 27004,
+          "commitStartToPresentationUs": 5071,
+          "captureToPresentationUs": 32075,
+          "eventDispatchStartToPresentationUs": 32153,
+          "commitEndToPresentationUs": 4504
+        }
+      }
+    }
+  ],
+  "mutations": [
+    {
+      "at": 523.0999999940395,
+      "width": 163,
+      "moveCount": 1
+    },
+    {
+      "at": 524.4000000059605,
+      "width": 163,
+      "moveCount": 1
+    },
+    {
+      "at": 524.4000000059605,
+      "width": 163,
+      "moveCount": 1
+    },
+    {
+      "at": 524.4000000059605,
+      "width": 163,
+      "moveCount": 1
+    },
+    {
+      "at": 568.3000000119209,
+      "width": 166,
+      "moveCount": 2
+    },
+    {
+      "at": 569.5999999940395,
+      "width": 166,
+      "moveCount": 2
+    },
+    {
+      "at": 569.5999999940395,
+      "width": 166,
+      "moveCount": 2
+    },
+    {
+      "at": 569.7000000178814,
+      "width": 166,
+      "moveCount": 2
+    },
+    {
+      "at": 601,
+      "width": 169,
+      "moveCount": 3
+    },
+    {
+      "at": 602.2000000178814,
+      "width": 169,
+      "moveCount": 3
+    },
+    {
+      "at": 602.2000000178814,
+      "width": 169,
+      "moveCount": 3
+    },
+    {
+      "at": 602.2000000178814,
+      "width": 169,
+      "moveCount": 3
+    },
+    {
+      "at": 634.4000000059605,
+      "width": 172,
+      "moveCount": 4
+    },
+    {
+      "at": 635.8000000119209,
+      "width": 172,
+      "moveCount": 4
+    },
+    {
+      "at": 635.8000000119209,
+      "width": 172,
+      "moveCount": 4
+    },
+    {
+      "at": 635.8000000119209,
+      "width": 172,
+      "moveCount": 4
+    },
+    {
+      "at": 667.8000000119209,
+      "width": 175,
+      "moveCount": 5
+    },
+    {
+      "at": 669,
+      "width": 175,
+      "moveCount": 5
+    },
+    {
+      "at": 669,
+      "width": 175,
+      "moveCount": 5
+    },
+    {
+      "at": 669,
+      "width": 175,
+      "moveCount": 5
+    },
+    {
+      "at": 700.7000000178814,
+      "width": 178,
+      "moveCount": 6
+    },
+    {
+      "at": 701.8000000119209,
+      "width": 178,
+      "moveCount": 6
+    },
+    {
+      "at": 701.8000000119209,
+      "width": 178,
+      "moveCount": 6
+    },
+    {
+      "at": 701.8000000119209,
+      "width": 178,
+      "moveCount": 6
+    },
+    {
+      "at": 734.0999999940395,
+      "width": 181,
+      "moveCount": 7
+    },
+    {
+      "at": 735.5,
+      "width": 181,
+      "moveCount": 7
+    },
+    {
+      "at": 735.5,
+      "width": 181,
+      "moveCount": 7
+    },
+    {
+      "at": 735.5,
+      "width": 181,
+      "moveCount": 7
+    },
+    {
+      "at": 767.5,
+      "width": 184,
+      "moveCount": 8
+    },
+    {
+      "at": 768.7000000178814,
+      "width": 184,
+      "moveCount": 8
+    },
+    {
+      "at": 768.7000000178814,
+      "width": 184,
+      "moveCount": 8
+    },
+    {
+      "at": 768.7000000178814,
+      "width": 184,
+      "moveCount": 8
+    },
+    {
+      "at": 801,
+      "width": 187,
+      "moveCount": 9
+    },
+    {
+      "at": 802.3000000119209,
+      "width": 187,
+      "moveCount": 9
+    },
+    {
+      "at": 802.3000000119209,
+      "width": 187,
+      "moveCount": 9
+    },
+    {
+      "at": 802.3000000119209,
+      "width": 187,
+      "moveCount": 9
+    },
+    {
+      "at": 833.9000000059605,
+      "width": 190,
+      "moveCount": 10
+    },
+    {
+      "at": 835.0999999940395,
+      "width": 190,
+      "moveCount": 10
+    },
+    {
+      "at": 835.0999999940395,
+      "width": 190,
+      "moveCount": 10
+    },
+    {
+      "at": 835.0999999940395,
+      "width": 190,
+      "moveCount": 10
+    },
+    {
+      "at": 867.3000000119209,
+      "width": 193,
+      "moveCount": 11
+    },
+    {
+      "at": 868.5,
+      "width": 193,
+      "moveCount": 11
+    },
+    {
+      "at": 868.5,
+      "width": 193,
+      "moveCount": 11
+    },
+    {
+      "at": 868.5,
+      "width": 193,
+      "moveCount": 11
+    },
+    {
+      "at": 901.2000000178814,
+      "width": 196,
+      "moveCount": 12
+    },
+    {
+      "at": 902.5,
+      "width": 196,
+      "moveCount": 12
+    },
+    {
+      "at": 902.5,
+      "width": 196,
+      "moveCount": 12
+    },
+    {
+      "at": 902.5,
+      "width": 196,
+      "moveCount": 12
+    },
+    {
+      "at": 934.2000000178814,
+      "width": 199,
+      "moveCount": 13
+    },
+    {
+      "at": 935.5,
+      "width": 199,
+      "moveCount": 13
+    },
+    {
+      "at": 935.5,
+      "width": 199,
+      "moveCount": 13
+    },
+    {
+      "at": 935.5,
+      "width": 199,
+      "moveCount": 13
+    },
+    {
+      "at": 967.4000000059605,
+      "width": 202,
+      "moveCount": 14
+    },
+    {
+      "at": 968.7000000178814,
+      "width": 202,
+      "moveCount": 14
+    },
+    {
+      "at": 968.7000000178814,
+      "width": 202,
+      "moveCount": 14
+    },
+    {
+      "at": 968.7000000178814,
+      "width": 202,
+      "moveCount": 14
+    },
+    {
+      "at": 1000.5999999940395,
+      "width": 205,
+      "moveCount": 15
+    },
+    {
+      "at": 1001.9000000059605,
+      "width": 205,
+      "moveCount": 15
+    },
+    {
+      "at": 1001.9000000059605,
+      "width": 205,
+      "moveCount": 15
+    },
+    {
+      "at": 1001.9000000059605,
+      "width": 205,
+      "moveCount": 15
+    },
+    {
+      "at": 1033.7000000178814,
+      "width": 208,
+      "moveCount": 16
+    },
+    {
+      "at": 1034.9000000059605,
+      "width": 208,
+      "moveCount": 16
+    },
+    {
+      "at": 1034.9000000059605,
+      "width": 208,
+      "moveCount": 16
+    },
+    {
+      "at": 1034.9000000059605,
+      "width": 208,
+      "moveCount": 16
+    },
+    {
+      "at": 1066.800000011921,
+      "width": 211,
+      "moveCount": 17
+    },
+    {
+      "at": 1068,
+      "width": 211,
+      "moveCount": 17
+    },
+    {
+      "at": 1068,
+      "width": 211,
+      "moveCount": 17
+    },
+    {
+      "at": 1068,
+      "width": 211,
+      "moveCount": 17
+    },
+    {
+      "at": 1100.9000000059605,
+      "width": 214,
+      "moveCount": 18
+    },
+    {
+      "at": 1102,
+      "width": 214,
+      "moveCount": 18
+    },
+    {
+      "at": 1102,
+      "width": 214,
+      "moveCount": 18
+    },
+    {
+      "at": 1102,
+      "width": 214,
+      "moveCount": 18
+    },
+    {
+      "at": 1133.5,
+      "width": 217,
+      "moveCount": 19
+    },
+    {
+      "at": 1134.800000011921,
+      "width": 217,
+      "moveCount": 19
+    },
+    {
+      "at": 1134.800000011921,
+      "width": 217,
+      "moveCount": 19
+    },
+    {
+      "at": 1134.800000011921,
+      "width": 217,
+      "moveCount": 19
+    },
+    {
+      "at": 1167.300000011921,
+      "width": 220,
+      "moveCount": 20
+    },
+    {
+      "at": 1168.7000000178814,
+      "width": 220,
+      "moveCount": 20
+    },
+    {
+      "at": 1168.7000000178814,
+      "width": 220,
+      "moveCount": 20
+    },
+    {
+      "at": 1168.7000000178814,
+      "width": 220,
+      "moveCount": 20
+    }
+  ],
+  "handlers": [
+    {
+      "eventTs": 510.2000000178814,
+      "start": 517.4000000059605,
+      "end": 517.5,
+      "duration": 0.09999999403953552,
+      "clientX": 444,
+      "order": 0
+    },
+    {
+      "eventTs": 551.0999999940395,
+      "start": 564.4000000059605,
+      "end": 564.4000000059605,
+      "duration": 0,
+      "clientX": 447,
+      "order": 1
+    },
+    {
+      "eventTs": 591.5999999940395,
+      "start": 597.5,
+      "end": 597.5,
+      "duration": 0,
+      "clientX": 450,
+      "order": 2
+    },
+    {
+      "eventTs": 625.4000000059605,
+      "start": 630.8000000119209,
+      "end": 630.8000000119209,
+      "duration": 0,
+      "clientX": 453,
+      "order": 3
+    },
+    {
+      "eventTs": 658.5999999940395,
+      "start": 664.3000000119209,
+      "end": 664.3000000119209,
+      "duration": 0,
+      "clientX": 456,
+      "order": 4
+    },
+    {
+      "eventTs": 691.9000000059605,
+      "start": 697.4000000059605,
+      "end": 697.4000000059605,
+      "duration": 0,
+      "clientX": 459,
+      "order": 5
+    },
+    {
+      "eventTs": 725.4000000059605,
+      "start": 730.8000000119209,
+      "end": 730.8000000119209,
+      "duration": 0,
+      "clientX": 462,
+      "order": 6
+    },
+    {
+      "eventTs": 758.9000000059605,
+      "start": 764.3000000119209,
+      "end": 764.3000000119209,
+      "duration": 0,
+      "clientX": 465,
+      "order": 7
+    },
+    {
+      "eventTs": 792.0999999940395,
+      "start": 797.5,
+      "end": 797.5,
+      "duration": 0,
+      "clientX": 468,
+      "order": 8
+    },
+    {
+      "eventTs": 825.9000000059605,
+      "start": 830.8000000119209,
+      "end": 830.9000000059605,
+      "duration": 0.09999999403953552,
+      "clientX": 471,
+      "order": 9
+    },
+    {
+      "eventTs": 859.2000000178814,
+      "start": 864.0999999940395,
+      "end": 864.0999999940395,
+      "duration": 0,
+      "clientX": 474,
+      "order": 10
+    },
+    {
+      "eventTs": 891.5999999940395,
+      "start": 897.5,
+      "end": 897.5,
+      "duration": 0,
+      "clientX": 477,
+      "order": 11
+    },
+    {
+      "eventTs": 925,
+      "start": 930.9000000059605,
+      "end": 931,
+      "duration": 0.09999999403953552,
+      "clientX": 480,
+      "order": 12
+    },
+    {
+      "eventTs": 958.5999999940395,
+      "start": 964.2000000178814,
+      "end": 964.3000000119209,
+      "duration": 0.09999999403953552,
+      "clientX": 483,
+      "order": 13
+    },
+    {
+      "eventTs": 992.9000000059605,
+      "start": 997.5,
+      "end": 997.5,
+      "duration": 0,
+      "clientX": 486,
+      "order": 14
+    },
+    {
+      "eventTs": 1025.4000000059605,
+      "start": 1030.800000011921,
+      "end": 1030.800000011921,
+      "duration": 0,
+      "clientX": 489,
+      "order": 15
+    },
+    {
+      "eventTs": 1059.2000000178814,
+      "start": 1064.0999999940395,
+      "end": 1064.0999999940395,
+      "duration": 0,
+      "clientX": 492,
+      "order": 16
+    },
+    {
+      "eventTs": 1092,
+      "start": 1097.5999999940395,
+      "end": 1097.5999999940395,
+      "duration": 0,
+      "clientX": 495,
+      "order": 17
+    },
+    {
+      "eventTs": 1125.800000011921,
+      "start": 1130.7000000178814,
+      "end": 1130.7000000178814,
+      "duration": 0,
+      "clientX": 498,
+      "order": 18
+    },
+    {
+      "eventTs": 1158.800000011921,
+      "start": 1164.2000000178814,
+      "end": 1164.2000000178814,
+      "duration": 0,
+      "clientX": 501,
+      "order": 19
+    }
+  ],
+  "startWidth": 160,
+  "endWidth": 220,
+  "pageErrors": [],
+  "consoleErrors": []
+}

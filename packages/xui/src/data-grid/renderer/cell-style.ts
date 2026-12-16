@@ -29,3 +29,20 @@ export function gridRowStyle<T>(
     transform: `translateY(${start}px)`,
   }
 }
+
+export type GridPinnedEdge = 'left' | 'right'
+
+export function pinnedEdgeFor<T>(
+  columns: readonly ResolvedColumn<T>[],
+  index: number,
+): GridPinnedEdge | undefined {
+  const column = columns[index]
+  if (column === undefined) return undefined
+  if (column.group === 'left') {
+    return columns[index + 1]?.group === 'left' ? undefined : 'left'
+  }
+  if (column.group === 'right') {
+    return columns[index - 1]?.group === 'right' ? undefined : 'right'
+  }
+  return undefined
+}

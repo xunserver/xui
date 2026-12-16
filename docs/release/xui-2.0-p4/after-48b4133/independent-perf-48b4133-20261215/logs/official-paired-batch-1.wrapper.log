@@ -1,0 +1,1443 @@
+{"runId":"independent-official-batch-1-warmup-warmup-1-baseline","variant":"baseline","pair":1,"kind":"warmup","exitCode":0,"mountMs":11.700000017881393,"scrollP50":16.699999999999818,"scrollP95":16.800000000000043,"dropped":3,"rt20Ticks":600,"rt20DomP95":16.200000017881393,"loadavgBefore":[0.87,0.81,1.29],"loadavgAfter":[0.87,0.84,1.27]}
+{"runId":"independent-official-batch-1-warmup-warmup-1-after","variant":"after","pair":1,"kind":"warmup","exitCode":0,"mountMs":12.300000011920929,"scrollP50":16.699999999999818,"scrollP95":16.799999999999727,"dropped":1,"rt20Ticks":600,"rt20DomP95":16.099999994039536,"loadavgBefore":[0.87,0.84,1.27],"loadavgAfter":[0.76,0.8,1.22]}
+{"runId":"independent-official-batch-1-measured-pair-01-baseline","variant":"baseline","pair":1,"kind":"measured","exitCode":0,"mountMs":11.199999988079071,"scrollP50":16.699999999999818,"scrollP95":16.75499999999997,"dropped":1,"rt20Ticks":600,"rt20DomP95":16.24500001519918,"loadavgBefore":[0.76,0.8,1.22],"loadavgAfter":[1.62,0.98,1.25]}
+{"runId":"independent-official-batch-1-measured-pair-01-after","variant":"after","pair":1,"kind":"measured","exitCode":0,"mountMs":12.5,"scrollP50":16.699999999999818,"scrollP95":16.700000000000273,"dropped":1,"rt20Ticks":600,"rt20DomP95":16.099999994039536,"loadavgBefore":[1.62,0.98,1.25],"loadavgAfter":[1.95,1.21,1.31]}
+{"runId":"independent-official-batch-1-measured-pair-02-after","variant":"after","pair":2,"kind":"measured","exitCode":0,"mountMs":11.800000011920929,"scrollP50":16.699999999999818,"scrollP95":16.700000000000273,"dropped":2,"rt20Ticks":600,"rt20DomP95":16.100000023841858,"loadavgBefore":[1.95,1.21,1.31],"loadavgAfter":[1.58,1.26,1.32]}
+{"runId":"independent-official-batch-1-measured-pair-02-baseline","variant":"baseline","pair":2,"kind":"measured","exitCode":0,"mountMs":11,"scrollP50":16.699999999999818,"scrollP95":16.700000000000273,"dropped":3,"rt20Ticks":600,"rt20DomP95":16.19999998807907,"loadavgBefore":[1.58,1.26,1.32],"loadavgAfter":[1.08,1.17,1.28]}
+{"runId":"independent-official-batch-1-measured-pair-03-baseline","variant":"baseline","pair":3,"kind":"measured","exitCode":0,"mountMs":12,"scrollP50":16.699999999999818,"scrollP95":16.700000000000273,"dropped":1,"rt20Ticks":600,"rt20DomP95":16.19999998807907,"loadavgBefore":[1.08,1.17,1.28],"loadavgAfter":[1.03,1.15,1.26]}
+{"runId":"independent-official-batch-1-measured-pair-03-after","variant":"after","pair":3,"kind":"measured","exitCode":0,"mountMs":12,"scrollP50":16.699999999999818,"scrollP95":16.799999999999727,"dropped":1,"rt20Ticks":600,"rt20DomP95":16.5,"loadavgBefore":[1.03,1.15,1.26],"loadavgAfter":[1.04,1.1,1.24]}
+{"runId":"independent-official-batch-1-measured-pair-04-after","variant":"after","pair":4,"kind":"measured","exitCode":0,"mountMs":12,"scrollP50":16.699999999999818,"scrollP95":16.700000000000273,"dropped":1,"rt20Ticks":600,"rt20DomP95":16.099999994039536,"loadavgBefore":[1.04,1.1,1.24],"loadavgAfter":[0.92,1.04,1.2]}
+{"runId":"independent-official-batch-1-measured-pair-04-baseline","variant":"baseline","pair":4,"kind":"measured","exitCode":0,"mountMs":11.299999982118607,"scrollP50":16.699999999999818,"scrollP95":16.700000000000273,"dropped":1,"rt20Ticks":600,"rt20DomP95":16.19999998807907,"loadavgBefore":[0.92,1.04,1.2],"loadavgAfter":[0.43,0.86,1.13]}
+{"runId":"independent-official-batch-1-measured-pair-05-baseline","variant":"baseline","pair":5,"kind":"measured","exitCode":0,"mountMs":10.599999994039536,"scrollP50":16.699999999999818,"scrollP95":16.700000000000273,"dropped":1,"rt20Ticks":600,"rt20DomP95":16.240000015497206,"loadavgBefore":[0.43,0.86,1.13],"loadavgAfter":[0.77,0.88,1.11]}
+{"runId":"independent-official-batch-1-measured-pair-05-after","variant":"after","pair":5,"kind":"measured","exitCode":0,"mountMs":11.299999982118607,"scrollP50":16.699999999999818,"scrollP95":16.800000000000132,"dropped":1,"rt20Ticks":600,"rt20DomP95":16.099999994039536,"loadavgBefore":[0.77,0.88,1.11],"loadavgAfter":[0.48,0.79,1.06]}
+{
+  "manifest": "/var/tmp/xui-p4-independent-perf-48b4133-20261215/official-paired/batch-1/paired-manifest.json",
+  "pairs": 5,
+  "warmups": 1,
+  "runs": 10,
+  "variants": {
+    "baseline": {
+      "rounds": 5,
+      "metrics": {
+        "mountToVisibleMs": {
+          "n": 5,
+          "mean": 11.22,
+          "median": 11.2,
+          "p95": 11.86,
+          "min": 10.6,
+          "max": 12
+        },
+        "scrollFrameP50Ms": {
+          "n": 5,
+          "mean": 16.7,
+          "median": 16.7,
+          "p95": 16.7,
+          "min": 16.7,
+          "max": 16.7
+        },
+        "scrollFrameP95Ms": {
+          "n": 5,
+          "mean": 16.711,
+          "median": 16.7,
+          "p95": 16.744,
+          "min": 16.7,
+          "max": 16.755
+        },
+        "scrollFrameMaxMs": {
+          "n": 5,
+          "mean": 33.36,
+          "median": 33.3,
+          "p95": 33.48,
+          "min": 33.3,
+          "max": 33.5
+        },
+        "droppedFramesEstimate": {
+          "n": 5,
+          "mean": 1.4,
+          "median": 1,
+          "p95": 2.6,
+          "min": 1,
+          "max": 3
+        },
+        "rt20Ticks": {
+          "n": 5,
+          "mean": 600,
+          "median": 600,
+          "p95": 600,
+          "min": 600,
+          "max": 600
+        },
+        "rt20PublishP50Ms": {
+          "n": 5,
+          "mean": 7.8,
+          "median": 6.75,
+          "p95": 11.24,
+          "min": 4.6,
+          "max": 11.4
+        },
+        "rt20PublishP95Ms": {
+          "n": 5,
+          "mean": 11.16,
+          "median": 12,
+          "p95": 13.6,
+          "min": 6.1,
+          "max": 13.8
+        },
+        "rt20DomMutationP50Ms": {
+          "n": 5,
+          "mean": 14.42,
+          "median": 14.6,
+          "p95": 14.7,
+          "min": 13.5,
+          "max": 14.7
+        },
+        "rt20DomMutationP95Ms": {
+          "n": 5,
+          "mean": 16.217,
+          "median": 16.2,
+          "p95": 16.244,
+          "min": 16.2,
+          "max": 16.245
+        },
+        "rt20MountedRows": {
+          "n": 5,
+          "mean": 39.2,
+          "median": 39,
+          "p95": 39.8,
+          "min": 39,
+          "max": 40
+        },
+        "rt20SubscriptionPeak": {
+          "n": 5,
+          "mean": 78.4,
+          "median": 78,
+          "p95": 79.6,
+          "min": 78,
+          "max": 80
+        },
+        "rt250Ticks": {
+          "n": 5,
+          "mean": 120,
+          "median": 120,
+          "p95": 120,
+          "min": 120,
+          "max": 120
+        },
+        "rt250PublishP50Ms": {
+          "n": 5,
+          "mean": 1.18,
+          "median": 1.2,
+          "p95": 1.2,
+          "min": 1.1,
+          "max": 1.2
+        },
+        "rt250PublishP95Ms": {
+          "n": 5,
+          "mean": 1.542,
+          "median": 1.6,
+          "p95": 1.604,
+          "min": 1.405,
+          "max": 1.605
+        },
+        "rt250DomMutationP50Ms": {
+          "n": 5,
+          "mean": 6.04,
+          "median": 4.3,
+          "p95": 12.16,
+          "min": 3.7,
+          "max": 14.1
+        },
+        "rt250DomMutationP95Ms": {
+          "n": 5,
+          "mean": 6.557,
+          "median": 4.8,
+          "p95": 12.66,
+          "min": 4.2,
+          "max": 14.6
+        },
+        "dragMoves": {
+          "n": 5,
+          "mean": 20,
+          "median": 20,
+          "p95": 20,
+          "min": 20,
+          "max": 20
+        },
+        "dragMoveP50Ms": {
+          "n": 5,
+          "mean": 0.12,
+          "median": 0.1,
+          "p95": 0.15,
+          "min": 0.1,
+          "max": 0.15
+        },
+        "dragMutationP50Ms": {
+          "n": 5,
+          "mean": 13.91,
+          "median": 14,
+          "p95": 14.16,
+          "min": 13.6,
+          "max": 14.2
+        },
+        "pageErrors": {
+          "n": 5,
+          "mean": 0,
+          "median": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0
+        },
+        "consoleErrors": {
+          "n": 5,
+          "mean": 0,
+          "median": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0
+        }
+      },
+      "rawTraceBytes": 0
+    },
+    "after": {
+      "rounds": 5,
+      "metrics": {
+        "mountToVisibleMs": {
+          "n": 5,
+          "mean": 11.92,
+          "median": 12,
+          "p95": 12.4,
+          "min": 11.3,
+          "max": 12.5
+        },
+        "scrollFrameP50Ms": {
+          "n": 5,
+          "mean": 16.7,
+          "median": 16.7,
+          "p95": 16.7,
+          "min": 16.7,
+          "max": 16.7
+        },
+        "scrollFrameP95Ms": {
+          "n": 5,
+          "mean": 16.74,
+          "median": 16.7,
+          "p95": 16.8,
+          "min": 16.7,
+          "max": 16.8
+        },
+        "scrollFrameMaxMs": {
+          "n": 5,
+          "mean": 33.34,
+          "median": 33.3,
+          "p95": 33.4,
+          "min": 33.3,
+          "max": 33.4
+        },
+        "droppedFramesEstimate": {
+          "n": 5,
+          "mean": 1.2,
+          "median": 1,
+          "p95": 1.8,
+          "min": 1,
+          "max": 2
+        },
+        "rt20Ticks": {
+          "n": 5,
+          "mean": 600,
+          "median": 600,
+          "p95": 600,
+          "min": 600,
+          "max": 600
+        },
+        "rt20PublishP50Ms": {
+          "n": 5,
+          "mean": 4.4,
+          "median": 1.7,
+          "p95": 13.08,
+          "min": 1.3,
+          "max": 15.9
+        },
+        "rt20PublishP95Ms": {
+          "n": 5,
+          "mean": 12.62,
+          "median": 14.2,
+          "p95": 17.64,
+          "min": 2.3,
+          "max": 17.7
+        },
+        "rt20DomMutationP50Ms": {
+          "n": 5,
+          "mean": 14.92,
+          "median": 15.2,
+          "p95": 15.58,
+          "min": 14,
+          "max": 15.6
+        },
+        "rt20DomMutationP95Ms": {
+          "n": 5,
+          "mean": 16.18,
+          "median": 16.1,
+          "p95": 16.42,
+          "min": 16.1,
+          "max": 16.5
+        },
+        "rt20MountedRows": {
+          "n": 5,
+          "mean": 40,
+          "median": 40,
+          "p95": 40,
+          "min": 40,
+          "max": 40
+        },
+        "rt20SubscriptionPeak": {
+          "n": 5,
+          "mean": 80,
+          "median": 80,
+          "p95": 80,
+          "min": 80,
+          "max": 80
+        },
+        "rt250Ticks": {
+          "n": 5,
+          "mean": 120,
+          "median": 120,
+          "p95": 120,
+          "min": 120,
+          "max": 120
+        },
+        "rt250PublishP50Ms": {
+          "n": 5,
+          "mean": 1.26,
+          "median": 1.3,
+          "p95": 1.3,
+          "min": 1.2,
+          "max": 1.3
+        },
+        "rt250PublishP95Ms": {
+          "n": 5,
+          "mean": 1.602,
+          "median": 1.61,
+          "p95": 1.7,
+          "min": 1.5,
+          "max": 1.7
+        },
+        "rt250DomMutationP50Ms": {
+          "n": 5,
+          "mean": 9.59,
+          "median": 9.7,
+          "p95": 14.42,
+          "min": 5.5,
+          "max": 15.4
+        },
+        "rt250DomMutationP95Ms": {
+          "n": 5,
+          "mean": 10.434,
+          "median": 10.1,
+          "p95": 15.088,
+          "min": 6.485,
+          "max": 16.085
+        },
+        "dragMoves": {
+          "n": 5,
+          "mean": 20,
+          "median": 20,
+          "p95": 20,
+          "min": 20,
+          "max": 20
+        },
+        "dragMoveP50Ms": {
+          "n": 5,
+          "mean": 0.16,
+          "median": 0.2,
+          "p95": 0.2,
+          "min": 0.1,
+          "max": 0.2
+        },
+        "dragMutationP50Ms": {
+          "n": 5,
+          "mean": 14.75,
+          "median": 14.8,
+          "p95": 14.89,
+          "min": 14.5,
+          "max": 14.9
+        },
+        "pageErrors": {
+          "n": 5,
+          "mean": 0,
+          "median": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0
+        },
+        "consoleErrors": {
+          "n": 5,
+          "mean": 0,
+          "median": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0
+        }
+      },
+      "rawTraceBytes": 0
+    }
+  },
+  "paired": {
+    "mountToVisibleMs": {
+      "rows": [
+        {
+          "pair": 1,
+          "baseline": 11.2,
+          "after": 12.5,
+          "absoluteDelta": 1.3,
+          "deltaPct": 11.6071
+        },
+        {
+          "pair": 2,
+          "baseline": 11,
+          "after": 11.8,
+          "absoluteDelta": 0.8,
+          "deltaPct": 7.2727
+        },
+        {
+          "pair": 3,
+          "baseline": 12,
+          "after": 12,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        },
+        {
+          "pair": 4,
+          "baseline": 11.3,
+          "after": 12,
+          "absoluteDelta": 0.7,
+          "deltaPct": 6.1947
+        },
+        {
+          "pair": 5,
+          "baseline": 10.6,
+          "after": 11.3,
+          "absoluteDelta": 0.7,
+          "deltaPct": 6.6038
+        }
+      ],
+      "denominator": 5,
+      "over10Pct": 1,
+      "strictlyFasterOver10Pct": 0,
+      "negativeDeltaPct": 0,
+      "absoluteDeltaMean": 0.7,
+      "absoluteDeltaMedian": 0.7,
+      "baselineMedian": 11.2,
+      "afterMedian": 12,
+      "medianDeltaPct": 7.1429
+    },
+    "scrollFrameP50Ms": {
+      "rows": [
+        {
+          "pair": 1,
+          "baseline": 16.7,
+          "after": 16.7,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        },
+        {
+          "pair": 2,
+          "baseline": 16.7,
+          "after": 16.7,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        },
+        {
+          "pair": 3,
+          "baseline": 16.7,
+          "after": 16.7,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        },
+        {
+          "pair": 4,
+          "baseline": 16.7,
+          "after": 16.7,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        },
+        {
+          "pair": 5,
+          "baseline": 16.7,
+          "after": 16.7,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        }
+      ],
+      "denominator": 5,
+      "over10Pct": 0,
+      "strictlyFasterOver10Pct": 0,
+      "negativeDeltaPct": 0,
+      "absoluteDeltaMean": 0,
+      "absoluteDeltaMedian": 0,
+      "baselineMedian": 16.7,
+      "afterMedian": 16.7,
+      "medianDeltaPct": 0
+    },
+    "scrollFrameP95Ms": {
+      "rows": [
+        {
+          "pair": 1,
+          "baseline": 16.755,
+          "after": 16.7,
+          "absoluteDelta": -0.055,
+          "deltaPct": -0.3283
+        },
+        {
+          "pair": 2,
+          "baseline": 16.7,
+          "after": 16.7,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        },
+        {
+          "pair": 3,
+          "baseline": 16.7,
+          "after": 16.8,
+          "absoluteDelta": 0.1,
+          "deltaPct": 0.5988
+        },
+        {
+          "pair": 4,
+          "baseline": 16.7,
+          "after": 16.7,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        },
+        {
+          "pair": 5,
+          "baseline": 16.7,
+          "after": 16.8,
+          "absoluteDelta": 0.1,
+          "deltaPct": 0.5988
+        }
+      ],
+      "denominator": 5,
+      "over10Pct": 0,
+      "strictlyFasterOver10Pct": 0,
+      "negativeDeltaPct": 1,
+      "absoluteDeltaMean": 0.029,
+      "absoluteDeltaMedian": 0,
+      "baselineMedian": 16.7,
+      "afterMedian": 16.7,
+      "medianDeltaPct": 0
+    },
+    "scrollFrameMaxMs": {
+      "rows": [
+        {
+          "pair": 1,
+          "baseline": 33.3,
+          "after": 33.3,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        },
+        {
+          "pair": 2,
+          "baseline": 33.5,
+          "after": 33.3,
+          "absoluteDelta": -0.2,
+          "deltaPct": -0.597
+        },
+        {
+          "pair": 3,
+          "baseline": 33.3,
+          "after": 33.3,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        },
+        {
+          "pair": 4,
+          "baseline": 33.4,
+          "after": 33.4,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        },
+        {
+          "pair": 5,
+          "baseline": 33.3,
+          "after": 33.4,
+          "absoluteDelta": 0.1,
+          "deltaPct": 0.3003
+        }
+      ],
+      "denominator": 5,
+      "over10Pct": 0,
+      "strictlyFasterOver10Pct": 0,
+      "negativeDeltaPct": 1,
+      "absoluteDeltaMean": -0.02,
+      "absoluteDeltaMedian": 0,
+      "baselineMedian": 33.3,
+      "afterMedian": 33.3,
+      "medianDeltaPct": 0
+    },
+    "droppedFramesEstimate": {
+      "rows": [
+        {
+          "pair": 1,
+          "baseline": 1,
+          "after": 1,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        },
+        {
+          "pair": 2,
+          "baseline": 3,
+          "after": 2,
+          "absoluteDelta": -1,
+          "deltaPct": -33.3333
+        },
+        {
+          "pair": 3,
+          "baseline": 1,
+          "after": 1,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        },
+        {
+          "pair": 4,
+          "baseline": 1,
+          "after": 1,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        },
+        {
+          "pair": 5,
+          "baseline": 1,
+          "after": 1,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        }
+      ],
+      "denominator": 5,
+      "over10Pct": 0,
+      "strictlyFasterOver10Pct": 1,
+      "negativeDeltaPct": 1,
+      "absoluteDeltaMean": -0.2,
+      "absoluteDeltaMedian": 0,
+      "baselineMedian": 1,
+      "afterMedian": 1,
+      "medianDeltaPct": 0
+    },
+    "rt20Ticks": {
+      "rows": [
+        {
+          "pair": 1,
+          "baseline": 600,
+          "after": 600,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        },
+        {
+          "pair": 2,
+          "baseline": 600,
+          "after": 600,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        },
+        {
+          "pair": 3,
+          "baseline": 600,
+          "after": 600,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        },
+        {
+          "pair": 4,
+          "baseline": 600,
+          "after": 600,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        },
+        {
+          "pair": 5,
+          "baseline": 600,
+          "after": 600,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        }
+      ],
+      "denominator": 5,
+      "over10Pct": 0,
+      "strictlyFasterOver10Pct": 0,
+      "negativeDeltaPct": 0,
+      "absoluteDeltaMean": 0,
+      "absoluteDeltaMedian": 0,
+      "baselineMedian": 600,
+      "afterMedian": 600,
+      "medianDeltaPct": 0
+    },
+    "rt20PublishP50Ms": {
+      "rows": [
+        {
+          "pair": 1,
+          "baseline": 10.6,
+          "after": 1.3,
+          "absoluteDelta": -9.3,
+          "deltaPct": -87.7358
+        },
+        {
+          "pair": 2,
+          "baseline": 4.6,
+          "after": 1.7,
+          "absoluteDelta": -2.9,
+          "deltaPct": -63.0435
+        },
+        {
+          "pair": 3,
+          "baseline": 6.75,
+          "after": 1.3,
+          "absoluteDelta": -5.45,
+          "deltaPct": -80.7407
+        },
+        {
+          "pair": 4,
+          "baseline": 11.4,
+          "after": 1.8,
+          "absoluteDelta": -9.6,
+          "deltaPct": -84.2105
+        },
+        {
+          "pair": 5,
+          "baseline": 5.65,
+          "after": 15.9,
+          "absoluteDelta": 10.25,
+          "deltaPct": 181.4159
+        }
+      ],
+      "denominator": 5,
+      "over10Pct": 1,
+      "strictlyFasterOver10Pct": 4,
+      "negativeDeltaPct": 4,
+      "absoluteDeltaMean": -3.4,
+      "absoluteDeltaMedian": -5.45,
+      "baselineMedian": 6.75,
+      "afterMedian": 1.7,
+      "medianDeltaPct": -74.8148
+    },
+    "rt20PublishP95Ms": {
+      "rows": [
+        {
+          "pair": 1,
+          "baseline": 12,
+          "after": 17.7,
+          "absoluteDelta": 5.7,
+          "deltaPct": 47.5
+        },
+        {
+          "pair": 2,
+          "baseline": 6.1,
+          "after": 14.2,
+          "absoluteDelta": 8.1,
+          "deltaPct": 132.7869
+        },
+        {
+          "pair": 3,
+          "baseline": 13.8,
+          "after": 2.3,
+          "absoluteDelta": -11.5,
+          "deltaPct": -83.3333
+        },
+        {
+          "pair": 4,
+          "baseline": 12.8,
+          "after": 11.5,
+          "absoluteDelta": -1.3,
+          "deltaPct": -10.1562
+        },
+        {
+          "pair": 5,
+          "baseline": 11.1,
+          "after": 17.4,
+          "absoluteDelta": 6.3,
+          "deltaPct": 56.7568
+        }
+      ],
+      "denominator": 5,
+      "over10Pct": 3,
+      "strictlyFasterOver10Pct": 2,
+      "negativeDeltaPct": 2,
+      "absoluteDeltaMean": 1.46,
+      "absoluteDeltaMedian": 5.7,
+      "baselineMedian": 12,
+      "afterMedian": 14.2,
+      "medianDeltaPct": 18.3333
+    },
+    "rt20DomMutationP50Ms": {
+      "rows": [
+        {
+          "pair": 1,
+          "baseline": 13.5,
+          "after": 15.6,
+          "absoluteDelta": 2.1,
+          "deltaPct": 15.5556
+        },
+        {
+          "pair": 2,
+          "baseline": 14.7,
+          "after": 14,
+          "absoluteDelta": -0.7,
+          "deltaPct": -4.7619
+        },
+        {
+          "pair": 3,
+          "baseline": 14.6,
+          "after": 15.2,
+          "absoluteDelta": 0.6,
+          "deltaPct": 4.1096
+        },
+        {
+          "pair": 4,
+          "baseline": 14.6,
+          "after": 14.3,
+          "absoluteDelta": -0.3,
+          "deltaPct": -2.0548
+        },
+        {
+          "pair": 5,
+          "baseline": 14.7,
+          "after": 15.5,
+          "absoluteDelta": 0.8,
+          "deltaPct": 5.4422
+        }
+      ],
+      "denominator": 5,
+      "over10Pct": 1,
+      "strictlyFasterOver10Pct": 0,
+      "negativeDeltaPct": 2,
+      "absoluteDeltaMean": 0.5,
+      "absoluteDeltaMedian": 0.6,
+      "baselineMedian": 14.6,
+      "afterMedian": 15.2,
+      "medianDeltaPct": 4.1096
+    },
+    "rt20DomMutationP95Ms": {
+      "rows": [
+        {
+          "pair": 1,
+          "baseline": 16.245,
+          "after": 16.1,
+          "absoluteDelta": -0.145,
+          "deltaPct": -0.8926
+        },
+        {
+          "pair": 2,
+          "baseline": 16.2,
+          "after": 16.1,
+          "absoluteDelta": -0.1,
+          "deltaPct": -0.6173
+        },
+        {
+          "pair": 3,
+          "baseline": 16.2,
+          "after": 16.5,
+          "absoluteDelta": 0.3,
+          "deltaPct": 1.8519
+        },
+        {
+          "pair": 4,
+          "baseline": 16.2,
+          "after": 16.1,
+          "absoluteDelta": -0.1,
+          "deltaPct": -0.6173
+        },
+        {
+          "pair": 5,
+          "baseline": 16.24,
+          "after": 16.1,
+          "absoluteDelta": -0.14,
+          "deltaPct": -0.8621
+        }
+      ],
+      "denominator": 5,
+      "over10Pct": 0,
+      "strictlyFasterOver10Pct": 0,
+      "negativeDeltaPct": 4,
+      "absoluteDeltaMean": -0.037,
+      "absoluteDeltaMedian": -0.1,
+      "baselineMedian": 16.2,
+      "afterMedian": 16.1,
+      "medianDeltaPct": -0.6173
+    },
+    "rt20MountedRows": {
+      "rows": [
+        {
+          "pair": 1,
+          "baseline": 40,
+          "after": 40,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        },
+        {
+          "pair": 2,
+          "baseline": 39,
+          "after": 40,
+          "absoluteDelta": 1,
+          "deltaPct": 2.5641
+        },
+        {
+          "pair": 3,
+          "baseline": 39,
+          "after": 40,
+          "absoluteDelta": 1,
+          "deltaPct": 2.5641
+        },
+        {
+          "pair": 4,
+          "baseline": 39,
+          "after": 40,
+          "absoluteDelta": 1,
+          "deltaPct": 2.5641
+        },
+        {
+          "pair": 5,
+          "baseline": 39,
+          "after": 40,
+          "absoluteDelta": 1,
+          "deltaPct": 2.5641
+        }
+      ],
+      "denominator": 5,
+      "over10Pct": 0,
+      "strictlyFasterOver10Pct": 0,
+      "negativeDeltaPct": 0,
+      "absoluteDeltaMean": 0.8,
+      "absoluteDeltaMedian": 1,
+      "baselineMedian": 39,
+      "afterMedian": 40,
+      "medianDeltaPct": 2.5641
+    },
+    "rt20SubscriptionPeak": {
+      "rows": [
+        {
+          "pair": 1,
+          "baseline": 80,
+          "after": 80,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        },
+        {
+          "pair": 2,
+          "baseline": 78,
+          "after": 80,
+          "absoluteDelta": 2,
+          "deltaPct": 2.5641
+        },
+        {
+          "pair": 3,
+          "baseline": 78,
+          "after": 80,
+          "absoluteDelta": 2,
+          "deltaPct": 2.5641
+        },
+        {
+          "pair": 4,
+          "baseline": 78,
+          "after": 80,
+          "absoluteDelta": 2,
+          "deltaPct": 2.5641
+        },
+        {
+          "pair": 5,
+          "baseline": 78,
+          "after": 80,
+          "absoluteDelta": 2,
+          "deltaPct": 2.5641
+        }
+      ],
+      "denominator": 5,
+      "over10Pct": 0,
+      "strictlyFasterOver10Pct": 0,
+      "negativeDeltaPct": 0,
+      "absoluteDeltaMean": 1.6,
+      "absoluteDeltaMedian": 2,
+      "baselineMedian": 78,
+      "afterMedian": 80,
+      "medianDeltaPct": 2.5641
+    },
+    "rt250Ticks": {
+      "rows": [
+        {
+          "pair": 1,
+          "baseline": 120,
+          "after": 120,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        },
+        {
+          "pair": 2,
+          "baseline": 120,
+          "after": 120,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        },
+        {
+          "pair": 3,
+          "baseline": 120,
+          "after": 120,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        },
+        {
+          "pair": 4,
+          "baseline": 120,
+          "after": 120,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        },
+        {
+          "pair": 5,
+          "baseline": 120,
+          "after": 120,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        }
+      ],
+      "denominator": 5,
+      "over10Pct": 0,
+      "strictlyFasterOver10Pct": 0,
+      "negativeDeltaPct": 0,
+      "absoluteDeltaMean": 0,
+      "absoluteDeltaMedian": 0,
+      "baselineMedian": 120,
+      "afterMedian": 120,
+      "medianDeltaPct": 0
+    },
+    "rt250PublishP50Ms": {
+      "rows": [
+        {
+          "pair": 1,
+          "baseline": 1.2,
+          "after": 1.3,
+          "absoluteDelta": 0.1,
+          "deltaPct": 8.3333
+        },
+        {
+          "pair": 2,
+          "baseline": 1.1,
+          "after": 1.2,
+          "absoluteDelta": 0.1,
+          "deltaPct": 9.0909
+        },
+        {
+          "pair": 3,
+          "baseline": 1.2,
+          "after": 1.3,
+          "absoluteDelta": 0.1,
+          "deltaPct": 8.3333
+        },
+        {
+          "pair": 4,
+          "baseline": 1.2,
+          "after": 1.2,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        },
+        {
+          "pair": 5,
+          "baseline": 1.2,
+          "after": 1.3,
+          "absoluteDelta": 0.1,
+          "deltaPct": 8.3333
+        }
+      ],
+      "denominator": 5,
+      "over10Pct": 0,
+      "strictlyFasterOver10Pct": 0,
+      "negativeDeltaPct": 0,
+      "absoluteDeltaMean": 0.08,
+      "absoluteDeltaMedian": 0.1,
+      "baselineMedian": 1.2,
+      "afterMedian": 1.3,
+      "medianDeltaPct": 8.3333
+    },
+    "rt250PublishP95Ms": {
+      "rows": [
+        {
+          "pair": 1,
+          "baseline": 1.6,
+          "after": 1.7,
+          "absoluteDelta": 0.1,
+          "deltaPct": 6.25
+        },
+        {
+          "pair": 2,
+          "baseline": 1.405,
+          "after": 1.5,
+          "absoluteDelta": 0.095,
+          "deltaPct": 6.7616
+        },
+        {
+          "pair": 3,
+          "baseline": 1.605,
+          "after": 1.61,
+          "absoluteDelta": 0.005,
+          "deltaPct": 0.3115
+        },
+        {
+          "pair": 4,
+          "baseline": 1.5,
+          "after": 1.7,
+          "absoluteDelta": 0.2,
+          "deltaPct": 13.3333
+        },
+        {
+          "pair": 5,
+          "baseline": 1.6,
+          "after": 1.5,
+          "absoluteDelta": -0.1,
+          "deltaPct": -6.25
+        }
+      ],
+      "denominator": 5,
+      "over10Pct": 1,
+      "strictlyFasterOver10Pct": 0,
+      "negativeDeltaPct": 1,
+      "absoluteDeltaMean": 0.06,
+      "absoluteDeltaMedian": 0.095,
+      "baselineMedian": 1.6,
+      "afterMedian": 1.61,
+      "medianDeltaPct": 0.625
+    },
+    "rt250DomMutationP50Ms": {
+      "rows": [
+        {
+          "pair": 1,
+          "baseline": 14.1,
+          "after": 15.4,
+          "absoluteDelta": 1.3,
+          "deltaPct": 9.2199
+        },
+        {
+          "pair": 2,
+          "baseline": 3.7,
+          "after": 5.5,
+          "absoluteDelta": 1.8,
+          "deltaPct": 48.6486
+        },
+        {
+          "pair": 3,
+          "baseline": 4.4,
+          "after": 10.5,
+          "absoluteDelta": 6.1,
+          "deltaPct": 138.6364
+        },
+        {
+          "pair": 4,
+          "baseline": 3.7,
+          "after": 6.85,
+          "absoluteDelta": 3.15,
+          "deltaPct": 85.1351
+        },
+        {
+          "pair": 5,
+          "baseline": 4.3,
+          "after": 9.7,
+          "absoluteDelta": 5.4,
+          "deltaPct": 125.5814
+        }
+      ],
+      "denominator": 5,
+      "over10Pct": 4,
+      "strictlyFasterOver10Pct": 0,
+      "negativeDeltaPct": 0,
+      "absoluteDeltaMean": 3.55,
+      "absoluteDeltaMedian": 3.15,
+      "baselineMedian": 4.3,
+      "afterMedian": 9.7,
+      "medianDeltaPct": 125.5814
+    },
+    "rt250DomMutationP95Ms": {
+      "rows": [
+        {
+          "pair": 1,
+          "baseline": 14.6,
+          "after": 16.085,
+          "absoluteDelta": 1.485,
+          "deltaPct": 10.1712
+        },
+        {
+          "pair": 2,
+          "baseline": 4.285,
+          "after": 6.485,
+          "absoluteDelta": 2.2,
+          "deltaPct": 51.3419
+        },
+        {
+          "pair": 3,
+          "baseline": 4.9,
+          "after": 11.1,
+          "absoluteDelta": 6.2,
+          "deltaPct": 126.5306
+        },
+        {
+          "pair": 4,
+          "baseline": 4.2,
+          "after": 8.4,
+          "absoluteDelta": 4.2,
+          "deltaPct": 100
+        },
+        {
+          "pair": 5,
+          "baseline": 4.8,
+          "after": 10.1,
+          "absoluteDelta": 5.3,
+          "deltaPct": 110.4167
+        }
+      ],
+      "denominator": 5,
+      "over10Pct": 5,
+      "strictlyFasterOver10Pct": 0,
+      "negativeDeltaPct": 0,
+      "absoluteDeltaMean": 3.877,
+      "absoluteDeltaMedian": 4.2,
+      "baselineMedian": 4.8,
+      "afterMedian": 10.1,
+      "medianDeltaPct": 110.4167
+    },
+    "dragMoves": {
+      "rows": [
+        {
+          "pair": 1,
+          "baseline": 20,
+          "after": 20,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        },
+        {
+          "pair": 2,
+          "baseline": 20,
+          "after": 20,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        },
+        {
+          "pair": 3,
+          "baseline": 20,
+          "after": 20,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        },
+        {
+          "pair": 4,
+          "baseline": 20,
+          "after": 20,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        },
+        {
+          "pair": 5,
+          "baseline": 20,
+          "after": 20,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        }
+      ],
+      "denominator": 5,
+      "over10Pct": 0,
+      "strictlyFasterOver10Pct": 0,
+      "negativeDeltaPct": 0,
+      "absoluteDeltaMean": 0,
+      "absoluteDeltaMedian": 0,
+      "baselineMedian": 20,
+      "afterMedian": 20,
+      "medianDeltaPct": 0
+    },
+    "dragMoveP50Ms": {
+      "rows": [
+        {
+          "pair": 1,
+          "baseline": 0.1,
+          "after": 0.1,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        },
+        {
+          "pair": 2,
+          "baseline": 0.1,
+          "after": 0.2,
+          "absoluteDelta": 0.1,
+          "deltaPct": 100
+        },
+        {
+          "pair": 3,
+          "baseline": 0.15,
+          "after": 0.1,
+          "absoluteDelta": -0.05,
+          "deltaPct": -33.3333
+        },
+        {
+          "pair": 4,
+          "baseline": 0.15,
+          "after": 0.2,
+          "absoluteDelta": 0.05,
+          "deltaPct": 33.3333
+        },
+        {
+          "pair": 5,
+          "baseline": 0.1,
+          "after": 0.2,
+          "absoluteDelta": 0.1,
+          "deltaPct": 100
+        }
+      ],
+      "denominator": 5,
+      "over10Pct": 3,
+      "strictlyFasterOver10Pct": 1,
+      "negativeDeltaPct": 1,
+      "absoluteDeltaMean": 0.04,
+      "absoluteDeltaMedian": 0.05,
+      "baselineMedian": 0.1,
+      "afterMedian": 0.2,
+      "medianDeltaPct": 100
+    },
+    "dragMutationP50Ms": {
+      "rows": [
+        {
+          "pair": 1,
+          "baseline": 14.2,
+          "after": 14.9,
+          "absoluteDelta": 0.7,
+          "deltaPct": 4.9296
+        },
+        {
+          "pair": 2,
+          "baseline": 13.75,
+          "after": 14.5,
+          "absoluteDelta": 0.75,
+          "deltaPct": 5.4545
+        },
+        {
+          "pair": 3,
+          "baseline": 14,
+          "after": 14.85,
+          "absoluteDelta": 0.85,
+          "deltaPct": 6.0714
+        },
+        {
+          "pair": 4,
+          "baseline": 13.6,
+          "after": 14.7,
+          "absoluteDelta": 1.1,
+          "deltaPct": 8.0882
+        },
+        {
+          "pair": 5,
+          "baseline": 14,
+          "after": 14.8,
+          "absoluteDelta": 0.8,
+          "deltaPct": 5.7143
+        }
+      ],
+      "denominator": 5,
+      "over10Pct": 0,
+      "strictlyFasterOver10Pct": 0,
+      "negativeDeltaPct": 0,
+      "absoluteDeltaMean": 0.84,
+      "absoluteDeltaMedian": 0.8,
+      "baselineMedian": 14,
+      "afterMedian": 14.8,
+      "medianDeltaPct": 5.7143
+    },
+    "pageErrors": {
+      "rows": [
+        {
+          "pair": 1,
+          "baseline": 0,
+          "after": 0,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        },
+        {
+          "pair": 2,
+          "baseline": 0,
+          "after": 0,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        },
+        {
+          "pair": 3,
+          "baseline": 0,
+          "after": 0,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        },
+        {
+          "pair": 4,
+          "baseline": 0,
+          "after": 0,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        },
+        {
+          "pair": 5,
+          "baseline": 0,
+          "after": 0,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        }
+      ],
+      "denominator": 5,
+      "over10Pct": 0,
+      "strictlyFasterOver10Pct": 0,
+      "negativeDeltaPct": 0,
+      "absoluteDeltaMean": 0,
+      "absoluteDeltaMedian": 0,
+      "baselineMedian": 0,
+      "afterMedian": 0,
+      "medianDeltaPct": 0
+    },
+    "consoleErrors": {
+      "rows": [
+        {
+          "pair": 1,
+          "baseline": 0,
+          "after": 0,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        },
+        {
+          "pair": 2,
+          "baseline": 0,
+          "after": 0,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        },
+        {
+          "pair": 3,
+          "baseline": 0,
+          "after": 0,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        },
+        {
+          "pair": 4,
+          "baseline": 0,
+          "after": 0,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        },
+        {
+          "pair": 5,
+          "baseline": 0,
+          "after": 0,
+          "absoluteDelta": 0,
+          "deltaPct": 0
+        }
+      ],
+      "denominator": 5,
+      "over10Pct": 0,
+      "strictlyFasterOver10Pct": 0,
+      "negativeDeltaPct": 0,
+      "absoluteDeltaMean": 0,
+      "absoluteDeltaMedian": 0,
+      "baselineMedian": 0,
+      "afterMedian": 0,
+      "medianDeltaPct": 0
+    }
+  }
+}
+WRAPPER_EXIT=0

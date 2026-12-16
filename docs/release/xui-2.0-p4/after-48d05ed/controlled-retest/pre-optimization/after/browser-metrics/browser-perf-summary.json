@@ -1,0 +1,2612 @@
+{
+  "generatedAt": "2026-12-15T12:17:26.099Z",
+  "sourceSha": "3cb9989e1110352fc1912672da104616d9bc128b",
+  "fixture": {
+    "seed": 81,
+    "streamSeed": 424242,
+    "rows": 100000,
+    "columns": 12,
+    "rowHeight": 28,
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "gridHeight": 640,
+    "overscan": 8,
+    "updateRates": [
+      "250ms",
+      "20Hz"
+    ]
+  },
+  "environment": {
+    "platform": "linux 6.8.0-151-generic",
+    "node": "v24.21.0",
+    "cpu": "AMD Ryzen 7 5700G with Radeon Graphics",
+    "cpuCount": 8,
+    "loadavg": [
+      0.65,
+      0.67,
+      0.61
+    ]
+  },
+  "warmups": [
+    {
+      "roundName": "warmup-1",
+      "timing": {
+        "dataGenerateMs": 85.5,
+        "gridMountedAt": 274.40000000596046,
+        "firstDataVisibleAt": 286.30000001192093,
+        "mountToVisibleMs": 11.900000005960464,
+        "navToVisibleMs": 286.30000001192093
+      },
+      "initial": {
+        "mountedRows": 31,
+        "mountedCells": 372,
+        "subscriptions": 62,
+        "visibleRange": {
+          "startIndex": 0,
+          "endIndex": 22
+        },
+        "scrollHeight": 2800032,
+        "scrollWidth": 1694
+      },
+      "scroll": {
+        "frameCount": 210,
+        "frameIntervalMs": {
+          "count": 210,
+          "min": 0.799999994039581,
+          "p50": 16.699999999999818,
+          "p95": 33.35499999999988,
+          "max": 33.40000000000009,
+          "mean": 19.050952380924
+        },
+        "verticalFrameIntervalMs": {
+          "count": 120,
+          "min": 0.799999994039581,
+          "p50": 16.700000000000045,
+          "p95": 33.40000000000009,
+          "max": 33.40000000000009,
+          "mean": 20.70083333328366
+        },
+        "horizontalFrameIntervalMs": {
+          "count": 90,
+          "min": 16.599999999999454,
+          "p50": 16.699999999999818,
+          "p95": 16.700000000000728,
+          "max": 33.30000000000018,
+          "mean": 16.851111111111116
+        },
+        "droppedFramesEstimate": 31,
+        "maxMountedRows": 40,
+        "maxMountedCells": 480,
+        "rangeMismatchFrames": 0,
+        "firstRowIdMismatchFrames": 0,
+        "blankFrames": 0,
+        "rowIntegrity": {
+          "mountedRowCount": 31,
+          "uniqueIds": 31,
+          "contiguous": true,
+          "firstId": "row-00000",
+          "lastId": "row-00030"
+        },
+        "durationMs": 4017.9000000059605,
+        "longTaskCount": 0,
+        "longTaskDurationMs": {
+          "count": 0,
+          "min": null,
+          "p50": null,
+          "p95": null,
+          "max": null,
+          "mean": null
+        },
+        "initialLoadLongTaskCount": 1,
+        "initialLoadLongTaskDurationMs": {
+          "count": 1,
+          "min": 219,
+          "p50": 219,
+          "p95": 219,
+          "max": 219,
+          "mean": 219
+        }
+      },
+      "drag": {
+        "startWidth": 160,
+        "endWidth": 220,
+        "widthDelta": 60,
+        "totalDragMs": 717.8999999761581,
+        "moveCount": 20,
+        "moveToNextRafMs": {
+          "count": 20,
+          "min": 0,
+          "p50": 0.19999998807907104,
+          "p95": 0.3050000116229058,
+          "max": 0.4000000059604645,
+          "mean": 0.17999999821186066
+        },
+        "mutationCount": 80,
+        "mutationToNextRafMs": {
+          "count": 80,
+          "min": 8.699999988079071,
+          "p50": 14.900000005960464,
+          "p95": 16.20500001758337,
+          "max": 16.600000023841858,
+          "mean": 14.690000001713633
+        },
+        "finalSizing": {
+          "price": 220
+        }
+      },
+      "keyboard": {
+        "keyCount": 8,
+        "keyToNextRafMs": {
+          "count": 8,
+          "min": 3.5999999940395355,
+          "p50": 4.450000002980232,
+          "p95": 13.390000015497208,
+          "max": 13.600000023841858,
+          "mean": 6.537500001490116
+        },
+        "beforeSelected": [
+          "row-00000"
+        ],
+        "afterSelected": [
+          "row-00000",
+          "row-00005"
+        ],
+        "beforeFocus": {
+          "rowId": "row-00000",
+          "columnId": "price"
+        },
+        "afterFocus": {
+          "rowId": "row-00005",
+          "columnId": "quantity"
+        },
+        "selectedRowsDom": 2
+      },
+      "realtime250": {
+        "tickCount": 120,
+        "expectedTicks": 120,
+        "tickIntervalMs": {
+          "count": 119,
+          "min": 249.69999998807907,
+          "p50": 250,
+          "p95": 250.09999999403954,
+          "max": 250.30000001192093,
+          "mean": 250
+        },
+        "storeDurationMs": {
+          "count": 120,
+          "min": 0,
+          "p50": 0.20000001788139343,
+          "p95": 0.30000001192092896,
+          "max": 0.5,
+          "mean": 0.18250000923871995
+        },
+        "publishToRafMs": {
+          "count": 120,
+          "min": 0.29999998211860657,
+          "p50": 1.2000000178813934,
+          "p95": 1.9099999770522111,
+          "max": 2.7000000178813934,
+          "mean": 1.209999996672074
+        },
+        "domMutationCount": 104,
+        "domMutationDelayMs": {
+          "count": 104,
+          "min": 3.5,
+          "p50": 4.25,
+          "p95": 5.670000015199183,
+          "max": 7.799999982118607,
+          "mean": 4.401923079330188
+        },
+        "longTaskCount": 0,
+        "longTaskDurationMs": {
+          "count": 0,
+          "min": null,
+          "p50": null,
+          "p95": null,
+          "max": null,
+          "mean": null
+        },
+        "layoutShiftCount": 41,
+        "layoutShiftValue": 0.005836740049511316,
+        "subscriptionPeakListeners": 62,
+        "subscriptionPeakKeys": 62,
+        "subscriptionActiveListeners": 62,
+        "mountedRows": 31,
+        "mountedCells": 372,
+        "visibleRange": {
+          "startIndex": 0,
+          "endIndex": 22
+        },
+        "distinctDomValues": 8,
+        "firstDomValues": [
+          "101.76",
+          "101.73",
+          "101.76",
+          "102.25",
+          "51.25",
+          "101.75",
+          "101.75",
+          "101.76",
+          "101.73",
+          "101.76",
+          "102.25",
+          "51.25"
+        ],
+        "updatesPublished": 7440
+      },
+      "realtime20": {
+        "tickCount": 600,
+        "expectedTicks": 600,
+        "tickIntervalMs": {
+          "count": 599,
+          "min": 32.69999998807907,
+          "p50": 50,
+          "p95": 50.10000002384186,
+          "max": 69.7000000178814,
+          "mean": 50
+        },
+        "storeDurationMs": {
+          "count": 600,
+          "min": 0,
+          "p50": 0.20000001788139343,
+          "p95": 0.3999999761581421,
+          "max": 0.699999988079071,
+          "mean": 0.18866667846838633
+        },
+        "publishToRafMs": {
+          "count": 600,
+          "min": 0.09999999403953552,
+          "p50": 6.699999988079071,
+          "p95": 9,
+          "max": 15.900000005960464,
+          "mean": 4.798333328018586
+        },
+        "domMutationCount": 537,
+        "domMutationDelayMs": {
+          "count": 537,
+          "min": 0,
+          "p50": 13.900000005960464,
+          "p95": 18.320000010728833,
+          "max": 55,
+          "mean": 11.6951582867451
+        },
+        "longTaskCount": 0,
+        "longTaskDurationMs": {
+          "count": 0,
+          "min": null,
+          "p50": null,
+          "p95": null,
+          "max": null,
+          "mean": null
+        },
+        "layoutShiftCount": 343,
+        "layoutShiftValue": 0.04308950456532928,
+        "subscriptionPeakListeners": 80,
+        "subscriptionPeakKeys": 80,
+        "subscriptionActiveListeners": 80,
+        "mountedRows": 40,
+        "mountedCells": 480,
+        "visibleRange": {
+          "startIndex": 49971,
+          "endIndex": 49994
+        },
+        "distinctDomValues": 24,
+        "firstDomValues": [
+          "101.73",
+          "101.76",
+          "2257.06",
+          "51.25",
+          "101.75",
+          "101.75",
+          "101.76",
+          "101.73",
+          "101.76",
+          "102.25",
+          "51.25",
+          "101.75"
+        ],
+        "updatesPublished": 46920,
+        "ticksDuringInteraction": 28
+      },
+      "lifecycle": {
+        "tabBaselineSubscriptions": 80,
+        "tabSwitchCount": 10,
+        "unmountMaxSubscriptions": 0,
+        "remountSubscriptions": [
+          62,
+          62,
+          62,
+          62,
+          62,
+          62,
+          62,
+          62,
+          62,
+          62
+        ],
+        "remountRanges": [
+          {
+            "startIndex": 0,
+            "endIndex": 22
+          },
+          {
+            "startIndex": 0,
+            "endIndex": 22
+          },
+          {
+            "startIndex": 0,
+            "endIndex": 22
+          },
+          {
+            "startIndex": 0,
+            "endIndex": 22
+          },
+          {
+            "startIndex": 0,
+            "endIndex": 22
+          },
+          {
+            "startIndex": 0,
+            "endIndex": 22
+          },
+          {
+            "startIndex": 0,
+            "endIndex": 22
+          },
+          {
+            "startIndex": 0,
+            "endIndex": 22
+          },
+          {
+            "startIndex": 0,
+            "endIndex": 22
+          },
+          {
+            "startIndex": 0,
+            "endIndex": 22
+          }
+        ],
+        "remountFocusedCells": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "remountScrollTop": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "errors": {
+        "pageErrors": [],
+        "consoleErrors": []
+      },
+      "chromiumTrace": null
+    }
+  ],
+  "measured": [
+    {
+      "roundName": "measured-1",
+      "timing": {
+        "dataGenerateMs": 86.5,
+        "gridMountedAt": 269,
+        "firstDataVisibleAt": 282,
+        "mountToVisibleMs": 13,
+        "navToVisibleMs": 282
+      },
+      "initial": {
+        "mountedRows": 31,
+        "mountedCells": 372,
+        "subscriptions": 62,
+        "visibleRange": {
+          "startIndex": 0,
+          "endIndex": 22
+        },
+        "scrollHeight": 2800032,
+        "scrollWidth": 1694
+      },
+      "scroll": {
+        "frameCount": 210,
+        "frameIntervalMs": {
+          "count": 210,
+          "min": 3.200000005960419,
+          "p50": 16.699999999999818,
+          "p95": 33.299999999999955,
+          "max": 50.100000000000136,
+          "mean": 18.030952380980764
+        },
+        "verticalFrameIntervalMs": {
+          "count": 120,
+          "min": 3.200000005960419,
+          "p50": 16.700000000000045,
+          "p95": 33.299999999999955,
+          "max": 50.100000000000136,
+          "mean": 18.91500000004967
+        },
+        "horizontalFrameIntervalMs": {
+          "count": 90,
+          "min": 16.5,
+          "p50": 16.699999999999818,
+          "p95": 16.800000000000182,
+          "max": 33.29999999999973,
+          "mean": 16.852222222222224
+        },
+        "droppedFramesEstimate": 18,
+        "maxMountedRows": 40,
+        "maxMountedCells": 480,
+        "rangeMismatchFrames": 0,
+        "firstRowIdMismatchFrames": 0,
+        "blankFrames": 0,
+        "rowIntegrity": {
+          "mountedRowCount": 31,
+          "uniqueIds": 31,
+          "contiguous": true,
+          "firstId": "row-00000",
+          "lastId": "row-00030"
+        },
+        "durationMs": 3803.5,
+        "longTaskCount": 0,
+        "longTaskDurationMs": {
+          "count": 0,
+          "min": null,
+          "p50": null,
+          "p95": null,
+          "max": null,
+          "mean": null
+        },
+        "initialLoadLongTaskCount": 1,
+        "initialLoadLongTaskDurationMs": {
+          "count": 1,
+          "min": 218,
+          "p50": 218,
+          "p95": 218,
+          "max": 218,
+          "mean": 218
+        }
+      },
+      "drag": {
+        "startWidth": 160,
+        "endWidth": 220,
+        "widthDelta": 60,
+        "totalDragMs": 720.2999999821186,
+        "moveCount": 20,
+        "moveToNextRafMs": {
+          "count": 20,
+          "min": 0,
+          "p50": 0.19999998807907104,
+          "p95": 0.20000001788139343,
+          "max": 0.20000001788139343,
+          "mean": 0.1500000014901161
+        },
+        "mutationCount": 80,
+        "mutationToNextRafMs": {
+          "count": 80,
+          "min": 14.300000011920929,
+          "p50": 15.099999994039536,
+          "p95": 16.200000017881393,
+          "max": 16.399999976158142,
+          "mean": 15.203750002384187
+        },
+        "finalSizing": {
+          "price": 220
+        }
+      },
+      "keyboard": {
+        "keyCount": 8,
+        "keyToNextRafMs": {
+          "count": 8,
+          "min": 3.800000011920929,
+          "p50": 4.4000000059604645,
+          "p95": 16.25999999195337,
+          "max": 17.099999994039536,
+          "mean": 7.300000000745058
+        },
+        "beforeSelected": [
+          "row-00000"
+        ],
+        "afterSelected": [
+          "row-00000",
+          "row-00005"
+        ],
+        "beforeFocus": {
+          "rowId": "row-00000",
+          "columnId": "price"
+        },
+        "afterFocus": {
+          "rowId": "row-00005",
+          "columnId": "quantity"
+        },
+        "selectedRowsDom": 2
+      },
+      "realtime250": {
+        "tickCount": 120,
+        "expectedTicks": 120,
+        "tickIntervalMs": {
+          "count": 119,
+          "min": 248.7000000178814,
+          "p50": 250,
+          "p95": 250.10000002384186,
+          "max": 251.40000000596046,
+          "mean": 250
+        },
+        "storeDurationMs": {
+          "count": 120,
+          "min": 0,
+          "p50": 0.19999998807907104,
+          "p95": 0.30000001192092896,
+          "max": 0.30000001192092896,
+          "mean": 0.16083333492279053
+        },
+        "publishToRafMs": {
+          "count": 120,
+          "min": 0.29999998211860657,
+          "p50": 1.199999988079071,
+          "p95": 1.5,
+          "max": 7.100000023841858,
+          "mean": 1.2074999955793222
+        },
+        "domMutationCount": 104,
+        "domMutationDelayMs": {
+          "count": 104,
+          "min": 7.0999999940395355,
+          "p50": 13.5,
+          "p95": 14.10000001937151,
+          "max": 21.30000001192093,
+          "mean": 13.57115384707084
+        },
+        "longTaskCount": 0,
+        "longTaskDurationMs": {
+          "count": 0,
+          "min": null,
+          "p50": null,
+          "p95": null,
+          "max": null,
+          "mean": null
+        },
+        "layoutShiftCount": 41,
+        "layoutShiftValue": 0.005836740049511316,
+        "subscriptionPeakListeners": 62,
+        "subscriptionPeakKeys": 62,
+        "subscriptionActiveListeners": 62,
+        "mountedRows": 31,
+        "mountedCells": 372,
+        "visibleRange": {
+          "startIndex": 0,
+          "endIndex": 22
+        },
+        "distinctDomValues": 8,
+        "firstDomValues": [
+          "101.76",
+          "101.73",
+          "101.76",
+          "102.25",
+          "51.25",
+          "101.75",
+          "101.75",
+          "101.76",
+          "101.73",
+          "101.76",
+          "102.25",
+          "51.25"
+        ],
+        "updatesPublished": 7440
+      },
+      "realtime20": {
+        "tickCount": 600,
+        "expectedTicks": 600,
+        "tickIntervalMs": {
+          "count": 599,
+          "min": 31.19999998807907,
+          "p50": 50,
+          "p95": 50.099999994039536,
+          "max": 68.7000000178814,
+          "mean": 50.00033388979646
+        },
+        "storeDurationMs": {
+          "count": 600,
+          "min": 0,
+          "p50": 0.10000002384185791,
+          "p95": 0.20000001788139343,
+          "max": 0.30000001192092896,
+          "mean": 0.13833334192633628
+        },
+        "publishToRafMs": {
+          "count": 600,
+          "min": 0.09999999403953552,
+          "p50": 4.4000000059604645,
+          "p95": 6,
+          "max": 12.399999976158142,
+          "mean": 3.346666665325562
+        },
+        "domMutationCount": 533,
+        "domMutationDelayMs": {
+          "count": 533,
+          "min": 0.09999999403953552,
+          "p50": 13.5,
+          "p95": 16.14000000953674,
+          "max": 37.69999998807907,
+          "mean": 10.592120075091636
+        },
+        "longTaskCount": 0,
+        "longTaskDurationMs": {
+          "count": 0,
+          "min": null,
+          "p50": null,
+          "p95": null,
+          "max": null,
+          "mean": null
+        },
+        "layoutShiftCount": 343,
+        "layoutShiftValue": 0.043093812692901294,
+        "subscriptionPeakListeners": 80,
+        "subscriptionPeakKeys": 80,
+        "subscriptionActiveListeners": 80,
+        "mountedRows": 40,
+        "mountedCells": 480,
+        "visibleRange": {
+          "startIndex": 49971,
+          "endIndex": 49994
+        },
+        "distinctDomValues": 24,
+        "firstDomValues": [
+          "101.73",
+          "101.76",
+          "2257.06",
+          "51.25",
+          "101.75",
+          "101.75",
+          "101.76",
+          "101.73",
+          "101.76",
+          "102.25",
+          "51.25",
+          "101.75"
+        ],
+        "updatesPublished": 46920,
+        "ticksDuringInteraction": 29
+      },
+      "lifecycle": {
+        "tabBaselineSubscriptions": 80,
+        "tabSwitchCount": 10,
+        "unmountMaxSubscriptions": 0,
+        "remountSubscriptions": [
+          62,
+          62,
+          62,
+          62,
+          62,
+          62,
+          62,
+          62,
+          62,
+          62
+        ],
+        "remountRanges": [
+          {
+            "startIndex": 0,
+            "endIndex": 22
+          },
+          {
+            "startIndex": 0,
+            "endIndex": 22
+          },
+          {
+            "startIndex": 0,
+            "endIndex": 22
+          },
+          {
+            "startIndex": 0,
+            "endIndex": 22
+          },
+          {
+            "startIndex": 0,
+            "endIndex": 22
+          },
+          {
+            "startIndex": 0,
+            "endIndex": 22
+          },
+          {
+            "startIndex": 0,
+            "endIndex": 22
+          },
+          {
+            "startIndex": 0,
+            "endIndex": 22
+          },
+          {
+            "startIndex": 0,
+            "endIndex": 22
+          },
+          {
+            "startIndex": 0,
+            "endIndex": 22
+          }
+        ],
+        "remountFocusedCells": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "remountScrollTop": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "errors": {
+        "pageErrors": [],
+        "consoleErrors": []
+      },
+      "chromiumTrace": null
+    },
+    {
+      "roundName": "measured-2",
+      "timing": {
+        "dataGenerateMs": 77.10000002384186,
+        "gridMountedAt": 212.90000000596046,
+        "firstDataVisibleAt": 225.2999999821186,
+        "mountToVisibleMs": 12.399999976158142,
+        "navToVisibleMs": 225.2999999821186
+      },
+      "initial": {
+        "mountedRows": 31,
+        "mountedCells": 372,
+        "subscriptions": 62,
+        "visibleRange": {
+          "startIndex": 0,
+          "endIndex": 22
+        },
+        "scrollHeight": 2800032,
+        "scrollWidth": 1694
+      },
+      "scroll": {
+        "frameCount": 210,
+        "frameIntervalMs": {
+          "count": 210,
+          "min": 8.600000000000023,
+          "p50": 16.699999999999818,
+          "p95": 16.800000000000132,
+          "max": 33.400000000000034,
+          "mean": 17.10333333333333
+        },
+        "verticalFrameIntervalMs": {
+          "count": 120,
+          "min": 8.600000000000023,
+          "p50": 16.700000000000045,
+          "p95": 16.800000000000182,
+          "max": 33.400000000000034,
+          "mean": 17.293333333333333
+        },
+        "horizontalFrameIntervalMs": {
+          "count": 90,
+          "min": 16.59999999999991,
+          "p50": 16.699999999999818,
+          "p95": 16.700000000000273,
+          "max": 33.20000000000027,
+          "mean": 16.85
+        },
+        "droppedFramesEstimate": 6,
+        "maxMountedRows": 40,
+        "maxMountedCells": 480,
+        "rangeMismatchFrames": 0,
+        "firstRowIdMismatchFrames": 0,
+        "blankFrames": 0,
+        "rowIntegrity": {
+          "mountedRowCount": 31,
+          "uniqueIds": 31,
+          "contiguous": true,
+          "firstId": "row-00000",
+          "lastId": "row-00030"
+        },
+        "durationMs": 3609,
+        "longTaskCount": 0,
+        "longTaskDurationMs": {
+          "count": 0,
+          "min": null,
+          "p50": null,
+          "p95": null,
+          "max": null,
+          "mean": null
+        },
+        "initialLoadLongTaskCount": 1,
+        "initialLoadLongTaskDurationMs": {
+          "count": 1,
+          "min": 174,
+          "p50": 174,
+          "p95": 174,
+          "max": 174,
+          "mean": 174
+        }
+      },
+      "drag": {
+        "startWidth": 160,
+        "endWidth": 220,
+        "widthDelta": 60,
+        "totalDragMs": 719.8999999761581,
+        "moveCount": 20,
+        "moveToNextRafMs": {
+          "count": 20,
+          "min": 0.09999999403953552,
+          "p50": 0.19999998807907104,
+          "p95": 0.21000001728534712,
+          "max": 0.4000000059604645,
+          "mean": 0.17000000327825546
+        },
+        "mutationCount": 80,
+        "mutationToNextRafMs": {
+          "count": 80,
+          "min": 7.4000000059604645,
+          "p50": 14.900000005960464,
+          "p95": 16.540000000596045,
+          "max": 18.400000005960464,
+          "mean": 14.825000002980232
+        },
+        "finalSizing": {
+          "price": 220
+        }
+      },
+      "keyboard": {
+        "keyCount": 8,
+        "keyToNextRafMs": {
+          "count": 8,
+          "min": 3.199999988079071,
+          "p50": 5.4000000059604645,
+          "p95": 14.965000002086162,
+          "max": 15,
+          "mean": 7.287500001490116
+        },
+        "beforeSelected": [
+          "row-00000"
+        ],
+        "afterSelected": [
+          "row-00000",
+          "row-00005"
+        ],
+        "beforeFocus": {
+          "rowId": "row-00000",
+          "columnId": "price"
+        },
+        "afterFocus": {
+          "rowId": "row-00005",
+          "columnId": "quantity"
+        },
+        "selectedRowsDom": 2
+      },
+      "realtime250": {
+        "tickCount": 120,
+        "expectedTicks": 120,
+        "tickIntervalMs": {
+          "count": 119,
+          "min": 249.59999999403954,
+          "p50": 250,
+          "p95": 250.10000002384186,
+          "max": 250.40000000596046,
+          "mean": 249.99831932758082
+        },
+        "storeDurationMs": {
+          "count": 120,
+          "min": 0,
+          "p50": 0.20000001788139343,
+          "p95": 0.30000001192092896,
+          "max": 0.4000000059604645,
+          "mean": 0.17666667873660724
+        },
+        "publishToRafMs": {
+          "count": 120,
+          "min": 0.29999998211860657,
+          "p50": 1.199999988079071,
+          "p95": 1.5,
+          "max": 4.699999988079071,
+          "mean": 1.1491666605075201
+        },
+        "domMutationCount": 104,
+        "domMutationDelayMs": {
+          "count": 104,
+          "min": 3.4000000059604645,
+          "p50": 4.4000000059604645,
+          "p95": 5,
+          "max": 13.900000005960464,
+          "mean": 4.394230769230769
+        },
+        "longTaskCount": 0,
+        "longTaskDurationMs": {
+          "count": 0,
+          "min": null,
+          "p50": null,
+          "p95": null,
+          "max": null,
+          "mean": null
+        },
+        "layoutShiftCount": 41,
+        "layoutShiftValue": 0.005836740049511316,
+        "subscriptionPeakListeners": 62,
+        "subscriptionPeakKeys": 62,
+        "subscriptionActiveListeners": 62,
+        "mountedRows": 31,
+        "mountedCells": 372,
+        "visibleRange": {
+          "startIndex": 0,
+          "endIndex": 22
+        },
+        "distinctDomValues": 8,
+        "firstDomValues": [
+          "101.76",
+          "101.73",
+          "101.76",
+          "102.25",
+          "51.25",
+          "101.75",
+          "101.75",
+          "101.76",
+          "101.73",
+          "101.76",
+          "102.25",
+          "51.25"
+        ],
+        "updatesPublished": 7440
+      },
+      "realtime20": {
+        "tickCount": 600,
+        "expectedTicks": 600,
+        "tickIntervalMs": {
+          "count": 599,
+          "min": 25,
+          "p50": 50,
+          "p95": 50.10000002384186,
+          "max": 65.5,
+          "mean": 50
+        },
+        "storeDurationMs": {
+          "count": 600,
+          "min": 0,
+          "p50": 0.10000002384185791,
+          "p95": 0.30000001192092896,
+          "max": 0.4000000059604645,
+          "mean": 0.1499999989072482
+        },
+        "publishToRafMs": {
+          "count": 600,
+          "min": 0.09999999403953552,
+          "p50": 11.699999988079071,
+          "p95": 13.199999988079071,
+          "max": 19.400000005960464,
+          "mean": 7.1668333288033805
+        },
+        "domMutationCount": 533,
+        "domMutationDelayMs": {
+          "count": 533,
+          "min": 0.20000001788139343,
+          "p50": 14.399999976158142,
+          "p95": 16.19999998807907,
+          "max": 44.5,
+          "mean": 13.37429643521613
+        },
+        "longTaskCount": 0,
+        "longTaskDurationMs": {
+          "count": 0,
+          "min": null,
+          "p50": null,
+          "p95": null,
+          "max": null,
+          "mean": null
+        },
+        "layoutShiftCount": 343,
+        "layoutShiftValue": 0.043093812692901294,
+        "subscriptionPeakListeners": 80,
+        "subscriptionPeakKeys": 80,
+        "subscriptionActiveListeners": 80,
+        "mountedRows": 40,
+        "mountedCells": 480,
+        "visibleRange": {
+          "startIndex": 49971,
+          "endIndex": 49994
+        },
+        "distinctDomValues": 24,
+        "firstDomValues": [
+          "101.73",
+          "101.76",
+          "2257.06",
+          "51.25",
+          "101.75",
+          "101.75",
+          "101.76",
+          "101.73",
+          "101.76",
+          "102.25",
+          "51.25",
+          "101.75"
+        ],
+        "updatesPublished": 46920,
+        "ticksDuringInteraction": 29
+      },
+      "lifecycle": {
+        "tabBaselineSubscriptions": 80,
+        "tabSwitchCount": 10,
+        "unmountMaxSubscriptions": 0,
+        "remountSubscriptions": [
+          62,
+          62,
+          62,
+          62,
+          62,
+          62,
+          62,
+          62,
+          62,
+          62
+        ],
+        "remountRanges": [
+          {
+            "startIndex": 0,
+            "endIndex": 22
+          },
+          {
+            "startIndex": 0,
+            "endIndex": 22
+          },
+          {
+            "startIndex": 0,
+            "endIndex": 22
+          },
+          {
+            "startIndex": 0,
+            "endIndex": 22
+          },
+          {
+            "startIndex": 0,
+            "endIndex": 22
+          },
+          {
+            "startIndex": 0,
+            "endIndex": 22
+          },
+          {
+            "startIndex": 0,
+            "endIndex": 22
+          },
+          {
+            "startIndex": 0,
+            "endIndex": 22
+          },
+          {
+            "startIndex": 0,
+            "endIndex": 22
+          },
+          {
+            "startIndex": 0,
+            "endIndex": 22
+          }
+        ],
+        "remountFocusedCells": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "remountScrollTop": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "errors": {
+        "pageErrors": [],
+        "consoleErrors": []
+      },
+      "chromiumTrace": null
+    },
+    {
+      "roundName": "measured-3",
+      "timing": {
+        "dataGenerateMs": 74.90000000596046,
+        "gridMountedAt": 196.30000001192093,
+        "firstDataVisibleAt": 207.80000001192093,
+        "mountToVisibleMs": 11.5,
+        "navToVisibleMs": 207.80000001192093
+      },
+      "initial": {
+        "mountedRows": 31,
+        "mountedCells": 372,
+        "subscriptions": 62,
+        "visibleRange": {
+          "startIndex": 0,
+          "endIndex": 22
+        },
+        "scrollHeight": 2800032,
+        "scrollWidth": 1694
+      },
+      "scroll": {
+        "frameCount": 210,
+        "frameIntervalMs": {
+          "count": 210,
+          "min": 8.699999999999989,
+          "p50": 16.699999999999818,
+          "p95": 16.799999999999727,
+          "max": 33.30000000000007,
+          "mean": 16.866666666666667
+        },
+        "verticalFrameIntervalMs": {
+          "count": 120,
+          "min": 8.699999999999989,
+          "p50": 16.699999999999818,
+          "p95": 16.799999999999955,
+          "max": 33.30000000000007,
+          "mean": 16.878333333333334
+        },
+        "horizontalFrameIntervalMs": {
+          "count": 90,
+          "min": 16.59999999999991,
+          "p50": 16.699999999999818,
+          "p95": 16.700000000000273,
+          "max": 33.29999999999973,
+          "mean": 16.85111111111111
+        },
+        "droppedFramesEstimate": 3,
+        "maxMountedRows": 40,
+        "maxMountedCells": 480,
+        "rangeMismatchFrames": 0,
+        "firstRowIdMismatchFrames": 0,
+        "blankFrames": 0,
+        "rowIntegrity": {
+          "mountedRowCount": 31,
+          "uniqueIds": 31,
+          "contiguous": true,
+          "firstId": "row-00000",
+          "lastId": "row-00030"
+        },
+        "durationMs": 3559.2000000178814,
+        "longTaskCount": 0,
+        "longTaskDurationMs": {
+          "count": 0,
+          "min": null,
+          "p50": null,
+          "p95": null,
+          "max": null,
+          "mean": null
+        },
+        "initialLoadLongTaskCount": 1,
+        "initialLoadLongTaskDurationMs": {
+          "count": 1,
+          "min": 160,
+          "p50": 160,
+          "p95": 160,
+          "max": 160,
+          "mean": 160
+        }
+      },
+      "drag": {
+        "startWidth": 160,
+        "endWidth": 220,
+        "widthDelta": 60,
+        "totalDragMs": 719.9000000059605,
+        "moveCount": 20,
+        "moveToNextRafMs": {
+          "count": 20,
+          "min": 0.09999999403953552,
+          "p50": 0.15000000596046448,
+          "p95": 0.2999999836087227,
+          "max": 0.30000001192092896,
+          "mean": 0.15999999791383743
+        },
+        "mutationCount": 80,
+        "mutationToNextRafMs": {
+          "count": 80,
+          "min": 13.900000005960464,
+          "p50": 15,
+          "p95": 16.10500002205372,
+          "max": 16.30000001192093,
+          "mean": 15.041249999776483
+        },
+        "finalSizing": {
+          "price": 220
+        }
+      },
+      "keyboard": {
+        "keyCount": 8,
+        "keyToNextRafMs": {
+          "count": 8,
+          "min": 3.300000011920929,
+          "p50": 5,
+          "p95": 14.449999992549419,
+          "max": 14.799999982118607,
+          "mean": 7.025000002235174
+        },
+        "beforeSelected": [
+          "row-00000"
+        ],
+        "afterSelected": [
+          "row-00000",
+          "row-00005"
+        ],
+        "beforeFocus": {
+          "rowId": "row-00000",
+          "columnId": "price"
+        },
+        "afterFocus": {
+          "rowId": "row-00005",
+          "columnId": "quantity"
+        },
+        "selectedRowsDom": 2
+      },
+      "realtime250": {
+        "tickCount": 120,
+        "expectedTicks": 120,
+        "tickIntervalMs": {
+          "count": 119,
+          "min": 249.19999998807907,
+          "p50": 250,
+          "p95": 250.19999998807907,
+          "max": 250.60000002384186,
+          "mean": 249.99915966391563
+        },
+        "storeDurationMs": {
+          "count": 120,
+          "min": 0,
+          "p50": 0.19999998807907104,
+          "p95": 0.30000001192092896,
+          "max": 0.30000001192092896,
+          "mean": 0.1849999951819579
+        },
+        "publishToRafMs": {
+          "count": 120,
+          "min": 0.20000001788139343,
+          "p50": 1.199999988079071,
+          "p95": 1.405000005662441,
+          "max": 2.4000000059604645,
+          "mean": 1.098333340138197
+        },
+        "domMutationCount": 104,
+        "domMutationDelayMs": {
+          "count": 104,
+          "min": 3.0999999940395355,
+          "p50": 3.9500000029802322,
+          "p95": 5,
+          "max": 6.800000011920929,
+          "mean": 4.164423077438887
+        },
+        "longTaskCount": 0,
+        "longTaskDurationMs": {
+          "count": 0,
+          "min": null,
+          "p50": null,
+          "p95": null,
+          "max": null,
+          "mean": null
+        },
+        "layoutShiftCount": 41,
+        "layoutShiftValue": 0.005836740049511316,
+        "subscriptionPeakListeners": 62,
+        "subscriptionPeakKeys": 62,
+        "subscriptionActiveListeners": 62,
+        "mountedRows": 31,
+        "mountedCells": 372,
+        "visibleRange": {
+          "startIndex": 0,
+          "endIndex": 22
+        },
+        "distinctDomValues": 8,
+        "firstDomValues": [
+          "101.76",
+          "101.73",
+          "101.76",
+          "102.25",
+          "51.25",
+          "101.75",
+          "101.75",
+          "101.76",
+          "101.73",
+          "101.76",
+          "102.25",
+          "51.25"
+        ],
+        "updatesPublished": 7440
+      },
+      "realtime20": {
+        "tickCount": 600,
+        "expectedTicks": 600,
+        "tickIntervalMs": {
+          "count": 599,
+          "min": 32.89999997615814,
+          "p50": 50,
+          "p95": 50.099999994039536,
+          "max": 68.40000000596046,
+          "mean": 50.00016694489823
+        },
+        "storeDurationMs": {
+          "count": 600,
+          "min": 0,
+          "p50": 0.10000002384185791,
+          "p95": 0.20000001788139343,
+          "max": 0.30000001192092896,
+          "mean": 0.14983335211873056
+        },
+        "publishToRafMs": {
+          "count": 600,
+          "min": 0.09999999403953552,
+          "p50": 8.299999982118607,
+          "p95": 9.699999988079071,
+          "max": 15.899999976158142,
+          "mean": 5.429833325048287
+        },
+        "domMutationCount": 536,
+        "domMutationDelayMs": {
+          "count": 536,
+          "min": 0,
+          "p50": 14.600000008940697,
+          "p95": 16.19999998807907,
+          "max": 40,
+          "mean": 11.833208954323139
+        },
+        "longTaskCount": 0,
+        "longTaskDurationMs": {
+          "count": 0,
+          "min": null,
+          "p50": null,
+          "p95": null,
+          "max": null,
+          "mean": null
+        },
+        "layoutShiftCount": 343,
+        "layoutShiftValue": 0.04308950456532928,
+        "subscriptionPeakListeners": 80,
+        "subscriptionPeakKeys": 80,
+        "subscriptionActiveListeners": 80,
+        "mountedRows": 40,
+        "mountedCells": 480,
+        "visibleRange": {
+          "startIndex": 49971,
+          "endIndex": 49994
+        },
+        "distinctDomValues": 24,
+        "firstDomValues": [
+          "101.73",
+          "101.76",
+          "2257.06",
+          "51.25",
+          "101.75",
+          "101.75",
+          "101.76",
+          "101.73",
+          "101.76",
+          "102.25",
+          "51.25",
+          "101.75"
+        ],
+        "updatesPublished": 46920,
+        "ticksDuringInteraction": 28
+      },
+      "lifecycle": {
+        "tabBaselineSubscriptions": 80,
+        "tabSwitchCount": 10,
+        "unmountMaxSubscriptions": 0,
+        "remountSubscriptions": [
+          62,
+          62,
+          62,
+          62,
+          62,
+          62,
+          62,
+          62,
+          62,
+          62
+        ],
+        "remountRanges": [
+          {
+            "startIndex": 0,
+            "endIndex": 22
+          },
+          {
+            "startIndex": 0,
+            "endIndex": 22
+          },
+          {
+            "startIndex": 0,
+            "endIndex": 22
+          },
+          {
+            "startIndex": 0,
+            "endIndex": 22
+          },
+          {
+            "startIndex": 0,
+            "endIndex": 22
+          },
+          {
+            "startIndex": 0,
+            "endIndex": 22
+          },
+          {
+            "startIndex": 0,
+            "endIndex": 22
+          },
+          {
+            "startIndex": 0,
+            "endIndex": 22
+          },
+          {
+            "startIndex": 0,
+            "endIndex": 22
+          },
+          {
+            "startIndex": 0,
+            "endIndex": 22
+          }
+        ],
+        "remountFocusedCells": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "remountScrollTop": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "errors": {
+        "pageErrors": [],
+        "consoleErrors": []
+      },
+      "chromiumTrace": null
+    },
+    {
+      "roundName": "measured-4",
+      "timing": {
+        "dataGenerateMs": 74.40000000596046,
+        "gridMountedAt": 198.09999999403954,
+        "firstDataVisibleAt": 209.5,
+        "mountToVisibleMs": 11.400000005960464,
+        "navToVisibleMs": 209.5
+      },
+      "initial": {
+        "mountedRows": 31,
+        "mountedCells": 372,
+        "subscriptions": 62,
+        "visibleRange": {
+          "startIndex": 0,
+          "endIndex": 22
+        },
+        "scrollHeight": 2800032,
+        "scrollWidth": 1694
+      },
+      "scroll": {
+        "frameCount": 210,
+        "frameIntervalMs": {
+          "count": 210,
+          "min": 16.5,
+          "p50": 16.699999999999818,
+          "p95": 16.80000000000002,
+          "max": 33.40000000000009,
+          "mean": 16.902857142857144
+        },
+        "verticalFrameIntervalMs": {
+          "count": 120,
+          "min": 16.5,
+          "p50": 16.699999999999818,
+          "p95": 16.799999999999955,
+          "max": 33.30000000000007,
+          "mean": 16.941666666666666
+        },
+        "horizontalFrameIntervalMs": {
+          "count": 90,
+          "min": 16.5,
+          "p50": 16.699999999999818,
+          "p95": 16.800000000000182,
+          "max": 33.40000000000009,
+          "mean": 16.85111111111111
+        },
+        "droppedFramesEstimate": 3,
+        "maxMountedRows": 40,
+        "maxMountedCells": 480,
+        "rangeMismatchFrames": 0,
+        "firstRowIdMismatchFrames": 0,
+        "blankFrames": 0,
+        "rowIntegrity": {
+          "mountedRowCount": 31,
+          "uniqueIds": 31,
+          "contiguous": true,
+          "firstId": "row-00000",
+          "lastId": "row-00030"
+        },
+        "durationMs": 3566.800000011921,
+        "longTaskCount": 0,
+        "longTaskDurationMs": {
+          "count": 0,
+          "min": null,
+          "p50": null,
+          "p95": null,
+          "max": null,
+          "mean": null
+        },
+        "initialLoadLongTaskCount": 1,
+        "initialLoadLongTaskDurationMs": {
+          "count": 1,
+          "min": 161,
+          "p50": 161,
+          "p95": 161,
+          "max": 161,
+          "mean": 161
+        }
+      },
+      "drag": {
+        "startWidth": 160,
+        "endWidth": 220,
+        "widthDelta": 60,
+        "totalDragMs": 720,
+        "moveCount": 20,
+        "moveToNextRafMs": {
+          "count": 20,
+          "min": 0,
+          "p50": 0.10000002384185791,
+          "p95": 0.30499998331069955,
+          "max": 0.4000000059604645,
+          "mean": 0.15499999821186067
+        },
+        "mutationCount": 80,
+        "mutationToNextRafMs": {
+          "count": 80,
+          "min": 14.100000023841858,
+          "p50": 15,
+          "p95": 16.10500002205372,
+          "max": 16.30000001192093,
+          "mean": 15.110000003129244
+        },
+        "finalSizing": {
+          "price": 220
+        }
+      },
+      "keyboard": {
+        "keyCount": 8,
+        "keyToNextRafMs": {
+          "count": 8,
+          "min": 3.2999999821186066,
+          "p50": 3.7000000029802322,
+          "p95": 17.100000013411044,
+          "max": 17.100000023841858,
+          "mean": 7.1875
+        },
+        "beforeSelected": [
+          "row-00000"
+        ],
+        "afterSelected": [
+          "row-00000",
+          "row-00005"
+        ],
+        "beforeFocus": {
+          "rowId": "row-00000",
+          "columnId": "price"
+        },
+        "afterFocus": {
+          "rowId": "row-00005",
+          "columnId": "quantity"
+        },
+        "selectedRowsDom": 2
+      },
+      "realtime250": {
+        "tickCount": 120,
+        "expectedTicks": 120,
+        "tickIntervalMs": {
+          "count": 119,
+          "min": 249.5,
+          "p50": 250,
+          "p95": 250.1099999934435,
+          "max": 250.5,
+          "mean": 249.99915966391563
+        },
+        "storeDurationMs": {
+          "count": 120,
+          "min": 0,
+          "p50": 0.19999998807907104,
+          "p95": 0.29999998211860657,
+          "max": 0.4000000059604645,
+          "mean": 0.20249998892347018
+        },
+        "publishToRafMs": {
+          "count": 120,
+          "min": 0.30000001192092896,
+          "p50": 1.2000000178813934,
+          "p95": 1.5,
+          "max": 2.0999999940395355,
+          "mean": 1.1575000055134297
+        },
+        "domMutationCount": 104,
+        "domMutationDelayMs": {
+          "count": 104,
+          "min": 12.199999988079071,
+          "p50": 13.150000005960464,
+          "p95": 13.700000013411046,
+          "max": 14,
+          "mean": 13.101923078298569
+        },
+        "longTaskCount": 0,
+        "longTaskDurationMs": {
+          "count": 0,
+          "min": null,
+          "p50": null,
+          "p95": null,
+          "max": null,
+          "mean": null
+        },
+        "layoutShiftCount": 41,
+        "layoutShiftValue": 0.005836740049511316,
+        "subscriptionPeakListeners": 62,
+        "subscriptionPeakKeys": 62,
+        "subscriptionActiveListeners": 62,
+        "mountedRows": 31,
+        "mountedCells": 372,
+        "visibleRange": {
+          "startIndex": 0,
+          "endIndex": 22
+        },
+        "distinctDomValues": 8,
+        "firstDomValues": [
+          "101.76",
+          "101.73",
+          "101.76",
+          "102.25",
+          "51.25",
+          "101.75",
+          "101.75",
+          "101.76",
+          "101.73",
+          "101.76",
+          "102.25",
+          "51.25"
+        ],
+        "updatesPublished": 7440
+      },
+      "realtime20": {
+        "tickCount": 600,
+        "expectedTicks": 600,
+        "tickIntervalMs": {
+          "count": 599,
+          "min": 28.30000001192093,
+          "p50": 50,
+          "p95": 50.099999994039536,
+          "max": 71.69999998807907,
+          "mean": 50
+        },
+        "storeDurationMs": {
+          "count": 600,
+          "min": 0,
+          "p50": 0.19999998807907104,
+          "p95": 0.29999998211860657,
+          "max": 0.699999988079071,
+          "mean": 0.1704999902844429
+        },
+        "publishToRafMs": {
+          "count": 600,
+          "min": 0.09999999403953552,
+          "p50": 1.5,
+          "p95": 6,
+          "max": 12.300000011920929,
+          "mean": 3.19616666957736
+        },
+        "domMutationCount": 533,
+        "domMutationDelayMs": {
+          "count": 533,
+          "min": 0.09999999403953552,
+          "p50": 13.399999976158142,
+          "p95": 16.2,
+          "max": 35.5,
+          "mean": 10.722701688756638
+        },
+        "longTaskCount": 0,
+        "longTaskDurationMs": {
+          "count": 0,
+          "min": null,
+          "p50": null,
+          "p95": null,
+          "max": null,
+          "mean": null
+        },
+        "layoutShiftCount": 343,
+        "layoutShiftValue": 0.043093812692901294,
+        "subscriptionPeakListeners": 80,
+        "subscriptionPeakKeys": 80,
+        "subscriptionActiveListeners": 80,
+        "mountedRows": 40,
+        "mountedCells": 480,
+        "visibleRange": {
+          "startIndex": 49971,
+          "endIndex": 49994
+        },
+        "distinctDomValues": 24,
+        "firstDomValues": [
+          "101.73",
+          "101.76",
+          "2257.06",
+          "51.25",
+          "101.75",
+          "101.75",
+          "101.76",
+          "101.73",
+          "101.76",
+          "102.25",
+          "51.25",
+          "101.75"
+        ],
+        "updatesPublished": 46920,
+        "ticksDuringInteraction": 29
+      },
+      "lifecycle": {
+        "tabBaselineSubscriptions": 80,
+        "tabSwitchCount": 10,
+        "unmountMaxSubscriptions": 0,
+        "remountSubscriptions": [
+          62,
+          62,
+          62,
+          62,
+          62,
+          62,
+          62,
+          62,
+          62,
+          62
+        ],
+        "remountRanges": [
+          {
+            "startIndex": 0,
+            "endIndex": 22
+          },
+          {
+            "startIndex": 0,
+            "endIndex": 22
+          },
+          {
+            "startIndex": 0,
+            "endIndex": 22
+          },
+          {
+            "startIndex": 0,
+            "endIndex": 22
+          },
+          {
+            "startIndex": 0,
+            "endIndex": 22
+          },
+          {
+            "startIndex": 0,
+            "endIndex": 22
+          },
+          {
+            "startIndex": 0,
+            "endIndex": 22
+          },
+          {
+            "startIndex": 0,
+            "endIndex": 22
+          },
+          {
+            "startIndex": 0,
+            "endIndex": 22
+          },
+          {
+            "startIndex": 0,
+            "endIndex": 22
+          }
+        ],
+        "remountFocusedCells": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "remountScrollTop": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "errors": {
+        "pageErrors": [],
+        "consoleErrors": []
+      },
+      "chromiumTrace": null
+    },
+    {
+      "roundName": "measured-5",
+      "timing": {
+        "dataGenerateMs": 76.30000001192093,
+        "gridMountedAt": 205.7999999821186,
+        "firstDataVisibleAt": 217.09999999403954,
+        "mountToVisibleMs": 11.300000011920929,
+        "navToVisibleMs": 217.09999999403954
+      },
+      "initial": {
+        "mountedRows": 31,
+        "mountedCells": 372,
+        "subscriptions": 62,
+        "visibleRange": {
+          "startIndex": 0,
+          "endIndex": 22
+        },
+        "scrollHeight": 2800032,
+        "scrollWidth": 1694
+      },
+      "scroll": {
+        "frameCount": 210,
+        "frameIntervalMs": {
+          "count": 210,
+          "min": 15.100000005960453,
+          "p50": 16.699999999999818,
+          "p95": 16.799999999999955,
+          "max": 33.5,
+          "mean": 17.05523809526648
+        },
+        "verticalFrameIntervalMs": {
+          "count": 120,
+          "min": 15.100000005960453,
+          "p50": 16.700000000000017,
+          "p95": 16.799999999999955,
+          "max": 33.5,
+          "mean": 17.208333333383003
+        },
+        "horizontalFrameIntervalMs": {
+          "count": 90,
+          "min": 16.5,
+          "p50": 16.699999999999818,
+          "p95": 16.700000000000273,
+          "max": 33.40000000000009,
+          "mean": 16.85111111111111
+        },
+        "droppedFramesEstimate": 5,
+        "maxMountedRows": 40,
+        "maxMountedCells": 480,
+        "rangeMismatchFrames": 0,
+        "firstRowIdMismatchFrames": 0,
+        "blankFrames": 0,
+        "rowIntegrity": {
+          "mountedRowCount": 31,
+          "uniqueIds": 31,
+          "contiguous": true,
+          "firstId": "row-00000",
+          "lastId": "row-00030"
+        },
+        "durationMs": 3598.7999999821186,
+        "longTaskCount": 0,
+        "longTaskDurationMs": {
+          "count": 0,
+          "min": null,
+          "p50": null,
+          "p95": null,
+          "max": null,
+          "mean": null
+        },
+        "initialLoadLongTaskCount": 1,
+        "initialLoadLongTaskDurationMs": {
+          "count": 1,
+          "min": 167,
+          "p50": 167,
+          "p95": 167,
+          "max": 167,
+          "mean": 167
+        }
+      },
+      "drag": {
+        "startWidth": 160,
+        "endWidth": 220,
+        "widthDelta": 60,
+        "totalDragMs": 715.6999999880791,
+        "moveCount": 20,
+        "moveToNextRafMs": {
+          "count": 20,
+          "min": 0.09999999403953552,
+          "p50": 0.19999998807907104,
+          "p95": 0.30000001192092896,
+          "max": 0.30000001192092896,
+          "mean": 0.175
+        },
+        "mutationCount": 80,
+        "mutationToNextRafMs": {
+          "count": 80,
+          "min": 12,
+          "p50": 14.900000005960464,
+          "p95": 16.09999999552965,
+          "max": 16.5,
+          "mean": 14.883749999478459
+        },
+        "finalSizing": {
+          "price": 220
+        }
+      },
+      "keyboard": {
+        "keyCount": 8,
+        "keyToNextRafMs": {
+          "count": 8,
+          "min": 3.100000023841858,
+          "p50": 3.750000014901161,
+          "p95": 16.905000004172326,
+          "max": 17.5,
+          "mean": 7.5250000059604645
+        },
+        "beforeSelected": [
+          "row-00000"
+        ],
+        "afterSelected": [
+          "row-00000",
+          "row-00005"
+        ],
+        "beforeFocus": {
+          "rowId": "row-00000",
+          "columnId": "price"
+        },
+        "afterFocus": {
+          "rowId": "row-00005",
+          "columnId": "quantity"
+        },
+        "selectedRowsDom": 2
+      },
+      "realtime250": {
+        "tickCount": 120,
+        "expectedTicks": 120,
+        "tickIntervalMs": {
+          "count": 119,
+          "min": 249.60000002384186,
+          "p50": 250,
+          "p95": 250.10000002384186,
+          "max": 250.5,
+          "mean": 250
+        },
+        "storeDurationMs": {
+          "count": 120,
+          "min": 0,
+          "p50": 0.19999998807907104,
+          "p95": 0.2999999836087227,
+          "max": 0.3999999761581421,
+          "mean": 0.1733333247403304
+        },
+        "publishToRafMs": {
+          "count": 120,
+          "min": 0.30000001192092896,
+          "p50": 1.199999988079071,
+          "p95": 1.5999999940395355,
+          "max": 1.7999999821186066,
+          "mean": 1.161666665226221
+        },
+        "domMutationCount": 104,
+        "domMutationDelayMs": {
+          "count": 104,
+          "min": 12.099999994039536,
+          "p50": 13.099999994039536,
+          "p95": 13.700000017881393,
+          "max": 13.800000011920929,
+          "mean": 13.090384616874731
+        },
+        "longTaskCount": 0,
+        "longTaskDurationMs": {
+          "count": 0,
+          "min": null,
+          "p50": null,
+          "p95": null,
+          "max": null,
+          "mean": null
+        },
+        "layoutShiftCount": 41,
+        "layoutShiftValue": 0.005836740049511316,
+        "subscriptionPeakListeners": 62,
+        "subscriptionPeakKeys": 62,
+        "subscriptionActiveListeners": 62,
+        "mountedRows": 31,
+        "mountedCells": 372,
+        "visibleRange": {
+          "startIndex": 0,
+          "endIndex": 22
+        },
+        "distinctDomValues": 8,
+        "firstDomValues": [
+          "101.76",
+          "101.73",
+          "101.76",
+          "102.25",
+          "51.25",
+          "101.75",
+          "101.75",
+          "101.76",
+          "101.73",
+          "101.76",
+          "102.25",
+          "51.25"
+        ],
+        "updatesPublished": 7440
+      },
+      "realtime20": {
+        "tickCount": 600,
+        "expectedTicks": 600,
+        "tickIntervalMs": {
+          "count": 599,
+          "min": 25.100000023841858,
+          "p50": 50,
+          "p95": 50.10000002384186,
+          "max": 74.89999997615814,
+          "mean": 50.000166944947985
+        },
+        "storeDurationMs": {
+          "count": 600,
+          "min": 0,
+          "p50": 0.09999999403953552,
+          "p95": 0.29999998211860657,
+          "max": 0.3999999761581421,
+          "mean": 0.15116666262348494
+        },
+        "publishToRafMs": {
+          "count": 600,
+          "min": 0.09999999403953552,
+          "p50": 4,
+          "p95": 5.5,
+          "max": 12.900000005960464,
+          "mean": 3.1339999962349734
+        },
+        "domMutationCount": 534,
+        "domMutationDelayMs": {
+          "count": 534,
+          "min": 0.09999999403953552,
+          "p50": 13.049999997019768,
+          "p95": 16.19999998807907,
+          "max": 32.19999998807907,
+          "mean": 10.489513108457965
+        },
+        "longTaskCount": 0,
+        "longTaskDurationMs": {
+          "count": 0,
+          "min": null,
+          "p50": null,
+          "p95": null,
+          "max": null,
+          "mean": null
+        },
+        "layoutShiftCount": 343,
+        "layoutShiftValue": 0.043093812692901294,
+        "subscriptionPeakListeners": 80,
+        "subscriptionPeakKeys": 80,
+        "subscriptionActiveListeners": 80,
+        "mountedRows": 40,
+        "mountedCells": 480,
+        "visibleRange": {
+          "startIndex": 49971,
+          "endIndex": 49994
+        },
+        "distinctDomValues": 24,
+        "firstDomValues": [
+          "101.73",
+          "101.76",
+          "2257.06",
+          "51.25",
+          "101.75",
+          "101.75",
+          "101.76",
+          "101.73",
+          "101.76",
+          "102.25",
+          "51.25",
+          "101.75"
+        ],
+        "updatesPublished": 46920,
+        "ticksDuringInteraction": 28
+      },
+      "lifecycle": {
+        "tabBaselineSubscriptions": 80,
+        "tabSwitchCount": 10,
+        "unmountMaxSubscriptions": 0,
+        "remountSubscriptions": [
+          62,
+          62,
+          62,
+          62,
+          62,
+          62,
+          62,
+          62,
+          62,
+          62
+        ],
+        "remountRanges": [
+          {
+            "startIndex": 0,
+            "endIndex": 22
+          },
+          {
+            "startIndex": 0,
+            "endIndex": 22
+          },
+          {
+            "startIndex": 0,
+            "endIndex": 22
+          },
+          {
+            "startIndex": 0,
+            "endIndex": 22
+          },
+          {
+            "startIndex": 0,
+            "endIndex": 22
+          },
+          {
+            "startIndex": 0,
+            "endIndex": 22
+          },
+          {
+            "startIndex": 0,
+            "endIndex": 22
+          },
+          {
+            "startIndex": 0,
+            "endIndex": 22
+          },
+          {
+            "startIndex": 0,
+            "endIndex": 22
+          },
+          {
+            "startIndex": 0,
+            "endIndex": 22
+          }
+        ],
+        "remountFocusedCells": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "remountScrollTop": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "errors": {
+        "pageErrors": [],
+        "consoleErrors": []
+      },
+      "chromiumTrace": null
+    }
+  ],
+  "aggregate": {
+    "mountToVisibleMs": {
+      "values": [
+        13,
+        12.399999976158142,
+        11.5,
+        11.400000005960464,
+        11.300000011920929
+      ],
+      "median": 11.5,
+      "min": 11.300000011920929,
+      "max": 13,
+      "p95": 12.879999995231628,
+      "spreadPct": 14.782608591991922
+    },
+    "navToVisibleMs": {
+      "values": [
+        282,
+        225.2999999821186,
+        207.80000001192093,
+        209.5,
+        217.09999999403954
+      ],
+      "median": 217.09999999403954,
+      "min": 207.80000001192093,
+      "max": 282,
+      "p95": 270.6599999964237,
+      "spreadPct": 34.1777982451019
+    },
+    "scrollFrameP50Ms": {
+      "values": [
+        16.699999999999818,
+        16.699999999999818,
+        16.699999999999818,
+        16.699999999999818,
+        16.699999999999818
+      ],
+      "median": 16.699999999999818,
+      "min": 16.699999999999818,
+      "max": 16.699999999999818,
+      "p95": 16.699999999999818,
+      "spreadPct": 0
+    },
+    "scrollFrameP95Ms": {
+      "values": [
+        33.299999999999955,
+        16.800000000000132,
+        16.799999999999727,
+        16.80000000000002,
+        16.799999999999955
+      ],
+      "median": 16.80000000000002,
+      "min": 16.799999999999727,
+      "max": 33.299999999999955,
+      "p95": 29.999999999999986,
+      "spreadPct": 98.21428571428696
+    },
+    "droppedFrames": {
+      "values": [
+        18,
+        6,
+        3,
+        3,
+        5
+      ],
+      "median": 5,
+      "min": 3,
+      "max": 18,
+      "p95": 15.599999999999998,
+      "spreadPct": 300
+    },
+    "maxMountedRows": {
+      "values": [
+        40,
+        40,
+        40,
+        40,
+        40
+      ],
+      "median": 40,
+      "min": 40,
+      "max": 40,
+      "p95": 40,
+      "spreadPct": 0
+    },
+    "dragMoveToNextRafP50Ms": {
+      "values": [
+        0.19999998807907104,
+        0.19999998807907104,
+        0.15000000596046448,
+        0.10000002384185791,
+        0.19999998807907104
+      ],
+      "median": 0.19999998807907104,
+      "min": 0.10000002384185791,
+      "max": 0.19999998807907104,
+      "p95": 0.19999998807907104,
+      "spreadPct": 49.99998509883792
+    },
+    "dragMoveToNextRafP95Ms": {
+      "values": [
+        0.20000001788139343,
+        0.21000001728534712,
+        0.2999999836087227,
+        0.30499998331069955,
+        0.30000001192092896
+      ],
+      "median": 0.2999999836087227,
+      "min": 0.20000001788139343,
+      "max": 0.30499998331069955,
+      "p95": 0.30399998903274544,
+      "spreadPct": 34.99999038875053
+    },
+    "dragMutationToNextRafP50Ms": {
+      "values": [
+        15.099999994039536,
+        14.900000005960464,
+        15,
+        15,
+        14.900000005960464
+      ],
+      "median": 15,
+      "min": 14.900000005960464,
+      "max": 15.099999994039536,
+      "p95": 15.079999995231628,
+      "spreadPct": 1.3333332538604736
+    },
+    "dragMutationToNextRafP95Ms": {
+      "values": [
+        16.200000017881393,
+        16.540000000596045,
+        16.10500002205372,
+        16.10500002205372,
+        16.09999999552965
+      ],
+      "median": 16.10500002205372,
+      "min": 16.09999999552965,
+      "max": 16.540000000596045,
+      "p95": 16.472000004053115,
+      "spreadPct": 2.7320708131876534
+    },
+    "rt250PublishToRafP50Ms": {
+      "values": [
+        1.199999988079071,
+        1.199999988079071,
+        1.199999988079071,
+        1.2000000178813934,
+        1.199999988079071
+      ],
+      "median": 1.199999988079071,
+      "min": 1.199999988079071,
+      "max": 1.2000000178813934,
+      "p95": 1.2000000119209289,
+      "spreadPct": 0.000002483526890312899
+    },
+    "rt250PublishToRafP95Ms": {
+      "values": [
+        1.5,
+        1.5,
+        1.405000005662441,
+        1.5,
+        1.5999999940395355
+      ],
+      "median": 1.5,
+      "min": 1.405000005662441,
+      "max": 1.5999999940395355,
+      "p95": 1.5799999952316284,
+      "spreadPct": 12.999999225139636
+    },
+    "rt250DomMutationDelayP50Ms": {
+      "values": [
+        13.5,
+        4.4000000059604645,
+        3.9500000029802322,
+        13.150000005960464,
+        13.099999994039536
+      ],
+      "median": 13.099999994039536,
+      "min": 3.9500000029802322,
+      "max": 13.5,
+      "p95": 13.430000001192093,
+      "spreadPct": 72.9007633691984
+    },
+    "rt250DomMutationDelayP95Ms": {
+      "values": [
+        14.10000001937151,
+        5,
+        5,
+        13.700000013411046,
+        13.700000017881393
+      ],
+      "median": 13.700000013411046,
+      "min": 5,
+      "max": 14.10000001937151,
+      "p95": 14.020000019073487,
+      "spreadPct": 66.42335774060908
+    },
+    "rt250TickCount": {
+      "values": [
+        120,
+        120,
+        120,
+        120,
+        120
+      ],
+      "median": 120,
+      "min": 120,
+      "max": 120,
+      "p95": 120,
+      "spreadPct": 0
+    },
+    "rt250SubscriptionPeak": {
+      "values": [
+        62,
+        62,
+        62,
+        62,
+        62
+      ],
+      "median": 62,
+      "min": 62,
+      "max": 62,
+      "p95": 62,
+      "spreadPct": 0
+    },
+    "rt20PublishToRafP50Ms": {
+      "values": [
+        4.4000000059604645,
+        11.699999988079071,
+        8.299999982118607,
+        1.5,
+        4
+      ],
+      "median": 4.4000000059604645,
+      "min": 1.5,
+      "max": 11.699999988079071,
+      "p95": 11.019999986886978,
+      "spreadPct": 231.81818123321887
+    },
+    "rt20PublishToRafP95Ms": {
+      "values": [
+        6,
+        13.199999988079071,
+        9.699999988079071,
+        6,
+        5.5
+      ],
+      "median": 6,
+      "min": 5.5,
+      "max": 13.199999988079071,
+      "p95": 12.49999998807907,
+      "spreadPct": 128.33333313465118
+    },
+    "rt20DomMutationDelayP50Ms": {
+      "values": [
+        13.5,
+        14.399999976158142,
+        14.600000008940697,
+        13.399999976158142,
+        13.049999997019768
+      ],
+      "median": 13.5,
+      "min": 13.049999997019768,
+      "max": 14.600000008940697,
+      "p95": 14.560000002384186,
+      "spreadPct": 11.481481569784659
+    },
+    "rt20DomMutationDelayP95Ms": {
+      "values": [
+        16.14000000953674,
+        16.19999998807907,
+        16.19999998807907,
+        16.2,
+        16.19999998807907
+      ],
+      "median": 16.19999998807907,
+      "min": 16.14000000953674,
+      "max": 16.2,
+      "p95": 16.199999997615812,
+      "spreadPct": 0.37037031177413043
+    },
+    "rt20TickCount": {
+      "values": [
+        600,
+        600,
+        600,
+        600,
+        600
+      ],
+      "median": 600,
+      "min": 600,
+      "max": 600,
+      "p95": 600,
+      "spreadPct": 0
+    },
+    "rt20SubscriptionPeak": {
+      "values": [
+        80,
+        80,
+        80,
+        80,
+        80
+      ],
+      "median": 80,
+      "min": 80,
+      "max": 80,
+      "p95": 80,
+      "spreadPct": 0
+    },
+    "rt20LongTasks": {
+      "values": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "p95": 0,
+      "spreadPct": null
+    },
+    "tabUnmountMaxSubscriptions": {
+      "values": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "p95": 0,
+      "spreadPct": null
+    },
+    "tabRemountSubscriptionMin": {
+      "values": [
+        62,
+        62,
+        62,
+        62,
+        62
+      ],
+      "median": 62,
+      "min": 62,
+      "max": 62,
+      "p95": 62,
+      "spreadPct": 0
+    }
+  },
+  "standards": {
+    "riskRule": "Before/after key timing median or p95 regression >10% is a product risk requiring explanation and retest; this file is baseline only.",
+    "droppedFrameDefinition": "sum(max(0, round(delta / (1000/60)) - 1)) over recorded rAF intervals",
+    "updateLatencyDefinitions": {
+      "publishToRafMs": "tick store publish completion (performance.now) to rAF callback that reads DOM value after scheduler rAF",
+      "domMutationDelayMs": "MutationObserver callback timestamp on gridcell child/text change to next rAF callback timestamp (paint approximation)",
+      "dragMoveToNextRafMs": "pointermove handler timestamp to next rAF callback",
+      "dragMutationToNextRafMs": "header style MutationObserver callback timestamp to next rAF callback"
+    }
+  }
+}

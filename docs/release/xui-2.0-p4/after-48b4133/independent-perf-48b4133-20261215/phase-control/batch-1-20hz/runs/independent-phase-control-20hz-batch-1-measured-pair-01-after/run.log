@@ -1,0 +1,9 @@
+# runId=independent-phase-control-20hz-batch-1-measured-pair-01-after
+# sourceSha=48b41337e20c3676979a49cc5ad8281fac9299c7
+# fixture=/var/tmp/xui-p4-after-48b4133/fixture-dist
+# startedAt=2026-12-15T22:09:48.381Z
+# endedAt=2026-12-15T22:09:52.962Z
+# loadavgBefore=0.97 0.81 0.93
+# loadavgAfter=0.89 0.8 0.93
+# browser=Playwright Chromium 140.0.7339.16
+# error=
