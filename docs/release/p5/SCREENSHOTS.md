@@ -1,0 +1,43 @@
+# 截图与视觉证据（冻结提交 3b878ba7）
+
+全部截图位于证据根 `E = /var/tmp/xui-p5-f06-evidence-3b878ba7/`；除 `baseline/` 与 `f05-selfcheck-3b878ba7/`（见来源说明）外均由 F06 在冻结提交 `3b878ba76f46a02558e7db1f101c4f7a8934b519` 的 `site-dist` 上重新采集。所有截图使用 Chromium 140.0.7339.16、1440×900 viewport（除 390/320 窄屏与 200% 缩放项）、DPR1、`reducedMotion: reduce`、`animations: disabled`、`caret: hide`；视觉脚本 `E/scripts/04-screenshots.mjs`、`05-viewports.mjs`、`09-cp05-shots.mjs`、`12-narrow-ops.mjs`、`03-nojs-all.mjs`。
+
+## 1. 冻结版本全页矩阵（F06 重新采集）
+
+- 页面目录：28 个（首页、目录、CP05 19 个组件、四个指南、design-system、live-demo、404 缺页探针 `/components/missing/`、`/en/components/missing/`）。
+- 语言/主题/视口：zh/en × trading-dark/trading-light × 1440×900、390×844、320×844；default 密度（`E/screenshots/{zh,en}/{trading-dark,trading-light}/<pageId>--<viewport>.png`）。
+- 结果：**336/336** 张成功，**0** 失败，`overflowEntries=0`（`E/screenshots/manifest.json`）；除 404 页面 12 张预期的 `404` 资源控制台消息外无 console/page error。
+- 额外视口/缩放/密度：`E/screenshots/extra-viewports/` **21 张**：首页、DataGrid 详情、installation 各覆盖 1920×1080、1280×800、1024×768、768×1024、1440×900@200%（720×450 CSS，DPR2）；首页、DataGrid 详情、design-system 各覆盖 compact、comfortable（zh/dark/1440）。结果 21/21、0 溢出、0 失败（`extra-viewports.json`）。
+
+## 2. CP05 重点组件三类图（F06 重新采集）
+
+- 组件（19）：Button、Input、Field、Select、Combobox、DatePicker、Dialog、DropdownMenu、Tooltip、Progress、Toast、Tabs、Resizable、Table、DataGrid、Locale、VisuallyHidden、Drawer、ContextMenu。
+- 每种配置（`zh` + `trading-dark`、`en` + `trading-light`）各 3 类：**preview**（首个示例预览）、**source**（展开源码）、**api**（`#api` 区域）= 19×2×3 = **114 张**，目录 `E/cp05/<lang>-<theme>/<slug>--{preview,source,api}.png`，清单 `E/cp05/manifest.json`（全部 200）。
+- 这些页面在每个语言/主题的 1440/390/320 全页图也包含在第 1 节 336 张矩阵中；其余 30 个非 CP05 详情页没有独立三类图（其路由/SSR/示例运行已在自动测试与 `exports/` 核对，见 `ACCEPTANCE.md` 未验证清单）。
+
+## 3. 窄屏与关键操作（F06 重新采集）
+
+`E/operations/` 12 张（`narrow-operations.json`）：
+
+- 390×844：zh/en 首页移动菜单打开并输入导航搜索 `Button`；zh 目录搜索 `Button`；Button 详情展开源码；Dialog 示例打开；installation 代码块；design-system 局部控制条；live-demo 窄屏桌面优先说明。
+- 320×844：zh `/components/missing/` 搜索 `Button`；目录默认；DataGrid 详情示例区；en-light theming 指南。
+- 另有无 JS 22 张全页（`E/nojs/`：首页、目录、Button、DataGrid、四指南、design-system、live-demo、404 × zh/en）与主线 48 张（见下节复用）。
+
+## 4. 主线流程截图与复用依据
+
+- `E/f05-selfcheck-3b878ba7/flows/`：**48 张**（4 路 × 12 步：mouse-zh、keyboard-zh、mouse-en、keyboard-en；步骤：首页→目录→搜索 Button→详情→试用→源码复制→API→主题/密度→同页切语言→安装指南→Playground→终端）。该目录由 F05 在**同一冻结提交 `3b878ba7`** 上生成（其 `report.json` 记录 4/4 ok、0 errors；`site-dist` 相同），因此可直接复用；F06 另采集的 336 张矩阵与 114 张 CP05 非重复使用它。
+- `E/f05-selfcheck-3b878ba7/full-page/`：**36 张**（2 语言 × 2 主题 × 9 页面：首页、目录、DataGrid 详情、四指南、design-system、live-demo，1440×900 整页）。同为冻结提交生成，可复用；对应 F06 重新采集的 `E/screenshots/` 中同页面同视口图已存在，二者可交叉核对。
+- `E/f05-selfcheck-3b878ba7/visual-evidence-docs/`：**22 张**（`pnpm docs:visual:evidence`，冻结提交运行，19 passed；覆盖首页/目录/10 分类代表/Button/Design System/代码字体/中文移动首页等）。
+- `E/f05-selfcheck-3b878ba7/visual-evidence-terminal/`：**61 张**（`pnpm terminal:visual:evidence`，冻结提交运行，4 passed；交易终端 skins 含 company、三密度、widget/alert-dialog/drawer/resized/paused/menu 等状态，与 docs 证据分开归档）。
+- 来源/提交一致性：上述四组均生成于冻结提交 `3b878ba7`；`E/results/` 是 F05 各轮 test-results 归档（同提交）。更早的 B/R 分支自查目录（非冻结提交）**未复用**，避免跨提交差异。
+
+## 5. 前后对照（基线 906f41f7 → 冻结 3b878ba7）
+
+- `E/baseline/screenshots/` 为基线只读取证工作区的 357 张原图（28 页面×2 语言×2 主题×3 视口 default=336 + extra 21），与 `E/screenshots/` 的冻结 357 张**同名同条件**一一对应，可直接做同状态前后对照。
+- 新页面：独立 `/404/`、`/en/404/` 为新增预渲染路由（基线无独立页，会回退首页），无旧图；使用冻结 `/404` 的路由证据与 404 探针同条件截图，不补造旧图。其余页面均有前后图；基线旧标题/旧布局与新设计同状态差异属 P5 官网改版的合理变化（且未改变公开组件截图基线）。
+- 视觉基线：`pnpm test:visual` 在冻结提交前后两次均为 19 passed / 16 skipped、0 diff；`tests/visual/__screenshots__` 386 张 PNG 与 `frozen-visual.json`（382 条）/`frozen-css.json` 零变化，未执行 `test:visual:update`，未删图/跳测/放宽阈值；`pnpm contracts:update` 无 diff、`pnpm contracts:check` 通过。
+- docs/terminal 视觉证据分开归档且不混用：`visual-evidence-docs/`（22）vs `visual-evidence-terminal/`（61）；F06 新采集的当前独立图在 `screenshots/`/`cp05/`/`operations/`/`nojs/`，不覆盖基线目录。
+
+## 6. 已审阅/抽查说明
+
+- 线性尺寸与 `screenshots/` 中 336 张图均存在且尺寸非零；全页矩阵无横向溢出；`E/screenshots/` 与 F05 自查中抽查首页、DataGrid 详情、AI 指南、live-demo 的亮暗/双语截图，内容/布局符合 F03 四布局与 B/R 页面结构；缺陷与限制（axe 既有项、AI 面板嵌套滚动、live-demo CLS、性能回退）记录在 README/ACCESSIBILITY-STATIC/PERFORMANCE，不以截图弥补或隐藏。
