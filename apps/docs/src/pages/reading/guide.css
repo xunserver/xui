@@ -1040,6 +1040,7 @@
   overflow: auto;
   overflow-anchor: none;
   overscroll-behavior: contain;
+  contain: paint;
   scrollbar-color: var(--docs-divider) transparent;
   scrollbar-width: thin;
 }

@@ -203,7 +203,7 @@ export function AiGuide({ lang }: { lang: Lang }) {
         </p>
         <details className="x-ai-generated-details" data-testid="ai-generated-details" open>
           <summary className="x-ai-generated-summary">{copy.generatedSummary}</summary>
-          <div className="x-ai-generated-content">
+          <div className="x-ai-generated-content" data-testid="ai-generated-content">
             <Markdown
               source={rewriteMarkdownLinks(generated.replace(/^# XUI\s*/, ''))}
               lang={lang}

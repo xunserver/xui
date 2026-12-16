@@ -146,6 +146,22 @@ test.describe('R04 guide responsiveness', () => {
     })
     expect(await compareScroll.evaluate((element) => element.scrollLeft)).toBeGreaterThan(0)
     await expectNoPageOverflow(page, 320, 'DataGrid local scroll')
+
+    const generatedContent = page.getByTestId('ai-generated-content')
+    await page.goto('/guides/ai/')
+    await expect(generatedContent).toBeVisible()
+    const generatedMetrics = await generatedContent.evaluate((element) => ({
+      scrollHeight: element.scrollHeight,
+      clientHeight: element.clientHeight,
+      documentHeight: document.documentElement.scrollHeight,
+    }))
+    expect(generatedMetrics.scrollHeight).toBeGreaterThan(generatedMetrics.clientHeight)
+    expect(generatedMetrics.documentHeight).toBeLessThan(generatedMetrics.scrollHeight)
+    await generatedContent.evaluate((element) => {
+      element.scrollTop = element.scrollHeight
+    })
+    expect(await generatedContent.evaluate((element) => element.scrollTop)).toBeGreaterThan(0)
+    await expectNoPageOverflow(page, 320, 'AI generated panel')
   })
 
   test('four guides share document scale, readable links, direct anchors, and guide navigation', async ({
