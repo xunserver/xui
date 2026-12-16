@@ -471,7 +471,10 @@ export function P3WorkbenchShowcase({ lang }: { lang: Lang }) {
   return (
     <div className="p3w-showcase" data-testid="p3-workbench">
       <header className="p3w-top">
-        <Breadcrumb.Root data-testid="p3w-breadcrumb">
+        <Breadcrumb.Root
+          data-testid="p3w-breadcrumb"
+          aria-label={`${t.title} — ${t.workspace}`}
+        >
           <Breadcrumb.List>
             <Breadcrumb.Item>
               <Breadcrumb.Link href="#workbench">{t.workspace}</Breadcrumb.Link>

@@ -313,7 +313,12 @@ function StateGallery({ t }: { t: (typeof copy)[Lang] }) {
                 <Accordion.Indicator />
               </Accordion.Trigger>
             </Accordion.Header>
-            <Accordion.Content>{t.descriptionValue}</Accordion.Content>
+            <Accordion.Content
+              aria-label={`${t.general} — ${t.statesAccordion}`}
+              aria-labelledby={undefined}
+            >
+              {t.descriptionValue}
+            </Accordion.Content>
           </Accordion.Item>
           <Accordion.Item value="execution">
             <Accordion.Header>
@@ -322,7 +327,12 @@ function StateGallery({ t }: { t: (typeof copy)[Lang] }) {
                 <Accordion.Indicator />
               </Accordion.Trigger>
             </Accordion.Header>
-            <Accordion.Content>{t.longNote}</Accordion.Content>
+            <Accordion.Content
+              aria-label={`${t.execution} — ${t.statesAccordion}`}
+              aria-labelledby={undefined}
+            >
+              {t.longNote}
+            </Accordion.Content>
           </Accordion.Item>
           <Accordion.Item value="risk">
             <Accordion.Header>
@@ -331,7 +341,12 @@ function StateGallery({ t }: { t: (typeof copy)[Lang] }) {
                 <Accordion.Indicator />
               </Accordion.Trigger>
             </Accordion.Header>
-            <Accordion.Content>{t.dailyLossHelp}</Accordion.Content>
+            <Accordion.Content
+              aria-label={`${t.risk} — ${t.statesAccordion}`}
+              aria-labelledby={undefined}
+            >
+              {t.dailyLossHelp}
+            </Accordion.Content>
           </Accordion.Item>
         </Accordion.Root>
       </GalleryBlock>
@@ -352,7 +367,7 @@ function StateGallery({ t }: { t: (typeof copy)[Lang] }) {
       </GalleryBlock>
 
       <GalleryBlock title={t.statesBreadcrumb}>
-        <Breadcrumb.Root>
+        <Breadcrumb.Root aria-label={t.statesBreadcrumb}>
           <Breadcrumb.List>
             <Breadcrumb.Item>
               <Breadcrumb.Link href="#workspace">{t.workspace}</Breadcrumb.Link>
@@ -383,9 +398,9 @@ function StateGallery({ t }: { t: (typeof copy)[Lang] }) {
 
       <GalleryBlock title={t.statesPagination}>
         <div className="p3-nav-pagination-stack">
-          <Pagination page={page} pageCount={20} onPageChange={setPage} />
+          <Pagination page={page} pageCount={20} onPageChange={setPage} label={`${t.statesPagination} 1`} />
           <span className="p3-nav-page-state">{t.pageInfo(page)}</span>
-          <Pagination page={bigPage} pageCount={10000} onPageChange={setBigPage} />
+          <Pagination page={bigPage} pageCount={10000} onPageChange={setBigPage} label={`${t.statesPagination} 2`} />
           <span className="p3-nav-page-state">{t.pageInfo(bigPage)}</span>
         </div>
       </GalleryBlock>
@@ -443,7 +458,10 @@ function GeneralSettings({ t }: { t: (typeof copy)[Lang] }) {
             <Accordion.Indicator />
           </Accordion.Trigger>
         </Accordion.Header>
-        <Accordion.Content>
+        <Accordion.Content
+          aria-label={`${t.general} — ${t.generalPanel}`}
+          aria-labelledby={undefined}
+        >
           <div className="p3-field-stack">
             <Field.Root>
               <Field.Label>{t.strategyName}</Field.Label>
@@ -467,7 +485,10 @@ function GeneralSettings({ t }: { t: (typeof copy)[Lang] }) {
             <Accordion.Indicator />
           </Accordion.Trigger>
         </Accordion.Header>
-        <Accordion.Content>
+        <Accordion.Content
+          aria-label={`${t.execution} — ${t.generalPanel}`}
+          aria-labelledby={undefined}
+        >
           <div className="p3-field-stack">
             <Field.Root>
               <Field.Label>{t.venue}</Field.Label>
@@ -500,7 +521,10 @@ function GeneralSettings({ t }: { t: (typeof copy)[Lang] }) {
             <Accordion.Indicator />
           </Accordion.Trigger>
         </Accordion.Header>
-        <Accordion.Content>
+        <Accordion.Content
+          aria-label={`${t.risk} — ${t.generalPanel}`}
+          aria-labelledby={undefined}
+        >
           <div className="p3-field-stack">
             <Field.Root>
               <Field.Label>{t.dailyLoss}</Field.Label>
@@ -610,7 +634,10 @@ function SceneB({ t, onSave, onCancel }: { t: (typeof copy)[Lang]; onSave: () =>
   return (
     <section className="p3-scene-b" data-testid="p3-scene-b" aria-labelledby="p3-scene-b-title">
       <div className="p3-scene-b-top">
-        <Breadcrumb.Root data-testid="p3-scene-b-breadcrumb">
+        <Breadcrumb.Root
+          data-testid="p3-scene-b-breadcrumb"
+          aria-label={`${t.sceneB} — ${t.workspace}`}
+        >
           <Breadcrumb.List>
             <Breadcrumb.Item>
               <Breadcrumb.Link href="#workspace">{t.workspace}</Breadcrumb.Link>
@@ -939,9 +966,9 @@ export function P3NavigationShowcase({ lang }: { lang: Lang }) {
           </header>
           <StateGallery t={t} />
         </section>
-        <section className="p3-nav-scene" aria-labelledby="p3-scene-b-title">
+        <section className="p3-nav-scene" aria-labelledby="p3-nav-scene-title">
           <header className="p3-nav-section-header">
-            <h3>{t.sceneB}</h3>
+            <h3 id="p3-nav-scene-title">{t.sceneB}</h3>
             <p>{t.sceneBLede}</p>
           </header>
           <SceneBWithToast lang={lang} />

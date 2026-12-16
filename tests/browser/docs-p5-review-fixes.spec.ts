@@ -358,4 +358,16 @@ test.describe('P5 review group 2 regressions', () => {
       }
     }
   })
+
+  test('Design system showcase has unique landmarks across both languages', async ({
+    page,
+  }) => {
+    for (const path of ['/design-system/', '/en/design-system/']) {
+      await page.goto(path)
+      await expect(page.getByTestId('p3-workbench')).toBeVisible()
+      await page.waitForTimeout(300)
+      const axe = await new AxeBuilder({ page }).withRules(['landmark-unique']).analyze()
+      expect(axe.violations, `${path} landmark-unique`).toEqual([])
+    }
+  })
 })
