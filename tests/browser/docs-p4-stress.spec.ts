@@ -97,6 +97,7 @@ test.describe('P4 DataGrid stress scene B', () => {
     page,
   }) => {
     test.setTimeout(90_000)
+    await page.setViewportSize({ width: 1024, height: 768 })
     await openStress(page)
     const grid = page.getByTestId('p4-stress-grid')
     await grid.scrollIntoViewIfNeeded()
@@ -197,6 +198,7 @@ test.describe('P4 DataGrid stress scene B', () => {
     page,
   }) => {
     test.setTimeout(90_000)
+    await page.setViewportSize({ width: 1024, height: 768 })
     await openStress(page)
     const grid = page.getByTestId('p4-stress-grid')
     await grid.scrollIntoViewIfNeeded()
@@ -285,6 +287,7 @@ test.describe('P4 DataGrid stress scene B', () => {
     page,
   }) => {
     test.setTimeout(90_000)
+    await page.setViewportSize({ width: 1024, height: 768 })
     await openStress(page)
     const grid = page.getByTestId('p4-stress-grid')
     await grid.scrollIntoViewIfNeeded()
@@ -624,7 +627,7 @@ test.describe('P4 DataGrid stress scene B', () => {
     const viewport = grid.locator('.x-data-grid-viewport')
     for (const [width, height] of [
       [1920, 1080],
-      [1280, 800],
+      [1024, 768],
       [1920, 1080],
     ] as const) {
       await page.setViewportSize({ width, height })
@@ -641,7 +644,11 @@ test.describe('P4 DataGrid stress scene B', () => {
       }))
       expect(styles.scrollbarWidth).toBe('thin')
       expect(styles.overflowX).toBe('auto')
-      expect(styles.scrollWidth).toBeGreaterThan(styles.clientWidth)
+      if (width <= 1024) {
+        expect(styles.scrollWidth).toBeGreaterThan(styles.clientWidth)
+      } else {
+        expect(styles.scrollWidth).toBeLessThanOrEqual(styles.clientWidth + 1)
+      }
       expect(styles.offsetHeight).toBeGreaterThanOrEqual(styles.clientHeight)
       await page.getByTestId('p4-stress-goto-99999').click()
       await expect(grid.locator('[role="row"][data-row-id="row-99999"]')).toBeVisible()
@@ -703,6 +710,7 @@ test.describe('P4 DataGrid stress scene B', () => {
     browser,
   }) => {
     test.setTimeout(90_000)
+    await page.setViewportSize({ width: 1024, height: 768 })
     await openStress(page)
     await expect(page.getByTestId('p4-grid-basic')).toHaveCount(0)
     await expect(page.getByTestId('p4-grid-realtime')).toHaveCount(0)

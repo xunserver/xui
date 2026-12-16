@@ -1337,6 +1337,7 @@ test.describe('P4 DataGrid scene A', () => {
   test('DG-D05/D06 pinned columns stay aligned, opaque, and edge-only while scrolling', async ({
     page,
   }) => {
+    await page.setViewportSize({ width: 1024, height: 800 })
     await openGrid(page)
     const grid = page.getByTestId('p4-grid-columns')
     await grid.scrollIntoViewIfNeeded()
