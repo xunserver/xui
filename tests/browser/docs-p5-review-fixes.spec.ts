@@ -1,3 +1,4 @@
+import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Locator, type Page } from '@playwright/test'
 
 async function setPreferences(
@@ -201,5 +202,37 @@ test.describe('P5 review group 2 regressions', () => {
       })
       expect(duplicates, `${path} duplicate ids`).toEqual([])
     }
+  })
+
+  test('Toast detail keeps one uniquely named viewport per example', async ({ page }) => {
+    for (const path of ['/components/toast/', '/en/components/toast/']) {
+      await page.goto(path)
+      await expect(page.locator('[data-testid="toast-viewport"]')).toHaveCount(4)
+      const result = await page.evaluate(() => {
+        const frames = [...document.querySelectorAll('.docs-example')].map((frame) => ({
+          testid: frame.getAttribute('data-testid'),
+          viewports: [...frame.querySelectorAll('.x-toast-viewport')].map((viewport) => ({
+            label: viewport.getAttribute('aria-label'),
+          })),
+        }))
+        const labels = [...document.querySelectorAll('[data-testid="toast-viewport"]')].map(
+          (viewport) => viewport.getAttribute('aria-label') ?? '',
+        )
+        return { frames, labels }
+      })
+      expect(new Set(result.labels).size, `${path} unique toast labels`).toBe(4)
+      expect(result.labels.every((label) => label.length > 0)).toBe(true)
+      for (const frame of result.frames) {
+        expect(frame.viewports.length, `${path} ${frame.testid} viewport count`).toBe(1)
+      }
+      const axe = await new AxeBuilder({ page }).analyze()
+      expect(axe.violations, `${path} axe violations`).toEqual([])
+    }
+
+    await page.goto('/en/components/toast/')
+    const queue = page.getByTestId('docs-example-toast-queue')
+    await queue.getByTestId('toast-queue-add').click()
+    await expect(page.locator('.x-toast')).toHaveCount(2)
+    await page.keyboard.press('Escape')
   })
 })

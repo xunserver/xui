@@ -121,6 +121,7 @@ export function ExampleFrame({
           key={instanceKey}
           locale={lang === 'zh' ? 'zh-CN' : 'en-US'}
           label={`${title} — ${reading.notificationsLabel}`}
+          selfManagedToast={source !== null && /<\s*Toast\.Provider\b/.test(source)}
         >
           <PreviewErrorBoundary fallback={reading.previewError}>
             <Example />
