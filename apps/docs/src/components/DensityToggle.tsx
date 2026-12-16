@@ -2,19 +2,10 @@ import { useEffect, useState } from 'react'
 import { Button } from '@xunserver/xui'
 import { DENSITIES, type Density } from '../docs'
 import { ui } from '../i18n'
+import { readDensityPreference, writeDensityPreference } from '../preferences'
 import type { Lang } from '../router'
 
 const ORDER: readonly Density[] = DENSITIES
-
-function readStoredDensity(): Density {
-  if (typeof window === 'undefined') return 'default'
-  try {
-    const stored = window.localStorage.getItem('x-docs-density')
-    return stored === 'compact' || stored === 'comfortable' ? stored : 'default'
-  } catch {
-    return 'default'
-  }
-}
 
 function labelFor(density: Density, lang: Lang): string {
   const strings = ui(lang)
@@ -46,13 +37,13 @@ function DensityIcon() {
 
 export function DensityToggle({ lang }: { lang: Lang }) {
   const strings = ui(lang)
-  const [density, setDensity] = useState<Density>('default')
+  const [density, setDensity] = useState<Density>(readDensityPreference)
 
   useEffect(() => {
-    const stored = readStoredDensity()
+    const stored = readDensityPreference()
     setDensity(stored)
     document.documentElement.dataset.xDensity = stored
-    const sync = () => setDensity(readStoredDensity())
+    const sync = () => setDensity(readDensityPreference())
     window.addEventListener('x-docs-preferences', sync)
     return () => window.removeEventListener('x-docs-preferences', sync)
   }, [])
@@ -62,11 +53,7 @@ export function DensityToggle({ lang }: { lang: Lang }) {
     const next = ORDER[(index + 1) % ORDER.length] ?? 'default'
     setDensity(next)
     document.documentElement.dataset.xDensity = next
-    try {
-      window.localStorage.setItem('x-docs-density', next)
-    } catch {
-      // Storage can be unavailable; the in-page preference still applies.
-    }
+    writeDensityPreference(next)
     window.dispatchEvent(new Event('x-docs-preferences'))
   }
 

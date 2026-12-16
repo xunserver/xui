@@ -1,19 +1,10 @@
 import { useEffect, useState } from 'react'
 import { Button } from '@xunserver/xui'
 import { ui } from '../i18n'
+import { readThemePreference, writeThemePreference, type ThemePreference } from '../preferences'
 import type { Lang } from '../router'
 
-type Theme = 'trading-dark' | 'trading-light'
-
-function readStoredTheme(): Theme {
-  if (typeof window === 'undefined') return 'trading-dark'
-  try {
-    const stored = window.localStorage.getItem('x-docs-theme')
-    return stored === 'trading-light' ? 'trading-light' : 'trading-dark'
-  } catch {
-    return 'trading-dark'
-  }
-}
+type Theme = ThemePreference
 
 function ThemeIcon() {
   return (
@@ -58,13 +49,13 @@ function ThemeIcon() {
 
 export function ThemeToggle({ lang }: { lang: Lang }) {
   const strings = ui(lang)
-  const [theme, setTheme] = useState<Theme>(readStoredTheme)
+  const [theme, setTheme] = useState<Theme>(readThemePreference)
 
   useEffect(() => {
-    const stored = readStoredTheme()
+    const stored = readThemePreference()
     setTheme(stored)
     document.documentElement.dataset.xTheme = stored
-    const sync = () => setTheme(readStoredTheme())
+    const sync = () => setTheme(readThemePreference())
     window.addEventListener('x-docs-preferences', sync)
     return () => window.removeEventListener('x-docs-preferences', sync)
   }, [])
@@ -73,11 +64,7 @@ export function ThemeToggle({ lang }: { lang: Lang }) {
     const next: Theme = theme === 'trading-dark' ? 'trading-light' : 'trading-dark'
     setTheme(next)
     document.documentElement.dataset.xTheme = next
-    try {
-      window.localStorage.setItem('x-docs-theme', next)
-    } catch {
-      // Storage can be unavailable; the in-page preference still applies.
-    }
+    writeThemePreference(next)
     window.dispatchEvent(new Event('x-docs-preferences'))
   }
 

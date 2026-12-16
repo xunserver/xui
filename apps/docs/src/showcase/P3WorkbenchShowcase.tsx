@@ -20,6 +20,12 @@ import {
 } from '@xunserver/xui'
 import type { Lang } from '../router'
 import { ui } from '../i18n'
+import {
+  readDensityPreference,
+  readThemePreference,
+  writeDensityPreference,
+  writeThemePreference,
+} from '../preferences'
 import './P3WorkbenchShowcase.css'
 
 const PAGE_SIZE = 10
@@ -361,13 +367,8 @@ export function P3WorkbenchShowcase({ lang }: { lang: Lang }) {
   )
   useEffect(() => {
     const sync = () => {
-      const storedTheme = window.localStorage.getItem('x-docs-theme')
-      const storedDensity = window.localStorage.getItem('x-docs-density')
-      const nextTheme = storedTheme === 'trading-light' ? 'trading-light' : 'trading-dark'
-      const nextDensity =
-        storedDensity === 'compact' || storedDensity === 'comfortable'
-          ? storedDensity
-          : 'default'
+      const nextTheme = readThemePreference()
+      const nextDensity = readDensityPreference()
       setSceneTheme(nextTheme)
       setSceneDensity(nextDensity)
       document.documentElement.dataset.xTheme = nextTheme
@@ -381,7 +382,7 @@ export function P3WorkbenchShowcase({ lang }: { lang: Lang }) {
     const next = sceneTheme === 'trading-dark' ? 'trading-light' : 'trading-dark'
     setSceneTheme(next)
     document.documentElement.dataset.xTheme = next
-    window.localStorage.setItem('x-docs-theme', next)
+    writeThemePreference(next)
     window.dispatchEvent(new Event('x-docs-preferences'))
   }
   const cycleDensity = () => {
@@ -390,7 +391,7 @@ export function P3WorkbenchShowcase({ lang }: { lang: Lang }) {
     const next = order[(index + 1) % order.length]!
     setSceneDensity(next)
     document.documentElement.dataset.xDensity = next
-    window.localStorage.setItem('x-docs-density', next)
+    writeDensityPreference(next)
     window.dispatchEvent(new Event('x-docs-preferences'))
   }
   const controlsThemeLabel = sceneTheme === 'trading-dark' ? strings.themeLight : strings.themeDark
