@@ -186,7 +186,7 @@ export default function DescriptionListDetail() {
       <DescriptionList.Root>
         <DescriptionList.Term>Strategy</DescriptionList.Term>
         <DescriptionList.Description>
-          <a href="#components">Mean reversion</a>
+          <a href="#main">Mean reversion</a>
         </DescriptionList.Description>
         <DescriptionList.Term>Strategy ID</DescriptionList.Term>
         <DescriptionList.Description>

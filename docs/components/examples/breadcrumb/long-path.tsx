@@ -2,11 +2,11 @@ import { Fragment } from 'react'
 import { Breadcrumb } from '@xunserver/xui'
 
 const path = [
-  { label: 'Workspace', href: '#workspace' },
-  { label: 'Strategies', href: '#strategies' },
-  { label: 'Execution and risk controls', href: '#execution' },
-  { label: 'Reconciliation history', href: '#history' },
-  { label: 'STR-8F3A9C1E7B2D4F6A8C0E2B4D6F8A0C2E', href: '#strategy' },
+  { label: 'Workspace', href: '#main' },
+  { label: 'Strategies', href: '#main' },
+  { label: 'Execution and risk controls', href: '#main' },
+  { label: 'Reconciliation history', href: '#main' },
+  { label: 'STR-8F3A9C1E7B2D4F6A8C0E2B4D6F8A0C2E', href: '#main' },
 ]
 
 export default function BreadcrumbLongPath() {
@@ -15,7 +15,7 @@ export default function BreadcrumbLongPath() {
       <Breadcrumb.Root aria-label="Breadcrumb: long path">
         <Breadcrumb.List>
           {path.map((item) => (
-            <Fragment key={item.href}>
+            <Fragment key={item.label}>
               <Breadcrumb.Item>
                 <Breadcrumb.Link href={item.href}>{item.label}</Breadcrumb.Link>
               </Breadcrumb.Item>

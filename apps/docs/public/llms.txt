@@ -2,7 +2,7 @@
 
 > XUI 是面向高密度桌面界面的 React 组件库。本文件由构建产物与组件片段生成，供 AI 代理直接阅读。
 
-由 `scripts/docs/build.mjs` 生成。源码哈希：`sha256:c289716f23fc1e2bd940402ef17310af806d5741f595021d45d39490dd26c5c7`。
+由 `scripts/docs/build.mjs` 生成。源码哈希：`sha256:5e1d17b44d8db823f85da81d48d1c24ac47324ed1975accc8a2e7cf5235abb11`。
 
 发布阶段：`pre-1.0`。仓库中的单包版本为 `1.0.0-rc.1`；DataGrid 是该包内的 beta 子路径。API 仍处于 1.0 之前，请固定版本后再使用。片段中的 `since` 描述目标 1.0 版本线，不代表已经发布稳定版。
 
@@ -703,11 +703,11 @@ export default function BreadcrumbBasic() {
       <Breadcrumb.Root aria-label="Breadcrumb: basic path">
         <Breadcrumb.List>
           <Breadcrumb.Item>
-            <Breadcrumb.Link href="#workspace">Workspace</Breadcrumb.Link>
+            <Breadcrumb.Link href="#main">Workspace</Breadcrumb.Link>
           </Breadcrumb.Item>
           <Breadcrumb.Separator>{'›'}</Breadcrumb.Separator>
           <Breadcrumb.Item>
-            <Breadcrumb.Link href="#strategies">Strategies</Breadcrumb.Link>
+            <Breadcrumb.Link href="#main">Strategies</Breadcrumb.Link>
           </Breadcrumb.Item>
           <Breadcrumb.Separator>{'›'}</Breadcrumb.Separator>
           <Breadcrumb.Item>
@@ -1124,7 +1124,7 @@ export default function ToolbarBasic() {
         <Toolbar.Item>Bold</Toolbar.Item>
         <Toolbar.Item>Italic</Toolbar.Item>
         <Toolbar.Separator />
-        <Toolbar.Link href="#components">Components</Toolbar.Link>
+        <Toolbar.Link href="#main">Components</Toolbar.Link>
       </Toolbar.Root>
     </div>
   )

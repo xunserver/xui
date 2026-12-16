@@ -369,23 +369,23 @@ function StateGallery({ t }: { t: (typeof copy)[Lang] }) {
         <Breadcrumb.Root aria-label={t.statesBreadcrumb}>
           <Breadcrumb.List>
             <Breadcrumb.Item>
-              <Breadcrumb.Link href="#workspace">{t.workspace}</Breadcrumb.Link>
+              <Breadcrumb.Link href="#main">{t.workspace}</Breadcrumb.Link>
             </Breadcrumb.Item>
             <Breadcrumb.Separator>{'›'}</Breadcrumb.Separator>
             <Breadcrumb.Item>
-              <Breadcrumb.Link href="#strategies">{t.strategies}</Breadcrumb.Link>
+              <Breadcrumb.Link href="#main">{t.strategies}</Breadcrumb.Link>
             </Breadcrumb.Item>
             <Breadcrumb.Separator>{'›'}</Breadcrumb.Separator>
             <Breadcrumb.Item>
-              <Breadcrumb.Link href="#execution">{t.execution}</Breadcrumb.Link>
+              <Breadcrumb.Link href="#main">{t.execution}</Breadcrumb.Link>
             </Breadcrumb.Item>
             <Breadcrumb.Separator>{'›'}</Breadcrumb.Separator>
             <Breadcrumb.Item>
-              <Breadcrumb.Link href="#risk">{t.risk}</Breadcrumb.Link>
+              <Breadcrumb.Link href="#main">{t.risk}</Breadcrumb.Link>
             </Breadcrumb.Item>
             <Breadcrumb.Separator>{'›'}</Breadcrumb.Separator>
             <Breadcrumb.Item>
-              <Breadcrumb.Link href="#audit">{t.longEnglish}</Breadcrumb.Link>
+              <Breadcrumb.Link href="#main">{t.longEnglish}</Breadcrumb.Link>
             </Breadcrumb.Item>
             <Breadcrumb.Separator>{'›'}</Breadcrumb.Separator>
             <Breadcrumb.Item>
@@ -639,11 +639,11 @@ function SceneB({ t, onSave, onCancel }: { t: (typeof copy)[Lang]; onSave: () =>
         >
           <Breadcrumb.List>
             <Breadcrumb.Item>
-              <Breadcrumb.Link href="#workspace">{t.workspace}</Breadcrumb.Link>
+              <Breadcrumb.Link href="#main">{t.workspace}</Breadcrumb.Link>
             </Breadcrumb.Item>
             <Breadcrumb.Separator>{'›'}</Breadcrumb.Separator>
             <Breadcrumb.Item>
-              <Breadcrumb.Link href="#strategies">{t.strategies}</Breadcrumb.Link>
+              <Breadcrumb.Link href="#main">{t.strategies}</Breadcrumb.Link>
             </Breadcrumb.Item>
             <Breadcrumb.Separator>{'›'}</Breadcrumb.Separator>
             <Breadcrumb.Item>

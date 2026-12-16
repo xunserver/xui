@@ -278,7 +278,7 @@ export default function CardStats() {
           </p>
         </Card.Content>
         <Card.Footer>
-          <a href="#components">View details</a>
+          <a href="#main">View details</a>
         </Card.Footer>
       </Card.Root>
       <Card.Root>

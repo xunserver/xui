@@ -2494,13 +2494,17 @@ function StressScene({ t }: { t: Copy }) {
 
 type ShowcaseSection = 'none' | 'grid' | 'grid-stress'
 
+const GRID_SCENE_IDS = [
+  'grid-basic',
+  'grid-columns',
+  'grid-controlled',
+  'grid-realtime',
+  'grid-manual',
+] as const
+
 const GRID_SCENE_ANCHORS = new Set([
   '#grid',
-  '#grid-basic',
-  '#grid-columns',
-  '#grid-controlled',
-  '#grid-realtime',
-  '#grid-manual',
+  ...GRID_SCENE_IDS.map((id) => `#${id}`),
   '#grid-scene-nav',
 ])
 
@@ -2617,7 +2621,13 @@ export function P4GridShowcase({ lang }: { lang: Lang }) {
             <ThemeDemo t={t} />
             <RealtimeDemoA t={t} />
           </>
-        ) : null}
+        ) : (
+          <span aria-hidden="true">
+            {GRID_SCENE_IDS.map((id) => (
+              <span key={id} id={id} />
+            ))}
+          </span>
+        )}
       </section>
       <section
         ref={stressRef}

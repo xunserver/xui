@@ -427,3 +427,190 @@ test.describe('P5 review round 2 AI guide copy and layout', () => {
     }
   })
 })
+
+
+test.describe('P5 review round 2 header and anchor regressions', () => {
+  test('#198 header keeps every visible item non-overlapping at 1024x768, 1280x800 and 200% zoom in both languages and themes', async ({
+    browser,
+  }) => {
+    test.setTimeout(120_000)
+    const variants = [
+      { label: '1024x768', viewport: { width: 1024, height: 768 }, dpr: 1 },
+      { label: '1280x800', viewport: { width: 1280, height: 800 }, dpr: 1 },
+      { label: '200% 720x450', viewport: { width: 720, height: 450 }, dpr: 2 },
+      { label: '980x768', viewport: { width: 980, height: 768 }, dpr: 1 },
+      { label: '1100x768', viewport: { width: 1100, height: 768 }, dpr: 1 },
+    ] as const
+    for (const entry of [
+      { lang: 'zh' as const, path: '/components/button/' },
+      { lang: 'en' as const, path: '/en/components/button/' },
+    ]) {
+      for (const theme of ['trading-dark', 'trading-light'] as const) {
+        for (const variant of variants) {
+          const context = await browser.newContext({
+            viewport: variant.viewport,
+            deviceScaleFactor: variant.dpr,
+          })
+          await context.addInitScript(
+            ({ nextTheme, nextLang }) => {
+              window.localStorage.setItem('x-docs-theme', nextTheme)
+              window.localStorage.setItem('x-docs-density', 'default')
+              window.localStorage.setItem('x-docs-lang', nextLang)
+            },
+            { nextTheme: theme, nextLang: entry.lang },
+          )
+          const page = await context.newPage()
+          try {
+            await page.goto(entry.path, { waitUntil: 'networkidle' })
+            const info = await page.evaluate(() => {
+              const header = document.querySelector('.docs-header')
+              if (header === null) return null
+              const headerRect = header.getBoundingClientRect()
+              const visible = [...header.querySelectorAll<HTMLElement>('a,button')]
+                .filter((element) => {
+                  const style = getComputedStyle(element)
+                  const rect = element.getBoundingClientRect()
+                  return (
+                    style.display !== 'none' &&
+                    style.visibility !== 'hidden' &&
+                    rect.width > 0 &&
+                    rect.height > 0
+                  )
+                })
+                .map((element) => {
+                  const rect = element.getBoundingClientRect()
+                  return {
+                    id:
+                      element.getAttribute('data-testid') ??
+                      (element.getAttribute('aria-label') ?? element.textContent ?? '')
+                        .trim()
+                        .slice(0, 24),
+                    left: rect.left,
+                    right: rect.right,
+                    top: rect.top,
+                    bottom: rect.bottom,
+                  }
+                })
+              const overlaps: string[] = []
+              for (let i = 0; i < visible.length; i += 1) {
+                for (let j = i + 1; j < visible.length; j += 1) {
+                  const a = visible[i]!
+                  const b = visible[j]!
+                  if (
+                    Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 &&
+                    Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1
+                  ) {
+                    overlaps.push(`${a.id}~${b.id}`)
+                  }
+                }
+              }
+              return {
+                overlaps,
+                headerHeight: headerRect.height,
+                scrollWidth: document.documentElement.scrollWidth,
+                clientWidth: document.documentElement.clientWidth,
+                minLeft: Math.min(...visible.map((item) => item.left)),
+                maxRight: Math.max(...visible.map((item) => item.right)),
+                topNavVisible:
+                  document.querySelector('.x-site-topnav') !== null &&
+                  getComputedStyle(document.querySelector('.x-site-topnav')!).display !== 'none',
+                menuVisible:
+                  document.querySelector('[data-testid="docs-mobile-nav"]') !== null &&
+                  getComputedStyle(document.querySelector('[data-testid="docs-mobile-nav"]')!)
+                    .display !== 'none',
+              }
+            })
+            const label = `${entry.lang}/${theme}/${variant.label}`
+            expect(info, `${label} header`).not.toBeNull()
+            expect(info!.overlaps, `${label} header overlaps`).toEqual([])
+            expect(info!.scrollWidth, `${label} no page overflow`).toBeLessThanOrEqual(
+              info!.clientWidth + 1,
+            )
+            expect(info!.minLeft, `${label} header starts in viewport`).toBeGreaterThanOrEqual(-1)
+            expect(info!.maxRight, `${label} header ends in viewport`).toBeLessThanOrEqual(
+              variant.viewport.width + 1,
+            )
+            if (variant.dpr === 1) {
+              expect(info!.topNavVisible, `${label} main nav remains visible`).toBe(true)
+            } else {
+              expect(info!.menuVisible, `${label} mobile menu button visible`).toBe(true)
+            }
+          } finally {
+            await context.close()
+          }
+        }
+      }
+    }
+  })
+
+  test('#199 every fragment link on component examples and showcase pages has a matching target', async ({
+    page,
+  }) => {
+    for (const path of [
+      '/components/breadcrumb/',
+      '/en/components/breadcrumb/',
+      '/components/card/',
+      '/en/components/card/',
+      '/components/description-list/',
+      '/en/components/description-list/',
+      '/components/toolbar/',
+      '/en/components/toolbar/',
+      '/design-system/',
+      '/en/design-system/',
+    ]) {
+      await page.goto(path, { waitUntil: 'networkidle' })
+      const missing = await page.evaluate(() => {
+        const links = [...document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')]
+        const missingTargets: string[] = []
+        for (const link of links) {
+          const hash = link.getAttribute('href') ?? ''
+          const id = decodeURIComponent(hash.slice(1))
+          if (id.length === 0) continue
+          if (document.getElementById(id) === null) {
+            missingTargets.push(`${hash} (${link.textContent?.trim().slice(0, 30) ?? ''})`)
+          }
+        }
+        return [...new Set(missingTargets)]
+      })
+      expect(missing, `${path} fragment links`).toEqual([])
+    }
+  })
+
+  test('#199 design-system subnav anchors exist without JavaScript in both languages and widths', async ({
+    browser,
+  }) => {
+    for (const path of ['/design-system/', '/en/design-system/']) {
+      for (const viewport of [
+        { width: 1440, height: 900 },
+        { width: 390, height: 844 },
+      ]) {
+        const context = await browser.newContext({ viewport, javaScriptEnabled: false })
+        const page = await context.newPage()
+        try {
+          await page.goto(path, { waitUntil: 'domcontentloaded' })
+          const info = await page.evaluate(() => {
+            const nav = document.querySelector('[data-testid="p4-grid-subnav"]')
+            const links = nav
+              ? [...nav.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')]
+              : []
+            return links.map((link) => {
+              const href = link.getAttribute('href') ?? ''
+              const id = decodeURIComponent(href.slice(1))
+              return {
+                href,
+                targetExists: id.length > 0 && document.getElementById(id) !== null,
+              }
+            })
+          })
+          const label = `${path} ${viewport.width}`
+          expect(info.length, `${label} subnav link count`).toBe(6)
+          for (const item of info) {
+            expect(item.targetExists, `${label} ${item.href} target`).toBe(true)
+          }
+        } finally {
+          await context.close()
+        }
+      }
+    }
+  })
+})
