@@ -683,3 +683,88 @@ test.describe('R03 theming guide', () => {
     }
   })
 })
+
+test.describe('R03 narrow guide access', () => {
+  test('theming tokens, contrast notes, copy controls, and local scope stay usable at 320/390', async ({
+    page,
+    context,
+  }) => {
+    test.setTimeout(120_000)
+    await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+    await setPreferences(page)
+    for (const lang of ['zh', 'en'] as const) {
+      const prefix = lang === 'en' ? '/en' : ''
+      for (const width of [390, 320]) {
+        await page.setViewportSize({ width, height: 844 })
+        await page.goto(`${prefix}/guides/theming/`)
+        await expectWithinViewportWidth(page, width, `${lang} theming ${width}`)
+
+        const scroller = page.locator('#tokens .x-table-scroll').first()
+        await expect(scroller).toHaveAttribute('role', 'region')
+        await expect(scroller).toHaveAttribute('tabindex', '0')
+        expect(
+          await scroller.evaluate((element) => element.scrollWidth > element.clientWidth),
+          `${lang} ${width} token table scrolls locally`,
+        ).toBe(true)
+        await scroller.focus()
+        await page.keyboard.press('End')
+        await expect
+          .poll(() => scroller.evaluate((element) => element.scrollLeft))
+          .toBeGreaterThan(0)
+        await page.keyboard.press('Home')
+        await expect.poll(() => scroller.evaluate((element) => element.scrollLeft)).toBe(0)
+
+        const copy = page.getByTestId('token-copy-background')
+        await copy.scrollIntoViewIfNeeded()
+        await expect(copy).toBeVisible()
+        await copy.focus()
+        expect(await copy.evaluate((element) => getComputedStyle(element).outlineStyle)).toBe(
+          'solid',
+        )
+        await copy.click()
+        await expect(copy).toHaveText(lang === 'en' ? 'Copied' : '已复制')
+        const clipboard = await page.evaluate(() => navigator.clipboard.readText())
+        expect(clipboard).toContain('--x-background:')
+
+        const contrast = page.getByTestId('token-contrast-notes')
+        await contrast.scrollIntoViewIfNeeded()
+        await expect(contrast).toBeVisible()
+        await expect(contrast.getByTestId('contrast-foreground-background-trading-dark')).toContainText(
+          ':1',
+        )
+        await expect(
+          contrast.getByTestId('contrast-foreground-background-trading-light'),
+        ).toContainText(':1')
+
+        const baseline = page.getByTestId('custom-theme-baseline')
+        const custom = page.getByTestId('custom-theme-preview')
+        await custom.scrollIntoViewIfNeeded()
+        await expect(baseline).toBeVisible()
+        await expect(custom).toBeVisible()
+        const baselineBox = await baseline.boundingBox()
+        const customBox = await custom.boundingBox()
+        expect(baselineBox).not.toBeNull()
+        expect(customBox).not.toBeNull()
+        expect(customBox!.y).toBeGreaterThan(baselineBox!.y)
+        expect(await custom.evaluate((element) => getComputedStyle(element).backgroundColor)).toBe(
+          'rgb(7, 26, 23)',
+        )
+      }
+    }
+  })
+
+  test('token copy denial reports an error without showing a false copied state', async ({
+    page,
+  }) => {
+    await denyClipboard(page)
+    await page.goto('/en/guides/theming/')
+    const copy = page.getByTestId('token-copy-background')
+    await copy.scrollIntoViewIfNeeded()
+    await copy.click()
+    await expect(copy).toHaveText('Copy')
+    const alert = page.getByRole('alert')
+    await expect(alert).toBeVisible()
+    await expect(alert).toContainText(/select|manual/i)
+    await expect(page.getByTestId('token-copy-background-status')).toHaveText('')
+  })
+})
