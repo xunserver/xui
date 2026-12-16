@@ -30,7 +30,7 @@ examples:
     description: 用 side 指定提示出现在触发器的上方、右侧、下方或左侧。
   - id: alignment
     title: 对齐与偏移
-    description: 用 align 与 alignmentOffset 调整提示与锚点的对齐位置。
+    description: 用 align 调整对齐，并用 start 对齐配合 alignmentOffset 演示 24px 偏移。
   - id: edge
     title: 边缘避让
     description: 在左右边缘展示长提示，翻转或位移后箭头仍指向触发器。

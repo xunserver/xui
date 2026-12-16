@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceHash": "sha256:5e1d17b44d8db823f85da81d48d1c24ac47324ed1975accc8a2e7cf5235abb11",
+  "sourceHash": "sha256:92b284aff74a864f764699950ee3466cee993bf1389a8826fccb50352ab97025",
   "generatedBy": "scripts/docs/build.mjs",
   "releaseStage": "pre-1.0",
   "defaultLocale": "zh-CN",
@@ -11124,11 +11124,11 @@
           "id": "alignment",
           "title": "Alignment and offset",
           "titleZh": "对齐与偏移",
-          "description": "Use align and alignmentOffset to adjust where the hint points.",
-          "descriptionZh": "用 align 与 alignmentOffset 调整提示与锚点的对齐位置。",
+          "description": "Use align for placement and a start alignment with alignmentOffset to demonstrate a 24px offset.",
+          "descriptionZh": "用 align 调整对齐，并用 start 对齐配合 alignmentOffset 演示 24px 偏移。",
           "path": "docs/components/examples/tooltip/alignment.tsx",
           "publishedPath": "docs/examples/tooltip/alignment.tsx",
-          "source": "import { Tooltip } from '@xunserver/xui'\n\nconst placements = [\n  { align: 'start', label: 'Start', alignmentOffset: 0 },\n  { align: 'center', label: 'Center', alignmentOffset: 0 },\n  { align: 'end', label: 'End', alignmentOffset: 0 },\n  { align: 'center', label: 'Offset', alignmentOffset: 24 },\n] as const\n\nexport default function TooltipAlignment() {\n  return (\n    <div\n      data-testid=\"example-tooltip-alignment\"\n      style={{\n        display: 'flex',\n        flexWrap: 'wrap',\n        justifyContent: 'space-between',\n        gap: 8,\n        paddingInline: 'var(--x-space-6)',\n      }}\n    >\n      {placements.map(({ align, label, alignmentOffset }) => (\n        <Tooltip.Root key={label}>\n          <Tooltip.Trigger>{label}</Tooltip.Trigger>\n          <Tooltip.Content side=\"top\" align={align} alignmentOffset={alignmentOffset}>\n            {`Aligned ${align}${alignmentOffset === 0 ? '' : ` with a ${alignmentOffset}px offset`}.`}\n          </Tooltip.Content>\n        </Tooltip.Root>\n      ))}\n    </div>\n  )\n}\n"
+          "source": "import { Tooltip } from '@xunserver/xui'\n\nconst placements = [\n  { align: 'start', label: 'Start', alignmentOffset: 0, width: 0 },\n  { align: 'center', label: 'Center', alignmentOffset: 0, width: 0 },\n  { align: 'end', label: 'End', alignmentOffset: 0, width: 0 },\n  { align: 'start', label: 'Offset', alignmentOffset: 24, width: 140 },\n] as const\n\nexport default function TooltipAlignment() {\n  return (\n    <div\n      data-testid=\"example-tooltip-alignment\"\n      style={{\n        display: 'flex',\n        flexWrap: 'wrap',\n        justifyContent: 'space-between',\n        gap: 8,\n        paddingInline: 'var(--x-space-6)',\n      }}\n    >\n      {placements.map(({ align, label, alignmentOffset, width }) => {\n        const boxStyle = width > 0 ? { width } : undefined\n        return (\n          <Tooltip.Root key={label}>\n            <Tooltip.Trigger style={boxStyle}>{label}</Tooltip.Trigger>\n            <Tooltip.Content\n              side=\"top\"\n              align={align}\n              alignmentOffset={alignmentOffset}\n              style={boxStyle}\n            >\n              {`Aligned ${align}${alignmentOffset === 0 ? '' : ` with a ${alignmentOffset}px offset`}.`}\n            </Tooltip.Content>\n          </Tooltip.Root>\n        )\n      })}\n    </div>\n  )\n}\n"
         },
         {
           "id": "edge",

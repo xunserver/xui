@@ -29,7 +29,7 @@ examples:
     description: Use side to place the hint above, right, below, or left of the trigger.
   - id: alignment
     title: Alignment and offset
-    description: Use align and alignmentOffset to adjust where the hint points.
+    description: Use align for placement and a start alignment with alignmentOffset to demonstrate a 24px offset.
   - id: edge
     title: Edge avoidance
     description: Show a long hint at the leading and trailing edges and keep the arrow inside the trigger after shift or flip.

@@ -29,7 +29,7 @@ examples:
     description: Use side to place the hint above, right, below, or left of the trigger.
   - id: alignment
     title: Alignment and offset
-    description: Use align and alignmentOffset to adjust where the hint points.
+    description: Use align for placement and a start alignment with alignmentOffset to demonstrate a 24px offset.
   - id: edge
     title: Edge avoidance
     description: Show a long hint at the leading and trailing edges and keep the arrow inside the trigger after shift or flip.
@@ -234,7 +234,7 @@ export default function TooltipSides() {
 
 ### Alignment and offset
 
-Use align and alignmentOffset to adjust where the hint points.
+Use align for placement and a start alignment with alignmentOffset to demonstrate a 24px offset.
 
 Published source: [`docs/examples/tooltip/alignment.tsx`](../examples/tooltip/alignment.tsx).
 
@@ -242,10 +242,10 @@ Published source: [`docs/examples/tooltip/alignment.tsx`](../examples/tooltip/al
 import { Tooltip } from '@xunserver/xui'
 
 const placements = [
-  { align: 'start', label: 'Start', alignmentOffset: 0 },
-  { align: 'center', label: 'Center', alignmentOffset: 0 },
-  { align: 'end', label: 'End', alignmentOffset: 0 },
-  { align: 'center', label: 'Offset', alignmentOffset: 24 },
+  { align: 'start', label: 'Start', alignmentOffset: 0, width: 0 },
+  { align: 'center', label: 'Center', alignmentOffset: 0, width: 0 },
+  { align: 'end', label: 'End', alignmentOffset: 0, width: 0 },
+  { align: 'start', label: 'Offset', alignmentOffset: 24, width: 140 },
 ] as const
 
 export default function TooltipAlignment() {
@@ -260,14 +260,22 @@ export default function TooltipAlignment() {
         paddingInline: 'var(--x-space-6)',
       }}
     >
-      {placements.map(({ align, label, alignmentOffset }) => (
-        <Tooltip.Root key={label}>
-          <Tooltip.Trigger>{label}</Tooltip.Trigger>
-          <Tooltip.Content side="top" align={align} alignmentOffset={alignmentOffset}>
-            {`Aligned ${align}${alignmentOffset === 0 ? '' : ` with a ${alignmentOffset}px offset`}.`}
-          </Tooltip.Content>
-        </Tooltip.Root>
-      ))}
+      {placements.map(({ align, label, alignmentOffset, width }) => {
+        const boxStyle = width > 0 ? { width } : undefined
+        return (
+          <Tooltip.Root key={label}>
+            <Tooltip.Trigger style={boxStyle}>{label}</Tooltip.Trigger>
+            <Tooltip.Content
+              side="top"
+              align={align}
+              alignmentOffset={alignmentOffset}
+              style={boxStyle}
+            >
+              {`Aligned ${align}${alignmentOffset === 0 ? '' : ` with a ${alignmentOffset}px offset`}.`}
+            </Tooltip.Content>
+          </Tooltip.Root>
+        )
+      })}
     </div>
   )
 }

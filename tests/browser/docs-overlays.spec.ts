@@ -746,3 +746,80 @@ test.describe('round-three follow-up fixes', () => {
     }
   })
 })
+
+test.describe('P5 round three tooltip alignment offset example', () => {
+  test('alignment Offset renders a real 24px alignmentOffset from start alignment and declares it accurately', async ({
+    page,
+  }) => {
+    test.setTimeout(180_000)
+    for (const prefix of ['', '/en']) {
+      for (const theme of ['trading-dark', 'trading-light'] as const) {
+        for (const viewport of [
+          { width: 1440, height: 900 },
+          { width: 390, height: 844 },
+        ]) {
+          await prepare(page, theme)
+          await page.setViewportSize(viewport)
+          await page.goto(`${prefix}/components/tooltip/`)
+          await page.waitForLoadState('load')
+          const frame = example(page, 'tooltip', 'alignment')
+          await frame.scrollIntoViewIfNeeded()
+          const rel: Record<string, number> = {}
+          const leftRel: Record<string, number> = {}
+          let declaredOffset = 0
+          for (const label of ['Start', 'Center', 'End', 'Offset'] as const) {
+            const trigger = frame.getByRole('button', { name: label, exact: true })
+            await trigger.focus()
+            await trigger.hover()
+            const tooltip = page.getByRole('tooltip')
+            await expect(tooltip).toBeVisible()
+            const text = (await tooltip.innerText()).trim()
+            const align = await tooltip.getAttribute('data-align')
+            if (label === 'Offset') {
+              expect(text, `${prefix || '/'} ${theme} ${viewport.width} Offset text`).toBe(
+                'Aligned start with a 24px offset.',
+              )
+              expect(align, `${prefix || '/'} ${theme} ${viewport.width} Offset align`).toBe(
+                'start',
+              )
+              declaredOffset = Number(/with a (\d+)px offset/.exec(text)?.[1])
+              expect(declaredOffset, `${prefix || '/'} ${theme} ${viewport.width} declared`).toBe(
+                24,
+              )
+            } else {
+              expect(text, `${prefix || '/'} ${theme} ${viewport.width} ${label} text`).toBe(
+                `Aligned ${label.toLowerCase()}.`,
+              )
+              expect(align, `${prefix || '/'} ${theme} ${viewport.width} ${label} align`).toBe(
+                label.toLowerCase(),
+              )
+            }
+            const triggerBox = await trigger.boundingBox()
+            const tooltipBox = await tooltip.boundingBox()
+            expect(triggerBox).not.toBeNull()
+            expect(tooltipBox).not.toBeNull()
+            rel[label] =
+              tooltipBox!.x +
+              tooltipBox!.width / 2 -
+              (triggerBox!.x + triggerBox!.width / 2)
+            leftRel[label] = tooltipBox!.x - triggerBox!.x
+            await page.keyboard.press('Escape')
+            await expect(tooltip).toBeHidden()
+          }
+          const label = `${prefix || '/'} ${theme} ${viewport.width}`
+          expect(rel.Start, `${label} Start alignment`).toBeGreaterThan(5)
+          expect(Math.abs(rel.Center), `${label} Center alignment`).toBeLessThan(1)
+          expect(rel.End, `${label} End alignment`).toBeLessThan(-5)
+          expect(
+            Math.abs(rel.Offset - rel.Center - declaredOffset),
+            `${label} Offset tooltip shifts the declared ${declaredOffset}px from Center`,
+          ).toBeLessThanOrEqual(0.5)
+          expect(
+            Math.abs(leftRel.Offset - leftRel.Start - declaredOffset),
+            `${label} Offset edge is the declared ${declaredOffset}px from Start`,
+          ).toBeLessThanOrEqual(1)
+        }
+      }
+    }
+  })
+})
