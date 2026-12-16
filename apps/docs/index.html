@@ -54,26 +54,42 @@
   <body>
     <div id="root"></div>
     <script>
-      // Keep the prerendered theme toggle consistent with the inline theme
-      // restored in <head>, whether or not the client bundle can hydrate.
+      // Keep the prerendered theme and density toggles consistent with the
+      // inline preferences restored in <head>, whether or not the client
+      // bundle can hydrate.
       (function () {
         try {
           var root = document.documentElement
           var toggle = document.querySelector('[data-testid="docs-theme-toggle"]')
-          if (!toggle) return
-          var isLight = root.dataset.xTheme === 'trading-light'
-          var label = toggle.getAttribute(
-            isLight ? 'data-theme-next-dark' : 'data-theme-next-light',
-          )
-          var action = toggle.getAttribute('data-theme-action')
-          var text = toggle.querySelector('.x-site-toggle-label')
-          if (!label || !action || !text) return
-          text.textContent = label
-          toggle.setAttribute('aria-label', label + ' — ' + action)
-          toggle.setAttribute('title', label + ' — ' + action)
-          toggle.setAttribute('aria-pressed', isLight ? 'true' : 'false')
+          if (toggle) {
+            var isLight = root.dataset.xTheme === 'trading-light'
+            var label = toggle.getAttribute(
+              isLight ? 'data-theme-next-dark' : 'data-theme-next-light',
+            )
+            var action = toggle.getAttribute('data-theme-action')
+            var text = toggle.querySelector('.x-site-toggle-label')
+            if (label && action && text) {
+              text.textContent = label
+              toggle.setAttribute('aria-label', label + ' — ' + action)
+              toggle.setAttribute('title', label + ' — ' + action)
+              toggle.setAttribute('aria-pressed', isLight ? 'true' : 'false')
+            }
+          }
+          var densityToggle = document.querySelector('[data-testid="docs-density-toggle"]')
+          if (densityToggle) {
+            var density = root.dataset.xDensity
+            if (density !== 'compact' && density !== 'comfortable') density = 'default'
+            var densityLabel = densityToggle.getAttribute('data-x-density-label-' + density)
+            var densityAction = densityToggle.getAttribute('data-x-density-action')
+            var densityText = densityToggle.querySelector('.x-site-toggle-label')
+            if (densityLabel && densityAction && densityText) {
+              densityText.textContent = densityLabel
+              densityToggle.setAttribute('aria-label', densityLabel + ' — ' + densityAction)
+              densityToggle.setAttribute('title', densityLabel + ' — ' + densityAction)
+            }
+          }
         } catch (error) {
-          // Keep the static dark default if the DOM cannot be updated.
+          // Keep the static defaults if the DOM cannot be updated.
         }
       })()
     </script>

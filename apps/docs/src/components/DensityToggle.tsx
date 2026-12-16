@@ -67,6 +67,10 @@ export function DensityToggle({ lang }: { lang: Lang }) {
       aria-label={`${label} — ${strings.densityToggleLabel}`}
       title={`${label} — ${strings.densityToggleLabel}`}
       data-testid="docs-density-toggle"
+      data-x-density-action={strings.densityToggleLabel}
+      data-x-density-label-compact={`${strings.densityLabel}${strings.labelSeparator}${labelFor('compact', lang)}`}
+      data-x-density-label-default={`${strings.densityLabel}${strings.labelSeparator}${labelFor('default', lang)}`}
+      data-x-density-label-comfortable={`${strings.densityLabel}${strings.labelSeparator}${labelFor('comfortable', lang)}`}
     >
       <DensityIcon />
       <span className="x-site-toggle-label">{label}</span>

@@ -371,3 +371,30 @@ test.describe('P5 review group 2 regressions', () => {
     }
   })
 })
+
+
+test.describe('P5 review group 3 regressions', () => {
+  test('blocked main script still shows stored density in the static toggle label', async ({
+    page,
+  }) => {
+    for (const entry of [
+      { prefix: '', density: 'compact', lang: 'zh', label: '密度：紧凑', action: '切换密度' },
+      {
+        prefix: '/en',
+        density: 'comfortable',
+        lang: 'en',
+        label: 'Density: Comfortable',
+        action: 'Toggle density',
+      },
+    ] as const) {
+      await setPreferences(page, { density: entry.density, lang: entry.lang })
+      await page.route('**/assets/*.js', (route) => route.abort())
+      await page.goto(`${entry.prefix}/`, { waitUntil: 'domcontentloaded' })
+      await expect(page.locator('html')).toHaveAttribute('data-x-density', entry.density)
+      const toggle = page.getByTestId('docs-density-toggle')
+      await expect(toggle.locator('.x-site-toggle-label')).toHaveText(entry.label)
+      await expect(toggle).toHaveAttribute('aria-label', `${entry.label} — ${entry.action}`)
+      await expect(toggle).toHaveAttribute('title', `${entry.label} — ${entry.action}`)
+    }
+  })
+})
