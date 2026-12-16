@@ -93,6 +93,7 @@
   border-radius: 0;
   max-height: 24rem;
   overflow: auto;
+  overflow-anchor: none;
   overscroll-behavior: contain;
   background: var(--x-surface-sunken);
   color: var(--x-foreground);
@@ -752,6 +753,7 @@
 .x-table-scroll {
   max-width: 100%;
   overflow-x: auto;
+  overflow-anchor: none;
   overscroll-behavior: contain;
   border: 1px solid var(--docs-divider);
   border-radius: var(--x-radius-surface);

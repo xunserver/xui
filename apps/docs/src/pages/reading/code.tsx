@@ -271,15 +271,27 @@ export function selectCodeContents(pre: HTMLElement | null, code: HTMLElement | 
 }
 
 export function handleCodeKeyDown(event: KeyboardEvent<HTMLPreElement>): void {
-  if (event.altKey || event.ctrlKey || event.metaKey) return
-  if (event.key !== 'Home' && event.key !== 'End') return
+  if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
+  if (
+    event.key !== 'Home' &&
+    event.key !== 'End' &&
+    event.key !== 'ArrowLeft' &&
+    event.key !== 'ArrowRight'
+  ) {
+    return
+  }
   const element = event.currentTarget
   if (element.scrollWidth <= element.clientWidth + 1) return
   event.preventDefault()
+  const max = element.scrollWidth - element.clientWidth
   if (event.key === 'Home') {
     element.scrollLeft = 0
+  } else if (event.key === 'End') {
+    element.scrollLeft = max
+  } else if (event.key === 'ArrowRight') {
+    element.scrollLeft = Math.min(max, element.scrollLeft + 40)
   } else {
-    element.scrollLeft = element.scrollWidth - element.clientWidth
+    element.scrollLeft = Math.max(0, element.scrollLeft - 40)
   }
 }
 
