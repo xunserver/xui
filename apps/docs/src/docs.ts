@@ -1,4 +1,5 @@
 import manifestJson from './generated/manifest.json'
+import corePackageJson from '../../../packages/xui/package.json'
 import { examples } from './generated/examples'
 import { llmsEnText, llmsText } from './generated/llms'
 import type { Lang } from './router'
@@ -111,6 +112,115 @@ export const manifest = manifestJson as Manifest
 export const llms = llmsText
 export const llmsEn = llmsEnText
 
+export const DENSITIES = ['compact', 'default', 'comfortable'] as const
+export type Density = (typeof DENSITIES)[number]
+
+export interface CategoryFact {
+  category: string
+  entries: number
+  core: number
+  examples: number
+}
+
+export interface SiteFacts {
+  packageName: string
+  version: string
+  releaseStage: string
+  sourceHash: string
+  coreComponents: number
+  totalEntries: number
+  exampleCount: number
+  tokenCount: number
+  officialThemes: string[]
+  densities: Density[]
+  dataGrid: {
+    package: string
+    version: string
+    stability: string
+    beta: boolean
+  }
+  categories: CategoryFact[]
+}
+
+const corePackageExports = ((corePackageJson as { exports?: Record<string, unknown> }).exports ??
+  {}) as Record<string, unknown>
+
+export function computeSiteFacts(
+  source: Manifest = manifest,
+  packageExports: Record<string, unknown> = corePackageExports,
+): SiteFacts {
+  const exportedThemes = new Set<string>()
+  for (const key of Object.keys(packageExports)) {
+    const match = /^\.\/theme\/(trading-[a-z0-9-]+)\.css$/.exec(key)
+    if (match?.[1] !== undefined && match[1] !== 'company') exportedThemes.add(match[1])
+  }
+  const officialThemes = [...new Set(source.themes)].filter(
+    (theme) => theme !== 'company' && theme.startsWith('trading-') && exportedThemes.has(theme),
+  )
+
+  const isDataGrid = (component: DocComponent) => component.category === 'data-grid'
+  const isCore = (component: DocComponent) =>
+    !isDataGrid(component) && component.package === source.core.package
+
+  const categories = CATEGORY_ORDER.map((category) => {
+    const entries = source.components.filter((component) => component.category === category)
+    return {
+      category,
+      entries: entries.length,
+      core: entries.filter(isCore).length,
+      examples: entries.reduce((total, component) => total + component.examples.length, 0),
+    }
+  }).filter((entry) => entry.entries > 0)
+
+  return {
+    packageName: source.core.package,
+    version: source.core.version,
+    releaseStage: source.releaseStage,
+    sourceHash: source.sourceHash,
+    coreComponents: source.components.filter(isCore).length,
+    totalEntries: source.components.length,
+    exampleCount: source.components.reduce(
+      (total, component) => total + component.examples.length,
+      0,
+    ),
+    tokenCount: source.tokens.length,
+    officialThemes,
+    densities: [...DENSITIES],
+    dataGrid: {
+      package: source.dataGrid.package,
+      version: source.dataGrid.version,
+      stability: source.dataGrid.stability,
+      beta: source.dataGrid.stability === 'beta',
+    },
+    categories,
+  }
+}
+
+export const SHOWCASE_CATEGORY_ANCHORS = {
+  actions: 'controls',
+  forms: 'p1-components',
+  overlays: 'overlays',
+  feedback: 'p2-feedback',
+  navigation: 'navigation',
+  desktop: 'desktop',
+  display: 'display',
+  table: 'data',
+  'data-grid': 'grid',
+  overlay: 'overlays',
+  data: 'data',
+  utility: 'tools',
+} as const
+
+export function showcaseAnchorForCategory(category: string): string | undefined {
+  return (SHOWCASE_CATEGORY_ANCHORS as Record<string, string>)[category]
+}
+
+export function showcaseCategoryPath(lang: Lang, category: string): string | undefined {
+  const anchor = showcaseAnchorForCategory(category)
+  if (anchor === undefined) return undefined
+  return `${lang === 'en' ? '/en' : ''}/design-system/#${anchor}`
+}
+
 export const CATEGORY_LABELS: Record<Lang, Record<string, string>> = {
   zh: {
     actions: '操作',
@@ -139,6 +249,8 @@ export const CATEGORY_LABELS: Record<Lang, Record<string, string>> = {
 }
 
 export const CATEGORY_ORDER = Object.keys(CATEGORY_LABELS.en)
+
+export const siteFacts: SiteFacts = computeSiteFacts()
 
 interface RawFragment {
   source: string
@@ -280,11 +392,11 @@ export function exampleSource(slug: string, id: string): string | null {
 }
 
 export function componentCount(): number {
-  return manifest.components.length
+  return siteFacts.totalEntries
 }
 
 export function coreComponentCount(): number {
-  return manifest.components.filter((component) => component.package === '@xunserver/xui').length
+  return siteFacts.coreComponents
 }
 
 function searchText(component: DocComponent): string {
