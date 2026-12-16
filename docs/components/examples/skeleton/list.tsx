@@ -18,6 +18,7 @@ export default function SkeletonList() {
   return (
     <div
       data-testid="example-skeleton-list"
+      role="status"
       aria-busy="true"
       aria-label={t.label}
       style={{ display: 'grid', gap: 10, maxWidth: 420 }}

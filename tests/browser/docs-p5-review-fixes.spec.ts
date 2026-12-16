@@ -258,4 +258,30 @@ test.describe('P5 review group 2 regressions', () => {
       expect(axe.violations, `${path} axe violations`).toEqual([])
     }
   })
+
+  test('Skeleton examples expose loading status on allowed roles and pass full axe', async ({
+    page,
+  }) => {
+    for (const [path, label] of [
+      ['/components/skeleton/', '正在加载记录'],
+      ['/en/components/skeleton/', 'Loading records'],
+    ] as const) {
+      await page.goto(path)
+      for (const testid of ['example-skeleton-card', 'example-skeleton-list']) {
+        const frame = page.getByTestId(testid)
+        await expect(frame).toHaveAttribute('role', 'status')
+        await expect(frame).toHaveAttribute('aria-busy', 'true')
+      }
+      await expect(page.getByTestId('example-skeleton-card')).toHaveAttribute(
+        'aria-label',
+        /Loading position/,
+      )
+      await expect(page.getByTestId('example-skeleton-list')).toHaveAttribute(
+        'aria-label',
+        label,
+      )
+      const axe = await new AxeBuilder({ page }).analyze()
+      expect(axe.violations, `${path} axe violations`).toEqual([])
+    }
+  })
 })
