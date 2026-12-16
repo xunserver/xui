@@ -220,7 +220,7 @@ test('serves the bundled Chinese font and OFL license under /xui/', async ({ pag
 
 test('the live demo loads in the site iframe and remains interactive', async ({ page }) => {
   await page.goto('live-demo/')
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Trading terminal')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('模拟交易终端')
   await expect(page.getByTestId('demo-frame')).toHaveAttribute('src', /\/xui\/demo\/$/)
   const frame = page.frameLocator('[data-testid="demo-frame"]')
   await expect(frame.getByTestId('terminal-root')).toBeVisible()
@@ -677,7 +677,7 @@ test('language toggle replaces only the language segment on page, guide, demo, a
     { from: 'en/guides/ai/', to: '/xui/guides/ai/', heading: 'AI 指南' },
     { from: 'design-system/', to: '/xui/en/design-system/', heading: 'Design system' },
     { from: 'en/design-system/', to: '/xui/design-system/', heading: '设计系统' },
-    { from: 'live-demo/', to: '/xui/en/live-demo/', heading: 'Trading terminal' },
+    { from: 'live-demo/', to: '/xui/en/live-demo/', heading: 'Simulated trading terminal' },
   ]) {
     await page.goto(entry.from)
     await page.getByTestId('docs-language-toggle').click()
