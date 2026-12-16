@@ -8,7 +8,13 @@ function Boundary({ pageCount, siblingCount, start }: { pageCount: number; sibli
       <small>
         pageCount={pageCount} siblingCount={siblingCount} page={page}
       </small>
-      <Pagination page={page} pageCount={pageCount} siblingCount={siblingCount} onPageChange={setPage} />
+      <Pagination
+        page={page}
+        pageCount={pageCount}
+        siblingCount={siblingCount}
+        onPageChange={setPage}
+        label={`Pagination: pageCount ${pageCount}, siblingCount ${siblingCount}, page ${start}`}
+      />
     </div>
   )
 }

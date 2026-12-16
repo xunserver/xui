@@ -284,4 +284,21 @@ test.describe('P5 review group 2 regressions', () => {
       expect(axe.violations, `${path} axe violations`).toEqual([])
     }
   })
+
+  test('Pagination detail examples have distinct landing names and pass full axe', async ({
+    page,
+  }) => {
+    for (const path of ['/components/pagination/', '/en/components/pagination/']) {
+      await page.goto(path)
+      const labels = await page
+        .locator('.x-pagination[aria-label]')
+        .evaluateAll((elements) =>
+          elements.map((element) => element.getAttribute('aria-label') ?? ''),
+        )
+      expect(labels.length, `${path} pagination nav count`).toBeGreaterThanOrEqual(8)
+      expect(new Set(labels).size, `${path} unique pagination labels`).toBe(labels.length)
+      const axe = await new AxeBuilder({ page }).analyze()
+      expect(axe.violations, `${path} axe violations`).toEqual([])
+    }
+  })
 })
