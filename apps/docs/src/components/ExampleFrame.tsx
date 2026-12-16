@@ -112,16 +112,6 @@ export function ExampleFrame({
           <h3>{title}</h3>
           {description ? <p>{description}</p> : null}
         </div>
-        {resetAvailable ? (
-          <button
-            type="button"
-            className="x-example-reset"
-            data-testid={`docs-reset-${slug}-${id}`}
-            onClick={() => setInstanceKey((value) => value + 1)}
-          >
-            {reading.resetExample}
-          </button>
-        ) : null}
       </header>
       <div
         className={`docs-example-render x-example-preview${wide ? ' x-example-preview--wide' : ''}`}
@@ -148,7 +138,6 @@ export function ExampleFrame({
           }}
           disabled={source === null}
           data-testid={copyTestId}
-          aria-label={`${feedback.copied ? strings.copied : strings.copyCode}: ${title}`}
         >
           {feedback.copied ? strings.copied : strings.copyCode}
         </button>
@@ -181,6 +170,16 @@ export function ExampleFrame({
             <p className="docs-muted x-example-no-source">{strings.noExamples}</p>
           )}
         </div>
+        {resetAvailable ? (
+          <button
+            type="button"
+            className="x-example-reset"
+            data-testid={`docs-reset-${slug}-${id}`}
+            onClick={() => setInstanceKey((value) => value + 1)}
+          >
+            {reading.resetExample}
+          </button>
+        ) : null}
         <span
           className="docs-visually-hidden x-code-status"
           role={feedback.copied ? 'status' : undefined}

@@ -311,7 +311,7 @@
 
 .x-example .docs-example-source.x-example-source {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto auto;
   align-items: center;
   gap: 8px 12px;
   padding: 10px 14px;
@@ -321,7 +321,20 @@
 }
 
 .x-example-source .x-source-details {
+  grid-column: 1;
+  grid-row: 1;
   min-width: 0;
+}
+
+.x-example-source .x-example-copy {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.x-example-source .x-example-reset {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: end;
 }
 
 .x-example-source .x-source-summary {
@@ -363,6 +376,7 @@
 
 .x-example .docs-example-source-panel.x-example-source-panel {
   grid-column: 1 / -1;
+  grid-row: 2;
   min-width: 0;
 }
 
@@ -411,6 +425,22 @@
 @media (max-width: 700px) {
   .x-example .docs-example-render.x-example-preview {
     padding: 16px;
+  }
+}
+
+@media (max-width: 600px) {
+  .x-example .docs-example-source.x-example-source {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .x-example-source .x-example-reset {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: start;
+  }
+
+  .x-example .docs-example-source-panel.x-example-source-panel {
+    grid-row: 3;
   }
 }
 
