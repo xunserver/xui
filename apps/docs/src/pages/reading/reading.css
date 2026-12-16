@@ -1,0 +1,195 @@
+/* P5 reading surfaces: code, examples, and Markdown share one restrained
+   language driven by the published semantic tokens. */
+
+.docs-code-block.x-code-block {
+  margin-block: var(--x-space-3);
+  border: 1px solid var(--docs-divider);
+  border-radius: var(--x-radius-surface);
+  background: var(--x-surface-sunken);
+  box-shadow: none;
+  overflow: hidden;
+}
+
+.x-code-block .x-code-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--x-space-2);
+  min-height: 34px;
+  padding: 4px 8px 4px 12px;
+  border-bottom: 1px solid var(--docs-divider);
+  background: var(--x-surface);
+}
+
+.x-code-identity {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.x-code-block .x-code-label {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--x-muted-foreground);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-overflow: ellipsis;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+.x-code-language {
+  flex: 0 0 auto;
+  padding: 1px 6px;
+  border: 1px solid var(--docs-divider);
+  border-radius: var(--x-radius-xs);
+  background: var(--x-surface-sunken);
+  color: var(--x-muted-foreground);
+  font-family: var(--docs-font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.x-copy-button {
+  min-height: 28px;
+  padding-inline: 10px;
+  border: 1px solid var(--docs-divider);
+  border-radius: var(--x-radius-control);
+  background: var(--x-surface);
+  color: var(--x-foreground);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color var(--x-duration-fast) var(--x-ease-standard),
+    border-color var(--x-duration-fast) var(--x-ease-standard),
+    color var(--x-duration-fast) var(--x-ease-standard);
+}
+
+.x-copy-button:hover {
+  border-color: var(--x-border-strong);
+  background: color-mix(in srgb, var(--x-muted) 68%, var(--x-surface));
+}
+
+.x-copy-button:focus-visible,
+.x-example-reset:focus-visible,
+.x-source-summary:focus-visible {
+  outline: 2px solid var(--x-focus-ring);
+  outline-offset: 2px;
+}
+
+.x-code-pre {
+  display: flex;
+  align-items: flex-start;
+  margin: 0;
+  padding: 12px 0 14px;
+  border: 0;
+  border-radius: 0;
+  max-height: 24rem;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--x-surface-sunken);
+  color: var(--x-foreground);
+  font-family: var(--docs-font-mono);
+  font-size: 12.5px;
+  line-height: 1.6;
+  tab-size: 2;
+  white-space: pre;
+  scrollbar-color: var(--docs-divider) transparent;
+  scrollbar-width: thin;
+}
+
+.x-code-pre:focus-visible {
+  outline: 2px solid var(--x-focus-ring);
+  outline-offset: -2px;
+}
+
+.x-code-gutter {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  flex: 0 0 auto;
+  align-self: stretch;
+  min-width: 2.4em;
+  padding: 0 10px 0 12px;
+  background: var(--x-surface-sunken);
+  box-shadow: inset -1px 0 0 var(--docs-divider);
+  color: var(--x-muted-foreground);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  user-select: none;
+  -webkit-user-select: none;
+  pointer-events: none;
+  white-space: pre;
+}
+
+.x-code-pre .x-code-code {
+  display: block;
+  flex: 0 0 auto;
+  min-width: max-content;
+  padding: 0 16px 0 12px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  white-space: pre;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.x-code-token--comment {
+  color: var(--x-muted-foreground);
+  font-style: italic;
+}
+
+.x-code-token--keyword,
+.x-code-token--tag,
+.x-code-token--at-rule {
+  color: var(--x-info);
+}
+
+.x-code-token--string {
+  color: var(--x-success);
+}
+
+.x-code-token--number {
+  color: var(--x-warning);
+}
+
+.x-code-error {
+  display: grid;
+  gap: 2px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--docs-divider);
+  background: var(--x-surface);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.x-code-error p {
+  margin: 0;
+}
+
+.x-code-error > p:first-child {
+  color: var(--x-danger);
+  font-weight: 600;
+}
+
+.x-code-error-hint {
+  color: var(--x-muted-foreground);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .x-copy-button,
+  .x-example-reset {
+    transition-duration: 0.01ms !important;
+  }
+}
