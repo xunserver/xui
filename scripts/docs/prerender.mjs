@@ -15,15 +15,11 @@ const manifest = JSON.parse(readFileSync(path.join(publicDirectory, 'components.
 const { zh: zhRoutes, en: enRoutes } = docRoutes(
   manifest.components.map((component) => component.slug),
 )
-const routes = [...zhRoutes, ...enRoutes]
+const notFoundRoutes = ['/404/', '/en/404/']
+const routes = [...zhRoutes, ...enRoutes, ...notFoundRoutes]
 
 function routeLang(route) {
   return route === '/en' || route.startsWith('/en/') ? 'en' : 'zh'
-}
-
-function assetPrefix(route) {
-  const segments = route.split('/').filter((segment) => segment.length > 0)
-  return segments.map(() => '../').join('')
 }
 
 function outputFile(route) {
@@ -31,19 +27,22 @@ function outputFile(route) {
   return path.join(dist, route.replace(/^\//, ''), 'index.html')
 }
 
+const siteBase = (() => {
+  const requested = process.env.X_SITE_BASE ?? '/'
+  const leading = requested.startsWith('/') ? requested : `/${requested}`
+  return leading.endsWith('/') ? leading : `${leading}/`
+})()
+
 function inject(template, route, html, title) {
-  const prefix = assetPrefix(route)
   const lang = routeLang(route)
   const isHome = route === '/' || route === '/en/'
   let document = template
     .replace(/<html lang="[^"]*"/, `<html lang="${lang === 'zh' ? 'zh-CN' : 'en'}"`)
     .replace(/data-x-lang="[^"]*"/, `data-x-lang="${lang}"`)
     .replace(/data-x-home="[^"]*"/, `data-x-home="${isHome ? '1' : '0'}"`)
+    .replace(/data-x-route="[^"]*"/, `data-x-route="${route}"`)
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(title)}</title>`)
-    .replaceAll('href="./assets/', `href="./${prefix}assets/`)
-    .replaceAll('src="./assets/', `src="./${prefix}assets/`)
-    .replaceAll('href="/assets/', `href="${prefix}assets/`)
-    .replaceAll('src="/assets/', `src="${prefix}assets/`)
+    .replace(/(src|href)="(?:\/|\.\/)?assets\//g, `$1="${siteBase}assets/`)
   const description =
     lang === 'zh'
       ? 'XUI 中文文档：公开 React 组件、生成的属性表、经过测试的示例，以及机器可读的组件清单。'
