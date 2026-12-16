@@ -138,6 +138,15 @@ describe('component search', () => {
     expect(searchComponents('@xunserver/xui', 'zh', constructed).map((c) => c.slug)).toEqual([
       'alpha',
     ])
+    expect(
+      searchComponents('@xunserver/xui', 'zh', [
+        constructedComponent({
+          slug: 'root-path-only',
+          imports: ['@xunserver/xui/data-grid'],
+          importPath: '@xunserver/xui',
+        }),
+      ]),
+    ).toEqual([])
     expect(searchComponents('@xunserver/xui/grid', 'zh', constructed)).toEqual([])
     expect(
       searchComponents('@xunserver/xui/grid', 'zh', [

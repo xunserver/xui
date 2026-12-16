@@ -25,6 +25,7 @@ const { loadConfigFromFile } = (await import(
     configEnv: { command: 'serve' | 'build'; mode: string },
     configFile?: string,
     configRoot?: string,
+    logLevel?: 'info' | 'warn' | 'error' | 'silent',
   ) => Promise<{ config: { define?: Record<string, string> } } | null>
 }
 
@@ -83,7 +84,12 @@ describe('docs build time', () => {
       )
 
       await expect(
-        loadConfigFromFile({ command: 'build', mode: 'production' }, configFile, configRoot),
+        loadConfigFromFile(
+          { command: 'build', mode: 'production' },
+          configFile,
+          configRoot,
+          'silent',
+        ),
       ).rejects.toThrow(/X_DOCS_BUILD_TIME/)
 
       process.env[BUILD_TIME_ENV] = '2026-12-16T01:02:03.456Z'

@@ -418,6 +418,10 @@ export function searchText(component: DocComponent): string {
 }
 
 function matchesImportSpecifier(component: DocComponent, specifier: string): boolean {
+  const isPackageRoot = specifier.slice(1).split('/').length === 2
+  if (isPackageRoot) {
+    return component.imports.some((entry) => entry.toLowerCase() === specifier)
+  }
   if (component.importPath.toLowerCase() === specifier) return true
   return component.imports.some((entry) => entry.toLowerCase() === specifier)
 }
