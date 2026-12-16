@@ -386,7 +386,7 @@ test.describe('docs site', () => {
   })
 
   test('searches component navigation by Chinese and English keywords', async ({ page }) => {
-    await page.goto('/components/')
+    await page.goto('/components/button/')
     const search = page.getByTestId('docs-nav-search')
     await search.fill('按钮')
     await expect(page.getByTestId('nav-button')).toBeVisible()

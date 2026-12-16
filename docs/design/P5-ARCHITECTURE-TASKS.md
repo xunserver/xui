@@ -139,3 +139,25 @@ F06 在 docs/release/p5/ 建索引，列产品 SHA、构建 UTC、sourceHash、�
 ## 10. 本次交付边界
 
 仅规划，未实施或判定验收通过。六项决定按 #82 评论执行，取代需求稿末尾建议。实际 registry 版本、托管 MIME 与单文件 404 禁脚本表现均需留实测证据；若与目标冲突按影响上报，不自行降低标准。
+
+## F03 冻结接口
+
+F03 合入后，B（首页/目录）与 R（阅读/指南）并行期间不得修改公共文件；以下接口与选择器保持稳定，缺共享文案键统一由 F 在合并时串行补入 `apps/docs/src/i18n.ts`。
+
+### 布局容器与滚动契约
+
+- 根容器：`.docs-shell`，并带 `data-layout="home|catalog|reading|wide|missing"` 与 `data-mobile-open="false|true"`；首页无侧栏与组件树，目录无侧栏，阅读（component/guide）有 `.docs-sidebar` 独立滚动导航，宽工作区（design-system/live-demo）释放两侧且主区最大 1500px，缺页为 820px 主区 / 760px 内容单栏。
+- 主体：`main#main.docs-main` 是唯一主地标；页面内容沿用 `.docs-page`。阅读页分栏使用 `.docs-page-layout` + `.docs-toc`（ComponentPage 既有结构）。
+- 顶栏：`.docs-header`，品牌 `.docs-brand`/`[data-testid="docs-brand"]`，主导航 `.x-site-topnav`（`header-components`、`header-docs`、`header-playground`、`header-demo`、`header-github`），右侧 `.docs-header-actions`（AI 指南、manifest、语言、主题、密度、移动菜单按钮 `[data-testid="docs-mobile-nav"]`）。
+- 移动菜单：按钮 `[data-testid="docs-mobile-nav"]` 控制 `#docs-mobile-navigation`（阅读页为 `.docs-sidebar`，其余为 `.x-site-mobile-panel`），`aria-expanded` 与 `data-mobile-open` 同步；Escape 关闭并把焦点还给按钮；路由/语言变化、选择链接和关闭菜单清空 Nav 搜索查询。无 JS 时 `<noscript>` 样式展示同一导航。
+- 高度与留白：`--docs-header` 由 DocsShell 在挂载、字体就绪、尺寸变化时按真实 header 高度写回 `document.documentElement`；锚点滚动留白固定为 `--docs-header` + `--x-space-4`（App 与 TableOfContents 共用）。`--docs-sidebar` 在阅读布局为 248px、宽工作区为 64px（供 P3Workbench 宽度公式复用），`--docs-toc` 为 200px，`--docs-content` 为 900px。
+
+### 共享组件与文案
+
+- `i18n.ts` 的 `UiStrings` 保留全部既有键；F03 新增共享键：`primaryNavLabel`、`navComponents`、`navDocs`、`playground`、`github`、`menuToggle`、`menuClose`、`clearSearch`、`searchResults(count)`、`footerNavLabel`、`footerCompose`、`footerDocsLinks`。B/R 的新页面文案放各自 `pages/brand/`、`pages/reading/` 私有字典，不改公共 `i18n.ts`。
+- `CodeBlock` 调用签名冻结：`{ code, label, copyLabel, copiedLabel, testId }`；R01 可复用内部实现但保持原调用兼容。
+- `TableOfContents` 签名冻结：`{ items: TocItem[]; lang: Lang }`，`TocItem = { id: string; label: string }`；活动态 `aria-current="location"`，滚动监听按 `--docs-header` + `--x-space-4` 计算，不读取页面私有偏移。
+- 偏好控件：`ThemeToggle`/`DensityToggle` 保持 `data-testid="docs-theme-toggle"`、`docs-density-toggle` 与 `aria-pressed`/当前标签语义，密度合法值复用 `docs.ts` 的 `DENSITIES`；`LanguageToggle` 保持 `data-testid="docs-language-toggle"` 与 `class="docs-header-link docs-language-toggle"`。
+- 搜索界面：Nav 唯一实例由 DocsShell 在阅读侧栏或移动面板中渲染，保持 `data-testid="docs-nav-search"`、`docs-nav-search-clear`、`docs-nav-search-status`、`nav-category-*`、`nav-<slug>`、`nav-demo`、`nav-design-system`；搜索状态由 Nav 自持，路由/语言/关闭菜单时清空，计数为 `searchComponents` 结果数。
+- 事实与搜索接口沿用 F01：`docs.ts` 导出的 `manifest`、`siteFacts`/`computeSiteFacts`、`DENSITIES`、`searchComponents`/`searchText`、`searchComponents` 第三参数可选组件数组；`site-facts.ts` 的安装片段与版本事实；展厅分类到锚点映射为 `SHOWCASE_CATEGORY_ANCHORS`、`showcaseAnchorForCategory`、`showcaseCategoryPath`（actions→controls、forms→p1-components、overlays/overlay→overlays、feedback→p2-feedback、navigation→navigation、desktop→desktop、display→display、table/data→data、utility→tools、data-grid→grid）。
+- 视觉边界：新站点样式名使用 `x-` 前缀，公开 XUI 控件外观不在站点样式内覆盖；首页营销装饰仅限 `.docs-shell[data-layout='home']`；页面私有样式放 `pages/brand/` 与 `pages/reading/` 并由页面导入。
