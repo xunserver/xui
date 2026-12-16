@@ -405,6 +405,8 @@
   font-family: var(--docs-font-mono);
   font-size: 11.5px;
   line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 .x-playground-code:focus-visible {
