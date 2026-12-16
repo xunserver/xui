@@ -35,7 +35,8 @@
 
 - 产品修复冻结提交：`9199af8e04c067e342cc641d86d85bba49ab1085`（`feat/p5-site`）；修复前 F06 产品冻结：`3b878ba76f46a02558e7db1f101c4f7a8934b519`；基线：`906f41f7`。
 - 代码改动范围：站点应用层 `apps/docs/src/**`、`apps/docs/index.html`、`apps/docs/vite.config.ts`、站点构建/组装脚本 `scripts/docs/prerender.mjs`、`scripts/site/assemble.mjs`、终端示例应用层 `examples/trading-terminal/src/domain/OrderEntry.tsx`、任务书 `docs/design/P5-ARCHITECTURE-TASKS.md`、测试 `tests/browser/**`、`tests/site/**`。未修改 `packages/xui` 公开组件/公开类型/DataGrid 引擎/公开 CSS；未删除组件、示例、Props、旧路由/锚点、英文版或测试；未放宽阈值/跳过测试。
-- §8 复跑结果与日志：见 `README.md` 的「评审修复后 §8 复跑」章节（`/var/tmp/xui-p5-fix-51373caf/logs/`）。
+- 提交范围：`3b878ba7..9199af8e` 共 24 个提交，其中 `632cc8de` 为 F06 证据索引文档提交，`7c75a3c2..9199af8e` 共 23 个评审修复产品/测试提交；`85d438e7` 为之后仅改 `docs/release/p5/` 的证据索引提交。
+- §8 复跑结果与日志：2026-12-16 在 `85d438e7`（产品树同 `9199af8e`）上按 §8 依次重跑全部 11 条命令，全部 exit 0（`test:browser` 872 passed / 988 skipped，`test:docs` 202 passed，`verify` 988 passed，`test:visual` 19 passed / 16 skipped，`verify:release` 12 passed，`site:check` 42 passed），无新增产品修复提交；逐条原样结果与日志路径见 `README.md` 的「评审修复后 §8 复跑」章节（`/var/tmp/xui-p5-final-9199af8e/logs/`）。
 - 新回归测试文件：
   - `tests/browser/docs-p5-review-fixes.spec.ts`（#166/#167/#168/#174/#176/#177/#178/#180/#182/#184–#189 等 UI/样式/无障碍/数据属性回归）
   - `tests/browser/phase-8-consumer-parity.spec.ts`（#181 消费者对照）

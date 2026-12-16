@@ -2,7 +2,7 @@
 
 > **评审修复证据（产品提交 `9199af8e`）**
 > - 旧证据根 `/var/tmp/xui-p5-f06-evidence-3b878ba7/` 保留 F06 冻结 `3b878ba7` 的逐文件 SHA-256 清单与历史数据。
-> - 本轮新增证据根：`/var/tmp/xui-p5-fix-<提交号>/`（逐单实图与状态 JSON；如 `7c75a3c2`、`c68ee645`、`781a2af1`、`9bb6618e`、`c156de4c`、`16071b3c`、`d5de46dc`、`4ee729f7`、`c3eccdac`、`7c99ceb2`、`94d74caf`、`b478b941`、`4ae7679c`），性能复测证据根 `/var/tmp/xui-p5-fix-9199af8e/performance/`（或本次冻结对应复测目录，含 `summary.json/md`、5 轮 `raw/*.json`、`comparison.json/md`、脚本与日志），§8 日志归档 `/var/tmp/xui-p5-fix-51373caf/logs/`。
+> - 本轮新增证据根：`/var/tmp/xui-p5-fix-<提交号>/`（逐单实图与状态 JSON；如 `7c75a3c2`、`c68ee645`、`781a2af1`、`9bb6618e`、`c156de4c`、`16071b3c`、`d5de46dc`、`4ee729f7`、`c3eccdac`、`7c99ceb2`、`94d74caf`、`b478b941`、`4ae7679c`），性能复测证据根 `/var/tmp/xui-p5-fix-9199af8e/performance/`（或本次冻结对应复测目录，含 `summary.json/md`、5 轮 `raw/*.json`、`comparison.json/md`、脚本与日志），评审修复后 §8 复跑日志与本次重建产物统计归档 `/var/tmp/xui-p5-final-9199af8e/logs/` 与 `/var/tmp/xui-p5-final-9199af8e/site-stats.json`。
 > - 未重采的旧全量矩阵/扫描仍以 `3b878ba7` 为来源并在 `REVIEW-FIXES.md` 说明适用边界；本轮受影响页面的新实图、性能与原样验证命令逐项见 `REVIEW-FIXES.md` 与 issue 评论。
 
 证据根：`E = /var/tmp/xui-p5-f06-evidence-3b878ba7/`（大体积文件不入库；仅本文与 `EVIDENCE-MANIFEST.sha256` 入库）。

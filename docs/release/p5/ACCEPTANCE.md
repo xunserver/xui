@@ -145,9 +145,9 @@
 
 ### G03 AI 指南
 - URL：`/xui/guides/ai/`、`/xui/en/guides/ai/`；配置：zh/en × dark/light × default × 1440/390/320/200%，noJS，禁用后端。
-- 步骤/实际：解释公开类型/索引/Markdown/TSX 同源与三步指令；3 条指令可复制逐字比对；artifact 表与 5 类链接点击/直取响应类型正确（JSON/llms/MD/TSX/html）；不承诺自动正确；禁 JS 可读；生成全文 details 展开、无 JS 可见；面板 608px 内部滚动与页面滚动嵌套（实测数据见 README 第 5 节）；320/390 仅面板/代码局部滚动，页面无横向溢出。
+- 步骤/实际：解释公开类型/索引/Markdown/TSX 同源与三步指令；3 条指令可复制逐字比对；artifact 表与 5 类链接点击/直取响应类型正确（JSON/llms/MD/TSX/html）；不承诺自动正确；禁 JS 可读；生成全文 `details` 默认折叠、展开后进入正常文档流，无嵌套滚动（评审 #180/#184 已修，见 REVIEW-FIXES.md）；无 JS 原生展开可见；320/390 仅代码局部滚动，页面无横向溢出。
 - 证据：`docs-p5-r04.spec.ts`（AI guide 2 tests + responsiveness）；`E/nojs/guides-ai.png`（zh/en 22 张中）；`E/static/*`、`E/logs/xui-p5-f05-ai-scroll.txt`；`E/screenshots/.../guide-ai--*.png`。
-- 判定：**通过**。未验证：AI 生成全文在全部视口/密度下的手读体验（已知嵌套滚动限制交评审；正确性/链接/无 JS 已测）。
+- 判定：**通过**。未验证：AI 生成全文在全部视口/密度下的手读体验（正确性、链接、折叠展开与无 JS 已测）。
 
 ### G04 DataGrid 指南
 - URL：`/xui/guides/data-grid/`、`/xui/en/guides/data-grid/`；配置：zh/en × dark/light × default × 1440/390/320/200%（+ 5 真实示例）。

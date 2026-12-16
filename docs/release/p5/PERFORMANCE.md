@@ -2,7 +2,7 @@
 
 ## 1. 评审修复后复测（2026-12-16，产品提交 `9199af8e`）
 
-采集脚本与条件与基线/F06 相同，仅将 `07-performance.mjs` 与 `common.mjs` 的证据根指向 `/var/tmp/xui-p5-fix-9199af8e/`：Linux 同环境、Chromium 140.0.7339.16 headless、1440×900、DPR1、zh/`trading-dark`/`default`、本地 `node scripts/site/preview.mjs`（4192）、无网络/CPU 节流；冷缓存 fresh context + `Network.setCacheDisabled(true)`，暖缓存 fresh context 预热一次后测第二次；9 页 × 2 缓存 × 5 轮 = 90 次导航。脚本、原始结果与逐轮数组：`/var/tmp/xui-p5-fix-9199af8e/scripts/`、`/var/tmp/xui-p5-fix-9199af8e/performance/`（`summary.json/md`、`raw/*.json`、`comparison.json/md`、`logs/`）。
+采集脚本与条件与基线/F06 相同，仅将 `07-performance.mjs` 与 `common.mjs` 的证据根指向 `/var/tmp/xui-p5-fix-9199af8e/`：Linux 同环境、Chromium 140.0.7339.16 headless、1440×900、DPR1、zh/`trading-dark`/`default`、本地 `node scripts/site/preview.mjs`（4192）、无网络/CPU 节流；冷缓存 fresh context + `Network.setCacheDisabled(true)`，暖缓存 fresh context 预热一次后测第二次；9 页 × 2 缓存 × 5 轮 = 90 次导航。脚本、原始结果与逐轮数组：`/var/tmp/xui-p5-fix-9199af8e/scripts/`、`/var/tmp/xui-p5-fix-9199af8e/performance/`（`summary.json/md`、`raw/*.json`、`comparison.json/md`），采集日志在 `/var/tmp/xui-p5-fix-9199af8e/logs/`。
 
 ### 改动与可避免增量去除
 - 移除 `docs.ts` 中未消费的 eager Markdown/示例源码 glob（含 341KB+ Markdown 原文与重复 154KB 示例源码），`exampleSource` 复用 manifest 内 `example.source`；主 JS 由 `2,736,943B` 降至 `2,229,780B`（-18.5%），低于基线 `2,522,764B`。
@@ -38,7 +38,7 @@
 - **DataGrid 指南** cold `120→196ms (+63.3%)`、warm `68→116 (+70.6%)`；`guides/data-grid/index.html` 由基线 `13,358B` 增至 `247,188B`（R04 新增 5 个真实 DataGrid 示例 SSR 内容），页面节点数与样式计算增加；传输体积 `-1.2%`。
 - **组件目录** warm `100→132ms (+32.0%)`、HTML `36,055→73,174B`；**Design System** warm `208→236 (+13.5%)`、HTML `277,604→340,575B`；**theming** cold `152→176 (+15.8%)`、HTML `28,928→71,715B`；**installation** warm `84→96 (+14.3%)`；**DataGrid 详情** warm `128→172 (+34.4%)`、HTML `186,784→275,399B`；均为新增真实交互示例/文档内容带来的 SSR DOM 解析/布局与 hydration 主线程工作，在 warm 基线仅 48–128ms 的小绝对值下被放大。
 - **Live Demo** FCP/标题/load 均改善（cold `116→88 / -24.1%`，warm `72→52 / -27.8%`），CLS 大幅下降；请求数 9→10 来自 base+route CSS 拆分。
-- 复验方法：同脚本同条件运行 `XUI_PERF_ROUNDS=5 node /var/tmp/xui-p5-fix-9199af8e/scripts/07-performance.mjs`（需 4192 预览），并用 `python3 /tmp/p179_compare.py` 与基线 `summary.json` 比较；未因达到数字而减少内容/示例或缩小页面范围，剩余瓶颈留待后续按路由/组件拆分 SSR 与水合。
+- 复验方法：同脚本同条件运行 `XUI_PERF_ROUNDS=5 node /var/tmp/xui-p5-fix-9199af8e/scripts/07-performance.mjs`（需 4192 预览），并用 `python3 /var/tmp/xui-p5-fix-9199af8e/scripts/p179-compare.py` 与基线 `summary.json` 比较；未因达到数字而减少内容/示例或缩小页面范围，剩余瓶颈留待后续按路由/组件拆分 SSR 与水合。
 
 ## 2. 逐项 >10% 清单（原始输出）
 

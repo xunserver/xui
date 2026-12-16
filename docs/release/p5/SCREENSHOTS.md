@@ -44,4 +44,4 @@
 
 ## 6. 已审阅/抽查说明
 
-- 线性尺寸与 `screenshots/` 中 336 张图均存在且尺寸非零；全页矩阵无横向溢出；`E/screenshots/` 与 F05 自查中抽查首页、DataGrid 详情、AI 指南、live-demo 的亮暗/双语截图，内容/布局符合 F03 四布局与 B/R 页面结构；缺陷与限制（axe 既有项、AI 面板嵌套滚动、live-demo CLS、性能回退）记录在 README/ACCESSIBILITY-STATIC/PERFORMANCE，不以截图弥补或隐藏。
+- 线性尺寸与 `screenshots/` 中 336 张图均存在且尺寸非零；全页矩阵无横向溢出；`E/screenshots/` 与 F05 自查中抽查首页、DataGrid 详情、AI 指南、live-demo 的亮暗/双语截图，内容/布局符合 F03 四布局与 B/R 页面结构；缺陷与限制（#173 跨 iframe 地标、#170/#171/#181/#183 转 P6、剩余性能项与 live-demo CLS 修复）记录在 README/ACCESSIBILITY-STATIC/PERFORMANCE，不以截图弥补或隐藏；AI 指南生成全文默认折叠与展开正常文档流的新状态见 `/var/tmp/xui-p5-fix-d5de46dc/`。
