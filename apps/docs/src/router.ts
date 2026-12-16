@@ -9,12 +9,18 @@ export type Route =
   | { lang: Lang; kind: 'components' }
   | { lang: Lang; kind: 'component'; slug: string }
   | { lang: Lang; kind: 'guide'; slug: GuideSlug }
-  | { lang: Lang; kind: 'not-found' }
+  | { lang: Lang; kind: 'not-found'; pathname: string }
 
 export const GUIDE_SLUGS: GuideSlug[] = ['installation', 'theming', 'ai', 'data-grid']
 
+function cleanPath(pathname: string): string {
+  const withoutQuery = pathname.split('?', 1)[0] ?? '/'
+  const withoutHash = withoutQuery.split('#', 1)[0] ?? '/'
+  return withoutHash === '' ? '/' : withoutHash
+}
+
 export function parseRoute(pathname: string): Route {
-  const clean = pathname.split('?')[0]?.split('#')[0] ?? '/'
+  const clean = cleanPath(pathname)
   const segments = clean.split('/').filter((segment) => segment.length > 0)
   const lang: Lang = segments[0] === 'en' ? 'en' : 'zh'
   if (lang === 'en') segments.shift()
@@ -32,7 +38,7 @@ export function parseRoute(pathname: string): Route {
       return { lang, kind: 'guide', slug: slug as GuideSlug }
     }
   }
-  return { lang, kind: 'not-found' }
+  return { lang, kind: 'not-found', pathname: clean }
 }
 
 export function routePath(route: Route): string {
@@ -52,7 +58,7 @@ export function routePath(route: Route): string {
     case 'guide':
       return route.lang === 'en' ? `/en/guides/${route.slug}/` : `/guides/${route.slug}/`
     case 'not-found':
-      return route.lang === 'en' ? '/en/404/' : '/404/'
+      return route.pathname
   }
 }
 
@@ -62,4 +68,19 @@ export function oppositeLang(lang: Lang): Lang {
 
 export function routeInLang(route: Route, lang: Lang): Route {
   return { ...route, lang }
+}
+
+export function localizePathname(pathname: string, lang: Lang): string {
+  const clean = cleanPath(pathname)
+  let withoutEnglish = clean
+  if (withoutEnglish === '/en') withoutEnglish = '/'
+  else if (withoutEnglish.startsWith('/en/')) withoutEnglish = withoutEnglish.slice(3)
+  if (lang === 'zh') return withoutEnglish
+  if (withoutEnglish === '/') return '/en/'
+  return `/en${withoutEnglish}`
+}
+
+export function languageSwitchPath(route: Route, lang: Lang): string {
+  if (route.kind === 'not-found') return localizePathname(route.pathname, lang)
+  return routePath({ ...route, lang })
 }
