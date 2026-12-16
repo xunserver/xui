@@ -1,8 +1,8 @@
 # 证据文件清单与校验值
 
-> **评审修复证据（最终冻结 `0be0c9c2`，上一轮 `9199af8e`，F06 `3b878ba7`）**
+> **评审修复证据（最终冻结 `3ab04060`，上一轮 `0be0c9c2`，更早 `9199af8e`，F06 `3b878ba7`）**
 > - 旧证据根 `/var/tmp/xui-p5-f06-evidence-3b878ba7/` 保留 F06 冻结 `3b878ba7` 的逐文件 SHA-256 清单与历史数据。
-> - 最终冻结新增证据根：`/var/tmp/xui-p5-fix-0be0c9c2/`（逐单实图与状态 JSON：`issue190-*`、`issue192-*`、`issue193-*`、`issue194-*`、`issue198-*`、`issue199-*`、`issue200-*`，均记录提交号、URL、语言、主题、视口与操作；`site-stats.json`；`performance/` 含 `summary.json/md`、5 轮 `raw/*.json`、`comparison.json`；`scripts/`；`logs/` 为 §8 复跑原样日志）。首轮逐单实图保留在 `/var/tmp/xui-p5-fix-<提交号>/` 与 `/var/tmp/xui-p5-fix-9199af8e/performance/`；独立测试报告在 `/var/tmp/xui-p5-independent-9199af8e/REPORT.md`。
+> - 最终冻结新增证据根：`/var/tmp/xui-p5-fix-3ab04060/`（`#201` 的 `issue201-tooltip-offset.json`、`issue201-tooltip-{center,offset}-{zh,en}-dark-default--1440x900.png`、`site-stats.json`、`logs/` 为最终 §8 复跑原样日志）；第二轮 `#190–#200` 证据根 `/var/tmp/xui-p5-fix-0be0c9c2/`（`issue190-*`、`issue192-*`、`issue193-*`、`issue194-*`、`issue198-*`、`issue199-*`、`issue200-*`，`site-stats.json`、`performance/`、`scripts/`、`logs/`）继续适用；首轮逐单实图保留在 `/var/tmp/xui-p5-fix-<提交号>/` 与 `/var/tmp/xui-p5-fix-9199af8e/performance/`；需求验收第三轮报告 `/var/tmp/xui-p5-review-req-0be0c9c2/REPORT.md`，独立测试报告 `/var/tmp/xui-p5-independent-9199af8e/REPORT.md`。
 > - 未重采的旧全量矩阵/扫描仍以 `3b878ba7` 为来源并在 `REVIEW-FIXES.md`、`ACCEPTANCE.md` 说明适用边界；当前冻结受影响页面的新实图、性能与原样验证命令逐项见 `REVIEW-FIXES.md`、`ACCEPTANCE.md` 与 issue 评论。
 
 证据根：`E = /var/tmp/xui-p5-f06-evidence-3b878ba7/`（大体积文件不入库；仅本文与 `EVIDENCE-MANIFEST.sha256` 入库）。

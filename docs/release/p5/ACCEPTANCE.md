@@ -1,25 +1,26 @@
-# P5 逐项验收记录（产品提交 `0be0c9c2`）
+# P5 逐项验收记录（产品提交 `3ab04060`）
 
-> **当前状态（2026-12-16，最终评审修复冻结 `0be0c9c2`，上一冻结 `9199af8e`，F06 冻结 `3b878ba7`，基线 `906f41f7`）**
+> **当前状态（2026-12-16，最终评审修复冻结 `3ab04060`；上一冻结 `0be0c9c2`（第二轮），更早 `9199af8e`（首轮），F06 冻结 `3b878ba7`，基线 `906f41f7`）**
 >
 > 本文件逐项记录 23 组验收、历史问题与 P4 演示的结论与证据来源；每项都注明证据对应的提交，未重新采集的旧证据不作为当前冻结的独立通过依据。
-> - **当前冻结产品提交**：`0be0c9c2a30a5adb4dd3f3cb95f1552d0a037167`（`feat/p5-site`，PR #165，未合并、未发布 npm）。本轮修复 `#190–#199`（`#191/#195/#196/#197` 为重复单），`#200` 属公开组件层转 P6；逐单见 [REVIEW-FIXES.md](REVIEW-FIXES.md)。
-> - **当前冻结验证**：完整 §8 逐条结果见 `README.md` 的「最终评审修复冻结 §8 复跑」及 `/var/tmp/xui-p5-fix-0be0c9c2/logs/`；性能见 [PERFORMANCE.md](PERFORMANCE.md) 与 `/var/tmp/xui-p5-fix-0be0c9c2/performance/`；逐单实图与观察值见 `/var/tmp/xui-p5-fix-0be0c9c2/`（`issue190-*` … `issue200-*`）。新增回归测试：`tests/browser/docs-p5-review-r2.spec.ts`（路由样式首帧/直载、AI 指南文案与首屏、英文 1024 页头矩阵、示例/无 JS 锚点）与 `tests/site/demo.spec.ts`（live-demo 主脚本失败/延迟、iframe 失败与迟到成功、首绘布局稳定）。
-> - **独立黑盒复验（针对 `9199af8e`，证据根 `/var/tmp/xui-p5-independent-9199af8e/`）**：`REPORT.md` 记录 23 组验收 22 通过、1 失败（SH01 英文 1024 页头重叠 `#198`），历史问题 #64/#65/#68/#69/#70 通过、#71 部分失败（`alignmentOffset` 在 `align="center"` 下不生效 `#200`），并新建 `#198/#199/#200`。`#198/#199` 已在当前冻结 `0be0c9c2` 修复并由新回归测试复验；`#200` 经判定为公开组件 `packages/xui` 行为（基线源码与示例一致），未改公开包，转 P6。
+> - **当前冻结产品提交**：`3ab0406089a5ce6278c906c90d6d587d7ea2e073`（`feat/p5-site`，PR #165，未合并、未发布 npm）。第三轮需求验收 `#201`（Tooltip alignment Offset 示例不真实）已修复：示例改为 `align="start"` + `alignmentOffset={24}` 并同步中英文说明，实际偏移等于声明的 24px（未改公开包）；第二轮修复 `#190–#199`（`#191/#195/#196/#197` 为重复单）与首轮 `#166–#189` 保持；`#200` 属公开组件层转 P6。逐单见 [REVIEW-FIXES.md](REVIEW-FIXES.md)。
+> - **当前冻结验证**：完整 §8 逐条结果见 `README.md` 的「最终评审修复冻结 §8 复跑」及 `/var/tmp/xui-p5-fix-3ab04060/logs/`；性能见 [PERFORMANCE.md](PERFORMANCE.md) 与 `/var/tmp/xui-p5-fix-0be0c9c2/performance/`（`0be0c9c2` 等价产品树）；逐单实图与观察值：`#201` 在 `/var/tmp/xui-p5-fix-3ab04060/`（`issue201-tooltip-offset.json`、`issue201-tooltip-{center,offset}-*.png`），`#190–#200` 在 `/var/tmp/xui-p5-fix-0be0c9c2/`。新增回归测试：`tests/browser/docs-overlays.spec.ts`（`#201` Tooltip alignment Offset 真实偏移，中英×双主题×1440/390）、`tests/browser/docs-p5-review-r2.spec.ts`（路由样式首帧/直载、AI 指南文案与首屏、英文 1024 页头矩阵、示例/无 JS 锚点）与 `tests/site/demo.spec.ts`（live-demo 主脚本失败/延迟、iframe 失败与迟到成功、首绘布局稳定）。
+> - **独立黑盒复验（针对 `9199af8e`，证据根 `/var/tmp/xui-p5-independent-9199af8e/`）**：`REPORT.md` 记录 23 组验收 22 通过、1 失败（SH01 英文 1024 页头重叠 `#198`），历史问题 #64/#65/#68/#69/#70 通过、#71 部分失败（示例 `align="center"` 偏移 `#200/#201`），并新建 `#198/#199/#200`。`#198/#199` 已在 `07da4f27` 修复；`#200` 经判定为公开组件 `packages/xui` 行为（基线源码一致），未改公开包，转 P6。
+> - **需求验收第三轮复验（针对 `0be0c9c2`，证据根 `/var/tmp/xui-p5-review-req-0be0c9c2/`）**：`REPORT.md` 记录分派 4 单（`#191/#192/#193/#194`，含重复单）4/4 已修复；84 次直载矩阵、44 组页头几何、28 次无 JS、114 路由×3 视口 342 次加载、98 详情页 axe 均无新问题；新建应修 `#201`（Tooltip alignment Offset 示例写 `align="center"` + `alignmentOffset={24}` 实际只差 0.23px，站点示例层可修）。`#201` 已在最终冻结 `3ab04060` 修复：示例改为 `align="start"` + `alignmentOffset={24}`（触发器与提示框同宽 140px），实测相对 Center 偏移约 24.0–24.15px（zh/en×双主题×1440 与 390），相对 Start 左缘 24–24.88px；`#200` 公开组件层根因仍转 P6。
 > - **首轮评审修复（`9199af8e`）**：`#166–#189` 的修复与回归见 [REVIEW-FIXES.md](REVIEW-FIXES.md)；代码/需求/UI 复验证据保留在 `/var/tmp/xui-p5-review-code-9199af8e/` 与 `/var/tmp/xui-p5-review-req-9199af8e/`；该轮确认 `#190–#197` 新单（已在本轮处理）。
 > - **历史证据适用性**：`E = /var/tmp/xui-p5-f06-evidence-3b878ba7/` 的 336+21 张截图矩阵、CP05 114 张、无 JS 122 路由、静态直取、对比度 272 样本、52 页 axe 扫描均采集于 `3b878ba7`，未全部重采；它们仅用于本轮修复未改动的页面/状态作历史对照，涉及 `#179/#180/#184/#190–#199` 的页面、状态与锚点以当前冻结的新证据与回归测试为准。旧 `3b878ba7` 计数（`test:browser 856 passed/975 skipped`、`site:check 41` 等）仅保留在历史语境中，当前计数见 `README.md`。
 
 ## 覆盖口径与总览
 
-- **23 组验收**：在独立复验 `9199af8e` 时 22 通过、SH01 失败（`#198`，英文 1024 页头重叠，共 22 个矩阵点）；`#198` 已在 `07da4f27` 修复（最终冻结 `0be0c9c2`）并由回归测试覆盖中英文×双主题×1024/1280/200%（另 980/1100 邻近宽度）。`#199`（建议）已修；`#200`（`#71` 的 `alignmentOffset` 偏移）属公开组件行为，保持转 P6，不记为 P5 通过。其余未测组合不计通过。
+- **23 组验收**：在独立复验 `9199af8e` 时 22 通过、SH01 失败（`#198`，英文 1024 页头重叠，共 22 个矩阵点）；`#198` 已在 `07da4f27` 修复（并入 `0be0c9c2`）并由回归测试覆盖中英文×双主题×1024/1280/200%（另 980/1100 邻近宽度）。`#199`（建议）已修；第三轮需求验收在 `0be0c9c2` 复验分派 4 单 4/4 通过、冒烟无新问题（84 次直载、44 组页头、28 次无 JS、342 次全路由加载、98 详情 axe），仅新建 `#201`（Tooltip alignment Offset 示例不真实）已由 `3ab04060` 修复并由 `docs-overlays.spec.ts` 回归（真实 24px 偏移）。`#200`（公开组件 `alignmentOffset` 在 `align="center"` 下的语义）保持转 P6；其余未测组合不计通过。
 - **完整组合目标**：2 语言 × 2 官方主题 × 3 密度 × 7 视口 = 84 配置/页（另 200% 与终端 company）。对截图目录的 28 个页面，完整组合为 28×84=2352 页次。
 - **当前覆盖口径**：
   - 独立测试主矩阵（`9199af8e`，`/var/tmp/xui-p5-independent-9199af8e/`）：11 个代表路由 × 2 语言 × 2 主题 × 7 视口（1920/1440/1280/1024/768/390/320，default）= **308 页次**，286 通过、22 失败全部为 `#198`（已在 `07da4f27` 修复，并入 `0be0c9c2`）；另 5 页面 × 2×2×3 密度 × 1440/390、6 页面 × 2×2 的 200% 缩放，以及全部 114 路由静态/禁 JS 读取、98 详情页、98 Markdown/134 TSX 直取比对。
   - 历史 F06 截图矩阵（`3b878ba7`，`E(3b878ba7)/screenshots/`）：28 页面 × 2 语言 × 2 主题 × 3 视口（1440/390/320，default）= **336/2352 = 14.3%**；额外视口/密度/200% **21 张**；CP05 **114 张**；窄屏操作 **12 张**；无 JS **122 路由** + 22 张；对比度 **272 样本**；主流程 **48 张**。这些数据保留为未改版页面与视觉回归的历史基线，采集提交为 `3b878ba7`。
-  - 当前冻结 `0be0c9c2` 自动化（原样结果见 `README.md`）：`pnpm verify` 988 tests passed；`pnpm test:docs` 202 passed；`pnpm test:browser` 879 passed / 988 skipped（9.2m）；`pnpm test:visual` 19 passed / 16 skipped（0 图差异）；`pnpm site:check` 46 passed（1.0m）；`pnpm verify:release` 12 passed；`pnpm bench:data-grid:check` 通过。测试日志在 `/var/tmp/xui-p5-fix-0be0c9c2/logs/`。
-  - 性能（最终冻结 `0be0c9c2`，空闲负载，冷暖各 5 轮共 90 次导航）：9 页传输体积全部低于基线（-1.2%～-6.7%），请求数每页 +1（路由 CSS 拆分）；81 项时延/请求指标相对基线 >10%，逐项影响、原因与复验见 `PERFORMANCE.md`；CLS 全部 ≤0.000276。
+  - 当前冻结 `3ab04060` 自动化（原样结果见 `README.md`）：`pnpm verify` 988 tests passed；`pnpm test:docs` 202 passed；`pnpm test:browser` 880 passed / 988 skipped（9.2m）；`pnpm test:visual` 19 passed / 16 skipped（0 图差异）；`pnpm site:check` 46 passed（1.0m）；`pnpm verify:release` 12 passed；`pnpm bench:data-grid:check` 通过。测试日志在 `/var/tmp/xui-p5-fix-3ab04060/logs/`。
+  - 性能（`0be0c9c2` 等价产品树，空闲负载，冷暖各 5 轮共 90 次导航；最终冻结 `3ab04060` 仅改 Tooltip 示例/测试）：9 页传输体积全部低于基线（-1.2%～-6.7%），请求数每页 +1（路由 CSS 拆分）；81 项时延/请求指标相对基线 >10%，逐项影响、原因与复验见 `PERFORMANCE.md`；CLS 全部 ≤0.000276。
 - **未覆盖清单与残余风险（未验证，不计通过）**：
-  1. 28 个截图页面的其余 67 个组合/页（768×1024、1024×768、1280×800、1920×1080 × 全部密度×语言×主题；以及 390/320/1440 下的 compact/comfortable 全组合）未逐页穷举；`0be0c9c2` 未重跑独立测试的 308 页次主矩阵，仅对 `#198` 页头与相关既有规格回归。
+  1. 28 个截图页面的其余 67 个组合/页（768×1024、1024×768、1280×800、1920×1080 × 全部密度×语言×主题；以及 390/320/1440 下的 compact/comfortable 全组合）未逐页穷举；`3ab04060` 未重跑独立测试的 308 页次主矩阵或需求验收 84 次直载矩阵，仅对 `#201` Tooltip 回归与相关既有规格复跑。
   2. 非 CP05 的其余 30 个详情页未逐页保存 7 视口×3 密度全页截图；其路由/SSR/示例运行/静态内容由 `docs-p5-r02.spec.ts`、`docs.spec.ts`、独立测试 98 详情页与 `exports/`/`nojs/` 覆盖。
   3. 200% 缩放未对全部页面截图（历史证据仅首页、DataGrid 详情、installation 3 页；当前 `#198` 回归覆盖 720×450@DPR2 的页头；R02/R04/F03 自动化断言补充）；非 Chrome 浏览器/真机移动端/触摸设备未实测（本环境仅 Chromium desktop headless）。
   4. 真实托管/CDN MIME、真实用户 30 秒任务计时与用途复述统计未做（本地 `site:preview` 已测；无统计门槛，不虚构达标率）。
@@ -52,7 +53,7 @@
 - URL：`/xui/`、`/xui/en/`；配置：zh/en × dark × 1440（noJS/断载/慢脚本/禁存储）。
 - 步骤/实际：核心文案与链接在禁 JS、阻断主 bundle、阻断字体时仍可见可点；无大块空白/强制动画；reduced-motion 无运行动画；慢脚本/存储拒绝无 hydration 错误；本地 `site:preview` 与同版本消费者 CSS 对照通过。
 - 证据：`docs-p5-b01.spec.ts`（blocked client bundle、blocked webfonts、noJS、reduced motion）；`E(3b878ba7)/nojs/`（122 路由）；`E(3b878ba7)/contracts`/`tests/architecture/no-xui-prefix.test.ts`；F05 `docs-p5-f03.spec.ts` 首绘/主题标签。
-- 判定：**通过**（独立复验 `9199af8e` 复核阻断主脚本下首页/详情/AI/Playground/404 静态正文可读；当前冻结 `0be0c9c2` 的同类阻断由 `tests/site/demo.spec.ts` 与 §8 回归覆盖）。未验证：真实慢网/离线 CDN 与图片拦截（首页关键内容无远端图片依赖；字体/脚本拦截已测）。
+- 判定：**通过**（独立复验 `9199af8e` 复核阻断主脚本下首页/详情/AI/Playground/404 静态正文可读；最终冻结 `3ab04060` 的同类阻断由 `tests/site/demo.spec.ts` 与 §8 回归覆盖）。未验证：真实慢网/离线 CDN 与图片拦截（首页关键内容无远端图片依赖；字体/脚本拦截已测）。
 
 ### SH01 全站导航顶栏
 - URL：全站模板（首页、目录、详情、指南、design-system/live-demo、404）；配置：zh/en × dark/light × default × 1440/1280/1024/768/390/320 + 200% 缩放。
@@ -76,7 +77,7 @@
 - URL：`/xui/components/<slug>/`、`/xui/guides/<slug>/`、`#examples/#when-to-use/#notes/#api/#theming/#accessibility/#related`、R02/R04 新锚点；配置：zh/en × dark/light × default × 1440/1280/1024/390/320/200%，目标 hash 直开。
 - 步骤/实际：单 H1；旧锚点与新锚点均存在；吸顶头下方留白计算正确（`--docs-header + --x-space-4`）；TOC 活动段随滚动/hash 更新，末段高亮；后退/前进/语言切换后定位正确；空间不足时目录收为页内入口；懒挂载 grid 场景锚点直开与点击均挂载并落在 header 下。
 - 步骤/实际（补充 #199）：组件示例与展厅 Breadcrumb 的占位片段链接已指向真实 `#main` 目标；Playground 懒挂载 Grid 场景在无 JS/挂载前也保留 `#grid-basic`…`#grid-manual` 静态锚点目标，直开与无 JS 子导航均可达。
-- 证据：`tests/browser/docs-p5-review-r2.spec.ts`（`#199` 片段链接与无 JS 子导航目标）；`docs-p5-f03.spec.ts`；`docs-p5-r02.spec.ts`；`docs-p5-r04.spec.ts`；`docs-p5-b03.spec.ts`；独立测试 `9199af8e`（SH04 通过，并指出示例占位片段问题 `#199`，已在 `07da4f27` 修复，最终冻结 `0be0c9c2`）；历史证据 `E(3b878ba7)/operations/lazy-grid-anchors.json`、`E(3b878ba7)/exports/anchors.json`；新证据 `/var/tmp/xui-p5-fix-0be0c9c2/issue199-anchors.json`。
+- 证据：`tests/browser/docs-p5-review-r2.spec.ts`（`#199` 片段链接与无 JS 子导航目标）；`docs-p5-f03.spec.ts`；`docs-p5-r02.spec.ts`；`docs-p5-r04.spec.ts`；`docs-p5-b03.spec.ts`；独立测试 `9199af8e`（SH04 通过，并指出示例占位片段问题 `#199`，已在 `07da4f27` 修复，并入 `0be0c9c2`/最终冻结 `3ab04060`）；历史证据 `E(3b878ba7)/operations/lazy-grid-anchors.json`、`E(3b878ba7)/exports/anchors.json`；新证据 `/var/tmp/xui-p5-fix-0be0c9c2/issue199-anchors.json`。
 - 判定：**通过**（`#199` 已修并回归）。未验证：全部 114 路由的每一条 hash 在全部 84 组合下逐一视觉测量（当前覆盖测试列出的代表性/新增/旧锚点与全部 SSR 存在性）。
 
 ### SH05 偏好、刷新、存储异常、首绘、局部 scope、输入/滚动保留与地标
@@ -107,7 +108,8 @@
 ### CP02 全部详情示例、源码、复制、Reset、隔离与无 JS
 - URL：全部 `/xui/components/<slug>/` 示例；配置：zh/en × dark/light × default × 1440（R01 浏览器 + 全部示例渲染）；320/390 长行/浮层/源码；noJS 1440。
 - 步骤/实际：示例 ID/标题/说明/默认真预览/原链；源码逐字等于 published TSX；展开/复制不丢输入和选择；有状态示例 Reset 只重建自身；复制拒权打开源码手动选择且不假成功；Toast/Provider/ID 跨例隔离；浮层不裁切、定位/外点/Escape/还焦正确；无 JS 有说明/代码/原链；唯一地标名。
-- 证据：`tests/browser/docs-p5-review-r2.spec.ts`（`#199`：Breadcrumb/Card/DescriptionList/Toolbar 示例片段链接均有真实目标）；`docs-p5-r01.spec.ts`；`docs.spec.ts`；`docs-p5-f05.spec.ts`；独立测试 `9199af8e`（CP02 通过，附 `#199` 建议已修）；历史证据 `E(3b878ba7)/nojs/`、`E(3b878ba7)/cp05/`、`E(3b878ba7)/f05-selfcheck-3b878ba7/flows/`；新证据 `/var/tmp/xui-p5-fix-0be0c9c2/issue199-*`。
+- 步骤/实际（补充 #201）：Tooltip `alignment` 示例的 `Offset` 项已改为 `align="start"` + `alignmentOffset={24}`（触发器/提示框同宽 140px），Tooltip 文案「Aligned start with a 24px offset.」，与预览实际偏移一致（中英文、双主题、1440/390 相对 `Center` 偏移约 24px，声明值与实测一致）；中英文组件页示例说明同步。
+- 证据：`tests/browser/docs-overlays.spec.ts`（`#201`：Tooltip alignment Offset 真实 24px 偏移、Start/Center/End 位置与箭头/贴边/键盘回归）；`tests/browser/docs-p5-review-r2.spec.ts`（`#199`：Breadcrumb/Card/DescriptionList/Toolbar 示例片段链接均有真实目标）；`docs-p5-r01.spec.ts`；`docs.spec.ts`；`docs-p5-f05.spec.ts`；独立测试 `9199af8e`（CP02 通过，附 `#199` 建议已修）；需求验收第三轮 `0be0c9c2`（`/var/tmp/xui-p5-review-req-0be0c9c2/REPORT.md` 指出 Tooltip 示例 `#201`，已在 `3ab04060` 修复）；历史证据 `E(3b878ba7)/nojs/`、`E(3b878ba7)/cp05/`、`E(3b878ba7)/f05-selfcheck-3b878ba7/flows/`；新证据 `/var/tmp/xui-p5-fix-0be0c9c2/issue199-*`、`/var/tmp/xui-p5-fix-3ab04060/issue201-tooltip-offset.json` 与 `issue201-tooltip-{center,offset}-{zh,en}-dark-default--1440x900.png`。
 - 判定：**通过**（`#199` 示例占位锚点已修）。未验证：全部 134 个示例 × 全部语言×主题×密度×视口逐一截图（交互断言覆盖全部示例浏览器渲染和代表操作）。
 
 ### CP03 Playground / 展厅九类与真实控件
@@ -126,8 +128,8 @@
 ### CP05 全量路由/示例清点、重点 19 组件与实操状态
 - URL：全部 114 路由 + 缺页/404；重点样本 Button、Input、Field、Select、Combobox、DatePicker、Dialog、DropdownMenu、Tooltip、Progress、Toast、Tabs、Resizable、Table、DataGrid、Locale、VisuallyHidden、Drawer、ContextMenu；配置：全路由爬取 123 项（双语言）、SSR all manifest 双语、noJS 122 路由、19 样本 zh-dark 与 en-light 三类截图、代表主题/密度/视口操作。
 - 步骤/实际：所有生成路由 200（6 个缺页探针预期 404 保址）；134 示例文件/manifest 一致且全部浏览器渲染通过；19 样本逐个取得 preview/source/API 图并演练 loading/focus/invalid/选中/模态滚动/贴边长菜单/提示碰撞/进度对比/固定行高/分栏拖动/复制；无删除示例或细节路由；窄屏/放大仅内容区局部滚动。
-- 证据：独立测试 `9199af8e`（98 详情路由全覆盖、19 样本三类图；#71 `alignmentOffset` 例外见 `#200`）；当前回归 `tests/browser/docs-p5-review-r2.spec.ts`、`docs-p5-r01/r02/r04`、`docs.spec.ts`、`docs-p5-b03/b04`；历史证据 `E(3b878ba7)/exports/*`、`E(3b878ba7)/nojs/*`、`E(3b878ba7)/cp05/*`（114 张 + manifest）、`E(3b878ba7)/operations/*`、`E(3b878ba7)/screenshots/*`、`E(3b878ba7)/logs/xui-p5-f05-seq-08-test-browser.log`；当前性能/证据 `/var/tmp/xui-p5-fix-0be0c9c2/`。
-- 判定：**通过（已测样本；#71 偏移例外转 P6 #200）**。未验证：全部 49 详情页 × 全部状态 × 全部 84 组合逐一手工截图（本次按 CP05 重点样本 19 个三图 + 全量自动化清点；剩余 30 详情无独立三类截图）。
+- 证据：需求验收第三轮 `0be0c9c2`（98 详情 axe 0 违规、19 CP05 样本存在；指出 Tooltip alignment Offset 示例 `#201`，已在 `3ab04060` 修复并实测真实 24px 偏移）；独立测试 `9199af8e`（98 详情路由全覆盖、19 样本三类图；`#200` 公开组件中心偏移语义转 P6）；当前回归 `tests/browser/docs-overlays.spec.ts`（`#201`）、`tests/browser/docs-p5-review-r2.spec.ts`、`docs-p5-r01/r02/r04`、`docs.spec.ts`、`docs-p5-b03/b04`；历史证据 `E(3b878ba7)/exports/*`、`E(3b878ba7)/nojs/*`、`E(3b878ba7)/cp05/*`（114 张 + manifest）、`E(3b878ba7)/operations/*`、`E(3b878ba7)/screenshots/*`、`E(3b878ba7)/logs/xui-p5-f05-seq-08-test-browser.log`；新证据 `/var/tmp/xui-p5-fix-0be0c9c2/`、`/var/tmp/xui-p5-fix-3ab04060/`。
+- 判定：**通过（已测样本；Tooltip 示例 Offset 偏移 `#201` 已修复，公开组件 `align="center"` 语义转 P6 `#200`）**。未验证：全部 49 详情页 × 全部状态 × 全部 84 组合逐一手工截图（本次按 CP05 重点样本 19 个三图 + 全量自动化清点；剩余 30 详情无独立三类截图）。
 
 ### G01 安装指南
 - URL：`/xui/guides/installation/`、`/xui/en/guides/installation/`；配置：zh/en × dark/light × default × 1440/1280/1024/390/320/200%，并测 compact/comfortable 局部？安装代码三密度不适用（只验证阅读）；键盘逐个 Tab/方向键/复制/拒权。
@@ -178,7 +180,7 @@
 - **#68 Progress 实绘对比度与 reduced-motion**：`/xui/design-system/`、`/xui/components/progress/`；实际：60% 与低百分比轨道/填充/渐变有效区实绘计算清除抗锯齿后 ≥3:1（docs-p2-overlays 的 `progress painted fill clears 3:1...`、docs-p3-display 等）；`reduced-motion` 不确定态仍可识别；证据 `tests/browser/docs-p2-overlays.spec.ts`、`docs-p3-display.spec.ts`、`docs-p5-b03.spec.ts`；`E(3b878ba7)/contrast/results.json`；日志。判定：**通过**（已测主题/密度/窄屏代表组合）。
 - **#69 DatePicker 三密度/焦点/禁用/Popover 对比**：`/xui/components/date-picker/`、`/xui/design-system/`；实际：输入组开关日历、焦点/禁用、三密度边框/圆角/内距/字号/前景独立且不被共享触发器覆盖；与普通 Popover 对照；证据 `tests/browser/docs-forms.spec.ts`（DatePicker/Popover 717+ 断言相关测试）、`docs-p5-r03.spec.ts`、`docs-p5-b03.spec.ts`；日志。判定：**通过**（自动断言覆盖三密度/主题/320/390/200%）。
 - **#70 ContextMenu 390 右击/长 Volume/边缘子菜单/键盘还焦**：`/xui/design-system/`、`/xui/components/context-menu/`；实际：390 relative (145,20) 右击 selection、延长 Volume 译文、320/390 左右边缘根/子菜单换行/碰撞/不越界/键盘/Escape 还焦；证据 `tests/browser/docs-p2-overlays.spec.ts`（`context menu long labels and submenus stay inside 320 and 390 viewports`、`right-click ...`、`narrow right-edge submenus ...`）、`docs-p5-b03.spec.ts`；`E(3b878ba7)/operations/narrow-*`；`E(3b878ba7)/cp05/context-menu--preview.png`。判定：**通过**。
-- **#71 Tooltip Four sides/长文/偏移/shift/flip/箭头/悬停键盘减动**：`/xui/design-system/`、`/xui/components/tooltip/`；配置 zh/en × dark/light × default × 1440/390/320。实际：四向×三对齐、贴边 shift/flip、箭头连接边缘/无法定位隐藏、悬停内容、键盘开关与 reduced-motion 均保持（独立测试 `9199af8e` 通过）；**`alignmentOffset` 在 `align="center"` 下不生效**：1440 下 `Offset` 相对 `Center` 仅偏移 0.23px（期望 24px），390 的 28px 差异来自视口边缘碰撞修正。判定：**部分失败，转 P6（`#200`）**——根因在公开组件 `packages/xui`：`Tooltip` 将 `alignmentOffset` 透传 Radix `alignOffset`，floating-ui 的 `alignmentAxis` 仅对 `align="start"`/`"end"` 生效；基线 `906f41f7` 的组件源码与 `docs/components/examples/tooltip/alignment.tsx` 完全相同，表现一致。本轮未修改公开包；证据：独立测试 `/var/tmp/xui-p5-independent-9199af8e/logs/qa-detail.log`（`LEGACY-71-offset-24`），当前冻结复测 `/var/tmp/xui-p5-fix-0be0c9c2/issue200-tooltip-alignment.json`；建议 P6 明确 `alignmentOffset` 仅在 start/end 生效的契约或在公开组件内支持 center 偏移。
+- **#71 Tooltip Four sides/长文/偏移/shift/flip/箭头/悬停键盘减动**：`/xui/design-system/`、`/xui/components/tooltip/`；配置 zh/en × dark/light × default × 1440/390/320。实际：四向×三对齐、贴边 shift/flip、箭头连接边缘/无法定位隐藏、悬停内容、键盘开关与 reduced-motion 保持；示例 `alignment` 的 `Start`/`Center`/`End`/`Offset` 位置与偏移已验证（`#201`，`3ab04060`）：`Offset` 改为 `align="start"` + `alignmentOffset={24}`，文案「Aligned start with a 24px offset.」，实测相对 `Center` 偏移约 24.0–24.15px、相对 `Start` 左缘约 24–24.88px（声明 24px；zh/en×双主题×1440 与 390，`/var/tmp/xui-p5-fix-3ab04060/issue201-tooltip-offset.json`）。公开组件 `alignmentOffset` 在 `align="center"` 下被 Radix/floating-ui 忽略的根因（基线 `906f41f7` 源码一致）仍按 `#200` 转 P6，未改公开包。证据：`tests/browser/docs-overlays.spec.ts`（`#201` 回归与既有 arrow/alignment 测试）、`docs-p2-overlays`、独立测试 `/var/tmp/xui-p5-independent-9199af8e/logs/qa-detail.log`、需求验收 `/var/tmp/xui-p5-review-req-0be0c9c2/logs/r3-tooltip.json`。判定：**通过（示例层偏移已由 #201 修复；公开组件中心偏移限制转 P6 #200）**。
 
 ## P4 演示 A–D
 

@@ -1,26 +1,26 @@
-# XUI 2.0 P5 冻结版本证据索引（最终评审修复冻结 0be0c9c2）
+# XUI 2.0 P5 冻结版本证据索引（最终评审修复冻结 3ab04060）
 
-本目录记录 P5 最终验收证据与复验入口。**当前产品版本冻结于 `0be0c9c2a30a5adb4dd3f3cb95f1552d0a037167`（2026-12-16 最终评审修复后冻结）**；上一轮评审修复冻结为 `9199af8e04c067e342cc641d86d85bba49ab1085`，F06 产品冻结为 `3b878ba76f46a02558e7db1f101c4f7a8934b519`，其证据保留为历史/未重采基准。首轮 24 单 `#166–#189`、第二轮 `#190–#197`（含重复单）与独立测试 `#198–#200` 共 35 张问题单的逐单处理、测试、截图与适用性说明见 [REVIEW-FIXES.md](REVIEW-FIXES.md)。
+本目录记录 P5 最终验收证据与复验入口。**当前产品版本冻结于 `3ab0406089a5ce6278c906c90d6d587d7ea2e073`（2026-12-16 最终评审修复后冻结）**；上一轮冻结为 `0be0c9c2a30a5adb4dd3f3cb95f1552d0a037167`（第二轮评审修复冻结），更早为 `9199af8e04c067e342cc641d86d85bba49ab1085`，F06 产品冻结为 `3b878ba76f46a02558e7db1f101c4f7a8934b519`，其证据保留为历史/未重采基准。首轮 24 单 `#166–#189`、第二轮 `#190–#197`（含重复单）、独立测试 `#198–#200` 与第三轮 `#201` 共 36 张问题单的逐单处理、测试、截图与适用性说明见 [REVIEW-FIXES.md](REVIEW-FIXES.md)。
 
-> **最终评审修复摘要（当前冻结 `0be0c9c2`）**：首轮 `#166–#169`、`#172`、`#174–#180`、`#182`、`#184–#189` 19 单已修/已优化；第二轮 `#190–#197` 全部修复（`#191/#195/#196/#197` 为重复单：路由样式首帧等待、live-demo 主脚本/iframe 失败回退、AI 指南文案与首屏排版）；独立测试 `#198` 英文 1024 页头重叠与 `#199` 死锚点/无 JS Grid 子导航已修；`#200` Tooltip `alignmentOffset` 在 `align="center"` 不生效经核对属公开组件 `packages/xui` 行为（基线 `906f41f7` 源码与示例一致），未改公开包并转 P6；`#170/#171/#183` 公开组件问题转 P6，`#173` 跨 iframe 地标误报不修并说明，`#181` 查明公开组件自包含问题并转 P6。详细提交、命令结果与证据见 [REVIEW-FIXES.md](REVIEW-FIXES.md)、[PERFORMANCE.md](PERFORMANCE.md)、[ACCEPTANCE.md](ACCEPTANCE.md) 与本文件末节。
+> **最终评审修复摘要（当前冻结 `3ab04060`）**：首轮 `#166–#169`、`#172`、`#174–#180`、`#182`、`#184–#189` 19 单已修/已优化；第二轮 `#190–#197` 全部修复（`#191/#195/#196/#197` 为重复单：路由样式首帧等待、live-demo 主脚本/iframe 失败回退、AI 指南文案与首屏排版）；独立测试 `#198` 英文 1024 页头重叠与 `#199` 死锚点/无 JS Grid 子导航已修；第三轮需求验收 `#201` Tooltip alignment `Offset` 示例改为 `align="start"` + `alignmentOffset={24}` 并真实演示 24px 偏移（中英文说明同步、未改公开包）；`#200` Tooltip `alignmentOffset` 在 `align="center"` 不生效经核对属公开组件 `packages/xui` 行为（基线 `906f41f7` 源码与示例一致），转 P6；`#170/#171/#183` 公开组件问题转 P6，`#173` 跨 iframe 地标误报不修并说明，`#181` 查明公开组件自包含问题并转 P6。详细提交、命令结果与证据见 [REVIEW-FIXES.md](REVIEW-FIXES.md)、[PERFORMANCE.md](PERFORMANCE.md)、[ACCEPTANCE.md](ACCEPTANCE.md) 与本文件末节。
 
-## 0. 当前最终评审修复冻结（`0be0c9c2`）
+## 0. 当前最终评审修复冻结（`3ab04060`）
 
 | 项目 | 值 |
 | --- | --- |
-| 产品提交 | `0be0c9c2a30a5adb4dd3f3cb95f1552d0a037167`（`feat/p5-site`，2026-12-16；含路由样式首帧、live-demo 韧性、AI 指南文案/首屏、英文 1024 页头与示例/Grid 锚点修复；`packages/xui` 未改动） |
-| 上一轮冻结 | `9199af8e04c067e342cc641d86d85bba49ab1085`（首轮评审修复，历史） |
+| 产品提交 | `3ab0406089a5ce6278c906c90d6d587d7ea2e073`（`feat/p5-site`，2026-12-16；`#201` 修复 Tooltip alignment Offset 示例使其真实演示 24px 偏移；此前 `d8531481`/`42fcb062`/`c00f0cf5`/`07da4f27`/`0be0c9c2` 为第二/三轮修复；`packages/xui` 未改动） |
+| 上一轮冻结 | `0be0c9c2a30a5adb4dd3f3cb95f1552d0a037167`（第二轮评审修复冻结，历史）；更早 `9199af8e04c067e342cc641d86d85bba49ab1085`（首轮，历史） |
 | F06 冻结 | `3b878ba76f46a02558e7db1f101c4f7a8934b519`（全量旧截图/扫描证据来源，历史） |
 | 基线 | `906f41f75bed6276a2c315772302c5060f478bd9` |
 | PR | https://github.com/xunserver/xui/pull/165（未合并、未发布 npm） |
-| manifest `sourceHash` | `sha256:5e1d17b44d8db823f85da81d48d1c24ac47324ed1975accc8a2e7cf5235abb11`（`#199` 更新示例源码后随 docs 产物重算） |
-| 清单/路由 | 49 组件（48 Core + 1 DataGrid beta）、134 示例、30 token、双语；114 generated routes、116 prerender 页面；`site-dist` 118 HTML、369 文件、15,967,891 字节；最终 `site:check` 构建时间 `2026-12-16T19:48:53.638Z`（`index.html` 104,943B `6c0884aed63349c0a53885b5c2a7fecefb5c0f94039c95b92ed82ec6e6538660`；`404.html` 3,148B `23f1ff0a054ef43ad95a13c76c383d9782af1399a74d19f703d86236d2f33516`；`main-DnfVAG3X.js` 2,230,824B `6ad6c8547393133b77b74940bec7a88321f54e53fa416df2564b4f86e2ab8b54`；`route-base-uWDnhnnq.css` 145,169B `4e73b945383f934b479473a729aa64698da3ff85d13592a4ef305d11074de8ec`；完整资产见 `/var/tmp/xui-p5-fix-0be0c9c2/site-stats.json`，构建时间注入使 `index.html`/`404.html`/`main-*.js` 哈希随重建变化而字节数不变） |
-| 关键产物 | `assets/main-*.js` 2,230,824B；`assets/route-base-*.css` 145,169B；页面路由样式 `route-home` 20,052B、`route-catalog` 28,192B、`route-detail` 23,482B、`route-guides` 38,781B、`route-design-system` 70,354B、`route-live-demo` 4,237B；字体 592,556B + 603,844B |
-| 新证据根 | `/var/tmp/xui-p5-fix-0be0c9c2/`：逐单实图与 JSON（`issue190-*`、`issue192-*`、`issue193-*`、`issue194-*`、`issue198-*`、`issue199-*`、`issue200-*`）、`site-stats.json`、`performance/`、`scripts/`、`logs/` |
-| 复验日志 | §8 各命令独立日志 `/var/tmp/xui-p5-fix-0be0c9c2/logs/01-install.log` … `11-site-check.log`；最终性能 5 轮数据 `/var/tmp/xui-p5-fix-0be0c9c2/performance/` |
+| manifest `sourceHash` | `sha256:92b284aff74a864f764699950ee3466cee993bf1389a8826fccb50352ab97025`（`#201` 更新 Tooltip alignment 示例源码与说明后随 docs 产物重算） |
+| 清单/路由 | 49 组件（48 Core + 1 DataGrid beta）、134 示例、30 token、双语；114 generated routes、116 prerender 页面；`site-dist` 118 HTML、369 文件、15,970,998 字节；最终 `site:check` 构建时间 2026-12-16T21:49:48.266Z（`index.html` 104,943B `f431866a786bd111c1f8be1bf55bca2334a276043391df4fc0fb045ddad4a34c`；`404.html` 3,148B `39ebb4d94866ad5863dc0e724498fbc80758a5ce8bb64afb011ffcb83134b38b`；`main-DR3xevNt.js` 2,231,237B `0d544c2331563c5bdee8dda63ccf92bccabb206e60ed5ce3453ca874b3a3ac6c`；`route-base-uWDnhnnq.css` 145,169B `4e73b945383f934b479473a729aa64698da3ff85d13592a4ef305d11074de8ec`；完整资产见 `/var/tmp/xui-p5-fix-3ab04060/site-stats.json`，构建时间注入使 `index.html`/`404.html`/`main-*.js` 哈希随重建变化而字节数不变） |
+| 关键产物 | `assets/main-*.js` 2,231,237B；`assets/route-base-*.css` 145,169B；页面路由样式 `route-home` 20,052B、`route-catalog` 28,192B、`route-detail` 23,482B、`route-guides` 38,781B、`route-design-system` 70,354B、`route-live-demo` 4,237B；字体 592,556B + 603,844B |
+| 新证据根 | `/var/tmp/xui-p5-fix-3ab04060/`：`#201` 实图与 JSON（`issue201-tooltip-offset.json`、`issue201-tooltip-{center,offset}-{zh,en}-dark-default--1440x900.png`）、`site-stats.json`、`logs/`（最终 §8 日志）；第二轮证据保留在 `/var/tmp/xui-p5-fix-0be0c9c2/`（`issue190-*`…`issue200-*`、`performance/`、`scripts/`、`logs/`） |
+| 复验日志 | 最终 §8 各命令独立日志 `/var/tmp/xui-p5-fix-3ab04060/logs/01-install.log` … `11-site-check.log`；上一冻结 `0be0c9c2` 日志保留在 `/var/tmp/xui-p5-fix-0be0c9c2/logs/`；性能 5 轮数据 `/var/tmp/xui-p5-fix-0be0c9c2/performance/`（`0be0c9c2` 等价产品树） |
 | 代表性验证 | 最终冻结 §8 全量逐条结果见本文件「最终评审修复冻结 §8 复跑」；独立测试对 `9199af8e` 的报告见 `/var/tmp/xui-p5-independent-9199af8e/REPORT.md`（`#198` 已在当前冻结修复；`#200` 转 P6）；[ACCEPTANCE.md](ACCEPTANCE.md) 已逐项标注证据对应提交 |
 
-## 0.1 上一轮评审修复冻结（`9199af8e`，历史）
+## 0.1 更早评审修复冻结（`9199af8e`，历史）
 
 | 项目 | 值 |
 | --- | --- |
@@ -77,7 +77,7 @@
 
 证据根目录（历史 F06 全量矩阵）：**`/var/tmp/xui-p5-f06-evidence-3b878ba7/`**（大体积截图、日志、原始数据均不入库，对应 `3b878ba7`）。
 
-当前最终冻结 `0be0c9c2` 的证据根：**`/var/tmp/xui-p5-fix-0be0c9c2/`**——逐单实图与 JSON（`issue190-*`、`issue192-*`、`issue193-*`、`issue194-*`、`issue198-*`、`issue199-*`、`issue200-*`）、`site-stats.json`、`performance/`（`summary.json/md`、`raw/*.json`、`comparison.json`）、`scripts/`、`logs/`（§8 各命令原样日志）。上一轮 `9199af8e` 的逐单实图保留在 `/var/tmp/xui-p5-fix-<提交号>/` 与 `/var/tmp/xui-p5-fix-9199af8e/performance/`；独立测试报告在 `/var/tmp/xui-p5-independent-9199af8e/REPORT.md`。
+当前最终冻结 `3ab04060` 的证据根：**`/var/tmp/xui-p5-fix-3ab04060/`**——`issue201-*` 实图与 JSON、`site-stats.json`、`logs/`（§8 各命令原样日志）。第二轮 `#190–#200` 证据根 **`/var/tmp/xui-p5-fix-0be0c9c2/`**——`issue190-*`…`issue200-*`、`performance/`（`summary.json/md`、`raw/*.json`、`comparison.json`）、`scripts/`；首轮 `9199af8e` 逐单实图保留在 `/var/tmp/xui-p5-fix-<提交号>/` 与 `/var/tmp/xui-p5-fix-9199af8e/performance/`；需求验收第三轮报告 `/var/tmp/xui-p5-review-req-0be0c9c2/REPORT.md`，独立测试报告 `/var/tmp/xui-p5-independent-9199af8e/REPORT.md`。
 
 | 路径 | 内容 |
 | --- | --- |
@@ -103,7 +103,7 @@
 - [PERFORMANCE.md](PERFORMANCE.md) — 同脚本同条件冷暖各 5 轮，中位数/原值/变化率与 >10% 回退分析
 - [ACCESSIBILITY-STATIC.md](ACCESSIBILITY-STATIC.md) — axe 前后差集、实绘对比度、无 JS 逐路由、静态直取/点击
 - [EVIDENCE-MANIFEST.md](EVIDENCE-MANIFEST.md) — 证据文件分类计数、关键文件清单与完整 SHA-256 清单入口（历史 F06 清单）
-- **最终冻结新证据**：`/var/tmp/xui-p5-fix-0be0c9c2/`（见上）与 `/var/tmp/xui-p5-fix-0be0c9c2/logs/`、`performance/`；独立复验 `/var/tmp/xui-p5-independent-9199af8e/REPORT.md`
+- **最终冻结新证据**：`/var/tmp/xui-p5-fix-3ab04060/` 与 `/var/tmp/xui-p5-fix-0be0c9c2/`（见上）；需求验收第三轮 `/var/tmp/xui-p5-review-req-0be0c9c2/REPORT.md`、独立复验 `/var/tmp/xui-p5-independent-9199af8e/REPORT.md`
 
 ## 4. 已执行命令与结果（§8 复跑顺序，原 F06 冻结提交 `3b878ba7`，历史）
 
@@ -153,7 +153,7 @@ CI（产品 SHA `3b878ba7`，PR #165）：
 - `site:check` 重建的 `site-dist` 与 `9199af8e` 冻结构建字节数一致：118 个 HTML、369 个文件、15,953,109 字节；`index.html` 104,943B、`404.html` 3,148B、`main-*.js` 2,229,780B、全部路由 CSS 与 `sourceHash` 一致。因构建时间注入，`index.html`/`404.html`/`main-*.js` 的 SHA-256 与 `main-*` 文件名随构建变化，本次重建哈希见 `/var/tmp/xui-p5-final-9199af8e/site-stats.json`。
 - CI（PR #165，`85d438e7`）：PR run https://github.com/xunserver/xui/actions/runs/49835028231 ：`verify` pass（15m3s）、`release` pass（1m43s）、`site` pass（2m22s）。
 
-### 最终评审修复冻结 §8 复跑（产品提交 `0be0c9c2`，2026-12-16）
+### 第二轮评审修复冻结 §8 复跑（产品提交 `0be0c9c2`，2026-12-16，历史）
 
 在最终分支头 `0be0c9c2a30a5adb4dd3f3cb95f1552d0a037167`（产品树同 `07da4f27`，仅 Toolbar 测试预期迁移）上按 §8 顺序逐条独立串行执行，全部 **exit 0**、0 失败：
 
@@ -175,6 +175,28 @@ CI（产品 SHA `3b878ba7`，PR #165）：
 - 最终 `site:check` 重建的 `site-dist`：118 HTML、369 文件、15,967,891 字节；`sourceHash` 与 `index.html`/`404.html`/`main-*.js` 等最终构建哈希见 `/var/tmp/xui-p5-fix-0be0c9c2/site-stats.json`（构建时间 `2026-12-16T19:48:53.638Z`，构建时间注入使 HTML/主 JS 哈希随重建变化而字节数不变）。
 - 性能：`PERFORMANCE.md` 与 `/var/tmp/xui-p5-fix-0be0c9c2/performance/`（`07da4f27` 产品树与 `0be0c9c2` 相同；冷暖各 5 轮，9 页传输体积全部低于基线，81 项 >10% 已逐项说明）。
 
+### 最终评审修复冻结 §8 复跑（产品提交 `3ab04060`，2026-12-16）
+
+在最终冻结 `3ab0406089a5ce6278c906c90d6d587d7ea2e073`（`feat/p5-site`）上按 §8 顺序逐条独立串行执行，全部 **exit 0**、0 失败：
+
+| 命令 | 退出码 | 原样通过 / 失败 / 跳过数量 | 日志（`/var/tmp/xui-p5-fix-3ab04060/logs/`） |
+| --- | ---: | --- | --- |
+| `pnpm install --frozen-lockfile` | 0 | `Scope: all 9 workspace projects`、`Already up to date`（pnpm 11.25.0，75ms） | `01-install.log` |
+| `pnpm verify` | 0 | Vitest `Test Files 107 passed (107)`、`Tests 988 passed (988)`；`npm pack --dry-run` 成功（`total files: 859`）；`contracts are up to date`；`test:tz` 4 个时区各 `Test Files 2 passed (2)`、`Tests 150 passed (150)`；0 失败 | `02-verify.log` |
+| `pnpm docs:check` | 0 | `docs artifacts are up to date` | `03-docs-check.log` |
+| `pnpm test:docs` | 0 | `Test Files 10 passed (10)`、`Tests 202 passed (202)`；0 失败 | `04-test-docs.log` |
+| `pnpm terminal:build` | 0 | `tsc -b` + `vite build` 成功 | `05-terminal-build.log` |
+| `pnpm bench:data-grid:check` | 0 | `DataGrid benchmark check passed (tolerance 50%, calibration 14.7ms, mounted rows 41)` | `06-bench-data-grid-check.log` |
+| `pnpm test:browser` | 0 | `880 passed (9.2m)`、`988 skipped`；0 失败 | `07-test-browser.log` |
+| `pnpm test:visual` | 0 | `19 passed (1.2m)`、`16 skipped`；0 失败、0 图差异 | `08-test-visual.log` |
+| `pnpm contracts:check` | 0 | `contracts are up to date` | `09-contracts-check.log` |
+| `pnpm verify:release` | 0 | `12 passed (35.2s)`、`verify:release passed` | `10-verify-release.log` |
+| `pnpm site:check` | 0 | `46 passed (1.0m)`；同时按 `/xui/` 重组站点并写入 `site-dist` | `11-site-check.log` |
+
+- 结论：`#201` 已修复，`#190–#199` 保持，`#200` 属公开组件行为转 P6；未改 `packages/xui`，未删除/跳过测试或放宽阈值。
+- 最终 `site:check` 重建的 `site-dist`：118 HTML、369 文件、15,970,998 字节；构建时间 `2026-12-16T21:49:48.266Z`；完整资产哈希见 `/var/tmp/xui-p5-fix-3ab04060/site-stats.json`。
+- 性能：`PERFORMANCE.md` 与 `/var/tmp/xui-p5-fix-0be0c9c2/performance/`（采集于 `0be0c9c2` 等价产品树；`3ab04060` 仅改 Tooltip 示例/测试）。
+
 ## 5. 设计偏差、已知限制与剩余风险
 
 ### 设计偏差（相对需求稿）
@@ -186,10 +208,10 @@ CI（产品 SHA `3b878ba7`，PR #165）：
 
 ### 已知限制与剩余风险
 1. **axe 既有违规与评审处理**：F06 冻结 `3b878ba7` 的 52 页全规则扫描曾剩 8 页/12 条既有违规；评审修复后站点层可修项已消除——`design-system` 的 `landmark-unique` 已归零（#174/#175），Breadcrumb/Pagination/Toast/Skeleton 详情页全规则 axe 0 违规（#175/#176/#177/#185/#187/#188/#189），终端 `order-entry` form 移除不允许的 `role=region`（#172）。仍保留的既有项：`live-demo` 跨 iframe 同名地标（#173，axe 跨文档误报，不修并已写明依据）；公开组件问题 #170/#171/#181/#183 与 #200（Tooltip `alignmentOffset` 在 `align="center"` 下被忽略，基线一致）转 P6（未修改公开包、未加测试豁免）。
-2. **性能**：最终冻结 `0be0c9c2` 在空闲负载下用同脚本同条件冷暖各 5 轮复测：9 页传输体积全部低于基线（-1.2%～-6.7%），主 JS 2.23MB 低于基线 2.52MB，站点 CSS 拆为 base 145KB + 20–70KB 路由样式，请求数每页 +1（5→6，live-demo 9→10）；CLS 全部 ≤0.000276（live-demo 0.0000367）；仍有 81 个（页面×缓存×指标）条目相对基线 >10%，包括 FCP/LCP/标题可见/load 13×4 项、请求数 18 项、首次操作 5 项、TTFB 6 项（绝对差 0.1–0.3ms），集中于新增真实内容与 SSR/hydration 工作及路由拆分请求，绝对中位数 FCP cold 96–360ms。按 #82 §9 的逐项影响、原因与复验结果见 `PERFORMANCE.md` 与 `/var/tmp/xui-p5-fix-0be0c9c2/performance/`。
-3. **live-demo CLS 与韧性**：F06 冻结 `3b878ba7` 为 0.0260；评审修复后用首绘前 `data-x-js` 标记与 `.x-demo-status` 预留 17em 宽度，最终复测 0.0000367（5/5 轮一致）；主脚本失败/阻断/延迟与 iframe 失败/空文档时显示说明、失败原因与终端直达入口并允许迟到成功替换（`#192/#197`），引导脚本仅在 live-demo 预渲染页面注入，详见 `PERFORMANCE.md` 与 `/var/tmp/xui-p5-fix-0be0c9c2/`。
-4. **覆盖边界**：全量 2 语言×2 主题×3 密度×7 视口×全部 114 路由的穷举矩阵未执行；独立测试在 `9199af8e` 执行 11 代表路由×2 语言×2 主题×7 视口=308 页次主矩阵（22 个 `#198` 失败已在 `07da4f27` 修复并回归）+ 全部 114 路由静态/禁 JS、98 详情、98 Markdown/134 TSX 比对；历史 F06 证据（`3b878ba7`）为 28 页×2×2×3 视口 336 张（14.3%）、额外 21 张、CP05 114 张、无 JS 122 路由、axe 52×2、对比度 272 样本；最终冻结 `0be0c9c2` 复测 90 次性能导航。未覆盖清单与并行负载遗留（benchmark `framePublishMs`、终端视觉 `order-entry` 哈希碰撞各一次）列在 `ACCEPTANCE.md`，未把未测组合写成通过。
-5. **示例占位锚点与懒挂载场景锚点（#199 已处理）**：历史 `3b878ba7` 导出中的 `#workspace`/`#strategies`/`#components`/`#risk`/`#audit` 等示例与展厅 Breadcrumb 占位片段已改为指向真实 `#main` 目标；P4 Grid 的 5 个懒挂载场景锚点（`#grid-basic`…`#grid-manual`）在挂载前/无 JS 时提供静态锚点目标，直开、点击与既有无 JS 路径均有目标；当前静态扫描无缺失片段目标，历史 `operations/lazy-grid-anchors.json` 保留为 `3b878ba7` 基线对照。
+2. **性能**：`0be0c9c2` 等价产品树（最终冻结 `3ab04060` 仅改 Tooltip 示例/测试）在空闲负载下用同脚本同条件冷暖各 5 轮复测：9 页传输体积全部低于基线（-1.2%～-6.7%），主 JS 2.23MB 低于基线 2.52MB，站点 CSS 拆为 base 145KB + 20–70KB 路由样式，请求数每页 +1（5→6，live-demo 9→10）；CLS 全部 ≤0.000276（live-demo 0.0000367）；仍有 81 个（页面×缓存×指标）条目相对基线 >10%，包括 FCP/LCP/标题可见/load 13×4 项、请求数 18 项、首次操作 5 项、TTFB 6 项（绝对差 0.1–0.3ms），集中于新增真实内容与 SSR/hydration 工作及路由拆分请求，绝对中位数 FCP cold 96–360ms。按 #82 §9 的逐项影响、原因与复验结果见 `PERFORMANCE.md` 与 `/var/tmp/xui-p5-fix-0be0c9c2/performance/`。
+3. **live-demo CLS 与韧性**：F06 冻结 `3b878ba7` 为 0.0260；评审修复后用首绘前 `data-x-js` 标记与 `.x-demo-status` 预留 17em 宽度，复测 0.0000367（5/5 轮一致）；主脚本失败/阻断/延迟与 iframe 失败/空文档时显示说明、失败原因与终端直达入口并允许迟到成功替换（`#192/#197`），引导脚本仅在 live-demo 预渲染页面注入，详见 `PERFORMANCE.md` 与 `/var/tmp/xui-p5-fix-0be0c9c2/`。
+4. **覆盖边界**：全量 2 语言×2 主题×3 密度×7 视口×全部 114 路由的穷举矩阵未执行；需求验收第三轮在 `0be0c9c2` 复验 4/4 分派单已修、84 次直载矩阵、44 组页头几何、28 次无 JS、114 路由×3 视口 342 次加载、98 详情 axe 全部通过并新建 `#201`（已在 `3ab04060` 修复）；独立测试在 `9199af8e` 执行 11 代表路由×2 语言×2 主题×7 视口=308 页次主矩阵（22 个 `#198` 失败已在 `07da4f27` 修复并回归）+ 全部 114 路由静态/禁 JS、98 详情、98 Markdown/134 TSX 比对；历史 F06 证据（`3b878ba7`）为 28 页×2×2×3 视口 336 张（14.3%）、额外 21 张、CP05 114 张、无 JS 122 路由、axe 52×2、对比度 272 样本；性能复测为 90 次导航。未覆盖清单与并行负载遗留（benchmark `framePublishMs`、终端视觉 `order-entry` 哈希碰撞各一次）列在 `ACCEPTANCE.md`，未把未测组合写成通过。
+5. **示例占位锚点与懒挂载场景锚点（#199 已处理）与 Tooltip 示例（#201 已处理）**：历史 `3b878ba7` 导出中的 `#workspace`/`#strategies`/`#components`/`#risk`/`#audit` 等示例与展厅 Breadcrumb 占位片段已改为指向真实 `#main` 目标；P4 Grid 的 5 个懒挂载场景锚点（`#grid-basic`…`#grid-manual`）在挂载前/无 JS 时提供静态锚点目标，当前静态扫描无缺失片段目标；Tooltip alignment 示例 `Offset` 已改为 `align="start"` + `alignmentOffset={24}`（触发器/提示框同宽 140px），并同步中英文说明，实际相对 `Center` 偏移约 24.0–24.15px（声明 24px）；公开组件 `align="center"` 下 `alignmentOffset` 不生效的根因仍按 `#200` 转 P6。
 6. **未发布 npm**：仓库版本 1.0.0-rc.1 未发布；registry latest/rc 仍为 1.0.0-rc.0；`pnpm verify:release` 已验本地打包消费者。PR 未合并，#53 保留。
 
 ## 6. 三类评审与独立测试入口
@@ -199,7 +221,7 @@ CI（产品 SHA `3b878ba7`，PR #165）：
 - 复现地址：冻结版本 `site-dist` 用 `pnpm site:preview` 在 `http://127.0.0.1:4192/xui/` 与 `/xui/en/`；不要用工作树当前 `apps/docs/dist` 根 base 代替组装站。
 - 主线：`f05-selfcheck-3b878ba7/flows/` 有 4 路（mouse/keyboard × zh/en）12 步截图；可在浏览器按 `/xui/` 与 `/xui/en/` 重走首页→目录搜 Button→详情试用→复制比源→API→主题/密度→同页切语言→安装指南→Playground→终端；360/390 窄屏与 200% 证据见 `operations/`、`screenshots/`、`nojs/`。
 - 计时说明：F05 自查记录的是确定性主线流程与结果，不是真人 30 秒可用性统计；未给出样本达标比例（需求稿未给统计门槛）。
-- 独立黑盒复验（`9199af8e`）：`/var/tmp/xui-p5-independent-9199af8e/REPORT.md` 含 23 组验收、历史问题、P4 A–D、308 页次矩阵与干净检查结果；`#198/#199` 已在 `07da4f27` 修复并由 `tests/browser/docs-p5-review-r2.spec.ts` 回归，`#200` 转 P6。
+- 独立黑盒复验（`9199af8e`）：`/var/tmp/xui-p5-independent-9199af8e/REPORT.md` 含 23 组验收、历史问题、P4 A–D、308 页次矩阵与干净检查结果；`#198/#199` 已在 `07da4f27` 修复并由 `tests/browser/docs-p5-review-r2.spec.ts` 回归，`#200` 转 P6。需求验收第三轮复验（`0be0c9c2`）：`/var/tmp/xui-p5-review-req-0be0c9c2/REPORT.md` 分派 4 单（`#191–#194`）全部已修复，冒烟无新问题，仅新建 `#201`（已在 `3ab04060` 修复并由 `tests/browser/docs-overlays.spec.ts` 回归）。
 
 ### UI 与交付评审
 - 同状态前后对照：`baseline/screenshots/`（906f41f7，357 张）与 `screenshots/`（冻结版本，357 张）同名同条件（28 页 ×2 语言×2 主题×3 视口 default 336 + extra 21）；新增 `/404/`、`/en/404/` 独立页无旧图，使用冻结版本 404 证据并说明原因。
@@ -207,12 +229,12 @@ CI（产品 SHA `3b878ba7`，PR #165）：
 - 偏差/限制/性能入口：本 README 第 5 节、`PERFORMANCE.md`、`ACCESSIBILITY-STATIC.md`；视觉测试 `pnpm test:visual`（公开组件期望不变）。
 
 ### 代码与回归评审
-- 起点：当前冻结 `git diff 906f41f75bed6276a2c315772302c5060f478bd9..0be0c9c2a30a5adb4dd3f3cb95f1552d0a037167 --stat`（`3b878ba7`/`9199af8e` 区间保留为历史），重点看 `apps/docs/src/`（含 `routeStyles.ts`、`App.tsx`、`styles.css`、`pages/reading/`、`showcase/`、`index.html`）、`scripts/docs/prerender.mjs`、`docs/components/examples/` 及其生成物与 `tests/browser/docs-p5-*.spec.ts`、`tests/site/*`。
+- 起点：当前冻结 `git diff 906f41f75bed6276a2c315772302c5060f478bd9..3ab0406089a5ce6278c906c90d6d587d7ea2e073 --stat`（`3b878ba7`/`9199af8e`/`0be0c9c2` 区间保留为历史），重点看 `apps/docs/src/`（含 `routeStyles.ts`、`App.tsx`、`styles.css`、`pages/reading/`、`showcase/`、`index.html`）、`scripts/docs/prerender.mjs`、`docs/components/examples/`（含 `tooltip/alignment.tsx`）及其生成物与 `tests/browser/docs-p5-*.spec.ts`、`tests/browser/docs-overlays.spec.ts`、`tests/site/*`。
 - 机器契约与静态差集：`exports/diff-summary.json`、`ROUTES-ANCHORS.md`、`static/*`、`contracts` 日志；所有 114 生成路由/134 示例/0 删除路由与锚点已核对；`pnpm contracts:check` 与 `frozen-css.json`/`frozen-visual.json` 未变。
-- CI：上一轮文档提交 `afdc9f05` 的 PR run https://github.com/xunserver/xui/actions/runs/49839658426 与 push run 49839642917 的 `verify`/`release`/`site` 全部通过；最终冻结 `0be0c9c2` 的 CI 结果在推送后记录于「最终评审修复冻结 §8 复跑」与 PR #165。F06 原冻结 `3b878ba7` 的历史 runs 为 49779015889 / 49779021215；本地日志见第 4 节与最终复跑章节。
+- CI：上一轮 `0be0c9c2`/文档提交 `2944abfe` 的 PR run https://github.com/xunserver/xui/actions/runs/49889556943 与 push run 49889544385 的 `verify`/`release`/`site` 全部通过；本次最终冻结 `3ab04060` 及其后文档索引提交的 CI 结果见 PR #165 检查页与提交状态。F06 原冻结 `3b878ba7` 的历史 runs 为 49779015889 / 49779021215；本地日志见第 4 节与最终复跑章节。
 
 ### 独立测试入口（同 SHA 黑盒）
-1. 干净 checkout 产品冻结 `0be0c9c2a30a5adb4dd3f3cb95f1552d0a037167`（或含 `docs/release/p5/` 索引的后续分支 head，产品树相同）；`pnpm install --frozen-lockfile`；按 §8 依次 `pnpm verify`、`pnpm docs:check`、`pnpm test:docs`、`pnpm terminal:build`、`pnpm bench:data-grid:check`、`pnpm test:browser`、`pnpm test:visual`、`pnpm contracts:check`、`pnpm verify:release`、`pnpm site:check`。
+1. 干净 checkout 产品冻结 `3ab0406089a5ce6278c906c90d6d587d7ea2e073`（或含 `docs/release/p5/` 索引的后续分支 head，产品树相同）；`pnpm install --frozen-lockfile`；按 §8 依次 `pnpm verify`、`pnpm docs:check`、`pnpm test:docs`、`pnpm terminal:build`、`pnpm bench:data-grid:check`、`pnpm test:browser`、`pnpm test:visual`、`pnpm contracts:check`、`pnpm verify:release`、`pnpm site:check`。
 2. `pnpm site:build` 后 `pnpm site:preview` 访问 `/xui/` 与 `/xui/en/`；复走主线并核对 `/guides/ai/` 文案/首屏指令与展开正常文档流、站内跨布局跳转首帧样式（延迟路由 CSS 1200ms）、`/live-demo/` iframe 与主脚本/iframe 失败回退、`/components/missing/` 与 `/en/components/missing/`（404 保址）、`/404/` 与 `/en/404/` 独立页、`/xui/demo/?static=1`；核对 `/xui/components.json`、`/xui/llms.txt`、`/xui/llms-en.txt`、`/xui/docs/components/*.md`、`/xui/docs/examples/**/*.tsx` 的 MIME/正文/点击行为。
 3. 在断脚本（禁 JS）、断字体/资源、拒存储、慢脚本、无缓存与暖缓存、320/390/768/1024/1280/1920、200% 缩放与三主题条件下重测；与环境矩阵一致的证据路径见 `SCREENSHOTS.md`/`ACCESSIBILITY-STATIC.md`/`PERFORMANCE.md`。
 4. 证据目录 `/var/tmp/xui-p5-f06-evidence-3b878ba7/` 中所有文件可按 `MANIFEST.sha256` 校验；独立测试如发现缺陷，按任务书流程回到对应任务修复并重新冻结，不复用旧版本的通过结果。

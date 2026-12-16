@@ -1,16 +1,16 @@
-# 性能对比（基线 `906f41f7` → 最终评审修复冻结 `0be0c9c2`）
+# 性能对比（基线 `906f41f7` → 最终评审修复冻结 `3ab04060`）
 
-## 1. 最终评审修复冻结复测（2026-12-16，产品提交 `0be0c9c2`）
+## 1. 最终评审修复冻结复测（2026-12-16，产品提交 `3ab04060`）
 
-性能数据采集于产品树 `07da4f27`（与最终冻结 `0be0c9c2` 产品树相同，后者仅迁移 Toolbar 测试预期）；采集脚本与条件与基线/F06/上一轮相同，证据根 `/var/tmp/xui-p5-fix-0be0c9c2/`，使用端口 4340 的 `node scripts/site/preview.mjs`：Linux 同环境、Chromium 140.0.7339.16 headless、1440×900、DPR1、zh/`trading-dark`/`default`、无网络/CPU 节流；冷缓存 fresh context + `Network.setCacheDisabled(true)`，暖缓存 fresh context 预热一次后测第二次；9 页 × 2 缓存 × 5 轮 = 90 次导航。采集时其他复验会话已停止写入（采集前 1 分钟 load average 约 1.3–2.4，仅基础 daemon/预览进程），脚本、原始结果与逐轮数组见 `/var/tmp/xui-p5-fix-0be0c9c2/scripts/`、`/var/tmp/xui-p5-fix-0be0c9c2/performance/`（`summary.json/md`、`raw/*.json`、`comparison.json`），采集日志在 `/var/tmp/xui-p5-fix-0be0c9c2/logs/`。
+性能数据采集于 `0be0c9c2` 等价产品树（与 `07da4f27` 产品树相同；最终冻结 `3ab04060` 仅调整 Tooltip alignment 示例源码/文档与新增测试，不改变性能测量页面路径与首屏逻辑）；采集脚本与条件与基线/F06/上一轮相同，证据根 `/var/tmp/xui-p5-fix-0be0c9c2/`，使用端口 4340 的 `node scripts/site/preview.mjs`：Linux 同环境、Chromium 140.0.7339.16 headless、1440×900、DPR1、zh/`trading-dark`/`default`、无网络/CPU 节流；冷缓存 fresh context + `Network.setCacheDisabled(true)`，暖缓存 fresh context 预热一次后测第二次；9 页 × 2 缓存 × 5 轮 = 90 次导航。采集时其他复验会话已停止写入（采集前 1 分钟 load average 约 1.3–2.4，仅基础 daemon/预览进程），脚本、原始结果与逐轮数组见 `/var/tmp/xui-p5-fix-0be0c9c2/scripts/`、`/var/tmp/xui-p5-fix-0be0c9c2/performance/`（`summary.json/md`、`raw/*.json`、`comparison.json`），采集日志在 `/var/tmp/xui-p5-fix-0be0c9c2/logs/`。
 
 ### 确定性指标（与基线 `906f41f7` 对比）
 - 9 个页面冷暖两缓存组的传输体积全部低于基线：首页 -5.4%、DataGrid 详情 -5.1%、目录 -6.4%、Design System -4.4%、installation -6.7%、theming -6.0%、AI 指南 -3.3%、DataGrid 指南 -1.2%、Live Demo -5.6%。
 - 请求数每页 +1（5→6，Live Demo 9→10），来自 base + route CSS 拆分；未新增图片、字体或第三方请求。
-- 主 JS `2,230,824B`（低于基线 `2,522,764B`），路由 CSS `route-base` 145,169B + 页面样式 20,052–70,354B；`#199` 更新示例源码后 `sourceHash` 重算为 `sha256:5e1d17b44d8db823f85da81d48d1c24ac47324ed1975accc8a2e7cf5235abb11`，路由/组件/示例数量与机器产物结构未变。与上一冻结 `9199af8e` 相比，传输体积仅增加 0–0.15%（首页 +1,236B、Live Demo +7,562B），仍全部低于基线。
+- 主 JS `2,231,237B`（低于基线 `2,522,764B`），路由 CSS `route-base` 145,169B + 页面样式 20,052–70,354B；`#199`/`#201` 更新示例源码后 `sourceHash` 重算为 `sha256:92b284aff74a864f764699950ee3466cee993bf1389a8826fccb50352ab97025`，路由/组件/示例数量与机器产物结构未变。与上一冻结 `9199af8e` 相比，传输体积仅增加 0–0.15%（首页 +1,236B、Live Demo +7,562B），仍全部低于基线。
 - CLS：全部页面 ≤0.000276（Live Demo 0.0000367，5/5 轮一致），没有 >10% 项；`#192` 的 live-demo 回退/失败提示未改变首绘稳定性，`#190` 的站内跳转样式等待不改变首屏布局。
 
-### 中位数对照（基线 `906f41f7` → 最终冻结 `0be0c9c2`；原值见 `comparison.json`）
+### 中位数对照（基线 `906f41f7` → `0be0c9c2` 等价产品树，适用于最终冻结 `3ab04060`；原值见 `comparison.json`）
 | 页面 | 缓存 | FCP ms | 标题可见 ms | LCP ms | CLS | 请求数 | 传输体积 B | 首次操作生效 ms | TTFB ms | load ms |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | home | cold | 144 → 212 (+47.2%) | 114.2 → 177.9 (+55.8%) | 144 → 212 (+47.2%) | 0 → 0.0000143 (—) | 5 → 6 (+20.0%) | 3909445 → 3699188 (-5.4%) | 495.7 → 554.9 (+11.9%) | 1.5 → 1.6 (+6.7%) | 218.5 → 320.8 (+46.8%) |
