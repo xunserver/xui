@@ -23,6 +23,7 @@ export interface CodeBlockProps {
   testId: string
   language?: CodeLanguage | undefined
   showLineNumbers?: boolean | undefined
+  focusablePre?: boolean | undefined
   lang?: Lang | undefined
 }
 
@@ -34,6 +35,7 @@ export function CodeBlock({
   testId,
   language,
   showLineNumbers = true,
+  focusablePre,
   lang,
 }: CodeBlockProps) {
   const copyTestId = `${testId}-copy`
@@ -98,6 +100,7 @@ export function CodeBlock({
         label={label}
         preTestId={preTestId}
         showLineNumbers={showLineNumbers}
+        focusable={focusablePre}
         preRef={preRef}
         codeRef={codeRef}
       />

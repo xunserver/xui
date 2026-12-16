@@ -289,6 +289,7 @@ export interface CodeSurfaceProps {
   label: string
   preTestId: string
   showLineNumbers: boolean
+  focusable?: boolean | undefined
   preRef?: RefObject<HTMLPreElement | null> | undefined
   codeRef?: RefObject<HTMLElement | null> | undefined
 }
@@ -299,6 +300,7 @@ export function CodeSurface({
   label,
   preTestId,
   showLineNumbers,
+  focusable,
   preRef,
   codeRef,
 }: CodeSurfaceProps) {
@@ -308,7 +310,7 @@ export function CodeSurface({
     <pre
       ref={preRef}
       className="docs-code-pre x-code-pre"
-      tabIndex={0}
+      tabIndex={focusable === false ? -1 : 0}
       role="region"
       aria-label={label}
       data-testid={preTestId}
