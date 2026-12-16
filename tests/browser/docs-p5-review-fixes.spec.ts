@@ -97,3 +97,66 @@ test.describe('P5 review fix regressions', () => {
     )
   })
 })
+
+test.describe('P5 review group 2 regressions', () => {
+  test('AI generated guide expands in document flow without nested scroll panels', async ({
+    page,
+  }) => {
+    for (const lang of [
+      { prefix: '', label: 'zh' },
+      { prefix: '/en', label: 'en' },
+    ] as const) {
+      await setPreferences(page)
+      await page.setViewportSize({ width: 1440, height: 900 })
+      await page.goto(`${lang.prefix}/guides/ai/`)
+      const details = page.getByTestId('ai-generated-details')
+      const content = page.getByTestId('ai-generated-content')
+      await expect(details).not.toHaveAttribute('open', '')
+      expect(
+        await page.evaluate(() => document.documentElement.scrollHeight),
+        `${lang.label} default AI guide height`,
+      ).toBeLessThan(12000)
+      await details.locator('summary').click()
+      await expect(details).toHaveAttribute('open', '')
+      await expect(content).toBeVisible()
+      await expect(page.getByTestId('ai-raw-llms-link')).toBeVisible()
+      const metrics = await content.evaluate((element) => {
+        const style = getComputedStyle(element)
+        const pre = element.querySelector('.x-code-pre')
+        return {
+          overflowY: style.overflowY,
+          scrollHeight: element.scrollHeight,
+          clientHeight: element.clientHeight,
+          scrollTop: element.scrollTop,
+          preMaxHeight: pre === null ? null : getComputedStyle(pre).maxHeight,
+        }
+      })
+      expect(metrics.overflowY, `${lang.label} overflow-y`).not.toBe('auto')
+      expect(metrics.overflowY, `${lang.label} overflow-y`).not.toBe('scroll')
+      expect(metrics.scrollHeight, `${lang.label} panel scroll height`).toBeLessThanOrEqual(
+        metrics.clientHeight + 1,
+      )
+      expect(metrics.preMaxHeight, `${lang.label} nested code max-height`).toBe('none')
+
+      await content.locator('a').first().focus()
+      const before = await page.evaluate(() => window.scrollY)
+      await page.keyboard.press('PageDown')
+      await expect
+        .poll(() => page.evaluate(() => window.scrollY))
+        .toBeGreaterThan(before)
+      expect(await content.evaluate((element) => element.scrollTop)).toBe(0)
+
+      await page.setViewportSize({ width: 390, height: 844 })
+      await page.reload()
+      await expect(details).not.toHaveAttribute('open', '')
+      await details.locator('summary').click()
+      await expect(content).toBeVisible()
+      expect(
+        await content.evaluate(
+          (element) => element.scrollHeight <= element.clientHeight + 1,
+        ),
+        `${lang.label} narrow panel scroll`,
+      ).toBe(true)
+    }
+  })
+})

@@ -201,7 +201,7 @@ export function AiGuide({ lang }: { lang: Lang }) {
             {llmsPath}
           </a>
         </p>
-        <details className="x-ai-generated-details" data-testid="ai-generated-details" open>
+        <details className="x-ai-generated-details" data-testid="ai-generated-details">
           <summary className="x-ai-generated-summary">{copy.generatedSummary}</summary>
           <div className="x-ai-generated-content" data-testid="ai-generated-content">
             <Markdown

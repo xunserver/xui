@@ -149,18 +149,16 @@ test.describe('R04 guide responsiveness', () => {
 
     const generatedContent = page.getByTestId('ai-generated-content')
     await page.goto('/guides/ai/')
+    await page.getByTestId('ai-generated-details').locator('summary').click()
     await expect(generatedContent).toBeVisible()
     const generatedMetrics = await generatedContent.evaluate((element) => ({
       scrollHeight: element.scrollHeight,
       clientHeight: element.clientHeight,
-      documentHeight: document.documentElement.scrollHeight,
+      overflowY: getComputedStyle(element).overflowY,
     }))
-    expect(generatedMetrics.scrollHeight).toBeGreaterThan(generatedMetrics.clientHeight)
-    expect(generatedMetrics.documentHeight).toBeLessThan(generatedMetrics.scrollHeight)
-    await generatedContent.evaluate((element) => {
-      element.scrollTop = element.scrollHeight
-    })
-    expect(await generatedContent.evaluate((element) => element.scrollTop)).toBeGreaterThan(0)
+    expect(generatedMetrics.overflowY).not.toBe('auto')
+    expect(generatedMetrics.overflowY).not.toBe('scroll')
+    expect(generatedMetrics.scrollHeight).toBeLessThanOrEqual(generatedMetrics.clientHeight + 1)
     await expectNoPageOverflow(page, 320, 'AI generated panel')
   })
 
@@ -405,6 +403,8 @@ test.describe('R04 AI guide', () => {
       await expect(page.getByTestId('ai-artifact-llms')).toBeVisible()
       await expect(page.getByTestId('ai-artifact-json')).toBeVisible()
       const details = page.getByTestId('ai-generated-details')
+      await expect(details).not.toHaveAttribute('open', '')
+      await details.locator('summary').click()
       await expect(details).toHaveAttribute('open', '')
       await expect(
         page.getByTestId('ai-generated-guide').getByText(/Machine-readable manifest/i),

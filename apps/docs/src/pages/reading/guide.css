@@ -1035,14 +1035,11 @@
 
 .x-ai-generated-content {
   min-width: 0;
-  max-height: 38rem;
   padding: 4px 14px 16px;
-  overflow: auto;
-  overflow-anchor: none;
-  overscroll-behavior: contain;
-  contain: paint;
-  scrollbar-color: var(--docs-divider) transparent;
-  scrollbar-width: thin;
+}
+
+.x-ai-generated-content .x-code-pre {
+  max-height: none;
 }
 
 .x-datagrid-example-list {
