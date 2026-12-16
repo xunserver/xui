@@ -838,6 +838,11 @@
   overflow-wrap: anywhere;
 }
 
+.x-component-page .x-table-scroll .x-api-default {
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+
 .x-prop-flag {
   display: inline-block;
   margin-left: 6px;
