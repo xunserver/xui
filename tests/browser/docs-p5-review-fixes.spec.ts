@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test, type Locator, type Page } from '@playwright/test'
 
 async function setPreferences(
   page: Page,
@@ -21,6 +21,10 @@ async function failStorageWrites(page: Page) {
       throw new DOMException('QuotaExceededError')
     }
   })
+}
+
+async function linkHref(link: Locator): Promise<string> {
+  return (await link.getAttribute('href')) ?? ''
 }
 
 test.describe('P5 review fix regressions', () => {
@@ -57,4 +61,39 @@ test.describe('P5 review fix regressions', () => {
     await expect(density).toHaveAttribute('aria-label', '密度：紧凑 — 切换密度')
   })
 
+  test('language toggle preserves same-page hash and query after hashchange and SPA navigation', async ({
+    page,
+  }) => {
+    await setPreferences(page)
+    await page.goto('/components/button/')
+    const language = page.getByTestId('docs-language-toggle')
+    expect(await linkHref(language)).toBe('/en/components/button/')
+
+    await page.getByTestId('docs-toc').getByRole('link', { name: 'API' }).click()
+    await expect(page).toHaveURL(/\/components\/button\/#api$/)
+    await expect.poll(() => linkHref(language)).toBe('/en/components/button/#api')
+
+    await language.click()
+    await expect(page).toHaveURL(/\/en\/components\/button\/#api$/)
+    await expect(page.locator('#api')).toBeVisible()
+
+    await page.goto('/components/button/')
+    await expect(page.getByTestId('docs-language-toggle')).toHaveAttribute(
+      'href',
+      '/en/components/button/',
+    )
+    await page.evaluate(() => {
+      const anchor = document.createElement('a')
+      anchor.href = '/components/button/?x=1#api'
+      anchor.id = 'f03-same-page-query-hash'
+      anchor.textContent = 'same route probe'
+      document.body.append(anchor)
+      anchor.click()
+    })
+    await expect(page).toHaveURL(/\/components\/button\/\?x=1#api$/)
+    await expect(page.getByTestId('docs-language-toggle')).toHaveAttribute(
+      'href',
+      '/en/components/button/?x=1#api',
+    )
+  })
 })

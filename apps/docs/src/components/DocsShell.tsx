@@ -120,7 +120,17 @@ function MobileQuickLinks({ route }: { route: Route }) {
   )
 }
 
-export function DocsShell({ route, children }: { route: Route; children: ReactNode }) {
+export function DocsShell({
+  route,
+  children,
+  search = '',
+  hash = '',
+}: {
+  route: Route
+  children: ReactNode
+  search?: string
+  hash?: string
+}) {
   const lang = route.lang
   const strings = ui(lang)
   const layout = shellLayout(route)
@@ -274,7 +284,7 @@ export function DocsShell({ route, children }: { route: Route; children: ReactNo
           <a className="docs-header-link x-site-header-utility" href={siteHref('/components.json')}>
             {strings.manifest}
           </a>
-          <LanguageToggle route={route} />
+          <LanguageToggle route={route} search={search} hash={hash} />
           <ThemeToggle lang={lang} />
           <DensityToggle lang={lang} />
           <button

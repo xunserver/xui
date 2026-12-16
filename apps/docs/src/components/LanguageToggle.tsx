@@ -3,7 +3,15 @@ import { siteHref } from '../base'
 import { ui } from '../i18n'
 import { languageSwitchPath, oppositeLang, type Route } from '../router'
 
-export function LanguageToggle({ route }: { route: Route }) {
+export function LanguageToggle({
+  route,
+  search = '',
+  hash = '',
+}: {
+  route: Route
+  search?: string
+  hash?: string
+}) {
   const nextLang = oppositeLang(route.lang)
   const strings = ui(route.lang)
   const [suffix, setSuffix] = useState('')
@@ -15,8 +23,8 @@ export function LanguageToggle({ route }: { route: Route }) {
         : route.kind
 
   useEffect(() => {
-    setSuffix(`${window.location.search}${window.location.hash}`)
-  }, [routeKey, route.lang])
+    setSuffix(`${search}${hash}`)
+  }, [routeKey, route.lang, search, hash])
 
   return (
     <a

@@ -268,7 +268,7 @@ export function App({ path }: { path: string }) {
 
   return (
     <div onClick={onClick}>
-      <DocsShell route={route}>
+      <DocsShell route={route} search={location.search} hash={location.hash}>
         <RoutePage route={route} />
       </DocsShell>
     </div>
