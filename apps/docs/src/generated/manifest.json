@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceHash": "sha256:d8e1d8c3012d4ef1fbe2861d017cce22f4f373b985830848362bd2761fd48aa8",
+  "sourceHash": "sha256:93edde353bbfa1f096e2f1d827317aa9ca2e4b88b33bf945eb41ebdf364859cb",
   "generatedBy": "scripts/docs/build.mjs",
   "releaseStage": "pre-1.0",
   "defaultLocale": "zh-CN",
@@ -17192,7 +17192,7 @@
       "a11y": {
         "keyboard": [
           {
-            "keys": "Does not change order",
+            "keys": "Order preserved",
             "description": "Focusable elements inside remain in the tab order.",
             "descriptionZh": "隐藏内容中的可聚焦元素仍进入 Tab 顺序。"
           }
