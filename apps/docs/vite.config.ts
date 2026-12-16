@@ -56,10 +56,10 @@ export default defineConfig(({ command, isSsrBuild }) => {
     build: {
       outDir: 'dist',
       emptyOutDir: true,
-      manifest: isBuild && !isSsrBuild,
-      rollupOptions:
-        isBuild && !isSsrBuild
-          ? {
+      ...(isBuild && !isSsrBuild
+        ? {
+            manifest: true,
+            rollupOptions: {
               input: {
                 main: resolve(repoRoot, 'apps/docs/index.html'),
                 'route-base': resolve(repoRoot, 'apps/docs/src/route-styles/base.css'),
@@ -70,8 +70,9 @@ export default defineConfig(({ command, isSsrBuild }) => {
                 'route-design-system': resolve(repoRoot, 'apps/docs/src/route-styles/design-system.css'),
                 'route-live-demo': resolve(repoRoot, 'apps/docs/src/route-styles/live-demo.css'),
               },
-            }
-          : undefined,
+            },
+          }
+        : {}),
     },
     ssr: {
       noExternal: ['@xunserver/xui', '@xunserver/xui/data-grid', '@xunserver/xui/theme.css', '@xunserver/xui/tailwind'],
