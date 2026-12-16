@@ -96,7 +96,7 @@ async function expectNoHorizontalOverflow(page: Page, label: string) {
 
 async function resultSlugs(page: Page): Promise<string[]> {
   return page.locator('a[data-x-catalog-link]').evaluateAll((anchors) =>
-    anchors.map((anchor) => (anchor as HTMLElement).dataset.componentSlug ?? ''),
+    anchors.map((anchor) => (anchor as HTMLElement).dataset.xComponentSlug ?? ''),
   )
 }
 
@@ -141,10 +141,10 @@ test.describe('B02 component catalog structure and links', () => {
       const links = await page.locator('a[data-x-catalog-link]').evaluateAll((anchors) =>
         anchors.map((anchor) => ({
           tag: anchor.tagName,
-          slug: (anchor as HTMLElement).dataset.componentSlug ?? '',
+          slug: (anchor as HTMLElement).dataset.xComponentSlug ?? '',
           href: anchor.getAttribute('href') ?? '',
           text: anchor.textContent ?? '',
-          stability: (anchor as HTMLElement).dataset.stability ?? '',
+          stability: (anchor as HTMLElement).dataset.xStability ?? '',
           beta: anchor.querySelector('[data-testid="catalog-status"]')?.textContent ?? null,
           nestedInteractive: anchor.querySelectorAll(
             'button, input, select, textarea, a, [role="button"], [tabindex]',

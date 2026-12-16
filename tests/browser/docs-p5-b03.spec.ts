@@ -136,7 +136,7 @@ test.describe('B03 playground navigation and controls', () => {
       .locator('a[data-x-category]')
       .evaluateAll((anchors) =>
         anchors.map((anchor) => ({
-          category: (anchor as HTMLElement).dataset.category,
+          category: (anchor as HTMLElement).dataset.xCategory,
           href: anchor.getAttribute('href'),
           testId: anchor.getAttribute('data-testid'),
         })),
@@ -185,7 +185,7 @@ test.describe('B03 playground navigation and controls', () => {
       .getByTestId('p3-section-nav')
       .locator('a[data-x-category]')
       .evaluateAll((anchors) =>
-        anchors.map((anchor) => (anchor as HTMLElement).dataset.category),
+        anchors.map((anchor) => (anchor as HTMLElement).dataset.xCategory),
       )
     expect(enCategories).toEqual(CATEGORY_ANCHORS.map(([category]) => category))
     // The route stays under the single design-system entry.
