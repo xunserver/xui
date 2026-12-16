@@ -17,7 +17,7 @@ export function StatusBadge({
     <span
       className={`docs-status x-status x-status-${stability} docs-status-${stability}`}
       data-testid={testId}
-      data-stability={stability}
+      data-x-stability={stability}
     >
       {strings.statusLabels[stability]}
     </span>

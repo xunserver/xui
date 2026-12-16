@@ -205,8 +205,8 @@ export function DocsShell({
   return (
     <div
       className={`docs-shell docs-shell--${layout}`}
-      data-layout={layout}
-      data-mobile-open={mobileOpen ? 'true' : 'false'}
+      data-x-layout={layout}
+      data-x-mobile-open={mobileOpen ? 'true' : 'false'}
     >
       <noscript
         dangerouslySetInnerHTML={{
@@ -306,7 +306,7 @@ export function DocsShell({
         <div
           id="docs-mobile-navigation"
           className="x-site-mobile-panel"
-          data-open={mobileOpen ? 'true' : 'false'}
+          data-x-open={mobileOpen ? 'true' : 'false'}
           onClick={closeFromPanel}
         >
           <MobileQuickLinks route={route} />

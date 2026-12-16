@@ -32,7 +32,7 @@ function CardLinks({
       {items.map((item) => (
         <a
           key={item.slug}
-          data-highlight-link
+          data-x-highlight-link
           href={componentLink(lang, item.slug)}
         >
           {item.label} <span aria-hidden="true">↗</span>

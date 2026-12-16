@@ -125,7 +125,7 @@ export function TokenTable({ lang }: { lang: Lang }) {
           <div
             key={group.key}
             className="docs-token-group x-token-group"
-            data-token-group={group.key}
+            data-x-token-group={group.key}
             data-testid={`token-group-${group.key}`}
           >
             <h3>
@@ -145,7 +145,7 @@ export function TokenTable({ lang }: { lang: Lang }) {
                   {group.tokens.map((token) => {
                     const safe = token.name.replace(/^--x-/, '')
                     return (
-                      <tr key={token.name} data-token={token.name}>
+                      <tr key={token.name} data-x-token={token.name}>
                         <th scope="row">
                           <span className="x-token-name">
                             <code>{token.name}</code>
@@ -158,7 +158,7 @@ export function TokenTable({ lang }: { lang: Lang }) {
                           </span>
                         </th>
                         {THEMES.map((theme) => (
-                          <td key={theme} data-theme={theme}>
+                          <td key={theme} data-x-token-theme={theme}>
                             <TokenValue token={token} theme={theme} />
                           </td>
                         ))}
@@ -177,7 +177,7 @@ export function TokenTable({ lang }: { lang: Lang }) {
         <p className="x-guide-copy x-guide-copy--muted">{copy.contrastBody}</p>
         <div className="x-contrast-grid">
           {CONTRAST_PAIRS.map((pair) => (
-            <div key={pair.key} className="x-contrast-row" data-pair={pair.key}>
+            <div key={pair.key} className="x-contrast-row" data-x-pair={pair.key}>
               <span className="x-contrast-label">{copy.contrastPairs[pair.key] ?? pair.key}</span>
               <span className="x-contrast-min">
                 {copy.contrastMinLabel} {pair.min}:1

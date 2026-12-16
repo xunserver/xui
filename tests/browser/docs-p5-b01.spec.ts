@@ -360,7 +360,7 @@ test.describe('B01 home hero, workbench, and facts', () => {
       expect(metaText).toContain('1.0.0-rc.0')
       expect(metaText).toContain('2026-12-16')
       expect(metaText).toContain(entry.lang === 'zh' ? '尚未发布' : 'not published')
-      await expect(page.getByTestId('home-fact-hash')).toHaveAttribute('data-source-hash', /.+/)
+      await expect(page.getByTestId('home-fact-hash')).toHaveAttribute('data-x-source-hash', /.+/)
     }
     expect(builtTimes[0]).toBe(builtTimes[1])
   })
@@ -615,7 +615,7 @@ test.describe('B01 home hero, workbench, and facts', () => {
     const section = page.getByTestId('home-highlights')
     await expect(section).toBeVisible()
     const links = await section
-      .locator('a[data-highlight-link]')
+      .locator('a[data-x-highlight-link]')
       .evaluateAll((anchors) => anchors.map((anchor) => anchor.getAttribute('href') ?? ''))
     for (const href of [
       '/components/button/',

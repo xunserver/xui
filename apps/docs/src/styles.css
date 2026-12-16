@@ -1574,7 +1574,7 @@ body {
   color: var(--x-foreground);
 }
 
-.docs-shell[data-layout='home'] .docs-main {
+.docs-shell[data-x-layout='home'] .docs-main {
   position: relative;
   isolation: isolate;
   width: 100%;
@@ -1583,7 +1583,7 @@ body {
   padding: clamp(32px, 4vw, 48px) clamp(20px, 4vw, 48px) 80px;
 }
 
-.docs-shell[data-layout='home'] .docs-main::before {
+.docs-shell[data-x-layout='home'] .docs-main::before {
   content: '';
   position: absolute;
   inset: 0 0 auto;
@@ -1595,30 +1595,30 @@ body {
     radial-gradient(58% 58% at 50% 0%, color-mix(in srgb, var(--x-primary) 7%, transparent), transparent 72%);
 }
 
-.docs-shell[data-layout='catalog'] .docs-main {
+.docs-shell[data-x-layout='catalog'] .docs-main {
   width: 100%;
   max-width: 1360px;
   margin: 0 auto;
   padding: clamp(28px, 4vw, 48px) clamp(20px, 4vw, 40px) 72px;
 }
 
-.docs-shell[data-layout='reading'] .docs-main {
+.docs-shell[data-x-layout='reading'] .docs-main {
   padding: clamp(24px, 2.6vw, 40px) clamp(20px, 2.6vw, 40px) 72px;
 }
 
-.docs-shell[data-layout='wide'] {
+.docs-shell[data-x-layout='wide'] {
   --docs-sidebar: 64px;
   --p3-docs-main-width: calc(min(100vw, 1500px) - 64px);
 }
 
-.docs-shell[data-layout='wide'] .docs-main {
+.docs-shell[data-x-layout='wide'] .docs-main {
   width: 100%;
   max-width: 1500px;
   margin: 0 auto;
   padding: clamp(20px, 2.5vw, 36px) 32px 64px;
 }
 
-.docs-shell[data-layout='missing'] .docs-main {
+.docs-shell[data-x-layout='missing'] .docs-main {
   width: 100%;
   max-width: 820px;
   margin: 0 auto;
@@ -1849,7 +1849,7 @@ html[data-x-theme='trading-light'] .x-site-theme-icon-light {
   margin: 0 auto;
 }
 
-.docs-shell[data-layout='reading'] .docs-body {
+.docs-shell[data-x-layout='reading'] .docs-body {
   grid-template-columns: var(--docs-sidebar) minmax(0, 1fr);
   max-width: 1500px;
 }
@@ -1882,23 +1882,23 @@ html[data-x-theme='trading-light'] .x-site-theme-icon-light {
   margin: 0 auto;
 }
 
-.docs-shell[data-layout='home'] .docs-page {
+.docs-shell[data-x-layout='home'] .docs-page {
   max-width: 1120px;
 }
 
-.docs-shell[data-layout='catalog'] .docs-page {
+.docs-shell[data-x-layout='catalog'] .docs-page {
   max-width: none;
 }
 
-.docs-shell[data-layout='wide'] .docs-page {
+.docs-shell[data-x-layout='wide'] .docs-page {
   max-width: 1500px;
 }
 
-.docs-shell[data-layout='reading'] .docs-guide-page {
+.docs-shell[data-x-layout='reading'] .docs-guide-page {
   max-width: var(--docs-content);
 }
 
-.docs-shell[data-layout='missing'] .docs-page {
+.docs-shell[data-x-layout='missing'] .docs-page {
   max-width: 760px;
 }
 
@@ -2122,7 +2122,7 @@ html[data-x-theme='trading-light'] .x-site-theme-icon-light {
   background: var(--x-background);
 }
 
-.x-site-mobile-panel[data-open='true'] {
+.x-site-mobile-panel[data-x-open='true'] {
   display: block;
 }
 
@@ -2402,7 +2402,7 @@ html[data-x-theme='trading-light'] .x-site-theme-icon-light {
     display: inline-flex;
   }
 
-  .docs-shell[data-layout='reading'] .docs-body {
+  .docs-shell[data-x-layout='reading'] .docs-body {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -2415,15 +2415,15 @@ html[data-x-theme='trading-light'] .x-site-theme-icon-light {
     padding: 0;
   }
 
-  .docs-shell[data-layout='reading'] .docs-sidebar {
+  .docs-shell[data-x-layout='reading'] .docs-sidebar {
     display: none;
   }
 
-  .docs-shell[data-layout='reading'][data-mobile-open='true'] .docs-sidebar {
+  .docs-shell[data-x-layout='reading'][data-x-mobile-open='true'] .docs-sidebar {
     display: block;
   }
 
-  .docs-shell[data-layout='reading'] .docs-sidebar > .docs-nav {
+  .docs-shell[data-x-layout='reading'] .docs-sidebar > .docs-nav {
     padding: 0 16px 20px;
   }
 
@@ -2431,15 +2431,15 @@ html[data-x-theme='trading-light'] .x-site-theme-icon-light {
     display: flex;
   }
 
-  .docs-shell[data-layout='home'] .docs-main,
-  .docs-shell[data-layout='catalog'] .docs-main,
-  .docs-shell[data-layout='reading'] .docs-main,
-  .docs-shell[data-layout='wide'] .docs-main,
-  .docs-shell[data-layout='missing'] .docs-main {
+  .docs-shell[data-x-layout='home'] .docs-main,
+  .docs-shell[data-x-layout='catalog'] .docs-main,
+  .docs-shell[data-x-layout='reading'] .docs-main,
+  .docs-shell[data-x-layout='wide'] .docs-main,
+  .docs-shell[data-x-layout='missing'] .docs-main {
     padding: 20px 16px 48px;
   }
 
-  .docs-shell[data-layout='missing'] .docs-main {
+  .docs-shell[data-x-layout='missing'] .docs-main {
     padding-top: 28px;
   }
 

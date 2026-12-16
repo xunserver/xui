@@ -12,7 +12,7 @@ function NativeProps({ part, lang }: { part: DocPart; lang: Lang }) {
   const reading = readingStrings(lang)
   if (part.nativeProps.length === 0) return null
   const rows = part.nativeProps.map((prop) => (
-    <tr key={prop.name} data-native-prop={prop.name}>
+    <tr key={prop.name} data-x-native-prop={prop.name}>
       <th scope="row">
         <code>{prop.name}</code>
       </th>
@@ -60,7 +60,7 @@ export function PropsTable({
   return (
     <div className="docs-props x-props" data-testid="docs-props">
       {parts.map((part) => (
-        <section key={part.name} className="docs-props-part x-props-part" data-part={part.name}>
+        <section key={part.name} className="docs-props-part x-props-part" data-x-part={part.name}>
           <div className="x-props-part-head">
             <h3>
               <code>{part.name}</code>
@@ -101,8 +101,8 @@ export function PropsTable({
                   part.props.map((prop) => (
                     <tr
                       key={prop.name}
-                      data-prop={prop.name}
-                      data-optional={prop.optional ? 'true' : 'false'}
+                      data-x-prop={prop.name}
+                      data-x-optional={prop.optional ? 'true' : 'false'}
                     >
                       <th scope="row">
                         <code>{prop.name}</code>
@@ -146,7 +146,7 @@ export function PropsTable({
               <div
                 key={shape.name}
                 className="docs-type-shape x-type-shape"
-                data-shape={shape.name}
+                data-x-prop-shape={shape.name}
               >
                 <h4>
                   <code>{shape.name}</code>

@@ -270,11 +270,11 @@
   font-weight: 500;
 }
 
-.x-version-facts [data-published='false'] {
+.x-version-facts [data-x-published='false'] {
   color: var(--x-warning);
 }
 
-.x-version-facts [data-published='true'] {
+.x-version-facts [data-x-published='true'] {
   color: var(--x-success);
 }
 
@@ -327,7 +327,7 @@
   text-transform: uppercase;
 }
 
-.x-style-order > li[data-required='false'] .x-style-requirement {
+.x-style-order > li[data-x-step-required='false'] .x-style-requirement {
   border-color: color-mix(in srgb, var(--x-warning) 42%, var(--docs-divider));
   background: transparent;
   color: var(--x-warning);

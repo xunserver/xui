@@ -87,7 +87,7 @@ export function HomeForm({ lang }: { lang: Lang }) {
       <footer className="x-home-form-footer">
         <a
           className="x-home-card-link"
-          data-highlight-link
+          data-x-highlight-link
           href={siteHref(routePath({ lang, kind: 'component', slug: 'field' }))}
         >
           {strings.docs} <span aria-hidden="true">↗</span>

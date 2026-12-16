@@ -39,7 +39,7 @@ export function DensitySample({
       className="docs-density-sample x-density-sample"
       data-x-density={density}
       data-testid={`density-${density}`}
-      data-default={density === 'default' ? 'true' : 'false'}
+      data-x-default={density === 'default' ? 'true' : 'false'}
     >
       <div className="x-density-sample-head">
         <span className="docs-preview-label x-preview-label">{label}</span>
@@ -50,7 +50,7 @@ export function DensitySample({
       <p
         className="x-density-measure"
         data-testid={`density-height-${density}`}
-        data-measured={measure === null ? 'false' : 'true'}
+        data-x-measured={measure === null ? 'false' : 'true'}
       >
         {measure === null
           ? '…'

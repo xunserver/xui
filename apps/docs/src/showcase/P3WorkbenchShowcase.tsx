@@ -765,7 +765,7 @@ export function P3WorkbenchShowcase({ lang }: { lang: Lang }) {
                           {pageRows.map((row) => (
                             <Table.Row
                               key={row.id}
-                              data-selected={selected.id === row.id ? 'true' : undefined}
+                              data-x-selected={selected.id === row.id ? 'true' : undefined}
                               data-testid={`p3w-row-${row.id}`}
                             >
                               <Table.Head scope="row">

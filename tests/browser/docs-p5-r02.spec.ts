@@ -315,12 +315,12 @@ test.describe('R02 API, types, and public hooks', () => {
       const part = component.parts.find((entry) => entry.name === partName)
       expect(part, `${component.slug} part ${partName}`).toBeDefined()
       if (part === undefined) return
-      const partLocator = page.locator(`[data-part="${partName}"]`)
+      const partLocator = page.locator(`[data-x-part="${partName}"]`)
       await expect(partLocator, `${component.slug} ${partName}`).toHaveCount(1)
-      const rows = partLocator.locator('tr[data-prop]')
+      const rows = partLocator.locator('tr[data-x-prop]')
       await expect(rows, `${component.slug} ${partName} rows`).toHaveCount(part.props.length)
       for (const prop of part.props) {
-        const row = partLocator.locator(`tr[data-prop="${prop.name}"]`)
+        const row = partLocator.locator(`tr[data-x-prop="${prop.name}"]`)
         await expect(row, `${component.slug} ${partName}.${prop.name}`).toHaveCount(1)
         const nameCell = row.locator('th')
         await expect(nameCell, `${component.slug}.${prop.name} name`).toContainText(prop.name)
@@ -355,11 +355,11 @@ test.describe('R02 API, types, and public hooks', () => {
     }
 
     const assertNoEmptyDefaultCode = async (label: string) => {
-      const empty = await page.locator('tr[data-prop] td:last-child code').evaluateAll((nodes) =>
+      const empty = await page.locator('tr[data-x-prop] td:last-child code').evaluateAll((nodes) =>
         nodes.filter((node) => (node.textContent ?? '').trim().length === 0).length,
       )
       expect(empty, `${label} empty default code`).toBe(0)
-      const emptyCells = await page.locator('tr[data-prop] td:last-child').evaluateAll((nodes) =>
+      const emptyCells = await page.locator('tr[data-x-prop] td:last-child').evaluateAll((nodes) =>
         nodes.filter((node) => (node.textContent ?? '').trim().length === 0).length,
       )
       expect(emptyCells, `${label} empty default cell`).toBe(0)
@@ -378,7 +378,7 @@ test.describe('R02 API, types, and public hooks', () => {
         const block = page.getByTestId(`docs-type-shape-${shapeName}`)
         await expect(block, shapeName).toBeVisible()
         await expect(
-          page.locator(`[data-shape="${shapeName}"] h4`),
+          page.locator(`[data-x-prop-shape="${shapeName}"] h4`),
           `${shapeName} heading`,
         ).toContainText(shapeName)
         const pre = block.locator('pre')
@@ -424,7 +424,7 @@ test.describe('R02 API, types, and public hooks', () => {
       await assertPartProps(tabs, 'Tabs.Trigger')
       await assertPartProps(tabs, 'Tabs.Content')
       await assertNoEmptyDefaultCode('tabs')
-      const activation = page.locator('[data-part="Tabs.Root"] tr[data-prop="activationMode"]')
+      const activation = page.locator('[data-x-part="Tabs.Root"] tr[data-x-prop="activationMode"]')
       await expect(activation.locator('td').nth(1)).toHaveText("'automatic' | 'manual'")
       await expect(activation.locator('td').nth(2)).toHaveText('—')
     }
@@ -501,7 +501,7 @@ test.describe('R02 API, types, and public hooks', () => {
       ?.props.find((prop) => prop.name === 'viewportPadding')
     expect(viewportPadding).toBeDefined()
     const typeCell = page
-      .locator('[data-part="Tooltip.Content"] tr[data-prop="viewportPadding"] td')
+      .locator('[data-x-part="Tooltip.Content"] tr[data-x-prop="viewportPadding"] td')
       .nth(1)
     await expect(typeCell).toHaveText(viewportPadding?.type ?? '')
     const typeStyle = await typeCell.locator('code').evaluate((element) => {

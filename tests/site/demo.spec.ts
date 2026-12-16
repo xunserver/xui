@@ -14,7 +14,7 @@ async function openDemo(
 }
 
 async function expectDemoReady(page: Page, frame: FrameLocator) {
-  await expect(page.getByTestId('demo-status')).toHaveAttribute('data-status', 'ready', {
+  await expect(page.getByTestId('demo-status')).toHaveAttribute('data-x-status', 'ready', {
     timeout: 12_000,
   })
   await expect(frame.getByTestId('terminal-root')).toBeVisible()
@@ -56,7 +56,7 @@ test.describe('F04 live demo shell', () => {
       },
     ]) {
       await page.goto(entry.path)
-      await expect(page.locator('.docs-shell')).toHaveAttribute('data-layout', 'wide')
+      await expect(page.locator('.docs-shell')).toHaveAttribute('data-x-layout', 'wide')
       await expect(page.locator('.docs-sidebar')).toHaveCount(0)
       await expect(page.locator('html')).toHaveAttribute(
         'lang',
@@ -188,7 +188,7 @@ test.describe('F04 live demo shell', () => {
       }),
     )
     await openDemo(page)
-    await expect(page.getByTestId('demo-status')).toHaveAttribute('data-status', 'failed', {
+    await expect(page.getByTestId('demo-status')).toHaveAttribute('data-x-status', 'failed', {
       timeout: 10_000,
     })
     const status = page.getByTestId('demo-status')
@@ -208,7 +208,7 @@ test.describe('F04 live demo shell', () => {
     })
     const frame = page.frameLocator('[data-testid="demo-frame"]')
     await expectDemoReady(page, frame)
-    await expect(page.getByTestId('demo-status')).toHaveAttribute('data-status', 'ready')
+    await expect(page.getByTestId('demo-status')).toHaveAttribute('data-x-status', 'ready')
     await expect(page.getByTestId('demo-failure-open')).toHaveCount(0)
     await expect(frame.getByTestId('top-toolbar')).toBeVisible()
   })
@@ -229,7 +229,7 @@ test.describe('F04 live demo shell', () => {
       await route.continue()
     })
     const frameLocator = await openDemo(page, 'live-demo/', 'domcontentloaded')
-    await expect(page.getByTestId('demo-status')).toHaveAttribute('data-status', 'failed', {
+    await expect(page.getByTestId('demo-status')).toHaveAttribute('data-x-status', 'failed', {
       timeout: 10_000,
     })
     await expect(page.getByTestId('demo-failure-open')).toBeVisible()
@@ -241,7 +241,7 @@ test.describe('F04 live demo shell', () => {
   test('reports failure when the terminal scripts are blocked', async ({ page }) => {
     await page.route(DEMO_JS, (route) => route.abort())
     await openDemo(page, 'en/live-demo/')
-    await expect(page.getByTestId('demo-status')).toHaveAttribute('data-status', 'failed', {
+    await expect(page.getByTestId('demo-status')).toHaveAttribute('data-x-status', 'failed', {
       timeout: 10_000,
     })
     const status = page.getByTestId('demo-status')

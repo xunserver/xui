@@ -93,7 +93,7 @@ test.describe('F03 shell layouts and navigation', () => {
 
     for (const entry of cases) {
       await page.goto(entry.path)
-      await expect(page.locator(`.docs-shell[data-layout="${entry.layout}"]`), entry.path).toHaveCount(1)
+      await expect(page.locator(`.docs-shell[data-x-layout="${entry.layout}"]`), entry.path).toHaveCount(1)
       await expect(page.locator('.docs-header'), entry.path).toBeVisible()
       await expect(page.locator('.docs-footer'), entry.path).toBeVisible()
       await expect(page.locator('main#main'), entry.path).toBeVisible()
@@ -132,7 +132,7 @@ test.describe('F03 shell layouts and navigation', () => {
     for (const width of [1280, 1440, 1920]) {
       await page.setViewportSize({ width, height: 900 })
       await page.goto('/design-system/')
-      await expect(page.locator('.docs-shell')).toHaveAttribute('data-layout', 'wide')
+      await expect(page.locator('.docs-shell')).toHaveAttribute('data-x-layout', 'wide')
       const metrics = await page.evaluate(() => {
         const shell = document.querySelector<HTMLElement>('.docs-shell')
         const main = document.querySelector<HTMLElement>('main#main')
@@ -378,7 +378,7 @@ test.describe('F03 shell layouts and navigation', () => {
     const catalogSearch = page.getByTestId('catalog-search')
     await catalogSearch.fill('Button')
     await expect(page.getByTestId('catalog-search-status')).toHaveText('找到 5 个组件')
-    await expect(page.locator('a[data-catalog-link]')).toHaveCount(5)
+    await expect(page.locator('a[data-x-catalog-link]')).toHaveCount(5)
     let navSearch = page.getByTestId('docs-nav-search')
     await expect(navSearch).toBeHidden()
     await page.getByTestId('docs-mobile-nav').click()
@@ -388,12 +388,12 @@ test.describe('F03 shell layouts and navigation', () => {
     await expect(page.getByTestId('nav-button')).toBeHidden()
     await expect(catalogSearch).toHaveValue('Button')
     await expect(page.getByTestId('catalog-search-status')).toHaveText('找到 5 个组件')
-    await expect(page.locator('a[data-catalog-link]')).toHaveCount(5)
+    await expect(page.locator('a[data-x-catalog-link]')).toHaveCount(5)
     await expect(page.locator('.docs-footer')).toBeVisible()
     await page.keyboard.press('Escape')
     await expect(navSearch).toBeHidden()
     await expect(catalogSearch).toHaveValue('Button')
-    await expect(page.locator('a[data-catalog-link]')).toHaveCount(5)
+    await expect(page.locator('a[data-x-catalog-link]')).toHaveCount(5)
     await expectNoHorizontalOverflow(page, 'catalog 390 after menu')
 
     await page.goto('/design-system/')

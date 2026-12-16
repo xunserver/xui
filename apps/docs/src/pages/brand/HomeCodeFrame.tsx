@@ -50,7 +50,7 @@ export function HomeCodeFrame({
     <div
       className={prose ? 'x-home-code docs-prose' : 'x-home-code'}
       data-testid={testId}
-      data-copy-state={state}
+      data-x-copy-state={state}
     >
       <div className="x-home-code-bar">
         <span className="x-home-code-label">{label}</span>

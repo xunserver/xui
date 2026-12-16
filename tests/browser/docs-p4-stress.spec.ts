@@ -722,9 +722,9 @@ test.describe('P4 DataGrid stress scene B', () => {
     await page.goto('/design-system/#grid')
     await expect(page.getByTestId('p4-grid-basic')).toBeVisible()
     await expect(page.getByTestId('p4-grid-rt-status')).toBeVisible()
-    const versionBefore = Number(await page.getByTestId('p4-grid-rt-status').getAttribute('data-version'))
+    const versionBefore = Number(await page.getByTestId('p4-grid-rt-status').getAttribute('data-x-version'))
     await expect
-      .poll(async () => Number(await page.getByTestId('p4-grid-rt-status').getAttribute('data-version')), {
+      .poll(async () => Number(await page.getByTestId('p4-grid-rt-status').getAttribute('data-x-version')), {
         timeout: 3000,
       })
       .toBeGreaterThan(versionBefore)

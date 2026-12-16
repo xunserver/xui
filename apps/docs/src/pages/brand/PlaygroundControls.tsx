@@ -84,7 +84,7 @@ export function PlaygroundControls({
           <p
             className="x-playground-scope-status"
             data-testid="playground-scope-status"
-            data-scope={localMode ? 'local' : 'site'}
+            data-x-scope={localMode ? 'local' : 'site'}
             aria-live="polite"
           >
             {copy.scopeStatus(effectiveTheme, effectiveDensity, localMode ? 'local' : 'site')}
@@ -192,7 +192,7 @@ export function PlaygroundControls({
             <a
               key={category}
               className="x-playground-jump"
-              data-category={category}
+              data-x-category={category}
               data-testid={`playground-category-${category}`}
               href={`#${anchor}`}
             >

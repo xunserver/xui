@@ -83,7 +83,7 @@ export function ComponentsPage({ lang }: { lang: Lang }) {
 
   const focusResult = (toEnd: boolean) => {
     const links = Array.from(
-      resultsRef.current?.querySelectorAll<HTMLAnchorElement>('a[data-catalog-link]') ?? [],
+      resultsRef.current?.querySelectorAll<HTMLAnchorElement>('a[data-x-catalog-link]') ?? [],
     )
     if (links.length === 0) return false
     const target = toEnd ? links[links.length - 1] : links[0]
@@ -99,7 +99,7 @@ export function ComponentsPage({ lang }: { lang: Lang }) {
   const submitSearch = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     if (!searching) return
-    const first = resultsRef.current?.querySelector<HTMLAnchorElement>('a[data-catalog-link]')
+    const first = resultsRef.current?.querySelector<HTMLAnchorElement>('a[data-x-catalog-link]')
     first?.click()
   }
 
@@ -119,7 +119,7 @@ export function ComponentsPage({ lang }: { lang: Lang }) {
 
   const onResultsKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     const active = document.activeElement
-    if (!(active instanceof HTMLAnchorElement) || !active.hasAttribute('data-catalog-link')) {
+    if (!(active instanceof HTMLAnchorElement) || !active.hasAttribute('data-x-catalog-link')) {
       return
     }
     if (event.key === 'Escape') {
@@ -131,7 +131,7 @@ export function ComponentsPage({ lang }: { lang: Lang }) {
     }
     if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return
     const links = Array.from(
-      resultsRef.current?.querySelectorAll<HTMLAnchorElement>('a[data-catalog-link]') ?? [],
+      resultsRef.current?.querySelectorAll<HTMLAnchorElement>('a[data-x-catalog-link]') ?? [],
     )
     const index = links.indexOf(active)
     if (index < 0 || links.length === 0) return
@@ -257,9 +257,9 @@ export function ComponentsPage({ lang }: { lang: Lang }) {
                     <a
                       className="x-catalog-card"
                       href={siteHref(componentPath(component, lang))}
-                      data-catalog-link
-                      data-component-slug={component.slug}
-                      data-stability={component.stability}
+                      data-x-catalog-link
+                      data-x-component-slug={component.slug}
+                      data-x-stability={component.stability}
                       data-testid={`catalog-item-${component.slug}`}
                     >
                       <div className="x-catalog-preview" aria-hidden="true">

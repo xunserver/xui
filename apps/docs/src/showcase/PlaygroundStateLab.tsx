@@ -821,7 +821,7 @@ export function PlaygroundStateLab({
       <div
         className="x-playground-lab-stage"
         data-testid="playground-lab-stage"
-        data-width={previewWidth}
+        data-x-width={previewWidth}
         style={previewWidth === 'full' ? undefined : { maxWidth: `${previewWidth}px` }}
       >
         <div className="x-playground-samples">

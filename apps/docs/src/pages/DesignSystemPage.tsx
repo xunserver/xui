@@ -313,8 +313,8 @@ export function DesignSystemPage({ lang }: { lang: Lang }) {
         data-testid="playground-stage"
         data-x-theme={localTheme ?? undefined}
         data-x-density={localDensity ?? undefined}
-        data-local-theme={localTheme ?? 'inherit'}
-        data-local-density={localDensity ?? 'inherit'}
+        data-x-local-theme={localTheme ?? 'inherit'}
+        data-x-local-density={localDensity ?? 'inherit'}
       >
         <Section id="foundations" title={t.foundations} lede={t.foundationsLede}>
         <div className="ds-showcase-foundations">

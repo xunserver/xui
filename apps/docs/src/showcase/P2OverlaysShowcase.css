@@ -54,7 +54,7 @@
   gap: var(--x-space-6);
 }
 
-.p2-showcase[data-narrow='true'] .p2-demo-surface {
+.p2-showcase[data-x-narrow='true'] .p2-demo-surface {
   width: 100%;
   max-width: 390px;
   margin-inline: auto;
@@ -184,17 +184,17 @@
   white-space: nowrap;
 }
 
-.p2-record-status[data-status='open'] {
+.p2-record-status[data-x-status='open'] {
   border-color: color-mix(in srgb, var(--x-info) 55%, var(--x-border));
   color: var(--x-info);
 }
 
-.p2-record-status[data-status='filled'] {
+.p2-record-status[data-x-status='filled'] {
   border-color: color-mix(in srgb, var(--x-success) 55%, var(--x-border));
   color: var(--x-success);
 }
 
-.p2-record-status[data-status='cancelled'] {
+.p2-record-status[data-x-status='cancelled'] {
   color: var(--x-muted-foreground);
 }
 

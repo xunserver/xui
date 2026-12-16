@@ -64,9 +64,9 @@
           if (toggle) {
             var isLight = root.dataset.xTheme === 'trading-light'
             var label = toggle.getAttribute(
-              isLight ? 'data-theme-next-dark' : 'data-theme-next-light',
+              isLight ? 'data-x-theme-next-dark' : 'data-x-theme-next-light',
             )
-            var action = toggle.getAttribute('data-theme-action')
+            var action = toggle.getAttribute('data-x-theme-action')
             var text = toggle.querySelector('.x-site-toggle-label')
             if (label && action && text) {
               text.textContent = label

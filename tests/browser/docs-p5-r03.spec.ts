@@ -114,8 +114,8 @@ test.describe('R03 installation guide', () => {
 
       const versions = page.getByTestId('install-versions')
       await expect(versions).toBeVisible()
-      await expect(versions).toHaveAttribute('data-repo-version', manifest.core.version)
-      const npmLatest = await versions.getAttribute('data-npm-latest')
+      await expect(versions).toHaveAttribute('data-x-repo-version', manifest.core.version)
+      const npmLatest = await versions.getAttribute('data-x-npm-latest')
       expect(npmLatest).toBeTruthy()
       expect(npmLatest).toMatch(/^\d+\.\d+\.\d+(?:-[a-z0-9.]+)?$/)
       await expect(versions.getByTestId('install-repository-version')).toHaveText(
@@ -124,10 +124,10 @@ test.describe('R03 installation guide', () => {
       await expect(versions.getByTestId('install-npm-latest')).toHaveText(npmLatest ?? '')
       const publishedStatus = versions.getByTestId('install-publish-status')
       if (npmLatest !== manifest.core.version) {
-        await expect(publishedStatus).toHaveAttribute('data-published', 'false')
+        await expect(publishedStatus).toHaveAttribute('data-x-published', 'false')
         await expect(publishedStatus).toHaveText(/not published|未发布/i)
       } else {
-        await expect(publishedStatus).toHaveAttribute('data-published', 'true')
+        await expect(publishedStatus).toHaveAttribute('data-x-published', 'true')
       }
       await expect(versions).toContainText(manifest.core.package)
       await expect(versions).toContainText('npm view')
@@ -142,8 +142,8 @@ test.describe('R03 installation guide', () => {
       ]
       for (let index = 0; index < expectedSteps.length; index += 1) {
         const step = steps.nth(index)
-        await expect(step).toHaveAttribute('data-style-step', expectedSteps[index]!.id)
-        await expect(step).toHaveAttribute('data-required', expectedSteps[index]!.required)
+        await expect(step).toHaveAttribute('data-x-style-step', expectedSteps[index]!.id)
+        await expect(step).toHaveAttribute('data-x-step-required', expectedSteps[index]!.required)
         const specifiers = await step.locator('code').allTextContents()
         expect(specifiers.length, `${lang} ${expectedSteps[index]!.id} specifier`).toBeGreaterThan(0)
         for (const specifier of specifiers) {
@@ -382,9 +382,9 @@ test.describe('R03 theming guide', () => {
         const measuredValue = Number.parseFloat((await measured.textContent()) ?? '')
         expect(Math.abs(measuredValue - box!.height), `${lang} ${density} measured height`).toBeLessThanOrEqual(0.6)
         if (density === 'default') {
-          await expect(sample).toHaveAttribute('data-default', 'true')
+          await expect(sample).toHaveAttribute('data-x-default', 'true')
         } else {
-          await expect(sample).toHaveAttribute('data-default', 'false')
+          await expect(sample).toHaveAttribute('data-x-default', 'false')
         }
       }
       expect(heights[0]).toBeLessThan(heights[1]!)
@@ -418,19 +418,19 @@ test.describe('R03 theming guide', () => {
     }
 
     for (const token of manifest.tokens) {
-      const row = table.locator(`tr[data-token="${token.name}"]`)
+      const row = table.locator(`tr[data-x-token="${token.name}"]`)
       await expect(row, token.name).toHaveCount(1)
       await expect(row.locator('th code').first(), token.name).toHaveText(token.name)
       if (expectedGroup[token.name] !== undefined) {
-        const group = row.locator('xpath=ancestor::*[@data-token-group][1]')
+        const group = row.locator('xpath=ancestor::*[@data-x-token-group][1]')
         await expect(group, `${token.name} group`).toHaveAttribute(
-          'data-token-group',
+          'data-x-token-group',
           expectedGroup[token.name]!,
         )
       }
       for (const theme of ['trading-dark', 'trading-light'] as const) {
         const value = token.values[theme] ?? ''
-        const cell = row.locator(`td[data-theme="${theme}"]`)
+        const cell = row.locator(`td[data-x-token-theme="${theme}"]`)
         await expect(cell.locator('code').last(), `${token.name} ${theme}`).toHaveText(value)
         const swatches = cell.locator('.docs-token-swatch')
         if (isColor(value)) {
@@ -445,13 +445,13 @@ test.describe('R03 theming guide', () => {
       }
     }
 
-    await expect(page.locator('[data-token-group="surface"]')).toHaveCount(1)
-    await expect(page.locator('[data-token-group="text"]')).toHaveCount(1)
-    await expect(page.locator('[data-token-group="border"]')).toHaveCount(1)
-    await expect(page.locator('[data-token-group="status"]')).toHaveCount(1)
-    await expect(page.locator('[data-token-group="radius"]')).toHaveCount(1)
-    await expect(page.locator('[data-token-group="shadow"]')).toHaveCount(1)
-    await expect(page.locator('[data-token-group="trading"]')).toHaveCount(1)
+    await expect(page.locator('[data-x-token-group="surface"]')).toHaveCount(1)
+    await expect(page.locator('[data-x-token-group="text"]')).toHaveCount(1)
+    await expect(page.locator('[data-x-token-group="border"]')).toHaveCount(1)
+    await expect(page.locator('[data-x-token-group="status"]')).toHaveCount(1)
+    await expect(page.locator('[data-x-token-group="radius"]')).toHaveCount(1)
+    await expect(page.locator('[data-x-token-group="shadow"]')).toHaveCount(1)
+    await expect(page.locator('[data-x-token-group="trading"]')).toHaveCount(1)
 
     const tokensByName = new Map(manifest.tokens.map((token) => [token.name, token]))
     const notes = page.getByTestId('token-contrast-notes')

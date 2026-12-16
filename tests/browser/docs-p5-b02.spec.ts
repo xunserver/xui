@@ -95,7 +95,7 @@ async function expectNoHorizontalOverflow(page: Page, label: string) {
 }
 
 async function resultSlugs(page: Page): Promise<string[]> {
-  return page.locator('a[data-catalog-link]').evaluateAll((anchors) =>
+  return page.locator('a[data-x-catalog-link]').evaluateAll((anchors) =>
     anchors.map((anchor) => (anchor as HTMLElement).dataset.componentSlug ?? ''),
   )
 }
@@ -138,7 +138,7 @@ test.describe('B02 component catalog structure and links', () => {
       await expect(page.getByTestId('catalog-fact-themes')).toHaveText(expectedThemesText)
       await expect(page.getByTestId('catalog-fact-tokens')).toHaveText(expectedTokensText)
 
-      const links = await page.locator('a[data-catalog-link]').evaluateAll((anchors) =>
+      const links = await page.locator('a[data-x-catalog-link]').evaluateAll((anchors) =>
         anchors.map((anchor) => ({
           tag: anchor.tagName,
           slug: (anchor as HTMLElement).dataset.componentSlug ?? '',
@@ -276,7 +276,7 @@ test.describe('B02 component catalog structure and links', () => {
     await page.setViewportSize({ width: 1440, height: 900 })
     await page.goto('/components/')
     await expect(page.getByTestId('catalog-meta')).toBeVisible()
-    await expect(page.locator('a[data-catalog-link]')).toHaveCount(manifest.components.length)
+    await expect(page.locator('a[data-x-catalog-link]')).toHaveCount(manifest.components.length)
     await page.waitForTimeout(500)
     const result = await page.evaluate(() => {
       const log = (window as unknown as { __catalogTimerLog: { intervals: string[]; timeouts: string[] } })
@@ -339,7 +339,7 @@ test.describe('B02 catalog search and keyboard', () => {
     await input.fill('   ')
     await expect(status).toHaveText('')
     expect(await visibleCategoryIds(page)).toEqual([...CATEGORY_ORDER])
-    await expect(page.locator('a[data-catalog-link]')).toHaveCount(manifest.components.length)
+    await expect(page.locator('a[data-x-catalog-link]')).toHaveCount(manifest.components.length)
     await expect(clear).toBeVisible()
     await clear.click()
     await expect(input).toHaveValue('')
@@ -349,7 +349,7 @@ test.describe('B02 catalog search and keyboard', () => {
 
     // No results: explicit message, count 0, working clear at the empty state.
     await input.fill('zzzz-no-such-component')
-    await expect(page.locator('a[data-catalog-link]')).toHaveCount(0)
+    await expect(page.locator('a[data-x-catalog-link]')).toHaveCount(0)
     await expect(status).toHaveText('找到 0 个组件')
     const empty = page.getByTestId('catalog-empty')
     await expect(empty).toBeVisible()
@@ -362,7 +362,7 @@ test.describe('B02 catalog search and keyboard', () => {
     await expect(input).toBeFocused()
     await expect(empty).toBeHidden()
     expect(await visibleCategoryIds(page)).toEqual([...CATEGORY_ORDER])
-    await expect(page.locator('a[data-catalog-link]')).toHaveCount(manifest.components.length)
+    await expect(page.locator('a[data-x-catalog-link]')).toHaveCount(manifest.components.length)
   })
 
   test('English catalog search keeps localized labels and results', async ({ page }) => {
@@ -410,31 +410,31 @@ test.describe('B02 catalog search and keyboard', () => {
     await expect(page.getByTestId('catalog-search-status')).toHaveText('找到 5 个组件')
 
     await page.keyboard.press('ArrowDown')
-    let active = page.locator('a[data-catalog-link]:focus')
-    await expect(active).toHaveAttribute('data-component-slug', 'button')
+    let active = page.locator('a[data-x-catalog-link]:focus')
+    await expect(active).toHaveAttribute('data-x-component-slug', 'button')
     await expect(active).toHaveCSS('outline-style', 'solid')
 
     await page.keyboard.press('ArrowDown')
-    await expect(page.locator('a[data-catalog-link]:focus')).toHaveAttribute(
-      'data-component-slug',
+    await expect(page.locator('a[data-x-catalog-link]:focus')).toHaveAttribute(
+      'data-x-component-slug',
       'button-group',
     )
     await page.keyboard.press('ArrowUp')
-    await expect(page.locator('a[data-catalog-link]:focus')).toHaveAttribute(
-      'data-component-slug',
+    await expect(page.locator('a[data-x-catalog-link]:focus')).toHaveAttribute(
+      'data-x-component-slug',
       'button',
     )
 
     await page.keyboard.press('Escape')
     await expect(input).toBeFocused()
     await expect(input).toHaveValue('')
-    await expect(page.locator('a[data-catalog-link]')).toHaveCount(manifest.components.length)
+    await expect(page.locator('a[data-x-catalog-link]')).toHaveCount(manifest.components.length)
     expect(await visibleCategoryIds(page)).toEqual([...CATEGORY_ORDER])
 
     await input.fill('Button')
     await input.press('ArrowUp')
-    await expect(page.locator('a[data-catalog-link]:focus')).toHaveAttribute(
-      'data-component-slug',
+    await expect(page.locator('a[data-x-catalog-link]:focus')).toHaveAttribute(
+      'data-x-component-slug',
       'dropdown-menu',
     )
     await page.keyboard.press('Escape')
@@ -450,8 +450,8 @@ test.describe('B02 catalog search and keyboard', () => {
     await nextInput.focus()
     await nextInput.fill('tooltip')
     await page.keyboard.press('ArrowDown')
-    await expect(page.locator('a[data-catalog-link]:focus')).toHaveAttribute(
-      'data-component-slug',
+    await expect(page.locator('a[data-x-catalog-link]:focus')).toHaveAttribute(
+      'data-x-component-slug',
       'tooltip',
     )
     await page.keyboard.press('Enter')
@@ -483,7 +483,7 @@ test.describe('B02 responsive catalog layout', () => {
         `${viewport.width}px column count`,
       ).toBe(viewport.columns)
       await expectNoHorizontalOverflow(page, `/components/ ${viewport.width}px`)
-      const cardOverflow = await page.locator('a[data-catalog-link]').evaluateAll((anchors) =>
+      const cardOverflow = await page.locator('a[data-x-catalog-link]').evaluateAll((anchors) =>
         anchors.filter((anchor) => {
           const rect = anchor.getBoundingClientRect()
           return rect.right > document.documentElement.clientWidth + 1 || rect.left < -1
@@ -514,10 +514,10 @@ test.describe('B02 responsive catalog layout', () => {
     try {
       await page.goto('/components/')
       await expect(page.getByRole('heading', { level: 1 })).toHaveText('组件')
-      await expect(page.locator('a[data-catalog-link]')).toHaveCount(manifest.components.length)
+      await expect(page.locator('a[data-x-catalog-link]')).toHaveCount(manifest.components.length)
       await expect(page.getByTestId('catalog-meta')).toBeVisible()
       expect(await visibleCategoryIds(page)).toEqual([...CATEGORY_ORDER])
-      const firstHref = await page.locator('a[data-catalog-link]').first().getAttribute('href')
+      const firstHref = await page.locator('a[data-x-catalog-link]').first().getAttribute('href')
       expect(firstHref).toBe('/components/button/')
     } finally {
       await context.close()
@@ -526,7 +526,7 @@ test.describe('B02 responsive catalog layout', () => {
 })
 
 async function cardOverflowCount(page: Page): Promise<number> {
-  return page.locator('a[data-catalog-link]').evaluateAll((anchors) =>
+  return page.locator('a[data-x-catalog-link]').evaluateAll((anchors) =>
     anchors.filter((anchor) => {
       const rect = anchor.getBoundingClientRect()
       return rect.right > document.documentElement.clientWidth + 1 || rect.left < -1

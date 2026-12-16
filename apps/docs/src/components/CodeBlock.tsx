@@ -61,7 +61,7 @@ export function CodeBlock({
     <div
       className="docs-code-block x-code-block"
       data-testid={testId}
-      data-language={resolvedLanguage}
+      data-x-language={resolvedLanguage}
     >
       <div className="docs-code-toolbar x-code-toolbar">
         <span className="x-code-identity">

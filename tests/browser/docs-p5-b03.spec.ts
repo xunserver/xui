@@ -133,7 +133,7 @@ test.describe('B03 playground navigation and controls', () => {
     const nav = page.getByTestId('p3-section-nav')
     await expect(nav).toBeVisible()
     const categoryLinks = await nav
-      .locator('a[data-category]')
+      .locator('a[data-x-category]')
       .evaluateAll((anchors) =>
         anchors.map((anchor) => ({
           category: (anchor as HTMLElement).dataset.category,
@@ -183,7 +183,7 @@ test.describe('B03 playground navigation and controls', () => {
     await expect(page.getByTestId('b03-terminal-link')).toHaveAttribute('href', '/en/live-demo/')
     const enCategories = await page
       .getByTestId('p3-section-nav')
-      .locator('a[data-category]')
+      .locator('a[data-x-category]')
       .evaluateAll((anchors) =>
         anchors.map((anchor) => (anchor as HTMLElement).dataset.category),
       )
@@ -212,7 +212,7 @@ test.describe('B03 playground navigation and controls', () => {
 
     await page.getByTestId('b03-theme-light').click()
     await expect(stage).toHaveAttribute('data-x-theme', 'trading-light')
-    await expect(stage).toHaveAttribute('data-local-theme', 'trading-light')
+    await expect(stage).toHaveAttribute('data-x-local-theme', 'trading-light')
     await expect(html).toHaveAttribute('data-x-theme', 'trading-dark')
     await expect(page.getByTestId('b03-theme-light')).toHaveAttribute('aria-pressed', 'true')
     expect(await page.evaluate(() => localStorage.getItem('x-docs-theme'))).toBe('trading-dark')
@@ -252,21 +252,21 @@ test.describe('B03 playground navigation and controls', () => {
     const fullBox = await labStage.boundingBox()
     expect(fullBox).not.toBeNull()
     await page.getByTestId('b03-width-320').click()
-    await expect(labStage).toHaveAttribute('data-width', '320')
+    await expect(labStage).toHaveAttribute('data-x-width', '320')
     expect((await labStage.boundingBox())!.width).toBeLessThanOrEqual(320 + 1)
     await expectNoHorizontalOverflow(page, 'width 320 preview')
     await page.getByTestId('b03-width-480').click()
-    await expect(labStage).toHaveAttribute('data-width', '480')
+    await expect(labStage).toHaveAttribute('data-x-width', '480')
     expect((await labStage.boundingBox())!.width).toBeLessThanOrEqual(480 + 1)
     await page.getByTestId('b03-width-full').click()
-    await expect(labStage).toHaveAttribute('data-width', 'full')
+    await expect(labStage).toHaveAttribute('data-x-width', 'full')
     expect((await labStage.boundingBox())!.width).toBeGreaterThan(320)
     expect((await labStage.boundingBox())!.width).toBeGreaterThanOrEqual(fullBox!.width - 1)
 
     await page.getByTestId('b03-reset').click()
     await expect(stage).not.toHaveAttribute('data-x-theme', /.*/)
     await expect(stage).not.toHaveAttribute('data-x-density', /.*/)
-    await expect(labStage).toHaveAttribute('data-width', 'full')
+    await expect(labStage).toHaveAttribute('data-x-width', 'full')
     // Reset returns to following the site preference (comfortable at this point).
     await expect(html).toHaveAttribute('data-x-density', 'comfortable')
     expect((await button.boundingBox())!.height).toBe(36)
@@ -525,7 +525,7 @@ test.describe('B03 playground navigation and controls', () => {
       'data-x-density',
       /.*/,
     )
-    await expect(page.getByTestId('playground-lab-stage')).toHaveAttribute('data-width', 'full')
+    await expect(page.getByTestId('playground-lab-stage')).toHaveAttribute('data-x-width', 'full')
     await expect(page.locator('.x-toast')).toHaveCount(0)
   })
 
@@ -652,7 +652,7 @@ test.describe('B03 samples, links, runtime, and static resilience', () => {
       await expect(page.getByRole('heading', { level: 1, name: '设计系统' })).toBeVisible()
       await expect(page.getByTestId('p3-section-nav')).toBeVisible()
       expect(
-        await page.getByTestId('p3-section-nav').locator('a[data-category]').count(),
+        await page.getByTestId('p3-section-nav').locator('a[data-x-category]').count(),
       ).toBe(CATEGORY_ANCHORS.length)
       for (const anchor of OLD_ANCHORS) {
         await expect(page.locator(`#${anchor}`), `no-js #${anchor}`).toHaveCount(1)
@@ -680,7 +680,7 @@ test.describe('B03 samples, links, runtime, and static resilience', () => {
         await page.getByTestId('playground-lab').scrollIntoViewIfNeeded()
         await expectNoHorizontalOverflow(page, `${lang} ${width} lab`)
         await page.getByTestId('b03-width-320').click()
-        await expect(page.getByTestId('playground-lab-stage')).toHaveAttribute('data-width', '320')
+        await expect(page.getByTestId('playground-lab-stage')).toHaveAttribute('data-x-width', '320')
         await expectNoHorizontalOverflow(page, `${lang} ${width} lab width 320`)
       }
     }

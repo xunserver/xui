@@ -1,4 +1,4 @@
-.docs-shell[data-layout='wide'] .x-demo-page {
+.docs-shell[data-x-layout='wide'] .x-demo-page {
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -93,11 +93,11 @@
   line-height: 1.5;
 }
 
-.x-demo-status[data-status='ready'] {
+.x-demo-status[data-x-status='ready'] {
   color: var(--x-success);
 }
 
-.x-demo-status[data-status='failed'] {
+.x-demo-status[data-x-status='failed'] {
   color: var(--x-danger);
   font-weight: 600;
 }
@@ -135,7 +135,7 @@
   outline-offset: -2px;
 }
 
-.x-demo-stage[data-status='failed'] .x-demo-frame {
+.x-demo-stage[data-x-status='failed'] .x-demo-frame {
   visibility: hidden;
 }
 

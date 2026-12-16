@@ -122,16 +122,16 @@ test.describe('B04 DataGrid playground navigation, links, and lazy stress mount'
 
     for (const blockTestId of GRID_BLOCKS) {
       const block = page.getByTestId(blockTestId)
-      await expect(block.locator('a[data-p4-link="docs"]').first(), `${blockTestId} docs`).toHaveAttribute(
+      await expect(block.locator('a[data-x-p4-link="docs"]').first(), `${blockTestId} docs`).toHaveAttribute(
         'href',
         '/components/data-grid/',
       )
-      await expect(block.locator('a[data-p4-link="guide"]').first(), `${blockTestId} guide`).toHaveAttribute(
+      await expect(block.locator('a[data-x-p4-link="guide"]').first(), `${blockTestId} guide`).toHaveAttribute(
         'href',
         '/guides/data-grid/',
       )
       const sourceHref = await block
-        .locator('a[data-p4-link="source"]')
+        .locator('a[data-x-p4-link="source"]')
         .first()
         .getAttribute('href')
       expect(sourceHref, `${blockTestId} source`).toMatch(REAL_EXAMPLES)
@@ -148,15 +148,15 @@ test.describe('B04 DataGrid playground navigation, links, and lazy stress mount'
     await expect(page.getByTestId('p4-grid-basic')).toHaveCount(0)
     await expectTargetBelowHeader(page, 'grid-stress')
     const stressSection = page.getByTestId('p4-grid-stress-showcase')
-    await expect(stressSection.locator('a[data-p4-link="docs"]')).toHaveAttribute(
+    await expect(stressSection.locator('a[data-x-p4-link="docs"]')).toHaveAttribute(
       'href',
       '/components/data-grid/',
     )
-    await expect(stressSection.locator('a[data-p4-link="guide"]')).toHaveAttribute(
+    await expect(stressSection.locator('a[data-x-p4-link="guide"]')).toHaveAttribute(
       'href',
       '/guides/data-grid/',
     )
-    await expect(stressSection.locator('a[data-p4-link="source"]')).toHaveAttribute(
+    await expect(stressSection.locator('a[data-x-p4-link="source"]')).toHaveAttribute(
       'href',
       REAL_EXAMPLES,
     )
@@ -180,16 +180,16 @@ test.describe('B04 DataGrid playground navigation, links, and lazy stress mount'
     await openGrid(page, 'en')
     for (const blockTestId of ['p4-grid-basic-block', 'p4-grid-manual-block']) {
       const block = page.getByTestId(blockTestId)
-      await expect(block.locator('a[data-p4-link="docs"]').first()).toHaveAttribute(
+      await expect(block.locator('a[data-x-p4-link="docs"]').first()).toHaveAttribute(
         'href',
         '/en/components/data-grid/',
       )
-      await expect(block.locator('a[data-p4-link="guide"]').first()).toHaveAttribute(
+      await expect(block.locator('a[data-x-p4-link="guide"]').first()).toHaveAttribute(
         'href',
         '/en/guides/data-grid/',
       )
       expect(
-        await block.locator('a[data-p4-link="source"]').first().getAttribute('href'),
+        await block.locator('a[data-x-p4-link="source"]').first().getAttribute('href'),
       ).toMatch(REAL_EXAMPLES)
     }
     await expect(page.getByTestId('p4-terminal-link')).toHaveAttribute('href', '/en/live-demo/')
@@ -393,7 +393,7 @@ test.describe('B04 DataGrid controls, fixed row height, reset, and config code',
     await expect(grid).toHaveAttribute('data-selection-mode', 'single')
     await expect(page.getByTestId('p4-grid-dataset-status')).toContainText('10000')
     await expect(page.getByTestId('p4-grid-width-stage')).toHaveAttribute(
-      'data-requested-width',
+      'data-x-requested-width',
       '960',
     )
     await expect(page.getByTestId('p4-grid-controlled').locator('[aria-selected="true"]')).toHaveCount(2)
@@ -412,7 +412,7 @@ test.describe('B04 DataGrid controls, fixed row height, reset, and config code',
     await expect(page.getByTestId('p4-grid-basic-status')).toContainText('行高 32px')
     await expect(page.getByTestId('p4-grid-dataset-status')).toContainText('逻辑行数 10')
     await expect(page.getByTestId('p4-grid-width-stage')).toHaveAttribute(
-      'data-requested-width',
+      'data-x-requested-width',
       '640',
     )
     await expect(page.getByTestId('p4-grid-controlled-state')).not.toContainText('row-00001')

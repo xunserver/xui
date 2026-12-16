@@ -79,9 +79,9 @@ export function ThemeToggle({ lang }: { lang: Lang }) {
       aria-pressed={theme === 'trading-light'}
       title={`${label} — ${strings.themeToggleLabel}`}
       data-testid="docs-theme-toggle"
-      data-theme-next-light={strings.themeLight}
-      data-theme-next-dark={strings.themeDark}
-      data-theme-action={strings.themeToggleLabel}
+      data-x-theme-next-light={strings.themeLight}
+      data-x-theme-next-dark={strings.themeDark}
+      data-x-theme-action={strings.themeToggleLabel}
     >
       <ThemeIcon />
       <span className="x-site-toggle-label">{label}</span>

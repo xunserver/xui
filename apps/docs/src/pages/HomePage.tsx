@@ -132,7 +132,7 @@ export function HomePage({ lang }: { lang: Lang }) {
           </span>
           <span
             data-testid="home-fact-hash"
-            data-source-hash={siteFacts.sourceHash}
+            data-x-source-hash={siteFacts.sourceHash}
             title={siteFacts.sourceHash}
           >
             {copy.summary.hash} {shortHash}

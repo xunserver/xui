@@ -40,7 +40,7 @@ export function ImportExample({
     <div
       className="docs-code-block x-code-block x-import-example"
       data-testid={testId}
-      data-language="tsx"
+      data-x-language="tsx"
     >
       <div className="docs-code-toolbar x-code-toolbar">
         <span className="x-code-identity">

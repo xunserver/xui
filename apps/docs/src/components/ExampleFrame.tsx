@@ -104,8 +104,8 @@ export function ExampleFrame({
       className="docs-example x-example"
       id={`example-${slug}-${id}`}
       data-testid={`docs-example-${slug}-${id}`}
-      data-example-slug={slug}
-      data-example-id={id}
+      data-x-example-slug={slug}
+      data-x-example-id={id}
     >
       <header className="docs-example-header x-example-header">
         <div className="x-example-heading">

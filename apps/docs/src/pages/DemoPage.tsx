@@ -244,7 +244,7 @@ export function DemoPage({ lang }: { lang: Lang }) {
         <p
           className="x-demo-status"
           data-testid="demo-status"
-          data-status={status}
+          data-x-status={status}
           role="status"
           aria-live="polite"
         >
@@ -262,7 +262,7 @@ export function DemoPage({ lang }: { lang: Lang }) {
         </p>
       ) : null}
 
-      <div className="x-demo-stage" data-testid="demo-stage" data-status={status}>
+      <div className="x-demo-stage" data-testid="demo-stage" data-x-status={status}>
         <iframe
           ref={iframeRef}
           className="x-demo-frame"

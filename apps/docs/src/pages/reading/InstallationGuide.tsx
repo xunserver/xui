@@ -57,9 +57,9 @@ export function InstallationGuide({ lang }: { lang: Lang }) {
             <div
               className="x-install-versions"
               data-testid="install-versions"
-              data-repo-version={PACKAGE_VERSIONS.repository.version}
-              data-npm-latest={PACKAGE_VERSIONS.npm.latest}
-              data-repo-published={published ? 'true' : 'false'}
+              data-x-repo-version={PACKAGE_VERSIONS.repository.version}
+              data-x-npm-latest={PACKAGE_VERSIONS.npm.latest}
+              data-x-repo-published={published ? 'true' : 'false'}
             >
               <div className="docs-package-card x-install-package-card">
                 <span className="docs-package-badge x-package-badge">{guide.requiredLabel}</span>
@@ -85,7 +85,7 @@ export function InstallationGuide({ lang }: { lang: Lang }) {
                   <dt>{guide.versionLabels.publishStatus}</dt>
                   <dd
                     data-testid="install-publish-status"
-                    data-published={published ? 'true' : 'false'}
+                    data-x-published={published ? 'true' : 'false'}
                     data-state={published ? 'published' : 'unpublished'}
                   >
                     {published ? guide.publishedText : guide.notPublishedText}
@@ -129,8 +129,8 @@ export function InstallationGuide({ lang }: { lang: Lang }) {
               {STYLE_IMPORT_STEPS.map((step) => (
                 <li
                   key={step.id}
-                  data-style-step={step.id}
-                  data-required={step.required ? 'true' : 'false'}
+                  data-x-style-step={step.id}
+                  data-x-step-required={step.required ? 'true' : 'false'}
                 >
                   <div className="x-style-order-head">
                     <strong>{step.title[lang]}</strong>

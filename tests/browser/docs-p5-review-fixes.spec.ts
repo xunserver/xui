@@ -397,4 +397,164 @@ test.describe('P5 review group 3 regressions', () => {
       await expect(toggle).toHaveAttribute('title', `${entry.label} — ${entry.action}`)
     }
   })
+
+  test('site custom data attributes use x- prefixed names across shells and guides', async ({
+    page,
+  }) => {
+    const oldNames = [
+      'data-active',
+      'data-catalog-link',
+      'data-component-slug',
+      'data-copy-state',
+      'data-default',
+      'data-example-id',
+      'data-example-slug',
+      'data-flash',
+      'data-height-mode',
+      'data-highlight-link',
+      'data-language',
+      'data-layout',
+      'data-local-density',
+      'data-local-theme',
+      'data-measured',
+      'data-mobile-open',
+      'data-narrow',
+      'data-narrow-pinning-limited',
+      'data-native-prop',
+      'data-npm-latest',
+      'data-optional',
+      'data-p4-link',
+      'data-pair',
+      'data-part',
+      'data-prop',
+      'data-published',
+      'data-repo-published',
+      'data-repo-version',
+      'data-requested-width',
+      'data-scope',
+      'data-source-hash',
+      'data-stability',
+      'data-style-step',
+      'data-theme',
+      'data-theme-action',
+      'data-theme-next-dark',
+      'data-theme-next-light',
+      'data-token',
+      'data-token-group',
+      'data-version',
+      'data-width',
+    ]
+    const routes = [
+      '/',
+      '/components/',
+      '/components/button/',
+      '/guides/installation/',
+      '/guides/theming/',
+      '/design-system/',
+      '/live-demo/',
+    ]
+    for (const route of routes) {
+      await page.goto(route)
+      await page.waitForLoadState('load')
+      const found = await page.evaluate(
+        (names) => names.filter((name) => document.querySelector(`[${name}]`) !== null),
+        oldNames,
+      )
+      expect(found, `${route} legacy custom data attributes`).toEqual([])
+    }
+    const presence: Array<[string, string[]]> = [
+      [
+        '/',
+        [
+          '[data-x-layout="home"]',
+          '[data-x-highlight-link]',
+          '[data-x-source-hash]',
+          '[data-x-theme-action]',
+          '[data-x-theme-next-light]',
+          '[data-x-theme-next-dark]',
+        ],
+      ],
+      [
+        '/components/',
+        [
+          '.docs-shell[data-x-layout="catalog"]',
+          'a[data-x-catalog-link]',
+          '[data-x-component-slug]',
+          '[data-x-stability]',
+        ],
+      ],
+      [
+        '/components/button/',
+        [
+          '[data-x-example-slug="button"]',
+          '[data-x-example-id]',
+          '[data-x-language]',
+          '.docs-props-part[data-x-part]',
+          'tr[data-x-prop]',
+          '[data-x-native-prop]',
+          '[data-x-optional]',
+        ],
+      ],
+      [
+        '/guides/installation/',
+        [
+          '[data-x-repo-version]',
+          '[data-x-npm-latest]',
+          '[data-x-repo-published]',
+          '[data-x-published]',
+          '[data-x-style-step]',
+          'li[data-x-step-required]',
+        ],
+      ],
+      [
+        '/guides/theming/',
+        [
+          '[data-x-token-group]',
+          'tr[data-x-token]',
+          'td[data-x-token-theme]',
+          '[data-x-pair]',
+          '[data-x-default]',
+          '[data-x-measured]',
+        ],
+      ],
+      [
+        '/design-system/',
+        [
+          '[data-x-local-theme]',
+          '[data-x-local-density]',
+          '[data-x-category]',
+          '[data-x-scope]',
+          '[data-x-width]',
+          '[data-x-narrow]',
+          '[data-x-narrow-pinning-limited]',
+          '[data-x-requested-width]',
+          '[data-x-height-mode]',
+          '[data-x-p4-link]',
+        ],
+      ],
+      ['/components/calendar/', ['[data-x-prop-shape]']],
+      ['/live-demo/', ['.x-demo-status[data-x-status]']],
+    ]
+    for (const [route, selectors] of presence) {
+      await page.goto(route)
+      await page.waitForLoadState('load')
+      if (route === '/design-system/') {
+        await page.locator('#grid').scrollIntoViewIfNeeded()
+        await page.waitForTimeout(500)
+      }
+      for (const selector of selectors) {
+        await expect(page.locator(selector).first(), `${route} ${selector}`).toBeAttached()
+      }
+    }
+    const leftovers = await page.evaluate(() => ({
+      propShape: document.querySelector('.docs-props-part[data-prop-shape]') !== null,
+    }))
+    expect(leftovers.propShape).toBe(false)
+
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto('/components/')
+    await page.getByTestId('docs-mobile-nav').click()
+    await expect(page.locator('.docs-shell')).toHaveAttribute('data-x-mobile-open', 'true')
+    await expect(page.locator('.x-site-mobile-panel')).toHaveAttribute('data-x-open', 'true')
+  })
 })

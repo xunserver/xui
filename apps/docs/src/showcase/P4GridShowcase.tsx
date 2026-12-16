@@ -573,13 +573,13 @@ function P4Links({ t, exampleId }: { t: Copy; exampleId: P4ExampleId }) {
   const links = p4SampleLinks(t.lang, exampleId)
   return (
     <div className="x-grid-links">
-      <a data-p4-link="docs" href={links.docs}>
+      <a data-x-p4-link="docs" href={links.docs}>
         {t.links.docs}
       </a>
-      <a data-p4-link="guide" href={links.guide}>
+      <a data-x-p4-link="guide" href={links.guide}>
         {t.links.guide}
       </a>
-      <a data-p4-link="source" href={links.source}>
+      <a data-x-p4-link="source" href={links.source}>
         {t.links.source}
       </a>
     </div>
@@ -655,7 +655,7 @@ function LiveNumber({ value }: { value: number }) {
     <span
       key={flash}
       className={flash > 0 ? 'p4-grid-live-value' : undefined}
-      data-flash={flash > 0 ? '' : undefined}
+      data-x-flash={flash > 0 ? '' : undefined}
     >
       {text}
     </span>
@@ -1027,8 +1027,8 @@ function WidthDemo({ t }: { t: Copy }) {
         <div
           className="p4-grid-width-stage"
           data-testid="p4-grid-width-stage"
-          data-requested-width={requested}
-          data-height-mode={heightMode}
+          data-x-requested-width={requested}
+          data-x-height-mode={heightMode}
           style={{ width: `${requested}px`, height: 200 }}
         >
           <DataGrid
@@ -1291,7 +1291,7 @@ function ColumnsDemo({ t }: { t: Copy }) {
       id="grid-columns"
       className="p4-grid-block"
       data-testid="p4-grid-columns-block"
-      data-narrow-pinning-limited={narrowPinningLimited ? 'true' : 'false'}
+      data-x-narrow-pinning-limited={narrowPinningLimited ? 'true' : 'false'}
     >
       {blockHeader('p4-grid-columns', t.columnsBlock.title, t.columnsBlock.lede, t, 'columns')}
       <div className="p4-grid-controls">
@@ -2075,7 +2075,7 @@ function RealtimeDemoA({ t }: { t: Copy }) {
         >
           {t.realtime.snapshot}
         </Button>
-        <output className="p4-grid-status" data-testid="p4-grid-rt-status" data-version={version}>
+        <output className="p4-grid-status" data-testid="p4-grid-rt-status" data-x-version={version}>
           {t.realtime.status(modeLabel, store.stats().activeKeys, store.stats().ticks, tracked)}
         </output>
       </div>

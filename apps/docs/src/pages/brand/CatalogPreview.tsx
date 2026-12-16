@@ -107,7 +107,7 @@ function CalendarPreview({ t }: { t: CatalogPreviewCopy }) {
           <span
             key={day}
             className="x-catalog-calendar-day"
-            data-selected={day === t.selectedDay ? '' : undefined}
+            data-x-selected={day === t.selectedDay ? '' : undefined}
           >
             {day}
           </span>
@@ -183,7 +183,7 @@ function FormsPreview({ slug, t }: { slug: string; t: CatalogPreviewCopy }) {
             <Caret />
           </Control>
           <div className="x-catalog-option-list">
-            <span className="x-catalog-option" data-selected="">
+            <span className="x-catalog-option" data-x-selected="">
               {t.symbolValue}
             </span>
             <span className="x-catalog-option">{t.moreSymbols[0] ?? ''}</span>
@@ -202,7 +202,7 @@ function FormsPreview({ slug, t }: { slug: string; t: CatalogPreviewCopy }) {
               <span
                 key={day}
                 className="x-catalog-mini-day"
-                data-selected={day === t.days[5] ? '' : undefined}
+                data-x-selected={day === t.days[5] ? '' : undefined}
               >
                 {day}
               </span>
@@ -262,7 +262,7 @@ function FormsPreview({ slug, t }: { slug: string; t: CatalogPreviewCopy }) {
             <Caret />
           </Control>
           <div className="x-catalog-option-list">
-            <span className="x-catalog-option" data-selected="">
+            <span className="x-catalog-option" data-x-selected="">
               <span>{t.symbolValue}</span>
               <span>✓</span>
             </span>
@@ -418,7 +418,7 @@ function NavigationPreview({ slug, t }: { slug: string; t: CatalogPreviewCopy })
       return (
         <div className="x-catalog-tabs">
           <div className="x-catalog-tab-list">
-            <span className="x-catalog-tab" data-active="">
+            <span className="x-catalog-tab" data-x-active="">
               {t.overview}
             </span>
             <span className="x-catalog-tab">{t.runs}</span>
@@ -643,7 +643,7 @@ function DataGridPreview({ t }: { t: CatalogPreviewCopy }) {
         <div
           key={row[0]}
           className="x-catalog-mini-grid-row"
-          data-selected={rowIndex === 1 ? '' : undefined}
+          data-x-selected={rowIndex === 1 ? '' : undefined}
         >
           {row.map((cell) => (
             <span key={cell}>{cell}</span>

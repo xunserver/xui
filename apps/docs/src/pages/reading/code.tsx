@@ -328,7 +328,7 @@ export function CodeSurface({
       role="region"
       aria-label={regionLabel ?? label}
       data-testid={preTestId}
-      data-language={language}
+      data-x-language={language}
       onKeyDown={handleCodeKeyDown}
     >
       {showLineNumbers ? (

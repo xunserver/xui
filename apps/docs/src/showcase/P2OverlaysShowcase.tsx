@@ -852,7 +852,7 @@ function P2ShowcaseBody({ lang }: { lang: Lang }) {
       className="p2-showcase"
       id="overlays"
       data-testid="p2-overlays-showcase"
-      data-narrow={narrow ? 'true' : 'false'}
+      data-x-narrow={narrow ? 'true' : 'false'}
     >
       <header className="p2-showcase-intro">
         <div>
@@ -1042,7 +1042,7 @@ function P2ShowcaseBody({ lang }: { lang: Lang }) {
                       >
                         <span className="p2-record-id">#{row.id}</span>
                         <span className="p2-record-name">{row.name}</span>
-                        <span className={`p2-record-status`} data-status={row.status}>
+                        <span className={`p2-record-status`} data-x-status={row.status}>
                           {statusLabel(row.status, t)}
                         </span>
                       </ContextMenu.Trigger>
@@ -2115,7 +2115,7 @@ function WorkspaceArea({
                 >
                   <span className="p2-record-id">#{row.id}</span>
                   <span className="p2-record-name">{row.name}</span>
-                  <span className="p2-record-status" data-status={row.status}>
+                  <span className="p2-record-status" data-x-status={row.status}>
                     {statusLabel(row.status, t)}
                   </span>
                 </ContextMenu.Trigger>

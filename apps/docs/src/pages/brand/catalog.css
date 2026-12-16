@@ -509,7 +509,7 @@ html[lang='zh-CN'] .x-catalog .docs-category-head h2 {
   font-variant-numeric: tabular-nums;
 }
 
-.x-catalog-calendar-day[data-selected] {
+.x-catalog-calendar-day[data-x-selected] {
   background: var(--x-primary);
   color: var(--x-primary-foreground);
   font-weight: 600;
@@ -619,7 +619,7 @@ html[lang='zh-CN'] .x-catalog .docs-category-head h2 {
   line-height: 1.35;
 }
 
-.x-catalog-option[data-selected] {
+.x-catalog-option[data-x-selected] {
   background: var(--x-muted);
   font-weight: 600;
 }
@@ -711,7 +711,7 @@ html[lang='zh-CN'] .x-catalog .docs-category-head h2 {
   font-variant-numeric: tabular-nums;
 }
 
-.x-catalog-mini-day[data-selected] {
+.x-catalog-mini-day[data-x-selected] {
   background: var(--x-primary);
   color: var(--x-primary-foreground);
   font-weight: 600;
@@ -1066,12 +1066,12 @@ html[lang='zh-CN'] .x-catalog .docs-category-head h2 {
   white-space: nowrap;
 }
 
-.x-catalog-tab[data-active] {
+.x-catalog-tab[data-x-active] {
   color: var(--x-foreground);
   font-weight: 600;
 }
 
-.x-catalog-tab[data-active]::after {
+.x-catalog-tab[data-x-active]::after {
   content: '';
   position: absolute;
   right: 0;
@@ -1316,7 +1316,7 @@ html[lang='zh-CN'] .x-catalog .docs-category-head h2 {
   font-weight: 500;
 }
 
-.x-catalog-mini-grid-row[data-selected] {
+.x-catalog-mini-grid-row[data-x-selected] {
   background: color-mix(in srgb, var(--x-primary) 12%, transparent);
 }
 
