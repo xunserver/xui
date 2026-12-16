@@ -229,6 +229,8 @@ test.describe('R01 example frame reading experience', () => {
     const basicTrigger = example(page, 'tooltip', 'basic').getByRole('button', {
       name: 'Hover for help',
     })
+    await basicTrigger.evaluate((element) => element.scrollIntoView({ block: 'center' }))
+    await page.waitForTimeout(200)
     await basicTrigger.focus()
     const basicTooltip = page.getByRole('tooltip').filter({ hasText: 'Shortcuts are listed' })
     await expect(basicTooltip).toBeVisible()
@@ -237,6 +239,8 @@ test.describe('R01 example frame reading experience', () => {
     expect(await basicTooltip.getAttribute('id')).toBe(basicId)
 
     const topTrigger = example(page, 'tooltip', 'sides').getByRole('button', { name: 'Top' })
+    await topTrigger.evaluate((element) => element.scrollIntoView({ block: 'center' }))
+    await page.waitForTimeout(200)
     await topTrigger.focus()
     const topTooltip = page.getByRole('tooltip').filter({ hasText: 'Tooltip on the top' })
     await expect(topTooltip).toBeVisible()
