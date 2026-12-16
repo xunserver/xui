@@ -144,6 +144,7 @@ export default function SkeletonCard() {
   return (
     <div
       data-testid="example-skeleton-card"
+      role="status"
       aria-busy="true"
       aria-label="Loading position"
       style={{ display: 'flex', gap: 12, alignItems: 'flex-start' }}
@@ -186,6 +187,7 @@ export default function SkeletonList() {
   return (
     <div
       data-testid="example-skeleton-list"
+      role="status"
       aria-busy="true"
       aria-label={t.label}
       style={{ display: 'grid', gap: 10, maxWidth: 420 }}

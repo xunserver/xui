@@ -145,7 +145,13 @@ export default function PaginationBasic() {
   const [page, setPage] = useState(7)
   return (
     <div data-testid="example-pagination-basic" style={{ display: 'grid', gap: 8 }}>
-      <Pagination page={page} pageCount={20} siblingCount={1} onPageChange={setPage} />
+      <Pagination
+        page={page}
+        pageCount={20}
+        siblingCount={1}
+        onPageChange={setPage}
+        label="Pagination: basic"
+      />
       <p>Showing 121–140 of 398 records</p>
       <p>Current page: {page}</p>
     </div>
@@ -170,7 +176,13 @@ function Boundary({ pageCount, siblingCount, start }: { pageCount: number; sibli
       <small>
         pageCount={pageCount} siblingCount={siblingCount} page={page}
       </small>
-      <Pagination page={page} pageCount={pageCount} siblingCount={siblingCount} onPageChange={setPage} />
+      <Pagination
+        page={page}
+        pageCount={pageCount}
+        siblingCount={siblingCount}
+        onPageChange={setPage}
+        label={`Pagination: pageCount ${pageCount}, siblingCount ${siblingCount}, page ${start}`}
+      />
     </div>
   )
 }
@@ -243,6 +255,7 @@ export default function PaginationTable() {
         page={page}
         pageCount={Math.ceil(records.length / PAGE_SIZE)}
         onPageChange={setPage}
+        label="Pagination: records table"
       />
     </div>
   )

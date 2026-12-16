@@ -2,7 +2,7 @@
 
 > XUI 是面向高密度桌面界面的 React 组件库。本文件由构建产物与组件片段生成，供 AI 代理直接阅读。
 
-由 `scripts/docs/build.mjs` 生成。源码哈希：`sha256:93edde353bbfa1f096e2f1d827317aa9ca2e4b88b33bf945eb41ebdf364859cb`。
+由 `scripts/docs/build.mjs` 生成。源码哈希：`sha256:c289716f23fc1e2bd940402ef17310af806d5741f595021d45d39490dd26c5c7`。
 
 发布阶段：`pre-1.0`。仓库中的单包版本为 `1.0.0-rc.1`；DataGrid 是该包内的 beta 子路径。API 仍处于 1.0 之前，请固定版本后再使用。片段中的 `since` 描述目标 1.0 版本线，不代表已经发布稳定版。
 
@@ -700,7 +700,7 @@ import { Breadcrumb } from '@xunserver/xui'
 export default function BreadcrumbBasic() {
   return (
     <div data-testid="example-breadcrumb-basic">
-      <Breadcrumb.Root>
+      <Breadcrumb.Root aria-label="Breadcrumb: basic path">
         <Breadcrumb.List>
           <Breadcrumb.Item>
             <Breadcrumb.Link href="#workspace">Workspace</Breadcrumb.Link>
@@ -769,7 +769,13 @@ export default function PaginationBasic() {
   const [page, setPage] = useState(7)
   return (
     <div data-testid="example-pagination-basic" style={{ display: 'grid', gap: 8 }}>
-      <Pagination page={page} pageCount={20} siblingCount={1} onPageChange={setPage} />
+      <Pagination
+        page={page}
+        pageCount={20}
+        siblingCount={1}
+        onPageChange={setPage}
+        label="Pagination: basic"
+      />
       <p>Showing 121–140 of 398 records</p>
       <p>Current page: {page}</p>
     </div>
@@ -1093,11 +1099,11 @@ export default function ResizableBasic() {
   return (
     <div data-testid="example-resizable-basic" style={{ height: 220 }}>
       <Resizable.Root style={{ height: '100%' }}>
-        <Resizable.Panel id="sidebar" initialSize="40%">
+        <Resizable.Panel id="x-resizable-basic-sidebar" initialSize="40%">
           Sidebar
         </Resizable.Panel>
         <Resizable.Handle aria-label="Resize sidebar" />
-        <Resizable.Panel id="main">Main</Resizable.Panel>
+        <Resizable.Panel id="x-resizable-basic-main">Main</Resizable.Panel>
       </Resizable.Root>
     </div>
   )

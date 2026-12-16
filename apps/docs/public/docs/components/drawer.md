@@ -473,7 +473,7 @@ export default function DrawerSides() {
             </Drawer.Header>
             <Drawer.Body>
               <p style={{ margin: 0 }}>{t.body(t.sides[side])}</p>
-              {Array.from({ length: 12 }, (_, index) => (
+              {Array.from({ length: 24 }, (_, index) => (
                 <p key={index} style={{ margin: '8px 0 0' }}>
                   {t.parameter(index + 1)}
                 </p>

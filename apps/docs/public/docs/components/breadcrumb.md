@@ -216,7 +216,7 @@ import { Breadcrumb } from '@xunserver/xui'
 export default function BreadcrumbBasic() {
   return (
     <div data-testid="example-breadcrumb-basic">
-      <Breadcrumb.Root>
+      <Breadcrumb.Root aria-label="Breadcrumb: basic path">
         <Breadcrumb.List>
           <Breadcrumb.Item>
             <Breadcrumb.Link href="#workspace">Workspace</Breadcrumb.Link>
@@ -257,7 +257,7 @@ const path = [
 export default function BreadcrumbLongPath() {
   return (
     <div data-testid="example-breadcrumb-long-path" style={{ maxWidth: 240 }}>
-      <Breadcrumb.Root>
+      <Breadcrumb.Root aria-label="Breadcrumb: long path">
         <Breadcrumb.List>
           {path.map((item) => (
             <Fragment key={item.href}>

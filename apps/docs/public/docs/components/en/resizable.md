@@ -176,11 +176,11 @@ export default function ResizableBasic() {
   return (
     <div data-testid="example-resizable-basic" style={{ height: 220 }}>
       <Resizable.Root style={{ height: '100%' }}>
-        <Resizable.Panel id="sidebar" initialSize="40%">
+        <Resizable.Panel id="x-resizable-basic-sidebar" initialSize="40%">
           Sidebar
         </Resizable.Panel>
         <Resizable.Handle aria-label="Resize sidebar" />
-        <Resizable.Panel id="main">Main</Resizable.Panel>
+        <Resizable.Panel id="x-resizable-basic-main">Main</Resizable.Panel>
       </Resizable.Root>
     </div>
   )
@@ -200,17 +200,17 @@ export default function ResizableNested() {
   return (
     <div data-testid="example-resizable-nested" style={{ height: 220 }}>
       <Resizable.Root style={{ height: '100%' }}>
-        <Resizable.Panel id="left" initialSize="50%">
+        <Resizable.Panel id="x-resizable-nested-left" initialSize="50%">
           <Resizable.Root orientation="vertical" style={{ height: '100%' }}>
-            <Resizable.Panel id="top" initialSize="50%">
+            <Resizable.Panel id="x-resizable-nested-top" initialSize="50%">
               Top
             </Resizable.Panel>
             <Resizable.Handle aria-label="Resize top panel" />
-            <Resizable.Panel id="bottom">Bottom</Resizable.Panel>
+            <Resizable.Panel id="x-resizable-nested-bottom">Bottom</Resizable.Panel>
           </Resizable.Root>
         </Resizable.Panel>
         <Resizable.Handle aria-label="Resize left panel" />
-        <Resizable.Panel id="right" disabled>
+        <Resizable.Panel id="x-resizable-nested-right" disabled>
           Disabled
         </Resizable.Panel>
       </Resizable.Root>
@@ -232,11 +232,11 @@ export default function ResizableVertical() {
   return (
     <div data-testid="example-resizable-vertical" style={{ height: 220 }}>
       <Resizable.Root orientation="vertical" style={{ height: '100%' }}>
-        <Resizable.Panel id="top" initialSize="50%" minimum="30%">
+        <Resizable.Panel id="x-resizable-vertical-top" initialSize="50%" minimum="30%">
           <div style={{ padding: 12 }}>Top</div>
         </Resizable.Panel>
         <Resizable.Handle aria-label="Resize vertical panels" />
-        <Resizable.Panel id="bottom" minimum="30%">
+        <Resizable.Panel id="x-resizable-vertical-bottom" minimum="30%">
           <div style={{ padding: 12 }}>Bottom</div>
         </Resizable.Panel>
       </Resizable.Root>
