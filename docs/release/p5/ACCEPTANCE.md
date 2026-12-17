@@ -1,14 +1,14 @@
-# P5 逐项验收记录（产品提交 `3ab04060`）
+# P5 逐项验收记录（产品提交 `c5523a9f`）
 
-> **当前状态（2026-12-16，最终评审修复冻结 `3ab04060`；上一冻结 `0be0c9c2`（第二轮），更早 `9199af8e`（首轮），F06 冻结 `3b878ba7`，基线 `906f41f7`）**
+> **当前状态（2026-12-17，最终评审修复冻结 `c5523a9f`；上一冻结 `3ab04060`（第三轮），更早 `0be0c9c2`（第二轮）与 `9199af8e`（首轮），F06 冻结 `3b878ba7`，基线 `906f41f7`）**
 >
 > 本文件逐项记录 23 组验收、历史问题与 P4 演示的结论与证据来源；每项都注明证据对应的提交，未重新采集的旧证据不作为当前冻结的独立通过依据。
-> - **当前冻结产品提交**：`3ab0406089a5ce6278c906c90d6d587d7ea2e073`（`feat/p5-site`，PR #165，未合并、未发布 npm）。第三轮需求验收 `#201`（Tooltip alignment Offset 示例不真实）已修复：示例改为 `align="start"` + `alignmentOffset={24}` 并同步中英文说明，实际偏移等于声明的 24px（未改公开包）；第二轮修复 `#190–#199`（`#191/#195/#196/#197` 为重复单）与首轮 `#166–#189` 保持；`#200` 属公开组件层转 P6。逐单见 [REVIEW-FIXES.md](REVIEW-FIXES.md)。
-> - **当前冻结验证**：完整 §8 逐条结果见 `README.md` 的「最终评审修复冻结 §8 复跑」及 `/var/tmp/xui-p5-fix-3ab04060/logs/`；性能见 [PERFORMANCE.md](PERFORMANCE.md) 与 `/var/tmp/xui-p5-fix-0be0c9c2/performance/`（`0be0c9c2` 等价产品树）；逐单实图与观察值：`#201` 在 `/var/tmp/xui-p5-fix-3ab04060/`（`issue201-tooltip-offset.json`、`issue201-tooltip-{center,offset}-*.png`），`#190–#200` 在 `/var/tmp/xui-p5-fix-0be0c9c2/`。新增回归测试：`tests/browser/docs-overlays.spec.ts`（`#201` Tooltip alignment Offset 真实偏移，中英×双主题×1440/390）、`tests/browser/docs-p5-review-r2.spec.ts`（路由样式首帧/直载、AI 指南文案与首屏、英文 1024 页头矩阵、示例/无 JS 锚点）与 `tests/site/demo.spec.ts`（live-demo 主脚本失败/延迟、iframe 失败与迟到成功、首绘布局稳定）。
+> - **当前冻结产品提交**：`c5523a9fd0bb6ea2a03551f6623020161f4f0ae1`（`feat/p5-site`，2026-12-17，PR #165，未合并、未发布 npm）。第四轮代码评审 `#202`（Live Demo 主脚本下载成功后未启动/抛错时回退隐藏且永久 loading，轮询 interval 未清理）与 `#203`（build-time 测试取 HTML 首个业务日期导致跨 UTC 日必失败）已修复，`#190` 补充路由样式 abort 重试与客户端超时回退（不渲染未样式化目标页）；第三轮 `#201`（Tooltip alignment Offset 示例真实 24px 偏移）、第二轮 `#190–#199`（`#191/#195/#196/#197` 为重复单）与首轮 `#166–#189` 保持；`#200` 属公开组件层转 P6。逐单见 [REVIEW-FIXES.md](REVIEW-FIXES.md)。
+> - **当前冻结验证**：完整 §8 逐条结果见 `README.md` 的「第四轮评审修复冻结 §8 复跑」及 `/var/tmp/xui-p5-fix-c5523a9f/logs/`（06 benchmark 首次并行负载失败，低负载三次单独复跑全通过并保留原样日志）；跨 UTC 日/跨时区构建时间验证见 `/var/tmp/xui-p5-fix-c5523a9f/cross-day/`；性能见 [PERFORMANCE.md](PERFORMANCE.md) 与 `/var/tmp/xui-p5-fix-0be0c9c2/performance/`（`0be0c9c2` 等价产品树）；逐单实图与观察值：`#202`、`#190` 边界在 `/var/tmp/xui-p5-fix-c5523a9f/`，`#201` 在 `/var/tmp/xui-p5-fix-3ab04060/`，`#190–#200` 首轮在 `/var/tmp/xui-p5-fix-0be0c9c2/`。新增回归测试：`tests/browser/docs-p5-review-r2.spec.ts`（新增 `#190` abort 重试/回退提示与超时回退两项；原有路由样式首帧/直载、AI 指南文案与首屏、英文 1024 页头矩阵、示例/无 JS 锚点保持）、`tests/site/demo.spec.ts`（新增 `#202` 主脚本空 200/语法错误/运行时抛错/永不完成 top-level await 四项与失败后 interval 清理一项；原有 live-demo 失败/延迟/首绘 15 项保持）、`tests/docs/build-time.test.ts`（`#203` 改为比较首页 `home-fact-build` 与 bundle 构建时间并校验机器文件无时间戳）、`tests/browser/docs-overlays.spec.ts`（`#201` Tooltip alignment Offset 真实偏移）。
 > - **独立黑盒复验（针对 `9199af8e`，证据根 `/var/tmp/xui-p5-independent-9199af8e/`）**：`REPORT.md` 记录 23 组验收 22 通过、1 失败（SH01 英文 1024 页头重叠 `#198`），历史问题 #64/#65/#68/#69/#70 通过、#71 部分失败（示例 `align="center"` 偏移 `#200/#201`），并新建 `#198/#199/#200`。`#198/#199` 已在 `07da4f27` 修复；`#200` 经判定为公开组件 `packages/xui` 行为（基线源码一致），未改公开包，转 P6。
 > - **需求验收第三轮复验（针对 `0be0c9c2`，证据根 `/var/tmp/xui-p5-review-req-0be0c9c2/`）**：`REPORT.md` 记录分派 4 单（`#191/#192/#193/#194`，含重复单）4/4 已修复；84 次直载矩阵、44 组页头几何、28 次无 JS、114 路由×3 视口 342 次加载、98 详情页 axe 均无新问题；新建应修 `#201`（Tooltip alignment Offset 示例写 `align="center"` + `alignmentOffset={24}` 实际只差 0.23px，站点示例层可修）。`#201` 已在最终冻结 `3ab04060` 修复：示例改为 `align="start"` + `alignmentOffset={24}`（触发器与提示框同宽 140px），实测相对 Center 偏移约 24.0–24.15px（zh/en×双主题×1440 与 390），相对 Start 左缘 24–24.88px；`#200` 公开组件层根因仍转 P6。
 > - **首轮评审修复（`9199af8e`）**：`#166–#189` 的修复与回归见 [REVIEW-FIXES.md](REVIEW-FIXES.md)；代码/需求/UI 复验证据保留在 `/var/tmp/xui-p5-review-code-9199af8e/` 与 `/var/tmp/xui-p5-review-req-9199af8e/`；该轮确认 `#190–#197` 新单（已在本轮处理）。
-> - **历史证据适用性**：`E = /var/tmp/xui-p5-f06-evidence-3b878ba7/` 的 336+21 张截图矩阵、CP05 114 张、无 JS 122 路由、静态直取、对比度 272 样本、52 页 axe 扫描均采集于 `3b878ba7`，未全部重采；它们仅用于本轮修复未改动的页面/状态作历史对照，涉及 `#179/#180/#184/#190–#199` 的页面、状态与锚点以当前冻结的新证据与回归测试为准。旧 `3b878ba7` 计数（`test:browser 856 passed/975 skipped`、`site:check 41` 等）仅保留在历史语境中，当前计数见 `README.md`。
+> - **历史证据适用性**：`E = /var/tmp/xui-p5-f06-evidence-3b878ba7/` 的 336+21 张截图矩阵、CP05 114 张、无 JS 122 路由、静态直取、对比度 272 样本、52 页 axe 扫描均采集于 `3b878ba7`，未全部重采；它们仅用于本轮修复未改动的页面/状态作历史对照，涉及 `#179/#180/#184/#190–#203` 的页面、状态与锚点以当前冻结的新证据与回归测试为准（`#190` 两个边界、`#202` live-demo 与 `#203` 构建时间验证见 `/var/tmp/xui-p5-fix-c5523a9f/`）。旧 `3b878ba7` 计数（`test:browser 856 passed/975 skipped`、`site:check 41` 等）仅保留在历史语境中，当前计数见 `README.md`。
 
 ## 覆盖口径与总览
 
@@ -17,15 +17,15 @@
 - **当前覆盖口径**：
   - 独立测试主矩阵（`9199af8e`，`/var/tmp/xui-p5-independent-9199af8e/`）：11 个代表路由 × 2 语言 × 2 主题 × 7 视口（1920/1440/1280/1024/768/390/320，default）= **308 页次**，286 通过、22 失败全部为 `#198`（已在 `07da4f27` 修复，并入 `0be0c9c2`）；另 5 页面 × 2×2×3 密度 × 1440/390、6 页面 × 2×2 的 200% 缩放，以及全部 114 路由静态/禁 JS 读取、98 详情页、98 Markdown/134 TSX 直取比对。
   - 历史 F06 截图矩阵（`3b878ba7`，`E(3b878ba7)/screenshots/`）：28 页面 × 2 语言 × 2 主题 × 3 视口（1440/390/320，default）= **336/2352 = 14.3%**；额外视口/密度/200% **21 张**；CP05 **114 张**；窄屏操作 **12 张**；无 JS **122 路由** + 22 张；对比度 **272 样本**；主流程 **48 张**。这些数据保留为未改版页面与视觉回归的历史基线，采集提交为 `3b878ba7`。
-  - 当前冻结 `3ab04060` 自动化（原样结果见 `README.md`）：`pnpm verify` 988 tests passed；`pnpm test:docs` 202 passed；`pnpm test:browser` 880 passed / 988 skipped（9.2m）；`pnpm test:visual` 19 passed / 16 skipped（0 图差异）；`pnpm site:check` 46 passed（1.0m）；`pnpm verify:release` 12 passed；`pnpm bench:data-grid:check` 通过。测试日志在 `/var/tmp/xui-p5-fix-3ab04060/logs/`。
-  - 性能（`0be0c9c2` 等价产品树，空闲负载，冷暖各 5 轮共 90 次导航；最终冻结 `3ab04060` 仅改 Tooltip 示例/测试）：9 页传输体积全部低于基线（-1.2%～-6.7%），请求数每页 +1（路由 CSS 拆分）；81 项时延/请求指标相对基线 >10%，逐项影响、原因与复验见 `PERFORMANCE.md`；CLS 全部 ≤0.000276。
+  - 当前冻结 `c5523a9f` 自动化（原样结果见 `README.md`）：`pnpm verify` 988 tests passed（含跨日产物）；`pnpm test:docs` 202 passed；`pnpm test:browser` 882 passed / 988 skipped（10.1m）；`pnpm test:visual` 19 passed / 16 skipped（0 图差异）；`pnpm site:check` 51 passed（1.1m）；`pnpm verify:release` 12 passed；`pnpm bench:data-grid:check` 首次并行负载超阈值失败，低负载三次单独复跑均通过（calibration 14.6/14.6/14.7ms）。测试日志在 `/var/tmp/xui-p5-fix-c5523a9f/logs/`。
+  - 性能（`0be0c9c2` 等价产品树，空闲负载，冷暖各 5 轮共 90 次导航；`3ab04060` 仅改 Tooltip 示例/测试，`c5523a9f` 仅增加路由样式失败/超时与 live-demo 引导状态机及构建时间断言，未重跑 5 轮）：9 页传输体积全部低于基线（-1.2%～-6.7%），请求数每页 +1（路由 CSS 拆分）；81 项时延/请求指标相对基线 >10%，逐项影响、原因与复验见 `PERFORMANCE.md`；CLS 全部 ≤0.000276。
 - **未覆盖清单与残余风险（未验证，不计通过）**：
-  1. 28 个截图页面的其余 67 个组合/页（768×1024、1024×768、1280×800、1920×1080 × 全部密度×语言×主题；以及 390/320/1440 下的 compact/comfortable 全组合）未逐页穷举；`3ab04060` 未重跑独立测试的 308 页次主矩阵或需求验收 84 次直载矩阵，仅对 `#201` Tooltip 回归与相关既有规格复跑。
+  1. 28 个截图页面的其余 67 个组合/页（768×1024、1024×768、1280×800、1920×1080 × 全部密度×语言×主题；以及 390/320/1440 下的 compact/comfortable 全组合）未逐页穷举；`c5523a9f` 未重跑独立测试的 308 页次主矩阵或需求验收 84 次直载矩阵，仅对 `#202/#203`、`#190` 边界、`#201` 与相关既有规格复跑。
   2. 非 CP05 的其余 30 个详情页未逐页保存 7 视口×3 密度全页截图；其路由/SSR/示例运行/静态内容由 `docs-p5-r02.spec.ts`、`docs.spec.ts`、独立测试 98 详情页与 `exports/`/`nojs/` 覆盖。
   3. 200% 缩放未对全部页面截图（历史证据仅首页、DataGrid 详情、installation 3 页；当前 `#198` 回归覆盖 720×450@DPR2 的页头；R02/R04/F03 自动化断言补充）；非 Chrome 浏览器/真机移动端/触摸设备未实测（本环境仅 Chromium desktop headless）。
   4. 真实托管/CDN MIME、真实用户 30 秒任务计时与用途复述统计未做（本地 `site:preview` 已测；无统计门槛，不虚构达标率）。
   5. 终端 `company` 皮肤只在 terminal 视觉证据/测试中验证，文档站主题只有两官方主题。
-  6. 独立测试在并行负载下各失败过一次、单独复跑通过的两项记为遗留，留上线前干净环境复核：`pnpm bench:data-grid:check` 的 `framePublishMs` 超阈值（`0.0418 > 0.0252 × 1.5`）与终端视觉 `order-entry` 的 `default/submitting` 截图哈希碰撞（单测复跑通过）；本文件与 `PERFORMANCE.md` 的最终冻结复测均在低负载下完成。
+  6. 并行负载下失败、单独复跑通过的项记为遗留，留上线前干净环境复核：独立测试曾记录 `pnpm bench:data-grid:check` 的 `framePublishMs` 超阈值（`0.0418 > 0.0252 × 1.5`）与终端视觉 `order-entry` 的 `default/submitting` 截图哈希碰撞（单测复跑通过）；第四轮在 `c5523a9f` 上 `pnpm bench:data-grid:check` 首次在全量运行并行负载（load average ~5.34）下 `sortMs: 4.2297 > 2.0237 × 1.5` 失败，低负载（load average 1.26–1.36）单独复跑三次全部通过（calibration 14.6/14.6/14.7ms，mounted rows 41），原样日志保留在 `/var/tmp/xui-p5-fix-c5523a9f/logs/`；本文件与 `PERFORMANCE.md` 的最终冻结复测均在低负载下完成。
 
 ## 23 组逐项记录
 
@@ -46,14 +46,14 @@
 ### H03 首页摘要至页脚
 - URL：`/xui/`、`/xui/en/`；配置：zh/en × dark/light × default × 1440/390 及响应式截图。
 - 步骤/实际：摘要数字与 manifest 动态一致（Core 48、官方主题 2、密度 3、DataGrid 1.0.0-rc.1 beta、版本/阶段、npm latest 1.0.0-rc.0、未发布说明、构建时间/来源/源哈希/更新日期）；五组精选真实控件与文档链接；Grid 预览与终止入口；局部双主题/三密度对照；AI 产物链接与可复制指令；快速开始与 G01 同源（共享 `site-facts`，无 `theme.css` 安装残留）；页脚含全部主入口/GitHub/AI/JSON/llms/Markdown。
-- 证据：`docs-p5-b01.spec.ts`（summary facts、quick start、theming、highlights、AI、noJS、overflow 320–1920）；`E(3b878ba7)/operations/install-facts.json`；`E(3b878ba7)/screenshots/.../home--*.png`；F01 `tests/docs/{facts,install-snippets,build-time}.test.ts`。
+- 证据：`docs-p5-b01.spec.ts`（summary facts、quick start、theming、highlights、AI、noJS、overflow 320–1920）；`E(3b878ba7)/operations/install-facts.json`；`E(3b878ba7)/screenshots/.../home--*.png`；F01 `tests/docs/{facts,install-snippets,build-time}.test.ts`；`#203` 更新后 `tests/docs/build-time.test.ts` 在跨 UTC 日/跨时区构建 `2026-12-18T00:05:00.000Z` 上 4 passed（中英文首页 `home-fact-build` 一致、client bundle 一致、机器文件无构建时间戳），证据 `/var/tmp/xui-p5-fix-c5523a9f/cross-day/`。
 - 判定：**通过**。未验证：三密度×全视口首页全页矩阵（仅 zh/dark 1440 compact/comfortable 额外截图 + 主题样板块三密度断言）。
 
 ### H04 首页冷启动、禁 JS、阻断字体/图片与 hydration
 - URL：`/xui/`、`/xui/en/`；配置：zh/en × dark × 1440（noJS/断载/慢脚本/禁存储）。
 - 步骤/实际：核心文案与链接在禁 JS、阻断主 bundle、阻断字体时仍可见可点；无大块空白/强制动画；reduced-motion 无运行动画；慢脚本/存储拒绝无 hydration 错误；本地 `site:preview` 与同版本消费者 CSS 对照通过。
-- 证据：`docs-p5-b01.spec.ts`（blocked client bundle、blocked webfonts、noJS、reduced motion）；`E(3b878ba7)/nojs/`（122 路由）；`E(3b878ba7)/contracts`/`tests/architecture/no-xui-prefix.test.ts`；F05 `docs-p5-f03.spec.ts` 首绘/主题标签。
-- 判定：**通过**（独立复验 `9199af8e` 复核阻断主脚本下首页/详情/AI/Playground/404 静态正文可读；最终冻结 `3ab04060` 的同类阻断由 `tests/site/demo.spec.ts` 与 §8 回归覆盖）。未验证：真实慢网/离线 CDN 与图片拦截（首页关键内容无远端图片依赖；字体/脚本拦截已测）。
+- 证据：`docs-p5-b01.spec.ts`（blocked client bundle、blocked webfonts、noJS、reduced motion）；`E(3b878ba7)/nojs/`（122 路由）；`E(3b878ba7)/contracts`/`tests/architecture/no-xui-prefix.test.ts`；F05 `docs-p5-f03.spec.ts` 首绘/主题标签；`#202` 补充 Live Demo 主脚本已下载但未启动（空 200/语法错误/运行时抛错/永不完成 top-level await）时的回退说明/终端入口与轮询清理回归（`tests/site/demo.spec.ts` 5 项，证据 `/var/tmp/xui-p5-fix-c5523a9f/issue202-*`）。
+- 判定：**通过**（独立复验 `9199af8e` 复核阻断主脚本下首页/详情/AI/Playground/404 静态正文可读；`c5523a9f` 的同类阻断与 `#202` 主脚本未启动失败态由 `tests/site/demo.spec.ts` 与 §8 回归覆盖）。未验证：真实慢网/离线 CDN 与图片拦截（首页关键内容无远端图片依赖；字体/脚本拦截已测）。
 
 ### SH01 全站导航顶栏
 - URL：全站模板（首页、目录、详情、指南、design-system/live-demo、404）；配置：zh/en × dark/light × default × 1440/1280/1024/768/390/320 + 200% 缩放。
@@ -83,9 +83,9 @@
 ### SH05 偏好、刷新、存储异常、首绘、局部 scope、输入/滚动保留与地标
 - URL：`/xui/`、`/components/field/`、`/guides/theming/`、`/design-system/` 等；配置：zh/en × dark/light × default/compact/comfortable × 1440/390。
 - 步骤/实际：切主题不重挂示例（输入/展开 details 保留）；密度真实影响控件高度；局部 scope 独立且不写全局偏好；刷新恢复偏好；存储被拒回退默认、慢脚本不改错色；主题静态标签与 `html[data-x-theme]` 一致；skip link、landmarks、原生链接、焦点样式完整；axe 无新增违规（见 ACCESSIBILITY-STATIC）。
-- 步骤/实际（补充 #190/#191/#192）：站内跨布局类型/同布局路由跳转在目标路由 CSS 延迟 1200ms 时保持旧页可见、目标首帧即带样式，直开/刷新同样样式就绪；主脚本失败/阻断/延迟时 live-demo 保留说明与终端入口，终端 iframe 失败时显示失败原因与直达链接并允许迟到成功替换，首绘布局稳定（CLS ≤0.000276）。
-- 证据：`tests/browser/docs-p5-review-r2.spec.ts`（路由样式首帧与直载）；`tests/site/demo.spec.ts`（live-demo 失败/延迟/首绘）；`docs-p5-f03.spec.ts`；`tests/site/site.spec.ts`；`docs-p5-b03.spec.ts`；`docs-p5-r03.spec.ts`；`docs-p5-f05.spec.ts`；`tests/browser/docs-a11y.spec.ts`；独立测试 `9199af8e` 存储/首绘通过；新证据 `/var/tmp/xui-p5-fix-0be0c9c2/issue190-*`、`issue192-*`。
-- 判定：**通过**（含 `#190/#191/#192` 回归）。未验证：全部主题/密度/视口/语言下逐页手测（自动断言覆盖关键代表与契约）。
+- 步骤/实际（补充 #190/#191/#192 与第四轮 #190 边界/#202）：站内跨布局类型/同布局路由跳转在目标路由 CSS 延迟 1200ms 时保持旧页可见、目标首帧即带样式，直开/刷新同样样式就绪；路由样式表请求 abort 时先带 cache-busting 参数重试一次，仍失败则保持当前已样式化页面与 URL 并显示 `role="alert"` 提示与重试按钮，不渲染未样式化目标页；路由样式请求挂起时单次 2500ms 客户端超时，两次尝试后进入相同提示且导航不永久挂起，恢复后重试成功进入目标页；主脚本失败/阻断/延迟/下载后未启动时 live-demo 保留说明与终端入口，终端 iframe 失败时显示失败原因与直达链接并允许迟到成功替换，首绘布局稳定（CLS ≤0.000276），失败/就绪后清理轮询 interval 与 watchdog。
+- 证据：`tests/browser/docs-p5-review-r2.spec.ts`（路由样式首帧与直载，第四轮新增 `#190` abort 重试/回退提示与超时回退）；`tests/site/demo.spec.ts`（live-demo 失败/延迟/首绘与 `#202` 新回归）；`docs-p5-f03.spec.ts`；`tests/site/site.spec.ts`；`docs-p5-b03.spec.ts`；`docs-p5-r03.spec.ts`；`docs-p5-f05.spec.ts`；`tests/browser/docs-a11y.spec.ts`；独立测试 `9199af8e` 存储/首绘通过；新证据 `/var/tmp/xui-p5-fix-c5523a9f/issue190-route-style-resilience.json`、`issue190-route-style-{abort-notice,retry-recovered,timeout-notice}-*.png`、`issue202-*`；首轮证据 `/var/tmp/xui-p5-fix-0be0c9c2/issue190-*`、`issue192-*`。
+- 判定：**通过**（含 `#190/#191/#192` 与第四轮 `#190` 边界、`#202` 回归）。未验证：全部主题/密度/视口/语言下逐页手测（自动断言覆盖关键代表与契约）。
 
 ### CI01 组件目录结构、统计、分类与真实轻预览
 - URL：`/xui/components/`、`/xui/en/components/`；配置：zh/en × dark/light × default × 1440/1280/1024/768/390/320 + 200%。
@@ -102,7 +102,8 @@
 ### CP01 全部详情页头、面包屑、本地化、缺译与速达
 - URL：全部 49 个 `/xui/components/<slug>/`、`/xui/en/components/<slug>/`；配置：zh/en × dark/light × default（SSR + 浏览器 1440；全部 manifest 遍历）；代表详情额外 390/320/200%（R02）。
 - 步骤/实际：面包屑、H1、摘要、稳定性、since、包、真实 import 紧凑可换行；导入可复制；分类回链标签与目录一致且到 `design-system/#anchor` 可达；缺译中文页有准确提示与英文入口；所有 49 条 SSR HTML 与 manifest 一致；章节与 R02/旧锚点保留。
-- 证据：`docs-p5-r02.spec.ts`（all manifest header/sections/imports/hooks、SSR HTML）；`docs-p5-f05.spec.ts`（面包屑/StatusBadge）；`E(3b878ba7)/exports/routes.json`；`E(3b878ba7)/screenshots/.../component-*--1440x900.png`；`E(3b878ba7)/cp05/`。
+- 步骤/实际（补充 #190 边界）：SPA 进入目录/详情/指南等跨路由组时，目标路由样式表 abort 或挂起超时不提交目标页、不渲染未样式化页面，保持当前样式化页面并显示失败/超时提示与重试；重试恢复后目标页带样式。
+- 证据：`docs-p5-r02.spec.ts`（all manifest header/sections/imports/hooks、SSR HTML）；`docs-p5-f05.spec.ts`（面包屑/StatusBadge）；`docs-p5-review-r2.spec.ts`（路由样式首帧/abort 重试/超时回退）；`E(3b878ba7)/exports/routes.json`；`E(3b878ba7)/screenshots/.../component-*--1440x900.png`；`E(3b878ba7)/cp05/`；新证据 `/var/tmp/xui-p5-fix-c5523a9f/issue190-route-style-resilience.json` 与 `issue190-route-style-*.png`。
 - 判定：**通过**。未验证：全部详情页的 3 密度×7 视口整页截图矩阵（R02 已测 320/390/200% 长类型 + F06 抽查矩阵）。
 
 ### CP02 全部详情示例、源码、复制、Reset、隔离与无 JS
@@ -164,8 +165,8 @@
 ### DM01 Live Demo 与 /xui/demo/
 - URL：`/xui/live-demo/`、`/xui/en/live-demo/`、`/xui/demo/`、`/xui/demo/?static=1`；配置：zh/en × dark/light × default × 1440/1280/390/320；终端三皮肤（dark/light/company）×三密度。
 - 步骤/实际：宽工作区有模拟说明、具名 iframe、加载/失败状态与独立全窗口入口；1440/1280 终端工具/面板/底栏均在视口内且无双滚动陷阱；390/320 明示桌面优先并隐藏 stage 保留入口；站点主题与终端皮肤独立；iframe 空文档/脚本阻断/超时失败恢复与迟到成功；主脚本失败/阻断/延迟时保留说明与终端入口、静态失败覆盖与迟到成功替换（`#192/#197` 已修），首绘回退隐藏且 CLS 0.0000367；键盘可进出 iframe；动态换标的/暂停/Tick/恢复/取消零单/确认一单/Toast/列表/日志一致；company 皮肤视觉证据。
-- 证据：`tests/site/demo.spec.ts`（15 tests，含 `#192/#197` 4 项新回归）、`tests/site/site.spec.ts`、独立测试 `9199af8e`（DM01 通过，新增 `#192` 由第二轮需求复验发现并已修复）；历史证据 `E(3b878ba7)/f05-selfcheck-3b878ba7/visual-evidence-terminal/`、`E(3b878ba7)/screenshots/.../live-demo--*.png`、`E(3b878ba7)/operations/narrow-390-zh-live-demo-mobile-note.png`、`E(3b878ba7)/operations/live-demo-cls-sources.json`；新证据 `/var/tmp/xui-p5-fix-0be0c9c2/issue192-*`、`/var/tmp/xui-p5-fix-0be0c9c2/performance/`。
-- 判定：**通过**（`#192/#197` 已修并回归）。未验证：终端 company 在 1920/1280/390/320 全部视口组合的逐一手工截图（company 视觉证据在 1440/900 多状态 + 自动测试）；真实外网终端托管延迟未测（本机 localhost）。
+- 证据：`tests/site/demo.spec.ts`（20 tests，含 `#192/#197` 4 项与 `#202` 5 项回归）、`tests/site/site.spec.ts`、独立测试 `9199af8e`（DM01 通过，新增 `#192` 由第二轮需求复验发现并已修复）；历史证据 `E(3b878ba7)/f05-selfcheck-3b878ba7/visual-evidence-terminal/`、`E(3b878ba7)/screenshots/.../live-demo--*.png`、`E(3b878ba7)/operations/narrow-390-zh-live-demo-mobile-note.png`、`E(3b878ba7)/operations/live-demo-cls-sources.json`；新证据 `/var/tmp/xui-p5-fix-c5523a9f/issue202-live-demo-main-failure.json` 与 `issue202-live-demo-main-*.png`；首轮证据 `/var/tmp/xui-p5-fix-0be0c9c2/issue192-*`、`/var/tmp/xui-p5-fix-0be0c9c2/performance/`。
+- 判定：**通过**（`#192/#197/#202` 已修并回归；`#202` 覆盖主脚本空 200/语法错误/运行时抛错/永不完成 top-level await 的 `data-x-js=failed`、回退说明与终端入口可见、状态不停留 loading、轮询 interval 清理为 `[]`）。未验证：终端 company 在 1920/1280/390/320 全部视口组合的逐一手工截图（company 视觉证据在 1440/900 多状态 + 自动测试）；真实外网终端托管延迟未测（本机 localhost）。
 
 ### NF01 缺页与异常路径
 - URL：`/xui/components/missing/`、`/xui/guides/missing/`、`/xui/unknown/`、`/xui/en/...`、`/xui/404/`、`/xui/en/404/`、未知静态文件；配置：zh/en × dark/light/default × 1440/390/320，noJS 与 JS。
