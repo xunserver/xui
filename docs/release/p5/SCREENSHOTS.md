@@ -1,6 +1,7 @@
 # 截图与视觉证据（冻结提交 3b878ba7）
 
-> **评审修复后视觉证据（最终冻结 `12348271`，上一轮 `c5523a9f`，更早 `3ab04060`/`0be0c9c2`/`9199af8e`）**
+> **评审修复后视觉证据（最终冻结 `a28f4f79`，上一轮 `12348271`，更早 `c5523a9f`/`3ab04060`/`0be0c9c2`/`9199af8e`）**
+> - 第六轮 `a28f4f79` 实图与逐帧记录在 `/var/tmp/xui-p5-fix-a28f4f79/`：`#205` clientRender 接管前/后实图（`screenshots/issue205-live-demo-before-client-render-takeover-zh-dark-default--1440x900.png`、`issue205-live-demo-after-client-render-takeover-zh-dark-default--1440x900.png`）、404 fallback 接管后实图（`issue205-missing-page-after-fallback-takeover-zh-dark-default--1440x900.png`）；`issue205-client-render-frames.json` 记录 commit、页面、语言、主题、密度、视口、操作场景与逐帧 `#root` 子节点/文档高度/过渡采样（delayedMain 34 帧、failureOverlayLateMain 25 帧、missingPageFallback 95 帧）。
 > - 第五轮 `12348271` 实图与观察记录在 `/var/tmp/xui-p5-fix-12348271/`：`#204` 主脚本延迟 4000ms 看门狗回退与到达后就绪、无关错误事件慢加载状态、内联失败覆盖在迟到主脚本后替换为就绪（`screenshots/issue204-*.png`，`issue204-live-demo-late-hydration.json` 记录提交、页面、语言、主题、密度、视口、操作与观察值，含 `delay4000/delay8000/unrelatedErrors/failureOverlayLateMain`）；`issue204-hydration-audit.json` 记录主题/密度/回退在长延迟、只读/拒绝存储、非法偏好、主脚本阻断与 `live-demo` 超看门狗组合下的观察值。
 > - 第四轮 `c5523a9f` 实图与观察记录在 `/var/tmp/xui-p5-fix-c5523a9f/`（同名 JSON 记录提交、URL、语言、主题、密度、视口、操作与观察值）：`#202` live-demo 主脚本空 200/语法错误/运行时抛错/永不完成 top-level await 的失败回退（`issue202-live-demo-main-failure.json`、`issue202-live-demo-main-*.png`，含 zh dark 1440×900、en light 1440×900 与 zh dark 390×844）；`#190` 边界路由样式 abort 回退提示/重试恢复与超时回退提示（`issue190-route-style-resilience.json`、`issue190-route-style-{abort-notice,retry-recovered,timeout-notice}-*.png`）。
 > - 全量 336 张矩阵、CP05 114 张等仍采集于 `3b878ba7`，未重新批量截取；评审修复未改路由/组件数量与公开组件外观，未改动的页面继续适用旧矩阵作回归参照。
