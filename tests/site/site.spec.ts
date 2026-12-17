@@ -310,6 +310,71 @@ test('unknown English route with stored English preference stays put without a r
   await expect(page.getByTestId('not-found-page')).toBeVisible()
 })
 
+test('keeps the static 404 fallback visible until React commits the missing page', async ({
+  page,
+}) => {
+  test.setTimeout(30_000)
+  await page.route('**/assets/main-*.js', async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 1500))
+    await route.continue()
+  })
+  const response = await page.goto('components/missing/', { waitUntil: 'commit' })
+  expect(response?.status()).toBe(404)
+  await page.waitForSelector('#not-found-fallback')
+  await page.evaluate(() => {
+    const samples: Array<{ children: number; fallbackVisible: boolean }> = []
+    const read = () => {
+      const root = document.getElementById('root')
+      const fallback = document.getElementById('not-found-fallback')
+      return {
+        children: root === null ? -1 : root.childElementCount,
+        fallbackVisible:
+          fallback instanceof HTMLElement && getComputedStyle(fallback).display !== 'none',
+      }
+    }
+    const root = document.getElementById('root')
+    const body = document.body
+    const observer = new MutationObserver(() => samples.push(read()))
+    if (root !== null) observer.observe(root, { childList: true })
+    observer.observe(body, { childList: true })
+    let running = true
+    const tick = () => {
+      samples.push(read())
+      if (running) window.requestAnimationFrame(tick)
+    }
+    window.requestAnimationFrame(tick)
+    ;(
+      window as unknown as {
+        __missingPageProbe?: {
+          stop: () => Array<{ children: number; fallbackVisible: boolean }>
+        }
+      }
+    ).__missingPageProbe = {
+      stop: () => {
+        running = false
+        observer.disconnect()
+        samples.push(read())
+        return samples
+      },
+    }
+  })
+  await expect(page.getByTestId('not-found-page')).toBeVisible({ timeout: 10_000 })
+  await page.waitForTimeout(300)
+  const samples = await page.evaluate(() => {
+    const probe = (
+      window as unknown as {
+        __missingPageProbe?: {
+          stop: () => Array<{ children: number; fallbackVisible: boolean }>
+        }
+      }
+    ).__missingPageProbe
+    if (probe === undefined) throw new Error('missing missing-page probe')
+    return probe.stop()
+  })
+  expect(samples.length).toBeGreaterThan(5)
+  expect(samples.filter((sample) => sample.children <= 0 && !sample.fallbackVisible)).toEqual([])
+})
+
 test('prerenders standalone missing pages in both languages', async ({ page, request }) => {
   for (const entry of [
     { path: '404/', lang: 'zh', heading: '页面不存在' },

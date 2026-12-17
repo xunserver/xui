@@ -20,6 +20,81 @@ async function expectDemoReady(page: Page, frame: FrameLocator) {
   await expect(frame.getByTestId('terminal-root')).toBeVisible()
 }
 
+interface RootFrameSample {
+  children: number
+  height: number
+}
+
+interface RootFrameProbeResult {
+  frames: RootFrameSample[]
+  transitions: RootFrameSample[]
+}
+
+async function beginRootFrameProbe(page: Page): Promise<void> {
+  await page.evaluate(() => {
+    const frames: Array<{ children: number; height: number }> = []
+    const transitions: Array<{ children: number; height: number }> = []
+    let running = true
+    const read = () => {
+      const current = document.getElementById('root')
+      return {
+        children: current === null ? -1 : current.childElementCount,
+        height: Math.round(document.documentElement.scrollHeight),
+      }
+    }
+    const root = document.getElementById('root')
+    const observer = new MutationObserver(() => transitions.push(read()))
+    if (root !== null) observer.observe(root, { childList: true })
+    const tick = () => {
+      frames.push(read())
+      if (running) window.requestAnimationFrame(tick)
+    }
+    window.requestAnimationFrame(tick)
+    ;(
+      window as unknown as {
+        __rootFrameProbe?: {
+          stop: () => RootFrameProbeResult
+        }
+      }
+    ).__rootFrameProbe = {
+      stop: () => {
+        running = false
+        observer.disconnect()
+        frames.push(read())
+        return { frames, transitions }
+      },
+    }
+  })
+}
+
+async function endRootFrameProbe(page: Page): Promise<RootFrameProbeResult> {
+  return page.evaluate(() => {
+    const probe = (
+      window as unknown as {
+        __rootFrameProbe?: {
+          stop: () => RootFrameProbeResult
+        }
+      }
+    ).__rootFrameProbe
+    if (probe === undefined) throw new Error('missing root frame probe')
+    return probe.stop()
+  })
+}
+
+function expectStableRootFrames(
+  probe: RootFrameProbeResult,
+  heights: { before: number; after: number },
+): void {
+  expect(probe.frames.length).toBeGreaterThan(5)
+  const empty = [...probe.frames, ...probe.transitions].filter((sample) => sample.children <= 0)
+  expect(empty, JSON.stringify({ heights, probe })).toEqual([])
+  const minimumHeight = Math.min(...probe.frames.map((sample) => sample.height))
+  expect(
+    minimumHeight,
+    JSON.stringify({ heights, minimumHeight, frames: probe.frames }),
+  ).toBeGreaterThanOrEqual(Math.min(heights.before, heights.after) - 60)
+}
+
 function trackRuntimeErrors(page: Page): string[] {
   const errors: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))
@@ -785,9 +860,27 @@ test.describe('F04 live demo shell', () => {
     })
     await expect(page.getByTestId('demo-failure')).toBeVisible({ timeout: 8000 })
     await expect(page.getByTestId('demo-status')).toHaveAttribute('data-x-status', 'failed')
+    const beforeTakeover = await page.evaluate(() =>
+      Math.round(document.documentElement.scrollHeight),
+    )
+    await beginRootFrameProbe(page)
     releaseMain()
     await expect(page.locator('html')).toHaveAttribute('data-x-booted', '1', {
       timeout: 15_000,
+    })
+    await page.waitForFunction(
+      () => !document.documentElement.hasAttribute('data-x-demo-pre-status'),
+      null,
+      { timeout: 5000 },
+    )
+    await page.waitForTimeout(150)
+    const takeoverProbe = await endRootFrameProbe(page)
+    const afterTakeover = await page.evaluate(() =>
+      Math.round(document.documentElement.scrollHeight),
+    )
+    expectStableRootFrames(takeoverProbe, {
+      before: beforeTakeover,
+      after: afterTakeover,
     })
     releaseDemoJs()
     const frame = page.frameLocator('[data-testid="demo-frame"]')
@@ -796,6 +889,41 @@ test.describe('F04 live demo shell', () => {
     await expect(page.getByTestId('demo-status')).toHaveText('模拟终端已就绪')
     await expect(page.getByTestId('demo-noscript')).toBeHidden()
     expect(errors).toEqual([])
+  })
+
+  test('keeps #root populated and page height stable on every frame during client-render takeover', async ({
+    page,
+  }) => {
+    test.setTimeout(45_000)
+    let release = () => {}
+    const gate = new Promise<void>((resolve) => {
+      release = resolve
+    })
+    await page.route('**/assets/main-*.js', async (route) => {
+      await gate
+      await route.continue()
+    })
+    const response = await page.goto('live-demo/', { waitUntil: 'commit' })
+    expect(response?.status()).toBe(200)
+    await expect(page.locator('html')).toHaveAttribute('data-x-js', 'failed', {
+      timeout: 5000,
+    })
+    await expect(page.locator('html')).toHaveAttribute('data-x-client-render', '1', {
+      timeout: 5000,
+    })
+    await page.waitForTimeout(100)
+    const before = await page.evaluate(() => Math.round(document.documentElement.scrollHeight))
+    await beginRootFrameProbe(page)
+    release()
+    await expect(page.locator('html')).toHaveAttribute('data-x-booted', '1', {
+      timeout: 15_000,
+    })
+    const frame = page.frameLocator('[data-testid="demo-frame"]')
+    await expectDemoReady(page, frame)
+    await page.waitForTimeout(300)
+    const probe = await endRootFrameProbe(page)
+    const after = await page.evaluate(() => Math.round(document.documentElement.scrollHeight))
+    expectStableRootFrames(probe, { before, after })
   })
 
 })

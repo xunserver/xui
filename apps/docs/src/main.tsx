@@ -124,9 +124,22 @@ if (
   serverRoute !== currentPathname ||
   clientRender
 ) {
-  if (!notFoundShell && container.childElementCount > 0) container.replaceChildren()
   createRoot(container).render(tree)
-  if (notFoundShell) document.getElementById('not-found-fallback')?.remove()
+  if (notFoundShell) {
+    const removeFallback = () => {
+      document.getElementById('not-found-fallback')?.remove()
+    }
+    if (container.childElementCount > 0) {
+      removeFallback()
+    } else {
+      const observer = new MutationObserver(() => {
+        if (container.childElementCount === 0) return
+        observer.disconnect()
+        removeFallback()
+      })
+      observer.observe(container, { childList: true })
+    }
+  }
 } else {
   hydrateRoot(container, tree)
 }
