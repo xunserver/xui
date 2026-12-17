@@ -2540,3 +2540,48 @@ html[data-x-theme='trading-light'] .x-site-theme-icon-light {
     gap: 4px;
   }
 }
+
+/* Route style failure notice: keep the current page usable when a route
+   stylesheet cannot be loaded after retries. */
+.x-route-style-error {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: calc(100vw - 32px);
+  padding: 10px 12px;
+  border: 1px solid var(--x-warning);
+  border-radius: var(--x-radius-control);
+  background: var(--x-surface-raised);
+  color: var(--x-foreground);
+  box-shadow: var(--x-shadow-floating);
+  font-size: 13px;
+  line-height: 1.5;
+  transform: translateX(-50%);
+}
+
+.x-route-style-error button {
+  flex: 0 0 auto;
+  min-height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--x-border);
+  border-radius: var(--x-radius-control);
+  background: var(--x-muted);
+  color: var(--x-foreground);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.x-route-style-error button:hover {
+  border-color: var(--x-border-strong);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .x-route-style-error button {
+    transition-duration: 0.01ms;
+  }
+}

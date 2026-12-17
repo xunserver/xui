@@ -114,32 +114,51 @@ describe('docs build time', () => {
   })
 
   it.skipIf(!buildPresent)('keeps the generated timestamp out of machine files and agrees across pages', () => {
-    const publicManifest = readFileSync(
-      path.join(root, 'apps/docs/public/components.json'),
-      'utf8',
-    )
-    expect(publicManifest).not.toContain('X_DOCS_BUILD_TIME')
-    expect(publicManifest).not.toContain(BUILD_TIME_SOURCE)
-    expect(publicManifest).not.toMatch(/2026-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z/)
-    for (const name of ['llms.txt', 'llms-en.txt']) {
-      expect(readFileSync(path.join(root, 'apps/docs/public', name), 'utf8')).not.toContain(
-        BUILD_TIME_SOURCE,
-      )
+    const machineFiles = [
+      'apps/docs/public/components.json',
+      'apps/docs/public/llms.txt',
+      'apps/docs/public/llms-en.txt',
+      'apps/docs/dist/components.json',
+      'apps/docs/dist/llms.txt',
+      'apps/docs/dist/llms-en.txt',
+    ].filter((relative) => existsSync(path.join(root, relative)))
+    expect(machineFiles).toContain('apps/docs/public/components.json')
+    for (const relative of machineFiles) {
+      const content = readFileSync(path.join(root, relative), 'utf8')
+      expect(content, relative).not.toContain('X_DOCS_BUILD_TIME')
+      expect(content, relative).not.toContain(BUILD_TIME_SOURCE)
+      expect(content, relative).not.toMatch(/\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z/)
     }
 
-    const zhHome = readFileSync(path.join(dist, 'index.html'), 'utf8')
-    const enHome = readFileSync(path.join(dist, 'en/index.html'), 'utf8')
-    const zhDate = /\d{4}-\d{2}-\d{2}/.exec(zhHome)?.[0]
-    const enDate = /\d{4}-\d{2}-\d{2}/.exec(enHome)?.[0]
-    expect(zhDate).toMatch(/^\d{4}-\d{2}-\d{2}$/)
-    expect(enDate).toBe(zhDate)
+    const buildTimeFromHome = (html: string, label: string): string => {
+      const tag = /<time\b[^>]*\bdata-testid="home-fact-build"[^>]*>/.exec(html)?.[0]
+      expect(tag, `${label} build time tag`).toBeDefined()
+      const attribute = /\bdateTime="([^"]+)"/i.exec(tag ?? '')?.[1]
+      expect(attribute, `${label} build time attribute`).toMatch(
+        /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/,
+      )
+      expect(html, `${label} build time text`).toContain(`>${attribute}</time>`)
+      return attribute ?? ''
+    }
+    const zhBuildTime = buildTimeFromHome(
+      readFileSync(path.join(dist, 'index.html'), 'utf8'),
+      'zh home',
+    )
+    const enBuildTime = buildTimeFromHome(
+      readFileSync(path.join(dist, 'en/index.html'), 'utf8'),
+      'en home',
+    )
+    expect(enBuildTime).toBe(zhBuildTime)
 
     const assets = readdirSync(path.join(dist, 'assets'))
       .filter((name) => name.endsWith('.js'))
       .map((name) => readFileSync(path.join(dist, 'assets', name), 'utf8'))
       .join('\n')
-    const bundleTime = /\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z/.exec(assets)?.[0]
-    if (bundleTime !== undefined) expect(bundleTime.slice(0, 10)).toBe(zhDate)
+    const assetTimes = new Set(
+      assets.match(/\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z/g) ?? [],
+    )
+    expect(assetTimes.size, 'client bundle carries a build timestamp').toBeGreaterThan(0)
+    expect(assetTimes.has(zhBuildTime), 'client bundle agrees with SSR build time').toBe(true)
   })
 
   it('uses env.d.ts declarations for the build time identifiers', () => {

@@ -116,6 +116,47 @@
         var overlay = null
         var activeSince = null
         var ready = false
+        var timer = null
+        var slowTimer = null
+        var bootWatchTimer = null
+        var overallTimer = null
+        var observer = null
+        var observedDocument = null
+
+        function isMainScriptUrl(src) {
+          return (
+            typeof src === 'string' &&
+            (src.indexOf('assets/main-') !== -1 || src.indexOf('/src/main') !== -1)
+          )
+        }
+
+        function stopTimer() {
+          if (timer !== null) {
+            window.clearInterval(timer)
+            timer = null
+          }
+        }
+
+        function clearWatchdogs() {
+          if (slowTimer !== null) {
+            window.clearTimeout(slowTimer)
+            slowTimer = null
+          }
+          if (bootWatchTimer !== null) {
+            window.clearTimeout(bootWatchTimer)
+            bootWatchTimer = null
+          }
+          if (overallTimer !== null) {
+            window.clearTimeout(overallTimer)
+            overallTimer = null
+          }
+        }
+
+        function markFailure() {
+          if (root.dataset.xBooted === '1') return
+          clearWatchdogs()
+          root.dataset.xJs = 'failed'
+        }
 
         window.addEventListener(
           'error',
@@ -123,41 +164,91 @@
             if (root.dataset.xBooted === '1') return
             var target = event.target
             if (target && target.tagName === 'SCRIPT') {
-              var src = target.getAttribute('src') || ''
-              if (src.indexOf('assets/main-') !== -1 || src.indexOf('/src/main') !== -1) {
-                root.dataset.xJs = 'failed'
-              }
+              if (isMainScriptUrl(target.getAttribute('src') || '')) markFailure()
+              return
+            }
+            if (
+              target === window ||
+              target === document ||
+              (event !== null && typeof event === 'object' && typeof event.message === 'string')
+            ) {
+              markFailure()
             }
           },
           true,
         )
-        window.setTimeout(function () {
-          if (root.dataset.xBooted === '1' || root.dataset.xJs !== '1') return
+
+        function scriptDownloaded() {
           var script = document.querySelector(
             'script[type="module"][src*="assets/main-"], script[type="module"][src*="/src/main"]',
           )
           var src = script ? script.src : ''
-          var downloaded = false
-          if (src && typeof performance !== 'undefined' && performance.getEntriesByType) {
-            var entries = performance.getEntriesByType('resource')
-            for (var index = 0; index < entries.length; index += 1) {
-              if (entries[index].name === src && entries[index].responseEnd > 0) {
-                downloaded = true
-                break
-              }
-            }
+          if (!src || typeof performance === 'undefined' || !performance.getEntriesByType) {
+            return false
           }
-          if (!downloaded) root.dataset.xJs = 'slow'
+          var entries = performance.getEntriesByType('resource')
+          for (var index = 0; index < entries.length; index += 1) {
+            if (entries[index].name === src && entries[index].responseEnd > 0) return true
+          }
+          return false
+        }
+
+        function watchMainScriptLoad() {
+          var script = document.querySelector(
+            'script[type="module"][src*="assets/main-"], script[type="module"][src*="/src/main"]',
+          )
+          if (!script || script.__xDemoLoadWatched === true) return
+          script.__xDemoLoadWatched = true
+          script.addEventListener(
+            'load',
+            function () {
+              if (root.dataset.xBooted === '1') return
+              window.setTimeout(function () {
+                if (root.dataset.xBooted === '1') return
+                markFailure()
+              }, 150)
+            },
+            { once: true },
+          )
+        }
+
+        slowTimer = window.setTimeout(function () {
+          slowTimer = null
+          if (root.dataset.xBooted === '1' || root.dataset.xJs !== '1') return
+          watchMainScriptLoad()
+          if (!scriptDownloaded()) {
+            root.dataset.xJs = 'slow'
+            return
+          }
+          bootWatchTimer = window.setTimeout(function () {
+            bootWatchTimer = null
+            if (root.dataset.xBooted === '1' || root.dataset.xJs !== '1') return
+            markFailure()
+          }, 300)
         }, 500)
+
+        overallTimer = window.setTimeout(function () {
+          overallTimer = null
+          if (root.dataset.xBooted === '1') return
+          markFailure()
+        }, 3000)
 
         function isActive() {
           return root.dataset.xBooted !== '1' && root.dataset.xJs === 'failed'
         }
 
-        function terminalReady() {
+        function frameDocument() {
           try {
-            var doc = frame.contentDocument
-            if (!doc) return false
+            return frame.contentDocument
+          } catch (error) {
+            return null
+          }
+        }
+
+        function terminalReady() {
+          var doc = frameDocument()
+          if (!doc) return false
+          try {
             for (var i = 0; i < controls.length; i += 1) {
               if (!doc.querySelector('[data-testid="' + controls[i] + '"]')) return false
             }
@@ -178,45 +269,86 @@
           if (typeof text === 'string' && status.textContent !== text) status.textContent = text
         }
 
+        function stopObserver() {
+          if (observer !== null) {
+            observer.disconnect()
+            observer = null
+          }
+          observedDocument = null
+        }
+
+        function attachObserver() {
+          if (typeof MutationObserver === 'undefined') return
+          var doc = frameDocument()
+          if (!doc || doc === observedDocument) return
+          stopObserver()
+          observedDocument = doc
+          try {
+            observer = new MutationObserver(function () {
+              if (root.dataset.xBooted === '1') {
+                stopObserver()
+                return
+              }
+              if (isActive() && !ready && terminalReady()) showReady()
+            })
+            observer.observe(doc.documentElement || doc, { childList: true, subtree: true })
+          } catch (error) {
+            observer = null
+          }
+        }
+
         function showReady() {
           if (!isActive() || ready) return
           ready = true
           activeSince = null
           clearOverlay()
           setStatus('ready', copy.ready)
+          stopTimer()
+          clearWatchdogs()
+          stopObserver()
         }
 
         function showFailure() {
           if (!isActive() || ready) return
           setStatus('failed', copy.failed)
-          if (overlay) return
-          overlay = document.createElement('div')
-          overlay.className = 'x-demo-failure'
-          overlay.setAttribute('data-testid', 'demo-failure')
-          overlay.setAttribute('role', 'alert')
-          var title = document.createElement('p')
-          title.className = 'x-demo-failure-title'
-          title.textContent = copy.failed || ''
-          var link = document.createElement('a')
-          link.className = 'x-demo-failure-link'
-          link.setAttribute('data-testid', 'demo-failure-open')
-          link.setAttribute('href', copy.openHref || '/demo/')
-          link.setAttribute('target', '_blank')
-          link.setAttribute('rel', 'noreferrer')
-          link.textContent = copy.failureOpen || ''
-          var arrow = document.createElement('span')
-          arrow.setAttribute('aria-hidden', 'true')
-          arrow.textContent = '↗'
-          link.appendChild(arrow)
-          overlay.appendChild(title)
-          overlay.appendChild(link)
-          stage.appendChild(overlay)
+          if (!overlay) {
+            overlay = document.createElement('div')
+            overlay.className = 'x-demo-failure'
+            overlay.setAttribute('data-testid', 'demo-failure')
+            overlay.setAttribute('role', 'alert')
+            var title = document.createElement('p')
+            title.className = 'x-demo-failure-title'
+            title.textContent = copy.failed || ''
+            var link = document.createElement('a')
+            link.className = 'x-demo-failure-link'
+            link.setAttribute('data-testid', 'demo-failure-open')
+            link.setAttribute('href', copy.openHref || '/demo/')
+            link.setAttribute('target', '_blank')
+            link.setAttribute('rel', 'noreferrer')
+            link.textContent = copy.failureOpen || ''
+            var arrow = document.createElement('span')
+            arrow.setAttribute('aria-hidden', 'true')
+            arrow.textContent = '↗'
+            link.appendChild(arrow)
+            overlay.appendChild(title)
+            overlay.appendChild(link)
+            stage.appendChild(overlay)
+          }
+          attachObserver()
+          stopTimer()
+          clearWatchdogs()
+        }
+
+        function cleanupBooted() {
+          clearOverlay()
+          stopTimer()
+          clearWatchdogs()
+          stopObserver()
         }
 
         function poll() {
           if (root.dataset.xBooted === '1') {
-            clearOverlay()
-            if (timer !== null) window.clearInterval(timer)
+            cleanupBooted()
             return
           }
           if (!isActive()) {
@@ -227,22 +359,32 @@
             showReady()
             return
           }
+          attachObserver()
           if (activeSince === null) activeSince = performance.now()
+          var doc = frameDocument()
           var emptyDocument = false
-          try {
-            var doc = frame.contentDocument
-            emptyDocument =
-              doc !== null &&
-              doc.readyState === 'complete' &&
-              doc.body !== null &&
-              doc.body.childElementCount === 0
-          } catch (error) {
-            emptyDocument = false
+          if (doc !== null && doc.readyState === 'complete' && doc.body !== null) {
+            emptyDocument = doc.body.childElementCount === 0
           }
           if (emptyDocument || performance.now() - activeSince >= 1200) showFailure()
         }
 
-        var timer = window.setInterval(poll, 150)
+        frame.addEventListener('load', function () {
+          if (root.dataset.xBooted === '1') {
+            cleanupBooted()
+            return
+          }
+          attachObserver()
+          if (isActive() && !ready && terminalReady()) showReady()
+        })
+
+        var initialDoc = frameDocument()
+        if (initialDoc && initialDoc.readyState === 'complete') {
+          attachObserver()
+          if (isActive() && terminalReady()) showReady()
+        }
+
+        timer = window.setInterval(poll, 150)
         poll()
       })()
     </script>

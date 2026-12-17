@@ -124,6 +124,10 @@ export function App({ path }: { path: string }) {
   const previousLocationRef = useRef<LocationState | null>(null)
   const pendingPopScrollRef = useRef<number | null>(null)
   const navigationTokenRef = useRef(0)
+  const [styleNotice, setStyleNotice] = useState<{
+    href: string
+    timedOut: boolean
+  } | null>(null)
   const route = resolveRoute(location.pathname)
 
   useEffect(() => {
@@ -131,8 +135,16 @@ export function App({ path }: { path: string }) {
       const state = event.state as { xScrollY?: unknown } | null
       const next = locationFromWindow()
       const token = ++navigationTokenRef.current
-      void ensureRouteStyles(next.pathname).then(() => {
+      void ensureRouteStyles(next.pathname).then((result) => {
         if (token !== navigationTokenRef.current) return
+        if (!result.ok) {
+          setStyleNotice({
+            href: `${next.pathname}${next.search}${next.hash}`,
+            timedOut: result.timedOut,
+          })
+          return
+        }
+        setStyleNotice(null)
         pendingPopScrollRef.current =
           typeof state?.xScrollY === 'number' ? state.xScrollY : null
         setLocation(next)
@@ -140,6 +152,7 @@ export function App({ path }: { path: string }) {
     }
     const onHashChange = () => {
       navigationTokenRef.current += 1
+      setStyleNotice(null)
       setLocation(locationFromWindow())
     }
     window.addEventListener('popstate', onPopState)
@@ -220,8 +233,13 @@ export function App({ path }: { path: string }) {
       const target = parseLocation(href)
       const nextHref = `${target.pathname}${target.search}${target.hash}`
       const token = ++navigationTokenRef.current
-      void ensureRouteStyles(target.pathname).then(() => {
+      setStyleNotice(null)
+      void ensureRouteStyles(target.pathname).then((result) => {
         if (token !== navigationTokenRef.current) return
+        if (!result.ok) {
+          setStyleNotice({ href: nextHref, timedOut: result.timedOut })
+          return
+        }
         window.history.pushState({ xScrollY: 0 }, '', siteRouteHref(nextHref))
         pendingPopScrollRef.current = null
         setLocation(target)
@@ -279,8 +297,39 @@ export function App({ path }: { path: string }) {
     [navigate],
   )
 
+  const styleNoticeMessage =
+    styleNotice === null
+      ? null
+      : route.lang === 'zh'
+        ? styleNotice.timedOut
+          ? '页面样式加载超时，已停留在当前页面。'
+          : '页面样式加载失败，已停留在当前页面。'
+        : styleNotice.timedOut
+          ? 'The page styles timed out. You are still on the current page.'
+          : 'The page styles failed to load. You are still on the current page.'
+
   return (
     <div onClick={onClick}>
+      {styleNotice !== null ? (
+        <div
+          className="x-route-style-error"
+          data-testid="route-style-error"
+          role="alert"
+        >
+          <span>{styleNoticeMessage}</span>
+          <button
+            type="button"
+            data-testid="route-style-retry"
+            onClick={() => {
+              const href = styleNotice.href
+              setStyleNotice(null)
+              navigate(href)
+            }}
+          >
+            {route.lang === 'zh' ? '重试' : 'Retry'}
+          </button>
+        </div>
+      ) : null}
       <DocsShell route={route} search={location.search} hash={location.hash}>
         <RoutePage route={route} />
       </DocsShell>

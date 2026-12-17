@@ -584,4 +584,88 @@ test.describe('F04 live demo shell', () => {
     expect(frameElement.scrollY).toBe(0)
     expect(frameElement.scrollHeight).toBeLessThanOrEqual(frameElement.innerHeight + 1)
   })
+
+  for (const scenario of [
+    { name: 'empty 200 response', body: '' },
+    { name: 'syntax error', body: 'export const = ;' },
+    { name: 'runtime error', body: "throw new Error('main-boom')" },
+    { name: 'top-level await that never resolves', body: 'await new Promise(() => {})' },
+  ]) {
+    test(`keeps fallback and terminal entry when the main bundle downloads but does not boot (${scenario.name})`, async ({
+      page,
+    }) => {
+      await page.addInitScript(() => {
+        const active = new Set<number>()
+        const originalSetInterval = window.setInterval.bind(window)
+        const originalClearInterval = window.clearInterval.bind(window)
+        ;(window as unknown as { __activeIntervals: Set<number> }).__activeIntervals = active
+        window.setInterval = ((handler: TimerHandler, timeout?: number, ...args: unknown[]) => {
+          const id = originalSetInterval(handler, timeout, ...args)
+          active.add(id)
+          return id
+        }) as typeof window.setInterval
+        window.clearInterval = ((id?: number) => {
+          if (id !== undefined) active.delete(id)
+          return originalClearInterval(id)
+        }) as typeof window.clearInterval
+      })
+      await page.route('**/assets/main-*.js', (route) =>
+        route.fulfill({
+          status: 200,
+          contentType: 'text/javascript; charset=utf-8',
+          body: scenario.body,
+        }),
+      )
+      const response = await page.goto('live-demo/')
+      expect(response?.status()).toBe(200)
+      await expect(page.locator('html')).toHaveAttribute('data-x-js', 'failed', { timeout: 5000 })
+      const note = page.getByTestId('demo-noscript')
+      await expect(note).toBeVisible()
+      await expect(note).toContainText(/脚本|JavaScript/)
+      const entry = page.getByTestId('demo-noscript-open')
+      await expect(entry).toBeVisible()
+      await expect(entry).toHaveAttribute('href', '/xui/demo/')
+      await expect(entry).toHaveAttribute('target', '_blank')
+      await expect
+        .poll(
+          async () =>
+            page.getByTestId('demo-status').getAttribute('data-x-status'),
+          { timeout: 10_000 },
+        )
+        .not.toBe('loading')
+      await page.waitForTimeout(400)
+      expect(await page.evaluate(() => [...(window as unknown as { __activeIntervals: Set<number> }).__activeIntervals])).toEqual([])
+    })
+  }
+
+  test('clears the bootstrap polling interval after main-bundle failure shows the fallback state', async ({
+    page,
+  }) => {
+    await page.addInitScript(() => {
+      const active = new Set<number>()
+      const originalSetInterval = window.setInterval.bind(window)
+      const originalClearInterval = window.clearInterval.bind(window)
+      ;(window as unknown as { __activeIntervals: Set<number> }).__activeIntervals = active
+      window.setInterval = ((handler: TimerHandler, timeout?: number, ...args: unknown[]) => {
+        const id = originalSetInterval(handler, timeout, ...args)
+        active.add(id)
+        return id
+      }) as typeof window.setInterval
+      window.clearInterval = ((id?: number) => {
+        if (id !== undefined) active.delete(id)
+        return originalClearInterval(id)
+      }) as typeof window.clearInterval
+    })
+    await page.route('**/assets/main-*.js', (route) => route.abort())
+    await page.route(/\/xui\/demo\//, (route) => route.abort())
+    await page.goto('live-demo/')
+    await expect(page.locator('html')).toHaveAttribute('data-x-js', 'failed', { timeout: 5000 })
+    await expect(page.getByTestId('demo-failure')).toBeVisible({ timeout: 8000 })
+    await page.waitForTimeout(400)
+    expect(
+      await page.evaluate(() => [
+        ...(window as unknown as { __activeIntervals: Set<number> }).__activeIntervals,
+      ]),
+    ).toEqual([])
+  })
 })

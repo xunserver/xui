@@ -614,3 +614,80 @@ test.describe('P5 review round 2 header and anchor regressions', () => {
     }
   })
 })
+
+test.describe('P5 review round 3 route style resilience', () => {
+  test('route stylesheet errors retry and fall back with a notice instead of rendering an unstyled target', async ({
+    page,
+  }) => {
+    test.setTimeout(120_000)
+    await setPreferences(page)
+    await page.goto('/', { waitUntil: 'load' })
+    await expect(page.locator('.x-home')).toBeVisible()
+
+    const catalogPattern = /\/assets\/route-catalog-.*\.css(?:\?.*)?$/
+    let catalogAttempts = 0
+    await page.route(catalogPattern, async (route) => {
+      catalogAttempts += 1
+      if (catalogAttempts === 1) await route.abort()
+      else await route.continue()
+    })
+    await page.locator('[data-testid="header-components"]').click()
+    await expect(page).toHaveURL(/\/components\/$/)
+    await expect(page.locator('.x-catalog')).toBeVisible()
+    await expect
+      .poll(async () =>
+        page
+          .locator('.x-catalog')
+          .evaluate((element) =>
+            getComputedStyle(element).getPropertyValue('--x-catalog-rule').trim(),
+          ),
+      )
+      .not.toBe('')
+    expect(catalogAttempts).toBeGreaterThanOrEqual(2)
+    await page.unroute(catalogPattern)
+
+    const guidePattern = /\/assets\/route-guides-.*\.css(?:\?.*)?$/
+    await page.route(guidePattern, (route) => route.abort())
+    await page.locator('[data-testid="header-docs"]').click()
+    const notice = page.getByTestId('route-style-error')
+    await expect(notice).toBeVisible({ timeout: 10_000 })
+    await expect(page).toHaveURL(/\/components\/$/)
+    await expect(page.locator('.x-catalog')).toBeVisible()
+    await expect(page.locator('.x-guide-page')).toHaveCount(0)
+    await expect(notice).toContainText(/样式|style/i)
+    await expect(page.getByTestId('route-style-retry')).toBeVisible()
+
+    await page.unroute(guidePattern)
+    await page.getByTestId('route-style-retry').click()
+    await expect(page).toHaveURL(/\/guides\/installation\/$/)
+    await expect(page.locator('.x-guide-page')).toBeVisible()
+    await expect(notice).toBeHidden()
+  })
+
+  test('route stylesheet timeout falls back with a notice and navigation does not hang', async ({
+    page,
+  }) => {
+    test.setTimeout(30_000)
+    await setPreferences(page)
+    await page.goto('/', { waitUntil: 'load' })
+    await expect(page.locator('.x-home')).toBeVisible()
+
+    let release = () => {}
+    const gate = new Promise<void>((resolve) => {
+      release = resolve
+    })
+    const pattern = /\/assets\/route-guides-.*\.css(?:\?.*)?$/
+    await page.route(pattern, async (route) => {
+      await gate
+      await route.abort()
+    })
+    await page.locator('[data-testid="header-docs"]').click()
+    const notice = page.getByTestId('route-style-error')
+    await expect(notice).toBeVisible({ timeout: 12_000 })
+    await expect(page).toHaveURL(/\/$/)
+    await expect(page.locator('.x-home')).toBeVisible()
+    await expect(page.locator('.x-guide-page')).toHaveCount(0)
+    await expect(page.getByTestId('route-style-retry')).toBeVisible()
+    release()
+  })
+})
