@@ -1,17 +1,11 @@
 import { useEffect, useState } from 'react'
 import { Button } from '@xunserver/xui'
+import { DENSITIES, type Density } from '../docs'
 import { ui } from '../i18n'
+import { readDensityPreference, writeDensityPreference } from '../preferences'
 import type { Lang } from '../router'
 
-type Density = 'compact' | 'default' | 'comfortable'
-
-const ORDER: Density[] = ['compact', 'default', 'comfortable']
-
-function readStoredDensity(): Density {
-  if (typeof window === 'undefined') return 'default'
-  const stored = window.localStorage.getItem('x-docs-density')
-  return stored === 'compact' || stored === 'comfortable' ? stored : 'default'
-}
+const ORDER: readonly Density[] = DENSITIES
 
 function labelFor(density: Density, lang: Lang): string {
   const strings = ui(lang)
@@ -20,15 +14,36 @@ function labelFor(density: Density, lang: Lang): string {
   return strings.densityDefault
 }
 
+function DensityIcon() {
+  return (
+    <svg
+      className="x-site-toggle-icon"
+      viewBox="0 0 16 16"
+      width="14"
+      height="14"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.3"
+        strokeLinecap="round"
+        d="M3 12V8M6.2 12V5M9.4 12V7M12.6 12V4"
+      />
+    </svg>
+  )
+}
+
 export function DensityToggle({ lang }: { lang: Lang }) {
   const strings = ui(lang)
-  const [density, setDensity] = useState<Density>('default')
+  const [density, setDensity] = useState<Density>(readDensityPreference)
 
   useEffect(() => {
-    const stored = readStoredDensity()
+    const stored = readDensityPreference()
     setDensity(stored)
     document.documentElement.dataset.xDensity = stored
-    const sync = () => setDensity(readStoredDensity())
+    const sync = () => setDensity(readDensityPreference())
     window.addEventListener('x-docs-preferences', sync)
     return () => window.removeEventListener('x-docs-preferences', sync)
   }, [])
@@ -38,7 +53,7 @@ export function DensityToggle({ lang }: { lang: Lang }) {
     const next = ORDER[(index + 1) % ORDER.length] ?? 'default'
     setDensity(next)
     document.documentElement.dataset.xDensity = next
-    window.localStorage.setItem('x-docs-density', next)
+    writeDensityPreference(next)
     window.dispatchEvent(new Event('x-docs-preferences'))
   }
 
@@ -50,9 +65,15 @@ export function DensityToggle({ lang }: { lang: Lang }) {
       size="sm"
       onClick={cycle}
       aria-label={`${label} — ${strings.densityToggleLabel}`}
+      title={`${label} — ${strings.densityToggleLabel}`}
       data-testid="docs-density-toggle"
+      data-x-density-action={strings.densityToggleLabel}
+      data-x-density-label-compact={`${strings.densityLabel}${strings.labelSeparator}${labelFor('compact', lang)}`}
+      data-x-density-label-default={`${strings.densityLabel}${strings.labelSeparator}${labelFor('default', lang)}`}
+      data-x-density-label-comfortable={`${strings.densityLabel}${strings.labelSeparator}${labelFor('comfortable', lang)}`}
     >
-      {label}
+      <DensityIcon />
+      <span className="x-site-toggle-label">{label}</span>
     </Button>
   )
 }

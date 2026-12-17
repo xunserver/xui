@@ -33,7 +33,6 @@ import {
   type XDate,
 } from '@xunserver/xui'
 import type { Lang } from '../router'
-import './P2OverlaysShowcase.css'
 
 type RowStatus = 'open' | 'filled' | 'cancelled'
 
@@ -852,7 +851,7 @@ function P2ShowcaseBody({ lang }: { lang: Lang }) {
       className="p2-showcase"
       id="overlays"
       data-testid="p2-overlays-showcase"
-      data-narrow={narrow ? 'true' : 'false'}
+      data-x-narrow={narrow ? 'true' : 'false'}
     >
       <header className="p2-showcase-intro">
         <div>
@@ -1042,7 +1041,7 @@ function P2ShowcaseBody({ lang }: { lang: Lang }) {
                       >
                         <span className="p2-record-id">#{row.id}</span>
                         <span className="p2-record-name">{row.name}</span>
-                        <span className={`p2-record-status`} data-status={row.status}>
+                        <span className={`p2-record-status`} data-x-status={row.status}>
                           {statusLabel(row.status, t)}
                         </span>
                       </ContextMenu.Trigger>
@@ -2115,7 +2114,7 @@ function WorkspaceArea({
                 >
                   <span className="p2-record-id">#{row.id}</span>
                   <span className="p2-record-name">{row.name}</span>
-                  <span className="p2-record-status" data-status={row.status}>
+                  <span className="p2-record-status" data-x-status={row.status}>
                     {statusLabel(row.status, t)}
                   </span>
                 </ContextMenu.Trigger>
@@ -2213,7 +2212,11 @@ function ToastViewportGate() {
 export function P2OverlaysShowcase({ lang }: { lang: Lang }) {
   return (
     <Tooltip.Provider>
-      <Toast.Provider max={2} duration={5000}>
+      <Toast.Provider
+        max={2}
+        duration={5000}
+        label={lang === 'zh' ? '通知（浮层与反馈）' : 'Notifications (overlays and feedback)'}
+      >
         <P2ShowcaseBody lang={lang} />
         <ToastViewportGate />
       </Toast.Provider>

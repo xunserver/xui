@@ -22,6 +22,7 @@ const p2Copy = {
       unbrokenTitle: '\u65e0\u7a7a\u683c\u8bb0\u5f55\u6807\u8bc6',
       unbrokenBody: 'X'.repeat(100),
       saved: '\u5df2\u4fdd\u5b58',
+      providerLabel: '\u961f\u5217\u4e0e\u957f\u6587\u672c \u2014 \u901a\u77e5',
     },
   en: {
       addThree: 'Add three',
@@ -40,6 +41,7 @@ const p2Copy = {
       unbrokenTitle: 'Unbroken record ID',
       unbrokenBody: 'X'.repeat(100),
       saved: 'Saved',
+      providerLabel: 'Queue and long text \u2014 Notifications',
     },
 } as const
 
@@ -106,9 +108,10 @@ function QueueButtons() {
 }
 
 export default function ToastQueue() {
+  const t = useP2Copy()
   return (
     <div data-testid="example-toast-queue">
-      <Toast.Provider max={2} duration={5000}>
+      <Toast.Provider max={2} duration={5000} label={t.providerLabel}>
         <QueueButtons />
         <Toast.Viewport />
       </Toast.Provider>

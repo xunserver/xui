@@ -20,7 +20,12 @@ import {
 } from '@xunserver/xui'
 import type { Lang } from '../router'
 import { ui } from '../i18n'
-import './P3WorkbenchShowcase.css'
+import {
+  readDensityPreference,
+  readThemePreference,
+  writeDensityPreference,
+  writeThemePreference,
+} from '../preferences'
 
 const PAGE_SIZE = 10
 
@@ -361,13 +366,8 @@ export function P3WorkbenchShowcase({ lang }: { lang: Lang }) {
   )
   useEffect(() => {
     const sync = () => {
-      const storedTheme = window.localStorage.getItem('x-docs-theme')
-      const storedDensity = window.localStorage.getItem('x-docs-density')
-      const nextTheme = storedTheme === 'trading-light' ? 'trading-light' : 'trading-dark'
-      const nextDensity =
-        storedDensity === 'compact' || storedDensity === 'comfortable'
-          ? storedDensity
-          : 'default'
+      const nextTheme = readThemePreference()
+      const nextDensity = readDensityPreference()
       setSceneTheme(nextTheme)
       setSceneDensity(nextDensity)
       document.documentElement.dataset.xTheme = nextTheme
@@ -381,7 +381,7 @@ export function P3WorkbenchShowcase({ lang }: { lang: Lang }) {
     const next = sceneTheme === 'trading-dark' ? 'trading-light' : 'trading-dark'
     setSceneTheme(next)
     document.documentElement.dataset.xTheme = next
-    window.localStorage.setItem('x-docs-theme', next)
+    writeThemePreference(next)
     window.dispatchEvent(new Event('x-docs-preferences'))
   }
   const cycleDensity = () => {
@@ -390,7 +390,7 @@ export function P3WorkbenchShowcase({ lang }: { lang: Lang }) {
     const next = order[(index + 1) % order.length]!
     setSceneDensity(next)
     document.documentElement.dataset.xDensity = next
-    window.localStorage.setItem('x-docs-density', next)
+    writeDensityPreference(next)
     window.dispatchEvent(new Event('x-docs-preferences'))
   }
   const controlsThemeLabel = sceneTheme === 'trading-dark' ? strings.themeLight : strings.themeDark
@@ -470,7 +470,10 @@ export function P3WorkbenchShowcase({ lang }: { lang: Lang }) {
   return (
     <div className="p3w-showcase" data-testid="p3-workbench">
       <header className="p3w-top">
-        <Breadcrumb.Root data-testid="p3w-breadcrumb">
+        <Breadcrumb.Root
+          data-testid="p3w-breadcrumb"
+          aria-label={`${t.title} — ${t.workspace}`}
+        >
           <Breadcrumb.List>
             <Breadcrumb.Item>
               <Breadcrumb.Link href="#workbench">{t.workspace}</Breadcrumb.Link>
@@ -523,7 +526,7 @@ export function P3WorkbenchShowcase({ lang }: { lang: Lang }) {
 
       <div className="p3w-scroll">
         <Resizable.Root className="p3w-resizable" data-testid="p3w-resizable">
-          <Resizable.Panel id="nav" initialSize="220px" minimum="180px" maximum="360px">
+          <Resizable.Panel id="p3w-nav" initialSize="220px" minimum="180px" maximum="360px">
             <Panel.Root className="p3w-panel" data-testid="p3w-nav-panel">
               <Panel.Header>
                 <span>{t.sidebar}</span>
@@ -617,7 +620,7 @@ export function P3WorkbenchShowcase({ lang }: { lang: Lang }) {
 
           <Resizable.Handle aria-label={t.resizeNav} data-testid="p3w-handle-nav" />
 
-          <Resizable.Panel id="main" minimum="360px">
+          <Resizable.Panel id="p3w-main" minimum="360px">
             <Panel.Root className="p3w-panel" data-testid="p3w-main-panel">
               <Panel.Header>
                 <span>{t.workspaceTitle}</span>
@@ -761,7 +764,7 @@ export function P3WorkbenchShowcase({ lang }: { lang: Lang }) {
                           {pageRows.map((row) => (
                             <Table.Row
                               key={row.id}
-                              data-selected={selected.id === row.id ? 'true' : undefined}
+                              data-x-selected={selected.id === row.id ? 'true' : undefined}
                               data-testid={`p3w-row-${row.id}`}
                             >
                               <Table.Head scope="row">
@@ -832,7 +835,7 @@ export function P3WorkbenchShowcase({ lang }: { lang: Lang }) {
 
           <Resizable.Handle aria-label={t.resizeDetail} data-testid="p3w-handle-detail" />
 
-          <Resizable.Panel id="detail" initialSize="320px" minimum="260px" maximum="460px">
+          <Resizable.Panel id="p3w-detail" initialSize="320px" minimum="260px" maximum="460px">
             <Panel.Root className="p3w-panel" data-testid="p3w-detail-panel">
               <Panel.Header>
                 <span>{t.detail}</span>

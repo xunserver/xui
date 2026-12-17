@@ -10,7 +10,6 @@ import {
   Toolbar,
 } from '@xunserver/xui'
 import type { Lang } from '../router'
-import './P3DesktopShowcase.css'
 
 const copy = {
   zh: {
@@ -359,13 +358,13 @@ function ResizableSection({ t }: { t: Copy }) {
       <div className="p3-resizable-scroll">
         <div className="p3-resizable-frame p3-resizable-wide">
           <Resizable.Root
-            initialLayout={{ nav: '30%', detail: '70%' }}
+            initialLayout={{ 'p3-desktop-nav': '30%', 'p3-desktop-detail': '70%' }}
             onLayoutChange={(next) => setLayout(next)}
             onLayoutCommit={() => setCommits((value) => value + 1)}
             data-testid="p3-resizable-horizontal"
             style={{ height: '100%' }}
           >
-            <Resizable.Panel id="nav" initialSize="30%" minimum="20%" maximum="45%">
+            <Resizable.Panel id="p3-desktop-nav" initialSize="30%" minimum="20%" maximum="45%">
               <Panel.Root className="p3-pane">
                 <Panel.Header>
                   <strong>{t.navPane}</strong>
@@ -380,7 +379,7 @@ function ResizableSection({ t }: { t: Copy }) {
               aria-label={t.resizeNav}
               data-testid="p3-resizable-handle"
             />
-            <Resizable.Panel id="detail" minimum="50%">
+            <Resizable.Panel id="p3-desktop-detail" minimum="50%">
               <Panel.Root className="p3-pane">
                 <Panel.Header>
                   <strong>{t.detailPane}</strong>
@@ -388,18 +387,18 @@ function ResizableSection({ t }: { t: Copy }) {
                 <Panel.Body>
                   <Resizable.Root
                     orientation="vertical"
-                    initialLayout={{ top: '50%', bottom: '50%' }}
+                    initialLayout={{ 'p3-desktop-top': '50%', 'p3-desktop-bottom': '50%' }}
                     style={{ height: '100%' }}
                     data-testid="p3-resizable-nested"
                   >
-                    <Resizable.Panel id="top" minimum="30%">
+                    <Resizable.Panel id="p3-desktop-top" minimum="30%">
                       <div className="p3-pane-surface">{t.topPane}</div>
                     </Resizable.Panel>
                     <Resizable.Handle
                       aria-label={t.resizeNested}
                       data-testid="p3-resizable-nested-handle"
                     />
-                    <Resizable.Panel id="bottom" minimum="30%">
+                    <Resizable.Panel id="p3-desktop-bottom" minimum="30%">
                       <div className="p3-pane-surface">{t.bottomPane}</div>
                     </Resizable.Panel>
                   </Resizable.Root>
@@ -421,14 +420,14 @@ function ResizableSection({ t }: { t: Copy }) {
           <div className="p3-resizable-frame p3-resizable-short">
             <Resizable.Root
               orientation="vertical"
-              initialLayout={{ upper: '50%', lower: '50%' }}
+              initialLayout={{ 'p3-desktop-upper': '50%', 'p3-desktop-lower': '50%' }}
               style={{ height: '100%' }}
             >
-              <Resizable.Panel id="upper">
+              <Resizable.Panel id="p3-desktop-upper">
                 <div className="p3-pane-surface">{t.topPane}</div>
               </Resizable.Panel>
               <Resizable.Handle aria-label={t.resizeNested} />
-              <Resizable.Panel id="lower">
+              <Resizable.Panel id="p3-desktop-lower">
                 <div className="p3-pane-surface">{t.bottomPane}</div>
               </Resizable.Panel>
             </Resizable.Root>
@@ -438,15 +437,15 @@ function ResizableSection({ t }: { t: Copy }) {
         <div className="p3-resizable-card" data-testid="p3-resizable-constraints">
           <span className="p3-inline-label">{t.resizeConstraints}</span>
           <div className="p3-resizable-frame p3-resizable-short">
-            <Resizable.Root initialLayout={{ constrained: '30%', rest: '70%' }} style={{ height: '100%' }}>
-              <Resizable.Panel id="constrained" minimum="25%" maximum="40%">
+            <Resizable.Root initialLayout={{ 'p3-desktop-constrained': '30%', 'p3-desktop-rest': '70%' }} style={{ height: '100%' }}>
+              <Resizable.Panel id="p3-desktop-constrained" minimum="25%" maximum="40%">
                 <div className="p3-pane-surface">25–40%</div>
               </Resizable.Panel>
               <Resizable.Handle
                 aria-label={t.resizeConstraints}
                 data-testid="p3-resizable-constrained-handle"
               />
-              <Resizable.Panel id="rest" minimum="60%">
+              <Resizable.Panel id="p3-desktop-rest" minimum="60%">
                 <div className="p3-pane-surface">60%+</div>
               </Resizable.Panel>
             </Resizable.Root>
@@ -458,10 +457,10 @@ function ResizableSection({ t }: { t: Copy }) {
           <div className="p3-resizable-frame p3-resizable-short">
             <Resizable.Root
               disabled
-              initialLayout={{ fixed: '40%', fluid: '60%' }}
+              initialLayout={{ 'p3-desktop-fixed': '40%', 'p3-desktop-fluid': '60%' }}
               style={{ height: '100%' }}
             >
-              <Resizable.Panel id="fixed" disabled>
+              <Resizable.Panel id="p3-desktop-fixed" disabled>
                 <div className="p3-pane-surface">40%</div>
               </Resizable.Panel>
               <Resizable.Handle
@@ -469,7 +468,7 @@ function ResizableSection({ t }: { t: Copy }) {
                 disabled
                 data-testid="p3-resizable-disabled-handle"
               />
-              <Resizable.Panel id="fluid" disabled>
+              <Resizable.Panel id="p3-desktop-fluid" disabled>
                 <div className="p3-pane-surface">60%</div>
               </Resizable.Panel>
             </Resizable.Root>
@@ -480,7 +479,7 @@ function ResizableSection({ t }: { t: Copy }) {
           <span className="p3-inline-label">{t.unitsTitle}</span>
           <div className="p3-resizable-frame p3-resizable-short">
             <Resizable.Root style={{ height: '100%' }}>
-              <Resizable.Panel id="pixels" initialSize="240px" minimum="120px" maximum="360px">
+              <Resizable.Panel id="p3-desktop-pixels" initialSize="240px" minimum="120px" maximum="360px">
                 <div className="p3-pane-surface" ref={pixelPane}>
                   {t.unitPixels(unitWidths.pixels)}
                 </div>
@@ -489,7 +488,7 @@ function ResizableSection({ t }: { t: Copy }) {
                 aria-label={t.resizeUnits}
                 data-testid="p3-resizable-units-handle"
               />
-              <Resizable.Panel id="rems" initialSize="18rem">
+              <Resizable.Panel id="p3-desktop-rems" initialSize="18rem">
                 <div className="p3-pane-surface" ref={remPane}>
                   {t.unitRems(unitWidths.rems)}
                 </div>

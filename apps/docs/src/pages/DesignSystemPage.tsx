@@ -1,4 +1,4 @@
-import { useMemo, useState, type ReactNode } from 'react'
+import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import {
   Button,
   Checkbox,
@@ -20,8 +20,14 @@ import { P3DisplayShowcase } from '../showcase/P3DisplayShowcase'
 import { P3NavigationShowcase } from '../showcase/P3NavigationShowcase'
 import { P3WorkbenchShowcase } from '../showcase/P3WorkbenchShowcase'
 import { P4GridShowcase } from '../showcase/P4GridShowcase'
+import { PlaygroundStateLab } from '../showcase/PlaygroundStateLab'
+import {
+  PlaygroundControls,
+  type PlaygroundDensity,
+  type PlaygroundTheme,
+  type PlaygroundWidth,
+} from './brand/PlaygroundControls'
 import type { Lang } from '../router'
-import '../showcase/showcase.css'
 
 const copy = {
   zh: {
@@ -225,6 +231,35 @@ export function DesignSystemPage({ lang }: { lang: Lang }) {
   const [showShort, setShowShort] = useState(true)
   const [todayOnly, setTodayOnly] = useState(false)
   const [selectedRows, setSelectedRows] = useState(0)
+  const [localTheme, setLocalTheme] = useState<PlaygroundTheme | null>(null)
+  const [localDensity, setLocalDensity] = useState<PlaygroundDensity | null>(null)
+  const [previewWidth, setPreviewWidth] = useState<PlaygroundWidth>('full')
+  const [resetKey, setResetKey] = useState(0)
+  const [globalPrefs, setGlobalPrefs] = useState<{
+    theme: PlaygroundTheme
+    density: PlaygroundDensity
+  }>({ theme: 'trading-dark', density: 'default' })
+  useEffect(() => {
+    const sync = () => {
+      const root = document.documentElement
+      setGlobalPrefs({
+        theme: root.dataset.xTheme === 'trading-light' ? 'trading-light' : 'trading-dark',
+        density:
+          root.dataset.xDensity === 'compact' || root.dataset.xDensity === 'comfortable'
+            ? root.dataset.xDensity
+            : 'default',
+      })
+    }
+    sync()
+    window.addEventListener('x-docs-preferences', sync)
+    return () => window.removeEventListener('x-docs-preferences', sync)
+  }, [])
+  const resetPlayground = () => {
+    setLocalTheme(null)
+    setLocalDensity(null)
+    setPreviewWidth('full')
+    setResetKey((value) => value + 1)
+  }
   const filteredRows = useMemo(() => {
     const normalized = query.trim().toLowerCase()
     return demoRows.filter((row) => {
@@ -258,18 +293,28 @@ export function DesignSystemPage({ lang }: { lang: Lang }) {
         <span className="ds-showcase-demo-tag">{t.demo}</span>
       </header>
 
-      <nav className="ds-showcase-jump" aria-label={t.sectionNav} data-testid="p3-section-nav">
-        <span>{t.sectionNav}</span>
-        <a href="#navigation">{t.navNavigation}</a>
-        <a href="#desktop">{t.navDesktop}</a>
-        <a href="#data">{t.navData}</a>
-        <a href="#display">{t.navDisplay}</a>
-        <a href="#workbench">{t.navWorkbench}</a>
-        <a href="#grid">{t.navGrid}</a>
-        <a href="#grid-stress">{t.navGridStress}</a>
-      </nav>
+      <PlaygroundControls
+        lang={lang}
+        localTheme={localTheme}
+        localDensity={localDensity}
+        width={previewWidth}
+        globalTheme={globalPrefs.theme}
+        globalDensity={globalPrefs.density}
+        onTheme={setLocalTheme}
+        onDensity={setLocalDensity}
+        onWidth={setPreviewWidth}
+        onReset={resetPlayground}
+      />
 
-      <Section id="foundations" title={t.foundations} lede={t.foundationsLede}>
+      <div
+        className="x-playground-stage"
+        data-testid="playground-stage"
+        data-x-theme={localTheme ?? undefined}
+        data-x-density={localDensity ?? undefined}
+        data-x-local-theme={localTheme ?? 'inherit'}
+        data-x-local-density={localDensity ?? 'inherit'}
+      >
+        <Section id="foundations" title={t.foundations} lede={t.foundationsLede}>
         <div className="ds-showcase-foundations">
           <div className="ds-showcase-panel">
             <h3>{t.surfaces}</h3>
@@ -407,6 +452,8 @@ export function DesignSystemPage({ lang }: { lang: Lang }) {
         </div>
       </Section>
 
+      <PlaygroundStateLab key={resetKey} lang={lang} previewWidth={previewWidth} />
+
       <P1FormsShowcase lang={lang} />
 
       <P2OverlaysShowcase lang={lang} />
@@ -419,7 +466,7 @@ export function DesignSystemPage({ lang }: { lang: Lang }) {
 
       <P3DisplayShowcase lang={lang} />
 
-      <P4GridShowcase lang={lang} />
+      <P4GridShowcase key={`p4-${resetKey}`} lang={lang} />
 
       <Section id="tools" title={t.tools} lede={t.toolsLede}>
         <div className="ds-tools-compat" data-testid="p3-tools-compat">
@@ -522,6 +569,7 @@ export function DesignSystemPage({ lang }: { lang: Lang }) {
           </footer>
         </div>
       </Section>
+      </div>
     </article>
   )
 }

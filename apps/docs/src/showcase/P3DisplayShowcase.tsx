@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Avatar, Badge, Button, Kbd, Separator, Toolbar } from '@xunserver/xui'
 import type { Lang } from '../router'
-import './P3DisplayShowcase.css'
 
 const copy = {
   zh: {

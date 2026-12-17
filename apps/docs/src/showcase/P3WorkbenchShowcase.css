@@ -236,7 +236,7 @@
   white-space: nowrap;
 }
 
-.p3w-table .x-table-body .x-table-row[data-selected='true'] {
+.p3w-table .x-table-body .x-table-row[data-x-selected='true'] {
   background: var(--x-muted);
   box-shadow: inset 2px 0 0 var(--x-primary);
 }

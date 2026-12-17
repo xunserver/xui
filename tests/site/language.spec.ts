@@ -128,8 +128,12 @@ test.describe('Site routes and English surfaces', () => {
   test('prerenders exactly the routes in the site route table', () => {
     const actualZh = zhHtmlRoutes().map(routeOf).sort()
     const actualEn = enHtmlRoutes().map(routeOf).sort()
-    expect(actualZh, 'Chinese routes match the route table').toEqual([...routes.zh].sort())
-    expect(actualEn, 'English routes match the route table').toEqual([...routes.en].sort())
+    expect(actualZh, 'Chinese routes match the route table').toEqual(
+      [...routes.zh, '/404/'].sort(),
+    )
+    expect(actualEn, 'English routes match the route table').toEqual(
+      [...routes.en, '/en/404/'].sort(),
+    )
   })
 
   test('English routes and published artifacts contain no Chinese text', () => {

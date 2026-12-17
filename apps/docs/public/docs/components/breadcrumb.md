@@ -216,14 +216,14 @@ import { Breadcrumb } from '@xunserver/xui'
 export default function BreadcrumbBasic() {
   return (
     <div data-testid="example-breadcrumb-basic">
-      <Breadcrumb.Root>
+      <Breadcrumb.Root aria-label="Breadcrumb: basic path">
         <Breadcrumb.List>
           <Breadcrumb.Item>
-            <Breadcrumb.Link href="#workspace">Workspace</Breadcrumb.Link>
+            <Breadcrumb.Link href="#main">Workspace</Breadcrumb.Link>
           </Breadcrumb.Item>
           <Breadcrumb.Separator>{'›'}</Breadcrumb.Separator>
           <Breadcrumb.Item>
-            <Breadcrumb.Link href="#strategies">Strategies</Breadcrumb.Link>
+            <Breadcrumb.Link href="#main">Strategies</Breadcrumb.Link>
           </Breadcrumb.Item>
           <Breadcrumb.Separator>{'›'}</Breadcrumb.Separator>
           <Breadcrumb.Item>
@@ -247,20 +247,20 @@ import { Fragment } from 'react'
 import { Breadcrumb } from '@xunserver/xui'
 
 const path = [
-  { label: 'Workspace', href: '#workspace' },
-  { label: 'Strategies', href: '#strategies' },
-  { label: 'Execution and risk controls', href: '#execution' },
-  { label: 'Reconciliation history', href: '#history' },
-  { label: 'STR-8F3A9C1E7B2D4F6A8C0E2B4D6F8A0C2E', href: '#strategy' },
+  { label: 'Workspace', href: '#main' },
+  { label: 'Strategies', href: '#main' },
+  { label: 'Execution and risk controls', href: '#main' },
+  { label: 'Reconciliation history', href: '#main' },
+  { label: 'STR-8F3A9C1E7B2D4F6A8C0E2B4D6F8A0C2E', href: '#main' },
 ]
 
 export default function BreadcrumbLongPath() {
   return (
     <div data-testid="example-breadcrumb-long-path" style={{ maxWidth: 240 }}>
-      <Breadcrumb.Root>
+      <Breadcrumb.Root aria-label="Breadcrumb: long path">
         <Breadcrumb.List>
           {path.map((item) => (
-            <Fragment key={item.href}>
+            <Fragment key={item.label}>
               <Breadcrumb.Item>
                 <Breadcrumb.Link href={item.href}>{item.label}</Breadcrumb.Link>
               </Breadcrumb.Item>

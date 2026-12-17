@@ -16,6 +16,8 @@ const types = {
   '.json': 'application/json; charset=utf-8',
   '.txt': 'text/plain; charset=utf-8',
   '.md': 'text/markdown; charset=utf-8',
+  '.tsx': 'text/plain; charset=utf-8',
+  '.ts': 'text/plain; charset=utf-8',
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
   '.woff2': 'font/woff2',
@@ -43,6 +45,17 @@ const server = createServer((request, response) => {
   }
   if (relative === '' || relative.endsWith('/')) relative += 'index.html'
   const file = path.resolve(siteDist, relative)
+  if (
+    !url.pathname.endsWith('/') &&
+    file.startsWith(siteDist + path.sep) &&
+    existsSync(file) &&
+    statSync(file).isDirectory() &&
+    existsSync(path.join(file, 'index.html'))
+  ) {
+    response.writeHead(301, { location: `${url.pathname}/${url.search}` })
+    response.end()
+    return
+  }
   if (!file.startsWith(siteDist + path.sep) || !existsSync(file) || !statSync(file).isFile()) {
     const fallback = path.join(siteDist, '404.html')
     response.writeHead(404, { 'content-type': types['.html'] })

@@ -50,3 +50,34 @@ test('has no axe violations when the terminal is embedded in a short iframe', as
     })),
   ).toEqual([])
 })
+test('order ticket form keeps a valid landmark role', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'trading-terminal', 'terminal project only')
+  await page.goto('/?static=1&skin=trading-dark')
+  await page.getByTestId('terminal-root').waitFor()
+  const form = page.getByTestId('order-entry')
+  await expect(form).toBeVisible()
+  await expect(form).toHaveAttribute('aria-label', 'Order ticket')
+  await expect(form).not.toHaveAttribute('role', 'region')
+  const results = await new AxeBuilder({ page }).withRules(['aria-allowed-role']).analyze()
+  expect(results.violations).toEqual([])
+})
+
+test('embedded order ticket form has no disallowed role violations', async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name !== 'trading-terminal', 'terminal project only')
+  await page.goto('/?static=1&skin=trading-dark')
+  await page.getByTestId('terminal-root').waitFor()
+  await page.evaluate(() => {
+    const iframe = document.createElement('iframe')
+    iframe.title = 'Order ticket embed'
+    iframe.src = '/?static=1&skin=trading-dark'
+    iframe.style.width = '960px'
+    iframe.style.height = '720px'
+    iframe.style.border = '0'
+    document.body.append(iframe)
+  })
+  await page.frameLocator('iframe[title="Order ticket embed"]').getByTestId('order-entry').waitFor()
+  const results = await new AxeBuilder({ page }).withRules(['aria-allowed-role']).analyze()
+  expect(results.violations).toEqual([])
+})

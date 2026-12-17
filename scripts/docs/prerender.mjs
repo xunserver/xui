@@ -15,15 +15,28 @@ const manifest = JSON.parse(readFileSync(path.join(publicDirectory, 'components.
 const { zh: zhRoutes, en: enRoutes } = docRoutes(
   manifest.components.map((component) => component.slug),
 )
-const routes = [...zhRoutes, ...enRoutes]
+const notFoundRoutes = ['/404/', '/en/404/']
+const routes = [...zhRoutes, ...enRoutes, ...notFoundRoutes]
 
 function routeLang(route) {
   return route === '/en' || route.startsWith('/en/') ? 'en' : 'zh'
 }
 
-function assetPrefix(route) {
-  const segments = route.split('/').filter((segment) => segment.length > 0)
-  return segments.map(() => '../').join('')
+function isDemoRoute(route) {
+  return route === '/live-demo/' || route === '/en/live-demo/'
+}
+
+function routeStyleGroup(route) {
+  let pathname = route
+  if (pathname === '/en') pathname = '/'
+  else if (pathname.startsWith('/en/')) pathname = pathname.slice(3)
+  if (pathname === '/' || pathname === '') return 'home'
+  if (pathname === '/components/' || pathname === '/components') return 'catalog'
+  if (/^\/components\/[^/]+\/?$/.test(pathname)) return 'detail'
+  if (/^\/guides\/[^/]+\/?$/.test(pathname)) return 'guides'
+  if (/^\/design-system\/?$/.test(pathname)) return 'design-system'
+  if (/^\/live-demo\/?$/.test(pathname)) return 'live-demo'
+  return 'base'
 }
 
 function outputFile(route) {
@@ -31,19 +44,43 @@ function outputFile(route) {
   return path.join(dist, route.replace(/^\//, ''), 'index.html')
 }
 
-function inject(template, route, html, title) {
-  const prefix = assetPrefix(route)
+const siteBase = (() => {
+  const requested = process.env.X_SITE_BASE ?? '/'
+  const leading = requested.startsWith('/') ? requested : `/${requested}`
+  return leading.endsWith('/') ? leading : `${leading}/`
+})()
+
+function inject(template, route, html, title, routeStyles) {
   const lang = routeLang(route)
   const isHome = route === '/' || route === '/en/'
+  const styleConfig = Object.fromEntries(
+    Object.entries(routeStyles).map(([group, file]) => [group, `${siteBase}${file}`]),
+  )
+  const group = routeStyleGroup(route)
+  const styleLinks = [...new Set(['base', group])]
+    .filter((name) => routeStyles[name] !== undefined)
+    .map(
+      (name) =>
+        `    <link rel="stylesheet" crossorigin href="${siteBase}${routeStyles[name]}" data-x-route-style="${name}" />`,
+    )
+    .join('\n')
   let document = template
     .replace(/<html lang="[^"]*"/, `<html lang="${lang === 'zh' ? 'zh-CN' : 'en'}"`)
     .replace(/data-x-lang="[^"]*"/, `data-x-lang="${lang}"`)
     .replace(/data-x-home="[^"]*"/, `data-x-home="${isHome ? '1' : '0'}"`)
+    .replace(/data-x-route="[^"]*"/, `data-x-route="${route}"`)
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(title)}</title>`)
-    .replaceAll('href="./assets/', `href="./${prefix}assets/`)
-    .replaceAll('src="./assets/', `src="./${prefix}assets/`)
-    .replaceAll('href="/assets/', `href="${prefix}assets/`)
-    .replaceAll('src="/assets/', `src="${prefix}assets/`)
+    .replace(/(src|href)="(?:\/|\.\/)?assets\//g, `$1="${siteBase}assets/`)
+  document = document.replace(
+    '</head>',
+    `${styleLinks}\n    <script>window.__docsRouteStyles=${JSON.stringify(styleConfig)}</script>\n  </head>`,
+  )
+  if (!isDemoRoute(route)) {
+    document = document.replace(
+      /\s*<!-- x-demo-bootstrap:start -->[\s\S]*?<!-- x-demo-bootstrap:end -->/,
+      '',
+    )
+  }
   const description =
     lang === 'zh'
       ? 'XUI 中文文档：公开 React 组件、生成的属性表、经过测试的示例，以及机器可读的组件清单。'
@@ -88,12 +125,20 @@ async function main() {
   // The client build writes the template; keep a pristine copy before routes
   // overwrite index.html.
   const template = readFileSync(path.join(dist, 'index.html'), 'utf8')
+  const viteManifest = JSON.parse(
+    readFileSync(path.join(dist, '.vite', 'manifest.json'), 'utf8'),
+  )
+  const routeStyles = {}
+  for (const [key, entry] of Object.entries(viteManifest)) {
+    const match = /^src\/route-styles\/([a-z-]+)\.css$/.exec(key)
+    if (match !== null && typeof entry.file === 'string') routeStyles[match[1]] = entry.file
+  }
   const { render, titleFor } = await import(pathToFileURL(ssrEntry).href)
 
   for (const route of routes) {
     const html = render(route)
     if (html.trim().length === 0) throw new Error(`route ${route} rendered an empty shell`)
-    const document = inject(template, route, html, titleFor(route))
+    const document = inject(template, route, html, titleFor(route), routeStyles)
     const file = outputFile(route)
     mkdirSync(path.dirname(file), { recursive: true })
     writeFileSync(file, document, 'utf8')
@@ -101,6 +146,7 @@ async function main() {
 
   copyArtifacts()
   rmSync(ssrDirectory, { recursive: true, force: true })
+  rmSync(path.join(dist, '.vite'), { recursive: true, force: true })
   process.stdout.write(`prerendered ${routes.length} routes to apps/docs/dist\n`)
 }
 

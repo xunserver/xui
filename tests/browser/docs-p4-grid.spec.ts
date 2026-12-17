@@ -477,7 +477,7 @@ test.describe('P4 DataGrid scene A', () => {
     const widthGrid = page.getByTestId('p4-grid-width')
     for (const width of [320, 390, 640, 960, 1440]) {
       await page.getByTestId(`p4-grid-width-${width}`).click()
-      await expect(stage).toHaveAttribute('data-requested-width', String(width))
+      await expect(stage).toHaveAttribute('data-x-requested-width', String(width))
       await page.waitForTimeout(60)
       const stageBox = await boxOf(stage)
       const mainBox = await boxOf(page.locator('main'))
@@ -512,10 +512,10 @@ test.describe('P4 DataGrid scene A', () => {
     }
     await page.getByTestId('p4-grid-width-640').click()
     await page.getByTestId('p4-grid-height-180').click()
-    await expect(stage).toHaveAttribute('data-height-mode', '180')
+    await expect(stage).toHaveAttribute('data-x-height-mode', '180')
     expect((await boxOf(widthGrid)).height).toBe(180)
     await page.getByTestId('p4-grid-height-percent').click()
-    await expect(stage).toHaveAttribute('data-height-mode', 'percent')
+    await expect(stage).toHaveAttribute('data-x-height-mode', 'percent')
     expect((await boxOf(widthGrid)).height).toBeCloseTo(200, 0)
 
     for (const viewportWidth of [390, 320]) {
@@ -1337,6 +1337,7 @@ test.describe('P4 DataGrid scene A', () => {
   test('DG-D05/D06 pinned columns stay aligned, opaque, and edge-only while scrolling', async ({
     page,
   }) => {
+    await page.setViewportSize({ width: 1024, height: 800 })
     await openGrid(page)
     const grid = page.getByTestId('p4-grid-columns')
     await grid.scrollIntoViewIfNeeded()
@@ -1481,7 +1482,7 @@ test.describe('P4 DataGrid scene A', () => {
       await page.setViewportSize({ width, height: 844 })
       await block.scrollIntoViewIfNeeded()
       await expectNoPageOverflow(page)
-      await expect(block).toHaveAttribute('data-narrow-pinning-limited', 'true')
+      await expect(block).toHaveAttribute('data-x-narrow-pinning-limited', 'true')
       const grid = page.getByTestId('p4-grid-columns')
       const headerBoxes = await grid
         .locator('[role="columnheader"]')
@@ -1579,11 +1580,11 @@ test.describe('P4 DataGrid scene A', () => {
     expect(await staticName.textContent()).toBe(nameText)
     expect(await staticQuantity.textContent()).toBe(quantityText)
     expect(await staticUpdated.textContent()).toBe(updatedText)
-    const flash = priceCell.locator('.p4-grid-live-value[data-flash]')
+    const flash = priceCell.locator('.p4-grid-live-value[data-x-flash]')
     await expect(flash).toHaveCount(1)
     expect(await grid.locator('[data-row-id="row-00001"] [data-column-id="price"] .p4-grid-live-value').count()).toBeGreaterThanOrEqual(0)
     expect(
-      await grid.locator('[data-row-id="row-00000"][data-column-id="updated"] [data-flash]').count(),
+      await grid.locator('[data-row-id="row-00000"][data-column-id="updated"] [data-x-flash]').count(),
     ).toBe(0)
     const widthBefore = (await boxOf(priceCell)).width
     const statusText = await page.getByTestId('p4-grid-rt-status').textContent()

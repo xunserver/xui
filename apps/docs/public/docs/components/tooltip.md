@@ -30,7 +30,7 @@ examples:
     description: 用 side 指定提示出现在触发器的上方、右侧、下方或左侧。
   - id: alignment
     title: 对齐与偏移
-    description: 用 align 与 alignmentOffset 调整提示与锚点的对齐位置。
+    description: 用 align 调整对齐，并用 start 对齐配合 alignmentOffset 演示 24px 偏移。
   - id: edge
     title: 边缘避让
     description: 在左右边缘展示长提示，翻转或位移后箭头仍指向触发器。
@@ -240,7 +240,7 @@ export default function TooltipSides() {
 
 ### 对齐与偏移
 
-用 align 与 alignmentOffset 调整提示与锚点的对齐位置。
+用 align 调整对齐，并用 start 对齐配合 alignmentOffset 演示 24px 偏移。
 
 已发布源码：[`docs/examples/tooltip/alignment.tsx`](../examples/tooltip/alignment.tsx)。
 
@@ -248,10 +248,10 @@ export default function TooltipSides() {
 import { Tooltip } from '@xunserver/xui'
 
 const placements = [
-  { align: 'start', label: 'Start', alignmentOffset: 0 },
-  { align: 'center', label: 'Center', alignmentOffset: 0 },
-  { align: 'end', label: 'End', alignmentOffset: 0 },
-  { align: 'center', label: 'Offset', alignmentOffset: 24 },
+  { align: 'start', label: 'Start', alignmentOffset: 0, width: 0 },
+  { align: 'center', label: 'Center', alignmentOffset: 0, width: 0 },
+  { align: 'end', label: 'End', alignmentOffset: 0, width: 0 },
+  { align: 'start', label: 'Offset', alignmentOffset: 24, width: 140 },
 ] as const
 
 export default function TooltipAlignment() {
@@ -266,14 +266,22 @@ export default function TooltipAlignment() {
         paddingInline: 'var(--x-space-6)',
       }}
     >
-      {placements.map(({ align, label, alignmentOffset }) => (
-        <Tooltip.Root key={label}>
-          <Tooltip.Trigger>{label}</Tooltip.Trigger>
-          <Tooltip.Content side="top" align={align} alignmentOffset={alignmentOffset}>
-            {`Aligned ${align}${alignmentOffset === 0 ? '' : ` with a ${alignmentOffset}px offset`}.`}
-          </Tooltip.Content>
-        </Tooltip.Root>
-      ))}
+      {placements.map(({ align, label, alignmentOffset, width }) => {
+        const boxStyle = width > 0 ? { width } : undefined
+        return (
+          <Tooltip.Root key={label}>
+            <Tooltip.Trigger style={boxStyle}>{label}</Tooltip.Trigger>
+            <Tooltip.Content
+              side="top"
+              align={align}
+              alignmentOffset={alignmentOffset}
+              style={boxStyle}
+            >
+              {`Aligned ${align}${alignmentOffset === 0 ? '' : ` with a ${alignmentOffset}px offset`}.`}
+            </Tooltip.Content>
+          </Tooltip.Root>
+        )
+      })}
     </div>
   )
 }

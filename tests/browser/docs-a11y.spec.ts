@@ -128,7 +128,7 @@ for (const theme of THEMES) {
   test(`docs chrome text meets 4.5:1 contrast (${theme})`, async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== 'docs', 'runs on docs')
     await openTheme(page, '/', theme)
-    for (const selector of ['.docs-brand', '.docs-header-link', '.docs-nav a', '.docs-lede', '.docs-footer a']) {
+    for (const selector of ['.docs-brand', '.docs-header-link', '.docs-lede', '.docs-footer a']) {
       const target = page.locator(selector).first()
       await expect(target, selector).toBeVisible()
       expect(await readContrast(target), `${theme} ${selector}`).toBeGreaterThanOrEqual(4.5)
@@ -158,6 +158,9 @@ for (const theme of THEMES) {
     expect(await readContrast(success), `${theme} success text`).toBeGreaterThanOrEqual(4.5)
 
     await openTheme(page, '/components/button/', theme)
+    const navLink = page.locator('.docs-nav a').first()
+    await expect(navLink).toBeVisible()
+    expect(await readContrast(navLink), `${theme} nav link`).toBeGreaterThanOrEqual(4.5)
     const tableHeader = page.locator('thead th').first()
     await expect(tableHeader).toBeVisible()
     expect(await readContrast(tableHeader), `${theme} table header`).toBeGreaterThanOrEqual(4.5)

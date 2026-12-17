@@ -192,7 +192,7 @@ export default function ToolbarBasic() {
         <Toolbar.Item>Bold</Toolbar.Item>
         <Toolbar.Item>Italic</Toolbar.Item>
         <Toolbar.Separator />
-        <Toolbar.Link href="#components">Components</Toolbar.Link>
+        <Toolbar.Link href="#main">Components</Toolbar.Link>
       </Toolbar.Root>
     </div>
   )
@@ -221,7 +221,7 @@ export default function ToolbarStates() {
         <Toolbar.Item loading>Saving</Toolbar.Item>
         <Toolbar.Separator />
         <Toolbar.Item disabled>Disabled</Toolbar.Item>
-        <Toolbar.Link href="#components">Components</Toolbar.Link>
+        <Toolbar.Link href="#main">Components</Toolbar.Link>
       </Toolbar.Root>
     </div>
   )

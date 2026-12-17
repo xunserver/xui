@@ -14,6 +14,7 @@ const p2Copy = {
       title: '\u5df2\u4fdd\u5b58',
       description: '\u901a\u77e5\u4f4d\u4e8e\u81ea\u5b9a\u4e49\u5bb9\u5668\u5185\u3002',
       containerLabel: '\u81ea\u5b9a\u4e49\u901a\u77e5\u5bb9\u5668',
+      providerLabel: '\u81ea\u5b9a\u4e49\u5bb9\u5668 \u2014 \u901a\u77e5',
     },
   en: {
       trigger: 'Notify in custom container',
@@ -23,6 +24,7 @@ const p2Copy = {
       title: 'Saved',
       description: 'The notification is inside the custom container.',
       containerLabel: 'Custom notification container',
+      providerLabel: 'Custom container \u2014 Notifications',
     },
 } as const
 
@@ -67,7 +69,7 @@ export default function ToastContainer() {
   const [container, setContainer] = useState<HTMLDivElement | null>(null)
   return (
     <div data-testid="example-toast-container">
-      <Toast.Provider max={2} duration={5000}>
+      <Toast.Provider max={2} duration={5000} label={t.providerLabel}>
         <ContainerButtons />
         <div
           ref={setContainer}

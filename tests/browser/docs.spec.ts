@@ -40,7 +40,8 @@ test.describe('docs site', () => {
           const target = (await link.boundingBox())!
           expect(target.x + target.width + 4).toBeLessThan(card.x + card.width)
           await link.press('Enter')
-          await expect(page).toHaveURL(/#components$/)
+          await expect(page).toHaveURL(/#main$/)
+          await expect(page.locator('#main')).toHaveCount(1)
           await link.click()
           expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
         })
@@ -150,12 +151,12 @@ test.describe('docs site', () => {
 
   test('serves every Chinese route as a real document', async ({ page }) => {
     await page.goto('/')
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('会描述自己的组件库')
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('为精密交互而设计')
     await expect(page.locator('.docs-prose pre code').first()).toContainText('# 应用入口')
     await expect(page.locator('.docs-prose pre code').first()).toContainText('保存更改')
 
     await page.goto('/components/')
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('全部组件')
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('组件')
     await expect(page.getByTestId('category-actions')).toBeVisible()
     await expect(page.getByTestId('category-data-grid')).toBeVisible()
 
@@ -185,13 +186,13 @@ test.describe('docs site', () => {
 
   test('serves every English route as a real document', async ({ page }) => {
     await page.goto('/en/')
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('Components that describe themselves')
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Built for precision.')
     await expect(page.locator('.docs-prose pre code').first()).toContainText('# app entry')
     await expect(page.locator('.docs-prose pre code').first()).toContainText('Save changes')
     await expect(page.locator('.docs-prose pre code').first()).not.toContainText('应用入口')
 
     await page.goto('/en/components/')
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('All components')
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Components')
 
     await page.goto('/en/components/button/')
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Button')
@@ -362,7 +363,7 @@ test.describe('docs site', () => {
     await expect(page.locator('html')).toHaveAttribute('lang', 'en')
     await expect(page.locator('html')).toHaveAttribute('data-x-lang', 'en')
     await expect(page.getByRole('heading', { level: 1 })).toContainText(
-      'Components that describe themselves',
+      'Built for precision.',
     )
   })
 
@@ -377,16 +378,16 @@ test.describe('docs site', () => {
     await page.goto('/')
     await expect(page).toHaveURL(/\/en\/$/)
     await expect(page.getByRole('heading', { level: 1 })).toContainText(
-      'Components that describe themselves',
+      'Built for precision.',
     )
 
     await page.getByTestId('docs-language-toggle').click()
     await expect(page).toHaveURL(/\/$/)
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('会描述自己的组件库')
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('为精密交互而设计')
   })
 
   test('searches component navigation by Chinese and English keywords', async ({ page }) => {
-    await page.goto('/components/')
+    await page.goto('/components/button/')
     const search = page.getByTestId('docs-nav-search')
     await search.fill('按钮')
     await expect(page.getByTestId('nav-button')).toBeVisible()

@@ -3,14 +3,14 @@ import { Breadcrumb } from '@xunserver/xui'
 export default function BreadcrumbBasic() {
   return (
     <div data-testid="example-breadcrumb-basic">
-      <Breadcrumb.Root>
+      <Breadcrumb.Root aria-label="Breadcrumb: basic path">
         <Breadcrumb.List>
           <Breadcrumb.Item>
-            <Breadcrumb.Link href="#workspace">Workspace</Breadcrumb.Link>
+            <Breadcrumb.Link href="#main">Workspace</Breadcrumb.Link>
           </Breadcrumb.Item>
           <Breadcrumb.Separator>{'›'}</Breadcrumb.Separator>
           <Breadcrumb.Item>
-            <Breadcrumb.Link href="#strategies">Strategies</Breadcrumb.Link>
+            <Breadcrumb.Link href="#main">Strategies</Breadcrumb.Link>
           </Breadcrumb.Item>
           <Breadcrumb.Separator>{'›'}</Breadcrumb.Separator>
           <Breadcrumb.Item>

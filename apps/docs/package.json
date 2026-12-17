@@ -6,7 +6,7 @@
   "description": "Private XUI documentation site. Not published.",
   "scripts": {
     "dev": "node ../../scripts/docs/build.mjs && vite --host 127.0.0.1 --port 4190 --strictPort",
-    "build": "node ../../scripts/docs/build.mjs && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr --emptyOutDir && node ../../scripts/docs/prerender.mjs",
+    "build": "node ../../scripts/docs/build-site.mjs",
     "preview": "vite preview --host 127.0.0.1 --port 4190 --strictPort",
     "typecheck": "tsc -p tsconfig.json --pretty false"
   },

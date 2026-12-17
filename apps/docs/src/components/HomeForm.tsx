@@ -5,6 +5,7 @@ import { routePath, type Lang } from '../router'
 
 const copy = {
   zh: {
+    group: '表单校验',
     title: '通知设置',
     email: '电子邮箱',
     description: '填写邮箱并提交，试用表单校验。',
@@ -14,6 +15,7 @@ const copy = {
     docs: '查看表单域文档',
   },
   en: {
+    group: 'Form validation',
     title: 'Notification settings',
     email: 'Email address',
     description: 'Enter an email and submit to try form validation.',
@@ -40,10 +42,21 @@ export function HomeForm({ lang }: { lang: Lang }) {
   }
 
   return (
-    <section className="docs-home-demo" aria-labelledby="docs-home-demo-title">
-      <header className="docs-home-demo-header">
-        <h2 id="docs-home-demo-title">{strings.title}</h2>
-        <span aria-hidden="true"><code>Field</code> <code>Input</code> <code>Button</code></span>
+    <section
+      className="x-home-form docs-home-demo"
+      aria-labelledby="docs-home-demo-title"
+      data-testid="home-form"
+    >
+      <header className="x-home-form-header">
+        <p className="x-home-card-kicker">{strings.group}</p>
+        <div className="x-home-form-heading">
+          <h2 id="docs-home-demo-title">{strings.title}</h2>
+          <span className="x-home-form-tags" aria-hidden="true">
+            <code>Field</code>
+            <code>Input</code>
+            <code>Button</code>
+          </span>
+        </div>
       </header>
       <form noValidate onSubmit={submit}>
         <Field.Root required invalid={status === 'invalid'}>
@@ -59,16 +72,26 @@ export function HomeForm({ lang }: { lang: Lang }) {
           <Field.Description>{strings.description}</Field.Description>
           <Field.Error>{strings.error}</Field.Error>
         </Field.Root>
-        <div className="docs-home-demo-actions">
-          <Button type="submit" variant="primary">{strings.save}</Button>
-          <p role="status">{status === 'saved' ? strings.saved : ''}</p>
+        <div className="x-home-form-actions">
+          <Button type="submit" variant="primary" size="md">
+            {strings.save}
+          </Button>
+          <p className="x-home-form-status" role="status">
+            {status === 'saved' ? strings.saved : ''}
+          </p>
           <span className="docs-visually-hidden" aria-live="polite">
             {status === 'invalid' ? strings.error : ''}
           </span>
         </div>
       </form>
-      <footer className="docs-home-demo-footer">
-        <a href={siteHref(routePath({ lang, kind: 'component', slug: 'field' }))}>{strings.docs} <span aria-hidden="true">↗</span></a>
+      <footer className="x-home-form-footer">
+        <a
+          className="x-home-card-link"
+          data-x-highlight-link
+          href={siteHref(routePath({ lang, kind: 'component', slug: 'field' }))}
+        >
+          {strings.docs} <span aria-hidden="true">↗</span>
+        </a>
       </footer>
     </section>
   )

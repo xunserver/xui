@@ -45,6 +45,7 @@ export default function PaginationTable() {
         page={page}
         pageCount={Math.ceil(records.length / PAGE_SIZE)}
         onPageChange={setPage}
+        label="Pagination: records table"
       />
     </div>
   )

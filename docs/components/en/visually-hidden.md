@@ -18,7 +18,7 @@ examples:
 propDefaults: {}
 a11y:
   keyboard:
-    - keys: Does not change order
+    - keys: Order preserved
       description: Focusable elements inside remain in the tab order.
   notes:
     - Hidden only from sight; focusable children remain in the focus order.

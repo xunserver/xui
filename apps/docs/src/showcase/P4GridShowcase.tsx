@@ -21,6 +21,8 @@ import {
   type DataGridSort,
   type DataGridState,
 } from '@xunserver/xui/data-grid'
+import { componentPath, manifest } from '../docs'
+import { siteHref } from '../base'
 import type { Lang } from '../router'
 import {
   P4_BASIC_ROWS,
@@ -34,7 +36,6 @@ import {
   type P4StatusKey,
   type P4StressRow,
 } from './p4-grid-data'
-import './P4GridShowcase.css'
 
 const numberFormat = new Intl.NumberFormat('en-US')
 const amountFormat = new Intl.NumberFormat('en-US', {
@@ -67,7 +68,29 @@ function formatSigned(value: unknown): string {
 
 const copy = {
   zh: {
+    lang: 'zh' as const,
     eyebrow: 'XUI 2.0 · P4',
+    links: { docs: 'DataGrid 文档', guide: 'DataGrid 指南', source: '示例源码' },
+    nav: {
+      label: '场景入口',
+      basic: '基础样板',
+      columns: '列定义',
+      controlled: '受控状态',
+      realtime: '实时数据',
+      manual: '手动排序',
+      stress: '压力样板',
+      back: '场景导航',
+    },
+    terminal: {
+      link: '体验模拟交易终端',
+      full: '打开全窗口终端',
+      note: '终端是本地模拟环境，不连接真实市场或券商。',
+    },
+    controls: {
+      rowHeight: '行高',
+      selectionMode: '选择模式',
+      code: '当前配置代码',
+    },
     title: '高密度数据网格',
     lede: '场景 A：真实公开包 DataGrid 的 8 列基础、独立与 Panel 对比、固定行高、容器宽度、数据量、列定义、选择状态、排序、受控、固定列、长标题、主题与实时更新。',
     jumpStress: '进入 100000 × 12 压力场景',
@@ -108,7 +131,7 @@ const copy = {
       title: '8 列基础矩阵',
       lede: 'ID 100 / 名称 160 / 状态 100 / 数量 90 / 价格 100 / 金额 130 / 更新时间 120 / 操作 80；10 条确定性行包含 0、正负、空值与长名称。',
       label: '基础数据网格',
-      status: (rows: number, selected: number) => `${rows} 行 · 已选 ${selected} 行 · 行高 32px`,
+      status: (rows: number, selected: number, rowHeight: number) => `${rows} 行 · 已选 ${selected} 行 · 行高 ${rowHeight}px`,
     },
     panel: {
       title: '独立 Grid 与 Panel 内 Grid',
@@ -281,7 +304,29 @@ const copy = {
     },
   },
   en: {
+    lang: 'en' as const,
     eyebrow: 'XUI 2.0 · P4',
+    links: { docs: 'DataGrid docs', guide: 'DataGrid guide', source: 'Example source' },
+    nav: {
+      label: 'Scene links',
+      basic: 'Basic',
+      columns: 'Columns',
+      controlled: 'Controlled',
+      realtime: 'Realtime',
+      manual: 'Manual sorting',
+      stress: 'Stress',
+      back: 'Scene menu',
+    },
+    terminal: {
+      link: 'View simulated terminal',
+      full: 'Open full-window terminal',
+      note: 'The terminal is a local simulation and never connects to a real market or broker.',
+    },
+    controls: {
+      rowHeight: 'Row height',
+      selectionMode: 'Selection mode',
+      code: 'Current config code',
+    },
     title: 'High-density data grid',
     lede: 'Scene A: public-package DataGrid with the 8-column baseline, standalone vs Panel, fixed row heights, container widths, datasets, columns, selection states, sorting, controlled state, pinning, long headers, themes, and realtime updates.',
     jumpStress: 'Open the 100000 × 12 stress scene',
@@ -322,7 +367,7 @@ const copy = {
       title: '8-column baseline',
       lede: 'ID 100 / Name 160 / Status 100 / Quantity 90 / Price 100 / Amount 130 / Updated 120 / Action 80; ten deterministic rows cover zero, positive/negative, empty values, and long names.',
       label: 'Basic data grid',
-      status: (rows: number, selected: number) => `${rows} rows · ${selected} selected · rowHeight 32px`,
+      status: (rows: number, selected: number, rowHeight: number) => `${rows} rows · ${selected} selected · rowHeight ${rowHeight}px`,
     },
     panel: {
       title: 'Standalone Grid vs Grid in Panel',
@@ -506,12 +551,92 @@ function actionLabel(t: Copy, action: P4ActionKey): string {
   return t.actions[action]
 }
 
-function blockHeader(id: string, title: string, lede: string) {
+type P4ExampleId = 'basic' | 'columns' | 'controlled' | 'realtime' | 'manual-sorting'
+
+const dataGridComponent = manifest.components.find((component) => component.slug === 'data-grid')
+
+function p4SampleLinks(lang: Lang, exampleId: P4ExampleId) {
+  const docs =
+    dataGridComponent === undefined
+      ? siteHref(lang === 'en' ? '/en/components/data-grid/' : '/components/data-grid/')
+      : siteHref(componentPath(dataGridComponent, lang))
+  const guide = siteHref(lang === 'en' ? '/en/guides/data-grid/' : '/guides/data-grid/')
+  const example =
+    dataGridComponent?.examples.find((entry) => entry.id === exampleId) ??
+    dataGridComponent?.examples[0]
+  const source = example === undefined ? docs : siteHref(`/${example.publishedPath}`)
+  return { docs, guide, source }
+}
+
+function P4Links({ t, exampleId }: { t: Copy; exampleId: P4ExampleId }) {
+  const links = p4SampleLinks(t.lang, exampleId)
+  return (
+    <div className="x-grid-links">
+      <a data-x-p4-link="docs" href={links.docs}>
+        {t.links.docs}
+      </a>
+      <a data-x-p4-link="guide" href={links.guide}>
+        {t.links.guide}
+      </a>
+      <a data-x-p4-link="source" href={links.source}>
+        {t.links.source}
+      </a>
+    </div>
+  )
+}
+
+function blockHeader(
+  id: string,
+  title: string,
+  lede: string,
+  t: Copy,
+  exampleId: P4ExampleId = 'basic',
+) {
   return (
     <header className="p4-grid-block-header">
       <h3 id={`${id}-title`}>{title}</h3>
       <p>{lede}</p>
+      <div className="x-grid-header-row">
+        <P4Links t={t} exampleId={exampleId} />
+        <a className="x-grid-header-back" href="#grid-scene-nav">
+          {t.nav.back}
+        </a>
+      </div>
     </header>
+  )
+}
+
+function SceneNav({ t }: { t: Copy }) {
+  const items: ReadonlyArray<{
+    key: 'basic' | 'columns' | 'controlled' | 'realtime' | 'manual' | 'stress'
+    href: string
+  }> = [
+    { key: 'basic', href: '#grid-basic' },
+    { key: 'columns', href: '#grid-columns' },
+    { key: 'controlled', href: '#grid-controlled' },
+    { key: 'realtime', href: '#grid-realtime' },
+    { key: 'manual', href: '#grid-manual' },
+    { key: 'stress', href: '#grid-stress' },
+  ]
+  return (
+    <nav
+      className="x-grid-subnav"
+      id="grid-scene-nav"
+      data-testid="p4-grid-subnav"
+      aria-label={t.nav.label}
+    >
+      <span className="x-grid-subnav-label">{t.nav.label}</span>
+      {items.map((item) => (
+        <a
+          key={item.key}
+          className="x-grid-subnav-link"
+          data-testid={`p4-nav-${item.key}`}
+          href={item.href}
+        >
+          {t.nav[item.key]}
+        </a>
+      ))}
+    </nav>
   )
 }
 
@@ -529,7 +654,7 @@ function LiveNumber({ value }: { value: number }) {
     <span
       key={flash}
       className={flash > 0 ? 'p4-grid-live-value' : undefined}
-      data-flash={flash > 0 ? '' : undefined}
+      data-x-flash={flash > 0 ? '' : undefined}
     >
       {text}
     </span>
@@ -606,6 +731,8 @@ function useBasicColumns(t: Copy, actionPrefix = 'p4-grid-basic'): DataGridColum
 function BasicDemo({ t }: { t: Copy }) {
   const columns = useBasicColumns(t)
   const [selectedCount, setSelectedCount] = useState(0)
+  const [rowHeight, setRowHeight] = useState<24 | 28 | 32 | 40>(32)
+  const [selectionMode, setSelectionMode] = useState<'none' | 'single' | 'multiple'>('multiple')
   const rows = useMemo(
     () =>
       P4_BASIC_ROWS.map((row) =>
@@ -617,9 +744,61 @@ function BasicDemo({ t }: { t: Copy }) {
       ),
     [t],
   )
+  const configCode = `import { DataGrid, type DataGridColumn } from '@xunserver/xui/data-grid'
+
+export function Example() {
   return (
-    <div className="p4-grid-block" data-testid="p4-grid-basic-block">
-      {blockHeader('p4-grid-basic', t.basic.title, t.basic.lede)}
+    <DataGrid
+      aria-label="${t.basic.label}"
+      rows={rows}
+      columns={columns}
+      getRowId={(row) => row.id}
+      getRowLabel={(row) => \`\${row.id} \${row.name}\`}
+      height={360}
+      rowHeight={${rowHeight}}
+      selectionMode="${selectionMode}"
+    />
+  )
+}`
+  return (
+    <div id="grid-basic" className="p4-grid-block" data-testid="p4-grid-basic-block">
+      {blockHeader('p4-grid-basic', t.basic.title, t.basic.lede, t, 'basic')}
+      <div className="p4-grid-controls">
+        <div className="p4-grid-inline-group" role="group" aria-label={t.controls.rowHeight}>
+          <span className="p4-grid-inline-label">{t.controls.rowHeight}</span>
+          {([24, 28, 32, 40] as const).map((value) => (
+            <Button
+              key={value}
+              size="xs"
+              variant={rowHeight === value ? 'primary' : 'outline'}
+              aria-pressed={rowHeight === value}
+              data-testid={`p4-basic-rowheight-${value}`}
+              onClick={() => setRowHeight(value)}
+            >
+              {value}px
+            </Button>
+          ))}
+        </div>
+        <div className="p4-grid-inline-group" role="group" aria-label={t.controls.selectionMode}>
+          <span className="p4-grid-inline-label">{t.controls.selectionMode}</span>
+          {(['none', 'single', 'multiple'] as const).map((value) => (
+            <Button
+              key={value}
+              size="xs"
+              variant={selectionMode === value ? 'primary' : 'outline'}
+              aria-pressed={selectionMode === value}
+              data-testid={`p4-basic-mode-${value}`}
+              onClick={() => setSelectionMode(value)}
+            >
+              {value === 'none'
+                ? t.selection.none
+                : value === 'single'
+                  ? t.selection.single
+                  : t.selection.multiple}
+            </Button>
+          ))}
+        </div>
+      </div>
       <div style={{ height: 360 }}>
         <DataGrid
           data-testid="p4-grid-basic"
@@ -627,15 +806,22 @@ function BasicDemo({ t }: { t: Copy }) {
           rows={rows}
           columns={columns}
           getRowId={(row) => row.id}
-          getRowLabel={(row) => `${row.id} ${row.name} ${statusLabel(t, row.status)}`}
+          getRowLabel={(row) => `${row.id} ${row.name}`}
           height={360}
-          selectionMode="multiple"
+          rowHeight={rowHeight}
+          selectionMode={selectionMode}
           onStateChange={(state) => setSelectedCount(state.rowSelection.length)}
         />
       </div>
       <output className="p4-grid-status" data-testid="p4-grid-basic-status">
-        {t.basic.status(rows.length, selectedCount)}
+        {t.basic.status(rows.length, selectedCount, rowHeight)}
       </output>
+      <div className="x-grid-config">
+        <span className="x-grid-config-label">{t.controls.code}</span>
+        <pre className="x-grid-config-code" tabIndex={0} data-testid="p4-grid-basic-code">
+          <code>{configCode}</code>
+        </pre>
+      </div>
     </div>
   )
 }
@@ -668,7 +854,7 @@ function PanelCompareDemo({ t }: { t: Copy }) {
   )
   return (
     <div className="p4-grid-block" data-testid="p4-grid-panel-block">
-      {blockHeader('p4-grid-panel', t.panel.title, t.panel.lede)}
+      {blockHeader('p4-grid-panel', t.panel.title, t.panel.lede, t, 'basic')}
       <div className="p4-grid-panel-compare">
         <div className="p4-grid-panel-card" data-testid="p4-grid-standalone-frame">
           <strong>{t.panel.standalone}</strong>
@@ -730,7 +916,7 @@ function RowHeightDemo({ t }: { t: Copy }) {
   )
   return (
     <div className="p4-grid-block" data-testid="p4-grid-rowheight-block">
-      {blockHeader('p4-grid-rowheight', t.rowHeight.title, t.rowHeight.lede)}
+      {blockHeader('p4-grid-rowheight', t.rowHeight.title, t.rowHeight.lede, t, 'basic')}
       <div className="p4-grid-rowheight-grid">
         {[24, 28, 32, 40].map((height) => (
           <div className="p4-grid-rowheight-card" key={height}>
@@ -806,7 +992,7 @@ function WidthDemo({ t }: { t: Copy }) {
 
   return (
     <div className="p4-grid-block" data-testid="p4-grid-width-block">
-      {blockHeader('p4-grid-width', t.width.title, t.width.lede)}
+      {blockHeader('p4-grid-width', t.width.title, t.width.lede, t, 'basic')}
       <div className="p4-grid-controls">
         {widths.map((width) => (
           <Button
@@ -840,8 +1026,8 @@ function WidthDemo({ t }: { t: Copy }) {
         <div
           className="p4-grid-width-stage"
           data-testid="p4-grid-width-stage"
-          data-requested-width={requested}
-          data-height-mode={heightMode}
+          data-x-requested-width={requested}
+          data-x-height-mode={heightMode}
           style={{ width: `${requested}px`, height: 200 }}
         >
           <DataGrid
@@ -899,7 +1085,7 @@ function DatasetDemo({ t }: { t: Copy }) {
   )
   return (
     <div className="p4-grid-block" data-testid="p4-grid-dataset-block">
-      {blockHeader('p4-grid-dataset', t.datasets.title, t.datasets.lede)}
+      {blockHeader('p4-grid-dataset', t.datasets.title, t.datasets.lede, t, 'basic')}
       <div className="p4-grid-controls">
         {counts.map((value) => (
           <Button
@@ -982,7 +1168,7 @@ function AriaDemo({ t }: { t: Copy }) {
   )
   return (
     <div className="p4-grid-block" data-testid="p4-grid-aria-block">
-      {blockHeader('p4-grid-aria', t.aria.title, t.aria.lede)}
+      {blockHeader('p4-grid-aria', t.aria.title, t.aria.lede, t, 'basic')}
       <div className="p4-grid-controls">
         <Button
           size="xs"
@@ -1101,11 +1287,12 @@ function ColumnsDemo({ t }: { t: Copy }) {
   return (
     <div
       ref={blockRef}
+      id="grid-columns"
       className="p4-grid-block"
       data-testid="p4-grid-columns-block"
-      data-narrow-pinning-limited={narrowPinningLimited ? 'true' : 'false'}
+      data-x-narrow-pinning-limited={narrowPinningLimited ? 'true' : 'false'}
     >
-      {blockHeader('p4-grid-columns', t.columnsBlock.title, t.columnsBlock.lede)}
+      {blockHeader('p4-grid-columns', t.columnsBlock.title, t.columnsBlock.lede, t, 'columns')}
       <div className="p4-grid-controls">
         <DropdownMenu.Root>
           <DropdownMenu.Trigger
@@ -1281,7 +1468,7 @@ function LongHeaderDemo({ t }: { t: Copy }) {
   )
   return (
     <div className="p4-grid-block" data-testid="p4-grid-long-header-block">
-      {blockHeader('p4-grid-long-header', t.longHeader.title, t.longHeader.lede)}
+      {blockHeader('p4-grid-long-header', t.longHeader.title, t.longHeader.lede, t, 'columns')}
       <div style={{ height: 240 }}>
         <DataGrid
           data-testid="p4-grid-long-header"
@@ -1350,7 +1537,7 @@ function SelectionDemo({ t }: { t: Copy }) {
   )
   return (
     <div className="p4-grid-block" data-testid="p4-grid-selection-block">
-      {blockHeader('p4-grid-selection', t.selection.title, t.selection.lede)}
+      {blockHeader('p4-grid-selection', t.selection.title, t.selection.lede, t, 'controlled')}
       <div className="p4-grid-selection-modes">
         {(
           [
@@ -1464,9 +1651,15 @@ function ManualSortDemo({ t }: { t: Copy }) {
     })
   }, [applySorting, baseRows, sorting])
   return (
-    <div className="p4-grid-subblock" data-testid="p4-grid-manual-block">
+    <div id="grid-manual" className="p4-grid-subblock" data-testid="p4-grid-manual-block">
       <strong>{t.sort.manualLabel}</strong>
       <p className="p4-grid-note">{t.sort.manualStatus}</p>
+      <div className="x-grid-header-row">
+        <P4Links t={t} exampleId="manual-sorting" />
+        <a className="x-grid-header-back" href="#grid-scene-nav">
+          {t.nav.back}
+        </a>
+      </div>
       <div className="p4-grid-controls">
         <Button
           size="xs"
@@ -1543,7 +1736,7 @@ function SortDemo({ t }: { t: Copy }) {
   )
   return (
     <div className="p4-grid-block" data-testid="p4-grid-sort-block">
-      {blockHeader('p4-grid-sort', t.sort.title, t.sort.lede)}
+      {blockHeader('p4-grid-sort', t.sort.title, t.sort.lede, t, 'manual-sorting')}
       <div style={{ height: 300 }}>
         <DataGrid
           data-testid="p4-grid-sort"
@@ -1591,8 +1784,8 @@ function ControlledDemo({ t }: { t: Copy }) {
   const [partialSorting, setPartialSorting] = useState<readonly DataGridSort[]>([])
   const [partialSelected, setPartialSelected] = useState(0)
   return (
-    <div className="p4-grid-block" data-testid="p4-grid-controlled-block">
-      {blockHeader('p4-grid-controlled', t.controlled.title, t.controlled.lede)}
+    <div id="grid-controlled" className="p4-grid-block" data-testid="p4-grid-controlled-block">
+      {blockHeader('p4-grid-controlled', t.controlled.title, t.controlled.lede, t, 'controlled')}
       <div className="p4-grid-controls">
         <Button
           size="xs"
@@ -1758,7 +1951,7 @@ function ThemeDemo({ t }: { t: Copy }) {
   }
   return (
     <div className="p4-grid-block" data-testid="p4-grid-theme-block">
-      {blockHeader('p4-grid-theme', t.theme.title, t.theme.lede)}
+      {blockHeader('p4-grid-theme', t.theme.title, t.theme.lede, t, 'basic')}
       <div className="p4-grid-theme-grid">
         <div className="p4-grid-theme-card">
           <strong>{t.theme.officialLabel}</strong>
@@ -1839,8 +2032,8 @@ function RealtimeDemoA({ t }: { t: Copy }) {
     mode === 'live' ? t.realtime.modeLive : mode === 'paused' ? t.realtime.modePaused : t.realtime.modeStatic
   const tracked = store.peek('row-00000', 'price').toFixed(2)
   return (
-    <div className="p4-grid-block" data-testid="p4-grid-realtime-block">
-      {blockHeader('p4-grid-realtime', t.realtime.title, t.realtime.lede)}
+    <div id="grid-realtime" className="p4-grid-block" data-testid="p4-grid-realtime-block">
+      {blockHeader('p4-grid-realtime', t.realtime.title, t.realtime.lede, t, 'realtime')}
       <div className="p4-grid-controls">
         <Button
           size="xs"
@@ -1881,7 +2074,7 @@ function RealtimeDemoA({ t }: { t: Copy }) {
         >
           {t.realtime.snapshot}
         </Button>
-        <output className="p4-grid-status" data-testid="p4-grid-rt-status" data-version={version}>
+        <output className="p4-grid-status" data-testid="p4-grid-rt-status" data-x-version={version}>
           {t.realtime.status(modeLabel, store.stats().activeKeys, store.stats().ticks, tracked)}
         </output>
       </div>
@@ -2301,10 +2494,24 @@ function StressScene({ t }: { t: Copy }) {
 
 type ShowcaseSection = 'none' | 'grid' | 'grid-stress'
 
+const GRID_SCENE_IDS = [
+  'grid-basic',
+  'grid-columns',
+  'grid-controlled',
+  'grid-realtime',
+  'grid-manual',
+] as const
+
+const GRID_SCENE_ANCHORS = new Set([
+  '#grid',
+  ...GRID_SCENE_IDS.map((id) => `#${id}`),
+  '#grid-scene-nav',
+])
+
 function sectionFromHash(): ShowcaseSection {
   if (typeof window === 'undefined') return 'none'
   if (window.location.hash === '#grid-stress') return 'grid-stress'
-  if (window.location.hash === '#grid') return 'grid'
+  if (GRID_SCENE_ANCHORS.has(window.location.hash)) return 'grid'
   return 'none'
 }
 
@@ -2317,7 +2524,7 @@ function useShowcaseSection() {
     const fromHash = () => {
       const hash = window.location.hash
       if (hash === '#grid-stress') return 'grid-stress' as const
-      if (hash === '#grid') return 'grid' as const
+      if (GRID_SCENE_ANCHORS.has(hash)) return 'grid' as const
       return null
     }
     const onHashChange = () => {
@@ -2377,6 +2584,27 @@ export function P4GridShowcase({ lang }: { lang: Lang }) {
             {t.jumpStress}
           </a>
         </header>
+        <SceneNav t={t} />
+        <div className="x-grid-scene-meta">
+          <P4Links t={t} exampleId="basic" />
+          <div className="x-grid-terminal">
+            <a
+              data-testid="p4-terminal-link"
+              href={siteHref(lang === 'en' ? '/en/live-demo/' : '/live-demo/')}
+            >
+              {t.terminal.link}
+            </a>
+            <a
+              data-testid="p4-full-terminal-link"
+              href={siteHref('/demo/')}
+              target="_blank"
+              rel="noreferrer"
+            >
+              {t.terminal.full}
+            </a>
+            <p data-testid="p4-terminal-note">{t.terminal.note}</p>
+          </div>
+        </div>
         {active === 'grid' ? (
           <>
             <BasicDemo t={t} />
@@ -2393,7 +2621,13 @@ export function P4GridShowcase({ lang }: { lang: Lang }) {
             <ThemeDemo t={t} />
             <RealtimeDemoA t={t} />
           </>
-        ) : null}
+        ) : (
+          <span aria-hidden="true">
+            {GRID_SCENE_IDS.map((id) => (
+              <span key={id} id={id} />
+            ))}
+          </span>
+        )}
       </section>
       <section
         ref={stressRef}
@@ -2410,6 +2644,9 @@ export function P4GridShowcase({ lang }: { lang: Lang }) {
             {t.navBack}
           </a>
         </header>
+        <div className="x-grid-scene-meta">
+          <P4Links t={t} exampleId="realtime" />
+        </div>
         {active === 'grid-stress' ? <StressScene t={t} /> : null}
       </section>
     </>

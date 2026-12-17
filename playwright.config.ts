@@ -6,7 +6,7 @@ const ports = portsForOffset(offset)
 const reuseExistingServer = process.env.X_REUSE_SERVERS === '1'
 
 const docsSpecPattern =
-  /docs(?:-visual|-a11y|-forms|-p2-overlays|-p3-[a-z-]+|-p4-[a-z-]+|-overlays|-showcase)?\.spec\.ts/
+  /docs(?:-visual|-a11y|-forms|-p2-overlays|-p3-[a-z-]+|-p4-[a-z-]+|-p5-[a-z0-9-]+|-overlays|-showcase)?\.spec\.ts/
 
 const docsOnly =
   process.argv.includes('--project=docs') ||

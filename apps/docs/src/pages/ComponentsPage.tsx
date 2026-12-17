@@ -1,126 +1,316 @@
+import { useMemo, useRef, useState, type FormEvent, type KeyboardEvent } from 'react'
+import { Button, EmptyState, Input } from '@xunserver/xui'
 import {
+  CATEGORY_LABELS,
   componentPath,
   componentsByCategory,
-  coreComponentCount,
   localizedName,
   localizedSummary,
   manifest,
+  searchComponents,
+  siteFacts,
+  type DocComponent,
 } from '../docs'
-import { StatusBadge } from '../components/StatusBadge'
 import { siteHref } from '../base'
+import { StatusBadge } from '../components/StatusBadge'
 import { ui } from '../i18n'
 import type { Lang } from '../router'
+import { catalogCopy } from './brand/catalog-copy'
+import { CatalogPreview } from './brand/CatalogPreview'
 
-const copy: Record<
-  Lang,
-  {
-    core: string
-    entries: string
-    themes: string
-    tokens: string
-    examples: (count: number) => string
-    categories: Record<string, string>
+interface CatalogGroup {
+  category: string
+  label: string
+  description: string
+  components: DocComponent[]
+}
+
+function buildCatalogGroups(lang: Lang): CatalogGroup[] {
+  const copy = catalogCopy[lang]
+  const base: CatalogGroup[] = componentsByCategory(lang).map((group) => ({
+    category: group.category,
+    label: group.label,
+    description: copy.categories[group.category] ?? copy.categoryFallback,
+    components: group.components,
+  }))
+  const known = new Set(base.map((group) => group.category))
+  const extras = new Map<string, DocComponent[]>()
+  for (const component of manifest.components) {
+    if (known.has(component.category)) continue
+    const list = extras.get(component.category) ?? []
+    list.push(component)
+    extras.set(component.category, list)
   }
-> = {
-  zh: {
-    core: 'Core 组件',
-    entries: '文档条目',
-    themes: '官方主题',
-    tokens: '语义令牌',
-    examples: (count) => `${count} 个示例`,
-    categories: {
-      actions: '触发操作、组合按钮和保持按下状态。',
-      forms: '输入、选择、勾选与日期控件共享同一套状态模型。',
-      overlay: '浮层、菜单和需要焦点管理的临时界面。',
-      navigation: '在页面与内容层级之间移动。',
-      feedback: '把系统状态、进度和结果告诉用户。',
-      display: '呈现结构化内容和只读信息。',
-      desktop: '面向桌面工作区的布局与容器。',
-      data: '以行和列组织大量数据。',
-      utility: '为布局和无障碍提供的小型工具。',
-      'data-grid': '独立的 beta 虚拟化数据网格。',
-    },
-  },
-  en: {
-    core: 'Core components',
-    entries: 'Documented entries',
-    themes: 'Official themes',
-    tokens: 'Semantic tokens',
-    examples: (count) => `${count} ${count === 1 ? 'example' : 'examples'}`,
-    categories: {
-      actions: 'Trigger work, join buttons, and hold pressed state.',
-      forms: 'Inputs, choices, toggles, and dates share one state model.',
-      overlay: 'Floating surfaces, menus, and focus-managed temporary UI.',
-      navigation: 'Move between pages and content levels.',
-      feedback: 'Tell users about system state, progress, and results.',
-      display: 'Present structured content and read-only information.',
-      desktop: 'Layouts and containers for desktop workspaces.',
-      data: 'Organize large data sets into rows and columns.',
-      utility: 'Small helpers for layout and accessibility.',
-      'data-grid': 'The separate beta virtualized data grid.',
-    },
-  },
+  for (const [category, components] of extras) {
+    base.push({
+      category,
+      label: CATEGORY_LABELS[lang][category] ?? category,
+      description: copy.categories[category] ?? copy.categoryFallback,
+      components,
+    })
+  }
+  return base
 }
 
 export function ComponentsPage({ lang }: { lang: Lang }) {
   const strings = ui(lang)
-  const groups = componentsByCategory(lang)
-  const labels = copy[lang]
+  const copy = catalogCopy[lang]
+  const allGroups = useMemo(() => buildCatalogGroups(lang), [lang])
+  const [query, setQuery] = useState('')
+  const inputRef = useRef<HTMLInputElement>(null)
+  const resultsRef = useRef<HTMLDivElement>(null)
+  const trimmedQuery = query.trim()
+  const searching = trimmedQuery.length > 0
+
+  const visibleGroups = useMemo(() => {
+    if (!searching) return allGroups
+    const matches = new Set(
+      searchComponents(query, lang, manifest.components).map((component) => component.slug),
+    )
+    return allGroups
+      .map((group) => ({
+        ...group,
+        components: group.components.filter((component) => matches.has(component.slug)),
+      }))
+      .filter((group) => group.components.length > 0)
+  }, [allGroups, lang, query, searching])
+
+  const resultCount = visibleGroups.reduce(
+    (total, group) => total + group.components.length,
+    0,
+  )
+
+  const focusResult = (toEnd: boolean) => {
+    const links = Array.from(
+      resultsRef.current?.querySelectorAll<HTMLAnchorElement>('a[data-x-catalog-link]') ?? [],
+    )
+    if (links.length === 0) return false
+    const target = toEnd ? links[links.length - 1] : links[0]
+    target?.focus()
+    return true
+  }
+
+  const clearSearch = () => {
+    setQuery('')
+    inputRef.current?.focus()
+  }
+
+  const submitSearch = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    if (!searching) return
+    const first = resultsRef.current?.querySelector<HTMLAnchorElement>('a[data-x-catalog-link]')
+    first?.click()
+  }
+
+  const onInputKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
+    if (event.key === 'Escape') {
+      if (query.length > 0) {
+        event.preventDefault()
+        clearSearch()
+      }
+      return
+    }
+    if (!searching) return
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      if (focusResult(event.key === 'ArrowUp')) event.preventDefault()
+    }
+  }
+
+  const onResultsKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    const active = document.activeElement
+    if (!(active instanceof HTMLAnchorElement) || !active.hasAttribute('data-x-catalog-link')) {
+      return
+    }
+    if (event.key === 'Escape') {
+      if (query.length > 0) {
+        event.preventDefault()
+        clearSearch()
+      }
+      return
+    }
+    if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return
+    const links = Array.from(
+      resultsRef.current?.querySelectorAll<HTMLAnchorElement>('a[data-x-catalog-link]') ?? [],
+    )
+    const index = links.indexOf(active)
+    if (index < 0 || links.length === 0) return
+    event.preventDefault()
+    const nextIndex =
+      event.key === 'ArrowDown' ? (index + 1) % links.length : (index - 1 + links.length) % links.length
+    links[nextIndex]?.focus()
+  }
+
   return (
-    <article className="docs-page docs-index-page">
-      <header className="docs-index-intro">
-        <p className="docs-eyebrow">{strings.componentsEyebrow}</p>
-        <h1>{strings.componentsTitle}</h1>
-        <p className="docs-lede">{strings.componentsLede(coreComponentCount())}</p>
-        <div className="docs-index-stats">
-          <div>
-            <strong>{coreComponentCount()}</strong>
-            <span>{labels.core}</span>
+    <article className="docs-page docs-index-page x-catalog">
+      <header className="x-catalog-header">
+        <p className="docs-eyebrow x-catalog-eyebrow">{copy.eyebrow}</p>
+        <h1>{copy.title}</h1>
+        <p className="docs-lede x-catalog-lede">{copy.lede}</p>
+        <div className="x-catalog-meta docs-index-stats" data-testid="catalog-meta">
+          <div className="x-catalog-meta-item">
+            <span className="x-catalog-meta-label">{copy.meta.core}</span>
+            <strong data-testid="catalog-fact-core">{siteFacts.coreComponents}</strong>
           </div>
-          <div>
-            <strong>{manifest.components.length}</strong>
-            <span>{labels.entries}</span>
+          <div className="x-catalog-meta-item">
+            <span className="x-catalog-meta-label">{copy.meta.entries}</span>
+            <strong data-testid="catalog-fact-entries">{siteFacts.totalEntries}</strong>
           </div>
-          <div>
-            <strong>{manifest.themes.filter((theme) => theme.startsWith('trading-')).length}</strong>
-            <span>{labels.themes}</span>
+          <div className="x-catalog-meta-item">
+            <span className="x-catalog-meta-label">{copy.meta.themes}</span>
+            <strong data-testid="catalog-fact-themes">{siteFacts.officialThemes.length}</strong>
           </div>
-          <div>
-            <strong>{manifest.tokens.length}</strong>
-            <span>{labels.tokens}</span>
+          <div className="x-catalog-meta-item">
+            <span className="x-catalog-meta-label">{copy.meta.tokens}</span>
+            <strong data-testid="catalog-fact-tokens">{siteFacts.tokenCount}</strong>
           </div>
         </div>
       </header>
-      {groups.map((group) => (
-        <section className="docs-category" key={group.category} data-testid={`category-${group.category}`}>
-          <div className="docs-category-head">
-            <h2>
-              {group.label} <span className="docs-count">{group.components.length}</span>
-            </h2>
-            <p className="docs-category-desc">{labels.categories[group.category] ?? ''}</p>
+
+      <div className="x-catalog-tools">
+        <form className="x-catalog-search" role="search" onSubmit={submitSearch}>
+          <label htmlFor="catalog-search-input" className="x-catalog-search-label">
+            {strings.searchLabel}
+          </label>
+          <div className="x-catalog-search-row">
+            <Input
+              ref={inputRef}
+              id="catalog-search-input"
+              type="search"
+              className="x-catalog-search-input"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              onKeyDown={onInputKeyDown}
+              placeholder={strings.searchPlaceholder}
+              aria-describedby="catalog-search-status"
+              autoComplete="off"
+              spellCheck={false}
+              data-testid="catalog-search"
+            />
+            {query.length > 0 ? (
+              <Button
+                type="button"
+                variant="outline"
+                size="md"
+                onClick={clearSearch}
+                data-testid="catalog-search-clear"
+              >
+                {strings.clearSearch}
+              </Button>
+            ) : null}
           </div>
-          <ul className="docs-component-grid">
-            {group.components.map((component) => (
-              <li key={component.slug}>
-                <a href={siteHref(componentPath(component, lang))}>
-                  <span className="docs-component-card-top">
-                    <span className="docs-component-name">{localizedName(component, lang)}</span>
-                    <StatusBadge stability={component.stability} lang={lang} />
-                  </span>
-                  <span className="docs-component-summary">{localizedSummary(component, lang)}</span>
-                  <span className="docs-component-meta">
-                    <code>{component.importPath}</code>
-                    <span>{labels.examples(component.examples.length)}</span>
-                  </span>
-                </a>
-              </li>
+          <p
+            id="catalog-search-status"
+            className="x-catalog-search-status"
+            data-testid="catalog-search-status"
+            aria-live="polite"
+          >
+            {searching ? strings.searchResults(resultCount) : ''}
+          </p>
+        </form>
+
+        {visibleGroups.length > 0 ? (
+          <nav className="x-catalog-jumps" data-testid="catalog-jumps" aria-label={copy.jumpLabel}>
+            <span className="x-catalog-jumps-label">{copy.categoriesLabel}</span>
+            {visibleGroups.map((group) => (
+              <a
+                key={group.category}
+                className="x-catalog-jump"
+                href={`#category-${group.category}`}
+                data-testid={`catalog-jump-${group.category}`}
+              >
+                <span>{group.label}</span>
+                <span className="x-catalog-jump-count">{group.components.length}</span>
+              </a>
             ))}
-          </ul>
-        </section>
-      ))}
-      <p className="docs-muted">
-        {manifest.components.length} components · {manifest.tokens.length} tokens
-      </p>
+          </nav>
+        ) : null}
+      </div>
+
+      <div ref={resultsRef} className="x-catalog-results" onKeyDown={onResultsKeyDown}>
+        {visibleGroups.length > 0 ? (
+          visibleGroups.map((group) => (
+            <section
+              key={group.category}
+              id={`category-${group.category}`}
+              className="docs-category x-catalog-group"
+              data-testid={`category-${group.category}`}
+              aria-labelledby={`category-${group.category}-title`}
+            >
+              <div className="docs-category-head x-catalog-group-head">
+                <h2 id={`category-${group.category}-title`}>{group.label}</h2>
+                <span
+                  className="x-catalog-group-count"
+                  data-testid="catalog-group-count"
+                  aria-label={copy.componentCount(group.components.length)}
+                >
+                  {group.components.length}
+                </span>
+                <p className="docs-category-desc x-catalog-group-desc">{group.description}</p>
+              </div>
+              <ul
+                className="docs-component-grid x-catalog-grid"
+                data-testid={`catalog-grid-${group.category}`}
+              >
+                {group.components.map((component) => (
+                  <li key={component.slug} className="x-catalog-item">
+                    <a
+                      className="x-catalog-card"
+                      href={siteHref(componentPath(component, lang))}
+                      data-x-catalog-link
+                      data-x-component-slug={component.slug}
+                      data-x-stability={component.stability}
+                      data-testid={`catalog-item-${component.slug}`}
+                    >
+                      <div className="x-catalog-preview" aria-hidden="true">
+                        <CatalogPreview component={component} lang={lang} />
+                      </div>
+                      <div className="x-catalog-card-body">
+                        <div className="x-catalog-title-row">
+                          <span className="x-catalog-name">
+                            {localizedName(component, lang)}
+                          </span>
+                          {component.stability !== 'stable' ? (
+                            <StatusBadge
+                              stability={component.stability}
+                              lang={lang}
+                              testId="catalog-status"
+                            />
+                          ) : null}
+                        </div>
+                        <p className="x-catalog-summary">
+                          {localizedSummary(component, lang)}
+                        </p>
+                        <div className="x-catalog-card-meta">
+                          <code className="x-catalog-import">{component.importPath}</code>
+                          <span className="x-catalog-examples">
+                            {copy.examples(component.examples.length)}
+                          </span>
+                        </div>
+                      </div>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))
+        ) : (
+          <EmptyState.Root className="x-catalog-empty" data-testid="catalog-empty">
+            <EmptyState.Title>{copy.emptyTitle}</EmptyState.Title>
+            <EmptyState.Description>{copy.emptyBody}</EmptyState.Description>
+            <EmptyState.Actions>
+              <Button
+                type="button"
+                variant="outline"
+                size="md"
+                onClick={clearSearch}
+                data-testid="catalog-empty-clear"
+              >
+                {strings.clearSearch}
+              </Button>
+            </EmptyState.Actions>
+          </EmptyState.Root>
+        )}
+      </div>
     </article>
   )
 }

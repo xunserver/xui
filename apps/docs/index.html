@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" data-x-lang="zh" data-x-home="0" data-x-theme="trading-dark" data-x-density="default">
+<html lang="zh-CN" data-x-lang="zh" data-x-home="0" data-x-route="/" data-x-theme="trading-dark" data-x-density="default">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,6 +7,9 @@
       name="description"
       content="XUI 中文文档：公开 React 组件、生成的属性表、经过测试的示例，以及机器可读的组件清单。"
     />
+    <script>
+      document.documentElement.dataset.xJs = '1'
+    </script>
     <script>
       // Redirect home before the first paint when the remembered language
       // differs from the URL. Prerendered pages carry data-x-lang/home.
@@ -53,6 +56,356 @@
   </head>
   <body>
     <div id="root"></div>
+    <script>
+      // Keep the prerendered theme and density toggles consistent with the
+      // inline preferences restored in <head>, whether or not the client
+      // bundle can hydrate.
+      (function () {
+        try {
+          var root = document.documentElement
+          var toggle = document.querySelector('[data-testid="docs-theme-toggle"]')
+          if (toggle) {
+            var isLight = root.dataset.xTheme === 'trading-light'
+            var label = toggle.getAttribute(
+              isLight ? 'data-x-theme-next-dark' : 'data-x-theme-next-light',
+            )
+            var action = toggle.getAttribute('data-x-theme-action')
+            var text = toggle.querySelector('.x-site-toggle-label')
+            if (label && action && text) {
+              text.textContent = label
+              toggle.setAttribute('aria-label', label + ' — ' + action)
+              toggle.setAttribute('title', label + ' — ' + action)
+              toggle.setAttribute('aria-pressed', isLight ? 'true' : 'false')
+            }
+          }
+          var densityToggle = document.querySelector('[data-testid="docs-density-toggle"]')
+          if (densityToggle) {
+            var density = root.dataset.xDensity
+            if (density !== 'compact' && density !== 'comfortable') density = 'default'
+            var densityLabel = densityToggle.getAttribute('data-x-density-label-' + density)
+            var densityAction = densityToggle.getAttribute('data-x-density-action')
+            var densityText = densityToggle.querySelector('.x-site-toggle-label')
+            if (densityLabel && densityAction && densityText) {
+              densityText.textContent = densityLabel
+              densityToggle.setAttribute('aria-label', densityLabel + ' — ' + densityAction)
+              densityToggle.setAttribute('title', densityLabel + ' — ' + densityAction)
+            }
+          }
+        } catch (error) {
+          // Keep the static defaults if the DOM cannot be updated.
+        }
+      })()
+    </script>
+    <!-- x-demo-bootstrap:start -->
+    <script>
+      ;(function () {
+        var root = document.documentElement
+        var page = document.querySelector('[data-testid="demo-page"]')
+        if (!page) return
+        var status = document.querySelector('[data-testid="demo-status"]')
+        var stage = document.querySelector('[data-testid="demo-stage"]')
+        var frame = document.querySelector('[data-testid="demo-frame"]')
+        if (!status || !stage || !frame) return
+        var copy
+        try {
+          copy = JSON.parse(page.getAttribute('data-x-demo-copy') || '{}')
+        } catch (error) {
+          return
+        }
+        var controls = ['terminal-root', 'top-toolbar', 'app-shell', 'status-bar', 'order-buy']
+        var overlay = null
+        var activeSince = null
+        var ready = false
+        var timer = null
+        var slowTimer = null
+        var bootWatchTimer = null
+        var overallTimer = null
+        var observer = null
+        var observedDocument = null
+
+        function mainScriptElement() {
+          return document.querySelector(
+            'script[type="module"][src*="assets/main-"], script[type="module"][src*="/src/main"]',
+          )
+        }
+
+        function isMainScriptUrl(value) {
+          if (typeof value !== 'string' || value === '') return false
+          var script = mainScriptElement()
+          var main = script ? script.src : ''
+          if (!main) return false
+          var resolved
+          try {
+            resolved = new URL(value, window.location.href).href
+          } catch (error) {
+            return false
+          }
+          return resolved.split(/[?#]/)[0] === main.split(/[?#]/)[0]
+        }
+
+        function stopTimer() {
+          if (timer !== null) {
+            window.clearInterval(timer)
+            timer = null
+          }
+        }
+
+        function clearWatchdogs() {
+          if (slowTimer !== null) {
+            window.clearTimeout(slowTimer)
+            slowTimer = null
+          }
+          if (bootWatchTimer !== null) {
+            window.clearTimeout(bootWatchTimer)
+            bootWatchTimer = null
+          }
+          if (overallTimer !== null) {
+            window.clearTimeout(overallTimer)
+            overallTimer = null
+          }
+        }
+
+        function markFailure() {
+          if (root.dataset.xBooted === '1') return
+          clearWatchdogs()
+          root.dataset.xJs = 'failed'
+        }
+
+        function markClientRender() {
+          root.dataset.xClientRender = '1'
+        }
+
+        window.addEventListener(
+          'error',
+          function (event) {
+            if (root.dataset.xBooted === '1') return
+            var target = event.target
+            if (target && target.tagName === 'SCRIPT') {
+              if (isMainScriptUrl(target.getAttribute('src') || '')) markFailure()
+              return
+            }
+            if (
+              event !== null &&
+              typeof event === 'object' &&
+              typeof event.message === 'string' &&
+              isMainScriptUrl(event.filename)
+            ) {
+              markFailure()
+            }
+          },
+          true,
+        )
+
+        function scriptDownloaded() {
+          var script = mainScriptElement()
+          var src = script ? script.src : ''
+          if (!src || typeof performance === 'undefined' || !performance.getEntriesByType) {
+            return false
+          }
+          var entries = performance.getEntriesByType('resource')
+          for (var index = 0; index < entries.length; index += 1) {
+            if (entries[index].name === src && entries[index].responseEnd > 0) return true
+          }
+          return false
+        }
+
+        function watchMainScriptLoad() {
+          var script = mainScriptElement()
+          if (!script || script.__xDemoLoadWatched === true) return
+          script.__xDemoLoadWatched = true
+          script.addEventListener(
+            'load',
+            function () {
+              if (root.dataset.xBooted === '1') return
+              window.setTimeout(function () {
+                if (root.dataset.xBooted === '1') return
+                markFailure()
+              }, 150)
+            },
+            { once: true },
+          )
+        }
+
+        slowTimer = window.setTimeout(function () {
+          slowTimer = null
+          if (root.dataset.xBooted === '1' || root.dataset.xJs !== '1') return
+          watchMainScriptLoad()
+          if (!scriptDownloaded()) {
+            root.dataset.xJs = 'slow'
+            return
+          }
+          bootWatchTimer = window.setTimeout(function () {
+            bootWatchTimer = null
+            if (root.dataset.xBooted === '1' || root.dataset.xJs !== '1') return
+            markFailure()
+          }, 300)
+        }, 500)
+
+        overallTimer = window.setTimeout(function () {
+          overallTimer = null
+          if (root.dataset.xBooted === '1') return
+          markFailure()
+        }, 3000)
+
+        function isActive() {
+          return root.dataset.xBooted !== '1' && root.dataset.xJs === 'failed'
+        }
+
+        function frameDocument() {
+          try {
+            return frame.contentDocument
+          } catch (error) {
+            return null
+          }
+        }
+
+        function terminalReady() {
+          var doc = frameDocument()
+          if (!doc) return false
+          try {
+            for (var i = 0; i < controls.length; i += 1) {
+              if (!doc.querySelector('[data-testid="' + controls[i] + '"]')) return false
+            }
+            return true
+          } catch (error) {
+            return false
+          }
+        }
+
+        function clearOverlay() {
+          if (overlay && overlay.parentNode) overlay.parentNode.removeChild(overlay)
+          overlay = null
+        }
+
+        function setStatus(next, text) {
+          markClientRender()
+          root.dataset.xDemoPreStatus = next
+          stage.dataset.xStatus = next
+          status.dataset.xStatus = next
+          if (typeof text === 'string' && status.textContent !== text) status.textContent = text
+        }
+
+        function stopObserver() {
+          if (observer !== null) {
+            observer.disconnect()
+            observer = null
+          }
+          observedDocument = null
+        }
+
+        function attachObserver() {
+          if (typeof MutationObserver === 'undefined') return
+          var doc = frameDocument()
+          if (!doc || doc === observedDocument) return
+          stopObserver()
+          observedDocument = doc
+          try {
+            observer = new MutationObserver(function () {
+              if (root.dataset.xBooted === '1') {
+                stopObserver()
+                return
+              }
+              if (isActive() && !ready && terminalReady()) showReady()
+            })
+            observer.observe(doc.documentElement || doc, { childList: true, subtree: true })
+          } catch (error) {
+            observer = null
+          }
+        }
+
+        function showReady() {
+          if (!isActive() || ready) return
+          ready = true
+          activeSince = null
+          clearOverlay()
+          setStatus('ready', copy.ready)
+          stopTimer()
+          clearWatchdogs()
+          stopObserver()
+        }
+
+        function showFailure() {
+          if (!isActive() || ready) return
+          setStatus('failed', copy.failed)
+          if (!overlay) {
+            overlay = document.createElement('div')
+            overlay.className = 'x-demo-failure'
+            overlay.setAttribute('data-testid', 'demo-failure')
+            overlay.setAttribute('role', 'alert')
+            var title = document.createElement('p')
+            title.className = 'x-demo-failure-title'
+            title.textContent = copy.failed || ''
+            var link = document.createElement('a')
+            link.className = 'x-demo-failure-link'
+            link.setAttribute('data-testid', 'demo-failure-open')
+            link.setAttribute('href', copy.openHref || '/demo/')
+            link.setAttribute('target', '_blank')
+            link.setAttribute('rel', 'noreferrer')
+            link.textContent = copy.failureOpen || ''
+            var arrow = document.createElement('span')
+            arrow.setAttribute('aria-hidden', 'true')
+            arrow.textContent = '↗'
+            link.appendChild(arrow)
+            overlay.appendChild(title)
+            overlay.appendChild(link)
+            stage.appendChild(overlay)
+          }
+          markClientRender()
+          attachObserver()
+          stopTimer()
+          clearWatchdogs()
+        }
+
+        function cleanupBooted() {
+          clearOverlay()
+          stopTimer()
+          clearWatchdogs()
+          stopObserver()
+        }
+
+        function poll() {
+          if (root.dataset.xBooted === '1') {
+            cleanupBooted()
+            return
+          }
+          if (!isActive()) {
+            activeSince = null
+            return
+          }
+          if (terminalReady()) {
+            showReady()
+            return
+          }
+          attachObserver()
+          if (activeSince === null) activeSince = performance.now()
+          var doc = frameDocument()
+          var emptyDocument = false
+          if (doc !== null && doc.readyState === 'complete' && doc.body !== null) {
+            emptyDocument = doc.body.childElementCount === 0
+          }
+          if (emptyDocument || performance.now() - activeSince >= 1200) showFailure()
+        }
+
+        frame.addEventListener('load', function () {
+          if (root.dataset.xBooted === '1') {
+            cleanupBooted()
+            return
+          }
+          attachObserver()
+          if (isActive() && !ready && terminalReady()) showReady()
+        })
+
+        var initialDoc = frameDocument()
+        if (initialDoc && initialDoc.readyState === 'complete') {
+          attachObserver()
+          if (isActive() && terminalReady()) showReady()
+        }
+
+        timer = window.setInterval(poll, 150)
+        poll()
+      })()
+    </script>
+    <!-- x-demo-bootstrap:end -->
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
