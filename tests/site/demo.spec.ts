@@ -20,6 +20,15 @@ async function expectDemoReady(page: Page, frame: FrameLocator) {
   await expect(frame.getByTestId('terminal-root')).toBeVisible()
 }
 
+function trackRuntimeErrors(page: Page): string[] {
+  const errors: string[] = []
+  page.on('pageerror', (error) => errors.push(error.message))
+  page.on('console', (message) => {
+    if (message.type() === 'error') errors.push(message.text())
+  })
+  return errors
+}
+
 async function demoFrame(page: Page) {
   await expect
     .poll(() => page.frames().find((frame) => DEMO_DOCUMENT.test(frame.url())) !== undefined, {
@@ -668,4 +677,125 @@ test.describe('F04 live demo shell', () => {
       ]),
     ).toEqual([])
   })
+  for (const delayMs of [4000, 8000]) {
+    test(`keeps the live demo working without hydration errors when the main bundle arrives after the watchdog window (${delayMs}ms)`, async ({
+      page,
+    }) => {
+      test.setTimeout(45_000)
+      const errors = trackRuntimeErrors(page)
+      await page.route('**/assets/main-*.js', async (route) => {
+        await new Promise((resolve) => setTimeout(resolve, delayMs))
+        await route.continue()
+      })
+      const response = await page.goto('live-demo/', { waitUntil: 'commit' })
+      expect(response?.status()).toBe(200)
+      await expect(page.locator('html')).toHaveAttribute('data-x-js', 'failed', {
+        timeout: 5000,
+      })
+      const note = page.getByTestId('demo-noscript')
+      await expect(note).toBeVisible()
+      await expect(page.getByTestId('demo-noscript-open')).toBeVisible()
+      await expect(page.locator('html')).toHaveAttribute('data-x-booted', '1', {
+        timeout: delayMs + 15_000,
+      })
+      await expect(note).toBeHidden()
+      await expect(page.locator('html')).toHaveAttribute('data-x-js', '1')
+      const frame = page.frameLocator('[data-testid="demo-frame"]')
+      await expectDemoReady(page, frame)
+      await expect(page.getByTestId('demo-status')).toHaveText('模拟终端已就绪')
+      await expect(page.getByTestId('demo-failure')).toHaveCount(0)
+      expect(errors).toEqual([])
+    })
+  }
+
+  test('ignores unrelated error events while the main bundle is delayed', async ({ page }) => {
+    test.setTimeout(30_000)
+    const errors = trackRuntimeErrors(page)
+    let release = () => {}
+    const gate = new Promise<void>((resolve) => {
+      release = resolve
+    })
+    await page.route('**/assets/main-*.js', async (route) => {
+      await gate
+      await route.continue()
+    })
+    const response = await page.goto('live-demo/', { waitUntil: 'commit' })
+    expect(response?.status()).toBe(200)
+    await expect(page.locator('html')).toHaveAttribute('data-x-js', 'slow', {
+      timeout: 5000,
+    })
+    await page.evaluate(() => {
+      window.dispatchEvent(
+        new ErrorEvent('error', {
+          message: 'unrelated third-party error',
+          filename: 'https://cdn.example/third-party/widget.js',
+        }),
+      )
+      window.dispatchEvent(
+        new ErrorEvent('error', {
+          message: 'unrelated extension error',
+          filename: 'chrome-extension://abcdef/content.js',
+        }),
+      )
+      window.setTimeout(() => {
+        throw new Error('unrelated async error')
+      }, 0)
+    })
+    await expect.poll(() => errors.some((message) => message.includes('unrelated async error'))).toBe(
+      true,
+    )
+    await page.waitForTimeout(200)
+    await expect(page.locator('html')).toHaveAttribute('data-x-js', 'slow')
+    await expect(page.getByTestId('demo-status')).toHaveAttribute('data-x-status', 'loading')
+    const note = page.getByTestId('demo-noscript')
+    await expect(note).toBeVisible()
+    release()
+    await expect(page.locator('html')).toHaveAttribute('data-x-booted', '1', {
+      timeout: 15_000,
+    })
+    await expect(note).toBeHidden()
+    const frame = page.frameLocator('[data-testid="demo-frame"]')
+    await expectDemoReady(page, frame)
+    expect(errors.filter((message) => !message.includes('unrelated async error'))).toEqual([])
+  })
+
+  test('replaces an inline failure overlay when the main bundle arrives late', async ({ page }) => {
+    test.setTimeout(45_000)
+    const errors = trackRuntimeErrors(page)
+    let releaseMain = () => {}
+    const mainGate = new Promise<void>((resolve) => {
+      releaseMain = resolve
+    })
+    let releaseDemoJs = () => {}
+    const demoJsGate = new Promise<void>((resolve) => {
+      releaseDemoJs = resolve
+    })
+    await page.route('**/assets/main-*.js', async (route) => {
+      await mainGate
+      await route.continue()
+    })
+    await page.route(DEMO_JS, async (route) => {
+      await demoJsGate
+      await route.continue()
+    })
+    const response = await page.goto('live-demo/', { waitUntil: 'commit' })
+    expect(response?.status()).toBe(200)
+    await expect(page.locator('html')).toHaveAttribute('data-x-js', 'failed', {
+      timeout: 5000,
+    })
+    await expect(page.getByTestId('demo-failure')).toBeVisible({ timeout: 8000 })
+    await expect(page.getByTestId('demo-status')).toHaveAttribute('data-x-status', 'failed')
+    releaseMain()
+    await expect(page.locator('html')).toHaveAttribute('data-x-booted', '1', {
+      timeout: 15_000,
+    })
+    releaseDemoJs()
+    const frame = page.frameLocator('[data-testid="demo-frame"]')
+    await expectDemoReady(page, frame)
+    await expect(page.getByTestId('demo-failure')).toHaveCount(0)
+    await expect(page.getByTestId('demo-status')).toHaveText('模拟终端已就绪')
+    await expect(page.getByTestId('demo-noscript')).toBeHidden()
+    expect(errors).toEqual([])
+  })
+
 })

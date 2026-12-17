@@ -123,11 +123,24 @@
         var observer = null
         var observedDocument = null
 
-        function isMainScriptUrl(src) {
-          return (
-            typeof src === 'string' &&
-            (src.indexOf('assets/main-') !== -1 || src.indexOf('/src/main') !== -1)
+        function mainScriptElement() {
+          return document.querySelector(
+            'script[type="module"][src*="assets/main-"], script[type="module"][src*="/src/main"]',
           )
+        }
+
+        function isMainScriptUrl(value) {
+          if (typeof value !== 'string' || value === '') return false
+          var script = mainScriptElement()
+          var main = script ? script.src : ''
+          if (!main) return false
+          var resolved
+          try {
+            resolved = new URL(value, window.location.href).href
+          } catch (error) {
+            return false
+          }
+          return resolved.split(/[?#]/)[0] === main.split(/[?#]/)[0]
         }
 
         function stopTimer() {
@@ -158,6 +171,10 @@
           root.dataset.xJs = 'failed'
         }
 
+        function markClientRender() {
+          root.dataset.xClientRender = '1'
+        }
+
         window.addEventListener(
           'error',
           function (event) {
@@ -168,9 +185,10 @@
               return
             }
             if (
-              target === window ||
-              target === document ||
-              (event !== null && typeof event === 'object' && typeof event.message === 'string')
+              event !== null &&
+              typeof event === 'object' &&
+              typeof event.message === 'string' &&
+              isMainScriptUrl(event.filename)
             ) {
               markFailure()
             }
@@ -179,9 +197,7 @@
         )
 
         function scriptDownloaded() {
-          var script = document.querySelector(
-            'script[type="module"][src*="assets/main-"], script[type="module"][src*="/src/main"]',
-          )
+          var script = mainScriptElement()
           var src = script ? script.src : ''
           if (!src || typeof performance === 'undefined' || !performance.getEntriesByType) {
             return false
@@ -194,9 +210,7 @@
         }
 
         function watchMainScriptLoad() {
-          var script = document.querySelector(
-            'script[type="module"][src*="assets/main-"], script[type="module"][src*="/src/main"]',
-          )
+          var script = mainScriptElement()
           if (!script || script.__xDemoLoadWatched === true) return
           script.__xDemoLoadWatched = true
           script.addEventListener(
@@ -264,6 +278,8 @@
         }
 
         function setStatus(next, text) {
+          markClientRender()
+          root.dataset.xDemoPreStatus = next
           stage.dataset.xStatus = next
           status.dataset.xStatus = next
           if (typeof text === 'string' && status.textContent !== text) status.textContent = text
@@ -334,6 +350,7 @@
             overlay.appendChild(link)
             stage.appendChild(overlay)
           }
+          markClientRender()
           attachObserver()
           stopTimer()
           clearWatchdogs()

@@ -95,13 +95,20 @@ function terminalReady(document: Document | null): boolean {
   }
 }
 
+function readInitialStatus(): DemoStatus {
+  if (typeof document === 'undefined') return 'loading'
+  const hint = document.documentElement.dataset.xDemoPreStatus
+  return hint === 'ready' || hint === 'failed' ? hint : 'loading'
+}
+
 export function DemoPage({ lang }: { lang: Lang }) {
   const strings = ui(lang)
   const pageCopy = copy[lang]
-  const [status, setStatus] = useState<DemoStatus>('loading')
+  const [status, setStatus] = useState<DemoStatus>(readInitialStatus)
   const iframeRef = useRef<HTMLIFrameElement>(null)
 
   useEffect(() => {
+    delete document.documentElement.dataset.xDemoPreStatus
     const frame = iframeRef.current
     if (frame === null) return
     let cancelled = false

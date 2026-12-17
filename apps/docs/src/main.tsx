@@ -111,13 +111,19 @@ const currentPathname = stripBase(window.location.pathname) || '/'
 const appPath = `${currentPathname}${window.location.search}${window.location.hash}`
 const notFoundShell = document.documentElement.dataset.xNotFound === '1'
 const serverRoute = document.documentElement.dataset.xRoute
+const clientRender = document.documentElement.dataset.xClientRender === '1'
 const tree = (
   <StrictMode>
     <App path={appPath} />
   </StrictMode>
 )
 
-if (notFoundShell || serverRoute === undefined || serverRoute !== currentPathname) {
+if (
+  notFoundShell ||
+  serverRoute === undefined ||
+  serverRoute !== currentPathname ||
+  clientRender
+) {
   if (!notFoundShell && container.childElementCount > 0) container.replaceChildren()
   createRoot(container).render(tree)
   if (notFoundShell) document.getElementById('not-found-fallback')?.remove()

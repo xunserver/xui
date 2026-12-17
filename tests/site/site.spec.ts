@@ -797,6 +797,78 @@ test('denied storage falls back to defaults without blanking the site or throwin
   expect(errors).toEqual([])
 })
 
+test('inline-restored theme and density hydrate cleanly after a long main-bundle delay', async ({
+  page,
+}) => {
+  test.setTimeout(30_000)
+  await page.addInitScript(() => {
+    window.localStorage.setItem('x-docs-theme', 'trading-light')
+    window.localStorage.setItem('x-docs-density', 'compact')
+  })
+  const errors: string[] = []
+  page.on('console', (message) => {
+    if (message.type() === 'error') errors.push(message.text())
+  })
+  page.on('pageerror', (error) => errors.push(error.message))
+  await page.route('**/assets/main-*.js', async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 3500))
+    await route.continue()
+  })
+  const response = await page.goto('./', { waitUntil: 'commit' })
+  expect(response?.status()).toBe(200)
+  await expect(page.locator('html')).toHaveAttribute('data-x-theme', 'trading-light')
+  await expect(page.locator('html')).toHaveAttribute('data-x-density', 'compact')
+  await expect(page.getByTestId('docs-theme-toggle')).toHaveText('深色主题')
+  await expect(page.getByTestId('docs-density-toggle')).toHaveText('密度：紧凑')
+  await expect(page.locator('html')).toHaveAttribute('data-x-booted', '1', {
+    timeout: 15_000,
+  })
+  await expect(page.getByTestId('docs-theme-toggle')).toHaveText('深色主题')
+  await expect(page.getByTestId('docs-theme-toggle')).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.getByTestId('docs-density-toggle')).toHaveText('密度：紧凑')
+  await expect(page.locator('html')).toHaveAttribute('data-x-theme', 'trading-light')
+  await expect(page.locator('html')).toHaveAttribute('data-x-density', 'compact')
+  expect(errors).toEqual([])
+})
+
+test('read-only storage keeps readable preferences consistent through hydration', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    try {
+      window.localStorage.setItem('x-docs-theme', 'trading-light')
+      window.localStorage.setItem('x-docs-density', 'compact')
+    } catch {
+      // Ignore unavailable storage during setup.
+    }
+    const prototype = window.Storage && window.Storage.prototype
+    if (prototype) {
+      Object.defineProperty(prototype, 'setItem', {
+        configurable: true,
+        value() {
+          throw new DOMException('Storage is read-only', 'QuotaExceededError')
+        },
+      })
+    }
+  })
+  const errors: string[] = []
+  page.on('console', (message) => {
+    if (message.type() === 'error') errors.push(message.text())
+  })
+  page.on('pageerror', (error) => errors.push(error.message))
+  const response = await page.goto('./')
+  expect(response?.status()).toBe(200)
+  await expect(page.locator('html')).toHaveAttribute('data-x-theme', 'trading-light')
+  await expect(page.locator('html')).toHaveAttribute('data-x-density', 'compact')
+  await expect(page.getByTestId('docs-theme-toggle')).toHaveText('深色主题')
+  await expect(page.getByTestId('docs-theme-toggle')).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.getByTestId('docs-density-toggle')).toHaveText('密度：紧凑')
+  await page.getByTestId('docs-theme-toggle').click()
+  await expect(page.locator('html')).toHaveAttribute('data-x-theme', 'trading-dark')
+  await expect(page.getByTestId('docs-theme-toggle')).toHaveText('浅色主题')
+  expect(errors).toEqual([])
+})
+
 test('root base serves direct routes, refresh, history, preferences, slow scripts, and no-JS documents', async ({ browser }) => {
   test.setTimeout(120_000)
   const server = await startRootDocsServer()
